@@ -2,7 +2,8 @@
 # to the api service. Build context must be the repo root.
 FROM node:22 AS build
 WORKDIR /src
-RUN corepack enable
+# The bundled corepack has stale npm signing keys and cannot fetch pnpm.
+RUN npm install -g corepack@latest && corepack enable
 COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
 COPY apps/web ./apps/web
 COPY packages/shared ./packages/shared
