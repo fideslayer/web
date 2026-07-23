@@ -24,5 +24,12 @@
     "openapi-typescript": "^7.13.0",
     "typescript": "^5.7.2",
     "vite": "^6.0.5"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "core-js",
+      "esbuild",
+      "unrs-resolver"
+    ]
   }
 }
