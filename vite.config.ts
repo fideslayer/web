@@ -5,10 +5,10 @@ export default defineConfig({
   plugins: [react()],
   server: {
     proxy: {
-      "/bridge": {
-        target: "http://127.0.0.1:5785",
+      "/runtime-agent-manager": {
+        target: "http://127.0.0.1:5790",
         changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/bridge/, ""),
+        rewrite: (path) => path.replace(/^\/runtime-agent-manager/, ""),
       },
       "/api": "http://127.0.0.1:8787",
       "/artifacts": "http://127.0.0.1:8787",
