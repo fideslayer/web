@@ -22,46 +22,63 @@ export interface Run {
   reviewed_at: string | null;
 }
 
+export interface ManagerContainerSnapshot {
+  container_id: string;
+  name: string;
+  image: string;
+  started_at: string;
+  running: boolean;
+  status: string;
+  exit_code: number | null;
+  finished_at: string | null;
+  command_line: string;
+  logs_tail: string[];
+  inspect: unknown;
+}
+
+export interface ManagerReport {
+  container: ManagerContainerSnapshot;
+  final_reason: string;
+}
+
 export interface Evidence {
   run: Run;
-  files: string[];
-  screenshots: string[];
+  logs: string[];
+  manager: {
+    current: ManagerContainerSnapshot | null;
+    last_result: ManagerReport | null;
+  };
 }
 
 type StoredRun = Run & {
-  bridge_request?: BridgeEnvelope | null;
-  bridge_response?: unknown;
-  bridge_runtime?: BridgeRuntimeSnapshot | null;
-  files?: string[];
-  screenshots?: string[];
+  manager_current?: ManagerContainerSnapshot | null;
+  manager_last_result?: ManagerReport | null;
 };
 
-type BridgeEnvelope = {
-  id?: string;
-  method?: string;
-  params?: unknown;
-};
-
-type BridgeRuntimeSnapshot = {
-  pid: number | null;
-  started_at: string;
-  command_line: string;
-  alive: boolean;
-  last_request: unknown;
-  last_response: unknown;
-  stderr_tail: string[];
-};
-
-type BridgeResult = {
+type ManagerStatusResponse = {
   ok: boolean;
-  request: BridgeEnvelope;
-  response: unknown;
-  runtime: BridgeRuntimeSnapshot;
+  current: ManagerContainerSnapshot | null;
+  last_result: ManagerReport | null;
 };
 
-const BRIDGE_BASE_URL =
-  (typeof window !== "undefined" && (window as Window & { __BRIDGE_BASE_URL__?: string }).__BRIDGE_BASE_URL__) ||
-  "/bridge";
+type ManagerStartResponse = {
+  ok: boolean;
+  current: ManagerContainerSnapshot;
+};
+
+type ManagerStopResponse = {
+  ok: boolean;
+  result: ManagerReport;
+};
+
+type ManagerResultResponse = {
+  ok: boolean;
+  result: ManagerReport | null;
+};
+
+const MANAGER_BASE_URL =
+  (typeof window !== "undefined" && (window as Window & { __MANAGER_BASE_URL__?: string }).__MANAGER_BASE_URL__) ||
+  "/runtime-agent-manager";
 const FLOW_STORAGE_KEY = "startup:web:flows";
 const RUN_STORAGE_KEY = "startup:web:runs";
 
@@ -112,7 +129,7 @@ function writeRuns(runs: StoredRun[]) {
 }
 
 function mapRun(run: StoredRun): Run {
-  const { bridge_request: _bridgeRequest, bridge_response: _bridgeResponse, bridge_runtime: _bridgeRuntime, files: _files, screenshots: _screenshots, ...publicRun } = run;
+  const { manager_current: _managerCurrent, manager_last_result: _managerLastResult, ...publicRun } = run;
   return publicRun;
 }
 
@@ -128,83 +145,58 @@ function isReviewDecision(value: unknown): value is NonNullable<Run["review_deci
   return value === "pass" || value === "exception";
 }
 
-function isStringArray(value: unknown): value is string[] {
-  return Array.isArray(value) && value.every((item) => typeof item === "string");
+function describeSnapshot(snapshot: ManagerContainerSnapshot) {
+  const exit = snapshot.exit_code == null ? "n/a" : String(snapshot.exit_code);
+  return [
+    `container ${snapshot.name} (${snapshot.image})`,
+    `status: ${snapshot.status}${snapshot.running ? " (running)" : ""}`,
+    `command: ${snapshot.command_line}`,
+    `exit code: ${exit}`,
+    snapshot.finished_at ? `finished: ${snapshot.finished_at}` : null,
+  ]
+    .filter(Boolean)
+    .join("\n");
 }
 
-function extractText(value: unknown): string | null {
-  if (typeof value === "string") return value;
-  if (!value || typeof value !== "object") return null;
-
-  const record = value as Record<string, unknown>;
-  for (const key of ["report", "summary", "message", "error", "details"]) {
-    const candidate = record[key];
-    if (typeof candidate === "string" && candidate.trim().length > 0) {
-      return candidate;
-    }
-  }
-
-  try {
-    return JSON.stringify(value, null, 2);
-  } catch {
-    return String(value);
-  }
+function describeReport(result: ManagerReport) {
+  return [`final reason: ${result.final_reason}`, describeSnapshot(result.container), result.container.logs_tail.join("\n")]
+    .filter((value) => value.trim().length > 0)
+    .join("\n\n");
 }
 
-function mergeFromBridge(run: StoredRun, payload: unknown): StoredRun {
-  const envelope = payload as BridgeResult | null;
-  const response = envelope?.response;
-  const runtime = envelope?.runtime;
-  const responseRecord = response && typeof response === "object" ? (response as Record<string, unknown>) : null;
+function inferRunStatus(snapshot?: ManagerContainerSnapshot | null, result?: ManagerReport | null): Run["status"] {
+  if (snapshot?.running) return "running";
+  if (result?.final_reason === "stopped") return "stopped";
+  const resolved = result?.container ?? snapshot ?? null;
+  if (!resolved) return "done";
+  if (resolved.exit_code === 0) return "done";
+  if (resolved.exit_code != null) return "failed";
+  return resolved.status === "created" ? "blocked" : "done";
+}
 
-  const statusFromResponse = responseRecord ? responseRecord.status : undefined;
-  const status = isRunStatus(statusFromResponse)
-    ? statusFromResponse
-    : runtime?.alive === false
-      ? "done"
-      : run.status;
+function mergeFromManager(run: StoredRun, status: ManagerStatusResponse): StoredRun {
+  const current = status.current ?? run.manager_current ?? null;
+  const lastResult = status.last_result ?? run.manager_last_result ?? null;
+  const source = current ?? lastResult?.container ?? null;
+  const report = current ? describeSnapshot(current) : lastResult ? describeReport(lastResult) : run.report;
+  const nextStatus = inferRunStatus(source, lastResult);
 
   return {
     ...run,
-    status,
-    confidence:
-      responseRecord && typeof responseRecord.confidence === "number"
-        ? responseRecord.confidence
-        : run.confidence,
-    report:
-      extractText(response) ??
-      extractText(runtime?.last_response) ??
-      run.report,
-    blocked_bucket:
-      responseRecord && typeof responseRecord.blocked_bucket === "string"
-        ? responseRecord.blocked_bucket
-        : run.blocked_bucket,
-    review_decision:
-      responseRecord && isReviewDecision(responseRecord.review_decision)
-        ? responseRecord.review_decision
-        : run.review_decision,
-    review_note:
-      responseRecord && typeof responseRecord.review_note === "string"
-        ? responseRecord.review_note
-        : run.review_note,
-    finished_at:
-      status !== "running" && run.finished_at === null ? nowIso() : run.finished_at,
-    bridge_request: envelope?.request ?? run.bridge_request ?? null,
-    bridge_response: response ?? run.bridge_response,
-    bridge_runtime: runtime ?? run.bridge_runtime ?? null,
-    files:
-      responseRecord && isStringArray(responseRecord.files)
-        ? responseRecord.files
-        : run.files ?? [],
-    screenshots:
-      responseRecord && isStringArray(responseRecord.screenshots)
-        ? responseRecord.screenshots
-        : run.screenshots ?? [],
+    status: nextStatus,
+    confidence: run.confidence,
+    report,
+    blocked_bucket: run.blocked_bucket,
+    review_decision: run.review_decision,
+    review_note: run.review_note,
+    finished_at: nextStatus !== "running" && run.finished_at === null ? nowIso() : run.finished_at,
+    manager_current: current,
+    manager_last_result: lastResult,
   };
 }
 
-async function bridgeRequest<T>(path: string, body?: unknown): Promise<T> {
-  const res = await fetch(`${BRIDGE_BASE_URL}${path}`, {
+async function managerRequest<T>(path: string, body?: unknown): Promise<T> {
+  const res = await fetch(`${MANAGER_BASE_URL}${path}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: body === undefined ? undefined : JSON.stringify(body),
@@ -218,24 +210,25 @@ async function bridgeRequest<T>(path: string, body?: unknown): Promise<T> {
   return payload as T;
 }
 
-async function syncRunsFromBridge() {
+async function refreshFromManager() {
   const runs = readRuns();
-  const trackedRuns = runs.filter((run) => run.status === "running" && run.bridge_request?.id);
-  if (trackedRuns.length === 0) return;
+  if (runs.length === 0) return;
 
   try {
-    const status = await bridgeRequest<{ ok: boolean; runtime: BridgeRuntimeSnapshot }>("/status");
-    const request = status.runtime.last_request as BridgeEnvelope | null;
-    if (!request?.id) return;
+    const status = await fetch(`${MANAGER_BASE_URL}/status`).then(async (res) => {
+      const payload = await res.json();
+      if (!res.ok) throw new Error(payload.error ?? `HTTP ${res.status}`);
+      return payload as ManagerStatusResponse;
+    });
 
-    const index = runs.findIndex((run) => run.bridge_request?.id === request.id);
-    if (index === -1) return;
+    const activeIndex = runs.findIndex((run) => run.status === "running");
+    const targetIndex = activeIndex !== -1 ? activeIndex : runs.length - 1;
+    if (targetIndex < 0) return;
 
-    runs[index] = mergeFromBridge(runs[index], status);
+    runs[targetIndex] = mergeFromManager(runs[targetIndex], status);
     writeRuns(runs);
   } catch {
-    // The bridge service is optional while we are running in one-container mode.
-    // If it is not reachable, keep serving the locally stored run state.
+    // Keep serving the browser-local state when the manager is unavailable.
   }
 }
 
@@ -271,23 +264,27 @@ export const api = {
       created_at: nowIso(),
       finished_at: null,
       reviewed_at: null,
-      files: [],
-      screenshots: [],
+      manager_current: null,
+      manager_last_result: null,
     };
 
     writeRuns(sortNewest([...readRuns(), run]));
 
     try {
-      const result = await bridgeRequest<BridgeResult>("/start", {
-        flow,
-        flow_id,
-        run_id: run.id,
+      const result = await managerRequest<ManagerStartResponse>("/start", {
+        image: undefined,
+        name: `startup-run-${run.id.slice(0, 8)}`,
+        env: {},
       });
 
       const runs = readRuns();
       const index = runs.findIndex((item) => item.id === run.id);
       if (index !== -1) {
-        runs[index] = mergeFromBridge(runs[index], result);
+        runs[index] = mergeFromManager(runs[index], {
+          ok: true,
+          current: result.current,
+          last_result: null,
+        });
         writeRuns(runs);
         return mapRun(runs[index]);
       }
@@ -310,11 +307,11 @@ export const api = {
     return mapRun(run);
   },
   listRuns: async () => {
-    await syncRunsFromBridge();
+    await refreshFromManager();
     return sortNewest(readRuns()).map(mapRun);
   },
   getEvidence: async (runId: string) => {
-    await syncRunsFromBridge();
+    await refreshFromManager();
     const run = readRuns().find((item) => item.id === runId);
     if (!run) {
       throw new Error(`Unknown run ${runId}`);
@@ -322,8 +319,11 @@ export const api = {
 
     return {
       run: mapRun(run),
-      files: run.files ?? [],
-      screenshots: run.screenshots ?? [],
+      logs: run.manager_current?.logs_tail ?? run.manager_last_result?.container.logs_tail ?? [],
+      manager: {
+        current: run.manager_current ?? null,
+        last_result: run.manager_last_result ?? null,
+      },
     };
   },
   stopRun: async (runId: string) => {
@@ -334,18 +334,22 @@ export const api = {
     }
 
     try {
-      await bridgeRequest<{ ok: boolean }>("/stop", { run_id: runId });
-    } catch {
-      // Keep the local state update below even if the bridge is unavailable.
+      const result = await managerRequest<ManagerStopResponse>("/stop", {});
+      runs[index] = mergeFromManager(runs[index], {
+        ok: true,
+        current: null,
+        last_result: result.result,
+      });
+    } catch (error) {
+      runs[index] = {
+        ...runs[index],
+        status: "stopped",
+        report: error instanceof Error ? error.message : String(error),
+        finished_at: nowIso(),
+      };
     }
 
-    runs[index] = {
-      ...runs[index],
-      status: "stopped",
-      finished_at: nowIso(),
-    };
     writeRuns(runs);
-
     return { stopping: true };
   },
   review: async (runId: string, decision: "pass" | "exception", note: string) => {

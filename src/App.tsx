@@ -186,8 +186,10 @@ function RunDetail({ runId, onChanged }: { runId: string; onChanged: () => void 
 
   if (error) return <div className="error">{error}</div>;
   if (!evidence) return <div className="empty">Loading…</div>;
-  const { run, files, screenshots } = evidence;
-  const logs = files.filter((f) => f.endsWith(".log"));
+
+  const { run, logs, manager } = evidence;
+  const snapshot = manager.current ?? manager.last_result?.container ?? null;
+  const finalReason = manager.last_result?.final_reason ?? null;
 
   const decide = async (decision: "pass" | "exception") => {
     try {
@@ -209,6 +211,7 @@ function RunDetail({ runId, onChanged }: { runId: string; onChanged: () => void 
           </span>
         )}
         {run.blocked_bucket && <span className="bucket">{run.blocked_bucket.replaceAll("_", " ")}</span>}
+        {finalReason && <span className="bucket">{finalReason}</span>}
         {run.status === "running" && (
           <button className="danger" onClick={() => api.stopRun(run.id).then(onChanged)}>
             Stop run
@@ -223,32 +226,31 @@ function RunDetail({ runId, onChanged }: { runId: string; onChanged: () => void 
         </section>
       )}
 
-      {screenshots.length > 0 && (
+      {snapshot && (
         <section>
-          <h2>Screenshots</h2>
-          <div className="shots">
-            {screenshots.map((s) => (
-              <a key={s} href={`/artifacts/${run.id}/${s}`} target="_blank" rel="noreferrer">
-                <img src={`/artifacts/${run.id}/${s}`} alt={s} />
-                <span>{s.split("/").pop()}</span>
-              </a>
-            ))}
-          </div>
+          <h2>Container snapshot</h2>
+          <p className="report">
+            container: {snapshot.name}
+            {"\n"}
+            image: {snapshot.image}
+            {"\n"}
+            status: {snapshot.status}
+            {snapshot.running ? " (running)" : ""}
+            {"\n"}
+            command: {snapshot.command_line}
+            {"\n"}
+            exit code: {snapshot.exit_code ?? "n/a"}
+            {"\n"}
+            started: {snapshot.started_at}
+            {snapshot.finished_at ? `\nfinished: ${snapshot.finished_at}` : ""}
+          </p>
         </section>
       )}
 
       {logs.length > 0 && (
         <section>
-          <h2>Logs & files</h2>
-          <ul className="files">
-            {files.map((f) => (
-              <li key={f}>
-                <a href={`/artifacts/${run.id}/${f}`} target="_blank" rel="noreferrer">
-                  {f}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <h2>Logs</h2>
+          <p className="report">{logs.join("\n")}</p>
         </section>
       )}
 
@@ -258,7 +260,8 @@ function RunDetail({ runId, onChanged }: { runId: string; onChanged: () => void 
           {run.review_decision ? (
             <p>
               Marked <span className={`decision ${run.review_decision}`}>{run.review_decision}</span>
-              {run.review_note && <> — “{run.review_note}”</>} at {run.reviewed_at}
+              {run.review_note && <> — “{run.review_note}”</>}
+              {run.reviewed_at && <> at {run.reviewed_at}</>}
             </p>
           ) : (
             <>
