@@ -5,7 +5,11 @@ export default defineConfig({
   plugins: [react()],
   server: {
     proxy: {
-      "/bridge": "http://127.0.0.1:5785",
+      "/bridge": {
+        target: "http://127.0.0.1:5785",
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/bridge/, ""),
+      },
       "/api": "http://127.0.0.1:8787",
       "/artifacts": "http://127.0.0.1:8787",
     },
