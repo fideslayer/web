@@ -1,4 +1,4 @@
-# Web UI image: static build served by nginx, proxying /runtime-agent-manager to the
+# Standalone client service image: static build served by nginx, proxying /runtime-agent-manager to the
 # one-container runtime-agent-manager service and /api /artifacts to the API service.
 # Build context must be the repo root.
 FROM node:22 AS build

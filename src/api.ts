@@ -1,3 +1,6 @@
+import createClient from "openapi-fetch";
+import type { components, paths } from "./generated/runtime-agent-manager";
+
 export interface Flow {
   id: string;
   name: string;
@@ -22,24 +25,13 @@ export interface Run {
   reviewed_at: string | null;
 }
 
-export interface ManagerContainerSnapshot {
-  container_id: string;
-  name: string;
-  image: string;
-  started_at: string;
-  running: boolean;
-  status: string;
-  exit_code: number | null;
-  finished_at: string | null;
-  command_line: string;
-  logs_tail: string[];
-  inspect: unknown;
-}
-
-export interface ManagerReport {
-  container: ManagerContainerSnapshot;
-  final_reason: string;
-}
+type ManagerContainerSnapshot = components["schemas"]["ContainerStateSnapshot"];
+type ManagerReport = components["schemas"]["RuntimeReport"];
+type ManagerStatusResponse = components["schemas"]["StatusResponse"];
+type ManagerStartRequest = components["schemas"]["StartRequest"];
+type ManagerStartResponse = components["schemas"]["StartResponse"];
+type ManagerStopRequest = components["schemas"]["StopRequest"];
+type ManagerStopResponse = components["schemas"]["StopResponse"];
 
 export interface Evidence {
   run: Run;
@@ -55,32 +47,13 @@ type StoredRun = Run & {
   manager_last_result?: ManagerReport | null;
 };
 
-type ManagerStatusResponse = {
-  ok: boolean;
-  current: ManagerContainerSnapshot | null;
-  last_result: ManagerReport | null;
-};
-
-type ManagerStartResponse = {
-  ok: boolean;
-  current: ManagerContainerSnapshot;
-};
-
-type ManagerStopResponse = {
-  ok: boolean;
-  result: ManagerReport;
-};
-
-type ManagerResultResponse = {
-  ok: boolean;
-  result: ManagerReport | null;
-};
-
 const MANAGER_BASE_URL =
   (typeof window !== "undefined" && (window as Window & { __MANAGER_BASE_URL__?: string }).__MANAGER_BASE_URL__) ||
   "/runtime-agent-manager";
 const FLOW_STORAGE_KEY = "startup:web:flows";
 const RUN_STORAGE_KEY = "startup:web:runs";
+
+const managerClient = createClient<paths>({ baseUrl: MANAGER_BASE_URL });
 
 function nowIso() {
   return new Date().toISOString();
@@ -137,14 +110,6 @@ function sortNewest<T extends { created_at: string }>(items: T[]) {
   return [...items].sort((a, b) => b.created_at.localeCompare(a.created_at));
 }
 
-function isRunStatus(value: unknown): value is Run["status"] {
-  return value === "running" || value === "done" || value === "blocked" || value === "stopped" || value === "failed";
-}
-
-function isReviewDecision(value: unknown): value is NonNullable<Run["review_decision"]> {
-  return value === "pass" || value === "exception";
-}
-
 function describeSnapshot(snapshot: ManagerContainerSnapshot) {
   const exit = snapshot.exit_code == null ? "n/a" : String(snapshot.exit_code);
   return [
@@ -167,6 +132,7 @@ function describeReport(result: ManagerReport) {
 function inferRunStatus(snapshot?: ManagerContainerSnapshot | null, result?: ManagerReport | null): Run["status"] {
   if (snapshot?.running) return "running";
   if (result?.final_reason === "stopped") return "stopped";
+
   const resolved = result?.container ?? snapshot ?? null;
   if (!resolved) return "done";
   if (resolved.exit_code === 0) return "done";
@@ -184,30 +150,44 @@ function mergeFromManager(run: StoredRun, status: ManagerStatusResponse): Stored
   return {
     ...run,
     status: nextStatus,
-    confidence: run.confidence,
     report,
-    blocked_bucket: run.blocked_bucket,
-    review_decision: run.review_decision,
-    review_note: run.review_note,
     finished_at: nextStatus !== "running" && run.finished_at === null ? nowIso() : run.finished_at,
     manager_current: current,
     manager_last_result: lastResult,
   };
 }
 
-async function managerRequest<T>(path: string, body?: unknown): Promise<T> {
-  const res = await fetch(`${MANAGER_BASE_URL}${path}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: body === undefined ? undefined : JSON.stringify(body),
-  });
-
-  const payload = await res.json();
-  if (!res.ok) {
-    throw new Error(payload.error ?? `HTTP ${res.status}`);
+function managerErrorText(error: unknown) {
+  if (!error || typeof error !== "object") return String(error);
+  const record = error as Record<string, unknown>;
+  if (typeof record.error === "string" && record.error.trim()) return record.error;
+  if (typeof record.message === "string" && record.message.trim()) return record.message;
+  try {
+    return JSON.stringify(error);
+  } catch {
+    return String(error);
   }
+}
 
-  return payload as T;
+async function managerStatus(): Promise<ManagerStatusResponse> {
+  const { data, error } = await managerClient.GET("/status");
+  if (error) throw new Error(managerErrorText(error));
+  if (!data) throw new Error("manager status response was empty");
+  return data;
+}
+
+async function managerStart(body: ManagerStartRequest): Promise<ManagerStartResponse> {
+  const { data, error } = await managerClient.POST("/start", { body });
+  if (error) throw new Error(managerErrorText(error));
+  if (!data) throw new Error("manager start response was empty");
+  return data;
+}
+
+async function managerStop(body: ManagerStopRequest): Promise<ManagerStopResponse> {
+  const { data, error } = await managerClient.POST("/stop", { body });
+  if (error) throw new Error(managerErrorText(error));
+  if (!data) throw new Error("manager stop response was empty");
+  return data;
 }
 
 async function refreshFromManager() {
@@ -215,17 +195,13 @@ async function refreshFromManager() {
   if (runs.length === 0) return;
 
   try {
-    const status = await fetch(`${MANAGER_BASE_URL}/status`).then(async (res) => {
-      const payload = await res.json();
-      if (!res.ok) throw new Error(payload.error ?? `HTTP ${res.status}`);
-      return payload as ManagerStatusResponse;
-    });
+    const status = await managerStatus();
+    if (!status.current) return;
 
-    const activeIndex = runs.findIndex((run) => run.status === "running");
-    const targetIndex = activeIndex !== -1 ? activeIndex : runs.length - 1;
-    if (targetIndex < 0) return;
+    const index = runs.findIndex((run) => run.status === "running");
+    if (index === -1) return;
 
-    runs[targetIndex] = mergeFromManager(runs[targetIndex], status);
+    runs[index] = mergeFromManager(runs[index], status);
     writeRuns(runs);
   } catch {
     // Keep serving the browser-local state when the manager is unavailable.
@@ -243,9 +219,11 @@ export const api = {
     writeFlows(sortNewest([...readFlows(), createdFlow]));
     return Promise.resolve(createdFlow);
   },
+
   listFlows: async () => {
     return sortNewest(readFlows());
   },
+
   startRun: async (flow_id: string) => {
     const flow = readFlows().find((item) => item.id === flow_id);
     if (!flow) {
@@ -271,8 +249,7 @@ export const api = {
     writeRuns(sortNewest([...readRuns(), run]));
 
     try {
-      const result = await managerRequest<ManagerStartResponse>("/start", {
-        image: undefined,
+      const result = await managerStart({
         name: `startup-run-${run.id.slice(0, 8)}`,
         env: {},
       });
@@ -306,11 +283,13 @@ export const api = {
 
     return mapRun(run);
   },
+
   listRuns: async () => {
     await refreshFromManager();
     return sortNewest(readRuns()).map(mapRun);
   },
-  getEvidence: async (runId: string) => {
+
+  getEvidence: async (runId: string): Promise<Evidence> => {
     await refreshFromManager();
     const run = readRuns().find((item) => item.id === runId);
     if (!run) {
@@ -326,6 +305,7 @@ export const api = {
       },
     };
   },
+
   stopRun: async (runId: string) => {
     const runs = readRuns();
     const index = runs.findIndex((item) => item.id === runId);
@@ -334,7 +314,7 @@ export const api = {
     }
 
     try {
-      const result = await managerRequest<ManagerStopResponse>("/stop", {});
+      const result = await managerStop({});
       runs[index] = mergeFromManager(runs[index], {
         ok: true,
         current: null,
@@ -352,6 +332,7 @@ export const api = {
     writeRuns(runs);
     return { stopping: true };
   },
+
   review: async (runId: string, decision: "pass" | "exception", note: string) => {
     const runs = readRuns();
     const index = runs.findIndex((item) => item.id === runId);
