@@ -5,6 +5,7 @@ export default defineConfig({
   plugins: [react()],
   server: {
     proxy: {
+      "/bridge": "http://127.0.0.1:5785",
       "/api": "http://127.0.0.1:8787",
       "/artifacts": "http://127.0.0.1:8787",
     },
