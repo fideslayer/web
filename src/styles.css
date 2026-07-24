@@ -135,6 +135,10 @@ button:disabled {
   background: #33301a;
   color: #e3cf6d;
 }
+.decision.failed {
+  background: #3a1a1a;
+  color: #ff8f8f;
+}
 .confidence {
   color: #9aa3b2;
   font-size: 14px;

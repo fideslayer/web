@@ -20,6 +20,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["report"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/result": {
         parameters: {
             query?: never;
@@ -88,6 +104,12 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** @description Pass/failed verdict pushed by the agent runtime via the report MCP tool. */
+        AgentReport: {
+            reported_at: string;
+            status: string;
+            summary?: string | null;
+        };
         ContainerStateSnapshot: {
             command_line: string;
             container_id: string;
@@ -109,6 +131,15 @@ export interface components {
         HealthResponse: {
             ok: boolean;
             service: string;
+        };
+        ReportRequest: {
+            /** @description Agent verdict for the run: "pass" or "failed". */
+            status: string;
+            summary?: string | null;
+        };
+        ReportResponse: {
+            ok: boolean;
+            report: components["schemas"]["AgentReport"];
         };
         ResultRequest: {
             tail_lines?: number | null;
@@ -134,6 +165,7 @@ export interface components {
             ok: boolean;
         };
         StatusResponse: {
+            agent_report?: null | components["schemas"]["AgentReport"];
             current?: null | components["schemas"]["ContainerStateSnapshot"];
             last_result?: null | components["schemas"]["RuntimeReport"];
             ok: boolean;
@@ -171,6 +203,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HealthResponse"];
+                };
+            };
+        };
+    };
+    report: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReportRequest"];
+            };
+        };
+        responses: {
+            /** @description Agent verdict recorded */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportResponse"];
+                };
+            };
+            /** @description Invalid verdict */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
         };

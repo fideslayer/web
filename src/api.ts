@@ -16,6 +16,8 @@ export interface Run {
   flow_id: string;
   status: "initializing" | "running" | "done" | "blocked" | "stopped" | "failed";
   confidence: number | null;
+  agent_result: "pass" | "failed" | null;
+  agent_summary: string | null;
   report: string | null;
   blocked_bucket: string | null;
   review_decision: "pass" | "exception" | null;
@@ -27,6 +29,7 @@ export interface Run {
 
 type ManagerContainerSnapshot = components["schemas"]["ContainerStateSnapshot"];
 type ManagerReport = components["schemas"]["RuntimeReport"];
+type ManagerAgentReport = components["schemas"]["AgentReport"];
 type ManagerStatusResponse = components["schemas"]["StatusResponse"];
 type ManagerStartRequest = components["schemas"]["StartRequest"];
 type ManagerStartResponse = components["schemas"]["StartResponse"];
@@ -141,16 +144,25 @@ function inferRunStatus(snapshot?: ManagerContainerSnapshot | null, result?: Man
   return resolved.status === "created" ? "initializing" : "done";
 }
 
+function applyAgentReport(status: Run["status"], agentReport: ManagerAgentReport | null): Run["status"] {
+  if (!agentReport || status === "running" || status === "initializing") return status;
+  return agentReport.status === "pass" ? "done" : "failed";
+}
+
 function mergeFromManager(run: StoredRun, status: ManagerStatusResponse): StoredRun {
   const current = status.current;
   const lastResult = current ? null : status.last_result ?? run.manager_last_result ?? null;
   const source = current ?? lastResult?.container ?? null;
   const report = current ? describeSnapshot(current) : lastResult ? describeReport(lastResult) : run.report;
-  const nextStatus = inferRunStatus(source, lastResult);
+  const agentReport = status.agent_report ?? null;
+  const agentResult = agentReport ? (agentReport.status === "pass" ? "pass" : "failed") : run.agent_result;
+  const nextStatus = applyAgentReport(inferRunStatus(source, lastResult), agentReport);
 
   return {
     ...run,
     status: nextStatus,
+    agent_result: agentResult,
+    agent_summary: agentReport?.summary ?? run.agent_summary,
     report,
     finished_at: nextStatus !== "running" && run.finished_at === null ? nowIso() : run.finished_at,
     manager_current: current,
@@ -234,6 +246,8 @@ export const api = {
       flow_id,
       status: "running",
       confidence: null,
+      agent_result: null,
+      agent_summary: null,
       report: null,
       blocked_bucket: null,
       review_decision: null,
@@ -273,6 +287,7 @@ export const api = {
           ok: true,
           current: result.current,
           last_result: null,
+          agent_report: null,
         });
         writeRuns(runs);
         return mapRun(runs[index]);
@@ -331,6 +346,9 @@ export const api = {
         ok: true,
         current: null,
         last_result: result.result,
+        agent_report: runs[index].agent_result
+          ? { status: runs[index].agent_result, summary: runs[index].agent_summary, reported_at: "" }
+          : null,
       });
     } catch (error) {
       runs[index] = {

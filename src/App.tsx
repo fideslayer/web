@@ -156,6 +156,7 @@ function RunList({
         >
           <span className={`status ${run.status}`}>{runStatusLabel[run.status]}</span>
           <span className="run-name">{flowName(run.flow_id)}</span>
+          {run.agent_result && <span className={`decision ${run.agent_result}`}>{run.agent_result}</span>}
           {run.review_decision && <span className={`decision ${run.review_decision}`}>{run.review_decision}</span>}
         </button>
       ))}
@@ -219,6 +220,9 @@ function RunDetail({ runId, onChanged }: { runId: string; onChanged: () => void 
             confidence <strong>{run.confidence.toFixed(2)}</strong>
           </span>
         )}
+        {run.agent_result && (
+          <span className={`decision ${run.agent_result}`}>agent: {run.agent_result}</span>
+        )}
         {run.blocked_bucket && <span className="bucket">{run.blocked_bucket.replaceAll("_", " ")}</span>}
         {finalReason && <span className="bucket">{finalReason}</span>}
         {(run.status === "running" || run.status === "initializing") && (
@@ -230,6 +234,16 @@ function RunDetail({ runId, onChanged }: { runId: string; onChanged: () => void 
 
       {run.status === "initializing" && (
         <p className="startup-hint">Preparing the agent container. The run will begin when the runtime is ready.</p>
+      )}
+
+      {run.agent_result && (
+        <section>
+          <h2>Agent verdict</h2>
+          <p>
+            The agent reported <span className={`decision ${run.agent_result}`}>{run.agent_result}</span>
+            {run.agent_summary && <> — “{run.agent_summary}”</>}
+          </p>
+        </section>
       )}
 
       {run.report && (
