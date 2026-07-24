@@ -141,8 +141,8 @@ function inferRunStatus(snapshot?: ManagerContainerSnapshot | null, result?: Man
 }
 
 function mergeFromManager(run: StoredRun, status: ManagerStatusResponse): StoredRun {
-  const current = status.current ?? run.manager_current ?? null;
-  const lastResult = status.last_result ?? run.manager_last_result ?? null;
+  const current = status.current;
+  const lastResult = current ? null : status.last_result ?? run.manager_last_result ?? null;
   const source = current ?? lastResult?.container ?? null;
   const report = current ? describeSnapshot(current) : lastResult ? describeReport(lastResult) : run.report;
   const nextStatus = inferRunStatus(source, lastResult);
@@ -196,8 +196,6 @@ async function refreshFromManager() {
 
   try {
     const status = await managerStatus();
-    if (!status.current) return;
-
     const index = runs.findIndex((run) => run.status === "running");
     if (index === -1) return;
 
@@ -248,10 +246,23 @@ export const api = {
 
     writeRuns(sortNewest([...readRuns(), run]));
 
+    const startupTask = {
+      prompt: flow.goal,
+      target_url: flow.target_url,
+      auth_hint: flow.auth_hint,
+      success_hint: flow.success_hint,
+      flow_id: flow.id,
+      flow_name: flow.name,
+      run_id: run.id,
+      artifacts_dir: "/artifacts",
+    };
+
     try {
       const result = await managerStart({
         name: `startup-run-${run.id.slice(0, 8)}`,
-        env: {},
+        env: {
+          BRIDGE_STARTUP_TASK_JSON: JSON.stringify(startupTask),
+        },
       });
 
       const runs = readRuns();
