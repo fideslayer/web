@@ -1,0 +1,50 @@
+import type { components } from "./generated/runtime-agent-manager";
+
+export interface Flow {
+  id: string;
+  name: string;
+  target_url: string;
+  goal: string;
+  auth_hint?: string | null;
+  success_hint?: string | null;
+  created_at: string;
+}
+
+export interface Run {
+  id: string;
+  flow_id: string;
+  status: "initializing" | "running" | "done" | "blocked" | "stopped" | "failed";
+  confidence: number | null;
+  agent_result: "pass" | "failed" | null;
+  agent_summary: string | null;
+  report: string | null;
+  blocked_bucket: string | null;
+  review_decision: "pass" | "exception" | null;
+  review_note: string | null;
+  created_at: string;
+  finished_at: string | null;
+  reviewed_at: string | null;
+}
+
+export type ManagerContainerSnapshot = components["schemas"]["ContainerStateSnapshot"];
+export type ManagerReport = components["schemas"]["RuntimeReport"];
+export type ManagerAgentReport = components["schemas"]["AgentReport"];
+export type ManagerStatusResponse = components["schemas"]["StatusResponse"];
+export type ManagerStartRequest = components["schemas"]["StartRequest"];
+export type ManagerStartResponse = components["schemas"]["StartResponse"];
+export type ManagerStopRequest = components["schemas"]["StopRequest"];
+export type ManagerStopResponse = components["schemas"]["StopResponse"];
+
+export interface Evidence {
+  run: Run;
+  logs: string[];
+  manager: {
+    current: ManagerContainerSnapshot | null;
+    last_result: ManagerReport | null;
+  };
+}
+
+export type StoredRun = Run & {
+  manager_current?: ManagerContainerSnapshot | null;
+  manager_last_result?: ManagerReport | null;
+};

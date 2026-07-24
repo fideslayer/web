@@ -1,0 +1,142 @@
+import { useCallback, useEffect, useState } from "react";
+import { api } from "../api";
+import type { Evidence } from "../api";
+import { runStatusLabel } from "../runStatus";
+
+export function RunDetail({ runId, onChanged }: { runId: string; onChanged: () => void }) {
+  const [evidence, setEvidence] = useState<Evidence | null>(null);
+  const [note, setNote] = useState("");
+  const [error, setError] = useState<string | null>(null);
+
+  const load = useCallback(async () => {
+    try {
+      setEvidence(await api.getEvidence(runId));
+      setError(null);
+    } catch (e) {
+      setError(String(e));
+    }
+  }, [runId]);
+
+  useEffect(() => {
+    load();
+    const t = setInterval(load, 2000);
+    return () => clearInterval(t);
+  }, [load]);
+
+  if (error) return <div className="error">{error}</div>;
+  if (!evidence) return <div className="empty">Loading…</div>;
+
+  const { run, logs, manager } = evidence;
+  const snapshot = manager.current ?? manager.last_result?.container ?? null;
+  const finalReason = manager.last_result?.final_reason ?? null;
+
+  const decide = async (decision: "pass" | "exception") => {
+    try {
+      await api.review(run.id, decision, note);
+      await load();
+      onChanged();
+    } catch (e) {
+      setError(String(e));
+    }
+  };
+
+  return (
+    <div className="detail">
+      <header>
+        <span className={`status big ${run.status}`}>{runStatusLabel[run.status]}</span>
+        {run.confidence != null && (
+          <span className="confidence">
+            confidence <strong>{run.confidence.toFixed(2)}</strong>
+          </span>
+        )}
+        {run.agent_result && <span className={`decision ${run.agent_result}`}>agent: {run.agent_result}</span>}
+        {run.blocked_bucket && <span className="bucket">{run.blocked_bucket.replaceAll("_", " ")}</span>}
+        {finalReason && <span className="bucket">{finalReason}</span>}
+        {(run.status === "running" || run.status === "initializing") && (
+          <button className="danger" onClick={() => api.stopRun(run.id).then(onChanged)}>
+            {run.status === "initializing" ? "Stop startup" : "Stop run"}
+          </button>
+        )}
+      </header>
+
+      {run.status === "initializing" && (
+        <p className="startup-hint">Preparing the agent container. The run will begin when the runtime is ready.</p>
+      )}
+
+      {run.agent_result && (
+        <section>
+          <h2>Agent verdict</h2>
+          <p>
+            The agent reported <span className={`decision ${run.agent_result}`}>{run.agent_result}</span>
+            {run.agent_summary && <> — “{run.agent_summary}”</>}
+          </p>
+        </section>
+      )}
+
+      {run.report && (
+        <section>
+          <h2>Agent report</h2>
+          <p className="report">{run.report}</p>
+        </section>
+      )}
+
+      {snapshot && (
+        <section>
+          <h2>Container snapshot</h2>
+          <p className="report">
+            container: {snapshot.name}
+            {"\n"}
+            image: {snapshot.image}
+            {"\n"}
+            status: {snapshot.status}
+            {snapshot.running ? " (running)" : ""}
+            {"\n"}
+            command: {snapshot.command_line}
+            {"\n"}
+            exit code: {snapshot.exit_code ?? "n/a"}
+            {"\n"}
+            started: {snapshot.started_at}
+            {snapshot.finished_at ? `\nfinished: ${snapshot.finished_at}` : ""}
+          </p>
+        </section>
+      )}
+
+      {logs.length > 0 && (
+        <section>
+          <h2>Logs</h2>
+          <p className="report">{logs.join("\n")}</p>
+        </section>
+      )}
+
+      {run.status !== "running" && (
+        <section className="review">
+          <h2>Human review</h2>
+          {run.review_decision ? (
+            <p>
+              Marked <span className={`decision ${run.review_decision}`}>{run.review_decision}</span>
+              {run.review_note && <> — “{run.review_note}”</>}
+              {run.reviewed_at && <> at {run.reviewed_at}</>}
+            </p>
+          ) : (
+            <>
+              <textarea
+                placeholder="Review note (optional)"
+                value={note}
+                rows={2}
+                onChange={(e) => setNote(e.target.value)}
+              />
+              <div className="actions">
+                <button className="pass" onClick={() => decide("pass")}>
+                  Pass
+                </button>
+                <button className="exception" onClick={() => decide("exception")}>
+                  Exception
+                </button>
+              </div>
+            </>
+          )}
+        </section>
+      )}
+    </div>
+  );
+}

@@ -10,5 +10,6 @@ rules:
 
 exclude:
   - "dist/**"
+  - "src/generated/**"
   - "node_modules/**"
   - "pnpm-lock.yaml"
