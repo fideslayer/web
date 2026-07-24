@@ -29,6 +29,8 @@ export interface Run {
 export type ManagerContainerSnapshot = components["schemas"]["ContainerStateSnapshot"];
 export type ManagerReport = components["schemas"]["RuntimeReport"];
 export type ManagerAgentReport = components["schemas"]["AgentReport"];
+export type ManagerRuntimeArtifact = components["schemas"]["RuntimeArtifact"];
+export type ManagerLangSmithInfo = components["schemas"]["LangSmithInfo"];
 export type ManagerStatusResponse = components["schemas"]["StatusResponse"];
 export type ManagerStartRequest = components["schemas"]["StartRequest"];
 export type ManagerStartResponse = components["schemas"]["StartResponse"];
@@ -38,6 +40,8 @@ export type ManagerStopResponse = components["schemas"]["StopResponse"];
 export interface Evidence {
   run: Run;
   logs: string[];
+  artifacts: ManagerRuntimeArtifact[];
+  langsmith: ManagerLangSmithInfo | null;
   manager: {
     current: ManagerContainerSnapshot | null;
     last_result: ManagerReport | null;
@@ -47,4 +51,5 @@ export interface Evidence {
 export type StoredRun = Run & {
   manager_current?: ManagerContainerSnapshot | null;
   manager_last_result?: ManagerReport | null;
+  manager_langsmith?: ManagerLangSmithInfo | null;
 };

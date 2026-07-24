@@ -111,6 +111,7 @@ export interface components {
             summary?: string | null;
         };
         ContainerStateSnapshot: {
+            artifacts: components["schemas"]["RuntimeArtifact"][];
             command_line: string;
             container_id: string;
             /** Format: int64 */
@@ -132,6 +133,12 @@ export interface components {
             ok: boolean;
             service: string;
         };
+        LangSmithInfo: {
+            enabled: boolean;
+            endpoint?: string | null;
+            project: string;
+            url?: string | null;
+        };
         ReportRequest: {
             /** @description Agent verdict for the run: "pass" or "failed". */
             status: string;
@@ -152,6 +159,13 @@ export interface components {
             container: components["schemas"]["ContainerStateSnapshot"];
             final_reason: string;
         };
+        RuntimeArtifact: {
+            content_type: string;
+            kind: string;
+            name: string;
+            path: string;
+            url?: string | null;
+        };
         StartRequest: {
             command?: string[] | null;
             env?: {
@@ -167,6 +181,7 @@ export interface components {
         StatusResponse: {
             agent_report?: null | components["schemas"]["AgentReport"];
             current?: null | components["schemas"]["ContainerStateSnapshot"];
+            langsmith?: null | components["schemas"]["LangSmithInfo"];
             last_result?: null | components["schemas"]["RuntimeReport"];
             ok: boolean;
         };

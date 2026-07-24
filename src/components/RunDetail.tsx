@@ -29,6 +29,9 @@ export function RunDetail({ runId, onChanged }: { runId: string; onChanged: () =
   const { run, logs, manager } = evidence;
   const snapshot = manager.current ?? manager.last_result?.container ?? null;
   const finalReason = manager.last_result?.final_reason ?? null;
+  const playwrightTrace = evidence.artifacts.find((artifact) => artifact.kind === "playwright-trace");
+  const screenshots = evidence.artifacts.filter((artifact) => artifact.kind === "screenshot");
+  const otherArtifacts = evidence.artifacts.filter((artifact) => artifact.kind !== "playwright-trace" && artifact.kind !== "screenshot");
 
   const decide = async (decision: "pass" | "exception") => {
     try {
@@ -101,6 +104,63 @@ export function RunDetail({ runId, onChanged }: { runId: string; onChanged: () =
         </section>
       )}
 
+      {(playwrightTrace || screenshots.length > 0 || otherArtifacts.length > 0) && (
+        <section>
+          <h2>Artifacts</h2>
+          {playwrightTrace && <PlaywrightTraceArtifact artifact={playwrightTrace} />}
+          {screenshots.length > 0 && (
+            <div className="shots">
+              {screenshots.map((artifact) => {
+                const href = artifact.url ? artifactHref(artifact.url) : null;
+                return href ? (
+                  <a key={artifact.path} href={href} target="_blank" rel="noreferrer">
+                    <img src={href} alt={artifact.name} />
+                    <span>{artifact.name}</span>
+                  </a>
+                ) : (
+                  <span key={artifact.path}>{artifact.path}</span>
+                );
+              })}
+            </div>
+          )}
+          {otherArtifacts.length > 0 && (
+            <ul className="files">
+              {otherArtifacts.map((artifact) => (
+                <li key={artifact.path}>
+                  {artifact.url ? (
+                    <a href={artifactHref(artifact.url)} target="_blank" rel="noreferrer">
+                      {artifact.name} ({artifact.kind})
+                    </a>
+                  ) : (
+                    <span>{artifact.name} ({artifact.kind})</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
+
+      {evidence.langsmith && (
+        <section>
+          <h2>LangSmith</h2>
+          <p className="report">
+            tracing: {evidence.langsmith.enabled ? "enabled" : "disabled"}
+            {"\n"}
+            project: {evidence.langsmith.project}
+            {evidence.langsmith.endpoint ? `\nendpoint: ${evidence.langsmith.endpoint}` : ""}
+            {evidence.langsmith.url ? (
+              <>
+                {"\n"}
+                <a href={evidence.langsmith.url} target="_blank" rel="noreferrer">
+                  Open LangSmith
+                </a>
+              </>
+            ) : null}
+          </p>
+        </section>
+      )}
+
       {logs.length > 0 && (
         <section>
           <h2>Logs</h2>
@@ -139,4 +199,32 @@ export function RunDetail({ runId, onChanged }: { runId: string; onChanged: () =
       )}
     </div>
   );
+}
+
+function PlaywrightTraceArtifact({ artifact }: { artifact: Evidence["artifacts"][number] }) {
+  if (!artifact.url) {
+    return <p className="report">Playwright trace: {artifact.path}</p>;
+  }
+
+  const href = artifactHref(artifact.url);
+  const absoluteHref = typeof window === "undefined" ? href : new URL(href, window.location.origin).href;
+  const viewerHref = `https://trace.playwright.dev/?trace=${encodeURIComponent(absoluteHref)}`;
+
+  return (
+    <p className="report">
+      Playwright trace: {artifact.name}
+      {"\n"}
+      <a href={viewerHref} target="_blank" rel="noreferrer">
+        Open in Playwright trace viewer
+      </a>
+      {" · "}
+      <a href={href} target="_blank" rel="noreferrer">
+        Download trace.zip
+      </a>
+    </p>
+  );
+}
+
+function artifactHref(url: string) {
+  return url.startsWith("/") ? url : `/${url}`;
 }
