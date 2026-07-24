@@ -1,6 +1,15 @@
 import { useCallback, useEffect, useState } from "react";
 import { api, Evidence, Flow, Run } from "./api";
 
+const runStatusLabel: Record<Run["status"], string> = {
+  initializing: "Initializing…",
+  running: "Running",
+  done: "Done",
+  blocked: "Blocked",
+  stopped: "Stopped",
+  failed: "Failed",
+};
+
 export default function App() {
   const [flows, setFlows] = useState<Flow[]>([]);
   const [runs, setRuns] = useState<Run[]>([]);
@@ -145,7 +154,7 @@ function RunList({
           className={`run-item ${selected === run.id ? "active" : ""}`}
           onClick={() => onSelect(run.id)}
         >
-          <span className={`status ${run.status}`}>{run.status}</span>
+          <span className={`status ${run.status}`}>{runStatusLabel[run.status]}</span>
           <span className="run-name">{flowName(run.flow_id)}</span>
           {run.review_decision && <span className={`decision ${run.review_decision}`}>{run.review_decision}</span>}
         </button>
@@ -204,7 +213,7 @@ function RunDetail({ runId, onChanged }: { runId: string; onChanged: () => void 
   return (
     <div className="detail">
       <header>
-        <span className={`status big ${run.status}`}>{run.status}</span>
+        <span className={`status big ${run.status}`}>{runStatusLabel[run.status]}</span>
         {run.confidence != null && (
           <span className="confidence">
             confidence <strong>{run.confidence.toFixed(2)}</strong>
@@ -212,12 +221,16 @@ function RunDetail({ runId, onChanged }: { runId: string; onChanged: () => void 
         )}
         {run.blocked_bucket && <span className="bucket">{run.blocked_bucket.replaceAll("_", " ")}</span>}
         {finalReason && <span className="bucket">{finalReason}</span>}
-        {run.status === "running" && (
+        {(run.status === "running" || run.status === "initializing") && (
           <button className="danger" onClick={() => api.stopRun(run.id).then(onChanged)}>
-            Stop run
+            {run.status === "initializing" ? "Stop startup" : "Stop run"}
           </button>
         )}
       </header>
+
+      {run.status === "initializing" && (
+        <p className="startup-hint">Preparing the agent container. The run will begin when the runtime is ready.</p>
+      )}
 
       {run.report && (
         <section>

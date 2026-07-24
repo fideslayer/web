@@ -14,7 +14,7 @@ export interface Flow {
 export interface Run {
   id: string;
   flow_id: string;
-  status: "running" | "done" | "blocked" | "stopped" | "failed";
+  status: "initializing" | "running" | "done" | "blocked" | "stopped" | "failed";
   confidence: number | null;
   report: string | null;
   blocked_bucket: string | null;
@@ -132,12 +132,13 @@ function describeReport(result: ManagerReport) {
 function inferRunStatus(snapshot?: ManagerContainerSnapshot | null, result?: ManagerReport | null): Run["status"] {
   if (snapshot?.running) return "running";
   if (result?.final_reason === "stopped") return "stopped";
+  if (!snapshot && !result) return "initializing";
 
   const resolved = result?.container ?? snapshot ?? null;
-  if (!resolved) return "done";
+  if (!resolved) return "initializing";
   if (resolved.exit_code === 0) return "done";
   if (resolved.exit_code != null) return "failed";
-  return resolved.status === "created" ? "blocked" : "done";
+  return resolved.status === "created" ? "initializing" : "done";
 }
 
 function mergeFromManager(run: StoredRun, status: ManagerStatusResponse): StoredRun {

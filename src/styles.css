@@ -104,6 +104,10 @@ button:disabled {
   background: #234;
   color: #7db3ff;
 }
+.status.initializing {
+  background: #302b17;
+  color: #f0c96b;
+}
 .status.done {
   background: #14331f;
   color: #63d888;
@@ -147,6 +151,11 @@ button:disabled {
   display: flex;
   align-items: center;
   gap: 16px;
+}
+.startup-hint {
+  color: #f0c96b;
+  font-size: 13px;
+  margin: 16px 0;
 }
 .report {
   background: #12151b;
