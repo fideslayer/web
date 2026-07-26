@@ -106,6 +106,7 @@ export interface components {
     schemas: {
         /** @description Numeric QA score pushed by the agent runtime via the report MCP tool. */
         AgentReport: {
+            answers?: unknown | null;
             reported_at: string;
             /** @description Agent-assigned result score from 0.0 to 1.0. */
             score: number;
@@ -141,6 +142,7 @@ export interface components {
             url?: string | null;
         };
         ReportRequest: {
+            answers?: unknown | null;
             /** @description Agent-assigned result score from 0.0 to 1.0. */
             score: number;
             summary?: string | null;

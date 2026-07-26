@@ -7,6 +7,7 @@ export interface Flow {
   goal: string;
   auth_hint?: string | null;
   success_hint?: string | null;
+  report_template?: Record<string, unknown> | null;
   created_at: string;
 }
 
@@ -18,6 +19,7 @@ export interface Run {
   agent_result: number | null;
   agent_summary: string | null;
   report: string | null;
+  report_answers: unknown | null;
   blocked_bucket: string | null;
   review_decision: "pass" | "exception" | null;
   review_note: string | null;

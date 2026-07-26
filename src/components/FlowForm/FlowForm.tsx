@@ -7,6 +7,7 @@ export function FlowForm({ onCreated }: { onCreated: (flow: Flow) => void }) {
   const [url, setUrl] = useState("");
   const [goal, setGoal] = useState("");
   const [authHint, setAuthHint] = useState("");
+  const [reportTemplate, setReportTemplate] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -17,16 +18,19 @@ export function FlowForm({ onCreated }: { onCreated: (flow: Flow) => void }) {
         setBusy(true);
         setError(null);
         try {
+          const parsedReportTemplate = parseReportTemplate(reportTemplate);
           const flow = await api.createFlow({
             name: name || goal.slice(0, 40),
             target_url: url,
             goal,
             auth_hint: authHint || null,
+            report_template: parsedReportTemplate,
           });
           setName("");
           setUrl("");
           setGoal("");
           setAuthHint("");
+          setReportTemplate("");
           onCreated(flow);
         } catch (err) {
           setError(String(err));
@@ -55,10 +59,29 @@ export function FlowForm({ onCreated }: { onCreated: (flow: Flow) => void }) {
         value={authHint}
         onChange={(e) => setAuthHint(e.target.value)}
       />
+      <textarea
+        placeholder={reportTemplatePlaceholder}
+        value={reportTemplate}
+        rows={6}
+        onChange={(e) => setReportTemplate(e.target.value)}
+      />
       {error && <div className="error">{error}</div>}
       <button disabled={busy} type="submit">
         {busy ? "Starting…" : "Create flow + run agent"}
       </button>
     </form>
   );
+}
+
+const reportTemplatePlaceholder = `Report template JSON (optional), e.g.
+{"questions":[{"id":"login_works","question":"Can the user log in?","answer_type":"boolean"}]}`;
+
+function parseReportTemplate(value: string): Record<string, unknown> | null {
+  const trimmed = value.trim();
+  if (!trimmed) return null;
+  const parsed = JSON.parse(trimmed) as unknown;
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    throw new Error("Report template must be a JSON object");
+  }
+  return parsed as Record<string, unknown>;
 }

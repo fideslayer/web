@@ -32,7 +32,7 @@ export function RunLinks({
 }
 
 export function AgentVerdict({ run }: { run: Run }) {
-  if (run.agent_result === null) return null;
+  if (typeof run.agent_result !== "number") return null;
 
   return (
     <section>
@@ -45,13 +45,14 @@ export function AgentVerdict({ run }: { run: Run }) {
   );
 }
 
-export function AgentReport({ report }: { report: string | null }) {
-  if (!report) return null;
+export function AgentReport({ answers, report }: { answers: unknown | null; report: string | null }) {
+  if (!report && !answers) return null;
 
   return (
     <section>
       <h2>Agent report</h2>
-      <p className="report">{report}</p>
+      {report && <p className="report">{report}</p>}
+      {Boolean(answers) && <pre className="report report-json">{JSON.stringify(answers, null, 2)}</pre>}
     </section>
   );
 }

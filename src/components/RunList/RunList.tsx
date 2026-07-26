@@ -50,7 +50,9 @@ export function RunList({
         >
           <span className={`status ${run.status}`}>{runStatusLabel[run.status]}</span>
           <span className="run-name">{flowName(run.flow_id)}</span>
-          {run.agent_result !== null && <span className="decision agent-score">agent {run.agent_result.toFixed(2)}</span>}
+          {typeof run.agent_result === "number" && (
+            <span className="decision agent-score">agent {run.agent_result.toFixed(2)}</span>
+          )}
           {run.review_decision && <span className={`decision ${run.review_decision}`}>{run.review_decision}</span>}
           {run.archived_at && <span className="archive-badge">archived</span>}
         </a>
