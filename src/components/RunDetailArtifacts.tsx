@@ -52,21 +52,28 @@ function PlaywrightTraceArtifact({ artifact }: { artifact: Evidence["artifacts"]
   const viewerHref = playwrightViewerHref(artifact.url);
 
   return (
-    <p className="report">
-      Playwright trace: {artifact.name}
-      {"\n"}
-      <a href={viewerHref} target="_blank" rel="noreferrer">
-        Open in Playwright trace viewer
-      </a>
-      {" · "}
-      <a href={href} target="_blank" rel="noreferrer">
-        Download trace.zip
-      </a>
-    </p>
+    <div className="trace-artifact">
+      <p className="report">
+        Playwright trace: {artifact.name}
+        {"\n"}
+        <a href={viewerHref} target="_blank" rel="noreferrer">
+          Open in Playwright trace viewer
+        </a>
+        {" · "}
+        <a href={href} target="_blank" rel="noreferrer">
+          Download trace.zip
+        </a>
+      </p>
+      <div className="trace-viewer-frame">
+        <iframe title={`Playwright trace viewer: ${artifact.name}`} src={viewerHref} loading="lazy" />
+      </div>
+    </div>
   );
 }
 
 function artifactHref(url: string) {
+  if (url.startsWith("http://") || url.startsWith("https://")) return url;
+
   return url.startsWith("/") ? url : `/${url}`;
 }
 
@@ -74,4 +81,8 @@ export function playwrightViewerHref(url: string) {
   const href = artifactHref(url);
   const absoluteHref = typeof window === "undefined" ? href : new URL(href, window.location.origin).href;
   return `https://trace.playwright.dev/?trace=${encodeURIComponent(absoluteHref)}`;
+}
+
+export function isLangSmithTraceUrl(url: string) {
+  return url.includes("/r/") || url.includes("/traces/");
 }

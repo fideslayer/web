@@ -184,6 +184,11 @@ button:disabled {
   padding: 8px 12px;
   text-decoration: none;
 }
+.quick-links .pending-link {
+  color: #9aa3b2;
+  font-size: 13px;
+  padding: 8px 0;
+}
 .quick-links a:hover {
   background: #1a1e26;
 }
@@ -214,6 +219,25 @@ button:disabled {
 .files a {
   color: #7db3ff;
   font-size: 13px;
+}
+.trace-artifact {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.trace-viewer-frame {
+  background: #fff;
+  border: 1px solid #262a33;
+  border-radius: 10px;
+  height: min(70vh, 760px);
+  min-height: 520px;
+  overflow: hidden;
+}
+.trace-viewer-frame iframe {
+  border: 0;
+  display: block;
+  height: 100%;
+  width: 100%;
 }
 .review textarea {
   width: 100%;

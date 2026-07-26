@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { api } from "../api";
 import type { Evidence } from "../api";
 import { runStatusLabel } from "../runStatus";
-import { playwrightViewerHref, RunArtifacts } from "./RunDetailArtifacts";
+import { isLangSmithTraceUrl, playwrightViewerHref, RunArtifacts } from "./RunDetailArtifacts";
 
 export function RunDetail({ runId, onChanged }: { runId: string; onChanged: () => void }) {
   const [evidence, setEvidence] = useState<Evidence | null>(null);
@@ -32,6 +32,8 @@ export function RunDetail({ runId, onChanged }: { runId: string; onChanged: () =
   const finalReason = manager.last_result?.final_reason ?? null;
   const playwrightTrace = evidence.artifacts.find((artifact) => artifact.kind === "playwright-trace");
   const playwrightTraceViewerHref = playwrightTrace?.url ? playwrightViewerHref(playwrightTrace.url) : null;
+  const langsmithTraceHref = evidence.langsmith?.url && isLangSmithTraceUrl(evidence.langsmith.url) ? evidence.langsmith.url : null;
+  const langsmithTracePending = Boolean(evidence.langsmith?.url && !langsmithTraceHref);
 
   const decide = async (decision: "pass" | "exception") => {
     try {
@@ -66,15 +68,16 @@ export function RunDetail({ runId, onChanged }: { runId: string; onChanged: () =
         <p className="startup-hint">Preparing the agent container. The run will begin when the runtime is ready.</p>
       )}
 
-      {(evidence.langsmith?.url || playwrightTraceViewerHref) && (
+      {(langsmithTraceHref || langsmithTracePending || playwrightTraceViewerHref) && (
         <section>
           <h2>Run links</h2>
           <div className="quick-links">
-            {evidence.langsmith?.url && (
-              <a href={evidence.langsmith.url} target="_blank" rel="noreferrer">
-                Open LangSmith
+            {langsmithTraceHref && (
+              <a href={langsmithTraceHref} target="_blank" rel="noreferrer">
+                Open LangSmith trace
               </a>
             )}
+            {langsmithTracePending && <span className="pending-link">LangSmith trace pending</span>}
             {playwrightTraceViewerHref && (
               <a href={playwrightTraceViewerHref} target="_blank" rel="noreferrer">
                 Open Playwright trace
@@ -132,13 +135,15 @@ export function RunDetail({ runId, onChanged }: { runId: string; onChanged: () =
             {"\n"}
             project: {evidence.langsmith.project}
             {evidence.langsmith.endpoint ? `\nendpoint: ${evidence.langsmith.endpoint}` : ""}
-            {evidence.langsmith.url ? (
+            {langsmithTraceHref ? (
               <>
                 {"\n"}
-                <a href={evidence.langsmith.url} target="_blank" rel="noreferrer">
-                  Open LangSmith
+                <a href={langsmithTraceHref} target="_blank" rel="noreferrer">
+                  Open LangSmith trace
                 </a>
               </>
+            ) : evidence.langsmith.url ? (
+              <>\ntrace link pending; refresh after the run posts to LangSmith</>
             ) : null}
           </p>
         </section>
