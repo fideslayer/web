@@ -24,6 +24,7 @@ export interface Run {
   created_at: string;
   finished_at: string | null;
   reviewed_at: string | null;
+  archived_at: string | null;
 }
 
 export type ManagerContainerSnapshot = components["schemas"]["ContainerStateSnapshot"];

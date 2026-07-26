@@ -4,26 +4,44 @@ import { runStatusLabel } from "../runStatus";
 export function RunList({
   flows,
   runs,
+  showArchived,
   selected,
   onSelect,
+  onShowArchivedChange,
   onStart,
 }: {
   flows: Flow[];
   runs: Run[];
+  showArchived: boolean;
   selected: string | null;
   onSelect: (id: string) => void;
+  onShowArchivedChange: (showArchived: boolean) => void;
   onStart: (flowId: string) => void;
 }) {
   const flowName = (id: string) => flows.find((f) => f.id === id)?.name ?? id.slice(0, 8);
+  const archivedCount = runs.filter((run) => run.archived_at).length;
+  const visibleRuns = showArchived ? runs : runs.filter((run) => !run.archived_at);
   return (
     <div className="runs">
-      <h2>Runs</h2>
-      {runs.length === 0 && <p className="muted">No runs yet.</p>}
-      {runs.map((run) => (
+      <div className="section-heading">
+        <h2>Runs</h2>
+        {archivedCount > 0 && (
+          <label className="archive-toggle">
+            <input
+              checked={showArchived}
+              type="checkbox"
+              onChange={(event) => onShowArchivedChange(event.target.checked)}
+            />
+            Show archived ({archivedCount})
+          </label>
+        )}
+      </div>
+      {visibleRuns.length === 0 && <p className="muted">{runs.length === 0 ? "No runs yet." : "No active runs."}</p>}
+      {visibleRuns.map((run) => (
         <a
           key={run.id}
           href={runPath(run.id)}
-          className={`run-item ${selected === run.id ? "active" : ""}`}
+          className={`run-item ${selected === run.id ? "active" : ""} ${run.archived_at ? "archived" : ""}`}
           onClick={(event) => {
             if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
             event.preventDefault();
@@ -34,6 +52,7 @@ export function RunList({
           <span className="run-name">{flowName(run.flow_id)}</span>
           {run.agent_result && <span className={`decision ${run.agent_result}`}>{run.agent_result}</span>}
           {run.review_decision && <span className={`decision ${run.review_decision}`}>{run.review_decision}</span>}
+          {run.archived_at && <span className="archive-badge">archived</span>}
         </a>
       ))}
       {flows.length > 0 && (

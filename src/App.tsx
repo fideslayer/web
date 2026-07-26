@@ -9,6 +9,7 @@ export default function App() {
   const [flows, setFlows] = useState<Flow[]>([]);
   const [runs, setRuns] = useState<Run[]>([]);
   const [selectedRun, setSelectedRun] = useState<string | null>(() => runIdFromLocation());
+  const [showArchivedRuns, setShowArchivedRuns] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const refresh = useCallback(async () => {
@@ -59,8 +60,10 @@ export default function App() {
         <RunList
           flows={flows}
           runs={runs}
+          showArchived={showArchivedRuns}
           selected={selectedRun}
           onSelect={selectRun}
+          onShowArchivedChange={setShowArchivedRuns}
           onStart={async (flowId) => {
             const run = await api.startRun(flowId);
             selectRun(run.id);

@@ -47,4 +47,8 @@ export const api = {
       method: "POST",
       body: JSON.stringify({ decision, note }),
     }),
+
+  archiveRun: (runId: string) => request<Run>(`/api/runs/${runId}/archive`, { method: "POST" }),
+
+  unarchiveRun: (runId: string) => request<Run>(`/api/runs/${runId}/unarchive`, { method: "POST" }),
 };

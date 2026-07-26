@@ -47,6 +47,16 @@ export function RunDetail({ runId, onChanged }: { runId: string; onChanged: () =
     }
   };
 
+  const setArchived = async (archive: boolean) => {
+    try {
+      await (archive ? api.archiveRun(run.id) : api.unarchiveRun(run.id));
+      await load();
+      onChanged();
+    } catch (e) {
+      setError(String(e));
+    }
+  };
+
   return (
     <div className="detail">
       <header>
@@ -64,14 +74,13 @@ export function RunDetail({ runId, onChanged }: { runId: string; onChanged: () =
             {run.status === "initializing" ? "Stop startup" : "Stop run"}
           </button>
         )}
+        <button className="secondary" onClick={() => setArchived(!run.archived_at)}>{run.archived_at ? "Restore run" : "Archive run"}</button>
       </header>
-
+      {run.archived_at && <p className="archived-note">Archived at {run.archived_at}</p>}
       {run.status === "initializing" && (
         <p className="startup-hint">Preparing the agent container. The run will begin when the runtime is ready.</p>
       )}
-
       <RunRuntimeFailure failure={runtimeFailure} />
-
       {(langsmithTraceHref || langsmithTracePending || playwrightTraceViewerHref) && (
         <section>
           <h2>Run links</h2>
@@ -90,7 +99,6 @@ export function RunDetail({ runId, onChanged }: { runId: string; onChanged: () =
           </div>
         </section>
       )}
-
       {run.agent_result && (
         <section>
           <h2>Agent verdict</h2>
@@ -100,14 +108,12 @@ export function RunDetail({ runId, onChanged }: { runId: string; onChanged: () =
           </p>
         </section>
       )}
-
       {run.report && (
         <section>
           <h2>Agent report</h2>
           <p className="report">{run.report}</p>
         </section>
       )}
-
       {snapshot && (
         <section>
           <h2>Container snapshot</h2>
@@ -128,9 +134,8 @@ export function RunDetail({ runId, onChanged }: { runId: string; onChanged: () =
           </p>
         </section>
       )}
-
       <RunArtifacts artifacts={evidence.artifacts} missingPlaywrightTraceReason={runtimeFailure?.browser_trace_reason} />
-
+      <RunArtifacts artifacts={evidence.artifacts} missingPlaywrightTraceReason={runtimeFailure?.browser_trace_reason} />
       {evidence.langsmith && (
         <section>
           <h2>LangSmith</h2>

@@ -84,6 +84,9 @@ button:disabled {
 .run-item.active {
   background: #1f2530;
 }
+.run-item.archived {
+  opacity: 0.65;
+}
 .run-name {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -140,6 +143,12 @@ button:disabled {
   background: #3a1a1a;
   color: #ff8f8f;
 }
+.archive-badge {
+  color: #9aa3b2;
+  font-size: 11px;
+  margin-left: auto;
+  text-transform: uppercase;
+}
 .confidence {
   color: #9aa3b2;
   font-size: 14px;
@@ -156,6 +165,28 @@ button:disabled {
   display: flex;
   align-items: center;
   gap: 16px;
+  flex-wrap: wrap;
+}
+.section-heading {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+.archive-toggle {
+  align-items: center;
+  color: #9aa3b2;
+  display: flex;
+  font-size: 12px;
+  gap: 6px;
+}
+.archive-toggle input {
+  accent-color: #3563e9;
+}
+.archived-note {
+  color: #9aa3b2;
+  font-size: 13px;
+  margin: 12px 0;
 }
 .startup-hint {
   color: #f0c96b;
@@ -259,6 +290,9 @@ button.pass {
 }
 button.exception {
   background: #8a6d1a;
+}
+button.secondary {
+  background: #2c313c;
 }
 button.danger {
   background: #8a2a2a;
