@@ -80,7 +80,12 @@ function PlaywrightTraceArtifact({ artifact }: { artifact: Evidence["artifacts"]
         </a>
       </p>
       <div className="trace-viewer-frame">
-        <iframe title={`Playwright trace viewer: ${artifact.name}`} src={viewerHref} loading="lazy" />
+        <iframe
+          title={`Playwright trace viewer: ${artifact.name}`}
+          src={viewerHref}
+          loading="lazy"
+          referrerPolicy="no-referrer"
+        />
       </div>
     </div>
   );
