@@ -162,6 +162,11 @@ button:disabled {
   font-size: 13px;
   margin: 16px 0;
 }
+.failure-card .report {
+  background: #1f1111;
+  border-color: #5a2424;
+  color: #ffd0d0;
+}
 .report {
   background: #12151b;
   border: 1px solid #262a33;

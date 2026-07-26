@@ -3,6 +3,7 @@ import { api } from "../api";
 import type { Evidence } from "../api";
 import { runStatusLabel } from "../runStatus";
 import { isLangSmithTraceUrl, playwrightViewerHref, RunArtifacts } from "./RunDetailArtifacts";
+import { RunRuntimeFailure } from "./RunRuntimeFailure";
 
 export function RunDetail({ runId, onChanged }: { runId: string; onChanged: () => void }) {
   const [evidence, setEvidence] = useState<Evidence | null>(null);
@@ -30,6 +31,7 @@ export function RunDetail({ runId, onChanged }: { runId: string; onChanged: () =
   const { run, logs, manager } = evidence;
   const snapshot = manager.current ?? manager.last_result?.container ?? null;
   const finalReason = manager.last_result?.final_reason ?? null;
+  const runtimeFailure = manager.last_result?.failure ?? null;
   const playwrightTrace = evidence.artifacts.find((artifact) => artifact.kind === "playwright-trace");
   const playwrightTraceViewerHref = playwrightTrace?.url ? playwrightViewerHref(playwrightTrace.url) : null;
   const langsmithTraceHref = evidence.langsmith?.url && isLangSmithTraceUrl(evidence.langsmith.url) ? evidence.langsmith.url : null;
@@ -67,6 +69,8 @@ export function RunDetail({ runId, onChanged }: { runId: string; onChanged: () =
       {run.status === "initializing" && (
         <p className="startup-hint">Preparing the agent container. The run will begin when the runtime is ready.</p>
       )}
+
+      <RunRuntimeFailure failure={runtimeFailure} />
 
       {(langsmithTraceHref || langsmithTracePending || playwrightTraceViewerHref) && (
         <section>
@@ -125,7 +129,7 @@ export function RunDetail({ runId, onChanged }: { runId: string; onChanged: () =
         </section>
       )}
 
-      <RunArtifacts artifacts={evidence.artifacts} />
+      <RunArtifacts artifacts={evidence.artifacts} missingPlaywrightTraceReason={runtimeFailure?.browser_trace_reason} />
 
       {evidence.langsmith && (
         <section>

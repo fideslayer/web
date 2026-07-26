@@ -1,16 +1,31 @@
 import type { Evidence } from "../api";
 
-export function RunArtifacts({ artifacts }: { artifacts: Evidence["artifacts"] }) {
+export function RunArtifacts({
+  artifacts,
+  missingPlaywrightTraceReason,
+}: {
+  artifacts: Evidence["artifacts"];
+  missingPlaywrightTraceReason?: string | null;
+}) {
   const playwrightTrace = artifacts.find((artifact) => artifact.kind === "playwright-trace");
   const screenshots = artifacts.filter((artifact) => artifact.kind === "screenshot");
   const otherArtifacts = artifacts.filter((artifact) => artifact.kind !== "playwright-trace" && artifact.kind !== "screenshot");
 
-  if (!playwrightTrace && screenshots.length === 0 && otherArtifacts.length === 0) return null;
+  if (!playwrightTrace && screenshots.length === 0 && otherArtifacts.length === 0 && !missingPlaywrightTraceReason) {
+    return null;
+  }
 
   return (
     <section>
       <h2>Artifacts</h2>
       {playwrightTrace && <PlaywrightTraceArtifact artifact={playwrightTrace} />}
+      {!playwrightTrace && missingPlaywrightTraceReason && (
+        <p className="report">
+          Native Playwright trace: missing
+          {"\n"}
+          {missingPlaywrightTraceReason}
+        </p>
+      )}
       {screenshots.length > 0 && (
         <div className="shots">
           {screenshots.map((artifact) => {

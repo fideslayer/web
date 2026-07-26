@@ -157,7 +157,14 @@ export interface components {
         };
         RuntimeReport: {
             container: components["schemas"]["ContainerStateSnapshot"];
+            failure?: components["schemas"]["RuntimeFailure"] | null;
             final_reason: string;
+        };
+        RuntimeFailure: {
+            browser_trace_reason?: string | null;
+            category: string;
+            evidence?: string | null;
+            reason: string;
         };
         RuntimeArtifact: {
             content_type: string;
