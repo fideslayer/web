@@ -15,7 +15,7 @@ export interface Run {
   flow_id: string;
   status: "initializing" | "running" | "done" | "blocked" | "stopped" | "failed";
   confidence: number | null;
-  agent_result: "pass" | "failed" | null;
+  agent_result: number | null;
   agent_summary: string | null;
   report: string | null;
   blocked_bucket: string | null;

@@ -104,10 +104,11 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
-        /** @description Pass/failed verdict pushed by the agent runtime via the report MCP tool. */
+        /** @description Numeric QA score pushed by the agent runtime via the report MCP tool. */
         AgentReport: {
             reported_at: string;
-            status: string;
+            /** @description Agent-assigned result score from 0.0 to 1.0. */
+            score: number;
             summary?: string | null;
         };
         ContainerStateSnapshot: {
@@ -140,8 +141,8 @@ export interface components {
             url?: string | null;
         };
         ReportRequest: {
-            /** @description Agent verdict for the run: "pass" or "failed". */
-            status: string;
+            /** @description Agent-assigned result score from 0.0 to 1.0. */
+            score: number;
             summary?: string | null;
         };
         ReportResponse: {
@@ -242,7 +243,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Agent verdict recorded */
+            /** @description Agent score recorded */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -251,7 +252,7 @@ export interface operations {
                     "application/json": components["schemas"]["ReportResponse"];
                 };
             };
-            /** @description Invalid verdict */
+            /** @description Invalid score */
             400: {
                 headers: {
                     [name: string]: unknown;

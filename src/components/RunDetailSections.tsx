@@ -32,13 +32,13 @@ export function RunLinks({
 }
 
 export function AgentVerdict({ run }: { run: Run }) {
-  if (!run.agent_result) return null;
+  if (run.agent_result === null) return null;
 
   return (
     <section>
-      <h2>Agent verdict</h2>
+      <h2>Agent result</h2>
       <p>
-        The agent reported <span className={`decision ${run.agent_result}`}>{run.agent_result}</span>
+        The agent scored <span className="decision agent-score">{run.agent_result.toFixed(2)}</span>
         {run.agent_summary && <> — “{run.agent_summary}”</>}
       </p>
     </section>

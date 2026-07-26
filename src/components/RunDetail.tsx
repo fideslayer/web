@@ -75,7 +75,7 @@ export function RunDetail({ runId, onChanged }: { runId: string; onChanged: () =
             confidence <strong>{run.confidence.toFixed(2)}</strong>
           </span>
         )}
-        {run.agent_result && <span className={`decision ${run.agent_result}`}>agent: {run.agent_result}</span>}
+        {run.agent_result !== null && <span className="decision agent-score">agent: {run.agent_result.toFixed(2)}</span>}
         {run.blocked_bucket && <span className="bucket">{run.blocked_bucket.replaceAll("_", " ")}</span>}
         {finalReason && <span className="bucket">{finalReason}</span>}
         <StopRunButton run={run} onChanged={onChanged} />
