@@ -1,0 +1,24 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { runs } from "../stories/mockData";
+import { HumanReview, StopRunButton } from "./RunDetailActions";
+
+const meta = {
+  title: "Components/RunDetailActions",
+} satisfies Meta;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const HumanReviewPending: Story = {
+  render: () => (
+    <HumanReview note="Needs QA lead confirmation." run={runs[2]} setNote={() => undefined} onDecide={() => undefined} />
+  ),
+};
+
+export const HumanReviewCompleted: Story = {
+  render: () => <HumanReview note="" run={runs[1]} setNote={() => undefined} onDecide={() => undefined} />,
+};
+
+export const StopRunButtonRunning: Story = {
+  render: () => <StopRunButton run={runs[0]} onChanged={() => undefined} />,
+};
