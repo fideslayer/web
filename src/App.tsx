@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
 import { api } from "./api";
 import type { Flow, Run } from "./api";
-import { FlowForm } from "./components/FlowForm/FlowForm";
-import { RunDetail } from "./components/RunDetail/RunDetail";
-import { RunList } from "./components/RunList/RunList";
+import { FlowForm } from "./components/FlowForm";
+import { RunDetail } from "./components/RunDetail";
+import { RunList } from "./components/RunList";
 
 export default function App() {
   const [flows, setFlows] = useState<Flow[]>([]);

@@ -2,9 +2,9 @@ import { useCallback, useEffect, useState } from "react";
 import { api } from "../../api";
 import type { Evidence } from "../../api";
 import { runStatusLabel } from "../../runStatus";
-import { HumanReview, StopRunButton } from "../RunDetailActions/RunDetailActions";
-import { isLangSmithTraceUrl, playwrightViewerHref, RunArtifacts } from "../RunDetailArtifacts/RunDetailArtifacts";
-import { RunRuntimeFailure } from "../RunRuntimeFailure/RunRuntimeFailure";
+import { HumanReview, StopRunButton } from "../RunDetailActions";
+import { isLangSmithTraceUrl, playwrightViewerHref, RunArtifacts } from "../RunDetailArtifacts";
+import { RunRuntimeFailure } from "../RunRuntimeFailure";
 import {
   AgentReport,
   AgentVerdict,
@@ -12,7 +12,7 @@ import {
   LangSmithSection,
   LogsSection,
   RunLinks,
-} from "../RunDetailSections/RunDetailSections";
+} from "../RunDetailSections";
 
 export function RunDetail({ runId, onChanged }: { runId: string; onChanged: () => void }) {
   const [evidence, setEvidence] = useState<Evidence | null>(null);
