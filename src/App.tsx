@@ -8,7 +8,7 @@ import { RunList } from "./components/RunList";
 export default function App() {
   const [flows, setFlows] = useState<Flow[]>([]);
   const [runs, setRuns] = useState<Run[]>([]);
-  const [selectedRun, setSelectedRun] = useState<string | null>(null);
+  const [selectedRun, setSelectedRun] = useState<string | null>(() => runIdFromLocation());
   const [error, setError] = useState<string | null>(null);
 
   const refresh = useCallback(async () => {
@@ -28,6 +28,21 @@ export default function App() {
     return () => clearInterval(t);
   }, [refresh]);
 
+  useEffect(() => {
+    const onPopState = () => setSelectedRun(runIdFromLocation());
+    globalThis.addEventListener("popstate", onPopState);
+    return () => {
+      globalThis.removeEventListener("popstate", onPopState);
+    };
+  }, []);
+
+  const selectRun = useCallback((runId: string) => {
+    setSelectedRun(runId);
+    if (globalThis.location.pathname !== runPath(runId)) {
+      globalThis.history.pushState(null, "", runPath(runId));
+    }
+  }, []);
+
   return (
     <div className="layout">
       <aside>
@@ -37,7 +52,7 @@ export default function App() {
         <FlowForm
           onCreated={async (flow) => {
             const run = await api.startRun(flow.id);
-            setSelectedRun(run.id);
+            selectRun(run.id);
             refresh();
           }}
         />
@@ -45,10 +60,10 @@ export default function App() {
           flows={flows}
           runs={runs}
           selected={selectedRun}
-          onSelect={setSelectedRun}
+          onSelect={selectRun}
           onStart={async (flowId) => {
             const run = await api.startRun(flowId);
-            setSelectedRun(run.id);
+            selectRun(run.id);
             refresh();
           }}
         />
@@ -62,4 +77,13 @@ export default function App() {
       </main>
     </div>
   );
+}
+
+function runIdFromLocation() {
+  const match = /^\/runs\/(?<runId>[^/]+)\/?$/.exec(globalThis.location.pathname);
+  return match?.groups?.runId ? decodeURIComponent(match.groups.runId) : null;
+}
+
+function runPath(runId: string) {
+  return `/runs/${encodeURIComponent(runId)}`;
 }

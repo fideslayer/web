@@ -20,16 +20,21 @@ export function RunList({
       <h2>Runs</h2>
       {runs.length === 0 && <p className="muted">No runs yet.</p>}
       {runs.map((run) => (
-        <button
+        <a
           key={run.id}
+          href={runPath(run.id)}
           className={`run-item ${selected === run.id ? "active" : ""}`}
-          onClick={() => onSelect(run.id)}
+          onClick={(event) => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+            event.preventDefault();
+            onSelect(run.id);
+          }}
         >
           <span className={`status ${run.status}`}>{runStatusLabel[run.status]}</span>
           <span className="run-name">{flowName(run.flow_id)}</span>
           {run.agent_result && <span className={`decision ${run.agent_result}`}>{run.agent_result}</span>}
           {run.review_decision && <span className={`decision ${run.review_decision}`}>{run.review_decision}</span>}
-        </button>
+        </a>
       ))}
       {flows.length > 0 && (
         <div className="rerun">
@@ -43,4 +48,8 @@ export function RunList({
       )}
     </div>
   );
+}
+
+function runPath(runId: string) {
+  return `/runs/${encodeURIComponent(runId)}`;
 }

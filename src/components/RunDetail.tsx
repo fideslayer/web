@@ -30,6 +30,7 @@ export function RunDetail({ runId, onChanged }: { runId: string; onChanged: () =
   const snapshot = manager.current ?? manager.last_result?.container ?? null;
   const finalReason = manager.last_result?.final_reason ?? null;
   const playwrightTrace = evidence.artifacts.find((artifact) => artifact.kind === "playwright-trace");
+  const playwrightTraceViewerHref = playwrightTrace?.url ? playwrightViewerHref(playwrightTrace.url) : null;
   const screenshots = evidence.artifacts.filter((artifact) => artifact.kind === "screenshot");
   const otherArtifacts = evidence.artifacts.filter((artifact) => artifact.kind !== "playwright-trace" && artifact.kind !== "screenshot");
 
@@ -64,6 +65,24 @@ export function RunDetail({ runId, onChanged }: { runId: string; onChanged: () =
 
       {run.status === "initializing" && (
         <p className="startup-hint">Preparing the agent container. The run will begin when the runtime is ready.</p>
+      )}
+
+      {(evidence.langsmith?.url || playwrightTraceViewerHref) && (
+        <section>
+          <h2>Run links</h2>
+          <div className="quick-links">
+            {evidence.langsmith?.url && (
+              <a href={evidence.langsmith.url} target="_blank" rel="noreferrer">
+                Open LangSmith
+              </a>
+            )}
+            {playwrightTraceViewerHref && (
+              <a href={playwrightTraceViewerHref} target="_blank" rel="noreferrer">
+                Open Playwright trace
+              </a>
+            )}
+          </div>
+        </section>
       )}
 
       {run.agent_result && (
@@ -207,8 +226,7 @@ function PlaywrightTraceArtifact({ artifact }: { artifact: Evidence["artifacts"]
   }
 
   const href = artifactHref(artifact.url);
-  const absoluteHref = typeof window === "undefined" ? href : new URL(href, window.location.origin).href;
-  const viewerHref = `https://trace.playwright.dev/?trace=${encodeURIComponent(absoluteHref)}`;
+  const viewerHref = playwrightViewerHref(artifact.url);
 
   return (
     <p className="report">
@@ -227,4 +245,10 @@ function PlaywrightTraceArtifact({ artifact }: { artifact: Evidence["artifacts"]
 
 function artifactHref(url: string) {
   return url.startsWith("/") ? url : `/${url}`;
+}
+
+function playwrightViewerHref(url: string) {
+  const href = artifactHref(url);
+  const absoluteHref = typeof window === "undefined" ? href : new URL(href, window.location.origin).href;
+  return `https://trace.playwright.dev/?trace=${encodeURIComponent(absoluteHref)}`;
 }

@@ -73,6 +73,7 @@ button:disabled {
   text-align: left;
   background: transparent;
   color: inherit;
+  text-decoration: none;
   padding: 8px;
   border-radius: 6px;
   margin-bottom: 2px;
@@ -169,6 +170,22 @@ button:disabled {
   line-height: 1.5;
   white-space: pre-wrap;
   max-width: 760px;
+}
+.quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.quick-links a {
+  border: 1px solid #2c313c;
+  border-radius: 999px;
+  color: #7db3ff;
+  font-size: 13px;
+  padding: 8px 12px;
+  text-decoration: none;
+}
+.quick-links a:hover {
+  background: #1a1e26;
 }
 .shots {
   display: flex;
