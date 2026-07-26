@@ -2,11 +2,11 @@
 
 rules:
   - pattern: "**/*.tsx"
-    warn: 300
-    error: 300
+    warn: 200
+    error: 200
   - pattern: "**/*.ts"
-    warn: 300
-    error: 300
+    warn: 200
+    error: 200
 
 exclude:
   - "dist/**"

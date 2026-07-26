@@ -1,0 +1,77 @@
+import type { Evidence } from "../api";
+
+export function RunArtifacts({ artifacts }: { artifacts: Evidence["artifacts"] }) {
+  const playwrightTrace = artifacts.find((artifact) => artifact.kind === "playwright-trace");
+  const screenshots = artifacts.filter((artifact) => artifact.kind === "screenshot");
+  const otherArtifacts = artifacts.filter((artifact) => artifact.kind !== "playwright-trace" && artifact.kind !== "screenshot");
+
+  if (!playwrightTrace && screenshots.length === 0 && otherArtifacts.length === 0) return null;
+
+  return (
+    <section>
+      <h2>Artifacts</h2>
+      {playwrightTrace && <PlaywrightTraceArtifact artifact={playwrightTrace} />}
+      {screenshots.length > 0 && (
+        <div className="shots">
+          {screenshots.map((artifact) => {
+            const href = artifact.url ? artifactHref(artifact.url) : null;
+            return href ? (
+              <a key={artifact.path} href={href} target="_blank" rel="noreferrer">
+                <img src={href} alt={artifact.name} />
+                <span>{artifact.name}</span>
+              </a>
+            ) : (
+              <span key={artifact.path}>{artifact.path}</span>
+            );
+          })}
+        </div>
+      )}
+      {otherArtifacts.length > 0 && (
+        <ul className="files">
+          {otherArtifacts.map((artifact) => (
+            <li key={artifact.path}>
+              {artifact.url ? (
+                <a href={artifactHref(artifact.url)} target="_blank" rel="noreferrer">
+                  {artifact.name} ({artifact.kind})
+                </a>
+              ) : (
+                <span>{artifact.name} ({artifact.kind})</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+function PlaywrightTraceArtifact({ artifact }: { artifact: Evidence["artifacts"][number] }) {
+  if (!artifact.url) return <p className="report">Playwright trace: {artifact.path}</p>;
+
+  const href = artifactHref(artifact.url);
+  const viewerHref = playwrightViewerHref(artifact.url);
+
+  return (
+    <p className="report">
+      Playwright trace: {artifact.name}
+      {"\n"}
+      <a href={viewerHref} target="_blank" rel="noreferrer">
+        Open in Playwright trace viewer
+      </a>
+      {" · "}
+      <a href={href} target="_blank" rel="noreferrer">
+        Download trace.zip
+      </a>
+    </p>
+  );
+}
+
+function artifactHref(url: string) {
+  return url.startsWith("/") ? url : `/${url}`;
+}
+
+export function playwrightViewerHref(url: string) {
+  const href = artifactHref(url);
+  const absoluteHref = typeof window === "undefined" ? href : new URL(href, window.location.origin).href;
+  return `https://trace.playwright.dev/?trace=${encodeURIComponent(absoluteHref)}`;
+}
