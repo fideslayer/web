@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { runs } from "../stories/mockData";
+import { runs } from "../../stories/mockData";
 import { HumanReview, StopRunButton } from "./RunDetailActions";
 
 const meta = {

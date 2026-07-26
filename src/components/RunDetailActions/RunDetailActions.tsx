@@ -1,5 +1,5 @@
-import { api } from "../api";
-import type { Run } from "../api";
+import { api } from "../../api";
+import type { Run } from "../../api";
 
 export function HumanReview({
   note,

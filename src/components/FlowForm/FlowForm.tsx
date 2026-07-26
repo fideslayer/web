@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { api } from "../api";
-import type { Flow } from "../api";
+import { api } from "../../api";
+import type { Flow } from "../../api";
 
 export function FlowForm({ onCreated }: { onCreated: (flow: Flow) => void }) {
   const [name, setName] = useState("");

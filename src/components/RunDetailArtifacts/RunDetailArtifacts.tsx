@@ -1,4 +1,4 @@
-import type { Evidence } from "../api";
+import type { Evidence } from "../../api";
 
 export function RunArtifacts({
   artifacts,

@@ -1,5 +1,5 @@
-import type { Flow, Run } from "../api";
-import { runStatusLabel } from "../runStatus";
+import type { Flow, Run } from "../../api";
+import { runStatusLabel } from "../../runStatus";
 
 export function RunList({
   flows,

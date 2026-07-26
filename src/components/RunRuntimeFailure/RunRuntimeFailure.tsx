@@ -1,4 +1,4 @@
-import type { Evidence } from "../api";
+import type { Evidence } from "../../api";
 
 type RuntimeFailure = NonNullable<Evidence["manager"]["last_result"]>["failure"];
 

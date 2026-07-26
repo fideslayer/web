@@ -1,4 +1,4 @@
-import type { Evidence, Run } from "../api";
+import type { Evidence, Run } from "../../api";
 
 export function RunLinks({
   langsmithTraceHref,
