@@ -44,11 +44,20 @@ export interface Evidence {
   run: Run;
   logs: string[];
   artifacts: ManagerRuntimeArtifact[];
+  artifact_summary: EvidenceArtifactSummary[];
   langsmith: ManagerLangSmithInfo | null;
   manager: {
     current: ManagerContainerSnapshot | null;
     last_result: ManagerReport | null;
   };
+}
+
+export interface EvidenceArtifactSummary {
+  kind: string;
+  label: string;
+  status: "ready" | "missing";
+  url: string | null;
+  reason: string | null;
 }
 
 export type StoredRun = Run & {

@@ -9,6 +9,7 @@ import {
   AgentReport,
   AgentVerdict,
   ContainerSnapshot,
+  EvidenceCaptureSummary,
   LangSmithSection,
   LogsSection,
   RunLinks,
@@ -98,6 +99,7 @@ export function RunDetail({ runId, onChanged }: { runId: string; onChanged: () =
       <AgentVerdict run={run} />
       <AgentReport answers={run.report_answers} report={run.report} />
       <ContainerSnapshot snapshot={snapshot} />
+      <EvidenceCaptureSummary summary={evidence.artifact_summary} />
 
       <RunArtifacts artifacts={evidence.artifacts} missingPlaywrightTraceReason={runtimeFailure?.browser_trace_reason} />
       <LangSmithSection langsmith={evidence.langsmith} langsmithTraceHref={langsmithTraceHref} />
