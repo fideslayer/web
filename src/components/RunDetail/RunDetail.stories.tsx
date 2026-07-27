@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { evidence, partialEvidence } from "../../stories/mockData";
+import { evidence } from "../../stories/mockData";
+import { partialEvidence } from "../../stories/partialEvidence";
 import { RunDetail } from "./RunDetail";
 
 const meta = {

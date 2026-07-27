@@ -5,6 +5,7 @@ import type {
   ManagerRuntimeArtifact,
   Run,
 } from "../apiTypes";
+import { readyArtifactSummary } from "./artifactSummaries";
 
 export const flows: Flow[] = [
   {
@@ -131,36 +132,7 @@ export const evidence: Evidence = {
   run: runs[1],
   logs: ["Starting runtime", "Navigating to https://preview.example.com/login", "Dashboard greeting visible"],
   artifacts,
-  artifact_summary: [
-    {
-      kind: "trace",
-      label: "Runtime trace",
-      status: "ready",
-      url: "/artifacts/run-done/full-trace.jsonl",
-      reason: null,
-    },
-    {
-      kind: "log",
-      label: "Agent log",
-      status: "ready",
-      url: "/artifacts/run-done/agent.log",
-      reason: null,
-    },
-    {
-      kind: "playwright-trace",
-      label: "Playwright trace",
-      status: "ready",
-      url: "/artifacts/run-done/playwright/trace.zip",
-      reason: null,
-    },
-    {
-      kind: "screenshot",
-      label: "Screenshots",
-      status: "ready",
-      url: "https://placehold.co/520x320/ffffff/111111?text=Dashboard",
-      reason: null,
-    },
-  ],
+  artifact_summary: readyArtifactSummary,
   langsmith: {
     enabled: true,
     endpoint: "https://api.smith.langchain.com",
@@ -173,49 +145,6 @@ export const evidence: Evidence = {
       container: containerSnapshot,
       failure: null,
       final_reason: "completed",
-    },
-  },
-};
-
-export const partialEvidence: Evidence = {
-  ...evidence,
-  artifacts: artifacts.filter((artifact) => artifact.kind === "log" || artifact.kind === "trace"),
-  artifact_summary: [
-    {
-      kind: "trace",
-      label: "Runtime trace",
-      status: "ready",
-      url: "/artifacts/run-done/full-trace.jsonl",
-      reason: null,
-    },
-    {
-      kind: "log",
-      label: "Agent log",
-      status: "ready",
-      url: "/artifacts/run-done/agent.log",
-      reason: null,
-    },
-    {
-      kind: "playwright-trace",
-      label: "Playwright trace",
-      status: "missing",
-      url: null,
-      reason: runtimeFailure.browser_trace_reason ?? runtimeFailure.reason,
-    },
-    {
-      kind: "screenshot",
-      label: "Screenshots",
-      status: "missing",
-      url: null,
-      reason: "No standalone screenshots were captured for this run.",
-    },
-  ],
-  manager: {
-    current: null,
-    last_result: {
-      container: containerSnapshot,
-      failure: runtimeFailure,
-      final_reason: "blocked",
     },
   },
 };

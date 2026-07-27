@@ -275,37 +275,19 @@ button:disabled {
   background: #1a1e26;
 }
 .capture-state {
-  border-radius: 8px;
-  font-size: 13px;
-  margin: 0 0 8px;
-  max-width: 760px;
-  padding: 10px 12px;
+  border-radius: 8px; font-size: 13px; margin: 0 0 8px; max-width: 760px; padding: 10px 12px;
 }
 .capture-state.ready {
-  background: #14331f;
-  color: #63d888;
+  background: #14331f; color: #63d888;
 }
 .capture-state.missing {
-  background: #3a1a1a;
-  color: #ffb4b4;
+  background: #3a1a1a; color: #ffb4b4;
 }
 .capture-list {
-  display: grid;
-  gap: 8px;
-  list-style: none;
-  margin: 0;
-  max-width: 760px;
-  padding: 0;
+  display: grid; gap: 8px; list-style: none; margin: 0; max-width: 760px; padding: 0;
 }
 .capture-item {
-  align-items: center;
-  background: #12151b;
-  border: 1px solid #262a33;
-  border-radius: 8px;
-  display: flex;
-  gap: 12px;
-  justify-content: space-between;
-  padding: 10px 12px;
+  align-items: center; background: #12151b; border: 1px solid #262a33; border-radius: 8px; display: flex; gap: 12px; justify-content: space-between; padding: 10px 12px;
 }
 .capture-item.ready {
   border-color: #1f5d35;
@@ -319,13 +301,10 @@ button:disabled {
 }
 .capture-item small,
 .capture-item em {
-  color: #9aa3b2;
-  font-size: 12px;
-  font-style: normal;
+  color: #9aa3b2; font-size: 12px; font-style: normal;
 }
 .capture-item a {
-  color: #7db3ff;
-  font-size: 13px;
+  color: #7db3ff; font-size: 13px;
 }
 .shots {
   display: flex;

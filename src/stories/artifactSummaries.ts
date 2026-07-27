@@ -1,0 +1,53 @@
+import type { EvidenceArtifactSummary } from "../apiTypes";
+
+export const readyArtifactSummary: EvidenceArtifactSummary[] = [
+  {
+    kind: "trace",
+    label: "Runtime trace",
+    status: "ready",
+    url: "/artifacts/run-done/full-trace.jsonl",
+    reason: null,
+  },
+  {
+    kind: "log",
+    label: "Agent log",
+    status: "ready",
+    url: "/artifacts/run-done/agent.log",
+    reason: null,
+  },
+  {
+    kind: "playwright-trace",
+    label: "Playwright trace",
+    status: "ready",
+    url: "/artifacts/run-done/playwright/trace.zip",
+    reason: null,
+  },
+  {
+    kind: "screenshot",
+    label: "Screenshots",
+    status: "ready",
+    url: "https://placehold.co/520x320/ffffff/111111?text=Dashboard",
+    reason: null,
+  },
+];
+
+export function partialArtifactSummary(reason: string): EvidenceArtifactSummary[] {
+  return [
+    readyArtifactSummary[0],
+    readyArtifactSummary[1],
+    {
+      kind: "playwright-trace",
+      label: "Playwright trace",
+      status: "missing",
+      url: null,
+      reason,
+    },
+    {
+      kind: "screenshot",
+      label: "Screenshots",
+      status: "missing",
+      url: null,
+      reason: "No standalone screenshots were captured for this run.",
+    },
+  ];
+}
