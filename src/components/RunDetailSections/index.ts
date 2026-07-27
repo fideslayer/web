@@ -7,3 +7,4 @@ export {
   RunLinks,
 } from "./RunDetailSections";
 export { EvidenceCaptureSummary } from "./EvidenceCaptureSummary";
+export { RunTimeline, TraceStatusSection } from "./RunTraceSections";

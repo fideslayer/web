@@ -45,6 +45,8 @@ export interface Evidence {
   logs: string[];
   artifacts: ManagerRuntimeArtifact[];
   artifact_summary: EvidenceArtifactSummary[];
+  run_timeline: RunTimelineEvent[];
+  trace: TraceReviewStatus;
   langsmith: ManagerLangSmithInfo | null;
   manager: {
     current: ManagerContainerSnapshot | null;
@@ -58,6 +60,27 @@ export interface EvidenceArtifactSummary {
   status: "ready" | "missing";
   url: string | null;
   reason: string | null;
+}
+
+export interface RunTimelineEvent {
+  event_type: string;
+  label: string;
+  occurred_at: string | null;
+  source: string;
+  artifact_url: string | null;
+  detail: string | null;
+}
+
+export interface TraceReviewStatus {
+  trace_status: "available" | "partial" | "unavailable";
+  trace_status_reason: string | null;
+  remote_trace_export_status: "available" | "unavailable";
+  remote_trace_export_status_reason: string | null;
+  trace_correlation_status: "available" | "degraded";
+  trace_correlation_status_reason: string | null;
+  trace_id: string | null;
+  traceparent: string | null;
+  harness_job_id: string | null;
 }
 
 export type StoredRun = Run & {

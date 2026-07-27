@@ -303,9 +303,11 @@ button:disabled {
 .capture-item em {
   color: #9aa3b2; font-size: 12px; font-style: normal;
 }
-.capture-item a {
-  color: #7db3ff; font-size: 13px;
-}
+.capture-item a { color: #7db3ff; font-size: 13px; }
+.timeline-list { display: grid; gap: 8px; list-style-position: inside; margin: 0; max-width: 760px; padding: 0; }
+.timeline-list li { background: #12151b; border: 1px solid #262a33; border-radius: 8px; display: grid; gap: 4px; padding: 10px 12px; }
+.timeline-list span, .timeline-list small { color: #9aa3b2; font-size: 12px; }
+.timeline-list a { color: #7db3ff; font-size: 13px; }
 .shots {
   display: flex;
   flex-wrap: wrap;

@@ -12,7 +12,9 @@ import {
   EvidenceCaptureSummary,
   LangSmithSection,
   LogsSection,
+  RunTimeline,
   RunLinks,
+  TraceStatusSection,
 } from "../RunDetailSections";
 
 export function RunDetail({ runId, onChanged }: { runId: string; onChanged: () => void }) {
@@ -99,6 +101,8 @@ export function RunDetail({ runId, onChanged }: { runId: string; onChanged: () =
       <AgentVerdict run={run} />
       <AgentReport answers={run.report_answers} report={run.report} />
       <ContainerSnapshot snapshot={snapshot} />
+      <TraceStatusSection trace={evidence.trace} />
+      <RunTimeline timeline={evidence.run_timeline} />
       <EvidenceCaptureSummary summary={evidence.artifact_summary} />
 
       <RunArtifacts artifacts={evidence.artifacts} missingPlaywrightTraceReason={runtimeFailure?.browser_trace_reason} />

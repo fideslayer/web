@@ -1,11 +1,6 @@
-import type {
-  Evidence,
-  Flow,
-  ManagerContainerSnapshot,
-  ManagerRuntimeArtifact,
-  Run,
-} from "../apiTypes";
+import type { Evidence, Flow, ManagerContainerSnapshot, ManagerRuntimeArtifact, Run } from "../apiTypes";
 import { readyArtifactSummary } from "./artifactSummaries";
+import { runTimeline, traceArtifact, traceStatus } from "./traceData";
 
 export const flows: Flow[] = [
   {
@@ -83,6 +78,7 @@ export const runs: Run[] = [
 ];
 
 export const artifacts: ManagerRuntimeArtifact[] = [
+  traceArtifact,
   {
     content_type: "application/zip",
     kind: "playwright-trace",
@@ -133,6 +129,8 @@ export const evidence: Evidence = {
   logs: ["Starting runtime", "Navigating to https://preview.example.com/login", "Dashboard greeting visible"],
   artifacts,
   artifact_summary: readyArtifactSummary,
+  run_timeline: runTimeline,
+  trace: traceStatus,
   langsmith: {
     enabled: true,
     endpoint: "https://api.smith.langchain.com",
