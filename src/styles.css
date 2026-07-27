@@ -308,11 +308,12 @@ button:disabled {
 .timeline-list li { background: #12151b; border: 1px solid #262a33; border-radius: 8px; display: grid; gap: 4px; padding: 10px 12px; }
 .timeline-list span, .timeline-list small { color: #9aa3b2; font-size: 12px; }
 .timeline-list a { color: #7db3ff; font-size: 13px; }
-.shots {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
+.comparison-card, .comparison-summary, .comparison-changes li { background: #12151b; border: 1px solid #262a33; border-radius: 8px; padding: 10px 12px; }
+.comparison-card { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; } .comparison-card.improved { border-color: #1d7a3e; } .comparison-card.regressed { border-color: #8a2a2a; }
+.comparison-card span, .comparison-card small, .comparison-changes span, .comparison-link-group { color: #9aa3b2; font-size: 12px; }
+.comparison-grid { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); max-width: 760px; } .comparison-summary { margin: 0; white-space: pre-wrap; }
+.comparison-changes { display: grid; gap: 8px; list-style: none; margin: 10px 0; max-width: 760px; padding: 0; } .comparison-changes li { display: grid; gap: 4px; } .comparison-link-group { display: flex; gap: 8px; }
+.shots { display: flex; flex-wrap: wrap; gap: 12px; }
 .shots a {
   display: flex;
   flex-direction: column;

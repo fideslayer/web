@@ -47,6 +47,7 @@ export interface Evidence {
   artifact_summary: EvidenceArtifactSummary[];
   run_timeline: RunTimelineEvent[];
   trace: TraceReviewStatus;
+  comparison: RunComparison;
   langsmith: ManagerLangSmithInfo | null;
   manager: {
     current: ManagerContainerSnapshot | null;
@@ -81,6 +82,54 @@ export interface TraceReviewStatus {
   trace_id: string | null;
   traceparent: string | null;
   harness_job_id: string | null;
+}
+
+export interface RunComparison {
+  verdict: "improved" | "regressed" | "unchanged" | "inconclusive";
+  current_run_id: string;
+  baseline_run_id: string | null;
+  comparison_key: ComparisonKey;
+  baseline_selection: BaselineSelection;
+  baseline_run: ComparisonRunSummary | null;
+  current_run: ComparisonRunSummary;
+  meaningful_changes: MeaningfulChange[];
+  evidence_links: ComparisonEvidenceLink[];
+  recommended_action: "no_action" | "investigate" | "rerun" | "block_release" | "manual_review";
+  comparison_status: "complete" | "partial" | "degraded" | "inconclusive";
+  reason: string | null;
+}
+
+export interface ComparisonKey {
+  flow_id: string;
+  flow_version: string;
+  environment_key: string;
+}
+
+export interface BaselineSelection {
+  strategy: string;
+  selected_completed_at: string | null;
+  reason: string | null;
+}
+
+export interface ComparisonRunSummary {
+  run_id: string;
+  status: Run["status"];
+  agent_result: number | null;
+  environment_key: string;
+  completed_at: string | null;
+}
+
+export interface MeaningfulChange {
+  change_type: string;
+  label: string;
+  baseline: string | null;
+  current: string | null;
+}
+
+export interface ComparisonEvidenceLink {
+  label: string;
+  current_url: string | null;
+  baseline_url: string | null;
 }
 
 export type StoredRun = Run & {

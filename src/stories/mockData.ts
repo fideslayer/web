@@ -1,5 +1,6 @@
 import type { Evidence, Flow, ManagerContainerSnapshot, ManagerRuntimeArtifact, Run } from "../apiTypes";
 import { readyArtifactSummary } from "./artifactSummaries";
+import { comparison } from "./comparisonData";
 import { runTimeline, traceArtifact, traceStatus } from "./traceData";
 
 export const flows: Flow[] = [
@@ -131,6 +132,7 @@ export const evidence: Evidence = {
   artifact_summary: readyArtifactSummary,
   run_timeline: runTimeline,
   trace: traceStatus,
+  comparison,
   langsmith: {
     enabled: true,
     endpoint: "https://api.smith.langchain.com",

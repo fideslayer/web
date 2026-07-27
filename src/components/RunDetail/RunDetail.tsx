@@ -11,6 +11,7 @@ import {
   ContainerSnapshot,
   EvidenceCaptureSummary,
   LangSmithSection,
+  RunComparisonSection,
   LogsSection,
   RunTimeline,
   RunLinks,
@@ -100,6 +101,7 @@ export function RunDetail({ runId, onChanged }: { runId: string; onChanged: () =
       />
       <AgentVerdict run={run} />
       <AgentReport answers={run.report_answers} report={run.report} />
+      <RunComparisonSection comparison={evidence.comparison} />
       <ContainerSnapshot snapshot={snapshot} />
       <TraceStatusSection trace={evidence.trace} />
       <RunTimeline timeline={evidence.run_timeline} />
