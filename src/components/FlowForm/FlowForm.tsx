@@ -2,7 +2,7 @@ import { useState } from "react";
 import { api } from "../../api";
 import type { Flow } from "../../api";
 
-export function FlowForm({ onCreated }: { onCreated: (flow: Flow) => void }) {
+export function FlowForm({ onCreated }: { onCreated: (flow: Flow) => Promise<void> | void }) {
   const [name, setName] = useState("");
   const [url, setUrl] = useState("");
   const [goal, setGoal] = useState("");
@@ -31,7 +31,7 @@ export function FlowForm({ onCreated }: { onCreated: (flow: Flow) => void }) {
           setGoal("");
           setAuthHint("");
           setReportTemplate("");
-          onCreated(flow);
+          await onCreated(flow);
         } catch (err) {
           setError(String(err));
         } finally {

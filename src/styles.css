@@ -32,6 +32,28 @@ h2 {
   color: #9aa3b2;
   margin: 20px 0 8px;
 }
+.brand-link {
+  color: inherit;
+  display: block;
+  text-decoration: none;
+}
+.new-flow-link {
+  align-items: center;
+  background: #3563e9;
+  border-radius: 8px;
+  color: #fff;
+  display: flex;
+  font-size: 13px;
+  font-weight: 600;
+  justify-content: center;
+  margin: 0 0 18px;
+  padding: 10px 12px;
+  text-decoration: none;
+}
+.new-flow-link:hover,
+.new-flow-link.active {
+  background: #4773ff;
+}
 .tag {
   font-size: 12px;
   color: #9aa3b2;
@@ -167,6 +189,27 @@ button:disabled {
   gap: 16px;
   flex-wrap: wrap;
 }
+.new-flow-page {
+  max-width: 720px;
+}
+.page-header {
+  margin-bottom: 24px;
+}
+.page-header h2 {
+  color: #e6e8ee;
+  font-size: 28px;
+  letter-spacing: normal;
+  margin: 0 0 8px;
+  text-transform: none;
+}
+.eyebrow {
+  color: #7db3ff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin: 0 0 8px;
+  text-transform: uppercase;
+}
 .section-heading {
   align-items: center;
   display: flex;
@@ -299,6 +342,14 @@ button.secondary {
 }
 button.danger {
   background: #8a2a2a;
+}
+.link-button {
+  background: none;
+  color: #7db3ff;
+  display: inline;
+  font-size: inherit;
+  padding: 0;
+  text-decoration: underline;
 }
 .error {
   background: #3a1a1a;
