@@ -1,0 +1,31 @@
+# Web Client Releases
+
+This folder is the forward plan for browser-client releases.
+
+## Release strategy
+
+- version the client roadmap independently from the system roadmap
+- make each client release small enough to implement and validate in Storybook plus the running app
+- add one clear operator workflow at a time
+- keep product, runtime, storage, and MCP service details in the product roadmap unless the browser must expose them
+- prefer client-visible review value over backend-only capability
+
+## Per-release docs
+
+Each release folder contains:
+
+- README.md — short index
+- product.md — client behavior added in this version
+- architecture.md — client flow shape and integration boundaries
+- engineering.md — implementation delta for the web app
+- FAQ.md — common questions
+- open-questions.md — unresolved questions
+
+## Release ladder
+
+- [v0.0.1](./v0.0.1/) — review command center
+
+## What this is for
+
+This is not the long-lived product roadmap.
+This is the smallest possible forward path for the browser client.
