@@ -26,6 +26,7 @@ Each release folder contains:
 
 - [v0.0.1](./v0.0.1/) — review command center
 - [v0.0.2](./v0.0.2/) — dogfooding run setup
+- [v0.0.3](./v0.0.3/) — dogfooding result surface
 
 ## What this is for
 
