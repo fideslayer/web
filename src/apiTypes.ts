@@ -51,6 +51,21 @@ export interface ScheduledOccurrence {
 
 export type ScheduleRunStatus = "enqueued" | "skipped_overlap" | "failed_transient" | { run: Run["status"] };
 
+export interface ArtifactReference {
+  artifact_id: string;
+  kind: string;
+  label: string;
+  requirement: "required" | "conditional" | "optional";
+  purpose: "review" | "debug";
+  status: "ready" | "warning" | "blocked" | "missing";
+  object_key: string | null;
+  content_type: string | null;
+  url: string | null;
+  retention_status: "retained" | "manually_removed" | "missing";
+  reason: string | null;
+  cited_by: string[];
+}
+
 export interface Run {
   id: string;
   flow_id: string;
@@ -88,6 +103,8 @@ export interface Evidence {
   logs: string[];
   artifacts: ManagerRuntimeArtifact[];
   artifact_summary: EvidenceArtifactSummary[];
+  artifact_manifest: ArtifactReference[];
+  artifact_status: "ready" | "warning" | "blocked" | "missing";
   run_timeline: RunTimelineEvent[];
   trace: TraceReviewStatus;
   comparison: RunComparison;
@@ -104,7 +121,7 @@ export interface Evidence {
 export interface EvidenceArtifactSummary {
   kind: string;
   label: string;
-  status: "ready" | "missing";
+  status: "ready" | "warning" | "blocked" | "missing";
   url: string | null;
   reason: string | null;
 }

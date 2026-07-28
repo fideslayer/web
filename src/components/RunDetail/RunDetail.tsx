@@ -111,7 +111,12 @@ export function RunDetail({ runId, onChanged }: { runId: string; onChanged: () =
       <RunTimeline timeline={evidence.run_timeline} />
       <EvidenceCaptureSummary summary={evidence.artifact_summary} />
 
-      <RunArtifacts artifacts={evidence.artifacts} missingPlaywrightTraceReason={runtimeFailure?.browser_trace_reason} />
+      <RunArtifacts
+        artifactStatus={evidence.artifact_status}
+        artifacts={evidence.artifacts}
+        manifest={evidence.artifact_manifest}
+        missingPlaywrightTraceReason={runtimeFailure?.browser_trace_reason}
+      />
       <LangSmithSection langsmith={evidence.langsmith} langsmithTraceHref={langsmithTraceHref} />
       <LogsSection logs={logs} />
       <HumanReview note={note} run={run} setNote={setNote} onDecide={decide} />

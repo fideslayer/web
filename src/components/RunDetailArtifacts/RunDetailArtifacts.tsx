@@ -2,9 +2,13 @@ import type { Evidence } from "../../api";
 
 export function RunArtifacts({
   artifacts,
+  manifest,
+  artifactStatus,
   missingPlaywrightTraceReason,
 }: {
   artifacts: Evidence["artifacts"];
+  manifest: Evidence["artifact_manifest"];
+  artifactStatus: Evidence["artifact_status"];
   missingPlaywrightTraceReason?: string | null;
 }) {
   const playwrightTrace = artifacts.find((artifact) => artifact.kind === "playwright-trace");
@@ -18,6 +22,20 @@ export function RunArtifacts({
   return (
     <section>
       <h2>Artifacts</h2>
+      <p className={`artifact-storage ${artifactStatus}`}>
+        Durable artifact status: {artifactStatus.replaceAll("_", " ")}
+      </p>
+      {manifest.length > 0 && (
+        <ul className="files artifact-manifest">
+          {manifest.slice(0, 5).map((item) => (
+            <li key={item.artifact_id}>
+              <span>{item.label}</span>
+              <span className={`status ${item.status}`}>{item.status}</span>
+              {item.object_key && <code>{item.object_key}</code>}
+            </li>
+          ))}
+        </ul>
+      )}
       {playwrightTrace && <PlaywrightTraceArtifact artifact={playwrightTrace} />}
       {!playwrightTrace && missingPlaywrightTraceReason && (
         <p className="report">

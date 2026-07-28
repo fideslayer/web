@@ -1,5 +1,6 @@
 import type { Evidence, Flow, ManagerContainerSnapshot, ManagerRuntimeArtifact, Run } from "../apiTypes";
 import { adapterStatus } from "./adapterData";
+import { artifactManifest } from "./artifactManifestData";
 import { readyArtifactSummary } from "./artifactSummaries";
 import { comparison } from "./comparisonData";
 import { parallelism, parentReview } from "./parallelData";
@@ -124,6 +125,8 @@ export const evidence: Evidence = {
   logs: ["Starting runtime", "Navigating to https://preview.example.com/login", "Dashboard greeting visible"],
   artifacts,
   artifact_summary: readyArtifactSummary,
+  artifact_manifest: artifactManifest(artifacts),
+  artifact_status: "ready",
   run_timeline: runTimeline,
   trace: traceStatus,
   comparison,
