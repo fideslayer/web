@@ -18,6 +18,7 @@ Each release folder contains:
 - product.md — client behavior added in this version
 - architecture.md — client flow shape and integration boundaries
 - engineering.md — implementation delta for the web app
+- wireframes/ — ASCII wireframes, each in its own file
 - FAQ.md — common questions
 - open-questions.md — unresolved questions
 

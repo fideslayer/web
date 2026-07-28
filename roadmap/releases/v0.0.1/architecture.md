@@ -35,36 +35,13 @@ Wanted client shape
                           +----------------+  +----------------------+
 ```
 
-## ASCII UI target
+## UI wireframes
 
-```text
-+--------------------------------------------------------------------------------+
-| Review command center                                                           |
-| Flow: Checkout smoke test                         Search/filter: [___________]  |
-+--------------------------------------------------------------------------------+
-| Needs investigation                                                             |
-| +-----------------------------+ +-----------------------------+                 |
-| | BLOCKED  Run #42            | | DEGRADED Run #39            |                 |
-| | Agent score: 0.12           | | Trace missing               |                 |
-| | Regression vs baseline      | | Evidence Bundle partial     |                 |
-| | [Open detail] [Block]       | | [Open detail] [Investigate] |                 |
-| +-----------------------------+ +-----------------------------+                 |
-+--------------------------------------------------------------------------------+
-| Monitoring                                                                      |
-| +-----------------------------+                                                  |
-| | RUNNING Run #44             |  Runtime active | stop available               |
-| | [Open detail] [Stop]        |                                                  |
-| +-----------------------------+                                                  |
-+--------------------------------------------------------------------------------+
-| Ready for review                                                                |
-| +-----------------------------+                                                  |
-| | PASS Run #41                |  Report ready | artifacts ready | trace linked |
-| | [Open detail] [Approve]     |                                                  |
-| +-----------------------------+                                                  |
-+--------------------------------------------------------------------------------+
-| Reviewed / archived stays collapsed behind filters                              |
-+--------------------------------------------------------------------------------+
-```
+ASCII wireframes live in [wireframes/](./wireframes/) so each target UI surface has its own file:
+
+- [change-map.md](./wireframes/change-map.md) — current client shape to wanted client shape
+- [command-center.md](./wireframes/command-center.md) — full review command center layout
+- [run-triage-card.md](./wireframes/run-triage-card.md) — reusable compact run card layout
 
 ## Mermaid overview
 
