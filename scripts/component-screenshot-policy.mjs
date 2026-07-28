@@ -1,0 +1,120 @@
+#!/usr/bin/env node
+import { execFileSync } from "node:child_process";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const scriptPath = fileURLToPath(import.meta.url);
+const webRoot = resolve(dirname(scriptPath), "..");
+const repoRoot = resolve(webRoot, "../..");
+
+const globalVisualPaths = new Set([
+  "apps/web/src/App.tsx",
+  "apps/web/src/main.tsx",
+  "apps/web/src/styles.css",
+  "apps/web/src/theme.css",
+  "apps/web/src/theme.ts",
+]);
+
+function normalizePath(path) {
+  return path.replaceAll("\\", "/");
+}
+
+function componentFromPath(path) {
+  return normalizePath(path).match(/^apps\/web\/src\/components\/([^/]+)\//)?.[1] ?? null;
+}
+
+function isComponentScreenshot(path) {
+  return /^apps\/web\/src\/components\/[^/]+\/screenshots\/.*\.png$/.test(normalizePath(path));
+}
+
+function isComponentVisualSource(path) {
+  const normalized = normalizePath(path);
+  if (!/^apps\/web\/src\/components\/[^/]+\//.test(normalized)) {
+    return false;
+  }
+  if (isComponentScreenshot(normalized)) {
+    return false;
+  }
+  return /\.(css|tsx?|jsx?)$/.test(normalized);
+}
+
+function isGlobalVisualSource(path) {
+  return globalVisualPaths.has(normalizePath(path));
+}
+
+export function evaluateScreenshotPolicy(paths) {
+  const changedPaths = [...new Set(paths.map(normalizePath).filter(Boolean))].sort();
+  const screenshotComponents = new Set(
+    changedPaths.filter(isComponentScreenshot).map(componentFromPath).filter(Boolean),
+  );
+  const visualComponents = new Set(
+    changedPaths.filter(isComponentVisualSource).map(componentFromPath).filter(Boolean),
+  );
+  const changedScreenshots = changedPaths.filter(isComponentScreenshot);
+  const missingGlobalScreenshots = changedPaths.filter(isGlobalVisualSource);
+  const componentsMissingScreenshots = [...visualComponents]
+    .filter((component) => !screenshotComponents.has(component))
+    .sort();
+
+  if (changedScreenshots.length > 0) {
+    missingGlobalScreenshots.length = 0;
+  }
+
+  return {
+    ok: componentsMissingScreenshots.length === 0 && missingGlobalScreenshots.length === 0,
+    changedScreenshots,
+    componentsMissingScreenshots,
+    missingGlobalScreenshots,
+  };
+}
+
+function readChangedPaths(baseRef) {
+  const output = execFileSync("git", ["diff", "--name-only", `${baseRef}...HEAD`], {
+    cwd: repoRoot,
+    encoding: "utf8",
+  });
+  return output.split("\n").filter(Boolean);
+}
+
+function parseBaseRef(args) {
+  const baseIndex = args.indexOf("--base");
+  if (baseIndex !== -1) {
+    return args[baseIndex + 1];
+  }
+  if (process.env.GITHUB_BASE_REF) {
+    return `origin/${process.env.GITHUB_BASE_REF}`;
+  }
+  return process.env.SCREENSHOT_POLICY_BASE_REF ?? "origin/main";
+}
+
+function printFailure(result) {
+  console.error("Component screenshots are stale or missing from this diff.");
+  if (result.missingGlobalScreenshots.length > 0) {
+    console.error("Global visual files changed without any component screenshots:");
+    for (const path of result.missingGlobalScreenshots) {
+      console.error(`- ${path}`);
+    }
+  }
+  if (result.componentsMissingScreenshots.length > 0) {
+    console.error("Components changed without matching screenshots:");
+    for (const component of result.componentsMissingScreenshots) {
+      console.error(`- ${component}`);
+    }
+  }
+  console.error("Run: pnpm --dir apps/web screenshots:components");
+}
+
+function main() {
+  const baseRef = parseBaseRef(process.argv.slice(2));
+  const result = evaluateScreenshotPolicy(readChangedPaths(baseRef));
+  if (!result.ok) {
+    printFailure(result);
+    process.exitCode = 1;
+    return;
+  }
+  console.log(`component screenshot policy passed (${result.changedScreenshots.length} screenshot files changed)`);
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  main();
+}
