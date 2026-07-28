@@ -1,13 +1,15 @@
 import { useCallback, useEffect, useState } from "react";
 import { api } from "./api";
-import type { Flow, Run } from "./api";
+import type { Flow, Run, Schedule } from "./api";
 import { FlowForm } from "./components/FlowForm";
 import { RunDetail } from "./components/RunDetail";
 import { RunList } from "./components/RunList";
+import { SchedulePanel } from "./components/SchedulePanel";
 
 export default function App() {
   const [flows, setFlows] = useState<Flow[]>([]);
   const [runs, setRuns] = useState<Run[]>([]);
+  const [schedules, setSchedules] = useState<Schedule[]>([]);
   const [currentPath, setCurrentPath] = useState(() => globalThis.location.pathname);
   const [showArchivedRuns, setShowArchivedRuns] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -16,9 +18,10 @@ export default function App() {
 
   const refresh = useCallback(async () => {
     try {
-      const [f, r] = await Promise.all([api.listFlows(), api.listRuns()]);
+      const [f, r, s] = await Promise.all([api.listFlows(), api.listRuns(), api.listSchedules()]);
       setFlows(f);
       setRuns(r);
+      setSchedules(s);
       setError(null);
     } catch (e) {
       setError(String(e));
@@ -94,6 +97,7 @@ export default function App() {
             refresh();
           }}
         />
+        <SchedulePanel flows={flows} schedules={schedules} onChanged={refresh} />
       </aside>
       <main>
         {isNewFlowPage ? (

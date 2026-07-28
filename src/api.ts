@@ -1,5 +1,5 @@
-export type { Evidence, Flow, Run } from "./apiTypes";
-import type { Evidence, Flow, Run } from "./apiTypes";
+export type { Evidence, Flow, Run, Schedule } from "./apiTypes";
+import type { Evidence, Flow, Run, Schedule } from "./apiTypes";
 
 const API_BASE_URL =
   (typeof window !== "undefined" && (window as Window & { __API_BASE_URL__?: string }).__API_BASE_URL__) || "";
@@ -29,6 +29,22 @@ export const api = {
     }),
 
   listFlows: () => request<Flow[]>("/api/flows"),
+
+  listSchedules: () => request<Schedule[]>("/api/schedules"),
+
+  createSchedule: (schedule: Pick<Schedule, "flow_id" | "environment_key" | "local_time" | "timezone">) =>
+    request<Schedule>("/api/schedules", {
+      method: "POST",
+      body: JSON.stringify(schedule),
+    }),
+
+  pauseSchedule: (scheduleId: string, reason: string) =>
+    request<Schedule>(`/api/schedules/${scheduleId}/pause`, {
+      method: "POST",
+      body: JSON.stringify({ reason }),
+    }),
+
+  resumeSchedule: (scheduleId: string) => request<Schedule>(`/api/schedules/${scheduleId}/resume`, { method: "POST" }),
 
   startRun: (flowId: string) => request<Run>(`/api/runs/${flowId}/start`, { method: "POST" }),
 
