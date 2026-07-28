@@ -1,4 +1,5 @@
 import type { Flow } from "../../api";
+import { createReportBlock, normalizeReportBlocks, reportBlockToJson, type ReportTemplateBlock } from "../ReportTemplateEditor/reportTemplate";
 
 type ChangeKind = "pull_request" | "branch" | "release_candidate" | "manual_check";
 
@@ -11,8 +12,7 @@ export interface DogfoodSetupState {
   authHint: string;
   sensitiveAuthHint: boolean;
   goal: string;
-  reportQuestions: string;
-  evidenceRequirements: string;
+  reportBlocks: ReportTemplateBlock[];
   agentCount: string;
 }
 
@@ -21,6 +21,7 @@ export interface DogfoodPreview {
   environment: string;
   mission: string;
   context: string;
+  blocks: ReportTemplateBlock[];
   questions: string[];
   evidence: string[];
   agentCount: number | null;
@@ -35,8 +36,11 @@ export const initialDogfoodSetup: DogfoodSetupState = {
   authHint: "",
   sensitiveAuthHint: true,
   goal: "",
-  reportQuestions: "Does the changed workflow work end to end?",
-  evidenceRequirements: "Screenshot of the key state\nRun timeline\nFinal Report",
+  reportBlocks: [
+    { ...createReportBlock("question"), id: "dogfood_question_end_to_end", title: "End-to-end workflow", prompt: "Does the changed workflow work end to end?" },
+    { ...createReportBlock("evidence"), id: "dogfood_evidence_screenshot", title: "Key state screenshot", prompt: "Screenshot of the key state" },
+    { ...createReportBlock("evidence"), id: "dogfood_evidence_timeline", title: "Run timeline", prompt: "Run timeline" },
+  ],
   agentCount: "2",
 };
 
@@ -51,13 +55,15 @@ export function validateDogfoodSetup(state: DogfoodSetupState): string | null {
 }
 
 export function deriveDogfoodPreview(state: DogfoodSetupState): DogfoodPreview {
-  const questions = splitLines(state.reportQuestions);
-  const evidence = splitLines(state.evidenceRequirements);
+  const blocks = normalizeReportBlocks(state.reportBlocks);
+  const questions = blocks.filter((block) => block.type === "question").map((block) => block.prompt || block.title);
+  const evidence = blocks.filter((block) => block.type === "evidence").map((block) => block.prompt || block.title);
   return {
     change: describeChange(state),
     environment: state.targetUrl.trim() || "Missing integrated environment URL",
     mission: state.goal.trim() || "Missing dogfood goal",
     context: redactSetupPreview(state),
+    blocks,
     questions: questions.length > 0 ? questions : ["Reporter should summarize release confidence."],
     evidence: evidence.length > 0 ? evidence : ["Final Report"],
     agentCount: safeAgentCount(state.agentCount),
@@ -66,6 +72,7 @@ export function deriveDogfoodPreview(state: DogfoodSetupState): DogfoodPreview {
 
 export function buildDogfoodFlow(state: DogfoodSetupState): Omit<Flow, "id" | "created_at"> {
   const preview = deriveDogfoodPreview(state);
+  const questionBlocks = preview.blocks.filter((block) => block.type === "question");
   return {
     name: flowName(preview),
     target_url: state.targetUrl.trim(),
@@ -78,10 +85,11 @@ export function buildDogfoodFlow(state: DogfoodSetupState): Omit<Flow, "id" | "c
       mode: "dogfood_run",
       change: preview.change,
       environment: preview.environment,
+      blocks: preview.blocks.map(reportBlockToJson),
       questions: preview.questions.map((question, index) => ({
-        id: `dogfood_${index + 1}`,
+        id: questionBlocks[index]?.id ?? `dogfood_${String(index + 1)}`,
         question,
-        answer_type: "narrative",
+        answer_type: questionBlocks[index]?.answerType ?? "narrative",
       })),
       evidence_requirements: preview.evidence,
     },
@@ -124,10 +132,6 @@ function flowName(preview: DogfoodPreview): string {
 function redactSetupPreview(state: DogfoodSetupState): string {
   if (!state.authHint.trim()) return state.privateEnvironment ? "Private environment; auth hints missing." : "No auth hints provided.";
   return state.sensitiveAuthHint ? "Auth/environment hints provided and redacted in preview." : state.authHint.trim();
-}
-
-function splitLines(value: string): string[] {
-  return value.split("\n").map((line) => line.trim()).filter(Boolean);
 }
 
 const changeLabels: Record<ChangeKind, string> = {

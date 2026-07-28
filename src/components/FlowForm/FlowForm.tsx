@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { api } from "../../api";
 import type { Flow } from "../../api";
+import { ReportTemplateEditor } from "../ReportTemplateEditor/ReportTemplateEditor";
+import { reportBlocksToTemplate, type ReportTemplateBlock } from "../ReportTemplateEditor/reportTemplate";
 
 export function FlowForm({ onCreated }: { onCreated: (flow: Flow) => Promise<void> | void }) {
   const [name, setName] = useState("");
@@ -8,7 +10,7 @@ export function FlowForm({ onCreated }: { onCreated: (flow: Flow) => Promise<voi
   const [goal, setGoal] = useState("");
   const [authHint, setAuthHint] = useState("");
   const [agentCount, setAgentCount] = useState("2");
-  const [reportTemplate, setReportTemplate] = useState("");
+  const [reportBlocks, setReportBlocks] = useState<ReportTemplateBlock[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -19,21 +21,20 @@ export function FlowForm({ onCreated }: { onCreated: (flow: Flow) => Promise<voi
         setBusy(true);
         setError(null);
         try {
-          const parsedReportTemplate = parseReportTemplate(reportTemplate);
           const flow = await api.createFlow({
             name: name || goal.slice(0, 40),
             target_url: url,
             goal,
             auth_hint: authHint || null,
             agent_count: parseAgentCount(agentCount),
-            report_template: parsedReportTemplate,
+            report_template: reportBlocksToTemplate(reportBlocks),
           });
           setName("");
           setUrl("");
           setGoal("");
           setAuthHint("");
           setAgentCount("2");
-          setReportTemplate("");
+          setReportBlocks([]);
           await onCreated(flow);
         } catch (err) {
           setError(String(err));
@@ -70,31 +71,17 @@ export function FlowForm({ onCreated }: { onCreated: (flow: Flow) => Promise<voi
         value={agentCount}
         onChange={(e) => setAgentCount(e.target.value)}
       />
-      <textarea
-        placeholder={reportTemplatePlaceholder}
-        value={reportTemplate}
-        rows={6}
-        onChange={(e) => setReportTemplate(e.target.value)}
-      />
+      <div className="flow-report-template">
+        <strong>Report template</strong>
+        <p className="muted">Build optional Report JSON by adding and dragging reusable blocks instead of editing raw JSON.</p>
+        <ReportTemplateEditor blocks={reportBlocks} onChange={setReportBlocks} />
+      </div>
       {error && <div className="error">{error}</div>}
       <button disabled={busy} type="submit">
         {busy ? "Starting…" : "Create flow + run agent"}
       </button>
     </form>
   );
-}
-
-const reportTemplatePlaceholder = `Report template JSON (optional), e.g.
-{"questions":[{"id":"login_works","question":"Can the user log in?","answer_type":"boolean"}]}`;
-
-function parseReportTemplate(value: string): Record<string, unknown> | null {
-  const trimmed = value.trim();
-  if (!trimmed) return null;
-  const parsed = JSON.parse(trimmed) as unknown;
-  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-    throw new Error("Report template must be a JSON object");
-  }
-  return parsed as Record<string, unknown>;
 }
 
 function parseAgentCount(value: string): number | null {

@@ -21,6 +21,16 @@ export function PreRunDogfoodPreview({ preview }: Props) {
         <dt>Agents</dt>
         <dd>{preview.agentCount ?? "Default"}</dd>
       </dl>
+      <div>
+        <strong>Report blocks</strong>
+        <ol className="preview-list report-block-preview">
+          {preview.blocks.map((block) => (
+            <li key={block.id}>
+              <span className={`report-block-type ${block.type}`}>{block.type}</span> {block.title}
+            </li>
+          ))}
+        </ol>
+      </div>
       <PreviewList title="Report questions" items={preview.questions} />
       <PreviewList title="Evidence expected" items={preview.evidence} />
       <p className="muted">After start, the run opens in the existing review command center.</p>

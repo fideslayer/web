@@ -1,0 +1,46 @@
+import { useState } from "react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { ReportTemplateEditor } from "./ReportTemplateEditor";
+import { createReportBlock, type ReportTemplateBlock } from "./reportTemplate";
+
+const defaultBlocks: ReportTemplateBlock[] = [
+  {
+    ...createReportBlock("section"),
+    id: "story_summary",
+    title: "Release confidence summary",
+    prompt: "Summarize what changed, what was tested, and the reviewer decision context.",
+  },
+  {
+    ...createReportBlock("question"),
+    id: "story_question_checkout",
+    title: "Checkout works",
+    prompt: "Can the reviewer trust the checkout workflow after this change?",
+  },
+  {
+    ...createReportBlock("evidence"),
+    id: "story_evidence_screenshot",
+    title: "Key state screenshot",
+    prompt: "Attach a screenshot that proves the changed state loaded correctly.",
+  },
+];
+
+const meta = {
+  title: "Components/ReportTemplateEditor",
+  component: ReportTemplateEditor,
+} satisfies Meta<typeof ReportTemplateEditor>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {
+  args: {
+    blocks: defaultBlocks,
+    onChange: (blocks) => blocks.length,
+  },
+  render: () => <ReportTemplateEditorStory />,
+};
+
+function ReportTemplateEditorStory() {
+  const [blocks, setBlocks] = useState<ReportTemplateBlock[]>(defaultBlocks);
+  return <ReportTemplateEditor blocks={blocks} onChange={setBlocks} />;
+}
