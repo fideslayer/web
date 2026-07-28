@@ -43,6 +43,16 @@ export const MixedCoverage: Story = {
   },
 };
 
+export const LightMixedCoverage: Story = {
+  decorators: [
+    (Story) => {
+      document.documentElement.dataset.theme = "light";
+      return <Story />;
+    },
+  ],
+  args: MixedCoverage.args,
+};
+
 export const NoChangesConfigured: Story = {
   args: {
     flows: [],

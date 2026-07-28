@@ -6,6 +6,8 @@ import { DogfoodRunSetupPage } from "./components/DogfoodRunSetupPage";
 import { RunDetail } from "./components/RunDetail";
 import { RunList } from "./components/RunList";
 import { SchedulePanel } from "./components/SchedulePanel";
+import { ThemeToggle } from "./components/ThemeToggle";
+import { useThemeMode } from "./theme";
 
 export default function App() {
   const [flows, setFlows] = useState<Flow[]>([]);
@@ -14,9 +16,9 @@ export default function App() {
   const [currentPath, setCurrentPath] = useState(() => globalThis.location.pathname);
   const [showArchivedRuns, setShowArchivedRuns] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const { theme, setTheme } = useThemeMode();
   const selectedRun = runIdFromPath(currentPath);
   const isNewFlowPage = normalizePath(currentPath) === NEW_FLOW_PATH;
-
   const refresh = useCallback(async () => {
     try {
       const [f, r, s] = await Promise.all([api.listFlows(), api.listRuns(), api.listSchedules()]);
@@ -33,7 +35,6 @@ export default function App() {
     const t = setInterval(refresh, 2000);
     return () => clearInterval(t);
   }, [refresh]);
-
   useEffect(() => {
     const onPopState = () => setCurrentPath(globalThis.location.pathname);
     globalThis.addEventListener("popstate", onPopState);
@@ -53,13 +54,11 @@ export default function App() {
   const openNewFlowPage = useCallback(() => {
     navigate(NEW_FLOW_PATH);
   }, [navigate]);
-
   const startRun = useCallback(async (flowId: string) => {
     const run = await api.startRun(flowId);
     selectRun(run.id);
     refresh();
   }, [refresh, selectRun]);
-
   return (
     <div className="layout">
       <aside>
@@ -87,6 +86,7 @@ export default function App() {
         >
           + New flow
         </a>
+        <ThemeToggle theme={theme} onThemeChange={setTheme} />
         <RunList
           flows={flows}
           runs={runs}

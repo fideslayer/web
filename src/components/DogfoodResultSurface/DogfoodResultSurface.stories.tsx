@@ -24,6 +24,16 @@ export const ReadyForDecision: Story = {
   },
 };
 
+export const LightReadyForDecision: Story = {
+  decorators: [
+    (Story) => {
+      document.documentElement.dataset.theme = "light";
+      return <Story />;
+    },
+  ],
+  args: ReadyForDecision.args,
+};
+
 export const BlockedBeforeReport: Story = {
   args: {
     evidence: {
