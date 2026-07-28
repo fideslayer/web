@@ -190,7 +190,7 @@ button:disabled {
   flex-wrap: wrap;
 }
 .new-flow-page {
-  max-width: 720px;
+  max-width: 1040px;
 }
 .page-header {
   margin-bottom: 24px;
@@ -231,7 +231,7 @@ button:disabled {
   font-size: 13px;
   margin: 12px 0;
 }
-.schedule-card { background: #171b22; border: 1px solid #262a33; border-radius: 8px; display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; padding: 10px; } .schedule-card span { color: #9aa3b2; font-size: 12px; } .schedule-form { border-top: 1px solid #262a33; margin-top: 12px; padding-top: 12px; } select { background: #0f1115; border: 1px solid #2c313c; border-radius: 6px; color: inherit; font: inherit; font-size: 13px; padding: 8px 10px; }
+.schedule-card { background: #171b22; border: 1px solid #262a33; border-radius: 8px; display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; padding: 10px; } .schedule-card span { color: #9aa3b2; font-size: 12px; } .schedule-form { border-top: 1px solid #262a33; margin-top: 12px; padding-top: 12px; } select { background: #0f1115; border: 1px solid #2c313c; border-radius: 6px; color: inherit; font: inherit; font-size: 13px; padding: 8px 10px; } .dogfood-setup { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr) 340px; } .setup-fields, .setup-summary { display: grid; gap: 14px; } .setup-card, .setup-preview { background: #12151b; border: 1px solid #262a33; border-radius: 10px; display: grid; gap: 8px; padding: 14px; } .setup-card h2, .setup-preview h2 { color: #e6e8ee; margin: 0; text-transform: none; } .check-row { align-items: center; color: #9aa3b2; display: flex; font-size: 13px; gap: 8px; } .preview-grid { display: grid; gap: 6px 14px; grid-template-columns: 96px minmax(0, 1fr); margin: 0; } .preview-grid dt { color: #9aa3b2; } .preview-grid dd { margin: 0; } .preview-list { margin: 6px 0 0; padding-left: 20px; } @media (max-width: 900px) { .dogfood-setup { grid-template-columns: 1fr; } }
 .startup-hint {
   color: #f0c96b;
   font-size: 13px;

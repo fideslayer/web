@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { api } from "./api";
 import type { Flow, Run, Schedule } from "./api";
-import { FlowForm } from "./components/FlowForm";
+import { DogfoodRunSetupPage } from "./components/DogfoodRunSetupPage";
 import { RunDetail } from "./components/RunDetail";
 import { RunList } from "./components/RunList";
 import { SchedulePanel } from "./components/SchedulePanel";
@@ -103,13 +103,12 @@ export default function App() {
         {isNewFlowPage ? (
           <section className="new-flow-page">
             <div className="page-header">
-              <p className="eyebrow">Flow setup</p>
-              <h2>Define a new agent run</h2>
-              <p className="muted">Give the agent a target URL and a plain-language QA goal. We’ll start the first run as soon as the flow is created.</p>
+              <p className="eyebrow">Dogfood setup</p>
+              <h2>Start a release-confidence run</h2>
+              <p className="muted">Capture the change, environment, flow goal, Report questions, and evidence expectations before runtime starts.</p>
             </div>
-            <FlowForm
-              onCreated={async (flow) => {
-                const run = await api.startRun(flow.id);
+            <DogfoodRunSetupPage
+              onStarted={async (run) => {
                 selectRun(run.id);
                 refresh();
               }}
