@@ -7,6 +7,7 @@ export function FlowForm({ onCreated }: { onCreated: (flow: Flow) => Promise<voi
   const [url, setUrl] = useState("");
   const [goal, setGoal] = useState("");
   const [authHint, setAuthHint] = useState("");
+  const [agentCount, setAgentCount] = useState("2");
   const [reportTemplate, setReportTemplate] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -24,12 +25,14 @@ export function FlowForm({ onCreated }: { onCreated: (flow: Flow) => Promise<voi
             target_url: url,
             goal,
             auth_hint: authHint || null,
+            agent_count: parseAgentCount(agentCount),
             report_template: parsedReportTemplate,
           });
           setName("");
           setUrl("");
           setGoal("");
           setAuthHint("");
+          setAgentCount("2");
           setReportTemplate("");
           await onCreated(flow);
         } catch (err) {
@@ -59,6 +62,14 @@ export function FlowForm({ onCreated }: { onCreated: (flow: Flow) => Promise<voi
         value={authHint}
         onChange={(e) => setAuthHint(e.target.value)}
       />
+      <input
+        max={3}
+        min={1}
+        placeholder="Agent count (1-3, default 2)"
+        type="number"
+        value={agentCount}
+        onChange={(e) => setAgentCount(e.target.value)}
+      />
       <textarea
         placeholder={reportTemplatePlaceholder}
         value={reportTemplate}
@@ -84,4 +95,14 @@ function parseReportTemplate(value: string): Record<string, unknown> | null {
     throw new Error("Report template must be a JSON object");
   }
   return parsed as Record<string, unknown>;
+}
+
+function parseAgentCount(value: string): number | null {
+  const trimmed = value.trim();
+  if (!trimmed) return null;
+  const parsed = Number(trimmed);
+  if (!Number.isInteger(parsed) || parsed < 1 || parsed > 3) {
+    throw new Error("Agent count must be an integer from 1 to 3");
+  }
+  return parsed;
 }

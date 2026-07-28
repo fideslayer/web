@@ -1,4 +1,11 @@
 import type { components } from "./generated/runtime-agent-manager";
+import type {
+  ParallelismReview,
+  ParentReviewResult,
+  RunComparison,
+  RunTimelineEvent,
+  TraceReviewStatus,
+} from "./evidenceTypes";
 
 export interface Flow {
   id: string;
@@ -8,6 +15,8 @@ export interface Flow {
   auth_hint?: string | null;
   success_hint?: string | null;
   report_template?: Record<string, unknown> | null;
+  agent_count?: number | null;
+  agent_roles?: string[] | null;
   created_at: string;
 }
 
@@ -48,6 +57,8 @@ export interface Evidence {
   run_timeline: RunTimelineEvent[];
   trace: TraceReviewStatus;
   comparison: RunComparison;
+  parallelism: ParallelismReview;
+  parent_review: ParentReviewResult;
   langsmith: ManagerLangSmithInfo | null;
   manager: {
     current: ManagerContainerSnapshot | null;
@@ -61,75 +72,6 @@ export interface EvidenceArtifactSummary {
   status: "ready" | "missing";
   url: string | null;
   reason: string | null;
-}
-
-export interface RunTimelineEvent {
-  event_type: string;
-  label: string;
-  occurred_at: string | null;
-  source: string;
-  artifact_url: string | null;
-  detail: string | null;
-}
-
-export interface TraceReviewStatus {
-  trace_status: "available" | "partial" | "unavailable";
-  trace_status_reason: string | null;
-  remote_trace_export_status: "available" | "unavailable";
-  remote_trace_export_status_reason: string | null;
-  trace_correlation_status: "available" | "degraded";
-  trace_correlation_status_reason: string | null;
-  trace_id: string | null;
-  traceparent: string | null;
-  harness_job_id: string | null;
-}
-
-export interface RunComparison {
-  verdict: "improved" | "regressed" | "unchanged" | "inconclusive";
-  current_run_id: string;
-  baseline_run_id: string | null;
-  comparison_key: ComparisonKey;
-  baseline_selection: BaselineSelection;
-  baseline_run: ComparisonRunSummary | null;
-  current_run: ComparisonRunSummary;
-  meaningful_changes: MeaningfulChange[];
-  evidence_links: ComparisonEvidenceLink[];
-  recommended_action: "no_action" | "investigate" | "rerun" | "block_release" | "manual_review";
-  comparison_status: "complete" | "partial" | "degraded" | "inconclusive";
-  reason: string | null;
-}
-
-export interface ComparisonKey {
-  flow_id: string;
-  flow_version: string;
-  environment_key: string;
-}
-
-export interface BaselineSelection {
-  strategy: string;
-  selected_completed_at: string | null;
-  reason: string | null;
-}
-
-export interface ComparisonRunSummary {
-  run_id: string;
-  status: Run["status"];
-  agent_result: number | null;
-  environment_key: string;
-  completed_at: string | null;
-}
-
-export interface MeaningfulChange {
-  change_type: string;
-  label: string;
-  baseline: string | null;
-  current: string | null;
-}
-
-export interface ComparisonEvidenceLink {
-  label: string;
-  current_url: string | null;
-  baseline_url: string | null;
 }
 
 export type StoredRun = Run & {

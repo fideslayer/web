@@ -1,6 +1,7 @@
 import type { Evidence, Flow, ManagerContainerSnapshot, ManagerRuntimeArtifact, Run } from "../apiTypes";
 import { readyArtifactSummary } from "./artifactSummaries";
 import { comparison } from "./comparisonData";
+import { parallelism, parentReview } from "./parallelData";
 import { runTimeline, traceArtifact, traceStatus } from "./traceData";
 
 export const flows: Flow[] = [
@@ -23,7 +24,6 @@ export const flows: Flow[] = [
     created_at: "2026-07-26T09:05:00Z",
   },
 ];
-
 export const runs: Run[] = [
   {
     id: "run-running",
@@ -77,7 +77,6 @@ export const runs: Run[] = [
     archived_at: "2026-07-26T10:00:00Z",
   },
 ];
-
 export const artifacts: ManagerRuntimeArtifact[] = [
   traceArtifact,
   {
@@ -117,7 +116,6 @@ export const containerSnapshot: ManagerContainerSnapshot = {
   started_at: "2026-07-26T09:15:00Z",
   status: "exited",
 };
-
 export const runtimeFailure: NonNullable<NonNullable<Evidence["manager"]["last_result"]>["failure"]> = {
   category: "browser",
   reason: "Browser context closed before the trace could be finalized.",
@@ -133,6 +131,8 @@ export const evidence: Evidence = {
   run_timeline: runTimeline,
   trace: traceStatus,
   comparison,
+  parallelism,
+  parent_review: parentReview,
   langsmith: {
     enabled: true,
     endpoint: "https://api.smith.langchain.com",
