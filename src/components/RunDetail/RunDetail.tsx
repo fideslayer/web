@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { api } from "../../api";
-import type { Evidence } from "../../api";
+import type { Evidence, Flow } from "../../api";
 import { runStatusLabel } from "../../runStatus";
-import { HumanReview, StopRunButton } from "../RunDetailActions";
+import { StopRunButton } from "../RunDetailActions";
 import { isLangSmithTraceUrl, playwrightViewerHref, RunArtifacts } from "../RunDetailArtifacts";
 import { RunRuntimeFailure } from "../RunRuntimeFailure";
 import {
@@ -19,8 +19,9 @@ import {
   RunLinks,
   TraceStatusSection,
 } from "../RunDetailSections";
+import { DogfoodResultSurface, type ReviewDecision } from "../DogfoodResultSurface";
 
-export function RunDetail({ runId, onChanged }: { runId: string; onChanged: () => void }) {
+export function RunDetail({ flow, runId, onChanged }: { flow: Flow | null; runId: string; onChanged: () => void }) {
   const [evidence, setEvidence] = useState<Evidence | null>(null);
   const [note, setNote] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -52,7 +53,7 @@ export function RunDetail({ runId, onChanged }: { runId: string; onChanged: () =
   const langsmithTraceHref = evidence.langsmith?.url && isLangSmithTraceUrl(evidence.langsmith.url) ? evidence.langsmith.url : null;
   const langsmithTracePending = Boolean(evidence.langsmith?.url && !langsmithTraceHref);
 
-  const decide = async (decision: "pass" | "exception") => {
+  const decide = async (decision: ReviewDecision) => {
     try {
       await api.review(run.id, decision, note);
       await load();
@@ -95,6 +96,7 @@ export function RunDetail({ runId, onChanged }: { runId: string; onChanged: () =
       {run.status === "initializing" && (
         <p className="startup-hint">Preparing the agent container. The run will begin when the runtime is ready.</p>
       )}
+      <DogfoodResultSurface evidence={evidence} error={error} flow={flow} note={note} setNote={setNote} onDecide={decide} />
       <RunRuntimeFailure failure={runtimeFailure} />
       <RunLinks
         langsmithTraceHref={langsmithTraceHref}
@@ -119,7 +121,6 @@ export function RunDetail({ runId, onChanged }: { runId: string; onChanged: () =
       />
       <LangSmithSection langsmith={evidence.langsmith} langsmithTraceHref={langsmithTraceHref} />
       <LogsSection logs={logs} />
-      <HumanReview note={note} run={run} setNote={setNote} onDecide={decide} />
     </div>
   );
 }

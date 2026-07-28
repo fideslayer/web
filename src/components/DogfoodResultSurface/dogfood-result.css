@@ -1,0 +1,45 @@
+.dogfood-result {
+  background: #12151b;
+  border: 1px solid #262a33;
+  border-radius: 12px;
+  display: grid;
+  gap: 14px;
+  margin: 0 0 22px;
+  max-width: 920px;
+  padding: 18px;
+}
+.dogfood-result.ready_for_decision { border-color: #1d7a3e; }
+.dogfood-result.evidence_incomplete,
+.dogfood-result.needs_retry { border-color: #8a6d1a; }
+.dogfood-result.blocked_before_report,
+.dogfood-result.blocked_release { border-color: #8a2a2a; }
+.dogfood-result-header { align-items: start; display: flex; gap: 16px; justify-content: space-between; }
+.dogfood-result-header h2 { color: #e6e8ee; font-size: 24px; letter-spacing: normal; margin: 0; text-transform: none; }
+.dogfood-state { border-radius: 999px; font-size: 11px; font-weight: 700; padding: 5px 10px; text-transform: uppercase; }
+.dogfood-state.ready_for_decision,
+.dogfood-state.released_or_accepted { background: #14331f; color: #63d888; }
+.dogfood-state.evidence_incomplete,
+.dogfood-state.needs_retry { background: #33301a; color: #e3cf6d; }
+.dogfood-state.blocked_before_report,
+.dogfood-state.blocked_release { background: #3a1a1a; color: #ff8f8f; }
+.dogfood-context-grid { display: grid; gap: 8px 14px; grid-template-columns: 160px minmax(0, 1fr); margin: 0; }
+.dogfood-context-grid dt { color: #9aa3b2; }
+.dogfood-context-grid dd { margin: 0; }
+.dogfood-summary,
+.retry-guidance,
+.review-recorded { margin: 0; }
+.retry-guidance { color: #e3cf6d; }
+.dogfood-result h3 { color: #9aa3b2; font-size: 12px; letter-spacing: 0.06em; margin: 6px 0 8px; text-transform: uppercase; }
+.report-answer-list,
+.evidence-checklist { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.report-answer-list li,
+.evidence-checklist li { background: #0f1115; border: 1px solid #262a33; border-radius: 8px; display: grid; gap: 4px; padding: 10px 12px; }
+.report-answer-list span,
+.evidence-checklist span,
+.evidence-checklist small { color: #9aa3b2; font-size: 12px; }
+.evidence-checklist li.ready { border-color: #1d7a3e; }
+.evidence-checklist li.warning { border-color: #8a6d1a; }
+.evidence-checklist li.blocked,
+.evidence-checklist li.missing { border-color: #8a2a2a; }
+.evidence-checklist a { color: #7db3ff; font-size: 13px; }
+.release-decision-panel textarea { display: block; margin-bottom: 8px; max-width: 560px; width: 100%; }

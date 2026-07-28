@@ -76,7 +76,7 @@ export interface Run {
   report: string | null;
   report_answers: unknown | null;
   blocked_bucket: string | null;
-  review_decision: "pass" | "exception" | null;
+  review_decision: "pass" | "block" | "exception" | null;
   review_note: string | null;
   created_at: string;
   finished_at: string | null;

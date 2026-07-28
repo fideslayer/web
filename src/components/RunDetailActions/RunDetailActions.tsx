@@ -10,7 +10,7 @@ export function HumanReview({
   note: string;
   run: Run;
   setNote: (note: string) => void;
-  onDecide: (decision: "pass" | "exception") => void;
+  onDecide: (decision: "pass" | "block" | "exception") => void;
 }) {
   if (run.status === "running") return null;
 

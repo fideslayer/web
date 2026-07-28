@@ -58,7 +58,7 @@ export const api = {
       body: JSON.stringify({}),
     }).then(() => ({ stopping: true })),
 
-  review: (runId: string, decision: "pass" | "exception", note: string) =>
+  review: (runId: string, decision: "pass" | "block" | "exception", note: string) =>
     request<Run>(`/api/runs/${runId}/review`, {
       method: "POST",
       body: JSON.stringify({ decision, note }),

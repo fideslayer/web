@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { evidence } from "../../stories/mockData";
+import { evidence, flows } from "../../stories/mockData";
 import { partialEvidence } from "../../stories/partialEvidence";
 import { RunDetail } from "./RunDetail";
 
@@ -26,6 +26,7 @@ type Story = StoryObj<typeof meta>;
 export const LoadedEvidence: Story = {
   args: {
     runId: evidence.run.id,
+    flow: flows[1],
     onChanged: () => undefined,
   },
 };
@@ -33,6 +34,7 @@ export const LoadedEvidence: Story = {
 export const PartialEvidence: Story = {
   args: {
     runId: partialEvidence.run.id,
+    flow: flows[1],
     onChanged: () => undefined,
   },
 };

@@ -115,7 +115,7 @@ export default function App() {
             />
           </section>
         ) : selectedRun ? (
-          <RunDetail runId={selectedRun} onChanged={refresh} />
+          <RunDetail flow={selectedFlow(flows, runs, selectedRun)} runId={selectedRun} onChanged={refresh} />
         ) : (
           <div className="empty">
             Select a run to inspect its evidence bundle, or <button className="link-button" onClick={openNewFlowPage}>create a new flow</button>.
@@ -139,4 +139,9 @@ function normalizePath(path: string) {
 
 function runPath(runId: string) {
   return `/runs/${encodeURIComponent(runId)}`;
+}
+
+function selectedFlow(flows: Flow[], runs: Run[], runId: string) {
+  const run = runs.find((candidate) => candidate.id === runId);
+  return flows.find((flow) => flow.id === run?.flow_id) ?? null;
 }
