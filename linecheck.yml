@@ -10,6 +10,7 @@ rules:
 
 exclude:
   - "dist/**"
+  - "storybook-static/**"
   - "src/generated/**"
   - "node_modules/**"
   - "pnpm-lock.yaml"
