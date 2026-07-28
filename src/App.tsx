@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { api } from "./api";
 import type { Flow, Run, Schedule } from "./api";
+import { DogfoodChangeCoverageBoard } from "./components/DogfoodChangeCoverageBoard";
 import { DogfoodRunSetupPage } from "./components/DogfoodRunSetupPage";
 import { RunDetail } from "./components/RunDetail";
 import { RunList } from "./components/RunList";
@@ -27,7 +28,6 @@ export default function App() {
       setError(String(e));
     }
   }, []);
-
   useEffect(() => {
     refresh();
     const t = setInterval(refresh, 2000);
@@ -41,21 +41,24 @@ export default function App() {
       globalThis.removeEventListener("popstate", onPopState);
     };
   }, []);
-
   const navigate = useCallback((path: string) => {
     if (globalThis.location.pathname !== path) {
       globalThis.history.pushState(null, "", path);
     }
     setCurrentPath(path);
   }, []);
-
   const selectRun = useCallback((runId: string) => {
     navigate(runPath(runId));
   }, [navigate]);
-
   const openNewFlowPage = useCallback(() => {
     navigate(NEW_FLOW_PATH);
   }, [navigate]);
+
+  const startRun = useCallback(async (flowId: string) => {
+    const run = await api.startRun(flowId);
+    selectRun(run.id);
+    refresh();
+  }, [refresh, selectRun]);
 
   return (
     <div className="layout">
@@ -91,11 +94,7 @@ export default function App() {
           selected={selectedRun}
           onSelect={selectRun}
           onShowArchivedChange={setShowArchivedRuns}
-          onStart={async (flowId) => {
-            const run = await api.startRun(flowId);
-            selectRun(run.id);
-            refresh();
-          }}
+          onStart={startRun}
         />
         <SchedulePanel flows={flows} schedules={schedules} onChanged={refresh} />
       </aside>
@@ -117,9 +116,12 @@ export default function App() {
         ) : selectedRun ? (
           <RunDetail flow={selectedFlow(flows, runs, selectedRun)} runId={selectedRun} onChanged={refresh} />
         ) : (
-          <div className="empty">
-            Select a run to inspect its evidence bundle, or <button className="link-button" onClick={openNewFlowPage}>create a new flow</button>.
-          </div>
+          <DogfoodChangeCoverageBoard
+            flows={flows}
+            runs={runs}
+            onOpenRun={selectRun}
+            onStartRun={startRun}
+          />
         )}
       </main>
     </div>

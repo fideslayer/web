@@ -24,10 +24,6 @@ Each release folder contains:
 
 ## Release ladder
 
-- [v0.0.1](./v0.0.1/) — review command center
-- [v0.0.2](./v0.0.2/) — dogfood run setup
-- [v0.0.4](./v0.0.4/) — dogfood change coverage
-
 Implemented client releases are cannibalized into the app and long-lived product docs.
 
 ## What this is for
