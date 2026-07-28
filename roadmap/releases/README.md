@@ -25,6 +25,7 @@ Each release folder contains:
 ## Release ladder
 
 - [v0.0.1](./v0.0.1/) — review command center
+- [v0.0.2](./v0.0.2/) — dogfooding run setup
 
 ## What this is for
 
