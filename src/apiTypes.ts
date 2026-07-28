@@ -1,5 +1,6 @@
 import type { components } from "./generated/runtime-agent-manager";
 import type {
+  AdapterStatusSnapshot,
   ParallelismReview,
   ParentReviewResult,
   RunComparison,
@@ -59,6 +60,7 @@ export interface Evidence {
   comparison: RunComparison;
   parallelism: ParallelismReview;
   parent_review: ParentReviewResult;
+  adapter_status: AdapterStatusSnapshot;
   langsmith: ManagerLangSmithInfo | null;
   manager: {
     current: ManagerContainerSnapshot | null;

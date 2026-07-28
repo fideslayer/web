@@ -8,6 +8,7 @@ import { RunRuntimeFailure } from "../RunRuntimeFailure";
 import {
   AgentReport,
   AgentVerdict,
+  AdapterStatusSection,
   ContainerSnapshot,
   EvidenceCaptureSummary,
   LangSmithSection,
@@ -102,6 +103,7 @@ export function RunDetail({ runId, onChanged }: { runId: string; onChanged: () =
       />
       <AgentVerdict run={run} />
       <AgentReport answers={run.report_answers} report={run.report} />
+      <AdapterStatusSection status={evidence.adapter_status} />
       <ParallelAgentSection evidence={evidence} />
       <RunComparisonSection comparison={evidence.comparison} />
       <ContainerSnapshot snapshot={snapshot} />

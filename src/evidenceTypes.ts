@@ -107,3 +107,16 @@ export interface ParentReviewResult {
   agent_outcomes: AgentOutcome[];
   merge_notes: string[];
 }
+
+export interface AdapterStatusSnapshot {
+  adapter_status: "available" | "degraded" | "unavailable";
+  namespace: string | null;
+  job_name: string | null;
+  job_status: "pending" | "running" | "complete" | "failed" | "timed_out" | "unknown";
+  pod_status_summary: string | null;
+  artifact_status: "available" | "degraded" | "missing";
+  last_transition_at: string | null;
+  reason: string | null;
+  message: string | null;
+  diagnostic_refs: string[];
+}

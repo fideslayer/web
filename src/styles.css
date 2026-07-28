@@ -313,10 +313,13 @@ button:disabled {
 .comparison-card span, .comparison-card small, .comparison-changes span, .comparison-link-group { color: #9aa3b2; font-size: 12px; }
 .comparison-grid { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); max-width: 760px; } .comparison-summary { margin: 0; white-space: pre-wrap; }
 .comparison-changes { display: grid; gap: 8px; list-style: none; margin: 10px 0; max-width: 760px; padding: 0; } .comparison-changes li { display: grid; gap: 4px; } .comparison-link-group { display: flex; gap: 8px; }
-.parallel-review, .agent-outcomes li, .merge-notes li { background: #12151b; border: 1px solid #262a33; border-radius: 8px; padding: 10px 12px; }
+.parallel-review, .adapter-status, .agent-outcomes li, .merge-notes li, .diagnostic-refs li { background: #12151b; border: 1px solid #262a33; border-radius: 8px; padding: 10px 12px; }
 .parallel-review { display: grid; gap: 4px; margin-bottom: 10px; max-width: 760px; } .parallel-review.pass { border-color: #1d7a3e; } .parallel-review.blocked { border-color: #8a2a2a; } .parallel-review.degraded, .parallel-review.needs_human_review { border-color: #8a6d1a; }
-.parallel-review span, .parallel-review small, .agent-outcomes small, .merge-notes li { color: #9aa3b2; font-size: 12px; }
+.adapter-status { display: grid; gap: 4px; margin-bottom: 10px; max-width: 760px; } .adapter-status.available { border-color: #1d7a3e; } .adapter-status.degraded { border-color: #8a6d1a; } .adapter-status.unavailable { border-color: #8a2a2a; }
+.adapter-status-grid { display: grid; grid-template-columns: 140px minmax(0, 1fr); margin: 10px 0; max-width: 760px; row-gap: 6px; } .adapter-status-grid dt { color: #9aa3b2; } .adapter-status-grid dd { margin: 0; }
+.parallel-review span, .parallel-review small, .adapter-status span, .adapter-status small, .agent-outcomes small, .merge-notes li, .diagnostic-refs li { color: #9aa3b2; font-size: 12px; }
 .agent-outcomes, .merge-notes { display: grid; gap: 8px; list-style: none; margin: 10px 0; max-width: 760px; padding: 0; } .agent-outcomes li { display: grid; gap: 4px; }
+.diagnostic-refs { display: grid; gap: 8px; list-style: none; margin: 10px 0; max-width: 760px; padding: 0; }
 .shots { display: flex; flex-wrap: wrap; gap: 12px; }
 .shots a {
   display: flex;
