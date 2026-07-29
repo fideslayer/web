@@ -96,7 +96,7 @@ export function summarizeDogfoodResult(evidence: Evidence) {
 export function dogfoodContext(flow: Flow | null, run: Run) {
   return {
     change: run.trigger === "scheduled" ? `Scheduled run${run.scheduled_for ? ` for ${run.scheduled_for}` : ""}` : "Manual release-confidence run",
-    environment: flow?.target_url ?? "Unknown environment",
+    environment: flow?.site_url ?? "Unknown environment",
     goal: flow?.goal ?? "Unknown dogfood goal",
   };
 }

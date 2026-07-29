@@ -33,7 +33,7 @@ export function coverageCounts(rows: ChangeCoverageRow[]) {
 }
 
 function deriveChangeCoverageState(flow: Flow, run: Run | null): CoverageState {
-  if (!flow.target_url.trim() || !flow.goal.trim()) return "blocked";
+  if (!flow.site_url.trim() || !flow.goal.trim()) return "blocked";
   if (!run) return "needs_run";
   if (run.status === "initializing" || run.status === "running") return "running";
   if (run.review_decision === "pass" || run.review_decision === "exception") return "accepted";
@@ -56,7 +56,7 @@ function latestRunForFlow(flow: Flow, runs: Run[]) {
 }
 
 function coverageReason(flow: Flow, run: Run | null, state: CoverageState) {
-  if (!flow.target_url.trim()) return "Missing integrated environment URL.";
+  if (!flow.site_url.trim()) return "Missing integrated environment URL.";
   if (!flow.goal.trim()) return "Missing dogfood flow goal.";
   if (!run) return "No dogfood run covers this change yet.";
   if (state === "running") return "Latest dogfood run is still active.";

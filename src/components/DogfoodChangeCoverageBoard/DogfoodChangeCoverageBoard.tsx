@@ -52,7 +52,7 @@ function DogfoodChangeRow({
         <p>{row.reason}</p>
       </div>
       <dl className="coverage-detail">
-        <dt>Environment</dt><dd>{row.flow.target_url || "Missing"}</dd>
+        <dt>Environment</dt><dd>{row.flow.site_url || "Missing"}</dd>
         <dt>Goal</dt><dd>{row.flow.goal || "Missing"}</dd>
         <dt>Latest run</dt><dd>{row.latestRun?.id ?? "None"}</dd>
       </dl>

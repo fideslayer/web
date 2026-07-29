@@ -12,7 +12,7 @@ export const flows: Flow[] = [
   {
     id: "flow-checkout",
     name: "Checkout smoke",
-    target_url: "https://preview.example.com/checkout",
+    site_url: "https://preview.example.com/checkout",
     goal: "Add an item to the cart and complete checkout with the test card.",
     auth_hint: "Use the seeded QA account.",
     success_hint: "Receipt page is visible.",
@@ -21,7 +21,7 @@ export const flows: Flow[] = [
   {
     id: "flow-login",
     name: "Login smoke",
-    target_url: "https://preview.example.com/login",
+    site_url: "https://preview.example.com/login",
     goal: "Sign in and reach the dashboard.",
     auth_hint: null,
     success_hint: null,

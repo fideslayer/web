@@ -23,7 +23,7 @@ export function FlowForm({ onCreated }: { onCreated: (flow: Flow) => Promise<voi
         try {
           const flow = await api.createFlow({
             name: name || goal.slice(0, 40),
-            target_url: url,
+            site_url: url,
             goal,
             auth_hint: authHint || null,
             agent_count: parseAgentCount(agentCount),
@@ -46,7 +46,7 @@ export function FlowForm({ onCreated }: { onCreated: (flow: Flow) => Promise<voi
       <h2>New flow</h2>
       <input placeholder="Name (optional)" value={name} onChange={(e) => setName(e.target.value)} />
       <input
-        placeholder="Target URL (preview/staging)"
+        placeholder="Site URL (preview/staging)"
         value={url}
         required
         onChange={(e) => setUrl(e.target.value)}

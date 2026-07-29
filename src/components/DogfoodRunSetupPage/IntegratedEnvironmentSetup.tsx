@@ -13,8 +13,8 @@ export function IntegratedEnvironmentSetup({ state, onChange }: Props) {
       <input
         placeholder="Preview or staging URL"
         required
-        value={state.targetUrl}
-        onChange={(event) => onChange({ targetUrl: event.target.value })}
+        value={state.siteUrl}
+        onChange={(event) => onChange({ siteUrl: event.target.value })}
       />
       <label className="check-row">
         <input

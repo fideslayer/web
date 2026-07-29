@@ -8,7 +8,7 @@
 │ and evidence expectations before runtime starts.             │
 │                                                              │
 │ [Change context]        [Integrated environment]             │
-│ Product change          Target URL                           │
+│ Product change          Site URL                           │
 │ ┌───────────────────┐  ┌──────────────────────────────────┐ │
 │ │ ...localized...   │  │ https://staging.example.com       │ │
 │ └───────────────────┘  └──────────────────────────────────┘ │

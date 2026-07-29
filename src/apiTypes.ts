@@ -11,7 +11,7 @@ import type {
 export interface Flow {
   id: string;
   name: string;
-  target_url: string;
+  site_url: string;
   goal: string;
   auth_hint?: string | null;
   success_hint?: string | null;

@@ -15,7 +15,7 @@ const missingEnvironmentFlow: Flow = {
   ...flows[0],
   id: "flow-missing-env",
   name: "Billing preview",
-  target_url: "",
+  site_url: "",
 };
 
 const staleFlow: Flow = {

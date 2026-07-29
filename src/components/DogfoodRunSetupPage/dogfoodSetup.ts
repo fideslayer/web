@@ -7,7 +7,7 @@ export interface DogfoodSetupState {
   changeKind: ChangeKind;
   changeRef: string;
   changeSummary: string;
-  targetUrl: string;
+  siteUrl: string;
   privateEnvironment: boolean;
   authHint: string;
   sensitiveAuthHint: boolean;
@@ -31,7 +31,7 @@ export const initialDogfoodSetup: DogfoodSetupState = {
   changeKind: "manual_check",
   changeRef: "",
   changeSummary: "",
-  targetUrl: "",
+  siteUrl: "",
   privateEnvironment: false,
   authHint: "",
   sensitiveAuthHint: true,
@@ -45,7 +45,7 @@ export const initialDogfoodSetup: DogfoodSetupState = {
 };
 
 export function validateDogfoodSetup(state: DogfoodSetupState): string | null {
-  if (!state.targetUrl.trim()) return "Integrated environment URL is required.";
+  if (!state.siteUrl.trim()) return "Integrated environment URL is required.";
   if (!state.goal.trim()) return "Dogfood flow goal is required.";
   if (state.privateEnvironment && !state.authHint.trim()) {
     return "Private environments need auth or access hints before the run starts.";
@@ -60,7 +60,7 @@ export function deriveDogfoodPreview(state: DogfoodSetupState): DogfoodPreview {
   const evidence = blocks.filter((block) => block.type === "evidence").map((block) => block.prompt || block.title);
   return {
     change: describeChange(state),
-    environment: state.targetUrl.trim() || "Missing integrated environment URL",
+    environment: state.siteUrl.trim() || "Missing integrated environment URL",
     mission: state.goal.trim() || "Missing dogfood goal",
     context: redactSetupPreview(state),
     blocks,
@@ -75,7 +75,7 @@ export function buildDogfoodFlow(state: DogfoodSetupState): Omit<Flow, "id" | "c
   const questionBlocks = preview.blocks.filter((block) => block.type === "question");
   return {
     name: flowName(preview),
-    target_url: state.targetUrl.trim(),
+    site_url: state.siteUrl.trim(),
     goal: state.goal.trim(),
     auth_hint: state.authHint.trim() || null,
     agent_count: parseAgentCount(state.agentCount),
