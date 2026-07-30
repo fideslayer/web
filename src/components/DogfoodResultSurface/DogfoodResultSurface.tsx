@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { Evidence, Flow } from "../../api";
 import {
   deriveDogfoodResultState,
@@ -38,7 +39,7 @@ export function DogfoodResultSurface({ evidence, flow, note, setNote, onDecide, 
         <DogfoodResultStateBadge state={state} />
       </div>
       <div className="decision-metrics">
-        <MetricCard label="Confidence" value={formatScore(evidence.run.confidence ?? evidence.run.agent_result)} />
+        <MetricCard label="Confidence" value={<ConfidenceValue confidence={evidence.run.confidence} />} />
         <MetricCard label="Evidence ready" value={`${readyEvidence}/${readiness.length}`} />
         <MetricCard label="Runtime" value={runRuntimeLabel(evidence.run.status)} />
       </div>
@@ -70,12 +71,22 @@ function DogfoodResultStateBadge({ state }: { state: ReturnType<typeof deriveDog
   return <span className={`dogfood-state ${state}`}>{dogfoodStatusCopy(state)}</span>;
 }
 
-function MetricCard({ label, value }: { label: string; value: string }) {
+function MetricCard({ label, value }: { label: string; value: ReactNode }) {
   return (
     <div className="decision-metric">
       <span>{label}</span>
       <strong>{value}</strong>
     </div>
+  );
+}
+
+function ConfidenceValue({ confidence }: { confidence: number | null }) {
+  if (typeof confidence === "number") return <>{formatScore(confidence)}</>;
+
+  return (
+    <span className="confidence-loading" role="status" aria-label="Confidence loading">
+      <span aria-hidden="true" />
+    </span>
   );
 }
 
@@ -86,7 +97,7 @@ function decisionHeadline(state: ReturnType<typeof deriveDogfoodResultState>) {
 }
 
 function formatScore(score: number | null) {
-  return typeof score === "number" ? `${Math.round(score * 100)}%` : "Pending";
+  return typeof score === "number" ? `${Math.round(score * 100)}%` : "";
 }
 
 function runRuntimeLabel(status: Evidence["run"]["status"]) {

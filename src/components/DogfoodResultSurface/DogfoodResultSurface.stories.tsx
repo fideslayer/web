@@ -55,6 +55,15 @@ export const EvidenceIncomplete: Story = {
   },
 };
 
+export const ConfidencePending: Story = {
+  args: {
+    evidence: {
+      ...evidence,
+      run: { ...evidence.run, agent_result: null, confidence: null, review_decision: null, review_note: null, reviewed_at: null, status: "running" },
+    },
+  },
+};
+
 export const PassDecisionRecorded: Story = {
   args: {
     evidence,
