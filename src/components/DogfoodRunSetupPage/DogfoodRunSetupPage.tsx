@@ -8,16 +8,19 @@ import { IntegratedEnvironmentSetup } from "./IntegratedEnvironmentSetup";
 import { PreRunDogfoodPreview } from "./PreRunDogfoodPreview";
 import { buildDogfoodFlow, deriveDogfoodPreview, initialDogfoodSetup, validateDogfoodSetup } from "./dogfoodSetup";
 import type { DogfoodSetupState } from "./dogfoodSetup";
+import "./dogfood-run-setup.css";
 
 interface Props {
+  initialState?: DogfoodSetupState;
   onStarted: (run: Run, flow: Flow) => Promise<void> | void;
 }
 
-export function DogfoodRunSetupPage({ onStarted }: Props) {
-  const [state, setState] = useState<DogfoodSetupState>(initialDogfoodSetup);
+export function DogfoodRunSetupPage({ initialState, onStarted }: Props) {
+  const [state, setState] = useState<DogfoodSetupState>(initialState ?? initialDogfoodSetup);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const preview = useMemo(() => deriveDogfoodPreview(state), [state]);
+  const readiness = setupReadiness(state, preview.blocks.length);
 
   const update = (patch: Partial<DogfoodSetupState>) => {
     setState((current) => ({ ...current, ...patch }));
@@ -41,22 +44,59 @@ export function DogfoodRunSetupPage({ onStarted }: Props) {
   };
 
   return (
-    <div className="dogfood-setup">
-      <div className="setup-fields">
+    <div className="dogfood-setup redesigned">
+      <SetupStepper readiness={readiness} />
+      <div className="setup-fields setup-flow">
         <ChangeContextSetup state={state} onChange={update} />
         <IntegratedEnvironmentSetup state={state} onChange={update} />
         <DogfoodFlowGoalSetup state={state} onChange={update} />
         <DogfoodReportContractSetup state={state} onChange={update} />
       </div>
-      <div className="setup-summary">
-        <PreRunDogfoodPreview preview={preview} />
-        {error && <div className="error">{error}</div>}
-        <div className="actions">
-          <button disabled={busy} type="button" onClick={submit}>
-            {busy ? "Starting dogfood run…" : "Start dogfood run"}
-          </button>
-        </div>
+      <div className="setup-summary receipt-rail">
+        <PreRunDogfoodPreview busy={busy} error={error} preview={preview} readiness={readiness} onStart={submit} />
       </div>
     </div>
   );
+}
+
+export interface SetupReadiness {
+  change: boolean;
+  environment: boolean;
+  mission: boolean;
+  report: boolean;
+}
+
+function setupReadiness(state: DogfoodSetupState, reportBlocks: number): SetupReadiness {
+  return {
+    change: Boolean(state.changeRef.trim() || state.changeSummary.trim() || state.changeKind === "manual_check"),
+    environment: Boolean(state.siteUrl.trim()),
+    mission: Boolean(state.goal.trim()),
+    report: reportBlocks > 0,
+  };
+}
+
+function SetupStepper({ readiness }: { readiness: SetupReadiness }) {
+  const steps = [
+    { key: "change", label: "Change", ready: readiness.change },
+    { key: "environment", label: "Environment", ready: readiness.environment },
+    { key: "mission", label: "Mission", ready: readiness.mission },
+    { key: "report", label: "Report", ready: readiness.report },
+    { key: "review", label: "Review", ready: readiness.environment && readiness.mission },
+  ];
+
+  return (
+    <ol className="setup-stepper" aria-label="Run setup progress">
+      {steps.map((step, index) => (
+        <li className={step.ready ? "done" : index === firstIncomplete(steps) ? "active" : "pending"} key={step.key}>
+          <span>{step.ready ? "✓" : index + 1}</span>
+          <strong>{step.label}</strong>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function firstIncomplete(steps: { ready: boolean }[]) {
+  const index = steps.findIndex((step) => !step.ready);
+  return index === -1 ? steps.length - 1 : index;
 }

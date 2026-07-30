@@ -25,27 +25,31 @@ export function DogfoodResultSurface({ evidence, flow, note, setNote, onDecide, 
   const context = dogfoodContext(flow, evidence.run);
   const readiness = deriveEvidenceReadiness(evidence);
   const guidance = deriveRetryGuidance(evidence);
+  const readyEvidence = readiness.filter((item) => item.status === "ready").length;
 
   return (
     <section className={`dogfood-result ${state}`}>
-      <div className="dogfood-result-header">
+      <div className="decision-hero">
         <div>
-          <p className="eyebrow">Dogfood result</p>
-          <h2>Can this product change release?</h2>
+          <p className="eyebrow">Human release decision</p>
+          <h2>{decisionHeadline(state)}</h2>
+          <p>{summarizeDogfoodResult(evidence)}</p>
         </div>
         <DogfoodResultStateBadge state={state} />
+      </div>
+      <div className="decision-metrics">
+        <MetricCard label="Confidence" value={formatScore(evidence.run.confidence ?? evidence.run.agent_result)} />
+        <MetricCard label="Evidence ready" value={`${readyEvidence}/${readiness.length}`} />
+        <MetricCard label="Runtime" value={runRuntimeLabel(evidence.run.status)} />
       </div>
       <dl className="dogfood-context-grid">
         <dt>Change</dt>
         <dd>{context.change}</dd>
-        <dt>Integrated environment</dt>
+        <dt>Environment</dt>
         <dd>{context.environment}</dd>
-        <dt>Dogfood goal</dt>
+        <dt>Goal</dt>
         <dd>{context.goal}</dd>
-        <dt>Report time</dt>
-        <dd>{evidence.run.finished_at ?? "Report not finished"}</dd>
       </dl>
-      <p className="dogfood-summary">{summarizeDogfoodResult(evidence)}</p>
       {guidance && <p className="retry-guidance">{guidance}</p>}
       <ReportAnswers entries={reportAnswerEntries(evidence.run.report_answers)} />
       <EvidenceBundleChecklist items={readiness} />
@@ -64,6 +68,31 @@ export function DogfoodResultSurface({ evidence, flow, note, setNote, onDecide, 
 
 function DogfoodResultStateBadge({ state }: { state: ReturnType<typeof deriveDogfoodResultState> }) {
   return <span className={`dogfood-state ${state}`}>{dogfoodStatusCopy(state)}</span>;
+}
+
+function MetricCard({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="decision-metric">
+      <span>{label}</span>
+      <strong>{value}</strong>
+    </div>
+  );
+}
+
+function decisionHeadline(state: ReturnType<typeof deriveDogfoodResultState>) {
+  if (state === "ready_for_decision" || state === "released_or_accepted") return "Go recommendation";
+  if (state === "blocked_release" || state === "blocked_before_report") return "No-Go until resolved";
+  return "Review required";
+}
+
+function formatScore(score: number | null) {
+  return typeof score === "number" ? `${Math.round(score * 100)}%` : "Pending";
+}
+
+function runRuntimeLabel(status: Evidence["run"]["status"]) {
+  if (status === "done") return "Done";
+  if (status === "running" || status === "initializing") return "Running";
+  return status;
 }
 
 function reportAnswerEntries(answers: unknown) {
