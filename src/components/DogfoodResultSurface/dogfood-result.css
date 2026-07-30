@@ -69,6 +69,27 @@
 .review-recorded { margin: 0; }
 .retry-guidance { color: var(--warning-text); }
 .dogfood-result h3 { color: var(--muted); font-size: 12px; letter-spacing: 0.06em; margin: 6px 0 8px; text-transform: uppercase; }
+.evidence-progress-header { align-items: end; display: flex; gap: 16px; justify-content: space-between; }
+.evidence-progress-header h3 { margin-bottom: 4px; }
+.evidence-progress-header p { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
+.evidence-progress-header strong { font-size: 22px; margin-bottom: 8px; }
+.evidence-progress {
+  background: var(--app-bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  height: 12px;
+  margin: 0 0 12px;
+  overflow: hidden;
+}
+.evidence-progress span {
+  background: var(--success-border);
+  border-radius: inherit;
+  display: block;
+  height: 100%;
+  transition: width 220ms ease;
+}
+.evidence-progress.warning span { background: var(--warning-border); }
+.evidence-progress.blocked span { background: var(--danger-border-strong); }
 .report-answer-list,
 .evidence-checklist { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; }
 .report-answer-list li,

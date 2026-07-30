@@ -1,4 +1,5 @@
 import { requiresReleaseDecisionNote, type ReviewDecision } from "./dogfoodResult";
+import { EvidenceProgress } from "./EvidenceProgress";
 
 export interface AnswerEntry {
   key: string;
@@ -34,7 +35,7 @@ export function ReportAnswers({ entries }: { entries: AnswerEntry[] }) {
 export function EvidenceBundleChecklist({ items }: { items: ReadinessEntry[] }) {
   return (
     <div>
-      <h3>Evidence Bundle readiness</h3>
+      <EvidenceProgress items={items} />
       <ul className="evidence-checklist">
         {items.map((item) => (
           <li className={item.status} key={item.key}>
