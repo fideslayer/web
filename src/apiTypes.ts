@@ -106,6 +106,7 @@ export interface Evidence {
   artifact_manifest: ArtifactReference[];
   artifact_status: "ready" | "warning" | "blocked" | "missing";
   run_timeline: RunTimelineEvent[];
+  run_progress: RunProgressItem[];
   trace: TraceReviewStatus;
   comparison: RunComparison;
   parallelism: ParallelismReview;
@@ -124,6 +125,14 @@ export interface EvidenceArtifactSummary {
   status: "ready" | "warning" | "blocked" | "missing";
   url: string | null;
   reason: string | null;
+}
+
+export interface RunProgressItem {
+  phase: "queued" | "starting_agent" | "running_checks" | "collecting_evidence" | "report_ready";
+  label: string;
+  detail: string;
+  state: "complete" | "active" | "pending" | "blocked";
+  proof: string | null;
 }
 
 export type StoredRun = Run & {

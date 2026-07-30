@@ -5,6 +5,7 @@ import { readyArtifactSummary } from "./artifactSummaries";
 import { comparison } from "./comparisonData";
 import { parallelism, parentReview } from "./parallelData";
 import { runTimeline, traceArtifact, traceStatus } from "./traceData";
+import { readyRunProgress } from "./runProgressData";
 
 export { runtimeFailure } from "./runtimeData";
 
@@ -128,17 +129,13 @@ export const evidence: Evidence = {
   artifact_manifest: artifactManifest(artifacts),
   artifact_status: "ready",
   run_timeline: runTimeline,
+  run_progress: readyRunProgress,
   trace: traceStatus,
   comparison,
   parallelism,
   parent_review: parentReview,
   adapter_status: adapterStatus,
-  langsmith: {
-    enabled: true,
-    endpoint: "https://api.smith.langchain.com",
-    project: "flow-check-preview",
-    url: "https://smith.langchain.com/o/demo/projects/p/demo/r/abc123",
-  },
+  langsmith: { enabled: true, endpoint: "https://api.smith.langchain.com", project: "flow-check-preview", url: "https://smith.langchain.com/o/demo/projects/p/demo/r/abc123" },
   manager: {
     current: null,
     last_result: {

@@ -5,6 +5,7 @@ import { parallelism, parentReview } from "./parallelData";
 import { runTimeline, traceStatus } from "./traceData";
 import { artifactManifest } from "./artifactManifestData";
 import { artifacts, containerSnapshot, runs } from "./mockData";
+import { runningRunProgress } from "./runProgressData";
 
 const runningArtifacts = artifacts.filter((artifact) => artifact.kind === "trace" || artifact.kind === "log");
 
@@ -19,6 +20,7 @@ export const runningEvidence: Evidence = {
   artifact_manifest: artifactManifest(runningArtifacts),
   artifact_status: "warning",
   run_timeline: runTimeline.slice(0, 2),
+  run_progress: runningRunProgress,
   trace: { ...traceStatus, remote_trace_export_status: "unavailable", remote_trace_export_status_reason: "run still active" },
   comparison: { ...comparison, comparison_status: "partial" },
   parallelism,

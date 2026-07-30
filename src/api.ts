@@ -1,4 +1,4 @@
-export type { Evidence, Flow, Run, Schedule } from "./apiTypes";
+export type { Evidence, Flow, Run, RunProgressItem, Schedule } from "./apiTypes";
 import type { Evidence, Flow, Run, Schedule } from "./apiTypes";
 
 const API_BASE_URL =
