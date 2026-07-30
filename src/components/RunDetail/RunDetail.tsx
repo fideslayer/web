@@ -20,6 +20,7 @@ import {
   TraceStatusSection,
 } from "../RunDetailSections";
 import { DogfoodResultSurface, type ReviewDecision } from "../DogfoodResultSurface";
+import { RunProgressCard } from "./RunProgressCard";
 
 export function RunDetail({ flow, runId, onChanged }: { flow: Flow | null; runId: string; onChanged: () => void }) {
   const [evidence, setEvidence] = useState<Evidence | null>(null);
@@ -96,6 +97,7 @@ export function RunDetail({ flow, runId, onChanged }: { flow: Flow | null; runId
       {run.status === "initializing" && (
         <p className="startup-hint">Preparing the agent container. The run will begin when the runtime is ready.</p>
       )}
+      <RunProgressCard evidence={evidence} />
       <DogfoodResultSurface evidence={evidence} error={error} flow={flow} note={note} setNote={setNote} onDecide={decide} />
       <RunRuntimeFailure failure={runtimeFailure} />
       <RunLinks
