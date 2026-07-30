@@ -9,6 +9,8 @@ const verdictLabel: Record<Evidence["parent_review"]["verdict"], string> = {
 
 export function ParallelAgentSection({ evidence }: { evidence: Evidence }) {
   const { parallelism, parent_review: parentReview } = evidence;
+  const keyedOutcomes = withOccurrenceKeys(parentReview.agent_outcomes, (outcome) => `${outcome.agent_run_id}-${outcome.role}`);
+  const keyedNotes = withOccurrenceKeys(parentReview.merge_notes, (note) => note);
 
   return (
     <section>
@@ -21,8 +23,8 @@ export function ParallelAgentSection({ evidence }: { evidence: Evidence }) {
         </small>
       </div>
       <ul className="agent-outcomes">
-        {parentReview.agent_outcomes.map((outcome) => (
-          <li key={outcome.agent_run_id}>
+        {keyedOutcomes.map(({ item: outcome, key }) => (
+          <li key={key}>
             <strong>{outcome.role.replaceAll("_", " ")}</strong>
             <span>{outcome.status.replaceAll("_", " ")}</span>
             {outcome.verdict && <span>{outcome.verdict.replaceAll("_", " ")}</span>}
@@ -33,11 +35,21 @@ export function ParallelAgentSection({ evidence }: { evidence: Evidence }) {
       </ul>
       {parentReview.merge_notes.length > 0 && (
         <ul className="merge-notes">
-          {parentReview.merge_notes.map((note) => (
-            <li key={note}>{note.replaceAll("_", " ")}</li>
+          {keyedNotes.map(({ item: note, key }) => (
+            <li key={key}>{note.replaceAll("_", " ")}</li>
           ))}
         </ul>
       )}
     </section>
   );
+}
+
+function withOccurrenceKeys<T>(items: T[], keyFor: (item: T) => string) {
+  const counts = new Map<string, number>();
+  return items.map((item) => {
+    const baseKey = keyFor(item);
+    const occurrence = counts.get(baseKey) ?? 0;
+    counts.set(baseKey, occurrence + 1);
+    return { item, key: `${baseKey}-${String(occurrence)}` };
+  });
 }

@@ -8,6 +8,7 @@ import {
   LogsSection,
   RunLinks,
 } from "./RunDetailSections";
+import { ParallelAgentSection } from "./ParallelAgentSection";
 
 const meta = {
   title: "Components/RunDetailSections",
@@ -48,4 +49,32 @@ export const LangSmithTrace: Story = {
 
 export const Logs: Story = {
   render: () => <LogsSection logs={evidence.logs} />,
+};
+
+export const DuplicateFallbackChildOutcomes: Story = {
+  render: () => (
+    <ParallelAgentSection
+      evidence={{
+        ...evidence,
+        parent_review: {
+          ...evidence.parent_review,
+          agent_outcomes: [
+            evidence.parent_review.agent_outcomes[0],
+            {
+              ...evidence.parent_review.agent_outcomes[0],
+              agent_run_id: "child_agent_result_missing",
+              role: "challenge_edge",
+              summary: "Challenge agent result was unavailable, so parent review used available evidence.",
+            },
+            {
+              ...evidence.parent_review.agent_outcomes[0],
+              agent_run_id: "child_agent_result_missing",
+              role: "challenge_edge",
+              summary: "Second challenge agent result was unavailable during aggregation.",
+            },
+          ],
+        },
+      }}
+    />
+  ),
 };
