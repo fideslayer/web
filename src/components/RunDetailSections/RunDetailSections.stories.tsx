@@ -5,9 +5,9 @@ import {
   AgentVerdict,
   ContainerSnapshot,
   LangSmithSection,
-  LogsSection,
   RunLinks,
 } from "./RunDetailSections";
+import { LogsSection } from "./LogsSection";
 import { AdapterStatusSection } from "./AdapterStatusSection";
 import { ParallelAgentSection } from "./ParallelAgentSection";
 import { EvidenceCaptureSummary } from "./EvidenceCaptureSummary";
@@ -70,6 +70,14 @@ export const LangSmithTrace: Story = {
 
 export const Logs: Story = {
   render: () => <LogsSection logs={evidence.logs} />,
+};
+
+export const KubernetesLogsHiddenUntilDevMode: Story = {
+  render: () => <LogsSection devMode={false} isKubernetesRuntime logs={evidence.logs} onEnableDevMode={() => undefined} />,
+};
+
+export const KubernetesLogsVisibleInDevMode: Story = {
+  render: () => <LogsSection devMode isKubernetesRuntime logs={evidence.logs} onEnableDevMode={() => undefined} />,
 };
 
 export const EvidenceCaptureRequiredMissing: Story = {

@@ -136,14 +136,3 @@ export function LangSmithSection({
     </section>
   );
 }
-
-export function LogsSection({ logs }: { logs: string[] }) {
-  if (logs.length === 0) return null;
-
-  return (
-    <section>
-      <h2>Logs</h2>
-      <p className="report">{logs.join("\n")}</p>
-    </section>
-  );
-}

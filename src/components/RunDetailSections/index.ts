@@ -3,9 +3,9 @@ export {
   AgentVerdict,
   ContainerSnapshot,
   LangSmithSection,
-  LogsSection,
   RunLinks,
 } from "./RunDetailSections";
+export { LogsSection } from "./LogsSection";
 export { EvidenceCaptureSummary } from "./EvidenceCaptureSummary";
 export { AdapterStatusSection } from "./AdapterStatusSection";
 export { ParallelAgentSection } from "./ParallelAgentSection";

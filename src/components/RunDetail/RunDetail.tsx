@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { api } from "../../api";
 import type { Evidence, Flow } from "../../api";
+import { LOCAL_STORAGE_KEYS } from "../../localStorageKeys";
 import { runStatusLabel } from "../../runStatus";
 import { StopRunButton } from "../RunDetailActions";
 import { isLangSmithTraceUrl, playwrightViewerHref, RunArtifacts } from "../RunDetailArtifacts";
@@ -24,6 +25,7 @@ import { RunProgressCard } from "./RunProgressCard";
 
 export function RunDetail({ flow, runId, onChanged }: { flow: Flow | null; runId: string; onChanged: () => void }) {
   const [evidence, setEvidence] = useState<Evidence | null>(null);
+  const [devMode, setDevMode] = useState(() => readDevModePreference());
   const [note, setNote] = useState("");
   const [error, setError] = useState<string | null>(null);
 
@@ -53,6 +55,12 @@ export function RunDetail({ flow, runId, onChanged }: { flow: Flow | null; runId
   const playwrightTraceViewerHref = playwrightTrace?.url ? playwrightViewerHref(playwrightTrace.url) : null;
   const langsmithTraceHref = evidence.langsmith?.url && isLangSmithTraceUrl(evidence.langsmith.url) ? evidence.langsmith.url : null;
   const langsmithTracePending = Boolean(evidence.langsmith?.url && !langsmithTraceHref);
+  const isKubernetesRuntime = evidence.adapter_status.job_status !== "not_applicable";
+
+  const setDevModePreference = (nextDevMode: boolean) => {
+    setDevMode(nextDevMode);
+    writeDevModePreference(nextDevMode);
+  };
 
   const decide = async (decision: ReviewDecision) => {
     try {
@@ -122,7 +130,21 @@ export function RunDetail({ flow, runId, onChanged }: { flow: Flow | null; runId
         missingPlaywrightTraceReason={runtimeFailure?.browser_trace_reason}
       />
       <LangSmithSection langsmith={evidence.langsmith} langsmithTraceHref={langsmithTraceHref} />
-      <LogsSection logs={logs} />
+      <LogsSection
+        devMode={devMode}
+        isKubernetesRuntime={isKubernetesRuntime}
+        logs={logs}
+        onEnableDevMode={() => setDevModePreference(true)}
+      />
     </div>
   );
+}
+
+function readDevModePreference() {
+  if (typeof window === "undefined") return false;
+  return window.localStorage.getItem(LOCAL_STORAGE_KEYS.runDetailDevMode) === "true";
+}
+
+function writeDevModePreference(devMode: boolean) {
+  if (typeof window !== "undefined") window.localStorage.setItem(LOCAL_STORAGE_KEYS.runDetailDevMode, String(devMode));
 }
