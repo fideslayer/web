@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { EnvironmentSettings } from "./EnvironmentSettings";
 import { SettingsPage } from "./SettingsPage";
 
 const meta = {
@@ -22,4 +23,22 @@ export const Light: Story = {
   args: {
     theme: "light",
   },
+};
+
+export const EnvironmentValidationError: Story = {
+  args: {
+    theme: "dark",
+  },
+  render: () => (
+    <section className="settings-page" aria-label="Environment validation error preview">
+      <EnvironmentSettings
+        loadOnMount={false}
+        initialError="Fix environment settings before saving: Environment name is required for row 1. Initial prompt is required for prod."
+        initialEnvironments={[
+          { id: "blank-name", name: "", initialPrompt: "Run against staging." },
+          { id: "prod", name: "prod", initialPrompt: "" },
+        ]}
+      />
+    </section>
+  ),
 };

@@ -8,16 +8,27 @@ interface EnvironmentSettingsState {
   environments: EnvironmentPromptDraft[];
 }
 
-export function EnvironmentSettings() {
+interface EnvironmentSettingsProps {
+  initialEnvironments?: EnvironmentPromptDraft[];
+  initialError?: string | null;
+  loadOnMount?: boolean;
+}
+
+export function EnvironmentSettings({
+  initialEnvironments,
+  initialError = null,
+  loadOnMount = true,
+}: EnvironmentSettingsProps = {}) {
   const [state, setState] = useState<EnvironmentSettingsState>(() => {
-    const environments = readEnvironmentPrompts();
+    const environments = initialEnvironments ?? readEnvironmentPrompts();
     return { selectedEnvironment: environments[0]?.id ?? "", environments };
   });
   const [saved, setSaved] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(initialError);
+  const [loading, setLoading] = useState(loadOnMount);
 
   useEffect(() => {
+    if (!loadOnMount) return undefined;
     let active = true;
     loadEnvironmentPrompts()
       .then((environments) => {
@@ -30,7 +41,7 @@ export function EnvironmentSettings() {
         if (active) setLoading(false);
       });
     return () => { active = false; };
-  }, []);
+  }, [loadOnMount]);
 
   const update = (id: string, patch: Partial<EnvironmentPromptDraft>) => {
     setSaved(false);
@@ -49,6 +60,11 @@ export function EnvironmentSettings() {
   };
   const save = async () => {
     setError(null);
+    const validationErrors = validateEnvironmentPromptDrafts(state.environments);
+    if (validationErrors.length > 0) {
+      setError(`Fix environment settings before saving: ${validationErrors.join(" ")}`);
+      return;
+    }
     try {
       const environments = await writeEnvironmentPrompts(state.environments);
       setState({ selectedEnvironment: environments[0]?.id ?? "", environments });
@@ -75,6 +91,7 @@ export function EnvironmentSettings() {
         <p className="muted">Manage shared environment prompts for new dogfood runs.</p>
       </div>
       {loading && <p className="muted">Loading shared environments…</p>}
+      {error && <p className="settings-error" role="alert">{error}</p>}
       <div className="environment-map-editor">
         {state.environments.map((environment) => (
           <article key={environment.id}>
@@ -102,7 +119,21 @@ export function EnvironmentSettings() {
         <button type="button" onClick={reset}>Reset defaults</button>
       </div>
       {saved && <p className="success">Environment prompts saved for every new flow.</p>}
-      {error && <p className="error">{error}</p>}
     </div>
   );
+}
+
+function validateEnvironmentPromptDrafts(environments: EnvironmentPromptDraft[]) {
+  const errors: string[] = [];
+  const seen = new Set<string>();
+  environments.forEach((environment, index) => {
+    const name = environment.name.trim();
+    const prompt = environment.initialPrompt.trim();
+    if (!name) errors.push(`Environment name is required for row ${index + 1}.`);
+    if (name && !prompt) errors.push(`Initial prompt is required for ${name}.`);
+    if (!name) return;
+    if (seen.has(name)) errors.push(`Environment name ${name} is duplicated.`);
+    seen.add(name);
+  });
+  return errors;
 }
