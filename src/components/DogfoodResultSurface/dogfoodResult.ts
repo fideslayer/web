@@ -15,6 +15,7 @@ export interface EvidenceReadinessItem {
   key: string;
   label: string;
   status: "ready" | "warning" | "blocked" | "missing";
+  requirement: "required" | "conditional" | "optional";
   reason: string | null;
   url: string | null;
 }
@@ -35,6 +36,7 @@ export function deriveEvidenceReadiness(evidence: Evidence): EvidenceReadinessIt
     key: item.kind,
     label: item.label,
     status: item.status,
+    requirement: item.requirement,
     reason: item.reason,
     url: item.url,
   }));
@@ -44,6 +46,7 @@ export function deriveEvidenceReadiness(evidence: Evidence): EvidenceReadinessIt
       key: "report",
       label: "Final Report",
       status: evidence.run.report ? "ready" : "missing",
+      requirement: "required",
       reason: evidence.run.report ? null : "The run has not produced a final Report yet.",
       url: null,
     },
@@ -51,6 +54,7 @@ export function deriveEvidenceReadiness(evidence: Evidence): EvidenceReadinessIt
       key: "trace-health",
       label: "Trace health",
       status: traceStatusToReadiness(evidence.trace.trace_status),
+      requirement: "conditional",
       reason: evidence.trace.trace_status_reason,
       url: null,
     },
@@ -103,7 +107,7 @@ function hasIncompleteEvidence(evidence: Evidence) {
     evidence.artifact_status !== "ready" ||
     evidence.trace.trace_status === "unavailable" ||
     !evidence.run.report ||
-    evidence.artifact_summary.some((item) => item.status !== "ready")
+    evidence.artifact_summary.some((item) => item.requirement !== "optional" && item.status !== "ready")
   );
 }
 

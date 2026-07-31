@@ -25,7 +25,8 @@ export function DogfoodResultSurface({ evidence, flow, note, setNote, onDecide, 
   const context = dogfoodContext(flow, evidence.run);
   const readiness = deriveEvidenceReadiness(evidence);
   const guidance = deriveRetryGuidance(evidence);
-  const readyEvidence = readiness.filter((item) => item.status === "ready").length;
+  const reviewEvidence = readiness.filter((item) => item.requirement !== "optional");
+  const readyReviewEvidence = reviewEvidence.filter((item) => item.status === "ready").length;
 
   return (
     <section className={`dogfood-result ${state}`}>
@@ -38,7 +39,7 @@ export function DogfoodResultSurface({ evidence, flow, note, setNote, onDecide, 
       </div>
       <div className="decision-metrics">
         <MetricCard label="Confidence" value={<ConfidenceValue confidence={evidence.run.confidence} />} />
-        <MetricCard label="Evidence ready" value={`${readyEvidence}/${readiness.length}`} />
+        <MetricCard label="Required evidence" value={`${readyReviewEvidence}/${reviewEvidence.length}`} />
         <MetricCard label="Runtime" value={runRuntimeLabel(evidence.run.status)} />
       </div>
       <details className="dogfood-disclosure">

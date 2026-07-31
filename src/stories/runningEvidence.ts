@@ -14,8 +14,8 @@ export const runningEvidence: Evidence = {
   logs: ["Starting runtime", "Opening https://preview.example.com/checkout", "Adding product to cart"],
   artifacts: runningArtifacts,
   artifact_summary: [
-    { kind: "trace", label: "Full trace log", reason: null, status: "ready", url: "/artifacts/run-running/full-trace.jsonl" },
-    { kind: "screenshot", label: "Checkout screenshot", reason: "Agent is still running", status: "missing", url: null },
+    { kind: "trace", label: "Full trace log", reason: null, requirement: "optional", status: "ready", url: "/artifacts/run-running/full-trace.jsonl" },
+    { kind: "screenshot", label: "Checkout screenshot", reason: "Agent is still running", requirement: "conditional", status: "missing", url: null },
   ],
   artifact_manifest: artifactManifest(runningArtifacts),
   artifact_status: "warning",

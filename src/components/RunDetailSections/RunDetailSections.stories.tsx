@@ -9,6 +9,7 @@ import {
   RunLinks,
 } from "./RunDetailSections";
 import { ParallelAgentSection } from "./ParallelAgentSection";
+import { EvidenceCaptureSummary } from "./EvidenceCaptureSummary";
 
 const meta = {
   title: "Components/RunDetailSections",
@@ -49,6 +50,10 @@ export const LangSmithTrace: Story = {
 
 export const Logs: Story = {
   render: () => <LogsSection logs={evidence.logs} />,
+};
+
+export const EvidenceCaptureRequiredMissing: Story = {
+  render: () => <EvidenceCaptureSummary summary={evidence.artifact_summary} />,
 };
 
 export const DuplicateFallbackChildOutcomes: Story = {

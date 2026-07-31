@@ -11,6 +11,7 @@ export interface ReadinessEntry {
   key: string;
   label: string;
   status: "ready" | "warning" | "blocked" | "missing";
+  requirement: "required" | "conditional" | "optional";
   reason: string | null;
   url: string | null;
 }
@@ -44,7 +45,7 @@ export function EvidenceBundleChecklist({ items }: { items: ReadinessEntry[] }) 
           {items.map((item) => (
             <li className={item.status} key={item.key}>
               <strong>{item.label}</strong>
-              <span>{item.status}</span>
+              <span>{item.status} · {item.requirement}</span>
               {item.reason ? <small>{item.reason}</small> : null}
               {item.url ? <a href={item.url}>Open artifact</a> : null}
             </li>

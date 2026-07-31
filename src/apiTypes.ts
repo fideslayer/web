@@ -129,6 +129,7 @@ export interface EvidenceArtifactSummary {
   kind: string;
   label: string;
   status: "ready" | "warning" | "blocked" | "missing";
+  requirement: "required" | "conditional" | "optional";
   url: string | null;
   reason: string | null;
 }

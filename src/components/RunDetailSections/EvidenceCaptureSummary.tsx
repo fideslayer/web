@@ -3,21 +3,23 @@ import type { Evidence } from "../../api";
 export function EvidenceCaptureSummary({ summary }: { summary: Evidence["artifact_summary"] }) {
   if (summary.length === 0) return null;
 
-  const missingCount = summary.filter((item) => item.status === "missing").length;
+  const missingRequiredCount = summary.filter((item) => item.requirement !== "optional" && item.status === "missing").length;
+  const missingOptionalCount = summary.filter((item) => item.requirement === "optional" && item.status === "missing").length;
 
   return (
     <section>
       <h2>Evidence capture</h2>
-      <p className={missingCount > 0 ? "capture-state missing" : "capture-state ready"}>
-        {missingCount > 0
-          ? `${missingCount} expected evidence artifact${missingCount === 1 ? " is" : "s are"} missing.`
-          : "All expected evidence artifacts are ready."}
+      <p className={missingRequiredCount > 0 ? "capture-state missing" : "capture-state ready"}>
+        {missingRequiredCount > 0
+          ? `${missingRequiredCount} required evidence artifact${missingRequiredCount === 1 ? " is" : "s are"} missing.`
+          : `Required evidence is ready${missingOptionalCount > 0 ? `; ${String(missingOptionalCount)} optional artifact${missingOptionalCount === 1 ? " is" : "s are"} missing.` : "."}`}
       </p>
       <ul className="capture-list">
         {summary.map((item) => (
           <li key={item.kind} className={`capture-item ${item.status}`}>
             <span>
               <strong>{item.label}</strong>
+              <small>{item.requirement}</small>
               {item.reason && <small>{item.reason}</small>}
             </span>
             {item.url ? (

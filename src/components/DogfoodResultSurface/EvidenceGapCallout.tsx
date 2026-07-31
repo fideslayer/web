@@ -28,7 +28,7 @@ export function EvidenceGapCallout({ items }: { items: ReadinessEntry[] }) {
 }
 
 function evidenceGaps(items: ReadinessEntry[]) {
-  return items.filter((item) => ["missing", "blocked", "warning"].includes(item.status));
+  return items.filter((item) => item.requirement !== "optional" && ["missing", "blocked", "warning"].includes(item.status));
 }
 
 function gapCopy(item: ReadinessEntry) {

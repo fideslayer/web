@@ -28,15 +28,16 @@ export function EvidenceProgress({ items }: { items: ReadinessEntry[] }) {
 }
 
 function evidenceProgress(items: ReadinessEntry[]) {
-  const total = items.length;
-  const ready = items.filter((item) => item.status === "ready").length;
-  const blocked = items.some((item) => item.status === "blocked" || item.status === "missing");
-  const warning = items.some((item) => item.status === "warning");
+  const reviewItems = items.filter((item) => item.requirement !== "optional");
+  const total = reviewItems.length;
+  const ready = reviewItems.filter((item) => item.status === "ready").length;
+  const blocked = reviewItems.some((item) => item.status === "blocked" || item.status === "missing");
+  const warning = reviewItems.some((item) => item.status === "warning");
   const percent = total === 0 ? 0 : Math.round((ready / total) * 100);
   let tone = "ready";
   if (blocked) tone = "blocked";
   else if (warning) tone = "warning";
-  const copy = total === 0 ? "No evidence requirements discovered yet." : `${String(ready)}/${String(total)} evidence items ready`;
+  const copy = total === 0 ? "No review evidence requirements discovered yet." : `${String(ready)}/${String(total)} required evidence items ready`;
 
   return { copy, percent, tone };
 }
