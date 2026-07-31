@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { api } from "./api";
 import type { Flow, Run, Schedule } from "./api";
+import { NEW_FLOW_PATH, SCHEDULES_PATH, SETTINGS_PATH, normalizePath, runIdFromPath, runPath, selectedFlow } from "./appRoutes";
 import { DogfoodChangeCoverageBoard } from "./components/DogfoodChangeCoverageBoard";
 import { DogfoodRunSetupPage } from "./components/DogfoodRunSetupPage";
 import { RunDetail } from "./components/RunDetail";
@@ -20,6 +21,7 @@ export default function App() {
   const selectedRun = runIdFromPath(currentPath);
   const normalizedPath = normalizePath(currentPath);
   const isNewFlowPage = normalizedPath === NEW_FLOW_PATH;
+  const isSchedulesPage = normalizedPath === SCHEDULES_PATH;
   const isSettingsPage = normalizedPath === SETTINGS_PATH;
   const refresh = useCallback(async () => {
     try {
@@ -87,6 +89,13 @@ export default function App() {
         }}>
           Settings
         </a>
+        <a href={SCHEDULES_PATH} className={`settings-link ${isSchedulesPage ? "active" : ""}`} onClick={(event) => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+          event.preventDefault();
+          navigate(SCHEDULES_PATH);
+        }}>
+          Schedules
+        </a>
         <RunList
           flows={flows}
           runs={runs}
@@ -96,11 +105,19 @@ export default function App() {
           onShowArchivedChange={setShowArchivedRuns}
           onStart={startRun}
         />
-        <SchedulePanel flows={flows} schedules={schedules} onChanged={refresh} />
       </aside>
       <main>
         {isSettingsPage ? (
           <SettingsPage theme={theme} onThemeChange={setTheme} />
+        ) : isSchedulesPage ? (
+          <section className="schedules-page">
+            <div className="page-header">
+              <p className="eyebrow">Automation</p>
+              <h2>Schedules management</h2>
+              <p className="muted">Manage weekday run schedules separately from the run list.</p>
+            </div>
+            <SchedulePanel flows={flows} schedules={schedules} onChanged={refresh} />
+          </section>
         ) : isNewFlowPage ? (
           <section className="new-flow-page">
             <div className="page-header">
@@ -123,25 +140,4 @@ export default function App() {
       </main>
     </div>
   );
-}
-
-const NEW_FLOW_PATH = "/flows/new";
-const SETTINGS_PATH = "/settings";
-
-function runIdFromPath(path: string) {
-  const match = /^\/runs\/(?<runId>[^/]+)\/?$/.exec(path);
-  return match?.groups?.runId ? decodeURIComponent(match.groups.runId) : null;
-}
-
-function normalizePath(path: string) {
-  return path.length > 1 ? path.replace(/\/+$/, "") : path;
-}
-
-function runPath(runId: string) {
-  return `/runs/${encodeURIComponent(runId)}`;
-}
-
-function selectedFlow(flows: Flow[], runs: Run[], runId: string) {
-  const run = runs.find((candidate) => candidate.id === runId);
-  return flows.find((flow) => flow.id === run?.flow_id) ?? null;
 }
