@@ -115,7 +115,6 @@ export function EnvironmentSaveBar({ loading, saved, saving, onReset, onSave }: 
     </div>
   );
 }
-
 function EnvironmentRow({
   environment,
   index,
@@ -145,6 +144,7 @@ function EnvironmentRow({
       <div className="environment-prompt-preview"><span>Target</span><strong>{extractFirstUrl(environment.initialPrompt) || "No URL detected"}</strong><span>{environment.runtime === "kubernetes" ? "Kubernetes Job/Pod" : "Docker container"}</span></div>
     </article>
   );
-}function SummaryItem({ label, note, value }: { label: string; note: string; value: number | string }) {
+}
+function SummaryItem({ label, note, value }: { label: string; note: string; value: number | string }) {
   return <article><span className="summary-label">{label}</span><strong>{value}</strong><span className="muted">{note}</span></article>;
 }

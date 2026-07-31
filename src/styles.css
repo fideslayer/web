@@ -244,6 +244,23 @@ button:disabled {
   margin: 12px 0;
 }
 .schedule-card { background: var(--panel-raised); border: 1px solid var(--border); border-radius: 8px; display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; padding: 10px; } .schedule-card span { color: var(--muted); font-size: 12px; } .schedule-form { border-top: 1px solid var(--border); margin-top: 12px; padding-top: 12px; } select { background: var(--app-bg); border: 1px solid var(--control-bg); border-radius: 6px; color: inherit; font: inherit; font-size: 13px; padding: 8px 10px; } .dogfood-setup { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr) 340px; } .setup-fields, .setup-summary { display: grid; gap: 14px; } .setup-card, .setup-preview { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; display: grid; gap: 8px; padding: 14px; } .setup-card h2, .setup-preview h2 { color: var(--text); margin: 0; text-transform: none; } .check-row { align-items: center; color: var(--muted); display: flex; font-size: 13px; gap: 8px; } .preview-grid { display: grid; gap: 6px 14px; grid-template-columns: 96px minmax(0, 1fr); margin: 0; } .preview-grid dt { color: var(--muted); } .preview-grid dd { margin: 0; } .preview-list { margin: 6px 0 0; padding-left: 20px; } @media (max-width: 900px) { .dogfood-setup { grid-template-columns: 1fr; } }
+
+@media (max-width: 760px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  aside {
+    border-bottom: 1px solid var(--border);
+    border-right: 0;
+  }
+
+  main {
+    overflow-y: visible;
+    padding: 20px;
+  }
+}
+
 .startup-hint {
   color: var(--initializing-text);
   font-size: 13px;

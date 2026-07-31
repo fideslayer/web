@@ -56,6 +56,22 @@ test("environment management page explains impact and keeps save actions clear",
   assert.match(environmentSurface, /Use in run setup/, "page should connect management back to the run setup chooser");
 });
 
+test("mobile app layout stacks sidebar above route content", () => {
+  const styles = read("styles.css");
+
+  assert.match(styles, /@media \(max-width: 760px\)/, "styles should define a phone layout breakpoint");
+  assert.match(styles, /\.layout\s*\{\s*grid-template-columns: 1fr;/s, "phone layout should not keep a fixed sidebar column");
+  assert.match(styles, /border-right: 0;/, "phone sidebar should stop dividing content horizontally");
+});
+
+test("environment run setup link uses defined theme tokens", () => {
+  const settingsStyles = read("components/SettingsPage/settings-page.css");
+
+  assert.doesNotMatch(settingsStyles, /var\(--accent\)/, "environment CTA should not rely on an undefined accent token");
+  assert.doesNotMatch(settingsStyles, /var\(--accent-text\)/, "environment links should not rely on an undefined accent text token");
+  assert.match(settingsStyles, /\.use-in-run-link\s*\{[^}]*background: var\(--primary\);/s, "run setup CTA should have visible button fill");
+});
+
 test("add environment uses a modal instead of inserting a blank row inline", () => {
   const environmentSettings = read("components/SettingsPage/EnvironmentSettings.tsx");
   const environmentCreateModal = read("components/SettingsPage/EnvironmentCreateModal.tsx");

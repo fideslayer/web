@@ -151,16 +151,16 @@
 
 .selected-environment-receipt a,
 .use-in-run-link {
-  color: var(--accent-text);
+  color: var(--primary);
   font-weight: 800;
   overflow-wrap: anywhere;
 }
 
 .use-in-run-link {
   align-items: center;
-  background: var(--accent);
+  background: var(--primary);
   border-radius: 12px;
-  color: white;
+  color: var(--on-primary);
   display: inline-flex;
   justify-content: center;
   padding: 12px 14px;
