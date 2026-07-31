@@ -6,7 +6,6 @@ import { reportBlocksToTemplate, type ReportTemplateBlock } from "../ReportTempl
 
 export function FlowForm({ onCreated }: { onCreated: (flow: Flow) => Promise<void> | void }) {
   const [name, setName] = useState("");
-  const [url, setUrl] = useState("");
   const [goal, setGoal] = useState("");
   const [authHint, setAuthHint] = useState("");
   const [agentCount, setAgentCount] = useState("2");
@@ -23,14 +22,13 @@ export function FlowForm({ onCreated }: { onCreated: (flow: Flow) => Promise<voi
         try {
           const flow = await api.createFlow({
             name: name || goal.slice(0, 40),
-            site_url: url,
+            site_url: "",
             goal,
             auth_hint: authHint || null,
             agent_count: parseAgentCount(agentCount),
             report_template: reportBlocksToTemplate(reportBlocks),
           });
           setName("");
-          setUrl("");
           setGoal("");
           setAuthHint("");
           setAgentCount("2");
@@ -45,12 +43,6 @@ export function FlowForm({ onCreated }: { onCreated: (flow: Flow) => Promise<voi
     >
       <h2>New flow</h2>
       <input placeholder="Name (optional)" value={name} onChange={(e) => setName(e.target.value)} />
-      <input
-        placeholder="Site URL (preview/staging)"
-        value={url}
-        required
-        onChange={(e) => setUrl(e.target.value)}
-      />
       <textarea
         placeholder="Goal in plain language, e.g. “Sign up and reach the dashboard”"
         value={goal}
@@ -78,7 +70,7 @@ export function FlowForm({ onCreated }: { onCreated: (flow: Flow) => Promise<voi
       </div>
       {error && <div className="error">{error}</div>}
       <button disabled={busy} type="submit">
-        {busy ? "Starting…" : "Create flow + run agent"}
+        {busy ? "Creating…" : "Create flow"}
       </button>
     </form>
   );

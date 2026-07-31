@@ -24,11 +24,47 @@ test("app router is isolated in an app folder with route modules", () => {
   assertFile("app/flows/new/page.tsx");
   assertFile("app/runs/[runId]/page.tsx");
   assertFile("app/settings/page.tsx");
+  assertFile("app/environments/page.tsx");
   assertFile("app/schedules/page.tsx");
 
   const router = read("app/router.tsx");
   assert.match(router, /createBrowserRouter/, "router should use React Router data router");
   assert.match(router, /children:/, "router should define nested route children");
+  assert.match(router, /path: "environments"/, "router should expose a dedicated environments route");
+});
+
+test("environments are managed on a dedicated page, not inside general settings", () => {
+  const paths = read("app/paths.ts");
+  const layout = read("app/layout.tsx");
+  const settingsPage = read("components/SettingsPage/SettingsPage.tsx");
+  const environmentsPage = read("app/environments/page.tsx");
+
+  assert.match(paths, /environments: "\/environments"/, "app paths should name the environments page");
+  assert.match(layout, />\s*Environments\s*</, "sidebar should link directly to environments management");
+  assert.doesNotMatch(settingsPage, /EnvironmentSettings/, "general settings should not embed environment management");
+  assert.match(environmentsPage, /EnvironmentSettings/, "environments page should render the shared environment editor");
+});
+
+test("environment management page explains impact and keeps save actions clear", () => {
+  const environmentSettings = read("components/SettingsPage/EnvironmentSettings.tsx");
+  const environmentSettingsView = read("components/SettingsPage/environmentSettingsView.tsx");
+  const environmentSurface = `${environmentSettings}\n${environmentSettingsView}`;
+
+  assert.match(environmentSurface, /environment-summary-grid/, "page should lead with environment health/impact stats");
+  assert.match(environmentSurface, /environment-run-impact/, "page should explain how saved prompts affect runs");
+  assert.match(environmentSurface, /environment-save-bar/, "save/reset actions should stay in a clear save bar");
+  assert.match(environmentSurface, /Use in run setup/, "page should connect management back to the run setup chooser");
+});
+
+test("add environment uses a modal instead of inserting a blank row inline", () => {
+  const environmentSettings = read("components/SettingsPage/EnvironmentSettings.tsx");
+  const environmentCreateModal = read("components/SettingsPage/EnvironmentCreateModal.tsx");
+  const environmentSurface = `${environmentSettings}\n${environmentCreateModal}`;
+
+  assert.match(environmentSurface, /environment-create-modal/, "add environment should render a dedicated create modal");
+  assert.match(environmentSurface, /Create environment/, "modal should have an explicit create action");
+  assert.match(environmentSurface, /Add new environment/, "add button should open the creation dialog");
+  assert.doesNotMatch(environmentSurface, /onClick=\{add\}>\+ Add environment/, "add button should not directly append a blank editor row");
 });
 
 test("root App delegates routing instead of branching on pathname", () => {

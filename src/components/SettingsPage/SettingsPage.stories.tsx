@@ -42,3 +42,20 @@ export const EnvironmentValidationError: Story = {
     </section>
   ),
 };
+
+export const EnvironmentCreateModal: Story = {
+  args: {
+    theme: "dark",
+  },
+  render: () => (
+    <section className="settings-page" aria-label="Environment create modal preview">
+      <EnvironmentSettings
+        initialCreateModalOpen
+        loadOnMount={false}
+        initialEnvironments={[
+          { id: "staging", name: "staging", initialPrompt: "Run against https://staging.example.com with seeded QA users." },
+        ]}
+      />
+    </section>
+  ),
+};

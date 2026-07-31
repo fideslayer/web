@@ -143,6 +143,7 @@ function validateExistingScreenshots(stories) {
 }
 
 async function main() {
+  // Storybook 10's --test build omits index.json, which this screenshot inventory reads.
   run("pnpm", ["build-storybook"]);
 
   const indexPath = join(staticRoot, "index.json");

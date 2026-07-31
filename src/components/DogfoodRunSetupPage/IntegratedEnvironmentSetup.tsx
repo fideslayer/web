@@ -13,7 +13,7 @@ export function IntegratedEnvironmentSetup({ state, onChange }: Props) {
     <section className="setup-card">
       <p className="eyebrow">2. Run environment</p>
       <h2>Select the predefined environment for this run</h2>
-      <p className="muted">Environments are managed in Settings. Pick which saved prompt should lead this run.</p>
+      <p className="muted">Environments are managed on the Environments page. Pick which saved prompt should lead this run.</p>
       <label className="environment-select-field">
         Environment for this run
         <select
@@ -33,7 +33,7 @@ export function IntegratedEnvironmentSetup({ state, onChange }: Props) {
           <p>{selected.initialPrompt.trim() || "Missing initial prompt"}</p>
         </div>
       ) : null}
-      <p className="settings-hint"><a href="/settings">Manage predefined environments in Settings</a></p>
+      <p className="settings-hint"><a href="/environments">Manage predefined environments</a></p>
       <label className="check-row">
         <input
           checked={state.privateEnvironment}

@@ -24,6 +24,7 @@ function AppShell() {
   const selectedRun = useMatch("/runs/:runId")?.params.runId ?? null;
   const isNewFlowPage = Boolean(useMatch(APP_PATHS.newFlow));
   const isSettingsPage = Boolean(useMatch(APP_PATHS.settings));
+  const isEnvironmentsPage = Boolean(useMatch(APP_PATHS.environments));
   const isSchedulesPage = Boolean(useMatch(APP_PATHS.schedules));
 
   return (
@@ -39,6 +40,9 @@ function AppShell() {
         </Link>
         <Link to={APP_PATHS.settings} className={`settings-link ${isSettingsPage ? "active" : ""}`}>
           Settings
+        </Link>
+        <Link to={APP_PATHS.environments} className={`settings-link ${isEnvironmentsPage ? "active" : ""}`}>
+          Environments
         </Link>
         <Link to={APP_PATHS.schedules} className={`settings-link ${isSchedulesPage ? "active" : ""}`}>
           Schedules

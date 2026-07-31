@@ -1,20 +1,34 @@
-import { useEffect, useState } from "react";
-import { addEnvironment, removeEnvironment, updateEnvironment } from "../DogfoodRunSetupPage/dogfoodEnvironment";
+import { useEffect, useMemo, useState } from "react";
+import { removeEnvironment, updateEnvironment } from "../DogfoodRunSetupPage/dogfoodEnvironment";
 import type { EnvironmentPromptDraft } from "../DogfoodRunSetupPage/dogfoodEnvironment";
-import { loadEnvironmentPrompts, readEnvironmentPrompts, resetEnvironmentPrompts, writeEnvironmentPrompts } from "../DogfoodRunSetupPage/environmentPreferences";
+import {
+  loadEnvironmentPrompts,
+  readEnvironmentPrompts,
+  resetEnvironmentPrompts,
+  writeEnvironmentPrompts,
+} from "../DogfoodRunSetupPage/environmentPreferences";
+import {
+  EnvironmentEditor,
+  EnvironmentRunImpact,
+  EnvironmentSaveBar,
+  EnvironmentSummary,
+} from "./environmentSettingsView";
+import { EnvironmentCreateModal } from "./EnvironmentCreateModal";
+import { uniqueEnvironmentId, validateEnvironmentPromptDrafts } from "./environmentSettingsHelpers";
 
 interface EnvironmentSettingsState {
   selectedEnvironment: string;
   environments: EnvironmentPromptDraft[];
 }
-
 interface EnvironmentSettingsProps {
+  initialCreateModalOpen?: boolean;
   initialEnvironments?: EnvironmentPromptDraft[];
   initialError?: string | null;
   loadOnMount?: boolean;
 }
 
 export function EnvironmentSettings({
+  initialCreateModalOpen = false,
   initialEnvironments,
   initialError = null,
   loadOnMount = true,
@@ -24,8 +38,12 @@ export function EnvironmentSettings({
     return { selectedEnvironment: environments[0]?.id ?? "", environments };
   });
   const [saved, setSaved] = useState(false);
+  const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(initialError);
   const [loading, setLoading] = useState(loadOnMount);
+  const [createModalOpen, setCreateModalOpen] = useState(initialCreateModalOpen);
+  const [createDraft, setCreateDraft] = useState({ name: "", initialPrompt: "" });
+  const [createError, setCreateError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!loadOnMount) return undefined;
@@ -43,97 +61,74 @@ export function EnvironmentSettings({
     return () => { active = false; };
   }, [loadOnMount]);
 
-  const update = (id: string, patch: Partial<EnvironmentPromptDraft>) => {
+  const selected = useMemo(() => state.environments.find((item) => item.id === state.selectedEnvironment) ?? state.environments[0], [state.environments, state.selectedEnvironment]);
+  const completeCount = state.environments.filter((item) => item.name.trim() && item.initialPrompt.trim()).length;
+  const mutate = (updater: (current: EnvironmentSettingsState) => EnvironmentSettingsState) => {
     setSaved(false);
     setError(null);
-    setState((current) => ({ ...current, environments: updateEnvironment(current, id, patch) }));
+    setState(updater);
   };
-  const add = () => {
-    setSaved(false);
-    setError(null);
-    setState((current) => addEnvironment(current));
-  };
-  const remove = (id: string) => {
-    setSaved(false);
-    setError(null);
-    setState((current) => removeEnvironment(current, id));
-  };
+  const update = (id: string, patch: Partial<EnvironmentPromptDraft>) => mutate((current) => ({ ...current, environments: updateEnvironment(current, id, patch) }));
+  const remove = (id: string) => mutate((current) => removeEnvironment(current, id));
+  const select = (id: string) => setState((current) => ({ ...current, selectedEnvironment: id }));
+
   const save = async () => {
     setError(null);
     const validationErrors = validateEnvironmentPromptDrafts(state.environments);
-    if (validationErrors.length > 0) {
-      setError(`Fix environment settings before saving: ${validationErrors.join(" ")}`);
-      return;
-    }
+    if (validationErrors.length > 0) return setError(`Fix environment settings before saving: ${validationErrors.join(" ")}`);
+    setSaving(true);
     try {
       const environments = await writeEnvironmentPrompts(state.environments);
       setState({ selectedEnvironment: environments[0]?.id ?? "", environments });
       setSaved(true);
     } catch (error_) {
       setError(error_ instanceof Error ? error_.message : String(error_));
+    } finally {
+      setSaving(false);
     }
   };
   const reset = async () => {
     setError(null);
+    setSaving(true);
     try {
       const environments = await resetEnvironmentPrompts();
       setState({ selectedEnvironment: environments[0]?.id ?? "", environments });
       setSaved(true);
     } catch (error_) {
       setError(error_ instanceof Error ? error_.message : String(error_));
+    } finally {
+      setSaving(false);
     }
   };
 
   return (
-    <div className="settings-card environment-settings">
-      <div>
-        <h3>Environments</h3>
-        <p className="muted">Manage shared environment prompts for new dogfood runs.</p>
+    <div className="environment-settings-shell">
+      <EnvironmentSummary completeCount={completeCount} environments={state.environments} selected={selected} />
+      <div className="environment-management-layout">
+        <EnvironmentEditor environments={state.environments} error={error} loading={loading} selectedId={selected?.id} onCreate={openCreateModal} onRemove={remove} onSelect={select} onUpdate={update} />
+        <EnvironmentRunImpact selected={selected} />
       </div>
-      {loading && <p className="muted">Loading shared environments…</p>}
-      {error && <p className="settings-error" role="alert">{error}</p>}
-      <div className="environment-map-editor">
-        {state.environments.map((environment) => (
-          <article key={environment.id}>
-            <label>
-              Environment name
-              <input value={environment.name} onChange={(event) => update(environment.id, { name: event.target.value })} />
-            </label>
-            <label>
-              Initial prompt
-              <textarea
-                rows={3}
-                value={environment.initialPrompt}
-                onChange={(event) => update(environment.id, { initialPrompt: event.target.value })}
-              />
-            </label>
-            <button disabled={state.environments.length === 1} type="button" onClick={() => remove(environment.id)}>
-              Remove
-            </button>
-          </article>
-        ))}
-      </div>
-      <div className="settings-actions">
-        <button type="button" onClick={add}>Add environment</button>
-        <button type="button" onClick={save}>Save environments</button>
-        <button type="button" onClick={reset}>Reset defaults</button>
-      </div>
-      {saved && <p className="success">Environment prompts saved for every new flow.</p>}
+      {createModalOpen ? <EnvironmentCreateModal createDraft={createDraft} createError={createError} onClose={closeCreateModal} onCreate={createEnvironment} onDraftChange={setCreateDraft} /> : null}
+      <EnvironmentSaveBar loading={loading} saved={saved} saving={saving} onReset={reset} onSave={save} />
     </div>
   );
-}
 
-function validateEnvironmentPromptDrafts(environments: EnvironmentPromptDraft[]) {
-  const errors: string[] = [];
-  const seen = new Set<string>();
-  environments.forEach((environment, index) => {
-    const name = environment.name.trim();
-    const prompt = environment.initialPrompt.trim();
-    if (!name) errors.push(`Environment name is required for row ${index + 1}.`);
-    if (name && !prompt) errors.push(`Initial prompt is required for ${name}.`);
-    if (!name) return;
-    if (seen.has(name)) errors.push(`Environment name ${name} is duplicated.`);
-    seen.add(name);
-  });
-  return errors;
+  function openCreateModal() {
+    setCreateDraft({ name: "", initialPrompt: "" });
+    setCreateError(null);
+    setCreateModalOpen(true);
+  }
+  function closeCreateModal() {
+    setCreateModalOpen(false);
+    setCreateError(null);
+  }
+  function createEnvironment() {
+    const name = createDraft.name.trim();
+    const initialPrompt = createDraft.initialPrompt.trim();
+    if (!name || !initialPrompt) return setCreateError("Name and initial prompt are required before adding an environment.");
+    if (state.environments.some((environment) => environment.name.trim() === name)) return setCreateError(`Environment name ${name} already exists.`);
+    const id = uniqueEnvironmentId(state.environments, name);
+    mutate((current) => ({ ...current, selectedEnvironment: id, environments: [...current.environments, { id, name, initialPrompt }] }));
+    closeCreateModal();
+  }
 }

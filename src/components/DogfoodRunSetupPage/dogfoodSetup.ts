@@ -1,7 +1,7 @@
 import type { Flow } from "../../api";
 import { createReportBlock, normalizeReportBlocks, reportBlockToJson, type ReportTemplateBlock } from "../ReportTemplateEditor/reportTemplate";
 import type { EnvironmentPromptDraft } from "./dogfoodEnvironment";
-import { environmentMap, environmentPreview, extractFirstUrl, selectedEnvironment, selectedSiteUrl } from "./dogfoodEnvironment";
+import { environmentPreview, extractFirstUrl, selectedEnvironment, selectedSiteUrl } from "./dogfoodEnvironment";
 import { defaultEnvironmentPrompts, readEnvironmentPrompts } from "./environmentPreferences";
 
 type ChangeKind = "pull_request" | "branch" | "release_candidate" | "manual_check";
@@ -86,7 +86,6 @@ export function buildDogfoodFlow(state: DogfoodSetupState): Omit<Flow, "id" | "c
   return {
     name: flowName(preview),
     site_url: selectedSiteUrl(state),
-    environments: environmentMap(state),
     goal: state.goal.trim(),
     auth_hint: state.authHint.trim() || null,
     agent_count: parseAgentCount(state.agentCount),

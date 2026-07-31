@@ -1,16 +1,16 @@
 .settings-page {
   display: grid;
-  gap: 16px;
-  max-width: 860px;
+  gap: 18px;
+  max-width: 1100px;
 }
 
 .settings-card {
   background: var(--panel);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 16px;
   display: grid;
   gap: 18px;
-  padding: 18px;
+  padding: 20px;
 }
 
 .settings-card h3 {
@@ -23,17 +23,84 @@
   max-width: 360px;
 }
 
+.environment-settings-shell {
+  display: grid;
+  gap: 16px;
+}
+
+.environment-summary-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.environment-summary-grid article,
+.environment-run-impact,
+.environment-save-bar {
+  background: linear-gradient(180deg, rgba(96, 165, 250, 0.08), rgba(15, 23, 42, 0));
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.environment-summary-grid article {
+  display: grid;
+  gap: 6px;
+}
+
+.environment-summary-grid strong {
+  font-size: 28px;
+  letter-spacing: -0.04em;
+}
+
+.summary-label,
+.environment-number {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.environment-management-layout {
+  align-items: start;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr) 320px;
+}
+
+.environment-card-heading,
+.environment-row-header,
+.environment-save-bar {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+
 .environment-settings .environment-map-editor {
   display: grid;
   gap: 12px;
 }
 
 .environment-settings article {
+  background: rgba(15, 23, 42, 0.22);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 16px;
   display: grid;
-  gap: 10px;
-  padding: 12px;
+  gap: 12px;
+  padding: 14px;
+}
+
+.environment-settings article.selected {
+  border-color: rgba(96, 165, 250, 0.8);
+  box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.15), 0 18px 60px rgba(37, 99, 235, 0.10);
+}
+
+.environment-row-header strong {
+  display: block;
+  font-size: 18px;
+  margin-top: 4px;
 }
 
 .environment-settings label {
@@ -41,10 +108,130 @@
   gap: 6px;
 }
 
+.environment-prompt-preview,
+.selected-environment-receipt {
+  background: rgba(148, 163, 184, 0.08);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+}
+
+.environment-prompt-preview span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.environment-run-impact {
+  display: grid;
+  gap: 14px;
+  position: sticky;
+  top: 20px;
+}
+
+.environment-run-impact h3,
+.environment-run-impact p {
+  margin: 0;
+}
+
+.environment-run-impact ol {
+  color: var(--muted);
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 20px;
+}
+
+.selected-environment-receipt p {
+  margin: 0;
+}
+
+.selected-environment-receipt a,
+.use-in-run-link {
+  color: var(--accent-text);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.use-in-run-link {
+  align-items: center;
+  background: var(--accent);
+  border-radius: 12px;
+  color: white;
+  display: inline-flex;
+  justify-content: center;
+  padding: 12px 14px;
+  text-decoration: none;
+}
+
+.environment-save-bar {
+  position: static;
+}
+
+.environment-save-bar p {
+  margin: 4px 0 0;
+}
+
+.environment-modal-backdrop {
+  align-items: center;
+  background: rgba(2, 6, 23, 0.72);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: 20px;
+  position: fixed;
+  z-index: 20;
+}
+
+.environment-create-modal {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 24px 80px rgba(2, 6, 23, 0.45);
+  display: grid;
+  gap: 16px;
+  max-width: 560px;
+  padding: 22px;
+  width: min(560px, 100%);
+}
+
+.environment-create-modal label {
+  display: grid;
+  gap: 6px;
+}
+
+.environment-modal-heading,
+.environment-modal-actions {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.environment-modal-heading h3,
+.environment-modal-heading p {
+  margin: 0;
+}
+
 .settings-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+.secondary-button,
+.ghost-danger-button {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.ghost-danger-button {
+  color: var(--danger-text);
+  padding: 8px 10px;
 }
 
 .success {
@@ -60,4 +247,31 @@
   font-weight: 700;
   margin: 0;
   padding: 10px 12px;
+}
+
+@media (max-width: 980px) {
+  .environment-summary-grid,
+  .environment-management-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .environment-run-impact,
+  .environment-save-bar {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .environment-card-heading,
+  .environment-row-header,
+  .environment-save-bar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .environment-save-bar .settings-actions,
+  .environment-save-bar button,
+  .environment-card-heading button {
+    width: 100%;
+  }
 }

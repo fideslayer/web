@@ -17,11 +17,6 @@ export function updateEnvironment(state: EnvironmentPromptState, id: string, pat
   return state.environments.map((environment) => environment.id === id ? { ...environment, ...patch } : environment);
 }
 
-export function addEnvironment<T extends EnvironmentPromptState>(state: T): T {
-  const id = `env_${String(state.environments.length + 1)}`;
-  return { ...state, selectedEnvironment: id, environments: [...state.environments, { id, name: "", initialPrompt: "" }] };
-}
-
 export function removeEnvironment<T extends EnvironmentPromptState>(state: T, id: string): T {
   const environments = state.environments.filter((environment) => environment.id !== id);
   return { ...state, environments, selectedEnvironment: environments[0]?.id ?? "" };
