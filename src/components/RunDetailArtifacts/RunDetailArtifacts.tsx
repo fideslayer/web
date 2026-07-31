@@ -1,4 +1,14 @@
 import type { Evidence } from "../../api";
+import {
+  artifactHref,
+  artifactKey,
+  playwrightViewerHref,
+  reviewArtifactCards,
+  type ReviewArtifactCard,
+} from "./artifactReviewCards";
+import "./run-detail-artifacts.css";
+
+export type RuntimeArtifact = Evidence["artifacts"][number];
 
 export function RunArtifacts({
   artifacts,
@@ -14,113 +24,122 @@ export function RunArtifacts({
   const playwrightTrace = artifacts.find((artifact) => artifact.kind === "playwright-trace");
   const screenshots = artifacts.filter((artifact) => artifact.kind === "screenshot");
   const otherArtifacts = artifacts.filter((artifact) => artifact.kind !== "playwright-trace" && artifact.kind !== "screenshot");
+  const reviewCards = reviewArtifactCards({ manifest, missingPlaywrightTraceReason, playwrightTrace, screenshots });
 
-  if (!playwrightTrace && screenshots.length === 0 && otherArtifacts.length === 0 && !missingPlaywrightTraceReason) {
-    return null;
-  }
+  if (reviewCards.length === 0 && otherArtifacts.length === 0 && manifest.length === 0) return null;
 
   return (
     <section>
-      <h2>Artifacts</h2>
-      <p className={`artifact-storage ${artifactStatus}`}>
-        Durable artifact status: {artifactStatus.replaceAll("_", " ")}
-      </p>
-      {manifest.length > 0 && (
-        <ul className="files artifact-manifest">
-          {manifest.slice(0, 5).map((item) => (
-            <li key={item.artifact_id}>
-              <span>{item.label}</span>
-              <span className={`status ${item.status}`}>{item.status}</span>
-              {item.object_key && <code>{item.object_key}</code>}
-            </li>
-          ))}
-        </ul>
-      )}
-      {playwrightTrace && <PlaywrightTraceArtifact artifact={playwrightTrace} />}
-      {!playwrightTrace && missingPlaywrightTraceReason && (
-        <p className="report">
-          Native Playwright trace: missing
-          {"\n"}
-          {missingPlaywrightTraceReason}
-        </p>
-      )}
-      {screenshots.length > 0 && (
-        <div className="shots">
-          {screenshots.map((artifact, index) => {
-            const href = artifact.url ? artifactHref(artifact.url) : null;
-            const key = artifactKey(artifact, index);
-            return href ? (
-              <a key={key} href={href} target="_blank" rel="noreferrer">
-                <img src={href} alt={artifact.name} />
-                <span>{artifact.name}</span>
-              </a>
-            ) : (
-              <span key={key}>{artifact.path}</span>
-            );
-          })}
-        </div>
-      )}
-      {otherArtifacts.length > 0 && (
-        <ul className="files">
-          {otherArtifacts.map((artifact, index) => (
-            <li key={artifactKey(artifact, index)}>
-              {artifact.url ? (
-                <a href={artifactHref(artifact.url)} target="_blank" rel="noreferrer">
-                  {artifact.name} ({artifact.kind})
-                </a>
-              ) : (
-                <span>{artifact.name} ({artifact.kind})</span>
-              )}
-            </li>
-          ))}
-        </ul>
-      )}
+      <h2>Review evidence</h2>
+      <ArtifactSummary artifactStatus={artifactStatus} readyCount={reviewCards.filter((card) => card.status === "ready").length} total={reviewCards.length} />
+      <ArtifactCards cards={reviewCards} />
+      <ScreenshotStrip screenshots={screenshots} />
+      <DebugManifest artifacts={otherArtifacts} manifest={manifest} />
     </section>
   );
 }
 
-function PlaywrightTraceArtifact({ artifact }: { artifact: Evidence["artifacts"][number] }) {
-  if (!artifact.url) return <p className="report">Playwright trace: {artifact.path}</p>;
-
-  const href = artifactHref(artifact.url);
-  const viewerHref = playwrightViewerHref(artifact.url);
-
+function ArtifactSummary({ artifactStatus, readyCount, total }: { artifactStatus: Evidence["artifact_status"]; readyCount: number; total: number }) {
   return (
-    <div className="trace-artifact">
-      <p className="report">
-        Playwright trace: {artifact.name}
-        {"\n"}
-        <a href={viewerHref} target="_blank" rel="noreferrer">
-          Open in Playwright trace viewer
-        </a>
-        {" · "}
-        <a href={href} target="_blank" rel="noreferrer">
-          Download trace.zip
-        </a>
-      </p>
-      <p className="muted">
-        Trace viewer opens in a new tab so browser CORS errors stay out of the release review surface.
-      </p>
+    <div className={`artifact-review-summary ${artifactStatus}`}>
+      <strong>{artifactStatusLabel(artifactStatus)}</strong>
+      <span>{String(readyCount)}/{String(total)} review artifacts ready</span>
     </div>
   );
 }
 
-function artifactHref(url: string) {
-  if (url.startsWith("http://") || url.startsWith("https://")) return url;
+function ArtifactCards({ cards }: { cards: ReviewArtifactCard[] }) {
+  if (cards.length === 0) return null;
 
-  return url.startsWith("/") ? url : `/${url}`;
+  return (
+    <ul className="artifact-review-grid">
+      {cards.map((card) => (
+        <li className={card.status} key={card.key}>
+          <div>
+            <strong>{card.label}</strong>
+            <span>{card.requirement} · {card.status}</span>
+            {card.reason ? <small>{card.reason}</small> : null}
+          </div>
+          {card.actions.length > 0 ? <ArtifactActions actions={card.actions} /> : null}
+        </li>
+      ))}
+    </ul>
+  );
 }
 
-function artifactKey(artifact: Evidence["artifacts"][number], index: number) {
-  return artifact.path || artifact.url || `${artifact.kind}:${artifact.name}:${String(index)}`;
+function ArtifactActions({ actions }: { actions: ReviewArtifactCard["actions"] }) {
+  return (
+    <div className="artifact-actions">
+      {actions.map((action) => (
+        <a href={action.href} key={action.label} target="_blank" rel="noreferrer">
+          {action.label}
+        </a>
+      ))}
+    </div>
+  );
 }
 
-export function playwrightViewerHref(url: string) {
-  const href = artifactHref(url);
-  const absoluteHref = typeof window === "undefined" ? href : new URL(href, window.location.origin).href;
-  return `https://trace.playwright.dev/?trace=${encodeURIComponent(absoluteHref)}`;
+function ScreenshotStrip({ screenshots }: { screenshots: RuntimeArtifact[] }) {
+  if (screenshots.length === 0) return null;
+
+  return (
+    <div className="shots evidence-shots">
+      {screenshots.map((artifact, index) => <ScreenshotLink artifact={artifact} index={index} key={artifactKey(artifact, index)} />)}
+    </div>
+  );
 }
 
-export function isLangSmithTraceUrl(url: string) {
-  return url.includes("/r/") || url.includes("/traces/");
+function ScreenshotLink({ artifact, index }: { artifact: RuntimeArtifact; index: number }) {
+  const href = artifact.url ? artifactHref(artifact.url) : null;
+  if (!href) return <span>{artifact.path}</span>;
+
+  return (
+    <a href={href} target="_blank" rel="noreferrer">
+      <img src={href} alt={artifact.name} />
+      <span>{artifact.name}</span>
+    </a>
+  );
 }
+
+function DebugManifest({ artifacts, manifest }: { artifacts: RuntimeArtifact[]; manifest: Evidence["artifact_manifest"] }) {
+  if (artifacts.length === 0 && manifest.length === 0) return null;
+
+  return (
+    <details className="artifact-debug-details">
+      <summary>Debug artifact manifest · {String(manifest.length + artifacts.length)}</summary>
+      <RuntimeFiles artifacts={artifacts} />
+      <ManifestFiles manifest={manifest} />
+    </details>
+  );
+}
+
+function RuntimeFiles({ artifacts }: { artifacts: RuntimeArtifact[] }) {
+  if (artifacts.length === 0) return null;
+
+  return <ul className="files">{artifacts.map((artifact, index) => <RuntimeFile artifact={artifact} index={index} key={artifactKey(artifact, index)} />)}</ul>;
+}
+
+function RuntimeFile({ artifact }: { artifact: RuntimeArtifact; index: number }) {
+  const label = `${artifact.name} (${artifact.kind})`;
+  return <li>{artifact.url ? <a href={artifactHref(artifact.url)} target="_blank" rel="noreferrer">{label}</a> : <span>{label}</span>}</li>;
+}
+
+function ManifestFiles({ manifest }: { manifest: Evidence["artifact_manifest"] }) {
+  if (manifest.length === 0) return null;
+
+  return (
+    <ul className="files artifact-manifest">
+      {manifest.map((item) => <li key={item.artifact_id}><span>{item.label}</span><span className={`status ${item.status}`}>{item.status}</span>{item.object_key ? <code>{item.object_key}</code> : null}</li>)}
+    </ul>
+  );
+}
+
+function artifactStatusLabel(status: Evidence["artifact_status"]) {
+  if (status === "ready") return "Review evidence ready";
+  if (status === "warning") return "Review evidence partial";
+  if (status === "blocked") return "Review evidence blocked";
+  return "Review evidence missing";
+}
+
+export { isLangSmithTraceUrl } from "./traceUrls";
+export { playwrightViewerHref };

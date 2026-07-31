@@ -359,11 +359,6 @@ button:disabled {
   color: var(--link);
   font-size: 13px;
 }
-.trace-artifact {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
 .review textarea {
   width: 100%;
   max-width: 500px;
