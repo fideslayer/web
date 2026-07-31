@@ -1,8 +1,7 @@
 import { api } from "../../api";
 import type { EnvironmentSettings } from "../../api";
+import { LOCAL_STORAGE_KEYS } from "../../localStorageKeys";
 import { environmentMap, type EnvironmentPromptDraft } from "./dogfoodEnvironment";
-
-const ENVIRONMENT_STORAGE_KEY = "startup:web:environment-prompts";
 
 export const defaultEnvironmentPrompts: EnvironmentPromptDraft[] = [
   {
@@ -31,7 +30,7 @@ function normalizeEnvironmentPrompts(environments: EnvironmentPromptDraft[]) {
 export function readEnvironmentPrompts() {
   if (!canUseLocalStorage()) return defaultEnvironmentPrompts;
   try {
-    const raw = globalThis.localStorage.getItem(ENVIRONMENT_STORAGE_KEY);
+    const raw = globalThis.localStorage.getItem(LOCAL_STORAGE_KEYS.environmentPrompts);
     if (!raw) return defaultEnvironmentPrompts;
     return normalizeEnvironmentPrompts(JSON.parse(raw) as EnvironmentPromptDraft[]);
   } catch {
@@ -75,7 +74,7 @@ function settingsToDrafts(settings: EnvironmentSettings) {
 
 function cacheEnvironmentPrompts(environments: EnvironmentPromptDraft[]) {
   if (canUseLocalStorage()) {
-    globalThis.localStorage.setItem(ENVIRONMENT_STORAGE_KEY, JSON.stringify(environments));
+    globalThis.localStorage.setItem(LOCAL_STORAGE_KEYS.environmentPrompts, JSON.stringify(environments));
   }
 }
 

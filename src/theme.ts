@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { LOCAL_STORAGE_KEYS } from "./localStorageKeys";
 
 export type ThemeMode = "light" | "dark";
 
-const THEME_STORAGE_KEY = "startup:web:theme";
 const THEME_MODES = new Set<ThemeMode>(["light", "dark"]);
 
 export function useThemeMode() {
@@ -27,7 +27,7 @@ export function initializeThemeMode() {
 function readThemeMode(): ThemeMode {
   if (!isBrowser()) return "dark";
 
-  const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
+  const stored = window.localStorage.getItem(LOCAL_STORAGE_KEYS.theme);
   if (isThemeMode(stored)) return stored;
 
   return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
@@ -35,7 +35,7 @@ function readThemeMode(): ThemeMode {
 
 function persistThemeMode(theme: ThemeMode) {
   if (!isBrowser()) return;
-  window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+  window.localStorage.setItem(LOCAL_STORAGE_KEYS.theme, theme);
 }
 
 function applyThemeMode(theme: ThemeMode) {

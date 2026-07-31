@@ -1,7 +1,5 @@
 import type { Flow, StoredRun } from "./apiTypes";
-
-const FLOW_STORAGE_KEY = "startup:web:flows";
-const RUN_STORAGE_KEY = "startup:web:runs";
+import { LOCAL_STORAGE_KEYS } from "./localStorageKeys";
 
 function isBrowser() {
   return typeof window !== "undefined" && typeof window.localStorage !== "undefined";
@@ -25,17 +23,17 @@ function writeJSON<T>(key: string, value: T) {
 }
 
 export function readFlows(): Flow[] {
-  return readJSON<Flow[]>(FLOW_STORAGE_KEY, []);
+  return readJSON<Flow[]>(LOCAL_STORAGE_KEYS.flows, []);
 }
 
 export function writeFlows(flows: Flow[]) {
-  writeJSON(FLOW_STORAGE_KEY, flows);
+  writeJSON(LOCAL_STORAGE_KEYS.flows, flows);
 }
 
 export function readRuns(): StoredRun[] {
-  return readJSON<StoredRun[]>(RUN_STORAGE_KEY, []);
+  return readJSON<StoredRun[]>(LOCAL_STORAGE_KEYS.runs, []);
 }
 
 export function writeRuns(runs: StoredRun[]) {
-  writeJSON(RUN_STORAGE_KEY, runs);
+  writeJSON(LOCAL_STORAGE_KEYS.runs, runs);
 }
