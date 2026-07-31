@@ -56,7 +56,7 @@ export const runs: Run[] = [
     confidence: 0.96,
     agent_result: 0.93,
     agent_summary: "The login flow reached the dashboard and loaded account data.",
-    report: "Visited /login, submitted the seeded account, and confirmed the dashboard greeting was visible.",
+    report: "final reason: completed\ncontainer flow-check-run-done (startup-agent:login-smoke)\nstatus: exited\ncommand: startup-agent:login-smoke\nexit code: 0",
     report_answers: { login_works: { value: true, confidence: 0.93, evidence_refs: ["screenshot:dashboard"] } },
     blocked_bucket: null,
     review_decision: "pass",

@@ -1,11 +1,7 @@
 import { requiresReleaseDecisionNote, type ReviewDecision } from "./dogfoodResult";
+import type { ReportAnswerEntry } from "./reportAnswers";
 import { EvidenceGapCallout } from "./EvidenceGapCallout";
 import { EvidenceProgress } from "./EvidenceProgress";
-
-export interface AnswerEntry {
-  key: string;
-  value: string;
-}
 
 export interface ReadinessEntry {
   key: string;
@@ -16,17 +12,27 @@ export interface ReadinessEntry {
   url: string | null;
 }
 
-export function ReportAnswers({ entries }: { entries: AnswerEntry[] }) {
+export function ReportAnswers({ defaultOpen = false, entries }: { defaultOpen?: boolean; entries: ReportAnswerEntry[] }) {
   if (entries.length === 0) return null;
 
   return (
-    <details className="dogfood-disclosure">
+    <details className="dogfood-disclosure" open={defaultOpen}>
       <summary>Report answers · {String(entries.length)}</summary>
       <ul className="report-answer-list">
         {entries.map((entry) => (
           <li key={entry.key}>
-            <strong>{entry.key}</strong>
-            <span>{entry.value}</span>
+            <div className="report-answer-headline">
+              <strong>{entry.label}</strong>
+              <span>{entry.value}</span>
+            </div>
+            {entry.confidence ? <small>{entry.confidence}</small> : null}
+            {entry.evidence.length > 0 && (
+              <div className="report-answer-evidence" aria-label={`Evidence for ${entry.label}`}>
+                {entry.evidence.map((reference) => (
+                  reference.url ? <a href={reference.url} key={reference.key}>{reference.label}</a> : <span key={reference.key}>{reference.label}</span>
+                ))}
+              </div>
+            )}
           </li>
         ))}
       </ul>

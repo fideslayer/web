@@ -8,6 +8,7 @@ import {
   dogfoodStatusCopy,
   type ReviewDecision,
 } from "./dogfoodResult";
+import { deriveReportAnswerEntries } from "./reportAnswers";
 import { EvidenceBundleChecklist, ReleaseDecisionPanel, ReportAnswers } from "./DogfoodResultSections";
 import "./dogfood-result.css";
 
@@ -54,7 +55,7 @@ export function DogfoodResultSurface({ evidence, flow, note, setNote, onDecide, 
         </dl>
       </details>
       {guidance && <p className="retry-guidance">{guidance}</p>}
-      <ReportAnswers entries={reportAnswerEntries(evidence.run.report_answers)} />
+      <ReportAnswers entries={deriveReportAnswerEntries(evidence)} />
       <EvidenceBundleChecklist items={readiness} />
       <ReleaseDecisionPanel
         decision={evidence.run.review_decision}
@@ -108,18 +109,4 @@ function runRuntimeLabel(status: Evidence["run"]["status"]) {
   if (status === "done") return "Done";
   if (status === "running" || status === "initializing") return "Running";
   return status;
-}
-
-function reportAnswerEntries(answers: unknown) {
-  if (!answers || typeof answers !== "object" || Array.isArray(answers)) return [];
-  return Object.entries(answers).map(([key, value]) => ({ key, value: summarizeAnswerValue(value) }));
-}
-
-function summarizeAnswerValue(value: unknown): string {
-  if (!value || typeof value !== "object" || Array.isArray(value)) return String(value);
-  const data = value as { value?: unknown; confidence?: unknown; evidence_refs?: unknown };
-  const parts = [`answer: ${String(data.value ?? "unknown")}`];
-  if (typeof data.confidence === "number") parts.push(`confidence: ${data.confidence.toFixed(2)}`);
-  if (Array.isArray(data.evidence_refs)) parts.push(`evidence: ${data.evidence_refs.join(", ")}`);
-  return parts.join(" · ");
 }

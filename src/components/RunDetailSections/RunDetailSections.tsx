@@ -1,4 +1,10 @@
 import type { Evidence, Run } from "../../api";
+import {
+  deriveReportAnswerEntries,
+  deriveReportAnswerEntriesFromAnswers,
+} from "../DogfoodResultSurface/reportAnswers";
+import { ReportAnswers } from "../DogfoodResultSurface/DogfoodResultSections";
+import "../DogfoodResultSurface/dogfood-result.css";
 
 export function RunLinks({
   langsmithTraceHref,
@@ -45,14 +51,30 @@ export function AgentVerdict({ run }: { run: Run }) {
   );
 }
 
-export function AgentReport({ answers, report }: { answers: unknown | null; report: string | null }) {
-  if (!report && !answers) return null;
+export function AgentReport({
+  answers = null,
+  evidence = null,
+  report = null,
+}: {
+  answers?: Run["report_answers"] | null;
+  evidence?: Evidence | null;
+  report?: string | null;
+}) {
+  const reportText = report ?? evidence?.run.report ?? null;
+  const answerEntries = evidence ? deriveReportAnswerEntries(evidence) : deriveReportAnswerEntriesFromAnswers(answers);
+  const hasStructuredAnswers = answerEntries.length > 0;
+  if (!reportText && !hasStructuredAnswers) return null;
 
   return (
     <section>
       <h2>Agent report</h2>
-      {report && <p className="report">{report}</p>}
-      {Boolean(answers) && <pre className="report report-json">{JSON.stringify(answers, null, 2)}</pre>}
+      {hasStructuredAnswers ? <ReportAnswers defaultOpen entries={answerEntries} /> : reportText ? <p className="report">{reportText}</p> : null}
+      {reportText && hasStructuredAnswers ? (
+        <details className="dogfood-disclosure">
+          <summary>Debug/runtime report</summary>
+          <p className="report">{reportText}</p>
+        </details>
+      ) : null}
     </section>
   );
 }

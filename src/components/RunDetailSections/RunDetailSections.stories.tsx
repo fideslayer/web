@@ -37,7 +37,7 @@ export const AgentVerdictScored: Story = {
 };
 
 export const AgentReportText: Story = {
-  render: () => <AgentReport answers={runs[1].report_answers} report={runs[1].report} />,
+  render: () => <AgentReport evidence={evidence} />,
 };
 
 export const ContainerSnapshotCard: Story = {
