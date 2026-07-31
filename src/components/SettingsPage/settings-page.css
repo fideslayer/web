@@ -1,0 +1,22 @@
+.settings-page {
+  max-width: 760px;
+}
+
+.settings-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  display: grid;
+  gap: 18px;
+  padding: 18px;
+}
+
+.settings-card h3 {
+  font-size: 18px;
+  margin: 0 0 6px;
+}
+
+.settings-card .theme-switcher {
+  margin: 0;
+  max-width: 360px;
+}

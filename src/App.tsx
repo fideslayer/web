@@ -6,7 +6,7 @@ import { DogfoodRunSetupPage } from "./components/DogfoodRunSetupPage";
 import { RunDetail } from "./components/RunDetail";
 import { RunList } from "./components/RunList";
 import { SchedulePanel } from "./components/SchedulePanel";
-import { ThemeToggle } from "./components/ThemeToggle";
+import { SettingsPage } from "./components/SettingsPage";
 import { useThemeMode } from "./theme";
 
 export default function App() {
@@ -18,7 +18,9 @@ export default function App() {
   const [error, setError] = useState<string | null>(null);
   const { theme, setTheme } = useThemeMode();
   const selectedRun = runIdFromPath(currentPath);
-  const isNewFlowPage = normalizePath(currentPath) === NEW_FLOW_PATH;
+  const normalizedPath = normalizePath(currentPath);
+  const isNewFlowPage = normalizedPath === NEW_FLOW_PATH;
+  const isSettingsPage = normalizedPath === SETTINGS_PATH;
   const refresh = useCallback(async () => {
     try {
       const [f, r, s] = await Promise.all([api.listFlows(), api.listRuns(), api.listSchedules()]);
@@ -62,31 +64,29 @@ export default function App() {
   return (
     <div className="layout">
       <aside>
-        <a
-          href="/"
-          className="brand-link"
-          onClick={(event) => {
-            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-            event.preventDefault();
-            navigate("/");
-          }}
-        >
+        <a href="/" className="brand-link" onClick={(event) => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+          event.preventDefault();
+          navigate("/");
+        }}>
           <h1>Flow Check</h1>
         </a>
         <p className="tag">one flow → one run → one evidence bundle → one review</p>
         {error && <div className="error">{error}</div>}
-        <a
-          href={NEW_FLOW_PATH}
-          className={`new-flow-link ${isNewFlowPage ? "active" : ""}`}
-          onClick={(event) => {
-            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-            event.preventDefault();
-            openNewFlowPage();
-          }}
-        >
+        <a href={NEW_FLOW_PATH} className={`new-flow-link ${isNewFlowPage ? "active" : ""}`} onClick={(event) => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+          event.preventDefault();
+          openNewFlowPage();
+        }}>
           + New flow
         </a>
-        <ThemeToggle theme={theme} onThemeChange={setTheme} />
+        <a href={SETTINGS_PATH} className={`settings-link ${isSettingsPage ? "active" : ""}`} onClick={(event) => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+          event.preventDefault();
+          navigate(SETTINGS_PATH);
+        }}>
+          Settings
+        </a>
         <RunList
           flows={flows}
           runs={runs}
@@ -99,7 +99,9 @@ export default function App() {
         <SchedulePanel flows={flows} schedules={schedules} onChanged={refresh} />
       </aside>
       <main>
-        {isNewFlowPage ? (
+        {isSettingsPage ? (
+          <SettingsPage theme={theme} onThemeChange={setTheme} />
+        ) : isNewFlowPage ? (
           <section className="new-flow-page">
             <div className="page-header">
               <p className="eyebrow">Dogfood setup</p>
@@ -116,12 +118,7 @@ export default function App() {
         ) : selectedRun ? (
           <RunDetail flow={selectedFlow(flows, runs, selectedRun)} runId={selectedRun} onChanged={refresh} />
         ) : (
-          <DogfoodChangeCoverageBoard
-            flows={flows}
-            runs={runs}
-            onOpenRun={selectRun}
-            onStartRun={startRun}
-          />
+          <DogfoodChangeCoverageBoard flows={flows} runs={runs} onOpenRun={selectRun} onStartRun={startRun} />
         )}
       </main>
     </div>
@@ -129,6 +126,7 @@ export default function App() {
 }
 
 const NEW_FLOW_PATH = "/flows/new";
+const SETTINGS_PATH = "/settings";
 
 function runIdFromPath(path: string) {
   const match = /^\/runs\/(?<runId>[^/]+)\/?$/.exec(path);
