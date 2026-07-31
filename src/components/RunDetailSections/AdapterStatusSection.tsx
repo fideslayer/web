@@ -4,6 +4,7 @@ const statusLabel: Record<Evidence["adapter_status"]["adapter_status"], string> 
   available: "Available",
   degraded: "Degraded",
   unavailable: "Unavailable",
+  not_applicable: "Not applicable",
 };
 
 export function AdapterStatusSection({ status }: { status: Evidence["adapter_status"] }) {
@@ -12,7 +13,11 @@ export function AdapterStatusSection({ status }: { status: Evidence["adapter_sta
       <h2>Adapter status</h2>
       <div className={`adapter-status ${status.adapter_status}`}>
         <strong>{statusLabel[status.adapter_status]}</strong>
-        <span>Job {status.job_status.replaceAll("_", " ")}</span>
+        <span>
+          {status.job_status === "not_applicable"
+            ? "Docker runtime"
+            : `Job ${status.job_status.replaceAll("_", " ")}`}
+        </span>
         <small>Artifacts {status.artifact_status.replaceAll("_", " ")}</small>
       </div>
       <dl className="adapter-status-grid">

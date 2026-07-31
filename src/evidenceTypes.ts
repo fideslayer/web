@@ -109,12 +109,12 @@ export interface ParentReviewResult {
 }
 
 export interface AdapterStatusSnapshot {
-  adapter_status: "available" | "degraded" | "unavailable";
+  adapter_status: "available" | "degraded" | "unavailable" | "not_applicable";
   namespace: string | null;
   job_name: string | null;
-  job_status: "pending" | "running" | "complete" | "failed" | "timed_out" | "unknown";
+  job_status: "pending" | "running" | "complete" | "failed" | "timed_out" | "unknown" | "not_applicable";
   pod_status_summary: string | null;
-  artifact_status: "available" | "degraded" | "missing";
+  artifact_status: "available" | "degraded" | "missing" | "not_applicable";
   last_transition_at: string | null;
   reason: string | null;
   message: string | null;

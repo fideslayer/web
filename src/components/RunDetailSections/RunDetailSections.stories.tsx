@@ -8,6 +8,7 @@ import {
   LogsSection,
   RunLinks,
 } from "./RunDetailSections";
+import { AdapterStatusSection } from "./AdapterStatusSection";
 import { ParallelAgentSection } from "./ParallelAgentSection";
 import { EvidenceCaptureSummary } from "./EvidenceCaptureSummary";
 
@@ -38,6 +39,25 @@ export const AgentVerdictScored: Story = {
 
 export const AgentReportText: Story = {
   render: () => <AgentReport evidence={evidence} />,
+};
+
+export const DockerAdapterNotApplicable: Story = {
+  render: () => (
+    <AdapterStatusSection
+      status={{
+        adapter_status: "not_applicable",
+        namespace: null,
+        job_name: null,
+        job_status: "not_applicable",
+        pod_status_summary: null,
+        artifact_status: "available",
+        last_transition_at: null,
+        reason: "docker_runtime",
+        message: "Docker run does not use the Kubernetes adapter.",
+        diagnostic_refs: [],
+      }}
+    />
+  ),
 };
 
 export const ContainerSnapshotCard: Story = {
