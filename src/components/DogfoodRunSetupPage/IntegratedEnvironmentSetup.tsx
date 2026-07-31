@@ -1,4 +1,4 @@
-import { addEnvironment, removeEnvironment, updateEnvironment } from "./dogfoodEnvironment";
+import { selectedEnvironment } from "./dogfoodEnvironment";
 import type { DogfoodSetupState } from "./dogfoodSetup";
 
 interface Props {
@@ -7,49 +7,33 @@ interface Props {
 }
 
 export function IntegratedEnvironmentSetup({ state, onChange }: Props) {
-  const update = (id: string, patch: Parameters<typeof updateEnvironment>[2]) => {
-    onChange({ environments: updateEnvironment(state, id, patch) });
-  };
-  const add = () => onChange(addEnvironment(state));
-  const remove = (id: string) => onChange(removeEnvironment(state, id));
+  const selected = selectedEnvironment(state);
 
   return (
     <section className="setup-card">
-      <p className="eyebrow">2. Integrated environments</p>
-      <h2>Map each environment to its startup prompt</h2>
-      <p className="muted">Example: prod runs on app.x.com, staging runs on stg.x.com.</p>
-      <div className="environment-map-editor">
-        {state.environments.map((environment) => (
-          <article className={environment.id === state.selectedEnvironment ? "selected" : ""} key={environment.id}>
-            <label>
-              Environment name
-              <input
-                placeholder="prod"
-                value={environment.name}
-                onChange={(event) => update(environment.id, { name: event.target.value })}
-              />
-            </label>
-            <label>
-              Initial prompt
-              <textarea
-                placeholder="Run against https://app.x.com using production data."
-                rows={3}
-                value={environment.initialPrompt}
-                onChange={(event) => update(environment.id, { initialPrompt: event.target.value })}
-              />
-            </label>
-            <div className="environment-row-actions">
-              <button type="button" onClick={() => onChange({ selectedEnvironment: environment.id })}>
-                {environment.id === state.selectedEnvironment ? "Selected" : "Use for this run"}
-              </button>
-              <button disabled={state.environments.length === 1} type="button" onClick={() => remove(environment.id)}>
-                Remove
-              </button>
-            </div>
-          </article>
-        ))}
-      </div>
-      <button type="button" onClick={add}>Add environment</button>
+      <p className="eyebrow">2. Run environment</p>
+      <h2>Select the predefined environment for this run</h2>
+      <p className="muted">Environments are managed in Settings. Pick which saved prompt should lead this run.</p>
+      <label className="environment-select-field">
+        Environment for this run
+        <select
+          value={selected?.id ?? ""}
+          onChange={(event) => onChange({ selectedEnvironment: event.target.value })}
+        >
+          {state.environments.map((environment) => (
+            <option key={environment.id} value={environment.id}>
+              {environment.name.trim() || "Unnamed environment"}
+            </option>
+          ))}
+        </select>
+      </label>
+      {selected ? (
+        <div className="selected-environment-preview">
+          <strong>{selected.name.trim() || "Unnamed environment"}</strong>
+          <p>{selected.initialPrompt.trim() || "Missing initial prompt"}</p>
+        </div>
+      ) : null}
+      <p className="settings-hint"><a href="/settings">Manage predefined environments in Settings</a></p>
       <label className="check-row">
         <input
           checked={state.privateEnvironment}

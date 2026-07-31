@@ -47,17 +47,24 @@
   font-size: 20px;
   letter-spacing: -0.02em;
 }
-.environment-map-editor { display: grid; gap: 12px; margin: 12px 0; }
-.environment-map-editor article {
+.environment-select-field { display: grid; gap: 6px; margin: 12px 0; }
+.environment-select-field select {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  padding: 10px 12px;
+}
+.selected-environment-preview {
+  background: var(--app-bg);
   border: 1px solid var(--border);
   border-radius: 12px;
   display: grid;
-  gap: 10px;
+  gap: 6px;
+  margin-bottom: 12px;
   padding: 12px;
 }
-.environment-map-editor article.selected { border-color: var(--primary); }
-.environment-map-editor label { display: grid; gap: 6px; }
-.environment-row-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.settings-hint { margin: 0 0 12px; }
 .receipt-rail { position: sticky; top: 18px; }
 .run-receipt {
   border-radius: 16px;
