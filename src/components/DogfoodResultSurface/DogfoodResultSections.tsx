@@ -1,7 +1,6 @@
 import { requiresReleaseDecisionNote, type ReviewDecision } from "./dogfoodResult";
 import type { ReportAnswerEntry } from "./reportAnswers";
 import { EvidenceGapCallout } from "./EvidenceGapCallout";
-import { EvidenceProgress } from "./EvidenceProgress";
 
 export interface ReadinessEntry {
   key: string;
@@ -43,7 +42,6 @@ export function ReportAnswers({ defaultOpen = false, entries }: { defaultOpen?: 
 export function EvidenceBundleChecklist({ items }: { items: ReadinessEntry[] }) {
   return (
     <div>
-      <EvidenceProgress items={items} />
       <EvidenceGapCallout items={items} />
       <details className="dogfood-disclosure evidence-details">
         <summary>Evidence details · {String(items.length)}</summary>
