@@ -1,5 +1,11 @@
 # web
 
+## 0.2.1
+
+### Patch Changes
+
+- [#81](https://github.com/tupe12334/startup/pull/81) [`d47e795`](https://github.com/tupe12334/startup/commit/d47e7956e9786fc5635fa6243f1ce5c3f0b8996e) Thanks [@tupe12334](https://github.com/tupe12334)! - Open Playwright traces in a new tab instead of embedding the external trace viewer in the release review page.
+
 ## 0.2.0
 
 ### Minor Changes
