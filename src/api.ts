@@ -46,11 +46,15 @@ export const api = {
 
   resumeSchedule: (scheduleId: string) => request<Schedule>(`/api/schedules/${scheduleId}/resume`, { method: "POST" }),
 
-  startRun: (flowId: string) => request<Run>(`/api/runs/${flowId}/start`, { method: "POST" }),
-
   listRuns: () => request<Run[]>("/api/runs"),
 
   getEvidence: (runId: string) => request<Evidence>(`/api/runs/${runId}/evidence`),
+
+  startRun: (flowId: string, environmentKey?: string | null) =>
+    request<Run>(`/api/runs/${flowId}/start`, environmentKey ? {
+      method: "POST",
+      body: JSON.stringify({ environment_key: environmentKey }),
+    } : { method: "POST" }),
 
   stopRun: (runId: string) =>
     request<Run>(`/api/runs/${runId}/stop`, {

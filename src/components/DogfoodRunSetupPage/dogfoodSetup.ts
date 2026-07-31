@@ -1,5 +1,8 @@
 import type { Flow } from "../../api";
 import { createReportBlock, normalizeReportBlocks, reportBlockToJson, type ReportTemplateBlock } from "../ReportTemplateEditor/reportTemplate";
+import type { EnvironmentPromptDraft } from "./dogfoodEnvironment";
+import { environmentMap, environmentPreview, extractFirstUrl, selectedEnvironment, selectedSiteUrl } from "./dogfoodEnvironment";
+import { defaultEnvironmentPrompts, readEnvironmentPrompts } from "./environmentPreferences";
 
 type ChangeKind = "pull_request" | "branch" | "release_candidate" | "manual_check";
 
@@ -7,7 +10,8 @@ export interface DogfoodSetupState {
   changeKind: ChangeKind;
   changeRef: string;
   changeSummary: string;
-  siteUrl: string;
+  selectedEnvironment: string;
+  environments: EnvironmentPromptDraft[];
   privateEnvironment: boolean;
   authHint: string;
   sensitiveAuthHint: boolean;
@@ -31,7 +35,8 @@ export const initialDogfoodSetup: DogfoodSetupState = {
   changeKind: "manual_check",
   changeRef: "",
   changeSummary: "",
-  siteUrl: "",
+  selectedEnvironment: "staging",
+  environments: defaultEnvironmentPrompts,
   privateEnvironment: false,
   authHint: "",
   sensitiveAuthHint: true,
@@ -44,12 +49,17 @@ export const initialDogfoodSetup: DogfoodSetupState = {
   agentCount: "2",
 };
 
+export function createInitialDogfoodSetup(): DogfoodSetupState {
+  const environments = readEnvironmentPrompts();
+  return { ...initialDogfoodSetup, selectedEnvironment: environments[0]?.id ?? "", environments };
+}
+
 export function validateDogfoodSetup(state: DogfoodSetupState): string | null {
-  if (!state.siteUrl.trim()) return "Integrated environment URL is required.";
+  if (!selectedEnvironment(state)) return "Pick an environment with an initial prompt.";
+  if (!selectedEnvironment(state)?.initialPrompt.trim()) return "Environment initial prompt is required.";
+  if (!extractFirstUrl(selectedEnvironment(state)?.initialPrompt ?? "")) return "Environment prompt needs a URL.";
   if (!state.goal.trim()) return "Dogfood flow goal is required.";
-  if (state.privateEnvironment && !state.authHint.trim()) {
-    return "Private environments need auth or access hints before the run starts.";
-  }
+  if (state.privateEnvironment && !state.authHint.trim()) return "Private environments need auth or access hints before the run starts.";
   parseAgentCount(state.agentCount);
   return null;
 }
@@ -60,7 +70,7 @@ export function deriveDogfoodPreview(state: DogfoodSetupState): DogfoodPreview {
   const evidence = blocks.filter((block) => block.type === "evidence").map((block) => block.prompt || block.title);
   return {
     change: describeChange(state),
-    environment: state.siteUrl.trim() || "Missing integrated environment URL",
+    environment: environmentPreview(state),
     mission: state.goal.trim() || "Missing dogfood goal",
     context: redactSetupPreview(state),
     blocks,
@@ -75,7 +85,8 @@ export function buildDogfoodFlow(state: DogfoodSetupState): Omit<Flow, "id" | "c
   const questionBlocks = preview.blocks.filter((block) => block.type === "question");
   return {
     name: flowName(preview),
-    site_url: state.siteUrl.trim(),
+    site_url: selectedSiteUrl(state),
+    environments: environmentMap(state),
     goal: state.goal.trim(),
     auth_hint: state.authHint.trim() || null,
     agent_count: parseAgentCount(state.agentCount),
@@ -100,9 +111,7 @@ function parseAgentCount(value: string): number | null {
   const trimmed = value.trim();
   if (!trimmed) return null;
   const parsed = Number(trimmed);
-  if (!Number.isInteger(parsed) || parsed < 1 || parsed > 3) {
-    throw new Error("Agent count must be an integer from 1 to 3.");
-  }
+  if (!Number.isInteger(parsed) || parsed < 1 || parsed > 3) throw new Error("Agent count must be an integer from 1 to 3.");
   return parsed;
 }
 
@@ -117,7 +126,12 @@ function safeAgentCount(value: string): number | null {
 function describeChange(state: DogfoodSetupState): string {
   const summary = state.changeSummary.trim();
   const reference = state.changeRef.trim();
-  const label = changeLabels[state.changeKind];
+  const label = {
+    pull_request: "Pull request",
+    branch: "Branch",
+    release_candidate: "Release candidate",
+    manual_check: "Manual check",
+  }[state.changeKind];
   if (summary && reference) return `${label} ${reference}: ${summary}`;
   if (summary) return `${label}: ${summary}`;
   if (reference) return `${label} ${reference}`;
@@ -133,10 +147,3 @@ function redactSetupPreview(state: DogfoodSetupState): string {
   if (!state.authHint.trim()) return state.privateEnvironment ? "Private environment; auth hints missing." : "No auth hints provided.";
   return state.sensitiveAuthHint ? "Auth/environment hints provided and redacted in preview." : state.authHint.trim();
 }
-
-const changeLabels: Record<ChangeKind, string> = {
-  pull_request: "Pull request",
-  branch: "Branch",
-  release_candidate: "Release candidate",
-  manual_check: "Manual check",
-};

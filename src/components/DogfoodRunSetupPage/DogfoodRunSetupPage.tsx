@@ -6,7 +6,8 @@ import { DogfoodFlowGoalSetup } from "./DogfoodFlowGoalSetup";
 import { DogfoodReportContractSetup } from "./DogfoodReportContractSetup";
 import { IntegratedEnvironmentSetup } from "./IntegratedEnvironmentSetup";
 import { PreRunDogfoodPreview } from "./PreRunDogfoodPreview";
-import { buildDogfoodFlow, deriveDogfoodPreview, initialDogfoodSetup, validateDogfoodSetup } from "./dogfoodSetup";
+import { selectedEnvironmentKey } from "./dogfoodEnvironment";
+import { buildDogfoodFlow, createInitialDogfoodSetup, deriveDogfoodPreview, validateDogfoodSetup } from "./dogfoodSetup";
 import type { DogfoodSetupState } from "./dogfoodSetup";
 import "./dogfood-run-setup.css";
 
@@ -16,7 +17,7 @@ interface Props {
 }
 
 export function DogfoodRunSetupPage({ initialState, onStarted }: Props) {
-  const [state, setState] = useState<DogfoodSetupState>(initialState ?? initialDogfoodSetup);
+  const [state, setState] = useState<DogfoodSetupState>(() => initialState ?? createInitialDogfoodSetup());
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const preview = useMemo(() => deriveDogfoodPreview(state), [state]);
@@ -33,9 +34,9 @@ export function DogfoodRunSetupPage({ initialState, onStarted }: Props) {
       const validation = validateDogfoodSetup(state);
       if (validation) throw new Error(validation);
       const flow = await api.createFlow(buildDogfoodFlow(state));
-      const run = await api.startRun(flow.id);
+      const run = await api.startRun(flow.id, selectedEnvironmentKey(state));
       await onStarted(run, flow);
-      setState(initialDogfoodSetup);
+      setState(createInitialDogfoodSetup());
     } catch (error_) {
       setError(error_ instanceof Error ? error_.message : String(error_));
     } finally {
@@ -69,7 +70,7 @@ export interface SetupReadiness {
 function setupReadiness(state: DogfoodSetupState, reportBlocks: number): SetupReadiness {
   return {
     change: Boolean(state.changeRef.trim() || state.changeSummary.trim() || state.changeKind === "manual_check"),
-    environment: Boolean(state.siteUrl.trim()),
+    environment: state.environments.some((environment) => environment.id === state.selectedEnvironment && environment.name.trim() && environment.initialPrompt.trim()),
     mission: Boolean(state.goal.trim()),
     report: reportBlocks > 0,
   };

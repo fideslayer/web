@@ -16,7 +16,19 @@ export const Default: Story = {
       ...initialDogfoodSetup,
       changeRef: "PR #42",
       changeSummary: "Clearer release-confidence run setup and review surface.",
-      siteUrl: "https://preview.guidde.com",
+      environments: [
+        {
+          id: "staging",
+          name: "staging",
+          initialPrompt: "Run against https://stg.guidde.com with the seeded release-owner account.",
+        },
+        {
+          id: "prod",
+          name: "prod",
+          initialPrompt: "Run against https://app.guidde.com and avoid destructive actions.",
+        },
+      ],
+      selectedEnvironment: "staging",
       goal: "Open onboarding, create a guide, and confirm export evidence loads for human review.",
       agentCount: "1",
     },

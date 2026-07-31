@@ -1,5 +1,6 @@
 import type { ThemeMode } from "../../theme";
 import { ThemeToggle } from "../ThemeToggle";
+import { EnvironmentSettings } from "./EnvironmentSettings";
 import "./settings-page.css";
 
 export function SettingsPage({ theme, onThemeChange }: {
@@ -20,6 +21,7 @@ export function SettingsPage({ theme, onThemeChange }: {
         </div>
         <ThemeToggle theme={theme} onThemeChange={onThemeChange} />
       </div>
+      <EnvironmentSettings />
     </section>
   );
 }

@@ -8,10 +8,15 @@ import type {
   TraceReviewStatus,
 } from "./evidenceTypes";
 
+export interface FlowEnvironment {
+  initial_prompt: string;
+}
+
 export interface Flow {
   id: string;
   name: string;
   site_url: string;
+  environments?: Record<string, FlowEnvironment>;
   goal: string;
   auth_hint?: string | null;
   success_hint?: string | null;
@@ -85,6 +90,7 @@ export interface Run {
   trigger?: "manual" | "scheduled";
   schedule_id?: string | null;
   scheduled_for?: string | null;
+  environment_key?: string | null;
 }
 
 export type ManagerContainerSnapshot = components["schemas"]["ContainerStateSnapshot"];
