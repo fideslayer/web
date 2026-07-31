@@ -4,6 +4,7 @@ export type DogfoodResultState =
   | "ready_for_decision"
   | "blocked_before_report"
   | "evidence_incomplete"
+  | "needs_investigation"
   | "needs_retry"
   | "released_or_accepted"
   | "blocked_release";
@@ -25,6 +26,7 @@ export function deriveDogfoodResultState(evidence: Evidence): DogfoodResultState
   if (!run.report && (run.status === "blocked" || run.status === "failed" || run.status === "stopped")) return "blocked_before_report";
   if (run.status === "blocked" || run.status === "failed" || run.status === "stopped") return "needs_retry";
   if (hasIncompleteEvidence(evidence)) return "evidence_incomplete";
+  if (requiresInvestigation(evidence)) return "needs_investigation";
   return "ready_for_decision";
 }
 
@@ -77,6 +79,8 @@ export function dogfoodStatusCopy(state: DogfoodResultState) {
       return "Blocked before Report";
     case "evidence_incomplete":
       return "Evidence incomplete";
+    case "needs_investigation":
+      return "Investigate before release";
     case "needs_retry":
       return "Needs retry";
     case "released_or_accepted":
@@ -89,8 +93,9 @@ export function dogfoodStatusCopy(state: DogfoodResultState) {
 export function summarizeDogfoodResult(evidence: Evidence) {
   const answers = countReportAnswers(evidence.run.report_answers);
   const evidenceState = hasIncompleteEvidence(evidence) ? "Evidence Bundle is incomplete" : "Evidence Bundle is complete";
+  const reviewState = requiresInvestigation(evidence) ? "Investigation required before release." : null;
   const answerState = answers.total === 0 ? "No structured Report answers" : `Report answered ${answers.total}/${answers.total} questions`;
-  return `${answerState}. ${evidenceState}.`;
+  return [answerState, evidenceState, reviewState].filter(Boolean).join(" ");
 }
 
 export function dogfoodContext(flow: Flow | null, run: Run) {
@@ -102,7 +107,23 @@ export function dogfoodContext(flow: Flow | null, run: Run) {
 }
 
 function hasIncompleteEvidence(evidence: Evidence) {
-  return evidence.artifact_status !== "ready" || evidence.trace.trace_status === "unavailable" || !evidence.run.report;
+  return (
+    evidence.artifact_status !== "ready" ||
+    evidence.trace.trace_status === "unavailable" ||
+    !evidence.run.report ||
+    evidence.artifact_summary.some((item) => item.status !== "ready")
+  );
+}
+
+function requiresInvestigation(evidence: Evidence) {
+  return (
+    evidence.parent_review.verdict !== "pass" ||
+    evidence.parent_review.recommended_action !== "no_action" ||
+    evidence.comparison.verdict === "inconclusive" ||
+    evidence.comparison.verdict === "regressed" ||
+    evidence.comparison.comparison_status !== "complete" ||
+    evidence.comparison.recommended_action !== "no_action"
+  );
 }
 
 function traceStatusToReadiness(status: Evidence["trace"]["trace_status"]): EvidenceReadinessItem["status"] {

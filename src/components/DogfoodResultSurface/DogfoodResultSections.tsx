@@ -1,4 +1,5 @@
 import { requiresReleaseDecisionNote, type ReviewDecision } from "./dogfoodResult";
+import { EvidenceGapCallout } from "./EvidenceGapCallout";
 import { EvidenceProgress } from "./EvidenceProgress";
 
 export interface AnswerEntry {
@@ -36,6 +37,7 @@ export function EvidenceBundleChecklist({ items }: { items: ReadinessEntry[] }) 
   return (
     <div>
       <EvidenceProgress items={items} />
+      <EvidenceGapCallout items={items} />
       <ul className="evidence-checklist">
         {items.map((item) => (
           <li className={item.status} key={item.key}>

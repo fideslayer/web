@@ -11,6 +11,7 @@
 .dogfood-result.ready_for_decision,
 .dogfood-result.released_or_accepted { border-color: var(--success-border); }
 .dogfood-result.evidence_incomplete,
+.dogfood-result.needs_investigation,
 .dogfood-result.needs_retry { border-color: var(--warning-border); }
 .dogfood-result.blocked_before_report,
 .dogfood-result.blocked_release { border-color: var(--danger-border-strong); }
@@ -42,6 +43,7 @@
 .dogfood-state.ready_for_decision,
 .dogfood-state.released_or_accepted { background: var(--success-bg); color: var(--success-text); }
 .dogfood-state.evidence_incomplete,
+.dogfood-state.needs_investigation,
 .dogfood-state.needs_retry { background: var(--warning-bg); color: var(--warning-text); }
 .dogfood-state.blocked_before_report,
 .dogfood-state.blocked_release { background: var(--danger-bg); color: var(--danger-text); }
@@ -90,6 +92,23 @@
 }
 .evidence-progress.warning span { background: var(--warning-border); }
 .evidence-progress.blocked span { background: var(--danger-border-strong); }
+.evidence-gap-callout {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  display: grid;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 12px;
+}
+.evidence-gap-callout.ready { background: var(--success-bg); border-color: var(--success-border); color: var(--success-text); }
+.evidence-gap-callout.needs-evidence { background: var(--warning-bg); border-color: var(--warning-border); color: var(--warning-text); }
+.evidence-gap-callout strong { font-size: 16px; }
+.evidence-gap-callout p { margin: 0; }
+.evidence-gap-callout ul { display: grid; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.evidence-gap-callout li { background: color-mix(in srgb, var(--panel) 82%, transparent); border: 1px solid var(--border); border-radius: 10px; display: grid; gap: 3px; padding: 8px 10px; }
+.evidence-gap-callout li span { font-weight: 800; }
+.evidence-gap-callout li em { color: var(--muted); font-style: normal; }
+.evidence-gap-callout a { color: var(--link); }
 .report-answer-list,
 .evidence-checklist { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; }
 .report-answer-list li,

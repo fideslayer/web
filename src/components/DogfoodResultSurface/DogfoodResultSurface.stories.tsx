@@ -64,6 +64,29 @@ export const ConfidencePending: Story = {
   },
 };
 
+export const DegradedNoBaselineMissingArtifact: Story = {
+  args: {
+    evidence: {
+      ...partialEvidence,
+      artifact_status: "ready",
+      run: { ...partialEvidence.run, review_decision: null, status: "done" },
+      parent_review: {
+        ...partialEvidence.parent_review,
+        verdict: "degraded",
+        recommended_action: "investigate",
+        summary: "Child agent result is missing; investigate before release.",
+      },
+      comparison: {
+        ...partialEvidence.comparison,
+        verdict: "inconclusive",
+        comparison_status: "inconclusive",
+        reason: "no_compatible_baseline",
+        recommended_action: "investigate",
+      },
+    },
+  },
+};
+
 export const PassDecisionRecorded: Story = {
   args: {
     evidence,

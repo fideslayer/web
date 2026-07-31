@@ -92,6 +92,8 @@ function ConfidenceValue({ confidence }: { confidence: number | null }) {
 
 function decisionHeadline(state: ReturnType<typeof deriveDogfoodResultState>) {
   if (state === "ready_for_decision" || state === "released_or_accepted") return "Go recommendation";
+  if (state === "evidence_incomplete") return "Needs evidence before Go";
+  if (state === "needs_investigation") return "Investigate before release";
   if (state === "blocked_release" || state === "blocked_before_report") return "No-Go until resolved";
   return "Review required";
 }
