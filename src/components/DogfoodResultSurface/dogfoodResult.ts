@@ -90,14 +90,6 @@ export function dogfoodStatusCopy(state: DogfoodResultState) {
   }
 }
 
-export function summarizeDogfoodResult(evidence: Evidence) {
-  const answers = countReportAnswers(evidence.run.report_answers);
-  const evidenceState = hasIncompleteEvidence(evidence) ? "Evidence Bundle is incomplete" : "Evidence Bundle is complete";
-  const reviewState = requiresInvestigation(evidence) ? "Investigation required before release." : null;
-  const answerState = answers.total === 0 ? "No structured Report answers" : `Report answered ${answers.total}/${answers.total} questions`;
-  return [answerState, evidenceState, reviewState].filter(Boolean).join(" ");
-}
-
 export function dogfoodContext(flow: Flow | null, run: Run) {
   return {
     change: run.trigger === "scheduled" ? `Scheduled run${run.scheduled_for ? ` for ${run.scheduled_for}` : ""}` : "Manual release-confidence run",
@@ -130,9 +122,4 @@ function traceStatusToReadiness(status: Evidence["trace"]["trace_status"]): Evid
   if (status === "available") return "ready";
   if (status === "partial") return "warning";
   return "missing";
-}
-
-function countReportAnswers(answers: unknown) {
-  if (!answers || typeof answers !== "object" || Array.isArray(answers)) return { total: 0 };
-  return { total: Object.keys(answers).length };
 }

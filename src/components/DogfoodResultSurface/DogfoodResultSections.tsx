@@ -16,11 +16,11 @@ export interface ReadinessEntry {
 }
 
 export function ReportAnswers({ entries }: { entries: AnswerEntry[] }) {
-  if (entries.length === 0) return <p className="muted">No structured Report answers were returned.</p>;
+  if (entries.length === 0) return null;
 
   return (
-    <div>
-      <h3>Report answers</h3>
+    <details className="dogfood-disclosure">
+      <summary>Report answers · {String(entries.length)}</summary>
       <ul className="report-answer-list">
         {entries.map((entry) => (
           <li key={entry.key}>
@@ -29,7 +29,7 @@ export function ReportAnswers({ entries }: { entries: AnswerEntry[] }) {
           </li>
         ))}
       </ul>
-    </div>
+    </details>
   );
 }
 
@@ -38,16 +38,19 @@ export function EvidenceBundleChecklist({ items }: { items: ReadinessEntry[] }) 
     <div>
       <EvidenceProgress items={items} />
       <EvidenceGapCallout items={items} />
-      <ul className="evidence-checklist">
-        {items.map((item) => (
-          <li className={item.status} key={item.key}>
-            <strong>{item.label}</strong>
-            <span>{item.status}</span>
-            {item.reason && <small>{item.reason}</small>}
-            {item.url && <a href={item.url}>Open artifact</a>}
-          </li>
-        ))}
-      </ul>
+      <details className="dogfood-disclosure evidence-details">
+        <summary>Evidence details · {String(items.length)}</summary>
+        <ul className="evidence-checklist">
+          {items.map((item) => (
+            <li className={item.status} key={item.key}>
+              <strong>{item.label}</strong>
+              <span>{item.status}</span>
+              {item.reason ? <small>{item.reason}</small> : null}
+              {item.url ? <a href={item.url}>Open artifact</a> : null}
+            </li>
+          ))}
+        </ul>
+      </details>
     </div>
   );
 }
@@ -74,7 +77,7 @@ export function ReleaseDecisionPanel({
   return (
     <div className="release-decision-panel">
       <h3>Record human decision</h3>
-      {error && <p className="error">{error}</p>}
+      {error ? <p className="error">{error}</p> : null}
       <textarea placeholder="Required for block or exception; optional for pass" value={note} rows={3} onChange={(event) => { setNote(event.target.value); }} />
       <div className="actions">
         {(["pass", "block", "exception"] as ReviewDecision[]).map((nextDecision) => (

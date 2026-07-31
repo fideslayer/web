@@ -67,6 +67,9 @@
 .dogfood-context-grid { display: grid; gap: 8px 14px; grid-template-columns: 160px minmax(0, 1fr); margin: 0; }
 .dogfood-context-grid dt { color: var(--muted); }
 .dogfood-context-grid dd { margin: 0; }
+.dogfood-disclosure { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+.dogfood-disclosure summary { color: var(--muted); cursor: pointer; font-size: 12px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+.dogfood-disclosure[open] summary { margin-bottom: 10px; }
 .retry-guidance,
 .review-recorded { margin: 0; }
 .retry-guidance { color: var(--warning-text); }
@@ -93,22 +96,22 @@
 .evidence-progress.warning span { background: var(--warning-border); }
 .evidence-progress.blocked span { background: var(--danger-border-strong); }
 .evidence-gap-callout {
+  align-items: center;
   border: 1px solid var(--border);
   border-radius: 12px;
-  display: grid;
+  display: flex;
   gap: 8px;
+  justify-content: space-between;
   margin: 0 0 12px;
-  padding: 12px;
+  padding: 10px 12px;
 }
 .evidence-gap-callout.ready { background: var(--success-bg); border-color: var(--success-border); color: var(--success-text); }
 .evidence-gap-callout.needs-evidence { background: var(--warning-bg); border-color: var(--warning-border); color: var(--warning-text); }
-.evidence-gap-callout strong { font-size: 16px; }
-.evidence-gap-callout p { margin: 0; }
-.evidence-gap-callout ul { display: grid; gap: 6px; list-style: none; margin: 0; padding: 0; }
-.evidence-gap-callout li { background: color-mix(in srgb, var(--panel) 82%, transparent); border: 1px solid var(--border); border-radius: 10px; display: grid; gap: 3px; padding: 8px 10px; }
-.evidence-gap-callout li span { font-weight: 800; }
-.evidence-gap-callout li em { color: var(--muted); font-style: normal; }
-.evidence-gap-callout a { color: var(--link); }
+.evidence-gap-callout strong { font-size: 18px; margin-right: 8px; }
+.evidence-gap-callout span { font-weight: 800; }
+.evidence-gap-callout details { color: var(--muted); font-size: 12px; text-align: right; }
+.evidence-gap-callout summary { cursor: pointer; font-weight: 800; }
+.evidence-gap-callout p { margin: 6px 0 0; max-width: 360px; }
 .report-answer-list,
 .evidence-checklist { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; }
 .report-answer-list li,
@@ -126,4 +129,6 @@
   .decision-hero { flex-direction: column; }
   .decision-metrics { grid-template-columns: 1fr; }
   .dogfood-context-grid { grid-template-columns: 1fr; }
+  .evidence-gap-callout { align-items: start; flex-direction: column; }
+  .evidence-gap-callout details { text-align: left; }
 }

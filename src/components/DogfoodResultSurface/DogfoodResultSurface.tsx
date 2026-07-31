@@ -6,7 +6,6 @@ import {
   deriveRetryGuidance,
   dogfoodContext,
   dogfoodStatusCopy,
-  summarizeDogfoodResult,
   type ReviewDecision,
 } from "./dogfoodResult";
 import { EvidenceBundleChecklist, ReleaseDecisionPanel, ReportAnswers } from "./DogfoodResultSections";
@@ -34,7 +33,6 @@ export function DogfoodResultSurface({ evidence, flow, note, setNote, onDecide, 
         <div>
           <p className="eyebrow">Human release decision</p>
           <h2>{decisionHeadline(state)}</h2>
-          <p>{summarizeDogfoodResult(evidence)}</p>
         </div>
         <DogfoodResultStateBadge state={state} />
       </div>
@@ -43,14 +41,17 @@ export function DogfoodResultSurface({ evidence, flow, note, setNote, onDecide, 
         <MetricCard label="Evidence ready" value={`${readyEvidence}/${readiness.length}`} />
         <MetricCard label="Runtime" value={runRuntimeLabel(evidence.run.status)} />
       </div>
-      <dl className="dogfood-context-grid">
-        <dt>Change</dt>
-        <dd>{context.change}</dd>
-        <dt>Environment</dt>
-        <dd>{context.environment}</dd>
-        <dt>Goal</dt>
-        <dd>{context.goal}</dd>
-      </dl>
+      <details className="dogfood-disclosure">
+        <summary>Run context</summary>
+        <dl className="dogfood-context-grid">
+          <dt>Change</dt>
+          <dd>{context.change}</dd>
+          <dt>Environment</dt>
+          <dd>{context.environment}</dd>
+          <dt>Goal</dt>
+          <dd>{context.goal}</dd>
+        </dl>
+      </details>
       {guidance && <p className="retry-guidance">{guidance}</p>}
       <ReportAnswers entries={reportAnswerEntries(evidence.run.report_answers)} />
       <EvidenceBundleChecklist items={readiness} />
