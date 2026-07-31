@@ -98,14 +98,9 @@ function PlaywrightTraceArtifact({ artifact }: { artifact: Evidence["artifacts"]
           Download trace.zip
         </a>
       </p>
-      <div className="trace-viewer-frame">
-        <iframe
-          title={`Playwright trace viewer: ${artifact.name}`}
-          src={viewerHref}
-          loading="lazy"
-          referrerPolicy="no-referrer"
-        />
-      </div>
+      <p className="muted">
+        Trace viewer opens in a new tab so browser CORS errors stay out of the release review surface.
+      </p>
     </div>
   );
 }
