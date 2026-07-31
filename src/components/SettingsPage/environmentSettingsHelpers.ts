@@ -4,8 +4,10 @@ export function validateEnvironmentPromptDrafts(environments: EnvironmentPromptD
   const errors: string[] = [];
   const seen = new Set<string>();
   environments.forEach((environment, index) => {
+    const systemName = environment.systemName?.trim() ?? "";
     const name = environment.name.trim();
     const prompt = environment.initialPrompt.trim();
+    if (!systemName) errors.push(`System name is required for row ${index + 1}.`);
     if (!name) errors.push(`Environment name is required for row ${index + 1}.`);
     if (name && !prompt) errors.push(`Initial prompt is required for ${name}.`);
     if (!name) return;

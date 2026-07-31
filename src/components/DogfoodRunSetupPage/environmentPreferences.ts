@@ -6,14 +6,14 @@ import { environmentMap, type EnvironmentPromptDraft } from "./dogfoodEnvironmen
 export const defaultEnvironmentPrompts: EnvironmentPromptDraft[] = [
   {
     id: "staging",
+    systemName: "Primary website",
     name: "staging",
-    runtime: "docker",
     initialPrompt: "Run against https://stg.x.com using staging seeded data.",
   },
   {
     id: "prod",
+    systemName: "Primary website",
     name: "prod",
-    runtime: "kubernetes",
     initialPrompt: "Run against https://app.x.com using production release-owner data.",
   },
 ];
@@ -22,8 +22,8 @@ function normalizeEnvironmentPrompts(environments: EnvironmentPromptDraft[]) {
   const normalized = environments
     .map((environment, index) => ({
       id: environment.id || `env_${String(index + 1)}`,
+      systemName: environment.systemName?.trim() || "Primary website",
       name: environment.name.trim(),
-      runtime: (environment.runtime === "kubernetes" ? "kubernetes" : "docker") as EnvironmentPromptDraft["runtime"],
       initialPrompt: environment.initialPrompt.trim(),
     }))
     .filter((environment) => environment.name || environment.initialPrompt);
@@ -69,8 +69,8 @@ export async function resetEnvironmentPrompts() {
 function settingsToDrafts(settings: EnvironmentSettings) {
   const drafts = Object.entries(settings.environments).map(([name, environment]) => ({
     id: name,
+    systemName: environment.system_name?.trim() || "Primary website",
     name,
-    runtime: (environment.runtime === "kubernetes" ? "kubernetes" : "docker") as EnvironmentPromptDraft["runtime"],
     initialPrompt: environment.initial_prompt,
   }));
   return normalizeEnvironmentPrompts(drafts);

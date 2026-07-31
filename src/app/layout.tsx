@@ -42,7 +42,7 @@ function AppShell() {
           Settings
         </Link>
         <Link to={APP_PATHS.environments} className={`settings-link ${isEnvironmentsPage ? "active" : ""}`}>
-          Environments
+          Systems
         </Link>
         <Link to={APP_PATHS.schedules} className={`settings-link ${isSchedulesPage ? "active" : ""}`}>
           Schedules

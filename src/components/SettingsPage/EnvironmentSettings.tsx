@@ -42,7 +42,7 @@ export function EnvironmentSettings({
   const [error, setError] = useState<string | null>(initialError);
   const [loading, setLoading] = useState(loadOnMount);
   const [createModalOpen, setCreateModalOpen] = useState(initialCreateModalOpen);
-  const [createDraft, setCreateDraft] = useState<{ name: string; initialPrompt: string; runtime: "docker" | "kubernetes" }>({ name: "", initialPrompt: "", runtime: "docker" });
+  const [createDraft, setCreateDraft] = useState<{ systemName: string; name: string; initialPrompt: string }>({ systemName: "Primary website", name: "", initialPrompt: "" });
   const [createError, setCreateError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -114,7 +114,7 @@ export function EnvironmentSettings({
   );
 
   function openCreateModal() {
-    setCreateDraft({ name: "", initialPrompt: "", runtime: "docker" });
+    setCreateDraft({ systemName: selected?.systemName?.trim() || "Primary website", name: "", initialPrompt: "" });
     setCreateError(null);
     setCreateModalOpen(true);
   }
@@ -123,12 +123,13 @@ export function EnvironmentSettings({
     setCreateError(null);
   }
   function createEnvironment() {
+    const systemName = createDraft.systemName.trim() || "Primary website";
     const name = createDraft.name.trim();
     const initialPrompt = createDraft.initialPrompt.trim();
-    if (!name || !initialPrompt) return setCreateError("Name and initial prompt are required before adding an environment.");
+    if (!systemName || !name || !initialPrompt) return setCreateError("System name, environment name, and initial prompt are required before adding an environment.");
     if (state.environments.some((environment) => environment.name.trim() === name)) return setCreateError(`Environment name ${name} already exists.`);
     const id = uniqueEnvironmentId(state.environments, name);
-    mutate((current) => ({ ...current, selectedEnvironment: id, environments: [...current.environments, { id, name, initialPrompt, runtime: createDraft.runtime }] }));
+    mutate((current) => ({ ...current, selectedEnvironment: id, environments: [...current.environments, { id, systemName, name, initialPrompt }] }));
     closeCreateModal();
   }
 }

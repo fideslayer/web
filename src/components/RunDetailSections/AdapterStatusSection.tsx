@@ -15,7 +15,7 @@ export function AdapterStatusSection({ status }: { status: Evidence["adapter_sta
         <strong>{statusLabel[status.adapter_status]}</strong>
         <span>
           {status.job_status === "not_applicable"
-            ? "Docker runtime"
+            ? "Kubernetes status unavailable"
             : `Job ${status.job_status.replaceAll("_", " ")}`}
         </span>
         <small>Artifacts {status.artifact_status.replaceAll("_", " ")}</small>

@@ -1,11 +1,11 @@
 import { extractFirstUrl } from "./environmentSettingsHelpers";
 
 interface EnvironmentCreateModalProps {
-  createDraft: { name: string; initialPrompt: string; runtime: "docker" | "kubernetes" };
+  createDraft: { systemName: string; name: string; initialPrompt: string };
   createError: string | null;
   onClose: () => void;
   onCreate: () => void;
-  onDraftChange: (draft: { name: string; initialPrompt: string; runtime: "docker" | "kubernetes" }) => void;
+  onDraftChange: (draft: { systemName: string; name: string; initialPrompt: string }) => void;
 }
 
 export function EnvironmentCreateModal({
@@ -20,23 +20,20 @@ export function EnvironmentCreateModal({
       <section aria-labelledby="environment-create-title" aria-modal="true" className="environment-create-modal" role="dialog" onMouseDown={(event) => event.stopPropagation()}>
         <div className="environment-modal-heading">
           <div>
-            <p className="eyebrow">New workspace target</p>
-            <h3 id="environment-create-title">Add new environment</h3>
-            <p className="muted">Name the option and define the startup prompt that will be passed to the agent.</p>
+            <p className="eyebrow">New system environment</p>
+            <h3 id="environment-create-title">Add environment to a system</h3>
+            <p className="muted">A system is the product you manage, such as a website. Environments provide URL/context; runs always use Kubernetes.</p>
           </div>
           <button className="secondary-button" type="button" onClick={onClose}>Close</button>
         </div>
         {createError ? <p className="settings-error" role="alert">{createError}</p> : null}
-        <label>Environment name<input autoFocus placeholder="qa" value={createDraft.name} onChange={(event) => onDraftChange({ ...createDraft, name: event.target.value })} /></label>
-        <label>Runtime<select value={createDraft.runtime} onChange={(event) => onDraftChange({ ...createDraft, runtime: event.target.value as "docker" | "kubernetes" })}>
-          <option value="docker">Docker container</option>
-          <option value="kubernetes">Kubernetes Job/Pod</option>
-        </select></label>
+        <label>System name<input autoFocus placeholder="Marketing website" value={createDraft.systemName} onChange={(event) => onDraftChange({ ...createDraft, systemName: event.target.value })} /></label>
+        <label>Environment name<input placeholder="qa" value={createDraft.name} onChange={(event) => onDraftChange({ ...createDraft, name: event.target.value })} /></label>
         <label>Initial prompt<textarea placeholder="Run against https://qa.x.com using QA seeded data." rows={5} value={createDraft.initialPrompt} onChange={(event) => onDraftChange({ ...createDraft, initialPrompt: event.target.value })} /></label>
-        <div className="environment-prompt-preview"><span>Detected target</span><strong>{extractFirstUrl(createDraft.initialPrompt) || "No URL detected yet"}</strong></div>
+        <div className="environment-prompt-preview"><span>Detected target</span><strong>{extractFirstUrl(createDraft.initialPrompt) || "No URL detected yet"}</strong><span>Runs always use Kubernetes.</span></div>
         <div className="settings-actions environment-modal-actions">
           <button className="secondary-button" type="button" onClick={onClose}>Cancel</button>
-          <button type="button" onClick={onCreate}>Create environment</button>
+          <button type="button" onClick={onCreate}>Create system environment</button>
         </div>
       </section>
     </div>

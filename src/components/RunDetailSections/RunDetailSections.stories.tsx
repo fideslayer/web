@@ -41,7 +41,7 @@ export const AgentReportText: Story = {
   render: () => <AgentReport evidence={evidence} />,
 };
 
-export const DockerAdapterNotApplicable: Story = {
+export const LegacyAdapterNotApplicable: Story = {
   render: () => (
     <AdapterStatusSection
       status={{
@@ -52,8 +52,8 @@ export const DockerAdapterNotApplicable: Story = {
         pod_status_summary: null,
         artifact_status: "available",
         last_transition_at: null,
-        reason: "docker_runtime",
-        message: "Docker run does not use the Kubernetes adapter.",
+        reason: "legacy_runtime_snapshot",
+        message: "Legacy runtime snapshot has no Kubernetes adapter status.",
         diagnostic_refs: [],
       }}
     />
