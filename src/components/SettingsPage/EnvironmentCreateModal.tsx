@@ -1,11 +1,11 @@
 import { extractFirstUrl } from "./environmentSettingsHelpers";
 
 interface EnvironmentCreateModalProps {
-  createDraft: { name: string; initialPrompt: string };
+  createDraft: { name: string; initialPrompt: string; runtime: "docker" | "kubernetes" };
   createError: string | null;
   onClose: () => void;
   onCreate: () => void;
-  onDraftChange: (draft: { name: string; initialPrompt: string }) => void;
+  onDraftChange: (draft: { name: string; initialPrompt: string; runtime: "docker" | "kubernetes" }) => void;
 }
 
 export function EnvironmentCreateModal({
@@ -28,6 +28,10 @@ export function EnvironmentCreateModal({
         </div>
         {createError ? <p className="settings-error" role="alert">{createError}</p> : null}
         <label>Environment name<input autoFocus placeholder="qa" value={createDraft.name} onChange={(event) => onDraftChange({ ...createDraft, name: event.target.value })} /></label>
+        <label>Runtime<select value={createDraft.runtime} onChange={(event) => onDraftChange({ ...createDraft, runtime: event.target.value as "docker" | "kubernetes" })}>
+          <option value="docker">Docker container</option>
+          <option value="kubernetes">Kubernetes Job/Pod</option>
+        </select></label>
         <label>Initial prompt<textarea placeholder="Run against https://qa.x.com using QA seeded data." rows={5} value={createDraft.initialPrompt} onChange={(event) => onDraftChange({ ...createDraft, initialPrompt: event.target.value })} /></label>
         <div className="environment-prompt-preview"><span>Detected target</span><strong>{extractFirstUrl(createDraft.initialPrompt) || "No URL detected yet"}</strong></div>
         <div className="settings-actions environment-modal-actions">

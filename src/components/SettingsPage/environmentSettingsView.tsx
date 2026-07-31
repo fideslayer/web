@@ -140,11 +140,11 @@ function EnvironmentRow({
         <button className="ghost-danger-button" disabled={removeDisabled} type="button" onClick={() => onRemove(environment.id)}>Remove</button>
       </div>
       <label>Environment name<input aria-label={`Environment ${index + 1} name`} value={environment.name} onChange={(event) => onUpdate(environment.id, { name: event.target.value })} /></label>
+      <label>Runtime<select aria-label={`Environment ${index + 1} runtime`} value={environment.runtime ?? "docker"} onChange={(event) => onUpdate(environment.id, { runtime: event.target.value as "docker" | "kubernetes" })}><option value="docker">Docker container</option><option value="kubernetes">Kubernetes Job/Pod</option></select></label>
       <label>Initial prompt<textarea aria-label={`Environment ${index + 1} initial prompt`} rows={4} value={environment.initialPrompt} onChange={(event) => onUpdate(environment.id, { initialPrompt: event.target.value })} /></label>
-      <div className="environment-prompt-preview"><span>Target</span><strong>{extractFirstUrl(environment.initialPrompt) || "No URL detected"}</strong></div>
+      <div className="environment-prompt-preview"><span>Target</span><strong>{extractFirstUrl(environment.initialPrompt) || "No URL detected"}</strong><span>{environment.runtime === "kubernetes" ? "Kubernetes Job/Pod" : "Docker container"}</span></div>
     </article>
   );
-}
-function SummaryItem({ label, note, value }: { label: string; note: string; value: number | string }) {
+}function SummaryItem({ label, note, value }: { label: string; note: string; value: number | string }) {
   return <article><span className="summary-label">{label}</span><strong>{value}</strong><span className="muted">{note}</span></article>;
 }

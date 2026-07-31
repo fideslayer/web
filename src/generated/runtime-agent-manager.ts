@@ -183,6 +183,7 @@ export interface components {
             } | null;
             image?: string | null;
             name?: string | null;
+            runtime?: "docker" | "kubernetes";
         };
         StartResponse: {
             current: components["schemas"]["ContainerStateSnapshot"];

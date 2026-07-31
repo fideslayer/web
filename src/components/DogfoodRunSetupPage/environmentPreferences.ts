@@ -7,11 +7,13 @@ export const defaultEnvironmentPrompts: EnvironmentPromptDraft[] = [
   {
     id: "staging",
     name: "staging",
+    runtime: "docker",
     initialPrompt: "Run against https://stg.x.com using staging seeded data.",
   },
   {
     id: "prod",
     name: "prod",
+    runtime: "kubernetes",
     initialPrompt: "Run against https://app.x.com using production release-owner data.",
   },
 ];
@@ -21,6 +23,7 @@ function normalizeEnvironmentPrompts(environments: EnvironmentPromptDraft[]) {
     .map((environment, index) => ({
       id: environment.id || `env_${String(index + 1)}`,
       name: environment.name.trim(),
+      runtime: (environment.runtime === "kubernetes" ? "kubernetes" : "docker") as EnvironmentPromptDraft["runtime"],
       initialPrompt: environment.initialPrompt.trim(),
     }))
     .filter((environment) => environment.name || environment.initialPrompt);
@@ -67,6 +70,7 @@ function settingsToDrafts(settings: EnvironmentSettings) {
   const drafts = Object.entries(settings.environments).map(([name, environment]) => ({
     id: name,
     name,
+    runtime: (environment.runtime === "kubernetes" ? "kubernetes" : "docker") as EnvironmentPromptDraft["runtime"],
     initialPrompt: environment.initial_prompt,
   }));
   return normalizeEnvironmentPrompts(drafts);

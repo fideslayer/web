@@ -30,6 +30,7 @@ export function IntegratedEnvironmentSetup({ state, onChange }: Props) {
       {selected ? (
         <div className="selected-environment-preview">
           <strong>{selected.name.trim() || "Unnamed environment"}</strong>
+          <span>{selected.runtime === "kubernetes" ? "Kubernetes Job/Pod runtime" : "Docker container runtime"}</span>
           <p>{selected.initialPrompt.trim() || "Missing initial prompt"}</p>
         </div>
       ) : null}

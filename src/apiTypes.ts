@@ -8,7 +8,8 @@ import type {
   TraceReviewStatus,
 } from "./evidenceTypes";
 
-export interface FlowEnvironment { initial_prompt: string; }
+export type EnvironmentRuntime = "docker" | "kubernetes";
+export interface FlowEnvironment { initial_prompt: string; runtime?: EnvironmentRuntime; }
 export interface EnvironmentSettings { environments: Record<string, FlowEnvironment>; }
 
 export interface Flow {

@@ -2,6 +2,7 @@ export interface EnvironmentPromptDraft {
   id: string;
   name: string;
   initialPrompt: string;
+  runtime?: "docker" | "kubernetes";
 }
 
 export interface EnvironmentPromptState {
@@ -29,7 +30,7 @@ export function selectedEnvironment(state: EnvironmentPromptState) {
 export function environmentMap(state: EnvironmentPromptState) {
   return Object.fromEntries(
     state.environments
-      .map((environment) => [environment.name.trim(), { initial_prompt: environment.initialPrompt.trim() }] as const)
+      .map((environment) => [environment.name.trim(), { initial_prompt: environment.initialPrompt.trim(), runtime: environment.runtime ?? "docker" }] as const)
       .filter(([name, environment]) => name && environment.initial_prompt),
   );
 }
