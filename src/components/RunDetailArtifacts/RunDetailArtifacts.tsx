@@ -46,23 +46,24 @@ export function RunArtifacts({
       )}
       {screenshots.length > 0 && (
         <div className="shots">
-          {screenshots.map((artifact) => {
+          {screenshots.map((artifact, index) => {
             const href = artifact.url ? artifactHref(artifact.url) : null;
+            const key = artifactKey(artifact, index);
             return href ? (
-              <a key={artifact.path} href={href} target="_blank" rel="noreferrer">
+              <a key={key} href={href} target="_blank" rel="noreferrer">
                 <img src={href} alt={artifact.name} />
                 <span>{artifact.name}</span>
               </a>
             ) : (
-              <span key={artifact.path}>{artifact.path}</span>
+              <span key={key}>{artifact.path}</span>
             );
           })}
         </div>
       )}
       {otherArtifacts.length > 0 && (
         <ul className="files">
-          {otherArtifacts.map((artifact) => (
-            <li key={artifact.path}>
+          {otherArtifacts.map((artifact, index) => (
+            <li key={artifactKey(artifact, index)}>
               {artifact.url ? (
                 <a href={artifactHref(artifact.url)} target="_blank" rel="noreferrer">
                   {artifact.name} ({artifact.kind})
@@ -113,6 +114,10 @@ function artifactHref(url: string) {
   if (url.startsWith("http://") || url.startsWith("https://")) return url;
 
   return url.startsWith("/") ? url : `/${url}`;
+}
+
+function artifactKey(artifact: Evidence["artifacts"][number], index: number) {
+  return artifact.path || artifact.url || `${artifact.kind}:${artifact.name}:${String(index)}`;
 }
 
 export function playwrightViewerHref(url: string) {

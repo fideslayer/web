@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Evidence } from "../../api";
 import { artifactManifest } from "../../stories/artifactManifestData";
 import { artifacts } from "../../stories/mockData";
 import { RunArtifacts } from "./RunDetailArtifacts";
@@ -26,5 +27,19 @@ export const MissingTraceReason: Story = {
     artifacts: artifacts.filter((artifact) => artifact.kind !== "playwright-trace"),
     manifest: artifactManifest(artifacts.filter((artifact) => artifact.kind !== "playwright-trace")),
     missingPlaywrightTraceReason: "The browser closed before trace.zip was written.",
+  },
+};
+
+const pathlessArtifacts = [
+  { kind: "log", name: "agent.log", url: "/artifacts/demo/agent.log" },
+  { kind: "screenshot", name: "checkout.png", url: "/artifacts/demo/checkout.png" },
+] as Evidence["artifacts"];
+
+export const PathlessRuntimeArtifacts: Story = {
+  args: {
+    artifactStatus: "ready",
+    artifacts: pathlessArtifacts,
+    manifest: [],
+    missingPlaywrightTraceReason: null,
   },
 };
