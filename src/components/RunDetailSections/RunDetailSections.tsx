@@ -1,9 +1,7 @@
 import type { Evidence, Run } from "../../api";
-import {
-  deriveReportAnswerEntries,
-  deriveReportAnswerEntriesFromAnswers,
-} from "../DogfoodResultSurface/reportAnswers";
+import { deriveReportAnswerEntries, deriveReportAnswerEntriesFromAnswers, deriveReportAnswerReviewSummary } from "../DogfoodResultSurface/reportAnswers";
 import { ReportAnswers } from "../DogfoodResultSurface/DogfoodResultSections";
+import { AgentReportReviewSummary } from "./AgentReportReviewSummary";
 import "../DogfoodResultSurface/dogfood-result.css";
 
 export function RunLinks({
@@ -64,11 +62,14 @@ export function AgentReport({
   const answerEntries = evidence ? deriveReportAnswerEntries(evidence) : deriveReportAnswerEntriesFromAnswers(answers);
   const hasStructuredAnswers = answerEntries.length > 0;
   if (!reportText && !hasStructuredAnswers) return null;
+  const summary = deriveReportAnswerReviewSummary(answerEntries);
 
   return (
     <section>
       <h2>Agent report</h2>
-      {hasStructuredAnswers ? <ReportAnswers defaultOpen entries={answerEntries} /> : reportText ? <p className="report">{reportText}</p> : null}
+      {hasStructuredAnswers ? <AgentReportReviewSummary summary={summary} /> : null}
+      {hasStructuredAnswers ? <ReportAnswers defaultOpen entries={answerEntries} /> : null}
+      {!hasStructuredAnswers && reportText ? <p className="report">{reportText}</p> : null}
       {reportText && hasStructuredAnswers ? (
         <details className="dogfood-disclosure">
           <summary>Debug/runtime report</summary>

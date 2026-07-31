@@ -8,6 +8,13 @@ export interface ReportAnswerEntry {
   evidence: ReportEvidenceReference[];
 }
 
+export interface ReportAnswerReviewSummary {
+  total: number;
+  answered: number;
+  evidenceBacked: number;
+  withConfidence: number;
+}
+
 interface ReportEvidenceReference {
   key: string;
   label: string;
@@ -35,6 +42,15 @@ export function deriveReportAnswerEntriesFromAnswers(
       evidence: data.evidenceRefs.map((reference) => resolveEvidenceReference(reference, labels)),
     };
   });
+}
+
+export function deriveReportAnswerReviewSummary(entries: ReportAnswerEntry[]): ReportAnswerReviewSummary {
+  return {
+    total: entries.length,
+    answered: entries.filter((entry) => entry.value !== "Unknown").length,
+    evidenceBacked: entries.filter((entry) => entry.evidence.length > 0).length,
+    withConfidence: entries.filter((entry) => entry.confidence !== null).length,
+  };
 }
 
 function normalizeReportAnswer(value: unknown) {
