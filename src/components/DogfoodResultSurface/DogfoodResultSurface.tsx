@@ -9,6 +9,7 @@ import {
   type ReviewDecision,
 } from "./dogfoodResult";
 import { deriveReportAnswerEntries } from "./reportAnswers";
+import { deriveRunTiming } from "./runTiming";
 import { EvidenceBundleChecklist, ReleaseDecisionPanel, ReportAnswers } from "./DogfoodResultSections";
 import "./dogfood-result.css";
 
@@ -26,6 +27,7 @@ export function DogfoodResultSurface({ evidence, flow, note, setNote, onDecide, 
   const context = dogfoodContext(flow, evidence.run);
   const readiness = deriveEvidenceReadiness(evidence);
   const guidance = deriveRetryGuidance(evidence);
+  const timing = deriveRunTiming(evidence.run);
   const reviewEvidence = readiness.filter((item) => item.requirement !== "optional");
   const readyReviewEvidence = reviewEvidence.filter((item) => item.status === "ready").length;
 
@@ -41,6 +43,7 @@ export function DogfoodResultSurface({ evidence, flow, note, setNote, onDecide, 
       <div className="decision-metrics">
         <MetricCard label="Confidence" value={<ConfidenceValue confidence={evidence.run.confidence} />} />
         <MetricCard label="Required evidence" value={`${readyReviewEvidence}/${reviewEvidence.length}`} />
+        <MetricCard label="Duration" value={timing.duration} />
         <MetricCard label="Runtime" value={runRuntimeLabel(evidence.run.status)} />
       </div>
       <details className="dogfood-disclosure">
@@ -54,6 +57,17 @@ export function DogfoodResultSurface({ evidence, flow, note, setNote, onDecide, 
           <dd>{context.goal}</dd>
         </dl>
       </details>
+      <details className="dogfood-disclosure">
+        <summary>Run timing</summary>
+        <dl className="dogfood-context-grid">
+          <dt>Started</dt>
+          <dd>{timing.started}</dd>
+          <dt>Finished</dt>
+          <dd>{timing.finished}</dd>
+          <dt>Reviewed</dt>
+          <dd>{timing.reviewed}</dd>
+        </dl>
+      </details>
       {guidance && <p className="retry-guidance">{guidance}</p>}
       <ReportAnswers entries={deriveReportAnswerEntries(evidence)} />
       <EvidenceBundleChecklist items={readiness} />
@@ -61,7 +75,7 @@ export function DogfoodResultSurface({ evidence, flow, note, setNote, onDecide, 
         decision={evidence.run.review_decision}
         error={error}
         note={note}
-        reviewedAt={evidence.run.reviewed_at}
+        reviewedAt={evidence.run.reviewed_at ? timing.reviewed : null}
         reviewNote={evidence.run.review_note}
         setNote={setNote}
         onDecide={onDecide}
