@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { api } from "../../api";
 import type { Flow, Run } from "../../api";
 import { ChangeContextSetup } from "./ChangeContextSetup";
@@ -9,6 +9,7 @@ import { PreRunDogfoodPreview } from "./PreRunDogfoodPreview";
 import { selectedEnvironmentKey } from "./dogfoodEnvironment";
 import { buildDogfoodFlow, createInitialDogfoodSetup, deriveDogfoodPreview, validateDogfoodSetup } from "./dogfoodSetup";
 import type { DogfoodSetupState } from "./dogfoodSetup";
+import { loadEnvironmentPrompts } from "./environmentPreferences";
 import "./dogfood-run-setup.css";
 
 interface Props {
@@ -22,6 +23,19 @@ export function DogfoodRunSetupPage({ initialState, onStarted }: Props) {
   const [error, setError] = useState<string | null>(null);
   const preview = useMemo(() => deriveDogfoodPreview(state), [state]);
   const readiness = setupReadiness(state, preview.blocks.length);
+
+  useEffect(() => {
+    if (initialState) return;
+    let active = true;
+    loadEnvironmentPrompts().then((environments) => {
+      if (active) setState((current) => ({
+        ...current,
+        selectedEnvironment: environments[0]?.id ?? "",
+        environments,
+      }));
+    }).catch(() => undefined);
+    return () => { active = false; };
+  }, [initialState]);
 
   const update = (patch: Partial<DogfoodSetupState>) => {
     setState((current) => ({ ...current, ...patch }));

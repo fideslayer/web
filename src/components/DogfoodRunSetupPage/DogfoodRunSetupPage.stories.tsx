@@ -20,7 +20,7 @@ export const Default: Story = {
         {
           id: "staging",
           name: "staging",
-          initialPrompt: "Run against https://stg.guidde.com with the seeded release-owner account.",
+          initialPrompt: "Run against https://stg.guidde.com with the shared release-owner account.",
         },
         {
           id: "prod",

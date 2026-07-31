@@ -1,5 +1,5 @@
-export type { Evidence, Flow, Run, RunProgressItem, Schedule } from "./apiTypes";
-import type { Evidence, Flow, Run, Schedule } from "./apiTypes";
+export type { EnvironmentSettings, Evidence, Flow, Run, RunProgressItem, Schedule } from "./apiTypes";
+import type { EnvironmentSettings, Evidence, Flow, Run, Schedule } from "./apiTypes";
 
 const API_BASE_URL =
   (typeof window !== "undefined" && (window as Window & { __API_BASE_URL__?: string }).__API_BASE_URL__) || "";
@@ -29,6 +29,14 @@ export const api = {
     }),
 
   listFlows: () => request<Flow[]>("/api/flows"),
+
+  getEnvironmentSettings: () => request<EnvironmentSettings>("/api/settings/environments"),
+
+  updateEnvironmentSettings: (settings: EnvironmentSettings) =>
+    request<EnvironmentSettings>("/api/settings/environments", {
+      method: "PUT",
+      body: JSON.stringify(settings),
+    }),
 
   listSchedules: () => request<Schedule[]>("/api/schedules"),
 

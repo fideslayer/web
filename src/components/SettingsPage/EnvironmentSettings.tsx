@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { addEnvironment, removeEnvironment, updateEnvironment } from "../DogfoodRunSetupPage/dogfoodEnvironment";
 import type { EnvironmentPromptDraft } from "../DogfoodRunSetupPage/dogfoodEnvironment";
-import { readEnvironmentPrompts, resetEnvironmentPrompts, writeEnvironmentPrompts } from "../DogfoodRunSetupPage/environmentPreferences";
+import { loadEnvironmentPrompts, readEnvironmentPrompts, resetEnvironmentPrompts, writeEnvironmentPrompts } from "../DogfoodRunSetupPage/environmentPreferences";
 
 interface EnvironmentSettingsState {
   selectedEnvironment: string;
@@ -14,35 +14,67 @@ export function EnvironmentSettings() {
     return { selectedEnvironment: environments[0]?.id ?? "", environments };
   });
   const [saved, setSaved] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    loadEnvironmentPrompts()
+      .then((environments) => {
+        if (active) setState({ selectedEnvironment: environments[0]?.id ?? "", environments });
+      })
+      .catch((error_) => {
+        if (active) setError(error_ instanceof Error ? error_.message : String(error_));
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => { active = false; };
+  }, []);
+
   const update = (id: string, patch: Partial<EnvironmentPromptDraft>) => {
     setSaved(false);
+    setError(null);
     setState((current) => ({ ...current, environments: updateEnvironment(current, id, patch) }));
   };
   const add = () => {
     setSaved(false);
+    setError(null);
     setState((current) => addEnvironment(current));
   };
   const remove = (id: string) => {
     setSaved(false);
+    setError(null);
     setState((current) => removeEnvironment(current, id));
   };
-  const save = () => {
-    const environments = writeEnvironmentPrompts(state.environments);
-    setState({ selectedEnvironment: environments[0]?.id ?? "", environments });
-    setSaved(true);
+  const save = async () => {
+    setError(null);
+    try {
+      const environments = await writeEnvironmentPrompts(state.environments);
+      setState({ selectedEnvironment: environments[0]?.id ?? "", environments });
+      setSaved(true);
+    } catch (error_) {
+      setError(error_ instanceof Error ? error_.message : String(error_));
+    }
   };
-  const reset = () => {
-    const environments = resetEnvironmentPrompts();
-    setState({ selectedEnvironment: environments[0]?.id ?? "", environments });
-    setSaved(true);
+  const reset = async () => {
+    setError(null);
+    try {
+      const environments = await resetEnvironmentPrompts();
+      setState({ selectedEnvironment: environments[0]?.id ?? "", environments });
+      setSaved(true);
+    } catch (error_) {
+      setError(error_ instanceof Error ? error_.message : String(error_));
+    }
   };
 
   return (
     <div className="settings-card environment-settings">
       <div>
         <h3>Environments</h3>
-        <p className="muted">Manage reusable environment prompts for new dogfood runs.</p>
+        <p className="muted">Manage shared environment prompts for new dogfood runs.</p>
       </div>
+      {loading && <p className="muted">Loading shared environments…</p>}
       <div className="environment-map-editor">
         {state.environments.map((environment) => (
           <article key={environment.id}>
@@ -69,7 +101,8 @@ export function EnvironmentSettings() {
         <button type="button" onClick={save}>Save environments</button>
         <button type="button" onClick={reset}>Reset defaults</button>
       </div>
-      {saved && <p className="success">Environment prompts saved for new flows.</p>}
+      {saved && <p className="success">Environment prompts saved for every new flow.</p>}
+      {error && <p className="error">{error}</p>}
     </div>
   );
 }

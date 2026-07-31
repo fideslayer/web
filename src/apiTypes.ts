@@ -8,9 +8,8 @@ import type {
   TraceReviewStatus,
 } from "./evidenceTypes";
 
-export interface FlowEnvironment {
-  initial_prompt: string;
-}
+export interface FlowEnvironment { initial_prompt: string; }
+export interface EnvironmentSettings { environments: Record<string, FlowEnvironment>; }
 
 export interface Flow {
   id: string;

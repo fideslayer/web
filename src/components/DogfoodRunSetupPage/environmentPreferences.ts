@@ -1,4 +1,6 @@
-import type { EnvironmentPromptDraft } from "./dogfoodEnvironment";
+import { api } from "../../api";
+import type { EnvironmentSettings } from "../../api";
+import { environmentMap, type EnvironmentPromptDraft } from "./dogfoodEnvironment";
 
 const ENVIRONMENT_STORAGE_KEY = "startup:web:environment-prompts";
 
@@ -37,17 +39,44 @@ export function readEnvironmentPrompts() {
   }
 }
 
-export function writeEnvironmentPrompts(environments: EnvironmentPromptDraft[]) {
-  const normalized = normalizeEnvironmentPrompts(environments);
-  if (canUseLocalStorage()) {
-    globalThis.localStorage.setItem(ENVIRONMENT_STORAGE_KEY, JSON.stringify(normalized));
+export async function loadEnvironmentPrompts() {
+  try {
+    const settings = await api.getEnvironmentSettings();
+    const environments = settingsToDrafts(settings);
+    cacheEnvironmentPrompts(environments);
+    return environments;
+  } catch {
+    return readEnvironmentPrompts();
   }
-  return normalized;
 }
 
-export function resetEnvironmentPrompts() {
-  if (canUseLocalStorage()) globalThis.localStorage.removeItem(ENVIRONMENT_STORAGE_KEY);
-  return defaultEnvironmentPrompts;
+export async function writeEnvironmentPrompts(environments: EnvironmentPromptDraft[]) {
+  const normalized = normalizeEnvironmentPrompts(environments);
+  const settings = await api.updateEnvironmentSettings({
+    environments: environmentMap({ environments: normalized, selectedEnvironment: normalized[0]?.id ?? "" }),
+  });
+  const saved = settingsToDrafts(settings);
+  cacheEnvironmentPrompts(saved);
+  return saved;
+}
+
+export async function resetEnvironmentPrompts() {
+  return writeEnvironmentPrompts(defaultEnvironmentPrompts);
+}
+
+function settingsToDrafts(settings: EnvironmentSettings) {
+  const drafts = Object.entries(settings.environments).map(([name, environment]) => ({
+    id: name,
+    name,
+    initialPrompt: environment.initial_prompt,
+  }));
+  return normalizeEnvironmentPrompts(drafts);
+}
+
+function cacheEnvironmentPrompts(environments: EnvironmentPromptDraft[]) {
+  if (canUseLocalStorage()) {
+    globalThis.localStorage.setItem(ENVIRONMENT_STORAGE_KEY, JSON.stringify(environments));
+  }
 }
 
 function canUseLocalStorage() {
