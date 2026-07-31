@@ -1,5 +1,15 @@
 # web
 
+## 0.2.2
+
+### Patch Changes
+
+- [#88](https://github.com/tupe12334/startup/pull/88) [`52dd0fe`](https://github.com/tupe12334/startup/commit/52dd0fe3b471f6b625d13b1f8fe4bbcc9116bf65) Thanks [@tupe12334](https://github.com/tupe12334)! - Move the web app onto React Router with app-folder route modules.
+
+- [#85](https://github.com/tupe12334/startup/pull/85) [`1c3a442`](https://github.com/tupe12334/startup/commit/1c3a442918cf2a479c1f8089e93057f3ffc461a1) Thanks [@tupe12334](https://github.com/tupe12334)! - Make Run artifact evidence review-first with concise artifact cards, primary screenshot proof, and collapsed debug manifest details.
+
+- [#87](https://github.com/tupe12334/startup/pull/87) [`092b606`](https://github.com/tupe12334/startup/commit/092b6060c7f998e0b169288ad05492ad220d8625) Thanks [@tupe12334](https://github.com/tupe12334)! - Move Schedules management out of the runs sidebar and onto its own `/schedules` page.
+
 ## 0.2.1
 
 ### Patch Changes
