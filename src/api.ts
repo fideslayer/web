@@ -1,5 +1,7 @@
 export type { EnvironmentSettings, Evidence, Flow, ReleaseCheck, Run, RunProgressItem, Schedule } from "./apiTypes";
 import type { EnvironmentSettings, Evidence, Flow, ReleaseCheck, Run, Schedule } from "./apiTypes";
+export type { SystemMember, SystemMemberRole } from "./systemAccessTypes";
+import type { SystemMember, SystemMemberRole } from "./systemAccessTypes";
 
 const API_BASE_URL =
   (typeof window !== "undefined" && (window as Window & { __API_BASE_URL__?: string }).__API_BASE_URL__) || "";
@@ -49,6 +51,24 @@ export const api = {
     request<EnvironmentSettings>("/api/settings/environments", {
       method: "PUT",
       body: JSON.stringify(settings),
+    }),
+
+  listSystemMembers: (systemId: string, currentUserId: string) =>
+    request<SystemMember[]>(`/api/systems/${encodeURIComponent(systemId)}/members`, {
+      headers: principalHeaders(currentUserId),
+    }),
+
+  upsertSystemMember: (systemId: string, userId: string, role: SystemMemberRole, currentUserId: string) =>
+    request<SystemMember>(`/api/systems/${encodeURIComponent(systemId)}/members/${encodeURIComponent(userId)}`, {
+      method: "PUT",
+      headers: principalHeaders(currentUserId),
+      body: JSON.stringify({ role }),
+    }),
+
+  removeSystemMember: (systemId: string, userId: string, currentUserId: string) =>
+    request<SystemMember[]>(`/api/systems/${encodeURIComponent(systemId)}/members/${encodeURIComponent(userId)}`, {
+      method: "DELETE",
+      headers: principalHeaders(currentUserId),
     }),
 
   listSchedules: () => request<Schedule[]>("/api/schedules"),
@@ -101,3 +121,7 @@ export const api = {
 
   unarchiveRun: (runId: string) => request<Run>(`/api/runs/${runId}/unarchive`, { method: "POST" }),
 };
+
+function principalHeaders(userId: string) {
+  return { "x-startup-user-id": userId };
+}

@@ -78,6 +78,7 @@ test("systems are managed as first-class cards with child environments", () => {
 });
 
 test("systems expose an attribute-based access model for shared ownership", () => {
+  const api = read("api.ts");
   const apiTypes = read("apiTypes.ts");
   const preferences = read("components/RunSetupPage/environmentPreferences.ts");
   const accessSummary = read("components/SettingsPage/SystemAccessSummary.tsx");
@@ -85,7 +86,8 @@ test("systems expose an attribute-based access model for shared ownership", () =
   const environmentSettingsView = read("components/SettingsPage/environmentSettingsView.tsx");
   const systemCard = read("components/SettingsPage/SystemCard.tsx");
   const policyEditor = read("components/SettingsPage/SystemAccessPolicyEditor.tsx");
-  const surface = `${apiTypes}
+  const surface = `${api}
+${apiTypes}
 ${preferences}
 ${accessSummary}
 ${environmentRow}
@@ -100,6 +102,9 @@ ${policyEditor}`;
   assert.match(surface, /Attribute access controls view\/run\/edit\/access/, "system cards should make access visible");
   assert.match(surface, /Access policy/, "environment cards should show editable policy controls");
   assert.match(surface, /Deny by default/, "policy copy should make default-deny explicit");
+  assert.match(surface, /SystemMemberRole/, "frontend should type persisted System member roles");
+  assert.match(surface, /\/api\/systems\/\$\{encodeURIComponent\(systemId\)\}\/members/, "frontend should use the real System members API");
+  assert.match(surface, /x-startup-user-id/, "members API calls should send the current principal header");
 });
 
 test("product runtime surfaces avoid mock and dogfood framing", () => {

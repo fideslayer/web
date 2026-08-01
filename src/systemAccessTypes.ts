@@ -15,6 +15,14 @@ export interface SystemAccessPolicy {
   grants: Partial<Record<SystemAction, SystemAccessGrant[]>>;
 }
 
+export type SystemMemberRole = "owner" | "manager" | "viewer";
+
+export interface SystemMember {
+  system_id: string;
+  user_id: string;
+  role: SystemMemberRole;
+}
+
 export const defaultSystemAccessPolicy: SystemAccessPolicy = {
   workspace_id: "default",
   grants: {
