@@ -5,7 +5,7 @@ export const readyRunProgress: RunProgressItem[] = [
   progress("starting_agent", "Starting agent", "Runtime manager is preparing the agent container.", "complete", "exited"),
   progress("running_checks", "Running checks", "Agent is executing the Flow goal against the site URL.", "complete", "Navigating to preview login"),
   progress("collecting_evidence", "Collecting evidence", "Screenshots, traces, logs, and Report answers are being gathered.", "complete", "3/3 required evidence items ready"),
-  progress("report_ready", "Report ready", "Report and confidence are ready for human Go/No-Go review.", "complete", "The login flow reached the dashboard and loaded account data."),
+  progress("report_ready", "Report ready", "Report and confidence are ready for human review.", "complete", "The login flow reached the dashboard and loaded account data."),
 ];
 
 export const runningRunProgress: RunProgressItem[] = [

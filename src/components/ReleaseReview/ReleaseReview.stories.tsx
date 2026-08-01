@@ -10,7 +10,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const ReadyForDecision: Story = {
+export const ReportReady: Story = {
   args: {
     flows,
     runs: runs.map((run) => run.id === "run-running" ? { ...run, status: "done", confidence: 0.82 } : run),

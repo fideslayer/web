@@ -169,9 +169,10 @@ test("release review summarizes a run set for the human decision owner", () => {
 
   assert.match(paths, /releaseReview: "\/release-review"/, "release review should have a stable product route");
   assert.match(router, /path: "release-review"/, "router should expose release review");
-  assert.match(layout, />\s*Release review\s*</, "sidebar should expose the release decision surface");
-  assert.match(surface, /Human decision/, "release review should lead with the human decision surface");
-  assert.match(surface, /GO|NO-GO/, "release review should expose Go\/No-Go recommendation copy");
+  assert.match(layout, />\s*Release review\s*</, "sidebar should expose the release report surface");
+  assert.match(surface, /Release report/, "release review should lead with report context");
+  assert.match(surface, /the human decides what to ship/, "release review should leave the decision to humans");
+  assert.doesNotMatch(surface, /\b(?:GO|NO-GO)\b|Recommendation|Go\/No-Go recommendation/i, "release review should not recommend a release decision");
   assert.match(surface, /question-card/, "release gaps should become question cards");
   assert.match(surface, /Evidence bundle/, "release review should make evidence retrievable");
   assert.match(surface, /Dev logs hidden by default/, "runtime logs should stay hidden by default");

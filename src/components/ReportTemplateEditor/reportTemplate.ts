@@ -87,7 +87,7 @@ const defaultTitle: Record<ReportBlockType, string> = {
 };
 
 const defaultPrompt: Record<ReportBlockType, string> = {
-  section: "Summarize what changed, what was tested, and the human Go/No-Go context.",
+  section: "Summarize what changed, what was tested, and the human review context.",
   question: "What should the reviewer know before making the release decision?",
   evidence: "Attach proof from the run, such as screenshots, timelines, traces, or logs.",
 };

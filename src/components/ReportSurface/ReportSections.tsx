@@ -77,11 +77,11 @@ export function ReleaseDecisionPanel({
   setNote: (note: string) => void;
   onDecide: (decision: ReviewDecision) => void;
 }) {
-  if (decision) return <p className="review-recorded">Decision recorded: {decision}{reviewNote ? ` — ${reviewNote}` : ""}{reviewedAt ? ` at ${reviewedAt}` : ""}</p>;
+  if (decision) return <p className="review-recorded">Review recorded: {decision}{reviewNote ? ` — ${reviewNote}` : ""}{reviewedAt ? ` at ${reviewedAt}` : ""}</p>;
 
   return (
     <div className="release-decision-panel">
-      <h3>Record human decision</h3>
+      <h3>Record human review</h3>
       {error ? <p className="error">{error}</p> : null}
       <textarea placeholder="Required for block or exception; optional for pass" value={note} rows={3} onChange={(event) => { setNote(event.target.value); }} />
       <div className="actions">
@@ -100,7 +100,7 @@ function buttonClass(decision: ReviewDecision) {
 }
 
 function buttonLabel(decision: ReviewDecision) {
-  if (decision === "pass") return "Release / pass";
-  if (decision === "block") return "Block release";
+  if (decision === "pass") return "Mark passed";
+  if (decision === "block") return "Mark blocked";
   return "Exception";
 }

@@ -34,8 +34,8 @@ export function ReportSurface({ evidence, flow, note, setNote, onDecide, error }
     <section className={`report-result ${state}`}>
       <div className="decision-hero">
         <div>
-          <p className="eyebrow">Human release decision</p>
-          <h2>{decisionHeadline(state)}</h2>
+          <p className="eyebrow">Run report</p>
+          <h2>{reportHeadline(state)}</h2>
         </div>
         <ReportResultStateBadge state={state} />
       </div>
@@ -82,10 +82,10 @@ function ReportResultStateBadge({ state }: { state: ReturnType<typeof deriveRepo
   return <span className={`report-state ${state}`}>{reportStatusCopy(state)}</span>;
 }
 
-function decisionHeadline(state: ReturnType<typeof deriveReportResultState>) {
-  if (state === "ready_for_decision" || state === "released_or_accepted") return "Go recommendation";
-  if (state === "evidence_incomplete") return "Needs evidence before Go";
-  if (state === "needs_investigation") return "Investigate before release";
-  if (state === "blocked_release" || state === "blocked_before_report") return "No-Go until resolved";
-  return "Review required";
+function reportHeadline(state: ReturnType<typeof deriveReportResultState>) {
+  if (state === "ready_for_decision" || state === "released_or_accepted") return "Evidence ready for review";
+  if (state === "evidence_incomplete") return "Needs evidence";
+  if (state === "needs_investigation") return "Investigate findings";
+  if (state === "blocked_release" || state === "blocked_before_report") return "Blockers found";
+  return "Report in progress";
 }

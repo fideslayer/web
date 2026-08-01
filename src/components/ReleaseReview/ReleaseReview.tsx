@@ -11,7 +11,7 @@ export function ReleaseReview({ flows, runs }: { flows: Flow[]; runs: Run[] }) {
   const visibleRuns = runs.filter((run) => !run.archived_at);
   const rows = visibleRuns.map((run) => toRow(run, flows.find((flow) => flow.id === run.flow_id)));
   const questions = questionCards(rows);
-  const recommendation = releaseRecommendation(rows, questions);
+  const reportState = releaseReportState(rows, questions);
   const confidence = averageConfidence(rows);
   const passed = rows.filter((row) => row.outcome === "PASS").length;
   const blockers = rows.filter((row) => row.outcome === "BLOCKED").length;
@@ -20,19 +20,19 @@ export function ReleaseReview({ flows, runs }: { flows: Flow[]; runs: Run[] }) {
       <header className="release-hero">
         <div>
           <p className="eyebrow">Release Review</p>
-          <h1>Human decision</h1>
-          <p className="muted">One decision page for the current environment run set.</p>
+          <h1>Release report</h1>
+          <p className="muted">One report page for the current environment run set; the human decides what to ship.</p>
         </div>
-        <span className={`release-verdict ${recommendation.toLowerCase()}`}>{recommendation}</span>
+        <span className={`release-verdict ${reportState.toLowerCase().replaceAll(" ", "-")}`}>{reportState}</span>
       </header>
       <div className="release-grid">
         <section className="decision-card">
-          <p className="eyebrow">Recommendation</p>
-          <h2>{recommendation === "GO" ? "GO" : recommendation === "NO-GO" ? "NO-GO" : "Review before release"}</h2>
+          <p className="eyebrow">Report summary</p>
+          <h2>{reportState}</h2>
           <div className="confidence-bar" aria-label={`Confidence ${confidence}%`}>
             <span style={{ width: `${confidence}%` }} />
           </div>
-          <p>{decisionReason(recommendation, passed, rows.length, blockers, questions.length)}</p>
+          <p>{reportReason(reportState, passed, rows.length, blockers, questions.length)}</p>
         </section>
 
         <section className="release-summary-card">
@@ -64,13 +64,13 @@ export function ReleaseReview({ flows, runs }: { flows: Flow[]; runs: Run[] }) {
       <aside className="release-side-rail">
         <section>
           <h2>Open question cards</h2>
-          {questions.length === 0 ? <p className="muted">No release-owner questions are open.</p> : null}
+          {questions.length === 0 ? <p className="muted">No report questions are open.</p> : null}
           {questions.map((question) => (
             <article className="question-card" key={question.id}>
               <h3>{question.title}</h3>
               <p>{question.detail}</p>
               <button type="button">{question.action}</button>
-              <button className="secondary" type="button">Accept risk</button>
+              <button className="secondary" type="button">Add report note</button>
             </article>
           ))}
         </section>
@@ -117,15 +117,15 @@ function toRow(run: Run, flow?: Flow): CoverageRow {
 function questionCards(rows: CoverageRow[]): ReleaseQuestion[] {
   return rows.filter((row) => row.outcome !== "PASS").map((row) => ({
     id: row.runId,
-    title: `${row.flowName} needs release-owner review`,
+    title: `${row.flowName} needs human review`,
     detail: row.outcome === "BLOCKED" ? `${row.blocker} is blocking this release.` : "Evidence is partial or the run is still in progress.",
     action: row.outcome === "BLOCKED" ? "Assign fix" : "Request evidence",
   }));
 }
-function releaseRecommendation(rows: CoverageRow[], questions: ReleaseQuestion[]) {
-  if (rows.some((row) => row.outcome === "BLOCKED")) return "NO-GO";
-  if (questions.length > 0 || rows.length === 0) return "REVIEW";
-  return "GO";
+function releaseReportState(rows: CoverageRow[], questions: ReleaseQuestion[]) {
+  if (rows.some((row) => row.outcome === "BLOCKED")) return "BLOCKERS FOUND";
+  if (questions.length > 0 || rows.length === 0) return "NEEDS REVIEW";
+  return "REPORT READY";
 }
 function averageConfidence(rows: CoverageRow[]) {
   if (rows.length === 0) return 0;
@@ -135,8 +135,8 @@ function artifactCount(rows: CoverageRow[]) {
   return rows.reduce((sum, row) => sum + row.artifacts, 0);
 }
 
-function decisionReason(recommendation: string, passed: number, total: number, blockers: number, questions: number) {
-  if (recommendation === "GO") return "Required flows passed and evidence is ready for a human release owner.";
-  if (recommendation === "NO-GO") return `${blockers} blocking issue must be resolved before release.`;
-  return `${passed}/${total} flows passed; ${questions} open question cards need review before Go/No-Go.`;
+function reportReason(reportState: string, passed: number, total: number, blockers: number, questions: number) {
+  if (reportState === "REPORT READY") return "Required flows produced report evidence for a human to review.";
+  if (reportState === "BLOCKERS FOUND") return `${blockers} blocking issue is present in the report.`;
+  return `${passed}/${total} flows passed; ${questions} open question cards need human review.`;
 }

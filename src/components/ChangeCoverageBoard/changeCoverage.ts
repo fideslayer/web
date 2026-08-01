@@ -60,7 +60,7 @@ function coverageReason(flow: Flow, run: Run | null, state: CoverageState) {
   if (!flow.goal.trim()) return "Missing run flow goal.";
   if (!run) return "No run covers this change yet.";
   if (state === "running") return "Latest run is still active.";
-  if (state === "accepted") return `Human decision recorded: ${run.review_decision}.`;
+  if (state === "accepted") return `Human review recorded: ${run.review_decision}.`;
   if (state === "stale") return "Latest Report predates the current change context.";
   if (state === "blocked") return run.blocked_bucket?.split("_").join(" ") ?? "Latest run lacks trustworthy Report evidence.";
   return "Latest Report is ready for human review.";
