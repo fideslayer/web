@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { flows } from "../../stories/mockData";
+import { flows } from "../../stories/sampleData";
 import { SchedulePanel } from "./SchedulePanel";
 
 const meta = {

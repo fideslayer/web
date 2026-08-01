@@ -13,7 +13,7 @@ Expected first-pass pieces:
 - language switcher in the persistent app chrome
 - browser storage persistence for the selected locale
 - fallback to English for missing keys
-- Storybook decorator or story args to render key dogfood surfaces in each supported locale
+- Storybook decorator or story args to render key run/report surfaces in each supported locale
 
 ## Candidate file layout
 
@@ -33,9 +33,9 @@ Keep dictionaries in TypeScript so key coverage can be checked by the compiler. 
 ## Migration plan
 
 1. Introduce the i18n provider with English only and keep rendered copy identical.
-2. Move static copy from app chrome, dogfood setup, and dogfood result surfaces into the English dictionary.
+2. Move static copy from app chrome, run setup, and Report surfaces into the English dictionary.
 3. Add the second locale dictionary and language switcher.
-4. Add Storybook coverage for both locales on the critical dogfood surfaces.
+4. Add Storybook coverage for both locales on the critical run/report surfaces.
 5. Add lint/build checks that fail when dictionary keys drift.
 
 ## Runtime/API impact
@@ -46,7 +46,7 @@ No API, runtime-agent-manager, bridge, artifact, Report, Evidence Bundle, or sto
 
 - `pnpm --dir apps/web build` passes with typed dictionaries.
 - `pnpm --dir apps/web lint` passes after strings move behind the i18n helper.
-- Storybook renders dogfood setup and result surfaces in English and the additional locale.
+- Storybook renders run setup and result surfaces in English and the additional locale.
 - Switching language updates static labels without starting or mutating a run.
 - Reloading the page keeps the selected locale.
 - Missing translation keys fall back to English in runtime UI and fail development checks before release.

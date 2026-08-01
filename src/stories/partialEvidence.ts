@@ -1,5 +1,5 @@
 import type { Evidence } from "../apiTypes";
-import { artifacts, containerSnapshot, evidence, runtimeFailure } from "./mockData";
+import { artifacts, containerSnapshot, evidence, runtimeFailure } from "./sampleData";
 import { partialArtifactSummary } from "./artifactSummaries";
 
 export const partialEvidence: Evidence = {

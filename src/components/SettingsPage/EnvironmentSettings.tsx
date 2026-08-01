@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
-import { removeEnvironment, updateEnvironment } from "../DogfoodRunSetupPage/dogfoodEnvironment";
-import type { EnvironmentPromptDraft } from "../DogfoodRunSetupPage/dogfoodEnvironment";
 import { defaultSystemAccessPolicy } from "../../systemAccessTypes";
+import { removeEnvironment, updateEnvironment } from "../RunSetupPage/runEnvironment";
+import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
 import {
   loadEnvironmentPrompts,
   readEnvironmentPrompts,
   resetEnvironmentPrompts,
   writeEnvironmentPrompts,
-} from "../DogfoodRunSetupPage/environmentPreferences";
+} from "../RunSetupPage/environmentPreferences";
 import {
   EnvironmentEditor,
   EnvironmentRunImpact,

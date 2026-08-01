@@ -1,8 +1,8 @@
 import type { Evidence, Run } from "../../api";
-import { deriveReportAnswerEntries, deriveReportAnswerEntriesFromAnswers, deriveReportAnswerReviewSummary } from "../DogfoodResultSurface/reportAnswers";
-import { ReportAnswers } from "../DogfoodResultSurface/DogfoodResultSections";
+import { deriveReportAnswerEntries, deriveReportAnswerEntriesFromAnswers, deriveReportAnswerReviewSummary } from "../ReportSurface/reportAnswers";
+import { ReportAnswers } from "../ReportSurface/ReportSections";
 import { AgentReportReviewSummary } from "./AgentReportReviewSummary";
-import "../DogfoodResultSurface/dogfood-result.css";
+import "../ReportSurface/report-result.css";
 
 export function RunLinks({
   langsmithTraceHref,
@@ -71,7 +71,7 @@ export function AgentReport({
       {hasStructuredAnswers ? <ReportAnswers defaultOpen entries={answerEntries} /> : null}
       {!hasStructuredAnswers && reportText ? <p className="report">{reportText}</p> : null}
       {reportText && hasStructuredAnswers ? (
-        <details className="dogfood-disclosure">
+        <details className="report-disclosure">
           <summary>Debug/runtime report</summary>
           <p className="report">{reportText}</p>
         </details>

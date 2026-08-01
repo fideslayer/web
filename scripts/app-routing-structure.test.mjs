@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync, statSync } from "node:fs";
+import { readFileSync, readdirSync, statSync } from "node:fs";
 import { test } from "node:test";
 import { join } from "node:path";
 
@@ -62,7 +62,7 @@ test("environment management page explains impact and keeps save actions clear",
 
 test("systems expose an attribute-based access model for shared ownership", () => {
   const apiTypes = read("apiTypes.ts");
-  const preferences = read("components/DogfoodRunSetupPage/environmentPreferences.ts");
+  const preferences = read("components/RunSetupPage/environmentPreferences.ts");
   const accessSummary = read("components/SettingsPage/SystemAccessSummary.tsx");
   const environmentRow = read("components/SettingsPage/EnvironmentRow.tsx");
   const environmentSettingsView = read("components/SettingsPage/environmentSettingsView.tsx");
@@ -79,6 +79,21 @@ ${environmentSettingsView}`;
   assert.match(surface, /Attribute access controls view\/run\/edit\/access/, "system cards should make access visible");
   assert.match(surface, /Access policy/, "environment cards should show editable policy controls");
   assert.match(surface, /Deny by default/, "policy copy should make default-deny explicit");
+});
+
+test("product runtime surfaces avoid mock and dogfood framing", () => {
+  const roots = [join(sourceDirectory, "components"), join(sourceDirectory, "stories")];
+  const checkedFiles = roots.flatMap((root) => readdirSync(root, { recursive: true })
+    .map((entry) => join(root, String(entry)))
+    .filter((entry) => /\.(ts|tsx|css)$/.test(entry)));
+
+  const offenders = checkedFiles.flatMap((file) => {
+    const text = readFileSync(file, "utf8");
+    const banned = new RegExp("Dog" + "food|dog" + "food|mock|Mock");
+    return banned.test(text) ? [file.replace(`${sourceDirectory}/`, "")] : [];
+  });
+
+  assert.deepEqual(offenders, [], `rename product surfaces away from mock/dogfood framing: ${offenders.join(", ")}`);
 });
 
 test("mobile app layout stacks sidebar above route content", () => {
@@ -113,7 +128,7 @@ test("environment management does not let users choose runtime infrastructure", 
   const environmentSettings = read("components/SettingsPage/EnvironmentSettings.tsx");
   const environmentCreateModal = read("components/SettingsPage/EnvironmentCreateModal.tsx");
   const environmentSettingsView = read("components/SettingsPage/environmentSettingsView.tsx");
-  const integratedSetup = read("components/DogfoodRunSetupPage/IntegratedEnvironmentSetup.tsx");
+  const integratedSetup = read("components/RunSetupPage/IntegratedEnvironmentSetup.tsx");
   const environmentSurface = `${environmentSettings}\n${environmentCreateModal}\n${environmentSettingsView}\n${integratedSetup}`;
 
   assert.match(environmentSurface, /Runs always use Kubernetes/, "environment UI should state that runtime is fixed infrastructure");
@@ -121,9 +136,9 @@ test("environment management does not let users choose runtime infrastructure", 
 });
 
 test("run setup can attach multiple flows to one selected environment", () => {
-  const setup = read("components/DogfoodRunSetupPage/DogfoodRunSetupPage.tsx");
-  const bundle = read("components/DogfoodRunSetupPage/FlowBundleSetup.tsx");
-  const receipt = read("components/DogfoodRunSetupPage/PreRunDogfoodPreview.tsx");
+  const setup = read("components/RunSetupPage/RunSetupPage.tsx");
+  const bundle = read("components/RunSetupPage/FlowBundleSetup.tsx");
+  const receipt = read("components/RunSetupPage/PreRunPreview.tsx");
 
   assert.match(bundle, /Connect flows to this environment run/, "setup should expose a flow bundle step");
   assert.match(bundle, /selectedExistingFlowIds/, "flow bundle should track existing flow selections");
@@ -132,10 +147,10 @@ test("run setup can attach multiple flows to one selected environment", () => {
   assert.match(receipt, /<dt>Flows<\/dt>/, "run receipt should show how many flows will run");
 });
 
-test("run result context uses dogfood setup receipt metadata", () => {
-  const result = read("components/DogfoodResultSurface/dogfoodResult.ts");
+test("run result context uses run setup receipt metadata", () => {
+  const result = read("components/ReportSurface/reportResult.ts");
 
-  assert.match(result, /dogfoodReportTemplate\(flow\)/, "result context should inspect the flow report template");
+  assert.match(result, /runReportTemplate\(flow\)/, "result context should inspect the flow report template");
   assert.match(result, /template\.change/, "result context should surface the setup change context");
   assert.match(result, /template\.environment/, "result context should surface the selected system environment receipt");
   assert.match(result, /run\.environment_key/, "environment key should be the fallback before raw site URL");

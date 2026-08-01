@@ -1,10 +1,10 @@
-import { DogfoodChangeCoverageBoard } from "../components/DogfoodChangeCoverageBoard";
+import { ChangeCoverageBoard } from "../components/ChangeCoverageBoard";
 import { useAppState } from "./state";
 
 export function HomePage() {
   const { flows, runs, selectRun, startRun } = useAppState();
   return (
-    <DogfoodChangeCoverageBoard
+    <ChangeCoverageBoard
       flows={flows}
       runs={runs}
       onOpenRun={selectRun}

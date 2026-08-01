@@ -26,7 +26,7 @@ Each release folder contains:
 
 Implemented client releases are cannibalized into the app and long-lived product docs.
 
-- [v0.0.1 i18n foundation](./v0.0.1-i18n/README.md) — move client-owned static copy behind typed locale dictionaries and add a visible language switcher for the dogfood setup/review loop.
+- [v0.0.1 i18n foundation](./v0.0.1-i18n/README.md) — move client-owned static copy behind typed locale dictionaries and add a visible language switcher for the run setup/review loop.
 
 ## What this is for
 

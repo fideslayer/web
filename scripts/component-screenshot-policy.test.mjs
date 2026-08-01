@@ -6,7 +6,7 @@ import { evaluateScreenshotPolicy } from "./component-screenshot-policy.mjs";
 test("global visual changes require at least one screenshot update", () => {
   const result = evaluateScreenshotPolicy([
     "apps/web/src/theme.css",
-    "apps/web/src/components/DogfoodResultSurface/dogfood-result.css",
+    "apps/web/src/components/ReportSurface/report-result.css",
   ]);
 
   assert.equal(result.ok, false);

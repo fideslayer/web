@@ -4,7 +4,7 @@ import { comparison } from "./comparisonData";
 import { parallelism, parentReview } from "./parallelData";
 import { runTimeline, traceStatus } from "./traceData";
 import { artifactManifest } from "./artifactManifestData";
-import { artifacts, containerSnapshot, runs } from "./mockData";
+import { artifacts, containerSnapshot, runs } from "./sampleData";
 import { runningRunProgress } from "./runProgressData";
 
 const runningArtifacts = artifacts.filter((artifact) => artifact.kind === "trace" || artifact.kind === "log");

@@ -2,12 +2,12 @@
 
 ```text
 ┌──────────────────────────────────────────────────────────────┐
-│ Dogfood result                                      Ready ✓   │
+│ Report                                      Ready ✓   │
 │ Can this product change release?                            │
 │                                                              │
 │ Change                  dynamic change context               │
 │ Integrated environment  https://staging.example.com           │
-│ Dogfood goal            dynamic flow goal                    │
+│ Run goal            dynamic flow goal                    │
 │ Report time             2026-07-29T10:15:00Z                 │
 │                                                              │
 │ Localized summary and retry guidance                         │

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { Evidence } from "../../api";
 import { artifactManifest } from "../../stories/artifactManifestData";
-import { artifacts } from "../../stories/mockData";
+import { artifacts } from "../../stories/sampleData";
 import { RunArtifacts } from "./RunDetailArtifacts";
 
 const meta = {

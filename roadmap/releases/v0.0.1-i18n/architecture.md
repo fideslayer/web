@@ -8,7 +8,7 @@ flowchart LR
   Switcher[Language switcher<br/>client chrome]
   Store[Browser storage<br/>locale preference]
   Provider[I18n provider<br/>typed translation lookup]
-  Surface[Dogfood setup + result surfaces<br/>localized static copy]
+  Surface[Run setup + result surfaces<br/>localized static copy]
   Run[Run payload<br/>unchanged flow/run data]
   Report[Report + Evidence Bundle<br/>same evidence identity]
 
@@ -51,9 +51,9 @@ Wanted
 
 ## Surface coverage
 
-The first pass should cover the dogfood-critical path:
+The first pass should cover the run-critical path:
 
 1. persistent app chrome and navigation labels
-2. dogfood run setup headings, field labels, helper copy, validation messages, preview labels, and submit states
+2. run setup headings, field labels, helper copy, validation messages, preview labels, and submit states
 3. result surface headings, context labels, Evidence Bundle readiness copy, blocked/no-Report guidance, retry guidance, and release decision actions
 4. shared run list and schedule labels only when needed to complete the setup/review journey

@@ -1,4 +1,4 @@
-import type { ReportAnswerReviewSummary } from "../DogfoodResultSurface/reportAnswers";
+import type { ReportAnswerReviewSummary } from "../ReportSurface/reportAnswers";
 
 export function AgentReportReviewSummary({ summary }: { summary: ReportAnswerReviewSummary }) {
   const missing = summary.total - summary.answered;

@@ -1,6 +1,6 @@
 import type { SystemAccessPolicy } from "../../systemAccessTypes";
 import { defaultSystemAccessPolicy, roleGrants } from "../../systemAccessTypes";
-import type { EnvironmentPromptDraft } from "../DogfoodRunSetupPage/dogfoodEnvironment";
+import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
 import { extractFirstUrl } from "./environmentSettingsHelpers";
 
 interface EnvironmentRowProps {

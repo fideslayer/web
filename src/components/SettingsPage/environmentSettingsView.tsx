@@ -1,4 +1,4 @@
-import type { EnvironmentPromptDraft } from "../DogfoodRunSetupPage/dogfoodEnvironment";
+import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
 import { extractFirstUrl } from "./environmentSettingsHelpers";
 import { EnvironmentRow } from "./EnvironmentRow";
 import { SystemAccessSummary } from "./SystemAccessSummary";

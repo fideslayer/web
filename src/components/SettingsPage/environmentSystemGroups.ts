@@ -1,4 +1,4 @@
-import type { EnvironmentPromptDraft } from "../DogfoodRunSetupPage/dogfoodEnvironment";
+import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
 
 export function systemGroups(environments: EnvironmentPromptDraft[]) {
   const groups = new Map<string, { environment: EnvironmentPromptDraft; index: number }[]>();

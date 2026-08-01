@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { runtimeFailure } from "../../stories/mockData";
+import { runtimeFailure } from "../../stories/sampleData";
 import { RunRuntimeFailure } from "./RunRuntimeFailure";
 
 const meta = {

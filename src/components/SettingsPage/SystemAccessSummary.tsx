@@ -1,5 +1,5 @@
-import type { EnvironmentPromptDraft } from "../DogfoodRunSetupPage/dogfoodEnvironment";
-import { defaultSystemAccessPolicy } from "../DogfoodRunSetupPage/environmentPreferences";
+import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
+import { defaultSystemAccessPolicy } from "../RunSetupPage/environmentPreferences";
 
 interface SystemAccessSummaryProps {
   environment: EnvironmentPromptDraft | undefined;

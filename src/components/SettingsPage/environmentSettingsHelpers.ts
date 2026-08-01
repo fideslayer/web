@@ -1,4 +1,4 @@
-import type { EnvironmentPromptDraft } from "../DogfoodRunSetupPage/dogfoodEnvironment";
+import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
 
 export function validateEnvironmentPromptDrafts(environments: EnvironmentPromptDraft[]) {
   const errors: string[] = [];

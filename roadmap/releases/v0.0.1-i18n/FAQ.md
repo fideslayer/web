@@ -6,7 +6,7 @@ No. Agent-generated Report content, Report answers, evidence references, artifac
 
 ## Why start with the client instead of backend locale negotiation?
 
-The first dogfooding need is review comprehension on the browser surfaces. A client-owned layer avoids changing runtime or API contracts before there is a proven need for organization-level locale policy.
+The first product need is review comprehension on the browser surfaces. A client-owned layer avoids changing runtime or API contracts before there is a proven need for organization-level locale policy.
 
 ## What happens when a key is missing?
 

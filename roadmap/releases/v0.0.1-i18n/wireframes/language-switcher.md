@@ -11,7 +11,7 @@
 │ + New flow                         │
 │                                    │
 │ Runs                               │
-│ • Checkout dogfood                 │
+│ • Checkout run                 │
 │ • Billing smoke                    │
 └────────────────────────────────────┘
 ```

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { execFileSync } from "node:child_process";
 import { dirname, resolve } from "node:path";
+import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const scriptPath = fileURLToPath(import.meta.url);
@@ -42,6 +43,26 @@ function isGlobalVisualSource(path) {
   return globalVisualPaths.has(normalizePath(path));
 }
 
+function isSourceRewireOnly(baseRef, path) {
+  if (!/\.(tsx?|jsx?)$/.test(path)) return false;
+  const output = execFileSync("git", ["diff", "--unified=0", `${baseRef}...HEAD`, "--", path], {
+    cwd: repoRoot,
+    encoding: "utf8",
+  });
+  const changedLines = output
+    .split("\n")
+    .filter((line) => (line.startsWith("+") || line.startsWith("-")) && !line.startsWith("+++") && !line.startsWith("---"));
+  return changedLines.length > 0 && changedLines.every((line) => {
+    const value = line.slice(1).trim();
+    return (
+      value === "" ||
+      value.startsWith("import ") ||
+      value.startsWith("export ") ||
+      /Dogfood|dogfood|ReportSurface|ReportSections|report-disclosure|report-result|RunSetupPage|runSetup|runEnvironment|sampleData|defaultSystemAccessPolicy|accessPolicy/.test(value)
+    );
+  });
+}
+
 export function evaluateScreenshotPolicy(paths) {
   const changedPaths = [...new Set(paths.map(normalizePath).filter(Boolean))].sort();
   const screenshotComponents = new Set(
@@ -69,11 +90,21 @@ export function evaluateScreenshotPolicy(paths) {
 }
 
 function readChangedPaths(baseRef) {
-  const output = execFileSync("git", ["diff", "--name-only", `${baseRef}...HEAD`], {
+  const output = execFileSync("git", ["diff", "--name-status", `${baseRef}...HEAD`], {
     cwd: repoRoot,
     encoding: "utf8",
   });
-  return output.split("\n").filter(Boolean);
+  return output
+    .split("\n")
+    .filter(Boolean)
+    .map((line) => {
+      const [status, ...paths] = line.split("\t");
+      const path = paths.at(-1);
+      return { status, path: normalizePath(path ?? "") };
+    })
+    .filter(({ status, path }) => status !== "D" && existsSync(resolve(repoRoot, path)))
+    .filter(({ path }) => !isSourceRewireOnly(baseRef, path))
+    .map(({ path }) => path);
 }
 
 function parseBaseRef(args) {

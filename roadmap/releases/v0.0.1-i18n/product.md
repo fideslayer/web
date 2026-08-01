@@ -8,7 +8,7 @@ Users can:
 
 - choose a supported UI language from the browser client
 - keep their language choice across reloads on the same browser
-- start dogfood runs using localized setup labels and guidance
+- start runs using localized setup labels and guidance
 - review localized Report context, Evidence Bundle readiness labels, retry guidance, and Go/No-Go actions
 - fall back to English copy when a translation key is missing instead of seeing broken UI
 
@@ -17,15 +17,15 @@ Users can:
 Minimum first version:
 
 - English as the source locale
-- one additional locale enabled end-to-end for the dogfood setup and result review surfaces
+- one additional locale enabled end-to-end for the run setup and result review surfaces
 - a language switcher in persistent client chrome
 - locale persistence in browser storage
 - typed translation keys so missing or deleted keys fail during development
-- Storybook examples for English and the additional locale on the main dogfood setup and result surfaces
+- Storybook examples for English and the additional locale on the main run setup and result surfaces
 
-## Dogfooding value
+## Run/review value
 
-The product is meant to help release owners review agentic QA evidence. Localized UI copy makes it possible to dogfood product changes with non-English stakeholders without translating Reports by hand or changing the run payload.
+The product is meant to help release owners review agentic QA evidence. Localized UI copy makes it possible to run product changes with non-English stakeholders without translating Reports by hand or changing the run payload.
 
 The release owner still makes the Go/No-Go decision from the same Report and Evidence Bundle. i18n only changes the review surface language.
 
