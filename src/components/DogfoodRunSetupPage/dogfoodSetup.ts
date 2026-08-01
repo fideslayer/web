@@ -15,6 +15,7 @@ export interface DogfoodSetupState {
   privateEnvironment: boolean;
   authHint: string;
   sensitiveAuthHint: boolean;
+  selectedExistingFlowIds: string[];
   goal: string;
   reportBlocks: ReportTemplateBlock[];
   agentCount: string;
@@ -40,6 +41,7 @@ export const initialDogfoodSetup: DogfoodSetupState = {
   privateEnvironment: false,
   authHint: "",
   sensitiveAuthHint: true,
+  selectedExistingFlowIds: [],
   goal: "",
   reportBlocks: [
     { ...createReportBlock("question"), id: "dogfood_question_end_to_end", title: "End-to-end workflow", prompt: "Does the changed workflow work end to end?" },

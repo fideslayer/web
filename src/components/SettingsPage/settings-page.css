@@ -114,6 +114,25 @@
   gap: 12px;
 }
 
+.system-card {
+  background: rgba(15, 23, 42, 0.18);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+}
+
+.system-card-header {
+  display: grid;
+  gap: 4px;
+  padding: 4px 2px;
+}
+
+.system-card-header strong {
+  font-size: 22px;
+}
+
 .environment-settings article {
   background: rgba(15, 23, 42, 0.22);
   border: 1px solid var(--border);
@@ -199,9 +218,7 @@
 }
 
 .environment-save-bar {
-  bottom: 16px;
-  position: sticky;
-  z-index: 2;
+  position: static;
 }
 
 .environment-save-bar p {

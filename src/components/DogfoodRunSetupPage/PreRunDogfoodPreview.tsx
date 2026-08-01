@@ -4,12 +4,13 @@ import type { DogfoodPreview } from "./dogfoodSetup";
 interface Props {
   busy: boolean;
   error: string | null;
+  flowCount: number;
   preview: DogfoodPreview;
   readiness: SetupReadiness;
   onStart: () => void;
 }
 
-export function PreRunDogfoodPreview({ busy, error, preview, readiness, onStart }: Props) {
+export function PreRunDogfoodPreview({ busy, error, flowCount, preview, readiness, onStart }: Props) {
   const canStart = readiness.environment && readiness.mission && !busy;
   return (
     <section className="setup-preview run-receipt">
@@ -26,6 +27,8 @@ export function PreRunDogfoodPreview({ busy, error, preview, readiness, onStart 
         <dd>{preview.environment}</dd>
         <dt>Mission</dt>
         <dd>{preview.mission}</dd>
+        <dt>Flows</dt>
+        <dd>{flowCount}</dd>
         <dt>Agents</dt>
         <dd>{preview.agentCount ?? "Default"}</dd>
       </dl>

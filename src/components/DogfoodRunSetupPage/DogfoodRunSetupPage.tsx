@@ -5,6 +5,7 @@ import { ChangeContextSetup } from "./ChangeContextSetup";
 import { DogfoodFlowGoalSetup } from "./DogfoodFlowGoalSetup";
 import { DogfoodReportContractSetup } from "./DogfoodReportContractSetup";
 import { IntegratedEnvironmentSetup } from "./IntegratedEnvironmentSetup";
+import { FlowBundleSetup } from "./FlowBundleSetup";
 import { PreRunDogfoodPreview } from "./PreRunDogfoodPreview";
 import { selectedEnvironmentKey } from "./dogfoodEnvironment";
 import { buildDogfoodFlow, createInitialDogfoodSetup, deriveDogfoodPreview, validateDogfoodSetup } from "./dogfoodSetup";
@@ -14,10 +15,11 @@ import "./dogfood-run-setup.css";
 
 interface Props {
   initialState?: DogfoodSetupState;
+  existingFlows?: Flow[];
   onStarted: (run: Run, flow: Flow) => Promise<void> | void;
 }
 
-export function DogfoodRunSetupPage({ initialState, onStarted }: Props) {
+export function DogfoodRunSetupPage({ existingFlows = [], initialState, onStarted }: Props) {
   const [state, setState] = useState<DogfoodSetupState>(() => initialState ?? createInitialDogfoodSetup());
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -48,8 +50,11 @@ export function DogfoodRunSetupPage({ initialState, onStarted }: Props) {
       const validation = validateDogfoodSetup(state);
       if (validation) throw new Error(validation);
       const flow = await api.createFlow(buildDogfoodFlow(state));
-      const run = await api.startRun(flow.id, selectedEnvironmentKey(state));
-      await onStarted(run, flow);
+      const environmentKey = selectedEnvironmentKey(state);
+      const flowIds = [flow.id, ...state.selectedExistingFlowIds];
+      const runs = [];
+      for (const flowId of flowIds) runs.push(await api.startRun(flowId, environmentKey));
+      await onStarted(runs[0], flow);
       setState(createInitialDogfoodSetup());
     } catch (error_) {
       setError(error_ instanceof Error ? error_.message : String(error_));
@@ -65,10 +70,11 @@ export function DogfoodRunSetupPage({ initialState, onStarted }: Props) {
         <ChangeContextSetup state={state} onChange={update} />
         <IntegratedEnvironmentSetup state={state} onChange={update} />
         <DogfoodFlowGoalSetup state={state} onChange={update} />
+        <FlowBundleSetup flows={existingFlows} state={state} onChange={update} />
         <DogfoodReportContractSetup state={state} onChange={update} />
       </div>
       <div className="setup-summary receipt-rail">
-        <PreRunDogfoodPreview busy={busy} error={error} preview={preview} readiness={readiness} onStart={submit} />
+        <PreRunDogfoodPreview busy={busy} error={error} flowCount={state.selectedExistingFlowIds.length + 1} preview={preview} readiness={readiness} onStart={submit} />
       </div>
     </div>
   );
@@ -95,6 +101,7 @@ function SetupStepper({ readiness }: { readiness: SetupReadiness }) {
     { key: "change", label: "Change", ready: readiness.change },
     { key: "environment", label: "Environment", ready: readiness.environment },
     { key: "mission", label: "Mission", ready: readiness.mission },
+    { key: "flows", label: "Flows", ready: readiness.environment && readiness.mission },
     { key: "report", label: "Report", ready: readiness.report },
     { key: "review", label: "Review", ready: readiness.environment && readiness.mission },
   ];

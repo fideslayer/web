@@ -53,6 +53,8 @@ test("environment management page explains impact and keeps save actions clear",
   assert.match(environmentSurface, /environment-summary-grid/, "page should lead with environment health/impact stats");
   assert.match(environmentSurface, /Managed systems/, "page should make systems the primary workspace object");
   assert.match(environmentSurface, /System name/, "environment cards should belong to a named system");
+  assert.match(environmentSurface, /systemGroups/, "environment cards should be grouped under systems");
+  assert.match(environmentSurface, /system-card/, "systems should render as first-class grouped cards");
   assert.match(environmentSurface, /environment-run-impact/, "page should explain how saved prompts affect runs");
   assert.match(environmentSurface, /environment-save-bar/, "save/reset actions should stay in a clear save bar");
   assert.match(environmentSurface, /Use in run setup/, "page should connect management back to the run setup chooser");
@@ -95,6 +97,18 @@ test("environment management does not let users choose runtime infrastructure", 
 
   assert.match(environmentSurface, /Runs always use Kubernetes/, "environment UI should state that runtime is fixed infrastructure");
   assert.doesNotMatch(environmentSurface, /<select[^>]*runtime|Docker container|Kubernetes Job\/Pod runtime|Environment .* runtime/, "users should not see runtime selector or Docker/Kubernetes choice copy");
+});
+
+test("run setup can attach multiple flows to one selected environment", () => {
+  const setup = read("components/DogfoodRunSetupPage/DogfoodRunSetupPage.tsx");
+  const bundle = read("components/DogfoodRunSetupPage/FlowBundleSetup.tsx");
+  const receipt = read("components/DogfoodRunSetupPage/PreRunDogfoodPreview.tsx");
+
+  assert.match(bundle, /Connect flows to this environment run/, "setup should expose a flow bundle step");
+  assert.match(bundle, /selectedExistingFlowIds/, "flow bundle should track existing flow selections");
+  assert.match(setup, /\[flow\.id, \.\.\.state\.selectedExistingFlowIds\]/, "new flow and selected existing flows should share one environment run set");
+  assert.match(setup, /api\.startRun\(flowId, environmentKey\)/, "each flow should start against the selected environment");
+  assert.match(receipt, /<dt>Flows<\/dt>/, "run receipt should show how many flows will run");
 });
 
 test("root App delegates routing instead of branching on pathname", () => {

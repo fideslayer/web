@@ -1,5 +1,7 @@
 import type { EnvironmentPromptDraft } from "../DogfoodRunSetupPage/dogfoodEnvironment";
 import { extractFirstUrl } from "./environmentSettingsHelpers";
+import { EnvironmentRow } from "./EnvironmentRow";
+import { systemGroups } from "./environmentSystemGroups";
 
 interface EnvironmentEditorProps {
   environments: EnvironmentPromptDraft[];
@@ -63,22 +65,32 @@ export function EnvironmentEditor({
       {loading ? <p className="muted">Loading shared environments…</p> : null}
       {error ? <p className="settings-error" role="alert">{error}</p> : null}
       <div className="environment-map-editor">
-        {environments.map((environment, index) => (
-          <EnvironmentRow
-            environment={environment}
-            index={index}
-            isSelected={environment.id === selectedId}
-            key={environment.id}
-            removeDisabled={environments.length === 1}
-            onRemove={onRemove}
-            onSelect={onSelect}
-            onUpdate={onUpdate}
-          />
+        {systemGroups(environments).map((group) => (
+          <section className="system-card" key={group.systemName}>
+            <div className="system-card-header">
+              <span className="summary-label">System</span>
+              <strong>{group.systemName}</strong>
+              <span className="muted">{group.environments.length} environments · flows run inside these targets</span>
+            </div>
+            {group.environments.map(({ environment, index }) => (
+              <EnvironmentRow
+                environment={environment}
+                index={index}
+                isSelected={environment.id === selectedId}
+                key={environment.id}
+                removeDisabled={environments.length === 1}
+                onRemove={onRemove}
+                onSelect={onSelect}
+                onUpdate={onUpdate}
+              />
+            ))}
+          </section>
         ))}
       </div>
     </section>
   );
 }
+
 export function EnvironmentRunImpact({ selected }: EnvironmentRunImpactProps) {
   const selectedTarget = extractFirstUrl(selected?.initialPrompt ?? "");
   return (
@@ -111,36 +123,6 @@ export function EnvironmentSaveBar({ loading, saved, saving, onReset, onSave }: 
         <button disabled={saving || loading} type="button" onClick={onSave}>{saving ? "Saving…" : "Save system environments"}</button>
       </div>
     </div>
-  );
-}
-function EnvironmentRow({
-  environment,
-  index,
-  isSelected,
-  removeDisabled,
-  onRemove,
-  onSelect,
-  onUpdate,
-}: {
-  environment: EnvironmentPromptDraft;
-  index: number;
-  isSelected: boolean;
-  removeDisabled: boolean;
-  onRemove: (id: string) => void;
-  onSelect: (id: string) => void;
-  onUpdate: (id: string, patch: Partial<EnvironmentPromptDraft>) => void;
-}) {
-  return (
-    <article className={isSelected ? "selected" : ""} onFocus={() => onSelect(environment.id)}>
-      <div className="environment-row-header">
-        <div><span className="environment-number">Environment {index + 1}</span><strong>{environment.name.trim() || "Unnamed environment"}</strong></div>
-        <button className="ghost-danger-button" disabled={removeDisabled} type="button" onClick={() => onRemove(environment.id)}>Remove</button>
-      </div>
-      <label>System name<input aria-label={`Environment ${index + 1} system name`} value={environment.systemName ?? ""} onChange={(event) => onUpdate(environment.id, { systemName: event.target.value })} /></label>
-      <label>Environment name<input aria-label={`Environment ${index + 1} name`} value={environment.name} onChange={(event) => onUpdate(environment.id, { name: event.target.value })} /></label>
-      <label>Initial prompt<textarea aria-label={`Environment ${index + 1} initial prompt`} rows={4} value={environment.initialPrompt} onChange={(event) => onUpdate(environment.id, { initialPrompt: event.target.value })} /></label>
-      <div className="environment-prompt-preview"><span>{environment.systemName?.trim() || "System"} · {environment.name.trim() || "environment"}</span><strong>{extractFirstUrl(environment.initialPrompt) || "No URL detected"}</strong><span>Runs always use Kubernetes.</span></div>
-    </article>
   );
 }
 function SummaryItem({ label, note, value }: { label: string; note: string; value: number | string }) {

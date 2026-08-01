@@ -2,7 +2,7 @@ import { DogfoodRunSetupPage } from "../../../components/DogfoodRunSetupPage";
 import { useAppState } from "../../state";
 
 export function NewFlowPage() {
-  const { refresh, selectRun } = useAppState();
+  const { flows, refresh, selectRun } = useAppState();
   return (
     <section className="new-flow-page">
       <div className="page-header">
@@ -13,6 +13,7 @@ export function NewFlowPage() {
         </p>
       </div>
       <DogfoodRunSetupPage
+        existingFlows={flows}
         onStarted={async (run) => {
           selectRun(run.id);
           await refresh();
