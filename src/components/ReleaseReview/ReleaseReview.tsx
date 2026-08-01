@@ -1,12 +1,8 @@
 import type { Flow, ReleaseCheck, Run } from "../../api";
 import { APP_PATHS } from "../../app/paths";
+import { ReleaseSynthesisCard } from "./ReleaseSynthesisCard";
 import "./release-review.css";
-export interface ReleaseQuestion {
-  id: string;
-  title: string;
-  detail: string;
-  action: string;
-}
+export interface ReleaseQuestion { id: string; title: string; detail: string; action: string; }
 export function ReleaseReview({ flows, releaseChecks, runs }: { flows: Flow[]; releaseChecks: ReleaseCheck[]; runs: Run[] }) {
   const releaseCheck = releaseChecks[0] ?? null;
   const visibleRuns = runs.filter((run) => !run.archived_at && (!releaseCheck || releaseCheck.run_ids.includes(run.id)));
@@ -16,6 +12,7 @@ export function ReleaseReview({ flows, releaseChecks, runs }: { flows: Flow[]; r
   const confidence = averageConfidence(rows);
   const passed = rows.filter((row) => row.outcome === "PASS").length;
   const blockers = rows.filter((row) => row.outcome === "BLOCKED").length;
+  const synthesis = releaseCheck?.synthesis ?? null;
   return (
     <section className="release-review">
       <header className="release-hero">
@@ -47,6 +44,7 @@ export function ReleaseReview({ flows, releaseChecks, runs }: { flows: Flow[]; r
           <SummaryMetric label="Evidence bundle" value={`${artifactCount(rows)} artifacts`} />
         </section>
       </div>
+      <ReleaseSynthesisCard synthesis={synthesis} />
       <section className="flow-coverage-card">
         <div className="section-heading-row">
           <h2>Flow coverage</h2>

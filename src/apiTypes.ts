@@ -1,12 +1,5 @@
 import type { components } from "./generated/runtime-agent-manager";
-import type {
-  AdapterStatusSnapshot,
-  ParallelismReview,
-  ParentReviewResult,
-  RunComparison,
-  RunTimelineEvent,
-  TraceReviewStatus,
-} from "./evidenceTypes";
+import type { AdapterStatusSnapshot, ParallelismReview, ParentReviewResult, RunComparison, RunTimelineEvent, TraceReviewStatus } from "./evidenceTypes";
 import type { SystemAccessPolicy } from "./systemAccessTypes";
 
 export type EnvironmentRuntime = "docker" | "kubernetes";
@@ -15,7 +8,9 @@ export interface EnvironmentSettings { environments: Record<string, FlowEnvironm
 
 export type ReleaseCheckStatus = "pending" | "running" | "blocked" | "failed" | "ready";
 
-export interface ReleaseCheck { id: string; change_context: Record<string, unknown>; environment_key: string; flow_ids: string[]; run_ids: string[]; status: ReleaseCheckStatus; created_at: string; updated_at: string; }
+export interface ReleaseCheckSynthesis { summary: string; run_report_count: number; flow_count: number; conclusions: string[]; blockers: string[]; gaps: string[]; open_questions: string[]; }
+
+export interface ReleaseCheck { id: string; change_context: Record<string, unknown>; environment_key: string; flow_ids: string[]; run_ids: string[]; status: ReleaseCheckStatus; synthesis?: ReleaseCheckSynthesis | null; created_at: string; updated_at: string; }
 
 export interface Flow {
   id: string;

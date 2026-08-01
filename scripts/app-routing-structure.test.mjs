@@ -224,8 +224,9 @@ test("release review summarizes a run set for the human decision owner", () => {
   const router = read("app/router.tsx");
   const layout = read("app/layout.tsx");
   const releaseReview = read("components/ReleaseReview/ReleaseReview.tsx");
+  const synthesisCard = read("components/ReleaseReview/ReleaseSynthesisCard.tsx");
   const stories = read("components/ReleaseReview/ReleaseReview.stories.tsx");
-  const surface = `${releaseReview}\n${stories}`;
+  const surface = `${releaseReview}\n${synthesisCard}\n${stories}`;
 
   assert.match(paths, /releaseReview: "\/release-review"/, "release review should have a stable product route");
   assert.match(router, /path: "release-review"/, "router should expose release review");
@@ -233,6 +234,8 @@ test("release review summarizes a run set for the human decision owner", () => {
   assert.match(surface, /Release report/, "release review should lead with report context");
   assert.match(surface, /Release check/, "release review should be grounded in a first-class release check/run set");
   assert.match(surface, /releaseChecks/, "release review should consume release-check records, not only project all runs");
+  assert.match(surface, /Agent synthesis/, "release review should show the suite-level synthesis step after Flow Run reports");
+  assert.match(surface, /Full report conclusions/, "release review should turn per-run reports into full release report conclusions");
   assert.match(surface, /the human decides what to ship/, "release review should leave the decision to humans");
   assert.doesNotMatch(surface, /\b(?:GO|NO-GO)\b|Recommendation|Go\/No-Go recommendation/i, "release review should not recommend a release decision");
   assert.match(surface, /question-card/, "release gaps should become question cards");

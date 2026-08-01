@@ -84,7 +84,7 @@ export const runs: Run[] = [
     archived_at: "2026-07-26T10:00:00Z",
   },
 ];
-export const releaseChecks: ReleaseCheck[] = [{ id: "release-check-preview-1", change_context: { kind: "manual", summary: "Checkout release candidate" }, environment_key: "staging", flow_ids: ["flow-checkout", "flow-login"], run_ids: ["run-running", "run-done"], status: "running", created_at: "2026-07-26T09:09:00Z", updated_at: "2026-07-26T09:20:00Z" }];
+export const releaseChecks: ReleaseCheck[] = [{ id: "release-check-preview-1", change_context: { kind: "manual", summary: "Checkout release candidate" }, environment_key: "staging", flow_ids: ["flow-checkout", "flow-login"], run_ids: ["run-running", "run-done"], status: "running", synthesis: { summary: "Agent synthesis prepared a full Release Report from 2 Flow Run reports across 2 selected flows.", run_report_count: 2, flow_count: 2, conclusions: ["run-done: Login flow reached the dashboard and loaded account data."], blockers: [], gaps: ["run-running: missing Flow Run report evidence"], open_questions: ["What evidence is still needed for run-running?"] }, created_at: "2026-07-26T09:09:00Z", updated_at: "2026-07-26T09:20:00Z" }];
 export const artifacts: ManagerRuntimeArtifact[] = [
   traceArtifact,
   {
