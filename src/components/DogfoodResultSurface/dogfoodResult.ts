@@ -95,11 +95,25 @@ export function dogfoodStatusCopy(state: DogfoodResultState) {
 }
 
 export function dogfoodContext(flow: Flow | null, run: Run) {
+  const template = dogfoodReportTemplate(flow);
   return {
-    change: run.trigger === "scheduled" ? `Scheduled run${run.scheduled_for ? ` for ${run.scheduled_for}` : ""}` : "Manual release-confidence run",
-    environment: flow?.site_url ?? "Unknown environment",
+    change: template?.change ?? fallbackRunChange(run),
+    environment: template?.environment ?? run.environment_key ?? flow?.site_url ?? "Unknown environment",
     goal: flow?.goal ?? "Unknown dogfood goal",
   };
+}
+
+function dogfoodReportTemplate(flow: Flow | null) {
+  const template = flow?.report_template;
+  if (!template || template.mode !== "dogfood_run") return null;
+  const change = typeof template.change === "string" && template.change.trim() ? template.change : null;
+  const environment = typeof template.environment === "string" && template.environment.trim() ? template.environment : null;
+  if (!change && !environment) return null;
+  return { change, environment };
+}
+
+function fallbackRunChange(run: Run) {
+  return run.trigger === "scheduled" ? `Scheduled run${run.scheduled_for ? ` for ${run.scheduled_for}` : ""}` : "Manual release-confidence run";
 }
 
 function hasIncompleteEvidence(evidence: Evidence) {

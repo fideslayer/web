@@ -111,6 +111,15 @@ test("run setup can attach multiple flows to one selected environment", () => {
   assert.match(receipt, /<dt>Flows<\/dt>/, "run receipt should show how many flows will run");
 });
 
+test("run result context uses dogfood setup receipt metadata", () => {
+  const result = read("components/DogfoodResultSurface/dogfoodResult.ts");
+
+  assert.match(result, /dogfoodReportTemplate\(flow\)/, "result context should inspect the flow report template");
+  assert.match(result, /template\.change/, "result context should surface the setup change context");
+  assert.match(result, /template\.environment/, "result context should surface the selected system environment receipt");
+  assert.match(result, /run\.environment_key/, "environment key should be the fallback before raw site URL");
+});
+
 test("root App delegates routing instead of branching on pathname", () => {
   const app = read("App.tsx");
   assert.match(app, /RouterProvider/, "App should render the router provider");
