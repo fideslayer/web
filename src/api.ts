@@ -1,5 +1,4 @@
 export type { EnvironmentSettings, Evidence, Flow, Run, RunProgressItem, Schedule } from "./apiTypes";
-export type { SystemAccessPolicy } from "./systemAccessTypes";
 import type { EnvironmentSettings, Evidence, Flow, Run, Schedule } from "./apiTypes";
 
 const API_BASE_URL =

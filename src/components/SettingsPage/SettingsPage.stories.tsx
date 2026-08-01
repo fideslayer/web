@@ -20,7 +20,7 @@ export const EnvironmentValidationError: Story = {
         initialError="Fix environment settings before saving: Environment name is required for row 1. Initial prompt is required for prod."
         initialEnvironments={[
           { id: "blank-name", systemName: "Checkout website", name: "", initialPrompt: "Run against staging." },
-          { id: "prod", systemName: "Checkout website", name: "prod", initialPrompt: "" },
+          { id: "prod", systemName: "Primary website", name: "prod", initialPrompt: "", accessPolicy: { workspace_id: "default", grants: { view_system: [{ required: { system_role: "admin" } }], edit_system: [{ required: { system_role: "admin" } }], manage_environments: [{ required: { system_role: "admin" } }], trigger_run: [{ required: { system_role: "runner" } }], view_report: [{ required: { system_role: "viewer" } }], manage_access: [{ required: { system_role: "admin" } }] } } },
         ]}
       />
     </section>

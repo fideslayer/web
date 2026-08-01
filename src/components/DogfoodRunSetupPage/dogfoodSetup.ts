@@ -1,5 +1,6 @@
 import type { Flow } from "../../api";
-import { createReportBlock, normalizeReportBlocks, reportBlockToJson, type ReportTemplateBlock } from "../ReportTemplateEditor/reportTemplate";
+import { createReportBlock, normalizeReportBlocks, reportBlockToJson } from "../ReportTemplateEditor/reportTemplate";
+import type { ReportTemplateBlock } from "../ReportTemplateEditor/reportTemplate";
 import type { EnvironmentPromptDraft } from "./dogfoodEnvironment";
 import { environmentPreview, extractFirstUrl, selectedEnvironment, selectedSiteUrl } from "./dogfoodEnvironment";
 import { defaultEnvironmentPrompts, readEnvironmentPrompts } from "./environmentPreferences";
@@ -22,14 +23,8 @@ export interface DogfoodSetupState {
 }
 
 export interface DogfoodPreview {
-  change: string;
-  environment: string;
-  mission: string;
-  context: string;
-  blocks: ReportTemplateBlock[];
-  questions: string[];
-  evidence: string[];
-  agentCount: number | null;
+  accessPolicy: string; change: string; environment: string; mission: string; context: string;
+  blocks: ReportTemplateBlock[]; questions: string[]; evidence: string[]; agentCount: number | null;
 }
 
 export const initialDogfoodSetup: DogfoodSetupState = {
@@ -71,6 +66,7 @@ export function deriveDogfoodPreview(state: DogfoodSetupState): DogfoodPreview {
   const questions = blocks.filter((block) => block.type === "question").map((block) => block.prompt || block.title);
   const evidence = blocks.filter((block) => block.type === "evidence").map((block) => block.prompt || block.title);
   return {
+    accessPolicy: selectedEnvironment(state)?.accessPolicy?.workspace_id || "default workspace policy",
     change: describeChange(state),
     environment: environmentPreview(state),
     mission: state.goal.trim() || "Missing dogfood goal",

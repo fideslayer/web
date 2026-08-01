@@ -4,7 +4,6 @@
   max-width: 1100px;
   min-width: 0;
 }
-
 .settings-card {
   background: var(--panel);
   border: 1px solid var(--border);
@@ -14,23 +13,19 @@
   min-width: 0;
   padding: 20px;
 }
-
 .settings-card h3 {
   font-size: 18px;
   margin: 0 0 6px;
 }
-
 .settings-card .theme-switcher {
   margin: 0;
   max-width: 360px;
 }
-
 .settings-link-card {
   align-items: center;
   display: flex;
   justify-content: space-between;
 }
-
 .settings-toggle-card {
   align-items: center;
   border: 1px solid var(--border);
@@ -40,7 +35,6 @@
   justify-content: space-between;
   padding: 14px;
 }
-
 .settings-toggle-card span {
   display: grid;
   gap: 4px;
@@ -134,7 +128,8 @@
 .environment-save-bar > *,
 .environment-settings label,
 .environment-settings input,
-.environment-settings textarea {
+.environment-settings textarea,
+.environment-access-policy {
   max-width: 100%;
   min-width: 0;
 }
@@ -143,6 +138,10 @@
 .environment-settings textarea {
   width: 100%;
 }
+
+.environment-access-policy { border: 1px dashed var(--border); border-radius: 14px; display: grid; gap: 10px; margin: 0; padding: 12px; }
+.environment-access-policy legend { font-weight: 800; padding: 0 6px; }
+.environment-access-policy p { margin: 0; }
 
 .environment-settings .environment-map-editor {
   display: grid;

@@ -26,6 +26,8 @@ export function PreRunDogfoodPreview({ busy, error, flowCount, preview, readines
       <dl className="preview-grid compact">
         <dt>Environment</dt>
         <dd>{preview.environment}</dd>
+        <dt>Access</dt>
+        <dd>{preview.accessPolicy}</dd>
         <dt>Mission</dt>
         <dd>{preview.mission}</dd>
         <dt>Flows</dt>

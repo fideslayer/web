@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { removeEnvironment, updateEnvironment } from "../DogfoodRunSetupPage/dogfoodEnvironment";
 import type { EnvironmentPromptDraft } from "../DogfoodRunSetupPage/dogfoodEnvironment";
+import { defaultSystemAccessPolicy } from "../../systemAccessTypes";
 import {
   loadEnvironmentPrompts,
   readEnvironmentPrompts,
@@ -129,7 +130,14 @@ export function EnvironmentSettings({
     if (!systemName || !name || !initialPrompt) return setCreateError("System name, environment name, and initial prompt are required before adding an environment.");
     if (state.environments.some((environment) => environment.name.trim() === name)) return setCreateError(`Environment name ${name} already exists.`);
     const id = uniqueEnvironmentId(state.environments, name);
-    mutate((current) => ({ ...current, selectedEnvironment: id, environments: [...current.environments, { id, systemName, name, initialPrompt }] }));
+    mutate((current) => ({
+      ...current,
+      selectedEnvironment: id,
+      environments: [
+        ...current.environments,
+        { accessPolicy: defaultSystemAccessPolicy, id, systemName, name, initialPrompt },
+      ],
+    }));
     closeCreateModal();
   }
 }

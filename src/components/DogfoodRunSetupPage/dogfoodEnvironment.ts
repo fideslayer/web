@@ -2,10 +2,10 @@ import type { SystemAccessPolicy } from "../../systemAccessTypes";
 
 export interface EnvironmentPromptDraft {
   id: string;
+  accessPolicy?: SystemAccessPolicy | null;
   systemName?: string;
   name: string;
   initialPrompt: string;
-  accessPolicy?: SystemAccessPolicy | null;
 }
 
 export interface EnvironmentPromptState {

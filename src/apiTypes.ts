@@ -10,7 +10,7 @@ import type {
 import type { SystemAccessPolicy } from "./systemAccessTypes";
 
 export type EnvironmentRuntime = "docker" | "kubernetes";
-export interface FlowEnvironment { initial_prompt: string; runtime?: EnvironmentRuntime; system_name?: string | null; access_policy?: SystemAccessPolicy | null; }
+export interface FlowEnvironment { access_policy?: SystemAccessPolicy | null; initial_prompt: string; runtime?: EnvironmentRuntime; system_name?: string | null; }
 export interface EnvironmentSettings { environments: Record<string, FlowEnvironment>; }
 
 export interface Flow {
@@ -143,8 +143,4 @@ export interface RunProgressItem {
   proof: string | null;
 }
 
-export type StoredRun = Run & {
-  manager_current?: ManagerContainerSnapshot | null;
-  manager_last_result?: ManagerReport | null;
-  manager_langsmith?: ManagerLangSmithInfo | null;
-};
+export type StoredRun = Run & { manager_current?: ManagerContainerSnapshot | null; manager_last_result?: ManagerReport | null; manager_langsmith?: ManagerLangSmithInfo | null; };

@@ -101,6 +101,7 @@ export function EnvironmentRunImpact({ selected }: EnvironmentRunImpactProps) {
       <h3 id="environment-impact-title">What this changes</h3>
       <ol>
         <li>Release owner picks a system environment in New Flow.</li>
+        <li>Workspace access policy gates who can manage, run, or view it.</li>
         <li>The environment prompt becomes the agent startup context.</li>
         <li>Flows stay scoped to the selected system, mission, and evidence.</li>
         <li>Runs always use Kubernetes; infrastructure is not user-selectable.</li>
@@ -109,6 +110,7 @@ export function EnvironmentRunImpact({ selected }: EnvironmentRunImpactProps) {
         <span className="summary-label">Current preview</span>
         <strong>{selected?.systemName?.trim() || "No system selected"}</strong>
         {selected?.name.trim() ? <span>{selected.name.trim()} environment</span> : null}
+        <span>Workspace: {selected?.accessPolicy?.workspace_id || "default"}</span>
         <p>{selected?.initialPrompt.trim() || "Add a prompt to preview how this will launch a run."}</p>
         {selectedTarget ? <a href={selectedTarget}>{selectedTarget}</a> : null}
       </div>
