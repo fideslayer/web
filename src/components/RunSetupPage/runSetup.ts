@@ -2,7 +2,7 @@ import type { Flow } from "../../api";
 import { createReportBlock, normalizeReportBlocks, reportBlockToJson } from "../ReportTemplateEditor/reportTemplate";
 import type { ReportTemplateBlock } from "../ReportTemplateEditor/reportTemplate";
 import type { EnvironmentPromptDraft } from "./runEnvironment";
-import { environmentPreview, extractFirstUrl, selectedEnvironment, selectedSiteUrl, systemName } from "./runEnvironment";
+import { environmentPreview, selectedEnvironment, selectedSiteUrl, systemName } from "./runEnvironment";
 import { defaultEnvironmentPrompts, readEnvironmentPrompts } from "./environmentPreferences";
 
 type ChangeKind = "pull_request" | "branch" | "release_candidate" | "manual_check";
@@ -57,7 +57,7 @@ export function createInitialRunSetup(): RunSetupState {
 export function validateRunSetup(state: RunSetupState): string | null {
   if (!selectedEnvironment(state)) return "Pick an environment with an initial prompt.";
   if (!selectedEnvironment(state)?.initialPrompt.trim()) return "Environment initial prompt is required.";
-  if (!extractFirstUrl(selectedEnvironment(state)?.initialPrompt ?? "")) return "Environment prompt needs a URL.";
+  if (!selectedSiteUrl(state)) return "Environment target URL is required.";
   if (!state.goal.trim()) return "Run goal is required.";
   if (state.privateEnvironment && !state.authHint.trim()) return "Private environments need auth or access hints before the run starts.";
   parseAgentCount(state.agentCount);

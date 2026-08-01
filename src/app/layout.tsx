@@ -35,7 +35,7 @@ function AppShell() {
         <Link to={APP_PATHS.home} className="brand-link">
           <h1>Flow Check</h1>
         </Link>
-        <p className="tag">systems → environments → flow bundles → evidence review</p>
+        <p className="tag">system owns flows + environments; runs connect them</p>
         {error ? <div className="error">{error}</div> : null}
         <Link to={APP_PATHS.newFlow} className={`new-flow-link ${isNewFlowPage ? "active" : ""}`}>
           + New flow

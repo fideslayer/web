@@ -3,7 +3,7 @@ import type { AdapterStatusSnapshot, ParallelismReview, ParentReviewResult, RunC
 import type { SystemAccessPolicy } from "./systemAccessTypes";
 
 export type EnvironmentRuntime = "docker" | "kubernetes";
-export interface FlowEnvironment { access_policy?: SystemAccessPolicy | null; initial_prompt: string; runtime?: EnvironmentRuntime; system_name?: string | null; }
+export interface FlowEnvironment { access_policy?: SystemAccessPolicy | null; initial_prompt: string; runtime?: EnvironmentRuntime; site_url?: string | null; system_name?: string | null; }
 export interface EnvironmentSettings { environments: Record<string, FlowEnvironment>; }
 
 export type ReleaseCheckStatus = "pending" | "running" | "blocked" | "failed" | "ready";

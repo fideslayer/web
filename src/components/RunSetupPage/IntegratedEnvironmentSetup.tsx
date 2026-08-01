@@ -32,7 +32,7 @@ export function IntegratedEnvironmentSetup({ state, onChange }: Props) {
     <section className="setup-card">
       <p className="eyebrow">2. System → Environment</p>
       <h2>Select where this run should execute</h2>
-      <p className="muted">Choose System first, then choose one of its managed Environments. The Environment supplies target URL and context; runs always use Kubernetes.</p>
+      <p className="muted">Choose System first, then choose one of its managed Environments. Flows are sibling resources under the same System, so the same Flow can run in several Environments. Runs always use Kubernetes.</p>
       <div className="system-environment-picker">
         <label className="environment-select-field">
           Choose System
@@ -59,7 +59,7 @@ export function IntegratedEnvironmentSetup({ state, onChange }: Props) {
           <strong>{systemName(selected)}</strong>
           <span>{selected.name.trim() || "Unnamed environment"}</span>
           <span>Access follows the System policy.</span>
-          <span>Runs always use Kubernetes.</span>
+          <span>Run will carry flow_id + environment_key.</span>
           <p>{selected.initialPrompt.trim() || "Missing initial prompt"}</p>
         </div>
       ) : null}

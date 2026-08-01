@@ -77,6 +77,27 @@ test("systems are managed as first-class cards with child environments", () => {
   assert.doesNotMatch(environmentRow, /System name/, "environment rows should no longer own system metadata fields");
 });
 
+test("system UI models flows and environments as sibling resources", () => {
+  assertFile("components/SystemRunModel/SystemRunModelMap.tsx");
+  const paths = read("app/paths.ts");
+  const layout = read("app/layout.tsx");
+  const environmentsPage = read("app/environments/page.tsx");
+  const modelMap = read("components/SystemRunModel/SystemRunModelMap.tsx");
+  const environmentSettingsView = read("components/SettingsPage/environmentSettingsView.tsx");
+  const integratedSetup = read("components/RunSetupPage/IntegratedEnvironmentSetup.tsx");
+  const surface = `${layout}\n${environmentsPage}\n${modelMap}\n${environmentSettingsView}\n${integratedSetup}`;
+
+  assert.match(paths, /systemFlows: \(systemId: string\) => `\/systems\/\$\{encodeURIComponent\(systemId\)\}\/flows`/, "paths should expose System-owned Flows");
+  assert.match(paths, /systemEnvironments: \(systemId: string\) => `\/systems\/\$\{encodeURIComponent\(systemId\)\}\/environments`/, "paths should expose System-owned Environments");
+  assert.match(paths, /systemRun: \(systemId: string, runId: string\)/, "paths should expose System-scoped Runs");
+  assert.match(surface, /System owns Flows and Environments/, "UI should say System is the parent scope");
+  assert.match(surface, /Flows and Environments sit side by side under the System/, "page copy should avoid nesting Flows under Environments");
+  assert.match(surface, /Run connects one Flow to one Environment/, "UI should make Runs the junction entity");
+  assert.match(surface, /flow_id \+ environment_key/, "run setup should show the execution key pair");
+  assert.match(surface, /same Flow can run in several Environments/, "run setup should state flows are reusable across environments");
+  assert.doesNotMatch(surface, /environments → flow bundles/, "sidebar should not imply Environment owns Flows");
+});
+
 test("systems expose an attribute-based access model for shared ownership", () => {
   const api = read("api.ts");
   const apiTypes = read("apiTypes.ts");
@@ -166,6 +187,22 @@ test("add environment uses a modal instead of inserting a blank row inline", () 
   assert.match(environmentSurface, /Create system environment/, "modal should have an explicit create action");
   assert.match(environmentSurface, /Add environment to this system/, "system card should open the environment creation dialog");
   assert.doesNotMatch(environmentSurface, /onClick=\{add\}>\+ Add environment/, "add button should not directly append a blank editor row");
+});
+
+test("system environments manage target URL as first-class context", () => {
+  const apiTypes = read("apiTypes.ts");
+  const runEnvironment = read("components/RunSetupPage/runEnvironment.ts");
+  const environmentRow = read("components/SettingsPage/EnvironmentRow.tsx");
+  const createModal = read("components/SettingsPage/EnvironmentCreateModal.tsx");
+  const preferences = read("components/RunSetupPage/environmentPreferences.ts");
+  const surface = `${apiTypes}\n${runEnvironment}\n${environmentRow}\n${createModal}\n${preferences}`;
+
+  assert.match(apiTypes, /site_url\?: string \| null/, "environment settings API should carry the optional environment URL");
+  assert.match(runEnvironment, /siteUrl\?: string/, "environment draft should track URL separately from prompt copy");
+  assert.match(surface, /Target URL/, "environment management should expose a dedicated target URL field");
+  assert.match(surface, /site_url: environment\.siteUrl/, "saved environment settings should persist the target URL separately");
+  assert.match(surface, /selectedEnvironment\(state\)\?\.siteUrl/, "run setup should use the selected environment URL first");
+  assert.doesNotMatch(environmentRow, /extractFirstUrl\(environment\.initialPrompt\)/, "URL preview should not depend on parsing the prompt field");
 });
 
 test("environment management does not let users choose runtime infrastructure", () => {

@@ -5,6 +5,7 @@ export interface EnvironmentPromptDraft {
   accessPolicy?: SystemAccessPolicy | null;
   systemName?: string;
   name: string;
+  siteUrl?: string;
   initialPrompt: string;
 }
 
@@ -58,6 +59,7 @@ export function environmentMap(state: EnvironmentPromptState) {
       access_policy: environment.accessPolicy ?? undefined,
       initial_prompt: environment.initialPrompt.trim(),
       runtime: "kubernetes",
+      site_url: environment.siteUrl?.trim() || extractFirstUrl(environment.initialPrompt) || undefined,
       system_name: environment.systemName?.trim() || undefined,
     }] as const).filter(([name, environment]) => name && environment.initial_prompt),
   );
@@ -67,13 +69,14 @@ export function environmentPreview(state: EnvironmentPromptState) {
   const environment = selectedEnvironment(state);
   if (!environment) return "Missing system environment prompt";
   const name = environment.name.trim() || "Unnamed environment";
-  return `${systemName(environment)} · ${name}: ${environment.initialPrompt.trim() || "Missing initial prompt"}`;
+  const target = environment.siteUrl?.trim() || extractFirstUrl(environment.initialPrompt) || "Missing target URL";
+  return `${systemName(environment)} · ${name} · ${target}: ${environment.initialPrompt.trim() || "Missing initial prompt"}`;
 }
 
 export function selectedSiteUrl(state: EnvironmentPromptState) {
-  return extractFirstUrl(selectedEnvironment(state)?.initialPrompt ?? "") ?? "";
+  return selectedEnvironment(state)?.siteUrl?.trim() || extractFirstUrl(selectedEnvironment(state)?.initialPrompt ?? "") || "";
 }
 
-export function extractFirstUrl(prompt: string) {
+function extractFirstUrl(prompt: string) {
   return prompt.split(/\s+/).find((word) => word.startsWith("https://") || word.startsWith("http://"))?.replace(/[.,)\]]+$/, "") ?? null;
 }

@@ -1,5 +1,4 @@
 import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
-import { extractFirstUrl } from "./environmentSettingsHelpers";
 
 interface EnvironmentRowProps {
   environment: EnvironmentPromptDraft;
@@ -45,6 +44,15 @@ export function EnvironmentRow({
         />
       </label>
       <label>
+        Target URL
+        <input
+          aria-label={`Environment ${index + 1} target URL`}
+          placeholder="https://stg.example.com"
+          value={environment.siteUrl ?? ""}
+          onChange={(event) => onUpdate(environment.id, { siteUrl: event.target.value })}
+        />
+      </label>
+      <label>
         Initial prompt
         <textarea
           aria-label={`Environment ${index + 1} initial prompt`}
@@ -55,7 +63,7 @@ export function EnvironmentRow({
       </label>
       <div className="environment-prompt-preview">
         <span>{environment.name.trim() || "environment"}</span>
-        <strong>{extractFirstUrl(environment.initialPrompt) || "No URL detected"}</strong>
+        <strong>{environment.siteUrl?.trim() || "No URL set"}</strong>
         <span>Runs always use Kubernetes.</span>
       </div>
     </article>

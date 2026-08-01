@@ -1,12 +1,10 @@
-import { extractFirstUrl } from "./environmentSettingsHelpers";
-
 interface EnvironmentCreateModalProps {
-  createDraft: { systemName: string; name: string; initialPrompt: string };
+  createDraft: { systemName: string; name: string; siteUrl: string; initialPrompt: string };
   createError: string | null;
   fixedSystemName?: string;
   onClose: () => void;
   onCreate: () => void;
-  onDraftChange: (draft: { systemName: string; name: string; initialPrompt: string }) => void;
+  onDraftChange: (draft: { systemName: string; name: string; siteUrl: string; initialPrompt: string }) => void;
 }
 
 export function EnvironmentCreateModal({
@@ -63,6 +61,14 @@ export function EnvironmentCreateModal({
           />
         </label>
         <label>
+          Target URL
+          <input
+            placeholder="https://qa.x.com"
+            value={createDraft.siteUrl}
+            onChange={(event) => onDraftChange({ ...createDraft, siteUrl: event.target.value })}
+          />
+        </label>
+        <label>
           Initial prompt
           <textarea
             placeholder="Run against https://qa.x.com using QA seeded data."
@@ -73,7 +79,7 @@ export function EnvironmentCreateModal({
         </label>
         <div className="environment-prompt-preview">
           <span>Detected target</span>
-          <strong>{extractFirstUrl(createDraft.initialPrompt) || "No URL detected yet"}</strong>
+          <strong>{createDraft.siteUrl.trim() || "No URL set yet"}</strong>
           <span>Runs always use Kubernetes.</span>
         </div>
         <div className="settings-actions environment-modal-actions">

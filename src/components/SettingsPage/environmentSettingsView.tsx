@@ -43,7 +43,7 @@ export function EnvironmentSummary({
   return (
     <section className="environment-summary-grid" aria-label="Environment health summary">
       <SummaryItem label="Managed systems" value={systemCount} note="Products or sites with runnable flows" />
-      <SummaryItem label="Environments" value={environments.length} note="URL/context targets available to every new run" />
+      <SummaryItem label="Environments" value={environments.length} note="Sibling targets available to System flows" />
       <SummaryItem label="Ready to use" value={completeCount} note="Named prompts with launch context" />
       <SummaryItem label="Selected preview" value={selected?.systemName?.trim() || "None"} note={selected?.name.trim() ? `${selected.name.trim()} environment` : "What the run setup selector will show first"} />
     </section>
@@ -70,7 +70,7 @@ export function EnvironmentEditor({
           <p className="eyebrow">Workspace system library</p>
           <h3 id="environment-editor-title">Systems and environments</h3>
           <p className="muted">
-            Manage each product system first, then define environments that provide URL and context.
+            Manage each product system first, then define sibling Flows and Environments that Runs connect.
           </p>
         </div>
         <button className="secondary-button" type="button" onClick={onCreateSystem}>Add new system</button>
@@ -104,10 +104,10 @@ export function EnvironmentRunImpact({ selected }: EnvironmentRunImpactProps) {
       <p className="eyebrow">Run impact</p>
       <h3 id="environment-impact-title">What this changes</h3>
       <ol>
-        <li>Release owner picks a system environment in New Flow.</li>
+        <li>Release owner picks a System and one of its sibling Environments in New Flow.</li>
         <li>System access policy gates who can manage, run, or view it.</li>
         <li>The environment prompt becomes the agent startup context.</li>
-        <li>Flows stay scoped to the selected system, mission, and evidence.</li>
+        <li>Flows stay scoped to the System and can run across several Environments.</li>
         <li>Runs always use Kubernetes; infrastructure is not user-selectable.</li>
       </ol>
       <div className="selected-environment-receipt">

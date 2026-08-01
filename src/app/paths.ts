@@ -6,5 +6,12 @@ export const APP_PATHS = {
   userSettings: "/user-settings",
   environments: "/environments",
   releaseReview: "/release-review",
+  system: (systemId: string) => `/systems/${encodeURIComponent(systemId)}`,
+  systemFlows: (systemId: string) => `/systems/${encodeURIComponent(systemId)}/flows`,
+  systemFlow: (systemId: string, flowId: string) => `/systems/${encodeURIComponent(systemId)}/flows/${encodeURIComponent(flowId)}`,
+  systemEnvironments: (systemId: string) => `/systems/${encodeURIComponent(systemId)}/environments`,
+  systemEnvironment: (systemId: string, environmentKey: string) => `/systems/${encodeURIComponent(systemId)}/environments/${encodeURIComponent(environmentKey)}`,
+  systemRuns: (systemId: string) => `/systems/${encodeURIComponent(systemId)}/runs`,
+  systemRun: (systemId: string, runId: string) => `/systems/${encodeURIComponent(systemId)}/runs/${encodeURIComponent(runId)}`,
   run: (runId: string) => `/runs/${encodeURIComponent(runId)}`,
 } as const;
