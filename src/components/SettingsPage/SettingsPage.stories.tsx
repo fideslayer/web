@@ -25,6 +25,13 @@ export const Light: Story = {
   },
 };
 
+export const DevModeEnabled: Story = {
+  args: {
+    initialDevMode: true,
+    theme: "dark",
+  },
+};
+
 export const EnvironmentValidationError: Story = {
   args: {
     theme: "dark",

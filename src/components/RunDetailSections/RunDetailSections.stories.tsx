@@ -73,11 +73,11 @@ export const Logs: Story = {
 };
 
 export const KubernetesLogsHiddenUntilDevMode: Story = {
-  render: () => <LogsSection devMode={false} isKubernetesRuntime logs={evidence.logs} onEnableDevMode={() => undefined} />,
+  render: () => <LogsSection devMode={false} isKubernetesRuntime logs={evidence.logs} />,
 };
 
 export const KubernetesLogsVisibleInDevMode: Story = {
-  render: () => <LogsSection devMode isKubernetesRuntime logs={evidence.logs} onEnableDevMode={() => undefined} />,
+  render: () => <LogsSection devMode isKubernetesRuntime logs={evidence.logs} />,
 };
 
 export const EvidenceCaptureRequiredMissing: Story = {

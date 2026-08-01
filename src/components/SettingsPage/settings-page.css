@@ -23,6 +23,30 @@
   max-width: 360px;
 }
 
+.settings-toggle-card {
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  display: flex;
+  gap: 14px;
+  justify-content: space-between;
+  padding: 14px;
+}
+
+.settings-toggle-card span {
+  display: grid;
+  gap: 4px;
+}
+
+.settings-toggle-card small {
+  color: var(--muted);
+}
+
+.settings-toggle-card input {
+  height: 22px;
+  width: 42px;
+}
+
 .environment-settings-shell {
   display: grid;
   gap: 16px;

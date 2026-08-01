@@ -25,7 +25,7 @@ import { RunProgressCard } from "./RunProgressCard";
 
 export function RunDetail({ flow, runId, onChanged }: { flow: Flow | null; runId: string; onChanged: () => void }) {
   const [evidence, setEvidence] = useState<Evidence | null>(null);
-  const [devMode, setDevMode] = useState(() => readDevModePreference());
+  const [devMode] = useState(() => readDevModePreference());
   const [note, setNote] = useState("");
   const [error, setError] = useState<string | null>(null);
 
@@ -57,10 +57,6 @@ export function RunDetail({ flow, runId, onChanged }: { flow: Flow | null; runId
   const langsmithTracePending = Boolean(evidence.langsmith?.url && !langsmithTraceHref);
   const isKubernetesRuntime = evidence.adapter_status.job_status !== "not_applicable";
 
-  const setDevModePreference = (nextDevMode: boolean) => {
-    setDevMode(nextDevMode);
-    writeDevModePreference(nextDevMode);
-  };
 
   const decide = async (decision: ReviewDecision) => {
     try {
@@ -134,7 +130,6 @@ export function RunDetail({ flow, runId, onChanged }: { flow: Flow | null; runId
         devMode={devMode}
         isKubernetesRuntime={isKubernetesRuntime}
         logs={logs}
-        onEnableDevMode={() => setDevModePreference(true)}
       />
     </div>
   );
@@ -143,8 +138,4 @@ export function RunDetail({ flow, runId, onChanged }: { flow: Flow | null; runId
 function readDevModePreference() {
   if (typeof window === "undefined") return false;
   return window.localStorage.getItem(LOCAL_STORAGE_KEYS.runDetailDevMode) === "true";
-}
-
-function writeDevModePreference(devMode: boolean) {
-  if (typeof window !== "undefined") window.localStorage.setItem(LOCAL_STORAGE_KEYS.runDetailDevMode, String(devMode));
 }

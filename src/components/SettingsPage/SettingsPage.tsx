@@ -1,8 +1,10 @@
 import type { ThemeMode } from "../../theme";
+import { DevModePreference } from "./DevModePreference";
 import { ThemeToggle } from "../ThemeToggle";
 import "./settings-page.css";
 
-export function SettingsPage({ theme, onThemeChange }: {
+export function SettingsPage({ initialDevMode, theme, onThemeChange }: {
+  initialDevMode?: boolean;
   theme: ThemeMode;
   onThemeChange: (theme: ThemeMode) => void;
 }) {
@@ -19,6 +21,13 @@ export function SettingsPage({ theme, onThemeChange }: {
           <p className="muted">Choose the color theme used across Flow Check on this device.</p>
         </div>
         <ThemeToggle theme={theme} onThemeChange={onThemeChange} />
+      </div>
+      <div className="settings-card">
+        <div>
+          <h3>User settings</h3>
+          <p className="muted">Control device-specific review preferences for this user.</p>
+        </div>
+        <DevModePreference initialDevMode={initialDevMode} />
       </div>
     </section>
   );
