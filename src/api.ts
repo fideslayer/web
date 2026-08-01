@@ -12,6 +12,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     ...init,
     headers: {
       "content-type": "application/json",
+      ...storedAuthHeaders(),
       ...init?.headers,
     },
   });
@@ -26,6 +27,12 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 
 function requestApi<T>(path: string, init?: RequestInit): Promise<T> {
   return request<T>(`${API_PATH_PREFIX}${path}`, init);
+}
+
+function storedAuthHeaders() {
+  if (typeof window === "undefined") return {};
+  const token = window.localStorage.getItem("startup.auth.jwt")?.trim();
+  return token ? authHeaders(token) : {};
 }
 
 function parseApiErrorMessage(body: string, status: number) {

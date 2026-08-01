@@ -85,6 +85,7 @@ export function buildRunFlow(state: RunSetupState): Omit<Flow, "id" | "created_a
   const preview = deriveRunPreview(state);
   const questionBlocks = preview.blocks.filter((block) => block.type === "question");
   return {
+    system_id: state.selectedSystemName.trim(),
     name: flowName(preview),
     site_url: selectedSiteUrl(state),
     goal: state.goal.trim(),
@@ -106,7 +107,6 @@ export function buildRunFlow(state: RunSetupState): Omit<Flow, "id" | "created_a
     },
   };
 }
-
 
 function parseAgentCount(value: string): number | null {
   const trimmed = value.trim();

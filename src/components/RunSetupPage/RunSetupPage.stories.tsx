@@ -65,3 +65,25 @@ export const Default: Story = {
     onStarted: () => undefined,
   },
 };
+
+export const SystemScopedFlow: Story = {
+  args: {
+    activeStepIndex: 2,
+    initialState: {
+      ...initialRunSetup,
+      selectedSystemName: "Marketing website",
+      selectedEnvironment: "qa",
+      environments: [
+        {
+          id: "qa",
+          systemName: "Marketing website",
+          name: "qa",
+          initialPrompt: "Run against https://qa.marketing.example.com using QA seeded data.",
+        },
+      ],
+      goal: "Run checkout smoke on the selected System environment.",
+    },
+    existingFlows: [],
+    onStarted: () => undefined,
+  },
+};

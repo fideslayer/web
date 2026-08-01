@@ -6,6 +6,7 @@ import { reportBlocksToTemplate, type ReportTemplateBlock } from "../ReportTempl
 
 export function FlowForm({ onCreated }: { onCreated: (flow: Flow) => Promise<void> | void }) {
   const [name, setName] = useState("");
+  const [systemId, setSystemId] = useState("");
   const [goal, setGoal] = useState("");
   const [authHint, setAuthHint] = useState("");
   const [agentCount, setAgentCount] = useState("2");
@@ -21,6 +22,7 @@ export function FlowForm({ onCreated }: { onCreated: (flow: Flow) => Promise<voi
         setError(null);
         try {
           const flow = await api.createFlow({
+            system_id: systemId,
             name: name || goal.slice(0, 40),
             site_url: "",
             goal,
@@ -29,6 +31,7 @@ export function FlowForm({ onCreated }: { onCreated: (flow: Flow) => Promise<voi
             report_template: reportBlocksToTemplate(reportBlocks),
           });
           setName("");
+          setSystemId("");
           setGoal("");
           setAuthHint("");
           setAgentCount("2");
@@ -42,6 +45,7 @@ export function FlowForm({ onCreated }: { onCreated: (flow: Flow) => Promise<voi
       }}
     >
       <h2>New flow</h2>
+      <input placeholder="System ID" required value={systemId} onChange={(e) => setSystemId(e.target.value)} />
       <input placeholder="Name (optional)" value={name} onChange={(e) => setName(e.target.value)} />
       <textarea
         placeholder="Goal in plain language, e.g. “Sign up and reach the dashboard”"

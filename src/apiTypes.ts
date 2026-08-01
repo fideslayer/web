@@ -16,6 +16,7 @@ export interface ReleaseCheck { id: string; change_context: Record<string, unkno
 
 export interface Flow {
   id: string;
+  system_id?: string | null;
   name: string;
   site_url: string;
   environments?: Record<string, FlowEnvironment>;
