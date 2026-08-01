@@ -65,7 +65,7 @@ export const SystemMembers: Story = {
     ]), { status: 200, headers: { "content-type": "application/json" } });
     return (
       <section className="settings-page" aria-label="System members preview">
-        <SystemMembersManager currentUserId="owner@example.com" systemId="Checkout website" />
+        <SystemMembersManager authToken="storybook.jwt" systemId="Checkout website" />
       </section>
     );
   },

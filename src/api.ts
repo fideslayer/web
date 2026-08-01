@@ -58,22 +58,22 @@ export const api = {
       body: JSON.stringify(settings),
     }),
 
-  listSystemMembers: (systemId: string, currentUserId: string) =>
+  listSystemMembers: (systemId: string, authToken: string) =>
     requestApi<SystemMember[]>(`/systems/${encodeURIComponent(systemId)}/members`, {
-      headers: principalHeaders(currentUserId),
+      headers: authHeaders(authToken),
     }),
 
-  upsertSystemMember: (systemId: string, userId: string, role: SystemMemberRole, currentUserId: string) =>
+  upsertSystemMember: (systemId: string, userId: string, role: SystemMemberRole, authToken: string) =>
     requestApi<SystemMember>(`/systems/${encodeURIComponent(systemId)}/members/${encodeURIComponent(userId)}`, {
       method: "PUT",
-      headers: principalHeaders(currentUserId),
+      headers: authHeaders(authToken),
       body: JSON.stringify({ role }),
     }),
 
-  removeSystemMember: (systemId: string, userId: string, currentUserId: string) =>
+  removeSystemMember: (systemId: string, userId: string, authToken: string) =>
     requestApi<SystemMember[]>(`/systems/${encodeURIComponent(systemId)}/members/${encodeURIComponent(userId)}`, {
       method: "DELETE",
-      headers: principalHeaders(currentUserId),
+      headers: authHeaders(authToken),
     }),
 
   listSchedules: () => requestApi<Schedule[]>("/schedules"),
@@ -127,6 +127,6 @@ export const api = {
   unarchiveRun: (runId: string) => requestApi<Run>(`/runs/${runId}/unarchive`, { method: "POST" }),
 };
 
-function principalHeaders(userId: string) {
-  return { "x-startup-user-id": userId };
+function authHeaders(authToken: string) {
+  return { Authorization: `Bearer ${authToken}` };
 }

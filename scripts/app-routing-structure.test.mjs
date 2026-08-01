@@ -104,7 +104,8 @@ ${policyEditor}`;
   assert.match(surface, /Deny by default/, "policy copy should make default-deny explicit");
   assert.match(surface, /SystemMemberRole/, "frontend should type persisted System member roles");
   assert.match(surface, /\/systems\/\$\{encodeURIComponent\(systemId\)\}\/members/, "frontend should use the real System members API");
-  assert.match(surface, /x-startup-user-id/, "members API calls should send the current principal header");
+  assert.match(surface, /Authorization: `Bearer \$\{authToken\}`/, "members API calls should send a bearer JWT");
+  assert.doesNotMatch(surface, /x-startup-user-id/, "members API calls should not trust client-supplied user IDs");
 });
 
 test("system access management edits persisted members through the API", () => {
@@ -120,7 +121,7 @@ test("system access management edits persisted members through the API", () => {
   assert.match(surface, /api\.removeSystemMember/, "members manager should remove persisted members");
   assert.match(surface, /Manage members/, "UI should expose a clear member-management control");
   assert.match(surface, /owner|manager|viewer/, "UI should expose the persisted role choices");
-  assert.match(surface, /currentUserId/, "members API calls should carry the current principal");
+  assert.match(surface, /authToken/, "members API calls should carry the current JWT");
 });
 
 test("product runtime surfaces avoid mock and dogfood framing", () => {
