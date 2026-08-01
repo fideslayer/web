@@ -1,4 +1,4 @@
-import type { SetupReadiness } from "./DogfoodRunSetupPage";
+import type { SetupReadiness, SetupStepKey } from "./dogfoodRunSetupSteps";
 import type { DogfoodPreview } from "./dogfoodSetup";
 
 interface Props {
@@ -7,10 +7,11 @@ interface Props {
   flowCount: number;
   preview: DogfoodPreview;
   readiness: SetupReadiness;
+  onJump?: (index: number) => void;
   onStart: () => void;
 }
 
-export function PreRunDogfoodPreview({ busy, error, flowCount, preview, readiness, onStart }: Props) {
+export function PreRunDogfoodPreview({ busy, error, flowCount, preview, readiness, onJump, onStart }: Props) {
   const canStart = readiness.environment && readiness.mission && !busy;
   return (
     <section className="setup-preview run-receipt">
@@ -21,7 +22,7 @@ export function PreRunDogfoodPreview({ busy, error, flowCount, preview, readines
         </div>
         <span className={`receipt-state ${canStart ? "ready" : "missing"}`}>{canStart ? "Ready" : "Missing input"}</span>
       </div>
-      <ReceiptChecklist readiness={readiness} />
+      <ReceiptChecklist onJump={onJump} readiness={readiness} />
       <dl className="preview-grid compact">
         <dt>Environment</dt>
         <dd>{preview.environment}</dd>
@@ -43,19 +44,21 @@ export function PreRunDogfoodPreview({ busy, error, flowCount, preview, readines
   );
 }
 
-function ReceiptChecklist({ readiness }: { readiness: SetupReadiness }) {
-  const items = [
-    ["Change context", readiness.change],
-    ["Environment URL", readiness.environment],
-    ["Agent mission", readiness.mission],
-    ["Report contract", readiness.report],
-  ] as const;
+function ReceiptChecklist({ onJump, readiness }: { onJump?: (index: number) => void; readiness: SetupReadiness }) {
+  const items: { key: SetupStepKey; label: string; ready: boolean; step: number }[] = [
+    { key: "change", label: "Change context", ready: readiness.change, step: 0 },
+    { key: "environment", label: "System environment", ready: readiness.environment, step: 1 },
+    { key: "mission", label: "Agent mission", ready: readiness.mission, step: 2 },
+    { key: "report", label: "Report contract", ready: readiness.report, step: 4 },
+  ];
   return (
     <ul className="receipt-checklist">
-      {items.map(([label, ready]) => (
-        <li className={ready ? "ready" : "missing"} key={label}>
-          <span>{ready ? "✓" : "!"}</span>
-          {label}
+      {items.map((item) => (
+        <li className={item.ready ? "ready" : "missing"} key={item.key}>
+          <span>{item.ready ? "✓" : "!"}</span>
+          <button disabled={!onJump || item.ready} type="button" onClick={() => onJump?.(item.step)}>
+            {item.ready ? item.label : `Fix ${item.label.toLowerCase()}`}
+          </button>
         </li>
       ))}
     </ul>

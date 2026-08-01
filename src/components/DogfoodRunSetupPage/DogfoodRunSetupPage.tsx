@@ -11,20 +11,26 @@ import { selectedEnvironmentKey } from "./dogfoodEnvironment";
 import { buildDogfoodFlow, createInitialDogfoodSetup, deriveDogfoodPreview, validateDogfoodSetup } from "./dogfoodSetup";
 import type { DogfoodSetupState } from "./dogfoodSetup";
 import { loadEnvironmentPrompts } from "./environmentPreferences";
+import { SetupStepper, WizardControls, clampStep, setupReadiness, setupSteps } from "./dogfoodRunSetupSteps";
+import type { SetupStepKey } from "./dogfoodRunSetupSteps";
 import "./dogfood-run-setup.css";
 
 interface Props {
+  activeStepIndex?: number;
   initialState?: DogfoodSetupState;
   existingFlows?: Flow[];
   onStarted: (run: Run, flow: Flow) => Promise<void> | void;
 }
 
-export function DogfoodRunSetupPage({ existingFlows = [], initialState, onStarted }: Props) {
+export function DogfoodRunSetupPage({ activeStepIndex = 0, existingFlows = [], initialState, onStarted }: Props) {
   const [state, setState] = useState<DogfoodSetupState>(() => initialState ?? createInitialDogfoodSetup());
+  const [activeStep, setActiveStep] = useState(() => clampStep(activeStepIndex));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const preview = useMemo(() => deriveDogfoodPreview(state), [state]);
   const readiness = setupReadiness(state, preview.blocks.length);
+  const steps = setupSteps(readiness);
+  const step = steps[activeStep];
 
   useEffect(() => {
     if (initialState) return;
@@ -39,9 +45,7 @@ export function DogfoodRunSetupPage({ existingFlows = [], initialState, onStarte
     return () => { active = false; };
   }, [initialState]);
 
-  const update = (patch: Partial<DogfoodSetupState>) => {
-    setState((current) => ({ ...current, ...patch }));
-  };
+  const update = (patch: Partial<DogfoodSetupState>) => setState((current) => ({ ...current, ...patch }));
 
   const submit = async () => {
     setBusy(true);
@@ -56,6 +60,7 @@ export function DogfoodRunSetupPage({ existingFlows = [], initialState, onStarte
       for (const flowId of flowIds) runs.push(await api.startRun(flowId, environmentKey));
       await onStarted(runs[0], flow);
       setState(createInitialDogfoodSetup());
+      setActiveStep(0);
     } catch (error_) {
       setError(error_ instanceof Error ? error_.message : String(error_));
     } finally {
@@ -64,61 +69,31 @@ export function DogfoodRunSetupPage({ existingFlows = [], initialState, onStarte
   };
 
   return (
-    <div className="dogfood-setup redesigned">
-      <SetupStepper readiness={readiness} />
-      <div className="setup-fields setup-flow">
-        <ChangeContextSetup state={state} onChange={update} />
-        <IntegratedEnvironmentSetup state={state} onChange={update} />
-        <DogfoodFlowGoalSetup state={state} onChange={update} />
-        <FlowBundleSetup flows={existingFlows} state={state} onChange={update} />
-        <DogfoodReportContractSetup state={state} onChange={update} />
-      </div>
+    <div className="dogfood-setup redesigned guided">
+      <SetupStepper activeStep={activeStep} onSelect={setActiveStep} steps={steps} />
+      <section className="setup-wizard-panel" aria-labelledby="setup-step-title">
+        <div className="wizard-header">
+          <p className="eyebrow">Step {activeStep + 1} of {steps.length}</p>
+          <h2 id="setup-step-title">{step.title}</h2>
+          <p>{step.description}</p>
+        </div>
+        <div className="setup-fields setup-flow">{renderStep(step.key, state, update, existingFlows)}</div>
+        <WizardControls activeStep={activeStep} canContinue={step.ready || !step.required} onStepChange={setActiveStep} stepCount={steps.length} />
+      </section>
       <div className="setup-summary receipt-rail">
-        <PreRunDogfoodPreview busy={busy} error={error} flowCount={state.selectedExistingFlowIds.length + 1} preview={preview} readiness={readiness} onStart={submit} />
+        <PreRunDogfoodPreview busy={busy} error={error} flowCount={state.selectedExistingFlowIds.length + 1} preview={preview} readiness={readiness} onStart={submit} onJump={setActiveStep} />
       </div>
     </div>
   );
 }
 
-export interface SetupReadiness {
-  change: boolean;
-  environment: boolean;
-  mission: boolean;
-  report: boolean;
-}
-
-function setupReadiness(state: DogfoodSetupState, reportBlocks: number): SetupReadiness {
-  return {
-    change: Boolean(state.changeRef.trim() || state.changeSummary.trim() || state.changeKind === "manual_check"),
-    environment: state.environments.some((environment) => environment.id === state.selectedEnvironment && environment.name.trim() && environment.initialPrompt.trim()),
-    mission: Boolean(state.goal.trim()),
-    report: reportBlocks > 0,
-  };
-}
-
-function SetupStepper({ readiness }: { readiness: SetupReadiness }) {
-  const steps = [
-    { key: "change", label: "Change", ready: readiness.change },
-    { key: "environment", label: "Environment", ready: readiness.environment },
-    { key: "mission", label: "Mission", ready: readiness.mission },
-    { key: "flows", label: "Flows", ready: readiness.environment && readiness.mission },
-    { key: "report", label: "Report", ready: readiness.report },
-    { key: "review", label: "Review", ready: readiness.environment && readiness.mission },
-  ];
-
-  return (
-    <ol className="setup-stepper" aria-label="Run setup progress">
-      {steps.map((step, index) => (
-        <li className={step.ready ? "done" : index === firstIncomplete(steps) ? "active" : "pending"} key={step.key}>
-          <span>{step.ready ? "✓" : index + 1}</span>
-          <strong>{step.label}</strong>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
-function firstIncomplete(steps: { ready: boolean }[]) {
-  const index = steps.findIndex((step) => !step.ready);
-  return index === -1 ? steps.length - 1 : index;
+function renderStep(key: SetupStepKey, state: DogfoodSetupState, onChange: (patch: Partial<DogfoodSetupState>) => void, flows: Flow[]) {
+  switch (key) {
+    case "change": return <ChangeContextSetup state={state} onChange={onChange} />;
+    case "environment": return <IntegratedEnvironmentSetup state={state} onChange={onChange} />;
+    case "mission": return <DogfoodFlowGoalSetup state={state} onChange={onChange} />;
+    case "flows": return <FlowBundleSetup flows={flows} state={state} onChange={onChange} />;
+    case "report": return <DogfoodReportContractSetup state={state} onChange={onChange} />;
+    case "review": return <div className="setup-card review-step"><p className="eyebrow">Review</p><h2>Use the receipt to start the run</h2><p>The right rail is the final receipt. It shows missing fields, selected environment, Flow bundle count, Report questions, and expected evidence before runtime starts.</p></div>;
+  }
 }

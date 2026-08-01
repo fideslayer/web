@@ -12,6 +12,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {
+    activeStepIndex: 2,
     initialState: {
       ...initialDogfoodSetup,
       changeRef: "PR #42",
