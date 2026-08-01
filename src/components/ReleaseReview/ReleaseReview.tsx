@@ -1,4 +1,4 @@
-import type { Flow, Run } from "../../api";
+import type { Flow, ReleaseCheck, Run } from "../../api";
 import { APP_PATHS } from "../../app/paths";
 import "./release-review.css";
 export interface ReleaseQuestion {
@@ -7,8 +7,9 @@ export interface ReleaseQuestion {
   detail: string;
   action: string;
 }
-export function ReleaseReview({ flows, runs }: { flows: Flow[]; runs: Run[] }) {
-  const visibleRuns = runs.filter((run) => !run.archived_at);
+export function ReleaseReview({ flows, releaseChecks, runs }: { flows: Flow[]; releaseChecks: ReleaseCheck[]; runs: Run[] }) {
+  const releaseCheck = releaseChecks[0] ?? null;
+  const visibleRuns = runs.filter((run) => !run.archived_at && (!releaseCheck || releaseCheck.run_ids.includes(run.id)));
   const rows = visibleRuns.map((run) => toRow(run, flows.find((flow) => flow.id === run.flow_id)));
   const questions = questionCards(rows);
   const reportState = releaseReportState(rows, questions);
@@ -21,10 +22,15 @@ export function ReleaseReview({ flows, runs }: { flows: Flow[]; runs: Run[] }) {
         <div>
           <p className="eyebrow">Release Review</p>
           <h1>Release report</h1>
-          <p className="muted">One report page for the current environment run set; the human decides what to ship.</p>
+          <p className="muted">Release check report for one change and environment; the human decides what to ship.</p>
         </div>
         <span className={`release-verdict ${reportState.toLowerCase().replaceAll(" ", "-")}`}>{reportState}</span>
       </header>
+      <section className="release-check-card">
+        <p className="eyebrow">Release check</p>
+        <strong>{releaseCheck ? releaseCheckTitle(releaseCheck) : "Projected from active runs"}</strong>
+        <span>{releaseCheck ? `${releaseCheck.environment_key} · ${releaseCheck.flow_ids.length} flows · ${releaseCheck.run_ids.length} runs` : "Create a Release Check to persist this Run Set."}</span>
+      </section>
       <div className="release-grid">
         <section className="decision-card">
           <p className="eyebrow">Report summary</p>
@@ -34,7 +40,6 @@ export function ReleaseReview({ flows, runs }: { flows: Flow[]; runs: Run[] }) {
           </div>
           <p>{reportReason(reportState, passed, rows.length, blockers, questions.length)}</p>
         </section>
-
         <section className="release-summary-card">
           <SummaryMetric label="Flow coverage" value={`${passed}/${rows.length || 0} passed`} />
           <SummaryMetric label="Blockers" value={`${blockers} blocking`} />
@@ -134,9 +139,12 @@ function averageConfidence(rows: CoverageRow[]) {
 function artifactCount(rows: CoverageRow[]) {
   return rows.reduce((sum, row) => sum + row.artifacts, 0);
 }
-
 function reportReason(reportState: string, passed: number, total: number, blockers: number, questions: number) {
   if (reportState === "REPORT READY") return "Required flows produced report evidence for a human to review.";
   if (reportState === "BLOCKERS FOUND") return `${blockers} blocking issue is present in the report.`;
   return `${passed}/${total} flows passed; ${questions} open question cards need human review.`;
+}
+function releaseCheckTitle(check: ReleaseCheck) {
+  const summary = check.change_context.summary;
+  return typeof summary === "string" && summary.trim() ? summary : check.id;
 }

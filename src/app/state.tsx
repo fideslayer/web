@@ -2,13 +2,14 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import type { ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { api } from "../api";
-import type { Flow, Run, Schedule } from "../api";
+import type { Flow, ReleaseCheck, Run, Schedule } from "../api";
 import { useThemeMode } from "../theme";
 import { APP_PATHS } from "./paths";
 
 type AppState = {
   error: string | null;
   flows: Flow[];
+  releaseChecks: ReleaseCheck[];
   refresh: () => Promise<void>;
   runs: Run[];
   schedules: Schedule[];
@@ -25,6 +26,7 @@ const AppStateContext = createContext<AppState | null>(null);
 
 export function AppStateProvider({ children }: { children: ReactNode }) {
   const [flows, setFlows] = useState<Flow[]>([]);
+  const [releaseChecks, setReleaseChecks] = useState<ReleaseCheck[]>([]);
   const [runs, setRuns] = useState<Run[]>([]);
   const [schedules, setSchedules] = useState<Schedule[]>([]);
   const [showArchivedRuns, setShowArchivedRuns] = useState(false);
@@ -34,8 +36,14 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
 
   const refresh = useCallback(async () => {
     try {
-      const [f, r, s] = await Promise.all([api.listFlows(), api.listRuns(), api.listSchedules()]);
+      const [f, checks, r, s] = await Promise.all([
+        api.listFlows(),
+        api.listReleaseChecks(),
+        api.listRuns(),
+        api.listSchedules(),
+      ]);
       setFlows(f);
+      setReleaseChecks(checks);
       setRuns(r);
       setSchedules(s);
       setError(null);
@@ -72,6 +80,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const value = useMemo<AppState>(() => ({
     error,
     flows,
+    releaseChecks,
     refresh,
     runs,
     schedules,
@@ -85,6 +94,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   }), [
     error,
     flows,
+    releaseChecks,
     refresh,
     runs,
     schedules,

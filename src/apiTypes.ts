@@ -13,6 +13,10 @@ export type EnvironmentRuntime = "docker" | "kubernetes";
 export interface FlowEnvironment { access_policy?: SystemAccessPolicy | null; initial_prompt: string; runtime?: EnvironmentRuntime; system_name?: string | null; }
 export interface EnvironmentSettings { environments: Record<string, FlowEnvironment>; }
 
+export type ReleaseCheckStatus = "pending" | "running" | "blocked" | "failed" | "ready";
+
+export interface ReleaseCheck { id: string; change_context: Record<string, unknown>; environment_key: string; flow_ids: string[]; run_ids: string[]; status: ReleaseCheckStatus; created_at: string; updated_at: string; }
+
 export interface Flow {
   id: string;
   name: string;

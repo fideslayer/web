@@ -3,6 +3,7 @@
   gap: 1rem;
 }
 .release-hero,
+.release-check-card,
 .release-grid,
 .flow-coverage-card,
 .release-side-rail > section {
@@ -16,6 +17,14 @@
   display: flex;
   justify-content: space-between;
   padding: 1.5rem;
+}
+.release-check-card {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem 1.25rem;
+}
+.release-check-card span {
+  color: var(--muted);
 }
 .release-hero h1,
 .decision-card h2,

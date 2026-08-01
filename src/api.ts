@@ -1,5 +1,5 @@
-export type { EnvironmentSettings, Evidence, Flow, Run, RunProgressItem, Schedule } from "./apiTypes";
-import type { EnvironmentSettings, Evidence, Flow, Run, Schedule } from "./apiTypes";
+export type { EnvironmentSettings, Evidence, Flow, ReleaseCheck, Run, RunProgressItem, Schedule } from "./apiTypes";
+import type { EnvironmentSettings, Evidence, Flow, ReleaseCheck, Run, Schedule } from "./apiTypes";
 
 const API_BASE_URL =
   (typeof window !== "undefined" && (window as Window & { __API_BASE_URL__?: string }).__API_BASE_URL__) || "";
@@ -68,6 +68,14 @@ export const api = {
   resumeSchedule: (scheduleId: string) => request<Schedule>(`/api/schedules/${scheduleId}/resume`, { method: "POST" }),
 
   listRuns: () => request<Run[]>("/api/runs"),
+
+  listReleaseChecks: () => request<ReleaseCheck[]>("/api/release-checks"),
+
+  createReleaseCheck: (check: Pick<ReleaseCheck, "change_context" | "environment_key" | "flow_ids">) =>
+    request<ReleaseCheck>("/api/release-checks", {
+      method: "POST",
+      body: JSON.stringify(check),
+    }),
 
   getEvidence: (runId: string) => request<Evidence>(`/api/runs/${runId}/evidence`),
 
