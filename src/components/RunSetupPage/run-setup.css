@@ -179,6 +179,12 @@
 .preview-grid.compact { grid-template-columns: 100px minmax(0, 1fr); }
 .receipt-section { border-top: 1px solid var(--border); padding-top: 12px; }
 .start-run-button { font-size: 14px; font-weight: 800; width: 100%; }
+.receipt-footnote {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+  margin: -6px 0 0;
+}
 .run-phases {
   background: var(--app-bg);
   border: 1px solid var(--border);

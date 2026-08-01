@@ -17,7 +17,7 @@ export function PreRunPreview({ busy, error, flowCount, preview, readiness, onJu
     <section className="setup-preview run-receipt">
       <div className="receipt-header">
         <div>
-          <p className="eyebrow">Run receipt</p>
+          <p className="eyebrow">Run receipt · Release Check report</p>
           <h2>Ready to start?</h2>
         </div>
         <span className={`receipt-state ${canStart ? "ready" : "missing"}`}>{canStart ? "Ready" : "Missing input"}</span>
@@ -43,6 +43,7 @@ export function PreRunPreview({ busy, error, flowCount, preview, readiness, onJu
       <button className="start-run-button" disabled={!canStart} type="button" onClick={onStart}>
         {busy ? "Starting run…" : "Start run"}
       </button>
+      <p className="receipt-footnote">Creates a Release Check report for this Flow bundle after the Runs start.</p>
       <RunPhases />
     </section>
   );

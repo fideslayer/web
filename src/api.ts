@@ -96,7 +96,7 @@ export const api = {
 
   listReleaseChecks: () => requestApi<ReleaseCheck[]>("/release-checks"),
 
-  createReleaseCheck: (check: Pick<ReleaseCheck, "change_context" | "environment_key" | "flow_ids">) =>
+  createReleaseCheck: (check: Pick<ReleaseCheck, "change_context" | "environment_key" | "flow_ids"> & { run_ids?: string[] }) =>
     requestApi<ReleaseCheck>("/release-checks", {
       method: "POST",
       body: JSON.stringify(check),

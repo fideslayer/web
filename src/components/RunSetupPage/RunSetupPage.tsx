@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { api } from "../../api";
-import type { Flow, Run } from "../../api";
+import type { Flow, ReleaseCheck, Run } from "../../api";
 import { ChangeContextSetup } from "./ChangeContextSetup";
 import { FlowGoalSetup } from "./FlowGoalSetup";
 import { ReportContractSetup } from "./ReportContractSetup";
@@ -9,6 +9,7 @@ import { FlowBundleSetup } from "./FlowBundleSetup";
 import { PreRunPreview } from "./PreRunPreview";
 import { selectedEnvironmentKey, systemName } from "./runEnvironment";
 import { buildRunFlow, createInitialRunSetup, deriveRunPreview, validateRunSetup } from "./runSetup";
+import { buildReleaseCheckContext } from "./runSetupReleaseCheck";
 import type { RunSetupState } from "./runSetup";
 import { loadEnvironmentPrompts } from "./environmentPreferences";
 import { SetupStepper, WizardControls, clampStep, setupReadiness, setupSteps } from "./runSetupSteps";
@@ -19,7 +20,7 @@ interface Props {
   activeStepIndex?: number;
   initialState?: RunSetupState;
   existingFlows?: Flow[];
-  onStarted: (run: Run, flow: Flow) => Promise<void> | void;
+  onStarted: (run: Run, flow: Flow, releaseCheck: ReleaseCheck) => Promise<void> | void;
 }
 
 export function RunSetupPage({ activeStepIndex = 0, existingFlows = [], initialState, onStarted }: Props) {
@@ -59,7 +60,13 @@ export function RunSetupPage({ activeStepIndex = 0, existingFlows = [], initialS
       const flowIds = [flow.id, ...state.selectedExistingFlowIds];
       const runs = [];
       for (const flowId of flowIds) runs.push(await api.startRun(flowId, environmentKey));
-      await onStarted(runs[0], flow);
+      const releaseCheck = await api.createReleaseCheck({
+        change_context: buildReleaseCheckContext(state),
+        environment_key: environmentKey,
+        flow_ids: flowIds,
+        run_ids: runs.map((run) => run.id),
+      });
+      await onStarted(runs[0], flow, releaseCheck);
       setState(createInitialRunSetup());
       setActiveStep(0);
     } catch (error_) {

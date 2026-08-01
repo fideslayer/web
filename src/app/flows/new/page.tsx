@@ -1,8 +1,11 @@
 import { RunSetupPage } from "../../../components/RunSetupPage";
+import { APP_PATHS } from "../../paths";
 import { useAppState } from "../../state";
+import { useNavigate } from "react-router-dom";
 
 export function NewFlowPage() {
-  const { flows, refresh, selectRun } = useAppState();
+  const { flows, refresh } = useAppState();
+  const navigate = useNavigate();
   return (
     <section className="new-flow-page">
       <div className="page-header">
@@ -14,9 +17,9 @@ export function NewFlowPage() {
       </div>
       <RunSetupPage
         existingFlows={flows}
-        onStarted={async (run) => {
-          selectRun(run.id);
+        onStarted={async () => {
           await refresh();
+          void navigate(APP_PATHS.releaseReview);
         }}
       />
     </section>
