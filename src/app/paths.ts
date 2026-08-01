@@ -5,5 +5,6 @@ export const APP_PATHS = {
   settings: "/settings",
   userSettings: "/user-settings",
   environments: "/environments",
+  releaseReview: "/release-review",
   run: (runId: string) => `/runs/${encodeURIComponent(runId)}`,
 } as const;

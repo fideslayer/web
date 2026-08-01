@@ -123,7 +123,7 @@ try {
     await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(body) });
   });
 
-  const routes = ["/", "/flows/new", `/runs/${run.id}`, "/settings", "/user-settings", "/environments", "/schedules"];
+  const routes = ["/", "/flows/new", `/runs/${run.id}`, "/settings", "/user-settings", "/environments", "/release-review", "/schedules"];
   const failures = [];
   for (const route of routes) {
     await page.goto(`${baseUrl}${route}`, { waitUntil: "load" });

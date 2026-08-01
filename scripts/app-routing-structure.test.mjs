@@ -156,6 +156,28 @@ test("run result context uses run setup receipt metadata", () => {
   assert.match(result, /run\.environment_key/, "environment key should be the fallback before raw site URL");
 });
 
+test("release review summarizes a run set for the human decision owner", () => {
+  assertFile("app/release-review/page.tsx");
+  assertFile("components/ReleaseReview/ReleaseReview.tsx");
+
+  const paths = read("app/paths.ts");
+  const router = read("app/router.tsx");
+  const layout = read("app/layout.tsx");
+  const releaseReview = read("components/ReleaseReview/ReleaseReview.tsx");
+  const stories = read("components/ReleaseReview/ReleaseReview.stories.tsx");
+  const surface = `${releaseReview}\n${stories}`;
+
+  assert.match(paths, /releaseReview: "\/release-review"/, "release review should have a stable product route");
+  assert.match(router, /path: "release-review"/, "router should expose release review");
+  assert.match(layout, />\s*Release review\s*</, "sidebar should expose the release decision surface");
+  assert.match(surface, /Human decision/, "release review should lead with the human decision surface");
+  assert.match(surface, /GO|NO-GO/, "release review should expose Go\/No-Go recommendation copy");
+  assert.match(surface, /question-card/, "release gaps should become question cards");
+  assert.match(surface, /Evidence bundle/, "release review should make evidence retrievable");
+  assert.match(surface, /Dev logs hidden by default/, "runtime logs should stay hidden by default");
+  assert.doesNotMatch(surface, /Kubernetes logs|container logs|docker logs/i, "release review should not lead with runtime log details");
+});
+
 test("root App delegates routing instead of branching on pathname", () => {
   const app = read("App.tsx");
   assert.match(app, /RouterProvider/, "App should render the router provider");

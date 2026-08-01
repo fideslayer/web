@@ -7,6 +7,7 @@ import { SchedulesPage } from "./schedules/page";
 import { SettingsPageRoute } from "./settings/page";
 import { UserSettingsPageRoute } from "./user-settings/page";
 import { EnvironmentsPage } from "./environments/page";
+import { ReleaseReviewPage } from "./release-review/page";
 
 export const router = createBrowserRouter([
   {
@@ -19,6 +20,7 @@ export const router = createBrowserRouter([
       { path: "settings", element: <SettingsPageRoute /> },
       { path: "user-settings", element: <UserSettingsPageRoute /> },
       { path: "environments", element: <EnvironmentsPage /> },
+      { path: "release-review", element: <ReleaseReviewPage /> },
       { path: "schedules", element: <SchedulesPage /> },
     ],
   },

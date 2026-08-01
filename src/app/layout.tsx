@@ -26,6 +26,7 @@ function AppShell() {
   const isSettingsPage = Boolean(useMatch(APP_PATHS.settings));
   const isUserSettingsPage = Boolean(useMatch(APP_PATHS.userSettings));
   const isEnvironmentsPage = Boolean(useMatch(APP_PATHS.environments));
+  const isReleaseReviewPage = Boolean(useMatch(APP_PATHS.releaseReview));
   const isSchedulesPage = Boolean(useMatch(APP_PATHS.schedules));
 
   return (
@@ -47,6 +48,9 @@ function AppShell() {
         </Link>
         <Link to={APP_PATHS.environments} className={`settings-link ${isEnvironmentsPage ? "active" : ""}`}>
           Systems
+        </Link>
+        <Link to={APP_PATHS.releaseReview} className={`settings-link ${isReleaseReviewPage ? "active" : ""}`}>
+          Release review
         </Link>
         <Link to={APP_PATHS.schedules} className={`settings-link ${isSchedulesPage ? "active" : ""}`}>
           Schedules
