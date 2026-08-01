@@ -5,37 +5,14 @@ import { SettingsPage } from "./SettingsPage";
 const meta = {
   title: "Components/SettingsPage",
   component: SettingsPage,
-  args: {
-    onThemeChange: () => undefined,
-  },
 } satisfies Meta<typeof SettingsPage>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Dark: Story = {
-  args: {
-    theme: "dark",
-  },
-};
-
-export const Light: Story = {
-  args: {
-    theme: "light",
-  },
-};
-
-export const DevModeEnabled: Story = {
-  args: {
-    initialDevMode: true,
-    theme: "dark",
-  },
-};
+export const WorkspaceSettings: Story = {};
 
 export const EnvironmentValidationError: Story = {
-  args: {
-    theme: "dark",
-  },
   render: () => (
     <section className="settings-page" aria-label="Environment validation error preview">
       <EnvironmentSettings
@@ -51,9 +28,6 @@ export const EnvironmentValidationError: Story = {
 };
 
 export const EnvironmentCreateModal: Story = {
-  args: {
-    theme: "dark",
-  },
   render: () => (
     <section className="settings-page" aria-label="Environment create modal preview">
       <EnvironmentSettings

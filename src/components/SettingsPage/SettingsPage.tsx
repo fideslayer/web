@@ -1,33 +1,27 @@
-import type { ThemeMode } from "../../theme";
-import { DevModePreference } from "./DevModePreference";
-import { ThemeToggle } from "../ThemeToggle";
+import { APP_PATHS } from "../../app/paths";
 import "./settings-page.css";
 
-export function SettingsPage({ initialDevMode, theme, onThemeChange }: {
-  initialDevMode?: boolean;
-  theme: ThemeMode;
-  onThemeChange: (theme: ThemeMode) => void;
-}) {
+export function SettingsPage() {
   return (
     <section className="settings-page" aria-labelledby="settings-title">
       <div className="page-header">
-        <p className="eyebrow">Settings</p>
+        <p className="eyebrow">Workspace settings</p>
         <h2 id="settings-title">Workspace preferences</h2>
-        <p className="muted">Manage review workspace preferences away from the run navigation.</p>
+        <p className="muted">Manage shared workspace configuration separately from user preferences.</p>
       </div>
-      <div className="settings-card">
+      <div className="settings-card settings-link-card">
         <div>
-          <h3>Appearance</h3>
-          <p className="muted">Choose the color theme used across Flow Check on this device.</p>
+          <h3>Systems and environments</h3>
+          <p className="muted">Shared system targets, environment prompts, and runtime choices used by every run.</p>
         </div>
-        <ThemeToggle theme={theme} onThemeChange={onThemeChange} />
+        <a className="use-in-run-link" href={APP_PATHS.environments}>Manage systems</a>
       </div>
-      <div className="settings-card">
+      <div className="settings-card settings-link-card">
         <div>
-          <h3>User settings</h3>
-          <p className="muted">Control device-specific review preferences for this user.</p>
+          <h3>Schedules</h3>
+          <p className="muted">Workspace-owned recurring checks and release-review automation.</p>
         </div>
-        <DevModePreference initialDevMode={initialDevMode} />
+        <a className="use-in-run-link" href={APP_PATHS.schedules}>Manage schedules</a>
       </div>
     </section>
   );

@@ -23,6 +23,12 @@
   max-width: 360px;
 }
 
+.settings-link-card {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
 .settings-toggle-card {
   align-items: center;
   border: 1px solid var(--border);

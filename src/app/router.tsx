@@ -5,6 +5,7 @@ import { NewFlowPage } from "./flows/new/page";
 import { RunDetailPage } from "./runs/[runId]/page";
 import { SchedulesPage } from "./schedules/page";
 import { SettingsPageRoute } from "./settings/page";
+import { UserSettingsPageRoute } from "./user-settings/page";
 import { EnvironmentsPage } from "./environments/page";
 
 export const router = createBrowserRouter([
@@ -16,6 +17,7 @@ export const router = createBrowserRouter([
       { path: "flows/new", element: <NewFlowPage /> },
       { path: "runs/:runId", element: <RunDetailPage /> },
       { path: "settings", element: <SettingsPageRoute /> },
+      { path: "user-settings", element: <UserSettingsPageRoute /> },
       { path: "environments", element: <EnvironmentsPage /> },
       { path: "schedules", element: <SchedulesPage /> },
     ],
