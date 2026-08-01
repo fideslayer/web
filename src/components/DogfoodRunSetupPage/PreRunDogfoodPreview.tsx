@@ -30,6 +30,8 @@ export function PreRunDogfoodPreview({ busy, error, flowCount, preview, readines
         <dd>{preview.mission}</dd>
         <dt>Flows</dt>
         <dd>{flowCount}</dd>
+        <dt>Access</dt>
+        <dd>System policy</dd>
         <dt>Agents</dt>
         <dd>{preview.agentCount ?? "Default"}</dd>
       </dl>

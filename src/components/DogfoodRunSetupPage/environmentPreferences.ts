@@ -1,5 +1,5 @@
 import { api } from "../../api";
-import type { EnvironmentSettings } from "../../api";
+import type { EnvironmentSettings, SystemAccessPolicy } from "../../api";
 import { LOCAL_STORAGE_KEYS } from "../../localStorageKeys";
 import { environmentMap, type EnvironmentPromptDraft } from "./dogfoodEnvironment";
 
@@ -18,6 +18,24 @@ export const defaultEnvironmentPrompts: EnvironmentPromptDraft[] = [
   },
 ];
 
+export const defaultSystemAccessPolicy: SystemAccessPolicy = {
+  workspace_id: "default",
+  grants: {
+    view_system: roleGrants(["admin", "editor", "runner", "viewer"]),
+    edit_system: roleGrants(["admin", "editor"]),
+    manage_environments: roleGrants(["admin", "editor"]),
+    create_flow: roleGrants(["admin", "editor"]),
+    edit_flow: roleGrants(["admin", "editor"]),
+    trigger_run: roleGrants(["admin", "editor", "runner"]),
+    view_report: roleGrants(["admin", "editor", "runner", "viewer"]),
+    manage_access: roleGrants(["admin"]),
+  },
+};
+
+function roleGrants(roles: string[]) {
+  return roles.map((role) => ({ required: { system_role: role } }));
+}
+
 function normalizeEnvironmentPrompts(environments: EnvironmentPromptDraft[]) {
   const normalized = environments
     .map((environment, index) => ({
@@ -25,6 +43,7 @@ function normalizeEnvironmentPrompts(environments: EnvironmentPromptDraft[]) {
       systemName: environment.systemName?.trim() || "Primary website",
       name: environment.name.trim(),
       initialPrompt: environment.initialPrompt.trim(),
+      accessPolicy: environment.accessPolicy ?? defaultSystemAccessPolicy,
     }))
     .filter((environment) => environment.name || environment.initialPrompt);
   return normalized.length > 0 ? normalized : defaultEnvironmentPrompts;
@@ -72,6 +91,7 @@ function settingsToDrafts(settings: EnvironmentSettings) {
     systemName: environment.system_name?.trim() || "Primary website",
     name,
     initialPrompt: environment.initial_prompt,
+    accessPolicy: environment.access_policy ?? defaultSystemAccessPolicy,
   }));
   return normalizeEnvironmentPrompts(drafts);
 }

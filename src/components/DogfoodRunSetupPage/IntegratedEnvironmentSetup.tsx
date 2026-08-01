@@ -31,6 +31,7 @@ export function IntegratedEnvironmentSetup({ state, onChange }: Props) {
         <div className="selected-environment-preview">
           <strong>{selected.systemName?.trim() || "Primary website"}</strong>
           <span>{selected.name.trim() || "Unnamed environment"}</span>
+          <span>Access follows the System policy.</span>
           <span>Runs always use Kubernetes.</span>
           <p>{selected.initialPrompt.trim() || "Missing initial prompt"}</p>
         </div>

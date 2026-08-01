@@ -125,6 +125,10 @@
   min-width: 0;
 }
 
+.environment-card-heading .secondary-button {
+  white-space: nowrap;
+}
+
 .environment-card-heading > *,
 .environment-row-header > *,
 .environment-save-bar > *,
@@ -192,7 +196,8 @@
 }
 
 .environment-prompt-preview,
-.selected-environment-receipt {
+.selected-environment-receipt,
+.system-access-summary {
   background: rgba(148, 163, 184, 0.08);
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -204,7 +209,8 @@
 }
 
 .environment-prompt-preview > *,
-.selected-environment-receipt > * {
+.selected-environment-receipt > *,
+.system-access-summary > * {
   min-width: 0;
   overflow-wrap: anywhere;
 }
@@ -214,6 +220,26 @@
   font-size: 12px;
   font-weight: 800;
   text-transform: uppercase;
+}
+
+.system-access-summary {
+  gap: 8px;
+}
+
+.system-access-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.access-chip {
+  background: rgba(59, 130, 246, 0.14);
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 6px 10px;
 }
 
 .environment-run-impact {

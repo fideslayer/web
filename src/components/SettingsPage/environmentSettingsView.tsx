@@ -1,6 +1,7 @@
 import type { EnvironmentPromptDraft } from "../DogfoodRunSetupPage/dogfoodEnvironment";
 import { extractFirstUrl } from "./environmentSettingsHelpers";
 import { EnvironmentRow } from "./EnvironmentRow";
+import { SystemAccessSummary } from "./SystemAccessSummary";
 import { systemGroups } from "./environmentSystemGroups";
 
 interface EnvironmentEditorProps {
@@ -70,8 +71,9 @@ export function EnvironmentEditor({
             <div className="system-card-header">
               <span className="summary-label">System</span>
               <strong>{group.systemName}</strong>
-              <span className="muted">{group.environments.length} environments · flows run inside these targets</span>
+              <span className="muted">{group.environments.length} environments · Attribute access controls view/run/edit/access</span>
             </div>
+            <SystemAccessSummary environment={group.environments[0]?.environment} />
             {group.environments.map(({ environment, index }) => (
               <EnvironmentRow
                 environment={environment}

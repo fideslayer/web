@@ -60,6 +60,20 @@ test("environment management page explains impact and keeps save actions clear",
   assert.match(environmentSurface, /Use in run setup/, "page should connect management back to the run setup chooser");
 });
 
+test("systems expose an attribute-based access model for shared ownership", () => {
+  const apiTypes = read("apiTypes.ts");
+  const preferences = read("components/DogfoodRunSetupPage/environmentPreferences.ts");
+  const accessSummary = read("components/SettingsPage/SystemAccessSummary.tsx");
+  const environmentSettingsView = read("components/SettingsPage/environmentSettingsView.tsx");
+  const surface = `${apiTypes}\n${preferences}\n${accessSummary}\n${environmentSettingsView}`;
+
+  assert.match(surface, /SystemAccessPolicy/, "system environments should carry an access policy contract");
+  assert.match(surface, /manage_access/, "policy should distinguish access administration from editing");
+  assert.match(surface, /trigger_run/, "policy should allow users who can run without necessarily editing");
+  assert.match(surface, /system_role/, "default policy should be attribute-based, not single-user ownership");
+  assert.match(surface, /Attribute access controls view\/run\/edit\/access/, "system cards should make access visible");
+});
+
 test("mobile app layout stacks sidebar above route content", () => {
   const styles = read("styles.css");
 

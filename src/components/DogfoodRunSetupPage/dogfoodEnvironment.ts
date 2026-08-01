@@ -1,8 +1,11 @@
+import type { SystemAccessPolicy } from "../../systemAccessTypes";
+
 export interface EnvironmentPromptDraft {
   id: string;
   systemName?: string;
   name: string;
   initialPrompt: string;
+  accessPolicy?: SystemAccessPolicy | null;
 }
 
 export interface EnvironmentPromptState {
@@ -30,7 +33,12 @@ export function selectedEnvironment(state: EnvironmentPromptState) {
 export function environmentMap(state: EnvironmentPromptState) {
   return Object.fromEntries(
     state.environments
-      .map((environment) => [environment.name.trim(), { initial_prompt: environment.initialPrompt.trim(), runtime: "kubernetes", system_name: environment.systemName?.trim() || undefined }] as const)
+      .map((environment) => [environment.name.trim(), {
+        access_policy: environment.accessPolicy ?? undefined,
+        initial_prompt: environment.initialPrompt.trim(),
+        runtime: "kubernetes",
+        system_name: environment.systemName?.trim() || undefined,
+      }] as const)
       .filter(([name, environment]) => name && environment.initial_prompt),
   );
 }
