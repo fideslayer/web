@@ -1,0 +1,49 @@
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  margin: 0;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--app-bg);
+  color: var(--text);
+}
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+pre,
+code,
+a,
+button,
+input,
+select,
+textarea {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  min-height: 100vh;
+  max-width: 100vw;
+}
+aside {
+  min-width: 0;
+  padding: 20px;
+  border-right: 1px solid var(--border);
+  background: var(--panel);
+}
+main {
+  min-width: 0;
+  padding: 24px;
+  overflow-y: auto;
+}

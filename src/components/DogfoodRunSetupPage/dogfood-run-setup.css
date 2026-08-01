@@ -3,6 +3,7 @@
   display: grid;
   gap: 16px;
   grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
+  min-width: 0;
 }
 .setup-stepper {
   background: var(--panel);
@@ -13,6 +14,7 @@
   grid-template-columns: repeat(6, 1fr);
   list-style: none;
   margin: 0;
+  min-width: 0;
   overflow: hidden;
   padding: 0;
 }
@@ -22,7 +24,15 @@
   display: grid;
   gap: 8px;
   min-height: 76px;
+  min-width: 0;
   padding: 14px;
+}
+.setup-stepper strong { overflow-wrap: anywhere; }
+.dogfood-setup.redesigned > *,
+.setup-flow .setup-card,
+.setup-summary,
+.run-receipt {
+  min-width: 0;
 }
 .setup-stepper li:last-child { border-right: 0; }
 .setup-stepper span,
@@ -143,8 +153,8 @@
   padding-left: 20px;
 }
 @media (max-width: 760px) {
-  .dogfood-setup.redesigned { grid-template-columns: 1fr; }
+  .dogfood-setup.redesigned { grid-template-columns: minmax(0, 1fr); }
   .receipt-rail { position: static; }
-  .setup-stepper { grid-template-columns: 1fr; }
+  .setup-stepper { grid-template-columns: minmax(0, 1fr); }
   .setup-stepper li { border-right: 0; border-bottom: 1px solid var(--border); }
 }

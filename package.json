@@ -17,7 +17,8 @@
     "screenshots:components:check": "node scripts/component-screenshots.mjs --check",
     "screenshots:components:coverage": "node scripts/component-screenshot-policy.mjs",
     "test:routes": "node --test scripts/app-routing-structure.test.mjs",
-    "test:screenshot-policy": "node --test scripts/component-screenshot-policy.test.mjs"
+    "test:screenshot-policy": "node --test scripts/component-screenshot-policy.test.mjs",
+    "smoke:mobile-overflow": "node scripts/mobile-overflow-smoke.mjs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

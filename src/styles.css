@@ -1,28 +1,6 @@
+@import "./app-shell.css";
 @import "./components/ReportTemplateEditor/report-template-editor.css";
 
-* {
-  box-sizing: border-box;
-}
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background: var(--app-bg);
-  color: var(--text);
-}
-.layout {
-  display: grid;
-  grid-template-columns: 320px 1fr;
-  min-height: 100vh;
-}
-aside {
-  padding: 20px;
-  border-right: 1px solid var(--border);
-  background: var(--panel);
-}
-main {
-  padding: 24px;
-  overflow-y: auto;
-}
 h1 {
   font-size: 20px;
   margin: 0 0 4px;

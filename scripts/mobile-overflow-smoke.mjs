@@ -1,0 +1,180 @@
+import { spawn } from "node:child_process";
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import playwright from "playwright";
+
+const { chromium } = playwright;
+const repoRoot = fileURLToPath(new URL("../../..", import.meta.url));
+const appRoot = fileURLToPath(new URL("..", import.meta.url));
+const port = 5187;
+const baseUrl = `http://127.0.0.1:${port}`;
+const screenshotDir = await mkdtemp(join(tmpdir(), "startup-mobile-overflow-"));
+const longToken = "super-long-unbroken-mobile-overflow-regression-token-".repeat(10);
+
+const flow = {
+  id: "flow-long",
+  name: `Release readiness flow ${longToken}`,
+  site_url: `https://example.com/${longToken}`,
+  environments: {
+    [`preview-${longToken}`]: {
+      initial_prompt: `Open https://preview.example.com/${longToken} and verify the release-critical path.`,
+      runtime: "kubernetes",
+      system_name: `system-${longToken}`,
+    },
+  },
+  goal: `Verify ${longToken}`,
+  auth_hint: null,
+  success_hint: null,
+  report_template: null,
+  agent_count: 2,
+  agent_roles: ["visual", "runtime"],
+  created_at: "2026-01-01T00:00:00.000Z",
+};
+const run = {
+  id: "run-long",
+  flow_id: flow.id,
+  status: "done",
+  confidence: 0.86,
+  agent_result: 0.82,
+  agent_summary: `Summary ${longToken}`,
+  report: `Report ${longToken}\nhttps://artifact.example.com/${longToken}`,
+  report_answers: { verdict: "pass", reason: longToken },
+  blocked_bucket: null,
+  review_decision: null,
+  review_note: null,
+  created_at: "2026-01-01T00:00:00.000Z",
+  finished_at: "2026-01-01T00:05:00.000Z",
+  reviewed_at: null,
+  archived_at: null,
+  trigger: "manual",
+  schedule_id: null,
+  scheduled_for: null,
+  environment_key: `preview-${longToken}`,
+};
+const schedule = {
+  id: `schedule-${longToken}`,
+  flow_id: flow.id,
+  flow_version: null,
+  environment_key: `preview-${longToken}`,
+  enabled: true,
+  cadence: "weekday_daily",
+  local_time: "09:30",
+  timezone: `Etc/${longToken}`,
+  next_run_at: "2026-01-02T09:30:00.000Z",
+  last_scheduled_run_id: run.id,
+  last_scheduled_run_status: { run: "done" },
+  paused_reason: null,
+  last_occurrence: {
+    schedule_id: `schedule-${longToken}`,
+    scheduled_for: "2026-01-01T09:30:00.000Z",
+    status: { run: "done" },
+    active_run_id: run.id,
+    attempt_count: 1,
+    next_run_at: "2026-01-02T09:30:00.000Z",
+    processed_at: "2026-01-01T09:35:00.000Z",
+  },
+  created_at: "2026-01-01T00:00:00.000Z",
+  updated_at: "2026-01-01T00:00:00.000Z",
+};
+const evidence = {
+  run,
+  logs: [`log ${longToken}`],
+  artifacts: [{ kind: "screenshot", label: `Screenshot ${longToken}`, url: `https://example.com/${longToken}.png` }],
+  artifact_summary: [{ kind: "screenshot", label: `Screenshot ${longToken}`, status: "ready", requirement: "required", url: `https://example.com/${longToken}.png`, reason: null }],
+  artifact_manifest: [],
+  artifact_status: "ready",
+  run_timeline: [{ phase: "report_ready", status: "complete", label: `Ready ${longToken}`, detail: longToken, timestamp: "2026-01-01T00:05:00.000Z" }],
+  run_progress: [
+    { phase: "queued", label: "Queued", detail: longToken, state: "complete", proof: longToken },
+    { phase: "report_ready", label: "Report ready", detail: longToken, state: "complete", proof: longToken },
+  ],
+  trace: { status: "ready", reason: null, run_id: run.id, trace_url: `https://trace.example.com/${longToken}` },
+  comparison: { status: "not_applicable", summary: longToken, changes: [] },
+  parallelism: { status: "pass", summary: longToken, agent_count: 2, outcomes: [] },
+  parent_review: { status: "pass", summary: longToken, blockers: [] },
+  adapter_status: { job_status: "not_applicable", message: longToken, details: null },
+  langsmith: null,
+  manager: { current: null, last_result: null },
+};
+
+const server = spawn("pnpm", ["--dir", "apps/web", "dev", "--host", "127.0.0.1", "--port", String(port)], {
+  cwd: repoRoot,
+  stdio: ["ignore", "pipe", "pipe"],
+});
+const logs = [];
+server.stdout.on("data", (chunk) => logs.push(chunk.toString()));
+server.stderr.on("data", (chunk) => logs.push(chunk.toString()));
+
+try {
+  await waitForServer();
+  const browser = await chromium.launch({ headless: true });
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true });
+  await page.route("**/api/**", async (route) => {
+    const path = new URL(route.request().url()).pathname;
+    const body = path === "/api/flows" ? [flow]
+      : path === "/api/runs" ? [run]
+      : path === "/api/schedules" ? [schedule]
+      : path === "/api/settings/environments" ? { environments: flow.environments }
+      : path === `/api/runs/${run.id}/evidence` ? evidence
+      : {};
+    await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(body) });
+  });
+
+  const routes = ["/", "/flows/new", `/runs/${run.id}`, "/settings", "/user-settings", "/environments", "/schedules"];
+  const failures = [];
+  for (const route of routes) {
+    await page.goto(`${baseUrl}${route}`, { waitUntil: "load" });
+    await page.waitForTimeout(300);
+    const metrics = await page.evaluate(() => {
+      const overflowing = Array.from(document.querySelectorAll("*")).map((element) => {
+        const rect = element.getBoundingClientRect();
+        return {
+          tag: element.tagName.toLowerCase(),
+          className: typeof element.className === "string" ? element.className : "",
+          text: (element.textContent || "").trim().slice(0, 96),
+          left: Math.round(rect.left),
+          right: Math.round(rect.right),
+          width: Math.round(rect.width),
+        };
+      }).filter((item) => item.right > window.innerWidth + 1 || item.left < -1).slice(0, 8);
+      return {
+        route: location.pathname,
+        innerWidth: window.innerWidth,
+        docScrollWidth: document.documentElement.scrollWidth,
+        bodyScrollWidth: document.body.scrollWidth,
+        overflowing,
+      };
+    });
+    await page.screenshot({ path: join(screenshotDir, `${route.replaceAll("/", "_") || "home"}.png`), fullPage: true });
+    console.log(JSON.stringify(metrics));
+    if (metrics.docScrollWidth > metrics.innerWidth + 1 || metrics.bodyScrollWidth > metrics.innerWidth + 1 || metrics.overflowing.length) {
+      failures.push(metrics);
+    }
+  }
+  await browser.close();
+  if (failures.length > 0) {
+    console.error(JSON.stringify({ failures }, null, 2));
+    process.exitCode = 1;
+  } else {
+    console.log(`MOBILE_OVERFLOW_OK screenshots=${screenshotDir}`);
+  }
+} finally {
+  server.kill("SIGTERM");
+  setTimeout(() => server.kill("SIGKILL"), 2000).unref();
+  if (process.exitCode) console.error(logs.join(""));
+  else await rm(screenshotDir, { recursive: true, force: true });
+}
+
+async function waitForServer() {
+  const deadline = Date.now() + 30_000;
+  while (Date.now() < deadline) {
+    try {
+      const response = await fetch(baseUrl);
+      if (response.ok) return;
+    } catch {}
+    await new Promise((resolve) => setTimeout(resolve, 250));
+  }
+  throw new Error(`Vite server did not start. Logs:\n${logs.join("")}`);
+}
