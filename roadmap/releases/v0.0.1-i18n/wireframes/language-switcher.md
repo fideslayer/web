@@ -2,7 +2,7 @@
 
 ```text
 ┌────────────────────────────────────┐
-│ Flow Check                         │
+│ FidesLayer                         │
 │ one flow → one run → one review    │
 │                                    │
 │ Language                           │

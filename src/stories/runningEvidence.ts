@@ -28,7 +28,7 @@ export const runningEvidence: Evidence = {
   adapter_status: { ...adapterStatus, adapter_status: "available", job_status: "running", artifact_status: "degraded" },
   langsmith: null,
   manager: {
-    current: { ...containerSnapshot, exit_code: null, finished_at: null, name: "flow-check-run-running", running: true, status: "running" },
+    current: { ...containerSnapshot, exit_code: null, finished_at: null, name: "fideslayer-run-running", running: true, status: "running" },
     last_result: null,
   },
 };

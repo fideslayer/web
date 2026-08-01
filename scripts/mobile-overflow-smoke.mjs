@@ -10,7 +10,7 @@ const repoRoot = fileURLToPath(new URL("../../..", import.meta.url));
 const appRoot = fileURLToPath(new URL("..", import.meta.url));
 const port = 5187;
 const baseUrl = `http://127.0.0.1:${port}`;
-const screenshotDir = await mkdtemp(join(tmpdir(), "startup-mobile-overflow-"));
+const screenshotDir = await mkdtemp(join(tmpdir(), "fideslayer-mobile-overflow-"));
 const longToken = "super-long-unbroken-mobile-overflow-regression-token-".repeat(10);
 
 const flow = {

@@ -126,7 +126,7 @@ ${policyEditor}`;
   assert.match(surface, /SystemMemberRole/, "frontend should type persisted System member roles");
   assert.match(surface, /\/systems\/\$\{encodeURIComponent\(systemId\)\}\/members/, "frontend should use the real System members API");
   assert.match(surface, /Authorization: `Bearer \$\{authToken\}`/, "members API calls should send a bearer JWT");
-  assert.doesNotMatch(surface, /x-startup-user-id/, "members API calls should not trust client-supplied user IDs");
+  assert.doesNotMatch(surface, /x-fideslayer-user-id/, "members API calls should not trust client-supplied user IDs");
 });
 
 test("system access management edits persisted members through the API", () => {

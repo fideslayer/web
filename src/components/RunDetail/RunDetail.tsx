@@ -99,7 +99,7 @@ export function RunDetail({ flow, runId, onChanged }: { flow: Flow | null; runId
       </header>
       {run.archived_at && <p className="archived-note">Archived at {run.archived_at}</p>}
       {run.status === "initializing" && (
-        <p className="startup-hint">Preparing the agent container. The run will begin when the runtime is ready.</p>
+        <p className="fideslayer-hint">Preparing the agent container. The run will begin when the runtime is ready.</p>
       )}
       <RunProgressCard evidence={evidence} />
       <ReportSurface evidence={evidence} error={error} flow={flow} note={note} setNote={setNote} onDecide={decide} />

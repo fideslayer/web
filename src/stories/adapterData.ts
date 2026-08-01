@@ -3,7 +3,7 @@ import type { Evidence } from "../apiTypes";
 export const adapterStatus: Evidence["adapter_status"] = {
   adapter_status: "available",
   namespace: "staging",
-  job_name: "startup-run-run-done",
+  job_name: "fideslayer-run-run-done",
   job_status: "complete",
   pod_status_summary: "1 pod completed",
   artifact_status: "available",

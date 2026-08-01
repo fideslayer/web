@@ -31,7 +31,7 @@ function requestApi<T>(path: string, init?: RequestInit): Promise<T> {
 
 function storedAuthHeaders() {
   if (typeof window === "undefined") return {};
-  const token = window.localStorage.getItem("startup.auth.jwt")?.trim();
+  const token = window.localStorage.getItem("fideslayer.auth.jwt")?.trim();
   return token ? authHeaders(token) : {};
 }
 

@@ -18,7 +18,7 @@ export function UserSettingsPage({ initialDevMode, theme, onThemeChange }: {
       <div className="settings-card">
         <div>
           <h3>Appearance</h3>
-          <p className="muted">Choose the color theme used across Flow Check on this device.</p>
+          <p className="muted">Choose the color theme used across FidesLayer on this device.</p>
         </div>
         <ThemeToggle theme={theme} onThemeChange={onThemeChange} />
       </div>

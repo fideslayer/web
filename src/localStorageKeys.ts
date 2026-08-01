@@ -1,7 +1,7 @@
 export const LOCAL_STORAGE_KEYS = {
-  flows: "startup:web:flows",
-  runs: "startup:web:runs",
-  theme: "startup:web:theme",
-  environmentPrompts: "startup:web:environment-prompts",
-  runDetailDevMode: "startup:web:run-detail-dev-mode",
+  flows: "fideslayer:web:flows",
+  runs: "fideslayer:web:runs",
+  theme: "fideslayer:web:theme",
+  environmentPrompts: "fideslayer:web:environment-prompts",
+  runDetailDevMode: "fideslayer:web:run-detail-dev-mode",
 } as const;

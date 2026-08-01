@@ -4,7 +4,7 @@ import { api } from "../../api";
 import type { SystemMember, SystemMemberRole } from "../../systemAccessTypes";
 
 const ROLE_OPTIONS: SystemMemberRole[] = ["owner", "manager", "viewer"];
-const AUTH_TOKEN_STORAGE_KEY = "startup.authToken";
+const AUTH_TOKEN_STORAGE_KEY = "fideslayer.authToken";
 
 interface SystemMembersManagerProps {
   authToken?: string;

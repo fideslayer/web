@@ -239,7 +239,7 @@ button:disabled {
   }
 }
 
-.startup-hint {
+.fideslayer-hint {
   color: var(--initializing-text);
   font-size: 13px;
   margin: 16px 0;

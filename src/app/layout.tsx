@@ -33,7 +33,7 @@ function AppShell() {
     <div className="layout">
       <aside>
         <Link to={APP_PATHS.home} className="brand-link">
-          <h1>Flow Check</h1>
+          <h1>FidesLayer</h1>
         </Link>
         <p className="tag">system owns flows + environments; runs connect them</p>
         {error ? <div className="error">{error}</div> : null}
