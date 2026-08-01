@@ -101,6 +101,7 @@ const evidence = {
 
 const server = spawn("pnpm", ["--dir", "apps/web", "dev", "--host", "127.0.0.1", "--port", String(port)], {
   cwd: repoRoot,
+  detached: true,
   stdio: ["ignore", "pipe", "pipe"],
 });
 const logs = [];
@@ -161,10 +162,30 @@ try {
     console.log(`MOBILE_OVERFLOW_OK screenshots=${screenshotDir}`);
   }
 } finally {
-  server.kill("SIGTERM");
-  setTimeout(() => server.kill("SIGKILL"), 2000).unref();
+  await stopServer();
   if (process.exitCode) console.error(logs.join(""));
   else await rm(screenshotDir, { recursive: true, force: true });
+  process.exit(process.exitCode ?? 0);
+}
+
+async function stopServer() {
+  if (server.exitCode !== null || server.signalCode !== null) return;
+  const exited = new Promise((resolve) => server.once("exit", resolve));
+  killServerGroup("SIGTERM");
+  const forceKill = setTimeout(() => killServerGroup("SIGKILL"), 2_000);
+  try {
+    await exited;
+  } finally {
+    clearTimeout(forceKill);
+  }
+}
+
+function killServerGroup(signal) {
+  try {
+    process.kill(-server.pid, signal);
+  } catch (error) {
+    if (error.code !== "ESRCH") throw error;
+  }
 }
 
 async function waitForServer() {
