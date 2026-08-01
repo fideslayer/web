@@ -103,7 +103,7 @@ ${policyEditor}`;
   assert.match(surface, /Access policy/, "environment cards should show editable policy controls");
   assert.match(surface, /Deny by default/, "policy copy should make default-deny explicit");
   assert.match(surface, /SystemMemberRole/, "frontend should type persisted System member roles");
-  assert.match(surface, /\/api\/systems\/\$\{encodeURIComponent\(systemId\)\}\/members/, "frontend should use the real System members API");
+  assert.match(surface, /\/systems\/\$\{encodeURIComponent\(systemId\)\}\/members/, "frontend should use the real System members API");
   assert.match(surface, /x-startup-user-id/, "members API calls should send the current principal header");
 });
 
@@ -236,6 +236,14 @@ test("release review summarizes a run set for the human decision owner", () => {
   assert.match(surface, /Evidence bundle/, "release review should make evidence retrievable");
   assert.match(surface, /Dev logs hidden by default/, "runtime logs should stay hidden by default");
   assert.doesNotMatch(surface, /Kubernetes logs|container logs|docker logs/i, "release review should not lead with runtime log details");
+});
+
+test("web API client targets the explicit v1 contract", () => {
+  const api = read("api.ts");
+
+  assert.match(api, /API_PATH_PREFIX = "\/api\/v1"/, "client should call the versioned API contract");
+  assert.match(api, /requestApi/, "client should route product API calls through the versioned helper");
+  assert.doesNotMatch(api, /request<[^>]+>\("\/api\//, "client methods should not hard-code unversioned API paths");
 });
 
 test("root App delegates routing instead of branching on pathname", () => {

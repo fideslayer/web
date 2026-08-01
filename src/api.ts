@@ -5,6 +5,7 @@ import type { SystemMember, SystemMemberRole } from "./systemAccessTypes";
 
 const API_BASE_URL =
   (typeof window !== "undefined" && (window as Window & { __API_BASE_URL__?: string }).__API_BASE_URL__) || "";
+const API_PATH_PREFIX = "/api/v1";
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`${API_BASE_URL}${path}`, {
@@ -23,6 +24,10 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return (await response.json()) as T;
 }
 
+function requestApi<T>(path: string, init?: RequestInit): Promise<T> {
+  return request<T>(`${API_PATH_PREFIX}${path}`, init);
+}
+
 function parseApiErrorMessage(body: string, status: number) {
   if (!body) return `API request failed: HTTP ${status}`;
   try {
@@ -38,88 +43,88 @@ function parseApiErrorMessage(body: string, status: number) {
 
 export const api = {
   createFlow: (flow: Omit<Flow, "id" | "created_at">) =>
-    request<Flow>("/api/flows", {
+    requestApi<Flow>("/flows", {
       method: "POST",
       body: JSON.stringify(flow),
     }),
 
-  listFlows: () => request<Flow[]>("/api/flows"),
+  listFlows: () => requestApi<Flow[]>("/flows"),
 
-  getEnvironmentSettings: () => request<EnvironmentSettings>("/api/settings/environments"),
+  getEnvironmentSettings: () => requestApi<EnvironmentSettings>("/settings/environments"),
 
   updateEnvironmentSettings: (settings: EnvironmentSettings) =>
-    request<EnvironmentSettings>("/api/settings/environments", {
+    requestApi<EnvironmentSettings>("/settings/environments", {
       method: "PUT",
       body: JSON.stringify(settings),
     }),
 
   listSystemMembers: (systemId: string, currentUserId: string) =>
-    request<SystemMember[]>(`/api/systems/${encodeURIComponent(systemId)}/members`, {
+    requestApi<SystemMember[]>(`/systems/${encodeURIComponent(systemId)}/members`, {
       headers: principalHeaders(currentUserId),
     }),
 
   upsertSystemMember: (systemId: string, userId: string, role: SystemMemberRole, currentUserId: string) =>
-    request<SystemMember>(`/api/systems/${encodeURIComponent(systemId)}/members/${encodeURIComponent(userId)}`, {
+    requestApi<SystemMember>(`/systems/${encodeURIComponent(systemId)}/members/${encodeURIComponent(userId)}`, {
       method: "PUT",
       headers: principalHeaders(currentUserId),
       body: JSON.stringify({ role }),
     }),
 
   removeSystemMember: (systemId: string, userId: string, currentUserId: string) =>
-    request<SystemMember[]>(`/api/systems/${encodeURIComponent(systemId)}/members/${encodeURIComponent(userId)}`, {
+    requestApi<SystemMember[]>(`/systems/${encodeURIComponent(systemId)}/members/${encodeURIComponent(userId)}`, {
       method: "DELETE",
       headers: principalHeaders(currentUserId),
     }),
 
-  listSchedules: () => request<Schedule[]>("/api/schedules"),
+  listSchedules: () => requestApi<Schedule[]>("/schedules"),
 
   createSchedule: (schedule: Pick<Schedule, "flow_id" | "environment_key" | "local_time" | "timezone">) =>
-    request<Schedule>("/api/schedules", {
+    requestApi<Schedule>("/schedules", {
       method: "POST",
       body: JSON.stringify(schedule),
     }),
 
   pauseSchedule: (scheduleId: string, reason: string) =>
-    request<Schedule>(`/api/schedules/${scheduleId}/pause`, {
+    requestApi<Schedule>(`/schedules/${scheduleId}/pause`, {
       method: "POST",
       body: JSON.stringify({ reason }),
     }),
 
-  resumeSchedule: (scheduleId: string) => request<Schedule>(`/api/schedules/${scheduleId}/resume`, { method: "POST" }),
+  resumeSchedule: (scheduleId: string) => requestApi<Schedule>(`/schedules/${scheduleId}/resume`, { method: "POST" }),
 
-  listRuns: () => request<Run[]>("/api/runs"),
+  listRuns: () => requestApi<Run[]>("/runs"),
 
-  listReleaseChecks: () => request<ReleaseCheck[]>("/api/release-checks"),
+  listReleaseChecks: () => requestApi<ReleaseCheck[]>("/release-checks"),
 
   createReleaseCheck: (check: Pick<ReleaseCheck, "change_context" | "environment_key" | "flow_ids">) =>
-    request<ReleaseCheck>("/api/release-checks", {
+    requestApi<ReleaseCheck>("/release-checks", {
       method: "POST",
       body: JSON.stringify(check),
     }),
 
-  getEvidence: (runId: string) => request<Evidence>(`/api/runs/${runId}/evidence`),
+  getEvidence: (runId: string) => requestApi<Evidence>(`/runs/${runId}/evidence`),
 
   startRun: (flowId: string, environmentKey?: string | null) =>
-    request<Run>(`/api/runs/${flowId}/start`, environmentKey ? {
+    requestApi<Run>(`/runs/${flowId}/start`, environmentKey ? {
       method: "POST",
       body: JSON.stringify({ environment_key: environmentKey }),
     } : { method: "POST" }),
 
   stopRun: (runId: string) =>
-    request<Run>(`/api/runs/${runId}/stop`, {
+    requestApi<Run>(`/runs/${runId}/stop`, {
       method: "POST",
       body: JSON.stringify({}),
     }).then(() => ({ stopping: true })),
 
   review: (runId: string, decision: "pass" | "block" | "exception", note: string) =>
-    request<Run>(`/api/runs/${runId}/review`, {
+    requestApi<Run>(`/runs/${runId}/review`, {
       method: "POST",
       body: JSON.stringify({ decision, note }),
     }),
 
-  archiveRun: (runId: string) => request<Run>(`/api/runs/${runId}/archive`, { method: "POST" }),
+  archiveRun: (runId: string) => requestApi<Run>(`/runs/${runId}/archive`, { method: "POST" }),
 
-  unarchiveRun: (runId: string) => request<Run>(`/api/runs/${runId}/unarchive`, { method: "POST" }),
+  unarchiveRun: (runId: string) => requestApi<Run>(`/runs/${runId}/unarchive`, { method: "POST" }),
 };
 
 function principalHeaders(userId: string) {
