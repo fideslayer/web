@@ -1,0 +1,124 @@
+.system-card {
+  background: rgba(15, 23, 42, 0.18);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+}
+
+.system-card-header {
+  align-items: start;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 4px 2px;
+}
+
+.system-card-header strong {
+  font-size: 22px;
+}
+
+.environment-settings article {
+  background: rgba(15, 23, 42, 0.22);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 14px;
+}
+
+.environment-settings article.selected {
+  border-color: rgba(96, 165, 250, 0.8);
+  box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.15), 0 18px 60px rgba(37, 99, 235, 0.10);
+}
+
+.system-environment-list {
+  display: grid;
+  gap: 12px;
+}
+
+.system-metadata-field {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.environment-row-header strong {
+  display: block;
+  font-size: 18px;
+  margin-top: 4px;
+}
+
+.environment-settings label {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.environment-prompt-preview,
+.selected-environment-receipt,
+.system-access-summary {
+  background: rgba(148, 163, 184, 0.08);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  display: grid;
+  gap: 6px;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  padding: 12px;
+}
+
+.environment-prompt-preview > *,
+.selected-environment-receipt > *,
+.system-access-summary > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.environment-prompt-preview span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.system-access-summary {
+  gap: 8px;
+}
+
+.system-access-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.access-chip {
+  background: rgba(59, 130, 246, 0.14);
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 6px 10px;
+}
+
+
+@media (max-width: 640px) {
+  .system-card-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .system-card-header,
+  .system-access-summary,
+  .system-access-chips,
+  .system-metadata-field {
+    max-width: calc(100vw - 108px);
+  }
+
+  .system-card-header .secondary-button {
+    white-space: normal;
+    width: 100%;
+  }
+}

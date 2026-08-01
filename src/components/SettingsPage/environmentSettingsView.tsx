@@ -1,7 +1,7 @@
+import type { SystemAccessPolicy } from "../../systemAccessTypes";
 import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
 import { extractFirstUrl } from "./environmentSettingsHelpers";
-import { EnvironmentRow } from "./EnvironmentRow";
-import { SystemAccessSummary } from "./SystemAccessSummary";
+import { SystemCard } from "./SystemCard";
 import { systemGroups } from "./environmentSystemGroups";
 
 interface EnvironmentEditorProps {
@@ -9,9 +9,12 @@ interface EnvironmentEditorProps {
   error: string | null;
   loading: boolean;
   selectedId: string | undefined;
-  onCreate: () => void;
+  onCreateEnvironment: (systemName: string) => void;
+  onCreateSystem: () => void;
   onRemove: (id: string) => void;
   onSelect: (id: string) => void;
+  onSystemPolicyChange: (systemName: string, policy: SystemAccessPolicy) => void;
+  onSystemRename: (systemName: string, nextName: string) => void;
   onUpdate: (id: string, patch: Partial<EnvironmentPromptDraft>) => void;
 }
 interface EnvironmentRunImpactProps {
@@ -24,6 +27,7 @@ interface EnvironmentSaveBarProps {
   onReset: () => void;
   onSave: () => void;
 }
+
 export function EnvironmentSummary({
   completeCount,
   environments,
@@ -33,7 +37,9 @@ export function EnvironmentSummary({
   environments: EnvironmentPromptDraft[];
   selected: EnvironmentPromptDraft | undefined;
 }) {
-  const systemCount = new Set(environments.map((environment) => environment.systemName?.trim() || "Primary website")).size;
+  const systemCount = new Set(
+    environments.map((environment) => environment.systemName?.trim() || "Primary website"),
+  ).size;
   return (
     <section className="environment-summary-grid" aria-label="Environment health summary">
       <SummaryItem label="Managed systems" value={systemCount} note="Products or sites with runnable flows" />
@@ -43,50 +49,48 @@ export function EnvironmentSummary({
     </section>
   );
 }
+
 export function EnvironmentEditor({
   environments,
   error,
   loading,
   selectedId,
-  onCreate,
+  onCreateEnvironment,
+  onCreateSystem,
   onRemove,
   onSelect,
+  onSystemPolicyChange,
+  onSystemRename,
   onUpdate,
 }: EnvironmentEditorProps) {
   return (
     <section className="settings-card environment-settings" aria-labelledby="environment-editor-title">
       <div className="environment-card-heading">
         <div>
-          <p className="eyebrow">Workspace library</p>
+          <p className="eyebrow">Workspace system library</p>
           <h3 id="environment-editor-title">Systems and environments</h3>
-          <p className="muted">Manage each product system, then define the environments that provide URL and context. Runs always use Kubernetes.</p>
+          <p className="muted">
+            Manage each product system first, then define environments that provide URL and context.
+          </p>
         </div>
-        <button className="secondary-button" type="button" onClick={onCreate}>Add new environment</button>
+        <button className="secondary-button" type="button" onClick={onCreateSystem}>Add new system</button>
       </div>
-      {loading ? <p className="muted">Loading shared environments…</p> : null}
+      {loading ? <p className="muted">Loading shared systems…</p> : null}
       {error ? <p className="settings-error" role="alert">{error}</p> : null}
       <div className="environment-map-editor">
         {systemGroups(environments).map((group) => (
-          <section className="system-card" key={group.systemName}>
-            <div className="system-card-header">
-              <span className="summary-label">System</span>
-              <strong>{group.systemName}</strong>
-              <span className="muted">{group.environments.length} environments · Attribute access controls view/run/edit/access</span>
-            </div>
-            <SystemAccessSummary environment={group.environments[0]?.environment} />
-            {group.environments.map(({ environment, index }) => (
-              <EnvironmentRow
-                environment={environment}
-                index={index}
-                isSelected={environment.id === selectedId}
-                key={environment.id}
-                removeDisabled={environments.length === 1}
-                onRemove={onRemove}
-                onSelect={onSelect}
-                onUpdate={onUpdate}
-              />
-            ))}
-          </section>
+          <SystemCard
+            environments={environments}
+            group={group}
+            key={group.systemName}
+            selectedId={selectedId}
+            onCreateEnvironment={onCreateEnvironment}
+            onRemove={onRemove}
+            onSelect={onSelect}
+            onSystemPolicyChange={onSystemPolicyChange}
+            onSystemRename={onSystemRename}
+            onUpdate={onUpdate}
+          />
         ))}
       </div>
     </section>
@@ -101,7 +105,7 @@ export function EnvironmentRunImpact({ selected }: EnvironmentRunImpactProps) {
       <h3 id="environment-impact-title">What this changes</h3>
       <ol>
         <li>Release owner picks a system environment in New Flow.</li>
-        <li>Workspace access policy gates who can manage, run, or view it.</li>
+        <li>System access policy gates who can manage, run, or view it.</li>
         <li>The environment prompt becomes the agent startup context.</li>
         <li>Flows stay scoped to the selected system, mission, and evidence.</li>
         <li>Runs always use Kubernetes; infrastructure is not user-selectable.</li>
@@ -118,10 +122,14 @@ export function EnvironmentRunImpact({ selected }: EnvironmentRunImpactProps) {
     </aside>
   );
 }
+
 export function EnvironmentSaveBar({ loading, saved, saving, onReset, onSave }: EnvironmentSaveBarProps) {
   return (
     <div className="environment-save-bar">
-      <div><strong>{saved ? "Saved" : "Review changes before saving"}</strong><p className="muted">Saved system environments are immediately available in the run setup selector.</p></div>
+      <div>
+        <strong>{saved ? "Saved" : "Review changes before saving"}</strong>
+        <p className="muted">Saved system environments are immediately available in the run setup selector.</p>
+      </div>
       <div className="settings-actions">
         <button className="secondary-button" disabled={saving} type="button" onClick={onReset}>Reset defaults</button>
         <button disabled={saving || loading} type="button" onClick={onSave}>{saving ? "Saving…" : "Save system environments"}</button>
@@ -129,6 +137,7 @@ export function EnvironmentSaveBar({ loading, saved, saving, onReset, onSave }: 
     </div>
   );
 }
+
 function SummaryItem({ label, note, value }: { label: string; note: string; value: number | string }) {
   return <article><span className="summary-label">{label}</span><strong>{value}</strong><span className="muted">{note}</span></article>;
 }

@@ -40,3 +40,17 @@ export const EnvironmentCreateModal: Story = {
     </section>
   ),
 };
+
+export const SystemCreateModal: Story = {
+  render: () => (
+    <section className="settings-page" aria-label="System create modal preview">
+      <EnvironmentSettings
+        loadOnMount={false}
+        initialSystemCreateModalOpen
+        initialEnvironments={[
+          { id: "staging", systemName: "Checkout website", name: "staging", initialPrompt: "Run against https://staging.example.com with seeded QA users." },
+        ]}
+      />
+    </section>
+  ),
+};

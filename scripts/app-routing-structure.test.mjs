@@ -48,16 +48,33 @@ test("environments are managed on a dedicated page, not inside general settings"
 test("environment management page explains impact and keeps save actions clear", () => {
   const environmentSettings = read("components/SettingsPage/EnvironmentSettings.tsx");
   const environmentSettingsView = read("components/SettingsPage/environmentSettingsView.tsx");
-  const environmentSurface = `${environmentSettings}\n${environmentSettingsView}`;
+  const systemCard = read("components/SettingsPage/SystemCard.tsx");
+  const environmentSurface = `${environmentSettings}\n${environmentSettingsView}\n${systemCard}`;
 
   assert.match(environmentSurface, /environment-summary-grid/, "page should lead with environment health/impact stats");
   assert.match(environmentSurface, /Managed systems/, "page should make systems the primary workspace object");
-  assert.match(environmentSurface, /System name/, "environment cards should belong to a named system");
+  assert.match(environmentSurface, /System display name/, "system cards should own editable system metadata");
   assert.match(environmentSurface, /systemGroups/, "environment cards should be grouped under systems");
   assert.match(environmentSurface, /system-card/, "systems should render as first-class grouped cards");
   assert.match(environmentSurface, /environment-run-impact/, "page should explain how saved prompts affect runs");
   assert.match(environmentSurface, /environment-save-bar/, "save/reset actions should stay in a clear save bar");
   assert.match(environmentSurface, /Use in run setup/, "page should connect management back to the run setup chooser");
+});
+
+test("systems are managed as first-class cards with child environments", () => {
+  const environmentSettings = read("components/SettingsPage/EnvironmentSettings.tsx");
+  const environmentSettingsView = read("components/SettingsPage/environmentSettingsView.tsx");
+  const environmentRow = read("components/SettingsPage/EnvironmentRow.tsx");
+  const systemCard = read("components/SettingsPage/SystemCard.tsx");
+  const systemCreateModal = read("components/SettingsPage/SystemCreateModal.tsx");
+  const surface = `${environmentSettings}\n${environmentSettingsView}\n${systemCard}\n${systemCreateModal}`;
+
+  assert.match(surface, /Add new system/, "primary creation action should create a system, not only an environment");
+  assert.match(surface, /Create system/, "system creation modal should have explicit system action");
+  assert.match(surface, /Add environment to this system/, "environments should be children of a system card");
+  assert.match(surface, /onSystemRename/, "system metadata edits should propagate to child environments");
+  assert.match(surface, /onSystemPolicyChange/, "system access policy edits should apply at the system boundary");
+  assert.doesNotMatch(environmentRow, /System name/, "environment rows should no longer own system metadata fields");
 });
 
 test("systems expose an attribute-based access model for shared ownership", () => {
@@ -66,11 +83,15 @@ test("systems expose an attribute-based access model for shared ownership", () =
   const accessSummary = read("components/SettingsPage/SystemAccessSummary.tsx");
   const environmentRow = read("components/SettingsPage/EnvironmentRow.tsx");
   const environmentSettingsView = read("components/SettingsPage/environmentSettingsView.tsx");
+  const systemCard = read("components/SettingsPage/SystemCard.tsx");
+  const policyEditor = read("components/SettingsPage/SystemAccessPolicyEditor.tsx");
   const surface = `${apiTypes}
 ${preferences}
 ${accessSummary}
 ${environmentRow}
-${environmentSettingsView}`;
+${environmentSettingsView}
+${systemCard}
+${policyEditor}`;
 
   assert.match(surface, /SystemAccessPolicy/, "system environments should carry an access policy contract");
   assert.match(surface, /manage_access/, "policy should distinguish access administration from editing");
@@ -116,11 +137,12 @@ test("add environment uses a modal instead of inserting a blank row inline", () 
   const environmentSettings = read("components/SettingsPage/EnvironmentSettings.tsx");
   const environmentCreateModal = read("components/SettingsPage/EnvironmentCreateModal.tsx");
   const environmentSettingsView = read("components/SettingsPage/environmentSettingsView.tsx");
-  const environmentSurface = `${environmentSettings}\n${environmentCreateModal}\n${environmentSettingsView}`;
+  const systemCard = read("components/SettingsPage/SystemCard.tsx");
+  const environmentSurface = `${environmentSettings}\n${environmentCreateModal}\n${environmentSettingsView}\n${systemCard}`;
 
   assert.match(environmentSurface, /environment-create-modal/, "add environment should render a dedicated create modal");
   assert.match(environmentSurface, /Create system environment/, "modal should have an explicit create action");
-  assert.match(environmentSurface, /Add new environment/, "add button should open the creation dialog");
+  assert.match(environmentSurface, /Add environment to this system/, "system card should open the environment creation dialog");
   assert.doesNotMatch(environmentSurface, /onClick=\{add\}>\+ Add environment/, "add button should not directly append a blank editor row");
 });
 
