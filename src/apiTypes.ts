@@ -8,7 +8,9 @@ export interface EnvironmentSettings { environments: Record<string, FlowEnvironm
 
 export type ReleaseCheckStatus = "pending" | "running" | "blocked" | "failed" | "ready";
 
-export interface ReleaseCheckSynthesis { summary: string; run_report_count: number; flow_count: number; conclusions: string[]; blockers: string[]; gaps: string[]; open_questions: string[]; }
+export type EvidenceRequirementStatus = "satisfied" | "missing";
+export interface EvidenceRequirementRow { flow_id: string; run_id?: string | null; requirement: string; status: EvidenceRequirementStatus; evidence_refs: string[]; }
+export interface ReleaseCheckSynthesis { summary: string; run_report_count: number; flow_count: number; conclusions: string[]; blockers: string[]; gaps: string[]; open_questions: string[]; evidence_matrix?: EvidenceRequirementRow[]; }
 
 export interface ReleaseCheck { id: string; change_context: Record<string, unknown>; environment_key: string; flow_ids: string[]; run_ids: string[]; status: ReleaseCheckStatus; synthesis?: ReleaseCheckSynthesis | null; created_at: string; updated_at: string; }
 

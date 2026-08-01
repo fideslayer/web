@@ -17,7 +17,7 @@ export const flows: Flow[] = [
     environments: { staging: { initial_prompt: "Run against https://preview.example.com/checkout using staging data." }, prod: { initial_prompt: "Run against https://app.example.com/checkout using production-safe checks." } },
     goal: "Add an item to the cart and complete checkout with the test card.",
     auth_hint: "Use the seeded QA account.",
-    success_hint: "Receipt page is visible.",
+    success_hint: "Receipt page is visible.", report_template: { evidence_requirements: ["receipt screenshot", "payment trace"] },
     created_at: "2026-07-26T09:00:00Z",
   },
   {
@@ -27,7 +27,7 @@ export const flows: Flow[] = [
     environments: { staging: { initial_prompt: "Run against https://preview.example.com/login using staging data." } },
     goal: "Sign in and reach the dashboard.",
     auth_hint: null,
-    success_hint: null,
+    success_hint: null, report_template: { evidence_requirements: ["dashboard screenshot"] },
     created_at: "2026-07-26T09:05:00Z",
   },
 ];
@@ -84,7 +84,7 @@ export const runs: Run[] = [
     archived_at: "2026-07-26T10:00:00Z",
   },
 ];
-export const releaseChecks: ReleaseCheck[] = [{ id: "release-check-preview-1", change_context: { kind: "manual", summary: "Checkout release candidate" }, environment_key: "staging", flow_ids: ["flow-checkout", "flow-login"], run_ids: ["run-running", "run-done"], status: "running", synthesis: { summary: "Agent synthesis prepared a full Release Report from 2 Flow Run reports across 2 selected flows.", run_report_count: 2, flow_count: 2, conclusions: ["run-done: Login flow reached the dashboard and loaded account data."], blockers: [], gaps: ["run-running: missing Flow Run report evidence"], open_questions: ["What evidence is still needed for run-running?"] }, created_at: "2026-07-26T09:09:00Z", updated_at: "2026-07-26T09:20:00Z" }];
+export const releaseChecks: ReleaseCheck[] = [{ id: "release-check-preview-1", change_context: { kind: "manual", summary: "Checkout release candidate" }, environment_key: "staging", flow_ids: ["flow-checkout", "flow-login"], run_ids: ["run-running", "run-done"], status: "running", synthesis: { summary: "Agent synthesis prepared a full Release Report from 2 Flow Run reports across 2 selected flows.", run_report_count: 2, flow_count: 2, conclusions: ["run-done: Login flow reached the dashboard and loaded account data."], blockers: [], gaps: ["run-running: missing Flow Run report evidence"], open_questions: ["What evidence is still needed for run-running?"], evidence_matrix: [{ flow_id: "flow-login", run_id: "run-done", requirement: "dashboard screenshot", status: "satisfied", evidence_refs: ["screenshot:dashboard"] }, { flow_id: "flow-checkout", run_id: "run-running", requirement: "receipt screenshot", status: "missing", evidence_refs: [] }] }, created_at: "2026-07-26T09:09:00Z", updated_at: "2026-07-26T09:20:00Z" }];
 export const artifacts: ManagerRuntimeArtifact[] = [
   traceArtifact,
   {

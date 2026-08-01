@@ -110,15 +110,23 @@
   grid-template-columns: minmax(0, 1fr) auto;
   margin-bottom: 0;
 }
-.synthesis-list {
+.synthesis-list,
+.evidence-requirements-matrix {
   background: rgba(15, 23, 42, 0.45);
   border: 1px solid var(--border);
   border-radius: 16px;
   padding: 0.85rem;
 }
-.synthesis-list ul {
-  margin: 0.5rem 0 0;
-  padding-left: 1.2rem;
+.synthesis-list ul { margin: 0.5rem 0 0; padding-left: 1.2rem; }
+.evidence-requirement-row {
+  border-top: 1px solid var(--border);
+  display: grid;
+  gap: 0.35rem;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  padding: 0.55rem 0;
+}
+.evidence-requirement-row.missing {
+  color: #fde68a;
 }
 .section-heading-row,
 .coverage-row {

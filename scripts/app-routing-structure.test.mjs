@@ -237,6 +237,7 @@ test("release review summarizes a run set for the human decision owner", () => {
   assert.match(surface, /releaseChecks/, "release review should consume release-check records, not only project all runs");
   assert.match(surface, /Agent synthesis/, "release review should show the suite-level synthesis step after Flow Run reports");
   assert.match(surface, /Full report conclusions/, "release review should turn per-run reports into full release report conclusions");
+  assert.match(surface, /Evidence requirements matrix/, "release review should show which required evidence was satisfied or missing");
   assert.match(surface, /the human decides what to ship/, "release review should leave the decision to humans");
   assert.doesNotMatch(surface, /\b(?:GO|NO-GO)\b|Recommendation|Go\/No-Go recommendation/i, "release review should not recommend a release decision");
   assert.match(surface, /question-card/, "release gaps should become question cards");
