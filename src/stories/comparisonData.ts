@@ -45,8 +45,8 @@ export const comparison: Evidence["comparison"] = {
   evidence_links: [
     {
       label: "Evidence Bundle",
-      current_url: "/api/runs/run-done/evidence",
-      baseline_url: "/api/runs/run-baseline/evidence",
+      current_url: "/api/v1/runs/run-done/evidence",
+      baseline_url: "/api/v1/runs/run-baseline/evidence",
     },
   ],
   recommended_action: "no_action",

@@ -246,10 +246,13 @@ test("release review summarizes a run set for the human decision owner", () => {
 
 test("web API client targets the explicit v1 contract", () => {
   const api = read("api.ts");
+  const comparisonData = read("stories/comparisonData.ts");
 
   assert.match(api, /API_PATH_PREFIX = "\/api\/v1"/, "client should call the versioned API contract");
   assert.match(api, /requestApi/, "client should route product API calls through the versioned helper");
   assert.doesNotMatch(api, /request<[^>]+>\("\/api\//, "client methods should not hard-code unversioned API paths");
+  assert.doesNotMatch(comparisonData, /"\/api\/runs\//, "story evidence links should not model unversioned API URLs");
+  assert.match(comparisonData, /"\/api\/v1\/runs\//, "story evidence links should use versioned API URLs");
 });
 
 test("root App delegates routing instead of branching on pathname", () => {

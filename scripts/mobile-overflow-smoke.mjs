@@ -114,11 +114,11 @@ try {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true });
   await page.route("**/api/**", async (route) => {
     const path = new URL(route.request().url()).pathname;
-    const body = path === "/api/flows" ? [flow]
-      : path === "/api/runs" ? [run]
-      : path === "/api/schedules" ? [schedule]
-      : path === "/api/settings/environments" ? { environments: flow.environments }
-      : path === `/api/runs/${run.id}/evidence` ? evidence
+    const body = path === "/api/v1/flows" ? [flow]
+      : path === "/api/v1/runs" ? [run]
+      : path === "/api/v1/schedules" ? [schedule]
+      : path === "/api/v1/settings/environments" ? { environments: flow.environments }
+      : path === `/api/v1/runs/${run.id}/evidence` ? evidence
       : {};
     await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(body) });
   });
