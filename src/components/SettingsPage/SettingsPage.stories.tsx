@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { EnvironmentSettings } from "./EnvironmentSettings";
 import { SettingsPage } from "./SettingsPage";
+import { SystemMembersManager } from "./SystemMembersManager";
 
 const meta = {
   title: "Components/SettingsPage",
@@ -53,4 +54,19 @@ export const SystemCreateModal: Story = {
       />
     </section>
   ),
+};
+
+export const SystemMembers: Story = {
+  render: () => {
+    globalThis.fetch = async () => new Response(JSON.stringify([
+      { system_id: "Checkout website", user_id: "owner@example.com", role: "owner" },
+      { system_id: "Checkout website", user_id: "qa@example.com", role: "manager" },
+      { system_id: "Checkout website", user_id: "viewer@example.com", role: "viewer" },
+    ]), { status: 200, headers: { "content-type": "application/json" } });
+    return (
+      <section className="settings-page" aria-label="System members preview">
+        <SystemMembersManager currentUserId="owner@example.com" systemId="Checkout website" />
+      </section>
+    );
+  },
 };

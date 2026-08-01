@@ -4,6 +4,7 @@ import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
 import { EnvironmentRow } from "./EnvironmentRow";
 import { SystemAccessPolicyEditor } from "./SystemAccessPolicyEditor";
 import { SystemAccessSummary } from "./SystemAccessSummary";
+import { SystemMembersManager } from "./SystemMembersManager";
 
 interface SystemCardProps {
   environments: EnvironmentPromptDraft[];
@@ -65,6 +66,7 @@ export function SystemCard({
         policy={policy}
         onChange={(nextPolicy) => onSystemPolicyChange(group.systemName, nextPolicy)}
       />
+      <SystemMembersManager systemId={group.systemName} />
       <div className="system-environment-list">
         {group.environments.map(({ environment, index }) => (
           <EnvironmentRow

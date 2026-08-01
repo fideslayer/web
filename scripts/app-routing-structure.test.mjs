@@ -107,6 +107,22 @@ ${policyEditor}`;
   assert.match(surface, /x-startup-user-id/, "members API calls should send the current principal header");
 });
 
+test("system access management edits persisted members through the API", () => {
+  assertFile("components/SettingsPage/SystemMembersManager.tsx");
+  const api = read("api.ts");
+  const systemCard = read("components/SettingsPage/SystemCard.tsx");
+  const membersManager = read("components/SettingsPage/SystemMembersManager.tsx");
+  const surface = `${api}\n${systemCard}\n${membersManager}`;
+
+  assert.match(surface, /SystemMembersManager/, "system cards should render a real members manager");
+  assert.match(surface, /api\.listSystemMembers/, "members manager should load persisted members");
+  assert.match(surface, /api\.upsertSystemMember/, "members manager should add or update persisted roles");
+  assert.match(surface, /api\.removeSystemMember/, "members manager should remove persisted members");
+  assert.match(surface, /Manage members/, "UI should expose a clear member-management control");
+  assert.match(surface, /owner|manager|viewer/, "UI should expose the persisted role choices");
+  assert.match(surface, /currentUserId/, "members API calls should carry the current principal");
+});
+
 test("product runtime surfaces avoid mock and dogfood framing", () => {
   const roots = [join(sourceDirectory, "components"), join(sourceDirectory, "stories")];
   const checkedFiles = roots.flatMap((root) => readdirSync(root, { recursive: true })
