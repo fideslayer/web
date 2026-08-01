@@ -30,7 +30,7 @@ export function setupReadiness(state: RunSetupState, reportBlocks: number): Setu
 export function setupSteps(readiness: SetupReadiness): SetupStep[] {
   return [
     { key: "change", label: "Change", title: "What changed?", description: "Name the release, PR, branch, or manual check this run should evaluate.", ready: readiness.change, required: true },
-    { key: "environment", label: "Environment", title: "Where should it run?", description: "Pick one managed System Environment. The environment supplies the target URL and context.", ready: readiness.environment, required: true },
+    { key: "environment", label: "System", title: "Where should it run?", description: "Pick System → Environment. The selected Environment supplies the target URL and context.", ready: readiness.environment, required: true },
     { key: "mission", label: "Mission", title: "What should the agent check?", description: "Describe the user journey in plain language before choosing optional bundle details.", ready: readiness.mission, required: true },
     { key: "flows", label: "Flows", title: "Add related flows", description: "Optionally run existing Flows against the same selected environment as a bundle.", ready: readiness.environment && readiness.mission, required: false },
     { key: "report", label: "Report", title: "Tune Report questions", description: "Advanced: adjust the questions and evidence the release owner should review.", ready: readiness.report, required: false },

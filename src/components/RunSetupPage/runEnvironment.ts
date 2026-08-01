@@ -10,7 +10,26 @@ export interface EnvironmentPromptDraft {
 
 export interface EnvironmentPromptState {
   selectedEnvironment: string;
+  selectedSystemName?: string;
   environments: EnvironmentPromptDraft[];
+}
+
+export function systemName(environment?: EnvironmentPromptDraft | null): string {
+  return environment?.systemName?.trim() || "Primary website";
+}
+
+export function systemNames(state: EnvironmentPromptState): string[] {
+  return [...new Set(state.environments.map(systemName))];
+}
+
+export function selectedSystemName(state: EnvironmentPromptState): string {
+  const selected = state.environments.find((environment) => environment.id === state.selectedEnvironment);
+  return state.selectedSystemName?.trim() || systemName(selected) || systemNames(state)[0] || "";
+}
+
+export function environmentsForSystem(state: EnvironmentPromptState, system?: string): EnvironmentPromptDraft[] {
+  const selectedSystem = system ?? selectedSystemName(state);
+  return state.environments.filter((environment) => systemName(environment) === selectedSystem);
 }
 
 export function selectedEnvironmentKey(state: EnvironmentPromptState): string {
@@ -23,31 +42,32 @@ export function updateEnvironment(state: EnvironmentPromptState, id: string, pat
 
 export function removeEnvironment<T extends EnvironmentPromptState>(state: T, id: string): T {
   const environments = state.environments.filter((environment) => environment.id !== id);
-  return { ...state, environments, selectedEnvironment: environments[0]?.id ?? "" };
+  const selected = environments[0];
+  return { ...state, environments, selectedEnvironment: selected?.id ?? "", selectedSystemName: systemName(selected) };
 }
 
-export function selectedEnvironment(state: EnvironmentPromptState) {
-  return state.environments.find((environment) => environment.id === state.selectedEnvironment) ?? state.environments[0];
+export function selectedEnvironment(state: EnvironmentPromptState): EnvironmentPromptDraft | undefined {
+  const exact = state.environments.find((environment) => environment.id === state.selectedEnvironment);
+  if (exact) return exact;
+  return environmentsForSystem(state)[0] ?? state.environments[0];
 }
 
 export function environmentMap(state: EnvironmentPromptState) {
   return Object.fromEntries(
-    state.environments
-      .map((environment) => [environment.name.trim(), {
-        access_policy: environment.accessPolicy ?? undefined,
-        initial_prompt: environment.initialPrompt.trim(),
-        runtime: "kubernetes",
-        system_name: environment.systemName?.trim() || undefined,
-      }] as const)
-      .filter(([name, environment]) => name && environment.initial_prompt),
+    state.environments.map((environment) => [environment.name.trim(), {
+      access_policy: environment.accessPolicy ?? undefined,
+      initial_prompt: environment.initialPrompt.trim(),
+      runtime: "kubernetes",
+      system_name: environment.systemName?.trim() || undefined,
+    }] as const).filter(([name, environment]) => name && environment.initial_prompt),
   );
 }
 
 export function environmentPreview(state: EnvironmentPromptState) {
   const environment = selectedEnvironment(state);
-  if (!environment) return "Missing environment prompt";
+  if (!environment) return "Missing system environment prompt";
   const name = environment.name.trim() || "Unnamed environment";
-  return `${name}: ${environment.initialPrompt.trim() || "Missing initial prompt"}`;
+  return `${systemName(environment)} · ${name}: ${environment.initialPrompt.trim() || "Missing initial prompt"}`;
 }
 
 export function selectedSiteUrl(state: EnvironmentPromptState) {
@@ -55,8 +75,5 @@ export function selectedSiteUrl(state: EnvironmentPromptState) {
 }
 
 export function extractFirstUrl(prompt: string) {
-  return prompt
-    .split(/\s+/)
-    .find((word) => word.startsWith("https://") || word.startsWith("http://"))
-    ?.replace(/[.,)\]]+$/, "") ?? null;
+  return prompt.split(/\s+/).find((word) => word.startsWith("https://") || word.startsWith("http://"))?.replace(/[.,)\]]+$/, "") ?? null;
 }

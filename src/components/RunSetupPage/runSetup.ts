@@ -2,7 +2,7 @@ import type { Flow } from "../../api";
 import { createReportBlock, normalizeReportBlocks, reportBlockToJson } from "../ReportTemplateEditor/reportTemplate";
 import type { ReportTemplateBlock } from "../ReportTemplateEditor/reportTemplate";
 import type { EnvironmentPromptDraft } from "./runEnvironment";
-import { environmentPreview, extractFirstUrl, selectedEnvironment, selectedSiteUrl } from "./runEnvironment";
+import { environmentPreview, extractFirstUrl, selectedEnvironment, selectedSiteUrl, systemName } from "./runEnvironment";
 import { defaultEnvironmentPrompts, readEnvironmentPrompts } from "./environmentPreferences";
 
 type ChangeKind = "pull_request" | "branch" | "release_candidate" | "manual_check";
@@ -11,6 +11,7 @@ export interface RunSetupState {
   changeKind: ChangeKind;
   changeRef: string;
   changeSummary: string;
+  selectedSystemName: string;
   selectedEnvironment: string;
   environments: EnvironmentPromptDraft[];
   privateEnvironment: boolean;
@@ -31,6 +32,7 @@ export const initialRunSetup: RunSetupState = {
   changeKind: "manual_check",
   changeRef: "",
   changeSummary: "",
+  selectedSystemName: "Product web app",
   selectedEnvironment: "staging",
   environments: defaultEnvironmentPrompts,
   privateEnvironment: false,
@@ -48,7 +50,8 @@ export const initialRunSetup: RunSetupState = {
 
 export function createInitialRunSetup(): RunSetupState {
   const environments = readEnvironmentPrompts();
-  return { ...initialRunSetup, selectedEnvironment: environments[0]?.id ?? "", environments };
+  const firstEnvironment = environments[0];
+  return { ...initialRunSetup, selectedSystemName: systemName(firstEnvironment), selectedEnvironment: firstEnvironment?.id ?? "", environments };
 }
 
 export function validateRunSetup(state: RunSetupState): string | null {

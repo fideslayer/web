@@ -7,7 +7,7 @@ import { ReportContractSetup } from "./ReportContractSetup";
 import { IntegratedEnvironmentSetup } from "./IntegratedEnvironmentSetup";
 import { FlowBundleSetup } from "./FlowBundleSetup";
 import { PreRunPreview } from "./PreRunPreview";
-import { selectedEnvironmentKey } from "./runEnvironment";
+import { selectedEnvironmentKey, systemName } from "./runEnvironment";
 import { buildRunFlow, createInitialRunSetup, deriveRunPreview, validateRunSetup } from "./runSetup";
 import type { RunSetupState } from "./runSetup";
 import { loadEnvironmentPrompts } from "./environmentPreferences";
@@ -38,6 +38,7 @@ export function RunSetupPage({ activeStepIndex = 0, existingFlows = [], initialS
     loadEnvironmentPrompts().then((environments) => {
       if (active) setState((current) => ({
         ...current,
+        selectedSystemName: systemName(environments[0]),
         selectedEnvironment: environments[0]?.id ?? "",
         environments,
       }));

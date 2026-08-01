@@ -1,5 +1,13 @@
-import { selectedEnvironment } from "./runEnvironment";
+import {
+  environmentsForSystem,
+  selectedEnvironment,
+  selectedSystemName,
+  systemName,
+  systemNames,
+} from "./runEnvironment";
+import type { EnvironmentPromptDraft } from "./runEnvironment";
 import type { RunSetupState } from "./runSetup";
+import "./system-environment-picker.css";
 
 interface Props {
   state: RunSetupState;
@@ -7,29 +15,48 @@ interface Props {
 }
 
 export function IntegratedEnvironmentSetup({ state, onChange }: Props) {
+  const systems = systemNames(state);
+  const selectedSystem = selectedSystemName(state);
+  const environments: EnvironmentPromptDraft[] = environmentsForSystem(state, selectedSystem);
   const selected = selectedEnvironment(state);
+
+  const chooseSystem = (system: string) => {
+    const firstEnvironment = environmentsForSystem(state, system)[0];
+    onChange({
+      selectedSystemName: system,
+      selectedEnvironment: firstEnvironment?.id ?? "",
+    });
+  };
 
   return (
     <section className="setup-card">
-      <p className="eyebrow">2. Run environment</p>
-      <h2>Select the system environment for this run</h2>
-      <p className="muted">Systems are managed on the Systems page. Pick the system and environment where this Flow should run.</p>
-      <label className="environment-select-field">
-        System environment for this run
-        <select
-          value={selected?.id ?? ""}
-          onChange={(event) => onChange({ selectedEnvironment: event.target.value })}
-        >
-          {state.environments.map((environment) => (
-            <option key={environment.id} value={environment.id}>
-              {(environment.systemName?.trim() || "Primary website")} · {environment.name.trim() || "Unnamed environment"}
-            </option>
-          ))}
-        </select>
-      </label>
+      <p className="eyebrow">2. System → Environment</p>
+      <h2>Select where this run should execute</h2>
+      <p className="muted">Choose System first, then choose one of its managed Environments. The Environment supplies target URL and context; runs always use Kubernetes.</p>
+      <div className="system-environment-picker">
+        <label className="environment-select-field">
+          Choose System
+          <select value={selectedSystem} onChange={(event) => chooseSystem(event.target.value)}>
+            {systems.map((system) => <option key={system} value={system}>{system}</option>)}
+          </select>
+        </label>
+        <label className="environment-select-field">
+          Choose Environment
+          <select
+            value={selected?.id ?? ""}
+            onChange={(event) => onChange({ selectedEnvironment: event.target.value })}
+          >
+            {environments.map((environment) => (
+              <option key={environment.id} value={environment.id}>
+                {environment.name.trim() || "Unnamed environment"}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
       {selected ? (
         <div className="selected-environment-preview">
-          <strong>{selected.systemName?.trim() || "Primary website"}</strong>
+          <strong>{systemName(selected)}</strong>
           <span>{selected.name.trim() || "Unnamed environment"}</span>
           <span>Access follows the System policy.</span>
           <span>Runs always use Kubernetes.</span>

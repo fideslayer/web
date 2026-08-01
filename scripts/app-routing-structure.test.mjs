@@ -162,6 +162,20 @@ test("environment management does not let users choose runtime infrastructure", 
   assert.doesNotMatch(environmentSurface, /<select[^>]*runtime|Docker container|Kubernetes Job\/Pod runtime|Environment .* runtime/, "users should not see runtime selector or Docker/Kubernetes choice copy");
 });
 
+test("run setup chooses a System before choosing one of its environments", () => {
+  const integratedSetup = read("components/RunSetupPage/IntegratedEnvironmentSetup.tsx");
+  const runEnvironment = read("components/RunSetupPage/runEnvironment.ts");
+  const setupSteps = read("components/RunSetupPage/runSetupSteps.tsx");
+  const surface = `${integratedSetup}\n${runEnvironment}\n${setupSteps}`;
+
+  assert.match(surface, /selectedSystemName/, "run setup should track the selected System separately from selectedEnvironment");
+  assert.match(surface, /Choose System/, "environment step should start with a System chooser");
+  assert.match(surface, /Choose Environment/, "environment step should then choose an Environment under that System");
+  assert.match(surface, /environmentsForSystem/, "environment choices should be filtered by the selected System");
+  assert.match(surface, /System → Environment/, "step copy should show the product hierarchy");
+  assert.doesNotMatch(integratedSetup, /<select[\s\S]*System environment for this run[\s\S]*state\.environments\.map/, "run setup should not present one flat System Environment dropdown");
+});
+
 test("run setup can attach multiple flows to one selected environment", () => {
   const setup = read("components/RunSetupPage/RunSetupPage.tsx");
   const bundle = read("components/RunSetupPage/FlowBundleSetup.tsx");
