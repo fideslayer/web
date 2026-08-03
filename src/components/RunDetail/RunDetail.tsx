@@ -21,6 +21,7 @@ import {
   TraceStatusSection,
 } from "../RunDetailSections";
 import { ReportSurface, type ReviewDecision } from "../ReportSurface";
+import { useRunRetry } from "./useRunRetry";
 import { RunProgressCard } from "./RunProgressCard";
 
 export function RunDetail({ flow, runId, onChanged }: { flow: Flow | null; runId: string; onChanged: () => void }) {
@@ -28,6 +29,7 @@ export function RunDetail({ flow, runId, onChanged }: { flow: Flow | null; runId
   const [devMode] = useState(() => readDevModePreference());
   const [note, setNote] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const { retryError, retrying, retryRun } = useRunRetry(onChanged);
 
   const load = useCallback(async () => {
     try {
@@ -102,13 +104,19 @@ export function RunDetail({ flow, runId, onChanged }: { flow: Flow | null; runId
         <p className="fideslayer-hint">Preparing the agent container. The run will begin when the runtime is ready.</p>
       )}
       <RunProgressCard evidence={evidence} />
-      <ReportSurface evidence={evidence} error={error} flow={flow} note={note} setNote={setNote} onDecide={decide} />
-      <RunRuntimeFailure failure={runtimeFailure} />
-      <RunLinks
-        langsmithTraceHref={langsmithTraceHref}
-        langsmithTracePending={langsmithTracePending}
-        playwrightTraceViewerHref={playwrightTraceViewerHref}
+      <ReportSurface
+        evidence={evidence}
+        error={error}
+        flow={flow}
+        note={note}
+        retryError={retryError}
+        retrying={retrying}
+        setNote={setNote}
+        onDecide={decide}
+        onRetry={run.status === "running" || run.status === "initializing" ? null : () => { void retryRun(run); }}
       />
+      <RunRuntimeFailure failure={runtimeFailure} />
+      <RunLinks langsmithTraceHref={langsmithTraceHref} langsmithTracePending={langsmithTracePending} playwrightTraceViewerHref={playwrightTraceViewerHref} />
       <AgentVerdict run={run} />
       <AgentReport answers={run.report_answers} report={run.report} />
       <AdapterStatusSection status={evidence.adapter_status} />

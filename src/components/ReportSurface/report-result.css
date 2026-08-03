@@ -109,6 +109,18 @@
 .retry-guidance,
 .review-recorded { margin: 0; }
 .retry-guidance { color: var(--warning-text); }
+.manual-run-actions {
+  align-items: center;
+  background: var(--app-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 12px;
+}
+.manual-run-actions p { color: var(--muted); margin: 4px 0 0; max-width: 560px; }
+.manual-run-actions button { white-space: nowrap; }
 .report-result h3 { color: var(--muted); font-size: 12px; letter-spacing: 0.06em; margin: 6px 0 8px; text-transform: uppercase; }
 .evidence-gap-callout {
   align-items: center;

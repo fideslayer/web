@@ -19,16 +19,20 @@ interface ReportSurfaceProps {
   note: string;
   setNote: (note: string) => void;
   onDecide: (decision: ReviewDecision) => void;
+  onRetry: (() => void) | null;
+  retryError: string | null;
+  retrying: boolean;
   error: string | null;
 }
 
-export function ReportSurface({ evidence, flow, note, setNote, onDecide, error }: ReportSurfaceProps) {
+export function ReportSurface({ evidence, flow, note, setNote, onDecide, onRetry, retryError, retrying, error }: ReportSurfaceProps) {
   const state = deriveReportResultState(evidence);
   const context = reportContext(flow, evidence.run);
   const readiness = deriveEvidenceReadiness(evidence);
   const guidance = deriveRetryGuidance(evidence);
   const timing = deriveRunTiming(evidence.run);
   const reviewEvidence = readiness.filter((item) => item.requirement !== "optional");
+  const canManualRetry = Boolean(onRetry && evidence.run.status !== "running" && evidence.run.status !== "initializing");
 
   return (
     <section className={`report-result ${state}`}>
@@ -63,6 +67,18 @@ export function ReportSurface({ evidence, flow, note, setNote, onDecide, error }
         </dl>
       </details>
       {guidance && <p className="retry-guidance">{guidance}</p>}
+      {canManualRetry ? (
+        <div className="manual-run-actions" aria-label="Manual run actions">
+          <div>
+            <strong>Need another evidence pass?</strong>
+            <p>Start a fresh manual run for the same flow and environment. Humans still own the release decision.</p>
+            {retryError ? <p className="error">{retryError}</p> : null}
+          </div>
+          <button className="secondary" disabled={retrying} onClick={() => { onRetry?.(); }}>
+            {retrying ? "Starting re-run…" : "Re-run manually"}
+          </button>
+        </div>
+      ) : null}
       <ReportAnswers entries={deriveReportAnswerEntries(evidence)} />
       <EvidenceBundleChecklist items={readiness} />
       <ReleaseDecisionPanel

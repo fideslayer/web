@@ -11,6 +11,9 @@ const meta = {
     note: "",
     setNote: () => undefined,
     onDecide: () => undefined,
+    onRetry: () => undefined,
+    retryError: null,
+    retrying: false,
     error: null,
   },
 } satisfies Meta<typeof ReportSurface>;
