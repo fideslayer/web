@@ -1,5 +1,5 @@
-# Standalone client service image: static build served by nginx, proxying /runtime-agent-manager to the
-# one-container runtime-agent-manager service and /api /artifacts to the API service.
+# Standalone client service image: static build served by nginx, proxying /api and /artifacts to
+# the API service. The runtime-agent-manager is intentionally not exposed through nginx.
 # Build context must be apps/web.
 FROM node:22 AS build
 WORKDIR /src
