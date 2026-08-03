@@ -1,4 +1,5 @@
 import type { Evidence } from "../../api";
+import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 
 export function EvidenceCaptureSummary({ summary }: { summary: Evidence["artifact_summary"] }) {
   if (summary.length === 0) return null;
@@ -8,7 +9,11 @@ export function EvidenceCaptureSummary({ summary }: { summary: Evidence["artifac
 
   return (
     <section>
-      <h2>Evidence capture</h2>
+      <h2>
+        <HelpLabel help="Evidence capture summarizes which required and optional artifacts the runtime produced. Missing required evidence should block or weaken the review decision.">
+          Evidence capture
+        </HelpLabel>
+      </h2>
       <p className={missingRequiredCount > 0 ? "capture-state missing" : "capture-state ready"}>
         {missingRequiredCount > 0
           ? `${missingRequiredCount} required evidence artifact${missingRequiredCount === 1 ? " is" : "s are"} missing.`

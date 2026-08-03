@@ -1,4 +1,5 @@
 import type { Evidence } from "../../api";
+import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 
 const statusLabel: Record<Evidence["adapter_status"]["adapter_status"], string> = {
   available: "Available",
@@ -10,7 +11,11 @@ const statusLabel: Record<Evidence["adapter_status"]["adapter_status"], string> 
 export function AdapterStatusSection({ status }: { status: Evidence["adapter_status"] }) {
   return (
     <section>
-      <h2>Adapter status</h2>
+      <h2>
+        <HelpLabel help="Adapter status describes whether the runtime adapter could start, monitor, and collect artifacts for this run. Degraded adapter state can explain missing evidence or failed startup.">
+          Adapter status
+        </HelpLabel>
+      </h2>
       <div className={`adapter-status ${status.adapter_status}`}>
         <strong>{statusLabel[status.adapter_status]}</strong>
         <span>

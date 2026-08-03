@@ -1,9 +1,14 @@
 import type { Evidence } from "../../api";
+import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 
 export function TraceStatusSection({ trace }: { trace: Evidence["trace"] }) {
   return (
     <section>
-      <h2>Trace status</h2>
+      <h2>
+        <HelpLabel help="Trace status explains whether the run captured local traces, exported remote traces, and correlated them to this Report. Missing traces can make Evidence incomplete.">
+          Trace status
+        </HelpLabel>
+      </h2>
       <p className="report">
         local trace: {trace.trace_status}
         {trace.trace_status_reason ? `\n${trace.trace_status_reason}` : ""}
@@ -25,7 +30,11 @@ export function RunTimeline({ timeline }: { timeline: Evidence["run_timeline"] }
 
   return (
     <section>
-      <h2>Run Timeline</h2>
+      <h2>
+        <HelpLabel help="Run Timeline orders review-relevant runtime events and evidence links so a reviewer can understand what happened before trusting the Report.">
+          Run Timeline
+        </HelpLabel>
+      </h2>
       <ol className="timeline-list">
         {timeline.map((event) => (
           <li key={`${event.event_type}-${event.source}-${event.label}`}>

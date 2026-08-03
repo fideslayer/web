@@ -1,11 +1,6 @@
 import type { Evidence } from "../../api";
-import {
-  artifactHref,
-  artifactKey,
-  playwrightViewerHref,
-  reviewArtifactCards,
-  type ReviewArtifactCard,
-} from "./artifactReviewCards";
+import { HelpLabel } from "../HelpTooltip/HelpTooltip";
+import { artifactHref, artifactKey, playwrightViewerHref, reviewArtifactCards, type ReviewArtifactCard } from "./artifactReviewCards";
 import "./run-detail-artifacts.css";
 
 export type RuntimeArtifact = Evidence["artifacts"][number];
@@ -30,7 +25,9 @@ export function RunArtifacts({
 
   return (
     <section>
-      <h2>Review evidence</h2>
+      <h2>
+        <HelpLabel help="Review evidence is the Evidence Bundle for this run: screenshots, Playwright trace, logs, and required artifacts that support or weaken the Report.">Review evidence</HelpLabel>
+      </h2>
       <ArtifactSummary artifactStatus={artifactStatus} readyCount={reviewCards.filter((card) => card.status === "ready").length} total={reviewCards.length} />
       <ArtifactCards cards={reviewCards} />
       <ScreenshotStrip screenshots={screenshots} />
@@ -42,7 +39,9 @@ export function RunArtifacts({
 function ArtifactSummary({ artifactStatus, readyCount, total }: { artifactStatus: Evidence["artifact_status"]; readyCount: number; total: number }) {
   return (
     <div className={`artifact-review-summary ${artifactStatus}`}>
-      <strong>{artifactStatusLabel(artifactStatus)}</strong>
+      <strong>
+        <HelpLabel help="Artifact status tells whether the Evidence Bundle is ready, partial, blocked, or missing. Partial evidence should lower confidence in the Report.">{artifactStatusLabel(artifactStatus)}</HelpLabel>
+      </strong>
       <span>{String(readyCount)}/{String(total)} review artifacts ready</span>
     </div>
   );
@@ -106,7 +105,11 @@ function DebugManifest({ artifacts, manifest }: { artifacts: RuntimeArtifact[]; 
 
   return (
     <details className="artifact-debug-details">
-      <summary>Debug artifact manifest · {String(manifest.length + artifacts.length)}</summary>
+      <summary>
+        <HelpLabel label="Debug artifact manifest" help="The debug artifact manifest lists lower-level files captured by the runtime. It is useful for developer investigation but should not be the main reviewer interface.">
+          {`Debug artifact manifest · ${String(manifest.length + artifacts.length)}`}
+        </HelpLabel>
+      </summary>
       <RuntimeFiles artifacts={artifacts} />
       <ManifestFiles manifest={manifest} />
     </details>

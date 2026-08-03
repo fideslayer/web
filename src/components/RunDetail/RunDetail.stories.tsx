@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { MemoryRouter } from "react-router-dom";
 import { evidence, flows } from "../../stories/sampleData";
 import { partialEvidence } from "../../stories/partialEvidence";
 import { runningEvidence } from "../../stories/runningEvidence";
@@ -22,7 +23,7 @@ const meta = {
           status: 200,
         });
 
-      return <Story />;
+      return <MemoryRouter><Story /></MemoryRouter>;
     },
   ],
 } satisfies Meta<typeof RunDetail>;

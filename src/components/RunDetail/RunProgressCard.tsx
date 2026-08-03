@@ -1,4 +1,5 @@
 import type { Evidence, RunProgressItem } from "../../api";
+import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 import "./run-progress-card.css";
 
 type PhaseState = RunProgressItem["state"];
@@ -11,7 +12,11 @@ export function RunProgressCard({ evidence }: { evidence: Evidence }) {
     <section className="run-progress-card" aria-label="Run progress">
       <div className="run-progress-header">
         <div>
-          <p className="eyebrow">Live run progress</p>
+          <p className="eyebrow">
+            <HelpLabel help="Live progress translates runtime state into reviewer-friendly phases, so users can see whether the agent is starting, collecting evidence, producing a Report, or blocked.">
+              Live run progress
+            </HelpLabel>
+          </p>
           <h2>{activePhase?.label ?? "Run progress"}</h2>
           <p>{activePhase?.detail ?? "Waiting for runtime status."}</p>
         </div>

@@ -3,6 +3,7 @@ import { api } from "../../api";
 import type { Evidence, Flow } from "../../api";
 import { LOCAL_STORAGE_KEYS } from "../../localStorageKeys";
 import { runStatusLabel } from "../../runStatus";
+import { HelpLabel, HelpTooltip } from "../HelpTooltip/HelpTooltip";
 import { StopRunButton } from "../RunDetailActions";
 import { isLangSmithTraceUrl, playwrightViewerHref, RunArtifacts } from "../RunDetailArtifacts";
 import { RunRuntimeFailure } from "../RunRuntimeFailure";
@@ -59,7 +60,6 @@ export function RunDetail({ flow, runId, onChanged }: { flow: Flow | null; runId
   const langsmithTracePending = Boolean(evidence.langsmith?.url && !langsmithTraceHref);
   const isKubernetesRuntime = evidence.adapter_status.job_status !== "not_applicable";
 
-
   const decide = async (decision: ReviewDecision) => {
     try {
       await api.review(run.id, decision, note);
@@ -86,11 +86,15 @@ export function RunDetail({ flow, runId, onChanged }: { flow: Flow | null; runId
         <span className={`status big ${run.status}`}>{runStatusLabel[run.status]}</span>
         {run.confidence != null && (
           <span className="confidence">
-            confidence <strong>{run.confidence.toFixed(2)}</strong>
+            <HelpLabel help="Confidence is the agent's numeric belief in the run result. It helps reviewers decide whether the Report is strong enough or whether more evidence/human review is needed.">confidence</HelpLabel>{" "}
+            <strong>{run.confidence.toFixed(2)}</strong>
           </span>
         )}
         {typeof run.agent_result === "number" && (
-          <span className="decision agent-score">agent: {run.agent_result.toFixed(2)}</span>
+          <span className="decision agent-score">
+            <HelpLabel help="Agent score is the machine-generated outcome for this single run. It feeds the Report but does not replace the human release decision.">agent</HelpLabel>
+            : {run.agent_result.toFixed(2)}
+          </span>
         )}
         {run.blocked_bucket && <span className="bucket">{run.blocked_bucket.replaceAll("_", " ")}</span>}
         {finalReason && <span className="bucket">{finalReason}</span>}
@@ -98,6 +102,7 @@ export function RunDetail({ flow, runId, onChanged }: { flow: Flow | null; runId
         <button className="secondary" onClick={() => setArchived(!run.archived_at)}>
           {run.archived_at ? "Restore run" : "Archive run"}
         </button>
+        <HelpTooltip label="Archive run">Archiving hides old run records from normal review lists without deleting their Report, Evidence Bundle, or audit trail.</HelpTooltip>
       </header>
       {run.archived_at && <p className="archived-note">Archived at {run.archived_at}</p>}
       {run.status === "initializing" && (
@@ -127,18 +132,9 @@ export function RunDetail({ flow, runId, onChanged }: { flow: Flow | null; runId
       <RunTimeline timeline={evidence.run_timeline} />
       <EvidenceCaptureSummary summary={evidence.artifact_summary} />
 
-      <RunArtifacts
-        artifactStatus={evidence.artifact_status}
-        artifacts={evidence.artifacts}
-        manifest={evidence.artifact_manifest}
-        missingPlaywrightTraceReason={runtimeFailure?.browser_trace_reason}
-      />
+      <RunArtifacts artifactStatus={evidence.artifact_status} artifacts={evidence.artifacts} manifest={evidence.artifact_manifest} missingPlaywrightTraceReason={runtimeFailure?.browser_trace_reason} />
       <LangSmithSection langsmith={evidence.langsmith} langsmithTraceHref={langsmithTraceHref} />
-      <LogsSection
-        devMode={devMode}
-        isKubernetesRuntime={isKubernetesRuntime}
-        logs={logs}
-      />
+      <LogsSection devMode={devMode} isKubernetesRuntime={isKubernetesRuntime} logs={logs} />
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import type { Evidence } from "../../api";
+import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 
 const verdictLabel: Record<Evidence["parent_review"]["verdict"], string> = {
   blocked: "Blocked",
@@ -14,7 +15,11 @@ export function ParallelAgentSection({ evidence }: { evidence: Evidence }) {
 
   return (
     <section>
-      <h2>Parallel agents</h2>
+      <h2>
+        <HelpLabel help="Parallel agents show how multiple role-specific agents contributed to this parent run. Their merged result helps expose disagreement, degradation, or missing coverage.">
+          Parallel agents
+        </HelpLabel>
+      </h2>
       <div className={`parallel-review ${parentReview.verdict}`}>
         <strong>{verdictLabel[parentReview.verdict]}</strong>
         <span>{parentReview.summary}</span>
