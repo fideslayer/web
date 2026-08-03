@@ -1,5 +1,5 @@
 export type { EnvironmentSettings, Evidence, Flow, ReleaseCheck, Run, RunProgressItem, Schedule } from "./apiTypes";
-import type { EnvironmentSettings, Evidence, Flow, ReleaseCheck, Run, Schedule } from "./apiTypes";
+import type { EnvironmentSettings, Evidence, Flow, ReleaseCheck, Run, Schedule, StartReleaseCheckRunsRequest, StartReleaseCheckRunsResponse } from "./apiTypes";
 export type { SystemMember, SystemMemberRole } from "./systemAccessTypes";
 import type { SystemMember, SystemMemberRole } from "./systemAccessTypes";
 
@@ -110,6 +110,12 @@ export const api = {
     requestApi<ReleaseCheck>("/release-checks", {
       method: "POST",
       body: JSON.stringify(check),
+    }),
+
+  startReleaseCheckRuns: (request: StartReleaseCheckRunsRequest) =>
+    requestApi<StartReleaseCheckRunsResponse>("/runs/start", {
+      method: "POST",
+      body: JSON.stringify(request),
     }),
 
   getEvidence: (runId: string) => requestApi<Evidence>(`/runs/${runId}/evidence`),

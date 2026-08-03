@@ -58,15 +58,12 @@ export function RunSetupPage({ activeStepIndex = 0, existingFlows = [], initialS
       const flow = await api.createFlow(buildRunFlow(state));
       const environmentKey = selectedEnvironmentKey(state);
       const flowIds = [flow.id, ...state.selectedExistingFlowIds];
-      const runs = [];
-      for (const flowId of flowIds) runs.push(await api.startRun(flowId, environmentKey));
-      const releaseCheck = await api.createReleaseCheck({
+      const result = await api.startReleaseCheckRuns({
         change_context: buildReleaseCheckContext(state),
         environment_key: environmentKey,
         flow_ids: flowIds,
-        run_ids: runs.map((run) => run.id),
       });
-      await onStarted(runs[0], flow, releaseCheck);
+      await onStarted(result.runs[0], flow, result.release_check);
       setState(createInitialRunSetup());
       setActiveStep(0);
     } catch (error_) {

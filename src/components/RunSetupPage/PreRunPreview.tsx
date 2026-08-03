@@ -41,7 +41,7 @@ export function PreRunPreview({ busy, error, flowCount, preview, readiness, onJu
       <PreviewList title="Evidence expected" items={preview.evidence} />
       {error && <div className="error">{error}</div>}
       <button className="start-run-button" disabled={!canStart} type="button" onClick={onStart}>
-        {busy ? "Starting run…" : "Start run"}
+        {busy ? "Starting Release Check…" : "Start Release Check"}
       </button>
       <p className="receipt-footnote">Creates a Release Check report for this Flow bundle after the Runs start.</p>
       <RunPhases />

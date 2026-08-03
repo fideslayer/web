@@ -13,6 +13,8 @@ export interface EvidenceRequirementRow { flow_id: string; run_id?: string | nul
 export interface ReleaseCheckSynthesis { summary: string; run_report_count: number; flow_count: number; conclusions: string[]; blockers: string[]; gaps: string[]; open_questions: string[]; evidence_matrix?: EvidenceRequirementRow[]; }
 
 export interface ReleaseCheck { id: string; change_context: Record<string, unknown>; environment_key: string; flow_ids: string[]; run_ids: string[]; status: ReleaseCheckStatus; synthesis?: ReleaseCheckSynthesis | null; created_at: string; updated_at: string; }
+export interface StartReleaseCheckRunsRequest { change_context?: Record<string, unknown>; environment_key: string; flow_ids: string[]; }
+export interface StartReleaseCheckRunsResponse { release_check: ReleaseCheck; runs: Run[]; flows: Flow[]; }
 
 export interface Flow {
   id: string;
