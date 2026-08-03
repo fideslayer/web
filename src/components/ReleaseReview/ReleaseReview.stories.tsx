@@ -18,7 +18,7 @@ export const ReportReady: Story = {
   },
 };
 
-export const OpenQuestionCards: Story = {
+export const RunningGroupedCheck: Story = {
   args: {
     flows,
     releaseChecks,

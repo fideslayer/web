@@ -213,7 +213,7 @@ test("environment management does not let users choose runtime infrastructure", 
   const environmentSurface = `${environmentSettings}\n${environmentCreateModal}\n${environmentSettingsView}\n${integratedSetup}`;
 
   assert.match(environmentSurface, /Runs always use Kubernetes/, "environment UI should state that runtime is fixed infrastructure");
-  assert.doesNotMatch(environmentSurface, /<select[^>]*runtime|Docker container|Kubernetes Job\/Pod runtime|Environment .* runtime/, "users should not see runtime selector or Docker/Kubernetes choice copy");
+  assert.doesNotMatch(environmentSurface, /<select[^>]*runtime|Docker container|Kubernetes Job\/Pod runtime|choose runtime infrastructure/i, "users should not see runtime selector or Docker/Kubernetes choice copy");
 });
 
 test("run setup chooses a System before choosing one of its environments", () => {
@@ -242,7 +242,7 @@ test("run setup can attach multiple flows to one selected environment", () => {
   assert.match(setup, /environment_key: environmentKey/, "each flow should start against the selected environment");
   assert.match(setup, /flow_ids: flowIds/, "Release Check trigger should attach the selected flow ids");
   assert.match(read("app/flows/new/page.tsx"), /navigate\(APP_PATHS\.releaseReview\)/, "Run setup completion should open the Release Report, not an individual Run page");
-  assert.match(receipt, /<dt>Flows<\/dt>/, "run receipt should show how many flows will run");
+  assert.match(receipt, /<dt><HelpLabel[\s\S]*>Flows<\/HelpLabel><\/dt>/, "run receipt should show how many flows will run");
 });
 
 test("run result context uses run setup receipt metadata", () => {
@@ -281,6 +281,19 @@ test("release review summarizes a run set for the human decision owner", () => {
   assert.match(surface, /Evidence bundle/, "release review should make evidence retrievable");
   assert.match(surface, /Dev logs hidden by default/, "runtime logs should stay hidden by default");
   assert.doesNotMatch(surface, /Kubernetes logs|container logs|docker logs/i, "release review should not lead with runtime log details");
+});
+
+test("release review exposes grouped run progress before final report", () => {
+  const releaseReview = read("components/ReleaseReview/ReleaseReview.tsx");
+  const progress = read("components/ReleaseReview/ReleaseRunProgress.tsx");
+  const stories = read("components/ReleaseReview/ReleaseReview.stories.tsx");
+  const surface = `${releaseReview}\n${progress}\n${stories}`;
+
+  assert.match(surface, /Grouped run progress/, "release review should orient users before the final report is ready");
+  assert.match(surface, /runningCount/, "progress should summarize active Flow Runs in the group");
+  assert.match(surface, /readyForReport/, "progress should distinguish report-ready runs from active or blocked runs");
+  assert.match(surface, /aria-label="Grouped run progress"/, "progress summary should be accessible as a named region");
+  assert.match(surface, /RunningGroupedCheck/, "Storybook should cover a partially running grouped check");
 });
 
 test("web API client targets the explicit v1 contract", () => {

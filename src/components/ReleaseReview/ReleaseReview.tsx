@@ -1,6 +1,7 @@
 import type { Flow, ReleaseCheck, Run } from "../../api";
 import { APP_PATHS } from "../../app/paths";
 import { HelpLabel, HelpTooltip } from "../HelpTooltip/HelpTooltip";
+import { ReleaseRunProgress } from "./ReleaseRunProgress";
 import { ReleaseSynthesisCard } from "./ReleaseSynthesisCard";
 import "./release-review.css";
 export interface ReleaseQuestion { id: string; title: string; detail: string; action: string; }
@@ -29,6 +30,10 @@ export function ReleaseReview({ flows, releaseChecks, runs }: { flows: Flow[]; r
         <strong>{releaseCheck ? releaseCheckTitle(releaseCheck) : "Projected from active runs"}</strong>
         <span>{releaseCheck ? `${releaseCheck.environment_key} · ${releaseCheck.flow_ids.length} flows · ${releaseCheck.run_ids.length} runs` : "Create a Release Check to persist this Run Set."}</span>
       </section>
+      <ReleaseRunProgress
+        releaseCheck={releaseCheck}
+        rows={rows.map((row) => ({ flowName: row.flowName, runId: row.runId, status: row.status }))}
+      />
       <div className="release-grid">
         <section className="decision-card">
           <p className="eyebrow"><HelpLabel help="The summary reduces the run set into one reviewer-facing state. It highlights whether the Release Report is ready, needs review, or has blockers.">Report summary</HelpLabel></p>
@@ -95,14 +100,8 @@ export function ReleaseReview({ flows, releaseChecks, runs }: { flows: Flow[]; r
   );
 }
 interface CoverageRow {
-  artifacts: number;
-  blocker: string;
-  confidence: number;
-  flowName: string;
-  goal: string;
-  nextStep: string;
-  outcome: "PASS" | "REVIEW" | "BLOCKED";
-  runId: string;
+  artifacts: number; blocker: string; confidence: number; flowName: string; goal: string;
+  nextStep: string; outcome: "PASS" | "REVIEW" | "BLOCKED"; runId: string; status: Run["status"];
 }
 function SummaryMetric({ help, label, value }: { help: string; label: string; value: string }) {
   return <div><span><HelpLabel help={help}>{label}</HelpLabel></span><strong>{value}</strong></div>;
@@ -118,6 +117,7 @@ function toRow(run: Run, flow?: Flow): CoverageRow {
     nextStep: outcome === "PASS" ? "Report ready" : outcome === "BLOCKED" ? "Resolve blocker" : "Question card",
     outcome,
     runId: run.id,
+    status: run.status,
   };
 }
 function questionCards(rows: CoverageRow[]): ReleaseQuestion[] {
@@ -134,8 +134,7 @@ function releaseReportState(rows: CoverageRow[], questions: ReleaseQuestion[]) {
   return "REPORT READY";
 }
 function averageConfidence(rows: CoverageRow[]) {
-  if (rows.length === 0) return 0;
-  return Math.round(rows.reduce((sum, row) => sum + row.confidence, 0) / rows.length);
+  return rows.length === 0 ? 0 : Math.round(rows.reduce((sum, row) => sum + row.confidence, 0) / rows.length);
 }
 function artifactCount(rows: CoverageRow[]) { return rows.reduce((sum, row) => sum + row.artifacts, 0); }
 function reportReason(reportState: string, passed: number, total: number, blockers: number, questions: number) {
