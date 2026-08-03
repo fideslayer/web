@@ -1,5 +1,6 @@
 import type { Flow, ReleaseCheck, Run } from "../../api";
 import { APP_PATHS } from "../../app/paths";
+import { HelpLabel, HelpTooltip } from "../HelpTooltip/HelpTooltip";
 import { ReleaseSynthesisCard } from "./ReleaseSynthesisCard";
 import "./release-review.css";
 export interface ReleaseQuestion { id: string; title: string; detail: string; action: string; }
@@ -18,19 +19,19 @@ export function ReleaseReview({ flows, releaseChecks, runs }: { flows: Flow[]; r
       <header className="release-hero">
         <div>
           <p className="eyebrow">Release Review</p>
-          <h1>Release report</h1>
+          <h1><HelpLabel help="The Release Report groups multiple Flow Run Reports for one change and Environment. It explains coverage, blockers, open questions, and Evidence so a human can decide.">Release report</HelpLabel></h1>
           <p className="muted">Release check report for one change and environment; the human decides what to ship.</p>
         </div>
         <span className={`release-verdict ${reportState.toLowerCase().replaceAll(" ", "-")}`}>{reportState}</span>
       </header>
       <section className="release-check-card">
-        <p className="eyebrow">Release check</p>
+        <p className="eyebrow"><HelpLabel help="A Release Check is the parent review object that groups the Runs started for selected Flows through the unified trigger endpoint.">Release check</HelpLabel></p>
         <strong>{releaseCheck ? releaseCheckTitle(releaseCheck) : "Projected from active runs"}</strong>
         <span>{releaseCheck ? `${releaseCheck.environment_key} · ${releaseCheck.flow_ids.length} flows · ${releaseCheck.run_ids.length} runs` : "Create a Release Check to persist this Run Set."}</span>
       </section>
       <div className="release-grid">
         <section className="decision-card">
-          <p className="eyebrow">Report summary</p>
+          <p className="eyebrow"><HelpLabel help="The summary reduces the run set into one reviewer-facing state. It highlights whether the Release Report is ready, needs review, or has blockers.">Report summary</HelpLabel></p>
           <h2>{reportState}</h2>
           <div className="confidence-bar" aria-label={`Confidence ${confidence}%`}>
             <span style={{ width: `${confidence}%` }} />
@@ -38,16 +39,16 @@ export function ReleaseReview({ flows, releaseChecks, runs }: { flows: Flow[]; r
           <p>{reportReason(reportState, passed, rows.length, blockers, questions.length)}</p>
         </section>
         <section className="release-summary-card">
-          <SummaryMetric label="Flow coverage" value={`${passed}/${rows.length || 0} passed`} />
-          <SummaryMetric label="Blockers" value={`${blockers} blocking`} />
-          <SummaryMetric label="Uncertainty" value={`${questions.length} question cards`} />
-          <SummaryMetric label="Evidence bundle" value={`${artifactCount(rows)} artifacts`} />
+          <SummaryMetric help="Flow coverage tells how many configured product journeys produced passing Report output for this change." label="Flow coverage" value={`${passed}/${rows.length || 0} passed`} />
+          <SummaryMetric help="Blockers are findings that should stop or delay release until a human resolves them." label="Blockers" value={`${blockers} blocking`} />
+          <SummaryMetric help="Uncertainty is tracked as question cards so ambiguous or incomplete findings become explicit follow-up work." label="Uncertainty" value={`${questions.length} question cards`} />
+          <SummaryMetric help="The Evidence Bundle is the durable proof reviewers can inspect: answers, timelines, traces, and screenshots." label="Evidence bundle" value={`${artifactCount(rows)} artifacts`} />
         </section>
       </div>
       <ReleaseSynthesisCard synthesis={synthesis} />
       <section className="flow-coverage-card">
         <div className="section-heading-row">
-          <h2>Flow coverage</h2>
+          <h2><HelpLabel help="Flow coverage lists each Flow Run included in this Release Check and links to the per-run Report for drill-down Evidence.">Flow coverage</HelpLabel></h2>
           <span>Run set projection</span>
         </div>
         {rows.length === 0 ? <p className="muted">No active runs yet. Start a Run setup bundle to review release coverage.</p> : null}
@@ -66,26 +67,28 @@ export function ReleaseReview({ flows, releaseChecks, runs }: { flows: Flow[]; r
       </section>
       <aside className="release-side-rail">
         <section>
-          <h2>Open question cards</h2>
+          <h2><HelpLabel help="Open question cards turn uncertain Report findings into concrete review work before release approval.">Open question cards</HelpLabel></h2>
           {questions.length === 0 ? <p className="muted">No report questions are open.</p> : null}
           {questions.map((question) => (
             <article className="question-card" key={question.id}>
               <h3>{question.title}</h3>
               <p>{question.detail}</p>
               <button type="button">{question.action}</button>
+              <HelpTooltip label={question.action}>Use this action to move the unresolved Report question toward a named owner or missing Evidence.</HelpTooltip>
               <button className="secondary" type="button">Add report note</button>
+              <HelpTooltip label="Add report note">Add human context without changing the underlying Evidence captured by the agent.</HelpTooltip>
             </article>
           ))}
         </section>
         <section className="evidence-bundle-card">
-          <h2>Evidence bundle</h2>
+          <h2><HelpLabel help="The Evidence Bundle is what lets a reviewer verify the Release Report instead of trusting agent prose alone.">Evidence bundle</HelpLabel></h2>
           <ul>
             <li>Report answers</li>
             <li>Run timelines</li>
             <li>Playwright traces</li>
             <li>Before/after screenshots</li>
           </ul>
-          <p>Dev logs hidden by default. Enable User Dev Mode only for runtime debugging.</p>
+          <p><HelpLabel help="Dev Mode exposes raw traces and logs for debugging only. They are hidden by default so non-technical reviewers focus on Report, Evidence, and decisions.">Dev logs hidden by default</HelpLabel>. Enable User Dev Mode only for runtime debugging.</p>
         </section>
       </aside>
     </section>
@@ -101,8 +104,8 @@ interface CoverageRow {
   outcome: "PASS" | "REVIEW" | "BLOCKED";
   runId: string;
 }
-function SummaryMetric({ label, value }: { label: string; value: string }) {
-  return <div><span>{label}</span><strong>{value}</strong></div>;
+function SummaryMetric({ help, label, value }: { help: string; label: string; value: string }) {
+  return <div><span><HelpLabel help={help}>{label}</HelpLabel></span><strong>{value}</strong></div>;
 }
 function toRow(run: Run, flow?: Flow): CoverageRow {
   const outcome = run.review_decision === "pass" || run.status === "done" ? "PASS" : run.status === "blocked" || run.review_decision === "block" ? "BLOCKED" : "REVIEW";
@@ -134,9 +137,7 @@ function averageConfidence(rows: CoverageRow[]) {
   if (rows.length === 0) return 0;
   return Math.round(rows.reduce((sum, row) => sum + row.confidence, 0) / rows.length);
 }
-function artifactCount(rows: CoverageRow[]) {
-  return rows.reduce((sum, row) => sum + row.artifacts, 0);
-}
+function artifactCount(rows: CoverageRow[]) { return rows.reduce((sum, row) => sum + row.artifacts, 0); }
 function reportReason(reportState: string, passed: number, total: number, blockers: number, questions: number) {
   if (reportState === "REPORT READY") return "Required flows produced report evidence for a human to review.";
   if (reportState === "BLOCKERS FOUND") return `${blockers} blocking issue is present in the report.`;

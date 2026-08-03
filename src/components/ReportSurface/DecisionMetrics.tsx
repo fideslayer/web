@@ -1,5 +1,6 @@
 import type { Evidence } from "../../api";
 import type { EvidenceReadinessItem } from "./reportResult";
+import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 
 interface DecisionMetricsProps {
   confidence: number | null;
@@ -16,16 +17,16 @@ export function DecisionMetrics({ confidence, duration, reviewEvidence, runtimeS
     <div className="decision-metrics">
       <ConfidenceMetric confidence={confidence} />
       <RequiredEvidenceMetric metric={evidenceMetric} ready={readyReviewEvidence} total={reviewEvidence.length} />
-      <MetricCard label="Duration" value={duration} />
-      <MetricCard label="Runtime" value={runRuntimeLabel(runtimeStatus)} />
+      <MetricCard help="Duration helps reviewers understand whether the Run had enough time to inspect the journey and whether unusually short output should be questioned." label="Duration" value={duration} />
+      <MetricCard help="Runtime status tells whether the agent finished normally, is still collecting Evidence, or failed before producing a complete Report." label="Runtime" value={runRuntimeLabel(runtimeStatus)} />
     </div>
   );
 }
 
-function MetricCard({ label, value }: { label: string; value: string }) {
+function MetricCard({ help, label, value }: { help: string; label: string; value: string }) {
   return (
     <div className="decision-metric">
-      <span>{label}</span>
+      <span><HelpLabel help={help}>{label}</HelpLabel></span>
       <strong>{value}</strong>
     </div>
   );
@@ -39,7 +40,7 @@ function ConfidenceMetric({ confidence }: { confidence: number | null }) {
       <div className="trust-bar" aria-hidden="true">
         <span style={{ height: `${String(percent)}%` }} />
       </div>
-      <span>Confidence</span>
+      <span><HelpLabel help="Confidence is the agent's estimate of how strongly the collected Evidence supports the Report. It is a signal for review, not an automatic decision.">Confidence</HelpLabel></span>
       <strong><ConfidenceValue confidence={confidence} /></strong>
     </div>
   );
@@ -50,7 +51,7 @@ function RequiredEvidenceMetric({ metric, ready, total }: { metric: EvidenceMetr
 
   return (
     <div className="decision-metric required-evidence-metric">
-      <span>Required evidence</span>
+      <span><HelpLabel help="Required Evidence counts the must-have proof configured for this Report. Missing required Evidence should prevent a clean pass.">Required evidence</HelpLabel></span>
       <strong>{String(ready)}/{String(total)}</strong>
       <div
         className={`required-evidence-progress ${metric.tone}`}
