@@ -1,0 +1,362 @@
+.confidence-speedometer-page {
+  display: grid;
+  gap: 12px;
+  max-width: 1120px;
+}
+
+.confidence-speedometer-header {
+  align-items: flex-start;
+  background: linear-gradient(135deg, var(--panel-raised), var(--app-bg));
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  display: flex;
+  gap: 18px;
+  justify-content: space-between;
+  padding: 16px;
+}
+
+.confidence-speedometer-header h2 {
+  color: var(--text);
+  font-size: 30px;
+  letter-spacing: -0.04em;
+  margin: 0 0 8px;
+  text-transform: none;
+}
+
+.confidence-speedometer-header p {
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 0;
+  max-width: 760px;
+}
+
+.confidence-speedometer-lane {
+  background: var(--success-bg);
+  border-radius: 999px;
+  color: var(--success-text);
+  font-size: 11px;
+  font-weight: 900;
+  padding: 7px 11px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.confidence-speedometer-stage {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+}
+
+.confidence-speedometer-gauge-card,
+.confidence-speedometer-context {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.confidence-speedometer-gauge-card {
+  background:
+    radial-gradient(circle at 50% 62%, rgba(53, 99, 233, 0.18), transparent 35%),
+    linear-gradient(135deg, var(--panel-raised), var(--app-bg));
+  min-height: 450px;
+  overflow: hidden;
+  padding: 18px;
+}
+
+.confidence-speedometer-card-head {
+  align-items: flex-start;
+  display: flex;
+  gap: 18px;
+  justify-content: space-between;
+}
+
+.confidence-speedometer-card-head span,
+.confidence-context-card h3 {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.confidence-speedometer-card-head strong {
+  display: block;
+  font-size: 18px;
+  margin-top: 3px;
+}
+
+.confidence-speedometer-delta {
+  background: var(--success-bg);
+  border: 1px solid var(--success-border);
+  border-radius: 999px;
+  color: var(--success-text) !important;
+  padding: 7px 10px;
+  text-transform: none !important;
+  white-space: nowrap;
+}
+
+.confidence-gauge {
+  height: 296px;
+  margin: 18px auto 0;
+  max-width: 520px;
+  position: relative;
+}
+
+.confidence-gauge-arc {
+  height: 100%;
+  overflow: visible;
+  width: 100%;
+}
+
+.confidence-gauge-track,
+.confidence-gauge-zone {
+  fill: none;
+  path-length: 650;
+  stroke-linecap: round;
+  stroke-width: 28px;
+}
+
+.confidence-gauge-track {
+  stroke: var(--border);
+  stroke-width: 32px;
+}
+
+.confidence-gauge-zone.blocked {
+  stroke: var(--danger-border-strong);
+  stroke-dasharray: 150 660;
+  stroke-dashoffset: 0;
+}
+
+.confidence-gauge-zone.investigate {
+  stroke: var(--warning-border);
+  stroke-dasharray: 145 660;
+  stroke-dashoffset: -150;
+  stroke-linecap: butt;
+}
+
+.confidence-gauge-zone.review {
+  stroke: var(--primary);
+  stroke-dasharray: 120 660;
+  stroke-dashoffset: -295;
+  stroke-linecap: butt;
+}
+
+.confidence-gauge-zone.ready {
+  stroke: var(--success-border);
+  stroke-dasharray: 235 660;
+  stroke-dashoffset: -415;
+}
+
+.confidence-gauge-tick {
+  stroke: rgba(230, 232, 238, 0.55);
+  stroke-linecap: round;
+  stroke-width: 3px;
+}
+
+.confidence-gauge-tick.major {
+  stroke: rgba(230, 232, 238, 0.85);
+  stroke-width: 4px;
+}
+
+.confidence-gauge text {
+  fill: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.confidence-gauge-needle {
+  background: linear-gradient(180deg, #fff, var(--link));
+  border-radius: 999px;
+  bottom: 106px;
+  box-shadow: 0 0 16px rgba(125, 179, 255, 0.55);
+  height: 185px;
+  left: 50%;
+  position: absolute;
+  transform: translateX(-50%) rotate(55deg);
+  transform-origin: 50% 100%;
+  width: 6px;
+}
+
+.confidence-gauge-hub {
+  background: var(--panel-raised);
+  border: 7px solid var(--text);
+  border-radius: 999px;
+  bottom: 80px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.42);
+  height: 58px;
+  left: 50%;
+  position: absolute;
+  transform: translateX(-50%);
+  width: 58px;
+}
+
+.confidence-gauge-score {
+  bottom: 8px;
+  left: 0;
+  position: absolute;
+  right: 0;
+  text-align: center;
+}
+
+.confidence-gauge-score strong {
+  display: block;
+  font-size: 56px;
+  letter-spacing: -0.07em;
+  line-height: 0.9;
+}
+
+.confidence-gauge-score span {
+  color: var(--success-text);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.confidence-band-list {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 12px;
+}
+
+.confidence-band {
+  background: var(--app-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px;
+}
+
+.confidence-band.active {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+}
+
+.confidence-band strong,
+.confidence-band span {
+  display: block;
+  font-size: 11px;
+}
+
+.confidence-band.active strong {
+  color: var(--success-text);
+}
+
+.confidence-band span {
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.confidence-speedometer-context {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+}
+
+.confidence-context-card,
+.confidence-speedometer-callout {
+  background: var(--app-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.confidence-context-card h3 {
+  margin: 0 0 10px;
+}
+
+.confidence-context-card p {
+  color: var(--muted);
+  line-height: 1.35;
+  margin: 0;
+}
+
+.confidence-signal-list {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.confidence-signal-list li {
+  align-items: center;
+  background: var(--app-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 8px;
+}
+
+.confidence-signal-list strong,
+.confidence-signal-list span {
+  display: block;
+}
+
+.confidence-signal-list strong {
+  font-size: 13px;
+}
+
+.confidence-signal-list span {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.confidence-signal-list em {
+  background: var(--panel-raised);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--link);
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 850;
+  padding: 4px 8px;
+  white-space: nowrap;
+}
+
+.confidence-signal-list em.good {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+  color: var(--success-text);
+}
+
+.confidence-speedometer-callout {
+  align-items: center;
+  background: linear-gradient(135deg, var(--success-bg), var(--panel));
+  border-color: var(--success-border);
+  display: flex;
+  gap: 14px;
+  justify-content: space-between;
+}
+
+.confidence-speedometer-callout strong,
+.confidence-speedometer-callout span {
+  display: block;
+}
+
+.confidence-speedometer-callout strong {
+  color: var(--success-text);
+  font-size: 18px;
+}
+
+.confidence-speedometer-callout span {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+@media (max-width: 980px) {
+  .confidence-speedometer-stage,
+  .confidence-band-list {
+    grid-template-columns: 1fr;
+  }
+
+  .confidence-speedometer-header,
+  .confidence-speedometer-callout {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

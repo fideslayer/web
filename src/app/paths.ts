@@ -6,6 +6,7 @@ export const APP_PATHS = {
   userSettings: "/user-settings",
   environments: "/environments",
   releaseReview: "/release-review",
+  confidenceSpeedometer: "/confidence-speedometer",
   system: (systemId: string) => `/systems/${encodeURIComponent(systemId)}`,
   systemFlows: (systemId: string) => `/systems/${encodeURIComponent(systemId)}/flows`,
   systemFlow: (systemId: string, flowId: string) => `/systems/${encodeURIComponent(systemId)}/flows/${encodeURIComponent(flowId)}`,
