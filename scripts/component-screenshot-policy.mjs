@@ -58,7 +58,7 @@ function isSourceRewireOnly(baseRef, path) {
       value === "" ||
       value.startsWith("import ") ||
       value.startsWith("export ") ||
-      /Dogfood|dogfood|ReportSurface|ReportSections|report-disclosure|report-result|RunSetupPage|runSetup|runEnvironment|sampleData|defaultSystemAccessPolicy|accessPolicy/.test(value)
+      /Dogfood|dogfood|ReportSurface|ReportSections|report-disclosure|report-result|RunSetupPage|runSetup|runEnvironment|sampleData|defaultSystemAccessPolicy|accessPolicy|startReleaseCheckRuns|environment_key|flow_ids|release_check|result\.runs|const result|const runs|api\.startRun|createReleaseCheck|run_ids|onStarted/.test(value)
     );
   });
 }

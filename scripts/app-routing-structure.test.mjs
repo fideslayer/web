@@ -238,9 +238,9 @@ test("run setup can attach multiple flows to one selected environment", () => {
   assert.match(bundle, /Connect flows to this environment run/, "setup should expose a flow bundle step");
   assert.match(bundle, /selectedExistingFlowIds/, "flow bundle should track existing flow selections");
   assert.match(setup, /\[flow\.id, \.\.\.state\.selectedExistingFlowIds\]/, "new flow and selected existing flows should share one environment run set");
-  assert.match(setup, /api\.startRun\(flowId, environmentKey\)/, "each flow should start against the selected environment");
-  assert.match(setup, /api\.createReleaseCheck/, "run setup should persist a Release Check for the started run set");
-  assert.match(setup, /run_ids: runs\.map\(\(run\) => run\.id\)/, "Release Check should attach the started run ids");
+  assert.match(setup, /api\.startReleaseCheckRuns/, "setup should use the unified run trigger endpoint");
+  assert.match(setup, /environment_key: environmentKey/, "each flow should start against the selected environment");
+  assert.match(setup, /flow_ids: flowIds/, "Release Check trigger should attach the selected flow ids");
   assert.match(read("app/flows/new/page.tsx"), /navigate\(APP_PATHS\.releaseReview\)/, "Run setup completion should open the Release Report, not an individual Run page");
   assert.match(receipt, /<dt>Flows<\/dt>/, "run receipt should show how many flows will run");
 });
