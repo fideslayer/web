@@ -101,15 +101,14 @@ function startStaticServer() {
 
 async function launchChromium() {
   try {
-    return await chromium.launch();
+    return await chromium.launch({ timeout: 30_000 });
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    if (!message.includes("Executable doesn't exist")) {
-      throw error;
+    if (message.includes("Executable doesn't exist")) {
+      run("pnpm", ["exec", "playwright", "install", "chromium"]);
+      return chromium.launch({ timeout: 30_000 });
     }
-
-    run("pnpm", ["exec", "playwright", "install", "chromium"]);
-    return chromium.launch();
+    return chromium.launch({ channel: "chrome", timeout: 30_000 });
   }
 }
 

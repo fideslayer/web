@@ -7,12 +7,20 @@ const API_BASE_URL =
   (typeof window !== "undefined" && (window as Window & { __API_BASE_URL__?: string }).__API_BASE_URL__) || "";
 const API_PATH_PREFIX = "/api/v1";
 
+type AccessTokenProvider = () => Promise<string | null>;
+
+let accessTokenProvider: AccessTokenProvider | null = null;
+
+export function setAccessTokenProvider(provider: AccessTokenProvider | null) {
+  accessTokenProvider = provider;
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`${API_BASE_URL}${path}`, {
     ...init,
     headers: {
       "content-type": "application/json",
-      ...storedAuthHeaders(),
+      ...(await auth0AuthHeaders()),
       ...init?.headers,
     },
   });
@@ -29,9 +37,8 @@ function requestApi<T>(path: string, init?: RequestInit): Promise<T> {
   return request<T>(`${API_PATH_PREFIX}${path}`, init);
 }
 
-function storedAuthHeaders() {
-  if (typeof window === "undefined") return {};
-  const token = window.localStorage.getItem("fideslayer.auth.jwt")?.trim();
+async function auth0AuthHeaders() {
+  const token = await accessTokenProvider?.();
   return token ? authHeaders(token) : {};
 }
 
@@ -65,22 +72,18 @@ export const api = {
       body: JSON.stringify(settings),
     }),
 
-  listSystemMembers: (systemId: string, authToken: string) =>
-    requestApi<SystemMember[]>(`/systems/${encodeURIComponent(systemId)}/members`, {
-      headers: authHeaders(authToken),
-    }),
+  listSystemMembers: (systemId: string) =>
+    requestApi<SystemMember[]>(`/systems/${encodeURIComponent(systemId)}/members`),
 
-  upsertSystemMember: (systemId: string, userId: string, role: SystemMemberRole, authToken: string) =>
+  upsertSystemMember: (systemId: string, userId: string, role: SystemMemberRole) =>
     requestApi<SystemMember>(`/systems/${encodeURIComponent(systemId)}/members/${encodeURIComponent(userId)}`, {
       method: "PUT",
-      headers: authHeaders(authToken),
       body: JSON.stringify({ role }),
     }),
 
-  removeSystemMember: (systemId: string, userId: string, authToken: string) =>
+  removeSystemMember: (systemId: string, userId: string) =>
     requestApi<SystemMember[]>(`/systems/${encodeURIComponent(systemId)}/members/${encodeURIComponent(userId)}`, {
       method: "DELETE",
-      headers: authHeaders(authToken),
     }),
 
   listSchedules: () => requestApi<Schedule[]>("/schedules"),

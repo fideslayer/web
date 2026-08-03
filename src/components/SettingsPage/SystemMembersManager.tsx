@@ -4,17 +4,12 @@ import { api } from "../../api";
 import type { SystemMember, SystemMemberRole } from "../../systemAccessTypes";
 
 const ROLE_OPTIONS: SystemMemberRole[] = ["owner", "manager", "viewer"];
-const AUTH_TOKEN_STORAGE_KEY = "fideslayer.authToken";
 
 interface SystemMembersManagerProps {
-  authToken?: string;
   systemId: string;
 }
 
-export function SystemMembersManager({
-  authToken = storedAuthToken(),
-  systemId,
-}: SystemMembersManagerProps) {
+export function SystemMembersManager({ systemId }: SystemMembersManagerProps) {
   const [members, setMembers] = useState<SystemMember[]>([]);
   const [userId, setUserId] = useState("");
   const [role, setRole] = useState<SystemMemberRole>("viewer");
@@ -26,7 +21,7 @@ export function SystemMembersManager({
     let cancelled = false;
     setLoading(true);
     setError(null);
-    api.listSystemMembers(systemId, authToken)
+    api.listSystemMembers(systemId)
       .then((nextMembers) => {
         if (!cancelled) setMembers(sortMembers(nextMembers));
       })
@@ -37,7 +32,7 @@ export function SystemMembersManager({
         if (!cancelled) setLoading(false);
       });
     return () => { cancelled = true; };
-  }, [authToken, systemId]);
+  }, [systemId]);
 
   async function saveMember() {
     const nextUserId = userId.trim();
@@ -48,7 +43,7 @@ export function SystemMembersManager({
     setSaving(true);
     setError(null);
     try {
-      const saved = await api.upsertSystemMember(systemId, nextUserId, role, authToken);
+      const saved = await api.upsertSystemMember(systemId, nextUserId, role);
       setMembers((current) => sortMembers([...current.filter((member) => member.user_id !== saved.user_id), saved]));
       setUserId("");
       setRole("viewer");
@@ -63,7 +58,7 @@ export function SystemMembersManager({
     setSaving(true);
     setError(null);
     try {
-      const nextMembers = await api.removeSystemMember(systemId, member.user_id, authToken);
+      const nextMembers = await api.removeSystemMember(systemId, member.user_id);
       setMembers(sortMembers(nextMembers));
     } catch (nextError) {
       setError(errorMessage(nextError));
@@ -80,7 +75,7 @@ export function SystemMembersManager({
           <strong>Manage members</strong>
           <p className="muted">Owner, manager, and viewer roles are saved through the System members API.</p>
         </div>
-        <span className="access-chip">JWT required</span>
+        <span className="access-chip">Auth0 JWT</span>
       </div>
       {loading ? <p className="muted">Loading members…</p> : null}
       {error ? <p className="settings-error" role="alert">{error}</p> : null}
@@ -122,9 +117,4 @@ function errorMessage(error: unknown) {
 
 function sortMembers(members: SystemMember[]) {
   return [...members].sort((left, right) => left.user_id.localeCompare(right.user_id));
-}
-
-function storedAuthToken() {
-  if (typeof window === "undefined") return "";
-  return window.localStorage.getItem(AUTH_TOKEN_STORAGE_KEY) ?? "";
 }

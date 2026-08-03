@@ -47,3 +47,45 @@ main {
   padding: 24px;
   overflow-y: auto;
 }
+.secondary-button {
+  background: var(--control-bg);
+  color: var(--text);
+}
+.auth-session {
+  align-items: center;
+  background: var(--panel-bg);
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  display: flex;
+  font-size: 12px;
+  gap: 12px;
+  justify-content: flex-end;
+  padding: 8px 16px;
+}
+.auth-session button {
+  padding: 6px 10px;
+}
+.auth-screen {
+  align-items: center;
+  background: var(--app-bg);
+  color: var(--text);
+  display: flex;
+  min-height: 100vh;
+  padding: 24px;
+}
+.auth-card {
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 18px 50px var(--shadow);
+  margin: 0 auto;
+  max-width: 480px;
+  padding: 32px;
+}
+.auth-card h1 {
+  font-size: 28px;
+  margin: 0 0 12px;
+}
+.auth-actions {
+  margin-top: 24px;
+}
