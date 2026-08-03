@@ -176,7 +176,7 @@
 .receipt-checklist .ready { color: var(--text); }
 .receipt-checklist .missing span { background: var(--warning-bg); color: var(--warning-text); }
 .receipt-checklist .missing button { color: var(--warning-text); font-weight: 700; }
-.preview-grid.compact { grid-template-columns: 100px minmax(0, 1fr); }
+.preview-grid.compact { grid-template-columns: 116px minmax(0, 1fr); }
 .receipt-section { border-top: 1px solid var(--border); padding-top: 12px; }
 .start-run-button { font-size: 14px; font-weight: 800; width: 100%; }
 .receipt-footnote {

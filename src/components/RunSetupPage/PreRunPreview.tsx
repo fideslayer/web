@@ -1,5 +1,6 @@
 import type { SetupReadiness, SetupStepKey } from "./runSetupSteps";
 import type { RunPreview } from "./runSetup";
+import { HelpLabel, SetupHelp } from "./SetupHelp";
 
 interface Props {
   busy: boolean;
@@ -18,31 +19,32 @@ export function PreRunPreview({ busy, error, flowCount, preview, readiness, onJu
       <div className="receipt-header">
         <div>
           <p className="eyebrow">Run receipt · Release Check report</p>
-          <h2>Ready to start?</h2>
+          <h2><HelpLabel help="The receipt is the final human check before runtime starts. It shows the Environment, Flow bundle, Report questions, and Evidence expectations that will shape the Validation output.">Ready to start?</HelpLabel></h2>
         </div>
         <span className={`receipt-state ${canStart ? "ready" : "missing"}`}>{canStart ? "Ready" : "Missing input"}</span>
       </div>
       <ReceiptChecklist onJump={onJump} readiness={readiness} />
       <dl className="preview-grid compact">
-        <dt>Environment</dt>
+        <dt><HelpLabel help="The selected Environment provides the target site and startup context for every Run in this Validation.">Environment</HelpLabel></dt>
         <dd>{preview.environment}</dd>
-        <dt>Access</dt>
+        <dt><HelpLabel help="Access context tells reviewers whether private/authenticated setup influenced what the agent could inspect.">Access</HelpLabel></dt>
         <dd>{preview.accessPolicy}</dd>
-        <dt>Mission</dt>
+        <dt><HelpLabel help="The mission is the user journey or risk the agent will evaluate before producing Report findings and Evidence.">Mission</HelpLabel></dt>
         <dd>{preview.mission}</dd>
-        <dt>Flows</dt>
+        <dt><HelpLabel help="Each Flow becomes one backend-started Run. The grouped result becomes one reviewable Validation receipt.">Flows</HelpLabel></dt>
         <dd>{flowCount}</dd>
-        <dt>Access</dt>
+        <dt><HelpLabel help="System policy controls who may trigger this Validation and view the resulting Report and Evidence.">Access policy</HelpLabel></dt>
         <dd>System policy</dd>
-        <dt>Agents</dt>
+        <dt><HelpLabel help="Agent count controls how many bounded agents can inspect a Flow. The Report still presents a single reviewer-friendly outcome.">Agents</HelpLabel></dt>
         <dd>{preview.agentCount ?? "Default"}</dd>
       </dl>
-      <PreviewList title="Report questions" items={preview.questions} />
-      <PreviewList title="Evidence expected" items={preview.evidence} />
+      <PreviewList help="Report questions are the exact prompts the reviewer expects answered after the Runs finish. They keep findings concrete instead of generic." title="Report questions" items={preview.questions} />
+      <PreviewList help="Evidence expected lists the proof the agent should capture so humans can inspect what happened, what failed, and what is uncertain." title="Evidence expected" items={preview.evidence} />
       {error && <div className="error">{error}</div>}
       <button className="start-run-button" disabled={!canStart} type="button" onClick={onStart}>
         {busy ? "Starting Release Check…" : "Start Release Check"}
       </button>
+      <SetupHelp label="Start Release Check">This action calls the unified backend trigger. The backend validates context first, starts one Run per Flow, attaches them to one review surface, and then returns the grouped Report context.</SetupHelp>
       <p className="receipt-footnote">Creates a Release Check report for this Flow bundle after the Runs start.</p>
       <RunPhases />
     </section>
@@ -70,10 +72,10 @@ function ReceiptChecklist({ onJump, readiness }: { onJump?: (index: number) => v
   );
 }
 
-function PreviewList({ title, items }: { title: string; items: string[] }) {
+function PreviewList({ help, title, items }: { help: string; title: string; items: string[] }) {
   return (
     <div className="receipt-section">
-      <strong>{title}</strong>
+      <strong><HelpLabel help={help}>{title}</HelpLabel></strong>
       <ul className="preview-list">
         {items.map((item) => <li key={item}>{item}</li>)}
       </ul>
