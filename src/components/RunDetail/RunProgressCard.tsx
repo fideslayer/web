@@ -1,26 +1,28 @@
 import type { Evidence, RunProgressItem } from "../../api";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
+import { useTranslation } from "../../i18n";
 import "./run-progress-card.css";
 
 type PhaseState = RunProgressItem["state"];
 
 export function RunProgressCard({ evidence }: { evidence: Evidence }) {
+  const { t } = useTranslation();
   const phases = evidence.run_progress;
   const activePhase = phases.find((phase) => phase.state === "active") ?? phases.find((phase) => phase.state === "blocked") ?? phases.at(-1);
 
   return (
-    <section className="run-progress-card" aria-label="Run progress">
+    <section className="run-progress-card" aria-label={t("ui.report.headlineProgress")}>
       <div className="run-progress-header">
         <div>
           <p className="eyebrow">
-            <HelpLabel help="Live progress translates runtime state into reviewer-friendly phases, so users can see whether the agent is starting, collecting evidence, producing a Report, or blocked.">
-              Live run progress
+            <HelpLabel help={t("ui.report.evidenceDetails")}>
+              {t("ui.report.headlineProgress")}
             </HelpLabel>
           </p>
-          <h2>{activePhase?.label ?? "Run progress"}</h2>
-          <p>{activePhase?.detail ?? "Waiting for runtime status."}</p>
+          <h2>{activePhase?.label ?? t("ui.report.headlineProgress")}</h2>
+          <p>{activePhase?.detail ?? t("ui.report.confidenceLoading")}</p>
         </div>
-        <span className={`run-progress-state ${runProgressState(phases)}`}>{runProgressLabel(phases)}</span>
+        <span className={`run-progress-state ${runProgressState(phases)}`}>{runProgressLabel(phases, t("ui.coverage.state.running"))}</span>
       </div>
       <ol className="run-progress-steps">
         {phases.map((phase) => (
@@ -44,9 +46,9 @@ function runProgressState(phases: RunProgressItem[]) {
   return "active";
 }
 
-function runProgressLabel(phases: RunProgressItem[]) {
+function runProgressLabel(phases: RunProgressItem[], liveLabel: string) {
   const activePhase = phases.find((phase) => phase.state === "active") ?? phases.find((phase) => phase.state === "blocked") ?? phases.at(-1);
-  return activePhase?.label ?? "Live";
+  return activePhase?.label ?? liveLabel;
 }
 
 function phaseGlyph(state: PhaseState) {

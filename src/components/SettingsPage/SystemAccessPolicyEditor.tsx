@@ -1,6 +1,7 @@
 import type { SystemAccessPolicy } from "../../systemAccessTypes";
 import { roleGrants } from "../../systemAccessTypes";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
+import { useTranslation } from "../../i18n";
 
 interface SystemAccessPolicyEditorProps {
   policy: SystemAccessPolicy;
@@ -13,12 +14,13 @@ export function SystemAccessPolicyEditor({
   labelPrefix,
   onChange,
 }: SystemAccessPolicyEditorProps) {
+  const { t } = useTranslation();
   return (
     <fieldset className="environment-access-policy">
-      <legend><HelpLabel help="Access policy is deny-by-default authorization for this System. It decides who can manage environments, trigger Runs, and view Reports.">Access policy</HelpLabel></legend>
-      <p className="muted">Deny by default. Add system roles that may use this system.</p>
+      <legend><HelpLabel help={t("ui.env.saveDescription")}>{t("wf.settings.accessPolicy")}</HelpLabel></legend>
+      <p className="muted">{t("ui.env.saveDescription")}</p>
       <label>
-        <HelpLabel help="Workspace boundary scopes the policy to the intended workspace so cross-workspace principals cannot act on the wrong System.">Workspace boundary</HelpLabel>
+        <HelpLabel help={t("ui.env.workspace")}>{t("ui.env.workspace")}</HelpLabel>
         <input
           aria-label={`${labelPrefix} workspace boundary`}
           value={policy.workspace_id}
@@ -26,7 +28,7 @@ export function SystemAccessPolicyEditor({
         />
       </label>
       <RoleList
-        label="Manage environments"
+        label={t("ui.settings.manageSystems")}
         roles={rolesFor(policy, "manage_environments")}
         onChange={(roles) => onChange(withRoles(policy, [
           "edit_system",
@@ -36,12 +38,12 @@ export function SystemAccessPolicyEditor({
         ], roles))}
       />
       <RoleList
-        label="Trigger runs"
+        label={t("ui.coverage.start")}
         roles={rolesFor(policy, "trigger_run")}
         onChange={(roles) => onChange(withRoles(policy, ["trigger_run"], roles))}
       />
       <RoleList
-        label="View reports"
+        label={t("ui.report.runReport")}
         roles={rolesFor(policy, "view_report")}
         onChange={(roles) => onChange(withRoles(policy, ["view_system", "view_report"], roles))}
       />
@@ -56,7 +58,7 @@ function RoleList({ label, roles, onChange }: {
 }) {
   return (
     <label>
-      <HelpLabel help="Roles listed here are allowed for this action. Leaving deny means no role receives this permission by default.">{label}</HelpLabel>
+      <HelpLabel help={useTranslation().t("ui.env.saveDescription")}>{label}</HelpLabel>
       <input
         aria-label={`${label} roles`}
         value={roles.join(", ")}

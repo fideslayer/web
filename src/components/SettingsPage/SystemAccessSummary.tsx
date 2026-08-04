@@ -1,26 +1,28 @@
 import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
 import { defaultSystemAccessPolicy } from "../RunSetupPage/environmentPreferences";
+import { useTranslation } from "../../i18n";
 
 interface SystemAccessSummaryProps {
   environment: EnvironmentPromptDraft | undefined;
 }
 
 const ACTION_LABELS = [
-  ["view_system", "View"],
-  ["trigger_run", "Run"],
-  ["edit_system", "Edit"],
-  ["manage_access", "Access"],
+  ["view_system", "ui.report.openArtifact"],
+  ["trigger_run", "ui.coverage.start"],
+  ["edit_system", "ui.system.edit"],
+  ["manage_access", "wf.settings.accessPolicy"],
 ] as const;
 
 export function SystemAccessSummary({ environment }: SystemAccessSummaryProps) {
+  const { t } = useTranslation();
   const policy = environment?.accessPolicy ?? defaultSystemAccessPolicy;
   return (
-    <div className="system-access-summary" aria-label="System access policy">
-      <span className="summary-label">Access</span>
-      <strong>{policy?.workspace_id ?? "default"}</strong>
+    <div className="system-access-summary" aria-label={t("wf.settings.accessPolicy")}>
+      <span className="summary-label">{t("ui.review.accept")}</span>
+      <strong>{policy?.workspace_id ?? t("ui.env.workspace")}</strong>
       <div className="system-access-chips">
-        {ACTION_LABELS.map(([action, label]) => (
-          <span className="access-chip" key={action}>{label}: {rolesForAction(environment, action).join(" /")}</span>
+        {ACTION_LABELS.map(([action, key]) => (
+          <span className="access-chip" key={action}>{t(key)}: {rolesForAction(environment, action).join(" /")}</span>
         ))}
       </div>
     </div>

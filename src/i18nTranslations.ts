@@ -3,6 +3,7 @@ import { ADDITIONAL_TRANSLATIONS, type AdditionalTranslationKey } from "./additi
 import { WORKFLOW_TRANSLATIONS, type WorkflowTranslationKey } from "./workflowTranslations";
 import { SETUP_DESCRIPTION_TRANSLATIONS, type SetupDescriptionTranslationKey } from "./setupDescriptionTranslations";
 
+
 export type Locale = "en" | "es" | "he";
 
 const ENGLISH_TRANSLATIONS = {

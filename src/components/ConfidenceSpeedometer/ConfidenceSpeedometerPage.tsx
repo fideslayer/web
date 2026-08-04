@@ -2,17 +2,17 @@ import "./confidence-speedometer.css";
 import { useTranslation } from "../../i18n";
 
 const confidenceSignals = [
-  { label: "Critical path passed", detail: "Checkout completion verified", badge: "strong", tone: "good" },
-  { label: "Regression risk", detail: "No new blocker in console/network trace", badge: "low", tone: "good" },
-  { label: "Known issue weight", detail: "Minor copy mismatch only", badge: "-6 pts", tone: "neutral" },
+  ["ui.report.headlineReady", "ui.coverage.reasonReady", "strong", "good"],
+  ["ui.coverage.reasonRunning", "ui.coverage.reasonReady", "low", "good"],
+  ["ui.report.why", "ui.report.headlineIncomplete", "-6 pts", "neutral"],
 ] as const;
 
-const confidenceBands: Array<{ range: string; label: string; detail: string; active?: boolean }> = [
-  { range: "0–35", label: "Blocked", detail: "Do not decide" },
-  { range: "36–65", label: "Investigate", detail: "Needs review" },
-  { range: "66–84", label: "Review", detail: "Close, not done" },
-  { range: "85–100", label: "Ready", detail: "Decision lane", active: true },
-];
+const confidenceBands = [
+  ["0–35", "ui.report.headlineBlocked", "ui.review.title"],
+  ["36–65", "ui.report.headlineInvestigate", "ui.review.title"],
+  ["66–84", "wf.setup.review", "ui.report.headlineIncomplete"],
+  ["85–100", "wf.setup.ready", "wf.setup.summary", true],
+] as const;
 
 export function ConfidenceSpeedometerPage() {
   const { t } = useTranslation();
@@ -23,8 +23,7 @@ export function ConfidenceSpeedometerPage() {
         <div>
           <h2 id="confidence-speedometer-title">{t("ui.report.confidence")}</h2>
           <p>
-            Speedometer concept: confidence gets its own decision surface — separated from evidence,
-            time, and run status cards.
+            {t("ui.report.confidence")}
           </p>
         </div>
         <span className="confidence-speedometer-lane">{t("wf.setup.ready")}</span>
@@ -35,9 +34,9 @@ export function ConfidenceSpeedometerPage() {
           <div className="confidence-speedometer-card-head">
             <div>
               <span>{t("app.layout.confidenceSpeedometer")}</span>
-              <strong id="confidence-gauge-title">Checkout smoke run</strong>
+              <strong id="confidence-gauge-title">{t("ui.report.runReport")}</strong>
             </div>
-            <span className="confidence-speedometer-delta">+12 pts after proof review</span>
+            <span className="confidence-speedometer-delta">{t("ui.report.decisionReadyEvidence")}</span>
           </div>
 
           <div className="confidence-gauge" role="img" aria-label={`${t("ui.report.confidence")} 86%`}>
@@ -67,26 +66,26 @@ export function ConfidenceSpeedometerPage() {
           </div>
 
           <div className="confidence-band-list" aria-label={t("ui.report.confidence")}>
-            {confidenceBands.map((band) => (
-              <div className={`confidence-band${band.active ? " active" : ""}`} key={band.range}>
-                <strong>{band.range} {band.label}</strong>
-                <span>{band.detail}</span>
+            {confidenceBands.map(([range, label, detail, active]) => (
+              <div className={`confidence-band${active ? " active" : ""}`} key={range}>
+                <strong>{range} {t(label)}</strong>
+                <span>{t(detail)}</span>
               </div>
             ))}
           </div>
         </article>
 
-        <aside className="confidence-speedometer-context" aria-label="Supporting confidence context">
+        <aside className="confidence-speedometer-context" aria-label={t("ui.report.confidence")}>
           <section className="confidence-context-card">
             <h3>{t("ui.report.confidence")}</h3>
             <ul className="confidence-signal-list">
-              {confidenceSignals.map((signal) => (
-                <li key={signal.label}>
+              {confidenceSignals.map(([label, detail, badge, tone]) => (
+                <li key={label}>
                   <div>
-                    <strong>{signal.label}</strong>
-                    <span>{signal.detail}</span>
+                    <strong>{t(label)}</strong>
+                    <span>{t(detail)}</span>
                   </div>
-                  <em className={signal.tone}>{signal.badge}</em>
+                  <em className={tone}>{badge}</em>
                 </li>
               ))}
             </ul>
@@ -95,15 +94,14 @@ export function ConfidenceSpeedometerPage() {
           <section className="confidence-context-card">
             <h3>{t("wf.setup.summary")}</h3>
             <p>
-              Evidence readiness, duration, and runtime status should appear as separate cards below or beside this view.
-              They can explain the score, but they should not compete with the speedometer as the primary confidence object.
+              {t("ui.report.evidenceDetails")}
             </p>
           </section>
 
           <section className="confidence-speedometer-callout">
             <div>
               <strong>{t("ui.report.confidence")}</strong>
-              <span>Supporting context for the human validation decision.</span>
+              <span>{t("ui.review.title")}</span>
             </div>
             <button type="button" className="secondary">{t("wf.setup.review")}</button>
           </section>

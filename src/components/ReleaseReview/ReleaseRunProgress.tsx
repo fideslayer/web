@@ -1,4 +1,5 @@
 import type { Validation, Run } from "../../api";
+import { useTranslation } from "../../i18n";
 import "./release-run-progress.css";
 
 interface Props {
@@ -13,6 +14,7 @@ interface RunProgressRow {
 }
 
 export function ReleaseRunProgress({ validation, rows }: Props) {
+  const { t } = useTranslation();
   const runningCount = rows.filter((row) => row.status === "initializing" || row.status === "running").length;
   const readyForReport = rows.filter((row) => row.status === "done").length;
   const blockedCount = rows.filter((row) => row.status === "blocked" || row.status === "failed" || row.status === "stopped").length;
@@ -20,30 +22,30 @@ export function ReleaseRunProgress({ validation, rows }: Props) {
   const percent = total > 0 ? Math.round((readyForReport / total) * 100) : 0;
 
   return (
-    <section aria-label="Grouped run progress" className="grouped-run-progress">
+    <section aria-label={t("ui.report.headlineProgress")} className="grouped-run-progress">
       <div className="section-heading-row progress-heading">
         <div>
-          <p className="eyebrow">Grouped run progress</p>
-          <h2>Flow Runs before final report</h2>
+          <p className="eyebrow">{t("ui.report.headlineProgress")}</p>
+          <h2>{t("ui.report.runReport")}</h2>
         </div>
-        <span>{readyForReport}/{total || 0} report-ready</span>
+        <span>{readyForReport}/{total || 0} {t("ui.report.headlineReady")}</span>
       </div>
-      <div className="progress-meter" aria-label={`${percent}% of Flow Runs report-ready`}>
+      <div className="progress-meter" aria-label={`${percent}% ${t("ui.report.confidence")}`}>
         <span style={{ width: `${percent}%` }} />
       </div>
       <div className="progress-metrics">
-        <ProgressMetric label="Running" value={runningCount} />
-        <ProgressMetric label="Ready for report" value={readyForReport} />
-        <ProgressMetric label="Needs attention" value={blockedCount} />
+        <ProgressMetric label={t("ui.coverage.state.running")} value={runningCount} />
+        <ProgressMetric label={t("ui.report.headlineReady")} value={readyForReport} />
+        <ProgressMetric label={t("ui.report.headlineBlocked")} value={blockedCount} />
       </div>
-      {rows.length === 0 ? <p className="muted">Start a grouped Validation to see each Flow Run move toward report readiness.</p> : null}
+      {rows.length === 0 ? <p className="muted">{t("ui.env.addPrompt")}</p> : null}
       <ol className="progress-run-list">
         {rows.map((row) => (
           <li className={progressClass(row.status)} key={row.runId}>
             <span>{progressIcon(row.status)}</span>
             <div>
               <strong>{row.flowName}</strong>
-              <p>{progressCopy(row.status)}</p>
+              <p>{progressCopy(row.status, t)}</p>
             </div>
           </li>
         ))}
@@ -68,11 +70,11 @@ function progressIcon(status: Run["status"]) {
   return "…";
 }
 
-function progressCopy(status: Run["status"]) {
-  if (status === "done") return "Report evidence is ready for the validation summary.";
-  if (status === "blocked") return "Blocked before the report could be trusted.";
-  if (status === "failed") return "Runtime failed and needs owner attention.";
-  if (status === "stopped") return "Stopped by a reviewer before report readiness.";
-  if (status === "initializing") return "Queued and starting the agent runtime.";
-  return "Agent is running checks and collecting evidence.";
+function progressCopy(status: Run["status"], t: ReturnType<typeof useTranslation>["t"]) {
+  if (status === "done") return t("ui.coverage.reasonReady");
+  if (status === "blocked") return t("ui.coverage.reasonBlocked");
+  if (status === "failed") return t("ui.report.headlineBlocked");
+  if (status === "stopped") return t("ui.review.stopRun");
+  if (status === "initializing") return t("ui.report.headlineProgress");
+  return t("ui.coverage.reasonRunning");
 }

@@ -8,9 +8,15 @@ export default [
   ...recommendedIncremental,
   {
     files: [
+      "src/components/RunDetail/RunProgressCard.tsx",
       "src/components/RunDetailSections/AgentReportReviewSummary.tsx",
       "src/components/RunDetailSections/EvidenceCaptureSummary.tsx",
+      "src/components/SettingsPage/EnvironmentCreateModal.tsx",
+      "src/components/SettingsPage/SystemAccessPolicyEditor.tsx",
+      "src/components/SettingsPage/SystemAccessSummary.tsx",
       "src/components/SettingsPage/SystemMembersManager.tsx",
+      "src/components/ConfidenceSpeedometer/ConfidenceSpeedometerPage.tsx",
+      "src/components/ReleaseReview/ReleaseRunProgress.tsx",
     ],
     plugins: { i18next: i18next.rules ? i18next : i18next.default },
     rules: {

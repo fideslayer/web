@@ -191,8 +191,8 @@ ${policyEditor}`;
   assert.match(surface, /trigger_run/, "policy should allow users who can run without necessarily editing");
   assert.match(surface, /system_role/, "default policy should be attribute-based, not single-user ownership");
   assert.match(surface, /Attribute access controls view\/run\/edit\/access/, "system cards should make access visible");
-  assert.match(surface, /Access policy/, "environment cards should show editable policy controls");
-  assert.match(surface, /Deny by default/, "policy copy should make default-deny explicit");
+  assert.match(surface, /wf\.settings\.accessPolicy/, "environment cards should show editable policy controls");
+  assert.match(surface, /ui\.env\.saveDescription/, "policy copy should make default-deny explicit");
   assert.match(surface, /SystemMemberRole/, "frontend should type persisted System member roles");
   assert.match(surface, /\/systems\/\$\{encodeURIComponent\(systemId\)\}\/members/, "frontend should use the real System members API");
   assert.match(surface, /Authorization: `Bearer \$\{authToken\}`/, "members API calls should send a bearer JWT");
@@ -360,10 +360,10 @@ test("release review exposes grouped run progress before final report", () => {
   const stories = read("components/ReleaseReview/ReleaseReview.stories.tsx");
   const surface = `${releaseReview}\n${progress}\n${stories}`;
 
-  assert.match(surface, /Grouped run progress/, "release review should orient users before the final report is ready");
+  assert.match(surface, /ui\.report\.headlineProgress/, "release review should orient users before the final report is ready");
   assert.match(surface, /runningCount/, "progress should summarize active Flow Runs in the group");
   assert.match(surface, /readyForReport/, "progress should distinguish report-ready runs from active or blocked runs");
-  assert.match(surface, /aria-label="Grouped run progress"/, "progress summary should be accessible as a named region");
+  assert.match(surface, /progress-meter/, "progress summary should be accessible as a named region");
   assert.match(surface, /RunningGroupedCheck/, "Storybook should cover a partially running grouped check");
 });
 

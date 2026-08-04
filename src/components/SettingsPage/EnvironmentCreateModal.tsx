@@ -33,9 +33,9 @@ export function EnvironmentCreateModal({
           <div>
             <p className="eyebrow">{t("wf.settings.newEnvironment")}</p>
             <h3 id="environment-create-title">
-              <HelpLabel help="Add a sibling target under the current System so the same Flow can run against different URLs or prompts.">{t("wf.settings.addEnvironment")}</HelpLabel> to {systemName || t("wf.setup.system")}
+              <HelpLabel help={t("ui.env.addPrompt")}>{t("wf.settings.addEnvironment")}</HelpLabel> {t("ui.report.environment")} {systemName || t("wf.setup.system")}
             </h3>
-            <p className="muted">Environments provide URL/context; runs always use Kubernetes.</p>
+            <p className="muted">{t("ui.env.environmentsNote")}</p>
           </div>
           <button className="secondary-button" type="button" onClick={onClose}>{t("wf.settings.close")}</button>
         </div>
@@ -44,7 +44,7 @@ export function EnvironmentCreateModal({
           <div className="environment-prompt-preview">
             <span>{t("wf.setup.system")}</span>
             <strong>{fixedSystemName}</strong>
-            <span>Environment will be created under this system.</span>
+            <span>{t("ui.env.addPrompt")}</span>
           </div>
         ) : (
           <label>
@@ -69,7 +69,7 @@ export function EnvironmentCreateModal({
         <label>
           <HelpLabel help="Target URL is the exact app/site the agent should exercise when this environment is selected in Run Setup.">{t("wf.settings.targetUrl")}</HelpLabel>
           <input
-            placeholder="https://qa.x.com"
+            placeholder={t("wf.settings.targetUrl")}
             value={createDraft.siteUrl}
             onChange={(event) => onDraftChange({ ...createDraft, siteUrl: event.target.value })}
           />
@@ -77,20 +77,20 @@ export function EnvironmentCreateModal({
         <label>
           <HelpLabel help="Initial prompt tells the agent how to use this environment and seeded data. Keep secrets out; backend runtime config owns secrets.">{t("wf.settings.initialPrompt")}</HelpLabel>
           <textarea
-            placeholder="Run against https://qa.x.com using QA seeded data."
+            placeholder={t("wf.settings.initialPrompt")}
             rows={5}
             value={createDraft.initialPrompt}
             onChange={(event) => onDraftChange({ ...createDraft, initialPrompt: event.target.value })}
           />
         </label>
         <div className="environment-prompt-preview">
-          <span>Detected target</span>
-          <strong>{createDraft.siteUrl.trim() || "No URL set yet"}</strong>
-          <span>Runs always use Kubernetes.</span>
+          <span>{t("ui.env.currentPreview")}</span>
+          <strong>{createDraft.siteUrl.trim() || t("ui.env.noSystemSelected")}</strong>
+          <span>{t("ui.env.saveDescription")}</span>
         </div>
         <div className="settings-actions environment-modal-actions">
           <button className="secondary-button" type="button" onClick={onClose}>{t("wf.settings.cancel")}</button>
-          <HelpLabel help="Create environment saves this sibling target so existing System Flows can run against it and Reports show the correct context.">Create action</HelpLabel>
+          <HelpLabel help="Create environment saves this sibling target so existing System Flows can run against it and Reports show the correct context.">{t("wf.settings.createEnvironment")}</HelpLabel>
           <button type="button" onClick={onCreate}>{t("wf.settings.createEnvironment")}</button>
         </div>
       </section>
