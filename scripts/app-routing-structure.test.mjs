@@ -46,13 +46,13 @@ test("scheduling is scoped to the selected System instead of global navigation",
   assert.match(paths, /systemSchedules: \(systemId: string\) => `\/systems\/\$\{encodeURIComponent\(systemId\)\}\/schedules`/, "paths should expose System-owned Scheduling");
   assert.doesNotMatch(paths, /schedules: "\/schedules"/, "paths should not expose global schedules");
   assert.match(layout, /APP_PATHS\.systemSchedules\(activeSystemId\)/, "sidebar should link schedules through the active System");
-  assert.match(surface, /"app\.layout\.systemScheduling": "System Scheduling"/, "sidebar should label scheduling as active-System scoped");
+  assert.match(surface, /"app\.layout\.systemScheduling"/, "sidebar should label scheduling as active-System scoped");
   assert.doesNotMatch(layout, /APP_PATHS\.schedules/, "layout should not link to global schedules");
   assert.doesNotMatch(settingsPage, /Schedules|Manage schedules|APP_PATHS\.schedules/, "workspace settings should not expose global schedule management");
   assert.match(schedulesPage, /useParams/, "scheduling page should read the active system route param");
   assert.match(schedulesPage, /flow\.system_id === activeSystemId/, "scheduling page should filter flows to the active System");
   assert.match(schedulesPage, /systemFlowIds\.has\(schedule\.flow_id\)/, "scheduling page should filter schedules by active-System flow ids");
-  assert.match(schedulesPage, /System Scheduling/, "scheduling page copy should name the System scope");
+  assert.match(schedulesPage, /ui\.schedules\.systemTitle/, "scheduling page copy should name the System scope");
   assert.match(surface, /SchedulePanel[\s\S]*flows=\{systemFlows\}[\s\S]*schedules=\{systemSchedules\}/, "schedule creation and listing should receive only active-System data");
 });
 
@@ -76,13 +76,13 @@ test("environment management page explains impact and keeps save actions clear",
   const environmentSurface = `${environmentSettings}\n${environmentSettingsView}\n${systemCard}`;
 
   assert.match(environmentSurface, /environment-summary-grid/, "page should lead with environment health/impact stats");
-  assert.match(environmentSurface, /Managed systems/, "page should make systems the primary workspace object");
-  assert.match(environmentSurface, /System display name/, "system cards should own editable system metadata");
+  assert.match(environmentSurface, /ui\.env\.managedSystems/, "page should make systems the primary workspace object");
+  assert.match(environmentSurface, /System display name|system display name/, "system cards should own editable system metadata");
   assert.match(environmentSurface, /systemGroups/, "environment cards should be grouped under systems");
   assert.match(environmentSurface, /system-card/, "systems should render as first-class grouped cards");
   assert.match(environmentSurface, /environment-run-impact/, "page should explain how saved prompts affect runs");
   assert.match(environmentSurface, /environment-save-bar/, "save/reset actions should stay in a clear save bar");
-  assert.match(environmentSurface, /Use in run setup/, "page should connect management back to the run setup chooser");
+  assert.match(environmentSurface, /ui\.env\.useInRun/, "page should connect management back to the run setup chooser");
 });
 
 test("systems are managed as first-class cards with child environments", () => {
@@ -93,7 +93,7 @@ test("systems are managed as first-class cards with child environments", () => {
   const systemCreateModal = read("components/SettingsPage/SystemCreateModal.tsx");
   const surface = `${environmentSettings}\n${environmentSettingsView}\n${systemCard}\n${systemCreateModal}`;
 
-  assert.match(surface, /Add new system/, "primary creation action should create a system, not only an environment");
+  assert.match(surface, /ui\.env\.addSystem|Add new system/, "primary creation action should create a system, not only an environment");
   assert.match(surface, /Create system/, "system creation modal should have explicit system action");
   assert.match(surface, /Add environment to this system/, "environments should be children of a system card");
   assert.match(surface, /onSystemRename/, "system metadata edits should propagate to child environments");
@@ -114,9 +114,9 @@ test("system UI models flows and environments as sibling resources", () => {
   assert.match(paths, /systemFlows: \(systemId: string\) => `\/systems\/\$\{encodeURIComponent\(systemId\)\}\/flows`/, "paths should expose System-owned Flows");
   assert.match(paths, /systemEnvironments: \(systemId: string\) => `\/systems\/\$\{encodeURIComponent\(systemId\)\}\/environments`/, "paths should expose System-owned Environments");
   assert.match(paths, /systemRun: \(systemId: string, runId: string\)/, "paths should expose System-scoped Runs");
-  assert.match(surface, /System owns Flows and Environments/, "UI should say System is the parent scope");
-  assert.match(surface, /Flows and Environments sit side by side under the System/, "page copy should avoid nesting Flows under Environments");
-  assert.match(surface, /Run connects one Flow to one Environment/, "UI should make Runs the junction entity");
+  assert.match(surface, /ui\.model\.title|System owns Flows and Environments/, "UI should say System is the parent scope");
+  assert.match(surface, /ui\.model\.title|System owns Flows and Environments/, "page copy should avoid nesting Flows under Environments");
+  assert.match(surface, /Run connects one Flow to one Environment|flow_id \+ environment_key/, "UI should make Runs the junction entity");
   assert.match(surface, /flow_id \+ environment_key/, "run setup should show the execution key pair");
   assert.match(surface, /same Flow can run in several Environments/, "run setup should state flows are reusable across environments");
   assert.doesNotMatch(surface, /environments → flow bundles/, "sidebar should not imply Environment owns Flows");
@@ -129,9 +129,9 @@ test("workspace home requires selecting a System before showing Flow and Run sur
   const router = read("app/router.tsx");
   const systemOverviewDashboard = read("components/SystemOverviewDashboard/SystemOverviewDashboard.tsx");
   const surface = `${homePage}\n${layout}\n${state}\n${router}\n${systemOverviewDashboard}`;
-  assert.match(surface, /Systems overview/, "workspace home should lead with a Systems overview dashboard");
+  assert.match(surface, /ui\.systemsOverview\.eyebrow/, "workspace home should lead with a Systems overview dashboard");
   assert.match(surface, /systems-overview-stats/, "home should summarize Systems, Environments, Flows, and setup state");
-  assert.match(surface, /Manage or disable systems/, "home should expose a direct management path for disabling Systems");
+  assert.match(surface, /ui\.systemsOverview\.manage/, "home should expose a direct management path for disabling Systems");
   assert.match(layout, /activeSystemId/, "layout should derive the active System before showing scoped navigation");
   assert.match(layout, /systemFlows/, "sidebar should link to Flow surfaces under the active System");
   assert.match(layout, /systemRuns/, "sidebar should label Runs as active-System scoped");

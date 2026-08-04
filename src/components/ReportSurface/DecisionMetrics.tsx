@@ -1,4 +1,5 @@
 import type { Evidence } from "../../api";
+import { useTranslation } from "../../i18n";
 import type { EvidenceReadinessItem } from "./reportResult";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 
@@ -10,6 +11,7 @@ interface DecisionMetricsProps {
 }
 
 export function DecisionMetrics({ confidence, duration, reviewEvidence, runtimeStatus }: DecisionMetricsProps) {
+  const { t } = useTranslation();
   const readyReviewEvidence = reviewEvidence.filter((item) => item.status === "ready").length;
   const evidenceMetric = requiredEvidenceMetric(reviewEvidence);
 
@@ -17,8 +19,8 @@ export function DecisionMetrics({ confidence, duration, reviewEvidence, runtimeS
     <div className="decision-metrics">
       <ConfidenceMetric confidence={confidence} />
       <RequiredEvidenceMetric metric={evidenceMetric} ready={readyReviewEvidence} total={reviewEvidence.length} />
-      <MetricCard help="Duration helps reviewers understand whether the Run had enough time to inspect the journey and whether unusually short output should be questioned." label="Duration" value={duration} />
-      <MetricCard help="Runtime status tells whether the agent finished normally, is still collecting Evidence, or failed before producing a complete Report." label="Runtime" value={runRuntimeLabel(runtimeStatus)} />
+      <MetricCard help={t("ui.report.runTiming")} label={t("ui.report.runTiming")} value={duration} />
+      <MetricCard help={t("ui.report.runContext")} label={t("ui.report.runContext")} value={runRuntimeLabel(runtimeStatus)} />
     </div>
   );
 }
@@ -33,6 +35,7 @@ function MetricCard({ help, label, value }: { help: string; label: string; value
 }
 
 function ConfidenceMetric({ confidence }: { confidence: number | null }) {
+  const { t } = useTranslation();
   const percent = typeof confidence === "number" ? Math.round(confidence * 100) : 0;
 
   return (
@@ -40,23 +43,24 @@ function ConfidenceMetric({ confidence }: { confidence: number | null }) {
       <div className="trust-bar" aria-hidden="true">
         <span style={{ height: `${String(percent)}%` }} />
       </div>
-      <span><HelpLabel help="Confidence is the agent's estimate of how strongly the collected Evidence supports the Report. It is a signal for review, not an automatic decision.">Confidence</HelpLabel></span>
+      <span><HelpLabel help={t("ui.report.confidence")}>{t("ui.report.confidence")}</HelpLabel></span>
       <strong><ConfidenceValue confidence={confidence} /></strong>
     </div>
   );
 }
 
 function RequiredEvidenceMetric({ metric, ready, total }: { metric: EvidenceMetric; ready: number; total: number }) {
+  const { t } = useTranslation();
   const percentLabel = String(metric.percent);
 
   return (
     <div className="decision-metric required-evidence-metric">
-      <span><HelpLabel help="Required Evidence counts the must-have proof configured for this Report. Missing required Evidence should prevent a clean pass.">Required evidence</HelpLabel></span>
+      <span><HelpLabel help={t("ui.report.requiredEvidence")}>{t("ui.report.requiredEvidence")}</HelpLabel></span>
       <strong>{String(ready)}/{String(total)}</strong>
       <div
         className={`required-evidence-progress ${metric.tone}`}
         role="progressbar"
-        aria-label="Required evidence readiness"
+        aria-label={t("ui.report.requiredEvidenceReadiness")}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={metric.percent}
@@ -68,10 +72,11 @@ function RequiredEvidenceMetric({ metric, ready, total }: { metric: EvidenceMetr
 }
 
 function ConfidenceValue({ confidence }: { confidence: number | null }) {
+  const { t } = useTranslation();
   if (typeof confidence === "number") return <>{formatScore(confidence)}</>;
 
   return (
-    <span className="confidence-loading" role="status" aria-label="Confidence loading">
+    <span className="confidence-loading" role="status" aria-label={t("ui.report.confidenceLoading")}>
       <span aria-hidden="true" />
     </span>
   );

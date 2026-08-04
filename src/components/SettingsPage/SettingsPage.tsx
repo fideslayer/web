@@ -1,19 +1,21 @@
 import "./settings-page.css";
+import { useTranslation } from "../../i18n";
 
 export function SettingsPage() {
+  const { t } = useTranslation();
   return (
     <section className="settings-page" aria-labelledby="settings-title">
       <div className="page-header">
-        <p className="eyebrow">Workspace settings</p>
-        <h2 id="settings-title">Workspace preferences</h2>
-        <p className="muted">Manage shared workspace configuration separately from user preferences.</p>
+        <p className="eyebrow">{t("ui.settings.workspaceEyebrow")}</p>
+        <h2 id="settings-title">{t("ui.settings.workspaceTitle")}</h2>
+        <p className="muted">{t("ui.settings.workspaceDescription")}</p>
       </div>
       <div className="settings-card settings-link-card">
         <div>
-          <h3>Systems and environments</h3>
-          <p className="muted">Shared system targets, environment prompts, and runtime choices used by every run.</p>
+          <h3>{t("ui.settings.systemsTitle")}</h3>
+          <p className="muted">{t("ui.settings.systemsDescription")}</p>
         </div>
-        <a className="use-in-run-link" href="/environments">Manage systems</a>
+        <a className="use-in-run-link" href="/environments">{t("ui.settings.manageSystems")}</a>
       </div>
     </section>
   );

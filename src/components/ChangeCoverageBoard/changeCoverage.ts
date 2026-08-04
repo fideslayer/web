@@ -1,4 +1,5 @@
 import type { Flow, Run } from "../../api";
+import type { TranslationKey } from "../../i18nTranslations";
 
 export type CoverageState = "needs_run" | "running" | "ready_for_decision" | "blocked" | "stale" | "accepted";
 type CoverageAction = "start" | "retry" | "open_result" | "none";
@@ -8,7 +9,12 @@ export interface ChangeCoverageRow {
   latestRun: Run | null;
   state: CoverageState;
   action: CoverageAction;
-  reason: string;
+  reason: TranslationMessage;
+}
+
+interface TranslationMessage {
+  key: TranslationKey;
+  variables?: Record<string, string>;
 }
 
 export function deriveCoverageRows(flows: Flow[], runs: Run[]): ChangeCoverageRow[] {
@@ -55,13 +61,14 @@ function latestRunForFlow(flow: Flow, runs: Run[]) {
     .sort((left, right) => Date.parse(right.created_at) - Date.parse(left.created_at))[0] ?? null;
 }
 
-function coverageReason(flow: Flow, run: Run | null, state: CoverageState) {
-  if (!flow.site_url.trim()) return "Missing integrated environment URL.";
-  if (!flow.goal.trim()) return "Missing run flow goal.";
-  if (!run) return "No run covers this change yet.";
-  if (state === "running") return "Latest run is still active.";
-  if (state === "accepted") return `Human review recorded: ${run.review_decision}.`;
-  if (state === "stale") return "Latest Report predates the current change context.";
-  if (state === "blocked") return run.blocked_bucket?.split("_").join(" ") ?? "Latest run lacks trustworthy Report evidence.";
-  return "Latest Report is ready for human review.";
+function coverageReason(flow: Flow, run: Run | null, state: CoverageState): TranslationMessage {
+  if (!flow.site_url.trim()) return { key: "ui.coverage.reasonMissingUrl" };
+  if (!flow.goal.trim()) return { key: "ui.coverage.reasonMissingGoal" };
+  if (!run) return { key: "ui.coverage.reasonNoRun" };
+  if (state === "running") return { key: "ui.coverage.reasonRunning" };
+  if (state === "accepted") return { key: "ui.coverage.reasonAccepted", variables: { decision: run.review_decision ?? "" } };
+  if (state === "stale") return { key: "ui.coverage.reasonStale" };
+  if (state === "blocked" && !run.blocked_bucket) return { key: "ui.coverage.reasonBlocked" };
+  if (state === "blocked") return { key: "ui.coverage.reasonBlocked", variables: { decision: run.blocked_bucket?.split("_").join(" ") ?? "" } };
+  return { key: "ui.coverage.reasonReady" };
 }

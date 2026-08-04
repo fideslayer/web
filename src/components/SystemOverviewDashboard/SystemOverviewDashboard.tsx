@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useTranslation } from "../../i18n";
 import type { SystemOverviewCard } from "./systemOverviewTypes";
 import "./system-overview-dashboard.css";
 
@@ -17,6 +18,7 @@ export function SystemOverviewDashboard({
   onSelectSystem,
   systemPath,
 }: SystemOverviewDashboardProps) {
+  const { t } = useTranslation();
   const totalEnvironmentCount = cards.reduce((total, card) => total + card.environmentCount, 0);
   const totalFlowCount = cards.reduce((total, card) => total + card.flowCount, 0);
   const setupNeededCount = cards.filter((card) => card.environmentCount === 0 || card.flowCount === 0).length;
@@ -25,38 +27,35 @@ export function SystemOverviewDashboard({
     <section className="workspace-home systems-overview" aria-labelledby="workspace-home-title">
       <div className="systems-overview-hero">
         <div>
-          <p className="eyebrow">Systems overview</p>
-          <h2 id="workspace-home-title">Manage every FidesLayer System from one dashboard</h2>
-          <p className="muted">
-            Create a System, open its scoped Flows and Runs, or manage the environments that decide whether that System
-            is active in validations.
-          </p>
+          <p className="eyebrow">{t("ui.systemsOverview.eyebrow")}</p>
+          <h2 id="workspace-home-title">{t("ui.systemsOverview.title")}</h2>
+          <p className="muted">{t("ui.systemsOverview.description")}</p>
         </div>
-        <div className="systems-overview-actions" aria-label="System dashboard actions">
-          <button type="button" onClick={onCreateSystem}>Create system</button>
-          <Link className="settings-link" to={environmentsPath}>Manage or disable systems</Link>
+        <div className="systems-overview-actions" aria-label={t("ui.systemsOverview.actions")}>
+          <button type="button" onClick={onCreateSystem}>{t("ui.systemsOverview.create")}</button>
+          <Link className="settings-link" to={environmentsPath}>{t("ui.systemsOverview.manage")}</Link>
         </div>
       </div>
-      <div className="systems-overview-stats" aria-label="Systems summary">
-        <article><span className="summary-label">Systems</span><strong>{cards.length}</strong><span className="muted">Product/site boundaries</span></article>
-        <article><span className="summary-label">Environments</span><strong>{totalEnvironmentCount}</strong><span className="muted">Runnable targets</span></article>
-        <article><span className="summary-label">Flows</span><strong>{totalFlowCount}</strong><span className="muted">Checks scoped to Systems</span></article>
-        <article><span className="summary-label">Needs setup</span><strong>{setupNeededCount}</strong><span className="muted">Missing Flows or Environments</span></article>
+      <div className="systems-overview-stats" aria-label={t("ui.systemsOverview.summary")}>
+        <article><span className="summary-label">{t("ui.systemsOverview.systems")}</span><strong>{cards.length}</strong><span className="muted">{t("ui.systemsOverview.productBoundaries")}</span></article>
+        <article><span className="summary-label">{t("ui.systemsOverview.environments")}</span><strong>{totalEnvironmentCount}</strong><span className="muted">{t("ui.systemsOverview.runnableTargets")}</span></article>
+        <article><span className="summary-label">{t("ui.systemsOverview.flows")}</span><strong>{totalFlowCount}</strong><span className="muted">{t("ui.systemsOverview.scopedChecks")}</span></article>
+        <article><span className="summary-label">{t("ui.systemsOverview.needsSetup")}</span><strong>{setupNeededCount}</strong><span className="muted">{t("ui.systemsOverview.missingSetup")}</span></article>
       </div>
       {cards.length > 0 ? (
-        <div className="system-card-grid" aria-label="Systems list">
+        <div className="system-card-grid" aria-label={t("ui.systemsOverview.list")}>
           {cards.map((card) => {
             const needsSetup = card.environmentCount === 0 || card.flowCount === 0;
             return (
               <article className="system-card-link system-overview-card" key={card.id}>
                 <div className="system-overview-card-heading">
-                  <span className="eyebrow">System</span>
-                  <span className={`status ${needsSetup ? "stopped" : "done"}`}>{needsSetup ? "Setup needed" : "Active"}</span>
+                  <span className="eyebrow">{t("ui.systemsOverview.system")}</span>
+                  <span className={`status ${needsSetup ? "stopped" : "done"}`}>{needsSetup ? t("ui.systemsOverview.setupNeeded") : t("ui.systemsOverview.active")}</span>
                 </div>
                 <strong>{card.name}</strong>
                 <dl className="system-overview-metrics">
-                  <div><dt>Environments</dt><dd>{card.environmentCount}</dd></div>
-                  <div><dt>Flows</dt><dd>{card.flowCount}</dd></div>
+                  <div><dt>{t("ui.systemsOverview.environments")}</dt><dd>{card.environmentCount}</dd></div>
+                  <div><dt>{t("ui.systemsOverview.flows")}</dt><dd>{card.flowCount}</dd></div>
                 </dl>
                 <div className="system-overview-card-actions">
                   <Link
@@ -64,9 +63,9 @@ export function SystemOverviewDashboard({
                     to={systemPath(card.id)}
                     onClick={() => onSelectSystem(card.id)}
                   >
-                    Open dashboard
+                    {t("ui.systemsOverview.openDashboard")}
                   </Link>
-                  <Link className="settings-link" to={environmentsPath}>Manage / disable</Link>
+                  <Link className="settings-link" to={environmentsPath}>{t("ui.systemsOverview.manageDisable")}</Link>
                 </div>
               </article>
             );
@@ -74,9 +73,9 @@ export function SystemOverviewDashboard({
         </div>
       ) : (
         <div className="empty-state-card systems-empty-state">
-          <h3>No Systems yet</h3>
-          <p className="muted">Create your first System to define the product/site boundary FidesLayer should validate.</p>
-          <button type="button" onClick={onCreateSystem}>Create system</button>
+          <h3>{t("ui.systemsOverview.emptyTitle")}</h3>
+          <p className="muted">{t("ui.systemsOverview.emptyDescription")}</p>
+          <button type="button" onClick={onCreateSystem}>{t("ui.systemsOverview.create")}</button>
         </div>
       )}
     </section>

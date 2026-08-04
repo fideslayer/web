@@ -10,11 +10,13 @@ import { SystemOverviewDashboard } from "../components/SystemOverviewDashboard";
 import type { SystemOverviewCard } from "../components/SystemOverviewDashboard";
 import { APP_PATHS } from "./paths";
 import { useAppState } from "./state";
+import { useTranslation } from "../i18n";
 
 const emptySystemDraft: SystemCreateDraft = { systemName: "" };
 
 export function HomePage() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const { systemId } = useParams();
   const {
     createSystem,
@@ -85,10 +87,10 @@ export function HomePage() {
   return (
     <section className="system-home" aria-labelledby="system-home-title">
       <div className="page-header">
-        <p className="eyebrow">Selected System</p>
+        <p className="eyebrow">{t("ui.home.selectedSystem")}</p>
         <h2 id="system-home-title">{activeSystemId}</h2>
         <p className="muted">
-          System owns Flows and Environments. Runs below are only the runs for this selected System.
+          {t("ui.home.selectedSystemDescription")}
         </p>
       </div>
       <ChangeCoverageBoard

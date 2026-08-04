@@ -1,4 +1,5 @@
 // cspell:disable
+import { ADDITIONAL_TRANSLATIONS, type AdditionalTranslationKey } from "./additionalTranslations";
 
 export type Locale = "en" | "es" | "he";
 
@@ -51,11 +52,12 @@ const ENGLISH_TRANSLATIONS = {
   "app.theme.switcherAria": "Theme mode",
 } as const;
 
-export type TranslationKey = keyof typeof ENGLISH_TRANSLATIONS;
+export type TranslationKey = keyof typeof ENGLISH_TRANSLATIONS | AdditionalTranslationKey;
 
 export const TRANSLATIONS: Record<Locale, Record<TranslationKey, string>> = {
-  en: ENGLISH_TRANSLATIONS,
+  en: { ...ENGLISH_TRANSLATIONS, ...ADDITIONAL_TRANSLATIONS.en },
   es: {
+    ...ADDITIONAL_TRANSLATIONS.es,
     "app.auth.checkingSession.detail": "Preparando acceso seguro a FidesLayer.",
     "app.auth.checkingSession.title": "Verificando tu sesión",
     "app.auth.config.detail": "Configura {missing} antes de servir la interfaz protegida del producto.",
@@ -104,6 +106,7 @@ export const TRANSLATIONS: Record<Locale, Record<TranslationKey, string>> = {
     "app.theme.switcherAria": "Modo de tema",
   },
   he: {
+    ...ADDITIONAL_TRANSLATIONS.he,
     "app.auth.checkingSession.detail": "מכין גישה מאובטחת ל־FidesLayer.", "app.auth.checkingSession.title": "בודק את ההפעלה שלך",
     "app.auth.config.detail": "יש להגדיר את {missing} לפני הצגת ממשק המוצר המוגן.", "app.auth.config.title": "נדרשת הגדרת Auth0",
     "app.auth.error.title": "האימות נכשל", "app.auth.signIn.action": "המשך עם Auth0",

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { api } from "../../api";
 import type { Flow, Schedule } from "../../api";
+import { useTranslation } from "../../i18n";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 
 export function SchedulePanel({
@@ -14,6 +15,7 @@ export function SchedulePanel({
   systemId: string;
   onChanged: () => Promise<void> | void;
 }) {
+  const { t } = useTranslation();
   const environmentKeys = [...new Set(flows.flatMap((flow) => Object.keys(flow.environments ?? {})))];
   const [flowId, setFlowId] = useState("");
   const [environmentKey, setEnvironmentKey] = useState(environmentKeys[0] ?? "dev");
@@ -24,18 +26,18 @@ export function SchedulePanel({
 
   return (
     <section className="schedules">
-      <h2><HelpLabel help="Schedules belong to this System. They start weekday runs for one of the System's Flows and Environments, then use the same backend run path and Report flow as manual runs.">Schedules</HelpLabel></h2>
-      {schedules.length === 0 && <p className="muted">No weekday schedules yet.</p>}
+      <h2><HelpLabel help={t("ui.schedules.title")}>{t("ui.schedules.title")}</HelpLabel></h2>
+      {schedules.length === 0 && <p className="muted">{t("ui.schedules.empty")}</p>}
       {schedules.map((schedule) => (
         <article key={schedule.id} className="schedule-card">
-          <strong><HelpLabel help="The scheduled Flow defines what the agent checks. Each scheduled occurrence produces a normal Run and Report for review.">Scheduled flow</HelpLabel>: {flowName(schedule.flow_id)}</strong>
+          <strong><HelpLabel help={t("ui.schedules.scheduledFlow")}>{t("ui.schedules.scheduledFlow")}</HelpLabel>: {flowName(schedule.flow_id)}</strong>
           <span>{schedule.system_id} · {schedule.environment_key} · weekdays at {schedule.local_time}</span>
-          <span><HelpLabel help="Next run shows when the scheduler will ask the backend to start the next weekday run for this flow/environment pair.">Next run</HelpLabel> {formatDate(schedule.next_run_at)}</span>
-          {schedule.last_occurrence && <span>Last {scheduleStatus(schedule)}</span>}
+          <span><HelpLabel help={t("ui.schedules.nextRun")}>{t("ui.schedules.nextRun")}</HelpLabel> {formatDate(schedule.next_run_at)}</span>
+          {schedule.last_occurrence && <span>{t("ui.schedules.last", { status: scheduleStatus(schedule) })}</span>}
           <div className="settings-actions">
-            <HelpLabel help="Pause stops future scheduled occurrences without deleting the schedule. Resume allows the next weekday occurrence to start a normal Run and Report again.">Pause or resume</HelpLabel>
+            <HelpLabel help={t("ui.schedules.pauseResume")}>{t("ui.schedules.pauseResume")}</HelpLabel>
             <button onClick={() => toggle(schedule, onChanged, setError)}>
-              {schedule.enabled ? "Pause" : "Resume"}
+              {schedule.enabled ? t("ui.schedules.pause") : t("ui.schedules.resume")}
             </button>
           </div>
         </article>
@@ -43,30 +45,30 @@ export function SchedulePanel({
       {flows.length > 0 && (
         <form className="schedule-form" onSubmit={(event) => submit(event, { flowId, environmentKey, localTime, timezone, systemId, onChanged, setError })}>
           <label>
-            <HelpLabel help="Pick one of this System's reusable Flows. Scheduling does not change the Flow; it only adds a recurring trigger for it.">System Flow</HelpLabel>
+            <HelpLabel help={t("ui.schedules.systemFlow")}>{t("ui.schedules.systemFlow")}</HelpLabel>
             <select required value={flowId} onChange={(event) => setFlowId(event.target.value)}>
-              <option value="">Pick flow</option>
+              <option value="">{t("ui.schedules.pickFlow")}</option>
               {flows.map((flow) => <option key={flow.id} value={flow.id}>{flow.name}</option>)}
             </select>
           </label>
           <label>
-            <HelpLabel help="Environment key chooses the target context for each scheduled run, such as dev, qa, or production. It affects URL/context, not the runtime infrastructure.">Environment key</HelpLabel>
+            <HelpLabel help={t("ui.schedules.environmentKey")}>{t("ui.schedules.environmentKey")}</HelpLabel>
             <input list="system-schedule-environments" value={environmentKey} onChange={(event) => setEnvironmentKey(event.target.value)} />
             <datalist id="system-schedule-environments">
               {environmentKeys.map((key) => <option key={key} value={key} />)}
             </datalist>
           </label>
           <label>
-            <HelpLabel help="Local time controls when weekday occurrences are created. The generated Run and Report keep the schedule context for review.">Local time</HelpLabel>
+            <HelpLabel help={t("ui.schedules.localTime")}>{t("ui.schedules.localTime")}</HelpLabel>
             <input type="time" value={localTime} onChange={(event) => setLocalTime(event.target.value)} />
           </label>
           <label>
-            <HelpLabel help="Timezone makes the weekday trigger stable for the team reviewing the Report, regardless of where the backend runs.">Timezone</HelpLabel>
+            <HelpLabel help={t("ui.schedules.timezone")}>{t("ui.schedules.timezone")}</HelpLabel>
             <input value={timezone} onChange={(event) => setTimezone(event.target.value)} />
           </label>
           {error && <div className="error">{error}</div>}
-          <HelpLabel help="Schedule weekdays saves this recurring trigger. Each occurrence asks the backend to start a Run, then reviewers inspect the generated Report and Evidence.">Schedule action</HelpLabel>
-          <button type="submit">Schedule weekdays</button>
+          <HelpLabel help={t("ui.schedules.action")}>{t("ui.schedules.action")}</HelpLabel>
+          <button type="submit">{t("ui.schedules.submit")}</button>
         </form>
       )}
     </section>

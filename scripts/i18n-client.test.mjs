@@ -55,12 +55,13 @@ ${userSettings}
 ${languageToggle}`;
 
   assert.match(translations, /export type Locale = "en" \| "es" \| "he"/, "client should support English, Spanish, and Hebrew");
-  assert.match(translations, /en: ENGLISH_TRANSLATIONS,[\s\S]*es:\s*{[\s\S]*he:\s*{/m, "translation bundles should include English, Spanish, and Hebrew dictionaries");
+  assert.match(translations, /en:\s*{[\s\S]*\.\.\.ENGLISH_TRANSLATIONS,[\s\S]*es:\s*{[\s\S]*he:\s*{/m, "translation bundles should include English, Spanish, and Hebrew dictionaries");
   assert.match(localStorageKeys, /language: "fideslayer:web:language"/, "language choice should persist as a client preference");
   assert.match(app, /<I18nProvider>/, "the React app should mount a client i18n provider");
   assert.match(surface, /useTranslation\(\)/, "user-facing shell copy should read from translations");
   assert.match(userSettings, /LanguageToggle/, "user settings should expose language selection");
   assert.match(languageToggle, /onLocaleChange\("en"\)/, "language toggle should let users choose English");
   assert.match(languageToggle, /onLocaleChange\("es"\)/, "language toggle should let users choose Spanish");
+  assert.match(languageToggle, /onLocaleChange\("he"\)/, "language toggle should let users choose Hebrew");
   assert.doesNotMatch(surface, /api\.[a-zA-Z]*Language|\/language|\/locale/, "client language preference should not depend on server APIs yet");
 });
