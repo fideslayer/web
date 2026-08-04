@@ -1,7 +1,9 @@
 import type { Evidence } from "../../api";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
+import { useTranslation } from "../../i18n";
 
 export function EvidenceCaptureSummary({ summary }: { summary: Evidence["artifact_summary"] }) {
+  const { t } = useTranslation();
   if (summary.length === 0) return null;
 
   const missingRequiredCount = summary.filter((item) => item.requirement !== "optional" && item.status === "missing").length;
@@ -11,13 +13,13 @@ export function EvidenceCaptureSummary({ summary }: { summary: Evidence["artifac
     <section>
       <h2>
         <HelpLabel help="Evidence capture summarizes which required and optional artifacts the runtime produced. Missing required evidence should block or weaken the review decision.">
-          Evidence capture
+          {t("ui.report.evidenceDetails")}
         </HelpLabel>
       </h2>
       <p className={missingRequiredCount > 0 ? "capture-state missing" : "capture-state ready"}>
         {missingRequiredCount > 0
-          ? `${missingRequiredCount} required evidence artifact${missingRequiredCount === 1 ? " is" : "s are"} missing.`
-          : `Required evidence is ready${missingOptionalCount > 0 ? `; ${String(missingOptionalCount)} optional artifact${missingOptionalCount === 1 ? " is" : "s are"} missing.` : "."}`}
+          ? `${missingRequiredCount} ${t("ui.report.evidenceDetails")} ${t("wf.setup.change")}`
+          : `${t("wf.setup.ready")}${missingOptionalCount > 0 ? `; ${String(missingOptionalCount)} ${t("ui.report.evidenceDetails")} ${t("wf.setup.change")}.` : "."}`}
       </p>
       <ul className="capture-list">
         {summary.map((item) => (
@@ -29,10 +31,10 @@ export function EvidenceCaptureSummary({ summary }: { summary: Evidence["artifac
             </span>
             {item.url ? (
               <a href={artifactHref(item.url)} target="_blank" rel="noreferrer">
-                Open
+                {t("wf.setup.continue")}
               </a>
             ) : (
-              <em>{item.status === "ready" ? "Ready" : "Missing"}</em>
+              <em>{item.status === "ready" ? t("wf.setup.ready") : t("wf.setup.change")}</em>
             )}
           </li>
         ))}

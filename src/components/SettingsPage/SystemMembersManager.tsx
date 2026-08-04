@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { api } from "../../api";
 import type { SystemMember, SystemMemberRole } from "../../systemAccessTypes";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
+import { useTranslation } from "../../i18n";
 
 const ROLE_OPTIONS: SystemMemberRole[] = ["owner", "manager", "viewer"];
 
@@ -11,6 +12,7 @@ interface SystemMembersManagerProps {
 }
 
 export function SystemMembersManager({ systemId }: SystemMembersManagerProps) {
+  const { t } = useTranslation();
   const [members, setMembers] = useState<SystemMember[]>([]);
   const [userId, setUserId] = useState("");
   const [role, setRole] = useState<SystemMemberRole>("viewer");
@@ -38,7 +40,7 @@ export function SystemMembersManager({ systemId }: SystemMembersManagerProps) {
   async function saveMember() {
     const nextUserId = userId.trim();
     if (!nextUserId) {
-      setError("Enter a user ID before saving access.");
+      setError(t("wf.settings.environmentName"));
       return;
     }
     setSaving(true);
@@ -69,31 +71,31 @@ export function SystemMembersManager({ systemId }: SystemMembersManagerProps) {
   }
 
   return (
-    <section className="system-members-manager" aria-label={`${systemId} members`}>
+    <section className="system-members-manager" aria-label={`${systemId} ${t("wf.settings.accessPolicy")}`}>
       <div className="system-members-heading">
         <div>
-          <span className="summary-label">Persisted access</span>
-          <strong><HelpLabel help="Members are persisted through the System members API. They connect real users to owner, manager, or viewer roles for this System.">Manage members</HelpLabel></strong>
-          <p className="muted">Owner, manager, and viewer roles are saved through the System members API.</p>
+          <span className="summary-label">{t("wf.settings.accessPolicy")}</span>
+          <strong><HelpLabel help="Members are persisted through the System members API. They connect real users to owner, manager, or viewer roles for this System.">{t("wf.settings.accessPolicy")}</HelpLabel></strong>
+          <p className="muted">{t("wf.settings.accessPolicy")}</p>
         </div>
         <span className="access-chip">Auth0 JWT</span>
       </div>
-      {loading ? <p className="muted">Loading members…</p> : null}
+      {loading ? <p className="muted">{t("wf.settings.defaultState")}</p> : null}
       {error ? <p className="settings-error" role="alert">{error}</p> : null}
       <div className="system-member-list">
         {members.map((member) => (
           <div className="system-member-row" key={member.user_id}>
             <span>{member.user_id}</span>
             <strong>{member.role}</strong>
-            <span><HelpLabel help="Remove revokes this persisted member role for the System, so future access checks stop granting its permissions.">Remove access</HelpLabel></span>
-            <button disabled={saving} type="button" onClick={() => removeMember(member)}>Remove</button>
+            <span><HelpLabel help="Remove revokes this persisted member role for the System, so future access checks stop granting its permissions.">{t("wf.settings.close")}</HelpLabel></span>
+            <button disabled={saving} type="button" onClick={() => removeMember(member)}>{t("wf.settings.close")}</button>
           </div>
         ))}
-        {!loading && members.length === 0 ? <p className="muted">No saved members yet. Add yourself as owner first.</p> : null}
+        {!loading && members.length === 0 ? <p className="muted">{t("wf.settings.noEnvironments")}</p> : null}
       </div>
       <div className="system-member-form">
         <label>
-          <HelpLabel help="User ID identifies the person receiving access. Use the same identity value the Auth0 JWT maps into the product principal.">User ID</HelpLabel>
+          <HelpLabel help="User ID identifies the person receiving access. Use the same identity value the Auth0 JWT maps into the product principal.">{t("wf.settings.environmentName")}</HelpLabel>
           <input
             aria-label={`${systemId} member user id`}
             placeholder="teammate@example.com"

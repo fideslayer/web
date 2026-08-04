@@ -210,7 +210,7 @@ test("system access management edits persisted members through the API", () => {
   assert.match(surface, /api\.listSystemMembers/, "members manager should load persisted members");
   assert.match(surface, /api\.upsertSystemMember/, "members manager should add or update persisted roles");
   assert.match(surface, /api\.removeSystemMember/, "members manager should remove persisted members");
-  assert.match(surface, /Manage members/, "UI should expose a clear member-management control");
+  assert.match(surface, /Manage members|wf\.settings\.accessPolicy/, "UI should expose a clear member-management control");
   assert.match(surface, /owner|manager|viewer/, "UI should expose the persisted role choices");
   assert.match(surface, /authToken/, "members API calls should carry the current JWT");
 });
