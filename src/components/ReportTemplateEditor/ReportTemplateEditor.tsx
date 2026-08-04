@@ -15,6 +15,7 @@ import {
 } from "@dnd-kit/sortable";
 import { createReportBlock, type ReportBlockType, type ReportTemplateBlock } from "./reportTemplate";
 import { SortableReportBlock } from "./SortableReportBlock";
+import { useTranslation } from "../../i18n";
 
 interface Props {
   blocks: ReportTemplateBlock[];
@@ -22,6 +23,7 @@ interface Props {
 }
 
 export function ReportTemplateEditor({ blocks, onChange }: Props) {
+  const { t } = useTranslation();
   const sensors = useSensors(
     useSensor(PointerSensor),
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
@@ -50,15 +52,15 @@ export function ReportTemplateEditor({ blocks, onChange }: Props) {
 
   return (
     <div className="report-template-editor">
-      <div className="report-block-palette" aria-label="Report block components">
+      <div className="report-block-palette" aria-label={t("wf.setup.report")}>
         <button className="secondary" type="button" onClick={() => addBlock("section")}>
-          + Section
+          + {t("wf.setup.reportContract")}
         </button>
         <button className="secondary" type="button" onClick={() => addBlock("question")}>
-          + Question
+          + {t("ui.report.reportAnswers")}
         </button>
         <button className="secondary" type="button" onClick={() => addBlock("evidence")}>
-          + Evidence
+          + {t("ui.report.evidenceDetails")}
         </button>
       </div>
       <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
@@ -76,7 +78,7 @@ export function ReportTemplateEditor({ blocks, onChange }: Props) {
         </SortableContext>
       </DndContext>
       {blocks.length === 0 && (
-        <p className="empty">Add sections, reviewer questions, and evidence requirements to build the Report template.</p>
+        <p className="empty">{t("wf.setup.reportContract")}</p>
       )}
     </div>
   );

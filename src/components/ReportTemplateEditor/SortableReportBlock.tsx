@@ -7,6 +7,7 @@ import {
   type ReportAnswerType,
   type ReportTemplateBlock,
 } from "./reportTemplate";
+import { useTranslation } from "../../i18n";
 
 interface Properties {
   block: ReportTemplateBlock;
@@ -15,28 +16,30 @@ interface Properties {
 }
 
 export function SortableReportBlock({ block, onRemove, onUpdate }: Properties) {
+  const { t } = useTranslation();
+  const blockLabel = block.type === "section" ? t("wf.setup.reportContract") : block.type === "question" ? t("ui.report.reportAnswers") : t("ui.report.evidenceDetails");
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: block.id });
   const style = { transform: CSS.Transform.toString(transform), transition };
 
   return (
     <li ref={setNodeRef} className={`report-block-card ${isDragging ? "dragging" : ""}`} style={style}>
       <div className="report-block-header">
-        <button className="drag-handle" type="button" aria-label={`Drag ${block.title}`} {...attributes} {...listeners}>
+        <button className="drag-handle" type="button" aria-label={`${t("wf.setup.change")}: ${block.title}`} {...attributes} {...listeners}>
           ⠿
         </button>
-        <span className={`report-block-type ${block.type}`}>{blockLabels[block.type]}</span>
+        <span className={`report-block-type ${block.type}`}>{blockLabel}</span>
         <button className="link-button" type="button" onClick={onRemove}>
-          Remove
+          {t("wf.settings.cancel")}
         </button>
       </div>
       <input
-        aria-label={`${blockLabels[block.type]} title`}
+        aria-label={`${blockLabel} ${t("wf.setup.summary")}`}
         placeholder={titlePlaceholder[block.type]}
         value={block.title}
         onChange={(event) => onUpdate({ title: event.target.value })}
       />
       <textarea
-        aria-label={`${blockLabels[block.type]} prompt`}
+        aria-label={`${blockLabel} ${t("wf.setup.mission")}`}
         placeholder={promptPlaceholder[block.type]}
         rows={block.type === "section" ? 2 : 3}
         value={block.prompt}
@@ -50,7 +53,7 @@ export function SortableReportBlock({ block, onRemove, onUpdate }: Properties) {
             type="checkbox"
             onChange={(event) => onUpdate({ required: event.target.checked })}
           />
-          Required in Report
+          {t("ui.report.requiredEvidence")}
         </label>
       </div>
     </li>
@@ -64,13 +67,14 @@ function QuestionAnswerSelect({
   block: ReportTemplateBlock;
   onUpdate: (patch: Partial<ReportTemplateBlock>) => void;
 }) {
+  const { t } = useTranslation();
   return (
     <label>
-      Answer type
+      {t("wf.setup.changeType")}
       <select value={block.answerType} onChange={(event) => onUpdate({ answerType: event.target.value as ReportAnswerType })}>
-        <option value="narrative">Narrative</option>
-        <option value="boolean">Yes / No</option>
-        <option value="rating">Rating</option>
+        <option value="narrative">{t("wf.setup.summary")}</option>
+        <option value="boolean">{t("wf.setup.review")}</option>
+        <option value="rating">{t("ui.report.confidence")}</option>
       </select>
     </label>
   );

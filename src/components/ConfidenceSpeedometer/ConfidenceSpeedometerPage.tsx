@@ -1,4 +1,5 @@
 import "./confidence-speedometer.css";
+import { useTranslation } from "../../i18n";
 
 const confidenceSignals = [
   { label: "Critical path passed", detail: "Checkout completion verified", badge: "strong", tone: "good" },
@@ -14,31 +15,32 @@ const confidenceBands: Array<{ range: string; label: string; detail: string; act
 ];
 
 export function ConfidenceSpeedometerPage() {
+  const { t } = useTranslation();
   return (
     <section className="confidence-speedometer-page" aria-labelledby="confidence-speedometer-title">
-      <p className="eyebrow">Confidence view</p>
+      <p className="eyebrow">{t("app.layout.confidenceSpeedometer")}</p>
       <div className="confidence-speedometer-header">
         <div>
-          <h2 id="confidence-speedometer-title">Validation confidence</h2>
+          <h2 id="confidence-speedometer-title">{t("ui.report.confidence")}</h2>
           <p>
             Speedometer concept: confidence gets its own decision surface — separated from evidence,
             time, and run status cards.
           </p>
         </div>
-        <span className="confidence-speedometer-lane">Ready lane</span>
+        <span className="confidence-speedometer-lane">{t("wf.setup.ready")}</span>
       </div>
 
       <div className="confidence-speedometer-stage">
         <article className="confidence-speedometer-gauge-card" aria-labelledby="confidence-gauge-title">
           <div className="confidence-speedometer-card-head">
             <div>
-              <span>Confidence speedometer</span>
+              <span>{t("app.layout.confidenceSpeedometer")}</span>
               <strong id="confidence-gauge-title">Checkout smoke run</strong>
             </div>
             <span className="confidence-speedometer-delta">+12 pts after proof review</span>
           </div>
 
-          <div className="confidence-gauge" role="img" aria-label="Validation confidence speedometer reading 86 percent, in the ready range">
+          <div className="confidence-gauge" role="img" aria-label={`${t("ui.report.confidence")} 86%`}>
             <svg viewBox="0 0 520 330" aria-hidden="true" className="confidence-gauge-arc">
               <path className="confidence-gauge-track" d="M 70 260 A 190 190 0 0 1 450 260" />
               <path className="confidence-gauge-zone blocked" d="M 70 260 A 190 190 0 0 1 450 260" />
@@ -60,11 +62,11 @@ export function ConfidenceSpeedometerPage() {
             <div className="confidence-gauge-hub" aria-hidden="true" />
             <div className="confidence-gauge-score">
               <strong>86%</strong>
-              <span>Release-ready confidence</span>
+              <span>{t("wf.setup.ready")}</span>
             </div>
           </div>
 
-          <div className="confidence-band-list" aria-label="Confidence ranges">
+          <div className="confidence-band-list" aria-label={t("ui.report.confidence")}>
             {confidenceBands.map((band) => (
               <div className={`confidence-band${band.active ? " active" : ""}`} key={band.range}>
                 <strong>{band.range} {band.label}</strong>
@@ -76,7 +78,7 @@ export function ConfidenceSpeedometerPage() {
 
         <aside className="confidence-speedometer-context" aria-label="Supporting confidence context">
           <section className="confidence-context-card">
-            <h3>Confidence inputs, not layout peers</h3>
+            <h3>{t("ui.report.confidence")}</h3>
             <ul className="confidence-signal-list">
               {confidenceSignals.map((signal) => (
                 <li key={signal.label}>
@@ -91,7 +93,7 @@ export function ConfidenceSpeedometerPage() {
           </section>
 
           <section className="confidence-context-card">
-            <h3>Separated metrics</h3>
+            <h3>{t("wf.setup.summary")}</h3>
             <p>
               Evidence readiness, duration, and runtime status should appear as separate cards below or beside this view.
               They can explain the score, but they should not compete with the speedometer as the primary confidence object.
@@ -100,10 +102,10 @@ export function ConfidenceSpeedometerPage() {
 
           <section className="confidence-speedometer-callout">
             <div>
-              <strong>Confidence is the headline</strong>
+              <strong>{t("ui.report.confidence")}</strong>
               <span>Supporting context for the human validation decision.</span>
             </div>
-            <button type="button" className="secondary">Explain score</button>
+            <button type="button" className="secondary">{t("wf.setup.review")}</button>
           </section>
         </aside>
       </div>
