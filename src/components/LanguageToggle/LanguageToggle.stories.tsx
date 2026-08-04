@@ -30,3 +30,10 @@ export const Spanish: Story = {
     onLocaleChange: () => undefined,
   },
 };
+
+export const Hebrew: Story = {
+  args: {
+    locale: "he",
+    onLocaleChange: () => undefined,
+  },
+};

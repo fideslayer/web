@@ -208,7 +208,7 @@ button:disabled {
 .archive-badge {
   color: var(--muted);
   font-size: 11px;
-  margin-left: auto;
+  margin-inline-start: auto;
   text-transform: uppercase;
 }
 .confidence {

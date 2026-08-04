@@ -12,7 +12,7 @@ type I18nContextValue = {
   t: (key: TranslationKey, variables?: TranslationVariables) => string;
 };
 
-const SUPPORTED_LOCALES = new Set<Locale>(["en", "es"]);
+const SUPPORTED_LOCALES = new Set<Locale>(["en", "es", "he"]);
 const I18nContext = createContext<I18nContextValue | null>(null);
 
 export function I18nProvider({ children }: { children: ReactNode }) {
@@ -22,6 +22,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     persistLocale(locale);
     if (typeof document !== "undefined") {
       document.documentElement.lang = locale;
+      document.documentElement.dir = locale === "he" ? "rtl" : "ltr";
     }
   }, [locale]);
 
@@ -55,6 +56,7 @@ function readLocale(): Locale {
   if (isLocale(stored)) return stored;
 
   const preferred = window.navigator.language.toLowerCase();
+  if (preferred.startsWith("he")) return "he";
   return preferred.startsWith("es") ? "es" : "en";
 }
 

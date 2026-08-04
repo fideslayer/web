@@ -32,6 +32,16 @@ export function LanguageToggle({ locale, onLocaleChange }: {
         >
           {t("app.settings.language.spanish")}
         </button>
+        <button
+          className={locale === "he" ? "active" : ""}
+          type="button"
+          aria-pressed={locale === "he"}
+          onClick={() => {
+            onLocaleChange("he");
+          }}
+        >
+          {t("app.settings.language.hebrew")}
+        </button>
       </div>
     </section>
   );

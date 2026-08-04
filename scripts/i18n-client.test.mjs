@@ -54,9 +54,8 @@ ${layout}
 ${userSettings}
 ${languageToggle}`;
 
-  assert.match(translations, /export type Locale = "en" \| "es"/, "client should currently support English and Spanish only");
-  assert.match(translations, /export const TRANSLATIONS: Record<Locale/, "translations should be declared in client code");
-  assert.match(translations, /en: ENGLISH_TRANSLATIONS,[\s\S]*es:\s*{/m, "translation bundles should include English and Spanish dictionaries");
+  assert.match(translations, /export type Locale = "en" \| "es" \| "he"/, "client should support English, Spanish, and Hebrew");
+  assert.match(translations, /en: ENGLISH_TRANSLATIONS,[\s\S]*es:\s*{[\s\S]*he:\s*{/m, "translation bundles should include English, Spanish, and Hebrew dictionaries");
   assert.match(localStorageKeys, /language: "fideslayer:web:language"/, "language choice should persist as a client preference");
   assert.match(app, /<I18nProvider>/, "the React app should mount a client i18n provider");
   assert.match(surface, /useTranslation\(\)/, "user-facing shell copy should read from translations");

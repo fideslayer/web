@@ -40,6 +40,12 @@ textarea {
   min-height: 100vh;
   max-width: 100vw;
 }
+[dir="rtl"] .layout {
+  grid-template-areas:
+    "navbar aside"
+    "main aside";
+  grid-template-columns: minmax(0, 1fr) 320px;
+}
 .top-navbar {
   align-items: center;
   background: var(--app-bg);
@@ -67,7 +73,7 @@ textarea {
 }
 .profile-menu {
   justify-self: end;
-  margin-left: auto;
+  margin-inline-start: auto;
   position: relative;
 }
 .profile-trigger {
@@ -109,7 +115,7 @@ textarea {
   min-width: 220px;
   padding: 8px;
   position: absolute;
-  right: 0;
+  inset-inline-end: 0;
   top: calc(100% + 8px);
   z-index: 20;
 }
@@ -126,7 +132,7 @@ textarea {
 }
 aside {
   background: var(--panel);
-  border-right: 1px solid var(--border);
+  border-inline-end: 1px solid var(--border);
   grid-area: aside;
   min-width: 0;
   padding: 20px;
@@ -189,7 +195,7 @@ main {
     grid-template-rows: auto auto minmax(0, 1fr);
   }
   aside {
-    border-right: 0;
+    border-inline-end: 0;
     border-bottom: 1px solid var(--border);
   }
   .top-navbar {
