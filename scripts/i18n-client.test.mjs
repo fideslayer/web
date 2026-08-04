@@ -1,0 +1,67 @@
+import assert from "node:assert/strict";
+import { readFileSync, statSync } from "node:fs";
+import { test } from "node:test";
+import { join } from "node:path";
+
+const root = new URL("..", import.meta.url).pathname;
+const sourceDirectory = join(root, "src");
+
+function read(path) {
+  return readFileSync(join(sourceDirectory, path), "utf8");
+}
+
+function assertFile(path) {
+  assert.doesNotThrow(() => statSync(join(sourceDirectory, path)), `${path} should exist`);
+}
+
+test("profile menu in the upper right owns settings navigation", () => {
+  const layout = read("app/layout.tsx");
+  const shellStyles = read("app-shell.css");
+  const styles = read("styles.css");
+  const i18n = read("i18nTranslations.ts");
+  const surface = `${layout}
+${shellStyles}
+${styles}
+${i18n}`;
+
+  assert.match(layout, /className="top-navbar"/, "app shell should render a top navigation bar");
+  assert.match(layout, /className="profile-menu"/, "navbar should expose a profile menu container");
+  assert.match(layout, /<summary[^>]*className="profile-trigger"/, "profile control should open a native menu");
+  assert.match(surface, /"app\.layout\.profile": "Profile"/, "profile trigger should be visibly named");
+  assert.match(surface, /grid-area: navbar/, "navbar should live in its own top grid area");
+  assert.match(surface, /justify-self: end/, "profile menu should sit in the upper right corner");
+  assert.match(surface, /\.profile-menu:not\(\[open\]\) \.profile-menu-panel/, "profile dropdown should stay hidden until the menu opens");
+  assert.match(surface, /"app\.layout\.workspaceSettings": "Workspace settings"/, "workspace settings link copy should exist");
+  assert.match(surface, /"app\.settings\.userSettings": "User settings"/, "user settings link copy should exist");
+  assert.match(surface, /"app\.layout\.systems": "Systems"/, "systems link copy should exist");
+  assert.doesNotMatch(layout, /<aside>[\s\S]*app\.layout\.workspaceSettings[\s\S]*<\/aside>/, "sidebar should not show settings as primary navigation links");
+});
+
+test("client exposes English and Spanish i18n preferences without server coupling", () => {
+  assertFile("i18n.tsx");
+  assertFile("i18nTranslations.ts");
+  assertFile("components/LanguageToggle/LanguageToggle.tsx");
+  const app = read("App.tsx");
+  const i18n = read("i18n.tsx");
+  const translations = read("i18nTranslations.ts");
+  const localStorageKeys = read("localStorageKeys.ts");
+  const layout = read("app/layout.tsx");
+  const userSettings = read("components/SettingsPage/UserSettingsPage.tsx");
+  const languageToggle = read("components/LanguageToggle/LanguageToggle.tsx");
+  const surface = `${app}
+${i18n}
+${layout}
+${userSettings}
+${languageToggle}`;
+
+  assert.match(translations, /export type Locale = "en" \| "es"/, "client should currently support English and Spanish only");
+  assert.match(translations, /export const TRANSLATIONS: Record<Locale/, "translations should be declared in client code");
+  assert.match(translations, /en: ENGLISH_TRANSLATIONS,[\s\S]*es:\s*{/m, "translation bundles should include English and Spanish dictionaries");
+  assert.match(localStorageKeys, /language: "fideslayer:web:language"/, "language choice should persist as a client preference");
+  assert.match(app, /<I18nProvider>/, "the React app should mount a client i18n provider");
+  assert.match(surface, /useTranslation\(\)/, "user-facing shell copy should read from translations");
+  assert.match(userSettings, /LanguageToggle/, "user settings should expose language selection");
+  assert.match(languageToggle, /onLocaleChange\("en"\)/, "language toggle should let users choose English");
+  assert.match(languageToggle, /onLocaleChange\("es"\)/, "language toggle should let users choose Spanish");
+  assert.doesNotMatch(surface, /api\.[a-zA-Z]*Language|\/language|\/locale/, "client language preference should not depend on server APIs yet");
+});

@@ -1,14 +1,17 @@
 import type { ThemeMode } from "../../theme";
+import { useTranslation } from "../../i18n";
 import "./theme-toggle.css";
 
 export function ThemeToggle({ theme, onThemeChange }: {
   theme: ThemeMode;
   onThemeChange: (theme: ThemeMode) => void;
 }) {
+  const { t } = useTranslation();
+
   return (
-    <section className="theme-switcher" aria-label="Theme mode">
-      <span className="theme-switcher-label">Theme</span>
-      <div className="theme-options" role="group" aria-label="Choose color theme">
+    <section className="theme-switcher" aria-label={t("app.theme.switcherAria")}>
+      <span className="theme-switcher-label">{t("app.theme.label")}</span>
+      <div className="theme-options" role="group" aria-label={t("app.theme.groupAria")}>
         <button
           className={theme === "light" ? "active" : ""}
           type="button"
@@ -17,7 +20,7 @@ export function ThemeToggle({ theme, onThemeChange }: {
             onThemeChange("light");
           }}
         >
-          Light
+          {t("app.theme.light")}
         </button>
         <button
           className={theme === "dark" ? "active" : ""}
@@ -27,7 +30,7 @@ export function ThemeToggle({ theme, onThemeChange }: {
             onThemeChange("dark");
           }}
         >
-          Dark
+          {t("app.theme.dark")}
         </button>
       </div>
     </section>

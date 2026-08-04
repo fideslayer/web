@@ -40,12 +40,13 @@ test("scheduling is scoped to the selected System instead of global navigation",
   const layout = read("app/layout.tsx");
   const settingsPage = read("components/SettingsPage/SettingsPage.tsx");
   const schedulesPage = read("app/systems/[systemId]/schedules/page.tsx");
-  const surface = `${paths}\n${layout}\n${settingsPage}\n${schedulesPage}`;
+  const i18n = read("i18nTranslations.ts");
+  const surface = `${paths}\n${layout}\n${settingsPage}\n${schedulesPage}\n${i18n}`;
 
   assert.match(paths, /systemSchedules: \(systemId: string\) => `\/systems\/\$\{encodeURIComponent\(systemId\)\}\/schedules`/, "paths should expose System-owned Scheduling");
   assert.doesNotMatch(paths, /schedules: "\/schedules"/, "paths should not expose global schedules");
   assert.match(layout, /APP_PATHS\.systemSchedules\(activeSystemId\)/, "sidebar should link schedules through the active System");
-  assert.match(layout, />\s*System Scheduling\s*</, "sidebar should label scheduling as active-System scoped");
+  assert.match(surface, /"app\.layout\.systemScheduling": "System Scheduling"/, "sidebar should label scheduling as active-System scoped");
   assert.doesNotMatch(layout, /APP_PATHS\.schedules/, "layout should not link to global schedules");
   assert.doesNotMatch(settingsPage, /Schedules|Manage schedules|APP_PATHS\.schedules/, "workspace settings should not expose global schedule management");
   assert.match(schedulesPage, /useParams/, "scheduling page should read the active system route param");
@@ -60,9 +61,10 @@ test("environments are managed on a dedicated page, not inside general settings"
   const layout = read("app/layout.tsx");
   const settingsPage = read("components/SettingsPage/SettingsPage.tsx");
   const environmentsPage = read("app/environments/page.tsx");
+  const i18n = read("i18nTranslations.ts");
 
   assert.match(paths, /environments: "\/environments"/, "app paths should name the environments page");
-  assert.match(layout, />\s*Systems\s*</, "sidebar should link directly to system management");
+  assert.match(`${layout}\n${i18n}`, /"app\.layout\.systems": "Systems"/, "sidebar should link directly to system management");
   assert.doesNotMatch(settingsPage, /EnvironmentSettings/, "general settings should not embed environment management");
   assert.match(environmentsPage, /EnvironmentSettings/, "environments page should render the shared environment editor");
 });
@@ -164,23 +166,6 @@ test("creating a System only asks for the System name", () => {
   assert.match(modal, /System display name/, "creation modal should ask for the System name");
   assert.doesNotMatch(modal, /First environment name|Target URL|Initial prompt/, "creating a System should not ask for Environment details");
   assert.doesNotMatch(state, /environmentName|siteUrl|initialPrompt/, "home System creation should not require Environment fields");
-});
-
-test("profile menu in the upper right owns settings navigation", () => {
-  const layout = read("app/layout.tsx");
-  const shellStyles = read("app-shell.css");
-  const styles = read("styles.css");
-  const surface = `${layout}\n${shellStyles}\n${styles}`;
-
-  assert.match(layout, /className="top-navbar"/, "app shell should render a top navigation bar");
-  assert.match(layout, /className="profile-menu"/, "navbar should expose a profile menu container");
-  assert.match(layout, /<summary[^>]*className="profile-trigger"/, "profile control should open a native menu");
-  assert.match(layout, /Profile/, "profile trigger should be visibly named");
-  assert.match(surface, /grid-area: navbar/, "navbar should live in its own top grid area");
-  assert.match(surface, /justify-self: end/, "profile menu should sit in the upper right corner");
-  assert.match(surface, /\.profile-menu:not\(\[open\]\) \.profile-menu-panel/, "profile dropdown should stay hidden until the menu opens");
-  assert.match(layout, /profile-menu-panel[\s\S]*Workspace settings[\s\S]*User settings[\s\S]*Systems/, "settings links should live inside the profile menu");
-  assert.doesNotMatch(layout, /<aside>[\s\S]*Workspace settings[\s\S]*<\/aside>/, "sidebar should not show settings as primary navigation links");
 });
 
 test("systems expose an attribute-based access model for shared ownership", () => {
@@ -346,6 +331,7 @@ test("release review summarizes a run set for the human decision owner", () => {
   const paths = read("app/paths.ts");
   const router = read("app/router.tsx");
   const layout = read("app/layout.tsx");
+  const i18n = read("i18nTranslations.ts");
   const releaseReview = read("components/ReleaseReview/ReleaseReview.tsx");
   const synthesisCard = read("components/ReleaseReview/ReleaseSynthesisCard.tsx");
   const stories = read("components/ReleaseReview/ReleaseReview.stories.tsx");
@@ -353,7 +339,7 @@ test("release review summarizes a run set for the human decision owner", () => {
 
   assert.match(paths, /releaseReview: "\/release-review"/, "release review should have a stable product route");
   assert.match(router, /path: "release-review"/, "router should expose release review");
-  assert.match(layout, />\s*Validation review\s*</, "sidebar should expose the Validation review surface");
+  assert.match(`${layout}\n${i18n}`, /"app\.layout\.validationReview": "Validation review"/, "sidebar should expose the validation review surface");
   assert.match(surface, /Validation report/, "validation review should lead with report context");
   assert.match(surface, /Validation/, "release review should be grounded in a first-class Validation/run set");
   assert.match(surface, /validations/, "release review should consume Validation records, not only project all runs");

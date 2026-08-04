@@ -1,5 +1,6 @@
 import { Link, Outlet, useMatch } from "react-router-dom";
 import { RunList } from "../components/RunList";
+import { useTranslation } from "../i18n";
 import { AppStateProvider, useAppState } from "./state";
 import { APP_PATHS } from "./paths";
 
@@ -39,28 +40,29 @@ function AppShell() {
   const isReleaseReviewPage = Boolean(useMatch(APP_PATHS.releaseReview));
   const isConfidenceSpeedometerPage = Boolean(useMatch(APP_PATHS.confidenceSpeedometer));
   const isSchedulesPage = Boolean(useMatch("/systems/:systemId/schedules"));
+  const { t } = useTranslation();
 
   return (
     <div className="layout">
       <nav className="top-navbar" aria-label="Account navigation">
         <div className="navbar-context">
-          <span>Workspace</span>
-          {activeSystemId ? <strong>{activeSystemId}</strong> : <strong>Select a System</strong>}
+          <span>{t("app.layout.workspace")}</span>
+          {activeSystemId ? <strong>{activeSystemId}</strong> : <strong>{t("app.layout.selectSystem")}</strong>}
         </div>
         <details className="profile-menu">
-          <summary className="profile-trigger" aria-label="Open Profile menu">
+          <summary className="profile-trigger" aria-label={t("app.layout.profileAria")}>
             <span className="profile-avatar" aria-hidden="true">O</span>
-            <span>Profile</span>
+            <span>{t("app.layout.profile")}</span>
           </summary>
           <div className="profile-menu-panel">
             <Link to={APP_PATHS.settings} className={`profile-menu-link ${isSettingsPage ? "active" : ""}`}>
-              Workspace settings
+              {t("app.layout.workspaceSettings")}
             </Link>
             <Link to={APP_PATHS.userSettings} className={`profile-menu-link ${isUserSettingsPage ? "active" : ""}`}>
-              User settings
+              {t("app.settings.userSettings")}
             </Link>
             <Link to={APP_PATHS.environments} className={`profile-menu-link ${isEnvironmentsPage ? "active" : ""}`}>
-              Systems
+              {t("app.layout.systems")}
             </Link>
           </div>
         </details>
@@ -69,37 +71,37 @@ function AppShell() {
         <Link to={APP_PATHS.home} className="brand-link" onClick={() => setSelectedSystemId(null)}>
           <h1>FidesLayer</h1>
         </Link>
-        <p className="tag">Workspace → System → Flows + Environments → Runs</p>
+        <p className="tag">{t("app.layout.tag")}</p>
         {error ? <div className="error">{error}</div> : null}
         {activeSystemId ? (
           <>
             <div className="active-system-pill">
-              <span>Active System</span>
+              <span>{t("app.layout.activeSystem")}</span>
               <strong>{activeSystemId}</strong>
             </div>
             <Link to={APP_PATHS.newFlow} className={`new-flow-link ${isNewFlowPage ? "active" : ""}`}>
-              + New flow
+              {t("app.layout.newFlow")}
             </Link>
             <Link to={APP_PATHS.systemFlows(activeSystemId)} className="settings-link">
-              System Flows
+              {t("app.layout.systemFlows")}
             </Link>
             <Link to={APP_PATHS.systemRuns(activeSystemId)} className="settings-link">
-              System Runs
+              {t("app.layout.systemRuns")}
             </Link>
             <Link to={APP_PATHS.systemSchedules(activeSystemId)} className={`settings-link ${isSchedulesPage ? "active" : ""}`}>
-              System Scheduling
+              {t("app.layout.systemScheduling")}
             </Link>
           </>
         ) : (
           <div className="system-required-note">
-            Select a System on the workspace home before creating Flows or reviewing Runs.
+            {t("app.layout.systemRequired")}
           </div>
         )}
         <Link to={APP_PATHS.releaseReview} className={`settings-link ${isReleaseReviewPage ? "active" : ""}`}>
-          Validation review
+          {t("app.layout.validationReview")}
         </Link>
         <Link to={APP_PATHS.confidenceSpeedometer} className={`settings-link ${isConfidenceSpeedometerPage ? "active" : ""}`}>
-          Confidence speedometer
+          {t("app.layout.confidenceSpeedometer")}
         </Link>
         {activeSystemId ? (
           <RunList
