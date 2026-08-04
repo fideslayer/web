@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { LOCAL_STORAGE_KEYS } from "../../localStorageKeys";
+import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 
 function readDevModePreference(fallback = false) {
   if (typeof window === "undefined") return fallback;
@@ -21,7 +22,7 @@ export function DevModePreference({ initialDevMode }: { initialDevMode?: boolean
   return (
     <label className="settings-toggle-card">
       <span>
-        <strong>Dev Mode</strong>
+        <strong><HelpLabel help="Dev Mode reveals raw runtime logs and debugging details on Run Detail pages. It is for technical investigation and should stay off for normal reviewers.">Dev Mode</HelpLabel></strong>
         <small>Show Kubernetes runtime logs and debugging details on Run Detail pages.</small>
       </span>
       <input checked={devMode} type="checkbox" onChange={(event) => updateDevMode(event.target.checked)} />

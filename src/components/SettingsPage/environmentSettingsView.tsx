@@ -1,5 +1,6 @@
 import type { SystemAccessPolicy } from "../../systemAccessTypes";
 import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
+import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 import { extractFirstUrl } from "./environmentSettingsHelpers";
 import { SystemCard } from "./SystemCard";
 import { systemGroups } from "./environmentSystemGroups";
@@ -68,12 +69,15 @@ export function EnvironmentEditor({
       <div className="environment-card-heading">
         <div>
           <p className="eyebrow">Workspace system library</p>
-          <h3 id="environment-editor-title">Systems and environments</h3>
+          <h3 id="environment-editor-title"><HelpLabel help="Systems group product surfaces, while environments provide the URL and prompt context used by Runs. This keeps Run Setup focused on selecting intent rather than editing infrastructure.">Systems and environments</HelpLabel></h3>
           <p className="muted">
             Manage each product system first, then define sibling Flows and Environments that Runs connect.
           </p>
         </div>
-        <button className="secondary-button" type="button" onClick={onCreateSystem}>Add new system</button>
+        <div className="settings-actions">
+          <HelpLabel help="Create a System when a new product/site needs its own Flows, Environments, access policy, Runs, and Reports.">New system</HelpLabel>
+          <button className="secondary-button" type="button" onClick={onCreateSystem}>Add new system</button>
+        </div>
       </div>
       {loading ? <p className="muted">Loading shared systems…</p> : null}
       {error ? <p className="settings-error" role="alert">{error}</p> : null}
@@ -102,7 +106,7 @@ export function EnvironmentRunImpact({ selected }: EnvironmentRunImpactProps) {
   return (
     <aside className="environment-run-impact" aria-labelledby="environment-impact-title">
       <p className="eyebrow">Run impact</p>
-      <h3 id="environment-impact-title">What this changes</h3>
+      <h3 id="environment-impact-title"><HelpLabel help="This panel previews how the selected environment will affect future Runs, Reports, Evidence, and reviewer access before you save it.">What this changes</HelpLabel></h3>
       <ol>
         <li>Release owner picks a System and one of its sibling Environments in New Flow.</li>
         <li>System access policy gates who can manage, run, or view it.</li>
@@ -127,11 +131,13 @@ export function EnvironmentSaveBar({ loading, saved, saving, onReset, onSave }: 
   return (
     <div className="environment-save-bar">
       <div>
-        <strong>{saved ? "Saved" : "Review changes before saving"}</strong>
+        <strong><HelpLabel help="Unsaved environment or access edits do not affect Run Setup until saved. Saving publishes the updated run context to the workspace selector.">{saved ? "Saved" : "Review changes before saving"}</HelpLabel></strong>
         <p className="muted">Saved system environments are immediately available in the run setup selector.</p>
       </div>
       <div className="settings-actions">
+        <HelpLabel help="Reset defaults reverts the unsaved Settings draft back to default system environments. Save is still required before users see changes in Run Setup.">Reset defaults</HelpLabel>
         <button className="secondary-button" disabled={saving} type="button" onClick={onReset}>Reset defaults</button>
+        <HelpLabel help="Save publishes Systems, Environments, prompts, and access policies so future Runs and Reports use the updated context.">Save environments</HelpLabel>
         <button disabled={saving || loading} type="button" onClick={onSave}>{saving ? "Saving…" : "Save system environments"}</button>
       </div>
     </div>

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 import { api } from "../../api";
 import type { SystemMember, SystemMemberRole } from "../../systemAccessTypes";
+import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 
 const ROLE_OPTIONS: SystemMemberRole[] = ["owner", "manager", "viewer"];
 
@@ -72,7 +73,7 @@ export function SystemMembersManager({ systemId }: SystemMembersManagerProps) {
       <div className="system-members-heading">
         <div>
           <span className="summary-label">Persisted access</span>
-          <strong>Manage members</strong>
+          <strong><HelpLabel help="Members are persisted through the System members API. They connect real users to owner, manager, or viewer roles for this System.">Manage members</HelpLabel></strong>
           <p className="muted">Owner, manager, and viewer roles are saved through the System members API.</p>
         </div>
         <span className="access-chip">Auth0 JWT</span>
@@ -84,6 +85,7 @@ export function SystemMembersManager({ systemId }: SystemMembersManagerProps) {
           <div className="system-member-row" key={member.user_id}>
             <span>{member.user_id}</span>
             <strong>{member.role}</strong>
+            <span><HelpLabel help="Remove revokes this persisted member role for the System, so future access checks stop granting its permissions.">Remove access</HelpLabel></span>
             <button disabled={saving} type="button" onClick={() => removeMember(member)}>Remove</button>
           </div>
         ))}
@@ -91,7 +93,7 @@ export function SystemMembersManager({ systemId }: SystemMembersManagerProps) {
       </div>
       <div className="system-member-form">
         <label>
-          User ID
+          <HelpLabel help="User ID identifies the person receiving access. Use the same identity value the Auth0 JWT maps into the product principal.">User ID</HelpLabel>
           <input
             aria-label={`${systemId} member user id`}
             placeholder="teammate@example.com"
@@ -100,11 +102,12 @@ export function SystemMembersManager({ systemId }: SystemMembersManagerProps) {
           />
         </label>
         <label>
-          Role
+          <HelpLabel help="Role determines whether the member owns the System, manages runs/environments, or only views Reports. Permissions remain deny-by-default outside explicit grants.">Role</HelpLabel>
           <select value={role} onChange={(event) => setRole(event.target.value as SystemMemberRole)}>
             {ROLE_OPTIONS.map((option) => <option key={option} value={option}>{option}</option>)}
           </select>
         </label>
+        <HelpLabel help="Save member persists this user's role through the System members API, affecting future manage, run, and report access.">Save member</HelpLabel>
         <button disabled={saving} type="button" onClick={saveMember}>{saving ? "Saving…" : "Save member"}</button>
       </div>
     </section>

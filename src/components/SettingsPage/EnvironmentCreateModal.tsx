@@ -1,3 +1,5 @@
+import { HelpLabel } from "../HelpTooltip/HelpTooltip";
+
 interface EnvironmentCreateModalProps {
   createDraft: { systemName: string; name: string; siteUrl: string; initialPrompt: string };
   createError: string | null;
@@ -28,7 +30,9 @@ export function EnvironmentCreateModal({
         <div className="environment-modal-heading">
           <div>
             <p className="eyebrow">New system environment</p>
-            <h3 id="environment-create-title">Add environment to {systemName || "system"}</h3>
+            <h3 id="environment-create-title">
+              <HelpLabel help="Add a sibling target under the current System so the same Flow can run against different URLs or prompts.">Add environment</HelpLabel> to {systemName || "system"}
+            </h3>
             <p className="muted">Environments provide URL/context; runs always use Kubernetes.</p>
           </div>
           <button className="secondary-button" type="button" onClick={onClose}>Close</button>
@@ -42,7 +46,7 @@ export function EnvironmentCreateModal({
           </div>
         ) : (
           <label>
-            System name
+            <HelpLabel help="System name chooses the product/site boundary that will own this environment and its future Runs and Reports.">System name</HelpLabel>
             <input
               autoFocus
               placeholder="Marketing website"
@@ -52,7 +56,7 @@ export function EnvironmentCreateModal({
           </label>
         )}
         <label>
-          Environment name
+          <HelpLabel help="Environment name is the reviewer-facing target label, such as qa, staging, or production.">Environment name</HelpLabel>
           <input
             autoFocus={Boolean(fixedSystemName)}
             placeholder="qa"
@@ -61,7 +65,7 @@ export function EnvironmentCreateModal({
           />
         </label>
         <label>
-          Target URL
+          <HelpLabel help="Target URL is the exact app/site the agent should exercise when this environment is selected in Run Setup.">Target URL</HelpLabel>
           <input
             placeholder="https://qa.x.com"
             value={createDraft.siteUrl}
@@ -69,7 +73,7 @@ export function EnvironmentCreateModal({
           />
         </label>
         <label>
-          Initial prompt
+          <HelpLabel help="Initial prompt tells the agent how to use this environment and seeded data. Keep secrets out; backend runtime config owns secrets.">Initial prompt</HelpLabel>
           <textarea
             placeholder="Run against https://qa.x.com using QA seeded data."
             rows={5}
@@ -84,6 +88,7 @@ export function EnvironmentCreateModal({
         </div>
         <div className="settings-actions environment-modal-actions">
           <button className="secondary-button" type="button" onClick={onClose}>Cancel</button>
+          <HelpLabel help="Create environment saves this sibling target so existing System Flows can run against it and Reports show the correct context.">Create action</HelpLabel>
           <button type="button" onClick={onCreate}>Create system environment</button>
         </div>
       </section>

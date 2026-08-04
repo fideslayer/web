@@ -1,3 +1,5 @@
+import { HelpLabel } from "../HelpTooltip/HelpTooltip";
+
 export interface SystemCreateDraft {
   systemName: string;
   environmentName: string;
@@ -32,7 +34,7 @@ export function SystemCreateModal({
         <div className="environment-modal-heading">
           <div>
             <p className="eyebrow">New system</p>
-            <h3 id="system-create-title">Create system</h3>
+            <h3 id="system-create-title"><HelpLabel help="Create a new product/site boundary with its first runnable environment. Future Flows, Runs, Evidence, and Reports stay grouped under this System.">Create system</HelpLabel></h3>
             <p className="muted">
               Create the product/site first, then seed its first runnable environment.
             </p>
@@ -41,7 +43,7 @@ export function SystemCreateModal({
         </div>
         {createError ? <p className="settings-error" role="alert">{createError}</p> : null}
         <label>
-          System display name
+          <HelpLabel help="This is the name reviewers see when choosing what product/site to run or review.">System display name</HelpLabel>
           <input
             autoFocus
             placeholder="Marketing website"
@@ -50,7 +52,7 @@ export function SystemCreateModal({
           />
         </label>
         <label>
-          First environment name
+          <HelpLabel help="The first environment gives the System an immediate runnable target, usually qa, staging, or production.">First environment name</HelpLabel>
           <input
             placeholder="qa"
             value={createDraft.environmentName}
@@ -61,7 +63,7 @@ export function SystemCreateModal({
           />
         </label>
         <label>
-          Target URL
+          <HelpLabel help="Target URL is the site the agent will open for Runs in this environment. It becomes part of Evidence and Report context.">Target URL</HelpLabel>
           <input
             placeholder="https://qa.x.com"
             value={createDraft.siteUrl}
@@ -69,7 +71,7 @@ export function SystemCreateModal({
           />
         </label>
         <label>
-          Initial prompt
+          <HelpLabel help="Initial prompt supplies run context such as seeded data and environment rules. Do not include secrets; those belong in backend configuration.">Initial prompt</HelpLabel>
           <textarea
             placeholder="Use QA seeded data for release coverage."
             rows={5}
@@ -87,6 +89,7 @@ export function SystemCreateModal({
         </div>
         <div className="settings-actions environment-modal-actions">
           <button className="secondary-button" type="button" onClick={onClose}>Cancel</button>
+          <HelpLabel help="Create system saves the product/site boundary and its first environment so Flows can target it from Run Setup.">Create action</HelpLabel>
           <button type="button" onClick={onCreate}>Create system</button>
         </div>
       </section>

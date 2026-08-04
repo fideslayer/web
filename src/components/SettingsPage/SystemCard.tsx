@@ -1,6 +1,7 @@
 import type { SystemAccessPolicy } from "../../systemAccessTypes";
 import { defaultSystemAccessPolicy } from "../../systemAccessTypes";
 import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
+import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 import { EnvironmentRow } from "./EnvironmentRow";
 import { SystemAccessPolicyEditor } from "./SystemAccessPolicyEditor";
 import { SystemAccessSummary } from "./SystemAccessSummary";
@@ -38,22 +39,25 @@ export function SystemCard({
     <section className="system-card">
       <div className="system-card-header">
         <div>
-          <span className="summary-label">System</span>
+          <span className="summary-label"><HelpLabel help="A System represents one product/site boundary. Its access policy, environments, Flows, Runs, and Reports stay grouped together.">System</HelpLabel></span>
           <strong>{group.systemName}</strong>
           <span className="muted">
             {group.environments.length} environments · Attribute access controls view/run/edit/access
           </span>
         </div>
-        <button
-          className="secondary-button"
-          type="button"
-          onClick={() => onCreateEnvironment(group.systemName)}
-        >
-          Add environment to this system
-        </button>
+        <div className="settings-actions">
+          <HelpLabel help="Add environment creates another target context under this System so the same Flows can run against qa, staging, or production.">Add environment</HelpLabel>
+          <button
+            className="secondary-button"
+            type="button"
+            onClick={() => onCreateEnvironment(group.systemName)}
+          >
+            Add environment to this system
+          </button>
+        </div>
       </div>
       <label className="system-metadata-field">
-        System display name
+        <HelpLabel help="The display name is the reviewer-facing product/site label used across Settings, Run Setup, and Reports.">System display name</HelpLabel>
         <input
           aria-label={`${group.systemName} system display name`}
           value={group.systemName}

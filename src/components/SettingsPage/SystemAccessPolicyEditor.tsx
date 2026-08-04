@@ -1,5 +1,6 @@
 import type { SystemAccessPolicy } from "../../systemAccessTypes";
 import { roleGrants } from "../../systemAccessTypes";
+import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 
 interface SystemAccessPolicyEditorProps {
   policy: SystemAccessPolicy;
@@ -14,10 +15,10 @@ export function SystemAccessPolicyEditor({
 }: SystemAccessPolicyEditorProps) {
   return (
     <fieldset className="environment-access-policy">
-      <legend>Access policy</legend>
+      <legend><HelpLabel help="Access policy is deny-by-default authorization for this System. It decides who can manage environments, trigger Runs, and view Reports.">Access policy</HelpLabel></legend>
       <p className="muted">Deny by default. Add system roles that may use this system.</p>
       <label>
-        Workspace boundary
+        <HelpLabel help="Workspace boundary scopes the policy to the intended workspace so cross-workspace principals cannot act on the wrong System.">Workspace boundary</HelpLabel>
         <input
           aria-label={`${labelPrefix} workspace boundary`}
           value={policy.workspace_id}
@@ -55,7 +56,7 @@ function RoleList({ label, roles, onChange }: {
 }) {
   return (
     <label>
-      {label}
+      <HelpLabel help="Roles listed here are allowed for this action. Leaving deny means no role receives this permission by default.">{label}</HelpLabel>
       <input
         aria-label={`${label} roles`}
         value={roles.join(", ")}
