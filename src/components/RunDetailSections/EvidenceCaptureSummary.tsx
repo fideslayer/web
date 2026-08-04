@@ -1,3 +1,4 @@
+// i18n-enforced
 import type { Evidence } from "../../api";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 import { useTranslation } from "../../i18n";
