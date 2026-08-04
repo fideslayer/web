@@ -1,17 +1,11 @@
 import { Auth0Provider, useAuth0 } from "@auth0/auth0-react";
 import type { AppState } from "@auth0/auth0-react";
-import type { ReactNode } from "react";
 import { lazy, Suspense, useEffect } from "react";
 import { RouterProvider } from "react-router-dom";
 import { setAccessTokenProvider } from "./api";
 import { router } from "./app/router";
-import "./auth/authConfig";
-import {
-  auth0Config,
-  authorizationParams,
-  missingAuth0ConfigKeys,
-} from "./auth/authConfig";
 import { AuthScreen } from "./auth/AuthScreen";
+import { auth0Config, authorizationParams } from "./auth/authConfig";
 import { I18nProvider, useTranslation } from "./i18n";
 
 const AuthenticatedAppShell = lazy(() => import("./auth/AuthenticatedAppShell"));
@@ -108,27 +102,13 @@ function AuthenticatedApp() {
 
 function MissingAuth0Config() {
   const { t } = useTranslation();
-  const missing = missingAuth0ConfigKeys().join(", ");
   return (
     <AuthScreen
       title={t("app.auth.config.title")}
-      detail={t("app.auth.config.detail", { missing })}
+      detail={t("app.auth.config.detail", {
+        missing: "VITE_AUTH0_DOMAIN, VITE_AUTH0_CLIENT_ID, VITE_AUTH0_AUDIENCE",
+      })}
     />
-  );
-}
-
-function AuthScreen({ children, detail, title }: { children?: ReactNode; detail: string; title: string }) {
-  const { t } = useTranslation();
-
-  return (
-    <main className="auth-screen" aria-labelledby="auth-screen-title">
-      <section className="auth-card">
-        <p className="eyebrow">{t("app.auth.surface")}</p>
-        <h1 id="auth-screen-title">{title}</h1>
-        <p className="muted">{detail}</p>
-        {children ? <div className="auth-actions">{children}</div> : null}
-      </section>
-    </main>
   );
 }
 
