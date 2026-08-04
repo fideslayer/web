@@ -1,10 +1,10 @@
-import type { ReleaseCheckSynthesis } from "../../apiTypes";
+import type { ValidationSynthesis } from "../../apiTypes";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 
-type EvidenceMatrix = NonNullable<ReleaseCheckSynthesis["evidence_matrix"]>;
+type EvidenceMatrix = NonNullable<ValidationSynthesis["evidence_matrix"]>;
 
 interface ReleaseSynthesisCardProps {
-  synthesis: ReleaseCheckSynthesis | null;
+  synthesis: ValidationSynthesis | null;
 }
 
 export function ReleaseSynthesisCard({ synthesis }: ReleaseSynthesisCardProps) {
@@ -20,7 +20,7 @@ export function ReleaseSynthesisCard({ synthesis }: ReleaseSynthesisCardProps) {
       {synthesis ? <SynthesisList help="Blockers are issues that should stop the validation from being treated as clean until a human owner resolves or explicitly accepts the risk." title="Blockers" items={synthesis.blockers} /> : null}
       {synthesis ? <SynthesisList help="Gaps are missing or weak Evidence areas that make the Validation Report less certain." title="Gaps" items={synthesis.gaps} /> : null}
       {synthesis ? <EvidenceRequirementsMatrix rows={synthesis.evidence_matrix ?? []} /> : null}
-      {synthesis ? <SynthesisList help="Open questions capture ambiguity that still needs human follow-up before a confident validation recommendation." title="Open questions" items={synthesis.open_questions} /> : null}
+      {synthesis ? <SynthesisList help="Open questions capture ambiguity that still needs human follow-up before a confident validation decision." title="Open questions" items={synthesis.open_questions} /> : null}
     </section>
   );
 }

@@ -1,8 +1,8 @@
-import type { ReleaseCheck, Run } from "../../api";
+import type { Validation, Run } from "../../api";
 import "./release-run-progress.css";
 
 interface Props {
-  releaseCheck: ReleaseCheck | null;
+  validation: Validation | null;
   rows: RunProgressRow[];
 }
 
@@ -12,11 +12,11 @@ interface RunProgressRow {
   status: Run["status"];
 }
 
-export function ReleaseRunProgress({ releaseCheck, rows }: Props) {
+export function ReleaseRunProgress({ validation, rows }: Props) {
   const runningCount = rows.filter((row) => row.status === "initializing" || row.status === "running").length;
   const readyForReport = rows.filter((row) => row.status === "done").length;
   const blockedCount = rows.filter((row) => row.status === "blocked" || row.status === "failed" || row.status === "stopped").length;
-  const total = releaseCheck?.run_ids.length ?? rows.length;
+  const total = validation?.run_ids.length ?? rows.length;
   const percent = total > 0 ? Math.round((readyForReport / total) * 100) : 0;
 
   return (

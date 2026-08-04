@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import type { ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { api } from "../api";
-import type { Flow, ReleaseCheck, Run, Schedule } from "../api";
+import type { Flow, Validation, Run, Schedule } from "../api";
 import { loadEnvironmentPrompts } from "../components/RunSetupPage/environmentPreferences";
 import type { EnvironmentPromptDraft } from "../components/RunSetupPage/runEnvironment";
 import type { SystemCreateDraft } from "../components/SettingsPage/SystemCreateModal";
@@ -15,7 +15,7 @@ type AppState = {
   createSystem: (draft: SystemCreateDraft) => Promise<string>;
   error: string | null;
   flows: Flow[];
-  releaseChecks: ReleaseCheck[];
+  validations: Validation[];
   refresh: () => Promise<void>;
   runs: Run[];
   schedules: Schedule[];
@@ -36,7 +36,7 @@ const AppStateContext = createContext<AppState | null>(null);
 
 export function AppStateProvider({ children }: { children: ReactNode }) {
   const [flows, setFlows] = useState<Flow[]>([]);
-  const [releaseChecks, setReleaseChecks] = useState<ReleaseCheck[]>([]);
+  const [validations, setValidations] = useState<Validation[]>([]);
   const [runs, setRuns] = useState<Run[]>([]);
   const [schedules, setSchedules] = useState<Schedule[]>([]);
   const [selectedSystemId, setSelectedSystemId] = useState<string | null>(null);
@@ -51,13 +51,13 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     try {
       const [f, checks, r, s, environments] = await Promise.all([
         api.listFlows(),
-        api.listReleaseChecks(),
+        api.listValidations(),
         api.listRuns(),
         api.listSchedules(),
         loadEnvironmentPrompts(),
       ]);
       setFlows(f);
-      setReleaseChecks(checks);
+      setValidations(checks);
       setRuns(r);
       setSchedules(s);
       setSystemEnvironments(environments);
@@ -105,7 +105,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     createSystem,
     error,
     flows,
-    releaseChecks,
+    validations,
     refresh,
     runs,
     schedules,
@@ -124,7 +124,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     createSystem,
     error,
     flows,
-    releaseChecks,
+    validations,
     refresh,
     runs,
     schedules,

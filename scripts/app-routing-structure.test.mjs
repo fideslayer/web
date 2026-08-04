@@ -322,9 +322,9 @@ test("run setup can attach multiple flows to one selected environment", () => {
   assert.match(bundle, /Connect flows to this environment run/, "setup should expose a flow bundle step");
   assert.match(bundle, /selectedExistingFlowIds/, "flow bundle should track existing flow selections");
   assert.match(setup, /\[flow\.id, \.\.\.state\.selectedExistingFlowIds\]/, "new flow and selected existing flows should share one environment run set");
-  assert.match(setup, /api\.startReleaseCheckRuns/, "setup should use the unified run trigger endpoint");
+  assert.match(setup, /api\.startValidationRuns/, "setup should use the unified Validation trigger endpoint");
   assert.match(setup, /environment_key: environmentKey/, "each flow should start against the selected environment");
-  assert.match(setup, /flow_ids: flowIds/, "Release Check trigger should attach the selected flow ids");
+  assert.match(setup, /flow_ids: flowIds/, "Validation trigger should attach the selected flow ids");
   assert.match(read("app/flows/new/page.tsx"), /navigate\(APP_PATHS\.releaseReview\)/, "Run setup completion should open the Release Report, not an individual Run page");
   assert.match(receipt, /<dt><HelpLabel[\s\S]*>Flows<\/HelpLabel><\/dt>/, "run receipt should show how many flows will run");
 });
@@ -352,10 +352,10 @@ test("release review summarizes a run set for the human decision owner", () => {
 
   assert.match(paths, /releaseReview: "\/release-review"/, "release review should have a stable product route");
   assert.match(router, /path: "release-review"/, "router should expose release review");
-  assert.match(layout, />\s*Release review\s*</, "sidebar should expose the release report surface");
-  assert.match(surface, /Release report/, "release review should lead with report context");
+  assert.match(layout, />\s*Validation review\s*</, "sidebar should expose the Validation review surface");
+  assert.match(surface, /Validation report/, "validation review should lead with report context");
   assert.match(surface, /Validation/, "release review should be grounded in a first-class Validation/run set");
-  assert.match(surface, /releaseChecks/, "release review should consume release-check records, not only project all runs");
+  assert.match(surface, /validations/, "release review should consume Validation records, not only project all runs");
   assert.match(surface, /Agent synthesis/, "release review should show the suite-level synthesis step after Flow Run reports");
   assert.match(surface, /Full report conclusions/, "release review should turn per-run reports into full release report conclusions");
   assert.match(surface, /Evidence requirements matrix/, "release review should show which required evidence was satisfied or missing");

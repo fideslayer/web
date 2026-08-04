@@ -1,20 +1,20 @@
-import type { Flow, ReleaseCheck, Run } from "../../api";
+import type { Flow, Validation, Run } from "../../api";
 import { APP_PATHS } from "../../app/paths";
 import { HelpLabel, HelpTooltip } from "../HelpTooltip/HelpTooltip";
 import { ReleaseRunProgress } from "./ReleaseRunProgress";
 import { ReleaseSynthesisCard } from "./ReleaseSynthesisCard";
 import "./release-review.css";
 export interface ReleaseQuestion { id: string; title: string; detail: string; action: string; }
-export function ReleaseReview({ flows, releaseChecks, runs }: { flows: Flow[]; releaseChecks: ReleaseCheck[]; runs: Run[] }) {
-  const releaseCheck = releaseChecks[0] ?? null;
-  const visibleRuns = runs.filter((run) => !run.archived_at && (!releaseCheck || releaseCheck.run_ids.includes(run.id)));
+export function ReleaseReview({ flows, validations, runs }: { flows: Flow[]; validations: Validation[]; runs: Run[] }) {
+  const validation = validations[0] ?? null;
+  const visibleRuns = runs.filter((run) => !run.archived_at && (!validation || validation.run_ids.includes(run.id)));
   const rows = visibleRuns.map((run) => toRow(run, flows.find((flow) => flow.id === run.flow_id)));
   const questions = questionCards(rows);
   const reportState = releaseReportState(rows, questions);
   const confidence = averageConfidence(rows);
   const passed = rows.filter((row) => row.outcome === "PASS").length;
   const blockers = rows.filter((row) => row.outcome === "BLOCKED").length;
-  const synthesis = releaseCheck?.synthesis ?? null;
+  const synthesis = validation?.synthesis ?? null;
   return (
     <section className="release-review">
       <header className="release-hero">
@@ -27,11 +27,11 @@ export function ReleaseReview({ flows, releaseChecks, runs }: { flows: Flow[]; r
       </header>
       <section className="release-check-card">
         <p className="eyebrow"><HelpLabel help="A Validation is the parent review object that groups the Runs started for selected Flows through the unified trigger endpoint.">Validation</HelpLabel></p>
-        <strong>{releaseCheck ? releaseCheckTitle(releaseCheck) : "Projected from active runs"}</strong>
-        <span>{releaseCheck ? `${releaseCheck.environment_key} · ${releaseCheck.flow_ids.length} flows · ${releaseCheck.run_ids.length} runs` : "Create a Validation to persist this Run Set."}</span>
+        <strong>{validation ? validationTitle(validation) : "Projected from active runs"}</strong>
+        <span>{validation ? `${validation.environment_key} · ${validation.flow_ids.length} flows · ${validation.run_ids.length} runs` : "Create a Validation to persist this Run Set."}</span>
       </section>
       <ReleaseRunProgress
-        releaseCheck={releaseCheck}
+        validation={validation}
         rows={rows.map((row) => ({ flowName: row.flowName, runId: row.runId, status: row.status }))}
       />
       <div className="release-grid">
@@ -45,7 +45,7 @@ export function ReleaseReview({ flows, releaseChecks, runs }: { flows: Flow[]; r
         </section>
         <section className="release-summary-card">
           <SummaryMetric help="Flow coverage tells how many configured product journeys produced passing Report output for this change." label="Flow coverage" value={`${passed}/${rows.length || 0} passed`} />
-          <SummaryMetric help="Blockers are findings that should stop or delay a clean validation recommendation until a human resolves them." label="Blockers" value={`${blockers} blocking`} />
+          <SummaryMetric help="Blockers are findings that should stop or delay treating the validation as clean until a human resolves them." label="Blockers" value={`${blockers} blocking`} />
           <SummaryMetric help="Uncertainty is tracked as question cards so ambiguous or incomplete findings become explicit follow-up work." label="Uncertainty" value={`${questions.length} question cards`} />
           <SummaryMetric help="The Evidence Bundle is the durable proof reviewers can inspect: answers, timelines, traces, and screenshots." label="Evidence bundle" value={`${artifactCount(rows)} artifacts`} />
         </section>
@@ -142,7 +142,7 @@ function reportReason(reportState: string, passed: number, total: number, blocke
   if (reportState === "BLOCKERS FOUND") return `${blockers} blocking issue is present in the report.`;
   return `${passed}/${total} flows passed; ${questions} open question cards need human review.`;
 }
-function releaseCheckTitle(check: ReleaseCheck) {
+function validationTitle(check: Validation) {
   const summary = check.change_context.summary;
   return typeof summary === "string" && summary.trim() ? summary : check.id;
 }

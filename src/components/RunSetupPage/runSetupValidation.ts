@@ -1,7 +1,7 @@
 import { deriveRunPreview } from "./runSetup";
 import type { RunSetupState } from "./runSetup";
 
-export function buildReleaseCheckContext(state: RunSetupState) {
+export function buildValidationContext(state: RunSetupState) {
   const preview = deriveRunPreview(state);
   return {
     kind: state.changeKind,

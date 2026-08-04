@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { api } from "../../api";
-import type { Flow, ReleaseCheck, Run } from "../../api";
+import type { Flow, Validation, Run } from "../../api";
 import { ChangeContextSetup } from "./ChangeContextSetup";
 import { FlowGoalSetup } from "./FlowGoalSetup";
 import { ReportContractSetup } from "./ReportContractSetup";
@@ -9,7 +9,7 @@ import { FlowBundleSetup } from "./FlowBundleSetup";
 import { PreRunPreview } from "./PreRunPreview";
 import { selectedEnvironmentKey, systemName } from "./runEnvironment";
 import { buildRunFlow, createInitialRunSetup, deriveRunPreview, validateRunSetup } from "./runSetup";
-import { buildReleaseCheckContext } from "./runSetupReleaseCheck";
+import { buildValidationContext } from "./runSetupValidation";
 import type { RunSetupState } from "./runSetup";
 import { loadEnvironmentPrompts } from "./environmentPreferences";
 import { SetupStepper, WizardControls, clampStep, setupReadiness, setupSteps } from "./runSetupSteps";
@@ -20,7 +20,7 @@ interface Props {
   activeStepIndex?: number;
   initialState?: RunSetupState;
   existingFlows?: Flow[];
-  onStarted: (run: Run, flow: Flow, releaseCheck: ReleaseCheck) => Promise<void> | void;
+  onStarted: (run: Run, flow: Flow, validation: Validation) => Promise<void> | void;
 }
 
 export function RunSetupPage({ activeStepIndex = 0, existingFlows = [], initialState, onStarted }: Props) {
@@ -58,8 +58,8 @@ export function RunSetupPage({ activeStepIndex = 0, existingFlows = [], initialS
       const flow = await api.createFlow(buildRunFlow(state));
       const environmentKey = selectedEnvironmentKey(state);
       const flowIds = [flow.id, ...state.selectedExistingFlowIds];
-      const result = await api.startReleaseCheckRuns({
-        change_context: buildReleaseCheckContext(state),
+      const result = await api.startValidationRuns({
+        change_context: buildValidationContext(state),
         environment_key: environmentKey,
         flow_ids: flowIds,
       });

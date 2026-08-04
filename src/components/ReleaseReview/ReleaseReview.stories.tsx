@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { flows, releaseChecks, runs } from "../../stories/sampleData";
+import { flows, validations, runs } from "../../stories/sampleData";
 import { ReleaseReview } from "./ReleaseReview";
 
 const meta = {
@@ -13,7 +13,7 @@ type Story = StoryObj<typeof meta>;
 export const ReportReady: Story = {
   args: {
     flows,
-    releaseChecks,
+    validations,
     runs: runs.map((run) => run.id === "run-running" ? { ...run, status: "done", confidence: 0.82 } : run),
   },
 };
@@ -21,7 +21,7 @@ export const ReportReady: Story = {
 export const RunningGroupedCheck: Story = {
   args: {
     flows,
-    releaseChecks,
+    validations,
     runs,
   },
 };

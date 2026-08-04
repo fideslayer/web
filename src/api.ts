@@ -1,5 +1,5 @@
-export type { EnvironmentSettings, Evidence, Flow, ReleaseCheck, Run, RunProgressItem, Schedule } from "./apiTypes";
-import type { EnvironmentSettings, Evidence, Flow, ReleaseCheck, Run, Schedule, StartReleaseCheckRunsRequest, StartReleaseCheckRunsResponse } from "./apiTypes";
+export type { EnvironmentSettings, Evidence, Flow, Validation, Run, RunProgressItem, Schedule } from "./apiTypes";
+import type { EnvironmentSettings, Evidence, Flow, Validation, Run, Schedule, StartValidationRunsRequest, StartValidationRunsResponse } from "./apiTypes";
 export type { SystemMember, SystemMemberRole } from "./systemAccessTypes";
 import type { SystemMember, SystemMemberRole } from "./systemAccessTypes";
 
@@ -104,16 +104,16 @@ export const api = {
 
   listRuns: () => requestApi<Run[]>("/runs"),
 
-  listReleaseChecks: () => requestApi<ReleaseCheck[]>("/validations"),
+  listValidations: () => requestApi<Validation[]>("/validations"),
 
-  createReleaseCheck: (check: Pick<ReleaseCheck, "change_context" | "environment_key" | "flow_ids"> & { run_ids?: string[] }) =>
-    requestApi<ReleaseCheck>("/validations", {
+  createValidation: (check: Pick<Validation, "change_context" | "environment_key" | "flow_ids"> & { run_ids?: string[] }) =>
+    requestApi<Validation>("/validations", {
       method: "POST",
       body: JSON.stringify(check),
     }),
 
-  startReleaseCheckRuns: (request: StartReleaseCheckRunsRequest) =>
-    requestApi<StartReleaseCheckRunsResponse>("/validations/start", {
+  startValidationRuns: (request: StartValidationRunsRequest) =>
+    requestApi<StartValidationRunsResponse>("/validations/start", {
       method: "POST",
       body: JSON.stringify(request),
     }),

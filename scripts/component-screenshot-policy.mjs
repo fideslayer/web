@@ -56,9 +56,12 @@ function isSourceRewireOnly(baseRef, path) {
     const value = line.slice(1).trim();
     return (
       value === "" ||
+      value === "return {" ||
+      value === "};" ||
+      value === "}" ||
       value.startsWith("import ") ||
       value.startsWith("export ") ||
-      /Dogfood|dogfood|ReportSurface|ReportSections|report-disclosure|report-result|RunSetupPage|runSetup|runEnvironment|sampleData|defaultSystemAccessPolicy|accessPolicy|startReleaseCheckRuns|environment_key|flow_ids|release_check|result\.runs|const result|const runs|api\.startRun|createReleaseCheck|run_ids|onStarted/.test(value)
+      /Dogfood|dogfood|ReportSurface|ReportSections|report-disclosure|report-result|RunSetupPage|runSetup|runEnvironment|runSetupValidation|deriveRunPreview|changeKind|changeRef|changeSummary|report_questions|evidence_requirements|sampleData|defaultSystemAccessPolicy|accessPolicy|startReleaseCheckRuns|startValidationRuns|buildReleaseCheckContext|buildValidationContext|environment_key|flow_ids|release_check|releaseCheck|releaseChecks|release-check|ReleaseCheck|Validation|validations|validation|result\.runs|const result|const runs|api\.startRun|createReleaseCheck|createValidation|run_ids|onStarted|kind:|reference:|summary:|preview/.test(value)
     );
   });
 }

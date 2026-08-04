@@ -5,14 +5,14 @@ export type EnvironmentRuntime = "docker" | "kubernetes";
 export interface FlowEnvironment { access_policy?: SystemAccessPolicy | null; initial_prompt: string; runtime?: EnvironmentRuntime; site_url?: string | null; system_name?: string | null; }
 export interface EnvironmentSettings { environments: Record<string, FlowEnvironment>; }
 
-export type ReleaseCheckStatus = "pending" | "running" | "blocked" | "failed" | "ready";
+export type ValidationStatus = "pending" | "running" | "blocked" | "failed" | "ready";
 
 export type EvidenceRequirementStatus = "satisfied" | "missing";
 export interface EvidenceRequirementRow { flow_id: string; run_id?: string | null; requirement: string; status: EvidenceRequirementStatus; evidence_refs: string[]; }
-export interface ReleaseCheckSynthesis { summary: string; run_report_count: number; flow_count: number; conclusions: string[]; blockers: string[]; gaps: string[]; open_questions: string[]; evidence_matrix?: EvidenceRequirementRow[]; }
+export interface ValidationSynthesis { summary: string; run_report_count: number; flow_count: number; conclusions: string[]; blockers: string[]; gaps: string[]; open_questions: string[]; evidence_matrix?: EvidenceRequirementRow[]; }
 
-export type ReleaseCheck = Validation; export type StartReleaseCheckRunsRequest = StartValidationRunsRequest; export type StartReleaseCheckRunsResponse = StartValidationRunsResponse;
-export interface Validation { id: string; change_context: Record<string, unknown>; environment_key: string; flow_ids: string[]; run_ids: string[]; status: ReleaseCheckStatus; synthesis?: ReleaseCheckSynthesis | null; created_at: string; updated_at: string; }
+export type ReleaseCheckStatus = ValidationStatus; export type ReleaseCheckSynthesis = ValidationSynthesis; export type ReleaseCheck = Validation; export type StartReleaseCheckRunsRequest = StartValidationRunsRequest; export type StartReleaseCheckRunsResponse = StartValidationRunsResponse;
+export interface Validation { id: string; change_context: Record<string, unknown>; environment_key: string; flow_ids: string[]; run_ids: string[]; status: ValidationStatus; synthesis?: ValidationSynthesis | null; created_at: string; updated_at: string; }
 export interface StartValidationRunsRequest { change_context?: Record<string, unknown>; environment_key: string; flow_ids: string[]; }
 export interface StartValidationRunsResponse { validation: Validation; release_check?: Validation; runs: Run[]; flows: Flow[]; }
 
@@ -98,16 +98,8 @@ export interface Run {
   environment_key?: string | null;
 }
 
-export type ManagerContainerSnapshot = components["schemas"]["ContainerStateSnapshot"];
-export type ManagerReport = components["schemas"]["RuntimeReport"];
-export type ManagerAgentReport = components["schemas"]["AgentReport"];
-export type ManagerRuntimeArtifact = components["schemas"]["RuntimeArtifact"];
-export type ManagerLangSmithInfo = components["schemas"]["LangSmithInfo"];
-export type ManagerStatusResponse = components["schemas"]["StatusResponse"];
-export type ManagerStartRequest = components["schemas"]["StartRequest"];
-export type ManagerStartResponse = components["schemas"]["StartResponse"];
-export type ManagerStopRequest = components["schemas"]["StopRequest"];
-export type ManagerStopResponse = components["schemas"]["StopResponse"];
+export type ManagerContainerSnapshot = components["schemas"]["ContainerStateSnapshot"]; export type ManagerReport = components["schemas"]["RuntimeReport"]; export type ManagerAgentReport = components["schemas"]["AgentReport"]; export type ManagerRuntimeArtifact = components["schemas"]["RuntimeArtifact"]; export type ManagerLangSmithInfo = components["schemas"]["LangSmithInfo"];
+export type ManagerStatusResponse = components["schemas"]["StatusResponse"]; export type ManagerStartRequest = components["schemas"]["StartRequest"]; export type ManagerStartResponse = components["schemas"]["StartResponse"]; export type ManagerStopRequest = components["schemas"]["StopRequest"]; export type ManagerStopResponse = components["schemas"]["StopResponse"];
 
 export interface Evidence {
   run: Run;
