@@ -1,4 +1,3 @@
-// i18n-enforced
 import type { ReportAnswerReviewSummary } from "../ReportSurface/reportAnswers";
 import { useTranslation } from "../../i18n";
 

@@ -1,4 +1,3 @@
-// i18n-enforced
 import { useEffect, useState } from "react";
 
 import { api } from "../../api";
