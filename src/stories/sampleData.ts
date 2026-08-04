@@ -12,6 +12,7 @@ export { runtimeFailure } from "./runtimeData";
 export const flows: Flow[] = [
   {
     id: "flow-checkout",
+    system_id: "Marketing website",
     name: "Checkout smoke",
     site_url: "https://preview.example.com/checkout",
     environments: { staging: { initial_prompt: "Run against https://preview.example.com/checkout using staging data." }, prod: { initial_prompt: "Run against https://app.example.com/checkout using production-safe checks." } },
@@ -22,6 +23,7 @@ export const flows: Flow[] = [
   },
   {
     id: "flow-login",
+    system_id: "Marketing website",
     name: "Login smoke",
     site_url: "https://preview.example.com/login",
     environments: { staging: { initial_prompt: "Run against https://preview.example.com/login using staging data." } },
@@ -139,9 +141,7 @@ export const evidence: Evidence = {
   parent_review: parentReview,
   adapter_status: adapterStatus,
   langsmith: { enabled: true, endpoint: "https://api.smith.langchain.com", project: "fideslayer-preview", url: "https://smith.langchain.com/o/demo/projects/p/demo/r/abc123" },
-  manager: {
-    current: null,
-    last_result: {
+  manager: { current: null, last_result: {
       container: containerSnapshot,
       failure: null,
       final_reason: "completed",

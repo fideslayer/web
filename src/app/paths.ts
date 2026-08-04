@@ -8,6 +8,7 @@ export const APP_PATHS = {
   releaseReview: "/release-review",
   confidenceSpeedometer: "/confidence-speedometer",
   system: (systemId: string) => `/systems/${encodeURIComponent(systemId)}`,
+  systemSchedules: (systemId: string) => `/systems/${encodeURIComponent(systemId)}/schedules`,
   systemFlows: (systemId: string) => `/systems/${encodeURIComponent(systemId)}/flows`,
   systemFlow: (systemId: string, flowId: string) => `/systems/${encodeURIComponent(systemId)}/flows/${encodeURIComponent(flowId)}`,
   systemEnvironments: (systemId: string) => `/systems/${encodeURIComponent(systemId)}/environments`,

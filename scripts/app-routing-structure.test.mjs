@@ -25,12 +25,36 @@ test("app router is isolated in an app folder with route modules", () => {
   assertFile("app/runs/[runId]/page.tsx");
   assertFile("app/settings/page.tsx");
   assertFile("app/environments/page.tsx");
+  assertFile("app/systems/[systemId]/page.tsx");
   assertFile("app/schedules/page.tsx");
 
   const router = read("app/router.tsx");
   assert.match(router, /createBrowserRouter/, "router should use React Router data router");
   assert.match(router, /children:/, "router should define nested route children");
   assert.match(router, /path: "environments"/, "router should expose a dedicated environments route");
+  assert.match(router, /path: "systems\/:systemId"/, "router should expose a System page route");
+});
+
+test("scheduling is managed from the per-System page", () => {
+  const api = read("api.ts");
+  const paths = read("app/paths.ts");
+  const layout = read("app/layout.tsx");
+  const settingsPage = read("components/SettingsPage/SettingsPage.tsx");
+  const schedulesPage = read("app/schedules/page.tsx");
+  const systemPage = read("app/systems/[systemId]/page.tsx");
+  const schedulePanel = read("components/SchedulePanel/SchedulePanel.tsx");
+  const systemCard = read("components/SettingsPage/SystemCard.tsx");
+  const surface = `${api}\n${paths}\n${systemPage}\n${schedulePanel}\n${systemCard}`;
+
+  assert.match(paths, /systemSchedules: \(systemId: string\)/, "paths should model System-owned schedules");
+  assert.match(api, /\/systems\/\$\{encodeURIComponent\(systemId\)\}\/schedules/, "client API should persist schedules through a System route");
+  assert.match(systemPage, /<SchedulePanel/, "System page should render scheduling controls");
+  assert.match(schedulePanel, /api\.createSystemSchedule/, "schedule creation should save through the System-scoped API");
+  assert.match(schedulePanel, /systemId: string/, "schedule panel should require an owning System id");
+  assert.match(systemCard, /Manage system schedules/, "system cards should link to their System scheduling page");
+  assert.doesNotMatch(layout, />\s*Schedules\s*</, "global sidebar should not promote standalone schedule management");
+  assert.doesNotMatch(settingsPage, /Manage schedules/, "workspace settings should not expose global schedule management");
+  assert.match(schedulesPage, /Schedules moved to each System/, "legacy schedules page should redirect users to Systems");
 });
 
 test("environments are managed on a dedicated page, not inside general settings", () => {

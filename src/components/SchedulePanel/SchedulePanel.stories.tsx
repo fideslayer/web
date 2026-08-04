@@ -13,9 +13,11 @@ type Story = StoryObj<typeof meta>;
 export const ManagementPage: Story = {
   args: {
     flows,
+    systemId: "Marketing website",
     schedules: [
       {
         id: "schedule-weekday-checkout",
+        system_id: "Marketing website",
         flow_id: "flow-checkout",
         flow_version: null,
         environment_key: "staging",
@@ -47,6 +49,7 @@ export const ManagementPage: Story = {
 export const Empty: Story = {
   args: {
     flows,
+    systemId: "Marketing website",
     schedules: [],
     onChanged: () => undefined,
   },

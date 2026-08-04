@@ -56,11 +56,7 @@ function parseApiErrorMessage(body: string, status: number) {
 }
 
 export const api = {
-  createFlow: (flow: Omit<Flow, "id" | "created_at">) =>
-    requestApi<Flow>("/flows", {
-      method: "POST",
-      body: JSON.stringify(flow),
-    }),
+  createFlow: (flow: Omit<Flow, "id" | "created_at">) => requestApi<Flow>("/flows", { method: "POST", body: JSON.stringify(flow) }),
 
   listFlows: () => requestApi<Flow[]>("/flows"),
 
@@ -88,11 +84,15 @@ export const api = {
 
   listSchedules: () => requestApi<Schedule[]>("/schedules"),
 
+  listSystemSchedules: (systemId: string) => requestApi<Schedule[]>(`/systems/${encodeURIComponent(systemId)}/schedules`),
+
   createSchedule: (schedule: Pick<Schedule, "flow_id" | "environment_key" | "local_time" | "timezone">) =>
     requestApi<Schedule>("/schedules", {
       method: "POST",
       body: JSON.stringify(schedule),
     }),
+
+  createSystemSchedule: (systemId: string, schedule: Pick<Schedule, "flow_id" | "environment_key" | "local_time" | "timezone">) => requestApi<Schedule>(`/systems/${encodeURIComponent(systemId)}/schedules`, { method: "POST", body: JSON.stringify(schedule) }),
 
   pauseSchedule: (scheduleId: string, reason: string) =>
     requestApi<Schedule>(`/schedules/${scheduleId}/pause`, {

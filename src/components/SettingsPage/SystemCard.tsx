@@ -6,6 +6,7 @@ import { EnvironmentRow } from "./EnvironmentRow";
 import { SystemAccessPolicyEditor } from "./SystemAccessPolicyEditor";
 import { SystemAccessSummary } from "./SystemAccessSummary";
 import { SystemMembersManager } from "./SystemMembersManager";
+import { APP_PATHS } from "../../app/paths";
 
 interface SystemCardProps {
   environments: EnvironmentPromptDraft[];
@@ -54,6 +55,7 @@ export function SystemCard({
           >
             Add environment to this system
           </button>
+          <a className="use-in-run-link" href={APP_PATHS.system(group.systemName)}>Manage system schedules</a>
         </div>
       </div>
       <label className="system-metadata-field">

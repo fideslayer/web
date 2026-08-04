@@ -16,13 +16,6 @@ export function SettingsPage() {
         </div>
         <a className="use-in-run-link" href={APP_PATHS.environments}>Manage systems</a>
       </div>
-      <div className="settings-card settings-link-card">
-        <div>
-          <h3>Schedules</h3>
-          <p className="muted">Workspace-owned recurring checks and release-review automation.</p>
-        </div>
-        <a className="use-in-run-link" href={APP_PATHS.schedules}>Manage schedules</a>
-      </div>
     </section>
   );
 }

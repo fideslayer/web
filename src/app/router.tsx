@@ -5,6 +5,7 @@ import { NewFlowPage } from "./flows/new/page";
 import { RunDetailPage } from "./runs/[runId]/page";
 import { SchedulesPage } from "./schedules/page";
 import { SettingsPageRoute } from "./settings/page";
+import { SystemPage } from "./systems/[systemId]/page";
 import { UserSettingsPageRoute } from "./user-settings/page";
 import { EnvironmentsPage } from "./environments/page";
 import { ReleaseReviewPage } from "./release-review/page";
@@ -21,6 +22,7 @@ export const router = createBrowserRouter([
       { path: "settings", element: <SettingsPageRoute /> },
       { path: "user-settings", element: <UserSettingsPageRoute /> },
       { path: "environments", element: <EnvironmentsPage /> },
+      { path: "systems/:systemId", element: <SystemPage /> },
       { path: "release-review", element: <ReleaseReviewPage /> },
       { path: "confidence-speedometer", element: <ConfidenceSpeedometerPage /> },
       { path: "schedules", element: <SchedulesPage /> },

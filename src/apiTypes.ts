@@ -32,7 +32,7 @@ export interface Flow {
 }
 
 export interface Schedule {
-  id: string;
+  id: string; system_id: string;
   flow_id: string;
   flow_version: string | null;
   environment_key: string;
