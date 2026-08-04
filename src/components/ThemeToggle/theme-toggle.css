@@ -21,6 +21,9 @@
   grid-template-columns: 1fr 1fr;
   padding: 3px;
 }
+.language-options {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
 .theme-options button {
   background: transparent;
   border-radius: 999px;

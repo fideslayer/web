@@ -40,12 +40,6 @@ textarea {
   min-height: 100vh;
   max-width: 100vw;
 }
-[dir="rtl"] .layout {
-  grid-template-areas:
-    "navbar aside"
-    "main aside";
-  grid-template-columns: minmax(0, 1fr) 320px;
-}
 .top-navbar {
   align-items: center;
   background: var(--app-bg);

@@ -11,7 +11,7 @@ export function LanguageToggle({ locale, onLocaleChange }: {
   return (
     <section className="theme-switcher" aria-label={t("app.settings.language.switcherAria")}>
       <span className="theme-switcher-label">{t("app.settings.language.title")}</span>
-      <div className="theme-options" role="group" aria-label={t("app.settings.language.groupAria")}>
+      <div className="theme-options language-options" role="group" aria-label={t("app.settings.language.groupAria")}>
         <button
           className={locale === "en" ? "active" : ""}
           type="button"
