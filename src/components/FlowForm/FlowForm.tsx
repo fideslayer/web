@@ -2,6 +2,7 @@ import { useState } from "react";
 import { api } from "../../api";
 import type { Flow } from "../../api";
 import { useTranslation } from "../../i18n";
+import { FidesButton } from "../FidesButton/FidesButton";
 import { ReportTemplateEditor } from "../ReportTemplateEditor/ReportTemplateEditor";
 import { reportBlocksToTemplate, type ReportTemplateBlock } from "../ReportTemplateEditor/reportTemplate";
 
@@ -75,9 +76,9 @@ export function FlowForm({ onCreated }: { onCreated: (flow: Flow) => Promise<voi
         <ReportTemplateEditor blocks={reportBlocks} onChange={setReportBlocks} />
       </div>
       {error && <div className="error">{error}</div>}
-      <button disabled={busy} type="submit">
+      <FidesButton loading={busy} type="submit">
         {busy ? t("ui.flow.creating") : t("ui.flow.create")}
-      </button>
+      </FidesButton>
     </form>
   );
 }
