@@ -1,7 +1,7 @@
 import type { Evidence } from "../../api";
 
 const actionLabel: Record<Evidence["comparison"]["recommended_action"], string> = {
-  block_release: "Block release",
+  block_release: "Block validation",
   investigate: "Investigate",
   manual_review: "Manual review",
   no_action: "No action",

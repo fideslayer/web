@@ -76,7 +76,7 @@ export function ReportSurface({ evidence, flow, note, setNote, onDecide, onRetry
         <div className="manual-run-actions" aria-label="Manual run actions">
           <div>
             <strong><HelpLabel help="A retry starts a new manual Run when Evidence is missing, stale, or inconclusive. The previous Report remains review history; humans still decide.">Need another evidence pass?</HelpLabel></strong>
-            <p>Start a fresh manual run for the same flow and environment. Humans still own the release decision.</p>
+            <p>Start a fresh manual run for the same flow and environment. Humans still own the validation decision.</p>
             {retryError ? <p className="error">{retryError}</p> : null}
           </div>
           <button className="secondary" disabled={retrying} onClick={() => { onRetry?.(); }}>

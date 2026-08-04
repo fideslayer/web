@@ -19,8 +19,8 @@ export function ReleaseReview({ flows, releaseChecks, runs }: { flows: Flow[]; r
     <section className="release-review">
       <header className="release-hero">
         <div>
-          <p className="eyebrow">Release Review</p>
-          <h1><HelpLabel help="The Release Report groups multiple Flow Run Reports for one change and Environment. It explains coverage, blockers, open questions, and Evidence so a human can decide.">Release report</HelpLabel></h1>
+          <p className="eyebrow">Validation Review</p>
+          <h1><HelpLabel help="The Validation Report groups multiple Flow Run Reports for one change and Environment. It explains coverage, blockers, open questions, and Evidence so a human can decide.">Validation report</HelpLabel></h1>
           <p className="muted">Validation report for one change and environment; the human decides what to ship.</p>
         </div>
         <span className={`release-verdict ${reportState.toLowerCase().replaceAll(" ", "-")}`}>{reportState}</span>
@@ -36,7 +36,7 @@ export function ReleaseReview({ flows, releaseChecks, runs }: { flows: Flow[]; r
       />
       <div className="release-grid">
         <section className="decision-card">
-          <p className="eyebrow"><HelpLabel help="The summary reduces the run set into one reviewer-facing state. It highlights whether the Release Report is ready, needs review, or has blockers.">Report summary</HelpLabel></p>
+          <p className="eyebrow"><HelpLabel help="The summary reduces the run set into one reviewer-facing state. It highlights whether the Validation Report is ready, needs review, or has blockers.">Report summary</HelpLabel></p>
           <h2>{reportState}</h2>
           <div className="confidence-bar" aria-label={`Confidence ${confidence}%`}>
             <span style={{ width: `${confidence}%` }} />
@@ -45,7 +45,7 @@ export function ReleaseReview({ flows, releaseChecks, runs }: { flows: Flow[]; r
         </section>
         <section className="release-summary-card">
           <SummaryMetric help="Flow coverage tells how many configured product journeys produced passing Report output for this change." label="Flow coverage" value={`${passed}/${rows.length || 0} passed`} />
-          <SummaryMetric help="Blockers are findings that should stop or delay release until a human resolves them." label="Blockers" value={`${blockers} blocking`} />
+          <SummaryMetric help="Blockers are findings that should stop or delay a clean validation recommendation until a human resolves them." label="Blockers" value={`${blockers} blocking`} />
           <SummaryMetric help="Uncertainty is tracked as question cards so ambiguous or incomplete findings become explicit follow-up work." label="Uncertainty" value={`${questions.length} question cards`} />
           <SummaryMetric help="The Evidence Bundle is the durable proof reviewers can inspect: answers, timelines, traces, and screenshots." label="Evidence bundle" value={`${artifactCount(rows)} artifacts`} />
         </section>
@@ -56,7 +56,7 @@ export function ReleaseReview({ flows, releaseChecks, runs }: { flows: Flow[]; r
           <h2><HelpLabel help="Flow coverage lists each Flow Run included in this Validation and links to the per-run Report for drill-down Evidence.">Flow coverage</HelpLabel></h2>
           <span>Run set projection</span>
         </div>
-        {rows.length === 0 ? <p className="muted">No active runs yet. Start a Run setup bundle to review release coverage.</p> : null}
+        {rows.length === 0 ? <p className="muted">No active runs yet. Start a Run setup bundle to review validation coverage.</p> : null}
         {rows.map((row) => (
           <a className="coverage-row" href={APP_PATHS.run(row.runId)} key={row.runId}>
             <div>
@@ -72,8 +72,8 @@ export function ReleaseReview({ flows, releaseChecks, runs }: { flows: Flow[]; r
       </section>
       <aside className="release-side-rail">
         <section>
-          <h2><HelpLabel help="Open question cards turn uncertain Report findings into concrete review work before release approval.">Open question cards</HelpLabel></h2>
-          {questions.length === 0 ? <p className="muted">No report questions are open.</p> : null}
+          <h2><HelpLabel help="Open question cards turn uncertain Report findings into concrete review work before the human validation decision.">Open question cards</HelpLabel></h2>
+          {questions.length === 0 ? <p className="muted">No validation questions are open.</p> : null}
           {questions.map((question) => (
             <article className="question-card" key={question.id}>
               <h3>{question.title}</h3>
@@ -86,7 +86,7 @@ export function ReleaseReview({ flows, releaseChecks, runs }: { flows: Flow[]; r
           ))}
         </section>
         <section className="evidence-bundle-card">
-          <h2><HelpLabel help="The Evidence Bundle is what lets a reviewer verify the Release Report instead of trusting agent prose alone.">Evidence bundle</HelpLabel></h2>
+          <h2><HelpLabel help="The Evidence Bundle is what lets a reviewer verify the Validation Report instead of trusting agent prose alone.">Evidence bundle</HelpLabel></h2>
           <ul>
             <li>Report answers</li>
             <li>Run timelines</li>
@@ -124,7 +124,7 @@ function questionCards(rows: CoverageRow[]): ReleaseQuestion[] {
   return rows.filter((row) => row.outcome !== "PASS").map((row) => ({
     id: row.runId,
     title: `${row.flowName} needs human review`,
-    detail: row.outcome === "BLOCKED" ? `${row.blocker} is blocking this release.` : "Evidence is partial or the run is still in progress.",
+    detail: row.outcome === "BLOCKED" ? `${row.blocker} is blocking this validation.` : "Evidence is partial or the run is still in progress.",
     action: row.outcome === "BLOCKED" ? "Assign fix" : "Request evidence",
   }));
 }

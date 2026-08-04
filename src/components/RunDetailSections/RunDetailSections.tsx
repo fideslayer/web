@@ -122,7 +122,7 @@ export function LangSmithSection({ langsmith, langsmithTraceHref }: { langsmith:
   return (
     <section>
       <h2>
-        <HelpLabel help="LangSmith is an optional remote trace export for developers. It helps debug agent behavior, but the release decision should come from the Report and Evidence Bundle.">LangSmith</HelpLabel>
+        <HelpLabel help="LangSmith is an optional remote trace export for developers. It helps debug agent behavior, but the validation decision should come from the Report and Evidence Bundle.">LangSmith</HelpLabel>
       </h2>
       <p className="report">
         tracing: {langsmith.enabled ? "enabled" : "disabled"}

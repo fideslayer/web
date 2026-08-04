@@ -15,12 +15,12 @@ export function ReleaseSynthesisCard({ synthesis }: ReleaseSynthesisCardProps) {
         <span>After suite reports complete</span>
       </div>
       <p className="eyebrow">Full report conclusions · Evidence requirements matrix</p>
-      <p>{synthesis?.summary ?? "Waiting for every Flow Run report before preparing the full Release Report."}</p>
-      {synthesis ? <SynthesisList help="Conclusions are the top-line findings from the grouped Flow Reports. Use them as a map to the supporting Evidence, not as an automatic release decision." title="Conclusions" items={synthesis.conclusions} /> : null}
-      {synthesis ? <SynthesisList help="Blockers are issues that should stop release until a human owner resolves or explicitly accepts the risk." title="Blockers" items={synthesis.blockers} /> : null}
-      {synthesis ? <SynthesisList help="Gaps are missing or weak Evidence areas that make the Release Report less certain." title="Gaps" items={synthesis.gaps} /> : null}
+      <p>{synthesis?.summary ?? "Waiting for every Flow Run report before preparing the full Validation Report."}</p>
+      {synthesis ? <SynthesisList help="Conclusions are the top-line findings from the grouped Flow Reports. Use them as a map to the supporting Evidence, not as an automatic validation decision." title="Conclusions" items={synthesis.conclusions} /> : null}
+      {synthesis ? <SynthesisList help="Blockers are issues that should stop the validation from being treated as clean until a human owner resolves or explicitly accepts the risk." title="Blockers" items={synthesis.blockers} /> : null}
+      {synthesis ? <SynthesisList help="Gaps are missing or weak Evidence areas that make the Validation Report less certain." title="Gaps" items={synthesis.gaps} /> : null}
       {synthesis ? <EvidenceRequirementsMatrix rows={synthesis.evidence_matrix ?? []} /> : null}
-      {synthesis ? <SynthesisList help="Open questions capture ambiguity that still needs human follow-up before a confident release decision." title="Open questions" items={synthesis.open_questions} /> : null}
+      {synthesis ? <SynthesisList help="Open questions capture ambiguity that still needs human follow-up before a confident validation recommendation." title="Open questions" items={synthesis.open_questions} /> : null}
     </section>
   );
 }

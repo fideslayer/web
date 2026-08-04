@@ -84,13 +84,13 @@ export function reportStatusCopy(state: ReportResultState) {
     case "evidence_incomplete":
       return "Evidence incomplete";
     case "needs_investigation":
-      return "Investigate before release";
+      return "Investigate before validation clears";
     case "needs_retry":
       return "Needs retry";
     case "released_or_accepted":
-      return "Released or accepted";
+      return "Accepted by reviewer";
     case "blocked_release":
-      return "Blocked release";
+      return "Blocked validation";
   }
 }
 
@@ -113,7 +113,7 @@ function runReportTemplate(flow: Flow | null) {
 }
 
 function fallbackRunChange(run: Run) {
-  return run.trigger === "scheduled" ? `Scheduled run${run.scheduled_for ? ` for ${run.scheduled_for}` : ""}` : "Manual release-confidence run";
+  return run.trigger === "scheduled" ? `Scheduled run${run.scheduled_for ? ` for ${run.scheduled_for}` : ""}` : "Manual validation run";
 }
 
 function hasIncompleteEvidence(evidence: Evidence) {

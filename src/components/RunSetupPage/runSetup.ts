@@ -75,7 +75,7 @@ export function deriveRunPreview(state: RunSetupState): RunPreview {
     mission: state.goal.trim() || "Missing run goal",
     context: redactSetupPreview(state),
     blocks,
-    questions: questions.length > 0 ? questions : ["Reporter should summarize release confidence."],
+    questions: questions.length > 0 ? questions : ["Reporter should summarize validation confidence."],
     evidence: evidence.length > 0 ? evidence : ["Final Report"],
     agentCount: safeAgentCount(state.agentCount),
   };
@@ -136,11 +136,11 @@ function describeChange(state: RunSetupState): string {
   if (summary && reference) return `${label} ${reference}: ${summary}`;
   if (summary) return `${label}: ${summary}`;
   if (reference) return `${label} ${reference}`;
-  return "Manual release check";
+  return "Manual validation";
 }
 
 function flowName(preview: RunPreview): string {
-  const base = preview.change === "Manual release check" ? preview.mission : preview.change;
+  const base = preview.change === "Manual validation" ? preview.mission : preview.change;
   return base.slice(0, 56);
 }
 

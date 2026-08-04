@@ -81,14 +81,14 @@ function randomId() {
 }
 
 const defaultTitle: Record<ReportBlockType, string> = {
-  section: "Release confidence summary",
+  section: "Validation confidence summary",
   question: "Reviewer question",
   evidence: "Evidence requirement",
 };
 
 const defaultPrompt: Record<ReportBlockType, string> = {
   section: "Summarize what changed, what was tested, and the human review context.",
-  question: "What should the reviewer know before making the release decision?",
+  question: "What should the reviewer know before trusting the validation recommendation?",
   evidence: "Attach proof from the run, such as screenshots, timelines, traces, or logs.",
 };
 
@@ -99,7 +99,7 @@ export const blockLabels: Record<ReportBlockType, string> = {
 };
 
 export const titlePlaceholder: Record<ReportBlockType, string> = {
-  section: "Section title, e.g. Release confidence summary",
+  section: "Section title, e.g. Validation confidence summary",
   question: "Question title, e.g. Login works",
   evidence: "Evidence name, e.g. Checkout screenshot",
 };

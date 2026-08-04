@@ -10,7 +10,7 @@ export function NewFlowPage() {
     <section className="new-flow-page">
       <div className="page-header">
         <p className="eyebrow">Run setup</p>
-        <h2>Start a release-confidence run</h2>
+        <h2>Start a validation run</h2>
         <p className="muted">
           Capture the change, environment, flow goal, Report questions, and evidence expectations before runtime starts.
         </p>

@@ -37,8 +37,8 @@ export function HumanReview({
             onChange={(e) => setNote(e.target.value)}
           />
           <div className="actions">
-            <button className="pass" onClick={() => onDecide("pass")}>Pass</button>
-            <HelpTooltip label="Pass decision">Pass records that the run evidence is good enough for this flow. It contributes to the grouped release decision when this run belongs to a Release Check.</HelpTooltip>
+            <button className="pass" onClick={() => onDecide("pass")}>Accept</button>
+            <HelpTooltip label="Accept decision">Accept records that the run evidence is good enough for this flow. It contributes to the grouped validation recommendation when this run belongs to a Validation.</HelpTooltip>
             <button className="exception" onClick={() => onDecide("exception")}>Exception</button>
             <HelpTooltip label="Exception decision">Exception records that a human is accepting known risk or incomplete evidence for this run. It should include a review note when possible.</HelpTooltip>
           </div>

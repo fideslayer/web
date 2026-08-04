@@ -108,7 +108,7 @@ export function EnvironmentRunImpact({ selected }: EnvironmentRunImpactProps) {
       <p className="eyebrow">Run impact</p>
       <h3 id="environment-impact-title"><HelpLabel help="This panel previews how the selected environment will affect future Runs, Reports, Evidence, and reviewer access before you save it.">What this changes</HelpLabel></h3>
       <ol>
-        <li>Release owner picks a System and one of its sibling Environments in New Flow.</li>
+        <li>Validation owner picks a System and one of its sibling Environments in New Flow.</li>
         <li>System access policy gates who can manage, run, or view it.</li>
         <li>The environment prompt becomes the agent startup context.</li>
         <li>Flows stay scoped to the System and can run across several Environments.</li>

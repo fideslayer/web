@@ -77,7 +77,7 @@ export const DegradedNoBaselineMissingArtifact: Story = {
         ...partialEvidence.parent_review,
         verdict: "degraded",
         recommended_action: "investigate",
-        summary: "Child agent result is missing; investigate before release.",
+        summary: "Child agent result is missing; investigate before validation clears.",
       },
       comparison: {
         ...partialEvidence.comparison,

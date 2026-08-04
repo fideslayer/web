@@ -19,7 +19,7 @@ export function ConfidenceSpeedometerPage() {
       <p className="eyebrow">Confidence view</p>
       <div className="confidence-speedometer-header">
         <div>
-          <h2 id="confidence-speedometer-title">Release confidence</h2>
+          <h2 id="confidence-speedometer-title">Validation confidence</h2>
           <p>
             Speedometer concept: confidence gets its own decision surface — separated from evidence,
             time, and run status cards.
@@ -38,7 +38,7 @@ export function ConfidenceSpeedometerPage() {
             <span className="confidence-speedometer-delta">+12 pts after proof review</span>
           </div>
 
-          <div className="confidence-gauge" role="img" aria-label="Release confidence speedometer reading 86 percent, in the ready range">
+          <div className="confidence-gauge" role="img" aria-label="Validation confidence speedometer reading 86 percent, in the ready range">
             <svg viewBox="0 0 520 330" aria-hidden="true" className="confidence-gauge-arc">
               <path className="confidence-gauge-track" d="M 70 260 A 190 190 0 0 1 450 260" />
               <path className="confidence-gauge-zone blocked" d="M 70 260 A 190 190 0 0 1 450 260" />
@@ -101,7 +101,7 @@ export function ConfidenceSpeedometerPage() {
           <section className="confidence-speedometer-callout">
             <div>
               <strong>Confidence is the headline</strong>
-              <span>Supporting context for the human release decision.</span>
+              <span>Supporting context for the human validation decision.</span>
             </div>
             <button type="button" className="secondary">Explain score</button>
           </section>

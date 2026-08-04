@@ -7,7 +7,7 @@ const defaultBlocks: ReportTemplateBlock[] = [
   {
     ...createReportBlock("section"),
     id: "story_summary",
-    title: "Release confidence summary",
+    title: "Validation confidence summary",
     prompt: "Summarize what changed, what was tested, and the human review context.",
   },
   {

@@ -69,7 +69,7 @@ function progressIcon(status: Run["status"]) {
 }
 
 function progressCopy(status: Run["status"]) {
-  if (status === "done") return "Report evidence is ready for the release summary.";
+  if (status === "done") return "Report evidence is ready for the validation summary.";
   if (status === "blocked") return "Blocked before the report could be trusted.";
   if (status === "failed") return "Runtime failed and needs owner attention.";
   if (status === "stopped") return "Stopped by a reviewer before report readiness.";

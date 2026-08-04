@@ -96,7 +96,7 @@ function AppShell() {
           </div>
         )}
         <Link to={APP_PATHS.releaseReview} className={`settings-link ${isReleaseReviewPage ? "active" : ""}`}>
-          Release review
+          Validation review
         </Link>
         <Link to={APP_PATHS.confidenceSpeedometer} className={`settings-link ${isConfidenceSpeedometerPage ? "active" : ""}`}>
           Confidence speedometer

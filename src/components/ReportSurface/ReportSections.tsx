@@ -46,7 +46,7 @@ export function EvidenceBundleChecklist({ items }: { items: ReadinessEntry[] }) 
     <div>
       <EvidenceGapCallout items={items} />
       <details className="report-disclosure evidence-details">
-        <summary><HelpLabel help="Evidence details show whether required, conditional, and optional proof was captured. Missing required Evidence should block a clean release decision.">Evidence details</HelpLabel> · {String(items.length)}</summary>
+        <summary><HelpLabel help="Evidence details show whether required, conditional, and optional proof was captured. Missing required Evidence should block a clean validation recommendation.">Evidence details</HelpLabel> · {String(items.length)}</summary>
         <ul className="evidence-checklist">
           {items.map((item) => (
             <li className={item.status} key={item.key}>

@@ -16,7 +16,7 @@ export const Default: Story = {
     initialState: {
       ...initialRunSetup,
       changeRef: "PR #42",
-      changeSummary: "Clearer release-confidence run setup and review surface.",
+      changeSummary: "Clearer validation run setup and review surface.",
       environments: [
         {
           id: "staging",

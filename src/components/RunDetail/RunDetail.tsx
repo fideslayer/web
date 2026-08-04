@@ -92,7 +92,7 @@ export function RunDetail({ flow, runId, onChanged }: { flow: Flow | null; runId
         )}
         {typeof run.agent_result === "number" && (
           <span className="decision agent-score">
-            <HelpLabel help="Agent score is the machine-generated outcome for this single run. It feeds the Report but does not replace the human release decision.">agent</HelpLabel>
+            <HelpLabel help="Agent score is the machine-generated outcome for this single run. It feeds the Report but does not replace the human validation decision.">agent</HelpLabel>
             : {run.agent_result.toFixed(2)}
           </span>
         )}

@@ -10,7 +10,7 @@ export function FlowGoalSetup({ state, onChange }: Props) {
   return (
     <section className="setup-card">
       <p className="eyebrow">3. Agent mission</p>
-      <h2><HelpLabel help="The mission tells the agent what user journey or risk to evaluate. This becomes Flow-owned context and shapes the Report answers and Evidence the reviewer sees.">What journey should be checked?</HelpLabel></h2>
+      <h2><HelpLabel help="The mission tells the agent what user journey or risk to validate. This becomes Flow-owned context and shapes the Report answers and Evidence the reviewer sees.">What journey should be validated?</HelpLabel></h2>
       <label className="environment-select-field">
         <HelpLabel help="Write the Validation goal in plain language. The backend sends this to the runtime agent for each selected Flow, so specific journeys produce clearer Reports.">Agent mission</HelpLabel>
         <textarea

@@ -20,7 +20,7 @@ export function LogsSection({
           </HelpLabel>
         </h2>
         <p className="muted-copy">
-          Hidden from the release-review surface. QA can decide from Report answers, status, and Evidence Bundle; enable Dev Mode in User settings only for runtime debugging.
+          Hidden from the Validation Review surface. QA can decide from Report answers, status, and Evidence Bundle; enable Dev Mode in User settings only for runtime debugging.
         </p>
       </section>
     );
