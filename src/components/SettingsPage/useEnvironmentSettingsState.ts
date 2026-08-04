@@ -6,7 +6,7 @@ import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
 import { loadEnvironmentPrompts, readEnvironmentPrompts, resetEnvironmentPrompts, writeEnvironmentPrompts } from "../RunSetupPage/environmentPreferences";
 import { uniqueEnvironmentId, validateEnvironmentPromptDrafts } from "./environmentSettingsHelpers";
 import type { SystemCreateDraft } from "./SystemCreateModal";
-
+import { createUserSystem, readUserSystems } from "./systemPreferences";
 interface EnvironmentSettingsState {
   selectedEnvironment: string;
   environments: EnvironmentPromptDraft[];
@@ -15,8 +15,7 @@ interface EnvironmentSettingsState {
 export interface EnvironmentSettingsProps { initialCreateModalOpen?: boolean; initialSystemCreateModalOpen?: boolean;
   initialEnvironments?: EnvironmentPromptDraft[]; initialError?: string | null; loadOnMount?: boolean; }
 
-const emptySystemDraft: SystemCreateDraft = { systemName: "", environmentName: "", siteUrl: "", initialPrompt: "" };
-
+const emptySystemDraft: SystemCreateDraft = { systemName: "" };
 export function useEnvironmentSettingsState({
   initialCreateModalOpen = false,
   initialSystemCreateModalOpen = false,
@@ -51,7 +50,6 @@ export function useEnvironmentSettingsState({
     });
     return () => { active = false; };
   }, [loadOnMount]);
-
   const selected = useMemo(() => state.environments.find((item) => item.id === state.selectedEnvironment) ?? state.environments[0],
     [state.environments, state.selectedEnvironment]);
   const completeCount = state.environments.filter((item) => item.name.trim() && item.initialPrompt.trim()).length;
@@ -65,7 +63,6 @@ export function useEnvironmentSettingsState({
   };
   const remove = (id: string) => mutate((current) => removeEnvironment(current, id));
   const select = (id: string) => setState((current) => ({ ...current, selectedEnvironment: id }));
-
   const save = async () => {
     setError(null);
     const validationErrors = validateEnvironmentPromptDrafts(state.environments);
@@ -120,7 +117,6 @@ export function useEnvironmentSettingsState({
       (environment.systemName?.trim() || "Primary website") === systemName ? { ...environment, accessPolicy } : environment
     )),
   }));
-
   return {
     completeCount, createDraft, createError, createModalOpen, error, loading, saved, saving,
     selected, state, systemCreateError, systemCreateOpen, systemDraft,
@@ -130,7 +126,6 @@ export function useEnvironmentSettingsState({
     createEnvironment: () => createEnvironment(createDraft, setCreateError),
     createSystem: () => createSystem(systemDraft, setSystemCreateError),
   };
-
   function createEnvironment(draft: typeof createDraft, setDraftError: (value: string) => void) {
     const systemName = draft.systemName.trim();
     const name = draft.name.trim();
@@ -139,12 +134,15 @@ export function useEnvironmentSettingsState({
     if (!systemName || !name || !siteUrl || !initialPrompt) return setDraftError("Environment name, target URL, and initial prompt are required before adding an environment.");
     if (addEnvironment(systemName, name, siteUrl, initialPrompt, setDraftError)) setCreateModalOpen(false);
   }
+
   function createSystem(draft: SystemCreateDraft, setDraftError: (value: string) => void) {
     const systemName = draft.systemName.trim();
-    const name = draft.environmentName.trim();
-    const siteUrl = draft.siteUrl.trim();
-    const initialPrompt = draft.initialPrompt.trim();
-    if (!systemName || !name || !siteUrl || !initialPrompt) return setDraftError("System name, first environment name, target URL, and initial prompt are required before creating a system.");
-    if (addEnvironment(systemName, name, siteUrl, initialPrompt, setDraftError)) setSystemCreateOpen(false);
+    try {
+      createUserSystem(readUserSystems(state.environments), systemName);
+      setSaved(true);
+      setSystemCreateOpen(false);
+    } catch (error_) {
+      setDraftError(error_ instanceof Error ? error_.message : String(error_));
+    }
   }
 }

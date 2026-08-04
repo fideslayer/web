@@ -1,4 +1,3 @@
-import { APP_PATHS } from "../../app/paths";
 import "./settings-page.css";
 
 export function SettingsPage() {
@@ -14,7 +13,7 @@ export function SettingsPage() {
           <h3>Systems and environments</h3>
           <p className="muted">Shared system targets, environment prompts, and runtime choices used by every run.</p>
         </div>
-        <a className="use-in-run-link" href={APP_PATHS.environments}>Manage systems</a>
+        <a className="use-in-run-link" href="/environments">Manage systems</a>
       </div>
     </section>
   );

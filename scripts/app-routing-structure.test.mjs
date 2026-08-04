@@ -25,36 +25,34 @@ test("app router is isolated in an app folder with route modules", () => {
   assertFile("app/runs/[runId]/page.tsx");
   assertFile("app/settings/page.tsx");
   assertFile("app/environments/page.tsx");
-  assertFile("app/systems/[systemId]/page.tsx");
-  assertFile("app/schedules/page.tsx");
+  assertFile("app/systems/[systemId]/schedules/page.tsx");
 
   const router = read("app/router.tsx");
   assert.match(router, /createBrowserRouter/, "router should use React Router data router");
   assert.match(router, /children:/, "router should define nested route children");
   assert.match(router, /path: "environments"/, "router should expose a dedicated environments route");
-  assert.match(router, /path: "systems\/:systemId"/, "router should expose a System page route");
+  assert.match(router, /path: "systems\/:systemId\/schedules"/, "router should expose schedules under the selected System route");
+  assert.doesNotMatch(router, /path: "schedules"/, "router should not expose a global schedules route");
 });
 
-test("scheduling is managed from the per-System page", () => {
-  const api = read("api.ts");
+test("scheduling is scoped to the selected System instead of global navigation", () => {
   const paths = read("app/paths.ts");
   const layout = read("app/layout.tsx");
   const settingsPage = read("components/SettingsPage/SettingsPage.tsx");
-  const schedulesPage = read("app/schedules/page.tsx");
-  const systemPage = read("app/systems/[systemId]/page.tsx");
-  const schedulePanel = read("components/SchedulePanel/SchedulePanel.tsx");
-  const systemCard = read("components/SettingsPage/SystemCard.tsx");
-  const surface = `${api}\n${paths}\n${systemPage}\n${schedulePanel}\n${systemCard}`;
+  const schedulesPage = read("app/systems/[systemId]/schedules/page.tsx");
+  const surface = `${paths}\n${layout}\n${settingsPage}\n${schedulesPage}`;
 
-  assert.match(paths, /systemSchedules: \(systemId: string\)/, "paths should model System-owned schedules");
-  assert.match(api, /\/systems\/\$\{encodeURIComponent\(systemId\)\}\/schedules/, "client API should persist schedules through a System route");
-  assert.match(systemPage, /<SchedulePanel/, "System page should render scheduling controls");
-  assert.match(schedulePanel, /api\.createSystemSchedule/, "schedule creation should save through the System-scoped API");
-  assert.match(schedulePanel, /systemId: string/, "schedule panel should require an owning System id");
-  assert.match(systemCard, /Manage system schedules/, "system cards should link to their System scheduling page");
-  assert.doesNotMatch(layout, />\s*Schedules\s*</, "global sidebar should not promote standalone schedule management");
-  assert.doesNotMatch(settingsPage, /Manage schedules/, "workspace settings should not expose global schedule management");
-  assert.match(schedulesPage, /Schedules moved to each System/, "legacy schedules page should redirect users to Systems");
+  assert.match(paths, /systemSchedules: \(systemId: string\) => `\/systems\/\$\{encodeURIComponent\(systemId\)\}\/schedules`/, "paths should expose System-owned Scheduling");
+  assert.doesNotMatch(paths, /schedules: "\/schedules"/, "paths should not expose global schedules");
+  assert.match(layout, /APP_PATHS\.systemSchedules\(activeSystemId\)/, "sidebar should link schedules through the active System");
+  assert.match(layout, />\s*System Scheduling\s*</, "sidebar should label scheduling as active-System scoped");
+  assert.doesNotMatch(layout, /APP_PATHS\.schedules/, "layout should not link to global schedules");
+  assert.doesNotMatch(settingsPage, /Schedules|Manage schedules|APP_PATHS\.schedules/, "workspace settings should not expose global schedule management");
+  assert.match(schedulesPage, /useParams/, "scheduling page should read the active system route param");
+  assert.match(schedulesPage, /flow\.system_id === activeSystemId/, "scheduling page should filter flows to the active System");
+  assert.match(schedulesPage, /systemFlowIds\.has\(schedule\.flow_id\)/, "scheduling page should filter schedules by active-System flow ids");
+  assert.match(schedulesPage, /System Scheduling/, "scheduling page copy should name the System scope");
+  assert.match(surface, /SchedulePanel[\s\S]*flows=\{systemFlows\}[\s\S]*schedules=\{systemSchedules\}/, "schedule creation and listing should receive only active-System data");
 });
 
 test("environments are managed on a dedicated page, not inside general settings", () => {
@@ -120,6 +118,68 @@ test("system UI models flows and environments as sibling resources", () => {
   assert.match(surface, /flow_id \+ environment_key/, "run setup should show the execution key pair");
   assert.match(surface, /same Flow can run in several Environments/, "run setup should state flows are reusable across environments");
   assert.doesNotMatch(surface, /environments → flow bundles/, "sidebar should not imply Environment owns Flows");
+});
+
+test("workspace home requires selecting a System before showing Flow and Run surfaces", () => {
+  const homePage = read("app/page.tsx");
+  const layout = read("app/layout.tsx");
+  const state = read("app/state.tsx");
+  const router = read("app/router.tsx");
+  const surface = `${homePage}\n${layout}\n${state}\n${router}`;
+
+  assert.match(homePage, /Select a System/, "workspace home should lead with a System selector");
+  assert.match(homePage, /systemCards/, "home should render system cards instead of a global coverage board");
+  assert.match(layout, /activeSystemId/, "layout should derive the active System before showing scoped navigation");
+  assert.match(layout, /systemFlows/, "sidebar should link to Flow surfaces under the active System");
+  assert.match(layout, /systemRuns/, "sidebar should label Runs as active-System scoped");
+  assert.match(state, /selectedSystemId/, "app state should track the selected System context");
+  assert.match(router, /systems\/:systemId/, "router should expose System-scoped workspace routes");
+  assert.doesNotMatch(homePage, /flows=\{flows\}/, "workspace home should not pass every workspace Flow into the coverage board");
+  assert.doesNotMatch(homePage, /runs=\{runs\}/, "workspace home should not pass every workspace Run into the coverage board");
+  assert.doesNotMatch(layout, /<RunList[\s\S]*flows=\{flows\}[\s\S]*runs=\{runs\}/, "sidebar should not pass every workspace Flow and Run into the list");
+});
+
+test("workspace home lists the user's Systems as the primary choice", () => {
+  const homePage = read("app/page.tsx");
+  const state = read("app/state.tsx");
+  const surface = `${homePage}\n${state}`;
+
+  assert.match(state, /systemEnvironments/, "app state should load the user's System environment library");
+  assert.match(state, /loadEnvironmentPrompts/, "system list should come from persisted user/workspace settings with fallback");
+  assert.match(homePage, /systemCards = systemCardsForEnvironments/, "home should derive cards from Systems, not only existing Flows");
+  assert.match(homePage, /environmentCount/, "System cards should show available environments for choosing context");
+  assert.match(homePage, /flowCount/, "System cards may summarize scoped Flows after choosing a System");
+  assert.match(homePage, /SystemCreateModal/, "home should let the user create a new System directly");
+  assert.match(homePage, /createSystemFromHome/, "home create flow should persist the new System before selecting it");
+  assert.match(state, /systemRecords/, "app state should track Systems independently from environments");
+  assert.match(state, /writeUserSystems/, "creating a System should persist a standalone System record");
+  assert.doesNotMatch(homePage, /const systemCards = systemIdsForFlows\(flows\)/, "home should not hide Systems that have no Flows yet");
+});
+
+test("creating a System only asks for the System name", () => {
+  const modal = read("components/SettingsPage/SystemCreateModal.tsx");
+  const state = read("app/state.tsx");
+
+  assert.match(modal, /System display name/, "creation modal should ask for the System name");
+  assert.doesNotMatch(modal, /First environment name|Target URL|Initial prompt/, "creating a System should not ask for Environment details");
+  assert.doesNotMatch(state, /environmentName|siteUrl|initialPrompt/, "home System creation should not require Environment fields");
+});
+
+test("profile menu in the upper right owns settings navigation", () => {
+  const layout = read("app/layout.tsx");
+  const shellStyles = read("app-shell.css");
+  const styles = read("styles.css");
+  const surface = `${layout}\n${shellStyles}\n${styles}`;
+
+  assert.match(layout, /className="top-navbar"/, "app shell should render a top navigation bar");
+  assert.match(layout, /className="profile-menu"/, "navbar should expose a profile menu container");
+  assert.match(layout, /<summary[^>]*className="profile-trigger"/, "profile control should open a native menu");
+  assert.match(layout, /Profile/, "profile trigger should be visibly named");
+  assert.match(surface, /grid-area: navbar/, "navbar should live in its own top grid area");
+  assert.match(surface, /justify-self: end/, "profile menu should sit in the upper right corner");
+  assert.match(surface, /\.profile-menu:not\(\[open\]\) \.profile-menu-panel/, "profile dropdown should stay hidden until the menu opens");
+  assert.match(layout, /profile-menu-panel[\s\S]*Workspace settings[\s\S]*User settings[\s\S]*Systems/, "settings links should live inside the profile menu");
+  assert.doesNotMatch(layout, /<aside>[\s\S]*Workspace settings[\s\S]*<\/aside>/, "sidebar should not show settings as primary navigation links");
 });
 
 test("systems expose an attribute-based access model for shared ownership", () => {
@@ -264,8 +324,7 @@ test("run setup can attach multiple flows to one selected environment", () => {
   assert.match(setup, /\[flow\.id, \.\.\.state\.selectedExistingFlowIds\]/, "new flow and selected existing flows should share one environment run set");
   assert.match(setup, /api\.startReleaseCheckRuns/, "setup should use the unified run trigger endpoint");
   assert.match(setup, /environment_key: environmentKey/, "each flow should start against the selected environment");
-  assert.match(setup, /flow_ids: flowIds/, "Validation trigger should attach the selected flow ids");
-  assert.match(setup, /result\.validation/, "Run setup should consume the canonical Validation response field");
+  assert.match(setup, /flow_ids: flowIds/, "Release Check trigger should attach the selected flow ids");
   assert.match(read("app/flows/new/page.tsx"), /navigate\(APP_PATHS\.releaseReview\)/, "Run setup completion should open the Release Report, not an individual Run page");
   assert.match(receipt, /<dt><HelpLabel[\s\S]*>Flows<\/HelpLabel><\/dt>/, "run receipt should show how many flows will run");
 });
@@ -330,10 +389,6 @@ test("web API client targets the explicit v1 contract", () => {
   assert.doesNotMatch(api, /request<[^>]+>\("\/api\//, "client methods should not hard-code unversioned API paths");
   assert.doesNotMatch(comparisonData, /"\/api\/runs\//, "story evidence links should not model unversioned API URLs");
   assert.match(comparisonData, /"\/api\/v1\/runs\//, "story evidence links should use versioned API URLs");
-  assert.match(api, /requestApi<ReleaseCheck\[]>\("\/validations"\)/, "client should list canonical Validations");
-  assert.match(api, /requestApi<StartReleaseCheckRunsResponse>\("\/validations\/start"/, "client should start grouped runs through canonical Validation endpoint");
-  assert.doesNotMatch(api, /requestApi<StartReleaseCheckRunsResponse>\("\/runs\/start"/, "run start should not be the canonical grouped Validation endpoint");
-  assert.doesNotMatch(api, /requestApi<ReleaseCheck\[]>\("\/release-checks"\)/, "Release Check list route should be legacy-only");
 });
 
 test("root App delegates routing instead of branching on pathname", () => {

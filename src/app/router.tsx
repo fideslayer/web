@@ -3,7 +3,7 @@ import { AppLayout } from "./layout";
 import { HomePage } from "./page";
 import { NewFlowPage } from "./flows/new/page";
 import { RunDetailPage } from "./runs/[runId]/page";
-import { SchedulesPage } from "./schedules/page";
+import { SchedulesPage } from "./systems/[systemId]/schedules/page";
 import { SettingsPageRoute } from "./settings/page";
 import { SystemPage } from "./systems/[systemId]/page";
 import { UserSettingsPageRoute } from "./user-settings/page";
@@ -17,6 +17,10 @@ export const router = createBrowserRouter([
     element: <AppLayout />,
     children: [
       { index: true, element: <HomePage /> },
+      { path: "systems/:systemId/flows", element: <HomePage /> },
+      { path: "systems/:systemId/schedules", element: <SchedulesPage /> },
+      { path: "systems/:systemId/runs", element: <HomePage /> },
+      { path: "systems/:systemId/runs/:runId", element: <RunDetailPage /> },
       { path: "flows/new", element: <NewFlowPage /> },
       { path: "runs/:runId", element: <RunDetailPage /> },
       { path: "settings", element: <SettingsPageRoute /> },
@@ -25,7 +29,6 @@ export const router = createBrowserRouter([
       { path: "systems/:systemId", element: <SystemPage /> },
       { path: "release-review", element: <ReleaseReviewPage /> },
       { path: "confidence-speedometer", element: <ConfidenceSpeedometerPage /> },
-      { path: "schedules", element: <SchedulesPage /> },
     ],
   },
 ]);

@@ -2,9 +2,6 @@ import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 
 export interface SystemCreateDraft {
   systemName: string;
-  environmentName: string;
-  siteUrl: string;
-  initialPrompt: string;
 }
 
 interface SystemCreateModalProps {
@@ -34,9 +31,9 @@ export function SystemCreateModal({
         <div className="environment-modal-heading">
           <div>
             <p className="eyebrow">New system</p>
-            <h3 id="system-create-title"><HelpLabel help="Create a new product/site boundary with its first runnable environment. Future Flows, Runs, Evidence, and Reports stay grouped under this System.">Create system</HelpLabel></h3>
+            <h3 id="system-create-title"><HelpLabel help="Create a new product/site boundary. Future Flows, Environments, Runs, Evidence, and Reports stay grouped under this System.">Create system</HelpLabel></h3>
             <p className="muted">
-              Create the product/site first, then seed its first runnable environment.
+              Create the product/site first. Environments can be added later from the selected System.
             </p>
           </div>
           <button className="secondary-button" type="button" onClick={onClose}>Close</button>
@@ -48,48 +45,17 @@ export function SystemCreateModal({
             autoFocus
             placeholder="Marketing website"
             value={createDraft.systemName}
-            onChange={(event) => onDraftChange({ ...createDraft, systemName: event.target.value })}
-          />
-        </label>
-        <label>
-          <HelpLabel help="The first environment gives the System an immediate runnable target, usually qa, staging, or production.">First environment name</HelpLabel>
-          <input
-            placeholder="qa"
-            value={createDraft.environmentName}
-            onChange={(event) => onDraftChange({
-              ...createDraft,
-              environmentName: event.target.value,
-            })}
-          />
-        </label>
-        <label>
-          <HelpLabel help="Target URL is the site the agent will open for Runs in this environment. It becomes part of Evidence and Report context.">Target URL</HelpLabel>
-          <input
-            placeholder="https://qa.x.com"
-            value={createDraft.siteUrl}
-            onChange={(event) => onDraftChange({ ...createDraft, siteUrl: event.target.value })}
-          />
-        </label>
-        <label>
-          <HelpLabel help="Initial prompt supplies run context such as seeded data and environment rules. Do not include secrets; those belong in backend configuration.">Initial prompt</HelpLabel>
-          <textarea
-            placeholder="Use QA seeded data for release coverage."
-            rows={5}
-            value={createDraft.initialPrompt}
-            onChange={(event) => onDraftChange({
-              ...createDraft,
-              initialPrompt: event.target.value,
-            })}
+            onChange={(event) => onDraftChange({ systemName: event.target.value })}
           />
         </label>
         <div className="environment-prompt-preview">
-          <span>Target URL</span>
-          <strong>{createDraft.siteUrl.trim() || "No URL set yet"}</strong>
-          <span>Runs always use Kubernetes.</span>
+          <span>Default state</span>
+          <strong>No environments yet</strong>
+          <span>Add environments only when this System has a runnable target.</span>
         </div>
         <div className="settings-actions environment-modal-actions">
           <button className="secondary-button" type="button" onClick={onClose}>Cancel</button>
-          <HelpLabel help="Create system saves the product/site boundary and its first environment so Flows can target it from Run Setup.">Create action</HelpLabel>
+          <HelpLabel help="Create system saves the product/site boundary. Add environments afterward when the System has a runnable target.">Create action</HelpLabel>
           <button type="button" onClick={onCreate}>Create system</button>
         </div>
       </section>
