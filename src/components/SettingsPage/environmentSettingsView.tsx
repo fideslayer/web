@@ -5,7 +5,6 @@ import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 import { extractFirstUrl } from "./environmentSettingsHelpers";
 import { SystemCard } from "./SystemCard";
 import { systemGroups } from "./environmentSystemGroups";
-
 interface EnvironmentEditorProps {
   environments: EnvironmentPromptDraft[];
   error: string | null;
@@ -29,7 +28,6 @@ interface EnvironmentSaveBarProps {
   onReset: () => void;
   onSave: () => void;
 }
-
 export function EnvironmentSummary({
   completeCount,
   environments,
@@ -52,7 +50,6 @@ export function EnvironmentSummary({
     </section>
   );
 }
-
 export function EnvironmentEditor({
   environments,
   error,
@@ -101,7 +98,6 @@ export function EnvironmentEditor({
     </section>
   );
 }
-
 export function EnvironmentRunImpact({ selected }: EnvironmentRunImpactProps) {
   const { t } = useTranslation();
   const selectedTarget = extractFirstUrl(selected?.initialPrompt ?? "");
@@ -128,7 +124,6 @@ export function EnvironmentRunImpact({ selected }: EnvironmentRunImpactProps) {
     </aside>
   );
 }
-
 export function EnvironmentSaveBar({ loading, saved, saving, onReset, onSave }: EnvironmentSaveBarProps) {
   const { t } = useTranslation();
   return (
@@ -146,7 +141,6 @@ export function EnvironmentSaveBar({ loading, saved, saving, onReset, onSave }: 
     </div>
   );
 }
-
 function SummaryItem({ label, note, value }: { label: string; note: string; value: number | string }) {
   return <article><span className="summary-label">{label}</span><strong>{value}</strong><span className="muted">{note}</span></article>;
 }
