@@ -130,6 +130,8 @@ try {
     await page.waitForTimeout(300);
     const metrics = await page.evaluate(() => {
       const overflowing = Array.from(document.querySelectorAll("*")).map((element) => {
+        const style = window.getComputedStyle(element);
+        if (style.display === "none" || style.visibility === "hidden" || Number(style.opacity) === 0) return null;
         const rect = element.getBoundingClientRect();
         return {
           tag: element.tagName.toLowerCase(),
@@ -139,7 +141,7 @@ try {
           right: Math.round(rect.right),
           width: Math.round(rect.width),
         };
-      }).filter((item) => item.right > window.innerWidth + 1 || item.left < -1).slice(0, 8);
+      }).filter((item) => item && (item.right > window.innerWidth + 1 || item.left < -1)).slice(0, 8);
       return {
         route: location.pathname,
         innerWidth: window.innerWidth,

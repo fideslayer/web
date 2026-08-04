@@ -5,7 +5,7 @@ export function SystemRunModelMap() {
   return (
     <section className="system-run-model" aria-labelledby="system-run-model-title">
       <div>
-        <p className="eyebrow">System URL model</p>
+        <p className="eyebrow">System run model</p>
         <h3 id="system-run-model-title">System owns Flows and Environments</h3>
         <p className="muted">
           Flows are reusable journeys. Environments are runnable targets. A Run connects one Flow to one Environment.
@@ -18,9 +18,7 @@ export function SystemRunModelMap() {
         <ModelNode label="Runs" path={APP_PATHS.systemRun("product-web-app", "run_123")} />
       </div>
       <p className="system-run-model-rule">
-        Canonical UI identity: <code>/systems/:systemId/flows/:flowId</code> and{" "}
-        <code>/systems/:systemId/environments/:environmentKey</code> are siblings;{" "}
-        <code>/systems/:systemId/runs/:runId</code> carries <code>flow_id + environment_key</code>.
+        How it runs: <code>System</code> is the parent; <code>Flows</code> and <code>Environments</code> are siblings; a <code>Run</code> uses one Flow with one Environment.
       </p>
     </section>
   );

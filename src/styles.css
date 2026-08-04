@@ -68,7 +68,7 @@ h2 {
 .system-card-grid {
   display: grid;
   gap: 16px;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
 }
 .system-card-link,
 .empty-state-card {
@@ -82,7 +82,8 @@ h2 {
   padding: 18px;
   text-decoration: none;
 }
-.system-card-link:hover {
+a.system-card-link:hover,
+.system-overview-card:focus-within {
   border-color: var(--primary);
 }
 .system-card-link strong {

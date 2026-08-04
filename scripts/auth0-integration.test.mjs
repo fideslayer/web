@@ -17,6 +17,8 @@ test("Auth0 config is driven by Vite env and includes audience", async () => {
   assert.match(config, /VITE_AUTH0_AUDIENCE/);
   assert.match(config, /authorizationParams/);
   assert.match(config, /audience/);
+  assert.match(config, /throw new Error\(`Missing required Auth0 env vars:/);
+  assert.match(config, /VITE_DEV_AUTH_BYPASS/);
 });
 
 test("API client obtains bearer tokens from the Auth0 token provider", async () => {
@@ -36,9 +38,11 @@ test("system member management uses the global Auth0 session", async () => {
 
 test("app shell gates product routes behind Auth0 login", async () => {
   const app = await source("src/App.tsx");
+  const shell = await source("src/auth/AuthenticatedAppShell.tsx");
 
-  assert.match(app, /Auth0Provider/);
-  assert.match(app, /loginWithRedirect/);
-  assert.match(app, /isAuthenticated/);
-  assert.match(app, /setAccessTokenProvider/);
+  assert.match(app, /AuthenticatedAppShell/);
+  assert.match(shell, /Auth0Provider/);
+  assert.match(shell, /loginWithRedirect/);
+  assert.match(shell, /isAuthenticated/);
+  assert.match(shell, /setAccessTokenProvider/);
 });

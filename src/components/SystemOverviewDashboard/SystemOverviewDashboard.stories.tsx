@@ -1,0 +1,36 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { MemoryRouter } from "react-router-dom";
+import { SystemOverviewDashboard } from "./SystemOverviewDashboard";
+
+const meta = {
+  title: "Components/SystemOverviewDashboard",
+  component: SystemOverviewDashboard,
+} satisfies Meta<typeof SystemOverviewDashboard>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Overview: Story = {
+  args: {
+    cards: [],
+    environmentsPath: "/environments",
+    systemPath: (systemId) => `/systems/${systemId}`,
+    onCreateSystem: () => {},
+    onSelectSystem: () => {},
+  },
+  render: () => (
+    <MemoryRouter>
+      <SystemOverviewDashboard
+        cards={[
+          { id: "Checkout", name: "Checkout", environmentCount: 2, flowCount: 3 },
+          { id: "Marketing site", name: "Marketing site", environmentCount: 1, flowCount: 1 },
+          { id: "New portal", name: "New portal", environmentCount: 0, flowCount: 0 },
+        ]}
+        environmentsPath="/environments"
+        systemPath={(systemId) => `/systems/${systemId}`}
+        onCreateSystem={() => {}}
+        onSelectSystem={() => {}}
+      />
+    </MemoryRouter>
+  ),
+};

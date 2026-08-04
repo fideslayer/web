@@ -125,10 +125,11 @@ test("workspace home requires selecting a System before showing Flow and Run sur
   const layout = read("app/layout.tsx");
   const state = read("app/state.tsx");
   const router = read("app/router.tsx");
-  const surface = `${homePage}\n${layout}\n${state}\n${router}`;
-
-  assert.match(homePage, /Select a System/, "workspace home should lead with a System selector");
-  assert.match(homePage, /systemCards/, "home should render system cards instead of a global coverage board");
+  const systemOverviewDashboard = read("components/SystemOverviewDashboard/SystemOverviewDashboard.tsx");
+  const surface = `${homePage}\n${layout}\n${state}\n${router}\n${systemOverviewDashboard}`;
+  assert.match(surface, /Systems overview/, "workspace home should lead with a Systems overview dashboard");
+  assert.match(surface, /systems-overview-stats/, "home should summarize Systems, Environments, Flows, and setup state");
+  assert.match(surface, /Manage or disable systems/, "home should expose a direct management path for disabling Systems");
   assert.match(layout, /activeSystemId/, "layout should derive the active System before showing scoped navigation");
   assert.match(layout, /systemFlows/, "sidebar should link to Flow surfaces under the active System");
   assert.match(layout, /systemRuns/, "sidebar should label Runs as active-System scoped");
