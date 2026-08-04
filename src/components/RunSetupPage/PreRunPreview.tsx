@@ -18,7 +18,7 @@ export function PreRunPreview({ busy, error, flowCount, preview, readiness, onJu
     <section className="setup-preview run-receipt">
       <div className="receipt-header">
         <div>
-          <p className="eyebrow">Run receipt · Release Check report</p>
+          <p className="eyebrow">Run receipt · Validation report</p>
           <h2><HelpLabel help="The receipt is the final human check before runtime starts. It shows the Environment, Flow bundle, Report questions, and Evidence expectations that will shape the Validation output.">Ready to start?</HelpLabel></h2>
         </div>
         <span className={`receipt-state ${canStart ? "ready" : "missing"}`}>{canStart ? "Ready" : "Missing input"}</span>
@@ -42,10 +42,10 @@ export function PreRunPreview({ busy, error, flowCount, preview, readiness, onJu
       <PreviewList help="Evidence expected lists the proof the agent should capture so humans can inspect what happened, what failed, and what is uncertain." title="Evidence expected" items={preview.evidence} />
       {error && <div className="error">{error}</div>}
       <button className="start-run-button" disabled={!canStart} type="button" onClick={onStart}>
-        {busy ? "Starting Release Check…" : "Start Release Check"}
+        {busy ? "Starting Validation…" : "Start Validation"}
       </button>
-      <SetupHelp label="Start Release Check">This action calls the unified backend trigger. The backend validates context first, starts one Run per Flow, attaches them to one review surface, and then returns the grouped Report context.</SetupHelp>
-      <p className="receipt-footnote">Creates a Release Check report for this Flow bundle after the Runs start.</p>
+      <SetupHelp label="Start Validation">This action calls the unified backend trigger. The backend validates context first, starts one Run per Flow, attaches them to one review surface, and then returns the grouped Report context.</SetupHelp>
+      <p className="receipt-footnote">Creates a Validation report for this Flow bundle after the Runs start.</p>
       <RunPhases />
     </section>
   );

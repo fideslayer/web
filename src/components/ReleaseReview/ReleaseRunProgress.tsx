@@ -36,7 +36,7 @@ export function ReleaseRunProgress({ releaseCheck, rows }: Props) {
         <ProgressMetric label="Ready for report" value={readyForReport} />
         <ProgressMetric label="Needs attention" value={blockedCount} />
       </div>
-      {rows.length === 0 ? <p className="muted">Start a grouped Release Check to see each Flow Run move toward report readiness.</p> : null}
+      {rows.length === 0 ? <p className="muted">Start a grouped Validation to see each Flow Run move toward report readiness.</p> : null}
       <ol className="progress-run-list">
         {rows.map((row) => (
           <li className={progressClass(row.status)} key={row.runId}>

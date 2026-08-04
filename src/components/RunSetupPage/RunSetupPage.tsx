@@ -63,7 +63,7 @@ export function RunSetupPage({ activeStepIndex = 0, existingFlows = [], initialS
         environment_key: environmentKey,
         flow_ids: flowIds,
       });
-      await onStarted(result.runs[0], flow, result.release_check);
+      await onStarted(result.runs[0], flow, result.validation);
       setState(createInitialRunSetup());
       setActiveStep(0);
     } catch (error_) {

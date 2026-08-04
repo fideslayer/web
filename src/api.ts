@@ -104,16 +104,16 @@ export const api = {
 
   listRuns: () => requestApi<Run[]>("/runs"),
 
-  listReleaseChecks: () => requestApi<ReleaseCheck[]>("/release-checks"),
+  listReleaseChecks: () => requestApi<ReleaseCheck[]>("/validations"),
 
   createReleaseCheck: (check: Pick<ReleaseCheck, "change_context" | "environment_key" | "flow_ids"> & { run_ids?: string[] }) =>
-    requestApi<ReleaseCheck>("/release-checks", {
+    requestApi<ReleaseCheck>("/validations", {
       method: "POST",
       body: JSON.stringify(check),
     }),
 
   startReleaseCheckRuns: (request: StartReleaseCheckRunsRequest) =>
-    requestApi<StartReleaseCheckRunsResponse>("/runs/start", {
+    requestApi<StartReleaseCheckRunsResponse>("/validations/start", {
       method: "POST",
       body: JSON.stringify(request),
     }),

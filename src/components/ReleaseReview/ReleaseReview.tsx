@@ -21,14 +21,14 @@ export function ReleaseReview({ flows, releaseChecks, runs }: { flows: Flow[]; r
         <div>
           <p className="eyebrow">Release Review</p>
           <h1><HelpLabel help="The Release Report groups multiple Flow Run Reports for one change and Environment. It explains coverage, blockers, open questions, and Evidence so a human can decide.">Release report</HelpLabel></h1>
-          <p className="muted">Release check report for one change and environment; the human decides what to ship.</p>
+          <p className="muted">Validation report for one change and environment; the human decides what to ship.</p>
         </div>
         <span className={`release-verdict ${reportState.toLowerCase().replaceAll(" ", "-")}`}>{reportState}</span>
       </header>
       <section className="release-check-card">
-        <p className="eyebrow"><HelpLabel help="A Release Check is the parent review object that groups the Runs started for selected Flows through the unified trigger endpoint.">Release check</HelpLabel></p>
+        <p className="eyebrow"><HelpLabel help="A Validation is the parent review object that groups the Runs started for selected Flows through the unified trigger endpoint.">Validation</HelpLabel></p>
         <strong>{releaseCheck ? releaseCheckTitle(releaseCheck) : "Projected from active runs"}</strong>
-        <span>{releaseCheck ? `${releaseCheck.environment_key} · ${releaseCheck.flow_ids.length} flows · ${releaseCheck.run_ids.length} runs` : "Create a Release Check to persist this Run Set."}</span>
+        <span>{releaseCheck ? `${releaseCheck.environment_key} · ${releaseCheck.flow_ids.length} flows · ${releaseCheck.run_ids.length} runs` : "Create a Validation to persist this Run Set."}</span>
       </section>
       <ReleaseRunProgress
         releaseCheck={releaseCheck}
@@ -53,7 +53,7 @@ export function ReleaseReview({ flows, releaseChecks, runs }: { flows: Flow[]; r
       <ReleaseSynthesisCard synthesis={synthesis} />
       <section className="flow-coverage-card">
         <div className="section-heading-row">
-          <h2><HelpLabel help="Flow coverage lists each Flow Run included in this Release Check and links to the per-run Report for drill-down Evidence.">Flow coverage</HelpLabel></h2>
+          <h2><HelpLabel help="Flow coverage lists each Flow Run included in this Validation and links to the per-run Report for drill-down Evidence.">Flow coverage</HelpLabel></h2>
           <span>Run set projection</span>
         </div>
         {rows.length === 0 ? <p className="muted">No active runs yet. Start a Run setup bundle to review release coverage.</p> : null}

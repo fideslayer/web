@@ -264,7 +264,8 @@ test("run setup can attach multiple flows to one selected environment", () => {
   assert.match(setup, /\[flow\.id, \.\.\.state\.selectedExistingFlowIds\]/, "new flow and selected existing flows should share one environment run set");
   assert.match(setup, /api\.startReleaseCheckRuns/, "setup should use the unified run trigger endpoint");
   assert.match(setup, /environment_key: environmentKey/, "each flow should start against the selected environment");
-  assert.match(setup, /flow_ids: flowIds/, "Release Check trigger should attach the selected flow ids");
+  assert.match(setup, /flow_ids: flowIds/, "Validation trigger should attach the selected flow ids");
+  assert.match(setup, /result\.validation/, "Run setup should consume the canonical Validation response field");
   assert.match(read("app/flows/new/page.tsx"), /navigate\(APP_PATHS\.releaseReview\)/, "Run setup completion should open the Release Report, not an individual Run page");
   assert.match(receipt, /<dt><HelpLabel[\s\S]*>Flows<\/HelpLabel><\/dt>/, "run receipt should show how many flows will run");
 });
@@ -294,7 +295,7 @@ test("release review summarizes a run set for the human decision owner", () => {
   assert.match(router, /path: "release-review"/, "router should expose release review");
   assert.match(layout, />\s*Release review\s*</, "sidebar should expose the release report surface");
   assert.match(surface, /Release report/, "release review should lead with report context");
-  assert.match(surface, /Release check/, "release review should be grounded in a first-class release check/run set");
+  assert.match(surface, /Validation/, "release review should be grounded in a first-class Validation/run set");
   assert.match(surface, /releaseChecks/, "release review should consume release-check records, not only project all runs");
   assert.match(surface, /Agent synthesis/, "release review should show the suite-level synthesis step after Flow Run reports");
   assert.match(surface, /Full report conclusions/, "release review should turn per-run reports into full release report conclusions");
@@ -329,6 +330,10 @@ test("web API client targets the explicit v1 contract", () => {
   assert.doesNotMatch(api, /request<[^>]+>\("\/api\//, "client methods should not hard-code unversioned API paths");
   assert.doesNotMatch(comparisonData, /"\/api\/runs\//, "story evidence links should not model unversioned API URLs");
   assert.match(comparisonData, /"\/api\/v1\/runs\//, "story evidence links should use versioned API URLs");
+  assert.match(api, /requestApi<ReleaseCheck\[]>\("\/validations"\)/, "client should list canonical Validations");
+  assert.match(api, /requestApi<StartReleaseCheckRunsResponse>\("\/validations\/start"/, "client should start grouped runs through canonical Validation endpoint");
+  assert.doesNotMatch(api, /requestApi<StartReleaseCheckRunsResponse>\("\/runs\/start"/, "run start should not be the canonical grouped Validation endpoint");
+  assert.doesNotMatch(api, /requestApi<ReleaseCheck\[]>\("\/release-checks"\)/, "Release Check list route should be legacy-only");
 });
 
 test("root App delegates routing instead of branching on pathname", () => {
