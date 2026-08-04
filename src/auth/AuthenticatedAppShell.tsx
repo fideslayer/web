@@ -6,6 +6,7 @@ import { setAccessTokenProvider } from "../api";
 import { router } from "../app/router";
 import { auth0Config, authorizationParams } from "./authConfig";
 import { AuthScreen } from "./AuthScreen";
+import { useTranslation } from "../i18n";
 
 export default function AuthenticatedAppShell() {
   return (
@@ -23,6 +24,7 @@ export default function AuthenticatedAppShell() {
 }
 
 function AuthenticatedApp() {
+  const { t } = useTranslation();
   const {
     error,
     getAccessTokenSilently,
@@ -43,21 +45,21 @@ function AuthenticatedApp() {
   }, [getAccessTokenSilently, isAuthenticated]);
 
   if (isLoading) {
-    return <AuthScreen title="Checking your session" detail="Preparing secure access to FidesLayer." />;
+    return <AuthScreen title={t("wf.auth.checking")} detail={t("app.auth.checkingSession.detail")} />;
   }
 
   if (error) {
-    return <AuthScreen title="Authentication failed" detail={error.message} />;
+    return <AuthScreen title={t("wf.auth.failed")} detail={error.message} />;
   }
 
   if (!isAuthenticated) {
     return (
       <AuthScreen
-        title="Sign in to FidesLayer"
-        detail="Use your Auth0 account to access protected flows, runs, evidence, and workspace settings."
+        title={t("wf.auth.signIn")}
+        detail={t("app.auth.signIn.detail")}
       >
         <button onClick={() => void loginWithRedirect({ appState: { returnTo: window.location.pathname } })}>
-          Continue with Auth0
+          {t("app.auth.signIn.action")}
         </button>
       </AuthScreen>
     );
@@ -65,13 +67,13 @@ function AuthenticatedApp() {
 
   return (
     <>
-      <div className="auth-session" aria-label="Authenticated session">
-        <span>{user?.email ?? user?.name ?? "Signed in"}</span>
+      <div className="auth-session" aria-label={t("app.auth.signedIn")}>
+        <span>{user?.email ?? user?.name ?? t("wf.auth.signedIn")}</span>
         <button
           className="secondary-button"
           onClick={() => logout({ logoutParams: { returnTo: window.location.origin } })}
         >
-          Sign out
+          {t("app.auth.signOut")}
         </button>
       </div>
       <RouterProvider router={router} />

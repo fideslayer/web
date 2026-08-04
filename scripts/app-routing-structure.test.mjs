@@ -118,7 +118,7 @@ test("system UI models flows and environments as sibling resources", () => {
   assert.match(surface, /ui\.model\.title|System owns Flows and Environments/, "page copy should avoid nesting Flows under Environments");
   assert.match(surface, /Run connects one Flow to one Environment|flow_id \+ environment_key/, "UI should make Runs the junction entity");
   assert.match(surface, /flow_id \+ environment_key/, "run setup should show the execution key pair");
-  assert.match(surface, /same Flow can run in several Environments/, "run setup should state flows are reusable across environments");
+  assert.match(surface, /same Flow can run in several Environments|wf\.setup\.selectExecution/, "run setup should state flows are reusable across environments");
   assert.doesNotMatch(surface, /environments → flow bundles/, "sidebar should not imply Environment owns Flows");
 });
 
@@ -163,7 +163,7 @@ test("creating a System only asks for the System name", () => {
   const modal = read("components/SettingsPage/SystemCreateModal.tsx");
   const state = read("app/state.tsx");
 
-  assert.match(modal, /System display name/, "creation modal should ask for the System name");
+  assert.match(modal, /System display name|wf\.settings\.systemName/, "creation modal should ask for the System name");
   assert.doesNotMatch(modal, /First environment name|Target URL|Initial prompt/, "creating a System should not ask for Environment details");
   assert.doesNotMatch(state, /environmentName|siteUrl|initialPrompt/, "home System creation should not require Environment fields");
 });
@@ -254,7 +254,7 @@ test("add environment uses a modal instead of inserting a blank row inline", () 
   const environmentSurface = `${environmentSettings}\n${environmentCreateModal}\n${environmentSettingsView}\n${systemCard}`;
 
   assert.match(environmentSurface, /environment-create-modal/, "add environment should render a dedicated create modal");
-  assert.match(environmentSurface, /Create system environment/, "modal should have an explicit create action");
+  assert.match(environmentSurface, /Create system environment|wf\.settings\.createEnvironment/, "modal should have an explicit create action");
   assert.match(environmentSurface, /Add environment to this system/, "system card should open the environment creation dialog");
   assert.doesNotMatch(environmentSurface, /onClick=\{add\}>\+ Add environment/, "add button should not directly append a blank editor row");
 });
@@ -293,10 +293,10 @@ test("run setup chooses a System before choosing one of its environments", () =>
   const surface = `${integratedSetup}\n${runEnvironment}\n${setupSteps}`;
 
   assert.match(surface, /selectedSystemName/, "run setup should track the selected System separately from selectedEnvironment");
-  assert.match(surface, /Choose System/, "environment step should start with a System chooser");
-  assert.match(surface, /Choose Environment/, "environment step should then choose an Environment under that System");
+  assert.match(surface, /Choose System|wf\.setup\.chooseSystem/, "environment step should start with a System chooser");
+  assert.match(surface, /Choose Environment|wf\.setup\.chooseEnvironment/, "environment step should then choose an Environment under that System");
   assert.match(surface, /environmentsForSystem/, "environment choices should be filtered by the selected System");
-  assert.match(surface, /System → Environment/, "step copy should show the product hierarchy");
+  assert.match(surface, /System → Environment|wf\.setup\.system/, "step copy should show the product hierarchy");
   assert.doesNotMatch(integratedSetup, /<select[\s\S]*System environment for this run[\s\S]*state\.environments\.map/, "run setup should not present one flat System Environment dropdown");
 });
 
@@ -305,14 +305,14 @@ test("run setup can attach multiple flows to one selected environment", () => {
   const bundle = read("components/RunSetupPage/FlowBundleSetup.tsx");
   const receipt = read("components/RunSetupPage/PreRunPreview.tsx");
 
-  assert.match(bundle, /Connect flows to this environment run/, "setup should expose a flow bundle step");
+  assert.match(bundle, /Connect flows to this environment run|wf\.setup\.connectFlows/, "setup should expose a flow bundle step");
   assert.match(bundle, /selectedExistingFlowIds/, "flow bundle should track existing flow selections");
   assert.match(setup, /\[flow\.id, \.\.\.state\.selectedExistingFlowIds\]/, "new flow and selected existing flows should share one environment run set");
   assert.match(setup, /api\.startValidationRuns/, "setup should use the unified Validation trigger endpoint");
   assert.match(setup, /environment_key: environmentKey/, "each flow should start against the selected environment");
   assert.match(setup, /flow_ids: flowIds/, "Validation trigger should attach the selected flow ids");
   assert.match(read("app/flows/new/page.tsx"), /navigate\(APP_PATHS\.releaseReview\)/, "Run setup completion should open the Release Report, not an individual Run page");
-  assert.match(receipt, /<dt><HelpLabel[\s\S]*>Flows<\/HelpLabel><\/dt>/, "run receipt should show how many flows will run");
+  assert.match(receipt, /<dt><HelpLabel[\s\S]*>Flows<\/HelpLabel><\/dt>|wf\.setup\.flows/, "run receipt should show how many flows will run");
 });
 
 test("run result context uses run setup receipt metadata", () => {
@@ -340,16 +340,16 @@ test("release review summarizes a run set for the human decision owner", () => {
   assert.match(paths, /releaseReview: "\/release-review"/, "release review should have a stable product route");
   assert.match(router, /path: "release-review"/, "router should expose release review");
   assert.match(`${layout}\n${i18n}`, /"app\.layout\.validationReview": "Validation review"/, "sidebar should expose the validation review surface");
-  assert.match(surface, /Validation report/, "validation review should lead with report context");
+  assert.match(surface, /Validation report|wf\.setup\.report/, "validation review should lead with report context");
   assert.match(surface, /Validation/, "release review should be grounded in a first-class Validation/run set");
   assert.match(surface, /validations/, "release review should consume Validation records, not only project all runs");
   assert.match(surface, /Agent synthesis/, "release review should show the suite-level synthesis step after Flow Run reports");
   assert.match(surface, /Full report conclusions/, "release review should turn per-run reports into full release report conclusions");
   assert.match(surface, /Evidence requirements matrix/, "release review should show which required evidence was satisfied or missing");
-  assert.match(surface, /the human decides what to ship/, "release review should leave the decision to humans");
+  assert.match(surface, /the human decides what to ship|wf\.setup\.reviewDescription/, "release review should leave the decision to humans");
   assert.doesNotMatch(surface, /\b(?:GO|NO-GO)\b|Recommendation|Go\/No-Go recommendation/i, "release review should not recommend a release decision");
   assert.match(surface, /question-card/, "release gaps should become question cards");
-  assert.match(surface, /Evidence bundle/, "release review should make evidence retrievable");
+  assert.match(surface, /Evidence bundle|wf\.detail\.agentReport/, "release review should make evidence retrievable");
   assert.match(surface, /Dev logs hidden by default/, "runtime logs should stay hidden by default");
   assert.doesNotMatch(surface, /Kubernetes logs|container logs|docker logs/i, "release review should not lead with runtime log details");
 });

@@ -1,4 +1,6 @@
 import type { RunSetupState } from "./runSetup";
+import { useTranslation } from "../../i18n";
+import type { TranslationKey } from "../../i18nTranslations";
 
 export interface SetupReadiness {
   change: boolean;
@@ -11,9 +13,9 @@ export type SetupStepKey = "change" | "environment" | "mission" | "flows" | "rep
 
 interface SetupStep {
   key: SetupStepKey;
-  label: string;
-  title: string;
-  description: string;
+  label: TranslationKey;
+  title: TranslationKey;
+  description: TranslationKey;
   ready: boolean;
   required: boolean;
 }
@@ -29,23 +31,24 @@ export function setupReadiness(state: RunSetupState, reportBlocks: number): Setu
 
 export function setupSteps(readiness: SetupReadiness): SetupStep[] {
   return [
-    { key: "change", label: "Change", title: "What changed?", description: "Name the validation, PR, branch, release candidate, or manual check this run should evaluate.", ready: readiness.change, required: true },
-    { key: "environment", label: "System", title: "Where should it run?", description: "Pick System → Environment. The selected Environment supplies the target URL and context.", ready: readiness.environment, required: true },
-    { key: "mission", label: "Mission", title: "What should the agent validate?", description: "Describe the user journey in plain language before choosing optional bundle details.", ready: readiness.mission, required: true },
-    { key: "flows", label: "Flows", title: "Add related flows", description: "Optionally run existing Flows against the same selected environment as a bundle.", ready: readiness.environment && readiness.mission, required: false },
-    { key: "report", label: "Report", title: "Tune Report questions", description: "Advanced: adjust the questions and evidence the validation owner should review.", ready: readiness.report, required: false },
-    { key: "review", label: "Review", title: "Review and start", description: "Confirm the receipt, missing fields, flow count, and evidence expectations before runtime starts.", ready: readiness.environment && readiness.mission, required: true },
+    { key: "change", label: "wf.setup.change", title: "wf.setup.whatChanged", description: "wf.setup.changeDescription", ready: readiness.change, required: true },
+    { key: "environment", label: "wf.setup.system", title: "wf.setup.selectExecution", description: "wf.setup.environmentDescription", ready: readiness.environment, required: true },
+    { key: "mission", label: "wf.setup.mission", title: "wf.setup.agentMission", description: "wf.setup.missionDescription", ready: readiness.mission, required: true },
+    { key: "flows", label: "wf.setup.flows", title: "wf.setup.connectFlows", description: "wf.setup.flowsDescription", ready: readiness.environment && readiness.mission, required: false },
+    { key: "report", label: "wf.setup.report", title: "wf.setup.reportContract", description: "wf.setup.reportDescription", ready: readiness.report, required: false },
+    { key: "review", label: "wf.setup.review", title: "wf.setup.reviewStart", description: "wf.setup.reviewDescription", ready: readiness.environment && readiness.mission, required: true },
   ];
 }
 
 export function SetupStepper({ activeStep, onSelect, steps }: { activeStep: number; onSelect: (index: number) => void; steps: SetupStep[] }) {
+  const { t } = useTranslation();
   return (
-    <ol className="setup-stepper" aria-label="Run setup progress">
+    <ol className="setup-stepper" aria-label={t("wf.setup.runSetup")}>
       {steps.map((step, index) => (
         <li className={stepClass(step, index, activeStep)} key={step.key}>
           <button type="button" onClick={() => onSelect(index)}>
             <span>{step.ready ? "✓" : index + 1}</span>
-            <strong>{step.label}</strong>
+            <strong>{t(step.label)}</strong>
           </button>
         </li>
       ))}
@@ -54,11 +57,12 @@ export function SetupStepper({ activeStep, onSelect, steps }: { activeStep: numb
 }
 
 export function WizardControls({ activeStep, canContinue, onStepChange, stepCount }: { activeStep: number; canContinue: boolean; onStepChange: (index: number) => void; stepCount: number }) {
+  const { t } = useTranslation();
   const isLast = activeStep === stepCount - 1;
   return (
     <div className="wizard-controls">
-      <button disabled={activeStep === 0} type="button" onClick={() => onStepChange(activeStep - 1)}>Back</button>
-      <button disabled={!canContinue || isLast} type="button" onClick={() => onStepChange(activeStep + 1)}>{isLast ? "Use receipt to start" : "Continue"}</button>
+      <button disabled={activeStep === 0} type="button" onClick={() => onStepChange(activeStep - 1)}>{t("wf.setup.back")}</button>
+      <button disabled={!canContinue || isLast} type="button" onClick={() => onStepChange(activeStep + 1)}>{isLast ? t("wf.setup.reviewStart") : t("wf.setup.continue")}</button>
     </div>
   );
 }
