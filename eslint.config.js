@@ -8,6 +8,9 @@ export default [
   ...recommendedIncremental,
   {
     files: [
+      "src/components/RunDetailArtifacts/RunDetailArtifacts.tsx",
+      "src/components/RunDetailSections/RunComparisonSection.tsx",
+      "src/components/ReleaseReview/ReleaseSynthesisCard.tsx",
       "src/components/RunSetupPage/ChangeContextSetup.tsx",
       "src/components/RunSetupPage/FlowGoalSetup.tsx",
       "src/components/RunSetupPage/IntegratedEnvironmentSetup.tsx",

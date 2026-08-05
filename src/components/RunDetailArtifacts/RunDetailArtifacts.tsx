@@ -1,6 +1,8 @@
 import type { Evidence } from "../../api";
+import { useTranslation } from "../../i18n";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 import { artifactHref, artifactKey, playwrightViewerHref, reviewArtifactCards, type ReviewArtifactCard } from "./artifactReviewCards";
+import { artifactStatusLabel } from "./artifactStatusLabel";
 import "./run-detail-artifacts.css";
 
 export type RuntimeArtifact = Evidence["artifacts"][number];
@@ -16,6 +18,7 @@ export function RunArtifacts({
   artifactStatus: Evidence["artifact_status"];
   missingPlaywrightTraceReason?: string | null;
 }) {
+  const { t } = useTranslation();
   const playwrightTrace = artifacts.find((artifact) => artifact.kind === "playwright-trace");
   const screenshots = artifacts.filter((artifact) => artifact.kind === "screenshot");
   const otherArtifacts = artifacts.filter((artifact) => artifact.kind !== "playwright-trace" && artifact.kind !== "screenshot");
@@ -26,7 +29,7 @@ export function RunArtifacts({
   return (
     <section>
       <h2>
-        <HelpLabel help="Review evidence is the Evidence Bundle for this run: screenshots, Playwright trace, logs, and required artifacts that support or weaken the Report.">Review evidence</HelpLabel>
+        <HelpLabel help={t("ui.report.evidenceDetails")}>{t("ui.report.evidenceDetails")}</HelpLabel>
       </h2>
       <ArtifactSummary artifactStatus={artifactStatus} readyCount={reviewCards.filter((card) => card.status === "ready").length} total={reviewCards.length} />
       <ArtifactCards cards={reviewCards} />
@@ -37,12 +40,13 @@ export function RunArtifacts({
 }
 
 function ArtifactSummary({ artifactStatus, readyCount, total }: { artifactStatus: Evidence["artifact_status"]; readyCount: number; total: number }) {
+  const { t } = useTranslation();
   return (
     <div className={`artifact-review-summary ${artifactStatus}`}>
       <strong>
-        <HelpLabel help="Artifact status tells whether the Evidence Bundle is ready, partial, blocked, or missing. Partial evidence should lower confidence in the Report.">{artifactStatusLabel(artifactStatus)}</HelpLabel>
+        <HelpLabel help={t("ui.report.requiredEvidence")}>{artifactStatusLabel(artifactStatus, t)}</HelpLabel>
       </strong>
-      <span>{String(readyCount)}/{String(total)} review artifacts ready</span>
+      <span>{String(readyCount)}/{String(total)} {t("ui.report.requiredEvidence")}</span>
     </div>
   );
 }
@@ -101,13 +105,14 @@ function ScreenshotLink({ artifact, index }: { artifact: RuntimeArtifact; index:
 }
 
 function DebugManifest({ artifacts, manifest }: { artifacts: RuntimeArtifact[]; manifest: Evidence["artifact_manifest"] }) {
+  const { t } = useTranslation();
   if (artifacts.length === 0 && manifest.length === 0) return null;
 
   return (
     <details className="artifact-debug-details">
       <summary>
-        <HelpLabel label="Debug artifact manifest" help="The debug artifact manifest lists lower-level files captured by the runtime. It is useful for developer investigation but should not be the main reviewer interface.">
-          {`Debug artifact manifest · ${String(manifest.length + artifacts.length)}`}
+        <HelpLabel label={t("ui.report.evidenceDetails")} help={t("ui.report.evidenceDetails")}>
+          {`${t("ui.report.evidenceDetails")} · ${String(manifest.length + artifacts.length)}`}
         </HelpLabel>
       </summary>
       <RuntimeFiles artifacts={artifacts} />
@@ -135,13 +140,6 @@ function ManifestFiles({ manifest }: { manifest: Evidence["artifact_manifest"] }
       {manifest.map((item) => <li key={item.artifact_id}><span>{item.label}</span><span className={`status ${item.status}`}>{item.status}</span>{item.object_key ? <code>{item.object_key}</code> : null}</li>)}
     </ul>
   );
-}
-
-function artifactStatusLabel(status: Evidence["artifact_status"]) {
-  if (status === "ready") return "Review evidence ready";
-  if (status === "warning") return "Review evidence partial";
-  if (status === "blocked") return "Review evidence blocked";
-  return "Review evidence missing";
 }
 
 export { isLangSmithTraceUrl } from "./traceUrls";
