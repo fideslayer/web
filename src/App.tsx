@@ -86,7 +86,7 @@ function AuthenticatedApp() {
 
   return (
     <>
-      <div className="auth-session" aria-label="Authenticated session">
+      <div className="auth-session" aria-label={t("app.layout.profileAria")}>
         <span>{user?.email ?? user?.name ?? t("app.auth.signedIn")}</span>
         <button
           className="secondary-button"

@@ -1,64 +1,67 @@
 import type { Evidence } from "../../api";
+import { useTranslation } from "../../i18n";
+import type { TranslationKey } from "../../i18nTranslations";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 
-const statusLabel: Record<Evidence["adapter_status"]["adapter_status"], string> = {
-  available: "Available",
-  degraded: "Degraded",
-  unavailable: "Unavailable",
-  not_applicable: "Not applicable",
+const statusLabel: Record<Evidence["adapter_status"]["adapter_status"], TranslationKey> = {
+  available: "ui.coverage.reasonReady",
+  degraded: "ui.report.headlineIncomplete",
+  unavailable: "ui.report.headlineBlocked",
+  not_applicable: "ui.report.requiredEvidence",
 };
 
 export function AdapterStatusSection({ status }: { status: Evidence["adapter_status"] }) {
+  const { t } = useTranslation();
   return (
     <section>
       <h2>
-        <HelpLabel help="Adapter status describes whether the runtime adapter could start, monitor, and collect artifacts for this run. Degraded adapter state can explain missing evidence or failed startup.">
-          Adapter status
+        <HelpLabel help={t("ui.report.evidenceDetails")}>
+          {t("ui.report.evidenceDetails")}
         </HelpLabel>
       </h2>
       <div className={`adapter-status ${status.adapter_status}`}>
-        <strong>{statusLabel[status.adapter_status]}</strong>
+        <strong>{t(statusLabel[status.adapter_status])}</strong>
         <span>
           {status.job_status === "not_applicable"
-            ? "Kubernetes status unavailable"
-            : `Job ${status.job_status.replaceAll("_", " ")}`}
+            ? t("ui.report.requiredEvidence")
+            : `${t("ui.report.runContext")} ${status.job_status.replaceAll("_", " ")}`}
         </span>
-        <small>Artifacts {status.artifact_status.replaceAll("_", " ")}</small>
+        <small>{t("ui.report.requiredEvidence")} {status.artifact_status.replaceAll("_", " ")}</small>
       </div>
       <dl className="adapter-status-grid">
         {status.namespace && (
           <>
-            <dt>Namespace</dt>
+            <dt>{t("ui.report.runContext")}</dt>
             <dd>{status.namespace}</dd>
           </>
         )}
         {status.job_name && (
           <>
-            <dt>Job</dt>
+            <dt>{t("ui.report.runContext")}</dt>
             <dd>{status.job_name}</dd>
           </>
         )}
         {status.pod_status_summary && (
           <>
-            <dt>Pod status</dt>
+            <dt>{t("ui.report.evidenceDetails")}</dt>
             <dd>{status.pod_status_summary}</dd>
           </>
         )}
         {status.reason && (
           <>
-            <dt>Reason</dt>
+            <dt>{t("wf.detail.reason")}</dt>
             <dd>{status.reason.replaceAll("_", " ")}</dd>
           </>
         )}
         {status.message && (
           <>
-            <dt>Message</dt>
+            <dt>{t("ui.report.why")}</dt>
             <dd>{status.message}</dd>
           </>
         )}
         {status.last_transition_at && (
           <>
-            <dt>Last transition</dt>
+            <dt>{t("ui.report.finished")}</dt>
             <dd>{status.last_transition_at}</dd>
           </>
         )}

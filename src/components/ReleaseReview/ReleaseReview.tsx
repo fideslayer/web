@@ -22,15 +22,15 @@ export function ReleaseReview({ flows, validations, runs }: { flows: Flow[]; val
       <header className="release-hero">
         <div>
           <p className="eyebrow">{t("wf.setup.review")}</p>
-          <h1><HelpLabel help="The Validation Report groups multiple Flow Run Reports for one change and Environment. It explains coverage, blockers, open questions, and Evidence so a human can decide.">{t("wf.setup.report")}</HelpLabel></h1>
+          <h1><HelpLabel help={t("ui.report.evidenceDetails")}>{t("wf.setup.report")}</HelpLabel></h1>
           <p className="muted">{t("wf.setup.reviewDescription")}</p>
         </div>
         <span className={`release-verdict ${reportState.toLowerCase().replaceAll(" ", "-")}`}>{reportState}</span>
       </header>
       <section className="release-check-card">
-        <p className="eyebrow"><HelpLabel help="A Validation is the parent review object that groups the Runs started for selected Flows through the unified trigger endpoint.">{t("wf.setup.review")}</HelpLabel></p>
-        <strong>{validation ? validationTitle(validation) : "Projected from active runs"}</strong>
-        <span>{validation ? `${validation.environment_key} · ${validation.flow_ids.length} flows · ${validation.run_ids.length} runs` : "Create a Validation to persist this Run Set."}</span>
+        <p className="eyebrow"><HelpLabel help={t("ui.report.runContext")}>{t("wf.setup.review")}</HelpLabel></p>
+        <strong>{validation ? validationTitle(validation) : t("ui.report.confidenceLoading")}</strong>
+        <span>{validation ? `${validation.environment_key} · ${validation.flow_ids.length} ${t("wf.setup.flows")} · ${validation.run_ids.length} ${t("ui.runs.title")}` : t("wf.setup.reviewDescription")}</span>
       </section>
       <ReleaseRunProgress
         validation={validation}
@@ -38,7 +38,7 @@ export function ReleaseReview({ flows, validations, runs }: { flows: Flow[]; val
       />
       <div className="release-grid">
         <section className="decision-card">
-          <p className="eyebrow"><HelpLabel help="The summary reduces the run set into one reviewer-facing state. It highlights whether the Validation Report is ready, needs review, or has blockers.">{t("wf.setup.summary")}</HelpLabel></p>
+          <p className="eyebrow"><HelpLabel help={t("ui.report.confidence")}>{t("wf.setup.summary")}</HelpLabel></p>
           <h2>{reportState}</h2>
           <div className="confidence-bar" aria-label={`Confidence ${confidence}%`}>
             <span style={{ width: `${confidence}%` }} />
@@ -46,17 +46,17 @@ export function ReleaseReview({ flows, validations, runs }: { flows: Flow[]; val
           <p>{reportReason(reportState, passed, rows.length, blockers, questions.length)}</p>
         </section>
         <section className="release-summary-card">
-          <SummaryMetric help="Flow coverage tells how many configured product journeys produced passing Report output for this change." label={t("wf.setup.flows")} value={`${passed}/${rows.length || 0} passed`} />
-          <SummaryMetric help="Blockers are findings that should stop or delay treating the validation as clean until a human resolves them." label={t("wf.detail.reason")} value={`${blockers} blocking`} />
-          <SummaryMetric help="Uncertainty is tracked as question cards so ambiguous or incomplete findings become explicit follow-up work." label={t("wf.setup.report")} value={`${questions.length} question cards`} />
-          <SummaryMetric help="The Evidence Bundle is the durable proof reviewers can inspect: answers, timelines, traces, and screenshots." label={t("wf.detail.agentReport")} value={`${artifactCount(rows)} artifacts`} />
+          <SummaryMetric help={t("ui.report.evidenceDetails")} label={t("wf.setup.flows")} value={`${passed}/${rows.length || 0} passed`} />
+          <SummaryMetric help={t("ui.report.headlineBlocked")} label={t("wf.detail.reason")} value={`${blockers} blocking`} />
+          <SummaryMetric help={t("ui.report.headlineIncomplete")} label={t("wf.setup.report")} value={`${questions.length} question cards`} />
+          <SummaryMetric help={t("ui.report.requiredEvidence")} label={t("wf.detail.agentReport")} value={`${artifactCount(rows)} artifacts`} />
         </section>
       </div>
       <ReleaseSynthesisCard synthesis={synthesis} />
       <section className="flow-coverage-card">
         <div className="section-heading-row">
-          <h2><HelpLabel help="Flow coverage lists each Flow Run included in this Validation and links to the per-run Report for drill-down Evidence.">{t("wf.setup.flows")}</HelpLabel></h2>
-          <span>Run set projection</span>
+          <h2><HelpLabel help={t("ui.report.evidenceDetails")}>{t("wf.setup.flows")}</HelpLabel></h2>
+          <span>{t("ui.report.runContext")}</span>
         </div>
         {rows.length === 0 ? <p className="muted">{t("wf.detail.noChanges")}</p> : null}
         {rows.map((row) => (
@@ -67,35 +67,35 @@ export function ReleaseReview({ flows, validations, runs }: { flows: Flow[]; val
             </div>
             <span className={`coverage-status ${row.outcome.toLowerCase()}`}>{row.outcome}</span>
             <span>{row.blocker}</span>
-            <span>{row.artifacts} artifacts</span>
+            <span>{row.artifacts} {t("ui.report.requiredEvidence")}</span>
             <span>{row.nextStep}</span>
           </a>
         ))}
       </section>
       <aside className="release-side-rail">
         <section>
-          <h2><HelpLabel help="Open question cards turn uncertain Report findings into concrete review work before the human validation decision.">{t("wf.setup.report")}</HelpLabel></h2>
-          {questions.length === 0 ? <p className="muted">No validation questions are open.</p> : null}
+          <h2><HelpLabel help={t("ui.report.why")}>{t("wf.setup.report")}</HelpLabel></h2>
+          {questions.length === 0 ? <p className="muted">{t("ui.report.headlineIncomplete")}</p> : null}
           {questions.map((question) => (
             <article className="question-card" key={question.id}>
               <h3>{question.title}</h3>
               <p>{question.detail}</p>
               <button type="button">{question.action}</button>
-              <HelpTooltip label={question.action}>Use this action to move the unresolved Report question toward a named owner or missing Evidence.</HelpTooltip>
-              <button className="secondary" type="button">Add report note</button>
-              <HelpTooltip label="Add report note">Add human context without changing the underlying Evidence captured by the agent.</HelpTooltip>
+              <HelpTooltip label={question.action}>{t("ui.report.why")}</HelpTooltip>
+              <button className="secondary" type="button">{t("ui.review.note")}</button>
+              <HelpTooltip label={t("ui.review.note")}>{t("ui.report.evidenceDetails")}</HelpTooltip>
             </article>
           ))}
         </section>
         <section className="evidence-bundle-card">
-          <h2><HelpLabel help="The Evidence Bundle is what lets a reviewer verify the Validation Report instead of trusting agent prose alone.">{t("wf.detail.agentReport")}</HelpLabel></h2>
+          <h2><HelpLabel help={t("ui.report.requiredEvidence")}>{t("wf.detail.agentReport")}</HelpLabel></h2>
           <ul>
-            <li>Report answers</li>
-            <li>Run timelines</li>
-            <li>Playwright traces</li>
-            <li>Before/after screenshots</li>
+            <li>{t("wf.detail.agentReport")}</li>
+            <li>{t("ui.report.runContext")}</li>
+            <li>{t("ui.report.evidenceDetails")}</li>
+            <li>{t("ui.report.requiredEvidence")}</li>
           </ul>
-          <p><HelpLabel help="Dev Mode exposes raw traces and logs for debugging only. They are hidden by default so non-technical reviewers focus on Report, Evidence, and decisions.">Dev logs hidden by default</HelpLabel>. Enable User Dev Mode only for runtime debugging.</p>
+          <p><HelpLabel help={t("ui.report.evidenceDetails")}>{t("ui.report.evidenceDetails")}</HelpLabel></p>
         </section>
       </aside>
     </section>

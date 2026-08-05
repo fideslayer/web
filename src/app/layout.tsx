@@ -44,7 +44,7 @@ function AppShell() {
 
   return (
     <div className="layout">
-      <nav className="top-navbar" aria-label="Account navigation">
+      <nav className="top-navbar" aria-label={t("app.layout.profileAria")}>
         <div className="navbar-context">
           <span>{t("app.layout.workspace")}</span>
           {activeSystemId ? <strong>{activeSystemId}</strong> : <strong>{t("app.layout.selectSystem")}</strong>}
@@ -69,6 +69,8 @@ function AppShell() {
       </nav>
       <aside>
         <Link to={APP_PATHS.home} className="brand-link" onClick={() => setSelectedSystemId(null)}>
+          {/* Product name is a non-translatable brand identifier. */}
+          {/* eslint-disable-next-line i18next/no-literal-string */}
           <h1>FidesLayer</h1>
         </Link>
         <p className="tag">{t("app.layout.tag")}</p>
