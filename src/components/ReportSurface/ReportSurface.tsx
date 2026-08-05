@@ -85,7 +85,7 @@ export function ReportSurface({ evidence, flow, note, setNote, onDecide, onRetry
           <button className="secondary" disabled={retrying} onClick={() => { onRetry?.(); }}>
             {retrying ? `${t("ui.report.rerun")}…` : t("ui.report.rerun")}
           </button>
-          <HelpTooltip label="Re-run manually">Start another evidence collection pass for the same Flow and Environment when the Report lacks enough proof for a decision.</HelpTooltip>
+          <HelpTooltip label={t("ui.report.rerun")}>{t("ui.report.retryDescription")}</HelpTooltip>
         </div>
       ) : null}
       <ReportAnswers entries={deriveReportAnswerEntries(evidence)} />

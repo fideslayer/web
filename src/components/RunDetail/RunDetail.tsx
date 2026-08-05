@@ -24,8 +24,10 @@ import {
 import { ReportSurface, type ReviewDecision } from "../ReportSurface";
 import { useRunRetry } from "./useRunRetry";
 import { RunProgressCard } from "./RunProgressCard";
+import { useTranslation } from "../../i18n";
 
 export function RunDetail({ flow, runId, onChanged }: { flow: Flow | null; runId: string; onChanged: () => void }) {
+  const { t } = useTranslation();
   const [evidence, setEvidence] = useState<Evidence | null>(null);
   const [devMode] = useState(() => readDevModePreference());
   const [note, setNote] = useState("");
@@ -86,13 +88,13 @@ export function RunDetail({ flow, runId, onChanged }: { flow: Flow | null; runId
         <span className={`status big ${run.status}`}>{runStatusLabel[run.status]}</span>
         {run.confidence != null && (
           <span className="confidence">
-            <HelpLabel help="Confidence is the agent's numeric belief in the run result. It helps reviewers decide whether the Report is strong enough or whether more evidence/human review is needed.">confidence</HelpLabel>{" "}
+            <HelpLabel help={t("ui.report.confidence")}>{t("ui.report.confidence")}</HelpLabel>{" "}
             <strong>{run.confidence.toFixed(2)}</strong>
           </span>
         )}
         {typeof run.agent_result === "number" && (
           <span className="decision agent-score">
-            <HelpLabel help="Agent score is the machine-generated outcome for this single run. It feeds the Report but does not replace the human validation decision.">agent</HelpLabel>
+            <HelpLabel help={t("ui.runs.agent")}>{t("ui.runs.agent")}</HelpLabel>
             : {run.agent_result.toFixed(2)}
           </span>
         )}
@@ -100,13 +102,13 @@ export function RunDetail({ flow, runId, onChanged }: { flow: Flow | null; runId
         {finalReason && <span className="bucket">{finalReason}</span>}
         <StopRunButton run={run} onChanged={onChanged} />
         <button className="secondary" onClick={() => setArchived(!run.archived_at)}>
-          {run.archived_at ? "Restore run" : "Archive run"}
+          {run.archived_at ? t("ui.report.rerun") : t("ui.report.manualActions")}
         </button>
-        <HelpTooltip label="Archive run">Archiving hides old run records from normal review lists without deleting their Report, Evidence Bundle, or audit trail.</HelpTooltip>
+        <HelpTooltip label={t("ui.report.manualActions")}>{t("ui.report.manualActions")}</HelpTooltip>
       </header>
-      {run.archived_at && <p className="archived-note">Archived at {run.archived_at}</p>}
+      {run.archived_at && <p className="archived-note">{t("ui.report.runTiming")} {run.archived_at}</p>}
       {run.status === "initializing" && (
-        <p className="fideslayer-hint">Preparing the agent container. The run will begin when the runtime is ready.</p>
+        <p className="fideslayer-hint">{t("ui.report.runContext")}</p>
       )}
       <RunProgressCard evidence={evidence} />
       <ReportSurface

@@ -25,7 +25,7 @@ export function SortableReportBlock({ block, onRemove, onUpdate }: Properties) {
     <li ref={setNodeRef} className={`report-block-card ${isDragging ? "dragging" : ""}`} style={style}>
       <div className="report-block-header">
         <button className="drag-handle" type="button" aria-label={`${t("wf.setup.change")}: ${block.title}`} {...attributes} {...listeners}>
-          ⠿
+          {String.fromCharCode(0x283f)}
         </button>
         <span className={`report-block-type ${block.type}`}>{blockLabel}</span>
         <button className="link-button" type="button" onClick={onRemove}>

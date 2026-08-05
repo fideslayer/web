@@ -15,6 +15,7 @@ import { loadEnvironmentPrompts } from "./environmentPreferences";
 import { SetupStepper, WizardControls, clampStep, setupReadiness, setupSteps } from "./runSetupSteps";
 import type { SetupStepKey } from "./runSetupSteps";
 import "./run-setup.css";
+import { useTranslation } from "../../i18n";
 
 interface Props {
   activeStepIndex?: number;
@@ -24,6 +25,7 @@ interface Props {
 }
 
 export function RunSetupPage({ activeStepIndex = 0, existingFlows = [], initialState, onStarted }: Props) {
+  const { t } = useTranslation();
   const [state, setState] = useState<RunSetupState>(() => initialState ?? createInitialRunSetup());
   const [activeStep, setActiveStep] = useState(() => clampStep(activeStepIndex));
   const [busy, setBusy] = useState(false);
@@ -78,7 +80,7 @@ export function RunSetupPage({ activeStepIndex = 0, existingFlows = [], initialS
       <SetupStepper activeStep={activeStep} onSelect={setActiveStep} steps={steps} />
       <section className="setup-wizard-panel" aria-labelledby="setup-step-title">
         <div className="wizard-header">
-          <p className="eyebrow">Step {activeStep + 1} of {steps.length}</p>
+          <p className="eyebrow">{t("wf.setup.summary")} {activeStep + 1} / {steps.length}</p>
           <h2 id="setup-step-title">{step.title}</h2>
           <p>{step.description}</p>
         </div>
@@ -99,6 +101,11 @@ function renderStep(key: SetupStepKey, state: RunSetupState, onChange: (patch: P
     case "mission": return <FlowGoalSetup state={state} onChange={onChange} />;
     case "flows": return <FlowBundleSetup flows={flows} state={state} onChange={onChange} />;
     case "report": return <ReportContractSetup state={state} onChange={onChange} />;
-    case "review": return <div className="setup-card review-step"><p className="eyebrow">Review</p><h2>Use the receipt to start the run</h2><p>The right rail is the final receipt. It shows missing fields, selected environment, Flow bundle count, Report questions, and expected evidence before runtime starts.</p></div>;
+    case "review": return <ReviewStep />;
   }
+}
+
+function ReviewStep() {
+  const { t } = useTranslation();
+  return <div className="setup-card review-step"><p className="eyebrow">{t("wf.setup.review")}</p><h2>{t("wf.setup.reviewStart")}</h2><p>{t("wf.setup.ready")}</p></div>;
 }
