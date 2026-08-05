@@ -7,6 +7,7 @@ import { SystemAccessPolicyEditor } from "./SystemAccessPolicyEditor";
 import { SystemAccessSummary } from "./SystemAccessSummary";
 import { SystemMembersManager } from "./SystemMembersManager";
 import { APP_PATHS } from "../../app/paths";
+import { useTranslation } from "../../i18n";
 
 interface SystemCardProps {
   environments: EnvironmentPromptDraft[];
@@ -34,32 +35,33 @@ export function SystemCard({
   onSystemRename,
   onUpdate,
 }: SystemCardProps) {
+  const { t } = useTranslation();
   const firstEnvironment = group.environments[0]?.environment;
   const policy = firstEnvironment?.accessPolicy ?? defaultSystemAccessPolicy;
   return (
     <section className="system-card">
       <div className="system-card-header">
         <div>
-          <span className="summary-label"><HelpLabel help="A System represents one product/site boundary. Its access policy, environments, Flows, Runs, and Reports stay grouped together.">System</HelpLabel></span>
+          <span className="summary-label"><HelpLabel help={t("ui.report.runContext")}>{t("wf.setup.system")}</HelpLabel></span>
           <strong>{group.systemName}</strong>
           <span className="muted">
-            {group.environments.length} environments · Attribute access controls view/run/edit/access
+            {group.environments.length} {t("ui.env.environments")} · {t("wf.settings.accessPolicy")}
           </span>
         </div>
         <div className="settings-actions">
-          <HelpLabel help="Add environment creates another target context under this System so the same Flows can run against qa, staging, or production.">Add environment</HelpLabel>
+          <HelpLabel help={t("ui.env.addPrompt")}>{t("wf.settings.addEnvironment")}</HelpLabel>
           <button
             className="secondary-button"
             type="button"
             onClick={() => onCreateEnvironment(group.systemName)}
           >
-            Add environment to this system
+            {t("wf.settings.addEnvironment")}
           </button>
-          <a className="use-in-run-link" href={APP_PATHS.system(group.systemName)}>Manage system schedules</a>
+          <a className="use-in-run-link" href={APP_PATHS.system(group.systemName)}>{t("wf.setup.manageSystems")}</a>
         </div>
       </div>
       <label className="system-metadata-field">
-        <HelpLabel help="The display name is the reviewer-facing product/site label used across Settings, Run Setup, and Reports.">System display name</HelpLabel>
+        <HelpLabel help={t("ui.report.runContext")}>{t("wf.settings.systemName")}</HelpLabel>
         <input
           aria-label={`${group.systemName} system display name`}
           value={group.systemName}

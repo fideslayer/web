@@ -33,10 +33,8 @@ export function SystemCreateModal({
         <div className="environment-modal-heading">
           <div>
             <p className="eyebrow">{t("wf.settings.newSystem")}</p>
-            <h3 id="system-create-title"><HelpLabel help="Create a new product/site boundary. Future Flows, Environments, Runs, Evidence, and Reports stay grouped under this System.">{t("wf.settings.createSystem")}</HelpLabel></h3>
-            <p className="muted">
-              Create the product/site first. Environments can be added later from the selected System.
-            </p>
+            <h3 id="system-create-title"><HelpLabel help={t("ui.systemsOverview.create")}>{t("wf.settings.createSystem")}</HelpLabel></h3>
+            <p className="muted">{t("ui.systemsOverview.description")}</p>
           </div>
           <button className="secondary-button" type="button" onClick={onClose}>{t("wf.settings.close")}</button>
         </div>
@@ -53,11 +51,11 @@ export function SystemCreateModal({
         <div className="environment-prompt-preview">
           <span>{t("wf.settings.defaultState")}</span>
           <strong>{t("wf.settings.noEnvironments")}</strong>
-          <span>Add environments only when this System has a runnable target.</span>
+          <span>{t("ui.env.readyNote")}</span>
         </div>
         <div className="settings-actions environment-modal-actions">
           <button className="secondary-button" type="button" onClick={onClose}>{t("wf.settings.cancel")}</button>
-          <HelpLabel help="Create system saves the product/site boundary. Add environments afterward when the System has a runnable target.">Create action</HelpLabel>
+          <HelpLabel help={t("ui.systemsOverview.create")}>{t("wf.settings.createSystem")}</HelpLabel>
           <button type="button" onClick={onCreate}>{t("wf.settings.createSystem")}</button>
         </div>
       </section>
