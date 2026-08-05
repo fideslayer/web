@@ -38,14 +38,17 @@ test("system member management uses the global Auth0 session", async () => {
 
 test("app shell gates product routes behind Auth0 login", async () => {
   const app = await source("src/App.tsx");
-  const shell = await source("src/auth/AuthenticatedAppShell.tsx");
+  const authScreen = await source("src/auth/AuthScreen.tsx");
+  const passwordless = await source("src/auth/PasswordlessSignIn.tsx");
 
   assert.match(app, /PasswordlessSignIn/);
   assert.match(app, /skipRedirectCallback/);
-  assert.match(shell, /Auth0Provider/);
-  assert.match(shell, /loginWithRedirect/);
-  assert.match(shell, /isAuthenticated/);
-  assert.match(shell, /setAccessTokenProvider/);
+  assert.match(app, /isAuthenticated/);
+  assert.match(app, /setAccessTokenProvider/);
+  assert.match(passwordless, /passwordlessStart/);
+  assert.match(passwordless, /passwordlessLogin/);
+  assert.match(passwordless, /parseHash/);
+  assert.match(authScreen, /useTranslation/);
 });
 
 test("explicit dev preview mode can render the product without Auth0 config", async () => {
