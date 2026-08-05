@@ -106,11 +106,11 @@ export function EnvironmentRunImpact({ selected }: EnvironmentRunImpactProps) {
       <p className="eyebrow">{t("ui.env.runImpact")}</p>
       <h3 id="environment-impact-title"><HelpLabel help={t("ui.env.whatChanges")}>{t("ui.env.whatChanges")}</HelpLabel></h3>
       <ol>
-        <li>Validation owner picks a System and one of its sibling Environments in New Flow.</li>
-        <li>System access policy gates who can manage, run, or view it.</li>
-        <li>The environment prompt becomes the agent startup context.</li>
-        <li>Flows stay scoped to the System and can run across several Environments.</li>
-        <li>Runs always use Kubernetes; infrastructure is not user-selectable.</li>
+        <li>{t("ui.env.whatChanges")}</li>
+        <li>{t("wf.settings.accessPolicy")}</li>
+        <li>{t("wf.setup.authHints")}</li>
+        <li>{t("wf.setup.existingFlows")}</li>
+        <li>{t("wf.settings.kubernetesRuntime")}</li>
       </ol>
       <div className="selected-environment-receipt">
         <span className="summary-label">{t("ui.env.currentPreview")}</span>

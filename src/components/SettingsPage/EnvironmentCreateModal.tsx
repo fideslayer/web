@@ -48,7 +48,7 @@ export function EnvironmentCreateModal({
           </div>
         ) : (
           <label>
-            <HelpLabel help="System name chooses the product/site boundary that will own this environment and its future Runs and Reports.">{t("wf.settings.systemName")}</HelpLabel>
+            <HelpLabel help={t("ui.report.runContext")}>{t("wf.settings.systemName")}</HelpLabel>
             <input
               autoFocus
               placeholder={t("wf.settings.marketingWebsite")}
@@ -58,7 +58,7 @@ export function EnvironmentCreateModal({
           </label>
         )}
         <label>
-          <HelpLabel help="Environment name is the reviewer-facing target label, such as qa, staging, or production.">{t("wf.settings.environmentName")}</HelpLabel>
+          <HelpLabel help={t("ui.env.environmentsNote")}>{t("wf.settings.environmentName")}</HelpLabel>
           <input
             autoFocus={Boolean(fixedSystemName)}
             placeholder={t("wf.settings.environmentName")}
@@ -67,7 +67,7 @@ export function EnvironmentCreateModal({
           />
         </label>
         <label>
-          <HelpLabel help="Target URL is the exact app/site the agent should exercise when this environment is selected in Run Setup.">{t("wf.settings.targetUrl")}</HelpLabel>
+          <HelpLabel help={t("wf.setup.environmentDescription")}>{t("wf.settings.targetUrl")}</HelpLabel>
           <input
             placeholder={t("wf.settings.targetUrl")}
             value={createDraft.siteUrl}
@@ -75,7 +75,7 @@ export function EnvironmentCreateModal({
           />
         </label>
         <label>
-          <HelpLabel help="Initial prompt tells the agent how to use this environment and seeded data. Keep secrets out; backend runtime config owns secrets.">{t("wf.settings.initialPrompt")}</HelpLabel>
+          <HelpLabel help={t("wf.setup.authHints")}>{t("wf.settings.initialPrompt")}</HelpLabel>
           <textarea
             placeholder={t("wf.settings.initialPrompt")}
             rows={5}
@@ -90,7 +90,7 @@ export function EnvironmentCreateModal({
         </div>
         <div className="settings-actions environment-modal-actions">
           <button className="secondary-button" type="button" onClick={onClose}>{t("wf.settings.cancel")}</button>
-          <HelpLabel help="Create environment saves this sibling target so existing System Flows can run against it and Reports show the correct context.">{t("wf.settings.createEnvironment")}</HelpLabel>
+          <HelpLabel help={t("ui.env.saveDescription")}>{t("wf.settings.createEnvironment")}</HelpLabel>
           <button type="button" onClick={onCreate}>{t("wf.settings.createEnvironment")}</button>
         </div>
       </section>
