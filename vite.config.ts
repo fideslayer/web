@@ -15,6 +15,12 @@ export default defineConfig(({ mode }) => {
   return {
     build: {
       chunkSizeWarningLimit: chunkLimitKiB,
+      rollupOptions: {
+        output: {
+          chunkFileNames: "assets/chunk-[name]-[hash].js",
+          entryFileNames: "assets/app-[hash].js",
+        },
+      },
     },
     plugins: [react()],
     server: {

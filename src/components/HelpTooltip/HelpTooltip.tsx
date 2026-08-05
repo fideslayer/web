@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { lazy, Suspense } from "react";
 import "./help-tooltip.css";
 
 interface HelpTooltipProps {
@@ -6,13 +6,30 @@ interface HelpTooltipProps {
   children: string;
 }
 
+const MantineTooltip = lazy(async () => {
+  const { Tooltip } = await import("@mantine/core");
+  return { default: Tooltip };
+});
+
+function HelpTrigger({ label }: { label: string }) {
+  return <button aria-label={`Help: ${label}`} className="setup-help-trigger" type="button">!</button>;
+}
+
 export function HelpTooltip({ children, label }: HelpTooltipProps) {
-  const tooltipId = useId();
   return (
-    <span className="setup-help">
-      <button aria-describedby={tooltipId} aria-label={`Help: ${label}`} className="setup-help-trigger" type="button">!</button>
-      <span className="setup-help-popover" id={tooltipId} role="tooltip">{children}</span>
-    </span>
+    <Suspense fallback={<HelpTrigger label={label} />}>
+      <MantineTooltip
+        classNames={{ tooltip: "setup-help-tooltip" }}
+        label={children}
+        multiline
+        openDelay={120}
+        position="bottom"
+        withinPortal
+        w={280}
+      >
+        <HelpTrigger label={label} />
+      </MantineTooltip>
+    </Suspense>
   );
 }
 

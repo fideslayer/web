@@ -51,8 +51,13 @@
   },
   "size-limit": [
     {
-      "path": "./dist/assets/*.js",
+      "path": "./dist/assets/app-*.js",
       "limit": "700 KB",
+      "brotli": false
+    },
+    {
+      "path": "./dist/assets/chunk-*.js",
+      "limit": "100 KB",
       "brotli": false
     },
     {

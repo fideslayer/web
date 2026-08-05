@@ -4,12 +4,6 @@
   gap: 6px;
   max-width: 100%;
 }
-.setup-help {
-  display: inline-flex;
-  line-height: 1;
-  position: relative;
-  z-index: 1;
-}
 .setup-help-trigger {
   align-items: center;
   background: var(--warning-bg);
@@ -29,7 +23,7 @@
   outline: 2px solid var(--link);
   outline-offset: 2px;
 }
-.setup-help-popover {
+.setup-help-tooltip {
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -37,22 +31,9 @@
   color: var(--text);
   font-size: 12px;
   font-weight: 500;
-  left: 50%;
   line-height: 1.45;
   max-width: min(280px, calc(100vw - 36px));
-  min-width: 220px;
-  opacity: 0;
+  min-width: min(220px, calc(100vw - 36px));
   padding: 10px 12px;
-  pointer-events: none;
-  position: absolute;
-  top: calc(100% + 8px);
-  transform: translateX(-50%) translateY(-4px);
-  transition: opacity 120ms ease, transform 120ms ease;
   white-space: normal;
-  z-index: 20;
-}
-.setup-help:hover .setup-help-popover,
-.setup-help:focus-within .setup-help-popover {
-  opacity: 1;
-  transform: translateX(-50%);
 }
