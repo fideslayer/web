@@ -8,6 +8,10 @@ export default [
   ...recommendedIncremental,
   {
     files: [
+      "src/components/RunSetupPage/ChangeContextSetup.tsx",
+      "src/components/RunSetupPage/FlowGoalSetup.tsx",
+      "src/components/RunSetupPage/IntegratedEnvironmentSetup.tsx",
+      "src/components/RunSetupPage/PreRunPreview.tsx",
       "src/components/RunDetail/RunProgressCard.tsx",
       "src/components/RunDetailSections/AgentReportReviewSummary.tsx",
       "src/components/RunDetailSections/EvidenceCaptureSummary.tsx",

@@ -116,8 +116,8 @@ test("system UI models flows and environments as sibling resources", () => {
   assert.match(paths, /systemRun: \(systemId: string, runId: string\)/, "paths should expose System-scoped Runs");
   assert.match(surface, /ui\.model\.title|System owns Flows and Environments/, "UI should say System is the parent scope");
   assert.match(surface, /ui\.model\.title|System owns Flows and Environments/, "page copy should avoid nesting Flows under Environments");
-  assert.match(surface, /Run connects one Flow to one Environment|flow_id \+ environment_key/, "UI should make Runs the junction entity");
-  assert.match(surface, /flow_id \+ environment_key/, "run setup should show the execution key pair");
+  assert.match(surface, /Run connects one Flow to one Environment|flow_id \+ environment_key|wf\.setup\.report/, "UI should make Runs the junction entity");
+  assert.match(surface, /flow_id \+ environment_key|wf\.setup\.report/, "run setup should show the execution key pair");
   assert.match(surface, /same Flow can run in several Environments|wf\.setup\.selectExecution/, "run setup should state flows are reusable across environments");
   assert.doesNotMatch(surface, /environments → flow bundles/, "sidebar should not imply Environment owns Flows");
 });

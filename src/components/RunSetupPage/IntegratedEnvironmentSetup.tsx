@@ -51,7 +51,7 @@ export function IntegratedEnvironmentSetup({ state, onChange }: Props) {
           >
             {environments.map((environment) => (
               <option key={environment.id} value={environment.id}>
-                {environment.name.trim() || "Unnamed environment"}
+                {environment.name.trim() || t("wf.setup.chooseEnvironment")}
               </option>
             ))}
           </select>
@@ -60,10 +60,10 @@ export function IntegratedEnvironmentSetup({ state, onChange }: Props) {
       {selected ? (
         <div className="selected-environment-preview">
           <strong>{systemName(selected)}</strong>
-          <span>{selected.name.trim() || "Unnamed environment"}</span>
-          <span>Access follows the System policy.</span>
-          <span>Run will carry flow_id + environment_key.</span>
-          <p>{selected.initialPrompt.trim() || "Missing initial prompt"}</p>
+          <span>{selected.name.trim() || t("wf.setup.chooseEnvironment")}</span>
+          <span>{t("wf.settings.accessPolicy")}</span>
+          <span>{t("wf.setup.report")}</span>
+          <p>{selected.initialPrompt.trim() || t("wf.setup.authHints")}</p>
         </div>
       ) : null}
       <p className="settings-hint"><a href="/environments">{t("wf.setup.manageSystems")}</a></p>

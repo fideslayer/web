@@ -25,7 +25,7 @@ export function ChangeContextSetup({ state, onChange }: Props) {
       <label className="environment-select-field">
         <HelpLabel help="A human-readable pointer such as a PR number, branch name, or RC tag. It helps reviewers connect Report findings and Evidence back to the change under review.">{t("wf.setup.reference")}</HelpLabel>
         <input
-          placeholder="PR #35, branch name, or RC tag"
+          placeholder={t("wf.setup.reference")}
           value={state.changeRef}
           onChange={(event) => onChange({ changeRef: event.target.value })}
         />
@@ -33,7 +33,7 @@ export function ChangeContextSetup({ state, onChange }: Props) {
       <label className="environment-select-field">
         <HelpLabel help="Short context for the agent and reviewer. Use it to explain why this Validation exists and what unusual behavior or risk the Report should pay attention to.">{t("wf.setup.summary")}</HelpLabel>
         <textarea
-          placeholder="Short summary of the product change or manual check"
+          placeholder={t("wf.setup.summary")}
           rows={3}
           value={state.changeSummary}
           onChange={(event) => onChange({ changeSummary: event.target.value })}

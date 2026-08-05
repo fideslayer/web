@@ -16,7 +16,7 @@ export function FlowGoalSetup({ state, onChange }: Props) {
       <label className="environment-select-field">
         <HelpLabel help="Write the Validation goal in plain language. The backend sends this to the runtime agent for each selected Flow, so specific journeys produce clearer Reports.">{t("wf.setup.agentMission")}</HelpLabel>
         <textarea
-          placeholder="Plain-language goal, e.g. Create a scheduled run, pause it, and confirm review evidence still loads."
+          placeholder={t("wf.setup.agentMission")}
           required
           rows={4}
           value={state.goal}
@@ -28,7 +28,7 @@ export function FlowGoalSetup({ state, onChange }: Props) {
         <input
           max={3}
           min={1}
-          placeholder="1-3, default 2"
+          placeholder={t("wf.setup.agentCount")}
           type="number"
           value={state.agentCount}
           onChange={(event) => onChange({ agentCount: event.target.value })}
