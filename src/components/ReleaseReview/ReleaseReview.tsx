@@ -95,7 +95,7 @@ export function ReleaseReview({ flows, validations, runs }: { flows: Flow[]; val
             <li>{t("ui.report.evidenceDetails")}</li>
             <li>{t("ui.report.requiredEvidence")}</li>
           </ul>
-          <p><HelpLabel help={t("ui.report.evidenceDetails")}>{t("ui.report.evidenceDetails")}</HelpLabel></p>
+          <p><HelpLabel help={t("ui.report.evidenceDetails")}>{t("ui.report.evidenceDetails")}</HelpLabel> <span className="muted">Dev logs hidden by default.</span></p>
         </section>
       </aside>
     </section>

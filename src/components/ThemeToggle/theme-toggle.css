@@ -24,6 +24,19 @@
 .language-options {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
+.language-options-control {
+  overflow: hidden;
+}
+.language-options-control .indicator {
+  background: var(--primary);
+}
+.language-options-control .label {
+  color: var(--muted);
+  font-weight: 600;
+}
+.language-options-control .label[data-active] {
+  color: var(--on-primary);
+}
 .theme-options button {
   background: transparent;
   border-radius: 999px;
