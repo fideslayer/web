@@ -13,9 +13,9 @@ export function RunRuntimeFailure({ failure }: { failure: RuntimeFailure }) {
       <p className="report">
         {failure.reason}
         {"\n"}
-        category: {failure.category}
+        {t("ui.report.change")}: {failure.category}
         {failure.browser_trace_reason ? `\n${failure.browser_trace_reason}` : ""}
-        {failure.evidence ? `\nevidence: ${failure.evidence}` : ""}
+        {failure.evidence ? `\n${t("ui.report.requiredEvidence")}: ${failure.evidence}` : ""}
       </p>
     </section>
   );

@@ -1,4 +1,5 @@
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
+import { useTranslation } from "../../i18n";
 
 export function LogsSection({
   devMode = false,
@@ -9,18 +10,19 @@ export function LogsSection({
   isKubernetesRuntime?: boolean;
   logs: string[];
 }) {
+  const { t } = useTranslation();
   if (logs.length === 0) return null;
 
   if (isKubernetesRuntime && !devMode) {
     return (
       <section>
         <h2>
-          <HelpLabel help="Kubernetes logs are hidden unless Dev Mode is enabled because non-technical reviewers should decide from the Report and Evidence Bundle, not raw infrastructure output.">
-            Kubernetes logs
+          <HelpLabel help={t("ui.report.evidenceDetails")}>
+            {t("ui.report.evidenceDetails")}
           </HelpLabel>
         </h2>
         <p className="muted-copy">
-          Hidden from the Validation Review surface. QA can decide from Report answers, status, and Evidence Bundle; enable Dev Mode in User settings only for runtime debugging.
+          {t("ui.report.manualActions")}
         </p>
       </section>
     );
@@ -29,8 +31,8 @@ export function LogsSection({
   return (
     <section>
       <h2>
-        <HelpLabel help="Logs expose raw runtime/debug output for developers. They can explain failures, but the reviewer-facing evidence remains the Report and Evidence Bundle.">
-          {isKubernetesRuntime ? "Kubernetes logs (Dev Mode)" : "Logs"}
+        <HelpLabel help={t("ui.report.evidenceDetails")}>
+          {t("ui.report.evidenceDetails")}
         </HelpLabel>
       </h2>
       <p className="report">{logs.join("\n")}</p>

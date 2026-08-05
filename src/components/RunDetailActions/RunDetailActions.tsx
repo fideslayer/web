@@ -20,7 +20,7 @@ export function HumanReview({
   return (
     <section className="review">
       <h2>
-        <HelpLabel help="Human review is the final reviewer action for this run. The reviewer uses the Report and Evidence Bundle to pass, block, or grant an exception.">
+        <HelpLabel help={t("ui.report.recordReview")}>
           {t("ui.review.title")}
         </HelpLabel>
       </h2>
@@ -40,9 +40,9 @@ export function HumanReview({
           />
           <div className="actions">
             <button className="pass" onClick={() => onDecide("pass")}>{t("ui.review.accept")}</button>
-            <HelpTooltip label="Accept decision">Accept records that the run evidence is good enough for this flow. It contributes to the grouped validation recommendation when this run belongs to a Validation.</HelpTooltip>
+            <HelpTooltip label={t("ui.review.accept")}>{t("ui.report.decisionReadyEvidence")}</HelpTooltip>
             <button className="exception" onClick={() => onDecide("exception")}>{t("ui.review.exception")}</button>
-            <HelpTooltip label="Exception decision">Exception records that a human is accepting known risk or incomplete evidence for this run. It should include a review note when possible.</HelpTooltip>
+            <HelpTooltip label={t("ui.review.exception")}>{t("ui.report.requiredReviewNote")}</HelpTooltip>
           </div>
         </>
       )}
@@ -59,7 +59,7 @@ export function StopRunButton({ run, onChanged }: { run: Run; onChanged: () => v
       <button className="danger" onClick={() => api.stopRun(run.id).then(onChanged)}>
         {run.status === "initializing" ? t("ui.review.stopStartup") : t("ui.review.stopRun")}
       </button>
-      <HelpTooltip label="Stop run">Stop interrupts an initializing or running agent. Use it when the run is wrong, stuck, or no longer needed; partial evidence may remain for debugging.</HelpTooltip>
+      <HelpTooltip label={t("ui.review.stopRun")}>{t("ui.report.manualActions")}</HelpTooltip>
     </>
   );
 }

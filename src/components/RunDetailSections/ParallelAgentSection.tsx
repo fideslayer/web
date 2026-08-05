@@ -1,14 +1,16 @@
 import type { Evidence } from "../../api";
+import { useTranslation } from "../../i18n";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 
-const verdictLabel: Record<Evidence["parent_review"]["verdict"], string> = {
-  blocked: "Blocked",
-  degraded: "Degraded",
-  needs_human_review: "Needs human review",
-  pass: "Pass",
+const verdictLabel: Record<Evidence["parent_review"]["verdict"], "ui.review.exception" | "ui.review.accept" | "ui.review.title" | "ui.review.marked"> = {
+  blocked: "ui.review.exception",
+  degraded: "ui.review.marked",
+  needs_human_review: "ui.review.title",
+  pass: "ui.review.accept",
 };
 
 export function ParallelAgentSection({ evidence }: { evidence: Evidence }) {
+  const { t } = useTranslation();
   const { parallelism, parent_review: parentReview } = evidence;
   const keyedOutcomes = withOccurrenceKeys(parentReview.agent_outcomes, (outcome) => `${outcome.agent_run_id}-${outcome.role}`);
   const keyedNotes = withOccurrenceKeys(parentReview.merge_notes, (note) => note);
@@ -16,15 +18,15 @@ export function ParallelAgentSection({ evidence }: { evidence: Evidence }) {
   return (
     <section>
       <h2>
-        <HelpLabel help="Parallel agents show how multiple role-specific agents contributed to this parent run. Their merged result helps expose disagreement, degradation, or missing coverage.">
-          Parallel agents
+        <HelpLabel help={t("ui.report.runContext")}>
+          {t("ui.report.runContext")}
         </HelpLabel>
       </h2>
       <div className={`parallel-review ${parentReview.verdict}`}>
-        <strong>{verdictLabel[parentReview.verdict]}</strong>
+        <strong>{t(verdictLabel[parentReview.verdict])}</strong>
         <span>{parentReview.summary}</span>
         <small>
-          {parallelism.agent_policy.effective_agent_count} of {parallelism.agent_policy.requested_agent_count} requested agents
+          {parallelism.agent_policy.effective_agent_count} / {parallelism.agent_policy.requested_agent_count} {t("ui.runs.agent")}
         </small>
       </div>
       <ul className="agent-outcomes">
