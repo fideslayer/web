@@ -1,0 +1,65 @@
+# Web image deployment
+
+The product Web App is a standalone service. It is not part of the landing
+site's Cloudflare Pages deployment.
+
+## Image contract
+
+The image is built from `apps/web` and serves the Vite output with nginx on
+container port `80`.
+
+- Image name: `fideslayer-web`
+- Image reference: `<registry>/fideslayer-web:<40-character Git SHA>` or an
+  equivalent immutable digest
+- Container port: `80`
+- Health path: `/`
+- Runtime target: ECS Fargate service behind the shared infrastructure ALB
+- Public production host: `app.fideslayer.com`
+- Public staging host: `app.staging.fideslayer.com`
+- Public development host: `app.dev.fideslayer.com`
+
+The nginx image proxies `/api/` and `/artifacts/` to the private API service in
+an environment-specific deployment. The runtime-agent-manager is not exposed
+through the Web App proxy.
+
+Auth0 values are Vite build arguments because they are bundled into browser
+assets. They are public client configuration, not server credentials:
+
+- `VITE_AUTH0_DOMAIN`
+- `VITE_AUTH0_CLIENT_ID`
+- `VITE_AUTH0_AUDIENCE`
+
+## GitHub Actions
+
+`.github/workflows/web-image.yml` builds the image for Web App changes on pull
+requests and pushes to `main`. The validation job does not publish or change
+cloud resources.
+
+The same workflow has a manual `workflow_dispatch` publish path for staging. It
+uses GitHub OIDC and requires the protected `staging` environment to provide:
+
+- `AWS_ROLE_ARN` secret;
+- `AWS_REGION` variable;
+- `VITE_AUTH0_DOMAIN` variable;
+- `VITE_AUTH0_CLIENT_ID` variable; and
+- `VITE_AUTH0_AUDIENCE` variable.
+
+The publish path tags the image with the exact Git SHA. It does not use
+`latest`, long-lived AWS keys, or production credentials. Production promotion
+must reuse the staging image reference through `fideslayer-infra` rather than
+rebuilding the image.
+
+## One-time prerequisites
+
+Before using the publish path, an administrator must configure:
+
+1. an ECR repository named `fideslayer-web` (or pass an approved repository
+   name to the manual workflow);
+2. a GitHub `staging` Environment;
+3. an AWS OIDC trust policy limited to this repository and staging ref;
+4. an environment-scoped deploy role with ECR push permissions; and
+5. the real Auth0 public browser configuration variables.
+
+This workflow publishes the immutable service artifact only. ECS services,
+ALB routing, DNS, TLS, secrets, and environment composition remain owned by
+`fideslayer-infra`.
