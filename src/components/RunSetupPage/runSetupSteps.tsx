@@ -47,7 +47,7 @@ export function SetupStepper({ activeStep, onSelect, steps }: { activeStep: numb
       {steps.map((step, index) => (
         <li className={stepClass(step, index, activeStep)} key={step.key}>
           <button type="button" onClick={() => onSelect(index)}>
-            <span>{step.ready ? "✓" : index + 1}</span>
+            <span>{step.ready ? String.fromCharCode(0x2713) : index + 1}</span>
             <strong>{t(step.label)}</strong>
           </button>
         </li>

@@ -12,13 +12,13 @@ export function TraceStatusSection({ trace }: { trace: Evidence["trace"] }) {
         </HelpLabel>
       </h2>
       <p className="report">
-        local trace: {trace.trace_status}
+        {t("ui.report.runContext")}: {trace.trace_status}
         {trace.trace_status_reason ? `\n${trace.trace_status_reason}` : ""}
         {"\n"}
-        remote export: {trace.remote_trace_export_status}
+        {t("ui.report.evidenceDetails")}: {trace.remote_trace_export_status}
         {trace.remote_trace_export_status_reason ? `\n${trace.remote_trace_export_status_reason}` : ""}
         {"\n"}
-        correlation: {trace.trace_correlation_status}
+        {t("ui.report.runTiming")}: {trace.trace_correlation_status}
         {trace.trace_correlation_status_reason ? `\n${trace.trace_correlation_status_reason}` : ""}
         {trace.trace_id ? `\ntrace id: ${trace.trace_id}` : ""}
         {trace.harness_job_id ? `\nharness job id: ${trace.harness_job_id}` : ""}

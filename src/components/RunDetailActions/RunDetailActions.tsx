@@ -27,7 +27,7 @@ export function HumanReview({
       {run.review_decision ? (
         <p>
           {t("ui.review.marked")} <span className={`decision ${run.review_decision}`}>{run.review_decision}</span>
-          {run.review_note && <> — “{run.review_note}”</>}
+          {run.review_note && <>{run.review_note}</>}
           {run.reviewed_at && <> {t("ui.review.at")} {run.reviewed_at}</>}
         </p>
       ) : (

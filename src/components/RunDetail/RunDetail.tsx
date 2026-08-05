@@ -50,7 +50,7 @@ export function RunDetail({ flow, runId, onChanged }: { flow: Flow | null; runId
   }, [load]);
 
   if (error) return <div className="error">{error}</div>;
-  if (!evidence) return <div className="empty">Loading…</div>;
+  if (!evidence) return <div className="empty">{t("ui.report.runReport")}</div>;
 
   const { run, logs, manager } = evidence;
   const snapshot = manager.current ?? manager.last_result?.container ?? null;
