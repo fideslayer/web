@@ -17,7 +17,7 @@ test("Auth0 config is driven by Vite env and includes audience", async () => {
   assert.match(config, /VITE_AUTH0_AUDIENCE/);
   assert.match(config, /authorizationParams/);
   assert.match(config, /audience/);
-  assert.match(config, /throw new Error\(`Missing required Auth0 env vars:/);
+  assert.match(config, /auth0Config: Auth0RuntimeConfig \| null/);
   assert.match(config, /VITE_DEV_AUTH_BYPASS/);
 });
 
@@ -40,9 +40,22 @@ test("app shell gates product routes behind Auth0 login", async () => {
   const app = await source("src/App.tsx");
   const shell = await source("src/auth/AuthenticatedAppShell.tsx");
 
-  assert.match(app, /AuthenticatedAppShell/);
+  assert.match(app, /PasswordlessSignIn/);
+  assert.match(app, /skipRedirectCallback/);
   assert.match(shell, /Auth0Provider/);
   assert.match(shell, /loginWithRedirect/);
   assert.match(shell, /isAuthenticated/);
   assert.match(shell, /setAccessTokenProvider/);
+});
+
+test("explicit dev preview mode can render the product without Auth0 config", async () => {
+  const app = await source("src/App.tsx");
+  const config = await source("src/auth/authConfig.ts");
+  const envTypes = await source("src/vite-env.d.ts");
+
+  assert.match(config, /VITE_DEV_AUTH_BYPASS/);
+  assert.match(config, /devAuthBypassEnabled/);
+  assert.match(envTypes, /VITE_DEV_AUTH_BYPASS/);
+  assert.match(app, /devAuthBypassEnabled/);
+  assert.match(app, /<RouterProvider router=\{router\}/);
 });

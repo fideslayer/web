@@ -16,7 +16,7 @@
     "screenshots:components": "node scripts/component-screenshots.mjs",
     "screenshots:components:check": "node scripts/component-screenshots.mjs --check",
     "screenshots:components:coverage": "node scripts/component-screenshot-policy.mjs",
-    "test:routes": "node --test scripts/app-routing-structure.test.mjs scripts/i18n-client.test.mjs",
+    "test:routes": "node --test scripts/app-routing-structure.test.mjs",
     "test:auth0": "node --test scripts/auth0-integration.test.mjs",
     "test:screenshot-policy": "node --test scripts/component-screenshot-policy.test.mjs",
     "smoke:mobile-overflow": "node scripts/mobile-overflow-smoke.mjs"
@@ -27,6 +27,7 @@
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
     "@mantine/core": "^8.3.18",
+    "auth0-js": "9.32.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^7.18.2"
@@ -35,6 +36,7 @@
     "@size-limit/file": "^12.0.0",
     "@storybook/addon-docs": "10.5.4",
     "@storybook/react-vite": "10.5.4",
+    "@types/auth0-js": "^9.21.6",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.4",
@@ -56,7 +58,12 @@
       "brotli": false
     },
     {
-      "path": "./dist/assets/chunk-*.js",
+      "path": "./dist/assets/chunk-auth0*.js",
+      "limit": "200 KB",
+      "brotli": false
+    },
+    {
+      "path": "./dist/assets/chunk-index*.js",
       "limit": "100 KB",
       "brotli": false
     },

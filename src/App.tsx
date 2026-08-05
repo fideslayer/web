@@ -1,25 +1,20 @@
 import { Auth0Provider, useAuth0 } from "@auth0/auth0-react";
 import type { AppState } from "@auth0/auth0-react";
-import { lazy, Suspense, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { RouterProvider } from "react-router-dom";
-import { setAccessTokenProvider } from "./api";
 import { router } from "./app/router";
+import { setAccessTokenProvider } from "./api";
+import { PasswordlessSignIn, type PasswordlessSession } from "./auth/PasswordlessSignIn";
 import { AuthScreen } from "./auth/AuthScreen";
-import { auth0Config, authorizationParams } from "./auth/authConfig";
-import { I18nProvider, useTranslation } from "./i18n";
-
-const AuthenticatedAppShell = lazy(() => import("./auth/AuthenticatedAppShell"));
+import {
+  auth0Config,
+  authorizationParams,
+  devAuthBypassEnabled,
+  missingAuth0ConfigKeys,
+} from "./auth/authConfig";
 
 export default function App() {
-  return (
-    <I18nProvider>
-      <AuthGate />
-    </I18nProvider>
-  );
-}
-
-function AuthGate() {
-  if (import.meta.env.VITE_DEV_AUTH_BYPASS === "true") {
+  if (devAuthBypassEnabled) {
     setAccessTokenProvider(null);
     return <RouterProvider router={router} />;
   }
@@ -35,6 +30,7 @@ function AuthGate() {
       clientId={auth0Config.clientId}
       domain={auth0Config.domain}
       onRedirectCallback={restoreRedirectPath}
+      skipRedirectCallback
       useRefreshTokens
     >
       <AuthenticatedApp />
@@ -52,47 +48,48 @@ function AuthenticatedApp() {
     logout,
     user,
   } = useAuth0();
-  const { t } = useTranslation();
+  const [passwordlessSession, setPasswordlessSession] = useState<PasswordlessSession | null>(null);
 
   useEffect(() => {
+    if (passwordlessSession) {
+      setAccessTokenProvider(async () => passwordlessSession.accessToken);
+      return () => setAccessTokenProvider(null);
+    }
     if (!isAuthenticated) {
       setAccessTokenProvider(null);
       return;
     }
     setAccessTokenProvider(async () => getAccessTokenSilently());
     return () => setAccessTokenProvider(null);
-  }, [getAccessTokenSilently, isAuthenticated]);
+  }, [getAccessTokenSilently, isAuthenticated, passwordlessSession]);
 
   if (isLoading) {
-    return <AuthScreen title={t("app.auth.checkingSession.title")} detail={t("app.auth.checkingSession.detail")} />;
+    return <AuthScreen title="Checking your session" detail="Preparing secure access to FidesLayer." />;
   }
 
   if (error) {
-    return <AuthScreen title={t("app.auth.error.title")} detail={error.message} />;
+    return <AuthScreen title="Authentication failed" detail={error.message} />;
   }
 
-  if (!isAuthenticated) {
-    return (
-      <AuthScreen
-        title={t("app.auth.signIn.title")}
-        detail={t("app.auth.signIn.detail")}
-      >
-        <button onClick={() => void loginWithRedirect({ appState: { returnTo: window.location.pathname } })}>
-          {t("app.auth.signIn.action")}
-        </button>
-      </AuthScreen>
-    );
+  if (!isAuthenticated && !passwordlessSession) {
+    return <PasswordlessSignIn onAuthenticated={setPasswordlessSession} />;
   }
 
   return (
     <>
-      <div className="auth-session" aria-label={t("app.layout.profileAria")}>
-        <span>{user?.email ?? user?.name ?? t("app.auth.signedIn")}</span>
+      <div className="auth-session" aria-label="Authenticated session">
+        <span>{passwordlessSession?.email ?? passwordlessSession?.name ?? user?.email ?? user?.name ?? "Signed in"}</span>
         <button
           className="secondary-button"
-          onClick={() => logout({ logoutParams: { returnTo: window.location.origin } })}
+          onClick={() => {
+            if (passwordlessSession) {
+              setPasswordlessSession(null);
+              return;
+            }
+            void logout({ logoutParams: { returnTo: window.location.origin } });
+          }}
         >
-          {t("app.auth.signOut")}
+          Sign out
         </button>
       </div>
       <RouterProvider router={router} />
@@ -100,14 +97,13 @@ function AuthenticatedApp() {
   );
 }
 
+
 function MissingAuth0Config() {
-  const { t } = useTranslation();
+  const missing = missingAuth0ConfigKeys().join(", ");
   return (
     <AuthScreen
-      title={t("app.auth.config.title")}
-      detail={t("app.auth.config.detail", {
-        missing: "VITE_AUTH0_DOMAIN, VITE_AUTH0_CLIENT_ID, VITE_AUTH0_AUDIENCE",
-      })}
+      title="Auth0 configuration required"
+      detail={`Set ${missing} before serving the protected product UI.`}
     />
   );
 }
