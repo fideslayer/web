@@ -1,12 +1,14 @@
 import type { Evidence } from "../../api";
+import { useTranslation } from "../../i18n";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 
 export function TraceStatusSection({ trace }: { trace: Evidence["trace"] }) {
+  const { t } = useTranslation();
   return (
     <section>
       <h2>
-        <HelpLabel help="Trace status explains whether the run captured local traces, exported remote traces, and correlated them to this Report. Missing traces can make Evidence incomplete.">
-          Trace status
+        <HelpLabel help={t("ui.report.evidenceDetails")}>
+          {t("ui.report.evidenceDetails")}
         </HelpLabel>
       </h2>
       <p className="report">
@@ -26,13 +28,14 @@ export function TraceStatusSection({ trace }: { trace: Evidence["trace"] }) {
 }
 
 export function RunTimeline({ timeline }: { timeline: Evidence["run_timeline"] }) {
+  const { t } = useTranslation();
   if (timeline.length === 0) return null;
 
   return (
     <section>
       <h2>
-        <HelpLabel help="Run Timeline orders review-relevant runtime events and evidence links so a reviewer can understand what happened before trusting the Report.">
-          Run Timeline
+        <HelpLabel help={t("ui.report.runTiming")}>
+          {t("ui.report.runTiming")}
         </HelpLabel>
       </h2>
       <ol className="timeline-list">
@@ -43,7 +46,7 @@ export function RunTimeline({ timeline }: { timeline: Evidence["run_timeline"] }
             {event.detail && <small>{event.detail}</small>}
             {event.artifact_url && (
               <a href={event.artifact_url} target="_blank" rel="noreferrer">
-                Open evidence
+                {t("ui.report.openArtifact")}
               </a>
             )}
           </li>
