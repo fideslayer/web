@@ -62,3 +62,15 @@ test("explicit dev preview mode can render the product without Auth0 config", as
   assert.match(app, /devAuthBypassEnabled/);
   assert.match(app, /<RouterProvider router=\{router\}/);
 });
+
+test("explicit dev preview mode can render the product without Auth0 config", async () => {
+  const app = await source("src/App.tsx");
+  const config = await source("src/auth/authConfig.ts");
+  const envTypes = await source("src/vite-env.d.ts");
+
+  assert.match(config, /VITE_DEV_AUTH_BYPASS/);
+  assert.match(config, /devAuthBypassEnabled/);
+  assert.match(envTypes, /VITE_DEV_AUTH_BYPASS/);
+  assert.match(app, /devAuthBypassEnabled/);
+  assert.match(app, /<RouterProvider router=\{router\}/);
+});
