@@ -31,7 +31,7 @@ export function SchedulePanel({
       {schedules.map((schedule) => (
         <article key={schedule.id} className="schedule-card">
           <strong><HelpLabel help={t("ui.schedules.scheduledFlow")}>{t("ui.schedules.scheduledFlow")}</HelpLabel>: {flowName(schedule.flow_id)}</strong>
-          <span>{schedule.system_id} · {schedule.environment_key} · weekdays at {schedule.local_time}</span>
+          <span>{schedule.system_id} · {schedule.environment_key} · {t("ui.schedules.weekdaysAt")} {schedule.local_time}</span>
           <span><HelpLabel help={t("ui.schedules.nextRun")}>{t("ui.schedules.nextRun")}</HelpLabel> {formatDate(schedule.next_run_at)}</span>
           {schedule.last_occurrence && <span>{t("ui.schedules.last", { status: scheduleStatus(schedule) })}</span>}
           <div className="settings-actions">
