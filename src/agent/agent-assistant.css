@@ -2,5 +2,6 @@
 @import "./screenshot-fixture.css";
 @import "./user-facing-agent-shell.css";
 @import "./user-facing-agent-suggestions.css";
+@import "./user-facing-agent-history.css";
 @import "./user-facing-agent-chat.css";
 @import "./user-facing-agent-responsive.css";
