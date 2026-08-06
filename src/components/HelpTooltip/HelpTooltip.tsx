@@ -36,6 +36,7 @@ export function HelpTooltip({ children, label }: HelpTooltipProps) {
         multiline
         openDelay={120}
         position="bottom"
+        withArrow
         withinPortal
         w={280}
       >

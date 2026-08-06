@@ -6,10 +6,10 @@
 }
 .setup-help-trigger {
   align-items: center;
-  background: var(--warning-bg);
-  border: 1px solid var(--warning-text);
+  background: var(--control-bg);
+  border: 1px solid var(--border);
   border-radius: 999px;
-  color: var(--warning-text);
+  color: var(--link);
   cursor: help;
   display: inline-flex;
   font-size: 11px;
