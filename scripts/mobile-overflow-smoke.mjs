@@ -181,6 +181,7 @@ try {
         agentChatInputBottom: Math.round(document.querySelector(".user-facing-agent-chat [data-testid=\"copilot-chat-input\"]")?.getBoundingClientRect().bottom ?? 0),
         agentChatBottom: Math.round(document.querySelector(".user-facing-agent-chat")?.getBoundingClientRect().bottom ?? 0),
         agentAddButtonVisible: Boolean(document.querySelector(".user-facing-agent-chat [data-testid=\"copilot-add-menu-button\"]")?.getBoundingClientRect().width),
+        suggestedPromptCount: document.querySelectorAll(".user-facing-agent-suggestion").length,
         theme: document.documentElement.dataset.theme,
         overflowing,
       };
@@ -193,7 +194,7 @@ try {
       await page.screenshot({ path: agentScreenshot, clip: agentBounds });
     }
     console.log(JSON.stringify(metrics));
-    if (metrics.docScrollWidth > metrics.innerWidth + 1 || metrics.bodyScrollWidth > metrics.innerWidth + 1 || metrics.agentSidebarBottom > metrics.innerHeight + 1 || metrics.agentAddButtonVisible || (metrics.agentChatInputBottom > 0 && metrics.agentChatInputBottom < metrics.agentChatBottom - 100) || metrics.theme !== screenshotTheme || metrics.overflowing.length) {
+    if (metrics.docScrollWidth > metrics.innerWidth + 1 || metrics.bodyScrollWidth > metrics.innerWidth + 1 || metrics.agentSidebarBottom > metrics.innerHeight + 1 || metrics.agentAddButtonVisible || (metrics.agentSidebarBottom > 0 && metrics.suggestedPromptCount < 3) || (metrics.agentChatInputBottom > 0 && metrics.agentChatInputBottom < metrics.agentChatBottom - 100) || metrics.theme !== screenshotTheme || metrics.overflowing.length) {
       failures.push(metrics);
     }
   }

@@ -1,5 +1,6 @@
 import { Sparkles } from "lucide-react";
 import type { ReactNode } from "react";
+import { AgentSuggestedPrompts } from "./AgentSuggestedPrompts";
 
 export function UserFacingAgentShell({ children }: { children: ReactNode }) {
   return (
@@ -16,6 +17,7 @@ export function UserFacingAgentShell({ children }: { children: ReactNode }) {
           </span>
         </div>
         <p className="user-facing-agent-description">Ask about systems, flows, runs, and evidence.</p>
+        <AgentSuggestedPrompts />
       </header>
       <div className="user-facing-agent-chat">{children}</div>
     </section>
