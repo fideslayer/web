@@ -12,6 +12,7 @@ const port = 5187;
 const baseUrl = `http://127.0.0.1:${port}`;
 const screenshotDir = await mkdtemp(join(tmpdir(), "fideslayer-mobile-overflow-"));
 const appShellScreenshot = join(appRoot, "screenshots", "app-shell", "navbar-mobile.png");
+const appShellDesktopScreenshot = join(appRoot, "screenshots", "app-shell", "navbar-desktop.png");
 const longToken = "super-long-unbroken-mobile-overflow-regression-token-".repeat(10);
 
 const flow = {
@@ -101,8 +102,9 @@ const evidence = {
 };
 
 const server = spawn("pnpm", ["dev", "--host", "127.0.0.1", "--port", String(port)], {
-  cwd: repoRoot,
+  cwd: appRoot,
   detached: true,
+  env: { ...process.env, VITE_DEV_AUTH_BYPASS: "true" },
   stdio: ["ignore", "pipe", "pipe"],
 });
 const logs = [];
@@ -123,14 +125,16 @@ try {
     const path = new URL(route.request().url()).pathname;
     const body = path === "/api/v1/flows" ? [flow]
       : path === "/api/v1/runs" ? [run]
-      : path === "/api/v1/schedules" ? [schedule]
+      : path === "/api/v1/validations" ? []
+      : path === "/api/v1/schedules" || /\/api\/v1\/systems\/[^/]+\/schedules$/.test(path) ? [schedule]
       : path === "/api/v1/settings/environments" ? { environments: flow.environments }
       : path === `/api/v1/runs/${run.id}/evidence` ? evidence
       : {};
     await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(body) });
   });
 
-  const routes = ["/", "/flows/new", `/runs/${run.id}`, "/settings", "/user-settings", "/environments", "/release-review", "/schedules"];
+  const shellRoute = "/systems/checkout";
+  const routes = [shellRoute, "/", "/flows/new", `/runs/${run.id}`, "/settings", "/user-settings", "/environments", "/release-review", "/schedules"];
   const failures = [];
   for (const route of routes) {
     await page.goto(`${baseUrl}${route}`, { waitUntil: "load" });
@@ -140,6 +144,16 @@ try {
         const style = window.getComputedStyle(element);
         if (style.display === "none" || style.visibility === "hidden" || Number(style.opacity) === 0) return null;
         const rect = element.getBoundingClientRect();
+        let current = element.parentElement;
+        let insideHorizontalScroll = false;
+        while (current) {
+          const overflowX = window.getComputedStyle(current).overflowX;
+          if (overflowX === "auto" || overflowX === "scroll") {
+            insideHorizontalScroll = true;
+            break;
+          }
+          current = current.parentElement;
+        }
         return {
           tag: element.tagName.toLowerCase(),
           className: typeof element.className === "string" ? element.className : "",
@@ -147,8 +161,9 @@ try {
           left: Math.round(rect.left),
           right: Math.round(rect.right),
           width: Math.round(rect.width),
+          insideHorizontalScroll,
         };
-      }).filter((item) => item && (item.right > window.innerWidth + 1 || item.left < -1)).slice(0, 8);
+      }).filter((item) => item && !item.insideHorizontalScroll && (item.right > window.innerWidth + 1 || item.left < -1)).slice(0, 8);
       return {
         route: location.pathname,
         innerWidth: window.innerWidth,
@@ -157,16 +172,28 @@ try {
         overflowing,
       };
     });
-    await page.screenshot({ path: join(screenshotDir, `${route.replaceAll("/", "_") || "home"}.png`), fullPage: true });
-    if (route === "/") {
+    const screenshotName = route === shellRoute ? "shell.png" : `${route.replaceAll("/", "_") || "home"}.png`;
+    const screenshotPath = join(screenshotDir, screenshotName);
+    await page.screenshot({ path: screenshotPath, fullPage: true });
+    if (route === shellRoute) {
       await mkdir(join(appRoot, "screenshots", "app-shell"), { recursive: true });
-      await copyFile(join(screenshotDir, "_.png"), appShellScreenshot);
+      await copyFile(screenshotPath, appShellScreenshot);
     }
     console.log(JSON.stringify(metrics));
     if (metrics.docScrollWidth > metrics.innerWidth + 1 || metrics.bodyScrollWidth > metrics.innerWidth + 1 || metrics.overflowing.length) {
       failures.push(metrics);
     }
   }
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(`${baseUrl}${shellRoute}`, { waitUntil: "load" });
+  await page.waitForTimeout(300);
+  await page.evaluate(() => {
+    document.querySelectorAll("*").forEach((element) => {
+      if (window.getComputedStyle(element).position === "fixed") element.remove();
+    });
+  });
+  await mkdir(join(appRoot, "screenshots", "app-shell"), { recursive: true });
+  await page.screenshot({ path: appShellDesktopScreenshot, fullPage: false });
   await browser.close();
   if (failures.length > 0) {
     console.error(JSON.stringify({ failures }, null, 2));
@@ -174,6 +201,9 @@ try {
   } else {
     console.log(`MOBILE_OVERFLOW_OK screenshots=${screenshotDir}`);
   }
+} catch (error) {
+  console.error(error instanceof Error ? error.message : String(error));
+  process.exitCode = 1;
 } finally {
   await stopServer();
   if (process.exitCode) console.error(logs.join(""));
