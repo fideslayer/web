@@ -100,7 +100,7 @@ const evidence = {
   manager: { current: null, last_result: null },
 };
 
-const server = spawn("pnpm", ["--dir", "apps/web", "dev", "--host", "127.0.0.1", "--port", String(port)], {
+const server = spawn("pnpm", ["dev", "--host", "127.0.0.1", "--port", String(port)], {
   cwd: repoRoot,
   detached: true,
   stdio: ["ignore", "pipe", "pipe"],
