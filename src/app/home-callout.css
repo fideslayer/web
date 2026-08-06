@@ -1,0 +1,21 @@
+.onboarding-home-callout {
+  align-items: center;
+  background: linear-gradient(120deg, color-mix(in srgb, var(--primary) 12%, var(--panel)), var(--panel));
+  border: 1px solid color-mix(in srgb, var(--primary) 45%, var(--border));
+  border-radius: 16px;
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding: 20px 22px;
+}
+
+.onboarding-home-callout h2 {
+  font-size: 20px;
+  margin: 0;
+}
+
+.onboarding-home-callout p:not(.eyebrow) {
+  color: var(--muted);
+  margin: 6px 0 0;
+}

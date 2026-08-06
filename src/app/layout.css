@@ -1,0 +1,39 @@
+
+.onboarding-page {
+  display: grid;
+  gap: 32px;
+  margin: 0 auto;
+  max-width: 1040px;
+  padding: 24px 0 56px;
+}
+
+.onboarding-header {
+  align-items: start;
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+}
+
+.onboarding-header h1 {
+  font-size: clamp(30px, 5vw, 56px);
+  letter-spacing: -0.05em;
+  line-height: 1.02;
+  margin: 0;
+  max-width: 720px;
+}
+
+.onboarding-description {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.6;
+  margin: 16px 0 0;
+  max-width: 680px;
+}
+
+.onboarding-back-link {
+  color: var(--muted);
+  flex: 0 0 auto;
+  font-size: 13px;
+  font-weight: 700;
+  padding-top: 8px;
+}

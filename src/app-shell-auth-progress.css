@@ -1,0 +1,35 @@
+.auth-actions {
+  margin-top: 24px;
+}
+.auth-progress {
+  align-items: center;
+  color: var(--muted-dim);
+  display: flex;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+}
+.auth-progress-step {
+  align-items: center;
+  display: inline-flex;
+  gap: 6px;
+  white-space: nowrap;
+}
+.auth-progress-step::first-letter {
+  color: var(--muted);
+}
+.auth-progress-step span {
+  color: inherit;
+}
+.auth-progress-step.is-complete,
+.auth-progress-step.is-active {
+  color: var(--primary-hover);
+}
+.auth-progress-line {
+  background: var(--border);
+  flex: 1;
+  height: 1px;
+  margin: 0 12px;
+}

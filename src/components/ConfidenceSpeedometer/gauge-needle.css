@@ -1,0 +1,49 @@
+
+.confidence-gauge-needle {
+  background: linear-gradient(180deg, #fff, var(--link));
+  border-radius: 999px;
+  bottom: 106px;
+  box-shadow: 0 0 16px rgba(125, 179, 255, 0.55);
+  height: 185px;
+  left: 50%;
+  position: absolute;
+  transform: translateX(-50%) rotate(55deg);
+  transform-origin: 50% 100%;
+  width: 6px;
+}
+
+.confidence-gauge-hub {
+  background: var(--panel-raised);
+  border: 7px solid var(--text);
+  border-radius: 999px;
+  bottom: 80px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.42);
+  height: 58px;
+  left: 50%;
+  position: absolute;
+  transform: translateX(-50%);
+  width: 58px;
+}
+
+.confidence-gauge-score {
+  bottom: 8px;
+  left: 0;
+  position: absolute;
+  right: 0;
+  text-align: center;
+}
+
+.confidence-gauge-score strong {
+  display: block;
+  font-size: 56px;
+  letter-spacing: -0.07em;
+  line-height: 0.9;
+}
+
+.confidence-gauge-score span {
+  color: var(--success-text);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

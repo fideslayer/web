@@ -1,0 +1,21 @@
+@import "./app-shell.css";
+@import "./report-detail.css";
+@import "./schedule-run-setup.css";
+@import "./components/ReportTemplateEditor/report-template-editor.css";
+
+h1 {
+  font-size: 20px;
+  margin: 0 0 4px;
+}
+h2 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 20px 0 8px;
+}
+.brand-link {
+  color: inherit;
+  display: block;
+  text-decoration: none;
+}

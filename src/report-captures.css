@@ -1,0 +1,53 @@
+.capture-state {
+  border-radius: 8px;
+  font-size: 13px;
+  margin: 0 0 8px;
+  max-width: 760px;
+  padding: 10px 12px;
+}
+.capture-state.ready {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+.capture-state.missing {
+  background: var(--danger-bg);
+  color: var(--danger-soft-text);
+}
+.capture-list {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  max-width: 760px;
+  padding: 0;
+}
+.capture-item {
+  align-items: center;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 10px 12px;
+}
+.capture-item.ready {
+  border-color: var(--success-border);
+}
+.capture-item.missing {
+  border-color: var(--danger-border);
+}
+.capture-item strong,
+.capture-item small {
+  display: block;
+}
+.capture-item small,
+.capture-item em {
+  color: var(--muted);
+  font-size: 12px;
+  font-style: normal;
+}
+.capture-item a {
+  color: var(--link);
+  font-size: 13px;
+}

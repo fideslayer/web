@@ -1,0 +1,13 @@
+
+@media (max-width: 980px) {
+  .confidence-speedometer-stage,
+  .confidence-band-list {
+    grid-template-columns: 1fr;
+  }
+
+  .confidence-speedometer-header,
+  .confidence-speedometer-callout {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

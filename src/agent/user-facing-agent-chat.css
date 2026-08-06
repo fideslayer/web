@@ -1,0 +1,80 @@
+
+.user-facing-agent-chat {
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--border) 82%, white 8%);
+  border-radius: 14px;
+  box-shadow: 0 16px 34px color-mix(in srgb, var(--shadow) 65%, transparent);
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.user-facing-agent-chat::before {
+  background: linear-gradient(90deg, var(--primary), color-mix(in srgb, var(--primary) 20%, transparent));
+  content: "";
+  height: 2px;
+  inset: 0 0 auto;
+  opacity: 0.8;
+  position: absolute;
+  z-index: 1;
+}
+
+.user-facing-agent-chat .copilotKitChat {
+  background: var(--surface);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.user-facing-agent-chat [data-testid="copilot-welcome-screen"] {
+  background: var(--surface);
+  color: var(--text);
+  min-height: 0;
+}
+
+.user-facing-agent-chat [data-testid="copilot-welcome-screen"] * {
+  background-color: transparent;
+}
+
+.user-facing-agent-chat [data-testid="copilot-welcome-screen"] h1 {
+  color: var(--text);
+}
+
+.user-facing-agent-chat [data-testid="copilot-welcome-screen"] > div > div:last-child {
+  color: var(--muted);
+}
+
+.user-facing-agent-chat [data-testid="copilot-welcome-screen"] > div {
+  height: 100%;
+}
+
+.user-facing-agent-chat [data-testid="copilot-chat-input"] {
+  margin-top: auto;
+}
+
+.user-facing-agent-chat [data-testid="copilot-add-menu-button"] {
+  display: none;
+}
+
+:root[data-theme="dark"] .user-facing-agent-chat .copilotKitInput {
+  background: var(--panel-raised) !important;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 24%);
+  color: var(--text);
+}
+
+:root[data-theme="dark"] .user-facing-agent-chat textarea {
+  color: var(--text);
+}
+
+:root[data-theme="dark"] .user-facing-agent-chat textarea::placeholder {
+  color: var(--muted);
+}
+
+:root[data-theme="dark"] .user-facing-agent-chat [data-testid="copilot-send-button"] {
+  background: var(--text);
+  color: var(--app-bg);
+}

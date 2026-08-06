@@ -1,0 +1,28 @@
+
+.onboarding-choice-action:hover,
+.onboarding-choice-action:focus-visible {
+  border-color: var(--primary);
+  text-decoration: none;
+}
+
+.onboarding-choice-action-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.onboarding-note {
+  align-items: start;
+  color: var(--muted);
+  display: flex;
+  font-size: 13px;
+  gap: 10px;
+  line-height: 1.5;
+  margin: 0;
+  max-width: 720px;
+}
+
+.onboarding-note span {
+  color: var(--primary);
+  flex: 0 0 auto;
+}

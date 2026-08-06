@@ -1,0 +1,48 @@
+
+.confidence-speedometer-gauge-card {
+  background:
+    radial-gradient(circle at 50% 62%, rgba(53, 99, 233, 0.18), transparent 35%),
+    linear-gradient(135deg, var(--panel-raised), var(--app-bg));
+  min-height: 450px;
+  overflow: hidden;
+  padding: 18px;
+}
+
+.confidence-speedometer-card-head {
+  align-items: flex-start;
+  display: flex;
+  gap: 18px;
+  justify-content: space-between;
+}
+
+.confidence-speedometer-card-head span,
+.confidence-context-card h3 {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.confidence-speedometer-card-head strong {
+  display: block;
+  font-size: 18px;
+  margin-top: 3px;
+}
+
+.confidence-speedometer-delta {
+  background: var(--success-bg);
+  border: 1px solid var(--success-border);
+  border-radius: 999px;
+  color: var(--success-text) !important;
+  padding: 7px 10px;
+  text-transform: none !important;
+  white-space: nowrap;
+}
+
+.confidence-gauge {
+  height: 296px;
+  margin: 18px auto 0;
+  max-width: 520px;
+  position: relative;
+}
