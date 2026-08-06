@@ -7,6 +7,9 @@ rules:
   - pattern: "**/*.ts"
     warn: 150
     error: 150
+  - pattern: "**/*.css"
+    warn: 100
+    error: 100
 
 exclude:
   - "dist/**"

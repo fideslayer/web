@@ -1,0 +1,25 @@
+.timeline-list {
+  display: grid;
+  gap: 8px;
+  list-style-position: inside;
+  margin: 0;
+  max-width: 760px;
+  padding: 0;
+}
+.timeline-list li {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+}
+.timeline-list span,
+.timeline-list small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.timeline-list a {
+  color: var(--link);
+  font-size: 13px;
+}

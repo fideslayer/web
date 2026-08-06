@@ -1,0 +1,20 @@
+@media (max-width: 760px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  aside {
+    border-bottom: 1px solid var(--border);
+    border-right: 0;
+  }
+
+  main {
+    overflow-y: visible;
+    padding: 20px;
+  }
+}
+
+.empty,
+.muted {
+  color: var(--muted-dim);
+}

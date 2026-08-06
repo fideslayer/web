@@ -1,0 +1,14 @@
+
+@media (max-width: 720px) {
+  .user-facing-agent {
+    gap: 12px;
+  }
+
+  .user-facing-agent-chat {
+    min-height: 0;
+  }
+
+  .user-facing-agent-chat .copilotKitChat {
+    min-height: 0;
+  }
+}

@@ -1,0 +1,44 @@
+@media (max-width: 760px) {
+  .layout {
+    grid-template-areas:
+      "navbar"
+      "aside"
+      "main";
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+  .layout--assistant {
+    grid-template-areas:
+      "navbar"
+      "main";
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  aside {
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .top-navbar {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 12px 16px;
+  }
+  .navbar-context {
+    order: 3;
+    width: 100%;
+  }
+  .primary-nav {
+    order: 4;
+    width: 100%;
+  }
+  .auth-screen {
+    align-items: flex-start;
+    padding: 16px;
+  }
+  .auth-card {
+    margin-top: 8vh;
+    padding: 28px 22px;
+  }
+}

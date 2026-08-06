@@ -1,0 +1,21 @@
+.release-side-rail > section {
+  padding: 1rem;
+}
+.question-card {
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  border-radius: 18px;
+  margin-top: 0.75rem;
+  padding: 1rem;
+}
+.question-card h3 {
+  margin: 0 0 0.35rem;
+}
+.question-card button {
+  margin-right: 0.5rem;
+}
+.evidence-bundle-card ul {
+  line-height: 1.8;
+  margin: 0.5rem 0;
+  padding-left: 1.2rem;
+}

@@ -17,6 +17,9 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Install linecheck
+        run: cargo install linecheck --locked
+
       - name: Enable Corepack
         run: corepack enable
 
@@ -31,6 +34,9 @@ jobs:
 
       - name: Install Playwright Chromium
         run: pnpm exec playwright install chromium
+
+      - name: Check CSS line limits
+        run: linecheck $(git ls-files '*.css')
 
       - name: Validate component screenshots exist
         run: pnpm screenshots:components:check

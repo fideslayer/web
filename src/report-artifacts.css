@@ -1,0 +1,28 @@
+.shots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.shots a {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  text-decoration: none;
+}
+.shots img {
+  width: 260px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--on-primary);
+}
+.files {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.files a {
+  color: var(--link);
+  font-size: 13px;
+}

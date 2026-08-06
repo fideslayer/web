@@ -1,0 +1,40 @@
+
+.confidence-band-list {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 12px;
+}
+
+.confidence-band {
+  background: var(--app-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px;
+}
+
+.confidence-band.active {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+}
+
+.confidence-band strong,
+.confidence-band span {
+  display: block;
+  font-size: 11px;
+}
+
+.confidence-band.active strong {
+  color: var(--success-text);
+}
+
+.confidence-band span {
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.confidence-speedometer-context {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+}

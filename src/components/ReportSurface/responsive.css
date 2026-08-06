@@ -1,0 +1,7 @@
+@media (max-width: 760px) {
+  .decision-hero { flex-direction: column; }
+  .decision-metrics { grid-template-columns: 1fr; }
+  .report-context-grid { grid-template-columns: 1fr; }
+  .evidence-gap-callout { align-items: start; flex-direction: column; }
+  .evidence-gap-callout details { text-align: left; }
+}

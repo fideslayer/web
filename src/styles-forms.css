@@ -1,0 +1,28 @@
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+input,
+textarea {
+  background: var(--app-bg);
+  border: 1px solid var(--control-bg);
+  border-radius: 6px;
+  color: inherit;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 13px;
+}
+button {
+  border: none;
+  border-radius: 6px;
+  padding: 9px 12px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  background: var(--primary);
+  color: var(--on-primary);
+}
+button:disabled {
+  opacity: 0.5;
+}

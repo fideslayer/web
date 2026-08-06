@@ -1,0 +1,53 @@
+.comparison-card,
+.comparison-summary,
+.comparison-changes li {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.comparison-card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.comparison-card.improved {
+  border-color: var(--success-border);
+}
+.comparison-card.regressed {
+  border-color: var(--danger-border-strong);
+}
+.comparison-card span,
+.comparison-card small,
+.comparison-changes span,
+.comparison-link-group {
+  color: var(--muted);
+  font-size: 12px;
+}
+.comparison-grid {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  max-width: 760px;
+}
+.comparison-summary {
+  margin: 0;
+  white-space: pre-wrap;
+}
+.comparison-changes {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  margin: 10px 0;
+  max-width: 760px;
+  padding: 0;
+}
+.comparison-changes li {
+  display: grid;
+  gap: 4px;
+}
+.comparison-link-group {
+  display: flex;
+  gap: 8px;
+}

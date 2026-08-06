@@ -1,0 +1,48 @@
+.detail header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.new-flow-page {
+  max-width: 1040px;
+}
+.page-header {
+  margin-bottom: 24px;
+}
+.page-header h2 {
+  color: var(--text);
+  font-size: 28px;
+  letter-spacing: normal;
+  margin: 0 0 8px;
+  text-transform: none;
+}
+.eyebrow {
+  color: var(--link);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin: 0 0 8px;
+  text-transform: uppercase;
+}
+.section-heading {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+.archive-toggle {
+  align-items: center;
+  color: var(--muted);
+  display: flex;
+  font-size: 12px;
+  gap: 6px;
+}
+.archive-toggle input {
+  accent-color: var(--primary);
+}
+.archived-note {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 12px 0;
+}
