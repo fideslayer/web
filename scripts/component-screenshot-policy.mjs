@@ -17,7 +17,10 @@ const globalVisualPaths = new Set([
   "src/theme.css",
   "src/theme.ts",
 ]);
-const globalScreenshotPaths = new Set(["screenshots/app-shell/navbar-mobile.png"]);
+const globalScreenshotPaths = new Set([
+  "screenshots/app-shell/navbar-desktop.png",
+  "screenshots/app-shell/navbar-mobile.png",
+]);
 
 function normalizePath(path) {
   return path.replaceAll("\\", "/");
