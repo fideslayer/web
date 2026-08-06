@@ -1,7 +1,8 @@
 import type auth0 from "auth0-js";
-import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 import { auth0Config } from "./authConfig";
+import { AuthScreen, logAuth0Error } from "./passwordlessUi";
+import { clearPendingPasswordlessState, readPendingPasswordlessState, savePendingPasswordlessState } from "./passwordlessState";
 
 export type PasswordlessSession = {
   accessToken: string;
@@ -10,10 +11,15 @@ export type PasswordlessSession = {
 };
 
 export function PasswordlessSignIn({ onAuthenticated }: { onAuthenticated: (session: PasswordlessSession) => void }) {
-  const [email, setEmail] = useState("");
-  const [codeSent, setCodeSent] = useState(false);
+  const [email, setEmail] = useState(() => readPendingPasswordlessState()?.email ?? "");
+  const [codeSent, setCodeSent] = useState(() => readPendingPasswordlessState()?.codeSent ?? false);
   const [status, setStatus] = useState<string | null>(null);
   const [webAuth, setWebAuth] = useState<auth0.WebAuth | null>(null);
+
+  useEffect(() => {
+    if (!email || !codeSent) return;
+    savePendingPasswordlessState({ email, codeSent });
+  }, [codeSent, email]);
 
   useEffect(() => {
     let active = true;
@@ -48,9 +54,14 @@ export function PasswordlessSignIn({ onAuthenticated }: { onAuthenticated: (sess
       }
       if (!result?.accessToken) return;
       window.history.replaceState({}, document.title, window.location.pathname);
-      onAuthenticated({ accessToken: result.accessToken, email: result.idTokenPayload?.email, name: result.idTokenPayload?.name });
+      completeAuthentication({ accessToken: result.accessToken, email: result.idTokenPayload?.email, name: result.idTokenPayload?.name });
     });
   }, [onAuthenticated, webAuth]);
+
+  const completeAuthentication = (session: PasswordlessSession) => {
+    clearPendingPasswordlessState();
+    onAuthenticated(session);
+  };
 
   return (
     <AuthScreen
@@ -95,7 +106,7 @@ export function PasswordlessSignIn({ onAuthenticated }: { onAuthenticated: (sess
                 setStatus("Auth0 returned no access token. Please request a new code.");
                 return;
               }
-              onAuthenticated({
+              completeAuthentication({
                 accessToken: result.accessToken,
                 email: result.idTokenPayload?.email,
                 name: result.idTokenPayload?.name,
@@ -118,33 +129,22 @@ export function PasswordlessSignIn({ onAuthenticated }: { onAuthenticated: (sess
           <>
             <label htmlFor="passwordless-code">Verification code</label>
             <input id="passwordless-code" name="code" inputMode="numeric" required />
+            <button
+              type="button"
+              onClick={() => {
+                clearPendingPasswordlessState();
+                setEmail("");
+                setCodeSent(false);
+                setStatus(null);
+              }}
+            >
+              Use a different email
+            </button>
           </>
         ) : null}
         <button type="submit">{codeSent ? "Verify code" : "Send code"}</button>
         {status ? <p role="status">{status}</p> : null}
       </form>
     </AuthScreen>
-  );
-}
-function logAuth0Error(label: string, error: { code?: string; description?: string; name?: string; requestId?: string; statusCode?: number }) {
-  console.error(`[auth0-passwordless] ${label}`, {
-    code: error.code,
-    description: error.description,
-    name: error.name,
-    requestId: (error as unknown as { requestId?: string }).requestId,
-    statusCode: error.statusCode,
-  });
-}
-
-function AuthScreen({ children, detail, title }: { children?: ReactNode; detail: string; title: string }) {
-  return (
-    <main className="auth-screen" aria-labelledby="auth-screen-title">
-      <section className="auth-card">
-        <p className="eyebrow">Secure access</p>
-        <h1 id="auth-screen-title">{title}</h1>
-        <p className="muted">{detail}</p>
-        {children ? <div className="auth-actions">{children}</div> : null}
-      </section>
-    </main>
   );
 }
