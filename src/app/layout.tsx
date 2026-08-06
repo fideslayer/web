@@ -1,5 +1,6 @@
 import { Link, Outlet, useMatch } from "react-router-dom";
 import { UserFacingAgent } from "../agent/user-facing-agent";
+import { useAuthSession } from "../auth/auth-session-context";
 import { useTranslation } from "../i18n";
 import { AppStateProvider, useAppState } from "./state";
 import { APP_PATHS } from "./paths";
@@ -28,6 +29,7 @@ function AppShell() {
   const isConfidenceSpeedometerPage = Boolean(useMatch(APP_PATHS.confidenceSpeedometer));
   const isSchedulesPage = Boolean(useMatch("/systems/:systemId/schedules"));
   const { t } = useTranslation();
+  const authSession = useAuthSession();
 
   return (
     <div className="layout">
@@ -53,6 +55,14 @@ function AppShell() {
           <Link to={APP_PATHS.releaseReview} className={`settings-link ${isReleaseReviewPage ? "active" : ""}`}>{t("app.layout.validationReview")}</Link>
           <Link to={APP_PATHS.confidenceSpeedometer} className={`settings-link ${isConfidenceSpeedometerPage ? "active" : ""}`}>{t("app.layout.confidenceSpeedometer")}</Link>
         </div>
+        {authSession ? (
+          <div className="navbar-session">
+            <span className="navbar-session-email">{authSession.email}</span>
+            <button className="navbar-session-signout" onClick={authSession.onSignOut}>
+              {t("app.auth.signOut")}
+            </button>
+          </div>
+        ) : null}
         <details className="profile-menu">
           <summary className="profile-trigger" aria-label={t("app.layout.profileAria")}>
             <span className="profile-avatar" aria-hidden="true">O</span>

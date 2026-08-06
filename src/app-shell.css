@@ -88,6 +88,34 @@ textarea {
 .navbar-context strong {
   color: var(--text);
 }
+.navbar-session {
+  align-items: center;
+  display: flex;
+  flex: 0 1 auto;
+  gap: 8px;
+  margin-inline-start: auto;
+  min-width: 0;
+}
+.navbar-session-email {
+  color: var(--muted);
+  font-size: 12px;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.navbar-session-signout {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+  padding: 6px 9px;
+  white-space: nowrap;
+}
+.navbar-session-signout:hover {
+  background: var(--hover-bg);
+  color: var(--text);
+}
 .profile-menu {
   justify-self: end;
   margin-inline-start: auto;
@@ -163,20 +191,6 @@ main {
 .secondary-button {
   background: var(--control-bg);
   color: var(--text);
-}
-.auth-session {
-  align-items: center;
-  background: var(--panel-bg);
-  border-bottom: 1px solid var(--border);
-  color: var(--muted);
-  display: flex;
-  font-size: 12px;
-  gap: 12px;
-  justify-content: flex-end;
-  padding: 8px 16px;
-}
-.auth-session button {
-  padding: 6px 10px;
 }
 .auth-screen {
   align-items: center;
@@ -283,47 +297,12 @@ main {
   color: var(--muted);
   cursor: not-allowed;
 }
-.auth-code-inputs {
-  display: grid;
-  gap: 8px;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-}
-.auth-code-inputs input {
+.auth-field input[name="code"] {
   font-size: 24px;
   font-variant-numeric: tabular-nums;
   font-weight: 700;
-  min-height: 52px;
-  padding: 8px 4px;
-  text-align: center;
-}
-.auth-email-link {
-  color: var(--link);
-  font-size: 14px;
-  font-weight: 700;
-  overflow-wrap: anywhere;
-  text-decoration: none;
-}
-.auth-email-link:hover {
-  text-decoration: underline;
-}
-.auth-email-summary {
-  background: var(--control-bg);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  display: grid;
-  gap: 5px;
-  padding: 12px 14px;
-}
-.auth-summary-label {
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.auth-email-summary strong {
-  font-size: 14px;
-  overflow-wrap: anywhere;
+  letter-spacing: 0.42em;
+  padding-inline-start: 16px;
 }
 .auth-hint {
   color: var(--muted);

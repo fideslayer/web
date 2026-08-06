@@ -14,6 +14,7 @@ import {
 import { PasswordlessSignIn } from "./auth/PasswordlessSignIn";
 import { AuthScreen } from "./auth/AuthScreen";
 import { clearPasswordlessSession, readPasswordlessSession, type PasswordlessSession } from "./auth/passwordlessSession";
+import { AuthSessionProvider } from "./auth/auth-session-context";
 import {
   auth0Config,
   authorizationParams,
@@ -68,6 +69,16 @@ function AuthenticatedApp() {
     setPasswordlessSession(session);
     publishSharedSession(session);
   }, []);
+
+  const handleSignOut = useCallback(() => {
+    if (passwordlessSession) {
+      clearPasswordlessSession();
+      clearSharedSession();
+      setPasswordlessSession(null);
+      return;
+    }
+    void logout({ logoutParams: { returnTo: window.location.origin } });
+  }, [logout, passwordlessSession]);
 
   useEffect(() => {
     if (!auth0Config || passwordlessSession || window.location.hash.includes("access_token")) return;
@@ -140,26 +151,14 @@ function AuthenticatedApp() {
 
   return (
     <>
-      <div className="auth-session" aria-label="Authenticated session">
-        <span>{passwordlessSession?.email ?? passwordlessSession?.name ?? user?.email ?? user?.name ?? "Signed in"}</span>
-        <button
-          className="secondary-button"
-          onClick={() => {
-            if (passwordlessSession) {
-              clearPasswordlessSession();
-              clearSharedSession();
-              setPasswordlessSession(null);
-              return;
-            }
-            void logout({ logoutParams: { returnTo: window.location.origin } });
-          }}
-        >
-          Sign out
-        </button>
-      </div>
-      <AgentRuntimeProvider token={agentToken}>
-        <RouterProvider router={router} />
-      </AgentRuntimeProvider>
+      <AuthSessionProvider
+        email={passwordlessSession?.email ?? passwordlessSession?.name ?? user?.email ?? user?.name ?? "Signed in"}
+        onSignOut={handleSignOut}
+      >
+        <AgentRuntimeProvider token={agentToken}>
+          <RouterProvider router={router} />
+        </AgentRuntimeProvider>
+      </AuthSessionProvider>
     </>
   );
 }
