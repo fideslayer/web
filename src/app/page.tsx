@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { ChangeCoverageBoard } from "../components/ChangeCoverageBoard";
 import type { Flow } from "../api";
 import type { EnvironmentPromptDraft } from "../components/RunSetupPage/runEnvironment";
@@ -11,6 +11,7 @@ import type { SystemOverviewCard } from "../components/SystemOverviewDashboard";
 import { APP_PATHS } from "./paths";
 import { useAppState } from "./state";
 import { useTranslation } from "../i18n";
+import "./onboarding.css";
 
 const emptySystemDraft: SystemCreateDraft = { systemName: "" };
 
@@ -62,6 +63,16 @@ export function HomePage() {
   if (!activeSystemId) {
     return (
       <>
+        <div className="onboarding-home-callout">
+          <div>
+            <p className="eyebrow">{t("onboarding.eyebrow")}</p>
+            <h2>{t("onboarding.title")}</h2>
+            <p>{t("onboarding.description")}</p>
+          </div>
+          <Link className="onboarding-choice-action onboarding-choice-action-primary" to={APP_PATHS.onboarding}>
+            {t("app.layout.getStarted")}
+          </Link>
+        </div>
         <SystemOverviewDashboard
           cards={systemCards}
           environmentsPath={APP_PATHS.environments}
