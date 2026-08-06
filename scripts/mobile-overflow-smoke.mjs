@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { copyFile, mkdir, mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,9 +10,10 @@ const repoRoot = fileURLToPath(new URL("../../..", import.meta.url));
 const appRoot = fileURLToPath(new URL("..", import.meta.url));
 const port = 5187;
 const baseUrl = `http://127.0.0.1:${port}`;
+const screenshotTheme = process.env.SCREENSHOT_THEME === "light" ? "light" : "dark";
 const screenshotDir = await mkdtemp(join(tmpdir(), "fideslayer-mobile-overflow-"));
-const appShellScreenshot = join(appRoot, "screenshots", "app-shell", "navbar-mobile.png");
-const appShellDesktopScreenshot = join(appRoot, "screenshots", "app-shell", "navbar-desktop.png");
+const agentScreenshot = join(appRoot, "src", "agent", "screenshots", screenshotTheme === "dark" ? "agent-mobile.png" : `agent-mobile-${screenshotTheme}.png`);
+const agentDesktopScreenshot = join(appRoot, "src", "agent", "screenshots", screenshotTheme === "dark" ? "agent-desktop.png" : `agent-desktop-${screenshotTheme}.png`);
 const longToken = "super-long-unbroken-mobile-overflow-regression-token-".repeat(10);
 
 const flow = {
@@ -104,7 +105,7 @@ const evidence = {
 const server = spawn("pnpm", ["dev", "--host", "127.0.0.1", "--port", String(port)], {
   cwd: appRoot,
   detached: true,
-  env: { ...process.env, VITE_DEV_AUTH_BYPASS: "true" },
+  env: { ...process.env, VITE_DEV_AUTH_BYPASS: "true", VITE_SCREENSHOT_MODE: "false" },
   stdio: ["ignore", "pipe", "pipe"],
 });
 const logs = [];
@@ -115,12 +116,13 @@ try {
   await waitForServer();
   const browser = await chromium.launch({ headless: true });
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true });
-  await page.addInitScript(() => {
+  await page.addInitScript((theme) => {
+    localStorage.setItem("fideslayer:web:theme", theme);
     sessionStorage.setItem(
       "fideslayer.passwordless.session",
       JSON.stringify({ accessToken: "screenshot-test-token", email: "screenshot@example.com", expiresAt: Date.now() + 3_600_000 }),
     );
-  });
+  }, screenshotTheme);
   await page.route("**/api/**", async (route) => {
     const path = new URL(route.request().url()).pathname;
     const body = path === "/api/v1/flows" ? [flow]
@@ -138,7 +140,12 @@ try {
   const failures = [];
   for (const route of routes) {
     await page.goto(`${baseUrl}${route}`, { waitUntil: "load" });
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(700);
+    await page.evaluate(() => {
+      document.querySelectorAll("*").forEach((element) => {
+        if (window.getComputedStyle(element).position === "fixed") element.remove();
+      });
+    });
     const metrics = await page.evaluate(() => {
       const overflowing = Array.from(document.querySelectorAll("*")).map((element) => {
         const style = window.getComputedStyle(element);
@@ -167,8 +174,14 @@ try {
       return {
         route: location.pathname,
         innerWidth: window.innerWidth,
+        innerHeight: window.innerHeight,
         docScrollWidth: document.documentElement.scrollWidth,
         bodyScrollWidth: document.body.scrollWidth,
+        agentSidebarBottom: Math.round(document.querySelector(".agent-sidebar")?.getBoundingClientRect().bottom ?? 0),
+        agentChatInputBottom: Math.round(document.querySelector(".user-facing-agent-chat [data-testid=\"copilot-chat-input\"]")?.getBoundingClientRect().bottom ?? 0),
+        agentChatBottom: Math.round(document.querySelector(".user-facing-agent-chat")?.getBoundingClientRect().bottom ?? 0),
+        agentAddButtonVisible: Boolean(document.querySelector(".user-facing-agent-chat [data-testid=\"copilot-add-menu-button\"]")?.getBoundingClientRect().width),
+        theme: document.documentElement.dataset.theme,
         overflowing,
       };
     });
@@ -176,24 +189,24 @@ try {
     const screenshotPath = join(screenshotDir, screenshotName);
     await page.screenshot({ path: screenshotPath, fullPage: true });
     if (route === shellRoute) {
-      await mkdir(join(appRoot, "screenshots", "app-shell"), { recursive: true });
-      await copyFile(screenshotPath, appShellScreenshot);
+      const agentBounds = await page.locator(".agent-sidebar").boundingBox();
+      await page.screenshot({ path: agentScreenshot, clip: agentBounds });
     }
     console.log(JSON.stringify(metrics));
-    if (metrics.docScrollWidth > metrics.innerWidth + 1 || metrics.bodyScrollWidth > metrics.innerWidth + 1 || metrics.overflowing.length) {
+    if (metrics.docScrollWidth > metrics.innerWidth + 1 || metrics.bodyScrollWidth > metrics.innerWidth + 1 || metrics.agentSidebarBottom > metrics.innerHeight + 1 || metrics.agentAddButtonVisible || (metrics.agentChatInputBottom > 0 && metrics.agentChatInputBottom < metrics.agentChatBottom - 100) || metrics.theme !== screenshotTheme || metrics.overflowing.length) {
       failures.push(metrics);
     }
   }
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto(`${baseUrl}${shellRoute}`, { waitUntil: "load" });
-  await page.waitForTimeout(300);
+  await page.waitForTimeout(700);
   await page.evaluate(() => {
     document.querySelectorAll("*").forEach((element) => {
       if (window.getComputedStyle(element).position === "fixed") element.remove();
     });
   });
-  await mkdir(join(appRoot, "screenshots", "app-shell"), { recursive: true });
-  await page.screenshot({ path: appShellDesktopScreenshot, fullPage: false });
+  const agentDesktopBounds = await page.locator(".agent-sidebar").boundingBox();
+  await page.screenshot({ path: agentDesktopScreenshot, clip: agentDesktopBounds });
   await browser.close();
   if (failures.length > 0) {
     console.error(JSON.stringify({ failures }, null, 2));
