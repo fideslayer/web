@@ -4,23 +4,8 @@ set -eu
 printf '%s\n' 'Running i18n catalog validation...'
 pnpm validate:i18n
 
-printf '%s\n' 'Running ESLint on pushed source files...'
-while read -r local_ref local_sha remote_ref remote_sha; do
-  if [ "$remote_sha" = "0000000000000000000000000000000000000000" ]; then
-    lint_range="$local_sha^ $local_sha"
-  else
-    lint_range="$remote_sha...$local_sha"
-  fi
-
-  lint_files=$(git diff --name-only $lint_range -- \
-    '*.js' '*.mjs' '*.ts' '*.tsx' '*.jsx')
-  if [ -n "$lint_files" ]; then
-    # shellcheck disable=SC2086
-    pnpm exec eslint $lint_files
-  else
-    printf '%s\n' 'No JavaScript/TypeScript files changed in the pushed commits.'
-  fi
-done
+printf '%s\n' 'Running lint-staged...'
+pnpm exec lint-staged --diff=origin/main...HEAD
 
 printf '%s\n' 'Running production build...'
 pnpm build
