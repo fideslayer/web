@@ -27,16 +27,11 @@ main {
   width: 100%;
 }
 .auth-brand {
-  align-items: center;
-  background: var(--primary);
+  display: block;
   border-radius: 12px;
-  color: var(--on-primary);
-  display: flex;
-  font-size: 18px;
-  font-weight: 800;
   height: 36px;
-  justify-content: center;
   margin-bottom: 18px;
+  object-fit: cover;
   width: 36px;
 }
 .auth-card .eyebrow {

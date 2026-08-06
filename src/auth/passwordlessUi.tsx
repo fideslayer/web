@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
+import placeholderIconUrl from "../../assets/logos/fideslayer-placeholder.svg";
 
 export function AuthScreen({ children, detail, title }: { children?: ReactNode; detail: string; title: string }) {
   return (
     <main className="auth-screen" aria-labelledby="auth-screen-title">
       <section className="auth-card">
-        <div className="auth-brand" aria-hidden="true">F</div>
+        <img src={placeholderIconUrl} alt="" className="auth-brand" aria-hidden="true" />
         <p className="eyebrow">FidesLayer · Secure access</p>
         <h1 id="auth-screen-title">{title}</h1>
         <p className="muted">{detail}</p>
