@@ -49,6 +49,15 @@ const ENGLISH_TRANSLATIONS = {
   "app.settings.user.debugging.description": "Developer-only visibility for runtime internals.",
   "app.settings.user.debugging.title": "Debugging",
   "app.settings.userSettings": "User settings",
+  "app.settings.account.deleteTitle": "Delete account",
+  "app.settings.account.deleteDescription": "Permanently delete your FidesLayer data and Auth0 account. This cannot be undone.",
+  "app.settings.account.deleteAction": "Delete my account",
+  "app.settings.account.deleteConfirmTitle": "Are you sure you want to delete your account?",
+  "app.settings.account.deleteConfirmDescription": "All account access and saved workspace data will be permanently deleted.",
+  "app.settings.account.confirmDelete": "Permanently delete account",
+  "app.settings.account.cancel": "Cancel",
+  "app.settings.account.deleting": "Deleting account…",
+  "app.settings.account.deleteError": "We could not delete your account. Please try again.",
   "app.theme.dark": "Dark",
   "app.theme.groupAria": "Choose color theme",
   "app.theme.label": "Theme",
@@ -58,7 +67,7 @@ const ENGLISH_TRANSLATIONS = {
 
 export type TranslationKey = keyof typeof ENGLISH_TRANSLATIONS | AdditionalTranslationKey | WorkflowTranslationKey | SetupDescriptionTranslationKey | OnboardingTranslationKey;
 
-export const TRANSLATIONS: Record<Locale, Record<TranslationKey, string>> = {
+export const TRANSLATIONS: Record<Locale, Partial<Record<TranslationKey, string>>> = {
   en: { ...ENGLISH_TRANSLATIONS, ...ADDITIONAL_TRANSLATIONS.en, ...WORKFLOW_TRANSLATIONS.en, ...SETUP_DESCRIPTION_TRANSLATIONS.en, ...ONBOARDING_TRANSLATIONS.en },
   es: {
     ...ADDITIONAL_TRANSLATIONS.es, ...WORKFLOW_TRANSLATIONS.es, ...SETUP_DESCRIPTION_TRANSLATIONS.es, ...ONBOARDING_TRANSLATIONS.es, "app.auth.checkingSession.detail": "Preparando acceso seguro a FidesLayer.", "app.auth.checkingSession.title": "Verificando tu sesión", "app.auth.config.detail": "Configura {missing} antes de servir la interfaz protegida del producto.", "app.auth.config.title": "Se requiere configuración de Auth0", "app.auth.error.title": "Falló la autenticación", "app.auth.signIn.action": "Continuar con Auth0", "app.auth.signIn.detail": "Usa tu cuenta de Auth0 para acceder a flujos, ejecuciones, evidencia y ajustes del workspace.", "app.auth.signIn.title": "Inicia sesión en FidesLayer", "app.auth.signedIn": "Sesión iniciada", "app.auth.signOut": "Cerrar sesión", "app.auth.surface": "Acceso seguro", "app.layout.activeSystem": "Sistema activo", "app.layout.confidenceSpeedometer": "Velocímetro de confianza", "app.layout.newFlow": "+ Nuevo flujo", "app.layout.profile": "Perfil", "app.layout.profileAria": "Abrir menú de perfil", "app.layout.selectSystem": "Selecciona un sistema", "app.layout.systemFlows": "Flujos del sistema", "app.layout.systemRequired": "Selecciona un sistema en el inicio del workspace antes de crear flujos o revisar ejecuciones.", "app.layout.systemRuns": "Ejecuciones del sistema", "app.layout.systemScheduling": "Programación del sistema", "app.layout.systems": "Sistemas", "app.layout.tag": "Workspace → Sistema → Flujos + Entornos → Ejecuciones", "app.layout.validationReview": "Revisión de validación", "app.layout.workspace": "Workspace", "app.layout.workspaceSettings": "Ajustes del workspace", "app.settings.language.description": "Elige el idioma de la interfaz usado en este navegador.", "app.settings.language.title": "Idioma", "app.settings.language.english": "Inglés", "app.settings.language.hebrew": "Hebreo", "app.settings.language.spanish": "Español", "app.settings.language.groupAria": "Elegir idioma de la interfaz", "app.settings.language.switcherAria": "Idioma de la interfaz", "app.settings.user.description": "Controla preferencias de revisión específicas de este dispositivo solo para tu cuenta.", "app.settings.user.eyebrow": "Ajustes de usuario", "app.settings.user.title": "Preferencias personales", "app.settings.user.appearance.description": "Elige el tema de color usado en FidesLayer en este dispositivo.", "app.settings.user.appearance.title": "Apariencia", "app.settings.user.debugging.description": "Visibilidad de detalles internos de runtime solo para desarrolladores.", "app.settings.user.debugging.title": "Depuración", "app.settings.userSettings": "Ajustes de usuario", "app.theme.dark": "Oscuro", "app.theme.groupAria": "Elegir tema de color", "app.theme.label": "Tema", "app.theme.light": "Claro", "app.theme.switcherAria": "Modo de tema",
