@@ -12,8 +12,8 @@ const port = 5187;
 const baseUrl = `http://127.0.0.1:${port}`;
 const screenshotTheme = process.env.SCREENSHOT_THEME === "light" ? "light" : "dark";
 const screenshotDir = await mkdtemp(join(tmpdir(), "fideslayer-mobile-overflow-"));
-const appShellScreenshot = join(appRoot, "screenshots", "app-shell", screenshotTheme === "dark" ? "navbar-mobile.png" : `navbar-mobile-${screenshotTheme}.png`);
-const appShellDesktopScreenshot = join(appRoot, "screenshots", "app-shell", screenshotTheme === "dark" ? "navbar-desktop.png" : `navbar-desktop-${screenshotTheme}.png`);
+const appShellScreenshot = join(appRoot, "src", "agent", "screenshots", screenshotTheme === "dark" ? "navbar-mobile.png" : `navbar-mobile-${screenshotTheme}.png`);
+const appShellDesktopScreenshot = join(appRoot, "src", "agent", "screenshots", screenshotTheme === "dark" ? "navbar-desktop.png" : `navbar-desktop-${screenshotTheme}.png`);
 const longToken = "super-long-unbroken-mobile-overflow-regression-token-".repeat(10);
 
 const flow = {
