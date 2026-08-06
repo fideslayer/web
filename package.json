@@ -16,6 +16,7 @@
     "screenshots:components": "node scripts/component-screenshots.mjs",
     "screenshots:components:check": "node scripts/component-screenshots.mjs --check",
     "screenshots:components:coverage": "node scripts/component-screenshot-policy.mjs",
+    "screenshots:routes": "node scripts/route-screenshots.mjs",
     "test:routes": "node --test scripts/app-routing-structure.test.mjs",
     "test:auth0": "node --test scripts/auth0-integration.test.mjs",
     "test:screenshot-policy": "node --test scripts/component-screenshot-policy.test.mjs",
