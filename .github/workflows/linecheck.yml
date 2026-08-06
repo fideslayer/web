@@ -35,6 +35,17 @@ jobs:
       - name: Validate component screenshots exist
         run: pnpm screenshots:components:check
 
+      - name: Generate route screenshots
+        run: pnpm screenshots:routes
+
+      - name: Upload route screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fideslayer-route-screenshots-${{ github.sha }}
+          path: src/app/**/screenshots/*.png
+          if-no-files-found: error
+
       - name: Validate mobile overflow smoke
         run: pnpm smoke:mobile-overflow
 

@@ -13,8 +13,15 @@ function read(path) {
 }
 
 function assertFile(path) {
+  // Paths are test-controlled literals resolved under src.
   // eslint-disable-next-line security/detect-non-literal-fs-filename
   assert.doesNotThrow(() => statSync(join(sourceDirectory, path)), `${path} should exist`);
+}
+
+function assertDirectory(path) {
+  // Paths are test-controlled literals resolved under src.
+  // eslint-disable-next-line security/detect-non-literal-fs-filename
+  assert.equal(statSync(join(sourceDirectory, path)).isDirectory(), true, `${path} should be a directory`);
 }
 
 test("app router is isolated in an app folder with route modules", () => {
@@ -33,6 +40,24 @@ test("app router is isolated in an app folder with route modules", () => {
   assert.match(router, /path: "environments"/, "router should expose a dedicated environments route");
   assert.match(router, /path: "systems\/:systemId\/schedules"/, "router should expose schedules under the selected System route");
   assert.doesNotMatch(router, /path: "schedules"/, "router should not expose a global schedules route");
+});
+
+test("every route page owns screenshot and mock directories", () => {
+  const routeDirectories = [
+    "app",
+    "app/flows/new",
+    "app/systems/[systemId]",
+    "app/systems/[systemId]/schedules",
+    "app/runs/[runId]",
+    "app/settings",
+    "app/user-settings",
+    "app/environments",
+    "app/release-review",
+  ];
+  for (const routeDirectory of routeDirectories) {
+    assertDirectory(`${routeDirectory}/screenshots`);
+    assertDirectory(`${routeDirectory}/mocks`);
+  }
 });
 
 test("scheduling is scoped to the selected System instead of global navigation", () => {

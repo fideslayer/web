@@ -2,6 +2,8 @@ import { CopilotKit } from "@copilotkit/react-core/v2";
 import type { ReactNode } from "react";
 import { agentRuntimeUrl } from "./agentRuntime";
 
+const screenshotMode = import.meta.env.VITE_SCREENSHOT_MODE === "true";
+
 export function AgentRuntimeProvider({
   children,
   token,
@@ -9,6 +11,8 @@ export function AgentRuntimeProvider({
   children: ReactNode;
   token: string | null;
 }) {
+  if (screenshotMode) return <>{children}</>;
+
   return (
     <CopilotKit
       headers={token ? { Authorization: `Bearer ${token}` } : {}}

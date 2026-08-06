@@ -1,0 +1,203 @@
+#!/usr/bin/env node
+import { mkdirSync, readFileSync } from "node:fs";
+import { createServer } from "node:http";
+import { spawn } from "node:child_process";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { chromium } from "playwright";
+
+const scriptPath = fileURLToPath(import.meta.url);
+const webRoot = resolve(dirname(scriptPath), "..");
+const baseUrl = "http://127.0.0.1:5173";
+
+const routes = [
+  { path: "/", output: "src/app/screenshots/home.png" },
+  { path: "/flows/new", output: "src/app/flows/new/screenshots/default.png" },
+  { path: "/systems/demo-system", output: "src/app/systems/[systemId]/screenshots/default.png" },
+  { path: "/systems/demo-system/schedules", output: "src/app/systems/[systemId]/schedules/screenshots/default.png" },
+  { path: "/runs/run-demo", output: "src/app/runs/[runId]/screenshots/default.png" },
+  { path: "/settings", output: "src/app/settings/screenshots/default.png" },
+  { path: "/user-settings", output: "src/app/user-settings/screenshots/default.png" },
+  { path: "/environments", output: "src/app/environments/screenshots/default.png" },
+  { path: "/release-review", output: "src/app/release-review/screenshots/default.png" },
+];
+
+const fixtures = {
+  flows: [
+    {
+      id: "flow-demo",
+      system_id: "demo-system",
+      name: "Checkout smoke flow",
+      site_url: "https://example.test",
+      goal: "Verify the checkout experience is ready for release.",
+      auth_hint: "Use the demo account.",
+      success_hint: "The confirmation page is visible.",
+      environments: { staging: { initial_prompt: "Open the checkout page and complete a test purchase.", site_url: "https://staging.example.test", system_name: "demo-system" } },
+      created_at: "2026-01-01T10:00:00Z",
+    },
+  ],
+  runs: [
+    {
+      id: "run-demo",
+      flow_id: "flow-demo",
+      status: "done",
+      confidence: 0.92,
+      agent_result: 0.92,
+      agent_summary: "Checkout completed successfully.",
+      report: "The checkout flow passed and the confirmation page was visible.",
+      report_answers: null,
+      blocked_bucket: null,
+      review_decision: "pass",
+      review_note: "Ready for release.",
+      created_at: "2026-01-01T10:05:00Z",
+      finished_at: "2026-01-01T10:06:00Z",
+      reviewed_at: "2026-01-01T10:07:00Z",
+      archived_at: null,
+      environment_key: "staging",
+    },
+  ],
+  validations: [
+    {
+      id: "validation-demo",
+      change_context: { summary: "Checkout release candidate" },
+      environment_key: "staging",
+      flow_ids: ["flow-demo"],
+      run_ids: ["run-demo"],
+      status: "ready",
+      synthesis: { summary: "The release candidate is ready.", run_report_count: 1, flow_count: 1, conclusions: ["Checkout passed."], blockers: [], gaps: [], open_questions: [] },
+      created_at: "2026-01-01T10:05:00Z",
+      updated_at: "2026-01-01T10:07:00Z",
+    },
+  ],
+  schedules: [
+    {
+      id: "schedule-demo",
+      system_id: "demo-system",
+      flow_id: "flow-demo",
+      flow_version: null,
+      environment_key: "staging",
+      enabled: true,
+      cadence: "weekday_daily",
+      local_time: "09:00",
+      timezone: "UTC",
+      next_run_at: "2026-01-02T09:00:00Z",
+      last_scheduled_run_id: null,
+      last_scheduled_run_status: null,
+      paused_reason: null,
+      last_occurrence: null,
+      created_at: "2026-01-01T10:00:00Z",
+      updated_at: "2026-01-01T10:00:00Z",
+    },
+  ],
+  environmentSettings: {
+    environments: {
+      staging: { initial_prompt: "Open the checkout page and complete a test purchase.", site_url: "https://staging.example.test", system_name: "demo-system" },
+    },
+  },
+};
+
+function startMockServer(port) {
+  const server = createServer((request, response) => {
+    const url = new URL(request.url ?? "/", `http://127.0.0.1:${port}`);
+    const path = url.pathname.replace("/api/v1", "");
+    let body = {};
+    if (url.pathname.endsWith("/info") && (port === 8799 || url.pathname.includes("/api/copilotkit"))) body = { agents: { default: { description: "Screenshot agent", capabilities: {} } }, version: "screenshots", mode: "sse" };
+    else if (path === "/flows") body = fixtures.flows;
+    else if (path === "/runs") body = fixtures.runs;
+    else if (path === "/validations") body = fixtures.validations;
+    else if (path === "/schedules" || path === "/systems/demo-system/schedules") body = fixtures.schedules;
+    else if (path === "/settings/environments") body = fixtures.environmentSettings;
+    else if (path.match(/^\/systems\/[^/]+\/members$/)) body = [];
+    else if (path === "/runs/run-demo/evidence") body = evidenceFixture();
+    else if (url.pathname.startsWith("/api/copilotkit")) body = { threadId: "screenshots" };
+    response.writeHead(200, { "content-type": "application/json" });
+    response.end(JSON.stringify(body));
+  });
+  server.listen(port, "127.0.0.1");
+  return server;
+}
+
+function evidenceFixture() {
+  return {
+    run: fixtures.runs[0], logs: [], artifacts: [], artifact_summary: [], artifact_manifest: [], artifact_status: "ready", run_timeline: [], run_progress: [],
+    trace: { trace_status: "unavailable", trace_status_reason: null, remote_trace_export_status: "unavailable", remote_trace_export_status_reason: null, trace_correlation_status: "degraded", trace_correlation_status_reason: null, trace_id: null, traceparent: null, harness_job_id: null },
+    comparison: { verdict: "unchanged", current_run_id: "run-demo", baseline_run_id: null, comparison_key: { flow_id: "flow-demo", flow_version: "current", environment_key: "staging" }, baseline_selection: { strategy: "none", selected_completed_at: null, reason: null }, baseline_run: null, current_run: { run_id: "run-demo", status: "done", agent_result: 0.92, environment_key: "staging", completed_at: "2026-01-01T10:06:00Z" }, meaningful_changes: [], evidence_links: [], recommended_action: "no_action", comparison_status: "complete", reason: null },
+    parallelism: { agent_policy: { requested_agent_count: 1, effective_agent_count: 1, roles: [], parallelism_status: "single_agent", degraded_reason: null }, agent_outcomes: [], merge_notes: [], parallelism_status: "single_agent" },
+    parent_review: { verdict: "pass", recommended_action: "no_action", summary: "Ready for release.", agent_outcomes: [], merge_notes: [] },
+    adapter_status: { adapter_status: "not_applicable", namespace: null, job_name: null, job_status: "not_applicable", pod_status_summary: null, artifact_status: "not_applicable", last_transition_at: null, reason: null, message: null, diagnostic_refs: [] },
+    langsmith: null, manager: { current: null, last_result: null },
+  };
+}
+
+function startVite() {
+  const child = spawn("pnpm", ["exec", "vite", "--host", "127.0.0.1", "--port", "5173"], {
+    cwd: webRoot,
+    env: {
+      ...process.env,
+      VITE_DEV_AUTH_BYPASS: "true",
+      VITE_SCREENSHOT_MODE: "true",
+      VITE_AUTH0_DOMAIN: "screenshots.example.test",
+      VITE_AUTH0_CLIENT_ID: "screenshots-client",
+      VITE_AUTH0_AUDIENCE: "screenshots-audience",
+      VITE_AGENT_RUNTIME_ORIGIN: "http://127.0.0.1:8799",
+    },
+    stdio: "inherit",
+  });
+  return child;
+}
+
+async function waitForServer() {
+  for (let attempt = 0; attempt < 60; attempt += 1) {
+    try {
+      const response = await fetch(baseUrl);
+      if (response.ok) return;
+    } catch {
+      // Vite is still starting.
+    }
+    await new Promise((resolveWait) => setTimeout(resolveWait, 500));
+  }
+  throw new Error("Vite did not become ready on port 5173");
+}
+
+async function main() {
+  const apiServer = startMockServer(8787);
+  const runtimeServer = startMockServer(8799);
+  const server = startVite();
+  let browser;
+  try {
+    await waitForServer();
+    browser = await chromium.launch({ timeout: 30_000 });
+    const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
+    await page.addInitScript(() => {
+      localStorage.setItem("fideslayer.user.systems", JSON.stringify([{ id: "demo-system", name: "demo-system" }]));
+      localStorage.setItem("fideslayer.environment.prompts", JSON.stringify({ staging: { initial_prompt: "Open the checkout page and complete a test purchase.", site_url: "https://staging.example.test", system_name: "demo-system" } }));
+    });
+    // The Vite proxy forwards to the deterministic local mock servers above.
+
+    for (const route of routes) {
+      const outputPath = join(webRoot, route.output);
+      mkdirSync(dirname(outputPath), { recursive: true });
+      console.log(`capturing ${route.path} -> ${route.output}`);
+      await page.goto(`${baseUrl}${route.path}`, { waitUntil: "networkidle" });
+      await page.waitForTimeout(500);
+      const bodyText = await page.locator("body").innerText();
+      if (bodyText.includes("Failed to fetch") || bodyText.includes("Cannot read properties")) {
+        throw new Error(`route ${route.path} rendered an error: ${bodyText.slice(0, 300)}`);
+      }
+      await page.screenshot({ path: outputPath, fullPage: true });
+      const header = readFileSync(outputPath).subarray(0, 8).toString("hex");
+      if (header !== "89504e470d0a1a0a") throw new Error(`${route.output} is not a PNG`);
+    }
+  } finally {
+    await browser?.close();
+    server.kill("SIGTERM");
+    apiServer.close();
+    runtimeServer.close();
+  }
+  console.log(`generated ${routes.length} route screenshots`);
+}
+
+main().catch((error) => {
+  console.error(error instanceof Error ? error.message : error);
+  process.exitCode = 1;
+});
