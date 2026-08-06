@@ -1,4 +1,5 @@
 import { lazy, Suspense } from "react";
+import { CircleHelp } from "lucide-react";
 import "./help-tooltip.css";
 
 interface HelpTooltipProps {
@@ -12,7 +13,7 @@ const MantineTooltip = lazy(async () => {
 });
 
 function HelpTrigger({ label }: { label: string }) {
-  return <button aria-label={`Help: ${label}`} className="setup-help-trigger" type="button">!</button>;
+  return <button aria-label={`Help: ${label}`} className="setup-help-trigger" type="button"><CircleHelp aria-hidden="true" size={13} strokeWidth={2.4} /></button>;
 }
 
 export function HelpTooltip({ children, label }: HelpTooltipProps) {

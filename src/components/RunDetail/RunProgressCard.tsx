@@ -1,4 +1,5 @@
 import type { Evidence, RunProgressItem } from "../../api";
+import { AlertCircle, CheckCircle2, LoaderCircle } from "lucide-react";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 import { useTranslation } from "../../i18n";
 import "./run-progress-card.css";
@@ -52,8 +53,8 @@ function runProgressLabel(phases: RunProgressItem[], liveLabel: string) {
 }
 
 function phaseGlyph(state: PhaseState) {
-  if (state === "complete") return "✓";
-  if (state === "blocked") return "!";
-  if (state === "active") return "…";
+  if (state === "complete") return <CheckCircle2 size={16} strokeWidth={2.2} />;
+  if (state === "blocked") return <AlertCircle size={16} strokeWidth={2.2} />;
+  if (state === "active") return <LoaderCircle size={16} strokeWidth={2.2} />;
   return "";
 }
