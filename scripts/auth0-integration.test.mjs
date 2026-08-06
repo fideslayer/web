@@ -45,8 +45,11 @@ test("app shell gates product routes behind Auth0 login", async () => {
   assert.match(app, /skipRedirectCallback/);
   assert.match(app, /isAuthenticated/);
   assert.match(app, /setAccessTokenProvider/);
-  assert.match(passwordless, /passwordlessStart/);
-  assert.match(passwordless, /passwordlessLogin/);
+  assert.match(passwordless, /authorize/);
+  assert.match(passwordless, /connection: "email"/);
+  assert.match(passwordless, /login_hint/);
+  assert.doesNotMatch(passwordless, /passwordlessStart/);
+  assert.doesNotMatch(passwordless, /passwordlessLogin/);
   assert.match(passwordless, /parseHash/);
   assert.match(authScreen, /useTranslation/);
 });
