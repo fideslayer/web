@@ -55,20 +55,20 @@ function AppShell() {
           <Link to={APP_PATHS.releaseReview} className={`settings-link ${isReleaseReviewPage ? "active" : ""}`}>{t("app.layout.validationReview")}</Link>
           <Link to={APP_PATHS.confidenceSpeedometer} className={`settings-link ${isConfidenceSpeedometerPage ? "active" : ""}`}>{t("app.layout.confidenceSpeedometer")}</Link>
         </div>
-        {authSession ? (
-          <div className="navbar-session">
-            <span className="navbar-session-email">{authSession.email}</span>
-            <button className="navbar-session-signout" onClick={authSession.onSignOut}>
-              {t("app.auth.signOut")}
-            </button>
-          </div>
-        ) : null}
         <details className="profile-menu">
           <summary className="profile-trigger" aria-label={t("app.layout.profileAria")}>
             <span className="profile-avatar" aria-hidden="true">O</span>
             <span>{t("app.layout.profile")}</span>
           </summary>
           <div className="profile-menu-panel">
+            {authSession ? (
+              <>
+                <div className="profile-menu-email">{authSession.email}</div>
+                <button className="profile-menu-signout" onClick={authSession.onSignOut}>
+                  {t("app.auth.signOut")}
+                </button>
+              </>
+            ) : null}
             <Link to={APP_PATHS.settings} className={`profile-menu-link ${isSettingsPage ? "active" : ""}`}>{t("app.layout.workspaceSettings")}</Link>
             <Link to={APP_PATHS.userSettings} className={`profile-menu-link ${isUserSettingsPage ? "active" : ""}`}>{t("app.settings.userSettings")}</Link>
             <Link to={APP_PATHS.environments} className={`profile-menu-link ${isEnvironmentsPage ? "active" : ""}`}>{t("app.layout.systems")}</Link>
