@@ -1,5 +1,7 @@
+import { useState } from "react";
 import type { ThemeMode } from "../../theme";
 import { useTranslation } from "../../i18n";
+import { useAuthSession } from "../../auth/auth-session-context";
 import { LanguageToggle } from "../LanguageToggle/LanguageToggle";
 import { ThemeToggle } from "../ThemeToggle";
 import { DevModePreference } from "./DevModePreference";
@@ -11,6 +13,22 @@ export function UserSettingsPage({ initialDevMode, theme, onThemeChange }: {
   onThemeChange: (theme: ThemeMode) => void;
 }) {
   const { locale, setLocale, t } = useTranslation();
+  const authSession = useAuthSession();
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
+
+  async function deleteAccount() {
+    if (!authSession) return;
+    setDeleting(true);
+    setDeleteError(null);
+    try {
+      await authSession.onDeleteAccount();
+    } catch (error) {
+      setDeleteError(error instanceof Error ? error.message : t("app.settings.account.deleteError"));
+      setDeleting(false);
+    }
+  }
 
   return (
     <section className="settings-page" aria-labelledby="user-settings-title">
@@ -39,6 +57,31 @@ export function UserSettingsPage({ initialDevMode, theme, onThemeChange }: {
           <p className="muted">{t("app.settings.user.debugging.description")}</p>
         </div>
         <DevModePreference initialDevMode={initialDevMode} />
+      </div>
+      <div className="settings-card settings-danger-card">
+        <div>
+          <h3>{t("app.settings.account.deleteTitle")}</h3>
+          <p className="muted">{t("app.settings.account.deleteDescription")}</p>
+        </div>
+        {deleteError ? <p className="settings-error" role="alert">{deleteError}</p> : null}
+        {!confirmingDelete ? (
+          <button className="danger-button" type="button" onClick={() => setConfirmingDelete(true)}>
+            {t("app.settings.account.deleteAction")}
+          </button>
+        ) : (
+          <div className="delete-account-confirmation" role="alertdialog" aria-labelledby="delete-account-title">
+            <h4 id="delete-account-title">{t("app.settings.account.deleteConfirmTitle")}</h4>
+            <p>{t("app.settings.account.deleteConfirmDescription")}</p>
+            <div className="settings-actions">
+              <button className="secondary-button" type="button" disabled={deleting} onClick={() => setConfirmingDelete(false)}>
+                {t("app.settings.account.cancel")}
+              </button>
+              <button className="danger-button" type="button" disabled={deleting} onClick={() => void deleteAccount()}>
+                {deleting ? t("app.settings.account.deleting") : t("app.settings.account.confirmDelete")}
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

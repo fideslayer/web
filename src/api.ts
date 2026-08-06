@@ -30,6 +30,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     throw new Error(parseApiErrorMessage(body, response.status));
   }
 
+  if (response.status === 204) return undefined as T;
   return (await response.json()) as T;
 }
 
@@ -81,6 +82,8 @@ export const api = {
     requestApi<SystemMember[]>(`/systems/${encodeURIComponent(systemId)}/members/${encodeURIComponent(userId)}`, {
       method: "DELETE",
     }),
+
+  deleteAccount: () => requestApi<void>("/account", { method: "DELETE" }),
 
   listSchedules: () => requestApi<Schedule[]>("/schedules"),
 
