@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { forwardRef, lazy, Suspense, type ComponentPropsWithoutRef } from "react";
 import { CircleHelp } from "lucide-react";
 import "./help-tooltip.css";
 
@@ -12,9 +12,20 @@ const MantineTooltip = lazy(async () => {
   return { default: Tooltip };
 });
 
-function HelpTrigger({ label }: { label: string }) {
-  return <button aria-label={`Help: ${label}`} className="setup-help-trigger" type="button"><CircleHelp aria-hidden="true" size={13} strokeWidth={2.4} /></button>;
-}
+const HelpTrigger = forwardRef<HTMLButtonElement, ComponentPropsWithoutRef<"button"> & { label: string }>(
+  ({ label, ...props }, ref) => (
+    <button
+      {...props}
+      ref={ref}
+      aria-label={`Help: ${label}`}
+      className="setup-help-trigger"
+      type="button"
+    >
+      <CircleHelp aria-hidden="true" size={13} strokeWidth={2.4} />
+    </button>
+  ),
+);
+HelpTrigger.displayName = "HelpTrigger";
 
 export function HelpTooltip({ children, label }: HelpTooltipProps) {
   return (
