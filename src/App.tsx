@@ -1,10 +1,16 @@
 import { Auth0Provider, useAuth0 } from "@auth0/auth0-react";
+import auth0 from "auth0-js";
 import type { AppState } from "@auth0/auth0-react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { RouterProvider } from "react-router-dom";
 import { router } from "./app/router";
 import { AgentRuntimeProvider } from "./agent/AgentRuntimeProvider";
 import { setAccessTokenProvider } from "./api";
+import {
+  clearSharedSession,
+  publishSharedSession,
+  subscribeToSharedSession,
+} from "./auth/sessionBroadcast";
 import { PasswordlessSignIn } from "./auth/PasswordlessSignIn";
 import { AuthScreen } from "./auth/AuthScreen";
 import { clearPasswordlessSession, readPasswordlessSession, type PasswordlessSession } from "./auth/passwordlessSession";
@@ -55,6 +61,37 @@ function AuthenticatedApp() {
     user,
   } = useAuth0();
   const [passwordlessSession, setPasswordlessSession] = useState<PasswordlessSession | null>(() => readPasswordlessSession());
+
+  useEffect(() => subscribeToSharedSession(setPasswordlessSession, () => setPasswordlessSession(null)), []);
+
+  const handlePasswordlessAuthenticated = useCallback((session: PasswordlessSession) => {
+    setPasswordlessSession(session);
+    publishSharedSession(session);
+  }, []);
+
+  useEffect(() => {
+    if (!auth0Config || passwordlessSession || window.location.hash.includes("access_token")) return;
+    const webAuth = new auth0.WebAuth({
+      audience: auth0Config.audience,
+      clientID: auth0Config.clientId,
+      domain: auth0Config.domain,
+      redirectUri: window.location.origin,
+      responseType: "token id_token",
+      scope: "openid profile email",
+    });
+    webAuth.checkSession(
+      { audience: auth0Config.audience, responseType: "token id_token", scope: "openid profile email" },
+      (error, result) => {
+        if (error || !result?.accessToken) return;
+        handlePasswordlessAuthenticated({
+          accessToken: result.accessToken,
+          email: result.idTokenPayload?.email,
+          name: result.idTokenPayload?.name,
+          expiresAt: typeof result.expiresIn === "number" ? Date.now() + result.expiresIn * 1000 : undefined,
+        });
+      },
+    );
+  }, [handlePasswordlessAuthenticated, passwordlessSession]);
   const [agentToken, setAgentToken] = useState<string | null>(null);
 
   useEffect(() => {
@@ -98,7 +135,7 @@ function AuthenticatedApp() {
   }
 
   if (!isAuthenticated && !passwordlessSession) {
-    return <PasswordlessSignIn onAuthenticated={setPasswordlessSession} />;
+    return <PasswordlessSignIn onAuthenticated={handlePasswordlessAuthenticated} />;
   }
 
   return (
@@ -110,6 +147,7 @@ function AuthenticatedApp() {
           onClick={() => {
             if (passwordlessSession) {
               clearPasswordlessSession();
+              clearSharedSession();
               setPasswordlessSession(null);
               return;
             }
