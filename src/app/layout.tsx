@@ -101,6 +101,7 @@ function AppShell() {
         ) : (
           <div className="system-required-note">{t("app.layout.systemRequired")}</div>
         )}
+
       </aside>
       <main>
         <Outlet />
