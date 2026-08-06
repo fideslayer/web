@@ -15,7 +15,6 @@ export const Overview: Story = {
     cards: [],
     environmentsPath: "/environments",
     systemPath: (systemId) => `/systems/${systemId}`,
-    onCreateSystem: () => {},
     onSelectSystem: () => {},
   },
   render: () => (
@@ -28,7 +27,6 @@ export const Overview: Story = {
         ]}
         environmentsPath="/environments"
         systemPath={(systemId) => `/systems/${systemId}`}
-        onCreateSystem={() => {}}
         onSelectSystem={() => {}}
       />
     </MemoryRouter>

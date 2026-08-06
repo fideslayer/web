@@ -1,9 +1,13 @@
-import { Link, Outlet, useMatch } from "react-router-dom";
+import { useState } from "react";
+import { Link, Outlet, useMatch, useNavigate } from "react-router-dom";
 import { UserFacingAgent } from "../agent/user-facing-agent";
 import { useAuthSession } from "../auth/auth-session-context";
 import { useTranslation } from "../i18n";
+import { SystemCreateModal, type SystemCreateDraft } from "../components/SettingsPage/SystemCreateModal";
 import { AppStateProvider, useAppState } from "./state";
 import { APP_PATHS } from "./paths";
+
+const emptySystemDraft: SystemCreateDraft = { systemName: "" };
 
 export function AppLayout() {
   return (
@@ -15,13 +19,19 @@ export function AppLayout() {
 
 function AppShell() {
   const {
+    createSystem,
     selectedSystemId,
     setSelectedSystemId,
   } = useAppState();
+  const navigate = useNavigate();
+  const [createMenuOpen, setCreateMenuOpen] = useState(false);
+  const [systemCreateOpen, setSystemCreateOpen] = useState(false);
+  const [systemDraft, setSystemDraft] = useState(emptySystemDraft);
+  const [systemCreateError, setSystemCreateError] = useState<string | null>(null);
   const systemPathMatch = useMatch("/systems/:systemId");
   const systemNestedMatch = useMatch("/systems/:systemId/*");
   const activeSystemId = systemNestedMatch?.params.systemId ?? systemPathMatch?.params.systemId ?? selectedSystemId;
-  const isNewFlowPage = Boolean(useMatch(APP_PATHS.newFlow));
+
   const isSettingsPage = Boolean(useMatch(APP_PATHS.settings));
   const isUserSettingsPage = Boolean(useMatch(APP_PATHS.userSettings));
   const isEnvironmentsPage = Boolean(useMatch(APP_PATHS.environments));
@@ -30,6 +40,21 @@ function AppShell() {
   const isSchedulesPage = Boolean(useMatch("/systems/:systemId/schedules"));
   const { t } = useTranslation();
   const authSession = useAuthSession();
+  const openSystemCreate = () => {
+    setCreateMenuOpen(false);
+    setSystemDraft(emptySystemDraft);
+    setSystemCreateError(null);
+    setSystemCreateOpen(true);
+  };
+  const createSystemFromMenu = async () => {
+    try {
+      const systemId = await createSystem(systemDraft);
+      setSystemCreateOpen(false);
+      void navigate(APP_PATHS.system(systemId));
+    } catch (error) {
+      setSystemCreateError(error instanceof Error ? error.message : String(error));
+    }
+  };
 
   return (
     <div className="layout">
@@ -46,7 +71,6 @@ function AppShell() {
         <div className="primary-nav">
           {activeSystemId ? (
             <>
-              <Link to={APP_PATHS.newFlow} className={`settings-link ${isNewFlowPage ? "active" : ""}`}>{t("app.layout.newFlow")}</Link>
               <Link to={APP_PATHS.systemFlows(activeSystemId)} className="settings-link">{t("app.layout.systemFlows")}</Link>
               <Link to={APP_PATHS.systemRuns(activeSystemId)} className="settings-link">{t("app.layout.systemRuns")}</Link>
               <Link to={APP_PATHS.systemSchedules(activeSystemId)} className={`settings-link ${isSchedulesPage ? "active" : ""}`}>{t("app.layout.systemScheduling")}</Link>
@@ -55,6 +79,15 @@ function AppShell() {
           <Link to={APP_PATHS.releaseReview} className={`settings-link ${isReleaseReviewPage ? "active" : ""}`}>{t("app.layout.validationReview")}</Link>
           <Link to={APP_PATHS.confidenceSpeedometer} className={`settings-link ${isConfidenceSpeedometerPage ? "active" : ""}`}>{t("app.layout.confidenceSpeedometer")}</Link>
         </div>
+        <details className="create-menu" open={createMenuOpen} onToggle={(event) => setCreateMenuOpen(event.currentTarget.open)}>
+          <summary className="create-trigger">{t("app.layout.create")}</summary>
+          <div className="create-menu-panel" aria-label={t("app.layout.createMenuAria")}>
+            <button type="button" onClick={openSystemCreate}>{t("app.layout.createSystem")}</button>
+            <Link to={`${APP_PATHS.newFlow}?create=flow`} onClick={() => setCreateMenuOpen(false)}>{t("app.layout.createFlow")}</Link>
+            <Link to={`${APP_PATHS.newFlow}?create=report`} onClick={() => setCreateMenuOpen(false)}>{t("app.layout.createReport")}</Link>
+            <Link to={`${APP_PATHS.newFlow}?create=run`} onClick={() => setCreateMenuOpen(false)}>{t("app.layout.createRun")}</Link>
+          </div>
+        </details>
         <details className="profile-menu">
           <summary className="profile-trigger" aria-label={t("app.layout.profileAria")}>
             <span className="profile-avatar" aria-hidden="true">O</span>
@@ -89,6 +122,15 @@ function AppShell() {
       <main>
         <Outlet />
       </main>
+      {systemCreateOpen ? (
+        <SystemCreateModal
+          createDraft={systemDraft}
+          createError={systemCreateError}
+          onClose={() => setSystemCreateOpen(false)}
+          onCreate={() => { void createSystemFromMenu(); }}
+          onDraftChange={setSystemDraft}
+        />
+      ) : null}
     </div>
   );
 }
