@@ -1,16 +1,17 @@
 import { spawn } from "node:child_process";
-import { mkdtemp, rm } from "node:fs/promises";
+import { copyFile, mkdir, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import playwright from "playwright";
 
 const { chromium } = playwright;
-const repoRoot = fileURLToPath(new URL("..", import.meta.url));
+const repoRoot = fileURLToPath(new URL("../../..", import.meta.url));
 const appRoot = fileURLToPath(new URL("..", import.meta.url));
 const port = 5187;
 const baseUrl = `http://127.0.0.1:${port}`;
 const screenshotDir = await mkdtemp(join(tmpdir(), "fideslayer-mobile-overflow-"));
+const appShellScreenshot = join(appRoot, "screenshots", "app-shell", "navbar-mobile.png");
 const longToken = "super-long-unbroken-mobile-overflow-regression-token-".repeat(10);
 
 const flow = {
@@ -99,7 +100,7 @@ const evidence = {
   manager: { current: null, last_result: null },
 };
 
-const server = spawn("pnpm", ["dev", "--host", "127.0.0.1", "--port", String(port)], {
+const server = spawn("pnpm", ["--dir", "apps/web", "dev", "--host", "127.0.0.1", "--port", String(port)], {
   cwd: repoRoot,
   detached: true,
   stdio: ["ignore", "pipe", "pipe"],
@@ -112,6 +113,12 @@ try {
   await waitForServer();
   const browser = await chromium.launch({ headless: true });
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true });
+  await page.addInitScript(() => {
+    sessionStorage.setItem(
+      "fideslayer.passwordless.session",
+      JSON.stringify({ accessToken: "screenshot-test-token", email: "screenshot@example.com", expiresAt: Date.now() + 3_600_000 }),
+    );
+  });
   await page.route("**/api/**", async (route) => {
     const path = new URL(route.request().url()).pathname;
     const body = path === "/api/v1/flows" ? [flow]
@@ -151,6 +158,10 @@ try {
       };
     });
     await page.screenshot({ path: join(screenshotDir, `${route.replaceAll("/", "_") || "home"}.png`), fullPage: true });
+    if (route === "/") {
+      await mkdir(join(appRoot, "screenshots", "app-shell"), { recursive: true });
+      await copyFile(join(screenshotDir, "_.png"), appShellScreenshot);
+    }
     console.log(JSON.stringify(metrics));
     if (metrics.docScrollWidth > metrics.innerWidth + 1 || metrics.bodyScrollWidth > metrics.innerWidth + 1 || metrics.overflowing.length) {
       failures.push(metrics);

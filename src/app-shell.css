@@ -33,7 +33,7 @@ textarea {
 .layout {
   display: grid;
   grid-template-areas:
-    "aside navbar"
+    "navbar navbar"
     "aside main";
   grid-template-columns: 320px minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr);
@@ -47,12 +47,35 @@ textarea {
   display: flex;
   gap: 16px;
   grid-area: navbar;
-  justify-content: space-between;
+  justify-content: flex-start;
   min-width: 0;
   padding: 14px 24px;
   position: sticky;
   top: 0;
   z-index: 10;
+}
+.top-navbar > .brand-link {
+  color: var(--text);
+  flex: 0 0 auto;
+  text-decoration: none;
+}
+.brand-name {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.primary-nav {
+  align-items: center;
+  display: flex;
+  flex: 1 1 auto;
+  gap: 6px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.primary-nav .settings-link {
+  flex: 0 0 auto;
+  white-space: nowrap;
 }
 .navbar-context {
   color: var(--muted);
@@ -193,6 +216,16 @@ main {
     border-bottom: 1px solid var(--border);
   }
   .top-navbar {
+    align-items: flex-start;
+    flex-wrap: wrap;
     padding: 12px 16px;
+  }
+  .navbar-context {
+    order: 3;
+    width: 100%;
+  }
+  .primary-nav {
+    order: 4;
+    width: 100%;
   }
 }

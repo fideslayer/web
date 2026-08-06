@@ -44,10 +44,27 @@ function AppShell() {
 
   return (
     <div className="layout">
-      <nav className="top-navbar" aria-label={t("app.layout.profileAria")}>
+      <nav className="top-navbar" aria-label="Primary navigation">
+        <Link to={APP_PATHS.home} className="brand-link" onClick={() => setSelectedSystemId(null)}>
+          {/* Product name is a non-translatable brand identifier. */}
+          {/* eslint-disable-next-line i18next/no-literal-string */}
+          <span className="brand-name">FidesLayer</span>
+        </Link>
         <div className="navbar-context">
           <span>{t("app.layout.workspace")}</span>
           {activeSystemId ? <strong>{activeSystemId}</strong> : <strong>{t("app.layout.selectSystem")}</strong>}
+        </div>
+        <div className="primary-nav">
+          {activeSystemId ? (
+            <>
+              <Link to={APP_PATHS.newFlow} className={`settings-link ${isNewFlowPage ? "active" : ""}`}>{t("app.layout.newFlow")}</Link>
+              <Link to={APP_PATHS.systemFlows(activeSystemId)} className="settings-link">{t("app.layout.systemFlows")}</Link>
+              <Link to={APP_PATHS.systemRuns(activeSystemId)} className="settings-link">{t("app.layout.systemRuns")}</Link>
+              <Link to={APP_PATHS.systemSchedules(activeSystemId)} className={`settings-link ${isSchedulesPage ? "active" : ""}`}>{t("app.layout.systemScheduling")}</Link>
+            </>
+          ) : null}
+          <Link to={APP_PATHS.releaseReview} className={`settings-link ${isReleaseReviewPage ? "active" : ""}`}>{t("app.layout.validationReview")}</Link>
+          <Link to={APP_PATHS.confidenceSpeedometer} className={`settings-link ${isConfidenceSpeedometerPage ? "active" : ""}`}>{t("app.layout.confidenceSpeedometer")}</Link>
         </div>
         <details className="profile-menu">
           <summary className="profile-trigger" aria-label={t("app.layout.profileAria")}>
@@ -55,25 +72,13 @@ function AppShell() {
             <span>{t("app.layout.profile")}</span>
           </summary>
           <div className="profile-menu-panel">
-            <Link to={APP_PATHS.settings} className={`profile-menu-link ${isSettingsPage ? "active" : ""}`}>
-              {t("app.layout.workspaceSettings")}
-            </Link>
-            <Link to={APP_PATHS.userSettings} className={`profile-menu-link ${isUserSettingsPage ? "active" : ""}`}>
-              {t("app.settings.userSettings")}
-            </Link>
-            <Link to={APP_PATHS.environments} className={`profile-menu-link ${isEnvironmentsPage ? "active" : ""}`}>
-              {t("app.layout.systems")}
-            </Link>
+            <Link to={APP_PATHS.settings} className={`profile-menu-link ${isSettingsPage ? "active" : ""}`}>{t("app.layout.workspaceSettings")}</Link>
+            <Link to={APP_PATHS.userSettings} className={`profile-menu-link ${isUserSettingsPage ? "active" : ""}`}>{t("app.settings.userSettings")}</Link>
+            <Link to={APP_PATHS.environments} className={`profile-menu-link ${isEnvironmentsPage ? "active" : ""}`}>{t("app.layout.systems")}</Link>
           </div>
         </details>
       </nav>
       <aside>
-        <Link to={APP_PATHS.home} className="brand-link" onClick={() => setSelectedSystemId(null)}>
-          {/* Product name is a non-translatable brand identifier. */}
-          {/* eslint-disable-next-line i18next/no-literal-string */}
-          <h1>FidesLayer</h1>
-        </Link>
-        <p className="tag">{t("app.layout.tag")}</p>
         {error ? <div className="error">{error}</div> : null}
         {activeSystemId ? (
           <>
@@ -81,47 +86,21 @@ function AppShell() {
               <span>{t("app.layout.activeSystem")}</span>
               <strong>{activeSystemId}</strong>
             </div>
-            <Link to={APP_PATHS.newFlow} className={`new-flow-link ${isNewFlowPage ? "active" : ""}`}>
-              {t("app.layout.newFlow")}
-            </Link>
-            <Link to={APP_PATHS.systemFlows(activeSystemId)} className="settings-link">
-              {t("app.layout.systemFlows")}
-            </Link>
-            <Link to={APP_PATHS.systemRuns(activeSystemId)} className="settings-link">
-              {t("app.layout.systemRuns")}
-            </Link>
-            <Link to={APP_PATHS.systemSchedules(activeSystemId)} className={`settings-link ${isSchedulesPage ? "active" : ""}`}>
-              {t("app.layout.systemScheduling")}
-            </Link>
+            <RunList
+              flows={systemFlows}
+              runs={systemRuns}
+              showArchived={showArchivedRuns}
+              selected={selectedRun}
+              onSelect={selectRun}
+              onShowArchivedChange={setShowArchivedRuns}
+              onStart={(flowId) => {
+                void startRun(flowId);
+              }}
+            />
           </>
         ) : (
-          <div className="system-required-note">
-            {t("app.layout.systemRequired")}
-          </div>
+          <div className="system-required-note">{t("app.layout.systemRequired")}</div>
         )}
-        <Link to={APP_PATHS.releaseReview} className={`settings-link ${isReleaseReviewPage ? "active" : ""}`}>
-          {t("app.layout.validationReview")}
-        </Link>
-        {/* eslint-disable-next-line i18next/no-literal-string */}
-        <Link to="/assistant" className="settings-link">
-          FidesLayer assistant
-        </Link>
-        <Link to={APP_PATHS.confidenceSpeedometer} className={`settings-link ${isConfidenceSpeedometerPage ? "active" : ""}`}>
-          {t("app.layout.confidenceSpeedometer")}
-        </Link>
-        {activeSystemId ? (
-          <RunList
-            flows={systemFlows}
-            runs={systemRuns}
-            showArchived={showArchivedRuns}
-            selected={selectedRun}
-            onSelect={selectRun}
-            onShowArchivedChange={setShowArchivedRuns}
-            onStart={(flowId) => {
-              void startRun(flowId);
-            }}
-          />
-        ) : null}
       </aside>
       <main>
         <Outlet />

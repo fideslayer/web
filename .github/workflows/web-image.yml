@@ -1,0 +1,97 @@
+name: Web image
+
+# cspell:ignore buildx
+
+on:
+  pull_request:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the immutable image to ECR
+        required: true
+        type: boolean
+        default: false
+      ecr_repository:
+        description: ECR repository name, required when publish is true
+        required: false
+        type: string
+        default: fideslayer-web
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-image-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  IMAGE_TAG: ${{ github.sha }}
+
+jobs:
+  validate:
+    name: Validate Web image
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker builder
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Web image without publishing
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile
+          push: false
+          tags: fideslayer-web:${{ env.IMAGE_TAG }}
+          build-args: |
+            VITE_AUTH0_DOMAIN=example.auth0.com
+            VITE_AUTH0_CLIENT_ID=ci-placeholder-client-id
+            VITE_AUTH0_AUDIENCE=https://api.example.com
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  publish:
+    name: Publish Web image to ECR
+    if: github.event_name == 'workflow_dispatch' && inputs.publish
+    needs: validate
+    runs-on: ubuntu-latest
+    environment: staging
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker builder
+        uses: docker/setup-buildx-action@v3
+
+      - name: Configure AWS credentials through GitHub OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-region: ${{ vars.AWS_REGION }}
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+
+      - name: Log in to Amazon ECR
+        id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build and publish immutable Web image
+        uses: docker/build-push-action@v6
+        env:
+          ECR_REGISTRY: ${{ steps.ecr.outputs.registry }}
+        with:
+          context: .
+          file: Dockerfile
+          push: true
+          tags: ${{ env.ECR_REGISTRY }}/${{ inputs.ecr_repository }}:${{ env.IMAGE_TAG }}
+          build-args: |
+            VITE_AUTH0_DOMAIN=${{ vars.VITE_AUTH0_DOMAIN }}
+            VITE_AUTH0_CLIENT_ID=${{ vars.VITE_AUTH0_CLIENT_ID }}
+            VITE_AUTH0_AUDIENCE=${{ vars.VITE_AUTH0_AUDIENCE }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

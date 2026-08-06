@@ -5,18 +5,18 @@ import { evaluateScreenshotPolicy } from "./component-screenshot-policy.mjs";
 
 test("global visual changes require at least one screenshot update", () => {
   const result = evaluateScreenshotPolicy([
-    "apps/web/src/theme.css",
-    "apps/web/src/components/ReportSurface/report-result.css",
+    "src/theme.css",
+    "src/components/ReportSurface/report-result.css",
   ]);
 
   assert.equal(result.ok, false);
-  assert.deepEqual(result.missingGlobalScreenshots, ["apps/web/src/theme.css"]);
+  assert.deepEqual(result.missingGlobalScreenshots, ["src/theme.css"]);
 });
 
 test("component visual changes require a matching component screenshot update", () => {
   const result = evaluateScreenshotPolicy([
-    "apps/web/src/components/RunList/RunList.tsx",
-    "apps/web/src/components/FlowForm/screenshots/empty.png",
+    "src/components/RunList/RunList.tsx",
+    "src/components/FlowForm/screenshots/empty.png",
   ]);
 
   assert.equal(result.ok, false);
@@ -25,9 +25,9 @@ test("component visual changes require a matching component screenshot update", 
 
 test("matching screenshots satisfy component and global visual changes", () => {
   const result = evaluateScreenshotPolicy([
-    "apps/web/src/theme.css",
-    "apps/web/src/components/RunList/RunList.tsx",
-    "apps/web/src/components/RunList/screenshots/active-runs.png",
+    "src/theme.css",
+    "src/components/RunList/RunList.tsx",
+    "src/components/RunList/screenshots/active-runs.png",
   ]);
 
   assert.equal(result.ok, true);

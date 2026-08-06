@@ -6,31 +6,34 @@ import { fileURLToPath } from "node:url";
 
 const scriptPath = fileURLToPath(import.meta.url);
 const webRoot = resolve(dirname(scriptPath), "..");
-const repoRoot = webRoot;
+const repoRoot = resolve(webRoot, "../..");
 
 const globalVisualPaths = new Set([
-  "src/App.tsx",
-  "src/main.tsx",
-  "src/styles.css",
-  "src/theme.css",
-  "src/theme.ts",
+  "apps/web/src/app/layout.tsx",
+  "apps/web/src/app-shell.css",
+  "apps/web/src/App.tsx",
+  "apps/web/src/main.tsx",
+  "apps/web/src/styles.css",
+  "apps/web/src/theme.css",
+  "apps/web/src/theme.ts",
 ]);
+const globalScreenshotPaths = new Set(["apps/web/screenshots/app-shell/navbar-mobile.png"]);
 
 function normalizePath(path) {
   return path.replaceAll("\\", "/");
 }
 
 function componentFromPath(path) {
-  return normalizePath(path).match(/^src\/components\/([^/]+)\//)?.[1] ?? null;
+  return normalizePath(path).match(/^apps\/web\/src\/components\/([^/]+)\//)?.[1] ?? null;
 }
 
 function isComponentScreenshot(path) {
-  return /^src\/components\/[^/]+\/screenshots\/.*\.png$/.test(normalizePath(path));
+  return /^apps\/web\/src\/components\/[^/]+\/screenshots\/.*\.png$/.test(normalizePath(path));
 }
 
 function isComponentVisualSource(path) {
   const normalized = normalizePath(path);
-  if (!/^src\/components\/[^/]+\//.test(normalized)) {
+  if (!/^apps\/web\/src\/components\/[^/]+\//.test(normalized)) {
     return false;
   }
   if (isComponentScreenshot(normalized)) {
@@ -76,6 +79,7 @@ export function evaluateScreenshotPolicy(paths) {
   );
   const changedScreenshots = changedPaths.filter(isComponentScreenshot);
   const missingGlobalScreenshots = changedPaths.filter(isGlobalVisualSource);
+  const changedGlobalScreenshots = changedPaths.filter((path) => globalScreenshotPaths.has(path));
   const componentsMissingScreenshots = [...visualComponents]
     .filter((component) => !screenshotComponents.has(component))
     .sort();
@@ -85,8 +89,11 @@ export function evaluateScreenshotPolicy(paths) {
   }
 
   return {
-    ok: componentsMissingScreenshots.length === 0 && missingGlobalScreenshots.length === 0,
+    ok:
+      componentsMissingScreenshots.length === 0 &&
+      (missingGlobalScreenshots.length === 0 || changedGlobalScreenshots.length > 0),
     changedScreenshots,
+    changedGlobalScreenshots,
     componentsMissingScreenshots,
     missingGlobalScreenshots,
   };
@@ -135,7 +142,7 @@ function printFailure(result) {
       console.error(`- ${component}`);
     }
   }
-  console.error("Run: pnpm screenshots:components");
+  console.error("Run: pnpm --dir apps/web screenshots:components");
 }
 
 function main() {
