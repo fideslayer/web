@@ -1,10 +1,8 @@
-import { useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { ChangeCoverageBoard } from "../components/ChangeCoverageBoard";
 import type { Flow } from "../api";
 import type { EnvironmentPromptDraft } from "../components/RunSetupPage/runEnvironment";
-import { SystemCreateModal } from "../components/SettingsPage/SystemCreateModal";
-import type { SystemCreateDraft } from "../components/SettingsPage/SystemCreateModal";
+
 import type { UserSystemRecord } from "../components/SettingsPage/systemPreferences";
 import { SystemOverviewDashboard } from "../components/SystemOverviewDashboard";
 import type { SystemOverviewCard } from "../components/SystemOverviewDashboard";
@@ -13,14 +11,11 @@ import { useAppState } from "./state";
 import { useTranslation } from "../i18n";
 import "./onboarding.css";
 
-const emptySystemDraft: SystemCreateDraft = { systemName: "" };
-
 export function HomePage() {
-  const navigate = useNavigate();
   const { t } = useTranslation();
   const { systemId } = useParams();
   const {
-    createSystem,
+
     flows,
     runs,
     selectRun,
@@ -30,35 +25,13 @@ export function HomePage() {
     systemEnvironments,
     systemRecords,
   } = useAppState();
-  const [systemCreateOpen, setSystemCreateOpen] = useState(false);
-  const [systemDraft, setSystemDraft] = useState<SystemCreateDraft>(emptySystemDraft);
-  const [systemCreateError, setSystemCreateError] = useState<string | null>(null);
+
   const activeSystemId = systemId ?? selectedSystemId;
   const systemCards = systemCardsForEnvironments(systemRecords, systemEnvironments, flows);
   const systemFlows = activeSystemId ? flows.filter((flow) => flow.system_id === activeSystemId) : [];
   const systemFlowIds = new Set(systemFlows.map((flow) => flow.id));
   const systemRuns = runs.filter((run) => systemFlowIds.has(run.flow_id));
-  const openSystemCreateModal = () => {
-    setSystemDraft(emptySystemDraft);
-    setSystemCreateError(null);
-    setSystemCreateOpen(true);
-  };
 
-  const closeSystemCreateModal = () => {
-    setSystemCreateOpen(false);
-    setSystemCreateError(null);
-  };
-
-  const createSystemFromHome = async () => {
-    try {
-      setSystemCreateError(null);
-      const createdSystemId = await createSystem(systemDraft);
-      setSystemCreateOpen(false);
-      void navigate(APP_PATHS.system(createdSystemId));
-    } catch (error) {
-      setSystemCreateError(error instanceof Error ? error.message : String(error));
-    }
-  };
 
   if (!activeSystemId) {
     return (
@@ -77,20 +50,8 @@ export function HomePage() {
           cards={systemCards}
           environmentsPath={APP_PATHS.environments}
           systemPath={APP_PATHS.system}
-          onCreateSystem={openSystemCreateModal}
           onSelectSystem={setSelectedSystemId}
         />
-        {systemCreateOpen ? (
-          <SystemCreateModal
-            createDraft={systemDraft}
-            createError={systemCreateError}
-            onClose={closeSystemCreateModal}
-            onCreate={() => {
-              void createSystemFromHome();
-            }}
-            onDraftChange={setSystemDraft}
-          />
-        ) : null}
       </>
     );
   }

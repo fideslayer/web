@@ -6,7 +6,7 @@ import "./system-overview-dashboard.css";
 interface SystemOverviewDashboardProps {
   cards: SystemOverviewCard[];
   environmentsPath: string;
-  onCreateSystem: () => void;
+
   onSelectSystem: (systemId: string) => void;
   systemPath: (systemId: string) => string;
 }
@@ -14,7 +14,7 @@ interface SystemOverviewDashboardProps {
 export function SystemOverviewDashboard({
   cards,
   environmentsPath,
-  onCreateSystem,
+
   onSelectSystem,
   systemPath,
 }: SystemOverviewDashboardProps) {
@@ -32,7 +32,6 @@ export function SystemOverviewDashboard({
           <p className="muted">{t("ui.systemsOverview.description")}</p>
         </div>
         <div className="systems-overview-actions" aria-label={t("ui.systemsOverview.actions")}>
-          <button type="button" onClick={onCreateSystem}>{t("ui.systemsOverview.create")}</button>
           <Link className="settings-link" to={environmentsPath}>{t("ui.systemsOverview.manage")}</Link>
         </div>
       </div>
@@ -75,7 +74,7 @@ export function SystemOverviewDashboard({
         <div className="empty-state-card systems-empty-state">
           <h3>{t("ui.systemsOverview.emptyTitle")}</h3>
           <p className="muted">{t("ui.systemsOverview.emptyDescription")}</p>
-          <button type="button" onClick={onCreateSystem}>{t("ui.systemsOverview.create")}</button>
+
         </div>
       )}
     </section>

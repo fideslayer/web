@@ -5,7 +5,7 @@ import {
   EnvironmentSummary,
 } from "./environmentSettingsView";
 import { EnvironmentCreateModal } from "./EnvironmentCreateModal";
-import { SystemCreateModal } from "./SystemCreateModal";
+
 import "./system-settings.css";
 import { useEnvironmentSettingsState } from "./useEnvironmentSettingsState";
 import type { EnvironmentSettingsProps } from "./useEnvironmentSettingsState";
@@ -23,9 +23,7 @@ export function EnvironmentSettings(props: EnvironmentSettingsProps = {}) {
     saving,
     selected,
     state,
-    systemCreateError,
-    systemCreateOpen,
-    systemDraft,
+
   } = settings;
 
   return (
@@ -38,7 +36,7 @@ export function EnvironmentSettings(props: EnvironmentSettingsProps = {}) {
           loading={loading}
           selectedId={selected?.id}
           onCreateEnvironment={settings.openCreateModal}
-          onCreateSystem={settings.openSystemCreateModal}
+
           onRemove={settings.remove}
           onSelect={settings.select}
           onSystemPolicyChange={settings.updateSystemPolicy}
@@ -57,15 +55,7 @@ export function EnvironmentSettings(props: EnvironmentSettingsProps = {}) {
           onDraftChange={settings.setCreateDraft}
         />
       ) : null}
-      {systemCreateOpen ? (
-        <SystemCreateModal
-          createDraft={systemDraft}
-          createError={systemCreateError}
-          onClose={settings.closeSystemCreateModal}
-          onCreate={settings.createSystem}
-          onDraftChange={settings.setSystemDraft}
-        />
-      ) : null}
+
       <EnvironmentSaveBar loading={loading} saved={saved} saving={saving} onReset={settings.reset} onSave={settings.save} />
     </div>
   );

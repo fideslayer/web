@@ -11,7 +11,7 @@ interface EnvironmentEditorProps {
   loading: boolean;
   selectedId: string | undefined;
   onCreateEnvironment: (systemName: string) => void;
-  onCreateSystem: () => void;
+
   onRemove: (id: string) => void;
   onSelect: (id: string) => void;
   onSystemPolicyChange: (systemName: string, policy: SystemAccessPolicy) => void;
@@ -56,7 +56,7 @@ export function EnvironmentEditor({
   loading,
   selectedId,
   onCreateEnvironment,
-  onCreateSystem,
+
   onRemove,
   onSelect,
   onSystemPolicyChange,
@@ -72,10 +72,7 @@ export function EnvironmentEditor({
           <h3 id="environment-editor-title"><HelpLabel help={t("ui.env.systemsTitle")}>{t("ui.env.systemsTitle")}</HelpLabel></h3>
           <p className="muted">{t("ui.env.libraryDescription")}</p>
         </div>
-        <div className="settings-actions">
-          <HelpLabel help={t("ui.env.newSystem")}>{t("ui.env.newSystem")}</HelpLabel>
-          <button className="secondary-button" type="button" onClick={onCreateSystem}>{t("ui.env.addSystem")}</button>
-        </div>
+
       </div>
       {loading ? <p className="muted">{t("ui.env.loading")}</p> : null}
       {error ? <p className="settings-error" role="alert">{error}</p> : null}
