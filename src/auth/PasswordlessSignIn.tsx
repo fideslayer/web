@@ -136,23 +136,28 @@ export function PasswordlessSignIn({ onAuthenticated }: { onAuthenticated: (sess
           <span className="auth-progress-line" aria-hidden="true" />
           <span className={`auth-progress-step ${codeSent ? "is-active" : ""}`}>2 <span>Verify</span></span>
         </div>
-        <div className="auth-field">
-          <label htmlFor="passwordless-email">Email address</label>
-          <input
-            id="passwordless-email"
-            name="email"
-            required
-            type="email"
-            autoComplete="email"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            readOnly={codeSent}
-            aria-describedby="passwordless-email-hint"
-          />
-          <p className="auth-hint" id="passwordless-email-hint">
-            {codeSent ? "We sent a six-digit code to this address." : "Use the email linked to your FidesLayer account."}
-          </p>
-        </div>
+        {codeSent ? (
+          <div className="auth-email-summary" aria-label="Verification email">
+            <span className="auth-summary-label">Code sent to</span>
+            <strong>{email}</strong>
+            <span className="auth-hint">We sent a six-digit code to this address.</span>
+          </div>
+        ) : (
+          <div className="auth-field">
+            <label htmlFor="passwordless-email">Email address</label>
+            <input
+              id="passwordless-email"
+              name="email"
+              required
+              type="email"
+              autoComplete="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              aria-describedby="passwordless-email-hint"
+            />
+            <p className="auth-hint" id="passwordless-email-hint">Use the email linked to your FidesLayer account.</p>
+          </div>
+        )}
         {codeSent ? (
           <>
             <div className="auth-field">

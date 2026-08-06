@@ -10,11 +10,12 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const VerificationCode: Story = {
-  render: () => {
+  args: { onAuthenticated: () => undefined },
+  render: (args) => {
     globalThis.sessionStorage.setItem(
       "fideslayer.passwordless.pending",
       JSON.stringify({ email: "qa@example.com", codeSent: true }),
     );
-    return <PasswordlessSignIn onAuthenticated={() => undefined} />;
+    return <PasswordlessSignIn {...args} />;
   },
 };
