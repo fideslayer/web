@@ -46,7 +46,7 @@ uses GitHub OIDC and requires the protected `staging` environment to provide:
 
 The publish path tags the image with the exact Git SHA. It does not use
 `latest`, long-lived AWS keys, or production credentials. Production promotion
-must reuse the staging image reference through `fideslayer-infra` rather than
+must reuse the staging image reference through `infrastructure` rather than
 rebuilding the image.
 
 ## One-time prerequisites
@@ -62,4 +62,4 @@ Before using the publish path, an administrator must configure:
 
 This workflow publishes the immutable service artifact only. ECS services,
 ALB routing, DNS, TLS, secrets, and environment composition remain owned by
-`fideslayer-infra`.
+`infrastructure`.
