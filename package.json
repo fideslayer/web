@@ -20,7 +20,9 @@
     "test:routes": "node --test scripts/app-routing-structure.test.mjs",
     "test:auth0": "node --test scripts/auth0-integration.test.mjs",
     "test:screenshot-policy": "node --test scripts/component-screenshot-policy.test.mjs",
-    "smoke:mobile-overflow": "node scripts/mobile-overflow-smoke.mjs"
+    "smoke:mobile-overflow": "node scripts/mobile-overflow-smoke.mjs",
+    "validate:i18n": "tsc -b --pretty false",
+    "prepare": "husky"
   },
   "dependencies": {
     "@auth0/auth0-react": "^2.3.0",
@@ -47,6 +49,7 @@
     "eslint": "^9.39.5",
     "eslint-config-agent": "^3.1.0",
     "eslint-plugin-i18next": "^6.1.5",
+    "husky": "^9.1.7",
     "openapi-fetch": "^0.17.0",
     "openapi-typescript": "^7.13.0",
     "playwright": "1.56.1",
