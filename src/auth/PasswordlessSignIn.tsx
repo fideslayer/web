@@ -101,8 +101,8 @@ export function PasswordlessSignIn({ onAuthenticated }: { onAuthenticated: (sess
   const completeAuthentication = (session: PasswordlessSession) => {
     savePasswordlessSession(session);
     clearPendingPasswordlessState();
-    window.history.replaceState({}, document.title, "/");
     onAuthenticated(session);
+    window.location.replace("/");
   };
 
   const sendCode = () => {
