@@ -1,35 +1,282 @@
 .system-run-model {
+  display: grid;
+  gap: 1rem;
   border: 1px solid var(--border);
   border-radius: 24px;
   background: var(--surface);
-  padding: 1.25rem;
-  display: grid;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  overflow: hidden;
+}
+
+.system-run-model-header,
+.system-run-model-run-heading,
+.system-run-model-run-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 1rem;
 }
 
-.system-run-model-grid {
+.system-run-model-header h3 {
+  margin-bottom: 0.35rem;
+}
+
+.system-run-model-live,
+.system-run-model-status {
+  flex: 0 0 auto;
+  border: 1px solid color-mix(in srgb, var(--success) 55%, transparent);
+  border-radius: 999px;
+  padding: 0.3rem 0.7rem;
+  color: var(--success);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.system-run-model-canvas {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--background) 88%, var(--surface));
+  padding: 1rem;
+}
+
+.system-run-model-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  padding: 1rem 1.1rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.system-run-model-band:hover,
+.system-run-model-flow:hover {
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.system-run-model-band.blue {
+  border-color: color-mix(in srgb, var(--primary) 65%, var(--border));
+}
+
+.system-run-model-band.rose {
+  border-color: color-mix(in srgb, #ef6b8a 65%, var(--border));
+  background: color-mix(in srgb, #ef6b8a 8%, var(--surface));
+}
+
+.system-run-model-band-copy {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.system-run-model-band-copy strong {
+  font-size: 1.15rem;
+}
+
+.system-run-model-band-copy > span:last-child {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.system-run-model-band-eyebrow,
+.system-run-model-section-label {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.system-run-model-band.blue .system-run-model-band-eyebrow {
+  color: var(--primary);
+}
+
+.system-run-model-band.rose .system-run-model-band-eyebrow {
+  color: #ef6b8a;
+}
+
+.system-run-model-band code {
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-align: right;
+}
+
+.system-run-model-flows {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.75rem;
 }
 
-.system-run-model-node {
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 0.9rem;
-  background: var(--background);
+.system-run-model-flow {
   display: grid;
-  gap: 0.4rem;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 4.9rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  padding: 0.85rem;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 120ms ease, transform 120ms ease;
 }
 
-.system-run-model-node code,
-.system-run-model-rule code {
+.system-run-model-flow-number {
+  display: grid;
+  width: 1.8rem;
+  height: 1.8rem;
+  place-items: center;
+  border-radius: 50%;
+  color: white;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.system-run-model-flow.violet .system-run-model-flow-number,
+.system-run-model-step.violet .system-run-model-step-dot { background: #7c5cff; }
+.system-run-model-flow.teal .system-run-model-flow-number,
+.system-run-model-step.teal .system-run-model-step-dot { background: #22c7a9; }
+.system-run-model-flow.amber .system-run-model-flow-number,
+.system-run-model-step.amber .system-run-model-step-dot { background: #f5a524; }
+.system-run-model-step.rose .system-run-model-step-dot { background: #ef6b8a; }
+
+.system-run-model-flow-arrow {
+  color: var(--muted);
+  font-size: 1.2rem;
+}
+
+.system-run-model-run-heading {
+  margin-top: 0.25rem;
+}
+
+.system-run-model-run {
+  display: grid;
+  gap: 1rem;
+  border: 1px solid color-mix(in srgb, var(--primary) 38%, var(--border));
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--primary) 4%, var(--surface));
+  padding: 1rem;
+}
+
+.system-run-model-run-meta strong {
+  font-size: 1.12rem;
+}
+
+.system-run-model-run-meta a {
+  color: var(--primary);
+  font-size: 0.85rem;
+}
+
+.system-run-model-selected-flows {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.system-run-model-chip {
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 0.28rem 0.6rem;
+  font-size: 0.76rem;
+}
+
+.system-run-model-chip.violet { color: #9b86ff; }
+.system-run-model-chip.teal { color: #22c7a9; }
+.system-run-model-chip.amber { color: #f5a524; }
+
+.system-run-model-timeline {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  position: relative;
+  gap: 0.5rem;
+  padding-top: 0.35rem;
+}
+
+.system-run-model-timeline::before {
+  position: absolute;
+  top: 0.85rem;
+  right: 6%;
+  left: 6%;
+  height: 2px;
+  background: var(--border);
+  content: "";
+}
+
+.system-run-model-step {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  color: var(--muted);
   font-size: 0.78rem;
-  white-space: normal;
+  text-align: center;
+}
+
+.system-run-model-step strong {
+  margin-top: 0.2rem;
+  color: var(--text);
+  font-size: 0.86rem;
+}
+
+.system-run-model-step-dot {
+  width: 1rem;
+  height: 1rem;
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--border);
 }
 
 .system-run-model-rule {
   margin: 0;
   color: var(--muted);
   line-height: 1.6;
+}
+
+@media (max-width: 700px) {
+  .system-run-model-header,
+  .system-run-model-band,
+  .system-run-model-run-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .system-run-model-band code {
+    text-align: left;
+  }
+
+  .system-run-model-flows,
+  .system-run-model-timeline {
+    grid-template-columns: 1fr;
+  }
+
+  .system-run-model-timeline {
+    gap: 0.75rem;
+  }
+
+  .system-run-model-timeline::before {
+    top: 0.85rem;
+    right: auto;
+    bottom: 0.85rem;
+    left: 0.45rem;
+    width: 2px;
+    height: auto;
+  }
+
+  .system-run-model-step {
+    grid-template-columns: 1rem 1fr;
+    justify-items: start;
+    text-align: left;
+  }
+
+  .system-run-model-step span:last-child {
+    grid-column: 2;
+  }
 }
