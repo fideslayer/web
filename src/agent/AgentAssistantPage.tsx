@@ -6,11 +6,34 @@ import "@copilotkit/react-core/v2/styles.css";
 import { AgentScreenshotFixture } from "./AgentScreenshotFixture";
 
 type ChatViewProps = ComponentProps<typeof CopilotChatView>;
+const screenshotMode = import.meta.env.VITE_SCREENSHOT_MODE === "true";
 
 export function AgentAssistantPage() {
+  if (screenshotMode) {
+    return <AgentAssistantScreenshotPage />;
+  }
+
+  return <InteractiveAgentAssistantPage />;
+}
+
+function AgentAssistantScreenshotPage() {
+  return (
+    <section className="agent-assistant-page">
+      <p className="eyebrow">FidesLayer assistant</p>
+      <h2>Ask the FidesLayer agent</h2>
+      <p className="agent-assistant-description">
+        Ask questions about FidesLayer. Product tools and MCP-backed actions will be enabled in a later phase.
+      </p>
+      <div className="agent-assistant-chat">
+        <AgentScreenshotFixture />
+      </div>
+    </section>
+  );
+}
+
+function InteractiveAgentAssistantPage() {
   const [searchParams] = useSearchParams();
   const isOnboarding = searchParams.get("onboarding") === "1";
-  const screenshotMode = import.meta.env.VITE_SCREENSHOT_MODE === "true";
   const { t } = useTranslation();
   const { agent } = useAgent({
     agentId: "default",
@@ -69,7 +92,7 @@ export function AgentAssistantPage() {
         Ask questions about FidesLayer. Product tools and MCP-backed actions will be enabled in a later phase.
       </p>
       <div className="agent-assistant-chat">
-        {screenshotMode ? <AgentScreenshotFixture /> : <CopilotChat agentId="default" chatView={chatView} />}
+        <CopilotChat agentId="default" chatView={chatView} />
       </div>
     </section>
   );

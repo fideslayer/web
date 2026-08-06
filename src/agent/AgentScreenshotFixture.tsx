@@ -1,3 +1,5 @@
+import { Send } from "lucide-react";
+
 export function AgentScreenshotFixture() {
   return (
     <div className="agent-screenshot-fixture" aria-label="Agent chat screenshot fixture">
@@ -11,7 +13,9 @@ export function AgentScreenshotFixture() {
       </div>
       <div className="agent-screenshot-composer">
         <span>Ask the FidesLayer agent…</span>
-        <button type="button" aria-label="Send message">↑</button>
+        <button type="button" aria-label="Send message">
+          <Send aria-hidden="true" size={15} strokeWidth={2.2} />
+        </button>
       </div>
     </div>
   );
