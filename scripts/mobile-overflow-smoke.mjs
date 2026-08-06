@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { copyFile, mkdir, mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -12,8 +12,8 @@ const port = 5187;
 const baseUrl = `http://127.0.0.1:${port}`;
 const screenshotTheme = process.env.SCREENSHOT_THEME === "light" ? "light" : "dark";
 const screenshotDir = await mkdtemp(join(tmpdir(), "fideslayer-mobile-overflow-"));
-const appShellScreenshot = join(appRoot, "src", "agent", "screenshots", screenshotTheme === "dark" ? "navbar-mobile.png" : `navbar-mobile-${screenshotTheme}.png`);
-const appShellDesktopScreenshot = join(appRoot, "src", "agent", "screenshots", screenshotTheme === "dark" ? "navbar-desktop.png" : `navbar-desktop-${screenshotTheme}.png`);
+const agentScreenshot = join(appRoot, "src", "agent", "screenshots", screenshotTheme === "dark" ? "agent-mobile.png" : `agent-mobile-${screenshotTheme}.png`);
+const agentDesktopScreenshot = join(appRoot, "src", "agent", "screenshots", screenshotTheme === "dark" ? "agent-desktop.png" : `agent-desktop-${screenshotTheme}.png`);
 const longToken = "super-long-unbroken-mobile-overflow-regression-token-".repeat(10);
 
 const flow = {
@@ -105,7 +105,7 @@ const evidence = {
 const server = spawn("pnpm", ["dev", "--host", "127.0.0.1", "--port", String(port)], {
   cwd: appRoot,
   detached: true,
-  env: { ...process.env, VITE_DEV_AUTH_BYPASS: "true" },
+  env: { ...process.env, VITE_DEV_AUTH_BYPASS: "true", VITE_SCREENSHOT_MODE: "false" },
   stdio: ["ignore", "pipe", "pipe"],
 });
 const logs = [];
@@ -140,7 +140,7 @@ try {
   const failures = [];
   for (const route of routes) {
     await page.goto(`${baseUrl}${route}`, { waitUntil: "load" });
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(700);
     await page.evaluate(() => {
       document.querySelectorAll("*").forEach((element) => {
         if (window.getComputedStyle(element).position === "fixed") element.remove();
@@ -189,8 +189,8 @@ try {
     const screenshotPath = join(screenshotDir, screenshotName);
     await page.screenshot({ path: screenshotPath, fullPage: true });
     if (route === shellRoute) {
-      await mkdir(join(appRoot, "screenshots", "app-shell"), { recursive: true });
-      await copyFile(screenshotPath, appShellScreenshot);
+      const agentBounds = await page.locator(".agent-sidebar").boundingBox();
+      await page.screenshot({ path: agentScreenshot, clip: agentBounds });
     }
     console.log(JSON.stringify(metrics));
     if (metrics.docScrollWidth > metrics.innerWidth + 1 || metrics.bodyScrollWidth > metrics.innerWidth + 1 || metrics.agentSidebarBottom > metrics.innerHeight + 1 || metrics.agentAddButtonVisible || (metrics.agentChatInputBottom > 0 && metrics.agentChatInputBottom < metrics.agentChatBottom - 100) || metrics.theme !== screenshotTheme || metrics.overflowing.length) {
@@ -199,14 +199,14 @@ try {
   }
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto(`${baseUrl}${shellRoute}`, { waitUntil: "load" });
-  await page.waitForTimeout(300);
+  await page.waitForTimeout(700);
   await page.evaluate(() => {
     document.querySelectorAll("*").forEach((element) => {
       if (window.getComputedStyle(element).position === "fixed") element.remove();
     });
   });
-  await mkdir(join(appRoot, "screenshots", "app-shell"), { recursive: true });
-  await page.screenshot({ path: appShellDesktopScreenshot, fullPage: false });
+  const agentDesktopBounds = await page.locator(".agent-sidebar").boundingBox();
+  await page.screenshot({ path: agentDesktopScreenshot, clip: agentDesktopBounds });
   await browser.close();
   if (failures.length > 0) {
     console.error(JSON.stringify({ failures }, null, 2));
