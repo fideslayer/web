@@ -1,5 +1,5 @@
 import type auth0 from "auth0-js";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { auth0Config } from "./authConfig";
 import { AuthScreen, logAuth0Error } from "./passwordlessUi";
 import { clearPendingPasswordlessState, readPendingPasswordlessState, savePendingPasswordlessState } from "./passwordlessState";
@@ -8,12 +8,17 @@ import { savePasswordlessSession, type PasswordlessSession } from "./passwordles
 export function PasswordlessSignIn({ onAuthenticated }: { onAuthenticated: (session: PasswordlessSession) => void }) {
   const [email, setEmail] = useState(() => readPendingPasswordlessState()?.email ?? "");
   const [codeSent, setCodeSent] = useState(() => readPendingPasswordlessState()?.codeSent ?? false);
+  const [code, setCode] = useState("");
   const [status, setStatus] = useState<string | null>(null);
   const [webAuth, setWebAuth] = useState<auth0.WebAuth | null>(null);
+  const codeInputRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
     if (!email || !codeSent) return;
     savePendingPasswordlessState({ email, codeSent });
   }, [codeSent, email]);
+  useEffect(() => {
+    if (codeSent) codeInputRef.current?.focus();
+  }, [codeSent]);
   useEffect(() => {
     let active = true;
     void import("auth0-js")
@@ -62,6 +67,26 @@ export function PasswordlessSignIn({ onAuthenticated }: { onAuthenticated: (sess
     onAuthenticated(session);
   };
 
+  const sendCode = () => {
+    if (!webAuth) {
+      setStatus("The sign-in form is still loading. Please try again in a moment.");
+      return;
+    }
+    setStatus(null);
+    webAuth.passwordlessStart(
+      { connection: "email", email, send: "code" },
+      (error) => {
+        if (error) {
+          logAuth0Error("start failed", error);
+          setStatus(error.description ?? "We couldn’t send the code. Please try again.");
+          return;
+        }
+        setCodeSent(true);
+        setStatus("A new code is on its way.");
+      },
+    );
+  };
+
   return (
     <AuthScreen
       title="Sign in to FidesLayer"
@@ -76,25 +101,16 @@ export function PasswordlessSignIn({ onAuthenticated }: { onAuthenticated: (sess
           }
           setStatus(null);
           if (!codeSent) {
-            webAuth.passwordlessStart(
-              { connection: "email", email, send: "code" },
-              (error) => {
-                if (error) {
-                  logAuth0Error("start failed", error);
-                  setStatus(error.description ?? "We couldn’t send the code. Please try again.");
-                  return;
-                }
-                setCodeSent(true);
-                setStatus("Check your email and enter the six-digit code.");
-              },
-            );
+            sendCode();
             return;
           }
-
-          const code = new FormData(event.currentTarget).get("code");
-          if (typeof code !== "string" || !code.trim()) return;
+          if (code.length !== 6) {
+            setStatus("Enter the six-digit code from your email.");
+            codeInputRef.current?.focus();
+            return;
+          }
           webAuth.passwordlessLogin(
-            { connection: "email", email, verificationCode: code.trim() },
+            { connection: "email", email, verificationCode: code },
             (error, result) => {
               if (error) {
                 logAuth0Error("verify failed", error);
@@ -115,35 +131,68 @@ export function PasswordlessSignIn({ onAuthenticated }: { onAuthenticated: (sess
           );
         }}
       >
-        <label htmlFor="passwordless-email">Email address</label>
-        <input
-          id="passwordless-email"
-          name="email"
-          required
-          type="email"
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-          readOnly={codeSent}
-        />
+        <div className="auth-progress" aria-label="Sign-in progress">
+          <span className="auth-progress-step is-complete">1 <span>Email</span></span>
+          <span className="auth-progress-line" aria-hidden="true" />
+          <span className={`auth-progress-step ${codeSent ? "is-active" : ""}`}>2 <span>Verify</span></span>
+        </div>
+        <div className="auth-field">
+          <label htmlFor="passwordless-email">Email address</label>
+          <input
+            id="passwordless-email"
+            name="email"
+            required
+            type="email"
+            autoComplete="email"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            readOnly={codeSent}
+            aria-describedby="passwordless-email-hint"
+          />
+          <p className="auth-hint" id="passwordless-email-hint">
+            {codeSent ? "We sent a six-digit code to this address." : "Use the email linked to your FidesLayer account."}
+          </p>
+        </div>
         {codeSent ? (
           <>
-            <label htmlFor="passwordless-code">Verification code</label>
-            <input id="passwordless-code" name="code" inputMode="numeric" required />
-            <button
-              type="button"
-              onClick={() => {
-                clearPendingPasswordlessState();
-                setEmail("");
-                setCodeSent(false);
-                setStatus(null);
-              }}
-            >
-              Use a different email
-            </button>
+            <div className="auth-field">
+              <label htmlFor="passwordless-code">Verification code</label>
+              <input
+                ref={codeInputRef}
+                id="passwordless-code"
+                name="code"
+                type="text"
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                pattern="[0-9]{6}"
+                maxLength={6}
+                required
+                value={code}
+                onChange={(event) => setCode(event.target.value.replace(/\D/g, "").slice(0, 6))}
+                aria-describedby="passwordless-code-hint"
+              />
+              <p className="auth-hint" id="passwordless-code-hint">It may take a few seconds to arrive. Check your spam folder too.</p>
+            </div>
+            <div className="auth-inline-actions">
+              <button className="auth-link-button" type="button" onClick={sendCode}>Resend code</button>
+              <button
+                className="auth-link-button"
+                type="button"
+                onClick={() => {
+                  clearPendingPasswordlessState();
+                  setEmail("");
+                  setCode("");
+                  setCodeSent(false);
+                  setStatus(null);
+                }}
+              >
+                Use a different email
+              </button>
+            </div>
           </>
         ) : null}
-        <button type="submit">{codeSent ? "Verify code" : "Send code"}</button>
-        {status ? <p role="status">{status}</p> : null}
+        <button className="auth-submit" type="submit" disabled={codeSent && code.length !== 6}>{codeSent ? "Verify and continue" : "Send verification code"}</button>
+        {status ? <p className="auth-status" role="status" aria-live="polite">{status}</p> : null}
       </form>
     </AuthScreen>
   );
