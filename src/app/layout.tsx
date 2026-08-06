@@ -1,26 +1,15 @@
 import { useState } from "react";
 import { Link, Outlet, useMatch, useNavigate } from "react-router-dom";
 import placeholderIconUrl from "../../assets/logos/fideslayer-placeholder.svg";
-import { Box, FileText, GitBranch, Play } from "lucide-react";
 import { UserFacingAgent } from "../agent/user-facing-agent";
 import { useAuthSession } from "../auth/auth-session-context";
 import { useTranslation } from "../i18n";
 import { SystemCreateModal, type SystemCreateDraft } from "../components/SettingsPage/SystemCreateModal";
+import { CreateMenu } from "../components/CreateMenu/CreateMenu";
 import { AppStateProvider, useAppState } from "./state";
 import { APP_PATHS } from "./paths";
 
 const emptySystemDraft: SystemCreateDraft = { systemName: "" };
-
-type CreateMenuIconName = "system" | "flow" | "report" | "run";
-
-function CreateMenuIcon({ name }: { name: CreateMenuIconName }) {
-  let Icon = Play;
-  if (name === "system") Icon = Box;
-  if (name === "flow") Icon = GitBranch;
-  if (name === "report") Icon = FileText;
-
-  return <Icon aria-hidden="true" className="create-menu-icon" size={16} />;
-}
 
 export function AppLayout() {
   return (
@@ -37,7 +26,6 @@ function AppShell() {
     setSelectedSystemId,
   } = useAppState();
   const navigate = useNavigate();
-  const [createMenuOpen, setCreateMenuOpen] = useState(false);
   const [systemCreateOpen, setSystemCreateOpen] = useState(false);
   const [systemDraft, setSystemDraft] = useState(emptySystemDraft);
   const [systemCreateError, setSystemCreateError] = useState<string | null>(null);
@@ -55,7 +43,6 @@ function AppShell() {
   const { t } = useTranslation();
   const authSession = useAuthSession();
   const openSystemCreate = () => {
-    setCreateMenuOpen(false);
     setSystemDraft(emptySystemDraft);
     setSystemCreateError(null);
     setSystemCreateOpen(true);
@@ -96,15 +83,7 @@ function AppShell() {
           <Link to={APP_PATHS.releaseReview} className={`settings-link ${isReleaseReviewPage ? "active" : ""}`}>{t("app.layout.validationReview")}</Link>
           <Link to={APP_PATHS.confidenceSpeedometer} className={`settings-link ${isConfidenceSpeedometerPage ? "active" : ""}`}>{t("app.layout.confidenceSpeedometer")}</Link>
         </div>
-        <details className="create-menu" open={createMenuOpen} onToggle={(event) => setCreateMenuOpen(event.currentTarget.open)}>
-          <summary className="create-trigger">{t("app.layout.create")}</summary>
-          <div className="create-menu-panel" aria-label={t("app.layout.createMenuAria")}>
-            <button type="button" onClick={openSystemCreate}><CreateMenuIcon name="system" />{t("app.layout.createSystem")}</button>
-            <Link to={`${APP_PATHS.newFlow}?create=flow`} onClick={() => setCreateMenuOpen(false)}><CreateMenuIcon name="flow" />{t("app.layout.createFlow")}</Link>
-            <Link to={`${APP_PATHS.newFlow}?create=report`} onClick={() => setCreateMenuOpen(false)}><CreateMenuIcon name="report" />{t("app.layout.createReport")}</Link>
-            <Link to={`${APP_PATHS.newFlow}?create=run`} onClick={() => setCreateMenuOpen(false)}><CreateMenuIcon name="run" />{t("app.layout.createRun")}</Link>
-          </div>
-        </details>
+        <CreateMenu newFlowPath={APP_PATHS.newFlow} onCreateSystem={openSystemCreate} />
         <details className="profile-menu">
           <summary className="profile-trigger" aria-label={t("app.layout.profileAria")}>
             <span className="profile-avatar" aria-hidden="true">O</span>
