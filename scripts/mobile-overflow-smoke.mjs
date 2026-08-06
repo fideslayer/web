@@ -167,8 +167,10 @@ try {
       return {
         route: location.pathname,
         innerWidth: window.innerWidth,
+        innerHeight: window.innerHeight,
         docScrollWidth: document.documentElement.scrollWidth,
         bodyScrollWidth: document.body.scrollWidth,
+        agentSidebarBottom: Math.round(document.querySelector(".agent-sidebar")?.getBoundingClientRect().bottom ?? 0),
         overflowing,
       };
     });
@@ -180,7 +182,7 @@ try {
       await copyFile(screenshotPath, appShellScreenshot);
     }
     console.log(JSON.stringify(metrics));
-    if (metrics.docScrollWidth > metrics.innerWidth + 1 || metrics.bodyScrollWidth > metrics.innerWidth + 1 || metrics.overflowing.length) {
+    if (metrics.docScrollWidth > metrics.innerWidth + 1 || metrics.bodyScrollWidth > metrics.innerWidth + 1 || metrics.agentSidebarBottom > metrics.innerHeight + 1 || metrics.overflowing.length) {
       failures.push(metrics);
     }
   }

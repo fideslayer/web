@@ -49,6 +49,8 @@
 
 .agent-sidebar {
   background: linear-gradient(180deg, color-mix(in srgb, var(--panel) 92%, var(--primary) 8%), var(--panel));
+  min-height: 0;
+  overflow: hidden;
   padding: 18px;
 }
 
@@ -147,7 +149,7 @@
   border-radius: 14px;
   box-shadow: 0 16px 34px color-mix(in srgb, var(--shadow) 65%, transparent);
   flex: 1 1 auto;
-  min-height: 420px;
+  min-height: 0;
   overflow: hidden;
   position: relative;
 }
@@ -164,7 +166,7 @@
 
 .user-facing-agent-chat .copilotKitChat {
   height: 100%;
-  min-height: 420px;
+  min-height: 0;
 }
 
 @media (max-width: 720px) {
@@ -173,10 +175,10 @@
   }
 
   .user-facing-agent-chat {
-    min-height: 360px;
+    min-height: 0;
   }
 
   .user-facing-agent-chat .copilotKitChat {
-    min-height: 360px;
+    min-height: 0;
   }
 }
