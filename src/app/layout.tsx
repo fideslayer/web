@@ -1,5 +1,5 @@
 import { Link, Outlet, useMatch } from "react-router-dom";
-import { RunList } from "../components/RunList";
+import { UserFacingAgent } from "../agent/user-facing-agent";
 import { useTranslation } from "../i18n";
 import { AppStateProvider, useAppState } from "./state";
 import { APP_PATHS } from "./paths";
@@ -14,25 +14,12 @@ export function AppLayout() {
 
 function AppShell() {
   const {
-    error,
-    flows,
-    runs,
-    selectRun,
     selectedSystemId,
     setSelectedSystemId,
-    showArchivedRuns,
-    startRun,
-    setShowArchivedRuns,
   } = useAppState();
   const systemPathMatch = useMatch("/systems/:systemId");
   const systemNestedMatch = useMatch("/systems/:systemId/*");
   const activeSystemId = systemNestedMatch?.params.systemId ?? systemPathMatch?.params.systemId ?? selectedSystemId;
-  const systemFlows = activeSystemId ? flows.filter((flow) => flow.system_id === activeSystemId) : [];
-  const systemFlowIds = new Set(systemFlows.map((flow) => flow.id));
-  const systemRuns = activeSystemId ? runs.filter((run) => systemFlowIds.has(run.flow_id)) : [];
-  const rootRunMatch = useMatch("/runs/:runId");
-  const systemRunMatch = useMatch("/systems/:systemId/runs/:runId");
-  const selectedRun = rootRunMatch?.params.runId ?? systemRunMatch?.params.runId ?? null;
   const isNewFlowPage = Boolean(useMatch(APP_PATHS.newFlow));
   const isSettingsPage = Boolean(useMatch(APP_PATHS.settings));
   const isUserSettingsPage = Boolean(useMatch(APP_PATHS.userSettings));
@@ -44,8 +31,8 @@ function AppShell() {
 
   return (
     <div className="layout">
-      <nav className="top-navbar" aria-label="Primary navigation">
-        <Link to={APP_PATHS.home} className="brand-link" onClick={() => setSelectedSystemId(null)}>
+      <nav className="top-navbar">
+        <Link to={APP_PATHS.home} className="brand-link" onClick={() => { setSelectedSystemId(null); }}>
           {/* Product name is a non-translatable brand identifier. */}
           {/* eslint-disable-next-line i18next/no-literal-string */}
           <span className="brand-name">FidesLayer</span>
@@ -78,33 +65,8 @@ function AppShell() {
           </div>
         </details>
       </nav>
-      <aside>
-        {error ? <div className="error">{error}</div> : null}
-        {activeSystemId ? (
-          <>
-            <div className="active-system-pill">
-              <span>{t("app.layout.activeSystem")}</span>
-              <strong>{activeSystemId}</strong>
-            </div>
-            <RunList
-              flows={systemFlows}
-              runs={systemRuns}
-              showArchived={showArchivedRuns}
-              selected={selectedRun}
-              onSelect={selectRun}
-              onShowArchivedChange={setShowArchivedRuns}
-              onStart={(flowId) => {
-                void startRun(flowId);
-              }}
-            />
-          </>
-        ) : (
-          <div className="system-required-note">{t("app.layout.systemRequired")}</div>
-        )}
-        {/* eslint-disable-next-line i18next/no-literal-string */}
-        <Link to="/assistant" className="settings-link">
-          FidesLayer assistant
-        </Link>
+      <aside className="agent-sidebar">
+        <UserFacingAgent />
       </aside>
       <main>
         <Outlet />
