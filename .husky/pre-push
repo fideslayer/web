@@ -3,3 +3,9 @@ set -eu
 
 printf '%s\n' 'Running i18n catalog validation...'
 pnpm validate:i18n
+
+printf '%s\n' 'Running lint-staged...'
+pnpm exec lint-staged --diff=origin/main...HEAD
+
+printf '%s\n' 'Running production build...'
+pnpm build
