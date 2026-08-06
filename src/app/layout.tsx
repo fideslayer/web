@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, Outlet, useMatch, useNavigate } from "react-router-dom";
-import placeholderIconUrl from "../../assets/logos/fideslayer-placeholder.svg";
+import placeholderIconUrl from "../assets/logos/fideslayer-placeholder.svg";
 import { UserFacingAgent } from "../agent/user-facing-agent";
 import { useAuthSession } from "../auth/auth-session-context";
 import { useTranslation } from "../i18n";
