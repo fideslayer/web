@@ -116,6 +116,7 @@ try {
   const browser = await chromium.launch({ headless: true });
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true });
   await page.addInitScript(() => {
+    localStorage.setItem("fideslayer:web:theme", "dark");
     sessionStorage.setItem(
       "fideslayer.passwordless.session",
       JSON.stringify({ accessToken: "screenshot-test-token", email: "screenshot@example.com", expiresAt: Date.now() + 3_600_000 }),
@@ -171,6 +172,10 @@ try {
         docScrollWidth: document.documentElement.scrollWidth,
         bodyScrollWidth: document.body.scrollWidth,
         agentSidebarBottom: Math.round(document.querySelector(".agent-sidebar")?.getBoundingClientRect().bottom ?? 0),
+        agentChatInputBottom: Math.round(document.querySelector(".user-facing-agent-chat [data-testid=\"copilot-chat-input\"]")?.getBoundingClientRect().bottom ?? 0),
+        agentChatBottom: Math.round(document.querySelector(".user-facing-agent-chat")?.getBoundingClientRect().bottom ?? 0),
+        agentAddButtonVisible: Boolean(document.querySelector(".user-facing-agent-chat [data-testid=\"copilot-add-menu-button\"]")?.getBoundingClientRect().width),
+        theme: document.documentElement.dataset.theme,
         overflowing,
       };
     });
@@ -182,7 +187,7 @@ try {
       await copyFile(screenshotPath, appShellScreenshot);
     }
     console.log(JSON.stringify(metrics));
-    if (metrics.docScrollWidth > metrics.innerWidth + 1 || metrics.bodyScrollWidth > metrics.innerWidth + 1 || metrics.agentSidebarBottom > metrics.innerHeight + 1 || metrics.overflowing.length) {
+    if (metrics.docScrollWidth > metrics.innerWidth + 1 || metrics.bodyScrollWidth > metrics.innerWidth + 1 || metrics.agentSidebarBottom > metrics.innerHeight + 1 || metrics.agentAddButtonVisible || (metrics.agentChatInputBottom > 0 && metrics.agentChatInputBottom < metrics.agentChatBottom - 100) || metrics.theme !== "dark" || metrics.overflowing.length) {
       failures.push(metrics);
     }
   }

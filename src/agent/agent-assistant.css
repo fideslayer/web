@@ -165,8 +165,62 @@
 }
 
 .user-facing-agent-chat .copilotKitChat {
+  background: var(--surface);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
   height: 100%;
   min-height: 0;
+}
+
+.user-facing-agent-chat [data-testid="copilot-welcome-screen"] {
+  background: var(--surface);
+  color: var(--text);
+  min-height: 0;
+}
+
+.user-facing-agent-chat [data-testid="copilot-welcome-screen"] * {
+  background-color: transparent;
+}
+
+.user-facing-agent-chat [data-testid="copilot-welcome-screen"] h1 {
+  color: var(--text);
+}
+
+.user-facing-agent-chat [data-testid="copilot-welcome-screen"] > div > div:last-child {
+  color: var(--muted);
+}
+
+.user-facing-agent-chat [data-testid="copilot-welcome-screen"] > div {
+  height: 100%;
+}
+
+.user-facing-agent-chat [data-testid="copilot-chat-input"] {
+  margin-top: auto;
+}
+
+.user-facing-agent-chat [data-testid="copilot-add-menu-button"] {
+  display: none;
+}
+
+:root[data-theme="dark"] .user-facing-agent-chat .copilotKitInput {
+  background: var(--panel-raised) !important;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 24%);
+  color: var(--text);
+}
+
+:root[data-theme="dark"] .user-facing-agent-chat textarea {
+  color: var(--text);
+}
+
+:root[data-theme="dark"] .user-facing-agent-chat textarea::placeholder {
+  color: var(--muted);
+}
+
+:root[data-theme="dark"] .user-facing-agent-chat [data-testid="copilot-send-button"] {
+  background: var(--text);
+  color: var(--app-bg);
 }
 
 @media (max-width: 720px) {
