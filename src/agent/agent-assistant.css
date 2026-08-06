@@ -1,6 +1,3 @@
-@import "./page.css";
-@import "./screenshot-fixture.css";
-@import "./user-facing-agent-shell.css";
-@import "./user-facing-agent-suggestions.css";
-@import "./user-facing-agent-chat.css";
-@import "./user-facing-agent-responsive.css";
+@import "./agent-assistant.part-1.css";
+@import "./agent-assistant.part-2.css";
+@import "./agent-assistant.part-3.css";

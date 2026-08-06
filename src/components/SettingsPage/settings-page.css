@@ -1,6 +1,4 @@
-@import "./settings-shell.css";
-@import "./environment-overview.css";
-@import "./environment-form.css";
-@import "./environment-actions.css";
-@import "./settings-actions.css";
-@import "./responsive.css";
+@import "./settings-page.part-1.css";
+@import "./settings-page.part-2.css";
+@import "./settings-page.part-3.css";
+@import "./settings-page.part-4.css";

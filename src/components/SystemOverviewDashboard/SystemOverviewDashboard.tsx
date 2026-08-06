@@ -74,7 +74,6 @@ export function SystemOverviewDashboard({
         <div className="empty-state-card systems-empty-state">
           <h3>{t("ui.systemsOverview.emptyTitle")}</h3>
           <p className="muted">{t("ui.systemsOverview.emptyDescription")}</p>
-
         </div>
       )}
     </section>

@@ -1,8 +1,4 @@
-@import "./report-detail-shell.css";
-@import "./report-captures.css";
-@import "./report-timeline.css";
-@import "./report-comparison.css";
-@import "./report-agent-review.css";
-@import "./report-agent-outcomes.css";
-@import "./report-artifacts.css";
-@import "./report-actions.css";
+@import "./report-detail.part-1.css";
+@import "./report-detail.part-2.css";
+@import "./report-detail.part-3.css";
+@import "./report-detail.part-4.css";

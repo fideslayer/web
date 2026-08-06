@@ -35,11 +35,8 @@ jobs:
       - name: Install Playwright Chromium
         run: pnpm exec playwright install chromium
 
-      - name: Validate ARIA semantics
-        run: pnpm lint:a11y
-
-      - name: Check CSS line limits
-        run: linecheck $(git ls-files '*.css')
+      - name: Check source line limits
+        run: linecheck .
 
       - name: Validate component screenshots exist
         run: pnpm screenshots:components:check

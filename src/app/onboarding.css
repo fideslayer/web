@@ -1,5 +1,3 @@
-@import "./home-callout.css";
-@import "./layout.css";
-@import "./choices.css";
-@import "./actions.css";
-@import "./responsive.css";
+@import "./onboarding.part-1.css";
+@import "./onboarding.part-2.css";
+@import "./onboarding.part-3.css";

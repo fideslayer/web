@@ -12,7 +12,7 @@ Build or serve the web app with these Vite variables:
 - `VITE_AGENT_RUNTIME_URL=/api/copilotkit` (or the deployed runtime URL)
 - `VITE_AGENT_RUNTIME_ORIGIN=http://127.0.0.1:8799` for local Vite proxying
 
-The browser requests access tokens from Auth0 with the configured audience and sends them as `Authorization: Bearer <access-token>` on `/api/v1/*` calls. The standalone auth-service validates the token and projects a trusted principal for the API; the API retains product authorization decisions.
+The browser requests access tokens from Auth0 with the configured audience and sends them as `Authorization: Bearer <token>` on `/api/v1/*` calls. The standalone Auth Service validates the token, derives the trusted subject, and owns or invokes the ABAC Policy Engine; the Product API supplies resource/context attributes and enforces the decision.
 
 If any required Vite Auth0 value is missing, the app renders an Auth0 configuration screen instead of exposing product routes.
 
