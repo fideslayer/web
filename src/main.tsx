@@ -1,4 +1,4 @@
-import React from "react";
+import React, { lazy, Suspense } from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
 import "@mantine/core/styles.css";
@@ -9,10 +9,19 @@ import { initializeThemeMode } from "./theme";
 
 initializeThemeMode();
 
+const LazyFidesThemeProvider = lazy(async () => {
+  const { FidesThemeProvider } = await import("./ui/FidesThemeProvider");
+  return { default: FidesThemeProvider };
+});
+
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <I18nProvider>
-      <App />
-    </I18nProvider>
+    <Suspense fallback={null}>
+      <LazyFidesThemeProvider>
+        <I18nProvider>
+          <App />
+        </I18nProvider>
+      </LazyFidesThemeProvider>
+    </Suspense>
   </React.StrictMode>,
 );
