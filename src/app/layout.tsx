@@ -28,11 +28,12 @@ function AppShell() {
   const isReleaseReviewPage = Boolean(useMatch(APP_PATHS.releaseReview));
   const isConfidenceSpeedometerPage = Boolean(useMatch(APP_PATHS.confidenceSpeedometer));
   const isSchedulesPage = Boolean(useMatch("/systems/:systemId/schedules"));
+  const isAssistantPage = Boolean(useMatch(APP_PATHS.assistant));
   const { t } = useTranslation();
   const authSession = useAuthSession();
 
   return (
-    <div className="layout">
+    <div className={`layout ${isAssistantPage ? "layout--assistant" : ""}`}>
       <nav className="top-navbar">
         <Link to={APP_PATHS.home} className="brand-link" onClick={() => { setSelectedSystemId(null); }}>
           {/* Product name is a non-translatable brand identifier. */}
@@ -83,9 +84,11 @@ function AppShell() {
           </div>
         </details>
       </nav>
-      <aside className="agent-sidebar">
-        <UserFacingAgent />
-      </aside>
+      {!isAssistantPage ? (
+        <aside className="agent-sidebar">
+          <UserFacingAgent />
+        </aside>
+      ) : null}
       <main>
         <Outlet />
       </main>
