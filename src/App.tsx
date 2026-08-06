@@ -14,6 +14,7 @@ import {
 import { PasswordlessSignIn } from "./auth/PasswordlessSignIn";
 import { AuthScreen } from "./auth/AuthScreen";
 import { clearPasswordlessSession, readPasswordlessSession, type PasswordlessSession } from "./auth/passwordlessSession";
+import { clearPendingPasswordlessState } from "./auth/passwordlessState";
 import { AuthSessionProvider } from "./auth/auth-session-context";
 import {
   auth0Config,
@@ -77,6 +78,7 @@ function AuthenticatedApp() {
   const handleSignOut = useCallback(() => {
     window.sessionStorage.setItem(EXPLICIT_LOGOUT_KEY, "1");
     clearPasswordlessSession();
+    clearPendingPasswordlessState();
     clearSharedSession();
     setPasswordlessSession(null);
     void logout({ logoutParams: { returnTo: window.location.origin } });

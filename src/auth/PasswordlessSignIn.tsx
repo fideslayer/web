@@ -24,6 +24,11 @@ export function PasswordlessSignIn({ onAuthenticated }: { onAuthenticated: (sess
   const codeInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
+    if (window.location.pathname !== EMAIL_PATH && window.location.pathname !== VERIFY_PATH) {
+      window.history.replaceState({}, document.title, EMAIL_PATH);
+      setIsVerifyPage(false);
+      return;
+    }
     if (isVerifyPage && !codeSent) {
       window.history.replaceState({}, document.title, EMAIL_PATH);
       setIsVerifyPage(false);
