@@ -101,7 +101,10 @@ function AppShell() {
         ) : (
           <div className="system-required-note">{t("app.layout.systemRequired")}</div>
         )}
-
+        {/* eslint-disable-next-line i18next/no-literal-string */}
+        <Link to="/assistant" className="settings-link">
+          FidesLayer assistant
+        </Link>
       </aside>
       <main>
         <Outlet />
