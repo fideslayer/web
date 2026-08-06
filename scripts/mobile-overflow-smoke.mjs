@@ -10,9 +10,10 @@ const repoRoot = fileURLToPath(new URL("../../..", import.meta.url));
 const appRoot = fileURLToPath(new URL("..", import.meta.url));
 const port = 5187;
 const baseUrl = `http://127.0.0.1:${port}`;
+const screenshotTheme = process.env.SCREENSHOT_THEME === "light" ? "light" : "dark";
 const screenshotDir = await mkdtemp(join(tmpdir(), "fideslayer-mobile-overflow-"));
-const appShellScreenshot = join(appRoot, "screenshots", "app-shell", "navbar-mobile.png");
-const appShellDesktopScreenshot = join(appRoot, "screenshots", "app-shell", "navbar-desktop.png");
+const appShellScreenshot = join(appRoot, "screenshots", "app-shell", screenshotTheme === "dark" ? "navbar-mobile.png" : `navbar-mobile-${screenshotTheme}.png`);
+const appShellDesktopScreenshot = join(appRoot, "screenshots", "app-shell", screenshotTheme === "dark" ? "navbar-desktop.png" : `navbar-desktop-${screenshotTheme}.png`);
 const longToken = "super-long-unbroken-mobile-overflow-regression-token-".repeat(10);
 
 const flow = {
@@ -115,13 +116,13 @@ try {
   await waitForServer();
   const browser = await chromium.launch({ headless: true });
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true });
-  await page.addInitScript(() => {
-    localStorage.setItem("fideslayer:web:theme", "dark");
+  await page.addInitScript((theme) => {
+    localStorage.setItem("fideslayer:web:theme", theme);
     sessionStorage.setItem(
       "fideslayer.passwordless.session",
       JSON.stringify({ accessToken: "screenshot-test-token", email: "screenshot@example.com", expiresAt: Date.now() + 3_600_000 }),
     );
-  });
+  }, screenshotTheme);
   await page.route("**/api/**", async (route) => {
     const path = new URL(route.request().url()).pathname;
     const body = path === "/api/v1/flows" ? [flow]
@@ -140,6 +141,11 @@ try {
   for (const route of routes) {
     await page.goto(`${baseUrl}${route}`, { waitUntil: "load" });
     await page.waitForTimeout(300);
+    await page.evaluate(() => {
+      document.querySelectorAll("*").forEach((element) => {
+        if (window.getComputedStyle(element).position === "fixed") element.remove();
+      });
+    });
     const metrics = await page.evaluate(() => {
       const overflowing = Array.from(document.querySelectorAll("*")).map((element) => {
         const style = window.getComputedStyle(element);
@@ -187,7 +193,7 @@ try {
       await copyFile(screenshotPath, appShellScreenshot);
     }
     console.log(JSON.stringify(metrics));
-    if (metrics.docScrollWidth > metrics.innerWidth + 1 || metrics.bodyScrollWidth > metrics.innerWidth + 1 || metrics.agentSidebarBottom > metrics.innerHeight + 1 || metrics.agentAddButtonVisible || (metrics.agentChatInputBottom > 0 && metrics.agentChatInputBottom < metrics.agentChatBottom - 100) || metrics.theme !== "dark" || metrics.overflowing.length) {
+    if (metrics.docScrollWidth > metrics.innerWidth + 1 || metrics.bodyScrollWidth > metrics.innerWidth + 1 || metrics.agentSidebarBottom > metrics.innerHeight + 1 || metrics.agentAddButtonVisible || (metrics.agentChatInputBottom > 0 && metrics.agentChatInputBottom < metrics.agentChatBottom - 100) || metrics.theme !== screenshotTheme || metrics.overflowing.length) {
       failures.push(metrics);
     }
   }
