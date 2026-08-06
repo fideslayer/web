@@ -5,6 +5,7 @@ import "./help-tooltip.css";
 interface HelpTooltipProps {
   label: string;
   children: string;
+  opened?: boolean;
 }
 
 const MantineTooltip = lazy(async () => {
@@ -27,7 +28,7 @@ const HelpTrigger = forwardRef<HTMLButtonElement, ComponentPropsWithoutRef<"butt
 );
 HelpTrigger.displayName = "HelpTrigger";
 
-export function HelpTooltip({ children, label }: HelpTooltipProps) {
+export function HelpTooltip({ children, label, opened }: HelpTooltipProps) {
   return (
     <Suspense fallback={<HelpTrigger label={label} />}>
       <MantineTooltip
@@ -35,6 +36,7 @@ export function HelpTooltip({ children, label }: HelpTooltipProps) {
         label={children}
         multiline
         openDelay={120}
+        opened={opened}
         position="bottom"
         withArrow
         withinPortal

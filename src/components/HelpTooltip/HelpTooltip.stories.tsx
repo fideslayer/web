@@ -25,6 +25,14 @@ export const Default: Story = {
   ),
 };
 
+export const Opened: Story = {
+  render: () => storySurface(
+    <p>
+      Evidence bundle <HelpTooltip label="Evidence bundle" opened>Explain what this concept is and how it affects the review flow.</HelpTooltip>
+    </p>,
+  ),
+};
+
 export const LongText: Story = {
   render: () => storySurface(
     <p style={{ maxWidth: 320 }}>
