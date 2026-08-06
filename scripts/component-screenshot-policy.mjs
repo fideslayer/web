@@ -16,10 +16,16 @@ const globalVisualPaths = new Set([
   "src/styles.css",
   "src/theme.css",
   "src/theme.ts",
+  "src/agent/agent-assistant.css",
+  "src/agent/AgentAssistantPage.tsx",
+  "src/agent/AgentScreenshotFixture.tsx",
+  "src/agent/UserFacingAgentShell.tsx",
+  "src/agent/user-facing-agent.tsx",
 ]);
 const globalScreenshotPaths = new Set([
   "screenshots/app-shell/navbar-desktop.png",
   "screenshots/app-shell/navbar-mobile.png",
+  "src/app/assistant/screenshots/default.png",
 ]);
 
 function normalizePath(path) {

@@ -1,0 +1,18 @@
+export function AgentScreenshotFixture() {
+  return (
+    <div className="agent-screenshot-fixture" aria-label="Agent chat screenshot fixture">
+      <div className="agent-screenshot-messages">
+        <div className="agent-screenshot-message agent-screenshot-message-user">
+          Where are my active Systems?
+        </div>
+        <div className="agent-screenshot-message agent-screenshot-message-agent">
+          I can help you find Systems, Flows, Runs, and Evidence from this workspace.
+        </div>
+      </div>
+      <div className="agent-screenshot-composer">
+        <span>Ask the FidesLayer agent…</span>
+        <button type="button" aria-label="Send message">↑</button>
+      </div>
+    </div>
+  );
+}

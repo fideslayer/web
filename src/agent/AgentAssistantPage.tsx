@@ -3,12 +3,14 @@ import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "../i18n";
 import { CopilotChat, CopilotChatView, UseAgentUpdate, useAgent } from "@copilotkit/react-core/v2";
 import "@copilotkit/react-core/v2/styles.css";
+import { AgentScreenshotFixture } from "./AgentScreenshotFixture";
 
 type ChatViewProps = ComponentProps<typeof CopilotChatView>;
 
 export function AgentAssistantPage() {
   const [searchParams] = useSearchParams();
   const isOnboarding = searchParams.get("onboarding") === "1";
+  const screenshotMode = import.meta.env.VITE_SCREENSHOT_MODE === "true";
   const { t } = useTranslation();
   const { agent } = useAgent({
     agentId: "default",
@@ -67,7 +69,7 @@ export function AgentAssistantPage() {
         Ask questions about FidesLayer. Product tools and MCP-backed actions will be enabled in a later phase.
       </p>
       <div className="agent-assistant-chat">
-        <CopilotChat agentId="default" chatView={chatView} />
+        {screenshotMode ? <AgentScreenshotFixture /> : <CopilotChat agentId="default" chatView={chatView} />}
       </div>
     </section>
   );

@@ -20,6 +20,7 @@ const routes = [
   { path: "/user-settings", output: "src/app/user-settings/screenshots/default.png" },
   { path: "/environments", output: "src/app/environments/screenshots/default.png" },
   { path: "/release-review", output: "src/app/release-review/screenshots/default.png" },
+  { path: "/assistant", output: "src/app/assistant/screenshots/default.png" },
 ];
 
 const fixtures = {
