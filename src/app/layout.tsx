@@ -64,7 +64,15 @@ function AppShell() {
             {authSession ? (
               <>
                 <div className="profile-menu-email">{authSession.email}</div>
-                <button className="profile-menu-signout" onClick={authSession.onSignOut}>
+                <button
+                  className="profile-menu-signout"
+                  type="button"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    authSession.onSignOut();
+                  }}
+                >
                   {t("app.auth.signOut")}
                 </button>
               </>

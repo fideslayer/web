@@ -75,6 +75,7 @@ function AuthenticatedApp() {
       clearPasswordlessSession();
       clearSharedSession();
       setPasswordlessSession(null);
+      window.location.replace(window.location.origin);
       return;
     }
     void logout({ logoutParams: { returnTo: window.location.origin } });
