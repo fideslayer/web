@@ -22,6 +22,8 @@ import {
   missingAuth0ConfigKeys,
 } from "./auth/authConfig";
 
+const EXPLICIT_LOGOUT_KEY = "fideslayer.auth.explicit-logout";
+
 export default function App() {
   if (devAuthBypassEnabled) {
     setAccessTokenProvider(null);
@@ -62,6 +64,7 @@ function AuthenticatedApp() {
     user,
   } = useAuth0();
   const [passwordlessSession, setPasswordlessSession] = useState<PasswordlessSession | null>(() => readPasswordlessSession());
+  const [skipSilentRecovery] = useState(() => window.sessionStorage.getItem(EXPLICIT_LOGOUT_KEY) === "1");
 
   useEffect(() => subscribeToSharedSession(setPasswordlessSession, () => setPasswordlessSession(null)), []);
 
@@ -71,6 +74,7 @@ function AuthenticatedApp() {
   }, []);
 
   const handleSignOut = useCallback(() => {
+    window.sessionStorage.setItem(EXPLICIT_LOGOUT_KEY, "1");
     clearPasswordlessSession();
     clearSharedSession();
     setPasswordlessSession(null);
@@ -90,6 +94,10 @@ function AuthenticatedApp() {
   }, [logout]);
 
   useEffect(() => {
+    if (skipSilentRecovery) {
+      window.sessionStorage.removeItem(EXPLICIT_LOGOUT_KEY);
+      return;
+    }
     if (!auth0Config || passwordlessSession || window.location.hash.includes("access_token")) return;
     const webAuth = new auth0.WebAuth({
       audience: auth0Config.audience,
@@ -111,7 +119,7 @@ function AuthenticatedApp() {
         });
       },
     );
-  }, [handlePasswordlessAuthenticated, passwordlessSession]);
+  }, [handlePasswordlessAuthenticated, passwordlessSession, skipSilentRecovery]);
   const [agentToken, setAgentToken] = useState<string | null>(null);
 
   useEffect(() => {
