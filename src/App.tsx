@@ -69,6 +69,7 @@ function AuthenticatedApp() {
   useEffect(() => subscribeToSharedSession(setPasswordlessSession, () => setPasswordlessSession(null)), []);
 
   const handlePasswordlessAuthenticated = useCallback((session: PasswordlessSession) => {
+    window.sessionStorage.removeItem(EXPLICIT_LOGOUT_KEY);
     setPasswordlessSession(session);
     publishSharedSession(session);
   }, []);
@@ -78,12 +79,8 @@ function AuthenticatedApp() {
     clearPasswordlessSession();
     clearSharedSession();
     setPasswordlessSession(null);
-    if (isAuthenticated) {
-      void logout({ logoutParams: { returnTo: window.location.origin } });
-      return;
-    }
-    window.location.replace(window.location.origin);
-  }, [isAuthenticated, logout]);
+    void logout({ logoutParams: { returnTo: window.location.origin } });
+  }, [logout]);
 
   const handleDeleteAccount = useCallback(async () => {
     await api.deleteAccount();
@@ -95,7 +92,6 @@ function AuthenticatedApp() {
 
   useEffect(() => {
     if (skipSilentRecovery) {
-      window.sessionStorage.removeItem(EXPLICIT_LOGOUT_KEY);
       return;
     }
     if (!auth0Config || passwordlessSession || window.location.hash.includes("access_token")) return;
