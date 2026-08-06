@@ -15,6 +15,25 @@
   max-width: 720px;
 }
 
+.agent-proactive-welcome {
+  background: linear-gradient(120deg, color-mix(in srgb, var(--primary) 14%, var(--panel)), var(--panel));
+  border: 1px solid color-mix(in srgb, var(--primary) 50%, var(--border));
+  border-radius: 14px;
+  display: grid;
+  gap: 6px;
+  margin: 20px 0;
+  padding: 16px 18px;
+}
+
+.agent-proactive-welcome strong {
+  color: var(--text);
+  font-size: 18px;
+}
+
+.agent-proactive-welcome span {
+  color: var(--muted);
+}
+
 .agent-assistant-chat {
   min-height: 520px;
   border: 1px solid var(--border);
