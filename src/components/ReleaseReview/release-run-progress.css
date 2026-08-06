@@ -68,6 +68,7 @@
   justify-content: center;
   width: 2rem;
 }
+.progress-run-list li > span svg { display: block; }
 .progress-run-list .ready > span {
   background: rgba(34, 197, 94, 0.16);
   color: #86efac;

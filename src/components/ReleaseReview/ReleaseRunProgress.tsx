@@ -1,4 +1,5 @@
 import type { Validation, Run } from "../../api";
+import { AlertCircle, CheckCircle2, LoaderCircle } from "lucide-react";
 import { useTranslation } from "../../i18n";
 import "./release-run-progress.css";
 
@@ -65,9 +66,9 @@ function progressClass(status: Run["status"]) {
 }
 
 function progressIcon(status: Run["status"]) {
-  if (status === "done") return "✓";
-  if (status === "blocked" || status === "failed" || status === "stopped") return "!";
-  return "…";
+  if (status === "done") return <CheckCircle2 size={16} strokeWidth={2.2} />;
+  if (status === "blocked" || status === "failed" || status === "stopped") return <AlertCircle size={16} strokeWidth={2.2} />;
+  return <LoaderCircle size={16} strokeWidth={2.2} />;
 }
 
 function progressCopy(status: Run["status"], t: ReturnType<typeof useTranslation>["t"]) {

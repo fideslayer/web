@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { Info, Settings2, Sparkles } from "lucide-react";
 import { useTranslation } from "../i18n";
 import { APP_PATHS } from "./paths";
 import "./onboarding.css";
@@ -19,7 +20,7 @@ export function OnboardingPage() {
 
       <div className="onboarding-options" aria-label={t("onboarding.options")}>
         <article className="onboarding-choice onboarding-choice-guided">
-          <div className="onboarding-choice-icon" aria-hidden="true">✦</div>
+          <div className="onboarding-choice-icon" aria-hidden="true"><Sparkles size={24} strokeWidth={2} /></div>
           <div className="onboarding-choice-content">
             <p className="onboarding-choice-label">01 · Guided</p>
             <h2>{t("onboarding.guided.title")}</h2>
@@ -31,7 +32,7 @@ export function OnboardingPage() {
         </article>
 
         <article className="onboarding-choice onboarding-choice-manual">
-          <div className="onboarding-choice-icon" aria-hidden="true">⌘</div>
+          <div className="onboarding-choice-icon" aria-hidden="true"><Settings2 size={24} strokeWidth={2} /></div>
           <div className="onboarding-choice-content">
             <p className="onboarding-choice-label">02 · Manual</p>
             <h2>{t("onboarding.manual.title")}</h2>
@@ -44,7 +45,7 @@ export function OnboardingPage() {
       </div>
 
       <p className="onboarding-note">
-        <span aria-hidden="true">ⓘ</span>
+        <Info aria-hidden="true" size={16} strokeWidth={2} />
         {t("onboarding.note")}
       </p>
     </section>
