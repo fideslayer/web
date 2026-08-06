@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, Outlet, useMatch, useNavigate } from "react-router-dom";
+import placeholderIconUrl from "../../assets/logos/fideslayer-placeholder.svg";
 import { UserFacingAgent } from "../agent/user-facing-agent";
 import { useAuthSession } from "../auth/auth-session-context";
 import { useTranslation } from "../i18n";
@@ -61,9 +62,12 @@ function AppShell() {
     <div className={`layout ${isAssistantPage ? "layout--assistant" : ""}`}>
       <nav className="top-navbar">
         <Link to={APP_PATHS.home} className="brand-link" onClick={() => { setSelectedSystemId(null); }}>
-          {/* Product name is a non-translatable brand identifier. */}
-          {/* eslint-disable-next-line i18next/no-literal-string */}
-          <span className="brand-name">FidesLayer</span>
+          <span className="brand-lockup">
+            <img src={placeholderIconUrl} alt="" className="brand-icon" aria-hidden="true" />
+            {/* Product name is a non-translatable brand identifier. */}
+            {/* eslint-disable-next-line i18next/no-literal-string */}
+            <span className="brand-name">FidesLayer</span>
+          </span>
         </Link>
         <div className="navbar-context">
           <span>{t("app.layout.workspace")}</span>

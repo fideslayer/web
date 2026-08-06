@@ -66,6 +66,16 @@ textarea {
   flex: 0 0 auto;
   text-decoration: none;
 }
+.brand-lockup {
+  align-items: center;
+  display: inline-flex;
+  gap: 8px;
+}
+.brand-icon {
+  display: block;
+  height: 28px;
+  width: 28px;
+}
 .brand-name {
   font-size: 18px;
   font-weight: 800;
