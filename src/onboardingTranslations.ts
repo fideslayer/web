@@ -15,6 +15,8 @@ export const ONBOARDING_TRANSLATIONS = {
     "onboarding.manual.action": "Open manual setup",
     "onboarding.note": "No irreversible action happens on this page. You will review setup details before anything is saved or run.",
     "onboarding.back": "Back to workspace",
+    "onboarding.agentWelcome": "Hi! Let’s create your new System.",
+    "onboarding.agentQuestion": "What is the name of the System?",
   },
   es: {
     "app.layout.getStarted": "Primeros pasos",
@@ -30,6 +32,8 @@ export const ONBOARDING_TRANSLATIONS = {
     "onboarding.manual.action": "Abrir configuración manual",
     "onboarding.note": "En esta página no ocurre ninguna acción irreversible. Revisarás los detalles antes de guardar o ejecutar algo.",
     "onboarding.back": "Volver al workspace",
+    "onboarding.agentWelcome": "Hola. Vamos a crear tu nuevo sistema.",
+    "onboarding.agentQuestion": "¿Cuál es el nombre del sistema?",
   },
   he: {
     "app.layout.getStarted": "מתחילים",
@@ -45,6 +49,8 @@ export const ONBOARDING_TRANSLATIONS = {
     "onboarding.manual.action": "פתיחת הגדרה ידנית",
     "onboarding.note": "אין בדף הזה פעולה בלתי הפיכה. פרטי ההגדרה ייבדקו לפני שמירה או הרצה.",
     "onboarding.back": "חזרה לסביבת העבודה",
+    "onboarding.agentWelcome": "היי! בואו ניצור את המערכת החדשה שלך.",
+    "onboarding.agentQuestion": "מה השם של המערכת?",
   },
 } as const;
 

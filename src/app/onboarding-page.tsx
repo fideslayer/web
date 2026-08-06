@@ -24,7 +24,7 @@ export function OnboardingPage() {
             <p className="onboarding-choice-label">01 · Guided</p>
             <h2>{t("onboarding.guided.title")}</h2>
             <p>{t("onboarding.guided.description")}</p>
-            <Link className="onboarding-choice-action onboarding-choice-action-primary" to={APP_PATHS.assistant}>
+            <Link className="onboarding-choice-action onboarding-choice-action-primary" to={`${APP_PATHS.assistant}?onboarding=1`}>
               {t("onboarding.guided.action")}
             </Link>
           </div>
