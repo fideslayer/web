@@ -1,12 +1,12 @@
 import { Auth0Provider, useAuth0 } from "@auth0/auth0-react";
-import auth0 from "auth0-js";
 import type { AppState } from "@auth0/auth0-react";
 import { useEffect, useState } from "react";
 import { RouterProvider } from "react-router-dom";
 import { router } from "./app/router";
 import { setAccessTokenProvider } from "./api";
-import { PasswordlessSignIn, type PasswordlessSession } from "./auth/PasswordlessSignIn";
+import { PasswordlessSignIn } from "./auth/PasswordlessSignIn";
 import { AuthScreen } from "./auth/AuthScreen";
+import { clearPasswordlessSession, readPasswordlessSession, type PasswordlessSession } from "./auth/passwordlessSession";
 import {
   auth0Config,
   authorizationParams,
@@ -49,7 +49,7 @@ function AuthenticatedApp() {
     logout,
     user,
   } = useAuth0();
-  const [passwordlessSession, setPasswordlessSession] = useState<PasswordlessSession | null>(null);
+  const [passwordlessSession, setPasswordlessSession] = useState<PasswordlessSession | null>(() => readPasswordlessSession());
 
   useEffect(() => {
     if (passwordlessSession) {
@@ -84,6 +84,7 @@ function AuthenticatedApp() {
           className="secondary-button"
           onClick={() => {
             if (passwordlessSession) {
+              clearPasswordlessSession();
               setPasswordlessSession(null);
               return;
             }

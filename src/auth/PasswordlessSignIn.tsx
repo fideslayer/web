@@ -3,24 +3,17 @@ import { useEffect, useState } from "react";
 import { auth0Config } from "./authConfig";
 import { AuthScreen, logAuth0Error } from "./passwordlessUi";
 import { clearPendingPasswordlessState, readPendingPasswordlessState, savePendingPasswordlessState } from "./passwordlessState";
-
-export type PasswordlessSession = {
-  accessToken: string;
-  email?: string;
-  name?: string;
-};
+import { savePasswordlessSession, type PasswordlessSession } from "./passwordlessSession";
 
 export function PasswordlessSignIn({ onAuthenticated }: { onAuthenticated: (session: PasswordlessSession) => void }) {
   const [email, setEmail] = useState(() => readPendingPasswordlessState()?.email ?? "");
   const [codeSent, setCodeSent] = useState(() => readPendingPasswordlessState()?.codeSent ?? false);
   const [status, setStatus] = useState<string | null>(null);
   const [webAuth, setWebAuth] = useState<auth0.WebAuth | null>(null);
-
   useEffect(() => {
     if (!email || !codeSent) return;
     savePendingPasswordlessState({ email, codeSent });
   }, [codeSent, email]);
-
   useEffect(() => {
     let active = true;
     void import("auth0-js")
@@ -54,11 +47,17 @@ export function PasswordlessSignIn({ onAuthenticated }: { onAuthenticated: (sess
       }
       if (!result?.accessToken) return;
       window.history.replaceState({}, document.title, window.location.pathname);
-      completeAuthentication({ accessToken: result.accessToken, email: result.idTokenPayload?.email, name: result.idTokenPayload?.name });
+      completeAuthentication({
+        accessToken: result.accessToken,
+        email: result.idTokenPayload?.email,
+        name: result.idTokenPayload?.name,
+        expiresAt: typeof result.expiresIn === "number" ? Date.now() + result.expiresIn * 1000 : undefined,
+      });
     });
   }, [onAuthenticated, webAuth]);
 
   const completeAuthentication = (session: PasswordlessSession) => {
+    savePasswordlessSession(session);
     clearPendingPasswordlessState();
     onAuthenticated(session);
   };
@@ -110,6 +109,7 @@ export function PasswordlessSignIn({ onAuthenticated }: { onAuthenticated: (sess
                 accessToken: result.accessToken,
                 email: result.idTokenPayload?.email,
                 name: result.idTokenPayload?.name,
+                expiresAt: typeof result.expiresIn === "number" ? Date.now() + result.expiresIn * 1000 : undefined,
               });
             },
           );

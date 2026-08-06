@@ -48,7 +48,19 @@ test("app shell gates product routes behind Auth0 login", async () => {
   assert.match(passwordless, /passwordlessStart/);
   assert.match(passwordless, /passwordlessLogin/);
   assert.match(passwordless, /parseHash/);
+  assert.match(passwordless, /savePasswordlessSession/);
   assert.match(authScreen, /useTranslation/);
+});
+
+test("passwordless session survives reloads only while its token is valid", async () => {
+  const app = await source("src/App.tsx");
+  const session = await source("src/auth/passwordlessSession.ts");
+
+  assert.match(app, /readPasswordlessSession\(\)/);
+  assert.match(app, /clearPasswordlessSession\(\)/);
+  assert.match(session, /sessionStorage/);
+  assert.match(session, /expiresAt <= Date\.now\(\)/);
+  assert.match(session, /clearPasswordlessSession\(\)/);
 });
 
 test("explicit dev preview mode can render the product without Auth0 config", async () => {
