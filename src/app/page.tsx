@@ -1,3 +1,5 @@
+import Hotjar from "@hotjar/browser";
+import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ChangeCoverageBoard } from "../components/ChangeCoverageBoard";
 import type { Flow } from "../api";
@@ -27,6 +29,15 @@ export function HomePage() {
   } = useAppState();
 
   const activeSystemId = systemId ?? selectedSystemId;
+
+  useEffect(() => {
+    if (activeSystemId) return;
+
+    const siteId = 6_759_136;
+    const hotjarVersion = 6;
+    Hotjar.init(siteId, hotjarVersion);
+  }, [activeSystemId]);
+
   const systemCards = systemCardsForEnvironments(systemRecords, systemEnvironments, flows);
   const systemFlows = activeSystemId ? flows.filter((flow) => flow.system_id === activeSystemId) : [];
   const systemFlowIds = new Set(systemFlows.map((flow) => flow.id));
