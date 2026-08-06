@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, Outlet, useMatch, useNavigate } from "react-router-dom";
 import placeholderIconUrl from "../../assets/logos/fideslayer-placeholder.svg";
+import { Box, FileText, GitBranch, Play } from "lucide-react";
 import { UserFacingAgent } from "../agent/user-facing-agent";
 import { useAuthSession } from "../auth/auth-session-context";
 import { useTranslation } from "../i18n";
@@ -9,6 +10,17 @@ import { AppStateProvider, useAppState } from "./state";
 import { APP_PATHS } from "./paths";
 
 const emptySystemDraft: SystemCreateDraft = { systemName: "" };
+
+type CreateMenuIconName = "system" | "flow" | "report" | "run";
+
+function CreateMenuIcon({ name }: { name: CreateMenuIconName }) {
+  let Icon = Play;
+  if (name === "system") Icon = Box;
+  if (name === "flow") Icon = GitBranch;
+  if (name === "report") Icon = FileText;
+
+  return <Icon aria-hidden="true" className="create-menu-icon" size={16} />;
+}
 
 export function AppLayout() {
   return (
@@ -87,10 +99,10 @@ function AppShell() {
         <details className="create-menu" open={createMenuOpen} onToggle={(event) => setCreateMenuOpen(event.currentTarget.open)}>
           <summary className="create-trigger">{t("app.layout.create")}</summary>
           <div className="create-menu-panel" aria-label={t("app.layout.createMenuAria")}>
-            <button type="button" onClick={openSystemCreate}>{t("app.layout.createSystem")}</button>
-            <Link to={`${APP_PATHS.newFlow}?create=flow`} onClick={() => setCreateMenuOpen(false)}>{t("app.layout.createFlow")}</Link>
-            <Link to={`${APP_PATHS.newFlow}?create=report`} onClick={() => setCreateMenuOpen(false)}>{t("app.layout.createReport")}</Link>
-            <Link to={`${APP_PATHS.newFlow}?create=run`} onClick={() => setCreateMenuOpen(false)}>{t("app.layout.createRun")}</Link>
+            <button type="button" onClick={openSystemCreate}><CreateMenuIcon name="system" />{t("app.layout.createSystem")}</button>
+            <Link to={`${APP_PATHS.newFlow}?create=flow`} onClick={() => setCreateMenuOpen(false)}><CreateMenuIcon name="flow" />{t("app.layout.createFlow")}</Link>
+            <Link to={`${APP_PATHS.newFlow}?create=report`} onClick={() => setCreateMenuOpen(false)}><CreateMenuIcon name="report" />{t("app.layout.createReport")}</Link>
+            <Link to={`${APP_PATHS.newFlow}?create=run`} onClick={() => setCreateMenuOpen(false)}><CreateMenuIcon name="run" />{t("app.layout.createRun")}</Link>
           </div>
         </details>
         <details className="profile-menu">
