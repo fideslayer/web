@@ -40,7 +40,7 @@ export function ReleaseReview({ flows, validations, runs }: { flows: Flow[]; val
         <section className="decision-card">
           <p className="eyebrow"><HelpLabel help={t("ui.report.confidence")}>{t("wf.setup.summary")}</HelpLabel></p>
           <h2>{reportState}</h2>
-          <div className="confidence-bar" aria-label={`Confidence ${confidence}%`}>
+          <div className="confidence-bar" role="progressbar" aria-label={`Confidence ${confidence}%`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={confidence}>
             <span style={{ width: `${confidence}%` }} />
           </div>
           <p>{reportReason(reportState, passed, rows.length, blockers, questions.length)}</p>

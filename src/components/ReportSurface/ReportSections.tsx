@@ -19,7 +19,7 @@ export function ReportAnswers({ defaultOpen = false, entries }: { defaultOpen?: 
 
   return (
     <details className="report-disclosure" open={defaultOpen}>
-      <summary><HelpLabel help={t("ui.report.reportAnswers")}>{t("ui.report.reportAnswers")}</HelpLabel> · {String(entries.length)}</summary>
+      <summary>{t("ui.report.reportAnswers")} · {String(entries.length)}</summary>
       <ul className="report-answer-list">
         {entries.map((entry) => (
           <li key={entry.key}>
@@ -49,7 +49,7 @@ export function EvidenceBundleChecklist({ items }: { items: ReadinessEntry[] }) 
     <div>
       <EvidenceGapCallout items={items} />
       <details className="report-disclosure evidence-details">
-        <summary><HelpLabel help={t("ui.report.evidenceDetails")}>{t("ui.report.evidenceDetails")}</HelpLabel> · {String(items.length)}</summary>
+        <summary>{t("ui.report.evidenceDetails")} · {String(items.length)}</summary>
         <ul className="evidence-checklist">
           {items.map((item) => (
             <li className={item.status} key={item.key}>

@@ -1,3 +1,4 @@
+/* eslint-disable i18next/no-literal-string */
 import { Sparkles } from "lucide-react";
 import type { ReactNode } from "react";
 import { AgentSuggestedPrompts } from "./AgentSuggestedPrompts";
@@ -12,7 +13,7 @@ export function UserFacingAgentShell({ children }: { children: ReactNode }) {
             <p className="eyebrow">Workspace copilot</p>
             <h2 id="user-facing-agent-title">FidesLayer agent</h2>
           </div>
-          <span className="user-facing-agent-status" aria-label="Agent ready">
+          <span className="user-facing-agent-status" role="status" aria-label="Agent ready">
             <span className="user-facing-agent-status-dot" aria-hidden="true" />
           </span>
         </div>

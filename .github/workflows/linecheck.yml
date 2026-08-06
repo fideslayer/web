@@ -38,6 +38,9 @@ jobs:
       - name: Validate ARIA semantics
         run: pnpm lint:a11y
 
+      - name: Validate WCAG AA with axe
+        run: pnpm test:wcag
+
       - name: Check CSS line limits
         run: linecheck $(git ls-files '*.css')
 

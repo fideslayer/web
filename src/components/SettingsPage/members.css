@@ -14,7 +14,7 @@
   align-items: end;
   display: grid;
   gap: 10px;
-  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-columns: minmax(240px, 1fr) auto auto;
 }
 
 .system-members-heading {
@@ -25,6 +25,11 @@
 .system-member-list {
   display: grid;
   gap: 8px;
+}
+
+.system-member-form input,
+.system-member-row input {
+  min-width: 12rem;
 }
 
 .system-member-row {
