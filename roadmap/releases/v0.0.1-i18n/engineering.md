@@ -18,7 +18,7 @@ Expected first-pass pieces:
 ## Candidate file layout
 
 ```text
-apps/web/src/i18n/
+src/i18n/
   index.ts
   locales.ts
   dictionaries/
@@ -44,8 +44,8 @@ No API, runtime-agent-manager, bridge, artifact, Report, Evidence Bundle, or sto
 
 ## Verification
 
-- `pnpm --dir apps/web build` passes with typed dictionaries.
-- `pnpm --dir apps/web lint` passes after strings move behind the i18n helper.
+- `pnpm build` passes with typed dictionaries.
+- `pnpm lint` passes after strings move behind the i18n helper.
 - Storybook renders run setup and result surfaces in English and the additional locale.
 - Switching language updates static labels without starting or mutating a run.
 - Reloading the page keeps the selected locale.

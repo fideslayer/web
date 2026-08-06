@@ -3,6 +3,7 @@ import type { AppState } from "@auth0/auth0-react";
 import { useEffect, useState } from "react";
 import { RouterProvider } from "react-router-dom";
 import { router } from "./app/router";
+import { AgentRuntimeProvider } from "./agent/AgentRuntimeProvider";
 import { setAccessTokenProvider } from "./api";
 import { PasswordlessSignIn } from "./auth/PasswordlessSignIn";
 import { AuthScreen } from "./auth/AuthScreen";
@@ -17,7 +18,11 @@ import {
 export default function App() {
   if (devAuthBypassEnabled) {
     setAccessTokenProvider(null);
-    return <RouterProvider router={router} />;
+    return (
+      <AgentRuntimeProvider token="dev-ui-token">
+        <RouterProvider router={router} />
+      </AgentRuntimeProvider>
+    );
   }
 
   if (!auth0Config || !authorizationParams) {
@@ -50,18 +55,38 @@ function AuthenticatedApp() {
     user,
   } = useAuth0();
   const [passwordlessSession, setPasswordlessSession] = useState<PasswordlessSession | null>(() => readPasswordlessSession());
+  const [agentToken, setAgentToken] = useState<string | null>(null);
 
   useEffect(() => {
     if (passwordlessSession) {
+      setAgentToken(passwordlessSession.accessToken);
       setAccessTokenProvider(async () => passwordlessSession.accessToken);
-      return () => setAccessTokenProvider(null);
+      return () => {
+        setAgentToken(null);
+        setAccessTokenProvider(null);
+      };
     }
     if (!isAuthenticated) {
+      setAgentToken(null);
       setAccessTokenProvider(null);
       return;
     }
-    setAccessTokenProvider(async () => getAccessTokenSilently());
-    return () => setAccessTokenProvider(null);
+
+    let cancelled = false;
+    const syncToken = async () => {
+      const token = await getAccessTokenSilently();
+      if (!cancelled) {
+        setAgentToken(token);
+        setAccessTokenProvider(async () => token);
+      }
+    };
+    void syncToken();
+
+    return () => {
+      cancelled = true;
+      setAgentToken(null);
+      setAccessTokenProvider(null);
+    };
   }, [getAccessTokenSilently, isAuthenticated, passwordlessSession]);
 
   if (isLoading) {
@@ -94,7 +119,9 @@ function AuthenticatedApp() {
           Sign out
         </button>
       </div>
-      <RouterProvider router={router} />
+      <AgentRuntimeProvider token={agentToken}>
+        <RouterProvider router={router} />
+      </AgentRuntimeProvider>
     </>
   );
 }

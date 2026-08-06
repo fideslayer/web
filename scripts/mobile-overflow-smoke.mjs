@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import playwright from "playwright";
 
 const { chromium } = playwright;
-const repoRoot = fileURLToPath(new URL("../../..", import.meta.url));
+const repoRoot = fileURLToPath(new URL("..", import.meta.url));
 const appRoot = fileURLToPath(new URL("..", import.meta.url));
 const port = 5187;
 const baseUrl = `http://127.0.0.1:${port}`;
@@ -99,7 +99,7 @@ const evidence = {
   manager: { current: null, last_result: null },
 };
 
-const server = spawn("pnpm", ["--dir", "apps/web", "dev", "--host", "127.0.0.1", "--port", String(port)], {
+const server = spawn("pnpm", ["dev", "--host", "127.0.0.1", "--port", String(port)], {
   cwd: repoRoot,
   detached: true,
   stdio: ["ignore", "pipe", "pipe"],

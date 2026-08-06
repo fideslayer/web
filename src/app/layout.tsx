@@ -102,6 +102,10 @@ function AppShell() {
         <Link to={APP_PATHS.releaseReview} className={`settings-link ${isReleaseReviewPage ? "active" : ""}`}>
           {t("app.layout.validationReview")}
         </Link>
+        {/* eslint-disable-next-line i18next/no-literal-string */}
+        <Link to="/assistant" className="settings-link">
+          FidesLayer assistant
+        </Link>
         <Link to={APP_PATHS.confidenceSpeedometer} className={`settings-link ${isConfidenceSpeedometerPage ? "active" : ""}`}>
           {t("app.layout.confidenceSpeedometer")}
         </Link>

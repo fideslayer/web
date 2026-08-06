@@ -1,15 +1,21 @@
+import { lazy, Suspense } from "react";
 import { createBrowserRouter } from "react-router-dom";
+import { ConfidenceSpeedometerPage } from "../components/ConfidenceSpeedometer/ConfidenceSpeedometerPage";
+import { EnvironmentsPage } from "./environments/page";
 import { AppLayout } from "./layout";
 import { HomePage } from "./page";
 import { NewFlowPage } from "./flows/new/page";
+import { ReleaseReviewPage } from "./release-review/page";
 import { RunDetailPage } from "./runs/[runId]/page";
 import { SchedulesPage } from "./systems/[systemId]/schedules/page";
 import { SettingsPageRoute } from "./settings/page";
 import { SystemPage } from "./systems/[systemId]/page";
 import { UserSettingsPageRoute } from "./user-settings/page";
-import { EnvironmentsPage } from "./environments/page";
-import { ReleaseReviewPage } from "./release-review/page";
-import { ConfidenceSpeedometerPage } from "../components/ConfidenceSpeedometer/ConfidenceSpeedometerPage";
+
+const AgentAssistantPage = lazy(async () => {
+  const module = await import("../agent/AgentAssistantPage");
+  return { default: module.AgentAssistantPage };
+});
 
 export const router = createBrowserRouter([
   {
@@ -28,6 +34,7 @@ export const router = createBrowserRouter([
       { path: "environments", element: <EnvironmentsPage /> },
       { path: "systems/:systemId", element: <SystemPage /> },
       { path: "release-review", element: <ReleaseReviewPage /> },
+      { path: "assistant", element: <Suspense fallback={null}><AgentAssistantPage /></Suspense> },
       { path: "confidence-speedometer", element: <ConfidenceSpeedometerPage /> },
     ],
   },

@@ -5,7 +5,7 @@ site's Cloudflare Pages deployment.
 
 ## Image contract
 
-The image is built from `apps/web` and serves the Vite output with nginx on
+The image is built from this repository and serves the Vite output with nginx on
 container port `80`.
 
 - Image name: `fideslayer-web`

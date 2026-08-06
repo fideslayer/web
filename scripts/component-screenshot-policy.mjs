@@ -6,14 +6,14 @@ import { fileURLToPath } from "node:url";
 
 const scriptPath = fileURLToPath(import.meta.url);
 const webRoot = resolve(dirname(scriptPath), "..");
-const repoRoot = resolve(webRoot, "../..");
+const repoRoot = webRoot;
 
 const globalVisualPaths = new Set([
-  "apps/web/src/App.tsx",
-  "apps/web/src/main.tsx",
-  "apps/web/src/styles.css",
-  "apps/web/src/theme.css",
-  "apps/web/src/theme.ts",
+  "src/App.tsx",
+  "src/main.tsx",
+  "src/styles.css",
+  "src/theme.css",
+  "src/theme.ts",
 ]);
 
 function normalizePath(path) {
@@ -21,16 +21,16 @@ function normalizePath(path) {
 }
 
 function componentFromPath(path) {
-  return normalizePath(path).match(/^apps\/web\/src\/components\/([^/]+)\//)?.[1] ?? null;
+  return normalizePath(path).match(/^src\/components\/([^/]+)\//)?.[1] ?? null;
 }
 
 function isComponentScreenshot(path) {
-  return /^apps\/web\/src\/components\/[^/]+\/screenshots\/.*\.png$/.test(normalizePath(path));
+  return /^src\/components\/[^/]+\/screenshots\/.*\.png$/.test(normalizePath(path));
 }
 
 function isComponentVisualSource(path) {
   const normalized = normalizePath(path);
-  if (!/^apps\/web\/src\/components\/[^/]+\//.test(normalized)) {
+  if (!/^src\/components\/[^/]+\//.test(normalized)) {
     return false;
   }
   if (isComponentScreenshot(normalized)) {
@@ -135,7 +135,7 @@ function printFailure(result) {
       console.error(`- ${component}`);
     }
   }
-  console.error("Run: pnpm --dir apps/web screenshots:components");
+  console.error("Run: pnpm screenshots:components");
 }
 
 function main() {

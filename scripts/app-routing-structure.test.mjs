@@ -7,7 +7,7 @@ const root = new URL("..", import.meta.url).pathname;
 const sourceDirectory = join(root, "src");
 
 function read(path) {
-  // Paths are test-controlled literals resolved under apps/web/src.
+  // Paths are test-controlled literals resolved under src.
   // eslint-disable-next-line security/detect-non-literal-fs-filename
   return readFileSync(join(sourceDirectory, path), "utf8");
 }

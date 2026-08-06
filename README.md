@@ -9,6 +9,8 @@ Build or serve the web app with these Vite variables:
 - `VITE_AUTH0_DOMAIN=fideslayer.us.auth0.com`
 - `VITE_AUTH0_CLIENT_ID=<Auth0 SPA application client ID>`
 - `VITE_AUTH0_AUDIENCE=<FidesLayer Auth0 API audience>`
+- `VITE_AGENT_RUNTIME_URL=/api/copilotkit` (or the deployed runtime URL)
+- `VITE_AGENT_RUNTIME_ORIGIN=http://127.0.0.1:8799` for local Vite proxying
 
 The browser requests access tokens from Auth0 with the configured audience and sends them as `Authorization: Bearer <access-token>` on `/api/v1/*` calls. The standalone auth-service validates the token and projects a trusted principal for the API; the API retains product authorization decisions.
 

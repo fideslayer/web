@@ -2,6 +2,7 @@ import React, { lazy, Suspense } from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
 import "@mantine/core/styles.css";
+import "./agent/agent-assistant.css";
 import "./theme.css";
 import "./styles.css";
 import { I18nProvider } from "./i18n";

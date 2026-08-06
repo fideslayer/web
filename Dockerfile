@@ -1,6 +1,6 @@
 # Standalone client service image: static build served by nginx, proxying /api and /artifacts to
 # the API service. The runtime-agent-manager is intentionally not exposed through nginx.
-# Build context must be apps/web.
+# Build context is the repository root.
 FROM node:22 AS build
 WORKDIR /src
 # The bundled corepack has stale npm signing keys and cannot fetch pnpm.

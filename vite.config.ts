@@ -23,12 +23,26 @@ export default defineConfig(({ mode }) => {
       },
     },
     plugins: [react()],
+    preview: {
+      proxy: {
+        "/api/copilotkit": {
+          target: env.VITE_AGENT_RUNTIME_ORIGIN || "http://127.0.0.1:8799",
+          changeOrigin: true,
+        },
+        "/api": "http://127.0.0.1:8787",
+        "/artifacts": "http://127.0.0.1:8787",
+      },
+    },
     server: {
       proxy: {
         "/runtime-agent-manager": {
           target: "http://127.0.0.1:5790",
           changeOrigin: true,
           rewrite: (path) => path.replace(/^\/runtime-agent-manager/, ""),
+        },
+        "/api/copilotkit": {
+          target: env.VITE_AGENT_RUNTIME_ORIGIN || "http://127.0.0.1:8799",
+          changeOrigin: true,
         },
         "/api": "http://127.0.0.1:8787",
         "/artifacts": "http://127.0.0.1:8787",
