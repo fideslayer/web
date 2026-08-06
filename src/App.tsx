@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { RouterProvider } from "react-router-dom";
 import { router } from "./app/router";
 import { AgentRuntimeProvider } from "./agent/AgentRuntimeProvider";
-import { setAccessTokenProvider } from "./api";
+import { setAccessTokenProvider, api } from "./api";
 import {
   clearSharedSession,
   publishSharedSession,
@@ -71,15 +71,23 @@ function AuthenticatedApp() {
   }, []);
 
   const handleSignOut = useCallback(() => {
-    if (passwordlessSession) {
-      clearPasswordlessSession();
-      clearSharedSession();
-      setPasswordlessSession(null);
-      window.location.replace(window.location.origin);
+    clearPasswordlessSession();
+    clearSharedSession();
+    setPasswordlessSession(null);
+    if (isAuthenticated) {
+      void logout({ logoutParams: { returnTo: window.location.origin } });
       return;
     }
-    void logout({ logoutParams: { returnTo: window.location.origin } });
-  }, [logout, passwordlessSession]);
+    window.location.replace(window.location.origin);
+  }, [isAuthenticated, logout]);
+
+  const handleDeleteAccount = useCallback(async () => {
+    await api.deleteAccount();
+    clearPasswordlessSession();
+    clearSharedSession();
+    setPasswordlessSession(null);
+    await logout({ logoutParams: { returnTo: window.location.origin } });
+  }, [logout]);
 
   useEffect(() => {
     if (!auth0Config || passwordlessSession || window.location.hash.includes("access_token")) return;
@@ -154,6 +162,7 @@ function AuthenticatedApp() {
     <>
       <AuthSessionProvider
         email={passwordlessSession?.email ?? passwordlessSession?.name ?? user?.email ?? user?.name ?? "Signed in"}
+        onDeleteAccount={handleDeleteAccount}
         onSignOut={handleSignOut}
       >
         <AgentRuntimeProvider token={agentToken}>
