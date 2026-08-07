@@ -91,6 +91,7 @@ function AppShell() {
           exportWorkspace={exportWorkspace}
           importWorkspace={importWorkspace}
           newFlowPath={APP_PATHS.newFlow}
+          newReportPath={APP_PATHS.newReport}
           onCreateSystem={openSystemCreate}
         />
         <div className="profile-menu">
