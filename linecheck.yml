@@ -7,6 +7,7 @@ rules:
   - pattern: "**/*.ts"
     warn: 150
     error: 150
+  # CSS entrypoints may import independently checked split artifacts.
   - pattern: "**/*.css"
     warn: 100
     error: 100
