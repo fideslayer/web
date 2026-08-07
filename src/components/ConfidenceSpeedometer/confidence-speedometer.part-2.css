@@ -1,0 +1,79 @@
+
+.confidence-speedometer-delta {
+  background: var(--success-bg);
+  border: 1px solid var(--success-border);
+  border-radius: 999px;
+  color: var(--success-text) !important;
+  padding: 7px 10px;
+  text-transform: none !important;
+  white-space: nowrap;
+}
+
+.confidence-gauge {
+  height: 296px;
+  margin: 18px auto 0;
+  max-width: 520px;
+  position: relative;
+}
+
+.confidence-gauge-arc {
+  height: 100%;
+  overflow: visible;
+  width: 100%;
+}
+
+.confidence-gauge-track,
+.confidence-gauge-zone {
+  fill: none;
+  path-length: 650;
+  stroke-linecap: round;
+  stroke-width: 28px;
+}
+
+.confidence-gauge-track {
+  stroke: var(--border);
+  stroke-width: 32px;
+}
+
+.confidence-gauge-zone.blocked {
+  stroke: var(--danger-border-strong);
+  stroke-dasharray: 150 660;
+  stroke-dashoffset: 0;
+}
+
+.confidence-gauge-zone.investigate {
+  stroke: var(--warning-border);
+  stroke-dasharray: 145 660;
+  stroke-dashoffset: -150;
+  stroke-linecap: butt;
+}
+
+.confidence-gauge-zone.review {
+  stroke: var(--primary);
+  stroke-dasharray: 120 660;
+  stroke-dashoffset: -295;
+  stroke-linecap: butt;
+}
+
+.confidence-gauge-zone.ready {
+  stroke: var(--success-border);
+  stroke-dasharray: 235 660;
+  stroke-dashoffset: -415;
+}
+
+.confidence-gauge-tick {
+  stroke: rgba(230, 232, 238, 0.55);
+  stroke-linecap: round;
+  stroke-width: 3px;
+}
+
+.confidence-gauge-tick.major {
+  stroke: rgba(230, 232, 238, 0.85);
+  stroke-width: 4px;
+}
+
+.confidence-gauge text {
+  fill: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+}

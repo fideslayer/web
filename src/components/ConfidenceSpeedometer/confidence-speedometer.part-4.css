@@ -1,0 +1,89 @@
+
+.confidence-context-card,
+.confidence-speedometer-callout {
+  background: var(--app-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.confidence-context-card h3 {
+  margin: 0 0 10px;
+}
+
+.confidence-context-card p {
+  color: var(--muted);
+  line-height: 1.35;
+  margin: 0;
+}
+
+.confidence-signal-list {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.confidence-signal-list li {
+  align-items: center;
+  background: var(--app-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 8px;
+}
+
+.confidence-signal-list strong,
+.confidence-signal-list span {
+  display: block;
+}
+
+.confidence-signal-list strong {
+  font-size: 13px;
+}
+
+.confidence-signal-list span {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.confidence-signal-list em {
+  background: var(--panel-raised);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--link);
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 850;
+  padding: 4px 8px;
+  white-space: nowrap;
+}
+
+.confidence-signal-list em.good {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+  color: var(--success-text);
+}
+
+.confidence-speedometer-callout {
+  align-items: center;
+  background: linear-gradient(135deg, var(--success-bg), var(--panel));
+  border-color: var(--success-border);
+  display: flex;
+  gap: 14px;
+  justify-content: space-between;
+}
+
+.confidence-speedometer-callout strong,
+.confidence-speedometer-callout span {
+  display: block;
+}
+
+.confidence-speedometer-callout strong {
+  color: var(--success-text);
+  font-size: 18px;
+}

@@ -1,0 +1,77 @@
+
+.system-access-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.access-chip {
+  background: rgba(59, 130, 246, 0.14);
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 6px 10px;
+}
+
+.system-members-manager {
+  background: rgba(14, 165, 233, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: 14px;
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+}
+
+.system-members-heading,
+.system-member-row,
+.system-member-form {
+  align-items: end;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+}
+
+.system-members-heading {
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.system-member-list {
+  display: grid;
+  gap: 8px;
+}
+
+.system-member-row {
+  background: rgba(15, 23, 42, 0.18);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px;
+}
+
+
+@media (max-width: 640px) {
+  .system-card-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .system-card-header,
+  .system-access-summary,
+  .system-access-chips,
+  .system-metadata-field {
+    max-width: calc(100vw - 108px);
+  }
+
+  .system-card-header .secondary-button {
+    white-space: normal;
+    width: 100%;
+  }
+
+  .system-members-heading,
+  .system-member-row,
+  .system-member-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

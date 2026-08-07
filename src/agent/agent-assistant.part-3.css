@@ -1,0 +1,59 @@
+
+.user-facing-agent-status-dot {
+  background: #31b77a;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px color-mix(in srgb, #31b77a 16%, transparent);
+  height: 6px;
+  width: 6px;
+}
+
+.user-facing-agent-description {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+  margin-top: 9px !important;
+  padding-inline-start: 46px;
+}
+
+.user-facing-agent-chat {
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--border) 82%, white 8%);
+  border-radius: 14px;
+  box-shadow: 0 16px 34px color-mix(in srgb, var(--shadow) 65%, transparent);
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 420px;
+  overflow: hidden;
+  position: relative;
+}
+
+.user-facing-agent-chat::before {
+  background: linear-gradient(90deg, var(--primary), color-mix(in srgb, var(--primary) 20%, transparent));
+  content: "";
+  height: 2px;
+  inset: 0 0 auto;
+  opacity: 0.8;
+  position: absolute;
+  z-index: 1;
+}
+
+.user-facing-agent-chat .copilotKitChat {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+}
+
+@media (max-width: 720px) {
+  .user-facing-agent {
+    gap: 12px;
+  }
+
+  .user-facing-agent-chat {
+    min-height: 360px;
+  }
+
+  .user-facing-agent-chat .copilotKitChat {
+    min-height: 360px;
+  }
+}

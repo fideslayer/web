@@ -1,0 +1,98 @@
+.release-review {
+  display: grid;
+  gap: 1rem;
+}
+.release-hero,
+.release-check-card,
+.release-grid,
+.flow-coverage-card,
+.agent-synthesis-card,
+.release-side-rail > section {
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+.release-hero {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  padding: 1.5rem;
+}
+.release-check-card {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem 1.25rem;
+}
+.release-check-card span {
+  color: var(--muted);
+}
+.release-hero h1,
+.decision-card h2,
+.flow-coverage-card h2,
+.release-side-rail h2 {
+  margin: 0;
+}
+.release-verdict {
+  border-radius: 999px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 0.75rem 1rem;
+}
+.release-verdict.report-ready,
+.coverage-status.pass {
+  background: rgba(34, 197, 94, 0.16);
+  color: #86efac;
+}
+.release-verdict.blockers-found,
+.coverage-status.blocked {
+  background: rgba(239, 68, 68, 0.16);
+  color: #fecaca;
+}
+.release-verdict.needs-review,
+.coverage-status.review {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fde68a;
+}
+
+:root[data-theme="light"] .release-verdict.report-ready,
+:root[data-theme="light"] .coverage-status.pass,
+:root[data-theme="light"] .progress-run-list .ready > span {
+  color: #166534;
+}
+
+:root[data-theme="light"] .release-verdict.needs-review,
+:root[data-theme="light"] .coverage-status.review {
+  background: #fef3c7;
+  color: #92400e;
+}
+.release-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.9fr);
+  gap: 1rem;
+  padding: 1rem;
+}
+.decision-card,
+.release-summary-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 1rem;
+}
+.confidence-bar {
+  background: rgba(148, 163, 184, 0.2);
+  border-radius: 999px;
+  height: 0.75rem;
+  margin: 1rem 0;
+  overflow: hidden;
+}
+.confidence-bar span {
+  background: linear-gradient(90deg, #34d399, #60a5fa);
+  display: block;
+  height: 100%;
+}
+.release-summary-card {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
