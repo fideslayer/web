@@ -1,9 +1,8 @@
 import { useAuth0 } from "@auth0/auth0-react";
 import auth0 from "auth0-js";
-import { useCallback, useEffect, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { RouterProvider } from "react-router-dom";
 import { router } from "../app/router";
-import { AgentRuntimeProvider } from "../agent/AgentRuntimeProvider";
 import { api, setAccessTokenProvider } from "../api";
 import {
   clearSharedSession,
@@ -19,6 +18,11 @@ import { AuthScreen } from "./AuthScreen";
 import { auth0Config } from "./authConfig";
 
 const EXPLICIT_LOGOUT_KEY = "fideslayer.auth.explicit-logout";
+
+const LazyAgentRuntimeProvider = lazy(async () => {
+  const module = await import("../agent/AgentRuntimeProvider");
+  return { default: module.AgentRuntimeProvider };
+});
 
 export function AuthenticatedApp() {
   const { t } = useTranslation();
@@ -132,9 +136,11 @@ export function AuthenticatedApp() {
       onDeleteAccount={handleDeleteAccount}
       onSignOut={handleSignOut}
     >
-      <AgentRuntimeProvider token={agentToken}>
-        <RouterProvider router={router} />
-      </AgentRuntimeProvider>
+      <Suspense fallback={<AuthScreen title={t("app.auth.checkingSession.title")} detail={t("app.auth.checkingSession.detail")} />}>
+        <LazyAgentRuntimeProvider token={agentToken}>
+          <RouterProvider router={router} />
+        </LazyAgentRuntimeProvider>
+      </Suspense>
     </AuthSessionProvider>
   );
 }

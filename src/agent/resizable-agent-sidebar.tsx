@@ -1,6 +1,10 @@
-import type { CSSProperties, ReactNode } from "react";
+import { lazy, Suspense, type CSSProperties, type ReactNode } from "react";
 import { Group, Panel, Separator } from "react-resizable-panels";
-import { UserFacingAgent } from "./user-facing-agent";
+
+const LazyUserFacingAgent = lazy(async () => {
+  const module = await import("./user-facing-agent");
+  return { default: module.UserFacingAgent };
+});
 
 const DEFAULT_WIDTH = 320;
 const MIN_WIDTH = 280;
@@ -37,7 +41,9 @@ export function ResizableAgentSidebar({ children, onOpenAssistant }: ResizableAg
     return (
       <>
         <aside className="agent-sidebar">
-          <UserFacingAgent />
+          <Suspense fallback={null}>
+            <LazyUserFacingAgent />
+          </Suspense>
         </aside>
         {children}
       </>
@@ -59,7 +65,9 @@ export function ResizableAgentSidebar({ children, onOpenAssistant }: ResizableAg
         style={panelStyle}
       >
         <aside className="agent-sidebar">
-          <UserFacingAgent />
+          <Suspense fallback={null}>
+            <LazyUserFacingAgent />
+          </Suspense>
         </aside>
       </Panel>
       <Separator className="agent-sidebar-resize-handle" id="agent-sidebar-resize-handle" style={separatorStyle} />
