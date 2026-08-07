@@ -1,8 +1,5 @@
-@import "./page.css";
-@import "./gauge-shell.css";
-@import "./gauge-visual.css";
-@import "./gauge-needle.css";
-@import "./bands.css";
-@import "./context.css";
-@import "./callout.css";
-@import "./responsive.css";
+@import "./confidence-speedometer.part-1.css";
+@import "./confidence-speedometer.part-2.css";
+@import "./confidence-speedometer.part-3.css";
+@import "./confidence-speedometer.part-4.css";
+@import "./confidence-speedometer.part-5.css";

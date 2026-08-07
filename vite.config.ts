@@ -29,8 +29,8 @@ export default defineConfig(({ mode }) => {
           target: env.VITE_AGENT_RUNTIME_ORIGIN || "http://127.0.0.1:8799",
           changeOrigin: true,
         },
-        "/api": "http://127.0.0.1:8787",
-        "/artifacts": "http://127.0.0.1:8787",
+        "/api": "http://127.0.0.1:8877",
+        "/artifacts": "http://127.0.0.1:8877",
       },
     },
     server: {
@@ -44,8 +44,8 @@ export default defineConfig(({ mode }) => {
           target: env.VITE_AGENT_RUNTIME_ORIGIN || "http://127.0.0.1:8799",
           changeOrigin: true,
         },
-        "/api": "http://127.0.0.1:8787",
-        "/artifacts": "http://127.0.0.1:8787",
+        "/api": "http://127.0.0.1:8877",
+        "/artifacts": "http://127.0.0.1:8877",
       },
     },
   };

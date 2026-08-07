@@ -1,7 +1,17 @@
-@import "./app-shell-global.css";
-@import "./app-shell-layout.css";
-@import "./app-shell-profile-menu.css";
-@import "./app-shell-auth-shell.css";
-@import "./app-shell-auth-progress.css";
-@import "./app-shell-auth-fields.css";
-@import "./app-shell-responsive.css";
+@import "./app-shell.part-1.css";
+@import "./app-shell.part-2.css";
+@import "./app-shell.part-3.css";
+@import "./app-shell.part-4.css";
+@import "./app-shell.part-5.css";
+
+/* Keep the persistent agent inside the viewport grid row. */
+aside {
+  min-height: 0;
+  overflow: hidden;
+}
+
+@media (min-width: 761px) {
+  aside .user-facing-agent-chat {
+    min-height: 0;
+  }
+}

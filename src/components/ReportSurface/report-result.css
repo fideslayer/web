@@ -1,5 +1,2 @@
-@import "./report-shell.css";
-@import "./metrics.css";
-@import "./context.css";
-@import "./evidence.css";
-@import "./responsive.css";
+@import "./report-result.part-1.css";
+@import "./report-result.part-2.css";

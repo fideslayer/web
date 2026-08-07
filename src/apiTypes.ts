@@ -19,6 +19,7 @@ export interface StartValidationRunsResponse { validation: Validation; release_c
 export interface Flow {
   id: string;
   system_id?: string | null;
+  workspace_id?: string | null;
   name: string;
   site_url: string;
   environments?: Record<string, FlowEnvironment>;

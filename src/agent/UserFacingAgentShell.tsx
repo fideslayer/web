@@ -18,9 +18,11 @@ export function UserFacingAgentShell({ children }: { children: ReactNode }) {
           </span>
         </div>
         <p className="user-facing-agent-description">Ask about systems, flows, runs, and evidence.</p>
-        <AgentSuggestedPrompts />
       </header>
-      <div className="user-facing-agent-chat">{children}</div>
+      <div className="user-facing-agent-chat">
+        <AgentSuggestedPrompts />
+        {children}
+      </div>
     </section>
   );
 }

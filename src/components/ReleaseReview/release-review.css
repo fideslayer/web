@@ -1,5 +1,3 @@
-@import "./overview.css";
-@import "./decision.css";
-@import "./coverage.css";
-@import "./side-rail.css";
-@import "./responsive.css";
+@import "./release-review.part-1.css";
+@import "./release-review.part-2.css";
+@import "./release-review.part-3.css";

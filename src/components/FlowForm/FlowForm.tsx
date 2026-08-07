@@ -10,6 +10,7 @@ export function FlowForm({ onCreated }: { onCreated: (flow: Flow) => Promise<voi
   const { t } = useTranslation();
   const [name, setName] = useState("");
   const [systemId, setSystemId] = useState("");
+  const [workspaceId, setWorkspaceId] = useState("");
   const [goal, setGoal] = useState("");
   const [authHint, setAuthHint] = useState("");
   const [agentCount, setAgentCount] = useState("2");
@@ -26,6 +27,7 @@ export function FlowForm({ onCreated }: { onCreated: (flow: Flow) => Promise<voi
         try {
           const flow = await api.createFlow({
             system_id: systemId,
+            workspace_id: workspaceId,
             name: name || goal.slice(0, 40),
             site_url: "",
             goal,
@@ -35,6 +37,7 @@ export function FlowForm({ onCreated }: { onCreated: (flow: Flow) => Promise<voi
           });
           setName("");
           setSystemId("");
+          setWorkspaceId("");
           setGoal("");
           setAuthHint("");
           setAgentCount("2");
@@ -49,6 +52,7 @@ export function FlowForm({ onCreated }: { onCreated: (flow: Flow) => Promise<voi
     >
       <h2>{t("ui.flow.new")}</h2>
       <input placeholder={t("ui.flow.systemId")} required value={systemId} onChange={(e) => setSystemId(e.target.value)} />
+      <input placeholder="Workspace ID" required value={workspaceId} onChange={(e) => setWorkspaceId(e.target.value)} />
       <input placeholder={t("ui.flow.nameOptional")} value={name} onChange={(e) => setName(e.target.value)} />
       <textarea
         placeholder={t("ui.flow.goalPlaceholder")}
