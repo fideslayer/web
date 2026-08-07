@@ -7,6 +7,15 @@ pnpm lint:a11y
 printf '%s\n' 'Running WCAG browser audit...'
 pnpm test:wcag
 
+printf '%s\n' 'Generating component screenshots in an isolated temporary output...'
+component_screenshot_dir=$(mktemp -d "${TMPDIR:-/tmp}/fideslayer-component-screenshots.XXXXXX")
+trap 'rm -rf "$component_screenshot_dir"' EXIT
+SCREENSHOT_OUTPUT_ROOT="$component_screenshot_dir" pnpm screenshots:components
+
+printf '%s\n' 'Validating committed component screenshots...'
+pnpm screenshots:components:check
+pnpm screenshots:components:coverage
+
 printf '%s\n' 'Running i18n catalog validation...'
 pnpm validate:i18n
 

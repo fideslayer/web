@@ -11,6 +11,7 @@ const webRoot = resolve(dirname(scriptPath), "..");
 const repoRoot = resolve(webRoot, "../..");
 const staticRoot = join(webRoot, "storybook-static");
 const componentsRoot = join(webRoot, "src/components");
+const screenshotRoot = resolve(process.env.SCREENSHOT_OUTPUT_ROOT ?? componentsRoot);
 const checkMode = process.argv.includes("--check");
 
 const contentTypes = new Map([
@@ -126,7 +127,7 @@ function assertPng(path) {
 function expectedScreenshotPath(story) {
   const folder = storyComponentFolder(story);
   const screenshotName = `${slugifyStoryName(story.name)}.png`;
-  return join(componentsRoot, folder, "screenshots", screenshotName);
+  return join(screenshotRoot, folder, "screenshots", screenshotName);
 }
 
 function validateExistingScreenshots(stories) {
