@@ -2,7 +2,7 @@
   align-items: center;
   background: var(--panel);
   border: 0.0625rem solid var(--border);
-  border-radius: 999px;
+  border-radius: 999rem;
   color: var(--text);
   cursor: pointer;
   display: flex;
