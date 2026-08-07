@@ -19,3 +19,12 @@
   flex: 1 1 auto;
   height: 100%;
 }
+
+/* Attachments are disabled in CopilotChat; keep the composer clean if a
+   library upgrade still renders an attachment affordance. */
+.user-facing-agent-chat input[type="file"],
+.user-facing-agent-chat [data-testid*="attach" i],
+.user-facing-agent-chat [aria-label*="attach" i],
+.user-facing-agent-chat [title*="attach" i] {
+  display: none !important;
+}
