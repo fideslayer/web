@@ -2,10 +2,8 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { test } from "node:test";
 import { join } from "node:path";
-
 const root = new URL("..", import.meta.url).pathname;
 const sourceDirectory = join(root, "src");
-
 function read(path) {
   // Paths are test-controlled literals resolved under src.
   // eslint-disable-next-line security/detect-non-literal-fs-filename
@@ -33,7 +31,6 @@ test("app router is isolated in an app folder with route modules", () => {
   assertFile("app/settings/page.tsx");
   assertFile("app/environments/page.tsx");
   assertFile("app/systems/[systemId]/schedules/page.tsx");
-
   const router = read("app/router.tsx");
   assert.match(router, /createBrowserRouter/, "router should use React Router data router");
   assert.match(router, /children:/, "router should define nested route children");
@@ -41,7 +38,6 @@ test("app router is isolated in an app folder with route modules", () => {
   assert.match(router, /path: "systems\/:systemId\/schedules"/, "router should expose schedules under the selected System route");
   assert.doesNotMatch(router, /path: "schedules"/, "router should not expose a global schedules route");
 });
-
 test("every route page owns screenshot and mock directories", () => {
   const routeDirectories = [
     "app",
@@ -59,7 +55,6 @@ test("every route page owns screenshot and mock directories", () => {
     assertDirectory(`${routeDirectory}/mocks`);
   }
 });
-
 test("scheduling is scoped to the selected System instead of global navigation", () => {
   const paths = read("app/paths.ts");
   const layout = read("app/layout.tsx");
@@ -67,7 +62,6 @@ test("scheduling is scoped to the selected System instead of global navigation",
   const schedulesPage = read("app/systems/[systemId]/schedules/page.tsx");
   const i18n = read("i18nTranslations.ts");
   const surface = `${paths}\n${layout}\n${settingsPage}\n${schedulesPage}\n${i18n}`;
-
   assert.match(paths, /systemSchedules: \(systemId: string\) => `\/systems\/\$\{encodeURIComponent\(systemId\)\}\/schedules`/, "paths should expose System-owned Scheduling");
   assert.doesNotMatch(paths, /schedules: "\/schedules"/, "paths should not expose global schedules");
   assert.match(layout, /APP_PATHS\.systemSchedules\(activeSystemId\)/, "sidebar should link schedules through the active System");
@@ -80,26 +74,22 @@ test("scheduling is scoped to the selected System instead of global navigation",
   assert.match(schedulesPage, /ui\.schedules\.systemTitle/, "scheduling page copy should name the System scope");
   assert.match(surface, /SchedulePanel[\s\S]*flows=\{systemFlows\}[\s\S]*schedules=\{systemSchedules\}/, "schedule creation and listing should receive only active-System data");
 });
-
 test("environments are managed on a dedicated page, not inside general settings", () => {
   const paths = read("app/paths.ts");
   const layout = read("app/layout.tsx");
   const settingsPage = read("components/SettingsPage/SettingsPage.tsx");
   const environmentsPage = read("app/environments/page.tsx");
   const i18n = read("i18nTranslations.ts");
-
   assert.match(paths, /environments: "\/environments"/, "app paths should name the environments page");
   assert.match(`${layout}\n${i18n}`, /"app\.layout\.systems": "Systems"/, "sidebar should link directly to system management");
   assert.doesNotMatch(settingsPage, /EnvironmentSettings/, "general settings should not embed environment management");
   assert.match(environmentsPage, /EnvironmentSettings/, "environments page should render the shared environment editor");
 });
-
 test("environment management page explains impact and keeps save actions clear", () => {
   const environmentSettings = read("components/SettingsPage/EnvironmentSettings.tsx");
   const environmentSettingsView = read("components/SettingsPage/environmentSettingsView.tsx");
   const systemCard = read("components/SettingsPage/SystemCard.tsx");
   const environmentSurface = `${environmentSettings}\n${environmentSettingsView}\n${systemCard}`;
-
   assert.match(environmentSurface, /environment-summary-grid/, "page should lead with environment health/impact stats");
   assert.match(environmentSurface, /ui\.env\.managedSystems/, "page should make systems the primary workspace object");
   assert.match(environmentSurface, /System display name|system display name/, "system cards should own editable system metadata");
@@ -109,7 +99,6 @@ test("environment management page explains impact and keeps save actions clear",
   assert.match(environmentSurface, /environment-save-bar/, "save/reset actions should stay in a clear save bar");
   assert.match(environmentSurface, /ui\.env\.useInRun/, "page should connect management back to the run setup chooser");
 });
-
 test("systems are managed as first-class cards with child environments", () => {
   const environmentSettings = read("components/SettingsPage/EnvironmentSettings.tsx");
   const environmentSettingsView = read("components/SettingsPage/environmentSettingsView.tsx");
@@ -117,7 +106,6 @@ test("systems are managed as first-class cards with child environments", () => {
   const systemCard = read("components/SettingsPage/SystemCard.tsx");
   const systemCreateModal = read("components/SettingsPage/SystemCreateModal.tsx");
   const surface = `${environmentSettings}\n${environmentSettingsView}\n${systemCard}\n${systemCreateModal}`;
-
   assert.match(surface, /ui\.env\.addSystem|Add new system/, "primary creation action should create a system, not only an environment");
   assert.match(surface, /Create system/, "system creation modal should have explicit system action");
   assert.match(surface, /Add environment to this system/, "environments should be children of a system card");
@@ -125,7 +113,6 @@ test("systems are managed as first-class cards with child environments", () => {
   assert.match(surface, /onSystemPolicyChange/, "system access policy edits should apply at the system boundary");
   assert.doesNotMatch(environmentRow, /System name/, "environment rows should no longer own system metadata fields");
 });
-
 test("system UI models flows and environments as sibling resources", () => {
   assertFile("components/SystemRunModel/SystemRunModelMap.tsx");
   const paths = read("app/paths.ts");
@@ -135,7 +122,6 @@ test("system UI models flows and environments as sibling resources", () => {
   const environmentSettingsView = read("components/SettingsPage/environmentSettingsView.tsx");
   const integratedSetup = read("components/RunSetupPage/IntegratedEnvironmentSetup.tsx");
   const surface = `${layout}\n${environmentsPage}\n${modelMap}\n${environmentSettingsView}\n${integratedSetup}`;
-
   assert.match(paths, /systemFlows: \(systemId: string\) => `\/systems\/\$\{encodeURIComponent\(systemId\)\}\/flows`/, "paths should expose System-owned Flows");
   assert.match(paths, /systemEnvironments: \(systemId: string\) => `\/systems\/\$\{encodeURIComponent\(systemId\)\}\/environments`/, "paths should expose System-owned Environments");
   assert.match(paths, /systemRun: \(systemId: string, runId: string\)/, "paths should expose System-scoped Runs");
@@ -146,7 +132,6 @@ test("system UI models flows and environments as sibling resources", () => {
   assert.match(surface, /same Flow can run in several Environments|wf\.setup\.selectExecution/, "run setup should state flows are reusable across environments");
   assert.doesNotMatch(surface, /environments → flow bundles/, "sidebar should not imply Environment owns Flows");
 });
-
 test("workspace home requires selecting a System before showing Flow and Run surfaces", () => {
   const homePage = read("app/page.tsx");
   const layout = read("app/layout.tsx");
@@ -166,12 +151,10 @@ test("workspace home requires selecting a System before showing Flow and Run sur
   assert.doesNotMatch(homePage, /runs=\{runs\}/, "workspace home should not pass every workspace Run into the coverage board");
   assert.doesNotMatch(layout, /<RunList[\s\S]*flows=\{flows\}[\s\S]*runs=\{runs\}/, "sidebar should not pass every workspace Flow and Run into the list");
 });
-
 test("workspace home lists the user's Systems as the primary choice", () => {
   const homePage = read("app/page.tsx");
   const state = read("app/state.tsx");
   const surface = `${homePage}\n${state}`;
-
   assert.match(state, /systemEnvironments/, "app state should load the user's System environment library");
   assert.match(state, /loadEnvironmentPrompts/, "system list should come from persisted user/workspace settings with fallback");
   assert.match(homePage, /systemCards = systemCardsForEnvironments/, "home should derive cards from Systems, not only existing Flows");
@@ -183,23 +166,18 @@ test("workspace home lists the user's Systems as the primary choice", () => {
   assert.match(state, /writeUserSystems/, "creating a System should persist a standalone System record");
   assert.doesNotMatch(homePage, /const systemCards = systemIdsForFlows\(flows\)/, "home should not hide Systems that have no Flows yet");
 });
-
 test("existing Systems do not show the first-steps onboarding callout", () => {
   const homePage = read("app/page.tsx");
-
   assert.match(homePage, /systemCards\.length === 0/, "onboarding should be limited to workspaces without Systems");
   assert.match(homePage, /systemCards\.length === 0 \? \(/, "the first-steps callout should be conditionally rendered");
 });
-
 test("creating a System only asks for the System name", () => {
   const modal = read("components/SettingsPage/SystemCreateModal.tsx");
   const state = read("app/state.tsx");
-
   assert.match(modal, /System display name|wf\.settings\.systemName/, "creation modal should ask for the System name");
   assert.doesNotMatch(modal, /First environment name|Target URL|Initial prompt/, "creating a System should not ask for Environment details");
   assert.doesNotMatch(state, /environmentName|siteUrl|initialPrompt/, "home System creation should not require Environment fields");
 });
-
 test("systems expose an attribute-based access model for shared ownership", () => {
   const api = read("api.ts");
   const apiTypes = read("apiTypes.ts");
@@ -217,7 +195,6 @@ ${environmentRow}
 ${environmentSettingsView}
 ${systemCard}
 ${policyEditor}`;
-
   assert.match(surface, /SystemAccessPolicy/, "system environments should carry an access policy contract");
   assert.match(surface, /manage_access/, "policy should distinguish access administration from editing");
   assert.match(surface, /trigger_run/, "policy should allow users who can run without necessarily editing");
@@ -230,14 +207,12 @@ ${policyEditor}`;
   assert.match(surface, /Authorization: `Bearer \$\{authToken\}`/, "members API calls should send a bearer JWT");
   assert.doesNotMatch(surface, /x-fideslayer-user-id/, "members API calls should not trust client-supplied user IDs");
 });
-
 test("system access management edits persisted members through the API", () => {
   assertFile("components/SettingsPage/SystemMembersManager.tsx");
   const api = read("api.ts");
   const systemCard = read("components/SettingsPage/SystemCard.tsx");
   const membersManager = read("components/SettingsPage/SystemMembersManager.tsx");
   const surface = `${api}\n${systemCard}\n${membersManager}`;
-
   assert.match(surface, /SystemMembersManager/, "system cards should render a real members manager");
   assert.match(surface, /api\.listSystemMembers/, "members manager should load persisted members");
   assert.match(surface, /api\.upsertSystemMember/, "members manager should add or update persisted roles");
@@ -246,51 +221,41 @@ test("system access management edits persisted members through the API", () => {
   assert.match(surface, /owner|manager|viewer/, "UI should expose the persisted role choices");
   assert.match(surface, /authToken/, "members API calls should carry the current JWT");
 });
-
 test("product runtime surfaces avoid mock and dogfood framing", () => {
   const roots = [join(sourceDirectory, "components"), join(sourceDirectory, "stories")];
   const checkedFiles = roots.flatMap((root) => readdirSync(root, { recursive: true })
     .map((entry) => join(root, String(entry)))
     .filter((entry) => /\.(ts|tsx|css)$/.test(entry)));
-
   const offenders = checkedFiles.flatMap((file) => {
     const text = readFileSync(file, "utf8");
     const banned = new RegExp("Dog" + "food|dog" + "food|mock|Mock");
     return banned.test(text) ? [file.replace(`${sourceDirectory}/`, "")] : [];
   });
-
   assert.deepEqual(offenders, [], `rename product surfaces away from mock/dogfood framing: ${offenders.join(", ")}`);
 });
-
 test("mobile app layout stacks sidebar above route content", () => {
   const styles = read("styles.css");
-
   assert.match(styles, /@media \(max-width: 760px\)/, "styles should define a phone layout breakpoint");
   assert.match(styles, /\.layout\s*\{\s*grid-template-columns: 1fr;/s, "phone layout should not keep a fixed sidebar column");
   assert.match(styles, /border-right: 0;/, "phone sidebar should stop dividing content horizontally");
 });
-
 test("environment run setup link uses defined theme tokens", () => {
   const settingsStyles = read("components/SettingsPage/settings-page.css");
-
   assert.doesNotMatch(settingsStyles, /var\(--accent\)/, "environment CTA should not rely on an undefined accent token");
   assert.doesNotMatch(settingsStyles, /var\(--accent-text\)/, "environment links should not rely on an undefined accent text token");
   assert.match(settingsStyles, /\.use-in-run-link\s*\{[^}]*background: var\(--primary\);/s, "run setup CTA should have visible button fill");
 });
-
 test("add environment uses a modal instead of inserting a blank row inline", () => {
   const environmentSettings = read("components/SettingsPage/EnvironmentSettings.tsx");
   const environmentCreateModal = read("components/SettingsPage/EnvironmentCreateModal.tsx");
   const environmentSettingsView = read("components/SettingsPage/environmentSettingsView.tsx");
   const systemCard = read("components/SettingsPage/SystemCard.tsx");
   const environmentSurface = `${environmentSettings}\n${environmentCreateModal}\n${environmentSettingsView}\n${systemCard}`;
-
   assert.match(environmentSurface, /environment-create-modal/, "add environment should render a dedicated create modal");
   assert.match(environmentSurface, /Create system environment|wf\.settings\.createEnvironment/, "modal should have an explicit create action");
   assert.match(environmentSurface, /Add environment to this system/, "system card should open the environment creation dialog");
   assert.doesNotMatch(environmentSurface, /onClick=\{add\}>\+ Add environment/, "add button should not directly append a blank editor row");
 });
-
 test("system environments manage target URL as first-class context", () => {
   const apiTypes = read("apiTypes.ts");
   const runEnvironment = read("components/RunSetupPage/runEnvironment.ts");
@@ -298,7 +263,6 @@ test("system environments manage target URL as first-class context", () => {
   const createModal = read("components/SettingsPage/EnvironmentCreateModal.tsx");
   const preferences = read("components/RunSetupPage/environmentPreferences.ts");
   const surface = `${apiTypes}\n${runEnvironment}\n${environmentRow}\n${createModal}\n${preferences}`;
-
   assert.match(apiTypes, /site_url\?: string \| null/, "environment settings API should carry the optional environment URL");
   assert.match(runEnvironment, /siteUrl\?: string/, "environment draft should track URL separately from prompt copy");
   assert.match(surface, /Target URL/, "environment management should expose a dedicated target URL field");
@@ -306,24 +270,20 @@ test("system environments manage target URL as first-class context", () => {
   assert.match(surface, /selectedEnvironment\(state\)\?\.siteUrl/, "run setup should use the selected environment URL first");
   assert.doesNotMatch(environmentRow, /extractFirstUrl\(environment\.initialPrompt\)/, "URL preview should not depend on parsing the prompt field");
 });
-
 test("environment management does not let users choose runtime infrastructure", () => {
   const environmentSettings = read("components/SettingsPage/EnvironmentSettings.tsx");
   const environmentCreateModal = read("components/SettingsPage/EnvironmentCreateModal.tsx");
   const environmentSettingsView = read("components/SettingsPage/environmentSettingsView.tsx");
   const integratedSetup = read("components/RunSetupPage/IntegratedEnvironmentSetup.tsx");
   const environmentSurface = `${environmentSettings}\n${environmentCreateModal}\n${environmentSettingsView}\n${integratedSetup}`;
-
   assert.match(environmentSurface, /Runs always use Kubernetes/, "environment UI should state that runtime is fixed infrastructure");
   assert.doesNotMatch(environmentSurface, /<select[^>]*runtime|Docker container|Kubernetes Job\/Pod runtime|choose runtime infrastructure/i, "users should not see runtime selector or Docker/Kubernetes choice copy");
 });
-
 test("run setup chooses a System before choosing one of its environments", () => {
   const integratedSetup = read("components/RunSetupPage/IntegratedEnvironmentSetup.tsx");
   const runEnvironment = read("components/RunSetupPage/runEnvironment.ts");
   const setupSteps = read("components/RunSetupPage/runSetupSteps.tsx");
   const surface = `${integratedSetup}\n${runEnvironment}\n${setupSteps}`;
-
   assert.match(surface, /selectedSystemName/, "run setup should track the selected System separately from selectedEnvironment");
   assert.match(surface, /Choose System|wf\.setup\.chooseSystem/, "environment step should start with a System chooser");
   assert.match(surface, /Choose Environment|wf\.setup\.chooseEnvironment/, "environment step should then choose an Environment under that System");
@@ -331,12 +291,10 @@ test("run setup chooses a System before choosing one of its environments", () =>
   assert.match(surface, /System → Environment|wf\.setup\.system/, "step copy should show the product hierarchy");
   assert.doesNotMatch(integratedSetup, /<select[\s\S]*System environment for this run[\s\S]*state\.environments\.map/, "run setup should not present one flat System Environment dropdown");
 });
-
 test("run setup can attach multiple flows to one selected environment", () => {
   const setup = read("components/RunSetupPage/RunSetupPage.tsx");
   const bundle = read("components/RunSetupPage/FlowBundleSetup.tsx");
   const receipt = read("components/RunSetupPage/PreRunPreview.tsx");
-
   assert.match(bundle, /Connect flows to this environment run|wf\.setup\.connectFlows/, "setup should expose a flow bundle step");
   assert.match(bundle, /selectedExistingFlowIds/, "flow bundle should track existing flow selections");
   assert.match(setup, /\[flow\.id, \.\.\.state\.selectedExistingFlowIds\]/, "new flow and selected existing flows should share one environment run set");
@@ -346,20 +304,16 @@ test("run setup can attach multiple flows to one selected environment", () => {
   assert.match(read("app/flows/new/page.tsx"), /navigate\(APP_PATHS\.releaseReview\)/, "Run setup completion should open the Release Report, not an individual Run page");
   assert.match(receipt, /<dt><HelpLabel[\s\S]*>Flows<\/HelpLabel><\/dt>|wf\.setup\.flows/, "run receipt should show how many flows will run");
 });
-
 test("run result context uses run setup receipt metadata", () => {
   const result = read("components/ReportSurface/reportResult.ts");
-
   assert.match(result, /runReportTemplate\(flow\)/, "result context should inspect the flow report template");
   assert.match(result, /template\.change/, "result context should surface the setup change context");
   assert.match(result, /template\.environment/, "result context should surface the selected system environment receipt");
   assert.match(result, /run\.environment_key/, "environment key should be the fallback before raw site URL");
 });
-
 test("release review summarizes a run set for the human decision owner", () => {
   assertFile("app/release-review/page.tsx");
   assertFile("components/ReleaseReview/ReleaseReview.tsx");
-
   const paths = read("app/paths.ts");
   const router = read("app/router.tsx");
   const layout = read("app/layout.tsx");
@@ -368,7 +322,6 @@ test("release review summarizes a run set for the human decision owner", () => {
   const synthesisCard = read("components/ReleaseReview/ReleaseSynthesisCard.tsx");
   const stories = read("components/ReleaseReview/ReleaseReview.stories.tsx");
   const surface = `${releaseReview}\n${synthesisCard}\n${stories}`;
-
   assert.match(paths, /releaseReview: "\/release-review"/, "release review should have a stable product route");
   assert.match(router, /path: "release-review"/, "router should expose release review");
   assert.match(`${layout}\n${i18n}`, /"app\.layout\.validationReview": "Validation review"/, "sidebar should expose the validation review surface");
@@ -385,31 +338,26 @@ test("release review summarizes a run set for the human decision owner", () => {
   assert.match(surface, /Dev logs hidden by default/, "runtime logs should stay hidden by default");
   assert.doesNotMatch(surface, /Kubernetes logs|container logs|docker logs/i, "release review should not lead with runtime log details");
 });
-
 test("release review exposes grouped run progress before final report", () => {
   const releaseReview = read("components/ReleaseReview/ReleaseReview.tsx");
   const progress = read("components/ReleaseReview/ReleaseRunProgress.tsx");
   const stories = read("components/ReleaseReview/ReleaseReview.stories.tsx");
   const surface = `${releaseReview}\n${progress}\n${stories}`;
-
   assert.match(surface, /ui\.report\.headlineProgress/, "release review should orient users before the final report is ready");
   assert.match(surface, /runningCount/, "progress should summarize active Flow Runs in the group");
   assert.match(surface, /readyForReport/, "progress should distinguish report-ready runs from active or blocked runs");
   assert.match(surface, /progress-meter/, "progress summary should be accessible as a named region");
   assert.match(surface, /RunningGroupedCheck/, "Storybook should cover a partially running grouped check");
 });
-
 test("web API client targets the explicit v1 contract", () => {
   const api = read("api.ts");
   const comparisonData = read("stories/comparisonData.ts");
-
   assert.match(api, /API_PATH_PREFIX = "\/api\/v1"/, "client should call the versioned API contract");
   assert.match(api, /requestApi/, "client should route product API calls through the versioned helper");
   assert.doesNotMatch(api, /request<[^>]+>\("\/api\//, "client methods should not hard-code unversioned API paths");
   assert.doesNotMatch(comparisonData, /"\/api\/runs\//, "story evidence links should not model unversioned API URLs");
   assert.match(comparisonData, /"\/api\/v1\/runs\//, "story evidence links should use versioned API URLs");
 });
-
 test("root App delegates routing instead of branching on pathname", () => {
   const app = read("App.tsx");
   assert.match(app, /RouterProvider/, "App should render the router provider");

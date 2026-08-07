@@ -1,4 +1,5 @@
 import type { RunSetupState } from "./runSetup";
+import { Select } from "@mantine/core";
 import { HelpLabel } from "./SetupHelp";
 import { useTranslation } from "../../i18n";
 
@@ -15,12 +16,17 @@ export function ChangeContextSetup({ state, onChange }: Props) {
       <h2><HelpLabel help="This explains what the Validation is evaluating. It is report metadata only: all options still use the same backend run trigger and Evidence flow." label={t("wf.setup.changeContext")}>{t("wf.setup.whatChanged")}</HelpLabel></h2>
       <label className="environment-select-field">
         <HelpLabel help="Choose the kind of change so the Report can say whether this was a manual sanity check, PR, branch, or release candidate. It does not create a separate trigger path.">{t("wf.setup.changeType")}</HelpLabel>
-        <select value={state.changeKind} onChange={(event) => onChange({ changeKind: event.target.value as RunSetupState["changeKind"] })}>
-        <option value="manual_check">{t("wf.setup.manualCheck")}</option>
-        <option value="pull_request">{t("wf.setup.pullRequest")}</option>
-        <option value="branch">{t("wf.setup.branch")}</option>
-        <option value="release_candidate">{t("wf.setup.releaseCandidate")}</option>
-        </select>
+        <Select
+          aria-label={t("wf.setup.changeType")}
+          data={[
+            { value: "manual_check", label: t("wf.setup.manualCheck") },
+            { value: "pull_request", label: t("wf.setup.pullRequest") },
+            { value: "branch", label: t("wf.setup.branch") },
+            { value: "release_candidate", label: t("wf.setup.releaseCandidate") },
+          ]}
+          value={state.changeKind}
+          onChange={(value) => { if (value) onChange({ changeKind: value as RunSetupState["changeKind"] }); }}
+        />
       </label>
       <label className="environment-select-field">
         <HelpLabel help="A human-readable pointer such as a PR number, branch name, or RC tag. It helps reviewers connect Report findings and Evidence back to the change under review.">{t("wf.setup.reference")}</HelpLabel>

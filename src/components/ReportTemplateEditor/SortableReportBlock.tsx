@@ -1,4 +1,5 @@
 import { useSortable } from "@dnd-kit/sortable";
+import { Select } from "@mantine/core";
 import { CSS } from "@dnd-kit/utilities";
 import {
   blockLabels,
@@ -71,11 +72,16 @@ function QuestionAnswerSelect({
   return (
     <label>
       {t("wf.setup.changeType")}
-      <select value={block.answerType} onChange={(event) => onUpdate({ answerType: event.target.value as ReportAnswerType })}>
-        <option value="narrative">{t("wf.setup.summary")}</option>
-        <option value="boolean">{t("wf.setup.review")}</option>
-        <option value="rating">{t("ui.report.confidence")}</option>
-      </select>
+      <Select
+        aria-label={t("wf.setup.changeType")}
+        data={[
+          { value: "narrative", label: t("wf.setup.summary") },
+          { value: "boolean", label: t("wf.setup.review") },
+          { value: "rating", label: t("ui.report.confidence") },
+        ]}
+        value={block.answerType}
+        onChange={(value) => { if (value) onUpdate({ answerType: value as ReportAnswerType }); }}
+      />
     </label>
   );
 }
