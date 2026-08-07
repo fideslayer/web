@@ -7,6 +7,7 @@ const requiredAuth0Env = ["VITE_AUTH0_DOMAIN", "VITE_AUTH0_CLIENT_ID", "VITE_AUT
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
   const missing = requiredAuth0Env.filter((key) => !env[key]?.trim());
+  const apiOrigin = env.VITE_API_ORIGIN || "http://127.0.0.1:8877";
 
   if (missing.length > 0 && env.VITE_DEV_AUTH_BYPASS !== "true") {
     throw new Error(`Missing required Auth0 env vars: ${missing.join(", ")}`);
@@ -29,8 +30,8 @@ export default defineConfig(({ mode }) => {
           target: env.VITE_AGENT_RUNTIME_ORIGIN || "http://127.0.0.1:8799",
           changeOrigin: true,
         },
-        "/api": "http://127.0.0.1:8877",
-        "/artifacts": "http://127.0.0.1:8877",
+        "/api": apiOrigin,
+        "/artifacts": apiOrigin,
       },
     },
     server: {
@@ -44,8 +45,8 @@ export default defineConfig(({ mode }) => {
           target: env.VITE_AGENT_RUNTIME_ORIGIN || "http://127.0.0.1:8799",
           changeOrigin: true,
         },
-        "/api": "http://127.0.0.1:8877",
-        "/artifacts": "http://127.0.0.1:8877",
+        "/api": apiOrigin,
+        "/artifacts": apiOrigin,
       },
     },
   };
