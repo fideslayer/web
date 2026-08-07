@@ -12,6 +12,7 @@ type Story = StoryObj<typeof meta>;
 export const VerificationCode: Story = {
   args: { onAuthenticated: () => undefined },
   render: (args) => {
+    globalThis.history.replaceState({}, "", "/auth/verify");
     globalThis.sessionStorage.setItem(
       "fideslayer.passwordless.pending",
       JSON.stringify({ email: "qa@example.com", codeSent: true }),
