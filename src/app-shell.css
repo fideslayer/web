@@ -26,6 +26,21 @@ main {
 }
 
 @media (min-width: 761px) {
+  .layout {
+    inset: 0;
+    position: fixed;
+    width: 100%;
+  }
+
+  aside {
+    height: 100%;
+    max-height: 100%;
+  }
+
+  main {
+    overflow: auto;
+  }
+
   aside .user-facing-agent-chat {
     min-height: 0;
   }
