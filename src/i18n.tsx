@@ -31,7 +31,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const t = useCallback((key: TranslationKey, variables: TranslationVariables = {}) => {
-    return formatTranslation(TRANSLATIONS[locale][key] ?? TRANSLATIONS.en[key] ?? key, variables);
+    return formatTranslation(TRANSLATIONS[locale][key], variables);
   }, [locale]);
 
   const value = useMemo(() => ({ locale, setLocale, t }), [locale, setLocale, t]);
