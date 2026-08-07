@@ -1,4 +1,6 @@
 
+/* Component geometry uses pixel units for exact chat control sizing. */
+/* stylelint-disable unit-disallowed-list */
 .user-facing-agent {
   min-width: 0;
   min-height: 0;
