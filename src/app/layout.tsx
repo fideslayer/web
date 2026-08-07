@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { Link, Outlet, useMatch, useNavigate } from "react-router-dom";
 import placeholderIconUrl from "../assets/logos/fideslayer-placeholder.svg";
-import { UserFacingAgent } from "../agent/user-facing-agent";
+import { ResizableAgentSidebar } from "../agent/resizable-agent-sidebar";
 import { useAuthSession } from "../auth/auth-session-context";
 import { useTranslation } from "../i18n";
 import { SystemCreateModal, type SystemCreateDraft } from "../components/SettingsPage/SystemCreateModal";
@@ -29,6 +29,7 @@ function AppShell() {
   const [systemCreateOpen, setSystemCreateOpen] = useState(false);
   const [systemDraft, setSystemDraft] = useState(emptySystemDraft);
   const [systemCreateError, setSystemCreateError] = useState<string | null>(null);
+  const [agentSidebarWidth, setAgentSidebarWidth] = useState(320);
   const systemPathMatch = useMatch("/systems/:systemId");
   const systemNestedMatch = useMatch("/systems/:systemId/*");
   const activeSystemId = systemNestedMatch?.params.systemId ?? systemPathMatch?.params.systemId ?? selectedSystemId;
@@ -58,7 +59,10 @@ function AppShell() {
   };
 
   return (
-    <div className={`layout ${isAssistantPage ? "layout--assistant" : ""}`}>
+    <div
+      className={`layout ${isAssistantPage ? "layout--assistant" : ""}`}
+      style={{ gridTemplateColumns: `${agentSidebarWidth}px minmax(0, 1fr)` } as CSSProperties}
+    >
       <nav className="top-navbar">
         <Link to={APP_PATHS.home} className="brand-link" onClick={() => { setSelectedSystemId(null); }}>
           <span className="brand-lockup">
@@ -113,9 +117,11 @@ function AppShell() {
         </details>
       </nav>
       {!isAssistantPage ? (
-        <aside className="agent-sidebar">
-          <UserFacingAgent />
-        </aside>
+        <ResizableAgentSidebar
+          onOpenAssistant={() => { void navigate(APP_PATHS.assistant); }}
+          onWidthChange={setAgentSidebarWidth}
+          width={agentSidebarWidth}
+        />
       ) : null}
       <main>
         <Outlet />
