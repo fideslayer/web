@@ -1,5 +1,6 @@
 import { lazy, Suspense, type CSSProperties, type ReactNode } from "react";
 import { Group, Panel, Separator } from "react-resizable-panels";
+import { useAgentRuntimeAvailable } from "./agentRuntimeAvailability";
 
 const LazyUserFacingAgent = lazy(async () => {
   const module = await import("./user-facing-agent");
@@ -29,7 +30,10 @@ type ResizableAgentSidebarProps = {
 };
 
 export function ResizableAgentSidebar({ children, onOpenAssistant }: ResizableAgentSidebarProps) {
+  const agentRuntimeAvailable = useAgentRuntimeAvailable();
   const isMobile = window.innerWidth <= 760;
+
+  if (!agentRuntimeAvailable) return <>{children}</>;
 
   const handleLayoutChange = (layout: Record<string, number>) => {
     if ((layout["agent-sidebar"] ?? 0) >= MAX_WIDTH_PERCENTAGE) {
