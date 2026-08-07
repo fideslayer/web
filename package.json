@@ -18,7 +18,7 @@
     "screenshots:components": "node scripts/component-screenshots.mjs",
     "screenshots:components:check": "node scripts/component-screenshots.mjs --check",
     "screenshots:components:coverage": "node scripts/component-screenshot-policy.mjs",
-    "screenshots:components:validate": "node scripts/validate-component-screenshots.mjs",
+    "screenshots:components:validate": "pnpm screenshots:components && pnpm screenshots:components:check && pnpm screenshots:components:coverage",
     "screenshots:routes": "node scripts/route-screenshots.mjs",
     "test:wcag": "node scripts/route-screenshots.mjs --a11y",
     "test:routes": "node --test scripts/app-routing-structure.test.mjs",
