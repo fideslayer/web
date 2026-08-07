@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Menu } from "@mantine/core";
 import { Link, Outlet, useMatch, useNavigate } from "react-router-dom";
 import placeholderIconUrl from "../assets/logos/fideslayer-placeholder.svg";
 import { UserFacingAgent } from "../agent/user-facing-agent";
@@ -84,33 +85,27 @@ function AppShell() {
           <Link to={APP_PATHS.confidenceSpeedometer} className={`settings-link ${isConfidenceSpeedometerPage ? "active" : ""}`}>{t("app.layout.confidenceSpeedometer")}</Link>
         </div>
         <CreateMenu newFlowPath={APP_PATHS.newFlow} onCreateSystem={openSystemCreate} />
-        <details className="profile-menu">
-          <summary className="profile-trigger" aria-label={t("app.layout.profileAria")}>
-            <span className="profile-avatar" aria-hidden="true">O</span>
-            <span>{t("app.layout.profile")}</span>
-          </summary>
-          <div className="profile-menu-panel">
+        <div className="profile-menu">
+          <Menu position="bottom-end" shadow="md" width={220}>
+          <Menu.Target>
+            <button className="profile-trigger" type="button" aria-label={t("app.layout.profileAria")}>
+              <span className="profile-avatar" aria-hidden="true">O</span>
+              <span>{t("app.layout.profile")}</span>
+            </button>
+          </Menu.Target>
+          <Menu.Dropdown aria-label={t("app.layout.profileAria")}>
             {authSession ? (
               <>
-                <div className="profile-menu-email">{authSession.email}</div>
-                <button
-                  className="profile-menu-signout"
-                  type="button"
-                  onClick={(event) => {
-                    event.preventDefault();
-                    event.stopPropagation();
-                    authSession.onSignOut();
-                  }}
-                >
-                  {t("app.auth.signOut")}
-                </button>
+                <Menu.Label>{authSession.email}</Menu.Label>
+                <Menu.Item onClick={authSession.onSignOut}>{t("app.auth.signOut")}</Menu.Item>
               </>
             ) : null}
-            <Link to={APP_PATHS.settings} className={`profile-menu-link ${isSettingsPage ? "active" : ""}`}>{t("app.layout.workspaceSettings")}</Link>
-            <Link to={APP_PATHS.userSettings} className={`profile-menu-link ${isUserSettingsPage ? "active" : ""}`}>{t("app.settings.userSettings")}</Link>
-            <Link to={APP_PATHS.environments} className={`profile-menu-link ${isEnvironmentsPage ? "active" : ""}`}>{t("app.layout.systems")}</Link>
-          </div>
-        </details>
+            <Menu.Item component={Link} to={APP_PATHS.settings} className={isSettingsPage ? "active" : undefined}>{t("app.layout.workspaceSettings")}</Menu.Item>
+            <Menu.Item component={Link} to={APP_PATHS.userSettings} className={isUserSettingsPage ? "active" : undefined}>{t("app.settings.userSettings")}</Menu.Item>
+            <Menu.Item component={Link} to={APP_PATHS.environments} className={isEnvironmentsPage ? "active" : undefined}>{t("app.layout.systems")}</Menu.Item>
+          </Menu.Dropdown>
+          </Menu>
+        </div>
       </nav>
       {!isAssistantPage ? (
         <aside className="agent-sidebar">

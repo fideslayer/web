@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Select } from "@mantine/core";
 
 import { api } from "../../api";
 import type { SystemMember, SystemMemberRole } from "../../systemAccessTypes";
@@ -105,9 +106,12 @@ export function SystemMembersManager({ systemId }: SystemMembersManagerProps) {
         </label>
         <label>
           <HelpLabel help="Role determines whether the member owns the System, manages runs/environments, or only views Reports. Permissions remain deny-by-default outside explicit grants.">{t("wf.settings.accessPolicy")}</HelpLabel>
-          <select value={role} onChange={(event) => setRole(event.target.value as SystemMemberRole)}>
-            {ROLE_OPTIONS.map((option) => <option key={option} value={option}>{option}</option>)}
-          </select>
+          <Select
+            aria-label={t("wf.settings.accessPolicy")}
+            data={ROLE_OPTIONS}
+            value={role}
+            onChange={(value) => { if (value) setRole(value as SystemMemberRole); }}
+          />
         </label>
         <HelpLabel help="Save member persists this user's role through the System members API, affecting future manage, run, and report access.">{t("wf.settings.close")}</HelpLabel>
         <button disabled={saving} type="button" onClick={saveMember}>{saving ? t("wf.settings.defaultState") : t("wf.settings.close")}</button>

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Select } from "@mantine/core";
 import { api } from "../../api";
 import type { Flow, Schedule } from "../../api";
 import { useTranslation } from "../../i18n";
@@ -46,17 +47,25 @@ export function SchedulePanel({
         <form className="schedule-form" onSubmit={(event) => submit(event, { flowId, environmentKey, localTime, timezone, systemId, onChanged, setError })}>
           <label>
             <HelpLabel help={t("ui.schedules.systemFlow")}>{t("ui.schedules.systemFlow")}</HelpLabel>
-            <select required value={flowId} onChange={(event) => setFlowId(event.target.value)}>
-              <option value="">{t("ui.schedules.pickFlow")}</option>
-              {flows.map((flow) => <option key={flow.id} value={flow.id}>{flow.name}</option>)}
-            </select>
+            <Select
+              aria-label={t("ui.schedules.systemFlow")}
+              data={flows.map((flow) => ({ value: flow.id, label: flow.name }))}
+              placeholder={t("ui.schedules.pickFlow")}
+              required
+              value={flowId}
+              onChange={(value) => setFlowId(value ?? "")}
+            />
           </label>
           <label>
             <HelpLabel help={t("ui.schedules.environmentKey")}>{t("ui.schedules.environmentKey")}</HelpLabel>
-            <input list="system-schedule-environments" value={environmentKey} onChange={(event) => setEnvironmentKey(event.target.value)} />
-            <datalist id="system-schedule-environments">
-              {environmentKeys.map((key) => <option key={key} value={key} />)}
-            </datalist>
+            <Select
+              aria-label={t("ui.schedules.environmentKey")}
+              data={environmentKeys}
+              value={environmentKey}
+              onChange={(value) => setEnvironmentKey(value ?? "")}
+              searchable
+              allowDeselect={false}
+            />
           </label>
           <label>
             <HelpLabel help={t("ui.schedules.localTime")}>{t("ui.schedules.localTime")}</HelpLabel>

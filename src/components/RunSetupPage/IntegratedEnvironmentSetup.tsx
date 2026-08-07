@@ -10,6 +10,7 @@ import type { RunSetupState } from "./runSetup";
 import { HelpLabel } from "./SetupHelp";
 import "./system-environment-picker.css";
 import { useTranslation } from "../../i18n";
+import { Select } from "@mantine/core";
 
 interface Props {
   state: RunSetupState;
@@ -39,22 +40,16 @@ export function IntegratedEnvironmentSetup({ state, onChange }: Props) {
       <div className="system-environment-picker">
         <label className="environment-select-field">
           <HelpLabel help="A System is the product or site being validated. Access, Environments, Flows, Runs, Reports, and Evidence inherit this product boundary.">{t("wf.setup.chooseSystem")}</HelpLabel>
-          <select value={selectedSystem} onChange={(event) => chooseSystem(event.target.value)}>
-            {systems.map((system) => <option key={system} value={system}>{system}</option>)}
-          </select>
+          <Select aria-label={t("wf.setup.chooseSystem")} data={systems} value={selectedSystem} onChange={(value) => { if (value) chooseSystem(value); }} />
         </label>
         <label className="environment-select-field">
           <HelpLabel help="An Environment is a managed runtime context such as QA, staging, or prod. It supplies site_url and initial prompt so the backend can start Runs consistently.">{t("wf.setup.chooseEnvironment")}</HelpLabel>
-          <select
-            value={selected?.id ?? ""}
-            onChange={(event) => onChange({ selectedEnvironment: event.target.value })}
-          >
-            {environments.map((environment) => (
-              <option key={environment.id} value={environment.id}>
-                {environment.name.trim() || t("wf.setup.chooseEnvironment")}
-              </option>
-            ))}
-          </select>
+          <Select
+            aria-label={t("wf.setup.chooseEnvironment")}
+            data={environments.map((environment) => ({ value: environment.id, label: environment.name.trim() || t("wf.setup.chooseEnvironment") }))}
+            value={selected?.id ?? null}
+            onChange={(value) => { if (value) onChange({ selectedEnvironment: value }); }}
+          />
         </label>
       </div>
       {selected ? (
