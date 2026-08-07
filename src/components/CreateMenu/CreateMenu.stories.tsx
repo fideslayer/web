@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MemoryRouter } from "react-router-dom";
 import { CreateMenu } from "./CreateMenu";
+import type { WorkspaceTransferFile } from "../../workspaceTransfer";
 
 const meta = {
   title: "Components/CreateMenu",
@@ -19,8 +20,23 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+const emptyWorkspaceTransfer: WorkspaceTransferFile = {
+  format: "fideslayer-workspace",
+  version: 1,
+  exported_at: new Date(0).toISOString(),
+  environments: [],
+  flows: [],
+  systems: [],
+};
+
+const transferArgs = {
+  exportWorkspace: () => emptyWorkspaceTransfer,
+  importWorkspace: async (_snapshot: WorkspaceTransferFile) => {},
+};
+
 export const Open: Story = {
   args: {
+    ...transferArgs,
     defaultOpened: true,
     newFlowPath: "/flows/new",
     onCreateSystem: () => {},
@@ -29,6 +45,7 @@ export const Open: Story = {
 
 export const Collapsed: Story = {
   args: {
+    ...transferArgs,
     newFlowPath: "/flows/new",
     onCreateSystem: () => {},
   },

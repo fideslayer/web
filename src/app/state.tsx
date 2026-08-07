@@ -8,29 +8,10 @@ import type { EnvironmentPromptDraft } from "../components/RunSetupPage/runEnvir
 import type { SystemCreateDraft } from "../components/SettingsPage/SystemCreateModal";
 import { createUserSystem, readUserSystems, writeUserSystems } from "../components/SettingsPage/systemPreferences";
 import type { UserSystemRecord } from "../components/SettingsPage/systemPreferences";
+import { useWorkspaceTransfer } from "./workspaceTransfer";
 import { useThemeMode } from "../theme";
 import { APP_PATHS } from "./paths";
-
-type AppState = {
-  createSystem: (draft: SystemCreateDraft) => Promise<string>;
-  error: string | null;
-  flows: Flow[];
-  validations: Validation[];
-  refresh: () => Promise<void>;
-  runs: Run[];
-  schedules: Schedule[];
-  selectRun: (runId: string) => void;
-  selectedSystemId: string | null;
-  selectedFlowForRun: (runId: string) => Flow | null;
-  setSelectedSystemId: (systemId: string | null) => void;
-  showArchivedRuns: boolean;
-  startRun: (flowId: string) => Promise<void>;
-  setShowArchivedRuns: (showArchived: boolean) => void;
-  systemRecords: UserSystemRecord[];
-  systemEnvironments: EnvironmentPromptDraft[];
-  setTheme: (theme: "light" | "dark") => void;
-  theme: "light" | "dark";
-};
+import type { AppState } from "./stateTypes";
 
 const AppStateContext = createContext<AppState | null>(null);
 
@@ -102,8 +83,17 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     return systemName;
   }, [systemRecords]);
 
+  const { exportWorkspace, importWorkspace } = useWorkspaceTransfer({
+    flows,
+    refresh,
+    systemEnvironments,
+    systemRecords,
+  });
+
   const value = useMemo<AppState>(() => ({
     createSystem,
+    exportWorkspace,
+    importWorkspace,
     error,
     flows,
     validations,
@@ -124,7 +114,9 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   }), [
     createSystem,
     error,
+    exportWorkspace,
     flows,
+    importWorkspace,
     validations,
     refresh,
     runs,
