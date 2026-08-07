@@ -1,9 +1,37 @@
-.system-environment-picker {
+.system-choice-list {
   display: grid;
   gap: 10px;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-@media (max-width: 760px) {
-  .system-environment-picker { grid-template-columns: minmax(0, 1fr); }
+.system-choice,
+.selected-system-summary {
+  align-items: flex-start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  cursor: pointer;
+  display: grid;
+  gap: 3px;
+  padding: 14px;
+  text-align: left;
+  width: 100%;
+}
+
+.system-choice:hover,
+.system-choice:focus-visible {
+  border-color: var(--primary);
+}
+
+.selected-system-summary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.system-choice span,
+.selected-system-summary span {
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.8;
 }

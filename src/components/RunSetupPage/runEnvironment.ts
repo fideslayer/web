@@ -67,10 +67,10 @@ export function environmentMap(state: EnvironmentPromptState) {
 
 export function environmentPreview(state: EnvironmentPromptState) {
   const environment = selectedEnvironment(state);
-  if (!environment) return "Missing system environment prompt";
+  if (!environment) return "Missing system environment";
   const name = environment.name.trim() || "Unnamed environment";
-  const target = environment.siteUrl?.trim() || extractFirstUrl(environment.initialPrompt) || "Missing target URL";
-  return `${systemName(environment)} · ${name} · ${target}: ${environment.initialPrompt.trim() || "Missing initial prompt"}`;
+  const target = selectedSiteUrl(state) || "Missing target URL";
+  return `${systemName(environment)} · ${name} · ${target}`;
 }
 
 export function selectedSiteUrl(state: EnvironmentPromptState) {

@@ -1,16 +1,12 @@
 import {
   environmentsForSystem,
-  selectedEnvironment,
   selectedSystemName,
-  systemName,
   systemNames,
 } from "./runEnvironment";
-import type { EnvironmentPromptDraft } from "./runEnvironment";
 import type { RunSetupState } from "./runSetup";
 import { HelpLabel } from "./SetupHelp";
 import "./system-environment-picker.css";
 import { useTranslation } from "../../i18n";
-import { Select } from "@mantine/core";
 
 interface Props {
   state: RunSetupState;
@@ -21,8 +17,6 @@ export function IntegratedEnvironmentSetup({ state, onChange }: Props) {
   const { t } = useTranslation();
   const systems = systemNames(state);
   const selectedSystem = selectedSystemName(state);
-  const environments: EnvironmentPromptDraft[] = environmentsForSystem(state, selectedSystem);
-  const selected = selectedEnvironment(state);
 
   const chooseSystem = (system: string) => {
     const firstEnvironment = environmentsForSystem(state, system)[0];
@@ -34,59 +28,25 @@ export function IntegratedEnvironmentSetup({ state, onChange }: Props) {
 
   return (
     <section className="setup-card">
-      <p className="eyebrow">2. {t("wf.setup.system")} → {t("wf.setup.chooseEnvironment")}</p>
-      <h2><HelpLabel help="The selected System Environment supplies the target site URL and startup context for every Flow in this Validation. Users pick a managed environment instead of pasting target URLs into each Run.">{t("wf.setup.selectExecution")}</HelpLabel></h2>
-      <p className="muted">{t("wf.setup.selectExecution")}</p>
-      <div className="system-environment-picker">
-        <label className="environment-select-field">
-          <HelpLabel help="A System is the product or site being validated. Access, Environments, Flows, Runs, Reports, and Evidence inherit this product boundary.">{t("wf.setup.chooseSystem")}</HelpLabel>
-          <Select aria-label={t("wf.setup.chooseSystem")} data={systems} value={selectedSystem} onChange={(value) => { if (value) chooseSystem(value); }} />
-        </label>
-        <label className="environment-select-field">
-          <HelpLabel help="An Environment is a managed runtime context such as QA, staging, or prod. It supplies site_url and initial prompt so the backend can start Runs consistently.">{t("wf.setup.chooseEnvironment")}</HelpLabel>
-          <Select
-            aria-label={t("wf.setup.chooseEnvironment")}
-            data={environments.map((environment) => ({ value: environment.id, label: environment.name.trim() || t("wf.setup.chooseEnvironment") }))}
-            value={selected?.id ?? null}
-            onChange={(value) => { if (value) onChange({ selectedEnvironment: value }); }}
-          />
-        </label>
+      <p className="eyebrow">2. {t("wf.setup.system")}</p>
+      <h2><HelpLabel help="A Flow belongs to a System. The run resolves that System's managed default environment internally, so Flow authors never choose an environment.">{t("wf.setup.chooseSystem")}</HelpLabel></h2>
+      <div className="system-choice-list" aria-label={t("wf.setup.chooseSystem")}>
+        {[selectedSystem, ...systems.filter((system) => system !== selectedSystem)].filter(Boolean).map((system) => {
+          const isSelected = system === selectedSystem;
+          return (
+            <button
+              aria-current={isSelected ? "true" : undefined}
+              className={isSelected ? "selected-system-summary" : "system-choice"}
+              key={system}
+              type="button"
+              onClick={() => chooseSystem(system)}
+            >
+              <span>{isSelected ? t("wf.setup.system") : t("wf.setup.chooseSystem")}</span>
+              <strong>{system}</strong>
+            </button>
+          );
+        })}
       </div>
-      {selected ? (
-        <div className="selected-environment-preview">
-          <strong>{systemName(selected)}</strong>
-          <span>{selected.name.trim() || t("wf.setup.chooseEnvironment")}</span>
-          <span>{t("wf.settings.accessPolicy")}</span>
-          <span>{t("wf.setup.report")}</span>
-          <p>{selected.initialPrompt.trim() || t("wf.setup.authHints")}</p>
-        </div>
-      ) : null}
-      <p className="settings-hint"><a href="/environments">{t("wf.setup.manageSystems")}</a></p>
-      <label className="check-row">
-        <input
-          checked={state.privateEnvironment}
-          type="checkbox"
-          onChange={(event) => onChange({ privateEnvironment: event.target.checked })}
-        />
-        <HelpLabel help="Mark this when the agent needs authenticated access or private test data. The Report can explain that access context affected the Evidence collection.">{t("wf.setup.privateEnvironment")}</HelpLabel>
-      </label>
-      <label className="environment-select-field">
-        <HelpLabel help="Describe where access is available and what the agent should know. Do not paste secrets; these hints become run context and may appear in the Report receipt unless redacted.">{t("wf.setup.authHints")}</HelpLabel>
-        <textarea
-          placeholder={t("wf.setup.authHints")}
-          rows={3}
-          value={state.authHint}
-          onChange={(event) => onChange({ authHint: event.target.value })}
-        />
-      </label>
-      <label className="check-row">
-        <input
-          checked={state.sensitiveAuthHint}
-          type="checkbox"
-          onChange={(event) => onChange({ sensitiveAuthHint: event.target.checked })}
-        />
-        <HelpLabel help="Hide sensitive access context from the visible setup preview while still keeping enough backend context to run the Validation safely.">{t("wf.setup.redactHints")}</HelpLabel>
-      </label>
     </section>
   );
 }

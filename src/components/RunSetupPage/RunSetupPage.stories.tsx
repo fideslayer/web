@@ -30,6 +30,12 @@ export const Default: Story = {
           name: "prod",
           initialPrompt: "Run against https://app.guidde.com and avoid destructive actions.",
         },
+        {
+          id: "marketing-qa",
+          systemName: "Marketing website",
+          name: "qa",
+          initialPrompt: "Run against https://qa.marketing.example.com with QA seeded data.",
+        },
       ],
       selectedExistingFlowIds: ["flow_export"],
       selectedEnvironment: "staging",

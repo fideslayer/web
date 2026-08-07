@@ -279,17 +279,19 @@ test("environment management does not let users choose runtime infrastructure", 
   assert.match(environmentSurface, /Runs always use Kubernetes/, "environment UI should state that runtime is fixed infrastructure");
   assert.doesNotMatch(environmentSurface, /<select[^>]*runtime|Docker container|Kubernetes Job\/Pod runtime|choose runtime infrastructure/i, "users should not see runtime selector or Docker/Kubernetes choice copy");
 });
-test("run setup chooses a System before choosing one of its environments", () => {
+test("flow setup chooses a System and resolves its default environment internally", () => {
   const integratedSetup = read("components/RunSetupPage/IntegratedEnvironmentSetup.tsx");
   const runEnvironment = read("components/RunSetupPage/runEnvironment.ts");
-  const setupSteps = read("components/RunSetupPage/runSetupSteps.tsx");
-  const surface = `${integratedSetup}\n${runEnvironment}\n${setupSteps}`;
-  assert.match(surface, /selectedSystemName/, "run setup should track the selected System separately from selectedEnvironment");
-  assert.match(surface, /Choose System|wf\.setup\.chooseSystem/, "environment step should start with a System chooser");
-  assert.match(surface, /Choose Environment|wf\.setup\.chooseEnvironment/, "environment step should then choose an Environment under that System");
-  assert.match(surface, /environmentsForSystem/, "environment choices should be filtered by the selected System");
-  assert.match(surface, /System → Environment|wf\.setup\.system/, "step copy should show the product hierarchy");
-  assert.doesNotMatch(integratedSetup, /<select[\s\S]*System environment for this run[\s\S]*state\.environments\.map/, "run setup should not present one flat System Environment dropdown");
+  const receipt = read("components/RunSetupPage/PreRunPreview.tsx");
+  const surface = `${integratedSetup}\n${runEnvironment}`;
+  assert.match(surface, /selectedSystemName/, "flow setup should track the selected System separately from the run environment");
+  assert.match(integratedSetup, /system-choice-list/, "flow setup should show a list of Systems");
+  assert.match(integratedSetup, /selected-system-summary/, "the selected System should remain at the top");
+  assert.doesNotMatch(integratedSetup, /<Select/, "flow setup should not hide Systems behind a dropdown");
+  assert.doesNotMatch(integratedSetup, /\/environments|wf\.setup\.manageSystems/, "flow setup should not link to managing Systems or Environments");
+  assert.doesNotMatch(integratedSetup, /aria-label=\{t\("wf\.setup\.chooseEnvironment"\)\}/, "flow setup should not expose an Environment chooser");
+  assert.doesNotMatch(integratedSetup, /System → Environment/, "flow setup should not frame the user task as an environment choice");
+  assert.doesNotMatch(receipt, /wf\.setup\.chooseEnvironment/, "the receipt should not tell users to choose an Environment");
 });
 test("run setup can attach multiple flows to one selected environment", () => {
   const setup = read("components/RunSetupPage/RunSetupPage.tsx");
@@ -303,6 +305,16 @@ test("run setup can attach multiple flows to one selected environment", () => {
   assert.match(setup, /flow_ids: flowIds/, "Validation trigger should attach the selected flow ids");
   assert.match(read("app/flows/new/page.tsx"), /navigate\(APP_PATHS\.releaseReview\)/, "Run setup completion should open the Release Report, not an individual Run page");
   assert.match(receipt, /<dt><HelpLabel[\s\S]*>Flows<\/HelpLabel><\/dt>|wf\.setup\.flows/, "run receipt should show how many flows will run");
+});
+test("run setup keeps environment prompts and flow auth configuration out of the System step", () => {
+  const systemSetup = read("components/RunSetupPage/IntegratedEnvironmentSetup.tsx");
+  const flowSetup = read("components/RunSetupPage/FlowGoalSetup.tsx");
+  const runEnvironment = read("components/RunSetupPage/runEnvironment.ts");
+  const environmentPreview = runEnvironment.slice(runEnvironment.indexOf("export function environmentPreview"), runEnvironment.indexOf("export function selectedSiteUrl"));
+  assert.doesNotMatch(systemSetup, /selected\.initialPrompt|state\.authHint|wf\.setup\.authHints/, "System step should only choose System and Environment, without exposing startup prompts or Flow auth input");
+  assert.doesNotMatch(environmentPreview, /initialPrompt/, "System receipt context should not expose the Environment startup prompt");
+  assert.match(flowSetup, /state\.authHint/, "Flow step should own the optional auth hint");
+  assert.match(flowSetup, /onChange\(\{ authHint:/, "Flow auth hint should update the Flow configuration");
 });
 test("run result context uses run setup receipt metadata", () => {
   const result = read("components/ReportSurface/reportResult.ts");

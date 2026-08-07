@@ -21,13 +21,13 @@ export function PreRunPreview({ busy, error, flowCount, preview, readiness, onJu
       <div className="receipt-header">
         <div>
           <p className="eyebrow">{t("wf.setup.review")} · {t("wf.setup.report")}</p>
-          <h2><HelpLabel help="The receipt is the final human check before runtime starts. It shows the Environment, Flow bundle, Report questions, and Evidence expectations that will shape the Validation output.">{t("wf.setup.ready")}</HelpLabel></h2>
+          <h2><HelpLabel help="The receipt is the final human check before runtime starts. It shows the System, Flow bundle, Report questions, and Evidence expectations that will shape the Validation output.">{t("wf.setup.ready")}</HelpLabel></h2>
         </div>
         <span className={`receipt-state ${canStart ? "ready" : "missing"}`}>{canStart ? t("wf.setup.ready") : t("wf.setup.review")}</span>
       </div>
       <ReceiptChecklist onJump={onJump} readiness={readiness} />
       <dl className="preview-grid compact">
-        <dt><HelpLabel help="The selected Environment provides the target site and startup context for every Run in this Validation.">{t("wf.setup.chooseEnvironment")}</HelpLabel></dt>
+        <dt><HelpLabel help="The selected System resolves its managed default Environment and target site internally for every Run in this Validation.">{t("wf.setup.system")}</HelpLabel></dt>
         <dd>{preview.environment}</dd>
         <dt><HelpLabel help={t("wf.settings.accessPolicy")}>{t("wf.settings.accessPolicy")}</HelpLabel></dt>
         <dd>{preview.accessPolicy}</dd>
@@ -57,7 +57,7 @@ function ReceiptChecklist({ onJump, readiness }: { onJump?: (index: number) => v
   const { t } = useTranslation();
   const items: { key: SetupStepKey; label: string; ready: boolean; step: number }[] = [
     { key: "change", label: t("wf.setup.changeContext"), ready: readiness.change, step: 0 },
-    { key: "environment", label: t("wf.setup.chooseEnvironment"), ready: readiness.environment, step: 1 },
+    { key: "environment", label: t("wf.setup.system"), ready: readiness.environment, step: 1 },
     { key: "mission", label: t("wf.setup.agentMission"), ready: readiness.mission, step: 2 },
     { key: "report", label: t("wf.setup.reportContract"), ready: readiness.report, step: 4 },
   ];
