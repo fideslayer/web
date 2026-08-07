@@ -282,14 +282,21 @@ test("environment management does not let users choose runtime infrastructure", 
 test("flow setup chooses a System and resolves its default environment internally", () => {
   const integratedSetup = read("components/RunSetupPage/IntegratedEnvironmentSetup.tsx");
   const runEnvironment = read("components/RunSetupPage/runEnvironment.ts");
+  const steps = read("components/RunSetupPage/runSetupSteps.tsx");
+  const page = read("components/RunSetupPage/RunSetupPage.tsx");
   const receipt = read("components/RunSetupPage/PreRunPreview.tsx");
   const surface = `${integratedSetup}\n${runEnvironment}`;
   assert.match(surface, /selectedSystemName/, "flow setup should track the selected System separately from the run environment");
   assert.match(integratedSetup, /system-choice-list/, "flow setup should show a list of Systems");
   assert.match(integratedSetup, /selected-system-summary/, "the selected System should remain at the top");
+  assert.match(integratedSetup, /<NavLink/, "system choices should use Mantine's selection-list primitive");
+  assert.match(integratedSetup, /active/, "the selected System should use the library active state");
+  assert.doesNotMatch(integratedSetup, /<FidesButton/, "system selection should not present each choice as a primary action");
   assert.doesNotMatch(integratedSetup, /<Select/, "flow setup should not hide Systems behind a dropdown");
   assert.doesNotMatch(integratedSetup, /\/environments|wf\.setup\.manageSystems/, "flow setup should not link to managing Systems or Environments");
   assert.doesNotMatch(integratedSetup, /aria-label=\{t\("wf\.setup\.chooseEnvironment"\)\}/, "flow setup should not expose an Environment chooser");
+  assert.match(steps, /includeSystemStep/, "the setup step list should be able to omit System selection");
+  assert.match(page, /systemNames\(state\)\.length > 1/, "the System step should only appear when multiple Systems exist");
   assert.doesNotMatch(integratedSetup, /System → Environment/, "flow setup should not frame the user task as an environment choice");
   assert.doesNotMatch(receipt, /wf\.setup\.chooseEnvironment/, "the receipt should not tell users to choose an Environment");
 });

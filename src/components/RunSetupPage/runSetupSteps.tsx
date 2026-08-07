@@ -29,10 +29,10 @@ export function setupReadiness(state: RunSetupState, reportBlocks: number): Setu
   };
 }
 
-export function setupSteps(readiness: SetupReadiness): SetupStep[] {
+export function setupSteps(readiness: SetupReadiness, includeSystemStep = true): SetupStep[] {
   return [
     { key: "change", label: "wf.setup.change", title: "wf.setup.whatChanged", description: "wf.setup.changeDescription", ready: readiness.change, required: true },
-    { key: "environment", label: "wf.setup.system", title: "wf.setup.selectExecution", description: "wf.setup.environmentDescription", ready: readiness.environment, required: true },
+    ...(includeSystemStep ? [{ key: "environment" as const, label: "wf.setup.system" as const, title: "wf.setup.selectExecution" as const, description: "wf.setup.environmentDescription" as const, ready: readiness.environment, required: true }] : []),
     { key: "mission", label: "wf.setup.mission", title: "wf.setup.agentMission", description: "wf.setup.missionDescription", ready: readiness.mission, required: true },
     { key: "flows", label: "wf.setup.flows", title: "wf.setup.connectFlows", description: "wf.setup.flowsDescription", ready: readiness.environment && readiness.mission, required: false },
     { key: "report", label: "wf.setup.report", title: "wf.setup.reportContract", description: "wf.setup.reportDescription", ready: readiness.report, required: false },
@@ -72,6 +72,6 @@ function stepClass(step: SetupStep, index: number, activeStep: number) {
   return step.ready ? "done" : "pending";
 }
 
-export function clampStep(index: number) {
-  return Math.min(Math.max(Math.trunc(index), 0), 5);
+export function clampStep(index: number, maxStep = 5) {
+  return Math.min(Math.max(Math.trunc(index), 0), maxStep);
 }

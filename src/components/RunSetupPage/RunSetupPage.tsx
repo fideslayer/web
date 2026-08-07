@@ -7,7 +7,7 @@ import { ReportContractSetup } from "./ReportContractSetup";
 import { IntegratedEnvironmentSetup } from "./IntegratedEnvironmentSetup";
 import { FlowBundleSetup } from "./FlowBundleSetup";
 import { PreRunPreview } from "./PreRunPreview";
-import { selectedEnvironmentKey, systemName } from "./runEnvironment";
+import { selectedEnvironmentKey, systemName, systemNames } from "./runEnvironment";
 import { buildRunFlow, createInitialRunSetup, deriveRunPreview, validateRunSetup } from "./runSetup";
 import { buildValidationContext } from "./runSetupValidation";
 import type { RunSetupState } from "./runSetup";
@@ -27,13 +27,18 @@ interface Props {
 export function RunSetupPage({ activeStepIndex = 0, existingFlows = [], initialState, onStarted }: Props) {
   const { t } = useTranslation();
   const [state, setState] = useState<RunSetupState>(() => initialState ?? createInitialRunSetup());
-  const [activeStep, setActiveStep] = useState(() => clampStep(activeStepIndex));
+  const includeSystemStep = systemNames(state).length > 1;
+  const [activeStep, setActiveStep] = useState(() => clampStep(activeStepIndex, includeSystemStep ? 5 : 4));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const preview = useMemo(() => deriveRunPreview(state), [state]);
   const readiness = setupReadiness(state, preview.blocks.length);
-  const steps = setupSteps(readiness);
+  const steps = setupSteps(readiness, includeSystemStep);
   const step = steps[activeStep];
+
+  useEffect(() => {
+    setActiveStep((current) => clampStep(current, steps.length - 1));
+  }, [steps.length]);
 
   useEffect(() => {
     if (initialState) return;
