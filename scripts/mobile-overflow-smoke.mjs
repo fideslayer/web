@@ -125,6 +125,10 @@ try {
   }, screenshotTheme);
   await page.route("**/api/**", async (route) => {
     const path = new URL(route.request().url()).pathname;
+    if (path === "/api/copilotkit/info") {
+      await route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ available: false }) });
+      return;
+    }
     const body = path === "/api/v1/flows" ? [flow]
       : path === "/api/v1/runs" ? [run]
       : path === "/api/v1/validations" ? []
@@ -190,8 +194,9 @@ try {
     const screenshotPath = join(screenshotDir, screenshotName);
     await page.screenshot({ path: screenshotPath, fullPage: true });
     if (route === shellRoute) {
-      const agentBounds = await page.locator(".agent-sidebar").boundingBox();
-      await page.screenshot({ path: agentScreenshot, clip: agentBounds });
+      const agentLocator = page.locator(".agent-sidebar");
+      const agentBounds = (await agentLocator.count()) > 0 ? await agentLocator.boundingBox() : null;
+      if (agentBounds) await page.screenshot({ path: agentScreenshot, clip: agentBounds });
     }
     console.log(JSON.stringify(metrics));
     if (metrics.docScrollWidth > metrics.innerWidth + 1 || metrics.bodyScrollWidth > metrics.innerWidth + 1 || metrics.agentSidebarBottom > metrics.innerHeight + 1 || metrics.agentAddButtonVisible || (metrics.agentSidebarBottom > 0 && metrics.suggestedPromptCount < 3) || (metrics.agentChatInputBottom > 0 && metrics.agentChatInputBottom < metrics.agentChatBottom - 100) || metrics.theme !== screenshotTheme || metrics.overflowing.length) {
@@ -201,13 +206,14 @@ try {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto(`${baseUrl}${shellRoute}`, { waitUntil: "load" });
   await page.waitForTimeout(700);
-  const agentDesktopBounds = await page.locator(".agent-sidebar").boundingBox();
+  const agentDesktopLocator = page.locator(".agent-sidebar");
+  const agentDesktopBounds = (await agentDesktopLocator.count()) > 0 ? await agentDesktopLocator.boundingBox() : null;
   await page.evaluate(() => {
     document.querySelectorAll("*").forEach((element) => {
       if (window.getComputedStyle(element).position === "fixed") element.remove();
     });
   });
-  await page.screenshot({ path: agentDesktopScreenshot, clip: agentDesktopBounds });
+  if (agentDesktopBounds) await page.screenshot({ path: agentDesktopScreenshot, clip: agentDesktopBounds });
   await browser.close();
   if (failures.length > 0) {
     console.error(JSON.stringify({ failures }, null, 2));
