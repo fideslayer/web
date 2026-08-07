@@ -5,9 +5,24 @@
 @import "./app-shell.part-5.css";
 
 /* Keep the persistent agent inside the viewport grid row. */
+.layout {
+  min-height: 0;
+  overflow: hidden;
+}
+
 aside {
   min-height: 0;
   overflow: hidden;
+}
+
+main {
+  min-height: 0;
+}
+
+@media (max-width: 760px) {
+  .layout {
+    overflow: visible;
+  }
 }
 
 @media (min-width: 761px) {
