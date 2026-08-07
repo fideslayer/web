@@ -8,7 +8,7 @@ const screenshotMode = import.meta.env.VITE_SCREENSHOT_MODE === "true";
 export function UserFacingAgent() {
   return (
     <UserFacingAgentShell>
-      {screenshotMode ? <AgentScreenshotFixture /> : <CopilotChat agentId="default" />}
+      {screenshotMode ? <AgentScreenshotFixture /> : <CopilotChat agentId="default" attachments={{ enabled: false }} />}
     </UserFacingAgentShell>
   );
 }
