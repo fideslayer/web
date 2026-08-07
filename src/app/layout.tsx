@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Menu } from "@mantine/core";
 import { Link, Outlet, useMatch, useNavigate } from "react-router-dom";
 import placeholderIconUrl from "../assets/logos/fideslayer-placeholder.svg";
-import { UserFacingAgent } from "../agent/user-facing-agent";
+import { ResizableAgentSidebar } from "../agent/resizable-agent-sidebar";
 import { useAuthSession } from "../auth/auth-session-context";
 import { useTranslation } from "../i18n";
 import { SystemCreateModal, type SystemCreateDraft } from "../components/SettingsPage/SystemCreateModal";
@@ -30,6 +30,7 @@ function AppShell() {
   const [systemCreateOpen, setSystemCreateOpen] = useState(false);
   const [systemDraft, setSystemDraft] = useState(emptySystemDraft);
   const [systemCreateError, setSystemCreateError] = useState<string | null>(null);
+
   const systemPathMatch = useMatch("/systems/:systemId");
   const systemNestedMatch = useMatch("/systems/:systemId/*");
   const activeSystemId = systemNestedMatch?.params.systemId ?? systemPathMatch?.params.systemId ?? selectedSystemId;
@@ -108,13 +109,18 @@ function AppShell() {
         </div>
       </nav>
       {!isAssistantPage ? (
-        <aside className="agent-sidebar">
-          <UserFacingAgent />
-        </aside>
-      ) : null}
-      <main>
-        <Outlet />
-      </main>
+        <ResizableAgentSidebar
+          onOpenAssistant={() => { void navigate(APP_PATHS.assistant); }}
+        >
+          <main>
+            <Outlet />
+          </main>
+        </ResizableAgentSidebar>
+      ) : (
+        <main>
+          <Outlet />
+        </main>
+      )}
       {systemCreateOpen ? (
         <SystemCreateModal
           createDraft={systemDraft}
