@@ -1,0 +1,23 @@
+.question-card h3 {
+  margin: 0 0 0.35rem;
+}
+.question-card button {
+  margin-right: 0.5rem;
+}
+.evidence-bundle-card ul {
+  line-height: 1.8;
+  margin: 0.5rem 0;
+  padding-left: 1.2rem;
+}
+@media (max-width: 900px) {
+  .release-grid,
+  .release-side-rail,
+  .section-heading-row,
+  .coverage-row {
+    grid-template-columns: 1fr;
+  }
+  .release-hero {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

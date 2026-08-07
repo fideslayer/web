@@ -53,7 +53,7 @@ export function ReportSurface({ evidence, flow, note, setNote, onDecide, onRetry
       </div>
       <DecisionMetrics confidence={evidence.run.confidence} duration={timing.duration} reviewEvidence={reviewEvidence} runtimeStatus={evidence.run.status} />
       <details className="report-disclosure">
-        <summary><HelpLabel help={t("ui.report.runContext")}>{t("ui.report.runContext")}</HelpLabel></summary>
+        <summary>{t("ui.report.runContext")}</summary>
         <dl className="report-context-grid">
           <dt><HelpLabel help={t("ui.report.change")}>{t("ui.report.change")}</HelpLabel></dt>
           <dd>{context.change}</dd>
@@ -64,7 +64,7 @@ export function ReportSurface({ evidence, flow, note, setNote, onDecide, onRetry
         </dl>
       </details>
       <details className="report-disclosure">
-        <summary><HelpLabel help={t("ui.report.runTiming")}>{t("ui.report.runTiming")}</HelpLabel></summary>
+        <summary>{t("ui.report.runTiming")}</summary>
         <dl className="report-context-grid">
           <dt>{t("ui.report.started")}</dt>
           <dd>{timing.started}</dd>

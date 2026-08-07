@@ -1,0 +1,86 @@
+
+.selected-environment-receipt a,
+.use-in-run-link {
+  color: var(--primary);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.use-in-run-link {
+  align-items: center;
+  background: var(--primary);
+  border-radius: 12px;
+  color: var(--on-primary);
+  display: inline-flex;
+  justify-content: center;
+  padding: 12px 14px;
+  text-decoration: none;
+}
+
+.environment-save-bar {
+  position: static;
+}
+
+.environment-save-bar p {
+  margin: 4px 0 0;
+}
+
+.environment-modal-backdrop {
+  align-items: center;
+  background: rgba(2, 6, 23, 0.72);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: 20px;
+  position: fixed;
+  z-index: 20;
+}
+
+.environment-create-modal {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 24px 80px rgba(2, 6, 23, 0.45);
+  display: grid;
+  gap: 16px;
+  max-width: 560px;
+  padding: 22px;
+  width: min(560px, 100%);
+}
+
+.environment-create-modal label {
+  display: grid;
+  gap: 6px;
+}
+
+.environment-modal-heading,
+.environment-modal-actions {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.environment-modal-heading h3,
+.environment-modal-heading p {
+  margin: 0;
+}
+
+.environment-modal-heading .secondary-button,
+.system-card-header .secondary-button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.secondary-button,
+.ghost-danger-button {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}

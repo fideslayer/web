@@ -54,3 +54,15 @@
   background: rgba(245, 158, 11, 0.18);
   color: #fde68a;
 }
+
+[data-theme="light"] .release-verdict.report-ready,
+[data-theme="light"] .coverage-status.pass,
+[data-theme="light"] .progress-run-list .ready > span {
+  color: #166534;
+}
+
+[data-theme="light"] .release-verdict.needs-review,
+[data-theme="light"] .coverage-status.review {
+  background: #fef3c7;
+  color: #92400e;
+}

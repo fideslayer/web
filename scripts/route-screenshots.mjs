@@ -5,10 +5,12 @@ import { spawn } from "node:child_process";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import AxeBuilder from "@axe-core/playwright";
 
 const scriptPath = fileURLToPath(import.meta.url);
 const webRoot = resolve(dirname(scriptPath), "..");
 const baseUrl = "http://127.0.0.1:5173";
+const runA11y = process.argv.includes("--a11y");
 
 const routes = [
   { path: "/", output: "src/app/screenshots/home.png" },
@@ -168,7 +170,8 @@ async function main() {
   try {
     await waitForServer();
     browser = await chromium.launch({ timeout: 30_000 });
-    const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
+    const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
+    const page = await context.newPage();
     await page.addInitScript(() => {
       localStorage.setItem("fideslayer.user.systems", JSON.stringify([{ id: "demo-system", name: "demo-system" }]));
       localStorage.setItem("fideslayer.environment.prompts", JSON.stringify({ staging: { initial_prompt: "Open the checkout page and complete a test purchase.", site_url: "https://staging.example.test", system_name: "demo-system" } }));
@@ -177,17 +180,29 @@ async function main() {
 
     for (const route of routes) {
       const outputPath = join(webRoot, route.output);
-      mkdirSync(dirname(outputPath), { recursive: true });
-      console.log(`capturing ${route.path} -> ${route.output}`);
+      if (!runA11y) {
+        mkdirSync(dirname(outputPath), { recursive: true });
+        console.log(`capturing ${route.path} -> ${route.output}`);
+      }
       await page.goto(`${baseUrl}${route.path}`, { waitUntil: "networkidle" });
       await page.waitForTimeout(500);
       const bodyText = await page.locator("body").innerText();
       if (bodyText.includes("Failed to fetch") || bodyText.includes("Cannot read properties")) {
         throw new Error(`route ${route.path} rendered an error: ${bodyText.slice(0, 300)}`);
       }
-      await page.screenshot({ path: outputPath, fullPage: true });
-      const header = readFileSync(outputPath).subarray(0, 8).toString("hex");
-      if (header !== "89504e470d0a1a0a") throw new Error(`${route.output} is not a PNG`);
+      if (runA11y) {
+        const accessibilityResults = await new AxeBuilder({ page })
+          .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+          .analyze();
+        if (accessibilityResults.violations.length > 0) {
+          throw new Error(`${route.path} has WCAG violations:\n${JSON.stringify(accessibilityResults.violations, null, 2)}`);
+        }
+      }
+      if (!runA11y) {
+        await page.screenshot({ path: outputPath, fullPage: true });
+        const header = readFileSync(outputPath).subarray(0, 8).toString("hex");
+        if (header !== "89504e470d0a1a0a") throw new Error(`${route.output} is not a PNG`);
+      }
     }
   } finally {
     await browser?.close();
@@ -195,7 +210,7 @@ async function main() {
     apiServer.close();
     runtimeServer.close();
   }
-  console.log(`generated ${routes.length} route screenshots`);
+  console.log(runA11y ? `validated ${routes.length} routes with axe` : `generated ${routes.length} route screenshots`);
 }
 
 main().catch((error) => {

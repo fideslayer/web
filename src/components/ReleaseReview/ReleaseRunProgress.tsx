@@ -31,7 +31,7 @@ export function ReleaseRunProgress({ validation, rows }: Props) {
         </div>
         <span>{readyForReport}/{total || 0} {t("ui.report.headlineReady")}</span>
       </div>
-      <div className="progress-meter" aria-label={`${percent}% ${t("ui.report.confidence")}`}>
+      <div className="progress-meter" role="progressbar" aria-label={`${percent}% ${t("ui.report.confidence")}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}>
         <span style={{ width: `${percent}%` }} />
       </div>
       <div className="progress-metrics">

@@ -84,7 +84,7 @@ export function AgentReport({
       {reportText && hasStructuredAnswers ? (
         <details className="report-disclosure">
           <summary>
-            <HelpLabel help={t("ui.report.evidenceDetails")}>{t("ui.report.evidenceDetails")}</HelpLabel>
+            {t("ui.report.evidenceDetails")}
           </summary>
           <p className="report">{reportText}</p>
         </details>

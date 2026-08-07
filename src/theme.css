@@ -37,8 +37,8 @@
   --panel: #ffffff;
   --panel-raised: #f9fbff;
   --text: #111827;
-  --muted: #5b6472;
-  --muted-dim: #6b7280;
+  --muted: #1f2937;
+  --muted-dim: #374151;
   --border: #d8dee9;
   --control-bg: #e8edf5;
   --hover-bg: #eef3fb;
@@ -58,8 +58,8 @@
   --warning-border: #d97706;
   --danger-bg: #fee2e2;
   --danger-panel: #fff1f2;
-  --danger-text: #b91c1c;
-  --danger-soft-text: #991b1b;
+  --danger-text: #450a0a;
+  --danger-soft-text: #450a0a;
   --danger-border: #fca5a5;
   --danger-border-strong: #dc2626;
   --status-neutral-text: #4b5563;

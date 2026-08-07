@@ -1,0 +1,86 @@
+.confidence-speedometer-page {
+  display: grid;
+  gap: 12px;
+  max-width: 1120px;
+}
+
+.confidence-speedometer-header {
+  align-items: flex-start;
+  background: linear-gradient(135deg, var(--panel-raised), var(--app-bg));
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  display: flex;
+  gap: 18px;
+  justify-content: space-between;
+  padding: 16px;
+}
+
+.confidence-speedometer-header h2 {
+  color: var(--text);
+  font-size: 30px;
+  letter-spacing: -0.04em;
+  margin: 0 0 8px;
+  text-transform: none;
+}
+
+.confidence-speedometer-header p {
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 0;
+  max-width: 760px;
+}
+
+.confidence-speedometer-lane {
+  background: var(--success-bg);
+  border-radius: 999px;
+  color: var(--success-text);
+  font-size: 11px;
+  font-weight: 900;
+  padding: 7px 11px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.confidence-speedometer-stage {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+}
+
+.confidence-speedometer-gauge-card,
+.confidence-speedometer-context {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.confidence-speedometer-gauge-card {
+  background:
+    radial-gradient(circle at 50% 62%, rgba(53, 99, 233, 0.18), transparent 35%),
+    linear-gradient(135deg, var(--panel-raised), var(--app-bg));
+  min-height: 450px;
+  overflow: hidden;
+  padding: 18px;
+}
+
+.confidence-speedometer-card-head {
+  align-items: flex-start;
+  display: flex;
+  gap: 18px;
+  justify-content: space-between;
+}
+
+.confidence-speedometer-card-head span,
+.confidence-context-card h3 {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.confidence-speedometer-card-head strong {
+  display: block;
+  font-size: 18px;
+  margin-top: 3px;
+}

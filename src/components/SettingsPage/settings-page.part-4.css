@@ -1,0 +1,75 @@
+
+.ghost-danger-button {
+  color: var(--danger-text);
+  padding: 8px 10px;
+}
+
+.success {
+  color: var(--success-text);
+  font-weight: 700;
+}
+
+.settings-error {
+  background: rgba(248, 113, 113, 0.14);
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  border-radius: 10px;
+  color: var(--danger-text);
+  font-weight: 700;
+  margin: 0;
+  padding: 10px 12px;
+}
+
+.settings-danger-card {
+  border-color: rgba(248, 113, 113, 0.45);
+}
+
+.danger-button {
+  background: var(--danger-text);
+  border: 1px solid var(--danger-text);
+  color: white;
+}
+
+.delete-account-confirmation {
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  border-radius: 12px;
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+}
+
+.delete-account-confirmation h4,
+.delete-account-confirmation p {
+  margin: 0;
+}
+
+@media (max-width: 980px) {
+  .environment-summary-grid,
+  .environment-management-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .environment-run-impact,
+  .environment-save-bar {
+    position: static;
+  }
+
+  .environment-settings-shell {
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .environment-card-heading,
+  .environment-row-header,
+  .environment-save-bar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+
+  .environment-save-bar .settings-actions,
+  .environment-save-bar button,
+  .environment-card-heading button {
+    width: 100%;
+  }
+}
