@@ -41,8 +41,8 @@
 }
 .release-verdict.report-ready,
 .coverage-status.pass {
-  background: rgba(34, 197, 94, 0.16);
-  color: #86efac;
+  background: #dcf6e5;
+  color: #166534;
 }
 .release-verdict.blockers-found,
 .coverage-status.blocked {
