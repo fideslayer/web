@@ -116,6 +116,13 @@ export function AuthenticatedApp() {
     };
   }, [getAccessTokenSilently, isAuthenticated, passwordlessSession]);
 
+  useEffect(() => {
+    if ((!passwordlessSession && !isAuthenticated) || !window.location.pathname.startsWith("/auth/")) {
+      return;
+    }
+    window.location.replace("/");
+  }, [isAuthenticated, passwordlessSession]);
+
   if (isLoading) {
     return <AuthScreen title={t("app.auth.checkingSession.title")} detail={t("app.auth.checkingSession.detail")} />;
   }
