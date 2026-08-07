@@ -1,6 +1,7 @@
 @import "./agent-assistant.part-1.css";
 @import "./agent-assistant.part-2.css";
 @import "./agent-assistant.part-3.css";
+@import "./user-facing-agent-chat.css";
 
 .user-facing-agent {
   min-width: 0;
@@ -20,11 +21,29 @@
   height: 100%;
 }
 
-/* Attachments are disabled in CopilotChat; keep the composer clean if a
-   library upgrade still renders an attachment affordance. */
-.user-facing-agent-chat input[type="file"],
-.user-facing-agent-chat [data-testid*="attach" i],
-.user-facing-agent-chat [aria-label*="attach" i],
-.user-facing-agent-chat [title*="attach" i] {
+/* CopilotKit's first composer grid cell is its Add/Menu button. */
+.user-facing-agent-chat [data-testid="copilot-chat-input"] > div {
+  grid-template-columns: minmax(0, 1fr) auto !important;
+}
+
+.user-facing-agent-chat [data-testid="copilot-chat-input"] > div > div:first-child {
   display: none !important;
+}
+
+.user-facing-agent-chat [data-testid="copilot-chat-input"] > div > div:nth-child(2) {
+  grid-column: 1 !important;
+}
+
+.user-facing-agent-chat [data-testid="copilot-chat-input"] > div > div:nth-child(3) {
+  grid-column: 2 !important;
+}
+
+.user-facing-agent-chat [data-testid="copilot-chat-input"] > div[data-layout="expanded"] > div:nth-child(2) {
+  grid-column: 1 / -1 !important;
+  grid-row: 1 !important;
+}
+
+.user-facing-agent-chat [data-testid="copilot-chat-input"] > div[data-layout="expanded"] > div:nth-child(3) {
+  grid-column: 2 !important;
+  grid-row: 2 !important;
 }
