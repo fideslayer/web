@@ -63,7 +63,7 @@ export function AuthenticatedApp() {
   }, [logout]);
 
   useEffect(() => {
-    if (skipSilentRecovery || passwordlessSession || window.location.hash.includes("access_token")) return;
+    if (skipSilentRecovery || passwordlessSession || window.location.pathname.startsWith("/auth/") || window.location.hash.includes("access_token")) return;
     if (!auth0Config) return;
     const webAuth = new auth0.WebAuth({
       audience: auth0Config.audience,
@@ -126,13 +126,16 @@ export function AuthenticatedApp() {
     }
     window.location.replace("/");
   }, [isAuthenticated, passwordlessSession]);
-
   if (isLoading) {
     return <AuthScreen title={t("app.auth.checkingSession.title")} detail={t("app.auth.checkingSession.detail")} />;
   }
   if (error) {
     return <AuthScreen title={t("app.auth.error.title")} detail={error.message} />;
   }
+  if (window.location.pathname.startsWith("/auth/") && (isAuthenticated || passwordlessSession)) {
+    return <AuthScreen title={t("app.auth.checkingSession.title")} detail={t("app.auth.checkingSession.detail")} />;
+  }
+
   if (!isAuthenticated && !passwordlessSession) {
     return <PasswordlessSignIn onAuthenticated={handlePasswordlessAuthenticated} />;
   }
