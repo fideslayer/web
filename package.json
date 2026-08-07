@@ -25,6 +25,7 @@
     "test:screenshot-policy": "node --test scripts/component-screenshot-policy.test.mjs",
     "smoke:mobile-overflow": "node scripts/mobile-overflow-smoke.mjs",
     "validate:i18n": "tsc -b --pretty false",
+    "check:lines": "linecheck .",
     "prepare": "husky"
   },
   "dependencies": {
