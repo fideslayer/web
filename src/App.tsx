@@ -4,6 +4,7 @@ import { RouterProvider } from "react-router-dom";
 import { router } from "./app/router";
 import { AgentRuntimeProvider } from "./agent/AgentRuntimeProvider";
 import { setAccessTokenProvider } from "./api";
+import { useTranslation } from "./i18n";
 import { AuthenticatedApp } from "./auth/AuthenticatedApp";
 import { AuthScreen } from "./auth/AuthScreen";
 import {
@@ -43,11 +44,12 @@ export default function App() {
 }
 
 function MissingAuth0Config() {
+  const { t } = useTranslation();
   const missing = missingAuth0ConfigKeys().join(", ");
   return (
     <AuthScreen
-      title="Auth0 configuration required"
-      detail={`Set ${missing} before serving the protected product UI.`}
+      title={t("app.auth.config.title")}
+      detail={t("app.auth.config.detail", { missing })}
     />
   );
 }

@@ -14,12 +14,14 @@ import { PasswordlessSignIn } from "./PasswordlessSignIn";
 import { clearPasswordlessSession, readPasswordlessSession, type PasswordlessSession } from "./passwordlessSession";
 import { clearPendingPasswordlessState } from "./passwordlessState";
 import { AuthSessionProvider } from "./auth-session-context";
+import { useTranslation } from "../i18n";
 import { AuthScreen } from "./AuthScreen";
 import { auth0Config } from "./authConfig";
 
 const EXPLICIT_LOGOUT_KEY = "fideslayer.auth.explicit-logout";
 
 export function AuthenticatedApp() {
+  const { t } = useTranslation();
   const {
     error,
     getAccessTokenSilently,
@@ -115,10 +117,10 @@ export function AuthenticatedApp() {
   }, [getAccessTokenSilently, isAuthenticated, passwordlessSession]);
 
   if (isLoading) {
-    return <AuthScreen title="Checking your session" detail="Preparing secure access to FidesLayer." />;
+    return <AuthScreen title={t("app.auth.checkingSession.title")} detail={t("app.auth.checkingSession.detail")} />;
   }
   if (error) {
-    return <AuthScreen title="Authentication failed" detail={error.message} />;
+    return <AuthScreen title={t("app.auth.error.title")} detail={error.message} />;
   }
   if (!isAuthenticated && !passwordlessSession) {
     return <PasswordlessSignIn onAuthenticated={handlePasswordlessAuthenticated} />;

@@ -1,5 +1,6 @@
 import type { FormEvent, RefObject } from "react";
-import { AuthScreen } from "./passwordlessUi";
+import { useTranslation } from "../i18n";
+import { AuthScreen } from "./AuthScreen";
 
 type Props = {
   code: string;
@@ -26,16 +27,17 @@ export function PasswordlessSignInForm({
   onSubmit,
   status,
 }: Props) {
+  const { t } = useTranslation();
   return (
     <AuthScreen
-      title={isVerifyPage ? "Check your email" : "Sign in to FidesLayer"}
-      detail={isVerifyPage ? "Enter the six-digit code we sent to continue." : "Enter your email and we’ll send you a one-time code."}
+      title={isVerifyPage ? t("app.auth.passwordless.verifyTitle") : t("app.auth.signIn.title")}
+      detail={isVerifyPage ? t("app.auth.passwordless.verifyDetail") : t("app.auth.signIn.detail")}
     >
       <form onSubmit={onSubmit}>
-        <div className="auth-progress" aria-label="Sign-in progress">
-          <span className={`auth-progress-step ${isVerifyPage ? "is-complete" : "is-active"}`}>1 <span>Email</span></span>
+        <div className="auth-progress" aria-label={t("app.auth.passwordless.progress")}>
+          <span className={`auth-progress-step ${isVerifyPage ? "is-complete" : "is-active"}`}>1 <span>{t("app.auth.passwordless.emailLabel")}</span></span>
           <span className="auth-progress-line" aria-hidden="true" />
-          <span className={`auth-progress-step ${isVerifyPage ? "is-active" : ""}`}>2 <span>Verify</span></span>
+          <span className={`auth-progress-step ${isVerifyPage ? "is-active" : ""}`}>2 <span>{t("app.auth.passwordless.verify")}</span></span>
         </div>
         {!isVerifyPage ? <EmailField email={email} onChange={onEmailChange} /> : (
           <VerificationFields
@@ -48,7 +50,7 @@ export function PasswordlessSignInForm({
           />
         )}
         <button className="auth-submit" type="submit" disabled={isVerifyPage && code.length !== 6}>
-          {isVerifyPage ? "Verify and continue" : "Send verification code"}
+          {isVerifyPage ? t("app.auth.passwordless.verifyAndContinue") : t("app.auth.passwordless.sendCode")}
         </button>
         {status ? <p className="auth-status" role="status" aria-live="polite">{status}</p> : null}
       </form>
@@ -57,9 +59,10 @@ export function PasswordlessSignInForm({
 }
 
 function EmailField({ email, onChange }: { email: string; onChange: (value: string) => void }) {
+  const { t } = useTranslation();
   return (
     <div className="auth-field">
-      <label htmlFor="passwordless-email">Email address</label>
+      <label htmlFor="passwordless-email">{t("app.auth.passwordless.emailLabel")}</label>
       <input
         id="passwordless-email"
         name="email"
@@ -70,7 +73,7 @@ function EmailField({ email, onChange }: { email: string; onChange: (value: stri
         onChange={(event) => onChange(event.target.value)}
         aria-describedby="passwordless-email-hint"
       />
-      <p className="auth-hint" id="passwordless-email-hint">Use the email linked to your FidesLayer account.</p>
+      <p className="auth-hint" id="passwordless-email-hint">{t("app.auth.passwordless.emailHint")}</p>
     </div>
   );
 }
@@ -83,11 +86,12 @@ function VerificationFields({ code, codeInputRef, email, onChange, onDifferentEm
   onDifferentEmail: () => void;
   onResend: () => void;
 }) {
+  const { t } = useTranslation();
   return (
     <>
-      <div className="auth-email-summary"><span className="auth-summary-label">Code sent to</span><strong>{email}</strong></div>
+      <div className="auth-email-summary"><span className="auth-summary-label">{t("app.auth.passwordless.codeSentTo")}</span><strong>{email}</strong></div>
       <div className="auth-field">
-        <label htmlFor="passwordless-code">Verification code</label>
+        <label htmlFor="passwordless-code">{t("app.auth.passwordless.codeLabel")}</label>
         <input
           ref={codeInputRef}
           id="passwordless-code"
@@ -102,11 +106,11 @@ function VerificationFields({ code, codeInputRef, email, onChange, onDifferentEm
           onChange={(event) => onChange(event.target.value.replace(/\D/g, "").slice(0, 6))}
           aria-describedby="passwordless-code-hint"
         />
-        <p className="auth-hint" id="passwordless-code-hint">It may take a few seconds to arrive. Check your spam folder too.</p>
+        <p className="auth-hint" id="passwordless-code-hint">{t("app.auth.passwordless.codeHint")}</p>
       </div>
       <div className="auth-inline-actions">
-        <button className="auth-link-button" type="button" onClick={onResend}>Resend code</button>
-        <button className="auth-link-button" type="button" onClick={onDifferentEmail}>Use a different email</button>
+        <button className="auth-link-button" type="button" onClick={onResend}>{t("app.auth.passwordless.resend")}</button>
+        <button className="auth-link-button" type="button" onClick={onDifferentEmail}>{t("app.auth.passwordless.differentEmail")}</button>
       </div>
     </>
   );
