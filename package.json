@@ -23,6 +23,7 @@
     "test:wcag": "node scripts/route-screenshots.mjs --a11y",
     "test:routes": "node --test scripts/app-routing-structure.test.mjs",
     "test:auth0": "node --test scripts/auth0-integration.test.mjs",
+    "test:error-boundary": "node --test scripts/error-boundary.test.mjs",
     "test:screenshot-policy": "node --test scripts/component-screenshot-policy.test.mjs",
     "smoke:mobile-overflow": "node scripts/mobile-overflow-smoke.mjs",
     "validate:i18n": "tsc -b --pretty false",
@@ -40,6 +41,7 @@
     "lucide-react": "^0.542.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "react-error-boundary": "^6.0.0",
     "react-resizable-panels": "^4.12.2",
     "react-router-dom": "^7.18.2"
   },
