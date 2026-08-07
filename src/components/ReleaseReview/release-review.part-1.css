@@ -51,18 +51,6 @@
 }
 .release-verdict.needs-review,
 .coverage-status.review {
-  background: rgba(245, 158, 11, 0.18);
-  color: #fde68a;
-}
-
-:root[data-theme="light"] .release-verdict.report-ready,
-:root[data-theme="light"] .coverage-status.pass,
-:root[data-theme="light"] .progress-run-list .ready > span {
-  color: #166534;
-}
-
-:root[data-theme="light"] .release-verdict.needs-review,
-:root[data-theme="light"] .coverage-status.review {
   background: #fef3c7;
   color: #92400e;
 }
