@@ -1,16 +1,16 @@
 .profile-trigger {
   align-items: center;
   background: var(--panel);
-  border: 1px solid var(--border);
+  border: 0.0625rem solid var(--border);
   border-radius: 999px;
   color: var(--text);
   cursor: pointer;
   display: flex;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 700;
-  gap: 8px;
+  gap: 0.5rem;
   list-style: none;
-  padding: 7px 10px;
+  padding: 0.4375rem 0.625rem;
 }
 .profile-trigger::-webkit-details-marker {
   display: none;
@@ -21,14 +21,14 @@
   border-radius: 50%;
   color: var(--on-primary);
   display: inline-flex;
-  height: 24px;
+  height: 1.5rem;
   justify-content: center;
-  width: 24px;
+  width: 1.5rem;
 }
 aside {
   background: var(--panel);
-  border-inline-end: 1px solid var(--border);
+  border-inline-end: 0.0625rem solid var(--border);
   grid-area: aside;
   min-width: 0;
-  padding: 20px;
+  padding: 1.25rem;
 }
