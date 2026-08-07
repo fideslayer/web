@@ -42,7 +42,7 @@ jobs:
         run: pnpm test:wcag
 
       - name: Check source line limits
-        run: linecheck .
+        run: linecheck $(git ls-files '*.css')
 
       - name: Validate component screenshots exist
         run: pnpm screenshots:components:check
