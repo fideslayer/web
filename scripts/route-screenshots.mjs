@@ -198,6 +198,36 @@ async function main() {
           throw new Error(`${route.path} has WCAG violations:\n${JSON.stringify(accessibilityResults.violations, null, 2)}`);
         }
       }
+      if (runA11y) {
+        const activeControls = [];
+        await page.evaluate(() => document.activeElement?.blur());
+        for (let index = 0; index < 16; index += 1) {
+          await page.keyboard.press("Tab");
+          const control = await page.evaluate(() => {
+            const element = document.activeElement;
+            if (!(element instanceof HTMLElement) || element === document.body) return null;
+            const rect = element.getBoundingClientRect();
+            const style = getComputedStyle(element);
+            const focusSurface = element.matches(".mantine-SegmentedControl-input") ? element.parentElement?.getBoundingClientRect() : rect;
+            const visuallyRepresented = focusSurface && focusSurface.width > 0 && focusSurface.height > 0;
+            return {
+              visible: (rect.width > 0 && rect.height > 0 && style.visibility !== "hidden" && style.display !== "none") || Boolean(visuallyRepresented),
+              inViewport: rect.bottom >= 0 && rect.top <= window.innerHeight,
+              tag: element.tagName,
+              className: element.className,
+              label: element.getAttribute("aria-label") ?? element.textContent?.trim().slice(0, 80),
+              rect: { top: rect.top, bottom: rect.bottom, width: rect.width, height: rect.height },
+            };
+          });
+          if (control) {
+            if (!control.visible || !control.inViewport) {
+              throw new Error(`${route.path} moved keyboard focus to a non-visible control: ${JSON.stringify(control)}`);
+            }
+            activeControls.push(control);
+          }
+        }
+        if (activeControls.length === 0) throw new Error(`${route.path} has no keyboard-focusable controls`);
+      }
       if (!runA11y) {
         await page.screenshot({ path: outputPath, fullPage: true });
         const header = readFileSync(outputPath).subarray(0, 8).toString("hex");
