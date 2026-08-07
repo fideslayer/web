@@ -13,8 +13,18 @@
   padding-bottom: 5rem;
 }
 
+.user-facing-agent-chat [data-testid="copilot-welcome-screen"] {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  position: relative !important;
+}
+
 .user-facing-agent-chat [data-testid="copilot-input-overlay"] {
   bottom: 0 !important;
+  inset-inline: 0 !important;
   inset-block-end: 0 !important;
+  position: absolute !important;
   top: auto !important;
 }
