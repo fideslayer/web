@@ -1,13 +1,16 @@
-import type { FormEvent, RefObject } from "react";
+import type { ClipboardEvent, FormEvent, KeyboardEvent } from "react";
+import "./passwordless-otp.css";
 import { useTranslation } from "../i18n";
 import { AuthScreen } from "./AuthScreen";
 
 type Props = {
   code: string;
-  codeInputRef: RefObject<HTMLInputElement>;
+  codeInputRefs: { current: Array<HTMLInputElement | null> };
   email: string;
   isVerifyPage: boolean;
-  onCodeChange: (value: string) => void;
+  onCodeChange: (index: number, value: string) => void;
+  onCodePaste: (event: ClipboardEvent<HTMLInputElement>) => void;
+  onCodeKeyDown: (event: KeyboardEvent<HTMLInputElement>, index: number) => void;
   onDifferentEmail: () => void;
   onEmailChange: (value: string) => void;
   onResend: () => void;
@@ -17,10 +20,12 @@ type Props = {
 
 export function PasswordlessSignInForm({
   code,
-  codeInputRef,
+  codeInputRefs,
   email,
   isVerifyPage,
   onCodeChange,
+  onCodePaste,
+  onCodeKeyDown,
   onDifferentEmail,
   onEmailChange,
   onResend,
@@ -42,9 +47,11 @@ export function PasswordlessSignInForm({
         {!isVerifyPage ? <EmailField email={email} onChange={onEmailChange} /> : (
           <VerificationFields
             code={code}
-            codeInputRef={codeInputRef}
+            codeInputRefs={codeInputRefs}
             email={email}
             onChange={onCodeChange}
+            onPaste={onCodePaste}
+            onKeyDown={onCodeKeyDown}
             onDifferentEmail={onDifferentEmail}
             onResend={onResend}
           />
@@ -78,11 +85,13 @@ function EmailField({ email, onChange }: { email: string; onChange: (value: stri
   );
 }
 
-function VerificationFields({ code, codeInputRef, email, onChange, onDifferentEmail, onResend }: {
+function VerificationFields({ code, codeInputRefs, email, onChange, onPaste, onKeyDown, onDifferentEmail, onResend }: {
   code: string;
-  codeInputRef: RefObject<HTMLInputElement>;
+  codeInputRefs: { current: Array<HTMLInputElement | null> };
   email: string;
-  onChange: (value: string) => void;
+  onChange: (index: number, value: string) => void;
+  onPaste: (event: ClipboardEvent<HTMLInputElement>) => void;
+  onKeyDown: (event: KeyboardEvent<HTMLInputElement>, index: number) => void;
   onDifferentEmail: () => void;
   onResend: () => void;
 }) {
@@ -91,21 +100,27 @@ function VerificationFields({ code, codeInputRef, email, onChange, onDifferentEm
     <>
       <div className="auth-email-summary"><span className="auth-summary-label">{t("app.auth.passwordless.codeSentTo")}</span><strong>{email}</strong></div>
       <div className="auth-field">
-        <label htmlFor="passwordless-code">{t("app.auth.passwordless.codeLabel")}</label>
-        <input
-          ref={codeInputRef}
-          id="passwordless-code"
-          name="code"
-          type="text"
-          inputMode="numeric"
-          autoComplete="one-time-code"
-          pattern="[0-9]{6}"
-          maxLength={6}
-          required
-          value={code}
-          onChange={(event) => onChange(event.target.value.replace(/\D/g, "").slice(0, 6))}
-          aria-describedby="passwordless-code-hint"
-        />
+        <span className="auth-code-label" id="passwordless-code-label">{t("app.auth.passwordless.codeLabel")}</span>
+        <div className={`auth-code-inputs ${code.length === 6 ? "is-complete" : ""}`} role="group" aria-labelledby="passwordless-code-label">
+          {Array.from({ length: 6 }, (_, index) => (
+            <input
+              key={index}
+              ref={(element) => { codeInputRefs.current[index] = element; }}
+              aria-label={`${t("app.auth.passwordless.codeLabel")} ${index + 1} of 6`}
+              className="auth-code-input"
+              inputMode="numeric"
+              autoComplete={index === 0 ? "one-time-code" : "off"}
+              pattern="[0-9]"
+              maxLength={1}
+              required
+              value={code[index] ?? ""}
+              onChange={(event) => onChange(index, event.target.value)}
+              onPaste={onPaste}
+              onKeyDown={(event) => onKeyDown(event, index)}
+              aria-describedby="passwordless-code-hint"
+            />
+          ))}
+        </div>
         <p className="auth-hint" id="passwordless-code-hint">{t("app.auth.passwordless.codeHint")}</p>
       </div>
       <div className="auth-inline-actions">

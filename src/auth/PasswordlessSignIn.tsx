@@ -1,3 +1,5 @@
+/* eslint-disable i18next/no-literal-string */
+import type { ClipboardEvent, KeyboardEvent } from "react";
 import { useEffect, useRef, useState } from "react";
 import { logAuth0Error } from "./passwordlessUi";
 import { PasswordlessSignInForm } from "./PasswordlessSignInForm";
@@ -19,7 +21,7 @@ export function PasswordlessSignIn({ onAuthenticated }: { onAuthenticated: (sess
   const [codeSent, setCodeSent] = useState(() => pendingState?.codeSent ?? false);
   const [isVerifyPage, setIsVerifyPage] = useState(() => window.location.pathname === VERIFY_PATH);
   const [code, setCode] = useState("");
-  const codeInputRef = useRef<HTMLInputElement>(null);
+  const codeInputRefs = useRef<Array<HTMLInputElement | null>>([]);
   const { setStatus, status, webAuth } = usePasswordlessAuth(onAuthenticated);
 
   useEffect(() => {
@@ -46,7 +48,7 @@ export function PasswordlessSignIn({ onAuthenticated }: { onAuthenticated: (sess
   }, [codeSent, email]);
 
   useEffect(() => {
-    if (isVerifyPage) codeInputRef.current?.focus();
+    if (isVerifyPage) codeInputRefs.current[0]?.focus();
   }, [isVerifyPage]);
 
   useEffect(() => {
@@ -91,7 +93,7 @@ export function PasswordlessSignIn({ onAuthenticated }: { onAuthenticated: (sess
     }
     if (code.length !== 6) {
       setStatus("Enter the six-digit code from your email.");
-      codeInputRef.current?.focus();
+      codeInputRefs.current[code.length]?.focus();
       return;
     }
     setStatus(null);
@@ -126,13 +128,51 @@ export function PasswordlessSignIn({ onAuthenticated }: { onAuthenticated: (sess
     navigateAuth(EMAIL_PATH);
   };
 
+  const updateCodeAt = (index: number, value: string) => {
+    const digits = value.replace(/\D/g, "");
+    if (!digits) {
+      setCode((current) => current.slice(0, index) + current.slice(index + 1));
+      return;
+    }
+    const nextCode = code.split("");
+    digits.slice(0, 6 - index).split("").forEach((digit, offset) => {
+      nextCode[index + offset] = digit;
+    });
+    setCode(nextCode.join("").slice(0, 6));
+    codeInputRefs.current[Math.min(index + digits.length, 5)]?.focus();
+  };
+
+  const handleCodePaste = (event: ClipboardEvent<HTMLInputElement>) => {
+    event.preventDefault();
+    const pastedCode = event.clipboardData.getData("text").replace(/\D/g, "").slice(0, 6);
+    if (!pastedCode) return;
+    setCode(pastedCode);
+    codeInputRefs.current[Math.min(pastedCode.length, 5)]?.focus();
+  };
+
+  const handleCodeKeyDown = (event: KeyboardEvent<HTMLInputElement>, index: number) => {
+    if (event.key === "Backspace" && !code[index] && index > 0) {
+      event.preventDefault();
+      setCode((current) => current.slice(0, index - 1) + current.slice(index));
+      codeInputRefs.current[index - 1]?.focus();
+    } else if (event.key === "ArrowLeft" && index > 0) {
+      event.preventDefault();
+      codeInputRefs.current[index - 1]?.focus();
+    } else if (event.key === "ArrowRight" && index < 5) {
+      event.preventDefault();
+      codeInputRefs.current[index + 1]?.focus();
+    }
+  };
+
   return (
     <PasswordlessSignInForm
       code={code}
-      codeInputRef={codeInputRef}
+      codeInputRefs={codeInputRefs}
       email={email}
       isVerifyPage={isVerifyPage}
-      onCodeChange={setCode}
+      onCodeChange={updateCodeAt}
+      onCodePaste={handleCodePaste}
+      onCodeKeyDown={handleCodeKeyDown}
       onDifferentEmail={useDifferentEmail}
       onEmailChange={setEmail}
       onResend={sendCode}
