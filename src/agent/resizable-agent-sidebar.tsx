@@ -1,98 +1,81 @@
-import { useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import type { CSSProperties, ReactNode } from "react";
+import { Group, Panel, Separator } from "react-resizable-panels";
 import { UserFacingAgent } from "./user-facing-agent";
-
-/* eslint-disable i18next/no-literal-string */
 
 const DEFAULT_WIDTH = 320;
 const MIN_WIDTH = 280;
-const MAX_WIDTH_RATIO = 0.75;
+const MAX_WIDTH = "75%";
+const MAX_WIDTH_PERCENTAGE = 75;
+
+const panelStyle: CSSProperties = {
+  minHeight: 0,
+  minWidth: 0,
+};
+
+const separatorStyle: CSSProperties = {
+  background: "var(--border)",
+  cursor: "col-resize",
+  minWidth: 14,
+  touchAction: "none",
+};
 
 type ResizableAgentSidebarProps = {
-  width: number;
-  onWidthChange: (width: number) => void;
+  children: ReactNode;
   onOpenAssistant: () => void;
 };
 
-export function ResizableAgentSidebar({ width, onWidthChange, onOpenAssistant }: ResizableAgentSidebarProps) {
-  const [isDragging, setIsDragging] = useState(false);
-  const draggingRef = useRef(false);
-  const maxWidth = () => Math.floor(window.innerWidth * MAX_WIDTH_RATIO);
+export function ResizableAgentSidebar({ children, onOpenAssistant }: ResizableAgentSidebarProps) {
+  const isMobile = window.innerWidth <= 760;
 
-  const resize = (clientX: number) => {
-    if (clientX >= maxWidth()) {
+  const handleLayoutChange = (layout: Record<string, number>) => {
+    if ((layout["agent-sidebar"] ?? 0) >= MAX_WIDTH_PERCENTAGE) {
       onOpenAssistant();
-      setIsDragging(false);
-      return;
     }
-    onWidthChange(Math.max(MIN_WIDTH, Math.min(clientX, maxWidth())));
   };
 
-  const handlePointerDown = (event: PointerEvent<HTMLButtonElement>) => {
-    event.preventDefault();
-    event.currentTarget.setPointerCapture(event.pointerId);
-    draggingRef.current = true;
-    setIsDragging(true);
-  };
-
-  const handlePointerUp = (event: PointerEvent<HTMLButtonElement>) => {
-    if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
-    draggingRef.current = false;
-    setIsDragging(false);
-  };
+  if (isMobile) {
+    return (
+      <>
+        <aside className="agent-sidebar">
+          <UserFacingAgent />
+        </aside>
+        {children}
+      </>
+    );
+  }
 
   return (
-    <aside className={`agent-sidebar ${isDragging ? "agent-sidebar--resizing" : ""}`} style={{ position: "relative" }}>
-      <UserFacingAgent />
-      <button
-        aria-label="Resize agent panel"
-        aria-valuemax={Math.floor(window.innerWidth * MAX_WIDTH_RATIO)}
-        aria-valuemin={MIN_WIDTH}
-        aria-valuenow={width}
-        className="agent-sidebar-resize-handle"
-        onDoubleClick={() => onWidthChange(DEFAULT_WIDTH)}
-        onKeyDown={(event) => {
-          if (event.key === "ArrowRight") resize(width + 24);
-          if (event.key === "ArrowLeft") onWidthChange(Math.max(MIN_WIDTH, width - 24));
-          if (event.key === "End") onOpenAssistant();
-        }}
-        onPointerCancel={handlePointerUp}
-        onPointerDown={handlePointerDown}
-        onPointerMove={(event) => {
-          if (draggingRef.current) resize(event.clientX);
-        }}
-        onPointerUp={handlePointerUp}
-        role="separator"
-        style={handleStyle}
-        type="button"
+    <Group
+      className="agent-sidebar-group"
+      onLayoutChange={handleLayoutChange}
+      orientation="horizontal"
+      style={groupStyle(isMobile)}
+    >
+      <Panel
+        defaultSize={DEFAULT_WIDTH}
+        id="agent-sidebar"
+        maxSize={MAX_WIDTH}
+        minSize={MIN_WIDTH}
+        style={panelStyle}
       >
-        <span aria-hidden="true" style={handleIndicatorStyle} />
-      </button>
-    </aside>
+        <aside className="agent-sidebar">
+          <UserFacingAgent />
+        </aside>
+      </Panel>
+      <Separator className="agent-sidebar-resize-handle" id="agent-sidebar-resize-handle" style={separatorStyle} />
+      <Panel id="agent-content" style={panelStyle}>
+        {children}
+      </Panel>
+    </Group>
   );
 }
 
-/* eslint-enable i18next/no-literal-string */
-
-const handleStyle: CSSProperties = {
-  alignItems: "center",
-  background: "transparent",
-  border: 0,
-  cursor: "col-resize",
-  display: window.innerWidth <= 760 ? "none" : "flex",
-  height: "100%",
-  justifyContent: "center",
-  padding: 0,
-  position: "absolute",
-  right: 0,
-  top: 0,
-  touchAction: "none",
-  width: 14,
-  zIndex: 3,
-};
-
-const handleIndicatorStyle: CSSProperties = {
-  background: "var(--border)",
-  borderRadius: 999,
-  height: 48,
-  width: 3,
-};
+function groupStyle(isMobile: boolean): CSSProperties {
+  return {
+    gridColumn: "1 / -1",
+    gridRow: isMobile ? "2 / 4" : "2 / 3",
+    minHeight: 0,
+    minWidth: 0,
+    width: "100%",
+  };
+}

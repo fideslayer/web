@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from "react";
+import { useState } from "react";
 import { Link, Outlet, useMatch, useNavigate } from "react-router-dom";
 import placeholderIconUrl from "../assets/logos/fideslayer-placeholder.svg";
 import { ResizableAgentSidebar } from "../agent/resizable-agent-sidebar";
@@ -29,7 +29,7 @@ function AppShell() {
   const [systemCreateOpen, setSystemCreateOpen] = useState(false);
   const [systemDraft, setSystemDraft] = useState(emptySystemDraft);
   const [systemCreateError, setSystemCreateError] = useState<string | null>(null);
-  const [agentSidebarWidth, setAgentSidebarWidth] = useState(320);
+
   const systemPathMatch = useMatch("/systems/:systemId");
   const systemNestedMatch = useMatch("/systems/:systemId/*");
   const activeSystemId = systemNestedMatch?.params.systemId ?? systemPathMatch?.params.systemId ?? selectedSystemId;
@@ -59,10 +59,7 @@ function AppShell() {
   };
 
   return (
-    <div
-      className={`layout ${isAssistantPage ? "layout--assistant" : ""}`}
-      style={{ gridTemplateColumns: `${agentSidebarWidth}px minmax(0, 1fr)` } as CSSProperties}
-    >
+    <div className={`layout ${isAssistantPage ? "layout--assistant" : ""}`}>
       <nav className="top-navbar">
         <Link to={APP_PATHS.home} className="brand-link" onClick={() => { setSelectedSystemId(null); }}>
           <span className="brand-lockup">
@@ -119,13 +116,16 @@ function AppShell() {
       {!isAssistantPage ? (
         <ResizableAgentSidebar
           onOpenAssistant={() => { void navigate(APP_PATHS.assistant); }}
-          onWidthChange={setAgentSidebarWidth}
-          width={agentSidebarWidth}
-        />
-      ) : null}
-      <main>
-        <Outlet />
-      </main>
+        >
+          <main>
+            <Outlet />
+          </main>
+        </ResizableAgentSidebar>
+      ) : (
+        <main>
+          <Outlet />
+        </main>
+      )}
       {systemCreateOpen ? (
         <SystemCreateModal
           createDraft={systemDraft}
