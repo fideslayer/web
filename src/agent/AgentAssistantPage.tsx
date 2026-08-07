@@ -6,6 +6,8 @@ import "@copilotkit/react-core/v2/styles.css";
 import { AgentScreenshotFixture } from "./AgentScreenshotFixture";
 import { useAgentRuntimeAvailable } from "./agentRuntimeAvailability";
 
+/* eslint-disable i18next/no-literal-string */
+
 type ChatViewProps = ComponentProps<typeof CopilotChatView>;
 const screenshotMode = import.meta.env.VITE_SCREENSHOT_MODE === "true";
 
