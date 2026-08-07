@@ -1,7 +1,10 @@
 import { Button, Menu } from "@mantine/core";
-import { Box, FileText, GitBranch, Play, Plus } from "lucide-react";
+import { Box, Download, FileText, GitBranch, Play, Plus, Upload } from "lucide-react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "../../i18n";
+import { downloadWorkspaceTransferFile, parseWorkspaceTransferFile } from "../../workspaceTransfer";
+import type { WorkspaceTransferFile } from "../../workspaceTransfer";
 
 type CreateMenuIconName = "system" | "flow" | "report" | "run";
 
@@ -9,6 +12,8 @@ export interface CreateMenuProperties {
   defaultOpened?: boolean;
   newFlowPath: string;
   onCreateSystem: () => void;
+  exportWorkspace: () => WorkspaceTransferFile;
+  importWorkspace: (snapshot: WorkspaceTransferFile) => Promise<void>;
 }
 
 function CreateMenuIcon({ name }: { name: CreateMenuIconName }) {
@@ -20,11 +25,29 @@ function CreateMenuIcon({ name }: { name: CreateMenuIconName }) {
   return <Icon aria-hidden="true" size={16} />;
 }
 
-export function CreateMenu({ defaultOpened = false, newFlowPath, onCreateSystem }: CreateMenuProperties) {
+export function CreateMenu({ defaultOpened = false, newFlowPath, onCreateSystem, exportWorkspace, importWorkspace }: CreateMenuProperties) {
   const { t } = useTranslation();
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [transferError, setTransferError] = useState<string | null>(null);
+  const [isImporting, setIsImporting] = useState(false);
+
+  async function handleImport(file: File | undefined) {
+    if (!file) return;
+    setTransferError(null);
+    setIsImporting(true);
+    try {
+      const snapshot = parseWorkspaceTransferFile(JSON.parse(await file.text()) as unknown);
+      await importWorkspace(snapshot);
+    } catch (error) {
+      setTransferError(error instanceof Error ? error.message : String(error));
+    } finally {
+      setIsImporting(false);
+      if (fileInputRef.current) fileInputRef.current.value = "";
+    }
+  }
 
   return (
-    <Menu defaultOpened={defaultOpened} position="bottom-end" shadow="md" width={190}>
+    <Menu defaultOpened={defaultOpened} onChange={(opened) => { if (opened) setTransferError(null); }} position="bottom-end" shadow="md" width={220}>
       <Menu.Target>
         <Button leftSection={<Plus aria-hidden="true" size={16} />} radius="xl" size="sm">
           {t("app.layout.create")}
@@ -43,6 +66,16 @@ export function CreateMenu({ defaultOpened = false, newFlowPath, onCreateSystem 
         <Menu.Item component={Link} leftSection={<CreateMenuIcon name="run" />} to={`${newFlowPath}?create=run`}>
           {t("app.layout.createRun")}
         </Menu.Item>
+        <Menu.Divider />
+        <Menu.Label>{t("app.layout.workspaceTransfer")}</Menu.Label>
+        <Menu.Item leftSection={<Download aria-hidden="true" size={16} />} onClick={() => downloadWorkspaceTransferFile(exportWorkspace())}>
+          {t("app.layout.exportWorkspace")}
+        </Menu.Item>
+        <Menu.Item disabled={isImporting} leftSection={<Upload aria-hidden="true" size={16} />} onClick={() => fileInputRef.current?.click()}>
+          {isImporting ? t("app.layout.importingWorkspace") : t("app.layout.importWorkspace")}
+        </Menu.Item>
+        {transferError ? <Menu.Item color="red" closeMenuOnClick={false}>{transferError}</Menu.Item> : null}
+        <input ref={fileInputRef} accept="application/json,.json" hidden type="file" onChange={(event) => { void handleImport(event.target.files?.[0]); }} />
       </Menu.Dropdown>
     </Menu>
   );

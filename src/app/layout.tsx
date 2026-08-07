@@ -23,6 +23,8 @@ export function AppLayout() {
 function AppShell() {
   const {
     createSystem,
+    exportWorkspace,
+    importWorkspace,
     selectedSystemId,
     setSelectedSystemId,
   } = useAppState();
@@ -85,7 +87,12 @@ function AppShell() {
           <Link to={APP_PATHS.releaseReview} className={`settings-link ${isReleaseReviewPage ? "active" : ""}`}>{t("app.layout.validationReview")}</Link>
           <Link to={APP_PATHS.confidenceSpeedometer} className={`settings-link ${isConfidenceSpeedometerPage ? "active" : ""}`}>{t("app.layout.confidenceSpeedometer")}</Link>
         </div>
-        <CreateMenu newFlowPath={APP_PATHS.newFlow} onCreateSystem={openSystemCreate} />
+        <CreateMenu
+          exportWorkspace={exportWorkspace}
+          importWorkspace={importWorkspace}
+          newFlowPath={APP_PATHS.newFlow}
+          onCreateSystem={openSystemCreate}
+        />
         <div className="profile-menu">
           <Menu position="bottom-end" shadow="md" width={220}>
           <Menu.Target>

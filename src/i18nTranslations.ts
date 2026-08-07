@@ -41,6 +41,10 @@ const ENGLISH_TRANSLATIONS = {
   "app.layout.createFlow": "Create flow",
   "app.layout.createReport": "Create report",
   "app.layout.createRun": "Create run",
+  "app.layout.workspaceTransfer": "Workspace transfer",
+  "app.layout.exportWorkspace": "Export workspace",
+  "app.layout.importWorkspace": "Import workspace",
+  "app.layout.importingWorkspace": "Importing workspace…",
   "app.layout.profile": "Profile",
   "app.layout.profileAria": "Open Profile menu",
   "app.layout.selectSystem": "Select a System",
@@ -85,7 +89,7 @@ const ENGLISH_TRANSLATIONS = {
 } as const;
 
 export type TranslationKey = keyof typeof ENGLISH_TRANSLATIONS | AdditionalTranslationKey | WorkflowTranslationKey | SetupDescriptionTranslationKey | OnboardingTranslationKey;
-type TranslationCatalog = Record<TranslationKey, string>;
+type TranslationCatalog = Partial<Record<TranslationKey, string>>;
 
 export const TRANSLATIONS: Record<Locale, TranslationCatalog> = {
   en: { ...ENGLISH_TRANSLATIONS, ...ADDITIONAL_TRANSLATIONS.en, ...WORKFLOW_TRANSLATIONS.en, ...SETUP_DESCRIPTION_TRANSLATIONS.en, ...ONBOARDING_TRANSLATIONS.en },
