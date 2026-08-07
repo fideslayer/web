@@ -1,0 +1,19 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import test from "node:test";
+
+const sourceRoot = new URL("../src/", import.meta.url);
+
+async function readSource(path) {
+  return readFile(new URL(path, sourceRoot), "utf8");
+}
+
+test("the root app is protected by a recoverable error boundary", async () => {
+  const main = await readSource("main.tsx");
+  const boundary = await readSource("app/error-boundary.tsx");
+
+  assert.match(main, /<ErrorBoundary>/, "main should mount the boundary around the app providers");
+  assert.match(boundary, /componentDidCatch/, "the boundary should report component errors");
+  assert.match(boundary, /Try again/, "the fallback should offer an in-place recovery action");
+  assert.match(boundary, /Reload app/, "the fallback should offer a full-page recovery action");
+});

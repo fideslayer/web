@@ -23,6 +23,7 @@
     "test:wcag": "node scripts/route-screenshots.mjs --a11y",
     "test:routes": "node --test scripts/app-routing-structure.test.mjs",
     "test:auth0": "node --test scripts/auth0-integration.test.mjs",
+    "test:error-boundary": "node --test scripts/error-boundary.test.mjs",
     "test:screenshot-policy": "node --test scripts/component-screenshot-policy.test.mjs",
     "smoke:mobile-overflow": "node scripts/mobile-overflow-smoke.mjs",
     "validate:i18n": "tsc -b --pretty false",
