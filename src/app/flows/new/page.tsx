@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { useTranslation } from "../../../i18n";
 
 export function NewFlowPage() {
-  const { flows, refresh } = useAppState();
+  const { flows, reports, refresh } = useAppState();
   const { t } = useTranslation();
   const navigate = useNavigate();
   return (
@@ -17,6 +17,7 @@ export function NewFlowPage() {
       </div>
       <RunSetupPage
         existingFlows={flows}
+        existingReports={reports}
         onStarted={async () => {
           await refresh();
           void navigate(APP_PATHS.releaseReview);
