@@ -11,6 +11,7 @@
     "generate:manager-client": "openapi-typescript http://127.0.0.1:5790/api-docs/openapi.json -o src/generated/runtime-agent-manager.ts",
     "preview": "vite preview",
     "lint": "eslint .",
+    "lint:responsive": "stylelint \"src/**/*.css\"",
     "lint:a11y": "eslint --config eslint.a11y.config.js src",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
@@ -62,7 +63,8 @@
     "size-limit": "^12.0.0",
     "storybook": "10.5.4",
     "typescript": "^5.7.2",
-    "vite": "^6.0.5"
+    "vite": "^6.0.5",
+    "stylelint": "^17.14.1"
   },
   "size-limit": [
     {
@@ -89,6 +91,9 @@
   "lint-staged": {
     "*.{js,mjs,ts,tsx,jsx}": [
       "eslint"
+    ],
+    "*.css": [
+      "stylelint"
     ]
   }
 }
