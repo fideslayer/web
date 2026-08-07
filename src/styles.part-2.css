@@ -1,0 +1,88 @@
+.system-card-link strong {
+  font-size: 20px;
+}
+.empty-state-card {
+  max-width: 520px;
+}
+.empty-state-card h3 {
+  margin: 0;
+}
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+input,
+textarea {
+  background: var(--app-bg);
+  border: 1px solid var(--control-bg);
+  border-radius: 6px;
+  color: inherit;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 13px;
+}
+button {
+  border: none;
+  border-radius: 6px;
+  padding: 9px 12px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  background: var(--primary);
+  color: var(--on-primary);
+}
+button:disabled {
+  opacity: 0.5;
+}
+.run-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  color: inherit;
+  text-decoration: none;
+  padding: 8px;
+  border-radius: 6px;
+  margin-bottom: 2px;
+}
+.run-item:hover {
+  background: var(--hover-bg);
+}
+.run-item.active {
+  background: var(--active-bg);
+}
+.run-item.archived {
+  opacity: 0.65;
+}
+.run-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.status {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--control-bg);
+}
+.status.big {
+  font-size: 13px;
+  padding: 4px 12px;
+}
+.status.running {
+  background: var(--running-bg);
+  color: var(--link);
+}
+.status.initializing {
+  background: var(--initializing-bg);
+  color: var(--initializing-text);
+}
+.status.done {
+  background: var(--success-bg);
+  color: var(--success-text);
+}

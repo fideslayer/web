@@ -1,0 +1,82 @@
+.profile-menu-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgb(0 0 0 / 24%);
+  display: grid;
+  min-width: 240px;
+  padding: 8px;
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 8px);
+  z-index: 20;
+}
+.profile-menu-email {
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0 4px 4px;
+  overflow: hidden;
+  padding: 6px 8px 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.profile-menu-signout {
+  background: transparent;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  padding: 10px 12px;
+  text-align: start;
+  width: 100%;
+}
+.profile-menu-signout:hover {
+  background: var(--hover-bg);
+  color: var(--text);
+}
+.profile-menu-link {
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 13px;
+  padding: 10px 12px;
+  text-decoration: none;
+}
+.profile-menu-link:hover,
+.profile-menu-link.active {
+  background: var(--hover-bg);
+}
+aside {
+  background: var(--panel);
+  border-inline-end: 1px solid var(--border);
+  grid-area: aside;
+  min-width: 0;
+  padding: 20px;
+}
+main {
+  grid-area: main;
+  min-width: 0;
+  padding: 24px;
+  overflow-y: auto;
+}
+.secondary-button {
+  background: var(--control-bg);
+  color: var(--text);
+}
+.auth-screen {
+  align-items: center;
+  background: radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--primary) 12%, transparent), transparent 42%), var(--app-bg);
+  color: var(--text);
+  display: flex;
+  min-height: 100vh;
+  padding: 24px;
+}
+.auth-card {
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 18px 50px var(--shadow);
+  margin: 0 auto;
+  max-width: 448px;
+  padding: 36px;
+  width: 100%;
+}
