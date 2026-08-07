@@ -45,3 +45,28 @@ main {
     min-height: 0;
   }
 }
+
+/* Keep the shared sidebar link styles from inflating the top navbar. */
+.top-navbar {
+  gap: 0.75rem;
+  padding: 0.5rem 1rem;
+}
+
+.top-navbar .settings-link {
+  margin: 0;
+  padding: 0.4375rem 0.625rem;
+}
+
+.top-navbar .create-trigger {
+  padding: 0.375rem 0.625rem;
+}
+
+.top-navbar .profile-trigger {
+  padding: 0.3125rem 0.5rem;
+}
+
+@media (max-width: 47.5rem) {
+  .top-navbar {
+    padding: 0.5rem 0.75rem;
+  }
+}

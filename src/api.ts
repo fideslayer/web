@@ -55,7 +55,6 @@ function parseApiErrorMessage(body: string, status: number) {
   }
   return body;
 }
-
 export const api = {
   createFlow: (flow: Omit<Flow, "id" | "created_at">) => requestApi<Flow>("/flows", { method: "POST", body: JSON.stringify(flow) }),
 
