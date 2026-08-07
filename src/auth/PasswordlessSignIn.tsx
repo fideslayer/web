@@ -8,7 +8,6 @@ import { savePasswordlessSession, type PasswordlessSession } from "./passwordles
 
 const EMAIL_PATH = "/auth/email";
 const VERIFY_PATH = "/auth/verify";
-
 function navigateAuth(path: string) {
   window.history.pushState({}, document.title, path);
   window.dispatchEvent(new PopStateEvent("popstate"));
@@ -117,6 +116,8 @@ export function PasswordlessSignIn({ onAuthenticated }: { onAuthenticated: (sess
     );
   };
 
+  useEffect(() => { if (isVerifyPage && code.length === 6) verifyCode(); }, [code, isVerifyPage]);
+
   const useDifferentEmail = () => {
     clearPendingPasswordlessState();
     setEmail("");
@@ -125,7 +126,6 @@ export function PasswordlessSignIn({ onAuthenticated }: { onAuthenticated: (sess
     setStatus(null);
     navigateAuth(EMAIL_PATH);
   };
-
 
   return (
     <PasswordlessSignInForm
