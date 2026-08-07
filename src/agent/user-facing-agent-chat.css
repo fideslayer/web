@@ -1,4 +1,10 @@
 
+.user-facing-agent {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
 .user-facing-agent-chat {
   background: var(--surface);
   border: 1px solid color-mix(in srgb, var(--border) 82%, white 8%);
