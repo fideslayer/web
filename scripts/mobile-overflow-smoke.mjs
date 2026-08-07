@@ -201,12 +201,12 @@ try {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto(`${baseUrl}${shellRoute}`, { waitUntil: "load" });
   await page.waitForTimeout(700);
+  const agentDesktopBounds = await page.locator(".agent-sidebar").boundingBox();
   await page.evaluate(() => {
     document.querySelectorAll("*").forEach((element) => {
       if (window.getComputedStyle(element).position === "fixed") element.remove();
     });
   });
-  const agentDesktopBounds = await page.locator(".agent-sidebar").boundingBox();
   await page.screenshot({ path: agentDesktopScreenshot, clip: agentDesktopBounds });
   await browser.close();
   if (failures.length > 0) {

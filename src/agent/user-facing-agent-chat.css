@@ -1,4 +1,12 @@
 
+.user-facing-agent {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Component geometry uses pixel units for exact chat control sizing. */
+/* stylelint-disable unit-disallowed-list */
 .user-facing-agent-chat {
   background: var(--surface);
   border: 1px solid color-mix(in srgb, var(--border) 82%, white 8%);
