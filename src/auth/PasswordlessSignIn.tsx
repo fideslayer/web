@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { logAuth0Error } from "./passwordlessUi";
 import { PasswordlessSignInForm } from "./PasswordlessSignInForm";
 import { usePasswordlessAuth } from "./usePasswordlessAuth";
+import { usePasswordlessCodeInput } from "./usePasswordlessCodeInput";
 import { clearPendingPasswordlessState, readPendingPasswordlessState, savePendingPasswordlessState } from "./passwordlessState";
 import { savePasswordlessSession, type PasswordlessSession } from "./passwordlessSession";
 
@@ -18,8 +19,7 @@ export function PasswordlessSignIn({ onAuthenticated }: { onAuthenticated: (sess
   const [email, setEmail] = useState(() => pendingState?.email ?? "");
   const [codeSent, setCodeSent] = useState(() => pendingState?.codeSent ?? false);
   const [isVerifyPage, setIsVerifyPage] = useState(() => window.location.pathname === VERIFY_PATH);
-  const [code, setCode] = useState("");
-  const codeInputRef = useRef<HTMLInputElement>(null);
+  const { code, setCode, codeInputRefs, updateCodeAt, handleCodePaste, handleCodeKeyDown } = usePasswordlessCodeInput();
   const { setStatus, status, webAuth } = usePasswordlessAuth(onAuthenticated);
 
   useEffect(() => {
@@ -46,7 +46,7 @@ export function PasswordlessSignIn({ onAuthenticated }: { onAuthenticated: (sess
   }, [codeSent, email]);
 
   useEffect(() => {
-    if (isVerifyPage) codeInputRef.current?.focus();
+    if (isVerifyPage) codeInputRefs.current[0]?.focus();
   }, [isVerifyPage]);
 
   useEffect(() => {
@@ -91,7 +91,7 @@ export function PasswordlessSignIn({ onAuthenticated }: { onAuthenticated: (sess
     }
     if (code.length !== 6) {
       setStatus("Enter the six-digit code from your email.");
-      codeInputRef.current?.focus();
+      codeInputRefs.current[code.length]?.focus();
       return;
     }
     setStatus(null);
@@ -126,13 +126,16 @@ export function PasswordlessSignIn({ onAuthenticated }: { onAuthenticated: (sess
     navigateAuth(EMAIL_PATH);
   };
 
+
   return (
     <PasswordlessSignInForm
       code={code}
-      codeInputRef={codeInputRef}
+      codeInputRefs={codeInputRefs}
       email={email}
       isVerifyPage={isVerifyPage}
-      onCodeChange={setCode}
+      onCodeChange={updateCodeAt}
+      onCodePaste={handleCodePaste}
+      onCodeKeyDown={handleCodeKeyDown}
       onDifferentEmail={useDifferentEmail}
       onEmailChange={setEmail}
       onResend={sendCode}

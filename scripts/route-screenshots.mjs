@@ -9,7 +9,6 @@ import AxeBuilder from "@axe-core/playwright";
 
 const scriptPath = fileURLToPath(import.meta.url);
 const webRoot = resolve(dirname(scriptPath), "..");
-const baseUrl = "http://127.0.0.1:5173";
 const runA11y = process.argv.includes("--a11y");
 
 const routes = [
@@ -99,12 +98,12 @@ const fixtures = {
   },
 };
 
-function startMockServer(port) {
+async function startMockServer() {
   const server = createServer((request, response) => {
-    const url = new URL(request.url ?? "/", `http://127.0.0.1:${port}`);
+    const url = new URL(request.url ?? "/", "http://127.0.0.1");
     const path = url.pathname.replace("/api/v1", "");
     let body = {};
-    if (url.pathname.endsWith("/info") && (port === 8799 || url.pathname.includes("/api/copilotkit"))) body = { agents: { default: { description: "Screenshot agent", capabilities: {} } }, version: "screenshots", mode: "sse" };
+    if (url.pathname.endsWith("/info") && url.pathname.includes("/api/copilotkit")) body = { agents: { default: { description: "Screenshot agent", capabilities: {} } }, version: "screenshots", mode: "sse" };
     else if (path === "/flows") body = fixtures.flows;
     else if (path === "/runs") body = fixtures.runs;
     else if (path === "/validations") body = fixtures.validations;
@@ -116,8 +115,16 @@ function startMockServer(port) {
     response.writeHead(200, { "content-type": "application/json" });
     response.end(JSON.stringify(body));
   });
-  server.listen(port, "127.0.0.1");
-  return server;
+  await new Promise((resolveListen, rejectListen) => {
+    server.once("error", rejectListen);
+    server.listen(0, "127.0.0.1", () => {
+      server.removeListener("error", rejectListen);
+      resolveListen();
+    });
+  });
+  const address = server.address();
+  if (address === null || typeof address === "string") throw new Error("Mock server did not expose a port");
+  return { server, port: address.port };
 }
 
 function evidenceFixture() {
@@ -132,9 +139,10 @@ function evidenceFixture() {
   };
 }
 
-function startVite() {
-  const child = spawn("pnpm", ["exec", "vite", "--host", "127.0.0.1", "--port", "5173"], {
+function startVite(vitePort, apiPort, runtimePort) {
+  const child = spawn("pnpm", ["exec", "vite", "--host", "127.0.0.1", "--port", String(vitePort)], {
     cwd: webRoot,
+    detached: process.platform !== "win32",
     env: {
       ...process.env,
       VITE_DEV_AUTH_BYPASS: "true",
@@ -142,14 +150,27 @@ function startVite() {
       VITE_AUTH0_DOMAIN: "screenshots.example.test",
       VITE_AUTH0_CLIENT_ID: "screenshots-client",
       VITE_AUTH0_AUDIENCE: "screenshots-audience",
-      VITE_AGENT_RUNTIME_ORIGIN: "http://127.0.0.1:8799",
+      VITE_AGENT_RUNTIME_ORIGIN: `http://127.0.0.1:${runtimePort}`,
+      VITE_API_ORIGIN: `http://127.0.0.1:${apiPort}`,
     },
     stdio: "inherit",
   });
   return child;
 }
 
-async function waitForServer() {
+async function getFreePort() {
+  const probe = createServer();
+  await new Promise((resolveListen, rejectListen) => {
+    probe.once("error", rejectListen);
+    probe.listen(0, "127.0.0.1", resolveListen);
+  });
+  const address = probe.address();
+  await new Promise((resolveClose) => probe.close(resolveClose));
+  if (address === null || typeof address === "string") throw new Error("Could not allocate a test port");
+  return address.port;
+}
+
+async function waitForServer(baseUrl) {
   for (let attempt = 0; attempt < 60; attempt += 1) {
     try {
       const response = await fetch(baseUrl);
@@ -162,13 +183,33 @@ async function waitForServer() {
   throw new Error("Vite did not become ready on port 5173");
 }
 
+async function stopProcess(child) {
+  if (!child || child.exitCode !== null) return;
+  if (process.platform !== "win32" && child.pid) {
+    try { process.kill(-child.pid, "SIGTERM"); } catch { child.kill("SIGTERM"); }
+  } else {
+    child.kill("SIGTERM");
+  }
+  await new Promise((resolveExit) => {
+    const timeout = setTimeout(resolveExit, 5_000);
+    child.once("exit", () => { clearTimeout(timeout); resolveExit(); });
+  });
+}
+
+async function closeServer(server) {
+  if (!server?.listening) return;
+  await new Promise((resolveClose) => server.close(resolveClose));
+}
+
 async function main() {
-  const apiServer = startMockServer(8787);
-  const runtimeServer = startMockServer(8799);
-  const server = startVite();
+  const api = await startMockServer();
+  const runtime = await startMockServer();
+  const vitePort = await getFreePort();
+  const baseUrl = `http://127.0.0.1:${vitePort}`;
+  const server = startVite(vitePort, api.port, runtime.port);
   let browser;
   try {
-    await waitForServer();
+    await waitForServer(baseUrl);
     browser = await chromium.launch({ timeout: 30_000 });
     const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
     const page = await context.newPage();
@@ -235,10 +276,10 @@ async function main() {
       }
     }
   } finally {
-    await browser?.close();
-    server.kill("SIGTERM");
-    apiServer.close();
-    runtimeServer.close();
+    try { await browser?.close(); } catch { /* cleanup must continue after browser teardown errors */ }
+    await stopProcess(server);
+    await closeServer(api.server);
+    await closeServer(runtime.server);
   }
   console.log(runA11y ? `validated ${routes.length} routes with axe` : `generated ${routes.length} route screenshots`);
 }
