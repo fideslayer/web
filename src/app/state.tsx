@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { api } from "../api";
@@ -43,11 +43,12 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const [showArchivedRuns, setShowArchivedRuns] = useState(false);
   const [systemRecords, setSystemRecords] = useState<UserSystemRecord[]>([]);
   const [systemEnvironments, setSystemEnvironments] = useState<EnvironmentPromptDraft[]>([]);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null); const pollingStoppedRef = useRef(false);
   const { theme, setTheme } = useThemeMode();
   const navigate = useNavigate();
 
   const refresh = useCallback(async () => {
+    pollingStoppedRef.current = false;
     try {
       const [f, checks, r, s, environments] = await Promise.all([
         api.listFlows(),
@@ -64,14 +65,14 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       setSystemRecords(readUserSystems(environments));
       setError(null);
     } catch (error_) {
-      setError(String(error_));
+      setError(String(error_)); pollingStoppedRef.current = true;
     }
   }, []);
 
   useEffect(() => {
     void refresh();
     const timer = setInterval(() => {
-      void refresh();
+      if (!pollingStoppedRef.current) void refresh();
     }, 2000);
     return () => {
       clearInterval(timer);
