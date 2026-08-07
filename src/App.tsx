@@ -1,8 +1,8 @@
 import { Auth0Provider } from "@auth0/auth0-react";
 import type { AppState } from "@auth0/auth0-react";
+import { lazy, Suspense } from "react";
 import { RouterProvider } from "react-router-dom";
 import { router } from "./app/router";
-import { AgentRuntimeProvider } from "./agent/AgentRuntimeProvider";
 import { setAccessTokenProvider } from "./api";
 import { useTranslation } from "./i18n";
 import { AuthenticatedApp } from "./auth/AuthenticatedApp";
@@ -14,13 +14,20 @@ import {
   missingAuth0ConfigKeys,
 } from "./auth/authConfig";
 
+const LazyAgentRuntimeProvider = lazy(async () => {
+  const module = await import("./agent/AgentRuntimeProvider");
+  return { default: module.AgentRuntimeProvider };
+});
+
 export default function App() {
   if (devAuthBypassEnabled) {
     setAccessTokenProvider(null);
     return (
-      <AgentRuntimeProvider token="dev-ui-token">
-        <RouterProvider router={router} />
-      </AgentRuntimeProvider>
+      <Suspense fallback={null}>
+        <LazyAgentRuntimeProvider token="dev-ui-token">
+          <RouterProvider router={router} />
+        </LazyAgentRuntimeProvider>
+      </Suspense>
     );
   }
 
