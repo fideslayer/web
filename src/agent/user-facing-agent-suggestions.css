@@ -1,7 +1,7 @@
 
 .user-facing-agent-suggestions {
-  margin-top: 12px;
-  padding-inline-start: 46px;
+  margin-top: 0;
+  padding: 16px 16px 0;
 }
 
 .user-facing-agent-suggestions p {
