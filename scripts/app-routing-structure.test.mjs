@@ -184,6 +184,13 @@ test("workspace home lists the user's Systems as the primary choice", () => {
   assert.doesNotMatch(homePage, /const systemCards = systemIdsForFlows\(flows\)/, "home should not hide Systems that have no Flows yet");
 });
 
+test("existing Systems do not show the first-steps onboarding callout", () => {
+  const homePage = read("app/page.tsx");
+
+  assert.match(homePage, /systemCards\.length === 0/, "onboarding should be limited to workspaces without Systems");
+  assert.match(homePage, /systemCards\.length === 0 \? \(/, "the first-steps callout should be conditionally rendered");
+});
+
 test("creating a System only asks for the System name", () => {
   const modal = read("components/SettingsPage/SystemCreateModal.tsx");
   const state = read("app/state.tsx");

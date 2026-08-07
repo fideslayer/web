@@ -37,16 +37,18 @@ export function HomePage() {
   if (!activeSystemId) {
     return (
       <>
-        <div className="onboarding-home-callout">
-          <div>
-            <p className="eyebrow">{t("onboarding.eyebrow")}</p>
-            <h2>{t("onboarding.title")}</h2>
-            <p>{t("onboarding.description")}</p>
+        {systemCards.length === 0 ? (
+          <div className="onboarding-home-callout">
+            <div>
+              <p className="eyebrow">{t("onboarding.eyebrow")}</p>
+              <h2>{t("onboarding.title")}</h2>
+              <p>{t("onboarding.description")}</p>
+            </div>
+            <Link className="onboarding-choice-action onboarding-choice-action-primary" to={APP_PATHS.onboarding}>
+              {t("app.layout.getStarted")}
+            </Link>
           </div>
-          <Link className="onboarding-choice-action onboarding-choice-action-primary" to={APP_PATHS.onboarding}>
-            {t("app.layout.getStarted")}
-          </Link>
-        </div>
+        ) : null}
         <SystemOverviewDashboard
           cards={systemCards}
           environmentsPath={APP_PATHS.environments}
