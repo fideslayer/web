@@ -4,7 +4,7 @@ const SUGGESTED_PROMPTS = [
   "What Evidence needs attention?",
 ];
 
-function fillAgentComposer(prompt: string) {
+function sendAgentPrompt(prompt: string) {
   const textarea = document.querySelector<HTMLTextAreaElement>(
     '[data-testid="copilot-chat-textarea"]',
   );
@@ -17,6 +17,12 @@ function fillAgentComposer(prompt: string) {
   valueSetter?.call(textarea, prompt);
   textarea.dispatchEvent(new Event("input", { bubbles: true }));
   textarea.focus();
+
+  window.setTimeout(() => {
+    document
+      .querySelector<HTMLButtonElement>('[data-testid="copilot-send-button"]')
+      ?.click();
+  }, 0);
 }
 
 export function AgentSuggestedPrompts() {
@@ -29,7 +35,7 @@ export function AgentSuggestedPrompts() {
             key={prompt}
             type="button"
             className="user-facing-agent-suggestion"
-            onClick={() => fillAgentComposer(prompt)}
+            onClick={() => sendAgentPrompt(prompt)}
           >
             {prompt}
           </button>
