@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { RunSetupPage } from "../../../components/RunSetupPage";
 import { APP_PATHS } from "../../paths";
 import { useAppState } from "../../state";
@@ -8,6 +8,9 @@ export function NewRunPage() {
   const { flows, reports, refresh } = useAppState();
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const reportId = searchParams.get("report");
+  const initialReportIds = reportId && reports.some((report) => report.id === reportId) ? [reportId] : [];
 
   return (
     <section className="new-run-page">
@@ -19,6 +22,7 @@ export function NewRunPage() {
       <RunSetupPage
         existingFlows={flows}
         existingReports={reports}
+        initialReportIds={initialReportIds}
         onStarted={async () => {
           await refresh();
           void navigate(APP_PATHS.releaseReview);
