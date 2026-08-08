@@ -1,5 +1,6 @@
 export const APP_PATHS = {
   home: "/",
+  newSystem: "/systems/new",
   newFlow: "/flows/new",
   newRun: "/runs/new",
   reports: "/reports",
@@ -12,12 +13,19 @@ export const APP_PATHS = {
   assistant: "/assistant",
   onboarding: "/onboarding",
   system: (systemId: string) => `/systems/${encodeURIComponent(systemId)}`,
-  systemSchedules: (systemId: string) => `/systems/${encodeURIComponent(systemId)}/schedules`,
-  systemFlows: (systemId: string) => `/systems/${encodeURIComponent(systemId)}/flows`,
-  systemFlow: (systemId: string, flowId: string) => `/systems/${encodeURIComponent(systemId)}/flows/${encodeURIComponent(flowId)}`,
-  systemEnvironments: (systemId: string) => `/systems/${encodeURIComponent(systemId)}/environments`,
-  systemEnvironment: (systemId: string, environmentKey: string) => `/systems/${encodeURIComponent(systemId)}/environments/${encodeURIComponent(environmentKey)}`,
-  systemRuns: (systemId: string) => `/systems/${encodeURIComponent(systemId)}/runs`,
-  systemRun: (systemId: string, runId: string) => `/systems/${encodeURIComponent(systemId)}/runs/${encodeURIComponent(runId)}`,
+  systemSchedules: (systemId: string) =>
+    `/systems/${encodeURIComponent(systemId)}/schedules`,
+  systemFlows: (systemId: string) =>
+    `/systems/${encodeURIComponent(systemId)}/flows`,
+  systemFlow: (systemId: string, flowId: string) =>
+    `/systems/${encodeURIComponent(systemId)}/flows/${encodeURIComponent(flowId)}`,
+  systemEnvironments: (systemId: string) =>
+    `/systems/${encodeURIComponent(systemId)}/environments`,
+  systemEnvironment: (systemId: string, environmentKey: string) =>
+    `/systems/${encodeURIComponent(systemId)}/environments/${encodeURIComponent(environmentKey)}`,
+  systemRuns: (systemId: string) =>
+    `/systems/${encodeURIComponent(systemId)}/runs`,
+  systemRun: (systemId: string, runId: string) =>
+    `/systems/${encodeURIComponent(systemId)}/runs/${encodeURIComponent(runId)}`,
   run: (runId: string) => `/runs/${encodeURIComponent(runId)}`,
 } as const;

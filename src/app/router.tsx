@@ -15,6 +15,7 @@ import { RunDetailPage } from "./runs/[runId]/page";
 import { SchedulesPage } from "./systems/[systemId]/schedules/page";
 import { SettingsPageRoute } from "./settings/page";
 import { SystemPage } from "./systems/[systemId]/page";
+import { NewSystemPage } from "./systems/new/page";
 import { UserSettingsPageRoute } from "./user-settings/page";
 
 const AgentAssistantPage = lazy(async () => {
@@ -28,6 +29,7 @@ export const router = createBrowserRouter([
     element: <AppLayout />,
     children: [
       { index: true, element: <HomePage /> },
+      { path: "systems/new", element: <NewSystemPage /> },
       { path: "systems/:systemId/flows", element: <HomePage /> },
       { path: "systems/:systemId/schedules", element: <SchedulesPage /> },
       { path: "systems/:systemId/runs", element: <HomePage /> },
@@ -43,9 +45,19 @@ export const router = createBrowserRouter([
       { path: "systems/:systemId/environments", element: <EnvironmentsPage /> },
       { path: "systems/:systemId", element: <SystemPage /> },
       { path: "release-review", element: <ReleaseReviewPage /> },
-      { path: "assistant", element: <Suspense fallback={null}><AgentAssistantPage /></Suspense> },
+      {
+        path: "assistant",
+        element: (
+          <Suspense fallback={null}>
+            <AgentAssistantPage />
+          </Suspense>
+        ),
+      },
       { path: "onboarding", element: <OnboardingPage /> },
-      { path: "confidence-speedometer", element: <ConfidenceSpeedometerPage /> },
+      {
+        path: "confidence-speedometer",
+        element: <ConfidenceSpeedometerPage />,
+      },
     ],
   },
 ]);

@@ -43,6 +43,7 @@ test("every route page owns screenshot and mock directories", () => {
   const routeDirectories = [
     "app",
     "app/flows/new",
+    "app/systems/new",
     "app/systems/[systemId]",
     "app/systems/[systemId]/schedules",
     "app/runs/[runId]",
@@ -63,7 +64,7 @@ test("scheduling is scoped to the selected System instead of global navigation",
   const schedulesPage = read("app/systems/[systemId]/schedules/page.tsx");
   const i18n = read("i18nTranslations.ts");
   const surface = `${paths}\n${layout}\n${settingsPage}\n${schedulesPage}\n${i18n}`;
-  assert.match(paths, /systemSchedules: \(systemId: string\) => `\/systems\/\$\{encodeURIComponent\(systemId\)\}\/schedules`/, "paths should expose System-owned Scheduling");
+  assert.match(paths, /systemSchedules: \(systemId: string\) =>\s*`\/systems\/\$\{encodeURIComponent\(systemId\)\}\/schedules`/, "paths should expose System-owned Scheduling");
   assert.doesNotMatch(paths, /schedules: "\/schedules"/, "paths should not expose global schedules");
   assert.match(layout, /APP_PATHS\.systemSchedules\(activeSystemId\)/, "sidebar should link schedules through the active System");
   assert.match(surface, /"app\.layout\.systemScheduling"/, "sidebar should label scheduling as active-System scoped");
@@ -81,7 +82,7 @@ test("environments are managed under their System, not as a global workspace pag
   const environmentsPage = read("app/environments/page.tsx");
   const systemPage = read("app/systems/[systemId]/page.tsx");
   const routeScreenshots = readFileSync(join(root, "scripts/route-screenshots.mjs"), "utf8");
-  assert.match(paths, /systemEnvironments: \(systemId: string\) => `\/systems\/\$\{encodeURIComponent\(systemId\)\}\/environments`/, "app paths should build a System-owned environments path");
+  assert.match(paths, /systemEnvironments: \(systemId: string\) =>\s*`\/systems\/\$\{encodeURIComponent\(systemId\)\}\/environments`/, "app paths should build a System-owned environments path");
   assert.equal(paths.includes('environments: "/environments"'), false, "app paths should not expose a global environments page");
   assert.doesNotMatch(settingsPage, /EnvironmentSettings/, "general settings should not embed environment management");
   assert.match(environmentsPage, /useParams/, "environments page should read the System from the route");
@@ -121,10 +122,9 @@ test("systems are managed as first-class cards with child environments", () => {
   const environmentSettingsView = read("components/SettingsPage/environmentSettingsView.tsx");
   const environmentRow = read("components/SettingsPage/EnvironmentRow.tsx");
   const systemCard = read("components/SettingsPage/SystemCard.tsx");
-  const systemCreateModal = read("components/SettingsPage/SystemCreateModal.tsx");
-  const surface = `${environmentSettings}\n${environmentSettingsView}\n${systemCard}\n${systemCreateModal}`;
-  assert.match(surface, /wf\.settings\.(?:newSystem|createSystem)/, "primary creation action should create a system, not only an environment");
-  assert.match(surface, /wf\.settings\.createSystem/, "system creation modal should have explicit system action");
+  const newSystemPage = read("app/systems/new/page.tsx");
+  const surface = `${environmentSettings}\n${environmentSettingsView}\n${systemCard}\n${newSystemPage}`;
+  assert.match(newSystemPage, /wf\.settings\.createSystem/, "System creation should have a dedicated page action");
   assert.match(surface, /wf\.settings\.addEnvironment/, "environments should be children of a system card");
   assert.match(surface, /onSystemRename/, "system metadata edits should propagate to child environments");
   assert.match(surface, /onSystemPolicyChange/, "system access policy edits should apply at the system boundary");
@@ -132,19 +132,19 @@ test("systems are managed as first-class cards with child environments", () => {
 });
 
 test("System-scoped pages show an accessible navbar breadcrumb hierarchy", () => {
-  const layout = read("app/layout.tsx");
+  const navbarBreadcrumbs = read("app/NavbarBreadcrumbs.tsx");
   const breadcrumbSpec = read("../scripts/breadcrumbs.spec.ts");
   const breadcrumbs = read("app/breadcrumbs.ts");
-  assertFile("app/breadcrumbs.ts");
+  assertFile("app/NavbarBreadcrumbs.tsx");
   assertFile("../scripts/breadcrumbs.spec.ts");
-  assert.match(layout, /import \{ Anchor, Breadcrumbs \} from "@mantine\/core";/, "navbar breadcrumbs should use Mantine components");
-  assert.match(layout, /<Breadcrumbs[\s\S]*aria-label=/, "navbar should expose the breadcrumb landmark");
+  assert.match(navbarBreadcrumbs, /import \{ Anchor, Breadcrumbs \} from "@mantine\/core";/, "navbar breadcrumbs should use Mantine components");
+  assert.match(navbarBreadcrumbs, /<Breadcrumbs[\s\S]*aria-label=/, "navbar should expose the breadcrumb landmark");
   assert.match(breadcrumbs, /paths\.home/, "breadcrumb factory should link back to the workspace");
   assert.match(breadcrumbs, /paths\.system\(activeSystemId\)/, "breadcrumb factory should link to the active System");
-  assert.match(layout, /createNavbarBreadcrumbs\(/, "navbar should render a route-independent breadcrumb definition");
+  assert.match(navbarBreadcrumbs, /createNavbarBreadcrumbs\(/, "navbar should render a route-independent breadcrumb definition");
   assert.match(breadcrumbSpec, /System-owned Environments breadcrumb trail/, "breadcrumb behavior should have a focused spec");
   assert.match(breadcrumbs, /current: true/, "the factory should identify the current breadcrumb");
-  assert.match(layout, /aria-current=\{breadcrumb\.current \? "page" : undefined\}/, "the navbar should mark the current breadcrumb programmatically");
+  assert.match(navbarBreadcrumbs, /aria-current=\{breadcrumb\.current \? "page" : undefined\}/, "the navbar should mark the current breadcrumb programmatically");
 });
 
 test("system UI models flows and environments as sibling resources", () => {
@@ -156,8 +156,8 @@ test("system UI models flows and environments as sibling resources", () => {
   const environmentSettingsView = read("components/SettingsPage/environmentSettingsView.tsx");
   const integratedSetup = read("components/RunSetupPage/IntegratedEnvironmentSetup.tsx");
   const surface = `${layout}\n${environmentsPage}\n${modelMap}\n${environmentSettingsView}\n${integratedSetup}`;
-  assert.match(paths, /systemFlows: \(systemId: string\) => `\/systems\/\$\{encodeURIComponent\(systemId\)\}\/flows`/, "paths should expose System-owned Flows");
-  assert.match(paths, /systemEnvironments: \(systemId: string\) => `\/systems\/\$\{encodeURIComponent\(systemId\)\}\/environments`/, "paths should expose System-owned Environments");
+  assert.match(paths, /systemFlows: \(systemId: string\) =>\s*`\/systems\/\$\{encodeURIComponent\(systemId\)\}\/flows`/, "paths should expose System-owned Flows");
+  assert.match(paths, /systemEnvironments: \(systemId: string\) =>\s*`\/systems\/\$\{encodeURIComponent\(systemId\)\}\/environments`/, "paths should expose System-owned Environments");
   assert.match(paths, /systemRun: \(systemId: string, runId: string\)/, "paths should expose System-scoped Runs");
   assert.match(surface, /ui\.model\.title|System owns Flows and Environments/, "UI should say System is the parent scope");
   assert.match(surface, /ui\.model\.title|System owns Flows and Environments/, "page copy should avoid nesting Flows under Environments");
@@ -205,12 +205,27 @@ test("existing Systems do not show the first-steps onboarding callout", () => {
   assert.match(homePage, /systemCards\.length === 0/, "onboarding should be limited to workspaces without Systems");
   assert.match(homePage, /systemCards\.length === 0 \? \(/, "the first-steps callout should be conditionally rendered");
 });
-test("creating a System only asks for the System name", () => {
-  const modal = read("components/SettingsPage/SystemCreateModal.tsx");
+test("all manual System creation starts on the dedicated Systems new page", () => {
+  assertFile("app/systems/new/page.tsx");
+  const paths = read("app/paths.ts");
+  const router = read("app/router.tsx");
+  const layout = read("app/layout.tsx");
+  const onboarding = read("app/onboarding-page.tsx");
+  const dashboard = read("components/SystemOverviewDashboard/SystemOverviewDashboard.tsx");
+  const page = read("app/systems/new/page.tsx");
   const state = read("app/state.tsx");
-  assert.match(modal, /System display name|wf\.settings\.systemName/, "creation modal should ask for the System name");
-  assert.doesNotMatch(modal, /First environment name|Target URL|Initial prompt/, "creating a System should not ask for Environment details");
-  assert.doesNotMatch(state, /environmentName|siteUrl|initialPrompt/, "home System creation should not require Environment fields");
+  const surface = `${paths}\n${router}\n${layout}\n${onboarding}\n${dashboard}\n${page}`;
+
+  assert.match(paths, /newSystem: "\/systems\/new"/, "paths should expose a stable System creation URL");
+  assert.match(router, /path: "systems\/new"/, "router should resolve the creation page before the dynamic System route");
+  assert.match(surface, /APP_PATHS\.newSystem/, "every manual System creation action should link to the shared creation page");
+  assert.doesNotMatch(layout, /SystemCreateModal|systemCreateOpen|createSystemFromMenu/, "the app shell should not keep a second System creation flow");
+  assert.match(page, /System display name|wf\.settings\.systemName/, "creation page should ask only for the System name");
+  assert.doesNotMatch(page, /First environment name|Target URL|Initial prompt/, "creation page should not ask for Environment details");
+  assert.match(page, /createSystem\(draft\)/, "creation page should persist the System before navigation");
+  assert.match(page, /APP_PATHS\.system\(systemId\)/, "creation page should open the new System after persistence");
+  assert.match(layout, /isNewSystemPage/, "the shell should not treat the static creation route as a selected System");
+  assert.doesNotMatch(state, /environmentName|siteUrl|initialPrompt/, "System creation should not require Environment fields");
 });
 test("systems expose an attribute-based access model for shared ownership", () => {
   const api = read("api.ts");

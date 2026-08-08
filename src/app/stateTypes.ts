@@ -1,6 +1,6 @@
 import type { Flow, Run, Schedule, Validation, WorkspaceReport } from "../api";
 import type { EnvironmentPromptDraft } from "../components/RunSetupPage/runEnvironment";
-import type { SystemCreateDraft } from "../components/SettingsPage/SystemCreateModal";
+import type { SystemCreateDraft } from "./systemCreate";
 import type { UserSystemRecord } from "../components/SettingsPage/systemPreferences";
 import type { WorkspaceTransferFile } from "../workspaceTransfer";
 
