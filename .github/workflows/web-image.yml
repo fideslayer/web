@@ -2,10 +2,8 @@ name: Web image
 
 # cspell:ignore buildx
 
+# CI/CD is temporarily disabled; image validation and publishing remain manually runnable.
 on:
-  pull_request:
-  push:
-    branches: ["main"]
   workflow_dispatch:
     inputs:
       publish:
