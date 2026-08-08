@@ -1,0 +1,104 @@
+name: Cloudflare Pages
+
+on:
+  pull_request:
+    paths:
+      - "src/**"
+      - "public/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "vite.config.ts"
+      - ".github/workflows/cloudflare-pages.yml"
+  push:
+    branches: [main, staging]
+    paths:
+      - "src/**"
+      - "public/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "vite.config.ts"
+      - ".github/workflows/cloudflare-pages.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-pages-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate Pages artifact
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    env:
+      VITE_AUTH0_DOMAIN: example.auth0.com
+      VITE_AUTH0_CLIENT_ID: ci-placeholder-client-id
+      VITE_AUTH0_AUDIENCE: https://api.example.com
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.6.3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint:a11y
+      - run: pnpm knip
+      - run: pnpm test:auth0
+      - run: pnpm build
+
+  build:
+    name: Build deployment artifact
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment: ${{ github.ref_name == 'main' && 'production' || 'staging' }}
+    env:
+      VITE_AUTH0_DOMAIN: ${{ vars.VITE_AUTH0_DOMAIN }}
+      VITE_AUTH0_CLIENT_ID: ${{ vars.VITE_AUTH0_CLIENT_ID }}
+      VITE_AUTH0_AUDIENCE: ${{ vars.VITE_AUTH0_AUDIENCE }}
+      PAGES_API_BASE_URL: ${{ vars.PAGES_API_BASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.6.3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint:a11y
+      - run: pnpm knip
+      - run: pnpm test:auth0
+      - run: pnpm build
+      - name: Set the deployment API origin
+        run: |
+          printf 'globalThis.__API_BASE_URL__ = %s;\n' "$(jq -Rn --arg value "$PAGES_API_BASE_URL" '$value')" > dist/runtime-config.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pages-dist
+          path: dist
+          if-no-files-found: error
+
+  deploy:
+    name: Deploy validated Pages artifact
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    environment: ${{ github.ref_name == 'main' && 'production' || 'staging' }}
+    permissions:
+      contents: read
+      deployments: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: pages-dist
+          path: dist
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name ${{ vars.CLOUDFLARE_PAGES_PROJECT }} --branch ${{ github.ref_name }}
