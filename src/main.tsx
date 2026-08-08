@@ -9,8 +9,10 @@ import "./theme.css";
 import "./styles.css";
 import "./app-error-boundary.css";
 import { I18nProvider } from "./i18n";
+import { initializeBrowserTelemetry } from "./observability";
 import { initializeThemeMode } from "./theme";
 
+initializeBrowserTelemetry();
 initializeThemeMode();
 
 const LazyFidesThemeProvider = lazy(async () => {

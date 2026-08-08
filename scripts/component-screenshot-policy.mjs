@@ -12,7 +12,6 @@ const globalVisualPaths = new Set([
   "src/app/layout.tsx",
   "src/app-shell.css",
   "src/App.tsx",
-  "src/main.tsx",
   "src/styles.css",
   "src/theme.css",
   "src/theme.ts",

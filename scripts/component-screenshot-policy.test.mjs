@@ -34,3 +34,12 @@ test("matching screenshots satisfy component and global visual changes", () => {
   assert.deepEqual(result.componentsMissingScreenshots, []);
   assert.deepEqual(result.missingGlobalScreenshots, []);
 });
+
+test("startup telemetry wiring does not require irrelevant visual screenshots", () => {
+  const result = evaluateScreenshotPolicy([
+    "src/main.tsx",
+    "src/observability.ts",
+  ]);
+
+  assert.equal(result.ok, true);
+});

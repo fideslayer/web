@@ -22,6 +22,23 @@ The nginx image proxies `/api/` and `/artifacts/` to the private API service in
 an environment-specific deployment. The runtime-agent-manager is not exposed
 through the Web App proxy.
 
+## Browser tracing
+
+Browser tracing is opt-in. Set `VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` at
+build time to export document-load, `fetch`, and XMLHttpRequest spans via OTLP
+HTTP. Use a same-origin endpoint such as `/v1/traces`; nginx proxies it to the
+private `otel-collector:4318` service, so the collector is never public.
+
+For local Compose development, build the image with:
+
+```sh
+--build-arg VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=/v1/traces
+```
+
+The exporter carries the `fideslayer-web` service name, build version, and
+Vite mode. It is disabled if the endpoint is unset, and its own OTLP requests
+are excluded from browser instrumentation to prevent telemetry loops.
+
 Auth0 values are Vite build arguments because they are bundled into browser
 assets. They are public SPA configuration, not server credentials. The client ID
 must be the IaC-managed browser SPA; never publish the Management API/M2M client:
