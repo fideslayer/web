@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Anchor, Breadcrumbs } from "@mantine/core";
 import { Link, Outlet, useMatch, useNavigate } from "react-router-dom";
 import placeholderIconUrl from "../assets/logos/fideslayer-placeholder.svg";
 import { ResizableAgentSidebar } from "../agent/resizable-agent-sidebar";
@@ -38,7 +39,10 @@ function AppShell() {
 
   const isReleaseReviewPage = Boolean(useMatch(APP_PATHS.releaseReview));
   const isConfidenceSpeedometerPage = Boolean(useMatch(APP_PATHS.confidenceSpeedometer));
+  const isFlowsPage = Boolean(useMatch("/systems/:systemId/flows"));
+  const isRunsPage = Boolean(useMatch("/systems/:systemId/runs"));
   const isSchedulesPage = Boolean(useMatch("/systems/:systemId/schedules"));
+  const isEnvironmentsPage = Boolean(useMatch("/systems/:systemId/environments"));
   const isAssistantPage = Boolean(useMatch(APP_PATHS.assistant));
   const { t } = useTranslation();
   const openSystemCreate = () => {
@@ -67,10 +71,18 @@ function AppShell() {
             <span className="brand-name">FidesLayer</span>
           </span>
         </Link>
-        <div className="navbar-context">
-          <span>{t("app.layout.workspace")}</span>
-          {activeSystemId ? <strong>{activeSystemId}</strong> : <strong>{t("app.layout.selectSystem")}</strong>}
-        </div>
+        <Breadcrumbs aria-label={t("app.layout.workspace")} className="navbar-breadcrumbs" separator="›">
+          <Anchor component={Link} to={APP_PATHS.home}>{t("app.layout.workspace")}</Anchor>
+          {activeSystemId ? (
+            <Anchor component={Link} to={APP_PATHS.system(activeSystemId)}>{activeSystemId}</Anchor>
+          ) : (
+            <span aria-current="page">{t("app.layout.selectSystem")}</span>
+          )}
+          {activeSystemId && isFlowsPage ? <span aria-current="page">{t("app.layout.systemFlows")}</span> : null}
+          {activeSystemId && isRunsPage ? <span aria-current="page">{t("app.layout.systemRuns")}</span> : null}
+          {activeSystemId && isSchedulesPage ? <span aria-current="page">{t("app.layout.systemScheduling")}</span> : null}
+          {activeSystemId && isEnvironmentsPage ? <span aria-current="page">{t("ui.env.environments")}</span> : null}
+        </Breadcrumbs>
         <div className="primary-nav">
           {activeSystemId ? (
             <>

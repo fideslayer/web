@@ -77,14 +77,19 @@ textarea {
   flex: 0 0 auto;
   white-space: nowrap;
 }
-.navbar-context {
+.navbar-breadcrumbs {
   color: var(--muted);
-  display: flex;
-  flex-wrap: wrap;
+  flex: 0 0 auto;
   font-size: 12px;
-  gap: 8px;
+  max-width: 100%;
   min-width: 0;
+  overflow-x: auto;
+  white-space: nowrap;
 }
-.navbar-context strong {
+.navbar-breadcrumbs * {
+  white-space: nowrap;
+}
+.navbar-breadcrumbs [aria-current="page"] {
   color: var(--text);
+  font-weight: 700;
 }
