@@ -64,11 +64,19 @@ test("app shell uses provider-hosted passwordless email login", async () => {
 test("Auth0 owns the persisted browser session and token refresh", async () => {
   const app = await source("src/App.tsx");
   const authenticatedApp = await source("src/auth/AuthenticatedApp.tsx");
+  const refreshingToken = await source("src/auth/use-refreshing-access-token.ts");
 
   assert.match(app, /cacheLocation="localstorage"/);
   assert.match(app, /useRefreshTokens/);
-  assert.match(authenticatedApp, /getAccessTokenSilently/);
-  assert.doesNotMatch(authenticatedApp, /passwordlessSession/);
+  assert.ok(
+    authenticatedApp.indexOf("if (!agentToken)") < authenticatedApp.indexOf("<RouterProvider"),
+    "product routes must wait for a usable access token",
+  );
+  assert.match(authenticatedApp, /tokenError/);
+  assert.match(refreshingToken, /getAccessTokenSilently/);
+  assert.match(refreshingToken, /setTimeout/);
+  assert.match(refreshingToken, /refreshIntervalMs/);
+  assert.match(authenticatedApp, /setAccessTokenProvider/);
 });
 
 test("explicit dev preview mode can render the product without Auth0 config", async () => {

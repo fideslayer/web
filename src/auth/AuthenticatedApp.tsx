@@ -1,5 +1,5 @@
 import { useAuth0 } from "@auth0/auth0-react";
-import { lazy, Suspense, useCallback, useEffect, useState } from "react";
+import { lazy, Suspense, useCallback } from "react";
 import { RouterProvider } from "react-router-dom";
 import { router } from "../app/router";
 import { api, setAccessTokenProvider } from "../api";
@@ -7,6 +7,7 @@ import { useTranslation } from "../i18n";
 import { AuthSessionProvider } from "./auth-session-context";
 import { AuthScreen } from "./AuthScreen";
 import { UniversalEmailSignIn } from "./UniversalEmailSignIn";
+import { useRefreshingAccessToken } from "./use-refreshing-access-token";
 
 const LazyAgentRuntimeProvider = lazy(async () => {
   const module = await import("../agent/AgentRuntimeProvider");
@@ -24,54 +25,35 @@ export function AuthenticatedApp() {
     logout,
     user,
   } = useAuth0();
-  const [agentToken, setAgentToken] = useState<string | null>(null);
+  const { error: tokenError, token: agentToken } = useRefreshingAccessToken(
+    isAuthenticated,
+    getAccessTokenSilently,
+  );
 
   const handleSignOut = useCallback(() => {
     setAccessTokenProvider(null);
-    setAgentToken(null);
     void logout({ logoutParams: { returnTo: globalThis.location.origin } });
   }, [logout]);
 
   const handleDeleteAccount = useCallback(async () => {
     await api.deleteAccount();
     setAccessTokenProvider(null);
-    setAgentToken(null);
     await logout({ logoutParams: { returnTo: globalThis.location.origin } });
   }, [logout]);
-
-  useEffect(() => {
-    let cancelled = false;
-    if (isAuthenticated) {
-      const syncToken = async () => {
-        const token = await getAccessTokenSilently();
-        if (cancelled) return;
-        setAgentToken(token);
-        setAccessTokenProvider(async () => {
-          const freshToken = await getAccessTokenSilently();
-          return freshToken;
-        });
-      };
-      void syncToken();
-    } else {
-      setAgentToken(null);
-      setAccessTokenProvider(null);
-    }
-
-    return () => {
-      cancelled = true;
-      setAgentToken(null);
-      setAccessTokenProvider(null);
-    };
-  }, [getAccessTokenSilently, isAuthenticated]);
-
   if (isLoading) {
     return <AuthScreen title={t("app.auth.checkingSession.title")} detail={t("app.auth.checkingSession.detail")} />;
   }
   if (error) {
     return <AuthScreen title={t("app.auth.error.title")} detail={error.message} />;
   }
+  if (tokenError) {
+    return <AuthScreen title={t("app.auth.error.title")} detail={tokenError.message} />;
+  }
   if (!isAuthenticated) {
     return <UniversalEmailSignIn loginWithRedirect={loginWithRedirect} />;
+  }
+  if (!agentToken) {
+    return <AuthScreen title={t("app.auth.checkingSession.title")} detail={t("app.auth.checkingSession.detail")} />;
   }
 
   return (
