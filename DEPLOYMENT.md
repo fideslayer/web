@@ -23,11 +23,18 @@ an environment-specific deployment. The runtime-agent-manager is not exposed
 through the Web App proxy.
 
 Auth0 values are Vite build arguments because they are bundled into browser
-assets. They are public client configuration, not server credentials:
+assets. They are public SPA configuration, not server credentials. The client ID
+must be the IaC-managed browser SPA; never publish the Management API/M2M client:
 
 - `VITE_AUTH0_DOMAIN`
 - `VITE_AUTH0_CLIENT_ID`
 - `VITE_AUTH0_AUDIENCE`
+
+Every deployed origin must be represented on that same SPA client with an exact
+`/auth/callback` URL, logout URL, and web origin. Restart or rebuild the web
+artifact after changing these build-time values; hot reload does not replace the
+startup environment. Release verification must complete the hosted Auth0 email
+OTP flow, callback, authenticated navigation, and one protected API request.
 
 ## GitHub Actions
 
