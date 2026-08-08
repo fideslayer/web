@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Anchor, Breadcrumbs } from "@mantine/core";
-import { Link, Outlet, useMatch, useNavigate } from "react-router-dom";
+import { Link, Outlet, useLocation, useMatch, useNavigate } from "react-router-dom";
 import placeholderIconUrl from "../assets/logos/fideslayer-placeholder.svg";
 import { ResizableAgentSidebar } from "../agent/resizable-agent-sidebar";
 import { useTranslation } from "../i18n";
@@ -9,6 +9,7 @@ import { ProfileMenu } from "../components/ProfileMenu/ProfileMenu";
 import { SystemCreateModal, type SystemCreateDraft } from "../components/SettingsPage/SystemCreateModal";
 import { AppStateProvider, useAppState } from "./state";
 import { APP_PATHS } from "./paths";
+import { createNavbarBreadcrumbs } from "./breadcrumbs.mjs";
 
 const emptySystemDraft: SystemCreateDraft = { systemName: "" };
 
@@ -29,6 +30,7 @@ function AppShell() {
     setSelectedSystemId,
   } = useAppState();
   const navigate = useNavigate();
+  const location = useLocation();
   const [systemCreateOpen, setSystemCreateOpen] = useState(false);
   const [systemDraft, setSystemDraft] = useState(emptySystemDraft);
   const [systemCreateError, setSystemCreateError] = useState<string | null>(null);
@@ -39,12 +41,22 @@ function AppShell() {
 
   const isReleaseReviewPage = Boolean(useMatch(APP_PATHS.releaseReview));
   const isConfidenceSpeedometerPage = Boolean(useMatch(APP_PATHS.confidenceSpeedometer));
-  const isFlowsPage = Boolean(useMatch("/systems/:systemId/flows"));
-  const isRunsPage = Boolean(useMatch("/systems/:systemId/runs"));
   const isSchedulesPage = Boolean(useMatch("/systems/:systemId/schedules"));
-  const isEnvironmentsPage = Boolean(useMatch("/systems/:systemId/environments"));
   const isAssistantPage = Boolean(useMatch(APP_PATHS.assistant));
   const { t } = useTranslation();
+  const navbarBreadcrumbs = createNavbarBreadcrumbs({
+    activeSystemId,
+    labels: {
+      environments: t("ui.env.environments"),
+      flows: t("app.layout.systemFlows"),
+      runs: t("app.layout.systemRuns"),
+      schedules: t("app.layout.systemScheduling"),
+      selectSystem: t("app.layout.selectSystem"),
+      workspace: t("app.layout.workspace"),
+    },
+    pathname: location.pathname,
+    paths: APP_PATHS,
+  });
   const openSystemCreate = () => {
     setSystemDraft(emptySystemDraft);
     setSystemCreateError(null);
@@ -72,16 +84,13 @@ function AppShell() {
           </span>
         </Link>
         <Breadcrumbs aria-label={t("app.layout.workspace")} className="navbar-breadcrumbs" separator="›">
-          <Anchor component={Link} to={APP_PATHS.home}>{t("app.layout.workspace")}</Anchor>
-          {activeSystemId ? (
-            <Anchor component={Link} to={APP_PATHS.system(activeSystemId)}>{activeSystemId}</Anchor>
-          ) : (
-            <span aria-current="page">{t("app.layout.selectSystem")}</span>
-          )}
-          {activeSystemId && isFlowsPage ? <span aria-current="page">{t("app.layout.systemFlows")}</span> : null}
-          {activeSystemId && isRunsPage ? <span aria-current="page">{t("app.layout.systemRuns")}</span> : null}
-          {activeSystemId && isSchedulesPage ? <span aria-current="page">{t("app.layout.systemScheduling")}</span> : null}
-          {activeSystemId && isEnvironmentsPage ? <span aria-current="page">{t("ui.env.environments")}</span> : null}
+          {navbarBreadcrumbs.map((breadcrumb) => (
+            breadcrumb.to ? (
+              <Anchor component={Link} key={breadcrumb.label} to={breadcrumb.to}>{breadcrumb.label}</Anchor>
+            ) : (
+              <span aria-current={breadcrumb.current ? "page" : undefined} key={breadcrumb.label}>{breadcrumb.label}</span>
+            )
+          ))}
         </Breadcrumbs>
         <div className="primary-nav">
           {activeSystemId ? (
