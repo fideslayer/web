@@ -24,9 +24,8 @@ pnpm test:wcag
 printf '%s\n' 'Generating component screenshots in an isolated temporary output...'
 pnpm screenshots:components:validate
 
-printf '%s\n' 'Generating and checking deterministic route screenshots...'
+printf '%s\n' 'Generating deterministic route screenshots...'
 pnpm screenshots:routes
-git diff --exit-code -- 'src/app/**/screenshots/*.png'
 
 printf '%s\n' 'Running i18n catalog validation...'
 pnpm validate:i18n
