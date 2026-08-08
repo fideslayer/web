@@ -1,5 +1,5 @@
+import { Button, Card, Group, Stack, Text, TextInput, Textarea } from "@mantine/core";
 import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
-import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 import { useTranslation } from "../../i18n";
 
 interface EnvironmentRowProps {
@@ -22,56 +22,37 @@ export function EnvironmentRow({
   onUpdate,
 }: EnvironmentRowProps) {
   const { t } = useTranslation();
+  const environmentLabel = `${t("ui.env.environment")} ${index + 1}`;
   return (
-    <article className={isSelected ? "selected" : ""} onFocus={() => onSelect(environment.id)}>
-      <div className="environment-row-header">
-        <div>
-          <span className="environment-number"><HelpLabel label={t("ui.env.environment")} help={t("wf.setup.environmentDescription")}>{t("ui.env.environment")}</HelpLabel> {index + 1}</span>
-          <strong>{environment.name.trim() || t("ui.env.none")}</strong>
-        </div>
-        <div className="settings-actions">
-          <HelpLabel help={t("ui.env.environmentsNote")}>{t("wf.settings.removeEnvironment")}</HelpLabel>
-          <button
-            className="ghost-danger-button"
-            disabled={removeDisabled}
-            type="button"
-            onClick={() => onRemove(environment.id)}
-          >
+    <Card withBorder shadow={isSelected ? "sm" : undefined} onFocus={() => onSelect(environment.id)}>
+      <Stack gap="sm">
+        <Group justify="space-between">
+          <div>
+            <Text size="xs" c="dimmed">{environmentLabel}</Text>
+            <Text fw={600}>{environment.name.trim() || t("ui.env.none")}</Text>
+          </div>
+          <Button color="red" disabled={removeDisabled} variant="subtle" onClick={() => onRemove(environment.id)}>
             {t("wf.settings.removeEnvironment")}
-          </button>
-        </div>
-      </div>
-      <label>
-        <HelpLabel help={t("ui.env.environmentsNote")}>{t("wf.settings.environmentName")}</HelpLabel>
-        <input
-          aria-label={`${t("ui.env.environment")} ${index + 1} ${t("wf.settings.environmentName")}`}
+          </Button>
+        </Group>
+        <TextInput
+          label={t("wf.settings.environmentName")}
           value={environment.name}
           onChange={(event) => onUpdate(environment.id, { name: event.target.value })}
         />
-      </label>
-      <label>
-        <HelpLabel help={t("wf.setup.environmentDescription")}>{t("wf.settings.targetUrl")}</HelpLabel>
-        <input
-          aria-label={`${t("ui.env.environment")} ${index + 1} ${t("wf.settings.targetUrl")}`}
+        <TextInput
+          label={t("wf.settings.targetUrl")}
           placeholder={t("wf.settings.targetUrl")}
           value={environment.siteUrl ?? ""}
           onChange={(event) => onUpdate(environment.id, { siteUrl: event.target.value })}
         />
-      </label>
-      <label>
-        <HelpLabel help={t("wf.setup.authHints")}>{t("wf.settings.initialPrompt")}</HelpLabel>
-        <textarea
-          aria-label={`${t("ui.env.environment")} ${index + 1} ${t("wf.settings.initialPrompt")}`}
-          rows={4}
+        <Textarea
+          label={t("wf.settings.initialPrompt")}
+          minRows={4}
           value={environment.initialPrompt}
           onChange={(event) => onUpdate(environment.id, { initialPrompt: event.target.value })}
         />
-      </label>
-      <div className="environment-prompt-preview">
-        <span>{environment.name.trim() || t("ui.env.environment")}</span>
-        <strong>{environment.siteUrl?.trim() || t("ui.env.none")}</strong>
-        <span>{t("wf.settings.kubernetesRuntime")}</span>
-      </div>
-    </article>
+      </Stack>
+    </Card>
   );
 }

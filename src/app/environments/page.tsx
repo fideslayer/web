@@ -2,9 +2,11 @@ import { EnvironmentSettings } from "../../components/SettingsPage/EnvironmentSe
 import { SystemRunModelMap } from "../../components/SystemRunModel/SystemRunModelMap";
 import "../../components/SettingsPage/settings-page.css";
 import { useTranslation } from "../../i18n";
+import { useParams } from "react-router-dom";
 
 export function EnvironmentsPage() {
   const { t } = useTranslation();
+  const systemName = decodeURIComponent(useParams().systemId ?? "");
   return (
     <section className="settings-page" aria-labelledby="environments-title">
       <div className="page-header">
@@ -13,7 +15,7 @@ export function EnvironmentsPage() {
         <p className="muted">{t("ui.environments.description")}</p>
       </div>
       <SystemRunModelMap />
-      <EnvironmentSettings />
+      <EnvironmentSettings systemName={systemName} />
     </section>
   );
 }

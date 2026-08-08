@@ -7,7 +7,6 @@ export const APP_PATHS = {
   report: (reportId: string) => `/reports/${encodeURIComponent(reportId)}`,
   settings: "/settings",
   userSettings: "/user-settings",
-  environments: "/environments",
   releaseReview: "/release-review",
   confidenceSpeedometer: "/confidence-speedometer",
   assistant: "/assistant",

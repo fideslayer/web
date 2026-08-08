@@ -19,7 +19,7 @@ const routes = [
   { path: "/runs/run-demo", output: "src/app/runs/[runId]/screenshots/default.png" },
   { path: "/settings", output: "src/app/settings/screenshots/default.png" },
   { path: "/user-settings", output: "src/app/user-settings/screenshots/default.png" },
-  { path: "/environments", output: "src/app/environments/screenshots/default.png" },
+  { path: "/systems/demo-system/environments", output: "src/app/environments/screenshots/default.png" },
   { path: "/release-review", output: "src/app/release-review/screenshots/default.png" },
   { path: "/assistant", output: "src/app/assistant/screenshots/default.png" },
 ];

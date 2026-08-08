@@ -1,3 +1,4 @@
+import { Button } from "@mantine/core";
 import { useTranslation } from "../../i18n";
 import type { SystemAccessPolicy } from "../../systemAccessTypes";
 import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
@@ -10,6 +11,7 @@ interface EnvironmentEditorProps {
   error: string | null;
   loading: boolean;
   selectedId: string | undefined;
+  systemName?: string;
   onCreateEnvironment: (systemName: string) => void;
 
   onRemove: (id: string) => void;
@@ -55,6 +57,7 @@ export function EnvironmentEditor({
   error,
   loading,
   selectedId,
+  systemName,
   onCreateEnvironment,
 
   onRemove,
@@ -91,6 +94,9 @@ export function EnvironmentEditor({
             onUpdate={onUpdate}
           />
         ))}
+        {systemName && environments.length === 0 ? (
+          <Button onClick={() => onCreateEnvironment(systemName)}>{t("wf.settings.addEnvironment")}</Button>
+        ) : null}
       </div>
     </section>
   );
@@ -131,9 +137,9 @@ export function EnvironmentSaveBar({ loading, saved, saving, onReset, onSave }: 
       </div>
       <div className="settings-actions">
         <HelpLabel help={t("ui.env.resetDefaults")}>{t("ui.env.resetDefaults")}</HelpLabel>
-        <button className="secondary-button" disabled={saving} type="button" onClick={onReset}>{t("ui.env.resetDefaults")}</button>
+        <Button variant="default" disabled={saving} onClick={onReset}>{t("ui.env.resetDefaults")}</Button>
         <HelpLabel help={t("ui.env.saveEnvironments")}>{t("ui.env.saveEnvironments")}</HelpLabel>
-        <button disabled={saving || loading} type="button" onClick={onSave}>{saving ? t("ui.env.saving") : t("ui.env.saveSystem")}</button>
+        <Button disabled={saving || loading} onClick={onSave}>{saving ? t("ui.env.saving") : t("ui.env.saveSystem")}</Button>
       </div>
     </div>
   );

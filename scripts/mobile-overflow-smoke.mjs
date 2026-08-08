@@ -140,7 +140,7 @@ try {
   });
 
   const shellRoute = "/systems/checkout";
-  const routes = [shellRoute, "/", "/flows/new", `/runs/${run.id}`, "/settings", "/user-settings", "/environments", "/release-review", "/schedules"];
+  const routes = [shellRoute, "/", "/flows/new", `/runs/${run.id}`, "/settings", "/user-settings", "/systems/demo-system/environments", "/release-review", "/schedules"];
   const failures = [];
   for (const route of routes) {
     await page.goto(`${baseUrl}${route}`, { waitUntil: "load" });
