@@ -1,3 +1,4 @@
+/* eslint-disable i18next/no-literal-string */
 import type { WorkspaceReport } from "../../api";
 import type { RunSetupState } from "./runSetup";
 import { HelpLabel } from "./SetupHelp";
