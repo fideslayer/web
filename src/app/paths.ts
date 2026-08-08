@@ -1,6 +1,9 @@
 export const APP_PATHS = {
   home: "/",
   newFlow: "/flows/new",
+  reports: "/reports",
+  newReport: "/reports/new",
+  report: (reportId: string) => `/reports/${encodeURIComponent(reportId)}`,
   settings: "/settings",
   userSettings: "/user-settings",
   environments: "/environments",
