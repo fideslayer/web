@@ -21,7 +21,7 @@ export function setupSteps(readiness: SetupReadiness): SetupStep[] {
     { key: "change", label: "wf.setup.change", title: "wf.setup.whatChanged", description: "wf.setup.changeDescription", ready: readiness.change, required: true },
     { key: "environment", label: "wf.setup.system", title: "wf.setup.selectExecution", description: "wf.setup.environmentDescription", ready: readiness.environment, required: true },
     { key: "flows", label: "wf.setup.flows", title: "wf.setup.connectFlows", description: "wf.setup.flowsDescription", ready: readiness.flows, required: true },
-    { key: "report", label: "wf.setup.report", title: "Select reports", description: "Choose the reusable workspace Reports this Validation must fill.", ready: readiness.report, required: true },
+    { key: "report", label: "wf.setup.report", title: "wf.setup.reportContract", description: "wf.setup.reportDescription", ready: readiness.report, required: true },
     { key: "review", label: "wf.setup.review", title: "wf.setup.reviewStart", description: "wf.setup.reviewDescription", ready: readiness.environment && readiness.flows && readiness.report, required: true },
   ];
 }
