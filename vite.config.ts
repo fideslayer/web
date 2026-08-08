@@ -2,7 +2,11 @@ import react from "@vitejs/plugin-react";
 import { defineConfig, loadEnv } from "vite";
 
 const chunkLimitKiB = 500;
-const requiredAuth0Env = ["VITE_AUTH0_DOMAIN", "VITE_AUTH0_CLIENT_ID", "VITE_AUTH0_AUDIENCE"];
+const requiredAuth0Env = [
+  "VITE_AUTH0_DOMAIN",
+  "VITE_AUTH0_CLIENT_ID",
+  "VITE_AUTH0_AUDIENCE",
+];
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
@@ -35,6 +39,8 @@ export default defineConfig(({ mode }) => {
       },
     },
     server: {
+      port: 5173,
+      strictPort: true,
       proxy: {
         "/runtime-agent-manager": {
           target: "http://127.0.0.1:5790",
