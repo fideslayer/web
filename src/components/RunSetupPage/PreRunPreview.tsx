@@ -1,10 +1,21 @@
 import type { SetupReadiness } from "./runSetupSteps";
 import type { RunPreview } from "./runSetup";
 import { HelpLabel } from "./SetupHelp";
+import { Badge, Button, Card, Group, Stack, Text } from "@mantine/core";
 import { useTranslation } from "../../i18n";
-interface Props { busy: boolean; error: string | null; preview: RunPreview; readiness: SetupReadiness; onJump?: (index: number) => void; onStart: () => void; }
+
+interface Props { busy: boolean; error: string | null; preview: RunPreview; readiness: SetupReadiness; onStart: () => void; }
 export function PreRunPreview({ busy, error, preview, readiness, onStart }: Props) {
-  const { t } = useTranslation(); const canSave = readiness.environment && readiness.mission && !busy;
-  return <section className="setup-preview run-receipt"><div className="receipt-header"><div><p className="eyebrow">Flow summary</p><h2>{t("wf.setup.ready")}</h2></div><span className={`receipt-state ${canSave ? "ready" : "missing"}`}>{canSave ? t("wf.setup.ready") : "Incomplete"}</span></div><dl className="preview-grid compact"><dt><HelpLabel help="The selected System resolves its managed default Environment internally.">{t("wf.setup.system")}</HelpLabel></dt><dd>{preview.environment}</dd><dt>{t("wf.setup.mission")}</dt><dd>{preview.mission}</dd><dt>{t("wf.setup.agentCount")}</dt><dd>{preview.agentCount ?? t("wf.setup.agentCount")}</dd></dl><PreviewList title={t("wf.setup.report")} items={preview.questions} />{error && <div className="error">{error}</div>}<button className="start-run-button" disabled={!canSave} type="button" onClick={onStart}>{busy ? "Saving Flow…" : "Save Flow"}</button><p className="receipt-footnote">This saves a reusable Flow. Choose a Change only when you create a Validation.</p></section>;
+  const { t } = useTranslation();
+  const canSave = readiness.environment && readiness.mission && !busy;
+  return <Card className="setup-preview run-receipt" padding="lg" radius="md" withBorder>
+    <Stack gap="md">
+      <Group justify="space-between"><Stack gap={0}><Text c="dimmed" fw={700} size="xs" tt="uppercase">Flow summary</Text><Text component="h2" fw={700} size="xl">{t("wf.setup.ready")}</Text></Stack><Badge color={canSave ? "fidesBlue" : "gray"} variant="light">{canSave ? t("wf.setup.ready") : "Incomplete"}</Badge></Group>
+      <Stack gap="xs"><Text fw={700}>{t("wf.setup.system")}</Text><Text>{preview.environment}</Text><Text fw={700}>{t("wf.setup.mission")}</Text><Text>{preview.mission}</Text><Text fw={700}>{t("wf.setup.agentCount")}</Text><Text>{preview.agentCount ?? t("wf.setup.agentCount")}</Text></Stack>
+      <Stack gap="xs"><Text fw={700}>{t("wf.setup.report")}</Text>{preview.questions.map((item) => <Text key={item}>• {item}</Text>)}</Stack>
+      {error && <Text c="red" role="alert">{error}</Text>}
+      <Button disabled={!canSave} loading={busy} onClick={onStart} type="button">Save Flow</Button>
+      <Text c="dimmed" size="sm"><HelpLabel help="A Change belongs to a Validation, not to the reusable Flow.">This saves a reusable Flow. Choose a Change when you create a Validation.</HelpLabel></Text>
+    </Stack>
+  </Card>;
 }
-function PreviewList({ title, items }: { title: string; items: string[] }) { return <div className="receipt-section"><strong>{title}</strong><ul className="preview-list">{items.map((item) => <li key={item}>{item}</li>)}</ul></div>; }
