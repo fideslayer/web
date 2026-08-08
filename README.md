@@ -1,6 +1,6 @@
 # Web app
 
-The FidesLayer web app uses Auth0 PKCE login before rendering protected product routes.
+The FidesLayer web app uses Auth0 New Universal Login with Authorization Code + PKCE before rendering protected product routes. Authentication remains passwordless email OTP: FidesLayer collects the email address, while Auth0 hosts OTP entry and verification.
 
 ## Auth0 configuration
 
@@ -12,13 +12,27 @@ Build or serve the web app with these Vite variables:
 - `VITE_AGENT_RUNTIME_URL=/api/copilotkit` (or the deployed runtime URL)
 - `VITE_AGENT_RUNTIME_ORIGIN=http://127.0.0.1:8799` for local Vite proxying
 
-The browser requests access tokens from Auth0 with the configured audience and sends them as `Authorization: Bearer <token>` on `/api/v1/*` calls. The standalone Auth Service validates the token, derives the trusted subject, and owns or invokes the ABAC Policy Engine; the Product API supplies resource/context attributes and enforces the decision.
+The browser requests access tokens from Auth0 with the configured audience and sends them in the bearer authorization header on `/api/v1/*` calls. The standalone Auth Service validates the token, derives the trusted subject, and owns or invokes the ABAC Policy Engine; the Product API supplies resource/context attributes and enforces the decision.
+
+`VITE_AUTH0_CLIENT_ID` must identify the public browser SPA. Never use the Auth0 Management API/M2M client in browser configuration or enable that client for Passwordless Email.
 
 If any required Vite Auth0 value is missing, the app renders an Auth0 configuration screen instead of exposing product routes.
 
+## Passwordless email flow
+
+1. `/auth/email` collects only the email address.
+2. The app calls Auth0 with `connection=email`, `login_hint`, and the exact `/auth/callback` redirect URI.
+3. Auth0 Universal Login sends and verifies the OTP. FidesLayer does not render, store, or submit the code.
+4. `@auth0/auth0-react` completes Authorization Code + PKCE and restores a validated internal return path.
+5. Protected routes wait for an access token, and long-lived runtime tokens refresh.
+
+`/auth/verify` belonged to the retired embedded `auth0-js` flow. It must not initiate authentication; stale links or tabs should return to `/auth/email`. Do not restore embedded cross-origin login, `skipRedirectCallback`, or the implicit grant to handle legacy tabs.
+
+Universal Login visual customization is tracked in [issue #45](https://github.com/fideslayer/web/issues/45). Branding must preserve the provider-hosted OTP boundary.
+
 ## Tenant setup required
 
-The Auth0 tenant must have a SPA application with callback/logout/web origin URLs for each deployed web origin, for example:
+The Auth0 tenant must use New Universal Login with Identifier First and have a Passwordless Email connection named `email` enabled only for the SPA. The SPA must allow the exact `/auth/callback`, logout URL, and web origin for each deployed web origin, for example:
 
 - `http://localhost:5173`
 - `https://<staging-web-origin>`

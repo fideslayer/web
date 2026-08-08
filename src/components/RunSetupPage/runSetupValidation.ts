@@ -7,7 +7,6 @@ export function buildValidationContext(state: RunSetupState) {
     kind: state.changeKind,
     reference: state.changeRef.trim() || null,
     summary: state.changeSummary.trim() || preview.change,
-    report_questions: preview.questions,
-    evidence_requirements: preview.evidence,
+    selected_report_ids: state.selectedReportIds,
   };
 }
