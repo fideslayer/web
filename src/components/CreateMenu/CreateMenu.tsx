@@ -11,6 +11,7 @@ type CreateMenuIconName = "system" | "flow" | "report" | "run";
 export interface CreateMenuProperties {
   defaultOpened?: boolean;
   newFlowPath: string;
+  newRunPath: string;
   newReportPath: string;
   onCreateSystem: () => void;
   exportWorkspace: () => WorkspaceTransferFile;
@@ -26,7 +27,7 @@ function CreateMenuIcon({ name }: { name: CreateMenuIconName }) {
   return <Icon aria-hidden="true" size={16} />;
 }
 
-export function CreateMenu({ defaultOpened = false, newFlowPath, newReportPath, onCreateSystem, exportWorkspace, importWorkspace }: CreateMenuProperties) {
+export function CreateMenu({ defaultOpened = false, newFlowPath, newRunPath, newReportPath, onCreateSystem, exportWorkspace, importWorkspace }: CreateMenuProperties) {
   const { t } = useTranslation();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [transferError, setTransferError] = useState<string | null>(null);
@@ -58,13 +59,13 @@ export function CreateMenu({ defaultOpened = false, newFlowPath, newReportPath, 
         <Menu.Item leftSection={<CreateMenuIcon name="system" />} onClick={onCreateSystem}>
           {t("app.layout.createSystem")}
         </Menu.Item>
-        <Menu.Item component={Link} leftSection={<CreateMenuIcon name="flow" />} to={`${newFlowPath}?create=flow`}>
+        <Menu.Item component={Link} leftSection={<CreateMenuIcon name="flow" />} to={newFlowPath}>
           {t("app.layout.createFlow")}
         </Menu.Item>
         <Menu.Item component={Link} leftSection={<CreateMenuIcon name="report" />} to={newReportPath}>
           {t("app.layout.createReport")}
         </Menu.Item>
-        <Menu.Item component={Link} leftSection={<CreateMenuIcon name="run" />} to={`${newFlowPath}?create=run`}>
+        <Menu.Item component={Link} leftSection={<CreateMenuIcon name="run" />} to={newRunPath}>
           {t("app.layout.createRun")}
         </Menu.Item>
         <Menu.Divider />

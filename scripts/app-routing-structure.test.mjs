@@ -310,6 +310,34 @@ test("validation setup selects saved Flows and workspace Reports", () => {
   assert.match(steps, /key: "flows"/, "validation setup should contain a saved-Flow step");
   assert.match(receipt, /reportCount/, "the receipt should summarize selected workspace Reports");
 });
+test("new Flow, Report, and Run have independent creation routes", () => {
+  const paths = read("app/paths.ts");
+  const router = read("app/router.tsx");
+  const menu = read("components/CreateMenu/CreateMenu.tsx");
+  const newFlow = read("app/flows/new/page.tsx");
+  const newReport = read("app/reports/new/page.tsx");
+  const newRun = read("app/runs/new/page.tsx");
+  const runSetup = read("components/RunSetupPage/RunSetupPage.tsx");
+  const surface = `${paths}\n${router}\n${menu}\n${newFlow}\n${newReport}\n${newRun}\n${runSetup}`;
+  assert.match(paths, /newRun: "\/runs\/new"/, "paths should expose a dedicated Run creation URL");
+  assert.match(router, /path: "runs\/new"/, "router should resolve /runs/new before the Run detail route");
+  assert.match(menu, /newRunPath/, "create menu should receive a dedicated Run destination");
+  assert.match(menu, /to=\{newRunPath\}/, "create menu should link Run creation directly instead of a query mode");
+  assert.doesNotMatch(menu, /create=run|create=flow/, "create menu should not multiplex entity creation through query parameters");
+  assert.match(newFlow, /onCreated/, "Flow page should own Flow persistence and navigation");
+  assert.match(newReport, /createWorkspaceReport/, "Report page should own Report persistence");
+  assert.match(newRun, /RunSetupPage/, "Run page should own the Run creation surface");
+  assert.match(runSetup, /startValidationRuns/, "Run setup should own Validation start behavior");
+});
+
+test("Flow creation does not define workspace Report content", () => {
+  const flowForm = read("components/FlowForm/FlowForm.tsx");
+  const newReport = read("app/reports/new/page.tsx");
+  assert.doesNotMatch(flowForm, /ReportTemplateEditor|reportBlocks|report_template/, "Flow creation should not own Report definition fields");
+  assert.match(newReport, /WorkspaceReportForm/, "the dedicated Report page should render the Report editor");
+  assert.match(newReport, /createWorkspaceReport/, "the dedicated Report page should persist the Report");
+});
+
 test("validation setup keeps Flow auth configuration out of the System step", () => {
   const systemSetup = read("components/RunSetupPage/IntegratedEnvironmentSetup.tsx");
   const runEnvironment = read("components/RunSetupPage/runEnvironment.ts");

@@ -86,6 +86,7 @@ function AppShell() {
           exportWorkspace={exportWorkspace}
           importWorkspace={importWorkspace}
           newFlowPath={APP_PATHS.newFlow}
+          newRunPath={APP_PATHS.newRun}
           newReportPath={APP_PATHS.newReport}
           onCreateSystem={openSystemCreate}
         />
