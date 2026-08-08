@@ -1,13 +1,11 @@
 import { useState } from "react";
-import { Menu } from "@mantine/core";
-import { LogOut, Settings, UserRound } from "lucide-react";
 import { Link, Outlet, useMatch, useNavigate } from "react-router-dom";
 import placeholderIconUrl from "../assets/logos/fideslayer-placeholder.svg";
 import { ResizableAgentSidebar } from "../agent/resizable-agent-sidebar";
-import { useAuthSession } from "../auth/auth-session-context";
 import { useTranslation } from "../i18n";
-import { SystemCreateModal, type SystemCreateDraft } from "../components/SettingsPage/SystemCreateModal";
 import { CreateMenu } from "../components/CreateMenu/CreateMenu";
+import { ProfileMenu } from "../components/ProfileMenu/ProfileMenu";
+import { SystemCreateModal, type SystemCreateDraft } from "../components/SettingsPage/SystemCreateModal";
 import { AppStateProvider, useAppState } from "./state";
 import { APP_PATHS } from "./paths";
 
@@ -38,14 +36,11 @@ function AppShell() {
   const systemNestedMatch = useMatch("/systems/:systemId/*");
   const activeSystemId = systemNestedMatch?.params.systemId ?? systemPathMatch?.params.systemId ?? selectedSystemId;
 
-  const isSettingsPage = Boolean(useMatch(APP_PATHS.settings));
-  const isUserSettingsPage = Boolean(useMatch(APP_PATHS.userSettings));
   const isReleaseReviewPage = Boolean(useMatch(APP_PATHS.releaseReview));
   const isConfidenceSpeedometerPage = Boolean(useMatch(APP_PATHS.confidenceSpeedometer));
   const isSchedulesPage = Boolean(useMatch("/systems/:systemId/schedules"));
   const isAssistantPage = Boolean(useMatch(APP_PATHS.assistant));
   const { t } = useTranslation();
-  const authSession = useAuthSession();
   const openSystemCreate = () => {
     setSystemDraft(emptySystemDraft);
     setSystemCreateError(null);
@@ -93,27 +88,7 @@ function AppShell() {
           newFlowPath={APP_PATHS.newFlow}
           onCreateSystem={openSystemCreate}
         />
-        <div className="profile-menu">
-          <Menu position="bottom-end" shadow="md" width={220}>
-          <Menu.Target>
-            <button className="profile-trigger" type="button" aria-label={t("app.layout.profileAria")}>
-              <span className="profile-avatar" aria-hidden="true">O</span>
-              <span>{t("app.layout.profile")}</span>
-            </button>
-          </Menu.Target>
-          <Menu.Dropdown aria-label={t("app.layout.profileAria")}>
-            {authSession ? <Menu.Label>{authSession.email}</Menu.Label> : null}
-            <Menu.Item component={Link} leftSection={<Settings aria-hidden="true" size={16} />} to={APP_PATHS.settings} className={isSettingsPage ? "active" : undefined}>{t("app.layout.workspaceSettings")}</Menu.Item>
-            <Menu.Item component={Link} leftSection={<UserRound aria-hidden="true" size={16} />} to={APP_PATHS.userSettings} className={isUserSettingsPage ? "active" : undefined}>{t("app.settings.userSettings")}</Menu.Item>
-            {authSession ? (
-              <>
-                <Menu.Divider />
-                <Menu.Item color="red" leftSection={<LogOut aria-hidden="true" size={16} />} onClick={authSession.onSignOut}>{t("app.auth.signOut")}</Menu.Item>
-              </>
-            ) : null}
-          </Menu.Dropdown>
-          </Menu>
-        </div>
+        <ProfileMenu />
       </nav>
       {!isAssistantPage ? (
         <ResizableAgentSidebar
