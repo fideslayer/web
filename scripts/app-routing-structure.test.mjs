@@ -34,7 +34,8 @@ test("app router is isolated in an app folder with route modules", () => {
   const router = read("app/router.tsx");
   assert.match(router, /createBrowserRouter/, "router should use React Router data router");
   assert.match(router, /children:/, "router should define nested route children");
-  assert.match(router, /path: "environments"/, "router should expose a dedicated environments route");
+  assert.match(router, /path: "systems\/:systemId\/environments"/, "router should expose environments under the selected System route");
+  assert.doesNotMatch(router, /path: "environments"/, "router should not expose a global environments route");
   assert.match(router, /path: "systems\/:systemId\/schedules"/, "router should expose schedules under the selected System route");
   assert.doesNotMatch(router, /path: "schedules"/, "router should not expose a global schedules route");
 });
@@ -74,17 +75,31 @@ test("scheduling is scoped to the selected System instead of global navigation",
   assert.match(schedulesPage, /ui\.schedules\.systemTitle/, "scheduling page copy should name the System scope");
   assert.match(surface, /SchedulePanel[\s\S]*flows=\{systemFlows\}[\s\S]*schedules=\{systemSchedules\}/, "schedule creation and listing should receive only active-System data");
 });
-test("environments are managed on a dedicated page, not inside general settings", () => {
+test("environments are managed under their System, not as a global workspace page", () => {
   const paths = read("app/paths.ts");
-  const layout = read("app/layout.tsx");
   const settingsPage = read("components/SettingsPage/SettingsPage.tsx");
   const environmentsPage = read("app/environments/page.tsx");
-  const i18n = read("i18nTranslations.ts");
-  assert.match(paths, /environments: "\/environments"/, "app paths should name the environments page");
-  assert.match(`${layout}\n${i18n}`, /"app\.layout\.systems": "Systems"/, "sidebar should link directly to system management");
+  const systemPage = read("app/systems/[systemId]/page.tsx");
+  assert.match(paths, /systemEnvironments: \(systemId: string\) => `\/systems\/\$\{encodeURIComponent\(systemId\)\}\/environments`/, "app paths should build a System-owned environments path");
+  assert.equal(paths.includes('environments: "/environments"'), false, "app paths should not expose a global environments page");
   assert.doesNotMatch(settingsPage, /EnvironmentSettings/, "general settings should not embed environment management");
-  assert.match(environmentsPage, /EnvironmentSettings/, "environments page should render the shared environment editor");
+  assert.match(environmentsPage, /useParams/, "environments page should read the System from the route");
+  assert.match(environmentsPage, /systemName=/, "environments page should pass the System scope into the editor");
+  assert.match(systemPage, /APP_PATHS\.systemEnvironments\(decodedSystemId\)/, "System dashboard should link to its own environments");
 });
+test("environment management uses Mantine primitives rather than hand-rolled controls", () => {
+  const surface = [
+    read("components/SettingsPage/EnvironmentCreateModal.tsx"),
+    read("components/SettingsPage/EnvironmentRow.tsx"),
+    read("components/SettingsPage/environmentSettingsView.tsx"),
+    read("components/SettingsPage/SystemCard.tsx"),
+  ].join("\n");
+  assert.match(surface, /from "@mantine\/core"/, "environment management should import the adopted UI library");
+  assert.match(surface, /\b(Button|TextInput|Textarea|Modal)\b/, "environment management should compose with Mantine controls");
+  assert.doesNotMatch(surface, /<button\b|<input\b|<textarea\b/, "environment management should not render custom form controls");
+});
+
+
 test("environment management page explains impact and keeps save actions clear", () => {
   const environmentSettings = read("components/SettingsPage/EnvironmentSettings.tsx");
   const environmentSettingsView = read("components/SettingsPage/environmentSettingsView.tsx");

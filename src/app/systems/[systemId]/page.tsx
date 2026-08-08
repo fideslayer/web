@@ -45,7 +45,7 @@ export function SystemPage() {
           <p className="muted">{t("ui.system.configurationDescription")}</p>
           {error ? <p className="settings-error" role="alert">{error}</p> : null}
         </div>
-        <Link className="use-in-run-link" to={APP_PATHS.environments}>{t("ui.system.edit")}</Link>
+        <Link className="use-in-run-link" to={APP_PATHS.systemEnvironments(decodedSystemId)}>{t("ui.system.edit")}</Link>
       </div>
       <SchedulePanel flows={systemFlows} schedules={schedules} systemId={decodedSystemId} onChanged={refreshSystemSchedules} />
     </section>

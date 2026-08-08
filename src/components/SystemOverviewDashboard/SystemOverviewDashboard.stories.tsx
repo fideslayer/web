@@ -13,7 +13,6 @@ type Story = StoryObj<typeof meta>;
 export const Overview: Story = {
   args: {
     cards: [],
-    environmentsPath: "/environments",
     systemPath: (systemId) => `/systems/${systemId}`,
 
     onSelectSystem: () => {},
@@ -26,7 +25,6 @@ export const Overview: Story = {
           { id: "Marketing site", name: "Marketing site", environmentCount: 1, flowCount: 1 },
           { id: "New portal", name: "New portal", environmentCount: 0, flowCount: 0 },
         ]}
-        environmentsPath="/environments"
         systemPath={(systemId) => `/systems/${systemId}`}
 
         onSelectSystem={() => {}}

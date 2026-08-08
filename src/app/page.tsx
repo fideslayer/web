@@ -51,7 +51,6 @@ export function HomePage() {
         ) : null}
         <SystemOverviewDashboard
           cards={systemCards}
-          environmentsPath={APP_PATHS.environments}
           systemPath={APP_PATHS.system}
           onSelectSystem={setSelectedSystemId}
         />

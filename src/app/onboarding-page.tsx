@@ -37,7 +37,7 @@ export function OnboardingPage() {
             <p className="onboarding-choice-label">02 · Manual</p>
             <h2>{t("onboarding.manual.title")}</h2>
             <p>{t("onboarding.manual.description")}</p>
-            <Link className="onboarding-choice-action" to={APP_PATHS.environments}>
+            <Link className="onboarding-choice-action" to={APP_PATHS.home}>
               {t("onboarding.manual.action")}
             </Link>
           </div>
