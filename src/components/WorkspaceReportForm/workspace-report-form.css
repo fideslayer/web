@@ -1,0 +1,79 @@
+.workspace-report-form {
+  background: var(--panel-raised, #171b22);
+  border: 1px solid var(--border, #2c313c);
+  border-radius: 16px;
+  display: grid;
+  gap: 24px;
+  max-width: 760px;
+  padding: 28px;
+}
+
+.workspace-report-form > label {
+  display: grid;
+  gap: 8px;
+}
+
+.workspace-report-form > label > span,
+.workspace-report-template-heading {
+  color: var(--text, #f3f5f7);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.workspace-report-form input,
+.workspace-report-form textarea {
+  background: var(--panel, #11151b);
+  border: 1px solid var(--border, #2c313c);
+  border-radius: 9px;
+  box-sizing: border-box;
+  color: var(--text, #f3f5f7);
+  font: inherit;
+  min-height: 42px;
+  padding: 10px 12px;
+  width: 100%;
+}
+
+.workspace-report-form textarea {
+  line-height: 1.5;
+  min-height: 96px;
+  resize: vertical;
+}
+
+.workspace-report-form input:focus,
+.workspace-report-form textarea:focus {
+  border-color: var(--accent, #4f7cff);
+  outline: 3px solid color-mix(in srgb, var(--accent, #4f7cff) 22%, transparent);
+}
+
+.workspace-report-template {
+  border-top: 1px solid var(--border, #2c313c);
+  display: grid;
+  gap: 12px;
+  padding-top: 22px;
+}
+
+.workspace-report-template h2 {
+  font-size: 16px;
+  margin: 0;
+}
+
+.workspace-report-template .muted {
+  line-height: 1.5;
+  margin: -4px 0 4px;
+}
+
+.workspace-report-form-submit {
+  justify-self: start;
+  min-width: 152px;
+}
+
+@media (max-width: 640px) {
+  .workspace-report-form {
+    border-radius: 12px;
+    padding: 18px;
+  }
+
+  .workspace-report-form-submit {
+    justify-self: stretch;
+  }
+}
