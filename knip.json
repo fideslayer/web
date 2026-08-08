@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/knip/schema.json",
-  "ignoreBinaries": ["linecheck"],
+  "ignoreBinaries": ["linecheck", "tsx"],
   "ignoreFiles": ["dist/**", "storybook-static/**"],
   "ignoreIssues": {
     "src/generated/**": ["exports", "types"],
