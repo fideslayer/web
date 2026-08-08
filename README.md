@@ -12,6 +12,8 @@ Build or serve the web app with these Vite variables:
 - `VITE_AGENT_RUNTIME_URL=/api/copilotkit` (or the deployed runtime URL)
 - `VITE_AGENT_RUNTIME_ORIGIN=http://127.0.0.1:8799` for local Vite proxying
 
+The agent availability probe uses the same CopilotKit v2 single-route contract as execution: it sends an authenticated `POST` with `{ "method": "info" }` to `VITE_AGENT_RUNTIME_URL`. Do not expose or probe a separate `/info` path when the runtime is configured for single-route envelopes.
+
 The browser requests access tokens from Auth0 with the configured audience and sends them in the bearer authorization header on `/api/v1/*` calls. The standalone Auth Service validates the token, derives the trusted subject, and owns or invokes the ABAC Policy Engine; the Product API supplies resource/context attributes and enforces the decision.
 
 `VITE_AUTH0_CLIENT_ID` must identify the public browser SPA. Never use the Auth0 Management API/M2M client in browser configuration or enable that client for Passwordless Email.
