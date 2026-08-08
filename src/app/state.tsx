@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import type { ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { api } from "../api";
-import type { Flow, Validation, Run, Schedule } from "../api";
+import type { Flow, Validation, Run, Schedule, WorkspaceReport } from "../api";
 import { loadEnvironmentPrompts } from "../components/RunSetupPage/environmentPreferences";
 import type { EnvironmentPromptDraft } from "../components/RunSetupPage/runEnvironment";
 import type { SystemCreateDraft } from "../components/SettingsPage/SystemCreateModal";
@@ -12,11 +12,13 @@ import { useWorkspaceTransfer } from "./workspaceTransfer";
 import { useThemeMode } from "../theme";
 import { APP_PATHS } from "./paths";
 import type { AppState } from "./stateTypes";
+import { DEFAULT_WORKSPACE_ID } from "../workspaceReports";
 
 const AppStateContext = createContext<AppState | null>(null);
 
 export function AppStateProvider({ children }: { children: ReactNode }) {
   const [flows, setFlows] = useState<Flow[]>([]);
+  const [reports, setReports] = useState<WorkspaceReport[]>([]);
   const [validations, setValidations] = useState<Validation[]>([]);
   const [runs, setRuns] = useState<Run[]>([]);
   const [schedules, setSchedules] = useState<Schedule[]>([]);
@@ -31,14 +33,16 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const refresh = useCallback(async () => {
     pollingStoppedRef.current = false;
     try {
-      const [f, checks, r, s, environments] = await Promise.all([
+      const [f, workspaceReports, checks, r, s, environments] = await Promise.all([
         api.listFlows(),
+        api.listWorkspaceReports(DEFAULT_WORKSPACE_ID),
         api.listValidations(),
         api.listRuns(),
         api.listSchedules(),
         loadEnvironmentPrompts(),
       ]);
       setFlows(f);
+      setReports(workspaceReports);
       setValidations(checks);
       setRuns(r);
       setSchedules(s);
@@ -96,6 +100,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     importWorkspace,
     error,
     flows,
+    reports,
     validations,
     refresh,
     runs,
@@ -117,6 +122,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     exportWorkspace,
     flows,
     importWorkspace,
+    reports,
     validations,
     refresh,
     runs,

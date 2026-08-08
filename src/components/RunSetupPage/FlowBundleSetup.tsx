@@ -21,12 +21,12 @@ export function FlowBundleSetup({ flows, state, onChange }: Props) {
 
   return (
     <section className="setup-card flow-bundle-card">
-      <p className="eyebrow">4. {t("wf.setup.flows")}</p>
-      <h2><HelpLabel help="A Flow bundle lets one manual Validation run several saved Flow missions against the same selected Environment. The Report can then summarize coverage across Runs instead of treating each Run as a separate user action.">{t("wf.setup.connectFlows")}</HelpLabel></h2>
+      <p className="eyebrow">3. {t("wf.setup.flows")}</p>
+      <h2><HelpLabel help="Select the saved Flow missions that this Validation should run against the selected Environment. New Flows are created separately and are never created by Run setup.">{t("wf.setup.connectFlows")}</HelpLabel></h2>
       <p className="muted">{t("wf.setup.connectFlows")}</p>
       <div className="flow-bundle-summary">
-        <strong>{state.selectedExistingFlowIds.length + 1}</strong>
-        <span><HelpLabel help="This count includes the new Flow you are defining plus any saved Flows selected below. The unified trigger starts one Run per Flow and attaches them to one review surface.">{t("wf.setup.flows")}</HelpLabel></span>
+        <strong>{state.selectedExistingFlowIds.length}</strong>
+        <span><HelpLabel help="The unified trigger starts one Run per selected saved Flow and attaches them to one review surface.">{t("wf.setup.flows")}</HelpLabel></span>
       </div>
       {flows.length > 0 ? (
         <div className="flow-bundle-list" aria-label={t("wf.setup.existingFlows")}>

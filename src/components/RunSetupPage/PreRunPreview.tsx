@@ -7,15 +7,16 @@ interface Props {
   busy: boolean;
   error: string | null;
   flowCount: number;
+  reportCount: number;
   preview: RunPreview;
   readiness: SetupReadiness;
   onJump?: (index: number) => void;
   onStart: () => void;
 }
 
-export function PreRunPreview({ busy, error, flowCount, preview, readiness, onJump, onStart }: Props) {
+export function PreRunPreview({ busy, error, flowCount, reportCount, preview, readiness, onJump, onStart }: Props) {
   const { t } = useTranslation();
-  const canStart = readiness.environment && readiness.mission && !busy;
+  const canStart = readiness.environment && readiness.flows && readiness.report && !busy;
   return (
     <section className="setup-preview run-receipt">
       <div className="receipt-header">
@@ -31,17 +32,14 @@ export function PreRunPreview({ busy, error, flowCount, preview, readiness, onJu
         <dd>{preview.environment}</dd>
         <dt><HelpLabel help={t("wf.settings.accessPolicy")}>{t("wf.settings.accessPolicy")}</HelpLabel></dt>
         <dd>{preview.accessPolicy}</dd>
-        <dt><HelpLabel help="The mission is the user journey or risk the agent will evaluate before producing Report findings and Evidence.">{t("wf.setup.mission")}</HelpLabel></dt>
-        <dd>{preview.mission}</dd>
-        <dt><HelpLabel help="Each Flow becomes one backend-started Run. The grouped result becomes one reviewable Validation receipt.">{t("wf.setup.flows")}</HelpLabel></dt>
+        <dt><HelpLabel help="Each selected saved Flow becomes one backend-started Run. The grouped result becomes one reviewable Validation receipt.">{t("wf.setup.flows")}</HelpLabel></dt>
         <dd>{flowCount}</dd>
+        <dt><HelpLabel help="Selected workspace Reports define the reusable questions and evidence requirements for this Validation.">{t("wf.setup.report")}</HelpLabel></dt>
+        <dd>{reportCount}</dd>
         <dt><HelpLabel help="System policy controls who may trigger this Validation and view the resulting Report and Evidence.">{t("wf.settings.accessPolicy")}</HelpLabel></dt>
         <dd>{t("wf.settings.accessPolicy")}</dd>
-        <dt><HelpLabel help={t("wf.setup.agentCount")}>{t("wf.setup.agentCount")}</HelpLabel></dt>
-        <dd>{preview.agentCount ?? t("wf.setup.agentCount")}</dd>
       </dl>
-      <PreviewList help={t("wf.setup.report")} title={t("wf.setup.report")} items={preview.questions} />
-      <PreviewList help={t("wf.setup.flows")} title={t("wf.setup.flows")} items={preview.evidence} />
+
       {error && <div className="error">{error}</div>}
       <button className="start-run-button" disabled={!canStart} type="button" onClick={onStart}>
         {busy ? `${t("wf.setup.startValidation")}…` : t("wf.setup.startValidation")}
@@ -58,8 +56,8 @@ function ReceiptChecklist({ onJump, readiness }: { onJump?: (index: number) => v
   const items: { key: SetupStepKey; label: string; ready: boolean; step: number }[] = [
     { key: "change", label: t("wf.setup.changeContext"), ready: readiness.change, step: 0 },
     { key: "environment", label: t("wf.setup.system"), ready: readiness.environment, step: 1 },
-    { key: "mission", label: t("wf.setup.agentMission"), ready: readiness.mission, step: 2 },
-    { key: "report", label: t("wf.setup.reportContract"), ready: readiness.report, step: 4 },
+    { key: "flows", label: t("wf.setup.flows"), ready: readiness.flows, step: 2 },
+    { key: "report", label: t("wf.setup.reportContract"), ready: readiness.report, step: 3 },
   ];
   return (
     <ul className="receipt-checklist">
