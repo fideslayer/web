@@ -3,6 +3,7 @@ import type { WorkspaceReport } from "../../api";
 import { useTranslation } from "../../i18n";
 import { FidesButton } from "../FidesButton/FidesButton";
 import { ReportTemplateEditor } from "../ReportTemplateEditor/ReportTemplateEditor";
+import "./workspace-report-form.css";
 import { reportBlocksFromTemplate, reportBlocksToTemplate } from "../ReportTemplateEditor/reportTemplate";
 import type { ReportTemplateBlock } from "../ReportTemplateEditor/reportTemplate";
 
@@ -50,7 +51,7 @@ export function WorkspaceReportForm({ initialReport, onSave }: WorkspaceReportFo
         <span>{t("ui.workspaceReports.form.description")}</span>
         <textarea rows={3} value={description} onChange={(event) => setDescription(event.target.value)} />
       </label>
-      <section>
+      <section className="workspace-report-template">
         <h2>{t("ui.workspaceReports.form.template")}</h2>
         <p className="muted">{t("ui.workspaceReports.form.templateDescription")}</p>
         <ReportTemplateEditor blocks={blocks} onChange={setBlocks} />
