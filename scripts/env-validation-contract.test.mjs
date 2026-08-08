@@ -20,6 +20,7 @@ test("client environment variables are validated through a central Zod schema", 
     source("src/agent/AgentAssistantPage.tsx"),
   ]);
 
+  assert.match(packageJson, /"test":\s*"node --test scripts\/\*\.test\.mjs"/);
   assert.match(packageJson, /"zod"/);
   assert.match(schema, /import\s+\{\s*z\s*\}\s+from\s+["']zod["']/);
   assert.match(schema, /clientEnvSchema/);
