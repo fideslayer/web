@@ -3,7 +3,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { agentRuntimeUrl } from "./agentRuntime";
 import { AgentRuntimeAvailability } from "./agentRuntimeAvailability";
 
-const screenshotMode = import.meta.env.VITE_SCREENSHOT_MODE === "true";
+import { screenshotMode } from "../env";
 
 export function AgentRuntimeProvider({
   children,

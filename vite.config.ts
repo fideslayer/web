@@ -1,21 +1,19 @@
 import react from "@vitejs/plugin-react";
 import { defineConfig, loadEnv } from "vite";
+import { parseClientEnv } from "./src/env.schema";
 
 const chunkLimitKiB = 500;
-const requiredAuth0Env = [
-  "VITE_AUTH0_DOMAIN",
-  "VITE_AUTH0_CLIENT_ID",
-  "VITE_AUTH0_AUDIENCE",
-];
-
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
-  const missing = requiredAuth0Env.filter((key) => !env[key]?.trim());
+  const parsedEnv = parseClientEnv(env);
   const apiOrigin = env.VITE_API_ORIGIN || "http://127.0.0.1:8877";
   const otlpOrigin = env.VITE_OTEL_COLLECTOR_ORIGIN || "http://127.0.0.1:4318";
 
-  if (missing.length > 0 && env.VITE_DEV_AUTH_BYPASS !== "true") {
-    throw new Error(`Missing required Auth0 env vars: ${missing.join(", ")}`);
+  if (!parsedEnv.success) {
+    const details = parsedEnv.error.issues
+      .map((issue) => `${issue.path.join(".")}: ${issue.message}`)
+      .join("; ");
+    throw new Error(`Invalid public environment: ${details}`);
   }
 
   return {
