@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Menu } from "@mantine/core";
+import { LogOut, Settings, UserRound } from "lucide-react";
 import { Link, Outlet, useMatch, useNavigate } from "react-router-dom";
 import placeholderIconUrl from "../assets/logos/fideslayer-placeholder.svg";
 import { ResizableAgentSidebar } from "../agent/resizable-agent-sidebar";
@@ -39,7 +40,6 @@ function AppShell() {
 
   const isSettingsPage = Boolean(useMatch(APP_PATHS.settings));
   const isUserSettingsPage = Boolean(useMatch(APP_PATHS.userSettings));
-  const isEnvironmentsPage = Boolean(useMatch(APP_PATHS.environments));
   const isReleaseReviewPage = Boolean(useMatch(APP_PATHS.releaseReview));
   const isConfidenceSpeedometerPage = Boolean(useMatch(APP_PATHS.confidenceSpeedometer));
   const isSchedulesPage = Boolean(useMatch("/systems/:systemId/schedules"));
@@ -102,15 +102,15 @@ function AppShell() {
             </button>
           </Menu.Target>
           <Menu.Dropdown aria-label={t("app.layout.profileAria")}>
+            {authSession ? <Menu.Label>{authSession.email}</Menu.Label> : null}
+            <Menu.Item component={Link} leftSection={<Settings aria-hidden="true" size={16} />} to={APP_PATHS.settings} className={isSettingsPage ? "active" : undefined}>{t("app.layout.workspaceSettings")}</Menu.Item>
+            <Menu.Item component={Link} leftSection={<UserRound aria-hidden="true" size={16} />} to={APP_PATHS.userSettings} className={isUserSettingsPage ? "active" : undefined}>{t("app.settings.userSettings")}</Menu.Item>
             {authSession ? (
               <>
-                <Menu.Label>{authSession.email}</Menu.Label>
-                <Menu.Item onClick={authSession.onSignOut}>{t("app.auth.signOut")}</Menu.Item>
+                <Menu.Divider />
+                <Menu.Item color="red" leftSection={<LogOut aria-hidden="true" size={16} />} onClick={authSession.onSignOut}>{t("app.auth.signOut")}</Menu.Item>
               </>
             ) : null}
-            <Menu.Item component={Link} to={APP_PATHS.settings} className={isSettingsPage ? "active" : undefined}>{t("app.layout.workspaceSettings")}</Menu.Item>
-            <Menu.Item component={Link} to={APP_PATHS.userSettings} className={isUserSettingsPage ? "active" : undefined}>{t("app.settings.userSettings")}</Menu.Item>
-            <Menu.Item component={Link} to={APP_PATHS.environments} className={isEnvironmentsPage ? "active" : undefined}>{t("app.layout.systems")}</Menu.Item>
           </Menu.Dropdown>
           </Menu>
         </div>
