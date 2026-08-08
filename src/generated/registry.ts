@@ -263,6 +263,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/systems/{system_id}/owner": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Create a system with the authenticated owner */
+    post: operations["post_api_systems_system_id_owner"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/systems/{system_id}/schedules": {
     parameters: {
       query?: never;
@@ -535,6 +552,23 @@ export interface paths {
     post?: never;
     /** Remove a system member */
     delete: operations["delete_api_v1_systems_system_id_members_user_id"];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/systems/{system_id}/owner": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Create a system with the authenticated owner */
+    post: operations["post_api_v1_systems_system_id_owner"];
+    delete?: never;
     options?: never;
     head?: never;
     patch?: never;
@@ -1242,6 +1276,37 @@ export interface operations {
       };
     };
   };
+  post_api_systems_system_id_owner: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        system_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: {
+      content: {
+        "application/json": components["schemas"]["JsonObject"];
+      };
+    };
+    responses: {
+      /** @description Successful response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Error response */
+      default: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
   get_api_systems_system_id_schedules: {
     parameters: {
       query?: never;
@@ -1830,6 +1895,37 @@ export interface operations {
       cookie?: never;
     };
     requestBody?: never;
+    responses: {
+      /** @description Successful response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Error response */
+      default: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  post_api_v1_systems_system_id_owner: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        system_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: {
+      content: {
+        "application/json": components["schemas"]["JsonObject"];
+      };
+    };
     responses: {
       /** @description Successful response */
       200: {

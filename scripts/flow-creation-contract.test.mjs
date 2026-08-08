@@ -69,3 +69,25 @@ test("Flow creation selects an existing System then collects one prompt", () => 
     "the page should pass the active System to the form",
   );
 });
+
+test("System creation persists the authenticated owner before adding local UI state", () => {
+  const state = read("app/state.tsx");
+  const systemCreation = read("app/systemCreation.ts");
+  const registryContract = read("generated/registry.ts");
+
+  assert.match(
+    registryContract,
+    /"\/api\/v1\/systems\/\{system_id\}\/owner"/,
+    "the generated Registry contract should expose owner bootstrap",
+  );
+  assert.match(
+    systemCreation,
+    /registryClient\.POST\(\s*"\/api\/v1\/systems\/\{system_id\}\/owner"/,
+    "System creation should call the generated Registry client",
+  );
+  assert.match(
+    state,
+    /await createPersistedSystem\(systemName\);[\s\S]*writeUserSystems/,
+    "the persisted owner must succeed before the system enters browser state",
+  );
+});
