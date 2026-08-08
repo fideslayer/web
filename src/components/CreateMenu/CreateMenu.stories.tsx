@@ -9,7 +9,13 @@ const meta = {
   decorators: [
     (Story) => (
       <MemoryRouter>
-        <div style={{ display: "flex", justifyContent: "flex-end", minHeight: 220 }}>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "flex-end",
+            minHeight: 220,
+          }}
+        >
           <Story />
         </div>
       </MemoryRouter>
@@ -41,7 +47,7 @@ export const Open: Story = {
     newFlowPath: "/flows/new",
     newRunPath: "/runs/new",
     newReportPath: "/reports/new",
-    onCreateSystem: () => {},
+    newSystemPath: "/systems/new",
   },
 };
 
@@ -52,7 +58,7 @@ export const ReportsAvailable: Story = {
     newFlowPath: "/flows/new",
     newRunPath: "/runs/new",
     newReportPath: "/reports/new",
-    onCreateSystem: () => {},
+    newSystemPath: "/systems/new",
   },
 };
 
@@ -62,6 +68,6 @@ export const Collapsed: Story = {
     newFlowPath: "/flows/new",
     newRunPath: "/runs/new",
     newReportPath: "/reports/new",
-    onCreateSystem: () => {},
+    newSystemPath: "/systems/new",
   },
 };

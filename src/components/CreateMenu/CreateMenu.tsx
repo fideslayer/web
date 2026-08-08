@@ -1,9 +1,20 @@
 import { Button, Menu } from "@mantine/core";
-import { Box, Download, FileText, GitBranch, Play, Plus, Upload } from "lucide-react";
+import {
+  Box,
+  Download,
+  FileText,
+  GitBranch,
+  Play,
+  Plus,
+  Upload,
+} from "lucide-react";
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "../../i18n";
-import { downloadWorkspaceTransferFile, parseWorkspaceTransferFile } from "../../workspaceTransfer";
+import {
+  downloadWorkspaceTransferFile,
+  parseWorkspaceTransferFile,
+} from "../../workspaceTransfer";
 import type { WorkspaceTransferFile } from "../../workspaceTransfer";
 
 type CreateMenuIconName = "system" | "flow" | "report" | "run";
@@ -13,7 +24,7 @@ export interface CreateMenuProperties {
   newFlowPath: string;
   newRunPath: string;
   newReportPath: string;
-  onCreateSystem: () => void;
+  newSystemPath: string;
   exportWorkspace: () => WorkspaceTransferFile;
   importWorkspace: (snapshot: WorkspaceTransferFile) => Promise<void>;
 }
@@ -27,7 +38,15 @@ function CreateMenuIcon({ name }: { name: CreateMenuIconName }) {
   return <Icon aria-hidden="true" size={16} />;
 }
 
-export function CreateMenu({ defaultOpened = false, newFlowPath, newRunPath, newReportPath, onCreateSystem, exportWorkspace, importWorkspace }: CreateMenuProperties) {
+export function CreateMenu({
+  defaultOpened = false,
+  newFlowPath,
+  newRunPath,
+  newReportPath,
+  newSystemPath,
+  exportWorkspace,
+  importWorkspace,
+}: CreateMenuProperties) {
   const { t } = useTranslation();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [transferError, setTransferError] = useState<string | null>(null);
@@ -38,7 +57,9 @@ export function CreateMenu({ defaultOpened = false, newFlowPath, newRunPath, new
     setTransferError(null);
     setIsImporting(true);
     try {
-      const snapshot = parseWorkspaceTransferFile(JSON.parse(await file.text()) as unknown);
+      const snapshot = parseWorkspaceTransferFile(
+        JSON.parse(await file.text()) as unknown,
+      );
       await importWorkspace(snapshot);
     } catch (error) {
       setTransferError(error instanceof Error ? error.message : String(error));
@@ -49,35 +70,80 @@ export function CreateMenu({ defaultOpened = false, newFlowPath, newRunPath, new
   }
 
   return (
-    <Menu defaultOpened={defaultOpened} onChange={(opened) => { if (opened) setTransferError(null); }} position="bottom-end" shadow="md" width={220}>
+    <Menu
+      defaultOpened={defaultOpened}
+      onChange={(opened) => {
+        if (opened) setTransferError(null);
+      }}
+      position="bottom-end"
+      shadow="md"
+      width={220}
+    >
       <Menu.Target>
         <Button aria-label={t("app.layout.create")} p={8} radius="xl" size="sm">
           <Plus aria-hidden="true" size={16} />
         </Button>
       </Menu.Target>
       <Menu.Dropdown aria-label={t("app.layout.createMenuAria")}>
-        <Menu.Item leftSection={<CreateMenuIcon name="system" />} onClick={onCreateSystem}>
+        <Menu.Item
+          component={Link}
+          leftSection={<CreateMenuIcon name="system" />}
+          to={newSystemPath}
+        >
           {t("app.layout.createSystem")}
         </Menu.Item>
-        <Menu.Item component={Link} leftSection={<CreateMenuIcon name="flow" />} to={newFlowPath}>
+        <Menu.Item
+          component={Link}
+          leftSection={<CreateMenuIcon name="flow" />}
+          to={newFlowPath}
+        >
           {t("app.layout.createFlow")}
         </Menu.Item>
-        <Menu.Item component={Link} leftSection={<CreateMenuIcon name="report" />} to={newReportPath}>
+        <Menu.Item
+          component={Link}
+          leftSection={<CreateMenuIcon name="report" />}
+          to={newReportPath}
+        >
           {t("app.layout.createReport")}
         </Menu.Item>
-        <Menu.Item component={Link} leftSection={<CreateMenuIcon name="run" />} to={newRunPath}>
+        <Menu.Item
+          component={Link}
+          leftSection={<CreateMenuIcon name="run" />}
+          to={newRunPath}
+        >
           {t("app.layout.createRun")}
         </Menu.Item>
         <Menu.Divider />
         <Menu.Label>{t("app.layout.workspaceTransfer")}</Menu.Label>
-        <Menu.Item leftSection={<Download aria-hidden="true" size={16} />} onClick={() => downloadWorkspaceTransferFile(exportWorkspace())}>
+        <Menu.Item
+          leftSection={<Download aria-hidden="true" size={16} />}
+          onClick={() => downloadWorkspaceTransferFile(exportWorkspace())}
+        >
           {t("app.layout.exportWorkspace")}
         </Menu.Item>
-        <Menu.Item disabled={isImporting} leftSection={<Upload aria-hidden="true" size={16} />} onClick={() => fileInputRef.current?.click()}>
-          {isImporting ? t("app.layout.importingWorkspace") : t("app.layout.importWorkspace")}
+        <Menu.Item
+          disabled={isImporting}
+          leftSection={<Upload aria-hidden="true" size={16} />}
+          onClick={() => fileInputRef.current?.click()}
+        >
+          {isImporting
+            ? t("app.layout.importingWorkspace")
+            : t("app.layout.importWorkspace")}
         </Menu.Item>
-        {transferError ? <Menu.Item color="red" closeMenuOnClick={false}>{transferError}</Menu.Item> : null}
-        <input ref={fileInputRef} accept="application/json,.json" hidden type="file" onChange={(event) => { void handleImport(event.target.files?.[0]); }} />
+        {transferError ? (
+          <Menu.Item color="red" closeMenuOnClick={false}>
+            {transferError}
+          </Menu.Item>
+        ) : null}
+        <input
+          ref={fileInputRef}
+          accept="application/json,.json"
+          hidden
+          type="file"
+          onChange={(event) => {
+            void handleImport(event.target.files?.[0]);
+          }}
+        />
       </Menu.Dropdown>
     </Menu>
   );

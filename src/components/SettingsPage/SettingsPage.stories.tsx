@@ -15,13 +15,37 @@ export const WorkspaceSettings: Story = {};
 
 export const EnvironmentValidationError: Story = {
   render: () => (
-    <section className="settings-page" aria-label="Environment validation error preview">
+    <section
+      className="settings-page"
+      aria-label="Environment validation error preview"
+    >
       <EnvironmentSettings
         loadOnMount={false}
         initialError="Fix environment settings before saving: Environment name is required for row 1. Initial prompt is required for prod."
         initialEnvironments={[
-          { id: "blank-name", systemName: "Checkout website", name: "", initialPrompt: "Run against staging." },
-          { id: "prod", systemName: "Primary website", name: "prod", initialPrompt: "", accessPolicy: { workspace_id: "default", grants: { view_system: [{ required: { system_role: "admin" } }], edit_system: [{ required: { system_role: "admin" } }], manage_environments: [{ required: { system_role: "admin" } }], trigger_run: [{ required: { system_role: "runner" } }], view_report: [{ required: { system_role: "viewer" } }], manage_access: [{ required: { system_role: "admin" } }] } } },
+          {
+            id: "blank-name",
+            systemName: "Checkout website",
+            name: "",
+            initialPrompt: "Run against staging.",
+          },
+          {
+            id: "prod",
+            systemName: "Primary website",
+            name: "prod",
+            initialPrompt: "",
+            accessPolicy: {
+              workspace_id: "default",
+              grants: {
+                view_system: [{ required: { system_role: "admin" } }],
+                edit_system: [{ required: { system_role: "admin" } }],
+                manage_environments: [{ required: { system_role: "admin" } }],
+                trigger_run: [{ required: { system_role: "runner" } }],
+                view_report: [{ required: { system_role: "viewer" } }],
+                manage_access: [{ required: { system_role: "admin" } }],
+              },
+            },
+          },
         ]}
       />
     </section>
@@ -30,26 +54,21 @@ export const EnvironmentValidationError: Story = {
 
 export const EnvironmentCreateModal: Story = {
   render: () => (
-    <section className="settings-page" aria-label="Environment create modal preview">
+    <section
+      className="settings-page"
+      aria-label="Environment create modal preview"
+    >
       <EnvironmentSettings
         initialCreateModalOpen
         loadOnMount={false}
         initialEnvironments={[
-          { id: "staging", systemName: "Checkout website", name: "staging", initialPrompt: "Run against https://staging.example.com with seeded QA users." },
-        ]}
-      />
-    </section>
-  ),
-};
-
-export const SystemCreateModal: Story = {
-  render: () => (
-    <section className="settings-page" aria-label="System create modal preview">
-      <EnvironmentSettings
-        loadOnMount={false}
-        initialSystemCreateModalOpen
-        initialEnvironments={[
-          { id: "staging", systemName: "Checkout website", name: "staging", initialPrompt: "Run against https://staging.example.com with seeded QA users." },
+          {
+            id: "staging",
+            systemName: "Checkout website",
+            name: "staging",
+            initialPrompt:
+              "Run against https://staging.example.com with seeded QA users.",
+          },
         ]}
       />
     </section>
@@ -58,11 +77,27 @@ export const SystemCreateModal: Story = {
 
 export const SystemMembers: Story = {
   render: () => {
-    globalThis.fetch = async () => new Response(JSON.stringify([
-      { system_id: "Checkout website", user_id: "owner@example.com", role: "owner" },
-      { system_id: "Checkout website", user_id: "qa@example.com", role: "manager" },
-      { system_id: "Checkout website", user_id: "viewer@example.com", role: "viewer" },
-    ]), { status: 200, headers: { "content-type": "application/json" } });
+    globalThis.fetch = async () =>
+      new Response(
+        JSON.stringify([
+          {
+            system_id: "Checkout website",
+            user_id: "owner@example.com",
+            role: "owner",
+          },
+          {
+            system_id: "Checkout website",
+            user_id: "qa@example.com",
+            role: "manager",
+          },
+          {
+            system_id: "Checkout website",
+            user_id: "viewer@example.com",
+            role: "viewer",
+          },
+        ]),
+        { status: 200, headers: { "content-type": "application/json" } },
+      );
     return (
       <section className="settings-page" aria-label="System members preview">
         <SystemMembersManager systemId="Checkout website" />
