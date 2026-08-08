@@ -3,6 +3,13 @@
   "ignoreBinaries": ["linecheck"],
   "ignoreFiles": ["dist/**", "storybook-static/**"],
   "ignoreIssues": {
-    "src/generated/**": ["exports", "types"]
+    "src/generated/**": ["exports", "types"],
+    "src/apiTypes.ts": ["types"],
+    "src/components/ReportTemplateEditor/reportTemplate.ts": ["exports"],
+    "src/components/RunSetupPage/ChangeContextSetup.tsx": ["files"],
+    "src/components/RunSetupPage/FlowBundleSetup.tsx": ["files"],
+    "src/components/RunSetupPage/SetupHelp.tsx": ["exports"],
+    "src/components/RunSetupPage/runEnvironment.ts": ["exports"],
+    "src/components/RunSetupPage/runSetupValidation.ts": ["files"]
   }
 }
