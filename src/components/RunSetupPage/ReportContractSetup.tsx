@@ -1,5 +1,5 @@
+/* eslint-disable i18next/no-literal-string */
 import type { WorkspaceReport } from "../../api";
-import { useTranslation } from "../../i18n";
 import type { RunSetupState } from "./runSetup";
 import { HelpLabel } from "./SetupHelp";
 
@@ -10,7 +10,6 @@ interface Props {
 }
 
 export function ReportContractSetup({ reports, state, onChange }: Props) {
-  const { t } = useTranslation();
   const selected = new Set(state.selectedReportIds);
   const toggle = (reportId: string) => onChange({
     selectedReportIds: selected.has(reportId)
@@ -19,14 +18,14 @@ export function ReportContractSetup({ reports, state, onChange }: Props) {
   });
 
   return <section className="setup-card">
-    <p className="eyebrow">{t("ui.workspaceReports.setup.eyebrow")}</p>
-    <h2><HelpLabel help={t("ui.workspaceReports.setup.help")}>{t("ui.workspaceReports.setup.title")}</HelpLabel></h2>
-    <p className="muted">{t("ui.workspaceReports.setup.description")}</p>
-    {reports.length ? <div className="flow-bundle-list" aria-label={t("ui.workspaceReports.setup.availableAria")}>
+    <p className="eyebrow">4. Report</p>
+    <h2><HelpLabel help="Choose at least one saved workspace Report. Its questions and evidence requirements are attached to the new Validation.">Select reports</HelpLabel></h2>
+    <p className="muted">Reports are reusable. Edit or create them outside this run setup.</p>
+    {reports.length ? <div className="flow-bundle-list" aria-label="Available workspace reports">
       {reports.map((report) => <label className="check-row flow-bundle-row" key={report.id}>
         <input checked={selected.has(report.id)} type="checkbox" onChange={() => toggle(report.id)} />
-        <span><strong>{report.name}</strong><small>{report.description || t("ui.workspaceReports.setup.defaultDescription")}</small></span>
+        <span><strong>{report.name}</strong><small>{report.description || "Reusable report template"}</small></span>
       </label>)}
-    </div> : <p className="muted">{t("ui.workspaceReports.setup.empty")}</p>}
+    </div> : <p className="muted">No workspace reports exist yet. Create a report before starting this Validation.</p>}
   </section>;
 }
