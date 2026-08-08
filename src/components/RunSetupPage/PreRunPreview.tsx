@@ -1,101 +1,21 @@
-import type { SetupReadiness, SetupStepKey } from "./runSetupSteps";
-import type { RunPreview } from "./runSetup";
-import { HelpLabel, SetupHelp } from "./SetupHelp";
+import { Badge, Button, Card, Group, Stack, Text } from "@mantine/core";
 import { useTranslation } from "../../i18n";
+import type { SetupReadiness } from "./runSetupSteps";
+import type { RunPreview } from "./runSetup";
+import { HelpLabel } from "./SetupHelp";
 
-interface Props {
-  busy: boolean;
-  error: string | null;
-  flowCount: number;
-  reportCount: number;
-  preview: RunPreview;
-  readiness: SetupReadiness;
-  onJump?: (index: number) => void;
-  onStart: () => void;
-}
-
-export function PreRunPreview({ busy, error, flowCount, reportCount, preview, readiness, onJump, onStart }: Props) {
+interface Properties { busy: boolean; error: string | null; preview: RunPreview; readiness: SetupReadiness; onStart: () => void; }
+export function PreRunPreview({ busy, error, preview, readiness, onStart }: Properties) {
   const { t } = useTranslation();
-  const canStart = readiness.environment && readiness.flows && readiness.report && !busy;
-  return (
-    <section className="setup-preview run-receipt">
-      <div className="receipt-header">
-        <div>
-          <p className="eyebrow">{t("wf.setup.review")} · {t("wf.setup.report")}</p>
-          <h2><HelpLabel help="The receipt is the final human check before runtime starts. It shows the System, Flow bundle, Report questions, and Evidence expectations that will shape the Validation output.">{t("wf.setup.ready")}</HelpLabel></h2>
-        </div>
-        <span className={`receipt-state ${canStart ? "ready" : "missing"}`}>{canStart ? t("wf.setup.ready") : t("wf.setup.review")}</span>
-      </div>
-      <ReceiptChecklist onJump={onJump} readiness={readiness} />
-      <dl className="preview-grid compact">
-        <dt><HelpLabel help="The selected System resolves its managed default Environment and target site internally for every Run in this Validation.">{t("wf.setup.system")}</HelpLabel></dt>
-        <dd>{preview.environment}</dd>
-        <dt><HelpLabel help={t("wf.settings.accessPolicy")}>{t("wf.settings.accessPolicy")}</HelpLabel></dt>
-        <dd>{preview.accessPolicy}</dd>
-        <dt><HelpLabel help="Each selected saved Flow becomes one backend-started Run. The grouped result becomes one reviewable Validation receipt.">{t("wf.setup.flows")}</HelpLabel></dt>
-        <dd>{flowCount}</dd>
-        <dt><HelpLabel help="Selected workspace Reports define the reusable questions and evidence requirements for this Validation.">{t("wf.setup.report")}</HelpLabel></dt>
-        <dd>{reportCount}</dd>
-        <dt><HelpLabel help="System policy controls who may trigger this Validation and view the resulting Report and Evidence.">{t("wf.settings.accessPolicy")}</HelpLabel></dt>
-        <dd>{t("wf.settings.accessPolicy")}</dd>
-      </dl>
-
-      {error && <div className="error">{error}</div>}
-      <button className="start-run-button" disabled={!canStart} type="button" onClick={onStart}>
-        {busy ? `${t("wf.setup.startValidation")}…` : t("wf.setup.startValidation")}
-      </button>
-      <SetupHelp label={t("wf.setup.startValidation")}>{t("wf.setup.reviewStart")}</SetupHelp>
-      <p className="receipt-footnote">{t("wf.setup.report")}</p>
-      <RunPhases />
-    </section>
-  );
-}
-
-function ReceiptChecklist({ onJump, readiness }: { onJump?: (index: number) => void; readiness: SetupReadiness }) {
-  const { t } = useTranslation();
-  const items: { key: SetupStepKey; label: string; ready: boolean; step: number }[] = [
-    { key: "change", label: t("wf.setup.changeContext"), ready: readiness.change, step: 0 },
-    { key: "environment", label: t("wf.setup.system"), ready: readiness.environment, step: 1 },
-    { key: "flows", label: t("wf.setup.flows"), ready: readiness.flows, step: 2 },
-    { key: "report", label: t("wf.setup.reportContract"), ready: readiness.report, step: 3 },
-  ];
-  return (
-    <ul className="receipt-checklist">
-      {items.map((item) => (
-        <li className={item.ready ? "ready" : "missing"} key={item.key}>
-          <span>{item.ready ? String.fromCodePoint(0x2713) : String.fromCodePoint(0x21)}</span>
-          <button disabled={!onJump || item.ready} type="button" onClick={() => onJump?.(item.step)}>
-            {item.ready ? item.label : `${t("wf.setup.review")}: ${item.label}`}
-          </button>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function PreviewList({ help, title, items }: { help: string; title: string; items: string[] }) {
-  return (
-    <div className="receipt-section">
-      <strong><HelpLabel help={help}>{title}</HelpLabel></strong>
-      <ul className="preview-list">
-        {items.map((item) => <li key={item}>{item}</li>)}
-      </ul>
-    </div>
-  );
-}
-
-function RunPhases() {
-  const { t } = useTranslation();
-  return (
-    <div className="run-phases">
-      <strong>{t("wf.setup.startValidation")}</strong>
-      <ol>
-        <li>{t("ui.report.headlineProgress")}</li>
-        <li>{t("ui.coverage.state.running")}</li>
-        <li>{t("ui.report.requiredEvidence")}</li>
-        <li>{t("ui.report.evidenceDetails")}</li>
-        <li>{t("ui.report.headlineReady")}</li>
-      </ol>
-    </div>
-  );
+  const canSave = readiness.environment && readiness.mission && !busy;
+  return <Card className="setup-preview run-receipt" padding="lg" radius="md" withBorder>
+    <Stack gap="md">
+      <Group justify="space-between"><Stack gap={0}><Text c="dimmed" fw={700} size="xs" tt="uppercase">Flow summary</Text><Text component="h2" fw={700} size="xl">{t("wf.setup.ready")}</Text></Stack><Badge color={canSave ? "fidesBlue" : "gray"} variant="light">{canSave ? t("wf.setup.ready") : "Incomplete"}</Badge></Group>
+      <Stack gap="xs"><Text fw={700}>{t("wf.setup.system")}</Text><Text>{preview.environment}</Text><Text fw={700}>{t("wf.setup.mission")}</Text><Text>{preview.mission}</Text><Text fw={700}>{t("wf.setup.agentCount")}</Text><Text>{preview.agentCount ?? t("wf.setup.agentCount")}</Text></Stack>
+      <Stack gap="xs"><Text fw={700}>{t("wf.setup.report")}</Text>{preview.questions.map((item) => <Text key={item}>• {item}</Text>)}</Stack>
+      {error ? <Text c="red" role="alert">{error}</Text> : null}
+      <Button disabled={!canSave} loading={busy} onClick={onStart} type="button">Save Flow</Button>
+      <Text c="dimmed" size="sm"><HelpLabel help="A Change belongs to a Validation, not to the reusable Flow.">This saves a reusable Flow. Choose a Change when you create a Validation.</HelpLabel></Text>
+    </Stack>
+  </Card>;
 }

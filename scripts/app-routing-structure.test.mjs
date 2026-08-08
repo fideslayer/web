@@ -300,21 +300,16 @@ test("flow setup chooses a System and resolves its default environment internall
   assert.doesNotMatch(integratedSetup, /System → Environment/, "flow setup should not frame the user task as an environment choice");
   assert.doesNotMatch(receipt, /wf\.setup\.chooseEnvironment/, "the receipt should not tell users to choose an Environment");
 });
-test("run setup starts selected saved flows and reports on one selected environment", () => {
+test("flow creation saves a Flow without starting a Validation", () => {
   const setup = read("components/RunSetupPage/RunSetupPage.tsx");
-  const bundle = read("components/RunSetupPage/FlowBundleSetup.tsx");
-  const selector = read("components/RunSetupPage/ReportContractSetup.tsx");
+  const steps = read("components/RunSetupPage/runSetupSteps.tsx");
   const receipt = read("components/RunSetupPage/PreRunPreview.tsx");
-  assert.match(bundle, /Connect flows to this environment run|wf\.setup\.connectFlows/, "setup should expose a flow bundle step");
-  assert.match(bundle, /selectedExistingFlowIds/, "flow bundle should track existing flow selections");
-  assert.match(selector, /selectedReportIds/, "report selector should track existing workspace reports");
-  assert.match(setup, /api\.startValidationRuns/, "setup should use the unified Validation trigger endpoint");
-  assert.match(setup, /environment_key: selectedEnvironmentKey\(state\)/, "each selected flow should start against the selected environment");
-  assert.match(setup, /flow_ids: state\.selectedExistingFlowIds/, "Validation trigger should attach only selected saved flow ids");
-  assert.match(setup, /report_ids: state\.selectedReportIds/, "Validation trigger should attach selected saved report ids");
-  assert.doesNotMatch(setup, /api\.createFlow|buildRunFlow/, "Run setup should not create a Flow as a side effect");
-  assert.match(read("app/flows/new/page.tsx"), /navigate\(APP_PATHS\.releaseReview\)/, "Run setup completion should open the Release Report, not an individual Run page");
-  assert.match(receipt, /reportCount/, "run receipt should show how many reports will shape the validation");
+  const newFlow = read("app/flows/new/page.tsx");
+  assert.doesNotMatch(setup, /startValidationRuns|ChangeContextSetup|FlowBundleSetup/, "creating a Flow must not trigger or configure a Validation");
+  assert.doesNotMatch(steps, /key: "change"|key: "flows"/, "Flow creation should contain no Change or existing-Flow step");
+  assert.doesNotMatch(receipt, /wf\.setup\.flows|startValidation/, "the Flow receipt should not describe Validation runs");
+  assert.match(newFlow, /onCreated/, "new Flow page should handle saving the Flow");
+  assert.match(newFlow, /APP_PATHS\.systemFlows/, "saving should return to the selected System's Flow list");
 });
 test("run setup keeps environment prompts and flow auth configuration out of the System step", () => {
   const systemSetup = read("components/RunSetupPage/IntegratedEnvironmentSetup.tsx");
