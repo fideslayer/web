@@ -19,3 +19,13 @@ export const Default: Story = {
     onStarted: () => undefined,
   },
 };
+
+export const ReportPreselected: Story = {
+  args: {
+    existingFlows: flows,
+    existingReports: reports,
+    initialState: initialRunSetup,
+    initialReportIds: ["report-release"],
+    onStarted: () => undefined,
+  },
+};

@@ -351,6 +351,12 @@ test("Report creation leads directly into a preselected Run", () => {
   assert.match(runSetup, /initialReportIds/, "Run setup should apply the Report preselection");
 });
 
+test("pre-push validates all screenshot suites", () => {
+  const prePush = read("../.husky/pre-push");
+  assert.match(prePush, /pnpm screenshots:components:validate/, "pre-push should validate component screenshots");
+  assert.match(prePush, /pnpm screenshots:routes/, "pre-push should regenerate deterministic route screenshots");
+});
+
 test("validation setup keeps Flow auth configuration out of the System step", () => {
   const systemSetup = read("components/RunSetupPage/IntegratedEnvironmentSetup.tsx");
   const runEnvironment = read("components/RunSetupPage/runEnvironment.ts");
