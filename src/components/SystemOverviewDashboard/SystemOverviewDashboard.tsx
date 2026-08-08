@@ -1,20 +1,17 @@
 import { Link } from "react-router-dom";
+import { APP_PATHS } from "../../app/paths";
 import { useTranslation } from "../../i18n";
 import type { SystemOverviewCard } from "./systemOverviewTypes";
 import "./system-overview-dashboard.css";
 
 interface SystemOverviewDashboardProps {
   cards: SystemOverviewCard[];
-  environmentsPath: string;
-
   onSelectSystem: (systemId: string) => void;
   systemPath: (systemId: string) => string;
 }
 
 export function SystemOverviewDashboard({
   cards,
-  environmentsPath,
-
   onSelectSystem,
   systemPath,
 }: SystemOverviewDashboardProps) {
@@ -30,9 +27,6 @@ export function SystemOverviewDashboard({
           <p className="eyebrow">{t("ui.systemsOverview.eyebrow")}</p>
           <h2 id="workspace-home-title">{t("ui.systemsOverview.title")}</h2>
           <p className="muted">{t("ui.systemsOverview.description")}</p>
-        </div>
-        <div className="systems-overview-actions" aria-label={t("ui.systemsOverview.actions")}>
-          <Link className="settings-link" to={environmentsPath}>{t("ui.systemsOverview.manage")}</Link>
         </div>
       </div>
       <div className="systems-overview-stats" aria-label={t("ui.systemsOverview.summary")}>
@@ -64,7 +58,7 @@ export function SystemOverviewDashboard({
                   >
                     {t("ui.systemsOverview.openDashboard")}
                   </Link>
-                  <Link className="settings-link" to={environmentsPath}>{t("ui.systemsOverview.manageDisable")}</Link>
+                  <Link className="settings-link" to={APP_PATHS.systemEnvironments(card.id)}>{t("ui.systemsOverview.manageDisable")}</Link>
                 </div>
               </article>
             );

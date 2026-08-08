@@ -10,10 +10,14 @@ import "./system-settings.css";
 import { useEnvironmentSettingsState } from "./useEnvironmentSettingsState";
 import type { EnvironmentSettingsProps } from "./useEnvironmentSettingsState";
 
-export function EnvironmentSettings(props: EnvironmentSettingsProps = {}) {
+export function EnvironmentSettings({ systemName, ...props }: EnvironmentSettingsProps & { systemName?: string } = {}) {
   const settings = useEnvironmentSettingsState(props);
+  const scopedEnvironments = systemName
+    ? settings.state.environments.filter((environment) => environment.systemName?.trim() === systemName)
+    : settings.state.environments;
+  const selected = scopedEnvironments.find((environment) => environment.id === settings.selected?.id) ?? scopedEnvironments[0];
+  const completeCount = scopedEnvironments.filter((environment) => environment.name.trim() && environment.initialPrompt.trim()).length;
   const {
-    completeCount,
     createDraft,
     createError,
     createModalOpen,
@@ -21,20 +25,18 @@ export function EnvironmentSettings(props: EnvironmentSettingsProps = {}) {
     loading,
     saved,
     saving,
-    selected,
-    state,
-
   } = settings;
 
   return (
     <div className="environment-settings-shell">
-      <EnvironmentSummary completeCount={completeCount} environments={state.environments} selected={selected} />
+      <EnvironmentSummary completeCount={completeCount} environments={scopedEnvironments} selected={selected} />
       <div className="environment-management-layout">
         <EnvironmentEditor
-          environments={state.environments}
+          environments={scopedEnvironments}
           error={error}
           loading={loading}
           selectedId={selected?.id}
+          systemName={systemName}
           onCreateEnvironment={settings.openCreateModal}
 
           onRemove={settings.remove}

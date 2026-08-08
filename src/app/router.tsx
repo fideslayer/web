@@ -40,7 +40,7 @@ export const router = createBrowserRouter([
       { path: "runs/:runId", element: <RunDetailPage /> },
       { path: "settings", element: <SettingsPageRoute /> },
       { path: "user-settings", element: <UserSettingsPageRoute /> },
-      { path: "environments", element: <EnvironmentsPage /> },
+      { path: "systems/:systemId/environments", element: <EnvironmentsPage /> },
       { path: "systems/:systemId", element: <SystemPage /> },
       { path: "release-review", element: <ReleaseReviewPage /> },
       { path: "assistant", element: <Suspense fallback={null}><AgentAssistantPage /></Suspense> },

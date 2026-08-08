@@ -1,3 +1,4 @@
+import { Button, TextInput } from "@mantine/core";
 import type { SystemAccessPolicy } from "../../systemAccessTypes";
 import { defaultSystemAccessPolicy } from "../../systemAccessTypes";
 import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
@@ -50,24 +51,21 @@ export function SystemCard({
         </div>
         <div className="settings-actions">
           <HelpLabel help={t("ui.env.addPrompt")}>{t("wf.settings.addEnvironment")}</HelpLabel>
-          <button
-            className="secondary-button"
-            type="button"
+          <Button
+            variant="default"
             onClick={() => onCreateEnvironment(group.systemName)}
           >
             {t("wf.settings.addEnvironment")}
-          </button>
+          </Button>
           <a className="use-in-run-link" href={APP_PATHS.system(group.systemName)}>{t("wf.setup.manageSystems")}</a>
         </div>
       </div>
-      <label className="system-metadata-field">
-        <HelpLabel help={t("ui.report.runContext")}>{t("wf.settings.systemName")}</HelpLabel>
-        <input
-          aria-label={`${group.systemName} system display name`}
-          value={group.systemName}
-          onChange={(event) => onSystemRename(group.systemName, event.target.value)}
-        />
-      </label>
+      <TextInput
+        label={t("wf.settings.systemName")}
+        aria-label={`${group.systemName} system display name`}
+        value={group.systemName}
+        onChange={(event) => onSystemRename(group.systemName, event.target.value)}
+      />
       <SystemAccessSummary environment={firstEnvironment} />
       <SystemAccessPolicyEditor
         labelPrefix={`${group.systemName} system`}
