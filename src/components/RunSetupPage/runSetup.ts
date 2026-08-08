@@ -1,4 +1,5 @@
 import type { EnvironmentPromptDraft } from "./runEnvironment";
+import type { ReportTemplateBlock } from "../ReportTemplateEditor/reportTemplate";
 import { environmentPreview, selectedEnvironment, systemName } from "./runEnvironment";
 import { defaultEnvironmentPrompts, readEnvironmentPrompts } from "./environmentPreferences";
 
@@ -24,6 +25,10 @@ export interface RunPreview {
   accessPolicy: string;
   change: string;
   environment: string;
+  mission: string;
+  agentCount: number | null;
+  blocks: ReportTemplateBlock[];
+  questions: string[];
 }
 
 export const initialRunSetup: RunSetupState = {
@@ -61,6 +66,10 @@ export function deriveRunPreview(state: RunSetupState): RunPreview {
     accessPolicy: selectedEnvironment(state)?.accessPolicy?.workspace_id || "default workspace policy",
     change: describeChange(state),
     environment: environmentPreview(state),
+    mission: state.goal.trim() || "No Flow goal provided.",
+    agentCount: Number.isInteger(Number(state.agentCount)) ? Number(state.agentCount) : null,
+    blocks: [],
+    questions: [],
   };
 }
 

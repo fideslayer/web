@@ -311,6 +311,26 @@ test("flow creation saves a Flow without starting a Validation", () => {
   assert.match(newFlow, /onCreated/, "new Flow page should handle saving the Flow");
   assert.match(newFlow, /APP_PATHS\.systemFlows/, "saving should return to the selected System's Flow list");
 });
+test("new Flow, Report, and Run have independent creation routes", () => {
+  const paths = read("app/paths.ts");
+  const router = read("app/router.tsx");
+  const menu = read("components/CreateMenu/CreateMenu.tsx");
+  const newFlow = read("app/flows/new/page.tsx");
+  const newReport = read("app/reports/new/page.tsx");
+  const newRun = read("app/runs/new/page.tsx");
+  const runSetup = read("components/RunSetupPage/RunSetupPage.tsx");
+  const surface = `${paths}\n${router}\n${menu}\n${newFlow}\n${newReport}\n${newRun}\n${runSetup}`;
+  assert.match(paths, /newRun: "\/runs\/new"/, "paths should expose a dedicated Run creation URL");
+  assert.match(router, /path: "runs\/new"/, "router should resolve /runs/new before the Run detail route");
+  assert.match(menu, /newRunPath/, "create menu should receive a dedicated Run destination");
+  assert.match(menu, /to=\{newRunPath\}/, "create menu should link Run creation directly instead of a query mode");
+  assert.doesNotMatch(menu, /create=run|create=flow/, "create menu should not multiplex entity creation through query parameters");
+  assert.match(newFlow, /onCreated/, "Flow page should own Flow persistence and navigation");
+  assert.match(newReport, /createWorkspaceReport/, "Report page should own Report persistence");
+  assert.match(newRun, /RunSetupPage/, "Run page should own the Run creation surface");
+  assert.match(runSetup, /startValidationRuns/, "Run setup should own Validation start behavior");
+});
+
 test("run setup keeps environment prompts and flow auth configuration out of the System step", () => {
   const systemSetup = read("components/RunSetupPage/IntegratedEnvironmentSetup.tsx");
   const flowSetup = read("components/RunSetupPage/FlowGoalSetup.tsx");
