@@ -1,17 +1,17 @@
 import type { components } from "./generated/runtime-agent-manager";
 import type { AdapterStatusSnapshot, ParallelismReview, ParentReviewResult, RunComparison, RunTimelineEvent, TraceReviewStatus } from "./evidenceTypes";
 import type { SystemAccessPolicy } from "./systemAccessTypes";
-export type EnvironmentRuntime = "docker" | "kubernetes";
-export interface FlowEnvironment { access_policy?: SystemAccessPolicy | null; initial_prompt: string; runtime?: EnvironmentRuntime; site_url?: string | null; system_name?: string | null; }
+type EnvironmentRuntime = "docker" | "kubernetes";
+interface FlowEnvironment { access_policy?: SystemAccessPolicy | null; initial_prompt: string; runtime?: EnvironmentRuntime; site_url?: string | null; system_name?: string | null; }
 export interface EnvironmentSettings { environments: Record<string, FlowEnvironment>; }
 
-export type ValidationStatus = "pending" | "running" | "blocked" | "failed" | "ready";
+type ValidationStatus = "pending" | "running" | "blocked" | "failed" | "ready";
 
-export type EvidenceRequirementStatus = "satisfied" | "missing";
-export interface EvidenceRequirementRow { flow_id: string; run_id?: string | null; requirement: string; status: EvidenceRequirementStatus; evidence_refs: string[]; }
+type EvidenceRequirementStatus = "satisfied" | "missing";
+interface EvidenceRequirementRow { flow_id: string; run_id?: string | null; requirement: string; status: EvidenceRequirementStatus; evidence_refs: string[]; }
 export interface ValidationSynthesis { summary: string; run_report_count: number; flow_count: number; conclusions: string[]; blockers: string[]; gaps: string[]; open_questions: string[]; evidence_matrix?: EvidenceRequirementRow[]; }
 
-export type ReleaseCheckStatus = ValidationStatus; export type ReleaseCheckSynthesis = ValidationSynthesis; export type ReleaseCheck = Validation; export type StartReleaseCheckRunsRequest = StartValidationRunsRequest; export type StartReleaseCheckRunsResponse = StartValidationRunsResponse;
+
 export interface Validation { id: string; change_context: Record<string, unknown>; environment_key: string; flow_ids: string[]; run_ids: string[]; status: ValidationStatus; synthesis?: ValidationSynthesis | null; created_at: string; updated_at: string; }
 export interface StartValidationRunsRequest { change_context?: Record<string, unknown>; environment_key: string; flow_ids: string[]; }
 export interface StartValidationRunsResponse { validation: Validation; release_check?: Validation; runs: Run[]; flows: Flow[]; }
@@ -50,7 +50,7 @@ export interface Schedule {
   updated_at: string;
 }
 
-export interface ScheduledOccurrence {
+interface ScheduledOccurrence {
   schedule_id: string;
   scheduled_for: string;
   status: ScheduleRunStatus;
@@ -60,7 +60,7 @@ export interface ScheduledOccurrence {
   processed_at: string;
 }
 
-export type ScheduleRunStatus = "enqueued" | "skipped_overlap" | "failed_transient" | { run: Run["status"] };
+type ScheduleRunStatus = "enqueued" | "skipped_overlap" | "failed_transient" | { run: Run["status"] };
 
 export interface ArtifactReference {
   artifact_id: string;
@@ -99,8 +99,10 @@ export interface Run {
   environment_key?: string | null;
 }
 
-export type ManagerContainerSnapshot = components["schemas"]["ContainerStateSnapshot"]; export type ManagerReport = components["schemas"]["RuntimeReport"]; export type ManagerAgentReport = components["schemas"]["AgentReport"]; export type ManagerRuntimeArtifact = components["schemas"]["RuntimeArtifact"]; export type ManagerLangSmithInfo = components["schemas"]["LangSmithInfo"];
-export type ManagerStatusResponse = components["schemas"]["StatusResponse"]; export type ManagerStartRequest = components["schemas"]["StartRequest"]; export type ManagerStartResponse = components["schemas"]["StartResponse"]; export type ManagerStopRequest = components["schemas"]["StopRequest"]; export type ManagerStopResponse = components["schemas"]["StopResponse"];
+export type ManagerContainerSnapshot = components["schemas"]["ContainerStateSnapshot"];
+type ManagerReport = components["schemas"]["RuntimeReport"];
+export type ManagerRuntimeArtifact = components["schemas"]["RuntimeArtifact"];
+type ManagerLangSmithInfo = components["schemas"]["LangSmithInfo"];
 
 export interface Evidence {
   run: Run;
@@ -139,5 +141,3 @@ export interface RunProgressItem {
   state: "complete" | "active" | "pending" | "blocked";
   proof: string | null;
 }
-
-export type StoredRun = Run & { manager_current?: ManagerContainerSnapshot | null; manager_last_result?: ManagerReport | null; manager_langsmith?: ManagerLangSmithInfo | null; };

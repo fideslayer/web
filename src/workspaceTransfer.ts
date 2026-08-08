@@ -2,7 +2,7 @@ import type { Flow } from "./api";
 import type { EnvironmentPromptDraft } from "./components/RunSetupPage/runEnvironment";
 import type { UserSystemRecord } from "./components/SettingsPage/systemPreferences";
 
-export const WORKSPACE_TRANSFER_VERSION = 1;
+const WORKSPACE_TRANSFER_VERSION = 1;
 
 export interface WorkspaceTransferFile {
   format: "fideslayer-workspace";
