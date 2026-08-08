@@ -130,6 +130,23 @@ test("systems are managed as first-class cards with child environments", () => {
   assert.match(surface, /onSystemPolicyChange/, "system access policy edits should apply at the system boundary");
   assert.doesNotMatch(environmentRow, /System name/, "environment rows should no longer own system metadata fields");
 });
+
+test("System-scoped pages show an accessible navbar breadcrumb hierarchy", () => {
+  const layout = read("app/layout.tsx");
+  const breadcrumbSpec = read("../scripts/breadcrumbs.spec.ts");
+  const breadcrumbs = read("app/breadcrumbs.ts");
+  assertFile("app/breadcrumbs.ts");
+  assertFile("../scripts/breadcrumbs.spec.ts");
+  assert.match(layout, /import \{ Anchor, Breadcrumbs \} from "@mantine\/core";/, "navbar breadcrumbs should use Mantine components");
+  assert.match(layout, /<Breadcrumbs[\s\S]*aria-label=/, "navbar should expose the breadcrumb landmark");
+  assert.match(breadcrumbs, /paths\.home/, "breadcrumb factory should link back to the workspace");
+  assert.match(breadcrumbs, /paths\.system\(activeSystemId\)/, "breadcrumb factory should link to the active System");
+  assert.match(layout, /createNavbarBreadcrumbs\(/, "navbar should render a route-independent breadcrumb definition");
+  assert.match(breadcrumbSpec, /System-owned Environments breadcrumb trail/, "breadcrumb behavior should have a focused spec");
+  assert.match(breadcrumbs, /current: true/, "the factory should identify the current breadcrumb");
+  assert.match(layout, /aria-current=\{breadcrumb\.current \? "page" : undefined\}/, "the navbar should mark the current breadcrumb programmatically");
+});
+
 test("system UI models flows and environments as sibling resources", () => {
   assertFile("components/SystemRunModel/SystemRunModelMap.tsx");
   const paths = read("app/paths.ts");

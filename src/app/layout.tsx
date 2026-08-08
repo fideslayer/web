@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Link, Outlet, useMatch, useNavigate } from "react-router-dom";
+import { Anchor, Breadcrumbs } from "@mantine/core";
+import { Link, Outlet, useLocation, useMatch, useNavigate } from "react-router-dom";
 import placeholderIconUrl from "../assets/logos/fideslayer-placeholder.svg";
 import { ResizableAgentSidebar } from "../agent/resizable-agent-sidebar";
 import { useTranslation } from "../i18n";
@@ -8,6 +9,7 @@ import { ProfileMenu } from "../components/ProfileMenu/ProfileMenu";
 import { SystemCreateModal, type SystemCreateDraft } from "../components/SettingsPage/SystemCreateModal";
 import { AppStateProvider, useAppState } from "./state";
 import { APP_PATHS } from "./paths";
+import { createNavbarBreadcrumbs } from "./breadcrumbs";
 
 const emptySystemDraft: SystemCreateDraft = { systemName: "" };
 
@@ -28,6 +30,7 @@ function AppShell() {
     setSelectedSystemId,
   } = useAppState();
   const navigate = useNavigate();
+  const location = useLocation();
   const [systemCreateOpen, setSystemCreateOpen] = useState(false);
   const [systemDraft, setSystemDraft] = useState(emptySystemDraft);
   const [systemCreateError, setSystemCreateError] = useState<string | null>(null);
@@ -41,6 +44,19 @@ function AppShell() {
   const isSchedulesPage = Boolean(useMatch("/systems/:systemId/schedules"));
   const isAssistantPage = Boolean(useMatch(APP_PATHS.assistant));
   const { t } = useTranslation();
+  const navbarBreadcrumbs = createNavbarBreadcrumbs({
+    activeSystemId,
+    labels: {
+      environments: t("ui.env.environments"),
+      flows: t("app.layout.systemFlows"),
+      runs: t("app.layout.systemRuns"),
+      schedules: t("app.layout.systemScheduling"),
+      selectSystem: t("app.layout.selectSystem"),
+      workspace: t("app.layout.workspace"),
+    },
+    pathname: location.pathname,
+    paths: APP_PATHS,
+  });
   const openSystemCreate = () => {
     setSystemDraft(emptySystemDraft);
     setSystemCreateError(null);
@@ -67,10 +83,15 @@ function AppShell() {
             <span className="brand-name">FidesLayer</span>
           </span>
         </Link>
-        <div className="navbar-context">
-          <span>{t("app.layout.workspace")}</span>
-          {activeSystemId ? <strong>{activeSystemId}</strong> : <strong>{t("app.layout.selectSystem")}</strong>}
-        </div>
+        <Breadcrumbs aria-label={t("app.layout.workspace")} className="navbar-breadcrumbs" separator="›">
+          {navbarBreadcrumbs.map((breadcrumb) => (
+            breadcrumb.to ? (
+              <Anchor component={Link} key={breadcrumb.label} to={breadcrumb.to}>{breadcrumb.label}</Anchor>
+            ) : (
+              <span aria-current={breadcrumb.current ? "page" : undefined} key={breadcrumb.label}>{breadcrumb.label}</span>
+            )
+          ))}
+        </Breadcrumbs>
         <div className="primary-nav">
           {activeSystemId ? (
             <>

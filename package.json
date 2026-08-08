@@ -23,7 +23,7 @@
     "screenshots:components:validate": "pnpm screenshots:components && pnpm screenshots:components:check && pnpm screenshots:components:coverage",
     "screenshots:routes": "node scripts/route-screenshots.mjs",
     "test:wcag": "node scripts/route-screenshots.mjs --a11y",
-    "test:routes": "node --test scripts/app-routing-structure.test.mjs scripts/flow-creation-contract.test.mjs",
+    "test:routes": "tsx --test scripts/app-routing-structure.test.mjs scripts/flow-creation-contract.test.mjs scripts/breadcrumbs.spec.ts",
     "test:auth0": "node --test scripts/auth0-integration.test.mjs",
     "test:agent-runtime": "node --test scripts/agent-runtime-contract.test.mjs",
     "test:observability": "node --test scripts/browser-observability.test.mjs",
@@ -81,6 +81,7 @@
     "size-limit": "^12.0.0",
     "storybook": "10.5.4",
     "stylelint": "^17.14.1",
+    "tsx": "^4.23.11",
     "typescript": "^5.7.2",
     "vite": "^6.0.5"
   },
