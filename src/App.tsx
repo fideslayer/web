@@ -1,5 +1,4 @@
 import { Auth0Provider } from "@auth0/auth0-react";
-import type { AppState } from "@auth0/auth0-react";
 import { lazy, Suspense } from "react";
 import { RouterProvider } from "react-router-dom";
 import { router } from "./app/router";
@@ -7,6 +6,7 @@ import { setAccessTokenProvider } from "./api";
 import { useTranslation } from "./i18n";
 import { AuthenticatedApp } from "./auth/AuthenticatedApp";
 import { AuthScreen } from "./auth/AuthScreen";
+import { restoreAuthRedirectPath } from "./auth/auth-redirect";
 import {
   auth0Config,
   authorizationParams,
@@ -41,8 +41,7 @@ export default function App() {
       cacheLocation="localstorage"
       clientId={auth0Config.clientId}
       domain={auth0Config.domain}
-      onRedirectCallback={restoreRedirectPath}
-      skipRedirectCallback
+      onRedirectCallback={restoreAuthRedirectPath}
       useRefreshTokens
     >
       <AuthenticatedApp />
@@ -59,8 +58,4 @@ function MissingAuth0Config() {
       detail={t("app.auth.config.detail", { missing })}
     />
   );
-}
-
-function restoreRedirectPath(appState?: AppState) {
-  window.history.replaceState({}, document.title, appState?.returnTo ?? window.location.pathname);
 }

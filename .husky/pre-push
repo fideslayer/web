@@ -1,14 +1,31 @@
 #!/usr/bin/env sh
 set -eu
 
+# Screenshot and build tooling require public Auth0 identifiers even in deterministic fixtures.
+export VITE_AUTH0_DOMAIN="${VITE_AUTH0_DOMAIN:-storybook.example.test}"
+export VITE_AUTH0_CLIENT_ID="${VITE_AUTH0_CLIENT_ID:-storybook-client}"
+export VITE_AUTH0_AUDIENCE="${VITE_AUTH0_AUDIENCE:-storybook-audience}"
+
 printf '%s\n' 'Running accessibility lint...'
 pnpm lint:a11y
+
+printf '%s\n' 'Running Knip dead-code analysis...'
+pnpm knip
+
+printf '%s\n' 'Running Prettier check for changed source files...'
+format_files=$(git diff --name-only --diff-filter=ACMR origin/main...HEAD -- '*.css' '*.js' '*.jsx' '*.ts' '*.tsx')
+if [ -n "$format_files" ]; then
+  printf '%s\n' "$format_files" | xargs pnpm exec prettier --check
+fi
 
 printf '%s\n' 'Running WCAG browser audit...'
 pnpm test:wcag
 
 printf '%s\n' 'Generating component screenshots in an isolated temporary output...'
 pnpm screenshots:components:validate
+
+printf '%s\n' 'Generating deterministic route screenshots...'
+pnpm screenshots:routes
 
 printf '%s\n' 'Running i18n catalog validation...'
 pnpm validate:i18n

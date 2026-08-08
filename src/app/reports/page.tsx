@@ -20,14 +20,44 @@ export function ReportsPage() {
         <p className="eyebrow">{t("ui.workspaceReports.eyebrow")}</p>
         <h2>{t("ui.workspaceReports.title")}</h2>
         <p className="muted">{t("ui.workspaceReports.description")}</p>
-        <Link className="primary" to={APP_PATHS.newReport}>{t("ui.workspaceReports.create")}</Link>
+        <Link className="primary" to={APP_PATHS.newReport}>
+          {t("ui.workspaceReports.create")}
+        </Link>
       </div>
-      {reports.length ? <ul className="report-registry-list">
-        {reports.map((report) => <li key={report.id}>
-          <div><strong>{report.name}</strong><p>{report.description || t("ui.workspaceReports.noDescription")}</p></div>
-          <div><Link to={APP_PATHS.report(report.id)}>{t("ui.workspaceReports.edit")}</Link><button type="button" onClick={() => { void remove(report.id); }}>{t("ui.workspaceReports.delete")}</button></div>
-        </li>)}
-      </ul> : <p className="empty">{t("ui.workspaceReports.empty")}</p>}
+      {reports.length ? (
+        <ul className="report-registry-list">
+          {reports.map((report) => (
+            <li key={report.id}>
+              <div>
+                <strong>{report.name}</strong>
+                <p>
+                  {report.description || t("ui.workspaceReports.noDescription")}
+                </p>
+              </div>
+              <div>
+                <Link to={APP_PATHS.report(report.id)}>
+                  {t("ui.workspaceReports.edit")}
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => {
+                    void remove(report.id);
+                  }}
+                >
+                  {t("ui.workspaceReports.delete")}
+                </button>
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div className="empty">
+          <p>{t("ui.workspaceReports.empty")}</p>
+          <Link className="primary" to={APP_PATHS.newReport}>
+            {t("ui.workspaceReports.create")}
+          </Link>
+        </div>
+      )}
     </section>
   );
 }

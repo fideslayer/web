@@ -226,6 +226,7 @@ async function main() {
         console.log(`capturing ${route.path} -> ${route.output}`);
       }
       await page.goto(`${baseUrl}${route.path}`, { waitUntil: "networkidle" });
+      await page.addStyleTag({ content: "cpk-web-inspector { display: none !important; }" });
       await page.waitForTimeout(500);
       const bodyText = await page.locator("body").innerText();
       if (bodyText.includes("Failed to fetch") || bodyText.includes("Cannot read properties")) {

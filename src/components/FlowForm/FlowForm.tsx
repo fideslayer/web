@@ -2,19 +2,18 @@ import { useState } from "react";
 import { api } from "../../api";
 import type { Flow } from "../../api";
 import { useTranslation } from "../../i18n";
+import { DEFAULT_WORKSPACE_ID } from "../../workspaceReports";
 import { FidesButton } from "../FidesButton/FidesButton";
-import { ReportTemplateEditor } from "../ReportTemplateEditor/ReportTemplateEditor";
-import { reportBlocksToTemplate, type ReportTemplateBlock } from "../ReportTemplateEditor/reportTemplate";
 
 export function FlowForm({ onCreated }: { onCreated: (flow: Flow) => Promise<void> | void }) {
   const { t } = useTranslation();
   const [name, setName] = useState("");
   const [systemId, setSystemId] = useState("");
-  const [workspaceId, setWorkspaceId] = useState("");
+
   const [goal, setGoal] = useState("");
   const [authHint, setAuthHint] = useState("");
   const [agentCount, setAgentCount] = useState("2");
-  const [reportBlocks, setReportBlocks] = useState<ReportTemplateBlock[]>([]);
+
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -27,21 +26,21 @@ export function FlowForm({ onCreated }: { onCreated: (flow: Flow) => Promise<voi
         try {
           const flow = await api.createFlow({
             system_id: systemId,
-            workspace_id: workspaceId,
+            workspace_id: DEFAULT_WORKSPACE_ID,
             name: name || goal.slice(0, 40),
             site_url: "",
             goal,
             auth_hint: authHint || null,
             agent_count: parseAgentCount(agentCount, t),
-            report_template: reportBlocksToTemplate(reportBlocks),
+
           });
           setName("");
           setSystemId("");
-          setWorkspaceId("");
+
           setGoal("");
           setAuthHint("");
           setAgentCount("2");
-          setReportBlocks([]);
+
           await onCreated(flow);
         } catch (err) {
           setError(String(err));
@@ -52,7 +51,7 @@ export function FlowForm({ onCreated }: { onCreated: (flow: Flow) => Promise<voi
     >
       <h2>{t("ui.flow.new")}</h2>
       <input placeholder={t("ui.flow.systemId")} required value={systemId} onChange={(e) => setSystemId(e.target.value)} />
-      <input placeholder="Workspace ID" required value={workspaceId} onChange={(e) => setWorkspaceId(e.target.value)} />
+
       <input placeholder={t("ui.flow.nameOptional")} value={name} onChange={(e) => setName(e.target.value)} />
       <textarea
         placeholder={t("ui.flow.goalPlaceholder")}
@@ -74,11 +73,7 @@ export function FlowForm({ onCreated }: { onCreated: (flow: Flow) => Promise<voi
         value={agentCount}
         onChange={(e) => setAgentCount(e.target.value)}
       />
-      <div className="flow-report-template">
-        <strong>{t("ui.flow.reportTemplate")}</strong>
-        <p className="muted">{t("ui.flow.reportTemplateDescription")}</p>
-        <ReportTemplateEditor blocks={reportBlocks} onChange={setReportBlocks} />
-      </div>
+
       {error && <div className="error">{error}</div>}
       <FidesButton loading={busy} type="submit">
         {busy ? t("ui.flow.creating") : t("ui.flow.create")}

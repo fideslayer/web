@@ -11,6 +11,7 @@
     "generate:manager-client": "openapi-typescript http://127.0.0.1:5790/api-docs/openapi.json -o src/generated/runtime-agent-manager.ts",
     "preview": "vite preview",
     "lint": "eslint .",
+    "knip": "VITE_DEV_AUTH_BYPASS=true knip",
     "lint:responsive": "stylelint \"src/**/*.css\"",
     "lint:a11y": "eslint --config eslint.a11y.config.js src",
     "storybook": "storybook dev -p 6006",
@@ -23,6 +24,7 @@
     "test:wcag": "node scripts/route-screenshots.mjs --a11y",
     "test:routes": "node --test scripts/app-routing-structure.test.mjs",
     "test:auth0": "node --test scripts/auth0-integration.test.mjs",
+    "test:agent-runtime": "node --test scripts/agent-runtime-contract.test.mjs",
     "test:error-boundary": "node --test scripts/error-boundary.test.mjs",
     "test:screenshot-policy": "node --test scripts/component-screenshot-policy.test.mjs",
     "smoke:mobile-overflow": "node scripts/mobile-overflow-smoke.mjs",
@@ -37,7 +39,6 @@
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
     "@mantine/core": "^8.3.18",
-    "auth0-js": "9.32.0",
     "lucide-react": "^0.542.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
@@ -51,7 +52,6 @@
     "@size-limit/file": "^12.0.0",
     "@storybook/addon-docs": "10.5.4",
     "@storybook/react-vite": "10.5.4",
-    "@types/auth0-js": "^9.21.6",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@typescript-eslint/parser": "^8.66.0",
@@ -61,25 +61,21 @@
     "eslint-plugin-i18next": "^6.1.5",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "husky": "^9.1.7",
+    "knip": "^6.32.0",
     "lint-staged": "^15.5.2",
-    "openapi-fetch": "^0.17.0",
     "openapi-typescript": "^7.13.0",
     "playwright": "1.56.1",
+    "prettier": "^3.9.6",
     "size-limit": "^12.0.0",
     "storybook": "10.5.4",
+    "stylelint": "^17.14.1",
     "typescript": "^5.7.2",
-    "vite": "^6.0.5",
-    "stylelint": "^17.14.1"
+    "vite": "^6.0.5"
   },
   "size-limit": [
     {
       "path": "./dist/assets/app-*.js",
       "limit": "700 KB",
-      "brotli": false
-    },
-    {
-      "path": "./dist/assets/chunk-auth0*.js",
-      "limit": "200 KB",
       "brotli": false
     },
     {
