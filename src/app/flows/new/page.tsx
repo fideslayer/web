@@ -5,7 +5,7 @@ import { useAppState } from "../../state";
 import { useTranslation } from "../../../i18n";
 
 export function NewFlowPage() {
-  const { refresh } = useAppState();
+  const { refresh, selectedSystemId, systemRecords } = useAppState();
   const { t } = useTranslation();
   const navigate = useNavigate();
 
@@ -14,12 +14,19 @@ export function NewFlowPage() {
       <div className="page-header">
         <p className="eyebrow">{t("ui.flow.new")}</p>
         <h2>{t("ui.flow.new")}</h2>
-        <p className="muted">{t("ui.newRun.description")}</p>
       </div>
-      <FlowForm onCreated={async (flow) => {
-        await refresh();
-        void navigate(flow.system_id ? APP_PATHS.systemFlows(flow.system_id) : APP_PATHS.home);
-      }} />
+      <FlowForm
+        selectedSystemId={selectedSystemId}
+        systemRecords={systemRecords}
+        onCreated={async (flow) => {
+          await refresh();
+          void navigate(
+            flow.system_id
+              ? APP_PATHS.systemFlows(flow.system_id)
+              : APP_PATHS.home,
+          );
+        }}
+      />
     </section>
   );
 }

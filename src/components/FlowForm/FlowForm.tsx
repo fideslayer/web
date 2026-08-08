@@ -1,93 +1,114 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import type { FormEvent } from "react";
 import { api } from "../../api";
 import type { Flow } from "../../api";
 import { useTranslation } from "../../i18n";
-import { DEFAULT_WORKSPACE_ID } from "../../workspaceReports";
+import type { UserSystemRecord } from "../SettingsPage/systemPreferences";
 import { FidesButton } from "../FidesButton/FidesButton";
 
-export function FlowForm({ onCreated }: { onCreated: (flow: Flow) => Promise<void> | void }) {
+type FlowFormProperties = {
+  onCreated: (flow: Flow) => Promise<void> | void;
+  selectedSystemId?: string | null;
+  systemRecords: UserSystemRecord[];
+};
+
+export function FlowForm({
+  onCreated,
+  selectedSystemId,
+  systemRecords,
+}: FlowFormProperties) {
   const { t } = useTranslation();
-  const [name, setName] = useState("");
   const [systemId, setSystemId] = useState("");
-
   const [goal, setGoal] = useState("");
-  const [authHint, setAuthHint] = useState("");
-  const [agentCount, setAgentCount] = useState("2");
-
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  useEffect(() => {
+    setSystemId((current) => {
+      if (systemRecords.some((system) => system.id === current)) return current;
+      if (
+        selectedSystemId &&
+        systemRecords.some((system) => system.id === selectedSystemId)
+      )
+        return selectedSystemId;
+      return systemRecords[0]?.id ?? "";
+    });
+  }, [selectedSystemId, systemRecords]);
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setBusy(true);
+    setError(null);
+    try {
+      const flow = await api.createFlow({
+        system_id: systemId,
+        name: nameFromPrompt(goal),
+        site_url: "",
+        goal,
+      });
+      setGoal("");
+      await onCreated(flow);
+    } catch (error_) {
+      setError(error_ instanceof Error ? error_.message : String(error_));
+    } finally {
+      setBusy(false);
+    }
+  }
+
   return (
     <form
-      onSubmit={async (e) => {
-        e.preventDefault();
-        setBusy(true);
-        setError(null);
-        try {
-          const flow = await api.createFlow({
-            system_id: systemId,
-            workspace_id: DEFAULT_WORKSPACE_ID,
-            name: name || goal.slice(0, 40),
-            site_url: "",
-            goal,
-            auth_hint: authHint || null,
-            agent_count: parseAgentCount(agentCount, t),
-
-          });
-          setName("");
-          setSystemId("");
-
-          setGoal("");
-          setAuthHint("");
-          setAgentCount("2");
-
-          await onCreated(flow);
-        } catch (err) {
-          setError(String(err));
-        } finally {
-          setBusy(false);
-        }
+      onSubmit={(event) => {
+        void submit(event);
       }}
     >
       <h2>{t("ui.flow.new")}</h2>
-      <input placeholder={t("ui.flow.systemId")} required value={systemId} onChange={(e) => setSystemId(e.target.value)} />
+      <label htmlFor="flow-system">{t("ui.systemsOverview.system")}</label>
+      <select
+        id="flow-system"
+        required
+        value={systemId}
+        onChange={(event) => {
+          setSystemId(event.target.value);
+        }}
+      >
+        {systemRecords.map((system) => (
+          <option key={system.id} value={system.id}>
+            {system.name}
+          </option>
+        ))}
+      </select>
+      {systemRecords.length === 0 ? (
+        <p className="muted">{t("ui.systemsOverview.emptyDescription")}</p>
+      ) : null}
 
-      <input placeholder={t("ui.flow.nameOptional")} value={name} onChange={(e) => setName(e.target.value)} />
+      <label htmlFor="flow-prompt">{t("ui.coverage.goal")}</label>
       <textarea
+        id="flow-prompt"
         placeholder={t("ui.flow.goalPlaceholder")}
         value={goal}
         required
-        rows={3}
-        onChange={(e) => setGoal(e.target.value)}
-      />
-      <input
-        placeholder={t("ui.flow.authHintOptional")}
-        value={authHint}
-        onChange={(e) => setAuthHint(e.target.value)}
-      />
-      <input
-        max={3}
-        min={1}
-        placeholder={t("ui.flow.agentCount")}
-        type="number"
-        value={agentCount}
-        onChange={(e) => setAgentCount(e.target.value)}
+        rows={6}
+        onChange={(event) => {
+          setGoal(event.target.value);
+        }}
       />
 
-      {error && <div className="error">{error}</div>}
-      <FidesButton loading={busy} type="submit">
+      {error ? (
+        <div className="error" role="alert">
+          {error}
+        </div>
+      ) : null}
+      <FidesButton
+        disabled={busy || systemRecords.length === 0}
+        loading={busy}
+        type="submit"
+      >
         {busy ? t("ui.flow.creating") : t("ui.flow.create")}
       </FidesButton>
     </form>
   );
 }
 
-function parseAgentCount(value: string, translate: (key: "ui.flow.agentCountError") => string): number | null {
-  const trimmed = value.trim();
-  if (!trimmed) return null;
-  const parsed = Number(trimmed);
-  if (!Number.isInteger(parsed) || parsed < 1 || parsed > 3) {
-    throw new Error(translate("ui.flow.agentCountError"));
-  }
-  return parsed;
+function nameFromPrompt(prompt: string) {
+  return prompt.trim().slice(0, 40);
 }
