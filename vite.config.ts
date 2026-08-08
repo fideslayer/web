@@ -12,6 +12,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
   const missing = requiredAuth0Env.filter((key) => !env[key]?.trim());
   const apiOrigin = env.VITE_API_ORIGIN || "http://127.0.0.1:8877";
+  const otlpOrigin = env.VITE_OTEL_COLLECTOR_ORIGIN || "http://127.0.0.1:4318";
 
   if (missing.length > 0 && env.VITE_DEV_AUTH_BYPASS !== "true") {
     throw new Error(`Missing required Auth0 env vars: ${missing.join(", ")}`);
@@ -36,6 +37,7 @@ export default defineConfig(({ mode }) => {
         },
         "/api": apiOrigin,
         "/artifacts": apiOrigin,
+        "/v1/traces": otlpOrigin,
       },
     },
     server: {
@@ -53,6 +55,7 @@ export default defineConfig(({ mode }) => {
         },
         "/api": apiOrigin,
         "/artifacts": apiOrigin,
+        "/v1/traces": otlpOrigin,
       },
     },
   };
