@@ -27,7 +27,7 @@ export function ReportsPage() {
           <div><strong>{report.name}</strong><p>{report.description || t("ui.workspaceReports.noDescription")}</p></div>
           <div><Link to={APP_PATHS.report(report.id)}>{t("ui.workspaceReports.edit")}</Link><button type="button" onClick={() => { void remove(report.id); }}>{t("ui.workspaceReports.delete")}</button></div>
         </li>)}
-      </ul> : <p className="empty">{t("ui.workspaceReports.empty")}</p>}
+      </ul> : <div className="empty"><p>{t("ui.workspaceReports.empty")}</p><Link className="primary" to={APP_PATHS.newReport}>{t("ui.workspaceReports.create")}</Link></div>}
     </section>
   );
 }
