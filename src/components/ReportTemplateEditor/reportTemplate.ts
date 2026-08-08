@@ -36,6 +36,24 @@ export function reportBlocksToTemplate(blocks: ReportTemplateBlock[]): Record<st
   };
 }
 
+export function reportBlocksFromTemplate(template: Record<string, unknown>): ReportTemplateBlock[] {
+  const blocks = template.blocks;
+  if (!Array.isArray(blocks)) return [];
+  return blocks.flatMap((block, index) => {
+    if (!block || typeof block !== "object") return [];
+    const value = block as Record<string, unknown>;
+    if (value.type !== "section" && value.type !== "question" && value.type !== "evidence") return [];
+    return [{
+      id: typeof value.id === "string" ? value.id : `${value.type}_${index + 1}`,
+      type: value.type,
+      title: typeof value.title === "string" ? value.title : "",
+      prompt: typeof value.prompt === "string" ? value.prompt : "",
+      answerType: value.answer_type === "boolean" || value.answer_type === "rating" ? value.answer_type : "narrative",
+      required: typeof value.required === "boolean" ? value.required : value.type !== "section",
+    }];
+  });
+}
+
 export function normalizeReportBlocks(blocks: ReportTemplateBlock[]): ReportTemplateBlock[] {
   return blocks
     .map((block) => ({

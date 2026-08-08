@@ -4,6 +4,15 @@ set -eu
 printf '%s\n' 'Running accessibility lint...'
 pnpm lint:a11y
 
+printf '%s\n' 'Running Knip dead-code analysis...'
+pnpm knip
+
+printf '%s\n' 'Running Prettier check for changed source files...'
+format_files=$(git diff --name-only --diff-filter=ACMR origin/main...HEAD -- '*.css' '*.js' '*.jsx' '*.ts' '*.tsx')
+if [ -n "$format_files" ]; then
+  printf '%s\n' "$format_files" | xargs pnpm exec prettier --check
+fi
+
 printf '%s\n' 'Running WCAG browser audit...'
 pnpm test:wcag
 

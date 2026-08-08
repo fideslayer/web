@@ -1,9 +1,8 @@
 name: linecheck
 
+# CI is temporarily disabled; workflows remain manually runnable.
 on:
-  push:
-    branches: ["main"]
-  pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: write

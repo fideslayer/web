@@ -1,27 +1,25 @@
-import { RunSetupPage } from "../../../components/RunSetupPage";
+import { useNavigate } from "react-router-dom";
+import { FlowForm } from "../../../components/FlowForm/FlowForm";
 import { APP_PATHS } from "../../paths";
 import { useAppState } from "../../state";
-import { useNavigate } from "react-router-dom";
 import { useTranslation } from "../../../i18n";
 
 export function NewFlowPage() {
-  const { flows, refresh } = useAppState();
+  const { refresh } = useAppState();
   const { t } = useTranslation();
   const navigate = useNavigate();
+
   return (
     <section className="new-flow-page">
       <div className="page-header">
-        <p className="eyebrow">{t("ui.newRun.eyebrow")}</p>
-        <h2>{t("ui.newRun.title")}</h2>
+        <p className="eyebrow">{t("ui.flow.new")}</p>
+        <h2>{t("ui.flow.new")}</h2>
         <p className="muted">{t("ui.newRun.description")}</p>
       </div>
-      <RunSetupPage
-        existingFlows={flows}
-        onStarted={async () => {
-          await refresh();
-          void navigate(APP_PATHS.releaseReview);
-        }}
-      />
+      <FlowForm onCreated={async (flow) => {
+        await refresh();
+        void navigate(flow.system_id ? APP_PATHS.systemFlows(flow.system_id) : APP_PATHS.home);
+      }} />
     </section>
   );
 }
