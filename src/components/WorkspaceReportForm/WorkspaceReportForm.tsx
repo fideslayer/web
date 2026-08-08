@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import type { WorkspaceReport } from "../../api";
+import { useTranslation } from "../../i18n";
 import { FidesButton } from "../FidesButton/FidesButton";
 import { ReportTemplateEditor } from "../ReportTemplateEditor/ReportTemplateEditor";
 import { reportBlocksFromTemplate, reportBlocksToTemplate } from "../ReportTemplateEditor/reportTemplate";
@@ -11,6 +12,7 @@ export interface WorkspaceReportFormProps {
 }
 
 export function WorkspaceReportForm({ initialReport, onSave }: WorkspaceReportFormProps) {
+  const { t } = useTranslation();
   const [name, setName] = useState(initialReport?.name ?? "");
   const [description, setDescription] = useState(initialReport?.description ?? "");
   const [blocks, setBlocks] = useState<ReportTemplateBlock[]>(() => initialReport ? reportBlocksFromTemplate(initialReport.template) : []);
@@ -41,20 +43,20 @@ export function WorkspaceReportForm({ initialReport, onSave }: WorkspaceReportFo
       }
     }}>
       <label>
-        <span>Report name</span>
+        <span>{t("ui.workspaceReports.form.name")}</span>
         <input required value={name} onChange={(event) => setName(event.target.value)} />
       </label>
       <label>
-        <span>Description</span>
+        <span>{t("ui.workspaceReports.form.description")}</span>
         <textarea rows={3} value={description} onChange={(event) => setDescription(event.target.value)} />
       </label>
       <section>
-        <h2>Report template</h2>
-        <p className="muted">Add the questions and evidence requirements this reusable report should collect.</p>
+        <h2>{t("ui.workspaceReports.form.template")}</h2>
+        <p className="muted">{t("ui.workspaceReports.form.templateDescription")}</p>
         <ReportTemplateEditor blocks={blocks} onChange={setBlocks} />
       </section>
       {error ? <p className="error" role="alert">{error}</p> : null}
-      <FidesButton loading={busy} type="submit">{busy ? "Saving report…" : "Save report"}</FidesButton>
+      <FidesButton loading={busy} type="submit">{busy ? t("ui.workspaceReports.form.saving") : t("ui.workspaceReports.form.save")}</FidesButton>
     </form>
   );
 }
