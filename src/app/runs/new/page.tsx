@@ -10,7 +10,10 @@ export function NewRunPage() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const reportId = searchParams.get("report");
-  const initialReportIds = reportId && reports.some((report) => report.id === reportId) ? [reportId] : [];
+  const initialReportIds =
+    reportId && reports.some((report) => report.id === reportId)
+      ? [reportId]
+      : [];
 
   return (
     <section className="new-run-page">
