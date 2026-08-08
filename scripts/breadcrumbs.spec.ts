@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { createNavbarBreadcrumbs } from "./breadcrumbs.mjs";
+import { createNavbarBreadcrumbs } from "../src/app/breadcrumbs";
 
 const paths = {
   home: "/",
-  system: (systemId) => `/systems/${systemId}`,
+  system: (systemId: string) => `/systems/${systemId}`,
 };
 
 const labels = {

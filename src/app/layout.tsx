@@ -9,7 +9,7 @@ import { ProfileMenu } from "../components/ProfileMenu/ProfileMenu";
 import { SystemCreateModal, type SystemCreateDraft } from "../components/SettingsPage/SystemCreateModal";
 import { AppStateProvider, useAppState } from "./state";
 import { APP_PATHS } from "./paths";
-import { createNavbarBreadcrumbs } from "./breadcrumbs.mjs";
+import { createNavbarBreadcrumbs } from "./breadcrumbs";
 
 const emptySystemDraft: SystemCreateDraft = { systemName: "" };
 

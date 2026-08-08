@@ -133,10 +133,10 @@ test("systems are managed as first-class cards with child environments", () => {
 
 test("System-scoped pages show an accessible navbar breadcrumb hierarchy", () => {
   const layout = read("app/layout.tsx");
-  const breadcrumbSpec = read("app/breadcrumbs.spec.mjs");
-  const breadcrumbs = read("app/breadcrumbs.mjs");
-  assertFile("app/breadcrumbs.mjs");
-  assertFile("app/breadcrumbs.spec.mjs");
+  const breadcrumbSpec = read("../scripts/breadcrumbs.spec.ts");
+  const breadcrumbs = read("app/breadcrumbs.ts");
+  assertFile("app/breadcrumbs.ts");
+  assertFile("../scripts/breadcrumbs.spec.ts");
   assert.match(layout, /import \{ Anchor, Breadcrumbs \} from "@mantine\/core";/, "navbar breadcrumbs should use Mantine components");
   assert.match(layout, /<Breadcrumbs[\s\S]*aria-label=/, "navbar should expose the breadcrumb landmark");
   assert.match(breadcrumbs, /paths\.home/, "breadcrumb factory should link back to the workspace");
