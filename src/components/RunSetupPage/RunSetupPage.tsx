@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { api } from "../../api";
 import type { Flow } from "../../api";
+import { useTranslation } from "../../i18n";
 import { FlowGoalSetup } from "./FlowGoalSetup";
 import { ReportContractSetup } from "./ReportContractSetup";
 import { IntegratedEnvironmentSetup } from "./IntegratedEnvironmentSetup";
@@ -12,15 +13,14 @@ import { loadEnvironmentPrompts } from "./environmentPreferences";
 import { SetupStepper, WizardControls, clampStep, setupReadiness, setupSteps } from "./runSetupSteps";
 import type { SetupStepKey } from "./runSetupSteps";
 import "./run-setup.css";
-import { useTranslation } from "../../i18n";
 
-interface Props {
+interface Properties {
   activeStepIndex?: number;
   initialState?: RunSetupState;
   onCreated: (flow: Flow) => Promise<void> | void;
 }
 
-export function RunSetupPage({ activeStepIndex = 0, initialState, onCreated }: Props) {
+export function RunSetupPage({ activeStepIndex = 0, initialState, onCreated }: Properties) {
   const { t } = useTranslation();
   const [state, setState] = useState<RunSetupState>(() => initialState ?? createInitialRunSetup());
   const includeSystemStep = systemNames(state).length > 1;
@@ -38,11 +38,11 @@ export function RunSetupPage({ activeStepIndex = 0, initialState, onCreated }: P
     let active = true;
     loadEnvironmentPrompts().then((environments) => {
       if (active) setState((current) => ({ ...current, selectedSystemName: systemName(environments[0]), selectedEnvironment: environments[0]?.id ?? "", environments }));
-    }).catch(() => undefined);
+    }).catch(() => {});
     return () => { active = false; };
   }, [initialState]);
 
-  const update = (patch: Partial<RunSetupState>) => setState((current) => ({ ...current, ...patch }));
+  const update = (patch: Partial<RunSetupState>) => { setState((current) => ({ ...current, ...patch })); };
   const submit = async () => {
     setBusy(true); setError(null);
     try {
@@ -67,10 +67,17 @@ export function RunSetupPage({ activeStepIndex = 0, initialState, onCreated }: P
 }
 function renderStep(key: SetupStepKey, state: RunSetupState, onChange: (patch: Partial<RunSetupState>) => void) {
   switch (key) {
-    case "environment": return <IntegratedEnvironmentSetup state={state} onChange={onChange} />;
-    case "mission": return <FlowGoalSetup state={state} onChange={onChange} />;
-    case "report": return <ReportContractSetup state={state} onChange={onChange} />;
-    case "review": return <ReviewStep />;
+    case "environment": { return <IntegratedEnvironmentSetup state={state} onChange={onChange} />;
+    }
+
+    case "mission": { return <FlowGoalSetup state={state} onChange={onChange} />;
+    }
+
+    case "report": { return <ReportContractSetup state={state} onChange={onChange} />;
+    }
+
+    case "review": { return <ReviewStep />;
+    }
   }
 }
 function ReviewStep() { const { t } = useTranslation(); return <div className="setup-card review-step"><p className="eyebrow">Review</p><h2>{t("wf.setup.reviewStart")}</h2><p>Save this Flow. Run it later from a Validation.</p></div>; }

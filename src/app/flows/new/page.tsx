@@ -1,7 +1,7 @@
+import { useNavigate } from "react-router-dom";
 import { RunSetupPage } from "../../../components/RunSetupPage";
 import { APP_PATHS } from "../../paths";
 import { useAppState } from "../../state";
-import { useNavigate } from "react-router-dom";
 import { useTranslation } from "../../../i18n";
 export function NewFlowPage() {
   const { refresh } = useAppState(); const { t } = useTranslation(); const navigate = useNavigate();
