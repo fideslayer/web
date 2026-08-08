@@ -1,0 +1,4 @@
+.user-facing-agent-chat [data-testid="copilot-assistant-message"] {
+  background: var(--panel) !important;
+  color: var(--text);
+}
