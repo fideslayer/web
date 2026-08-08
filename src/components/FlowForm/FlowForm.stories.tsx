@@ -9,8 +9,20 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Empty: Story = {
+export const Ready: Story = {
   args: {
     onCreated: () => undefined,
+    selectedSystemId: "Storefront",
+    systemRecords: [
+      { id: "Storefront", name: "Storefront" },
+      { id: "Help center", name: "Help center" },
+    ],
+  },
+};
+
+export const NoSystems: Story = {
+  args: {
+    onCreated: () => undefined,
+    systemRecords: [],
   },
 };
