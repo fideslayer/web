@@ -40,8 +40,6 @@ function AppShell() {
   const isSettingsPage = Boolean(useMatch(APP_PATHS.settings));
   const isUserSettingsPage = Boolean(useMatch(APP_PATHS.userSettings));
   const isEnvironmentsPage = Boolean(useMatch(APP_PATHS.environments));
-  const isReleaseReviewPage = Boolean(useMatch(APP_PATHS.releaseReview));
-  const isConfidenceSpeedometerPage = Boolean(useMatch(APP_PATHS.confidenceSpeedometer));
   const isSchedulesPage = Boolean(useMatch("/systems/:systemId/schedules"));
   const isAssistantPage = Boolean(useMatch(APP_PATHS.assistant));
   const { t } = useTranslation();
@@ -84,8 +82,6 @@ function AppShell() {
               <Link to={APP_PATHS.systemSchedules(activeSystemId)} className={`settings-link ${isSchedulesPage ? "active" : ""}`}>{t("app.layout.systemScheduling")}</Link>
             </>
           ) : null}
-          <Link to={APP_PATHS.releaseReview} className={`settings-link ${isReleaseReviewPage ? "active" : ""}`}>{t("app.layout.validationReview")}</Link>
-          <Link to={APP_PATHS.confidenceSpeedometer} className={`settings-link ${isConfidenceSpeedometerPage ? "active" : ""}`}>{t("app.layout.confidenceSpeedometer")}</Link>
         </div>
         <CreateMenu
           exportWorkspace={exportWorkspace}
