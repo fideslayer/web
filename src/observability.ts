@@ -9,9 +9,9 @@ import {
   BatchSpanProcessor,
   WebTracerProvider,
 } from "@opentelemetry/sdk-trace-web";
+import { clientEnv, viteMode } from "./env";
 
-const endpoint =
-  import.meta.env.VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT?.trim();
+const endpoint = clientEnv.VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT;
 
 function traceEndpoint(value: string): string {
   return new URL(value, window.location.origin).toString();
@@ -24,8 +24,8 @@ export function initializeBrowserTelemetry(): void {
   const provider = new WebTracerProvider({
     resource: resourceFromAttributes({
       "service.name": "fideslayer-web",
-      "service.version": import.meta.env.VITE_APP_VERSION ?? "development",
-      "deployment.environment.name": import.meta.env.MODE,
+      "service.version": clientEnv.VITE_APP_VERSION ?? "development",
+      "deployment.environment.name": viteMode,
     }),
     spanProcessors: [
       new BatchSpanProcessor(

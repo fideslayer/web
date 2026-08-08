@@ -3,7 +3,7 @@ import "@copilotkit/react-core/v2/styles.css";
 import { AgentScreenshotFixture } from "./AgentScreenshotFixture";
 import { UserFacingAgentShell } from "./UserFacingAgentShell";
 
-const screenshotMode = import.meta.env.VITE_SCREENSHOT_MODE === "true";
+import { screenshotMode } from "../env";
 
 export function UserFacingAgent() {
   return (
