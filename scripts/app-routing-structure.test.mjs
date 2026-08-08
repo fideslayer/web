@@ -331,6 +331,14 @@ test("new Flow, Report, and Run have independent creation routes", () => {
   assert.match(runSetup, /startValidationRuns/, "Run setup should own Validation start behavior");
 });
 
+test("Flow creation does not define workspace Report content", () => {
+  const flowForm = read("components/FlowForm/FlowForm.tsx");
+  const newReport = read("app/reports/new/page.tsx");
+  assert.doesNotMatch(flowForm, /ReportTemplateEditor|reportBlocks|report_template/, "Flow creation should not own Report definition fields");
+  assert.match(newReport, /WorkspaceReportForm/, "the dedicated Report page should render the Report editor");
+  assert.match(newReport, /createWorkspaceReport/, "the dedicated Report page should persist the Report");
+});
+
 test("run setup keeps environment prompts and flow auth configuration out of the System step", () => {
   const systemSetup = read("components/RunSetupPage/IntegratedEnvironmentSetup.tsx");
   const flowSetup = read("components/RunSetupPage/FlowGoalSetup.tsx");
