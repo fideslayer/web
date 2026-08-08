@@ -50,8 +50,8 @@ export function CreateMenu({ defaultOpened = false, newFlowPath, newReportPath, 
   return (
     <Menu defaultOpened={defaultOpened} onChange={(opened) => { if (opened) setTransferError(null); }} position="bottom-end" shadow="md" width={220}>
       <Menu.Target>
-        <Button leftSection={<Plus aria-hidden="true" size={16} />} radius="xl" size="sm">
-          {t("app.layout.create")}
+        <Button aria-label={t("app.layout.create")} p={8} radius="xl" size="sm">
+          <Plus aria-hidden="true" size={16} />
         </Button>
       </Menu.Target>
       <Menu.Dropdown aria-label={t("app.layout.createMenuAria")}>
