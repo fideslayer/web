@@ -19,8 +19,13 @@ export function AgentRuntimeProvider({
 
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 1500);
-    void fetch(`${agentRuntimeUrl}/info`, {
-      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    void fetch(agentRuntimeUrl, {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        ...(token ? { Authorization: ["Bearer", token].join(" ") } : {}),
+      },
+      body: JSON.stringify({ method: "info" }),
       signal: controller.signal,
     })
       .then((response) => setAvailable(response.ok))

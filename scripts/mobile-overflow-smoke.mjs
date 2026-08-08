@@ -125,7 +125,7 @@ try {
   }, screenshotTheme);
   await page.route("**/api/**", async (route) => {
     const path = new URL(route.request().url()).pathname;
-    if (path === "/api/copilotkit/info") {
+    if (path === "/api/copilotkit") {
       await route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ available: false }) });
       return;
     }
