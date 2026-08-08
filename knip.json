@@ -10,6 +10,7 @@
     "src/components/RunSetupPage/FlowBundleSetup.tsx": ["files"],
     "src/components/RunSetupPage/SetupHelp.tsx": ["exports"],
     "src/components/RunSetupPage/runEnvironment.ts": ["exports"],
-    "src/components/RunSetupPage/runSetupValidation.ts": ["files"]
+    "src/components/RunSetupPage/runSetupValidation.ts": ["files"],
+    "public/runtime-config.js": ["files"]
   }
 }

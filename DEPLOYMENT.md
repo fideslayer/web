@@ -3,6 +3,15 @@
 The product Web App is a standalone service. It is not part of the landing
 site's Cloudflare Pages deployment.
 
+The static Cloudflare Pages delivery path is defined in
+`.github/workflows/cloudflare-pages.yml`: `main` deploys the production Pages
+project and `staging` deploys the stable staging project. It deploys the exact
+artifact validated by its preceding build job. The environment supplies public
+Vite configuration and `PAGES_API_BASE_URL` are environment-scoped GitHub
+variables; the API URL is serialized into the deployed runtime config rather
+than baked into the common build. The Cloudflare token is a least-privilege
+secret; the API, Auth0, and agent runtime remain separate services.
+
 ## Image contract
 
 The image is built from this repository and serves the Vite output with nginx on
