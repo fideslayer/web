@@ -1,6 +1,11 @@
 #!/usr/bin/env sh
 set -eu
 
+# Screenshot and build tooling require public Auth0 identifiers even in deterministic fixtures.
+export VITE_AUTH0_DOMAIN="${VITE_AUTH0_DOMAIN:-storybook.example.test}"
+export VITE_AUTH0_CLIENT_ID="${VITE_AUTH0_CLIENT_ID:-storybook-client}"
+export VITE_AUTH0_AUDIENCE="${VITE_AUTH0_AUDIENCE:-storybook-audience}"
+
 printf '%s\n' 'Running accessibility lint...'
 pnpm lint:a11y
 
@@ -18,6 +23,9 @@ pnpm test:wcag
 
 printf '%s\n' 'Generating component screenshots in an isolated temporary output...'
 pnpm screenshots:components:validate
+
+printf '%s\n' 'Generating deterministic route screenshots...'
+pnpm screenshots:routes
 
 printf '%s\n' 'Running i18n catalog validation...'
 pnpm validate:i18n

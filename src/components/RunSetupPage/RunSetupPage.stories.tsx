@@ -2,20 +2,59 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { RunSetupPage } from "./RunSetupPage";
 import { initialRunSetup } from "./runSetup";
 
-const meta = { title: "Components/RunSetupPage", component: RunSetupPage } satisfies Meta<typeof RunSetupPage>;
+const meta = {
+  title: "Components/RunSetupPage",
+  component: RunSetupPage,
+} satisfies Meta<typeof RunSetupPage>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 const flows = [
-  { id: "flow-export", system_id: "Product web app", name: "Export evidence", site_url: "https://stg.example.test", goal: "Confirm exports", auth_hint: null, success_hint: null, report_template: null, agent_count: 1, agent_roles: null, created_at: "2026-08-01T00:00:00Z" },
+  {
+    id: "flow-export",
+    system_id: "Product web app",
+    name: "Export evidence",
+    site_url: "https://stg.example.test",
+    goal: "Confirm exports",
+    auth_hint: null,
+    success_hint: null,
+    report_template: null,
+    agent_count: 1,
+    agent_roles: null,
+    created_at: "2026-08-01T00:00:00Z",
+  },
 ];
-const reports = [{ id: "report-release", workspace_id: "workspace-guidde", name: "Release readiness", description: "Required evidence", template: { blocks: [] }, created_at: "2026-08-08T00:00:00Z", updated_at: "2026-08-08T00:00:00Z" }];
+const reports = [
+  {
+    id: "report-release",
+    workspace_id: "workspace-guidde",
+    name: "Release readiness",
+    description: "Required evidence",
+    template: { blocks: [] },
+    created_at: "2026-08-08T00:00:00Z",
+    updated_at: "2026-08-08T00:00:00Z",
+  },
+];
 
 export const Default: Story = {
   args: {
     existingFlows: flows,
     existingReports: reports,
-    initialState: { ...initialRunSetup, selectedExistingFlowIds: ["flow-export"], selectedReportIds: ["report-release"] },
+    initialState: {
+      ...initialRunSetup,
+      selectedExistingFlowIds: ["flow-export"],
+      selectedReportIds: ["report-release"],
+    },
+    onStarted: () => undefined,
+  },
+};
+
+export const ReportPreselected: Story = {
+  args: {
+    existingFlows: flows,
+    existingReports: reports,
+    initialState: initialRunSetup,
+    initialReportIds: ["report-release"],
     onStarted: () => undefined,
   },
 };

@@ -337,6 +337,25 @@ test("Flow creation does not define workspace Report content", () => {
   assert.match(newReport, /createWorkspaceReport/, "the dedicated Report page should persist the Report");
 });
 
+test("Report creation leads directly into a preselected Run", () => {
+  const reports = read("app/reports/page.tsx");
+  const newReport = read("app/reports/new/page.tsx");
+  const newRun = read("app/runs/new/page.tsx");
+  const runSetup = read("components/RunSetupPage/RunSetupPage.tsx");
+  assert.match(reports, /reports\.length \?/, "Reports page should distinguish the empty registry state");
+  assert.match(reports, /APP_PATHS\.newReport/, "Reports page should keep a direct Report creation route");
+  assert.match(newReport, /createdReport/, "creating a Report should retain the saved Report for the next action");
+  assert.match(newReport, /APP_PATHS\.newRun/, "Report completion should offer the dedicated Run route");
+  assert.match(newRun, /useSearchParams/, "Run creation should read a Report preselection from its URL");
+  assert.match(runSetup, /initialReportIds/, "Run setup should apply the Report preselection");
+});
+
+test("pre-push validates all screenshot suites", () => {
+  const prePush = read("../.husky/pre-push");
+  assert.match(prePush, /pnpm screenshots:components:validate/, "pre-push should validate component screenshots");
+  assert.match(prePush, /pnpm screenshots:routes/, "pre-push should regenerate deterministic route screenshots");
+});
+
 test("validation setup keeps Flow auth configuration out of the System step", () => {
   const systemSetup = read("components/RunSetupPage/IntegratedEnvironmentSetup.tsx");
   const runEnvironment = read("components/RunSetupPage/runEnvironment.ts");

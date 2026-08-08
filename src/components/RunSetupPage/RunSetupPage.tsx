@@ -26,13 +26,15 @@ export function RunSetupPage({
   activeStepIndex = 0,
   existingFlows = [],
   existingReports = [],
+  initialReportIds = [],
   initialState,
   onStarted,
 }: RunSetupPageProps) {
   const { t } = useTranslation();
-  const [state, setState] = useState<RunSetupState>(
-    () => initialState ?? createInitialRunSetup(),
-  );
+  const [state, setState] = useState<RunSetupState>(() => ({
+    ...(initialState ?? createInitialRunSetup()),
+    selectedReportIds: initialReportIds,
+  }));
   const includeSystemStep = systemNames(state).length > 1;
   const [activeStep, setActiveStep] = useState(() =>
     clampStep(activeStepIndex, includeSystemStep ? 5 : 4),
