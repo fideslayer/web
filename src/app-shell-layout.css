@@ -9,7 +9,7 @@
   height: 100dvh;
   max-width: 100vw;
 }
-.layout--assistant {
+.layout--full-width {
   grid-template-areas:
     "navbar navbar"
     "main main";

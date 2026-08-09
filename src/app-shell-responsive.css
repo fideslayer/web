@@ -10,7 +10,7 @@
     min-height: 100vh;
     min-height: 100dvh;
   }
-  .layout--assistant {
+  .layout--full-width {
     grid-template-areas:
       "navbar"
       "main";

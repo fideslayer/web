@@ -1,3 +1,5 @@
+import { useTranslation } from "../i18n";
+
 const SUGGESTED_PROMPTS = [
   "Where are my active Systems?",
   "Show me the latest Run review",
@@ -26,9 +28,14 @@ function sendAgentPrompt(prompt: string) {
 }
 
 export function AgentSuggestedPrompts() {
+  const { t } = useTranslation();
+
   return (
-    <div className="user-facing-agent-suggestions" aria-label="Suggested agent questions">
-      <p>Try asking</p>
+    <div
+      className="user-facing-agent-suggestions"
+      aria-label={t("agent.suggestions.aria")}
+    >
+      <p>{t("agent.suggestions.prompt")}</p>
       <div className="user-facing-agent-suggestion-list">
         {SUGGESTED_PROMPTS.map((prompt) => (
           <button

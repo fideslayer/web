@@ -65,3 +65,24 @@ ${languageToggle}`;
   assert.match(languageToggle, /onLocaleChange\("he"\)/, "language toggle should let users choose Hebrew");
   assert.doesNotMatch(surface, /api\.[a-zA-Z]*Language|\/language|\/locale/, "client language preference should not depend on server APIs yet");
 });
+
+test("agent, onboarding, and run setup labels use translated copy", () => {
+  const agentPrompts = read("agent/AgentSuggestedPrompts.tsx");
+  const onboarding = read("app/onboarding-page.tsx");
+  const runSetup = read("components/RunSetupPage/IntegratedEnvironmentSetup.tsx");
+  const agentTranslations = read("agentTranslations.ts");
+  const onboardingTranslations = read("onboardingTranslations.ts");
+  const workflowTranslations = read("workflowTranslations.ts");
+
+  assert.match(agentPrompts, /t\("agent\.suggestions\.aria"\)/, "agent suggestions should localize their accessible name");
+  assert.match(agentPrompts, /t\("agent\.suggestions\.prompt"\)/, "agent suggestions should localize their introductory label");
+  assert.match(agentTranslations, /"agent\.suggestions\.aria"/, "agent suggestion translations should exist");
+  assert.match(onboarding, /t\("onboarding\.guided\.label"\)/, "guided onboarding label should be localized");
+  assert.match(onboarding, /t\("onboarding\.manual\.label"\)/, "manual onboarding label should be localized");
+  assert.match(onboardingTranslations, /"onboarding\.guided\.label"/, "guided onboarding translation should exist");
+  assert.match(onboardingTranslations, /"onboarding\.manual\.label"/, "manual onboarding translation should exist");
+  assert.match(runSetup, /t\("wf\.setup\.selectedSystem"\)/, "selected system label should be localized");
+  assert.match(runSetup, /t\("wf\.setup\.otherSystems"\)/, "other systems label should be localized");
+  assert.match(workflowTranslations, /"wf\.setup\.selectedSystem"/, "run setup translations should include the selected system label");
+  assert.match(workflowTranslations, /"wf\.setup\.otherSystems"/, "run setup translations should include the other systems label");
+});

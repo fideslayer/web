@@ -28,8 +28,9 @@ export function OnboardingPage() {
             <Sparkles size={24} strokeWidth={2} />
           </div>
           <div className="onboarding-choice-content">
-            {/* eslint-disable-next-line i18next/no-literal-string */}
-            <p className="onboarding-choice-label">01 · Guided</p>
+            <p className="onboarding-choice-label">
+              {t("onboarding.guided.label")}
+            </p>
             <h2>{t("onboarding.guided.title")}</h2>
             <p>{t("onboarding.guided.description")}</p>
             <Link
@@ -46,8 +47,9 @@ export function OnboardingPage() {
             <Settings2 size={24} strokeWidth={2} />
           </div>
           <div className="onboarding-choice-content">
-            {/* eslint-disable-next-line i18next/no-literal-string */}
-            <p className="onboarding-choice-label">02 · Manual</p>
+            <p className="onboarding-choice-label">
+              {t("onboarding.manual.label")}
+            </p>
             <h2>{t("onboarding.manual.title")}</h2>
             <p>{t("onboarding.manual.description")}</p>
             <Link className="onboarding-choice-action" to={APP_PATHS.newSystem}>

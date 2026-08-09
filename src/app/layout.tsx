@@ -1,6 +1,7 @@
 import { Link, Outlet, useMatch, useNavigate } from "react-router-dom";
 import placeholderIconUrl from "../assets/logos/fideslayer-placeholder.svg";
 import { ResizableAgentSidebar } from "../agent/resizable-agent-sidebar";
+import { useAgentRuntimeAvailable } from "../agent/agentRuntimeAvailability";
 import { useTranslation } from "../i18n";
 import { CreateMenu } from "../components/CreateMenu/CreateMenu";
 import { ProfileMenu } from "../components/ProfileMenu/ProfileMenu";
@@ -40,10 +41,12 @@ function AppShell() {
   );
   const isSchedulesPage = Boolean(useMatch("/systems/:systemId/schedules"));
   const isAssistantPage = Boolean(useMatch(APP_PATHS.assistant));
+  const agentRuntimeAvailable = useAgentRuntimeAvailable();
+  const isFullWidthLayout = isAssistantPage || !agentRuntimeAvailable;
   const { t } = useTranslation();
 
   return (
-    <div className={`layout ${isAssistantPage ? "layout--assistant" : ""}`}>
+    <div className={`layout ${isFullWidthLayout ? "layout--full-width" : ""}`}>
       <nav className="top-navbar">
         <Link
           to={APP_PATHS.home}

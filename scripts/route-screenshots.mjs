@@ -1,26 +1,47 @@
 #!/usr/bin/env node
-import { mkdirSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { spawn } from "node:child_process";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import pixelmatch from "pixelmatch";
+import { PNG } from "pngjs";
 import AxeBuilder from "@axe-core/playwright";
 
 const scriptPath = fileURLToPath(import.meta.url);
 const webRoot = resolve(dirname(scriptPath), "..");
 const runA11y = process.argv.includes("--a11y");
+const maxUnchangedScreenshotPixels = 50;
 
 const routes = [
   { path: "/", output: "src/app/screenshots/home.png" },
   { path: "/flows/new", output: "src/app/flows/new/screenshots/default.png" },
-  { path: "/systems/demo-system", output: "src/app/systems/[systemId]/screenshots/default.png" },
-  { path: "/systems/demo-system/schedules", output: "src/app/systems/[systemId]/schedules/screenshots/default.png" },
-  { path: "/runs/run-demo", output: "src/app/runs/[runId]/screenshots/default.png" },
+  {
+    path: "/systems/demo-system",
+    output: "src/app/systems/[systemId]/screenshots/default.png",
+  },
+  {
+    path: "/systems/demo-system/schedules",
+    output: "src/app/systems/[systemId]/schedules/screenshots/default.png",
+  },
+  {
+    path: "/runs/run-demo",
+    output: "src/app/runs/[runId]/screenshots/default.png",
+  },
   { path: "/settings", output: "src/app/settings/screenshots/default.png" },
-  { path: "/user-settings", output: "src/app/user-settings/screenshots/default.png" },
-  { path: "/systems/demo-system/environments", output: "src/app/environments/screenshots/default.png" },
-  { path: "/release-review", output: "src/app/release-review/screenshots/default.png" },
+  {
+    path: "/user-settings",
+    output: "src/app/user-settings/screenshots/default.png",
+  },
+  {
+    path: "/systems/demo-system/environments",
+    output: "src/app/environments/screenshots/default.png",
+  },
+  {
+    path: "/release-review",
+    output: "src/app/release-review/screenshots/default.png",
+  },
   { path: "/assistant", output: "src/app/assistant/screenshots/default.png" },
 ];
 
@@ -34,7 +55,14 @@ const fixtures = {
       goal: "Verify the checkout experience is ready for release.",
       auth_hint: "Use the demo account.",
       success_hint: "The confirmation page is visible.",
-      environments: { staging: { initial_prompt: "Open the checkout page and complete a test purchase.", site_url: "https://staging.example.test", system_name: "demo-system" } },
+      environments: {
+        staging: {
+          initial_prompt:
+            "Open the checkout page and complete a test purchase.",
+          site_url: "https://staging.example.test",
+          system_name: "demo-system",
+        },
+      },
       created_at: "2026-01-01T10:00:00Z",
     },
   ],
@@ -66,7 +94,15 @@ const fixtures = {
       flow_ids: ["flow-demo"],
       run_ids: ["run-demo"],
       status: "ready",
-      synthesis: { summary: "The release candidate is ready.", run_report_count: 1, flow_count: 1, conclusions: ["Checkout passed."], blockers: [], gaps: [], open_questions: [] },
+      synthesis: {
+        summary: "The release candidate is ready.",
+        run_report_count: 1,
+        flow_count: 1,
+        conclusions: ["Checkout passed."],
+        blockers: [],
+        gaps: [],
+        open_questions: [],
+      },
       created_at: "2026-01-01T10:05:00Z",
       updated_at: "2026-01-01T10:07:00Z",
     },
@@ -93,7 +129,11 @@ const fixtures = {
   ],
   environmentSettings: {
     environments: {
-      staging: { initial_prompt: "Open the checkout page and complete a test purchase.", site_url: "https://staging.example.test", system_name: "demo-system" },
+      staging: {
+        initial_prompt: "Open the checkout page and complete a test purchase.",
+        site_url: "https://staging.example.test",
+        system_name: "demo-system",
+      },
     },
   },
 };
@@ -103,15 +143,28 @@ async function startMockServer() {
     const url = new URL(request.url ?? "/", "http://127.0.0.1");
     const path = url.pathname.replace("/api/v1", "");
     let body = {};
-    if (url.pathname.endsWith("/info") && url.pathname.includes("/api/copilotkit")) body = { agents: { default: { description: "Screenshot agent", capabilities: {} } }, version: "screenshots", mode: "sse" };
+    if (
+      url.pathname.endsWith("/info") &&
+      url.pathname.includes("/api/copilotkit")
+    )
+      body = {
+        agents: {
+          default: { description: "Screenshot agent", capabilities: {} },
+        },
+        version: "screenshots",
+        mode: "sse",
+      };
     else if (path === "/flows") body = fixtures.flows;
     else if (path === "/runs") body = fixtures.runs;
     else if (path === "/validations") body = fixtures.validations;
-    else if (path === "/schedules" || path === "/systems/demo-system/schedules") body = fixtures.schedules;
-    else if (path === "/settings/environments") body = fixtures.environmentSettings;
+    else if (path === "/schedules" || path === "/systems/demo-system/schedules")
+      body = fixtures.schedules;
+    else if (path === "/settings/environments")
+      body = fixtures.environmentSettings;
     else if (path.match(/^\/systems\/[^/]+\/members$/)) body = [];
     else if (path === "/runs/run-demo/evidence") body = evidenceFixture();
-    else if (url.pathname.startsWith("/api/copilotkit")) body = { threadId: "screenshots" };
+    else if (url.pathname.startsWith("/api/copilotkit"))
+      body = { threadId: "screenshots" };
     response.writeHead(200, { "content-type": "application/json" });
     response.end(JSON.stringify(body));
   });
@@ -123,38 +176,116 @@ async function startMockServer() {
     });
   });
   const address = server.address();
-  if (address === null || typeof address === "string") throw new Error("Mock server did not expose a port");
+  if (address === null || typeof address === "string")
+    throw new Error("Mock server did not expose a port");
   return { server, port: address.port };
 }
 
 function evidenceFixture() {
   return {
-    run: fixtures.runs[0], logs: [], artifacts: [], artifact_summary: [], artifact_manifest: [], artifact_status: "ready", run_timeline: [], run_progress: [],
-    trace: { trace_status: "unavailable", trace_status_reason: null, remote_trace_export_status: "unavailable", remote_trace_export_status_reason: null, trace_correlation_status: "degraded", trace_correlation_status_reason: null, trace_id: null, traceparent: null, harness_job_id: null },
-    comparison: { verdict: "unchanged", current_run_id: "run-demo", baseline_run_id: null, comparison_key: { flow_id: "flow-demo", flow_version: "current", environment_key: "staging" }, baseline_selection: { strategy: "none", selected_completed_at: null, reason: null }, baseline_run: null, current_run: { run_id: "run-demo", status: "done", agent_result: 0.92, environment_key: "staging", completed_at: "2026-01-01T10:06:00Z" }, meaningful_changes: [], evidence_links: [], recommended_action: "no_action", comparison_status: "complete", reason: null },
-    parallelism: { agent_policy: { requested_agent_count: 1, effective_agent_count: 1, roles: [], parallelism_status: "single_agent", degraded_reason: null }, agent_outcomes: [], merge_notes: [], parallelism_status: "single_agent" },
-    parent_review: { verdict: "pass", recommended_action: "no_action", summary: "Ready for release.", agent_outcomes: [], merge_notes: [] },
-    adapter_status: { adapter_status: "not_applicable", namespace: null, job_name: null, job_status: "not_applicable", pod_status_summary: null, artifact_status: "not_applicable", last_transition_at: null, reason: null, message: null, diagnostic_refs: [] },
-    langsmith: null, manager: { current: null, last_result: null },
+    run: fixtures.runs[0],
+    logs: [],
+    artifacts: [],
+    artifact_summary: [],
+    artifact_manifest: [],
+    artifact_status: "ready",
+    run_timeline: [],
+    run_progress: [],
+    trace: {
+      trace_status: "unavailable",
+      trace_status_reason: null,
+      remote_trace_export_status: "unavailable",
+      remote_trace_export_status_reason: null,
+      trace_correlation_status: "degraded",
+      trace_correlation_status_reason: null,
+      trace_id: null,
+      traceparent: null,
+      harness_job_id: null,
+    },
+    comparison: {
+      verdict: "unchanged",
+      current_run_id: "run-demo",
+      baseline_run_id: null,
+      comparison_key: {
+        flow_id: "flow-demo",
+        flow_version: "current",
+        environment_key: "staging",
+      },
+      baseline_selection: {
+        strategy: "none",
+        selected_completed_at: null,
+        reason: null,
+      },
+      baseline_run: null,
+      current_run: {
+        run_id: "run-demo",
+        status: "done",
+        agent_result: 0.92,
+        environment_key: "staging",
+        completed_at: "2026-01-01T10:06:00Z",
+      },
+      meaningful_changes: [],
+      evidence_links: [],
+      recommended_action: "no_action",
+      comparison_status: "complete",
+      reason: null,
+    },
+    parallelism: {
+      agent_policy: {
+        requested_agent_count: 1,
+        effective_agent_count: 1,
+        roles: [],
+        parallelism_status: "single_agent",
+        degraded_reason: null,
+      },
+      agent_outcomes: [],
+      merge_notes: [],
+      parallelism_status: "single_agent",
+    },
+    parent_review: {
+      verdict: "pass",
+      recommended_action: "no_action",
+      summary: "Ready for release.",
+      agent_outcomes: [],
+      merge_notes: [],
+    },
+    adapter_status: {
+      adapter_status: "not_applicable",
+      namespace: null,
+      job_name: null,
+      job_status: "not_applicable",
+      pod_status_summary: null,
+      artifact_status: "not_applicable",
+      last_transition_at: null,
+      reason: null,
+      message: null,
+      diagnostic_refs: [],
+    },
+    langsmith: null,
+    manager: { current: null, last_result: null },
   };
 }
 
 function startVite(vitePort, apiPort, runtimePort) {
-  const child = spawn("pnpm", ["exec", "vite", "--host", "127.0.0.1", "--port", String(vitePort)], {
-    cwd: webRoot,
-    detached: process.platform !== "win32",
-    env: {
-      ...process.env,
-      VITE_DEV_AUTH_BYPASS: "true",
-      VITE_SCREENSHOT_MODE: "true",
-      VITE_AUTH0_DOMAIN: "screenshots.example.test",
-      VITE_AUTH0_CLIENT_ID: "screenshots-client",
-      VITE_AUTH0_AUDIENCE: "screenshots-audience",
-      VITE_AGENT_RUNTIME_ORIGIN: `http://127.0.0.1:${runtimePort}`,
-      VITE_API_ORIGIN: `http://127.0.0.1:${apiPort}`,
+  const child = spawn(
+    "pnpm",
+    ["exec", "vite", "--host", "127.0.0.1", "--port", String(vitePort)],
+    {
+      cwd: webRoot,
+      detached: process.platform !== "win32",
+      env: {
+        ...process.env,
+        VITE_DEV_AUTH_BYPASS: "true",
+        VITE_SCREENSHOT_MODE: "true",
+        VITE_AUTH0_DOMAIN: "screenshots.example.test",
+        VITE_AUTH0_CLIENT_ID: "screenshots-client",
+        VITE_AUTH0_AUDIENCE: "screenshots-audience",
+        VITE_AGENT_RUNTIME_ORIGIN: `http://127.0.0.1:${runtimePort}`,
+        VITE_API_ORIGIN: `http://127.0.0.1:${apiPort}`,
+      },
+      stdio: "inherit",
     },
-    stdio: "inherit",
-  });
+  );
   return child;
 }
 
@@ -166,7 +297,8 @@ async function getFreePort() {
   });
   const address = probe.address();
   await new Promise((resolveClose) => probe.close(resolveClose));
-  if (address === null || typeof address === "string") throw new Error("Could not allocate a test port");
+  if (address === null || typeof address === "string")
+    throw new Error("Could not allocate a test port");
   return address.port;
 }
 
@@ -186,19 +318,70 @@ async function waitForServer(baseUrl) {
 async function stopProcess(child) {
   if (!child || child.exitCode !== null) return;
   if (process.platform !== "win32" && child.pid) {
-    try { process.kill(-child.pid, "SIGTERM"); } catch { child.kill("SIGTERM"); }
+    try {
+      process.kill(-child.pid, "SIGTERM");
+    } catch {
+      child.kill("SIGTERM");
+    }
   } else {
     child.kill("SIGTERM");
   }
   await new Promise((resolveExit) => {
     const timeout = setTimeout(resolveExit, 5_000);
-    child.once("exit", () => { clearTimeout(timeout); resolveExit(); });
+    child.once("exit", () => {
+      clearTimeout(timeout);
+      resolveExit();
+    });
   });
 }
 
 async function closeServer(server) {
   if (!server?.listening) return;
   await new Promise((resolveClose) => server.close(resolveClose));
+}
+
+function isMeaningfullyDifferent(outputPath, capture) {
+  if (!existsSync(outputPath)) return true;
+  const expected = PNG.sync.read(readFileSync(outputPath));
+  const actual = PNG.sync.read(capture);
+  if (expected.width !== actual.width || expected.height !== actual.height)
+    return true;
+  const changedPixels = pixelmatch(
+    expected.data,
+    actual.data,
+    null,
+    expected.width,
+    expected.height,
+    { threshold: 0.1 },
+  );
+  return changedPixels > maxUnchangedScreenshotPixels;
+}
+
+async function waitForVisualStability(page, outputPath, options) {
+  let previousCapture;
+  for (let attempt = 1; attempt <= 5; attempt += 1) {
+    const capture = await page.screenshot({
+      ...options,
+      animations: "disabled",
+      caret: "hide",
+    });
+    if (previousCapture?.equals(capture)) {
+      if (isMeaningfullyDifferent(outputPath, capture)) {
+        writeFileSync(outputPath, capture);
+      }
+      return;
+    }
+    previousCapture = capture;
+    await page.evaluate(
+      () =>
+        new Promise((resolveFrame) =>
+          requestAnimationFrame(() => requestAnimationFrame(resolveFrame)),
+        ),
+    );
+  }
+  throw new Error(
+    `Screenshot did not stabilize: ${relative(webRoot, outputPath)}`,
+  );
 }
 
 async function main() {
@@ -210,12 +393,36 @@ async function main() {
   let browser;
   try {
     await waitForServer(baseUrl);
-    browser = await chromium.launch({ timeout: 30_000 });
-    const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
+    browser = await chromium.launch({
+      args: ["--disable-gpu", "--force-color-profile=srgb"],
+      timeout: 30_000,
+    });
+    const context = await browser.newContext({
+      colorScheme: "light",
+      deviceScaleFactor: 1,
+      locale: "en-US",
+      reducedMotion: "reduce",
+      timezoneId: "UTC",
+      viewport: { width: 1440, height: 1000 },
+    });
     const page = await context.newPage();
+    await page.clock.setFixedTime(new Date("2026-01-01T10:00:00.000Z"));
     await page.addInitScript(() => {
-      localStorage.setItem("fideslayer.user.systems", JSON.stringify([{ id: "demo-system", name: "demo-system" }]));
-      localStorage.setItem("fideslayer.environment.prompts", JSON.stringify({ staging: { initial_prompt: "Open the checkout page and complete a test purchase.", site_url: "https://staging.example.test", system_name: "demo-system" } }));
+      localStorage.setItem(
+        "fideslayer.user.systems",
+        JSON.stringify([{ id: "demo-system", name: "demo-system" }]),
+      );
+      localStorage.setItem(
+        "fideslayer.environment.prompts",
+        JSON.stringify({
+          staging: {
+            initial_prompt:
+              "Open the checkout page and complete a test purchase.",
+            site_url: "https://staging.example.test",
+            system_name: "demo-system",
+          },
+        }),
+      );
     });
     // The Vite proxy forwards to the deterministic local mock servers above.
 
@@ -225,19 +432,37 @@ async function main() {
         mkdirSync(dirname(outputPath), { recursive: true });
         console.log(`capturing ${route.path} -> ${route.output}`);
       }
-      await page.goto(`${baseUrl}${route.path}`, { waitUntil: "networkidle" });
-      await page.addStyleTag({ content: "cpk-web-inspector { display: none !important; }" });
-      await page.waitForTimeout(500);
+      await page.goto(`${baseUrl}${route.path}`, {
+        waitUntil: "networkidle",
+        timeout: 60_000,
+      });
+      await page.evaluate(async () => document.fonts.ready);
+      await page.addStyleTag({
+        content:
+          "*, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important; }",
+      });
+      await page.addStyleTag({
+        content: "cpk-web-inspector { display: none !important; }",
+      });
+      // Let initial React effects and their mocked API reads settle before capture.
+      await page.waitForTimeout(1_500);
       const bodyText = await page.locator("body").innerText();
-      if (bodyText.includes("Failed to fetch") || bodyText.includes("Cannot read properties")) {
-        throw new Error(`route ${route.path} rendered an error: ${bodyText.slice(0, 300)}`);
+      if (
+        bodyText.includes("Failed to fetch") ||
+        bodyText.includes("Cannot read properties")
+      ) {
+        throw new Error(
+          `route ${route.path} rendered an error: ${bodyText.slice(0, 300)}`,
+        );
       }
       if (runA11y) {
         const accessibilityResults = await new AxeBuilder({ page })
           .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
           .analyze();
         if (accessibilityResults.violations.length > 0) {
-          throw new Error(`${route.path} has WCAG violations:\n${JSON.stringify(accessibilityResults.violations, null, 2)}`);
+          throw new Error(
+            `${route.path} has WCAG violations:\n${JSON.stringify(accessibilityResults.violations, null, 2)}`,
+          );
         }
       }
       if (runA11y) {
@@ -247,42 +472,72 @@ async function main() {
           await page.keyboard.press("Tab");
           const control = await page.evaluate(() => {
             const element = document.activeElement;
-            if (!(element instanceof HTMLElement) || element === document.body) return null;
+            if (!(element instanceof HTMLElement) || element === document.body)
+              return null;
             const rect = element.getBoundingClientRect();
             const style = getComputedStyle(element);
-            const focusSurface = element.matches(".mantine-SegmentedControl-input") ? element.parentElement?.getBoundingClientRect() : rect;
-            const visuallyRepresented = focusSurface && focusSurface.width > 0 && focusSurface.height > 0;
+            const focusSurface = element.matches(
+              ".mantine-SegmentedControl-input",
+            )
+              ? element.parentElement?.getBoundingClientRect()
+              : rect;
+            const visuallyRepresented =
+              focusSurface && focusSurface.width > 0 && focusSurface.height > 0;
             return {
-              visible: (rect.width > 0 && rect.height > 0 && style.visibility !== "hidden" && style.display !== "none") || Boolean(visuallyRepresented),
+              visible:
+                (rect.width > 0 &&
+                  rect.height > 0 &&
+                  style.visibility !== "hidden" &&
+                  style.display !== "none") ||
+                Boolean(visuallyRepresented),
               inViewport: rect.bottom >= 0 && rect.top <= window.innerHeight,
               tag: element.tagName,
               className: element.className,
-              label: element.getAttribute("aria-label") ?? element.textContent?.trim().slice(0, 80),
-              rect: { top: rect.top, bottom: rect.bottom, width: rect.width, height: rect.height },
+              label:
+                element.getAttribute("aria-label") ??
+                element.textContent?.trim().slice(0, 80),
+              rect: {
+                top: rect.top,
+                bottom: rect.bottom,
+                width: rect.width,
+                height: rect.height,
+              },
             };
           });
           if (control) {
             if (!control.visible || !control.inViewport) {
-              throw new Error(`${route.path} moved keyboard focus to a non-visible control: ${JSON.stringify(control)}`);
+              throw new Error(
+                `${route.path} moved keyboard focus to a non-visible control: ${JSON.stringify(control)}`,
+              );
             }
             activeControls.push(control);
           }
         }
-        if (activeControls.length === 0) throw new Error(`${route.path} has no keyboard-focusable controls`);
+        if (activeControls.length === 0)
+          throw new Error(`${route.path} has no keyboard-focusable controls`);
       }
       if (!runA11y) {
-        await page.screenshot({ path: outputPath, fullPage: true });
+        await waitForVisualStability(page, outputPath, { fullPage: true });
         const header = readFileSync(outputPath).subarray(0, 8).toString("hex");
-        if (header !== "89504e470d0a1a0a") throw new Error(`${route.output} is not a PNG`);
+        if (header !== "89504e470d0a1a0a")
+          throw new Error(`${route.output} is not a PNG`);
       }
     }
   } finally {
-    try { await browser?.close(); } catch { /* cleanup must continue after browser teardown errors */ }
+    try {
+      await browser?.close();
+    } catch {
+      /* cleanup must continue after browser teardown errors */
+    }
     await stopProcess(server);
     await closeServer(api.server);
     await closeServer(runtime.server);
   }
-  console.log(runA11y ? `validated ${routes.length} routes with axe` : `generated ${routes.length} route screenshots`);
+  console.log(
+    runA11y
+      ? `validated ${routes.length} routes with axe`
+      : `generated ${routes.length} route screenshots`,
+  );
 }
 
 main().catch((error) => {

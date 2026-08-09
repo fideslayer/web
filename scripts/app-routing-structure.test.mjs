@@ -403,6 +403,8 @@ test("pre-push validates all screenshot suites", () => {
   const prePush = read("../.husky/pre-push");
   assert.match(prePush, /pnpm screenshots:components:validate/, "pre-push should validate component screenshots");
   assert.match(prePush, /pnpm screenshots:routes/, "pre-push should regenerate deterministic route screenshots");
+  assert.match(prePush, /git diff --quiet HEAD -- ':\(glob\)src\/\*\*\/screenshots\/\*\.png'/, "pre-push should reject generated screenshots that differ from HEAD");
+  assert.match(prePush, /Generated screenshot files changed/, "pre-push should explain how to resolve uncommitted screenshot updates");
 });
 
 test("validation setup keeps Flow auth configuration out of the System step", () => {

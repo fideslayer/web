@@ -1,18 +1,31 @@
 #!/usr/bin/env node
-import { createReadStream, existsSync, mkdirSync, readFileSync, rmSync, statSync } from "node:fs";
+import {
+  createReadStream,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import { createServer } from "node:http";
 import { dirname, extname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 import { chromium } from "playwright";
+import pixelmatch from "pixelmatch";
+import { PNG } from "pngjs";
 
 const scriptPath = fileURLToPath(import.meta.url);
 const webRoot = resolve(dirname(scriptPath), "..");
 const repoRoot = resolve(webRoot, "../..");
 const staticRoot = join(webRoot, "storybook-static");
 const componentsRoot = join(webRoot, "src/components");
-const screenshotRoot = resolve(process.env.SCREENSHOT_OUTPUT_ROOT ?? componentsRoot);
+const screenshotRoot = resolve(
+  process.env.SCREENSHOT_OUTPUT_ROOT ?? componentsRoot,
+);
 const checkMode = process.argv.includes("--check");
+const maxUnchangedScreenshotPixels = 50;
 
 const contentTypes = new Map([
   [".html", "text/html; charset=utf-8"],
@@ -32,7 +45,9 @@ function run(command, args, options = {}) {
     shell: false,
   });
   if (result.status !== 0) {
-    throw new Error(`${command} ${args.join(" ")} failed with exit ${result.status}`);
+    throw new Error(
+      `${command} ${args.join(" ")} failed with exit ${result.status}`,
+    );
   }
 }
 
@@ -52,7 +67,9 @@ function storyComponentFolder(entry) {
 
   const match = importPath.match(/src\/components\/([^/]+)\//);
   if (!match) {
-    throw new Error(`Story ${entry.id} importPath is outside src/components: ${importPath}`);
+    throw new Error(
+      `Story ${entry.id} importPath is outside src/components: ${importPath}`,
+    );
   }
   return match[1];
 }
@@ -61,7 +78,10 @@ function startStaticServer() {
   const server = createServer((request, response) => {
     try {
       const requestUrl = new URL(request.url ?? "/", "http://127.0.0.1");
-      let filePath = resolve(staticRoot, `.${decodeURIComponent(requestUrl.pathname)}`);
+      let filePath = resolve(
+        staticRoot,
+        `.${decodeURIComponent(requestUrl.pathname)}`,
+      );
 
       if (!filePath.startsWith(staticRoot)) {
         response.writeHead(403);
@@ -80,7 +100,8 @@ function startStaticServer() {
       }
 
       response.writeHead(200, {
-        "content-type": contentTypes.get(extname(filePath)) ?? "application/octet-stream",
+        "content-type":
+          contentTypes.get(extname(filePath)) ?? "application/octet-stream",
       });
       createReadStream(filePath).pipe(response);
     } catch (error) {
@@ -101,15 +122,19 @@ function startStaticServer() {
 }
 
 async function launchChromium() {
+  const launchOptions = {
+    args: ["--disable-gpu", "--force-color-profile=srgb"],
+    timeout: 30_000,
+  };
   try {
-    return await chromium.launch({ timeout: 30_000 });
+    return await chromium.launch(launchOptions);
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     if (message.includes("Executable doesn't exist")) {
       run("pnpm", ["exec", "playwright", "install", "chromium"]);
-      return chromium.launch({ timeout: 30_000 });
+      return chromium.launch(launchOptions);
     }
-    return chromium.launch({ channel: "chrome", timeout: 30_000 });
+    return chromium.launch({ ...launchOptions, channel: "chrome" });
   }
 }
 
@@ -124,6 +149,50 @@ function assertPng(path) {
   }
 }
 
+function isMeaningfullyDifferent(screenshotPath, capture) {
+  if (!existsSync(screenshotPath)) return true;
+  const expected = PNG.sync.read(readFileSync(screenshotPath));
+  const actual = PNG.sync.read(capture);
+  if (expected.width !== actual.width || expected.height !== actual.height)
+    return true;
+  return (
+    pixelmatch(
+      expected.data,
+      actual.data,
+      null,
+      expected.width,
+      expected.height,
+      { threshold: 0.1 },
+    ) > maxUnchangedScreenshotPixels
+  );
+}
+
+async function writeStableScreenshot(page, screenshotPath) {
+  let previousCapture;
+  for (let attempt = 1; attempt <= 5; attempt += 1) {
+    const capture = await page.screenshot({
+      animations: "disabled",
+      caret: "hide",
+    });
+    if (previousCapture?.equals(capture)) {
+      if (isMeaningfullyDifferent(screenshotPath, capture)) {
+        writeFileSync(screenshotPath, capture);
+      }
+      return;
+    }
+    previousCapture = capture;
+    await page.evaluate(
+      () =>
+        new Promise((resolveFrame) =>
+          requestAnimationFrame(() => requestAnimationFrame(resolveFrame)),
+        ),
+    );
+  }
+  throw new Error(
+    `Screenshot did not stabilize: ${relative(webRoot, screenshotPath)}`,
+  );
+}
+
 function expectedScreenshotPath(story) {
   const folder = storyComponentFolder(story);
   const screenshotName = `${slugifyStoryName(story.name)}.png`;
@@ -134,7 +203,9 @@ function validateExistingScreenshots(stories) {
   const expectedPaths = stories.map(expectedScreenshotPath);
   for (const screenshotPath of expectedPaths) {
     if (!existsSync(screenshotPath)) {
-      throw new Error(`Missing component screenshot: ${relative(webRoot, screenshotPath)}`);
+      throw new Error(
+        `Missing component screenshot: ${relative(webRoot, screenshotPath)}`,
+      );
     }
     assertPng(screenshotPath);
   }
@@ -153,7 +224,9 @@ async function main() {
     .sort((left, right) => left.id.localeCompare(right.id));
 
   if (stories.length === 0) {
-    throw new Error("No Storybook stories found in storybook-static/index.json");
+    throw new Error(
+      "No Storybook stories found in storybook-static/index.json",
+    );
   }
 
   if (checkMode) {
@@ -167,18 +240,37 @@ async function main() {
   let browser;
   try {
     browser = await launchChromium();
-    const page = await browser.newPage({ viewport: { width: 1000, height: 700 } });
 
     for (const story of stories) {
       const screenshotPath = expectedScreenshotPath(story);
       mkdirSync(dirname(screenshotPath), { recursive: true });
-
-      const url = `http://127.0.0.1:${port}/iframe.html?id=${story.id}&viewMode=story`;
-      console.log(`capturing ${relative(webRoot, screenshotPath)} from ${story.id}`);
-      await page.goto(url, { waitUntil: "load" });
-      await page.waitForTimeout(700);
-      await page.screenshot({ path: screenshotPath });
-      assertPng(screenshotPath);
+      const context = await browser.newContext({
+        colorScheme: "light",
+        deviceScaleFactor: 1,
+        locale: "en-US",
+        reducedMotion: "reduce",
+        timezoneId: "UTC",
+        viewport: { width: 1000, height: 700 },
+      });
+      const page = await context.newPage();
+      try {
+        await page.clock.setFixedTime(new Date("2026-01-01T10:00:00.000Z"));
+        const url = `http://127.0.0.1:${port}/iframe.html?id=${story.id}&viewMode=story`;
+        console.log(
+          `capturing ${relative(webRoot, screenshotPath)} from ${story.id}`,
+        );
+        await page.goto(url, { waitUntil: "networkidle", timeout: 60_000 });
+        await page.evaluate(async () => document.fonts.ready);
+        await page.addStyleTag({
+          content:
+            "*, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important; }",
+        });
+        await page.waitForTimeout(1_500);
+        await writeStableScreenshot(page, screenshotPath);
+        assertPng(screenshotPath);
+      } finally {
+        await context.close();
+      }
     }
   } finally {
     if (browser) {

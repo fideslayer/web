@@ -1,3 +1,4 @@
+// prettier-ignore
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
@@ -6,6 +7,7 @@ import type { Flow, Validation, Run, Schedule, WorkspaceReport } from "../api";
 import { loadEnvironmentPrompts } from "../components/RunSetupPage/environmentPreferences";
 import type { EnvironmentPromptDraft } from "../components/RunSetupPage/runEnvironment";
 import type { SystemCreateDraft } from "../components/SettingsPage/SystemCreateModal";
+// prettier-ignore
 import { createUserSystem, readUserSystems, writeUserSystems } from "../components/SettingsPage/systemPreferences";
 import type { UserSystemRecord } from "../components/SettingsPage/systemPreferences";
 import { useWorkspaceTransfer } from "./workspaceTransfer";
@@ -16,6 +18,7 @@ import { DEFAULT_WORKSPACE_ID } from "../workspaceReports";
 
 const AppStateContext = createContext<AppState | null>(null);
 
+// prettier-ignore
 export function AppStateProvider({ children }: { children: ReactNode }) {
   const [flows, setFlows] = useState<Flow[]>([]);
   const [reports, setReports] = useState<WorkspaceReport[]>([]);
@@ -29,7 +32,6 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const [error, setError] = useState<string | null>(null); const pollingStoppedRef = useRef(false);
   const { theme, setTheme } = useThemeMode();
   const navigate = useNavigate();
-
   const refresh = useCallback(async () => {
     pollingStoppedRef.current = false;
     try {
@@ -53,9 +55,9 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       setError(String(error_)); pollingStoppedRef.current = true;
     }
   }, []);
-
   useEffect(() => {
     void refresh();
+    if (import.meta.env.VITE_SCREENSHOT_MODE === "true") return;
     const timer = setInterval(() => {
       if (!pollingStoppedRef.current) void refresh();
     }, 2000);
@@ -63,7 +65,6 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       clearInterval(timer);
     };
   }, [refresh]);
-
   const selectRun = useCallback((runId: string) => {
     void navigate(APP_PATHS.run(runId));
   }, [navigate]);
@@ -143,6 +144,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
 
 export function useAppState() {
   const value = useContext(AppStateContext);
-  if (!value) throw new Error("useAppState must be used inside AppStateProvider");
+  if (!value)
+    throw new Error("useAppState must be used inside AppStateProvider");
   return value;
 }

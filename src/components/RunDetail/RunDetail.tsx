@@ -45,6 +45,7 @@ export function RunDetail({ flow, runId, onChanged }: { flow: Flow | null; runId
 
   useEffect(() => {
     load();
+    if (import.meta.env.VITE_SCREENSHOT_MODE === "true") return;
     const t = setInterval(load, 2000);
     return () => clearInterval(t);
   }, [load]);
