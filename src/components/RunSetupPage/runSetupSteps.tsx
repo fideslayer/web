@@ -1,4 +1,4 @@
-import type { TranslationKey } from "../../i18nTranslations";
+import type { TranslationKey } from "../../i18n";
 import type { RunSetupState } from "./runSetup";
 
 export interface SetupReadiness {
