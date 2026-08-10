@@ -1,12 +1,16 @@
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { ChangeCoverageBoard } from "../components/ChangeCoverageBoard";
 import type { Flow } from "../api";
 import type { EnvironmentPromptDraft } from "../components/RunSetupPage/runEnvironment";
-
 import type { SystemRecord } from "../systems";
 import { SystemOverviewDashboard } from "../components/SystemOverviewDashboard";
 import type { SystemOverviewCard } from "../components/SystemOverviewDashboard";
 import { APP_PATHS } from "./paths";
+import {
+  useFlowsQuery,
+  useRunsQuery,
+  useStartRunMutation,
+} from "./queries/flowsAndRuns";
 import { useAppState } from "./state";
 import { useTranslation } from "../i18n";
 import "./onboarding.css";
@@ -14,25 +18,30 @@ import "./onboarding.css";
 export function HomePage() {
   const { t } = useTranslation();
   const { systemId } = useParams();
+  const navigate = useNavigate();
+  const flowsQuery = useFlowsQuery();
+  const runsQuery = useRunsQuery();
+  const startRunMutation = useStartRunMutation();
   const {
-
-    flows,
-    runs,
-    selectRun,
     selectedSystemId,
     setSelectedSystemId,
-    startRun,
     systemEnvironments,
     systemRecords,
   } = useAppState();
+  const flows = flowsQuery.data ?? [];
+  const runs = runsQuery.data ?? [];
 
   const activeSystemId = systemId ?? selectedSystemId;
-
-  const systemCards = systemCardsForEnvironments(systemRecords, systemEnvironments, flows);
-  const systemFlows = activeSystemId ? flows.filter((flow) => flow.system_id === activeSystemId) : [];
+  const systemCards = systemCardsForEnvironments(
+    systemRecords,
+    systemEnvironments,
+    flows,
+  );
+  const systemFlows = activeSystemId
+    ? flows.filter((flow) => flow.system_id === activeSystemId)
+    : [];
   const systemFlowIds = new Set(systemFlows.map((flow) => flow.id));
   const systemRuns = runs.filter((run) => systemFlowIds.has(run.flow_id));
-
 
   if (!activeSystemId) {
     return (
@@ -44,7 +53,10 @@ export function HomePage() {
               <h2>{t("onboarding.title")}</h2>
               <p>{t("onboarding.description")}</p>
             </div>
-            <Link className="onboarding-choice-action onboarding-choice-action-primary" to={APP_PATHS.onboarding}>
+            <Link
+              className="onboarding-choice-action onboarding-choice-action-primary"
+              to={APP_PATHS.onboarding}
+            >
               {t("app.layout.getStarted")}
             </Link>
           </div>
@@ -63,32 +75,43 @@ export function HomePage() {
       <div className="page-header">
         <p className="eyebrow">{t("ui.home.selectedSystem")}</p>
         <h2 id="system-home-title">{activeSystemId}</h2>
-        <p className="muted">
-          {t("ui.home.selectedSystemDescription")}
-        </p>
+        <p className="muted">{t("ui.home.selectedSystemDescription")}</p>
       </div>
       <ChangeCoverageBoard
         flows={systemFlows}
         runs={systemRuns}
-        onOpenRun={selectRun}
+        onOpenRun={(runId) => navigate(APP_PATHS.run(runId))}
         onStartRun={(flowId) => {
-          void startRun(flowId);
+          void startRunMutation
+            .mutateAsync({ flowId })
+            .then((run) => navigate(APP_PATHS.run(run.id)));
         }}
       />
     </section>
   );
 }
 
-function systemCardsForEnvironments(systems: SystemRecord[], environments: EnvironmentPromptDraft[], flows: Flow[]) {
+function systemCardsForEnvironments(
+  systems: SystemRecord[],
+  environments: EnvironmentPromptDraft[],
+  flows: Flow[],
+) {
   const counts = new Map<string, SystemOverviewCard>();
   const persistedSystemId = new Map<string, string>();
   for (const system of systems) {
-    counts.set(system.id, { environmentCount: 0, flowCount: 0, id: system.id, name: system.name });
+    counts.set(system.id, {
+      environmentCount: 0,
+      flowCount: 0,
+      id: system.id,
+      name: system.name,
+    });
     persistedSystemId.set(system.id, system.id);
     persistedSystemId.set(system.name, system.id);
   }
   for (const environment of environments) {
-    const systemId = persistedSystemId.get(environment.systemName?.trim() || "");
+    const systemId = persistedSystemId.get(
+      environment.systemName?.trim() || "",
+    );
     if (!systemId) continue;
     const current = counts.get(systemId);
     if (current) current.environmentCount += 1;
