@@ -2,8 +2,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
-import { api } from "../api";
-import type { Validation, Schedule, WorkspaceReport } from "../api";
+import type { WorkspaceReport } from "../api";
 import { loadEnvironmentPrompts } from "../components/RunSetupPage/environmentPreferences";
 import type { EnvironmentPromptDraft } from "../components/RunSetupPage/runEnvironment";
 import type { SystemCreateDraft } from "../components/SettingsPage/SystemCreateModal";
@@ -17,6 +16,10 @@ import {
   useRunsQuery,
   useStartRunMutation,
 } from "./queries/flowsAndRuns";
+import {
+  useSchedulesQuery,
+  useValidationsQuery,
+} from "./queries/workspaceData";
 import { APP_PATHS } from "./paths";
 import type { AppState } from "./stateTypes";
 
@@ -26,11 +29,13 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const flowsQuery = useFlowsQuery();
   const runsQuery = useRunsQuery();
   const startRunMutation = useStartRunMutation();
+  const validationsQuery = useValidationsQuery();
+  const schedulesQuery = useSchedulesQuery();
   const flows = flowsQuery.data ?? [];
   const runs = runsQuery.data ?? [];
+  const validations = validationsQuery.data ?? [];
+  const schedules = schedulesQuery.data ?? [];
   const [reports, setReports] = useState<WorkspaceReport[]>([]);
-  const [validations, setValidations] = useState<Validation[]>([]);
-  const [schedules, setSchedules] = useState<Schedule[]>([]);
   const [selectedSystemId, setSelectedSystemId] = useState<string | null>(null);
   const [showArchivedRuns, setShowArchivedRuns] = useState(false);
   const [systemRecords, setSystemRecords] = useState<UserSystemRecord[]>([]);
@@ -41,15 +46,13 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const refresh = useCallback(async () => {
     pollingStoppedRef.current = false;
     try {
-      const [, checks, , s, environments] = await Promise.all([
+      const [, , , , environments] = await Promise.all([
         flowsQuery.refetch(),
-        api.listValidations(),
+        validationsQuery.refetch(),
         runsQuery.refetch(),
-        api.listSchedules(),
+        schedulesQuery.refetch(),
         loadEnvironmentPrompts(),
       ]);
-      setValidations(checks);
-      setSchedules(s);
       setSystemEnvironments(environments);
       setSystemRecords(readUserSystems(environments));
       setError(null);
