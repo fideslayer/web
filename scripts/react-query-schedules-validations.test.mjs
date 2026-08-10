@@ -17,8 +17,8 @@ test("schedules and validations use keyed TanStack queries and mutations", () =>
   );
   assert.match(
     workspaceData,
-    /schedules:\s*\["schedules"\]/,
-    "schedules need a stable query key",
+    /systemSchedules:\s*\(systemId: string\)/,
+    "system schedules need a stable parameterized query key",
   );
   assert.match(
     workspaceData,
@@ -27,8 +27,8 @@ test("schedules and validations use keyed TanStack queries and mutations", () =>
   );
   assert.match(
     workspaceData,
-    /api\.listSchedules/,
-    "schedule query should use the API client",
+    /api\.listSystemSchedules/,
+    "system schedule query should use the API client",
   );
   assert.match(
     workspaceData,
@@ -57,27 +57,11 @@ test("schedules and validations use keyed TanStack queries and mutations", () =>
   );
 });
 
-test("legacy app state reads schedules and validations from the query cache", () => {
+test("schedules and validations bypass legacy app state", () => {
   const state = source("app/state.tsx");
 
-  assert.match(
-    state,
-    /useSchedulesQuery\(\)/,
-    "app state should consume schedules query",
-  );
-  assert.match(
-    state,
-    /useValidationsQuery\(\)/,
-    "app state should consume validations query",
-  );
-  assert.doesNotMatch(
-    state,
-    /useState<Validation\[\]>/,
-    "app state should not own validation server state",
-  );
-  assert.doesNotMatch(
-    state,
-    /useState<Schedule\[\]>/,
-    "app state should not own schedule server state",
-  );
+  assert.doesNotMatch(state, /useSchedulesQuery\(\)/);
+  assert.doesNotMatch(state, /useValidationsQuery\(\)/);
+  assert.doesNotMatch(state, /useState<Validation\[\]>/);
+  assert.doesNotMatch(state, /useState<Schedule\[\]>/);
 });
