@@ -7,16 +7,17 @@ import type { Validation, Schedule, WorkspaceReport } from "../api";
 import { loadEnvironmentPrompts } from "../components/RunSetupPage/environmentPreferences";
 import type { EnvironmentPromptDraft } from "../components/RunSetupPage/runEnvironment";
 import type { SystemCreateDraft } from "../components/SettingsPage/SystemCreateModal";
-// prettier-ignore
-import { createUserSystem, readUserSystems, writeUserSystems } from "../components/SettingsPage/systemPreferences";
+import { readUserSystems } from "../components/SettingsPage/systemPreferences";
 import type { UserSystemRecord } from "../components/SettingsPage/systemPreferences";
-import { useWorkspaceTransfer } from "./workspaceTransfer";
+import { registryClient } from "../generated/registry-client";
+import { defaultSystemAccessPolicy } from "../systemAccessTypes";
 import { useThemeMode } from "../theme";
 import {
   useFlowsQuery,
   useRunsQuery,
   useStartRunMutation,
 } from "./queries/flowsAndRuns";
+import { useWorkspaceTransfer } from "./workspaceTransfer";
 import { APP_PATHS } from "./paths";
 import type { AppState } from "./stateTypes";
 
@@ -80,11 +81,23 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   }, [flows, runs]);
   const createSystem = useCallback(async (draft: SystemCreateDraft) => {
     const systemName = draft.systemName.trim();
-    const saved = writeUserSystems(createUserSystem(systemRecords, systemName));
-    setSystemRecords(saved);
-    setSelectedSystemId(systemName);
-    return systemName;
-  }, [systemRecords]);
+    const { response } = await registryClient.POST("/api/v1/systems", {
+      body: {
+        name: systemName,
+        workspace_id: defaultSystemAccessPolicy.workspace_id,
+      },
+    });
+    if (!response.ok) {
+      throw new Error(`Registry returned HTTP ${String(response.status)} while creating the System.`);
+    }
+    const system = await response.json() as UserSystemRecord;
+    if (!system.id || !system.name) {
+      throw new Error("Registry returned an invalid persisted System.");
+    }
+    setSystemRecords((records) => [...records, { id: system.id, name: system.name }]);
+    setSelectedSystemId(system.id);
+    return system.id;
+  }, []);
   const { exportWorkspace, importWorkspace } = useWorkspaceTransfer({
     flows,
     refresh,

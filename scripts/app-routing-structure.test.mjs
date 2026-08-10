@@ -522,8 +522,8 @@ test("workspace home lists the user's Systems as the primary choice", () => {
   );
   assert.match(
     state,
-    /writeUserSystems/,
-    "creating a System should persist a standalone System record",
+    /registryClient\.POST\(\s*"\/api\/v1\/systems"/,
+    "creating a System should persist it through Registry",
   );
   assert.doesNotMatch(
     homePage,
