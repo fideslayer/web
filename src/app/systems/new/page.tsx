@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { APP_PATHS } from "../../paths";
-import { useAppState } from "../../state";
+import { useCreateSystemMutation } from "../../queries/systems";
 import { useTranslation } from "../../../i18n";
 
 export function NewSystemPage() {
-  const { createSystem } = useAppState();
+  const createSystem = useCreateSystemMutation();
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [draft, setDraft] = useState({ systemName: "" });
@@ -15,7 +15,7 @@ export function NewSystemPage() {
     event.preventDefault();
     setError(null);
     try {
-      const systemId = await createSystem(draft);
+      const systemId = await createSystem.mutateAsync(draft);
       void navigate(APP_PATHS.system(systemId));
     } catch (error_) {
       setError(error_ instanceof Error ? error_.message : String(error_));
