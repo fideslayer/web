@@ -1,6 +1,10 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/tupe12334/linecheck/main/schema/linecheck.schema.json
 
 rules:
+  # Catalogs are structured localization data, but remain subject to a bounded limit.
+  - pattern: "src/i18n/additionalTranslations.ts"
+    warn: 650
+    error: 650
   - pattern: "**/*.tsx"
     warn: 150
     error: 150
@@ -13,9 +17,6 @@ rules:
     error: 100
 
 exclude:
-  # Translation catalogs are structured data; Prettier expands them beyond source-module limits.
-  - "src/i18n/*Translations.ts"
-  - "src/i18n/translations.ts"
   - "dist/**"
   - "storybook-static/**"
   - "src/generated/**"
