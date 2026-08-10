@@ -1,0 +1,21 @@
+// cspell:disable
+
+export const HOME_TRANSLATIONS = {
+  en: {
+    "ui.home.selectedSystem": "Selected System",
+    "ui.home.selectedSystemDescription":
+      "System owns Flows and Environments. Runs below are only the runs for this selected System.",
+  },
+  es: {
+    "ui.home.selectedSystem": "Sistema seleccionado",
+    "ui.home.selectedSystemDescription":
+      "El sistema contiene los flujos y entornos. Las ejecuciones mostradas pertenecen solo a este sistema.",
+  },
+  he: {
+    "ui.home.selectedSystem": "מערכת נבחרת",
+    "ui.home.selectedSystemDescription":
+      "המערכת מכילה את הזרימות והסביבות. ההרצות המוצגות שייכות רק למערכת שנבחרה.",
+  },
+} as const;
+
+export type HomeTranslationKey = keyof typeof HOME_TRANSLATIONS.en;
