@@ -1,14 +1,15 @@
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { RunSetupPage } from "../../../components/RunSetupPage";
 import { APP_PATHS } from "../../paths";
-import { useAppState } from "../../state";
+import { useFlowsQuery } from "../../queries/flowsAndRuns";
 import { useWorkspaceReportsQuery } from "../../queries/workspaceReports";
 import { DEFAULT_WORKSPACE_ID } from "../../../workspaceReports";
 import { useTranslation } from "../../../i18n";
 
 export function NewRunPage() {
-  const { flows, refresh } = useAppState();
+  const flowsQuery = useFlowsQuery();
   const reportsQuery = useWorkspaceReportsQuery(DEFAULT_WORKSPACE_ID);
+  const flows = flowsQuery.data ?? [];
   const reports = reportsQuery.data ?? [];
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -30,10 +31,7 @@ export function NewRunPage() {
         existingFlows={flows}
         existingReports={reports}
         initialReportIds={initialReportIds}
-        onStarted={async () => {
-          await refresh();
-          void navigate(APP_PATHS.releaseReview);
-        }}
+        onStarted={() => navigate(APP_PATHS.releaseReview)}
       />
     </section>
   );
