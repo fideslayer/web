@@ -1,10 +1,11 @@
 import { useAuth0 } from "@auth0/auth0-react";
-import { lazy, Suspense, useCallback, useEffect } from "react";
+import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { RouterProvider } from "react-router-dom";
 import { router } from "../app/router";
 import { api, setAccessTokenProvider } from "../api";
 import { setRegistryAccessTokenProvider } from "../generated/registry-client";
 import { useTranslation } from "../i18n";
+import { SessionExpiredScreen } from "../components/SessionExpiredScreen/SessionExpiredScreen";
 import { AuthSessionProvider } from "./auth-session-context";
 import { AuthScreen } from "./AuthScreen";
 import { UniversalEmailSignIn } from "./UniversalEmailSignIn";
@@ -17,6 +18,7 @@ const LazyAgentRuntimeProvider = lazy(async () => {
 
 export function AuthenticatedApp() {
   const { t } = useTranslation();
+  const [sessionExpired, setSessionExpired] = useState(false);
   const {
     error,
     getAccessTokenSilently,
@@ -43,6 +45,12 @@ export function AuthenticatedApp() {
     setRegistryAccessTokenProvider(provider);
   }, [getAccessTokenSilently, isAuthenticated]);
 
+  const handleSessionExpired = useCallback(() => {
+    setAccessTokenProvider(null);
+    setRegistryAccessTokenProvider(null);
+    setSessionExpired(true);
+  }, []);
+
   const handleSignOut = useCallback(() => {
     setAccessTokenProvider(null);
     setRegistryAccessTokenProvider(null);
@@ -68,11 +76,12 @@ export function AuthenticatedApp() {
       <AuthScreen title={t("app.auth.error.title")} detail={error.message} />
     );
   }
-  if (tokenError) {
+  if (sessionExpired || tokenError) {
     return (
-      <AuthScreen
-        title={t("app.auth.error.title")}
-        detail={tokenError.message}
+      <SessionExpiredScreen
+        onSignIn={() => {
+          void loginWithRedirect();
+        }}
       />
     );
   }
@@ -102,7 +111,10 @@ export function AuthenticatedApp() {
           />
         }
       >
-        <LazyAgentRuntimeProvider token={agentToken}>
+        <LazyAgentRuntimeProvider
+          onSessionExpired={handleSessionExpired}
+          token={agentToken}
+        >
           <RouterProvider router={router} />
         </LazyAgentRuntimeProvider>
       </Suspense>
