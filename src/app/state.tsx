@@ -14,7 +14,6 @@ import { useWorkspaceTransfer } from "./workspaceTransfer";
 import { useThemeMode } from "../theme";
 import { APP_PATHS } from "./paths";
 import type { AppState } from "./stateTypes";
-import { DEFAULT_WORKSPACE_ID } from "../workspaceReports";
 
 const AppStateContext = createContext<AppState | null>(null);
 
@@ -35,16 +34,14 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const refresh = useCallback(async () => {
     pollingStoppedRef.current = false;
     try {
-      const [f, workspaceReports, checks, r, s, environments] = await Promise.all([
+      const [f, checks, r, s, environments] = await Promise.all([
         api.listFlows(),
-        api.listWorkspaceReports(DEFAULT_WORKSPACE_ID),
         api.listValidations(),
         api.listRuns(),
         api.listSchedules(),
         loadEnvironmentPrompts(),
       ]);
       setFlows(f);
-      setReports(workspaceReports);
       setValidations(checks);
       setRuns(r);
       setSchedules(s);

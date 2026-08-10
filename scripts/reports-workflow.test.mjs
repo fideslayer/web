@@ -21,7 +21,7 @@ test("workspace reports have typed CRUD client methods and selected ids in valid
   assert.match(api, /\/workspaces\/\$\{encodeURIComponent\(workspaceId\)\}\/reports/, "CRUD calls should be workspace-scoped");
 });
 
-test("reports are loaded into app state and have registry, create, and edit routes", () => {
+test("report routes remain available without an eager request for a fabricated workspace", () => {
   const state = source("app/state.tsx");
   const stateTypes = source("app/stateTypes.ts");
   const router = source("app/router.tsx");
@@ -30,8 +30,8 @@ test("reports are loaded into app state and have registry, create, and edit rout
   for (const path of ["app/reports/page.tsx", "app/reports/new/page.tsx", "app/reports/[reportId]/page.tsx", "components/WorkspaceReportForm/WorkspaceReportForm.tsx"]) {
     assert.doesNotThrow(() => file(path), `${path} should exist`);
   }
-  assert.match(state, /api\.listWorkspaceReports/, "refresh should load workspace reports");
-  assert.match(stateTypes, /reports: WorkspaceReport\[\]/, "app state should expose workspace reports");
+  assert.doesNotMatch(state, /DEFAULT_WORKSPACE_ID|api\.listWorkspaceReports/, "app refresh must only request resources provided by the local Registry");
+  assert.match(stateTypes, /reports: WorkspaceReport\[\]/, "app state should preserve the report entity");
   assert.match(router, /path: "reports"/, "router should expose the reports registry");
   assert.match(router, /path: "reports\/new"/, "router should expose report creation");
   assert.match(router, /path: "reports\/:reportId"/, "router should expose report editing");
