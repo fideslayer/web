@@ -1,16 +1,23 @@
 import type { Evidence } from "../../api";
 import { useTranslation } from "../../i18n";
-import type { TranslationKey } from "../../i18nTranslations";
+import type { TranslationKey } from "../../i18n";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 
-const statusLabel: Record<Evidence["adapter_status"]["adapter_status"], TranslationKey> = {
+const statusLabel: Record<
+  Evidence["adapter_status"]["adapter_status"],
+  TranslationKey
+> = {
   available: "ui.coverage.reasonReady",
   degraded: "ui.report.headlineIncomplete",
   unavailable: "ui.report.headlineBlocked",
   not_applicable: "ui.report.requiredEvidence",
 };
 
-export function AdapterStatusSection({ status }: { status: Evidence["adapter_status"] }) {
+export function AdapterStatusSection({
+  status,
+}: {
+  status: Evidence["adapter_status"];
+}) {
   const { t } = useTranslation();
   return (
     <section>
@@ -26,7 +33,10 @@ export function AdapterStatusSection({ status }: { status: Evidence["adapter_sta
             ? t("ui.report.requiredEvidence")
             : `${t("ui.report.runContext")} ${status.job_status.replaceAll("_", " ")}`}
         </span>
-        <small>{t("ui.report.requiredEvidence")} {status.artifact_status.replaceAll("_", " ")}</small>
+        <small>
+          {t("ui.report.requiredEvidence")}{" "}
+          {status.artifact_status.replaceAll("_", " ")}
+        </small>
       </div>
       <dl className="adapter-status-grid">
         {status.namespace && (

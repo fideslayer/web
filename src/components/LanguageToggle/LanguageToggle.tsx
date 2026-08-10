@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import type { Locale } from "../../i18nTranslations";
+import type { Locale } from "../../i18n";
 import { useTranslation } from "../../i18n";
 import "../ThemeToggle/theme-toggle.css";
 
@@ -8,7 +8,10 @@ const MantineSegmentedControl = lazy(async () => {
   return { default: SegmentedControl };
 });
 
-export function LanguageToggle({ locale, onLocaleChange }: {
+export function LanguageToggle({
+  locale,
+  onLocaleChange,
+}: {
   locale: Locale;
   onLocaleChange: (locale: Locale) => void;
 }) {
@@ -34,7 +37,11 @@ export function LanguageToggle({ locale, onLocaleChange }: {
     if (handler) handler();
   };
   const fallback = (
-    <div className="theme-options language-options" role="group" aria-label={t("app.settings.language.groupAria")}>
+    <div
+      className="theme-options language-options"
+      role="group"
+      aria-label={t("app.settings.language.groupAria")}
+    >
       {options.map((option) => (
         <button
           aria-pressed={locale === option.value}
@@ -52,12 +59,19 @@ export function LanguageToggle({ locale, onLocaleChange }: {
   );
 
   return (
-    <section className="theme-switcher" aria-label={t("app.settings.language.switcherAria")}>
-      <span className="theme-switcher-label">{t("app.settings.language.title")}</span>
+    <section
+      className="theme-switcher"
+      aria-label={t("app.settings.language.switcherAria")}
+    >
+      <span className="theme-switcher-label">
+        {t("app.settings.language.title")}
+      </span>
       <Suspense fallback={fallback}>
         <MantineSegmentedControl
           aria-label={t("app.settings.language.groupAria")}
-          classNames={{ root: "theme-options language-options language-options-control" }}
+          classNames={{
+            root: "theme-options language-options language-options-control",
+          }}
           data={options}
           fullWidth
           radius="xl"

@@ -1,35 +1,57 @@
 // cspell:disable
-import { ADDITIONAL_TRANSLATIONS, type AdditionalTranslationKey } from "./additionalTranslations";
-import { WORKFLOW_TRANSLATIONS, type WorkflowTranslationKey } from "./workflowTranslations";
-import { SETUP_DESCRIPTION_TRANSLATIONS, type SetupDescriptionTranslationKey } from "./setupDescriptionTranslations";
-import { ONBOARDING_TRANSLATIONS, type OnboardingTranslationKey } from "./onboardingTranslations";
-import { WORKSPACE_REPORT_TRANSLATIONS, type WorkspaceReportTranslationKey } from "./workspaceReportTranslations";
-import { AGENT_TRANSLATIONS, type AgentTranslationKey } from "./agentTranslations";
-
+import {
+  ADDITIONAL_TRANSLATIONS,
+  type AdditionalTranslationKey,
+} from "./additionalTranslations";
+import {
+  WORKFLOW_TRANSLATIONS,
+  type WorkflowTranslationKey,
+} from "./workflowTranslations";
+import {
+  SETUP_DESCRIPTION_TRANSLATIONS,
+  type SetupDescriptionTranslationKey,
+} from "./setupDescriptionTranslations";
+import {
+  ONBOARDING_TRANSLATIONS,
+  type OnboardingTranslationKey,
+} from "./onboardingTranslations";
+import {
+  WORKSPACE_REPORT_TRANSLATIONS,
+  type WorkspaceReportTranslationKey,
+} from "./workspaceReportTranslations";
+import {
+  AGENT_TRANSLATIONS,
+  type AgentTranslationKey,
+} from "./agentTranslations";
 
 export type Locale = "en" | "es" | "he";
 
 const ENGLISH_TRANSLATIONS = {
   "app.auth.checkingSession.detail": "Preparing secure access to FidesLayer.",
   "app.auth.checkingSession.title": "Checking your session",
-  "app.auth.config.detail": "Set {missing} before serving the protected product UI.",
+  "app.auth.config.detail":
+    "Set {missing} before serving the protected product UI.",
   "app.auth.config.title": "Auth0 configuration required",
   "app.auth.error.title": "Authentication failed",
-  "app.auth.passwordless.codeHint": "It may take a few seconds to arrive. Check your spam folder too.",
+  "app.auth.passwordless.codeHint":
+    "It may take a few seconds to arrive. Check your spam folder too.",
   "app.auth.passwordless.codeSentTo": "Code sent to",
   "app.auth.passwordless.codeLabel": "Verification code",
   "app.auth.passwordless.differentEmail": "Use a different email",
-  "app.auth.passwordless.emailHint": "Use the email linked to your FidesLayer account.",
+  "app.auth.passwordless.emailHint":
+    "Use the email linked to your FidesLayer account.",
   "app.auth.passwordless.emailLabel": "Email address",
   "app.auth.passwordless.progress": "Sign-in progress",
   "app.auth.passwordless.resend": "Resend code",
   "app.auth.passwordless.sendCode": "Send verification code",
   "app.auth.passwordless.verify": "Verify",
   "app.auth.passwordless.verifyAndContinue": "Verify and continue",
-  "app.auth.passwordless.verifyDetail": "Enter the six-digit code we sent to continue.",
+  "app.auth.passwordless.verifyDetail":
+    "Enter the six-digit code we sent to continue.",
   "app.auth.passwordless.verifyTitle": "Check your email",
   "app.auth.signIn.action": "Continue with Auth0",
-  "app.auth.signIn.detail": "Use your Auth0 account to access protected flows, runs, evidence, and workspace settings.",
+  "app.auth.signIn.detail":
+    "Use your Auth0 account to access protected flows, runs, evidence, and workspace settings.",
   "app.auth.signIn.title": "Sign in to FidesLayer",
   "app.auth.signedIn": "Signed in",
   "app.auth.signOut": "Sign out",
@@ -51,7 +73,8 @@ const ENGLISH_TRANSLATIONS = {
   "app.layout.profileAria": "Open Profile menu",
   "app.layout.selectSystem": "Select a System",
   "app.layout.systemFlows": "System Flows",
-  "app.layout.systemRequired": "Select a System on the workspace home before creating Flows or reviewing Runs.",
+  "app.layout.systemRequired":
+    "Select a System on the workspace home before creating Flows or reviewing Runs.",
   "app.layout.systemRuns": "System Runs",
   "app.layout.systemScheduling": "System Scheduling",
   "app.layout.systems": "Systems",
@@ -59,30 +82,38 @@ const ENGLISH_TRANSLATIONS = {
   "app.layout.validationReview": "Validation review",
   "app.layout.workspace": "Workspace",
   "app.layout.workspaceSettings": "Workspace settings",
-  "app.settings.language.description": "Choose the interface language used across this browser.",
+  "app.settings.language.description":
+    "Choose the interface language used across this browser.",
   "app.settings.language.title": "Language",
   "app.settings.language.english": "English",
   "app.settings.language.hebrew": "Hebrew",
   "app.settings.language.spanish": "Spanish",
   "app.settings.language.groupAria": "Choose interface language",
   "app.settings.language.switcherAria": "Interface language",
-  "app.settings.user.description": "Control device-specific review preferences for your account only.",
+  "app.settings.user.description":
+    "Control device-specific review preferences for your account only.",
   "app.settings.user.eyebrow": "User settings",
   "app.settings.user.title": "Personal preferences",
-  "app.settings.user.appearance.description": "Choose the color theme used across FidesLayer on this device.",
+  "app.settings.user.appearance.description":
+    "Choose the color theme used across FidesLayer on this device.",
   "app.settings.user.appearance.title": "Appearance",
-  "app.settings.user.debugging.description": "Developer-only visibility for runtime internals.",
+  "app.settings.user.debugging.description":
+    "Developer-only visibility for runtime internals.",
   "app.settings.user.debugging.title": "Debugging",
   "app.settings.userSettings": "User settings",
   "app.settings.account.deleteTitle": "Delete account",
-  "app.settings.account.deleteDescription": "Permanently delete your FidesLayer data and Auth0 account. This cannot be undone.",
+  "app.settings.account.deleteDescription":
+    "Permanently delete your FidesLayer data and Auth0 account. This cannot be undone.",
   "app.settings.account.deleteAction": "Delete my account",
-  "app.settings.account.deleteConfirmTitle": "Are you sure you want to delete your account?",
-  "app.settings.account.deleteConfirmDescription": "All account access and saved workspace data will be permanently deleted.",
+  "app.settings.account.deleteConfirmTitle":
+    "Are you sure you want to delete your account?",
+  "app.settings.account.deleteConfirmDescription":
+    "All account access and saved workspace data will be permanently deleted.",
   "app.settings.account.confirmDelete": "Permanently delete account",
   "app.settings.account.cancel": "Cancel",
   "app.settings.account.deleting": "Deleting account…",
-  "app.settings.account.deleteError": "We could not delete your account. Please try again.",
+  "app.settings.account.deleteError":
+    "We could not delete your account. Please try again.",
   "app.theme.dark": "Dark",
   "app.theme.groupAria": "Choose color theme",
   "app.theme.label": "Theme",
@@ -90,7 +121,14 @@ const ENGLISH_TRANSLATIONS = {
   "app.theme.switcherAria": "Theme mode",
 } as const;
 
-export type TranslationKey = keyof typeof ENGLISH_TRANSLATIONS | AdditionalTranslationKey | WorkflowTranslationKey | SetupDescriptionTranslationKey | OnboardingTranslationKey | WorkspaceReportTranslationKey | AgentTranslationKey;
+export type TranslationKey =
+  | keyof typeof ENGLISH_TRANSLATIONS
+  | AdditionalTranslationKey
+  | WorkflowTranslationKey
+  | SetupDescriptionTranslationKey
+  | OnboardingTranslationKey
+  | WorkspaceReportTranslationKey
+  | AgentTranslationKey;
 type TranslationCatalog = Record<TranslationKey, string>;
 
 // prettier-ignore
