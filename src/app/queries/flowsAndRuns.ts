@@ -27,15 +27,21 @@ export function useCreateFlowMutation() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (flow: Omit<Flow, "id" | "created_at">) => api.createFlow(flow),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.flows }),
+    onSuccess: () =>
+      queryClient.invalidateQueries({ queryKey: queryKeys.flows }),
   });
 }
 
 export function useStartRunMutation() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: ({ flowId, environmentKey }: { flowId: string; environmentKey?: string | null }) =>
-      api.startRun(flowId, environmentKey),
+    mutationFn: ({
+      flowId,
+      environmentKey,
+    }: {
+      flowId: string;
+      environmentKey?: string | null;
+    }) => api.startRun(flowId, environmentKey),
     onSuccess: () =>
       Promise.all([
         queryClient.invalidateQueries({ queryKey: queryKeys.runs }),

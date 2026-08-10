@@ -12,7 +12,11 @@ import { createUserSystem, readUserSystems, writeUserSystems } from "../componen
 import type { UserSystemRecord } from "../components/SettingsPage/systemPreferences";
 import { useWorkspaceTransfer } from "./workspaceTransfer";
 import { useThemeMode } from "../theme";
-import { useFlowsQuery, useRunsQuery, useStartRunMutation } from "./queries/flowsAndRuns";
+import {
+  useFlowsQuery,
+  useRunsQuery,
+  useStartRunMutation,
+} from "./queries/flowsAndRuns";
 import { APP_PATHS } from "./paths";
 import type { AppState } from "./stateTypes";
 import { DEFAULT_WORKSPACE_ID } from "../workspaceReports";
@@ -69,17 +73,14 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const selectRun = useCallback((runId: string) => {
     void navigate(APP_PATHS.run(runId));
   }, [navigate]);
-
   const startRun = useCallback(async (flowId: string) => {
     const run = await startRunMutation.mutateAsync({ flowId });
     void navigate(APP_PATHS.run(run.id));
   }, [navigate, startRunMutation]);
-
   const selectedFlowForRun = useCallback((runId: string) => {
     const run = runs.find((candidate) => candidate.id === runId);
     return flows.find((flow) => flow.id === run?.flow_id) ?? null;
   }, [flows, runs]);
-
   const createSystem = useCallback(async (draft: SystemCreateDraft) => {
     const systemName = draft.systemName.trim();
     const saved = writeUserSystems(createUserSystem(systemRecords, systemName));
@@ -87,7 +88,6 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     setSelectedSystemId(systemName);
     return systemName;
   }, [systemRecords]);
-
   const { exportWorkspace, importWorkspace } = useWorkspaceTransfer({
     flows,
     refresh,
