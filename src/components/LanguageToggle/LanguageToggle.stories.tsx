@@ -18,10 +18,16 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const storyOnLocaleChange = (locale: "en" | "es" | "he") => locale;
+const storyOnLocaleChange = (locale: "en" | "es" | "he" | "hi") => locale;
 
-function InteractiveLanguageToggle({ initialLocale }: { initialLocale: "en" | "es" | "he" }) {
-  const [locale, setLocale] = useState<"en" | "es" | "he">(initialLocale);
+function InteractiveLanguageToggle({
+  initialLocale,
+}: {
+  initialLocale: "en" | "es" | "he" | "hi";
+}) {
+  const [locale, setLocale] = useState<"en" | "es" | "he" | "hi">(
+    initialLocale,
+  );
   return <LanguageToggle locale={locale} onLocaleChange={setLocale} />;
 }
 
@@ -38,6 +44,15 @@ export const Spanish: Story = {
 export const Hebrew: Story = {
   args: { locale: "he", onLocaleChange: storyOnLocaleChange },
   render: () => <InteractiveLanguageToggle initialLocale="he" />,
+};
+
+export const Hindi: Story = {
+  args: { locale: "hi", onLocaleChange: storyOnLocaleChange },
+  render: () => (
+    <I18nProvider initialLocale="hi">
+      <InteractiveLanguageToggle initialLocale="hi" />
+    </I18nProvider>
+  ),
 };
 
 export const Narrow: Story = {

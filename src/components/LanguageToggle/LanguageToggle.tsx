@@ -1,12 +1,7 @@
-import { lazy, Suspense } from "react";
+import { Button, Group, Stack, Text } from "@mantine/core";
 import type { Locale } from "../../i18n";
 import { useTranslation } from "../../i18n";
-import "../ThemeToggle/theme-toggle.css";
-
-const MantineSegmentedControl = lazy(async () => {
-  const { SegmentedControl } = await import("@mantine/core");
-  return { default: SegmentedControl };
-});
+import "./language-toggle.css";
 
 export function LanguageToggle({
   locale,
@@ -16,70 +11,45 @@ export function LanguageToggle({
   onLocaleChange: (locale: Locale) => void;
 }) {
   const { t } = useTranslation();
-  const options = [
+  const options: Array<{ label: string; value: Locale }> = [
     { label: t("app.settings.language.english"), value: "en" },
     { label: t("app.settings.language.spanish"), value: "es" },
     { label: t("app.settings.language.hebrew"), value: "he" },
+    { label: t("app.settings.language.hindi"), value: "hi" },
   ];
-  const localeHandlers: Record<Locale, () => void> = {
-    en: () => {
-      onLocaleChange("en");
-    },
-    es: () => {
-      onLocaleChange("es");
-    },
-    he: () => {
-      onLocaleChange("he");
-    },
-  };
-  const handleLocaleChange = (value: string) => {
-    const handler = localeHandlers[value as Locale];
-    if (handler) handler();
-  };
-  const fallback = (
-    <div
-      className="theme-options language-options"
-      role="group"
-      aria-label={t("app.settings.language.groupAria")}
-    >
-      {options.map((option) => (
-        <button
-          aria-pressed={locale === option.value}
-          className={locale === option.value ? "active" : ""}
-          key={option.value}
-          type="button"
-          onClick={() => {
-            handleLocaleChange(option.value);
-          }}
-        >
-          {option.label}
-        </button>
-      ))}
-    </div>
-  );
 
   return (
-    <section
-      className="theme-switcher"
+    <Stack
+      component="section"
+      gap="xs"
       aria-label={t("app.settings.language.switcherAria")}
     >
-      <span className="theme-switcher-label">
+      <Text component="span" fw={600} size="sm">
         {t("app.settings.language.title")}
-      </span>
-      <Suspense fallback={fallback}>
-        <MantineSegmentedControl
-          aria-label={t("app.settings.language.groupAria")}
-          classNames={{
-            root: "theme-options language-options language-options-control",
-          }}
-          data={options}
-          fullWidth
-          radius="xl"
-          size="sm"
-          value={locale}
-          onChange={handleLocaleChange}
-        />
-      </Suspense>
-    </section>
+      </Text>
+      <Group
+        className="language-options"
+        gap="xs"
+        role="group"
+        wrap="wrap"
+        aria-label={t("app.settings.language.groupAria")}
+      >
+        {options.map((option) => {
+          const selected = locale === option.value;
+          return (
+            <Button
+              aria-pressed={selected}
+              className="language-option"
+              key={option.value}
+              type="button"
+              variant={selected ? "filled" : "default"}
+              onClick={() => onLocaleChange(option.value)}
+            >
+              {option.label}
+            </Button>
+          );
+        })}
+      </Group>
+    </Stack>
   );
 }

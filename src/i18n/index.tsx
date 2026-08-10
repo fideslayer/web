@@ -21,11 +21,19 @@ type I18nContextValue = {
   t: (key: TranslationKey, variables?: TranslationVariables) => string;
 };
 
-const SUPPORTED_LOCALES = new Set<Locale>(["en", "es", "he"]);
+const SUPPORTED_LOCALES = new Set<Locale>(["en", "es", "he", "hi"]);
 const I18nContext = createContext<I18nContextValue | null>(null);
 
-export function I18nProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>(readLocale);
+export function I18nProvider({
+  children,
+  initialLocale,
+}: {
+  children: ReactNode;
+  initialLocale?: Locale;
+}) {
+  const [locale, setLocaleState] = useState<Locale>(
+    () => initialLocale ?? readLocale(),
+  );
 
   useEffect(() => {
     persistLocale(locale);
@@ -76,6 +84,7 @@ function readLocale(): Locale {
 
   const preferred = window.navigator.language.toLowerCase();
   if (preferred.startsWith("he")) return "he";
+  if (preferred.startsWith("hi")) return "hi";
   return preferred.startsWith("es") ? "es" : "en";
 }
 

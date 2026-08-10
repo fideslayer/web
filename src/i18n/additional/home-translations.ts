@@ -6,6 +6,11 @@ export const HOME_TRANSLATIONS = {
     "ui.home.selectedSystemDescription":
       "System owns Flows and Environments. Runs below are only the runs for this selected System.",
   },
+  hi: {
+    "ui.home.selectedSystem": "चयनित सिस्टम",
+    "ui.home.selectedSystemDescription":
+      "सिस्टम प्रवाह और वातावरण का स्वामी है। नीचे दिए गए रन केवल इस चयनित सिस्टम के लिए रन हैं।",
+  },
   es: {
     "ui.home.selectedSystem": "Sistema seleccionado",
     "ui.home.selectedSystemDescription":

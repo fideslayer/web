@@ -7,6 +7,12 @@ export const ENVIRONMENTS_TRANSLATIONS = {
     "ui.environments.description":
       "Manage product systems as the parent scope. Flows and Environments sit side by side under the System; Runs connect one Flow to one Environment. Runtime is fixed: every run uses Kubernetes.",
   },
+  hi: {
+    "ui.environments.eyebrow": "प्रणाली",
+    "ui.environments.title": "सिस्टम प्रबंधन",
+    "ui.environments.description":
+      "उत्पाद प्रणालियों को मूल दायरे के रूप में प्रबंधित करें। सिस्टम के अंतर्गत प्रवाह और वातावरण साथ-साथ बैठते हैं; रन एक प्रवाह को एक पर्यावरण से जोड़ते हैं। रनटाइम निश्चित है: प्रत्येक रन कुबेरनेट्स का उपयोग करता है।",
+  },
   es: {
     "ui.environments.eyebrow": "Sistemas",
     "ui.environments.title": "Gestión de sistemas",

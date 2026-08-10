@@ -12,6 +12,17 @@ export const REVIEW_TRANSLATIONS = {
     "ui.review.stopStartup": "Stop startup",
     "ui.review.stopRun": "Stop run",
   },
+  hi: {
+    "ui.review.title": "मानव समीक्षा",
+    "ui.review.marked": "चिन्हित",
+    "ui.review.at": "पर",
+    "ui.review.note": "समीक्षा नोट (वैकल्पिक)",
+    "ui.review.accept": "स्वीकार करना",
+    "ui.review.exception": "अपवाद",
+    "ui.review.exceptionLabel": "अपवाद निर्णय",
+    "ui.review.stopStartup": "स्टार्टअप बंद करो",
+    "ui.review.stopRun": "भागना बंद करो",
+  },
   es: {
     "ui.review.title": "Revisión humana",
     "ui.review.marked": "Marcado",

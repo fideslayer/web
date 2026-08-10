@@ -31,6 +31,37 @@ export const WORKSPACE_REPORT_TRANSLATIONS = {
     "ui.workspaceReports.form.saving": "Saving report…",
     "ui.workspaceReports.form.save": "Save report",
   },
+  hi: {
+    "ui.workspaceReports.eyebrow": "कार्यक्षेत्र रिपोर्ट",
+    "ui.workspaceReports.title": "रिपोर्टों",
+    "ui.workspaceReports.description":
+      "पुन: प्रयोज्य रिपोर्ट टेम्प्लेट उन प्रश्नों और साक्ष्यों को परिभाषित करते हैं जिन्हें सत्यापन द्वारा एकत्र किया जाना चाहिए।",
+    "ui.workspaceReports.create": "रिपोर्ट बनाएं",
+    "ui.workspaceReports.edit": "रिपोर्ट संपादित करें",
+    "ui.workspaceReports.loading": "रिपोर्ट लोड हो रही है...",
+    "ui.workspaceReports.noDescription": "कोई विवरण नहीं",
+    "ui.workspaceReports.delete": "मिटाना",
+    "ui.workspaceReports.empty":
+      "अभी तक कोई कार्यस्थान रिपोर्ट नहीं. सत्यापन प्रारंभ करने से पहले एक बनाएं.",
+    "ui.workspaceReports.setup.eyebrow": "4. रिपोर्ट",
+    "ui.workspaceReports.setup.help":
+      "कम से कम एक सहेजी गई कार्यस्थान रिपोर्ट चुनें। इसके प्रश्न और साक्ष्य आवश्यकताएँ नई मान्यता से जुड़ी हुई हैं।",
+    "ui.workspaceReports.setup.title": "रिपोर्ट चुनें",
+    "ui.workspaceReports.setup.description":
+      "रिपोर्ट पुन: प्रयोज्य हैं. इस रन सेटअप के बाहर उन्हें संपादित करें या बनाएं।",
+    "ui.workspaceReports.setup.availableAria": "उपलब्ध कार्यस्थान रिपोर्ट",
+    "ui.workspaceReports.setup.defaultDescription":
+      "पुन: प्रयोज्य रिपोर्ट टेम्पलेट",
+    "ui.workspaceReports.setup.empty":
+      "अभी तक कोई कार्यस्थान रिपोर्ट मौजूद नहीं है. इस सत्यापन को शुरू करने से पहले एक रिपोर्ट बनाएं।",
+    "ui.workspaceReports.form.name": "रिपोर्ट का नाम",
+    "ui.workspaceReports.form.description": "विवरण",
+    "ui.workspaceReports.form.template": "रिपोर्ट टेम्पलेट",
+    "ui.workspaceReports.form.templateDescription":
+      "इस पुन: प्रयोज्य रिपोर्ट को एकत्रित करने के लिए आवश्यक प्रश्न और साक्ष्य जोड़ें।",
+    "ui.workspaceReports.form.saving": "रिपोर्ट सहेजी जा रही है...",
+    "ui.workspaceReports.form.save": "रिपोर्ट सहेजें",
+  },
   es: {
     "ui.workspaceReports.eyebrow": "Informes del espacio de trabajo",
     "ui.workspaceReports.title": "Informes",

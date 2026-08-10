@@ -95,7 +95,7 @@ ${profileMenu}`;
   );
 });
 
-test("client exposes English and Spanish i18n preferences without server coupling", () => {
+test("client exposes English, Spanish, Hebrew, and Hindi i18n preferences without server coupling", () => {
   assertFile("i18n/index.tsx");
   assertFile("i18n/translations.ts");
   assertFile("components/LanguageToggle/LanguageToggle.tsx");
@@ -107,22 +107,29 @@ test("client exposes English and Spanish i18n preferences without server couplin
   const layout = read("app/layout.tsx");
   const userSettings = read("components/SettingsPage/UserSettingsPage.tsx");
   const languageToggle = read("components/LanguageToggle/LanguageToggle.tsx");
+  const languageToggleStory = read(
+    "components/LanguageToggle/LanguageToggle.stories.tsx",
+  );
+  const languageToggleStyles = read(
+    "components/LanguageToggle/language-toggle.css",
+  );
   const surface = `${app}
 ${main}
 ${i18n}
 ${layout}
 ${userSettings}
-${languageToggle}`;
+${languageToggle}
+${languageToggleStory}`;
 
   assert.match(
     translations,
-    /export type Locale = "en" \| "es" \| "he"/,
-    "client should support English, Spanish, and Hebrew",
+    /export type Locale = "en" \| "es" \| "he" \| "hi"/,
+    "client should support English, Spanish, Hebrew, and Hindi",
   );
   assert.match(
     translations,
-    /en:\s*{[\s\S]*\.\.\.ENGLISH_TRANSLATIONS,[\s\S]*es:\s*{[\s\S]*he:\s*{/m,
-    "translation bundles should include English, Spanish, and Hebrew dictionaries",
+    /en:\s*{[\s\S]*\.\.\.ENGLISH_TRANSLATIONS,[\s\S]*es:\s*{[\s\S]*hi:\s*{[\s\S]*he:\s*{/m,
+    "translation bundles should include English, Spanish, Hebrew, and Hindi dictionaries",
   );
   assert.match(
     localStorageKeys,
@@ -146,22 +153,42 @@ ${languageToggle}`;
   );
   assert.match(
     languageToggle,
-    /onLocaleChange\("en"\)/,
+    /value: "en"/,
     "language toggle should let users choose English",
   );
   assert.match(
     languageToggle,
-    /onLocaleChange\("es"\)/,
+    /value: "es"/,
     "language toggle should let users choose Spanish",
   );
   assert.match(
     languageToggle,
-    /onLocaleChange\("he"\)/,
+    /value: "he"/,
     "language toggle should let users choose Hebrew",
+  );
+  assert.match(
+    languageToggle,
+    /value: "hi"/,
+    "language toggle should let users choose Hindi",
+  );
+  assert.match(
+    languageToggleStory,
+    /I18nProvider initialLocale="hi"/,
+    "Hindi Storybook evidence should render localized Hindi copy",
+  );
+  assert.match(
+    languageToggleStyles,
+    /flex: 1 1 7rem/,
+    "language choices should wrap when their container narrows",
+  );
+  assert.match(
+    languageToggle,
+    /<Group[\s\S]*wrap="wrap"/,
+    "language choices should use the UI library's responsive group",
   );
   assert.doesNotMatch(
     surface,
-    /api\.[a-zA-Z]*Language|\/language|\/locale/,
+    /api\.[a-zA-Z]*Language|["'`]\/(?:language|locale)(?:["'`]|\/)/,
     "client language preference should not depend on server APIs yet",
   );
 });

@@ -32,6 +32,37 @@ export const COVERAGE_TRANSLATIONS = {
     "ui.coverage.state.stale": "stale",
     "ui.coverage.state.accepted": "accepted",
   },
+  hi: {
+    "ui.coverage.emptyTitle": "कवरेज बदलें",
+    "ui.coverage.emptyDescription":
+      "अभी तक कोई परिवर्तन कॉन्फ़िगर नहीं किया गया है. कवरेज शुरू करने के लिए एक रन फ़्लो बनाएं।",
+    "ui.coverage.eyebrow": "कवरेज चलाएँ",
+    "ui.coverage.title": "सार्थक उत्पाद परिवर्तन",
+    "ui.coverage.environment": "पर्यावरण",
+    "ui.coverage.goal": "लक्ष्य",
+    "ui.coverage.latestRun": "नवीनतम रन",
+    "ui.coverage.missing": "गुम",
+    "ui.coverage.none": "कोई नहीं",
+    "ui.coverage.start": "दौड़ना शुरू करें",
+    "ui.coverage.retry": "कवरेज का पुनः प्रयास करें",
+    "ui.coverage.open": "परिणाम खोलें",
+    "ui.coverage.reasonMissingUrl": "एकीकृत परिवेश URL अनुपलब्ध है.",
+    "ui.coverage.reasonMissingGoal": "रन फ़्लो लक्ष्य गुम.",
+    "ui.coverage.reasonNoRun": "अभी तक कोई भी रन इस बदलाव को कवर नहीं करता है।",
+    "ui.coverage.reasonRunning": "नवीनतम रन अभी भी सक्रिय है.",
+    "ui.coverage.reasonAccepted": "मानव समीक्षा दर्ज की गई: {decision}।",
+    "ui.coverage.reasonStale":
+      "नवीनतम रिपोर्ट वर्तमान परिवर्तन संदर्भ से पहले की है।",
+    "ui.coverage.reasonBlocked":
+      "नवीनतम रन में भरोसेमंद रिपोर्ट साक्ष्य का अभाव है।",
+    "ui.coverage.reasonReady": "नवीनतम रिपोर्ट मानव समीक्षा के लिए तैयार है।",
+    "ui.coverage.state.needsRun": "चलाने की जरूरत है",
+    "ui.coverage.state.running": "दौड़ना",
+    "ui.coverage.state.ready": "निर्णय के लिए तैयार",
+    "ui.coverage.state.blocked": "अवरोधित",
+    "ui.coverage.state.stale": "बासी",
+    "ui.coverage.state.accepted": "स्वीकृत",
+  },
   es: {
     "ui.coverage.emptyTitle": "Cobertura de cambios",
     "ui.coverage.emptyDescription":
