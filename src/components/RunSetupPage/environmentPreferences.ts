@@ -43,9 +43,13 @@ function normalizeEnvironmentPrompts(environments: EnvironmentPromptDraft[]) {
 export function readEnvironmentPrompts() {
   if (!canUseLocalStorage()) return defaultEnvironmentPrompts;
   try {
-    const raw = globalThis.localStorage.getItem(LOCAL_STORAGE_KEYS.environmentPrompts);
+    const raw = globalThis.localStorage.getItem(
+      LOCAL_STORAGE_KEYS.environmentPrompts,
+    );
     if (!raw) return defaultEnvironmentPrompts;
-    return normalizeEnvironmentPrompts(JSON.parse(raw) as EnvironmentPromptDraft[]);
+    return normalizeEnvironmentPrompts(
+      JSON.parse(raw) as EnvironmentPromptDraft[],
+    );
   } catch {
     return defaultEnvironmentPrompts;
   }
@@ -62,35 +66,41 @@ export async function loadEnvironmentPrompts() {
   }
 }
 
-export async function writeEnvironmentPrompts(environments: EnvironmentPromptDraft[]) {
+export async function writeEnvironmentPrompts(
+  environments: EnvironmentPromptDraft[],
+) {
   const normalized = normalizeEnvironmentPrompts(environments);
   const settings = await api.updateEnvironmentSettings({
-    environments: environmentMap({ environments: normalized, selectedEnvironment: normalized[0]?.id ?? "" }),
+    environments: environmentMap({
+      environments: normalized,
+      selectedEnvironment: normalized[0]?.id ?? "",
+    }),
   });
   const saved = settingsToDrafts(settings);
   cacheEnvironmentPrompts(saved);
   return saved;
 }
 
-export async function resetEnvironmentPrompts() {
-  return writeEnvironmentPrompts(defaultEnvironmentPrompts);
-}
-
 function settingsToDrafts(settings: EnvironmentSettings) {
-  const drafts = Object.entries(settings.environments).map(([name, environment]) => ({
-    id: name,
-    systemName: environment.system_name?.trim() || "Primary website",
-    name,
-    siteUrl: environment.site_url?.trim() || undefined,
-    initialPrompt: environment.initial_prompt,
-    accessPolicy: environment.access_policy ?? defaultSystemAccessPolicy,
-  }));
+  const drafts = Object.entries(settings.environments).map(
+    ([name, environment]) => ({
+      id: name,
+      systemName: environment.system_name?.trim() || "Primary website",
+      name,
+      siteUrl: environment.site_url?.trim() || undefined,
+      initialPrompt: environment.initial_prompt,
+      accessPolicy: environment.access_policy ?? defaultSystemAccessPolicy,
+    }),
+  );
   return normalizeEnvironmentPrompts(drafts);
 }
 
 function cacheEnvironmentPrompts(environments: EnvironmentPromptDraft[]) {
   if (canUseLocalStorage()) {
-    globalThis.localStorage.setItem(LOCAL_STORAGE_KEYS.environmentPrompts, JSON.stringify(environments));
+    globalThis.localStorage.setItem(
+      LOCAL_STORAGE_KEYS.environmentPrompts,
+      JSON.stringify(environments),
+    );
   }
 }
 

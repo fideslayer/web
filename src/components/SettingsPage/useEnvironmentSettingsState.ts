@@ -1,21 +1,26 @@
 import { useEffect, useMemo, useState } from "react";
-import type { SystemAccessPolicy } from "../../systemAccessTypes";
-import { defaultSystemAccessPolicy } from "../../systemAccessTypes";
-import { removeEnvironment, updateEnvironment } from "../RunSetupPage/runEnvironment";
 import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
-import { loadEnvironmentPrompts, readEnvironmentPrompts, resetEnvironmentPrompts, writeEnvironmentPrompts } from "../RunSetupPage/environmentPreferences";
-import { uniqueEnvironmentId, validateEnvironmentPromptDrafts } from "./environmentSettingsHelpers";
+import { readEnvironmentPrompts } from "../RunSetupPage/environmentPreferences";
+import { useSystemsQuery } from "../../app/queries/systems";
+import { useEnvironmentSettingsPersistence } from "./useEnvironmentSettingsPersistence";
+import {
+  createSystemFromDraft,
+  emptyEnvironmentDraft,
+  useEnvironmentSettingsDraftActions,
+  type EnvironmentSettingsState,
+} from "./environmentSettingsDraftActions";
 import type { SystemCreateDraft } from "./SystemCreateModal";
-import { createUserSystem, readUserSystems } from "./systemPreferences";
-interface EnvironmentSettingsState {
-  selectedEnvironment: string;
-  environments: EnvironmentPromptDraft[];
+
+export interface EnvironmentSettingsProps {
+  initialCreateModalOpen?: boolean;
+  initialSystemCreateModalOpen?: boolean;
+  initialEnvironments?: EnvironmentPromptDraft[];
+  initialError?: string | null;
+  loadOnMount?: boolean;
 }
 
-export interface EnvironmentSettingsProps { initialCreateModalOpen?: boolean; initialSystemCreateModalOpen?: boolean;
-  initialEnvironments?: EnvironmentPromptDraft[]; initialError?: string | null; loadOnMount?: boolean; }
-
 const emptySystemDraft: SystemCreateDraft = { systemName: "" };
+
 export function useEnvironmentSettingsState({
   initialCreateModalOpen = false,
   initialSystemCreateModalOpen = false,
@@ -23,6 +28,7 @@ export function useEnvironmentSettingsState({
   initialError = null,
   loadOnMount = true,
 }: EnvironmentSettingsProps = {}) {
+  const systemsQuery = useSystemsQuery();
   const [state, setState] = useState<EnvironmentSettingsState>(() => {
     const environments = initialEnvironments ?? readEnvironmentPrompts();
     return { selectedEnvironment: environments[0]?.id ?? "", environments };
@@ -30,119 +36,115 @@ export function useEnvironmentSettingsState({
   const [saved, setSaved] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(initialError);
-  const [loading, setLoading] = useState(loadOnMount);
-  const [createModalOpen, setCreateModalOpen] = useState(initialCreateModalOpen);
-  const [createDraft, setCreateDraft] = useState({ systemName: "", name: "", siteUrl: "", initialPrompt: "" });
+  const [createModalOpen, setCreateModalOpen] = useState(
+    initialCreateModalOpen,
+  );
+  const [createDraft, setCreateDraft] = useState(emptyEnvironmentDraft);
   const [createError, setCreateError] = useState<string | null>(null);
-  const [systemCreateOpen, setSystemCreateOpen] = useState(initialSystemCreateModalOpen);
-  const [systemDraft, setSystemDraft] = useState<SystemCreateDraft>(emptySystemDraft);
-  const [systemCreateError, setSystemCreateError] = useState<string | null>(null);
+  const [systemCreateOpen, setSystemCreateOpen] = useState(
+    initialSystemCreateModalOpen,
+  );
+  const [systemDraft, setSystemDraft] =
+    useState<SystemCreateDraft>(emptySystemDraft);
+  const [systemCreateError, setSystemCreateError] = useState<string | null>(
+    null,
+  );
+  const actions = useEnvironmentSettingsDraftActions({
+    setError,
+    setSaved,
+    setState,
+  });
 
   useEffect(() => {
-    if (!loadOnMount) return undefined;
-    let active = true;
-    loadEnvironmentPrompts().then((environments) => {
-      if (active) setState({ selectedEnvironment: environments[0]?.id ?? "", environments });
-    }).catch((error_) => {
-      if (active) setError(error_ instanceof Error ? error_.message : String(error_));
-    }).finally(() => {
-      if (active) setLoading(false);
+    if (!loadOnMount || !systemsQuery.data) return;
+    setState({
+      selectedEnvironment: systemsQuery.data[0]?.id ?? "",
+      environments: systemsQuery.data,
     });
-    return () => { active = false; };
-  }, [loadOnMount]);
-  const selected = useMemo(() => state.environments.find((item) => item.id === state.selectedEnvironment) ?? state.environments[0],
-    [state.environments, state.selectedEnvironment]);
-  const completeCount = state.environments.filter((item) => item.name.trim() && item.initialPrompt.trim()).length;
-  const mutate = (updater: (current: EnvironmentSettingsState) => EnvironmentSettingsState) => {
-    setSaved(false);
-    setError(null);
-    setState(updater);
-  };
-  const update = (id: string, patch: Partial<EnvironmentPromptDraft>) => {
-    mutate((current) => ({ ...current, environments: updateEnvironment(current, id, patch) }));
-  };
-  const remove = (id: string) => mutate((current) => removeEnvironment(current, id));
-  const select = (id: string) => setState((current) => ({ ...current, selectedEnvironment: id }));
-  const save = async () => {
-    setError(null);
-    const validationErrors = validateEnvironmentPromptDrafts(state.environments);
-    if (validationErrors.length > 0) return setError(`Fix environment settings before saving: ${validationErrors.join(" ")}`);
-    setSaving(true);
-    try {
-      const environments = await writeEnvironmentPrompts(state.environments);
-      setState({ selectedEnvironment: environments[0]?.id ?? "", environments });
-      setSaved(true);
-    } catch (error_) {
-      setError(error_ instanceof Error ? error_.message : String(error_));
-    } finally {
-      setSaving(false);
-    }
-  };
-  const reset = async () => {
-    setError(null);
-    setSaving(true);
-    try {
-      const environments = await resetEnvironmentPrompts();
-      setState({ selectedEnvironment: environments[0]?.id ?? "", environments });
-      setSaved(true);
-    } catch (error_) {
-      setError(error_ instanceof Error ? error_.message : String(error_));
-    } finally {
-      setSaving(false);
-    }
-  };
+  }, [loadOnMount, systemsQuery.data]);
 
-  const addEnvironment = (systemName: string, name: string, siteUrl: string, initialPrompt: string, setCreateError: (value: string) => void) => {
-    if (state.environments.some((environment) => environment.name.trim() === name)) {
-      setCreateError(`Environment name ${name} already exists.`);
-      return false;
+  const selected = useMemo(
+    () =>
+      state.environments.find(
+        (item) => item.id === state.selectedEnvironment,
+      ) ?? state.environments[0],
+    [state],
+  );
+  const completeCount = state.environments.filter(
+    (item) => item.name.trim() && item.initialPrompt.trim(),
+  ).length;
+  const persistence = useEnvironmentSettingsPersistence(
+    state,
+    setState,
+    setSaved,
+    setError,
+  );
+  const createEnvironment = () => {
+    const { initialPrompt, name, siteUrl, systemName } = createDraft;
+    if (
+      ![systemName, name, siteUrl, initialPrompt].every((value) => value.trim())
+    ) {
+      return setCreateError(
+        "Environment name, target URL, and initial prompt are required before adding an environment.",
+      );
     }
-    const id = uniqueEnvironmentId(state.environments, name);
-    mutate((current) => ({
-      ...current,
-      selectedEnvironment: id,
-      environments: [...current.environments, { accessPolicy: defaultSystemAccessPolicy, id, systemName, name, siteUrl, initialPrompt }],
-    }));
-    return true;
+    if (
+      actions.addEnvironment(
+        systemName.trim(),
+        name.trim(),
+        siteUrl.trim(),
+        initialPrompt.trim(),
+        setCreateError,
+      )
+    ) {
+      setCreateModalOpen(false);
+    }
   };
-  const renameSystem = (systemName: string, nextName: string) => mutate((current) => ({
-    ...current,
-    environments: current.environments.map((environment) => (
-      (environment.systemName?.trim() || "Primary website") === systemName ? { ...environment, systemName: nextName } : environment
-    )),
-  }));
-  const updateSystemPolicy = (systemName: string, accessPolicy: SystemAccessPolicy) => mutate((current) => ({
-    ...current,
-    environments: current.environments.map((environment) => (
-      (environment.systemName?.trim() || "Primary website") === systemName ? { ...environment, accessPolicy } : environment
-    )),
-  }));
+  const createSystem = () =>
+    createSystemFromDraft({
+      environments: state.environments,
+      systemName: systemDraft.systemName,
+      setError: setSystemCreateError,
+      setOpen: setSystemCreateOpen,
+      setSaved,
+    });
+
   return {
-    completeCount, createDraft, createError, createModalOpen, error, loading, saved, saving,
-    selected, state, systemCreateError, systemCreateOpen, systemDraft,
-    closeCreateModal: () => { setCreateModalOpen(false); setCreateError(null); }, closeSystemCreateModal: () => { setSystemCreateOpen(false); setSystemCreateError(null); },
-    openCreateModal: (systemName: string) => { setCreateDraft({ systemName, name: "", siteUrl: "", initialPrompt: "" }); setCreateError(null); setCreateModalOpen(true); }, openSystemCreateModal: () => { setSystemDraft(emptySystemDraft); setSystemCreateError(null); setSystemCreateOpen(true); },
-    remove, reset, save, select, setCreateDraft, setSystemDraft, update, renameSystem, updateSystemPolicy,
-    createEnvironment: () => createEnvironment(createDraft, setCreateError),
-    createSystem: () => createSystem(systemDraft, setSystemCreateError),
-  };
-  function createEnvironment(draft: typeof createDraft, setDraftError: (value: string) => void) {
-    const systemName = draft.systemName.trim();
-    const name = draft.name.trim();
-    const siteUrl = draft.siteUrl.trim();
-    const initialPrompt = draft.initialPrompt.trim();
-    if (!systemName || !name || !siteUrl || !initialPrompt) return setDraftError("Environment name, target URL, and initial prompt are required before adding an environment.");
-    if (addEnvironment(systemName, name, siteUrl, initialPrompt, setDraftError)) setCreateModalOpen(false);
-  }
-
-  function createSystem(draft: SystemCreateDraft, setDraftError: (value: string) => void) {
-    const systemName = draft.systemName.trim();
-    try {
-      createUserSystem(readUserSystems(state.environments), systemName);
-      setSaved(true);
+    ...actions,
+    completeCount,
+    createDraft,
+    createError,
+    createModalOpen,
+    createEnvironment,
+    createSystem,
+    error,
+    loading: loadOnMount && systemsQuery.isLoading,
+    ...persistence,
+    saved,
+    selected,
+    state,
+    systemCreateError,
+    systemCreateOpen,
+    systemDraft,
+    closeCreateModal: () => {
+      setCreateModalOpen(false);
+      setCreateError(null);
+    },
+    closeSystemCreateModal: () => {
       setSystemCreateOpen(false);
-    } catch (error_) {
-      setDraftError(error_ instanceof Error ? error_.message : String(error_));
-    }
-  }
+      setSystemCreateError(null);
+    },
+    openCreateModal: (systemName: string) => {
+      setCreateDraft({ ...emptyEnvironmentDraft, systemName });
+      setCreateError(null);
+      setCreateModalOpen(true);
+    },
+    openSystemCreateModal: () => {
+      setSystemDraft(emptySystemDraft);
+      setSystemCreateError(null);
+      setSystemCreateOpen(true);
+    },
+    setCreateDraft,
+    setSystemDraft,
+  };
 }
