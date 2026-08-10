@@ -16,17 +16,22 @@ function assertFile(path) {
 
 test("profile menu in the upper right owns settings navigation", () => {
   const layout = read("app/layout.tsx");
-  const shellStyles = read("app-shell.css");
+  const profileMenu = read("components/ProfileMenu/ProfileMenu.tsx");
+  const shellStyles = read("app-shell-layout.css");
+  const profileStyles = read("app-shell.part-2.css");
   const styles = read("styles.css");
   const i18n = read("i18nTranslations.ts");
   const surface = `${layout}
+${profileMenu}
 ${shellStyles}
+${profileStyles}
 ${styles}
 ${i18n}`;
 
   assert.match(layout, /className="top-navbar"/, "app shell should render a top navigation bar");
-  assert.match(layout, /className="profile-menu"/, "navbar should expose a profile menu container");
-  assert.match(layout, /<summary[^>]*className="profile-trigger"/, "profile control should open a native menu");
+  assert.match(profileMenu, /className="profile-menu"/, "navbar should expose a profile menu container");
+  assert.match(profileMenu, /<Menu\.Target>/, "profile control should use the adopted accessible menu primitive");
+  assert.match(profileMenu, /<button className="profile-trigger"/, "profile trigger should be keyboard-operable");
   assert.match(surface, /"app\.layout\.profile": "Profile"/, "profile trigger should be visibly named");
   assert.match(surface, /grid-area: navbar/, "navbar should live in its own top grid area");
   assert.match(surface, /justify-self: end/, "profile menu should sit in the upper right corner");
@@ -42,6 +47,7 @@ test("client exposes English and Spanish i18n preferences without server couplin
   assertFile("i18nTranslations.ts");
   assertFile("components/LanguageToggle/LanguageToggle.tsx");
   const app = read("App.tsx");
+  const main = read("main.tsx");
   const i18n = read("i18n.tsx");
   const translations = read("i18nTranslations.ts");
   const localStorageKeys = read("localStorageKeys.ts");
@@ -57,7 +63,7 @@ ${languageToggle}`;
   assert.match(translations, /export type Locale = "en" \| "es" \| "he"/, "client should support English, Spanish, and Hebrew");
   assert.match(translations, /en:\s*{[\s\S]*\.\.\.ENGLISH_TRANSLATIONS,[\s\S]*es:\s*{[\s\S]*he:\s*{/m, "translation bundles should include English, Spanish, and Hebrew dictionaries");
   assert.match(localStorageKeys, /language: "fideslayer:web:language"/, "language choice should persist as a client preference");
-  assert.match(app, /<I18nProvider>/, "the React app should mount a client i18n provider");
+  assert.match(main, /<I18nProvider>/, "the React app should mount a client i18n provider");
   assert.match(surface, /useTranslation\(\)/, "user-facing shell copy should read from translations");
   assert.match(userSettings, /LanguageToggle/, "user settings should expose language selection");
   assert.match(languageToggle, /onLocaleChange\("en"\)/, "language toggle should let users choose English");
