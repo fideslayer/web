@@ -2,10 +2,14 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { RunSetupPage } from "../../../components/RunSetupPage";
 import { APP_PATHS } from "../../paths";
 import { useAppState } from "../../state";
+import { useWorkspaceReportsQuery } from "../../queries/workspaceReports";
+import { DEFAULT_WORKSPACE_ID } from "../../../workspaceReports";
 import { useTranslation } from "../../../i18n";
 
 export function NewRunPage() {
-  const { flows, reports, refresh } = useAppState();
+  const { flows, refresh } = useAppState();
+  const reportsQuery = useWorkspaceReportsQuery(DEFAULT_WORKSPACE_ID);
+  const reports = reportsQuery.data ?? [];
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
