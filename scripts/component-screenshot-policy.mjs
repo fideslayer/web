@@ -49,7 +49,7 @@ function isComponentVisualSource(path) {
   if (isComponentScreenshot(normalized)) {
     return false;
   }
-  return /\.(css|tsx?|jsx?)$/.test(normalized);
+  return /\.(css|tsx|jsx)$/.test(normalized);
 }
 
 function isGlobalVisualSource(path) {
