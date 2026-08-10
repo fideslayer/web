@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
-import { api } from "../../api";
+import { useCreateFlowMutation } from "../../app/queries/flowsAndRuns";
 import type { Flow } from "../../api";
 import { useTranslation } from "../../i18n";
 import type { UserSystemRecord } from "../SettingsPage/systemPreferences";
@@ -18,6 +18,7 @@ export function FlowForm({
   systemRecords,
 }: FlowFormProperties) {
   const { t } = useTranslation();
+  const createFlowMutation = useCreateFlowMutation();
   const [systemId, setSystemId] = useState("");
   const [goal, setGoal] = useState("");
   const [busy, setBusy] = useState(false);
@@ -40,7 +41,7 @@ export function FlowForm({
     setBusy(true);
     setError(null);
     try {
-      const flow = await api.createFlow({
+      const flow = await createFlowMutation.mutateAsync({
         system_id: systemId,
         name: nameFromPrompt(goal),
         site_url: "",

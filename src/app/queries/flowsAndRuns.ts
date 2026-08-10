@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "../../api";
 import type { Flow } from "../../api";
 
-export const queryKeys = {
+const queryKeys = {
   flows: ["flows"] as const,
   runs: ["runs"] as const,
 };
