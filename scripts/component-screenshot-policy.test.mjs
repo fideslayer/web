@@ -1,7 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 
-import { evaluateScreenshotPolicy } from "./component-screenshot-policy.mjs";
+import {
+  evaluateScreenshotPolicy,
+  isTranslationOnlyRewire,
+} from "./component-screenshot-policy.mjs";
+
+const webRoot = resolve(import.meta.dirname, "..");
 
 test("global visual changes require at least one screenshot update", () => {
   const result = evaluateScreenshotPolicy([
@@ -42,4 +49,23 @@ test("startup telemetry wiring does not require irrelevant visual screenshots", 
   ]);
 
   assert.equal(result.ok, true);
+});
+
+test("screenshot generators disable animation and wait for fonts before capture", () => {
+  for (const script of ["component-screenshots.mjs", "route-screenshots.mjs"]) {
+    const source = readFileSync(resolve(webRoot, "scripts", script), "utf8");
+    assert.match(source, /document\.fonts\.ready/);
+    assert.match(source, /animation:\s*none !important/);
+  }
+});
+
+test("translation-only rewires do not require a duplicate screenshot", () => {
+  assert.equal(
+    isTranslationOnlyRewire(['+          {t("wf.setup.selectedSystem")}']),
+    true,
+  );
+  assert.equal(
+    isTranslationOnlyRewire(["+        <Text>Selected system</Text>"]),
+    false,
+  );
 });

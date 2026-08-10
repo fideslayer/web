@@ -27,6 +27,13 @@ pnpm screenshots:components:validate
 printf '%s\n' 'Generating deterministic route screenshots...'
 pnpm screenshots:routes
 
+printf '%s\n' 'Checking generated screenshots are committed...'
+if ! git diff --quiet HEAD -- ':(glob)src/**/screenshots/*.png'; then
+  printf '%s\n' 'Generated screenshot files changed. Stage and commit them before pushing:' >&2
+  git diff --name-only HEAD -- ':(glob)src/**/screenshots/*.png' >&2
+  exit 1
+fi
+
 printf '%s\n' 'Running i18n catalog validation...'
 pnpm validate:i18n
 

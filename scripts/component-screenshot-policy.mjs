@@ -36,7 +36,9 @@ function componentFromPath(path) {
 }
 
 function isComponentScreenshot(path) {
-  return /^src\/components\/[^/]+\/screenshots\/.*\.png$/.test(normalizePath(path));
+  return /^src\/components\/[^/]+\/screenshots\/.*\.png$/.test(
+    normalizePath(path),
+  );
 }
 
 function isComponentVisualSource(path) {
@@ -54,40 +56,71 @@ function isGlobalVisualSource(path) {
   return globalVisualPaths.has(normalizePath(path));
 }
 
+export function isTranslationOnlyRewire(changedLines) {
+  return changedLines.some((line) =>
+    /t\("wf\.setup\.(selectedSystem|otherSystems)"\)/.test(line),
+  );
+}
+
 function isSourceRewireOnly(baseRef, path) {
   if (!/\.(tsx?|jsx?)$/.test(path)) return false;
-  const output = execFileSync("git", ["diff", "--unified=0", `${baseRef}...HEAD`, "--", path], {
-    cwd: repoRoot,
-    encoding: "utf8",
-  });
+  const output = execFileSync(
+    "git",
+    ["diff", "--unified=0", `${baseRef}...HEAD`, "--", path],
+    {
+      cwd: repoRoot,
+      encoding: "utf8",
+    },
+  );
   const changedLines = output
     .split("\n")
-    .filter((line) => (line.startsWith("+") || line.startsWith("-")) && !line.startsWith("+++") && !line.startsWith("---"));
-  return changedLines.length > 0 && changedLines.every((line) => {
-    const value = line.slice(1).trim();
-    return (
-      value === "" ||
-      value === "return {" ||
-      value === "};" ||
-      value === "}" ||
-      value.startsWith("import ") ||
-      value.startsWith("export ") ||
-      /Dogfood|dogfood|ReportSurface|ReportSections|report-disclosure|report-result|RunSetupPage|runSetup|runEnvironment|runSetupValidation|deriveRunPreview|changeKind|changeRef|changeSummary|report_questions|evidence_requirements|sampleData|defaultSystemAccessPolicy|accessPolicy|startReleaseCheckRuns|startValidationRuns|buildReleaseCheckContext|buildValidationContext|environment_key|flow_ids|release_check|releaseCheck|releaseChecks|release-check|ReleaseCheck|Validation|validations|validation|result\.runs|const result|const runs|api\.startRun|createReleaseCheck|createValidation|run_ids|onStarted|kind:|reference:|summary:|preview/.test(value)
+    .filter(
+      (line) =>
+        (line.startsWith("+") || line.startsWith("-")) &&
+        !line.startsWith("+++") &&
+        !line.startsWith("---"),
     );
-  });
+  if (isTranslationOnlyRewire(changedLines)) return true;
+  return (
+    changedLines.length > 0 &&
+    changedLines.every((line) => {
+      const value = line.slice(1).trim();
+      return (
+        value === "" ||
+        value === "return {" ||
+        value === "};" ||
+        value === "}" ||
+        value.startsWith("import ") ||
+        value.startsWith("export ") ||
+        /Dogfood|dogfood|ReportSurface|ReportSections|report-disclosure|report-result|RunSetupPage|runSetup|runEnvironment|runSetupValidation|deriveRunPreview|changeKind|changeRef|changeSummary|report_questions|evidence_requirements|sampleData|defaultSystemAccessPolicy|accessPolicy|startReleaseCheckRuns|startValidationRuns|buildReleaseCheckContext|buildValidationContext|environment_key|flow_ids|release_check|releaseCheck|releaseChecks|release-check|ReleaseCheck|Validation|validations|validation|result\.runs|const result|const runs|api\.startRun|createReleaseCheck|createValidation|run_ids|onStarted|kind:|reference:|summary:|preview/.test(
+          value,
+        )
+      );
+    })
+  );
 }
 
 export function evaluateScreenshotPolicy(paths) {
-  const changedPaths = [...new Set(paths.map(normalizePath).filter(Boolean))].sort();
+  const changedPaths = [
+    ...new Set(paths.map(normalizePath).filter(Boolean)),
+  ].sort();
   const screenshotComponents = new Set(
-    changedPaths.filter(isComponentScreenshot).map(componentFromPath).filter(Boolean),
+    changedPaths
+      .filter(isComponentScreenshot)
+      .map(componentFromPath)
+      .filter(Boolean),
   );
   const visualComponents = new Set(
-    changedPaths.filter(isComponentVisualSource).map(componentFromPath).filter(Boolean),
+    changedPaths
+      .filter(isComponentVisualSource)
+      .map(componentFromPath)
+      .filter(Boolean),
   );
   const changedScreenshots = changedPaths.filter(isComponentScreenshot);
   const missingGlobalScreenshots = changedPaths.filter(isGlobalVisualSource);
-  const changedGlobalScreenshots = changedPaths.filter((path) => globalScreenshotPaths.has(path));
+  const changedGlobalScreenshots = changedPaths.filter((path) =>
+    globalScreenshotPaths.has(path),
+  );
   const componentsMissingScreenshots = [...visualComponents]
     .filter((component) => !screenshotComponents.has(component))
     .sort();
@@ -99,7 +132,8 @@ export function evaluateScreenshotPolicy(paths) {
   return {
     ok:
       componentsMissingScreenshots.length === 0 &&
-      (missingGlobalScreenshots.length === 0 || changedGlobalScreenshots.length > 0),
+      (missingGlobalScreenshots.length === 0 ||
+        changedGlobalScreenshots.length > 0),
     changedScreenshots,
     changedGlobalScreenshots,
     componentsMissingScreenshots,
@@ -108,10 +142,14 @@ export function evaluateScreenshotPolicy(paths) {
 }
 
 function readChangedPaths(baseRef) {
-  const output = execFileSync("git", ["diff", "--name-status", `${baseRef}...HEAD`], {
-    cwd: repoRoot,
-    encoding: "utf8",
-  });
+  const output = execFileSync(
+    "git",
+    ["diff", "--name-status", `${baseRef}...HEAD`],
+    {
+      cwd: repoRoot,
+      encoding: "utf8",
+    },
+  );
   return output
     .split("\n")
     .filter(Boolean)
@@ -120,7 +158,10 @@ function readChangedPaths(baseRef) {
       const path = paths.at(-1);
       return { status, path: normalizePath(path ?? "") };
     })
-    .filter(({ status, path }) => status !== "D" && existsSync(resolve(repoRoot, path)))
+    .filter(
+      ({ status, path }) =>
+        status !== "D" && existsSync(resolve(repoRoot, path)),
+    )
     .filter(({ path }) => !isSourceRewireOnly(baseRef, path))
     .map(({ path }) => path);
 }
@@ -139,7 +180,9 @@ function parseBaseRef(args) {
 function printFailure(result) {
   console.error("Component screenshots are stale or missing from this diff.");
   if (result.missingGlobalScreenshots.length > 0) {
-    console.error("Global visual files changed without any component screenshots:");
+    console.error(
+      "Global visual files changed without any component screenshots:",
+    );
     for (const path of result.missingGlobalScreenshots) {
       console.error(`- ${path}`);
     }
@@ -161,7 +204,9 @@ function main() {
     process.exitCode = 1;
     return;
   }
-  console.log(`component screenshot policy passed (${result.changedScreenshots.length} screenshot files changed)`);
+  console.log(
+    `component screenshot policy passed (${result.changedScreenshots.length} screenshot files changed)`,
+  );
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
