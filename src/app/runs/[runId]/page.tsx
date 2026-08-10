@@ -1,14 +1,20 @@
 import { useParams } from "react-router-dom";
 import { RunDetail } from "../../../components/RunDetail";
-import { useAppState } from "../../state";
+import { useFlowsQuery, useRunsQuery } from "../../queries/flowsAndRuns";
 
 export function RunDetailPage() {
-  const { refresh, selectedFlowForRun } = useAppState();
   const { runId } = useParams();
+  const flowsQuery = useFlowsQuery();
+  const runsQuery = useRunsQuery();
 
   if (!runId) return null;
 
-  return <RunDetail flow={selectedFlowForRun(runId)} runId={runId} onChanged={() => {
-    void refresh();
-  }} />;
+  const run = runsQuery.data?.find((candidate) => candidate.id === runId);
+  const flow =
+    flowsQuery.data?.find((candidate) => candidate.id === run?.flow_id) ?? null;
+  const refreshRun = () => {
+    void Promise.all([flowsQuery.refetch(), runsQuery.refetch()]);
+  };
+
+  return <RunDetail flow={flow} runId={runId} onChanged={refreshRun} />;
 }
