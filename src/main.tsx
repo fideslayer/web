@@ -1,6 +1,8 @@
+import { QueryClientProvider } from "@tanstack/react-query";
 import React, { lazy, Suspense } from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
+import { queryClient } from "./app/queryClient";
 import { ErrorBoundary } from "./app/error-boundary";
 import "@mantine/core/styles.css";
 import "./agent/agent-assistant.css";
@@ -25,9 +27,11 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
     <ErrorBoundary>
       <Suspense fallback={null}>
         <LazyFidesThemeProvider>
-          <I18nProvider>
-            <App />
-          </I18nProvider>
+          <QueryClientProvider client={queryClient}>
+            <I18nProvider>
+              <App />
+            </I18nProvider>
+          </QueryClientProvider>
         </LazyFidesThemeProvider>
       </Suspense>
     </ErrorBoundary>
