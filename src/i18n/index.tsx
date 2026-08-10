@@ -1,8 +1,17 @@
 // cspell:disable
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 import type { ReactNode } from "react";
-import { LOCAL_STORAGE_KEYS } from "./localStorageKeys";
-import { TRANSLATIONS, type Locale, type TranslationKey } from "./i18nTranslations";
+import { LOCAL_STORAGE_KEYS } from "../localStorageKeys";
+import { TRANSLATIONS, type Locale, type TranslationKey } from "./translations";
+
+export type { Locale, TranslationKey } from "./translations";
 
 type TranslationVariables = Record<string, string>;
 
@@ -30,23 +39,33 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     setLocaleState(nextLocale);
   }, []);
 
-  const t = useCallback((key: TranslationKey, variables: TranslationVariables = {}) => {
-    return formatTranslation(TRANSLATIONS[locale][key], variables);
-  }, [locale]);
+  const t = useCallback(
+    (key: TranslationKey, variables: TranslationVariables = {}) => {
+      return formatTranslation(TRANSLATIONS[locale][key], variables);
+    },
+    [locale],
+  );
 
-  const value = useMemo(() => ({ locale, setLocale, t }), [locale, setLocale, t]);
+  const value = useMemo(
+    () => ({ locale, setLocale, t }),
+    [locale, setLocale, t],
+  );
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }
 
 export function useTranslation() {
   const value = useContext(I18nContext);
-  if (!value) throw new Error("useTranslation must be used inside I18nProvider");
+  if (!value)
+    throw new Error("useTranslation must be used inside I18nProvider");
   return value;
 }
 
 function formatTranslation(template: string, variables: TranslationVariables) {
-  return template.replace(/\{([a-zA-Z0-9_]+)\}/g, (match, name: string) => variables[name] ?? match);
+  return template.replace(
+    /\{([a-zA-Z0-9_]+)\}/g,
+    (match, name: string) => variables[name] ?? match,
+  );
 }
 
 function readLocale(): Locale {
@@ -66,7 +85,9 @@ function persistLocale(locale: Locale) {
 }
 
 function isBrowser() {
-  return typeof window !== "undefined" && typeof window.localStorage !== "undefined";
+  return (
+    typeof window !== "undefined" && typeof window.localStorage !== "undefined"
+  );
 }
 
 function isLocale(value: string | null): value is Locale {

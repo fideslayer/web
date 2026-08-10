@@ -19,7 +19,6 @@ import {
 } from "./queries/flowsAndRuns";
 import { APP_PATHS } from "./paths";
 import type { AppState } from "./stateTypes";
-import { DEFAULT_WORKSPACE_ID } from "../workspaceReports";
 
 const AppStateContext = createContext<AppState | null>(null);
 // prettier-ignore
@@ -42,15 +41,13 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const refresh = useCallback(async () => {
     pollingStoppedRef.current = false;
     try {
-      const [, workspaceReports, checks, , s, environments] = await Promise.all([
+      const [, checks, , s, environments] = await Promise.all([
         flowsQuery.refetch(),
-        api.listWorkspaceReports(DEFAULT_WORKSPACE_ID),
         api.listValidations(),
         runsQuery.refetch(),
         api.listSchedules(),
         loadEnvironmentPrompts(),
       ]);
-      setReports(workspaceReports);
       setValidations(checks);
       setSchedules(s);
       setSystemEnvironments(environments);

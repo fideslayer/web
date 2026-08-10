@@ -1,8 +1,11 @@
 import type { Evidence } from "../../api";
 import { useTranslation } from "../../i18n";
-import type { TranslationKey } from "../../i18nTranslations";
+import type { TranslationKey } from "../../i18n";
 
-const actionLabel: Record<Evidence["comparison"]["recommended_action"], TranslationKey> = {
+const actionLabel: Record<
+  Evidence["comparison"]["recommended_action"],
+  TranslationKey
+> = {
   block_release: "ui.report.headlineBlocked",
   investigate: "ui.report.headlineInvestigate",
   manual_review: "wf.setup.review",
@@ -10,7 +13,11 @@ const actionLabel: Record<Evidence["comparison"]["recommended_action"], Translat
   rerun: "ui.report.rerun",
 };
 
-export function RunComparisonSection({ comparison }: { comparison: Evidence["comparison"] }) {
+export function RunComparisonSection({
+  comparison,
+}: {
+  comparison: Evidence["comparison"];
+}) {
   const { t } = useTranslation();
   return (
     <section>
@@ -18,8 +25,13 @@ export function RunComparisonSection({ comparison }: { comparison: Evidence["com
       <div className={`comparison-card ${comparison.verdict}`}>
         <strong>{comparison.verdict.replaceAll("_", " ")}</strong>
         <span>{comparison.comparison_status.replaceAll("_", " ")}</span>
-        <span>{t("ui.report.manualActions")}: {t(actionLabel[comparison.recommended_action])}</span>
-        {comparison.reason && <small>{comparison.reason.replaceAll("_", " ")}</small>}
+        <span>
+          {t("ui.report.manualActions")}:{" "}
+          {t(actionLabel[comparison.recommended_action])}
+        </span>
+        {comparison.reason && (
+          <small>{comparison.reason.replaceAll("_", " ")}</small>
+        )}
       </div>
       <ComparisonSummaries comparison={comparison} />
       <MeaningfulChanges changes={comparison.meaningful_changes} />
@@ -28,13 +40,20 @@ export function RunComparisonSection({ comparison }: { comparison: Evidence["com
   );
 }
 
-function ComparisonSummaries({ comparison }: { comparison: Evidence["comparison"] }) {
+function ComparisonSummaries({
+  comparison,
+}: {
+  comparison: Evidence["comparison"];
+}) {
   const { t } = useTranslation();
   const baseline = comparison.baseline_run;
 
   return (
     <div className="comparison-grid">
-      <ComparisonSummary label={t("ui.report.started")} summary={comparison.current_run} />
+      <ComparisonSummary
+        label={t("ui.report.started")}
+        summary={comparison.current_run}
+      />
       {baseline ? (
         <ComparisonSummary label={t("ui.report.finished")} summary={baseline} />
       ) : (
@@ -56,30 +75,43 @@ function ComparisonSummary({
       <strong>{label}</strong>
       {`\nrun: ${summary.run_id}`}
       {`\nstatus: ${summary.status}`}
-      {summary.agent_result === null ? "" : `\nagent score: ${summary.agent_result.toFixed(2)}`}
+      {summary.agent_result === null
+        ? ""
+        : `\nagent score: ${summary.agent_result.toFixed(2)}`}
       {summary.completed_at ? `\ncompleted: ${summary.completed_at}` : ""}
     </p>
   );
 }
 
-function MeaningfulChanges({ changes }: { changes: Evidence["comparison"]["meaningful_changes"] }) {
+function MeaningfulChanges({
+  changes,
+}: {
+  changes: Evidence["comparison"]["meaningful_changes"];
+}) {
   const { t } = useTranslation();
   const missingValue = t("ui.report.headlineIncomplete");
-  if (changes.length === 0) return <p className="muted">{t("ui.report.change")}</p>;
+  if (changes.length === 0)
+    return <p className="muted">{t("ui.report.change")}</p>;
 
   return (
     <ul className="comparison-changes">
       {changes.map((change) => (
         <li key={`${change.change_type}-${change.label}`}>
           <strong>{change.label}</strong>
-          <span>{change.baseline ?? missingValue} → {change.current ?? missingValue}</span>
+          <span>
+            {change.baseline ?? missingValue} → {change.current ?? missingValue}
+          </span>
         </li>
       ))}
     </ul>
   );
 }
 
-function EvidenceLinks({ links }: { links: Evidence["comparison"]["evidence_links"] }) {
+function EvidenceLinks({
+  links,
+}: {
+  links: Evidence["comparison"]["evidence_links"];
+}) {
   const { t } = useTranslation();
   if (links.length === 0) return null;
 
@@ -87,8 +119,16 @@ function EvidenceLinks({ links }: { links: Evidence["comparison"]["evidence_link
     <div className="quick-links">
       {links.map((link) => (
         <span key={link.label} className="comparison-link-group">
-          {link.current_url && <a href={link.current_url}>{t("ui.report.started")} {link.label}</a>}
-          {link.baseline_url && <a href={link.baseline_url}>{t("ui.report.finished")} {link.label}</a>}
+          {link.current_url && (
+            <a href={link.current_url}>
+              {t("ui.report.started")} {link.label}
+            </a>
+          )}
+          {link.baseline_url && (
+            <a href={link.baseline_url}>
+              {t("ui.report.finished")} {link.label}
+            </a>
+          )}
         </span>
       ))}
     </div>
