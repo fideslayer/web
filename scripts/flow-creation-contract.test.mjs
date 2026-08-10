@@ -60,8 +60,8 @@ test("Flow creation selects an existing System then collects one prompt", () => 
   );
   assert.match(
     surface,
-    /systemRecords=\{systemRecords\}/,
-    "the page should pass the System registry to the form",
+    /systemRecords=\{systemsQuery\.systems\}/,
+    "the page should pass the query-backed System registry to the form",
   );
   assert.match(
     surface,

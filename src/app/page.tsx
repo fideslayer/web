@@ -11,6 +11,7 @@ import {
   useRunsQuery,
   useStartRunMutation,
 } from "./queries/flowsAndRuns";
+import { useSystemsQuery } from "./queries/systems";
 import { useAppState } from "./state";
 import { useTranslation } from "../i18n";
 import "./onboarding.css";
@@ -22,19 +23,15 @@ export function HomePage() {
   const flowsQuery = useFlowsQuery();
   const runsQuery = useRunsQuery();
   const startRunMutation = useStartRunMutation();
-  const {
-    selectedSystemId,
-    setSelectedSystemId,
-    systemEnvironments,
-    systemRecords,
-  } = useAppState();
+  const { selectedSystemId, setSelectedSystemId } = useAppState();
+  const systemsQuery = useSystemsQuery();
   const flows = flowsQuery.data ?? [];
   const runs = runsQuery.data ?? [];
 
   const activeSystemId = systemId ?? selectedSystemId;
   const systemCards = systemCardsForEnvironments(
-    systemRecords,
-    systemEnvironments,
+    systemsQuery.systems,
+    systemsQuery.environments,
     flows,
   );
   const systemFlows = activeSystemId
