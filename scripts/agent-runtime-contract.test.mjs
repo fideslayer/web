@@ -60,14 +60,11 @@ test("the full-width shell gives main both desktop grid columns", async () => {
   assert.match(source, /\.layout--full-width\s*\{[\s\S]*"main main"/);
 });
 
-test("screenshot mode disables workspace polling after the deterministic initial load", async () => {
+test("legacy app state leaves polling to route-scoped query hooks", async () => {
   // This is a fixed repository-local source file, not user-controlled input.
   // eslint-disable-next-line security/detect-non-literal-fs-filename
   const source = await readFile(appStateUrl, "utf8");
 
-  assert.match(
-    source,
-    /void refresh\(\);\s*if \(import\.meta\.env\.VITE_SCREENSHOT_MODE === "true"\) return;/,
-  );
-  assert.match(source, /const timer = setInterval\(/);
+  assert.doesNotMatch(source, /setInterval\(/);
+  assert.doesNotMatch(source, /\brefresh\b/);
 });
