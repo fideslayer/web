@@ -1,11 +1,13 @@
 import { useNavigate } from "react-router-dom";
 import { FlowForm } from "../../../components/FlowForm/FlowForm";
 import { APP_PATHS } from "../../paths";
+import { useSystemsQuery } from "../../queries/systems";
 import { useAppState } from "../../state";
 import { useTranslation } from "../../../i18n";
 
 export function NewFlowPage() {
-  const { selectedSystemId, systemRecords } = useAppState();
+  const { selectedSystemId } = useAppState();
+  const systemsQuery = useSystemsQuery();
   const { t } = useTranslation();
   const navigate = useNavigate();
 
@@ -17,7 +19,7 @@ export function NewFlowPage() {
       </div>
       <FlowForm
         selectedSystemId={selectedSystemId}
-        systemRecords={systemRecords}
+        systemRecords={systemsQuery.systems}
         onCreated={(flow) => {
           void navigate(
             flow.system_id
