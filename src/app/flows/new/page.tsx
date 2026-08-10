@@ -5,7 +5,7 @@ import { useAppState } from "../../state";
 import { useTranslation } from "../../../i18n";
 
 export function NewFlowPage() {
-  const { refresh, selectedSystemId, systemRecords } = useAppState();
+  const { selectedSystemId, systemRecords } = useAppState();
   const { t } = useTranslation();
   const navigate = useNavigate();
 
@@ -18,8 +18,7 @@ export function NewFlowPage() {
       <FlowForm
         selectedSystemId={selectedSystemId}
         systemRecords={systemRecords}
-        onCreated={async (flow) => {
-          await refresh();
+        onCreated={(flow) => {
           void navigate(
             flow.system_id
               ? APP_PATHS.systemFlows(flow.system_id)
