@@ -2,25 +2,26 @@ import { useCallback } from "react";
 import { Link, useParams } from "react-router-dom";
 import { SchedulePanel } from "../../../components/SchedulePanel";
 import { APP_PATHS } from "../../paths";
+import { useFlowsQuery } from "../../queries/flowsAndRuns";
 import { useSystemSchedulesQuery } from "../../queries/workspaceData";
-import { useAppState } from "../../state";
 import { useTranslation } from "../../../i18n";
 
 export function SystemPage() {
   const systemId = useParams().systemId ?? "";
   const { t } = useTranslation();
   const decodedSystemId = decodeURIComponent(systemId);
-  const { flows, refresh } = useAppState();
+  const flowsQuery = useFlowsQuery();
   const schedulesQuery = useSystemSchedulesQuery(decodedSystemId);
+  const flows = flowsQuery.data ?? [];
   const schedules = schedulesQuery.data ?? [];
   const error = schedulesQuery.error ? String(schedulesQuery.error) : null;
   const systemFlows = flows.filter(
     (flow) => flow.system_id === decodedSystemId,
   );
 
-  const refreshSystemSchedules = useCallback(async () => {
-    await Promise.all([schedulesQuery.refetch(), refresh()]);
-  }, [refresh, schedulesQuery]);
+  const refetchSystemSchedules = useCallback(async () => {
+    await schedulesQuery.refetch();
+  }, [schedulesQuery]);
 
   return (
     <section className="schedules-page" aria-labelledby="system-page-title">
@@ -52,7 +53,7 @@ export function SystemPage() {
         flows={systemFlows}
         schedules={schedules}
         systemId={decodedSystemId}
-        onChanged={refreshSystemSchedules}
+        onChanged={refetchSystemSchedules}
       />
     </section>
   );
