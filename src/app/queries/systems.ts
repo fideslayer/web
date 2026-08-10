@@ -1,5 +1,9 @@
-import { useQuery } from "@tanstack/react-query";
-import { loadEnvironmentPrompts } from "../../components/RunSetupPage/environmentPreferences";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  loadEnvironmentPrompts,
+  writeEnvironmentPrompts,
+} from "../../components/RunSetupPage/environmentPreferences";
+import type { EnvironmentPromptDraft } from "../../components/RunSetupPage/runEnvironment";
 import { readUserSystems } from "../../components/SettingsPage/systemPreferences";
 
 const queryKeys = {
@@ -17,4 +21,14 @@ export function useSystemsQuery() {
     environments: query.data ?? [],
     systems: readUserSystems(query.data ?? []),
   };
+}
+
+export function useWriteEnvironmentPromptsMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (environments: EnvironmentPromptDraft[]) =>
+      writeEnvironmentPrompts(environments),
+    onSuccess: (environments) =>
+      queryClient.setQueryData(queryKeys.environments, environments),
+  });
 }

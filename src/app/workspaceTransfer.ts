@@ -1,40 +1,33 @@
 import { useCallback } from "react";
 import { useCreateFlowMutation, useFlowsQuery } from "./queries/flowsAndRuns";
-import { writeEnvironmentPrompts } from "../components/RunSetupPage/environmentPreferences";
-import type { EnvironmentPromptDraft } from "../components/RunSetupPage/runEnvironment";
-import type { UserSystemRecord } from "../components/SettingsPage/systemPreferences";
+import {
+  useSystemsQuery,
+  useWriteEnvironmentPromptsMutation,
+} from "./queries/systems";
 import { writeUserSystems } from "../components/SettingsPage/systemPreferences";
 import { createWorkspaceTransferFile } from "../workspaceTransfer";
 import type { WorkspaceTransferFile } from "../workspaceTransfer";
 
-interface WorkspaceTransferProperties {
-  onImportedEnvironments: (environments: EnvironmentPromptDraft[]) => void;
-  systemEnvironments: EnvironmentPromptDraft[];
-  systemRecords: UserSystemRecord[];
-}
-
-export function useWorkspaceTransfer({
-  onImportedEnvironments,
-  systemEnvironments,
-  systemRecords,
-}: WorkspaceTransferProperties) {
+export function useWorkspaceTransfer() {
   const flowsQuery = useFlowsQuery();
+  const systemsQuery = useSystemsQuery();
   const createFlowMutation = useCreateFlowMutation();
+  const writeEnvironmentPromptsMutation = useWriteEnvironmentPromptsMutation();
   const flows = flowsQuery.data ?? [];
 
   const exportWorkspace = useCallback(
     () =>
       createWorkspaceTransferFile({
-        environments: systemEnvironments,
+        environments: systemsQuery.environments,
         flows,
-        systems: systemRecords,
+        systems: systemsQuery.systems,
       }),
-    [flows, systemEnvironments, systemRecords],
+    [flows, systemsQuery.environments, systemsQuery.systems],
   );
 
   const importWorkspace = useCallback(
     async (snapshot: WorkspaceTransferFile) => {
-      const environments = await writeEnvironmentPrompts(snapshot.environments);
+      await writeEnvironmentPromptsMutation.mutateAsync(snapshot.environments);
       writeUserSystems(snapshot.systems);
       await Promise.all(
         snapshot.flows.map(async (flow) => {
@@ -42,9 +35,8 @@ export function useWorkspaceTransfer({
           await createFlowMutation.mutateAsync(flowInput);
         }),
       );
-      onImportedEnvironments(environments);
     },
-    [createFlowMutation, onImportedEnvironments],
+    [createFlowMutation, writeEnvironmentPromptsMutation],
   );
 
   return { exportWorkspace, importWorkspace };
