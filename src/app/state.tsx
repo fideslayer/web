@@ -2,14 +2,12 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
-import { api } from "../api";
-import type { Validation, Schedule, WorkspaceReport } from "../api";
+import type { WorkspaceReport } from "../api";
 import { loadEnvironmentPrompts } from "../components/RunSetupPage/environmentPreferences";
 import type { EnvironmentPromptDraft } from "../components/RunSetupPage/runEnvironment";
 import type { SystemCreateDraft } from "../components/SettingsPage/SystemCreateModal";
-import { readUserSystems } from "../components/SettingsPage/systemPreferences";
-import type { UserSystemRecord } from "../components/SettingsPage/systemPreferences";
 import { registryClient } from "../generated/registry-client";
+import type { SystemRecord } from "../systems";
 import { defaultSystemAccessPolicy } from "../systemAccessTypes";
 import { useThemeMode } from "../theme";
 import {
@@ -17,6 +15,11 @@ import {
   useRunsQuery,
   useStartRunMutation,
 } from "./queries/flowsAndRuns";
+import {
+  useSchedulesQuery,
+  useSystemsQuery,
+  useValidationsQuery,
+} from "./queries/workspaceData";
 import { useWorkspaceTransfer } from "./workspaceTransfer";
 import { APP_PATHS } from "./paths";
 import type { AppState } from "./stateTypes";
@@ -27,14 +30,17 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const flowsQuery = useFlowsQuery();
   const runsQuery = useRunsQuery();
   const startRunMutation = useStartRunMutation();
+  const validationsQuery = useValidationsQuery();
+  const schedulesQuery = useSchedulesQuery();
+  const systemsQuery = useSystemsQuery();
   const flows = flowsQuery.data ?? [];
   const runs = runsQuery.data ?? [];
+  const validations = validationsQuery.data ?? [];
+  const schedules = schedulesQuery.data ?? [];
+  const systemRecords = systemsQuery.data ?? [];
   const [reports, setReports] = useState<WorkspaceReport[]>([]);
-  const [validations, setValidations] = useState<Validation[]>([]);
-  const [schedules, setSchedules] = useState<Schedule[]>([]);
   const [selectedSystemId, setSelectedSystemId] = useState<string | null>(null);
   const [showArchivedRuns, setShowArchivedRuns] = useState(false);
-  const [systemRecords, setSystemRecords] = useState<UserSystemRecord[]>([]);
   const [systemEnvironments, setSystemEnvironments] = useState<EnvironmentPromptDraft[]>([]);
   const [error, setError] = useState<string | null>(null); const pollingStoppedRef = useRef(false);
   const { theme, setTheme } = useThemeMode();
@@ -42,17 +48,15 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const refresh = useCallback(async () => {
     pollingStoppedRef.current = false;
     try {
-      const [, checks, , s, environments] = await Promise.all([
+      const [, , , , environments] = await Promise.all([
         flowsQuery.refetch(),
-        api.listValidations(),
+        validationsQuery.refetch(),
         runsQuery.refetch(),
-        api.listSchedules(),
+        schedulesQuery.refetch(),
         loadEnvironmentPrompts(),
+        systemsQuery.refetch(),
       ]);
-      setValidations(checks);
-      setSchedules(s);
       setSystemEnvironments(environments);
-      setSystemRecords(readUserSystems(environments));
       setError(null);
     } catch (error_) {
       setError(String(error_)); pollingStoppedRef.current = true;
@@ -90,15 +94,16 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     if (!response.ok) {
       throw new Error(`Registry returned HTTP ${String(response.status)} while creating the System.`);
     }
-    const system = await response.json() as UserSystemRecord;
+    const system = await response.json() as SystemRecord;
     if (!system.id || !system.name) {
       throw new Error("Registry returned an invalid persisted System.");
     }
-    setSystemRecords((records) => [...records, { id: system.id, name: system.name }]);
+    await systemsQuery.refetch();
     setSelectedSystemId(system.id);
     return system.id;
-  }, []);
+  }, [systemsQuery]);
   const { exportWorkspace, importWorkspace } = useWorkspaceTransfer({
+    createSystem,
     flows,
     refresh,
     systemEnvironments,

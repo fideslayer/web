@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 
@@ -16,8 +16,18 @@ test("System onboarding persists through Registry and explains owner-grant failu
 
   assert.match(
     generatedRegistry,
-    /"\/api\/v1\/systems"[\s\S]*?post: operations\["post_api_v1_systems"\]/,
-    "the checked-in Registry contract should expose persisted System creation",
+    /"\/api\/v1\/systems"[\s\S]*?get: operations\["get_api_v1_systems"\][\s\S]*?post: operations\["post_api_v1_systems"\]/,
+    "the checked-in Registry contract should expose persisted System listing and creation",
+  );
+  assert.match(
+    state,
+    /useSystemsQuery\(\)/,
+    "app state should obtain System records from Registry rather than browser state",
+  );
+  assert.match(
+    read("app/queries/workspaceData.ts"),
+    /registryClient\.GET\(\s*"\/api\/v1\/systems"/,
+    "System discovery should use Registry's authorized collection endpoint",
   );
   assert.match(
     state,
@@ -26,13 +36,18 @@ test("System onboarding persists through Registry and explains owner-grant failu
   );
   assert.match(
     state,
-    /setSystemRecords\(\(records\) => \[\.\.\.records, \{ id: system\.id, name: system\.name \}\]\)/,
-    "the UI registry should use the persisted System identity returned by Registry",
+    /await systemsQuery\.refetch\(\)/,
+    "the UI should refresh from Registry after owner creation succeeds",
   );
   assert.doesNotMatch(
     state,
-    /createUserSystem|writeUserSystems/,
+    /createUserSystem|writeUserSystems|readUserSystems/,
     "onboarding must not locally persist a System before Registry grants ownership",
+  );
+  assert.equal(
+    existsSync(join(root, "src", "components/SettingsPage/systemPreferences.ts")),
+    false,
+    "the localStorage-backed System source must be removed",
   );
   assert.match(
     page,

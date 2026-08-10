@@ -5,20 +5,17 @@ import { removeEnvironment, updateEnvironment } from "../RunSetupPage/runEnviron
 import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
 import { loadEnvironmentPrompts, readEnvironmentPrompts, resetEnvironmentPrompts, writeEnvironmentPrompts } from "../RunSetupPage/environmentPreferences";
 import { uniqueEnvironmentId, validateEnvironmentPromptDrafts } from "./environmentSettingsHelpers";
-import type { SystemCreateDraft } from "./SystemCreateModal";
-import { createUserSystem, readUserSystems } from "./systemPreferences";
+
 interface EnvironmentSettingsState {
   selectedEnvironment: string;
   environments: EnvironmentPromptDraft[];
 }
 
-export interface EnvironmentSettingsProps { initialCreateModalOpen?: boolean; initialSystemCreateModalOpen?: boolean;
+export interface EnvironmentSettingsProps { initialCreateModalOpen?: boolean;
   initialEnvironments?: EnvironmentPromptDraft[]; initialError?: string | null; loadOnMount?: boolean; }
 
-const emptySystemDraft: SystemCreateDraft = { systemName: "" };
 export function useEnvironmentSettingsState({
   initialCreateModalOpen = false,
-  initialSystemCreateModalOpen = false,
   initialEnvironments,
   initialError = null,
   loadOnMount = true,
@@ -34,9 +31,7 @@ export function useEnvironmentSettingsState({
   const [createModalOpen, setCreateModalOpen] = useState(initialCreateModalOpen);
   const [createDraft, setCreateDraft] = useState({ systemName: "", name: "", siteUrl: "", initialPrompt: "" });
   const [createError, setCreateError] = useState<string | null>(null);
-  const [systemCreateOpen, setSystemCreateOpen] = useState(initialSystemCreateModalOpen);
-  const [systemDraft, setSystemDraft] = useState<SystemCreateDraft>(emptySystemDraft);
-  const [systemCreateError, setSystemCreateError] = useState<string | null>(null);
+
 
   useEffect(() => {
     if (!loadOnMount) return undefined;
@@ -119,12 +114,11 @@ export function useEnvironmentSettingsState({
   }));
   return {
     completeCount, createDraft, createError, createModalOpen, error, loading, saved, saving,
-    selected, state, systemCreateError, systemCreateOpen, systemDraft,
-    closeCreateModal: () => { setCreateModalOpen(false); setCreateError(null); }, closeSystemCreateModal: () => { setSystemCreateOpen(false); setSystemCreateError(null); },
-    openCreateModal: (systemName: string) => { setCreateDraft({ systemName, name: "", siteUrl: "", initialPrompt: "" }); setCreateError(null); setCreateModalOpen(true); }, openSystemCreateModal: () => { setSystemDraft(emptySystemDraft); setSystemCreateError(null); setSystemCreateOpen(true); },
-    remove, reset, save, select, setCreateDraft, setSystemDraft, update, renameSystem, updateSystemPolicy,
+    selected, state,
+    closeCreateModal: () => { setCreateModalOpen(false); setCreateError(null); },
+    openCreateModal: (systemName: string) => { setCreateDraft({ systemName, name: "", siteUrl: "", initialPrompt: "" }); setCreateError(null); setCreateModalOpen(true); },
+    remove, reset, save, select, setCreateDraft, update, renameSystem, updateSystemPolicy,
     createEnvironment: () => createEnvironment(createDraft, setCreateError),
-    createSystem: () => createSystem(systemDraft, setSystemCreateError),
   };
   function createEnvironment(draft: typeof createDraft, setDraftError: (value: string) => void) {
     const systemName = draft.systemName.trim();
@@ -133,16 +127,5 @@ export function useEnvironmentSettingsState({
     const initialPrompt = draft.initialPrompt.trim();
     if (!systemName || !name || !siteUrl || !initialPrompt) return setDraftError("Environment name, target URL, and initial prompt are required before adding an environment.");
     if (addEnvironment(systemName, name, siteUrl, initialPrompt, setDraftError)) setCreateModalOpen(false);
-  }
-
-  function createSystem(draft: SystemCreateDraft, setDraftError: (value: string) => void) {
-    const systemName = draft.systemName.trim();
-    try {
-      createUserSystem(readUserSystems(state.environments), systemName);
-      setSaved(true);
-      setSystemCreateOpen(false);
-    } catch (error_) {
-      setDraftError(error_ instanceof Error ? error_.message : String(error_));
-    }
   }
 }

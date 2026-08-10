@@ -3,13 +3,13 @@ import type { FormEvent } from "react";
 import { useCreateFlowMutation } from "../../app/queries/flowsAndRuns";
 import type { Flow } from "../../api";
 import { useTranslation } from "../../i18n";
-import type { UserSystemRecord } from "../SettingsPage/systemPreferences";
+import type { SystemRecord } from "../../systems";
 import { FidesButton } from "../FidesButton/FidesButton";
 
 type FlowFormProperties = {
   onCreated: (flow: Flow) => Promise<void> | void;
   selectedSystemId?: string | null;
-  systemRecords: UserSystemRecord[];
+  systemRecords: SystemRecord[];
 };
 
 export function FlowForm({

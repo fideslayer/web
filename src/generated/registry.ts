@@ -235,7 +235,8 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    get?: never;
+    /** List authorized Systems */
+    get: operations["get_api_systems"];
     put?: never;
     /** Create a System */
     post: operations["post_api_systems"];
@@ -529,7 +530,8 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    get?: never;
+    /** List authorized Systems */
+    get: operations["get_api_v1_systems"];
     put?: never;
     /** Create a System */
     post: operations["post_api_v1_systems"];
@@ -1189,6 +1191,31 @@ export interface operations {
       };
     };
   };
+  get_api_systems: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Error response */
+      default: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
   post_api_systems: {
     parameters: {
       query?: never;
@@ -1806,6 +1833,31 @@ export interface operations {
         "application/json": components["schemas"]["JsonObject"];
       };
     };
+    responses: {
+      /** @description Successful response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Error response */
+      default: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  get_api_v1_systems: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
     responses: {
       /** @description Successful response */
       200: {

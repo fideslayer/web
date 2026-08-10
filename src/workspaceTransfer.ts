@@ -1,6 +1,6 @@
 import type { Flow } from "./api";
 import type { EnvironmentPromptDraft } from "./components/RunSetupPage/runEnvironment";
-import type { UserSystemRecord } from "./components/SettingsPage/systemPreferences";
+import type { SystemRecord } from "./systems";
 
 const WORKSPACE_TRANSFER_VERSION = 1;
 
@@ -10,7 +10,7 @@ export interface WorkspaceTransferFile {
   exported_at: string;
   flows: Flow[];
   environments: EnvironmentPromptDraft[];
-  systems: UserSystemRecord[];
+  systems: SystemRecord[];
 }
 
 export function createWorkspaceTransferFile(
@@ -64,7 +64,7 @@ export function parseWorkspaceTransferFile(
         : new Date(0).toISOString(),
     flows: value.flows as Flow[],
     environments: value.environments as EnvironmentPromptDraft[],
-    systems: value.systems as UserSystemRecord[],
+    systems: value.systems as SystemRecord[],
   };
 }
 

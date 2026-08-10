@@ -3,7 +3,7 @@ import { ChangeCoverageBoard } from "../components/ChangeCoverageBoard";
 import type { Flow } from "../api";
 import type { EnvironmentPromptDraft } from "../components/RunSetupPage/runEnvironment";
 
-import type { UserSystemRecord } from "../components/SettingsPage/systemPreferences";
+import type { SystemRecord } from "../systems";
 import { SystemOverviewDashboard } from "../components/SystemOverviewDashboard";
 import type { SystemOverviewCard } from "../components/SystemOverviewDashboard";
 import { APP_PATHS } from "./paths";
@@ -79,23 +79,25 @@ export function HomePage() {
   );
 }
 
-function systemCardsForEnvironments(systems: UserSystemRecord[], environments: EnvironmentPromptDraft[], flows: Flow[]) {
+function systemCardsForEnvironments(systems: SystemRecord[], environments: EnvironmentPromptDraft[], flows: Flow[]) {
   const counts = new Map<string, SystemOverviewCard>();
+  const persistedSystemId = new Map<string, string>();
   for (const system of systems) {
     counts.set(system.id, { environmentCount: 0, flowCount: 0, id: system.id, name: system.name });
+    persistedSystemId.set(system.id, system.id);
+    persistedSystemId.set(system.name, system.id);
   }
   for (const environment of environments) {
-    const name = environment.systemName?.trim() || "Primary website";
-    const current = counts.get(name) ?? { environmentCount: 0, flowCount: 0, id: name, name };
-    current.environmentCount += 1;
-    counts.set(name, current);
+    const systemId = persistedSystemId.get(environment.systemName?.trim() || "");
+    if (!systemId) continue;
+    const current = counts.get(systemId);
+    if (current) current.environmentCount += 1;
   }
   for (const flow of flows) {
-    const name = flow.system_id?.trim();
-    if (!name) continue;
-    const current = counts.get(name) ?? { environmentCount: 0, flowCount: 0, id: name, name };
-    current.flowCount += 1;
-    counts.set(name, current);
+    const systemId = flow.system_id?.trim();
+    if (!systemId) continue;
+    const current = counts.get(systemId);
+    if (current) current.flowCount += 1;
   }
   return [...counts.values()].sort((a, b) => a.name.localeCompare(b.name));
 }
