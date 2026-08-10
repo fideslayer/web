@@ -1,4 +1,5 @@
 import type { Preview } from "@storybook/react-vite";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createElement } from "react";
 import { FidesThemeProvider } from "../src/ui/FidesThemeProvider";
 import { I18nProvider } from "../src/i18n";
@@ -6,9 +7,26 @@ import "@mantine/core/styles.css";
 import "../src/theme.css";
 import "../src/styles.css";
 
+const storybookQueryClient = new QueryClient({
+  defaultOptions: { queries: { retry: false } },
+});
+
 const preview: Preview = {
   decorators: [
-    (Story) => createElement(I18nProvider, null, createElement(FidesThemeProvider, { forcedColorScheme: "dark" }, createElement(Story))),
+    (Story) =>
+      createElement(
+        I18nProvider,
+        null,
+        createElement(
+          FidesThemeProvider,
+          { forcedColorScheme: "dark" },
+          createElement(
+            QueryClientProvider,
+            { client: storybookQueryClient },
+            createElement(Story),
+          ),
+        ),
+      ),
   ],
   parameters: {
     controls: {
