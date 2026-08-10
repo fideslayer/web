@@ -3,7 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import type { ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { api } from "../api";
-import type { Flow, Validation, Run, Schedule, WorkspaceReport } from "../api";
+import type { Validation, Schedule, WorkspaceReport } from "../api";
 import { loadEnvironmentPrompts } from "../components/RunSetupPage/environmentPreferences";
 import type { EnvironmentPromptDraft } from "../components/RunSetupPage/runEnvironment";
 import type { SystemCreateDraft } from "../components/SettingsPage/SystemCreateModal";
@@ -12,18 +12,21 @@ import { createUserSystem, readUserSystems, writeUserSystems } from "../componen
 import type { UserSystemRecord } from "../components/SettingsPage/systemPreferences";
 import { useWorkspaceTransfer } from "./workspaceTransfer";
 import { useThemeMode } from "../theme";
+import { useFlowsQuery, useRunsQuery, useStartRunMutation } from "./queries/flowsAndRuns";
 import { APP_PATHS } from "./paths";
 import type { AppState } from "./stateTypes";
 import { DEFAULT_WORKSPACE_ID } from "../workspaceReports";
 
 const AppStateContext = createContext<AppState | null>(null);
-
 // prettier-ignore
 export function AppStateProvider({ children }: { children: ReactNode }) {
-  const [flows, setFlows] = useState<Flow[]>([]);
+  const flowsQuery = useFlowsQuery();
+  const runsQuery = useRunsQuery();
+  const startRunMutation = useStartRunMutation();
+  const flows = flowsQuery.data ?? [];
+  const runs = runsQuery.data ?? [];
   const [reports, setReports] = useState<WorkspaceReport[]>([]);
   const [validations, setValidations] = useState<Validation[]>([]);
-  const [runs, setRuns] = useState<Run[]>([]);
   const [schedules, setSchedules] = useState<Schedule[]>([]);
   const [selectedSystemId, setSelectedSystemId] = useState<string | null>(null);
   const [showArchivedRuns, setShowArchivedRuns] = useState(false);
@@ -35,18 +38,16 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const refresh = useCallback(async () => {
     pollingStoppedRef.current = false;
     try {
-      const [f, workspaceReports, checks, r, s, environments] = await Promise.all([
-        api.listFlows(),
+      const [, workspaceReports, checks, , s, environments] = await Promise.all([
+        flowsQuery.refetch(),
         api.listWorkspaceReports(DEFAULT_WORKSPACE_ID),
         api.listValidations(),
-        api.listRuns(),
+        runsQuery.refetch(),
         api.listSchedules(),
         loadEnvironmentPrompts(),
       ]);
-      setFlows(f);
       setReports(workspaceReports);
       setValidations(checks);
-      setRuns(r);
       setSchedules(s);
       setSystemEnvironments(environments);
       setSystemRecords(readUserSystems(environments));
@@ -70,10 +71,9 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   }, [navigate]);
 
   const startRun = useCallback(async (flowId: string) => {
-    const run = await api.startRun(flowId);
+    const run = await startRunMutation.mutateAsync({ flowId });
     void navigate(APP_PATHS.run(run.id));
-    await refresh();
-  }, [navigate, refresh]);
+  }, [navigate, startRunMutation]);
 
   const selectedFlowForRun = useCallback((runId: string) => {
     const run = runs.find((candidate) => candidate.id === runId);
