@@ -1,0 +1,41 @@
+.new-system-page {
+  max-width: 45rem;
+}
+
+.new-system-page__intro {
+  margin-bottom: 1.5rem;
+}
+
+.new-system-page__description {
+  color: var(--text);
+}
+
+.new-system-page__card {
+  background: linear-gradient(
+    145deg,
+    var(--panel),
+    var(--panel-raised, var(--panel))
+  );
+  box-shadow: 0 1.125rem 3rem color-mix(in srgb, var(--text) 8%, transparent);
+}
+
+.new-system-page__actions {
+  border-top: thin solid var(--border);
+  margin-top: 0.25rem;
+  padding-top: 1rem;
+}
+
+@media (max-width: 47.5rem) {
+  .new-system-page__card {
+    padding: 1.25rem;
+  }
+
+  .new-system-page__actions {
+    align-items: stretch;
+    flex-direction: column-reverse;
+  }
+
+  .new-system-page__actions > * {
+    width: 100%;
+  }
+}

@@ -60,7 +60,7 @@ export function AgentRuntimeProvider({
 
   return (
     <AgentRuntimeAvailability available={available}>
-      {available ? (
+      {available && !screenshotMode ? (
         <CopilotKit
           headers={token ? { Authorization: `Bearer ${token}` } : {}}
           onError={({ error, context }) => {
