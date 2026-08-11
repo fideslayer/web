@@ -9,6 +9,8 @@ import { setRegistryAccessTokenProvider } from "../generated/registry-client";
 import { useTranslation } from "../i18n";
 import { SessionExpiredScreen } from "../components/SessionExpiredScreen/SessionExpiredScreen";
 import { AuthSessionProvider } from "./auth-session-context";
+import { AuthCallbackStatus } from "./callback/AuthCallbackStatus";
+import { isAuthCallbackPath } from "./callback/auth-callback-path";
 import { AuthScreen } from "./AuthScreen";
 import { UniversalEmailSignIn } from "./UniversalEmailSignIn";
 import { accessTokenOptions } from "./access-token-options/access-token-options";
@@ -34,6 +36,7 @@ export function AuthenticatedApp() {
     user,
   } = useAuth0();
   const deleteAccount = useDeleteAccountMutation();
+  const isAuthCallback = isAuthCallbackPath();
   const { error: tokenError, token: agentToken } = useRefreshingAccessToken(
     isAuthenticated,
     getAccessTokenSilently,
@@ -83,6 +86,7 @@ export function AuthenticatedApp() {
     await logout({ logoutParams: { returnTo: globalThis.location.origin } });
   }, [deleteAccount, logout]);
   if (isLoading) {
+    if (isAuthCallback) return <AuthCallbackStatus />;
     return (
       <AuthScreen
         title={t("app.auth.checkingSession.title")}
@@ -108,6 +112,7 @@ export function AuthenticatedApp() {
     return <UniversalEmailSignIn loginWithRedirect={loginWithRedirect} />;
   }
   if (!agentToken) {
+    if (isAuthCallback) return <AuthCallbackStatus />;
     return (
       <AuthScreen
         title={t("app.auth.checkingSession.title")}
