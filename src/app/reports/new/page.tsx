@@ -1,15 +1,14 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Button, Group, Paper, Stack, Title } from "@mantine/core";
-import { api } from "../../../api";
+import { useCreateWorkspaceReportMutation } from "../../queries/workspaceReports";
 import { WorkspaceReportForm } from "../../../components/WorkspaceReportForm/WorkspaceReportForm";
 import { useTranslation } from "../../../i18n";
 import { APP_PATHS } from "../../paths";
-import { useAppState } from "../../state";
 import { DEFAULT_WORKSPACE_ID } from "../../../workspaceReports";
 
 export function NewReportPage() {
-  const { refresh } = useAppState();
+  const createReport = useCreateWorkspaceReportMutation(DEFAULT_WORKSPACE_ID);
   const { t } = useTranslation();
   const [createdReport, setCreatedReport] = useState<{ id: string } | null>(
     null,
@@ -43,11 +42,7 @@ export function NewReportPage() {
       <Paper withBorder p="md">
         <WorkspaceReportForm
           onSave={async (report) => {
-            const created = await api.createWorkspaceReport(
-              DEFAULT_WORKSPACE_ID,
-              report,
-            );
-            await refresh();
+            const created = await createReport.mutateAsync(report);
             setCreatedReport(created);
           }}
         />
