@@ -2,7 +2,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
-import type { WorkspaceReport } from "../api";
 import { loadEnvironmentPrompts } from "../components/RunSetupPage/environmentPreferences";
 import type { EnvironmentPromptDraft } from "../components/RunSetupPage/runEnvironment";
 import type { SystemCreateDraft } from "../components/SettingsPage/SystemCreateModal";
@@ -38,7 +37,6 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const validations = validationsQuery.data ?? [];
   const schedules = schedulesQuery.data ?? [];
   const systemRecords = systemsQuery.data ?? [];
-  const [reports, setReports] = useState<WorkspaceReport[]>([]);
   const [selectedSystemId, setSelectedSystemId] = useState<string | null>(null);
   const [showArchivedRuns, setShowArchivedRuns] = useState(false);
   const [systemEnvironments, setSystemEnvironments] = useState<EnvironmentPromptDraft[]>([]);
@@ -116,7 +114,6 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     importWorkspace,
     error,
     flows,
-    reports,
     validations,
     refresh,
     runs,
@@ -138,7 +135,6 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     exportWorkspace,
     flows,
     importWorkspace,
-    reports,
     validations,
     refresh,
     runs,

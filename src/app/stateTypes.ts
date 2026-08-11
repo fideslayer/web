@@ -1,4 +1,4 @@
-import type { Flow, Run, Schedule, Validation, WorkspaceReport } from "../api";
+import type { Flow, Run, Schedule, Validation } from "../api";
 import type { EnvironmentPromptDraft } from "../components/RunSetupPage/runEnvironment";
 import type { SystemCreateDraft } from "./systemCreate";
 import type { SystemRecord } from "../systems";
@@ -10,7 +10,6 @@ export type AppState = {
   importWorkspace: (snapshot: WorkspaceTransferFile) => Promise<void>;
   error: string | null;
   flows: Flow[];
-  reports: WorkspaceReport[];
   validations: Validation[];
   refresh: () => Promise<void>;
   runs: Run[];

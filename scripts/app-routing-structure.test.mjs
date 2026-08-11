@@ -1042,8 +1042,8 @@ test("new Flow, Report, and Run have independent creation routes", () => {
   );
   assert.match(
     newReport,
-    /createWorkspaceReport/,
-    "Report page should own Report persistence",
+    /useCreateWorkspaceReportMutation/,
+    "Report page should own Report persistence through a query mutation",
   );
   assert.match(
     newRun,
@@ -1072,8 +1072,8 @@ test("Flow creation does not define workspace Report content", () => {
   );
   assert.match(
     newReport,
-    /createWorkspaceReport/,
-    "the dedicated Report page should persist the Report",
+    /useCreateWorkspaceReportMutation/,
+    "the dedicated Report page should persist the Report through a query mutation",
   );
 });
 

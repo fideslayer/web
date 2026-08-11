@@ -1,5 +1,5 @@
-import { api } from "../../api";
 import type { Run } from "../../api";
+import { useStopRunMutation } from "../../app/queries/runDetails";
 import { useTranslation } from "../../i18n";
 import { HelpLabel, HelpTooltip } from "../HelpTooltip/HelpTooltip";
 
@@ -26,9 +26,17 @@ export function HumanReview({
       </h2>
       {run.review_decision ? (
         <p>
-          {t("ui.review.marked")} <span className={`decision ${run.review_decision}`}>{run.review_decision}</span>
+          {t("ui.review.marked")}{" "}
+          <span className={`decision ${run.review_decision}`}>
+            {run.review_decision}
+          </span>
           {run.review_note && <>{run.review_note}</>}
-          {run.reviewed_at && <> {t("ui.review.at")} {run.reviewed_at}</>}
+          {run.reviewed_at && (
+            <>
+              {" "}
+              {t("ui.review.at")} {run.reviewed_at}
+            </>
+          )}
         </p>
       ) : (
         <>
@@ -39,10 +47,18 @@ export function HumanReview({
             onChange={(e) => setNote(e.target.value)}
           />
           <div className="actions">
-            <button className="pass" onClick={() => onDecide("pass")}>{t("ui.review.accept")}</button>
-            <HelpTooltip label={t("ui.review.accept")}>{t("ui.report.decisionReadyEvidence")}</HelpTooltip>
-            <button className="exception" onClick={() => onDecide("exception")}>{t("ui.review.exception")}</button>
-            <HelpTooltip label={t("ui.review.exception")}>{t("ui.report.requiredReviewNote")}</HelpTooltip>
+            <button className="pass" onClick={() => onDecide("pass")}>
+              {t("ui.review.accept")}
+            </button>
+            <HelpTooltip label={t("ui.review.accept")}>
+              {t("ui.report.decisionReadyEvidence")}
+            </HelpTooltip>
+            <button className="exception" onClick={() => onDecide("exception")}>
+              {t("ui.review.exception")}
+            </button>
+            <HelpTooltip label={t("ui.review.exception")}>
+              {t("ui.report.requiredReviewNote")}
+            </HelpTooltip>
           </div>
         </>
       )}
@@ -50,16 +66,32 @@ export function HumanReview({
   );
 }
 
-export function StopRunButton({ run, onChanged }: { run: Run; onChanged: () => void }) {
+export function StopRunButton({
+  run,
+  onChanged,
+}: {
+  run: Run;
+  onChanged: () => void;
+}) {
   const { t } = useTranslation();
+  const stopRun = useStopRunMutation();
   if (run.status !== "running" && run.status !== "initializing") return null;
+
+  const stop = async () => {
+    await stopRun.mutateAsync(run.id);
+    onChanged();
+  };
 
   return (
     <>
-      <button className="danger" onClick={() => api.stopRun(run.id).then(onChanged)}>
-        {run.status === "initializing" ? t("ui.review.stopStartup") : t("ui.review.stopRun")}
+      <button className="danger" onClick={() => void stop()}>
+        {run.status === "initializing"
+          ? t("ui.review.stopStartup")
+          : t("ui.review.stopRun")}
       </button>
-      <HelpTooltip label={t("ui.review.stopRun")}>{t("ui.report.manualActions")}</HelpTooltip>
+      <HelpTooltip label={t("ui.review.stopRun")}>
+        {t("ui.report.manualActions")}
+      </HelpTooltip>
     </>
   );
 }

@@ -1,19 +1,23 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { api } from "../../api";
 import type { Run } from "../../api";
+import { useStartRunMutation } from "../../app/queries/flowsAndRuns";
 import { APP_PATHS } from "../../app/paths";
 
 export function useRunRetry(onChanged: () => void) {
   const [retryError, setRetryError] = useState<string | null>(null);
   const [retrying, setRetrying] = useState(false);
   const navigate = useNavigate();
+  const startRun = useStartRunMutation();
 
   async function retryRun(run: Run) {
     try {
       setRetrying(true);
       setRetryError(null);
-      const nextRun = await api.startRun(run.flow_id, run.environment_key);
+      const nextRun = await startRun.mutateAsync({
+        environmentKey: run.environment_key,
+        flowId: run.flow_id,
+      });
       await onChanged();
       navigate(APP_PATHS.run(nextRun.id));
     } catch (e) {

@@ -1,18 +1,21 @@
 import { Link } from "react-router-dom";
 import { Button, Group, Paper, Stack, Text, Title } from "@mantine/core";
-import { api } from "../../api";
+import {
+  useDeleteWorkspaceReportMutation,
+  useWorkspaceReportsQuery,
+} from "../queries/workspaceReports";
 import { useTranslation } from "../../i18n";
 import { APP_PATHS } from "../paths";
-import { useAppState } from "../state";
 import { DEFAULT_WORKSPACE_ID } from "../../workspaceReports";
 
 export function ReportsPage() {
-  const { reports, refresh } = useAppState();
+  const reportsQuery = useWorkspaceReportsQuery(DEFAULT_WORKSPACE_ID);
+  const deleteReport = useDeleteWorkspaceReportMutation(DEFAULT_WORKSPACE_ID);
+  const reports = reportsQuery.data ?? [];
   const { t } = useTranslation();
 
   const remove = async (reportId: string) => {
-    await api.deleteWorkspaceReport(DEFAULT_WORKSPACE_ID, reportId);
-    await refresh();
+    await deleteReport.mutateAsync(reportId);
   };
 
   return (

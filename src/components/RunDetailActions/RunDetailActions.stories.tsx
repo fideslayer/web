@@ -11,12 +11,33 @@ type Story = StoryObj<typeof meta>;
 
 export const HumanReviewPending: Story = {
   render: () => (
-    <HumanReview note="Needs QA lead confirmation." run={runs[2]} setNote={() => undefined} onDecide={() => undefined} />
+    <HumanReview
+      note="Needs QA lead confirmation."
+      run={runs[2]}
+      setNote={() => undefined}
+      onDecide={() => undefined}
+    />
   ),
 };
 
 export const HumanReviewCompleted: Story = {
-  render: () => <HumanReview note="" run={runs[1]} setNote={() => undefined} onDecide={() => undefined} />,
+  render: () => (
+    <HumanReview
+      note=""
+      run={runs[1]}
+      setNote={() => undefined}
+      onDecide={() => undefined}
+    />
+  ),
+};
+
+export const StopRunButtonInitializing: Story = {
+  render: () => (
+    <StopRunButton
+      run={{ ...runs[0], id: "run-initializing", status: "initializing" }}
+      onChanged={() => undefined}
+    />
+  ),
 };
 
 export const StopRunButtonRunning: Story = {

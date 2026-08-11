@@ -5,7 +5,17 @@ import { partialEvidence } from "../../stories/partialEvidence";
 import { runningEvidence } from "../../stories/runningEvidence";
 import { RunDetail } from "./RunDetail";
 
+const archivedEvidence = {
+  ...evidence,
+  run: {
+    ...evidence.run,
+    archived_at: "2026-07-26T10:00:00Z",
+    id: "run-archived",
+  },
+};
+
 const storyEvidence = {
+  "Archived Evidence": archivedEvidence,
   "Loaded Evidence": evidence,
   "Live Progress": runningEvidence,
   "Partial Evidence": partialEvidence,
@@ -16,20 +26,34 @@ const meta = {
   component: RunDetail,
   decorators: [
     (Story, context) => {
-      const responseBody = JSON.stringify(storyEvidence[context.name as keyof typeof storyEvidence] ?? evidence);
+      const responseBody = JSON.stringify(
+        storyEvidence[context.name as keyof typeof storyEvidence] ?? evidence,
+      );
       globalThis.fetch = async () =>
         new Response(responseBody, {
           headers: { "content-type": "application/json" },
           status: 200,
         });
 
-      return <MemoryRouter><Story /></MemoryRouter>;
+      return (
+        <MemoryRouter>
+          <Story />
+        </MemoryRouter>
+      );
     },
   ],
 } satisfies Meta<typeof RunDetail>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
+
+export const ArchivedEvidence: Story = {
+  args: {
+    runId: archivedEvidence.run.id,
+    flow: flows[1],
+    onChanged: () => undefined,
+  },
+};
 
 export const LoadedEvidence: Story = {
   args: {

@@ -25,17 +25,17 @@ test("report routes remain available without an eager request for a fabricated w
   const state = source("app/state.tsx");
   const stateTypes = source("app/stateTypes.ts");
   const router = source("app/router.tsx");
-  const paths = source("app/paths.ts");
+  const newRun = source("app/runs/new/page.tsx");
 
   for (const path of ["app/reports/page.tsx", "app/reports/new/page.tsx", "app/reports/[reportId]/page.tsx", "components/WorkspaceReportForm/WorkspaceReportForm.tsx"]) {
     assert.doesNotThrow(() => file(path), `${path} should exist`);
   }
   assert.doesNotMatch(state, /DEFAULT_WORKSPACE_ID|api\.listWorkspaceReports/, "app refresh must only request resources provided by the local Registry");
-  assert.match(stateTypes, /reports: WorkspaceReport\[\]/, "app state should preserve the report entity");
+  assert.doesNotMatch(stateTypes, /reports: WorkspaceReport\[\]/, "reports should not remain in legacy app state");
+  assert.match(newRun, /useWorkspaceReportsQuery/, "run setup should source reports from the query cache");
   assert.match(router, /path: "reports"/, "router should expose the reports registry");
   assert.match(router, /path: "reports\/new"/, "router should expose report creation");
   assert.match(router, /path: "reports\/:reportId"/, "router should expose report editing");
-  assert.match(paths, /reports: "\/reports"/, "paths should name the report registry");
 });
 
 test("the create menu opens report creation and run setup starts only selected saved resources", () => {
