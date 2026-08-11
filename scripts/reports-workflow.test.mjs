@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { test } from "node:test";
+import { test } from "vitest";
 
 const root = new URL("..", import.meta.url).pathname;
 const source = (path) => readFileSync(join(root, "src", path), "utf8");

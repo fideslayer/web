@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import test from "node:test";
+import { test } from "vitest";
 
 const source = (path) =>
   readFileSync(resolve(import.meta.dirname, "..", "src", path), "utf8");

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import test from "node:test";
+import { test } from "vitest";
 import { createNavbarBreadcrumbs } from "../src/app/breadcrumbs";
 
 const paths = {
@@ -48,11 +48,8 @@ test("marks the System as current when it has no child resource path", () => {
 });
 
 test("shows the workspace selection state when no System is active", () => {
-  assert.deepEqual(
-    createNavbarBreadcrumbs({ labels, paths, pathname: "/" }),
-    [
-      { label: "Workspace", to: "/" },
-      { current: true, label: "Select a System" },
-    ],
-  );
+  assert.deepEqual(createNavbarBreadcrumbs({ labels, paths, pathname: "/" }), [
+    { label: "Workspace", to: "/" },
+    { current: true, label: "Select a System" },
+  ]);
 });

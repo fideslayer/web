@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { test } from "node:test";
+import { test } from "vitest";
 import { fileURLToPath } from "node:url";
 
 const appRoot = fileURLToPath(new URL("..", import.meta.url));
@@ -12,6 +12,7 @@ async function source(path) {
 test("client environment variables are validated through a central Zod schema", async () => {
   const [
     packageJson,
+    prePush,
     env,
     schema,
     authConfig,
@@ -20,6 +21,7 @@ test("client environment variables are validated through a central Zod schema", 
     agentPage,
   ] = await Promise.all([
     source("package.json"),
+    source(".husky/pre-push"),
     source("src/env.ts"),
     source("src/env.schema.ts"),
     source("src/auth/authConfig.ts"),
@@ -28,15 +30,12 @@ test("client environment variables are validated through a central Zod schema", 
     source("src/components/UserFacingAgent/AgentAssistantPage.tsx"),
   ]);
 
-  assert.match(packageJson, /"test":\s*"node --test scripts\/\*\.test\.mjs"/);
-  assert.match(
+  assert.match(packageJson, /"test":\s*"VITE_DEV_AUTH_BYPASS=true vitest run"/);
+  assert.doesNotMatch(
     packageJson,
-    /"test:env":\s*"VITE_DEV_AUTH_BYPASS=true vitest run src\/env\.schema\.spec\.ts"/,
+    /"test:(?:run|env|routes|auth0|agent-runtime|observability|error-boundary|screenshot-policy)"/,
   );
-  assert.match(
-    packageJson,
-    /"test:run":\s*"VITE_DEV_AUTH_BYPASS=true vitest run --dir src"/,
-  );
+  assert.match(prePush, /pnpm test/);
   assert.match(packageJson, /"zod"/);
   assert.match(schema, /import\s+\{\s*z\s*\}\s+from\s+["']zod["']/);
   assert.match(schema, /clientEnvSchema/);

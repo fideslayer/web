@@ -19,7 +19,7 @@ if [ -n "$format_files" ]; then
 fi
 
 printf '%s\n' 'Running WCAG browser audit...'
-pnpm test:wcag
+pnpm audit:wcag
 
 printf '%s\n' 'Generating component screenshots in an isolated temporary output...'
 pnpm screenshots:components:validate
@@ -39,6 +39,9 @@ pnpm validate:i18n
 
 printf '%s\n' 'Running responsive CSS lint and lint-staged...'
 pnpm exec lint-staged --diff=origin/main...HEAD
+
+printf '%s\n' 'Running Vitest suite...'
+pnpm test
 
 printf '%s\n' 'Running production build...'
 pnpm build

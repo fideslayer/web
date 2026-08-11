@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - "src/**"
+      - "scripts/**"
       - "public/**"
       - "package.json"
       - "pnpm-lock.yaml"
@@ -13,6 +14,7 @@ on:
     branches: [main, staging]
     paths:
       - "src/**"
+      - "scripts/**"
       - "public/**"
       - "package.json"
       - "pnpm-lock.yaml"
@@ -47,7 +49,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint:a11y
       - run: pnpm knip
-      - run: pnpm test:auth0
+      - run: pnpm test
       - run: pnpm build
 
   build:
@@ -72,7 +74,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint:a11y
       - run: pnpm knip
-      - run: pnpm test:auth0
+      - run: pnpm test
       - run: pnpm build
       - name: Set the deployment API origin
         run: |
