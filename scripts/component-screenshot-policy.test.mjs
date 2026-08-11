@@ -30,6 +30,15 @@ test("component visual changes require a matching component screenshot update", 
   assert.deepEqual(result.componentsMissingScreenshots, ["RunList"]);
 });
 
+test("component state hooks do not require visual screenshot updates", () => {
+  const result = evaluateScreenshotPolicy([
+    "src/components/SettingsPage/useEnvironmentSettingsState.ts",
+  ]);
+
+  assert.equal(result.ok, true);
+  assert.deepEqual(result.componentsMissingScreenshots, []);
+});
+
 test("matching screenshots satisfy component and global visual changes", () => {
   const result = evaluateScreenshotPolicy([
     "src/theme.css",
