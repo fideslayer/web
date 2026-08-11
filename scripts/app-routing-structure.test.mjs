@@ -479,6 +479,7 @@ test("workspace home requires selecting a System before showing Flow and Run sur
 test("workspace home lists the user's Systems as the primary choice", () => {
   const homePage = read("app/page.tsx");
   const state = read("app/state.tsx");
+  const queries = read("app/queries/workspaceData.ts");
   const surface = `${homePage}\n${state}`;
   assert.match(
     homePage,
@@ -521,9 +522,9 @@ test("workspace home lists the user's Systems as the primary choice", () => {
     "app state should not aggregate persisted System data",
   );
   assert.match(
-    state,
-    /registryClient\.POST\(\s*"\/api\/v1\/systems"/,
-    "creating a System should persist it through Registry",
+    queries,
+    /useCreateSystemMutation\(/,
+    "creating a System should persist it through the Registry query mutation",
   );
   assert.doesNotMatch(
     homePage,

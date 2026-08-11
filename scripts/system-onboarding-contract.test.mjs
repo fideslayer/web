@@ -9,7 +9,7 @@ function read(path) {
 }
 
 test("System onboarding persists through Registry and explains owner-grant failures", () => {
-  const state = read("app/state.tsx");
+  const queries = read("app/queries/workspaceData.ts");
   const page = read("app/systems/new/page.tsx");
   const translations = read("i18n/workflowTranslations.ts");
   const generatedRegistry = read("generated/registry.ts");
@@ -20,32 +20,34 @@ test("System onboarding persists through Registry and explains owner-grant failu
     "the checked-in Registry contract should expose persisted System listing and creation",
   );
   assert.match(
-    state,
+    queries,
     /useSystemsQuery\(\)/,
-    "app state should obtain System records from Registry rather than browser state",
+    "the query boundary should obtain System records from Registry rather than browser state",
   );
   assert.match(
-    read("app/queries/workspaceData.ts"),
+    queries,
     /registryClient\.GET\(\s*"\/api\/v1\/systems"/,
     "System discovery should use Registry's authorized collection endpoint",
   );
   assert.match(
-    state,
-    /registryClient\.POST\(\s*"\/api\/v1\/systems"[\s\S]*?body:\s*\{\s*name:\s*systemName,\s*workspace_id:\s*defaultSystemAccessPolicy\.workspace_id,\s*\}/,
+    queries,
+    /registryClient\.POST\(\s*"\/api\/v1\/systems"[\s\S]*?body: \{ name, workspace_id: workspaceId \}/,
     "onboarding should create the System through Registry with its workspace",
   );
   assert.match(
-    state,
-    /await systemsQuery\.refetch\(\)/,
-    "the UI should refresh from Registry after owner creation succeeds",
+    queries,
+    /invalidateQueries\(\{ queryKey: queryKeys\.systems \}\)/,
+    "the query cache should refresh the persisted collection after owner creation succeeds",
   );
   assert.doesNotMatch(
-    state,
+    queries,
     /createUserSystem|writeUserSystems|readUserSystems/,
     "onboarding must not locally persist a System before Registry grants ownership",
   );
   assert.equal(
-    existsSync(join(root, "src", "components/SettingsPage/systemPreferences.ts")),
+    existsSync(
+      join(root, "src", "components/SettingsPage/systemPreferences.ts"),
+    ),
     false,
     "the localStorage-backed System source must be removed",
   );
