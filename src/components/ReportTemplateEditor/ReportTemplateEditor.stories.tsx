@@ -8,7 +8,8 @@ const defaultBlocks: ReportTemplateBlock[] = [
     ...createReportBlock("section"),
     id: "story_summary",
     title: "Validation confidence summary",
-    prompt: "Summarize what changed, what was tested, and the human review context.",
+    prompt:
+      "Summarize what changed, what was tested, and the human review context.",
   },
   {
     ...createReportBlock("question"),
@@ -20,7 +21,8 @@ const defaultBlocks: ReportTemplateBlock[] = [
     ...createReportBlock("evidence"),
     id: "story_evidence_screenshot",
     title: "Key state screenshot",
-    prompt: "Attach a screenshot that proves the changed state loaded correctly.",
+    prompt:
+      "Attach a screenshot that proves the changed state loaded correctly.",
   },
 ];
 

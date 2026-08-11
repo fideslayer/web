@@ -14,5 +14,9 @@ const clientEnvValidation = parseClientEnv(rawClientEnv);
 export function missingClientEnvKeys(): string[] {
   if (clientEnvValidation.success) return [];
 
-  return [...new Set(clientEnvValidation.error.issues.map((issue) => issue.path.join(".")))];
+  return [
+    ...new Set(
+      clientEnvValidation.error.issues.map((issue) => issue.path.join(".")),
+    ),
+  ];
 }

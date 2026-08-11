@@ -7,7 +7,11 @@ import { ThemeToggle } from "../ThemeToggle";
 import { DevModePreference } from "./DevModePreference";
 import "./settings-page.css";
 
-export function UserSettingsPage({ initialDevMode, theme, onThemeChange }: {
+export function UserSettingsPage({
+  initialDevMode,
+  theme,
+  onThemeChange,
+}: {
   initialDevMode?: boolean;
   theme: ThemeMode;
   onThemeChange: (theme: ThemeMode) => void;
@@ -25,7 +29,11 @@ export function UserSettingsPage({ initialDevMode, theme, onThemeChange }: {
     try {
       await authSession.onDeleteAccount();
     } catch (error) {
-      setDeleteError(error instanceof Error ? error.message : t("app.settings.account.deleteError"));
+      setDeleteError(
+        error instanceof Error
+          ? error.message
+          : t("app.settings.account.deleteError"),
+      );
       setDeleting(false);
     }
   }
@@ -40,7 +48,9 @@ export function UserSettingsPage({ initialDevMode, theme, onThemeChange }: {
       <div className="settings-card">
         <div>
           <h3>{t("app.settings.user.appearance.title")}</h3>
-          <p className="muted">{t("app.settings.user.appearance.description")}</p>
+          <p className="muted">
+            {t("app.settings.user.appearance.description")}
+          </p>
         </div>
         <ThemeToggle theme={theme} onThemeChange={onThemeChange} />
       </div>
@@ -54,7 +64,9 @@ export function UserSettingsPage({ initialDevMode, theme, onThemeChange }: {
       <div className="settings-card">
         <div>
           <h3>{t("app.settings.user.debugging.title")}</h3>
-          <p className="muted">{t("app.settings.user.debugging.description")}</p>
+          <p className="muted">
+            {t("app.settings.user.debugging.description")}
+          </p>
         </div>
         <DevModePreference initialDevMode={initialDevMode} />
       </div>
@@ -63,21 +75,47 @@ export function UserSettingsPage({ initialDevMode, theme, onThemeChange }: {
           <h3>{t("app.settings.account.deleteTitle")}</h3>
           <p className="muted">{t("app.settings.account.deleteDescription")}</p>
         </div>
-        {deleteError ? <p className="settings-error" role="alert">{deleteError}</p> : null}
+        {deleteError ? (
+          <p className="settings-error" role="alert">
+            {deleteError}
+          </p>
+        ) : null}
         {!confirmingDelete ? (
-          <button className="danger-button" type="button" onClick={() => setConfirmingDelete(true)}>
+          <button
+            className="danger-button"
+            type="button"
+            onClick={() => setConfirmingDelete(true)}
+          >
             {t("app.settings.account.deleteAction")}
           </button>
         ) : (
-          <div className="delete-account-confirmation" role="alertdialog" aria-labelledby="delete-account-title">
-            <h4 id="delete-account-title">{t("app.settings.account.deleteConfirmTitle")}</h4>
+          <div
+            className="delete-account-confirmation"
+            role="alertdialog"
+            aria-labelledby="delete-account-title"
+          >
+            <h4 id="delete-account-title">
+              {t("app.settings.account.deleteConfirmTitle")}
+            </h4>
             <p>{t("app.settings.account.deleteConfirmDescription")}</p>
             <div className="settings-actions">
-              <button className="secondary-button" type="button" disabled={deleting} onClick={() => setConfirmingDelete(false)}>
+              <button
+                className="secondary-button"
+                type="button"
+                disabled={deleting}
+                onClick={() => setConfirmingDelete(false)}
+              >
                 {t("app.settings.account.cancel")}
               </button>
-              <button className="danger-button" type="button" disabled={deleting} onClick={() => void deleteAccount()}>
-                {deleting ? t("app.settings.account.deleting") : t("app.settings.account.confirmDelete")}
+              <button
+                className="danger-button"
+                type="button"
+                disabled={deleting}
+                onClick={() => void deleteAccount()}
+              >
+                {deleting
+                  ? t("app.settings.account.deleting")
+                  : t("app.settings.account.confirmDelete")}
               </button>
             </div>
           </div>

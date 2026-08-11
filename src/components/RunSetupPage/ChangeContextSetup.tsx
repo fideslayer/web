@@ -13,23 +13,40 @@ export function ChangeContextSetup({ state, onChange }: Props) {
   return (
     <section className="setup-card">
       <p className="eyebrow">1. {t("wf.setup.changeContext")}</p>
-      <h2><HelpLabel help="This explains what the Validation is evaluating. It is report metadata only: all options still use the same backend run trigger and Evidence flow." label={t("wf.setup.changeContext")}>{t("wf.setup.whatChanged")}</HelpLabel></h2>
+      <h2>
+        <HelpLabel
+          help="This explains what the Validation is evaluating. It is report metadata only: all options still use the same backend run trigger and Evidence flow."
+          label={t("wf.setup.changeContext")}
+        >
+          {t("wf.setup.whatChanged")}
+        </HelpLabel>
+      </h2>
       <label className="environment-select-field">
-        <HelpLabel help="Choose the kind of change so the Report can say whether this was a manual sanity check, PR, branch, or release candidate. It does not create a separate trigger path.">{t("wf.setup.changeType")}</HelpLabel>
+        <HelpLabel help="Choose the kind of change so the Report can say whether this was a manual sanity check, PR, branch, or release candidate. It does not create a separate trigger path.">
+          {t("wf.setup.changeType")}
+        </HelpLabel>
         <Select
           aria-label={t("wf.setup.changeType")}
           data={[
             { value: "manual_check", label: t("wf.setup.manualCheck") },
             { value: "pull_request", label: t("wf.setup.pullRequest") },
             { value: "branch", label: t("wf.setup.branch") },
-            { value: "release_candidate", label: t("wf.setup.releaseCandidate") },
+            {
+              value: "release_candidate",
+              label: t("wf.setup.releaseCandidate"),
+            },
           ]}
           value={state.changeKind}
-          onChange={(value) => { if (value) onChange({ changeKind: value as RunSetupState["changeKind"] }); }}
+          onChange={(value) => {
+            if (value)
+              onChange({ changeKind: value as RunSetupState["changeKind"] });
+          }}
         />
       </label>
       <label className="environment-select-field">
-        <HelpLabel help="A human-readable pointer such as a PR number, branch name, or RC tag. It helps reviewers connect Report findings and Evidence back to the change under review.">{t("wf.setup.reference")}</HelpLabel>
+        <HelpLabel help="A human-readable pointer such as a PR number, branch name, or RC tag. It helps reviewers connect Report findings and Evidence back to the change under review.">
+          {t("wf.setup.reference")}
+        </HelpLabel>
         <input
           placeholder={t("wf.setup.reference")}
           value={state.changeRef}
@@ -37,7 +54,9 @@ export function ChangeContextSetup({ state, onChange }: Props) {
         />
       </label>
       <label className="environment-select-field">
-        <HelpLabel help="Short context for the agent and reviewer. Use it to explain why this Validation exists and what unusual behavior or risk the Report should pay attention to.">{t("wf.setup.summary")}</HelpLabel>
+        <HelpLabel help="Short context for the agent and reviewer. Use it to explain why this Validation exists and what unusual behavior or risk the Report should pay attention to.">
+          {t("wf.setup.summary")}
+        </HelpLabel>
         <textarea
           placeholder={t("wf.setup.summary")}
           rows={3}

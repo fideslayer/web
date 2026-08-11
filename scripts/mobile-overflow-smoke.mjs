@@ -10,11 +10,31 @@ const repoRoot = fileURLToPath(new URL("../../..", import.meta.url));
 const appRoot = fileURLToPath(new URL("..", import.meta.url));
 const port = 5187;
 const baseUrl = `http://127.0.0.1:${port}`;
-const screenshotTheme = process.env.SCREENSHOT_THEME === "light" ? "light" : "dark";
-const screenshotDir = await mkdtemp(join(tmpdir(), "fideslayer-mobile-overflow-"));
-const agentScreenshot = join(appRoot, "src", "agent", "screenshots", screenshotTheme === "dark" ? "agent-mobile.png" : `agent-mobile-${screenshotTheme}.png`);
-const agentDesktopScreenshot = join(appRoot, "src", "agent", "screenshots", screenshotTheme === "dark" ? "agent-desktop.png" : `agent-desktop-${screenshotTheme}.png`);
-const longToken = "super-long-unbroken-mobile-overflow-regression-token-".repeat(10);
+const screenshotTheme =
+  process.env.SCREENSHOT_THEME === "light" ? "light" : "dark";
+const screenshotDir = await mkdtemp(
+  join(tmpdir(), "fideslayer-mobile-overflow-"),
+);
+const agentScreenshot = join(
+  appRoot,
+  "src",
+  "agent",
+  "screenshots",
+  screenshotTheme === "dark"
+    ? "agent-mobile.png"
+    : `agent-mobile-${screenshotTheme}.png`,
+);
+const agentDesktopScreenshot = join(
+  appRoot,
+  "src",
+  "agent",
+  "screenshots",
+  screenshotTheme === "dark"
+    ? "agent-desktop.png"
+    : `agent-desktop-${screenshotTheme}.png`,
+);
+const longToken =
+  "super-long-unbroken-mobile-overflow-regression-token-".repeat(10);
 
 const flow = {
   id: "flow-long",
@@ -84,30 +104,87 @@ const schedule = {
 const evidence = {
   run,
   logs: [`log ${longToken}`],
-  artifacts: [{ kind: "screenshot", label: `Screenshot ${longToken}`, url: `https://example.com/${longToken}.png` }],
-  artifact_summary: [{ kind: "screenshot", label: `Screenshot ${longToken}`, status: "ready", requirement: "required", url: `https://example.com/${longToken}.png`, reason: null }],
+  artifacts: [
+    {
+      kind: "screenshot",
+      label: `Screenshot ${longToken}`,
+      url: `https://example.com/${longToken}.png`,
+    },
+  ],
+  artifact_summary: [
+    {
+      kind: "screenshot",
+      label: `Screenshot ${longToken}`,
+      status: "ready",
+      requirement: "required",
+      url: `https://example.com/${longToken}.png`,
+      reason: null,
+    },
+  ],
   artifact_manifest: [],
   artifact_status: "ready",
-  run_timeline: [{ phase: "report_ready", status: "complete", label: `Ready ${longToken}`, detail: longToken, timestamp: "2026-01-01T00:05:00.000Z" }],
-  run_progress: [
-    { phase: "queued", label: "Queued", detail: longToken, state: "complete", proof: longToken },
-    { phase: "report_ready", label: "Report ready", detail: longToken, state: "complete", proof: longToken },
+  run_timeline: [
+    {
+      phase: "report_ready",
+      status: "complete",
+      label: `Ready ${longToken}`,
+      detail: longToken,
+      timestamp: "2026-01-01T00:05:00.000Z",
+    },
   ],
-  trace: { status: "ready", reason: null, run_id: run.id, trace_url: `https://trace.example.com/${longToken}` },
+  run_progress: [
+    {
+      phase: "queued",
+      label: "Queued",
+      detail: longToken,
+      state: "complete",
+      proof: longToken,
+    },
+    {
+      phase: "report_ready",
+      label: "Report ready",
+      detail: longToken,
+      state: "complete",
+      proof: longToken,
+    },
+  ],
+  trace: {
+    status: "ready",
+    reason: null,
+    run_id: run.id,
+    trace_url: `https://trace.example.com/${longToken}`,
+  },
   comparison: { status: "not_applicable", summary: longToken, changes: [] },
-  parallelism: { status: "pass", summary: longToken, agent_count: 2, outcomes: [] },
+  parallelism: {
+    status: "pass",
+    summary: longToken,
+    agent_count: 2,
+    outcomes: [],
+  },
   parent_review: { status: "pass", summary: longToken, blockers: [] },
-  adapter_status: { job_status: "not_applicable", message: longToken, details: null },
+  adapter_status: {
+    job_status: "not_applicable",
+    message: longToken,
+    details: null,
+  },
   langsmith: null,
   manager: { current: null, last_result: null },
 };
 
-const server = spawn("pnpm", ["dev", "--host", "127.0.0.1", "--port", String(port)], {
-  cwd: appRoot,
-  detached: true,
-  env: { ...process.env, VITE_DEV_AUTH_BYPASS: "true", VITE_SCREENSHOT_MODE: "false" },
-  stdio: ["ignore", "pipe", "pipe"],
-});
+const server = spawn(
+  "pnpm",
+  ["dev", "--host", "127.0.0.1", "--port", String(port)],
+  {
+    cwd: appRoot,
+    detached: true,
+    env: {
+      ...process.env,
+      VITE_DEV_AUTH_BYPASS: "true",
+      VITE_SCREENSHOT_MODE: "false",
+    },
+    stdio: ["ignore", "pipe", "pipe"],
+  },
+);
 const logs = [];
 server.stdout.on("data", (chunk) => logs.push(chunk.toString()));
 server.stderr.on("data", (chunk) => logs.push(chunk.toString()));
@@ -115,91 +192,178 @@ server.stderr.on("data", (chunk) => logs.push(chunk.toString()));
 try {
   await waitForServer();
   const browser = await chromium.launch({ headless: true });
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true });
+  const page = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    deviceScaleFactor: 2,
+    isMobile: true,
+  });
   await page.addInitScript((theme) => {
     localStorage.setItem("fideslayer:web:theme", theme);
     sessionStorage.setItem(
       "fideslayer.passwordless.session",
-      JSON.stringify({ accessToken: "screenshot-test-token", email: "screenshot@example.com", expiresAt: Date.now() + 3_600_000 }),
+      JSON.stringify({
+        accessToken: "screenshot-test-token",
+        email: "screenshot@example.com",
+        expiresAt: Date.now() + 3_600_000,
+      }),
     );
   }, screenshotTheme);
   await page.route("**/api/**", async (route) => {
     const path = new URL(route.request().url()).pathname;
     if (path === "/api/copilotkit") {
-      await route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ available: false }) });
+      await route.fulfill({
+        status: 503,
+        contentType: "application/json",
+        body: JSON.stringify({ available: false }),
+      });
       return;
     }
-    const body = path === "/api/v1/flows" ? [flow]
-      : path === "/api/v1/runs" ? [run]
-      : path === "/api/v1/validations" ? []
-      : path === "/api/v1/schedules" || /\/api\/v1\/systems\/[^/]+\/schedules$/.test(path) ? [schedule]
-      : path === "/api/v1/settings/environments" ? { environments: flow.environments }
-      : path === `/api/v1/runs/${run.id}/evidence` ? evidence
-      : {};
-    await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(body) });
+    const body =
+      path === "/api/v1/flows"
+        ? [flow]
+        : path === "/api/v1/runs"
+          ? [run]
+          : path === "/api/v1/validations"
+            ? []
+            : path === "/api/v1/schedules" ||
+                /\/api\/v1\/systems\/[^/]+\/schedules$/.test(path)
+              ? [schedule]
+              : path === "/api/v1/settings/environments"
+                ? { environments: flow.environments }
+                : path === `/api/v1/runs/${run.id}/evidence`
+                  ? evidence
+                  : {};
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify(body),
+    });
   });
 
   const shellRoute = "/systems/checkout";
-  const routes = [shellRoute, "/", "/flows/new", `/runs/${run.id}`, "/settings", "/user-settings", "/systems/demo-system/environments", "/release-review", "/schedules"];
+  const routes = [
+    shellRoute,
+    "/",
+    "/flows/new",
+    `/runs/${run.id}`,
+    "/settings",
+    "/user-settings",
+    "/systems/demo-system/environments",
+    "/release-review",
+    "/schedules",
+  ];
   const failures = [];
   for (const route of routes) {
     await page.goto(`${baseUrl}${route}`, { waitUntil: "load" });
     await page.waitForTimeout(700);
     await page.evaluate(() => {
       document.querySelectorAll("*").forEach((element) => {
-        if (window.getComputedStyle(element).position === "fixed") element.remove();
+        if (window.getComputedStyle(element).position === "fixed")
+          element.remove();
       });
     });
     const metrics = await page.evaluate(() => {
-      const overflowing = Array.from(document.querySelectorAll("*")).map((element) => {
-        const style = window.getComputedStyle(element);
-        if (style.display === "none" || style.visibility === "hidden" || Number(style.opacity) === 0) return null;
-        const rect = element.getBoundingClientRect();
-        let current = element.parentElement;
-        let insideHorizontalScroll = false;
-        while (current) {
-          const overflowX = window.getComputedStyle(current).overflowX;
-          if (overflowX === "auto" || overflowX === "scroll") {
-            insideHorizontalScroll = true;
-            break;
+      const overflowing = Array.from(document.querySelectorAll("*"))
+        .map((element) => {
+          const style = window.getComputedStyle(element);
+          if (
+            style.display === "none" ||
+            style.visibility === "hidden" ||
+            Number(style.opacity) === 0
+          )
+            return null;
+          const rect = element.getBoundingClientRect();
+          let current = element.parentElement;
+          let insideHorizontalScroll = false;
+          while (current) {
+            const overflowX = window.getComputedStyle(current).overflowX;
+            if (overflowX === "auto" || overflowX === "scroll") {
+              insideHorizontalScroll = true;
+              break;
+            }
+            current = current.parentElement;
           }
-          current = current.parentElement;
-        }
-        return {
-          tag: element.tagName.toLowerCase(),
-          className: typeof element.className === "string" ? element.className : "",
-          text: (element.textContent || "").trim().slice(0, 96),
-          left: Math.round(rect.left),
-          right: Math.round(rect.right),
-          width: Math.round(rect.width),
-          insideHorizontalScroll,
-        };
-      }).filter((item) => item && !item.insideHorizontalScroll && (item.right > window.innerWidth + 1 || item.left < -1)).slice(0, 8);
+          return {
+            tag: element.tagName.toLowerCase(),
+            className:
+              typeof element.className === "string" ? element.className : "",
+            text: (element.textContent || "").trim().slice(0, 96),
+            left: Math.round(rect.left),
+            right: Math.round(rect.right),
+            width: Math.round(rect.width),
+            insideHorizontalScroll,
+          };
+        })
+        .filter(
+          (item) =>
+            item &&
+            !item.insideHorizontalScroll &&
+            (item.right > window.innerWidth + 1 || item.left < -1),
+        )
+        .slice(0, 8);
       return {
         route: location.pathname,
         innerWidth: window.innerWidth,
         innerHeight: window.innerHeight,
         docScrollWidth: document.documentElement.scrollWidth,
         bodyScrollWidth: document.body.scrollWidth,
-        agentSidebarBottom: Math.round(document.querySelector(".agent-sidebar")?.getBoundingClientRect().bottom ?? 0),
-        agentChatInputBottom: Math.round(document.querySelector(".user-facing-agent-chat [data-testid=\"copilot-chat-input\"]")?.getBoundingClientRect().bottom ?? 0),
-        agentChatBottom: Math.round(document.querySelector(".user-facing-agent-chat")?.getBoundingClientRect().bottom ?? 0),
-        agentAddButtonVisible: Boolean(document.querySelector(".user-facing-agent-chat [data-testid=\"copilot-add-menu-button\"]")?.getBoundingClientRect().width),
-        suggestedPromptCount: document.querySelectorAll(".user-facing-agent-suggestion").length,
+        agentSidebarBottom: Math.round(
+          document.querySelector(".agent-sidebar")?.getBoundingClientRect()
+            .bottom ?? 0,
+        ),
+        agentChatInputBottom: Math.round(
+          document
+            .querySelector(
+              '.user-facing-agent-chat [data-testid="copilot-chat-input"]',
+            )
+            ?.getBoundingClientRect().bottom ?? 0,
+        ),
+        agentChatBottom: Math.round(
+          document
+            .querySelector(".user-facing-agent-chat")
+            ?.getBoundingClientRect().bottom ?? 0,
+        ),
+        agentAddButtonVisible: Boolean(
+          document
+            .querySelector(
+              '.user-facing-agent-chat [data-testid="copilot-add-menu-button"]',
+            )
+            ?.getBoundingClientRect().width,
+        ),
+        suggestedPromptCount: document.querySelectorAll(
+          ".user-facing-agent-suggestion",
+        ).length,
         theme: document.documentElement.dataset.theme,
         overflowing,
       };
     });
-    const screenshotName = route === shellRoute ? "shell.png" : `${route.replaceAll("/", "_") || "home"}.png`;
+    const screenshotName =
+      route === shellRoute
+        ? "shell.png"
+        : `${route.replaceAll("/", "_") || "home"}.png`;
     const screenshotPath = join(screenshotDir, screenshotName);
     await page.screenshot({ path: screenshotPath, fullPage: true });
     if (route === shellRoute) {
       const agentLocator = page.locator(".agent-sidebar");
-      const agentBounds = (await agentLocator.count()) > 0 ? await agentLocator.boundingBox() : null;
-      if (agentBounds) await page.screenshot({ path: agentScreenshot, clip: agentBounds });
+      const agentBounds =
+        (await agentLocator.count()) > 0
+          ? await agentLocator.boundingBox()
+          : null;
+      if (agentBounds)
+        await page.screenshot({ path: agentScreenshot, clip: agentBounds });
     }
     console.log(JSON.stringify(metrics));
-    if (metrics.docScrollWidth > metrics.innerWidth + 1 || metrics.bodyScrollWidth > metrics.innerWidth + 1 || metrics.agentSidebarBottom > metrics.innerHeight + 1 || metrics.agentAddButtonVisible || (metrics.agentSidebarBottom > 0 && metrics.suggestedPromptCount < 3) || (metrics.agentChatInputBottom > 0 && metrics.agentChatInputBottom < metrics.agentChatBottom - 100) || metrics.theme !== screenshotTheme || metrics.overflowing.length) {
+    if (
+      metrics.docScrollWidth > metrics.innerWidth + 1 ||
+      metrics.bodyScrollWidth > metrics.innerWidth + 1 ||
+      metrics.agentSidebarBottom > metrics.innerHeight + 1 ||
+      metrics.agentAddButtonVisible ||
+      (metrics.agentSidebarBottom > 0 && metrics.suggestedPromptCount < 3) ||
+      (metrics.agentChatInputBottom > 0 &&
+        metrics.agentChatInputBottom < metrics.agentChatBottom - 100) ||
+      metrics.theme !== screenshotTheme ||
+      metrics.overflowing.length
+    ) {
       failures.push(metrics);
     }
   }
@@ -207,13 +371,21 @@ try {
   await page.goto(`${baseUrl}${shellRoute}`, { waitUntil: "load" });
   await page.waitForTimeout(700);
   const agentDesktopLocator = page.locator(".agent-sidebar");
-  const agentDesktopBounds = (await agentDesktopLocator.count()) > 0 ? await agentDesktopLocator.boundingBox() : null;
+  const agentDesktopBounds =
+    (await agentDesktopLocator.count()) > 0
+      ? await agentDesktopLocator.boundingBox()
+      : null;
   await page.evaluate(() => {
     document.querySelectorAll("*").forEach((element) => {
-      if (window.getComputedStyle(element).position === "fixed") element.remove();
+      if (window.getComputedStyle(element).position === "fixed")
+        element.remove();
     });
   });
-  if (agentDesktopBounds) await page.screenshot({ path: agentDesktopScreenshot, clip: agentDesktopBounds });
+  if (agentDesktopBounds)
+    await page.screenshot({
+      path: agentDesktopScreenshot,
+      clip: agentDesktopBounds,
+    });
   await browser.close();
   if (failures.length > 0) {
     console.error(JSON.stringify({ failures }, null, 2));

@@ -1,7 +1,9 @@
 import type { Evidence } from "../../api";
 import { useTranslation } from "../../i18n";
 
-type RuntimeFailure = NonNullable<Evidence["manager"]["last_result"]>["failure"];
+type RuntimeFailure = NonNullable<
+  Evidence["manager"]["last_result"]
+>["failure"];
 
 export function RunRuntimeFailure({ failure }: { failure: RuntimeFailure }) {
   const { t } = useTranslation();
@@ -14,8 +16,12 @@ export function RunRuntimeFailure({ failure }: { failure: RuntimeFailure }) {
         {failure.reason}
         {"\n"}
         {t("ui.report.change")}: {failure.category}
-        {failure.browser_trace_reason ? `\n${failure.browser_trace_reason}` : ""}
-        {failure.evidence ? `\n${t("ui.report.requiredEvidence")}: ${failure.evidence}` : ""}
+        {failure.browser_trace_reason
+          ? `\n${failure.browser_trace_reason}`
+          : ""}
+        {failure.evidence
+          ? `\n${t("ui.report.requiredEvidence")}: ${failure.evidence}`
+          : ""}
       </p>
     </section>
   );

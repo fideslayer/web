@@ -10,13 +10,24 @@ import "./system-settings.css";
 import { useEnvironmentSettingsState } from "./useEnvironmentSettingsState";
 import type { EnvironmentSettingsProps } from "./useEnvironmentSettingsState";
 
-export function EnvironmentSettings({ systemName, ...props }: EnvironmentSettingsProps & { systemName?: string } = {}) {
+export function EnvironmentSettings({
+  systemName,
+  ...props
+}: EnvironmentSettingsProps & { systemName?: string } = {}) {
   const settings = useEnvironmentSettingsState(props);
   const scopedEnvironments = systemName
-    ? settings.state.environments.filter((environment) => environment.systemName?.trim() === systemName)
+    ? settings.state.environments.filter(
+        (environment) => environment.systemName?.trim() === systemName,
+      )
     : settings.state.environments;
-  const selected = scopedEnvironments.find((environment) => environment.id === settings.selected?.id) ?? scopedEnvironments[0];
-  const completeCount = scopedEnvironments.filter((environment) => environment.name.trim() && environment.initialPrompt.trim()).length;
+  const selected =
+    scopedEnvironments.find(
+      (environment) => environment.id === settings.selected?.id,
+    ) ?? scopedEnvironments[0];
+  const completeCount = scopedEnvironments.filter(
+    (environment) =>
+      environment.name.trim() && environment.initialPrompt.trim(),
+  ).length;
   const {
     createDraft,
     createError,
@@ -29,7 +40,11 @@ export function EnvironmentSettings({ systemName, ...props }: EnvironmentSetting
 
   return (
     <div className="environment-settings-shell">
-      <EnvironmentSummary completeCount={completeCount} environments={scopedEnvironments} selected={selected} />
+      <EnvironmentSummary
+        completeCount={completeCount}
+        environments={scopedEnvironments}
+        selected={selected}
+      />
       <div className="environment-management-layout">
         <EnvironmentEditor
           environments={scopedEnvironments}
@@ -58,7 +73,13 @@ export function EnvironmentSettings({ systemName, ...props }: EnvironmentSetting
         />
       ) : null}
 
-      <EnvironmentSaveBar loading={loading} saved={saved} saving={saving} onReset={settings.reset} onSave={settings.save} />
+      <EnvironmentSaveBar
+        loading={loading}
+        saved={saved}
+        saving={saving}
+        onReset={settings.reset}
+        onSave={settings.save}
+      />
     </div>
   );
 }

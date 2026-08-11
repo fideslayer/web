@@ -30,7 +30,9 @@ function readThemeMode(): ThemeMode {
   const stored = window.localStorage.getItem(LOCAL_STORAGE_KEYS.theme);
   if (isThemeMode(stored)) return stored;
 
-  return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  return window.matchMedia("(prefers-color-scheme: light)").matches
+    ? "light"
+    : "dark";
 }
 
 function persistThemeMode(theme: ThemeMode) {
@@ -44,7 +46,9 @@ function applyThemeMode(theme: ThemeMode) {
 }
 
 function isBrowser() {
-  return typeof window !== "undefined" && typeof window.localStorage !== "undefined";
+  return (
+    typeof window !== "undefined" && typeof window.localStorage !== "undefined"
+  );
 }
 
 function isThemeMode(value: string | null): value is ThemeMode {

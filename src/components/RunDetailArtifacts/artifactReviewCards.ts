@@ -21,10 +21,16 @@ export function reviewArtifactCards({
   playwrightTrace: RuntimeArtifact | undefined;
   screenshots: RuntimeArtifact[];
 }): ReviewArtifactCard[] {
-  const traceReference = manifest.find((item) => item.kind === "playwright-trace") ?? null;
-  const screenshotReference = manifest.find((item) => item.kind === "screenshot") ?? null;
+  const traceReference =
+    manifest.find((item) => item.kind === "playwright-trace") ?? null;
+  const screenshotReference =
+    manifest.find((item) => item.kind === "screenshot") ?? null;
   return [
-    traceCard({ missingPlaywrightTraceReason, playwrightTrace, traceReference }),
+    traceCard({
+      missingPlaywrightTraceReason,
+      playwrightTrace,
+      traceReference,
+    }),
     screenshotCard({ screenshotReference, screenshots }),
   ].filter((card): card is ReviewArtifactCard => card !== null);
 }
@@ -38,12 +44,16 @@ function traceCard({
   playwrightTrace: RuntimeArtifact | undefined;
   traceReference: ArtifactReference | null;
 }): ReviewArtifactCard | null {
-  if (!playwrightTrace && !traceReference && !missingPlaywrightTraceReason) return null;
+  if (!playwrightTrace && !traceReference && !missingPlaywrightTraceReason)
+    return null;
 
   return {
     actions: playwrightTrace?.url
       ? [
-          { href: playwrightViewerHref(playwrightTrace.url), label: "Open trace viewer" },
+          {
+            href: playwrightViewerHref(playwrightTrace.url),
+            label: "Open trace viewer",
+          },
           { href: artifactHref(playwrightTrace.url), label: "Download zip" },
         ]
       : [],
@@ -66,13 +76,27 @@ function screenshotCard({
 
   return {
     actions: screenshots[0]?.url
-      ? [{ href: artifactHref(screenshots[0].url), label: screenshots.length > 1 ? "Open first screenshot" : "Open screenshot" }]
+      ? [
+          {
+            href: artifactHref(screenshots[0].url),
+            label:
+              screenshots.length > 1
+                ? "Open first screenshot"
+                : "Open screenshot",
+          },
+        ]
       : [],
     key: screenshotReference?.artifact_id ?? "screenshots",
-    label: screenshots.length > 1 ? `Screenshots · ${String(screenshots.length)}` : (screenshotReference?.label ?? "Screenshot"),
+    label:
+      screenshots.length > 1
+        ? `Screenshots · ${String(screenshots.length)}`
+        : (screenshotReference?.label ?? "Screenshot"),
     reason: screenshotReference?.reason ?? null,
     requirement: screenshotReference?.requirement ?? "required",
-    status: screenshots.length > 0 ? "ready" : (screenshotReference?.status ?? "missing"),
+    status:
+      screenshots.length > 0
+        ? "ready"
+        : (screenshotReference?.status ?? "missing"),
   };
 }
 
@@ -83,11 +107,18 @@ export function artifactHref(url: string) {
 }
 
 export function artifactKey(artifact: RuntimeArtifact, index: number) {
-  return artifact.path || artifact.url || `${artifact.kind}:${artifact.name}:${String(index)}`;
+  return (
+    artifact.path ||
+    artifact.url ||
+    `${artifact.kind}:${artifact.name}:${String(index)}`
+  );
 }
 
 export function playwrightViewerHref(url: string) {
   const href = artifactHref(url);
-  const absoluteHref = typeof globalThis.window === "undefined" ? href : new URL(href, globalThis.window.location.origin).href;
+  const absoluteHref =
+    typeof globalThis.window === "undefined"
+      ? href
+      : new URL(href, globalThis.window.location.origin).href;
   return `https://trace.playwright.dev/?trace=${encodeURIComponent(absoluteHref)}`;
 }

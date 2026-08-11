@@ -19,13 +19,21 @@ const fidesTheme = createTheme({
   primaryColor: "fidesBlue",
   colors: { fidesBlue },
   defaultRadius: "md",
-  fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+  fontFamily:
+    'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
   headings: {
-    fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+    fontFamily:
+      'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
   },
 });
 
-export function FidesThemeProvider({ children, forcedColorScheme }: { children?: ReactNode; forcedColorScheme?: ThemeMode }) {
+export function FidesThemeProvider({
+  children,
+  forcedColorScheme,
+}: {
+  children?: ReactNode;
+  forcedColorScheme?: ThemeMode;
+}) {
   const { theme } = useThemeMode();
 
   useEffect(() => {
@@ -35,7 +43,10 @@ export function FidesThemeProvider({ children, forcedColorScheme }: { children?:
   }, [forcedColorScheme]);
 
   return (
-    <MantineProvider theme={fidesTheme} forceColorScheme={forcedColorScheme ?? theme}>
+    <MantineProvider
+      theme={fidesTheme}
+      forceColorScheme={forcedColorScheme ?? theme}
+    >
       {children}
     </MantineProvider>
   );

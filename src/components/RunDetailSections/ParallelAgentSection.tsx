@@ -2,7 +2,13 @@ import type { Evidence } from "../../api";
 import { useTranslation } from "../../i18n";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 
-const verdictLabel: Record<Evidence["parent_review"]["verdict"], "ui.review.exception" | "ui.review.accept" | "ui.review.title" | "ui.review.marked"> = {
+const verdictLabel: Record<
+  Evidence["parent_review"]["verdict"],
+  | "ui.review.exception"
+  | "ui.review.accept"
+  | "ui.review.title"
+  | "ui.review.marked"
+> = {
   blocked: "ui.review.exception",
   degraded: "ui.review.marked",
   needs_human_review: "ui.review.title",
@@ -12,8 +18,14 @@ const verdictLabel: Record<Evidence["parent_review"]["verdict"], "ui.review.exce
 export function ParallelAgentSection({ evidence }: { evidence: Evidence }) {
   const { t } = useTranslation();
   const { parallelism, parent_review: parentReview } = evidence;
-  const keyedOutcomes = withOccurrenceKeys(parentReview.agent_outcomes, (outcome) => `${outcome.agent_run_id}-${outcome.role}`);
-  const keyedNotes = withOccurrenceKeys(parentReview.merge_notes, (note) => note);
+  const keyedOutcomes = withOccurrenceKeys(
+    parentReview.agent_outcomes,
+    (outcome) => `${outcome.agent_run_id}-${outcome.role}`,
+  );
+  const keyedNotes = withOccurrenceKeys(
+    parentReview.merge_notes,
+    (note) => note,
+  );
 
   return (
     <section>
@@ -26,7 +38,8 @@ export function ParallelAgentSection({ evidence }: { evidence: Evidence }) {
         <strong>{t(verdictLabel[parentReview.verdict])}</strong>
         <span>{parentReview.summary}</span>
         <small>
-          {parallelism.agent_policy.effective_agent_count} / {parallelism.agent_policy.requested_agent_count} {t("ui.runs.agent")}
+          {parallelism.agent_policy.effective_agent_count} /{" "}
+          {parallelism.agent_policy.requested_agent_count} {t("ui.runs.agent")}
         </small>
       </div>
       <ul className="agent-outcomes">
@@ -34,9 +47,13 @@ export function ParallelAgentSection({ evidence }: { evidence: Evidence }) {
           <li key={key}>
             <strong>{outcome.role.replaceAll("_", " ")}</strong>
             <span>{outcome.status.replaceAll("_", " ")}</span>
-            {outcome.verdict && <span>{outcome.verdict.replaceAll("_", " ")}</span>}
+            {outcome.verdict && (
+              <span>{outcome.verdict.replaceAll("_", " ")}</span>
+            )}
             {outcome.summary && <small>{outcome.summary}</small>}
-            {outcome.degraded_reason && <small>{outcome.degraded_reason.replaceAll("_", " ")}</small>}
+            {outcome.degraded_reason && (
+              <small>{outcome.degraded_reason.replaceAll("_", " ")}</small>
+            )}
           </li>
         ))}
       </ul>

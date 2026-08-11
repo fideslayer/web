@@ -17,10 +17,21 @@ export function ProfileMenu({ defaultOpened = false }: ProfileMenuProperties) {
 
   return (
     <div className="profile-menu">
-      <Menu defaultOpened={defaultOpened} position="bottom-end" shadow="md" width={220}>
+      <Menu
+        defaultOpened={defaultOpened}
+        position="bottom-end"
+        shadow="md"
+        width={220}
+      >
         <Menu.Target>
-          <button className="profile-trigger" type="button" aria-label={t("app.layout.profileAria")}>
-            <span className="profile-avatar" aria-hidden="true">O</span>
+          <button
+            className="profile-trigger"
+            type="button"
+            aria-label={t("app.layout.profileAria")}
+          >
+            <span className="profile-avatar" aria-hidden="true">
+              O
+            </span>
             <span>{t("app.layout.profile")}</span>
           </button>
         </Menu.Target>
@@ -45,7 +56,11 @@ export function ProfileMenu({ defaultOpened = false }: ProfileMenuProperties) {
           {authSession ? (
             <>
               <Menu.Divider />
-              <Menu.Item color="red" leftSection={<LogOut aria-hidden="true" size={16} />} onClick={authSession.onSignOut}>
+              <Menu.Item
+                color="red"
+                leftSection={<LogOut aria-hidden="true" size={16} />}
+                onClick={authSession.onSignOut}
+              >
                 {t("app.auth.signOut")}
               </Menu.Item>
             </>

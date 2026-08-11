@@ -20,9 +20,12 @@ export function RunList({
   onStart: (flowId: string) => void;
 }) {
   const { t } = useTranslation();
-  const flowName = (id: string) => flows.find((f) => f.id === id)?.name ?? id.slice(0, 8);
+  const flowName = (id: string) =>
+    flows.find((f) => f.id === id)?.name ?? id.slice(0, 8);
   const archivedCount = runs.filter((run) => run.archived_at).length;
-  const visibleRuns = showArchived ? runs : runs.filter((run) => !run.archived_at);
+  const visibleRuns = showArchived
+    ? runs
+    : runs.filter((run) => !run.archived_at);
   return (
     <div className="runs">
       <div className="section-heading">
@@ -38,32 +41,57 @@ export function RunList({
           </label>
         )}
       </div>
-      {visibleRuns.length === 0 && <p className="muted">{runs.length === 0 ? t("ui.runs.none") : t("ui.runs.noActive")}</p>}
+      {visibleRuns.length === 0 && (
+        <p className="muted">
+          {runs.length === 0 ? t("ui.runs.none") : t("ui.runs.noActive")}
+        </p>
+      )}
       {visibleRuns.map((run) => (
         <a
           key={run.id}
           href={runPath(run.id)}
           className={`run-item ${selected === run.id ? "active" : ""} ${run.archived_at ? "archived" : ""}`}
           onClick={(event) => {
-            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+            if (
+              event.metaKey ||
+              event.ctrlKey ||
+              event.shiftKey ||
+              event.altKey ||
+              event.button !== 0
+            )
+              return;
             event.preventDefault();
             onSelect(run.id);
           }}
         >
-          <span className={`status ${run.status}`}>{runStatusLabel[run.status]}</span>
+          <span className={`status ${run.status}`}>
+            {runStatusLabel[run.status]}
+          </span>
           <span className="run-name">{flowName(run.flow_id)}</span>
           {typeof run.agent_result === "number" && (
-            <span className="decision agent-score">{t("ui.runs.agent", { score: run.agent_result.toFixed(2) })}</span>
+            <span className="decision agent-score">
+              {t("ui.runs.agent", { score: run.agent_result.toFixed(2) })}
+            </span>
           )}
-          {run.review_decision && <span className={`decision ${run.review_decision}`}>{run.review_decision}</span>}
-          {run.archived_at && <span className="archive-badge">{t("ui.runs.archived")}</span>}
+          {run.review_decision && (
+            <span className={`decision ${run.review_decision}`}>
+              {run.review_decision}
+            </span>
+          )}
+          {run.archived_at && (
+            <span className="archive-badge">{t("ui.runs.archived")}</span>
+          )}
         </a>
       ))}
       {flows.length > 0 && (
         <div className="rerun">
           <h2>{t("ui.runs.flows")}</h2>
           {flows.map((f) => (
-            <button key={f.id} className="run-item" onClick={() => onStart(f.id)}>
+            <button
+              key={f.id}
+              className="run-item"
+              onClick={() => onStart(f.id)}
+            >
               ▶ {f.name}
             </button>
           ))}

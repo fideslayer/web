@@ -23,7 +23,15 @@ type Story = StoryObj<typeof meta>;
 
 export const ReadyForDecision: Story = {
   args: {
-    evidence: { ...evidence, run: { ...evidence.run, review_decision: null, review_note: null, reviewed_at: null } },
+    evidence: {
+      ...evidence,
+      run: {
+        ...evidence.run,
+        review_decision: null,
+        review_note: null,
+        reviewed_at: null,
+      },
+    },
   },
 };
 
@@ -41,7 +49,12 @@ export const BlockedBeforeReport: Story = {
   args: {
     evidence: {
       ...partialEvidence,
-      run: { ...partialEvidence.run, report: null, report_answers: null, status: "failed" },
+      run: {
+        ...partialEvidence.run,
+        report: null,
+        report_answers: null,
+        status: "failed",
+      },
     },
   },
 };
@@ -54,7 +67,10 @@ export const RuntimeFailedWithRetry: Story = {
 
 export const EvidenceIncomplete: Story = {
   args: {
-    evidence: { ...partialEvidence, run: { ...partialEvidence.run, status: "done" } },
+    evidence: {
+      ...partialEvidence,
+      run: { ...partialEvidence.run, status: "done" },
+    },
   },
 };
 
@@ -62,7 +78,15 @@ export const ConfidencePending: Story = {
   args: {
     evidence: {
       ...evidence,
-      run: { ...evidence.run, agent_result: null, confidence: null, review_decision: null, review_note: null, reviewed_at: null, status: "running" },
+      run: {
+        ...evidence.run,
+        agent_result: null,
+        confidence: null,
+        review_decision: null,
+        review_note: null,
+        reviewed_at: null,
+        status: "running",
+      },
     },
   },
 };
@@ -77,7 +101,8 @@ export const DegradedNoBaselineMissingArtifact: Story = {
         ...partialEvidence.parent_review,
         verdict: "degraded",
         recommended_action: "investigate",
-        summary: "Child agent result is missing; investigate before validation clears.",
+        summary:
+          "Child agent result is missing; investigate before validation clears.",
       },
       comparison: {
         ...partialEvidence.comparison,
@@ -98,7 +123,10 @@ export const PassDecisionRecorded: Story = {
 
 export const BlockRequiresNote: Story = {
   args: {
-    evidence: { ...partialEvidence, run: { ...partialEvidence.run, review_decision: null } },
+    evidence: {
+      ...partialEvidence,
+      run: { ...partialEvidence.run, review_decision: null },
+    },
   },
 };
 

@@ -21,9 +21,7 @@ export function LogsSection({
             {t("ui.report.evidenceDetails")}
           </HelpLabel>
         </h2>
-        <p className="muted-copy">
-          {t("ui.report.manualActions")}
-        </p>
+        <p className="muted-copy">{t("ui.report.manualActions")}</p>
       </section>
     );
   }

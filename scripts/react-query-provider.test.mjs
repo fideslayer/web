@@ -12,8 +12,24 @@ test("the root mounts one shared TanStack Query client around the application", 
   const main = await readSource("main.tsx");
   const queryClient = await readSource("app/queryClient.ts");
 
-  assert.match(main, /QueryClientProvider/, "main should mount a QueryClientProvider");
-  assert.match(main, /client=\{queryClient\}/, "the root should use the shared query client");
-  assert.match(queryClient, /new QueryClient\(/, "the shared client should be constructed once");
-  assert.match(queryClient, /retry:/, "the shared client should define retry behavior");
+  assert.match(
+    main,
+    /QueryClientProvider/,
+    "main should mount a QueryClientProvider",
+  );
+  assert.match(
+    main,
+    /client=\{queryClient\}/,
+    "the root should use the shared query client",
+  );
+  assert.match(
+    queryClient,
+    /new QueryClient\(/,
+    "the shared client should be constructed once",
+  );
+  assert.match(
+    queryClient,
+    /retry:/,
+    "the shared client should define retry behavior",
+  );
 });

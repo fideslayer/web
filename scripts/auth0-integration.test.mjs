@@ -28,14 +28,22 @@ test("API client obtains bearer tokens from the Auth0 token provider", async () 
 
   assert.match(api, /setAccessTokenProvider/);
   assert.match(api, /accessTokenProvider\?\.\(\)/);
-  assert.doesNotMatch(api, /localStorage\.getItem\(["']fideslayer\.auth\.jwt["']\)/);
+  assert.doesNotMatch(
+    api,
+    /localStorage\.getItem\(["']fideslayer\.auth\.jwt["']\)/,
+  );
 });
 
 test("system member management uses the global Auth0 session", async () => {
-  const manager = await source("src/components/SettingsPage/SystemMembersManager.tsx");
+  const manager = await source(
+    "src/components/SettingsPage/SystemMembersManager.tsx",
+  );
 
   assert.doesNotMatch(manager, /authToken/);
-  assert.doesNotMatch(manager, /localStorage\.getItem\(["']fideslayer\.authToken["']\)/);
+  assert.doesNotMatch(
+    manager,
+    /localStorage\.getItem\(["']fideslayer\.authToken["']\)/,
+  );
 });
 
 test("app shell uses provider-hosted passwordless email login", async () => {
@@ -64,12 +72,15 @@ test("app shell uses provider-hosted passwordless email login", async () => {
 test("Auth0 owns the persisted browser session and token refresh", async () => {
   const app = await source("src/App.tsx");
   const authenticatedApp = await source("src/auth/AuthenticatedApp.tsx");
-  const refreshingToken = await source("src/auth/use-refreshing-access-token.ts");
+  const refreshingToken = await source(
+    "src/auth/use-refreshing-access-token.ts",
+  );
 
   assert.match(app, /cacheLocation="localstorage"/);
   assert.match(app, /useRefreshTokens/);
   assert.ok(
-    authenticatedApp.indexOf("if (!agentToken)") < authenticatedApp.indexOf("<RouterProvider"),
+    authenticatedApp.indexOf("if (!agentToken)") <
+      authenticatedApp.indexOf("<RouterProvider"),
     "product routes must wait for a usable access token",
   );
   assert.match(authenticatedApp, /tokenError/);

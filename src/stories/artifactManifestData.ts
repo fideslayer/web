@@ -1,6 +1,8 @@
 import type { ArtifactReference, ManagerRuntimeArtifact } from "../apiTypes";
 
-export function artifactManifest(artifacts: ManagerRuntimeArtifact[]): ArtifactReference[] {
+export function artifactManifest(
+  artifacts: ManagerRuntimeArtifact[],
+): ArtifactReference[] {
   return artifacts.map((artifact) => ({
     artifact_id: `run-done-${artifact.name}`,
     kind: artifact.kind,

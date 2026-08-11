@@ -15,7 +15,9 @@ export function SettingsPage() {
           <h3>{t("ui.settings.systemsTitle")}</h3>
           <p className="muted">{t("ui.settings.systemsDescription")}</p>
         </div>
-        <a className="use-in-run-link" href="/environments">{t("ui.settings.manageSystems")}</a>
+        <a className="use-in-run-link" href="/environments">
+          {t("ui.settings.manageSystems")}
+        </a>
       </div>
     </section>
   );

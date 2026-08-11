@@ -9,10 +9,16 @@ type PhaseState = RunProgressItem["state"];
 export function RunProgressCard({ evidence }: { evidence: Evidence }) {
   const { t } = useTranslation();
   const phases = evidence.run_progress;
-  const activePhase = phases.find((phase) => phase.state === "active") ?? phases.find((phase) => phase.state === "blocked") ?? phases.at(-1);
+  const activePhase =
+    phases.find((phase) => phase.state === "active") ??
+    phases.find((phase) => phase.state === "blocked") ??
+    phases.at(-1);
 
   return (
-    <section className="run-progress-card" aria-label={t("ui.report.headlineProgress")}>
+    <section
+      className="run-progress-card"
+      aria-label={t("ui.report.headlineProgress")}
+    >
       <div className="run-progress-header">
         <div>
           <p className="eyebrow">
@@ -23,7 +29,9 @@ export function RunProgressCard({ evidence }: { evidence: Evidence }) {
           <h2>{activePhase?.label ?? t("ui.report.headlineProgress")}</h2>
           <p>{activePhase?.detail ?? t("ui.report.confidenceLoading")}</p>
         </div>
-        <span className={`run-progress-state ${runProgressState(phases)}`}>{runProgressLabel(phases, t("ui.coverage.state.running"))}</span>
+        <span className={`run-progress-state ${runProgressState(phases)}`}>
+          {runProgressLabel(phases, t("ui.coverage.state.running"))}
+        </span>
       </div>
       <ol className="run-progress-steps">
         {phases.map((phase) => (
@@ -48,7 +56,10 @@ function runProgressState(phases: RunProgressItem[]) {
 }
 
 function runProgressLabel(phases: RunProgressItem[], liveLabel: string) {
-  const activePhase = phases.find((phase) => phase.state === "active") ?? phases.find((phase) => phase.state === "blocked") ?? phases.at(-1);
+  const activePhase =
+    phases.find((phase) => phase.state === "active") ??
+    phases.find((phase) => phase.state === "blocked") ??
+    phases.at(-1);
   return activePhase?.label ?? liveLabel;
 }
 

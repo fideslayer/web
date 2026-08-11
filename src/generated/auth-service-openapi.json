@@ -12,9 +12,7 @@
   "paths": {
     "/health": {
       "get": {
-        "tags": [
-          "auth"
-        ],
+        "tags": ["auth"],
         "operationId": "health",
         "responses": {
           "200": {
@@ -32,9 +30,7 @@
     },
     "/v1/account": {
       "delete": {
-        "tags": [
-          "auth"
-        ],
+        "tags": ["auth"],
         "operationId": "delete_account",
         "responses": {
           "204": {
@@ -59,9 +55,7 @@
     },
     "/v1/authorize": {
       "post": {
-        "tags": [
-          "auth"
-        ],
+        "tags": ["auth"],
         "operationId": "authorize",
         "requestBody": {
           "content": {
@@ -103,9 +97,7 @@
     },
     "/v1/resources/owner": {
       "post": {
-        "tags": [
-          "auth"
-        ],
+        "tags": ["auth"],
         "operationId": "create_owner_relationship",
         "requestBody": {
           "content": {
@@ -144,9 +136,7 @@
     },
     "/v1/verify": {
       "post": {
-        "tags": [
-          "auth"
-        ],
+        "tags": ["auth"],
         "operationId": "verify",
         "responses": {
           "200": {
@@ -178,9 +168,7 @@
     },
     "/v1/workspaces": {
       "get": {
-        "tags": [
-          "workspaces"
-        ],
+        "tags": ["workspaces"],
         "operationId": "list_workspaces",
         "responses": {
           "200": {
@@ -207,9 +195,7 @@
         ]
       },
       "post": {
-        "tags": [
-          "workspaces"
-        ],
+        "tags": ["workspaces"],
         "operationId": "create_workspace",
         "requestBody": {
           "content": {
@@ -245,9 +231,7 @@
     },
     "/v1/workspaces/default": {
       "post": {
-        "tags": [
-          "workspaces"
-        ],
+        "tags": ["workspaces"],
         "operationId": "provision_default_workspace",
         "responses": {
           "200": {
@@ -273,9 +257,7 @@
     },
     "/v1/workspaces/{workspace_id}": {
       "get": {
-        "tags": [
-          "workspaces"
-        ],
+        "tags": ["workspaces"],
         "operationId": "get_workspace",
         "parameters": [
           {
@@ -315,9 +297,7 @@
         ]
       },
       "patch": {
-        "tags": [
-          "workspaces"
-        ],
+        "tags": ["workspaces"],
         "operationId": "update_workspace",
         "parameters": [
           {
@@ -363,9 +343,7 @@
     },
     "/v1/workspaces/{workspace_id}/archive": {
       "post": {
-        "tags": [
-          "workspaces"
-        ],
+        "tags": ["workspaces"],
         "operationId": "archive_workspace",
         "parameters": [
           {
@@ -401,9 +379,7 @@
     },
     "/v1/workspaces/{workspace_id}/memberships": {
       "get": {
-        "tags": [
-          "workspaces"
-        ],
+        "tags": ["workspaces"],
         "operationId": "list_memberships",
         "parameters": [
           {
@@ -440,9 +416,7 @@
         ]
       },
       "post": {
-        "tags": [
-          "workspaces"
-        ],
+        "tags": ["workspaces"],
         "operationId": "create_membership",
         "parameters": [
           {
@@ -488,9 +462,7 @@
     },
     "/v1/workspaces/{workspace_id}/memberships/{user_id}": {
       "delete": {
-        "tags": [
-          "workspaces"
-        ],
+        "tags": ["workspaces"],
         "operationId": "delete_membership",
         "parameters": [
           {
@@ -532,9 +504,7 @@
         ]
       },
       "patch": {
-        "tags": [
-          "workspaces"
-        ],
+        "tags": ["workspaces"],
         "operationId": "update_membership",
         "parameters": [
           {
@@ -601,31 +571,19 @@
         ],
         "properties": {
           "account_status": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "auth0_sub": {
             "type": "string"
           },
           "clearance": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "department": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "email": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "email_verified": {
             "type": "boolean"
@@ -634,10 +592,7 @@
             "type": "boolean"
           },
           "plan": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "scopes": {
             "type": "array",
@@ -658,11 +613,7 @@
       },
       "AuthorizationDecision": {
         "type": "object",
-        "required": [
-          "allow",
-          "policy_id",
-          "reason_code"
-        ],
+        "required": ["allow", "policy_id", "reason_code"],
         "properties": {
           "allow": {
             "type": "boolean"
@@ -677,10 +628,7 @@
       },
       "AuthorizationRequest": {
         "type": "object",
-        "required": [
-          "action",
-          "resource"
-        ],
+        "required": ["action", "resource"],
         "properties": {
           "action": {
             "type": "string"
@@ -695,11 +643,7 @@
       },
       "CreateOwnerRelationshipRequest": {
         "type": "object",
-        "required": [
-          "resource_type",
-          "resource_id",
-          "workspace_id"
-        ],
+        "required": ["resource_type", "resource_id", "workspace_id"],
         "properties": {
           "resource_id": {
             "type": "string"
@@ -714,9 +658,7 @@
       },
       "CreateWorkspaceRequest": {
         "type": "object",
-        "required": [
-          "name"
-        ],
+        "required": ["name"],
         "properties": {
           "name": {
             "type": "string"
@@ -725,10 +667,7 @@
       },
       "DefaultWorkspaceResponse": {
         "type": "object",
-        "required": [
-          "workspace",
-          "created"
-        ],
+        "required": ["workspace", "created"],
         "properties": {
           "created": {
             "type": "boolean"
@@ -740,10 +679,7 @@
       },
       "HealthResponse": {
         "type": "object",
-        "required": [
-          "ok",
-          "service"
-        ],
+        "required": ["ok", "service"],
         "properties": {
           "ok": {
             "type": "boolean"
@@ -755,9 +691,7 @@
       },
       "RelationshipWriteResponse": {
         "type": "object",
-        "required": [
-          "created"
-        ],
+        "required": ["created"],
         "properties": {
           "created": {
             "type": "boolean"
@@ -774,23 +708,13 @@
       },
       "ResourceAttributes": {
         "type": "object",
-        "required": [
-          "resource_type",
-          "resource_id",
-          "workspace_id"
-        ],
+        "required": ["resource_type", "resource_id", "workspace_id"],
         "properties": {
           "classification": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "environment": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "resource_id": {
             "type": "string"
@@ -805,9 +729,7 @@
       },
       "UpdateWorkspaceRequest": {
         "type": "object",
-        "required": [
-          "name"
-        ],
+        "required": ["name"],
         "properties": {
           "name": {
             "type": "string"
@@ -816,10 +738,7 @@
       },
       "UpsertMembershipRequest": {
         "type": "object",
-        "required": [
-          "user_id",
-          "role"
-        ],
+        "required": ["user_id", "role"],
         "properties": {
           "role": {
             "$ref": "#/components/schemas/WorkspaceRole"
@@ -831,19 +750,10 @@
       },
       "Workspace": {
         "type": "object",
-        "required": [
-          "id",
-          "name",
-          "created_by",
-          "created_at",
-          "updated_at"
-        ],
+        "required": ["id", "name", "created_by", "created_at", "updated_at"],
         "properties": {
           "archived_at": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "format": "date-time"
           },
           "created_at": {
@@ -867,11 +777,7 @@
       },
       "WorkspaceMembership": {
         "type": "object",
-        "required": [
-          "workspace_id",
-          "user_id",
-          "role"
-        ],
+        "required": ["workspace_id", "user_id", "role"],
         "properties": {
           "role": {
             "$ref": "#/components/schemas/WorkspaceRole"
@@ -886,10 +792,7 @@
       },
       "WorkspaceRole": {
         "type": "string",
-        "enum": [
-          "owner",
-          "member"
-        ]
+        "enum": ["owner", "member"]
       }
     },
     "securitySchemes": {

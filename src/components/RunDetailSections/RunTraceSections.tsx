@@ -16,18 +16,28 @@ export function TraceStatusSection({ trace }: { trace: Evidence["trace"] }) {
         {trace.trace_status_reason ? `\n${trace.trace_status_reason}` : ""}
         {"\n"}
         {t("ui.report.evidenceDetails")}: {trace.remote_trace_export_status}
-        {trace.remote_trace_export_status_reason ? `\n${trace.remote_trace_export_status_reason}` : ""}
+        {trace.remote_trace_export_status_reason
+          ? `\n${trace.remote_trace_export_status_reason}`
+          : ""}
         {"\n"}
         {t("ui.report.runTiming")}: {trace.trace_correlation_status}
-        {trace.trace_correlation_status_reason ? `\n${trace.trace_correlation_status_reason}` : ""}
+        {trace.trace_correlation_status_reason
+          ? `\n${trace.trace_correlation_status_reason}`
+          : ""}
         {trace.trace_id ? `\ntrace id: ${trace.trace_id}` : ""}
-        {trace.harness_job_id ? `\nharness job id: ${trace.harness_job_id}` : ""}
+        {trace.harness_job_id
+          ? `\nharness job id: ${trace.harness_job_id}`
+          : ""}
       </p>
     </section>
   );
 }
 
-export function RunTimeline({ timeline }: { timeline: Evidence["run_timeline"] }) {
+export function RunTimeline({
+  timeline,
+}: {
+  timeline: Evidence["run_timeline"];
+}) {
   const { t } = useTranslation();
   if (timeline.length === 0) return null;
 

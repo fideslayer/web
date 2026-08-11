@@ -3,11 +3,16 @@ import type { ComponentPropsWithoutRef, PropsWithChildren } from "react";
 
 type FidesTextVariant = "body" | "muted" | "label" | "caption";
 
-type FidesTextProps = PropsWithChildren<ComponentPropsWithoutRef<typeof Text> & {
-  variant?: FidesTextVariant;
-}>;
+type FidesTextProps = PropsWithChildren<
+  ComponentPropsWithoutRef<typeof Text> & {
+    variant?: FidesTextVariant;
+  }
+>;
 
-const textVariantProps: Record<FidesTextVariant, ComponentPropsWithoutRef<typeof Text>> = {
+const textVariantProps: Record<
+  FidesTextVariant,
+  ComponentPropsWithoutRef<typeof Text>
+> = {
   body: { size: "sm" },
   muted: { size: "sm", c: "dimmed" },
   label: { size: "xs", fw: 600 },

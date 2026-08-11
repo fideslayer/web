@@ -17,20 +17,30 @@ export function SystemAccessSummary({ environment }: SystemAccessSummaryProps) {
   const { t } = useTranslation();
   const policy = environment?.accessPolicy ?? defaultSystemAccessPolicy;
   return (
-    <div className="system-access-summary" aria-label={t("wf.settings.accessPolicy")}>
+    <div
+      className="system-access-summary"
+      aria-label={t("wf.settings.accessPolicy")}
+    >
       <span className="summary-label">{t("ui.review.accept")}</span>
       <strong>{policy?.workspace_id ?? t("ui.env.workspace")}</strong>
       <div className="system-access-chips">
         {ACTION_LABELS.map(([action, key]) => (
-          <span className="access-chip" key={action}>{t(key)}: {rolesForAction(environment, action).join(" /")}</span>
+          <span className="access-chip" key={action}>
+            {t(key)}: {rolesForAction(environment, action).join(" /")}
+          </span>
         ))}
       </div>
     </div>
   );
 }
 
-function rolesForAction(environment: EnvironmentPromptDraft | undefined, action: typeof ACTION_LABELS[number][0]) {
-  const grants = (environment?.accessPolicy ?? defaultSystemAccessPolicy).grants[action] ?? [];
+function rolesForAction(
+  environment: EnvironmentPromptDraft | undefined,
+  action: (typeof ACTION_LABELS)[number][0],
+) {
+  const grants =
+    (environment?.accessPolicy ?? defaultSystemAccessPolicy).grants[action] ??
+    [];
   const roles = grants
     .map((grant) => grant.required.system_role)
     .filter((role): role is string => Boolean(role));
