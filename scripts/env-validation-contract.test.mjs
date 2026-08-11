@@ -33,6 +33,10 @@ test("client environment variables are validated through a central Zod schema", 
     packageJson,
     /"test:env":\s*"VITE_DEV_AUTH_BYPASS=true vitest run src\/env\.schema\.spec\.ts"/,
   );
+  assert.match(
+    packageJson,
+    /"test:run":\s*"VITE_DEV_AUTH_BYPASS=true vitest run --dir src"/,
+  );
   assert.match(packageJson, /"zod"/);
   assert.match(schema, /import\s+\{\s*z\s*\}\s+from\s+["']zod["']/);
   assert.match(schema, /clientEnvSchema/);
