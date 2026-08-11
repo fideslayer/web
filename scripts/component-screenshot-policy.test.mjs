@@ -5,6 +5,7 @@ import { resolve } from "node:path";
 
 import {
   evaluateScreenshotPolicy,
+  isNonVisualQueryRewire,
   isTranslationOnlyRewire,
 } from "./component-screenshot-policy.mjs";
 
@@ -66,6 +67,14 @@ test("screenshot generators disable animation and wait for fonts before capture"
     assert.match(source, /document\.fonts\.ready/);
     assert.match(source, /animation:\s*none !important/);
   }
+});
+
+test("nonvisual query rewires require an explicit source marker", () => {
+  assert.equal(
+    isNonVisualQueryRewire(["+  // screenshot-policy: nonvisual-query-rewire"]),
+    true,
+  );
+  assert.equal(isNonVisualQueryRewire(["+ const visible = true;"]), false);
 });
 
 test("translation-only rewires do not require a duplicate screenshot", () => {

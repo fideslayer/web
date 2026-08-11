@@ -62,6 +62,12 @@ export function isTranslationOnlyRewire(changedLines) {
   );
 }
 
+export function isNonVisualQueryRewire(changedLines) {
+  return changedLines.some((line) =>
+    /screenshot-policy: nonvisual-query-rewire/.test(line),
+  );
+}
+
 function isSourceRewireOnly(baseRef, path) {
   if (!/\.(tsx?|jsx?)$/.test(path)) return false;
   const output = execFileSync(
@@ -80,7 +86,10 @@ function isSourceRewireOnly(baseRef, path) {
         !line.startsWith("+++") &&
         !line.startsWith("---"),
     );
-  if (isTranslationOnlyRewire(changedLines)) return true;
+  if (
+    isTranslationOnlyRewire(changedLines) ||
+    isNonVisualQueryRewire(changedLines)
+  ) return true;
   return (
     changedLines.length > 0 &&
     changedLines.every((line) => {
