@@ -10,14 +10,22 @@ async function source(path) {
 }
 
 test("client environment variables are validated through a central Zod schema", async () => {
-  const [packageJson, env, schema, authConfig, observability, agentRuntime, agentPage] = await Promise.all([
+  const [
+    packageJson,
+    env,
+    schema,
+    authConfig,
+    observability,
+    agentRuntime,
+    agentPage,
+  ] = await Promise.all([
     source("package.json"),
     source("src/env.ts"),
     source("src/env.schema.ts"),
     source("src/auth/authConfig.ts"),
     source("src/observability.ts"),
     source("src/agent/agentRuntime.ts"),
-    source("src/agent/AgentAssistantPage.tsx"),
+    source("src/components/UserFacingAgent/AgentAssistantPage.tsx"),
   ]);
 
   assert.match(packageJson, /"test":\s*"node --test scripts\/\*\.test\.mjs"/);
@@ -33,7 +41,7 @@ test("client environment variables are validated through a central Zod schema", 
   assert.match(authConfig, /from\s+["']\.\.\/env["']/);
   assert.match(observability, /from\s+["']\.\/env["']/);
   assert.match(agentRuntime, /from\s+["']\.\.\/env["']/);
-  assert.match(agentPage, /from\s+["']\.\.\/env["']/);
+  assert.match(agentPage, /from\s+["']\.\.\/\.\.\/env["']/);
   assert.doesNotMatch(authConfig, /import\.meta\.env/);
   assert.doesNotMatch(observability, /import\.meta\.env/);
   assert.doesNotMatch(agentRuntime, /import\.meta\.env/);

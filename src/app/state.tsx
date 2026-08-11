@@ -2,13 +2,10 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
   useMemo,
   useState,
 } from "react";
 import type { ReactNode } from "react";
-import { loadEnvironmentPrompts } from "../components/RunSetupPage/environmentPreferences";
-import type { EnvironmentPromptDraft } from "../components/RunSetupPage/runEnvironment";
 import type { SystemCreateDraft } from "../components/SettingsPage/SystemCreateModal";
 import { registryClient } from "../generated/registry-client";
 import type { SystemRecord } from "../systems";
@@ -22,20 +19,8 @@ const AppStateContext = createContext<AppState | null>(null);
 
 export function AppStateProvider({ children }: { children: ReactNode }) {
   const systemsQuery = useSystemsQuery();
-  const systemRecords = systemsQuery.data ?? [];
   const [selectedSystemId, setSelectedSystemId] = useState<string | null>(null);
-  const [systemEnvironments, setSystemEnvironments] = useState<
-    EnvironmentPromptDraft[]
-  >([]);
   const { theme, setTheme } = useThemeMode();
-
-  const loadEnvironments = useCallback(async () => {
-    setSystemEnvironments(await loadEnvironmentPrompts());
-  }, []);
-
-  useEffect(() => {
-    void loadEnvironments();
-  }, [loadEnvironments]);
 
   const createSystem = useCallback(
     async (draft: SystemCreateDraft) => {
@@ -64,9 +49,6 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
 
   const { exportWorkspace, importWorkspace } = useWorkspaceTransfer({
     createSystem,
-    onImportedEnvironments: setSystemEnvironments,
-    systemEnvironments,
-    systemRecords,
   });
 
   const value = useMemo<AppState>(
@@ -77,8 +59,6 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       selectedSystemId,
       setSelectedSystemId,
       setTheme,
-      systemEnvironments,
-      systemRecords,
       theme,
     }),
     [
@@ -87,8 +67,6 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       importWorkspace,
       selectedSystemId,
       setTheme,
-      systemEnvironments,
-      systemRecords,
       theme,
     ],
   );
@@ -102,8 +80,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
 
 export function useAppState() {
   const value = useContext(AppStateContext);
-  if (!value) {
+  if (!value)
     throw new Error("useAppState must be used inside AppStateProvider");
-  }
   return value;
 }

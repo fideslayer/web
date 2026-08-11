@@ -481,14 +481,14 @@ test("workspace home lists the user's Systems as the primary choice", () => {
   const state = read("app/state.tsx");
   const surface = `${homePage}\n${state}`;
   assert.match(
-    state,
-    /systemRecords/,
-    "app state should load the user's System library",
+    homePage,
+    /useSystemsQuery\(/,
+    "home should load the user's System library through TanStack Query",
   );
   assert.match(
-    state,
-    /systemRecords|loadEnvironmentPrompts/,
-    "system list should come from persisted user/workspace settings with fallback",
+    homePage,
+    /useSystemsQuery/,
+    "system list should come from persisted workspace settings through the query cache",
   );
   assert.match(
     homePage,
@@ -515,10 +515,10 @@ test("workspace home lists the user's Systems as the primary choice", () => {
     /APP_PATHS\.onboarding/,
     "an empty workspace should enter the dedicated System onboarding flow",
   );
-  assert.match(
+  assert.doesNotMatch(
     state,
     /systemRecords/,
-    "app state should track Systems independently from environments",
+    "app state should not aggregate persisted System data",
   );
   assert.match(
     state,
