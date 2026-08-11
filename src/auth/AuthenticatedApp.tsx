@@ -37,7 +37,8 @@ export function AuthenticatedApp() {
   const { error: tokenError, token: agentToken } = useRefreshingAccessToken(
     isAuthenticated,
     getAccessTokenSilently,
-    auth0Config?.audience,
+    auth0Config?.agentMcpAudience,
+    "fideslayer:read",
   );
 
   useEffect(() => {
