@@ -29,6 +29,34 @@ export const SYSTEMS_OVERVIEW_TRANSLATIONS = {
     "ui.systemsOverview.emptyDescription":
       "Create your first System to define the product/site boundary FidesLayer should validate.",
   },
+  hi: {
+    "ui.systemsOverview.eyebrow": "सिस्टम सिंहावलोकन",
+    "ui.systemsOverview.title":
+      "प्रत्येक FidesLayer सिस्टम को एक डैशबोर्ड से प्रबंधित करें",
+    "ui.systemsOverview.description":
+      "एक सिस्टम बनाएं, उसके स्कोप्ड फ्लो और रन खोलें, या उन वातावरणों को प्रबंधित करें जो यह तय करते हैं कि वह सिस्टम सत्यापन में सक्रिय है या नहीं।",
+    "ui.systemsOverview.actions": "सिस्टम डैशबोर्ड क्रियाएँ",
+    "ui.systemsOverview.create": "सिस्टम बनाएं",
+    "ui.systemsOverview.manage": "सिस्टम प्रबंधित या अक्षम करें",
+    "ui.systemsOverview.summary": "सिस्टम सारांश",
+    "ui.systemsOverview.systems": "प्रणाली",
+    "ui.systemsOverview.environments": "वातावरण",
+    "ui.systemsOverview.flows": "प्रवाह",
+    "ui.systemsOverview.needsSetup": "सेटअप की आवश्यकता है",
+    "ui.systemsOverview.productBoundaries": "उत्पाद/साइट की सीमाएँ",
+    "ui.systemsOverview.runnableTargets": "चलाने योग्य लक्ष्य",
+    "ui.systemsOverview.scopedChecks": "चेक का दायरा सिस्टम तक है",
+    "ui.systemsOverview.missingSetup": "गुम प्रवाह या वातावरण",
+    "ui.systemsOverview.list": "सिस्टम सूची",
+    "ui.systemsOverview.system": "प्रणाली",
+    "ui.systemsOverview.setupNeeded": "सेटअप की आवश्यकता है",
+    "ui.systemsOverview.active": "सक्रिय",
+    "ui.systemsOverview.openDashboard": "डैशबोर्ड खोलें",
+    "ui.systemsOverview.manageDisable": "प्रबंधित/अक्षम करें",
+    "ui.systemsOverview.emptyTitle": "अभी तक कोई सिस्टम नहीं",
+    "ui.systemsOverview.emptyDescription":
+      "उत्पाद/साइट सीमा को परिभाषित करने के लिए अपना पहला सिस्टम बनाएं जिसे FidesLayer द्वारा मान्य किया जाना चाहिए।",
+  },
   es: {
     "ui.systemsOverview.eyebrow": "Resumen de sistemas",
     "ui.systemsOverview.title":

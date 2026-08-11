@@ -10,6 +10,15 @@ export const SYSTEM_TRANSLATIONS = {
       "Schedules are saved against this System and can only target this System's Flows and Environments.",
     "ui.system.edit": "Edit systems and environments",
   },
+  hi: {
+    "ui.system.pageEyebrow": "प्रणाली",
+    "ui.system.pageDescription":
+      "इस सिस्टम के प्रवाह, वातावरण और आवर्ती शेड्यूल को एक सिस्टम पेज से प्रबंधित करें।",
+    "ui.system.configuration": "प्रणाली विन्यास",
+    "ui.system.configurationDescription":
+      "शेड्यूल इस सिस्टम के विरुद्ध सहेजे जाते हैं और केवल इस सिस्टम के प्रवाह और वातावरण को लक्षित कर सकते हैं।",
+    "ui.system.edit": "सिस्टम और परिवेश संपादित करें",
+  },
   es: {
     "ui.system.pageEyebrow": "Sistema",
     "ui.system.pageDescription":

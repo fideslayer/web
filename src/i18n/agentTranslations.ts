@@ -9,6 +9,14 @@ export const AGENT_TRANSLATIONS = {
     "agent.suggestions.aria": "Suggested agent questions",
     "agent.suggestions.prompt": "Try asking",
   },
+  hi: {
+    "agent.sessionExpired.action": "फिर से साइन इन करें",
+    "agent.sessionExpired.detail":
+      "आपका सत्र समाप्त हो गया है। सहायक का उपयोग जारी रखने के लिए फिर से साइन इन करें।",
+    "agent.sessionExpired.title": "आपका सत्र समाप्त हो गया है",
+    "agent.suggestions.aria": "सुझाए गए एजेंट प्रश्न",
+    "agent.suggestions.prompt": "पूछने का प्रयास करें",
+  },
   es: {
     "agent.sessionExpired.action": "Inicia sesión de nuevo",
     "agent.sessionExpired.detail":

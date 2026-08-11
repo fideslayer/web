@@ -14,6 +14,20 @@ export const SETUP_DESCRIPTION_TRANSLATIONS = {
     "wf.setup.reviewDescription":
       "Confirm the receipt, missing fields, flow count, and evidence expectations before runtime starts.",
   },
+  hi: {
+    "wf.setup.changeDescription":
+      "सत्यापन, पीआर, शाखा, रिलीज उम्मीदवार, या मैन्युअल जांच का नाम बताएं जिसका इस रन का मूल्यांकन करना चाहिए।",
+    "wf.setup.environmentDescription":
+      "सिस्टम चुनें → पर्यावरण। चयनित परिवेश लक्ष्य URL और संदर्भ प्रदान करता है।",
+    "wf.setup.missionDescription":
+      "वैकल्पिक बंडल विवरण चुनने से पहले उपयोगकर्ता की यात्रा का स्पष्ट भाषा में वर्णन करें।",
+    "wf.setup.flowsDescription":
+      "वैकल्पिक रूप से मौजूदा फ़्लो को उसी चयनित परिवेश के विरुद्ध बंडल के रूप में चलाएँ।",
+    "wf.setup.reportDescription":
+      "उन्नत: उन प्रश्नों और साक्ष्यों को समायोजित करें जिनकी सत्यापन स्वामी को समीक्षा करनी चाहिए।",
+    "wf.setup.reviewDescription":
+      "रनटाइम शुरू होने से पहले रसीद, लापता फ़ील्ड, प्रवाह गणना और साक्ष्य अपेक्षाओं की पुष्टि करें।",
+  },
   es: {
     "wf.setup.changeDescription":
       "Nombra la validación, PR, rama, candidato o comprobación manual que debe evaluar esta ejecución.",

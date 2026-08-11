@@ -24,6 +24,29 @@ export const ONBOARDING_TRANSLATIONS = {
     "onboarding.agentWelcome": "Hi! Let’s create your new System.",
     "onboarding.agentQuestion": "What is the name of the System?",
   },
+  hi: {
+    "app.layout.getStarted": "शुरू हो जाओ",
+    "onboarding.eyebrow": "पहले कदम",
+    "onboarding.title": "आप फ़िड्सलेयर कैसे स्थापित करना चाहते हैं?",
+    "onboarding.description":
+      "एजेंट के साथ निर्देशित बातचीत चुनें या अपना पहला सिस्टम स्वयं कॉन्फ़िगर करें। आप किसी भी समय पथ बदल सकते हैं.",
+    "onboarding.options": "सेटअप विकल्प",
+    "onboarding.guided.title": "एजेंट के साथ जाओ",
+    "onboarding.guided.label": "01 · मार्गदर्शन किया गया",
+    "onboarding.guided.description":
+      "वर्णन करें कि आप क्या सत्यापित करना चाहते हैं. एजेंट आपको एक सिस्टम चुनने, पहले फ़्लो को आकार देने और रन के लिए पथ तैयार करने में मदद करेगा।",
+    "onboarding.guided.action": "एजेंट से शुरुआत करें",
+    "onboarding.manual.title": "मैन्युअल रूप से सेट करें",
+    "onboarding.manual.label": "02 · मैनुअल",
+    "onboarding.manual.description":
+      "अपना पहला सिस्टम बनाएं और उसके उत्पाद या साइट की सीमा को स्वयं परिभाषित करें, फिर प्रवाह और वातावरण में आगे बढ़ें।",
+    "onboarding.manual.action": "मैन्युअल सेटअप खोलें",
+    "onboarding.note":
+      "इस पृष्ठ पर कोई अपरिवर्तनीय कार्रवाई नहीं होती. कुछ भी सहेजने या चलाने से पहले आप सेटअप विवरण की समीक्षा करेंगे।",
+    "onboarding.back": "कार्यक्षेत्र पर वापस जाएँ",
+    "onboarding.agentWelcome": "नमस्ते! आइए अपना नया सिस्टम बनाएं।",
+    "onboarding.agentQuestion": "सिस्टम का नाम क्या है?",
+  },
   es: {
     "app.layout.getStarted": "Primeros pasos",
     "onboarding.eyebrow": "Primeros pasos",

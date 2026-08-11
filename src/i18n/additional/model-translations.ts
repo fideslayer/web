@@ -10,6 +10,15 @@ export const MODEL_TRANSLATIONS = {
     "ui.model.rule":
       "How it runs: System is the parent; Flows and Environments are siblings; a Run uses one Flow with one Environment.",
   },
+  hi: {
+    "ui.model.eyebrow": "सिस्टम रन मॉडल",
+    "ui.model.title": "सिस्टम प्रवाह और वातावरण का स्वामी है",
+    "ui.model.description":
+      "प्रवाह पुन: प्रयोज्य यात्राएँ हैं। परिवेश चलाने योग्य लक्ष्य हैं. एक रन एक प्रवाह को एक वातावरण से जोड़ता है।",
+    "ui.model.paths": "कैनोनिकल सिस्टम संसाधन पथ",
+    "ui.model.rule":
+      "यह कैसे चलता है: सिस्टम जनक है; प्रवाह और पर्यावरण सहोदर हैं; एक रन एक वातावरण के साथ एक प्रवाह का उपयोग करता है।",
+  },
   es: {
     "ui.model.eyebrow": "Modelo de ejecución del sistema",
     "ui.model.title": "El sistema posee flujos y entornos",

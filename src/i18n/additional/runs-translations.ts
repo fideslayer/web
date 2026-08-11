@@ -10,6 +10,15 @@ export const RUNS_TRANSLATIONS = {
     "ui.runs.archived": "archived",
     "ui.runs.flows": "Flows",
   },
+  hi: {
+    "ui.runs.title": "चलता है",
+    "ui.runs.showArchived": "संग्रहीत दिखाएँ ({count})",
+    "ui.runs.none": "अभी तक कोई रन नहीं.",
+    "ui.runs.noActive": "कोई सक्रिय रन नहीं.",
+    "ui.runs.agent": "एजेंट {score}",
+    "ui.runs.archived": "संग्रहीत",
+    "ui.runs.flows": "प्रवाह",
+  },
   es: {
     "ui.runs.title": "Ejecuciones",
     "ui.runs.showArchived": "Mostrar archivadas ({count})",

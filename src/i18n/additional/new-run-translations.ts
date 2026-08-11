@@ -7,6 +7,12 @@ export const NEW_RUN_TRANSLATIONS = {
     "ui.newRun.description":
       "Capture the change, environment, flow goal, Report questions, and evidence expectations before runtime starts.",
   },
+  hi: {
+    "ui.newRun.eyebrow": "सेटअप चलाएँ",
+    "ui.newRun.title": "सत्यापन रन प्रारंभ करें",
+    "ui.newRun.description":
+      "रनटाइम शुरू होने से पहले परिवर्तन, पर्यावरण, प्रवाह लक्ष्य, रिपोर्ट प्रश्न और साक्ष्य अपेक्षाओं को कैप्चर करें।",
+  },
   es: {
     "ui.newRun.eyebrow": "Configuración de ejecución",
     "ui.newRun.title": "Iniciar una ejecución de validación",
