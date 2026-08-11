@@ -89,7 +89,7 @@ test("scheduling is scoped to the selected System instead of global navigation",
   const layout = read("app/layout.tsx");
   const settingsPage = read("components/SettingsPage/SettingsPage.tsx");
   const schedulesPage = read("app/systems/[systemId]/schedules/page.tsx");
-  const i18n = read("i18n/translations.ts");
+  const i18n = read("i18n/translation.ts");
   const surface = `${paths}\n${layout}\n${settingsPage}\n${schedulesPage}\n${i18n}`;
   assert.match(
     paths,
@@ -1226,7 +1226,7 @@ test("release review summarizes a run set for the human decision owner", () => {
   const paths = read("app/paths.ts");
   const router = read("app/router.tsx");
   const layout = read("app/layout.tsx");
-  const i18n = read("i18n/translations.ts");
+  const i18n = read("i18n/translation.ts");
   const releaseReview = read("components/ReleaseReview/ReleaseReview.tsx");
   const synthesisCard = read(
     "components/ReleaseReview/ReleaseSynthesisCard.tsx",
