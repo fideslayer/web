@@ -2,7 +2,8 @@ import { useAuth0 } from "@auth0/auth0-react";
 import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { RouterProvider } from "react-router-dom";
 import { router } from "../app/router";
-import { api, setAccessTokenProvider } from "../api";
+import { useDeleteAccountMutation } from "../app/queries/account";
+import { setAccessTokenProvider } from "../api";
 import { setRegistryAccessTokenProvider } from "../generated/registry-client";
 import { useTranslation } from "../i18n";
 import { SessionExpiredScreen } from "../components/SessionExpiredScreen/SessionExpiredScreen";
@@ -31,6 +32,7 @@ export function AuthenticatedApp() {
     logout,
     user,
   } = useAuth0();
+  const deleteAccount = useDeleteAccountMutation();
   const { error: tokenError, token: agentToken } = useRefreshingAccessToken(
     isAuthenticated,
     getAccessTokenSilently,
@@ -68,11 +70,11 @@ export function AuthenticatedApp() {
   }, [logout]);
 
   const handleDeleteAccount = useCallback(async () => {
-    await api.deleteAccount();
+    await deleteAccount.mutateAsync();
     setAccessTokenProvider(null);
     setRegistryAccessTokenProvider(null);
     await logout({ logoutParams: { returnTo: globalThis.location.origin } });
-  }, [logout]);
+  }, [deleteAccount, logout]);
   if (isLoading) {
     return (
       <AuthScreen
