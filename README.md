@@ -10,6 +10,8 @@ Build or serve the web app with these Vite variables:
 - `VITE_AUTH0_CLIENT_ID=<Auth0 SPA application client ID>`
 - `VITE_AUTH0_AUDIENCE=https://registry.fideslayer.com` (the canonical FidesLayer
   Registry API Auth0 audience)
+- `VITE_AGENT_MCP_AUDIENCE=https://mcp.fideslayer.com` (or
+  `http://127.0.0.1:8080/mcp` for local Compose)
 - `VITE_AGENT_RUNTIME_URL=/api/copilotkit` (or the deployed runtime URL)
 - `VITE_AGENT_RUNTIME_ORIGIN=http://127.0.0.1:8799` for local Vite proxying
 
@@ -21,6 +23,11 @@ standalone Auth Service validates the token, derives the trusted subject, and
 owns or invokes the ABAC Policy Engine; Registry supplies resource/context
 attributes and enforces the decision. The audience is an OAuth resource-server
 identifier, not a public Registry routing declaration.
+
+The user-facing agent requests a separate token for
+`VITE_AGENT_MCP_AUDIENCE` with `fideslayer:read`, then sends that token only to
+the agent runtime. The runtime forwards it to the MCP gateway; it must not use
+the Registry API token for MCP tool calls.
 
 `VITE_AUTH0_CLIENT_ID` must identify the public browser SPA. Never use the Auth0 Management API/M2M client in browser configuration or enable that client for Passwordless Email.
 

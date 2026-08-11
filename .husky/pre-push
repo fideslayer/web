@@ -5,6 +5,7 @@ set -eu
 export VITE_AUTH0_DOMAIN="${VITE_AUTH0_DOMAIN:-storybook.example.test}"
 export VITE_AUTH0_CLIENT_ID="${VITE_AUTH0_CLIENT_ID:-storybook-client}"
 export VITE_AUTH0_AUDIENCE="${VITE_AUTH0_AUDIENCE:-storybook-audience}"
+export VITE_AGENT_MCP_AUDIENCE="${VITE_AGENT_MCP_AUDIENCE:-storybook-mcp-audience}"
 
 printf '%s\n' 'Running accessibility lint...'
 pnpm lint:a11y
