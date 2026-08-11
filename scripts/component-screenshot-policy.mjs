@@ -15,11 +15,11 @@ const globalVisualPaths = new Set([
   "src/styles.css",
   "src/theme.css",
   "src/theme.ts",
-  "src/agent/agent-assistant.css",
-  "src/agent/AgentAssistantPage.tsx",
-  "src/agent/AgentScreenshotFixture.tsx",
-  "src/agent/UserFacingAgentShell.tsx",
-  "src/agent/user-facing-agent.tsx",
+  "src/components/UserFacingAgent/agent-surface.css",
+  "src/components/UserFacingAgent/AgentAssistantPage.tsx",
+  "src/components/UserFacingAgent/AgentScreenshotFixture.tsx",
+  "src/components/UserFacingAgent/UserFacingAgentShell.tsx",
+  "src/components/UserFacingAgent/UserFacingAgent.tsx",
 ]);
 const globalScreenshotPaths = new Set([
   "screenshots/app-shell/navbar-desktop.png",

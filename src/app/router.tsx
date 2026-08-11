@@ -19,7 +19,7 @@ import { NewSystemPage } from "./systems/new/page";
 import { UserSettingsPageRoute } from "./user-settings/page";
 
 const AgentAssistantPage = lazy(async () => {
-  const module = await import("../agent/AgentAssistantPage");
+  const module = await import("../components/UserFacingAgent");
   return { default: module.AgentAssistantPage };
 });
 

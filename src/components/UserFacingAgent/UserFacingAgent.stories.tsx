@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import "../../agent/agent-assistant.css";
-import { AgentScreenshotFixture } from "../../agent/AgentScreenshotFixture";
-import { UserFacingAgentShell } from "../../agent/UserFacingAgentShell";
+import { AgentScreenshotFixture } from "./AgentScreenshotFixture";
+import { UserFacingAgentShell } from "./UserFacingAgentShell";
 
 const meta = {
   title: "Agent/UserFacingAgent",

@@ -3,7 +3,7 @@ import { Group, Panel, Separator } from "react-resizable-panels";
 import { useAgentRuntimeAvailable } from "./agentRuntimeAvailability";
 
 const LazyUserFacingAgent = lazy(async () => {
-  const module = await import("./user-facing-agent");
+  const module = await import("../components/UserFacingAgent");
   return { default: module.UserFacingAgent };
 });
 
@@ -29,7 +29,10 @@ type ResizableAgentSidebarProps = {
   onOpenAssistant: () => void;
 };
 
-export function ResizableAgentSidebar({ children, onOpenAssistant }: ResizableAgentSidebarProps) {
+export function ResizableAgentSidebar({
+  children,
+  onOpenAssistant,
+}: ResizableAgentSidebarProps) {
   const agentRuntimeAvailable = useAgentRuntimeAvailable();
   const isMobile = window.innerWidth <= 760;
 
@@ -74,7 +77,11 @@ export function ResizableAgentSidebar({ children, onOpenAssistant }: ResizableAg
           </Suspense>
         </aside>
       </Panel>
-      <Separator className="agent-sidebar-resize-handle" id="agent-sidebar-resize-handle" style={separatorStyle} />
+      <Separator
+        className="agent-sidebar-resize-handle"
+        id="agent-sidebar-resize-handle"
+        style={separatorStyle}
+      />
       <Panel id="agent-content" style={panelStyle}>
         {children}
       </Panel>

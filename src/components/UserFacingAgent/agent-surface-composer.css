@@ -1,3 +1,4 @@
+/* stylelint-disable unit-disallowed-list */
 .user-facing-agent-chat .copilotKitChat {
   flex: 1 1 auto !important;
   height: 100% !important;

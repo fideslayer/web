@@ -1,4 +1,6 @@
 /* eslint-disable i18next/no-literal-string */
+
+import { ActionIcon } from "@mantine/core";
 import { Send } from "lucide-react";
 
 export function AgentScreenshotFixture() {
@@ -21,9 +23,14 @@ export function AgentScreenshotFixture() {
       </div>
       <div className="agent-screenshot-composer">
         <span>Ask the FidesLayer agent…</span>
-        <button type="button" aria-label="Send message">
+        <ActionIcon
+          aria-label="Send message"
+          radius="md"
+          size="sm"
+          variant="filled"
+        >
           <Send aria-hidden="true" size={15} strokeWidth={2.2} />
-        </button>
+        </ActionIcon>
       </div>
     </div>
   );

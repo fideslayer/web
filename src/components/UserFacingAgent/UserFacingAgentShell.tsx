@@ -1,9 +1,10 @@
 /* eslint-disable i18next/no-literal-string */
+
+import { Badge } from "@mantine/core";
 import { Sparkles } from "lucide-react";
 import type { ReactNode } from "react";
 import { AgentSuggestedPrompts } from "./AgentSuggestedPrompts";
-import "./copilot-assistant-message.css";
-import "./user-facing-agent-suggestions.css";
+import "./agent-surface.css";
 
 export function UserFacingAgentShell({ children }: { children: ReactNode }) {
   return (
@@ -17,15 +18,18 @@ export function UserFacingAgentShell({ children }: { children: ReactNode }) {
             <Sparkles size={18} strokeWidth={2.1} />
           </div>
           <div>
+            <p className="user-facing-agent-kicker">Workspace copilot</p>
             <h2 id="user-facing-agent-title">FidesLayer agent</h2>
           </div>
-          <span
+          <Badge
             className="user-facing-agent-status"
-            role="status"
-            aria-label="Agent ready"
+            color="green"
+            size="sm"
+            variant="light"
           >
             <span className="user-facing-agent-status-dot" aria-hidden="true" />
-          </span>
+            Ready
+          </Badge>
         </div>
       </header>
       <div className="user-facing-agent-chat">
