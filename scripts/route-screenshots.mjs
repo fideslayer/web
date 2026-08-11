@@ -22,6 +22,10 @@ const routes = [
     output: "src/app/systems/new/screenshots/default.png",
   },
   {
+    path: "/systems/new/done?systemId=demo-system",
+    output: "src/app/systems/new/done/screenshots/default.png",
+  },
+  {
     path: "/systems/demo-system",
     output: "src/app/systems/[systemId]/screenshots/default.png",
   },

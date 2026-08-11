@@ -559,6 +559,10 @@ test("all manual System creation starts on the dedicated Systems new page", () =
     "app/systems/new/SystemCreationSuccess.tsx",
   );
   const state = read("app/state.tsx");
+  const routeScreenshots = readFileSync(
+    join(root, "scripts/route-screenshots.mjs"),
+    "utf8",
+  );
   const surface = `${paths}\n${router}\n${layout}\n${onboarding}\n${dashboard}\n${page}`;
 
   assert.match(
@@ -575,6 +579,16 @@ test("all manual System creation starts on the dedicated Systems new page", () =
     router,
     /path: "systems\/new\/done"/,
     "router should expose a dedicated System creation completion page",
+  );
+  assert.match(
+    routeScreenshots,
+    /path: "\/systems\/new\/done\?systemId=demo-system"/,
+    "route screenshots should capture the System creation completion page",
+  );
+  assert.match(
+    routeScreenshots,
+    /output: "src\/app\/systems\/new\/done\/screenshots\/default\.png"/,
+    "the completion screenshot should live with its dedicated route",
   );
   assert.match(
     router,
