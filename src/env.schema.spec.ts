@@ -1,31 +1,33 @@
-import assert from "node:assert/strict";
-import test from "node:test";
+import { describe, expect, it } from "vitest";
 import { parseClientEnv } from "./env.schema";
 
-test("accepts an Auth0 configuration without the bypass flag", () => {
-  const result = parseClientEnv({
-    VITE_AUTH0_AUDIENCE: "https://api.example.com",
-    VITE_AUTH0_CLIENT_ID: "client-id",
-    VITE_AUTH0_DOMAIN: "example.auth0.com",
+describe("parseClientEnv", () => {
+  it("accepts an Auth0 configuration without the bypass flag", () => {
+    const result = parseClientEnv({
+      VITE_AUTH0_AUDIENCE: "https://api.example.com",
+      VITE_AUTH0_CLIENT_ID: "client-id",
+      VITE_AUTH0_DOMAIN: "example.auth0.com",
+    });
+
+    expect(result.success).toBe(true);
   });
 
-  assert.equal(result.success, true);
-});
+  it("requires Auth0 configuration when authentication bypass is disabled", () => {
+    const result = parseClientEnv({ VITE_DEV_AUTH_BYPASS: "false" });
 
-test("requires Auth0 configuration when authentication bypass is disabled", () => {
-  const result = parseClientEnv({ VITE_DEV_AUTH_BYPASS: "false" });
+    expect(result.success).toBe(false);
+    if (!result.success) {
+      expect(result.error.issues.map((issue) => issue.path.join("."))).toEqual([
+        "VITE_AUTH0_AUDIENCE",
+        "VITE_AUTH0_CLIENT_ID",
+        "VITE_AUTH0_DOMAIN",
+      ]);
+    }
+  });
 
-  assert.equal(result.success, false);
-  if (!result.success) {
-    assert.deepEqual(
-      result.error.issues.map((issue) => issue.path.join(".")),
-      ["VITE_AUTH0_AUDIENCE", "VITE_AUTH0_CLIENT_ID", "VITE_AUTH0_DOMAIN"],
-    );
-  }
-});
+  it("accepts an empty Auth0 configuration when development authentication bypass is enabled", () => {
+    const result = parseClientEnv({ VITE_DEV_AUTH_BYPASS: "true" });
 
-test("accepts an empty Auth0 configuration when development authentication bypass is enabled", () => {
-  const result = parseClientEnv({ VITE_DEV_AUTH_BYPASS: "true" });
-
-  assert.equal(result.success, true);
+    expect(result.success).toBe(true);
+  });
 });

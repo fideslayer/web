@@ -23,7 +23,7 @@
     "screenshots:components:validate": "pnpm screenshots:components && pnpm screenshots:components:check && pnpm screenshots:components:coverage",
     "screenshots:routes": "node scripts/route-screenshots.mjs",
     "test": "node --test scripts/*.test.mjs",
-    "test:env": "node --import tsx --test src/env.schema.spec.ts",
+    "test:env": "VITE_DEV_AUTH_BYPASS=true vitest run src/env.schema.spec.ts",
     "test:wcag": "node scripts/route-screenshots.mjs --a11y",
     "test:routes": "tsx --test scripts/app-routing-structure.test.mjs scripts/flow-creation-contract.test.mjs scripts/breadcrumbs.spec.ts",
     "test:auth0": "node --test scripts/auth0-integration.test.mjs",
@@ -68,7 +68,6 @@
     "@size-limit/file": "^12.0.0",
     "@storybook/addon-docs": "10.5.4",
     "@storybook/react-vite": "10.5.4",
-    "@types/node": "^26.2.0",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@typescript-eslint/parser": "^8.66.0",
@@ -90,7 +89,8 @@
     "stylelint": "^17.14.1",
     "tsx": "^4.23.11",
     "typescript": "^5.7.2",
-    "vite": "^6.0.5"
+    "vite": "^6.0.5",
+    "vitest": "^4.1.10"
   },
   "size-limit": [
     {
