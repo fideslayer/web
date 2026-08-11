@@ -2,27 +2,27 @@
 import {
   ADDITIONAL_TRANSLATIONS,
   type AdditionalTranslationKey,
-} from "./additionalTranslations";
+} from "./additional.translation";
 import {
   WORKFLOW_TRANSLATIONS,
   type WorkflowTranslationKey,
-} from "./workflowTranslations";
+} from "./workflow.translation";
 import {
   SETUP_DESCRIPTION_TRANSLATIONS,
   type SetupDescriptionTranslationKey,
-} from "./setupDescriptionTranslations";
+} from "./setup-description.translation";
 import {
   ONBOARDING_TRANSLATIONS,
   type OnboardingTranslationKey,
-} from "./onboardingTranslations";
+} from "./onboarding.translation";
 import {
   WORKSPACE_REPORT_TRANSLATIONS,
   type WorkspaceReportTranslationKey,
-} from "./workspaceReportTranslations";
+} from "./workspace-report.translation";
 import {
   AGENT_TRANSLATIONS,
   type AgentTranslationKey,
-} from "./agentTranslations";
+} from "./agent.translation";
 
 export type Locale = "en" | "es" | "he" | "hi";
 

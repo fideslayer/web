@@ -23,7 +23,7 @@ test("profile menu in the upper right owns settings navigation", () => {
   const shellLayoutStyles = read("app-shell.part-1.css");
   const profileMenuStyles = read("app-shell.part-2.css");
   const styles = read("styles.css");
-  const i18n = read("i18n/translations.ts");
+  const i18n = read("i18n/translation.ts");
   const profileMenu = read("components/ProfileMenu/ProfileMenu.tsx");
   const surface = `${layout}
 ${shellStyles}
@@ -97,12 +97,12 @@ ${profileMenu}`;
 
 test("client exposes English, Spanish, Hebrew, and Hindi i18n preferences without server coupling", () => {
   assertFile("i18n/index.tsx");
-  assertFile("i18n/translations.ts");
+  assertFile("i18n/translation.ts");
   assertFile("components/LanguageToggle/LanguageToggle.tsx");
   const app = read("App.tsx");
   const main = read("main.tsx");
   const i18n = read("i18n/index.tsx");
-  const translations = read("i18n/translations.ts");
+  const translations = read("i18n/translation.ts");
   const localStorageKeys = read("localStorageKeys.ts");
   const layout = read("app/layout.tsx");
   const userSettings = read("components/SettingsPage/UserSettingsPage.tsx");
@@ -201,9 +201,9 @@ test("agent, onboarding, and run setup labels use translated copy", () => {
   const runSetup = read(
     "components/RunSetupPage/IntegratedEnvironmentSetup.tsx",
   );
-  const agentTranslations = read("i18n/agentTranslations.ts");
-  const onboardingTranslations = read("i18n/onboardingTranslations.ts");
-  const workflowTranslations = read("i18n/workflowTranslations.ts");
+  const agentTranslations = read("i18n/agent.translation.ts");
+  const onboardingTranslations = read("i18n/onboarding.translation.ts");
+  const workflowTranslations = read("i18n/workflow.translation.ts");
 
   assert.match(
     agentPrompts,

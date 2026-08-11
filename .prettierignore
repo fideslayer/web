@@ -1,4 +1,1 @@
-# This generated-style catalog must remain compact to satisfy the staged-source line limit.
-src/i18nTranslations.ts
-
 src/components/RunDetail/RunDetail.tsx
