@@ -1,9 +1,14 @@
 import type { EnvironmentPromptDraft } from "./runEnvironment";
 import type { ReportTemplateBlock } from "../ReportTemplateEditor/reportTemplate";
-import { environmentPreview, selectedEnvironment, systemName } from "./runEnvironment";
-import { defaultEnvironmentPrompts, readEnvironmentPrompts } from "./environmentPreferences";
+import {
+  environmentPreview,
+  selectedEnvironment,
+  systemName,
+} from "./runEnvironment";
+import { defaultEnvironmentPrompts } from "./environmentPreferences";
 
-type ChangeKind = "pull_request" | "branch" | "release_candidate" | "manual_check";
+type ChangeKind =
+  "pull_request" | "branch" | "release_candidate" | "manual_check";
 
 export interface RunSetupState {
   changeKind: ChangeKind;
@@ -48,26 +53,39 @@ export const initialRunSetup: RunSetupState = {
 };
 
 export function createInitialRunSetup(): RunSetupState {
-  const environments = readEnvironmentPrompts();
+  const environments = defaultEnvironmentPrompts;
   const firstEnvironment = environments[0];
-  return { ...initialRunSetup, selectedSystemName: systemName(firstEnvironment), selectedEnvironment: firstEnvironment?.id ?? "", environments };
+  return {
+    ...initialRunSetup,
+    selectedSystemName: systemName(firstEnvironment),
+    selectedEnvironment: firstEnvironment?.id ?? "",
+    environments,
+  };
 }
 
 export function validateRunSetup(state: RunSetupState): string | null {
-  if (!selectedEnvironment(state)) return "Pick an environment with an initial prompt.";
-  if (!selectedEnvironment(state)?.initialPrompt.trim()) return "Environment initial prompt is required.";
-  if (state.selectedExistingFlowIds.length === 0) return "Select at least one saved Flow.";
-  if (state.selectedReportIds.length === 0) return "Select at least one workspace Report.";
+  if (!selectedEnvironment(state))
+    return "Pick an environment with an initial prompt.";
+  if (!selectedEnvironment(state)?.initialPrompt.trim())
+    return "Environment initial prompt is required.";
+  if (state.selectedExistingFlowIds.length === 0)
+    return "Select at least one saved Flow.";
+  if (state.selectedReportIds.length === 0)
+    return "Select at least one workspace Report.";
   return null;
 }
 
 export function deriveRunPreview(state: RunSetupState): RunPreview {
   return {
-    accessPolicy: selectedEnvironment(state)?.accessPolicy?.workspace_id || "default workspace policy",
+    accessPolicy:
+      selectedEnvironment(state)?.accessPolicy?.workspace_id ||
+      "default workspace policy",
     change: describeChange(state),
     environment: environmentPreview(state),
     mission: state.goal.trim() || "No Flow goal provided.",
-    agentCount: Number.isInteger(Number(state.agentCount)) ? Number(state.agentCount) : null,
+    agentCount: Number.isInteger(Number(state.agentCount))
+      ? Number(state.agentCount)
+      : null,
     blocks: [],
     questions: [],
   };

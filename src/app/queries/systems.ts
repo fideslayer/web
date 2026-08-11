@@ -1,22 +1,26 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { api } from "../../api";
 import {
-  loadEnvironmentPrompts,
-  writeEnvironmentPrompts,
+  environmentSettingsToDrafts,
+  normalizeEnvironmentPrompts,
 } from "../../components/RunSetupPage/environmentPreferences";
+import { environmentMap } from "../../components/RunSetupPage/runEnvironment";
 import type { EnvironmentPromptDraft } from "../../components/RunSetupPage/runEnvironment";
 import { useSystemsQuery as usePersistedSystemsQuery } from "./workspaceData";
 
-const queryKeys = {
-  environments: ["environment-settings"] as const,
-};
+const queryKeys = { environments: ["environment-settings"] as const };
+
+export function useEnvironmentPromptsQuery() {
+  return useQuery({
+    queryKey: queryKeys.environments,
+    queryFn: async () =>
+      environmentSettingsToDrafts(await api.getEnvironmentSettings()),
+  });
+}
 
 export function useSystemsQuery() {
   const systemsQuery = usePersistedSystemsQuery();
-  const environmentsQuery = useQuery({
-    queryKey: queryKeys.environments,
-    queryFn: loadEnvironmentPrompts,
-  });
-
+  const environmentsQuery = useEnvironmentPromptsQuery();
   return {
     ...systemsQuery,
     environments: environmentsQuery.data ?? [],
@@ -28,8 +32,17 @@ export function useSystemsQuery() {
 export function useWriteEnvironmentPromptsMutation() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (environments: EnvironmentPromptDraft[]) =>
-      writeEnvironmentPrompts(environments),
+    mutationFn: async (environments: EnvironmentPromptDraft[]) => {
+      const normalized = normalizeEnvironmentPrompts(environments);
+      return environmentSettingsToDrafts(
+        await api.updateEnvironmentSettings({
+          environments: environmentMap({
+            environments: normalized,
+            selectedEnvironment: normalized[0]?.id ?? "",
+          }),
+        }),
+      );
+    },
     onSuccess: (environments) =>
       queryClient.setQueryData(queryKeys.environments, environments),
   });
