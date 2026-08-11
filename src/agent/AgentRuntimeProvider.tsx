@@ -5,11 +5,28 @@ import { AgentRuntimeAvailability } from "./agentRuntimeAvailability";
 
 import { screenshotMode } from "../env";
 
+type UnauthorizedAgentError = {
+  message?: unknown;
+  status?: unknown;
+};
+
+function isUnauthorizedAgentError(error: unknown): boolean {
+  if (!error || typeof error !== "object") return false;
+  const candidate = error as UnauthorizedAgentError;
+  return (
+    candidate.status === 401 ||
+    (typeof candidate.message === "string" &&
+      candidate.message.includes("Auth Service rejected bearer token"))
+  );
+}
+
 export function AgentRuntimeProvider({
   children,
+  onSessionExpired,
   token,
 }: {
   children: ReactNode;
+  onSessionExpired: () => void;
   token: string | null;
 }) {
   const [available, setAvailable] = useState(screenshotMode);
@@ -28,7 +45,10 @@ export function AgentRuntimeProvider({
       body: JSON.stringify({ method: "info" }),
       signal: controller.signal,
     })
-      .then((response) => setAvailable(response.ok))
+      .then((response) => {
+        if (response.status === 401) onSessionExpired();
+        setAvailable(response.ok);
+      })
       .catch(() => setAvailable(false))
       .finally(() => window.clearTimeout(timeout));
 
@@ -36,7 +56,7 @@ export function AgentRuntimeProvider({
       controller.abort();
       window.clearTimeout(timeout);
     };
-  }, [token]);
+  }, [onSessionExpired, token]);
 
   return (
     <AgentRuntimeAvailability available={available}>
@@ -44,6 +64,7 @@ export function AgentRuntimeProvider({
         <CopilotKit
           headers={token ? { Authorization: `Bearer ${token}` } : {}}
           onError={({ error, context }) => {
+            if (isUnauthorizedAgentError(error)) onSessionExpired();
             console.error("[fideslayer-agent-runtime]", error, context);
           }}
           runtimeUrl={agentRuntimeUrl}

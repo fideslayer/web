@@ -46,6 +46,17 @@ export const ManagementPage: Story = {
   },
 };
 
+export const Paused: Story = {
+  args: {
+    ...ManagementPage.args,
+    schedules: ManagementPage.args.schedules?.map((schedule) => ({
+      ...schedule,
+      enabled: false,
+      paused_reason: "Paused from client",
+    })),
+  },
+};
+
 export const Empty: Story = {
   args: {
     flows,

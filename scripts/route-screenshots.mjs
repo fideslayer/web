@@ -127,6 +127,7 @@ const fixtures = {
       updated_at: "2026-01-01T10:00:00Z",
     },
   ],
+  workspaceReports: [],
   environmentSettings: {
     environments: {
       staging: {
@@ -156,6 +157,7 @@ async function startMockServer() {
       };
     else if (path === "/flows") body = fixtures.flows;
     else if (path === "/runs") body = fixtures.runs;
+    else if (path.match(/^\/workspaces\/[^/]+\/reports$/)) body = fixtures.workspaceReports;
     else if (path === "/validations") body = fixtures.validations;
     else if (path === "/schedules" || path === "/systems/demo-system/schedules")
       body = fixtures.schedules;

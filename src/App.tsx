@@ -24,7 +24,10 @@ export default function App() {
     setAccessTokenProvider(null);
     return (
       <Suspense fallback={null}>
-        <LazyAgentRuntimeProvider token="dev-ui-token">
+        <LazyAgentRuntimeProvider
+          onSessionExpired={() => undefined}
+          token="dev-ui-token"
+        >
           <RouterProvider router={router} />
         </LazyAgentRuntimeProvider>
       </Suspense>
