@@ -555,6 +555,9 @@ test("all manual System creation starts on the dedicated Systems new page", () =
     "components/SystemOverviewDashboard/SystemOverviewDashboard.tsx",
   );
   const page = read("app/systems/new/page.tsx");
+  const systemCreationSuccess = read(
+    "app/systems/new/SystemCreationSuccess.tsx",
+  );
   const state = read("app/state.tsx");
   const surface = `${paths}\n${router}\n${layout}\n${onboarding}\n${dashboard}\n${page}`;
 
@@ -591,12 +594,22 @@ test("all manual System creation starts on the dedicated Systems new page", () =
   assert.match(
     page,
     /createSystem\(draft\)/,
-    "creation page should persist the System before navigation",
+    "creation page should persist the System before presenting next steps",
   );
   assert.match(
     page,
-    /APP_PATHS\.system\(systemId\)/,
-    "creation page should open the new System after persistence",
+    /setCreatedSystemId\(systemId\)/,
+    "creation page should present a success state after persistence",
+  );
+  assert.match(
+    systemCreationSuccess,
+    /APP_PATHS\.systemEnvironments\(systemId\)/,
+    "the success state should offer environment creation for the new System",
+  );
+  assert.match(
+    systemCreationSuccess,
+    /APP_PATHS\.newFlow/,
+    "the success state should offer Flow configuration",
   );
   assert.match(
     layout,
