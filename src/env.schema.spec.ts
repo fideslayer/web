@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { parseClientEnv } from "../src/env.schema.ts";
+import { parseClientEnv } from "./env.schema";
 
 test("accepts an Auth0 configuration without the bypass flag", () => {
   const result = parseClientEnv({
