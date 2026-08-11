@@ -5,6 +5,7 @@ import { router } from "./app/router";
 import { setAccessTokenProvider } from "./api";
 import { useTranslation } from "./i18n";
 import { AuthenticatedApp } from "./auth/AuthenticatedApp";
+import { WorkspaceContextProvider } from "./auth/workspace-context";
 import { AuthScreen } from "./auth/AuthScreen";
 import { restoreAuthRedirectPath } from "./auth/auth-redirect";
 import {
@@ -24,12 +25,14 @@ export default function App() {
     setAccessTokenProvider(null);
     return (
       <Suspense fallback={null}>
-        <LazyAgentRuntimeProvider
-          onSessionExpired={() => undefined}
-          token="dev-ui-token"
-        >
-          <RouterProvider router={router} />
-        </LazyAgentRuntimeProvider>
+        <WorkspaceContextProvider fallbackWorkspaceIds={["development"]}>
+          <LazyAgentRuntimeProvider
+            onSessionExpired={() => undefined}
+            token="dev-ui-token"
+          >
+            <RouterProvider router={router} />
+          </LazyAgentRuntimeProvider>
+        </WorkspaceContextProvider>
       </Suspense>
     );
   }

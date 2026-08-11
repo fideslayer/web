@@ -9,6 +9,7 @@ import { SessionExpiredScreen } from "../components/SessionExpiredScreen/Session
 import { AuthSessionProvider } from "./auth-session-context";
 import { AuthScreen } from "./AuthScreen";
 import { UniversalEmailSignIn } from "./UniversalEmailSignIn";
+import { WorkspaceContextProvider } from "./workspace-context";
 import { useRefreshingAccessToken } from "./use-refreshing-access-token";
 
 const LazyAgentRuntimeProvider = lazy(async () => {
@@ -45,6 +46,10 @@ export function AuthenticatedApp() {
     setRegistryAccessTokenProvider(provider);
   }, [getAccessTokenSilently, isAuthenticated]);
 
+  const getWorkspaceAccessToken = useCallback(
+    async () => getAccessTokenSilently(),
+    [getAccessTokenSilently],
+  );
   const handleSessionExpired = useCallback(() => {
     setAccessTokenProvider(null);
     setRegistryAccessTokenProvider(null);
@@ -98,26 +103,28 @@ export function AuthenticatedApp() {
   }
 
   return (
-    <AuthSessionProvider
-      email={user?.email ?? user?.name ?? "Signed in"}
-      onDeleteAccount={handleDeleteAccount}
-      onSignOut={handleSignOut}
-    >
-      <Suspense
-        fallback={
-          <AuthScreen
-            title={t("app.auth.checkingSession.title")}
-            detail={t("app.auth.checkingSession.detail")}
-          />
-        }
+    <WorkspaceContextProvider getAccessToken={getWorkspaceAccessToken}>
+      <AuthSessionProvider
+        email={user?.email ?? user?.name ?? "Signed in"}
+        onDeleteAccount={handleDeleteAccount}
+        onSignOut={handleSignOut}
       >
-        <LazyAgentRuntimeProvider
-          onSessionExpired={handleSessionExpired}
-          token={agentToken}
+        <Suspense
+          fallback={
+            <AuthScreen
+              title={t("app.auth.checkingSession.title")}
+              detail={t("app.auth.checkingSession.detail")}
+            />
+          }
         >
-          <RouterProvider router={router} />
-        </LazyAgentRuntimeProvider>
-      </Suspense>
-    </AuthSessionProvider>
+          <LazyAgentRuntimeProvider
+            onSessionExpired={handleSessionExpired}
+            token={agentToken}
+          >
+            <RouterProvider router={router} />
+          </LazyAgentRuntimeProvider>
+        </Suspense>
+      </AuthSessionProvider>
+    </WorkspaceContextProvider>
   );
 }

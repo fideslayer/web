@@ -1,11 +1,19 @@
+import { Alert, Button, Group, Select, Text, TextInput } from "@mantine/core";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { APP_PATHS } from "../../paths";
 import { useAppState } from "../../state";
+import { useWorkspaceContext } from "../../../auth/workspace-context";
 import { useTranslation } from "../../../i18n";
 
 export function NewSystemPage() {
   const { createSystem } = useAppState();
+  const {
+    isLoading: workspacesLoading,
+    selectedWorkspaceId,
+    setSelectedWorkspaceId,
+    workspaceIds,
+  } = useWorkspaceContext();
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [draft, setDraft] = useState({ systemName: "" });
@@ -37,29 +45,53 @@ export function NewSystemPage() {
         }}
       >
         {error ? (
-          <p className="settings-error" role="alert">
+          <Alert color="red" role="alert">
             {error}
-          </p>
+          </Alert>
         ) : null}
-        <label>
-          {t("wf.settings.systemName")}
-          <input
-            autoFocus
-            placeholder={t("wf.settings.marketingWebsite")}
-            required
-            value={draft.systemName}
-            onChange={(event) => {
-              setDraft({ systemName: event.target.value });
-            }}
-          />
-        </label>
-        <p className="muted">{t("wf.settings.noEnvironments")}</p>
-        <div className="settings-actions">
-          <Link className="secondary-button" to={APP_PATHS.home}>
+        <TextInput
+          autoFocus
+          label={t("wf.settings.systemName")}
+          placeholder={t("wf.settings.marketingWebsite")}
+          required
+          value={draft.systemName}
+          onChange={(event) => {
+            setDraft({ systemName: event.target.value });
+          }}
+        />
+        <Select
+          data={workspaceIds}
+          disabled={workspacesLoading || workspaceIds.length === 0}
+          label={t("wf.settings.workspace")}
+          value={selectedWorkspaceId}
+          onChange={(workspaceId) => {
+            if (workspaceId) setSelectedWorkspaceId(workspaceId);
+          }}
+        />
+        {workspacesLoading ? (
+          <Text c="dimmed" size="sm">
+            {t("wf.settings.loadingWorkspaces")}
+          </Text>
+        ) : null}
+        {!workspacesLoading && workspaceIds.length === 0 ? (
+          <Alert color="red" role="alert">
+            {t("wf.settings.workspaceClaimRequired")}
+          </Alert>
+        ) : null}
+        <Text c="dimmed" size="sm">
+          {t("wf.settings.noEnvironments")}
+        </Text>
+        <Group justify="flex-end">
+          <Button component={Link} to={APP_PATHS.home} variant="default">
             {t("wf.settings.cancel")}
-          </Link>
-          <button type="submit">{t("wf.settings.createSystem")}</button>
-        </div>
+          </Button>
+          <Button
+            disabled={workspacesLoading || !selectedWorkspaceId}
+            type="submit"
+          >
+            {t("wf.settings.createSystem")}
+          </Button>
+        </Group>
       </form>
     </section>
   );
