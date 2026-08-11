@@ -4,7 +4,10 @@ import {
   writeEnvironmentPrompts,
 } from "../../components/RunSetupPage/environmentPreferences";
 import type { EnvironmentPromptDraft } from "../../components/RunSetupPage/runEnvironment";
-import { readUserSystems } from "../../components/SettingsPage/systemPreferences";
+import {
+  createUserSystem,
+  readUserSystems,
+} from "../../components/SettingsPage/systemPreferences";
 
 const queryKeys = {
   environments: ["environment-settings"] as const,
@@ -21,6 +24,22 @@ export function useSystemsQuery() {
     environments: query.data ?? [],
     systems: readUserSystems(query.data ?? []),
   };
+}
+
+export function useCreateSystemMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ systemName }: { systemName: string }) => {
+      createUserSystem(readUserSystems(), systemName);
+      return systemName.trim();
+    },
+    onSuccess: () =>
+      queryClient.setQueryData(
+        queryKeys.environments,
+        (environments: EnvironmentPromptDraft[] | undefined) =>
+          environments ?? [],
+      ),
+  });
 }
 
 export function useWriteEnvironmentPromptsMutation() {

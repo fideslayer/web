@@ -479,7 +479,8 @@ test("workspace home requires selecting a System before showing Flow and Run sur
 test("workspace home lists the user's Systems as the primary choice", () => {
   const homePage = read("app/page.tsx");
   const state = read("app/state.tsx");
-  const surface = `${homePage}\n${state}`;
+  const systemsQuery = read("app/queries/systems.ts");
+  const surface = `${homePage}\n${state}\n${systemsQuery}`;
   assert.match(
     homePage,
     /useSystemsQuery\(/,
@@ -521,9 +522,9 @@ test("workspace home lists the user's Systems as the primary choice", () => {
     "app state should not aggregate persisted System data",
   );
   assert.match(
-    state,
-    /writeUserSystems/,
-    "creating a System should persist a standalone System record",
+    systemsQuery,
+    /useCreateSystemMutation\([\s\S]*createUserSystem/,
+    "creating a System should persist through the Systems Query mutation",
   );
   assert.doesNotMatch(
     homePage,
@@ -589,8 +590,8 @@ test("all manual System creation starts on the dedicated Systems new page", () =
   );
   assert.match(
     page,
-    /createSystem\(draft\)/,
-    "creation page should persist the System before navigation",
+    /useCreateSystemMutation\([\s\S]*mutateAsync\(draft\)/,
+    "creation page should persist through its Query mutation before navigation",
   );
   assert.match(
     page,
