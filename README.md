@@ -8,13 +8,19 @@ Build or serve the web app with these Vite variables:
 
 - `VITE_AUTH0_DOMAIN=fideslayer.us.auth0.com`
 - `VITE_AUTH0_CLIENT_ID=<Auth0 SPA application client ID>`
-- `VITE_AUTH0_AUDIENCE=<FidesLayer Auth0 API audience>`
+- `VITE_AUTH0_AUDIENCE=https://registry.fideslayer.com` (the canonical FidesLayer
+  Registry API Auth0 audience)
 - `VITE_AGENT_RUNTIME_URL=/api/copilotkit` (or the deployed runtime URL)
 - `VITE_AGENT_RUNTIME_ORIGIN=http://127.0.0.1:8799` for local Vite proxying
 
 The agent availability probe uses the same CopilotKit v2 single-route contract as execution: it sends an authenticated `POST` with `{ "method": "info" }` to `VITE_AGENT_RUNTIME_URL`. Do not expose or probe a separate `/info` path when the runtime is configured for single-route envelopes.
 
-The browser requests access tokens from Auth0 with the configured audience and sends them in the bearer authorization header on `/api/v1/*` calls. The standalone Auth Service validates the token, derives the trusted subject, and owns or invokes the ABAC Policy Engine; the Product API supplies resource/context attributes and enforces the decision.
+The browser requests `https://registry.fideslayer.com` access tokens from Auth0
+and sends them in the bearer authorization header on `/api/v1/*` calls. The
+standalone Auth Service validates the token, derives the trusted subject, and
+owns or invokes the ABAC Policy Engine; Registry supplies resource/context
+attributes and enforces the decision. The audience is an OAuth resource-server
+identifier, not a public Registry routing declaration.
 
 `VITE_AUTH0_CLIENT_ID` must identify the public browser SPA. Never use the Auth0 Management API/M2M client in browser configuration or enable that client for Passwordless Email.
 
@@ -40,4 +46,8 @@ The Auth0 tenant must use New Universal Login with Identifier First and have a P
 - `https://<staging-web-origin>`
 - `https://<production-web-origin>`
 
-It also needs a product API/resource server audience that matches both `VITE_AUTH0_AUDIENCE` and server `AUTH0_AUDIENCE`.
+It also needs the FidesLayer Registry API resource-server audience,
+`https://registry.fideslayer.com`, which must match both
+`VITE_AUTH0_AUDIENCE` and Auth Service `AUTH0_AUDIENCE`. The identifier comes
+from the `api_audience` output of the canonical OpenTofu module in
+[`fideslayer/infrastructure`](https://github.com/fideslayer/infrastructure/tree/main/infra/auth0).

@@ -54,7 +54,8 @@ must be the IaC-managed browser SPA; never publish the Management API/M2M client
 
 - `VITE_AUTH0_DOMAIN`
 - `VITE_AUTH0_CLIENT_ID`
-- `VITE_AUTH0_AUDIENCE`
+- `VITE_AUTH0_AUDIENCE` — the Registry API audience
+  `https://registry.fideslayer.com` from Infrastructure OpenTofu.
 
 Every deployed origin must be represented on that same SPA client with an exact
 `/auth/callback` URL, logout URL, and web origin. Restart or rebuild the web
@@ -75,7 +76,7 @@ uses GitHub OIDC and requires the protected `staging` environment to provide:
 - `AWS_REGION` variable;
 - `VITE_AUTH0_DOMAIN` variable;
 - `VITE_AUTH0_CLIENT_ID` variable; and
-- `VITE_AUTH0_AUDIENCE` variable.
+- `VITE_AUTH0_AUDIENCE` variable, set to `https://registry.fideslayer.com`.
 
 The publish path tags the image with the exact Git SHA. It does not use
 `latest`, long-lived AWS keys, or production credentials. Production promotion
