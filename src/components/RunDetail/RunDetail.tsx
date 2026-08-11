@@ -1,6 +1,10 @@
-import { useCallback, useEffect, useState } from "react";
-import { api } from "../../api";
-import type { Evidence, Flow } from "../../api";
+import { useState } from "react";
+import type { Flow } from "../../api";
+import {
+  useArchiveRunMutation,
+  useReviewRunMutation,
+  useRunEvidenceQuery,
+} from "../../app/queries/runDetails";
 import { LOCAL_STORAGE_KEYS } from "../../localStorageKeys";
 import { runStatusLabel } from "../../runStatus";
 import { HelpLabel, HelpTooltip } from "../HelpTooltip/HelpTooltip";
@@ -28,30 +32,21 @@ import { useTranslation } from "../../i18n";
 
 export function RunDetail({ flow, runId, onChanged }: { flow: Flow | null; runId: string; onChanged: () => void }) {
   const { t } = useTranslation();
-  const [evidence, setEvidence] = useState<Evidence | null>(null);
+  const evidenceQuery = useRunEvidenceQuery(runId);
+  const reviewRun = useReviewRunMutation();
+  const archiveRun = useArchiveRunMutation();
   const [devMode] = useState(() => readDevModePreference());
   const [note, setNote] = useState("");
   const [error, setError] = useState<string | null>(null);
   const { retryError, retrying, retryRun } = useRunRetry(onChanged);
 
-  const load = useCallback(async () => {
-    try {
-      setEvidence(await api.getEvidence(runId));
-      setError(null);
-    } catch (e) {
-      setError(String(e));
-    }
-  }, [runId]);
-
-  useEffect(() => {
-    load();
-    if (import.meta.env.VITE_SCREENSHOT_MODE === "true") return;
-    const t = setInterval(load, 2000);
-    return () => clearInterval(t);
-  }, [load]);
-
   if (error) return <div className="error">{error}</div>;
-  if (!evidence) return <div className="empty">{t("ui.report.runReport")}</div>;
+  if (evidenceQuery.error)
+    return <div className="error">{String(evidenceQuery.error)}</div>;
+  if (!evidenceQuery.data)
+    return <div className="empty">{t("ui.report.runReport")}</div>;
+
+  const evidence = evidenceQuery.data;
 
   const { run, logs, manager } = evidence;
   const snapshot = manager.current ?? manager.last_result?.container ?? null;
@@ -65,9 +60,8 @@ export function RunDetail({ flow, runId, onChanged }: { flow: Flow | null; runId
 
   const decide = async (decision: ReviewDecision) => {
     try {
-      await api.review(run.id, decision, note);
-      await load();
-      onChanged();
+      await reviewRun.mutateAsync({ decision, note, runId: run.id });
+      await onChanged();
     } catch (e) {
       setError(String(e));
     }
@@ -75,9 +69,8 @@ export function RunDetail({ flow, runId, onChanged }: { flow: Flow | null; runId
 
   const setArchived = async (archive: boolean) => {
     try {
-      await (archive ? api.archiveRun(run.id) : api.unarchiveRun(run.id));
-      await load();
-      onChanged();
+      await archiveRun.mutateAsync({ archive, runId: run.id });
+      await onChanged();
     } catch (e) {
       setError(String(e));
     }
