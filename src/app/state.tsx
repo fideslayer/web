@@ -9,8 +9,7 @@ import type { ReactNode } from "react";
 import { useWorkspaceContext } from "../auth/workspace-context";
 import type { SystemCreateDraft } from "../components/SettingsPage/SystemCreateModal";
 import { useThemeMode } from "../theme";
-import { useSystemsQuery } from "./queries/workspaceData";
-import { createPersistedSystem } from "./systemCreation";
+import { useCreateSystemMutation } from "./queries/workspaceData";
 import type { AppState } from "./stateTypes";
 import { useWorkspaceTransfer } from "./workspaceTransfer";
 
@@ -18,7 +17,7 @@ const AppStateContext = createContext<AppState | null>(null);
 
 export function AppStateProvider({ children }: { children: ReactNode }) {
   const { selectedWorkspaceId } = useWorkspaceContext();
-  const systemsQuery = useSystemsQuery();
+  const createSystemMutation = useCreateSystemMutation();
   const [selectedSystemId, setSelectedSystemId] = useState<string | null>(null);
   const { theme, setTheme } = useThemeMode();
 
@@ -27,12 +26,14 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       if (!selectedWorkspaceId) {
         throw new Error("Your session does not include a workspace claim.");
       }
-      const system = await createPersistedSystem(draft, selectedWorkspaceId);
-      await systemsQuery.refetch();
+      const system = await createSystemMutation.mutateAsync({
+        name: draft.systemName.trim(),
+        workspaceId: selectedWorkspaceId,
+      });
       setSelectedSystemId(system.id);
       return system.id;
     },
-    [selectedWorkspaceId, systemsQuery],
+    [createSystemMutation, selectedWorkspaceId],
   );
 
   const { exportWorkspace, importWorkspace } = useWorkspaceTransfer({

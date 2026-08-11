@@ -10,8 +10,8 @@ function read(path) {
 
 test("System onboarding persists through Registry and explains owner-grant failures", () => {
   const state = read("app/state.tsx");
+  const queries = read("app/queries/workspaceData.ts");
   const page = read("app/systems/new/page.tsx");
-  const systemCreation = read("app/systemCreation.ts");
   const workspaceContext = read("auth/workspace-context.tsx");
   const translations = read("i18n/workflowTranslations.ts");
   const generatedRegistry = read("generated/registry.ts");
@@ -22,12 +22,12 @@ test("System onboarding persists through Registry and explains owner-grant failu
     "the checked-in Registry contract should expose persisted System listing and creation",
   );
   assert.match(
-    state,
+    queries,
     /useSystemsQuery\(\)/,
-    "app state should obtain System records from Registry rather than browser state",
+    "the query boundary should obtain System records from Registry rather than browser state",
   );
   assert.match(
-    read("app/queries/workspaceData.ts"),
+    queries,
     /registryClient\.GET\(\s*"\/api\/v1\/systems"/,
     "System discovery should use Registry's authorized collection endpoint",
   );
@@ -47,8 +47,13 @@ test("System onboarding persists through Registry and explains owner-grant failu
     "System creation must present claim-derived workspace choices with the UI-library selector",
   );
   assert.match(
-    systemCreation,
-    /workspace_id:\s*workspaceId/,
+    state,
+    /useCreateSystemMutation\(\)/,
+    "AppState should delegate System creation to the query boundary",
+  );
+  assert.match(
+    state,
+    /workspaceId: selectedWorkspaceId/,
     "System creation must submit the selected claim-derived workspace",
   );
   assert.doesNotMatch(
@@ -57,12 +62,17 @@ test("System onboarding persists through Registry and explains owner-grant failu
     "System creation must not use a hard-coded default workspace",
   );
   assert.match(
-    state,
-    /await systemsQuery\.refetch\(\)/,
-    "the UI should refresh from Registry after owner creation succeeds",
+    queries,
+    /registryClient\.POST\(\s*"\/api\/v1\/systems"[\s\S]*?body: \{ name, workspace_id: workspaceId \}/,
+    "the query mutation should create the System through Registry with its workspace",
+  );
+  assert.match(
+    queries,
+    /invalidateQueries\(\{ queryKey: queryKeys\.systems \}\)/,
+    "the query cache should refresh the persisted collection after owner creation succeeds",
   );
   assert.doesNotMatch(
-    state,
+    queries,
     /createUserSystem|writeUserSystems|readUserSystems/,
     "onboarding must not locally persist a System before Registry grants ownership",
   );

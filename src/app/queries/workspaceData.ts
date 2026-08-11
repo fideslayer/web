@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "../../api";
 import { registryClient } from "../../generated/registry-client";
 import type { SystemRecord } from "../../systems";
@@ -28,6 +28,34 @@ export function useSystemsQuery() {
       }
       return systems;
     },
+  });
+}
+
+export interface SystemCreateInput {
+  name: string;
+  workspaceId: string;
+}
+
+export function useCreateSystemMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ name, workspaceId }: SystemCreateInput) => {
+      const { response } = await registryClient.POST("/api/v1/systems", {
+        body: { name, workspace_id: workspaceId },
+      });
+      if (!response.ok) {
+        throw new Error(
+          `Registry returned HTTP ${String(response.status)} while creating the System.`,
+        );
+      }
+      const system = (await response.json()) as SystemRecord;
+      if (!system.id || !system.name) {
+        throw new Error("Registry returned an invalid persisted System.");
+      }
+      return system;
+    },
+    onSuccess: () =>
+      queryClient.invalidateQueries({ queryKey: queryKeys.systems }),
   });
 }
 
