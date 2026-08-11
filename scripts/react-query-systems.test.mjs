@@ -14,8 +14,8 @@ test("systems derive their persisted environment data from TanStack Query", () =
   assert.match(hooks, /useQuery\(/, "systems need a TanStack Query reader");
   assert.match(
     hooks,
-    /loadEnvironmentPrompts/,
-    "system query should use the environment settings API boundary",
+    /api\.getEnvironmentSettings/,
+    "system query should own the environment settings API boundary",
   );
   assert.match(
     home,
