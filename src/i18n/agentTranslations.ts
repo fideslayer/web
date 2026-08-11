@@ -2,6 +2,11 @@
 
 export const AGENT_TRANSLATIONS = {
   en: {
+    "agent.productResults.aria": "Agent action results",
+    "agent.productResults.heading": "Open in workspace",
+    "agent.productResults.system": "System",
+    "agent.productResults.run": "Run",
+    "agent.productResults.evidence": "Evidence",
     "agent.sessionExpired.action": "Sign in again",
     "agent.sessionExpired.detail":
       "Your session has expired. Sign in again to continue using the assistant.",
@@ -10,6 +15,11 @@ export const AGENT_TRANSLATIONS = {
     "agent.suggestions.prompt": "Try asking",
   },
   hi: {
+    "agent.productResults.aria": "एजेंट कार्रवाई परिणाम",
+    "agent.productResults.heading": "कार्यस्थान में खोलें",
+    "agent.productResults.system": "सिस्टम",
+    "agent.productResults.run": "रन",
+    "agent.productResults.evidence": "साक्ष्य",
     "agent.sessionExpired.action": "फिर से साइन इन करें",
     "agent.sessionExpired.detail":
       "आपका सत्र समाप्त हो गया है। सहायक का उपयोग जारी रखने के लिए फिर से साइन इन करें।",
@@ -18,6 +28,11 @@ export const AGENT_TRANSLATIONS = {
     "agent.suggestions.prompt": "पूछने का प्रयास करें",
   },
   es: {
+    "agent.productResults.aria": "Resultados de acciones del agente",
+    "agent.productResults.heading": "Abrir en el espacio de trabajo",
+    "agent.productResults.system": "Sistema",
+    "agent.productResults.run": "Ejecución",
+    "agent.productResults.evidence": "Evidencia",
     "agent.sessionExpired.action": "Inicia sesión de nuevo",
     "agent.sessionExpired.detail":
       "Tu sesión expiró. Inicia sesión de nuevo para seguir usando el asistente.",
@@ -26,6 +41,11 @@ export const AGENT_TRANSLATIONS = {
     "agent.suggestions.prompt": "Prueba a preguntar",
   },
   he: {
+    "agent.productResults.aria": "תוצאות פעולות הסוכן",
+    "agent.productResults.heading": "פתיחה במרחב העבודה",
+    "agent.productResults.system": "מערכת",
+    "agent.productResults.run": "הרצה",
+    "agent.productResults.evidence": "ראיות",
     "agent.sessionExpired.action": "כניסה מחדש",
     "agent.sessionExpired.detail":
       "תוקף ההפעלה פג. יש להיכנס מחדש כדי להמשיך להשתמש בסוכן.",
