@@ -11,6 +11,11 @@ function read(path) {
 test("System onboarding persists through Registry and explains owner-grant failures", () => {
   const state = read("app/state.tsx");
   const page = read("app/systems/new/page.tsx");
+  const workspaceSelector = read(
+    "components/SettingsPage/WorkspaceSelector.tsx",
+  );
+  const systemCreation = read("app/systemCreation.ts");
+  const workspaceContext = read("auth/workspace-context.tsx");
   const translations = read("i18n/workflowTranslations.ts");
   const generatedRegistry = read("generated/registry.ts");
 
@@ -30,9 +35,29 @@ test("System onboarding persists through Registry and explains owner-grant failu
     "System discovery should use Registry's authorized collection endpoint",
   );
   assert.match(
+    workspaceContext,
+    /https:\/\/fideslayer\.com\/workspace_ids/,
+    "workspace choices must be derived from the token claim Auth Service verifies",
+  );
+  assert.match(
+    workspaceSelector,
+    /<Select[\s\S]*?data=\{workspaceIds\}/,
+    "the selector must use the project UI library with claim-derived choices",
+  );
+  assert.match(
+    page,
+    /<WorkspaceSelector[\s\S]*?workspaceIds=\{workspaceIds\}/,
+    "System creation must present the available workspace choices",
+  );
+  assert.match(
+    systemCreation,
+    /workspace_id:\s*workspaceId/,
+    "System creation must submit the selected claim-derived workspace",
+  );
+  assert.doesNotMatch(
     state,
-    /registryClient\.POST\(\s*"\/api\/v1\/systems"[\s\S]*?body:\s*\{\s*name:\s*systemName,\s*workspace_id:\s*defaultSystemAccessPolicy\.workspace_id,\s*\}/,
-    "onboarding should create the System through Registry with its workspace",
+    /workspace_id:\s*defaultSystemAccessPolicy\.workspace_id/,
+    "System creation must not use a hard-coded default workspace",
   );
   assert.match(
     state,
@@ -45,7 +70,9 @@ test("System onboarding persists through Registry and explains owner-grant failu
     "onboarding must not locally persist a System before Registry grants ownership",
   );
   assert.equal(
-    existsSync(join(root, "src", "components/SettingsPage/systemPreferences.ts")),
+    existsSync(
+      join(root, "src", "components/SettingsPage/systemPreferences.ts"),
+    ),
     false,
     "the localStorage-backed System source must be removed",
   );
