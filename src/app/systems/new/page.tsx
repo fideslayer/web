@@ -2,12 +2,11 @@ import { Alert, Button, Group, Select, Text, TextInput } from "@mantine/core";
 import { Badge, Paper, Stack, Title } from "@mantine/core";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useWorkspaceContext } from "../../../auth/workspace-context";
 import { useTranslation } from "../../../i18n";
 import { APP_PATHS } from "../../paths";
 import { useAppState } from "../../state";
-import { SystemCreationSuccess } from "./SystemCreationSuccess";
 import "./page.css";
 
 export function NewSystemPage() {
@@ -19,8 +18,8 @@ export function NewSystemPage() {
     workspaceIds,
   } = useWorkspaceContext();
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const [draft, setDraft] = useState({ systemName: "" });
-  const [createdSystemId, setCreatedSystemId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -30,17 +29,13 @@ export function NewSystemPage() {
     setIsSubmitting(true);
     try {
       const systemId = await createSystem(draft);
-      setCreatedSystemId(systemId);
+      void navigate(APP_PATHS.systemCreationDone(systemId));
     } catch (error_) {
       const detail = error_ instanceof Error ? error_.message : String(error_);
       setError(`${t("wf.settings.ownerGrantFailed")}: ${detail}`);
     } finally {
       setIsSubmitting(false);
     }
-  }
-
-  if (createdSystemId) {
-    return <SystemCreationSuccess systemId={createdSystemId} />;
   }
 
   return (

@@ -567,6 +567,16 @@ test("all manual System creation starts on the dedicated Systems new page", () =
     "paths should expose a stable System creation URL",
   );
   assert.match(
+    paths,
+    /systemCreationDone: \(systemId: string\) =>[\s\S]*\/systems\/new\/done\?systemId=/,
+    "paths should preserve the created System in the completion URL",
+  );
+  assert.match(
+    router,
+    /path: "systems\/new\/done"/,
+    "router should expose a dedicated System creation completion page",
+  );
+  assert.match(
     router,
     /path: "systems\/new"/,
     "router should resolve the creation page before the dynamic System route",
@@ -598,8 +608,8 @@ test("all manual System creation starts on the dedicated Systems new page", () =
   );
   assert.match(
     page,
-    /setCreatedSystemId\(systemId\)/,
-    "creation page should present a success state after persistence",
+    /navigate\(APP_PATHS\.systemCreationDone\(systemId\)\)/,
+    "creation page should navigate to the dedicated success URL after persistence",
   );
   assert.match(
     systemCreationSuccess,

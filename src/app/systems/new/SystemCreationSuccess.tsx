@@ -3,6 +3,7 @@ import { Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "../../../i18n";
 import { APP_PATHS } from "../../paths";
+import "./page.css";
 
 type SystemCreationSuccessProperties = {
   systemId: string;
