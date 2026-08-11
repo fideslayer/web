@@ -11,9 +11,6 @@ function read(path) {
 test("System onboarding persists through Registry and explains owner-grant failures", () => {
   const state = read("app/state.tsx");
   const page = read("app/systems/new/page.tsx");
-  const workspaceSelector = read(
-    "components/SettingsPage/WorkspaceSelector.tsx",
-  );
   const systemCreation = read("app/systemCreation.ts");
   const workspaceContext = read("auth/workspace-context.tsx");
   const translations = read("i18n/workflowTranslations.ts");
@@ -40,14 +37,14 @@ test("System onboarding persists through Registry and explains owner-grant failu
     "workspace choices must be derived from the token claim Auth Service verifies",
   );
   assert.match(
-    workspaceSelector,
-    /<Select[\s\S]*?data=\{workspaceIds\}/,
-    "the selector must use the project UI library with claim-derived choices",
+    page,
+    /import \{ Alert, Button, Group, Select, Text, TextInput \} from "@mantine\/core"/,
+    "onboarding controls must use the project UI library",
   );
   assert.match(
     page,
-    /<WorkspaceSelector[\s\S]*?workspaceIds=\{workspaceIds\}/,
-    "System creation must present the available workspace choices",
+    /<Select[\s\S]*?data=\{workspaceIds\}/,
+    "System creation must present claim-derived workspace choices with the UI-library selector",
   );
   assert.match(
     systemCreation,
