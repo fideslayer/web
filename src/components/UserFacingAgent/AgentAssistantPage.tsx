@@ -12,6 +12,7 @@ import "@copilotkit/react-core/v2/styles.css";
 import { screenshotMode } from "../../env";
 import { useTranslation } from "../../i18n";
 import { useAgentRuntimeAvailable } from "../../agent/agentRuntimeAvailability";
+import { AgentProductActionResults } from "./AgentProductActionResults";
 import { AgentScreenshotFixture } from "./AgentScreenshotFixture";
 import "./agent-surface.css";
 
@@ -111,6 +112,7 @@ function InteractiveAgentAssistantPage() {
         will be enabled in a later phase.
       </p>
       <div className="agent-assistant-chat">
+        <AgentProductActionResults />
         <CopilotChat agentId="default" chatView={chatView} />
       </div>
     </section>

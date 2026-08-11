@@ -1,0 +1,42 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import test from "node:test";
+
+const productCardsUrl = new URL(
+  "../src/components/UserFacingAgent/AgentProductActionResults.tsx",
+  import.meta.url,
+);
+const productModelUrl = new URL(
+  "../src/components/UserFacingAgent/agent-product-action-result-model.ts",
+  import.meta.url,
+);
+const sidebarUrl = new URL(
+  "../src/components/UserFacingAgent/UserFacingAgent.tsx",
+  import.meta.url,
+);
+const assistantPageUrl = new URL(
+  "../src/components/UserFacingAgent/AgentAssistantPage.tsx",
+  import.meta.url,
+);
+
+test("agent product action results use internal System, Run, and Evidence links", async () => {
+  const [productCards, productModel, sidebar, assistantPage] =
+    await Promise.all([
+      readFile(productCardsUrl, "utf8"),
+      readFile(productModelUrl, "utf8"),
+      readFile(sidebarUrl, "utf8"),
+      readFile(assistantPageUrl, "utf8"),
+    ]);
+
+  assert.match(productCards, /name: PRODUCT_CARD_ACTION/);
+  assert.match(
+    productCards,
+    /const PRODUCT_CARD_ACTION = "surface_product_cards"/,
+  );
+  assert.match(productModel, /APP_PATHS\.system\(id\)/);
+  assert.match(productModel, /APP_PATHS\.systemRun\(systemId, id\)/);
+  assert.match(productModel, /if \(runId\)/);
+  assert.match(productCards, /<Link[\s\S]*className="agent-product-card"/);
+  assert.match(sidebar, /<AgentProductActionResults \/>/);
+  assert.match(assistantPage, /<AgentProductActionResults \/>/);
+});
