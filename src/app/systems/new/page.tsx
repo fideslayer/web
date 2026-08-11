@@ -84,7 +84,7 @@ export function NewSystemPage() {
             />
             <Select
               data={workspaceIds}
-              description={t("wf.settings.noEnvironments")}
+              description={t("wf.settings.workspaceDescription")}
               disabled={workspacesLoading || workspaceIds.length === 0}
               label={t("wf.settings.workspace")}
               required
