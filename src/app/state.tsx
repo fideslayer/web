@@ -5,10 +5,9 @@ import { useNavigate } from "react-router-dom";
 import { loadEnvironmentPrompts } from "../components/RunSetupPage/environmentPreferences";
 import type { EnvironmentPromptDraft } from "../components/RunSetupPage/runEnvironment";
 import type { SystemCreateDraft } from "../components/SettingsPage/SystemCreateModal";
-// prettier-ignore
-import { createUserSystem, readUserSystems, writeUserSystems } from "../components/SettingsPage/systemPreferences";
-import type { UserSystemRecord } from "../components/SettingsPage/systemPreferences";
-import { useWorkspaceTransfer } from "./workspaceTransfer";
+import { registryClient } from "../generated/registry-client";
+import type { SystemRecord } from "../systems";
+import { defaultSystemAccessPolicy } from "../systemAccessTypes";
 import { useThemeMode } from "../theme";
 import {
   useFlowsQuery,
@@ -17,8 +16,10 @@ import {
 } from "./queries/flowsAndRuns";
 import {
   useSchedulesQuery,
+  useSystemsQuery,
   useValidationsQuery,
 } from "./queries/workspaceData";
+import { useWorkspaceTransfer } from "./workspaceTransfer";
 import { APP_PATHS } from "./paths";
 import type { AppState } from "./stateTypes";
 
@@ -30,13 +31,14 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const startRunMutation = useStartRunMutation();
   const validationsQuery = useValidationsQuery();
   const schedulesQuery = useSchedulesQuery();
+  const systemsQuery = useSystemsQuery();
   const flows = flowsQuery.data ?? [];
   const runs = runsQuery.data ?? [];
   const validations = validationsQuery.data ?? [];
   const schedules = schedulesQuery.data ?? [];
+  const systemRecords = systemsQuery.data ?? [];
   const [selectedSystemId, setSelectedSystemId] = useState<string | null>(null);
   const [showArchivedRuns, setShowArchivedRuns] = useState(false);
-  const [systemRecords, setSystemRecords] = useState<UserSystemRecord[]>([]);
   const [systemEnvironments, setSystemEnvironments] = useState<EnvironmentPromptDraft[]>([]);
   const [error, setError] = useState<string | null>(null); const pollingStoppedRef = useRef(false);
   const { theme, setTheme } = useThemeMode();
@@ -50,9 +52,9 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
         runsQuery.refetch(),
         schedulesQuery.refetch(),
         loadEnvironmentPrompts(),
+        systemsQuery.refetch(),
       ]);
       setSystemEnvironments(environments);
-      setSystemRecords(readUserSystems(environments));
       setError(null);
     } catch (error_) {
       setError(String(error_)); pollingStoppedRef.current = true;
@@ -81,12 +83,25 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   }, [flows, runs]);
   const createSystem = useCallback(async (draft: SystemCreateDraft) => {
     const systemName = draft.systemName.trim();
-    const saved = writeUserSystems(createUserSystem(systemRecords, systemName));
-    setSystemRecords(saved);
-    setSelectedSystemId(systemName);
-    return systemName;
-  }, [systemRecords]);
+    const { response } = await registryClient.POST("/api/v1/systems", {
+      body: {
+        name: systemName,
+        workspace_id: defaultSystemAccessPolicy.workspace_id,
+      },
+    });
+    if (!response.ok) {
+      throw new Error(`Registry returned HTTP ${String(response.status)} while creating the System.`);
+    }
+    const system = await response.json() as SystemRecord;
+    if (!system.id || !system.name) {
+      throw new Error("Registry returned an invalid persisted System.");
+    }
+    await systemsQuery.refetch();
+    setSelectedSystemId(system.id);
+    return system.id;
+  }, [systemsQuery]);
   const { exportWorkspace, importWorkspace } = useWorkspaceTransfer({
+    createSystem,
     flows,
     refresh,
     systemEnvironments,

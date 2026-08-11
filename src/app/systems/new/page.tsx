@@ -18,7 +18,8 @@ export function NewSystemPage() {
       const systemId = await createSystem(draft);
       void navigate(APP_PATHS.system(systemId));
     } catch (error_) {
-      setError(error_ instanceof Error ? error_.message : String(error_));
+      const detail = error_ instanceof Error ? error_.message : String(error_);
+      setError(`${t("wf.settings.ownerGrantFailed")}: ${detail}`);
     }
   }
 

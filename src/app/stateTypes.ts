@@ -1,7 +1,7 @@
 import type { Flow, Run, Schedule, Validation } from "../api";
 import type { EnvironmentPromptDraft } from "../components/RunSetupPage/runEnvironment";
 import type { SystemCreateDraft } from "./systemCreate";
-import type { UserSystemRecord } from "../components/SettingsPage/systemPreferences";
+import type { SystemRecord } from "../systems";
 import type { WorkspaceTransferFile } from "../workspaceTransfer";
 
 export type AppState = {
@@ -21,7 +21,7 @@ export type AppState = {
   showArchivedRuns: boolean;
   startRun: (flowId: string) => Promise<void>;
   setShowArchivedRuns: (showArchived: boolean) => void;
-  systemRecords: UserSystemRecord[];
+  systemRecords: SystemRecord[];
   systemEnvironments: EnvironmentPromptDraft[];
   setTheme: (theme: "light" | "dark") => void;
   theme: "light" | "dark";

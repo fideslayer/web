@@ -15,8 +15,8 @@ test("Flow creation selects an existing System then collects one prompt", () => 
 
   assert.match(
     form,
-    /systemRecords: UserSystemRecord\[\]/,
-    "the form should receive the existing System registry",
+    /systemRecords: SystemRecord\[\]/,
+    "the form should receive Registry-backed System records",
   );
   assert.match(
     form,
