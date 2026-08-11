@@ -693,7 +693,8 @@ test("system access management edits persisted members through the API", () => {
   const membersManager = read(
     "components/SettingsPage/SystemMembersManager.tsx",
   );
-  const surface = `${api}\n${systemCard}\n${membersManager}`;
+  const memberQueries = read("app/queries/systemMembers.ts");
+  const surface = `${api}\n${systemCard}\n${membersManager}\n${memberQueries}`;
   assert.match(
     surface,
     /SystemMembersManager/,
