@@ -1,11 +1,37 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { WorkspaceContextProvider } from "../../auth/workspace-context";
 import { EnvironmentSettings } from "./EnvironmentSettings";
 import { SettingsPage } from "./SettingsPage";
 import { SystemMembersManager } from "./SystemMembersManager";
 
+const queryClient = new QueryClient({
+  defaultOptions: { queries: { staleTime: Number.POSITIVE_INFINITY } },
+});
+queryClient.setQueryData(
+  ["workspaces"],
+  [{ id: "development", name: "Development" }],
+);
+queryClient.setQueryData(
+  ["workspace-memberships", "development"],
+  [
+    { user_id: "auth0|workspace-owner", role: "owner" },
+    { user_id: "auth0|release-manager", role: "member" },
+  ],
+);
+
 const meta = {
   title: "Components/SettingsPage",
   component: SettingsPage,
+  decorators: [
+    (Story) => (
+      <QueryClientProvider client={queryClient}>
+        <WorkspaceContextProvider fallbackWorkspaceIds={["development"]}>
+          <Story />
+        </WorkspaceContextProvider>
+      </QueryClientProvider>
+    ),
+  ],
 } satisfies Meta<typeof SettingsPage>;
 
 export default meta;

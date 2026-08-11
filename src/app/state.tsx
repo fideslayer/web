@@ -2,6 +2,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useState,
 } from "react";
@@ -19,6 +20,9 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const { selectedWorkspaceId } = useWorkspaceContext();
   const createSystemMutation = useCreateSystemMutation();
   const [selectedSystemId, setSelectedSystemId] = useState<string | null>(null);
+  useEffect(() => {
+    setSelectedSystemId(null);
+  }, [selectedWorkspaceId]);
   const { theme, setTheme } = useThemeMode();
 
   const createSystem = useCallback(

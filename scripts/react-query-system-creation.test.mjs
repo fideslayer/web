@@ -22,7 +22,7 @@ test("System creation uses a TanStack mutation and refreshes the systems cache",
   );
   assert.match(
     queries,
-    /invalidateQueries\(\{ queryKey: queryKeys\.systems \}\)/,
+    /invalidateQueries\(\{ queryKey: \["systems"\] \}\)/,
     "a created System must invalidate the persisted systems collection",
   );
   assert.match(
