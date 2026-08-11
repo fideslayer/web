@@ -1,0 +1,32 @@
+/* Component geometry uses pixel units for exact chat control sizing. */
+/* stylelint-disable unit-disallowed-list */
+
+.user-facing-agent-chat [data-testid="copilot-chat-input"] {
+  margin-top: auto;
+}
+
+.user-facing-agent-chat .copilotKitInput {
+  background: var(--panel-raised) !important;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--shadow) 24%, transparent);
+  color: var(--text);
+}
+
+.user-facing-agent-chat textarea {
+  color: var(--text);
+}
+
+.user-facing-agent-chat textarea::placeholder {
+  color: var(--muted);
+}
+
+.user-facing-agent-chat [data-testid="copilot-add-menu-button"] {
+  display: none;
+}
+
+:root[data-theme="dark"]
+  .user-facing-agent-chat
+  [data-testid="copilot-send-button"] {
+  background: var(--text);
+  color: var(--app-bg);
+}

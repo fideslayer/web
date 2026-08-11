@@ -1,35 +1,13 @@
-.agent-assistant-page {
-  display: grid;
-  grid-template-rows: auto auto auto minmax(0, 1fr);
-  gap: 8px;
-  min-height: calc(100vh - 48px);
-}
-
-.agent-assistant-page h2 {
-  margin: 0;
-}
-
-.agent-assistant-description {
-  color: var(--muted);
-  margin: 0 0 12px;
-  max-width: 720px;
-}
-
-.agent-assistant-chat {
-  min-height: 520px;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  overflow: hidden;
-  background: var(--surface);
-}
-
-.agent-assistant-chat .copilotKitChat {
-  height: 100%;
-  min-height: 520px;
-}
+/* stylelint-disable unit-disallowed-list */
 
 .agent-sidebar {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--panel) 92%, var(--primary) 8%), var(--panel));
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--panel) 92%, var(--primary) 8%),
+    var(--panel)
+  );
+  min-height: 0;
+  overflow: hidden;
   padding: 18px;
 }
 
@@ -84,4 +62,14 @@
   gap: 8px;
   justify-content: space-between;
   padding: 8px 10px;
+}
+
+.agent-screenshot-composer button {
+  background: var(--primary);
+  border: 0;
+  border-radius: 7px;
+  color: var(--on-primary);
+  font-size: 16px;
+  height: 28px;
+  width: 28px;
 }

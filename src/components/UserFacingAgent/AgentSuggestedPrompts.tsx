@@ -1,4 +1,5 @@
-import { useTranslation } from "../i18n";
+import { Button } from "@mantine/core";
+import { useTranslation } from "../../i18n";
 
 const SUGGESTED_PROMPTS = [
   "Where are my active Systems?",
@@ -38,14 +39,17 @@ export function AgentSuggestedPrompts() {
       <p>{t("agent.suggestions.prompt")}</p>
       <div className="user-facing-agent-suggestion-list">
         {SUGGESTED_PROMPTS.map((prompt) => (
-          <button
-            key={prompt}
-            type="button"
+          <Button
             className="user-facing-agent-suggestion"
+            key={prompt}
             onClick={() => sendAgentPrompt(prompt)}
+            radius="xl"
+            size="compact-xs"
+            type="button"
+            variant="default"
           >
             {prompt}
-          </button>
+          </Button>
         ))}
       </div>
     </div>

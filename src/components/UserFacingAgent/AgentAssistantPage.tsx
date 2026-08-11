@@ -1,13 +1,19 @@
+/* eslint-disable i18next/no-literal-string, max-lines */
+
 import { useEffect, useMemo, type ComponentProps } from "react";
 import { useSearchParams } from "react-router-dom";
-import { CopilotChat, CopilotChatView, UseAgentUpdate, useAgent } from "@copilotkit/react-core/v2";
+import {
+  CopilotChat,
+  CopilotChatView,
+  UseAgentUpdate,
+  useAgent,
+} from "@copilotkit/react-core/v2";
 import "@copilotkit/react-core/v2/styles.css";
-import { screenshotMode } from "../env";
-import { useTranslation } from "../i18n";
+import { screenshotMode } from "../../env";
+import { useTranslation } from "../../i18n";
+import { useAgentRuntimeAvailable } from "../../agent/agentRuntimeAvailability";
 import { AgentScreenshotFixture } from "./AgentScreenshotFixture";
-import { useAgentRuntimeAvailable } from "./agentRuntimeAvailability";
-
-/* eslint-disable i18next/no-literal-string */
+import "./agent-surface.css";
 
 type ChatViewProps = ComponentProps<typeof CopilotChatView>;
 
@@ -15,10 +21,7 @@ export function AgentAssistantPage() {
   const agentRuntimeAvailable = useAgentRuntimeAvailable();
 
   if (!agentRuntimeAvailable) return null;
-
-  if (screenshotMode) {
-    return <AgentAssistantScreenshotPage />;
-  }
+  if (screenshotMode) return <AgentAssistantScreenshotPage />;
 
   return <InteractiveAgentAssistantPage />;
 }
@@ -29,7 +32,8 @@ function AgentAssistantScreenshotPage() {
       <p className="eyebrow">FidesLayer assistant</p>
       <h2>Ask the FidesLayer agent</h2>
       <p className="agent-assistant-description">
-        Ask questions about FidesLayer. Product tools and MCP-backed actions will be enabled in a later phase.
+        Ask questions about FidesLayer. Product tools and MCP-backed actions
+        will be enabled in a later phase.
       </p>
       <div className="agent-assistant-chat">
         <AgentScreenshotFixture />
@@ -48,7 +52,12 @@ function InteractiveAgentAssistantPage() {
   });
 
   useEffect(() => {
-    if (!isOnboarding || agent.messages.some((message) => message.id === `onboarding-welcome-${agent.threadId}`)) {
+    if (
+      !isOnboarding ||
+      agent.messages.some(
+        (message) => message.id === `onboarding-welcome-${agent.threadId}`,
+      )
+    ) {
       return;
     }
 
@@ -60,9 +69,7 @@ function InteractiveAgentAssistantPage() {
   }, [agent, isOnboarding, t]);
 
   const chatView = useMemo(() => {
-    if (!isOnboarding) {
-      return undefined;
-    }
+    if (!isOnboarding) return undefined;
 
     const welcomeMessage = {
       id: `onboarding-welcome-${agent.threadId}`,
@@ -73,11 +80,15 @@ function InteractiveAgentAssistantPage() {
     return Object.assign(
       (props: ChatViewProps) => {
         const messages = props.messages ?? [];
-        const hasWelcomeMessage = messages.some((message) => message.id === welcomeMessage.id);
+        const hasWelcomeMessage = messages.some(
+          (message) => message.id === welcomeMessage.id,
+        );
         return (
           <CopilotChatView
             {...props}
-            messages={hasWelcomeMessage ? messages : [welcomeMessage, ...messages]}
+            messages={
+              hasWelcomeMessage ? messages : [welcomeMessage, ...messages]
+            }
           />
         );
       },
@@ -96,7 +107,8 @@ function InteractiveAgentAssistantPage() {
       <p className="eyebrow">FidesLayer assistant</p>
       <h2>Ask the FidesLayer agent</h2>
       <p className="agent-assistant-description">
-        Ask questions about FidesLayer. Product tools and MCP-backed actions will be enabled in a later phase.
+        Ask questions about FidesLayer. Product tools and MCP-backed actions
+        will be enabled in a later phase.
       </p>
       <div className="agent-assistant-chat">
         <CopilotChat agentId="default" chatView={chatView} />

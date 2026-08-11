@@ -1,3 +1,4 @@
+/* stylelint-disable unit-disallowed-list */
 
 .user-facing-agent-status-dot {
   background: #31b77a;
@@ -5,6 +6,16 @@
   box-shadow: 0 0 0 3px color-mix(in srgb, #31b77a 16%, transparent);
   height: 6px;
   width: 6px;
+}
+
+.user-facing-agent-status::after {
+  content: none;
+}
+
+.user-facing-agent-status {
+  background: var(--success-bg) !important;
+  border-color: var(--success-border) !important;
+  color: var(--success-text) !important;
 }
 
 .user-facing-agent-description {
@@ -29,7 +40,11 @@
 }
 
 .user-facing-agent-chat::before {
-  background: linear-gradient(90deg, var(--primary), color-mix(in srgb, var(--primary) 20%, transparent));
+  background: linear-gradient(
+    90deg,
+    var(--primary),
+    color-mix(in srgb, var(--primary) 20%, transparent)
+  );
   content: "";
   height: 2px;
   inset: 0 0 auto;
