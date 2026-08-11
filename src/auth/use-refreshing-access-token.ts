@@ -1,12 +1,13 @@
+import type { GetTokenSilentlyOptions } from "@auth0/auth0-react";
 import { useEffect, useState } from "react";
 import { setAccessTokenProvider } from "../api";
+import { accessTokenOptions } from "./access-token-options/access-token-options";
 
 const refreshIntervalMs = 10 * 60 * 1000;
 
-type GetAccessToken = () => Promise<string>;
+type GetAccessToken = (options?: GetTokenSilentlyOptions) => Promise<string>;
 type TokenResult =
-  | { error: Error; token: null }
-  | { error: null; token: string };
+  { error: Error; token: null } | { error: null; token: string };
 
 interface TokenState {
   error: Error | null;
@@ -16,6 +17,7 @@ interface TokenState {
 export function useRefreshingAccessToken(
   enabled: boolean,
   getAccessTokenSilently: GetAccessToken,
+  audience: string | undefined,
 ): TokenState {
   const [state, setState] = useState<TokenState>({ error: null, token: null });
 
@@ -28,7 +30,7 @@ export function useRefreshingAccessToken(
       setAccessTokenProvider(null);
     };
     const refreshToken = async (): Promise<void> => {
-      const result = await requestAccessToken(getAccessTokenSilently);
+      const result = await requestAccessToken(getAccessTokenSilently, audience);
       if (cancelled) return;
       if (result.error) {
         setAccessTokenProvider(null);
@@ -36,8 +38,12 @@ export function useRefreshingAccessToken(
         return;
       }
       setState(result);
-      setAccessTokenProvider(getAccessTokenSilently);
-      refreshTimer = setTimeout(() => { void refreshToken(); }, refreshIntervalMs);
+      setAccessTokenProvider(async () =>
+        getAccessTokenSilently(accessTokenOptions(audience)),
+      );
+      refreshTimer = setTimeout(() => {
+        void refreshToken();
+      }, refreshIntervalMs);
     };
 
     if (enabled) void refreshToken();
@@ -48,17 +54,26 @@ export function useRefreshingAccessToken(
       if (refreshTimer) clearTimeout(refreshTimer);
       setAccessTokenProvider(null);
     };
-  }, [enabled, getAccessTokenSilently]);
+  }, [audience, enabled, getAccessTokenSilently]);
 
   return state;
 }
 
-async function requestAccessToken(getAccessToken: GetAccessToken): Promise<TokenResult> {
+async function requestAccessToken(
+  getAccessToken: GetAccessToken,
+  audience: string | undefined,
+): Promise<TokenResult> {
   try {
-    return { error: null, token: await getAccessToken() };
+    return {
+      error: null,
+      token: await getAccessToken(accessTokenOptions(audience)),
+    };
   } catch (error) {
     return {
-      error: error instanceof Error ? error : new Error("Access token acquisition failed"),
+      error:
+        error instanceof Error
+          ? error
+          : new Error("Access token acquisition failed"),
       token: null,
     };
   }

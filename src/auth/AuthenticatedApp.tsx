@@ -9,6 +9,8 @@ import { SessionExpiredScreen } from "../components/SessionExpiredScreen/Session
 import { AuthSessionProvider } from "./auth-session-context";
 import { AuthScreen } from "./AuthScreen";
 import { UniversalEmailSignIn } from "./UniversalEmailSignIn";
+import { accessTokenOptions } from "./access-token-options/access-token-options";
+import { auth0Config } from "./authConfig";
 import { WorkspaceContextProvider } from "./workspace-context";
 import { useRefreshingAccessToken } from "./use-refreshing-access-token";
 
@@ -32,6 +34,7 @@ export function AuthenticatedApp() {
   const { error: tokenError, token: agentToken } = useRefreshingAccessToken(
     isAuthenticated,
     getAccessTokenSilently,
+    auth0Config?.audience,
   );
 
   useEffect(() => {
@@ -41,13 +44,15 @@ export function AuthenticatedApp() {
       return;
     }
 
-    const provider = async () => getAccessTokenSilently();
+    const provider = async () =>
+      getAccessTokenSilently(accessTokenOptions(auth0Config?.audience));
     setAccessTokenProvider(provider);
     setRegistryAccessTokenProvider(provider);
   }, [getAccessTokenSilently, isAuthenticated]);
 
   const getWorkspaceAccessToken = useCallback(
-    async () => getAccessTokenSilently(),
+    async () =>
+      getAccessTokenSilently(accessTokenOptions(auth0Config?.audience)),
     [getAccessTokenSilently],
   );
   const handleSessionExpired = useCallback(() => {
