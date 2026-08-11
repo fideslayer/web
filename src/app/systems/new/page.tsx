@@ -16,6 +16,7 @@ export function NewSystemPage() {
     selectedWorkspaceId,
     setSelectedWorkspaceId,
     workspaceIds,
+    workspaces,
   } = useWorkspaceContext();
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -83,7 +84,10 @@ export function NewSystemPage() {
               }
             />
             <Select
-              data={workspaceIds}
+              data={workspaces.map(({ id, name }) => ({
+                value: id,
+                label: name,
+              }))}
               description={t("wf.settings.workspaceDescription")}
               disabled={workspacesLoading || workspaceIds.length === 0}
               label={t("wf.settings.workspace")}

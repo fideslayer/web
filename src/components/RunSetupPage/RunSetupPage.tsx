@@ -16,7 +16,7 @@ import {
 } from "./runSetup";
 import { buildValidationContext } from "./runSetupValidation";
 import type { RunSetupState } from "./runSetup";
-import { loadEnvironmentPrompts } from "./environmentPreferences";
+import { useEnvironmentPromptsQuery } from "../../app/queries/systems";
 import { clampStep, setupReadiness, setupSteps } from "./runSetupSteps";
 import "./run-setup.css";
 import { useTranslation } from "../../i18n";
@@ -32,6 +32,8 @@ export function RunSetupPage({
 }: RunSetupPageProps) {
   const { t } = useTranslation();
   const startValidationRunsMutation = useStartValidationRunsMutation();
+  // screenshot-policy: nonvisual-query-rewire
+  const environmentPromptsQuery = useEnvironmentPromptsQuery();
   const [state, setState] = useState<RunSetupState>(() => ({
     ...(initialState ?? createInitialRunSetup()),
     selectedReportIds: initialReportIds,
@@ -52,23 +54,15 @@ export function RunSetupPage({
   }, [steps.length]);
 
   useEffect(() => {
-    if (initialState) return;
-    let active = true;
-    loadEnvironmentPrompts()
-      .then((environments) => {
-        if (active)
-          setState((current) => ({
-            ...current,
-            selectedSystemName: systemName(environments[0]),
-            selectedEnvironment: environments[0]?.id ?? "",
-            environments,
-          }));
-      })
-      .catch(() => undefined);
-    return () => {
-      active = false;
-    };
-  }, [initialState]);
+    if (initialState || !environmentPromptsQuery.data) return;
+    const environments = environmentPromptsQuery.data;
+    setState((current) => ({
+      ...current,
+      selectedSystemName: systemName(environments[0]),
+      selectedEnvironment: environments[0]?.id ?? "",
+      environments,
+    }));
+  }, [environmentPromptsQuery.data, initialState]);
 
   const update = (patch: Partial<RunSetupState>) =>
     setState((current) => ({ ...current, ...patch }));

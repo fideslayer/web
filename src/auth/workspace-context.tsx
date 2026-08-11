@@ -1,13 +1,16 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
+import { listWorkspaces } from "../generated/auth-service-client";
+import type { components } from "../generated/auth-service";
 
-const workspaceClaim = "https://fideslayer.com/workspace_ids";
+type Workspace = components["schemas"]["Workspace"];
 
 type WorkspaceContextValue = {
   isLoading: boolean;
   selectedWorkspaceId: string | null;
   setSelectedWorkspaceId: (workspaceId: string) => void;
   workspaceIds: string[];
+  workspaces: Workspace[];
 };
 
 const WorkspaceContext = createContext<WorkspaceContextValue | null>(null);
@@ -16,56 +19,88 @@ type WorkspaceContextProviderProps = {
   children: ReactNode;
   fallbackWorkspaceIds?: string[];
   getAccessToken?: () => Promise<string>;
+  fallbackWorkspaces?: Workspace[];
 };
 
 export function WorkspaceContextProvider({
   children,
-  fallbackWorkspaceIds = [],
+  fallbackWorkspaceIds,
   getAccessToken,
+  fallbackWorkspaces: providedFallbackWorkspaces,
 }: WorkspaceContextProviderProps) {
-  const [workspaceIds, setWorkspaceIds] = useState(fallbackWorkspaceIds);
-  const [selectedWorkspaceId, setSelectedWorkspaceId] = useState<string | null>(
-    fallbackWorkspaceIds[0] ?? null,
+  const fallbackWorkspaces = useMemo(
+    () =>
+      providedFallbackWorkspaces ??
+      fallbackWorkspaceIds?.map((id) => ({
+        archived_at: null,
+        created_at: "",
+        created_by: "development",
+        id,
+        name: id,
+        updated_at: "",
+      })) ??
+      null,
+    [fallbackWorkspaceIds, providedFallbackWorkspaces],
   );
-  const [isLoading, setIsLoading] = useState(Boolean(getAccessToken));
+  const [workspaces, setWorkspaces] = useState<Workspace[]>(
+    fallbackWorkspaces ?? [],
+  );
+  const [selectedWorkspaceId, setSelectedWorkspaceId] = useState<string | null>(
+    fallbackWorkspaces?.[0]?.id ?? null,
+  );
+  const [isLoading, setIsLoading] = useState(!fallbackWorkspaces);
 
   useEffect(() => {
-    if (!getAccessToken) return;
+    if (fallbackWorkspaces) return;
     let active = true;
-    void getAccessToken()
-      .then((token) => {
+
+    const workspaceRequest = getAccessToken
+      ? getAccessToken().then(listWorkspaces)
+      : listWorkspaces();
+
+    void workspaceRequest
+      .then((nextWorkspaces) => {
         if (!active) return;
-        const ids = workspaceIdsFromAccessToken(token);
-        setWorkspaceIds(ids);
+        setWorkspaces(nextWorkspaces);
         setSelectedWorkspaceId((current) =>
-          current && ids.includes(current) ? current : (ids[0] ?? null),
+          current && nextWorkspaces.some(({ id }) => id === current)
+            ? current
+            : (nextWorkspaces[0]?.id ?? null),
         );
       })
       .catch(() => {
         if (active) {
-          setWorkspaceIds([]);
+          setWorkspaces([]);
           setSelectedWorkspaceId(null);
         }
       })
       .finally(() => {
         if (active) setIsLoading(false);
       });
+
     return () => {
       active = false;
     };
-  }, [getAccessToken]);
+  }, [fallbackWorkspaces, getAccessToken]);
+
+  const workspaceIds = useMemo(
+    () => workspaces.map(({ id }) => id),
+    [workspaces],
+  );
 
   const value = useMemo<WorkspaceContextValue>(
     () => ({
       isLoading,
       selectedWorkspaceId,
       setSelectedWorkspaceId: (workspaceId) => {
-        if (workspaceIds.includes(workspaceId))
+        if (workspaceIds.includes(workspaceId)) {
           setSelectedWorkspaceId(workspaceId);
+        }
       },
       workspaceIds,
+      workspaces,
     }),
-    [isLoading, selectedWorkspaceId, workspaceIds],
+    [isLoading, selectedWorkspaceId, workspaceIds, workspaces],
   );
 
   return (
@@ -77,47 +112,10 @@ export function WorkspaceContextProvider({
 
 export function useWorkspaceContext() {
   const value = useContext(WorkspaceContext);
-  if (!value)
+  if (!value) {
     throw new Error(
       "useWorkspaceContext must be used inside WorkspaceContextProvider",
     );
-  return value;
-}
-
-function workspaceIdsFromAccessToken(token: string) {
-  try {
-    const payload = token.split(".")[1];
-    if (!payload) return [];
-    const decoded = JSON.parse(base64UrlDecode(payload)) as Record<
-      string,
-      unknown
-    >;
-    const workspaces = decoded[workspaceClaim];
-    if (!Array.isArray(workspaces)) return [];
-    return [
-      ...new Set(
-        workspaces.filter(
-          (value): value is string =>
-            typeof value === "string" && value.trim().length > 0,
-        ),
-      ),
-    ];
-  } catch {
-    return [];
   }
-}
-
-function base64UrlDecode(value: string) {
-  const normalized = value.replaceAll("-", "+").replaceAll("_", "/");
-  const padded = normalized.padEnd(Math.ceil(normalized.length / 4) * 4, "=");
-  return decodeURIComponent(
-    globalThis
-      .atob(padded)
-      .split("")
-      .map(
-        (character) =>
-          `%${character.charCodeAt(0).toString(16).padStart(2, "0")}`,
-      )
-      .join(""),
-  );
+  return value;
 }
