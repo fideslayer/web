@@ -6,7 +6,8 @@ const optionalRelativeOrHttpUrl = z
   .string()
   .trim()
   .refine(
-    (value) => value.startsWith("/") || z.string().url().safeParse(value).success,
+    (value) =>
+      value.startsWith("/") || z.string().url().safeParse(value).success,
     "must be a relative path or absolute URL",
   )
   .optional();
@@ -26,23 +27,28 @@ const publicEnvSchema = z.object({
   VITE_SCREENSHOT_MODE: z.enum(["true", "false"]).optional(),
 });
 
-const clientEnvSchema = publicEnvSchema.superRefine((env, context) => {
-  if (env.VITE_DEV_AUTH_BYPASS === "true") return;
+const requiredText = z.string().trim().min(1);
 
-  for (const key of [
-    "VITE_AUTH0_DOMAIN",
-    "VITE_AUTH0_CLIENT_ID",
-    "VITE_AUTH0_AUDIENCE",
-  ] as const) {
-    if (!env[key]) {
-      context.addIssue({
-        code: z.ZodIssueCode.custom,
-        message: "is required unless VITE_DEV_AUTH_BYPASS=true",
-        path: [key],
-      });
-    }
-  }
-});
+const clientEnvSchema = z.preprocess(
+  (raw) => {
+    if (!raw || typeof raw !== "object") return raw;
+
+    const env = raw as Record<string, unknown>;
+    return {
+      ...env,
+      VITE_DEV_AUTH_BYPASS: env.VITE_DEV_AUTH_BYPASS ?? "false",
+    };
+  },
+  z.discriminatedUnion("VITE_DEV_AUTH_BYPASS", [
+    publicEnvSchema.extend({ VITE_DEV_AUTH_BYPASS: z.literal("true") }),
+    publicEnvSchema.extend({
+      VITE_AUTH0_AUDIENCE: requiredText,
+      VITE_AUTH0_CLIENT_ID: requiredText,
+      VITE_AUTH0_DOMAIN: requiredText,
+      VITE_DEV_AUTH_BYPASS: z.literal("false"),
+    }),
+  ]),
+);
 
 type ClientEnv = z.infer<typeof publicEnvSchema>;
 
@@ -50,6 +56,8 @@ export function parseClientEnv(raw: Record<string, string | undefined>) {
   return clientEnvSchema.safeParse(raw);
 }
 
-export function normalizeClientEnv(raw: Record<string, string | undefined>): ClientEnv {
+export function normalizeClientEnv(
+  raw: Record<string, string | undefined>,
+): ClientEnv {
   return publicEnvSchema.parse(raw);
 }

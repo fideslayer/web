@@ -10,7 +10,15 @@ async function source(path) {
 }
 
 test("client environment variables are validated through a central Zod schema", async () => {
-  const [packageJson, env, schema, authConfig, observability, agentRuntime, agentPage] = await Promise.all([
+  const [
+    packageJson,
+    env,
+    schema,
+    authConfig,
+    observability,
+    agentRuntime,
+    agentPage,
+  ] = await Promise.all([
     source("package.json"),
     source("src/env.ts"),
     source("src/env.schema.ts"),
@@ -29,6 +37,8 @@ test("client environment variables are validated through a central Zod schema", 
   assert.match(schema, /VITE_AUTH0_AUDIENCE/);
   assert.match(schema, /VITE_DEV_AUTH_BYPASS/);
   assert.match(schema, /safeParse/);
+  assert.match(schema, /discriminatedUnion/);
+  assert.doesNotMatch(schema, /superRefine|context\.addIssue/);
   assert.match(env, /normalizeClientEnv/);
   assert.match(authConfig, /from\s+["']\.\.\/env["']/);
   assert.match(observability, /from\s+["']\.\/env["']/);

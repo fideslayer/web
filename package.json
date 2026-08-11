@@ -23,6 +23,7 @@
     "screenshots:components:validate": "pnpm screenshots:components && pnpm screenshots:components:check && pnpm screenshots:components:coverage",
     "screenshots:routes": "node scripts/route-screenshots.mjs",
     "test": "node --test scripts/*.test.mjs",
+    "test:env": "node --import tsx --test scripts/env-schema.test.mjs",
     "test:wcag": "node scripts/route-screenshots.mjs --a11y",
     "test:routes": "tsx --test scripts/app-routing-structure.test.mjs scripts/flow-creation-contract.test.mjs scripts/breadcrumbs.spec.ts",
     "test:auth0": "node --test scripts/auth0-integration.test.mjs",
