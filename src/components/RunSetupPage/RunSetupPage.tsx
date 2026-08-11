@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { api } from "../../api";
+import { useStartValidationRunsMutation } from "../../app/queries/schedulesAndValidations";
 import type { Flow, WorkspaceReport } from "../../api";
 import { PreRunPreview } from "./PreRunPreview";
 import { SetupStepper, WizardControls } from "./RunSetupControls";
@@ -31,6 +31,7 @@ export function RunSetupPage({
   onStarted,
 }: RunSetupPageProps) {
   const { t } = useTranslation();
+  const startValidationRunsMutation = useStartValidationRunsMutation();
   const [state, setState] = useState<RunSetupState>(() => ({
     ...(initialState ?? createInitialRunSetup()),
     selectedReportIds: initialReportIds,
@@ -77,7 +78,7 @@ export function RunSetupPage({
     try {
       const validation = validateRunSetup(state);
       if (validation) throw new Error(validation);
-      const result = await api.startValidationRuns({
+      const result = await startValidationRunsMutation.mutateAsync({
         change_context: buildValidationContext(state),
         environment_key: selectedEnvironmentKey(state),
         flow_ids: state.selectedExistingFlowIds,
