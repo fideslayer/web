@@ -16,6 +16,7 @@ import { SchedulesPage } from "./systems/[systemId]/schedules/page";
 import { SettingsPageRoute } from "./settings/page";
 import { SystemPage } from "./systems/[systemId]/page";
 import { NewSystemPage } from "./systems/new/page";
+import { SystemCreationDonePage } from "./systems/new/done/page";
 import { UserSettingsPageRoute } from "./user-settings/page";
 
 const AgentAssistantPage = lazy(async () => {
@@ -29,6 +30,7 @@ export const router = createBrowserRouter([
     element: <AppLayout />,
     children: [
       { index: true, element: <HomePage /> },
+      { path: "systems/new/done", element: <SystemCreationDonePage /> },
       { path: "systems/new", element: <NewSystemPage /> },
       { path: "systems/:systemId/flows", element: <HomePage /> },
       { path: "systems/:systemId/schedules", element: <SchedulesPage /> },

@@ -1,6 +1,8 @@
 export const APP_PATHS = {
   home: "/",
   newSystem: "/systems/new",
+  systemCreationDone: (systemId: string) =>
+    `/systems/new/done?systemId=${encodeURIComponent(systemId)}`,
   newFlow: "/flows/new",
   newRun: "/runs/new",
   reports: "/reports",
