@@ -29,6 +29,14 @@ test("client environment variables are validated through a central Zod schema", 
   ]);
 
   assert.match(packageJson, /"test":\s*"node --test scripts\/\*\.test\.mjs"/);
+  assert.match(
+    packageJson,
+    /"test:env":\s*"VITE_DEV_AUTH_BYPASS=true vitest run src\/env\.schema\.spec\.ts"/,
+  );
+  assert.match(
+    packageJson,
+    /"test:run":\s*"VITE_DEV_AUTH_BYPASS=true vitest run --dir src"/,
+  );
   assert.match(packageJson, /"zod"/);
   assert.match(schema, /import\s+\{\s*z\s*\}\s+from\s+["']zod["']/);
   assert.match(schema, /clientEnvSchema/);
@@ -37,6 +45,8 @@ test("client environment variables are validated through a central Zod schema", 
   assert.match(schema, /VITE_AUTH0_AUDIENCE/);
   assert.match(schema, /VITE_DEV_AUTH_BYPASS/);
   assert.match(schema, /safeParse/);
+  assert.match(schema, /discriminatedUnion/);
+  assert.doesNotMatch(schema, /superRefine|context\.addIssue/);
   assert.match(env, /normalizeClientEnv/);
   assert.match(authConfig, /from\s+["']\.\.\/env["']/);
   assert.match(observability, /from\s+["']\.\/env["']/);
