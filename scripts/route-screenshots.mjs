@@ -18,6 +18,10 @@ const routes = [
   { path: "/", output: "src/app/screenshots/home.png" },
   { path: "/flows/new", output: "src/app/flows/new/screenshots/default.png" },
   {
+    path: "/systems/new",
+    output: "src/app/systems/new/screenshots/default.png",
+  },
+  {
     path: "/systems/demo-system",
     output: "src/app/systems/[systemId]/screenshots/default.png",
   },
@@ -128,6 +132,7 @@ const fixtures = {
     },
   ],
   workspaceReports: [],
+  systems: [],
   environmentSettings: {
     environments: {
       staging: {
@@ -157,10 +162,12 @@ async function startMockServer() {
       };
     else if (path === "/flows") body = fixtures.flows;
     else if (path === "/runs") body = fixtures.runs;
-    else if (path.match(/^\/workspaces\/[^/]+\/reports$/)) body = fixtures.workspaceReports;
+    else if (path.match(/^\/workspaces\/[^/]+\/reports$/))
+      body = fixtures.workspaceReports;
     else if (path === "/validations") body = fixtures.validations;
     else if (path === "/schedules" || path === "/systems/demo-system/schedules")
       body = fixtures.schedules;
+    else if (path === "/systems") body = fixtures.systems;
     else if (path === "/settings/environments")
       body = fixtures.environmentSettings;
     else if (path.match(/^\/systems\/[^/]+\/members$/)) body = [];

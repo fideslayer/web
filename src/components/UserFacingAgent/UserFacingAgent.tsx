@@ -8,7 +8,7 @@ import { UserFacingAgentShell } from "./UserFacingAgentShell";
 export function UserFacingAgent() {
   return (
     <UserFacingAgentShell>
-      <AgentProductActionResults />
+      {!screenshotMode ? <AgentProductActionResults /> : null}
       {screenshotMode ? (
         <AgentScreenshotFixture />
       ) : (
