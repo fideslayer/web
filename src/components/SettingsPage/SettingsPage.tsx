@@ -1,5 +1,4 @@
 import "./settings-page.css";
-import { WorkspaceMembershipManager } from "./WorkspaceMembershipManager";
 import { useTranslation } from "../../i18n";
 
 export function SettingsPage() {
@@ -10,9 +9,6 @@ export function SettingsPage() {
         <p className="eyebrow">{t("ui.settings.workspaceEyebrow")}</p>
         <h2 id="settings-title">{t("ui.settings.workspaceTitle")}</h2>
         <p className="muted">{t("ui.settings.workspaceDescription")}</p>
-      </div>
-      <div className="settings-card">
-        <WorkspaceMembershipManager />
       </div>
       <div className="settings-card settings-link-card">
         <div>
