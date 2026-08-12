@@ -107,9 +107,6 @@
   "lint-staged": {
     "*.{js,mjs,ts,tsx,jsx}": [
       "eslint"
-    ],
-    "*.css": [
-      "stylelint"
     ]
   }
 }
