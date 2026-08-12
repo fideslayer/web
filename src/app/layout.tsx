@@ -3,7 +3,9 @@ import placeholderIconUrl from "../assets/logos/fideslayer-placeholder.svg";
 import { ResizableAgentSidebar } from "../agent/resizable-agent-sidebar";
 import { useAgentRuntimeAvailable } from "../agent/agentRuntimeAvailability";
 import { useTranslation } from "../i18n";
+import { WorkspaceUrlSynchronizer } from "../auth/WorkspaceUrlSynchronizer";
 import { useWorkspaceContext } from "../auth/workspace-context";
+import { workspaceUrlSegment } from "../auth/workspace-url";
 import { WorkspaceSwitcher } from "../components/WorkspaceSwitcher/WorkspaceSwitcher";
 import { CreateMenu } from "../components/CreateMenu/CreateMenu";
 import { ProfileMenu } from "../components/ProfileMenu/ProfileMenu";
@@ -13,10 +15,13 @@ import { NavbarBreadcrumbs } from "./NavbarBreadcrumbs";
 export function AppLayout() {
   return (
     <AppStateProvider>
+      {/* screenshot-policy: nonvisual-query-rewire */}
+      <WorkspaceUrlSynchronizer />
       <AppShell />
     </AppStateProvider>
   );
 }
+
 function AppShell() {
   const {
     exportWorkspace,
@@ -92,9 +97,12 @@ function AppShell() {
           selectedWorkspaceId={selectedWorkspaceId}
           workspaces={workspaces}
           onSelect={(workspaceId) => {
+            const workspace = workspaces.find(({ id }) => id === workspaceId);
+            if (!workspace) return;
+
             setSelectedWorkspaceId(workspaceId);
             setSelectedSystemId(null);
-            void navigate(APP_PATHS.home);
+            void navigate(`/${workspaceUrlSegment(workspace.name)}`);
           }}
         />
         <CreateMenu

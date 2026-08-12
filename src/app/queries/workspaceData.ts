@@ -1,5 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useParams } from "react-router-dom";
 import { useWorkspaceContext } from "../../auth/workspace-context";
+import { workspaceUrlSegment } from "../../auth/workspace-url";
 import { api } from "../../api";
 import { workspaceApi } from "../../apiWorkspace";
 import { registryClient } from "../../generated/registry-client";
@@ -11,8 +13,13 @@ const queryKeys = {
 };
 
 export function useSystemsQuery() {
-  const { selectedWorkspaceId } = useWorkspaceContext();
-  const workspaceId = selectedWorkspaceId ?? "";
+  const { workspaceName } = useParams();
+  const { selectedWorkspaceId, workspaces } = useWorkspaceContext();
+  const workspaceId = workspaceName
+    ? (workspaces.find(
+        ({ name }) => workspaceUrlSegment(name) === workspaceName,
+      )?.id ?? "")
+    : (selectedWorkspaceId ?? "");
   return useQuery({
     queryKey: queryKeys.systems(workspaceId),
     queryFn: () => workspaceApi.listSystems(workspaceId),
