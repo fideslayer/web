@@ -89,7 +89,7 @@ test("scheduling is scoped to the selected System instead of global navigation",
   const layout = read("app/layout.tsx");
   const settingsPage = read("components/SettingsPage/SettingsPage.tsx");
   const schedulesPage = read("app/systems/[systemId]/schedules/page.tsx");
-  const i18n = read("i18n/translations.ts");
+  const i18n = read("i18n/translation.ts");
   const surface = `${paths}\n${layout}\n${settingsPage}\n${schedulesPage}\n${i18n}`;
   assert.match(
     paths,
@@ -555,13 +555,40 @@ test("all manual System creation starts on the dedicated Systems new page", () =
     "components/SystemOverviewDashboard/SystemOverviewDashboard.tsx",
   );
   const page = read("app/systems/new/page.tsx");
+  const systemCreationSuccess = read(
+    "app/systems/new/SystemCreationSuccess.tsx",
+  );
   const state = read("app/state.tsx");
+  const routeScreenshots = readFileSync(
+    join(root, "scripts/route-screenshots.mjs"),
+    "utf8",
+  );
   const surface = `${paths}\n${router}\n${layout}\n${onboarding}\n${dashboard}\n${page}`;
 
   assert.match(
     paths,
     /newSystem: "\/systems\/new"/,
     "paths should expose a stable System creation URL",
+  );
+  assert.match(
+    paths,
+    /systemCreationDone: \(systemId: string\) =>[\s\S]*\/systems\/new\/done\?systemId=/,
+    "paths should preserve the created System in the completion URL",
+  );
+  assert.match(
+    router,
+    /path: "systems\/new\/done"/,
+    "router should expose a dedicated System creation completion page",
+  );
+  assert.match(
+    routeScreenshots,
+    /path: "\/systems\/new\/done\?systemId=demo-system"/,
+    "route screenshots should capture the System creation completion page",
+  );
+  assert.match(
+    routeScreenshots,
+    /output: "src\/app\/systems\/new\/done\/screenshots\/default\.png"/,
+    "the completion screenshot should live with its dedicated route",
   );
   assert.match(
     router,
@@ -591,12 +618,22 @@ test("all manual System creation starts on the dedicated Systems new page", () =
   assert.match(
     page,
     /createSystem\(draft\)/,
-    "creation page should persist the System before navigation",
+    "creation page should persist the System before presenting next steps",
   );
   assert.match(
     page,
-    /APP_PATHS\.system\(systemId\)/,
-    "creation page should open the new System after persistence",
+    /navigate\(APP_PATHS\.systemCreationDone\(systemId\)\)/,
+    "creation page should navigate to the dedicated success URL after persistence",
+  );
+  assert.match(
+    systemCreationSuccess,
+    /APP_PATHS\.systemEnvironments\(systemId\)/,
+    "the success state should offer environment creation for the new System",
+  );
+  assert.match(
+    systemCreationSuccess,
+    /APP_PATHS\.newFlow/,
+    "the success state should offer Flow configuration",
   );
   assert.match(
     layout,
@@ -1192,7 +1229,7 @@ test("release review summarizes a run set for the human decision owner", () => {
   const paths = read("app/paths.ts");
   const router = read("app/router.tsx");
   const layout = read("app/layout.tsx");
-  const i18n = read("i18n/translations.ts");
+  const i18n = read("i18n/translation.ts");
   const releaseReview = read("components/ReleaseReview/ReleaseReview.tsx");
   const synthesisCard = read(
     "components/ReleaseReview/ReleaseSynthesisCard.tsx",

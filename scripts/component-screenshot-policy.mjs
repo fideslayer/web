@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 import { execFileSync } from "node:child_process";
 import { dirname, resolve } from "node:path";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { format } from "prettier";
 
 const scriptPath = fileURLToPath(import.meta.url);
 const webRoot = resolve(dirname(scriptPath), "..");
@@ -89,7 +90,8 @@ function isSourceRewireOnly(baseRef, path) {
   if (
     isTranslationOnlyRewire(changedLines) ||
     isNonVisualQueryRewire(changedLines)
-  ) return true;
+  )
+    return true;
   return (
     changedLines.length > 0 &&
     changedLines.every((line) => {
@@ -107,6 +109,22 @@ function isSourceRewireOnly(baseRef, path) {
       );
     })
   );
+}
+
+async function isPrettierOnly(baseRef, path) {
+  if (!/\.(css|tsx?|jsx?)$/.test(path)) return false;
+  try {
+    const baseSource = execFileSync("git", ["show", `${baseRef}:${path}`], {
+      cwd: repoRoot,
+      encoding: "utf8",
+    });
+    const formattedBaseSource = await format(baseSource, { filepath: path });
+    return (
+      readFileSync(resolve(repoRoot, path), "utf8") === formattedBaseSource
+    );
+  } catch {
+    return false;
+  }
 }
 
 export function evaluateScreenshotPolicy(paths) {
@@ -150,7 +168,7 @@ export function evaluateScreenshotPolicy(paths) {
   };
 }
 
-function readChangedPaths(baseRef) {
+async function readChangedPaths(baseRef) {
   const output = execFileSync(
     "git",
     ["diff", "--name-status", `${baseRef}...HEAD`],
@@ -159,7 +177,7 @@ function readChangedPaths(baseRef) {
       encoding: "utf8",
     },
   );
-  return output
+  const changedPaths = output
     .split("\n")
     .filter(Boolean)
     .map((line) => {
@@ -170,9 +188,16 @@ function readChangedPaths(baseRef) {
     .filter(
       ({ status, path }) =>
         status !== "D" && existsSync(resolve(repoRoot, path)),
+    );
+  return (
+    await Promise.all(
+      changedPaths.map(async ({ path }) => {
+        if (isSourceRewireOnly(baseRef, path)) return null;
+        if (await isPrettierOnly(baseRef, path)) return null;
+        return path;
+      }),
     )
-    .filter(({ path }) => !isSourceRewireOnly(baseRef, path))
-    .map(({ path }) => path);
+  ).filter(Boolean);
 }
 
 function parseBaseRef(args) {
@@ -205,9 +230,9 @@ function printFailure(result) {
   console.error("Run: pnpm screenshots:components");
 }
 
-function main() {
+async function main() {
   const baseRef = parseBaseRef(process.argv.slice(2));
-  const result = evaluateScreenshotPolicy(readChangedPaths(baseRef));
+  const result = evaluateScreenshotPolicy(await readChangedPaths(baseRef));
   if (!result.ok) {
     printFailure(result);
     process.exitCode = 1;
@@ -219,5 +244,8 @@ function main() {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  main();
+  main().catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+  });
 }

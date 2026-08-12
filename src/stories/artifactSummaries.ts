@@ -35,7 +35,9 @@ export const readyArtifactSummary: EvidenceArtifactSummary[] = [
   },
 ];
 
-export function partialArtifactSummary(reason: string): EvidenceArtifactSummary[] {
+export function partialArtifactSummary(
+  reason: string,
+): EvidenceArtifactSummary[] {
   return [
     readyArtifactSummary[0],
     readyArtifactSummary[1],

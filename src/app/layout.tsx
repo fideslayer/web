@@ -3,12 +3,13 @@ import placeholderIconUrl from "../assets/logos/fideslayer-placeholder.svg";
 import { ResizableAgentSidebar } from "../agent/resizable-agent-sidebar";
 import { useAgentRuntimeAvailable } from "../agent/agentRuntimeAvailability";
 import { useTranslation } from "../i18n";
+import { useWorkspaceContext } from "../auth/workspace-context";
+import { WorkspaceSwitcher } from "../components/WorkspaceSwitcher/WorkspaceSwitcher";
 import { CreateMenu } from "../components/CreateMenu/CreateMenu";
 import { ProfileMenu } from "../components/ProfileMenu/ProfileMenu";
 import { AppStateProvider, useAppState } from "./state";
 import { APP_PATHS } from "./paths";
 import { NavbarBreadcrumbs } from "./NavbarBreadcrumbs";
-
 export function AppLayout() {
   return (
     <AppStateProvider>
@@ -16,7 +17,6 @@ export function AppLayout() {
     </AppStateProvider>
   );
 }
-
 function AppShell() {
   const {
     exportWorkspace,
@@ -24,8 +24,13 @@ function AppShell() {
     selectedSystemId,
     setSelectedSystemId,
   } = useAppState();
+  const {
+    isLoading: workspacesLoading,
+    selectedWorkspaceId,
+    setSelectedWorkspaceId,
+    workspaces,
+  } = useWorkspaceContext();
   const navigate = useNavigate();
-
   const systemPathMatch = useMatch("/systems/:systemId");
   const systemNestedMatch = useMatch("/systems/:systemId/*");
   const isNewSystemPage = Boolean(useMatch(APP_PATHS.newSystem));
@@ -104,6 +109,17 @@ function AppShell() {
             {t("app.layout.confidenceSpeedometer")}
           </Link>
         </div>
+        <WorkspaceSwitcher
+          isLoading={workspacesLoading}
+          label={t("app.layout.workspace")}
+          selectedWorkspaceId={selectedWorkspaceId}
+          workspaces={workspaces}
+          onSelect={(workspaceId) => {
+            setSelectedWorkspaceId(workspaceId);
+            setSelectedSystemId(null);
+            void navigate(APP_PATHS.home);
+          }}
+        />
         <CreateMenu
           exportWorkspace={exportWorkspace}
           importWorkspace={importWorkspace}

@@ -31,7 +31,8 @@ function formatDateTime(value: string | null) {
 function formatDuration(startedAt: string, finishedAt: string | null) {
   const started = Date.parse(startedAt);
   const finished = finishedAt ? Date.parse(finishedAt) : Date.now();
-  if (!isFinite(started) || !isFinite(finished) || finished < started) return "Pending";
+  if (!isFinite(started) || !isFinite(finished) || finished < started)
+    return "Pending";
 
   const totalSeconds = Math.max(0, Math.round((finished - started) / 1000));
   const minutes = Math.floor(totalSeconds / 60);

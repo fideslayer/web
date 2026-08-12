@@ -8,7 +8,9 @@ type SystemAction =
   | "view_report"
   | "manage_access";
 
-interface SystemAccessGrant { required: Record<string, string>; }
+interface SystemAccessGrant {
+  required: Record<string, string>;
+}
 
 export interface SystemAccessPolicy {
   workspace_id: string;

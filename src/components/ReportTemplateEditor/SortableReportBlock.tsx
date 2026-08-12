@@ -18,14 +18,36 @@ interface Properties {
 
 export function SortableReportBlock({ block, onRemove, onUpdate }: Properties) {
   const { t } = useTranslation();
-  const blockLabel = block.type === "section" ? t("wf.setup.reportContract") : block.type === "question" ? t("ui.report.reportAnswers") : t("ui.report.evidenceDetails");
-  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: block.id });
+  const blockLabel =
+    block.type === "section"
+      ? t("wf.setup.reportContract")
+      : block.type === "question"
+        ? t("ui.report.reportAnswers")
+        : t("ui.report.evidenceDetails");
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    transform,
+    transition,
+    isDragging,
+  } = useSortable({ id: block.id });
   const style = { transform: CSS.Transform.toString(transform), transition };
 
   return (
-    <li ref={setNodeRef} className={`report-block-card ${isDragging ? "dragging" : ""}`} style={style}>
+    <li
+      ref={setNodeRef}
+      className={`report-block-card ${isDragging ? "dragging" : ""}`}
+      style={style}
+    >
       <div className="report-block-header">
-        <button className="drag-handle" type="button" aria-label={`${t("wf.setup.change")}: ${block.title}`} {...attributes} {...listeners}>
+        <button
+          className="drag-handle"
+          type="button"
+          aria-label={`${t("wf.setup.change")}: ${block.title}`}
+          {...attributes}
+          {...listeners}
+        >
           {String.fromCharCode(0x283f)}
         </button>
         <span className={`report-block-type ${block.type}`}>{blockLabel}</span>
@@ -47,7 +69,9 @@ export function SortableReportBlock({ block, onRemove, onUpdate }: Properties) {
         onChange={(event) => onUpdate({ prompt: event.target.value })}
       />
       <div className="report-block-options">
-        {block.type === "question" && <QuestionAnswerSelect block={block} onUpdate={onUpdate} />}
+        {block.type === "question" && (
+          <QuestionAnswerSelect block={block} onUpdate={onUpdate} />
+        )}
         <label className="check-row">
           <input
             checked={block.required}
@@ -80,7 +104,9 @@ function QuestionAnswerSelect({
           { value: "rating", label: t("ui.report.confidence") },
         ]}
         value={block.answerType}
-        onChange={(value) => { if (value) onUpdate({ answerType: value as ReportAnswerType }); }}
+        onChange={(value) => {
+          if (value) onUpdate({ answerType: value as ReportAnswerType });
+        }}
       />
     </label>
   );

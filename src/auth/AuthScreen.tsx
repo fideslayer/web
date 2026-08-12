@@ -1,7 +1,15 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "../i18n";
 
-export function AuthScreen({ children, detail, title }: { children?: ReactNode; detail: string; title: string }) {
+export function AuthScreen({
+  children,
+  detail,
+  title,
+}: {
+  children?: ReactNode;
+  detail: string;
+  title: string;
+}) {
   const { t } = useTranslation();
   return (
     <main className="auth-screen" aria-labelledby="auth-screen-title">

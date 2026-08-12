@@ -31,21 +31,30 @@ export function createNavbarBreadcrumbs({
   pathname,
   paths,
 }: CreateNavbarBreadcrumbsInput): NavbarBreadcrumb[] {
-  const breadcrumbs: NavbarBreadcrumb[] = [{ label: labels.workspace, to: paths.home }];
+  const breadcrumbs: NavbarBreadcrumb[] = [
+    { label: labels.workspace, to: paths.home },
+  ];
 
   if (!activeSystemId) {
     return [...breadcrumbs, { current: true, label: labels.selectSystem }];
   }
 
   const section = sectionForPath(pathname, labels);
-  breadcrumbs.push(section
-    ? { label: activeSystemId, to: paths.system(activeSystemId) }
-    : { current: true, label: activeSystemId });
+  breadcrumbs.push(
+    section
+      ? { label: activeSystemId, to: paths.system(activeSystemId) }
+      : { current: true, label: activeSystemId },
+  );
 
-  return section ? [...breadcrumbs, { current: true, label: section }] : breadcrumbs;
+  return section
+    ? [...breadcrumbs, { current: true, label: section }]
+    : breadcrumbs;
 }
 
-function sectionForPath(pathname: string, labels: BreadcrumbLabels): string | null {
+function sectionForPath(
+  pathname: string,
+  labels: BreadcrumbLabels,
+): string | null {
   if (pathname.endsWith("/flows")) return labels.flows;
   if (pathname.endsWith("/runs")) return labels.runs;
   if (pathname.endsWith("/schedules")) return labels.schedules;

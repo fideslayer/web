@@ -2,12 +2,20 @@ import type { Evidence } from "../../api";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 import { useTranslation } from "../../i18n";
 
-export function EvidenceCaptureSummary({ summary }: { summary: Evidence["artifact_summary"] }) {
+export function EvidenceCaptureSummary({
+  summary,
+}: {
+  summary: Evidence["artifact_summary"];
+}) {
   const { t } = useTranslation();
   if (summary.length === 0) return null;
 
-  const missingRequiredCount = summary.filter((item) => item.requirement !== "optional" && item.status === "missing").length;
-  const missingOptionalCount = summary.filter((item) => item.requirement === "optional" && item.status === "missing").length;
+  const missingRequiredCount = summary.filter(
+    (item) => item.requirement !== "optional" && item.status === "missing",
+  ).length;
+  const missingOptionalCount = summary.filter(
+    (item) => item.requirement === "optional" && item.status === "missing",
+  ).length;
 
   return (
     <section>
@@ -16,7 +24,13 @@ export function EvidenceCaptureSummary({ summary }: { summary: Evidence["artifac
           {t("ui.report.evidenceDetails")}
         </HelpLabel>
       </h2>
-      <p className={missingRequiredCount > 0 ? "capture-state missing" : "capture-state ready"}>
+      <p
+        className={
+          missingRequiredCount > 0
+            ? "capture-state missing"
+            : "capture-state ready"
+        }
+      >
         {missingRequiredCount > 0
           ? `${missingRequiredCount} ${t("ui.report.evidenceDetails")} ${t("wf.setup.change")}`
           : `${t("wf.setup.ready")}${missingOptionalCount > 0 ? `; ${String(missingOptionalCount)} ${t("ui.report.evidenceDetails")} ${t("wf.setup.change")}.` : "."}`}
@@ -34,7 +48,11 @@ export function EvidenceCaptureSummary({ summary }: { summary: Evidence["artifac
                 {t("wf.setup.continue")}
               </a>
             ) : (
-              <em>{item.status === "ready" ? t("wf.setup.ready") : t("wf.setup.change")}</em>
+              <em>
+                {item.status === "ready"
+                  ? t("wf.setup.ready")
+                  : t("wf.setup.change")}
+              </em>
             )}
           </li>
         ))}

@@ -9,9 +9,9 @@ import {
 } from "react";
 import type { ReactNode } from "react";
 import { LOCAL_STORAGE_KEYS } from "../localStorageKeys";
-import { TRANSLATIONS, type Locale, type TranslationKey } from "./translations";
+import { TRANSLATIONS, type Locale, type TranslationKey } from "./translation";
 
-export type { Locale, TranslationKey } from "./translations";
+export type { Locale, TranslationKey } from "./translation";
 
 type TranslationVariables = Record<string, string>;
 

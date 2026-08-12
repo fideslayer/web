@@ -14,7 +14,11 @@ export const ReportReady: Story = {
   args: {
     flows,
     validations,
-    runs: runs.map((run) => run.id === "run-running" ? { ...run, status: "done", confidence: 0.82 } : run),
+    runs: runs.map((run) =>
+      run.id === "run-running"
+        ? { ...run, status: "done", confidence: 0.82 }
+        : run,
+    ),
   },
 };
 

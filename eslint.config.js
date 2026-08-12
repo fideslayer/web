@@ -10,11 +10,16 @@ export default [
     files: ["src/**/*.tsx"],
     plugins: { i18next: i18next.rules ? i18next : i18next.default },
     rules: {
-      "i18next/no-literal-string": ["error", {
-        framework: "react",
-        mode: "jsx-only",
-        "jsx-attributes": { include: ["aria-label", "placeholder", "title", "alt"] },
-      }],
+      "i18next/no-literal-string": [
+        "error",
+        {
+          framework: "react",
+          mode: "jsx-only",
+          "jsx-attributes": {
+            include: ["aria-label", "placeholder", "title", "alt"],
+          },
+        },
+      ],
     },
   },
 ];

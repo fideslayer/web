@@ -1,8 +1,8 @@
 import { Alert, Button, Group, Select, Text, TextInput } from "@mantine/core";
 import { Badge, Paper, Stack, Title } from "@mantine/core";
+import { ArrowRight, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowRight, Sparkles } from "lucide-react";
 import { useWorkspaceContext } from "../../../auth/workspace-context";
 import { useTranslation } from "../../../i18n";
 import { APP_PATHS } from "../../paths";
@@ -16,6 +16,7 @@ export function NewSystemPage() {
     selectedWorkspaceId,
     setSelectedWorkspaceId,
     workspaceIds,
+    workspaces,
   } = useWorkspaceContext();
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -29,7 +30,7 @@ export function NewSystemPage() {
     setIsSubmitting(true);
     try {
       const systemId = await createSystem(draft);
-      void navigate(APP_PATHS.system(systemId));
+      void navigate(APP_PATHS.systemCreationDone(systemId));
     } catch (error_) {
       const detail = error_ instanceof Error ? error_.message : String(error_);
       setError(`${t("wf.settings.ownerGrantFailed")}: ${detail}`);
@@ -83,8 +84,11 @@ export function NewSystemPage() {
               }
             />
             <Select
-              data={workspaceIds}
-              description={t("wf.settings.noEnvironments")}
+              data={workspaces.map(({ id, name }) => ({
+                value: id,
+                label: name,
+              }))}
+              description={t("wf.settings.workspaceDescription")}
               disabled={workspacesLoading || workspaceIds.length === 0}
               label={t("wf.settings.workspace")}
               required

@@ -2,7 +2,9 @@ import { useAuth0 } from "@auth0/auth0-react";
 import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { RouterProvider } from "react-router-dom";
 import { router } from "../app/router";
-import { api, setAccessTokenProvider } from "../api";
+import { useDeleteAccountMutation } from "../app/queries/account";
+import { setAccessTokenProvider } from "../api";
+import { setAuthServiceAccessTokenProvider } from "../generated/auth-service-client";
 import { setRegistryAccessTokenProvider } from "../generated/registry-client";
 import { useTranslation } from "../i18n";
 import { SessionExpiredScreen } from "../components/SessionExpiredScreen/SessionExpiredScreen";
@@ -31,15 +33,18 @@ export function AuthenticatedApp() {
     logout,
     user,
   } = useAuth0();
+  const deleteAccount = useDeleteAccountMutation();
   const { error: tokenError, token: agentToken } = useRefreshingAccessToken(
     isAuthenticated,
     getAccessTokenSilently,
-    auth0Config?.audience,
+    auth0Config?.agentMcpAudience,
+    "fideslayer:read",
   );
 
   useEffect(() => {
     if (!isAuthenticated) {
       setAccessTokenProvider(null);
+      setAuthServiceAccessTokenProvider(null);
       setRegistryAccessTokenProvider(null);
       return;
     }
@@ -47,6 +52,7 @@ export function AuthenticatedApp() {
     const provider = async () =>
       getAccessTokenSilently(accessTokenOptions(auth0Config?.audience));
     setAccessTokenProvider(provider);
+    setAuthServiceAccessTokenProvider(provider);
     setRegistryAccessTokenProvider(provider);
   }, [getAccessTokenSilently, isAuthenticated]);
 
@@ -57,22 +63,25 @@ export function AuthenticatedApp() {
   );
   const handleSessionExpired = useCallback(() => {
     setAccessTokenProvider(null);
+    setAuthServiceAccessTokenProvider(null);
     setRegistryAccessTokenProvider(null);
     setSessionExpired(true);
   }, []);
 
   const handleSignOut = useCallback(() => {
     setAccessTokenProvider(null);
+    setAuthServiceAccessTokenProvider(null);
     setRegistryAccessTokenProvider(null);
     void logout({ logoutParams: { returnTo: globalThis.location.origin } });
   }, [logout]);
 
   const handleDeleteAccount = useCallback(async () => {
-    await api.deleteAccount();
+    await deleteAccount.mutateAsync();
     setAccessTokenProvider(null);
+    setAuthServiceAccessTokenProvider(null);
     setRegistryAccessTokenProvider(null);
     await logout({ logoutParams: { returnTo: globalThis.location.origin } });
-  }, [logout]);
+  }, [deleteAccount, logout]);
   if (isLoading) {
     return (
       <AuthScreen

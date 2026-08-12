@@ -31,7 +31,8 @@ export interface RunComparison {
   current_run: ComparisonRunSummary;
   meaningful_changes: MeaningfulChange[];
   evidence_links: ComparisonEvidenceLink[];
-  recommended_action: "no_action" | "investigate" | "rerun" | "block_release" | "manual_review";
+  recommended_action:
+    "no_action" | "investigate" | "rerun" | "block_release" | "manual_review";
   comparison_status: "complete" | "partial" | "degraded" | "inconclusive";
   reason: string | null;
 }
@@ -112,7 +113,14 @@ export interface AdapterStatusSnapshot {
   adapter_status: "available" | "degraded" | "unavailable" | "not_applicable";
   namespace: string | null;
   job_name: string | null;
-  job_status: "pending" | "running" | "complete" | "failed" | "timed_out" | "unknown" | "not_applicable";
+  job_status:
+    | "pending"
+    | "running"
+    | "complete"
+    | "failed"
+    | "timed_out"
+    | "unknown"
+    | "not_applicable";
   pod_status_summary: string | null;
   artifact_status: "available" | "degraded" | "missing" | "not_applicable";
   last_transition_at: string | null;

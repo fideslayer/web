@@ -18,6 +18,7 @@ export function useRefreshingAccessToken(
   enabled: boolean,
   getAccessTokenSilently: GetAccessToken,
   audience: string | undefined,
+  scope?: string,
 ): TokenState {
   const [state, setState] = useState<TokenState>({ error: null, token: null });
 
@@ -30,7 +31,11 @@ export function useRefreshingAccessToken(
       setAccessTokenProvider(null);
     };
     const refreshToken = async (): Promise<void> => {
-      const result = await requestAccessToken(getAccessTokenSilently, audience);
+      const result = await requestAccessToken(
+        getAccessTokenSilently,
+        audience,
+        scope,
+      );
       if (cancelled) return;
       if (result.error) {
         setAccessTokenProvider(null);
@@ -39,7 +44,7 @@ export function useRefreshingAccessToken(
       }
       setState(result);
       setAccessTokenProvider(async () =>
-        getAccessTokenSilently(accessTokenOptions(audience)),
+        getAccessTokenSilently(accessTokenOptions(audience, scope)),
       );
       refreshTimer = setTimeout(() => {
         void refreshToken();
@@ -54,7 +59,7 @@ export function useRefreshingAccessToken(
       if (refreshTimer) clearTimeout(refreshTimer);
       setAccessTokenProvider(null);
     };
-  }, [audience, enabled, getAccessTokenSilently]);
+  }, [audience, enabled, getAccessTokenSilently, scope]);
 
   return state;
 }
@@ -62,11 +67,12 @@ export function useRefreshingAccessToken(
 async function requestAccessToken(
   getAccessToken: GetAccessToken,
   audience: string | undefined,
+  scope?: string,
 ): Promise<TokenResult> {
   try {
     return {
       error: null,
-      token: await getAccessToken(accessTokenOptions(audience)),
+      token: await getAccessToken(accessTokenOptions(audience, scope)),
     };
   } catch (error) {
     return {

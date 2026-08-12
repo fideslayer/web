@@ -20,7 +20,10 @@ interface SystemCardProps {
   onCreateEnvironment: (systemName: string) => void;
   onRemove: (id: string) => void;
   onSelect: (id: string) => void;
-  onSystemPolicyChange: (systemName: string, policy: SystemAccessPolicy) => void;
+  onSystemPolicyChange: (
+    systemName: string,
+    policy: SystemAccessPolicy,
+  ) => void;
   onSystemRename: (systemName: string, nextName: string) => void;
   onUpdate: (id: string, patch: Partial<EnvironmentPromptDraft>) => void;
 }
@@ -43,34 +46,50 @@ export function SystemCard({
     <section className="system-card">
       <div className="system-card-header">
         <div>
-          <span className="summary-label"><HelpLabel help={t("ui.report.runContext")}>{t("wf.setup.system")}</HelpLabel></span>
+          <span className="summary-label">
+            <HelpLabel help={t("ui.report.runContext")}>
+              {t("wf.setup.system")}
+            </HelpLabel>
+          </span>
           <strong>{group.systemName}</strong>
           <span className="muted">
-            {group.environments.length} {t("ui.env.environments")} · {t("wf.settings.accessPolicy")}
+            {group.environments.length} {t("ui.env.environments")} ·{" "}
+            {t("wf.settings.accessPolicy")}
           </span>
         </div>
         <div className="settings-actions">
-          <HelpLabel help={t("ui.env.addPrompt")}>{t("wf.settings.addEnvironment")}</HelpLabel>
+          <HelpLabel help={t("ui.env.addPrompt")}>
+            {t("wf.settings.addEnvironment")}
+          </HelpLabel>
           <Button
             variant="default"
             onClick={() => onCreateEnvironment(group.systemName)}
           >
             {t("wf.settings.addEnvironment")}
           </Button>
-          <a className="use-in-run-link" href={APP_PATHS.system(group.systemName)}>{t("wf.setup.manageSystems")}</a>
+          <a
+            className="use-in-run-link"
+            href={APP_PATHS.system(group.systemName)}
+          >
+            {t("wf.setup.manageSystems")}
+          </a>
         </div>
       </div>
       <TextInput
         label={t("wf.settings.systemName")}
         aria-label={`${group.systemName} system display name`}
         value={group.systemName}
-        onChange={(event) => onSystemRename(group.systemName, event.target.value)}
+        onChange={(event) =>
+          onSystemRename(group.systemName, event.target.value)
+        }
       />
       <SystemAccessSummary environment={firstEnvironment} />
       <SystemAccessPolicyEditor
         labelPrefix={`${group.systemName} system`}
         policy={policy}
-        onChange={(nextPolicy) => onSystemPolicyChange(group.systemName, nextPolicy)}
+        onChange={(nextPolicy) =>
+          onSystemPolicyChange(group.systemName, nextPolicy)
+        }
       />
       <SystemMembersManager systemId={group.systemName} />
       <div className="system-environment-list">

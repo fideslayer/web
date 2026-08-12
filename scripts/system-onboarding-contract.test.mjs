@@ -14,8 +14,9 @@ test("System onboarding persists through Registry and explains owner-grant failu
   const workspaceApi = read("apiWorkspace.ts");
   const page = read("app/systems/new/page.tsx");
   const workspaceContext = read("auth/workspace-context.tsx");
-  const translations = read("i18n/workflowTranslations.ts");
+  const translations = read("i18n/workflow.translation.ts");
   const generatedRegistry = read("generated/registry.ts");
+  const generatedAuthService = read("generated/auth-service.ts");
 
   assert.match(
     generatedRegistry,
@@ -33,9 +34,19 @@ test("System onboarding persists through Registry and explains owner-grant failu
     "System discovery should use the selected Workspace collection",
   );
   assert.match(
+    generatedAuthService,
+    /"\/v1\/workspaces"[\s\S]*?get: operations\["list_workspaces"\]/,
+    "the generated Auth Service contract should expose server-backed Workspace listing",
+  );
+  assert.match(
     workspaceContext,
-    /https:\/\/fideslayer\.com\/workspace_ids/,
-    "workspace choices must be derived from the token claim Auth Service verifies",
+    /listWorkspaces\(\)/,
+    "workspace choices must come from the Auth Service Workspace collection",
+  );
+  assert.doesNotMatch(
+    workspaceContext,
+    /workspace_ids|workspaceIdsFromAccessToken/,
+    "workspace choices must not use token claims as their source of truth",
   );
   assert.match(
     page,
@@ -44,8 +55,8 @@ test("System onboarding persists through Registry and explains owner-grant failu
   );
   assert.match(
     page,
-    /<Select[\s\S]*?data=\{workspaceIds\}/,
-    "System creation must present claim-derived workspace choices with the UI-library selector",
+    /<Select[\s\S]*?data=\{workspaces\.map/,
+    "System creation must present server-backed Workspace choices with the UI-library selector",
   );
   assert.match(
     state,

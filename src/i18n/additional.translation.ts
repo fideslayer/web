@@ -3,59 +3,59 @@
 import {
   SYSTEMS_OVERVIEW_TRANSLATIONS,
   type SystemsOverviewTranslationKey,
-} from "./additional/systems-overview-translations";
+} from "./additional/systems-overview.translation";
 import {
   FLOW_TRANSLATIONS,
   type FlowTranslationKey,
-} from "./additional/flow-translations";
+} from "./additional/flow.translation";
 import {
   RUNS_TRANSLATIONS,
   type RunsTranslationKey,
-} from "./additional/runs-translations";
+} from "./additional/runs.translation";
 import {
   SETTINGS_TRANSLATIONS,
   type SettingsTranslationKey,
-} from "./additional/settings-translations";
+} from "./additional/settings.translation";
 import {
   SCHEDULES_TRANSLATIONS,
   type SchedulesTranslationKey,
-} from "./additional/schedules-translations";
+} from "./additional/schedules.translation";
 import {
   HOME_TRANSLATIONS,
   type HomeTranslationKey,
-} from "./additional/home-translations";
+} from "./additional/home.translation";
 import {
   SYSTEM_TRANSLATIONS,
   type SystemTranslationKey,
-} from "./additional/system-translations";
+} from "./additional/system.translation";
 import {
   NEW_RUN_TRANSLATIONS,
   type NewRunTranslationKey,
-} from "./additional/new-run-translations";
+} from "./additional/new-run.translation";
 import {
   ENVIRONMENTS_TRANSLATIONS,
   type EnvironmentsTranslationKey,
-} from "./additional/environments-translations";
+} from "./additional/environments.translation";
 import {
   ENV_TRANSLATIONS,
   type EnvTranslationKey,
-} from "./additional/env-translations";
+} from "./additional/env.translation";
 import {
   COVERAGE_TRANSLATIONS,
   type CoverageTranslationKey,
-} from "./additional/coverage-translations";
+} from "./additional/coverage.translation";
 import {
   REVIEW_TRANSLATIONS,
   type ReviewTranslationKey,
-} from "./additional/review-translations";
+} from "./additional/review.translation";
 import {
   REPORT_TRANSLATIONS,
   type ReportTranslationKey,
-} from "./additional/report-translations";
+} from "./additional/report.translation";
 import {
   MODEL_TRANSLATIONS,
   type ModelTranslationKey,
-} from "./additional/model-translations";
+} from "./additional/model.translation";
 
 export type AdditionalTranslationKey =
   | SystemsOverviewTranslationKey

@@ -9,8 +9,18 @@ const meta = {
   decorators: [
     (Story) => (
       <MemoryRouter>
-        <AuthSessionProvider email="ofek@example.com" onDeleteAccount={async () => {}} onSignOut={() => {}}>
-          <div style={{ display: "flex", justifyContent: "flex-end", minHeight: 220 }}>
+        <AuthSessionProvider
+          email="ofek@example.com"
+          onDeleteAccount={async () => {}}
+          onSignOut={() => {}}
+        >
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "flex-end",
+              minHeight: 220,
+            }}
+          >
             <Story />
           </div>
         </AuthSessionProvider>
