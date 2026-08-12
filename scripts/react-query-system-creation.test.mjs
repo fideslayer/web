@@ -9,6 +9,9 @@ const source = (path) =>
 test("System creation uses a TanStack mutation and refreshes the systems cache", () => {
   const queries = source("app/queries/workspaceData.ts");
   const state = source("app/state.tsx");
+  const createSystemQueries = queries.slice(
+    queries.indexOf("export function useCreateSystemMutation"),
+  );
 
   assert.match(
     queries,
@@ -19,6 +22,21 @@ test("System creation uses a TanStack mutation and refreshes the systems cache",
     queries,
     /useMutation\(/,
     "System creation should use a TanStack mutation",
+  );
+  assert.match(
+    createSystemQueries,
+    /const \{ data, response \} = await registryClient\.POST\("\/api\/v1\/systems"/,
+    "System creation should use the OpenAPI client's parsed response data",
+  );
+  assert.match(
+    createSystemQueries,
+    /if \(!system\?\.id \|\| !system\.name\)/,
+    "System creation should validate the parsed persisted System",
+  );
+  assert.doesNotMatch(
+    createSystemQueries,
+    /response\.json\(\)/,
+    "openapi-fetch already consumes the response body before returning it",
   );
   assert.match(
     queries,
