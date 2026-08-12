@@ -1,6 +1,10 @@
 .onboarding-home-callout {
   align-items: center;
-  background: linear-gradient(120deg, color-mix(in srgb, var(--primary) 12%, var(--panel)), var(--panel));
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--primary) 12%, var(--panel)),
+    var(--panel)
+  );
   border: 1px solid color-mix(in srgb, var(--primary) 45%, var(--border));
   border-radius: 16px;
   display: flex;

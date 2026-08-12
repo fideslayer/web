@@ -4,8 +4,13 @@
   "ignoreFiles": ["dist/**", "storybook-static/**"],
   "ignoreIssues": {
     "src/generated/**": ["exports", "types"],
+    "src/api.ts": ["types"],
+    "src/apiDomainTypes.ts": ["types"],
+    "src/apiEvidenceTypes.ts": ["types"],
+    "src/apiScheduleTypes.ts": ["types"],
     "src/apiTypes.ts": ["types"],
     "src/components/ReportTemplateEditor/reportTemplate.ts": ["exports"],
+    "src/components/ReportTemplateEditor/reportTemplateBlocks.ts": ["exports"],
     "src/components/RunSetupPage/ChangeContextSetup.tsx": ["files"],
     "src/components/RunSetupPage/FlowBundleSetup.tsx": ["files"],
     "src/components/RunSetupPage/SetupHelp.tsx": ["exports"],

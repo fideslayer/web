@@ -17,7 +17,10 @@
   border-radius: 16px;
   padding: 0.85rem;
 }
-.synthesis-list ul { margin: 0.5rem 0 0; padding-left: 1.2rem; }
+.synthesis-list ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+}
 :root[data-theme="light"] .synthesis-list,
 :root[data-theme="light"] .evidence-requirements-matrix {
   background: var(--panel-raised);

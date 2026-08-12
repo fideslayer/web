@@ -10,7 +10,13 @@ main {
 }
 .auth-screen {
   align-items: center;
-  background: radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--primary) 12%, transparent), transparent 42%), var(--app-bg);
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      color-mix(in srgb, var(--primary) 12%, transparent),
+      transparent 42%
+    ),
+    var(--app-bg);
   color: var(--text);
   display: flex;
   min-height: 100vh;

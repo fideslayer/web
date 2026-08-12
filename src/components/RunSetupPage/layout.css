@@ -37,14 +37,19 @@
   text-align: left;
   width: 100%;
 }
-.setup-stepper strong, .wizard-header h2 { overflow-wrap: anywhere; }
+.setup-stepper strong,
+.wizard-header h2 {
+  overflow-wrap: anywhere;
+}
 .run-setup.redesigned > *,
 .setup-flow .setup-card,
 .setup-summary,
 .run-receipt {
   min-width: 0;
 }
-.setup-stepper li:last-child { border-right: 0; }
+.setup-stepper li:last-child {
+  border-right: 0;
+}
 .setup-stepper span,
 .receipt-checklist span {
   border-radius: 999px;
@@ -54,11 +59,23 @@
   place-items: center;
   width: 26px;
 }
-.setup-stepper .done { color: var(--success-text); }
+.setup-stepper .done {
+  color: var(--success-text);
+}
 .setup-stepper .done span,
-.receipt-checklist .ready span { background: var(--success-bg); color: var(--success-text); }
-.setup-stepper .active { background: var(--active-bg); color: var(--link); }
-.setup-stepper .active span { background: var(--primary); color: var(--on-primary); }
-.setup-wizard-panel, .setup-flow .setup-card {
+.receipt-checklist .ready span {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+.setup-stepper .active {
+  background: var(--active-bg);
+  color: var(--link);
+}
+.setup-stepper .active span {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.setup-wizard-panel,
+.setup-flow .setup-card {
   border-radius: 14px;
 }

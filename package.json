@@ -15,6 +15,8 @@
     "knip": "VITE_DEV_AUTH_BYPASS=true knip",
     "lint:responsive": "stylelint \"src/**/*.css\"",
     "lint:a11y": "eslint --config eslint.a11y.config.js src",
+    "format:check": "prettier --check .",
+    "format:write": "prettier --write .",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "screenshots:components": "node scripts/component-screenshots.mjs",

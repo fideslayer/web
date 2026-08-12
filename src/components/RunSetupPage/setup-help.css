@@ -26,7 +26,9 @@
   min-width: 24px;
   width: 24px;
 }
-.setup-help-trigger svg { display: block; }
+.setup-help-trigger svg {
+  display: block;
+}
 .setup-help-trigger:focus-visible {
   outline: 2px solid var(--link);
   outline-offset: 2px;
@@ -49,7 +51,9 @@
   position: absolute;
   top: calc(100% + 8px);
   transform: translateX(-50%) translateY(-4px);
-  transition: opacity 120ms ease, transform 120ms ease;
+  transition:
+    opacity 120ms ease,
+    transform 120ms ease;
   white-space: normal;
   z-index: 20;
 }

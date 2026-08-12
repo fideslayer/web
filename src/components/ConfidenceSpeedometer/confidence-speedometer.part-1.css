@@ -56,7 +56,11 @@
 
 .confidence-speedometer-gauge-card {
   background:
-    radial-gradient(circle at 50% 62%, rgba(53, 99, 233, 0.18), transparent 35%),
+    radial-gradient(
+      circle at 50% 62%,
+      rgba(53, 99, 233, 0.18),
+      transparent 35%
+    ),
     linear-gradient(135deg, var(--panel-raised), var(--app-bg));
   min-height: 450px;
   overflow: hidden;

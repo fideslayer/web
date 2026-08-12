@@ -1,8 +1,29 @@
-.decision-metrics { display: grid; gap: 10px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.decision-metric { background: var(--app-bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px; position: relative; }
-.decision-metric span { color: var(--muted); display: block; font-size: 12px; }
-.decision-metric strong { display: block; font-size: 22px; margin-top: 4px; }
-.confidence-metric { overflow: hidden; padding-left: 24px; }
+.decision-metrics {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.decision-metric {
+  background: var(--app-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  position: relative;
+}
+.decision-metric span {
+  color: var(--muted);
+  display: block;
+  font-size: 12px;
+}
+.decision-metric strong {
+  display: block;
+  font-size: 22px;
+  margin-top: 4px;
+}
+.confidence-metric {
+  overflow: hidden;
+  padding-left: 24px;
+}
 .trust-bar {
   background: var(--panel-raised);
   border-right: 1px solid var(--border);
@@ -21,7 +42,9 @@
   transition: height 220ms ease;
   width: 100%;
 }
-.required-evidence-metric strong { margin-bottom: 8px; }
+.required-evidence-metric strong {
+  margin-bottom: 8px;
+}
 .required-evidence-progress {
   background: var(--panel-raised);
   border: 1px solid var(--border);
@@ -36,9 +59,17 @@
   height: 100%;
   transition: width 220ms ease;
 }
-.required-evidence-progress.warning span { background: var(--warning-border); }
-.required-evidence-progress.blocked span { background: var(--danger-border-strong); }
-.confidence-loading { align-items: center; display: inline-flex; min-height: 27px; }
+.required-evidence-progress.warning span {
+  background: var(--warning-border);
+}
+.required-evidence-progress.blocked span {
+  background: var(--danger-border-strong);
+}
+.confidence-loading {
+  align-items: center;
+  display: inline-flex;
+  min-height: 27px;
+}
 .confidence-loading span {
   animation: confidence-spin 0.8s linear infinite;
   border: 3px solid var(--border);
@@ -49,5 +80,7 @@
   width: 18px;
 }
 @keyframes confidence-spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }

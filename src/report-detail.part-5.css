@@ -1,1 +1,3 @@
-button.secondary { color: var(--text); }
+button.secondary {
+  color: var(--text);
+}

@@ -1,4 +1,3 @@
-
 .ghost-danger-button {
   color: var(--danger-text);
   padding: 8px 10px;
@@ -65,7 +64,6 @@
     align-items: stretch;
     flex-direction: column;
   }
-
 
   .environment-save-bar .settings-actions,
   .environment-save-bar button,

@@ -220,9 +220,9 @@ test("environment management page explains impact and keeps save actions clear",
   const environmentSettings = read(
     "components/SettingsPage/EnvironmentSettings.tsx",
   );
-  const environmentSettingsView = read(
+  const environmentSettingsView = `${read(
     "components/SettingsPage/environmentSettingsView.tsx",
-  );
+  )}\n${read("components/SettingsPage/EnvironmentSummary.tsx")}\n${read("components/SettingsPage/EnvironmentEditor.tsx")}\n${read("components/SettingsPage/EnvironmentRunImpact.tsx")}\n${read("components/SettingsPage/EnvironmentSaveBar.tsx")}`;
   const systemCard = read("components/SettingsPage/SystemCard.tsx");
   const environmentSurface = `${environmentSettings}\n${environmentSettingsView}\n${systemCard}`;
   assert.match(
@@ -270,9 +270,9 @@ test("systems are managed as first-class cards with child environments", () => {
   const environmentSettings = read(
     "components/SettingsPage/EnvironmentSettings.tsx",
   );
-  const environmentSettingsView = read(
+  const environmentSettingsView = `${read(
     "components/SettingsPage/environmentSettingsView.tsx",
-  );
+  )}\n${read("components/SettingsPage/EnvironmentSummary.tsx")}\n${read("components/SettingsPage/EnvironmentEditor.tsx")}`;
   const environmentRow = read("components/SettingsPage/EnvironmentRow.tsx");
   const systemCard = read("components/SettingsPage/SystemCard.tsx");
   const newSystemPage = read("app/systems/new/page.tsx");
@@ -358,9 +358,9 @@ test("system UI models flows and environments as sibling resources", () => {
   const layout = read("app/layout.tsx");
   const environmentsPage = read("app/environments/page.tsx");
   const modelMap = read("components/SystemRunModel/SystemRunModelMap.tsx");
-  const environmentSettingsView = read(
+  const environmentSettingsView = `${read(
     "components/SettingsPage/environmentSettingsView.tsx",
-  );
+  )}\n${read("components/SettingsPage/EnvironmentSummary.tsx")}\n${read("components/SettingsPage/EnvironmentEditor.tsx")}`;
   const integratedSetup = read(
     "components/RunSetupPage/IntegratedEnvironmentSetup.tsx",
   );
@@ -647,14 +647,14 @@ test("all manual System creation starts on the dedicated Systems new page", () =
   );
 });
 test("systems expose an attribute-based access model for shared ownership", () => {
-  const api = read("api.ts");
-  const apiTypes = read("apiTypes.ts");
+  const api = `${read("api.ts")}\n${read("apiClient.ts")}\n${read("apiRequest.ts")}`;
+  const apiTypes = `${read("apiTypes.ts")}\n${read("apiDomainTypes.ts")}`;
   const preferences = read("components/RunSetupPage/environmentPreferences.ts");
   const accessSummary = read("components/SettingsPage/SystemAccessSummary.tsx");
   const environmentRow = read("components/SettingsPage/EnvironmentRow.tsx");
-  const environmentSettingsView = read(
+  const environmentSettingsView = `${read(
     "components/SettingsPage/environmentSettingsView.tsx",
-  );
+  )}\n${read("components/SettingsPage/EnvironmentSummary.tsx")}\n${read("components/SettingsPage/EnvironmentEditor.tsx")}`;
   const systemCard = read("components/SettingsPage/SystemCard.tsx");
   const policyEditor = read(
     "components/SettingsPage/SystemAccessPolicyEditor.tsx",
@@ -709,12 +709,12 @@ ${policyEditor}`;
   );
   assert.match(
     surface,
-    /\/systems\/\$\{encodeURIComponent\(systemId\)\}\/members/,
+    /systemPath\(systemId\).*\/members/,
     "frontend should use the real System members API",
   );
   assert.match(
     surface,
-    /authToken/,
+    /accessTokenProvider/,
     "members API calls should send a bearer JWT",
   );
   assert.doesNotMatch(
@@ -725,7 +725,7 @@ ${policyEditor}`;
 });
 test("system access management edits persisted members through the API", () => {
   assertFile("components/SettingsPage/SystemMembersManager.tsx");
-  const api = read("api.ts");
+  const api = `${read("api.ts")}\n${read("apiClient.ts")}\n${read("apiRequest.ts")}`;
   const systemCard = read("components/SettingsPage/SystemCard.tsx");
   const membersManager = read(
     "components/SettingsPage/SystemMembersManager.tsx",
@@ -764,7 +764,7 @@ test("system access management edits persisted members through the API", () => {
   );
   assert.match(
     surface,
-    /authToken/,
+    /accessTokenProvider/,
     "members API calls should carry the current JWT",
   );
 });
@@ -849,9 +849,9 @@ test("add environment uses a modal instead of inserting a blank row inline", () 
   const environmentCreateModal = read(
     "components/SettingsPage/EnvironmentCreateModal.tsx",
   );
-  const environmentSettingsView = read(
+  const environmentSettingsView = `${read(
     "components/SettingsPage/environmentSettingsView.tsx",
-  );
+  )}\n${read("components/SettingsPage/EnvironmentSummary.tsx")}\n${read("components/SettingsPage/EnvironmentEditor.tsx")}`;
   const systemCard = read("components/SettingsPage/SystemCard.tsx");
   const environmentSurface = `${environmentSettings}\n${environmentCreateModal}\n${environmentSettingsView}\n${systemCard}`;
   assert.match(
@@ -876,7 +876,7 @@ test("add environment uses a modal instead of inserting a blank row inline", () 
   );
 });
 test("system environments manage target URL as first-class context", () => {
-  const apiTypes = read("apiTypes.ts");
+  const apiTypes = `${read("apiTypes.ts")}\n${read("apiDomainTypes.ts")}`;
   const runEnvironment = read("components/RunSetupPage/runEnvironment.ts");
   const environmentRow = read("components/SettingsPage/EnvironmentRow.tsx");
   const createModal = read(
@@ -922,9 +922,9 @@ test("environment management does not let users choose runtime infrastructure", 
   const environmentCreateModal = read(
     "components/SettingsPage/EnvironmentCreateModal.tsx",
   );
-  const environmentSettingsView = read(
+  const environmentSettingsView = `${read(
     "components/SettingsPage/environmentSettingsView.tsx",
-  );
+  )}\n${read("components/SettingsPage/EnvironmentSummary.tsx")}\n${read("components/SettingsPage/EnvironmentEditor.tsx")}`;
   const integratedSetup = read(
     "components/RunSetupPage/IntegratedEnvironmentSetup.tsx",
   );
@@ -1198,7 +1198,7 @@ test("validation setup keeps Flow auth configuration out of the System step", ()
   );
 });
 test("run result context uses run setup receipt metadata", () => {
-  const result = read("components/ReportSurface/reportResult.ts");
+  const result = `${read("components/ReportSurface/reportResult.ts")}\n${read("components/ReportSurface/reportResultHelpers.ts")}\n${read("components/ReportSurface/reportResultContext.ts")}`;
   assert.match(
     result,
     /runReportTemplate\(flow\)/,
@@ -1227,7 +1227,7 @@ test("release review summarizes a run set for the human decision owner", () => {
   const router = read("app/router.tsx");
   const layout = read("app/layout.tsx");
   const i18n = read("i18n/translation.ts");
-  const releaseReview = read("components/ReleaseReview/ReleaseReview.tsx");
+  const releaseReview = `${read("components/ReleaseReview/ReleaseReview.tsx")}\n${read("components/ReleaseReview/ReleaseReviewHero.tsx")}\n${read("components/ReleaseReview/ReleaseReviewSidebar.tsx")}`;
   const synthesisCard = read(
     "components/ReleaseReview/ReleaseSynthesisCard.tsx",
   );
@@ -1310,7 +1310,7 @@ test("release review summarizes a run set for the human decision owner", () => {
   );
 });
 test("release review exposes grouped run progress before final report", () => {
-  const releaseReview = read("components/ReleaseReview/ReleaseReview.tsx");
+  const releaseReview = `${read("components/ReleaseReview/ReleaseReview.tsx")}\n${read("components/ReleaseReview/ReleaseReviewHero.tsx")}\n${read("components/ReleaseReview/ReleaseReviewSidebar.tsx")}`;
   const progress = read("components/ReleaseReview/ReleaseRunProgress.tsx");
   const stories = read("components/ReleaseReview/ReleaseReview.stories.tsx");
   const surface = `${releaseReview}\n${progress}\n${stories}`;
@@ -1341,7 +1341,7 @@ test("release review exposes grouped run progress before final report", () => {
   );
 });
 test("web API client targets the explicit v1 contract", () => {
-  const api = read("api.ts");
+  const api = `${read("api.ts")}\n${read("apiClient.ts")}\n${read("apiRequest.ts")}`;
   const comparisonData = read("stories/comparisonData.ts");
   assert.match(
     api,

@@ -8,9 +8,32 @@
   display: flex;
   gap: 8px;
 }
-button.pass { background: var(--success-border); }
-button.exception { background: var(--warning-border); }
-button.secondary { background: var(--control-bg); color: var(--text); }
-button.danger { background: var(--danger-border-strong); }
-.link-button { background: none; color: var(--link); display: inline; font-size: inherit; padding: 0; text-decoration: underline; }
-.error { background: var(--danger-bg); border-radius: 6px; color: var(--danger-text); font-size: 13px; margin: 8px 0; padding: 8px 10px; }
+button.pass {
+  background: var(--success-border);
+}
+button.exception {
+  background: var(--warning-border);
+}
+button.secondary {
+  background: var(--control-bg);
+  color: var(--text);
+}
+button.danger {
+  background: var(--danger-border-strong);
+}
+.link-button {
+  background: none;
+  color: var(--link);
+  display: inline;
+  font-size: inherit;
+  padding: 0;
+  text-decoration: underline;
+}
+.error {
+  background: var(--danger-bg);
+  border-radius: 6px;
+  color: var(--danger-text);
+  font-size: 13px;
+  margin: 8px 0;
+  padding: 8px 10px;
+}
