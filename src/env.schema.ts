@@ -44,7 +44,6 @@ const clientEnvSchema = z.preprocess(
     publicEnvSchema.extend({ VITE_DEV_AUTH_BYPASS: z.literal("true") }),
     publicEnvSchema.extend({
       VITE_AUTH0_AUDIENCE: requiredText,
-      VITE_AGENT_MCP_AUDIENCE: requiredText,
       VITE_AUTH0_CLIENT_ID: requiredText,
       VITE_AUTH0_DOMAIN: requiredText,
       VITE_DEV_AUTH_BYPASS: z.literal("false"),

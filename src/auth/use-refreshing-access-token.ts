@@ -1,6 +1,5 @@
 import type { GetTokenSilentlyOptions } from "@auth0/auth0-react";
 import { useEffect, useState } from "react";
-import { setAccessTokenProvider } from "../api";
 import { accessTokenOptions } from "./access-token-options/access-token-options";
 
 const refreshIntervalMs = 10 * 60 * 1000;
@@ -28,7 +27,6 @@ export function useRefreshingAccessToken(
 
     const clearToken = (): void => {
       setState({ error: null, token: null });
-      setAccessTokenProvider(null);
     };
     const refreshToken = async (): Promise<void> => {
       const result = await requestAccessToken(
@@ -38,14 +36,10 @@ export function useRefreshingAccessToken(
       );
       if (cancelled) return;
       if (result.error) {
-        setAccessTokenProvider(null);
         setState(result);
         return;
       }
       setState(result);
-      setAccessTokenProvider(async () =>
-        getAccessTokenSilently(accessTokenOptions(audience, scope)),
-      );
       refreshTimer = setTimeout(() => {
         void refreshToken();
       }, refreshIntervalMs);
@@ -57,7 +51,6 @@ export function useRefreshingAccessToken(
     return (): void => {
       cancelled = true;
       if (refreshTimer) clearTimeout(refreshTimer);
-      setAccessTokenProvider(null);
     };
   }, [audience, enabled, getAccessTokenSilently, scope]);
 

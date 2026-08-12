@@ -5,7 +5,6 @@ describe("parseClientEnv", () => {
   it("accepts an Auth0 configuration without the bypass flag", () => {
     const result = parseClientEnv({
       VITE_AUTH0_AUDIENCE: "https://api.example.com",
-      VITE_AGENT_MCP_AUDIENCE: "https://mcp.example.com",
       VITE_AUTH0_CLIENT_ID: "client-id",
       VITE_AUTH0_DOMAIN: "example.auth0.com",
     });
@@ -19,7 +18,6 @@ describe("parseClientEnv", () => {
     expect(result.success).toBe(false);
     if (!result.success) {
       expect(result.error.issues.map((issue) => issue.path.join("."))).toEqual([
-        "VITE_AGENT_MCP_AUDIENCE",
         "VITE_AUTH0_AUDIENCE",
         "VITE_AUTH0_CLIENT_ID",
         "VITE_AUTH0_DOMAIN",

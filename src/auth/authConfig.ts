@@ -16,7 +16,7 @@ export const devAuthBypassEnabled = clientEnv.VITE_DEV_AUTH_BYPASS === "true";
 export const auth0RedirectUri = `${globalThis.location.origin}/auth/callback`;
 
 export const auth0Config: Auth0RuntimeConfig | null =
-  AUTH0_DOMAIN && AUTH0_CLIENT_ID && AUTH0_AUDIENCE && AGENT_MCP_AUDIENCE
+  AUTH0_DOMAIN && AUTH0_CLIENT_ID && AUTH0_AUDIENCE
     ? {
         audience: AUTH0_AUDIENCE,
         agentMcpAudience: AGENT_MCP_AUDIENCE,
