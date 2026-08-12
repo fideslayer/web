@@ -1,3 +1,31 @@
+export const ROUTE_PATTERNS = {
+  home: "",
+  newSystem: "systems/new",
+  systemCreationDone: "systems/new/done",
+  systemFlows: "systems/:systemId/flows",
+  systemFlow: "systems/:systemId/flows/:flowId",
+  systemRuns: "systems/:systemId/runs",
+  systemRun: "systems/:systemId/runs/:runId",
+  systemEnvironments: "systems/:systemId/environments",
+  systemEnvironment: "systems/:systemId/environments/:environmentKey",
+  system: "systems/:systemId",
+  newFlowGoal: "flows/new/goal",
+  newFlowSystem: "flows/new/system",
+  newFlow: "flows/new",
+  newRun: "runs/new",
+  reports: "reports",
+  newReport: "reports/new",
+  report: "reports/:reportId",
+  run: "runs/:runId",
+  settings: "settings",
+  userSettings: "user-settings",
+  releaseReview: "release-review",
+  assistant: "assistant",
+  onboarding: "onboarding",
+  confidenceSpeedometer: "confidence-speedometer",
+} as const;
+
+export type PageRoute = keyof typeof ROUTE_PATTERNS;
 export const APP_PATHS = {
   home: "/",
   newSystem: "/systems/new",
