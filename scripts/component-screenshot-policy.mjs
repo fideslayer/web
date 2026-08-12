@@ -37,7 +37,7 @@ function componentFromPath(path) {
 }
 
 function isComponentScreenshot(path) {
-  return /^src\/components\/[^/]+\/screenshots\/.*\.png$/.test(
+  return /^src\/components\/[^/]+(?:\/[^/]+)*\/screenshots\/.*\.png$/.test(
     normalizePath(path),
   );
 }

@@ -21,9 +21,6 @@ const webRoot = resolve(dirname(scriptPath), "..");
 const repoRoot = resolve(webRoot, "../..");
 const staticRoot = join(webRoot, "storybook-static");
 const componentsRoot = join(webRoot, "src/components");
-const screenshotRoot = resolve(
-  process.env.SCREENSHOT_OUTPUT_ROOT ?? componentsRoot,
-);
 const checkMode = process.argv.includes("--check");
 const maxUnchangedScreenshotPixels = 50;
 
@@ -59,19 +56,19 @@ function slugifyStoryName(name) {
     .toLowerCase();
 }
 
-function storyComponentFolder(entry) {
+function storyComponentDirectory(entry) {
   const importPath = entry.importPath;
   if (typeof importPath !== "string") {
     throw new Error(`Story ${entry.id} is missing importPath`);
   }
 
-  const match = importPath.match(/src\/components\/([^/]+)\//);
-  if (!match) {
+  const sourcePath = resolve(webRoot, importPath);
+  if (!sourcePath.startsWith(`${componentsRoot}/`)) {
     throw new Error(
       `Story ${entry.id} importPath is outside src/components: ${importPath}`,
     );
   }
-  return match[1];
+  return dirname(sourcePath);
 }
 
 function startStaticServer() {
@@ -194,9 +191,9 @@ async function writeStableScreenshot(page, screenshotPath) {
 }
 
 function expectedScreenshotPath(story) {
-  const folder = storyComponentFolder(story);
+  const componentDirectory = storyComponentDirectory(story);
   const screenshotName = `${slugifyStoryName(story.name)}.png`;
-  return join(screenshotRoot, folder, "screenshots", screenshotName);
+  return join(componentDirectory, "screenshots", screenshotName);
 }
 
 function validateExistingScreenshots(stories) {

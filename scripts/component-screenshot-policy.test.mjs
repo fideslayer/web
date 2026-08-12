@@ -52,6 +52,16 @@ test("matching screenshots satisfy component and global visual changes", () => {
   assert.deepEqual(result.missingGlobalScreenshots, []);
 });
 
+test("nested component screenshots satisfy their top-level component policy", () => {
+  const result = evaluateScreenshotPolicy([
+    "src/components/FlowForm/FlowGoalStep/FlowGoalStep.tsx",
+    "src/components/FlowForm/FlowGoalStep/screenshots/goal.png",
+  ]);
+
+  assert.equal(result.ok, true);
+  assert.deepEqual(result.componentsMissingScreenshots, []);
+});
+
 test("startup telemetry wiring does not require irrelevant visual screenshots", () => {
   const result = evaluateScreenshotPolicy([
     "src/main.tsx",

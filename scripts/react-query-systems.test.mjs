@@ -9,7 +9,7 @@ const source = (path) =>
 test("systems derive their persisted environment data from TanStack Query", () => {
   const hooks = source("app/queries/systems.ts");
   const home = source("app/page.tsx");
-  const newFlow = source("app/flows/new/page.tsx");
+  const newFlow = source("app/flows/new/system/page.tsx");
 
   assert.match(hooks, /useQuery\(/, "systems need a TanStack Query reader");
   assert.match(

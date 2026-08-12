@@ -4,6 +4,9 @@ export const APP_PATHS = {
   systemCreationDone: (systemId: string) =>
     `/systems/new/done?systemId=${encodeURIComponent(systemId)}`,
   newFlow: "/flows/new",
+  newFlowSystem: "/flows/new/system",
+  newFlowGoal: (systemId: string) =>
+    `/flows/new/goal?systemId=${encodeURIComponent(systemId)}`,
   newRun: "/runs/new",
   reports: "/reports",
   newReport: "/reports/new",

@@ -79,11 +79,11 @@ test("Auth0 owns the persisted browser session and token refresh", async () => {
   assert.match(app, /cacheLocation="localstorage"/);
   assert.match(app, /useRefreshTokens/);
   assert.ok(
-    authenticatedApp.indexOf("if (!agentToken)") <
-      authenticatedApp.indexOf("<RouterProvider"),
-    "product routes must wait for a usable access token",
+    authenticatedApp.indexOf("<RouterProvider") > -1,
+    "product routes must remain reachable when the optional agent token is unavailable",
   );
-  assert.match(authenticatedApp, /tokenError/);
+  assert.doesNotMatch(authenticatedApp, /if \(!agentToken\)/);
+  assert.doesNotMatch(authenticatedApp, /tokenError/);
   assert.match(refreshingToken, /getAccessTokenSilently/);
   assert.match(refreshingToken, /setTimeout/);
   assert.match(refreshingToken, /refreshIntervalMs/);

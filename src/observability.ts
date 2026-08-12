@@ -13,8 +13,23 @@ import { clientEnv, viteMode } from "./env";
 
 const endpoint = clientEnv.VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT;
 
+type RuntimeConfigWindow = Window & { __API_BASE_URL__?: string };
+
 function traceEndpoint(value: string): string {
   return new URL(value, window.location.origin).toString();
+}
+
+/** Returns trusted API origins that may receive browser W3C trace context. */
+export function tracePropagationOrigins(
+  browserOrigin: string,
+  apiBaseUrl: string,
+): string[] {
+  const apiOrigin = new URL(apiBaseUrl || "/", browserOrigin).origin;
+  return [...new Set([browserOrigin, apiOrigin])];
+}
+
+function configuredApiBaseUrl(): string {
+  return (window as RuntimeConfigWindow).__API_BASE_URL__ ?? "";
 }
 
 /** Starts opt-in browser tracing without collecting telemetry when no endpoint is configured. */
@@ -40,16 +55,21 @@ export function initializeBrowserTelemetry(): void {
     contextManager: new ZoneContextManager(),
   });
 
+  const propagationOrigins = tracePropagationOrigins(
+    window.location.origin,
+    configuredApiBaseUrl(),
+  );
+
   registerInstrumentations({
     instrumentations: [
       new DocumentLoadInstrumentation(),
       new FetchInstrumentation({
         ignoreUrls: ["/v1/traces"],
-        propagateTraceHeaderCorsUrls: [window.location.origin],
+        propagateTraceHeaderCorsUrls: propagationOrigins,
       }),
       new XMLHttpRequestInstrumentation({
         ignoreUrls: ["/v1/traces"],
-        propagateTraceHeaderCorsUrls: [window.location.origin],
+        propagateTraceHeaderCorsUrls: propagationOrigins,
       }),
     ],
   });

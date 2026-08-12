@@ -1,0 +1,58 @@
+.auth-callback-status {
+  border-top: 0.0625rem solid var(--border);
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+}
+.auth-callback-spinner {
+  animation: auth-callback-spin 900ms linear infinite;
+  border: 0.1875rem solid color-mix(in srgb, var(--primary) 18%, transparent);
+  border-radius: 50%;
+  border-top-color: var(--primary);
+  height: 1.5rem;
+  margin-bottom: 1.125rem;
+  width: 1.5rem;
+}
+.auth-callback-steps {
+  display: grid;
+  gap: 0.625rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.auth-callback-steps li {
+  align-items: center;
+  color: var(--muted-dim);
+  display: flex;
+  font-size: 0.8125rem;
+  gap: 0.625rem;
+}
+.auth-callback-steps li::before {
+  background: var(--border);
+  border-radius: 50%;
+  content: "";
+  height: 0.5rem;
+  width: 0.5rem;
+}
+.auth-callback-steps li.is-complete {
+  color: var(--text);
+}
+.auth-callback-steps li.is-complete::before {
+  background: var(--primary);
+  box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--primary) 16%, transparent);
+}
+.auth-callback-privacy {
+  color: var(--muted-dim);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  margin: 1.25rem 0 0;
+}
+@keyframes auth-callback-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-callback-spinner {
+    animation: none;
+  }
+}

@@ -1079,8 +1079,8 @@ test("new Flow, Report, and Run have independent creation routes", () => {
   );
   assert.match(
     newFlow,
-    /onCreated/,
-    "Flow page should own Flow persistence and navigation",
+    /APP_PATHS\.newFlowSystem/,
+    "the legacy Flow creation URL should redirect to its first dedicated step",
   );
   assert.match(
     newReport,

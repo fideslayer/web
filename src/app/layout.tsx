@@ -40,10 +40,6 @@ function AppShell() {
       systemPathMatch?.params.systemId ??
       selectedSystemId);
 
-  const isReleaseReviewPage = Boolean(useMatch(APP_PATHS.releaseReview));
-  const isConfidenceSpeedometerPage = Boolean(
-    useMatch(APP_PATHS.confidenceSpeedometer),
-  );
   const isSchedulesPage = Boolean(useMatch("/systems/:systemId/schedules"));
   const isAssistantPage = Boolean(useMatch(APP_PATHS.assistant));
   const agentRuntimeAvailable = useAgentRuntimeAvailable();
@@ -96,18 +92,6 @@ function AppShell() {
               </Link>
             </>
           ) : null}
-          <Link
-            to={APP_PATHS.releaseReview}
-            className={`settings-link ${isReleaseReviewPage ? "active" : ""}`}
-          >
-            {t("app.layout.validationReview")}
-          </Link>
-          <Link
-            to={APP_PATHS.confidenceSpeedometer}
-            className={`settings-link ${isConfidenceSpeedometerPage ? "active" : ""}`}
-          >
-            {t("app.layout.confidenceSpeedometer")}
-          </Link>
         </div>
         <WorkspaceSwitcher
           isLoading={workspacesLoading}
