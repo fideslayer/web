@@ -1,9 +1,18 @@
-import { Link, Outlet, useMatch, useNavigate } from "react-router-dom";
+import { useEffect } from "react";
+import {
+  Link,
+  Outlet,
+  useLocation,
+  useMatch,
+  useNavigate,
+  useParams,
+} from "react-router-dom";
 import placeholderIconUrl from "../assets/logos/fideslayer-placeholder.svg";
 import { ResizableAgentSidebar } from "../agent/resizable-agent-sidebar";
 import { useAgentRuntimeAvailable } from "../agent/agentRuntimeAvailability";
 import { useTranslation } from "../i18n";
 import { useWorkspaceContext } from "../auth/workspace-context";
+import { workspaceUrlSegment } from "../auth/workspace-url";
 import { WorkspaceSwitcher } from "../components/WorkspaceSwitcher/WorkspaceSwitcher";
 import { CreateMenu } from "../components/CreateMenu/CreateMenu";
 import { ProfileMenu } from "../components/ProfileMenu/ProfileMenu";
@@ -13,10 +22,58 @@ import { NavbarBreadcrumbs } from "./NavbarBreadcrumbs";
 export function AppLayout() {
   return (
     <AppStateProvider>
+      <WorkspaceUrlSynchronizer />
       <AppShell />
     </AppStateProvider>
   );
 }
+
+function WorkspaceUrlSynchronizer() {
+  /* screenshot-policy: nonvisual-query-rewire */
+  const { workspaceName } = useParams();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const { isLoading, selectedWorkspaceId, setSelectedWorkspaceId, workspaces } =
+    useWorkspaceContext();
+
+  useEffect(() => {
+    if (isLoading) return;
+
+    const workspace = workspaceName
+      ? workspaces.find(
+          ({ name }) => workspaceUrlSegment(name) === workspaceName,
+        )
+      : (workspaces.find(({ id }) => id === selectedWorkspaceId) ??
+        workspaces[0]);
+    if (!workspace) return;
+
+    if (workspace.id !== selectedWorkspaceId) {
+      setSelectedWorkspaceId(workspace.id);
+    }
+
+    const workspacePath = `/${workspaceUrlSegment(workspace.name)}`;
+    if (
+      !workspaceName ||
+      workspaceName !== workspaceUrlSegment(workspace.name)
+    ) {
+      void navigate(`${workspacePath}${location.search}${location.hash}`, {
+        replace: true,
+      });
+    }
+  }, [
+    isLoading,
+    location.hash,
+    location.search,
+    navigate,
+    selectedWorkspaceId,
+    setSelectedWorkspaceId,
+    workspaceName,
+    workspaces,
+  ]);
+
+  return null;
+}
+
 function AppShell() {
   const {
     exportWorkspace,
@@ -99,9 +156,12 @@ function AppShell() {
           selectedWorkspaceId={selectedWorkspaceId}
           workspaces={workspaces}
           onSelect={(workspaceId) => {
+            const workspace = workspaces.find(({ id }) => id === workspaceId);
+            if (!workspace) return;
+
             setSelectedWorkspaceId(workspaceId);
             setSelectedSystemId(null);
-            void navigate(APP_PATHS.home);
+            void navigate(`/${workspaceUrlSegment(workspace.name)}`);
           }}
         />
         <CreateMenu

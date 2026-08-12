@@ -66,4 +66,9 @@ export const router = createBrowserRouter([
       },
     ],
   },
+  {
+    path: "/:workspaceName",
+    element: <AppLayout />,
+    children: [{ index: true, element: <HomePage /> }],
+  },
 ]);
