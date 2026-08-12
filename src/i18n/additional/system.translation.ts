@@ -10,6 +10,10 @@ export const SYSTEM_TRANSLATIONS = {
       "Schedules are saved against this System and can only target this System's Flows and Environments.",
     "ui.system.edit": "Edit systems and environments",
     "ui.system.created": "System created",
+    "ui.system.alreadyExists": "System already exists",
+    "ui.system.alreadyExistsTitle": "Your System is ready",
+    "ui.system.alreadyExistsDescription":
+      "The System you intended to create is already available. You can continue using it.",
     "ui.system.nextSteps": "What would you like to do next?",
     "ui.system.nextStepsDescription":
       "Create an environment or configure a Flow for this System.",
@@ -26,6 +30,10 @@ export const SYSTEM_TRANSLATIONS = {
       "शेड्यूल इस सिस्टम के विरुद्ध सहेजे जाते हैं और केवल इस सिस्टम के प्रवाह और वातावरण को लक्षित कर सकते हैं।",
     "ui.system.edit": "सिस्टम और परिवेश संपादित करें",
     "ui.system.created": "सिस्टम बनाया गया",
+    "ui.system.alreadyExists": "सिस्टम पहले से मौजूद है",
+    "ui.system.alreadyExistsTitle": "आपका सिस्टम तैयार है",
+    "ui.system.alreadyExistsDescription":
+      "जिस सिस्टम को आप बनाना चाहते थे वह पहले से उपलब्ध है। आप उसका उपयोग जारी रख सकते हैं।",
     "ui.system.nextSteps": "अब आप क्या करना चाहेंगे?",
     "ui.system.nextStepsDescription":
       "इस सिस्टम के लिए एक परिवेश बनाएं या एक प्रवाह कॉन्फ़िगर करें।",
@@ -42,6 +50,10 @@ export const SYSTEM_TRANSLATIONS = {
       "Las programaciones se guardan para este sistema y solo pueden usar sus flujos y entornos.",
     "ui.system.edit": "Editar sistemas y entornos",
     "ui.system.created": "Sistema creado",
+    "ui.system.alreadyExists": "El sistema ya existe",
+    "ui.system.alreadyExistsTitle": "Tu sistema está listo",
+    "ui.system.alreadyExistsDescription":
+      "El sistema que querías crear ya está disponible. Puedes seguir utilizándolo.",
     "ui.system.nextSteps": "¿Qué te gustaría hacer ahora?",
     "ui.system.nextStepsDescription":
       "Crea un entorno o configura un flujo para este sistema.",
@@ -58,6 +70,10 @@ export const SYSTEM_TRANSLATIONS = {
       "התזמונים נשמרים עבור מערכת זו ויכולים להשתמש רק בזרימות ובסביבות שלה.",
     "ui.system.edit": "עריכת מערכות וסביבות",
     "ui.system.created": "המערכת נוצרה",
+    "ui.system.alreadyExists": "המערכת כבר קיימת",
+    "ui.system.alreadyExistsTitle": "המערכת שלך מוכנה",
+    "ui.system.alreadyExistsDescription":
+      "המערכת שהתכוונת ליצור כבר זמינה. אפשר להמשיך להשתמש בה.",
     "ui.system.nextSteps": "מה תרצה/י לעשות עכשיו?",
     "ui.system.nextStepsDescription":
       "אפשר ליצור סביבה או להגדיר זרימה עבור מערכת זו.",

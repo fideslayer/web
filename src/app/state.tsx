@@ -34,8 +34,8 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
         name: draft.systemName.trim(),
         workspaceId: selectedWorkspaceId,
       });
-      setSelectedSystemId(system.id);
-      return system.id;
+      setSelectedSystemId(system.systemId);
+      return system;
     },
     [createSystemMutation, selectedWorkspaceId],
   );

@@ -1,8 +1,8 @@
 export const APP_PATHS = {
   home: "/",
   newSystem: "/systems/new",
-  systemCreationDone: (systemId: string) =>
-    `/systems/new/done?systemId=${encodeURIComponent(systemId)}`,
+  systemCreationDone: (systemId: string, alreadyExisted = false) =>
+    `/systems/new/done?systemId=${encodeURIComponent(systemId)}${alreadyExisted ? "&alreadyExisted=true" : ""}`,
   newFlow: "/flows/new",
   newFlowSystem: "/flows/new/system",
   newFlowGoal: (systemId: string) =>

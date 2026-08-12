@@ -572,13 +572,18 @@ test("all manual System creation starts on the dedicated Systems new page", () =
   );
   assert.match(
     paths,
-    /systemCreationDone: \(systemId: string\) =>[\s\S]*\/systems\/new\/done\?systemId=/,
+    /systemCreationDone: \(systemId: string, alreadyExisted = false\) =>[\s\S]*\/systems\/new\/done\?systemId=/,
     "paths should preserve the created System in the completion URL",
   );
   assert.match(
     router,
     /path: "systems\/new\/done"/,
     "router should expose a dedicated System creation completion page",
+  );
+  assert.match(
+    routeScreenshots,
+    /path: "\/systems\/new\/done\?systemId=demo-system&alreadyExisted=true"/,
+    "route screenshots should capture the idempotent System creation result",
   );
   assert.match(
     routeScreenshots,
@@ -622,8 +627,13 @@ test("all manual System creation starts on the dedicated Systems new page", () =
   );
   assert.match(
     page,
-    /navigate\(APP_PATHS\.systemCreationDone\(systemId\)\)/,
-    "creation page should navigate to the dedicated success URL after persistence",
+    /systemCreationDone\(result\.systemId, result\.alreadyExisted\)/,
+    "creation page should preserve an idempotent result in the dedicated success URL",
+  );
+  assert.match(
+    systemCreationSuccess,
+    /ui\.system\.alreadyExists/,
+    "the completion page should clearly present existing Systems as a success",
   );
   assert.match(
     systemCreationSuccess,
