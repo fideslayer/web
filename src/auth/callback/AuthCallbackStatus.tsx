@@ -22,14 +22,20 @@ export function AuthCallbackStatus() {
         className="auth-callback-status"
         role="status"
       >
-        <div aria-hidden="true" className="auth-callback-spinner" />
+        <div aria-hidden="true" className="auth-callback-progress">
+          <div className="auth-callback-spinner" />
+          <div className="auth-callback-progress-track">
+            <span className="auth-callback-progress-value" />
+          </div>
+        </div>
         <ol className="auth-callback-steps">
           {CALLBACK_STEPS.map((step, index) => (
             <li
               className={index === 0 ? "is-complete" : "is-pending"}
               key={step}
             >
-              {t(step)}
+              <span className="auth-callback-step-indicator" />
+              <span>{t(step)}</span>
             </li>
           ))}
         </ol>
