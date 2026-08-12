@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 import {
+  allowVerifiedRenderedSnapshots,
   evaluateScreenshotPolicy,
   isNonVisualQueryRewire,
   isTranslationOnlyRewire,
@@ -29,6 +30,22 @@ test("component visual changes require a matching component screenshot update", 
 
   assert.equal(result.ok, false);
   assert.deepEqual(result.componentsMissingScreenshots, ["RunList"]);
+});
+
+test("verified unchanged rendered snapshots can satisfy structural component splits", () => {
+  const result = evaluateScreenshotPolicy([
+    "src/components/RunList/RunList.tsx",
+  ]);
+
+  assert.equal(allowVerifiedRenderedSnapshots(result, true), true);
+  assert.equal(allowVerifiedRenderedSnapshots(result, false), false);
+  assert.equal(
+    allowVerifiedRenderedSnapshots(
+      evaluateScreenshotPolicy(["src/theme.css"]),
+      true,
+    ),
+    false,
+  );
 });
 
 test("component state hooks do not require visual screenshot updates", () => {

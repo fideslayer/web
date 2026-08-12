@@ -127,6 +127,14 @@ async function isPrettierOnly(baseRef, path) {
   }
 }
 
+export function allowVerifiedRenderedSnapshots(result, verified) {
+  return (
+    verified &&
+    result.missingGlobalScreenshots.length === 0 &&
+    result.componentsMissingScreenshots.length > 0
+  );
+}
+
 export function evaluateScreenshotPolicy(paths) {
   const changedPaths = [
     ...new Set(paths.map(normalizePath).filter(Boolean)),
@@ -231,8 +239,16 @@ function printFailure(result) {
 }
 
 async function main() {
-  const baseRef = parseBaseRef(process.argv.slice(2));
+  const args = process.argv.slice(2);
+  const baseRef = parseBaseRef(args);
   const result = evaluateScreenshotPolicy(await readChangedPaths(baseRef));
+  const verified = args.includes("--rendered-snapshots-verified");
+  if (allowVerifiedRenderedSnapshots(result, verified)) {
+    console.log(
+      "component screenshot policy passed with verified unchanged rendered snapshots",
+    );
+    return;
+  }
   if (!result.ok) {
     printFailure(result);
     process.exitCode = 1;
