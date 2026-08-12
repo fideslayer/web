@@ -1,8 +1,10 @@
+import { cast } from "./type-assertions";
+
 type AccessTokenProvider = () => Promise<string | null>;
 
 const apiBaseUrl =
   (typeof window !== "undefined" &&
-    (window as Window & { __API_BASE_URL__?: string }).__API_BASE_URL__) ||
+    cast<Window & { __API_BASE_URL__?: string }>(window).__API_BASE_URL__) ||
   "";
 const apiPathPrefix = "/api/v1";
 
@@ -30,14 +32,14 @@ export async function requestApi<T>(
       parseApiErrorMessage(await response.text(), response.status),
     );
   }
-  if (response.status === 204) return undefined as T;
-  return (await response.json()) as T;
+  if (response.status === 204) return cast<T>(undefined);
+  return cast<T>(await response.json());
 }
 
 function parseApiErrorMessage(body: string, status: number) {
   if (!body) return `API request failed: HTTP ${status}`;
   try {
-    const parsed = JSON.parse(body) as { error?: unknown };
+    const parsed = cast<{ error?: unknown }>(JSON.parse(body));
     if (typeof parsed.error === "string" && parsed.error.trim()) {
       return parsed.error.replace(/^bad request: /, "");
     }

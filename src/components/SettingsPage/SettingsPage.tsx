@@ -1,14 +1,17 @@
 import { Alert, Button, Stack, TextInput } from "@mantine/core";
 import { useEffect, useState } from "react";
-import { updateWorkspace as updatePersistedWorkspace } from "../../generated/auth-service-client";
+import { updateWorkspace } from "../../generated/auth-service-client";
 import { useWorkspaceContext } from "../../auth/workspace-context";
 import { useTranslation } from "../../i18n";
 import "./settings-page.css";
 
 export function SettingsPage() {
   const { t } = useTranslation();
-  const { selectedWorkspaceId, updateWorkspace, workspaces } =
-    useWorkspaceContext();
+  const {
+    selectedWorkspaceId,
+    updateWorkspace: updateWorkspaceContext,
+    workspaces,
+  } = useWorkspaceContext();
   const workspace = workspaces.find(({ id }) => id === selectedWorkspaceId);
   const [name, setName] = useState(workspace?.name ?? "");
   const [error, setError] = useState<string | null>(null);
@@ -24,9 +27,7 @@ export function SettingsPage() {
     setError(null);
     setIsSaving(true);
     try {
-      updateWorkspace(
-        await updatePersistedWorkspace(workspace.id, name.trim()),
-      );
+      updateWorkspaceContext(await updateWorkspace(workspace.id, name.trim()));
     } catch (cause) {
       setError(
         cause instanceof Error ? cause.message : t("ui.settings.renameError"),
