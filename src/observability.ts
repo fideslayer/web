@@ -10,6 +10,7 @@ import {
   WebTracerProvider,
 } from "@opentelemetry/sdk-trace-web";
 import { clientEnv, viteMode } from "./env";
+import { cast } from "./type-assertions";
 
 const endpoint = clientEnv.VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT;
 
@@ -29,7 +30,7 @@ export function tracePropagationOrigins(
 }
 
 function configuredApiBaseUrl(): string {
-  return (window as RuntimeConfigWindow).__API_BASE_URL__ ?? "";
+  return cast<RuntimeConfigWindow>(window).__API_BASE_URL__ ?? "";
 }
 
 /** Starts opt-in browser tracing without collecting telemetry when no endpoint is configured. */
