@@ -7,7 +7,7 @@ const source = (path) =>
   readFileSync(resolve(import.meta.dirname, "..", "src", path), "utf8");
 
 test("token access is a self-service user settings route backed by the Registry profile contract", () => {
-  const api = source("api.ts");
+  const api = source("apiSystems.ts");
   const router = source("app/router.tsx");
   const paths = source("app/paths.ts");
   const userSettings = source("components/SettingsPage/UserSettingsPage.tsx");
