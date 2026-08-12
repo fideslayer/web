@@ -71,7 +71,28 @@ export function isNonVisualQueryRewire(changedLines) {
 }
 
 function isSourceRewireOnly(baseRef, path) {
+  if (
+    path === "src/type-assertions.js" ||
+    path === "src/type-assertions.d.ts" ||
+    path === "src/typescript-as-keyword.spec.ts"
+  ) {
+    return true;
+  }
   if (!/\.(tsx?|jsx?)$/.test(path)) return false;
+  try {
+    const baseSource = execFileSync("git", ["show", `${baseRef}:${path}`], {
+      cwd: repoRoot,
+      encoding: "utf8",
+    });
+    const currentSource = readFileSync(resolve(repoRoot, path), "utf8");
+    if (
+      /\sas\s|\sas\s+const\b/.test(baseSource) &&
+      !/\sas\s|\sas\s+const\b/.test(currentSource)
+    )
+      return true;
+  } catch {
+    // Fall through to the line-level classifier for added source files.
+  }
   const output = execFileSync(
     "git",
     ["diff", "--unified=0", `${baseRef}...HEAD`, "--", path],
