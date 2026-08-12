@@ -14,7 +14,7 @@ printf '%s\n' 'Running Knip dead-code analysis...'
 pnpm knip
 
 printf '%s\n' 'Running Prettier check for changed source files...'
-format_files=$(git diff --name-only --diff-filter=ACMR origin/main...HEAD -- '*.css' '*.js' '*.jsx' '*.ts' '*.tsx')
+format_files=$(git diff --name-only --diff-filter=ACMR origin/main...HEAD -- '*.css' '*.js' '*.jsx' '*.mjs' '*.ts' '*.tsx' '*.json' '*.yaml' '*.yml')
 if [ -n "$format_files" ]; then
   printf '%s\n' "$format_files" | xargs pnpm exec prettier --check
 fi
