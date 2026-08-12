@@ -37,10 +37,6 @@ const routes = [
     output: "src/app/systems/[systemId]/screenshots/default.png",
   },
   {
-    path: "/systems/demo-system/schedules",
-    output: "src/app/systems/[systemId]/schedules/screenshots/default.png",
-  },
-  {
     path: "/runs/run-demo",
     output: "src/app/runs/[runId]/screenshots/default.png",
   },
@@ -122,26 +118,6 @@ const fixtures = {
       updated_at: "2026-01-01T10:07:00Z",
     },
   ],
-  schedules: [
-    {
-      id: "schedule-demo",
-      system_id: "demo-system",
-      flow_id: "flow-demo",
-      flow_version: null,
-      environment_key: "staging",
-      enabled: true,
-      cadence: "weekday_daily",
-      local_time: "09:00",
-      timezone: "UTC",
-      next_run_at: "2026-01-02T09:00:00Z",
-      last_scheduled_run_id: null,
-      last_scheduled_run_status: null,
-      paused_reason: null,
-      last_occurrence: null,
-      created_at: "2026-01-01T10:00:00Z",
-      updated_at: "2026-01-01T10:00:00Z",
-    },
-  ],
   workspaceReports: [],
   systems: [],
   environmentSettings: {
@@ -176,8 +152,6 @@ async function startMockServer() {
     else if (path.match(/^\/workspaces\/[^/]+\/reports$/))
       body = fixtures.workspaceReports;
     else if (path === "/validations") body = fixtures.validations;
-    else if (path === "/schedules" || path === "/systems/demo-system/schedules")
-      body = fixtures.schedules;
     else if (path === "/systems") body = fixtures.systems;
     else if (path === "/settings/environments")
       body = fixtures.environmentSettings;

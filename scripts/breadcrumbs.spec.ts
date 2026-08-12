@@ -11,7 +11,6 @@ const labels = {
   environments: "Environments",
   flows: "System Flows",
   runs: "System Runs",
-  schedules: "System Scheduling",
   selectSystem: "Select a System",
   workspace: "Workspace",
 };

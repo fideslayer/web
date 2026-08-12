@@ -1,5 +1,5 @@
-export type { EnvironmentSettings, Evidence, Flow, Validation, Run, RunProgressItem, Schedule, WorkspaceReport } from "./apiTypes";
-import type { EnvironmentSettings, Evidence, Flow, Validation, Run, Schedule, StartValidationRunsRequest, StartValidationRunsResponse, WorkspaceReport } from "./apiTypes";
+export type { EnvironmentSettings, Evidence, Flow, Validation, Run, RunProgressItem, WorkspaceReport } from "./apiTypes";
+import type { EnvironmentSettings, Evidence, Flow, Validation, Run, StartValidationRunsRequest, StartValidationRunsResponse, WorkspaceReport } from "./apiTypes";
 export type { SystemMember, SystemMemberRole } from "./systemAccessTypes";
 import type { SystemMember, SystemMemberRole } from "./systemAccessTypes";
 const API_BASE_URL =
@@ -81,26 +81,6 @@ export const api = {
     }),
 
   deleteAccount: () => requestApi<void>("/account", { method: "DELETE" }),
-
-  listSchedules: () => requestApi<Schedule[]>("/schedules"),
-
-  listSystemSchedules: (systemId: string) => requestApi<Schedule[]>(`/systems/${encodeURIComponent(systemId)}/schedules`),
-
-  createSchedule: (schedule: Pick<Schedule, "flow_id" | "environment_key" | "local_time" | "timezone">) =>
-    requestApi<Schedule>("/schedules", {
-      method: "POST",
-      body: JSON.stringify(schedule),
-    }),
-
-  createSystemSchedule: (systemId: string, schedule: Pick<Schedule, "flow_id" | "environment_key" | "local_time" | "timezone">) => requestApi<Schedule>(`/systems/${encodeURIComponent(systemId)}/schedules`, { method: "POST", body: JSON.stringify(schedule) }),
-
-  pauseSchedule: (scheduleId: string, reason: string) =>
-    requestApi<Schedule>(`/schedules/${scheduleId}/pause`, {
-      method: "POST",
-      body: JSON.stringify({ reason }),
-    }),
-
-  resumeSchedule: (scheduleId: string) => requestApi<Schedule>(`/schedules/${scheduleId}/resume`, { method: "POST" }),
 
   listRuns: () => requestApi<Run[]>("/runs"),
 

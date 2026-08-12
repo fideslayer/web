@@ -11,7 +11,7 @@ test("legacy app state no longer aggregates TanStack server resources", () => {
 
   assert.doesNotMatch(
     state,
-    /useFlowsQuery|useRunsQuery|useValidationsQuery|useSchedulesQuery/,
+    /useFlowsQuery|useRunsQuery|useValidationsQuery/,
   );
   assert.doesNotMatch(
     state,

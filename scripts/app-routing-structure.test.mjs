@@ -33,7 +33,6 @@ test("app router is isolated in an app folder with route modules", () => {
   assertFile("app/runs/[runId]/page.tsx");
   assertFile("app/settings/page.tsx");
   assertFile("app/environments/page.tsx");
-  assertFile("app/systems/[systemId]/schedules/page.tsx");
   const router = read("app/router.tsx");
   assert.match(
     router,
@@ -55,16 +54,6 @@ test("app router is isolated in an app folder with route modules", () => {
     /path: "environments"/,
     "router should not expose a global environments route",
   );
-  assert.match(
-    router,
-    /path: "systems\/:systemId\/schedules"/,
-    "router should expose schedules under the selected System route",
-  );
-  assert.doesNotMatch(
-    router,
-    /path: "schedules"/,
-    "router should not expose a global schedules route",
-  );
 });
 test("every route page owns screenshot and mock directories", () => {
   const routeDirectories = [
@@ -72,7 +61,6 @@ test("every route page owns screenshot and mock directories", () => {
     "app/flows/new",
     "app/systems/new",
     "app/systems/[systemId]",
-    "app/systems/[systemId]/schedules",
     "app/runs/[runId]",
     "app/settings",
     "app/user-settings",
@@ -83,69 +71,6 @@ test("every route page owns screenshot and mock directories", () => {
     assertDirectory(`${routeDirectory}/screenshots`);
     assertDirectory(`${routeDirectory}/mocks`);
   }
-});
-test("scheduling is scoped to the selected System instead of global navigation", () => {
-  const paths = read("app/paths.ts");
-  const layout = read("app/layout.tsx");
-  const settingsPage = read("components/SettingsPage/SettingsPage.tsx");
-  const schedulesPage = read("app/systems/[systemId]/schedules/page.tsx");
-  const i18n = read("i18n/translation.ts");
-  const surface = `${paths}\n${layout}\n${settingsPage}\n${schedulesPage}\n${i18n}`;
-  assert.match(
-    paths,
-    /systemSchedules: \(systemId: string\) =>\s*`\/systems\/\$\{encodeURIComponent\(systemId\)\}\/schedules`/,
-    "paths should expose System-owned Scheduling",
-  );
-  assert.doesNotMatch(
-    paths,
-    /schedules: "\/schedules"/,
-    "paths should not expose global schedules",
-  );
-  assert.match(
-    layout,
-    /APP_PATHS\.systemSchedules\(activeSystemId\)/,
-    "sidebar should link schedules through the active System",
-  );
-  assert.match(
-    surface,
-    /"app\.layout\.systemScheduling"/,
-    "sidebar should label scheduling as active-System scoped",
-  );
-  assert.doesNotMatch(
-    layout,
-    /APP_PATHS\.schedules/,
-    "layout should not link to global schedules",
-  );
-  assert.doesNotMatch(
-    settingsPage,
-    /Schedules|Manage schedules|APP_PATHS\.schedules/,
-    "workspace settings should not expose global schedule management",
-  );
-  assert.match(
-    schedulesPage,
-    /useParams/,
-    "scheduling page should read the active system route param",
-  );
-  assert.match(
-    schedulesPage,
-    /flow\.system_id === activeSystemId/,
-    "scheduling page should filter flows to the active System",
-  );
-  assert.match(
-    schedulesPage,
-    /systemFlowIds\.has\(schedule\.flow_id\)/,
-    "scheduling page should filter schedules by active-System flow ids",
-  );
-  assert.match(
-    schedulesPage,
-    /ui\.schedules\.systemTitle/,
-    "scheduling page copy should name the System scope",
-  );
-  assert.match(
-    surface,
-    /SchedulePanel[\s\S]*flows=\{systemFlows\}[\s\S]*schedules=\{systemSchedules\}/,
-    "schedule creation and listing should receive only active-System data",
-  );
 });
 test("environments are managed under their System, not as a global workspace page", () => {
   const paths = read("app/paths.ts");
@@ -1379,7 +1304,7 @@ test("root App delegates routing instead of branching on pathname", () => {
   );
   assert.doesNotMatch(
     app,
-    /isSettingsPage|isSchedulesPage|isNewFlowPage/,
+    /isSettingsPage|isNewFlowPage/,
     "App should not branch on page routes",
   );
 });

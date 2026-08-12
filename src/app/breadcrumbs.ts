@@ -8,7 +8,6 @@ interface BreadcrumbLabels {
   environments: string;
   flows: string;
   runs: string;
-  schedules: string;
   selectSystem: string;
   workspace: string;
 }
@@ -57,7 +56,6 @@ function sectionForPath(
 ): string | null {
   if (pathname.endsWith("/flows")) return labels.flows;
   if (pathname.endsWith("/runs")) return labels.runs;
-  if (pathname.endsWith("/schedules")) return labels.schedules;
   if (pathname.endsWith("/environments")) return labels.environments;
   return null;
 }

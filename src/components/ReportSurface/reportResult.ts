@@ -112,8 +112,8 @@ function runReportTemplate(flow: Flow | null) {
   return { change, environment };
 }
 
-function fallbackRunChange(run: Run) {
-  return run.trigger === "scheduled" ? `Scheduled run${run.scheduled_for ? ` for ${run.scheduled_for}` : ""}` : "Manual validation run";
+function fallbackRunChange(_run: Run) {
+  return "Manual validation run";
 }
 
 function hasIncompleteEvidence(evidence: Evidence) {

@@ -18,8 +18,6 @@ export const APP_PATHS = {
   assistant: "/assistant",
   onboarding: "/onboarding",
   system: (systemId: string) => `/systems/${encodeURIComponent(systemId)}`,
-  systemSchedules: (systemId: string) =>
-    `/systems/${encodeURIComponent(systemId)}/schedules`,
   systemFlows: (systemId: string) =>
     `/systems/${encodeURIComponent(systemId)}/flows`,
   systemFlow: (systemId: string, flowId: string) =>
