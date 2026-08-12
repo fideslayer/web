@@ -146,4 +146,5 @@ export const TOKEN_ACCESS_TRANSLATIONS = {
     "ui.tokenAccess.manage": "टोकन एक्सेस प्रबंधित करें",
   },
 } as const;
-export type TokenAccessTranslationKey = keyof typeof TOKEN_ACCESS_TRANSLATIONS.en;
+export type TokenAccessTranslationKey =
+  keyof typeof TOKEN_ACCESS_TRANSLATIONS.en;
