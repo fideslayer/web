@@ -1,9 +1,10 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { api } from "../../api";
 import type { StartValidationRunsRequest } from "../../apiTypes";
+import { literal } from "../../type-assertions";
 
 const queryKeys = {
-  validations: ["validations"] as const,
+  validations: literal(["validations"]),
 };
 
 export function useStartValidationRunsMutation() {
