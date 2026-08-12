@@ -647,7 +647,8 @@ test("all manual System creation starts on the dedicated Systems new page", () =
   );
 });
 test("systems expose an attribute-based access model for shared ownership", () => {
-  const api = read("api.ts");
+  const api = read("apiSystems.ts");
+  const apiClient = read("apiClient.ts");
   const apiTypes = read("apiTypes.ts");
   const preferences = read("components/RunSetupPage/environmentPreferences.ts");
   const accessSummary = read("components/SettingsPage/SystemAccessSummary.tsx");
@@ -660,6 +661,7 @@ test("systems expose an attribute-based access model for shared ownership", () =
     "components/SettingsPage/SystemAccessPolicyEditor.tsx",
   );
   const surface = `${api}
+${apiClient}
 ${apiTypes}
 ${preferences}
 ${accessSummary}
@@ -714,7 +716,7 @@ ${policyEditor}`;
   );
   assert.match(
     surface,
-    /authToken/,
+    /accessTokenProvider/,
     "members API calls should send a bearer JWT",
   );
   assert.doesNotMatch(
@@ -725,13 +727,14 @@ ${policyEditor}`;
 });
 test("system access management edits persisted members through the API", () => {
   assertFile("components/SettingsPage/SystemMembersManager.tsx");
-  const api = read("api.ts");
+  const api = read("apiSystems.ts");
+  const apiClient = read("apiClient.ts");
   const systemCard = read("components/SettingsPage/SystemCard.tsx");
   const membersManager = read(
     "components/SettingsPage/SystemMembersManager.tsx",
   );
   const memberQueries = read("app/queries/systemMembers.ts");
-  const surface = `${api}\n${systemCard}\n${membersManager}\n${memberQueries}`;
+  const surface = `${api}\n${apiClient}\n${systemCard}\n${membersManager}\n${memberQueries}`;
   assert.match(
     surface,
     /SystemMembersManager/,
@@ -764,7 +767,7 @@ test("system access management edits persisted members through the API", () => {
   );
   assert.match(
     surface,
-    /authToken/,
+    /accessTokenProvider/,
     "members API calls should carry the current JWT",
   );
 });
@@ -1341,11 +1344,11 @@ test("release review exposes grouped run progress before final report", () => {
   );
 });
 test("web API client targets the explicit v1 contract", () => {
-  const api = read("api.ts");
+  const api = read("apiClient.ts");
   const comparisonData = read("stories/comparisonData.ts");
   assert.match(
     api,
-    /API_PATH_PREFIX = "\/api\/v1"/,
+    /apiPathPrefix = "\/api\/v1"/,
     "client should call the versioned API contract",
   );
   assert.match(

@@ -33,3 +33,17 @@ export async function listWorkspaces() {
   }
   return data;
 }
+
+export async function updateWorkspace(workspaceId: string, name: string) {
+  const { data, error } = await authServiceClient.PATCH(
+    "/v1/workspaces/{workspace_id}",
+    {
+      body: { name },
+      params: { path: { workspace_id: workspaceId } },
+    },
+  );
+  if (error || !data) {
+    throw new Error("Unable to update the workspace name.");
+  }
+  return data;
+}

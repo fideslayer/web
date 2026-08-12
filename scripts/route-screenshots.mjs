@@ -143,6 +143,11 @@ const fixtures = {
     },
   ],
   workspaceReports: [],
+  workspaces: [{ id: "development", name: "Development" }],
+  workspaceMemberships: [
+    { user_id: "auth0|owner", role: "owner" },
+    { user_id: "auth0|member", role: "member" },
+  ],
   systems: [],
   environmentSettings: {
     environments: {
@@ -173,6 +178,9 @@ async function startMockServer() {
       };
     else if (path === "/flows") body = fixtures.flows;
     else if (path === "/runs") body = fixtures.runs;
+    else if (path === "/workspaces") body = fixtures.workspaces;
+    else if (path.match(/^\/workspaces\/[^/]+\/memberships$/))
+      body = fixtures.workspaceMemberships;
     else if (path.match(/^\/workspaces\/[^/]+\/reports$/))
       body = fixtures.workspaceReports;
     else if (path === "/validations") body = fixtures.validations;

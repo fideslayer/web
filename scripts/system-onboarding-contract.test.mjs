@@ -11,6 +11,7 @@ function read(path) {
 test("System onboarding persists through Registry and explains owner-grant failures", () => {
   const state = read("app/state.tsx");
   const queries = read("app/queries/workspaceData.ts");
+  const workspaceApi = read("apiWorkspace.ts");
   const page = read("app/systems/new/page.tsx");
   const workspaceContext = read("auth/workspace-context.tsx");
   const translations = read("i18n/workflow.translation.ts");
@@ -29,8 +30,8 @@ test("System onboarding persists through Registry and explains owner-grant failu
   );
   assert.match(
     queries,
-    /registryClient\.GET\(\s*"\/api\/v1\/systems"/,
-    "System discovery should use Registry's authorized collection endpoint",
+    /workspaceApi\.listSystems\(workspaceId\)/,
+    "System discovery should use the selected Workspace collection",
   );
   assert.match(
     generatedAuthService,
@@ -78,8 +79,13 @@ test("System onboarding persists through Registry and explains owner-grant failu
     "the query mutation should create the System through Registry with its workspace",
   );
   assert.match(
+    workspaceApi,
+    /`\/systems\?workspace_id=\$\{encodeURIComponent\(workspaceId\)\}`/,
+    "the Workspace collection request should be scoped by selected Workspace",
+  );
+  assert.match(
     queries,
-    /invalidateQueries\(\{ queryKey: queryKeys\.systems \}\)/,
+    /invalidateQueries\(\{ queryKey: \["systems"\] \}\)/,
     "the query cache should refresh the persisted collection after owner creation succeeds",
   );
   assert.doesNotMatch(
