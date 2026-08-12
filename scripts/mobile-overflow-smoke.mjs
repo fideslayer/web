@@ -198,11 +198,11 @@ try {
           ? [run]
           : path === "/api/v1/validations"
             ? []
-              : path === "/api/v1/settings/environments"
-                ? { environments: flow.environments }
-                : path === `/api/v1/runs/${run.id}/evidence`
-                  ? evidence
-                  : {};
+            : path === "/api/v1/settings/environments"
+              ? { environments: flow.environments }
+              : path === `/api/v1/runs/${run.id}/evidence`
+                ? evidence
+                : {};
     await route.fulfill({
       status: 200,
       contentType: "application/json",

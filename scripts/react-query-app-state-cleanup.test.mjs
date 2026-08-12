@@ -9,10 +9,7 @@ const source = (path) =>
 test("legacy app state no longer aggregates TanStack server resources", () => {
   const state = source("app/state.tsx");
 
-  assert.doesNotMatch(
-    state,
-    /useFlowsQuery|useRunsQuery|useValidationsQuery/,
-  );
+  assert.doesNotMatch(state, /useFlowsQuery|useRunsQuery|useValidationsQuery/);
   assert.doesNotMatch(
     state,
     /setInterval\(/,

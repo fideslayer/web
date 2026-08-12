@@ -51,11 +51,9 @@ export const SYSTEM_TRANSLATIONS = {
   },
   he: {
     "ui.system.pageEyebrow": "מערכת",
-    "ui.system.pageDescription":
-      "ניהול הזרימות והסביבות של מערכת זו מדף אחד.",
+    "ui.system.pageDescription": "ניהול הזרימות והסביבות של מערכת זו מדף אחד.",
     "ui.system.configuration": "הגדרות מערכת",
-    "ui.system.configurationDescription":
-      "עדכון המערכת והסביבות שלה.",
+    "ui.system.configurationDescription": "עדכון המערכת והסביבות שלה.",
     "ui.system.edit": "עריכת מערכות וסביבות",
     "ui.system.created": "המערכת נוצרה",
     "ui.system.nextSteps": "מה תרצה/י לעשות עכשיו?",

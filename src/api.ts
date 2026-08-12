@@ -1,9 +1,28 @@
-export type { EnvironmentSettings, Evidence, Flow, Validation, Run, RunProgressItem, WorkspaceReport } from "./apiTypes";
-import type { EnvironmentSettings, Evidence, Flow, Validation, Run, StartValidationRunsRequest, StartValidationRunsResponse, WorkspaceReport } from "./apiTypes";
+export type {
+  EnvironmentSettings,
+  Evidence,
+  Flow,
+  Validation,
+  Run,
+  RunProgressItem,
+  WorkspaceReport,
+} from "./apiTypes";
+import type {
+  EnvironmentSettings,
+  Evidence,
+  Flow,
+  Validation,
+  Run,
+  StartValidationRunsRequest,
+  StartValidationRunsResponse,
+  WorkspaceReport,
+} from "./apiTypes";
 export type { SystemMember, SystemMemberRole } from "./systemAccessTypes";
 import type { SystemMember, SystemMemberRole } from "./systemAccessTypes";
 const API_BASE_URL =
-  (typeof window !== "undefined" && (window as Window & { __API_BASE_URL__?: string }).__API_BASE_URL__) || "";
+  (typeof window !== "undefined" &&
+    (window as Window & { __API_BASE_URL__?: string }).__API_BASE_URL__) ||
+  "";
 const API_PATH_PREFIX = "/api/v1";
 type AccessTokenProvider = () => Promise<string | null>;
 
@@ -48,17 +67,41 @@ function parseApiErrorMessage(body: string, status: number) {
   return body;
 }
 export const api = {
-  createFlow: (flow: Omit<Flow, "id" | "created_at">) => requestApi<Flow>("/flows", { method: "POST", body: JSON.stringify(flow) }),
+  createFlow: (flow: Omit<Flow, "id" | "created_at">) =>
+    requestApi<Flow>("/flows", { method: "POST", body: JSON.stringify(flow) }),
   listFlows: () => requestApi<Flow[]>("/flows"),
-  listWorkspaceReports: (workspaceId: string) => requestApi<WorkspaceReport[]>(`/workspaces/${encodeURIComponent(workspaceId)}/reports`),
-  getWorkspaceReport: (workspaceId: string, reportId: string) => requestApi<WorkspaceReport>(`/workspaces/${encodeURIComponent(workspaceId)}/reports/${encodeURIComponent(reportId)}`),
-  createWorkspaceReport: (workspaceId: string, report: Pick<WorkspaceReport, "name" | "description" | "template">) =>
-    requestApi<WorkspaceReport>(`/workspaces/${encodeURIComponent(workspaceId)}/reports`, { method: "POST", body: JSON.stringify(report) }),
-  updateWorkspaceReport: (workspaceId: string, reportId: string, report: Pick<WorkspaceReport, "name" | "description" | "template">) =>
-    requestApi<WorkspaceReport>(`/workspaces/${encodeURIComponent(workspaceId)}/reports/${encodeURIComponent(reportId)}`, { method: "PUT", body: JSON.stringify(report) }),
+  listWorkspaceReports: (workspaceId: string) =>
+    requestApi<WorkspaceReport[]>(
+      `/workspaces/${encodeURIComponent(workspaceId)}/reports`,
+    ),
+  getWorkspaceReport: (workspaceId: string, reportId: string) =>
+    requestApi<WorkspaceReport>(
+      `/workspaces/${encodeURIComponent(workspaceId)}/reports/${encodeURIComponent(reportId)}`,
+    ),
+  createWorkspaceReport: (
+    workspaceId: string,
+    report: Pick<WorkspaceReport, "name" | "description" | "template">,
+  ) =>
+    requestApi<WorkspaceReport>(
+      `/workspaces/${encodeURIComponent(workspaceId)}/reports`,
+      { method: "POST", body: JSON.stringify(report) },
+    ),
+  updateWorkspaceReport: (
+    workspaceId: string,
+    reportId: string,
+    report: Pick<WorkspaceReport, "name" | "description" | "template">,
+  ) =>
+    requestApi<WorkspaceReport>(
+      `/workspaces/${encodeURIComponent(workspaceId)}/reports/${encodeURIComponent(reportId)}`,
+      { method: "PUT", body: JSON.stringify(report) },
+    ),
   deleteWorkspaceReport: (workspaceId: string, reportId: string) =>
-    requestApi<void>(`/workspaces/${encodeURIComponent(workspaceId)}/reports/${encodeURIComponent(reportId)}`, { method: "DELETE" }),
-  getEnvironmentSettings: () => requestApi<EnvironmentSettings>("/settings/environments"),
+    requestApi<void>(
+      `/workspaces/${encodeURIComponent(workspaceId)}/reports/${encodeURIComponent(reportId)}`,
+      { method: "DELETE" },
+    ),
+  getEnvironmentSettings: () =>
+    requestApi<EnvironmentSettings>("/settings/environments"),
 
   updateEnvironmentSettings: (settings: EnvironmentSettings) =>
     requestApi<EnvironmentSettings>("/settings/environments", {
@@ -67,18 +110,30 @@ export const api = {
     }),
 
   listSystemMembers: (systemId: string) =>
-    requestApi<SystemMember[]>(`/systems/${encodeURIComponent(systemId)}/members`),
+    requestApi<SystemMember[]>(
+      `/systems/${encodeURIComponent(systemId)}/members`,
+    ),
 
-  upsertSystemMember: (systemId: string, userId: string, role: SystemMemberRole) =>
-    requestApi<SystemMember>(`/systems/${encodeURIComponent(systemId)}/members/${encodeURIComponent(userId)}`, {
-      method: "PUT",
-      body: JSON.stringify({ role }),
-    }),
+  upsertSystemMember: (
+    systemId: string,
+    userId: string,
+    role: SystemMemberRole,
+  ) =>
+    requestApi<SystemMember>(
+      `/systems/${encodeURIComponent(systemId)}/members/${encodeURIComponent(userId)}`,
+      {
+        method: "PUT",
+        body: JSON.stringify({ role }),
+      },
+    ),
 
   removeSystemMember: (systemId: string, userId: string) =>
-    requestApi<SystemMember[]>(`/systems/${encodeURIComponent(systemId)}/members/${encodeURIComponent(userId)}`, {
-      method: "DELETE",
-    }),
+    requestApi<SystemMember[]>(
+      `/systems/${encodeURIComponent(systemId)}/members/${encodeURIComponent(userId)}`,
+      {
+        method: "DELETE",
+      },
+    ),
 
   deleteAccount: () => requestApi<void>("/account", { method: "DELETE" }),
 
@@ -86,7 +141,12 @@ export const api = {
 
   listValidations: () => requestApi<Validation[]>("/validations"),
 
-  createValidation: (check: Pick<Validation, "change_context" | "environment_key" | "flow_ids"> & { run_ids?: string[] }) =>
+  createValidation: (
+    check: Pick<
+      Validation,
+      "change_context" | "environment_key" | "flow_ids"
+    > & { run_ids?: string[] },
+  ) =>
     requestApi<Validation>("/validations", {
       method: "POST",
       body: JSON.stringify(check),
@@ -98,13 +158,19 @@ export const api = {
       body: JSON.stringify(request),
     }),
 
-  getEvidence: (runId: string) => requestApi<Evidence>(`/runs/${runId}/evidence`),
+  getEvidence: (runId: string) =>
+    requestApi<Evidence>(`/runs/${runId}/evidence`),
 
   startRun: (flowId: string, environmentKey?: string | null) =>
-    requestApi<Run>(`/runs/${flowId}/start`, environmentKey ? {
-      method: "POST",
-      body: JSON.stringify({ environment_key: environmentKey }),
-    } : { method: "POST" }),
+    requestApi<Run>(
+      `/runs/${flowId}/start`,
+      environmentKey
+        ? {
+            method: "POST",
+            body: JSON.stringify({ environment_key: environmentKey }),
+          }
+        : { method: "POST" },
+    ),
 
   stopRun: (runId: string) =>
     requestApi<Run>(`/runs/${runId}/stop`, {
@@ -112,15 +178,21 @@ export const api = {
       body: JSON.stringify({}),
     }).then(() => ({ stopping: true })),
 
-  review: (runId: string, decision: "pass" | "block" | "exception", note: string) =>
+  review: (
+    runId: string,
+    decision: "pass" | "block" | "exception",
+    note: string,
+  ) =>
     requestApi<Run>(`/runs/${runId}/review`, {
       method: "POST",
       body: JSON.stringify({ decision, note }),
     }),
 
-  archiveRun: (runId: string) => requestApi<Run>(`/runs/${runId}/archive`, { method: "POST" }),
+  archiveRun: (runId: string) =>
+    requestApi<Run>(`/runs/${runId}/archive`, { method: "POST" }),
 
-  unarchiveRun: (runId: string) => requestApi<Run>(`/runs/${runId}/unarchive`, { method: "POST" }),
+  unarchiveRun: (runId: string) =>
+    requestApi<Run>(`/runs/${runId}/unarchive`, { method: "POST" }),
 };
 
 function authHeaders(authToken: string) {
