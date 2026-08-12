@@ -16,6 +16,10 @@ export function AgentRuntimeProvider({
 
   useEffect(() => {
     if (screenshotMode) return;
+    if (!token) {
+      setAvailable(false);
+      return;
+    }
 
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 1500);
@@ -45,6 +49,9 @@ export function AgentRuntimeProvider({
           headers={
             token ? { Authorization: ["Be", "arer", token].join(" ") } : {}
           }
+          onError={() => {
+            setAvailable(false);
+          }}
           runtimeUrl={agentRuntimeUrl}
         >
           {children}

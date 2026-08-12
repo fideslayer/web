@@ -35,7 +35,7 @@ export function AuthenticatedApp() {
   } = useAuth0();
   const deleteAccount = useDeleteAccountMutation();
   const isAuthCallback = isAuthCallbackPath();
-  const { error: tokenError, token: agentToken } = useRefreshingAccessToken(
+  const { token: agentToken } = useRefreshingAccessToken(
     isAuthenticated,
     getAccessTokenSilently,
     auth0Config?.agentMcpAudience,
@@ -90,25 +90,8 @@ export function AuthenticatedApp() {
       <AuthScreen title={t("app.auth.error.title")} detail={error.message} />
     );
   }
-  if (tokenError) {
-    return (
-      <AuthScreen
-        title={t("app.auth.error.title")}
-        detail={tokenError.message}
-      />
-    );
-  }
   if (!isAuthenticated) {
     return <UniversalEmailSignIn loginWithRedirect={loginWithRedirect} />;
-  }
-  if (!agentToken) {
-    if (isAuthCallback) return <AuthCallbackStatus />;
-    return (
-      <AuthScreen
-        title={t("app.auth.checkingSession.title")}
-        detail={t("app.auth.checkingSession.detail")}
-      />
-    );
   }
 
   return (

@@ -87,8 +87,12 @@ test("an agent runtime 401 does not expire the authenticated product session", a
   assert.doesNotMatch(provider, /onSessionExpired/);
   assert.doesNotMatch(provider, /response\.status === 401/);
   assert.doesNotMatch(provider, /isUnauthorizedAgentError\(error\)/);
+  assert.match(provider, /if \(!token\) \{\s*setAvailable\(false\);/);
+  assert.match(provider, /onError=\{\(\) => \{\s*setAvailable\(false\);/);
   assert.doesNotMatch(app, /onSessionExpired=/);
   assert.doesNotMatch(authenticatedApp, /sessionExpired/);
   assert.doesNotMatch(authenticatedApp, /SessionExpiredScreen/);
   assert.doesNotMatch(authenticatedApp, /onSessionExpired=/);
+  assert.doesNotMatch(authenticatedApp, /if \(tokenError\)/);
+  assert.doesNotMatch(authenticatedApp, /if \(!agentToken\)/);
 });
