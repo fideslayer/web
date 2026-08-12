@@ -8,12 +8,15 @@ function read(path) {
   return readFileSync(join(root, "src", path), "utf8");
 }
 
-test("Flow creation gives each step a stable, deep-linkable route", () => {
+test("Flow creation gives each step a stable, scope-aware route", () => {
   const paths = read("app/paths.ts");
   const router = read("app/router.tsx");
   const startPage = read("app/flows/new/page.tsx");
   const systemPage = read("app/flows/new/system/page.tsx");
   const goalPage = read("app/flows/new/goal/page.tsx");
+  const scopedPage = read(
+    "app/workspaces/[workspaceId]/systems/[systemId]/flow/new/page.tsx",
+  );
   const systemStep = read(
     "components/FlowForm/FlowSystemStep/FlowSystemStep.tsx",
   );
@@ -30,6 +33,11 @@ test("Flow creation gives each step a stable, deep-linkable route", () => {
     "paths should preserve the selected persisted System in the goal-step URL",
   );
   assert.match(
+    paths,
+    /newSystemFlow: \(workspaceId: string, systemId: string\)[\s\S]*\/workspaces\/\$\{encodeURIComponent\(workspaceId\)\}\/systems\/\$\{encodeURIComponent\(systemId\)\}\/flow\/new/,
+    "paths should scope Flow creation to its Workspace and System",
+  );
+  assert.match(
     router,
     /path: "flows\/new\/system"/,
     "router should expose the System selection step",
@@ -38,6 +46,11 @@ test("Flow creation gives each step a stable, deep-linkable route", () => {
     router,
     /path: "flows\/new\/goal"/,
     "router should expose the goal step",
+  );
+  assert.match(
+    router,
+    /path: "workspaces\/:workspaceId\/systems\/:systemId\/flow\/new"/,
+    "router should expose the canonical Workspace and System scoped Flow route",
   );
   assert.match(
     startPage,
@@ -56,8 +69,13 @@ test("Flow creation gives each step a stable, deep-linkable route", () => {
   );
   assert.match(
     systemStep,
-    /APP_PATHS\.newFlowGoal\(systemId\)/,
-    "System selection should advance to the goal route",
+    /APP_PATHS\.newSystemFlow\(selectedWorkspaceId, systemId\)/,
+    "System selection should update the canonical scoped Flow URL",
+  );
+  assert.match(
+    scopedPage,
+    /FlowGoalStep systemId=\{decodedSystemId\}/,
+    "the scoped Flow route should create a Flow for the System from its URL",
   );
   assert.match(
     goalStep,

@@ -25,6 +25,11 @@ const routes = [
     output: "src/app/flows/new/goal/screenshots/default.png",
   },
   {
+    path: "/workspaces/development/systems/demo-system/flow/new",
+    output:
+      "src/app/workspaces/[workspaceId]/systems/[systemId]/flow/new/screenshots/default.png",
+  },
+  {
     path: "/systems/new",
     output: "src/app/systems/new/screenshots/default.png",
   },

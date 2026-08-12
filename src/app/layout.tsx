@@ -160,7 +160,11 @@ function AppShell() {
         <CreateMenu
           exportWorkspace={exportWorkspace}
           importWorkspace={importWorkspace}
-          newFlowPath={APP_PATHS.newFlow}
+          newFlowPath={
+            activeSystemId && selectedWorkspaceId
+              ? APP_PATHS.newSystemFlow(selectedWorkspaceId, activeSystemId)
+              : APP_PATHS.newFlow
+          }
           newRunPath={APP_PATHS.newRun}
           newReportPath={APP_PATHS.newReport}
           newSystemPath={APP_PATHS.newSystem}

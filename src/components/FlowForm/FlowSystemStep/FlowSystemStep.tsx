@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { useTranslation } from "../../../i18n";
 import type { SystemRecord } from "../../../systems";
 import { APP_PATHS } from "../../../app/paths";
+import { useWorkspaceContext } from "../../../auth/workspace-context";
 import { FidesButton } from "../../FidesButton/FidesButton";
 
 type FlowSystemStepProperties = {
@@ -17,6 +18,7 @@ export function FlowSystemStep({
 }: FlowSystemStepProperties) {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const { selectedWorkspaceId } = useWorkspaceContext();
   const [systemId, setSystemId] = useState("");
 
   useEffect(() => {
@@ -33,7 +35,9 @@ export function FlowSystemStep({
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    void navigate(APP_PATHS.newFlowGoal(systemId));
+    if (selectedWorkspaceId) {
+      void navigate(APP_PATHS.newSystemFlow(selectedWorkspaceId, systemId));
+    }
   }
 
   return (

@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MemoryRouter } from "react-router-dom";
+import { WorkspaceContextProvider } from "../../../auth/workspace-context";
 import { FlowSystemStep } from "./FlowSystemStep";
 
 const meta = {
@@ -7,9 +8,11 @@ const meta = {
   component: FlowSystemStep,
   decorators: [
     (Story) => (
-      <MemoryRouter>
-        <Story />
-      </MemoryRouter>
+      <WorkspaceContextProvider fallbackWorkspaceIds={["development"]}>
+        <MemoryRouter>
+          <Story />
+        </MemoryRouter>
+      </WorkspaceContextProvider>
     ),
   ],
 } satisfies Meta<typeof FlowSystemStep>;
