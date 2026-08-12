@@ -1,5 +1,5 @@
 import { useAuth0 } from "@auth0/auth0-react";
-import { lazy, Suspense, useCallback, useEffect, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect } from "react";
 import { RouterProvider } from "react-router-dom";
 import { router } from "../app/router";
 import { useDeleteAccountMutation } from "../app/queries/account";
@@ -7,7 +7,6 @@ import { setAccessTokenProvider } from "../api";
 import { setAuthServiceAccessTokenProvider } from "../generated/auth-service-client";
 import { setRegistryAccessTokenProvider } from "../generated/registry-client";
 import { useTranslation } from "../i18n";
-import { SessionExpiredScreen } from "../components/SessionExpiredScreen/SessionExpiredScreen";
 import { AuthSessionProvider } from "./auth-session-context";
 import { AuthCallbackStatus } from "./callback/AuthCallbackStatus";
 import { isAuthCallbackPath } from "./callback/auth-callback-path";
@@ -25,7 +24,6 @@ const LazyAgentRuntimeProvider = lazy(async () => {
 
 export function AuthenticatedApp() {
   const { t } = useTranslation();
-  const [sessionExpired, setSessionExpired] = useState(false);
   const {
     error,
     getAccessTokenSilently,
@@ -64,13 +62,6 @@ export function AuthenticatedApp() {
       getAccessTokenSilently(accessTokenOptions(auth0Config?.audience)),
     [getAccessTokenSilently],
   );
-  const handleSessionExpired = useCallback(() => {
-    setAccessTokenProvider(null);
-    setAuthServiceAccessTokenProvider(null);
-    setRegistryAccessTokenProvider(null);
-    setSessionExpired(true);
-  }, []);
-
   const handleSignOut = useCallback(() => {
     setAccessTokenProvider(null);
     setAuthServiceAccessTokenProvider(null);
@@ -99,12 +90,11 @@ export function AuthenticatedApp() {
       <AuthScreen title={t("app.auth.error.title")} detail={error.message} />
     );
   }
-  if (sessionExpired || tokenError) {
+  if (tokenError) {
     return (
-      <SessionExpiredScreen
-        onSignIn={() => {
-          void loginWithRedirect();
-        }}
+      <AuthScreen
+        title={t("app.auth.error.title")}
+        detail={tokenError.message}
       />
     );
   }
@@ -136,10 +126,7 @@ export function AuthenticatedApp() {
             />
           }
         >
-          <LazyAgentRuntimeProvider
-            onSessionExpired={handleSessionExpired}
-            token={agentToken}
-          >
+          <LazyAgentRuntimeProvider token={agentToken}>
             <RouterProvider router={router} />
           </LazyAgentRuntimeProvider>
         </Suspense>
