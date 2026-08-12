@@ -1,3 +1,4 @@
+import { cast } from "../../type-assertions";
 import { useSortable } from "@dnd-kit/sortable";
 import { Select } from "@mantine/core";
 import { CSS } from "@dnd-kit/utilities";
@@ -105,7 +106,7 @@ function QuestionAnswerSelect({
         ]}
         value={block.answerType}
         onChange={(value) => {
-          if (value) onUpdate({ answerType: value as ReportAnswerType });
+          if (value) onUpdate({ answerType: cast<ReportAnswerType>(value) });
         }}
       />
     </label>

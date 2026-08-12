@@ -1,3 +1,4 @@
+import { literal } from "../../type-assertions";
 import type { SystemAccessPolicy } from "../../systemAccessTypes";
 
 export interface EnvironmentPromptDraft {
@@ -90,21 +91,20 @@ export function selectedEnvironment(
 export function environmentMap(state: EnvironmentPromptState) {
   return Object.fromEntries(
     state.environments
-      .map(
-        (environment) =>
-          [
-            environment.name.trim(),
-            {
-              access_policy: environment.accessPolicy ?? undefined,
-              initial_prompt: environment.initialPrompt.trim(),
-              runtime: "kubernetes",
-              site_url:
-                environment.siteUrl?.trim() ||
-                extractFirstUrl(environment.initialPrompt) ||
-                undefined,
-              system_name: environment.systemName?.trim() || undefined,
-            },
-          ] as const,
+      .map((environment) =>
+        literal([
+          environment.name.trim(),
+          {
+            access_policy: environment.accessPolicy ?? undefined,
+            initial_prompt: environment.initialPrompt.trim(),
+            runtime: "kubernetes",
+            site_url:
+              environment.siteUrl?.trim() ||
+              extractFirstUrl(environment.initialPrompt) ||
+              undefined,
+            system_name: environment.systemName?.trim() || undefined,
+          },
+        ]),
       )
       .filter(([name, environment]) => name && environment.initial_prompt),
   );

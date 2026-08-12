@@ -1,10 +1,11 @@
+import { literal } from "../../type-assertions";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "../../api";
 import type { Flow } from "../../api";
 
 const queryKeys = {
-  flows: ["flows"] as const,
-  runs: ["runs"] as const,
+  flows: literal(["flows"]),
+  runs: literal(["runs"]),
 };
 
 export function useFlowsQuery() {

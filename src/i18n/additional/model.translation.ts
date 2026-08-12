@@ -1,6 +1,7 @@
+import { literal } from "../../type-assertions";
 // cspell:disable
 
-export const MODEL_TRANSLATIONS = {
+export const MODEL_TRANSLATIONS = literal({
   en: {
     "ui.model.eyebrow": "System run model",
     "ui.model.title": "System owns Flows and Environments",
@@ -37,6 +38,6 @@ export const MODEL_TRANSLATIONS = {
     "ui.model.rule":
       "כך זה עובד: System הוא ההורה; Flows ו־Environments הם אחים; Run משתמש בזרימה אחת עם סביבה אחת.",
   },
-} as const;
+});
 
 export type ModelTranslationKey = keyof typeof MODEL_TRANSLATIONS.en;

@@ -1,8 +1,9 @@
+import { literal } from "../type-assertions";
 import { MantineProvider, createTheme } from "@mantine/core";
 import { useEffect, type ReactNode } from "react";
 import { useThemeMode, type ThemeMode } from "../theme";
 
-const fidesBlue = [
+const fidesBlue = literal([
   "#eef3ff",
   "#dce6ff",
   "#b9caff",
@@ -13,7 +14,7 @@ const fidesBlue = [
   "#2b51c7",
   "#2444a7",
   "#1c367f",
-] as const;
+]);
 
 const fidesTheme = createTheme({
   primaryColor: "fidesBlue",

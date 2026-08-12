@@ -1,3 +1,4 @@
+import { cast } from "./type-assertions";
 import { z } from "zod";
 
 const optionalText = z.string().trim().min(1).optional();
@@ -34,7 +35,7 @@ const clientEnvSchema = z.preprocess(
   (raw) => {
     if (!raw || typeof raw !== "object") return raw;
 
-    const env = raw as Record<string, unknown>;
+    const env = cast<Record<string, unknown>>(raw);
     return {
       ...env,
       VITE_DEV_AUTH_BYPASS: env.VITE_DEV_AUTH_BYPASS ?? "false",

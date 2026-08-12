@@ -1,6 +1,7 @@
+import { literal } from "../../type-assertions";
 // cspell:disable
 
-export const NEW_RUN_TRANSLATIONS = {
+export const NEW_RUN_TRANSLATIONS = literal({
   en: {
     "ui.newRun.eyebrow": "Run setup",
     "ui.newRun.title": "Start a validation run",
@@ -25,6 +26,6 @@ export const NEW_RUN_TRANSLATIONS = {
     "ui.newRun.description":
       "תיעוד השינוי, הסביבה, מטרת הזרימה, שאלות הדוח והראיות הצפויות לפני תחילת ה־runtime.",
   },
-} as const;
+});
 
 export type NewRunTranslationKey = keyof typeof NEW_RUN_TRANSLATIONS.en;

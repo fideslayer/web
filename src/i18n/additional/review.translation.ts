@@ -1,6 +1,7 @@
+import { literal } from "../../type-assertions";
 // cspell:disable
 
-export const REVIEW_TRANSLATIONS = {
+export const REVIEW_TRANSLATIONS = literal({
   en: {
     "ui.review.title": "Human review",
     "ui.review.marked": "Marked",
@@ -45,6 +46,6 @@ export const REVIEW_TRANSLATIONS = {
     "ui.review.stopStartup": "עצירת אתחול",
     "ui.review.stopRun": "עצירת הרצה",
   },
-} as const;
+});
 
 export type ReviewTranslationKey = keyof typeof REVIEW_TRANSLATIONS.en;

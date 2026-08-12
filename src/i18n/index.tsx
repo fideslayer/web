@@ -1,3 +1,4 @@
+import { cast } from "../type-assertions";
 // cspell:disable
 import {
   createContext,
@@ -100,5 +101,5 @@ function isBrowser() {
 }
 
 function isLocale(value: string | null): value is Locale {
-  return value !== null && SUPPORTED_LOCALES.has(value as Locale);
+  return value !== null && SUPPORTED_LOCALES.has(cast<Locale>(value));
 }

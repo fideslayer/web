@@ -1,6 +1,7 @@
+import { literal } from "../type-assertions";
 // cspell:disable
 
-export const ONBOARDING_TRANSLATIONS = {
+export const ONBOARDING_TRANSLATIONS = literal({
   en: {
     "app.layout.getStarted": "Get started",
     "onboarding.eyebrow": "First steps",
@@ -93,6 +94,6 @@ export const ONBOARDING_TRANSLATIONS = {
     "onboarding.agentWelcome": "היי! בואו ניצור את המערכת החדשה שלך.",
     "onboarding.agentQuestion": "מה השם של המערכת?",
   },
-} as const;
+});
 
 export type OnboardingTranslationKey = keyof typeof ONBOARDING_TRANSLATIONS.en;

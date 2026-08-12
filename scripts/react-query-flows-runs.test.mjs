@@ -30,7 +30,7 @@ test("validations use keyed TanStack queries", async () => {
 
   assert.match(
     hooks,
-    /validations: \["validations"\]/,
+    /validations: literal\(\["validations"\]\)/,
     "validation queries should have a stable key",
   );
   assert.match(

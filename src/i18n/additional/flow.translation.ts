@@ -1,6 +1,7 @@
+import { literal } from "../../type-assertions";
 // cspell:disable
 
-export const FLOW_TRANSLATIONS = {
+export const FLOW_TRANSLATIONS = literal({
   en: {
     "ui.flow.new": "New flow",
     "ui.flow.systemId": "System ID",
@@ -62,6 +63,6 @@ export const FLOW_TRANSLATIONS = {
     "ui.flow.create": "יצירת זרימה",
     "ui.flow.agentCountError": "מספר הסוכנים חייב להיות מספר שלם בין 1 ל־3",
   },
-} as const;
+});
 
 export type FlowTranslationKey = keyof typeof FLOW_TRANSLATIONS.en;

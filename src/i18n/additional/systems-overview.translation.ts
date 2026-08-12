@@ -1,6 +1,7 @@
+import { literal } from "../../type-assertions";
 // cspell:disable
 
-export const SYSTEMS_OVERVIEW_TRANSLATIONS = {
+export const SYSTEMS_OVERVIEW_TRANSLATIONS = literal({
   en: {
     "ui.systemsOverview.eyebrow": "Systems overview",
     "ui.systemsOverview.title":
@@ -112,7 +113,7 @@ export const SYSTEMS_OVERVIEW_TRANSLATIONS = {
     "ui.systemsOverview.emptyDescription":
       "יש ליצור את המערכת הראשונה כדי להגדיר את גבול המוצר/האתר ש־FidesLayer צריך לבדוק.",
   },
-} as const;
+});
 
 export type SystemsOverviewTranslationKey =
   keyof typeof SYSTEMS_OVERVIEW_TRANSLATIONS.en;

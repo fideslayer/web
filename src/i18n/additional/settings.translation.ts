@@ -1,6 +1,7 @@
+import { literal } from "../../type-assertions";
 // cspell:disable
 
-export const SETTINGS_TRANSLATIONS = {
+export const SETTINGS_TRANSLATIONS = literal({
   en: {
     "ui.settings.workspaceEyebrow": "Workspace settings",
     "ui.settings.workspaceTitle": "Workspace preferences",
@@ -71,6 +72,6 @@ export const SETTINGS_TRANSLATIONS = {
     "ui.settings.renameError": "לא הצלחנו לעדכן את שם סביבת העבודה.",
     "ui.settings.noWorkspaceSelected": "יש לבחור סביבת עבודה לפני שינוי השם",
   },
-} as const;
+});
 
 export type SettingsTranslationKey = keyof typeof SETTINGS_TRANSLATIONS.en;

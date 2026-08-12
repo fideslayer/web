@@ -1,10 +1,11 @@
+import { literal } from "../../type-assertions";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "../../api";
 import type { Evidence } from "../../api";
 
 const queryKeys = {
-  evidence: (runId: string) => ["run-evidence", runId] as const,
-  runs: ["runs"] as const,
+  evidence: (runId: string) => literal(["run-evidence", runId]),
+  runs: literal(["runs"]),
 };
 
 function isActiveEvidence(evidence: Evidence | undefined) {

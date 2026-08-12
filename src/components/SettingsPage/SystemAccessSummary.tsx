@@ -1,3 +1,4 @@
+import { literal } from "../../type-assertions";
 import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
 import { defaultSystemAccessPolicy } from "../RunSetupPage/environmentPreferences";
 import { useTranslation } from "../../i18n";
@@ -6,12 +7,12 @@ interface SystemAccessSummaryProps {
   environment: EnvironmentPromptDraft | undefined;
 }
 
-const ACTION_LABELS = [
+const ACTION_LABELS = literal([
   ["view_system", "ui.report.openArtifact"],
   ["trigger_run", "ui.coverage.start"],
   ["edit_system", "ui.system.edit"],
   ["manage_access", "wf.settings.accessPolicy"],
-] as const;
+]);
 
 export function SystemAccessSummary({ environment }: SystemAccessSummaryProps) {
   const { t } = useTranslation();

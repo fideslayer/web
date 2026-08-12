@@ -1,6 +1,7 @@
+import { literal } from "../../type-assertions";
 // cspell:disable
 
-export const HOME_TRANSLATIONS = {
+export const HOME_TRANSLATIONS = literal({
   en: {
     "ui.home.selectedSystem": "Selected System",
     "ui.home.selectedSystemDescription":
@@ -21,6 +22,6 @@ export const HOME_TRANSLATIONS = {
     "ui.home.selectedSystemDescription":
       "המערכת מכילה את הזרימות והסביבות. ההרצות המוצגות שייכות רק למערכת שנבחרה.",
   },
-} as const;
+});
 
 export type HomeTranslationKey = keyof typeof HOME_TRANSLATIONS.en;

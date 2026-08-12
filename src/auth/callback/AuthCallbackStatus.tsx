@@ -1,12 +1,13 @@
+import { literal } from "../../type-assertions";
 import "./auth-callback-status.css";
 import { useTranslation } from "../../i18n";
 import { AuthScreen } from "../AuthScreen";
 
-const CALLBACK_STEPS = [
+const CALLBACK_STEPS = literal([
   "app.auth.callback.step.verifyIdentity",
   "app.auth.callback.step.establishSession",
   "app.auth.callback.step.openWorkspace",
-] as const;
+]);
 
 export function AuthCallbackStatus() {
   const { t } = useTranslation();

@@ -1,3 +1,4 @@
+import { literal } from "../type-assertions";
 // cspell:disable
 import {
   ADDITIONAL_TRANSLATIONS,
@@ -29,7 +30,7 @@ import {
 } from "../auth/callback/auth-callback.translation";
 export type Locale = "en" | "es" | "he" | "hi";
 
-const ENGLISH_TRANSLATIONS = {
+const ENGLISH_TRANSLATIONS = literal({
   "app.auth.checkingSession.detail": "Preparing secure access to FidesLayer.",
   "app.auth.checkingSession.title": "Checking your session",
   "app.auth.config.detail":
@@ -122,7 +123,7 @@ const ENGLISH_TRANSLATIONS = {
   "app.theme.label": "Theme",
   "app.theme.light": "Light",
   "app.theme.switcherAria": "Theme mode",
-} as const;
+});
 
 export type TranslationKey =
   | keyof typeof ENGLISH_TRANSLATIONS

@@ -1,3 +1,4 @@
+import { cast } from "./type-assertions";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { LOCAL_STORAGE_KEYS } from "./localStorageKeys";
 
@@ -52,5 +53,5 @@ function isBrowser() {
 }
 
 function isThemeMode(value: string | null): value is ThemeMode {
-  return value !== null && THEME_MODES.has(value as ThemeMode);
+  return value !== null && THEME_MODES.has(cast<ThemeMode>(value));
 }

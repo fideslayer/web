@@ -1,3 +1,4 @@
+import { cast } from "../../type-assertions";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MemoryRouter } from "react-router-dom";
 import { evidence, flows } from "../../stories/sampleData";
@@ -27,7 +28,8 @@ const meta = {
   decorators: [
     (Story, context) => {
       const responseBody = JSON.stringify(
-        storyEvidence[context.name as keyof typeof storyEvidence] ?? evidence,
+        storyEvidence[cast<keyof typeof storyEvidence>(context.name)] ??
+          evidence,
       );
       globalThis.fetch = async () =>
         new Response(responseBody, {

@@ -1,6 +1,7 @@
+import { cast } from "./type-assertions";
 import { normalizeClientEnv, parseClientEnv } from "./env.schema";
 
-const rawClientEnv = import.meta.env as Record<string, string | undefined>;
+const rawClientEnv = cast<Record<string, string | undefined>>(import.meta.env);
 
 /** Public Vite variables, normalized once rather than read throughout the app. */
 export const clientEnv = normalizeClientEnv(rawClientEnv);

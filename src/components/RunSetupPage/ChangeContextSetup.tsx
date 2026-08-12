@@ -1,3 +1,4 @@
+import { cast } from "../../type-assertions";
 import type { RunSetupState } from "./runSetup";
 import { Select } from "@mantine/core";
 import { HelpLabel } from "./SetupHelp";
@@ -39,7 +40,9 @@ export function ChangeContextSetup({ state, onChange }: Props) {
           value={state.changeKind}
           onChange={(value) => {
             if (value)
-              onChange({ changeKind: value as RunSetupState["changeKind"] });
+              onChange({
+                changeKind: cast<RunSetupState["changeKind"]>(value),
+              });
           }}
         />
       </label>

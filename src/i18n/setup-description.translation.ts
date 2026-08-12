@@ -1,5 +1,6 @@
+import { literal } from "../type-assertions";
 // cspell:disable
-export const SETUP_DESCRIPTION_TRANSLATIONS = {
+export const SETUP_DESCRIPTION_TRANSLATIONS = literal({
   en: {
     "wf.setup.changeDescription":
       "Name the validation, PR, branch, release candidate, or manual check this run should evaluate.",
@@ -56,6 +57,6 @@ export const SETUP_DESCRIPTION_TRANSLATIONS = {
     "wf.setup.reviewDescription":
       "אשרו את הקבלה, השדות החסרים, מספר ה־Flows והראיות הצפויות לפני תחילת ה־runtime.",
   },
-} as const;
+});
 export type SetupDescriptionTranslationKey =
   keyof typeof SETUP_DESCRIPTION_TRANSLATIONS.en;

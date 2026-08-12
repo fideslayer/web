@@ -1,3 +1,4 @@
+import { cast } from "../../type-assertions";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { Evidence } from "../../api";
 import { artifactManifest } from "../../stories/artifactManifestData";
@@ -35,14 +36,14 @@ export const MissingTraceReason: Story = {
   },
 };
 
-const pathlessArtifacts = [
+const pathlessArtifacts = cast<Evidence["artifacts"]>([
   { kind: "log", name: "agent.log", url: "/artifacts/demo/agent.log" },
   {
     kind: "screenshot",
     name: "checkout.png",
     url: "/artifacts/demo/checkout.png",
   },
-] as Evidence["artifacts"];
+]);
 
 export const PathlessRuntimeArtifacts: Story = {
   args: {

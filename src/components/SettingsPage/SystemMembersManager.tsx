@@ -1,3 +1,4 @@
+import { cast } from "../../type-assertions";
 import { Select } from "@mantine/core";
 import { useState } from "react";
 import type { SystemMember, SystemMemberRole } from "../../systemAccessTypes";
@@ -121,7 +122,7 @@ export function SystemMembersManager({ systemId }: SystemMembersManagerProps) {
             data={ROLE_OPTIONS}
             value={role}
             onChange={(value) => {
-              if (value) setRole(value as SystemMemberRole);
+              if (value) setRole(cast<SystemMemberRole>(value));
             }}
           />
         </label>

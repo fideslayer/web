@@ -1,6 +1,7 @@
+import { literal } from "../../type-assertions";
 // cspell:disable
 
-export const ENV_TRANSLATIONS = {
+export const ENV_TRANSLATIONS = literal({
   en: {
     "ui.env.managedSystems": "Managed systems",
     "ui.env.managedSystemsNote": "Products or sites with runnable flows",
@@ -140,6 +141,6 @@ export const ENV_TRANSLATIONS = {
     "ui.env.saving": "שומר…",
     "ui.env.saveSystem": "שמירת סביבות מערכת",
   },
-} as const;
+});
 
 export type EnvTranslationKey = keyof typeof ENV_TRANSLATIONS.en;

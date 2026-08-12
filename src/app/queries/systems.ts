@@ -1,3 +1,4 @@
+import { literal } from "../../type-assertions";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "../../api";
 import {
@@ -6,9 +7,9 @@ import {
 } from "../../components/RunSetupPage/environmentPreferences";
 import { environmentMap } from "../../components/RunSetupPage/runEnvironment";
 import type { EnvironmentPromptDraft } from "../../components/RunSetupPage/runEnvironment";
-import { useSystemsQuery as usePersistedSystemsQuery } from "./workspaceData";
+import * as workspaceData from "./workspaceData";
 
-const queryKeys = { environments: ["environment-settings"] as const };
+const queryKeys = { environments: literal(["environment-settings"]) };
 
 export function useEnvironmentPromptsQuery() {
   return useQuery({
@@ -19,7 +20,7 @@ export function useEnvironmentPromptsQuery() {
 }
 
 export function useSystemsQuery() {
-  const systemsQuery = usePersistedSystemsQuery();
+  const systemsQuery = workspaceData.useSystemsQuery();
   const environmentsQuery = useEnvironmentPromptsQuery();
   return {
     ...systemsQuery,

@@ -1,13 +1,14 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useWorkspaceContext } from "../../auth/workspace-context";
 import { api } from "../../api";
+import { useWorkspaceContext } from "../../auth/workspace-context";
 import { workspaceApi } from "../../apiWorkspace";
 import { registryClient } from "../../generated/registry-client";
 import type { SystemRecord } from "../../systems";
+import { cast, literal } from "../../type-assertions";
 
 const queryKeys = {
-  systems: (workspaceId: string) => ["systems", workspaceId] as const,
-  validations: ["validations"] as const,
+  systems: (workspaceId: string) => literal(["systems", workspaceId]),
+  validations: literal(["validations"]),
 };
 
 export function useSystemsQuery() {
@@ -49,7 +50,7 @@ export function useCreateSystemMutation() {
           `Registry returned HTTP ${String(response.status)} while creating the System.`,
         );
       }
-      const system = data as SystemRecord | undefined;
+      const system = cast<SystemRecord | undefined>(data);
       if (!system?.id || !system.name) {
         throw new Error("Registry returned an invalid persisted System.");
       }
