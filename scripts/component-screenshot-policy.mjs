@@ -4,6 +4,7 @@ import { dirname, resolve } from "node:path";
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { format } from "prettier";
+import ts from "typescript";
 
 const scriptPath = fileURLToPath(import.meta.url);
 const webRoot = resolve(dirname(scriptPath), "..");
@@ -70,6 +71,30 @@ export function isNonVisualQueryRewire(changedLines) {
   );
 }
 
+function hasAssertionSyntax(source, path) {
+  const file = ts.createSourceFile(
+    path,
+    source,
+    ts.ScriptTarget.Latest,
+    true,
+    path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+  );
+  let found = false;
+  const visit = (node) => {
+    if (
+      ts.isAsExpression(node) ||
+      ts.isTypeAssertionExpression(node) ||
+      (ts.isImportSpecifier(node) && node.propertyName)
+    ) {
+      found = true;
+      return;
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(file);
+  return found;
+}
+
 function isSourceRewireOnly(baseRef, path) {
   if (
     path === "src/type-assertions.js" ||
@@ -86,8 +111,8 @@ function isSourceRewireOnly(baseRef, path) {
     });
     const currentSource = readFileSync(resolve(repoRoot, path), "utf8");
     if (
-      /\s+as(?:\s+const)?\b/.test(baseSource) &&
-      !/\s+as(?:\s+const)?\b/.test(currentSource)
+      hasAssertionSyntax(baseSource, path) &&
+      !hasAssertionSyntax(currentSource, path)
     )
       return true;
   } catch {
