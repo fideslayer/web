@@ -151,6 +151,7 @@ export function ReleaseDecisionPanel({
         }}
       />
       <div className="actions">
+        {/* eslint-disable-next-line i18next/no-literal-string -- Internal decision discriminants, not displayed copy. */}
         {cast<ReviewDecision[]>(["pass", "block", "exception"]).map(
           (nextDecision) => (
             <button
