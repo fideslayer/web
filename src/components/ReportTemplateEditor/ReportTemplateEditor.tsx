@@ -13,7 +13,11 @@ import {
   sortableKeyboardCoordinates,
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
-import { createReportBlock, type ReportBlockType, type ReportTemplateBlock } from "./reportTemplate";
+import {
+  createReportBlock,
+  type ReportBlockType,
+  type ReportTemplateBlock,
+} from "./reportTemplate";
 import { SortableReportBlock } from "./SortableReportBlock";
 import { useTranslation } from "../../i18n";
 
@@ -26,7 +30,9 @@ export function ReportTemplateEditor({ blocks, onChange }: Props) {
   const { t } = useTranslation();
   const sensors = useSensors(
     useSensor(PointerSensor),
-    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
+    useSensor(KeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates,
+    }),
   );
 
   const addBlock = (type: ReportBlockType) => {
@@ -34,7 +40,9 @@ export function ReportTemplateEditor({ blocks, onChange }: Props) {
   };
 
   const updateBlock = (id: string, patch: Partial<ReportTemplateBlock>) => {
-    onChange(blocks.map((block) => (block.id === id ? { ...block, ...patch } : block)));
+    onChange(
+      blocks.map((block) => (block.id === id ? { ...block, ...patch } : block)),
+    );
   };
 
   const removeBlock = (id: string) => {
@@ -53,18 +61,37 @@ export function ReportTemplateEditor({ blocks, onChange }: Props) {
   return (
     <div className="report-template-editor">
       <div className="report-block-palette" aria-label={t("wf.setup.report")}>
-        <button className="secondary" type="button" onClick={() => addBlock("section")}>
+        <button
+          className="secondary"
+          type="button"
+          onClick={() => addBlock("section")}
+        >
           + {t("wf.setup.reportContract")}
         </button>
-        <button className="secondary" type="button" onClick={() => addBlock("question")}>
+        <button
+          className="secondary"
+          type="button"
+          onClick={() => addBlock("question")}
+        >
           + {t("ui.report.reportAnswers")}
         </button>
-        <button className="secondary" type="button" onClick={() => addBlock("evidence")}>
+        <button
+          className="secondary"
+          type="button"
+          onClick={() => addBlock("evidence")}
+        >
           + {t("ui.report.evidenceDetails")}
         </button>
       </div>
-      <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
-        <SortableContext items={blocks.map((block) => block.id)} strategy={verticalListSortingStrategy}>
+      <DndContext
+        sensors={sensors}
+        collisionDetection={closestCenter}
+        onDragEnd={handleDragEnd}
+      >
+        <SortableContext
+          items={blocks.map((block) => block.id)}
+          strategy={verticalListSortingStrategy}
+        >
           <ol className="report-block-list">
             {blocks.map((block) => (
               <SortableReportBlock

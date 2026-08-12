@@ -13,7 +13,8 @@ export const parallelism: Evidence["parallelism"] = {
       {
         agent_run_id: "run-done-challenge_edge",
         role: "challenge_edge",
-        mission: "Probe obvious regressions, edge states, and contradictory evidence.",
+        mission:
+          "Probe obvious regressions, edge states, and contradictory evidence.",
       },
     ],
     parallelism_status: "complete",
@@ -46,7 +47,8 @@ export const parallelism: Evidence["parallelism"] = {
 export const parentReview: Evidence["parent_review"] = {
   verdict: "pass",
   recommended_action: "no_action",
-  summary: "2 child agents merged. Login reached the dashboard with account data visible.",
+  summary:
+    "2 child agents merged. Login reached the dashboard with account data visible.",
   agent_outcomes: parallelism.agent_outcomes,
   merge_notes: [],
 };

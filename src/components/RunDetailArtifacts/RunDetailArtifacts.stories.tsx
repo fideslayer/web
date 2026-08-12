@@ -24,15 +24,24 @@ export const TraceScreenshotsAndFiles: Story = {
 export const MissingTraceReason: Story = {
   args: {
     artifactStatus: "warning",
-    artifacts: artifacts.filter((artifact) => artifact.kind !== "playwright-trace"),
-    manifest: artifactManifest(artifacts.filter((artifact) => artifact.kind !== "playwright-trace")),
-    missingPlaywrightTraceReason: "The browser closed before trace.zip was written.",
+    artifacts: artifacts.filter(
+      (artifact) => artifact.kind !== "playwright-trace",
+    ),
+    manifest: artifactManifest(
+      artifacts.filter((artifact) => artifact.kind !== "playwright-trace"),
+    ),
+    missingPlaywrightTraceReason:
+      "The browser closed before trace.zip was written.",
   },
 };
 
 const pathlessArtifacts = [
   { kind: "log", name: "agent.log", url: "/artifacts/demo/agent.log" },
-  { kind: "screenshot", name: "checkout.png", url: "/artifacts/demo/checkout.png" },
+  {
+    kind: "screenshot",
+    name: "checkout.png",
+    url: "/artifacts/demo/checkout.png",
+  },
 ] as Evidence["artifacts"];
 
 export const PathlessRuntimeArtifacts: Story = {

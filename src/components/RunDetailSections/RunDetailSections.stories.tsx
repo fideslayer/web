@@ -30,7 +30,13 @@ export const RunLinksReady: Story = {
 };
 
 export const RunLinksPending: Story = {
-  render: () => <RunLinks langsmithTraceHref={null} langsmithTracePending playwrightTraceViewerHref={null} />,
+  render: () => (
+    <RunLinks
+      langsmithTraceHref={null}
+      langsmithTracePending
+      playwrightTraceViewerHref={null}
+    />
+  ),
 };
 
 export const AgentVerdictScored: Story = {
@@ -65,7 +71,12 @@ export const ContainerSnapshotCard: Story = {
 };
 
 export const LangSmithTrace: Story = {
-  render: () => <LangSmithSection langsmith={evidence.langsmith} langsmithTraceHref={evidence.langsmith?.url} />,
+  render: () => (
+    <LangSmithSection
+      langsmith={evidence.langsmith}
+      langsmithTraceHref={evidence.langsmith?.url}
+    />
+  ),
 };
 
 export const Logs: Story = {
@@ -73,11 +84,15 @@ export const Logs: Story = {
 };
 
 export const KubernetesLogsHiddenUntilDevMode: Story = {
-  render: () => <LogsSection devMode={false} isKubernetesRuntime logs={evidence.logs} />,
+  render: () => (
+    <LogsSection devMode={false} isKubernetesRuntime logs={evidence.logs} />
+  ),
 };
 
 export const KubernetesLogsVisibleInDevMode: Story = {
-  render: () => <LogsSection devMode isKubernetesRuntime logs={evidence.logs} />,
+  render: () => (
+    <LogsSection devMode isKubernetesRuntime logs={evidence.logs} />
+  ),
 };
 
 export const EvidenceCaptureRequiredMissing: Story = {
@@ -97,13 +112,15 @@ export const DuplicateFallbackChildOutcomes: Story = {
               ...evidence.parent_review.agent_outcomes[0],
               agent_run_id: "child_agent_result_missing",
               role: "challenge_edge",
-              summary: "Challenge agent result was unavailable, so parent review used available evidence.",
+              summary:
+                "Challenge agent result was unavailable, so parent review used available evidence.",
             },
             {
               ...evidence.parent_review.agent_outcomes[0],
               agent_run_id: "child_agent_result_missing",
               role: "challenge_edge",
-              summary: "Second challenge agent result was unavailable during aggregation.",
+              summary:
+                "Second challenge agent result was unavailable during aggregation.",
             },
           ],
         },

@@ -21,9 +21,24 @@ export const Overview: Story = {
     <MemoryRouter>
       <SystemOverviewDashboard
         cards={[
-          { id: "Checkout", name: "Checkout", environmentCount: 2, flowCount: 3 },
-          { id: "Marketing site", name: "Marketing site", environmentCount: 1, flowCount: 1 },
-          { id: "New portal", name: "New portal", environmentCount: 0, flowCount: 0 },
+          {
+            id: "Checkout",
+            name: "Checkout",
+            environmentCount: 2,
+            flowCount: 3,
+          },
+          {
+            id: "Marketing site",
+            name: "Marketing site",
+            environmentCount: 1,
+            flowCount: 1,
+          },
+          {
+            id: "New portal",
+            name: "New portal",
+            environmentCount: 0,
+            flowCount: 0,
+          },
         ]}
         systemPath={(systemId) => `/systems/${systemId}`}
 

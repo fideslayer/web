@@ -4,379 +4,379 @@
  */
 
 export interface paths {
-    "/health": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["health"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+  "/health": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/report": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["report"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    get: operations["health"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/report": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/result": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["result"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    get?: never;
+    put?: never;
+    post: operations["report"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/result": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/start": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["start"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    get?: never;
+    put?: never;
+    post: operations["result"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/start": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/status": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["status"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    get?: never;
+    put?: never;
+    post: operations["start"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/status": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/stop": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["stop"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    get: operations["status"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/stop": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
+    get?: never;
+    put?: never;
+    post: operations["stop"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
-    schemas: {
-        /** @description Numeric QA score pushed by the agent runtime via the report MCP tool. */
-        AgentReport: {
-            answers?: unknown | null;
-            reported_at: string;
-            /** @description Agent-assigned result score from 0.0 to 1.0. */
-            score: number;
-            summary?: string | null;
-        };
-        ContainerStateSnapshot: {
-            artifacts: components["schemas"]["RuntimeArtifact"][];
-            command_line: string;
-            container_id: string;
-            /** Format: int64 */
-            exit_code?: number | null;
-            finished_at?: string | null;
-            image: string;
-            inspect: unknown;
-            logs_tail: string[];
-            name: string;
-            running: boolean;
-            started_at: string;
-            status: string;
-        };
-        ErrorResponse: {
-            error: string;
-            ok: boolean;
-        };
-        HealthResponse: {
-            ok: boolean;
-            service: string;
-        };
-        LangSmithInfo: {
-            enabled: boolean;
-            endpoint?: string | null;
-            project: string;
-            url?: string | null;
-        };
-        ReportRequest: {
-            answers?: unknown | null;
-            /** @description Agent-assigned result score from 0.0 to 1.0. */
-            score: number;
-            summary?: string | null;
-        };
-        ReportResponse: {
-            ok: boolean;
-            report: components["schemas"]["AgentReport"];
-        };
-        ResultRequest: {
-            tail_lines?: number | null;
-        };
-        ResultResponse: {
-            ok: boolean;
-            result?: null | components["schemas"]["RuntimeReport"];
-        };
-        RuntimeReport: {
-            container: components["schemas"]["ContainerStateSnapshot"];
-            failure?: components["schemas"]["RuntimeFailure"] | null;
-            final_reason: string;
-        };
-        RuntimeFailure: {
-            browser_trace_reason?: string | null;
-            category: string;
-            evidence?: string | null;
-            reason: string;
-        };
-        RuntimeArtifact: {
-            content_type: string;
-            kind: string;
-            name: string;
-            path: string;
-            url?: string | null;
-        };
-        StartRequest: {
-            command?: string[] | null;
-            env?: {
-                [key: string]: string;
-            } | null;
-            image?: string | null;
-            name?: string | null;
-            runtime?: "docker" | "kubernetes";
-        };
-        StartResponse: {
-            current: components["schemas"]["ContainerStateSnapshot"];
-            ok: boolean;
-        };
-        StatusResponse: {
-            agent_report?: null | components["schemas"]["AgentReport"];
-            current?: null | components["schemas"]["ContainerStateSnapshot"];
-            langsmith?: null | components["schemas"]["LangSmithInfo"];
-            last_result?: null | components["schemas"]["RuntimeReport"];
-            ok: boolean;
-        };
-        StopRequest: {
-            /** Format: int64 */
-            timeout_secs?: number | null;
-        };
-        StopResponse: {
-            ok: boolean;
-            result: components["schemas"]["RuntimeReport"];
-        };
+  schemas: {
+    /** @description Numeric QA score pushed by the agent runtime via the report MCP tool. */
+    AgentReport: {
+      answers?: unknown | null;
+      reported_at: string;
+      /** @description Agent-assigned result score from 0.0 to 1.0. */
+      score: number;
+      summary?: string | null;
     };
-    responses: never;
-    parameters: never;
-    requestBodies: never;
-    headers: never;
-    pathItems: never;
+    ContainerStateSnapshot: {
+      artifacts: components["schemas"]["RuntimeArtifact"][];
+      command_line: string;
+      container_id: string;
+      /** Format: int64 */
+      exit_code?: number | null;
+      finished_at?: string | null;
+      image: string;
+      inspect: unknown;
+      logs_tail: string[];
+      name: string;
+      running: boolean;
+      started_at: string;
+      status: string;
+    };
+    ErrorResponse: {
+      error: string;
+      ok: boolean;
+    };
+    HealthResponse: {
+      ok: boolean;
+      service: string;
+    };
+    LangSmithInfo: {
+      enabled: boolean;
+      endpoint?: string | null;
+      project: string;
+      url?: string | null;
+    };
+    ReportRequest: {
+      answers?: unknown | null;
+      /** @description Agent-assigned result score from 0.0 to 1.0. */
+      score: number;
+      summary?: string | null;
+    };
+    ReportResponse: {
+      ok: boolean;
+      report: components["schemas"]["AgentReport"];
+    };
+    ResultRequest: {
+      tail_lines?: number | null;
+    };
+    ResultResponse: {
+      ok: boolean;
+      result?: null | components["schemas"]["RuntimeReport"];
+    };
+    RuntimeReport: {
+      container: components["schemas"]["ContainerStateSnapshot"];
+      failure?: components["schemas"]["RuntimeFailure"] | null;
+      final_reason: string;
+    };
+    RuntimeFailure: {
+      browser_trace_reason?: string | null;
+      category: string;
+      evidence?: string | null;
+      reason: string;
+    };
+    RuntimeArtifact: {
+      content_type: string;
+      kind: string;
+      name: string;
+      path: string;
+      url?: string | null;
+    };
+    StartRequest: {
+      command?: string[] | null;
+      env?: {
+        [key: string]: string;
+      } | null;
+      image?: string | null;
+      name?: string | null;
+      runtime?: "docker" | "kubernetes";
+    };
+    StartResponse: {
+      current: components["schemas"]["ContainerStateSnapshot"];
+      ok: boolean;
+    };
+    StatusResponse: {
+      agent_report?: null | components["schemas"]["AgentReport"];
+      current?: null | components["schemas"]["ContainerStateSnapshot"];
+      langsmith?: null | components["schemas"]["LangSmithInfo"];
+      last_result?: null | components["schemas"]["RuntimeReport"];
+      ok: boolean;
+    };
+    StopRequest: {
+      /** Format: int64 */
+      timeout_secs?: number | null;
+    };
+    StopResponse: {
+      ok: boolean;
+      result: components["schemas"]["RuntimeReport"];
+    };
+  };
+  responses: never;
+  parameters: never;
+  requestBodies: never;
+  headers: never;
+  pathItems: never;
 }
 export type $defs = Record<string, never>;
 export interface operations {
-    health: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Service health */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HealthResponse"];
-                };
-            };
-        };
+  health: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    report: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
+    requestBody?: never;
+    responses: {
+      /** @description Service health */
+      200: {
+        headers: {
+          [name: string]: unknown;
         };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ReportRequest"];
-            };
+        content: {
+          "application/json": components["schemas"]["HealthResponse"];
         };
-        responses: {
-            /** @description Agent score recorded */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ReportResponse"];
-                };
-            };
-            /** @description Invalid score */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
+      };
     };
-    result: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** @description Optional log tail override */
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ResultRequest"];
-            };
-        };
-        responses: {
-            /** @description Current or last run result */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ResultResponse"];
-                };
-            };
-        };
+  };
+  report: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    start: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** @description Launch parameters for the agent container */
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["StartRequest"];
-            };
-        };
-        responses: {
-            /** @description Container started */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["StartResponse"];
-                };
-            };
-            /** @description A container is already running */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ReportRequest"];
+      };
     };
-    status: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
+    responses: {
+      /** @description Agent score recorded */
+      200: {
+        headers: {
+          [name: string]: unknown;
         };
-        requestBody?: never;
-        responses: {
-            /** @description Current runtime state */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["StatusResponse"];
-                };
-            };
+        content: {
+          "application/json": components["schemas"]["ReportResponse"];
         };
+      };
+      /** @description Invalid score */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
     };
-    stop: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** @description Optional stop timeout */
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["StopRequest"];
-            };
-        };
-        responses: {
-            /** @description Container stopped */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["StopResponse"];
-                };
-            };
-            /** @description No active container */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
+  };
+  result: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
+    /** @description Optional log tail override */
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ResultRequest"];
+      };
+    };
+    responses: {
+      /** @description Current or last run result */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ResultResponse"];
+        };
+      };
+    };
+  };
+  start: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** @description Launch parameters for the agent container */
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["StartRequest"];
+      };
+    };
+    responses: {
+      /** @description Container started */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["StartResponse"];
+        };
+      };
+      /** @description A container is already running */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+    };
+  };
+  status: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Current runtime state */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["StatusResponse"];
+        };
+      };
+    };
+  };
+  stop: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** @description Optional stop timeout */
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["StopRequest"];
+      };
+    };
+    responses: {
+      /** @description Container stopped */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["StopResponse"];
+        };
+      };
+      /** @description No active container */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+    };
+  };
 }

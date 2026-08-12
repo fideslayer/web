@@ -18,7 +18,18 @@ export const Edit: Story = {
       workspace_id: "workspace-guidde",
       name: "Release readiness",
       description: "Questions to fill before approving a release.",
-      template: { blocks: [{ id: "checkout", type: "question", title: "Checkout", prompt: "Is checkout ready?", answer_type: "boolean", required: true }] },
+      template: {
+        blocks: [
+          {
+            id: "checkout",
+            type: "question",
+            title: "Checkout",
+            prompt: "Is checkout ready?",
+            answer_type: "boolean",
+            required: true,
+          },
+        ],
+      },
       created_at: "2026-08-08T00:00:00Z",
       updated_at: "2026-08-08T00:00:00Z",
     },
