@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { WorkspaceContextProvider } from "../../auth/workspace-context";
 import { EnvironmentSettings } from "./EnvironmentSettings";
 import { SettingsPage } from "./SettingsPage";
 import { SystemMembersManager } from "./SystemMembersManager";
@@ -6,6 +7,24 @@ import { SystemMembersManager } from "./SystemMembersManager";
 const meta = {
   title: "Components/SettingsPage",
   component: SettingsPage,
+  decorators: [
+    (Story) => (
+      <WorkspaceContextProvider
+        fallbackWorkspaces={[
+          {
+            archived_at: null,
+            created_at: "",
+            created_by: "storybook",
+            id: "development",
+            name: "Development",
+            updated_at: "",
+          },
+        ]}
+      >
+        <Story />
+      </WorkspaceContextProvider>
+    ),
+  ],
 } satisfies Meta<typeof SettingsPage>;
 
 export default meta;
