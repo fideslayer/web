@@ -24,7 +24,7 @@ test("Auth0 config is driven by Vite env and includes audience", async () => {
 });
 
 test("API client obtains bearer tokens from the Auth0 token provider", async () => {
-  const api = await source("src/api.ts");
+  const api = await source("src/apiClient.ts");
 
   assert.match(api, /setAccessTokenProvider/);
   assert.match(api, /accessTokenProvider\?\.\(\)/);

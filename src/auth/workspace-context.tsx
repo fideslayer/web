@@ -9,6 +9,7 @@ type WorkspaceContextValue = {
   isLoading: boolean;
   selectedWorkspaceId: string | null;
   setSelectedWorkspaceId: (workspaceId: string) => void;
+  updateWorkspace: (workspace: Workspace) => void;
   workspaceIds: string[];
   workspaces: Workspace[];
 };
@@ -96,6 +97,11 @@ export function WorkspaceContextProvider({
         if (workspaceIds.includes(workspaceId)) {
           setSelectedWorkspaceId(workspaceId);
         }
+      },
+      updateWorkspace: (workspace) => {
+        setWorkspaces((current) =>
+          current.map((item) => (item.id === workspace.id ? workspace : item)),
+        );
       },
       workspaceIds,
       workspaces,

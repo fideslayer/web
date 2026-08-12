@@ -1,31 +1,22 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useWorkspaceContext } from "../../auth/workspace-context";
 import { api } from "../../api";
+import { workspaceApi } from "../../apiWorkspace";
 import { registryClient } from "../../generated/registry-client";
 import type { SystemRecord } from "../../systems";
 
 const queryKeys = {
-  systems: ["systems"] as const,
+  systems: (workspaceId: string) => ["systems", workspaceId] as const,
   validations: ["validations"] as const,
 };
 
 export function useSystemsQuery() {
+  const { selectedWorkspaceId } = useWorkspaceContext();
+  const workspaceId = selectedWorkspaceId ?? "";
   return useQuery({
-    queryKey: queryKeys.systems,
-    queryFn: async (): Promise<SystemRecord[]> => {
-      const { response } = await registryClient.GET("/api/v1/systems", {});
-      if (!response.ok) {
-        throw new Error(
-          `Registry returned HTTP ${String(response.status)} while loading Systems.`,
-        );
-      }
-      const systems = (await response.json()) as SystemRecord[];
-      if (!Array.isArray(systems)) {
-        throw new Error(
-          "Registry returned an invalid persisted System collection.",
-        );
-      }
-      return systems;
-    },
+    queryKey: queryKeys.systems(workspaceId),
+    queryFn: () => workspaceApi.listSystems(workspaceId),
+    enabled: Boolean(workspaceId),
   });
 }
 
@@ -52,8 +43,7 @@ export function useCreateSystemMutation() {
       }
       return system;
     },
-    onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: queryKeys.systems }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["systems"] }),
   });
 }
 

@@ -10,6 +10,14 @@ export const SETTINGS_TRANSLATIONS = {
     "ui.settings.systemsDescription":
       "Shared system targets, environment prompts, and runtime choices used by every run.",
     "ui.settings.manageSystems": "Manage systems",
+    "ui.settings.renameTitle": "Workspace name",
+    "ui.settings.renameDescription":
+      "Update the shared name shown to everyone with access to this workspace.",
+    "ui.settings.workspaceName": "Workspace name",
+    "ui.settings.saveWorkspaceName": "Save workspace name",
+    "ui.settings.renameError": "We could not update the workspace name.",
+    "ui.settings.noWorkspaceSelected":
+      "Select a workspace before changing its name",
   },
   hi: {
     "ui.settings.workspaceEyebrow": "कार्यस्थल सेटिंग्स",
@@ -20,6 +28,13 @@ export const SETTINGS_TRANSLATIONS = {
     "ui.settings.systemsDescription":
       "साझा सिस्टम लक्ष्य, पर्यावरण संकेत, और प्रत्येक रन द्वारा उपयोग किए जाने वाले रनटाइम विकल्प।",
     "ui.settings.manageSystems": "सिस्टम प्रबंधित करें",
+    "ui.settings.renameTitle": "कार्यस्थान का नाम",
+    "ui.settings.renameDescription":
+      "इस कार्यस्थान तक पहुंच रखने वाले सभी लोगों को दिखाया जाने वाला साझा नाम अपडेट करें।",
+    "ui.settings.workspaceName": "कार्यस्थान का नाम",
+    "ui.settings.saveWorkspaceName": "कार्यस्थान का नाम सहेजें",
+    "ui.settings.renameError": "हम कार्यस्थान का नाम अपडेट नहीं कर सके।",
+    "ui.settings.noWorkspaceSelected": "नाम बदलने से पहले एक कार्यस्थान चुनें",
   },
   es: {
     "ui.settings.workspaceEyebrow": "Configuración del workspace",
@@ -30,6 +45,14 @@ export const SETTINGS_TRANSLATIONS = {
     "ui.settings.systemsDescription":
       "Objetivos de sistema compartidos, prompts de entorno y opciones de runtime usadas por cada ejecución.",
     "ui.settings.manageSystems": "Gestionar sistemas",
+    "ui.settings.renameTitle": "Nombre del workspace",
+    "ui.settings.renameDescription":
+      "Actualiza el nombre compartido que ven todas las personas con acceso a este workspace.",
+    "ui.settings.workspaceName": "Nombre del workspace",
+    "ui.settings.saveWorkspaceName": "Guardar nombre del workspace",
+    "ui.settings.renameError": "No pudimos actualizar el nombre del workspace.",
+    "ui.settings.noWorkspaceSelected":
+      "Selecciona un workspace antes de cambiar su nombre",
   },
   he: {
     "ui.settings.workspaceEyebrow": "הגדרות סביבת העבודה",
@@ -40,6 +63,13 @@ export const SETTINGS_TRANSLATIONS = {
     "ui.settings.systemsDescription":
       "יעדי מערכת משותפים, הנחיות סביבה ואפשרויות runtime המשמשים כל הרצה.",
     "ui.settings.manageSystems": "ניהול מערכות",
+    "ui.settings.renameTitle": "שם סביבת העבודה",
+    "ui.settings.renameDescription":
+      "עדכון השם המשותף שמוצג לכל מי שיש לו גישה לסביבת העבודה.",
+    "ui.settings.workspaceName": "שם סביבת העבודה",
+    "ui.settings.saveWorkspaceName": "שמירת שם סביבת העבודה",
+    "ui.settings.renameError": "לא הצלחנו לעדכן את שם סביבת העבודה.",
+    "ui.settings.noWorkspaceSelected": "יש לבחור סביבת עבודה לפני שינוי השם",
   },
 } as const;
 
