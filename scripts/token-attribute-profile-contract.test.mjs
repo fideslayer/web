@@ -13,7 +13,7 @@ test("token access is a self-service user settings route backed by the Registry 
   const userSettings = source("components/SettingsPage/UserSettingsPage.tsx");
   const page = source("app/user-settings/token-access/page.tsx");
   const controls = source(
-    "app/user-settings/token-access/TokenAccessControls.tsx",
+    "app/user-settings/token-access/capability-profile-card.tsx",
   );
   const query = source("app/queries/tokenAttributeProfile.ts");
 
