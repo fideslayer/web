@@ -40,7 +40,7 @@ export function useCreateSystemMutation() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async ({ name, workspaceId }: SystemCreateInput) => {
-      const { response } = await registryClient.POST("/api/v1/systems", {
+      const { data, response } = await registryClient.POST("/api/v1/systems", {
         body: { name, workspace_id: workspaceId },
       });
       if (!response.ok) {
@@ -48,8 +48,8 @@ export function useCreateSystemMutation() {
           `Registry returned HTTP ${String(response.status)} while creating the System.`,
         );
       }
-      const system = (await response.json()) as SystemRecord;
-      if (!system.id || !system.name) {
+      const system = data as SystemRecord | undefined;
+      if (!system?.id || !system.name) {
         throw new Error("Registry returned an invalid persisted System.");
       }
       return system;
