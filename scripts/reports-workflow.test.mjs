@@ -12,7 +12,11 @@ test("workspace reports have typed CRUD client methods and selected ids in valid
   const types = source("apiTypes.ts");
 
   assert.match(types, /interface WorkspaceReport/, "WorkspaceReport should model the persisted report contract");
-  assert.match(types, /interface Validation[^\n]*report_ids: string\[\]/, "persisted validations should expose selected report ids");
+  assert.match(
+    types,
+    /interface Validation[\s\S]*?report_ids: string\[\]/,
+    "persisted validations should expose selected report ids",
+  );
   assert.match(types, /report_ids: string\[\]/, "validation starts should carry selected report ids");
   assert.match(api, /listWorkspaceReports/, "API should list workspace reports");
   assert.match(api, /createWorkspaceReport/, "API should create workspace reports");
