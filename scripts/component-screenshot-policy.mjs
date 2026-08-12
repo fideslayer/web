@@ -86,8 +86,8 @@ function isSourceRewireOnly(baseRef, path) {
     });
     const currentSource = readFileSync(resolve(repoRoot, path), "utf8");
     if (
-      /\sas\s|\sas\s+const\b/.test(baseSource) &&
-      !/\sas\s|\sas\s+const\b/.test(currentSource)
+      /\s+as(?:\s+const)?\b/.test(baseSource) &&
+      !/\s+as(?:\s+const)?\b/.test(currentSource)
     )
       return true;
   } catch {
