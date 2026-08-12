@@ -21,6 +21,9 @@ test("Flow creation gives each step a stable, scope-aware route", () => {
     "components/FlowForm/FlowSystemStep/FlowSystemStep.tsx",
   );
   const goalStep = read("components/FlowForm/FlowGoalStep/FlowGoalStep.tsx");
+  const systemStepStories = read(
+    "components/FlowForm/FlowSystemStep/FlowSystemStep.stories.tsx",
+  );
 
   assert.match(
     paths,
@@ -76,6 +79,11 @@ test("Flow creation gives each step a stable, scope-aware route", () => {
     scopedPage,
     /FlowGoalStep systemId=\{decodedSystemId\}/,
     "the scoped Flow route should create a Flow for the System from its URL",
+  );
+  assert.match(
+    systemStepStories,
+    /SystemScope/,
+    "System selection should retain a visual regression fixture for the scoped route",
   );
   assert.match(
     goalStep,

@@ -30,6 +30,16 @@ export const SystemSelection: Story = {
   },
 };
 
+export const SystemScope: Story = {
+  args: {
+    selectedSystemId: "checkout",
+    systemRecords: [
+      { id: "checkout", name: "Checkout" },
+      { id: "support", name: "Support" },
+    ],
+  },
+};
+
 export const SystemRequired: Story = {
   args: {
     systemRecords: [],
