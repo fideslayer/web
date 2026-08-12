@@ -16,14 +16,7 @@ const maxUnchangedScreenshotPixels = 50;
 
 const routes = [
   { path: "/", output: "src/app/screenshots/home.png" },
-  {
-    path: "/flows/new/system",
-    output: "src/app/flows/new/system/screenshots/default.png",
-  },
-  {
-    path: "/flows/new/goal?systemId=demo-system",
-    output: "src/app/flows/new/goal/screenshots/default.png",
-  },
+
   {
     path: "/workspaces/development/systems/demo-system/flow/new",
     output:

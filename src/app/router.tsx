@@ -5,9 +5,7 @@ import { EnvironmentsPage } from "./environments/page";
 import { AppLayout } from "./layout";
 import { OnboardingPage } from "./onboarding-page";
 import { HomePage } from "./page";
-import { NewFlowPage } from "./flows/new/page";
-import { NewFlowGoalPage } from "./flows/new/goal/page";
-import { NewFlowSystemPage } from "./flows/new/system/page";
+
 import { NewSystemFlowPage } from "./workspaces/[workspaceId]/systems/[systemId]/flow/new/page";
 import { NewRunPage } from "./runs/new/page";
 import { ReportsPage } from "./reports/page";
@@ -38,9 +36,7 @@ export const router = createBrowserRouter([
       { path: "systems/:systemId/flows", element: <HomePage /> },
       { path: "systems/:systemId/runs", element: <HomePage /> },
       { path: "systems/:systemId/runs/:runId", element: <RunDetailPage /> },
-      { path: "flows/new/goal", element: <NewFlowGoalPage /> },
-      { path: "flows/new/system", element: <NewFlowSystemPage /> },
-      { path: "flows/new", element: <NewFlowPage /> },
+
       {
         path: "workspaces/:workspaceId/systems/:systemId/flow/new",
         element: <NewSystemFlowPage />,

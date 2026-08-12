@@ -18,10 +18,9 @@ import {
 import type { WorkspaceTransferFile } from "../../workspaceTransfer";
 
 type CreateMenuIconName = "system" | "flow" | "report" | "run";
-
 export interface CreateMenuProperties {
   defaultOpened?: boolean;
-  newFlowPath: string;
+  newFlowPath?: string;
   newRunPath: string;
   newReportPath: string;
   newSystemPath: string;
@@ -94,8 +93,9 @@ export function CreateMenu({
         </Menu.Item>
         <Menu.Item
           component={Link}
+          disabled={!newFlowPath}
           leftSection={<CreateMenuIcon name="flow" />}
-          to={newFlowPath}
+          to={newFlowPath ?? "#"}
         >
           {t("app.layout.createFlow")}
         </Menu.Item>
