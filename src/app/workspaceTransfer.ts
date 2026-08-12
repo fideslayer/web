@@ -9,7 +9,7 @@ import {
 } from "./queries/systems";
 
 interface WorkspaceTransferProperties {
-  createSystem: (draft: SystemCreateDraft) => Promise<string>;
+  createSystem: (draft: SystemCreateDraft) => Promise<{ systemId: string }>;
 }
 
 export function useWorkspaceTransfer({
@@ -35,7 +35,9 @@ export function useWorkspaceTransfer({
     async (snapshot: WorkspaceTransferFile) => {
       await Promise.all(
         snapshot.systems.map((system) =>
-          createSystem({ systemName: system.name }),
+          createSystem({ systemName: system.name }).then(
+            (result) => result.systemId,
+          ),
         ),
       );
       await writeEnvironmentPromptsMutation.mutateAsync(snapshot.environments);

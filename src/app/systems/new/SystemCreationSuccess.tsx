@@ -6,10 +6,12 @@ import { APP_PATHS } from "../../paths";
 import "./page.css";
 
 type SystemCreationSuccessProperties = {
+  alreadyExisted?: boolean;
   systemId: string;
 };
 
 export function SystemCreationSuccess({
+  alreadyExisted = false,
   systemId,
 }: SystemCreationSuccessProperties) {
   const { t } = useTranslation();
@@ -24,14 +26,24 @@ export function SystemCreationSuccess({
             leftSection={<Sparkles aria-hidden="true" size={12} />}
             variant="light"
           >
-            {t("ui.system.created")}
+            {t(
+              alreadyExisted ? "ui.system.alreadyExists" : "ui.system.created",
+            )}
           </Badge>
         </Group>
         <Title id="new-system-title" order={2}>
-          {t("ui.system.nextSteps")}
+          {t(
+            alreadyExisted
+              ? "ui.system.alreadyExistsTitle"
+              : "ui.system.nextSteps",
+          )}
         </Title>
         <Text className="new-system-page__description" maw={640}>
-          {t("ui.system.nextStepsDescription")}
+          {t(
+            alreadyExisted
+              ? "ui.system.alreadyExistsDescription"
+              : "ui.system.nextStepsDescription",
+          )}
         </Text>
       </Stack>
 

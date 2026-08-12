@@ -27,10 +27,22 @@ export interface SystemCreateInput {
   workspaceId: string;
 }
 
+export interface SystemCreateResult {
+  alreadyExisted: boolean;
+  systemId: string;
+}
+
 export function useCreateSystemMutation() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async ({ name, workspaceId }: SystemCreateInput) => {
+      const existingSystem = (await workspaceApi.listSystems(workspaceId)).find(
+        (system) =>
+          system.id === name.trim().toLowerCase().replaceAll(" ", "-"),
+      );
+      if (existingSystem?.id) {
+        return { alreadyExisted: true, systemId: existingSystem.id };
+      }
       const { data, response } = await registryClient.POST("/api/v1/systems", {
         body: { name, workspace_id: workspaceId },
       });
@@ -43,7 +55,7 @@ export function useCreateSystemMutation() {
       if (!system?.id || !system.name) {
         throw new Error("Registry returned an invalid persisted System.");
       }
-      return system;
+      return { alreadyExisted: false, systemId: system.id };
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["systems"] }),
   });

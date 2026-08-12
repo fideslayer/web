@@ -25,8 +25,23 @@ test("System creation uses a TanStack mutation and refreshes the systems cache",
   );
   assert.match(
     createSystemQueries,
+    /workspaceApi\.listSystems\(workspaceId\)/,
+    "System creation should check the authorized persisted collection before creating",
+  );
+  assert.match(
+    createSystemQueries,
+    /existingSystem\?\.id[\s\S]*?alreadyExisted: true/,
+    "an already available System should be returned as a successful idempotent result",
+  );
+  assert.match(
+    createSystemQueries,
     /const \{ data, response \} = await registryClient\.POST\("\/api\/v1\/systems"/,
-    "System creation should use the OpenAPI client's parsed response data",
+    "System creation should use the OpenAPI client's parsed response data when no System exists",
+  );
+  assert.match(
+    createSystemQueries,
+    /alreadyExisted: false/,
+    "a newly persisted System should be distinguished from an existing result",
   );
   assert.match(
     createSystemQueries,
