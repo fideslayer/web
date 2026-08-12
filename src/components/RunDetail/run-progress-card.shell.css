@@ -1,0 +1,94 @@
+.run-progress-card {
+  background: linear-gradient(135deg, var(--panel), var(--panel-raised));
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  display: grid;
+  gap: 16px;
+  margin: 18px 0;
+  max-width: 980px;
+  padding: 18px;
+}
+
+.run-progress-header {
+  align-items: start;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.run-progress-header h2 {
+  color: var(--text);
+  font-size: 24px;
+  letter-spacing: normal;
+  margin: 0 0 6px;
+  text-transform: none;
+}
+
+.run-progress-header p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.run-progress-state {
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 6px 10px;
+  text-transform: uppercase;
+}
+
+.run-progress-state.active {
+  background: var(--running-bg);
+  color: var(--link);
+}
+
+.run-progress-state.complete {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.run-progress-state.blocked {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.run-progress-steps {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.run-progress-steps li {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 28px 1fr;
+  min-height: 118px;
+  padding: 12px;
+}
+
+.run-progress-steps li > span {
+  align-items: center;
+  background: var(--control-bg);
+  border-radius: 999px;
+  display: inline-flex;
+  font-weight: 800;
+  height: 28px;
+  justify-content: center;
+  width: 28px;
+}
+
+.run-progress-steps li > span svg {
+  display: block;
+}
+
+.run-progress-steps strong {
+  display: block;
+  font-size: 13px;
+}

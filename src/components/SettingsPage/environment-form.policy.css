@@ -1,0 +1,10 @@
+.use-in-run-link {
+  align-items: center;
+  background: var(--primary);
+  border-radius: 12px;
+  color: var(--on-primary);
+  display: inline-flex;
+  justify-content: center;
+  padding: 12px 14px;
+  text-decoration: none;
+}

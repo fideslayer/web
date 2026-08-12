@@ -1,0 +1,21 @@
+.system-overview-metrics dd {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 2px 0 0;
+}
+
+@media (max-width: 760px) {
+  .systems-overview-hero,
+  .systems-overview-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .systems-overview-actions,
+  .systems-overview-actions button,
+  .systems-overview-actions .settings-link,
+  .system-overview-card-actions,
+  .system-overview-card-actions .new-flow-link,
+  .system-overview-card-actions .settings-link {
+    width: 100%;
+  }
+}

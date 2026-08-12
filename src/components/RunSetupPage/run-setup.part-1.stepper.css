@@ -1,0 +1,43 @@
+.setup-wizard-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  padding: 18px;
+}
+
+.wizard-header {
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  gap: 6px;
+  padding-bottom: 14px;
+}
+
+.wizard-header h2,
+.wizard-header p {
+  margin: 0;
+}
+
+.setup-flow .setup-card h2 {
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+
+.wizard-controls {
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  padding-top: 14px;
+}
+
+.wizard-controls button {
+  min-width: 120px;
+}
+
+.environment-select-field {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0;
+}

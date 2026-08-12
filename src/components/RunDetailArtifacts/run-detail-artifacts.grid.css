@@ -1,0 +1,28 @@
+.artifact-debug-details {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  max-width: 760px;
+  padding: 10px 12px;
+}
+
+.artifact-debug-details summary {
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.artifact-debug-details[open] summary {
+  margin-bottom: 10px;
+}
+
+.evidence-shots {
+  margin-bottom: 12px;
+}
+
+.files {
+  display: grid;
+  gap: 6px;
+}

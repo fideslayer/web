@@ -1,0 +1,42 @@
+.report-answer-evidence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.report-answer-evidence a,
+.report-answer-evidence span {
+  background: var(--panel-raised);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--link);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 8px;
+  text-decoration: none;
+}
+
+.evidence-checklist li.ready {
+  border-color: var(--success-border);
+}
+
+.evidence-checklist li.warning {
+  border-color: var(--warning-border);
+}
+
+.evidence-checklist li.blocked,
+.evidence-checklist li.missing {
+  border-color: var(--danger-border-strong);
+}
+
+.evidence-checklist a {
+  color: var(--link);
+  font-size: 13px;
+}
+
+.release-decision-panel textarea {
+  display: block;
+  margin-bottom: 8px;
+  max-width: 560px;
+  width: 100%;
+}

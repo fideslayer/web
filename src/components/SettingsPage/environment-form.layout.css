@@ -1,0 +1,92 @@
+.environment-management-layout > *,
+.environment-map-editor,
+.system-card,
+.environment-settings article,
+.environment-run-impact,
+.selected-environment-receipt {
+  min-width: 0;
+}
+
+.environment-card-heading,
+.environment-row-header,
+.environment-save-bar {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.environment-card-heading .secondary-button {
+  white-space: nowrap;
+}
+
+.environment-card-heading > *,
+.environment-row-header > *,
+.environment-save-bar > *,
+.environment-settings label,
+.environment-settings input,
+.environment-settings textarea,
+.environment-access-policy {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.environment-settings input,
+.environment-settings textarea {
+  width: 100%;
+}
+
+.environment-access-policy {
+  border: 1px dashed var(--border);
+  border-radius: 14px;
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 12px;
+}
+
+.environment-access-policy legend {
+  font-weight: 800;
+  padding: 0 6px;
+}
+
+.environment-access-policy p {
+  margin: 0;
+}
+
+.environment-settings .environment-map-editor {
+  display: grid;
+  gap: 12px;
+}
+
+.environment-run-impact {
+  display: grid;
+  gap: 14px;
+  position: sticky;
+  top: 20px;
+}
+
+.environment-run-impact h3,
+.environment-run-impact p {
+  margin: 0;
+}
+
+.environment-run-impact ol {
+  color: var(--muted);
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 20px;
+}
+
+.selected-environment-receipt p {
+  margin: 0;
+}
+
+.selected-environment-receipt a,
+.use-in-run-link {
+  color: var(--primary);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}

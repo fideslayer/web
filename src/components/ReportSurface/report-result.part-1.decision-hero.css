@@ -1,0 +1,70 @@
+.decision-metric span {
+  color: var(--muted);
+  display: block;
+  font-size: 12px;
+}
+
+.decision-metric strong {
+  display: block;
+  font-size: 22px;
+  margin-top: 4px;
+}
+
+.confidence-metric {
+  overflow: hidden;
+  padding-left: 24px;
+}
+
+.trust-bar {
+  background: var(--panel-raised);
+  border-right: 1px solid var(--border);
+  bottom: 0;
+  left: 0;
+  position: absolute;
+  top: 0;
+  width: 10px;
+}
+
+.trust-bar span {
+  background: linear-gradient(180deg, var(--success-border), var(--link));
+  bottom: 0;
+  display: block;
+  left: 0;
+  position: absolute;
+  transition: height 220ms ease;
+  width: 100%;
+}
+
+.required-evidence-metric strong {
+  margin-bottom: 8px;
+}
+
+.required-evidence-progress {
+  background: var(--panel-raised);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  height: 8px;
+  overflow: hidden;
+}
+
+.required-evidence-progress span {
+  background: var(--success-border);
+  border-radius: inherit;
+  display: block;
+  height: 100%;
+  transition: width 220ms ease;
+}
+
+.required-evidence-progress.warning span {
+  background: var(--warning-border);
+}
+
+.required-evidence-progress.blocked span {
+  background: var(--danger-border-strong);
+}
+
+.confidence-loading {
+  align-items: center;
+  display: inline-flex;
+  min-height: 27px;
+}

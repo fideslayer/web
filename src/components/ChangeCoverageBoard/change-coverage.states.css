@@ -1,0 +1,26 @@
+.coverage-row-main p {
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+
+.coverage-detail {
+  display: grid;
+  gap: 4px 10px;
+  grid-template-columns: 96px minmax(0, 1fr);
+  margin: 0;
+}
+
+.coverage-detail dt {
+  color: var(--muted);
+}
+
+.coverage-detail dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .coverage-row {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,91 @@
+.report-result {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  display: grid;
+  gap: 16px;
+  margin: 0 0 22px;
+  max-width: 980px;
+  padding: 18px;
+}
+
+.report-result.ready_for_decision,
+.report-result.released_or_accepted {
+  border-color: var(--success-border);
+}
+
+.report-result.evidence_incomplete,
+.report-result.needs_investigation,
+.report-result.needs_retry {
+  border-color: var(--warning-border);
+}
+
+.report-result.blocked_before_report,
+.report-result.blocked_release {
+  border-color: var(--danger-border-strong);
+}
+
+.decision-hero {
+  background: linear-gradient(135deg, var(--panel-raised), var(--app-bg));
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  display: flex;
+  gap: 18px;
+  justify-content: space-between;
+  padding: 18px;
+}
+
+.decision-hero h2 {
+  color: var(--text);
+  font-size: 28px;
+  letter-spacing: -0.03em;
+  margin: 0 0 8px;
+  text-transform: none;
+}
+
+.decision-hero p {
+  margin: 0;
+  max-width: 680px;
+}
+
+.report-state {
+  align-self: start;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 6px 10px;
+  text-transform: uppercase;
+}
+
+.report-state.ready_for_decision,
+.report-state.released_or_accepted {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.report-state.evidence_incomplete,
+.report-state.needs_investigation,
+.report-state.needs_retry {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+.report-state.blocked_before_report,
+.report-state.blocked_release {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.decision-metrics {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.decision-metric {
+  background: var(--app-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  position: relative;
+}
