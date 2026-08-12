@@ -8,8 +8,6 @@ import type { SystemRecord } from "../../systems";
 const queryKeys = {
   systems: (workspaceId: string) => ["systems", workspaceId] as const,
   validations: ["validations"] as const,
-  systemSchedules: (systemId: string) =>
-    ["system-schedules", systemId] as const,
 };
 
 export function useSystemsQuery() {
@@ -65,13 +63,5 @@ export function useValidationsQuery() {
   return useQuery({
     queryKey: queryKeys.validations,
     queryFn: api.listValidations,
-  });
-}
-
-export function useSystemSchedulesQuery(systemId: string) {
-  return useQuery({
-    queryKey: queryKeys.systemSchedules(systemId),
-    queryFn: () => api.listSystemSchedules(systemId),
-    enabled: Boolean(systemId),
   });
 }

@@ -18,7 +18,7 @@ test("workspace reports have typed CRUD client methods and selected ids in valid
   );
   assert.match(
     types,
-    /interface Validation[^\n]*report_ids: string\[\]/,
+    /interface Validation[\s\S]*?report_ids: string\[\]/,
     "persisted validations should expose selected report ids",
   );
   assert.match(

@@ -17,10 +17,6 @@ import {
   type SettingsTranslationKey,
 } from "./additional/settings.translation";
 import {
-  SCHEDULES_TRANSLATIONS,
-  type SchedulesTranslationKey,
-} from "./additional/schedules.translation";
-import {
   HOME_TRANSLATIONS,
   type HomeTranslationKey,
 } from "./additional/home.translation";
@@ -62,7 +58,6 @@ export type AdditionalTranslationKey =
   | FlowTranslationKey
   | RunsTranslationKey
   | SettingsTranslationKey
-  | SchedulesTranslationKey
   | HomeTranslationKey
   | SystemTranslationKey
   | NewRunTranslationKey
@@ -79,7 +74,6 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...FLOW_TRANSLATIONS.en,
     ...RUNS_TRANSLATIONS.en,
     ...SETTINGS_TRANSLATIONS.en,
-    ...SCHEDULES_TRANSLATIONS.en,
     ...HOME_TRANSLATIONS.en,
     ...SYSTEM_TRANSLATIONS.en,
     ...NEW_RUN_TRANSLATIONS.en,
@@ -95,7 +89,6 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...FLOW_TRANSLATIONS.es,
     ...RUNS_TRANSLATIONS.es,
     ...SETTINGS_TRANSLATIONS.es,
-    ...SCHEDULES_TRANSLATIONS.es,
     ...HOME_TRANSLATIONS.es,
     ...SYSTEM_TRANSLATIONS.es,
     ...NEW_RUN_TRANSLATIONS.es,
@@ -111,7 +104,6 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...FLOW_TRANSLATIONS.hi,
     ...RUNS_TRANSLATIONS.hi,
     ...SETTINGS_TRANSLATIONS.hi,
-    ...SCHEDULES_TRANSLATIONS.hi,
     ...HOME_TRANSLATIONS.hi,
     ...SYSTEM_TRANSLATIONS.hi,
     ...NEW_RUN_TRANSLATIONS.hi,
@@ -127,7 +119,6 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...FLOW_TRANSLATIONS.he,
     ...RUNS_TRANSLATIONS.he,
     ...SETTINGS_TRANSLATIONS.he,
-    ...SCHEDULES_TRANSLATIONS.he,
     ...HOME_TRANSLATIONS.he,
     ...SYSTEM_TRANSLATIONS.he,
     ...NEW_RUN_TRANSLATIONS.he,

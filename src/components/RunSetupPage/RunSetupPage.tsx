@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useStartValidationRunsMutation } from "../../app/queries/schedulesAndValidations";
+import { useStartValidationRunsMutation } from "../../app/queries/validations";
 import type { Flow, WorkspaceReport } from "../../api";
 import { PreRunPreview } from "./PreRunPreview";
 import { SetupStepper, WizardControls } from "./RunSetupControls";

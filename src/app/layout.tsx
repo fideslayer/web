@@ -40,7 +40,6 @@ function AppShell() {
       systemPathMatch?.params.systemId ??
       selectedSystemId);
 
-  const isSchedulesPage = Boolean(useMatch("/systems/:systemId/schedules"));
   const isAssistantPage = Boolean(useMatch(APP_PATHS.assistant));
   const agentRuntimeAvailable = useAgentRuntimeAvailable();
   const isFullWidthLayout = isAssistantPage || !agentRuntimeAvailable;
@@ -83,12 +82,6 @@ function AppShell() {
                 className="settings-link"
               >
                 {t("app.layout.systemRuns")}
-              </Link>
-              <Link
-                to={APP_PATHS.systemSchedules(activeSystemId)}
-                className={`settings-link ${isSchedulesPage ? "active" : ""}`}
-              >
-                {t("app.layout.systemScheduling")}
               </Link>
             </>
           ) : null}

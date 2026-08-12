@@ -4,10 +4,10 @@ export const SYSTEM_TRANSLATIONS = {
   en: {
     "ui.system.pageEyebrow": "System",
     "ui.system.pageDescription":
-      "Manage this System's Flows, Environments, and recurring schedules from one System page.",
+      "Manage this System's Flows and Environments from one System page.",
     "ui.system.configuration": "System configuration",
     "ui.system.configurationDescription":
-      "Schedules are saved against this System and can only target this System's Flows and Environments.",
+      "Update the System and its Environments.",
     "ui.system.edit": "Edit systems and environments",
     "ui.system.created": "System created",
     "ui.system.alreadyExists": "System already exists",
@@ -24,10 +24,10 @@ export const SYSTEM_TRANSLATIONS = {
   hi: {
     "ui.system.pageEyebrow": "प्रणाली",
     "ui.system.pageDescription":
-      "इस सिस्टम के प्रवाह, वातावरण और आवर्ती शेड्यूल को एक सिस्टम पेज से प्रबंधित करें।",
+      "इस सिस्टम के प्रवाह और वातावरण को एक सिस्टम पेज से प्रबंधित करें।",
     "ui.system.configuration": "प्रणाली विन्यास",
     "ui.system.configurationDescription":
-      "शेड्यूल इस सिस्टम के विरुद्ध सहेजे जाते हैं और केवल इस सिस्टम के प्रवाह और वातावरण को लक्षित कर सकते हैं।",
+      "सिस्टम और उसके परिवेश को अपडेट करें।",
     "ui.system.edit": "सिस्टम और परिवेश संपादित करें",
     "ui.system.created": "सिस्टम बनाया गया",
     "ui.system.alreadyExists": "सिस्टम पहले से मौजूद है",
@@ -44,10 +44,10 @@ export const SYSTEM_TRANSLATIONS = {
   es: {
     "ui.system.pageEyebrow": "Sistema",
     "ui.system.pageDescription":
-      "Gestiona los flujos, entornos y programaciones recurrentes de este sistema desde una sola página.",
+      "Gestiona los flujos y entornos de este sistema desde una sola página.",
     "ui.system.configuration": "Configuración del sistema",
     "ui.system.configurationDescription":
-      "Las programaciones se guardan para este sistema y solo pueden usar sus flujos y entornos.",
+      "Actualiza el sistema y sus entornos.",
     "ui.system.edit": "Editar sistemas y entornos",
     "ui.system.created": "Sistema creado",
     "ui.system.alreadyExists": "El sistema ya existe",
@@ -63,11 +63,9 @@ export const SYSTEM_TRANSLATIONS = {
   },
   he: {
     "ui.system.pageEyebrow": "מערכת",
-    "ui.system.pageDescription":
-      "ניהול הזרימות, הסביבות והתזמונים החוזרים של מערכת זו מדף אחד.",
+    "ui.system.pageDescription": "ניהול הזרימות והסביבות של מערכת זו מדף אחד.",
     "ui.system.configuration": "הגדרות מערכת",
-    "ui.system.configurationDescription":
-      "התזמונים נשמרים עבור מערכת זו ויכולים להשתמש רק בזרימות ובסביבות שלה.",
+    "ui.system.configurationDescription": "עדכון המערכת והסביבות שלה.",
     "ui.system.edit": "עריכת מערכות וסביבות",
     "ui.system.created": "המערכת נוצרה",
     "ui.system.alreadyExists": "המערכת כבר קיימת",

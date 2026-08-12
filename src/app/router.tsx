@@ -14,7 +14,6 @@ import { NewReportPage } from "./reports/new/page";
 import { EditReportPage } from "./reports/[reportId]/page";
 import { ReleaseReviewPage } from "./release-review/page";
 import { RunDetailPage } from "./runs/[runId]/page";
-import { SchedulesPage } from "./systems/[systemId]/schedules/page";
 import { SettingsPageRoute } from "./settings/page";
 import { SystemPage } from "./systems/[systemId]/page";
 import { NewSystemPage } from "./systems/new/page";
@@ -35,7 +34,6 @@ export const router = createBrowserRouter([
       { path: "systems/new/done", element: <SystemCreationDonePage /> },
       { path: "systems/new", element: <NewSystemPage /> },
       { path: "systems/:systemId/flows", element: <HomePage /> },
-      { path: "systems/:systemId/schedules", element: <SchedulesPage /> },
       { path: "systems/:systemId/runs", element: <HomePage /> },
       { path: "systems/:systemId/runs/:runId", element: <RunDetailPage /> },
       { path: "flows/new/goal", element: <NewFlowGoalPage /> },

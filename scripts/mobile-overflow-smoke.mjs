@@ -72,34 +72,7 @@ const run = {
   reviewed_at: null,
   archived_at: null,
   trigger: "manual",
-  schedule_id: null,
-  scheduled_for: null,
   environment_key: `preview-${longToken}`,
-};
-const schedule = {
-  id: `schedule-${longToken}`,
-  flow_id: flow.id,
-  flow_version: null,
-  environment_key: `preview-${longToken}`,
-  enabled: true,
-  cadence: "weekday_daily",
-  local_time: "09:30",
-  timezone: `Etc/${longToken}`,
-  next_run_at: "2026-01-02T09:30:00.000Z",
-  last_scheduled_run_id: run.id,
-  last_scheduled_run_status: { run: "done" },
-  paused_reason: null,
-  last_occurrence: {
-    schedule_id: `schedule-${longToken}`,
-    scheduled_for: "2026-01-01T09:30:00.000Z",
-    status: { run: "done" },
-    active_run_id: run.id,
-    attempt_count: 1,
-    next_run_at: "2026-01-02T09:30:00.000Z",
-    processed_at: "2026-01-01T09:35:00.000Z",
-  },
-  created_at: "2026-01-01T00:00:00.000Z",
-  updated_at: "2026-01-01T00:00:00.000Z",
 };
 const evidence = {
   run,
@@ -225,14 +198,11 @@ try {
           ? [run]
           : path === "/api/v1/validations"
             ? []
-            : path === "/api/v1/schedules" ||
-                /\/api\/v1\/systems\/[^/]+\/schedules$/.test(path)
-              ? [schedule]
-              : path === "/api/v1/settings/environments"
-                ? { environments: flow.environments }
-                : path === `/api/v1/runs/${run.id}/evidence`
-                  ? evidence
-                  : {};
+            : path === "/api/v1/settings/environments"
+              ? { environments: flow.environments }
+              : path === `/api/v1/runs/${run.id}/evidence`
+                ? evidence
+                : {};
     await route.fulfill({
       status: 200,
       contentType: "application/json",
@@ -250,7 +220,6 @@ try {
     "/user-settings",
     "/systems/demo-system/environments",
     "/release-review",
-    "/schedules",
   ];
   const failures = [];
   for (const route of routes) {

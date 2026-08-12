@@ -17,7 +17,6 @@ export function NavbarBreadcrumbs({ activeSystemId }: NavbarBreadcrumbsProps) {
       environments: t("ui.env.environments"),
       flows: t("app.layout.systemFlows"),
       runs: t("app.layout.systemRuns"),
-      schedules: t("app.layout.systemScheduling"),
       selectSystem: t("app.layout.selectSystem"),
       workspace: t("app.layout.workspace"),
     },
