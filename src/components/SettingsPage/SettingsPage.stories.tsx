@@ -8,6 +8,7 @@ const meta = {
   title: "Components/SettingsPage",
   component: SettingsPage,
   decorators: [
+    // screenshot-policy: nonvisual-query-rewire
     (Story) => (
       <WorkspaceContextProvider
         fallbackWorkspaces={[
