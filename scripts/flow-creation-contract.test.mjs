@@ -1,71 +1,82 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { test } from "vitest";
 import { join } from "node:path";
+import { test } from "vitest";
 
 const root = new URL("..", import.meta.url).pathname;
 function read(path) {
   return readFileSync(join(root, "src", path), "utf8");
 }
 
-test("Flow creation selects an existing System then collects one prompt", () => {
-  const form = read("components/FlowForm/FlowForm.tsx");
-  const page = read("app/flows/new/page.tsx");
-  const surface = `${form}\n${page}`;
+test("Flow creation gives each step a stable, deep-linkable route", () => {
+  const paths = read("app/paths.ts");
+  const router = read("app/router.tsx");
+  const startPage = read("app/flows/new/page.tsx");
+  const systemPage = read("app/flows/new/system/page.tsx");
+  const goalPage = read("app/flows/new/goal/page.tsx");
+  const systemStep = read(
+    "components/FlowForm/FlowSystemStep/FlowSystemStep.tsx",
+  );
+  const goalStep = read("components/FlowForm/FlowGoalStep/FlowGoalStep.tsx");
 
   assert.match(
-    form,
-    /systemRecords: SystemRecord\[\]/,
-    "the form should receive Registry-backed System records",
+    paths,
+    /newFlowSystem: "\/flows\/new\/system"/,
+    "paths should expose the System selection step",
   );
   assert.match(
-    form,
-    /selectedSystemId\?: string \| null/,
-    "the active System should preselect when available",
+    paths,
+    /newFlowGoal: \(systemId: string\)[\s\S]*\/flows\/new\/goal\?systemId=/,
+    "paths should preserve the selected persisted System in the goal-step URL",
   );
   assert.match(
-    form,
-    /<select[^>]*id="flow-system"/,
-    "System selection should be a labeled native select",
+    router,
+    /path: "flows\/new\/system"/,
+    "router should expose the System selection step",
   );
   assert.match(
-    form,
-    /systemRecords\.map/,
-    "the selector should list saved Systems",
+    router,
+    /path: "flows\/new\/goal"/,
+    "router should expose the goal step",
   );
   assert.match(
-    form,
-    /id="flow-prompt"/,
-    "the prompt should have a stable labeled field",
+    startPage,
+    /Navigate.*APP_PATHS\.newFlowSystem/,
+    "the legacy new-flow URL should begin at the first step",
   );
   assert.match(
-    form,
-    /t\("ui\.coverage\.goal"\)/,
-    "the user-facing goal label should be translated",
+    systemPage,
+    /FlowSystemStep/,
+    "the System route should render only the System step",
   );
   assert.match(
-    form,
-    /name: nameFromPrompt\(goal\)/,
-    "the Flow name should be derived from the prompt, not requested separately",
+    goalPage,
+    /FlowGoalStep/,
+    "the goal route should render only the goal step",
   );
   assert.match(
-    form,
-    /disabled=\{busy \|\| systemRecords\.length === 0\}/,
-    "creation should be blocked without a System",
+    systemStep,
+    /APP_PATHS\.newFlowGoal\(systemId\)/,
+    "System selection should advance to the goal route",
+  );
+  assert.match(
+    goalStep,
+    /useCreateFlowMutation\(\)/,
+    "only the final goal step should persist the Flow",
+  );
+  assert.match(
+    goalStep,
+    /APP_PATHS\.systemFlows\(flow\.system_id\)/,
+    "a created Flow should return to its persisted System scope",
   );
   assert.doesNotMatch(
-    form,
-    /authHint|agentCount|ui\.flow\.nameOptional/,
-    "creation should not expose implementation-only Flow configuration",
+    systemStep,
+    /id="flow-prompt"/,
+    "System selection should not collect the goal",
   );
-  assert.match(
-    surface,
-    /systemRecords=\{systemsQuery\.systems\}/,
-    "the page should pass the query-backed System registry to the form",
-  );
-  assert.match(
-    surface,
-    /selectedSystemId=\{selectedSystemId\}/,
-    "the page should pass the active System to the form",
+  assert.doesNotMatch(
+    goalStep,
+    /id="flow-system"/,
+    "the goal page should not re-ask for System selection",
   );
 });
