@@ -1,3 +1,4 @@
+import { literal } from "../../type-assertions";
 /* eslint-disable i18next/no-literal-string, max-lines */
 
 import { useEffect, useMemo, type ComponentProps } from "react";
@@ -74,7 +75,7 @@ function InteractiveAgentAssistantPage() {
 
     const welcomeMessage = {
       id: `onboarding-welcome-${agent.threadId}`,
-      role: "assistant" as const,
+      role: literal("assistant"),
       content: `${t("onboarding.agentWelcome")}\n${t("onboarding.agentQuestion")}`,
     };
 

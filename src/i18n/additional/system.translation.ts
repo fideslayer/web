@@ -1,6 +1,7 @@
+import { literal } from "../../type-assertions";
 // cspell:disable
 
-export const SYSTEM_TRANSLATIONS = {
+export const SYSTEM_TRANSLATIONS = literal({
   en: {
     "ui.system.pageEyebrow": "System",
     "ui.system.pageDescription":
@@ -65,6 +66,6 @@ export const SYSTEM_TRANSLATIONS = {
     "ui.system.configureFlow": "הגדרת זרימה",
     "ui.system.view": "הצגת מערכת",
   },
-} as const;
+});
 
 export type SystemTranslationKey = keyof typeof SYSTEM_TRANSLATIONS.en;

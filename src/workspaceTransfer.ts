@@ -1,3 +1,4 @@
+import { cast } from "./type-assertions";
 import type { Flow } from "./api";
 import type { EnvironmentPromptDraft } from "./components/RunSetupPage/runEnvironment";
 import type { SystemRecord } from "./systems";
@@ -62,9 +63,9 @@ export function parseWorkspaceTransferFile(
       typeof value.exported_at === "string"
         ? value.exported_at
         : new Date(0).toISOString(),
-    flows: value.flows as Flow[],
-    environments: value.environments as EnvironmentPromptDraft[],
-    systems: value.systems as SystemRecord[],
+    flows: cast<Flow[]>(value.flows),
+    environments: cast<EnvironmentPromptDraft[]>(value.environments),
+    systems: cast<SystemRecord[]>(value.systems),
   };
 }
 

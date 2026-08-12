@@ -1,4 +1,5 @@
-export const AUTH_CALLBACK_TRANSLATIONS = {
+import { literal } from "../../type-assertions";
+export const AUTH_CALLBACK_TRANSLATIONS = literal({
   en: {
     "app.auth.callback.detail":
       "We’re securely confirming your session and will take you to your workspace automatically.",
@@ -41,7 +42,7 @@ export const AUTH_CALLBACK_TRANSLATIONS = {
     "app.auth.callback.step.verifyIdentity": "आपकी पहचान की पुष्टि हो रही है",
     "app.auth.callback.title": "आपका साइन-इन पूरा हो रहा है",
   },
-} as const;
+});
 
 export type AuthCallbackTranslationKey =
   keyof (typeof AUTH_CALLBACK_TRANSLATIONS)["en"];

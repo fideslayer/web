@@ -1,6 +1,7 @@
+import { literal } from "../../type-assertions";
 // cspell:disable
 
-export const SCHEDULES_TRANSLATIONS = {
+export const SCHEDULES_TRANSLATIONS = literal({
   en: {
     "ui.schedules.title": "Schedules",
     "ui.schedules.weekdaysAt": "weekdays at",
@@ -95,6 +96,6 @@ export const SCHEDULES_TRANSLATIONS = {
       "ניהול תזמוני ימי חול עבור {system}. התזמון מוגבל לזרימות של המערכת הפעילה.",
     "ui.schedules.selectSystem": "יש לבחור מערכת לפני ניהול תזמונים.",
   },
-} as const;
+});
 
 export type SchedulesTranslationKey = keyof typeof SCHEDULES_TRANSLATIONS.en;

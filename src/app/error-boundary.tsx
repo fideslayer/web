@@ -1,9 +1,5 @@
 /* eslint-disable i18next/no-literal-string */
-import {
-  ErrorBoundary as ReactErrorBoundary,
-  getErrorMessage,
-  type FallbackProps,
-} from "react-error-boundary";
+import * as ReactErrorBoundaryModule from "react-error-boundary";
 import type { ErrorInfo, ReactNode } from "react";
 
 interface ErrorBoundaryProps {
@@ -11,10 +7,14 @@ interface ErrorBoundaryProps {
   onError?: (error: unknown, errorInfo: ErrorInfo) => void;
 }
 
-function ErrorFallback({ error, resetErrorBoundary }: FallbackProps) {
+function ErrorFallback({
+  error,
+  resetErrorBoundary,
+}: ReactErrorBoundaryModule.FallbackProps) {
   const isDevelopment = import.meta.env.DEV;
   const message =
-    getErrorMessage(error) ?? "An unexpected error interrupted the workspace.";
+    ReactErrorBoundaryModule.getErrorMessage(error) ??
+    "An unexpected error interrupted the workspace.";
 
   return (
     <main
@@ -55,7 +55,7 @@ function ErrorFallback({ error, resetErrorBoundary }: FallbackProps) {
 
 export function ErrorBoundary({ children, onError }: ErrorBoundaryProps) {
   return (
-    <ReactErrorBoundary
+    <ReactErrorBoundaryModule.ErrorBoundary
       fallbackRender={ErrorFallback}
       onError={(error, errorInfo) => {
         console.error(
@@ -67,6 +67,6 @@ export function ErrorBoundary({ children, onError }: ErrorBoundaryProps) {
       }}
     >
       {children}
-    </ReactErrorBoundary>
+    </ReactErrorBoundaryModule.ErrorBoundary>
   );
 }

@@ -1,6 +1,7 @@
+import { literal } from "../../type-assertions";
 // cspell:disable
 
-export const RUNS_TRANSLATIONS = {
+export const RUNS_TRANSLATIONS = literal({
   en: {
     "ui.runs.title": "Runs",
     "ui.runs.showArchived": "Show archived ({count})",
@@ -37,6 +38,6 @@ export const RUNS_TRANSLATIONS = {
     "ui.runs.archived": "בארכיון",
     "ui.runs.flows": "זרימות",
   },
-} as const;
+});
 
 export type RunsTranslationKey = keyof typeof RUNS_TRANSLATIONS.en;

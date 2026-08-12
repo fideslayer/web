@@ -1,3 +1,4 @@
+import { cast } from "../../type-assertions";
 import { Button, Menu } from "@mantine/core";
 import {
   Box,
@@ -58,7 +59,7 @@ export function CreateMenu({
     setIsImporting(true);
     try {
       const snapshot = parseWorkspaceTransferFile(
-        JSON.parse(await file.text()) as unknown,
+        cast<unknown>(JSON.parse(await file.text())),
       );
       await importWorkspace(snapshot);
     } catch (error) {

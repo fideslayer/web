@@ -1,12 +1,13 @@
+import { literal } from "../../type-assertions";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "../../api";
 import type { WorkspaceReport } from "../../api";
 
 const queryKeys = {
   workspaceReports: (workspaceId: string) =>
-    ["workspace-reports", workspaceId] as const,
+    literal(["workspace-reports", workspaceId]),
   workspaceReport: (workspaceId: string, reportId: string) =>
-    ["workspace-reports", workspaceId, reportId] as const,
+    literal(["workspace-reports", workspaceId, reportId]),
 };
 
 type ReportChanges = Pick<WorkspaceReport, "name" | "description" | "template">;

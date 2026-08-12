@@ -1,13 +1,14 @@
+import { cast, literal } from "../../type-assertions";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "../../api";
 import { registryClient } from "../../generated/registry-client";
 import type { SystemRecord } from "../../systems";
 
 const queryKeys = {
-  systems: ["systems"] as const,
-  validations: ["validations"] as const,
+  systems: literal(["systems"]),
+  validations: literal(["validations"]),
   systemSchedules: (systemId: string) =>
-    ["system-schedules", systemId] as const,
+    literal(["system-schedules", systemId]),
 };
 
 export function useSystemsQuery() {
@@ -20,7 +21,7 @@ export function useSystemsQuery() {
           `Registry returned HTTP ${String(response.status)} while loading Systems.`,
         );
       }
-      const systems = (await response.json()) as SystemRecord[];
+      const systems = cast<SystemRecord[]>(await response.json());
       if (!Array.isArray(systems)) {
         throw new Error(
           "Registry returned an invalid persisted System collection.",
@@ -48,7 +49,7 @@ export function useCreateSystemMutation() {
           `Registry returned HTTP ${String(response.status)} while creating the System.`,
         );
       }
-      const system = data as SystemRecord | undefined;
+      const system = cast<SystemRecord | undefined>(data);
       if (!system?.id || !system.name) {
         throw new Error("Registry returned an invalid persisted System.");
       }

@@ -1,4 +1,5 @@
-export const APP_PATHS = {
+import { literal } from "../type-assertions";
+export const APP_PATHS = literal({
   home: "/",
   newSystem: "/systems/new",
   systemCreationDone: (systemId: string) =>
@@ -33,4 +34,4 @@ export const APP_PATHS = {
   systemRun: (systemId: string, runId: string) =>
     `/systems/${encodeURIComponent(systemId)}/runs/${encodeURIComponent(runId)}`,
   run: (runId: string) => `/runs/${encodeURIComponent(runId)}`,
-} as const;
+});

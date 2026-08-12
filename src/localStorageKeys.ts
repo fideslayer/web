@@ -1,4 +1,5 @@
-export const LOCAL_STORAGE_KEYS = {
+import { literal } from "./type-assertions";
+export const LOCAL_STORAGE_KEYS = literal({
   flows: "fideslayer:web:flows",
   runs: "fideslayer:web:runs",
   theme: "fideslayer:web:theme",
@@ -6,4 +7,4 @@ export const LOCAL_STORAGE_KEYS = {
   environmentPrompts: "fideslayer:web:environment-prompts",
   systems: "fideslayer:web:systems",
   runDetailDevMode: "fideslayer:web:run-detail-dev-mode",
-} as const;
+});

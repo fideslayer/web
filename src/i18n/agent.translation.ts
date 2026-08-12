@@ -1,6 +1,7 @@
+import { literal } from "../type-assertions";
 // cspell:disable
 
-export const AGENT_TRANSLATIONS = {
+export const AGENT_TRANSLATIONS = literal({
   en: {
     "agent.productResults.aria": "Agent action results",
     "agent.productResults.heading": "Open in workspace",
@@ -53,6 +54,6 @@ export const AGENT_TRANSLATIONS = {
     "agent.suggestions.aria": "שאלות מוצעות לסוכן",
     "agent.suggestions.prompt": "אפשר לשאול",
   },
-} as const;
+});
 
 export type AgentTranslationKey = keyof typeof AGENT_TRANSLATIONS.en;

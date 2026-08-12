@@ -1,3 +1,4 @@
+import { cast } from "../../type-assertions";
 import { APP_PATHS } from "../../app/paths";
 
 export type ProductCardKind = "system" | "run" | "evidence";
@@ -39,7 +40,7 @@ export function productCardsFromActionResult(
 
 function productResources(value: unknown): ProductResource[] {
   if (!isRecord(value)) return [];
-  const resources = (value as ProductCardPayload).resources;
+  const resources = cast<ProductCardPayload>(value).resources;
   return Array.isArray(resources) ? resources.filter(isRecord) : [];
 }
 

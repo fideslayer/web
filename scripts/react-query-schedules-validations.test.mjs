@@ -22,7 +22,7 @@ test("schedules and validations use keyed TanStack queries and mutations", () =>
   );
   assert.match(
     workspaceData,
-    /validations:\s*\["validations"\]/,
+    /validations:\s*literal\(\["validations"\]\)/,
     "validations need a stable query key",
   );
   assert.match(

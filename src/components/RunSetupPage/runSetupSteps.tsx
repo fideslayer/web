@@ -1,3 +1,4 @@
+import { literal } from "../../type-assertions";
 import type { TranslationKey } from "../../i18n";
 import type { RunSetupState } from "./runSetup";
 
@@ -53,10 +54,10 @@ export function setupSteps(
     ...(includeSystemStep
       ? [
           {
-            key: "environment" as const,
-            label: "wf.setup.system" as const,
-            title: "wf.setup.selectExecution" as const,
-            description: "wf.setup.environmentDescription" as const,
+            key: literal("environment"),
+            label: literal("wf.setup.system"),
+            title: literal("wf.setup.selectExecution"),
+            description: literal("wf.setup.environmentDescription"),
             ready: readiness.environment,
             required: true,
           },

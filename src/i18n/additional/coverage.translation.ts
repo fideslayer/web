@@ -1,6 +1,7 @@
+import { literal } from "../../type-assertions";
 // cspell:disable
 
-export const COVERAGE_TRANSLATIONS = {
+export const COVERAGE_TRANSLATIONS = literal({
   en: {
     "ui.coverage.emptyTitle": "Change coverage",
     "ui.coverage.emptyDescription":
@@ -126,6 +127,6 @@ export const COVERAGE_TRANSLATIONS = {
     "ui.coverage.state.stale": "מיושנת",
     "ui.coverage.state.accepted": "אושרה",
   },
-} as const;
+});
 
 export type CoverageTranslationKey = keyof typeof COVERAGE_TRANSLATIONS.en;

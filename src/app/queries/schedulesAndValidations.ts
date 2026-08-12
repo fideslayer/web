@@ -1,11 +1,12 @@
+import { literal } from "../../type-assertions";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { api } from "../../api";
 import type { Schedule } from "../../api";
 import type { StartValidationRunsRequest } from "../../apiTypes";
 
 const queryKeys = {
-  schedules: ["schedules"] as const,
-  validations: ["validations"] as const,
+  schedules: literal(["schedules"]),
+  validations: literal(["validations"]),
 };
 
 export function useCreateSystemScheduleMutation() {

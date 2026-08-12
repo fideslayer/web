@@ -1,3 +1,4 @@
+import { cast } from "../../type-assertions";
 export type ReportBlockType = "section" | "question" | "evidence";
 export type ReportAnswerType = "narrative" | "boolean" | "rating";
 
@@ -21,7 +22,9 @@ export function createReportBlock(type: ReportBlockType): ReportTemplateBlock {
   };
 }
 
-export function reportBlocksToTemplate(blocks: ReportTemplateBlock[]): Record<string, unknown> | null {
+export function reportBlocksToTemplate(
+  blocks: ReportTemplateBlock[],
+): Record<string, unknown> | null {
   const normalized = normalizeReportBlocks(blocks);
   if (normalized.length === 0) return null;
   return {
@@ -32,29 +35,51 @@ export function reportBlocksToTemplate(blocks: ReportTemplateBlock[]): Record<st
       question: block.prompt || block.title,
       answer_type: block.answerType,
     })),
-    evidence_requirements: normalized.filter(isEvidenceBlock).map((block) => block.prompt || block.title),
+    evidence_requirements: normalized
+      .filter(isEvidenceBlock)
+      .map((block) => block.prompt || block.title),
   };
 }
 
-export function reportBlocksFromTemplate(template: Record<string, unknown>): ReportTemplateBlock[] {
+export function reportBlocksFromTemplate(
+  template: Record<string, unknown>,
+): ReportTemplateBlock[] {
   const blocks = template.blocks;
   if (!Array.isArray(blocks)) return [];
   return blocks.flatMap((block, index) => {
     if (!block || typeof block !== "object") return [];
-    const value = block as Record<string, unknown>;
-    if (value.type !== "section" && value.type !== "question" && value.type !== "evidence") return [];
-    return [{
-      id: typeof value.id === "string" ? value.id : `${value.type}_${index + 1}`,
-      type: value.type,
-      title: typeof value.title === "string" ? value.title : "",
-      prompt: typeof value.prompt === "string" ? value.prompt : "",
-      answerType: value.answer_type === "boolean" || value.answer_type === "rating" ? value.answer_type : "narrative",
-      required: typeof value.required === "boolean" ? value.required : value.type !== "section",
-    }];
+    const value = cast<Record<string, unknown>>(block);
+    if (
+      value.type !== "section" &&
+      value.type !== "question" &&
+      value.type !== "evidence"
+    )
+      return [];
+    return [
+      {
+        id:
+          typeof value.id === "string"
+            ? value.id
+            : `${value.type}_${index + 1}`,
+        type: value.type,
+        title: typeof value.title === "string" ? value.title : "",
+        prompt: typeof value.prompt === "string" ? value.prompt : "",
+        answerType:
+          value.answer_type === "boolean" || value.answer_type === "rating"
+            ? value.answer_type
+            : "narrative",
+        required:
+          typeof value.required === "boolean"
+            ? value.required
+            : value.type !== "section",
+      },
+    ];
   });
 }
 
-export function normalizeReportBlocks(blocks: ReportTemplateBlock[]): ReportTemplateBlock[] {
+export function normalizeReportBlocks(
+  blocks: ReportTemplateBlock[],
+): ReportTemplateBlock[] {
   return blocks
     .map((block) => ({
       ...block,
@@ -105,9 +130,12 @@ const defaultTitle: Record<ReportBlockType, string> = {
 };
 
 const defaultPrompt: Record<ReportBlockType, string> = {
-  section: "Summarize what changed, what was tested, and the human review context.",
-  question: "What should the reviewer know before trusting the validation recommendation?",
-  evidence: "Attach proof from the run, such as screenshots, timelines, traces, or logs.",
+  section:
+    "Summarize what changed, what was tested, and the human review context.",
+  question:
+    "What should the reviewer know before trusting the validation recommendation?",
+  evidence:
+    "Attach proof from the run, such as screenshots, timelines, traces, or logs.",
 };
 
 export const blockLabels: Record<ReportBlockType, string> = {

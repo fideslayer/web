@@ -1,6 +1,7 @@
+import { literal } from "../type-assertions";
 // cspell:disable
 
-export const WORKSPACE_REPORT_TRANSLATIONS = {
+export const WORKSPACE_REPORT_TRANSLATIONS = literal({
   en: {
     "ui.workspaceReports.eyebrow": "Workspace reports",
     "ui.workspaceReports.title": "Reports",
@@ -124,7 +125,7 @@ export const WORKSPACE_REPORT_TRANSLATIONS = {
     "ui.workspaceReports.form.saving": "שומר דוח…",
     "ui.workspaceReports.form.save": "שמירת דוח",
   },
-} as const;
+});
 
 export type WorkspaceReportTranslationKey =
   keyof typeof WORKSPACE_REPORT_TRANSLATIONS.en;

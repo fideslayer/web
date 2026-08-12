@@ -1,6 +1,7 @@
+import { literal } from "../../type-assertions";
 // cspell:disable
 
-export const SETTINGS_TRANSLATIONS = {
+export const SETTINGS_TRANSLATIONS = literal({
   en: {
     "ui.settings.workspaceEyebrow": "Workspace settings",
     "ui.settings.workspaceTitle": "Workspace preferences",
@@ -41,6 +42,6 @@ export const SETTINGS_TRANSLATIONS = {
       "יעדי מערכת משותפים, הנחיות סביבה ואפשרויות runtime המשמשים כל הרצה.",
     "ui.settings.manageSystems": "ניהול מערכות",
   },
-} as const;
+});
 
 export type SettingsTranslationKey = keyof typeof SETTINGS_TRANSLATIONS.en;

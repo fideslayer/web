@@ -1,3 +1,4 @@
+import { literal } from "../type-assertions";
 // cspell:disable
 
 import {
@@ -73,7 +74,7 @@ export type AdditionalTranslationKey =
   | ReportTranslationKey
   | ModelTranslationKey;
 
-export const ADDITIONAL_TRANSLATIONS = {
+export const ADDITIONAL_TRANSLATIONS = literal({
   en: {
     ...SYSTEMS_OVERVIEW_TRANSLATIONS.en,
     ...FLOW_TRANSLATIONS.en,
@@ -138,4 +139,4 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...REPORT_TRANSLATIONS.he,
     ...MODEL_TRANSLATIONS.he,
   },
-} as const;
+});

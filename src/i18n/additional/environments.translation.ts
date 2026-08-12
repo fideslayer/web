@@ -1,6 +1,7 @@
+import { literal } from "../../type-assertions";
 // cspell:disable
 
-export const ENVIRONMENTS_TRANSLATIONS = {
+export const ENVIRONMENTS_TRANSLATIONS = literal({
   en: {
     "ui.environments.eyebrow": "Systems",
     "ui.environments.title": "System management",
@@ -25,7 +26,7 @@ export const ENVIRONMENTS_TRANSLATIONS = {
     "ui.environments.description":
       "ניהול מערכות המוצר כהיקף הראשי. זרימות וסביבות נמצאות תחת המערכת; הרצות מחברות זרימה אחת לסביבה אחת. ה־runtime קבוע: כל הרצה משתמשת ב־Kubernetes.",
   },
-} as const;
+});
 
 export type EnvironmentsTranslationKey =
   keyof typeof ENVIRONMENTS_TRANSLATIONS.en;
