@@ -17,6 +17,10 @@ import {
   type SettingsTranslationKey,
 } from "./additional/settings.translation";
 import {
+  WORKSPACE_ACCESS_TRANSLATIONS,
+  type WorkspaceAccessTranslationKey,
+} from "./additional/workspace-access.translation";
+import {
   HOME_TRANSLATIONS,
   type HomeTranslationKey,
 } from "./additional/home.translation";
@@ -58,6 +62,7 @@ export type AdditionalTranslationKey =
   | FlowTranslationKey
   | RunsTranslationKey
   | SettingsTranslationKey
+  | WorkspaceAccessTranslationKey
   | HomeTranslationKey
   | SystemTranslationKey
   | NewRunTranslationKey
@@ -74,6 +79,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...FLOW_TRANSLATIONS.en,
     ...RUNS_TRANSLATIONS.en,
     ...SETTINGS_TRANSLATIONS.en,
+    ...WORKSPACE_ACCESS_TRANSLATIONS.en,
     ...HOME_TRANSLATIONS.en,
     ...SYSTEM_TRANSLATIONS.en,
     ...NEW_RUN_TRANSLATIONS.en,
@@ -89,6 +95,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...FLOW_TRANSLATIONS.es,
     ...RUNS_TRANSLATIONS.es,
     ...SETTINGS_TRANSLATIONS.es,
+    ...WORKSPACE_ACCESS_TRANSLATIONS.es,
     ...HOME_TRANSLATIONS.es,
     ...SYSTEM_TRANSLATIONS.es,
     ...NEW_RUN_TRANSLATIONS.es,
@@ -104,6 +111,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...FLOW_TRANSLATIONS.hi,
     ...RUNS_TRANSLATIONS.hi,
     ...SETTINGS_TRANSLATIONS.hi,
+    ...WORKSPACE_ACCESS_TRANSLATIONS.hi,
     ...HOME_TRANSLATIONS.hi,
     ...SYSTEM_TRANSLATIONS.hi,
     ...NEW_RUN_TRANSLATIONS.hi,
@@ -119,6 +127,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...FLOW_TRANSLATIONS.he,
     ...RUNS_TRANSLATIONS.he,
     ...SETTINGS_TRANSLATIONS.he,
+    ...WORKSPACE_ACCESS_TRANSLATIONS.he,
     ...HOME_TRANSLATIONS.he,
     ...SYSTEM_TRANSLATIONS.he,
     ...NEW_RUN_TRANSLATIONS.he,

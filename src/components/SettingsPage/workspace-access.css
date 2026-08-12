@@ -1,0 +1,66 @@
+.workspace-access {
+  background: var(--surface-raised);
+  border: 0.0625rem solid var(--border-subtle);
+  border-radius: 0.875rem;
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+.workspace-access h3,
+.workspace-access p {
+  margin: 0;
+}
+
+.workspace-access-list,
+.workspace-access-form {
+  display: grid;
+  gap: 0.625rem;
+}
+
+.workspace-access-row {
+  align-items: center;
+  border-top: 0.0625rem solid var(--border-subtle);
+  display: grid;
+  gap: 0.625rem;
+  grid-template-columns: minmax(10rem, 1fr) minmax(8.125rem, 1fr) auto;
+  padding-top: 0.625rem;
+}
+
+.workspace-access-form {
+  border-top: 0.0625rem solid var(--border-subtle);
+  padding-top: 1rem;
+}
+
+.workspace-access-form label,
+.workspace-access-form fieldset {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.workspace-access-form fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.workspace-permission {
+  align-items: start;
+  border: 0.0625rem solid var(--border-subtle);
+  border-radius: 0.625rem;
+  grid-template-columns: auto 1fr;
+  padding: 0.625rem;
+}
+
+.workspace-permission small {
+  color: var(--text-muted);
+  display: block;
+  margin-top: 0.125rem;
+}
+
+@media (max-width: 40rem) {
+  .workspace-access-row {
+    align-items: start;
+    grid-template-columns: 1fr;
+  }
+}

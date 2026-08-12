@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { updateWorkspace as updatePersistedWorkspace } from "../../generated/auth-service-client";
 import { useWorkspaceContext } from "../../auth/workspace-context";
 import { useTranslation } from "../../i18n";
+import { WorkspaceAccessManager } from "./WorkspaceAccessManager";
 import "./settings-page.css";
 
 export function SettingsPage() {
@@ -71,6 +72,7 @@ export function SettingsPage() {
           )}
         </Stack>
       </div>
+      <WorkspaceAccessManager />
       <div className="settings-card settings-link-card">
         <div>
           <h3>{t("ui.settings.systemsTitle")}</h3>

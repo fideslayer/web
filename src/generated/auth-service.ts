@@ -132,6 +132,38 @@ export interface paths {
     patch: operations["update_workspace"];
     trace?: never;
   };
+  "/v1/workspaces/{workspace_id}/access-grants": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["list_access_grants"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/v1/workspaces/{workspace_id}/access-grants/{user_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations["replace_access_grant"];
+    post?: never;
+    delete: operations["delete_access_grant"];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/v1/workspaces/{workspace_id}/archive": {
     parameters: {
       query?: never;
@@ -243,6 +275,9 @@ export interface components {
       role: components["schemas"]["WorkspaceRole"];
       user_id: string;
     };
+    UpsertWorkspaceAccessGrantRequest: {
+      permissions: components["schemas"]["WorkspacePermission"][];
+    };
     Workspace: {
       /** Format: date-time */
       archived_at?: string | null;
@@ -254,11 +289,21 @@ export interface components {
       /** Format: date-time */
       updated_at: string;
     };
+    WorkspaceAccessGrant: {
+      permissions: components["schemas"]["WorkspacePermission"][];
+      user_id: string;
+      workspace_id: string;
+    };
+    WorkspaceAccessGrantsResponse: {
+      grants: components["schemas"]["WorkspaceAccessGrant"][];
+    };
     WorkspaceMembership: {
       role: components["schemas"]["WorkspaceRole"];
       user_id: string;
       workspace_id: string;
     };
+    /** @enum {string} */
+    WorkspacePermission: "manage_access" | "edit" | "view";
     /** @enum {string} */
     WorkspaceRole: "owner" | "member";
   };
@@ -538,6 +583,75 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["Workspace"];
+        };
+      };
+    };
+  };
+  list_access_grants: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        workspace_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["WorkspaceAccessGrantsResponse"];
+        };
+      };
+    };
+  };
+  replace_access_grant: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        workspace_id: string;
+        user_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["UpsertWorkspaceAccessGrantRequest"];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["WorkspaceAccessGrant"];
+        };
+      };
+    };
+  };
+  delete_access_grant: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        workspace_id: string;
+        user_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["WorkspaceAccessGrant"];
         };
       };
     };

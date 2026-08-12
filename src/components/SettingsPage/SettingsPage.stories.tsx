@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { WorkspaceContextProvider } from "../../auth/workspace-context";
 import { EnvironmentSettings } from "./EnvironmentSettings";
 import { SettingsPage } from "./SettingsPage";
+import { WorkspaceAccessManager } from "./WorkspaceAccessManager";
 import { SystemMembersManager } from "./SystemMembersManager";
 
 const meta = {
@@ -10,18 +11,7 @@ const meta = {
   decorators: [
     // screenshot-policy: nonvisual-query-rewire
     (Story) => (
-      <WorkspaceContextProvider
-        fallbackWorkspaces={[
-          {
-            archived_at: null,
-            created_at: "",
-            created_by: "storybook",
-            id: "development",
-            name: "Development",
-            updated_at: "",
-          },
-        ]}
-      >
+      <WorkspaceContextProvider fallbackWorkspaceIds={["development"]}>
         <Story />
       </WorkspaceContextProvider>
     ),
@@ -88,6 +78,32 @@ export const EnvironmentCreateModal: Story = {
             name: "staging",
             initialPrompt:
               "Run against https://staging.example.com with seeded QA users.",
+          },
+        ]}
+      />
+    </section>
+  ),
+};
+
+export const WorkspaceAccess: Story = {
+  render: () => (
+    <section className="settings-page" aria-label="Workspace access preview">
+      <WorkspaceAccessManager
+        previewGrants={[
+          {
+            workspace_id: "development",
+            user_id: "admin@example.com",
+            permissions: ["manage_access", "edit", "view"],
+          },
+          {
+            workspace_id: "development",
+            user_id: "qa@example.com",
+            permissions: ["edit", "view"],
+          },
+          {
+            workspace_id: "development",
+            user_id: "auditor@example.com",
+            permissions: ["view"],
           },
         ]}
       />
