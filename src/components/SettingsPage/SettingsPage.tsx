@@ -5,6 +5,8 @@ import { useWorkspaceContext } from "../../auth/workspace-context";
 import { useTranslation } from "../../i18n";
 import "./settings-page.css";
 
+const updatePersistedWorkspace = updateWorkspace;
+
 export function SettingsPage() {
   const { t } = useTranslation();
   const {
@@ -27,7 +29,9 @@ export function SettingsPage() {
     setError(null);
     setIsSaving(true);
     try {
-      updateWorkspaceContext(await updateWorkspace(workspace.id, name.trim()));
+      updateWorkspaceContext(
+        await updatePersistedWorkspace(workspace.id, name.trim()),
+      );
     } catch (cause) {
       setError(
         cause instanceof Error ? cause.message : t("ui.settings.renameError"),
