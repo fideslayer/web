@@ -7,6 +7,7 @@ export type {
   Validation,
   WorkspaceReport,
 } from "./apiTypes";
+export type { TokenAttributeProfile } from "./apiSystems";
 export { setAccessTokenProvider } from "./apiClient";
 
 import { runApi } from "./apiRuns";

@@ -52,6 +52,10 @@ import {
   MODEL_TRANSLATIONS,
   type ModelTranslationKey,
 } from "./additional/model.translation";
+import {
+  TOKEN_ACCESS_TRANSLATIONS,
+  type TokenAccessTranslationKey,
+} from "./additional/token-access.translation";
 
 export type AdditionalTranslationKey =
   | SystemsOverviewTranslationKey
@@ -66,7 +70,8 @@ export type AdditionalTranslationKey =
   | CoverageTranslationKey
   | ReviewTranslationKey
   | ReportTranslationKey
-  | ModelTranslationKey;
+  | ModelTranslationKey
+  | TokenAccessTranslationKey;
 
 export const ADDITIONAL_TRANSLATIONS = {
   en: {
@@ -83,6 +88,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...REVIEW_TRANSLATIONS.en,
     ...REPORT_TRANSLATIONS.en,
     ...MODEL_TRANSLATIONS.en,
+    ...TOKEN_ACCESS_TRANSLATIONS.en,
   },
   es: {
     ...SYSTEMS_OVERVIEW_TRANSLATIONS.es,
@@ -98,6 +104,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...REVIEW_TRANSLATIONS.es,
     ...REPORT_TRANSLATIONS.es,
     ...MODEL_TRANSLATIONS.es,
+    ...TOKEN_ACCESS_TRANSLATIONS.es,
   },
   hi: {
     ...SYSTEMS_OVERVIEW_TRANSLATIONS.hi,
@@ -113,6 +120,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...REVIEW_TRANSLATIONS.hi,
     ...REPORT_TRANSLATIONS.hi,
     ...MODEL_TRANSLATIONS.hi,
+    ...TOKEN_ACCESS_TRANSLATIONS.hi,
   },
   he: {
     ...SYSTEMS_OVERVIEW_TRANSLATIONS.he,
@@ -128,5 +136,6 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...REVIEW_TRANSLATIONS.he,
     ...REPORT_TRANSLATIONS.he,
     ...MODEL_TRANSLATIONS.he,
+    ...TOKEN_ACCESS_TRANSLATIONS.he,
   },
 } as const;
