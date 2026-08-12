@@ -1,6 +1,7 @@
 import type { Flow, Run } from "../../api";
 import { useTranslation } from "../../i18n";
 import { deriveCoverageRows, type ChangeCoverageRow } from "./changeCoverage";
+import { ChangeCoverageRowItem } from "./ChangeCoverageRowItem";
 import "./change-coverage.css";
 import { ReleaseCoverageSummary } from "./ReleaseCoverageSummary";
 
@@ -35,7 +36,7 @@ export function ChangeCoverageBoard({
       <ReleaseCoverageSummary rows={rows} />
       <ul className="coverage-list">
         {rows.map((row) => (
-          <ChangeCoverageRow
+          <ChangeCoverageRowItem
             key={row.flow.id}
             onOpenRun={onOpenRun}
             onStartRun={onStartRun}
@@ -45,96 +46,4 @@ export function ChangeCoverageBoard({
       </ul>
     </section>
   );
-}
-
-function ChangeCoverageRow({
-  row,
-  onOpenRun,
-  onStartRun,
-}: {
-  row: ChangeCoverageRow;
-  onOpenRun: (runId: string) => void;
-  onStartRun: (flowId: string) => void;
-}) {
-  const { t } = useTranslation();
-  return (
-    <li className={`coverage-row ${row.state}`}>
-      <div className="coverage-row-main">
-        <span className={`coverage-state ${row.state}`}>
-          {
-            (
-              {
-                needs_run: t("ui.coverage.state.needsRun"),
-                running: t("ui.coverage.state.running"),
-                ready_for_decision: t("ui.coverage.state.ready"),
-                blocked: t("ui.coverage.state.blocked"),
-                stale: t("ui.coverage.state.stale"),
-                accepted: t("ui.coverage.state.accepted"),
-              } as const
-            )[row.state]
-          }
-        </span>
-        <strong>{row.flow.name}</strong>
-        <p>{t(row.reason.key, row.reason.variables)}</p>
-      </div>
-      <dl className="coverage-detail">
-        <dt>{t("ui.flow.skill")}</dt>
-        <dd>{row.flow.skill || t("ui.coverage.missing")}</dd>
-        <dt>{t("ui.coverage.latestRun")}</dt>
-        <dd>{row.latestRun?.id ?? t("ui.coverage.none")}</dd>
-      </dl>
-      <CoverageActionButton
-        row={row}
-        onOpenRun={onOpenRun}
-        onStartRun={onStartRun}
-      />
-    </li>
-  );
-}
-
-function CoverageActionButton({
-  row,
-  onOpenRun,
-  onStartRun,
-}: {
-  row: ChangeCoverageRow;
-  onOpenRun: (runId: string) => void;
-  onStartRun: (flowId: string) => void;
-}) {
-  const { t } = useTranslation();
-  if (row.action === "start")
-    return (
-      <button
-        onClick={() => {
-          onStartRun(row.flow.id);
-        }}
-      >
-        {t("ui.coverage.start")}
-      </button>
-    );
-  if (row.action === "retry")
-    return (
-      <button
-        className="secondary"
-        onClick={() => {
-          onStartRun(row.flow.id);
-        }}
-      >
-        {t("ui.coverage.retry")}
-      </button>
-    );
-  if (row.latestRun && row.action === "open_result") {
-    const runId = row.latestRun.id;
-    return (
-      <button
-        className="secondary"
-        onClick={() => {
-          onOpenRun(runId);
-        }}
-      >
-        {t("ui.coverage.open")}
-      </button>
-    );
-  }
-  return null;
 }

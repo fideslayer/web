@@ -5,6 +5,13 @@ export const workflowApi = {
   createFlow: (flow: Omit<Flow, "id" | "created_at">) =>
     requestApi<Flow>("/flows", { method: "POST", body: JSON.stringify(flow) }),
   listFlows: () => requestApi<Flow[]>("/flows"),
+  getFlow: (flowId: string) =>
+    requestApi<Flow>(`/flows/${encodeURIComponent(flowId)}`),
+  updateFlow: (flowId: string, flow: Pick<Flow, "name" | "skill">) =>
+    requestApi<Flow>(`/flows/${encodeURIComponent(flowId)}`, {
+      method: "PUT",
+      body: JSON.stringify(flow),
+    }),
   listWorkspaceReports: (workspaceId: string) =>
     requestApi<WorkspaceReport[]>(
       `/workspaces/${encodeURIComponent(workspaceId)}/reports`,

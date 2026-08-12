@@ -8,9 +8,14 @@ const queryKeys = {
 };
 
 export function useFlowsQuery() {
+  return useQuery({ queryKey: queryKeys.flows, queryFn: api.listFlows });
+}
+
+export function useFlowQuery(flowId: string) {
   return useQuery({
-    queryKey: queryKeys.flows,
-    queryFn: api.listFlows,
+    queryKey: [...queryKeys.flows, flowId],
+    queryFn: () => api.getFlow(flowId),
+    enabled: Boolean(flowId),
   });
 }
 
@@ -29,6 +34,24 @@ export function useCreateFlowMutation() {
     mutationFn: (flow: Omit<Flow, "id" | "created_at">) => api.createFlow(flow),
     onSuccess: () =>
       queryClient.invalidateQueries({ queryKey: queryKeys.flows }),
+  });
+}
+
+export function useUpdateFlowMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      flowId,
+      ...flow
+    }: { flowId: string } & Pick<Flow, "name" | "skill">) =>
+      api.updateFlow(flowId, flow),
+    onSuccess: (flow) =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: queryKeys.flows }),
+        queryClient.invalidateQueries({
+          queryKey: [...queryKeys.flows, flow.id],
+        }),
+      ]),
   });
 }
 

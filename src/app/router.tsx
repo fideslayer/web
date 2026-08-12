@@ -7,6 +7,7 @@ import { HomePage } from "./page";
 import { userRoutes } from "./[userId]/router";
 import { workspaceNameRoutes } from "./[workspaceName]/router";
 import { workspaceRoutes } from "./workspaces/[workspaceId]/router";
+import { FlowPage } from "./flows/[flowId]/page";
 import { NewRunPage } from "./runs/new/page";
 import { ReportsPage } from "./reports/page";
 import { NewReportPage } from "./reports/new/page";
@@ -36,6 +37,7 @@ export const router = createBrowserRouter([
       ...systemRoutes,
       ...workspaceRoutes,
       ...userRoutes,
+      { path: "flows/:flowId", element: <FlowPage /> },
       { path: "runs/new", element: <NewRunPage /> },
       { path: "reports", element: <ReportsPage /> },
       { path: "reports/new", element: <NewReportPage /> },

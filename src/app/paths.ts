@@ -7,6 +7,7 @@ export const APP_PATHS = {
     }`,
   newSystemFlow: (workspaceId: string, systemId: string) =>
     `/workspaces/${encodeURIComponent(workspaceId)}/systems/${encodeURIComponent(systemId)}/flow/new`,
+  flow: (flowId: string) => `/flows/${encodeURIComponent(flowId)}`,
   newRun: "/runs/new",
   reports: "/reports",
   newReport: "/reports/new",

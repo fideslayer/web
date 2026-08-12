@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { MemoryRouter } from "react-router-dom";
 import { flows, runs } from "../../stories/sampleData";
 import type { Flow, Run } from "../../api";
 import { ChangeCoverageBoard } from "./ChangeCoverageBoard";
@@ -6,6 +7,13 @@ import { ChangeCoverageBoard } from "./ChangeCoverageBoard";
 const meta = {
   title: "Components/ChangeCoverageBoard",
   component: ChangeCoverageBoard,
+  decorators: [
+    (Story) => (
+      <MemoryRouter>
+        <Story />
+      </MemoryRouter>
+    ),
+  ],
 } satisfies Meta<typeof ChangeCoverageBoard>;
 
 export default meta;
