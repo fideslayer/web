@@ -44,7 +44,7 @@ export function ChangeContextSetup({ state, onChange }: Props) {
         />
       </label>
       <label className="environment-select-field">
-        <HelpLabel help="A human-readable pointer such as a PR number, branch name, or RC tag. It helps reviewers connect Report findings and Evidence back to the change under review.">
+        <HelpLabel help="A human-readable pointer—for example, a PR number, branch name, or RC tag. It helps reviewers connect Report findings and Evidence back to the change under review.">
           {t("wf.setup.reference")}
         </HelpLabel>
         <input

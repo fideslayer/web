@@ -107,7 +107,7 @@ const defaultTitle: Record<ReportBlockType, string> = {
 const defaultPrompt: Record<ReportBlockType, string> = {
   section: "Summarize what changed, what was tested, and the human review context.",
   question: "What should the reviewer know before trusting the validation recommendation?",
-  evidence: "Attach proof from the run, such as screenshots, timelines, traces, or logs.",
+  evidence: "Attach run proof: screenshots, timelines, traces, or logs.",
 };
 
 export const blockLabels: Record<ReportBlockType, string> = {
