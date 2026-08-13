@@ -10,16 +10,18 @@ import type { EnvironmentSettingsProps } from "./useEnvironmentSettingsState";
 
 export function EnvironmentSettings({
   flowCreationPath,
+  systemId,
   systemName,
   ...props
 }: EnvironmentSettingsProps & {
   flowCreationPath?: string;
+  systemId?: string;
   systemName?: string;
 } = {}) {
   const settings = useEnvironmentSettingsState(props);
-  const scopedEnvironments = systemName
+  const scopedEnvironments = systemId
     ? settings.state.environments.filter(
-        (environment) => environment.systemName?.trim() === systemName,
+        (environment) => environment.systemId === systemId,
       )
     : settings.state.environments;
   const selected =
@@ -53,7 +55,9 @@ export function EnvironmentSettings({
           error={error}
           loading={loading}
           selectedId={selected?.id}
+          systemId={systemId}
           systemName={systemName}
+          systems={settings.systems}
           onCreateEnvironment={settings.openCreateModal}
 
           onRemove={settings.remove}

@@ -14,7 +14,7 @@ export interface FlowEnvironment {
   initial_prompt: string;
   runtime?: EnvironmentRuntime;
   site_url?: string | null;
-  system_name?: string | null;
+  system_id?: string | null;
 }
 export interface EnvironmentSettings {
   environments: Record<string, FlowEnvironment>;

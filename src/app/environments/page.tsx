@@ -5,10 +5,13 @@ import { useTranslation } from "../../i18n";
 import { useParams } from "react-router-dom";
 import { useWorkspaceContext } from "../../auth/workspace-context";
 import { APP_PATHS } from "../paths";
+import { useSystemQuery } from "../queries/workspaceData";
 
 export function EnvironmentsPage() {
   const { t } = useTranslation();
-  const systemName = decodeURIComponent(useParams().systemId ?? "");
+  const systemId = decodeURIComponent(useParams().systemId ?? "");
+  const systemQuery = useSystemQuery(systemId);
+  const systemName = systemQuery.data?.name ?? systemId;
   const { selectedWorkspaceId } = useWorkspaceContext();
   return (
     <section className="settings-page" aria-labelledby="environments-title">
@@ -21,9 +24,10 @@ export function EnvironmentsPage() {
       <EnvironmentSettings
         flowCreationPath={
           selectedWorkspaceId
-            ? APP_PATHS.newSystemFlow(selectedWorkspaceId, systemName)
+            ? APP_PATHS.newSystemFlow(selectedWorkspaceId, systemId)
             : undefined
         }
+        systemId={systemId}
         systemName={systemName}
       />
     </section>

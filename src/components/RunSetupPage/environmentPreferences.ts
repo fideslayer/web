@@ -29,6 +29,7 @@ export function normalizeEnvironmentPrompts(
   const normalized = environments
     .map((environment, index) => ({
       id: environment.id || `env_${String(index + 1)}`,
+      systemId: environment.systemId?.trim() || undefined,
       systemName: environment.systemName?.trim() || "Primary website",
       name: environment.name.trim(),
       siteUrl: environment.siteUrl?.trim() || undefined,
@@ -43,7 +44,7 @@ export function environmentSettingsToDrafts(settings: EnvironmentSettings) {
   return normalizeEnvironmentPrompts(
     Object.entries(settings.environments).map(([name, environment]) => ({
       id: name,
-      systemName: environment.system_name?.trim() || "Primary website",
+      systemId: environment.system_id?.trim() || undefined,
       name,
       siteUrl: environment.site_url?.trim() || undefined,
       initialPrompt: environment.initial_prompt,

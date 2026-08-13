@@ -40,3 +40,46 @@ test("systems derive their persisted environment data from TanStack Query", () =
     "combined Flow creation needs persisted System records for its selector",
   );
 });
+
+test("System IDs are stable routing, membership, and environment boundaries", () => {
+  const systemApi = source("apiSystems.ts");
+  const environmentTypes = source("apiTypes.ts");
+  const environmentDrafts = source("components/RunSetupPage/runEnvironment.ts");
+  const groups = source("components/SettingsPage/environmentSystemGroups.ts");
+  const card = source("components/SettingsPage/SystemCard.tsx");
+  const environmentPage = source("app/environments/page.tsx");
+
+  assert.match(systemApi, /getSystem: \(systemId: string\)/);
+  assert.match(systemApi, /updateSystem: \(systemId: string, name: string\)/);
+  assert.match(systemApi, /`\/systems\/\$\{encodeURIComponent\(systemId\)\}`/);
+  assert.match(environmentTypes, /system_id\?: string \| null/);
+  assert.doesNotMatch(environmentTypes, /system_name\?:/);
+  assert.match(environmentDrafts, /systemId\?: string/);
+  assert.match(groups, /environment\.systemId/);
+  assert.match(card, /systemId=\{group\.systemId\}/);
+  assert.match(card, /APP_PATHS\.system\(group\.systemId\)/);
+  assert.match(environmentPage, /systemId=\{systemId\}/);
+});
+
+test("System rename persists the System record without rewriting environments", () => {
+  const hooks = source("app/queries/workspaceData.ts");
+  const state = source(
+    "components/SettingsPage/useEnvironmentSettingsState.ts",
+  );
+  const actions = source(
+    "components/SettingsPage/environmentSettingsDraftActions.ts",
+  );
+  const card = source("components/SettingsPage/SystemCard.tsx");
+  const environmentPage = source("app/environments/page.tsx");
+
+  assert.match(hooks, /useRenameSystemMutation/);
+  assert.match(hooks, /api\.updateSystem/);
+  assert.match(state, /useRenameSystemMutation\(\)/);
+  assert.match(state, /renameSystem\.mutate/);
+  assert.doesNotMatch(actions, /renameSystem/);
+  assert.match(card, /onBlur=\{\(\) => onSystemRename\(group\.systemId/);
+  assert.match(
+    environmentPage,
+    /APP_PATHS\.newSystemFlow\(selectedWorkspaceId, systemId\)/,
+  );
+});

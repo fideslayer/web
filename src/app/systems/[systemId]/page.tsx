@@ -1,18 +1,22 @@
 import { Link, useParams } from "react-router-dom";
 import { APP_PATHS } from "../../paths";
 import { useTranslation } from "../../../i18n";
+import { useSystemQuery } from "../../queries/workspaceData";
 
 export function SystemPage() {
   const systemId = useParams().systemId ?? "";
   const { t } = useTranslation();
   const decodedSystemId = decodeURIComponent(systemId);
+  const systemQuery = useSystemQuery(decodedSystemId);
 
   return (
     <section className="system-page" aria-labelledby="system-page-title">
       <div className="page-header">
         <p className="eyebrow">{t("ui.system.pageEyebrow")}</p>
         <h2 id="system-page-title">
-          {decodedSystemId || t("ui.system.pageEyebrow")}
+          {systemQuery.data?.name ??
+            decodedSystemId ??
+            t("ui.system.pageEyebrow")}
         </h2>
         <p className="muted">{t("ui.system.pageDescription")}</p>
       </div>

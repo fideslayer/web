@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
 import { useSystemsQuery } from "../../app/queries/systems";
+import { useRenameSystemMutation } from "../../app/queries/workspaceData";
 import {
   emptyEnvironmentDraft,
   useEnvironmentSettingsDraftActions,
@@ -22,6 +23,7 @@ export function useEnvironmentSettingsState({
   loadOnMount = true,
 }: EnvironmentSettingsProps = {}) {
   const systemsQuery = useSystemsQuery();
+  const renameSystem = useRenameSystemMutation();
   const [state, setState] = useState<EnvironmentSettingsState>(() => {
     const environments = initialEnvironments ?? [];
     return { selectedEnvironment: environments[0]?.id ?? "", environments };
@@ -69,9 +71,11 @@ export function useEnvironmentSettingsState({
     setError,
   );
   const createEnvironment = () => {
-    const { initialPrompt, name, siteUrl, systemName } = createDraft;
+    const { initialPrompt, name, siteUrl, systemId, systemName } = createDraft;
     if (
-      ![systemName, name, siteUrl, initialPrompt].every((value) => value.trim())
+      ![systemId, systemName, name, siteUrl, initialPrompt].every((value) =>
+        value.trim(),
+      )
     ) {
       return setCreateError(
         "Environment name, target URL, and initial prompt are required before adding an environment.",
@@ -79,6 +83,7 @@ export function useEnvironmentSettingsState({
     }
     if (
       actions.addEnvironment(
+        systemId.trim(),
         systemName.trim(),
         name.trim(),
         siteUrl.trim(),
@@ -103,12 +108,16 @@ export function useEnvironmentSettingsState({
     saved,
     selected,
     state,
+    systems: systemsQuery.systems,
     closeCreateModal: () => {
       setCreateModalOpen(false);
       setCreateError(null);
     },
-    openCreateModal: (systemName: string) => {
-      setCreateDraft({ ...emptyEnvironmentDraft, systemName });
+    renameSystem: (systemId: string, name: string) => {
+      if (name.trim()) renameSystem.mutate({ systemId, name: name.trim() });
+    },
+    openCreateModal: (systemId: string, systemName: string) => {
+      setCreateDraft({ ...emptyEnvironmentDraft, systemId, systemName });
       setCreateError(null);
       setCreateModalOpen(true);
     },

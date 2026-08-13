@@ -1,5 +1,6 @@
 import { requestApi } from "./apiClient";
 import type { EnvironmentSettings } from "./apiTypes";
+import type { SystemRecord } from "./systems";
 import type { SystemMember, SystemMemberRole } from "./systemAccessTypes";
 
 export type TokenAttributeProfile = {
@@ -10,6 +11,13 @@ export type TokenAttributeProfile = {
 };
 
 export const systemApi = {
+  getSystem: (systemId: string) =>
+    requestApi<SystemRecord>(`/systems/${encodeURIComponent(systemId)}`),
+  updateSystem: (systemId: string, name: string) =>
+    requestApi<SystemRecord>(`/systems/${encodeURIComponent(systemId)}`, {
+      method: "PUT",
+      body: JSON.stringify({ name }),
+    }),
   getTokenAttributeProfile: () =>
     requestApi<TokenAttributeProfile>("/token-attribute-profile"),
   updateTokenAttributeProfile: (requested_capabilities: string[]) =>

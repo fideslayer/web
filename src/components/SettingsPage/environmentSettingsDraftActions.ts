@@ -12,6 +12,7 @@ export const emptyEnvironmentDraft = {
   initialPrompt: "",
   name: "",
   siteUrl: "",
+  systemId: "",
   systemName: "",
 };
 
@@ -50,6 +51,7 @@ export function useEnvironmentSettingsDraftActions({
   const select = (id: string) =>
     setState((current) => ({ ...current, selectedEnvironment: id }));
   const addEnvironment = (
+    systemId: string,
     systemName: string,
     name: string,
     siteUrl: string,
@@ -76,6 +78,7 @@ export function useEnvironmentSettingsDraftActions({
           {
             accessPolicy: defaultSystemAccessPolicy,
             id,
+            systemId,
             systemName,
             name,
             siteUrl,
@@ -86,23 +89,14 @@ export function useEnvironmentSettingsDraftActions({
     });
     return wasAdded;
   };
-  const renameSystem = (systemName: string, nextName: string) =>
-    mutate((current) => ({
-      ...current,
-      environments: current.environments.map((environment) =>
-        (environment.systemName?.trim() || "Primary website") === systemName
-          ? { ...environment, systemName: nextName }
-          : environment,
-      ),
-    }));
   const updateSystemPolicy = (
-    systemName: string,
+    systemId: string,
     accessPolicy: SystemAccessPolicy,
   ) =>
     mutate((current) => ({
       ...current,
       environments: current.environments.map((environment) =>
-        (environment.systemName?.trim() || "Primary website") === systemName
+        environment.systemId === systemId
           ? { ...environment, accessPolicy }
           : environment,
       ),
@@ -110,7 +104,7 @@ export function useEnvironmentSettingsDraftActions({
   return {
     addEnvironment,
     remove,
-    renameSystem,
+
     select,
     update,
     updateSystemPolicy,

@@ -1,4 +1,5 @@
 import { Button, TextInput } from "@mantine/core";
+import { useEffect, useState } from "react";
 import type { SystemAccessPolicy } from "../../systemAccessTypes";
 import { defaultSystemAccessPolicy } from "../../systemAccessTypes";
 import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
@@ -13,18 +14,16 @@ import { useTranslation } from "../../i18n";
 interface SystemCardProps {
   environments: EnvironmentPromptDraft[];
   group: {
+    systemId: string;
     systemName: string;
     environments: { environment: EnvironmentPromptDraft; index: number }[];
   };
   selectedId: string | undefined;
-  onCreateEnvironment: (systemName: string) => void;
+  onCreateEnvironment: (systemId: string, systemName: string) => void;
   onRemove: (id: string) => void;
   onSelect: (id: string) => void;
-  onSystemPolicyChange: (
-    systemName: string,
-    policy: SystemAccessPolicy,
-  ) => void;
-  onSystemRename: (systemName: string, nextName: string) => void;
+  onSystemPolicyChange: (systemId: string, policy: SystemAccessPolicy) => void;
+  onSystemRename: (systemId: string, nextName: string) => void;
   onUpdate: (id: string, patch: Partial<EnvironmentPromptDraft>) => void;
 }
 
@@ -40,6 +39,8 @@ export function SystemCard({
   onUpdate,
 }: SystemCardProps) {
   const { t } = useTranslation();
+  const [name, setName] = useState(group.systemName);
+  useEffect(() => setName(group.systemName), [group.systemName]);
   const firstEnvironment = group.environments[0]?.environment;
   const policy = firstEnvironment?.accessPolicy ?? defaultSystemAccessPolicy;
   return (
@@ -63,13 +64,15 @@ export function SystemCard({
           </HelpLabel>
           <Button
             variant="default"
-            onClick={() => onCreateEnvironment(group.systemName)}
+            onClick={() =>
+              onCreateEnvironment(group.systemId, group.systemName)
+            }
           >
             {t("wf.settings.addEnvironment")}
           </Button>
           <a
             className="use-in-run-link"
-            href={APP_PATHS.system(group.systemName)}
+            href={APP_PATHS.system(group.systemId)}
           >
             {t("wf.setup.manageSystems")}
           </a>
@@ -78,20 +81,19 @@ export function SystemCard({
       <TextInput
         label={t("wf.settings.systemName")}
         aria-label={`${group.systemName} system display name`}
-        value={group.systemName}
-        onChange={(event) =>
-          onSystemRename(group.systemName, event.target.value)
-        }
+        value={name}
+        onChange={(event) => setName(event.target.value)}
+        onBlur={() => onSystemRename(group.systemId, name)}
       />
       <SystemAccessSummary environment={firstEnvironment} />
       <SystemAccessPolicyEditor
         labelPrefix={`${group.systemName} system`}
         policy={policy}
         onChange={(nextPolicy) =>
-          onSystemPolicyChange(group.systemName, nextPolicy)
+          onSystemPolicyChange(group.systemId, nextPolicy)
         }
       />
-      <SystemMembersManager systemId={group.systemName} />
+      <SystemMembersManager systemId={group.systemId} />
       <div className="system-environment-list">
         {group.environments.map(({ environment, index }) => (
           <EnvironmentRow
