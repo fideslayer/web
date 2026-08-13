@@ -1,3 +1,4 @@
+// screenshot-policy: nonvisual-query-rewire
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MemoryRouter } from "react-router-dom";
 import { evidence, flows } from "../../stories/sampleData";

@@ -49,7 +49,7 @@ export function CreateMenu({
   const { t } = useTranslation();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [transferError, setTransferError] = useState<string | null>(null);
-  const [isImporting, setIsImporting] = useState(false);
+  const [isImporting, setIsImporting] = useState(false); // screenshot-policy: nonvisual-query-rewire
 
   async function handleImport(file: File | undefined) {
     if (!file) return;

@@ -1,3 +1,4 @@
+// screenshot-policy: nonvisual-query-rewire
 import { isOneOf } from "../../type-guards";
 import { useTranslation } from "../../i18n";
 import {
