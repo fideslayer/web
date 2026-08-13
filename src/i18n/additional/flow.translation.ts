@@ -14,6 +14,7 @@ export const FLOW_TRANSLATIONS = {
       "Build optional Report JSON by adding and dragging reusable blocks instead of editing raw JSON.",
     "ui.flow.creating": "Creating…",
     "ui.flow.create": "Create flow",
+    "ui.flow.created": "Flow created",
     "ui.flow.agentCountError": "Agent count must be an integer from 1 to 3",
   },
   hi: {
@@ -29,6 +30,7 @@ export const FLOW_TRANSLATIONS = {
       "कच्चे JSON को संपादित करने के बजाय पुन: प्रयोज्य ब्लॉकों को जोड़कर और खींचकर वैकल्पिक रिपोर्ट JSON बनाएं।",
     "ui.flow.creating": "बनाया जा रहा है...",
     "ui.flow.create": "प्रवाह बनाएँ",
+    "ui.flow.created": "प्रवाह बनाया गया",
     "ui.flow.agentCountError": "एजेंट की गिनती 1 से 3 तक पूर्णांक होनी चाहिए",
   },
   es: {
@@ -44,6 +46,7 @@ export const FLOW_TRANSLATIONS = {
       "Crea JSON opcional para el informe añadiendo y arrastrando bloques reutilizables en lugar de editar JSON directamente.",
     "ui.flow.creating": "Creando…",
     "ui.flow.create": "Crear flujo",
+    "ui.flow.created": "Flujo creado",
     "ui.flow.agentCountError":
       "El número de agentes debe ser un entero entre 1 y 3",
   },
@@ -60,6 +63,7 @@ export const FLOW_TRANSLATIONS = {
       "בניית JSON אופציונלי לדוח באמצעות הוספה וגרירה של בלוקים לשימוש חוזר במקום עריכת JSON גולמי.",
     "ui.flow.creating": "יוצר…",
     "ui.flow.create": "יצירת זרימה",
+    "ui.flow.created": "הזרימה נוצרה",
     "ui.flow.agentCountError": "מספר הסוכנים חייב להיות מספר שלם בין 1 ל־3",
   },
 } as const;

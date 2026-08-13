@@ -17,6 +17,7 @@ test("Flow creation is only available from a Workspace and System scoped route",
     "app/workspaces/[workspaceId]/systems/[systemId]/flow/new/page.tsx",
   );
   const flowForm = read("components/FlowForm/FlowForm.tsx");
+  const main = readFileSync(join(root, "src", "main.tsx"), "utf8");
 
   assert.match(
     paths,
@@ -48,4 +49,19 @@ test("Flow creation is only available from a Workspace and System scoped route",
   );
   assert.match(flowForm, /id="flow-system"/);
   assert.match(flowForm, /id="flow-prompt"/);
+  assert.match(
+    flowForm,
+    /notifications\.show\(/,
+    "creating a Flow should acknowledge success with a library toast",
+  );
+  assert.match(
+    main,
+    /@mantine\/notifications\/styles\.css/,
+    "the notification library styles should load once at the app root",
+  );
+  assert.match(
+    main,
+    /<Notifications\s*\/>/,
+    "the notification library host should render at the app root",
+  );
 });
