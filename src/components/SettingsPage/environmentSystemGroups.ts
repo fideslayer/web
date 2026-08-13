@@ -1,19 +1,23 @@
 import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
 
-export function systemGroups(environments: EnvironmentPromptDraft[]) {
+export function systemGroups(
+  environments: EnvironmentPromptDraft[],
+  namesById = new Map<string, string>(),
+) {
   const groups = new Map<
     string,
     { environment: EnvironmentPromptDraft; index: number }[]
   >();
   for (const [index, environment] of environments.entries()) {
-    const systemName = environment.systemName?.trim() || "Primary website";
-    groups.set(systemName, [
-      ...(groups.get(systemName) ?? []),
+    const systemId = environment.systemId?.trim() || "";
+    groups.set(systemId, [
+      ...(groups.get(systemId) ?? []),
       { environment, index },
     ]);
   }
-  return [...groups.entries()].map(([systemName, groupEnvironments]) => ({
-    systemName,
+  return [...groups.entries()].map(([systemId, groupEnvironments]) => ({
+    systemId,
+    systemName: namesById.get(systemId) ?? systemId,
     environments: groupEnvironments,
   }));
 }

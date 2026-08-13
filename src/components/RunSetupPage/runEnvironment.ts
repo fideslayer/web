@@ -3,6 +3,7 @@ import type { SystemAccessPolicy } from "../../systemAccessTypes";
 export interface EnvironmentPromptDraft {
   id: string;
   accessPolicy?: SystemAccessPolicy | null;
+  systemId?: string;
   systemName?: string;
   name: string;
   siteUrl?: string;
@@ -102,7 +103,7 @@ export function environmentMap(state: EnvironmentPromptState) {
                 environment.siteUrl?.trim() ||
                 extractFirstUrl(environment.initialPrompt) ||
                 undefined,
-              system_name: environment.systemName?.trim() || undefined,
+              system_id: environment.systemId?.trim() || undefined,
             },
           ] as const,
       )

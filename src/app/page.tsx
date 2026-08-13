@@ -94,7 +94,6 @@ function systemCardsForEnvironments(
   flows: Flow[],
 ) {
   const counts = new Map<string, SystemOverviewCard>();
-  const persistedSystemId = new Map<string, string>();
   for (const system of systems) {
     counts.set(system.id, {
       environmentCount: 0,
@@ -102,13 +101,9 @@ function systemCardsForEnvironments(
       id: system.id,
       name: system.name,
     });
-    persistedSystemId.set(system.id, system.id);
-    persistedSystemId.set(system.name, system.id);
   }
   for (const environment of environments) {
-    const systemId = persistedSystemId.get(
-      environment.systemName?.trim() || "",
-    );
+    const systemId = environment.systemId?.trim();
     if (!systemId) continue;
     const current = counts.get(systemId);
     if (current) current.environmentCount += 1;

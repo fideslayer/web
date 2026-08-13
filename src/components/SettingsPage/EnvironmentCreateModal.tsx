@@ -13,6 +13,7 @@ import { useTranslation } from "../../i18n";
 
 interface EnvironmentCreateModalProps {
   createDraft: {
+    systemId: string;
     systemName: string;
     name: string;
     siteUrl: string;
@@ -23,6 +24,7 @@ interface EnvironmentCreateModalProps {
   onClose: () => void;
   onCreate: () => void;
   onDraftChange: (draft: {
+    systemId: string;
     systemName: string;
     name: string;
     siteUrl: string;
