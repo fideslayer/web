@@ -8,6 +8,7 @@ import { HomePage } from "./page";
 import { NewFlowPage } from "./flows/new/page";
 import { NewFlowGoalPage } from "./flows/new/goal/page";
 import { NewFlowSystemPage } from "./flows/new/system/page";
+import { FlowPage } from "./flows/[flowId]/page";
 import { NewRunPage } from "./runs/new/page";
 import { ReportsPage } from "./reports/page";
 import { NewReportPage } from "./reports/new/page";
@@ -39,6 +40,7 @@ export const router = createBrowserRouter([
       { path: "flows/new/goal", element: <NewFlowGoalPage /> },
       { path: "flows/new/system", element: <NewFlowSystemPage /> },
       { path: "flows/new", element: <NewFlowPage /> },
+      { path: "flows/:flowId", element: <FlowPage /> },
       { path: "runs/new", element: <NewRunPage /> },
       { path: "reports", element: <ReportsPage /> },
       { path: "reports/new", element: <NewReportPage /> },

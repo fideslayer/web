@@ -14,6 +14,12 @@ export const FLOW_TRANSLATIONS = {
       "Build optional Report JSON by adding and dragging reusable blocks instead of editing raw JSON.",
     "ui.flow.creating": "Creating…",
     "ui.flow.create": "Create flow",
+    "ui.flow.save": "Save flow",
+    "ui.flow.delete": "Delete flow",
+    "ui.flow.deleteConfirm": "Delete this Flow? This cannot be undone.",
+    "ui.flow.loading": "Loading…",
+    "ui.flow.notFound": "Flow not found",
+    "ui.flow.name": "Name",
     "ui.flow.agentCountError": "Agent count must be an integer from 1 to 3",
   },
   hi: {
@@ -29,6 +35,13 @@ export const FLOW_TRANSLATIONS = {
       "कच्चे JSON को संपादित करने के बजाय पुन: प्रयोज्य ब्लॉकों को जोड़कर और खींचकर वैकल्पिक रिपोर्ट JSON बनाएं।",
     "ui.flow.creating": "बनाया जा रहा है...",
     "ui.flow.create": "प्रवाह बनाएँ",
+    "ui.flow.save": "प्रवाह सहेजें",
+    "ui.flow.delete": "प्रवाह हटाएँ",
+    "ui.flow.deleteConfirm":
+      "क्या यह प्रवाह हटाना है? इसे वापस नहीं किया जा सकता।",
+    "ui.flow.loading": "लोड हो रहा है…",
+    "ui.flow.notFound": "प्रवाह नहीं मिला",
+    "ui.flow.name": "नाम",
     "ui.flow.agentCountError": "एजेंट की गिनती 1 से 3 तक पूर्णांक होनी चाहिए",
   },
   es: {
@@ -44,6 +57,13 @@ export const FLOW_TRANSLATIONS = {
       "Crea JSON opcional para el informe añadiendo y arrastrando bloques reutilizables en lugar de editar JSON directamente.",
     "ui.flow.creating": "Creando…",
     "ui.flow.create": "Crear flujo",
+    "ui.flow.save": "Guardar flujo",
+    "ui.flow.delete": "Eliminar flujo",
+    "ui.flow.deleteConfirm":
+      "¿Eliminar este flujo? Esta acción no se puede deshacer.",
+    "ui.flow.loading": "Cargando…",
+    "ui.flow.notFound": "Flujo no encontrado",
+    "ui.flow.name": "Nombre",
     "ui.flow.agentCountError":
       "El número de agentes debe ser un entero entre 1 y 3",
   },
@@ -60,6 +80,12 @@ export const FLOW_TRANSLATIONS = {
       "בניית JSON אופציונלי לדוח באמצעות הוספה וגרירה של בלוקים לשימוש חוזר במקום עריכת JSON גולמי.",
     "ui.flow.creating": "יוצר…",
     "ui.flow.create": "יצירת זרימה",
+    "ui.flow.save": "שמירת זרימה",
+    "ui.flow.delete": "מחיקת זרימה",
+    "ui.flow.deleteConfirm": "למחוק את הזרימה הזו? לא ניתן לבטל פעולה זו.",
+    "ui.flow.loading": "בטעינה…",
+    "ui.flow.notFound": "הזרימה לא נמצאה",
+    "ui.flow.name": "שם",
     "ui.flow.agentCountError": "מספר הסוכנים חייב להיות מספר שלם בין 1 ל־3",
   },
 } as const;
