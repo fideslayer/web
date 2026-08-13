@@ -1,4 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { notifications, Notifications } from "@mantine/notifications";
+import { useEffect } from "react";
+import type { ComponentProps } from "react";
 import { FlowForm } from "./FlowForm";
 
 const meta = {
@@ -19,6 +22,24 @@ export const Ready: Story = {
     ],
   },
 };
+
+export const Created: Story = {
+  render: (args) => <CreatedFlowForm {...args} />,
+  args: Ready.args,
+};
+
+function CreatedFlowForm(props: ComponentProps<typeof FlowForm>) {
+  useEffect(() => {
+    notifications.show({ color: "teal", message: "Flow created" });
+  }, []);
+
+  return (
+    <>
+      <Notifications />
+      <FlowForm {...props} />
+    </>
+  );
+}
 
 export const NoSystems: Story = {
   args: {
