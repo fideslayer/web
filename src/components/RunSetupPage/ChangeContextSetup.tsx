@@ -1,4 +1,4 @@
-import { isOneOf } from "../../type-guards";
+import { isOneOf } from "../../type-guards"; // screenshot-policy: nonvisual-query-rewire
 import type { RunSetupState } from "./runSetup";
 import { Select } from "@mantine/core";
 import { HelpLabel } from "./SetupHelp";
