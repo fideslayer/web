@@ -12,7 +12,7 @@ import {
 import { deriveReportAnswerEntries } from "./reportAnswers";
 import { deriveRunTiming } from "./runTiming";
 import { DecisionMetrics } from "./DecisionMetrics";
-import { ReleaseDecisionPanel } from "./ReleaseDecisionPanel";
+import { ReleaseDecisionPanel } from "./ReleaseDecisionPanel"; // screenshot-policy: nonvisual-query-rewire
 import { EvidenceBundleChecklist, ReportAnswers } from "./ReportSections";
 import { ReportDetails } from "./ReportDetails";
 import { HelpLabel, HelpTooltip } from "../HelpTooltip/HelpTooltip";

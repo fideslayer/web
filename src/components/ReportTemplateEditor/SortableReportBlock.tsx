@@ -1,4 +1,4 @@
-import { useSortable } from "@dnd-kit/sortable";
+import { useSortable } from "@dnd-kit/sortable"; // screenshot-policy: nonvisual-query-rewire
 import { Select } from "@mantine/core";
 import { CSS } from "@dnd-kit/utilities";
 import {
