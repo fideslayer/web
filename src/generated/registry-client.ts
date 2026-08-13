@@ -3,10 +3,14 @@ import type { paths } from "./registry";
 
 type AccessTokenProvider = () => Promise<string | null>;
 
+declare global {
+  interface Window {
+    __API_BASE_URL__?: string;
+  }
+}
+
 const apiBaseUrl =
-  (typeof window !== "undefined" &&
-    (window as Window & { __API_BASE_URL__?: string }).__API_BASE_URL__) ||
-  "";
+  (typeof window !== "undefined" && window.__API_BASE_URL__) || "";
 
 let accessTokenProvider: AccessTokenProvider | null = null;
 

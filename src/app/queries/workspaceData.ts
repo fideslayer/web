@@ -3,7 +3,7 @@ import { useWorkspaceContext } from "../../auth/workspace-context";
 import { api } from "../../api";
 import { workspaceApi } from "../../apiWorkspace";
 import { registryClient } from "../../generated/registry-client";
-import type { SystemRecord } from "../../systems";
+import { isRecord } from "../../type-guards";
 
 const queryKeys = {
   systems: (workspaceId: string) => ["systems", workspaceId] as const,
@@ -49,11 +49,15 @@ export function useCreateSystemMutation() {
           `Registry returned HTTP ${String(response.status)} while creating the System.`,
         );
       }
-      const system = data as SystemRecord | undefined;
-      if (!system?.id || !system.name) {
+      const responseData: unknown = data;
+      if (
+        !isRecord(responseData) ||
+        typeof responseData.id !== "string" ||
+        typeof responseData.name !== "string"
+      ) {
         throw new Error("Registry returned an invalid persisted System.");
       }
-      return { alreadyExisted: false, systemId: system.id };
+      return { alreadyExisted: false, systemId: responseData.id };
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["systems"] }),
   });

@@ -27,7 +27,9 @@ const meta = {
   decorators: [
     (Story, context) => {
       const responseBody = JSON.stringify(
-        storyEvidence[context.name as keyof typeof storyEvidence] ?? evidence,
+        Object.entries(storyEvidence).find(
+          ([name]) => name === context.name,
+        )?.[1] ?? evidence,
       );
       globalThis.fetch = async () =>
         new Response(responseBody, {

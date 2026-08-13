@@ -57,7 +57,7 @@ export function CreateMenu({
     setIsImporting(true);
     try {
       const snapshot = parseWorkspaceTransferFile(
-        JSON.parse(await file.text()) as unknown,
+        JSON.parse(await file.text()),
       );
       await importWorkspace(snapshot);
     } catch (error) {

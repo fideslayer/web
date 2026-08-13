@@ -39,7 +39,7 @@ export function productCardsFromActionResult(
 
 function productResources(value: unknown): ProductResource[] {
   if (!isRecord(value)) return [];
-  const resources = (value as ProductCardPayload).resources;
+  const { resources } = value;
   return Array.isArray(resources) ? resources.filter(isRecord) : [];
 }
 
@@ -97,6 +97,8 @@ function isProductCardKind(value: unknown): value is ProductCardKind {
   return value === "system" || value === "run" || value === "evidence";
 }
 
-function isRecord(value: unknown): value is ProductResource {
+function isRecord(
+  value: unknown,
+): value is ProductCardPayload & ProductResource {
   return Boolean(value) && typeof value === "object" && !Array.isArray(value);
 }
