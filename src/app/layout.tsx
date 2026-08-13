@@ -33,6 +33,7 @@ function WorkspaceUrlSynchronizer() {
   const { workspaceName } = useParams();
   const location = useLocation();
   const navigate = useNavigate();
+  const isWorkspaceScopedRoute = location.pathname.startsWith("/workspaces/");
   const { isLoading, selectedWorkspaceId, setSelectedWorkspaceId, workspaces } =
     useWorkspaceContext();
 
@@ -53,8 +54,9 @@ function WorkspaceUrlSynchronizer() {
 
     const workspacePath = `/${workspaceUrlSegment(workspace.name)}`;
     if (
-      !workspaceName ||
-      workspaceName !== workspaceUrlSegment(workspace.name)
+      !isWorkspaceScopedRoute &&
+      (!workspaceName ||
+        workspaceName !== workspaceUrlSegment(workspace.name))
     ) {
       void navigate(`${workspacePath}${location.search}${location.hash}`, {
         replace: true,
@@ -62,6 +64,7 @@ function WorkspaceUrlSynchronizer() {
     }
   }, [
     isLoading,
+    isWorkspaceScopedRoute,
     location.hash,
     location.search,
     navigate,

@@ -130,7 +130,13 @@ const fixtures = {
     { user_id: "auth0|owner", role: "owner" },
     { user_id: "auth0|member", role: "member" },
   ],
-  systems: [],
+  systems: [
+    {
+      id: "demo-system",
+      name: "Demo Storefront",
+      workspace_id: "development",
+    },
+  ],
   environmentSettings: {
     environments: {
       staging: {

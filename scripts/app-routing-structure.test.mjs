@@ -1028,8 +1028,13 @@ test("new Flow, Report, and Run have independent creation routes", () => {
   );
   assert.match(
     newFlow,
-    /FlowGoalStep systemId=\{decodedSystemId\}/,
-    "Flow creation should use the System from its Workspace-scoped URL",
+    /FlowForm[\s\S]*selectedSystemId=\{decodedSystemId\}/,
+    "Flow creation should combine its System context and Goal on the Workspace-scoped route",
+  );
+  assert.doesNotMatch(
+    newFlow,
+    /FlowGoalStep/,
+    "Flow creation should not split Goal input into a second page",
   );
   assert.match(
     newReport,
