@@ -1,19 +1,25 @@
-import { useParams } from "react-router-dom";
-import { FlowGoalStep } from "../../../../../../../components/FlowForm/FlowGoalStep/FlowGoalStep";
-import { useTranslation } from "../../../../../../../i18n";
+import { useNavigate, useParams } from "react-router-dom";
+import { FlowForm } from "../../../../../../../components/FlowForm/FlowForm";
+import { APP_PATHS } from "../../../../../../../app/paths";
+import { useSystemsQuery } from "../../../../../../../app/queries/systems";
 
 export function NewSystemFlowPage() {
-  const { t } = useTranslation();
+  const navigate = useNavigate();
   const { systemId = "" } = useParams();
   const decodedSystemId = decodeURIComponent(systemId);
+  const systemsQuery = useSystemsQuery();
 
   return (
     <section className="new-flow-page">
-      <div className="page-header">
-        <p className="eyebrow">{t("ui.flow.new")}</p>
-        <h2>{t("ui.coverage.goal")}</h2>
-      </div>
-      <FlowGoalStep systemId={decodedSystemId} />
+      <FlowForm
+        selectedSystemId={decodedSystemId}
+        systemRecords={systemsQuery.systems}
+        onCreated={async (flow) => {
+          await navigate(
+            APP_PATHS.systemFlows(flow.system_id ?? decodedSystemId),
+          );
+        }}
+      />
     </section>
   );
 }

@@ -34,9 +34,9 @@ test("systems derive their persisted environment data from TanStack Query", () =
     /systemEnvironments/,
     "home must not consume environment state from AppState",
   );
-  assert.doesNotMatch(
+  assert.match(
     newFlow,
     /useSystemsQuery\(/,
-    "scoped Flow creation must not load an independently selectable System list",
+    "combined Flow creation needs persisted System records for its selector",
   );
 });

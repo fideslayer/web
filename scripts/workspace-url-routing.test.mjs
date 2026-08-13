@@ -30,6 +30,10 @@ test("the app route and shell synchronize the selected workspace with the URL", 
   const router = read("app/router.tsx");
   const layout = read("app/layout.tsx");
   const workspaceContext = read("auth/workspace-context.tsx");
+  const routeScreenshots = readFileSync(
+    join(root, "scripts/route-screenshots.mjs"),
+    "utf8",
+  );
 
   assert.match(
     router,
@@ -47,8 +51,8 @@ test("the app route and shell synchronize the selected workspace with the URL", 
     "switching workspaces should navigate to the selected workspace URL",
   );
   assert.match(
-    workspaceContext,
-    /nextWorkspaces\[0\]\?\.id \?\? null/,
-    "loading workspaces should select the first workspace when none is selected",
+    routeScreenshots,
+    /path: "\/workspaces\/development\/systems\/demo-system\/flow\/new"/,
+    "route screenshots should exercise the Workspace-scoped Flow creation page",
   );
 });

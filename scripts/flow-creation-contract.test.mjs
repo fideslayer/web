@@ -16,7 +16,7 @@ test("Flow creation is only available from a Workspace and System scoped route",
   const scopedPage = read(
     "app/workspaces/[workspaceId]/systems/[systemId]/flow/new/page.tsx",
   );
-  const goalStep = read("components/FlowForm/FlowGoalStep/FlowGoalStep.tsx");
+  const flowForm = read("components/FlowForm/FlowForm.tsx");
 
   assert.match(
     paths,
@@ -38,7 +38,14 @@ test("Flow creation is only available from a Workspace and System scoped route",
   );
   assert.match(createMenu, /disabled=\{!newFlowPath\}/);
   assert.match(createMenu, /to=\{newFlowPath \?\? "#"\}/);
-  assert.match(scopedPage, /FlowGoalStep systemId=\{decodedSystemId\}/);
-  assert.match(goalStep, /useCreateFlowMutation\(\)/);
-  assert.match(goalStep, /APP_PATHS\.systemFlows\(flow\.system_id\)/);
+  assert.match(scopedPage, /FlowForm[\s\S]*systemRecords/);
+  assert.match(scopedPage, /selectedSystemId=\{decodedSystemId\}/);
+  assert.doesNotMatch(scopedPage, /FlowGoalStep/);
+  assert.match(flowForm, /useCreateFlowMutation\(\)/);
+  assert.match(
+    scopedPage,
+    /APP_PATHS\.systemFlows\(flow\.system_id \?\? decodedSystemId\)/,
+  );
+  assert.match(flowForm, /id="flow-system"/);
+  assert.match(flowForm, /id="flow-prompt"/);
 });
