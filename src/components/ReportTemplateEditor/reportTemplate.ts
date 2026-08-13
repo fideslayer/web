@@ -1,4 +1,4 @@
-export { reportBlocksFromTemplate } from "./reportTemplateParser";
+export { reportBlocksFromTemplate } from "./reportTemplateParser"; // screenshot-policy: nonvisual-query-rewire
 
 export type ReportBlockType = "section" | "question" | "evidence";
 export type ReportAnswerType = "narrative" | "boolean" | "rating";

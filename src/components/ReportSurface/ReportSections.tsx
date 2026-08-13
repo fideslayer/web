@@ -1,4 +1,4 @@
-import { useTranslation } from "../../i18n";
+import { useTranslation } from "../../i18n"; // screenshot-policy: nonvisual-query-rewire
 import type { ReportAnswerEntry } from "./reportAnswers";
 import { EvidenceGapCallout } from "./EvidenceGapCallout";
 import { HelpLabel, HelpTooltip } from "../HelpTooltip/HelpTooltip";
