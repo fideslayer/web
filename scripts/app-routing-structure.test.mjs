@@ -64,6 +64,7 @@ test("every route page owns screenshot and mock directories", () => {
     "app/runs/[runId]",
     "app/settings",
     "app/user-settings",
+    "app/user-settings/token-access",
     "app/environments",
     "app/release-review",
   ];

@@ -1,0 +1,36 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { test } from "vitest";
+
+const source = (path) =>
+  readFileSync(resolve(import.meta.dirname, "..", "src", path), "utf8");
+
+test("token access is a self-service user settings route backed by the Registry profile contract", () => {
+  const api = source("apiSystems.ts");
+  const router = source("app/router.tsx");
+  const paths = source("app/paths.ts");
+  const userSettings = source("components/SettingsPage/UserSettingsPage.tsx");
+  const page = source("app/user-settings/token-access/page.tsx");
+  const controls = source(
+    "app/user-settings/token-access/capability-profile-card.tsx",
+  );
+  const query = source("app/queries/tokenAttributeProfile.ts");
+
+  assert.match(api, /getTokenAttributeProfile[\s\S]*token-attribute-profile/);
+  assert.match(api, /updateTokenAttributeProfile[\s\S]*method: "PUT"/);
+  assert.match(
+    api,
+    /JSON\.stringify\(\{ requested_capabilities \}\)/,
+    "the API client must only submit requested capabilities",
+  );
+  assert.match(paths, /tokenAccess: "\/user-settings\/token-access"/);
+  assert.match(router, /path: "user-settings\/token-access"/);
+  assert.match(userSettings, /APP_PATHS\.tokenAccess/);
+  assert.match(query, /useQuery[\s\S]*getTokenAttributeProfile/);
+  assert.match(query, /useMutation[\s\S]*updateTokenAttributeProfile/);
+  assert.match(controls, /role="alertdialog"/);
+  assert.match(controls, /role="alert"/);
+  assert.match(controls, /can_request_write/);
+  assert.match(page, /effective_capabilities/);
+});

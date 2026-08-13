@@ -50,6 +50,10 @@ const routes = [
     output: "src/app/user-settings/screenshots/default.png",
   },
   {
+    path: "/user-settings/token-access",
+    output: "src/app/user-settings/token-access/screenshots/default.png",
+  },
+  {
     path: "/systems/demo-system/environments",
     output: "src/app/environments/screenshots/default.png",
   },
@@ -138,6 +142,12 @@ const fixtures = {
       },
     },
   },
+  tokenAttributeProfile: {
+    requested_capabilities: ["read"],
+    effective_capabilities: ["read"],
+    can_request_write: true,
+    updated_at: "2026-01-01T10:00:00Z",
+  },
 };
 
 async function startMockServer() {
@@ -167,6 +177,8 @@ async function startMockServer() {
     else if (path === "/systems") body = fixtures.systems;
     else if (path === "/settings/environments")
       body = fixtures.environmentSettings;
+    else if (path === "/token-attribute-profile")
+      body = fixtures.tokenAttributeProfile;
     else if (path.match(/^\/systems\/[^/]+\/members$/)) body = [];
     else if (path === "/runs/run-demo/evidence") body = evidenceFixture();
     else if (url.pathname.startsWith("/api/copilotkit"))

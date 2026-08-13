@@ -19,6 +19,7 @@ import { SystemPage } from "./systems/[systemId]/page";
 import { NewSystemPage } from "./systems/new/page";
 import { SystemCreationDonePage } from "./systems/new/done/page";
 import { UserSettingsPageRoute } from "./user-settings/page";
+import { TokenAccessPage } from "./user-settings/token-access/page";
 
 const AgentAssistantPage = lazy(async () => {
   const module = await import("../components/UserFacingAgent");
@@ -46,6 +47,7 @@ export const router = createBrowserRouter([
       { path: "runs/:runId", element: <RunDetailPage /> },
       { path: "settings", element: <SettingsPageRoute /> },
       { path: "user-settings", element: <UserSettingsPageRoute /> },
+      { path: "user-settings/token-access", element: <TokenAccessPage /> },
       { path: "systems/:systemId/environments", element: <EnvironmentsPage /> },
       { path: "systems/:systemId", element: <SystemPage /> },
       { path: "release-review", element: <ReleaseReviewPage /> },

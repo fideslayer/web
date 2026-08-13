@@ -1,9 +1,17 @@
+import { MemoryRouter } from "react-router-dom";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { UserSettingsPage } from "./UserSettingsPage";
 
 const meta = {
   title: "Components/UserSettingsPage",
   component: UserSettingsPage,
+  decorators: [
+    (Story) => (
+      <MemoryRouter>
+        <Story />
+      </MemoryRouter>
+    ),
+  ],
   args: {
     onThemeChange: () => undefined,
   },

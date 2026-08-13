@@ -1,5 +1,7 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import type { ThemeMode } from "../../theme";
+import { APP_PATHS } from "../../app/paths";
 import { useTranslation } from "../../i18n";
 import { useAuthSession } from "../../auth/auth-session-context";
 import { LanguageToggle } from "../LanguageToggle/LanguageToggle";
@@ -60,6 +62,15 @@ export function UserSettingsPage({
           <p className="muted">{t("app.settings.language.description")}</p>
         </div>
         <LanguageToggle locale={locale} onLocaleChange={setLocale} />
+      </div>
+      <div className="settings-card settings-link-card">
+        <div>
+          <h3>{t("ui.tokenAccess.title")}</h3>
+          <p className="muted">{t("ui.tokenAccess.description")}</p>
+        </div>
+        <Link className="use-in-run-link" to={APP_PATHS.tokenAccess}>
+          {t("ui.tokenAccess.manage")}
+        </Link>
       </div>
       <div className="settings-card">
         <div>
