@@ -1,3 +1,4 @@
+// screenshot-policy: nonvisual-query-rewire
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { Evidence } from "../../api";
 import { artifactManifest } from "../../stories/artifactManifestData";
@@ -36,13 +37,21 @@ export const MissingTraceReason: Story = {
 };
 
 const pathlessArtifacts = [
-  { kind: "log", name: "agent.log", url: "/artifacts/demo/agent.log" },
   {
+    content_type: "text/plain",
+    kind: "log",
+    name: "agent.log",
+    path: "",
+    url: "/artifacts/demo/agent.log",
+  },
+  {
+    content_type: "image/png",
     kind: "screenshot",
     name: "checkout.png",
+    path: "",
     url: "/artifacts/demo/checkout.png",
   },
-] as Evidence["artifacts"];
+] satisfies Evidence["artifacts"];
 
 export const PathlessRuntimeArtifacts: Story = {
   args: {

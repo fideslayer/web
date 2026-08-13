@@ -1,13 +1,13 @@
-import { useSortable } from "@dnd-kit/sortable";
+import { useSortable } from "@dnd-kit/sortable"; // screenshot-policy: nonvisual-query-rewire
 import { Select } from "@mantine/core";
 import { CSS } from "@dnd-kit/utilities";
 import {
   blockLabels,
   promptPlaceholder,
   titlePlaceholder,
-  type ReportAnswerType,
   type ReportTemplateBlock,
 } from "./reportTemplate";
+import { isOneOf } from "../../type-guards";
 import { useTranslation } from "../../i18n";
 
 interface Properties {
@@ -105,7 +105,9 @@ function QuestionAnswerSelect({
         ]}
         value={block.answerType}
         onChange={(value) => {
-          if (value) onUpdate({ answerType: value as ReportAnswerType });
+          if (value && isOneOf(value, ["narrative", "boolean", "rating"])) {
+            onUpdate({ answerType: value });
+          }
         }}
       />
     </label>

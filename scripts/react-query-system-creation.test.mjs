@@ -45,8 +45,8 @@ test("System creation uses a TanStack mutation and refreshes the systems cache",
   );
   assert.match(
     createSystemQueries,
-    /if \(!system\?\.id \|\| !system\.name\)/,
-    "System creation should validate the parsed persisted System",
+    /!isRecord\(responseData\)[\s\S]*?typeof responseData\.id !== "string"[\s\S]*?typeof responseData\.name !== "string"/,
+    "System creation should validate the parsed persisted System with a runtime record guard",
   );
   assert.doesNotMatch(
     createSystemQueries,

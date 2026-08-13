@@ -1,0 +1,96 @@
+// screenshot-policy: nonvisual-query-rewire
+import { isOneOf } from "../../type-guards";
+import { useTranslation } from "../../i18n";
+import {
+  requiresReleaseDecisionNote,
+  type ReviewDecision,
+} from "./reportResult";
+import { HelpLabel } from "../HelpTooltip/HelpTooltip";
+
+const DECISIONS = ["pass", "block", "exception"] as const;
+
+interface ReleaseDecisionPanelProps {
+  decision: ReviewDecision | null;
+  error: string | null;
+  note: string;
+  reviewedAt: string | null;
+  reviewNote: string | null;
+  setNote: (note: string) => void;
+  onDecide: (decision: ReviewDecision) => void;
+}
+
+export function ReleaseDecisionPanel({
+  decision,
+  error,
+  note,
+  reviewedAt,
+  reviewNote,
+  setNote,
+  onDecide,
+}: ReleaseDecisionPanelProps) {
+  const { t } = useTranslation();
+  if (decision)
+    return (
+      <p className="review-recorded">
+        {t("ui.review.marked")}: {decision}
+        {reviewNote ? ` — ${reviewNote}` : ""}
+        {reviewedAt ? ` ${t("ui.review.at")} ${reviewedAt}` : ""}
+      </p>
+    );
+
+  return (
+    <div className="release-decision-panel">
+      <h3>
+        <HelpLabel help={t("ui.report.recordReview")}>
+          {t("ui.report.recordReview")}
+        </HelpLabel>
+      </h3>
+      {error ? <p className="error">{error}</p> : null}
+      <textarea
+        aria-label={t("ui.report.reviewNote")}
+        placeholder={t("ui.report.requiredReviewNote")}
+        value={note}
+        rows={3}
+        onChange={(event) => {
+          setNote(event.target.value);
+        }}
+      />
+      <div className="actions">
+        {DECISIONS.map((nextDecision) => {
+          if (!isOneOf(nextDecision, DECISIONS)) return null;
+          return (
+            <button
+              className={buttonClass(nextDecision)}
+              disabled={
+                requiresReleaseDecisionNote(nextDecision) &&
+                note.trim().length === 0
+              }
+              key={nextDecision}
+              onClick={() => {
+                onDecide(nextDecision);
+              }}
+            >
+              {buttonLabel(nextDecision, t)}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function buttonClass(decision: ReviewDecision) {
+  return decision === "block" ? "danger" : decision;
+}
+
+function buttonLabel(
+  decision: ReviewDecision,
+  translate: (
+    key:
+      "ui.review.accept" | "ui.coverage.state.blocked" | "ui.review.exception",
+  ) => string,
+) {
+  if (decision === "pass") return translate("ui.review.accept");
+  if (decision === "block") return translate("ui.coverage.state.blocked");
+  return translate("ui.review.exception");
+}

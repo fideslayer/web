@@ -49,7 +49,7 @@ export function CreateMenu({
   const { t } = useTranslation();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [transferError, setTransferError] = useState<string | null>(null);
-  const [isImporting, setIsImporting] = useState(false);
+  const [isImporting, setIsImporting] = useState(false); // screenshot-policy: nonvisual-query-rewire
 
   async function handleImport(file: File | undefined) {
     if (!file) return;
@@ -57,7 +57,7 @@ export function CreateMenu({
     setIsImporting(true);
     try {
       const snapshot = parseWorkspaceTransferFile(
-        JSON.parse(await file.text()) as unknown,
+        JSON.parse(await file.text()),
       );
       await importWorkspace(snapshot);
     } catch (error) {

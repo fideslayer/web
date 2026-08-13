@@ -21,7 +21,12 @@ type I18nContextValue = {
   t: (key: TranslationKey, variables?: TranslationVariables) => string;
 };
 
-const SUPPORTED_LOCALES = new Set<Locale>(["en", "es", "he", "hi"]);
+const SUPPORTED_LOCALES: ReadonlySet<string> = new Set<Locale>([
+  "en",
+  "es",
+  "he",
+  "hi",
+]);
 const I18nContext = createContext<I18nContextValue | null>(null);
 
 export function I18nProvider({
@@ -100,5 +105,5 @@ function isBrowser() {
 }
 
 function isLocale(value: string | null): value is Locale {
-  return value !== null && SUPPORTED_LOCALES.has(value as Locale);
+  return value !== null && SUPPORTED_LOCALES.has(value);
 }

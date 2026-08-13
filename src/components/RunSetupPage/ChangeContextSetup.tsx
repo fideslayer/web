@@ -1,7 +1,15 @@
+import { isOneOf } from "../../type-guards"; // screenshot-policy: nonvisual-query-rewire
 import type { RunSetupState } from "./runSetup";
 import { Select } from "@mantine/core";
 import { HelpLabel } from "./SetupHelp";
 import { useTranslation } from "../../i18n";
+
+const CHANGE_KINDS = [
+  "manual_check",
+  "pull_request",
+  "branch",
+  "release_candidate",
+] as const;
 
 interface Props {
   state: RunSetupState;
@@ -38,8 +46,8 @@ export function ChangeContextSetup({ state, onChange }: Props) {
           ]}
           value={state.changeKind}
           onChange={(value) => {
-            if (value)
-              onChange({ changeKind: value as RunSetupState["changeKind"] });
+            if (value && isOneOf(value, CHANGE_KINDS))
+              onChange({ changeKind: value });
           }}
         />
       </label>

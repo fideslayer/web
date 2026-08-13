@@ -18,7 +18,6 @@ interface SystemMembersManagerProps {
 export function SystemMembersManager({ systemId }: SystemMembersManagerProps) {
   const { t } = useTranslation();
   const membersQuery = useSystemMembersQuery(systemId);
-  // screenshot-policy: nonvisual-query-rewire
   const upsertMember = useUpsertSystemMemberMutation(systemId);
   const removeMemberMutation = useRemoveSystemMemberMutation(systemId);
   const [userId, setUserId] = useState("");
@@ -121,7 +120,7 @@ export function SystemMembersManager({ systemId }: SystemMembersManagerProps) {
             data={ROLE_OPTIONS}
             value={role}
             onChange={(value) => {
-              if (value) setRole(value as SystemMemberRole);
+              if (isSystemMemberRole(value)) setRole(value);
             }}
           />
         </label>
@@ -138,6 +137,10 @@ export function SystemMembersManager({ systemId }: SystemMembersManagerProps) {
       </div>
     </section>
   );
+}
+
+function isSystemMemberRole(value: string | null): value is SystemMemberRole {
+  return ["owner", "manager", "viewer"].some((role) => role === value);
 }
 
 function errorMessage(error: unknown) {
