@@ -3,6 +3,7 @@ import { Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "../../../i18n";
 import { APP_PATHS } from "../../paths";
+import { useWorkspaceContext } from "../../../auth/workspace-context";
 import "./page.css";
 
 type SystemCreationSuccessProperties = {
@@ -15,6 +16,7 @@ export function SystemCreationSuccess({
   systemId,
 }: SystemCreationSuccessProperties) {
   const { t } = useTranslation();
+  const { selectedWorkspaceId } = useWorkspaceContext();
 
   return (
     <section className="new-system-page" aria-labelledby="new-system-title">
@@ -52,7 +54,16 @@ export function SystemCreationSuccess({
           <Button component={Link} to={APP_PATHS.systemEnvironments(systemId)}>
             {t("ui.system.createEnvironment")}
           </Button>
-          <Button component={Link} to={APP_PATHS.newFlow} variant="default">
+          <Button
+            component={Link}
+            disabled={!selectedWorkspaceId}
+            to={
+              selectedWorkspaceId
+                ? APP_PATHS.newSystemFlow(selectedWorkspaceId, systemId)
+                : APP_PATHS.home
+            }
+            variant="default"
+          >
             {t("ui.system.configureFlow")}
           </Button>
           <Button

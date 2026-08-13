@@ -1,9 +1,7 @@
-import {
-  EnvironmentEditor,
-  EnvironmentRunImpact,
-  EnvironmentSaveBar,
-  EnvironmentSummary,
-} from "./environmentSettingsView";
+import { EnvironmentSaveBar } from "./environmentSettingsView";
+import { EnvironmentEditor } from "./environmentSettingsEditor";
+import { EnvironmentSummary } from "./environmentSettingsSummary";
+import { EnvironmentRunImpact } from "./environmentRunImpact";
 import { EnvironmentCreateModal } from "./EnvironmentCreateModal";
 
 import "./system-settings.css";
@@ -11,9 +9,13 @@ import { useEnvironmentSettingsState } from "./useEnvironmentSettingsState";
 import type { EnvironmentSettingsProps } from "./useEnvironmentSettingsState";
 
 export function EnvironmentSettings({
+  flowCreationPath,
   systemName,
   ...props
-}: EnvironmentSettingsProps & { systemName?: string } = {}) {
+}: EnvironmentSettingsProps & {
+  flowCreationPath?: string;
+  systemName?: string;
+} = {}) {
   const settings = useEnvironmentSettingsState(props);
   const scopedEnvironments = systemName
     ? settings.state.environments.filter(
@@ -60,7 +62,10 @@ export function EnvironmentSettings({
           onSystemRename={settings.renameSystem}
           onUpdate={settings.update}
         />
-        <EnvironmentRunImpact selected={selected} />
+        <EnvironmentRunImpact
+          flowCreationPath={flowCreationPath}
+          selected={selected}
+        />
       </div>
       {createModalOpen ? (
         <EnvironmentCreateModal

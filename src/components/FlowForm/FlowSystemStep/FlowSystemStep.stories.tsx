@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MemoryRouter } from "react-router-dom";
+import { WorkspaceContextProvider } from "../../../auth/workspace-context";
 import { FlowSystemStep } from "./FlowSystemStep";
 
 const meta = {
@@ -7,9 +8,11 @@ const meta = {
   component: FlowSystemStep,
   decorators: [
     (Story) => (
-      <MemoryRouter>
-        <Story />
-      </MemoryRouter>
+      <WorkspaceContextProvider fallbackWorkspaceIds={["development"]}>
+        <MemoryRouter>
+          <Story />
+        </MemoryRouter>
+      </WorkspaceContextProvider>
     ),
   ],
 } satisfies Meta<typeof FlowSystemStep>;
@@ -23,6 +26,16 @@ export const SystemSelection: Story = {
     systemRecords: [
       { id: "storefront", name: "Storefront" },
       { id: "help-center", name: "Help center" },
+    ],
+  },
+};
+
+export const SystemScope: Story = {
+  args: {
+    selectedSystemId: "checkout",
+    systemRecords: [
+      { id: "checkout", name: "Checkout" },
+      { id: "support", name: "Support" },
     ],
   },
 };

@@ -44,7 +44,7 @@ export const Open: Story = {
   args: {
     ...transferArgs,
     defaultOpened: true,
-    newFlowPath: "/flows/new",
+    newFlowPath: "/workspaces/development/systems/checkout/flow/new",
     newRunPath: "/runs/new",
     newReportPath: "/reports/new",
     newSystemPath: "/systems/new",
@@ -55,7 +55,7 @@ export const ReportsAvailable: Story = {
   args: {
     ...transferArgs,
     defaultOpened: true,
-    newFlowPath: "/flows/new",
+    newFlowPath: "/workspaces/development/systems/checkout/flow/new",
     newRunPath: "/runs/new",
     newReportPath: "/reports/new",
     newSystemPath: "/systems/new",
@@ -65,7 +65,7 @@ export const ReportsAvailable: Story = {
 export const Collapsed: Story = {
   args: {
     ...transferArgs,
-    newFlowPath: "/flows/new",
+    newFlowPath: "/workspaces/development/systems/checkout/flow/new",
     newRunPath: "/runs/new",
     newReportPath: "/reports/new",
     newSystemPath: "/systems/new",

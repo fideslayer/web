@@ -214,7 +214,7 @@ try {
   const routes = [
     shellRoute,
     "/",
-    "/flows/new",
+    "/workspaces/development/systems/checkout/flow/new",
     `/runs/${run.id}`,
     "/settings",
     "/user-settings",

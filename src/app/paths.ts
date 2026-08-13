@@ -2,11 +2,11 @@ export const APP_PATHS = {
   home: "/",
   newSystem: "/systems/new",
   systemCreationDone: (systemId: string, alreadyExisted = false) =>
-    `/systems/new/done?systemId=${encodeURIComponent(systemId)}${alreadyExisted ? "&alreadyExisted=true" : ""}`,
-  newFlow: "/flows/new",
-  newFlowSystem: "/flows/new/system",
-  newFlowGoal: (systemId: string) =>
-    `/flows/new/goal?systemId=${encodeURIComponent(systemId)}`,
+    `/systems/new/done?systemId=${encodeURIComponent(systemId)}${
+      alreadyExisted ? "&alreadyExisted=true" : ""
+    }`,
+  newSystemFlow: (workspaceId: string, systemId: string) =>
+    `/workspaces/${encodeURIComponent(workspaceId)}/systems/${encodeURIComponent(systemId)}/flow/new`,
   newRun: "/runs/new",
   reports: "/reports",
   newReport: "/reports/new",

@@ -9,7 +9,9 @@ const source = (path) =>
 test("systems derive their persisted environment data from TanStack Query", () => {
   const hooks = source("app/queries/systems.ts");
   const home = source("app/page.tsx");
-  const newFlow = source("app/flows/new/system/page.tsx");
+  const newFlow = source(
+    "app/workspaces/[workspaceId]/systems/[systemId]/flow/new/page.tsx",
+  );
 
   assert.match(hooks, /useQuery\(/, "systems need a TanStack Query reader");
   assert.match(
@@ -24,8 +26,8 @@ test("systems derive their persisted environment data from TanStack Query", () =
   );
   assert.match(
     newFlow,
-    /useSystemsQuery\(/,
-    "flow creation should read selectable systems through the query hook",
+    /useParams\(\)/,
+    "scoped Flow creation should read its System from the URL",
   );
   assert.doesNotMatch(
     home,
@@ -34,7 +36,7 @@ test("systems derive their persisted environment data from TanStack Query", () =
   );
   assert.doesNotMatch(
     newFlow,
-    /systemRecords\s*}\s*=\s*useAppState/,
-    "flow creation must not read systems from AppState",
+    /useSystemsQuery\(/,
+    "scoped Flow creation must not load an independently selectable System list",
   );
 });

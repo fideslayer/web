@@ -29,7 +29,9 @@ test("app router is isolated in an app folder with route modules", () => {
   assertFile("app/router.tsx");
   assertFile("app/layout.tsx");
   assertFile("app/page.tsx");
-  assertFile("app/flows/new/page.tsx");
+  assertFile(
+    "app/workspaces/[workspaceId]/systems/[systemId]/flow/new/page.tsx",
+  );
   assertFile("app/runs/[runId]/page.tsx");
   assertFile("app/settings/page.tsx");
   assertFile("app/environments/page.tsx");
@@ -58,7 +60,7 @@ test("app router is isolated in an app folder with route modules", () => {
 test("every route page owns screenshot and mock directories", () => {
   const routeDirectories = [
     "app",
-    "app/flows/new",
+    "app/workspaces/[workspaceId]/systems/[systemId]/flow/new",
     "app/systems/new",
     "app/systems/[systemId]",
     "app/runs/[runId]",
@@ -149,8 +151,17 @@ test("environment management page explains impact and keeps save actions clear",
   const environmentSettingsView = read(
     "components/SettingsPage/environmentSettingsView.tsx",
   );
+  const environmentEditor = read(
+    "components/SettingsPage/environmentSettingsEditor.tsx",
+  );
+  const environmentRunImpact = read(
+    "components/SettingsPage/environmentRunImpact.tsx",
+  );
+  const environmentSummary = read(
+    "components/SettingsPage/environmentSettingsSummary.tsx",
+  );
   const systemCard = read("components/SettingsPage/SystemCard.tsx");
-  const environmentSurface = `${environmentSettings}\n${environmentSettingsView}\n${systemCard}`;
+  const environmentSurface = `${environmentSettings}\n${environmentSettingsView}\n${environmentEditor}\n${environmentRunImpact}\n${environmentSummary}\n${systemCard}`;
   assert.match(
     environmentSurface,
     /environment-summary-grid/,
@@ -568,7 +579,7 @@ test("all manual System creation starts on the dedicated Systems new page", () =
   );
   assert.match(
     systemCreationSuccess,
-    /APP_PATHS\.newFlow/,
+    /APP_PATHS\.newSystemFlow\(selectedWorkspaceId, systemId\)/,
     "the success state should offer Flow configuration",
   );
   assert.match(
@@ -983,7 +994,9 @@ test("new Flow, Report, and Run have independent creation routes", () => {
   const paths = read("app/paths.ts");
   const router = read("app/router.tsx");
   const menu = read("components/CreateMenu/CreateMenu.tsx");
-  const newFlow = read("app/flows/new/page.tsx");
+  const newFlow = read(
+    "app/workspaces/[workspaceId]/systems/[systemId]/flow/new/page.tsx",
+  );
   const newReport = read("app/reports/new/page.tsx");
   const newRun = read("app/runs/new/page.tsx");
   const runSetup = read("components/RunSetupPage/RunSetupPage.tsx");
@@ -1015,8 +1028,8 @@ test("new Flow, Report, and Run have independent creation routes", () => {
   );
   assert.match(
     newFlow,
-    /APP_PATHS\.newFlowSystem/,
-    "the legacy Flow creation URL should redirect to its first dedicated step",
+    /FlowGoalStep systemId=\{decodedSystemId\}/,
+    "Flow creation should use the System from its Workspace-scoped URL",
   );
   assert.match(
     newReport,

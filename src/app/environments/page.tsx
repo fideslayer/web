@@ -3,10 +3,13 @@ import { SystemRunModelMap } from "../../components/SystemRunModel/SystemRunMode
 import "../../components/SettingsPage/settings-page.css";
 import { useTranslation } from "../../i18n";
 import { useParams } from "react-router-dom";
+import { useWorkspaceContext } from "../../auth/workspace-context";
+import { APP_PATHS } from "../paths";
 
 export function EnvironmentsPage() {
   const { t } = useTranslation();
   const systemName = decodeURIComponent(useParams().systemId ?? "");
+  const { selectedWorkspaceId } = useWorkspaceContext();
   return (
     <section className="settings-page" aria-labelledby="environments-title">
       <div className="page-header">
@@ -15,7 +18,14 @@ export function EnvironmentsPage() {
         <p className="muted">{t("ui.environments.description")}</p>
       </div>
       <SystemRunModelMap />
-      <EnvironmentSettings systemName={systemName} />
+      <EnvironmentSettings
+        flowCreationPath={
+          selectedWorkspaceId
+            ? APP_PATHS.newSystemFlow(selectedWorkspaceId, systemName)
+            : undefined
+        }
+        systemName={systemName}
+      />
     </section>
   );
 }

@@ -90,10 +90,14 @@ function AppShell() {
   const navigate = useNavigate();
   const systemPathMatch = useMatch("/systems/:systemId");
   const systemNestedMatch = useMatch("/systems/:systemId/*");
+  const scopedFlowMatch = useMatch(
+    "/workspaces/:workspaceId/systems/:systemId/flow/new",
+  );
   const isNewSystemPage = Boolean(useMatch(APP_PATHS.newSystem));
   const activeSystemId = isNewSystemPage
     ? null
-    : (systemNestedMatch?.params.systemId ??
+    : (scopedFlowMatch?.params.systemId ??
+      systemNestedMatch?.params.systemId ??
       systemPathMatch?.params.systemId ??
       selectedSystemId);
 
@@ -160,7 +164,11 @@ function AppShell() {
         <CreateMenu
           exportWorkspace={exportWorkspace}
           importWorkspace={importWorkspace}
-          newFlowPath={APP_PATHS.newFlow}
+          newFlowPath={
+            activeSystemId && selectedWorkspaceId
+              ? APP_PATHS.newSystemFlow(selectedWorkspaceId, activeSystemId)
+              : undefined
+          }
           newRunPath={APP_PATHS.newRun}
           newReportPath={APP_PATHS.newReport}
           newSystemPath={APP_PATHS.newSystem}
