@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
+import { notifications } from "@mantine/notifications";
 import { useCreateFlowMutation } from "../../app/queries/flowsAndRuns";
 import type { Flow } from "../../api";
 import { useTranslation } from "../../i18n";
@@ -48,6 +49,10 @@ export function FlowForm({
         goal,
       });
       setGoal("");
+      notifications.show({
+        color: "teal",
+        message: t("ui.flow.created"),
+      });
       await onCreated(flow);
     } catch (error_) {
       setError(error_ instanceof Error ? error_.message : String(error_));
