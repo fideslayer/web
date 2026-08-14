@@ -1,5 +1,7 @@
 import { MemoryRouter } from "react-router-dom";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { AuthSessionProvider } from "../../auth/auth-session-context";
+import { WorkspaceCreationLink } from "../../app/user-settings/workspace-creation-link";
 import { UserSettingsPage } from "./UserSettingsPage";
 
 const meta = {
@@ -8,7 +10,14 @@ const meta = {
   decorators: [
     (Story) => (
       <MemoryRouter>
-        <Story />
+        <AuthSessionProvider
+          email="ofek@example.com"
+          userId="auth0|ofek"
+          onDeleteAccount={async () => {}}
+          onSignOut={() => {}}
+        >
+          <Story />
+        </AuthSessionProvider>
       </MemoryRouter>
     ),
   ],
@@ -37,4 +46,20 @@ export const DevModeEnabled: Story = {
     initialDevMode: true,
     theme: "dark",
   },
+};
+
+export const WorkspaceCreation: Story = {
+  args: {
+    theme: "dark",
+  },
+  render: () => (
+    <WorkspaceCreationLink
+      authSession={{
+        email: "ofek@example.com",
+        userId: "auth0|ofek",
+        onDeleteAccount: async () => {},
+        onSignOut: () => {},
+      }}
+    />
+  ),
 };

@@ -22,6 +22,7 @@ test("workspace settings manage the persisted Workspace lifecycle", () => {
   const lifecycle = read(
     "components/SettingsPage/WorkspaceLifecycleSection.tsx",
   );
+  const creationPage = read("app/[userId]/workspace/new/page.tsx");
 
   assert.match(
     client,
@@ -66,9 +67,9 @@ test("workspace settings manage the persisted Workspace lifecycle", () => {
     "the Workspace settings page should compose the lifecycle management section",
   );
   assert.match(
-    lifecycle,
+    creationPage,
     /useCreateWorkspaceMutation/,
-    "settings should create Workspaces through a TanStack mutation",
+    "the dedicated page should create Workspaces through a TanStack mutation",
   );
   assert.match(
     lifecycle,
@@ -81,9 +82,9 @@ test("workspace settings manage the persisted Workspace lifecycle", () => {
     "settings should archive Workspaces through a TanStack mutation",
   );
   assert.match(
-    lifecycle,
+    creationPage,
     /ui\.settings\.createWorkspace/,
-    "settings should provide an accessible Workspace creation action",
+    "the dedicated page should provide an accessible Workspace creation action",
   );
   assert.match(
     lifecycle,

@@ -52,6 +52,10 @@ const routes = [
     output: "src/app/user-settings/token-access/screenshots/default.png",
   },
   {
+    path: "/auth0%7Cowner/workspace/new",
+    output: "src/app/[userId]/workspace/new/screenshots/default.png",
+  },
+  {
     path: "/systems/demo-system/environments",
     output: "src/app/environments/screenshots/default.png",
   },

@@ -98,6 +98,7 @@ export function AuthenticatedApp() {
     <WorkspaceContextProvider getAccessToken={getWorkspaceAccessToken}>
       <AuthSessionProvider
         email={user?.email ?? user?.name ?? "Signed in"}
+        userId={user?.sub ?? user?.email ?? user?.name ?? "signed-in-user"}
         onDeleteAccount={handleDeleteAccount}
         onSignOut={handleSignOut}
       >
