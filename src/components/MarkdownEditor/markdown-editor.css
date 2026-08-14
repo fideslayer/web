@@ -1,5 +1,4 @@
 .markdown-editor {
-  --markdown-editor-min-rows: 3;
   background: var(--panel-bg);
   border: 0.0625rem solid var(--border);
   border-radius: 0.5rem;
@@ -45,9 +44,28 @@
 
 .markdown-editor .tiptap {
   line-height: 1.5;
-  min-height: calc(var(--markdown-editor-min-rows) * 1.5rem + 1.5rem);
   outline: none;
   padding: 0.75rem;
+}
+
+.markdown-editor--rows-2 .tiptap {
+  min-height: 4.5rem;
+}
+
+.markdown-editor--rows-3 .tiptap {
+  min-height: 6rem;
+}
+
+.markdown-editor--rows-4 .tiptap {
+  min-height: 7.5rem;
+}
+
+.markdown-editor--rows-5 .tiptap {
+  min-height: 9rem;
+}
+
+.markdown-editor--rows-6 .tiptap {
+  min-height: 10.5rem;
 }
 
 .markdown-editor .tiptap > :first-child {

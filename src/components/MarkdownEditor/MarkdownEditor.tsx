@@ -6,11 +6,14 @@ import { Bold, Code2, Heading2, Italic, List, ListOrdered } from "lucide-react";
 import { useEffect } from "react";
 import { normalizeMarkdown } from "./markdown-content";
 import "./markdown-editor.css";
+import { MarkdownEditorToolbarButton } from "./MarkdownEditorToolbarButton";
+
+type MarkdownEditorRows = 2 | 3 | 4 | 5 | 6;
 
 interface MarkdownEditorProps {
   ariaLabel: string;
   id?: string;
-  minRows?: number;
+  minRows?: MarkdownEditorRows;
   onChange: (value: string) => void;
   placeholder?: string;
   required?: boolean;
@@ -59,27 +62,26 @@ export function MarkdownEditor({
 
   return (
     <div
-      className="markdown-editor"
+      className={`markdown-editor markdown-editor--rows-${minRows}`}
       data-min-rows={minRows}
       data-testid="markdown-editor"
-      style={{ "--markdown-editor-min-rows": minRows } as React.CSSProperties}
     >
       <div className="markdown-editor-toolbar" aria-label={ariaLabel}>
-        <ToolbarButton
+        <MarkdownEditorToolbarButton
           active={editor?.isActive("bold") ?? false}
           label="Bold"
           onClick={() => editor?.chain().focus().toggleBold().run()}
         >
           <Bold aria-hidden size={16} />
-        </ToolbarButton>
-        <ToolbarButton
+        </MarkdownEditorToolbarButton>
+        <MarkdownEditorToolbarButton
           active={editor?.isActive("italic") ?? false}
           label="Italic"
           onClick={() => editor?.chain().focus().toggleItalic().run()}
         >
           <Italic aria-hidden size={16} />
-        </ToolbarButton>
-        <ToolbarButton
+        </MarkdownEditorToolbarButton>
+        <MarkdownEditorToolbarButton
           active={editor?.isActive("heading", { level: 2 }) ?? false}
           label="Heading"
           onClick={() =>
@@ -87,28 +89,28 @@ export function MarkdownEditor({
           }
         >
           <Heading2 aria-hidden size={16} />
-        </ToolbarButton>
-        <ToolbarButton
+        </MarkdownEditorToolbarButton>
+        <MarkdownEditorToolbarButton
           active={editor?.isActive("bulletList") ?? false}
           label="Bulleted list"
           onClick={() => editor?.chain().focus().toggleBulletList().run()}
         >
           <List aria-hidden size={16} />
-        </ToolbarButton>
-        <ToolbarButton
+        </MarkdownEditorToolbarButton>
+        <MarkdownEditorToolbarButton
           active={editor?.isActive("orderedList") ?? false}
           label="Numbered list"
           onClick={() => editor?.chain().focus().toggleOrderedList().run()}
         >
           <ListOrdered aria-hidden size={16} />
-        </ToolbarButton>
-        <ToolbarButton
+        </MarkdownEditorToolbarButton>
+        <MarkdownEditorToolbarButton
           active={editor?.isActive("codeBlock") ?? false}
           label="Code block"
           onClick={() => editor?.chain().focus().toggleCodeBlock().run()}
         >
           <Code2 aria-hidden size={16} />
-        </ToolbarButton>
+        </MarkdownEditorToolbarButton>
       </div>
       <EditorContent editor={editor} id={id} />
       {required ? (
@@ -122,29 +124,5 @@ export function MarkdownEditor({
         />
       ) : null}
     </div>
-  );
-}
-
-function ToolbarButton({
-  active,
-  children,
-  label,
-  onClick,
-}: {
-  active: boolean;
-  children: React.ReactNode;
-  label: string;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      aria-label={label}
-      aria-pressed={active}
-      className="markdown-editor-toolbar-button"
-      type="button"
-      onClick={onClick}
-    >
-      {children}
-    </button>
   );
 }
