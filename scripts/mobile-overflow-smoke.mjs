@@ -35,6 +35,12 @@ const agentDesktopScreenshot = join(
 );
 const longToken =
   "super-long-unbroken-mobile-overflow-regression-token-".repeat(10);
+const headerViewports = [
+  { label: "phone", width: 320, height: 720 },
+  { label: "mobile", width: 390, height: 844 },
+  { label: "tablet", width: 768, height: 1024 },
+  { label: "desktop", width: 1280, height: 800 },
+];
 
 const flow = {
   id: "flow-long",
@@ -192,17 +198,19 @@ try {
       return;
     }
     const body =
-      path === "/api/v1/flows"
-        ? [flow]
-        : path === "/api/v1/runs"
-          ? [run]
-          : path === "/api/v1/validations"
-            ? []
-            : path === "/api/v1/settings/environments"
-              ? { environments: flow.environments }
-              : path === `/api/v1/runs/${run.id}/evidence`
-                ? evidence
-                : {};
+      path === "/api/v1/systems"
+        ? []
+        : path === "/api/v1/flows"
+          ? [flow]
+          : path === "/api/v1/runs"
+            ? [run]
+            : path === "/api/v1/validations"
+              ? []
+              : path === "/api/v1/settings/environments"
+                ? { environments: flow.environments }
+                : path === `/api/v1/runs/${run.id}/evidence`
+                  ? evidence
+                  : {};
     await route.fulfill({
       status: 200,
       contentType: "application/json",
@@ -336,6 +344,58 @@ try {
       failures.push(metrics);
     }
   }
+  for (const viewport of headerViewports) {
+    await page.setViewportSize(viewport);
+    await page.goto(`${baseUrl}${shellRoute}`, { waitUntil: "load" });
+    await page.waitForTimeout(700);
+    const headerMetrics = await page.evaluate(() => {
+      const navbar = document.querySelector(".top-navbar");
+      const style = navbar ? window.getComputedStyle(navbar) : null;
+      const controls = Array.from(
+        document.querySelectorAll(
+          ".top-navbar a, .top-navbar button, .top-navbar input",
+        ),
+      ).map((element) => {
+        const rect = element.getBoundingClientRect();
+        return {
+          label:
+            element.getAttribute("aria-label") ||
+            element.textContent?.trim() ||
+            element.tagName.toLowerCase(),
+          left: Math.round(rect.left),
+          right: Math.round(rect.right),
+          top: Math.round(rect.top),
+          bottom: Math.round(rect.bottom),
+        };
+      });
+      return {
+        display: style?.display ?? null,
+        docScrollWidth: document.documentElement.scrollWidth,
+        bodyScrollWidth: document.body.scrollWidth,
+        controls,
+      };
+    });
+    const navbarBounds = await page.locator(".top-navbar").boundingBox();
+    if (navbarBounds) {
+      await page.screenshot({
+        clip: navbarBounds,
+        path: join(screenshotDir, `navbar-${viewport.label}.png`),
+      });
+    }
+    const expectedDisplay = viewport.width <= 760 ? "grid" : "flex";
+    const controlsOverflow = headerMetrics.controls.some(
+      ({ left, right }) => left < -1 || right > viewport.width + 1,
+    );
+    console.log(JSON.stringify({ viewport, headerMetrics }));
+    if (
+      headerMetrics.display !== expectedDisplay ||
+      headerMetrics.docScrollWidth > viewport.width + 1 ||
+      headerMetrics.bodyScrollWidth > viewport.width + 1 ||
+      controlsOverflow
+    ) {
+      failures.push({ viewport, headerMetrics });
+    }
+  }
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto(`${baseUrl}${shellRoute}`, { waitUntil: "load" });
   await page.waitForTimeout(700);
@@ -368,7 +428,8 @@ try {
 } finally {
   await stopServer();
   if (process.exitCode) console.error(logs.join(""));
-  else await rm(screenshotDir, { recursive: true, force: true });
+  else if (process.env.KEEP_SCREENSHOTS !== "true")
+    await rm(screenshotDir, { recursive: true, force: true });
   process.exit(process.exitCode ?? 0);
 }
 

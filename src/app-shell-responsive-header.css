@@ -1,0 +1,62 @@
+.navbar-utilities {
+  flex: 0 1 12rem;
+  min-width: 9rem;
+}
+
+.navbar-actions {
+  align-items: center;
+  display: flex;
+  flex: 0 0 auto;
+  gap: 0.5rem;
+}
+
+.navbar-actions .profile-menu {
+  margin-inline-start: 0;
+}
+
+@media (max-width: 47.5rem) {
+  .top-navbar {
+    align-items: center;
+    display: grid;
+    gap: 0.5rem;
+    grid-template-areas:
+      "brand actions"
+      "utilities utilities"
+      "breadcrumbs breadcrumbs"
+      "primary primary";
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 0.375rem 0.75rem;
+  }
+
+  .top-navbar > .brand-link {
+    grid-area: brand;
+    min-width: 0;
+  }
+
+  .navbar-actions {
+    grid-area: actions;
+  }
+
+  .navbar-utilities {
+    grid-area: utilities;
+    min-width: 0;
+  }
+
+  .workspace-switcher {
+    width: 100%;
+  }
+
+  .navbar-breadcrumbs {
+    grid-area: breadcrumbs;
+  }
+
+  .primary-nav {
+    grid-area: primary;
+  }
+}
+
+@media (max-width: 25rem) {
+  .profile-trigger > span:last-child {
+    display: none;
+  }
+}
