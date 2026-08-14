@@ -70,6 +70,9 @@ export const router = createBrowserRouter([
   {
     path: "/:workspaceName",
     element: <AppLayout />,
-    children: [{ index: true, element: <HomePage /> }],
+    children: [
+      { index: true, element: <HomePage /> },
+      { path: "settings", element: <SettingsPageRoute /> },
+    ],
   },
 ]);

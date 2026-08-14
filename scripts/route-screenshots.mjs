@@ -130,6 +130,19 @@ const fixtures = {
     { user_id: "auth0|owner", role: "owner" },
     { user_id: "auth0|member", role: "member" },
   ],
+  workspaceInvitations: [
+    {
+      id: "invitation-demo",
+      workspace_id: "development",
+      email: "teammate@example.com",
+      role: "member",
+      status: "pending",
+      created_by: "auth0|owner",
+      expires_at: "2026-01-08T10:00:00Z",
+      created_at: "2026-01-01T10:00:00Z",
+      updated_at: "2026-01-01T10:00:00Z",
+    },
+  ],
   systems: [
     {
       id: "demo-system",
@@ -173,6 +186,8 @@ async function startMockServer() {
     else if (path === "/flows") body = fixtures.flows;
     else if (path === "/runs") body = fixtures.runs;
     else if (path === "/workspaces") body = fixtures.workspaces;
+    else if (path.match(/^\/workspaces\/[^/]+\/invitations$/))
+      body = fixtures.workspaceInvitations;
     else if (path.match(/^\/workspaces\/[^/]+\/memberships$/))
       body = fixtures.workspaceMemberships;
     else if (path.match(/^\/workspaces\/[^/]+\/reports$/))

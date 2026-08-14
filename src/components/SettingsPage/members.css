@@ -38,3 +38,16 @@
   border-radius: 12px;
   padding: 8px;
 }
+
+@media (max-width: 40rem) {
+  .workspace-invitation-form {
+    align-items: stretch;
+    flex-direction: column !important;
+  }
+
+  .workspace-invitation-form > * {
+    flex: none !important;
+    max-width: none !important;
+    width: 100% !important;
+  }
+}

@@ -1,12 +1,4 @@
-import { useEffect } from "react";
-import {
-  Link,
-  Outlet,
-  useLocation,
-  useMatch,
-  useNavigate,
-  useParams,
-} from "react-router-dom";
+import { Link, Outlet, useMatch, useNavigate } from "react-router-dom";
 import placeholderIconUrl from "../assets/logos/fideslayer-placeholder.svg";
 import { ResizableAgentSidebar } from "../agent/resizable-agent-sidebar";
 import { useAgentRuntimeAvailable } from "../agent/agentRuntimeAvailability";
@@ -17,6 +9,7 @@ import { WorkspaceSwitcher } from "../components/WorkspaceSwitcher/WorkspaceSwit
 import { CreateMenu } from "../components/CreateMenu/CreateMenu";
 import { ProfileMenu } from "../components/ProfileMenu/ProfileMenu";
 import { AppStateProvider, useAppState } from "./state";
+import { WorkspaceUrlSynchronizer } from "./WorkspaceUrlSynchronizer";
 import { APP_PATHS } from "./paths";
 import { NavbarBreadcrumbs } from "./NavbarBreadcrumbs";
 export function AppLayout() {
@@ -26,55 +19,6 @@ export function AppLayout() {
       <AppShell />
     </AppStateProvider>
   );
-}
-
-function WorkspaceUrlSynchronizer() {
-  /* screenshot-policy: nonvisual-query-rewire */
-  const { workspaceName } = useParams();
-  const location = useLocation();
-  const navigate = useNavigate();
-  const isWorkspaceScopedRoute = location.pathname.startsWith("/workspaces/");
-  const { isLoading, selectedWorkspaceId, setSelectedWorkspaceId, workspaces } =
-    useWorkspaceContext();
-
-  useEffect(() => {
-    if (isLoading) return;
-
-    const workspace = workspaceName
-      ? workspaces.find(
-          ({ name }) => workspaceUrlSegment(name) === workspaceName,
-        )
-      : (workspaces.find(({ id }) => id === selectedWorkspaceId) ??
-        workspaces[0]);
-    if (!workspace) return;
-
-    if (workspace.id !== selectedWorkspaceId) {
-      setSelectedWorkspaceId(workspace.id);
-    }
-
-    const workspacePath = `/${workspaceUrlSegment(workspace.name)}`;
-    if (
-      !isWorkspaceScopedRoute &&
-      (!workspaceName ||
-        workspaceName !== workspaceUrlSegment(workspace.name))
-    ) {
-      void navigate(`${workspacePath}${location.search}${location.hash}`, {
-        replace: true,
-      });
-    }
-  }, [
-    isLoading,
-    isWorkspaceScopedRoute,
-    location.hash,
-    location.search,
-    navigate,
-    selectedWorkspaceId,
-    setSelectedWorkspaceId,
-    workspaceName,
-    workspaces,
-  ]);
-
-  return null;
 }
 
 function AppShell() {

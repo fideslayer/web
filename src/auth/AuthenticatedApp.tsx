@@ -5,6 +5,7 @@ import { router } from "../app/router";
 import { useDeleteAccountMutation } from "../app/queries/account";
 import { setAccessTokenProvider } from "../api";
 import { setAuthServiceAccessTokenProvider } from "../generated/auth-service-client";
+import { setWorkspaceInvitationAccessTokenProvider } from "./workspace-invitations";
 import { setRegistryAccessTokenProvider } from "../generated/registry-client";
 import { useTranslation } from "../i18n";
 import { AuthSessionProvider } from "./auth-session-context";
@@ -46,6 +47,7 @@ export function AuthenticatedApp() {
     if (!isAuthenticated) {
       setAccessTokenProvider(null);
       setAuthServiceAccessTokenProvider(null);
+      setWorkspaceInvitationAccessTokenProvider(null);
       setRegistryAccessTokenProvider(null);
       return;
     }
@@ -54,6 +56,7 @@ export function AuthenticatedApp() {
       getAccessTokenSilently(accessTokenOptions(auth0Config?.audience));
     setAccessTokenProvider(provider);
     setAuthServiceAccessTokenProvider(provider);
+    setWorkspaceInvitationAccessTokenProvider(provider);
     setRegistryAccessTokenProvider(provider);
   }, [getAccessTokenSilently, isAuthenticated]);
 
@@ -65,6 +68,7 @@ export function AuthenticatedApp() {
   const handleSignOut = useCallback(() => {
     setAccessTokenProvider(null);
     setAuthServiceAccessTokenProvider(null);
+    setWorkspaceInvitationAccessTokenProvider(null);
     setRegistryAccessTokenProvider(null);
     void logout({ logoutParams: { returnTo: globalThis.location.origin } });
   }, [logout]);
@@ -73,6 +77,7 @@ export function AuthenticatedApp() {
     await deleteAccount.mutateAsync();
     setAccessTokenProvider(null);
     setAuthServiceAccessTokenProvider(null);
+    setWorkspaceInvitationAccessTokenProvider(null);
     setRegistryAccessTokenProvider(null);
     await logout({ logoutParams: { returnTo: globalThis.location.origin } });
   }, [deleteAccount, logout]);
