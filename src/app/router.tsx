@@ -36,7 +36,6 @@ export const router = createBrowserRouter([
       ...systemRoutes,
       ...workspaceRoutes,
       ...userRoutes,
-      ...workspaceNameRoutes,
       { path: "runs/new", element: <NewRunPage /> },
       { path: "reports", element: <ReportsPage /> },
       { path: "reports/new", element: <NewReportPage /> },
@@ -61,4 +60,5 @@ export const router = createBrowserRouter([
       },
     ],
   },
+  ...workspaceNameRoutes,
 ]);
