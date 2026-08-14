@@ -26,7 +26,6 @@ export const SETTINGS_TRANSLATIONS = {
     "ui.settings.renameError": "We could not update the workspace name.",
     "ui.settings.noWorkspaceSelected":
       "Select a workspace before changing its name",
-
   },
   hi: {
     "ui.settings.workspaceEyebrow": "कार्यस्थल सेटिंग्स",
@@ -52,7 +51,6 @@ export const SETTINGS_TRANSLATIONS = {
     "ui.settings.saveWorkspaceName": "कार्यस्थान का नाम सहेजें",
     "ui.settings.renameError": "हम कार्यस्थान का नाम अपडेट नहीं कर सके।",
     "ui.settings.noWorkspaceSelected": "नाम बदलने से पहले एक कार्यस्थान चुनें",
-
   },
   es: {
     "ui.settings.workspaceEyebrow": "Configuración del workspace",
@@ -79,7 +77,6 @@ export const SETTINGS_TRANSLATIONS = {
     "ui.settings.renameError": "No pudimos actualizar el nombre del workspace.",
     "ui.settings.noWorkspaceSelected":
       "Selecciona un workspace antes de cambiar su nombre",
-
   },
   he: {
     "ui.settings.workspaceEyebrow": "הגדרות סביבת העבודה",
@@ -105,7 +102,6 @@ export const SETTINGS_TRANSLATIONS = {
     "ui.settings.saveWorkspaceName": "שמירת שם סביבת העבודה",
     "ui.settings.renameError": "לא הצלחנו לעדכן את שם סביבת העבודה.",
     "ui.settings.noWorkspaceSelected": "יש לבחור סביבת עבודה לפני שינוי השם",
-
   },
 } as const;
 

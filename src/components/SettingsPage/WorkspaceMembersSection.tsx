@@ -33,7 +33,6 @@ export function WorkspaceMembersSection() {
     ({ status }) => status === "pending",
   );
   const isSaving = createInvitation.isPending || revokeInvitation.isPending;
-
   async function inviteMember() {
     if (!selectedWorkspaceId || !email.trim()) return;
     setError(null);
@@ -43,7 +42,9 @@ export function WorkspaceMembersSection() {
       setRole("member");
     } catch (cause) {
       setError(
-        cause instanceof Error ? cause.message : t("ui.settings.invitationCreateError"),
+        cause instanceof Error
+          ? cause.message
+          : t("ui.settings.invitationCreateError"),
       );
     }
   }
@@ -55,7 +56,9 @@ export function WorkspaceMembersSection() {
       await revokeInvitation.mutateAsync(invitation.id);
     } catch (cause) {
       setError(
-        cause instanceof Error ? cause.message : t("ui.settings.invitationRevokeError"),
+        cause instanceof Error
+          ? cause.message
+          : t("ui.settings.invitationRevokeError"),
       );
     }
   }
@@ -67,7 +70,9 @@ export function WorkspaceMembersSection() {
           <h3 id="workspace-members-title">
             {t("ui.settings.workspaceMembersTitle")}
           </h3>
-          <p className="muted">{t("ui.settings.workspaceMembersDescription")}</p>
+          <p className="muted">
+            {t("ui.settings.workspaceMembersDescription")}
+          </p>
         </div>
         <Alert color="blue" title={t("ui.settings.invitationsPendingTitle")}>
           {t("ui.settings.invitationsPendingNotice")}
@@ -132,7 +137,8 @@ export function WorkspaceMembersSection() {
                   </Button>
                 </Group>
               ))}
-              {!invitationsQuery.isLoading && pendingInvitations.length === 0 ? (
+              {!invitationsQuery.isLoading &&
+              pendingInvitations.length === 0 ? (
                 <p className="muted">{t("ui.settings.noPendingInvitations")}</p>
               ) : null}
             </Stack>

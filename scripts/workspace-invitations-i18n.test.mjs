@@ -8,7 +8,9 @@ const read = (path) => readFileSync(join(root, "src", path), "utf8");
 
 test("Workspace Members localizes owner and member role labels", () => {
   const section = read("components/SettingsPage/WorkspaceMembersSection.tsx");
-  const translations = read("i18n/additional/workspace-invitations.translation.ts");
+  const translations = read(
+    "i18n/additional/workspace-invitations.translation.ts",
+  );
 
   assert.match(section, /t\("ui\.settings\.invitationRoleOwner"\)/);
   assert.match(section, /t\("ui\.settings\.invitationRoleMember"\)/);

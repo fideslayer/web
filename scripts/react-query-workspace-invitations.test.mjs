@@ -7,7 +7,13 @@ const root = new URL("..", import.meta.url).pathname;
 const read = (path) => readFileSync(join(root, "src", path), "utf8");
 
 test("workspace invitation state uses scoped TanStack queries and invalidates after writes", () => {
-  const hooksPath = join(root, "src", "app", "queries", "workspaceInvitations.ts");
+  const hooksPath = join(
+    root,
+    "src",
+    "app",
+    "queries",
+    "workspaceInvitations.ts",
+  );
   assert.equal(existsSync(hooksPath), true);
 
   const hooks = read("app/queries/workspaceInvitations.ts");

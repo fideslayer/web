@@ -3,11 +3,7 @@ import type { components } from "../generated/auth-service";
 type AccessTokenProvider = () => Promise<string | null>;
 
 export type WorkspaceRole = components["schemas"]["WorkspaceRole"];
-type WorkspaceInvitationStatus =
-  | "pending"
-  | "accepted"
-  | "revoked"
-  | "expired";
+type WorkspaceInvitationStatus = "pending" | "accepted" | "revoked" | "expired";
 
 export type WorkspaceInvitation = {
   id: string;
@@ -61,7 +57,10 @@ export function revokeWorkspaceInvitation(
   );
 }
 
-async function requestInvitationApi<T>(path: string, init?: RequestInit): Promise<T> {
+async function requestInvitationApi<T>(
+  path: string,
+  init?: RequestInit,
+): Promise<T> {
   const token = await accessTokenProvider?.();
   const response = await fetch(`/api${path}`, {
     ...init,
@@ -72,7 +71,9 @@ async function requestInvitationApi<T>(path: string, init?: RequestInit): Promis
     },
   });
   if (!response.ok) {
-    throw new Error(`Workspace invitations request failed: HTTP ${response.status}`);
+    throw new Error(
+      `Workspace invitations request failed: HTTP ${response.status}`,
+    );
   }
   return response.json();
 }

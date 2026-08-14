@@ -7,7 +7,12 @@ const root = new URL("..", import.meta.url).pathname;
 const read = (path) => readFileSync(join(root, "src", path), "utf8");
 
 test("workspace invitation API exposes the pending invitation contract", () => {
-  const invitationApiPath = join(root, "src", "auth", "workspace-invitations.ts");
+  const invitationApiPath = join(
+    root,
+    "src",
+    "auth",
+    "workspace-invitations.ts",
+  );
 
   assert.equal(
     existsSync(invitationApiPath),
@@ -25,7 +30,10 @@ test("workspace invitation API exposes the pending invitation contract", () => {
   assert.match(invitationApi, /listWorkspaceInvitations/);
   assert.match(invitationApi, /createWorkspaceInvitation/);
   assert.match(invitationApi, /revokeWorkspaceInvitation/);
-  assert.match(invitationApi, /\/v1\/workspaces\/\$\{encodeURIComponent\(workspaceId\)\}\/invitations/);
+  assert.match(
+    invitationApi,
+    /\/v1\/workspaces\/\$\{encodeURIComponent\(workspaceId\)\}\/invitations/,
+  );
   assert.match(invitationApi, /DELETE/);
   assert.doesNotMatch(
     invitationApi,

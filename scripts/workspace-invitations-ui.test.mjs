@@ -18,7 +18,9 @@ test("Settings Workspace Members lets owners create and revoke pending invitatio
 
   const settings = read("components/SettingsPage/SettingsPage.tsx");
   const section = read("components/SettingsPage/WorkspaceMembersSection.tsx");
-  const translations = read("i18n/additional/workspace-invitations.translation.ts");
+  const translations = read(
+    "i18n/additional/workspace-invitations.translation.ts",
+  );
 
   assert.match(settings, /<WorkspaceMembersSection\s*\/>/);
   assert.match(
