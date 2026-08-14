@@ -46,10 +46,16 @@ test("app router is isolated in an app folder with route modules", () => {
     /children:/,
     "router should define nested route children",
   );
+  const systemRouter = read("app/systems/[systemId]/router.tsx");
   assert.match(
-    router,
-    /path: "systems\/:systemId\/environments"/,
-    "router should expose environments under the selected System route",
+    systemRouter,
+    /path: "systems\/:systemId"/,
+    "the System route module should own the selected System URL prefix",
+  );
+  assert.match(
+    systemRouter,
+    /path: "environments"/,
+    "the System route module should expose environments under the selected System route",
   );
   assert.doesNotMatch(
     router,
@@ -393,9 +399,9 @@ test("workspace home requires selecting a System before showing Flow and Run sur
     "app state should track the selected System context",
   );
   assert.match(
-    router,
+    read("app/systems/[systemId]/router.tsx"),
     /systems\/:systemId/,
-    "router should expose System-scoped workspace routes",
+    "the System route module should expose System-scoped workspace routes",
   );
   assert.doesNotMatch(
     homePage,

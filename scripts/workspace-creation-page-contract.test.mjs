@@ -10,6 +10,7 @@ const readRoot = (path) => readFileSync(join(root, path), "utf8");
 test("workspace creation has a dedicated user-scoped route", () => {
   const paths = read("app/paths.ts");
   const router = read("app/router.tsx");
+  const userRouter = read("app/[userId]/router.tsx");
   const workspaceCreationLink = read(
     "app/user-settings/workspace-creation-link.tsx",
   );
@@ -27,8 +28,18 @@ test("workspace creation has a dedicated user-scoped route", () => {
   );
   assert.match(
     router,
-    /path: ":userId\/workspace\/new"/,
-    "the router should expose the user-scoped workspace creation path",
+    /\.\.\.userRoutes/,
+    "the root router should compose user-owned routes",
+  );
+  assert.match(
+    userRouter,
+    /path: ":userId"/,
+    "the user route module should own the user URL prefix",
+  );
+  assert.match(
+    userRouter,
+    /path: "workspace\/new"/,
+    "the user route module should expose the workspace creation suffix",
   );
   assert.match(
     workspaceCreationLink,

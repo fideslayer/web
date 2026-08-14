@@ -57,6 +57,7 @@ test("report routes remain available without an eager request for a fabricated w
   const state = source("app/state.tsx");
   const stateTypes = source("app/stateTypes.ts");
   const router = source("app/router.tsx");
+  const reportRouter = source("app/reports/[reportId]/router.tsx");
   const newRun = source("app/runs/new/page.tsx");
 
   for (const path of [
@@ -93,9 +94,9 @@ test("report routes remain available without an eager request for a fabricated w
     "router should expose report creation",
   );
   assert.match(
-    router,
+    reportRouter,
     /path: "reports\/:reportId"/,
-    "router should expose report editing",
+    "the Report route module should expose report editing",
   );
 });
 
