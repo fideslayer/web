@@ -36,6 +36,10 @@ export const router = createBrowserRouter([
       { path: "systems/:systemId/flows", element: <HomePage /> },
       { path: "systems/:systemId/runs", element: <HomePage /> },
       { path: "systems/:systemId/runs/:runId", element: <RunDetailPage /> },
+      {
+        path: ":userId/workspace/new",
+        element: <NewWorkspacePage />,
+      },
 
       {
         path: "workspaces/:workspaceId/systems/:systemId/flow/new",
@@ -48,7 +52,10 @@ export const router = createBrowserRouter([
       { path: "runs/:runId", element: <RunDetailPage /> },
       { path: "settings", element: <SettingsPageRoute /> },
       { path: "user-settings", element: <UserSettingsPageRoute /> },
-      { path: ":userId/workspace/new", element: <NewWorkspacePage /> },
+      {
+        path: ":userId/workspace/new",
+        element: <NewWorkspacePage />,
+      },
       { path: "user-settings/token-access", element: <TokenAccessPage /> },
       { path: "systems/:systemId/environments", element: <EnvironmentsPage /> },
       { path: "systems/:systemId", element: <SystemPage /> },

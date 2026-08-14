@@ -5,6 +5,7 @@ import { test } from "vitest";
 
 const root = new URL("..", import.meta.url).pathname;
 const read = (path) => readFileSync(join(root, "src", path), "utf8");
+const readRoot = (path) => readFileSync(join(root, path), "utf8");
 
 test("workspace creation has a dedicated user-scoped route", () => {
   const paths = read("app/paths.ts");
@@ -16,6 +17,8 @@ test("workspace creation has a dedicated user-scoped route", () => {
     "components/SettingsPage/WorkspaceLifecycleSection.tsx",
   );
   const page = read("app/[userId]/workspace/new/page.tsx");
+  const routeScreenshots = readRoot("scripts/route-screenshots.mjs");
+  const workspaceUrlSynchronizer = read("app/WorkspaceUrlSynchronizer.tsx");
 
   assert.match(
     paths,
@@ -46,5 +49,15 @@ test("workspace creation has a dedicated user-scoped route", () => {
     page,
     /setSelectedWorkspaceId\(workspace\.id\)/,
     "a created workspace should become the active workspace",
+  );
+  assert.match(
+    routeScreenshots,
+    /path: "\/auth0%7Cowner\/workspace\/new"/,
+    "the route screenshot suite should capture the workspace creation page",
+  );
+  assert.match(
+    workspaceUrlSynchronizer,
+    /workspace\\\/new\$\/.test\(location\.pathname\)/,
+    "workspace URL synchronization should leave the user-scoped creation route intact",
   );
 });

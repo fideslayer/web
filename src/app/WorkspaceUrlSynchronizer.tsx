@@ -7,7 +7,9 @@ export function WorkspaceUrlSynchronizer() {
   const { workspaceName } = useParams();
   const location = useLocation();
   const navigate = useNavigate();
-  const isWorkspaceScopedRoute = location.pathname.startsWith("/workspaces/");
+  const isWorkspaceScopedRoute =
+    location.pathname.startsWith("/workspaces/") ||
+    /\/[^/]+\/workspace\/new$/.test(location.pathname);
   const { isLoading, selectedWorkspaceId, setSelectedWorkspaceId, workspaces } =
     useWorkspaceContext();
 
