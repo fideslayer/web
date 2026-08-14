@@ -7,6 +7,7 @@ type Workspace = components["schemas"]["Workspace"];
 
 type WorkspaceContextValue = {
   isLoading: boolean;
+  isSuccess: boolean;
   selectedWorkspaceId: string | null;
   setSelectedWorkspaceId: (workspaceId: string) => void;
   workspaceIds: string[];
@@ -62,6 +63,7 @@ export function WorkspaceContextProvider({
   const value = useMemo<WorkspaceContextValue>(
     () => ({
       isLoading: !fallbackWorkspaces && workspacesQuery.isLoading,
+      isSuccess: fallbackWorkspaces !== null || workspacesQuery.isSuccess,
       selectedWorkspaceId,
       setSelectedWorkspaceId: (workspaceId) => {
         if (workspaceIds.includes(workspaceId)) {
@@ -77,6 +79,7 @@ export function WorkspaceContextProvider({
       workspaceIds,
       workspaces,
       workspacesQuery.isLoading,
+      workspacesQuery.isSuccess,
     ],
   );
 

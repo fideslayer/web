@@ -1,21 +1,40 @@
 import { useEffect } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { useAuthSession } from "../auth/auth-session-context";
 import { useWorkspaceContext } from "../auth/workspace-context";
 import { workspaceUrlSegment } from "../auth/workspace-url";
+import { APP_PATHS } from "./paths";
 
 export function WorkspaceUrlSynchronizer() {
   const { workspaceName } = useParams();
   const location = useLocation();
   const navigate = useNavigate();
+  const authSession = useAuthSession();
+  const isNewWorkspaceRoute =
+    authSession !== null &&
+    location.pathname === APP_PATHS.newWorkspace(authSession.userId);
   const isWorkspaceScopedRoute =
     location.pathname.startsWith("/workspaces/") ||
     /\/[^/]+\/workspace\/new$/.test(location.pathname);
   const isAssistantRoute = location.pathname === "/assistant";
-  const { isLoading, selectedWorkspaceId, setSelectedWorkspaceId, workspaces } =
-    useWorkspaceContext();
+  const {
+    isLoading,
+    isSuccess,
+    selectedWorkspaceId,
+    setSelectedWorkspaceId,
+    workspaces,
+  } = useWorkspaceContext();
 
   useEffect(() => {
-    if (isLoading) return;
+    if (isLoading || !isSuccess) return;
+
+    if (workspaces.length === 0 && authSession && !isNewWorkspaceRoute) {
+      void navigate(
+        `${APP_PATHS.newWorkspace(authSession.userId)}${location.search}${location.hash}`,
+        { replace: true },
+      );
+      return;
+    }
 
     const workspace = workspaceName
       ? workspaces.find(
@@ -41,7 +60,10 @@ export function WorkspaceUrlSynchronizer() {
     }
   }, [
     isAssistantRoute,
+    authSession,
     isLoading,
+    isNewWorkspaceRoute,
+    isSuccess,
     isWorkspaceScopedRoute,
     location.hash,
     location.search,

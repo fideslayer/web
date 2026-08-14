@@ -1,4 +1,11 @@
-import { Alert, Button, Group, Stack, TextInput } from "@mantine/core";
+import {
+  Alert,
+  Button,
+  Group,
+  Stack,
+  TextInput,
+  Tooltip,
+} from "@mantine/core";
 import { useState } from "react";
 import { useArchiveWorkspaceMutation } from "../../app/queries/workspaces/useArchiveWorkspaceMutation";
 import { useUpdateWorkspaceMutation } from "../../app/queries/workspaces/useUpdateWorkspaceMutation";
@@ -12,6 +19,7 @@ export function WorkspaceLifecycleSection() {
   const updateWorkspace = useUpdateWorkspaceMutation();
   const archiveWorkspace = useArchiveWorkspaceMutation();
   const workspace = workspaces.find(({ id }) => id === selectedWorkspaceId);
+  const isOnlyWorkspace = workspaces.length === 1;
   const [name, setName] = useState(workspace?.name ?? "");
   const [error, setError] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
@@ -80,18 +88,26 @@ export function WorkspaceLifecycleSection() {
                 >
                   {t("ui.settings.saveWorkspaceName")}
                 </Button>
-                <Button
-                  color="red"
-                  loading={isSaving}
-                  variant="light"
-                  onClick={() =>
-                    void run(async () => {
-                      await archiveWorkspace.mutateAsync(workspace.id);
-                    }, "ui.settings.archiveError")
-                  }
+                <Tooltip
+                  disabled={!isOnlyWorkspace}
+                  label={t("ui.settings.cannotArchiveOnlyWorkspace")}
                 >
-                  {t("ui.settings.archiveWorkspace")}
-                </Button>
+                  <span>
+                    <Button
+                      color="red"
+                      disabled={isOnlyWorkspace}
+                      loading={isSaving}
+                      variant="light"
+                      onClick={() =>
+                        void run(async () => {
+                          await archiveWorkspace.mutateAsync(workspace.id);
+                        }, "ui.settings.archiveError")
+                      }
+                    >
+                      {t("ui.settings.archiveWorkspace")}
+                    </Button>
+                  </span>
+                </Tooltip>
               </Group>
             </>
           ) : (
