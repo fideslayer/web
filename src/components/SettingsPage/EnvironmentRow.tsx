@@ -5,10 +5,10 @@ import {
   Stack,
   Text,
   TextInput,
-  Textarea,
 } from "@mantine/core";
 import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
 import { useTranslation } from "../../i18n";
+import { MarkdownEditor } from "../MarkdownEditor/MarkdownEditor";
 
 interface EnvironmentRowProps {
   environment: EnvironmentPromptDraft;
@@ -69,14 +69,15 @@ export function EnvironmentRow({
             onUpdate(environment.id, { siteUrl: event.target.value })
           }
         />
-        <Textarea
-          label={t("wf.settings.initialPrompt")}
-          minRows={4}
-          value={environment.initialPrompt}
-          onChange={(event) =>
-            onUpdate(environment.id, { initialPrompt: event.target.value })
-          }
-        />
+        <label>
+          {t("wf.settings.initialPrompt")}
+          <MarkdownEditor
+            ariaLabel={t("wf.settings.initialPrompt")}
+            minRows={4}
+            value={environment.initialPrompt}
+            onChange={(initialPrompt) => onUpdate(environment.id, { initialPrompt })}
+          />
+        </label>
       </Stack>
     </Card>
   );

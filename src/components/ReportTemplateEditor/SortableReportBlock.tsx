@@ -9,6 +9,7 @@ import {
 } from "./reportTemplate";
 import { isOneOf } from "../../type-guards";
 import { useTranslation } from "../../i18n";
+import { MarkdownEditor } from "../MarkdownEditor/MarkdownEditor";
 
 interface Properties {
   block: ReportTemplateBlock;
@@ -61,12 +62,12 @@ export function SortableReportBlock({ block, onRemove, onUpdate }: Properties) {
         value={block.title}
         onChange={(event) => onUpdate({ title: event.target.value })}
       />
-      <textarea
-        aria-label={`${blockLabel} ${t("wf.setup.mission")}`}
+      <MarkdownEditor
+        ariaLabel={`${blockLabel} ${t("wf.setup.mission")}`}
         placeholder={promptPlaceholder[block.type]}
-        rows={block.type === "section" ? 2 : 3}
+        minRows={block.type === "section" ? 2 : 3}
         value={block.prompt}
-        onChange={(event) => onUpdate({ prompt: event.target.value })}
+        onChange={(prompt) => onUpdate({ prompt })}
       />
       <div className="report-block-options">
         {block.type === "question" && (

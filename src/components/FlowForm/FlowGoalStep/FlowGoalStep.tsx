@@ -6,6 +6,7 @@ import { APP_PATHS } from "../../../app/paths";
 import { useCreateFlowMutation } from "../../../app/queries/flowsAndRuns";
 import { useTranslation } from "../../../i18n";
 import { FidesButton } from "../../FidesButton/FidesButton";
+import { MarkdownEditor } from "../../MarkdownEditor/MarkdownEditor";
 
 type FlowGoalStepProperties = {
   systemId: string;
@@ -41,13 +42,14 @@ export function FlowGoalStep({ systemId }: FlowGoalStepProperties) {
   return (
     <form onSubmit={(event) => void submit(event)}>
       <label htmlFor="flow-prompt">{t("ui.coverage.goal")}</label>
-      <textarea
+      <MarkdownEditor
+        ariaLabel={t("ui.coverage.goal")}
         id="flow-prompt"
         placeholder={t("ui.flow.goalPlaceholder")}
         required
-        rows={6}
+        minRows={6}
         value={goal}
-        onChange={(event) => setGoal(event.target.value)}
+        onChange={setGoal}
       />
       {error ? (
         <div className="error" role="alert">

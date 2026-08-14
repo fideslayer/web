@@ -6,10 +6,10 @@ import {
   Stack,
   Text,
   TextInput,
-  Textarea,
   Title,
 } from "@mantine/core";
 import { useTranslation } from "../../i18n";
+import { MarkdownEditor } from "../MarkdownEditor/MarkdownEditor";
 
 interface EnvironmentCreateModalProps {
   createDraft: {
@@ -90,15 +90,18 @@ export function EnvironmentCreateModal({
             onDraftChange({ ...createDraft, siteUrl: event.target.value })
           }
         />
-        <Textarea
-          label={t("wf.settings.initialPrompt")}
-          minRows={5}
-          placeholder={t("wf.settings.initialPrompt")}
-          value={createDraft.initialPrompt}
-          onChange={(event) =>
-            onDraftChange({ ...createDraft, initialPrompt: event.target.value })
-          }
-        />
+        <label>
+          {t("wf.settings.initialPrompt")}
+          <MarkdownEditor
+            ariaLabel={t("wf.settings.initialPrompt")}
+            minRows={5}
+            placeholder={t("wf.settings.initialPrompt")}
+            value={createDraft.initialPrompt}
+            onChange={(initialPrompt) =>
+              onDraftChange({ ...createDraft, initialPrompt })
+            }
+          />
+        </label>
         <Group justify="flex-end">
           <Button variant="default" onClick={onClose}>
             {t("wf.settings.cancel")}

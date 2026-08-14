@@ -6,6 +6,7 @@ import type { Flow } from "../../api";
 import { useTranslation } from "../../i18n";
 import type { SystemRecord } from "../../systems";
 import { FidesButton } from "../FidesButton/FidesButton";
+import { MarkdownEditor } from "../MarkdownEditor/MarkdownEditor";
 
 type FlowFormProperties = {
   onCreated: (flow: Flow) => Promise<void> | void;
@@ -88,15 +89,14 @@ export function FlowForm({
       ) : null}
 
       <label htmlFor="flow-prompt">{t("ui.coverage.goal")}</label>
-      <textarea
+      <MarkdownEditor
+        ariaLabel={t("ui.coverage.goal")}
         id="flow-prompt"
         placeholder={t("ui.flow.goalPlaceholder")}
         value={goal}
         required
-        rows={6}
-        onChange={(event) => {
-          setGoal(event.target.value);
-        }}
+        minRows={6}
+        onChange={setGoal}
       />
 
       {error ? (
