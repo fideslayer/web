@@ -16,8 +16,11 @@ export function WorkspaceUrlSynchronizer() {
     if (isLoading) return;
 
     const workspace = workspaceName
-      ? workspaces.find(({ name }) => workspaceUrlSegment(name) === workspaceName)
-      : (workspaces.find(({ id }) => id === selectedWorkspaceId) ?? workspaces[0]);
+      ? workspaces.find(
+          ({ name }) => workspaceUrlSegment(name) === workspaceName,
+        )
+      : (workspaces.find(({ id }) => id === selectedWorkspaceId) ??
+        workspaces[0]);
     if (!workspace) return;
 
     if (workspace.id !== selectedWorkspaceId) {

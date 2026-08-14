@@ -4,14 +4,13 @@ import { ResizableAgentSidebar } from "../agent/resizable-agent-sidebar";
 import { useAgentRuntimeAvailable } from "../agent/agentRuntimeAvailability";
 import { useTranslation } from "../i18n";
 import { useWorkspaceContext } from "../auth/workspace-context";
-import { workspaceUrlSegment } from "../auth/workspace-url";
-import { WorkspaceSwitcher } from "../components/WorkspaceSwitcher/WorkspaceSwitcher";
-import { CreateMenu } from "../components/CreateMenu/CreateMenu";
-import { ProfileMenu } from "../components/ProfileMenu/ProfileMenu";
+
 import { AppStateProvider, useAppState } from "./state";
 import { WorkspaceUrlSynchronizer } from "./WorkspaceUrlSynchronizer";
 import { APP_PATHS } from "./paths";
 import { NavbarBreadcrumbs } from "./NavbarBreadcrumbs";
+import { NavbarControls } from "./NavbarControls";
+import { WorkspaceUrlSynchronizer } from "./WorkspaceUrlSynchronizer";
 export function AppLayout() {
   return (
     <AppStateProvider>
@@ -94,33 +93,16 @@ function AppShell() {
             </>
           ) : null}
         </div>
-        <WorkspaceSwitcher
-          isLoading={workspacesLoading}
-          label={t("app.layout.workspace")}
-          selectedWorkspaceId={selectedWorkspaceId}
-          workspaces={workspaces}
-          onSelect={(workspaceId) => {
-            const workspace = workspaces.find(({ id }) => id === workspaceId);
-            if (!workspace) return;
-
-            setSelectedWorkspaceId(workspaceId);
-            setSelectedSystemId(null);
-            void navigate(`/${workspaceUrlSegment(workspace.name)}`);
-          }}
-        />
-        <CreateMenu
+        <NavbarControls
+          activeSystemId={activeSystemId}
           exportWorkspace={exportWorkspace}
           importWorkspace={importWorkspace}
-          newFlowPath={
-            activeSystemId && selectedWorkspaceId
-              ? APP_PATHS.newSystemFlow(selectedWorkspaceId, activeSystemId)
-              : undefined
-          }
-          newRunPath={APP_PATHS.newRun}
-          newReportPath={APP_PATHS.newReport}
-          newSystemPath={APP_PATHS.newSystem}
+          isLoading={workspacesLoading}
+          selectedWorkspaceId={selectedWorkspaceId}
+          setSelectedSystemId={setSelectedSystemId}
+          setSelectedWorkspaceId={setSelectedWorkspaceId}
+          workspaces={workspaces}
         />
-        <ProfileMenu />
       </nav>
       {!isAssistantPage ? (
         <ResizableAgentSidebar
