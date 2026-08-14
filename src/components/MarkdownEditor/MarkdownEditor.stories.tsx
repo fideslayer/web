@@ -15,7 +15,8 @@ export const Default: Story = {
     ariaLabel: "Flow goal",
     minRows: 5,
     placeholder: "Describe the validation goal",
-    value: "## Checkout validation\n\n- [ ] Run the happy path\n- [ ] Review the evidence",
+    value:
+      "## Checkout validation\n\n- [ ] Run the happy path\n- [ ] Review the evidence",
     onChange: () => {},
   },
   render: () => <MarkdownEditorStory />,

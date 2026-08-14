@@ -35,11 +35,7 @@ export function MarkdownEditor({
         "data-testid": "markdown-editor-content",
       },
     },
-    extensions: [
-      StarterKit,
-      Placeholder.configure({ placeholder }),
-      Markdown,
-    ],
+    extensions: [StarterKit, Placeholder.configure({ placeholder }), Markdown],
     immediatelyRender: false,
     onUpdate: ({ editor: updatedEditor }) => {
       onChange(normalizeMarkdown(updatedEditor.getMarkdown()));
@@ -47,10 +43,16 @@ export function MarkdownEditor({
   });
 
   useEffect(() => {
-    if (!editor || normalizeMarkdown(editor.getMarkdown()) === normalizeMarkdown(value)) {
+    if (
+      !editor ||
+      normalizeMarkdown(editor.getMarkdown()) === normalizeMarkdown(value)
+    ) {
       return;
     }
-    editor.commands.setContent(value, { contentType: "markdown", emitUpdate: false });
+    editor.commands.setContent(value, {
+      contentType: "markdown",
+      emitUpdate: false,
+    });
   }, [editor, value]);
 
   return (
@@ -78,7 +80,9 @@ export function MarkdownEditor({
         <ToolbarButton
           active={editor?.isActive("heading", { level: 2 }) ?? false}
           label="Heading"
-          onClick={() => editor?.chain().focus().toggleHeading({ level: 2 }).run()}
+          onClick={() =>
+            editor?.chain().focus().toggleHeading({ level: 2 }).run()
+          }
         >
           <Heading2 aria-hidden size={16} />
         </ToolbarButton>

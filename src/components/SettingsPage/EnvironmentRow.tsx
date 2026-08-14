@@ -1,11 +1,4 @@
-import {
-  Button,
-  Card,
-  Group,
-  Stack,
-  Text,
-  TextInput,
-} from "@mantine/core";
+import { Button, Card, Group, Stack, Text, TextInput } from "@mantine/core";
 import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
 import { useTranslation } from "../../i18n";
 import { MarkdownEditor } from "../MarkdownEditor/MarkdownEditor";
@@ -75,7 +68,9 @@ export function EnvironmentRow({
             ariaLabel={t("wf.settings.initialPrompt")}
             minRows={4}
             value={environment.initialPrompt}
-            onChange={(initialPrompt) => onUpdate(environment.id, { initialPrompt })}
+            onChange={(initialPrompt) =>
+              onUpdate(environment.id, { initialPrompt })
+            }
           />
         </label>
       </Stack>
