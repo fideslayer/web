@@ -11,6 +11,7 @@ function read(path) {
 test("Flow creation is only available from a Workspace and System scoped route", () => {
   const paths = read("app/paths.ts");
   const router = read("app/router.tsx");
+  const workspaceRouter = read("app/workspaces/[workspaceId]/router.tsx");
   const layout = read("app/layout.tsx");
   const navbarControls = read("app/NavbarControls.tsx");
   const createMenu = read("components/CreateMenu/CreateMenu.tsx");
@@ -27,7 +28,12 @@ test("Flow creation is only available from a Workspace and System scoped route",
   assert.doesNotMatch(paths, /\/flows\/new/);
   assert.match(
     router,
-    /path: "workspaces\/:workspaceId\/systems\/:systemId\/flow\/new"/,
+    /import \{ workspaceRoutes \} from "\.\/workspaces\/\[workspaceId\]\/router"/,
+  );
+  assert.match(workspaceRouter, /path: "workspaces\/:workspaceId"/);
+  assert.match(
+    workspaceRouter,
+    /path: "systems\/:systemId\/flow\/new"/,
   );
   assert.doesNotMatch(router, /path: "flows\/new/);
   assert.match(
