@@ -6,7 +6,7 @@ import {
   type CreateWorkspaceInvitationInput,
 } from "../../auth/workspace-invitations";
 
-export const workspaceInvitationQueryKey = (workspaceId: string) =>
+const workspaceInvitationQueryKey = (workspaceId: string) =>
   ["workspace-invitations", workspaceId] as const;
 
 export function useWorkspaceInvitationsQuery(workspaceId: string | null) {

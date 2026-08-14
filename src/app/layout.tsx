@@ -10,7 +10,6 @@ import { WorkspaceUrlSynchronizer } from "./WorkspaceUrlSynchronizer";
 import { APP_PATHS } from "./paths";
 import { NavbarBreadcrumbs } from "./NavbarBreadcrumbs";
 import { NavbarControls } from "./NavbarControls";
-import { WorkspaceUrlSynchronizer } from "./WorkspaceUrlSynchronizer";
 export function AppLayout() {
   return (
     <AppStateProvider>

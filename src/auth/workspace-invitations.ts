@@ -3,7 +3,7 @@ import type { components } from "../generated/auth-service";
 type AccessTokenProvider = () => Promise<string | null>;
 
 export type WorkspaceRole = components["schemas"]["WorkspaceRole"];
-export type WorkspaceInvitationStatus =
+type WorkspaceInvitationStatus =
   | "pending"
   | "accepted"
   | "revoked"
@@ -58,13 +58,6 @@ export function revokeWorkspaceInvitation(
   return requestInvitationApi<WorkspaceInvitation>(
     `/v1/workspaces/${encodeURIComponent(workspaceId)}/invitations/${encodeURIComponent(invitationId)}`,
     { method: "DELETE" },
-  );
-}
-
-export function acceptWorkspaceInvitation(invitationId: string) {
-  return requestInvitationApi<WorkspaceInvitation>(
-    `/v1/workspace-invitations/${encodeURIComponent(invitationId)}/accept`,
-    { method: "POST" },
   );
 }
 

@@ -25,8 +25,11 @@ test("workspace invitation API exposes the pending invitation contract", () => {
   assert.match(invitationApi, /listWorkspaceInvitations/);
   assert.match(invitationApi, /createWorkspaceInvitation/);
   assert.match(invitationApi, /revokeWorkspaceInvitation/);
-  assert.match(invitationApi, /acceptWorkspaceInvitation/);
   assert.match(invitationApi, /\/v1\/workspaces\/\$\{encodeURIComponent\(workspaceId\)\}\/invitations/);
   assert.match(invitationApi, /DELETE/);
-  assert.match(invitationApi, /\/v1\/workspace-invitations\/\$\{encodeURIComponent\(invitationId\)\}\/accept/);
+  assert.doesNotMatch(
+    invitationApi,
+    /workspace-invitations\/.*\/accept/,
+    "acceptance stays in Auth Service rather than the browser-facing Registry proxy",
+  );
 });
