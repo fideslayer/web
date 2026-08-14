@@ -28,6 +28,7 @@ test("workspace names have stable kebab-case URL segments", () => {
 
 test("the app route and shell synchronize the selected workspace with the URL", () => {
   const router = read("app/router.tsx");
+  const workspaceNameRouter = read("app/[workspaceName]/router.tsx");
   const layout = read("app/layout.tsx");
   const workspaceUrlSynchronizer = read("app/WorkspaceUrlSynchronizer.tsx");
   const navbarControls = read("app/NavbarControls.tsx");
@@ -39,8 +40,23 @@ test("the app route and shell synchronize the selected workspace with the URL", 
 
   assert.match(
     router,
+    /\.\.\.workspaceNameRoutes/,
+    "the app shell should compose the workspace-name route module",
+  );
+  assert.match(
+    workspaceNameRouter,
     /path: "\/:workspaceName"/,
-    "the app shell should accept a workspace name at the URL root",
+    "the workspace-name route module should accept a workspace name at the URL root",
+  );
+  assert.match(
+    workspaceNameRouter,
+    /element: <AppLayout \/>/,
+    "the workspace-name route should keep the app shell page binding",
+  );
+  assert.match(
+    workspaceNameRouter,
+    /children: \[\{ index: true, element: <HomePage \/> \}\]/,
+    "the workspace-name route should keep the home page binding",
   );
   assert.match(
     layout,

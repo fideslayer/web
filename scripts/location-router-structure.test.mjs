@@ -35,6 +35,13 @@ const locations = [
     rootPath: ":userId",
     nestedPaths: ["workspace/new"],
   },
+  {
+    name: "workspace-name",
+    routerPath: "app/[workspaceName]/router.tsx",
+    exportName: "workspaceNameRoutes",
+    rootPath: ":workspaceName",
+    nestedPaths: [],
+  },
 ];
 
 test("location-owned route modules keep scoped paths out of the root router", () => {
@@ -61,7 +68,7 @@ test("location-owned route modules keep scoped paths out of the root router", ()
     );
     assert.match(
       locationRouter,
-      new RegExp(`path: "${location.rootPath.replaceAll("/", "\\/")}"`),
+      new RegExp(`path: "\\/?${location.rootPath.replaceAll("/", "\\/")}"`),
       `${location.name} route module should own its URL prefix`,
     );
 

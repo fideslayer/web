@@ -5,6 +5,7 @@ import { AppLayout } from "./layout";
 import { OnboardingPage } from "./onboarding-page";
 import { HomePage } from "./page";
 import { userRoutes } from "./[userId]/router";
+import { workspaceNameRoutes } from "./[workspaceName]/router";
 import { workspaceRoutes } from "./workspaces/[workspaceId]/router";
 import { NewRunPage } from "./runs/new/page";
 import { ReportsPage } from "./reports/page";
@@ -59,9 +60,5 @@ export const router = createBrowserRouter([
       },
     ],
   },
-  {
-    path: "/:workspaceName",
-    element: <AppLayout />,
-    children: [{ index: true, element: <HomePage /> }],
-  },
+  ...workspaceNameRoutes,
 ]);
