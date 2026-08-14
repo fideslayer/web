@@ -12,6 +12,7 @@ test("Flow creation is only available from a Workspace and System scoped route",
   const paths = read("app/paths.ts");
   const router = read("app/router.tsx");
   const layout = read("app/layout.tsx");
+  const navbarControls = read("app/NavbarControls.tsx");
   const createMenu = read("components/CreateMenu/CreateMenu.tsx");
   const scopedPage = read(
     "app/workspaces/[workspaceId]/systems/[systemId]/flow/new/page.tsx",
@@ -30,7 +31,7 @@ test("Flow creation is only available from a Workspace and System scoped route",
   );
   assert.doesNotMatch(router, /path: "flows\/new/);
   assert.match(
-    layout,
+    navbarControls,
     /APP_PATHS\.newSystemFlow\(selectedWorkspaceId, activeSystemId\)/,
   );
   assert.match(

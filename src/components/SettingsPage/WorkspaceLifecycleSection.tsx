@@ -1,7 +1,6 @@
 import { Alert, Button, Group, Stack, TextInput } from "@mantine/core";
 import { useState } from "react";
 import { useArchiveWorkspaceMutation } from "../../app/queries/workspaces/useArchiveWorkspaceMutation";
-import { useCreateWorkspaceMutation } from "../../app/queries/workspaces/useCreateWorkspaceMutation";
 import { useUpdateWorkspaceMutation } from "../../app/queries/workspaces/useUpdateWorkspaceMutation";
 import { useWorkspaceContext } from "../../auth/workspace-context";
 import { useTranslation, type TranslationKey } from "../../i18n";
@@ -10,12 +9,10 @@ export function WorkspaceLifecycleSection() {
   const { t } = useTranslation();
   const { selectedWorkspaceId, setSelectedWorkspaceId, workspaces } =
     useWorkspaceContext();
-  const createWorkspace = useCreateWorkspaceMutation();
   const updateWorkspace = useUpdateWorkspaceMutation();
   const archiveWorkspace = useArchiveWorkspaceMutation();
   const workspace = workspaces.find(({ id }) => id === selectedWorkspaceId);
   const [name, setName] = useState(workspace?.name ?? "");
-  const [newWorkspaceName, setNewWorkspaceName] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
 
@@ -50,30 +47,6 @@ export function WorkspaceLifecycleSection() {
                 {item.name}
               </Button>
             ))}
-          </Group>
-          <Group align="end" grow>
-            <TextInput
-              label={t("ui.settings.newWorkspaceName")}
-              value={newWorkspaceName}
-              onChange={(event) =>
-                setNewWorkspaceName(event.currentTarget.value)
-              }
-            />
-            <Button
-              disabled={!newWorkspaceName.trim()}
-              loading={isSaving}
-              onClick={() =>
-                void run(async () => {
-                  const workspace = await createWorkspace.mutateAsync(
-                    newWorkspaceName.trim(),
-                  );
-                  setSelectedWorkspaceId(workspace.id);
-                  setNewWorkspaceName("");
-                }, "ui.settings.createError")
-              }
-            >
-              {t("ui.settings.createWorkspace")}
-            </Button>
           </Group>
         </Stack>
       </div>

@@ -24,10 +24,45 @@ owns or invokes the ABAC Policy Engine; Registry supplies resource/context
 attributes and enforces the decision. The audience is an OAuth resource-server
 identifier, not a public Registry routing declaration.
 
-The user-facing agent requests a separate token for
-`VITE_AGENT_MCP_AUDIENCE` with `fideslayer:read`, then sends that token only to
-the agent runtime. The runtime forwards it to the MCP gateway; it must not use
-the Registry API token for MCP tool calls.
+## User-facing agent MCP boundary
+
+The web user-facing agent and a customer's Claude/Codex/Cursor installation are
+peer clients of the public MCP Gateway. Both obtain an Auth0-issued access token
+for `VITE_AGENT_MCP_AUDIENCE`; this is intentionally distinct from the Registry
+API token. The signed-in web user obtains its MCP token silently with
+`fideslayer:read` and sends it on authenticated user-facing-agent requests. The
+web integration may use a separately deployed CopilotKit adapter, but that
+adapter is not part of the product authorization model: it carries the user's
+MCP-audience token to the gateway on the user's behalf.
+
+```mermaid
+flowchart LR
+  classDef client fill:#075985,stroke:#7dd3fc,color:#fff
+  classDef auth fill:#92400e,stroke:#fcd34d,color:#fff
+  classDef gateway fill:#065f46,stroke:#6ee7b7,color:#fff
+  classDef service fill:#7c2d12,stroke:#fdba74,color:#fff
+
+  Web[Web user-facing agent]:::client
+  Custom[Customer agent<br/>Claude / Codex / Cursor]:::client
+  Auth0[Auth0<br/>login + OAuth token issuance]:::auth
+  AuthService[Auth Service<br/>JWT validation + membership<br/>workspace + capability projection]:::auth
+  Gateway[MCP Gateway<br/>tool routing + external policy]:::gateway
+  Registry[Registry API<br/>final workspace / System ABAC]:::service
+
+  Web -->|silent OAuth / PKCE<br/>MCP-audience user JWT| Auth0
+  Custom -->|OAuth Authorization Code + PKCE<br/>MCP-audience user JWT| Auth0
+  Web -->|user JWT<br/>MCP tools/list + tools/call| Gateway
+  Custom -->|user JWT<br/>MCP tools/list + tools/call| Gateway
+  Gateway -->|validate JWT + trusted context| AuthService
+  Gateway -->|internal API key + signed assertion<br/>subject + workspace + nonce| Registry
+```
+
+Auth0 owns login and token issuance. Auth Service validates the user JWT and
+projects trusted subject, membership, workspace, scope, and capability context.
+The MCP Gateway routes the authorized tool call but does not own authentication.
+It must never forward the original user JWT to Registry; Registry receives only
+the gateway's internal credential plus a signed subject/workspace assertion and
+enforces final resource ABAC.
 
 `VITE_AUTH0_CLIENT_ID` must identify the public browser SPA. Never use the Auth0 Management API/M2M client in browser configuration or enable that client for Passwordless Email.
 
