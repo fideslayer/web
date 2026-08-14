@@ -20,6 +20,8 @@ export const SETTINGS_TRANSLATIONS = {
       "Give the workspace a name. You can manage its systems after it is created.",
     "ui.settings.createError": "We could not create the workspace.",
     "ui.settings.archiveWorkspace": "Archive workspace",
+    "ui.settings.cannotArchiveOnlyWorkspace":
+      "Create another workspace before archiving this one.",
     "ui.settings.archiveError": "We could not archive the workspace.",
     "ui.settings.systemsTitle": "Systems and environments",
     "ui.settings.systemsDescription":
@@ -53,6 +55,8 @@ export const SETTINGS_TRANSLATIONS = {
       "कार्यस्थान को एक नाम दें। बनाने के बाद आप इसके सिस्टम प्रबंधित कर सकते हैं।",
     "ui.settings.createError": "हम कार्यस्थान नहीं बना सके।",
     "ui.settings.archiveWorkspace": "कार्यस्थान संग्रहित करें",
+    "ui.settings.cannotArchiveOnlyWorkspace":
+      "इसे संग्रहित करने से पहले एक और कार्यस्थान बनाएं।",
     "ui.settings.archiveError": "हम कार्यस्थान संग्रहित नहीं कर सके।",
     "ui.settings.systemsTitle": "सिस्टम और वातावरण",
     "ui.settings.systemsDescription":
@@ -85,6 +89,8 @@ export const SETTINGS_TRANSLATIONS = {
       "Asigna un nombre al workspace. Podrás gestionar sus sistemas después de crearlo.",
     "ui.settings.createError": "No pudimos crear el workspace.",
     "ui.settings.archiveWorkspace": "Archivar workspace",
+    "ui.settings.cannotArchiveOnlyWorkspace":
+      "Crea otro workspace antes de archivar este.",
     "ui.settings.archiveError": "No pudimos archivar el workspace.",
     "ui.settings.systemsTitle": "Sistemas y entornos",
     "ui.settings.systemsDescription":
@@ -118,6 +124,8 @@ export const SETTINGS_TRANSLATIONS = {
       "יש לתת לסביבת העבודה שם. לאחר היצירה אפשר לנהל את המערכות שלה.",
     "ui.settings.createError": "לא הצלחנו ליצור את סביבת העבודה.",
     "ui.settings.archiveWorkspace": "ארכוב סביבת עבודה",
+    "ui.settings.cannotArchiveOnlyWorkspace":
+      "יש ליצור סביבת עבודה נוספת לפני ארכוב זו.",
     "ui.settings.archiveError": "לא הצלחנו לארכב את סביבת העבודה.",
     "ui.settings.systemsTitle": "מערכות וסביבות",
     "ui.settings.systemsDescription":
