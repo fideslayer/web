@@ -153,7 +153,7 @@ export function ReleaseReview({
           >
             <div>
               <strong>{row.flowName}</strong>
-              <p>Skill: {row.skill}</p>
+              <p>{row.skill}</p>
             </div>
             <span className={`coverage-status ${row.outcome.toLowerCase()}`}>
               {row.outcome}
