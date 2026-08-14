@@ -83,14 +83,7 @@ export interface Flow {
   system_id?: string | null;
   workspace_id?: string | null;
   name: string;
-  site_url: string;
-  environments?: Record<string, FlowEnvironment>;
-  goal: string;
-  auth_hint?: string | null;
-  success_hint?: string | null;
-  report_template?: Record<string, unknown> | null;
-  agent_count?: number | null;
-  agent_roles?: string[] | null;
+  skill: string;
   created_at: string;
 }
 

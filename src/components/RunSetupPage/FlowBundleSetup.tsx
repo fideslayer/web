@@ -55,7 +55,7 @@ export function FlowBundleSetup({ flows, state, onChange }: Props) {
               />
               <span>
                 <strong>{flow.name}</strong>
-                <small>{flow.goal}</small>
+                <small>{flow.skill}</small>
               </span>
             </label>
           ))}

@@ -115,31 +115,11 @@ export function reportStatusCopy(state: ReportResultState) {
 }
 
 export function reportContext(flow: Flow | null, run: Run) {
-  const template = runReportTemplate(flow);
   return {
-    change: template?.change ?? fallbackRunChange(run),
-    environment:
-      template?.environment ??
-      run.environment_key ??
-      flow?.site_url ??
-      "Unknown environment",
-    goal: flow?.goal ?? "Unknown run goal",
+    change: fallbackRunChange(run),
+    environment: run.environment_key ?? "Unknown environment",
+    goal: flow?.skill ?? "Unknown flow skill",
   };
-}
-
-function runReportTemplate(flow: Flow | null) {
-  const template = flow?.report_template;
-  if (!template || template.mode !== "run_run") return null;
-  const change =
-    typeof template.change === "string" && template.change.trim()
-      ? template.change
-      : null;
-  const environment =
-    typeof template.environment === "string" && template.environment.trim()
-      ? template.environment
-      : null;
-  if (!change && !environment) return null;
-  return { change, environment };
 }
 
 function fallbackRunChange(_run: Run) {

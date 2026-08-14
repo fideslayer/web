@@ -22,7 +22,7 @@ export function FlowForm({
   const { t } = useTranslation();
   const createFlowMutation = useCreateFlowMutation();
   const [systemId, setSystemId] = useState("");
-  const [goal, setGoal] = useState("");
+  const [skill, setSkill] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -45,15 +45,11 @@ export function FlowForm({
     try {
       const flow = await createFlowMutation.mutateAsync({
         system_id: systemId,
-        name: nameFromPrompt(goal),
-        site_url: "",
-        goal,
+        name: nameFromPrompt(skill),
+        skill,
       });
-      setGoal("");
-      notifications.show({
-        color: "teal",
-        message: t("ui.flow.created"),
-      });
+      setSkill("");
+      notifications.show({ color: "teal", message: t("ui.flow.created") });
       await onCreated(flow);
     } catch (error_) {
       setError(error_ instanceof Error ? error_.message : String(error_));
@@ -63,20 +59,24 @@ export function FlowForm({
   }
 
   return (
-    <form
-      onSubmit={(event) => {
-        void submit(event);
-      }}
-    >
+    <form onSubmit={(event) => void submit(event)}>
       <h2>{t("ui.flow.new")}</h2>
+      <label htmlFor="flow-prompt">{t("ui.flow.skill")}</label>
+      <MarkdownEditor
+        ariaLabel={t("ui.flow.skill")}
+        id="flow-prompt"
+        minRows={6}
+        placeholder={t("ui.flow.skillPlaceholder")}
+        required
+        value={skill}
+        onChange={setSkill}
+      />
       <label htmlFor="flow-system">{t("ui.systemsOverview.system")}</label>
       <select
         id="flow-system"
         required
         value={systemId}
-        onChange={(event) => {
-          setSystemId(event.target.value);
-        }}
+        onChange={(event) => setSystemId(event.target.value)}
       >
         {systemRecords.map((system) => (
           <option key={system.id} value={system.id}>
@@ -87,18 +87,6 @@ export function FlowForm({
       {systemRecords.length === 0 ? (
         <p className="muted">{t("ui.systemsOverview.emptyDescription")}</p>
       ) : null}
-
-      <label htmlFor="flow-prompt">{t("ui.coverage.goal")}</label>
-      <MarkdownEditor
-        ariaLabel={t("ui.coverage.goal")}
-        id="flow-prompt"
-        placeholder={t("ui.flow.goalPlaceholder")}
-        value={goal}
-        required
-        minRows={6}
-        onChange={setGoal}
-      />
-
       {error ? (
         <div className="error" role="alert">
           {error}

@@ -8,15 +8,13 @@ import { useTranslation } from "../../../i18n";
 import { FidesButton } from "../../FidesButton/FidesButton";
 import { MarkdownEditor } from "../../MarkdownEditor/MarkdownEditor";
 
-type FlowGoalStepProperties = {
-  systemId: string;
-};
+type FlowGoalStepProperties = { systemId: string };
 
 export function FlowGoalStep({ systemId }: FlowGoalStepProperties) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const createFlowMutation = useCreateFlowMutation();
-  const [goal, setGoal] = useState("");
+  const [skill, setSkill] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -27,9 +25,8 @@ export function FlowGoalStep({ systemId }: FlowGoalStepProperties) {
     try {
       const flow = await createFlowMutation.mutateAsync({
         system_id: systemId,
-        name: nameFromPrompt(goal),
-        site_url: "",
-        goal,
+        name: nameFromPrompt(skill),
+        skill,
       });
       await navigateToSystemFlows(navigate, flow);
     } catch (error_) {
@@ -41,15 +38,15 @@ export function FlowGoalStep({ systemId }: FlowGoalStepProperties) {
 
   return (
     <form onSubmit={(event) => void submit(event)}>
-      <label htmlFor="flow-prompt">{t("ui.coverage.goal")}</label>
+      <label htmlFor="flow-prompt">{t("ui.flow.skill")}</label>
       <MarkdownEditor
-        ariaLabel={t("ui.coverage.goal")}
+        ariaLabel={t("ui.flow.skill")}
         id="flow-prompt"
-        placeholder={t("ui.flow.goalPlaceholder")}
-        required
         minRows={6}
-        value={goal}
-        onChange={setGoal}
+        placeholder={t("ui.flow.skillPlaceholder")}
+        required
+        value={skill}
+        onChange={setSkill}
       />
       {error ? (
         <div className="error" role="alert">
@@ -71,7 +68,6 @@ async function navigateToSystemFlows(
     flow.system_id ? APP_PATHS.systemFlows(flow.system_id) : APP_PATHS.home,
   );
 }
-
 function nameFromPrompt(prompt: string) {
   return prompt.trim().slice(0, 40);
 }

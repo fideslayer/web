@@ -55,7 +55,7 @@ export function coverageCounts(rows: ChangeCoverageRow[]) {
 }
 
 function deriveChangeCoverageState(flow: Flow, run: Run | null): CoverageState {
-  if (!flow.site_url.trim() || !flow.goal.trim()) return "blocked";
+  if (!flow.skill.trim()) return "blocked";
   if (!run) return "needs_run";
   if (run.status === "initializing" || run.status === "running")
     return "running";
@@ -95,8 +95,7 @@ function coverageReason(
   run: Run | null,
   state: CoverageState,
 ): TranslationMessage {
-  if (!flow.site_url.trim()) return { key: "ui.coverage.reasonMissingUrl" };
-  if (!flow.goal.trim()) return { key: "ui.coverage.reasonMissingGoal" };
+  if (!flow.skill.trim()) return { key: "ui.coverage.reasonMissingGoal" };
   if (!run) return { key: "ui.coverage.reasonNoRun" };
   if (state === "running") return { key: "ui.coverage.reasonRunning" };
   if (state === "accepted")
