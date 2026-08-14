@@ -1183,8 +1183,14 @@ test("release review summarizes a run set for the human decision owner", () => {
   const synthesisCard = read(
     "components/ReleaseReview/ReleaseSynthesisCard.tsx",
   );
+  const coverageList = read(
+    "components/ReleaseReview/ReleaseCoverageList.tsx",
+  );
+  const reviewSummary = read(
+    "components/ReleaseReview/ReleaseReviewSummary.tsx",
+  );
   const stories = read("components/ReleaseReview/ReleaseReview.stories.tsx");
-  const surface = `${releaseReview}\n${synthesisCard}\n${stories}`;
+  const surface = `${releaseReview}\n${synthesisCard}\n${coverageList}\n${reviewSummary}\n${stories}`;
   assert.match(
     paths,
     /releaseReview: "\/release-review"/,
