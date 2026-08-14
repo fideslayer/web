@@ -7,6 +7,7 @@ import { useAuthSession } from "../../auth/auth-session-context";
 import { LanguageToggle } from "../LanguageToggle/LanguageToggle";
 import { ThemeToggle } from "../ThemeToggle";
 import { DevModePreference } from "./DevModePreference";
+import { WorkspaceCreationLink } from "../../app/user-settings/workspace-creation-link";
 import "./settings-page.css";
 
 export function UserSettingsPage({
@@ -72,17 +73,7 @@ export function UserSettingsPage({
           {t("ui.tokenAccess.manage")}
         </Link>
       </div>
-      {authSession ? (
-        <div className="settings-card settings-link-card">
-          <div>
-            <h3>{t("ui.settings.createWorkspaceTitle")}</h3>
-            <p className="muted">{t("ui.settings.createWorkspaceDescription")}</p>
-          </div>
-          <Link className="use-in-run-link" to={APP_PATHS.newWorkspace(authSession.userId)}>
-            {t("ui.settings.createWorkspace")}
-          </Link>
-        </div>
-      ) : null}
+      <WorkspaceCreationLink authSession={authSession} />
       <div className="settings-card">
         <div>
           <h3>{t("app.settings.user.debugging.title")}</h3>

@@ -9,8 +9,12 @@ const read = (path) => readFileSync(join(root, "src", path), "utf8");
 test("workspace creation has a dedicated user-scoped route", () => {
   const paths = read("app/paths.ts");
   const router = read("app/router.tsx");
-  const userSettings = read("components/SettingsPage/UserSettingsPage.tsx");
-  const workspaceSettings = read("components/SettingsPage/WorkspaceLifecycleSection.tsx");
+  const workspaceCreationLink = read(
+    "app/user-settings/workspace-creation-link.tsx",
+  );
+  const workspaceSettings = read(
+    "components/SettingsPage/WorkspaceLifecycleSection.tsx",
+  );
   const page = read("app/[userId]/workspace/new/page.tsx");
 
   assert.match(
@@ -24,7 +28,7 @@ test("workspace creation has a dedicated user-scoped route", () => {
     "the router should expose the user-scoped workspace creation path",
   );
   assert.match(
-    userSettings,
+    workspaceCreationLink,
     /APP_PATHS\.newWorkspace\(authSession\.userId\)/,
     "user management should link to workspace creation for the signed-in user",
   );

@@ -23,9 +23,7 @@ export function NewWorkspacePage() {
       void navigate(APP_PATHS.settings);
     } catch (error_) {
       setError(
-        error_ instanceof Error
-          ? error_.message
-          : t("ui.settings.createError"),
+        error_ instanceof Error ? error_.message : t("ui.settings.createError"),
       );
     }
   }
