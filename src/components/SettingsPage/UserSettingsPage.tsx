@@ -72,6 +72,17 @@ export function UserSettingsPage({
           {t("ui.tokenAccess.manage")}
         </Link>
       </div>
+      {authSession ? (
+        <div className="settings-card settings-link-card">
+          <div>
+            <h3>{t("ui.settings.createWorkspaceTitle")}</h3>
+            <p className="muted">{t("ui.settings.createWorkspaceDescription")}</p>
+          </div>
+          <Link className="use-in-run-link" to={APP_PATHS.newWorkspace(authSession.userId)}>
+            {t("ui.settings.createWorkspace")}
+          </Link>
+        </div>
+      ) : null}
       <div className="settings-card">
         <div>
           <h3>{t("app.settings.user.debugging.title")}</h3>

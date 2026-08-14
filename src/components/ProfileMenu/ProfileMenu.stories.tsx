@@ -11,6 +11,7 @@ const meta = {
       <MemoryRouter>
         <AuthSessionProvider
           email="ofek@example.com"
+          userId="auth0|ofek"
           onDeleteAccount={async () => {}}
           onSignOut={() => {}}
         >

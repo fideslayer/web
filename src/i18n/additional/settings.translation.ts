@@ -11,6 +11,13 @@ export const SETTINGS_TRANSLATIONS = {
       "Create, select, rename, or archive the workspaces you manage.",
     "ui.settings.newWorkspaceName": "New workspace name",
     "ui.settings.createWorkspace": "Create workspace",
+    "ui.settings.createWorkspaceTitle": "Create a workspace",
+    "ui.settings.createWorkspaceDescription":
+      "Set up a new workspace from your user management page.",
+    "ui.settings.createWorkspacePageEyebrow": "Workspace setup",
+    "ui.settings.createWorkspacePageTitle": "Create a new workspace",
+    "ui.settings.createWorkspacePageDescription":
+      "Give the workspace a name. You can manage its systems after it is created.",
     "ui.settings.createError": "We could not create the workspace.",
     "ui.settings.archiveWorkspace": "Archive workspace",
     "ui.settings.archiveError": "We could not archive the workspace.",
@@ -37,6 +44,13 @@ export const SETTINGS_TRANSLATIONS = {
       "आप जिन कार्यस्थानों का प्रबंधन करते हैं उन्हें बनाएं, चुनें, नाम बदलें या संग्रहित करें।",
     "ui.settings.newWorkspaceName": "नए कार्यस्थान का नाम",
     "ui.settings.createWorkspace": "कार्यस्थान बनाएं",
+    "ui.settings.createWorkspaceTitle": "कार्यस्थान बनाएं",
+    "ui.settings.createWorkspaceDescription":
+      "अपने उपयोगकर्ता प्रबंधन पेज से नया कार्यस्थान सेट अप करें।",
+    "ui.settings.createWorkspacePageEyebrow": "कार्यस्थान सेटअप",
+    "ui.settings.createWorkspacePageTitle": "नया कार्यस्थान बनाएं",
+    "ui.settings.createWorkspacePageDescription":
+      "कार्यस्थान को एक नाम दें। बनाने के बाद आप इसके सिस्टम प्रबंधित कर सकते हैं।",
     "ui.settings.createError": "हम कार्यस्थान नहीं बना सके।",
     "ui.settings.archiveWorkspace": "कार्यस्थान संग्रहित करें",
     "ui.settings.archiveError": "हम कार्यस्थान संग्रहित नहीं कर सके।",
@@ -62,6 +76,13 @@ export const SETTINGS_TRANSLATIONS = {
       "Crea, selecciona, cambia el nombre o archiva los workspaces que gestionas.",
     "ui.settings.newWorkspaceName": "Nombre del nuevo workspace",
     "ui.settings.createWorkspace": "Crear workspace",
+    "ui.settings.createWorkspaceTitle": "Crear un workspace",
+    "ui.settings.createWorkspaceDescription":
+      "Configura un nuevo workspace desde la gestión de usuarios.",
+    "ui.settings.createWorkspacePageEyebrow": "Configuración del workspace",
+    "ui.settings.createWorkspacePageTitle": "Crear un nuevo workspace",
+    "ui.settings.createWorkspacePageDescription":
+      "Asigna un nombre al workspace. Podrás gestionar sus sistemas después de crearlo.",
     "ui.settings.createError": "No pudimos crear el workspace.",
     "ui.settings.archiveWorkspace": "Archivar workspace",
     "ui.settings.archiveError": "No pudimos archivar el workspace.",
@@ -88,6 +109,13 @@ export const SETTINGS_TRANSLATIONS = {
       "יצירה, בחירה, שינוי שם או ארכוב של סביבות העבודה שבניהולך.",
     "ui.settings.newWorkspaceName": "שם סביבת עבודה חדשה",
     "ui.settings.createWorkspace": "יצירת סביבת עבודה",
+    "ui.settings.createWorkspaceTitle": "יצירת סביבת עבודה",
+    "ui.settings.createWorkspaceDescription":
+      "הגדרת סביבת עבודה חדשה מדף ניהול המשתמש שלך.",
+    "ui.settings.createWorkspacePageEyebrow": "הגדרת סביבת עבודה",
+    "ui.settings.createWorkspacePageTitle": "יצירת סביבת עבודה חדשה",
+    "ui.settings.createWorkspacePageDescription":
+      "יש לתת לסביבת העבודה שם. לאחר היצירה אפשר לנהל את המערכות שלה.",
     "ui.settings.createError": "לא הצלחנו ליצור את סביבת העבודה.",
     "ui.settings.archiveWorkspace": "ארכוב סביבת עבודה",
     "ui.settings.archiveError": "לא הצלחנו לארכב את סביבת העבודה.",
