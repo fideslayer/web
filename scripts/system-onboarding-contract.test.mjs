@@ -14,7 +14,7 @@ test("System onboarding persists through Registry and explains owner-grant failu
   const workspaceApi = read("apiWorkspace.ts");
   const page = read("app/systems/new/page.tsx");
   const workspaceContext = read("auth/workspace-context.tsx");
-  const workspaceQueries = read("app/queries/workspaces.ts");
+  const workspaceQuery = read("app/queries/workspaces/useWorkspacesQuery.ts");
   const translations = read("i18n/workflow.translation.ts");
   const generatedRegistry = read("generated/registry.ts");
   const generatedAuthService = read("generated/auth-service.ts");
@@ -45,7 +45,7 @@ test("System onboarding persists through Registry and explains owner-grant failu
     "workspace choices must use the TanStack Query Workspace collection",
   );
   assert.match(
-    workspaceQueries,
+    workspaceQuery,
     /queryFn: listWorkspaces/,
     "workspace choices must come from the Auth Service Workspace collection",
   );

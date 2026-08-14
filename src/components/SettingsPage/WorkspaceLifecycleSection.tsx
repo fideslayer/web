@@ -1,10 +1,8 @@
 import { Alert, Button, Group, Stack, TextInput } from "@mantine/core";
 import { useState } from "react";
-import {
-  useArchiveWorkspaceMutation,
-  useCreateWorkspaceMutation,
-  useUpdateWorkspaceMutation,
-} from "../../app/queries/workspaces";
+import { useArchiveWorkspaceMutation } from "../../app/queries/workspaces/useArchiveWorkspaceMutation";
+import { useCreateWorkspaceMutation } from "../../app/queries/workspaces/useCreateWorkspaceMutation";
+import { useUpdateWorkspaceMutation } from "../../app/queries/workspaces/useUpdateWorkspaceMutation";
 import { useWorkspaceContext } from "../../auth/workspace-context";
 import { useTranslation, type TranslationKey } from "../../i18n";
 

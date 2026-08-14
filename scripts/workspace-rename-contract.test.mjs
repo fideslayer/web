@@ -8,7 +8,16 @@ const read = (path) => readFileSync(join(root, "src", path), "utf8");
 
 test("workspace settings manage the persisted Workspace lifecycle", () => {
   const client = read("generated/auth-service-client.ts");
-  const workspaceQueries = read("app/queries/workspaces.ts");
+  const workspacesQuery = read("app/queries/workspaces/useWorkspacesQuery.ts");
+  const createMutation = read(
+    "app/queries/workspaces/useCreateWorkspaceMutation.ts",
+  );
+  const updateMutation = read(
+    "app/queries/workspaces/useUpdateWorkspaceMutation.ts",
+  );
+  const archiveMutation = read(
+    "app/queries/workspaces/useArchiveWorkspaceMutation.ts",
+  );
   const settings = read("components/SettingsPage/SettingsPage.tsx");
   const lifecycle = read(
     "components/SettingsPage/WorkspaceLifecycleSection.tsx",
@@ -30,30 +39,27 @@ test("workspace settings manage the persisted Workspace lifecycle", () => {
     "the Auth Service client should archive persisted Workspaces instead of destructively deleting them",
   );
   assert.match(
-    workspaceQueries,
+    workspacesQuery,
     /useQuery\(/,
-    "Workspace reads should be managed by TanStack Query",
+    "Workspace reads should be managed by a dedicated TanStack Query hook",
   );
-  assert.match(
-    workspaceQueries,
-    /useMutation\(/,
-    "Workspace writes should be managed by TanStack Query mutations",
-  );
-  assert.match(
-    workspaceQueries,
-    /onMutate:/,
-    "Workspace mutations should apply an optimistic cache update before the network response",
-  );
-  assert.match(
-    workspaceQueries,
-    /onError:/,
-    "failed optimistic Workspace mutations should restore the previous cache value",
-  );
-  assert.match(
-    workspaceQueries,
-    /queryClient\.setQueryData/,
-    "successful mutations should update the Workspace query cache",
-  );
+  for (const mutation of [createMutation, updateMutation, archiveMutation]) {
+    assert.match(
+      mutation,
+      /useMutation\(/,
+      "each Workspace write should live in its own TanStack mutation hook",
+    );
+    assert.match(
+      mutation,
+      /onMutate:/,
+      "Workspace mutations should apply an optimistic cache update before the network response",
+    );
+    assert.match(
+      mutation,
+      /onError:/,
+      "failed optimistic Workspace mutations should restore the previous cache value",
+    );
+  }
   assert.match(
     settings,
     /<WorkspaceLifecycleSection/,

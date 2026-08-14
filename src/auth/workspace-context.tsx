@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
-import { useWorkspacesQuery } from "../app/queries/workspaces";
+import { useWorkspacesQuery } from "../app/queries/workspaces/useWorkspacesQuery";
 import type { components } from "../generated/auth-service";
 
 type Workspace = components["schemas"]["Workspace"];
