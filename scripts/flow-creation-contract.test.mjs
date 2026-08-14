@@ -31,10 +31,7 @@ test("Flow creation is only available from a Workspace and System scoped route",
     /import \{ workspaceRoutes \} from "\.\/workspaces\/\[workspaceId\]\/router"/,
   );
   assert.match(workspaceRouter, /path: "workspaces\/:workspaceId"/);
-  assert.match(
-    workspaceRouter,
-    /path: "systems\/:systemId\/flow\/new"/,
-  );
+  assert.match(workspaceRouter, /path: "systems\/:systemId\/flow\/new"/);
   assert.doesNotMatch(router, /path: "flows\/new/);
   assert.match(
     navbarControls,
