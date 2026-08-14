@@ -8,7 +8,7 @@ const read = (path) => readFileSync(join(root, "src", path), "utf8");
 
 test("workspace settings manage the persisted Workspace lifecycle", () => {
   const client = read("generated/auth-service-client.ts");
-  const context = read("auth/workspace-context.tsx");
+  const workspaceQueries = read("app/queries/workspaces.ts");
   const settings = read("components/SettingsPage/SettingsPage.tsx");
   const lifecycle = read(
     "components/SettingsPage/WorkspaceLifecycleSection.tsx",
@@ -30,14 +30,19 @@ test("workspace settings manage the persisted Workspace lifecycle", () => {
     "the Auth Service client should archive persisted Workspaces instead of destructively deleting them",
   );
   assert.match(
-    context,
-    /addWorkspace: \(workspace: Workspace\) => void/,
-    "Workspace context should immediately include a newly created Workspace",
+    workspaceQueries,
+    /useQuery\(/,
+    "Workspace reads should be managed by TanStack Query",
   );
   assert.match(
-    context,
-    /removeWorkspace: \(workspaceId: string\) => void/,
-    "Workspace context should remove an archived Workspace and select a remaining Workspace",
+    workspaceQueries,
+    /useMutation\(/,
+    "Workspace writes should be managed by TanStack Query mutations",
+  );
+  assert.match(
+    workspaceQueries,
+    /queryClient\.setQueryData/,
+    "successful mutations should update the Workspace query cache",
   );
   assert.match(
     settings,
@@ -46,18 +51,18 @@ test("workspace settings manage the persisted Workspace lifecycle", () => {
   );
   assert.match(
     lifecycle,
-    /createPersistedWorkspace\(/,
-    "settings should create Workspaces through the persisted Auth Service contract",
+    /useCreateWorkspaceMutation/,
+    "settings should create Workspaces through a TanStack mutation",
   );
   assert.match(
     lifecycle,
-    /updatePersistedWorkspace\(/,
-    "settings should rename Workspaces through the persisted Auth Service contract",
+    /useUpdateWorkspaceMutation/,
+    "settings should rename Workspaces through a TanStack mutation",
   );
   assert.match(
     lifecycle,
-    /archivePersistedWorkspace\(/,
-    "settings should archive Workspaces through the persisted Auth Service contract",
+    /useArchiveWorkspaceMutation/,
+    "settings should archive Workspaces through a TanStack mutation",
   );
   assert.match(
     lifecycle,

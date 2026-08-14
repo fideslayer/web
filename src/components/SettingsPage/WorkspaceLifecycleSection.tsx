@@ -1,23 +1,20 @@
 import { Alert, Button, Group, Stack, TextInput } from "@mantine/core";
 import { useState } from "react";
 import {
-  archiveWorkspace as archivePersistedWorkspace,
-  createWorkspace as createPersistedWorkspace,
-  updateWorkspace as updatePersistedWorkspace,
-} from "../../generated/auth-service-client";
+  useArchiveWorkspaceMutation,
+  useCreateWorkspaceMutation,
+  useUpdateWorkspaceMutation,
+} from "../../app/queries/workspaces";
 import { useWorkspaceContext } from "../../auth/workspace-context";
 import { useTranslation, type TranslationKey } from "../../i18n";
 
 export function WorkspaceLifecycleSection() {
   const { t } = useTranslation();
-  const {
-    addWorkspace,
-    removeWorkspace,
-    selectedWorkspaceId,
-    setSelectedWorkspaceId,
-    updateWorkspace,
-    workspaces,
-  } = useWorkspaceContext();
+  const { selectedWorkspaceId, setSelectedWorkspaceId, workspaces } =
+    useWorkspaceContext();
+  const createWorkspace = useCreateWorkspaceMutation();
+  const updateWorkspace = useUpdateWorkspaceMutation();
+  const archiveWorkspace = useArchiveWorkspaceMutation();
   const workspace = workspaces.find(({ id }) => id === selectedWorkspaceId);
   const [name, setName] = useState(workspace?.name ?? "");
   const [newWorkspaceName, setNewWorkspaceName] = useState("");
@@ -69,9 +66,10 @@ export function WorkspaceLifecycleSection() {
               loading={isSaving}
               onClick={() =>
                 void run(async () => {
-                  addWorkspace(
-                    await createPersistedWorkspace(newWorkspaceName.trim()),
+                  const workspace = await createWorkspace.mutateAsync(
+                    newWorkspaceName.trim(),
                   );
+                  setSelectedWorkspaceId(workspace.id);
                   setNewWorkspaceName("");
                 }, "ui.settings.createError")
               }
@@ -101,16 +99,12 @@ export function WorkspaceLifecycleSection() {
                   disabled={!name.trim() || name.trim() === workspace.name}
                   loading={isSaving}
                   onClick={() =>
-                    void run(
-                      async () =>
-                        updateWorkspace(
-                          await updatePersistedWorkspace(
-                            workspace.id,
-                            name.trim(),
-                          ),
-                        ),
-                      "ui.settings.renameError",
-                    )
+                    void run(async () => {
+                      await updateWorkspace.mutateAsync({
+                        workspaceId: workspace.id,
+                        name: name.trim(),
+                      });
+                    }, "ui.settings.renameError")
                   }
                 >
                   {t("ui.settings.saveWorkspaceName")}
@@ -121,8 +115,7 @@ export function WorkspaceLifecycleSection() {
                   variant="light"
                   onClick={() =>
                     void run(async () => {
-                      await archivePersistedWorkspace(workspace.id);
-                      removeWorkspace(workspace.id);
+                      await archiveWorkspace.mutateAsync(workspace.id);
                     }, "ui.settings.archiveError")
                   }
                 >

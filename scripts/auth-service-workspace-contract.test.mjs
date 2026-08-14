@@ -16,6 +16,7 @@ test("workspace selection uses the generated Auth Service Workspace contract", (
   const contract = read("generated/auth-service.ts");
   const client = read("generated/auth-service-client.ts");
   const context = read("auth/workspace-context.tsx");
+  const queries = read("app/queries/workspaces.ts");
 
   assert.match(
     contract,
@@ -39,13 +40,13 @@ test("workspace selection uses the generated Auth Service Workspace contract", (
   );
   assert.match(
     context,
-    /getAccessToken\(\)\.then\(listWorkspaces\)/,
-    "workspace loading should obtain the authenticated token before listing workspaces",
+    /useWorkspacesQuery/,
+    "workspace state should delegate server data to the TanStack Query boundary",
   );
   assert.match(
-    context,
-    /listWorkspaces\(\)/,
-    "workspace state should come from the server-backed Workspace collection",
+    queries,
+    /queryFn: listWorkspaces/,
+    "workspace loading should list authenticated Workspaces through the Auth Service client",
   );
   assert.doesNotMatch(
     context,
