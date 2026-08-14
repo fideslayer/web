@@ -30,8 +30,18 @@ test("System creation uses a TanStack mutation and refreshes the systems cache",
   );
   assert.match(
     createSystemQueries,
-    /existingSystem\?\.id[\s\S]*?alreadyExisted: true/,
-    "an already available System should be returned as a successful idempotent result",
+    /const canonicalDisplayName = name\.trim\(\)\.toLowerCase\(\);[\s\S]*?system\.name\.trim\(\)\.toLowerCase\(\) === canonicalDisplayName/,
+    "System creation should reuse a System when its canonical display name already exists in the selected workspace",
+  );
+  assert.doesNotMatch(
+    createSystemQueries,
+    /system\.id === name\.trim\(\)\.toLowerCase\(\)/,
+    "System creation must not derive or compare an identifier from the display name",
+  );
+  assert.match(
+    createSystemQueries,
+    /existingSystem\?\.id[\s\S]*?systemId: existingSystem\.id/,
+    "an idempotent result should preserve the existing System's stable returned identifier",
   );
   assert.match(
     createSystemQueries,

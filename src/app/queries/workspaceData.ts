@@ -54,9 +54,10 @@ export function useCreateSystemMutation() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async ({ name, workspaceId }: SystemCreateInput) => {
+      const canonicalDisplayName = name.trim().toLowerCase();
       const existingSystem = (await workspaceApi.listSystems(workspaceId)).find(
         (system) =>
-          system.id === name.trim().toLowerCase().replaceAll(" ", "-"),
+          system.name.trim().toLowerCase() === canonicalDisplayName,
       );
       if (existingSystem?.id) {
         return { alreadyExisted: true, systemId: existingSystem.id };
