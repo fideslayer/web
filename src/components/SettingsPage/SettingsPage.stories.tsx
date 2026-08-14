@@ -20,6 +20,14 @@ const meta = {
             name: "Development",
             updated_at: "",
           },
+          {
+            archived_at: null,
+            created_at: "",
+            created_by: "storybook",
+            id: "production",
+            name: "Production",
+            updated_at: "",
+          },
         ]}
       >
         <Story />

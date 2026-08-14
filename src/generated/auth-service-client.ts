@@ -38,6 +38,16 @@ export async function listWorkspaces() {
   return data;
 }
 
+export async function createWorkspace(name: string) {
+  const { data, error } = await authServiceClient.POST("/v1/workspaces", {
+    body: { name },
+  });
+  if (error || !data) {
+    throw new Error("Unable to create the workspace.");
+  }
+  return data;
+}
+
 export async function updateWorkspace(workspaceId: string, name: string) {
   const { data, error } = await authServiceClient.PATCH(
     "/v1/workspaces/{workspace_id}",
@@ -48,6 +58,17 @@ export async function updateWorkspace(workspaceId: string, name: string) {
   );
   if (error || !data) {
     throw new Error("Unable to update the workspace name.");
+  }
+  return data;
+}
+
+export async function archiveWorkspace(workspaceId: string) {
+  const { data, error } = await authServiceClient.POST(
+    "/v1/workspaces/{workspace_id}/archive",
+    { params: { path: { workspace_id: workspaceId } } },
+  );
+  if (error || !data) {
+    throw new Error("Unable to archive the workspace.");
   }
   return data;
 }
