@@ -10,7 +10,7 @@ test("the app shell exposes a server-backed Workspace switcher", () => {
   const switcherPath = join(root, "src/components/WorkspaceSwitcher/WorkspaceSwitcher.tsx");
   assert.equal(existsSync(switcherPath), true, "a Workspace switcher should be available in the app shell");
 
-  const shell = read("app/layout.tsx");
+  const shell = read("app/NavbarControls.tsx");
   const switcher = read("components/WorkspaceSwitcher/WorkspaceSwitcher.tsx");
 
   assert.match(shell, /<WorkspaceSwitcher/, "the authenticated shell should render the switcher");

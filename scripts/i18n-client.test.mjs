@@ -19,6 +19,7 @@ function assertFile(path) {
 
 test("profile menu in the upper right owns settings navigation", () => {
   const layout = read("app/layout.tsx");
+  const navbarControls = read("app/NavbarControls.tsx");
   const shellStyles = read("app-shell.css");
   const shellLayoutStyles = read("app-shell.part-1.css");
   const profileMenuStyles = read("app-shell.part-2.css");
@@ -39,7 +40,7 @@ ${profileMenu}`;
     "app shell should render a top navigation bar",
   );
   assert.match(
-    layout,
+    navbarControls,
     /<ProfileMenu\s*\/>/,
     "navbar should render the profile menu",
   );
