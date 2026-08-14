@@ -1,0 +1,144 @@
+import type {
+  Evidence,
+  Flow,
+  ManagerContainerSnapshot,
+  ManagerRuntimeArtifact,
+  Validation,
+  Run,
+} from "../apiTypes";
+import { adapterStatus } from "./adapterData";
+import { artifactManifest } from "./artifactManifestData";
+import { readyArtifactSummary } from "./artifactSummaries";
+import { comparison } from "./comparisonData";
+import { parallelism, parentReview } from "./parallelData";
+import { runTimeline, traceArtifact, traceStatus } from "./traceData";
+import { readyRunProgress } from "./runProgressData";
+
+export { runtimeFailure } from "./runtimeData";
+
+export const flows: Flow[] = [
+  {
+    id: "flow-checkout",
+    system_id: "Marketing website",
+    name: "Checkout smoke",
+    skill: "Add an item to the cart and complete checkout with the test card.",
+    created_at: "2026-07-26T09:00:00Z",
+  },
+  {
+    id: "flow-login",
+    system_id: "Marketing website",
+    name: "Login smoke",
+    skill: "Sign in and reach the dashboard.",
+    created_at: "2026-07-26T09:05:00Z",
+  },
+];
+export const runs: Run[] = [
+  {
+    id: "run-running",
+    flow_id: "flow-checkout",
+    status: "running",
+    confidence: 0.72,
+    agent_result: null,
+    agent_summary: null,
+    report: null,
+    report_answers: null,
+    blocked_bucket: null,
+    review_decision: null,
+    review_note: null,
+    created_at: "2026-07-26T09:10:00Z",
+    finished_at: null,
+    reviewed_at: null,
+    archived_at: null,
+  },
+  {
+    id: "run-done",
+    flow_id: "flow-login",
+    status: "done",
+    confidence: 0.96,
+    agent_result: 0.93,
+    agent_summary:
+      "The login flow reached the dashboard and loaded account data.",
+    report:
+      "final reason: completed\ncontainer fideslayer-run-done (fideslayer-agent:login-smoke)\nstatus: exited\ncommand: fideslayer-agent:login-smoke\nexit code: 0",
+    report_answers: {
+      login_works: {
+        value: true,
+        confidence: 0.93,
+        evidence_refs: ["screenshot:dashboard"],
+      },
+    },
+    blocked_bucket: null,
+    review_decision: "pass",
+    review_note: "Looks good for release.",
+    created_at: "2026-07-26T09:15:00Z",
+    finished_at: "2026-07-26T09:18:00Z",
+    reviewed_at: "2026-07-26T09:20:00Z",
+    archived_at: null,
+  },
+  {
+    id: "run-blocked",
+    flow_id: "flow-checkout",
+    status: "blocked",
+    confidence: 0.41,
+    agent_result: 0.22,
+    agent_summary:
+      "Checkout could not continue after payment validation failed.",
+    report:
+      "The payment form returned a validation error after submitting the test card.",
+    report_answers: {
+      checkout_reaches_payment: {
+        value: false,
+        confidence: 0.22,
+        evidence_refs: ["log:payment-validation"],
+      },
+    },
+    blocked_bucket: "product_bug",
+    review_decision: null,
+    review_note: null,
+    created_at: "2026-07-26T09:25:00Z",
+    finished_at: "2026-07-26T09:29:00Z",
+    reviewed_at: null,
+    archived_at: "2026-07-26T10:00:00Z",
+  },
+];
+export const validations: Validation[] = [
+  {
+    id: "validation-preview-1",
+    change_context: { kind: "manual", summary: "Checkout release candidate" },
+    environment_key: "staging",
+    flow_ids: ["flow-checkout", "flow-login"],
+    report_ids: ["report-checkout"],
+    run_ids: ["run-running", "run-done"],
+    status: "running",
+    synthesis: {
+      summary:
+        "Agent synthesis prepared a full Validation Report from 2 Flow Run reports across 2 selected flows.",
+      run_report_count: 2,
+      flow_count: 2,
+      conclusions: [
+        "run-done: Login flow reached the dashboard and loaded account data.",
+      ],
+      blockers: [],
+      gaps: ["run-running: missing Flow Run report evidence"],
+      open_questions: ["What evidence is still needed for run-running?"],
+      evidence_matrix: [
+        {
+          flow_id: "flow-login",
+          run_id: "run-done",
+          requirement: "dashboard screenshot",
+          status: "satisfied",
+          evidence_refs: ["screenshot:dashboard"],
+        },
+        {
+          flow_id: "flow-checkout",
+          run_id: "run-running",
+          requirement: "receipt screenshot",
+          status: "missing",
+          evidence_refs: [],
+        },
+      ],
+    },
+    created_at: "2026-07-26T09:09:00Z",
+    updated_at: "2026-07-26T09:20:00Z",
+  },
+];

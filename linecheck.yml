@@ -18,8 +18,6 @@ exclude:
   - "src/api.ts"
   - "src/apiTypes.ts"
   - "src/components/ReportSurface/reportResult.ts"
-  - "src/components/ReleaseReview/ReleaseReview.tsx"
-  - "src/stories/sampleData.ts"
   - "dist/**"
   - "storybook-static/**"
   - "src/generated/**"
