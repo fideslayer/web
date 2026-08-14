@@ -29,6 +29,9 @@ export function HomePage() {
   const runs = runsQuery.data ?? [];
 
   const activeSystemId = systemId ?? selectedSystemId;
+  const activeSystem = systemsQuery.systems.find(
+    (system) => system.id === activeSystemId,
+  );
   const systemCards = systemCardsForEnvironments(
     systemsQuery.systems,
     systemsQuery.environments,
@@ -71,7 +74,9 @@ export function HomePage() {
     <section className="system-home" aria-labelledby="system-home-title">
       <div className="page-header">
         <p className="eyebrow">{t("ui.home.selectedSystem")}</p>
-        <h2 id="system-home-title">{activeSystemId}</h2>
+        <h2 id="system-home-title">
+          {activeSystem?.name ?? t("ui.home.selectedSystem")}
+        </h2>
         <p className="muted">{t("ui.home.selectedSystemDescription")}</p>
       </div>
       <ChangeCoverageBoard
