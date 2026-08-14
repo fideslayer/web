@@ -6,7 +6,9 @@ import type { components } from "../generated/auth-service";
 type Workspace = components["schemas"]["Workspace"];
 
 type WorkspaceContextValue = {
+  addWorkspace: (workspace: Workspace) => void;
   isLoading: boolean;
+  removeWorkspace: (workspaceId: string) => void;
   selectedWorkspaceId: string | null;
   setSelectedWorkspaceId: (workspaceId: string) => void;
   updateWorkspace: (workspace: Workspace) => void;
@@ -91,7 +93,22 @@ export function WorkspaceContextProvider({
 
   const value = useMemo<WorkspaceContextValue>(
     () => ({
+      addWorkspace: (workspace) => {
+        setWorkspaces((current) => [...current, workspace]);
+        setSelectedWorkspaceId(workspace.id);
+      },
       isLoading,
+      removeWorkspace: (workspaceId) => {
+        setWorkspaces((current) => {
+          const next = current.filter(
+            (workspace) => workspace.id !== workspaceId,
+          );
+          setSelectedWorkspaceId((selected) =>
+            selected === workspaceId ? (next[0]?.id ?? null) : selected,
+          );
+          return next;
+        });
+      },
       selectedWorkspaceId,
       setSelectedWorkspaceId: (workspaceId) => {
         if (workspaceIds.includes(workspaceId)) {

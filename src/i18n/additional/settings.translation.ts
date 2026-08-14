@@ -6,6 +6,14 @@ export const SETTINGS_TRANSLATIONS = {
     "ui.settings.workspaceTitle": "Workspace preferences",
     "ui.settings.workspaceDescription":
       "Manage shared workspace configuration separately from user preferences.",
+    "ui.settings.workspaceListTitle": "Your workspaces",
+    "ui.settings.workspaceListDescription":
+      "Create, select, rename, or archive the workspaces you manage.",
+    "ui.settings.newWorkspaceName": "New workspace name",
+    "ui.settings.createWorkspace": "Create workspace",
+    "ui.settings.createError": "We could not create the workspace.",
+    "ui.settings.archiveWorkspace": "Archive workspace",
+    "ui.settings.archiveError": "We could not archive the workspace.",
     "ui.settings.systemsTitle": "Systems and environments",
     "ui.settings.systemsDescription":
       "Shared system targets, environment prompts, and runtime choices used by every run.",
@@ -24,6 +32,14 @@ export const SETTINGS_TRANSLATIONS = {
     "ui.settings.workspaceTitle": "कार्यस्थल प्राथमिकताएँ",
     "ui.settings.workspaceDescription":
       "साझा कार्यस्थान कॉन्फ़िगरेशन को उपयोगकर्ता प्राथमिकताओं से अलग प्रबंधित करें।",
+    "ui.settings.workspaceListTitle": "आपके कार्यस्थान",
+    "ui.settings.workspaceListDescription":
+      "आप जिन कार्यस्थानों का प्रबंधन करते हैं उन्हें बनाएं, चुनें, नाम बदलें या संग्रहित करें।",
+    "ui.settings.newWorkspaceName": "नए कार्यस्थान का नाम",
+    "ui.settings.createWorkspace": "कार्यस्थान बनाएं",
+    "ui.settings.createError": "हम कार्यस्थान नहीं बना सके।",
+    "ui.settings.archiveWorkspace": "कार्यस्थान संग्रहित करें",
+    "ui.settings.archiveError": "हम कार्यस्थान संग्रहित नहीं कर सके।",
     "ui.settings.systemsTitle": "सिस्टम और वातावरण",
     "ui.settings.systemsDescription":
       "साझा सिस्टम लक्ष्य, पर्यावरण संकेत, और प्रत्येक रन द्वारा उपयोग किए जाने वाले रनटाइम विकल्प।",
@@ -41,6 +57,14 @@ export const SETTINGS_TRANSLATIONS = {
     "ui.settings.workspaceTitle": "Preferencias del workspace",
     "ui.settings.workspaceDescription":
       "Gestiona la configuración compartida del workspace por separado de las preferencias de usuario.",
+    "ui.settings.workspaceListTitle": "Tus workspaces",
+    "ui.settings.workspaceListDescription":
+      "Crea, selecciona, cambia el nombre o archiva los workspaces que gestionas.",
+    "ui.settings.newWorkspaceName": "Nombre del nuevo workspace",
+    "ui.settings.createWorkspace": "Crear workspace",
+    "ui.settings.createError": "No pudimos crear el workspace.",
+    "ui.settings.archiveWorkspace": "Archivar workspace",
+    "ui.settings.archiveError": "No pudimos archivar el workspace.",
     "ui.settings.systemsTitle": "Sistemas y entornos",
     "ui.settings.systemsDescription":
       "Objetivos de sistema compartidos, prompts de entorno y opciones de runtime usadas por cada ejecución.",
@@ -59,6 +83,14 @@ export const SETTINGS_TRANSLATIONS = {
     "ui.settings.workspaceTitle": "העדפות סביבת העבודה",
     "ui.settings.workspaceDescription":
       "ניהול הגדרות משותפות של סביבת העבודה בנפרד מהעדפות המשתמש.",
+    "ui.settings.workspaceListTitle": "סביבות העבודה שלך",
+    "ui.settings.workspaceListDescription":
+      "יצירה, בחירה, שינוי שם או ארכוב של סביבות העבודה שבניהולך.",
+    "ui.settings.newWorkspaceName": "שם סביבת עבודה חדשה",
+    "ui.settings.createWorkspace": "יצירת סביבת עבודה",
+    "ui.settings.createError": "לא הצלחנו ליצור את סביבת העבודה.",
+    "ui.settings.archiveWorkspace": "ארכוב סביבת עבודה",
+    "ui.settings.archiveError": "לא הצלחנו לארכב את סביבת העבודה.",
     "ui.settings.systemsTitle": "מערכות וסביבות",
     "ui.settings.systemsDescription":
       "יעדי מערכת משותפים, הנחיות סביבה ואפשרויות runtime המשמשים כל הרצה.",
