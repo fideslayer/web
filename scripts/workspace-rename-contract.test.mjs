@@ -41,6 +41,16 @@ test("workspace settings manage the persisted Workspace lifecycle", () => {
   );
   assert.match(
     workspaceQueries,
+    /onMutate:/,
+    "Workspace mutations should apply an optimistic cache update before the network response",
+  );
+  assert.match(
+    workspaceQueries,
+    /onError:/,
+    "failed optimistic Workspace mutations should restore the previous cache value",
+  );
+  assert.match(
+    workspaceQueries,
     /queryClient\.setQueryData/,
     "successful mutations should update the Workspace query cache",
   );
