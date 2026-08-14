@@ -15,7 +15,7 @@ export function FlowGoalStep({ systemId }: FlowGoalStepProperties) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const createFlowMutation = useCreateFlowMutation();
-  const [goal, setGoal] = useState("");
+  const [skill, setSkill] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -26,9 +26,8 @@ export function FlowGoalStep({ systemId }: FlowGoalStepProperties) {
     try {
       const flow = await createFlowMutation.mutateAsync({
         system_id: systemId,
-        name: nameFromPrompt(goal),
-        site_url: "",
-        goal,
+        name: nameFromPrompt(skill),
+        skill,
       });
       await navigateToSystemFlows(navigate, flow);
     } catch (error_) {
@@ -40,14 +39,14 @@ export function FlowGoalStep({ systemId }: FlowGoalStepProperties) {
 
   return (
     <form onSubmit={(event) => void submit(event)}>
-      <label htmlFor="flow-prompt">{t("ui.coverage.goal")}</label>
+      <label htmlFor="flow-prompt">{t("ui.flow.skill")}</label>
       <textarea
         id="flow-prompt"
-        placeholder={t("ui.flow.goalPlaceholder")}
+        placeholder={t("ui.flow.skillPlaceholder")}
         required
         rows={6}
-        value={goal}
-        onChange={(event) => setGoal(event.target.value)}
+        value={skill}
+        onChange={(event) => setSkill(event.target.value)}
       />
       {error ? (
         <div className="error" role="alert">

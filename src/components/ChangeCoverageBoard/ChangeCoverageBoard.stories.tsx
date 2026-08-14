@@ -11,11 +11,11 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const missingEnvironmentFlow: Flow = {
+const missingSkillFlow: Flow = {
   ...flows[0],
   id: "flow-missing-env",
   name: "Billing preview",
-  site_url: "",
+  skill: "",
 };
 
 const staleFlow: Flow = {
@@ -36,7 +36,7 @@ const staleRun: Run = {
 
 export const MixedCoverage: Story = {
   args: {
-    flows: [...flows, missingEnvironmentFlow, staleFlow],
+    flows: [...flows, missingSkillFlow, staleFlow],
     runs: [...runs, staleRun],
     onOpenRun: () => undefined,
     onStartRun: () => undefined,

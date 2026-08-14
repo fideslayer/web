@@ -1154,22 +1154,17 @@ test("validation setup keeps Flow auth configuration out of the System step", ()
     "System receipt context should not expose the Environment startup prompt",
   );
 });
-test("run result context uses run setup receipt metadata", () => {
+test("run result context uses Run-owned target metadata and the Flow skill", () => {
   const result = read("components/ReportSurface/reportResult.ts");
   assert.match(
     result,
-    /runReportTemplate\(flow\)/,
-    "result context should inspect the flow report template",
+    /flow\?\.skill/,
+    "result context should surface the reusable Flow skill",
   );
   assert.match(
     result,
-    /template\.change/,
-    "result context should surface the setup change context",
-  );
-  assert.match(
-    result,
-    /template\.environment/,
-    "result context should surface the selected system environment receipt",
+    /fallbackRunChange\(run\)/,
+    "result context should derive change context from the Run",
   );
   assert.match(
     result,

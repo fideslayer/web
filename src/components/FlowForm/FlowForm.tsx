@@ -21,7 +21,7 @@ export function FlowForm({
   const { t } = useTranslation();
   const createFlowMutation = useCreateFlowMutation();
   const [systemId, setSystemId] = useState("");
-  const [goal, setGoal] = useState("");
+  const [skill, setSkill] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -44,11 +44,10 @@ export function FlowForm({
     try {
       const flow = await createFlowMutation.mutateAsync({
         system_id: systemId,
-        name: nameFromPrompt(goal),
-        site_url: "",
-        goal,
+        name: nameFromPrompt(skill),
+        skill,
       });
-      setGoal("");
+      setSkill("");
       notifications.show({
         color: "teal",
         message: t("ui.flow.created"),
@@ -87,15 +86,15 @@ export function FlowForm({
         <p className="muted">{t("ui.systemsOverview.emptyDescription")}</p>
       ) : null}
 
-      <label htmlFor="flow-prompt">{t("ui.coverage.goal")}</label>
+      <label htmlFor="flow-prompt">{t("ui.flow.skill")}</label>
       <textarea
         id="flow-prompt"
-        placeholder={t("ui.flow.goalPlaceholder")}
-        value={goal}
+        placeholder={t("ui.flow.skillPlaceholder")}
+        value={skill}
         required
         rows={6}
         onChange={(event) => {
-          setGoal(event.target.value);
+          setSkill(event.target.value);
         }}
       />
 
