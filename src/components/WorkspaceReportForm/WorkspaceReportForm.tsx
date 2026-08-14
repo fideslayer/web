@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { WorkspaceReport } from "../../api";
 import { useTranslation } from "../../i18n";
 import { FidesButton } from "../FidesButton/FidesButton";
+import { MarkdownEditor } from "../MarkdownEditor/MarkdownEditor";
 import { ReportTemplateEditor } from "../ReportTemplateEditor/ReportTemplateEditor";
 import "./workspace-report-form.css";
 import {
@@ -70,10 +71,11 @@ export function WorkspaceReportForm({
       </label>
       <label>
         <span>{t("ui.workspaceReports.form.description")}</span>
-        <textarea
-          rows={3}
+        <MarkdownEditor
+          ariaLabel={t("ui.workspaceReports.form.description")}
+          minRows={3}
           value={description}
-          onChange={(event) => setDescription(event.target.value)}
+          onChange={setDescription}
         />
       </label>
       <section className="workspace-report-template">

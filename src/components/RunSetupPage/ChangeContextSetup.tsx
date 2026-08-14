@@ -3,6 +3,7 @@ import type { RunSetupState } from "./runSetup";
 import { Select } from "@mantine/core";
 import { HelpLabel } from "./SetupHelp";
 import { useTranslation } from "../../i18n";
+import { MarkdownEditor } from "../MarkdownEditor/MarkdownEditor";
 
 const CHANGE_KINDS = [
   "manual_check",
@@ -65,11 +66,12 @@ export function ChangeContextSetup({ state, onChange }: Props) {
         <HelpLabel help="Short context for the agent and reviewer. Use it to explain why this Validation exists and what unusual behavior or risk the Report should pay attention to.">
           {t("wf.setup.summary")}
         </HelpLabel>
-        <textarea
+        <MarkdownEditor
+          ariaLabel={t("wf.setup.summary")}
           placeholder={t("wf.setup.summary")}
-          rows={3}
+          minRows={3}
           value={state.changeSummary}
-          onChange={(event) => onChange({ changeSummary: event.target.value })}
+          onChange={(changeSummary) => onChange({ changeSummary })}
         />
       </label>
     </section>
