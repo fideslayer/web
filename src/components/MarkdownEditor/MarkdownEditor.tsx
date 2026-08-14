@@ -32,6 +32,8 @@ export function MarkdownEditor({
     editorProps: {
       attributes: {
         "aria-label": ariaLabel,
+        "aria-multiline": "true",
+        role: "textbox",
         "data-testid": "markdown-editor-content",
       },
     },
