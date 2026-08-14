@@ -6,6 +6,7 @@ import type { Flow } from "../../api";
 import { useTranslation } from "../../i18n";
 import type { SystemRecord } from "../../systems";
 import { FidesButton } from "../FidesButton/FidesButton";
+import { MarkdownEditor } from "../MarkdownEditor/MarkdownEditor";
 
 type FlowFormProperties = {
   onCreated: (flow: Flow) => Promise<void> | void;
@@ -48,10 +49,7 @@ export function FlowForm({
         skill,
       });
       setSkill("");
-      notifications.show({
-        color: "teal",
-        message: t("ui.flow.created"),
-      });
+      notifications.show({ color: "teal", message: t("ui.flow.created") });
       await onCreated(flow);
     } catch (error_) {
       setError(error_ instanceof Error ? error_.message : String(error_));
@@ -61,20 +59,24 @@ export function FlowForm({
   }
 
   return (
-    <form
-      onSubmit={(event) => {
-        void submit(event);
-      }}
-    >
+    <form onSubmit={(event) => void submit(event)}>
       <h2>{t("ui.flow.new")}</h2>
+      <label htmlFor="flow-prompt">{t("ui.flow.skill")}</label>
+      <MarkdownEditor
+        ariaLabel={t("ui.flow.skill")}
+        id="flow-prompt"
+        minRows={6}
+        placeholder={t("ui.flow.skillPlaceholder")}
+        required
+        value={skill}
+        onChange={setSkill}
+      />
       <label htmlFor="flow-system">{t("ui.systemsOverview.system")}</label>
       <select
         id="flow-system"
         required
         value={systemId}
-        onChange={(event) => {
-          setSystemId(event.target.value);
-        }}
+        onChange={(event) => setSystemId(event.target.value)}
       >
         {systemRecords.map((system) => (
           <option key={system.id} value={system.id}>
@@ -85,19 +87,6 @@ export function FlowForm({
       {systemRecords.length === 0 ? (
         <p className="muted">{t("ui.systemsOverview.emptyDescription")}</p>
       ) : null}
-
-      <label htmlFor="flow-prompt">{t("ui.flow.skill")}</label>
-      <textarea
-        id="flow-prompt"
-        placeholder={t("ui.flow.skillPlaceholder")}
-        value={skill}
-        required
-        rows={6}
-        onChange={(event) => {
-          setSkill(event.target.value);
-        }}
-      />
-
       {error ? (
         <div className="error" role="alert">
           {error}

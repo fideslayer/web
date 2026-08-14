@@ -2,6 +2,7 @@ import type { Run } from "../../api";
 import { useStopRunMutation } from "../../app/queries/runDetails";
 import { useTranslation } from "../../i18n";
 import { HelpLabel, HelpTooltip } from "../HelpTooltip/HelpTooltip";
+import { MarkdownEditor } from "../MarkdownEditor/MarkdownEditor";
 
 export function HumanReview({
   note,
@@ -40,11 +41,12 @@ export function HumanReview({
         </p>
       ) : (
         <>
-          <textarea
+          <MarkdownEditor
+            ariaLabel={t("ui.review.note")}
             placeholder={t("ui.review.note")}
             value={note}
-            rows={2}
-            onChange={(e) => setNote(e.target.value)}
+            minRows={2}
+            onChange={setNote}
           />
           <div className="actions">
             <button className="pass" onClick={() => onDecide("pass")}>

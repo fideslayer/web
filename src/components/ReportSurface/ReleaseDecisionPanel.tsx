@@ -6,6 +6,7 @@ import {
   type ReviewDecision,
 } from "./reportResult";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
+import { MarkdownEditor } from "../MarkdownEditor/MarkdownEditor";
 
 const DECISIONS = ["pass", "block", "exception"] as const;
 
@@ -46,14 +47,12 @@ export function ReleaseDecisionPanel({
         </HelpLabel>
       </h3>
       {error ? <p className="error">{error}</p> : null}
-      <textarea
-        aria-label={t("ui.report.reviewNote")}
+      <MarkdownEditor
+        ariaLabel={t("ui.report.reviewNote")}
         placeholder={t("ui.report.requiredReviewNote")}
         value={note}
-        rows={3}
-        onChange={(event) => {
-          setNote(event.target.value);
-        }}
+        minRows={3}
+        onChange={setNote}
       />
       <div className="actions">
         {DECISIONS.map((nextDecision) => {
