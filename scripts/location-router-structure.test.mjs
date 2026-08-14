@@ -68,7 +68,7 @@ test("location-owned route modules keep scoped paths out of the root router", ()
     );
     assert.match(
       locationRouter,
-      new RegExp(`path: "${location.rootPath.replaceAll("/", "\\/")}"`),
+      new RegExp(`path: "\\/?${location.rootPath.replaceAll("/", "\\/")}"`),
       `${location.name} route module should own its URL prefix`,
     );
 

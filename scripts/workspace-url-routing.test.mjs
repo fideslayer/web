@@ -45,8 +45,18 @@ test("the app route and shell synchronize the selected workspace with the URL", 
   );
   assert.match(
     workspaceNameRouter,
-    /path: ":workspaceName"/,
+    /path: "\/:workspaceName"/,
     "the workspace-name route module should accept a workspace name at the URL root",
+  );
+  assert.match(
+    workspaceNameRouter,
+    /element: <AppLayout \/>/,
+    "the workspace-name route should keep the app shell page binding",
+  );
+  assert.match(
+    workspaceNameRouter,
+    /children: \[\{ index: true, element: <HomePage \/> \}\]/,
+    "the workspace-name route should keep the home page binding",
   );
   assert.match(
     layout,
