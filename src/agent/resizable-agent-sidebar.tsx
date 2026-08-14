@@ -1,4 +1,11 @@
-import { lazy, Suspense, type CSSProperties, type ReactNode } from "react";
+import { MobileAgentLauncher } from "../components/UserFacingAgent/MobileAgentLauncher";
+import {
+  lazy,
+  Suspense,
+  useSyncExternalStore,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 import { Group, Panel, Separator } from "react-resizable-panels";
 import { useAgentRuntimeAvailable } from "./agentRuntimeAvailability";
 
@@ -11,6 +18,7 @@ const DEFAULT_WIDTH = 320;
 const MIN_WIDTH = 280;
 const MAX_WIDTH = "75%";
 const MAX_WIDTH_PERCENTAGE = 75;
+const MOBILE_MEDIA_QUERY = "(max-width: 760px)";
 
 const panelStyle: CSSProperties = {
   minHeight: 0,
@@ -34,7 +42,7 @@ export function ResizableAgentSidebar({
   onOpenAssistant,
 }: ResizableAgentSidebarProps) {
   const agentRuntimeAvailable = useAgentRuntimeAvailable();
-  const isMobile = window.innerWidth <= 760;
+  const isMobile = useIsMobileViewport();
 
   if (!agentRuntimeAvailable) return <>{children}</>;
 
@@ -48,9 +56,7 @@ export function ResizableAgentSidebar({
     return (
       <>
         <aside className="agent-sidebar">
-          <Suspense fallback={null}>
-            <LazyUserFacingAgent />
-          </Suspense>
+          <MobileAgentLauncher onOpen={onOpenAssistant} />
         </aside>
         {children}
       </>
@@ -86,6 +92,18 @@ export function ResizableAgentSidebar({
         {children}
       </Panel>
     </Group>
+  );
+}
+
+function useIsMobileViewport() {
+  return useSyncExternalStore(
+    (notify) => {
+      const media = window.matchMedia(MOBILE_MEDIA_QUERY);
+      media.addEventListener("change", notify);
+      return () => media.removeEventListener("change", notify);
+    },
+    () => window.matchMedia(MOBILE_MEDIA_QUERY).matches,
+    () => false,
   );
 }
 
