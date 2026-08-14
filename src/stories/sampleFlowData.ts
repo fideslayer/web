@@ -1,8 +1,4 @@
-import type {
-  Flow,
-  Validation,
-  Run,
-} from "../apiTypes";
+import type { Flow, Validation, Run } from "../apiTypes";
 
 export const flows: Flow[] = [
   {
