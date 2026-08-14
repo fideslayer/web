@@ -15,5 +15,8 @@ test("Workspace settings remains reachable after workspace URL synchronization",
     router,
     /path: "\/:workspaceName"[\s\S]*path: "settings", element: <SettingsPageRoute \/>/,
   );
-  assert.match(synchronizer, /\$\{workspacePath\}\$\{location\.pathname\}/);
+  assert.match(
+    synchronizer,
+    /location\.pathname === "\/settings"\s*\? `\$\{workspacePath\}\/settings`\s*:\s*workspacePath/,
+  );
 });

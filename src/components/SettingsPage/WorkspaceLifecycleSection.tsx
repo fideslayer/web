@@ -108,9 +108,9 @@ export function WorkspaceLifecycleSection() {
                   {t("ui.settings.saveWorkspaceName")}
                 </Button>
                 <Button
-                  color="red"
+                  color="red.9"
                   loading={isSaving}
-                  variant="light"
+                  variant="filled"
                   onClick={() =>
                     void run(async () => {
                       await archiveWorkspace.mutateAsync(workspace.id);

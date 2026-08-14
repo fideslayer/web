@@ -14,6 +14,7 @@ import { useTranslation } from "../../i18n";
 
 export function WorkspaceMembersSection() {
   const { t } = useTranslation();
+  const pendingInvitationTitle = t("ui.settings.invitationsPendingTitle");
   const roleOptions = [
     { value: "owner", label: t("ui.settings.invitationRoleOwner") },
     { value: "member", label: t("ui.settings.invitationRoleMember") },
@@ -48,7 +49,6 @@ export function WorkspaceMembersSection() {
       );
     }
   }
-
   async function revokeInvitationFor(invitation: WorkspaceInvitation) {
     if (!selectedWorkspaceId) return;
     setError(null);
@@ -74,7 +74,7 @@ export function WorkspaceMembersSection() {
             {t("ui.settings.workspaceMembersDescription")}
           </p>
         </div>
-        <Alert color="blue" title={t("ui.settings.invitationsPendingTitle")}>
+        <Alert color="blue.9" title={pendingInvitationTitle} variant="filled">
           {t("ui.settings.invitationsPendingNotice")}
         </Alert>
         {!selectedWorkspaceId ? (

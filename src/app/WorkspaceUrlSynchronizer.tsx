@@ -32,10 +32,13 @@ export function WorkspaceUrlSynchronizer() {
       !isWorkspaceScopedRoute &&
       (!workspaceName || workspaceName !== workspaceUrlSegment(workspace.name))
     ) {
-      void navigate(
-        `${workspacePath}${location.pathname}${location.search}${location.hash}`,
-        { replace: true },
-      );
+      const destination =
+        location.pathname === "/settings"
+          ? `${workspacePath}/settings`
+          : workspacePath;
+      void navigate(`${destination}${location.search}${location.hash}`, {
+        replace: true,
+      });
     }
   }, [
     isLoading,
