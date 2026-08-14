@@ -12,10 +12,13 @@ const AuthSessionContext = createContext<AuthSessionContextValue | null>(null);
 export function AuthSessionProvider({
   children,
   email,
-  userId,
+  userId = email,
   onDeleteAccount,
   onSignOut,
-}: AuthSessionContextValue & { children: ReactNode }) {
+}: Omit<AuthSessionContextValue, "userId"> & {
+  children: ReactNode;
+  userId?: string;
+}) {
   return (
     <AuthSessionContext.Provider
       value={{ email, userId, onDeleteAccount, onSignOut }}

@@ -8,7 +8,7 @@ export const SETTINGS_TRANSLATIONS = {
       "Manage shared workspace configuration separately from user preferences.",
     "ui.settings.workspaceListTitle": "Your workspaces",
     "ui.settings.workspaceListDescription":
-      "Create, select, rename, or archive the workspaces you manage.",
+      "Select, rename, or archive the workspaces you manage.",
     "ui.settings.newWorkspaceName": "New workspace name",
     "ui.settings.createWorkspace": "Create workspace",
     "ui.settings.createWorkspaceTitle": "Create a workspace",
@@ -41,7 +41,7 @@ export const SETTINGS_TRANSLATIONS = {
       "साझा कार्यस्थान कॉन्फ़िगरेशन को उपयोगकर्ता प्राथमिकताओं से अलग प्रबंधित करें।",
     "ui.settings.workspaceListTitle": "आपके कार्यस्थान",
     "ui.settings.workspaceListDescription":
-      "आप जिन कार्यस्थानों का प्रबंधन करते हैं उन्हें बनाएं, चुनें, नाम बदलें या संग्रहित करें।",
+      "आप जिन कार्यस्थानों का प्रबंधन करते हैं उन्हें चुनें, नाम बदलें या संग्रहित करें।",
     "ui.settings.newWorkspaceName": "नए कार्यस्थान का नाम",
     "ui.settings.createWorkspace": "कार्यस्थान बनाएं",
     "ui.settings.createWorkspaceTitle": "कार्यस्थान बनाएं",
@@ -73,7 +73,7 @@ export const SETTINGS_TRANSLATIONS = {
       "Gestiona la configuración compartida del workspace por separado de las preferencias de usuario.",
     "ui.settings.workspaceListTitle": "Tus workspaces",
     "ui.settings.workspaceListDescription":
-      "Crea, selecciona, cambia el nombre o archiva los workspaces que gestionas.",
+      "Selecciona, cambia el nombre o archiva los workspaces que gestionas.",
     "ui.settings.newWorkspaceName": "Nombre del nuevo workspace",
     "ui.settings.createWorkspace": "Crear workspace",
     "ui.settings.createWorkspaceTitle": "Crear un workspace",
@@ -106,7 +106,7 @@ export const SETTINGS_TRANSLATIONS = {
       "ניהול הגדרות משותפות של סביבת העבודה בנפרד מהעדפות המשתמש.",
     "ui.settings.workspaceListTitle": "סביבות העבודה שלך",
     "ui.settings.workspaceListDescription":
-      "יצירה, בחירה, שינוי שם או ארכוב של סביבות העבודה שבניהולך.",
+      "בחירה, שינוי שם או ארכוב של סביבות העבודה שבניהולך.",
     "ui.settings.newWorkspaceName": "שם סביבת עבודה חדשה",
     "ui.settings.createWorkspace": "יצירת סביבת עבודה",
     "ui.settings.createWorkspaceTitle": "יצירת סביבת עבודה",
