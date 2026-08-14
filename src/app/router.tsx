@@ -1,24 +1,23 @@
 import { lazy, Suspense } from "react";
 import { createBrowserRouter } from "react-router-dom";
 import { ConfidenceSpeedometerPage } from "../components/ConfidenceSpeedometer/ConfidenceSpeedometerPage";
-import { EnvironmentsPage } from "./environments/page";
 import { AppLayout } from "./layout";
 import { OnboardingPage } from "./onboarding-page";
 import { HomePage } from "./page";
+import { userRoutes } from "./[userId]/router";
 import { workspaceRoutes } from "./workspaces/[workspaceId]/router";
 import { NewRunPage } from "./runs/new/page";
 import { ReportsPage } from "./reports/page";
 import { NewReportPage } from "./reports/new/page";
-import { EditReportPage } from "./reports/[reportId]/page";
+import { reportRoutes } from "./reports/[reportId]/router";
 import { ReleaseReviewPage } from "./release-review/page";
-import { RunDetailPage } from "./runs/[runId]/page";
+import { runRoutes } from "./runs/[runId]/router";
 import { SettingsPageRoute } from "./settings/page";
-import { SystemPage } from "./systems/[systemId]/page";
+import { systemRoutes } from "./systems/[systemId]/router";
 import { NewSystemPage } from "./systems/new/page";
 import { SystemCreationDonePage } from "./systems/new/done/page";
 import { UserSettingsPageRoute } from "./user-settings/page";
 import { TokenAccessPage } from "./user-settings/token-access/page";
-import { NewWorkspacePage } from "./[userId]/workspace/new/page";
 
 const AgentAssistantPage = lazy(async () => {
   const module = await import("../components/UserFacingAgent");
@@ -33,29 +32,17 @@ export const router = createBrowserRouter([
       { index: true, element: <HomePage /> },
       { path: "systems/new/done", element: <SystemCreationDonePage /> },
       { path: "systems/new", element: <NewSystemPage /> },
-      { path: "systems/:systemId/flows", element: <HomePage /> },
-      { path: "systems/:systemId/runs", element: <HomePage /> },
-      { path: "systems/:systemId/runs/:runId", element: <RunDetailPage /> },
-      {
-        path: ":userId/workspace/new",
-        element: <NewWorkspacePage />,
-      },
-
+      ...systemRoutes,
       ...workspaceRoutes,
+      ...userRoutes,
       { path: "runs/new", element: <NewRunPage /> },
       { path: "reports", element: <ReportsPage /> },
       { path: "reports/new", element: <NewReportPage /> },
-      { path: "reports/:reportId", element: <EditReportPage /> },
-      { path: "runs/:runId", element: <RunDetailPage /> },
+      ...reportRoutes,
+      ...runRoutes,
       { path: "settings", element: <SettingsPageRoute /> },
       { path: "user-settings", element: <UserSettingsPageRoute /> },
-      {
-        path: ":userId/workspace/new",
-        element: <NewWorkspacePage />,
-      },
       { path: "user-settings/token-access", element: <TokenAccessPage /> },
-      { path: "systems/:systemId/environments", element: <EnvironmentsPage /> },
-      { path: "systems/:systemId", element: <SystemPage /> },
       { path: "release-review", element: <ReleaseReviewPage /> },
       {
         path: "assistant",
