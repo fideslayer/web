@@ -29,6 +29,7 @@ test("workspace names have stable kebab-case URL segments", () => {
 test("the app route and shell synchronize the selected workspace with the URL", () => {
   const router = read("app/router.tsx");
   const layout = read("app/layout.tsx");
+  const navbarControls = read("app/NavbarControls.tsx");
   const workspaceContext = read("auth/workspace-context.tsx");
   const routeScreenshots = readFileSync(
     join(root, "scripts/route-screenshots.mjs"),
@@ -46,7 +47,7 @@ test("the app route and shell synchronize the selected workspace with the URL", 
     "the shell should synchronize the route and selected workspace",
   );
   assert.match(
-    layout,
+    navbarControls,
     /navigate\(`\/\$\{workspaceUrlSegment\(workspace\.name\)\}`/,
     "switching workspaces should navigate to the selected workspace URL",
   );

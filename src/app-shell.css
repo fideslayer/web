@@ -4,6 +4,7 @@
 @import "./app-shell.part-4.css";
 @import "./app-shell.part-5.css";
 @import "./app-shell-agent-runtime.css";
+@import "./app-shell-responsive-header.css";
 
 /* Keep the persistent agent inside the viewport grid row. */
 .layout {
@@ -76,10 +77,4 @@ main {
 
 .top-navbar .profile-trigger {
   padding: 0.3125rem 0.5rem;
-}
-
-@media (max-width: 47.5rem) {
-  .top-navbar {
-    padding: 0.375rem 0.75rem;
-  }
 }
