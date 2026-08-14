@@ -34,4 +34,14 @@ test("system home reads flow and run data from TanStack Query", () => {
     /\bstartRun,/,
     "home should not use the legacy start action",
   );
+  assert.match(
+    page,
+    /systemsQuery\.systems\.find\([\s\S]*?system\.id === activeSystemId/,
+    "home should resolve the display name from the persisted System record",
+  );
+  assert.doesNotMatch(
+    page,
+    /<h2 id="system-home-title">\{activeSystemId\}<\/h2>/,
+    "home must not expose opaque UUIDs as the System heading",
+  );
 });
