@@ -29,6 +29,7 @@ test("workspace names have stable kebab-case URL segments", () => {
 test("the app route and shell synchronize the selected workspace with the URL", () => {
   const router = read("app/router.tsx");
   const layout = read("app/layout.tsx");
+  const workspaceUrlSynchronizer = read("app/WorkspaceUrlSynchronizer.tsx");
   const navbarControls = read("app/NavbarControls.tsx");
   const workspaceContext = read("auth/workspace-context.tsx");
   const routeScreenshots = readFileSync(
@@ -50,6 +51,16 @@ test("the app route and shell synchronize the selected workspace with the URL", 
     navbarControls,
     /navigate\(`\/\$\{workspaceUrlSegment\(workspace\.name\)\}`/,
     "switching workspaces should navigate to the selected workspace URL",
+  );
+  assert.match(
+    workspaceUrlSynchronizer,
+    /const isAssistantRoute = location\.pathname === "\/assistant"/,
+    "the assistant route should remain available outside a workspace URL",
+  );
+  assert.match(
+    workspaceUrlSynchronizer,
+    /!isAssistantRoute/,
+    "workspace synchronization should not redirect the assistant route",
   );
   assert.match(
     routeScreenshots,

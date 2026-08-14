@@ -10,6 +10,7 @@ export function WorkspaceUrlSynchronizer() {
   const isWorkspaceScopedRoute =
     location.pathname.startsWith("/workspaces/") ||
     /\/[^/]+\/workspace\/new$/.test(location.pathname);
+  const isAssistantRoute = location.pathname === "/assistant";
   const { isLoading, selectedWorkspaceId, setSelectedWorkspaceId, workspaces } =
     useWorkspaceContext();
 
@@ -31,6 +32,7 @@ export function WorkspaceUrlSynchronizer() {
     const workspacePath = `/${workspaceUrlSegment(workspace.name)}`;
     if (
       !isWorkspaceScopedRoute &&
+      !isAssistantRoute &&
       (!workspaceName || workspaceName !== workspaceUrlSegment(workspace.name))
     ) {
       void navigate(`${workspacePath}${location.search}${location.hash}`, {
@@ -38,6 +40,7 @@ export function WorkspaceUrlSynchronizer() {
       });
     }
   }, [
+    isAssistantRoute,
     isLoading,
     isWorkspaceScopedRoute,
     location.hash,

@@ -159,7 +159,7 @@ const server = spawn(
     env: {
       ...process.env,
       VITE_DEV_AUTH_BYPASS: "true",
-      VITE_SCREENSHOT_MODE: "false",
+      VITE_SCREENSHOT_MODE: "true",
     },
     stdio: ["ignore", "pipe", "pipe"],
   },
@@ -310,6 +310,11 @@ try {
         suggestedPromptCount: document.querySelectorAll(
           ".user-facing-agent-suggestion",
         ).length,
+        mobileAgentLauncherVisible: Boolean(
+          document
+            .querySelector(".mobile-agent-launcher")
+            ?.getBoundingClientRect().width,
+        ),
         theme: document.documentElement.dataset.theme,
         overflowing,
       };
@@ -334,8 +339,11 @@ try {
       metrics.docScrollWidth > metrics.innerWidth + 1 ||
       metrics.bodyScrollWidth > metrics.innerWidth + 1 ||
       metrics.agentSidebarBottom > metrics.innerHeight + 1 ||
+      (route === shellRoute && !metrics.mobileAgentLauncherVisible) ||
       metrics.agentAddButtonVisible ||
-      (metrics.agentSidebarBottom > 0 && metrics.suggestedPromptCount < 3) ||
+      (metrics.agentSidebarBottom > 0 &&
+        !metrics.mobileAgentLauncherVisible &&
+        metrics.suggestedPromptCount < 3) ||
       (metrics.agentChatInputBottom > 0 &&
         metrics.agentChatInputBottom < metrics.agentChatBottom - 100) ||
       metrics.theme !== screenshotTheme ||
@@ -343,6 +351,26 @@ try {
     ) {
       failures.push(metrics);
     }
+  }
+  await page.goto(`${baseUrl}${shellRoute}`, { waitUntil: "load" });
+  await page.getByRole("button", { name: "Open FidesLayer agent" }).click();
+  await page.waitForTimeout(300);
+  const mobileAgentNavigation = await page.evaluate(() => ({
+    route: location.pathname,
+    assistantVisible: Boolean(
+      document.querySelector(".agent-assistant-page")?.getBoundingClientRect()
+        .width,
+    ),
+    docScrollWidth: document.documentElement.scrollWidth,
+    innerWidth: window.innerWidth,
+  }));
+  console.log(JSON.stringify({ mobileAgentNavigation }));
+  if (
+    mobileAgentNavigation.route !== "/assistant" ||
+    !mobileAgentNavigation.assistantVisible ||
+    mobileAgentNavigation.docScrollWidth > mobileAgentNavigation.innerWidth + 1
+  ) {
+    failures.push({ mobileAgentNavigation });
   }
   for (const viewport of headerViewports) {
     await page.setViewportSize(viewport);
@@ -398,6 +426,7 @@ try {
   }
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto(`${baseUrl}${shellRoute}`, { waitUntil: "load" });
+  await page.locator(".user-facing-agent").waitFor({ state: "visible" });
   await page.waitForTimeout(700);
   const agentDesktopLocator = page.locator(".agent-sidebar");
   const agentDesktopBounds =
