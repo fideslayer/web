@@ -5,6 +5,7 @@ import { AppLayout } from "./layout";
 import { OnboardingPage } from "./onboarding-page";
 import { HomePage } from "./page";
 import { userRoutes } from "./[userId]/router";
+import { workspaceNameRoutes } from "./[workspaceName]/router";
 import { workspaceRoutes } from "./workspaces/[workspaceId]/router";
 import { NewRunPage } from "./runs/new/page";
 import { ReportsPage } from "./reports/page";
@@ -35,6 +36,7 @@ export const router = createBrowserRouter([
       ...systemRoutes,
       ...workspaceRoutes,
       ...userRoutes,
+      ...workspaceNameRoutes,
       { path: "runs/new", element: <NewRunPage /> },
       { path: "reports", element: <ReportsPage /> },
       { path: "reports/new", element: <NewReportPage /> },
@@ -58,10 +60,5 @@ export const router = createBrowserRouter([
         element: <ConfidenceSpeedometerPage />,
       },
     ],
-  },
-  {
-    path: "/:workspaceName",
-    element: <AppLayout />,
-    children: [{ index: true, element: <HomePage /> }],
   },
 ]);

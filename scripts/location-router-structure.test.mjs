@@ -35,6 +35,13 @@ const locations = [
     rootPath: ":userId",
     nestedPaths: ["workspace/new"],
   },
+  {
+    name: "workspace-name",
+    routerPath: "app/[workspaceName]/router.tsx",
+    exportName: "workspaceNameRoutes",
+    rootPath: ":workspaceName",
+    nestedPaths: [],
+  },
 ];
 
 test("location-owned route modules keep scoped paths out of the root router", () => {
