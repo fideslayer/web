@@ -32,6 +32,13 @@ test("the app route and shell synchronize the selected workspace with the URL", 
   const layout = read("app/layout.tsx");
   const workspaceUrlSynchronizer = read("app/WorkspaceUrlSynchronizer.tsx");
   const navbarControls = read("app/NavbarControls.tsx");
+  const onboardingPage = read("app/onboarding-page.tsx");
+  const systemOverviewDashboard = read(
+    "components/SystemOverviewDashboard/SystemOverviewDashboard.tsx",
+  );
+  const systemCreationDonePage = read(
+    "app/[workspaceName]/systems/new/done/page.tsx",
+  );
   const workspaceContext = read("auth/workspace-context.tsx");
   const routeScreenshots = readFileSync(
     join(root, "scripts/route-screenshots.mjs"),
@@ -62,6 +69,46 @@ test("the app route and shell synchronize the selected workspace with the URL", 
     layout,
     /WorkspaceUrlSynchronizer/,
     "the shell should synchronize the route and selected workspace",
+  );
+  assert.match(
+    navbarControls,
+    /APP_PATHS\.newSystem\(\s*workspaceUrlSegment/,
+    "the navigation-bar Create menu should derive a System creation URL from the selected Workspace",
+  );
+  for (const [entryPoint, source] of [
+    ["onboarding", onboardingPage],
+    ["Systems overview", systemOverviewDashboard],
+  ]) {
+    assert.doesNotMatch(
+      source,
+      /APP_PATHS\.newSystem\(\)/,
+      `${entryPoint} must not link to the legacy global System creation URL`,
+    );
+    assert.match(
+      source,
+      /APP_PATHS\.newSystem\(workspaceUrlSegment\(/,
+      `${entryPoint} must derive its System creation URL from the selected Workspace`,
+    );
+  }
+  assert.match(
+    systemCreationDonePage,
+    /useParams\(\)/,
+    "the System creation completion page should retain the Workspace route parameter for its fallback",
+  );
+  assert.doesNotMatch(
+    systemCreationDonePage,
+    /APP_PATHS\.newSystem\(\)/,
+    "the System creation completion fallback must not return to the legacy global route",
+  );
+  assert.match(
+    systemCreationDonePage,
+    /APP_PATHS\.newSystem\(workspaceName\)/,
+    "the System creation completion fallback should stay in its Workspace URL",
+  );
+  assert.match(
+    routeScreenshots,
+    /path: "\/development\/systems\/new"/,
+    "route screenshots should exercise workspace-scoped System creation",
   );
   assert.match(
     navbarControls,
