@@ -6,6 +6,13 @@ import { SystemOverviewDashboard } from "./SystemOverviewDashboard";
 const meta = {
   title: "Components/SystemOverviewDashboard",
   component: SystemOverviewDashboard,
+  decorators: [
+    (Story) => (
+      <WorkspaceContextProvider fallbackWorkspaceIds={["development"]}>
+        <Story />
+      </WorkspaceContextProvider>
+    ),
+  ],
 } satisfies Meta<typeof SystemOverviewDashboard>;
 
 export default meta;
