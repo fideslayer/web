@@ -1,5 +1,5 @@
 import { useAuth0 } from "@auth0/auth0-react";
-import { lazy, Suspense, useCallback, useEffect } from "react";
+import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { RouterProvider } from "react-router-dom";
 import { router } from "../app/router";
 import { useDeleteAccountMutation } from "../app/queries/account";
@@ -35,6 +35,7 @@ export function AuthenticatedApp() {
   } = useAuth0();
   const deleteAccount = useDeleteAccountMutation();
   const isAuthCallback = isAuthCallbackPath();
+  const [isApiTokenProviderReady, setIsApiTokenProviderReady] = useState(false);
   const { token: agentToken } = useRefreshingAccessToken(
     isAuthenticated,
     getAccessTokenSilently,
@@ -44,6 +45,7 @@ export function AuthenticatedApp() {
 
   useEffect(() => {
     if (!isAuthenticated) {
+      setIsApiTokenProviderReady(false);
       setAccessTokenProvider(null);
       setAuthServiceAccessTokenProvider(null);
       setRegistryAccessTokenProvider(null);
@@ -55,6 +57,7 @@ export function AuthenticatedApp() {
     setAccessTokenProvider(provider);
     setAuthServiceAccessTokenProvider(provider);
     setRegistryAccessTokenProvider(provider);
+    setIsApiTokenProviderReady(true);
   }, [getAccessTokenSilently, isAuthenticated]);
 
   const getWorkspaceAccessToken = useCallback(
@@ -92,6 +95,14 @@ export function AuthenticatedApp() {
   }
   if (!isAuthenticated) {
     return <UniversalEmailSignIn loginWithRedirect={loginWithRedirect} />;
+  }
+  if (!isApiTokenProviderReady) {
+    return (
+      <AuthScreen
+        title={t("app.auth.checkingSession.title")}
+        detail={t("app.auth.checkingSession.detail")}
+      />
+    );
   }
 
   return (
