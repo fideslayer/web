@@ -1,10 +1,19 @@
 import { Link } from "react-router-dom";
 import { Info, Settings2, Sparkles } from "lucide-react";
+import { workspaceUrlSegment } from "../auth/workspace-url";
+import { useWorkspaceContext } from "../auth/workspace-context";
 import { useTranslation } from "../i18n";
 import { APP_PATHS } from "./paths";
 import "./onboarding.css";
 
 export function OnboardingPage() {
+  const { selectedWorkspaceId, workspaces } = useWorkspaceContext();
+  const selectedWorkspace = workspaces.find(
+    ({ id }) => id === selectedWorkspaceId,
+  );
+  const newSystemPath = selectedWorkspace
+    ? APP_PATHS.newSystem(workspaceUrlSegment(selectedWorkspace.name))
+    : APP_PATHS.home;
   const { t } = useTranslation();
 
   return (
@@ -52,7 +61,7 @@ export function OnboardingPage() {
             </p>
             <h2>{t("onboarding.manual.title")}</h2>
             <p>{t("onboarding.manual.description")}</p>
-            <Link className="onboarding-choice-action" to={APP_PATHS.newSystem()}>
+            <Link className="onboarding-choice-action" to={newSystemPath}>
               {t("onboarding.manual.action")}
             </Link>
           </div>

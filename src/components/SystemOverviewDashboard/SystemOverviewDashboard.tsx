@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import { useWorkspaceContext } from "../../auth/workspace-context";
+import { workspaceUrlSegment } from "../../auth/workspace-url";
 import { APP_PATHS } from "../../app/paths";
 import { useTranslation } from "../../i18n";
 import type { SystemOverviewCard } from "./systemOverviewTypes";
@@ -15,6 +17,13 @@ export function SystemOverviewDashboard({
   onSelectSystem,
   systemPath,
 }: SystemOverviewDashboardProps) {
+  const { selectedWorkspaceId, workspaces } = useWorkspaceContext();
+  const selectedWorkspace = workspaces.find(
+    ({ id }) => id === selectedWorkspaceId,
+  );
+  const newSystemPath = selectedWorkspace
+    ? APP_PATHS.newSystem(workspaceUrlSegment(selectedWorkspace.name))
+    : APP_PATHS.home;
   const { t } = useTranslation();
   const totalEnvironmentCount = cards.reduce(
     (total, card) => total + card.environmentCount,
@@ -39,7 +48,7 @@ export function SystemOverviewDashboard({
           <h2 id="workspace-home-title">{t("ui.systemsOverview.title")}</h2>
           <p className="muted">{t("ui.systemsOverview.description")}</p>
         </div>
-        <Link className="new-flow-link" to={APP_PATHS.newSystem()}>
+        <Link className="new-flow-link" to={newSystemPath}>
           {t("ui.systemsOverview.create")}
         </Link>
       </div>
