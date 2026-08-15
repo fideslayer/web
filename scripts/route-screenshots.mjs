@@ -23,16 +23,16 @@ const routes = [
       "src/app/workspaces/[workspaceId]/systems/[systemId]/flow/new/screenshots/default.png",
   },
   {
-    path: "/systems/new",
-    output: "src/app/systems/new/screenshots/default.png",
+    path: "/development/systems/new",
+    output: "src/app/[workspaceName]/systems/new/screenshots/default.png",
   },
   {
-    path: "/systems/new/done?systemId=demo-system",
-    output: "src/app/systems/new/done/screenshots/default.png",
+    path: "/development/systems/new/done?systemId=demo-system",
+    output: "src/app/[workspaceName]/systems/new/done/screenshots/default.png",
   },
   {
     path: "/systems/new/done?systemId=demo-system&alreadyExisted=true",
-    output: "src/app/systems/new/done/screenshots/already-exists.png",
+    output: "src/app/[workspaceName]/systems/new/done/screenshots/already-exists.png",
   },
   {
     path: "/systems/demo-system",

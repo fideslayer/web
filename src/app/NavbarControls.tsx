@@ -60,7 +60,15 @@ export function NavbarControls({
           }
           newRunPath={APP_PATHS.newRun}
           newReportPath={APP_PATHS.newReport}
-          newSystemPath={APP_PATHS.newSystem}
+          newSystemPath={
+            selectedWorkspaceId
+              ? APP_PATHS.newSystem(
+                  workspaceUrlSegment(
+                    workspaces.find(({ id }) => id === selectedWorkspaceId)?.name ?? "",
+                  ),
+                )
+              : APP_PATHS.home
+          }
         />
         <ProfileMenu />
       </div>

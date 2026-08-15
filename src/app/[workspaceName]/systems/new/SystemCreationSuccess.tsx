@@ -1,9 +1,9 @@
 import { Badge, Button, Group, Paper, Stack, Text, Title } from "@mantine/core";
 import { Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
-import { useTranslation } from "../../../i18n";
-import { APP_PATHS } from "../../paths";
-import { useWorkspaceContext } from "../../../auth/workspace-context";
+import { useTranslation } from "../../../../i18n";
+import { APP_PATHS } from "../../../paths";
+import { useWorkspaceContext } from "../../../../auth/workspace-context";
 import "./page.css";
 
 type SystemCreationSuccessProperties = {

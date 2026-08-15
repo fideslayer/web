@@ -38,7 +38,7 @@ function AppShell() {
   const scopedFlowMatch = useMatch(
     "/workspaces/:workspaceId/systems/:systemId/flow/new",
   );
-  const isNewSystemPage = Boolean(useMatch(APP_PATHS.newSystem));
+  const isNewSystemPage = Boolean(useMatch("/:workspaceName/systems/new"));
   const activeSystemId = isNewSystemPage
     ? null
     : (scopedFlowMatch?.params.systemId ??
