@@ -1,7 +1,7 @@
 const ROUTE_PATTERNS = {
   home: "",
-  newSystem: "systems/new",
-  systemCreationDone: "systems/new/done",
+  newSystem: ":workspaceName/systems/new",
+  systemCreationDone: ":workspaceName/systems/new/done",
   newSystemFlow: "workspaces/:workspaceId/systems/:systemId/flow/new",
   flow: "flows/:flowId",
   newRun: "runs/new",
@@ -46,10 +46,8 @@ type PathBuilder = (...arguments_: never[]) => AppPath;
 
 export const APP_PATHS = {
   home: "/",
-  newSystem: (workspaceName?: string) =>
-    workspaceName
-      ? `/${encodeURIComponent(workspaceName)}/systems/new`
-      : "/systems/new",
+  newSystem: (workspaceName: string) =>
+    `/${encodeURIComponent(workspaceName)}/systems/new`,
   systemCreationDone: (
     workspaceName: string,
     systemId: string,

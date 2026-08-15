@@ -18,7 +18,7 @@ import "./onboarding.css";
 
 export function HomePage() {
   const { t } = useTranslation();
-  const { systemId } = useParams();
+  const { systemId, workspaceName } = useParams();
   const navigate = useNavigate();
   const flowsQuery = useFlowsQuery();
   const runsQuery = useRunsQuery();
@@ -64,6 +64,9 @@ export function HomePage() {
         <SystemOverviewDashboard
           cards={systemCards}
           systemPath={APP_PATHS.system}
+          newSystemPath={
+            workspaceName ? APP_PATHS.newSystem(workspaceName) : APP_PATHS.home
+          }
           onSelectSystem={setSelectedSystemId}
         />
       </>

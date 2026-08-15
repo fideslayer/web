@@ -7,8 +7,8 @@ describe("APP_PATHS", () => {
     expect(APP_PATHS.systemRun("payments/api", "run?1")).toBe(
       "/systems/payments%2Fapi/runs/run%3F1",
     );
-    expect(APP_PATHS.systemCreationDone("payments & api")).toBe(
-      "/systems/new/done?systemId=payments%20%26%20api",
+    expect(APP_PATHS.systemCreationDone("development", "payments & api")).toBe(
+      "/development/systems/new/done?systemId=payments%20%26%20api",
     );
   });
   it("does not expose unregistered detail routes", () => {
