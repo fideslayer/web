@@ -32,7 +32,8 @@ const routes = [
   },
   {
     path: "/development/systems/new/done?systemId=demo-system&alreadyExisted=true",
-    output: "src/app/[workspaceName]/systems/new/done/screenshots/already-exists.png",
+    output:
+      "src/app/[workspaceName]/systems/new/done/screenshots/already-exists.png",
   },
   {
     path: "/systems/demo-system",
