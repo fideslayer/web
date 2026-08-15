@@ -6,6 +6,7 @@ import { resolve } from "node:path";
 import {
   evaluateScreenshotPolicy,
   isNonVisualQueryRewire,
+  isStoryProviderOnly,
   isTranslationOnlyRewire,
 } from "./component-screenshot-policy.mjs";
 
@@ -85,6 +86,14 @@ test("nonvisual query rewires require an explicit source marker", () => {
     true,
   );
   assert.equal(isNonVisualQueryRewire(["+ const visible = true;"]), false);
+});
+
+test("story provider rewires require an explicit source marker", () => {
+  assert.equal(
+    isStoryProviderOnly(["+  // screenshot-policy: story-provider-only"]),
+    true,
+  );
+  assert.equal(isStoryProviderOnly(["+ const visible = true;"]), false);
 });
 
 test("translation-only rewires do not require a duplicate screenshot", () => {

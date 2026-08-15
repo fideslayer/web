@@ -492,6 +492,7 @@ test("all manual System creation starts on the dedicated Systems new page", () =
   assertFile("app/[workspaceName]/systems/new/page.tsx");
   const paths = read("app/paths.ts");
   const router = read("app/router.tsx");
+  const workspaceRouter = read("app/[workspaceName]/router.tsx");
   const layout = read("app/layout.tsx");
   const onboarding = read("app/onboarding-page.tsx");
   const dashboard = read(
@@ -506,40 +507,40 @@ test("all manual System creation starts on the dedicated Systems new page", () =
     join(root, "scripts/route-screenshots.mjs"),
     "utf8",
   );
-  const surface = `${paths}\n${router}\n${layout}\n${onboarding}\n${dashboard}\n${page}`;
+  const surface = `${paths}\n${router}\n${workspaceRouter}\n${layout}\n${onboarding}\n${dashboard}\n${page}`;
 
   assert.match(
     paths,
-    /newSystem: "\/systems\/new"/,
-    "paths should expose a stable System creation URL",
+    /newSystem: ":workspaceName\/systems\/new"/,
+    "paths should expose a workspace-scoped System creation URL",
   );
   assert.match(
     paths,
-    /systemCreationDone: \(systemId: string, alreadyExisted = false\) =>[\s\S]*\/systems\/new\/done\?systemId=/,
-    "paths should preserve the created System in the completion URL",
+    /systemCreationDone: \([\s\S]*workspaceName: string,[\s\S]*systemId: string,[\s\S]*\/systems\/new\/done\?systemId=/,
+    "paths should preserve the workspace and created System in the completion URL",
   );
   assert.match(
-    router,
+    workspaceRouter,
     /path: "systems\/new\/done"/,
     "router should expose a dedicated System creation completion page",
   );
   assert.match(
     routeScreenshots,
-    /path: "\/systems\/new\/done\?systemId=demo-system&alreadyExisted=true"/,
+    /path: "\/development\/systems\/new\/done\?systemId=demo-system&alreadyExisted=true"/,
     "route screenshots should capture the idempotent System creation result",
   );
   assert.match(
     routeScreenshots,
-    /path: "\/systems\/new\/done\?systemId=demo-system"/,
+    /path: "\/development\/systems\/new\/done\?systemId=demo-system"/,
     "route screenshots should capture the System creation completion page",
   );
   assert.match(
     routeScreenshots,
-    /output: "src\/app\/systems\/new\/done\/screenshots\/default\.png"/,
+    /output: "src\/app\/\[workspaceName\]\/systems\/new\/done\/screenshots\/default\.png"/,
     "the completion screenshot should live with its dedicated route",
   );
   assert.match(
-    router,
+    workspaceRouter,
     /path: "systems\/new"/,
     "router should resolve the creation page before the dynamic System route",
   );
@@ -570,8 +571,8 @@ test("all manual System creation starts on the dedicated Systems new page", () =
   );
   assert.match(
     page,
-    /systemCreationDone\(result\.systemId, result\.alreadyExisted\)/,
-    "creation page should preserve an idempotent result in the dedicated success URL",
+    /systemCreationDone\([\s\S]*workspaceUrlSegment\(selectedWorkspace\.name\),[\s\S]*result\.systemId,[\s\S]*result\.alreadyExisted/,
+    "creation page should preserve workspace and idempotent result in the dedicated success URL",
   );
   assert.match(
     systemCreationSuccess,
