@@ -1,3 +1,49 @@
+export const ROUTE_PATTERNS = {
+  home: "",
+  newSystem: "systems/new",
+  systemCreationDone: "systems/new/done",
+  newSystemFlow: "workspaces/:workspaceId/systems/:systemId/flow/new",
+  flow: "flows/:flowId",
+  newRun: "runs/new",
+  reports: "reports",
+  newReport: "reports/new",
+  report: "reports/:reportId",
+  settings: "settings",
+  userSettings: "user-settings",
+  newWorkspace: ":userId/workspace/new",
+  tokenAccess: "user-settings/token-access",
+  releaseReview: "release-review",
+  confidenceSpeedometer: "confidence-speedometer",
+  assistant: "assistant",
+  onboarding: "onboarding",
+  system: "systems/:systemId",
+  systemFlows: "systems/:systemId/flows",
+  systemEnvironments: "systems/:systemId/environments",
+  systemRuns: "systems/:systemId/runs",
+  systemRun: "systems/:systemId/runs/:runId",
+  run: "runs/:runId",
+} as const;
+
+export type PageRoute = keyof typeof ROUTE_PATTERNS;
+
+type ReplaceRouteParameters<Pattern extends string> =
+  Pattern extends `${infer Prefix}:${string}/${infer Suffix}`
+    ? `${Prefix}${string}/${ReplaceRouteParameters<Suffix>}`
+    : Pattern extends `${infer Prefix}:${string}`
+      ? `${Prefix}${string}`
+      : Pattern;
+
+type RoutePath =
+  (typeof ROUTE_PATTERNS)[PageRoute] extends infer Pattern extends string
+    ? Pattern extends ""
+      ? "/"
+      : `/${ReplaceRouteParameters<Pattern>}`
+    : never;
+
+export type AppPath = RoutePath | `${RoutePath}?${string}`;
+
+type PathBuilder = (...arguments_: never[]) => AppPath;
+
 export const APP_PATHS = {
   home: "/",
   newSystem: (workspaceName?: string) =>
@@ -31,15 +77,11 @@ export const APP_PATHS = {
   system: (systemId: string) => `/systems/${encodeURIComponent(systemId)}`,
   systemFlows: (systemId: string) =>
     `/systems/${encodeURIComponent(systemId)}/flows`,
-  systemFlow: (systemId: string, flowId: string) =>
-    `/systems/${encodeURIComponent(systemId)}/flows/${encodeURIComponent(flowId)}`,
   systemEnvironments: (systemId: string) =>
     `/systems/${encodeURIComponent(systemId)}/environments`,
-  systemEnvironment: (systemId: string, environmentKey: string) =>
-    `/systems/${encodeURIComponent(systemId)}/environments/${encodeURIComponent(environmentKey)}`,
   systemRuns: (systemId: string) =>
     `/systems/${encodeURIComponent(systemId)}/runs`,
   systemRun: (systemId: string, runId: string) =>
     `/systems/${encodeURIComponent(systemId)}/runs/${encodeURIComponent(runId)}`,
   run: (runId: string) => `/runs/${encodeURIComponent(runId)}`,
-} as const;
+} as const satisfies Record<PageRoute, AppPath | PathBuilder>;
