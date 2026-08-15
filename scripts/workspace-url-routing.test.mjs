@@ -55,8 +55,8 @@ test("the app route and shell synchronize the selected workspace with the URL", 
   );
   assert.match(
     workspaceNameRouter,
-    /children: \[\{ index: true, element: <HomePage \/> \}\]/,
-    "the workspace-name route should keep the home page binding",
+    /children: \[[\s\S]*?\{ index: true, element: <HomePage \/> \}[\s\S]*?path: "systems\/new"/,
+    "the workspace-name route should keep the home page and scoped System creation bindings",
   );
   assert.match(
     layout,
@@ -80,13 +80,18 @@ test("the app route and shell synchronize the selected workspace with the URL", 
   );
   assert.match(
     workspaceUrlSynchronizer,
-    /const isSystemCreationRoute = location\.pathname\.startsWith\(APP_PATHS\.newSystem\)/,
-    "System creation and its success page should remain available outside a workspace URL",
+    /const isLegacySystemCreationRoute = location\.pathname\.startsWith\("\/systems\/new"\)/,
+    "the legacy System creation route should be identified for canonicalization",
   );
   assert.match(
     workspaceUrlSynchronizer,
+    /\$\{workspacePath\}\$\{location\.pathname\}\$\{location\.search\}\$\{location\.hash\}/,
+    "legacy System creation URLs should redirect to the selected Workspace path without losing success parameters",
+  );
+  assert.doesNotMatch(
+    workspaceUrlSynchronizer,
     /!isSystemCreationRoute/,
-    "workspace synchronization should not redirect System creation routes",
+    "System creation must not be exempted from Workspace URL synchronization",
   );
   assert.match(
     routeScreenshots,

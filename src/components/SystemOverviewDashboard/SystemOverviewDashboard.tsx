@@ -39,7 +39,7 @@ export function SystemOverviewDashboard({
           <h2 id="workspace-home-title">{t("ui.systemsOverview.title")}</h2>
           <p className="muted">{t("ui.systemsOverview.description")}</p>
         </div>
-        <Link className="new-flow-link" to={APP_PATHS.newSystem}>
+        <Link className="new-flow-link" to={APP_PATHS.newSystem()}>
           {t("ui.systemsOverview.create")}
         </Link>
       </div>

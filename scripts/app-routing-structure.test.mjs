@@ -67,7 +67,7 @@ test("every route page owns screenshot and mock directories", () => {
   const routeDirectories = [
     "app",
     "app/workspaces/[workspaceId]/systems/[systemId]/flow/new",
-    "app/systems/new",
+    "app/[workspaceName]/systems/new",
     "app/systems/[systemId]",
     "app/runs/[runId]",
     "app/settings",
@@ -218,7 +218,7 @@ test("systems are managed as first-class cards with child environments", () => {
   );
   const environmentRow = read("components/SettingsPage/EnvironmentRow.tsx");
   const systemCard = read("components/SettingsPage/SystemCard.tsx");
-  const newSystemPage = read("app/systems/new/page.tsx");
+  const newSystemPage = read("app/[workspaceName]/systems/new/page.tsx");
   const surface = `${environmentSettings}\n${environmentSettingsView}\n${systemCard}\n${newSystemPage}`;
   assert.match(
     newSystemPage,
@@ -489,7 +489,7 @@ test("existing Systems do not show the first-steps onboarding callout", () => {
   );
 });
 test("all manual System creation starts on the dedicated Systems new page", () => {
-  assertFile("app/systems/new/page.tsx");
+  assertFile("app/[workspaceName]/systems/new/page.tsx");
   const paths = read("app/paths.ts");
   const router = read("app/router.tsx");
   const layout = read("app/layout.tsx");
@@ -497,9 +497,9 @@ test("all manual System creation starts on the dedicated Systems new page", () =
   const dashboard = read(
     "components/SystemOverviewDashboard/SystemOverviewDashboard.tsx",
   );
-  const page = read("app/systems/new/page.tsx");
+  const page = read("app/[workspaceName]/systems/new/page.tsx");
   const systemCreationSuccess = read(
-    "app/systems/new/SystemCreationSuccess.tsx",
+    "app/[workspaceName]/systems/new/SystemCreationSuccess.tsx",
   );
   const state = read("app/state.tsx");
   const routeScreenshots = readFileSync(

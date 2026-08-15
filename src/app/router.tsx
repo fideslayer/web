@@ -16,8 +16,6 @@ import { ReleaseReviewPage } from "./release-review/page";
 import { runRoutes } from "./runs/[runId]/router";
 import { SettingsPageRoute } from "./settings/page";
 import { systemRoutes } from "./systems/[systemId]/router";
-import { NewSystemPage } from "./systems/new/page";
-import { SystemCreationDonePage } from "./systems/new/done/page";
 import { UserSettingsPageRoute } from "./user-settings/page";
 import { TokenAccessPage } from "./user-settings/token-access/page";
 
@@ -32,8 +30,6 @@ export const router = createBrowserRouter([
     element: <AppLayout />,
     children: [
       { index: true, element: <HomePage /> },
-      { path: "systems/new/done", element: <SystemCreationDonePage /> },
-      { path: "systems/new", element: <NewSystemPage /> },
       ...systemRoutes,
       ...workspaceRoutes,
       ...userRoutes,

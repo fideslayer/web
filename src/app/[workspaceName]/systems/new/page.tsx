@@ -3,10 +3,11 @@ import { Badge, Paper, Stack, Title } from "@mantine/core";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useWorkspaceContext } from "../../../auth/workspace-context";
-import { useTranslation } from "../../../i18n";
-import { APP_PATHS } from "../../paths";
-import { useAppState } from "../../state";
+import { workspaceUrlSegment } from "../../../../auth/workspace-url";
+import { useWorkspaceContext } from "../../../../auth/workspace-context";
+import { useTranslation } from "../../../../i18n";
+import { APP_PATHS } from "../../../paths";
+import { useAppState } from "../../../state";
 import "./page.css";
 
 export function NewSystemPage() {
@@ -30,8 +31,16 @@ export function NewSystemPage() {
     setIsSubmitting(true);
     try {
       const result = await createSystem(draft);
+      const selectedWorkspace = workspaces.find(
+        ({ id }) => id === selectedWorkspaceId,
+      );
+      if (!selectedWorkspace) throw new Error("Selected Workspace is unavailable");
       void navigate(
-        APP_PATHS.systemCreationDone(result.systemId, result.alreadyExisted),
+        APP_PATHS.systemCreationDone(
+          workspaceUrlSegment(selectedWorkspace.name),
+          result.systemId,
+          result.alreadyExisted,
+        ),
       );
     } catch (error_) {
       const detail = error_ instanceof Error ? error_.message : String(error_);
