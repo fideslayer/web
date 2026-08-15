@@ -28,8 +28,8 @@
     "validate:i18n": "tsc -b --pretty false",
     "check:lines": "linecheck .",
     "prepare": "husky",
-    "dev:start-smoke": "vite --config vite.start-smoke.config.ts",
-    "build:start-smoke": "vite build --config vite.start-smoke.config.ts"
+    "dev:start-migration": "vite --config vite.start-migration.config.ts",
+    "build:start-migration": "vite build --config vite.start-migration.config.ts"
   },
   "dependencies": {
     "@auth0/auth0-react": "^2.3.0",

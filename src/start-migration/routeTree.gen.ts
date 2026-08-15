@@ -9,50 +9,50 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as StartSmokeRouteImport } from './routes/start-smoke'
+import { Route as StartMigrationRouteImport } from './routes/start-migration'
 
-const StartSmokeRoute = StartSmokeRouteImport.update({
-  id: '/start-smoke',
-  path: '/start-smoke',
+const StartMigrationRoute = StartMigrationRouteImport.update({
+  id: '/start-migration',
+  path: '/start-migration',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/start-smoke': typeof StartSmokeRoute
+  '/start-migration': typeof StartMigrationRoute
 }
 export interface FileRoutesByTo {
-  '/start-smoke': typeof StartSmokeRoute
+  '/start-migration': typeof StartMigrationRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/start-smoke': typeof StartSmokeRoute
+  '/start-migration': typeof StartMigrationRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/start-smoke'
+  fullPaths: '/start-migration'
   fileRoutesByTo: FileRoutesByTo
-  to: '/start-smoke'
-  id: '__root__' | '/start-smoke'
+  to: '/start-migration'
+  id: '__root__' | '/start-migration'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  StartSmokeRoute: typeof StartSmokeRoute
+  StartMigrationRoute: typeof StartMigrationRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/start-smoke': {
-      id: '/start-smoke'
-      path: '/start-smoke'
-      fullPath: '/start-smoke'
-      preLoaderRoute: typeof StartSmokeRouteImport
+    '/start-migration': {
+      id: '/start-migration'
+      path: '/start-migration'
+      fullPath: '/start-migration'
+      preLoaderRoute: typeof StartMigrationRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
-  StartSmokeRoute: StartSmokeRoute,
+  StartMigrationRoute: StartMigrationRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

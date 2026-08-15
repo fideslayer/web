@@ -7,9 +7,9 @@ export default defineConfig({
     tanstackStart({
       customViteReactPlugin: true,
       tsr: {
-        srcDirectory: "./src/start-smoke",
-        routesDirectory: "./src/start-smoke/routes",
-        generatedRouteTree: "./src/start-smoke/routeTree.gen.ts",
+        srcDirectory: "./src/start-migration",
+        routesDirectory: "./src/start-migration/routes",
+        generatedRouteTree: "./src/start-migration/routeTree.gen.ts",
       },
     }),
     react(),

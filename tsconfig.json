@@ -13,7 +13,7 @@
   "include": [
     "src",
     "scripts/breadcrumbs.spec.ts",
-    "vite.start-smoke.config.ts",
+    "vite.start-migration.config.ts",
     "vitest.config.ts"
   ]
 }
