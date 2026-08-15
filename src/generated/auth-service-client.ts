@@ -14,7 +14,9 @@ const apiBaseUrl =
 
 let accessTokenProvider: AccessTokenProvider | null = null;
 
-const authServiceClient = createClient<paths>({ baseUrl: `${apiBaseUrl}/api` });
+const authServiceClient = createClient<paths>({
+  baseUrl: `${apiBaseUrl}/auth`,
+});
 
 authServiceClient.use({
   async onRequest({ request }) {
