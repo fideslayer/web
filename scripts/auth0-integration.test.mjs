@@ -88,6 +88,16 @@ test("Auth0 owns the persisted browser session and token refresh", async () => {
   assert.match(refreshingToken, /setTimeout/);
   assert.match(refreshingToken, /refreshIntervalMs/);
   assert.match(authenticatedApp, /setAccessTokenProvider/);
+  assert.match(
+    authenticatedApp,
+    /const \[isApiTokenProviderReady, setIsApiTokenProviderReady\] = useState\(false\)/,
+    "authenticated routes must wait until their API token provider has been installed",
+  );
+  assert.match(
+    authenticatedApp,
+    /if \(!isApiTokenProviderReady\)[\s\S]*?<AuthScreen/,
+    "workspace data must not request protected resources before a bearer token can be attached",
+  );
 });
 
 test("explicit dev preview mode can render the product without Auth0 config", async () => {
