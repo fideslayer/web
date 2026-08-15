@@ -1,5 +1,5 @@
 import { useAuth0 } from "@auth0/auth0-react";
-import { lazy, Suspense, useCallback, useEffect, useState } from "react";
+import { lazy, Suspense, useCallback } from "react";
 import { RouterProvider } from "react-router-dom";
 import { router } from "../app/router";
 import { useDeleteAccountMutation } from "../app/queries/account";
@@ -16,6 +16,7 @@ import { accessTokenOptions } from "./access-token-options/access-token-options"
 import { auth0Config } from "./authConfig";
 import { WorkspaceContextProvider } from "./workspace-context";
 import { useRefreshingAccessToken } from "./use-refreshing-access-token";
+import { useApiTokenProvider } from "./use-api-token-provider";
 
 const LazyAgentRuntimeProvider = lazy(async () => {
   const module = await import("../agent/AgentRuntimeProvider");
@@ -35,36 +36,15 @@ export function AuthenticatedApp() {
   } = useAuth0();
   const deleteAccount = useDeleteAccountMutation();
   const isAuthCallback = isAuthCallbackPath();
-  const [isApiTokenProviderReady, setIsApiTokenProviderReady] = useState(false);
   const { token: agentToken } = useRefreshingAccessToken(
     isAuthenticated,
     getAccessTokenSilently,
     auth0Config?.agentMcpAudience,
     "fideslayer:read",
   );
+  const { error: apiTokenError, isReady: isApiTokenProviderReady } =
+    useApiTokenProvider(isAuthenticated, getAccessTokenSilently);
 
-  useEffect(() => {
-    if (!isAuthenticated) {
-      setIsApiTokenProviderReady(false);
-      setAccessTokenProvider(null);
-      setAuthServiceAccessTokenProvider(null);
-      setRegistryAccessTokenProvider(null);
-      return;
-    }
-
-    const provider = async () =>
-      getAccessTokenSilently(accessTokenOptions(auth0Config?.audience));
-    setAccessTokenProvider(provider);
-    setAuthServiceAccessTokenProvider(provider);
-    setRegistryAccessTokenProvider(provider);
-    setIsApiTokenProviderReady(true);
-  }, [getAccessTokenSilently, isAuthenticated]);
-
-  const getWorkspaceAccessToken = useCallback(
-    async () =>
-      getAccessTokenSilently(accessTokenOptions(auth0Config?.audience)),
-    [getAccessTokenSilently],
-  );
   const handleSignOut = useCallback(() => {
     setAccessTokenProvider(null);
     setAuthServiceAccessTokenProvider(null);
@@ -96,6 +76,11 @@ export function AuthenticatedApp() {
   if (!isAuthenticated) {
     return <UniversalEmailSignIn loginWithRedirect={loginWithRedirect} />;
   }
+  if (apiTokenError) {
+    return (
+      <AuthScreen title={t("app.auth.error.title")} detail={apiTokenError} />
+    );
+  }
   if (!isApiTokenProviderReady) {
     return (
       <AuthScreen
@@ -106,7 +91,7 @@ export function AuthenticatedApp() {
   }
 
   return (
-    <WorkspaceContextProvider getAccessToken={getWorkspaceAccessToken}>
+    <WorkspaceContextProvider>
       <AuthSessionProvider
         email={user?.email ?? user?.name ?? "Signed in"}
         userId={user?.sub ?? user?.email ?? user?.name ?? "signed-in-user"}
