@@ -1,4 +1,4 @@
-export const ROUTE_PATTERNS = {
+const ROUTE_PATTERNS = {
   home: "",
   newSystem: "systems/new",
   systemCreationDone: "systems/new/done",
