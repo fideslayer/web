@@ -19,6 +19,7 @@ export const Overview: Story = {
     onSelectSystem: () => {},
   },
   render: () => (
+    // screenshot-policy: nonvisual-query-rewire — provide deterministic workspace state.
     <WorkspaceContextProvider
       fallbackWorkspaces={[
         {
