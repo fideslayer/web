@@ -4,6 +4,8 @@ export const Route = createFileRoute("/start-smoke")({
   component: StartSmokePage,
 });
 
+const smokeMessage = "TanStack Start smoke route";
+
 function StartSmokePage() {
-  return <main />;
+  return <main>{smokeMessage}</main>;
 }

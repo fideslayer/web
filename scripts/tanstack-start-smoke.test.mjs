@@ -1,7 +1,9 @@
 import { readFile } from "node:fs/promises";
 import { describe, expect, it } from "vitest";
 
-const packageJson = JSON.parse(await readFile(new URL("../package.json", import.meta.url)));
+const packageJson = JSON.parse(
+  await readFile(new URL("../package.json", import.meta.url)),
+);
 const viteConfig = await readFile(
   new URL("../vite.start-smoke.config.ts", import.meta.url),
   "utf8",
@@ -10,7 +12,10 @@ const smokeRoute = await readFile(
   new URL("../src/start-smoke/routes/start-smoke.tsx", import.meta.url),
   "utf8",
 );
-const gitignore = await readFile(new URL("../.gitignore", import.meta.url), "utf8");
+const gitignore = await readFile(
+  new URL("../.gitignore", import.meta.url),
+  "utf8",
+);
 
 describe("TanStack Start smoke boundary", () => {
   it("keeps the current Vite entry point and exposes isolated Start scripts", () => {
@@ -33,8 +38,12 @@ describe("TanStack Start smoke boundary", () => {
     expect(viteConfig).toContain('srcDirectory: "./src/start-smoke"');
   });
 
-  it("provides one non-critical smoke route", () => {
+  it("provides a visible non-critical smoke route", () => {
     expect(smokeRoute).toContain('createFileRoute("/start-smoke")');
+    expect(smokeRoute).toContain(
+      'const smokeMessage = "TanStack Start smoke route"',
+    );
+    expect(smokeRoute).toContain("<main>{smokeMessage}</main>");
   });
 
   it("keeps generated Start build output out of version control", () => {
