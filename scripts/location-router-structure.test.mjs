@@ -45,7 +45,10 @@ test("location-owned route modules keep scoped paths out of the root router", ()
     const locationRouter = read(location.routerPath);
 
     assert.ok(
-      (location.name === "workspace-name" ? rootRouter : workspaceRouter).includes(
+      (location.name === "workspace-name"
+        ? rootRouter
+        : workspaceRouter
+      ).includes(
         location.name === "workspace-name"
           ? `import { ${location.exportName} } from "./${location.routerPath.slice(4, -4)}";`
           : `import { ${location.exportName} } from "../${location.routerPath.slice(4, -4)}";`,

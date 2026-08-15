@@ -10,7 +10,10 @@ function read(path) {
 
 test("Flow creation is only available from a Workspace and System scoped route", () => {
   const paths = read("app/paths.ts");
-  const router = [read("app/router.tsx"), read("app/[workspaceName]/router.tsx")].join("\n");
+  const router = [
+    read("app/router.tsx"),
+    read("app/[workspaceName]/router.tsx"),
+  ].join("\n");
   const workspaceRouter = read("app/workspaces/[workspaceId]/router.tsx");
   const layout = read("app/layout.tsx");
   const navbarControls = read("app/NavbarControls.tsx");

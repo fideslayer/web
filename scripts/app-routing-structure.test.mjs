@@ -35,7 +35,10 @@ test("app router is isolated in an app folder with route modules", () => {
   assertFile("app/runs/[runId]/page.tsx");
   assertFile("app/settings/page.tsx");
   assertFile("app/environments/page.tsx");
-  const router = [read("app/router.tsx"), read("app/[workspaceName]/router.tsx")].join("\n");
+  const router = [
+    read("app/router.tsx"),
+    read("app/[workspaceName]/router.tsx"),
+  ].join("\n");
   assert.match(
     router,
     /createBrowserRouter/,
@@ -358,7 +361,10 @@ test("workspace home requires selecting a System before showing Flow and Run sur
   const homePage = read("app/page.tsx");
   const layout = read("app/layout.tsx");
   const state = read("app/state.tsx");
-  const router = [read("app/router.tsx"), read("app/[workspaceName]/router.tsx")].join("\n");
+  const router = [
+    read("app/router.tsx"),
+    read("app/[workspaceName]/router.tsx"),
+  ].join("\n");
   const systemOverviewDashboard = read(
     "components/SystemOverviewDashboard/SystemOverviewDashboard.tsx",
   );
@@ -491,7 +497,10 @@ test("existing Systems do not show the first-steps onboarding callout", () => {
 test("all manual System creation starts on the dedicated Systems new page", () => {
   assertFile("app/[workspaceName]/systems/new/page.tsx");
   const paths = read("app/paths.ts");
-  const router = [read("app/router.tsx"), read("app/[workspaceName]/router.tsx")].join("\n");
+  const router = [
+    read("app/router.tsx"),
+    read("app/[workspaceName]/router.tsx"),
+  ].join("\n");
   const layout = read("app/layout.tsx");
   const onboarding = read("app/onboarding-page.tsx");
   const dashboard = read(
@@ -998,7 +1007,10 @@ test("validation setup selects saved Flows and workspace Reports", () => {
 });
 test("new Flow, Report, and Run have independent creation routes", () => {
   const paths = read("app/paths.ts");
-  const router = [read("app/router.tsx"), read("app/[workspaceName]/router.tsx")].join("\n");
+  const router = [
+    read("app/router.tsx"),
+    read("app/[workspaceName]/router.tsx"),
+  ].join("\n");
   const menu = read("components/CreateMenu/CreateMenu.tsx");
   const newFlow = read(
     "app/workspaces/[workspaceId]/systems/[systemId]/flow/new/page.tsx",
@@ -1182,7 +1194,10 @@ test("release review summarizes a run set for the human decision owner", () => {
   assertFile("app/release-review/page.tsx");
   assertFile("components/ReleaseReview/ReleaseReview.tsx");
   const paths = read("app/paths.ts");
-  const router = [read("app/router.tsx"), read("app/[workspaceName]/router.tsx")].join("\n");
+  const router = [
+    read("app/router.tsx"),
+    read("app/[workspaceName]/router.tsx"),
+  ].join("\n");
   const layout = read("app/layout.tsx");
   const i18n = read("i18n/translation.ts");
   const releaseReview = read("components/ReleaseReview/ReleaseReview.tsx");
