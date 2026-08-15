@@ -7,12 +7,12 @@ const root = new URL("..", import.meta.url).pathname;
 const read = (path) => readFileSync(join(root, "src", path), "utf8");
 
 test("workspace-scoped routes are owned by the workspace route module", () => {
-  const router = read("app/router.tsx");
+  const router = [read("app/router.tsx"), read("app/[workspaceName]/router.tsx")].join("\n");
   const workspaceRouter = read("app/workspaces/[workspaceId]/router.tsx");
 
   assert.match(
     router,
-    /import \{ workspaceRoutes \} from "\.\/workspaces\/\[workspaceId\]\/router";/,
+    /import \{ workspaceRoutes \} from "\.\.\/workspaces\/\[workspaceId\]\/router";/,
     "the application router should compose workspace-owned routes",
   );
   assert.match(

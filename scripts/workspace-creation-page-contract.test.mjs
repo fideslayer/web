@@ -68,7 +68,7 @@ test("workspace creation has a dedicated user-scoped route", () => {
   );
   assert.match(
     workspaceUrlSynchronizer,
-    /workspace\\\/new\$\/.test\(location\.pathname\)/,
+    /location\.pathname === APP_PATHS\.newWorkspace\(authSession\.userId\)/,
     "workspace URL synchronization should leave the user-scoped creation route intact",
   );
 });

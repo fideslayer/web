@@ -8,7 +8,7 @@ const source = (path) =>
 
 test("token access is a self-service user settings route backed by the Registry profile contract", () => {
   const api = source("apiSystems.ts");
-  const router = source("app/router.tsx");
+  const router = source("app/[workspaceName]/router.tsx");
   const paths = source("app/paths.ts");
   const userSettings = source("components/SettingsPage/UserSettingsPage.tsx");
   const page = source("app/user-settings/token-access/page.tsx");

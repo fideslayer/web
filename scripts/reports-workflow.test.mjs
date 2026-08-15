@@ -56,7 +56,7 @@ test("workspace reports have typed CRUD client methods and selected ids in valid
 test("report routes remain available without an eager request for a fabricated workspace", () => {
   const state = source("app/state.tsx");
   const stateTypes = source("app/stateTypes.ts");
-  const router = source("app/router.tsx");
+  const router = source("app/[workspaceName]/router.tsx");
   const reportRouter = source("app/reports/[reportId]/router.tsx");
   const newRun = source("app/runs/new/page.tsx");
 

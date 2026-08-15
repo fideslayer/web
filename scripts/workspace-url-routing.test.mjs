@@ -40,6 +40,10 @@ test("app routes and legacy URLs resolve beneath the selected workspace", () => 
     "app/[workspaceName]/systems/new/done/page.tsx",
   );
   const workspaceContext = read("auth/workspace-context.tsx");
+  const routeScreenshots = readFileSync(
+    join(root, "scripts/route-screenshots.mjs"),
+    "utf8",
+  );
 
   assert.match(
     router,

@@ -29,13 +29,6 @@ const locations = [
     nestedPaths: [],
   },
   {
-    name: "user",
-    routerPath: "app/[userId]/router.tsx",
-    exportName: "userRoutes",
-    rootPath: ":userId",
-    nestedPaths: ["workspace/new"],
-  },
-  {
     name: "workspace-name",
     routerPath: "app/[workspaceName]/router.tsx",
     exportName: "workspaceNameRoutes",
@@ -45,24 +38,27 @@ const locations = [
 ];
 
 test("location-owned route modules keep scoped paths out of the root router", () => {
-  const router = read("app/router.tsx");
+  const workspaceRouter = read("app/[workspaceName]/router.tsx");
+  const rootRouter = read("app/router.tsx");
 
   for (const location of locations) {
     const locationRouter = read(location.routerPath);
 
     assert.ok(
-      router.includes(
-        `import { ${location.exportName} } from "./${location.routerPath.slice(4, -4)}";`,
+      (location.name === "workspace-name" ? rootRouter : workspaceRouter).includes(
+        location.name === "workspace-name"
+          ? `import { ${location.exportName} } from "./${location.routerPath.slice(4, -4)}";`
+          : `import { ${location.exportName} } from "../${location.routerPath.slice(4, -4)}";`,
       ),
       `the root router should compose the ${location.name} route module`,
     );
     assert.match(
-      router,
+      location.name === "workspace-name" ? rootRouter : workspaceRouter,
       new RegExp(`\\.\\.\\.${location.exportName}`),
       `the root router should register ${location.name}-owned routes`,
     );
     assert.doesNotMatch(
-      router,
+      rootRouter,
       new RegExp(`path: "${location.rootPath.replaceAll("/", "\\/")}`),
       `${location.name}-scoped paths should not be declared in the root router`,
     );
