@@ -75,6 +75,7 @@ test("Auth0 owns the persisted browser session and token refresh", async () => {
   const refreshingToken = await source(
     "src/auth/use-refreshing-access-token.ts",
   );
+  const apiTokenProvider = await source("src/auth/use-api-token-provider.ts");
 
   assert.match(app, /cacheLocation="localstorage"/);
   assert.match(app, /useRefreshTokens/);
@@ -87,16 +88,17 @@ test("Auth0 owns the persisted browser session and token refresh", async () => {
   assert.match(refreshingToken, /getAccessTokenSilently/);
   assert.match(refreshingToken, /setTimeout/);
   assert.match(refreshingToken, /refreshIntervalMs/);
-  assert.match(authenticatedApp, /setAccessTokenProvider/);
+  assert.match(authenticatedApp, /useApiTokenProvider/);
+  assert.match(apiTokenProvider, /setAccessTokenProvider/);
   assert.match(
-    authenticatedApp,
-    /const \[isApiTokenProviderReady, setIsApiTokenProviderReady\] = useState\(false\)/,
-    "authenticated routes must wait until their API token provider has been installed",
+    apiTokenProvider,
+    /const token = await getAccessTokenSilently\(\s*accessTokenOptions\(auth0Config\?\.audience\),\s*\)/,
+    "authenticated routes must acquire an API-audience token before becoming ready",
   );
-  assert.match(
-    authenticatedApp,
-    /if \(!isApiTokenProviderReady\)[\s\S]*?<AuthScreen/,
-    "workspace data must not request protected resources before a bearer token can be attached",
+  assert.ok(
+    apiTokenProvider.indexOf("const token = await getAccessTokenSilently") <
+      apiTokenProvider.indexOf("isReady: Boolean(token)"),
+    "API readiness must follow successful API token acquisition",
   );
 });
 

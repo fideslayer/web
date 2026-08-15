@@ -21,33 +21,35 @@ export const Overview: Story = {
   render: () => (
     // screenshot-policy: story-provider-only
     <WorkspaceContextProvider fallbackWorkspaceIds={["development"]}>
-      <MemoryRouter>
-        <SystemOverviewDashboard
-          cards={[
-            {
-              id: "Checkout",
-              name: "Checkout",
-              environmentCount: 2,
-              flowCount: 3,
-            },
-            {
-              id: "Marketing site",
-              name: "Marketing site",
-              environmentCount: 1,
-              flowCount: 1,
-            },
-            {
-              id: "New portal",
-              name: "New portal",
-              environmentCount: 0,
-              flowCount: 0,
-            },
-          ]}
-          systemPath={(systemId) => `/systems/${systemId}`}
+      <div style={{ padding: "1rem" }}>
+        <MemoryRouter>
+          <SystemOverviewDashboard
+            cards={[
+              {
+                id: "Checkout",
+                name: "Checkout",
+                environmentCount: 2,
+                flowCount: 3,
+              },
+              {
+                id: "Marketing site",
+                name: "Marketing site",
+                environmentCount: 1,
+                flowCount: 1,
+              },
+              {
+                id: "New portal",
+                name: "New portal",
+                environmentCount: 0,
+                flowCount: 0,
+              },
+            ]}
+            systemPath={(systemId) => `/systems/${systemId}`}
 
-          onSelectSystem={() => {}}
-        />
-      </MemoryRouter>
+            onSelectSystem={() => {}}
+          />
+        </MemoryRouter>
+      </div>
     </WorkspaceContextProvider>
   ),
 };
