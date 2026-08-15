@@ -38,8 +38,8 @@ test("app router is isolated in an app folder with route modules", () => {
   const router = read("app/router.tsx");
   assert.match(
     router,
-    /createBrowserRouter/,
-    "router should use React Router data router",
+    /legacyRoutes/,
+    "the framework adapter should retain the existing route tree during migration",
   );
   assert.match(
     router,
@@ -498,6 +498,7 @@ test("all manual System creation starts on the dedicated Systems new page", () =
     "components/SystemOverviewDashboard/SystemOverviewDashboard.tsx",
   );
   const page = read("app/[workspaceName]/systems/new/page.tsx");
+  const workspaceNameRouter = read("app/[workspaceName]/router.tsx");
   const systemCreationSuccess = read(
     "app/[workspaceName]/systems/new/SystemCreationSuccess.tsx",
   );
@@ -506,22 +507,22 @@ test("all manual System creation starts on the dedicated Systems new page", () =
     join(root, "scripts/route-screenshots.mjs"),
     "utf8",
   );
-  const surface = `${paths}\n${router}\n${layout}\n${onboarding}\n${dashboard}\n${page}`;
+  const surface = `${paths}\n${router}\n${workspaceNameRouter}\n${layout}\n${onboarding}\n${dashboard}\n${page}`;
 
   assert.match(
     paths,
-    /newSystem: "\/systems\/new"/,
-    "paths should expose a stable System creation URL",
+    /newSystem: \(workspaceName\?: string\) =>[\s\S]*systems\/new/,
+    "paths should expose a workspace-aware System creation URL",
   );
   assert.match(
     paths,
-    /systemCreationDone: \(systemId: string, alreadyExisted = false\) =>[\s\S]*\/systems\/new\/done\?systemId=/,
-    "paths should preserve the created System in the completion URL",
+    /systemCreationDone: \([\s\S]*workspaceName: string,[\s\S]*systemId: string,[\s\S]*alreadyExisted = false,[\s\S]*systems\/new\/done\?systemId=/,
+    "paths should preserve the workspace and created System in the completion URL",
   );
   assert.match(
-    router,
+    workspaceNameRouter,
     /path: "systems\/new\/done"/,
-    "router should expose a dedicated System creation completion page",
+    "workspace routes should expose a dedicated System creation completion page",
   );
   assert.match(
     routeScreenshots,
@@ -530,16 +531,16 @@ test("all manual System creation starts on the dedicated Systems new page", () =
   );
   assert.match(
     routeScreenshots,
-    /path: "\/systems\/new\/done\?systemId=demo-system"/,
+    /path: "\/development\/systems\/new\/done\?systemId=demo-system"/,
     "route screenshots should capture the System creation completion page",
   );
   assert.match(
     routeScreenshots,
-    /output: "src\/app\/systems\/new\/done\/screenshots\/default\.png"/,
+    /output: "src\/app\/\[workspaceName\]\/systems\/new\/done\/screenshots\/default\.png"/,
     "the completion screenshot should live with its dedicated route",
   );
   assert.match(
-    router,
+    workspaceNameRouter,
     /path: "systems\/new"/,
     "router should resolve the creation page before the dynamic System route",
   );
@@ -570,7 +571,7 @@ test("all manual System creation starts on the dedicated Systems new page", () =
   );
   assert.match(
     page,
-    /systemCreationDone\(result\.systemId, result\.alreadyExisted\)/,
+    /APP_PATHS\.systemCreationDone\([\s\S]*workspaceUrlSegment\(selectedWorkspace\.name\)/,
     "creation page should preserve an idempotent result in the dedicated success URL",
   );
   assert.match(
@@ -1333,7 +1334,11 @@ test("web API client targets the explicit v1 contract", () => {
 });
 test("root App delegates routing instead of branching on pathname", () => {
   const app = read("App.tsx");
-  assert.match(app, /RouterProvider/, "App should render the router provider");
+  assert.match(
+    app,
+    /<Outlet \/>/,
+    "App should render framework-routed content",
+  );
   assert.doesNotMatch(
     app,
     /globalThis\.location|pushState|popstate/,

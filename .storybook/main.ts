@@ -7,6 +7,14 @@ const config: StorybookConfig = {
     name: "@storybook/react-vite",
     options: {},
   },
+  async viteFinal(viteConfig) {
+    return {
+      ...viteConfig,
+      plugins: viteConfig.plugins?.filter(
+        (plugin) => plugin && plugin.name !== "react-router",
+      ),
+    };
+  },
 };
 
 export default config;

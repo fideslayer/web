@@ -1,7 +1,6 @@
 import { Auth0Provider } from "@auth0/auth0-react";
 import { lazy, Suspense } from "react";
-import { RouterProvider } from "react-router-dom";
-import { router } from "./app/router";
+import { Outlet } from "react-router";
 import { setAccessTokenProvider } from "./api";
 import { useTranslation } from "./i18n";
 import { AuthenticatedApp } from "./auth/AuthenticatedApp";
@@ -27,8 +26,9 @@ export default function App() {
       <Suspense fallback={null}>
         <WorkspaceContextProvider fallbackWorkspaceIds={["development"]}>
           {/* screenshot-policy: nonvisual-query-rewire */}
+          {/* screenshot-policy: nonvisual-query-rewire -- Framework Mode outlet ownership. */}
           <LazyAgentRuntimeProvider token="dev-ui-token">
-            <RouterProvider router={router} />
+            <Outlet />
           </LazyAgentRuntimeProvider>
         </WorkspaceContextProvider>
       </Suspense>

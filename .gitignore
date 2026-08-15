@@ -3,7 +3,9 @@ node_modules/
 
 # Build output
 /dist/
+/build/
 storybook-static/
+/.react-router/
 
 # Test artifacts
 /coverage/

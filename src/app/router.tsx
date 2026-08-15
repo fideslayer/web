@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { createBrowserRouter } from "react-router-dom";
+import type { RouteObject } from "react-router-dom";
 import { ConfidenceSpeedometerPage } from "../components/ConfidenceSpeedometer/ConfidenceSpeedometerPage";
 import { AppLayout } from "./layout";
 import { OnboardingPage } from "./onboarding-page";
@@ -24,7 +24,7 @@ const AgentAssistantPage = lazy(async () => {
   return { default: module.AgentAssistantPage };
 });
 
-export const router = createBrowserRouter([
+export const legacyRoutes: RouteObject[] = [
   {
     path: "/",
     element: <AppLayout />,
@@ -59,4 +59,4 @@ export const router = createBrowserRouter([
     ],
   },
   ...workspaceNameRoutes,
-]);
+];

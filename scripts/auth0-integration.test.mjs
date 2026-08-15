@@ -19,6 +19,11 @@ test("Auth0 config is driven by Vite env and includes audience", async () => {
   assert.match(config, /audience/);
   assert.match(config, /connection:\s*["']email["']/);
   assert.match(config, /\/auth\/callback/);
+  assert.match(
+    config,
+    /typeof globalThis\.location === "undefined"/,
+    "the framework development server must be able to import auth config without a browser location",
+  );
   assert.match(config, /auth0Config: Auth0RuntimeConfig \| null/);
   assert.match(config, /VITE_DEV_AUTH_BYPASS/);
 });
@@ -78,10 +83,7 @@ test("Auth0 owns the persisted browser session and token refresh", async () => {
 
   assert.match(app, /cacheLocation="localstorage"/);
   assert.match(app, /useRefreshTokens/);
-  assert.ok(
-    authenticatedApp.indexOf("<RouterProvider") > -1,
-    "product routes must remain reachable when the optional agent token is unavailable",
-  );
+  assert.match(app, /<Outlet \/>/);
   assert.doesNotMatch(authenticatedApp, /if \(!agentToken\)/);
   assert.doesNotMatch(authenticatedApp, /tokenError/);
   assert.match(refreshingToken, /getAccessTokenSilently/);
@@ -102,6 +104,7 @@ test("Auth0 owns the persisted browser session and token refresh", async () => {
 
 test("explicit dev preview mode can render the product without Auth0 config", async () => {
   const app = await source("src/App.tsx");
+  const authenticatedApp = await source("src/auth/AuthenticatedApp.tsx");
   const config = await source("src/auth/authConfig.ts");
   const envTypes = await source("src/vite-env.d.ts");
 
@@ -109,5 +112,5 @@ test("explicit dev preview mode can render the product without Auth0 config", as
   assert.match(config, /devAuthBypassEnabled/);
   assert.match(envTypes, /VITE_DEV_AUTH_BYPASS/);
   assert.match(app, /devAuthBypassEnabled/);
-  assert.match(app, /<RouterProvider router=\{router\}/);
+  assert.match(authenticatedApp, /<Outlet \/>/);
 });

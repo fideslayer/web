@@ -1,7 +1,6 @@
 import { useAuth0 } from "@auth0/auth0-react";
 import { lazy, Suspense, useCallback, useEffect, useState } from "react";
-import { RouterProvider } from "react-router-dom";
-import { router } from "../app/router";
+import { Outlet } from "react-router";
 import { useDeleteAccountMutation } from "../app/queries/account";
 import { setAccessTokenProvider } from "../api";
 import { setAuthServiceAccessTokenProvider } from "../generated/auth-service-client";
@@ -122,7 +121,7 @@ export function AuthenticatedApp() {
           }
         >
           <LazyAgentRuntimeProvider token={agentToken}>
-            <RouterProvider router={router} />
+            <Outlet />
           </LazyAgentRuntimeProvider>
         </Suspense>
       </AuthSessionProvider>

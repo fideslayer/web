@@ -13,7 +13,9 @@ const AUTH0_AUDIENCE = clientEnv.VITE_AUTH0_AUDIENCE ?? "";
 const AGENT_MCP_AUDIENCE = clientEnv.VITE_AGENT_MCP_AUDIENCE ?? "";
 
 export const devAuthBypassEnabled = clientEnv.VITE_DEV_AUTH_BYPASS === "true";
-export const auth0RedirectUri = `${globalThis.location.origin}/auth/callback`;
+const browserOrigin =
+  typeof globalThis.location === "undefined" ? "" : globalThis.location.origin;
+export const auth0RedirectUri = `${browserOrigin}/auth/callback`;
 
 export const auth0Config: Auth0RuntimeConfig | null =
   AUTH0_DOMAIN && AUTH0_CLIENT_ID && AUTH0_AUDIENCE
