@@ -64,6 +64,14 @@ const routes = [
     output: "src/app/release-review/screenshots/default.png",
   },
   { path: "/assistant", output: "src/app/assistant/screenshots/default.png" },
+
+  // Audited with axe only; excluded from screenshot capture so they need no
+  // committed visual baselines.
+  { path: "/runs/new", a11yOnly: true },
+  { path: "/reports", a11yOnly: true },
+  { path: "/reports/new", a11yOnly: true },
+  { path: "/onboarding", a11yOnly: true },
+  { path: "/confidence-speedometer", a11yOnly: true },
 ];
 
 const fixtures = {
@@ -411,6 +419,9 @@ async function waitForVisualStability(page, outputPath, options) {
 }
 
 async function main() {
+  const activeRoutes = runA11y
+    ? routes
+    : routes.filter((route) => !route.a11yOnly);
   const api = await startMockServer();
   const runtime = await startMockServer();
   const vitePort = await getFreePort();
@@ -452,8 +463,8 @@ async function main() {
     });
     // The Vite proxy forwards to the deterministic local mock servers above.
 
-    for (const route of routes) {
-      const outputPath = join(webRoot, route.output);
+    for (const route of activeRoutes) {
+      const outputPath = route.output ? join(webRoot, route.output) : null;
       if (!runA11y) {
         mkdirSync(dirname(outputPath), { recursive: true });
         console.log(`capturing ${route.path} -> ${route.output}`);
@@ -561,8 +572,8 @@ async function main() {
   }
   console.log(
     runA11y
-      ? `validated ${routes.length} routes with axe`
-      : `generated ${routes.length} route screenshots`,
+      ? `validated ${activeRoutes.length} routes with axe`
+      : `generated ${activeRoutes.length} route screenshots`,
   );
 }
 
