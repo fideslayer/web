@@ -79,6 +79,16 @@ test("the app route and shell synchronize the selected workspace with the URL", 
     "workspace synchronization should not redirect the assistant route",
   );
   assert.match(
+    workspaceUrlSynchronizer,
+    /const isSystemCreationRoute = location\.pathname\.startsWith\(APP_PATHS\.newSystem\)/,
+    "System creation and its success page should remain available outside a workspace URL",
+  );
+  assert.match(
+    workspaceUrlSynchronizer,
+    /!isSystemCreationRoute/,
+    "workspace synchronization should not redirect System creation routes",
+  );
+  assert.match(
     routeScreenshots,
     /path: "\/workspaces\/development\/systems\/demo-system\/flow\/new"/,
     "route screenshots should exercise the Workspace-scoped Flow creation page",

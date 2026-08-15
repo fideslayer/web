@@ -17,6 +17,7 @@ export function WorkspaceUrlSynchronizer() {
     location.pathname.startsWith("/workspaces/") ||
     /\/[^/]+\/workspace\/new$/.test(location.pathname);
   const isAssistantRoute = location.pathname === "/assistant";
+  const isSystemCreationRoute = location.pathname.startsWith(APP_PATHS.newSystem);
   const {
     isLoading,
     isSuccess,
@@ -52,6 +53,7 @@ export function WorkspaceUrlSynchronizer() {
     if (
       !isWorkspaceScopedRoute &&
       !isAssistantRoute &&
+      !isSystemCreationRoute &&
       (!workspaceName || workspaceName !== workspaceUrlSegment(workspace.name))
     ) {
       void navigate(`${workspacePath}${location.search}${location.hash}`, {
@@ -64,6 +66,7 @@ export function WorkspaceUrlSynchronizer() {
     isLoading,
     isNewWorkspaceRoute,
     isSuccess,
+    isSystemCreationRoute,
     isWorkspaceScopedRoute,
     location.hash,
     location.search,
