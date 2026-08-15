@@ -13,11 +13,6 @@ export function WorkspaceUrlSynchronizer() {
   const isNewWorkspaceRoute =
     authSession !== null &&
     location.pathname === APP_PATHS.newWorkspace(authSession.userId);
-  const isWorkspaceScopedRoute =
-    location.pathname.startsWith("/workspaces/") ||
-    /\/[^/]+\/workspace\/new$/.test(location.pathname);
-  const isAssistantRoute = location.pathname === "/assistant";
-  const isLegacySystemCreationRoute = location.pathname.startsWith("/systems/new");
   const {
     isLoading,
     isSuccess,
@@ -50,31 +45,25 @@ export function WorkspaceUrlSynchronizer() {
     }
 
     const workspacePath = `/${workspaceUrlSegment(workspace.name)}`;
-    if (isLegacySystemCreationRoute) {
-      void navigate(
-        `${workspacePath}${location.pathname}${location.search}${location.hash}`,
-        { replace: true },
-      );
-      return;
-    }
     if (
-      !isWorkspaceScopedRoute &&
-      !isAssistantRoute &&
-      (!workspaceName || workspaceName !== workspaceUrlSegment(workspace.name))
+      !isNewWorkspaceRoute &&
+      workspaceName !== workspaceUrlSegment(workspace.name)
     ) {
-      void navigate(`${workspacePath}${location.search}${location.hash}`, {
-        replace: true,
-      });
+      const pathSuffix = location.pathname === "/" ? "" : location.pathname;
+      void navigate(
+        `${workspacePath}${pathSuffix}${location.search}${location.hash}`,
+        {
+          replace: true,
+        },
+      );
     }
   }, [
-    isAssistantRoute,
     authSession,
     isLoading,
     isNewWorkspaceRoute,
     isSuccess,
-    isLegacySystemCreationRoute,
-    isWorkspaceScopedRoute,
     location.hash,
+    location.pathname,
     location.search,
     navigate,
     selectedWorkspaceId,
