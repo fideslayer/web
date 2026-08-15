@@ -4,6 +4,9 @@ node_modules/
 # Build output
 /dist/
 storybook-static/
+/.nitro/
+/.output/
+/.tanstack/
 
 # Test artifacts
 /coverage/

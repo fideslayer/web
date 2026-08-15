@@ -4,7 +4,16 @@ import i18next from "eslint-plugin-i18next";
 export default [
   // Tooling config files are checked by their owning CLIs, not the app tsconfig
   // that powers typed linting for source files.
-  { ignores: ["vite.config.ts", ".storybook/**", "src/**/*.stories.tsx"] },
+  {
+    ignores: [
+      "vite.config.ts",
+      ".nitro/**",
+      ".output/**",
+      ".tanstack/**",
+      ".storybook/**",
+      "src/**/*.stories.tsx",
+    ],
+  },
   ...recommendedIncremental,
   {
     files: ["src/**/*.tsx"],
