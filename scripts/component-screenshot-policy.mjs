@@ -70,6 +70,12 @@ export function isNonVisualQueryRewire(changedLines) {
   );
 }
 
+export function isStoryProviderOnly(changedLines) {
+  return changedLines.some((line) =>
+    /screenshot-policy: story-provider-only/.test(line),
+  );
+}
+
 function isSourceRewireOnly(baseRef, path) {
   if (!/\.(tsx?|jsx?)$/.test(path)) return false;
   const output = execFileSync(
@@ -90,7 +96,8 @@ function isSourceRewireOnly(baseRef, path) {
     );
   if (
     isTranslationOnlyRewire(changedLines) ||
-    isNonVisualQueryRewire(changedLines)
+    isNonVisualQueryRewire(changedLines) ||
+    isStoryProviderOnly(changedLines)
   )
     return true;
   return (
