@@ -30,7 +30,7 @@ export function setupReadiness(state: RunSetupState): SetupReadiness {
       (environment) =>
         environment.id === state.selectedEnvironment &&
         environment.name.trim() &&
-        environment.initialPrompt.trim(),
+        environment.prompt.trim(),
     ),
     flows: state.selectedExistingFlowIds.length > 0,
     report: state.selectedReportIds.length > 0,

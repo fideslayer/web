@@ -7,7 +7,7 @@ const providerUrl = new URL(
   import.meta.url,
 );
 const mobileSmokeUrl = new URL("mobile-overflow-smoke.mjs", import.meta.url);
-const nginxConfigUrl = new URL("../nginx.conf", import.meta.url);
+const nginxConfigUrl = new URL("../nginx.conf.template", import.meta.url);
 const appLayoutUrl = new URL("../src/app/layout.tsx", import.meta.url);
 const appShellLayoutCssUrl = new URL(
   "../src/app-shell-layout.css",

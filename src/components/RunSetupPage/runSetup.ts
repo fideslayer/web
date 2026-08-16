@@ -66,7 +66,7 @@ export function createInitialRunSetup(): RunSetupState {
 export function validateRunSetup(state: RunSetupState): string | null {
   if (!selectedEnvironment(state))
     return "Pick an environment with an initial prompt.";
-  if (!selectedEnvironment(state)?.initialPrompt.trim())
+  if (!selectedEnvironment(state)?.prompt.trim())
     return "Environment initial prompt is required.";
   if (state.selectedExistingFlowIds.length === 0)
     return "Select at least one saved Flow.";

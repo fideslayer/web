@@ -55,13 +55,13 @@ export const EnvironmentValidationError: Story = {
             id: "blank-name",
             systemName: "Checkout website",
             name: "",
-            initialPrompt: "Run against staging.",
+            prompt: "Run against staging.",
           },
           {
             id: "prod",
             systemName: "Primary website",
             name: "prod",
-            initialPrompt: "",
+            prompt: "",
             accessPolicy: {
               workspace_id: "default",
               grants: {
@@ -94,7 +94,7 @@ export const EnvironmentCreateModal: Story = {
             id: "staging",
             systemName: "Checkout website",
             name: "staging",
-            initialPrompt:
+            prompt:
               "Run against https://staging.example.com with seeded QA users.",
           },
         ]}

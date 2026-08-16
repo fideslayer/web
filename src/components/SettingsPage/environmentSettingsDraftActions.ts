@@ -9,9 +9,8 @@ import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
 import { uniqueEnvironmentId } from "./environmentSettingsHelpers";
 
 export const emptyEnvironmentDraft = {
-  initialPrompt: "",
   name: "",
-  siteUrl: "",
+  prompt: "",
   systemId: "",
   systemName: "",
 };
@@ -54,8 +53,7 @@ export function useEnvironmentSettingsDraftActions({
     systemId: string,
     systemName: string,
     name: string,
-    siteUrl: string,
-    initialPrompt: string,
+    prompt: string,
     setCreateError: (value: string) => void,
   ) => {
     let wasAdded = false;
@@ -81,8 +79,7 @@ export function useEnvironmentSettingsDraftActions({
             systemId,
             systemName,
             name,
-            siteUrl,
-            initialPrompt,
+            prompt,
           },
         ],
       };

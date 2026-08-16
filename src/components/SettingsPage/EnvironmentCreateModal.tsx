@@ -16,8 +16,7 @@ interface EnvironmentCreateModalProps {
     systemId: string;
     systemName: string;
     name: string;
-    siteUrl: string;
-    initialPrompt: string;
+    prompt: string;
   };
   createError: string | null;
   fixedSystemName?: string;
@@ -27,8 +26,7 @@ interface EnvironmentCreateModalProps {
     systemId: string;
     systemName: string;
     name: string;
-    siteUrl: string;
-    initialPrompt: string;
+    prompt: string;
   }) => void;
 }
 
@@ -82,24 +80,14 @@ export function EnvironmentCreateModal({
             onDraftChange({ ...createDraft, name: event.target.value })
           }
         />
-        <TextInput
-          label={t("wf.settings.targetUrl")}
-          placeholder={t("wf.settings.targetUrl")}
-          value={createDraft.siteUrl}
-          onChange={(event) =>
-            onDraftChange({ ...createDraft, siteUrl: event.target.value })
-          }
-        />
         <label>
           {t("wf.settings.initialPrompt")}
           <MarkdownEditor
             ariaLabel={t("wf.settings.initialPrompt")}
             minRows={5}
             placeholder={t("wf.settings.initialPrompt")}
-            value={createDraft.initialPrompt}
-            onChange={(initialPrompt) =>
-              onDraftChange({ ...createDraft, initialPrompt })
-            }
+            value={createDraft.prompt}
+            onChange={(prompt) => onDraftChange({ ...createDraft, prompt })}
           />
         </label>
         <Group justify="flex-end">

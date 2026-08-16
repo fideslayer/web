@@ -832,44 +832,33 @@ test("add environment uses a modal instead of inserting a blank row inline", () 
     "add button should not directly append a blank editor row",
   );
 });
-test("system environments manage target URL as first-class context", () => {
+test("system environments persist reusable target prompts without execution placement", () => {
   const apiTypes = read("apiTypes.ts");
   const runEnvironment = read("components/RunSetupPage/runEnvironment.ts");
   const environmentRow = read("components/SettingsPage/EnvironmentRow.tsx");
   const createModal = read(
     "components/SettingsPage/EnvironmentCreateModal.tsx",
   );
-  const preferences = read("components/RunSetupPage/environmentPreferences.ts");
-  const surface = `${apiTypes}\n${runEnvironment}\n${environmentRow}\n${createModal}\n${preferences}`;
+  const surface = `${apiTypes}\n${runEnvironment}\n${environmentRow}\n${createModal}`;
   assert.match(
     apiTypes,
-    /site_url\?: string \| null/,
-    "environment settings API should carry the optional environment URL",
+    /prompt: string/,
+    "environment settings API should persist a reusable prompt",
   );
   assert.match(
     runEnvironment,
-    /siteUrl\?: string/,
-    "environment draft should track URL separately from prompt copy",
-  );
-  assert.match(
-    surface,
-    /siteUrl/,
-    "environment management should expose a dedicated target URL field",
-  );
-  assert.match(
-    surface,
-    /site_url/,
-    "saved environment settings should persist the target URL separately",
-  );
-  assert.match(
-    surface,
-    /selectedEnvironment\(state\)\?\.siteUrl/,
-    "run setup should use the selected environment URL first",
+    /prompt: string/,
+    "environment draft should carry one target prompt",
   );
   assert.doesNotMatch(
-    environmentRow,
-    /extractFirstUrl\(environment\.initialPrompt\)/,
-    "URL preview should not depend on parsing the prompt field",
+    runEnvironment,
+    /siteUrl|site_url|initial_prompt/,
+    "environment state must not retain URL or legacy prompt fields",
+  );
+  assert.doesNotMatch(
+    surface,
+    /runtime:\s*\"(?:docker|kubernetes)\"/,
+    "environment management must not encode runtime placement",
   );
 });
 test("environment management does not let users choose runtime infrastructure", () => {
