@@ -39,7 +39,3 @@ export function uniqueEnvironmentId(
   }
   return candidate;
 }
-
-export function extractFirstUrl(value: string) {
-  return value.match(/https?:\/\/[^\s)]+/)?.[0] ?? "";
-}
