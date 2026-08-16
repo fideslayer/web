@@ -29,8 +29,7 @@ export function EnvironmentSettings({
       (environment) => environment.id === settings.selected?.id,
     ) ?? scopedEnvironments[0];
   const completeCount = scopedEnvironments.filter(
-    (environment) =>
-      environment.name.trim() && environment.prompt.trim(),
+    (environment) => environment.name.trim() && environment.prompt.trim(),
   ).length;
   const {
     createDraft,
