@@ -10,16 +10,14 @@ export const defaultEnvironmentPrompts: EnvironmentPromptDraft[] = [
     systemName: "Primary website",
     name: "staging",
     accessPolicy: defaultSystemAccessPolicy,
-    siteUrl: "https://stg.x.com",
-    initialPrompt: "Use staging seeded data.",
+    prompt: "Use the staging target at https://stg.x.com with seeded data.",
   },
   {
     id: "prod",
     systemName: "Primary website",
     name: "prod",
     accessPolicy: defaultSystemAccessPolicy,
-    siteUrl: "https://app.x.com",
-    initialPrompt: "Use production release-owner data.",
+    prompt: "Use the production release-owner target at https://app.x.com.",
   },
 ];
 
@@ -32,11 +30,10 @@ export function normalizeEnvironmentPrompts(
       systemId: environment.systemId?.trim() || undefined,
       systemName: environment.systemName?.trim() || "Primary website",
       name: environment.name.trim(),
-      siteUrl: environment.siteUrl?.trim() || undefined,
-      initialPrompt: environment.initialPrompt.trim(),
+      prompt: environment.prompt.trim(),
       accessPolicy: environment.accessPolicy ?? defaultSystemAccessPolicy,
     }))
-    .filter((environment) => environment.name || environment.initialPrompt);
+    .filter((environment) => environment.name || environment.prompt);
   return normalized.length > 0 ? normalized : defaultEnvironmentPrompts;
 }
 
@@ -46,8 +43,7 @@ export function environmentSettingsToDrafts(settings: EnvironmentSettings) {
       id: name,
       systemId: environment.system_id?.trim() || undefined,
       name,
-      siteUrl: environment.site_url?.trim() || undefined,
-      initialPrompt: environment.initial_prompt,
+      prompt: environment.prompt,
       accessPolicy: environment.access_policy ?? defaultSystemAccessPolicy,
     })),
   );

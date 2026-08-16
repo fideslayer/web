@@ -54,23 +54,13 @@ export function EnvironmentRow({
             onUpdate(environment.id, { name: event.target.value })
           }
         />
-        <TextInput
-          label={t("wf.settings.targetUrl")}
-          placeholder={t("wf.settings.targetUrl")}
-          value={environment.siteUrl ?? ""}
-          onChange={(event) =>
-            onUpdate(environment.id, { siteUrl: event.target.value })
-          }
-        />
         <label>
           {t("wf.settings.initialPrompt")}
           <MarkdownEditor
             ariaLabel={t("wf.settings.initialPrompt")}
             minRows={4}
-            value={environment.initialPrompt}
-            onChange={(initialPrompt) =>
-              onUpdate(environment.id, { initialPrompt })
-            }
+            value={environment.prompt}
+            onChange={(prompt) => onUpdate(environment.id, { prompt })}
           />
         </label>
       </Stack>

@@ -30,7 +30,7 @@ export function EnvironmentSettings({
     ) ?? scopedEnvironments[0];
   const completeCount = scopedEnvironments.filter(
     (environment) =>
-      environment.name.trim() && environment.initialPrompt.trim(),
+      environment.name.trim() && environment.prompt.trim(),
   ).length;
   const {
     createDraft,

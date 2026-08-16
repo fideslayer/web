@@ -8,12 +8,9 @@ import type {
   TraceReviewStatus,
 } from "./evidenceTypes";
 import type { SystemAccessPolicy } from "./systemAccessTypes";
-export type EnvironmentRuntime = "docker" | "kubernetes";
 export interface FlowEnvironment {
   access_policy?: SystemAccessPolicy | null;
-  initial_prompt: string;
-  runtime?: EnvironmentRuntime;
-  site_url?: string | null;
+  prompt: string;
   system_id?: string | null;
 }
 export interface EnvironmentSettings {

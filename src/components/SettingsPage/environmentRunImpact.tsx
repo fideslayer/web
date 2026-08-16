@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "../../i18n";
 import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
-import { extractFirstUrl } from "./environmentSettingsHelpers";
 
 type EnvironmentRunImpactProperties = {
   flowCreationPath?: string;
@@ -14,7 +13,6 @@ export function EnvironmentRunImpact({
   selected,
 }: EnvironmentRunImpactProperties) {
   const { t } = useTranslation();
-  const selectedTarget = extractFirstUrl(selected?.initialPrompt ?? "");
   return (
     <aside
       className="environment-run-impact"
@@ -48,8 +46,7 @@ export function EnvironmentRunImpact({
             workspace: selected?.accessPolicy?.workspace_id || "default",
           })}
         </span>
-        <p>{selected?.initialPrompt.trim() || t("ui.env.addPrompt")}</p>
-        {selectedTarget ? <a href={selectedTarget}>{selectedTarget}</a> : null}
+        <p>{selected?.prompt.trim() || t("ui.env.addPrompt")}</p>
       </div>
       {flowCreationPath ? (
         <Link className="use-in-run-link" to={flowCreationPath}>
