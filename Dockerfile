@@ -25,6 +25,8 @@ COPY . ./
 RUN pnpm install --frozen-lockfile && pnpm build
 
 FROM nginx:1.27-alpine
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+# The official entrypoint renders templates with the container environment,
+# keeping the Auth Service key out of the browser bundle.
+COPY nginx.conf.template /etc/nginx/templates/default.conf.template
 COPY --from=build /src/dist /usr/share/nginx/html
 EXPOSE 80
