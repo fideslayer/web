@@ -66,10 +66,10 @@ describe("Auth Service workspace client", () => {
       "utf8",
     );
     expect(nginxConfig).toContain(
-      "location = /auth/v1/workspaces {\n        proxy_set_header X-Auth-Service-Key \"${AUTH_SERVICE_API_KEY}\";\n        proxy_pass http://auth-service:8788/v1/workspaces;",
+      'location = /auth/v1/workspaces {\n        proxy_set_header X-Auth-Service-Key "${AUTH_SERVICE_API_KEY}";\n        proxy_pass http://auth-service:8788/v1/workspaces;',
     );
     expect(nginxConfig).toContain(
-      "location ~ ^/auth/v1/workspaces/(.+)$ {\n        proxy_set_header X-Auth-Service-Key \"${AUTH_SERVICE_API_KEY}\";\n        proxy_pass http://auth-service:8788/v1/workspaces/$1;",
+      'location ~ ^/auth/v1/workspaces/(.+)$ {\n        proxy_set_header X-Auth-Service-Key "${AUTH_SERVICE_API_KEY}";\n        proxy_pass http://auth-service:8788/v1/workspaces/$1;',
     );
     expect(nginxConfig).not.toContain("location /auth/");
   });
