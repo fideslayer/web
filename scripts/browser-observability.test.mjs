@@ -29,7 +29,7 @@ test("telemetry exports only when an OTLP endpoint is configured", async () => {
 });
 
 test("the production web server proxies browser OTLP trace requests", async () => {
-  const nginx = await read("nginx.conf");
+  const nginx = await read("nginx.conf.template");
 
   assert.match(nginx, /location = \/v1\/traces/);
   assert.match(nginx, /otel-collector:4318/);
