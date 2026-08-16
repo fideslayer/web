@@ -9,8 +9,10 @@ type LoginWithRedirect = (options?: RedirectLoginOptions) => Promise<void>;
 
 export function UniversalEmailSignIn({
   loginWithRedirect,
+  returnTo = "/",
 }: {
   loginWithRedirect: LoginWithRedirect;
+  returnTo?: string;
 }) {
   const { t } = useTranslation();
   const [email, setEmail] = useState("");
@@ -23,7 +25,7 @@ export function UniversalEmailSignIn({
     setStatus(null);
     try {
       await loginWithRedirect({
-        appState: { returnTo: "/" },
+        appState: { returnTo },
         authorizationParams: {
           audience: auth0Config?.audience,
           connection: "email",

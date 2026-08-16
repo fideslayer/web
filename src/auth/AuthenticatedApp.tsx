@@ -1,7 +1,8 @@
 import { useAuth0 } from "@auth0/auth0-react";
-import { lazy, Suspense, useCallback } from "react";
+import { lazy, Suspense, useCallback, useState } from "react";
 import { RouterProvider } from "react-router-dom";
 import { router } from "../app/router";
+import { queryClient } from "../app/queryClient";
 import { useDeleteAccountMutation } from "../app/queries/account";
 import { setAccessTokenProvider } from "../api";
 import { setAuthServiceAccessTokenProvider } from "../generated/auth-service-client";
@@ -36,6 +37,8 @@ export function AuthenticatedApp() {
   } = useAuth0();
   const deleteAccount = useDeleteAccountMutation();
   const isAuthCallback = isAuthCallbackPath();
+  const [requiresSignIn, setRequiresSignIn] = useState(false);
+  const signInReturnTo = `${globalThis.location.pathname}${globalThis.location.search}${globalThis.location.hash}`;
   const { token: agentToken } = useRefreshingAccessToken(
     isAuthenticated,
     getAccessTokenSilently,
@@ -51,6 +54,13 @@ export function AuthenticatedApp() {
     setRegistryAccessTokenProvider(null);
     void logout({ logoutParams: { returnTo: globalThis.location.origin } });
   }, [logout]);
+  const handleWorkspaceUnauthorized = useCallback(() => {
+    setAccessTokenProvider(null);
+    setAuthServiceAccessTokenProvider(null);
+    setRegistryAccessTokenProvider(null);
+    queryClient.clear();
+    setRequiresSignIn(true);
+  }, []);
 
   const handleDeleteAccount = useCallback(async () => {
     await deleteAccount.mutateAsync();
@@ -73,8 +83,13 @@ export function AuthenticatedApp() {
       <AuthScreen title={t("app.auth.error.title")} detail={error.message} />
     );
   }
-  if (!isAuthenticated) {
-    return <UniversalEmailSignIn loginWithRedirect={loginWithRedirect} />;
+  if (!isAuthenticated || requiresSignIn) {
+    return (
+      <UniversalEmailSignIn
+        loginWithRedirect={loginWithRedirect}
+        returnTo={signInReturnTo}
+      />
+    );
   }
   if (apiTokenError) {
     return (
@@ -91,7 +106,7 @@ export function AuthenticatedApp() {
   }
 
   return (
-    <WorkspaceContextProvider>
+    <WorkspaceContextProvider onUnauthorized={handleWorkspaceUnauthorized}>
       <AuthSessionProvider
         email={user?.email ?? user?.name ?? "Signed in"}
         userId={user?.sub ?? user?.email ?? user?.name ?? "signed-in-user"}

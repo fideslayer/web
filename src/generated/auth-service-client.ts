@@ -3,6 +3,22 @@ import type { paths } from "./auth-service";
 
 type AccessTokenProvider = () => Promise<string | null>;
 
+export class UnauthorizedWorkspaceRequestError extends Error {
+  constructor() {
+    super("Your session has expired. Please sign in again.");
+    this.name = "UnauthorizedWorkspaceRequestError";
+  }
+}
+
+function isUnauthorizedResponse(error: unknown) {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    "error" in error &&
+    error.error === "unauthorized"
+  );
+}
+
 declare global {
   interface Window {
     __API_BASE_URL__?: string;
@@ -34,6 +50,9 @@ export function setAuthServiceAccessTokenProvider(
 
 export async function listWorkspaces() {
   const { data, error } = await authServiceClient.GET("/v1/workspaces");
+  if (isUnauthorizedResponse(error)) {
+    throw new UnauthorizedWorkspaceRequestError();
+  }
   if (error || !data) {
     throw new Error("Unable to load your workspaces.");
   }
