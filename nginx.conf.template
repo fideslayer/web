@@ -19,12 +19,15 @@ server {
     location /api/ {
         proxy_pass http://api:8787/api/;
     }
-    # Workspaces are browser-facing Auth Service resources. Keep the private
-    # verification and service-to-service endpoints off the public proxy.
+    # Browser workspace calls retain the user's bearer token. The browser never
+    # receives the private Auth Service key; nginx supplies it to the internal
+    # Auth Service hop only.
     location = /auth/v1/workspaces {
+        proxy_set_header X-Auth-Service-Key "${AUTH_SERVICE_API_KEY}";
         proxy_pass http://auth-service:8788/v1/workspaces;
     }
     location ~ ^/auth/v1/workspaces/(.+)$ {
+        proxy_set_header X-Auth-Service-Key "${AUTH_SERVICE_API_KEY}";
         proxy_pass http://auth-service:8788/v1/workspaces/$1;
     }
     location /artifacts/ {
