@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { useWorkspacesQuery } from "../app/queries/workspaces/useWorkspacesQuery";
+import { UnauthorizedWorkspaceRequestError } from "../generated/auth-service-client";
 import type { components } from "../generated/auth-service";
 
 type Workspace = components["schemas"]["Workspace"];
@@ -21,12 +22,14 @@ type WorkspaceContextProviderProps = {
   fallbackWorkspaceIds?: string[];
   getAccessToken?: () => Promise<string>;
   fallbackWorkspaces?: Workspace[];
+  onUnauthorized?: () => void;
 };
 
 export function WorkspaceContextProvider({
   children,
   fallbackWorkspaceIds,
   fallbackWorkspaces: providedFallbackWorkspaces,
+  onUnauthorized,
 }: WorkspaceContextProviderProps) {
   const fallbackWorkspaces = useMemo(
     () =>
@@ -51,6 +54,12 @@ export function WorkspaceContextProvider({
   const [selectedWorkspaceId, setSelectedWorkspaceId] = useState<string | null>(
     fallbackWorkspaces?.[0]?.id ?? null,
   );
+
+  useEffect(() => {
+    if (workspacesQuery.error instanceof UnauthorizedWorkspaceRequestError) {
+      onUnauthorized?.();
+    }
+  }, [onUnauthorized, workspacesQuery.error]);
 
   useEffect(() => {
     setSelectedWorkspaceId((current) =>

@@ -1,5 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
-import { listWorkspaces } from "../../../generated/auth-service-client";
+import {
+  listWorkspaces,
+  UnauthorizedWorkspaceRequestError,
+} from "../../../generated/auth-service-client";
 import { workspaceQueryKey } from "./workspaceQueryKey";
 
 export function useWorkspacesQuery(enabled = true) {
@@ -7,5 +10,6 @@ export function useWorkspacesQuery(enabled = true) {
     queryKey: workspaceQueryKey,
     queryFn: listWorkspaces,
     enabled,
+    retry: (_, error) => !(error instanceof UnauthorizedWorkspaceRequestError),
   });
 }
