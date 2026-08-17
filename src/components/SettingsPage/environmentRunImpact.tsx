@@ -26,7 +26,7 @@ export function EnvironmentRunImpact({
       </h3>
       <ol>
         <li>{t("ui.env.whatChanges")}</li>
-        <li>{t("wf.settings.accessPolicy")}</li>
+        <li>{t("wf.settings.initialPrompt")}</li>
         <li>{t("wf.setup.authHints")}</li>
         <li>{t("wf.setup.existingFlows")}</li>
         <li>{t("wf.settings.kubernetesRuntime")}</li>
@@ -41,11 +41,6 @@ export function EnvironmentRunImpact({
             {selected.name.trim()} {t("ui.env.environment")}
           </span>
         ) : null}
-        <span>
-          {t("ui.env.workspace", {
-            workspace: selected?.accessPolicy?.workspace_id || "default",
-          })}
-        </span>
         <p>{selected?.prompt.trim() || t("ui.env.addPrompt")}</p>
       </div>
       {flowCreationPath ? (

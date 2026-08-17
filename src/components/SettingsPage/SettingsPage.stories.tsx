@@ -62,17 +62,6 @@ export const EnvironmentValidationError: Story = {
             systemName: "Primary website",
             name: "prod",
             prompt: "",
-            accessPolicy: {
-              workspace_id: "default",
-              grants: {
-                view_system: [{ required: { system_role: "admin" } }],
-                edit_system: [{ required: { system_role: "admin" } }],
-                manage_environments: [{ required: { system_role: "admin" } }],
-                trigger_run: [{ required: { system_role: "runner" } }],
-                view_report: [{ required: { system_role: "viewer" } }],
-                manage_access: [{ required: { system_role: "admin" } }],
-              },
-            },
           },
         ]}
       />

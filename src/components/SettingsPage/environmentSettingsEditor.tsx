@@ -1,6 +1,5 @@
 import { Button } from "@mantine/core";
 import { useTranslation } from "../../i18n";
-import type { SystemAccessPolicy } from "../../systemAccessTypes";
 import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 import { SystemCard } from "./SystemCard";
@@ -19,7 +18,6 @@ interface EnvironmentEditorProps {
 
   onRemove: (id: string) => void;
   onSelect: (id: string) => void;
-  onSystemPolicyChange: (systemId: string, policy: SystemAccessPolicy) => void;
   onSystemRename: (systemId: string, nextName: string) => void;
   onUpdate: (id: string, patch: Partial<EnvironmentPromptDraft>) => void;
 }
@@ -35,7 +33,6 @@ export function EnvironmentEditor({
 
   onRemove,
   onSelect,
-  onSystemPolicyChange,
   onSystemRename,
   onUpdate,
 }: EnvironmentEditorProps) {
@@ -75,7 +72,6 @@ export function EnvironmentEditor({
             onCreateEnvironment={onCreateEnvironment}
             onRemove={onRemove}
             onSelect={onSelect}
-            onSystemPolicyChange={onSystemPolicyChange}
             onSystemRename={onSystemRename}
             onUpdate={onUpdate}
           />
