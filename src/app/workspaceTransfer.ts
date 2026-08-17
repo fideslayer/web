@@ -1,5 +1,7 @@
 import { useCallback } from "react";
+import type { Flow } from "../api";
 import type { SystemCreateDraft } from "../components/SettingsPage/SystemCreateModal";
+import type { EnvironmentPromptDraft } from "../components/RunSetupPage/runEnvironment";
 import { createWorkspaceTransferFile } from "../workspaceTransfer";
 import type { WorkspaceTransferFile } from "../workspaceTransfer";
 import { useCreateFlowMutation, useFlowsQuery } from "./queries/flowsAndRuns";
@@ -33,19 +35,34 @@ export function useWorkspaceTransfer({
 
   const importWorkspace = useCallback(
     async (snapshot: WorkspaceTransferFile) => {
-      await Promise.all(
-        snapshot.systems.map((system) =>
-          createSystem({ systemName: system.name }).then(
-            (result) => result.systemId,
+      const environments: EnvironmentPromptDraft[] = [];
+      const flowsToCreate: Omit<Flow, "id" | "created_at">[] = [];
+
+      for (const {
+        system,
+        environments: systemEnvironments,
+        flows: systemFlows,
+      } of snapshot.systems) {
+        const result = await createSystem({ systemName: system.name });
+        environments.push(
+          ...systemEnvironments.map((environment) => ({
+            ...environment,
+            systemId: result.systemId,
+          })),
+        );
+        flowsToCreate.push(
+          ...systemFlows.map(
+            ({ created_at: _createdAt, id: _id, ...flow }) => ({
+              ...flow,
+              system_id: result.systemId,
+            }),
           ),
-        ),
-      );
-      await writeEnvironmentPromptsMutation.mutateAsync(snapshot.environments);
+        );
+      }
+
+      await writeEnvironmentPromptsMutation.mutateAsync(environments);
       await Promise.all(
-        snapshot.flows.map(async (flow) => {
-          const { created_at: _createdAt, id: _id, ...flowInput } = flow;
-          await createFlowMutation.mutateAsync(flowInput);
-        }),
+        flowsToCreate.map((flow) => createFlowMutation.mutateAsync(flow)),
       );
     },
     [createFlowMutation, createSystem, writeEnvironmentPromptsMutation],

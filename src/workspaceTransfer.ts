@@ -2,25 +2,41 @@ import type { Flow } from "./api";
 import type { EnvironmentPromptDraft } from "./components/RunSetupPage/runEnvironment";
 import type { SystemRecord } from "./systems";
 
-const WORKSPACE_TRANSFER_VERSION = 1;
+const WORKSPACE_TRANSFER_VERSION = 2;
+
+interface WorkspaceSystemTransfer {
+  system: SystemRecord;
+  flows: Flow[];
+  environments: EnvironmentPromptDraft[];
+}
 
 export interface WorkspaceTransferFile {
   format: "fideslayer-workspace";
   version: typeof WORKSPACE_TRANSFER_VERSION;
   exported_at: string;
+  systems: WorkspaceSystemTransfer[];
+}
+
+export interface WorkspaceTransferInput {
+  systems: SystemRecord[];
   flows: Flow[];
   environments: EnvironmentPromptDraft[];
-  systems: SystemRecord[];
 }
 
 export function createWorkspaceTransferFile(
-  input: Omit<WorkspaceTransferFile, "format" | "version" | "exported_at">,
+  input: WorkspaceTransferInput,
 ): WorkspaceTransferFile {
   return {
     format: "fideslayer-workspace",
     version: WORKSPACE_TRANSFER_VERSION,
     exported_at: new Date().toISOString(),
-    ...input,
+    systems: input.systems.map((system) => ({
+      system,
+      flows: input.flows.filter(({ system_id }) => system_id === system.id),
+      environments: input.environments.filter(
+        (environment) => environment.systemId === system.id,
+      ),
+    })),
   };
 }
 
@@ -42,18 +58,11 @@ export function parseWorkspaceTransferFile(
   if (
     !isRecord(value) ||
     value.format !== "fideslayer-workspace" ||
-    value.version !== WORKSPACE_TRANSFER_VERSION
+    value.version !== WORKSPACE_TRANSFER_VERSION ||
+    !Array.isArray(value.systems) ||
+    !value.systems.every(isWorkspaceSystemTransfer)
   ) {
     throw new Error("This is not a supported FidesLayer workspace export.");
-  }
-  if (
-    !Array.isArray(value.flows) ||
-    !Array.isArray(value.environments) ||
-    !Array.isArray(value.systems)
-  ) {
-    throw new Error(
-      "The workspace export is missing flows, environments, or systems.",
-    );
   }
   return {
     format: "fideslayer-workspace",
@@ -62,10 +71,21 @@ export function parseWorkspaceTransferFile(
       typeof value.exported_at === "string"
         ? value.exported_at
         : new Date(0).toISOString(),
-    flows: value.flows as Flow[],
-    environments: value.environments as EnvironmentPromptDraft[],
-    systems: value.systems as SystemRecord[],
+    systems: value.systems,
   };
+}
+
+function isWorkspaceSystemTransfer(
+  value: unknown,
+): value is WorkspaceSystemTransfer {
+  return (
+    isRecord(value) &&
+    isRecord(value.system) &&
+    typeof value.system.id === "string" &&
+    typeof value.system.name === "string" &&
+    Array.isArray(value.flows) &&
+    Array.isArray(value.environments)
+  );
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
