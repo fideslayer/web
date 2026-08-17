@@ -28,10 +28,8 @@ type Story = StoryObj<typeof meta>;
 
 const emptyWorkspaceTransfer: WorkspaceTransferFile = {
   format: "fideslayer-workspace",
-  version: 1,
+  version: 2,
   exported_at: new Date(0).toISOString(),
-  environments: [],
-  flows: [],
   systems: [],
 };
 
