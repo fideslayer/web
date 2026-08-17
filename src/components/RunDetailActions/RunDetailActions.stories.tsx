@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { runs } from "../../stories/sampleData";
+import { ExecutionActions } from "./ExecutionActions";
 import { HumanReview, StopRunButton } from "./RunDetailActions";
 
 const meta = {
@@ -8,6 +9,16 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
+
+export const ExecutionActionsReady: Story = {
+  render: () => (
+    <ExecutionActions
+      run={{ ...runs[0], id: "run-ready", status: "ready" }}
+      onChanged={() => undefined}
+      onError={() => undefined}
+    />
+  ),
+};
 
 export const HumanReviewPending: Story = {
   render: () => (

@@ -78,7 +78,9 @@ export function isStoryProviderOnly(changedLines) {
 
 function isSourceRewireOnly(baseRef, path) {
   if (!/\.(tsx?|jsx?)$/.test(path)) return false;
-  const output = execFileSync(
+  let output;
+  try {
+    output = execFileSync(
     "git",
     ["diff", "--unified=0", `${baseRef}...HEAD`, "--", path],
     {
@@ -86,6 +88,9 @@ function isSourceRewireOnly(baseRef, path) {
       encoding: "utf8",
     },
   );
+  } catch {
+    return false;
+  }
   const changedLines = output
     .split("\n")
     .filter(
