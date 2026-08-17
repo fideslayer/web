@@ -28,7 +28,11 @@ export function ExecutionActions({
       <button className="pass" onClick={() => void executeLocally()}>
         {t("ui.runs.executeLocal")}
       </button>
-      <button className="secondary" disabled title={t("ui.runs.remoteDisabled")}>
+      <button
+        className="secondary"
+        disabled
+        title={t("ui.runs.remoteDisabled")}
+      >
         {t("ui.runs.executeRemote")}
       </button>
     </>

@@ -44,7 +44,8 @@ export const RUNS_TRANSLATIONS = {
       "¿Eliminar temporalmente esta ejecución? Se conservarán su registro y artefactos.",
     "ui.runs.executeLocal": "Ejecutar con mi agente local",
     "ui.runs.executeRemote": "Ejecutar de forma remota (próximamente)",
-    "ui.runs.remoteDisabled": "La ejecución remota está deshabilitada por ahora",
+    "ui.runs.remoteDisabled":
+      "La ejecución remota está deshabilitada por ahora",
   },
   he: {
     "ui.runs.title": "הרצות",
