@@ -1,19 +1,9 @@
 import type { RouteObject } from "react-router-dom";
-import { SystemFlowPage } from "./systems/[systemId]/flow/page";
-import { NewSystemFlowPage } from "./systems/[systemId]/flow/new/page";
+import { systemRoutes } from "./systems/[systemId]/router";
 
 export const workspaceRoutes = [
   {
     path: "workspaces/:workspaceId",
-    children: [
-      {
-        path: "systems/:systemId/flow",
-        element: <SystemFlowPage />,
-      },
-      {
-        path: "systems/:systemId/flow/new",
-        element: <NewSystemFlowPage />,
-      },
-    ],
+    children: [...systemRoutes],
   },
 ] satisfies RouteObject[];
