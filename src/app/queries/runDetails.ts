@@ -56,6 +56,18 @@ export function useArchiveRunMutation() {
   });
 }
 
+export function useDeleteRunMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (runId: string) => api.deleteRun(runId),
+    onSuccess: (_, runId) =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: queryKeys.runs }),
+        queryClient.removeQueries({ queryKey: queryKeys.evidence(runId) }),
+      ]),
+  });
+}
+
 export function useStopRunMutation() {
   const invalidateRunDetails = useInvalidateRunDetails();
   return useMutation({

@@ -8,7 +8,7 @@ import {
 import { LOCAL_STORAGE_KEYS } from "../../localStorageKeys";
 import { runStatusLabel } from "../../runStatus";
 import { HelpLabel, HelpTooltip } from "../HelpTooltip/HelpTooltip";
-import { StopRunButton } from "../RunDetailActions";
+import { DeleteRunButton, ExecutionActions, StopRunButton } from "../RunDetailActions";
 import { isLangSmithTraceUrl, playwrightViewerHref, RunArtifacts } from "../RunDetailArtifacts";
 import { RunRuntimeFailure } from "../RunRuntimeFailure";
 import {
@@ -29,8 +29,17 @@ import { ReportSurface, type ReviewDecision } from "../ReportSurface";
 import { useRunRetry } from "./useRunRetry";
 import { RunProgressCard } from "./RunProgressCard";
 import { useTranslation } from "../../i18n";
-
-export function RunDetail({ flow, runId, onChanged }: { flow: Flow | null; runId: string; onChanged: () => void }) {
+export function RunDetail({
+  flow,
+  runId,
+  onChanged,
+  onDeleted,
+}: {
+  flow: Flow | null;
+  runId: string;
+  onChanged: () => void;
+  onDeleted: () => void;
+}) {
   const { t } = useTranslation();
   const evidenceQuery = useRunEvidenceQuery(runId);
   const reviewRun = useReviewRunMutation();
@@ -39,13 +48,11 @@ export function RunDetail({ flow, runId, onChanged }: { flow: Flow | null; runId
   const [note, setNote] = useState("");
   const [error, setError] = useState<string | null>(null);
   const { retryError, retrying, retryRun } = useRunRetry(onChanged);
-
   if (error) return <div className="error">{error}</div>;
   if (evidenceQuery.error)
     return <div className="error">{String(evidenceQuery.error)}</div>;
   if (!evidenceQuery.data)
     return <div className="empty">{t("ui.report.runReport")}</div>;
-
   const evidence = evidenceQuery.data;
 
   const { run, logs, manager } = evidence;
@@ -94,7 +101,9 @@ export function RunDetail({ flow, runId, onChanged }: { flow: Flow | null; runId
         )}
         {run.blocked_bucket && <span className="bucket">{run.blocked_bucket.replaceAll("_", " ")}</span>}
         {finalReason && <span className="bucket">{finalReason}</span>}
+        <ExecutionActions run={run} onChanged={onChanged} onError={setError} />
         <StopRunButton run={run} onChanged={onChanged} />
+        <DeleteRunButton run={run} onDeleted={onDeleted} />
         <button className="secondary" onClick={() => setArchived(!run.archived_at)}>
           {run.archived_at ? t("ui.report.rerun") : t("ui.report.manualActions")}
         </button>

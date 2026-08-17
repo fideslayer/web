@@ -78,14 +78,19 @@ export function isStoryProviderOnly(changedLines) {
 
 function isSourceRewireOnly(baseRef, path) {
   if (!/\.(tsx?|jsx?)$/.test(path)) return false;
-  const output = execFileSync(
-    "git",
-    ["diff", "--unified=0", `${baseRef}...HEAD`, "--", path],
-    {
-      cwd: repoRoot,
-      encoding: "utf8",
-    },
-  );
+  let output;
+  try {
+    output = execFileSync(
+      "git",
+      ["diff", "--unified=0", `${baseRef}...HEAD`, "--", path],
+      {
+        cwd: repoRoot,
+        encoding: "utf8",
+      },
+    );
+  } catch {
+    return false;
+  }
   const changedLines = output
     .split("\n")
     .filter(
@@ -125,6 +130,7 @@ async function isPrettierOnly(baseRef, path) {
     const baseSource = execFileSync("git", ["show", `${baseRef}:${path}`], {
       cwd: repoRoot,
       encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
     });
     const formattedBaseSource = await format(baseSource, { filepath: path });
     return (

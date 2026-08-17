@@ -55,6 +55,7 @@ export const ArchivedEvidence: Story = {
     runId: archivedEvidence.run.id,
     flow: flows[1],
     onChanged: () => undefined,
+    onDeleted: () => undefined,
   },
 };
 
@@ -63,6 +64,7 @@ export const LoadedEvidence: Story = {
     runId: evidence.run.id,
     flow: flows[1],
     onChanged: () => undefined,
+    onDeleted: () => undefined,
   },
 };
 
@@ -71,6 +73,7 @@ export const LiveProgress: Story = {
     runId: runningEvidence.run.id,
     flow: flows[0],
     onChanged: () => undefined,
+    onDeleted: () => undefined,
   },
 };
 
@@ -79,5 +82,6 @@ export const PartialEvidence: Story = {
     runId: partialEvidence.run.id,
     flow: flows[1],
     onChanged: () => undefined,
+    onDeleted: () => undefined,
   },
 };

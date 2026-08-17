@@ -1,4 +1,4 @@
-import type { Flow, Validation, WorkspaceReport } from "../../api";
+import type { Flow, WorkspaceReport } from "../../api";
 import type { RunSetupState } from "./runSetup";
 
 export interface RunSetupPageProps {
@@ -7,5 +7,5 @@ export interface RunSetupPageProps {
   existingReports?: WorkspaceReport[];
   initialReportIds?: string[];
   initialState?: RunSetupState;
-  onStarted: (validation: Validation) => Promise<void> | void;
+  onStarted: () => Promise<void> | void;
 }

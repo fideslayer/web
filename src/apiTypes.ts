@@ -103,7 +103,13 @@ export interface Run {
   id: string;
   flow_id: string;
   status:
-    "initializing" | "running" | "done" | "blocked" | "stopped" | "failed";
+    | "ready"
+    | "initializing"
+    | "running"
+    | "done"
+    | "blocked"
+    | "stopped"
+    | "failed";
   confidence: number | null;
   agent_result: number | null;
   agent_summary: string | null;
@@ -117,6 +123,7 @@ export interface Run {
   reviewed_at: string | null;
   archived_at: string | null;
   environment_key?: string | null;
+  execution_target?: "local_agent" | "remote" | null;
 }
 
 export type ManagerContainerSnapshot =

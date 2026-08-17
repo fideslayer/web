@@ -43,6 +43,19 @@ export const Default: Story = {
   },
 };
 
+export const CreatesReadyRun: Story = {
+  args: {
+    existingFlows: flows,
+    existingReports: reports,
+    initialState: {
+      ...initialRunSetup,
+      selectedExistingFlowIds: ["flow-export"],
+      selectedReportIds: ["report-release"],
+    },
+    onStarted: () => undefined,
+  },
+};
+
 export const ReportPreselected: Story = {
   args: {
     existingFlows: flows,

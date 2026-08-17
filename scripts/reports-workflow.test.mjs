@@ -122,13 +122,8 @@ test("the create menu opens report creation and run setup starts only selected s
   );
   assert.match(
     runSetup,
-    /report_ids: state\.selectedReportIds/,
-    "validation starts should send selected report ids",
-  );
-  assert.match(
-    runSetup,
-    /flow_ids: state\.selectedExistingFlowIds/,
-    "validation starts should send selected flow ids directly",
+    /runApi\.createRun/,
+    "run setup should persist selected saved Flows without auto-triggering them",
   );
   assert.doesNotMatch(
     runSetup,
