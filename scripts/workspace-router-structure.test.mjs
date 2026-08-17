@@ -6,9 +6,12 @@ import { test } from "vitest";
 const root = new URL("..", import.meta.url).pathname;
 const read = (path) => readFileSync(join(root, "src", path), "utf8");
 
-test("workspace-scoped routes are owned by the workspace route module", () => {
+test("workspace-scoped routes compose System-owned route modules", () => {
   const router = read("app/router.tsx");
   const workspaceRouter = read("app/workspaces/[workspaceId]/router.tsx");
+  const systemRouter = read(
+    "app/workspaces/[workspaceId]/systems/[systemId]/router.tsx",
+  );
 
   assert.match(
     router,
@@ -32,7 +35,22 @@ test("workspace-scoped routes are owned by the workspace route module", () => {
   );
   assert.match(
     workspaceRouter,
-    /path: "systems\/:systemId\/flow\/new"/,
-    "the sample nested route should preserve the Flow creation suffix",
+    /import \{ systemRoutes \} from "\.\/systems\/\[systemId\]\/router";/,
+    "the workspace router should compose the System route module",
+  );
+  assert.match(
+    workspaceRouter,
+    /\.\.\.systemRoutes/,
+    "the workspace router should register System-owned routes",
+  );
+  assert.match(
+    systemRouter,
+    /path: "systems\/:systemId"/,
+    "the System router should own the nested System URL prefix",
+  );
+  assert.match(
+    systemRouter,
+    /path: "flow\/new"/,
+    "the System route module should preserve the Flow creation suffix",
   );
 });

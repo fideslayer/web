@@ -10,18 +10,31 @@ function read(path) {
 
 test("System Flow library is available from the Workspace and System scoped route", () => {
   const workspaceRouter = read("app/workspaces/[workspaceId]/router.tsx");
+  const systemRouter = read(
+    "app/workspaces/[workspaceId]/systems/[systemId]/router.tsx",
+  );
   const flowPage = read(
     "app/workspaces/[workspaceId]/systems/[systemId]/flow/page.tsx",
   );
 
   assert.match(
     workspaceRouter,
-    /import \{ SystemFlowPage \} from "\.\/systems\/\[systemId\]\/flow\/page"/,
-    "the workspace router should load the colocated System Flow page",
+    /import \{ systemRoutes \} from "\.\/systems\/\[systemId\]\/router"/,
+    "the workspace router should compose the System-owned route module",
   );
   assert.match(
     workspaceRouter,
-    /path: "systems\/:systemId\/flow"[\s\S]*element: <SystemFlowPage \/>/,
+    /\.\.\.systemRoutes/,
+    "the workspace router should register System-owned routes",
+  );
+  assert.match(
+    systemRouter,
+    /path: "systems\/:systemId"/,
+    "the System route module should own the workspace-scoped System URL prefix",
+  );
+  assert.match(
+    systemRouter,
+    /path: "flow"[\s\S]*element: <SystemFlowPage \/>/,
     "the System Flow library should resolve the supplied workspace-scoped URL",
   );
   assert.match(
@@ -40,6 +53,9 @@ test("Flow creation is only available from a Workspace and System scoped route",
   const paths = read("app/paths.ts");
   const router = read("app/router.tsx");
   const workspaceRouter = read("app/workspaces/[workspaceId]/router.tsx");
+  const workspaceSystemRouter = read(
+    "app/workspaces/[workspaceId]/systems/[systemId]/router.tsx",
+  );
   const layout = read("app/layout.tsx");
   const navbarControls = read("app/NavbarControls.tsx");
   const createMenu = read("components/CreateMenu/CreateMenu.tsx");
@@ -59,7 +75,7 @@ test("Flow creation is only available from a Workspace and System scoped route",
     /import \{ workspaceRoutes \} from "\.\/workspaces\/\[workspaceId\]\/router"/,
   );
   assert.match(workspaceRouter, /path: "workspaces\/:workspaceId"/);
-  assert.match(workspaceRouter, /path: "systems\/:systemId\/flow\/new"/);
+  assert.match(workspaceSystemRouter, /path: "flow\/new"/);
   assert.doesNotMatch(router, /path: "flows\/new/);
   assert.match(
     navbarControls,
