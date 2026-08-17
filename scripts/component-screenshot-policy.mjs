@@ -81,13 +81,13 @@ function isSourceRewireOnly(baseRef, path) {
   let output;
   try {
     output = execFileSync(
-    "git",
-    ["diff", "--unified=0", `${baseRef}...HEAD`, "--", path],
-    {
-      cwd: repoRoot,
-      encoding: "utf8",
-    },
-  );
+      "git",
+      ["diff", "--unified=0", `${baseRef}...HEAD`, "--", path],
+      {
+        cwd: repoRoot,
+        encoding: "utf8",
+      },
+    );
   } catch {
     return false;
   }
