@@ -956,14 +956,14 @@ test("flow setup chooses a System and resolves its default environment internall
     "the receipt should not tell users to choose an Environment",
   );
 });
-test("validation setup selects saved Flows and workspace Reports", () => {
+test("run setup creates ready Runs from selected saved Flows", () => {
   const setup = read("components/RunSetupPage/RunSetupPage.tsx");
   const steps = read("components/RunSetupPage/runSetupSteps.tsx");
   const receipt = read("components/RunSetupPage/PreRunPreview.tsx");
   assert.match(
     setup,
-    /startValidationRuns/,
-    "validation setup should start selected saved Flows",
+    /runApi\.createRun/,
+    "run setup should create selected saved Flows without starting them",
   );
   assert.match(
     setup,
@@ -1044,8 +1044,8 @@ test("new Flow, Report, and Run have independent creation routes", () => {
   );
   assert.match(
     runSetup,
-    /startValidationRuns/,
-    "Run setup should own Validation start behavior",
+    /runApi\.createRun/,
+    "Run setup should create persisted Runs without auto-triggering them",
   );
 });
 

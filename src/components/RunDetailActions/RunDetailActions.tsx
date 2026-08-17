@@ -1,5 +1,9 @@
 import type { Run } from "../../api";
-import { useStopRunMutation } from "../../app/queries/runDetails";
+import { runApi } from "../../apiRuns";
+import {
+  useDeleteRunMutation,
+  useStopRunMutation,
+} from "../../app/queries/runDetails";
 import { useTranslation } from "../../i18n";
 import { HelpLabel, HelpTooltip } from "../HelpTooltip/HelpTooltip";
 import { MarkdownEditor } from "../MarkdownEditor/MarkdownEditor";
@@ -65,6 +69,34 @@ export function HumanReview({
         </>
       )}
     </section>
+  );
+}
+
+export function DeleteRunButton({
+  run,
+  onDeleted,
+}: {
+  run: Run;
+  onDeleted: () => void;
+}) {
+  const { t } = useTranslation();
+  const deleteRun = useDeleteRunMutation();
+  if (run.status === "running" || run.status === "initializing") return null;
+
+  const remove = async () => {
+    if (!window.confirm(t("ui.runs.deleteConfirm"))) return;
+    await deleteRun.mutateAsync(run.id);
+    onDeleted();
+  };
+
+  return (
+    <button
+      className="danger"
+      disabled={deleteRun.isPending}
+      onClick={() => void remove()}
+    >
+      {t("ui.runs.delete")}
+    </button>
   );
 }
 
