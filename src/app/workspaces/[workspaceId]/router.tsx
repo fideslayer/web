@@ -1,5 +1,5 @@
 import type { RouteObject } from "react-router-dom";
-import { HomePage } from "../../page";
+import { SystemFlowPage } from "./systems/[systemId]/flow/page";
 import { NewSystemFlowPage } from "./systems/[systemId]/flow/new/page";
 
 export const workspaceRoutes = [
@@ -8,7 +8,7 @@ export const workspaceRoutes = [
     children: [
       {
         path: "systems/:systemId/flow",
-        element: <HomePage />,
+        element: <SystemFlowPage />,
       },
       {
         path: "systems/:systemId/flow/new",

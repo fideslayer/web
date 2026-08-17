@@ -10,16 +10,29 @@ function read(path) {
 
 test("System Flow library is available from the Workspace and System scoped route", () => {
   const workspaceRouter = read("app/workspaces/[workspaceId]/router.tsx");
+  const flowPage = read(
+    "app/workspaces/[workspaceId]/systems/[systemId]/flow/page.tsx",
+  );
 
   assert.match(
     workspaceRouter,
-    /path: "systems\/:systemId\/flow"/,
-    "the System Flow library should resolve the supplied workspace-scoped URL",
+    /import \{ SystemFlowPage \} from "\.\/systems\/\[systemId\]\/flow\/page"/,
+    "the workspace router should load the colocated System Flow page",
   );
   assert.match(
     workspaceRouter,
-    /path: "systems\/:systemId\/flow"[\s\S]*element: <HomePage \/>/,
-    "the scoped Flow library should render the persisted System Flow view",
+    /path: "systems\/:systemId\/flow"[\s\S]*element: <SystemFlowPage \/>/,
+    "the System Flow library should resolve the supplied workspace-scoped URL",
+  );
+  assert.match(
+    flowPage,
+    /export function SystemFlowPage\(\)/,
+    "the System Flow page should be owned by its route directory",
+  );
+  assert.match(
+    flowPage,
+    /<HomePage \/>/,
+    "the route page should reuse the persisted System-filtered Flow view",
   );
 });
 
