@@ -86,7 +86,7 @@ jobs:
         run: pnpm lint:a11y
 
       - name: Validate WCAG AA with axe
-        run: pnpm test:wcag
+        run: pnpm audit:wcag
 
       - name: Check source line limits
         run: linecheck $(git ls-files '*.css')

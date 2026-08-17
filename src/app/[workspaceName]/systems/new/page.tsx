@@ -34,7 +34,8 @@ export function NewSystemPage() {
       const selectedWorkspace = workspaces.find(
         ({ id }) => id === selectedWorkspaceId,
       );
-      if (!selectedWorkspace) throw new Error("Selected Workspace is unavailable");
+      if (!selectedWorkspace)
+        throw new Error("Selected Workspace is unavailable");
       void navigate(
         APP_PATHS.systemCreationDone(
           workspaceUrlSegment(selectedWorkspace.name),
@@ -55,6 +56,7 @@ export function NewSystemPage() {
       <Stack className="new-system-page__intro" gap="xs">
         <Group gap="xs">
           <Badge
+            c="var(--text)"
             color="dark"
             leftSection={<Sparkles aria-hidden="true" size={12} />}
             variant="light"
