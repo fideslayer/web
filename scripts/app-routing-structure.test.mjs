@@ -235,10 +235,10 @@ test("systems are managed as first-class cards with child environments", () => {
     /onSystemRename/,
     "system metadata edits should propagate to child environments",
   );
-  assert.match(
+  assert.doesNotMatch(
     surface,
     /onSystemPolicyChange/,
-    "system access policy edits should apply at the system boundary",
+    "environment prompts must not own a System access-policy editor",
   );
   assert.doesNotMatch(
     environmentRow,
@@ -600,84 +600,17 @@ test("all manual System creation starts on the dedicated Systems new page", () =
     "System creation should not require Environment fields",
   );
 });
-test("systems expose an attribute-based access model for shared ownership", () => {
-  const api = read("apiSystems.ts");
-  const apiClient = read("apiClient.ts");
+test("environment prompts do not carry access policies", () => {
   const apiTypes = read("apiTypes.ts");
   const preferences = read("components/RunSetupPage/environmentPreferences.ts");
-  const accessSummary = read("components/SettingsPage/SystemAccessSummary.tsx");
-  const environmentRow = read("components/SettingsPage/EnvironmentRow.tsx");
-  const environmentSettingsView = read(
-    "components/SettingsPage/environmentSettingsView.tsx",
-  );
-  const systemCard = read("components/SettingsPage/SystemCard.tsx");
-  const policyEditor = read(
-    "components/SettingsPage/SystemAccessPolicyEditor.tsx",
-  );
-  const surface = `${api}
-${apiClient}
-${apiTypes}
+  const runEnvironment = read("components/RunSetupPage/runEnvironment.ts");
+  const receipt = read("components/RunSetupPage/RunReceiptDetails.tsx");
+  const surface = `${apiTypes}
 ${preferences}
-${accessSummary}
-${environmentRow}
-${environmentSettingsView}
-${systemCard}
-${policyEditor}`;
-  assert.match(
-    surface,
-    /SystemAccessPolicy/,
-    "system environments should carry an access policy contract",
-  );
-  assert.match(
-    surface,
-    /manage_access/,
-    "policy should distinguish access administration from editing",
-  );
-  assert.match(
-    surface,
-    /trigger_run/,
-    "policy should allow users who can run without necessarily editing",
-  );
-  assert.match(
-    surface,
-    /SystemAccessPolicy/,
-    "default policy should be attribute-based, not single-user ownership",
-  );
-  assert.match(
-    surface,
-    /wf\.settings\.accessPolicy/,
-    "system cards should make access visible",
-  );
-  assert.match(
-    surface,
-    /wf\.settings\.accessPolicy/,
-    "environment cards should show editable policy controls",
-  );
-  assert.match(
-    surface,
-    /ui\.env\.saveDescription/,
-    "policy copy should make default-deny explicit",
-  );
-  assert.match(
-    surface,
-    /SystemMemberRole/,
-    "frontend should type persisted System member roles",
-  );
-  assert.match(
-    surface,
-    /\/systems\/\$\{encodeURIComponent\(systemId\)\}\/members/,
-    "frontend should use the real System members API",
-  );
-  assert.match(
-    surface,
-    /accessTokenProvider/,
-    "members API calls should send a bearer JWT",
-  );
-  assert.doesNotMatch(
-    surface,
-    /x-fideslayer-user-id/,
-    "members API calls should not trust client-supplied user IDs",
-  );
+${runEnvironment}
+${receipt}`;
+  assert.doesNotMatch(surface, /access_policy|accessPolicy|SystemAccessPolicy/);
+  assert.match(receipt, /environmentPrompt/);
 });
 test("system access management edits persisted members through the API", () => {
   assertFile("components/SettingsPage/SystemMembersManager.tsx");
