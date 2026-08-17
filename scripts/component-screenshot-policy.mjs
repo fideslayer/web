@@ -130,6 +130,7 @@ async function isPrettierOnly(baseRef, path) {
     const baseSource = execFileSync("git", ["show", `${baseRef}:${path}`], {
       cwd: repoRoot,
       encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
     });
     const formattedBaseSource = await format(baseSource, { filepath: path });
     return (
