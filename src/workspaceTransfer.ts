@@ -4,7 +4,7 @@ import type { SystemRecord } from "./systems";
 
 const WORKSPACE_TRANSFER_VERSION = 2;
 
-export interface WorkspaceSystemTransfer {
+interface WorkspaceSystemTransfer {
   system: SystemRecord;
   flows: Flow[];
   environments: EnvironmentPromptDraft[];
