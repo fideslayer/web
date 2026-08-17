@@ -55,11 +55,16 @@ export function SystemCard({
           </HelpLabel>
           <Button
             variant="default"
-            onClick={() => onCreateEnvironment(group.systemId, group.systemName)}
+            onClick={() =>
+              onCreateEnvironment(group.systemId, group.systemName)
+            }
           >
             {t("wf.settings.addEnvironment")}
           </Button>
-          <a className="use-in-run-link" href={APP_PATHS.system(group.systemId)}>
+          <a
+            className="use-in-run-link"
+            href={APP_PATHS.system(group.systemId)}
+          >
             {t("wf.setup.manageSystems")}
           </a>
         </div>
