@@ -8,6 +8,21 @@ function read(path) {
   return readFileSync(join(root, "src", path), "utf8");
 }
 
+test("System Flow library is available from the Workspace and System scoped route", () => {
+  const workspaceRouter = read("app/workspaces/[workspaceId]/router.tsx");
+
+  assert.match(
+    workspaceRouter,
+    /path: "systems\/:systemId\/flow"/,
+    "the System Flow library should resolve the supplied workspace-scoped URL",
+  );
+  assert.match(
+    workspaceRouter,
+    /path: "systems\/:systemId\/flow"[\s\S]*element: <HomePage \/>/,
+    "the scoped Flow library should render the persisted System Flow view",
+  );
+});
+
 test("Flow creation is only available from a Workspace and System scoped route", () => {
   const paths = read("app/paths.ts");
   const router = read("app/router.tsx");
