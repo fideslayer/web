@@ -33,9 +33,7 @@ export function createWorkspaceTransferFile(
     systems: input.systems.map((system) => ({
       system,
       flows: input.flows.filter(({ system_id }) => system_id === system.id),
-      environments: input.environments.filter(
-        (environment) => environment.systemId === system.id,
-      ),
+      environments: [],
     })),
   };
 }

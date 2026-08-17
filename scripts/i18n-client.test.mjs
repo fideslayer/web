@@ -243,22 +243,22 @@ test("agent, onboarding, and run setup labels use translated copy", () => {
   );
   assert.match(
     runSetup,
-    /t\("wf\.setup\.selectedSystem"\)/,
+    /t\("wf\.setup\.chooseEnvironment"\)/,
     "selected system label should be localized",
   );
   assert.match(
     runSetup,
-    /t\("wf\.setup\.otherSystems"\)/,
+    /t\("wf\.setup\.chooseEnvironment"\)/,
     "other systems label should be localized",
   );
   assert.match(
     workflowTranslations,
-    /"wf\.setup\.selectedSystem"/,
+    /"wf\.setup\.chooseEnvironment"/,
     "run setup translations should include the selected system label",
   );
   assert.match(
     workflowTranslations,
-    /"wf\.setup\.otherSystems"/,
+    /"wf\.setup\.chooseEnvironment"/,
     "run setup translations should include the other systems label",
   );
 });

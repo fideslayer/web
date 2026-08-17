@@ -3,87 +3,48 @@ import { EnvironmentEditor } from "./environmentSettingsEditor";
 import { EnvironmentSummary } from "./environmentSettingsSummary";
 import { EnvironmentRunImpact } from "./environmentRunImpact";
 import { EnvironmentCreateModal } from "./EnvironmentCreateModal";
-
 import "./system-settings.css";
 import { useEnvironmentSettingsState } from "./useEnvironmentSettingsState";
 import type { EnvironmentSettingsProps } from "./useEnvironmentSettingsState";
 
-export function EnvironmentSettings({
-  flowCreationPath,
-  systemId,
-  systemName,
-  ...props
-}: EnvironmentSettingsProps & {
-  flowCreationPath?: string;
-  systemId?: string;
-  systemName?: string;
-} = {}) {
+export function EnvironmentSettings(props: EnvironmentSettingsProps = {}) {
   const settings = useEnvironmentSettingsState(props);
-  const scopedEnvironments = systemId
-    ? settings.state.environments.filter(
-        (environment) => environment.systemId === systemId,
-      )
-    : settings.state.environments;
-  const selected =
-    scopedEnvironments.find(
-      (environment) => environment.id === settings.selected?.id,
-    ) ?? scopedEnvironments[0];
-  const completeCount = scopedEnvironments.filter(
+  const completeCount = settings.state.environments.filter(
     (environment) => environment.name.trim() && environment.prompt.trim(),
   ).length;
-  const {
-    createDraft,
-    createError,
-    createModalOpen,
-    error,
-    loading,
-    saved,
-    saving,
-  } = settings;
-
   return (
     <div className="environment-settings-shell">
       <EnvironmentSummary
         completeCount={completeCount}
-        environments={scopedEnvironments}
-        selected={selected}
+        environments={settings.state.environments}
+        selected={settings.selected}
       />
       <div className="environment-management-layout">
         <EnvironmentEditor
-          environments={scopedEnvironments}
-          error={error}
-          loading={loading}
-          selectedId={selected?.id}
-          systemId={systemId}
-          systemName={systemName}
-          systems={settings.systems}
+          environments={settings.state.environments}
+          error={settings.error}
+          loading={settings.loading}
+          selectedId={settings.selected?.id}
           onCreateEnvironment={settings.openCreateModal}
-
           onRemove={settings.remove}
           onSelect={settings.select}
-          onSystemRename={settings.renameSystem}
           onUpdate={settings.update}
         />
-        <EnvironmentRunImpact
-          flowCreationPath={flowCreationPath}
-          selected={selected}
-        />
+        <EnvironmentRunImpact selected={settings.selected} />
       </div>
-      {createModalOpen ? (
+      {settings.createModalOpen ? (
         <EnvironmentCreateModal
-          createDraft={createDraft}
-          createError={createError}
-          fixedSystemName={createDraft.systemName}
+          createDraft={settings.createDraft}
+          createError={settings.createError}
           onClose={settings.closeCreateModal}
           onCreate={settings.createEnvironment}
           onDraftChange={settings.setCreateDraft}
         />
       ) : null}
-
       <EnvironmentSaveBar
-        loading={loading}
-        saved={saved}
-        saving={saving}
+        loading={settings.loading}
+        saved={settings.saved}
+        saving={settings.saving}
         onReset={settings.reset}
         onSave={settings.save}
       />

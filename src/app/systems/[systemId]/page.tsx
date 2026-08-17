@@ -25,10 +25,7 @@ export function SystemPage() {
           <h3>{t("ui.system.configuration")}</h3>
           <p className="muted">{t("ui.system.configurationDescription")}</p>
         </div>
-        <Link
-          className="use-in-run-link"
-          to={APP_PATHS.systemEnvironments(decodedSystemId)}
-        >
+        <Link className="use-in-run-link" to={APP_PATHS.environments}>
           {t("ui.system.edit")}
         </Link>
       </div>

@@ -18,7 +18,7 @@ const ROUTE_PATTERNS = {
   onboarding: "onboarding",
   system: "systems/:systemId",
   systemFlows: "systems/:systemId/flows",
-  systemEnvironments: "systems/:systemId/environments",
+  environments: "environments",
   systemRuns: "systems/:systemId/runs",
   systemRun: "systems/:systemId/runs/:runId",
   run: "runs/:runId",
@@ -75,8 +75,7 @@ export const APP_PATHS = {
   system: (systemId: string) => `/systems/${encodeURIComponent(systemId)}`,
   systemFlows: (systemId: string) =>
     `/systems/${encodeURIComponent(systemId)}/flows`,
-  systemEnvironments: (systemId: string) =>
-    `/systems/${encodeURIComponent(systemId)}/environments`,
+  environments: "/environments",
   systemRuns: (systemId: string) =>
     `/systems/${encodeURIComponent(systemId)}/runs`,
   systemRun: (systemId: string, runId: string) =>

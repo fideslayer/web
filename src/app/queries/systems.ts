@@ -21,19 +21,11 @@ export function useEnvironmentPromptsQuery() {
 export function useSystemsQuery() {
   const systemsQuery = usePersistedSystemsQuery();
   const environmentsQuery = useEnvironmentPromptsQuery();
-  const systems = systemsQuery.data ?? [];
-  const namesById = new Map(systems.map((system) => [system.id, system.name]));
-  const environments = (environmentsQuery.data ?? []).map((environment) => ({
-    ...environment,
-    systemName: environment.systemId
-      ? namesById.get(environment.systemId)
-      : undefined,
-  }));
   return {
     ...systemsQuery,
-    environments,
+    environments: environmentsQuery.data ?? [],
     environmentsQuery,
-    systems,
+    systems: systemsQuery.data ?? [],
   };
 }
 

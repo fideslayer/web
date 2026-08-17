@@ -20,10 +20,7 @@ export function SystemRunModelMap() {
           label="Flows"
           path={APP_PATHS.systemFlows("product-web-app")}
         />
-        <ModelNode
-          label="Environments"
-          path={APP_PATHS.systemEnvironments("product-web-app")}
-        />
+        <ModelNode label="Environments" path={APP_PATHS.environments} />
         <ModelNode
           label="Runs"
           path={APP_PATHS.systemRun("product-web-app", "run_123")}

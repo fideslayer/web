@@ -9,7 +9,6 @@ import type {
 } from "./evidenceTypes";
 export interface FlowEnvironment {
   prompt: string;
-  system_id?: string | null;
 }
 export interface EnvironmentSettings {
   environments: Record<string, FlowEnvironment>;
@@ -38,7 +37,6 @@ export type ReleaseCheckStatus = ValidationStatus;
 export type ReleaseCheckSynthesis = ValidationSynthesis;
 export type ReleaseCheck = Validation;
 export type StartReleaseCheckRunsRequest = StartValidationRunsRequest;
-export type StartReleaseCheckRunsResponse = StartValidationRunsResponse;
 export interface Validation {
   id: string;
   change_context: Record<string, unknown>;
@@ -134,7 +132,6 @@ export type ManagerStatusResponse = components["schemas"]["StatusResponse"];
 export type ManagerStartRequest = components["schemas"]["StartRequest"];
 export type ManagerStartResponse = components["schemas"]["StartResponse"];
 export type ManagerStopRequest = components["schemas"]["StopRequest"];
-export type ManagerStopResponse = components["schemas"]["StopResponse"];
 
 export interface Evidence {
   run: Run;
@@ -156,7 +153,6 @@ export interface Evidence {
     last_result: ManagerReport | null;
   };
 }
-
 export interface EvidenceArtifactSummary {
   kind: string;
   label: string;
@@ -165,7 +161,6 @@ export interface EvidenceArtifactSummary {
   url: string | null;
   reason: string | null;
 }
-
 export interface RunProgressItem {
   phase:
     | "queued"
@@ -178,7 +173,6 @@ export interface RunProgressItem {
   state: "complete" | "active" | "pending" | "blocked";
   proof: string | null;
 }
-
 export type StoredRun = Run & {
   manager_current?: ManagerContainerSnapshot | null;
   manager_last_result?: ManagerReport | null;

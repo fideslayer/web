@@ -15,6 +15,7 @@ import { reportRoutes } from "./reports/[reportId]/router";
 import { ReleaseReviewPage } from "./release-review/page";
 import { runRoutes } from "./runs/[runId]/router";
 import { SettingsPageRoute } from "./settings/page";
+import { EnvironmentsPage } from "./environments/page";
 import { systemRoutes } from "./systems/[systemId]/router";
 import { UserSettingsPageRoute } from "./user-settings/page";
 import { TokenAccessPage } from "./user-settings/token-access/page";
@@ -57,6 +58,11 @@ export const router = createBrowserRouter([
         element: <ConfidenceSpeedometerPage />,
       },
     ],
+  },
+  {
+    path: "/environments",
+    element: <AppLayout />,
+    children: [{ index: true, element: <EnvironmentsPage /> }],
   },
   ...workspaceNameRoutes,
 ]);

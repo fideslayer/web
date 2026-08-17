@@ -57,7 +57,7 @@ const routes = [
     output: "src/app/[userId]/workspace/new/screenshots/default.png",
   },
   {
-    path: "/systems/demo-system/environments",
+    path: "/environments",
     output: "src/app/environments/screenshots/default.png",
   },
   {

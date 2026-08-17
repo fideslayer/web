@@ -4,11 +4,7 @@ import type { Flow, WorkspaceReport } from "../../api";
 import { PreRunPreview } from "./PreRunPreview";
 import { SetupStepper, WizardControls } from "./RunSetupControls";
 import { RunSetupStep } from "./RunSetupStep";
-import {
-  selectedEnvironmentKey,
-  systemName,
-  systemNames,
-} from "./runEnvironment";
+import { selectedEnvironmentKey } from "./runEnvironment";
 import {
   createInitialRunSetup,
   deriveRunPreview,
@@ -36,15 +32,14 @@ export function RunSetupPage({
     ...(initialState ?? createInitialRunSetup()),
     selectedReportIds: initialReportIds,
   }));
-  const includeSystemStep = systemNames(state).length > 1;
   const [activeStep, setActiveStep] = useState(() =>
-    clampStep(activeStepIndex, includeSystemStep ? 5 : 4),
+    clampStep(activeStepIndex, 4),
   );
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const preview = useMemo(() => deriveRunPreview(state), [state]);
   const readiness = setupReadiness(state);
-  const steps = setupSteps(readiness, includeSystemStep);
+  const steps = setupSteps(readiness, false);
   const step = steps[activeStep];
 
   useEffect(() => {
@@ -56,7 +51,6 @@ export function RunSetupPage({
     const environments = environmentPromptsQuery.data;
     setState((current) => ({
       ...current,
-      selectedSystemName: systemName(environments[0]),
       selectedEnvironment: environments[0]?.id ?? "",
       environments,
     }));

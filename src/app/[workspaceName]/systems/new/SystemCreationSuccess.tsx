@@ -51,7 +51,7 @@ export function SystemCreationSuccess({
 
       <Paper className="new-system-page__card" p="xl" radius="lg" withBorder>
         <Stack gap="md">
-          <Button component={Link} to={APP_PATHS.systemEnvironments(systemId)}>
+          <Button component={Link} to={APP_PATHS.environments}>
             {t("ui.system.createEnvironment")}
           </Button>
           <Button

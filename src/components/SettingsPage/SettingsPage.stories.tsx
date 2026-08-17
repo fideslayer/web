@@ -53,13 +53,11 @@ export const EnvironmentValidationError: Story = {
         initialEnvironments={[
           {
             id: "blank-name",
-            systemName: "Checkout website",
             name: "",
             prompt: "Run against staging.",
           },
           {
             id: "prod",
-            systemName: "Primary website",
             name: "prod",
             prompt: "",
           },
@@ -81,7 +79,6 @@ export const EnvironmentCreateModal: Story = {
         initialEnvironments={[
           {
             id: "staging",
-            systemName: "Checkout website",
             name: "staging",
             prompt:
               "Run against https://staging.example.com with seeded QA users.",

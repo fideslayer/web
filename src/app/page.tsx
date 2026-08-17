@@ -107,12 +107,6 @@ function systemCardsForEnvironments(
       name: system.name,
     });
   }
-  for (const environment of environments) {
-    const systemId = environment.systemId?.trim();
-    if (!systemId) continue;
-    const current = counts.get(systemId);
-    if (current) current.environmentCount += 1;
-  }
   for (const flow of flows) {
     const systemId = flow.system_id?.trim();
     if (!systemId) continue;

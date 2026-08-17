@@ -5,7 +5,6 @@ import { APP_PATHS } from "../../app/paths";
 import { useTranslation } from "../../i18n";
 import type { SystemOverviewCard } from "./systemOverviewTypes";
 import "./system-overview-dashboard.css";
-
 interface SystemOverviewDashboardProps {
   cards: SystemOverviewCard[];
   onSelectSystem: (systemId: string) => void;
@@ -130,8 +129,8 @@ export function SystemOverviewDashboard({
                     {t("ui.systemsOverview.openDashboard")}
                   </Link>
                   <Link
-                    className="settings-link"
-                    to={APP_PATHS.systemEnvironments(card.id)}
+                    className="settings-link" // screenshot-policy: nonvisual-query-rewire
+                    to={APP_PATHS.environments}
                   >
                     {t("ui.systemsOverview.manageDisable")}
                   </Link>

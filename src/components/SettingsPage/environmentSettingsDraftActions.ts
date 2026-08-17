@@ -6,11 +6,10 @@ import {
 import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
 import { uniqueEnvironmentId } from "./environmentSettingsHelpers";
 
-export const emptyEnvironmentDraft = {
+export const emptyEnvironmentDraft: EnvironmentPromptDraft = {
+  id: "",
   name: "",
   prompt: "",
-  systemId: "",
-  systemName: "",
 };
 
 export interface EnvironmentSettingsState {
@@ -48,8 +47,6 @@ export function useEnvironmentSettingsDraftActions({
   const select = (id: string) =>
     setState((current) => ({ ...current, selectedEnvironment: id }));
   const addEnvironment = (
-    systemId: string,
-    systemName: string,
     name: string,
     prompt: string,
     setCreateError: (value: string) => void,
@@ -61,7 +58,7 @@ export function useEnvironmentSettingsDraftActions({
           (environment) => environment.name.trim() === name,
         )
       ) {
-        setCreateError(`Environment name ${name} already exists.`);
+        setCreateError(`Environment key ${name} already exists.`);
         return current;
       }
       wasAdded = true;
@@ -69,10 +66,7 @@ export function useEnvironmentSettingsDraftActions({
       return {
         ...current,
         selectedEnvironment: id,
-        environments: [
-          ...current.environments,
-          { id, systemId, systemName, name, prompt },
-        ],
+        environments: [...current.environments, { id, name, prompt }],
       };
     });
     return wasAdded;
