@@ -68,7 +68,7 @@ const ENGLISH_TRANSLATIONS = {
   "app.layout.createFlow": "Create flow",
   "app.layout.createReport": "Create report",
   "app.layout.createRun": "Create run",
-  "app.layout.workspaceTransfer": "Workspace transfer",
+  "app.layout.workspaceTransfer": "System workspace transfer",
   "app.layout.exportWorkspace": "Export workspace",
   "app.layout.importWorkspace": "Import workspace",
   "app.layout.importingWorkspace": "Importing workspace…",
