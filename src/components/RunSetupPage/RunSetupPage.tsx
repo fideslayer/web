@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useStartValidationRunsMutation } from "../../app/queries/validations";
+import { runApi } from "../../apiRuns";
 import type { Flow, WorkspaceReport } from "../../api";
 import { PreRunPreview } from "./PreRunPreview";
 import { SetupStepper, WizardControls } from "./RunSetupControls";
@@ -14,7 +14,6 @@ import {
   deriveRunPreview,
   validateRunSetup,
 } from "./runSetup";
-import { buildValidationContext } from "./runSetupValidation";
 import type { RunSetupState } from "./runSetup";
 import { useEnvironmentPromptsQuery } from "../../app/queries/systems";
 import { clampStep, setupReadiness, setupSteps } from "./runSetupSteps";
@@ -31,7 +30,6 @@ export function RunSetupPage({
   onStarted,
 }: RunSetupPageProps) {
   const { t } = useTranslation();
-  const startValidationRunsMutation = useStartValidationRunsMutation();
   // screenshot-policy: nonvisual-query-rewire
   const environmentPromptsQuery = useEnvironmentPromptsQuery();
   const [state, setState] = useState<RunSetupState>(() => ({
@@ -72,13 +70,12 @@ export function RunSetupPage({
     try {
       const validation = validateRunSetup(state);
       if (validation) throw new Error(validation);
-      const result = await startValidationRunsMutation.mutateAsync({
-        change_context: buildValidationContext(state),
-        environment_key: selectedEnvironmentKey(state),
-        flow_ids: state.selectedExistingFlowIds,
-        report_ids: state.selectedReportIds,
-      });
-      await onStarted(result.validation);
+      await Promise.all(
+        state.selectedExistingFlowIds.map((flowId) =>
+          runApi.createRun(flowId, selectedEnvironmentKey(state)),
+        ),
+      );
+      await onStarted();
       setState(createInitialRunSetup());
       setActiveStep(0);
     } catch (error_) {
