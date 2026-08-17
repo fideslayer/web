@@ -1,8 +1,5 @@
-import type { SystemAccessPolicy } from "../../systemAccessTypes";
-
 export interface EnvironmentPromptDraft {
   id: string;
-  accessPolicy?: SystemAccessPolicy | null;
   systemId?: string;
   systemName?: string;
   name: string;
@@ -95,7 +92,6 @@ export function environmentMap(state: EnvironmentPromptState) {
           [
             environment.name.trim(),
             {
-              access_policy: environment.accessPolicy ?? undefined,
               prompt: environment.prompt.trim(),
               system_id: environment.systemId?.trim() || undefined,
             },

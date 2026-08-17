@@ -61,7 +61,6 @@ export function EnvironmentSettings({
 
           onRemove={settings.remove}
           onSelect={settings.select}
-          onSystemPolicyChange={settings.updateSystemPolicy}
           onSystemRename={settings.renameSystem}
           onUpdate={settings.update}
         />

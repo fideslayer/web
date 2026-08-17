@@ -27,9 +27,9 @@ export interface RunSetupState {
 }
 
 export interface RunPreview {
-  accessPolicy: string;
   change: string;
   environment: string;
+  environmentPrompt: string;
   mission: string;
   agentCount: number | null;
   blocks: ReportTemplateBlock[];
@@ -77,11 +77,9 @@ export function validateRunSetup(state: RunSetupState): string | null {
 
 export function deriveRunPreview(state: RunSetupState): RunPreview {
   return {
-    accessPolicy:
-      selectedEnvironment(state)?.accessPolicy?.workspace_id ||
-      "default workspace policy",
     change: describeChange(state),
     environment: environmentPreview(state),
+    environmentPrompt: selectedEnvironment(state)?.prompt.trim() || "",
     mission: state.goal.trim() || "No Flow goal provided.",
     agentCount: Number.isInteger(Number(state.agentCount))
       ? Number(state.agentCount)

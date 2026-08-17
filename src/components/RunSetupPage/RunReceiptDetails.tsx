@@ -13,17 +13,17 @@ export function RunReceiptDetails({ flowCount, preview, reportCount }: Props) {
   return (
     <dl className="preview-grid compact">
       <dt>
-        <HelpLabel help="The selected System resolves its managed default Environment and target site internally for every Run in this Validation.">
-          {t("wf.setup.system")}
+        <HelpLabel help="The selected Environment adds a saved access instruction to this Run.">
+          {t("wf.setup.chooseEnvironment")}
         </HelpLabel>
       </dt>
       <dd>{preview.environment}</dd>
       <dt>
-        <HelpLabel help={t("wf.settings.accessPolicy")}>
-          {t("wf.settings.accessPolicy")}
+        <HelpLabel help="This saved prompt tells the agent how to access the selected environment.">
+          {t("wf.settings.initialPrompt")}
         </HelpLabel>
       </dt>
-      <dd>{preview.accessPolicy}</dd>
+      <dd>{preview.environmentPrompt}</dd>
       <dt>
         <HelpLabel help="Each selected saved Flow becomes one backend-started Run. The grouped result becomes one reviewable Validation receipt.">
           {t("wf.setup.flows")}
@@ -36,12 +36,6 @@ export function RunReceiptDetails({ flowCount, preview, reportCount }: Props) {
         </HelpLabel>
       </dt>
       <dd>{reportCount}</dd>
-      <dt>
-        <HelpLabel help="System policy controls who may trigger this Validation and view the resulting Report and Evidence.">
-          {t("wf.settings.accessPolicy")}
-        </HelpLabel>
-      </dt>
-      <dd>{t("wf.settings.accessPolicy")}</dd>
     </dl>
   );
 }

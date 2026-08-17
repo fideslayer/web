@@ -1,6 +1,4 @@
 import type { Dispatch, SetStateAction } from "react";
-import type { SystemAccessPolicy } from "../../systemAccessTypes";
-import { defaultSystemAccessPolicy } from "../../systemAccessTypes";
 import {
   removeEnvironment,
   updateEnvironment,
@@ -73,37 +71,11 @@ export function useEnvironmentSettingsDraftActions({
         selectedEnvironment: id,
         environments: [
           ...current.environments,
-          {
-            accessPolicy: defaultSystemAccessPolicy,
-            id,
-            systemId,
-            systemName,
-            name,
-            prompt,
-          },
+          { id, systemId, systemName, name, prompt },
         ],
       };
     });
     return wasAdded;
   };
-  const updateSystemPolicy = (
-    systemId: string,
-    accessPolicy: SystemAccessPolicy,
-  ) =>
-    mutate((current) => ({
-      ...current,
-      environments: current.environments.map((environment) =>
-        environment.systemId === systemId
-          ? { ...environment, accessPolicy }
-          : environment,
-      ),
-    }));
-  return {
-    addEnvironment,
-    remove,
-
-    select,
-    update,
-    updateSystemPolicy,
-  };
+  return { addEnvironment, remove, select, update };
 }

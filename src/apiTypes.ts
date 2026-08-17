@@ -7,9 +7,7 @@ import type {
   RunTimelineEvent,
   TraceReviewStatus,
 } from "./evidenceTypes";
-import type { SystemAccessPolicy } from "./systemAccessTypes";
 export interface FlowEnvironment {
-  access_policy?: SystemAccessPolicy | null;
   prompt: string;
   system_id?: string | null;
 }
