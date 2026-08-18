@@ -36,6 +36,7 @@ const emptyWorkspaceTransfer: WorkspaceTransferFile = {
 const transferArgs = {
   exportWorkspace: () => emptyWorkspaceTransfer,
   importWorkspace: async (_snapshot: WorkspaceTransferFile) => {},
+  targetWorkspaceName: "Development",
 };
 
 export const Open: Story = {

@@ -56,6 +56,10 @@ import {
   TOKEN_ACCESS_TRANSLATIONS,
   type TokenAccessTranslationKey,
 } from "./additional/token-access.translation";
+import {
+  WORKSPACE_IMPORT_TRANSLATIONS,
+  type WorkspaceImportTranslationKey,
+} from "./workspace-import.translation";
 
 export type AdditionalTranslationKey =
   | SystemsOverviewTranslationKey
@@ -71,7 +75,8 @@ export type AdditionalTranslationKey =
   | ReviewTranslationKey
   | ReportTranslationKey
   | ModelTranslationKey
-  | TokenAccessTranslationKey;
+  | TokenAccessTranslationKey
+  | WorkspaceImportTranslationKey;
 
 export const ADDITIONAL_TRANSLATIONS = {
   en: {
@@ -89,6 +94,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...REPORT_TRANSLATIONS.en,
     ...MODEL_TRANSLATIONS.en,
     ...TOKEN_ACCESS_TRANSLATIONS.en,
+    ...WORKSPACE_IMPORT_TRANSLATIONS.en,
   },
   es: {
     ...SYSTEMS_OVERVIEW_TRANSLATIONS.es,
@@ -105,6 +111,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...REPORT_TRANSLATIONS.es,
     ...MODEL_TRANSLATIONS.es,
     ...TOKEN_ACCESS_TRANSLATIONS.es,
+    ...WORKSPACE_IMPORT_TRANSLATIONS.es,
   },
   hi: {
     ...SYSTEMS_OVERVIEW_TRANSLATIONS.hi,
@@ -121,6 +128,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...REPORT_TRANSLATIONS.hi,
     ...MODEL_TRANSLATIONS.hi,
     ...TOKEN_ACCESS_TRANSLATIONS.hi,
+    ...WORKSPACE_IMPORT_TRANSLATIONS.hi,
   },
   he: {
     ...SYSTEMS_OVERVIEW_TRANSLATIONS.he,
@@ -137,5 +145,6 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...REPORT_TRANSLATIONS.he,
     ...MODEL_TRANSLATIONS.he,
     ...TOKEN_ACCESS_TRANSLATIONS.he,
+    ...WORKSPACE_IMPORT_TRANSLATIONS.he,
   },
 } as const;

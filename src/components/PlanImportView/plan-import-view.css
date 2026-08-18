@@ -1,0 +1,67 @@
+.plan-import-summary {
+  padding: var(--mantine-spacing-md);
+  border: 0.0625rem solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-lg);
+  background: color-mix(
+    in srgb,
+    var(--mantine-color-body) 82%,
+    var(--mantine-color-blue-light)
+  );
+}
+
+.plan-import-summary__item {
+  display: flex;
+  gap: var(--mantine-spacing-sm);
+  align-items: center;
+}
+
+.plan-import-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--mantine-spacing-md);
+  align-items: start;
+}
+
+.plan-import-section {
+  min-width: 0;
+}
+
+.plan-import-section__heading {
+  display: flex;
+  gap: var(--mantine-spacing-xs);
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--mantine-spacing-sm);
+}
+
+.plan-import-section__heading h3 {
+  margin: 0;
+  font-size: var(--mantine-font-size-md);
+}
+
+.plan-import-entry {
+  display: flex;
+  gap: var(--mantine-spacing-sm);
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  background: var(--mantine-color-body);
+}
+
+.plan-import-entry > div {
+  min-width: 0;
+}
+
+.plan-import-entry .mantine-Badge-root {
+  flex-shrink: 0;
+}
+
+.plan-import-entry p {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 62rem) {
+  .plan-import-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -53,6 +53,10 @@ export function NavbarControls({
         <CreateMenu
           exportWorkspace={exportWorkspace}
           importWorkspace={importWorkspace}
+          targetWorkspaceName={
+            workspaces.find(({ id }) => id === selectedWorkspaceId)?.name ??
+            t("app.layout.workspace")
+          }
           newFlowPath={
             activeSystemId && selectedWorkspaceId
               ? APP_PATHS.newSystemFlow(selectedWorkspaceId, activeSystemId)
@@ -64,7 +68,8 @@ export function NavbarControls({
             selectedWorkspaceId
               ? APP_PATHS.newSystem(
                   workspaceUrlSegment(
-                    workspaces.find(({ id }) => id === selectedWorkspaceId)?.name ?? "",
+                    workspaces.find(({ id }) => id === selectedWorkspaceId)
+                      ?.name ?? "",
                   ),
                 )
               : APP_PATHS.home
