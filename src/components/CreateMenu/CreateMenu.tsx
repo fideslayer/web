@@ -12,9 +12,9 @@ import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "../../i18n";
 import {
-  downloadWorkspaceTransferFile,
-  parseWorkspaceTransferFile,
-} from "../../workspaceTransfer";
+  exportWorkspaceFile,
+  importWorkspaceFile,
+} from "./workspaceTransferActions";
 
 type CreateMenuIconName = "system" | "flow" | "report" | "run";
 export interface CreateMenuProperties {
@@ -49,24 +49,7 @@ export function CreateMenu({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [transferError, setTransferError] = useState<string | null>(null);
   const [isImporting, setIsImporting] = useState(false); // screenshot-policy: nonvisual-query-rewire
-
-  async function handleImport(file: File | undefined) {
-    if (!file) return;
-    setTransferError(null); setIsImporting(true);
-    try {
-      const snapshot = parseWorkspaceTransferFile(
-        JSON.parse(await file.text()),
-      );
-      await importWorkspace(snapshot);
-    } catch (error) { setTransferError(error instanceof Error ? error.message : String(error)); } finally {
-      setIsImporting(false);
-      if (fileInputRef.current) fileInputRef.current.value = "";
-    }
-  }
-
-  async function handleExport() {
-    setTransferError(null); try { downloadWorkspaceTransferFile(await exportWorkspace()); } catch (error) { setTransferError(error instanceof Error ? error.message : String(error)); }
-  }
+  // screenshot-policy: nonvisual-query-rewire
 
   return (
     <Menu
@@ -117,7 +100,9 @@ export function CreateMenu({
         <Menu.Label>{t("app.layout.workspaceTransfer")}</Menu.Label>
         <Menu.Item
           leftSection={<Download aria-hidden="true" size={16} />}
-          onClick={() => void handleExport()}
+          onClick={() =>
+            void exportWorkspaceFile({ exportWorkspace, setTransferError })
+          }
         >
           {t("app.layout.exportWorkspace")}
         </Menu.Item>
@@ -141,7 +126,13 @@ export function CreateMenu({
           hidden
           type="file"
           onChange={(event) => {
-            void handleImport(event.target.files?.[0]);
+            void importWorkspaceFile({
+              file: event.target.files?.[0],
+              fileInputRef,
+              importWorkspace,
+              setIsImporting,
+              setTransferError,
+            });
           }}
         />
       </Menu.Dropdown>
