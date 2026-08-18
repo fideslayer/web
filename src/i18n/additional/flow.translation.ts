@@ -14,6 +14,7 @@ export const FLOW_TRANSLATIONS = {
     "ui.flow.loading": "Loading flow…",
     "ui.flow.notFound": "Flow not found",
     "ui.flow.name": "Name",
+    "ui.flow.open": "Open flow",
     "ui.flow.save": "Save flow",
   },
   hi: {
@@ -29,6 +30,7 @@ export const FLOW_TRANSLATIONS = {
     "ui.flow.loading": "फ़्लो लोड हो रहा है…",
     "ui.flow.notFound": "फ़्लो नहीं मिला",
     "ui.flow.name": "नाम",
+    "ui.flow.open": "प्रवाह खोलें",
     "ui.flow.save": "फ़्लो सहेजें",
   },
   es: {
@@ -44,6 +46,7 @@ export const FLOW_TRANSLATIONS = {
     "ui.flow.loading": "Cargando flujo…",
     "ui.flow.notFound": "Flujo no encontrado",
     "ui.flow.name": "Nombre",
+    "ui.flow.open": "Abrir flujo",
     "ui.flow.save": "Guardar flujo",
   },
   he: {
@@ -59,6 +62,7 @@ export const FLOW_TRANSLATIONS = {
     "ui.flow.loading": "טוען זרימה…",
     "ui.flow.notFound": "הזרימה לא נמצאה",
     "ui.flow.name": "שם",
+    "ui.flow.open": "פתיחת זרימה",
     "ui.flow.save": "שמור זרימה",
   },
 } as const;

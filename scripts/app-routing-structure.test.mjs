@@ -69,6 +69,7 @@ test("every route page owns screenshot and mock directories", () => {
     "app/workspaces/[workspaceId]/systems/[systemId]/flow/new",
     "app/[workspaceName]/systems/new",
     "app/systems/[systemId]",
+    "app/systems/[systemId]/flows",
     "app/runs/[runId]",
     "app/settings",
     "app/user-settings",
