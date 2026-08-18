@@ -12,8 +12,10 @@ export async function downloadWorkspaceTransferFile(
   });
   const file = new File([blob], filename, { type: blob.type });
   const shareData = { files: [file], title: filename };
+  const isTouchFirst =
+    window.matchMedia?.("(pointer: coarse)").matches ?? false;
 
-  if (navigator.canShare?.(shareData) && navigator.share) {
+  if (isTouchFirst && navigator.canShare?.(shareData) && navigator.share) {
     await navigator.share(shareData);
     return;
   }
