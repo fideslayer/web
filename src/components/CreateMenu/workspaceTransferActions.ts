@@ -1,47 +1,34 @@
-import type { Dispatch, RefObject, SetStateAction } from "react";
+import type { Dispatch, SetStateAction } from "react";
+import { downloadWorkspaceTransferFile } from "../../workspaceTransfer";
 import {
-  downloadWorkspaceTransferFile,
-  parseWorkspaceTransferFile,
-} from "../../workspaceTransfer";
+  parseWorkspaceTransfer,
+  planWorkspaceImport,
+  type WorkspaceTransfer,
+  type WorkspaceImportPlan,
+} from "../../workspaceImportPlan";
 
-const messageFor = (error: unknown) =>
+export const messageFor = (error: unknown): string =>
   error instanceof Error ? error.message : String(error);
 
-export async function importWorkspaceFile({
+export async function planWorkspaceImportFile({
   file,
-  fileInputRef,
-  importWorkspace,
-  setIsImporting,
-  setTransferError,
+  exportWorkspace,
 }: {
-  file: File | undefined;
-  fileInputRef: RefObject<HTMLInputElement>;
-  importWorkspace: (snapshot: unknown) => Promise<void>;
-  setIsImporting: Dispatch<SetStateAction<boolean>>;
-  setTransferError: Dispatch<SetStateAction<string | null>>;
-}) {
-  if (!file) return;
-  setTransferError(null);
-  setIsImporting(true);
-  try {
-    await importWorkspace(
-      parseWorkspaceTransferFile(JSON.parse(await file.text())),
-    );
-  } catch (error) {
-    setTransferError(messageFor(error));
-  } finally {
-    setIsImporting(false);
-    if (fileInputRef.current) fileInputRef.current.value = "";
-  }
+  file: File;
+  exportWorkspace: () => unknown;
+}): Promise<{ plan: WorkspaceImportPlan; snapshot: WorkspaceTransfer }> {
+  const snapshot = parseWorkspaceTransfer(JSON.parse(await file.text()));
+  const current = await exportWorkspace();
+  return { plan: planWorkspaceImport(current, snapshot), snapshot };
 }
 
 export async function exportWorkspaceFile({
   exportWorkspace,
   setTransferError,
 }: {
-  exportWorkspace: () => Promise<unknown> | unknown;
+  exportWorkspace: () => unknown;
   setTransferError: Dispatch<SetStateAction<string | null>>;
-}) {
+}): Promise<void> {
   setTransferError(null);
   try {
     await downloadWorkspaceTransferFile(await exportWorkspace());
