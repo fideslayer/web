@@ -18,8 +18,8 @@ export function WorkspaceUrlSynchronizer() {
     location.pathname.startsWith("/systems/") ||
     /\/[^/]+\/workspace\/new$/.test(location.pathname);
   const isAssistantRoute = location.pathname === "/assistant";
-  const isLegacySystemCreationRoute =
-    location.pathname.startsWith("/systems/new");
+  // prettier-ignore
+  const isLegacySystemCreationRoute = location.pathname.startsWith("/systems/new");
   const {
     isLoading,
     isSuccess,
