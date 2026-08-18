@@ -4,10 +4,18 @@ import type { SystemRecord } from "./systems";
 
 const WORKSPACE_TRANSFER_VERSION = 2;
 
-interface WorkspaceSystemTransfer {
-  system: SystemRecord;
-  flows: Flow[];
-  environments: EnvironmentPromptDraft[];
+export interface WorkspaceSystemTransfer {
+  system: {
+    name: string;
+  };
+  flows: Array<{
+    name: string;
+    skill: string;
+  }>;
+  environments: Array<{
+    name: string;
+    prompt: string;
+  }>;
 }
 
 export interface WorkspaceTransferFile {
@@ -31,12 +39,35 @@ export function createWorkspaceTransferFile(
     version: WORKSPACE_TRANSFER_VERSION,
     exported_at: new Date().toISOString(),
     systems: input.systems.map((system) => ({
-      system,
-      flows: input.flows.filter(({ system_id }) => system_id === system.id),
-      environments: input.environments.filter(
-        (environment) => environment.systemId === system.id,
-      ),
+      system: { name: system.name },
+      flows: input.flows
+        .filter(({ system_id }) => system_id === system.id)
+        .map(({ name, skill }) => ({ name, skill })),
+      environments: input.environments
+        .filter((environment) => environment.systemId === system.id)
+        .map(({ name, prompt }) => ({ name, prompt })),
     })),
+  };
+}
+
+export function resolveWorkspaceSystemTransfer(
+  transfer: WorkspaceSystemTransfer,
+  systemId: string,
+  systemIndex: number,
+): {
+  environments: EnvironmentPromptDraft[];
+  flows: Omit<Flow, "id" | "created_at">[];
+} {
+  return {
+    environments: transfer.environments.map(
+      (environment, environmentIndex) => ({
+        ...environment,
+        id: `import-${systemIndex}-${environmentIndex}`,
+        systemId,
+        systemName: transfer.system.name,
+      }),
+    ),
+    flows: transfer.flows.map((flow) => ({ ...flow, system_id: systemId })),
   };
 }
 
@@ -71,7 +102,11 @@ export function parseWorkspaceTransferFile(
       typeof value.exported_at === "string"
         ? value.exported_at
         : new Date(0).toISOString(),
-    systems: value.systems,
+    systems: value.systems.map(({ system, flows, environments }) => ({
+      system: { name: system.name },
+      flows: flows.map(({ name, skill }) => ({ name, skill })),
+      environments: environments.map(({ name, prompt }) => ({ name, prompt })),
+    })),
   };
 }
 
@@ -81,10 +116,31 @@ function isWorkspaceSystemTransfer(
   return (
     isRecord(value) &&
     isRecord(value.system) &&
-    typeof value.system.id === "string" &&
     typeof value.system.name === "string" &&
     Array.isArray(value.flows) &&
-    Array.isArray(value.environments)
+    value.flows.every(isFlowTransfer) &&
+    Array.isArray(value.environments) &&
+    value.environments.every(isEnvironmentTransfer)
+  );
+}
+
+function isFlowTransfer(
+  value: unknown,
+): value is WorkspaceSystemTransfer["flows"][number] {
+  return (
+    isRecord(value) &&
+    typeof value.name === "string" &&
+    typeof value.skill === "string"
+  );
+}
+
+function isEnvironmentTransfer(
+  value: unknown,
+): value is WorkspaceSystemTransfer["environments"][number] {
+  return (
+    isRecord(value) &&
+    typeof value.name === "string" &&
+    typeof value.prompt === "string"
   );
 }
 
