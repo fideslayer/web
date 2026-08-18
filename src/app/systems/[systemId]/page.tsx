@@ -32,6 +32,18 @@ export function SystemPage() {
           {t("ui.system.edit")}
         </Link>
       </div>
+      <div className="settings-card settings-link-card">
+        <div>
+          <h3>{t("ui.systemsOverview.flows")}</h3>
+          <p className="muted">{t("ui.system.pageDescription")}</p>
+        </div>
+        <Link
+          className="use-in-run-link"
+          to={APP_PATHS.systemFlows(decodedSystemId)}
+        >
+          {t("ui.systemsOverview.flows")}
+        </Link>
+      </div>
     </section>
   );
 }

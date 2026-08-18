@@ -1,0 +1,49 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { test } from "vitest";
+
+const root = new URL("..", import.meta.url).pathname;
+const source = (path) => readFileSync(join(root, "src", path), "utf8");
+
+test("a System page leads to its Flow library", () => {
+  const systemPage = source("app/systems/[systemId]/page.tsx");
+
+  assert.match(
+    systemPage,
+    /APP_PATHS\.systemFlows\(decodedSystemId\)/,
+    "the System dashboard should offer a Flow-library link scoped to itself",
+  );
+  assert.match(
+    systemPage,
+    /ui\.systemsOverview\.flows/,
+    "the Flow-library entry should have translated Flows copy",
+  );
+});
+
+test("the System Flow library lists persisted flows and offers scoped creation", () => {
+  const router = source("app/systems/[systemId]/router.tsx");
+  const flowPage = source("app/systems/[systemId]/flows/page.tsx");
+  const workspaceSynchronizer = source("app/WorkspaceUrlSynchronizer.tsx");
+
+  assert.match(
+    router,
+    /path: "flows"[\s\S]*element: <SystemFlowsPage \/>/,
+    "the System router should resolve the dedicated Flow library",
+  );
+  assert.match(flowPage, /useFlowsQuery\(\)/);
+  assert.match(flowPage, /flow\.system_id === systemId/);
+  assert.match(
+    flowPage,
+    /APP_PATHS\.newSystemFlow\(selectedWorkspaceId, systemId\)/,
+    "New flow must keep both Workspace and System ownership in the URL",
+  );
+  assert.match(flowPage, /ui\.flow\.new/);
+  assert.match(flowPage, /ui\.flow\.open/);
+  assert.match(flowPage, /APP_PATHS\.flow\(flow\.id\)/);
+  assert.match(
+    workspaceSynchronizer,
+    /location\.pathname\.startsWith\("\/systems\/"\)/,
+    "System pages must not be redirected to the workspace home before their Flow links can be used",
+  );
+});
