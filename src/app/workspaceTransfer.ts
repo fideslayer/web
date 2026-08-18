@@ -2,7 +2,10 @@ import { useCallback } from "react";
 import type { Flow } from "../api";
 import type { SystemCreateDraft } from "../components/SettingsPage/SystemCreateModal";
 import type { EnvironmentPromptDraft } from "../components/RunSetupPage/runEnvironment";
-import { createWorkspaceTransferFile } from "../workspaceTransfer";
+import {
+  createWorkspaceTransferFile,
+  resolveWorkspaceSystemTransfer,
+} from "../workspaceTransfer";
 import type { WorkspaceTransferFile } from "../workspaceTransfer";
 import { useCreateFlowMutation, useFlowsQuery } from "./queries/flowsAndRuns";
 import {
@@ -38,26 +41,15 @@ export function useWorkspaceTransfer({
       const environments: EnvironmentPromptDraft[] = [];
       const flowsToCreate: Omit<Flow, "id" | "created_at">[] = [];
 
-      for (const {
-        system,
-        environments: systemEnvironments,
-        flows: systemFlows,
-      } of snapshot.systems) {
-        const result = await createSystem({ systemName: system.name });
-        environments.push(
-          ...systemEnvironments.map((environment) => ({
-            ...environment,
-            systemId: result.systemId,
-          })),
+      for (const [systemIndex, transfer] of snapshot.systems.entries()) {
+        const result = await createSystem({ systemName: transfer.system.name });
+        const resolved = resolveWorkspaceSystemTransfer(
+          transfer,
+          result.systemId,
+          systemIndex,
         );
-        flowsToCreate.push(
-          ...systemFlows.map(
-            ({ created_at: _createdAt, id: _id, ...flow }) => ({
-              ...flow,
-              system_id: result.systemId,
-            }),
-          ),
-        );
+        environments.push(...resolved.environments);
+        flowsToCreate.push(...resolved.flows);
       }
 
       await writeEnvironmentPromptsMutation.mutateAsync(environments);

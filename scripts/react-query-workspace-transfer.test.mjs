@@ -37,38 +37,33 @@ test("workspace transfer reads and writes persisted environments through TanStac
   );
 });
 
-test("workspace transfer nests persisted Flows and Environments under their System", () => {
+test("workspace transfer exports portable named data and resolves IDs on import", () => {
   const transfer = source("workspaceTransfer.ts");
   const hook = source("app/workspaceTransfer.ts");
 
   assert.match(
     transfer,
-    /interface WorkspaceSystemTransfer[\s\S]*system: SystemRecord;[\s\S]*flows: Flow\[\];[\s\S]*environments: EnvironmentPromptDraft\[\]/,
-    "each exported System must own its Flow and Environment collections",
+    /system: \{\s*name: string;/,
+    "exports must identify Systems by editable names rather than IDs",
   );
   assert.match(
     transfer,
-    /system_id === system\.id/,
-    "only Flows belonging to a System may be exported under it",
+    /flows: Array<\{\s*name: string;\s*skill: string;/,
+    "the transfer schema must expose only editable Flow fields",
   );
   assert.match(
     transfer,
-    /environment\.systemId === system\.id/,
-    "only Environments belonging to a System may be exported under it",
+    /resolveWorkspaceSystemTransfer/,
+    "imports must resolve new persisted IDs from portable data",
   );
   assert.match(
     hook,
-    /systemId: result\.systemId/,
-    "imports must replace source System IDs with the newly persisted System ID",
-  );
-  assert.match(
-    hook,
-    /system_id: result\.systemId/,
-    "imported Flows must be created under their newly persisted System",
+    /resolveWorkspaceSystemTransfer\(/,
+    "the import flow must apply newly created System IDs",
   );
 });
 
-test("workspace export retains only a System's own Flows and Environments", () => {
+test("workspace export retains only a System's own portable Flows and Environments", () => {
   const snapshot = createWorkspaceTransferFile({
     systems: [
       { id: "checkout", name: "Checkout" },
@@ -107,13 +102,15 @@ test("workspace export retains only a System's own Flows and Environments", () =
   });
 
   assert.equal(snapshot.version, 2);
-  assert.deepEqual(
-    snapshot.systems[0].flows.map(({ id }) => id),
-    ["checkout-flow"],
-  );
-  assert.deepEqual(
-    snapshot.systems[0].environments.map(({ id }) => id),
-    ["checkout-staging"],
+  assert.deepEqual(snapshot.systems[0], {
+    system: { name: "Checkout" },
+    flows: [{ name: "Checkout flow", skill: "Complete checkout" }],
+    environments: [{ name: "staging", prompt: "Use checkout staging." }],
+  });
+  assert.doesNotMatch(
+    JSON.stringify(snapshot),
+    /checkout-flow|billing-flow|checkout-staging|billing-prod/,
+    "exports must not include persisted IDs",
   );
   assert.deepEqual(parseWorkspaceTransferFile(snapshot), snapshot);
 });
