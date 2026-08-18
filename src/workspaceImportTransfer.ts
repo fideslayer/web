@@ -29,37 +29,44 @@ function parseFlow(value: unknown): WorkspaceTransferFlow {
   if (
     !isRecord(value) ||
     typeof value.name !== "string" ||
-    typeof value.skill !== "string"
+    typeof value.skill !== "string" ||
+    value.skill.trim().length === 0
   ) {
     throw transferError();
   }
-  return { name: value.name, skill: value.skill };
+  return { name: value.name.trim(), skill: value.skill.trim() };
 }
 
 function parseEnvironment(value: unknown): WorkspaceTransferEnvironment {
-  if (!isRecord(value) || typeof value.prompt !== "string") {
+  if (
+    !isRecord(value) ||
+    typeof value.prompt !== "string" ||
+    value.prompt.trim().length === 0
+  ) {
     throw transferError();
   }
-  return { prompt: value.prompt };
+  return { prompt: value.prompt.trim() };
 }
 
 function parseSystem(value: unknown): WorkspaceTransferSystem {
   if (
     !isRecord(value) ||
     typeof value.name !== "string" ||
+    value.name.trim().length === 0 ||
     !Array.isArray(value.flows) ||
     !isRecord(value.environments)
   ) {
     throw transferError();
   }
   return {
-    name: value.name,
+    name: value.name.trim(),
     flows: value.flows.map(parseFlow),
     environments: Object.fromEntries(
-      Object.entries(value.environments).map(([key, environment]) => [
-        key,
-        parseEnvironment(environment),
-      ]),
+      Object.entries(value.environments).map(([rawKey, environment]) => {
+        const key = rawKey.trim();
+        if (key.length === 0) throw transferError();
+        return [key, parseEnvironment(environment)];
+      }),
     ),
   };
 }
