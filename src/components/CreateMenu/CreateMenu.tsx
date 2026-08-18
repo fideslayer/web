@@ -107,7 +107,7 @@ export function CreateMenu({
             {t("app.layout.createRun")}
           </Menu.Item>
           <Menu.Divider />
-          <Menu.Label>{t("app.layout.workspaceTransfer")}</Menu.Label>
+          <Menu.Label>{`${t("app.layout.workspaceTransfer")} · Registry`}</Menu.Label>
           <Menu.Item
             leftSection={<Download aria-hidden="true" size={16} />}
             onClick={() =>
