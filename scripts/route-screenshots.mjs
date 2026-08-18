@@ -12,7 +12,16 @@ import AxeBuilder from "@axe-core/playwright";
 const scriptPath = fileURLToPath(import.meta.url);
 const webRoot = resolve(dirname(scriptPath), "..");
 const runA11y = process.argv.includes("--a11y");
+// Narrow viewports expose accessibility failures that desktop layouts hide,
+// such as regions that only become scrollable once columns no longer fit.
+// Screenshot baselines are always captured at the desktop size, so this flag
+// is only meaningful alongside --a11y.
+const mobileViewport = process.argv.includes("--mobile");
 const maxUnchangedScreenshotPixels = 50;
+
+if (mobileViewport && !runA11y) {
+  throw new Error("--mobile is only supported together with --a11y");
+}
 
 const routes = [
   { path: "/", output: "src/app/screenshots/home.png" },
@@ -430,7 +439,9 @@ async function main() {
       locale: "en-US",
       reducedMotion: "reduce",
       timezoneId: "UTC",
-      viewport: { width: 1440, height: 1000 },
+      viewport: mobileViewport
+        ? { width: 390, height: 844 }
+        : { width: 1440, height: 1000 },
     });
     const page = await context.newPage();
     await page.clock.setFixedTime(new Date("2026-01-01T10:00:00.000Z"));

@@ -23,6 +23,7 @@
     "screenshots:components:validate": "pnpm screenshots:components && pnpm screenshots:components:check && pnpm screenshots:components:coverage",
     "screenshots:routes": "node scripts/route-screenshots.mjs",
     "audit:wcag": "node scripts/route-screenshots.mjs --a11y",
+    "audit:wcag:mobile": "node scripts/route-screenshots.mjs --a11y --mobile",
     "test": "VITE_DEV_AUTH_BYPASS=true vitest run",
     "smoke:mobile-overflow": "node scripts/mobile-overflow-smoke.mjs",
     "validate:i18n": "tsc -b --pretty false",

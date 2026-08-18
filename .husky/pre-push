@@ -22,6 +22,9 @@ fi
 printf '%s\n' 'Running WCAG browser audit...'
 pnpm audit:wcag
 
+printf '%s\n' 'Running WCAG browser audit at a mobile viewport...'
+pnpm audit:wcag:mobile
+
 printf '%s\n' 'Generating component screenshots in an isolated temporary output...'
 pnpm screenshots:components:validate
 
