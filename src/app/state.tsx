@@ -41,7 +41,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   );
 
   const { exportWorkspace, importWorkspace } = useWorkspaceTransfer({
-    createSystem,
+    workspaceId: selectedWorkspaceId,
   });
 
   const value = useMemo<AppState>(

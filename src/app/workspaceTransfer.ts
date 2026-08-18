@@ -1,63 +1,29 @@
 import { useCallback } from "react";
-import type { Flow } from "../api";
-import type { SystemCreateDraft } from "../components/SettingsPage/SystemCreateModal";
-import type { EnvironmentPromptDraft } from "../components/RunSetupPage/runEnvironment";
-import {
-  createWorkspaceTransferFile,
-  resolveWorkspaceSystemTransfer,
-} from "../workspaceTransfer";
-import type { WorkspaceTransferFile } from "../workspaceTransfer";
-import { useCreateFlowMutation, useFlowsQuery } from "./queries/flowsAndRuns";
-import {
-  useSystemsQuery,
-  useWriteEnvironmentPromptsMutation,
-} from "./queries/systems";
+import { workspaceApi } from "../apiWorkspace";
 
 interface WorkspaceTransferProperties {
-  createSystem: (draft: SystemCreateDraft) => Promise<{ systemId: string }>;
+  workspaceId: string | null;
 }
 
 export function useWorkspaceTransfer({
-  createSystem,
+  workspaceId,
 }: WorkspaceTransferProperties) {
-  const flowsQuery = useFlowsQuery();
-  const systemsQuery = useSystemsQuery();
-  const createFlowMutation = useCreateFlowMutation();
-  const writeEnvironmentPromptsMutation = useWriteEnvironmentPromptsMutation();
-  const flows = flowsQuery.data ?? [];
+  const requireWorkspaceId = useCallback(() => {
+    if (!workspaceId) {
+      throw new Error("Your session does not include a workspace claim.");
+    }
+    return workspaceId;
+  }, [workspaceId]);
 
   const exportWorkspace = useCallback(
-    () =>
-      createWorkspaceTransferFile({
-        environments: systemsQuery.environments,
-        flows,
-        systems: systemsQuery.systems,
-      }),
-    [flows, systemsQuery.environments, systemsQuery.systems],
+    () => workspaceApi.exportWorkspace(requireWorkspaceId()),
+    [requireWorkspaceId],
   );
 
   const importWorkspace = useCallback(
-    async (snapshot: WorkspaceTransferFile) => {
-      const environments: EnvironmentPromptDraft[] = [];
-      const flowsToCreate: Omit<Flow, "id" | "created_at">[] = [];
-
-      for (const [systemIndex, transfer] of snapshot.systems.entries()) {
-        const result = await createSystem({ systemName: transfer.system.name });
-        const resolved = resolveWorkspaceSystemTransfer(
-          transfer,
-          result.systemId,
-          systemIndex,
-        );
-        environments.push(...resolved.environments);
-        flowsToCreate.push(...resolved.flows);
-      }
-
-      await writeEnvironmentPromptsMutation.mutateAsync(environments);
-      await Promise.all(
-        flowsToCreate.map((flow) => createFlowMutation.mutateAsync(flow)),
-      );
-    },
-    [createFlowMutation, createSystem, writeEnvironmentPromptsMutation],
+    async (snapshot: unknown) =>
+      workspaceApi.importWorkspace(requireWorkspaceId(), snapshot),
+    [requireWorkspaceId],
   );
 
   return { exportWorkspace, importWorkspace };

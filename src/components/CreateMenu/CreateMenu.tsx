@@ -15,7 +15,6 @@ import {
   downloadWorkspaceTransferFile,
   parseWorkspaceTransferFile,
 } from "../../workspaceTransfer";
-import type { WorkspaceTransferFile } from "../../workspaceTransfer";
 
 type CreateMenuIconName = "system" | "flow" | "report" | "run";
 export interface CreateMenuProperties {
@@ -24,8 +23,8 @@ export interface CreateMenuProperties {
   newRunPath: string;
   newReportPath: string;
   newSystemPath: string;
-  exportWorkspace: () => WorkspaceTransferFile;
-  importWorkspace: (snapshot: WorkspaceTransferFile) => Promise<void>;
+  exportWorkspace: () => Promise<unknown> | unknown;
+  importWorkspace: (snapshot: unknown) => Promise<void>;
 }
 
 function CreateMenuIcon({ name }: { name: CreateMenuIconName }) {
@@ -53,19 +52,20 @@ export function CreateMenu({
 
   async function handleImport(file: File | undefined) {
     if (!file) return;
-    setTransferError(null);
-    setIsImporting(true);
+    setTransferError(null); setIsImporting(true);
     try {
       const snapshot = parseWorkspaceTransferFile(
         JSON.parse(await file.text()),
       );
       await importWorkspace(snapshot);
-    } catch (error) {
-      setTransferError(error instanceof Error ? error.message : String(error));
-    } finally {
+    } catch (error) { setTransferError(error instanceof Error ? error.message : String(error)); } finally {
       setIsImporting(false);
       if (fileInputRef.current) fileInputRef.current.value = "";
     }
+  }
+
+  async function handleExport() {
+    setTransferError(null); try { downloadWorkspaceTransferFile(await exportWorkspace()); } catch (error) { setTransferError(error instanceof Error ? error.message : String(error)); }
   }
 
   return (
@@ -117,7 +117,7 @@ export function CreateMenu({
         <Menu.Label>{t("app.layout.workspaceTransfer")}</Menu.Label>
         <Menu.Item
           leftSection={<Download aria-hidden="true" size={16} />}
-          onClick={() => downloadWorkspaceTransferFile(exportWorkspace())}
+          onClick={() => void handleExport()}
         >
           {t("app.layout.exportWorkspace")}
         </Menu.Item>
