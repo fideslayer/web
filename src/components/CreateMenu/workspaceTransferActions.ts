@@ -44,7 +44,7 @@ export async function exportWorkspaceFile({
 }) {
   setTransferError(null);
   try {
-    downloadWorkspaceTransferFile(await exportWorkspace());
+    await downloadWorkspaceTransferFile(await exportWorkspace());
   } catch (error) {
     setTransferError(messageFor(error));
   }

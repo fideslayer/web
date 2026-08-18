@@ -23,6 +23,17 @@ test("workspace transfer delegates export and import to the Registry API", () =>
   assert.doesNotMatch(transfer, /createSystem|createFlow|writeEnvironment/);
 });
 
+test("mobile exports use the native share sheet before falling back to download", () => {
+  const transfer = source("workspaceTransfer.ts");
+
+  assert.match(transfer, /navigator\.canShare\?\.\(shareData\)/);
+  assert.match(transfer, /await navigator\.share\(shareData\)/);
+  assert.match(transfer, /anchor\.download = filename/);
+  assert.match(
+    transfer,
+    /window\.setTimeout\(\(\) => URL\.revokeObjectURL\(url\), 1_000\)/,
+  );
+});
 test("the web does not serialize or resolve the Registry transfer schema", () => {
   const transfer = source("workspaceTransfer.ts");
 

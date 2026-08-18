@@ -1,15 +1,32 @@
 export type WorkspaceTransferFile = unknown;
 
-export function downloadWorkspaceTransferFile(snapshot: WorkspaceTransferFile) {
+const workspaceTransferFilename = () =>
+  `fideslayer-workspace-${new Date().toISOString().slice(0, 10)}.json`;
+
+export async function downloadWorkspaceTransferFile(
+  snapshot: WorkspaceTransferFile,
+) {
+  const filename = workspaceTransferFilename();
   const blob = new Blob([JSON.stringify(snapshot, null, 2)], {
     type: "application/json",
   });
+  const file = new File([blob], filename, { type: blob.type });
+  const shareData = { files: [file], title: filename };
+
+  if (navigator.canShare?.(shareData) && navigator.share) {
+    await navigator.share(shareData);
+    return;
+  }
+
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement("a");
   anchor.href = url;
-  anchor.download = `fideslayer-workspace-${new Date().toISOString().slice(0, 10)}.json`;
+  anchor.download = filename;
+  anchor.style.display = "none";
+  document.body.append(anchor);
   anchor.click();
-  URL.revokeObjectURL(url);
+  anchor.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1_000);
 }
 
 export function parseWorkspaceTransferFile(value: unknown): unknown {
