@@ -1,5 +1,7 @@
 import { Button, TextInput } from "@mantine/core";
 import { useEffect, useState } from "react";
+import type { EnvironmentRef } from "../../api";
+import { sameEnvironmentRef } from "../../environmentRef";
 import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 import { EnvironmentRow } from "./EnvironmentRow";
@@ -14,18 +16,21 @@ interface SystemCardProps {
     systemName: string;
     environments: { environment: EnvironmentPromptDraft; index: number }[];
   };
-  selectedId: string | undefined;
+  selectedEnvironment: EnvironmentRef | null;
   onCreateEnvironment: (systemId: string, systemName: string) => void;
-  onRemove: (id: string) => void;
-  onSelect: (id: string) => void;
+  onRemove: (reference: EnvironmentRef) => void;
+  onSelect: (reference: EnvironmentRef) => void;
   onSystemRename: (systemId: string, nextName: string) => void;
-  onUpdate: (id: string, patch: Partial<EnvironmentPromptDraft>) => void;
+  onUpdate: (
+    reference: EnvironmentRef,
+    patch: Partial<EnvironmentPromptDraft>,
+  ) => void;
 }
 
 export function SystemCard({
   environments,
   group,
-  selectedId,
+  selectedEnvironment,
   onCreateEnvironment,
   onRemove,
   onSelect,
@@ -82,8 +87,11 @@ export function SystemCard({
           <EnvironmentRow
             environment={environment}
             index={index}
-            isSelected={environment.id === selectedId}
-            key={environment.id}
+            isSelected={sameEnvironmentRef(
+              environment.reference,
+              selectedEnvironment,
+            )}
+            key={`${environment.reference.system_id}:${environment.reference.key}`}
             removeDisabled={environments.length === 1}
             onRemove={onRemove}
             onSelect={onSelect}

@@ -1,3 +1,4 @@
+import type { EnvironmentRef } from "./apiTypes";
 import type { Run } from "./apiTypes";
 
 export interface RunTimelineEvent {
@@ -40,7 +41,7 @@ export interface RunComparison {
 interface ComparisonKey {
   flow_id: string;
   flow_version: string;
-  environment_key: string;
+  environment: EnvironmentRef;
 }
 
 interface BaselineSelection {
@@ -53,7 +54,7 @@ interface ComparisonRunSummary {
   run_id: string;
   status: Run["status"];
   agent_result: number | null;
-  environment_key: string;
+  environment: EnvironmentRef;
   completed_at: string | null;
 }
 

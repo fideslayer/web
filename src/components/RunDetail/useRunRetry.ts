@@ -15,7 +15,7 @@ export function useRunRetry(onChanged: () => void) {
       setRetrying(true);
       setRetryError(null);
       const nextRun = await startRun.mutateAsync({
-        environmentKey: run.environment_key,
+        environment: run.environment,
         flowId: run.flow_id,
       });
       await onChanged();

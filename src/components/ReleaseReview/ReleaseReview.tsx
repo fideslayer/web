@@ -1,4 +1,5 @@
 import type { Flow, Run, Validation } from "../../api";
+import { environmentLabel } from "../../environmentRef";
 import { useTranslation } from "../../i18n";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 import { ReleaseCoverageList } from "./ReleaseCoverageList";
@@ -102,7 +103,7 @@ function ReleaseCheckCard({ validation }: { validation: Validation | null }) {
       </strong>
       <span>
         {validation
-          ? `${validation.environment_key} · ${validation.flow_ids.length} ${t("wf.setup.flows")} · ${validation.run_ids.length} ${t("ui.runs.title")}`
+          ? `${environmentLabel(validation.environment)} · ${validation.flow_ids.length} ${t("wf.setup.flows")} · ${validation.run_ids.length} ${t("ui.runs.title")}`
           : t("wf.setup.reviewDescription")}
       </span>
     </section>

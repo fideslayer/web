@@ -1,14 +1,11 @@
+// screenshot-policy: nonvisual-query-rewire — EnvironmentRef preserves the existing selection UI.
 import { useEffect, useMemo, useState } from "react";
 import { runApi } from "../../apiRuns";
 import type { Flow, WorkspaceReport } from "../../api";
 import { PreRunPreview } from "./PreRunPreview";
 import { SetupStepper, WizardControls } from "./RunSetupControls";
 import { RunSetupStep } from "./RunSetupStep";
-import {
-  selectedEnvironmentKey,
-  systemName,
-  systemNames,
-} from "./runEnvironment";
+import { systemName, systemNames } from "./runEnvironment";
 import {
   createInitialRunSetup,
   deriveRunPreview,
@@ -57,7 +54,7 @@ export function RunSetupPage({
     setState((current) => ({
       ...current,
       selectedSystemName: systemName(environments[0]),
-      selectedEnvironment: environments[0]?.id ?? "",
+      selectedEnvironment: environments[0]?.reference ?? null,
       environments,
     }));
   }, [environmentPromptsQuery.data, initialState]);
@@ -72,7 +69,7 @@ export function RunSetupPage({
       if (validation) throw new Error(validation);
       await Promise.all(
         state.selectedExistingFlowIds.map((flowId) =>
-          runApi.createRun(flowId, selectedEnvironmentKey(state)),
+          runApi.createRun(flowId, state.selectedEnvironment),
         ),
       );
       await onStarted();

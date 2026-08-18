@@ -1,5 +1,6 @@
 import { Button } from "@mantine/core";
 import { useTranslation } from "../../i18n";
+import type { EnvironmentRef } from "../../api";
 import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 import { SystemCard } from "./SystemCard";
@@ -10,22 +11,25 @@ interface EnvironmentEditorProps {
   environments: EnvironmentPromptDraft[];
   error: string | null;
   loading: boolean;
-  selectedId: string | undefined;
+  selectedEnvironment: EnvironmentRef | null;
   systemId?: string;
   systemName?: string;
   systems: SystemRecord[];
   onCreateEnvironment: (systemId: string, systemName: string) => void;
 
-  onRemove: (id: string) => void;
-  onSelect: (id: string) => void;
+  onRemove: (reference: EnvironmentRef) => void;
+  onSelect: (reference: EnvironmentRef) => void;
   onSystemRename: (systemId: string, nextName: string) => void;
-  onUpdate: (id: string, patch: Partial<EnvironmentPromptDraft>) => void;
+  onUpdate: (
+    reference: EnvironmentRef,
+    patch: Partial<EnvironmentPromptDraft>,
+  ) => void;
 }
 export function EnvironmentEditor({
   environments,
   error,
   loading,
-  selectedId,
+  selectedEnvironment,
   systemId,
   systemName,
   systems,
@@ -68,7 +72,7 @@ export function EnvironmentEditor({
             environments={environments}
             group={group}
             key={group.systemId}
-            selectedId={selectedId}
+            selectedEnvironment={selectedEnvironment}
             onCreateEnvironment={onCreateEnvironment}
             onRemove={onRemove}
             onSelect={onSelect}

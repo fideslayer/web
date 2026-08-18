@@ -1,4 +1,5 @@
 import type { Evidence, Flow, Run } from "../../api";
+import { environmentLabel } from "../../environmentRef";
 
 export type ReportResultState =
   | "ready_for_decision"
@@ -117,7 +118,7 @@ export function reportStatusCopy(state: ReportResultState) {
 export function reportContext(flow: Flow | null, run: Run) {
   return {
     change: fallbackRunChange(run),
-    environment: run.environment_key ?? "Unknown environment",
+    environment: environmentLabel(run.environment),
     goal: flow?.skill ?? "Unknown flow skill",
   };
 }

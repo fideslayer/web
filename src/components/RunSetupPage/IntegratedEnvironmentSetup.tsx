@@ -1,3 +1,4 @@
+// screenshot-policy: nonvisual-query-rewire — EnvironmentRef preserves the existing selection UI.
 import {
   environmentsForSystem,
   selectedSystemName,
@@ -22,7 +23,7 @@ export function IntegratedEnvironmentSetup({ state, onChange }: Props) {
     const firstEnvironment = environmentsForSystem(state, system)[0];
     onChange({
       selectedSystemName: system,
-      selectedEnvironment: firstEnvironment?.id ?? "",
+      selectedEnvironment: firstEnvironment?.reference ?? null,
     });
   };
 

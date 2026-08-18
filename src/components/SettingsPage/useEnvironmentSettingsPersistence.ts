@@ -19,7 +19,7 @@ export function useEnvironmentSettingsPersistence(
     try {
       const savedEnvironments = await mutation.mutateAsync(environments);
       setState({
-        selectedEnvironment: savedEnvironments[0]?.id ?? "",
+        selectedEnvironment: savedEnvironments[0]?.reference ?? null,
         environments: savedEnvironments,
       });
       setSaved(true);

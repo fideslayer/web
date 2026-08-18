@@ -54,9 +54,12 @@ test("System IDs are stable routing, membership, and environment boundaries", ()
   assert.match(systemApi, /`\/systems\/\$\{encodeURIComponent\(systemId\)\}`/);
   assert.match(environmentTypes, /system_id\?: string \| null/);
   assert.doesNotMatch(environmentTypes, /system_name\?:/);
-  assert.match(environmentDrafts, /systemId\?: string/);
-  assert.match(groups, /environment\.systemId/);
-  assert.match(card, /systemId=\{group\.systemId\}/);
+  assert.match(environmentDrafts, /reference: EnvironmentRef/);
+  assert.match(groups, /environment\.reference\.system_id/);
+  assert.match(
+    card,
+    /onCreateEnvironment\(group\.systemId, group\.systemName\)/,
+  );
   assert.match(card, /APP_PATHS\.system\(group\.systemId\)/);
   assert.match(environmentPage, /systemId=\{systemId\}/);
 });

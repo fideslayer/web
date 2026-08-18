@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "../../i18n";
+import { environmentKey } from "../../environmentRef";
 import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 
@@ -36,9 +37,9 @@ export function EnvironmentRunImpact({
         <strong>
           {selected?.systemName?.trim() || t("ui.env.noSystemSelected")}
         </strong>
-        {selected?.name.trim() ? (
+        {environmentKey(selected?.reference) ? (
           <span>
-            {selected.name.trim()} {t("ui.env.environment")}
+            {environmentKey(selected?.reference)} {t("ui.env.environment")}
           </span>
         ) : null}
         <p>{selected?.prompt.trim() || t("ui.env.addPrompt")}</p>

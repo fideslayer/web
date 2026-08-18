@@ -105,15 +105,16 @@ const fixtures = {
       finished_at: "2026-01-01T10:06:00Z",
       reviewed_at: "2026-01-01T10:07:00Z",
       archived_at: null,
-      environment_key: "staging",
+      environment: { system_id: "system-demo", key: "staging" },
     },
   ],
   validations: [
     {
       id: "validation-demo",
       change_context: { summary: "Checkout release candidate" },
-      environment_key: "staging",
+      environment: { system_id: "system-demo", key: "staging" },
       flow_ids: ["flow-demo"],
+      report_ids: [],
       run_ids: ["run-demo"],
       status: "ready",
       synthesis: {
@@ -236,7 +237,7 @@ function evidenceFixture() {
       comparison_key: {
         flow_id: "flow-demo",
         flow_version: "current",
-        environment_key: "staging",
+        environment: { system_id: "system-demo", key: "staging" },
       },
       baseline_selection: {
         strategy: "none",
@@ -248,7 +249,7 @@ function evidenceFixture() {
         run_id: "run-demo",
         status: "done",
         agent_result: 0.92,
-        environment_key: "staging",
+        environment: { system_id: "system-demo", key: "staging" },
         completed_at: "2026-01-01T10:06:00Z",
       },
       meaningful_changes: [],

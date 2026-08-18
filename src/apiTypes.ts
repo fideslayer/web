@@ -1,4 +1,5 @@
 import type { components } from "./generated/runtime-agent-manager";
+import type { components as registryComponents } from "./generated/registry";
 import type {
   AdapterStatusSnapshot,
   ParallelismReview,
@@ -7,13 +8,11 @@ import type {
   RunTimelineEvent,
   TraceReviewStatus,
 } from "./evidenceTypes";
-export interface FlowEnvironment {
-  prompt: string;
-  system_id?: string | null;
-}
-export interface EnvironmentSettings {
-  environments: Record<string, FlowEnvironment>;
-}
+export type EnvironmentRef = registryComponents["schemas"]["EnvironmentRef"];
+export type DeploymentEnvironment =
+  registryComponents["schemas"]["DeploymentEnvironment"];
+export type EnvironmentSettings =
+  registryComponents["schemas"]["EnvironmentSettings"];
 export type ValidationStatus =
   "pending" | "running" | "blocked" | "failed" | "ready";
 export type EvidenceRequirementStatus = "satisfied" | "missing";
@@ -42,7 +41,7 @@ export type StartReleaseCheckRunsResponse = StartValidationRunsResponse;
 export interface Validation {
   id: string;
   change_context: Record<string, unknown>;
-  environment_key: string;
+  environment: EnvironmentRef;
   flow_ids: string[];
   report_ids: string[];
   run_ids: string[];
@@ -53,7 +52,7 @@ export interface Validation {
 }
 export interface StartValidationRunsRequest {
   change_context?: Record<string, unknown>;
-  environment_key: string;
+  environment: EnvironmentRef;
   flow_ids: string[];
   report_ids: string[];
 }
@@ -120,7 +119,7 @@ export interface Run {
   finished_at: string | null;
   reviewed_at: string | null;
   archived_at: string | null;
-  environment_key?: string | null;
+  environment?: EnvironmentRef | null;
   execution_target?: "local_agent" | "remote" | null;
 }
 

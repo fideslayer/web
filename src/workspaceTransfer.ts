@@ -34,7 +34,7 @@ export function createWorkspaceTransferFile(
       system,
       flows: input.flows.filter(({ system_id }) => system_id === system.id),
       environments: input.environments.filter(
-        (environment) => environment.systemId === system.id,
+        (environment) => environment.reference.system_id === system.id,
       ),
     })),
   };

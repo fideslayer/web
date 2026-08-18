@@ -78,7 +78,10 @@ const run = {
   reviewed_at: null,
   archived_at: null,
   trigger: "manual",
-  environment_key: `preview-${longToken}`,
+  environment: {
+    system_id: "preview-system",
+    key: `preview-${longToken}`,
+  },
 };
 const evidence = {
   run,

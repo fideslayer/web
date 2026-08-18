@@ -89,7 +89,7 @@ export const validations: Validation[] = [
   {
     id: "validation-preview-1",
     change_context: { kind: "manual", summary: "Checkout release candidate" },
-    environment_key: "staging",
+    environment: { system_id: "Marketing website", key: "staging" },
     flow_ids: ["flow-checkout", "flow-login"],
     report_ids: ["report-checkout"],
     run_ids: ["run-running", "run-done"],

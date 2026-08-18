@@ -1,4 +1,6 @@
 import { Button, Card, Group, Stack, Text, TextInput } from "@mantine/core";
+import type { EnvironmentRef } from "../../api";
+import { environmentKey } from "../../environmentRef";
 import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
 import { useTranslation } from "../../i18n";
 import { MarkdownEditor } from "../MarkdownEditor/MarkdownEditor";
@@ -8,9 +10,12 @@ interface EnvironmentRowProps {
   index: number;
   isSelected: boolean;
   removeDisabled: boolean;
-  onRemove: (id: string) => void;
-  onSelect: (id: string) => void;
-  onUpdate: (id: string, patch: Partial<EnvironmentPromptDraft>) => void;
+  onRemove: (reference: EnvironmentRef) => void;
+  onSelect: (reference: EnvironmentRef) => void;
+  onUpdate: (
+    reference: EnvironmentRef,
+    patch: Partial<EnvironmentPromptDraft>,
+  ) => void;
 }
 
 export function EnvironmentRow({
@@ -28,7 +33,7 @@ export function EnvironmentRow({
     <Card
       withBorder
       shadow={isSelected ? "sm" : undefined}
-      onFocus={() => onSelect(environment.id)}
+      onFocus={() => onSelect(environment.reference)}
     >
       <Stack gap="sm">
         <Group justify="space-between">
@@ -36,22 +41,29 @@ export function EnvironmentRow({
             <Text size="xs" c="dimmed">
               {environmentLabel}
             </Text>
-            <Text fw={600}>{environment.name.trim() || t("ui.env.none")}</Text>
+            <Text fw={600}>
+              {environmentKey(environment.reference) || t("ui.env.none")}
+            </Text>
           </div>
           <Button
             color="red"
             disabled={removeDisabled}
             variant="subtle"
-            onClick={() => onRemove(environment.id)}
+            onClick={() => onRemove(environment.reference)}
           >
             {t("wf.settings.removeEnvironment")}
           </Button>
         </Group>
         <TextInput
           label={t("wf.settings.environmentName")}
-          value={environment.name}
+          value={environment.reference.key}
           onChange={(event) =>
-            onUpdate(environment.id, { name: event.target.value })
+            onUpdate(environment.reference, {
+              reference: {
+                ...environment.reference,
+                key: event.target.value,
+              },
+            })
           }
         />
         <label>
@@ -60,7 +72,7 @@ export function EnvironmentRow({
             ariaLabel={t("wf.settings.initialPrompt")}
             minRows={4}
             value={environment.prompt}
-            onChange={(prompt) => onUpdate(environment.id, { prompt })}
+            onChange={(prompt) => onUpdate(environment.reference, { prompt })}
           />
         </label>
       </Stack>

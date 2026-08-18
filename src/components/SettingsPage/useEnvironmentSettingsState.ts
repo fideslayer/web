@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
+import { environmentKey, sameEnvironmentRef } from "../../environmentRef";
 import { useSystemsQuery } from "../../app/queries/systems";
 import { useRenameSystemMutation } from "../../app/queries/workspaceData";
 import {
@@ -26,7 +27,10 @@ export function useEnvironmentSettingsState({
   const renameSystem = useRenameSystemMutation();
   const [state, setState] = useState<EnvironmentSettingsState>(() => {
     const environments = initialEnvironments ?? [];
-    return { selectedEnvironment: environments[0]?.id ?? "", environments };
+    return {
+      selectedEnvironment: environments[0]?.reference ?? null,
+      environments,
+    };
   });
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState<string | null>(initialError);
@@ -45,7 +49,7 @@ export function useEnvironmentSettingsState({
     if (!loadOnMount || !systemsQuery.environmentsQuery.data) return;
     const environments = systemsQuery.environments;
     setState({
-      selectedEnvironment: environments[0]?.id ?? "",
+      selectedEnvironment: environments[0]?.reference ?? null,
       environments,
     });
   }, [
@@ -56,13 +60,13 @@ export function useEnvironmentSettingsState({
 
   const selected = useMemo(
     () =>
-      state.environments.find(
-        (item) => item.id === state.selectedEnvironment,
+      state.environments.find((item) =>
+        sameEnvironmentRef(item.reference, state.selectedEnvironment),
       ) ?? state.environments[0],
     [state],
   );
   const completeCount = state.environments.filter(
-    (item) => item.name.trim() && item.prompt.trim(),
+    (item) => environmentKey(item.reference) && item.prompt.trim(),
   ).length;
   const persistence = useEnvironmentSettingsPersistence(
     state,

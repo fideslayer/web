@@ -1,4 +1,6 @@
 export type {
+  DeploymentEnvironment,
+  EnvironmentRef,
   EnvironmentSettings,
   Evidence,
   Flow,

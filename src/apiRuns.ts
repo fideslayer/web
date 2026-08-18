@@ -1,5 +1,6 @@
 import { requestApi } from "./apiClient";
 import type {
+  EnvironmentRef,
   Evidence,
   Run,
   StartValidationRunsRequest,
@@ -11,12 +12,12 @@ export const runApi = {
   deleteAccount: () => requestApi<void>("/account", { method: "DELETE" }),
   listRuns: () => requestApi<Run[]>("/runs"),
   getRun: (runId: string) => requestApi<Run>(`/runs/${runId}`),
-  createRun: (flowId: string, environmentKey?: string | null) =>
+  createRun: (flowId: string, environment?: EnvironmentRef | null) =>
     requestApi<Run>("/runs", {
       method: "POST",
       body: JSON.stringify({
         flow_id: flowId,
-        environment_key: environmentKey ?? null,
+        environment: environment ?? null,
       }),
     }),
   executeRun: (runId: string, executionTarget: "local_agent" | "remote") =>
@@ -36,10 +37,7 @@ export const runApi = {
     requestApi<Run>(`/runs/${runId}`, { method: "DELETE" }),
   listValidations: () => requestApi<Validation[]>("/validations"),
   createValidation: (
-    check: Pick<
-      Validation,
-      "change_context" | "environment_key" | "flow_ids"
-    > & {
+    check: Pick<Validation, "change_context" | "environment" | "flow_ids"> & {
       run_ids?: string[];
     },
   ) =>
@@ -54,13 +52,13 @@ export const runApi = {
     }),
   getEvidence: (runId: string) =>
     requestApi<Evidence>(`/runs/${runId}/evidence`),
-  startRun: (flowId: string, environmentKey?: string | null) =>
+  startRun: (flowId: string, environment?: EnvironmentRef | null) =>
     requestApi<Run>(
       `/runs/${flowId}/start`,
-      environmentKey
+      environment
         ? {
             method: "POST",
-            body: JSON.stringify({ environment_key: environmentKey }),
+            body: JSON.stringify({ environment }),
           }
         : { method: "POST" },
     ),

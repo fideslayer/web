@@ -1,4 +1,6 @@
+// screenshot-policy: nonvisual-query-rewire — EnvironmentRef preserves the existing selection UI.
 import type { TranslationKey } from "../../i18n";
+import { sameEnvironmentRef, environmentKey } from "../../environmentRef";
 import type { RunSetupState } from "./runSetup";
 
 export interface SetupReadiness {
@@ -28,8 +30,8 @@ export function setupReadiness(state: RunSetupState): SetupReadiness {
     ),
     environment: state.environments.some(
       (environment) =>
-        environment.id === state.selectedEnvironment &&
-        environment.name.trim() &&
+        sameEnvironmentRef(environment.reference, state.selectedEnvironment) &&
+        environmentKey(environment.reference) &&
         environment.prompt.trim(),
     ),
     flows: state.selectedExistingFlowIds.length > 0,

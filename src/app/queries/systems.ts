@@ -4,7 +4,7 @@ import {
   environmentSettingsToDrafts,
   normalizeEnvironmentPrompts,
 } from "../../components/RunSetupPage/environmentPreferences";
-import { environmentMap } from "../../components/RunSetupPage/runEnvironment";
+import { environmentSettings } from "../../components/RunSetupPage/runEnvironment";
 import type { EnvironmentPromptDraft } from "../../components/RunSetupPage/runEnvironment";
 import { useSystemsQuery as usePersistedSystemsQuery } from "./workspaceData";
 
@@ -25,8 +25,8 @@ export function useSystemsQuery() {
   const namesById = new Map(systems.map((system) => [system.id, system.name]));
   const environments = (environmentsQuery.data ?? []).map((environment) => ({
     ...environment,
-    systemName: environment.systemId
-      ? namesById.get(environment.systemId)
+    systemName: environment.reference.system_id
+      ? namesById.get(environment.reference.system_id)
       : undefined,
   }));
   return {
@@ -43,12 +43,12 @@ export function useWriteEnvironmentPromptsMutation() {
     mutationFn: async (environments: EnvironmentPromptDraft[]) => {
       const normalized = normalizeEnvironmentPrompts(environments);
       return environmentSettingsToDrafts(
-        await api.updateEnvironmentSettings({
-          environments: environmentMap({
+        await api.updateEnvironmentSettings(
+          environmentSettings({
             environments: normalized,
-            selectedEnvironment: normalized[0]?.id ?? "",
+            selectedEnvironment: normalized[0]?.reference ?? null,
           }),
-        }),
+        ),
       );
     },
     onSuccess: (environments) =>

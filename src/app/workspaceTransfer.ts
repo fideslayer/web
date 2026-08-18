@@ -47,7 +47,10 @@ export function useWorkspaceTransfer({
         environments.push(
           ...systemEnvironments.map((environment) => ({
             ...environment,
-            systemId: result.systemId,
+            reference: {
+              ...environment.reference,
+              system_id: result.systemId,
+            },
           })),
         );
         flowsToCreate.push(

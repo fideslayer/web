@@ -9,7 +9,7 @@ export function systemGroups(
     { environment: EnvironmentPromptDraft; index: number }[]
   >();
   for (const [index, environment] of environments.entries()) {
-    const systemId = environment.systemId?.trim() || "";
+    const systemId = environment.reference.system_id?.trim() || "";
     groups.set(systemId, [
       ...(groups.get(systemId) ?? []),
       { environment, index },

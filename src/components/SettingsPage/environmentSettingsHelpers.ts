@@ -1,4 +1,6 @@
 import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
+import type { EnvironmentRef } from "../../api";
+import { environmentKey } from "../../environmentRef";
 
 export function validateEnvironmentPromptDrafts(
   environments: EnvironmentPromptDraft[],
@@ -7,7 +9,7 @@ export function validateEnvironmentPromptDrafts(
   const seen = new Set<string>();
   environments.forEach((environment, index) => {
     const systemName = environment.systemName?.trim() ?? "";
-    const name = environment.name.trim();
+    const name = environmentKey(environment.reference);
     const prompt = environment.prompt.trim();
     if (!systemName)
       errors.push(`System name is required for row ${index + 1}.`);
@@ -21,21 +23,26 @@ export function validateEnvironmentPromptDrafts(
   return errors;
 }
 
-export function uniqueEnvironmentId(
+export function uniqueEnvironmentRef(
   environments: EnvironmentPromptDraft[],
+  systemId: string,
   name: string,
-) {
+): EnvironmentRef {
   const base =
     name
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "_")
       .replace(/^_+|_+$/g, "") || "environment";
-  const existing = new Set(environments.map((environment) => environment.id));
+  const existing = new Set(
+    environments
+      .filter((environment) => environment.reference.system_id === systemId)
+      .map((environment) => environment.reference.key),
+  );
   let candidate = base;
   let suffix = 2;
   while (existing.has(candidate)) {
     candidate = `${base}_${suffix}`;
     suffix += 1;
   }
-  return candidate;
+  return { system_id: systemId, key: candidate };
 }

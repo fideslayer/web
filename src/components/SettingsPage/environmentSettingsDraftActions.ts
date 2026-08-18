@@ -4,7 +4,9 @@ import {
   updateEnvironment,
 } from "../RunSetupPage/runEnvironment";
 import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
-import { uniqueEnvironmentId } from "./environmentSettingsHelpers";
+import type { EnvironmentRef } from "../../api";
+import { sameEnvironmentRef } from "../../environmentRef";
+import { uniqueEnvironmentRef } from "./environmentSettingsHelpers";
 
 export const emptyEnvironmentDraft = {
   name: "",
@@ -14,7 +16,7 @@ export const emptyEnvironmentDraft = {
 };
 
 export interface EnvironmentSettingsState {
-  selectedEnvironment: string;
+  selectedEnvironment: EnvironmentRef | null;
   environments: EnvironmentPromptDraft[];
 }
 
@@ -37,16 +39,19 @@ export function useEnvironmentSettingsDraftActions({
     setError(null);
     setState(updater);
   };
-  const update = (id: string, patch: Partial<EnvironmentPromptDraft>) => {
+  const update = (
+    reference: EnvironmentRef,
+    patch: Partial<EnvironmentPromptDraft>,
+  ) => {
     mutate((current) => ({
       ...current,
-      environments: updateEnvironment(current, id, patch),
+      environments: updateEnvironment(current, reference, patch),
     }));
   };
-  const remove = (id: string) =>
-    mutate((current) => removeEnvironment(current, id));
-  const select = (id: string) =>
-    setState((current) => ({ ...current, selectedEnvironment: id }));
+  const remove = (reference: EnvironmentRef) =>
+    mutate((current) => removeEnvironment(current, reference));
+  const select = (reference: EnvironmentRef) =>
+    setState((current) => ({ ...current, selectedEnvironment: reference }));
   const addEnvironment = (
     systemId: string,
     systemName: string,
@@ -58,20 +63,30 @@ export function useEnvironmentSettingsDraftActions({
     mutate((current) => {
       if (
         current.environments.some(
-          (environment) => environment.name.trim() === name,
+          (environment) =>
+            environment.reference.system_id === systemId &&
+            environment.reference.key.trim() === name,
         )
       ) {
         setCreateError(`Environment name ${name} already exists.`);
         return current;
       }
       wasAdded = true;
-      const id = uniqueEnvironmentId(current.environments, name);
+      const reference = uniqueEnvironmentRef(
+        current.environments,
+        systemId,
+        name,
+      );
       return {
         ...current,
-        selectedEnvironment: id,
+        selectedEnvironment: reference,
         environments: [
           ...current.environments,
-          { id, systemId, systemName, name, prompt },
+          {
+            prompt,
+            reference,
+            systemName,
+          },
         ],
       };
     });

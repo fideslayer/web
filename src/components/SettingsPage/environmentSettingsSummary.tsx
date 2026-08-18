@@ -1,5 +1,6 @@
 import { useTranslation } from "../../i18n";
 import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
+import { environmentKey } from "../../environmentRef";
 
 export function EnvironmentSummary({
   completeCount,
@@ -40,8 +41,8 @@ export function EnvironmentSummary({
         label={t("ui.env.selectedPreview")}
         value={selected?.systemName?.trim() || t("ui.env.none")}
         note={
-          selected?.name.trim()
-            ? `${selected.name.trim()} ${t("ui.env.environment")}`
+          environmentKey(selected?.reference)
+            ? `${environmentKey(selected?.reference)} ${t("ui.env.environment")}`
             : t("ui.env.previewFirst")
         }
       />

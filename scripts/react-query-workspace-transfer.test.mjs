@@ -53,12 +53,12 @@ test("workspace transfer nests persisted Flows and Environments under their Syst
   );
   assert.match(
     transfer,
-    /environment\.systemId === system\.id/,
+    /environment\.reference\.system_id === system\.id/,
     "only Environments belonging to a System may be exported under it",
   );
   assert.match(
     hook,
-    /systemId: result\.systemId/,
+    /system_id: result\.systemId/,
     "imports must replace source System IDs with the newly persisted System ID",
   );
   assert.match(
@@ -92,15 +92,11 @@ test("workspace export retains only a System's own Flows and Environments", () =
     ],
     environments: [
       {
-        id: "checkout-staging",
-        systemId: "checkout",
-        name: "staging",
+        reference: { system_id: "checkout", key: "staging" },
         prompt: "Use checkout staging.",
       },
       {
-        id: "billing-prod",
-        systemId: "billing",
-        name: "production",
+        reference: { system_id: "billing", key: "production" },
         prompt: "Use billing production.",
       },
     ],
@@ -112,8 +108,8 @@ test("workspace export retains only a System's own Flows and Environments", () =
     ["checkout-flow"],
   );
   assert.deepEqual(
-    snapshot.systems[0].environments.map(({ id }) => id),
-    ["checkout-staging"],
+    snapshot.systems[0].environments.map(({ reference }) => reference.key),
+    ["staging"],
   );
   assert.deepEqual(parseWorkspaceTransferFile(snapshot), snapshot);
 });

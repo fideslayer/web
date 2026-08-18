@@ -775,18 +775,23 @@ test("system environments persist reusable target prompts without execution plac
   const surface = `${apiTypes}\n${runEnvironment}\n${environmentRow}\n${createModal}`;
   assert.match(
     apiTypes,
-    /prompt: string/,
-    "environment settings API should persist a reusable prompt",
+    /DeploymentEnvironment/,
+    "environment settings API should persist Registry-owned deployment environments",
   );
   assert.match(
     runEnvironment,
-    /prompt: string/,
-    "environment draft should carry one target prompt",
+    /EnvironmentPromptDraft extends DeploymentEnvironment/,
+    "environment draft should carry the Registry deployment prompt shape",
   );
   assert.doesNotMatch(
     runEnvironment,
     /siteUrl|site_url|initial_prompt/,
     "environment state must not retain URL or legacy prompt fields",
+  );
+  assert.match(
+    surface,
+    /reference\.(?:key|system_id)|EnvironmentRef/,
+    "environment identity should be carried by EnvironmentRef rather than a raw key",
   );
   assert.doesNotMatch(
     surface,
@@ -1097,8 +1102,8 @@ test("run result context uses Run-owned target metadata and the Flow skill", () 
   );
   assert.match(
     result,
-    /run\.environment_key/,
-    "environment key should be the fallback before raw site URL",
+    /environmentLabel\(run\.environment\)/,
+    "environment label should be derived from the System-scoped EnvironmentRef",
   );
 });
 test("release review summarizes a run set for the human decision owner", () => {

@@ -108,7 +108,7 @@ function systemCardsForEnvironments(
     });
   }
   for (const environment of environments) {
-    const systemId = environment.systemId?.trim();
+    const systemId = environment.reference.system_id?.trim();
     if (!systemId) continue;
     const current = counts.get(systemId);
     if (current) current.environmentCount += 1;

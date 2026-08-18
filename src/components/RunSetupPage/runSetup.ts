@@ -1,3 +1,4 @@
+import type { EnvironmentRef } from "../../api";
 import type { EnvironmentPromptDraft } from "./runEnvironment";
 import type { ReportTemplateBlock } from "../ReportTemplateEditor/reportTemplate";
 import {
@@ -15,7 +16,7 @@ export interface RunSetupState {
   changeRef: string;
   changeSummary: string;
   selectedSystemName: string;
-  selectedEnvironment: string;
+  selectedEnvironment: EnvironmentRef | null;
   environments: EnvironmentPromptDraft[];
   privateEnvironment: boolean;
   authHint: string;
@@ -41,7 +42,7 @@ export const initialRunSetup: RunSetupState = {
   changeRef: "",
   changeSummary: "",
   selectedSystemName: "Product web app",
-  selectedEnvironment: "staging",
+  selectedEnvironment: defaultEnvironmentPrompts[0]?.reference ?? null,
   environments: defaultEnvironmentPrompts,
   privateEnvironment: false,
   authHint: "",
@@ -58,7 +59,7 @@ export function createInitialRunSetup(): RunSetupState {
   return {
     ...initialRunSetup,
     selectedSystemName: systemName(firstEnvironment),
-    selectedEnvironment: firstEnvironment?.id ?? "",
+    selectedEnvironment: firstEnvironment?.reference ?? null,
     environments,
   };
 }

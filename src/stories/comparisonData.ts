@@ -7,7 +7,7 @@ export const comparison: Evidence["comparison"] = {
   comparison_key: {
     flow_id: "flow-login",
     flow_version: "login_works",
-    environment_key: "default",
+    environment: { system_id: "system-default", key: "default" },
   },
   baseline_selection: {
     strategy: "latest_completed_prior_same_comparison_key",
@@ -18,14 +18,14 @@ export const comparison: Evidence["comparison"] = {
     run_id: "run-baseline",
     status: "failed",
     agent_result: 0.2,
-    environment_key: "default",
+    environment: { system_id: "system-default", key: "default" },
     completed_at: "2026-07-26T08:40:00Z",
   },
   current_run: {
     run_id: "run-done",
     status: "done",
     agent_result: 0.93,
-    environment_key: "default",
+    environment: { system_id: "system-default", key: "default" },
     completed_at: "2026-07-26T09:18:00Z",
   },
   meaningful_changes: [

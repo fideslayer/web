@@ -3,6 +3,7 @@ import { EnvironmentEditor } from "./environmentSettingsEditor";
 import { EnvironmentSummary } from "./environmentSettingsSummary";
 import { EnvironmentRunImpact } from "./environmentRunImpact";
 import { EnvironmentCreateModal } from "./EnvironmentCreateModal";
+import { sameEnvironmentRef, environmentKey } from "../../environmentRef";
 
 import "./system-settings.css";
 import { useEnvironmentSettingsState } from "./useEnvironmentSettingsState";
@@ -21,15 +22,16 @@ export function EnvironmentSettings({
   const settings = useEnvironmentSettingsState(props);
   const scopedEnvironments = systemId
     ? settings.state.environments.filter(
-        (environment) => environment.systemId === systemId,
+        (environment) => environment.reference.system_id === systemId,
       )
     : settings.state.environments;
   const selected =
-    scopedEnvironments.find(
-      (environment) => environment.id === settings.selected?.id,
+    scopedEnvironments.find((environment) =>
+      sameEnvironmentRef(environment.reference, settings.selected?.reference),
     ) ?? scopedEnvironments[0];
   const completeCount = scopedEnvironments.filter(
-    (environment) => environment.name.trim() && environment.prompt.trim(),
+    (environment) =>
+      environmentKey(environment.reference) && environment.prompt.trim(),
   ).length;
   const {
     createDraft,
@@ -53,7 +55,7 @@ export function EnvironmentSettings({
           environments={scopedEnvironments}
           error={error}
           loading={loading}
-          selectedId={selected?.id}
+          selectedEnvironment={selected?.reference ?? null}
           systemId={systemId}
           systemName={systemName}
           systems={settings.systems}

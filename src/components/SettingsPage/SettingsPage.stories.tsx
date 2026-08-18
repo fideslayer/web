@@ -52,15 +52,13 @@ export const EnvironmentValidationError: Story = {
         initialError="Fix environment settings before saving: Environment name is required for row 1. Initial prompt is required for prod."
         initialEnvironments={[
           {
-            id: "blank-name",
+            reference: { system_id: "checkout-website", key: "" },
             systemName: "Checkout website",
-            name: "",
             prompt: "Run against staging.",
           },
           {
-            id: "prod",
+            reference: { system_id: "primary-website", key: "prod" },
             systemName: "Primary website",
-            name: "prod",
             prompt: "",
           },
         ]}
@@ -80,9 +78,8 @@ export const EnvironmentCreateModal: Story = {
         loadOnMount={false}
         initialEnvironments={[
           {
-            id: "staging",
+            reference: { system_id: "checkout-website", key: "staging" },
             systemName: "Checkout website",
-            name: "staging",
             prompt:
               "Run against https://staging.example.com with seeded QA users.",
           },
