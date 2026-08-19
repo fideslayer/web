@@ -1,4 +1,4 @@
-.new-flow-link,
+.primary-action-link,
 .settings-link {
   align-items: center;
   border-radius: 8px;
@@ -10,17 +10,24 @@
   padding: 10px 12px;
   text-decoration: none;
 }
-.new-flow-link {
+.primary-action-link {
   background: var(--primary);
   color: var(--on-primary);
 }
-.settings-link { background: transparent; border: 1px solid var(--border); color: var(--text); }
-.new-flow-link:hover,
-.new-flow-link.active {
+.settings-link {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.primary-action-link:hover,
+.primary-action-link.active {
   background: var(--primary-hover);
 }
 .settings-link:hover,
-.settings-link.active { background: var(--hover-bg); border-color: var(--control-bg); }
+.settings-link.active {
+  background: var(--hover-bg);
+  border-color: var(--control-bg);
+}
 .tag {
   font-size: 12px;
   color: var(--muted);

@@ -10,7 +10,11 @@ export const workspaceNameRoutes = [
     element: <AppLayout />,
     children: [
       { index: true, element: <HomePage /> },
-      { path: "systems/new", element: <NewSystemPage /> },
+      {
+        id: "workspace-new-system",
+        path: "systems/new",
+        element: <NewSystemPage />,
+      },
       { path: "systems/new/done", element: <SystemCreationDonePage /> },
     ],
   },

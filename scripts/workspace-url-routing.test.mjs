@@ -86,7 +86,7 @@ test("the app route and shell synchronize the selected workspace with the URL", 
     );
     assert.match(
       source,
-      /APP_PATHS\.newSystem\(workspaceUrlSegment\(/,
+      /(?:APP_PATHS\.newSystem|NAVIGATION\.createSystem\.href)\(workspaceUrlSegment\(/,
       `${entryPoint} must derive its System creation URL from the selected Workspace`,
     );
   }

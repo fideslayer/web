@@ -18,7 +18,7 @@ h2 {
   display: block;
   text-decoration: none;
 }
-.new-flow-link,
+.primary-action-link,
 .settings-link {
   align-items: center;
   border-radius: 0.5rem;
@@ -30,7 +30,7 @@ h2 {
   padding: 0.625rem 0.75rem;
   text-decoration: none;
 }
-.new-flow-link {
+.primary-action-link {
   background: var(--primary);
   color: var(--on-primary);
 }
@@ -39,8 +39,8 @@ h2 {
   border: 0.0625rem solid var(--border);
   color: var(--text);
 }
-.new-flow-link:hover,
-.new-flow-link.active {
+.primary-action-link:hover,
+.primary-action-link.active {
   background: var(--primary-hover);
 }
 .settings-link:hover,

@@ -4,7 +4,11 @@
 }
 .systems-overview-hero {
   align-items: center;
-  background: linear-gradient(135deg, rgba(37, 99, 235, 0.18), rgba(15, 23, 42, 0.04));
+  background: linear-gradient(
+    135deg,
+    rgba(37, 99, 235, 0.18),
+    rgba(15, 23, 42, 0.04)
+  );
   border: 1px solid var(--border);
   border-radius: 22px;
   display: grid;
@@ -30,7 +34,7 @@
 }
 .systems-overview-actions .settings-link,
 .system-overview-card-actions .settings-link,
-.system-overview-card-actions .new-flow-link {
+.system-overview-card-actions .primary-action-link {
   margin: 0;
 }
 .systems-overview-stats {
@@ -85,12 +89,11 @@
   .systems-overview-stats {
     grid-template-columns: 1fr;
   }
-
   .systems-overview-actions,
   .systems-overview-actions button,
   .systems-overview-actions .settings-link,
   .system-overview-card-actions,
-  .system-overview-card-actions .new-flow-link,
+  .system-overview-card-actions .primary-action-link,
   .system-overview-card-actions .settings-link {
     width: 100%;
   }

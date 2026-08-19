@@ -14,8 +14,6 @@ type Story = StoryObj<typeof meta>;
 export const Overview: Story = {
   args: {
     cards: [],
-    systemPath: (systemId) => `/systems/${systemId}`,
-
     onSelectSystem: () => {},
   },
   render: () => (
@@ -44,8 +42,6 @@ export const Overview: Story = {
                 flowCount: 0,
               },
             ]}
-            systemPath={(systemId) => `/systems/${systemId}`}
-
             onSelectSystem={() => {}}
           />
         </MemoryRouter>
