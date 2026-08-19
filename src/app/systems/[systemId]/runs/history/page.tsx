@@ -1,15 +1,12 @@
+import { Anchor, Paper, Stack, Text, Title } from "@mantine/core";
 import { Link, useParams } from "react-router-dom";
 import { useMemo, useState } from "react";
 import { useTranslation } from "../../../../../i18n";
 import { runStatusLabel } from "../../../../../runStatus";
 import { APP_PATHS } from "../../../../paths";
 import { useFlowsQuery, useRunsQuery } from "../../../../queries/flowsAndRuns";
-import {
-  filterSystemRuns,
-  isRunStatus,
-  RUN_STATUSES,
-  type SystemRunHistoryFilters,
-} from "./runHistory";
+import { filterSystemRuns, type SystemRunHistoryFilters } from "./runHistory";
+import { RunHistoryFilters } from "./RunHistoryFilters";
 
 export function SystemRunHistoryPage() {
   const { systemId = "", workspaceName } = useParams();
@@ -40,105 +37,60 @@ export function SystemRunHistoryPage() {
     : APP_PATHS.systemRuns(decodedSystemId);
 
   return (
-    <section className="system-home" aria-labelledby="system-run-history-title">
-      <div className="page-header">
-        <p className="eyebrow">{t("ui.system.runsEyebrow")}</p>
-        <h2 id="system-run-history-title">{t("ui.system.runHistory")}</h2>
-        <p className="muted">{t("ui.system.runHistoryDescription")}</p>
-        <Link className="settings-link" to={runsPath}>
+    <Stack
+      component="section"
+      className="system-home"
+      aria-labelledby="system-run-history-title"
+    >
+      <Stack className="page-header" gap="xs">
+        <Text className="eyebrow" size="sm">
+          {t("ui.system.runsEyebrow")}
+        </Text>
+        <Title id="system-run-history-title" order={2}>
+          {t("ui.system.runHistory")}
+        </Title>
+        <Text c="gray.7">{t("ui.system.runHistoryDescription")}</Text>
+        <Anchor component={Link} to={runsPath} w="fit-content">
           {t("ui.system.backToRuns")}
-        </Link>
-      </div>
+        </Anchor>
+      </Stack>
 
-      <form
-        className="settings-card"
-        onSubmit={(event) => event.preventDefault()}
-      >
-        <label>
-          {t("ui.system.filterRuns")}
-          <input
-            value={filters.query}
-            onChange={(event) =>
-              setFilters((current) => ({
-                ...current,
-                query: event.target.value,
-              }))
-            }
-          />
-        </label>
-        <label>
-          {t("ui.system.filterFlow")}
-          <select
-            value={filters.flowId}
-            onChange={(event) =>
-              setFilters((current) => ({
-                ...current,
-                flowId: event.target.value,
-              }))
-            }
-          >
-            <option value="all">{t("ui.system.allFlows")}</option>
-            {flows.map((flow) => (
-              <option key={flow.id} value={flow.id}>
-                {flow.name}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          {t("ui.system.filterStatus")}
-          <select
-            value={filters.status}
-            onChange={(event) => {
-              const status = event.target.value;
-              if (status === "all" || isRunStatus(status))
-                setFilters((current) => ({ ...current, status }));
-            }}
-          >
-            <option value="all">{t("ui.system.allStatuses")}</option>
-            {RUN_STATUSES.map((status) => (
-              <option key={status} value={status}>
-                {runStatusLabel[status]}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          {t("ui.system.sortRuns")}
-          <select
-            value={filters.sort}
-            onChange={(event) => {
-              const sort = event.target.value;
-              if (sort === "newest" || sort === "oldest")
-                setFilters((current) => ({ ...current, sort }));
-            }}
-          >
-            <option value="newest">{t("ui.system.newestFirst")}</option>
-            <option value="oldest">{t("ui.system.oldestFirst")}</option>
-          </select>
-        </label>
-      </form>
+      <RunHistoryFilters
+        filters={filters}
+        flows={flows}
+        setFilters={setFilters}
+      />
 
       {runs.map((run) => (
-        <article className="settings-card settings-link-card" key={run.id}>
-          <div>
-            <h3>
+        <Paper
+          component="article"
+          className="settings-link-card"
+          key={run.id}
+          p="md"
+          radius="md"
+          withBorder
+        >
+          <Stack gap="xs">
+            <Title order={3} size="h4">
               {flows.find((flow) => flow.id === run.flow_id)?.name ??
                 run.flow_id}
-            </h3>
-            <p className="muted">{new Date(run.created_at).toLocaleString()}</p>
-          </div>
-          <Link
-            className="use-in-run-link"
-            to={APP_PATHS.systemRun(decodedSystemId, run.id)}
-          >
-            {runStatusLabel[run.status]}
-          </Link>
-        </article>
+            </Title>
+            <Text c="gray.7" size="sm">
+              {new Date(run.created_at).toLocaleString()}
+            </Text>
+            <Anchor
+              component={Link}
+              to={APP_PATHS.systemRun(decodedSystemId, run.id)}
+              w="fit-content"
+            >
+              {runStatusLabel[run.status]}
+            </Anchor>
+          </Stack>
+        </Paper>
       ))}
       {!runsQuery.isLoading && runs.length === 0 ? (
-        <p className="muted">{t("ui.system.noRuns")}</p>
+        <Text c="dimmed">{t("ui.system.noRuns")}</Text>
       ) : null}
-    </section>
+    </Stack>
   );
 }
