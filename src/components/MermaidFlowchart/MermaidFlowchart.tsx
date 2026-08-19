@@ -90,6 +90,7 @@ export function MermaidFlowchart({
       <div
         className="mermaid-flowchart__canvas"
         ref={containerRef}
+        role="img"
         aria-label={t("ui.flow.diagramLabel")}
       />
       <details>
