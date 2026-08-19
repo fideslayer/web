@@ -40,7 +40,7 @@ test("the availability probe reaches the CopilotKit base path without a redirect
   assert.doesNotMatch(mobileSmoke, /path === "\/api\/copilotkit\/info"/);
   assert.match(
     nginxConfig,
-    /location = \/api\/copilotkit \{\s*proxy_pass http:\/\/user-facing-agent-runtime:8787\/api\/copilotkit;/,
+    /location = \/api\/copilotkit \{[\s\S]*set \$agent_runtime http:\/\/user-facing-agent-runtime:8787;\s*proxy_pass \$agent_runtime\/api\/copilotkit;/,
   );
 });
 
