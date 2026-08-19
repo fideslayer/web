@@ -27,7 +27,11 @@ export default function App() {
       <Suspense fallback={null}>
         <WorkspaceContextProvider fallbackWorkspaceIds={["development"]}>
           {/* screenshot-policy: nonvisual-query-rewire */}
-          <LazyAgentRuntimeProvider token="dev-ui-token">
+          <LazyAgentRuntimeProvider
+            onReconnect={() => {}}
+            token="dev-ui-token"
+            tokenError={null}
+          >
             <RouterProvider router={router} />
           </LazyAgentRuntimeProvider>
         </WorkspaceContextProvider>

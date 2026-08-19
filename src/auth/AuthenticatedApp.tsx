@@ -14,7 +14,7 @@ import { isAuthCallbackPath } from "./callback/auth-callback-path";
 import { AuthScreen } from "./AuthScreen";
 import { UniversalEmailSignIn } from "./UniversalEmailSignIn";
 import { accessTokenOptions } from "./access-token-options/access-token-options";
-import { auth0Config } from "./authConfig";
+import { auth0Config, auth0RedirectUri } from "./authConfig";
 import { WorkspaceContextProvider } from "./workspace-context";
 import { useRefreshingAccessToken } from "./use-refreshing-access-token";
 import { useApiTokenProvider } from "./use-api-token-provider";
@@ -39,12 +39,13 @@ export function AuthenticatedApp() {
   const isAuthCallback = isAuthCallbackPath();
   const [requiresSignIn, setRequiresSignIn] = useState(false);
   const signInReturnTo = `${globalThis.location.pathname}${globalThis.location.search}${globalThis.location.hash}`;
-  const { token: agentToken } = useRefreshingAccessToken(
-    isAuthenticated,
-    getAccessTokenSilently,
-    auth0Config?.agentMcpAudience,
-    "fideslayer:read",
-  );
+  const { error: agentTokenError, token: agentToken } =
+    useRefreshingAccessToken(
+      isAuthenticated,
+      getAccessTokenSilently,
+      auth0Config?.agentMcpAudience,
+      "fideslayer:read",
+    );
   const { error: apiTokenError, isReady: isApiTokenProviderReady } =
     useApiTokenProvider(isAuthenticated, getAccessTokenSilently);
 
@@ -54,6 +55,16 @@ export function AuthenticatedApp() {
     setRegistryAccessTokenProvider(null);
     void logout({ logoutParams: { returnTo: globalThis.location.origin } });
   }, [logout]);
+  const handleAgentReconnect = useCallback(() => {
+    void loginWithRedirect({
+      appState: { returnTo: signInReturnTo },
+      authorizationParams: {
+        audience: auth0Config?.agentMcpAudience,
+        redirect_uri: auth0RedirectUri,
+        scope: "fideslayer:read",
+      },
+    });
+  }, [loginWithRedirect, signInReturnTo]);
   const handleWorkspaceUnauthorized = useCallback(() => {
     setAccessTokenProvider(null);
     setAuthServiceAccessTokenProvider(null);
@@ -121,7 +132,11 @@ export function AuthenticatedApp() {
             />
           }
         >
-          <LazyAgentRuntimeProvider token={agentToken}>
+          <LazyAgentRuntimeProvider
+            onReconnect={handleAgentReconnect}
+            token={agentToken}
+            tokenError={agentTokenError}
+          >
             <RouterProvider router={router} />
           </LazyAgentRuntimeProvider>
         </Suspense>

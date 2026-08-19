@@ -84,7 +84,8 @@ test("Auth0 owns the persisted browser session and token refresh", async () => {
     "product routes must remain reachable when the optional agent token is unavailable",
   );
   assert.doesNotMatch(authenticatedApp, /if \(!agentToken\)/);
-  assert.doesNotMatch(authenticatedApp, /tokenError/);
+  assert.match(authenticatedApp, /error: agentTokenError/);
+  assert.match(authenticatedApp, /tokenError=\{agentTokenError\}/);
   assert.match(refreshingToken, /getAccessTokenSilently/);
   assert.match(refreshingToken, /setTimeout/);
   assert.match(refreshingToken, /refreshIntervalMs/);

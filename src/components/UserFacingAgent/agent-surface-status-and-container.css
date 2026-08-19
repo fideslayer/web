@@ -59,6 +59,23 @@
   min-height: 0;
 }
 
+.agent-runtime-unavailable {
+  align-items: flex-start;
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+}
+
+.agent-runtime-unavailable h3,
+.agent-runtime-unavailable p {
+  margin: 0;
+}
+
+.agent-runtime-unavailable p {
+  color: var(--muted);
+  line-height: 1.45;
+}
+
 @media (max-width: 720px) {
   .user-facing-agent {
     gap: 12px;

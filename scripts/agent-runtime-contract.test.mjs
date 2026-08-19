@@ -49,10 +49,10 @@ test("the app shell uses the full-width grid when the agent runtime is unavailab
   // eslint-disable-next-line security/detect-non-literal-fs-filename
   const source = await readFile(appLayoutUrl, "utf8");
 
-  assert.match(source, /useAgentRuntimeAvailable/);
+  assert.match(source, /useAgentRuntimeState/);
   assert.match(
     source,
-    /isFullWidthLayout = isAssistantPage \|\| !agentRuntimeAvailable/,
+    /isAssistantPage \|\| \(!agentRuntimeAvailable && !tokenError\)/,
   );
   assert.match(source, /isFullWidthLayout \? "layout--full-width"/);
 });
@@ -95,4 +95,20 @@ test("an agent runtime 401 does not expire the authenticated product session", a
   assert.doesNotMatch(authenticatedApp, /onSessionExpired=/);
   assert.doesNotMatch(authenticatedApp, /if \(tokenError\)/);
   assert.doesNotMatch(authenticatedApp, /if \(!agentToken\)/);
+});
+
+test("a failed agent token request remains visible and offers reconnection", async () => {
+  const [provider, authenticatedApp] = await Promise.all([
+    // eslint-disable-next-line security/detect-non-literal-fs-filename
+    readFile(providerUrl, "utf8"),
+    // eslint-disable-next-line security/detect-non-literal-fs-filename
+    readFile(authenticatedAppUrl, "utf8"),
+  ]);
+
+  assert.match(authenticatedApp, /error: agentTokenError/);
+  assert.match(authenticatedApp, /tokenError=\{agentTokenError\}/);
+  assert.match(authenticatedApp, /onReconnect=\{handleAgentReconnect\}/);
+  assert.match(provider, /tokenError: Error \| null/);
+  assert.match(provider, /onReconnect: \(\) => void/);
+  assert.match(provider, /tokenError=\{Boolean\(tokenError\)\}/);
 });

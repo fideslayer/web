@@ -1,7 +1,7 @@
 import { Link, Outlet, useMatch, useNavigate } from "react-router-dom";
 import placeholderIconUrl from "../assets/logos/fideslayer-placeholder.svg";
 import { ResizableAgentSidebar } from "../agent/resizable-agent-sidebar";
-import { useAgentRuntimeAvailable } from "../agent/agentRuntimeAvailability";
+import { useAgentRuntimeState } from "../agent/agentRuntimeAvailability";
 import { useTranslation } from "../i18n";
 import { useWorkspaceContext } from "../auth/workspace-context";
 import { workspaceUrlSegment } from "../auth/workspace-url";
@@ -59,8 +59,10 @@ function AppShell() {
     (selectedWorkspace ? workspaceUrlSegment(selectedWorkspace.name) : null);
 
   const isAssistantPage = Boolean(useMatch(APP_PATHS.assistant));
-  const agentRuntimeAvailable = useAgentRuntimeAvailable();
-  const isFullWidthLayout = isAssistantPage || !agentRuntimeAvailable;
+  const { available: agentRuntimeAvailable, tokenError } =
+    useAgentRuntimeState();
+  const isFullWidthLayout =
+    isAssistantPage || (!agentRuntimeAvailable && !tokenError);
   const { t } = useTranslation();
 
   return (
