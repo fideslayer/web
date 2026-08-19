@@ -19,7 +19,10 @@ export type Auth0TokenFailureDiagnostic = {
   statusCode?: number;
 };
 
-const diagnosticEndpoint = "/api/v1/client-diagnostics/auth0-token-failure";
+import { auth0Config } from "./authConfig";
+import { clientAuthEvent } from "./auth0-client-diagnostic-event";
+
+const diagnosticEndpoint = "/api/v1/client-auth/diagnostics";
 const maxDiagnosticTextLength = 512;
 
 export function auth0TokenFailureDiagnostic(
@@ -55,7 +58,9 @@ export async function reportAuth0TokenFailure(
 
   try {
     await fetch(diagnosticEndpoint, {
-      body: JSON.stringify(diagnostic),
+      body: JSON.stringify(
+        clientAuthEvent(diagnostic, auth0Config?.domain ?? "unknown.invalid"),
+      ),
       headers: { "content-type": "application/json" },
       keepalive: true,
       method: "POST",

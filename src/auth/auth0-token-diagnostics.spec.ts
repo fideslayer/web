@@ -49,15 +49,16 @@ describe("Auth0 token failure diagnostics", () => {
 
     await reportAuth0TokenFailure(diagnostic);
 
-    expect(fetchMock).toHaveBeenCalledWith(
-      "/api/v1/client-diagnostics/auth0-token-failure",
-      {
-        body: JSON.stringify(diagnostic),
-        headers: { "content-type": "application/json" },
-        keepalive: true,
-        method: "POST",
-      },
-    );
+    expect(fetchMock).toHaveBeenCalledWith("/api/v1/client-auth/diagnostics", {
+      body: JSON.stringify({
+        auth0Domain: "unknown.invalid",
+        failure: "access_denied",
+        httpStatus: 403,
+      }),
+      headers: { "content-type": "application/json" },
+      keepalive: true,
+      method: "POST",
+    });
   });
 
   it("logs the structured sanitized diagnostic when reporting fails", async () => {
