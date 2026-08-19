@@ -1,3 +1,4 @@
+import { AgentRuntimeUnavailable } from "../components/UserFacingAgent/AgentRuntimeUnavailable";
 import { MobileAgentLauncher } from "../components/UserFacingAgent/MobileAgentLauncher";
 import {
   lazy,
@@ -7,8 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import { Group, Panel, Separator } from "react-resizable-panels";
-import { useAgentRuntimeAvailable } from "./agentRuntimeAvailability";
-
+import { useAgentRuntimeState } from "./agentRuntimeAvailability";
 const LazyUserFacingAgent = lazy(async () => {
   const module = await import("../components/UserFacingAgent");
   return { default: module.UserFacingAgent };
@@ -41,10 +41,42 @@ export function ResizableAgentSidebar({
   children,
   onOpenAssistant,
 }: ResizableAgentSidebarProps) {
-  const agentRuntimeAvailable = useAgentRuntimeAvailable();
+  const {
+    available: agentRuntimeAvailable,
+    onReconnect,
+    tokenError,
+  } = useAgentRuntimeState();
   const isMobile = useIsMobileViewport();
 
-  if (!agentRuntimeAvailable) return <>{children}</>;
+  if (!agentRuntimeAvailable && !tokenError) return <>{children}</>;
+  if (!agentRuntimeAvailable) {
+    return (
+      <Group
+        className="agent-sidebar-group"
+        orientation="horizontal"
+        style={groupStyle(isMobile)}
+      >
+        <Panel
+          defaultSize={DEFAULT_WIDTH}
+          id="agent-sidebar"
+          minSize={MIN_WIDTH}
+          style={panelStyle}
+        >
+          <aside className="agent-sidebar">
+            <AgentRuntimeUnavailable onReconnect={onReconnect} />
+          </aside>
+        </Panel>
+        <Separator
+          className="agent-sidebar-resize-handle"
+          id="agent-sidebar-resize-handle"
+          style={separatorStyle}
+        />
+        <Panel id="agent-content" style={panelStyle}>
+          {children}
+        </Panel>
+      </Group>
+    );
+  }
 
   const handleLayoutChange = (layout: Record<string, number>) => {
     if ((layout["agent-sidebar"] ?? 0) >= MAX_WIDTH_PERCENTAGE) {

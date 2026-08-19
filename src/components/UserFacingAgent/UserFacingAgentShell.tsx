@@ -6,7 +6,13 @@ import type { ReactNode } from "react";
 import { AgentSuggestedPrompts } from "./AgentSuggestedPrompts";
 import "./agent-surface.css";
 
-export function UserFacingAgentShell({ children }: { children: ReactNode }) {
+export function UserFacingAgentShell({
+  children,
+  status = "Ready",
+}: {
+  children: ReactNode;
+  status?: ReactNode;
+}) {
   return (
     <section
       className="user-facing-agent"
@@ -28,7 +34,7 @@ export function UserFacingAgentShell({ children }: { children: ReactNode }) {
             variant="light"
           >
             <span className="user-facing-agent-status-dot" aria-hidden="true" />
-            Ready
+            {status}
           </Badge>
         </div>
       </header>
