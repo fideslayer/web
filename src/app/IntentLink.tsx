@@ -18,15 +18,11 @@ export function IntentLink<Intent extends NavigationIntent>({
   parameters,
   ...linkProps
 }: IntentLinkProps<Intent>) {
-  const definition = NAVIGATION[intent] as {
-    href: (...arguments_: NavigationParameters[Intent]) => string;
-  };
-
   return (
     <Link
       {...linkProps}
       data-navigation-intent={intent}
-      to={definition.href(...parameters)}
+      to={Reflect.apply(NAVIGATION[intent].href, undefined, parameters)}
     />
   );
 }
