@@ -8,7 +8,6 @@ import { useTranslation } from "../../../i18n";
 import { FidesButton } from "../../FidesButton/FidesButton";
 import { MarkdownEditor } from "../../MarkdownEditor/MarkdownEditor";
 import { MermaidFlowchart } from "../../MermaidFlowchart/MermaidFlowchart";
-import { createFlowchartStarter } from "../../MermaidFlowchart/flowchartSource";
 
 type FlowGoalStepProperties = { systemId: string };
 
@@ -17,9 +16,7 @@ export function FlowGoalStep({ systemId }: FlowGoalStepProperties) {
   const navigate = useNavigate();
   const createFlowMutation = useCreateFlowMutation();
   const [skill, setSkill] = useState("");
-  const [flowchartSource, setMermaidFlowchart] = useState(
-    createFlowchartStarter("Flow"),
-  );
+  const [flowchartSource, setMermaidFlowchart] = useState("");
   const [flowchartValid, setFlowchartValid] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);

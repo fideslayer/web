@@ -24,7 +24,7 @@ export function FlowPage() {
     if (!flowQuery.data) return;
     setName(flowQuery.data.name);
     setSkill(flowQuery.data.skill);
-    setMermaidFlowchart(flowQuery.data.mermaid_flowchart);
+    setMermaidFlowchart(flowQuery.data.mermaid_flowchart ?? "");
   }, [flowQuery.data]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
