@@ -10,9 +10,8 @@
 }
 
 .mermaid-flowchart__canvas {
-  max-height: 26.25rem;
   min-height: 4rem;
-  overflow: auto;
+  overflow-x: auto;
 }
 
 .mermaid-flowchart__canvas svg {

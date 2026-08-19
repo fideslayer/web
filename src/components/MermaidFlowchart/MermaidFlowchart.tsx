@@ -40,17 +40,27 @@ export function MermaidFlowchart({
           flowchart: { htmlLabels: false },
         });
         await mermaid.parse(validation.source);
-        const rendered = await mermaid.render(`flowchart-${renderId}`, validation.source);
+        const rendered = await mermaid.render(
+          `flowchart-${renderId}`,
+          validation.source,
+        );
         if (cancelled || !containerRef.current) return;
-        const documentNode = new DOMParser().parseFromString(rendered.svg, "image/svg+xml");
+        const documentNode = new DOMParser().parseFromString(
+          rendered.svg,
+          "image/svg+xml",
+        );
         const svg = documentNode.documentElement;
-        if (svg.nodeName !== "svg" || documentNode.querySelector("parsererror")) {
+        if (
+          svg.nodeName !== "svg" ||
+          documentNode.querySelector("parsererror")
+        ) {
           throw new Error("Mermaid did not return a diagram.");
         }
         containerRef.current.replaceChildren(document.importNode(svg, true));
       })
       .catch(() => {
-        if (!cancelled) setError("The diagram could not be rendered. Check its syntax.");
+        if (!cancelled)
+          setError("The diagram could not be rendered. Check its syntax.");
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
@@ -61,12 +71,27 @@ export function MermaidFlowchart({
   }, [onValidationChange, renderId, source]);
 
   return (
-    <section className="mermaid-flowchart" aria-labelledby={`flowchart-preview-${renderId}`}>
-      <h3 id={`flowchart-preview-${renderId}`}>{t("ui.flow.diagramPreview")}</h3>
+    <section
+      className="mermaid-flowchart"
+      aria-labelledby={`flowchart-preview-${renderId}`}
+    >
+      <h3 id={`flowchart-preview-${renderId}`}>
+        {t("ui.flow.diagramPreview")}
+      </h3>
       <p className="muted">{t("ui.flow.diagramAlternative")}</p>
-      {loading ? <p className="muted">{t("ui.flow.diagramRendering")}</p> : null}
-      {error ? <p className="error" role="alert">{error}</p> : null}
-      <div className="mermaid-flowchart__canvas" ref={containerRef} aria-label={t("ui.flow.diagramLabel")} />
+      {loading ? (
+        <p className="muted">{t("ui.flow.diagramRendering")}</p>
+      ) : null}
+      {error ? (
+        <p className="error" role="alert">
+          {error}
+        </p>
+      ) : null}
+      <div
+        className="mermaid-flowchart__canvas"
+        ref={containerRef}
+        aria-label={t("ui.flow.diagramLabel")}
+      />
       <details>
         <summary>{t("ui.flow.diagramSource")}</summary>
         <pre>{source}</pre>

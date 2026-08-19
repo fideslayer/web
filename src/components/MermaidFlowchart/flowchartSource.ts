@@ -1,16 +1,22 @@
 export type FlowchartValidation =
-  | { valid: true; source: string }
-  | { valid: false; message: string };
+  { valid: true; source: string } | { valid: false; message: string };
 
-const unsafeSyntax = /(?:%%\{|\bclick\b|\bhref\b|\bhttps?:\/\/|<\/?[a-z][^>]*>|&(?:#\d+|#x[\da-f]+|[a-z]+);)/i;
+const unsafeSyntax =
+  /(?:%%\{|\bclick\b|\bhref\b|\bhttps?:\/\/|<\/?[a-z][^>]*>|&(?:#\d+|#x[\da-f]+|[a-z]+);)/i;
 
 export function validateFlowchartSource(source: string): FlowchartValidation {
-  const normalized = source.replaceAll("\r\n", "\n").replaceAll("\r", "\n").trim();
+  const normalized = source
+    .replaceAll("\r\n", "\n")
+    .replaceAll("\r", "\n")
+    .trim();
   if (!normalized) {
     return { valid: false, message: "Add a flowchart before saving." };
   }
   if (unsafeSyntax.test(normalized)) {
-    return { valid: false, message: "Only safe flowchart syntax is supported." };
+    return {
+      valid: false,
+      message: "Only safe flowchart syntax is supported.",
+    };
   }
   if (!/^(?:flowchart|graph)\b/i.test(normalized)) {
     return {

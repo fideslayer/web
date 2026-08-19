@@ -63,7 +63,10 @@ export function FlowGoalStep({ systemId }: FlowGoalStepProperties) {
         value={flowchartSource}
         onChange={(event) => setMermaidFlowchart(event.target.value)}
       />
-      <MermaidFlowchart source={flowchartSource} onValidationChange={setFlowchartValid} />
+      <MermaidFlowchart
+        source={flowchartSource}
+        onValidationChange={setFlowchartValid}
+      />
       {error ? (
         <div className="error" role="alert">
           {error}

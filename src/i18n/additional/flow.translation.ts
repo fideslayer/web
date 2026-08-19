@@ -7,9 +7,11 @@ export const FLOW_TRANSLATIONS = {
     "ui.flow.nameOptional": "Name (optional)",
     "ui.flow.skill": "Skill",
     "ui.flow.mermaidSource": "Mermaid source",
-    "ui.flow.mermaidHelp": "Use a flowchart or graph. Links, directives, and HTML are not supported.",
+    "ui.flow.mermaidHelp":
+      "Use a flowchart or graph. Links, directives, and HTML are not supported.",
     "ui.flow.diagramPreview": "Diagram preview",
-    "ui.flow.diagramAlternative": "The source below is also available as a text alternative.",
+    "ui.flow.diagramAlternative":
+      "The source below is also available as a text alternative.",
     "ui.flow.diagramRendering": "Rendering diagram…",
     "ui.flow.diagramLabel": "Flowchart diagram",
     "ui.flow.diagramSource": "Diagram source",
@@ -30,9 +32,11 @@ export const FLOW_TRANSLATIONS = {
     "ui.flow.nameOptional": "नाम: (वैकल्पिक)",
     "ui.flow.skill": "कौशल",
     "ui.flow.mermaidSource": "Mermaid स्रोत",
-    "ui.flow.mermaidHelp": "Flowchart या graph का उपयोग करें। लिंक, निर्देश और HTML समर्थित नहीं हैं।",
+    "ui.flow.mermaidHelp":
+      "Flowchart या graph का उपयोग करें। लिंक, निर्देश और HTML समर्थित नहीं हैं।",
     "ui.flow.diagramPreview": "Diagram preview",
-    "ui.flow.diagramAlternative": "The source below is also available as a text alternative.",
+    "ui.flow.diagramAlternative":
+      "The source below is also available as a text alternative.",
     "ui.flow.diagramRendering": "Rendering diagram…",
     "ui.flow.diagramLabel": "Flowchart diagram",
     "ui.flow.diagramSource": "Diagram source",
@@ -53,9 +57,11 @@ export const FLOW_TRANSLATIONS = {
     "ui.flow.nameOptional": "Nombre (opcional)",
     "ui.flow.skill": "Habilidad",
     "ui.flow.mermaidSource": "Código fuente de Mermaid",
-    "ui.flow.mermaidHelp": "Usa un flowchart o graph. Los enlaces, directivas y HTML no son compatibles.",
+    "ui.flow.mermaidHelp":
+      "Usa un flowchart o graph. Los enlaces, directivas y HTML no son compatibles.",
     "ui.flow.diagramPreview": "Diagram preview",
-    "ui.flow.diagramAlternative": "The source below is also available as a text alternative.",
+    "ui.flow.diagramAlternative":
+      "The source below is also available as a text alternative.",
     "ui.flow.diagramRendering": "Rendering diagram…",
     "ui.flow.diagramLabel": "Flowchart diagram",
     "ui.flow.diagramSource": "Diagram source",
@@ -76,9 +82,11 @@ export const FLOW_TRANSLATIONS = {
     "ui.flow.nameOptional": "שם (אופציונלי)",
     "ui.flow.skill": "מיומנות",
     "ui.flow.mermaidSource": "מקור Mermaid",
-    "ui.flow.mermaidHelp": "השתמשו ב-flowchart או graph. קישורים, הנחיות ו-HTML אינם נתמכים.",
+    "ui.flow.mermaidHelp":
+      "השתמשו ב-flowchart או graph. קישורים, הנחיות ו-HTML אינם נתמכים.",
     "ui.flow.diagramPreview": "Diagram preview",
-    "ui.flow.diagramAlternative": "The source below is also available as a text alternative.",
+    "ui.flow.diagramAlternative":
+      "The source below is also available as a text alternative.",
     "ui.flow.diagramRendering": "Rendering diagram…",
     "ui.flow.diagramLabel": "Flowchart diagram",
     "ui.flow.diagramSource": "Diagram source",

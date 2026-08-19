@@ -86,7 +86,10 @@ export function FlowForm({
         value={flowchartSource}
         onChange={(event) => setMermaidFlowchart(event.target.value)}
       />
-      <MermaidFlowchart source={flowchartSource} onValidationChange={setFlowchartValid} />
+      <MermaidFlowchart
+        source={flowchartSource}
+        onValidationChange={setFlowchartValid}
+      />
       <label htmlFor="flow-system">{t("ui.systemsOverview.system")}</label>
       <select
         id="flow-system"
