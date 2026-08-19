@@ -5,6 +5,10 @@ import { useWorkspaceContext } from "../auth/workspace-context";
 import { workspaceUrlSegment } from "../auth/workspace-url";
 import { APP_PATHS } from "./paths";
 
+export function isWorkspaceSelectionPath(pathname: string) {
+  return pathname === APP_PATHS.home;
+}
+
 export function WorkspaceUrlSynchronizer() {
   const { workspaceName } = useParams();
   const location = useLocation();
@@ -61,6 +65,7 @@ export function WorkspaceUrlSynchronizer() {
       return;
     }
     if (
+      !isWorkspaceSelectionPath(location.pathname) &&
       !isWorkspaceScopedRoute &&
       !isAssistantRoute &&
       (!workspaceName || workspaceName !== workspaceUrlSegment(workspace.name))
