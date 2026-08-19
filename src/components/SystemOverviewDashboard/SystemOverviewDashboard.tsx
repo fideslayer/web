@@ -95,6 +95,7 @@ export function SystemOverviewDashboard({
           aria-label={t("ui.systemsOverview.list")}
         >
           {cards.map((card) => (
+            // screenshot-policy: nonvisual-navigation-rewire
             <SystemOverviewCard
               card={card}
               key={card.id}
