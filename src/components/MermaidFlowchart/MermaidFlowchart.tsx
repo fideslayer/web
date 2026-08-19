@@ -78,7 +78,6 @@ export function MermaidFlowchart({
       <h3 id={`flowchart-preview-${renderId}`}>
         {t("ui.flow.diagramPreview")}
       </h3>
-      <p className="muted">{t("ui.flow.diagramAlternative")}</p>
       {loading ? (
         <p className="muted">{t("ui.flow.diagramRendering")}</p>
       ) : null}
@@ -93,10 +92,6 @@ export function MermaidFlowchart({
         role="img"
         aria-label={t("ui.flow.diagramLabel")}
       />
-      <details>
-        <summary>{t("ui.flow.diagramSource")}</summary>
-        <pre>{source}</pre>
-      </details>
     </section>
   );
 }
