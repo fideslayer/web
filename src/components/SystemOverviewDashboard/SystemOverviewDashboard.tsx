@@ -111,8 +111,8 @@ export function SystemOverviewDashboard({
               }
               systemPath={
                 workspaceName
-                  ? APP_PATHS.workspaceSystem(workspaceName, card.id)
-                  : systemPath(card.id)
+                  ? APP_PATHS.workspaceSystemRuns(workspaceName, card.id)
+                  : APP_PATHS.systemRuns(card.id)
               }
               onSelectSystem={onSelectSystem}
             />
