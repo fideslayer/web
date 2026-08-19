@@ -4,6 +4,12 @@ import { APP_PATHS, type AppPath } from "./paths";
 describe("APP_PATHS", () => {
   it("encodes route parameters and query values", () => {
     expect(APP_PATHS.system("payments/api")).toBe("/systems/payments%2Fapi");
+    expect(APP_PATHS.workspaceSystem("acme & co", "payments/api")).toBe(
+      "/workspace/acme%20%26%20co/systems/payments%2Fapi",
+    );
+    expect(
+      APP_PATHS.workspaceSystemEnvironments("acme & co", "payments/api"),
+    ).toBe("/workspace/acme%20%26%20co/systems/payments%2Fapi/environments");
     expect(APP_PATHS.systemRun("payments/api", "run?1")).toBe(
       "/systems/payments%2Fapi/runs/run%3F1",
     );

@@ -3,11 +3,12 @@ import { useWorkspaceContext } from "../../auth/workspace-context";
 import { workspaceUrlSegment } from "../../auth/workspace-url";
 import { APP_PATHS } from "../../app/paths";
 import { useTranslation } from "../../i18n";
-import type { SystemOverviewCard } from "./systemOverviewTypes";
+import { SystemOverviewCard } from "./SystemOverviewCard";
+import type { SystemOverviewCard as SystemOverviewCardData } from "./systemOverviewTypes";
 import "./system-overview-dashboard.css";
 
 interface SystemOverviewDashboardProps {
-  cards: SystemOverviewCard[];
+  cards: SystemOverviewCardData[];
   onSelectSystem: (systemId: string) => void;
   systemPath: (systemId: string) => string;
 }
@@ -24,6 +25,9 @@ export function SystemOverviewDashboard({
   const newSystemPath = selectedWorkspace
     ? APP_PATHS.newSystem(workspaceUrlSegment(selectedWorkspace.name))
     : APP_PATHS.home;
+  const workspaceName = selectedWorkspace
+    ? workspaceUrlSegment(selectedWorkspace.name)
+    : null;
   const { t } = useTranslation();
   const totalEnvironmentCount = cards.reduce(
     (total, card) => total + card.environmentCount,
@@ -92,53 +96,23 @@ export function SystemOverviewDashboard({
           className="system-card-grid"
           aria-label={t("ui.systemsOverview.list")}
         >
-          {cards.map((card) => {
-            const needsSetup =
-              card.environmentCount === 0 || card.flowCount === 0;
-            return (
-              <article
-                className="system-card-link system-overview-card"
-                key={card.id}
-              >
-                <div className="system-overview-card-heading">
-                  <span className="eyebrow">
-                    {t("ui.systemsOverview.system")}
-                  </span>
-                  <span className={`status ${needsSetup ? "stopped" : "done"}`}>
-                    {needsSetup
-                      ? t("ui.systemsOverview.setupNeeded")
-                      : t("ui.systemsOverview.active")}
-                  </span>
-                </div>
-                <strong>{card.name}</strong>
-                <dl className="system-overview-metrics">
-                  <div>
-                    <dt>{t("ui.systemsOverview.environments")}</dt>
-                    <dd>{card.environmentCount}</dd>
-                  </div>
-                  <div>
-                    <dt>{t("ui.systemsOverview.flows")}</dt>
-                    <dd>{card.flowCount}</dd>
-                  </div>
-                </dl>
-                <div className="system-overview-card-actions">
-                  <Link
-                    className="new-flow-link"
-                    to={systemPath(card.id)}
-                    onClick={() => onSelectSystem(card.id)}
-                  >
-                    {t("ui.systemsOverview.openDashboard")}
-                  </Link>
-                  <Link
-                    className="settings-link"
-                    to={APP_PATHS.systemEnvironments(card.id)}
-                  >
-                    {t("ui.systemsOverview.manageDisable")}
-                  </Link>
-                </div>
-              </article>
-            );
-          })}
+          {cards.map((card) => (
+            <SystemOverviewCard
+              card={card}
+              key={card.id}
+              systemEnvironmentsPath={
+                workspaceName
+                  ? APP_PATHS.workspaceSystemEnvironments(workspaceName, card.id)
+                  : APP_PATHS.systemEnvironments(card.id)
+              }
+              systemPath={
+                workspaceName
+                  ? APP_PATHS.workspaceSystem(workspaceName, card.id)
+                  : systemPath(card.id)
+              }
+              onSelectSystem={onSelectSystem}
+            />
+          ))}
         </div>
       ) : (
         <div className="empty-state-card systems-empty-state">

@@ -1,5 +1,7 @@
 import { Anchor, Breadcrumbs } from "@mantine/core";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
+import { useWorkspaceContext } from "../auth/workspace-context";
+import { workspaceUrlSegment } from "../auth/workspace-url";
 import { useTranslation } from "../i18n";
 import { createNavbarBreadcrumbs } from "./breadcrumbs";
 import { APP_PATHS } from "./paths";
@@ -10,6 +12,14 @@ interface NavbarBreadcrumbsProps {
 
 export function NavbarBreadcrumbs({ activeSystemId }: NavbarBreadcrumbsProps) {
   const location = useLocation();
+  const { workspaceName: routeWorkspaceName } = useParams();
+  const { selectedWorkspaceId, workspaces } = useWorkspaceContext();
+  const selectedWorkspace = workspaces.find(
+    ({ id }) => id === selectedWorkspaceId,
+  );
+  const workspaceName =
+    routeWorkspaceName ??
+    (selectedWorkspace ? workspaceUrlSegment(selectedWorkspace.name) : null);
   const { t } = useTranslation();
   const navbarBreadcrumbs = createNavbarBreadcrumbs({
     activeSystemId,
@@ -21,7 +31,13 @@ export function NavbarBreadcrumbs({ activeSystemId }: NavbarBreadcrumbsProps) {
       workspace: t("app.layout.workspace"),
     },
     pathname: location.pathname,
-    paths: APP_PATHS,
+    paths: {
+      ...APP_PATHS,
+      system: (systemId) =>
+        workspaceName
+          ? APP_PATHS.workspaceSystem(workspaceName, systemId)
+          : APP_PATHS.system(systemId),
+    },
   });
 
   return (

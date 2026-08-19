@@ -5,6 +5,8 @@ import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 import { EnvironmentRow } from "./EnvironmentRow";
 import { SystemMembersManager } from "./SystemMembersManager";
 import { APP_PATHS } from "../../app/paths";
+import { useWorkspaceContext } from "../../auth/workspace-context";
+import { workspaceUrlSegment } from "../../auth/workspace-url";
 import { useTranslation } from "../../i18n";
 
 interface SystemCardProps {
@@ -33,6 +35,10 @@ export function SystemCard({
   onUpdate,
 }: SystemCardProps) {
   const { t } = useTranslation();
+  const { selectedWorkspaceId, workspaces } = useWorkspaceContext();
+  const selectedWorkspace = workspaces.find(
+    ({ id }) => id === selectedWorkspaceId,
+  );
   const [name, setName] = useState(group.systemName);
   useEffect(() => setName(group.systemName), [group.systemName]);
   return (
@@ -63,7 +69,14 @@ export function SystemCard({
           </Button>
           <a
             className="use-in-run-link"
-            href={APP_PATHS.system(group.systemId)}
+            href={
+              selectedWorkspace
+                ? APP_PATHS.workspaceSystem(
+                    workspaceUrlSegment(selectedWorkspace.name),
+                    group.systemId,
+                  )
+                : APP_PATHS.system(group.systemId)
+            }
           >
             {t("wf.setup.manageSystems")}
           </a>

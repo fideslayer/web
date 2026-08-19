@@ -4,7 +4,7 @@ import { useTranslation } from "../../../i18n";
 import { useSystemQuery } from "../../queries/workspaceData";
 
 export function SystemPage() {
-  const systemId = useParams().systemId ?? "";
+  const { systemId = "", workspaceName } = useParams();
   const { t } = useTranslation();
   const decodedSystemId = decodeURIComponent(systemId);
   const systemQuery = useSystemQuery(decodedSystemId);
@@ -27,7 +27,14 @@ export function SystemPage() {
         </div>
         <Link
           className="use-in-run-link"
-          to={APP_PATHS.systemEnvironments(decodedSystemId)}
+          to={
+            workspaceName
+              ? APP_PATHS.workspaceSystemEnvironments(
+                  workspaceName,
+                  decodedSystemId,
+                )
+              : APP_PATHS.systemEnvironments(decodedSystemId)
+          }
         >
           {t("ui.system.edit")}
         </Link>
@@ -39,7 +46,11 @@ export function SystemPage() {
         </div>
         <Link
           className="use-in-run-link"
-          to={APP_PATHS.systemFlows(decodedSystemId)}
+          to={
+            workspaceName
+              ? APP_PATHS.workspaceSystemFlows(workspaceName, decodedSystemId)
+              : APP_PATHS.systemFlows(decodedSystemId)
+          }
         >
           {t("ui.systemsOverview.flows")}
         </Link>

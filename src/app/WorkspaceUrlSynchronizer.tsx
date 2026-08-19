@@ -15,6 +15,7 @@ export function WorkspaceUrlSynchronizer() {
     location.pathname === APP_PATHS.newWorkspace(authSession.userId);
   const isWorkspaceScopedRoute =
     location.pathname.startsWith("/workspaces/") ||
+    location.pathname.startsWith("/workspace/") ||
     location.pathname.startsWith("/systems/") ||
     /\/[^/]+\/workspace\/new$/.test(location.pathname);
   const isAssistantRoute = location.pathname === "/assistant";

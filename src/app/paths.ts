@@ -16,6 +16,11 @@ const ROUTE_PATTERNS = {
   confidenceSpeedometer: "confidence-speedometer",
   assistant: "assistant",
   onboarding: "onboarding",
+  workspaceSystem: "workspace/:workspaceName/systems/:systemId",
+  workspaceSystemFlows: "workspace/:workspaceName/systems/:systemId/flows",
+  workspaceSystemEnvironments:
+    "workspace/:workspaceName/systems/:systemId/environments",
+  workspaceSystemRuns: "workspace/:workspaceName/systems/:systemId/runs",
   system: "systems/:systemId",
   systemFlows: "systems/:systemId/flows",
   systemEnvironments: "systems/:systemId/environments",
@@ -72,6 +77,14 @@ export const APP_PATHS = {
   confidenceSpeedometer: "/confidence-speedometer",
   assistant: "/assistant",
   onboarding: "/onboarding",
+  workspaceSystem: (workspaceName: string, systemId: string) =>
+    `/workspace/${encodeURIComponent(workspaceName)}/systems/${encodeURIComponent(systemId)}`,
+  workspaceSystemFlows: (workspaceName: string, systemId: string) =>
+    `/workspace/${encodeURIComponent(workspaceName)}/systems/${encodeURIComponent(systemId)}/flows`,
+  workspaceSystemEnvironments: (workspaceName: string, systemId: string) =>
+    `/workspace/${encodeURIComponent(workspaceName)}/systems/${encodeURIComponent(systemId)}/environments`,
+  workspaceSystemRuns: (workspaceName: string, systemId: string) =>
+    `/workspace/${encodeURIComponent(workspaceName)}/systems/${encodeURIComponent(systemId)}/runs`,
   system: (systemId: string) => `/systems/${encodeURIComponent(systemId)}`,
   systemFlows: (systemId: string) =>
     `/systems/${encodeURIComponent(systemId)}/flows`,

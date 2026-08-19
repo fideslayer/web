@@ -17,3 +17,16 @@ export const systemRoutes = [
     ],
   },
 ] satisfies RouteObject[];
+
+export const workspaceSystemRoutes = [
+  {
+    path: "workspace/:workspaceName/systems/:systemId",
+    children: [
+      { index: true, element: <SystemPage /> },
+      { path: "flows", element: <SystemFlowsPage /> },
+      { path: "runs", element: <HomePage /> },
+      { path: "runs/:runId", element: <RunDetailPage /> },
+      { path: "environments", element: <EnvironmentsPage /> },
+    ],
+  },
+] satisfies RouteObject[];

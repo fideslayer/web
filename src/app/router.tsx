@@ -16,6 +16,7 @@ import { ReleaseReviewPage } from "./release-review/page";
 import { runRoutes } from "./runs/[runId]/router";
 import { SettingsPageRoute } from "./settings/page";
 import { systemRoutes } from "./systems/[systemId]/router";
+import { workspaceSystemRoutes } from "./systems/[systemId]/router";
 import { UserSettingsPageRoute } from "./user-settings/page";
 import { TokenAccessPage } from "./user-settings/token-access/page";
 
@@ -31,6 +32,7 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <HomePage /> },
       ...systemRoutes,
+      ...workspaceSystemRoutes,
       ...workspaceRoutes,
       ...userRoutes,
       { path: "flows/:flowId", element: <FlowPage /> },

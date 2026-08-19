@@ -4,6 +4,7 @@ import { ResizableAgentSidebar } from "../agent/resizable-agent-sidebar";
 import { useAgentRuntimeAvailable } from "../agent/agentRuntimeAvailability";
 import { useTranslation } from "../i18n";
 import { useWorkspaceContext } from "../auth/workspace-context";
+import { workspaceUrlSegment } from "../auth/workspace-url";
 
 import { AppStateProvider, useAppState } from "./state";
 import { APP_PATHS } from "./paths";
@@ -36,16 +37,26 @@ function AppShell() {
   const navigate = useNavigate();
   const systemPathMatch = useMatch("/systems/:systemId");
   const systemNestedMatch = useMatch("/systems/:systemId/*");
+  const workspaceSystemMatch = useMatch(
+    "/workspace/:workspaceName/systems/:systemId/*",
+  );
   const scopedFlowMatch = useMatch(
     "/workspaces/:workspaceId/systems/:systemId/flow/new",
   );
   const isNewSystemPage = Boolean(useMatch("/:workspaceName/systems/new"));
   const activeSystemId = isNewSystemPage
     ? null
-    : (scopedFlowMatch?.params.systemId ??
+    : (workspaceSystemMatch?.params.systemId ??
+      scopedFlowMatch?.params.systemId ??
       systemNestedMatch?.params.systemId ??
       systemPathMatch?.params.systemId ??
       selectedSystemId);
+  const selectedWorkspace = workspaces.find(
+    ({ id }) => id === selectedWorkspaceId,
+  );
+  const workspaceName =
+    workspaceSystemMatch?.params.workspaceName ??
+    (selectedWorkspace ? workspaceUrlSegment(selectedWorkspace.name) : null);
 
   const isAssistantPage = Boolean(useMatch(APP_PATHS.assistant));
   const agentRuntimeAvailable = useAgentRuntimeAvailable();
@@ -79,13 +90,24 @@ function AppShell() {
           {activeSystemId ? (
             <>
               <Link
-                to={APP_PATHS.systemFlows(activeSystemId)}
+                to={
+                  workspaceName
+                    ? APP_PATHS.workspaceSystemFlows(
+                        workspaceName,
+                        activeSystemId,
+                      )
+                    : APP_PATHS.systemFlows(activeSystemId)
+                }
                 className="settings-link"
               >
                 {t("app.layout.systemFlows")}
               </Link>
               <Link
-                to={APP_PATHS.systemRuns(activeSystemId)}
+                to={
+                  workspaceName
+                    ? APP_PATHS.workspaceSystemRuns(workspaceName, activeSystemId)
+                    : APP_PATHS.systemRuns(activeSystemId)
+                }
                 className="settings-link"
               >
                 {t("app.layout.systemRuns")}

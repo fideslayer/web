@@ -1,6 +1,6 @@
 import { Badge, Button, Group, Paper, Stack, Text, Title } from "@mantine/core";
 import { Sparkles } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "../../../../i18n";
 import { APP_PATHS } from "../../../paths";
 import { useWorkspaceContext } from "../../../../auth/workspace-context";
@@ -16,6 +16,7 @@ export function SystemCreationSuccess({
   systemId,
 }: SystemCreationSuccessProperties) {
   const { t } = useTranslation();
+  const { workspaceName } = useParams();
   const { selectedWorkspaceId } = useWorkspaceContext();
 
   return (
@@ -51,7 +52,14 @@ export function SystemCreationSuccess({
 
       <Paper className="new-system-page__card" p="xl" radius="lg" withBorder>
         <Stack gap="md">
-          <Button component={Link} to={APP_PATHS.systemEnvironments(systemId)}>
+          <Button
+            component={Link}
+            to={
+              workspaceName
+                ? APP_PATHS.workspaceSystemEnvironments(workspaceName, systemId)
+                : APP_PATHS.systemEnvironments(systemId)
+            }
+          >
             {t("ui.system.createEnvironment")}
           </Button>
           <Button
@@ -68,7 +76,11 @@ export function SystemCreationSuccess({
           </Button>
           <Button
             component={Link}
-            to={APP_PATHS.system(systemId)}
+            to={
+              workspaceName
+                ? APP_PATHS.workspaceSystem(workspaceName, systemId)
+                : APP_PATHS.system(systemId)
+            }
             variant="subtle"
           >
             {t("ui.system.view")}
