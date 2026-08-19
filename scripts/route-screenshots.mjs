@@ -65,6 +65,14 @@ const routes = [
     output: "src/app/systems/[systemId]/flows/screenshots/default.png",
   },
   {
+    path: "/systems/demo-system/runs",
+    output: "src/app/systems/[systemId]/runs/screenshots/default.png",
+  },
+  {
+    path: "/systems/demo-system/runs/history",
+    output: "src/app/systems/[systemId]/runs/history/screenshots/default.png",
+  },
+  {
     path: "/release-review",
     output: "src/app/release-review/screenshots/default.png",
   },
@@ -77,6 +85,7 @@ const fixtures = {
       id: "flow-demo",
       system_id: "demo-system",
       name: "Checkout smoke flow",
+      skill: "Verify the checkout experience is ready for release.",
       site_url: "https://example.test",
       goal: "Verify the checkout experience is ready for release.",
       auth_hint: "Use the demo account.",
