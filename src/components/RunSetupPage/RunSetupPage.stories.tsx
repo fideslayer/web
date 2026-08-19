@@ -66,3 +66,15 @@ export const ReportPreselected: Story = {
     onStarted: () => undefined,
   },
 };
+
+export const FlowchartContract: Story = {
+  args: {
+    existingFlows: flows,
+    existingReports: reports,
+    initialState: {
+      ...initialRunSetup,
+      selectedExistingFlowIds: ["flow-export"],
+    },
+    onStarted: () => undefined,
+  },
+};
