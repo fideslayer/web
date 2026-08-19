@@ -15,6 +15,7 @@ import { spawnSync } from "node:child_process";
 import { chromium } from "playwright";
 import pixelmatch from "pixelmatch";
 import { PNG } from "pngjs";
+import { screenshotPathCollisions } from "./screenshot-paths.mjs";
 
 const scriptPath = fileURLToPath(import.meta.url);
 const webRoot = resolve(dirname(scriptPath), "..");
@@ -196,6 +197,24 @@ function expectedScreenshotPath(story) {
   return join(componentDirectory, "screenshots", screenshotName);
 }
 
+function validateUniqueScreenshotPaths(stories) {
+  const collisions = screenshotPathCollisions(
+    stories.map((story) => ({
+      id: story.id,
+      screenshotPath: expectedScreenshotPath(story),
+    })),
+  );
+  if (collisions.length > 0) {
+    const details = collisions
+      .map(
+        ({ path, storyIds }) =>
+          `${relative(webRoot, path)}: ${storyIds.join(", ")}`,
+      )
+      .join("\n");
+    throw new Error(`Duplicate component screenshot paths:\n${details}`);
+  }
+}
+
 function validateExistingScreenshots(stories) {
   const expectedPaths = stories.map(expectedScreenshotPath);
   for (const screenshotPath of expectedPaths) {
@@ -225,6 +244,7 @@ async function main() {
       "No Storybook stories found in storybook-static/index.json",
     );
   }
+  validateUniqueScreenshotPaths(stories);
 
   if (checkMode) {
     validateExistingScreenshots(stories);

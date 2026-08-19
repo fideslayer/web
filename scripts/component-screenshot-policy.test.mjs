@@ -9,6 +9,7 @@ import {
   isStoryProviderOnly,
   isTranslationOnlyRewire,
 } from "./component-screenshot-policy.mjs";
+import { screenshotPathCollisions } from "./screenshot-paths.mjs";
 
 const webRoot = resolve(import.meta.dirname, "..");
 
@@ -70,6 +71,31 @@ test("startup telemetry wiring does not require irrelevant visual screenshots", 
   ]);
 
   assert.equal(result.ok, true);
+});
+
+test("screenshot generators reject colliding story artifact paths", () => {
+  assert.deepEqual(
+    screenshotPathCollisions([
+      {
+        id: "agent-default",
+        screenshotPath: "src/components/Agent/screenshots/default.png",
+      },
+      {
+        id: "agent-unavailable-default",
+        screenshotPath: "src/components/Agent/screenshots/default.png",
+      },
+      {
+        id: "agent-unavailable",
+        screenshotPath: "src/components/Agent/screenshots/unavailable.png",
+      },
+    ]),
+    [
+      {
+        path: "src/components/Agent/screenshots/default.png",
+        storyIds: ["agent-default", "agent-unavailable-default"],
+      },
+    ],
+  );
 });
 
 test("screenshot generators disable animation and wait for fonts before capture", () => {
