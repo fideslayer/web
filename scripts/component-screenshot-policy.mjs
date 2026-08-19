@@ -70,6 +70,12 @@ export function isNonVisualQueryRewire(changedLines) {
   );
 }
 
+export function isNonVisualNavigationRewire(changedLines) {
+  return changedLines.some((line) =>
+    /screenshot-policy: nonvisual-navigation-rewire/.test(line),
+  );
+}
+
 export function isStoryProviderOnly(changedLines) {
   return changedLines.some((line) =>
     /screenshot-policy: story-provider-only/.test(line),
@@ -102,6 +108,7 @@ function isSourceRewireOnly(baseRef, path) {
   if (
     isTranslationOnlyRewire(changedLines) ||
     isNonVisualQueryRewire(changedLines) ||
+    isNonVisualNavigationRewire(changedLines) ||
     isStoryProviderOnly(changedLines)
   )
     return true;

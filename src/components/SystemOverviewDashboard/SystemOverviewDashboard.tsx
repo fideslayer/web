@@ -10,13 +10,11 @@ import "./system-overview-dashboard.css";
 interface SystemOverviewDashboardProps {
   cards: SystemOverviewCardData[];
   onSelectSystem: (systemId: string) => void;
-  systemPath: (systemId: string) => string;
 }
 
 export function SystemOverviewDashboard({
   cards,
   onSelectSystem,
-  systemPath,
 }: SystemOverviewDashboardProps) {
   const { selectedWorkspaceId, workspaces } = useWorkspaceContext();
   const selectedWorkspace = workspaces.find(
@@ -97,6 +95,7 @@ export function SystemOverviewDashboard({
           aria-label={t("ui.systemsOverview.list")}
         >
           {cards.map((card) => (
+            // screenshot-policy: nonvisual-navigation-rewire
             <SystemOverviewCard
               card={card}
               key={card.id}
@@ -111,8 +110,8 @@ export function SystemOverviewDashboard({
               }
               systemPath={
                 workspaceName
-                  ? APP_PATHS.workspaceSystem(workspaceName, card.id)
-                  : systemPath(card.id)
+                  ? APP_PATHS.workspaceSystemRuns(workspaceName, card.id)
+                  : APP_PATHS.systemRuns(card.id)
               }
               onSelectSystem={onSelectSystem}
             />

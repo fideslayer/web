@@ -63,7 +63,6 @@ export function HomePage() {
         ) : null}
         <SystemOverviewDashboard
           cards={systemCards}
-          systemPath={APP_PATHS.system}
           onSelectSystem={setSelectedSystemId}
         />
       </>

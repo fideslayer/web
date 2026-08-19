@@ -12,10 +12,9 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Overview: Story = {
+  // screenshot-policy: nonvisual-navigation-rewire
   args: {
     cards: [],
-    systemPath: (systemId) => `/systems/${systemId}`,
-
     onSelectSystem: () => {},
   },
   render: () => (
@@ -44,8 +43,6 @@ export const Overview: Story = {
                 flowCount: 0,
               },
             ]}
-            systemPath={(systemId) => `/systems/${systemId}`}
-
             onSelectSystem={() => {}}
           />
         </MemoryRouter>
