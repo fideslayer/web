@@ -1,6 +1,10 @@
 import type { GetTokenSilentlyOptions } from "@auth0/auth0-react";
 import { useEffect, useState } from "react";
 import { accessTokenOptions } from "./access-token-options/access-token-options";
+import {
+  auth0TokenFailureDiagnostic,
+  reportAuth0TokenFailure,
+} from "./auth0-token-diagnostics";
 
 const refreshIntervalMs = 10 * 60 * 1000;
 
@@ -68,6 +72,7 @@ async function requestAccessToken(
       token: await getAccessToken(accessTokenOptions(audience, scope)),
     };
   } catch (error) {
+    void reportAuth0TokenFailure(auth0TokenFailureDiagnostic(error));
     return {
       error:
         error instanceof Error

@@ -3,6 +3,10 @@ import { setAccessTokenProvider } from "../api";
 import { setAuthServiceAccessTokenProvider } from "../generated/auth-service-client";
 import { setRegistryAccessTokenProvider } from "../generated/registry-client";
 import { accessTokenOptions } from "./access-token-options/access-token-options";
+import {
+  auth0TokenFailureDiagnostic,
+  reportAuth0TokenFailure,
+} from "./auth0-token-diagnostics";
 import { auth0Config } from "./authConfig";
 
 type GetAccessTokenSilently = (
@@ -50,6 +54,7 @@ export function useApiTokenProvider(
         setRegistryAccessTokenProvider(provider);
         setState({ error: null, isReady: Boolean(token) });
       } catch (error_) {
+        void reportAuth0TokenFailure(auth0TokenFailureDiagnostic(error_));
         if (cancelled) return;
         setState({
           error:
