@@ -18,6 +18,7 @@ const ROUTE_PATTERNS = {
   onboarding: "onboarding",
   workspaceSystem: "workspace/:workspaceName/systems/:systemId",
   workspaceSystemFlows: "workspace/:workspaceName/systems/:systemId/flows",
+  workspaceSystemReports: "workspace/:workspaceName/systems/:systemId/reports",
   workspaceSystemEnvironments:
     "workspace/:workspaceName/systems/:systemId/environments",
   workspaceSystemRuns: "workspace/:workspaceName/systems/:systemId/runs",
@@ -25,6 +26,7 @@ const ROUTE_PATTERNS = {
     "workspace/:workspaceName/systems/:systemId/runs/history",
   system: "systems/:systemId",
   systemFlows: "systems/:systemId/flows",
+  systemReports: "systems/:systemId/reports",
   systemEnvironments: "systems/:systemId/environments",
   systemRuns: "systems/:systemId/runs",
   systemRunHistory: "systems/:systemId/runs/history",
@@ -84,6 +86,8 @@ export const APP_PATHS = {
     `/workspace/${encodeURIComponent(workspaceName)}/systems/${encodeURIComponent(systemId)}`,
   workspaceSystemFlows: (workspaceName: string, systemId: string) =>
     `/workspace/${encodeURIComponent(workspaceName)}/systems/${encodeURIComponent(systemId)}/flows`,
+  workspaceSystemReports: (workspaceName: string, systemId: string) =>
+    `/workspace/${encodeURIComponent(workspaceName)}/systems/${encodeURIComponent(systemId)}/reports`,
   workspaceSystemEnvironments: (workspaceName: string, systemId: string) =>
     `/workspace/${encodeURIComponent(workspaceName)}/systems/${encodeURIComponent(systemId)}/environments`,
   workspaceSystemRuns: (workspaceName: string, systemId: string) =>
@@ -93,6 +97,8 @@ export const APP_PATHS = {
   system: (systemId: string) => `/systems/${encodeURIComponent(systemId)}`,
   systemFlows: (systemId: string) =>
     `/systems/${encodeURIComponent(systemId)}/flows`,
+  systemReports: (systemId: string) =>
+    `/systems/${encodeURIComponent(systemId)}/reports`,
   systemEnvironments: (systemId: string) =>
     `/systems/${encodeURIComponent(systemId)}/environments`,
   systemRuns: (systemId: string) =>

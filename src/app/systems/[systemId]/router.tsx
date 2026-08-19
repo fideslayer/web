@@ -3,6 +3,7 @@ import { EnvironmentsPage } from "../../environments/page";
 import { RunDetailPage } from "../../runs/[runId]/page";
 import { SystemFlowsPage } from "./flows/page";
 import { SystemPage } from "./page";
+import { SystemReportsPage } from "./reports/page";
 import { SystemRunHistoryPage } from "./runs/history/page";
 import { SystemRunsPage } from "./runs/page";
 
@@ -12,6 +13,7 @@ export const systemRoutes = [
     children: [
       { index: true, element: <SystemPage /> },
       { path: "flows", element: <SystemFlowsPage /> },
+      { path: "reports", element: <SystemReportsPage /> },
       { path: "runs", element: <SystemRunsPage /> },
       { path: "runs/history", element: <SystemRunHistoryPage /> },
       { path: "runs/:runId", element: <RunDetailPage /> },
@@ -26,6 +28,7 @@ export const workspaceSystemRoutes = [
     children: [
       { index: true, element: <SystemPage /> },
       { path: "flows", element: <SystemFlowsPage /> },
+      { path: "reports", element: <SystemReportsPage /> },
       { path: "runs", element: <SystemRunsPage /> },
       { path: "runs/history", element: <SystemRunHistoryPage /> },
       { path: "runs/:runId", element: <RunDetailPage /> },

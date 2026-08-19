@@ -1,5 +1,5 @@
 import { requestApi } from "./apiClient";
-import type { Flow, WorkspaceReport } from "./apiTypes";
+import type { Flow, SystemReport, WorkspaceReport } from "./apiTypes";
 
 export const workflowApi = {
   createFlow: (flow: Omit<Flow, "id" | "created_at">) =>
@@ -7,6 +7,7 @@ export const workflowApi = {
   listFlows: () => requestApi<Flow[]>("/flows"),
   getFlow: (flowId: string) =>
     requestApi<Flow>(`/flows/${encodeURIComponent(flowId)}`),
+  listReports: () => requestApi<SystemReport[]>("/reports"),
   updateFlow: (
     flowId: string,
     flow: Pick<Flow, "name" | "skill" | "mermaid_flowchart">,

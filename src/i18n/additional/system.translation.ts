@@ -20,6 +20,7 @@ export const SYSTEM_TRANSLATIONS = {
     "ui.system.createEnvironment": "Create an environment",
     "ui.system.configureFlow": "Configure a Flow",
     "ui.system.view": "View System",
+    "ui.system.reportsLoading": "Loading reports…",
   },
   hi: {
     "ui.system.pageEyebrow": "प्रणाली",
@@ -40,6 +41,7 @@ export const SYSTEM_TRANSLATIONS = {
     "ui.system.createEnvironment": "परिवेश बनाएं",
     "ui.system.configureFlow": "प्रवाह कॉन्फ़िगर करें",
     "ui.system.view": "सिस्टम देखें",
+    "ui.system.reportsLoading": "रिपोर्ट लोड हो रही हैं…",
   },
   es: {
     "ui.system.pageEyebrow": "Sistema",
@@ -60,6 +62,7 @@ export const SYSTEM_TRANSLATIONS = {
     "ui.system.createEnvironment": "Crear un entorno",
     "ui.system.configureFlow": "Configurar un flujo",
     "ui.system.view": "Ver sistema",
+    "ui.system.reportsLoading": "Cargando informes…",
   },
   he: {
     "ui.system.pageEyebrow": "מערכת",
@@ -78,6 +81,7 @@ export const SYSTEM_TRANSLATIONS = {
     "ui.system.createEnvironment": "יצירת סביבה",
     "ui.system.configureFlow": "הגדרת זרימה",
     "ui.system.view": "הצגת מערכת",
+    "ui.system.reportsLoading": "טוען דוחות…",
   },
 } as const;
 

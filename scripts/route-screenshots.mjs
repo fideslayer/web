@@ -65,6 +65,10 @@ const routes = [
     output: "src/app/systems/[systemId]/flows/screenshots/default.png",
   },
   {
+    path: "/systems/demo-system/reports",
+    output: "src/app/systems/[systemId]/reports/screenshots/default.png",
+  },
+  {
     path: "/systems/demo-system/runs",
     output: "src/app/systems/[systemId]/runs/screenshots/default.png",
   },
@@ -143,6 +147,17 @@ const fixtures = {
     },
   ],
   workspaceReports: [],
+  reports: [
+    {
+      id: "report-demo",
+      system_id: "demo-system",
+      name: "Checkout release report",
+      description: "Summarize checkout validation evidence.",
+      template: { checkout: { question: "Did checkout complete?" } },
+      created_at: "2026-01-01T10:00:00Z",
+      updated_at: "2026-01-01T10:00:00Z",
+    },
+  ],
   workspaces: [{ id: "development", name: "Development" }],
   workspaceMemberships: [
     { user_id: "auth0|owner", role: "owner" },
@@ -189,6 +204,7 @@ async function startMockServer() {
         mode: "sse",
       };
     else if (path === "/flows") body = fixtures.flows;
+    else if (path === "/reports") body = fixtures.reports;
     else if (path === "/runs") body = fixtures.runs;
     else if (path === "/workspaces") body = fixtures.workspaces;
     else if (path.match(/^\/workspaces\/[^/]+\/memberships$/))
