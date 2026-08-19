@@ -3,27 +3,24 @@ import { Upload } from "lucide-react";
 import { useRef, useState } from "react";
 import { useTranslation } from "../../i18n";
 import type {
+  RegistryWorkspaceImportPlan,
   WorkspaceImportPlan,
-  WorkspaceTransfer,
 } from "../../workspaceImportPlan";
 import {
   messageFor,
   planWorkspaceImportFile,
 } from "./workspaceTransferActions";
 
-export interface PendingImport {
-  plan: WorkspaceImportPlan;
-  snapshot: WorkspaceTransfer;
-}
-
 export function WorkspaceImportPlanner({
-  exportWorkspace,
   onError,
   onPlanReady,
+  planWorkspaceImport,
 }: {
-  exportWorkspace: () => unknown;
   onError: (message: string | null) => void;
-  onPlanReady: (pendingImport: PendingImport) => void;
+  onPlanReady: (plan: WorkspaceImportPlan) => void;
+  planWorkspaceImport: (
+    document: unknown,
+  ) => Promise<RegistryWorkspaceImportPlan>;
 }) {
   const { t } = useTranslation();
   const fileInputReference = useRef<HTMLInputElement>(null);
@@ -34,7 +31,7 @@ export function WorkspaceImportPlanner({
     onError(null);
     setIsPlanning(true);
     try {
-      onPlanReady(await planWorkspaceImportFile({ file, exportWorkspace }));
+      onPlanReady(await planWorkspaceImportFile({ file, planWorkspaceImport }));
     } catch (error) {
       onError(messageFor(error));
     } finally {

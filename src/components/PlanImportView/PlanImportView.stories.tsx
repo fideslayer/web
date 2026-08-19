@@ -3,6 +3,7 @@ import type { WorkspaceImportPlan } from "../../workspaceImportPlan";
 import { PlanImportView } from "./PlanImportView";
 
 const plan: WorkspaceImportPlan = {
+  planId: "plan-preview",
   systems: [
     { name: "Storefront", status: "existing" },
     { name: "Back office", status: "add" },
@@ -39,8 +40,9 @@ export const ChangesWithConflict: Story = {
     opened: true,
     plan,
     targetWorkspaceName: "Release workspace",
-    onApply: async () => {},
-    onClose: () => {},
+    onApprove: async () => {},
+    onDeny: async () => {},
+    onResolved: () => {},
   },
 };
 

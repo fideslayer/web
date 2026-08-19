@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MemoryRouter } from "react-router-dom";
 import { CreateMenu } from "./CreateMenu";
 import type { WorkspaceTransferFile } from "../../workspaceTransfer";
+import type { RegistryWorkspaceImportPlan } from "../../workspaceImportPlan";
 
 const meta = {
   title: "Components/CreateMenu",
@@ -33,9 +34,30 @@ const emptyWorkspaceTransfer: WorkspaceTransferFile = {
   systems: [],
 };
 
+const emptyRegistryPlan: RegistryWorkspaceImportPlan = {
+  plan_id: "plan-empty",
+  workspace_id: "workspace-development",
+  status: "pending",
+  valid: true,
+  summary: {
+    systems_create: 0,
+    systems_reuse: 0,
+    flows_create: 0,
+    environments_create: 0,
+    environments_update: 0,
+    environments_unchanged: 0,
+    conflicts: 0,
+  },
+  systems: [],
+  flows: [],
+  environments: [],
+  blockers: [],
+};
+
 const transferArgs = {
+  decideWorkspaceImport: async () => {},
   exportWorkspace: () => emptyWorkspaceTransfer,
-  importWorkspace: async (_snapshot: WorkspaceTransferFile) => {},
+  planWorkspaceImport: async () => emptyRegistryPlan,
   targetWorkspaceName: "Development",
 };
 

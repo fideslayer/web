@@ -1,16 +1,53 @@
-import {
-  parseWorkspaceTransfer,
-  type WorkspaceTransferSystem,
-} from "./workspaceImportTransfer";
+type RegistryImportAction =
+  "conflict" | "create" | "reuse" | "unchanged" | "update";
 
-export {
-  parseWorkspaceTransfer,
-  type WorkspaceTransfer,
-} from "./workspaceImportTransfer";
+export interface RegistryWorkspaceImportPlan {
+  plan_id: string;
+  workspace_id: string;
+  status: "pending";
+  valid: boolean;
+  summary: {
+    systems_create: number;
+    systems_reuse: number;
+    flows_create: number;
+    environments_create: number;
+    environments_update: number;
+    environments_unchanged: number;
+    conflicts: number;
+  };
+  systems: {
+    name: string;
+    action: Extract<RegistryImportAction, "create" | "reuse">;
+  }[];
+  flows: {
+    system: string;
+    name: string;
+    skill: string;
+    action: "create";
+  }[];
+  environments: {
+    system: string;
+    key: string;
+    current_system: string | null;
+    current_prompt: string | null;
+    proposed_prompt: string;
+    action: Extract<
+      RegistryImportAction,
+      "conflict" | "create" | "unchanged" | "update"
+    >;
+  }[];
+  blockers: {
+    code: string;
+    message: string;
+    resource_type: string;
+    resource_key: string;
+  }[];
+}
 
 type ImportStatus = "add" | "conflict" | "existing" | "unchanged" | "update";
 
 export interface WorkspaceImportPlan {
+  planId: string;
   systems: {
     name: string;
     status: Extract<ImportStatus, "add" | "existing">;
@@ -25,74 +62,33 @@ export interface WorkspaceImportPlan {
   summary: { additions: number; blockers: number; updates: number };
 }
 
-function environmentOwners(systems: WorkspaceTransferSystem[]) {
-  const owners = new Map<string, WorkspaceTransferSystem>();
-  for (const system of systems) {
-    for (const key of Object.keys(system.environments)) owners.set(key, system);
-  }
-  return owners;
-}
-
-export function planWorkspaceImport(
-  currentValue: unknown,
-  handbookValue: unknown,
+export function presentWorkspaceImportPlan(
+  registryPlan: RegistryWorkspaceImportPlan,
 ): WorkspaceImportPlan {
-  const current = parseWorkspaceTransfer(currentValue);
-  const handbook = parseWorkspaceTransfer(handbookValue);
-  const currentSystems = new Map(
-    current.systems.map((system) => [system.name, system]),
-  );
-  const currentEnvironmentOwners = environmentOwners(current.systems);
-  const systems: WorkspaceImportPlan["systems"] = [];
-  const flows: WorkspaceImportPlan["flows"] = [];
-  const environments: WorkspaceImportPlan["environments"] = [];
-
-  for (const system of handbook.systems) {
-    const currentSystem = currentSystems.get(system.name);
-    systems.push({
-      name: system.name,
-      status: currentSystem ? "existing" : "add",
-    });
-    flows.push(
-      ...system.flows.map((flow) => ({
-        name: flow.name,
-        status: "add" as const,
-        systemName: system.name,
-      })),
-    );
-    for (const [key, environment] of Object.entries(system.environments)) {
-      const owner = currentEnvironmentOwners.get(key);
-      if (owner && owner.name !== system.name) {
-        environments.push({
-          currentSystemName: owner.name,
-          key,
-          status: "conflict",
-          systemName: system.name,
-        });
-        continue;
-      }
-      const currentEnvironment = currentSystem?.environments[key];
-      const status = currentEnvironment
-        ? currentEnvironment.prompt === environment.prompt
-          ? "unchanged"
-          : "update"
-        : "add";
-      environments.push({ key, status, systemName: system.name });
-    }
-  }
-
   return {
-    systems,
-    flows,
-    environments,
+    planId: registryPlan.plan_id,
+    systems: registryPlan.systems.map((system) => ({
+      name: system.name,
+      status: system.action === "create" ? "add" : "existing",
+    })),
+    flows: registryPlan.flows.map((flow) => ({
+      name: flow.name,
+      status: "add",
+      systemName: flow.system,
+    })),
+    environments: registryPlan.environments.map((environment) => ({
+      currentSystemName: environment.current_system ?? undefined,
+      key: environment.key,
+      status: environment.action === "create" ? "add" : environment.action,
+      systemName: environment.system,
+    })),
     summary: {
       additions:
-        systems.filter(({ status }) => status === "add").length +
-        flows.length +
-        environments.filter(({ status }) => status === "add").length,
-      blockers: environments.filter(({ status }) => status === "conflict")
-        .length,
-      updates: environments.filter(({ status }) => status === "update").length,
+        registryPlan.summary.systems_create +
+        registryPlan.summary.flows_create +
+        registryPlan.summary.environments_create,
+      blockers: registryPlan.summary.conflicts,
+      updates: registryPlan.summary.environments_update,
     },
   };
 }

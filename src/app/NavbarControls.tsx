@@ -4,13 +4,19 @@ import { useTranslation } from "../i18n";
 import { CreateMenu } from "../components/CreateMenu/CreateMenu";
 import { ProfileMenu } from "../components/ProfileMenu/ProfileMenu";
 import { WorkspaceSwitcher } from "../components/WorkspaceSwitcher/WorkspaceSwitcher";
-import type { WorkspaceTransferFile } from "../workspaceTransfer";
+import type { RegistryWorkspaceImportPlan } from "../workspaceImportPlan";
 import { APP_PATHS } from "./paths";
 
 interface NavbarControlsProps {
   activeSystemId: string | null;
-  exportWorkspace: () => WorkspaceTransferFile;
-  importWorkspace: (snapshot: WorkspaceTransferFile) => Promise<void>;
+  decideWorkspaceImport: (
+    planId: string,
+    decision: "approve" | "deny",
+  ) => Promise<unknown>;
+  exportWorkspace: () => Promise<unknown>;
+  planWorkspaceImport: (
+    document: unknown,
+  ) => Promise<RegistryWorkspaceImportPlan>;
   isLoading: boolean;
   selectedWorkspaceId: string | null;
   setSelectedSystemId: (systemId: string | null) => void;
@@ -20,8 +26,9 @@ interface NavbarControlsProps {
 
 export function NavbarControls({
   activeSystemId,
+  decideWorkspaceImport,
   exportWorkspace,
-  importWorkspace,
+  planWorkspaceImport,
   isLoading,
   selectedWorkspaceId,
   setSelectedSystemId,
@@ -51,8 +58,9 @@ export function NavbarControls({
       </div>
       <div className="navbar-actions">
         <CreateMenu
+          decideWorkspaceImport={decideWorkspaceImport}
           exportWorkspace={exportWorkspace}
-          importWorkspace={importWorkspace}
+          planWorkspaceImport={planWorkspaceImport}
           targetWorkspaceName={
             workspaces.find(({ id }) => id === selectedWorkspaceId)?.name ??
             t("app.layout.workspace")

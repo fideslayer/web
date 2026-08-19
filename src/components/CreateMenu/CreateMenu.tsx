@@ -3,22 +3,28 @@ import { Box, Download, FileText, GitBranch, Play, Plus } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "../../i18n";
+import type {
+  RegistryWorkspaceImportPlan,
+  WorkspaceImportPlan,
+} from "../../workspaceImportPlan";
 import { PlanImportView } from "../PlanImportView/PlanImportView";
 import { exportWorkspaceFile } from "./workspaceTransferActions";
-import {
-  WorkspaceImportPlanner,
-  type PendingImport,
-} from "./WorkspaceImportPlanner";
+import { WorkspaceImportPlanner } from "./WorkspaceImportPlanner";
 
 type CreateMenuIconName = "system" | "flow" | "report" | "run";
+type PlanImport = (document: unknown) => Promise<RegistryWorkspaceImportPlan>;
 export interface CreateMenuProperties {
   defaultOpened?: boolean;
   newFlowPath?: string;
   newRunPath: string;
   newReportPath: string;
   newSystemPath: string;
+  decideWorkspaceImport: (
+    planId: string,
+    decision: "approve" | "deny",
+  ) => Promise<unknown>;
   exportWorkspace: () => unknown;
-  importWorkspace: (snapshot: unknown) => Promise<void>;
+  planWorkspaceImport: PlanImport;
   targetWorkspaceName: string;
 }
 
@@ -37,15 +43,15 @@ export function CreateMenu({
   newRunPath,
   newReportPath,
   newSystemPath,
+  decideWorkspaceImport,
   exportWorkspace,
-  importWorkspace,
+  planWorkspaceImport,
   targetWorkspaceName,
 }: CreateMenuProperties) {
   const { t } = useTranslation();
   const [menuOpened, setMenuOpened] = useState(defaultOpened);
-  const [pendingImport, setPendingImport] = useState<PendingImport | null>(
-    null,
-  );
+  const [pendingImport, setPendingImport] =
+    useState<WorkspaceImportPlan | null>(null);
   const [transferError, setTransferError] = useState<string | null>(null);
 
   return (
@@ -111,10 +117,10 @@ export function CreateMenu({
             {t("app.layout.exportWorkspace")}
           </Menu.Item>
           <WorkspaceImportPlanner
-            exportWorkspace={exportWorkspace}
             onError={setTransferError}
-            onPlanReady={(plannedImport) => {
-              setPendingImport(plannedImport);
+            planWorkspaceImport={planWorkspaceImport}
+            onPlanReady={(plan) => {
+              setPendingImport(plan);
               setMenuOpened(false);
             }}
           />
@@ -128,14 +134,15 @@ export function CreateMenu({
       {pendingImport ? (
         <PlanImportView
           opened
-          plan={pendingImport.plan}
+          plan={pendingImport}
           targetWorkspaceName={targetWorkspaceName}
-          onApply={async () => {
-            await importWorkspace(pendingImport.snapshot);
+          onApprove={async () => {
+            await decideWorkspaceImport(pendingImport.planId, "approve");
           }}
-          onClose={() => {
-            setPendingImport(null);
+          onDeny={async () => {
+            await decideWorkspaceImport(pendingImport.planId, "deny");
           }}
+          onResolved={() => setPendingImport(null)}
         />
       ) : null}
     </>

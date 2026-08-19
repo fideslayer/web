@@ -2,16 +2,16 @@
 
 export const WORKSPACE_IMPORT_TRANSLATIONS = {
   en: {
-    "ui.workspaceImport.action": "Apply handbook",
+    "ui.workspaceImport.action": "Approve and apply",
     "ui.workspaceImport.add": "Add",
     "ui.workspaceImport.additions": "Additions",
     "ui.workspaceImport.blocked": "Blocked",
     "ui.workspaceImport.blockerDescription":
       "Resolve Environment ownership conflicts in the handbook before applying it.",
-    "ui.workspaceImport.cancel": "Cancel",
+    "ui.workspaceImport.cancel": "Deny import",
     "ui.workspaceImport.conflict": "Conflict",
     "ui.workspaceImport.description":
-      "Preview expected changes based on the current state of {workspace}.",
+      "Review the changes Registry planned for {workspace}.",
     "ui.workspaceImport.environments": "Environment changes",
     "ui.workspaceImport.existing": "Use existing",
     "ui.workspaceImport.flows": "Flow changes",
@@ -20,7 +20,7 @@ export const WORKSPACE_IMPORT_TRANSLATIONS = {
     "ui.workspaceImport.plan": "Plan import",
     "ui.workspaceImport.planning": "Planning import…",
     "ui.workspaceImport.safeNotice":
-      "Nothing changes until you apply this handbook. Registry validates the target again when you apply.",
+      "Registry stored this plan without applying it. Approve to let Registry apply it, or deny to discard it.",
     "ui.workspaceImport.systems": "System changes",
     "ui.workspaceImport.title": "Plan handbook import",
     "ui.workspaceImport.unchanged": "Unchanged",
@@ -28,16 +28,16 @@ export const WORKSPACE_IMPORT_TRANSLATIONS = {
     "ui.workspaceImport.updates": "Updates",
   },
   es: {
-    "ui.workspaceImport.action": "Aplicar handbook",
+    "ui.workspaceImport.action": "Aprobar y aplicar",
     "ui.workspaceImport.add": "Añadir",
     "ui.workspaceImport.additions": "Adiciones",
     "ui.workspaceImport.blocked": "Bloqueado",
     "ui.workspaceImport.blockerDescription":
       "Resuelve los conflictos de propiedad de Entornos en el handbook antes de aplicarlo.",
-    "ui.workspaceImport.cancel": "Cancelar",
+    "ui.workspaceImport.cancel": "Denegar importación",
     "ui.workspaceImport.conflict": "Conflicto",
     "ui.workspaceImport.description":
-      "Revisa los cambios esperados según el estado actual de {workspace}.",
+      "Revisa los cambios que Registry planificó para {workspace}.",
     "ui.workspaceImport.environments": "Cambios de Entornos",
     "ui.workspaceImport.existing": "Usar existente",
     "ui.workspaceImport.flows": "Cambios de Flujos",
@@ -46,7 +46,7 @@ export const WORKSPACE_IMPORT_TRANSLATIONS = {
     "ui.workspaceImport.plan": "Planificar importación",
     "ui.workspaceImport.planning": "Planificando importación…",
     "ui.workspaceImport.safeNotice":
-      "Nada cambia hasta que apliques este handbook. Registry vuelve a validar el destino al aplicarlo.",
+      "Registry guardó este plan sin aplicarlo. Apruébalo para aplicarlo o deniégalo para descartarlo.",
     "ui.workspaceImport.systems": "Cambios de Sistemas",
     "ui.workspaceImport.title": "Planificar importación del handbook",
     "ui.workspaceImport.unchanged": "Sin cambios",
@@ -54,16 +54,16 @@ export const WORKSPACE_IMPORT_TRANSLATIONS = {
     "ui.workspaceImport.updates": "Actualizaciones",
   },
   he: {
-    "ui.workspaceImport.action": "החלת ה-handbook",
+    "ui.workspaceImport.action": "אישור והחלה",
     "ui.workspaceImport.add": "הוספה",
     "ui.workspaceImport.additions": "תוספות",
     "ui.workspaceImport.blocked": "חסום",
     "ui.workspaceImport.blockerDescription":
       "יש לפתור התנגשויות בעלות על סביבות ב-handbook לפני ההחלה.",
-    "ui.workspaceImport.cancel": "ביטול",
+    "ui.workspaceImport.cancel": "דחיית הייבוא",
     "ui.workspaceImport.conflict": "התנגשות",
     "ui.workspaceImport.description":
-      "תצוגה מקדימה של השינויים הצפויים לפי המצב הנוכחי של {workspace}.",
+      "עיון בשינויים ש-Registry תכנן עבור {workspace}.",
     "ui.workspaceImport.environments": "שינויים בסביבות",
     "ui.workspaceImport.existing": "שימוש בקיים",
     "ui.workspaceImport.flows": "שינויים בזרימות",
@@ -72,7 +72,7 @@ export const WORKSPACE_IMPORT_TRANSLATIONS = {
     "ui.workspaceImport.plan": "תכנון ייבוא",
     "ui.workspaceImport.planning": "מתכנן ייבוא…",
     "ui.workspaceImport.safeNotice":
-      "דבר לא ישתנה עד להחלת ה-handbook. Registry יאמת שוב את סביבת היעד בזמן ההחלה.",
+      "Registry שמר את התוכנית בלי להחיל אותה. יש לאשר כדי להחיל או לדחות כדי למחוק אותה.",
     "ui.workspaceImport.systems": "שינויים במערכות",
     "ui.workspaceImport.title": "תכנון ייבוא handbook",
     "ui.workspaceImport.unchanged": "ללא שינוי",
@@ -80,16 +80,16 @@ export const WORKSPACE_IMPORT_TRANSLATIONS = {
     "ui.workspaceImport.updates": "עדכונים",
   },
   hi: {
-    "ui.workspaceImport.action": "हैंडबुक लागू करें",
+    "ui.workspaceImport.action": "स्वीकृत करके लागू करें",
     "ui.workspaceImport.add": "जोड़ें",
     "ui.workspaceImport.additions": "नए संसाधन",
     "ui.workspaceImport.blocked": "अवरुद्ध",
     "ui.workspaceImport.blockerDescription":
       "लागू करने से पहले हैंडबुक में Environment स्वामित्व टकराव सुलझाएँ।",
-    "ui.workspaceImport.cancel": "रद्द करें",
+    "ui.workspaceImport.cancel": "इंपोर्ट अस्वीकार करें",
     "ui.workspaceImport.conflict": "टकराव",
     "ui.workspaceImport.description":
-      "{workspace} की मौजूदा स्थिति के आधार पर अपेक्षित बदलावों का पूर्वावलोकन करें।",
+      "{workspace} के लिए Registry द्वारा बनाए गए बदलावों की समीक्षा करें।",
     "ui.workspaceImport.environments": "Environment बदलाव",
     "ui.workspaceImport.existing": "मौजूदा उपयोग करें",
     "ui.workspaceImport.flows": "Flow बदलाव",
@@ -98,7 +98,7 @@ export const WORKSPACE_IMPORT_TRANSLATIONS = {
     "ui.workspaceImport.plan": "इंपोर्ट की योजना बनाएँ",
     "ui.workspaceImport.planning": "इंपोर्ट की योजना बन रही है…",
     "ui.workspaceImport.safeNotice":
-      "हैंडबुक लागू करने तक कोई बदलाव नहीं होगा। लागू करते समय Registry लक्ष्य को फिर सत्यापित करती है।",
+      "Registry ने योजना को लागू किए बिना सहेजा है। लागू करने के लिए स्वीकृत करें या हटाने के लिए अस्वीकार करें।",
     "ui.workspaceImport.systems": "System बदलाव",
     "ui.workspaceImport.title": "हैंडबुक इंपोर्ट की योजना",
     "ui.workspaceImport.unchanged": "कोई बदलाव नहीं",

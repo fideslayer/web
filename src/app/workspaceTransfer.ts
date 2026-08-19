@@ -20,11 +20,21 @@ export function useWorkspaceTransfer({
     [requireWorkspaceId],
   );
 
-  const importWorkspace = useCallback(
-    async (snapshot: unknown) =>
-      workspaceApi.importWorkspace(requireWorkspaceId(), snapshot),
+  const planWorkspaceImport = useCallback(
+    (document: unknown) =>
+      workspaceApi.planWorkspaceImport(requireWorkspaceId(), document),
     [requireWorkspaceId],
   );
 
-  return { exportWorkspace, importWorkspace };
+  const decideWorkspaceImport = useCallback(
+    (planId: string, decision: "approve" | "deny") =>
+      workspaceApi.decideWorkspaceImport(
+        requireWorkspaceId(),
+        planId,
+        decision,
+      ),
+    [requireWorkspaceId],
+  );
+
+  return { decideWorkspaceImport, exportWorkspace, planWorkspaceImport };
 }

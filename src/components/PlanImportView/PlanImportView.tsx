@@ -1,84 +1,44 @@
-import {
-  Alert,
-  Badge,
-  Button,
-  Group,
-  Modal,
-  SimpleGrid,
-  Stack,
-  Text,
-} from "@mantine/core";
+import { Alert, Button, Group, Modal, Stack, Text } from "@mantine/core";
 import { AlertTriangle, ShieldCheck } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "../../i18n";
 import type { WorkspaceImportPlan } from "../../workspaceImportPlan";
 import { PlanImportSection } from "./PlanImportSection";
+import { PlanImportSummary } from "./PlanImportSummary";
 import "./plan-import-view.css";
 
 interface PlanImportViewProperties {
   opened: boolean;
   plan: WorkspaceImportPlan;
   targetWorkspaceName: string;
-  onApply: () => Promise<void>;
-  onClose: () => void;
-}
-
-function PlanSummary({ plan }: { plan: WorkspaceImportPlan }) {
-  const { t } = useTranslation();
-  const items = [
-    {
-      color: "teal",
-      label: t("ui.workspaceImport.additions"),
-      value: plan.summary.additions,
-    },
-    {
-      color: "blue",
-      label: t("ui.workspaceImport.updates"),
-      value: plan.summary.updates,
-    },
-    {
-      color: plan.summary.blockers > 0 ? "red" : "gray",
-      label: t("ui.workspaceImport.blocked"),
-      value: plan.summary.blockers,
-    },
-  ];
-  return (
-    <SimpleGrid className="plan-import-summary" cols={{ base: 1, sm: 3 }}>
-      {items.map((item) => (
-        <div className="plan-import-summary__item" key={item.label}>
-          <Badge color={item.color} size="lg" variant="light">
-            {item.value}
-          </Badge>
-          <Text c="dimmed" fw={600} size="sm">
-            {item.label}
-          </Text>
-        </div>
-      ))}
-    </SimpleGrid>
-  );
+  onApprove: () => Promise<void>;
+  onDeny: () => Promise<void>;
+  onResolved: () => void;
 }
 
 export function PlanImportView({
   opened,
   plan,
   targetWorkspaceName,
-  onApply,
-  onClose,
+  onApprove,
+  onDeny,
+  onResolved,
 }: PlanImportViewProperties) {
   const { t } = useTranslation();
-  const [isApplying, setIsApplying] = useState(false);
+  const [isDeciding, setIsDeciding] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const hasBlockers = plan.summary.blockers > 0;
-  const apply = async () => {
+  const decide = async (action: () => Promise<void>) => {
+    if (isDeciding) return;
     setError(null);
-    setIsApplying(true);
+    setIsDeciding(true);
     try {
-      await onApply();
-      onClose();
+      await action();
+      onResolved();
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : String(cause));
     } finally {
-      setIsApplying(false);
+      setIsDeciding(false);
     }
   };
 
@@ -88,7 +48,7 @@ export function PlanImportView({
       opened={opened}
       size="xl"
       title={t("ui.workspaceImport.title")}
-      onClose={onClose}
+      onClose={() => void decide(onDeny)}
     >
       <Stack gap="lg">
         <div>
@@ -104,7 +64,7 @@ export function PlanImportView({
             </Text>
           </Group>
         </div>
-        <PlanSummary plan={plan} />
+        <PlanImportSummary plan={plan} />
         {hasBlockers ? (
           <Alert
             color="red"
@@ -129,13 +89,17 @@ export function PlanImportView({
           />
         </div>
         <Group justify="flex-end">
-          <Button variant="default" onClick={onClose}>
+          <Button
+            loading={isDeciding}
+            variant="default"
+            onClick={() => void decide(onDeny)}
+          >
             {t("ui.workspaceImport.cancel")}
           </Button>
           <Button
-            disabled={hasBlockers}
-            loading={isApplying}
-            onClick={() => void apply()}
+            disabled={hasBlockers || isDeciding}
+            loading={isDeciding}
+            onClick={() => void decide(onApprove)}
           >
             {t("ui.workspaceImport.action")}
           </Button>

@@ -1,63 +1,97 @@
 import { describe, expect, it } from "vitest";
-import { planWorkspaceImport } from "./workspaceImportPlan";
+import {
+  presentWorkspaceImportPlan,
+  type RegistryWorkspaceImportPlan,
+} from "./workspaceImportPlan";
 
-const current = {
-  version: 2,
+const registryPlan: RegistryWorkspaceImportPlan = {
+  plan_id: "plan-1",
+  workspace_id: "workspace-main",
+  status: "pending",
+  valid: false,
+  summary: {
+    systems_create: 1,
+    systems_reuse: 1,
+    flows_create: 2,
+    environments_create: 1,
+    environments_update: 1,
+    environments_unchanged: 0,
+    conflicts: 1,
+  },
   systems: [
+    { name: "Storefront", action: "reuse" },
+    { name: "Back office", action: "create" },
+  ],
+  flows: [
+    { system: "Storefront", name: "Checkout", skill: "Pay", action: "create" },
     {
-      name: "Storefront",
-      flows: [{ name: "Checkout", skill: "Complete checkout" }],
-      environments: {
-        staging: { prompt: "Use the current staging target" },
-        shared: { prompt: "Owned by Storefront" },
-      },
+      system: "Back office",
+      name: "Refund",
+      skill: "Refund",
+      action: "create",
+    },
+  ],
+  environments: [
+    {
+      system: "Storefront",
+      key: "staging",
+      current_system: "Storefront",
+      current_prompt: "Old",
+      proposed_prompt: "New",
+      action: "update",
+    },
+    {
+      system: "Back office",
+      key: "preview",
+      current_system: null,
+      current_prompt: null,
+      proposed_prompt: "Preview",
+      action: "create",
+    },
+    {
+      system: "Back office",
+      key: "shared",
+      current_system: "Storefront",
+      current_prompt: "Shared",
+      proposed_prompt: "Other",
+      action: "conflict",
+    },
+  ],
+  blockers: [
+    {
+      code: "environment_ownership_conflict",
+      message: "Environment belongs to Storefront",
+      resource_type: "environment",
+      resource_key: "shared",
     },
   ],
 };
 
-const handbook = {
-  version: 2,
-  systems: [
-    {
-      name: "Storefront",
-      flows: [
-        { name: "Checkout", skill: "Complete the updated checkout" },
-        { name: "Returns", skill: "Complete a return" },
-      ],
-      environments: {
-        staging: { prompt: "Use the new staging target" },
-        preview: { prompt: "Use the preview target" },
-      },
-    },
-    {
-      name: "Back office",
-      flows: [{ name: "Refund", skill: "Issue a refund" }],
-      environments: {
-        shared: { prompt: "Use the shared target" },
-      },
-    },
-  ],
-};
-
-describe("planWorkspaceImport", () => {
-  it("previews Registry import behavior by resource category", () => {
-    expect(planWorkspaceImport(current, handbook)).toEqual({
+describe("presentWorkspaceImportPlan", () => {
+  it("renders only decisions supplied by Registry", () => {
+    expect(presentWorkspaceImportPlan(registryPlan)).toEqual({
+      planId: "plan-1",
       systems: [
         { name: "Storefront", status: "existing" },
         { name: "Back office", status: "add" },
       ],
       flows: [
         { name: "Checkout", status: "add", systemName: "Storefront" },
-        { name: "Returns", status: "add", systemName: "Storefront" },
         { name: "Refund", status: "add", systemName: "Back office" },
       ],
       environments: [
         {
+          currentSystemName: "Storefront",
           key: "staging",
           status: "update",
           systemName: "Storefront",
         },
-        { key: "preview", status: "add", systemName: "Storefront" },
+        {
+          currentSystemName: undefined,
+          key: "preview",
+          status: "add",
+          systemName: "Back office",
+        },
         {
           currentSystemName: "Storefront",
           key: "shared",
@@ -65,20 +99,7 @@ describe("planWorkspaceImport", () => {
           systemName: "Back office",
         },
       ],
-      summary: { additions: 5, blockers: 1, updates: 1 },
+      summary: { additions: 4, blockers: 1, updates: 1 },
     });
-  });
-
-  it("marks identical environments unchanged", () => {
-    expect(planWorkspaceImport(current, current).environments).toEqual([
-      { key: "staging", status: "unchanged", systemName: "Storefront" },
-      { key: "shared", status: "unchanged", systemName: "Storefront" },
-    ]);
-  });
-
-  it("rejects files outside the Registry version 2 transfer shape", () => {
-    expect(() => planWorkspaceImport(current, { version: 1 })).toThrow(
-      "Choose a Registry version 2 workspace export.",
-    );
   });
 });

@@ -1,9 +1,8 @@
 import type { Dispatch, SetStateAction } from "react";
 import { downloadWorkspaceTransferFile } from "../../workspaceTransfer";
 import {
-  parseWorkspaceTransfer,
-  planWorkspaceImport,
-  type WorkspaceTransfer,
+  presentWorkspaceImportPlan,
+  type RegistryWorkspaceImportPlan,
   type WorkspaceImportPlan,
 } from "../../workspaceImportPlan";
 
@@ -12,14 +11,15 @@ export const messageFor = (error: unknown): string =>
 
 export async function planWorkspaceImportFile({
   file,
-  exportWorkspace,
+  planWorkspaceImport,
 }: {
   file: File;
-  exportWorkspace: () => unknown;
-}): Promise<{ plan: WorkspaceImportPlan; snapshot: WorkspaceTransfer }> {
-  const snapshot = parseWorkspaceTransfer(JSON.parse(await file.text()));
-  const current = await exportWorkspace();
-  return { plan: planWorkspaceImport(current, snapshot), snapshot };
+  planWorkspaceImport: (
+    document: unknown,
+  ) => Promise<RegistryWorkspaceImportPlan>;
+}): Promise<WorkspaceImportPlan> {
+  const document: unknown = JSON.parse(await file.text());
+  return presentWorkspaceImportPlan(await planWorkspaceImport(document));
 }
 
 export async function exportWorkspaceFile({
