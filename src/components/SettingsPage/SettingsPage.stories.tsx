@@ -17,7 +17,7 @@ const meta = {
             created_at: "",
             created_by: "storybook",
             id: "development",
-            name: "Development",
+            name: "Development workspace",
             updated_at: "",
           },
           {

@@ -33,7 +33,7 @@ export const Overview: Story = {
               },
               {
                 id: "Marketing site",
-                name: "Marketing site",
+                name: "Marketing workspace",
                 environmentCount: 1,
                 flowCount: 1,
               },
