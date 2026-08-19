@@ -18,7 +18,7 @@ export function SystemReportsPage() {
         <Title id="system-reports-title" order={2}>
           {t("ui.workspaceReports.title")}
         </Title>
-        <Text c="dimmed">{t("ui.workspaceReports.description")}</Text>
+        <Text>{t("ui.workspaceReports.description")}</Text>
       </Stack>
       {reportsQuery.isLoading ? (
         <Text c="dimmed">{t("ui.system.reportsLoading")}</Text>
@@ -30,7 +30,7 @@ export function SystemReportsPage() {
               <Paper withBorder p="md">
                 <Stack gap="xs">
                   <Text fw={600}>{report.name}</Text>
-                  <Text c="dimmed">
+                  <Text>
                     {report.description ||
                       t("ui.workspaceReports.noDescription")}
                   </Text>
