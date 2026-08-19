@@ -7,14 +7,19 @@ server {
     # slash. Proxy it directly so nginx does not issue a 301 and make the probe
     # report the healthy runtime as unavailable.
     location = /api/copilotkit {
-        proxy_pass http://user-facing-agent-runtime:8787/api/copilotkit;
+        # A variable makes nginx resolve the Docker service for each request,
+        # so a recreated runtime does not leave this static web container with
+        # a stale upstream IP address.
+        set $agent_runtime http://user-facing-agent-runtime:8787;
+        proxy_pass $agent_runtime/api/copilotkit;
     }
     location = /healthz {
         add_header Content-Type text/plain;
         return 200 "ok\n";
     }
     location /api/copilotkit/ {
-        proxy_pass http://user-facing-agent-runtime:8787/api/copilotkit/;
+        set $agent_runtime http://user-facing-agent-runtime:8787;
+        proxy_pass $agent_runtime/api/copilotkit/;
     }
     location /api/ {
         proxy_pass http://api:8787/api/;
