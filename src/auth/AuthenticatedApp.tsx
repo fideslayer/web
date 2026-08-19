@@ -14,7 +14,11 @@ import { isAuthCallbackPath } from "./callback/auth-callback-path";
 import { AuthScreen } from "./AuthScreen";
 import { UniversalEmailSignIn } from "./UniversalEmailSignIn";
 import { accessTokenOptions } from "./access-token-options/access-token-options";
-import { auth0Config, auth0RedirectUri } from "./authConfig";
+import {
+  auth0AuthorizationScope,
+  auth0Config,
+  auth0RedirectUri,
+} from "./authConfig";
 import { WorkspaceContextProvider } from "./workspace-context";
 import { useRefreshingAccessToken } from "./use-refreshing-access-token";
 import { useApiTokenProvider } from "./use-api-token-provider";
@@ -61,7 +65,7 @@ export function AuthenticatedApp() {
       authorizationParams: {
         audience: auth0Config?.agentMcpAudience,
         redirect_uri: auth0RedirectUri,
-        scope: "fideslayer:read",
+        scope: `${auth0AuthorizationScope} fideslayer:read`,
       },
     });
   }, [loginWithRedirect, signInReturnTo]);
