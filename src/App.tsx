@@ -51,6 +51,8 @@ export default function App() {
       domain={auth0Config.domain}
       onRedirectCallback={restoreAuthRedirectPath}
       useRefreshTokens
+      // screenshot-policy: nonvisual-query-rewire
+      useRefreshTokensFallback
     >
       <AuthenticatedApp />
     </Auth0Provider>

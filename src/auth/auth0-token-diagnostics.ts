@@ -61,6 +61,7 @@ export async function reportAuth0TokenFailure(
       body: JSON.stringify(
         clientAuthEvent(diagnostic, auth0Config?.domain ?? "unknown.invalid"),
       ),
+      credentials: "omit",
       headers: { "content-type": "application/json" },
       keepalive: true,
       method: "POST",

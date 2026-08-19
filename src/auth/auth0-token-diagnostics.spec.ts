@@ -51,6 +51,7 @@ describe("Auth0 token failure diagnostics", () => {
 
     expect(fetchMock).toHaveBeenCalledWith("/api/v1/client-auth/diagnostics", {
       body: expect.stringContaining('"failure":"access_denied"'),
+      credentials: "omit",
       headers: { "content-type": "application/json" },
       keepalive: true,
       method: "POST",
