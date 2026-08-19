@@ -1,7 +1,8 @@
 /* eslint-disable i18next/no-literal-string */
 
-import { FidesButton } from "../FidesButton/FidesButton";
-import { UserFacingAgentShell } from "./UserFacingAgentShell";
+import { FidesButton } from "../../FidesButton/FidesButton";
+import { UserFacingAgentShell } from "../UserFacingAgentShell";
+import "./agent-runtime-unavailable.css";
 
 export function AgentRuntimeUnavailable({
   onReconnect,
