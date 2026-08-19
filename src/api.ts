@@ -4,7 +4,6 @@ export type {
   Flow,
   Run,
   RunProgressItem,
-  SystemReport,
   Validation,
   WorkspaceReport,
 } from "./apiTypes";
