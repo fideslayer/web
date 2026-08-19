@@ -15,7 +15,6 @@ interface SystemOverviewDashboardProps {
 export function SystemOverviewDashboard({
   cards,
   onSelectSystem,
-  systemPath,
 }: SystemOverviewDashboardProps) {
   const { selectedWorkspaceId, workspaces } = useWorkspaceContext();
   const selectedWorkspace = workspaces.find(
