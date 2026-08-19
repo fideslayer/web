@@ -4,6 +4,7 @@ import type { SystemOverviewCard as SystemOverviewCardData } from "./systemOverv
 
 interface SystemOverviewCardProps {
   card: SystemOverviewCardData;
+  manageLabel: string;
   onSelectSystem: (systemId: string) => void;
   systemEnvironmentsPath: string;
   systemPath: string;
@@ -11,6 +12,7 @@ interface SystemOverviewCardProps {
 
 export function SystemOverviewCard({
   card,
+  manageLabel,
   onSelectSystem,
   systemEnvironmentsPath,
   systemPath,
@@ -48,7 +50,7 @@ export function SystemOverviewCard({
           {t("ui.systemsOverview.openDashboard")}
         </Link>
         <Link className="settings-link" to={systemEnvironmentsPath}>
-          {t("ui.systemsOverview.manageDisable")}
+          {manageLabel}
         </Link>
       </div>
     </article>

@@ -100,6 +100,7 @@ export function SystemOverviewDashboard({
             <SystemOverviewCard
               card={card}
               key={card.id}
+              manageLabel={t("ui.systemsOverview.manageDisable")}
               systemEnvironmentsPath={
                 workspaceName
                   ? APP_PATHS.workspaceSystemEnvironments(
