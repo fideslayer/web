@@ -1,4 +1,4 @@
-import { AgentRuntimeUnavailable } from "../components/UserFacingAgent/AgentRuntimeUnavailable";
+import { AgentRuntimeUnavailable } from "../components/UserFacingAgent/AgentRuntimeUnavailable/AgentRuntimeUnavailable";
 import { MobileAgentLauncher } from "../components/UserFacingAgent/MobileAgentLauncher";
 import {
   lazy,
