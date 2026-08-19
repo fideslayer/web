@@ -1,0 +1,31 @@
+.mermaid-flowchart {
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.5rem;
+  margin: 1.25rem 0;
+  padding: 1rem;
+}
+
+.mermaid-flowchart h3 {
+  margin-top: 0;
+}
+
+.mermaid-flowchart__canvas {
+  max-height: 26.25rem;
+  min-height: 4rem;
+  overflow: auto;
+}
+
+.mermaid-flowchart__canvas svg {
+  min-width: 32.5rem;
+}
+
+.flowchart-editor {
+  min-height: 11.25rem;
+  width: 100%;
+}
+
+@media (max-width: 40rem) {
+  .mermaid-flowchart__canvas svg {
+    min-width: 26.25rem;
+  }
+}

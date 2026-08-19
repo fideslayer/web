@@ -7,6 +7,8 @@ import { useTranslation } from "../../i18n";
 import type { SystemRecord } from "../../systems";
 import { FidesButton } from "../FidesButton/FidesButton";
 import { MarkdownEditor } from "../MarkdownEditor/MarkdownEditor";
+import { MermaidFlowchart } from "../MermaidFlowchart/MermaidFlowchart";
+import { createFlowchartStarter } from "../MermaidFlowchart/flowchartSource";
 
 type FlowFormProperties = {
   onCreated: (flow: Flow) => Promise<void> | void;
@@ -23,6 +25,10 @@ export function FlowForm({
   const createFlowMutation = useCreateFlowMutation();
   const [systemId, setSystemId] = useState("");
   const [skill, setSkill] = useState("");
+  const [flowchartSource, setMermaidFlowchart] = useState(
+    createFlowchartStarter("Flow"),
+  );
+  const [flowchartValid, setFlowchartValid] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -47,6 +53,7 @@ export function FlowForm({
         system_id: systemId,
         name: nameFromPrompt(skill),
         skill,
+        mermaid_flowchart: flowchartSource,
       });
       setSkill("");
       notifications.show({ color: "teal", message: t("ui.flow.created") });
@@ -71,6 +78,15 @@ export function FlowForm({
         value={skill}
         onChange={setSkill}
       />
+      <label htmlFor="flow-mermaid-source">{t("ui.flow.mermaidSource")}</label>
+      <textarea
+        className="flowchart-editor"
+        id="flow-mermaid-source"
+        required
+        value={flowchartSource}
+        onChange={(event) => setMermaidFlowchart(event.target.value)}
+      />
+      <MermaidFlowchart source={flowchartSource} onValidationChange={setFlowchartValid} />
       <label htmlFor="flow-system">{t("ui.systemsOverview.system")}</label>
       <select
         id="flow-system"
@@ -93,7 +109,7 @@ export function FlowForm({
         </div>
       ) : null}
       <FidesButton
-        disabled={busy || systemRecords.length === 0}
+        disabled={busy || systemRecords.length === 0 || !flowchartValid}
         loading={busy}
         type="submit"
       >

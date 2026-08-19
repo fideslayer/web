@@ -43,7 +43,7 @@ export function useUpdateFlowMutation() {
     mutationFn: ({
       flowId,
       ...flow
-    }: { flowId: string } & Pick<Flow, "name" | "skill">) =>
+    }: { flowId: string } & Pick<Flow, "name" | "skill" | "mermaid_flowchart">) =>
       api.updateFlow(flowId, flow),
     onSuccess: (flow) =>
       Promise.all([

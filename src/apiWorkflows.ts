@@ -7,7 +7,10 @@ export const workflowApi = {
   listFlows: () => requestApi<Flow[]>("/flows"),
   getFlow: (flowId: string) =>
     requestApi<Flow>(`/flows/${encodeURIComponent(flowId)}`),
-  updateFlow: (flowId: string, flow: Pick<Flow, "name" | "skill">) =>
+  updateFlow: (
+    flowId: string,
+    flow: Pick<Flow, "name" | "skill" | "mermaid_flowchart">,
+  ) =>
     requestApi<Flow>(`/flows/${encodeURIComponent(flowId)}`, {
       method: "PUT",
       body: JSON.stringify(flow),

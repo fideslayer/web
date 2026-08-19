@@ -15,6 +15,7 @@ const flows = [
     system_id: "Product web app",
     name: "Export evidence",
     skill: "Confirm exports",
+    mermaid_flowchart: "flowchart TD\nStart --> Complete",
     created_at: "2026-08-01T00:00:00Z",
   },
 ];

@@ -79,6 +79,7 @@ export interface Flow {
   workspace_id?: string | null;
   name: string;
   skill: string;
+  mermaid_flowchart: string;
   created_at: string;
 }
 
