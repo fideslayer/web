@@ -73,6 +73,17 @@ export interface WorkspaceReport {
   updated_at: string;
 }
 
+/** A reusable validation template owned and authorized by one System. */
+export interface SystemReport {
+  id: string;
+  system_id: string;
+  name: string;
+  description: string | null;
+  template: Record<string, unknown>;
+  created_at: string;
+  updated_at: string;
+}
+
 export interface Flow {
   id: string;
   system_id?: string | null;

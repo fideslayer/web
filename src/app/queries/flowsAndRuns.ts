@@ -4,6 +4,7 @@ import type { Flow } from "../../api";
 
 const queryKeys = {
   flows: ["flows"] as const,
+  reports: ["reports"] as const,
   runs: ["runs"] as const,
 };
 
@@ -17,6 +18,10 @@ export function useFlowQuery(flowId: string) {
     queryFn: () => api.getFlow(flowId),
     enabled: Boolean(flowId),
   });
+}
+
+export function useReportsQuery() {
+  return useQuery({ queryKey: queryKeys.reports, queryFn: api.listReports });
 }
 
 export function useRunsQuery() {
