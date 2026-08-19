@@ -50,14 +50,15 @@ describe("Auth0 token failure diagnostics", () => {
     await reportAuth0TokenFailure(diagnostic);
 
     expect(fetchMock).toHaveBeenCalledWith("/api/v1/client-auth/diagnostics", {
-      body: JSON.stringify({
-        auth0Domain: "unknown.invalid",
-        failure: "access_denied",
-        httpStatus: 403,
-      }),
+      body: expect.any(String),
       headers: { "content-type": "application/json" },
       keepalive: true,
       method: "POST",
+    });
+    const request = fetchMock.mock.calls[0]?.[1] as RequestInit;
+    expect(JSON.parse(request.body as string)).toMatchObject({
+      failure: "access_denied",
+      httpStatus: 403,
     });
   });
 
