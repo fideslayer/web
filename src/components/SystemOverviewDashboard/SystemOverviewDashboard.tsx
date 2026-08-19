@@ -10,7 +10,6 @@ import "./system-overview-dashboard.css";
 interface SystemOverviewDashboardProps {
   cards: SystemOverviewCardData[];
   onSelectSystem: (systemId: string) => void;
-  systemPath: (systemId: string) => string;
 }
 
 export function SystemOverviewDashboard({
