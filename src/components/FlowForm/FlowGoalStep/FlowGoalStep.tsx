@@ -7,7 +7,6 @@ import { useCreateFlowMutation } from "../../../app/queries/flowsAndRuns";
 import { useTranslation } from "../../../i18n";
 import { FidesButton } from "../../FidesButton/FidesButton";
 import { MarkdownEditor } from "../../MarkdownEditor/MarkdownEditor";
-import { MermaidFlowchart } from "../../MermaidFlowchart/MermaidFlowchart";
 
 type FlowGoalStepProperties = { systemId: string };
 
@@ -16,8 +15,6 @@ export function FlowGoalStep({ systemId }: FlowGoalStepProperties) {
   const navigate = useNavigate();
   const createFlowMutation = useCreateFlowMutation();
   const [skill, setSkill] = useState("");
-  const [flowchartSource, setMermaidFlowchart] = useState("");
-  const [flowchartValid, setFlowchartValid] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -30,7 +27,6 @@ export function FlowGoalStep({ systemId }: FlowGoalStepProperties) {
         system_id: systemId,
         name: nameFromPrompt(skill),
         skill,
-        mermaid_flowchart: flowchartSource,
       });
       await navigateToSystemFlows(navigate, flow);
     } catch (error_) {
@@ -52,24 +48,12 @@ export function FlowGoalStep({ systemId }: FlowGoalStepProperties) {
         value={skill}
         onChange={setSkill}
       />
-      <label htmlFor="flow-mermaid-source">{t("ui.flow.mermaidSource")}</label>
-      <textarea
-        className="flowchart-editor"
-        id="flow-mermaid-source"
-        required
-        value={flowchartSource}
-        onChange={(event) => setMermaidFlowchart(event.target.value)}
-      />
-      <MermaidFlowchart
-        source={flowchartSource}
-        onValidationChange={setFlowchartValid}
-      />
       {error ? (
         <div className="error" role="alert">
           {error}
         </div>
       ) : null}
-      <FidesButton disabled={!flowchartValid} loading={busy} type="submit">
+      <FidesButton loading={busy} type="submit">
         {busy ? t("ui.flow.creating") : t("ui.flow.create")}
       </FidesButton>
     </form>

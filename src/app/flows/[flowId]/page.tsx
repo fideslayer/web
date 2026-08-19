@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { useParams } from "react-router-dom";
 import { FidesButton } from "../../../components/FidesButton/FidesButton";
-import { MermaidFlowchart } from "../../../components/MermaidFlowchart/MermaidFlowchart";
 import { useTranslation } from "../../../i18n";
 import {
   useFlowQuery,
@@ -16,15 +15,12 @@ export function FlowPage() {
   const updateFlowMutation = useUpdateFlowMutation();
   const [name, setName] = useState("");
   const [skill, setSkill] = useState("");
-  const [mermaidFlowchart, setMermaidFlowchart] = useState("");
-  const [flowchartValid, setFlowchartValid] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!flowQuery.data) return;
     setName(flowQuery.data.name);
     setSkill(flowQuery.data.skill);
-    setMermaidFlowchart(flowQuery.data.mermaid_flowchart ?? "");
   }, [flowQuery.data]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -35,7 +31,6 @@ export function FlowPage() {
         flowId,
         name,
         skill,
-        mermaid_flowchart: mermaidFlowchart,
       });
     } catch (error_) {
       setError(error_ instanceof Error ? error_.message : String(error_));
@@ -73,34 +68,12 @@ export function FlowPage() {
           value={skill}
           onChange={(event) => setSkill(event.target.value)}
         />
-        <label htmlFor="flow-mermaid-source">
-          {t("ui.flow.mermaidSource")}
-        </label>
-        <p className="muted" id="flow-mermaid-help">
-          {t("ui.flow.mermaidHelp")}
-        </p>
-        <textarea
-          aria-describedby="flow-mermaid-help"
-          className="flowchart-editor"
-          id="flow-mermaid-source"
-          required
-          value={mermaidFlowchart}
-          onChange={(event) => setMermaidFlowchart(event.target.value)}
-        />
-        <MermaidFlowchart
-          source={mermaidFlowchart}
-          onValidationChange={setFlowchartValid}
-        />
         {error ? (
           <p className="error" role="alert">
             {error}
           </p>
         ) : null}
-        <FidesButton
-          disabled={!flowchartValid}
-          loading={updateFlowMutation.isPending}
-          type="submit"
-        >
+        <FidesButton loading={updateFlowMutation.isPending} type="submit">
           {t("ui.flow.save")}
         </FidesButton>
       </form>
