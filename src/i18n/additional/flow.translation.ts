@@ -6,6 +6,12 @@ export const FLOW_TRANSLATIONS = {
     "ui.flow.systemId": "System ID",
     "ui.flow.nameOptional": "Name (optional)",
     "ui.flow.skill": "Skill",
+    "ui.flow.mermaidSource": "Mermaid source",
+    "ui.flow.mermaidHelp":
+      "Use a flowchart or graph. Links, directives, and HTML are not supported.",
+    "ui.flow.diagramPreview": "Diagram preview",
+    "ui.flow.diagramRendering": "Rendering diagram…",
+    "ui.flow.diagramLabel": "Flowchart diagram",
     "ui.flow.skillPlaceholder":
       "Reusable flow skill in plain language, e.g. “Sign up and reach the dashboard”",
     "ui.flow.creating": "Creating…",
@@ -22,6 +28,12 @@ export const FLOW_TRANSLATIONS = {
     "ui.flow.systemId": "सिस्टम आईडी",
     "ui.flow.nameOptional": "नाम: (वैकल्पिक)",
     "ui.flow.skill": "कौशल",
+    "ui.flow.mermaidSource": "Mermaid स्रोत",
+    "ui.flow.mermaidHelp":
+      "Flowchart या graph का उपयोग करें। लिंक, निर्देश और HTML समर्थित नहीं हैं।",
+    "ui.flow.diagramPreview": "Diagram preview",
+    "ui.flow.diagramRendering": "Rendering diagram…",
+    "ui.flow.diagramLabel": "Flowchart diagram",
     "ui.flow.skillPlaceholder":
       "सरल भाषा में पुन: प्रयोज्य फ्लो कौशल, जैसे डैशबोर्ड तक साइन अप करें",
     "ui.flow.creating": "बनाया जा रहा है...",
@@ -38,6 +50,12 @@ export const FLOW_TRANSLATIONS = {
     "ui.flow.systemId": "ID del sistema",
     "ui.flow.nameOptional": "Nombre (opcional)",
     "ui.flow.skill": "Habilidad",
+    "ui.flow.mermaidSource": "Código fuente de Mermaid",
+    "ui.flow.mermaidHelp":
+      "Usa un flowchart o graph. Los enlaces, directivas y HTML no son compatibles.",
+    "ui.flow.diagramPreview": "Diagram preview",
+    "ui.flow.diagramRendering": "Rendering diagram…",
+    "ui.flow.diagramLabel": "Flowchart diagram",
     "ui.flow.skillPlaceholder":
       "Habilidad reutilizable del flujo en lenguaje sencillo, p. ej. “Regístrate y llega al panel”",
     "ui.flow.creating": "Creando…",
@@ -54,6 +72,12 @@ export const FLOW_TRANSLATIONS = {
     "ui.flow.systemId": "מזהה מערכת",
     "ui.flow.nameOptional": "שם (אופציונלי)",
     "ui.flow.skill": "מיומנות",
+    "ui.flow.mermaidSource": "מקור Mermaid",
+    "ui.flow.mermaidHelp":
+      "השתמשו ב-flowchart או graph. קישורים, הנחיות ו-HTML אינם נתמכים.",
+    "ui.flow.diagramPreview": "Diagram preview",
+    "ui.flow.diagramRendering": "Rendering diagram…",
+    "ui.flow.diagramLabel": "Flowchart diagram",
     "ui.flow.skillPlaceholder":
       "מיומנות זרימה חוזרת בשפה פשוטה, למשל: הרשמה והגעה ללוח הבקרה",
     "ui.flow.creating": "יוצר…",

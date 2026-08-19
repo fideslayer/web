@@ -13,8 +13,9 @@ const flows = [
   {
     id: "flow-export",
     system_id: "Product web app",
-    name: "Export evidence",
+    name: "Export review evidence",
     skill: "Confirm exports",
+    mermaid_flowchart: "flowchart TD\nStart --> Complete",
     created_at: "2026-08-01T00:00:00Z",
   },
 ];
@@ -62,6 +63,18 @@ export const ReportPreselected: Story = {
     existingReports: reports,
     initialState: initialRunSetup,
     initialReportIds: ["report-release"],
+    onStarted: () => undefined,
+  },
+};
+
+export const FlowchartContract: Story = {
+  args: {
+    existingFlows: flows,
+    existingReports: reports,
+    initialState: {
+      ...initialRunSetup,
+      selectedExistingFlowIds: ["flow-export"],
+    },
     onStarted: () => undefined,
   },
 };

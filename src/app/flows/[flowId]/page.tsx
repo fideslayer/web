@@ -27,7 +27,11 @@ export function FlowPage() {
     event.preventDefault();
     setError(null);
     try {
-      await updateFlowMutation.mutateAsync({ flowId, name, skill });
+      await updateFlowMutation.mutateAsync({
+        flowId,
+        name,
+        skill,
+      });
     } catch (error_) {
       setError(error_ instanceof Error ? error_.message : String(error_));
     }
@@ -55,18 +59,14 @@ export function FlowPage() {
           id="flow-name"
           required
           value={name}
-          onChange={(event) => {
-            setName(event.target.value);
-          }}
+          onChange={(event) => setName(event.target.value)}
         />
         <label htmlFor="flow-skill">{t("ui.flow.skill")}</label>
         <input
           id="flow-skill"
           required
           value={skill}
-          onChange={(event) => {
-            setSkill(event.target.value);
-          }}
+          onChange={(event) => setSkill(event.target.value)}
         />
         {error ? (
           <p className="error" role="alert">
