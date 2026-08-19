@@ -105,7 +105,10 @@ function AppShell() {
               <Link
                 to={
                   workspaceName
-                    ? APP_PATHS.workspaceSystemRuns(workspaceName, activeSystemId)
+                    ? APP_PATHS.workspaceSystemRuns(
+                        workspaceName,
+                        activeSystemId,
+                      )
                     : APP_PATHS.systemRuns(activeSystemId)
                 }
                 className="settings-link"

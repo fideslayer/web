@@ -102,7 +102,10 @@ export function SystemOverviewDashboard({
               key={card.id}
               systemEnvironmentsPath={
                 workspaceName
-                  ? APP_PATHS.workspaceSystemEnvironments(workspaceName, card.id)
+                  ? APP_PATHS.workspaceSystemEnvironments(
+                      workspaceName,
+                      card.id,
+                    )
                   : APP_PATHS.systemEnvironments(card.id)
               }
               systemPath={
