@@ -40,15 +40,17 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     [createSystemMutation, selectedWorkspaceId],
   );
 
-  const { exportWorkspace, importWorkspace } = useWorkspaceTransfer({
-    workspaceId: selectedWorkspaceId,
-  });
+  const { decideWorkspaceImport, exportWorkspace, planWorkspaceImport } =
+    useWorkspaceTransfer({
+      workspaceId: selectedWorkspaceId,
+    });
 
   const value = useMemo<AppState>(
     () => ({
       createSystem,
+      decideWorkspaceImport,
       exportWorkspace,
-      importWorkspace,
+      planWorkspaceImport,
       selectedSystemId,
       setSelectedSystemId,
       setTheme,
@@ -56,8 +58,9 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     }),
     [
       createSystem,
+      decideWorkspaceImport,
       exportWorkspace,
-      importWorkspace,
+      planWorkspaceImport,
       selectedSystemId,
       setTheme,
       theme,

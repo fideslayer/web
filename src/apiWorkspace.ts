@@ -1,4 +1,5 @@
 import { requestApi } from "./apiClient";
+import type { RegistryWorkspaceImportPlan } from "./workspaceImportPlan";
 import type { SystemRecord } from "./systems";
 
 export const workspaceApi = {
@@ -6,11 +7,20 @@ export const workspaceApi = {
     requestApi<unknown>(
       `/workspaces/${encodeURIComponent(workspaceId)}/export`,
     ),
-  importWorkspace: (workspaceId: string, snapshot: unknown) =>
-    requestApi<void>(`/workspaces/${encodeURIComponent(workspaceId)}/import`, {
-      body: JSON.stringify(snapshot),
-      method: "POST",
-    }),
+  planWorkspaceImport: (workspaceId: string, document: unknown) =>
+    requestApi<RegistryWorkspaceImportPlan>(
+      `/workspaces/${encodeURIComponent(workspaceId)}/import/plan`,
+      { body: JSON.stringify(document), method: "POST" },
+    ),
+  decideWorkspaceImport: (
+    workspaceId: string,
+    planId: string,
+    decision: "approve" | "deny",
+  ) =>
+    requestApi<unknown>(
+      `/workspaces/${encodeURIComponent(workspaceId)}/import/plans/${encodeURIComponent(planId)}/decision`,
+      { body: JSON.stringify({ decision }), method: "POST" },
+    ),
   listSystems: (workspaceId: string) =>
     requestApi<SystemRecord[]>(
       `/systems?workspace_id=${encodeURIComponent(workspaceId)}`,

@@ -21,8 +21,9 @@ export function AppLayout() {
 
 function AppShell() {
   const {
+    decideWorkspaceImport,
     exportWorkspace,
-    importWorkspace,
+    planWorkspaceImport,
     selectedSystemId,
     setSelectedSystemId,
   } = useAppState();
@@ -94,8 +95,9 @@ function AppShell() {
         </div>
         <NavbarControls
           activeSystemId={activeSystemId}
+          decideWorkspaceImport={decideWorkspaceImport}
           exportWorkspace={exportWorkspace}
-          importWorkspace={importWorkspace}
+          planWorkspaceImport={planWorkspaceImport}
           isLoading={workspacesLoading}
           selectedWorkspaceId={selectedWorkspaceId}
           setSelectedSystemId={setSelectedSystemId}

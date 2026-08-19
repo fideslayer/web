@@ -6,7 +6,7 @@ import { test } from "vitest";
 const root = resolve(import.meta.dirname, "..");
 const source = (path) => readFileSync(resolve(root, "src", path), "utf8");
 
-test("workspace transfer delegates export and import to the Registry API", () => {
+test("workspace transfer delegates export, planning, and decisions to the Registry API", () => {
   const transfer = source("app/workspaceTransfer.ts");
   const api = source("apiWorkspace.ts");
 
@@ -16,10 +16,15 @@ test("workspace transfer delegates export and import to the Registry API", () =>
   );
   assert.match(
     api,
-    /\/workspaces\/\$\{encodeURIComponent\(workspaceId\)\}\/import/,
+    /\/workspaces\/\$\{encodeURIComponent\(workspaceId\)\}\/import\/plan/,
+  );
+  assert.match(
+    api,
+    /\/import\/plans\/\$\{encodeURIComponent\(planId\)\}\/decision/,
   );
   assert.match(transfer, /workspaceApi\.exportWorkspace/);
-  assert.match(transfer, /workspaceApi\.importWorkspace/);
+  assert.match(transfer, /workspaceApi\.planWorkspaceImport/);
+  assert.match(transfer, /workspaceApi\.decideWorkspaceImport/);
   assert.doesNotMatch(transfer, /createSystem|createFlow|writeEnvironment/);
 });
 
