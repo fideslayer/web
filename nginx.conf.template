@@ -38,6 +38,11 @@ server {
     location /artifacts/ {
         proxy_pass http://api:8787/artifacts/;
     }
+    # Hashed Vite assets from an earlier page load must fail as assets, never
+    # fall through to index.html and become a MIME-type error at lazy import.
+    location /assets/ {
+        try_files $uri =404;
+    }
     # Resolve dynamically so the web service still starts when the optional
     # observability Compose profile is disabled.
     location = /v1/traces {
