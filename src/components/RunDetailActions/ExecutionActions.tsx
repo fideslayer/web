@@ -1,3 +1,4 @@
+import { Button, Group } from "@mantine/core";
 import { runApi } from "../../apiRuns";
 import type { Run } from "../../api";
 import { useTranslation } from "../../i18n";
@@ -24,17 +25,13 @@ export function ExecutionActions({
   };
 
   return (
-    <>
-      <button className="pass" onClick={() => void executeLocally()}>
+    <Group>
+      <Button color="green" onClick={() => void executeLocally()}>
         {t("ui.runs.executeLocal")}
-      </button>
-      <button
-        className="secondary"
-        disabled
-        title={t("ui.runs.remoteDisabled")}
-      >
+      </Button>
+      <Button disabled title={t("ui.runs.remoteDisabled")} variant="default">
         {t("ui.runs.executeRemote")}
-      </button>
-    </>
+      </Button>
+    </Group>
   );
 }

@@ -1,3 +1,4 @@
+import { Button, Group, Stack, Text, Title } from "@mantine/core";
 import type { Run } from "../../api";
 import { runApi } from "../../apiRuns";
 import {
@@ -52,20 +53,20 @@ export function HumanReview({
             minRows={2}
             onChange={setNote}
           />
-          <div className="actions">
-            <button className="pass" onClick={() => onDecide("pass")}>
+          <Group className="actions">
+            <Button color="green" onClick={() => onDecide("pass")}>
               {t("ui.review.accept")}
-            </button>
+            </Button>
             <HelpTooltip label={t("ui.review.accept")}>
               {t("ui.report.decisionReadyEvidence")}
             </HelpTooltip>
-            <button className="exception" onClick={() => onDecide("exception")}>
+            <Button color="orange" onClick={() => onDecide("exception")}>
               {t("ui.review.exception")}
-            </button>
+            </Button>
             <HelpTooltip label={t("ui.review.exception")}>
               {t("ui.report.requiredReviewNote")}
             </HelpTooltip>
-          </div>
+          </Group>
         </>
       )}
     </section>
@@ -90,13 +91,13 @@ export function DeleteRunButton({
   };
 
   return (
-    <button
-      className="danger"
+    <Button
+      color="red"
       disabled={deleteRun.isPending}
       onClick={() => void remove()}
     >
       {t("ui.runs.delete")}
-    </button>
+    </Button>
   );
 }
 
@@ -118,11 +119,11 @@ export function StopRunButton({
 
   return (
     <>
-      <button className="danger" onClick={() => void stop()}>
+      <Button color="red" onClick={() => void stop()}>
         {run.status === "initializing"
           ? t("ui.review.stopStartup")
           : t("ui.review.stopRun")}
-      </button>
+      </Button>
       <HelpTooltip label={t("ui.review.stopRun")}>
         {t("ui.report.manualActions")}
       </HelpTooltip>
