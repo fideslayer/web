@@ -31,7 +31,7 @@ export function AgentRuntimeProvider({
       method: "POST",
       headers: {
         "content-type": "application/json",
-        ...(token ? { Authorization: ["Bearer", token].join(" ") } : {}),
+        Authorization: ["Bearer", token].join(" "),
       },
       body: JSON.stringify({ method: "info" }),
       signal: controller.signal,
@@ -52,9 +52,9 @@ export function AgentRuntimeProvider({
       onReconnect={onReconnect}
       tokenError={Boolean(tokenError)}
     >
-      {available && !screenshotMode ? (
+      {available && !screenshotMode && token ? (
         <CopilotKit
-          headers={token ? { Authorization: ["Bearer", token].join(" ") } : {}}
+          headers={{ Authorization: ["Bearer", token].join(" ") }}
           onError={() => {
             setAvailable(false);
           }}

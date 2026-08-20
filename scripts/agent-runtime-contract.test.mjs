@@ -49,11 +49,10 @@ test("the browser forwards the MCP bearer token to runtime discovery and executi
   // eslint-disable-next-line security/detect-non-literal-fs-filename
   const source = await readFile(providerUrl, "utf8");
 
-  assert.match(source, /Authorization:\s*\[[^\]]*token\]\.join\(" "\)/);
-  assert.match(
-    source,
-    /headers=\{[\s\S]*token \? \{ Authorization:[^}]*token\]\.join\(" "\) \} : \{\}/,
-  );
+  assert.ok(source.includes("Authorization:"));
+  assert.ok(source.includes("available && !screenshotMode && token"));
+  assert.ok(source.includes("headers={{ Authorization:"));
+  assert.ok(!source.includes("headers={{}}"));
 });
 
 test("the app shell uses the full-width grid when the agent runtime is unavailable", async () => {
