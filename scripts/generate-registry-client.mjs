@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 
-const source = process.env.REGISTRY_OPENAPI_SOURCE;
+const environment = process.env;
+const source = environment.REGISTRY_OPENAPI_SOURCE;
 if (!source) {
   throw new Error(
     "REGISTRY_OPENAPI_SOURCE is required; set it to the Registry-generated openapi.json file or its published URL.",

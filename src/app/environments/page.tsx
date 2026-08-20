@@ -1,8 +1,8 @@
+import { useParams } from "react-router-dom";
 import { EnvironmentSettings } from "../../components/SettingsPage/EnvironmentSettings";
 import { SystemRunModelMap } from "../../components/SystemRunModel/SystemRunModelMap";
 import "../../components/SettingsPage/settings-page.css";
 import { useTranslation } from "../../i18n";
-import { useParams } from "react-router-dom";
 import { useWorkspaceContext } from "../../auth/workspace-context";
 import { APP_PATHS } from "../paths";
 import { useSystemQuery } from "../queries/workspaceData";
