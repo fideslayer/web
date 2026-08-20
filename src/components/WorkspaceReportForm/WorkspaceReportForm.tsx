@@ -1,3 +1,4 @@
+import { Alert, Stack, Text, TextInput, Title } from "@mantine/core";
 import { useEffect, useState } from "react";
 import type { WorkspaceReport } from "../../api";
 import { useTranslation } from "../../i18n";
@@ -61,40 +62,42 @@ export function WorkspaceReportForm({
         }
       }}
     >
-      <label>
-        <span>{t("ui.workspaceReports.form.name")}</span>
-        <input
+      <Stack>
+        <TextInput
+          label={t("ui.workspaceReports.form.name")}
           required
           value={name}
-          onChange={(event) => setName(event.target.value)}
+          onChange={(event) => setName(event.currentTarget.value)}
         />
-      </label>
-      <label>
-        <span>{t("ui.workspaceReports.form.description")}</span>
-        <MarkdownEditor
-          ariaLabel={t("ui.workspaceReports.form.description")}
-          minRows={3}
-          value={description}
-          onChange={setDescription}
-        />
-      </label>
-      <section className="workspace-report-template">
-        <h2>{t("ui.workspaceReports.form.template")}</h2>
-        <p className="muted">
-          {t("ui.workspaceReports.form.templateDescription")}
-        </p>
-        <ReportTemplateEditor blocks={blocks} onChange={setBlocks} />
-      </section>
-      {error ? (
-        <p className="error" role="alert">
-          {error}
-        </p>
-      ) : null}
-      <FidesButton loading={busy} type="submit">
-        {busy
-          ? t("ui.workspaceReports.form.saving")
-          : t("ui.workspaceReports.form.save")}
-      </FidesButton>
+        <Stack gap="xs">
+          <Text fw={500} size="sm">
+            {t("ui.workspaceReports.form.description")}
+          </Text>
+          <MarkdownEditor
+            ariaLabel={t("ui.workspaceReports.form.description")}
+            minRows={3}
+            value={description}
+            onChange={setDescription}
+          />
+        </Stack>
+        <section className="workspace-report-template">
+          <Title order={2}>{t("ui.workspaceReports.form.template")}</Title>
+          <Text c="gray.7">
+            {t("ui.workspaceReports.form.templateDescription")}
+          </Text>
+          <ReportTemplateEditor blocks={blocks} onChange={setBlocks} />
+        </section>
+        {error ? (
+          <Alert color="red" role="alert">
+            {error}
+          </Alert>
+        ) : null}
+        <FidesButton loading={busy} type="submit">
+          {busy
+            ? t("ui.workspaceReports.form.saving")
+            : t("ui.workspaceReports.form.save")}
+        </FidesButton>
+      </Stack>
     </form>
   );
 }
