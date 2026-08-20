@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { test } from "vitest";
 import { fileURLToPath } from "node:url";
+import { test } from "vitest";
 
 const appRoot = fileURLToPath(new URL("..", import.meta.url));
 
 async function source(path) {
+  // All paths are fixed repository-local fixtures.
+  // eslint-disable-next-line security/detect-non-literal-fs-filename
   return readFile(new URL(path, `file://${appRoot}/`), "utf8");
 }
 
@@ -80,7 +82,7 @@ test("Auth0 owns the persisted browser session and token refresh", async () => {
   assert.match(app, /cacheLocation="localstorage"/);
   assert.match(app, /useRefreshTokens/);
   assert.ok(
-    authenticatedApp.indexOf("<RouterProvider") > -1,
+    authenticatedApp.includes("<RouterProvider"),
     "product routes must remain reachable when the optional agent token is unavailable",
   );
   assert.doesNotMatch(authenticatedApp, /if \(!agentToken\)/);
@@ -106,11 +108,11 @@ test("Auth0 owns the persisted browser session and token refresh", async () => {
 test("explicit dev preview mode can render the product without Auth0 config", async () => {
   const app = await source("src/App.tsx");
   const config = await source("src/auth/authConfig.ts");
-  const envTypes = await source("src/vite-env.d.ts");
+  const environmentTypes = await source("src/vite-env.d.ts");
 
   assert.match(config, /VITE_DEV_AUTH_BYPASS/);
   assert.match(config, /devAuthBypassEnabled/);
-  assert.match(envTypes, /VITE_DEV_AUTH_BYPASS/);
+  assert.match(environmentTypes, /VITE_DEV_AUTH_BYPASS/);
   assert.match(app, /devAuthBypassEnabled/);
   assert.match(app, /<RouterProvider router=\{router\}/);
 });
