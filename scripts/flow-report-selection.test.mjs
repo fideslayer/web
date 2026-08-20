@@ -4,7 +4,11 @@ import { join } from "node:path";
 import { test } from "vitest";
 
 const root = new URL("..", import.meta.url).pathname;
-const source = (path) => readFileSync(join(root, "src", path), "utf8");
+const source = (path) => {
+  // Paths are fixed repository-local fixtures.
+  // eslint-disable-next-line security/detect-non-literal-fs-filename
+  return readFileSync(join(root, "src", path), "utf8");
+};
 
 test("Flows persist selected System Report ids and normalize legacy responses", () => {
   const types = source("apiTypes.ts");
