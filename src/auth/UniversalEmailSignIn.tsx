@@ -2,7 +2,11 @@ import type { FormEvent } from "react";
 import { useState } from "react";
 import type { RedirectLoginOptions } from "@auth0/auth0-react";
 import { useTranslation } from "../i18n";
-import { auth0Config, auth0RedirectUri } from "./authConfig";
+import {
+  auth0AuthorizationScope,
+  auth0Config,
+  auth0RedirectUri,
+} from "./authConfig";
 import { AuthScreen } from "./AuthScreen";
 
 type LoginWithRedirect = (options?: RedirectLoginOptions) => Promise<void>;
@@ -31,6 +35,7 @@ export function UniversalEmailSignIn({
           connection: "email",
           login_hint: email.trim(),
           redirect_uri: auth0RedirectUri,
+          scope: auth0AuthorizationScope,
         },
       });
     } catch (error) {
