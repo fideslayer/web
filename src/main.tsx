@@ -23,7 +23,10 @@ const LazyFidesThemeProvider = lazy(async () => {
   return { default: FidesThemeProvider };
 });
 
-ReactDOM.createRoot(document.getElementById("root")!).render(
+const root = document.querySelector("#root");
+if (!root) throw new Error("Root element not found");
+
+ReactDOM.createRoot(root).render(
   <React.StrictMode>
     <ErrorBoundary>
       <Suspense fallback={null}>

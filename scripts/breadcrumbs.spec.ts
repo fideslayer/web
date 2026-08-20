@@ -4,7 +4,7 @@ import { createNavbarBreadcrumbs } from "../src/app/breadcrumbs";
 
 const paths = {
   home: "/",
-  system: (systemId: string) => `/systems/${systemId}`,
+  system: (systemId: string): string => `/systems/${systemId}`,
 };
 
 const labels = {

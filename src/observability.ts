@@ -9,17 +9,22 @@ import {
   BatchSpanProcessor,
   WebTracerProvider,
 } from "@opentelemetry/sdk-trace-web";
-import { clientEnv, viteMode } from "./env";
+import { clientEnv as clientEnvironment, viteMode } from "./env";
 
-const endpoint = clientEnv.VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT;
+const endpoint = clientEnvironment.VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT;
 
 type RuntimeConfigWindow = Window & { __API_BASE_URL__?: string };
 
 function traceEndpoint(value: string): string {
-  return new URL(value, window.location.origin).toString();
+  return new URL(value, globalThis.location.origin).toString();
 }
 
-/** Returns trusted API origins that may receive browser W3C trace context. */
+/**
+ * Returns trusted API origins that may receive browser W3C trace context.
+ * @param browserOrigin The browser origin that initiated the request.
+ * @param apiBaseUrl The configured API base URL.
+ * @returns The unique origins allowed for trace propagation.
+ */
 export function tracePropagationOrigins(
   browserOrigin: string,
   apiBaseUrl: string,
@@ -29,7 +34,7 @@ export function tracePropagationOrigins(
 }
 
 function configuredApiBaseUrl(): string {
-  return (window as RuntimeConfigWindow).__API_BASE_URL__ ?? "";
+  return (globalThis as unknown as RuntimeConfigWindow).__API_BASE_URL__ ?? "";
 }
 
 /** Starts opt-in browser tracing without collecting telemetry when no endpoint is configured. */
@@ -39,7 +44,7 @@ export function initializeBrowserTelemetry(): void {
   const provider = new WebTracerProvider({
     resource: resourceFromAttributes({
       "service.name": "fideslayer-web",
-      "service.version": clientEnv.VITE_APP_VERSION ?? "development",
+      "service.version": clientEnvironment.VITE_APP_VERSION ?? "development",
       "deployment.environment.name": viteMode,
     }),
     spanProcessors: [
@@ -56,7 +61,7 @@ export function initializeBrowserTelemetry(): void {
   });
 
   const propagationOrigins = tracePropagationOrigins(
-    window.location.origin,
+    globalThis.location.origin,
     configuredApiBaseUrl(),
   );
 
