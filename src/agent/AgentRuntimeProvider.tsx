@@ -1,9 +1,9 @@
 import { CopilotKit } from "@copilotkit/react-core/v2";
 import { useEffect, useState, type ReactNode } from "react";
-import { agentRuntimeUrl } from "./agentRuntime";
-import { AgentRuntimeAvailability } from "./agentRuntimeAvailability";
-
 import { screenshotMode } from "../env";
+import { agentRuntimeUrl } from "./agentRuntime";
+import { agentRuntimeHeaders, probeAgentRuntime } from "./agentRuntimeClient";
+import { AgentRuntimeAvailability } from "./agentRuntimeAvailability";
 
 export function AgentRuntimeProvider({
   children,
@@ -26,23 +26,24 @@ export function AgentRuntimeProvider({
     }
 
     const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 1500);
-    void fetch(agentRuntimeUrl, {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-        Authorization: ["Bearer", token].join(" "),
-      },
-      body: JSON.stringify({ method: "info" }),
+    const timeout = globalThis.setTimeout(() => {
+      controller.abort();
+    }, 1500);
+    void probeAgentRuntime({
+      runtimeUrl: agentRuntimeUrl,
       signal: controller.signal,
+      token,
     })
-      .then((response) => setAvailable(response.ok))
-      .catch(() => setAvailable(false))
-      .finally(() => window.clearTimeout(timeout));
+      .then((isAvailable) => {
+        setAvailable(isAvailable);
+      })
+      .finally(() => {
+        globalThis.clearTimeout(timeout);
+      });
 
     return () => {
       controller.abort();
-      window.clearTimeout(timeout);
+      globalThis.clearTimeout(timeout);
     };
   }, [token]);
 
@@ -54,7 +55,7 @@ export function AgentRuntimeProvider({
     >
       {available && !screenshotMode && token ? (
         <CopilotKit
-          headers={{ Authorization: ["Bearer", token].join(" ") }}
+          headers={agentRuntimeHeaders(token)}
           onError={() => {
             setAvailable(false);
           }}
