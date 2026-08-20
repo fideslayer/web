@@ -1,8 +1,9 @@
-import { useEffect, useState } from "react";
-import type { FormEvent } from "react";
+import { Alert, Select, Stack, Text } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
-import { useCreateFlowMutation } from "../../app/queries/flowsAndRuns";
+import type { FormEvent } from "react";
+import { useEffect, useState } from "react";
 import type { Flow } from "../../api";
+import { useCreateFlowMutation } from "../../app/queries/flowsAndRuns";
 import { useTranslation } from "../../i18n";
 import type { SystemRecord } from "../../systems";
 import { FidesButton } from "../FidesButton/FidesButton";
@@ -60,45 +61,46 @@ export function FlowForm({
 
   return (
     <form onSubmit={(event) => void submit(event)}>
-      <h2>{t("ui.flow.new")}</h2>
-      <label htmlFor="flow-prompt">{t("ui.flow.skill")}</label>
-      <MarkdownEditor
-        ariaLabel={t("ui.flow.skill")}
-        id="flow-prompt"
-        minRows={6}
-        placeholder={t("ui.flow.skillPlaceholder")}
-        required
-        value={skill}
-        onChange={setSkill}
-      />
-      <label htmlFor="flow-system">{t("ui.systemsOverview.system")}</label>
-      <select
-        id="flow-system"
-        required
-        value={systemId}
-        onChange={(event) => setSystemId(event.target.value)}
-      >
-        {systemRecords.map((system) => (
-          <option key={system.id} value={system.id}>
-            {system.name}
-          </option>
-        ))}
-      </select>
-      {systemRecords.length === 0 ? (
-        <p className="muted">{t("ui.systemsOverview.emptyDescription")}</p>
-      ) : null}
-      {error ? (
-        <div className="error" role="alert">
-          {error}
-        </div>
-      ) : null}
-      <FidesButton
-        disabled={busy || systemRecords.length === 0}
-        loading={busy}
-        type="submit"
-      >
-        {busy ? t("ui.flow.creating") : t("ui.flow.create")}
-      </FidesButton>
+      <Stack>
+        <Text fw={600} size="lg">
+          {t("ui.flow.new")}
+        </Text>
+        <MarkdownEditor
+          ariaLabel={t("ui.flow.skill")}
+          id="flow-prompt"
+          minRows={6}
+          placeholder={t("ui.flow.skillPlaceholder")}
+          required
+          value={skill}
+          onChange={setSkill}
+        />
+        <Select
+          data={systemRecords.map((system) => ({
+            value: system.id,
+            label: system.name,
+          }))}
+          id="flow-system"
+          label={t("ui.systemsOverview.system")}
+          required
+          value={systemId}
+          onChange={(value) => setSystemId(value ?? "")}
+        />
+        {systemRecords.length === 0 ? (
+          <Text c="gray.7">{t("ui.systemsOverview.emptyDescription")}</Text>
+        ) : null}
+        {error ? (
+          <Alert color="red" role="alert">
+            {error}
+          </Alert>
+        ) : null}
+        <FidesButton
+          disabled={busy || systemRecords.length === 0}
+          loading={busy}
+          type="submit"
+        >
+          {busy ? t("ui.flow.creating") : t("ui.flow.create")}
+        </FidesButton>
+      </Stack>
     </form>
   );
 }
