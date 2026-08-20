@@ -6,6 +6,10 @@ const providerUrl = new URL(
   "../src/agent/AgentRuntimeProvider.tsx",
   import.meta.url,
 );
+const clientUrl = new URL(
+  "../src/agent/agentRuntimeClient.ts",
+  import.meta.url,
+);
 const mobileSmokeUrl = new URL("mobile-overflow-smoke.mjs", import.meta.url);
 const nginxConfigUrl = new URL("../nginx.conf.template", import.meta.url);
 const appLayoutUrl = new URL("../src/app/layout.tsx", import.meta.url);
@@ -22,20 +26,20 @@ const authenticatedAppUrl = new URL(
 
 test("the availability probe reaches the CopilotKit base path without a redirect", async () => {
   // These URLs are fixed repository-local paths, not user-controlled input.
-  const [source, mobileSmoke, nginxConfig] = await Promise.all([
+  const [client, mobileSmoke, nginxConfig] = await Promise.all([
     // eslint-disable-next-line security/detect-non-literal-fs-filename
-    readFile(providerUrl, "utf8"),
+    readFile(clientUrl, "utf8"),
     // eslint-disable-next-line security/detect-non-literal-fs-filename
     readFile(mobileSmokeUrl, "utf8"),
     // eslint-disable-next-line security/detect-non-literal-fs-filename
     readFile(nginxConfigUrl, "utf8"),
   ]);
 
-  assert.match(source, /fetch\(agentRuntimeUrl,\s*\{/);
-  assert.match(source, /method:\s*"POST"/);
-  assert.match(source, /"content-type":\s*"application\/json"/);
-  assert.match(source, /body:\s*JSON\.stringify\(\{ method:\s*"info" \}\)/);
-  assert.doesNotMatch(source, /`\$\{agentRuntimeUrl\}\/info`/);
+  assert.match(client, /fetchImpl\(runtimeUrl,\s*\{/);
+  assert.match(client, /method:\s*"POST"/);
+  assert.match(client, /"content-type":\s*"application\/json"/);
+  assert.match(client, /body:\s*JSON\.stringify\(\{ method:\s*"info" \}\)/);
+  assert.doesNotMatch(client, /`\$\{runtimeUrl\}\/info`/);
   assert.match(mobileSmoke, /path === "\/api\/copilotkit"/);
   assert.doesNotMatch(mobileSmoke, /path === "\/api\/copilotkit\/info"/);
   assert.match(
@@ -47,12 +51,16 @@ test("the availability probe reaches the CopilotKit base path without a redirect
 test("the browser forwards the MCP bearer token to runtime discovery and execution", async () => {
   // This is a fixed repository-local source file, not user-controlled input.
   // eslint-disable-next-line security/detect-non-literal-fs-filename
-  const source = await readFile(providerUrl, "utf8");
+  const [source, client] = await Promise.all([
+    // eslint-disable-next-line security/detect-non-literal-fs-filename
+    readFile(providerUrl, "utf8"),
+    // eslint-disable-next-line security/detect-non-literal-fs-filename
+    readFile(clientUrl, "utf8"),
+  ]);
 
-  assert.ok(source.includes("Authorization:"));
+  assert.ok(client.includes("Authorization:"));
   assert.ok(source.includes("available && !screenshotMode && token"));
-  assert.ok(source.includes("headers={{ Authorization:"));
-  assert.ok(!source.includes("headers={{}}"));
+  assert.ok(source.includes("headers={agentRuntimeHeaders(token)}"));
 });
 
 test("the app shell uses the full-width grid when the agent runtime is unavailable", async () => {
