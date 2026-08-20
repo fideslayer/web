@@ -12,7 +12,6 @@
     "generate:registry-client": "node scripts/generate-registry-client.mjs",
     "preview": "vite preview",
     "lint": "eslint .",
-    "lint:strict": "eslint --config eslint.strict.config.js .",
     "knip": "VITE_DEV_AUTH_BYPASS=true knip",
     "lint:responsive": "stylelint \"src/**/*.css\"",
     "lint:a11y": "eslint --config eslint.a11y.config.js src",
