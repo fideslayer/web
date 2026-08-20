@@ -1,10 +1,11 @@
+import { Select, Stack, Text } from "@mantine/core";
 import type { FormEvent } from "react";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useTranslation } from "../../../i18n";
-import type { SystemRecord } from "../../../systems";
 import { APP_PATHS } from "../../../app/paths";
 import { useWorkspaceContext } from "../../../auth/workspace-context";
+import { useTranslation } from "../../../i18n";
+import type { SystemRecord } from "../../../systems";
 import { FidesButton } from "../../FidesButton/FidesButton";
 
 type FlowSystemStepProperties = {
@@ -35,32 +36,30 @@ export function FlowSystemStep({
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (selectedWorkspaceId) {
+    if (selectedWorkspaceId)
       void navigate(APP_PATHS.newSystemFlow(selectedWorkspaceId, systemId));
-    }
   }
 
   return (
     <form onSubmit={submit}>
-      <label htmlFor="flow-system">{t("ui.systemsOverview.system")}</label>
-      <select
-        id="flow-system"
-        required
-        value={systemId}
-        onChange={(event) => setSystemId(event.target.value)}
-      >
-        {systemRecords.map((system) => (
-          <option key={system.id} value={system.id}>
-            {system.name}
-          </option>
-        ))}
-      </select>
-      {systemRecords.length === 0 ? (
-        <p className="muted">{t("ui.systemsOverview.emptyDescription")}</p>
-      ) : null}
-      <FidesButton disabled={systemRecords.length === 0} type="submit">
-        {t("wf.setup.continue")}
-      </FidesButton>
+      <Stack>
+        <Select
+          data={systemRecords.map((system) => ({
+            value: system.id,
+            label: system.name,
+          }))}
+          label={t("ui.systemsOverview.system")}
+          required
+          value={systemId}
+          onChange={(value) => setSystemId(value ?? "")}
+        />
+        {systemRecords.length === 0 ? (
+          <Text c="gray.7">{t("ui.systemsOverview.emptyDescription")}</Text>
+        ) : null}
+        <FidesButton disabled={systemRecords.length === 0} type="submit">
+          {t("wf.setup.continue")}
+        </FidesButton>
+      </Stack>
     </form>
   );
 }

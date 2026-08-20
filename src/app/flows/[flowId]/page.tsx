@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { Alert, Paper, Stack, Text, TextInput, Title } from "@mantine/core";
 import type { FormEvent } from "react";
+import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { FidesButton } from "../../../components/FidesButton/FidesButton";
 import { useTranslation } from "../../../i18n";
@@ -27,56 +28,64 @@ export function FlowPage() {
     event.preventDefault();
     setError(null);
     try {
-      await updateFlowMutation.mutateAsync({
-        flowId,
-        name,
-        skill,
-      });
+      await updateFlowMutation.mutateAsync({ flowId, name, skill });
     } catch (error_) {
       setError(error_ instanceof Error ? error_.message : String(error_));
     }
   }
 
   if (flowQuery.isLoading)
-    return <p className="muted">{t("ui.flow.loading")}</p>;
-  if (flowQuery.error || !flowQuery.data) {
+    return <Text c="gray.7">{t("ui.flow.loading")}</Text>;
+  if (flowQuery.error || !flowQuery.data)
     return (
-      <p className="error" role="alert">
+      <Alert color="red" role="alert">
         {String(flowQuery.error ?? t("ui.flow.notFound"))}
-      </p>
+      </Alert>
     );
-  }
 
   return (
-    <section className="new-flow-page" aria-labelledby="flow-page-title">
-      <div className="page-header">
-        <p className="eyebrow">{t("ui.flow.new")}</p>
-        <h2 id="flow-page-title">{flowQuery.data.name}</h2>
-      </div>
-      <form onSubmit={(event) => void submit(event)}>
-        <label htmlFor="flow-name">{t("ui.flow.name")}</label>
-        <input
-          id="flow-name"
-          required
-          value={name}
-          onChange={(event) => setName(event.target.value)}
-        />
-        <label htmlFor="flow-skill">{t("ui.flow.skill")}</label>
-        <input
-          id="flow-skill"
-          required
-          value={skill}
-          onChange={(event) => setSkill(event.target.value)}
-        />
-        {error ? (
-          <p className="error" role="alert">
-            {error}
-          </p>
-        ) : null}
-        <FidesButton loading={updateFlowMutation.isPending} type="submit">
-          {t("ui.flow.save")}
-        </FidesButton>
-      </form>
-    </section>
+    <Stack
+      component="section"
+      className="new-flow-page"
+      aria-labelledby="flow-page-title"
+    >
+      <Stack className="page-header" gap="xs">
+        <Text className="eyebrow" size="sm">
+          {t("ui.flow.new")}
+        </Text>
+        <Title id="flow-page-title" order={2}>
+          {flowQuery.data.name}
+        </Title>
+      </Stack>
+      <Paper
+        component="form"
+        p="md"
+        withBorder
+        onSubmit={(event) => void submit(event)}
+      >
+        <Stack>
+          <TextInput
+            label={t("ui.flow.name")}
+            required
+            value={name}
+            onChange={(event) => setName(event.currentTarget.value)}
+          />
+          <TextInput
+            label={t("ui.flow.skill")}
+            required
+            value={skill}
+            onChange={(event) => setSkill(event.currentTarget.value)}
+          />
+          {error ? (
+            <Alert color="red" role="alert">
+              {error}
+            </Alert>
+          ) : null}
+          <FidesButton loading={updateFlowMutation.isPending} type="submit">
+            {t("ui.flow.save")}
+          </FidesButton>
+        </Stack>
+      </Paper>
+    </Stack>
   );
 }
