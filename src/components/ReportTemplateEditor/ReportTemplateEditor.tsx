@@ -1,3 +1,4 @@
+import { Button, Group, Text } from "@mantine/core";
 import {
   closestCenter,
   DndContext,
@@ -60,29 +61,29 @@ export function ReportTemplateEditor({ blocks, onChange }: Props) {
 
   return (
     <div className="report-template-editor">
-      <div className="report-block-palette" aria-label={t("wf.setup.report")}>
-        <button
-          className="secondary"
+      <Group className="report-block-palette" aria-label={t("wf.setup.report")}>
+        <Button
+          variant="default"
           type="button"
           onClick={() => addBlock("section")}
         >
           + {t("wf.setup.reportContract")}
-        </button>
-        <button
-          className="secondary"
+        </Button>
+        <Button
+          variant="default"
           type="button"
           onClick={() => addBlock("question")}
         >
           + {t("ui.report.reportAnswers")}
-        </button>
-        <button
-          className="secondary"
+        </Button>
+        <Button
+          variant="default"
           type="button"
           onClick={() => addBlock("evidence")}
         >
           + {t("ui.report.evidenceDetails")}
-        </button>
-      </div>
+        </Button>
+      </Group>
       <DndContext
         sensors={sensors}
         collisionDetection={closestCenter}

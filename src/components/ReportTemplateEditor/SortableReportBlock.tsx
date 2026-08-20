@@ -1,5 +1,5 @@
 import { useSortable } from "@dnd-kit/sortable"; // screenshot-policy: nonvisual-query-rewire
-import { Select } from "@mantine/core";
+import { Checkbox, Select, TextInput } from "@mantine/core";
 import { CSS } from "@dnd-kit/utilities";
 import {
   blockLabels,
@@ -56,11 +56,11 @@ export function SortableReportBlock({ block, onRemove, onUpdate }: Properties) {
           {t("wf.settings.cancel")}
         </button>
       </div>
-      <input
+      <TextInput
         aria-label={`${blockLabel} ${t("wf.setup.summary")}`}
         placeholder={titlePlaceholder[block.type]}
         value={block.title}
-        onChange={(event) => onUpdate({ title: event.target.value })}
+        onChange={(event) => onUpdate({ title: event.currentTarget.value })}
       />
       <MarkdownEditor
         ariaLabel={`${blockLabel} ${t("wf.setup.mission")}`}
@@ -73,14 +73,13 @@ export function SortableReportBlock({ block, onRemove, onUpdate }: Properties) {
         {block.type === "question" && (
           <QuestionAnswerSelect block={block} onUpdate={onUpdate} />
         )}
-        <label className="check-row">
-          <input
-            checked={block.required}
-            type="checkbox"
-            onChange={(event) => onUpdate({ required: event.target.checked })}
-          />
-          {t("ui.report.requiredEvidence")}
-        </label>
+        <Checkbox
+          checked={block.required}
+          label={t("ui.report.requiredEvidence")}
+          onChange={(event) =>
+            onUpdate({ required: event.currentTarget.checked })
+          }
+        />
       </div>
     </li>
   );
