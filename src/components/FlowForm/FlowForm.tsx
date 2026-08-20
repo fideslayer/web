@@ -3,10 +3,14 @@ import { notifications } from "@mantine/notifications";
 import type { FormEvent } from "react";
 import { useEffect, useState } from "react";
 import type { Flow } from "../../api";
-import { useCreateFlowMutation } from "../../app/queries/flowsAndRuns";
+import {
+  useCreateFlowMutation,
+  useSystemReportsQuery,
+} from "../../app/queries/flowsAndRuns";
 import { useTranslation } from "../../i18n";
 import type { SystemRecord } from "../../systems";
 import { FidesButton } from "../FidesButton/FidesButton";
+import { FlowReportSelector } from "../FlowReportSelector/FlowReportSelector";
 import { MarkdownEditor } from "../MarkdownEditor/MarkdownEditor";
 
 type FlowFormProperties = {
@@ -24,8 +28,10 @@ export function FlowForm({
   const createFlowMutation = useCreateFlowMutation();
   const [systemId, setSystemId] = useState("");
   const [skill, setSkill] = useState("");
+  const [reportIds, setReportIds] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const systemReportsQuery = useSystemReportsQuery(systemId);
 
   useEffect(() => {
     setSystemId((current) => {
@@ -33,11 +39,16 @@ export function FlowForm({
       if (
         selectedSystemId &&
         systemRecords.some((system) => system.id === selectedSystemId)
-      )
+      ) {
         return selectedSystemId;
+      }
       return systemRecords[0]?.id ?? "";
     });
   }, [selectedSystemId, systemRecords]);
+
+  useEffect(() => {
+    setReportIds([]);
+  }, [systemId]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -48,8 +59,10 @@ export function FlowForm({
         system_id: systemId,
         name: nameFromPrompt(skill),
         skill,
+        report_ids: reportIds,
       });
       setSkill("");
+      setReportIds([]);
       notifications.show({ color: "teal", message: t("ui.flow.created") });
       await onCreated(flow);
     } catch (error_) {
@@ -84,6 +97,12 @@ export function FlowForm({
           required
           value={systemId}
           onChange={(value) => setSystemId(value ?? "")}
+        />
+        <FlowReportSelector
+          isLoading={systemReportsQuery.isLoading}
+          reportIds={reportIds}
+          reports={systemReportsQuery.data ?? []}
+          onChange={setReportIds}
         />
         {systemRecords.length === 0 ? (
           <Text c="gray.7">{t("ui.systemsOverview.emptyDescription")}</Text>

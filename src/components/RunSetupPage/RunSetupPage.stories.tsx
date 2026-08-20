@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+// screenshot-policy: story-provider-only
 import { RunSetupPage } from "./RunSetupPage";
 import { initialRunSetup } from "./runSetup";
 
@@ -16,6 +17,7 @@ const flows = [
     name: "Export review evidence",
     skill: "Confirm exports",
     mermaid_flowchart: "flowchart TD\nStart --> Complete",
+    report_ids: [],
     created_at: "2026-08-01T00:00:00Z",
   },
 ];

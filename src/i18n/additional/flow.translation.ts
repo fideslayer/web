@@ -6,6 +6,11 @@ export const FLOW_TRANSLATIONS = {
     "ui.flow.systemId": "System ID",
     "ui.flow.nameOptional": "Name (optional)",
     "ui.flow.skill": "Skill",
+    "ui.flow.reports": "Reports to check",
+    "ui.flow.reportsHelp":
+      "Reports are checks the agent performs during a flow.",
+    "ui.flow.reportsPlaceholder": "Select reports",
+    "ui.flow.reportsEmpty": "No reports exist for this System.",
     "ui.flow.mermaidSource": "Mermaid source",
     "ui.flow.mermaidHelp":
       "Use a flowchart or graph. Links, directives, and HTML are not supported.",
@@ -28,6 +33,11 @@ export const FLOW_TRANSLATIONS = {
     "ui.flow.systemId": "सिस्टम आईडी",
     "ui.flow.nameOptional": "नाम: (वैकल्पिक)",
     "ui.flow.skill": "कौशल",
+    "ui.flow.reports": "जांचने के लिए रिपोर्ट",
+    "ui.flow.reportsHelp":
+      "रिपोर्ट वे जांच हैं जो एजेंट फ्लो के दौरान करता है।",
+    "ui.flow.reportsPlaceholder": "रिपोर्ट चुनें",
+    "ui.flow.reportsEmpty": "इस सिस्टम के लिए कोई रिपोर्ट मौजूद नहीं है।",
     "ui.flow.mermaidSource": "Mermaid स्रोत",
     "ui.flow.mermaidHelp":
       "Flowchart या graph का उपयोग करें। लिंक, निर्देश और HTML समर्थित नहीं हैं।",
@@ -50,6 +60,11 @@ export const FLOW_TRANSLATIONS = {
     "ui.flow.systemId": "ID del sistema",
     "ui.flow.nameOptional": "Nombre (opcional)",
     "ui.flow.skill": "Habilidad",
+    "ui.flow.reports": "Informes que comprobar",
+    "ui.flow.reportsHelp":
+      "Los informes son comprobaciones que el agente realiza durante un flujo.",
+    "ui.flow.reportsPlaceholder": "Selecciona informes",
+    "ui.flow.reportsEmpty": "No existen informes para este Sistema.",
     "ui.flow.mermaidSource": "Código fuente de Mermaid",
     "ui.flow.mermaidHelp":
       "Usa un flowchart o graph. Los enlaces, directivas y HTML no son compatibles.",
@@ -72,6 +87,10 @@ export const FLOW_TRANSLATIONS = {
     "ui.flow.systemId": "מזהה מערכת",
     "ui.flow.nameOptional": "שם (אופציונלי)",
     "ui.flow.skill": "מיומנות",
+    "ui.flow.reports": "דוחות לבדיקה",
+    "ui.flow.reportsHelp": "דוחות הם בדיקות שהסוכן מבצע במהלך Flow.",
+    "ui.flow.reportsPlaceholder": "בחירת דוחות",
+    "ui.flow.reportsEmpty": "אין דוחות עבור מערכת זו.",
     "ui.flow.mermaidSource": "מקור Mermaid",
     "ui.flow.mermaidHelp":
       "השתמשו ב-flowchart או graph. קישורים, הנחיות ו-HTML אינם נתמכים.",

@@ -3,9 +3,11 @@ import type { FormEvent } from "react";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { FidesButton } from "../../../components/FidesButton/FidesButton";
+import { FlowReportSelector } from "../../../components/FlowReportSelector/FlowReportSelector";
 import { useTranslation } from "../../../i18n";
 import {
   useFlowQuery,
+  useSystemReportsQuery,
   useUpdateFlowMutation,
 } from "../../queries/flowsAndRuns";
 
@@ -16,32 +18,42 @@ export function FlowPage() {
   const updateFlowMutation = useUpdateFlowMutation();
   const [name, setName] = useState("");
   const [skill, setSkill] = useState("");
+  const [reportIds, setReportIds] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const systemReportsQuery = useSystemReportsQuery(flowQuery.data?.system_id);
 
   useEffect(() => {
     if (!flowQuery.data) return;
     setName(flowQuery.data.name);
     setSkill(flowQuery.data.skill);
+    setReportIds(flowQuery.data.report_ids);
   }, [flowQuery.data]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError(null);
     try {
-      await updateFlowMutation.mutateAsync({ flowId, name, skill });
+      await updateFlowMutation.mutateAsync({
+        flowId,
+        name,
+        skill,
+        report_ids: reportIds,
+      });
     } catch (error_) {
       setError(error_ instanceof Error ? error_.message : String(error_));
     }
   }
 
-  if (flowQuery.isLoading)
+  if (flowQuery.isLoading) {
     return <Text c="gray.7">{t("ui.flow.loading")}</Text>;
-  if (flowQuery.error || !flowQuery.data)
+  }
+  if (flowQuery.error || !flowQuery.data) {
     return (
       <Alert color="red" role="alert">
         {String(flowQuery.error ?? t("ui.flow.notFound"))}
       </Alert>
     );
+  }
 
   return (
     <Stack
@@ -75,6 +87,12 @@ export function FlowPage() {
             required
             value={skill}
             onChange={(event) => setSkill(event.currentTarget.value)}
+          />
+          <FlowReportSelector
+            isLoading={systemReportsQuery.isLoading}
+            reportIds={reportIds}
+            reports={systemReportsQuery.data ?? []}
+            onChange={setReportIds}
           />
           {error ? (
             <Alert color="red" role="alert">

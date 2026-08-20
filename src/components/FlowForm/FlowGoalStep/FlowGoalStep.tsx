@@ -27,6 +27,7 @@ export function FlowGoalStep({ systemId }: FlowGoalStepProperties) {
         system_id: systemId,
         name: nameFromPrompt(skill),
         skill,
+        report_ids: [],
       });
       await navigateToSystemFlows(navigate, flow);
     } catch (error_) {
