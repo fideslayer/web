@@ -1,6 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "../../api";
-import type { Flow } from "../../api";
 
 const queryKeys = {
   flows: ["flows"] as const,
@@ -24,6 +23,16 @@ export function useReportsQuery() {
   return useQuery({ queryKey: queryKeys.reports, queryFn: api.listReports });
 }
 
+export function useSystemReportsQuery(systemId: string | null | undefined) {
+  return useQuery({
+    queryKey: [...queryKeys.reports, systemId],
+    queryFn: api.listReports,
+    enabled: Boolean(systemId),
+    select: (reports) =>
+      reports.filter((report) => report.system_id === systemId),
+  });
+}
+
 export function useRunsQuery() {
   return useQuery({
     queryKey: queryKeys.runs,
@@ -36,7 +45,7 @@ export function useRunsQuery() {
 export function useCreateFlowMutation() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (flow: Omit<Flow, "id" | "created_at">) => api.createFlow(flow),
+    mutationFn: api.createFlow,
     onSuccess: () =>
       queryClient.invalidateQueries({ queryKey: queryKeys.flows }),
   });
@@ -48,10 +57,9 @@ export function useUpdateFlowMutation() {
     mutationFn: ({
       flowId,
       ...flow
-    }: { flowId: string } & Pick<
-      Flow,
-      "name" | "skill" | "mermaid_flowchart"
-    >) => api.updateFlow(flowId, flow),
+    }: Parameters<typeof api.updateFlow>[1] & {
+      flowId: string;
+    }) => api.updateFlow(flowId, flow),
     onSuccess: (flow) =>
       Promise.all([
         queryClient.invalidateQueries({ queryKey: queryKeys.flows }),

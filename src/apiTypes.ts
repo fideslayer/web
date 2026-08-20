@@ -91,6 +91,7 @@ export interface Flow {
   name: string;
   skill: string;
   mermaid_flowchart?: string | null;
+  report_ids: string[];
   created_at: string;
 }
 
