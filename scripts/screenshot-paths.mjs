@@ -10,5 +10,5 @@ export function screenshotPathCollisions(stories) {
   return [...storyIdsByPath]
     .filter(([, storyIds]) => storyIds.length > 1)
     .map(([path, storyIds]) => ({ path, storyIds }))
-    .sort((left, right) => left.path.localeCompare(right.path));
+    .toSorted((left, right) => left.path.localeCompare(right.path));
 }
