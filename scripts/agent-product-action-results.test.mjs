@@ -22,9 +22,13 @@ const assistantPageUrl = new URL(
 test("agent product action results use internal System, Run, and Evidence links", async () => {
   const [productCards, productModel, sidebar, assistantPage] =
     await Promise.all([
+      // eslint-disable-next-line security/detect-non-literal-fs-filename
       readFile(productCardsUrl, "utf8"),
+      // eslint-disable-next-line security/detect-non-literal-fs-filename
       readFile(productModelUrl, "utf8"),
+      // eslint-disable-next-line security/detect-non-literal-fs-filename
       readFile(sidebarUrl, "utf8"),
+      // eslint-disable-next-line security/detect-non-literal-fs-filename
       readFile(assistantPageUrl, "utf8"),
     ]);
 

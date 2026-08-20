@@ -4,10 +4,15 @@ import { join } from "node:path";
 import { test } from "vitest";
 
 const root = new URL("..", import.meta.url).pathname;
-const read = (path) => readFileSync(join(root, "src", path), "utf8");
+const read = (path) => {
+  // Paths are fixed repository-local fixtures.
+  // eslint-disable-next-line security/detect-non-literal-fs-filename
+  return readFileSync(join(root, "src", path), "utf8");
+};
 
 test("workspace selection uses the generated Auth Service Workspace contract", () => {
   assert.equal(
+    // eslint-disable-next-line security/detect-non-literal-fs-filename
     existsSync(join(root, "src/generated/auth-service.ts")),
     true,
     "the generated Auth Service contract should be checked in",
