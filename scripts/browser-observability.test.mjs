@@ -3,7 +3,11 @@ import { readFile } from "node:fs/promises";
 import { test } from "vitest";
 
 const root = new URL("..", import.meta.url);
-const read = (path) => readFile(new URL(path, root), "utf8");
+const read = (path) => {
+  // All paths are fixed repository-local fixtures.
+  // eslint-disable-next-line security/detect-non-literal-fs-filename
+  return readFile(new URL(path, root), "utf8");
+};
 
 test("browser telemetry is initialized before React renders", async () => {
   const [main, telemetry] = await Promise.all([
@@ -37,7 +41,7 @@ test("the production web server proxies browser OTLP trace requests", async () =
 });
 
 test("the browser telemetry configuration is documented", async () => {
-  const envExample = await read(".env.example");
+  const environmentExample = await read(".env.example");
 
-  assert.match(envExample, /VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT/);
+  assert.match(environmentExample, /VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT/);
 });
