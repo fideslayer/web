@@ -50,7 +50,6 @@ test("the availability probe reaches the CopilotKit base path without a redirect
 
 test("the browser forwards the MCP bearer token to runtime discovery and execution", async () => {
   // This is a fixed repository-local source file, not user-controlled input.
-  // eslint-disable-next-line security/detect-non-literal-fs-filename
   const [source, client] = await Promise.all([
     // eslint-disable-next-line security/detect-non-literal-fs-filename
     readFile(providerUrl, "utf8"),
