@@ -5,6 +5,8 @@ import { test } from "vitest";
 
 const root = new URL("..", import.meta.url).pathname;
 function read(path) {
+  // Paths are fixed repository-local fixtures.
+  // eslint-disable-next-line security/detect-non-literal-fs-filename
   return readFileSync(join(root, "src", path), "utf8");
 }
 
@@ -63,6 +65,8 @@ test("Flow creation is only available from a Workspace and System scoped route",
     "app/workspaces/[workspaceId]/systems/[systemId]/flow/new/page.tsx",
   );
   const flowForm = read("components/FlowForm/FlowForm.tsx");
+  // The main entrypoint is a fixed repository-local fixture.
+  // eslint-disable-next-line security/detect-non-literal-fs-filename
   const main = readFileSync(join(root, "src", "main.tsx"), "utf8");
 
   assert.match(
