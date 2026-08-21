@@ -45,7 +45,7 @@ export function FlowPage() {
   }
 
   if (flowQuery.isLoading) {
-    return <Text c="gray.7">{t("ui.flow.loading")}</Text>;
+    return <Text className="muted">{t("ui.flow.loading")}</Text>;
   }
   if (flowQuery.error || !flowQuery.data) {
     return (

@@ -82,7 +82,7 @@ export function WorkspaceReportForm({
         </Stack>
         <section className="workspace-report-template">
           <Title order={2}>{t("ui.workspaceReports.form.template")}</Title>
-          <Text c="gray.7">
+          <Text className="muted">
             {t("ui.workspaceReports.form.templateDescription")}
           </Text>
           <ReportTemplateEditor blocks={blocks} onChange={setBlocks} />
