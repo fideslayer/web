@@ -19,10 +19,14 @@ export function AgentRuntimeProvider({
   const [available, setAvailable] = useState(screenshotMode);
 
   useEffect(() => {
+    let isActive = true;
+
     if (screenshotMode) return;
     if (!token) {
       setAvailable(false);
-      return;
+      return () => {
+        isActive = false;
+      };
     }
 
     const controller = new AbortController();
@@ -35,13 +39,14 @@ export function AgentRuntimeProvider({
       token,
     })
       .then((isAvailable) => {
-        setAvailable(isAvailable);
+        if (isActive) setAvailable(isAvailable);
       })
       .finally(() => {
         globalThis.clearTimeout(timeout);
       });
 
     return () => {
+      isActive = false;
       controller.abort();
       globalThis.clearTimeout(timeout);
     };
