@@ -5,7 +5,8 @@
   --panel-raised: #171b22;
   --text: #e6e8ee;
   --muted: #9aa3b2;
-  --muted-dim: #6b7280;
+  /* WCAG 1.4.3 AA: 5.16:1 on --panel-raised, the lightest dark surface. */
+  --muted-dim: #858d9b;
   --border: #262a33;
   --control-bg: #2c313c;
   --hover-bg: #1a1e26;

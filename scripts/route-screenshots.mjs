@@ -14,6 +14,11 @@ const webRoot = resolve(dirname(scriptPath), "..");
 const runA11y = process.argv.includes("--a11y");
 const maxUnchangedScreenshotPixels = 50;
 
+// `src/theme.ts` defaults to the dark theme and only switches to light when the
+// user asks for it, so the dark theme is what most users actually see. Screenshot
+// baselines stay on the single light theme; the accessibility audit covers both.
+const auditedColorSchemes = runA11y ? ["dark", "light"] : ["light"];
+
 const routes = [
   { path: "/", output: "src/app/screenshots/home.png" },
   {
@@ -457,131 +462,143 @@ async function main() {
       args: ["--disable-gpu", "--force-color-profile=srgb"],
       timeout: 30_000,
     });
-    const context = await browser.newContext({
-      colorScheme: "light",
-      deviceScaleFactor: 1,
-      locale: "en-US",
-      reducedMotion: "reduce",
-      timezoneId: "UTC",
-      viewport: { width: 1440, height: 1000 },
-    });
-    const page = await context.newPage();
-    await page.clock.setFixedTime(new Date("2026-01-01T10:00:00.000Z"));
-    await page.addInitScript(() => {
-      localStorage.setItem(
-        "fideslayer.user.systems",
-        JSON.stringify([{ id: "demo-system", name: "demo-system" }]),
-      );
-      localStorage.setItem(
-        "fideslayer.environment.prompts",
-        JSON.stringify({
-          staging: {
-            initial_prompt:
-              "Open the checkout page and complete a test purchase.",
-            site_url: "https://staging.example.test",
-            system_name: "demo-system",
-          },
-        }),
-      );
-    });
-    // The Vite proxy forwards to the deterministic local mock servers above.
-
-    for (const route of routes) {
-      const outputPath = join(webRoot, route.output);
-      if (!runA11y) {
-        mkdirSync(dirname(outputPath), { recursive: true });
-        console.log(`capturing ${route.path} -> ${route.output}`);
-      }
-      await page.goto(`${baseUrl}${route.path}`, {
-        waitUntil: "networkidle",
-        timeout: 60_000,
+    for (const colorScheme of auditedColorSchemes) {
+      const context = await browser.newContext({
+        colorScheme,
+        deviceScaleFactor: 1,
+        locale: "en-US",
+        reducedMotion: "reduce",
+        timezoneId: "UTC",
+        viewport: { width: 1440, height: 1000 },
       });
-      await page.evaluate(async () => document.fonts.ready);
-      await page.addStyleTag({
-        content:
-          "*, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important; }",
-      });
-      await page.addStyleTag({
-        content: "cpk-web-inspector { display: none !important; }",
-      });
-      // Let initial React effects and their mocked API reads settle before capture.
-      await page.waitForTimeout(1_500);
-      const bodyText = await page.locator("body").innerText();
-      if (
-        bodyText.includes("Failed to fetch") ||
-        bodyText.includes("Cannot read properties")
-      ) {
-        throw new Error(
-          `route ${route.path} rendered an error: ${bodyText.slice(0, 300)}`,
+      const page = await context.newPage();
+      await page.clock.setFixedTime(new Date("2026-01-01T10:00:00.000Z"));
+      await page.addInitScript(() => {
+        localStorage.setItem(
+          "fideslayer.user.systems",
+          JSON.stringify([{ id: "demo-system", name: "demo-system" }]),
         );
-      }
-      if (runA11y) {
-        const accessibilityResults = await new AxeBuilder({ page })
-          .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-          .analyze();
-        if (accessibilityResults.violations.length > 0) {
+        localStorage.setItem(
+          "fideslayer.environment.prompts",
+          JSON.stringify({
+            staging: {
+              initial_prompt:
+                "Open the checkout page and complete a test purchase.",
+              site_url: "https://staging.example.test",
+              system_name: "demo-system",
+            },
+          }),
+        );
+      });
+      // The Vite proxy forwards to the deterministic local mock servers above.
+
+      for (const route of routes) {
+        const outputPath = join(webRoot, route.output);
+        if (!runA11y) {
+          mkdirSync(dirname(outputPath), { recursive: true });
+          console.log(`capturing ${route.path} -> ${route.output}`);
+        }
+        await page.goto(`${baseUrl}${route.path}`, {
+          waitUntil: "networkidle",
+          timeout: 60_000,
+        });
+        await page.evaluate(async () => document.fonts.ready);
+        await page.addStyleTag({
+          content:
+            "*, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important; }",
+        });
+        await page.addStyleTag({
+          content: "cpk-web-inspector { display: none !important; }",
+        });
+        // Let initial React effects and their mocked API reads settle before capture.
+        await page.waitForTimeout(1_500);
+        const bodyText = await page.locator("body").innerText();
+        if (
+          bodyText.includes("Failed to fetch") ||
+          bodyText.includes("Cannot read properties")
+        ) {
           throw new Error(
-            `${route.path} has WCAG violations:\n${JSON.stringify(accessibilityResults.violations, null, 2)}`,
+            `route ${route.path} rendered an error: ${bodyText.slice(0, 300)}`,
           );
         }
-      }
-      if (runA11y) {
-        const activeControls = [];
-        await page.evaluate(() => document.activeElement?.blur());
-        for (let index = 0; index < 16; index += 1) {
-          await page.keyboard.press("Tab");
-          const control = await page.evaluate(() => {
-            const element = document.activeElement;
-            if (!(element instanceof HTMLElement) || element === document.body)
-              return null;
-            const rect = element.getBoundingClientRect();
-            const style = getComputedStyle(element);
-            const focusSurface = element.matches(
-              ".mantine-SegmentedControl-input",
-            )
-              ? element.parentElement?.getBoundingClientRect()
-              : rect;
-            const visuallyRepresented =
-              focusSurface && focusSurface.width > 0 && focusSurface.height > 0;
-            return {
-              visible:
-                (rect.width > 0 &&
-                  rect.height > 0 &&
-                  style.visibility !== "hidden" &&
-                  style.display !== "none") ||
-                Boolean(visuallyRepresented),
-              inViewport: rect.bottom >= 0 && rect.top <= window.innerHeight,
-              tag: element.tagName,
-              className: element.className,
-              label:
-                element.getAttribute("aria-label") ??
-                element.textContent?.trim().slice(0, 80),
-              rect: {
-                top: rect.top,
-                bottom: rect.bottom,
-                width: rect.width,
-                height: rect.height,
-              },
-            };
-          });
-          if (control) {
-            if (!control.visible || !control.inViewport) {
-              throw new Error(
-                `${route.path} moved keyboard focus to a non-visible control: ${JSON.stringify(control)}`,
-              );
-            }
-            activeControls.push(control);
+        if (runA11y) {
+          const accessibilityResults = await new AxeBuilder({ page })
+            .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+            .analyze();
+          if (accessibilityResults.violations.length > 0) {
+            throw new Error(
+              `${route.path} (${colorScheme} theme) has WCAG violations:\n${JSON.stringify(accessibilityResults.violations, null, 2)}`,
+            );
           }
         }
-        if (activeControls.length === 0)
-          throw new Error(`${route.path} has no keyboard-focusable controls`);
+        if (runA11y) {
+          const activeControls = [];
+          await page.evaluate(() => document.activeElement?.blur());
+          for (let index = 0; index < 16; index += 1) {
+            await page.keyboard.press("Tab");
+            const control = await page.evaluate(() => {
+              const element = document.activeElement;
+              if (
+                !(element instanceof HTMLElement) ||
+                element === document.body
+              )
+                return null;
+              const rect = element.getBoundingClientRect();
+              const style = getComputedStyle(element);
+              const focusSurface = element.matches(
+                ".mantine-SegmentedControl-input",
+              )
+                ? element.parentElement?.getBoundingClientRect()
+                : rect;
+              const visuallyRepresented =
+                focusSurface &&
+                focusSurface.width > 0 &&
+                focusSurface.height > 0;
+              return {
+                visible:
+                  (rect.width > 0 &&
+                    rect.height > 0 &&
+                    style.visibility !== "hidden" &&
+                    style.display !== "none") ||
+                  Boolean(visuallyRepresented),
+                inViewport: rect.bottom >= 0 && rect.top <= window.innerHeight,
+                tag: element.tagName,
+                className: element.className,
+                label:
+                  element.getAttribute("aria-label") ??
+                  element.textContent?.trim().slice(0, 80),
+                rect: {
+                  top: rect.top,
+                  bottom: rect.bottom,
+                  width: rect.width,
+                  height: rect.height,
+                },
+              };
+            });
+            if (control) {
+              if (!control.visible || !control.inViewport) {
+                throw new Error(
+                  `${route.path} (${colorScheme} theme) moved keyboard focus to a non-visible control: ${JSON.stringify(control)}`,
+                );
+              }
+              activeControls.push(control);
+            }
+          }
+          if (activeControls.length === 0)
+            throw new Error(
+              `${route.path} (${colorScheme} theme) has no keyboard-focusable controls`,
+            );
+        }
+        if (!runA11y) {
+          await waitForVisualStability(page, outputPath, { fullPage: true });
+          const header = readFileSync(outputPath)
+            .subarray(0, 8)
+            .toString("hex");
+          if (header !== "89504e470d0a1a0a")
+            throw new Error(`${route.output} is not a PNG`);
+        }
       }
-      if (!runA11y) {
-        await waitForVisualStability(page, outputPath, { fullPage: true });
-        const header = readFileSync(outputPath).subarray(0, 8).toString("hex");
-        if (header !== "89504e470d0a1a0a")
-          throw new Error(`${route.output} is not a PNG`);
-      }
+      await context.close();
     }
   } finally {
     try {
@@ -595,7 +612,7 @@ async function main() {
   }
   console.log(
     runA11y
-      ? `validated ${routes.length} routes with axe`
+      ? `validated ${routes.length} routes with axe in the ${auditedColorSchemes.join(" and ")} themes`
       : `generated ${routes.length} route screenshots`,
   );
 }

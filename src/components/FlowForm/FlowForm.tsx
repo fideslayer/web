@@ -105,7 +105,9 @@ export function FlowForm({
           onChange={setReportIds}
         />
         {systemRecords.length === 0 ? (
-          <Text c="gray.7">{t("ui.systemsOverview.emptyDescription")}</Text>
+          <Text className="muted">
+            {t("ui.systemsOverview.emptyDescription")}
+          </Text>
         ) : null}
         {error ? (
           <Alert color="red" role="alert">

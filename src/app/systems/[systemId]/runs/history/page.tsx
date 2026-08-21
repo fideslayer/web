@@ -49,7 +49,7 @@ export function SystemRunHistoryPage() {
         <Title id="system-run-history-title" order={2}>
           {t("ui.system.runHistory")}
         </Title>
-        <Text c="gray.7">{t("ui.system.runHistoryDescription")}</Text>
+        <Text className="muted">{t("ui.system.runHistoryDescription")}</Text>
         <Anchor component={Link} to={runsPath} w="fit-content">
           {t("ui.system.backToRuns")}
         </Anchor>
@@ -75,7 +75,7 @@ export function SystemRunHistoryPage() {
               {flows.find((flow) => flow.id === run.flow_id)?.name ??
                 run.flow_id}
             </Title>
-            <Text c="gray.7" size="sm">
+            <Text className="muted" size="sm">
               {new Date(run.created_at).toLocaleString()}
             </Text>
             <Anchor

@@ -54,7 +54,9 @@ export function FlowSystemStep({
           onChange={(value) => setSystemId(value ?? "")}
         />
         {systemRecords.length === 0 ? (
-          <Text c="gray.7">{t("ui.systemsOverview.emptyDescription")}</Text>
+          <Text className="muted">
+            {t("ui.systemsOverview.emptyDescription")}
+          </Text>
         ) : null}
         <FidesButton disabled={systemRecords.length === 0} type="submit">
           {t("wf.setup.continue")}
