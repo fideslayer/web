@@ -77,15 +77,15 @@ export function PlanImportView({
         <div className="plan-import-grid">
           <PlanImportSection
             entries={plan.systems}
-            title="ui.workspaceImport.systems"
+            title={t("ui.workspaceImport.systems")}
           />
           <PlanImportSection
             entries={plan.flows}
-            title="ui.workspaceImport.flows"
+            title={t("ui.workspaceImport.flows")}
           />
           <PlanImportSection
             entries={plan.environments}
-            title="ui.workspaceImport.environments"
+            title={t("ui.workspaceImport.environments")}
           />
         </div>
         <Group justify="flex-end">
