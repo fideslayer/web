@@ -25,7 +25,7 @@ const HelpTrigger = forwardRef<
   <button
     {...props}
     ref={ref}
-    aria-label={`Help: ${label}`}
+    aria-label={label}
     className="setup-help-trigger"
     type="button"
   >

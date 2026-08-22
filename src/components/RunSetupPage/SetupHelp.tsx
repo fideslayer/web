@@ -13,7 +13,7 @@ export function SetupHelp({ children, label }: SetupHelpProps) {
     <span className="setup-help">
       <button
         aria-describedby={tooltipId}
-        aria-label={`Help: ${label}`}
+        aria-label={label}
         className="setup-help-trigger"
         type="button"
       >
