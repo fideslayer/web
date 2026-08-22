@@ -262,3 +262,29 @@ test("agent, onboarding, and run setup labels use translated copy", () => {
     "run setup translations should include the other systems label",
   );
 });
+
+test("workspace import section headings render translated labels", () => {
+  const view = read("components/PlanImportView/PlanImportView.tsx");
+  const section = read("components/PlanImportView/PlanImportSection.tsx");
+
+  assert.match(
+    view,
+    /title=\{t\("ui\.workspaceImport\.systems"\)\}/,
+    "system import heading should be translated before rendering",
+  );
+  assert.match(
+    view,
+    /title=\{t\("ui\.workspaceImport\.flows"\)\}/,
+    "flow import heading should be translated before rendering",
+  );
+  assert.match(
+    view,
+    /title=\{t\("ui\.workspaceImport\.environments"\)\}/,
+    "environment import heading should be translated before rendering",
+  );
+  assert.match(
+    section,
+    /<h3>\{title\}<\/h3>/,
+    "import sections should render the translated heading",
+  );
+});

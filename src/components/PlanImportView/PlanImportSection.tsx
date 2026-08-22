@@ -41,13 +41,13 @@ export function PlanImportSection({
   title,
 }: {
   entries: PlanEntry[];
-  title: TranslationKey;
+  title: string;
 }) {
   const { t } = useTranslation();
   return (
     <section className="plan-import-section">
       <div className="plan-import-section__heading">
-        <h3>{t(title)}</h3>
+        <h3>{title}</h3>
         <Badge color="gray" variant="light">
           {entries.length}
         </Badge>
