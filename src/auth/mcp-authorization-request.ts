@@ -8,6 +8,15 @@ export const PASSTHROUGH_SCOPES = new Set([
   "email",
   "offline_access",
 ]);
+export type SupportedScope = "fideslayer:read" | "fideslayer:write";
+const SUPPORTED_SCOPES = new Set<string>([
+  "fideslayer:read",
+  "fideslayer:write",
+]);
+
+export function isSupportedScope(scope: string): scope is SupportedScope {
+  return SUPPORTED_SCOPES.has(scope);
+}
 
 export type AuthorizationRequest = {
   clientId: string;

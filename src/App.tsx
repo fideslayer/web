@@ -8,6 +8,7 @@ import { AuthenticatedApp } from "./auth/AuthenticatedApp";
 import { WorkspaceContextProvider } from "./auth/workspace-context";
 import { AuthScreen } from "./auth/AuthScreen";
 import { McpAuthorizationPage } from "./auth/McpAuthorizationPage";
+import { isMcpAuthorizationPath } from "./auth/mcp-authorization-path";
 import { restoreAuthRedirectPath } from "./auth/auth-redirect";
 import {
   auth0Config,
@@ -22,10 +23,7 @@ const LazyAgentRuntimeProvider = lazy(async () => {
 });
 
 export default function App() {
-  if (
-    // screenshot-policy: nonvisual-navigation-rewire
-    globalThis.location.pathname === "/oauth/mcp/authorize"
-  ) {
+  if (isMcpAuthorizationPath()) {
     return <McpAuthorizationPage />; // screenshot-policy: nonvisual-navigation-rewire
   }
 

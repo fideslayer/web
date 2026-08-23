@@ -8,6 +8,7 @@ import {
   readAuthorizationRequest,
   redirectWithError,
   REQUIRED_SCOPES,
+  isSupportedScope,
 } from "./mcp-authorization-request";
 import "./mcp-authorization-page.css";
 
@@ -28,10 +29,7 @@ export function McpAuthorizationPage() {
   }
 
   const unknownScopes = request.requestedScopes.filter(
-    (scope) =>
-      !REQUIRED_SCOPES.includes(scope as (typeof REQUIRED_SCOPES)[number]) &&
-      !OPTIONAL_SCOPES.includes(scope as (typeof OPTIONAL_SCOPES)[number]) &&
-      !PASSTHROUGH_SCOPES.has(scope),
+    (scope) => !isSupportedScope(scope) && !PASSTHROUGH_SCOPES.has(scope),
   );
 
   return (
