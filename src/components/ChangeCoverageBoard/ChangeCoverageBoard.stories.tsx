@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MemoryRouter } from "react-router-dom";
 import { flows, runs } from "../../stories/sampleData";
 import type { Flow, Run } from "../../api";
+import "../ReleaseReview/coverage.css";
 import { ChangeCoverageBoard } from "./ChangeCoverageBoard";
 
 const meta = {
@@ -77,4 +78,8 @@ export const NeedsRun: Story = {
     onOpenRun: () => undefined,
     onStartRun: () => undefined,
   },
+};
+
+export const ReleaseReviewStyleIsolation: Story = {
+  args: MixedCoverage.args,
 };

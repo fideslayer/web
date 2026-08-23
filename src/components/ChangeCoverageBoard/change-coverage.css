@@ -1,24 +1,99 @@
-.coverage-board,
-.coverage-empty { display: grid; gap: 14px; max-width: 1040px; }
-.coverage-heading h2 { color: var(--text); font-size: 28px; letter-spacing: normal; margin: 0; text-transform: none; }
-.coverage-summary { display: flex; flex-wrap: wrap; gap: 8px; }
-.coverage-summary span { background: var(--panel); border: 1px solid var(--border); border-radius: 999px; color: var(--muted); font-size: 12px; padding: 7px 10px; }
-.coverage-summary strong { color: var(--text); }
-.coverage-list { display: grid; gap: 10px; list-style: none; margin: 0; padding: 0; }
-.coverage-row { align-items: start; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr) minmax(240px, 360px) auto; padding: 14px; }
-.coverage-row.ready_for_decision,
-.coverage-row.accepted { border-color: var(--success-border); }
-.coverage-row.blocked,
-.coverage-row.stale { border-color: var(--warning-border); }
-.coverage-state { border-radius: 999px; display: inline-flex; font-size: 11px; font-weight: 700; margin-bottom: 6px; padding: 4px 9px; text-transform: uppercase; }
-.coverage-state.ready_for_decision,
-.coverage-state.accepted { background: var(--success-bg); color: var(--success-text); }
-.coverage-state.running { background: var(--running-bg); color: var(--link); }
-.coverage-state.blocked,
-.coverage-state.stale { background: var(--warning-bg); color: var(--warning-text); }
-.coverage-state.needs_run { background: var(--control-bg); color: var(--status-neutral-text); }
-.coverage-row-main p { color: var(--muted); margin: 4px 0 0; }
-.coverage-detail { display: grid; gap: 4px 10px; grid-template-columns: 96px minmax(0, 1fr); margin: 0; }
-.coverage-detail dt { color: var(--muted); }
-.coverage-detail dd { margin: 0; overflow-wrap: anywhere; }
-@media (max-width: 900px) { .coverage-row { grid-template-columns: 1fr; } }
+.change-coverage-board,
+.change-coverage-empty {
+  display: grid;
+  gap: 0.875rem;
+  max-width: 65rem;
+}
+.change-coverage-heading h2 {
+  color: var(--text);
+  font-size: 1.75rem;
+  letter-spacing: normal;
+  margin: 0;
+  text-transform: none;
+}
+.change-coverage-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.change-coverage-summary span {
+  background: var(--panel);
+  border: 0.0625rem solid var(--border);
+  border-radius: 62.4375rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  padding: 0.4375rem 0.625rem;
+}
+.change-coverage-summary strong {
+  color: var(--text);
+}
+.change-coverage-list {
+  display: grid;
+  gap: 0.625rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.change-coverage-row {
+  align-items: start;
+  background: var(--panel);
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.75rem;
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 22.5rem) auto;
+  padding: 0.875rem;
+}
+.change-coverage-row:is(.ready_for_decision, .accepted) {
+  border-color: var(--success-border);
+}
+.change-coverage-row:is(.blocked, .stale) {
+  border-color: var(--warning-border);
+}
+.change-coverage-state {
+  border-radius: 62.4375rem;
+  display: inline-flex;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  margin-bottom: 0.375rem;
+  padding: 0.25rem 0.5625rem;
+  text-transform: uppercase;
+}
+.change-coverage-state:is(.ready_for_decision, .accepted) {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+.change-coverage-state.running {
+  background: var(--running-bg);
+  color: var(--link);
+}
+.change-coverage-state:is(.blocked, .stale) {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+.change-coverage-state.needs_run {
+  background: var(--control-bg);
+  color: var(--status-neutral-text);
+}
+.change-coverage-row-main p {
+  color: var(--muted);
+  margin: 0.25rem 0 0;
+}
+.change-coverage-detail {
+  display: grid;
+  gap: 0.25rem 0.625rem;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  margin: 0;
+}
+.change-coverage-detail dt {
+  color: var(--muted);
+}
+.change-coverage-detail dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 56.25rem) {
+  .change-coverage-row {
+    grid-template-columns: 1fr;
+  }
+}

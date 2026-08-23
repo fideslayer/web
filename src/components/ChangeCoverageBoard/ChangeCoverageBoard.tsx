@@ -20,7 +20,7 @@ export function ChangeCoverageBoard({
   const rows = deriveCoverageRows(flows, runs);
   if (rows.length === 0) {
     return (
-      <section className="coverage-empty">
+      <section className="change-coverage-empty">
         <h2>{t("ui.coverage.emptyTitle")}</h2>
         <p>{t("ui.coverage.emptyDescription")}</p>
       </section>
@@ -28,13 +28,13 @@ export function ChangeCoverageBoard({
   }
 
   return (
-    <section className="coverage-board">
-      <div className="coverage-heading">
+    <section className="change-coverage-board">
+      <div className="change-coverage-heading">
         <p className="eyebrow">{t("ui.coverage.eyebrow")}</p>
         <h2>{t("ui.coverage.title")}</h2>
       </div>
       <ReleaseCoverageSummary rows={rows} />
-      <ul className="coverage-list">
+      <ul className="change-coverage-list">
         {rows.map((row) => (
           <ChangeCoverageRowItem
             key={row.flow.id}
