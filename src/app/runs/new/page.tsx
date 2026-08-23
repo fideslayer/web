@@ -13,8 +13,8 @@ export function NewRunPage() {
   const reports = reportsQuery.data ?? [];
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
-  const reportId = searchParams.get("report");
+  const [searchParameters] = useSearchParams();
+  const reportId = searchParameters.get("report");
   const initialReportIds =
     reportId && reports.some((report) => report.id === reportId)
       ? [reportId]
@@ -31,7 +31,9 @@ export function NewRunPage() {
         existingFlows={flows}
         existingReports={reports}
         initialReportIds={initialReportIds}
-        onStarted={() => navigate(APP_PATHS.releaseReview)}
+        onStarted={async () => {
+          await navigate(APP_PATHS.releaseReview);
+        }}
       />
     </section>
   );
