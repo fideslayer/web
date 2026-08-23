@@ -24,7 +24,8 @@ COPY package.json pnpm-lock.yaml ./
 COPY . ./
 RUN pnpm install --frozen-lockfile && pnpm build
 
-FROM nginx:1.27-alpine
+# Track the maintained NGINX mainline Alpine image for operating-system security fixes.
+FROM nginx:mainline-alpine
 ARG VITE_AUTH0_DOMAIN
 ENV MCP_AUTH0_DOMAIN=${VITE_AUTH0_DOMAIN}
 # The official entrypoint renders templates with the container environment,
