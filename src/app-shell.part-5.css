@@ -36,6 +36,10 @@
   background: transparent;
   text-decoration: underline;
 }
+.auth-link-button:focus-visible {
+  outline: 0.125rem solid var(--link);
+  outline-offset: 0.125rem;
+}
 .auth-status {
   background: var(--active-bg);
   border: 1px solid var(--border);
