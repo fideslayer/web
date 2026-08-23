@@ -54,6 +54,9 @@ export function useApiTokenProvider(
         setRegistryAccessTokenProvider(provider);
         setState({ error: null, isReady: Boolean(token) });
       } catch (error_) {
+        setAccessTokenProvider(null);
+        setAuthServiceAccessTokenProvider(null);
+        setRegistryAccessTokenProvider(null);
         void reportAuth0TokenFailure(auth0TokenFailureDiagnostic(error_));
         if (cancelled) return;
         setState({
