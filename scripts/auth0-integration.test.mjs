@@ -98,10 +98,15 @@ test("Auth0 owns the persisted browser session and token refresh", async () => {
     /const token = await getAccessTokenSilently\(\s*accessTokenOptions\(auth0Config\?\.audience\),\s*\)/,
     "authenticated routes must acquire an API-audience token before becoming ready",
   );
-  assert.ok(
-    apiTokenProvider.indexOf("const token = await getAccessTokenSilently") <
-      apiTokenProvider.indexOf("isReady: Boolean(token)"),
-    "API readiness must follow successful API token acquisition",
+  assert.match(
+    apiTokenProvider,
+    /authTokenAcquisitionSucceeded\(\)/,
+    "API readiness must be recorded in Redux after successful API token acquisition",
+  );
+  assert.match(
+    apiTokenProvider,
+    /authTokenAcquisitionFailed\(/,
+    "API token failures must be recorded in Redux for recovery",
   );
 });
 

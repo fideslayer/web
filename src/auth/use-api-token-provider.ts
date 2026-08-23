@@ -1,13 +1,24 @@
-import { useEffect, useState } from "react";
+import { useAppDispatch, useAppSelector } from "../app/hooks";
+import {
+  authRuntimeReset,
+  authTokenAcquisitionFailed,
+  authTokenAcquisitionStarted,
+  authTokenAcquisitionSucceeded,
+} from "../features/auth/auth-slice";
+import {
+  selectAuthTokenError,
+  selectAuthTokenReady,
+} from "../features/auth/auth-selectors";
+import { useEffect } from "react";
 import { setAccessTokenProvider } from "../api";
 import { setAuthServiceAccessTokenProvider } from "../generated/auth-service-client";
 import { setRegistryAccessTokenProvider } from "../generated/registry-client";
-import { accessTokenOptions } from "./access-token-options/access-token-options";
 import {
   auth0TokenFailureDiagnostic,
   reportAuth0TokenFailure,
 } from "./auth0-token-diagnostics";
 import { auth0Config } from "./authConfig";
+import { accessTokenOptions } from "./access-token-options/access-token-options";
 
 type GetAccessTokenSilently = (
   options?: ReturnType<typeof accessTokenOptions>,
@@ -22,57 +33,65 @@ export function useApiTokenProvider(
   isAuthenticated: boolean,
   getAccessTokenSilently: GetAccessTokenSilently,
 ): ApiTokenState {
-  const [state, setState] = useState<ApiTokenState>({
-    error: null,
-    isReady: false,
-  });
+  const dispatch = useAppDispatch();
+  const error = useAppSelector(selectAuthTokenError);
+  const isReady = useAppSelector(selectAuthTokenReady);
 
   useEffect(() => {
     let cancelled = false;
 
     if (!isAuthenticated) {
-      setState({ error: null, isReady: false });
       setAccessTokenProvider(null);
       setAuthServiceAccessTokenProvider(null);
       setRegistryAccessTokenProvider(null);
+      dispatch(authRuntimeReset());
       return;
     }
 
-    setState({ error: null, isReady: false });
-    const provider = async () =>
+    dispatch(authTokenAcquisitionStarted());
+    const provider = async (): Promise<string> =>
       getAccessTokenSilently(accessTokenOptions(auth0Config?.audience));
 
-    void (async () => {
+    void (async (): Promise<void> => {
       try {
         const token = await getAccessTokenSilently(
           accessTokenOptions(auth0Config?.audience),
         );
         if (cancelled) return;
+        if (!token) {
+          setAccessTokenProvider(null);
+          setAuthServiceAccessTokenProvider(null);
+          setRegistryAccessTokenProvider(null);
+          dispatch(
+            authTokenAcquisitionFailed("Unable to acquire an API access token."),
+          );
+          return;
+        }
 
         setAccessTokenProvider(provider);
         setAuthServiceAccessTokenProvider(provider);
         setRegistryAccessTokenProvider(provider);
-        setState({ error: null, isReady: Boolean(token) });
+        dispatch(authTokenAcquisitionSucceeded());
       } catch (error_) {
         setAccessTokenProvider(null);
         setAuthServiceAccessTokenProvider(null);
         setRegistryAccessTokenProvider(null);
         void reportAuth0TokenFailure(auth0TokenFailureDiagnostic(error_));
         if (cancelled) return;
-        setState({
-          error:
+        dispatch(
+          authTokenAcquisitionFailed(
             error_ instanceof Error
               ? error_.message
               : "Unable to acquire an API access token.",
-          isReady: false,
-        });
+          ),
+        );
       }
     })();
 
-    return () => {
+    return (): void => {
       cancelled = true;
     };
-  }, [getAccessTokenSilently, isAuthenticated]);
+  }, [dispatch, getAccessTokenSilently, isAuthenticated]);
 
-  return state;
+  return { error, isReady };
 }
