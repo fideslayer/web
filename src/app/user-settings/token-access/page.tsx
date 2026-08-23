@@ -4,7 +4,7 @@ import { useTranslation } from "../../../i18n";
 import {
   useTokenAttributeProfileQuery,
   useUpdateTokenAttributeProfileMutation,
-} from "../../queries/tokenAttributeProfile";
+} from "../../queries/token-attribute-profile";
 import "../../../components/SettingsPage/settings-page.css";
 import { CapabilityProfileCard } from "./capability-profile-card";
 
@@ -12,16 +12,17 @@ export function TokenAccessPage() {
   const { t } = useTranslation();
   const profileQuery = useTokenAttributeProfileQuery();
   const updateProfile = useUpdateTokenAttributeProfileMutation();
-  const [confirmedProfile, setConfirmedProfile] = useState(profileQuery.data);
+  const [confirmedProfile, setConfirmedProfile] =
+    useState<TokenAttributeProfile | null>(null);
 
   useEffect(() => {
-    setConfirmedProfile(profileQuery.data);
+    setConfirmedProfile(profileQuery.data ?? null);
   }, [profileQuery.data]);
 
   if (profileQuery.isPending) {
     return <p className="muted">{t("ui.tokenAccess.loading")}</p>;
   }
-  if (profileQuery.isError || !profileQuery.data || !confirmedProfile) {
+  if (profileQuery.isError || !confirmedProfile) {
     return (
       <section className="settings-page" aria-labelledby="token-access-title">
         <h2 id="token-access-title">{t("ui.tokenAccess.title")}</h2>
