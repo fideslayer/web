@@ -1,9 +1,11 @@
 import { configureStore } from "@reduxjs/toolkit";
+import { authRuntimeReducer } from "../features/auth/auth-slice";
 import { agentReducer } from "../features/agent/agent-slice";
 
 export const store = configureStore({
   reducer: {
     agent: agentReducer,
+    authRuntime: authRuntimeReducer,
   },
 });
 

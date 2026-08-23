@@ -1,10 +1,15 @@
 import { useAuth0 } from "@auth0/auth0-react";
-import { lazy, Suspense, useCallback, useEffect, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect } from "react";
 import { RouterProvider } from "react-router-dom";
 import { router } from "../app/router";
 import { useAppDispatch, useAppSelector } from "../app/hooks";
 import { selectAgentReconnectRequestId } from "../features/agent/agent-selectors";
 import { agentDisconnected } from "../features/agent/agent-slice";
+import { selectAuthRequiresSignIn } from "../features/auth/auth-selectors";
+import {
+  authRuntimeReset,
+  authSignInRequired,
+} from "../features/auth/auth-slice";
 import { queryClient } from "../app/queryClient";
 import { useDeleteAccountMutation } from "../app/queries/account";
 import { setAccessTokenProvider } from "../api";
@@ -44,8 +49,8 @@ export function AuthenticatedApp() {
   const deleteAccount = useDeleteAccountMutation();
   const dispatch = useAppDispatch();
   const reconnectRequestId = useAppSelector(selectAgentReconnectRequestId);
+  const requiresSignIn = useAppSelector(selectAuthRequiresSignIn);
   const isAuthCallback = isAuthCallbackPath();
-  const [requiresSignIn, setRequiresSignIn] = useState(false);
   const signInReturnTo = `${globalThis.location.pathname}${globalThis.location.search}${globalThis.location.hash}`;
   const { error: agentTokenError, token: agentToken } =
     useRefreshingAccessToken(
@@ -72,6 +77,7 @@ export function AuthenticatedApp() {
 
   const handleAuthReset = useCallback(() => {
     dispatch(agentDisconnected());
+    dispatch(authRuntimeReset());
     setAccessTokenProvider(null);
     setAuthServiceAccessTokenProvider(null);
     setRegistryAccessTokenProvider(null);
@@ -86,16 +92,17 @@ export function AuthenticatedApp() {
     setAuthServiceAccessTokenProvider(null);
     setRegistryAccessTokenProvider(null);
     queryClient.clear();
-    setRequiresSignIn(true);
-  }, []);
+    dispatch(authSignInRequired());
+  }, [dispatch]);
 
   const handleDeleteAccount = useCallback(async () => {
     await deleteAccount.mutateAsync();
+    dispatch(authRuntimeReset());
     setAccessTokenProvider(null);
     setAuthServiceAccessTokenProvider(null);
     setRegistryAccessTokenProvider(null);
     await logout({ logoutParams: { returnTo: globalThis.location.origin } });
-  }, [deleteAccount, logout]);
+  }, [deleteAccount, dispatch, logout]);
   if (isLoading) {
     if (isAuthCallback) return <AuthCallbackStatus />;
     return (
