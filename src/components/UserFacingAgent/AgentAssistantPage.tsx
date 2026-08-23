@@ -11,7 +11,8 @@ import {
 import "@copilotkit/react-core/v2/styles.css";
 import { screenshotMode } from "../../env";
 import { useTranslation } from "../../i18n";
-import { useAgentRuntimeAvailable } from "../../agent/agentRuntimeAvailability";
+import { useAppSelector } from "../../app/hooks";
+import { selectAgentRuntimeAvailable } from "../../features/agent/agent-selectors";
 import { AgentProductActionResults } from "./AgentProductActionResults";
 import { AgentScreenshotFixture } from "./AgentScreenshotFixture";
 import "./agent-surface.css";
@@ -19,7 +20,7 @@ import "./agent-surface.css";
 type ChatViewProps = ComponentProps<typeof CopilotChatView>;
 
 export function AgentAssistantPage() {
-  const agentRuntimeAvailable = useAgentRuntimeAvailable();
+  const agentRuntimeAvailable = useAppSelector(selectAgentRuntimeAvailable);
 
   if (!agentRuntimeAvailable) return null;
   if (screenshotMode) return <AgentAssistantScreenshotPage />;

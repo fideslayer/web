@@ -8,7 +8,14 @@ import {
   type ReactNode,
 } from "react";
 import { Group, Panel, Separator } from "react-resizable-panels";
-import { useAgentRuntimeState } from "./agentRuntimeAvailability";
+import { useAppDispatch, useAppSelector } from "../app/hooks";
+import {
+  agentReconnectRequested,
+} from "../features/agent/agent-slice";
+import {
+  selectAgentNeedsAttention,
+  selectAgentRuntimeAvailable,
+} from "../features/agent/agent-selectors";
 const LazyUserFacingAgent = lazy(async () => {
   const module = await import("../components/UserFacingAgent");
   return { default: module.UserFacingAgent };
@@ -41,11 +48,9 @@ export function ResizableAgentSidebar({
   children,
   onOpenAssistant,
 }: ResizableAgentSidebarProps) {
-  const {
-    available: agentRuntimeAvailable,
-    onReconnect,
-    tokenError,
-  } = useAgentRuntimeState();
+  const dispatch = useAppDispatch();
+  const agentRuntimeAvailable = useAppSelector(selectAgentRuntimeAvailable);
+  const tokenError = useAppSelector(selectAgentNeedsAttention);
   const isMobile = useIsMobileViewport();
 
   if (!agentRuntimeAvailable && !tokenError) return <>{children}</>;
@@ -63,7 +68,9 @@ export function ResizableAgentSidebar({
           style={panelStyle}
         >
           <aside className="agent-sidebar">
-            <AgentRuntimeUnavailable onReconnect={onReconnect} />
+            <AgentRuntimeUnavailable
+              onReconnect={() => dispatch(agentReconnectRequested())}
+            />
           </aside>
         </Panel>
         <Separator

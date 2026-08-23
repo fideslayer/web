@@ -28,7 +28,6 @@ export default function App() {
         <WorkspaceContextProvider fallbackWorkspaceIds={["development"]}>
           {/* screenshot-policy: nonvisual-query-rewire */}
           <LazyAgentRuntimeProvider
-            onReconnect={() => {}}
             token="dev-ui-token"
             tokenError={null}
           >
