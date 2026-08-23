@@ -24,6 +24,11 @@ import { clientAuthEvent } from "./auth0-client-diagnostic-event";
 
 const diagnosticEndpoint = "/api/v1/client-auth/diagnostics";
 const maxDiagnosticTextLength = 512;
+const suppressedFailureKeys = new Set<string>();
+
+export function clearAuth0TokenFailureSuppression(): void {
+  suppressedFailureKeys.clear();
+}
 
 export function auth0TokenFailureDiagnostic(
   error: unknown,
@@ -54,13 +59,24 @@ export function auth0TokenFailureDiagnostic(
 export async function reportAuth0TokenFailure(
   diagnostic: Auth0TokenFailureDiagnostic,
 ): Promise<void> {
+  const auth0Domain = auth0Config?.domain ?? "unknown.invalid";
+  const event = clientAuthEvent(diagnostic, auth0Domain);
+  const suppressionKey = `${auth0Domain}:${event.failure}`;
+  if (
+    event.failure === "consent_required" &&
+    suppressedFailureKeys.has(suppressionKey)
+  ) {
+    return;
+  }
+  if (event.failure === "consent_required") {
+    suppressedFailureKeys.add(suppressionKey);
+  }
+
   console.error("Auth0 token acquisition failed", diagnostic);
 
   try {
     await fetch(diagnosticEndpoint, {
-      body: JSON.stringify(
-        clientAuthEvent(diagnostic, auth0Config?.domain ?? "unknown.invalid"),
-      ),
+      body: JSON.stringify(event),
       credentials: "omit",
       headers: { "content-type": "application/json" },
       keepalive: true,

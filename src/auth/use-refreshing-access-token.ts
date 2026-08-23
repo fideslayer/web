@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { accessTokenOptions } from "./access-token-options/access-token-options";
 import {
   auth0TokenFailureDiagnostic,
+  clearAuth0TokenFailureSuppression,
   reportAuth0TokenFailure,
 } from "./auth0-token-diagnostics";
 
@@ -43,6 +44,7 @@ export function useRefreshingAccessToken(
         setState(result);
         return;
       }
+      clearAuth0TokenFailureSuppression();
       setState(result);
       refreshTimer = setTimeout(() => {
         void refreshToken();
@@ -67,10 +69,9 @@ async function requestAccessToken(
   scope?: string,
 ): Promise<TokenResult> {
   try {
-    return {
-      error: null,
-      token: await getAccessToken(accessTokenOptions(audience, scope)),
-    };
+    const token = await getAccessToken(accessTokenOptions(audience, scope));
+    clearAuth0TokenFailureSuppression();
+    return { error: null, token };
   } catch (error) {
     void reportAuth0TokenFailure(auth0TokenFailureDiagnostic(error));
     return {

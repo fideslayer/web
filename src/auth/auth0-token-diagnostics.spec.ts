@@ -1,10 +1,12 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   auth0TokenFailureDiagnostic,
+  clearAuth0TokenFailureSuppression,
   reportAuth0TokenFailure,
 } from "./auth0-token-diagnostics";
 
 afterEach(() => {
+  clearAuth0TokenFailureSuppression();
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
 });
@@ -58,6 +60,42 @@ describe("Auth0 token failure diagnostics", () => {
     });
   });
 
+  it("reports consent failures once until token acquisition recovers", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValue(new Response(null, { status: 202 }));
+    vi.stubGlobal("fetch", fetchMock);
+    const diagnostic = auth0TokenFailureDiagnostic({
+      description: "Consent required",
+      error: "consent_required",
+    });
+
+    await reportAuth0TokenFailure(diagnostic);
+    await reportAuth0TokenFailure(diagnostic);
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    clearAuth0TokenFailureSuppression();
+    await reportAuth0TokenFailure(diagnostic);
+
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("does not suppress unrelated token failures", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValue(new Response(null, { status: 202 }));
+    vi.stubGlobal("fetch", fetchMock);
+    const diagnostic = auth0TokenFailureDiagnostic({
+      description: "Network unavailable",
+      error: "network_error",
+    });
+
+    await reportAuth0TokenFailure(diagnostic);
+    await reportAuth0TokenFailure(diagnostic);
+
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
   it("logs the structured sanitized diagnostic when reporting fails", async () => {
     vi.stubGlobal(
       "fetch",
