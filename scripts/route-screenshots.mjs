@@ -20,6 +20,10 @@ const maxUnchangedScreenshotPixels = 50;
 const auditedColorSchemes = runA11y ? ["dark", "light"] : ["light"];
 
 const routes = [
+  {
+    path: "/oauth/mcp/authorize?client_id=storybook-client&redirect_uri=http%3A%2F%2Flocalhost%3A6274%2Foauth%2Fcallback&response_type=code&scope=openid%20fideslayer%3Aread%20fideslayer%3Awrite&state=storybook-state&code_challenge=storybook-challenge&code_challenge_method=S256",
+    output: "src/auth/screenshots/mcp-permission-page.png",
+  },
   { path: "/", output: "src/app/screenshots/home.png" },
   {
     path: "/development",
