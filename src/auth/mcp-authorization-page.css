@@ -1,0 +1,63 @@
+.mcp-authorization-page {
+  align-items: center;
+  background: var(--color-background, #101318);
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+.mcp-authorization-card {
+  background: var(--color-surface, #191e27);
+  border: 0.0625rem solid var(--color-border, #38414f);
+  border-radius: 1rem;
+  max-width: 42rem;
+  padding: 2rem;
+  width: 100%;
+}
+
+.mcp-authorization-card h1 {
+  margin: 0.25rem 0 0.75rem;
+}
+
+.mcp-authorization-scope-group {
+  border-top: 0.0625rem solid var(--color-border, #38414f);
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+}
+
+.mcp-authorization-scope-group h2 {
+  font-size: 0.9rem;
+  margin: 0 0 0.75rem;
+}
+
+.mcp-authorization-scope {
+  align-items: flex-start;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.mcp-authorization-scope input {
+  margin-top: 0.25rem;
+}
+
+.mcp-authorization-scope span {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.mcp-authorization-scope small {
+  color: var(--color-text-muted, #aeb7c4);
+}
+
+.mcp-authorization-warning {
+  color: #f4b7b7;
+  margin-top: 1.25rem;
+}
+
+.mcp-authorization-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+  margin-top: 2rem;
+}

@@ -7,6 +7,7 @@ import { useTranslation } from "./i18n";
 import { AuthenticatedApp } from "./auth/AuthenticatedApp";
 import { WorkspaceContextProvider } from "./auth/workspace-context";
 import { AuthScreen } from "./auth/AuthScreen";
+import { McpAuthorizationPage } from "./auth/McpAuthorizationPage";
 import { restoreAuthRedirectPath } from "./auth/auth-redirect";
 import {
   auth0Config,
@@ -21,16 +22,17 @@ const LazyAgentRuntimeProvider = lazy(async () => {
 });
 
 export default function App() {
+  if (globalThis.location.pathname === "/oauth/mcp/authorize") {
+    return <McpAuthorizationPage />;
+  }
+
   if (devAuthBypassEnabled) {
     setAccessTokenProvider(null);
     return (
       <Suspense fallback={null}>
         <WorkspaceContextProvider fallbackWorkspaceIds={["development"]}>
           {/* screenshot-policy: nonvisual-query-rewire */}
-          <LazyAgentRuntimeProvider
-            token="dev-ui-token"
-            tokenError={null}
-          >
+          <LazyAgentRuntimeProvider token="dev-ui-token" tokenError={null}>
             <RouterProvider router={router} />
           </LazyAgentRuntimeProvider>
         </WorkspaceContextProvider>
