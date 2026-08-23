@@ -1,3 +1,12 @@
+import {
+  Badge,
+  Button,
+  Group,
+  Paper,
+  SimpleGrid,
+  Stack,
+  Text,
+} from "@mantine/core";
 import { Link } from "react-router-dom";
 
 import { APP_PATHS } from "../../app/paths";
@@ -12,30 +21,75 @@ type Props = {
 
 export function ChangeCoverageRowItem({ row, onOpenRun, onStartRun }: Props) {
   const { t } = useTranslation();
+
   return (
-    <li className={`change-coverage-row ${row.state}`}>
-      <div className="change-coverage-row-main">
-        <span className={`change-coverage-state ${row.state}`}>
-          {coverageStateLabel(row.state, t)}
-        </span>
-        <strong>
-          <Link to={APP_PATHS.flow(row.flow.id)}>{row.flow.name}</Link>
-        </strong>
-        <p>{t(row.reason.key, row.reason.variables)}</p>
-      </div>
-      <dl className="change-coverage-detail">
-        <dt>{t("ui.flow.skill")}</dt>
-        <dd>{row.flow.skill || t("ui.coverage.missing")}</dd>
-        <dt>{t("ui.coverage.latestRun")}</dt>
-        <dd>{row.latestRun?.id ?? t("ui.coverage.none")}</dd>
-      </dl>
-      <CoverageActionButton
-        row={row}
-        onOpenRun={onOpenRun}
-        onStartRun={onStartRun}
-      />
+    <li className="change-coverage-row">
+      <Paper p="md" radius="md" withBorder>
+        <SimpleGrid cols={{ base: 1, md: 3 }} spacing="md" verticalSpacing="sm">
+          <Stack gap={4}>
+            <Badge
+              c="var(--text)"
+              color={coverageStateColor(row.state)}
+              size="sm"
+              variant="light"
+              w="fit-content"
+            >
+              {coverageStateLabel(row.state, t)}
+            </Badge>
+            <Text component={Link} fw={600} to={APP_PATHS.flow(row.flow.id)}>
+              {row.flow.name}
+            </Text>
+            <Text c="var(--text)" size="sm">
+              {t(row.reason.key, row.reason.variables)}
+            </Text>
+          </Stack>
+
+          <Stack component="dl" gap={4} m={0}>
+            <CoverageDetail
+              label={t("ui.flow.skill")}
+              value={row.flow.skill || t("ui.coverage.missing")}
+            />
+            <CoverageDetail
+              label={t("ui.coverage.latestRun")}
+              value={row.latestRun?.id ?? t("ui.coverage.none")}
+            />
+          </Stack>
+
+          <Group align="center" justify="flex-end">
+            <CoverageActionButton
+              row={row}
+              onOpenRun={onOpenRun}
+              onStartRun={onStartRun}
+            />
+          </Group>
+        </SimpleGrid>
+      </Paper>
     </li>
   );
+}
+
+function CoverageDetail({ label, value }: { label: string; value: string }) {
+  return (
+    <Group align="flex-start" gap="xs" wrap="nowrap">
+      <Text component="dt" c="var(--text)" size="sm" w={96}>
+        {label}
+      </Text>
+      <Text component="dd" m={0} size="sm" style={{ overflowWrap: "anywhere" }}>
+        {value}
+      </Text>
+    </Group>
+  );
+}
+
+function coverageStateColor(state: ChangeCoverageRow["state"]) {
+  return {
+    needs_run: "gray",
+    running: "blue",
+    ready_for_decision: "green",
+    blocked: "yellow",
+    stale: "yellow",
+    accepted: "green",
+  }[state];
 }
 
 function coverageStateLabel(
@@ -54,25 +108,26 @@ function coverageStateLabel(
 
 function CoverageActionButton({ row, onOpenRun, onStartRun }: Props) {
   const { t } = useTranslation();
+
   if (row.action === "start" || row.action === "retry") {
     return (
-      <button
-        className={row.action === "retry" ? "secondary" : undefined}
+      <Button
+        variant={row.action === "retry" ? "default" : "filled"}
         onClick={() => onStartRun(row.flow.id)}
       >
         {t(row.action === "retry" ? "ui.coverage.retry" : "ui.coverage.start")}
-      </button>
+      </Button>
     );
   }
-  if (row.latestRun && row.action === "open_result") {
+
+  const latestRun = row.latestRun;
+  if (latestRun && row.action === "open_result") {
     return (
-      <button
-        className="secondary"
-        onClick={() => onOpenRun(row.latestRun!.id)}
-      >
+      <Button variant="default" onClick={() => onOpenRun(latestRun.id)}>
         {t("ui.coverage.open")}
-      </button>
+      </Button>
     );
   }
+
   return null;
 }
