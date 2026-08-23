@@ -1,4 +1,4 @@
-export type AuthTokenStatus = "idle" | "loading" | "ready" | "error";
+type AuthTokenStatus = "idle" | "loading" | "ready" | "error";
 
 export type AuthRuntimeState = {
   requiresSignIn: boolean;
