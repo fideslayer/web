@@ -22,8 +22,11 @@ const LazyAgentRuntimeProvider = lazy(async () => {
 });
 
 export default function App() {
-  if (globalThis.location.pathname === "/oauth/mcp/authorize") {
-    return <McpAuthorizationPage />;
+  if (
+    // screenshot-policy: nonvisual-navigation-rewire
+    globalThis.location.pathname === "/oauth/mcp/authorize"
+  ) {
+    return <McpAuthorizationPage />; // screenshot-policy: nonvisual-navigation-rewire
   }
 
   if (devAuthBypassEnabled) {
