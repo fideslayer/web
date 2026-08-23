@@ -1,34 +1,54 @@
 import { CopilotKit } from "@copilotkit/react-core/v2";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
+import { useAppDispatch, useAppSelector } from "../app/hooks";
+import { agentTokenFailureFromError } from "../features/agent/agent-token-diagnostic";
+import {
+  agentConnectionStarted,
+  agentDisconnected,
+  agentRuntimeAvailable,
+  agentRuntimeUnavailable,
+  agentTokenAcquisitionFailed,
+} from "../features/agent/agent-slice";
+import { selectAgentRuntimeAvailable } from "../features/agent/agent-selectors";
 import { screenshotMode } from "../env";
 import { agentRuntimeUrl } from "./agentRuntime";
 import { agentRuntimeHeaders, probeAgentRuntime } from "./agentRuntimeClient";
-import { AgentRuntimeAvailability } from "./agentRuntimeAvailability";
 
 export function AgentRuntimeProvider({
   children,
-  onReconnect,
   token,
   tokenError,
 }: {
   children: ReactNode;
-  onReconnect: () => void;
   token: string | null;
   tokenError: Error | null;
 }) {
-  const [available, setAvailable] = useState(screenshotMode);
+  const dispatch = useAppDispatch();
+  const available = useAppSelector(selectAgentRuntimeAvailable);
 
   useEffect(() => {
     let isActive = true;
 
-    if (screenshotMode) return;
+    if (screenshotMode) {
+      dispatch(agentRuntimeAvailable());
+      return;
+    }
+    if (tokenError) {
+      dispatch(
+        agentTokenAcquisitionFailed({
+          failure: agentTokenFailureFromError(tokenError),
+        }),
+      );
+      return;
+    }
     if (!token) {
-      setAvailable(false);
+      dispatch(agentDisconnected());
       return () => {
         isActive = false;
       };
     }
 
+    dispatch(agentConnectionStarted());
     const controller = new AbortController();
     const timeout = globalThis.setTimeout(() => {
       controller.abort();
@@ -39,7 +59,10 @@ export function AgentRuntimeProvider({
       token,
     })
       .then((isAvailable) => {
-        if (isActive) setAvailable(isAvailable);
+        if (!isActive) return;
+        dispatch(
+          isAvailable ? agentRuntimeAvailable() : agentRuntimeUnavailable(),
+        );
       })
       .finally(() => {
         globalThis.clearTimeout(timeout);
@@ -50,27 +73,20 @@ export function AgentRuntimeProvider({
       controller.abort();
       globalThis.clearTimeout(timeout);
     };
-  }, [token]);
+  }, [dispatch, token, tokenError]);
 
-  return (
-    <AgentRuntimeAvailability
-      available={available}
-      onReconnect={onReconnect}
-      tokenError={Boolean(tokenError)}
+  const connected = available && !screenshotMode && token;
+  return connected ? (
+    <CopilotKit
+      headers={agentRuntimeHeaders(token)}
+      onError={() => {
+        dispatch(agentRuntimeUnavailable());
+      }}
+      runtimeUrl={agentRuntimeUrl}
     >
-      {available && !screenshotMode && token ? (
-        <CopilotKit
-          headers={agentRuntimeHeaders(token)}
-          onError={() => {
-            setAvailable(false);
-          }}
-          runtimeUrl={agentRuntimeUrl}
-        >
-          {children}
-        </CopilotKit>
-      ) : (
-        children
-      )}
-    </AgentRuntimeAvailability>
+      {children}
+    </CopilotKit>
+  ) : (
+    children
   );
 }

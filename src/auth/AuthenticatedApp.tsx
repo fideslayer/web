@@ -1,7 +1,10 @@
 import { useAuth0 } from "@auth0/auth0-react";
-import { lazy, Suspense, useCallback, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { RouterProvider } from "react-router-dom";
 import { router } from "../app/router";
+import { useAppDispatch, useAppSelector } from "../app/hooks";
+import { selectAgentReconnectRequestId } from "../features/agent/agent-selectors";
+import { agentDisconnected } from "../features/agent/agent-slice";
 import { queryClient } from "../app/queryClient";
 import { useDeleteAccountMutation } from "../app/queries/account";
 import { setAccessTokenProvider } from "../api";
@@ -39,6 +42,8 @@ export function AuthenticatedApp() {
     user,
   } = useAuth0();
   const deleteAccount = useDeleteAccountMutation();
+  const dispatch = useAppDispatch();
+  const reconnectRequestId = useAppSelector(selectAgentReconnectRequestId);
   const isAuthCallback = isAuthCallbackPath();
   const [requiresSignIn, setRequiresSignIn] = useState(false);
   const signInReturnTo = `${globalThis.location.pathname}${globalThis.location.search}${globalThis.location.hash}`;
@@ -52,13 +57,8 @@ export function AuthenticatedApp() {
   const { error: apiTokenError, isReady: isApiTokenProviderReady } =
     useApiTokenProvider(isAuthenticated, getAccessTokenSilently);
 
-  const handleSignOut = useCallback(() => {
-    setAccessTokenProvider(null);
-    setAuthServiceAccessTokenProvider(null);
-    setRegistryAccessTokenProvider(null);
-    void logout({ logoutParams: { returnTo: globalThis.location.origin } });
-  }, [logout]);
-  const handleAgentReconnect = useCallback(() => {
+  useEffect(() => {
+    if (!reconnectRequestId) return;
     clearAuth0TokenFailureSuppression();
     void loginWithRedirect({
       appState: { returnTo: signInReturnTo },
@@ -68,7 +68,15 @@ export function AuthenticatedApp() {
         scope: `${auth0AuthorizationScope} fideslayer:read`,
       },
     });
-  }, [loginWithRedirect, signInReturnTo]);
+  }, [loginWithRedirect, reconnectRequestId, signInReturnTo]);
+
+  const handleSignOut = useCallback(() => {
+    dispatch(agentDisconnected());
+    setAccessTokenProvider(null);
+    setAuthServiceAccessTokenProvider(null);
+    setRegistryAccessTokenProvider(null);
+    void logout({ logoutParams: { returnTo: globalThis.location.origin } });
+  }, [dispatch, logout]);
   const handleWorkspaceUnauthorized = useCallback(() => {
     setAccessTokenProvider(null);
     setAuthServiceAccessTokenProvider(null);
@@ -137,7 +145,6 @@ export function AuthenticatedApp() {
           }
         >
           <LazyAgentRuntimeProvider
-            onReconnect={handleAgentReconnect}
             token={agentToken}
             tokenError={agentTokenError}
           >

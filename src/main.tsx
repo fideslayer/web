@@ -1,3 +1,4 @@
+import { Provider } from "react-redux";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Notifications } from "@mantine/notifications";
 import React, { lazy, Suspense } from "react";
@@ -14,6 +15,7 @@ import "./app-error-boundary.css";
 import { I18nProvider } from "./i18n";
 import { initializeBrowserTelemetry } from "./observability";
 import { initializeThemeMode } from "./theme";
+import { store } from "./app/store";
 
 initializeBrowserTelemetry();
 initializeThemeMode();
@@ -31,12 +33,14 @@ ReactDOM.createRoot(root).render(
     <ErrorBoundary>
       <Suspense fallback={null}>
         <LazyFidesThemeProvider>
-          <QueryClientProvider client={queryClient}>
-            <I18nProvider>
-              <Notifications />
-              <App />
-            </I18nProvider>
-          </QueryClientProvider>
+          <Provider store={store}>
+            <QueryClientProvider client={queryClient}>
+              <I18nProvider>
+                <Notifications />
+                <App />
+              </I18nProvider>
+            </QueryClientProvider>
+          </Provider>
         </LazyFidesThemeProvider>
       </Suspense>
     </ErrorBoundary>
