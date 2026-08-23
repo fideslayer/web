@@ -13,9 +13,9 @@ type Props = {
 export function ChangeCoverageRowItem({ row, onOpenRun, onStartRun }: Props) {
   const { t } = useTranslation();
   return (
-    <li className={`coverage-row ${row.state}`}>
-      <div className="coverage-row-main">
-        <span className={`coverage-state ${row.state}`}>
+    <li className={`change-coverage-row ${row.state}`}>
+      <div className="change-coverage-row-main">
+        <span className={`change-coverage-state ${row.state}`}>
           {coverageStateLabel(row.state, t)}
         </span>
         <strong>
@@ -23,7 +23,7 @@ export function ChangeCoverageRowItem({ row, onOpenRun, onStartRun }: Props) {
         </strong>
         <p>{t(row.reason.key, row.reason.variables)}</p>
       </div>
-      <dl className="coverage-detail">
+      <dl className="change-coverage-detail">
         <dt>{t("ui.flow.skill")}</dt>
         <dd>{row.flow.skill || t("ui.coverage.missing")}</dd>
         <dt>{t("ui.coverage.latestRun")}</dt>

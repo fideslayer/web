@@ -30,7 +30,7 @@ export function ReleaseCoverageSummary({
   } as const;
 
   return (
-    <div className="coverage-summary">
+    <div className="change-coverage-summary">
       {states.map((state) => (
         <span key={state}>
           {labels[state]}: <strong>{counts[state]}</strong>
