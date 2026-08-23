@@ -17,6 +17,11 @@ server {
         add_header Content-Type text/plain;
         return 200 "ok\n";
     }
+    location = /.well-known/oauth-authorization-server {
+        default_type application/json;
+        add_header Cache-Control "no-store";
+        return 200 '{"issuer":"$scheme://$http_host","authorization_endpoint":"$scheme://$http_host/oauth/mcp/authorize","token_endpoint":"https://${MCP_AUTH0_DOMAIN}/oauth/token","registration_endpoint":"https://${MCP_AUTH0_DOMAIN}/oidc/register","response_types_supported":["code"],"grant_types_supported":["authorization_code"],"code_challenge_methods_supported":["S256"],"scopes_supported":["openid","profile","email","offline_access","fideslayer:read","fideslayer:write"]}';
+    }
     location /api/copilotkit/ {
         set $agent_runtime http://user-facing-agent-runtime:8787;
         proxy_pass $agent_runtime/api/copilotkit/;

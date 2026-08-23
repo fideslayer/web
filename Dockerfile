@@ -25,6 +25,8 @@ COPY . ./
 RUN pnpm install --frozen-lockfile && pnpm build
 
 FROM nginx:1.27-alpine
+ARG VITE_AUTH0_DOMAIN
+ENV MCP_AUTH0_DOMAIN=${VITE_AUTH0_DOMAIN}
 # The official entrypoint renders templates with the container environment,
 # keeping the Auth Service key out of the browser bundle.
 COPY nginx.conf.template /etc/nginx/templates/default.conf.template
