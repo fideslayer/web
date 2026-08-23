@@ -4,7 +4,6 @@ import { ConfidenceSpeedometerPage } from "../components/ConfidenceSpeedometer/C
 import { AppLayout } from "./layout";
 import { OnboardingPage } from "./onboarding-page";
 import { HomePage } from "./page";
-import { WorkspaceIndexPage } from "./workspace-index-page";
 import { userRoutes } from "./[userId]/router";
 import { workspaceNameRoutes } from "./[workspaceName]/router";
 import { workspaceRoutes } from "./workspaces/[workspaceId]/router";
@@ -31,7 +30,7 @@ export const router = createBrowserRouter([
     path: "/",
     element: <AppLayout />,
     children: [
-      { index: true, element: <WorkspaceIndexPage /> },
+      { index: true, element: <HomePage /> },
       ...systemRoutes,
       ...workspaceSystemRoutes,
       ...workspaceRoutes,
