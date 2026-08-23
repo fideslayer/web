@@ -13,7 +13,7 @@ import { AuthCallbackStatus } from "./callback/AuthCallbackStatus";
 import { isAuthCallbackPath } from "./callback/auth-callback-path";
 import { AuthScreen } from "./AuthScreen";
 import { UniversalEmailSignIn } from "./UniversalEmailSignIn";
-import { accessTokenOptions } from "./access-token-options/access-token-options";
+import { clearAuth0TokenFailureSuppression } from "./auth0-token-diagnostics";
 import {
   auth0AuthorizationScope,
   auth0Config,
@@ -22,7 +22,6 @@ import {
 import { WorkspaceContextProvider } from "./workspace-context";
 import { useRefreshingAccessToken } from "./use-refreshing-access-token";
 import { useApiTokenProvider } from "./use-api-token-provider";
-
 const LazyAgentRuntimeProvider = lazy(async () => {
   const module = await import("../agent/AgentRuntimeProvider");
   return { default: module.AgentRuntimeProvider };
@@ -60,6 +59,7 @@ export function AuthenticatedApp() {
     void logout({ logoutParams: { returnTo: globalThis.location.origin } });
   }, [logout]);
   const handleAgentReconnect = useCallback(() => {
+    clearAuth0TokenFailureSuppression();
     void loginWithRedirect({
       appState: { returnTo: signInReturnTo },
       authorizationParams: {

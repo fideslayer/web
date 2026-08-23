@@ -44,7 +44,6 @@ export function useRefreshingAccessToken(
         setState(result);
         return;
       }
-      clearAuth0TokenFailureSuppression();
       setState(result);
       refreshTimer = setTimeout(() => {
         void refreshToken();
