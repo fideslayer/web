@@ -70,13 +70,17 @@ export function AuthenticatedApp() {
     });
   }, [loginWithRedirect, reconnectRequestId, signInReturnTo]);
 
-  const handleSignOut = useCallback(() => {
+  const handleAuthReset = useCallback(() => {
     dispatch(agentDisconnected());
     setAccessTokenProvider(null);
     setAuthServiceAccessTokenProvider(null);
     setRegistryAccessTokenProvider(null);
+    queryClient.clear();
+    clearAuth0TokenFailureSuppression();
     void logout({ logoutParams: { returnTo: globalThis.location.origin } });
   }, [dispatch, logout]);
+
+  const handleSignOut = handleAuthReset;
   const handleWorkspaceUnauthorized = useCallback(() => {
     setAccessTokenProvider(null);
     setAuthServiceAccessTokenProvider(null);
@@ -103,7 +107,11 @@ export function AuthenticatedApp() {
   }
   if (error) {
     return (
-      <AuthScreen title={t("app.auth.error.title")} detail={error.message} />
+      <AuthScreen title={t("app.auth.error.title")} detail={error.message}>
+        <button onClick={handleAuthReset} type="button">
+          {t("app.auth.signOut")}
+        </button>
+      </AuthScreen>
     );
   }
   if (!isAuthenticated || requiresSignIn) {
@@ -116,7 +124,11 @@ export function AuthenticatedApp() {
   }
   if (apiTokenError) {
     return (
-      <AuthScreen title={t("app.auth.error.title")} detail={apiTokenError} />
+      <AuthScreen title={t("app.auth.error.title")} detail={apiTokenError}>
+        <button onClick={handleAuthReset} type="button">
+          {t("app.auth.signOut")}
+        </button>
+      </AuthScreen>
     );
   }
   if (!isApiTokenProviderReady) {
