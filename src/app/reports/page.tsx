@@ -28,7 +28,7 @@ export function ReportsPage() {
           {t("ui.workspaceReports.create")}
         </Button>
       </Stack>
-      {reports.length ? (
+      {reports.length > 0 ? (
         <ul className="report-registry-list">
           {reports.map((report) => (
             <li key={report.id}>

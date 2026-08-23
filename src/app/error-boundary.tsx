@@ -6,7 +6,7 @@ import {
 } from "react-error-boundary";
 import type { ErrorInfo, ReactNode } from "react";
 
-interface ErrorBoundaryProps {
+interface ErrorBoundaryProperties {
   children: ReactNode;
   onError?: (error: unknown, errorInfo: ErrorInfo) => void;
 }
@@ -53,7 +53,7 @@ function ErrorFallback({ error, resetErrorBoundary }: FallbackProps) {
   );
 }
 
-export function ErrorBoundary({ children, onError }: ErrorBoundaryProps) {
+export function ErrorBoundary({ children, onError }: ErrorBoundaryProperties) {
   return (
     <ReactErrorBoundary
       fallbackRender={ErrorFallback}

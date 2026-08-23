@@ -1010,7 +1010,7 @@ test("Report creation leads directly into a preselected Run", () => {
   const runSetup = read("components/RunSetupPage/RunSetupPage.tsx");
   assert.match(
     reports,
-    /reports\.length \?/,
+    /reports\.length > 0 \?/,
     "Reports page should distinguish the empty registry state",
   );
   assert.match(
