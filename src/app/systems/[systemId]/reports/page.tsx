@@ -8,18 +8,27 @@ import {
   Text,
   Title,
 } from "@mantine/core";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import { useWorkspaceContext } from "../../../../auth/workspace-context";
 import { useTranslation } from "../../../../i18n";
 import { APP_PATHS } from "../../../paths";
 import { useSystemReportsQuery } from "../../../queries/flowsAndRuns";
+import { ReportCatalogSearchControls } from "./ReportCatalogSearchControls";
+import {
+  filterSystemReports,
+  reportCatalogSearchFromSearchParameters,
+  serializeReportCatalogSearch,
+} from "./reportCatalogSearch";
 
 export function SystemReportsPage() {
   const { t } = useTranslation();
   const decodedSystemId = decodeURIComponent(useParams().systemId ?? "");
+  const [searchParameters, setSearchParameters] = useSearchParams();
   const { selectedWorkspaceId } = useWorkspaceContext();
   const reportsQuery = useSystemReportsQuery(decodedSystemId);
   const reports = reportsQuery.data ?? [];
+  const query = reportCatalogSearchFromSearchParameters(searchParameters);
+  const filteredReports = filterSystemReports(reports, query);
   const newFlowPath = selectedWorkspaceId
     ? APP_PATHS.newSystemFlow(selectedWorkspaceId, decodedSystemId)
     : null;
@@ -58,9 +67,23 @@ export function SystemReportsPage() {
           </Stack>
         </Alert>
       ) : null}
-      {!reportsQuery.isPending && !reportsQuery.isError && reports.length ? (
+      {!reportsQuery.isPending && !reportsQuery.isError ? (
+        <ReportCatalogSearchControls
+          hasMatches={filteredReports.length > 0}
+          hasReports={reports.length > 0}
+          onQueryChange={(nextQuery) =>
+            setSearchParameters(serializeReportCatalogSearch(nextQuery), {
+              replace: true,
+            })
+          }
+          query={query}
+        />
+      ) : null}
+      {!reportsQuery.isPending &&
+      !reportsQuery.isError &&
+      filteredReports.length ? (
         <ul className="report-registry-list">
-          {reports.map((report) => (
+          {filteredReports.map((report) => (
             <li key={report.id}>
               <Paper withBorder p="md">
                 <Stack gap="xs">
@@ -87,7 +110,9 @@ export function SystemReportsPage() {
             </li>
           ))}
         </ul>
-      ) : !reportsQuery.isPending && !reportsQuery.isError ? (
+      ) : !reportsQuery.isPending &&
+        !reportsQuery.isError &&
+        reports.length === 0 ? (
         <Paper className="empty" withBorder p="xl">
           <Stack align="flex-start" gap="sm">
             <Text>{t("ui.system.reportsEmpty")}</Text>

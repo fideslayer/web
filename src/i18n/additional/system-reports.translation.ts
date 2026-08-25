@@ -13,6 +13,10 @@ export const SYSTEM_REPORTS_TRANSLATIONS = {
     "ui.system.reportsLoadFailedDescription":
       "Check your connection and try again. Your saved reports have not changed.",
     "ui.system.reportsRetry": "Try again",
+    "ui.system.reportsSearch": "Search Reports",
+    "ui.system.reportsSearchPlaceholder": "Search by name or description",
+    "ui.system.reportsSearchEmpty": "No Reports match this search.",
+    "ui.system.reportsClearSearch": "Clear search",
   },
   hi: {
     "ui.system.reportsLoading": "रिपोर्ट लोड हो रही हैं…",
@@ -27,6 +31,10 @@ export const SYSTEM_REPORTS_TRANSLATIONS = {
     "ui.system.reportsLoadFailedDescription":
       "अपना कनेक्शन जाँचें और फिर कोशिश करें। आपकी सहेजी गई रिपोर्ट नहीं बदली हैं।",
     "ui.system.reportsRetry": "फिर कोशिश करें",
+    "ui.system.reportsSearch": "रिपोर्ट खोजें",
+    "ui.system.reportsSearchPlaceholder": "नाम या विवरण से खोजें",
+    "ui.system.reportsSearchEmpty": "इस खोज से कोई रिपोर्ट मेल नहीं खाती।",
+    "ui.system.reportsClearSearch": "खोज साफ़ करें",
   },
   es: {
     "ui.system.reportsLoading": "Cargando informes…",
@@ -41,6 +49,11 @@ export const SYSTEM_REPORTS_TRANSLATIONS = {
     "ui.system.reportsLoadFailedDescription":
       "Comprueba tu conexión e inténtalo de nuevo. Tus informes guardados no han cambiado.",
     "ui.system.reportsRetry": "Intentar de nuevo",
+    "ui.system.reportsSearch": "Buscar informes",
+    "ui.system.reportsSearchPlaceholder": "Buscar por nombre o descripción",
+    "ui.system.reportsSearchEmpty":
+      "No hay informes que coincidan con esta búsqueda.",
+    "ui.system.reportsClearSearch": "Borrar búsqueda",
   },
   he: {
     "ui.system.reportsLoading": "טוען דוחות…",
@@ -54,5 +67,9 @@ export const SYSTEM_REPORTS_TRANSLATIONS = {
     "ui.system.reportsLoadFailedDescription":
       "יש לבדוק את החיבור ולנסות שוב. הדוחות השמורים לא השתנו.",
     "ui.system.reportsRetry": "ניסיון חוזר",
+    "ui.system.reportsSearch": "חיפוש דוחות",
+    "ui.system.reportsSearchPlaceholder": "חיפוש לפי שם או תיאור",
+    "ui.system.reportsSearchEmpty": "אין דוחות התואמים לחיפוש הזה.",
+    "ui.system.reportsClearSearch": "ניקוי החיפוש",
   },
 } as const;
