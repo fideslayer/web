@@ -69,8 +69,16 @@ export function SystemReportsPage() {
                     {report.description ||
                       t("ui.workspaceReports.noDescription")}
                   </Text>
-                  {newFlowPath ? (
-                    <Button component={Link} size="compact-sm" to={newFlowPath}>
+                  {selectedWorkspaceId ? (
+                    <Button
+                      component={Link}
+                      size="compact-sm"
+                      to={APP_PATHS.newSystemFlowWithReport(
+                        selectedWorkspaceId,
+                        decodedSystemId,
+                        report.id,
+                      )}
+                    >
                       {t("ui.system.reportsUseInFlow")}
                     </Button>
                   ) : null}
