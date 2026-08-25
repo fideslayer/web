@@ -80,6 +80,13 @@ export const NeedsRun: Story = {
   },
 };
 
+export const RunStartFailure: Story = {
+  args: {
+    ...NeedsRun.args,
+    initialStartFailed: true,
+  },
+};
+
 export const ReleaseReviewStyleIsolation: Story = {
   args: MixedCoverage.args,
 };

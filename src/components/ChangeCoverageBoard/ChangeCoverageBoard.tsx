@@ -14,16 +14,18 @@ export function ChangeCoverageBoard({
   runs,
   onOpenRun,
   onStartRun,
+  initialStartFailed = false,
 }: {
   flows: Flow[];
   runs: Run[];
   onOpenRun: (runId: string) => void;
   onStartRun: (flowId: string) => Promise<void>;
+  initialStartFailed?: boolean;
 }) {
   const { t } = useTranslation();
   const rows = deriveCoverageRows(flows, runs);
   const [pendingFlowId, setPendingFlowId] = useState<string | null>(null);
-  const [startFailed, setStartFailed] = useState(false);
+  const [startFailed, setStartFailed] = useState(initialStartFailed);
 
   async function handleStartRun(flowId: string) {
     setPendingFlowId(flowId);
