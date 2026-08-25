@@ -15,8 +15,7 @@ export const RUNS_TRANSLATIONS = {
     "ui.runs.deleteConfirm":
       "Soft-delete this run? Its execution record and artifacts will be retained.",
     "ui.runs.executeLocal": "Run with my local agent",
-    "ui.runs.executeRemote": "Run remotely (coming soon)",
-    "ui.runs.remoteDisabled": "Remote execution is disabled for now",
+    "ui.runs.executeRemote": "Run remotely",
     "ui.system.runsEyebrow": "System activity",
     "ui.system.runsTitle": "System Runs",
     "ui.system.runsDescription":
@@ -48,8 +47,7 @@ export const RUNS_TRANSLATIONS = {
     "ui.runs.deleteConfirm":
       "क्या इस रन को सॉफ्ट-डिलीट करें? इसका निष्पादन रिकॉर्ड और आर्टिफैक्ट सुरक्षित रहेंगे।",
     "ui.runs.executeLocal": "मेरे स्थानीय एजेंट के साथ चलाएं",
-    "ui.runs.executeRemote": "दूरस्थ रूप से चलाएं (जल्द आ रहा है)",
-    "ui.runs.remoteDisabled": "दूरस्थ निष्पादन अभी अक्षम है",
+    "ui.runs.executeRemote": "दूरस्थ रूप से चलाएं",
     "ui.system.runsEyebrow": "सिस्टम गतिविधि",
     "ui.system.runsTitle": "सिस्टम रन",
     "ui.system.runsDescription":
@@ -81,9 +79,7 @@ export const RUNS_TRANSLATIONS = {
     "ui.runs.deleteConfirm":
       "¿Eliminar temporalmente esta ejecución? Se conservarán su registro y artefactos.",
     "ui.runs.executeLocal": "Ejecutar con mi agente local",
-    "ui.runs.executeRemote": "Ejecutar de forma remota (próximamente)",
-    "ui.runs.remoteDisabled":
-      "La ejecución remota está deshabilitada por ahora",
+    "ui.runs.executeRemote": "Ejecutar de forma remota",
     "ui.system.runsEyebrow": "Actividad del sistema",
     "ui.system.runsTitle": "Ejecuciones del sistema",
     "ui.system.runsDescription":
@@ -115,8 +111,7 @@ export const RUNS_TRANSLATIONS = {
     "ui.runs.deleteConfirm":
       "למחוק את ההרצה באופן רך? רשומת ההרצה והארטיפקטים שלה יישמרו.",
     "ui.runs.executeLocal": "הפעל עם הסוכן המקומי שלי",
-    "ui.runs.executeRemote": "הפעלה מרחוק (בקרוב)",
-    "ui.runs.remoteDisabled": "הפעלה מרחוק מושבתת לעת עתה",
+    "ui.runs.executeRemote": "הפעלה מרחוק",
     "ui.system.runsEyebrow": "פעילות מערכת",
     "ui.system.runsTitle": "הרצות מערכת",
     "ui.system.runsDescription":
