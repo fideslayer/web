@@ -25,6 +25,12 @@ export const SYSTEM_TRANSLATIONS = {
     "ui.system.reportsLoadFailedDescription":
       "Check your connection and try again. Your saved reports have not changed.",
     "ui.system.reportsRetry": "Try again",
+    "ui.system.flowsLoading": "Loading Flows…",
+    "ui.system.flowsLoadFailed": "Flows could not be loaded",
+    "ui.system.flowsLoadFailedDescription":
+      "Check your connection and try again. Your saved Flows have not changed.",
+    "ui.system.flowsRetry": "Try again",
+    "ui.system.flowsEmpty": "No Flows are configured for this System yet.",
   },
   hi: {
     "ui.system.pageEyebrow": "प्रणाली",
@@ -50,6 +56,13 @@ export const SYSTEM_TRANSLATIONS = {
     "ui.system.reportsLoadFailedDescription":
       "अपना कनेक्शन जाँचें और फिर कोशिश करें। आपकी सहेजी गई रिपोर्ट नहीं बदली हैं।",
     "ui.system.reportsRetry": "फिर कोशिश करें",
+    "ui.system.flowsLoading": "प्रवाह लोड हो रहे हैं…",
+    "ui.system.flowsLoadFailed": "प्रवाह लोड नहीं हो सके",
+    "ui.system.flowsLoadFailedDescription":
+      "अपना कनेक्शन जाँचें और फिर कोशिश करें। आपके सहेजे गए प्रवाह नहीं बदले हैं।",
+    "ui.system.flowsRetry": "फिर कोशिश करें",
+    "ui.system.flowsEmpty":
+      "इस सिस्टम के लिए अभी कोई प्रवाह कॉन्फ़िगर नहीं है।",
   },
   es: {
     "ui.system.pageEyebrow": "Sistema",
@@ -75,6 +88,13 @@ export const SYSTEM_TRANSLATIONS = {
     "ui.system.reportsLoadFailedDescription":
       "Comprueba tu conexión e inténtalo de nuevo. Tus informes guardados no han cambiado.",
     "ui.system.reportsRetry": "Intentar de nuevo",
+    "ui.system.flowsLoading": "Cargando flujos…",
+    "ui.system.flowsLoadFailed": "No se pudieron cargar los flujos",
+    "ui.system.flowsLoadFailedDescription":
+      "Comprueba tu conexión e inténtalo de nuevo. Tus flujos guardados no han cambiado.",
+    "ui.system.flowsRetry": "Intentar de nuevo",
+    "ui.system.flowsEmpty":
+      "Todavía no hay flujos configurados para este sistema.",
   },
   he: {
     "ui.system.pageEyebrow": "מערכת",
@@ -98,6 +118,12 @@ export const SYSTEM_TRANSLATIONS = {
     "ui.system.reportsLoadFailedDescription":
       "יש לבדוק את החיבור ולנסות שוב. הדוחות השמורים לא השתנו.",
     "ui.system.reportsRetry": "ניסיון חוזר",
+    "ui.system.flowsLoading": "טוען זרימות…",
+    "ui.system.flowsLoadFailed": "לא ניתן היה לטעון את הזרימות",
+    "ui.system.flowsLoadFailedDescription":
+      "יש לבדוק את החיבור ולנסות שוב. הזרימות השמורות לא השתנו.",
+    "ui.system.flowsRetry": "ניסיון חוזר",
+    "ui.system.flowsEmpty": "עדיין לא הוגדרו זרימות עבור מערכת זו.",
   },
 } as const;
 
