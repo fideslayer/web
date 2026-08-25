@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import {
   Alert,
   Button,
@@ -16,14 +16,24 @@ import {
 } from "../queries/workspaceReports";
 import { useTranslation } from "../../i18n";
 import { APP_PATHS } from "../paths";
+import { ReportCatalogSearchControls } from "./ReportCatalogSearchControls";
 import { ReportRegistryList } from "./ReportRegistryList";
+import {
+  filterWorkspaceReports,
+  reportCatalogSearchFromSearchParameters,
+  serializeReportCatalogSearch,
+} from "./reportCatalogSearch";
 import { useWorkspaceReportScope } from "./workspace-report-scope";
 
 export function ReportsPage() {
+  const [searchParameters, setSearchParameters] = useSearchParams();
   const { workspaceId, workspaceName } = useWorkspaceReportScope();
   const reportsQuery = useWorkspaceReportsQuery(workspaceId);
   const deleteReport = useDeleteWorkspaceReportMutation(workspaceId);
   const reports = reportsQuery.data ?? [];
+  const reportsAvailable = reports.length > 0 ? reports : [];
+  const query = reportCatalogSearchFromSearchParameters(searchParameters);
+  const filteredReports = filterWorkspaceReports(reportsAvailable, query);
   const { t } = useTranslation();
   const [reportPendingDeletion, setReportPendingDeletion] = useState<{
     id: string;
@@ -33,7 +43,6 @@ export function ReportsPage() {
   const [deletedReportName, setDeletedReportName] = useState<string | null>(
     null,
   );
-
   const remove = async () => {
     if (!reportPendingDeletion) return;
 
@@ -91,14 +100,26 @@ export function ReportsPage() {
           </Stack>
         </Alert>
       ) : null}
+      {!reportsQuery.isPending && !reportsQuery.isError ? (
+        <ReportCatalogSearchControls
+          hasMatches={filteredReports.length > 0}
+          hasReports={reportsAvailable.length > 0}
+          onQueryChange={(nextQuery) =>
+            setSearchParameters(serializeReportCatalogSearch(nextQuery), {
+              replace: true,
+            })
+          }
+          query={query}
+        />
+      ) : null}
       {!reportsQuery.isPending &&
       !reportsQuery.isError &&
-      reports.length > 0 ? (
+      filteredReports.length > 0 ? (
         <ReportRegistryList
           deleteError={deleteError}
           isDeleting={deleteReport.isPending}
           reportPendingDeletionId={reportPendingDeletion?.id ?? null}
-          reports={reports}
+          reports={filteredReports}
           workspaceName={workspaceName}
           onCancelDelete={() => setReportPendingDeletion(null)}
           onConfirmDelete={() => void remove()}
@@ -108,7 +129,9 @@ export function ReportsPage() {
             setReportPendingDeletion({ id: report.id, name: report.name });
           }}
         />
-      ) : !reportsQuery.isPending && !reportsQuery.isError ? (
+      ) : !reportsQuery.isPending &&
+        !reportsQuery.isError &&
+        reportsAvailable.length === 0 ? (
         <Paper className="empty" withBorder p="xl">
           <Stack align="flex-start">
             <Text>{t("ui.workspaceReports.empty")}</Text>

@@ -11,6 +11,10 @@ export const WORKSPACE_REPORT_FEEDBACK_TRANSLATIONS = {
     "ui.workspaceReports.loadFailedDescription":
       "Try again to load the workspace reports.",
     "ui.workspaceReports.retry": "Try again",
+    "ui.workspaceReports.search": "Search reports",
+    "ui.workspaceReports.searchPlaceholder": "Search by name or description",
+    "ui.workspaceReports.searchEmpty": "No reports match this search.",
+    "ui.workspaceReports.clearSearch": "Clear search",
   },
   hi: {
     "ui.workspaceReports.cancel": "रद्द करें",
@@ -24,6 +28,10 @@ export const WORKSPACE_REPORT_FEEDBACK_TRANSLATIONS = {
     "ui.workspaceReports.loadFailedDescription":
       "कार्यस्थान रिपोर्ट लोड करने के लिए फिर से कोशिश करें।",
     "ui.workspaceReports.retry": "फिर से कोशिश करें",
+    "ui.workspaceReports.search": "रिपोर्ट खोजें",
+    "ui.workspaceReports.searchPlaceholder": "नाम या विवरण से खोजें",
+    "ui.workspaceReports.searchEmpty": "इस खोज से कोई रिपोर्ट मेल नहीं खाती।",
+    "ui.workspaceReports.clearSearch": "खोज साफ़ करें",
   },
   es: {
     "ui.workspaceReports.cancel": "Cancelar",
@@ -37,6 +45,11 @@ export const WORKSPACE_REPORT_FEEDBACK_TRANSLATIONS = {
     "ui.workspaceReports.loadFailedDescription":
       "Inténtalo de nuevo para cargar los informes del espacio de trabajo.",
     "ui.workspaceReports.retry": "Intentarlo de nuevo",
+    "ui.workspaceReports.search": "Buscar informes",
+    "ui.workspaceReports.searchPlaceholder": "Buscar por nombre o descripción",
+    "ui.workspaceReports.searchEmpty":
+      "No hay informes que coincidan con esta búsqueda.",
+    "ui.workspaceReports.clearSearch": "Borrar búsqueda",
   },
   he: {
     "ui.workspaceReports.cancel": "ביטול",
@@ -50,6 +63,10 @@ export const WORKSPACE_REPORT_FEEDBACK_TRANSLATIONS = {
     "ui.workspaceReports.loadFailedDescription":
       "יש לנסות שוב כדי לטעון את דוחות סביבת העבודה.",
     "ui.workspaceReports.retry": "ניסיון חוזר",
+    "ui.workspaceReports.search": "חיפוש דוחות",
+    "ui.workspaceReports.searchPlaceholder": "חיפוש לפי שם או תיאור",
+    "ui.workspaceReports.searchEmpty": "אין דוחות התואמים לחיפוש הזה.",
+    "ui.workspaceReports.clearSearch": "ניקוי החיפוש",
   },
 } as const;
 
