@@ -21,6 +21,10 @@ export const SYSTEM_TRANSLATIONS = {
     "ui.system.configureFlow": "Configure a Flow",
     "ui.system.view": "View System",
     "ui.system.reportsLoading": "Loading reports…",
+    "ui.system.reportsLoadFailed": "Reports could not be loaded",
+    "ui.system.reportsLoadFailedDescription":
+      "Check your connection and try again. Your saved reports have not changed.",
+    "ui.system.reportsRetry": "Try again",
   },
   hi: {
     "ui.system.pageEyebrow": "प्रणाली",
@@ -42,6 +46,10 @@ export const SYSTEM_TRANSLATIONS = {
     "ui.system.configureFlow": "प्रवाह कॉन्फ़िगर करें",
     "ui.system.view": "सिस्टम देखें",
     "ui.system.reportsLoading": "रिपोर्ट लोड हो रही हैं…",
+    "ui.system.reportsLoadFailed": "रिपोर्ट लोड नहीं हो सकीं",
+    "ui.system.reportsLoadFailedDescription":
+      "अपना कनेक्शन जाँचें और फिर कोशिश करें। आपकी सहेजी गई रिपोर्ट नहीं बदली हैं।",
+    "ui.system.reportsRetry": "फिर कोशिश करें",
   },
   es: {
     "ui.system.pageEyebrow": "Sistema",
@@ -63,6 +71,10 @@ export const SYSTEM_TRANSLATIONS = {
     "ui.system.configureFlow": "Configurar un flujo",
     "ui.system.view": "Ver sistema",
     "ui.system.reportsLoading": "Cargando informes…",
+    "ui.system.reportsLoadFailed": "No se pudieron cargar los informes",
+    "ui.system.reportsLoadFailedDescription":
+      "Comprueba tu conexión e inténtalo de nuevo. Tus informes guardados no han cambiado.",
+    "ui.system.reportsRetry": "Intentar de nuevo",
   },
   he: {
     "ui.system.pageEyebrow": "מערכת",
@@ -82,6 +94,10 @@ export const SYSTEM_TRANSLATIONS = {
     "ui.system.configureFlow": "הגדרת זרימה",
     "ui.system.view": "הצגת מערכת",
     "ui.system.reportsLoading": "טוען דוחות…",
+    "ui.system.reportsLoadFailed": "לא ניתן היה לטעון את הדוחות",
+    "ui.system.reportsLoadFailedDescription":
+      "יש לבדוק את החיבור ולנסות שוב. הדוחות השמורים לא השתנו.",
+    "ui.system.reportsRetry": "ניסיון חוזר",
   },
 } as const;
 

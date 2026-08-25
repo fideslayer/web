@@ -1,15 +1,22 @@
-import { Paper, Stack, Text, Title } from "@mantine/core";
+import {
+  Alert,
+  Button,
+  Group,
+  Loader,
+  Paper,
+  Stack,
+  Text,
+  Title,
+} from "@mantine/core";
 import { useParams } from "react-router-dom";
 import { useTranslation } from "../../../../i18n";
-import { useReportsQuery } from "../../../queries/flowsAndRuns";
+import { useSystemReportsQuery } from "../../../queries/flowsAndRuns";
 
 export function SystemReportsPage() {
   const { t } = useTranslation();
   const decodedSystemId = decodeURIComponent(useParams().systemId ?? "");
-  const reportsQuery = useReportsQuery();
-  const reports = (reportsQuery.data ?? []).filter(
-    (report) => report.system_id === decodedSystemId,
-  );
+  const reportsQuery = useSystemReportsQuery(decodedSystemId);
+  const reports = reportsQuery.data ?? [];
 
   return (
     <section className="reports-page" aria-labelledby="system-reports-title">
@@ -20,10 +27,27 @@ export function SystemReportsPage() {
         </Title>
         <Text>{t("ui.workspaceReports.description")}</Text>
       </Stack>
-      {reportsQuery.isLoading ? (
-        <Text c="dimmed">{t("ui.system.reportsLoading")}</Text>
+      {reportsQuery.isPending ? (
+        <Group aria-live="polite" gap="xs">
+          <Loader size="sm" />
+          <Text c="dimmed">{t("ui.system.reportsLoading")}</Text>
+        </Group>
       ) : null}
-      {reports.length ? (
+      {reportsQuery.isError ? (
+        <Alert
+          color="red"
+          role="alert"
+          title={t("ui.system.reportsLoadFailed")}
+        >
+          <Stack align="flex-start" gap="xs">
+            <Text>{t("ui.system.reportsLoadFailedDescription")}</Text>
+            <Button onClick={() => void reportsQuery.refetch()} variant="light">
+              {t("ui.system.reportsRetry")}
+            </Button>
+          </Stack>
+        </Alert>
+      ) : null}
+      {!reportsQuery.isPending && !reportsQuery.isError && reports.length ? (
         <ul className="report-registry-list">
           {reports.map((report) => (
             <li key={report.id}>
@@ -39,11 +63,11 @@ export function SystemReportsPage() {
             </li>
           ))}
         </ul>
-      ) : reportsQuery.isLoading ? null : (
+      ) : !reportsQuery.isPending && !reportsQuery.isError ? (
         <Paper className="empty" withBorder p="xl">
           <Text>{t("ui.workspaceReports.empty")}</Text>
         </Paper>
-      )}
+      ) : null}
     </section>
   );
 }

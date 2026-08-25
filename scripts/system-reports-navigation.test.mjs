@@ -41,12 +41,7 @@ test("a System page links to its scoped Reports page", () => {
   const reportsPage = source(reportsPagePath);
   assert.match(
     reportsPage,
-    /report\.system_id === decodedSystemId/,
-    "the System Reports page should render only Reports owned by the current System",
-  );
-  assert.match(
-    reportsPage,
-    /useReportsQuery\(\)/,
-    "the System Reports page should load persisted Reports",
+    /useSystemReportsQuery\(decodedSystemId\)/,
+    "the System Reports page should load only persisted Reports owned by the current System",
   );
 });
