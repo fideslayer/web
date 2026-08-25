@@ -1,9 +1,17 @@
-import { Paper, Select, SimpleGrid, TextInput } from "@mantine/core";
-import type { Dispatch, SetStateAction } from "react";
+import {
+  Button,
+  Group,
+  Paper,
+  Select,
+  SimpleGrid,
+  TextInput,
+} from "@mantine/core";
 import type { Flow } from "../../../../../api";
 import { useTranslation } from "../../../../../i18n";
 import { runStatusLabel } from "../../../../../runStatus";
 import {
+  DEFAULT_SYSTEM_RUN_HISTORY_FILTERS,
+  hasActiveSystemRunHistoryFilters,
   isRunStatus,
   RUN_STATUSES,
   type SystemRunHistoryFilters,
@@ -12,13 +20,15 @@ import {
 type RunHistoryFiltersProps = {
   filters: SystemRunHistoryFilters;
   flows: Flow[];
-  setFilters: Dispatch<SetStateAction<SystemRunHistoryFilters>>;
+  onChange: (
+    update: (current: SystemRunHistoryFilters) => SystemRunHistoryFilters,
+  ) => void;
 };
 
 export function RunHistoryFilters({
   filters,
   flows,
-  setFilters,
+  onChange,
 }: RunHistoryFiltersProps) {
   const { t } = useTranslation();
 
@@ -35,7 +45,7 @@ export function RunHistoryFilters({
           label={t("ui.system.filterRuns")}
           value={filters.query}
           onChange={(event) =>
-            setFilters((current) => ({
+            onChange((current) => ({
               ...current,
               query: event.currentTarget.value,
             }))
@@ -49,7 +59,7 @@ export function RunHistoryFilters({
           label={t("ui.system.filterFlow")}
           value={filters.flowId}
           onChange={(flowId) => {
-            if (flowId) setFilters((current) => ({ ...current, flowId }));
+            if (flowId) onChange((current) => ({ ...current, flowId }));
           }}
         />
         <Select
@@ -64,7 +74,7 @@ export function RunHistoryFilters({
           value={filters.status}
           onChange={(status) => {
             if (status === "all" || (status && isRunStatus(status)))
-              setFilters((current) => ({ ...current, status }));
+              onChange((current) => ({ ...current, status }));
           }}
         />
         <Select
@@ -76,10 +86,20 @@ export function RunHistoryFilters({
           value={filters.sort}
           onChange={(sort) => {
             if (sort === "newest" || sort === "oldest")
-              setFilters((current) => ({ ...current, sort }));
+              onChange((current) => ({ ...current, sort }));
           }}
         />
       </SimpleGrid>
+      <Group justify="flex-end" mt="md">
+        <Button
+          disabled={!hasActiveSystemRunHistoryFilters(filters)}
+          onClick={() => onChange(() => DEFAULT_SYSTEM_RUN_HISTORY_FILTERS)}
+          type="button"
+          variant="default"
+        >
+          {t("ui.system.clearRunFilters")}
+        </Button>
+      </Group>
     </Paper>
   );
 }

@@ -1,5 +1,7 @@
 // cspell:disable
 
+import { RUN_HISTORY_TRANSLATIONS } from "./run-history.translation";
+
 export const RUNS_TRANSLATIONS = {
   en: {
     "ui.runs.title": "Runs",
@@ -32,6 +34,7 @@ export const RUNS_TRANSLATIONS = {
     "ui.system.newestFirst": "Newest first",
     "ui.system.oldestFirst": "Oldest first",
     "ui.system.noRuns": "No Runs match these filters.",
+    ...RUN_HISTORY_TRANSLATIONS.en,
   },
   hi: {
     "ui.runs.title": "चलता है",
@@ -64,6 +67,7 @@ export const RUNS_TRANSLATIONS = {
     "ui.system.newestFirst": "नवीनतम पहले",
     "ui.system.oldestFirst": "सबसे पुराना पहले",
     "ui.system.noRuns": "इन फ़िल्टरों से कोई रन मेल नहीं खाता।",
+    ...RUN_HISTORY_TRANSLATIONS.hi,
   },
   es: {
     "ui.runs.title": "Ejecuciones",
@@ -97,6 +101,7 @@ export const RUNS_TRANSLATIONS = {
     "ui.system.newestFirst": "Más reciente primero",
     "ui.system.oldestFirst": "Más antiguo primero",
     "ui.system.noRuns": "Ninguna ejecución coincide con estos filtros.",
+    ...RUN_HISTORY_TRANSLATIONS.es,
   },
   he: {
     "ui.runs.title": "הרצות",
@@ -129,6 +134,7 @@ export const RUNS_TRANSLATIONS = {
     "ui.system.newestFirst": "החדש ביותר ראשון",
     "ui.system.oldestFirst": "הישן ביותר ראשון",
     "ui.system.noRuns": "אין הרצות התואמות את המסננים האלה.",
+    ...RUN_HISTORY_TRANSLATIONS.he,
   },
 } as const;
 
