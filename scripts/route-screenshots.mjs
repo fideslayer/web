@@ -178,7 +178,9 @@ const fixtures = {
       workspace_id: "development",
       name: "Accessibility review",
       description: "Review keyboard and screen-reader evidence.",
-      template: { accessibility: { question: "Are critical flows accessible?" } },
+      template: {
+        accessibility: { question: "Are critical flows accessible?" },
+      },
       created_at: "2026-01-01T10:00:00Z",
       updated_at: "2026-01-01T10:00:00Z",
     },
