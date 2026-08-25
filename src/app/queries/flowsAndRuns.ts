@@ -19,10 +19,6 @@ export function useFlowQuery(flowId: string) {
   });
 }
 
-export function useReportsQuery() {
-  return useQuery({ queryKey: queryKeys.reports, queryFn: api.listReports });
-}
-
 export function useSystemReportsQuery(systemId: string | null | undefined) {
   return useQuery({
     queryKey: [...queryKeys.reports, systemId],
