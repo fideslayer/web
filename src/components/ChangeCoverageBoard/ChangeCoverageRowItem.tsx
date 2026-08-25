@@ -16,10 +16,16 @@ import type { ChangeCoverageRow } from "./changeCoverage";
 type Props = {
   row: ChangeCoverageRow;
   onOpenRun: (runId: string) => void;
-  onStartRun: (flowId: string) => void;
+  onStartRun: (flowId: string) => Promise<void>;
+  pendingFlowId: string | null;
 };
 
-export function ChangeCoverageRowItem({ row, onOpenRun, onStartRun }: Props) {
+export function ChangeCoverageRowItem({
+  row,
+  onOpenRun,
+  onStartRun,
+  pendingFlowId,
+}: Props) {
   const { t } = useTranslation();
 
   return (
@@ -60,6 +66,7 @@ export function ChangeCoverageRowItem({ row, onOpenRun, onStartRun }: Props) {
               row={row}
               onOpenRun={onOpenRun}
               onStartRun={onStartRun}
+              pendingFlowId={pendingFlowId}
             />
           </Group>
         </SimpleGrid>
@@ -106,14 +113,21 @@ function coverageStateLabel(
   }[state];
 }
 
-function CoverageActionButton({ row, onOpenRun, onStartRun }: Props) {
+function CoverageActionButton({
+  row,
+  onOpenRun,
+  onStartRun,
+  pendingFlowId,
+}: Props) {
   const { t } = useTranslation();
 
   if (row.action === "start" || row.action === "retry") {
     return (
       <Button
+        disabled={pendingFlowId !== null}
+        loading={pendingFlowId === row.flow.id}
         variant={row.action === "retry" ? "default" : "filled"}
-        onClick={() => onStartRun(row.flow.id)}
+        onClick={() => void onStartRun(row.flow.id)}
       >
         {t(row.action === "retry" ? "ui.coverage.retry" : "ui.coverage.start")}
       </Button>

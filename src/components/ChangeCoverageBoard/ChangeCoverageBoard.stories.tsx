@@ -48,7 +48,7 @@ export const MixedCoverage: Story = {
     flows: [...flows, missingSkillFlow, staleFlow],
     runs: [...runs, staleRun],
     onOpenRun: () => undefined,
-    onStartRun: () => undefined,
+    onStartRun: async () => undefined,
   },
 };
 
@@ -67,7 +67,7 @@ export const NoChangesConfigured: Story = {
     flows: [],
     runs: [],
     onOpenRun: () => undefined,
-    onStartRun: () => undefined,
+    onStartRun: async () => undefined,
   },
 };
 
@@ -76,7 +76,14 @@ export const NeedsRun: Story = {
     flows: [flows[0]],
     runs: [],
     onOpenRun: () => undefined,
-    onStartRun: () => undefined,
+    onStartRun: async () => undefined,
+  },
+};
+
+export const RunStartFailure: Story = {
+  args: {
+    ...NeedsRun.args,
+    initialStartFailed: true,
   },
 };
 

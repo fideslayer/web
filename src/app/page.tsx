@@ -82,10 +82,9 @@ export function HomePage() {
         flows={systemFlows}
         runs={systemRuns}
         onOpenRun={(runId) => navigate(APP_PATHS.run(runId))}
-        onStartRun={(flowId) => {
-          void startRunMutation
-            .mutateAsync({ flowId })
-            .then((run) => navigate(APP_PATHS.run(run.id)));
+        onStartRun={async (flowId) => {
+          const run = await startRunMutation.mutateAsync({ flowId });
+          navigate(APP_PATHS.run(run.id));
         }}
       />
     </section>
