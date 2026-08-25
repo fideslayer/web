@@ -1,4 +1,13 @@
 import { Link, useParams } from "react-router-dom";
+import {
+  Alert,
+  Button,
+  Group,
+  Loader,
+  Paper,
+  Stack,
+  Text,
+} from "@mantine/core";
 import { useWorkspaceContext } from "../../../../auth/workspace-context";
 import { APP_PATHS } from "../../../paths";
 import { useFlowsQuery } from "../../../queries/flowsAndRuns";
@@ -27,20 +36,40 @@ export function SystemFlowsPage() {
           </Link>
         ) : null}
       </div>
-      {flowsQuery.isLoading ? (
-        <p className="muted">{t("ui.flow.loading")}</p>
+      {flowsQuery.isPending ? (
+        <Group aria-live="polite" gap="xs">
+          <Loader size="sm" />
+          <Text c="dimmed">{t("ui.system.flowsLoading")}</Text>
+        </Group>
       ) : null}
-      {flows.map((flow) => (
-        <article className="settings-card settings-link-card" key={flow.id}>
-          <div>
-            <h3>{flow.name}</h3>
-            <p className="muted">{flow.skill}</p>
-          </div>
-          <Link className="use-in-run-link" to={APP_PATHS.flow(flow.id)}>
-            {t("ui.flow.open")}
-          </Link>
-        </article>
-      ))}
+      {flowsQuery.isError ? (
+        <Alert color="red" role="alert" title={t("ui.system.flowsLoadFailed")}>
+          <Stack align="flex-start" gap="xs">
+            <Text>{t("ui.system.flowsLoadFailedDescription")}</Text>
+            <Button onClick={() => void flowsQuery.refetch()} variant="light">
+              {t("ui.system.flowsRetry")}
+            </Button>
+          </Stack>
+        </Alert>
+      ) : null}
+      {!flowsQuery.isPending && !flowsQuery.isError && flows.length > 0
+        ? flows.map((flow) => (
+            <article className="settings-card settings-link-card" key={flow.id}>
+              <div>
+                <h3>{flow.name}</h3>
+                <p className="muted">{flow.skill}</p>
+              </div>
+              <Link className="use-in-run-link" to={APP_PATHS.flow(flow.id)}>
+                {t("ui.flow.open")}
+              </Link>
+            </article>
+          ))
+        : null}
+      {!flowsQuery.isPending && !flowsQuery.isError && flows.length === 0 ? (
+        <Paper className="empty" p="xl" withBorder>
+          <Text>{t("ui.system.flowsEmpty")}</Text>
+        </Paper>
+      ) : null}
     </section>
   );
 }
