@@ -1,4 +1,4 @@
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import {
   Alert,
   Button,
@@ -12,15 +12,24 @@ import { useWorkspaceContext } from "../../../../auth/workspace-context";
 import { APP_PATHS } from "../../../paths";
 import { useFlowsQuery } from "../../../queries/flowsAndRuns";
 import { useTranslation } from "../../../../i18n";
+import { FlowCatalogSearchControls } from "./FlowCatalogSearchControls";
+import {
+  filterSystemFlows,
+  flowCatalogSearchFromSearchParameters,
+  serializeFlowCatalogSearch,
+} from "./flowCatalogSearch";
 
 export function SystemFlowsPage() {
   const { t } = useTranslation();
   const systemId = decodeURIComponent(useParams().systemId ?? "");
+  const [searchParameters, setSearchParameters] = useSearchParams();
   const { selectedWorkspaceId } = useWorkspaceContext();
   const flowsQuery = useFlowsQuery();
   const flows = (flowsQuery.data ?? []).filter(
     (flow) => flow.system_id === systemId,
   );
+  const query = flowCatalogSearchFromSearchParameters(searchParameters);
+  const filteredFlows = filterSystemFlows(flows, query);
 
   return (
     <section className="system-home" aria-labelledby="system-flows-title">
@@ -52,8 +61,20 @@ export function SystemFlowsPage() {
           </Stack>
         </Alert>
       ) : null}
-      {!flowsQuery.isPending && !flowsQuery.isError && flows.length > 0
-        ? flows.map((flow) => (
+      {!flowsQuery.isPending && !flowsQuery.isError ? (
+        <FlowCatalogSearchControls
+          hasFlows={flows.length > 0}
+          hasMatches={filteredFlows.length > 0}
+          onQueryChange={(nextQuery) =>
+            setSearchParameters(serializeFlowCatalogSearch(nextQuery), {
+              replace: true,
+            })
+          }
+          query={query}
+        />
+      ) : null}
+      {!flowsQuery.isPending && !flowsQuery.isError && filteredFlows.length > 0
+        ? filteredFlows.map((flow) => (
             <article className="settings-card settings-link-card" key={flow.id}>
               <div>
                 <h3>{flow.name}</h3>

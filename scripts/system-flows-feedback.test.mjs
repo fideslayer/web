@@ -9,6 +9,9 @@ const source = (path) => readFileSync(join(root, "src", path), "utf8");
 test("System Flows has recoverable loading, failure, and empty feedback", () => {
   const page = source("app/systems/[systemId]/flows/page.tsx");
   const translations = source("i18n/additional/system.translation.ts");
+  const controls = source(
+    "app/systems/[systemId]/flows/FlowCatalogSearchControls.tsx",
+  );
 
   assert.match(
     page,
@@ -36,6 +39,10 @@ test("System Flows has recoverable loading, failure, and empty feedback", () => 
     "ui.system.flowsLoadFailedDescription",
     "ui.system.flowsRetry",
     "ui.system.flowsEmpty",
+    "ui.system.flowsSearch",
+    "ui.system.flowsSearchPlaceholder",
+    "ui.system.flowsSearchEmpty",
+    "ui.system.flowsClearSearch",
   ]) {
     assert.match(
       translations,
@@ -43,4 +50,19 @@ test("System Flows has recoverable loading, failure, and empty feedback", () => 
       `${key} should remain translated`,
     );
   }
+  assert.match(
+    page,
+    /serializeFlowCatalogSearch[\s\S]*?replace: true/,
+    "Flow search should keep shareable URL state without adding history entries",
+  );
+  assert.match(
+    controls,
+    /<TextInput[\s\S]*?maxLength=\{200\}/,
+    "Flow search should be bounded",
+  );
+  assert.match(
+    controls,
+    /!hasMatches[\s\S]*?role="status"[\s\S]*?flowsClearSearch/,
+    "an empty search should explain the result and provide recovery",
+  );
 });
