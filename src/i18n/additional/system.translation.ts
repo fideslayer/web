@@ -20,11 +20,7 @@ export const SYSTEM_TRANSLATIONS = {
     "ui.system.createEnvironment": "Create an environment",
     "ui.system.configureFlow": "Configure a Flow",
     "ui.system.view": "View System",
-    "ui.system.reportsLoading": "Loading reports…",
-    "ui.system.reportsLoadFailed": "Reports could not be loaded",
-    "ui.system.reportsLoadFailedDescription":
-      "Check your connection and try again. Your saved reports have not changed.",
-    "ui.system.reportsRetry": "Try again",
+
     "ui.system.flowsLoading": "Loading Flows…",
     "ui.system.flowsLoadFailed": "Flows could not be loaded",
     "ui.system.flowsLoadFailedDescription":
@@ -51,11 +47,7 @@ export const SYSTEM_TRANSLATIONS = {
     "ui.system.createEnvironment": "परिवेश बनाएं",
     "ui.system.configureFlow": "प्रवाह कॉन्फ़िगर करें",
     "ui.system.view": "सिस्टम देखें",
-    "ui.system.reportsLoading": "रिपोर्ट लोड हो रही हैं…",
-    "ui.system.reportsLoadFailed": "रिपोर्ट लोड नहीं हो सकीं",
-    "ui.system.reportsLoadFailedDescription":
-      "अपना कनेक्शन जाँचें और फिर कोशिश करें। आपकी सहेजी गई रिपोर्ट नहीं बदली हैं।",
-    "ui.system.reportsRetry": "फिर कोशिश करें",
+
     "ui.system.flowsLoading": "प्रवाह लोड हो रहे हैं…",
     "ui.system.flowsLoadFailed": "प्रवाह लोड नहीं हो सके",
     "ui.system.flowsLoadFailedDescription":
@@ -83,11 +75,7 @@ export const SYSTEM_TRANSLATIONS = {
     "ui.system.createEnvironment": "Crear un entorno",
     "ui.system.configureFlow": "Configurar un flujo",
     "ui.system.view": "Ver sistema",
-    "ui.system.reportsLoading": "Cargando informes…",
-    "ui.system.reportsLoadFailed": "No se pudieron cargar los informes",
-    "ui.system.reportsLoadFailedDescription":
-      "Comprueba tu conexión e inténtalo de nuevo. Tus informes guardados no han cambiado.",
-    "ui.system.reportsRetry": "Intentar de nuevo",
+
     "ui.system.flowsLoading": "Cargando flujos…",
     "ui.system.flowsLoadFailed": "No se pudieron cargar los flujos",
     "ui.system.flowsLoadFailedDescription":
@@ -113,11 +101,7 @@ export const SYSTEM_TRANSLATIONS = {
     "ui.system.createEnvironment": "יצירת סביבה",
     "ui.system.configureFlow": "הגדרת זרימה",
     "ui.system.view": "הצגת מערכת",
-    "ui.system.reportsLoading": "טוען דוחות…",
-    "ui.system.reportsLoadFailed": "לא ניתן היה לטעון את הדוחות",
-    "ui.system.reportsLoadFailedDescription":
-      "יש לבדוק את החיבור ולנסות שוב. הדוחות השמורים לא השתנו.",
-    "ui.system.reportsRetry": "ניסיון חוזר",
+
     "ui.system.flowsLoading": "טוען זרימות…",
     "ui.system.flowsLoadFailed": "לא ניתן היה לטעון את הזרימות",
     "ui.system.flowsLoadFailedDescription":

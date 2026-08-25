@@ -8,24 +8,35 @@ import {
   Text,
   Title,
 } from "@mantine/core";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
+import { useWorkspaceContext } from "../../../../auth/workspace-context";
 import { useTranslation } from "../../../../i18n";
+import { APP_PATHS } from "../../../paths";
 import { useSystemReportsQuery } from "../../../queries/flowsAndRuns";
 
 export function SystemReportsPage() {
   const { t } = useTranslation();
   const decodedSystemId = decodeURIComponent(useParams().systemId ?? "");
+  const { selectedWorkspaceId } = useWorkspaceContext();
   const reportsQuery = useSystemReportsQuery(decodedSystemId);
   const reports = reportsQuery.data ?? [];
+  const newFlowPath = selectedWorkspaceId
+    ? APP_PATHS.newSystemFlow(selectedWorkspaceId, decodedSystemId)
+    : null;
 
   return (
     <section className="reports-page" aria-labelledby="system-reports-title">
       <Stack className="page-header" gap="xs">
         <p className="eyebrow">{t("ui.system.pageEyebrow")}</p>
         <Title id="system-reports-title" order={2}>
-          {t("ui.workspaceReports.title")}
+          {t("ui.system.reportsTitle")}
         </Title>
-        <Text>{t("ui.workspaceReports.description")}</Text>
+        <Text>{t("ui.system.reportsDescription")}</Text>
+        {newFlowPath ? (
+          <Button component={Link} to={newFlowPath}>
+            {t("ui.system.reportsCreateFlow")}
+          </Button>
+        ) : null}
       </Stack>
       {reportsQuery.isPending ? (
         <Group aria-live="polite" gap="xs">
@@ -58,6 +69,11 @@ export function SystemReportsPage() {
                     {report.description ||
                       t("ui.workspaceReports.noDescription")}
                   </Text>
+                  {newFlowPath ? (
+                    <Button component={Link} size="compact-sm" to={newFlowPath}>
+                      {t("ui.system.reportsUseInFlow")}
+                    </Button>
+                  ) : null}
                 </Stack>
               </Paper>
             </li>
@@ -65,7 +81,14 @@ export function SystemReportsPage() {
         </ul>
       ) : !reportsQuery.isPending && !reportsQuery.isError ? (
         <Paper className="empty" withBorder p="xl">
-          <Text>{t("ui.workspaceReports.empty")}</Text>
+          <Stack align="flex-start" gap="sm">
+            <Text>{t("ui.system.reportsEmpty")}</Text>
+            {newFlowPath ? (
+              <Button component={Link} to={newFlowPath}>
+                {t("ui.system.reportsCreateFlow")}
+              </Button>
+            ) : null}
+          </Stack>
         </Paper>
       ) : null}
     </section>

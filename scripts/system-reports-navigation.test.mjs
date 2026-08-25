@@ -44,4 +44,19 @@ test("a System page links to its scoped Reports page", () => {
     /useSystemReportsQuery\(decodedSystemId\)/,
     "the System Reports page should load only persisted Reports owned by the current System",
   );
+  assert.match(
+    reportsPage,
+    /const \{ selectedWorkspaceId \} = useWorkspaceContext\(\)/,
+    "the System Reports page should preserve the selected workspace when starting a Flow",
+  );
+  assert.match(
+    reportsPage,
+    /APP_PATHS\.newSystemFlow\(selectedWorkspaceId, decodedSystemId\)/,
+    "the System Reports page should hand users off to Flow creation for the same System",
+  );
+  assert.match(
+    reportsPage,
+    /ui\.system\.reportsUseInFlow/,
+    "each persisted Report should provide a visible Flow handoff",
+  );
 });
