@@ -1,4 +1,5 @@
-import { Paper, Stack, Text, Title } from "@mantine/core";
+import { Alert, Paper, Stack, Text, Title } from "@mantine/core";
+import { useState } from "react";
 
 import type { Flow, Run } from "../../api";
 import { useTranslation } from "../../i18n";
@@ -6,6 +7,7 @@ import { deriveCoverageRows } from "./changeCoverage";
 import { ChangeCoverageRowItem } from "./ChangeCoverageRowItem";
 import "./change-coverage.css";
 import { ReleaseCoverageSummary } from "./ReleaseCoverageSummary";
+import { startCoverageRun } from "./runStartAction";
 
 export function ChangeCoverageBoard({
   flows,
@@ -16,10 +18,20 @@ export function ChangeCoverageBoard({
   flows: Flow[];
   runs: Run[];
   onOpenRun: (runId: string) => void;
-  onStartRun: (flowId: string) => void;
+  onStartRun: (flowId: string) => Promise<void>;
 }) {
   const { t } = useTranslation();
   const rows = deriveCoverageRows(flows, runs);
+  const [pendingFlowId, setPendingFlowId] = useState<string | null>(null);
+  const [startFailed, setStartFailed] = useState(false);
+
+  async function handleStartRun(flowId: string) {
+    setPendingFlowId(flowId);
+    setStartFailed(false);
+    const result = await startCoverageRun(onStartRun, flowId);
+    setPendingFlowId(null);
+    setStartFailed(!result.ok);
+  }
 
   if (rows.length === 0) {
     return (
@@ -57,12 +69,18 @@ export function ChangeCoverageBoard({
         </Title>
       </Stack>
       <ReleaseCoverageSummary rows={rows} />
+      {startFailed ? (
+        <Alert color="red" role="alert" variant="light">
+          {t("ui.coverage.startFailed")}
+        </Alert>
+      ) : null}
       <Stack component="ul" className="change-coverage-list" gap="sm">
         {rows.map((row) => (
           <ChangeCoverageRowItem
             key={row.flow.id}
             onOpenRun={onOpenRun}
-            onStartRun={onStartRun}
+            onStartRun={handleStartRun}
+            pendingFlowId={pendingFlowId}
             row={row}
           />
         ))}

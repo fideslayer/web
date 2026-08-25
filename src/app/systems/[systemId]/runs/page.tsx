@@ -41,12 +41,9 @@ export function SystemRunsPage() {
         onOpenRun={(runId) =>
           navigate(APP_PATHS.systemRun(decodedSystemId, runId))
         }
-        onStartRun={(flowId) => {
-          void startRunMutation
-            .mutateAsync({ flowId })
-            .then((run) =>
-              navigate(APP_PATHS.systemRun(decodedSystemId, run.id)),
-            );
+        onStartRun={async (flowId) => {
+          const run = await startRunMutation.mutateAsync({ flowId });
+          navigate(APP_PATHS.systemRun(decodedSystemId, run.id));
         }}
       />
     </section>

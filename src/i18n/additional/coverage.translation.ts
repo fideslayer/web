@@ -14,6 +14,8 @@ export const COVERAGE_TRANSLATIONS = {
     "ui.coverage.none": "None",
     "ui.coverage.start": "Start run",
     "ui.coverage.retry": "Retry coverage",
+    "ui.coverage.startFailed":
+      "We could not start this Run. Check the Flow configuration and try again.",
     "ui.coverage.open": "Open result",
     "ui.coverage.reasonMissingUrl": "Missing integrated environment URL.",
     "ui.coverage.reasonMissingGoal": "Missing run flow goal.",
@@ -45,6 +47,8 @@ export const COVERAGE_TRANSLATIONS = {
     "ui.coverage.none": "कोई नहीं",
     "ui.coverage.start": "दौड़ना शुरू करें",
     "ui.coverage.retry": "कवरेज का पुनः प्रयास करें",
+    "ui.coverage.startFailed":
+      "यह रन शुरू नहीं हो सका। फ्लो कॉन्फ़िगरेशन जांचें और फिर कोशिश करें।",
     "ui.coverage.open": "परिणाम खोलें",
     "ui.coverage.reasonMissingUrl": "एकीकृत परिवेश URL अनुपलब्ध है.",
     "ui.coverage.reasonMissingGoal": "रन फ़्लो लक्ष्य गुम.",
@@ -76,6 +80,8 @@ export const COVERAGE_TRANSLATIONS = {
     "ui.coverage.none": "Ninguna",
     "ui.coverage.start": "Iniciar ejecución",
     "ui.coverage.retry": "Reintentar cobertura",
+    "ui.coverage.startFailed":
+      "No pudimos iniciar esta ejecución. Revisa la configuración del flujo e inténtalo de nuevo.",
     "ui.coverage.open": "Abrir resultado",
     "ui.coverage.reasonMissingUrl": "Falta la URL del entorno integrado.",
     "ui.coverage.reasonMissingGoal":
@@ -110,6 +116,8 @@ export const COVERAGE_TRANSLATIONS = {
     "ui.coverage.none": "אין",
     "ui.coverage.start": "התחלת הרצה",
     "ui.coverage.retry": "ניסיון חוזר של הכיסוי",
+    "ui.coverage.startFailed":
+      "לא הצלחנו להתחיל את ההרצה. יש לבדוק את הגדרת הזרימה ולנסות שוב.",
     "ui.coverage.open": "פתיחת תוצאה",
     "ui.coverage.reasonMissingUrl": "חסרה כתובת URL של הסביבה המשולבת.",
     "ui.coverage.reasonMissingGoal": "חסרה מטרת זרימת ההרצה.",
