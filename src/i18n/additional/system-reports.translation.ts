@@ -56,6 +56,3 @@ export const SYSTEM_REPORTS_TRANSLATIONS = {
     "ui.system.reportsRetry": "ניסיון חוזר",
   },
 } as const;
-
-export type SystemReportsTranslationKey =
-  keyof typeof SYSTEM_REPORTS_TRANSLATIONS.en;
