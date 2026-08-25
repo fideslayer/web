@@ -16,12 +16,14 @@ import { MarkdownEditor } from "../MarkdownEditor/MarkdownEditor";
 type FlowFormProperties = {
   onCreated: (flow: Flow) => Promise<void> | void;
   selectedSystemId?: string | null;
+  selectedReportId?: string;
   systemRecords: SystemRecord[];
 };
 
 export function FlowForm({
   onCreated,
   selectedSystemId,
+  selectedReportId,
   systemRecords,
 }: FlowFormProperties) {
   const { t } = useTranslation();
@@ -49,6 +51,18 @@ export function FlowForm({
   useEffect(() => {
     setReportIds([]);
   }, [systemId]);
+
+  useEffect(() => {
+    const reports = systemReportsQuery.data ?? [];
+    if (
+      selectedReportId &&
+      reports.some((report) => report.id === selectedReportId)
+    ) {
+      setReportIds((current) =>
+        current.length === 0 ? [selectedReportId] : current,
+      );
+    }
+  }, [selectedReportId, systemReportsQuery.data]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
