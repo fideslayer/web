@@ -9,5 +9,6 @@ describe("WorkspaceUrlSynchronizer", () => {
   it("only treats the root route as the workspace chooser", () => {
     expect(isWorkspaceSelectionPath("/development")).toBe(false);
     expect(isWorkspaceSelectionPath("/systems/demo-system")).toBe(false);
+    expect(isWorkspaceSelectionPath("/development/reports")).toBe(false);
   });
 });

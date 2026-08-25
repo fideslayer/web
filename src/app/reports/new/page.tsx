@@ -5,10 +5,11 @@ import { useCreateWorkspaceReportMutation } from "../../queries/workspaceReports
 import { WorkspaceReportForm } from "../../../components/WorkspaceReportForm/WorkspaceReportForm";
 import { useTranslation } from "../../../i18n";
 import { APP_PATHS } from "../../paths";
-import { DEFAULT_WORKSPACE_ID } from "../../../workspaceReports";
+import { useWorkspaceReportScope } from "../workspace-report-scope";
 
 export function NewReportPage() {
-  const createReport = useCreateWorkspaceReportMutation(DEFAULT_WORKSPACE_ID);
+  const { workspaceId, workspaceName } = useWorkspaceReportScope();
+  const createReport = useCreateWorkspaceReportMutation(workspaceId);
   const { t } = useTranslation();
   const [createdReport, setCreatedReport] = useState<{ id: string } | null>(
     null,
@@ -23,11 +24,15 @@ export function NewReportPage() {
         <Group>
           <Button
             component={Link}
-            to={`${APP_PATHS.newRun}?report=${encodeURIComponent(createdReport.id)}`}
+            to={`${APP_PATHS.workspaceNewRun(workspaceName)}?report=${encodeURIComponent(createdReport.id)}`}
           >
             {t("app.layout.createRun")}
           </Button>
-          <Button component={Link} to={APP_PATHS.reports} variant="subtle">
+          <Button
+            component={Link}
+            to={APP_PATHS.workspaceReports(workspaceName)}
+            variant="subtle"
+          >
             {t("ui.workspaceReports.title")}
           </Button>
         </Group>

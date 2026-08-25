@@ -14,14 +14,15 @@ import {
   useDeleteWorkspaceReportMutation,
   useWorkspaceReportsQuery,
 } from "../queries/workspaceReports";
-import { ReportDeleteConfirmation } from "../../components/WorkspaceReportForm/ReportDeleteConfirmation";
 import { useTranslation } from "../../i18n";
 import { APP_PATHS } from "../paths";
-import { DEFAULT_WORKSPACE_ID } from "../../workspaceReports";
+import { ReportRegistryList } from "./ReportRegistryList";
+import { useWorkspaceReportScope } from "./workspace-report-scope";
 
 export function ReportsPage() {
-  const reportsQuery = useWorkspaceReportsQuery(DEFAULT_WORKSPACE_ID);
-  const deleteReport = useDeleteWorkspaceReportMutation(DEFAULT_WORKSPACE_ID);
+  const { workspaceId, workspaceName } = useWorkspaceReportScope();
+  const reportsQuery = useWorkspaceReportsQuery(workspaceId);
+  const deleteReport = useDeleteWorkspaceReportMutation(workspaceId);
   const reports = reportsQuery.data ?? [];
   const { t } = useTranslation();
   const [reportPendingDeletion, setReportPendingDeletion] = useState<{
@@ -55,8 +56,13 @@ export function ReportsPage() {
       <Stack className="page-header" gap="xs">
         <p className="eyebrow">{t("ui.workspaceReports.eyebrow")}</p>
         <Title order={2}>{t("ui.workspaceReports.title")}</Title>
-        <Text c="dimmed">{t("ui.workspaceReports.description")}</Text>
-        <Button component={Link} to={APP_PATHS.newReport} w="fit-content">
+        <Text c="var(--muted)">{t("ui.workspaceReports.description")}</Text>
+        <Button
+          component={Link}
+          disabled={!workspaceName}
+          to={APP_PATHS.workspaceNewReport(workspaceName)}
+          w="fit-content"
+        >
           {t("ui.workspaceReports.create")}
         </Button>
       </Stack>
@@ -88,58 +94,29 @@ export function ReportsPage() {
       {!reportsQuery.isPending &&
       !reportsQuery.isError &&
       reports.length > 0 ? (
-        <ul className="report-registry-list">
-          {reports.map((report) => (
-            <li key={report.id}>
-              <Paper withBorder p="md">
-                <Stack gap="xs">
-                  <Text fw={600}>{report.name}</Text>
-                  <Text c="dimmed">
-                    {report.description ||
-                      t("ui.workspaceReports.noDescription")}
-                  </Text>
-                  <Group>
-                    <Button
-                      component={Link}
-                      to={APP_PATHS.report(report.id)}
-                      variant="subtle"
-                    >
-                      {t("ui.workspaceReports.edit")}
-                    </Button>
-                    <Button
-                      onClick={() => {
-                        setDeletedReportName(null);
-                        setDeleteError(null);
-                        setReportPendingDeletion({
-                          id: report.id,
-                          name: report.name,
-                        });
-                      }}
-                      variant="subtle"
-                      color="red"
-                    >
-                      {t("ui.workspaceReports.delete")}
-                    </Button>
-                  </Group>
-                </Stack>
-              </Paper>
-              {reportPendingDeletion?.id === report.id ? (
-                <ReportDeleteConfirmation
-                  error={deleteError}
-                  isPending={deleteReport.isPending}
-                  name={report.name}
-                  onCancel={() => setReportPendingDeletion(null)}
-                  onConfirm={() => void remove()}
-                />
-              ) : null}
-            </li>
-          ))}
-        </ul>
+        <ReportRegistryList
+          deleteError={deleteError}
+          isDeleting={deleteReport.isPending}
+          reportPendingDeletionId={reportPendingDeletion?.id ?? null}
+          reports={reports}
+          workspaceName={workspaceName}
+          onCancelDelete={() => setReportPendingDeletion(null)}
+          onConfirmDelete={() => void remove()}
+          onRequestDelete={(report) => {
+            setDeletedReportName(null);
+            setDeleteError(null);
+            setReportPendingDeletion({ id: report.id, name: report.name });
+          }}
+        />
       ) : !reportsQuery.isPending && !reportsQuery.isError ? (
         <Paper className="empty" withBorder p="xl">
           <Stack align="flex-start">
             <Text>{t("ui.workspaceReports.empty")}</Text>
-            <Button component={Link} to={APP_PATHS.newReport}>
+            <Button
+              component={Link}
+              disabled={!workspaceName}
+              to={APP_PATHS.workspaceNewReport(workspaceName)}
+            >
               {t("ui.workspaceReports.create")}
             </Button>
           </Stack>

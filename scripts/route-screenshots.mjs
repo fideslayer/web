@@ -53,6 +53,10 @@ const routes = [
     output: "src/app/systems/[systemId]/screenshots/default.png",
   },
   {
+    path: "/development/reports",
+    output: "src/app/reports/screenshots/workspace-scoped.png",
+  },
+  {
     path: "/runs/run-demo",
     output: "src/app/runs/[runId]/screenshots/default.png",
   },

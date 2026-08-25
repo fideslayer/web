@@ -9,6 +9,10 @@ const ROUTE_PATTERNS = {
   reports: "reports",
   newReport: "reports/new",
   report: "reports/:reportId",
+  workspaceNewRun: ":workspaceName/runs/new",
+  workspaceReports: ":workspaceName/reports",
+  workspaceNewReport: ":workspaceName/reports/new",
+  workspaceReport: ":workspaceName/reports/:reportId",
   settings: "settings",
   userSettings: "user-settings",
   newWorkspace: ":userId/workspace/new",
@@ -80,6 +84,14 @@ export const APP_PATHS = {
   reports: "/reports",
   newReport: "/reports/new",
   report: (reportId: string) => `/reports/${encodeURIComponent(reportId)}`,
+  workspaceNewRun: (workspaceName: string) =>
+    `/${encodeURIComponent(workspaceName)}/runs/new`,
+  workspaceReports: (workspaceName: string) =>
+    `/${encodeURIComponent(workspaceName)}/reports`,
+  workspaceNewReport: (workspaceName: string) =>
+    `/${encodeURIComponent(workspaceName)}/reports/new`,
+  workspaceReport: (workspaceName: string, reportId: string) =>
+    `/${encodeURIComponent(workspaceName)}/reports/${encodeURIComponent(reportId)}`,
   settings: "/settings",
   userSettings: "/user-settings",
   newWorkspace: (userId: string) =>

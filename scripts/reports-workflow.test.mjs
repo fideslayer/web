@@ -53,12 +53,14 @@ test("workspace reports have typed CRUD client methods and selected ids in valid
   );
 });
 
-test("report routes remain available without an eager request for a fabricated workspace", () => {
+test("report routes use the workspace named in the address instead of a fabricated workspace", () => {
   const state = source("app/state.tsx");
   const stateTypes = source("app/stateTypes.ts");
   const router = source("app/router.tsx");
   const reportRouter = source("app/reports/[reportId]/router.tsx");
   const newRun = source("app/runs/new/page.tsx");
+  const workspaceRoutes = source("app/[workspaceName]/router.tsx");
+  const reportScope = source("app/reports/workspace-report-scope.ts");
 
   for (const path of [
     "app/reports/page.tsx",
@@ -84,6 +86,21 @@ test("report routes remain available without an eager request for a fabricated w
     "run setup should source reports from the query cache",
   );
   assert.match(
+    newRun,
+    /useWorkspaceReportScope/,
+    "run setup should load reports for the current workspace",
+  );
+  assert.match(
+    reportScope,
+    /workspaceUrlSegment\(name\) === workspaceName/,
+    "report scope should resolve the workspace from the address",
+  );
+  assert.doesNotMatch(
+    reportScope,
+    /workspace-guidde/,
+    "report scope must not use a fabricated workspace",
+  );
+  assert.match(
     router,
     /path: "reports"/,
     "router should expose the reports registry",
@@ -97,6 +114,21 @@ test("report routes remain available without an eager request for a fabricated w
     reportRouter,
     /path: "reports\/:reportId"/,
     "the Report route module should expose report editing",
+  );
+  assert.match(
+    workspaceRoutes,
+    /path: "reports"[\s\S]*element: <ReportsPage \/>/,
+    "workspace routes should expose the report registry",
+  );
+  assert.match(
+    workspaceRoutes,
+    /path: "reports\/new"[\s\S]*element: <NewReportPage \/>/,
+    "workspace routes should expose report creation",
+  );
+  assert.match(
+    workspaceRoutes,
+    /path: "runs\/new"[\s\S]*element: <NewRunPage \/>/,
+    "workspace routes should expose run setup",
   );
 });
 

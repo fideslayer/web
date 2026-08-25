@@ -2,13 +2,14 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { RunSetupPage } from "../../../components/RunSetupPage";
 import { useFlowsQuery } from "../../queries/flowsAndRuns";
 import { useWorkspaceReportsQuery } from "../../queries/workspaceReports";
-import { DEFAULT_WORKSPACE_ID } from "../../../workspaceReports";
 import { useTranslation } from "../../../i18n";
 import { runCreationHandoffPath } from "./run-creation-handoff";
+import { useWorkspaceReportScope } from "../../reports/workspace-report-scope";
 
 export function NewRunPage() {
   const flowsQuery = useFlowsQuery();
-  const reportsQuery = useWorkspaceReportsQuery(DEFAULT_WORKSPACE_ID);
+  const { workspaceId } = useWorkspaceReportScope();
+  const reportsQuery = useWorkspaceReportsQuery(workspaceId);
   const flows = flowsQuery.data ?? [];
   const reports = reportsQuery.data ?? [];
   const { t } = useTranslation();

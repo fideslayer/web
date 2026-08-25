@@ -1,17 +1,18 @@
 import { useNavigate, useParams } from "react-router-dom";
 import { WorkspaceReportForm } from "../../../components/WorkspaceReportForm/WorkspaceReportForm";
 import { useTranslation } from "../../../i18n";
-import { DEFAULT_WORKSPACE_ID } from "../../../workspaceReports";
 import { APP_PATHS } from "../../paths";
 import {
   useUpdateWorkspaceReportMutation,
   useWorkspaceReportQuery,
 } from "../../queries/workspaceReports";
+import { useWorkspaceReportScope } from "../workspace-report-scope";
 
 export function EditReportPage() {
   const { reportId = "" } = useParams();
-  const reportQuery = useWorkspaceReportQuery(DEFAULT_WORKSPACE_ID, reportId);
-  const updateReport = useUpdateWorkspaceReportMutation(DEFAULT_WORKSPACE_ID);
+  const { workspaceId, workspaceName } = useWorkspaceReportScope();
+  const reportQuery = useWorkspaceReportQuery(workspaceId, reportId);
+  const updateReport = useUpdateWorkspaceReportMutation(workspaceId);
   const { t } = useTranslation();
   const navigate = useNavigate();
 
@@ -46,7 +47,7 @@ export function EditReportPage() {
             reportId: report.id,
             report: changes,
           });
-          void navigate(APP_PATHS.reports);
+          void navigate(APP_PATHS.workspaceReports(workspaceName));
         }}
       />
     </section>
