@@ -1,10 +1,10 @@
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { RunSetupPage } from "../../../components/RunSetupPage";
-import { APP_PATHS } from "../../paths";
 import { useFlowsQuery } from "../../queries/flowsAndRuns";
 import { useWorkspaceReportsQuery } from "../../queries/workspaceReports";
 import { DEFAULT_WORKSPACE_ID } from "../../../workspaceReports";
 import { useTranslation } from "../../../i18n";
+import { runCreationHandoffPath } from "./run-creation-handoff";
 
 export function NewRunPage() {
   const flowsQuery = useFlowsQuery();
@@ -31,8 +31,8 @@ export function NewRunPage() {
         existingFlows={flows}
         existingReports={reports}
         initialReportIds={initialReportIds}
-        onStarted={async () => {
-          await navigate(APP_PATHS.releaseReview);
+        onStarted={(runs) => {
+          void navigate(runCreationHandoffPath(runs));
         }}
       />
     </section>

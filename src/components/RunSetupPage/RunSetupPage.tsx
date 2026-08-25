@@ -70,12 +70,13 @@ export function RunSetupPage({
     try {
       const validation = validateRunSetup(state);
       if (validation) throw new Error(validation);
-      await Promise.all(
+      // screenshot-policy: nonvisual-navigation-rewire
+      const runs = await Promise.all(
         state.selectedExistingFlowIds.map((flowId) =>
           runApi.createRun(flowId, selectedEnvironmentKey(state)),
         ),
       );
-      await onStarted();
+      await onStarted(runs);
       setState(createInitialRunSetup());
       setActiveStep(0);
     } catch (error_) {
