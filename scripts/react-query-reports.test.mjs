@@ -61,3 +61,23 @@ test("report routes do not make direct API calls or use legacy refresh", () => {
     );
   }
 });
+
+test("report workflow delegates its workspace scope to the route-aware hook", () => {
+  for (const path of [
+    "app/reports/page.tsx",
+    "app/reports/new/page.tsx",
+    "app/reports/[reportId]/page.tsx",
+    "app/runs/new/page.tsx",
+  ]) {
+    assert.match(
+      source(path),
+      /useWorkspaceReportScope/,
+      `${path} should use the workspace selected by its URL`,
+    );
+    assert.doesNotMatch(
+      source(path),
+      /DEFAULT_WORKSPACE_ID|workspace-guidde/,
+      `${path} should not use a fixed workspace`,
+    );
+  }
+});

@@ -70,8 +70,22 @@ export function NavbarControls({
               ? APP_PATHS.newSystemFlow(selectedWorkspaceId, activeSystemId)
               : undefined
           }
-          newRunPath={APP_PATHS.newRun}
-          newReportPath={APP_PATHS.newReport}
+          newRunPath={
+            selectedWorkspaceId
+              ? APP_PATHS.workspaceNewRun(
+                  workspaces.find(({ id }) => id === selectedWorkspaceId)
+                    ?.name ?? "",
+                )
+              : APP_PATHS.home
+          }
+          newReportPath={
+            selectedWorkspaceId
+              ? APP_PATHS.workspaceNewReport(
+                  workspaces.find(({ id }) => id === selectedWorkspaceId)
+                    ?.name ?? "",
+                )
+              : APP_PATHS.home
+          }
           newSystemPath={
             selectedWorkspaceId
               ? APP_PATHS.newSystem(

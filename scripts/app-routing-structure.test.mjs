@@ -1015,8 +1015,8 @@ test("Report creation leads directly into a preselected Run", () => {
   );
   assert.match(
     reports,
-    /APP_PATHS\.newReport/,
-    "Reports page should keep a direct Report creation route",
+    /APP_PATHS\.workspaceNewReport/,
+    "Reports page should keep a workspace-scoped Report creation route",
   );
   assert.match(
     newReport,
@@ -1025,8 +1025,8 @@ test("Report creation leads directly into a preselected Run", () => {
   );
   assert.match(
     newReport,
-    /APP_PATHS\.newRun/,
-    "Report completion should offer the dedicated Run route",
+    /APP_PATHS\.workspaceNewRun/,
+    "Report completion should offer the workspace-scoped Run route",
   );
   assert.match(
     newRun,

@@ -16,6 +16,12 @@ describe("APP_PATHS", () => {
     expect(APP_PATHS.systemCreationDone("development", "payments & api")).toBe(
       "/development/systems/new/done?systemId=payments%20%26%20api",
     );
+    expect(APP_PATHS.workspaceReport("acme & co", "report/1")).toBe(
+      "/acme%20%26%20co/reports/report%2F1",
+    );
+    expect(APP_PATHS.workspaceNewRun("acme & co")).toBe(
+      "/acme%20%26%20co/runs/new",
+    );
   });
   it("does not expose unregistered detail routes", () => {
     expect("systemFlow" in APP_PATHS).toBe(false);

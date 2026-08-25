@@ -25,6 +25,9 @@ export function WorkspaceUrlSynchronizer() {
   const isAssistantRoute = location.pathname === "/assistant";
   // prettier-ignore
   const isLegacySystemCreationRoute = location.pathname.startsWith("/systems/new");
+  const isLegacyWorkspaceResourceRoute =
+    location.pathname.startsWith("/reports") ||
+    location.pathname === APP_PATHS.newRun;
   const {
     isLoading,
     isSuccess,
@@ -64,6 +67,13 @@ export function WorkspaceUrlSynchronizer() {
       );
       return;
     }
+    if (isLegacyWorkspaceResourceRoute) {
+      void navigate(
+        `${workspacePath}${location.pathname}${location.search}${location.hash}`,
+        { replace: true },
+      );
+      return;
+    }
     if (
       !isWorkspaceSelectionPath(location.pathname) &&
       !isWorkspaceScopedRoute &&
@@ -81,6 +91,7 @@ export function WorkspaceUrlSynchronizer() {
     isNewWorkspaceRoute,
     isSuccess,
     isLegacySystemCreationRoute,
+    isLegacyWorkspaceResourceRoute,
     isWorkspaceScopedRoute,
     location.hash,
     location.search,
