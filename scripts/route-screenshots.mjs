@@ -163,7 +163,26 @@ const fixtures = {
       updated_at: "2026-01-01T10:07:00Z",
     },
   ],
-  workspaceReports: [],
+  workspaceReports: [
+    {
+      id: "report-checkout",
+      workspace_id: "development",
+      name: "Checkout validation",
+      description: "Collect evidence for the payment confirmation journey.",
+      template: { checkout: { question: "Did checkout complete?" } },
+      created_at: "2026-01-01T10:00:00Z",
+      updated_at: "2026-01-01T10:00:00Z",
+    },
+    {
+      id: "report-accessibility",
+      workspace_id: "development",
+      name: "Accessibility review",
+      description: "Review keyboard and screen-reader evidence.",
+      template: { accessibility: { question: "Are critical flows accessible?" } },
+      created_at: "2026-01-01T10:00:00Z",
+      updated_at: "2026-01-01T10:00:00Z",
+    },
+  ],
   reports: [
     {
       id: "report-demo",
