@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 import type { Run } from "../../../../../api";
-import { filterSystemRuns } from "./runHistory";
+import {
+  filterSystemRuns,
+  parseSystemRunHistoryFilters,
+  serializeSystemRunHistoryFilters,
+} from "./runHistory";
 
 const runs: Run[] = [
   {
@@ -62,5 +66,53 @@ describe("filterSystemRuns", () => {
         status: "all",
       }),
     ).toEqual([runs[0]]);
+  });
+});
+
+describe("System Run History filter search parameters", () => {
+  it("reads only supported filters and falls back safely for invalid values", () => {
+    expect(
+      parseSystemRunHistoryFilters(
+        new URLSearchParams(
+          "flow=login&query=checkout&status=done&sort=oldest&unexpected=value",
+        ),
+      ),
+    ).toEqual({
+      flowId: "login",
+      query: "checkout",
+      sort: "oldest",
+      status: "done",
+    });
+
+    expect(
+      parseSystemRunHistoryFilters(
+        new URLSearchParams("status=unknown&sort=sideways"),
+      ),
+    ).toEqual({
+      flowId: "all",
+      query: "",
+      sort: "newest",
+      status: "all",
+    });
+  });
+
+  it("omits defaults to keep shareable history links focused", () => {
+    expect(
+      serializeSystemRunHistoryFilters({
+        flowId: "login",
+        query: "checkout",
+        sort: "oldest",
+        status: "done",
+      }).toString(),
+    ).toBe("flow=login&query=checkout&status=done&sort=oldest");
+
+    expect(
+      serializeSystemRunHistoryFilters({
+        flowId: "all",
+        query: "",
+        sort: "newest",
+        status: "all",
+      }).toString(),
+    ).toBe("");
   });
 });
