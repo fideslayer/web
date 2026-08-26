@@ -1,4 +1,5 @@
 import { requestApi } from "./apiClient";
+import type { components as registryComponents } from "./generated/registry";
 import type {
   Flow,
   ImmutableVersionRecord,
@@ -7,14 +8,8 @@ import type {
 } from "./apiTypes";
 
 type FlowResponse = Omit<Flow, "report_ids"> & { report_ids?: string[] };
-type CreateFlowRequest = Pick<
-  Flow,
-  "system_id" | "name" | "skill" | "report_ids"
->;
-type UpdateFlowRequest = Pick<
-  Flow,
-  "name" | "skill" | "mermaid_flowchart" | "report_ids"
->;
+type CreateFlowRequest = registryComponents["schemas"]["CreateFlowRequest"];
+type UpdateFlowRequest = registryComponents["schemas"]["UpdateFlowRequest"];
 
 function normalizeFlow(flow: FlowResponse): Flow {
   return { ...flow, report_ids: flow.report_ids ?? [] };

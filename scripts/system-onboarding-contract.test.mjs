@@ -21,7 +21,7 @@ test("System onboarding persists through Registry and explains owner-grant failu
 
   assert.match(
     generatedRegistry,
-    /"\/api\/v1\/systems"[\s\S]*?get: operations\["get_api_v1_systems"\][\s\S]*?post: operations\["post_api_v1_systems"\]/,
+    /"\/api\/v1\/systems"[\s\S]*?get: operations\["list_systems"\][\s\S]*?post: operations\["create_system"\]/,
     "the checked-in Registry contract should expose persisted System listing and creation",
   );
   assert.match(
