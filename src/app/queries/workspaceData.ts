@@ -43,7 +43,16 @@ export function useRenameSystemMutation() {
 export function useDeleteSystemMutation() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (systemId: string) => api.deleteSystem(systemId),
+    mutationFn: async (systemId: string) => {
+      const { response } = await registryClient.DELETE(
+        "/api/v1/systems/{system_id}",
+        { params: { path: { system_id: systemId } } },
+      );
+      if (!response.ok)
+        throw new Error(
+          `Registry returned HTTP ${String(response.status)} while deleting the System.`,
+        );
+    },
     onSuccess: (_, systemId) => {
       queryClient.removeQueries({ queryKey: ["system", systemId] });
       return queryClient.invalidateQueries({ queryKey: ["systems"] });
