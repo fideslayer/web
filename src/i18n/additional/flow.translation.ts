@@ -18,7 +18,7 @@ export const FLOW_TRANSLATIONS = {
     "ui.flow.diagramRendering": "Rendering diagram…",
     "ui.flow.diagramLabel": "Flowchart diagram",
     "ui.flow.skillPlaceholder":
-      "Reusable flow skill in plain language, e.g. “Sign up and reach the dashboard”",
+      "Reusable Flow instruction. Type / to reference another Flow.",
     "ui.flow.creating": "Creating…",
     "ui.flow.create": "Create flow",
     "ui.flow.created": "Flow created",
@@ -45,7 +45,7 @@ export const FLOW_TRANSLATIONS = {
     "ui.flow.diagramRendering": "Rendering diagram…",
     "ui.flow.diagramLabel": "Flowchart diagram",
     "ui.flow.skillPlaceholder":
-      "सरल भाषा में पुन: प्रयोज्य फ्लो कौशल, जैसे डैशबोर्ड तक साइन अप करें",
+      "Reusable Flow instruction. Type / to reference another Flow.",
     "ui.flow.creating": "बनाया जा रहा है...",
     "ui.flow.create": "प्रवाह बनाएँ",
     "ui.flow.created": "प्रवाह बनाया गया",
@@ -72,7 +72,7 @@ export const FLOW_TRANSLATIONS = {
     "ui.flow.diagramRendering": "Rendering diagram…",
     "ui.flow.diagramLabel": "Flowchart diagram",
     "ui.flow.skillPlaceholder":
-      "Habilidad reutilizable del flujo en lenguaje sencillo, p. ej. “Regístrate y llega al panel”",
+      "Instrucción reutilizable. Escribe / para referenciar otro flujo.",
     "ui.flow.creating": "Creando…",
     "ui.flow.create": "Crear flujo",
     "ui.flow.created": "Flujo creado",
@@ -98,7 +98,7 @@ export const FLOW_TRANSLATIONS = {
     "ui.flow.diagramRendering": "Rendering diagram…",
     "ui.flow.diagramLabel": "Flowchart diagram",
     "ui.flow.skillPlaceholder":
-      "מיומנות זרימה חוזרת בשפה פשוטה, למשל: הרשמה והגעה ללוח הבקרה",
+      "הנחיית Flow חוזרת. הקלידו / כדי להפנות ל-Flow אחר.",
     "ui.flow.creating": "יוצר…",
     "ui.flow.create": "יצירת זרימה",
     "ui.flow.created": "הזרימה נוצרה",

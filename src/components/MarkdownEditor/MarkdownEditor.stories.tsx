@@ -24,11 +24,12 @@ export const Default: Story = {
 
 function MarkdownEditorStory() {
   const [value, setValue] = useState(
-    "## Checkout validation\n\n- [ ] Run the happy path\n- [ ] Review the evidence",
+    "## Checkout validation\n\n- [ ] Run the happy path\n- [ ] Review /ot",
   );
   return (
     <MarkdownEditor
       ariaLabel="Flow goal"
+      flowReferenceNames={["login-email-otp", "open-system-runs"]}
       minRows={5}
       placeholder="Describe the validation goal"
       value={value}

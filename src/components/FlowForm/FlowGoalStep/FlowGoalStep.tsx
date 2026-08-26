@@ -7,6 +7,7 @@ import { useCreateFlowMutation } from "../../../app/queries/flowsAndRuns";
 import { useTranslation } from "../../../i18n";
 import { FidesButton } from "../../FidesButton/FidesButton";
 import { MarkdownEditor } from "../../MarkdownEditor/MarkdownEditor";
+import { useSystemFlowReferenceNames } from "../useSystemFlowReferenceNames";
 
 type FlowGoalStepProperties = { systemId: string };
 
@@ -14,6 +15,7 @@ export function FlowGoalStep({ systemId }: FlowGoalStepProperties) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const createFlowMutation = useCreateFlowMutation();
+  const flowReferenceNames = useSystemFlowReferenceNames(systemId);
   const [skill, setSkill] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -42,6 +44,7 @@ export function FlowGoalStep({ systemId }: FlowGoalStepProperties) {
       <label htmlFor="flow-prompt">{t("ui.flow.skill")}</label>
       <MarkdownEditor
         ariaLabel={t("ui.flow.skill")}
+        flowReferenceNames={flowReferenceNames}
         id="flow-prompt"
         minRows={6}
         placeholder={t("ui.flow.skillPlaceholder")}
