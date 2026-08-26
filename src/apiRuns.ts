@@ -1,6 +1,16 @@
-import { normalizeEvidence, normalizeRun } from "./apiRunNormalization";
+import {
+  normalizeEvidence,
+  normalizeRun,
+  normalizeStartValidationRunsResponse,
+  normalizeValidation,
+} from "./apiRunNormalization";
 import { requestApi } from "./apiClient";
-import type { EvidenceResponse, RunResponse } from "./apiRunNormalization";
+import type {
+  EvidenceResponse,
+  RunResponse,
+  StartValidationRunsResponsePayload,
+  ValidationResponse,
+} from "./apiRunNormalization";
 import type {
   Run,
   StartValidationRunsRequest,
@@ -48,8 +58,11 @@ export const runApi = {
     normalizeRun(
       await requestApi<RunResponse>(`/runs/${runId}`, { method: "DELETE" }),
     ),
-  listValidations: () => requestApi<Validation[]>("/validations"),
-  createValidation: (
+  listValidations: async () =>
+    (await requestApi<ValidationResponse[]>("/validations")).map(
+      normalizeValidation,
+    ),
+  createValidation: async (
     check: Pick<
       Validation,
       "change_context" | "environment_key" | "flow_ids"
@@ -57,15 +70,22 @@ export const runApi = {
       run_ids?: string[];
     },
   ) =>
-    requestApi<Validation>("/validations", {
-      method: "POST",
-      body: JSON.stringify(check),
-    }),
-  startValidationRuns: (request: StartValidationRunsRequest) =>
-    requestApi<StartValidationRunsResponse>("/validations/start", {
-      method: "POST",
-      body: JSON.stringify(request),
-    }),
+    normalizeValidation(
+      await requestApi<ValidationResponse>("/validations", {
+        method: "POST",
+        body: JSON.stringify(check),
+      }),
+    ),
+  startValidationRuns: async (request: StartValidationRunsRequest) =>
+    normalizeStartValidationRunsResponse(
+      await requestApi<StartValidationRunsResponsePayload>(
+        "/validations/start",
+        {
+          method: "POST",
+          body: JSON.stringify(request),
+        },
+      ),
+    ),
   getEvidence: async (runId: string) =>
     normalizeEvidence(
       await requestApi<EvidenceResponse>(`/runs/${runId}/evidence`),

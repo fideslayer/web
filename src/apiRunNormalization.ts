@@ -3,7 +3,10 @@ import type {
   Evidence,
   EvidenceArtifactSummary,
   RegistryRun,
+  RegistryValidation,
   Run,
+  StartValidationRunsResponse,
+  Validation,
 } from "./apiTypes";
 
 type ArtifactReferenceResponse = Omit<
@@ -33,6 +36,49 @@ export type RunResponse = Omit<Run, "environment_key"> & {
   environment?: RegistryRun["environment"];
   environment_key?: string | null;
 };
+
+export type ValidationResponse = Omit<
+  Validation,
+  "environment_key" | "report_ids"
+> & {
+  environment?: RegistryValidation["environment"];
+  environment_key?: string;
+  report_ids?: string[];
+};
+export type StartValidationRunsResponsePayload = Omit<
+  StartValidationRunsResponse,
+  "release_check" | "validation"
+> & {
+  release_check?: ValidationResponse;
+  validation: ValidationResponse;
+};
+
+export function normalizeValidation(
+  validation: ValidationResponse,
+): Validation {
+  const environment_key =
+    validation.environment?.key ?? validation.environment_key;
+  if (!environment_key)
+    throw new Error("Registry Validation response has no environment key");
+
+  return {
+    ...validation,
+    environment_key,
+    report_ids: validation.report_ids ?? [],
+  };
+}
+
+export function normalizeStartValidationRunsResponse(
+  response: StartValidationRunsResponsePayload,
+): StartValidationRunsResponse {
+  return {
+    ...response,
+    release_check: response.release_check
+      ? normalizeValidation(response.release_check)
+      : undefined,
+    validation: normalizeValidation(response.validation),
+  };
+}
 
 export function normalizeRun(run: RunResponse): Run {
   return {
