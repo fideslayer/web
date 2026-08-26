@@ -10,7 +10,7 @@ describe("System Run History filter search parameters", () => {
     expect(
       parseSystemRunHistoryFilters(
         new URLSearchParams(
-          "created_after=2026-08-18&created_before=2026-08-19&environment=production&flow=login&query=checkout&review=pass&status=done&sort=oldest&unexpected=value",
+          "created_after=2026-08-18&created_before=2026-08-19&environment=production&flow=login&page=2&query=checkout&review=pass&status=done&sort=oldest&unexpected=value",
         ),
       ),
     ).toEqual({
@@ -18,6 +18,7 @@ describe("System Run History filter search parameters", () => {
       createdBefore: "2026-08-19",
       environmentKey: "production",
       flowId: "login",
+      page: 2,
       query: "checkout",
       reviewDecision: "pass",
       sort: "oldest",
@@ -38,13 +39,14 @@ describe("System Run History filter search parameters", () => {
         createdBefore: "2026-08-19",
         environmentKey: "production",
         flowId: "login",
+        page: 2,
         query: "checkout",
         reviewDecision: "pass",
         sort: "oldest",
         status: "done",
       }).toString(),
     ).toBe(
-      "created_after=2026-08-18&created_before=2026-08-19&environment=production&flow=login&query=checkout&review=pass&status=done&sort=oldest",
+      "created_after=2026-08-18&created_before=2026-08-19&environment=production&flow=login&page=2&query=checkout&review=pass&status=done&sort=oldest",
     );
 
     expect(

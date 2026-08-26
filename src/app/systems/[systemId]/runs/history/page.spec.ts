@@ -3,13 +3,17 @@ import { describe, expect, it } from "vitest";
 
 describe("SystemRunHistoryPage controls", () => {
   it("uses the Mantine filter composition instead of raw form controls", async () => {
-    const [page, filters, resetButton] = await Promise.all([
+    const [page, filters, pagination, resetButton] = await Promise.all([
       readFile(new URL("./page.tsx", import.meta.url), "utf8"),
       readFile(new URL("./RunHistoryFilters.tsx", import.meta.url), "utf8"),
+      readFile(new URL("./HistoryPager.tsx", import.meta.url), "utf8"),
       readFile(new URL("./RunHistoryResetButton.tsx", import.meta.url), "utf8"),
     ]);
 
     expect(page).toContain("<RunHistoryFilters");
+    expect(page).toContain("<HistoryPager");
+    expect(page).toContain("paginateRunHistory");
+    expect(pagination).toContain("getControlProps");
     expect(page).toContain("useSearchParams");
     expect(page).toContain("serializeSystemRunHistoryFilters");
     expect(filters).toContain('from "@mantine/core"');

@@ -11,6 +11,12 @@ import {
 import { systemRunsPath } from "../runNavigation";
 import { RunHistoryEntries } from "./RunHistoryEntries";
 import { RunHistoryFilters } from "./RunHistoryFilters";
+import { HistoryPager } from "./HistoryPager";
+import {
+  normalizeRunHistoryPage,
+  paginateRunHistory,
+  runHistoryPageCount,
+} from "./runHistoryPagination";
 export function SystemRunHistoryPage() {
   const { systemId = "", workspaceName } = useParams();
   const [searchParameters, setSearchParameters] = useSearchParams();
@@ -37,6 +43,8 @@ export function SystemRunHistoryPage() {
     () => filterSystemRuns(systemRuns, filters, flows),
     [filters, flows, systemRuns],
   );
+  const pageCount = runHistoryPageCount(runs.length);
+  const page = normalizeRunHistoryPage(filters.page, runs.length);
   const runsPath = systemRunsPath(workspaceName, decodedSystemId);
   const isLoading = flowsQuery.isLoading || runsQuery.isLoading;
   const isError = flowsQuery.isError || runsQuery.isError;
@@ -64,7 +72,7 @@ export function SystemRunHistoryPage() {
         flows={flows}
         onChange={(update) =>
           setSearchParameters(
-            serializeSystemRunHistoryFilters(update(filters)),
+            serializeSystemRunHistoryFilters({ ...update(filters), page: 1 }),
             {
               replace: true,
             },
@@ -95,13 +103,29 @@ export function SystemRunHistoryPage() {
       ) : null}
       {!isLoading && !isError ? (
         <Text aria-live="polite" className="muted" size="sm">
-          {t("ui.system.runHistoryResults", { count: String(runs.length) })}
+          {t("ui.system.runHistoryResults", {
+            count: String(runs.length),
+            page: String(page),
+            pageCount: String(pageCount),
+          })}
         </Text>
+      ) : null}
+      {!isLoading && !isError && runs.length > 0 ? (
+        <HistoryPager
+          onPageChange={(nextPage) =>
+            setSearchParameters(
+              serializeSystemRunHistoryFilters({ ...filters, page: nextPage }),
+              { replace: true },
+            )
+          }
+          page={page}
+          pageCount={pageCount}
+        />
       ) : null}
       {!isLoading && !isError ? (
         <RunHistoryEntries
           flows={flows}
-          runs={runs}
+          runs={paginateRunHistory(runs, page)}
           systemId={decodedSystemId}
           workspaceName={workspaceName}
         />
