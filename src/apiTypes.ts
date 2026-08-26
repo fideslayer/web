@@ -101,32 +101,30 @@ export type ArtifactReference = Omit<
   url: string | null;
 };
 
-export interface Run {
-  id: string;
-  flow_id: string;
-  status:
-    | "ready"
-    | "initializing"
-    | "running"
-    | "done"
-    | "blocked"
-    | "stopped"
-    | "failed";
-  confidence: number | null;
+export type RegistryRun = registryComponents["schemas"]["Run"];
+
+type NormalizedRunFields = {
   agent_result: number | null;
   agent_summary: string | null;
-  report: string | null;
-  report_answers: unknown | null;
-  blocked_bucket: string | null;
-  review_decision: "pass" | "block" | "exception" | null;
-  review_note: string | null;
-  created_at: string;
-  finished_at: string | null;
-  reviewed_at: string | null;
   archived_at: string | null;
+  blocked_bucket: string | null;
+  confidence: number | null;
   environment_key?: string | null;
   execution_target?: "local_agent" | "remote" | null;
-}
+  finished_at: string | null;
+  report: string | null;
+  report_answers: unknown | null;
+  review_decision: "pass" | "block" | "exception" | null;
+  review_note: string | null;
+  reviewed_at: string | null;
+};
+
+/**
+ * Registry's Run schema with UI-ready nullable fields and the legacy display
+ * environment key derived once at the API boundary.
+ */
+export type Run = Omit<RegistryRun, keyof NormalizedRunFields | "environment"> &
+  NormalizedRunFields;
 
 export type ManagerContainerSnapshot =
   managerComponents["schemas"]["ContainerStateSnapshot"];
