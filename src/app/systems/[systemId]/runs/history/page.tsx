@@ -3,12 +3,11 @@ import { Link, useParams, useSearchParams } from "react-router-dom";
 import { useMemo } from "react";
 import { useTranslation } from "../../../../../i18n";
 import { useFlowsQuery, useRunsQuery } from "../../../../queries/flowsAndRuns";
+import { filterSystemRuns, systemRunHistoryData } from "./runHistory";
 import {
-  filterSystemRuns,
   parseSystemRunHistoryFilters,
   serializeSystemRunHistoryFilters,
-  systemRunHistoryData,
-} from "./runHistory";
+} from "./historyFilterState";
 import { systemRunsPath } from "../runNavigation";
 import { RunHistoryEntries } from "./RunHistoryEntries";
 import { RunHistoryFilters } from "./RunHistoryFilters";
