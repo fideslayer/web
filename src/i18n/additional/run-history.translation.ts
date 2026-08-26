@@ -10,6 +10,7 @@ export const RUN_HISTORY_TRANSLATIONS = {
     "ui.system.filterEnvironment": "Environment",
     "ui.system.filterReviewDecision": "Human review",
     "ui.system.noEnvironment": "No environment selected",
+    "ui.system.runHistoryExport": "Download CSV",
     "ui.system.runHistoryLoading": "Loading Run history…",
     "ui.system.runHistoryLoadFailed":
       "Run history could not be loaded. Try again.",
@@ -29,6 +30,7 @@ export const RUN_HISTORY_TRANSLATIONS = {
     "ui.system.filterEnvironment": "परिवेश",
     "ui.system.filterReviewDecision": "मानव समीक्षा",
     "ui.system.noEnvironment": "कोई परिवेश चयनित नहीं है",
+    "ui.system.runHistoryExport": "CSV डाउनलोड करें",
     "ui.system.runHistoryLoading": "रन इतिहास लोड हो रहा है…",
     "ui.system.runHistoryLoadFailed":
       "रन इतिहास लोड नहीं हो सका। फिर से कोशिश करें।",
@@ -48,6 +50,7 @@ export const RUN_HISTORY_TRANSLATIONS = {
     "ui.system.filterEnvironment": "Entorno",
     "ui.system.filterReviewDecision": "Revisión humana",
     "ui.system.noEnvironment": "No se ha seleccionado ningún entorno",
+    "ui.system.runHistoryExport": "Descargar CSV",
     "ui.system.runHistoryLoading": "Cargando el historial de ejecuciones…",
     "ui.system.runHistoryLoadFailed":
       "No se pudo cargar el historial de ejecuciones. Inténtalo de nuevo.",
@@ -67,6 +70,7 @@ export const RUN_HISTORY_TRANSLATIONS = {
     "ui.system.filterEnvironment": "סביבה",
     "ui.system.filterReviewDecision": "סקירה אנושית",
     "ui.system.noEnvironment": "לא נבחרה סביבה",
+    "ui.system.runHistoryExport": "הורדת CSV",
     "ui.system.runHistoryLoading": "היסטוריית ההרצות נטענת…",
     "ui.system.runHistoryLoadFailed":
       "לא ניתן לטעון את היסטוריית ההרצות. נסו שוב.",
@@ -78,3 +82,5 @@ export const RUN_HISTORY_TRANSLATIONS = {
     "ui.system.unreviewed": "לא נסקר",
   },
 } as const;
+
+export type RunHistoryTranslationKey = keyof typeof RUN_HISTORY_TRANSLATIONS.en;

@@ -3,16 +3,29 @@ import { describe, expect, it } from "vitest";
 
 describe("SystemRunHistoryPage controls", () => {
   it("uses the Mantine filter composition instead of raw form controls", async () => {
-    const [page, filters, pagination, resetButton] = await Promise.all([
-      readFile(new URL("./page.tsx", import.meta.url), "utf8"),
-      readFile(new URL("./RunHistoryFilters.tsx", import.meta.url), "utf8"),
-      readFile(new URL("./HistoryPager.tsx", import.meta.url), "utf8"),
-      readFile(new URL("./RunHistoryResetButton.tsx", import.meta.url), "utf8"),
-    ]);
+    const [exporter, page, filters, pagination, resetButton, resultControls] =
+      await Promise.all([
+        readFile(new URL("./runHistoryExport.ts", import.meta.url), "utf8"),
+        readFile(new URL("./page.tsx", import.meta.url), "utf8"),
+        readFile(new URL("./RunHistoryFilters.tsx", import.meta.url), "utf8"),
+        readFile(new URL("./HistoryPager.tsx", import.meta.url), "utf8"),
+        readFile(
+          new URL("./RunHistoryResetButton.tsx", import.meta.url),
+          "utf8",
+        ),
+        readFile(
+          new URL("./RunHistoryResultControls.tsx", import.meta.url),
+          "utf8",
+        ),
+      ]);
 
     expect(page).toContain("<RunHistoryFilters");
     expect(page).toContain("<HistoryPager");
+    expect(page).toContain("<RunHistoryResultControls");
     expect(page).toContain("paginateRunHistory");
+    expect(exporter).toContain("escapeCsvValue");
+    expect(exporter).toContain("URL.revokeObjectURL");
+    expect(resultControls).toContain("downloadRunHistoryCsv(runs, flows)");
     expect(pagination).toContain("getControlProps");
     expect(page).toContain("useSearchParams");
     expect(page).toContain("serializeSystemRunHistoryFilters");

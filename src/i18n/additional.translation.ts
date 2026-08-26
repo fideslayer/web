@@ -1,82 +1,24 @@
 // cspell:disable
 
-import {
-  SYSTEMS_OVERVIEW_TRANSLATIONS,
-  type SystemsOverviewTranslationKey,
-} from "./additional/systems-overview.translation";
-import {
-  FLOW_TRANSLATIONS,
-  type FlowTranslationKey,
-} from "./additional/flow.translation";
-import {
-  RUNS_TRANSLATIONS,
-  type RunsTranslationKey,
-} from "./additional/runs.translation";
-import {
-  SETTINGS_TRANSLATIONS,
-  type SettingsTranslationKey,
-} from "./additional/settings.translation";
-import {
-  HOME_TRANSLATIONS,
-  type HomeTranslationKey,
-} from "./additional/home.translation";
-import {
-  SYSTEM_TRANSLATIONS,
-  type SystemTranslationKey,
-} from "./additional/system.translation";
-import {
-  NEW_RUN_TRANSLATIONS,
-  type NewRunTranslationKey,
-} from "./additional/new-run.translation";
-import {
-  ENVIRONMENTS_TRANSLATIONS,
-  type EnvironmentsTranslationKey,
-} from "./additional/environments.translation";
-import {
-  ENV_TRANSLATIONS,
-  type EnvTranslationKey,
-} from "./additional/env.translation";
-import {
-  COVERAGE_TRANSLATIONS,
-  type CoverageTranslationKey,
-} from "./additional/coverage.translation";
-import {
-  REVIEW_TRANSLATIONS,
-  type ReviewTranslationKey,
-} from "./additional/review.translation";
-import {
-  REPORT_TRANSLATIONS,
-  type ReportTranslationKey,
-} from "./additional/report.translation";
-import {
-  MODEL_TRANSLATIONS,
-  type ModelTranslationKey,
-} from "./additional/model.translation";
-import {
-  TOKEN_ACCESS_TRANSLATIONS,
-  type TokenAccessTranslationKey,
-} from "./additional/token-access.translation";
-import {
-  WORKSPACE_IMPORT_TRANSLATIONS,
-  type WorkspaceImportTranslationKey,
-} from "./workspace-import.translation";
+import { FLOW_TRANSLATIONS } from "./additional/flow.translation";
+import { COVERAGE_TRANSLATIONS } from "./additional/coverage.translation";
+import { ENVIRONMENTS_TRANSLATIONS } from "./additional/environments.translation";
+import { ENV_TRANSLATIONS } from "./additional/env.translation";
+import { HOME_TRANSLATIONS } from "./additional/home.translation";
+import { MODEL_TRANSLATIONS } from "./additional/model.translation";
+import { NEW_RUN_TRANSLATIONS } from "./additional/new-run.translation";
+import { REPORT_TRANSLATIONS } from "./additional/report.translation";
+import { REVIEW_TRANSLATIONS } from "./additional/review.translation";
+import { RUN_HISTORY_TRANSLATIONS } from "./additional/run-history.translation";
+import { RUNS_TRANSLATIONS } from "./additional/runs.translation";
+import { SETTINGS_TRANSLATIONS } from "./additional/settings.translation";
+import { SYSTEM_TRANSLATIONS } from "./additional/system.translation";
+import { SYSTEMS_OVERVIEW_TRANSLATIONS } from "./additional/systems-overview.translation";
+import { TOKEN_ACCESS_TRANSLATIONS } from "./additional/token-access.translation";
+import type { AdditionalTranslationKey } from "./additional-translation-keys";
+import { WORKSPACE_IMPORT_TRANSLATIONS } from "./workspace-import.translation";
 
-export type AdditionalTranslationKey =
-  | SystemsOverviewTranslationKey
-  | FlowTranslationKey
-  | RunsTranslationKey
-  | SettingsTranslationKey
-  | HomeTranslationKey
-  | SystemTranslationKey
-  | NewRunTranslationKey
-  | EnvironmentsTranslationKey
-  | EnvTranslationKey
-  | CoverageTranslationKey
-  | ReviewTranslationKey
-  | ReportTranslationKey
-  | ModelTranslationKey
-  | TokenAccessTranslationKey
-  | WorkspaceImportTranslationKey;
+export type { AdditionalTranslationKey } from "./additional-translation-keys";
 
 export const ADDITIONAL_TRANSLATIONS = {
   en: {
@@ -95,6 +37,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...MODEL_TRANSLATIONS.en,
     ...TOKEN_ACCESS_TRANSLATIONS.en,
     ...WORKSPACE_IMPORT_TRANSLATIONS.en,
+    ...RUN_HISTORY_TRANSLATIONS.en,
   },
   es: {
     ...SYSTEMS_OVERVIEW_TRANSLATIONS.es,
@@ -112,6 +55,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...MODEL_TRANSLATIONS.es,
     ...TOKEN_ACCESS_TRANSLATIONS.es,
     ...WORKSPACE_IMPORT_TRANSLATIONS.es,
+    ...RUN_HISTORY_TRANSLATIONS.es,
   },
   hi: {
     ...SYSTEMS_OVERVIEW_TRANSLATIONS.hi,
@@ -129,6 +73,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...MODEL_TRANSLATIONS.hi,
     ...TOKEN_ACCESS_TRANSLATIONS.hi,
     ...WORKSPACE_IMPORT_TRANSLATIONS.hi,
+    ...RUN_HISTORY_TRANSLATIONS.hi,
   },
   he: {
     ...SYSTEMS_OVERVIEW_TRANSLATIONS.he,
@@ -146,5 +91,6 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...MODEL_TRANSLATIONS.he,
     ...TOKEN_ACCESS_TRANSLATIONS.he,
     ...WORKSPACE_IMPORT_TRANSLATIONS.he,
+    ...RUN_HISTORY_TRANSLATIONS.he,
   },
 } as const;
