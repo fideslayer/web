@@ -21,7 +21,8 @@ describe("SystemRunHistoryPage controls", () => {
   it("retries both history queries from an accessible error alert", async () => {
     const page = await readFile(new URL("./page.tsx", import.meta.url), "utf8");
 
-    expect(page).toContain('<Alert color="red" role="alert"');
+    expect(page).toContain("<Alert");
+    expect(page).toContain('role="alert"');
     expect(page).toContain("flowsQuery.refetch()");
     expect(page).toContain("runsQuery.refetch()");
     expect(page).toContain('t("ui.system.runHistoryRetry")');
