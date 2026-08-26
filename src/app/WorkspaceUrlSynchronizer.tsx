@@ -23,6 +23,11 @@ export function WorkspaceUrlSynchronizer() {
     location.pathname.startsWith("/systems/") ||
     /\/[^/]+\/workspace\/new$/.test(location.pathname);
   const isAssistantRoute = location.pathname === "/assistant";
+  const isStaticProductRoute =
+    location.pathname === APP_PATHS.releaseReview ||
+    location.pathname === APP_PATHS.settings ||
+    location.pathname.startsWith("/runs/") ||
+    location.pathname.startsWith("/user-settings");
   // prettier-ignore
   const isLegacySystemCreationRoute = location.pathname.startsWith("/systems/new");
   const isLegacyWorkspaceResourceRoute =
@@ -78,6 +83,7 @@ export function WorkspaceUrlSynchronizer() {
       !isWorkspaceSelectionPath(location.pathname) &&
       !isWorkspaceScopedRoute &&
       !isAssistantRoute &&
+      !isStaticProductRoute &&
       (!workspaceName || workspaceName !== workspaceUrlSegment(workspace.name))
     ) {
       void navigate(`${workspacePath}${location.search}${location.hash}`, {
@@ -86,6 +92,7 @@ export function WorkspaceUrlSynchronizer() {
     }
   }, [
     isAssistantRoute,
+    isStaticProductRoute,
     authSession,
     isLoading,
     isNewWorkspaceRoute,

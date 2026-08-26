@@ -92,7 +92,7 @@ export function DeleteRunButton({
 
   return (
     <Button
-      color="red"
+      color="red.9"
       disabled={deleteRun.isPending}
       onClick={() => void remove()}
     >

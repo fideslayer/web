@@ -1,7 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { runs } from "../../stories/sampleData";
 import { ExecutionActions } from "./ExecutionActions";
-import { HumanReview, StopRunButton } from "./RunDetailActions";
+import {
+  DeleteRunButton,
+  HumanReview,
+  StopRunButton,
+} from "./RunDetailActions";
 
 const meta = {
   title: "Components/RunDetailActions",
@@ -16,6 +20,15 @@ export const ExecutionActionsReady: Story = {
       run={{ ...runs[0], id: "run-ready", status: "ready" }}
       onChanged={() => undefined}
       onError={() => undefined}
+    />
+  ),
+};
+
+export const DeleteRun: Story = {
+  render: () => (
+    <DeleteRunButton
+      run={{ ...runs[0], id: "run-delete", status: "ready" }}
+      onDeleted={() => undefined}
     />
   ),
 };
