@@ -1,0 +1,23 @@
+.markdown-editor-flow-references {
+  border-top: 0.0625rem solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.markdown-editor-flow-reference {
+  background: var(--hover-bg);
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.25rem;
+  color: var(--text);
+  cursor: pointer;
+  min-height: 2rem;
+  padding: 0.25rem 0.5rem;
+}
+
+.markdown-editor-flow-reference:hover,
+.markdown-editor-flow-reference:focus-visible {
+  border-color: var(--primary);
+  outline: none;
+}

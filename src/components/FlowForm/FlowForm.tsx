@@ -12,6 +12,7 @@ import type { SystemRecord } from "../../systems";
 import { FidesButton } from "../FidesButton/FidesButton";
 import { FlowReportSelector } from "../FlowReportSelector/FlowReportSelector";
 import { MarkdownEditor } from "../MarkdownEditor/MarkdownEditor";
+import { useSystemFlowReferenceNames } from "./useSystemFlowReferenceNames";
 
 type FlowFormProperties = {
   onCreated: (flow: Flow) => Promise<void> | void;
@@ -33,6 +34,7 @@ export function FlowForm({
   const [reportIds, setReportIds] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const flowReferenceNames = useSystemFlowReferenceNames(systemId);
   const systemReportsQuery = useSystemReportsQuery(systemId);
 
   useEffect(() => {
@@ -94,6 +96,7 @@ export function FlowForm({
         </Text>
         <MarkdownEditor
           ariaLabel={t("ui.flow.skill")}
+          flowReferenceNames={flowReferenceNames}
           id="flow-prompt"
           minRows={6}
           placeholder={t("ui.flow.skillPlaceholder")}
