@@ -8,13 +8,26 @@ import type {
   RunTimelineEvent,
   TraceReviewStatus,
 } from "./evidenceTypes";
-export interface FlowEnvironment {
-  prompt: string;
+type RegistryDeploymentEnvironment =
+  registryComponents["schemas"]["DeploymentEnvironment"];
+type RegistryEnvironmentSettings =
+  registryComponents["schemas"]["EnvironmentSettings"];
+
+/**
+ * UI settings are indexed by Environment key; the API adapter preserves the
+ * owning System identifier from Registry's canonical Environment reference.
+ */
+export type FlowEnvironment = Omit<
+  RegistryDeploymentEnvironment,
+  "reference" | "system_name"
+> & {
   system_id?: string | null;
-}
-export interface EnvironmentSettings {
+};
+export type EnvironmentSettings = {
   environments: Record<string, FlowEnvironment>;
-}
+};
+export type EnvironmentSettingsResponse =
+  RegistryEnvironmentSettings | EnvironmentSettings;
 type RegistryEvidenceRequirementRow =
   registryComponents["schemas"]["EvidenceRequirementRow"];
 type RegistryReport = registryComponents["schemas"]["Report"];

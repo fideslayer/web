@@ -776,8 +776,8 @@ test("system environments persist reusable target prompts without execution plac
   const surface = `${apiTypes}\n${runEnvironment}\n${environmentRow}\n${createModal}`;
   assert.match(
     apiTypes,
-    /prompt: string/,
-    "environment settings API should persist a reusable prompt",
+    /RegistryDeploymentEnvironment/,
+    "environment settings API should derive its reusable prompt contract from Registry",
   );
   assert.match(
     runEnvironment,
