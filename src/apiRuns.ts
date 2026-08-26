@@ -1,83 +1,53 @@
+import { normalizeEvidence, normalizeRun } from "./apiRunNormalization";
 import { requestApi } from "./apiClient";
+import type { EvidenceResponse, RunResponse } from "./apiRunNormalization";
 import type {
-  ArtifactReference,
-  Evidence,
-  EvidenceArtifactSummary,
   Run,
   StartValidationRunsRequest,
   StartValidationRunsResponse,
   Validation,
 } from "./apiTypes";
 
-type ArtifactReferenceResponse = Omit<
-  ArtifactReference,
-  "content_type" | "object_key" | "reason" | "url"
-> & {
-  content_type?: string | null;
-  object_key?: string | null;
-  reason?: string | null;
-  url?: string | null;
-};
-type EvidenceArtifactSummaryResponse = Omit<
-  EvidenceArtifactSummary,
-  "reason" | "url"
-> & {
-  reason?: string | null;
-  url?: string | null;
-};
-type EvidenceResponse = Omit<
-  Evidence,
-  "artifact_manifest" | "artifact_summary"
-> & {
-  artifact_manifest: ArtifactReferenceResponse[];
-  artifact_summary: EvidenceArtifactSummaryResponse[];
-};
-
-function normalizeEvidence(evidence: EvidenceResponse): Evidence {
-  return {
-    ...evidence,
-    artifact_manifest: evidence.artifact_manifest.map((artifact) => ({
-      ...artifact,
-      content_type: artifact.content_type ?? null,
-      object_key: artifact.object_key ?? null,
-      reason: artifact.reason ?? null,
-      url: artifact.url ?? null,
-    })),
-    artifact_summary: evidence.artifact_summary.map((artifact) => ({
-      ...artifact,
-      reason: artifact.reason ?? null,
-      url: artifact.url ?? null,
-    })),
-  };
-}
-
 export const runApi = {
   deleteAccount: () => requestApi<void>("/account", { method: "DELETE" }),
-  listRuns: () => requestApi<Run[]>("/runs"),
-  getRun: (runId: string) => requestApi<Run>(`/runs/${runId}`),
-  createRun: (flowId: string, environmentKey?: string | null) =>
-    requestApi<Run>("/runs", {
-      method: "POST",
-      body: JSON.stringify({
-        flow_id: flowId,
-        environment_key: environmentKey ?? null,
+  listRuns: async () =>
+    (await requestApi<RunResponse[]>("/runs")).map(normalizeRun),
+  getRun: async (runId: string) =>
+    normalizeRun(await requestApi<RunResponse>(`/runs/${runId}`)),
+  createRun: async (flowId: string, environmentKey?: string | null) =>
+    normalizeRun(
+      await requestApi<RunResponse>("/runs", {
+        method: "POST",
+        body: JSON.stringify({
+          flow_id: flowId,
+          environment_key: environmentKey ?? null,
+        }),
       }),
-    }),
-  executeRun: (runId: string, executionTarget: "local_agent" | "remote") =>
-    requestApi<Run>(`/runs/${runId}/execute`, {
-      method: "POST",
-      body: JSON.stringify({ execution_target: executionTarget }),
-    }),
-  updateRunReview: (
+    ),
+  executeRun: async (
+    runId: string,
+    executionTarget: "local_agent" | "remote",
+  ) =>
+    normalizeRun(
+      await requestApi<RunResponse>(`/runs/${runId}/execute`, {
+        method: "POST",
+        body: JSON.stringify({ execution_target: executionTarget }),
+      }),
+    ),
+  updateRunReview: async (
     runId: string,
     review: Pick<Run, "review_decision" | "review_note">,
   ) =>
-    requestApi<Run>(`/runs/${runId}`, {
-      method: "PUT",
-      body: JSON.stringify(review),
-    }),
-  deleteRun: (runId: string) =>
-    requestApi<Run>(`/runs/${runId}`, { method: "DELETE" }),
+    normalizeRun(
+      await requestApi<RunResponse>(`/runs/${runId}`, {
+        method: "PUT",
+        body: JSON.stringify(review),
+      }),
+    ),
+  deleteRun: async (runId: string) =>
+    normalizeRun(
+      await requestApi<RunResponse>(`/runs/${runId}`, { method: "DELETE" }),
+    ),
   listValidations: () => requestApi<Validation[]>("/validations"),
   createValidation: (
     check: Pick<
@@ -100,32 +70,44 @@ export const runApi = {
     normalizeEvidence(
       await requestApi<EvidenceResponse>(`/runs/${runId}/evidence`),
     ),
-  startRun: (flowId: string, environmentKey?: string | null) =>
-    requestApi<Run>(
-      `/runs/${flowId}/start`,
-      environmentKey
-        ? {
-            method: "POST",
-            body: JSON.stringify({ environment_key: environmentKey }),
-          }
-        : { method: "POST" },
+  startRun: async (flowId: string, environmentKey?: string | null) =>
+    normalizeRun(
+      await requestApi<RunResponse>(
+        `/runs/${flowId}/start`,
+        environmentKey
+          ? {
+              method: "POST",
+              body: JSON.stringify({ environment_key: environmentKey }),
+            }
+          : { method: "POST" },
+      ),
     ),
   stopRun: (runId: string) =>
-    requestApi<Run>(`/runs/${runId}/stop`, {
+    requestApi<RunResponse>(`/runs/${runId}/stop`, {
       method: "POST",
       body: JSON.stringify({}),
     }).then(() => ({ stopping: true })),
-  review: (
+  review: async (
     runId: string,
     decision: "pass" | "block" | "exception",
     note: string,
   ) =>
-    requestApi<Run>(`/runs/${runId}/review`, {
-      method: "POST",
-      body: JSON.stringify({ decision, note }),
-    }),
-  archiveRun: (runId: string) =>
-    requestApi<Run>(`/runs/${runId}/archive`, { method: "POST" }),
-  unarchiveRun: (runId: string) =>
-    requestApi<Run>(`/runs/${runId}/unarchive`, { method: "POST" }),
+    normalizeRun(
+      await requestApi<RunResponse>(`/runs/${runId}/review`, {
+        method: "POST",
+        body: JSON.stringify({ decision, note }),
+      }),
+    ),
+  archiveRun: async (runId: string) =>
+    normalizeRun(
+      await requestApi<RunResponse>(`/runs/${runId}/archive`, {
+        method: "POST",
+      }),
+    ),
+  unarchiveRun: async (runId: string) =>
+    normalizeRun(
+      await requestApi<RunResponse>(`/runs/${runId}/unarchive`, {
+        method: "POST",
+      }),
+    ),
 };
