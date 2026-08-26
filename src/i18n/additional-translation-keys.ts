@@ -1,0 +1,34 @@
+import type { SystemsOverviewTranslationKey } from "./additional/systems-overview.translation";
+import type { FlowTranslationKey } from "./additional/flow.translation";
+import type { RunsTranslationKey } from "./additional/runs.translation";
+import type { SettingsTranslationKey } from "./additional/settings.translation";
+import type { HomeTranslationKey } from "./additional/home.translation";
+import type { SystemTranslationKey } from "./additional/system.translation";
+import type { NewRunTranslationKey } from "./additional/new-run.translation";
+import type { EnvironmentsTranslationKey } from "./additional/environments.translation";
+import type { EnvTranslationKey } from "./additional/env.translation";
+import type { CoverageTranslationKey } from "./additional/coverage.translation";
+import type { ReviewTranslationKey } from "./additional/review.translation";
+import type { ReportTranslationKey } from "./additional/report.translation";
+import type { ModelTranslationKey } from "./additional/model.translation";
+import type { TokenAccessTranslationKey } from "./additional/token-access.translation";
+import type { RunHistoryTranslationKey } from "./additional/run-history.translation";
+import type { WorkspaceImportTranslationKey } from "./workspace-import.translation";
+
+export type AdditionalTranslationKey =
+  | SystemsOverviewTranslationKey
+  | FlowTranslationKey
+  | RunsTranslationKey
+  | SettingsTranslationKey
+  | HomeTranslationKey
+  | SystemTranslationKey
+  | NewRunTranslationKey
+  | EnvironmentsTranslationKey
+  | EnvTranslationKey
+  | CoverageTranslationKey
+  | ReviewTranslationKey
+  | ReportTranslationKey
+  | ModelTranslationKey
+  | TokenAccessTranslationKey
+  | WorkspaceImportTranslationKey
+  | RunHistoryTranslationKey;

@@ -12,6 +12,7 @@ import { systemRunsPath } from "../runNavigation";
 import { RunHistoryEntries } from "./RunHistoryEntries";
 import { RunHistoryFilters } from "./RunHistoryFilters";
 import { HistoryPager } from "./HistoryPager";
+import { RunHistoryResultControls } from "./RunHistoryResultControls";
 import {
   normalizeRunHistoryPage,
   paginateRunHistory,
@@ -102,13 +103,12 @@ export function SystemRunHistoryPage() {
         </Alert>
       ) : null}
       {!isLoading && !isError ? (
-        <Text aria-live="polite" className="muted" size="sm">
-          {t("ui.system.runHistoryResults", {
-            count: String(runs.length),
-            page: String(page),
-            pageCount: String(pageCount),
-          })}
-        </Text>
+        <RunHistoryResultControls
+          flows={flows}
+          page={page}
+          pageCount={pageCount}
+          runs={runs}
+        />
       ) : null}
       {!isLoading && !isError && runs.length > 0 ? (
         <HistoryPager
