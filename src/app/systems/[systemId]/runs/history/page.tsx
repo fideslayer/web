@@ -34,8 +34,8 @@ export function SystemRunHistoryPage() {
     [flows, runsQuery.data],
   );
   const runs = useMemo(
-    () => filterSystemRuns(systemRuns, filters),
-    [filters, systemRuns],
+    () => filterSystemRuns(systemRuns, filters, flows),
+    [filters, flows, systemRuns],
   );
   const runsPath = systemRunsPath(workspaceName, decodedSystemId);
   const isLoading = flowsQuery.isLoading || runsQuery.isLoading;

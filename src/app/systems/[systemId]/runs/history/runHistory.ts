@@ -23,9 +23,13 @@ export function filterSystemRuns(
     sort,
     status,
   }: SystemRunHistoryFilters,
+  flows: Flow[] = [],
 ): Run[] {
   const normalizedQuery = query.trim().toLocaleLowerCase();
   const direction = sort === "newest" ? -1 : 1;
+  const flowNamesById = new Map(
+    flows.map((flow) => [flow.id, flow.name.toLocaleLowerCase()]),
+  );
 
   return runs
     .filter(
@@ -50,7 +54,8 @@ export function filterSystemRuns(
     .filter(
       (run) =>
         !normalizedQuery ||
-        run.id.toLocaleLowerCase().includes(normalizedQuery),
+        run.id.toLocaleLowerCase().includes(normalizedQuery) ||
+        flowNamesById.get(run.flow_id)?.includes(normalizedQuery),
     )
     .sort(
       (left, right) =>
