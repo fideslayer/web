@@ -15,6 +15,7 @@ const runs: Run[] = [
     confidence: null,
     created_at: "2026-08-18T10:00:00Z",
     execution_target: null,
+    environment_key: "staging",
     finished_at: null,
     flow_id: "checkout",
     id: "run-checkout-ready",
@@ -33,6 +34,7 @@ const runs: Run[] = [
     confidence: null,
     created_at: "2026-08-19T10:00:00Z",
     execution_target: null,
+    environment_key: "production",
     finished_at: null,
     flow_id: "login",
     id: "run-login-done",
@@ -46,9 +48,10 @@ const runs: Run[] = [
 ];
 
 describe("filterSystemRuns", () => {
-  it("filters a System's runs by Flow and status before sorting newest first", () => {
+  it("filters a System's runs by Environment, Flow, and status before sorting newest first", () => {
     expect(
       filterSystemRuns(runs, {
+        environmentKey: "production",
         flowId: "login",
         query: "",
         sort: "newest",
@@ -60,6 +63,7 @@ describe("filterSystemRuns", () => {
   it("matches a run ID and can sort oldest first", () => {
     expect(
       filterSystemRuns(runs, {
+        environmentKey: "all",
         flowId: "all",
         query: "checkout-ready",
         sort: "oldest",
@@ -74,10 +78,11 @@ describe("System Run History filter search parameters", () => {
     expect(
       parseSystemRunHistoryFilters(
         new URLSearchParams(
-          "flow=login&query=checkout&status=done&sort=oldest&unexpected=value",
+          "environment=production&flow=login&query=checkout&status=done&sort=oldest&unexpected=value",
         ),
       ),
     ).toEqual({
+      environmentKey: "production",
       flowId: "login",
       query: "checkout",
       sort: "oldest",
@@ -89,6 +94,7 @@ describe("System Run History filter search parameters", () => {
         new URLSearchParams("status=unknown&sort=sideways"),
       ),
     ).toEqual({
+      environmentKey: "all",
       flowId: "all",
       query: "",
       sort: "newest",
@@ -99,15 +105,19 @@ describe("System Run History filter search parameters", () => {
   it("omits defaults to keep shareable history links focused", () => {
     expect(
       serializeSystemRunHistoryFilters({
+        environmentKey: "production",
         flowId: "login",
         query: "checkout",
         sort: "oldest",
         status: "done",
       }).toString(),
-    ).toBe("flow=login&query=checkout&status=done&sort=oldest");
+    ).toBe(
+      "environment=production&flow=login&query=checkout&status=done&sort=oldest",
+    );
 
     expect(
       serializeSystemRunHistoryFilters({
+        environmentKey: "all",
         flowId: "all",
         query: "",
         sort: "newest",
