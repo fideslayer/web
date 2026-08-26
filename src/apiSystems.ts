@@ -1,5 +1,12 @@
 import { requestApi } from "./apiClient";
-import type { EnvironmentSettings } from "./apiTypes";
+import {
+  normalizeEnvironmentSettings,
+  serializeEnvironmentSettings,
+} from "./environmentSettingsNormalization";
+import type {
+  EnvironmentSettings,
+  EnvironmentSettingsResponse,
+} from "./apiTypes";
 import type { SystemRecord } from "./systems";
 import type { SystemMember, SystemMemberRole } from "./systemAccessTypes";
 
@@ -25,13 +32,17 @@ export const systemApi = {
       method: "PUT",
       body: JSON.stringify({ requested_capabilities }),
     }),
-  getEnvironmentSettings: () =>
-    requestApi<EnvironmentSettings>("/settings/environments"),
-  updateEnvironmentSettings: (settings: EnvironmentSettings) =>
-    requestApi<EnvironmentSettings>("/settings/environments", {
-      method: "PUT",
-      body: JSON.stringify(settings),
-    }),
+  getEnvironmentSettings: async () =>
+    normalizeEnvironmentSettings(
+      await requestApi<EnvironmentSettingsResponse>("/settings/environments"),
+    ),
+  updateEnvironmentSettings: async (settings: EnvironmentSettings) =>
+    normalizeEnvironmentSettings(
+      await requestApi<EnvironmentSettingsResponse>("/settings/environments", {
+        method: "PUT",
+        body: JSON.stringify(serializeEnvironmentSettings(settings)),
+      }),
+    ),
   listSystemMembers: (systemId: string) =>
     requestApi<SystemMember[]>(
       `/systems/${encodeURIComponent(systemId)}/members`,
