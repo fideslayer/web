@@ -1,4 +1,4 @@
-export const RUN_HISTORY_PAGE_SIZE = 10;
+const RUN_HISTORY_PAGE_SIZE = 10;
 
 export function runHistoryPageCount(runCount: number) {
   return Math.max(1, Math.ceil(runCount / RUN_HISTORY_PAGE_SIZE));
