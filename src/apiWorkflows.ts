@@ -1,5 +1,10 @@
 import { requestApi } from "./apiClient";
-import type { Flow, SystemReport, WorkspaceReport } from "./apiTypes";
+import type {
+  Flow,
+  ImmutableVersionRecord,
+  SystemReport,
+  WorkspaceReport,
+} from "./apiTypes";
 
 type FlowResponse = Omit<Flow, "report_ids"> & { report_ids?: string[] };
 type CreateFlowRequest = Pick<
@@ -37,6 +42,11 @@ export const workflowApi = {
         body: JSON.stringify(flow),
       }),
     ),
+  createFlowVersion: (flowId: string) =>
+    requestApi<ImmutableVersionRecord>(
+      `/flows/${encodeURIComponent(flowId)}/versions`,
+      { method: "POST" },
+    ),
   listWorkspaceReports: (workspaceId: string) =>
     requestApi<WorkspaceReport[]>(
       `/workspaces/${encodeURIComponent(workspaceId)}/reports`,
@@ -61,6 +71,11 @@ export const workflowApi = {
     requestApi<WorkspaceReport>(
       `/workspaces/${encodeURIComponent(workspaceId)}/reports/${encodeURIComponent(reportId)}`,
       { method: "PUT", body: JSON.stringify(report) },
+    ),
+  createReportVersion: (reportId: string) =>
+    requestApi<ImmutableVersionRecord>(
+      `/reports/${encodeURIComponent(reportId)}/versions`,
+      { method: "POST" },
     ),
   deleteWorkspaceReport: (workspaceId: string, reportId: string) =>
     requestApi<void>(

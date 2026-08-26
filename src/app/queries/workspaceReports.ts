@@ -61,6 +61,17 @@ export function useUpdateWorkspaceReportMutation(workspaceId: string) {
   });
 }
 
+export function useCreateReportVersionMutation(workspaceId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: api.createReportVersion,
+    onSuccess: (_, reportId) =>
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.workspaceReport(workspaceId, reportId),
+      }),
+  });
+}
+
 export function useDeleteWorkspaceReportMutation(workspaceId: string) {
   const queryClient = useQueryClient();
   return useMutation({

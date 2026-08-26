@@ -95,6 +95,12 @@ export interface Flow {
   created_at: string;
 }
 
+/** Immutable revision created when a Flow or Report is explicitly versioned. */
+export interface ImmutableVersionRecord {
+  readonly id: string;
+  readonly created_at: string;
+}
+
 export interface ArtifactReference {
   artifact_id: string;
   kind: string;
