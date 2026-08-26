@@ -18,6 +18,7 @@ export const systemRoutes = [
       { path: "runs/history", element: <SystemRunHistoryPage /> },
       { path: "runs/:runId", element: <RunDetailPage /> },
       { path: "environments", element: <EnvironmentsPage /> },
+      { path: "settings", element: <EnvironmentsPage /> },
     ],
   },
 ] satisfies RouteObject[];
@@ -33,6 +34,7 @@ export const workspaceSystemRoutes = [
       { path: "runs/history", element: <SystemRunHistoryPage /> },
       { path: "runs/:runId", element: <RunDetailPage /> },
       { path: "environments", element: <EnvironmentsPage /> },
+      { path: "settings", element: <EnvironmentsPage /> },
     ],
   },
 ] satisfies RouteObject[];
