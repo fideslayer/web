@@ -15,26 +15,18 @@ export interface FlowEnvironment {
 export interface EnvironmentSettings {
   environments: Record<string, FlowEnvironment>;
 }
+type RegistryEvidenceRequirementRow =
+  registryComponents["schemas"]["EvidenceRequirementRow"];
+type RegistryReport = registryComponents["schemas"]["Report"];
+type RegistryValidationSynthesis =
+  registryComponents["schemas"]["ValidationSynthesis"];
+
 export type ValidationStatus =
-  "pending" | "running" | "blocked" | "failed" | "ready";
-export type EvidenceRequirementStatus = "satisfied" | "missing";
-export interface EvidenceRequirementRow {
-  flow_id: string;
-  run_id?: string | null;
-  requirement: string;
-  status: EvidenceRequirementStatus;
-  evidence_refs: string[];
-}
-export interface ValidationSynthesis {
-  summary: string;
-  run_report_count: number;
-  flow_count: number;
-  conclusions: string[];
-  blockers: string[];
-  gaps: string[];
-  open_questions: string[];
-  evidence_matrix?: EvidenceRequirementRow[];
-}
+  registryComponents["schemas"]["ValidationStatus"];
+export type EvidenceRequirementStatus =
+  registryComponents["schemas"]["EvidenceRequirementStatus"];
+export type EvidenceRequirementRow = RegistryEvidenceRequirementRow;
+export type ValidationSynthesis = RegistryValidationSynthesis;
 export type ReleaseCheckStatus = ValidationStatus;
 export type ReleaseCheckSynthesis = ValidationSynthesis;
 export type ReleaseCheck = Validation;
@@ -75,15 +67,7 @@ export interface WorkspaceReport {
 }
 
 /** A reusable validation template owned and authorized by one System. */
-export interface SystemReport {
-  id: string;
-  system_id: string;
-  name: string;
-  description: string | null;
-  template: Record<string, unknown>;
-  created_at: string;
-  updated_at: string;
-}
+export type SystemReport = RegistryReport;
 
 type RegistryFlow = registryComponents["schemas"]["Flow"];
 
@@ -97,25 +81,25 @@ export type Flow = Omit<RegistryFlow, "report_ids"> & {
 };
 
 /** Immutable revision created when a Flow or Report is explicitly versioned. */
-export interface ImmutableVersionRecord {
-  readonly id: string;
-  readonly created_at: string;
-}
+export type ImmutableVersionRecord =
+  registryComponents["schemas"]["EntityVersion"];
 
-export interface ArtifactReference {
-  artifact_id: string;
-  kind: string;
-  label: string;
-  requirement: "required" | "conditional" | "optional";
-  purpose: "review" | "debug";
-  status: "ready" | "warning" | "blocked" | "missing";
-  object_key: string | null;
+type RegistryArtifactReference =
+  registryComponents["schemas"]["ArtifactReference"];
+
+/**
+ * Registry omits nullable artifact metadata. Evidence views receive explicit
+ * nulls after `normalizeEvidence` at the API boundary.
+ */
+export type ArtifactReference = Omit<
+  RegistryArtifactReference,
+  "content_type" | "object_key" | "reason" | "url"
+> & {
   content_type: string | null;
-  url: string | null;
-  retention_status: "retained" | "manually_removed" | "missing";
+  object_key: string | null;
   reason: string | null;
-  cited_by: string[];
-}
+  url: string | null;
+};
 
 export interface Run {
   id: string;
@@ -181,27 +165,19 @@ export interface Evidence {
   };
 }
 
-export interface EvidenceArtifactSummary {
-  kind: string;
-  label: string;
-  status: "ready" | "warning" | "blocked" | "missing";
-  requirement: "required" | "conditional" | "optional";
-  url: string | null;
-  reason: string | null;
-}
+type RegistryEvidenceArtifactSummary =
+  registryComponents["schemas"]["EvidenceArtifactSummary"];
 
-export interface RunProgressItem {
-  phase:
-    | "queued"
-    | "starting_agent"
-    | "running_checks"
-    | "collecting_evidence"
-    | "report_ready";
-  label: string;
-  detail: string;
-  state: "complete" | "active" | "pending" | "blocked";
-  proof: string | null;
-}
+/** Registry omits nullable summary metadata; normalize it at the API boundary. */
+export type EvidenceArtifactSummary = Omit<
+  RegistryEvidenceArtifactSummary,
+  "reason" | "url"
+> & {
+  reason: string | null;
+  url: string | null;
+};
+
+export type RunProgressItem = registryComponents["schemas"]["RunProgressItem"];
 
 export type StoredRun = Run & {
   manager_current?: ManagerContainerSnapshot | null;
