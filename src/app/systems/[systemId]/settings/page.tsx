@@ -1,0 +1,128 @@
+import {
+  Alert,
+  Button,
+  Group,
+  Modal,
+  Stack,
+  Text,
+  TextInput,
+} from "@mantine/core";
+import { useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { useWorkspaceContext } from "../../../../auth/workspace-context";
+import { EnvironmentSettings } from "../../../../components/SettingsPage/EnvironmentSettings";
+import "../../../../components/SettingsPage/settings-page.css";
+import { SystemRunModelMap } from "../../../../components/SystemRunModel/SystemRunModelMap";
+import { useTranslation } from "../../../../i18n";
+import { APP_PATHS } from "../../../paths";
+import {
+  useDeleteSystemMutation,
+  useSystemQuery,
+} from "../../../queries/workspaceData";
+
+export function SystemSettingsPage() {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const { selectedWorkspaceId } = useWorkspaceContext();
+  const { systemId: encodedSystemId, workspaceName } = useParams();
+  const systemId = decodeURIComponent(encodedSystemId ?? "");
+  const systemQuery = useSystemQuery(systemId);
+  const deleteSystem = useDeleteSystemMutation();
+  const [confirmationOpen, setConfirmationOpen] = useState(false);
+  const [confirmationName, setConfirmationName] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const system = systemQuery.data;
+  const systemName = system?.name ?? systemId;
+  const canConfirmDeletion = Boolean(
+    system && confirmationName === system.name && !deleteSystem.isPending,
+  );
+
+  async function confirmDeletion() {
+    if (!system || !canConfirmDeletion) return;
+    setError(null);
+    try {
+      await deleteSystem.mutateAsync(system.id);
+      void navigate(
+        workspaceName
+          ? `/${encodeURIComponent(workspaceName)}`
+          : APP_PATHS.home,
+        { replace: true },
+      );
+    } catch (cause) {
+      setError(
+        cause instanceof Error ? cause.message : t("ui.system.deleteError"),
+      );
+    }
+  }
+
+  return (
+    <section className="settings-page" aria-labelledby="system-settings-title">
+      <div className="page-header">
+        <p className="eyebrow">{t("ui.system.settingsEyebrow")}</p>
+        <h2 id="system-settings-title">{t("ui.system.settingsTitle")}</h2>
+        <p className="muted">{t("ui.system.settingsDescription")}</p>
+      </div>
+      <SystemRunModelMap />
+      <EnvironmentSettings
+        flowCreationPath={
+          selectedWorkspaceId
+            ? APP_PATHS.newSystemFlow(selectedWorkspaceId, systemId)
+            : undefined
+        }
+        systemId={systemId}
+        systemName={systemName}
+      />
+      <div className="settings-card settings-danger-card">
+        <Stack gap="sm">
+          <div>
+            <h3>{t("ui.system.deleteTitle")}</h3>
+            <p className="muted">{t("ui.system.deleteDescription")}</p>
+          </div>
+          <Group justify="flex-end">
+            <Button color="red" onClick={() => setConfirmationOpen(true)}>
+              {t("ui.system.deleteAction")}
+            </Button>
+          </Group>
+        </Stack>
+      </div>
+      <Modal
+        centered
+        onClose={() => {
+          setConfirmationOpen(false);
+          setConfirmationName("");
+          setError(null);
+        }}
+        opened={confirmationOpen}
+        title={t("ui.system.deleteModalTitle")}
+      >
+        <Stack gap="md">
+          <Text>{t("ui.system.deleteModalDescription")}</Text>
+          <Text fw={700}>{systemName}</Text>
+          <TextInput
+            autoFocus
+            label={t("ui.system.deleteConfirmationLabel")}
+            onChange={(event) => setConfirmationName(event.currentTarget.value)}
+            value={confirmationName}
+          />
+          {error ? <Alert color="red">{error}</Alert> : null}
+          <Group justify="flex-end">
+            <Button
+              onClick={() => setConfirmationOpen(false)}
+              variant="default"
+            >
+              {t("wf.settings.cancel")}
+            </Button>
+            <Button
+              color="red"
+              disabled={!canConfirmDeletion}
+              loading={deleteSystem.isPending}
+              onClick={() => void confirmDeletion()}
+            >
+              {t("ui.system.deleteAction")}
+            </Button>
+          </Group>
+        </Stack>
+      </Modal>
+    </section>
+  );
+}
