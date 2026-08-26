@@ -2,10 +2,11 @@ import { useNavigate, useParams } from "react-router-dom";
 import { RunDetail } from "../../../components/RunDetail";
 import { APP_PATHS } from "../../paths";
 import { useFlowsQuery, useRunsQuery } from "../../queries/flowsAndRuns";
+import { systemRunsPath } from "../../systems/[systemId]/runs/runNavigation";
 
 export function RunDetailPage() {
   const navigate = useNavigate();
-  const { runId, systemId } = useParams();
+  const { runId, systemId, workspaceName } = useParams();
   const flowsQuery = useFlowsQuery();
   const runsQuery = useRunsQuery();
 
@@ -24,7 +25,9 @@ export function RunDetailPage() {
       runId={runId}
       onChanged={refreshRun}
       onDeleted={() =>
-        navigate(systemId ? APP_PATHS.systemRuns(systemId) : APP_PATHS.home)
+        navigate(
+          systemId ? systemRunsPath(workspaceName, systemId) : APP_PATHS.home,
+        )
       }
     />
   );

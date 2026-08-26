@@ -7,6 +7,7 @@ import {
   useRunsQuery,
   useStartRunMutation,
 } from "../../../queries/flowsAndRuns";
+import { systemRunDetailPath } from "./runNavigation";
 
 export function SystemRunsPage() {
   const { systemId = "", workspaceName } = useParams();
@@ -39,7 +40,7 @@ export function SystemRunsPage() {
         flows={flows}
         runs={runs}
         onOpenRun={(runId) =>
-          navigate(APP_PATHS.systemRun(decodedSystemId, runId))
+          navigate(systemRunDetailPath(workspaceName, decodedSystemId, runId))
         }
         onStartRun={async (flowId) => {
           const run = await startRunMutation.mutateAsync({ flowId });

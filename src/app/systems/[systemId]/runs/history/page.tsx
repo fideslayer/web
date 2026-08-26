@@ -18,8 +18,8 @@ import {
   parseSystemRunHistoryFilters,
   serializeSystemRunHistoryFilters,
 } from "./runHistory";
+import { systemRunDetailPath } from "../runNavigation";
 import { RunHistoryFilters } from "./RunHistoryFilters";
-
 export function SystemRunHistoryPage() {
   const { systemId = "", workspaceName } = useParams();
   const [searchParameters, setSearchParameters] = useSearchParams();
@@ -52,7 +52,6 @@ export function SystemRunHistoryPage() {
     : APP_PATHS.systemRuns(decodedSystemId);
   const isLoading = flowsQuery.isLoading || runsQuery.isLoading;
   const isError = flowsQuery.isError || runsQuery.isError;
-
   return (
     <Stack
       component="section"
@@ -71,7 +70,6 @@ export function SystemRunHistoryPage() {
           {t("ui.system.backToRuns")}
         </Anchor>
       </Stack>
-
       <RunHistoryFilters
         filters={filters}
         flows={flows}
@@ -84,7 +82,6 @@ export function SystemRunHistoryPage() {
           )
         }
       />
-
       {isLoading ? (
         <Text aria-live="polite" c="dimmed">
           {t("ui.system.runHistoryLoading")}
@@ -112,7 +109,6 @@ export function SystemRunHistoryPage() {
           {t("ui.system.runHistoryResults", { count: String(runs.length) })}
         </Text>
       ) : null}
-
       {!isLoading && !isError
         ? runs.map((run) => (
             <Paper
@@ -133,7 +129,11 @@ export function SystemRunHistoryPage() {
                 </Text>
                 <Anchor
                   component={Link}
-                  to={APP_PATHS.systemRun(decodedSystemId, run.id)}
+                  to={systemRunDetailPath(
+                    workspaceName,
+                    decodedSystemId,
+                    run.id,
+                  )}
                   w="fit-content"
                 >
                   {runStatusLabel[run.status]}

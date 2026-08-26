@@ -29,6 +29,7 @@ const ROUTE_PATTERNS = {
   workspaceSystemRuns: "workspace/:workspaceName/systems/:systemId/runs",
   workspaceSystemRunHistory:
     "workspace/:workspaceName/systems/:systemId/runs/history",
+  workspaceSystemRun: "workspace/:workspaceName/systems/:systemId/runs/:runId",
   system: "systems/:systemId",
   systemFlows: "systems/:systemId/flows",
   systemReports: "systems/:systemId/reports",
@@ -113,6 +114,12 @@ export const APP_PATHS = {
     `/workspace/${encodeURIComponent(workspaceName)}/systems/${encodeURIComponent(systemId)}/runs`,
   workspaceSystemRunHistory: (workspaceName: string, systemId: string) =>
     `/workspace/${encodeURIComponent(workspaceName)}/systems/${encodeURIComponent(systemId)}/runs/history`,
+  workspaceSystemRun: (
+    workspaceName: string,
+    systemId: string,
+    runId: string,
+  ) =>
+    `/workspace/${encodeURIComponent(workspaceName)}/systems/${encodeURIComponent(systemId)}/runs/${encodeURIComponent(runId)}`,
   system: (systemId: string) => `/systems/${encodeURIComponent(systemId)}`,
   systemFlows: (systemId: string) =>
     `/systems/${encodeURIComponent(systemId)}/flows`,
