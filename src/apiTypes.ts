@@ -1,4 +1,5 @@
-import type { components } from "./generated/runtime-agent-manager";
+import type { components as managerComponents } from "./generated/runtime-agent-manager";
+import type { components as registryComponents } from "./generated/registry";
 import type {
   AdapterStatusSnapshot,
   ParallelismReview,
@@ -84,16 +85,16 @@ export interface SystemReport {
   updated_at: string;
 }
 
-export interface Flow {
-  id: string;
-  system_id?: string | null;
-  workspace_id?: string | null;
-  name: string;
-  skill: string;
-  mermaid_flowchart?: string | null;
+type RegistryFlow = registryComponents["schemas"]["Flow"];
+
+/**
+ * Registry's Flow response with the UI's empty-list normalization applied.
+ * Registry omits `report_ids` when no Reports are selected; UI consumers always
+ * receive a list.
+ */
+export type Flow = Omit<RegistryFlow, "report_ids"> & {
   report_ids: string[];
-  created_at: string;
-}
+};
 
 /** Immutable revision created when a Flow or Report is explicitly versioned. */
 export interface ImmutableVersionRecord {
@@ -144,16 +145,20 @@ export interface Run {
 }
 
 export type ManagerContainerSnapshot =
-  components["schemas"]["ContainerStateSnapshot"];
-export type ManagerReport = components["schemas"]["RuntimeReport"];
-export type ManagerAgentReport = components["schemas"]["AgentReport"];
-export type ManagerRuntimeArtifact = components["schemas"]["RuntimeArtifact"];
-export type ManagerLangSmithInfo = components["schemas"]["LangSmithInfo"];
-export type ManagerStatusResponse = components["schemas"]["StatusResponse"];
-export type ManagerStartRequest = components["schemas"]["StartRequest"];
-export type ManagerStartResponse = components["schemas"]["StartResponse"];
-export type ManagerStopRequest = components["schemas"]["StopRequest"];
-export type ManagerStopResponse = components["schemas"]["StopResponse"];
+  managerComponents["schemas"]["ContainerStateSnapshot"];
+export type ManagerReport = managerComponents["schemas"]["RuntimeReport"];
+export type ManagerAgentReport = managerComponents["schemas"]["AgentReport"];
+export type ManagerRuntimeArtifact =
+  managerComponents["schemas"]["RuntimeArtifact"];
+export type ManagerLangSmithInfo =
+  managerComponents["schemas"]["LangSmithInfo"];
+export type ManagerStatusResponse =
+  managerComponents["schemas"]["StatusResponse"];
+export type ManagerStartRequest = managerComponents["schemas"]["StartRequest"];
+export type ManagerStartResponse =
+  managerComponents["schemas"]["StartResponse"];
+export type ManagerStopRequest = managerComponents["schemas"]["StopRequest"];
+export type ManagerStopResponse = managerComponents["schemas"]["StopResponse"];
 
 export interface Evidence {
   run: Run;

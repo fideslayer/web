@@ -14,10 +14,14 @@ test("Flows persist selected System Report ids and normalize legacy responses", 
   const types = source("apiTypes.ts");
   const api = source("apiWorkflows.ts");
 
-  assert.match(types, /interface Flow[\s\S]*?report_ids: string\[\]/);
+  assert.match(
+    types,
+    /type RegistryFlow = registryComponents\["schemas"\]\["Flow"\]/,
+  );
+  assert.match(types, /export type Flow = Omit<RegistryFlow, "report_ids">/);
   assert.match(api, /report_ids: flow\.report_ids \?\? \[\]/);
-  assert.match(api, /"system_id" \| "name" \| "skill" \| "report_ids"/);
-  assert.match(api, /"name" \| "skill" \| "mermaid_flowchart" \| "report_ids"/);
+  assert.match(api, /registryComponents\["schemas"\]\["CreateFlowRequest"\]/);
+  assert.match(api, /registryComponents\["schemas"\]\["UpdateFlowRequest"\]/);
 });
 
 test("Flow report selection is scoped to the Flow System in create and edit", () => {
