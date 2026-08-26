@@ -25,10 +25,6 @@ export const systemApi = {
       method: "PUT",
       body: JSON.stringify({ name }),
     }),
-  deleteSystem: (systemId: string) =>
-    requestApi<void>(`/systems/${encodeURIComponent(systemId)}`, {
-      method: "DELETE",
-    }),
   getTokenAttributeProfile: () =>
     requestApi<TokenAttributeProfile>("/token-attribute-profile"),
   updateTokenAttributeProfile: (requested_capabilities: string[]) =>

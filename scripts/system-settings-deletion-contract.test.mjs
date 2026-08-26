@@ -7,12 +7,12 @@ const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 test("System Settings deletes only after an exact name confirmation", () => {
   const page = read("../src/app/systems/[systemId]/settings/page.tsx");
   const queries = read("../src/app/queries/workspaceData.ts");
-  const api = read("../src/apiSystems.ts");
 
   assert.match(
-    api,
-    /deleteSystem: \(systemId: string\)[\s\S]*method: "DELETE"/,
+    queries,
+    /registryClient\.DELETE\([\s\S]*"\/api\/v1\/systems\/\{system_id\}"/,
   );
+  assert.match(queries, /system_id: systemId/);
   assert.match(queries, /useDeleteSystemMutation/);
   assert.match(
     page,
@@ -22,18 +22,15 @@ test("System Settings deletes only after an exact name confirmation", () => {
   assert.match(page, /await deleteSystem\.mutateAsync\(system\.id\)/);
 });
 
-test("workspace System Settings use the handbook route and return home after deletion", () => {
+test("workspace System Settings uses the active scoped route and returns home after deletion", () => {
   const paths = read("../src/app/paths.ts");
-  const workspaceRouter = read("../src/app/[workspaceName]/router.tsx");
+  const router = read("../src/app/systems/[systemId]/router.tsx");
   const page = read("../src/app/systems/[systemId]/settings/page.tsx");
 
   assert.match(
     paths,
-    /workspaceSystemSettings: ":workspaceName\/systems\/:systemId\/settings"/,
+    /workspaceSystemSettings:\s*"workspace\/:workspaceName\/systems\/:systemId\/settings"/,
   );
-  assert.match(
-    workspaceRouter,
-    /path: "systems\/:systemId\/settings", element: <SystemSettingsPage \/>/,
-  );
+  assert.match(router, /path: "settings", element: <SystemSettingsPage \/>/);
   assert.match(page, /\? `\/\$\{encodeURIComponent\(workspaceName\)\}`/);
 });
