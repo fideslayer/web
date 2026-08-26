@@ -1,3 +1,5 @@
+import { Menu } from "@mantine/core";
+import { MoreHorizontal, Settings } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "../../i18n";
 import type { SystemOverviewCard as SystemOverviewCardData } from "./systemOverviewTypes";
@@ -6,16 +8,16 @@ interface SystemOverviewCardProps {
   card: SystemOverviewCardData;
   manageLabel: string;
   onSelectSystem: (systemId: string) => void;
-  systemEnvironmentsPath: string;
   systemPath: string;
+  systemSettingsPath: string;
 }
 
 export function SystemOverviewCard({
   card,
   manageLabel,
   onSelectSystem,
-  systemEnvironmentsPath,
   systemPath,
+  systemSettingsPath,
 }: SystemOverviewCardProps) {
   const { t } = useTranslation();
   const needsSetup = card.environmentCount === 0 || card.flowCount === 0;
@@ -49,9 +51,26 @@ export function SystemOverviewCard({
         >
           {t("ui.systemsOverview.openDashboard")}
         </Link>
-        <Link className="settings-link" to={systemEnvironmentsPath}>
-          {manageLabel}
-        </Link>
+        <Menu position="bottom-end" shadow="md">
+          <Menu.Target>
+            <button
+              aria-label={manageLabel}
+              className="settings-link"
+              type="button"
+            >
+              <MoreHorizontal aria-hidden size={16} />
+            </button>
+          </Menu.Target>
+          <Menu.Dropdown>
+            <Menu.Item
+              component={Link}
+              leftSection={<Settings aria-hidden size={16} />}
+              to={systemSettingsPath}
+            >
+              {manageLabel}
+            </Menu.Item>
+          </Menu.Dropdown>
+        </Menu>
       </div>
     </article>
   );
