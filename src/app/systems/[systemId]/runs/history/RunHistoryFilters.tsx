@@ -18,6 +18,7 @@ import {
 } from "./runHistory";
 
 type RunHistoryFiltersProps = {
+  environmentKeys: string[];
   filters: SystemRunHistoryFilters;
   flows: Flow[];
   onChange: (
@@ -26,6 +27,7 @@ type RunHistoryFiltersProps = {
 };
 
 export function RunHistoryFilters({
+  environmentKeys,
   filters,
   flows,
   onChange,
@@ -60,6 +62,21 @@ export function RunHistoryFilters({
           value={filters.flowId}
           onChange={(flowId) => {
             if (flowId) onChange((current) => ({ ...current, flowId }));
+          }}
+        />
+        <Select
+          data={[
+            { value: "all", label: t("ui.system.allEnvironments") },
+            ...environmentKeys.map((environmentKey) => ({
+              value: environmentKey,
+              label: environmentKey,
+            })),
+          ]}
+          label={t("ui.system.filterEnvironment")}
+          value={filters.environmentKey}
+          onChange={(environmentKey) => {
+            if (environmentKey)
+              onChange((current) => ({ ...current, environmentKey }));
           }}
         />
         <Select

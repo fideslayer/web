@@ -1,0 +1,53 @@
+import { Anchor, Paper, Stack, Text, Title } from "@mantine/core";
+import { Link } from "react-router-dom";
+import type { Flow, Run } from "../../../../../api";
+import { useTranslation } from "../../../../../i18n";
+import { runStatusLabel } from "../../../../../runStatus";
+import { systemRunDetailPath } from "../runNavigation";
+
+type RunHistoryEntriesProps = {
+  flows: Flow[];
+  runs: Run[];
+  systemId: string;
+  workspaceName: string | undefined;
+};
+
+export function RunHistoryEntries({
+  flows,
+  runs,
+  systemId,
+  workspaceName,
+}: RunHistoryEntriesProps) {
+  const { t } = useTranslation();
+
+  return runs.map((run) => (
+    <Paper
+      component="article"
+      className="settings-link-card"
+      key={run.id}
+      p="md"
+      radius="md"
+      withBorder
+    >
+      <Stack gap="xs">
+        <Title order={3} size="h4">
+          {flows.find((flow) => flow.id === run.flow_id)?.name ?? run.flow_id}
+        </Title>
+        <Text className="muted" size="sm">
+          {new Date(run.created_at).toLocaleString()}
+        </Text>
+        <Text className="muted" size="sm">
+          {t("ui.system.filterEnvironment")}:{" "}
+          {run.environment_key ?? t("ui.system.noEnvironment")}
+        </Text>
+        <Anchor
+          component={Link}
+          to={systemRunDetailPath(workspaceName, systemId, run.id)}
+          w="fit-content"
+        >
+          {runStatusLabel[run.status]}
+        </Anchor>
+      </Stack>
+    </Paper>
+  ));
+}

@@ -1,24 +1,16 @@
-import {
-  Alert,
-  Anchor,
-  Button,
-  Paper,
-  Stack,
-  Text,
-  Title,
-} from "@mantine/core";
+import { Alert, Anchor, Button, Stack, Text, Title } from "@mantine/core";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { useMemo } from "react";
 import { useTranslation } from "../../../../../i18n";
-import { runStatusLabel } from "../../../../../runStatus";
-import { APP_PATHS } from "../../../../paths";
 import { useFlowsQuery, useRunsQuery } from "../../../../queries/flowsAndRuns";
 import {
   filterSystemRuns,
   parseSystemRunHistoryFilters,
   serializeSystemRunHistoryFilters,
+  systemRunHistoryData,
 } from "./runHistory";
-import { systemRunDetailPath } from "../runNavigation";
+import { systemRunsPath } from "../runNavigation";
+import { RunHistoryEntries } from "./RunHistoryEntries";
 import { RunHistoryFilters } from "./RunHistoryFilters";
 export function SystemRunHistoryPage() {
   const { systemId = "", workspaceName } = useParams();
@@ -38,18 +30,15 @@ export function SystemRunHistoryPage() {
       ),
     [decodedSystemId, flowsQuery.data],
   );
-  const flowIds = useMemo(() => new Set(flows.map((flow) => flow.id)), [flows]);
-  const runs = useMemo(
-    () =>
-      filterSystemRuns(
-        (runsQuery.data ?? []).filter((run) => flowIds.has(run.flow_id)),
-        filters,
-      ),
-    [filters, flowIds, runsQuery.data],
+  const { environmentKeys, systemRuns } = useMemo(
+    () => systemRunHistoryData(runsQuery.data ?? [], flows),
+    [flows, runsQuery.data],
   );
-  const runsPath = workspaceName
-    ? APP_PATHS.workspaceSystemRuns(workspaceName, decodedSystemId)
-    : APP_PATHS.systemRuns(decodedSystemId);
+  const runs = useMemo(
+    () => filterSystemRuns(systemRuns, filters),
+    [filters, systemRuns],
+  );
+  const runsPath = systemRunsPath(workspaceName, decodedSystemId);
   const isLoading = flowsQuery.isLoading || runsQuery.isLoading;
   const isError = flowsQuery.isError || runsQuery.isError;
   return (
@@ -71,6 +60,7 @@ export function SystemRunHistoryPage() {
         </Anchor>
       </Stack>
       <RunHistoryFilters
+        environmentKeys={environmentKeys}
         filters={filters}
         flows={flows}
         onChange={(update) =>
@@ -109,39 +99,14 @@ export function SystemRunHistoryPage() {
           {t("ui.system.runHistoryResults", { count: String(runs.length) })}
         </Text>
       ) : null}
-      {!isLoading && !isError
-        ? runs.map((run) => (
-            <Paper
-              component="article"
-              className="settings-link-card"
-              key={run.id}
-              p="md"
-              radius="md"
-              withBorder
-            >
-              <Stack gap="xs">
-                <Title order={3} size="h4">
-                  {flows.find((flow) => flow.id === run.flow_id)?.name ??
-                    run.flow_id}
-                </Title>
-                <Text className="muted" size="sm">
-                  {new Date(run.created_at).toLocaleString()}
-                </Text>
-                <Anchor
-                  component={Link}
-                  to={systemRunDetailPath(
-                    workspaceName,
-                    decodedSystemId,
-                    run.id,
-                  )}
-                  w="fit-content"
-                >
-                  {runStatusLabel[run.status]}
-                </Anchor>
-              </Stack>
-            </Paper>
-          ))
-        : null}
+      {!isLoading && !isError ? (
+        <RunHistoryEntries
+          flows={flows}
+          runs={runs}
+          systemId={decodedSystemId}
+          workspaceName={workspaceName}
+        />
+      ) : null}
       {!isLoading && !isError && runs.length === 0 ? (
         <Text c="dimmed">{t("ui.system.noRuns")}</Text>
       ) : null}
