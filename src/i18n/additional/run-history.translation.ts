@@ -14,7 +14,9 @@ export const RUN_HISTORY_TRANSLATIONS = {
     "ui.system.runHistoryLoadFailed":
       "Run history could not be loaded. Try again.",
     "ui.system.runHistoryRetry": "Try again",
-    "ui.system.runHistoryResults": "Showing {count} Runs",
+    "ui.system.runHistoryPagination": "Run history pages",
+    "ui.system.runHistoryResults":
+      "Showing {count} Runs — page {page} of {pageCount}",
     "ui.system.unreviewed": "Not reviewed",
   },
   hi: {
@@ -30,7 +32,9 @@ export const RUN_HISTORY_TRANSLATIONS = {
     "ui.system.runHistoryLoadFailed":
       "रन इतिहास लोड नहीं हो सका। फिर से कोशिश करें।",
     "ui.system.runHistoryRetry": "फिर से कोशिश करें",
-    "ui.system.runHistoryResults": "{count} रन दिखाए जा रहे हैं",
+    "ui.system.runHistoryPagination": "रन इतिहास पृष्ठ",
+    "ui.system.runHistoryResults":
+      "{count} रन दिखाए जा रहे हैं — पृष्ठ {page} / {pageCount}",
     "ui.system.unreviewed": "समीक्षा नहीं की गई",
   },
   es: {
@@ -46,7 +50,9 @@ export const RUN_HISTORY_TRANSLATIONS = {
     "ui.system.runHistoryLoadFailed":
       "No se pudo cargar el historial de ejecuciones. Inténtalo de nuevo.",
     "ui.system.runHistoryRetry": "Intentar de nuevo",
-    "ui.system.runHistoryResults": "Mostrando {count} ejecuciones",
+    "ui.system.runHistoryPagination": "Páginas del historial de ejecuciones",
+    "ui.system.runHistoryResults":
+      "Mostrando {count} ejecuciones — página {page} de {pageCount}",
     "ui.system.unreviewed": "Sin revisión",
   },
   he: {
@@ -62,7 +68,9 @@ export const RUN_HISTORY_TRANSLATIONS = {
     "ui.system.runHistoryLoadFailed":
       "לא ניתן לטעון את היסטוריית ההרצות. נסו שוב.",
     "ui.system.runHistoryRetry": "ניסיון חוזר",
-    "ui.system.runHistoryResults": "מוצגות {count} הרצות",
+    "ui.system.runHistoryPagination": "עמודי היסטוריית ההרצות",
+    "ui.system.runHistoryResults":
+      "מוצגות {count} הרצות — עמוד {page} מתוך {pageCount}",
     "ui.system.unreviewed": "לא נסקר",
   },
 } as const;

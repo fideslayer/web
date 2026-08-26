@@ -10,6 +10,8 @@ describe("SystemRunHistoryPage controls", () => {
     ]);
 
     expect(page).toContain("<RunHistoryFilters");
+    expect(page).toContain("<Pagination");
+    expect(page).toContain("paginateRunHistory");
     expect(page).toContain("useSearchParams");
     expect(page).toContain("serializeSystemRunHistoryFilters");
     expect(filters).toContain('from "@mantine/core"');

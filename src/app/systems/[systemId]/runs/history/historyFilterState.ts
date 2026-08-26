@@ -30,6 +30,7 @@ export type SystemRunHistoryFilters = {
   createdBefore: string;
   environmentKey: string;
   flowId: string;
+  page: number;
   query: string;
   reviewDecision: "all" | "unreviewed" | NonNullable<Run["review_decision"]>;
   sort: "newest" | "oldest";
@@ -41,6 +42,7 @@ export const DEFAULT_SYSTEM_RUN_HISTORY_FILTERS: SystemRunHistoryFilters = {
   createdBefore: "",
   environmentKey: "all",
   flowId: "all",
+  page: 1,
   query: "",
   reviewDecision: "all",
   sort: "newest",
@@ -52,6 +54,7 @@ const runHistorySearchSchema = z.object({
   createdBefore: z.string().date().optional(),
   environment: z.string().max(200).optional(),
   flow: z.string().max(200).optional(),
+  page: z.coerce.number().int().positive().max(10_000).optional(),
   query: z.string().max(200).optional(),
   review: z.enum(["all", "unreviewed", ...REVIEW_DECISIONS]).optional(),
   sort: z.enum(["newest", "oldest"]).optional(),
@@ -66,6 +69,7 @@ export function parseSystemRunHistoryFilters(
     createdBefore: searchParameters.get("created_before") ?? undefined,
     environment: searchParameters.get("environment") ?? undefined,
     flow: searchParameters.get("flow") ?? undefined,
+    page: searchParameters.get("page") ?? undefined,
     query: searchParameters.get("query") ?? undefined,
     review: searchParameters.get("review") ?? undefined,
     sort: searchParameters.get("sort") ?? undefined,
@@ -85,6 +89,7 @@ export function parseSystemRunHistoryFilters(
       result.data.environment ||
       DEFAULT_SYSTEM_RUN_HISTORY_FILTERS.environmentKey,
     flowId: result.data.flow || DEFAULT_SYSTEM_RUN_HISTORY_FILTERS.flowId,
+    page: result.data.page ?? DEFAULT_SYSTEM_RUN_HISTORY_FILTERS.page,
     query: result.data.query || DEFAULT_SYSTEM_RUN_HISTORY_FILTERS.query,
     reviewDecision:
       result.data.review ?? DEFAULT_SYSTEM_RUN_HISTORY_FILTERS.reviewDecision,
@@ -98,6 +103,7 @@ export function serializeSystemRunHistoryFilters({
   createdBefore,
   environmentKey,
   flowId,
+  page,
   query,
   reviewDecision,
   sort,
@@ -112,6 +118,8 @@ export function serializeSystemRunHistoryFilters({
     searchParameters.set("environment", environmentKey);
   if (flowId !== DEFAULT_SYSTEM_RUN_HISTORY_FILTERS.flowId)
     searchParameters.set("flow", flowId);
+  if (page !== DEFAULT_SYSTEM_RUN_HISTORY_FILTERS.page)
+    searchParameters.set("page", String(page));
   if (normalizedQuery) searchParameters.set("query", normalizedQuery);
   if (reviewDecision !== DEFAULT_SYSTEM_RUN_HISTORY_FILTERS.reviewDecision)
     searchParameters.set("review", reviewDecision);
@@ -126,5 +134,7 @@ export function serializeSystemRunHistoryFilters({
 export function hasActiveSystemRunHistoryFilters(
   filters: SystemRunHistoryFilters,
 ) {
-  return serializeSystemRunHistoryFilters(filters).toString() !== "";
+  return (
+    serializeSystemRunHistoryFilters({ ...filters, page: 1 }).toString() !== ""
+  );
 }
