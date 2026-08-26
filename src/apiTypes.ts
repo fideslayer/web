@@ -62,18 +62,32 @@ export type Validation = Omit<
   "environment" | keyof NormalizedValidationFields
 > &
   NormalizedValidationFields;
-export interface StartValidationRunsRequest {
+type RegistryStartValidationRunsRequest =
+  registryComponents["schemas"]["StartValidationRunsRequest"];
+type RegistryStartValidationRunsResponse =
+  registryComponents["schemas"]["StartValidationRunsResponse"];
+
+/**
+ * Registry's StartValidationRuns request, including a System-scoped
+ * Environment reference. `report_ids` remains an explicit UI compatibility
+ * selection until Registry owns that selection in its request contract.
+ */
+export type StartValidationRunsRequest = Omit<
+  RegistryStartValidationRunsRequest,
+  "change_context"
+> & {
   change_context?: Record<string, unknown>;
-  environment_key: string;
-  flow_ids: string[];
-  report_ids: string[];
-}
-export interface StartValidationRunsResponse {
-  validation: Validation;
+  report_ids?: string[];
+};
+export type StartValidationRunsResponse = Omit<
+  RegistryStartValidationRunsResponse,
+  "flows" | "release_check" | "runs" | "validation"
+> & {
+  flows: Flow[];
   release_check?: Validation;
   runs: Run[];
-  flows: Flow[];
-}
+  validation: Validation;
+};
 export interface WorkspaceReport {
   id: string;
   workspace_id: string;
