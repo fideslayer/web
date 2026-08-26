@@ -1,4 +1,4 @@
-import { Anchor, Paper, Stack, Text, Title } from "@mantine/core";
+import { Alert, Anchor, Button, Paper, Stack, Text, Title } from "@mantine/core";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { useMemo } from "react";
 import { useTranslation } from "../../../../../i18n";
@@ -83,9 +83,17 @@ export function SystemRunHistoryPage() {
         </Text>
       ) : null}
       {isError ? (
-        <Text c="red" role="alert">
-          {t("ui.system.runHistoryLoadFailed")}
-        </Text>
+        <Alert color="red" role="alert" title={t("ui.system.runHistoryLoadFailed")}>
+          <Button
+            loading={flowsQuery.isFetching || runsQuery.isFetching}
+            onClick={() => {
+              void Promise.all([flowsQuery.refetch(), runsQuery.refetch()]);
+            }}
+            variant="light"
+          >
+            {t("ui.system.runHistoryRetry")}
+          </Button>
+        </Alert>
       ) : null}
       {!isLoading && !isError ? (
         <Text aria-live="polite" className="muted" size="sm">
