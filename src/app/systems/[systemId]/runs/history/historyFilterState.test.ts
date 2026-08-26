@@ -1,0 +1,56 @@
+import { describe, expect, it } from "vitest";
+import {
+  DEFAULT_SYSTEM_RUN_HISTORY_FILTERS,
+  parseSystemRunHistoryFilters,
+  serializeSystemRunHistoryFilters,
+} from "./historyFilterState";
+
+describe("System Run History filter search parameters", () => {
+  it("reads only supported filters and falls back safely for invalid values", () => {
+    expect(
+      parseSystemRunHistoryFilters(
+        new URLSearchParams(
+          "created_after=2026-08-18&created_before=2026-08-19&environment=production&flow=login&query=checkout&review=pass&status=done&sort=oldest&unexpected=value",
+        ),
+      ),
+    ).toEqual({
+      createdAfter: "2026-08-18",
+      createdBefore: "2026-08-19",
+      environmentKey: "production",
+      flowId: "login",
+      query: "checkout",
+      reviewDecision: "pass",
+      sort: "oldest",
+      status: "done",
+    });
+
+    expect(
+      parseSystemRunHistoryFilters(
+        new URLSearchParams("status=unknown&sort=sideways"),
+      ),
+    ).toEqual(DEFAULT_SYSTEM_RUN_HISTORY_FILTERS);
+  });
+
+  it("omits defaults to keep shareable history links focused", () => {
+    expect(
+      serializeSystemRunHistoryFilters({
+        createdAfter: "2026-08-18",
+        createdBefore: "2026-08-19",
+        environmentKey: "production",
+        flowId: "login",
+        query: "checkout",
+        reviewDecision: "pass",
+        sort: "oldest",
+        status: "done",
+      }).toString(),
+    ).toBe(
+      "created_after=2026-08-18&created_before=2026-08-19&environment=production&flow=login&query=checkout&review=pass&status=done&sort=oldest",
+    );
+
+    expect(
+      serializeSystemRunHistoryFilters(
+        DEFAULT_SYSTEM_RUN_HISTORY_FILTERS,
+      ).toString(),
+    ).toBe("");
+  });
+});

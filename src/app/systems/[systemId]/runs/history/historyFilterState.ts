@@ -11,6 +11,14 @@ export const RUN_STATUSES = [
   "failed",
 ] as const;
 
+export const REVIEW_DECISIONS = ["pass", "block", "exception"] as const;
+
+export function isReviewDecision(
+  decision: string,
+): decision is (typeof REVIEW_DECISIONS)[number] {
+  return REVIEW_DECISIONS.some((candidate) => candidate === decision);
+}
+
 export function isRunStatus(
   status: string,
 ): status is (typeof RUN_STATUSES)[number] {
@@ -23,6 +31,7 @@ export type SystemRunHistoryFilters = {
   environmentKey: string;
   flowId: string;
   query: string;
+  reviewDecision: "all" | "unreviewed" | NonNullable<Run["review_decision"]>;
   sort: "newest" | "oldest";
   status: "all" | Run["status"];
 };
@@ -33,6 +42,7 @@ export const DEFAULT_SYSTEM_RUN_HISTORY_FILTERS: SystemRunHistoryFilters = {
   environmentKey: "all",
   flowId: "all",
   query: "",
+  reviewDecision: "all",
   sort: "newest",
   status: "all",
 };
@@ -43,6 +53,7 @@ const runHistorySearchSchema = z.object({
   environment: z.string().max(200).optional(),
   flow: z.string().max(200).optional(),
   query: z.string().max(200).optional(),
+  review: z.enum(["all", "unreviewed", ...REVIEW_DECISIONS]).optional(),
   sort: z.enum(["newest", "oldest"]).optional(),
   status: z.enum(["all", ...RUN_STATUSES]).optional(),
 });
@@ -56,6 +67,7 @@ export function parseSystemRunHistoryFilters(
     environment: searchParameters.get("environment") ?? undefined,
     flow: searchParameters.get("flow") ?? undefined,
     query: searchParameters.get("query") ?? undefined,
+    review: searchParameters.get("review") ?? undefined,
     sort: searchParameters.get("sort") ?? undefined,
     status: searchParameters.get("status") ?? undefined,
   });
@@ -74,6 +86,8 @@ export function parseSystemRunHistoryFilters(
       DEFAULT_SYSTEM_RUN_HISTORY_FILTERS.environmentKey,
     flowId: result.data.flow || DEFAULT_SYSTEM_RUN_HISTORY_FILTERS.flowId,
     query: result.data.query || DEFAULT_SYSTEM_RUN_HISTORY_FILTERS.query,
+    reviewDecision:
+      result.data.review ?? DEFAULT_SYSTEM_RUN_HISTORY_FILTERS.reviewDecision,
     sort: result.data.sort ?? DEFAULT_SYSTEM_RUN_HISTORY_FILTERS.sort,
     status: result.data.status ?? DEFAULT_SYSTEM_RUN_HISTORY_FILTERS.status,
   };
@@ -85,6 +99,7 @@ export function serializeSystemRunHistoryFilters({
   environmentKey,
   flowId,
   query,
+  reviewDecision,
   sort,
   status,
 }: SystemRunHistoryFilters) {
@@ -98,6 +113,8 @@ export function serializeSystemRunHistoryFilters({
   if (flowId !== DEFAULT_SYSTEM_RUN_HISTORY_FILTERS.flowId)
     searchParameters.set("flow", flowId);
   if (normalizedQuery) searchParameters.set("query", normalizedQuery);
+  if (reviewDecision !== DEFAULT_SYSTEM_RUN_HISTORY_FILTERS.reviewDecision)
+    searchParameters.set("review", reviewDecision);
   if (status !== DEFAULT_SYSTEM_RUN_HISTORY_FILTERS.status)
     searchParameters.set("status", status);
   if (sort !== DEFAULT_SYSTEM_RUN_HISTORY_FILTERS.sort)

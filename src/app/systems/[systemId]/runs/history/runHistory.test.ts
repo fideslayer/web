@@ -1,21 +1,23 @@
 import { describe, expect, it } from "vitest";
 import type { Run } from "../../../../../api";
 import { filterSystemRuns } from "./runHistory";
-import {
-  DEFAULT_SYSTEM_RUN_HISTORY_FILTERS,
-  parseSystemRunHistoryFilters,
-  serializeSystemRunHistoryFilters,
-} from "./historyFilterState";
+import { DEFAULT_SYSTEM_RUN_HISTORY_FILTERS } from "./historyFilterState";
 
 function makeRun({
   created_at,
   environment_key,
   flow_id,
   id,
+  review_decision,
   status,
 }: Pick<
   Run,
-  "created_at" | "environment_key" | "flow_id" | "id" | "status"
+  | "created_at"
+  | "environment_key"
+  | "flow_id"
+  | "id"
+  | "review_decision"
+  | "status"
 >): Run {
   return {
     agent_result: 0.5,
@@ -31,7 +33,7 @@ function makeRun({
     id,
     report: null,
     report_answers: null,
-    review_decision: null,
+    review_decision,
     review_note: null,
     reviewed_at: null,
     status,
@@ -44,6 +46,7 @@ const runs: Run[] = [
     environment_key: "staging",
     flow_id: "checkout",
     id: "run-checkout-ready",
+    review_decision: null,
     status: "ready",
   }),
   makeRun({
@@ -51,6 +54,7 @@ const runs: Run[] = [
     environment_key: "production",
     flow_id: "login",
     id: "run-login-done",
+    review_decision: "pass",
     status: "done",
   }),
 ];
@@ -86,60 +90,20 @@ describe("filterSystemRuns", () => {
       }),
     ).toEqual([runs[0]]);
   });
-});
 
-describe("System Run History filter search parameters", () => {
-  it("reads only supported filters and falls back safely for invalid values", () => {
+  it("filters reviewed and unreviewed Runs by the final human decision", () => {
     expect(
-      parseSystemRunHistoryFilters(
-        new URLSearchParams(
-          "created_after=2026-08-18&created_before=2026-08-19&environment=production&flow=login&query=checkout&status=done&sort=oldest&unexpected=value",
-        ),
-      ),
-    ).toEqual({
-      createdAfter: "2026-08-18",
-      createdBefore: "2026-08-19",
-      environmentKey: "production",
-      flowId: "login",
-      query: "checkout",
-      sort: "oldest",
-      status: "done",
-    });
+      filterSystemRuns(runs, {
+        ...DEFAULT_SYSTEM_RUN_HISTORY_FILTERS,
+        reviewDecision: "pass",
+      }),
+    ).toEqual([runs[1]]);
 
     expect(
-      parseSystemRunHistoryFilters(
-        new URLSearchParams("status=unknown&sort=sideways"),
-      ),
-    ).toEqual({
-      createdAfter: "",
-      createdBefore: "",
-      environmentKey: "all",
-      flowId: "all",
-      query: "",
-      sort: "newest",
-      status: "all",
-    });
-  });
-
-  it("omits defaults to keep shareable history links focused", () => {
-    expect(
-      serializeSystemRunHistoryFilters({
-        createdAfter: "2026-08-18",
-        createdBefore: "2026-08-19",
-        environmentKey: "production",
-        flowId: "login",
-        query: "checkout",
-        sort: "oldest",
-        status: "done",
-      }).toString(),
-    ).toBe(
-      "created_after=2026-08-18&created_before=2026-08-19&environment=production&flow=login&query=checkout&status=done&sort=oldest",
-    );
-
-    expect(
-      serializeSystemRunHistoryFilters(
-        DEFAULT_SYSTEM_RUN_HISTORY_FILTERS,
-      ).toString(),
-    ).toBe("");
+      filterSystemRuns(runs, {
+        ...DEFAULT_SYSTEM_RUN_HISTORY_FILTERS,
+        reviewDecision: "unreviewed",
+      }),
+    ).toEqual([runs[0]]);
   });
 });
