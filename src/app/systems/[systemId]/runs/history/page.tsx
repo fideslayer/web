@@ -1,12 +1,4 @@
-import {
-  Alert,
-  Anchor,
-  Button,
-  Pagination,
-  Stack,
-  Text,
-  Title,
-} from "@mantine/core";
+import { Alert, Anchor, Button, Stack, Text, Title } from "@mantine/core";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { useMemo } from "react";
 import { useTranslation } from "../../../../../i18n";
@@ -19,6 +11,7 @@ import {
 import { systemRunsPath } from "../runNavigation";
 import { RunHistoryEntries } from "./RunHistoryEntries";
 import { RunHistoryFilters } from "./RunHistoryFilters";
+import { HistoryPager } from "./HistoryPager";
 import {
   normalizeRunHistoryPage,
   paginateRunHistory,
@@ -118,20 +111,15 @@ export function SystemRunHistoryPage() {
         </Text>
       ) : null}
       {!isLoading && !isError && runs.length > 0 ? (
-        <Pagination
-          aria-label={t("ui.system.runHistoryPagination")}
-          mx="auto"
-          onChange={(nextPage) =>
+        <HistoryPager
+          onPageChange={(nextPage) =>
             setSearchParameters(
-              serializeSystemRunHistoryFilters({
-                ...filters,
-                page: nextPage,
-              }),
+              serializeSystemRunHistoryFilters({ ...filters, page: nextPage }),
               { replace: true },
             )
           }
-          total={pageCount}
-          value={page}
+          page={page}
+          pageCount={pageCount}
         />
       ) : null}
       {!isLoading && !isError ? (

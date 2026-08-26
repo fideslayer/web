@@ -13,6 +13,7 @@ export const RUN_HISTORY_TRANSLATIONS = {
     "ui.system.runHistoryLoading": "Loading Run history…",
     "ui.system.runHistoryLoadFailed":
       "Run history could not be loaded. Try again.",
+    "ui.system.runHistoryPage": "Page {page}",
     "ui.system.runHistoryRetry": "Try again",
     "ui.system.runHistoryPagination": "Run history pages",
     "ui.system.runHistoryResults":
@@ -31,6 +32,7 @@ export const RUN_HISTORY_TRANSLATIONS = {
     "ui.system.runHistoryLoading": "रन इतिहास लोड हो रहा है…",
     "ui.system.runHistoryLoadFailed":
       "रन इतिहास लोड नहीं हो सका। फिर से कोशिश करें।",
+    "ui.system.runHistoryPage": "पृष्ठ {page}",
     "ui.system.runHistoryRetry": "फिर से कोशिश करें",
     "ui.system.runHistoryPagination": "रन इतिहास पृष्ठ",
     "ui.system.runHistoryResults":
@@ -49,6 +51,7 @@ export const RUN_HISTORY_TRANSLATIONS = {
     "ui.system.runHistoryLoading": "Cargando el historial de ejecuciones…",
     "ui.system.runHistoryLoadFailed":
       "No se pudo cargar el historial de ejecuciones. Inténtalo de nuevo.",
+    "ui.system.runHistoryPage": "Página {page}",
     "ui.system.runHistoryRetry": "Intentar de nuevo",
     "ui.system.runHistoryPagination": "Páginas del historial de ejecuciones",
     "ui.system.runHistoryResults":
@@ -67,6 +70,7 @@ export const RUN_HISTORY_TRANSLATIONS = {
     "ui.system.runHistoryLoading": "היסטוריית ההרצות נטענת…",
     "ui.system.runHistoryLoadFailed":
       "לא ניתן לטעון את היסטוריית ההרצות. נסו שוב.",
+    "ui.system.runHistoryPage": "עמוד {page}",
     "ui.system.runHistoryRetry": "ניסיון חוזר",
     "ui.system.runHistoryPagination": "עמודי היסטוריית ההרצות",
     "ui.system.runHistoryResults":
