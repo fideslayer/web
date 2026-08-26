@@ -1,4 +1,12 @@
-import { Alert, Paper, Stack, Text, TextInput, Title } from "@mantine/core";
+import {
+  Alert,
+  Group,
+  Paper,
+  Stack,
+  Text,
+  TextInput,
+  Title,
+} from "@mantine/core";
 import type { FormEvent } from "react";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
@@ -6,6 +14,7 @@ import { FidesButton } from "../../../components/FidesButton/FidesButton";
 import { FlowReportSelector } from "../../../components/FlowReportSelector/FlowReportSelector";
 import { useTranslation } from "../../../i18n";
 import {
+  useCreateFlowVersionMutation,
   useFlowQuery,
   useSystemReportsQuery,
   useUpdateFlowMutation,
@@ -15,11 +24,13 @@ export function FlowPage() {
   const { t } = useTranslation();
   const flowId = useParams().flowId ?? "";
   const flowQuery = useFlowQuery(flowId);
+  const createFlowVersionMutation = useCreateFlowVersionMutation();
   const updateFlowMutation = useUpdateFlowMutation();
   const [name, setName] = useState("");
   const [skill, setSkill] = useState("");
   const [reportIds, setReportIds] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const [versionCreated, setVersionCreated] = useState(false);
   const systemReportsQuery = useSystemReportsQuery(flowQuery.data?.system_id);
 
   useEffect(() => {
@@ -39,6 +50,17 @@ export function FlowPage() {
         skill,
         report_ids: reportIds,
       });
+    } catch (error_) {
+      setError(error_ instanceof Error ? error_.message : String(error_));
+    }
+  }
+
+  async function createVersion() {
+    setError(null);
+    setVersionCreated(false);
+    try {
+      await createFlowVersionMutation.mutateAsync(flowId);
+      setVersionCreated(true);
     } catch (error_) {
       setError(error_ instanceof Error ? error_.message : String(error_));
     }
@@ -99,9 +121,22 @@ export function FlowPage() {
               {error}
             </Alert>
           ) : null}
-          <FidesButton loading={updateFlowMutation.isPending} type="submit">
-            {t("ui.flow.save")}
-          </FidesButton>
+          {versionCreated ? (
+            <Text c="green">{t("ui.flow.versionCreated")}</Text>
+          ) : null}
+          <Group>
+            <FidesButton
+              loading={createFlowVersionMutation.isPending}
+              type="button"
+              variant="light"
+              onClick={() => void createVersion()}
+            >
+              {t("ui.flow.createVersion")}
+            </FidesButton>
+            <FidesButton loading={updateFlowMutation.isPending} type="submit">
+              {t("ui.flow.save")}
+            </FidesButton>
+          </Group>
         </Stack>
       </Paper>
     </Stack>

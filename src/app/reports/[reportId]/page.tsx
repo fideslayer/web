@@ -1,8 +1,12 @@
+import { Alert, Stack, Text } from "@mantine/core";
+import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { FidesButton } from "../../../components/FidesButton/FidesButton";
 import { WorkspaceReportForm } from "../../../components/WorkspaceReportForm/WorkspaceReportForm";
 import { useTranslation } from "../../../i18n";
 import { APP_PATHS } from "../../paths";
 import {
+  useCreateReportVersionMutation,
   useUpdateWorkspaceReportMutation,
   useWorkspaceReportQuery,
 } from "../../queries/workspaceReports";
@@ -13,8 +17,24 @@ export function EditReportPage() {
   const { workspaceId, workspaceName } = useWorkspaceReportScope();
   const reportQuery = useWorkspaceReportQuery(workspaceId, reportId);
   const updateReport = useUpdateWorkspaceReportMutation(workspaceId);
+  const createReportVersion = useCreateReportVersionMutation(workspaceId);
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const [versionError, setVersionError] = useState<string | null>(null);
+  const [versionCreated, setVersionCreated] = useState(false);
+
+  async function createVersion() {
+    setVersionError(null);
+    setVersionCreated(false);
+    try {
+      await createReportVersion.mutateAsync(reportId);
+      setVersionCreated(true);
+    } catch (error_) {
+      setVersionError(
+        error_ instanceof Error ? error_.message : String(error_),
+      );
+    }
+  }
 
   if (reportQuery.error)
     return (
@@ -40,6 +60,24 @@ export function EditReportPage() {
         <p className="eyebrow">{t("ui.workspaceReports.eyebrow")}</p>
         <h2>{t("ui.workspaceReports.edit")}</h2>
       </div>
+      <Stack align="flex-start" gap="xs">
+        <FidesButton
+          loading={createReportVersion.isPending}
+          type="button"
+          variant="light"
+          onClick={() => void createVersion()}
+        >
+          {t("ui.workspaceReports.createVersion")}
+        </FidesButton>
+        {versionCreated ? (
+          <Text c="green">{t("ui.workspaceReports.versionCreated")}</Text>
+        ) : null}
+        {versionError ? (
+          <Alert color="red" role="alert">
+            {versionError}
+          </Alert>
+        ) : null}
+      </Stack>
       <WorkspaceReportForm
         initialReport={report}
         onSave={async (changes) => {

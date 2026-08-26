@@ -27,6 +27,8 @@ export const FLOW_TRANSLATIONS = {
     "ui.flow.name": "Name",
     "ui.flow.open": "Open flow",
     "ui.flow.save": "Save flow",
+    "ui.flow.createVersion": "Create version",
+    "ui.flow.versionCreated": "Flow version created",
   },
   hi: {
     "ui.flow.new": "नया प्रवाह",
@@ -54,6 +56,8 @@ export const FLOW_TRANSLATIONS = {
     "ui.flow.name": "नाम",
     "ui.flow.open": "प्रवाह खोलें",
     "ui.flow.save": "फ़्लो सहेजें",
+    "ui.flow.createVersion": "संस्करण बनाएँ",
+    "ui.flow.versionCreated": "फ़्लो संस्करण बनाया गया",
   },
   es: {
     "ui.flow.new": "Nuevo flujo",
@@ -81,6 +85,8 @@ export const FLOW_TRANSLATIONS = {
     "ui.flow.name": "Nombre",
     "ui.flow.open": "Abrir flujo",
     "ui.flow.save": "Guardar flujo",
+    "ui.flow.createVersion": "Crear versión",
+    "ui.flow.versionCreated": "Versión del flujo creada",
   },
   he: {
     "ui.flow.new": "זרימה חדשה",
@@ -107,6 +113,8 @@ export const FLOW_TRANSLATIONS = {
     "ui.flow.name": "שם",
     "ui.flow.open": "פתיחת זרימה",
     "ui.flow.save": "שמור זרימה",
+    "ui.flow.createVersion": "יצירת גרסה",
+    "ui.flow.versionCreated": "גרסת הזרימה נוצרה",
   },
 } as const;
 

@@ -16,7 +16,8 @@ export const WORKSPACE_REPORT_TRANSLATIONS = {
     "ui.workspaceReports.loading": "Loading report…",
     "ui.workspaceReports.noDescription": "No description",
     "ui.workspaceReports.delete": "Delete",
-
+    "ui.workspaceReports.createVersion": "Create version",
+    "ui.workspaceReports.versionCreated": "Report version created",
     "ui.workspaceReports.empty":
       "No workspace reports yet. Create one before starting a Validation.",
     "ui.workspaceReports.setup.eyebrow": "4. Report",
@@ -48,6 +49,8 @@ export const WORKSPACE_REPORT_TRANSLATIONS = {
     "ui.workspaceReports.loading": "रिपोर्ट लोड हो रही है...",
     "ui.workspaceReports.noDescription": "कोई विवरण नहीं",
     "ui.workspaceReports.delete": "मिटाना",
+    "ui.workspaceReports.createVersion": "संस्करण बनाएँ",
+    "ui.workspaceReports.versionCreated": "रिपोर्ट संस्करण बनाया गया",
 
     "ui.workspaceReports.empty":
       "अभी तक कोई कार्यस्थान रिपोर्ट नहीं. सत्यापन प्रारंभ करने से पहले एक बनाएं.",
@@ -81,6 +84,8 @@ export const WORKSPACE_REPORT_TRANSLATIONS = {
     "ui.workspaceReports.loading": "Cargando informe…",
     "ui.workspaceReports.noDescription": "Sin descripción",
     "ui.workspaceReports.delete": "Eliminar",
+    "ui.workspaceReports.createVersion": "Crear versión",
+    "ui.workspaceReports.versionCreated": "Versión del informe creada",
 
     "ui.workspaceReports.empty":
       "Aún no hay informes del espacio de trabajo. Crea uno antes de iniciar una validación.",
@@ -115,6 +120,8 @@ export const WORKSPACE_REPORT_TRANSLATIONS = {
     "ui.workspaceReports.loading": "טוען דוח…",
     "ui.workspaceReports.noDescription": "ללא תיאור",
     "ui.workspaceReports.delete": "מחיקה",
+    "ui.workspaceReports.createVersion": "יצירת גרסה",
+    "ui.workspaceReports.versionCreated": "גרסת הדוח נוצרה",
 
     "ui.workspaceReports.empty":
       "אין עדיין דוחות בסביבת העבודה. יש ליצור אחד לפני תחילת ולידציה.",

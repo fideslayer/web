@@ -66,6 +66,17 @@ export function useUpdateFlowMutation() {
   });
 }
 
+export function useCreateFlowVersionMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: api.createFlowVersion,
+    onSuccess: (_, flowId) =>
+      queryClient.invalidateQueries({
+        queryKey: [...queryKeys.flows, flowId],
+      }),
+  });
+}
+
 export function useStartRunMutation() {
   const queryClient = useQueryClient();
   return useMutation({
