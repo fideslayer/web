@@ -19,6 +19,7 @@ export function filterSystemRuns(
     environmentKey,
     flowId,
     query,
+    reviewDecision,
     sort,
     status,
   }: SystemRunHistoryFilters,
@@ -38,6 +39,13 @@ export function filterSystemRuns(
         environmentKey === "all" || run.environment_key === environmentKey,
     )
     .filter((run) => flowId === "all" || run.flow_id === flowId)
+    .filter((run) =>
+      reviewDecision === "all"
+        ? true
+        : reviewDecision === "unreviewed"
+          ? run.review_decision === null
+          : run.review_decision === reviewDecision,
+    )
     .filter((run) => status === "all" || run.status === status)
     .filter(
       (run) =>

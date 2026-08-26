@@ -40,6 +40,16 @@ export function RunHistoryEntries({
           {t("ui.system.filterEnvironment")}:{" "}
           {run.environment_key ?? t("ui.system.noEnvironment")}
         </Text>
+        <Text className="muted" size="sm">
+          {t("ui.review.title")}:{" "}
+          {run.review_decision === "pass"
+            ? t("ui.review.accept")
+            : run.review_decision === "block"
+              ? t("ui.coverage.state.blocked")
+              : run.review_decision === "exception"
+                ? t("ui.review.exception")
+                : t("ui.system.unreviewed")}
+        </Text>
         <Anchor
           component={Link}
           to={systemRunDetailPath(workspaceName, systemId, run.id)}

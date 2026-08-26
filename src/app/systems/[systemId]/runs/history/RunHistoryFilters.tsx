@@ -1,11 +1,4 @@
-import {
-  Button,
-  Group,
-  Paper,
-  Select,
-  SimpleGrid,
-  TextInput,
-} from "@mantine/core";
+import { Paper, Select, SimpleGrid, TextInput } from "@mantine/core";
 import type { Flow } from "../../../../../api";
 import { useTranslation } from "../../../../../i18n";
 import { runStatusLabel } from "../../../../../runStatus";
@@ -16,6 +9,11 @@ import {
   RUN_STATUSES,
   type SystemRunHistoryFilters,
 } from "./historyFilterState";
+import {
+  isReviewDecisionSelection,
+  reviewDecisionOptions,
+} from "./reviewDecisionOptions";
+import { RunHistoryResetButton } from "./RunHistoryResetButton";
 
 type RunHistoryFiltersProps = {
   environmentKeys: string[];
@@ -25,7 +23,6 @@ type RunHistoryFiltersProps = {
     update: (current: SystemRunHistoryFilters) => SystemRunHistoryFilters,
   ) => void;
 };
-
 export function RunHistoryFilters({
   environmentKeys,
   filters,
@@ -33,7 +30,6 @@ export function RunHistoryFilters({
   onChange,
 }: RunHistoryFiltersProps) {
   const { t } = useTranslation();
-
   return (
     <Paper
       component="form"
@@ -117,6 +113,15 @@ export function RunHistoryFilters({
           }}
         />
         <Select
+          data={reviewDecisionOptions(t)}
+          label={t("ui.system.filterReviewDecision")}
+          value={filters.reviewDecision}
+          onChange={(reviewDecision) => {
+            if (isReviewDecisionSelection(reviewDecision))
+              onChange((current) => ({ ...current, reviewDecision }));
+          }}
+        />
+        <Select
           data={[
             { value: "newest", label: t("ui.system.newestFirst") },
             { value: "oldest", label: t("ui.system.oldestFirst") },
@@ -129,16 +134,10 @@ export function RunHistoryFilters({
           }}
         />
       </SimpleGrid>
-      <Group justify="flex-end" mt="md">
-        <Button
-          disabled={!hasActiveSystemRunHistoryFilters(filters)}
-          onClick={() => onChange(() => DEFAULT_SYSTEM_RUN_HISTORY_FILTERS)}
-          type="button"
-          variant="default"
-        >
-          {t("ui.system.clearRunFilters")}
-        </Button>
-      </Group>
+      <RunHistoryResetButton
+        disabled={!hasActiveSystemRunHistoryFilters(filters)}
+        onReset={() => onChange(() => DEFAULT_SYSTEM_RUN_HISTORY_FILTERS)}
+      />
     </Paper>
   );
 }
