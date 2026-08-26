@@ -15,7 +15,7 @@ import {
   isRunStatus,
   RUN_STATUSES,
   type SystemRunHistoryFilters,
-} from "./runHistory";
+} from "./historyFilterState";
 
 type RunHistoryFiltersProps = {
   environmentKeys: string[];
@@ -43,6 +43,28 @@ export function RunHistoryFilters({
       onSubmit={(event) => event.preventDefault()}
     >
       <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
+        <TextInput
+          label={t("ui.system.filterCreatedAfter")}
+          onChange={(event) =>
+            onChange((current) => ({
+              ...current,
+              createdAfter: event.currentTarget.value,
+            }))
+          }
+          type="date"
+          value={filters.createdAfter}
+        />
+        <TextInput
+          label={t("ui.system.filterCreatedBefore")}
+          onChange={(event) =>
+            onChange((current) => ({
+              ...current,
+              createdBefore: event.currentTarget.value,
+            }))
+          }
+          type="date"
+          value={filters.createdBefore}
+        />
         <TextInput
           label={t("ui.system.filterRuns")}
           value={filters.query}
