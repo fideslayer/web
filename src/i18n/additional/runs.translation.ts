@@ -26,7 +26,7 @@ export const RUNS_TRANSLATIONS = {
     "ui.system.runHistoryDescription":
       "Browse every Run for this System with filters and sorting.",
     "ui.system.backToRuns": "Back to System Runs",
-    "ui.system.filterRuns": "Search run ID",
+    "ui.system.filterRuns": "Search Run ID or Flow",
     "ui.system.filterFlow": "Flow",
     "ui.system.filterStatus": "Status",
     "ui.system.sortRuns": "Sort by",
@@ -59,7 +59,7 @@ export const RUNS_TRANSLATIONS = {
     "ui.system.runHistoryDescription":
       "फ़िल्टर और सॉर्टिंग के साथ इस सिस्टम के सभी रन देखें।",
     "ui.system.backToRuns": "सिस्टम रन पर वापस जाएँ",
-    "ui.system.filterRuns": "रन आईडी खोजें",
+    "ui.system.filterRuns": "रन आईडी या फ़्लो खोजें",
     "ui.system.filterFlow": "फ़्लो",
     "ui.system.filterStatus": "स्थिति",
     "ui.system.sortRuns": "इसके अनुसार सॉर्ट करें",
@@ -92,7 +92,7 @@ export const RUNS_TRANSLATIONS = {
     "ui.system.runHistoryDescription":
       "Consulta todas las ejecuciones de este sistema con filtros y ordenación.",
     "ui.system.backToRuns": "Volver a ejecuciones del sistema",
-    "ui.system.filterRuns": "Buscar ID de ejecución",
+    "ui.system.filterRuns": "Buscar ID de ejecución o flujo",
     "ui.system.filterFlow": "Flujo",
     "ui.system.filterStatus": "Estado",
     "ui.system.sortRuns": "Ordenar por",
@@ -125,7 +125,7 @@ export const RUNS_TRANSLATIONS = {
     "ui.system.runHistoryDescription":
       "אפשר לעיין בכל ההרצות של מערכת זו עם סינון ומיון.",
     "ui.system.backToRuns": "חזרה להרצות המערכת",
-    "ui.system.filterRuns": "חיפוש מזהה הרצה",
+    "ui.system.filterRuns": "חיפוש מזהה הרצה או זרימה",
     "ui.system.filterFlow": "זרימה",
     "ui.system.filterStatus": "סטטוס",
     "ui.system.sortRuns": "מיון לפי",

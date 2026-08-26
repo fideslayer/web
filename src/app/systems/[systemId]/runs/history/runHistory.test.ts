@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Run } from "../../../../../api";
+import type { Flow, Run } from "../../../../../api";
 import { filterSystemRuns } from "./runHistory";
 import { DEFAULT_SYSTEM_RUN_HISTORY_FILTERS } from "./historyFilterState";
 
@@ -59,6 +59,25 @@ const runs: Run[] = [
   }),
 ];
 
+const flows: Flow[] = [
+  {
+    created_at: "2026-08-18T09:00:00Z",
+    id: "checkout",
+    name: "Checkout coverage",
+    report_ids: [],
+    skill: "Validate checkout",
+    system_id: "payments",
+  },
+  {
+    created_at: "2026-08-19T09:00:00Z",
+    id: "login",
+    name: "Login regression coverage",
+    report_ids: [],
+    skill: "Validate login",
+    system_id: "payments",
+  },
+];
+
 describe("filterSystemRuns", () => {
   it("includes Runs created within an inclusive UTC calendar-date range", () => {
     expect(
@@ -89,6 +108,19 @@ describe("filterSystemRuns", () => {
         sort: "oldest",
       }),
     ).toEqual([runs[0]]);
+  });
+
+  it("matches the user-visible Flow name as well as the persistent Run ID", () => {
+    expect(
+      filterSystemRuns(
+        runs,
+        {
+          ...DEFAULT_SYSTEM_RUN_HISTORY_FILTERS,
+          query: "regression",
+        },
+        flows,
+      ),
+    ).toEqual([runs[1]]);
   });
 
   it("filters reviewed and unreviewed Runs by the final human decision", () => {
