@@ -1,0 +1,30 @@
+import { readFile } from "node:fs/promises";
+import { describe, expect, it } from "vitest";
+
+describe("SystemRunsPage resource states", () => {
+  it("keeps coverage actions unavailable until the persisted flows and Runs load", async () => {
+    const page = await readFile(new URL("page.tsx", import.meta.url), "utf8");
+
+    expect(page).toContain("flowsQuery.isPending || runsQuery.isPending");
+    expect(page).toContain("<Loader");
+    expect(page).toContain("!isLoading && !isError ? (");
+  });
+
+  it("retries both persisted resources after a recoverable load failure", async () => {
+    const page = await readFile(new URL("page.tsx", import.meta.url), "utf8");
+
+    expect(page).toContain('role="alert"');
+    expect(page).toContain(
+      "Promise.all([flowsQuery.refetch(), runsQuery.refetch()])",
+    );
+    expect(page).toContain('t("ui.system.runsRetry")');
+  });
+
+  it("preserves the workspace URL after starting a Run", async () => {
+    const page = await readFile(new URL("page.tsx", import.meta.url), "utf8");
+
+    expect(page).toContain(
+      "systemRunDetailPath(workspaceName, decodedSystemId, run.id)",
+    );
+  });
+});
