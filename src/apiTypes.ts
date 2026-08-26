@@ -32,18 +32,23 @@ export type ReleaseCheckSynthesis = ValidationSynthesis;
 export type ReleaseCheck = Validation;
 export type StartReleaseCheckRunsRequest = StartValidationRunsRequest;
 export type StartReleaseCheckRunsResponse = StartValidationRunsResponse;
-export interface Validation {
-  id: string;
+export type RegistryValidation = registryComponents["schemas"]["Validation"];
+
+/**
+ * Registry returns a System-scoped Environment reference; UI keeps the legacy
+ * display key and an empty report-id list at the API boundary.
+ */
+type NormalizedValidationFields = {
   change_context: Record<string, unknown>;
   environment_key: string;
-  flow_ids: string[];
   report_ids: string[];
-  run_ids: string[];
-  status: ValidationStatus;
-  synthesis?: ValidationSynthesis | null;
-  created_at: string;
-  updated_at: string;
-}
+};
+
+export type Validation = Omit<
+  RegistryValidation,
+  "environment" | keyof NormalizedValidationFields
+> &
+  NormalizedValidationFields;
 export interface StartValidationRunsRequest {
   change_context?: Record<string, unknown>;
   environment_key: string;
