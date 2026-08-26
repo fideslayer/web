@@ -1,11 +1,55 @@
 import { requestApi } from "./apiClient";
 import type {
+  ArtifactReference,
   Evidence,
+  EvidenceArtifactSummary,
   Run,
   StartValidationRunsRequest,
   StartValidationRunsResponse,
   Validation,
 } from "./apiTypes";
+
+type ArtifactReferenceResponse = Omit<
+  ArtifactReference,
+  "content_type" | "object_key" | "reason" | "url"
+> & {
+  content_type?: string | null;
+  object_key?: string | null;
+  reason?: string | null;
+  url?: string | null;
+};
+type EvidenceArtifactSummaryResponse = Omit<
+  EvidenceArtifactSummary,
+  "reason" | "url"
+> & {
+  reason?: string | null;
+  url?: string | null;
+};
+type EvidenceResponse = Omit<
+  Evidence,
+  "artifact_manifest" | "artifact_summary"
+> & {
+  artifact_manifest: ArtifactReferenceResponse[];
+  artifact_summary: EvidenceArtifactSummaryResponse[];
+};
+
+function normalizeEvidence(evidence: EvidenceResponse): Evidence {
+  return {
+    ...evidence,
+    artifact_manifest: evidence.artifact_manifest.map((artifact) => ({
+      ...artifact,
+      content_type: artifact.content_type ?? null,
+      object_key: artifact.object_key ?? null,
+      reason: artifact.reason ?? null,
+      url: artifact.url ?? null,
+    })),
+    artifact_summary: evidence.artifact_summary.map((artifact) => ({
+      ...artifact,
+      reason: artifact.reason ?? null,
+      url: artifact.url ?? null,
+    })),
+  };
+}
 
 export const runApi = {
   deleteAccount: () => requestApi<void>("/account", { method: "DELETE" }),
@@ -52,8 +96,10 @@ export const runApi = {
       method: "POST",
       body: JSON.stringify(request),
     }),
-  getEvidence: (runId: string) =>
-    requestApi<Evidence>(`/runs/${runId}/evidence`),
+  getEvidence: async (runId: string) =>
+    normalizeEvidence(
+      await requestApi<EvidenceResponse>(`/runs/${runId}/evidence`),
+    ),
   startRun: (flowId: string, environmentKey?: string | null) =>
     requestApi<Run>(
       `/runs/${flowId}/start`,
