@@ -1,4 +1,5 @@
 import { Link, useNavigate, useParams } from "react-router-dom";
+import { Alert, Button, Group, Loader, Stack, Text } from "@mantine/core";
 import { ChangeCoverageBoard } from "../../../../components/ChangeCoverageBoard";
 import { useTranslation } from "../../../../i18n";
 import { APP_PATHS } from "../../../paths";
@@ -22,6 +23,8 @@ export function SystemRunsPage() {
   );
   const flowIds = new Set(flows.map((flow) => flow.id));
   const runs = (runsQuery.data ?? []).filter((run) => flowIds.has(run.flow_id));
+  const isLoading = flowsQuery.isPending || runsQuery.isPending;
+  const isError = flowsQuery.isError || runsQuery.isError;
   const historyPath = workspaceName
     ? APP_PATHS.workspaceSystemRunHistory(workspaceName, decodedSystemId)
     : APP_PATHS.systemRunHistory(decodedSystemId);
@@ -36,17 +39,45 @@ export function SystemRunsPage() {
           {t("ui.system.runHistory")}
         </Link>
       </div>
-      <ChangeCoverageBoard
-        flows={flows}
-        runs={runs}
-        onOpenRun={(runId) =>
-          navigate(systemRunDetailPath(workspaceName, decodedSystemId, runId))
-        }
-        onStartRun={async (flowId) => {
-          const run = await startRunMutation.mutateAsync({ flowId });
-          navigate(APP_PATHS.systemRun(decodedSystemId, run.id));
-        }}
-      />
+      {isLoading ? (
+        <Group aria-live="polite" gap="xs">
+          <Loader size="sm" />
+          <Text c="dimmed">{t("ui.system.runsLoading")}</Text>
+        </Group>
+      ) : null}
+      {isError ? (
+        <Alert color="red" role="alert" title={t("ui.system.runsLoadFailed")}>
+          <Stack align="flex-start" gap="xs">
+            <Text>{t("ui.system.runsLoadFailedDescription")}</Text>
+            <Button
+              loading={flowsQuery.isFetching || runsQuery.isFetching}
+              onClick={() => {
+                void Promise.all([flowsQuery.refetch(), runsQuery.refetch()]);
+              }}
+              variant="light"
+            >
+              {t("ui.system.runsRetry")}
+            </Button>
+          </Stack>
+        </Alert>
+      ) : null}
+      {!isLoading && !isError ? (
+        <ChangeCoverageBoard
+          flows={flows}
+          runs={runs}
+          onOpenRun={(runId) => {
+            void navigate(
+              systemRunDetailPath(workspaceName, decodedSystemId, runId),
+            );
+          }}
+          onStartRun={async (flowId) => {
+            const run = await startRunMutation.mutateAsync({ flowId });
+            void navigate(
+              systemRunDetailPath(workspaceName, decodedSystemId, run.id),
+            );
+          }}
+        />
+      ) : null}
     </section>
   );
 }

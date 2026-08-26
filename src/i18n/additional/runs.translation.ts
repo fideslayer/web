@@ -1,6 +1,7 @@
 // cspell:disable
 
 import { RUN_HISTORY_TRANSLATIONS } from "./run-history.translation";
+import { SYSTEM_RUNS_RESOURCE_STATE_TRANSLATIONS } from "./system-runs-resource-state.translation";
 
 export const RUNS_TRANSLATIONS = {
   en: {
@@ -20,6 +21,7 @@ export const RUNS_TRANSLATIONS = {
     "ui.system.runsTitle": "System Runs",
     "ui.system.runsDescription":
       "Start, review, and monitor Runs for this System.",
+    ...SYSTEM_RUNS_RESOURCE_STATE_TRANSLATIONS.en,
     "ui.system.runHistory": "Run history",
     "ui.system.runHistoryDescription":
       "Browse every Run for this System with filters and sorting.",
@@ -52,6 +54,7 @@ export const RUNS_TRANSLATIONS = {
     "ui.system.runsTitle": "सिस्टम रन",
     "ui.system.runsDescription":
       "इस सिस्टम के रन शुरू करें, समीक्षा करें और मॉनिटर करें।",
+    ...SYSTEM_RUNS_RESOURCE_STATE_TRANSLATIONS.hi,
     "ui.system.runHistory": "रन इतिहास",
     "ui.system.runHistoryDescription":
       "फ़िल्टर और सॉर्टिंग के साथ इस सिस्टम के सभी रन देखें।",
@@ -84,6 +87,7 @@ export const RUNS_TRANSLATIONS = {
     "ui.system.runsTitle": "Ejecuciones del sistema",
     "ui.system.runsDescription":
       "Inicia, revisa y supervisa las ejecuciones de este sistema.",
+    ...SYSTEM_RUNS_RESOURCE_STATE_TRANSLATIONS.es,
     "ui.system.runHistory": "Historial de ejecuciones",
     "ui.system.runHistoryDescription":
       "Consulta todas las ejecuciones de este sistema con filtros y ordenación.",
@@ -116,6 +120,7 @@ export const RUNS_TRANSLATIONS = {
     "ui.system.runsTitle": "הרצות מערכת",
     "ui.system.runsDescription":
       "אפשר להתחיל, לבדוק ולעקוב אחר הרצות של מערכת זו.",
+    ...SYSTEM_RUNS_RESOURCE_STATE_TRANSLATIONS.he,
     "ui.system.runHistory": "היסטוריית הרצות",
     "ui.system.runHistoryDescription":
       "אפשר לעיין בכל ההרצות של מערכת זו עם סינון ומיון.",
