@@ -19,11 +19,13 @@ import {
   useDeleteSystemMutation,
   useSystemQuery,
 } from "../../../queries/workspaceData";
+import { useAppState } from "../../../state";
 
 export function SystemSettingsPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { selectedWorkspaceId } = useWorkspaceContext();
+  const { setSelectedSystemId } = useAppState();
   const { systemId: encodedSystemId, workspaceName } = useParams();
   const systemId = decodeURIComponent(encodedSystemId ?? "");
   const systemQuery = useSystemQuery(systemId);
@@ -48,6 +50,7 @@ export function SystemSettingsPage() {
     setError(null);
     try {
       await deleteSystem.mutateAsync(system.id);
+      setSelectedSystemId(null);
       void navigate(
         workspaceName
           ? `/${encodeURIComponent(workspaceName)}`
