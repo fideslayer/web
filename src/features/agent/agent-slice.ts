@@ -14,6 +14,8 @@ const agentSlice = createSlice({
   reducers: {
     agentReconnectRequested: (state) => {
       state.reconnectRequestId += 1;
+      state.available = false;
+      state.status = "connecting";
     },
     agentConnectionStarted: (state) => {
       state.available = false;

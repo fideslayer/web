@@ -1,4 +1,3 @@
-import { AgentRuntimeUnavailable } from "../components/UserFacingAgent/AgentRuntimeUnavailable/AgentRuntimeUnavailable";
 import { MobileAgentLauncher } from "../components/UserFacingAgent/MobileAgentLauncher";
 import {
   lazy,
@@ -8,20 +7,19 @@ import {
   type ReactNode,
 } from "react";
 import { Group, Panel, Separator } from "react-resizable-panels";
+import { AgentRuntimeRecoveryPanel } from "./agent-runtime-recovery-panel";
 import { useAppDispatch, useAppSelector } from "../app/hooks";
-import {
-  agentReconnectRequested,
-} from "../features/agent/agent-slice";
+import { agentReconnectRequested } from "../features/agent/agent-slice";
 import {
   selectAgentNeedsAttention,
   selectAgentRuntimeAvailable,
+  selectAgentStatus,
 } from "../features/agent/agent-selectors";
 const LazyUserFacingAgent = lazy(async () => {
   const module = await import("../components/UserFacingAgent");
   return { default: module.UserFacingAgent };
 });
 
-const DEFAULT_WIDTH = 320;
 const MIN_WIDTH = 280;
 const MAX_WIDTH = "75%";
 const MAX_WIDTH_PERCENTAGE = 75;
@@ -30,13 +28,6 @@ const MOBILE_MEDIA_QUERY = "(max-width: 760px)";
 const panelStyle: CSSProperties = {
   minHeight: 0,
   minWidth: 0,
-};
-
-const separatorStyle: CSSProperties = {
-  background: "var(--border)",
-  cursor: "col-resize",
-  minWidth: 14,
-  touchAction: "none",
 };
 
 type ResizableAgentSidebarProps = {
@@ -51,37 +42,21 @@ export function ResizableAgentSidebar({
   const dispatch = useAppDispatch();
   const agentRuntimeAvailable = useAppSelector(selectAgentRuntimeAvailable);
   const tokenError = useAppSelector(selectAgentNeedsAttention);
+  const agentStatus = useAppSelector(selectAgentStatus);
   const isMobile = useIsMobileViewport();
 
-  if (!agentRuntimeAvailable && !tokenError) return <>{children}</>;
+  const showRecoveryPanel = tokenError || agentStatus === "connecting";
+
+  if (!agentRuntimeAvailable && !showRecoveryPanel) return <>{children}</>;
   if (!agentRuntimeAvailable) {
     return (
-      <Group
-        className="agent-sidebar-group"
-        orientation="horizontal"
-        style={groupStyle(isMobile)}
+      <AgentRuntimeRecoveryPanel
+        isMobile={isMobile}
+        onReconnect={() => dispatch(agentReconnectRequested())}
+        status={agentStatus}
       >
-        <Panel
-          defaultSize={DEFAULT_WIDTH}
-          id="agent-sidebar"
-          minSize={MIN_WIDTH}
-          style={panelStyle}
-        >
-          <aside className="agent-sidebar">
-            <AgentRuntimeUnavailable
-              onReconnect={() => dispatch(agentReconnectRequested())}
-            />
-          </aside>
-        </Panel>
-        <Separator
-          className="agent-sidebar-resize-handle"
-          id="agent-sidebar-resize-handle"
-          style={separatorStyle}
-        />
-        <Panel id="agent-content" style={panelStyle}>
-          {children}
-        </Panel>
-      </Group>
+        {children}
+      </AgentRuntimeRecoveryPanel>
     );
   }
 
@@ -110,7 +85,7 @@ export function ResizableAgentSidebar({
       style={groupStyle(isMobile)}
     >
       <Panel
-        defaultSize={DEFAULT_WIDTH}
+        defaultSize={320}
         id="agent-sidebar"
         maxSize={MAX_WIDTH}
         minSize={MIN_WIDTH}
@@ -125,7 +100,12 @@ export function ResizableAgentSidebar({
       <Separator
         className="agent-sidebar-resize-handle"
         id="agent-sidebar-resize-handle"
-        style={separatorStyle}
+        style={{
+          background: "var(--border)",
+          cursor: "col-resize",
+          minWidth: 14,
+          touchAction: "none",
+        }}
       />
       <Panel id="agent-content" style={panelStyle}>
         {children}

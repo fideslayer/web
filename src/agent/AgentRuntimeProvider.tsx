@@ -9,7 +9,10 @@ import {
   agentRuntimeUnavailable,
   agentTokenAcquisitionFailed,
 } from "../features/agent/agent-slice";
-import { selectAgentRuntimeAvailable } from "../features/agent/agent-selectors";
+import {
+  selectAgentReconnectRequestId,
+  selectAgentRuntimeAvailable,
+} from "../features/agent/agent-selectors";
 import { screenshotMode } from "../env";
 import { agentRuntimeUrl } from "./agentRuntime";
 import { agentRuntimeHeaders, probeAgentRuntime } from "./agentRuntimeClient";
@@ -25,6 +28,7 @@ export function AgentRuntimeProvider({
 }) {
   const dispatch = useAppDispatch();
   const available = useAppSelector(selectAgentRuntimeAvailable);
+  const reconnectRequestId = useAppSelector(selectAgentReconnectRequestId);
 
   useEffect(() => {
     let isActive = true;
@@ -73,7 +77,7 @@ export function AgentRuntimeProvider({
       controller.abort();
       globalThis.clearTimeout(timeout);
     };
-  }, [dispatch, token, tokenError]);
+  }, [dispatch, reconnectRequestId, token, tokenError]);
 
   const connected = available && !screenshotMode && token;
   return connected ? (

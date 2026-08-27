@@ -49,10 +49,14 @@ describe("agent connection state", () => {
     ).toBe("network-error");
   });
 
-  it("records reconnect requests without storing callbacks", () => {
-    const state = agentReducer(agentInitialState, agentReconnectRequested());
+  it("records reconnect requests and exposes an in-progress state", () => {
+    const state = agentReducer(
+      { available: false, reconnectRequestId: 0, status: "network-error" },
+      agentReconnectRequested(),
+    );
 
     expect(state.reconnectRequestId).toBe(1);
+    expect(state.status).toBe("connecting");
     expect(state).not.toHaveProperty("onReconnect");
   });
 
