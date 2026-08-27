@@ -6,6 +6,7 @@ import { SystemPage } from "./page";
 import { SystemReportsPage } from "./reports/page";
 import { SystemRunHistoryPage } from "./runs/history/page";
 import { SystemRunsPage } from "./runs/page";
+import { SystemSettingsPage } from "./settings/page";
 
 export const systemRoutes = [
   {
@@ -18,7 +19,7 @@ export const systemRoutes = [
       { path: "runs/history", element: <SystemRunHistoryPage /> },
       { path: "runs/:runId", element: <RunDetailPage /> },
       { path: "environments", element: <EnvironmentsPage /> },
-      { path: "settings", element: <EnvironmentsPage /> },
+      { path: "settings", element: <SystemSettingsPage /> },
     ],
   },
 ] satisfies RouteObject[];
@@ -34,7 +35,7 @@ export const workspaceSystemRoutes = [
       { path: "runs/history", element: <SystemRunHistoryPage /> },
       { path: "runs/:runId", element: <RunDetailPage /> },
       { path: "environments", element: <EnvironmentsPage /> },
-      { path: "settings", element: <EnvironmentsPage /> },
+      { path: "settings", element: <SystemSettingsPage /> },
     ],
   },
 ] satisfies RouteObject[];

@@ -20,6 +20,7 @@ export const workspaceNameRoutes = [
         element: <NewSystemPage />,
       },
       { path: "systems/new/done", element: <SystemCreationDonePage /> },
+
       { path: "reports", element: <ReportsPage /> },
       { path: "reports/new", element: <NewReportPage /> },
       { path: "reports/:reportId", element: <EditReportPage /> },

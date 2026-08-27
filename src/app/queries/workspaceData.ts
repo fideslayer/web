@@ -40,6 +40,26 @@ export function useRenameSystemMutation() {
   });
 }
 
+export function useDeleteSystemMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (systemId: string) => {
+      const { response } = await registryClient.DELETE(
+        "/api/v1/systems/{system_id}",
+        { params: { path: { system_id: systemId } } },
+      );
+      if (!response.ok)
+        throw new Error(
+          `Registry returned HTTP ${String(response.status)} while deleting the System.`,
+        );
+    },
+    onSuccess: (_, systemId) => {
+      queryClient.removeQueries({ queryKey: ["system", systemId] });
+      return queryClient.invalidateQueries({ queryKey: ["systems"] });
+    },
+  });
+}
+
 export interface SystemCreateInput {
   name: string;
   workspaceId: string;
@@ -56,8 +76,7 @@ export function useCreateSystemMutation() {
     mutationFn: async ({ name, workspaceId }: SystemCreateInput) => {
       const canonicalDisplayName = name.trim().toLowerCase();
       const existingSystem = (await workspaceApi.listSystems(workspaceId)).find(
-        (system) =>
-          system.name.trim().toLowerCase() === canonicalDisplayName,
+        (system) => system.name.trim().toLowerCase() === canonicalDisplayName,
       );
       if (existingSystem?.id) {
         return { alreadyExisted: true, systemId: existingSystem.id };
