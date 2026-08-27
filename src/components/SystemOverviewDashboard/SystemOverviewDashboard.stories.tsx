@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MemoryRouter } from "react-router-dom";
 import { WorkspaceContextProvider } from "../../auth/workspace-context";
+import { SystemOverviewCard } from "./SystemOverviewCard";
 import { SystemOverviewDashboard } from "./SystemOverviewDashboard";
 
 const meta = {
@@ -10,6 +11,36 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
+
+export const FirstRunReady: Story = {
+  args: {
+    cards: [],
+    onSelectSystem: () => {},
+  },
+  render: () => (
+    <WorkspaceContextProvider fallbackWorkspaceIds={["development"]}>
+      <div style={{ padding: "1rem" }}>
+        <MemoryRouter>
+          <SystemOverviewCard
+            card={{
+              id: "Customer portal",
+              name: "Customer portal",
+              environmentCount: 1,
+              flowCount: 2,
+              runCount: 0,
+            }}
+            manageLabel="Manage / disable"
+            onSelectSystem={() => {}}
+            setupAction="run"
+            setupPath="/systems/Customer%20portal/runs"
+            systemPath="/systems/Customer%20portal/runs"
+            systemSettingsPath="/systems/Customer%20portal/settings"
+          />
+        </MemoryRouter>
+      </div>
+    </WorkspaceContextProvider>
+  ),
+};
 
 export const Overview: Story = {
   // screenshot-policy: nonvisual-navigation-rewire
@@ -29,18 +60,28 @@ export const Overview: Story = {
                 name: "Checkout",
                 environmentCount: 2,
                 flowCount: 3,
+                runCount: 5,
+              },
+              {
+                id: "Customer portal",
+                name: "Customer portal",
+                environmentCount: 1,
+                flowCount: 2,
+                runCount: 0,
               },
               {
                 id: "Marketing site",
                 name: "Marketing workspace",
                 environmentCount: 1,
                 flowCount: 0,
+                runCount: 0,
               },
               {
                 id: "New portal",
                 name: "New portal",
                 environmentCount: 0,
                 flowCount: 0,
+                runCount: 0,
               },
             ]}
             onSelectSystem={() => {}}

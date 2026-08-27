@@ -363,7 +363,10 @@ test("workspace home requires selecting a System before showing Flow and Run sur
   const systemOverviewDashboard = read(
     "components/SystemOverviewDashboard/SystemOverviewDashboard.tsx",
   );
-  const surface = `${homePage}\n${layout}\n${state}\n${router}\n${systemOverviewDashboard}`;
+  const systemOverviewSummary = read(
+    "components/SystemOverviewDashboard/SystemOverviewSummary.tsx",
+  );
+  const surface = `${homePage}\n${layout}\n${state}\n${router}\n${systemOverviewDashboard}\n${systemOverviewSummary}`;
   assert.match(
     surface,
     /ui\.systemsOverview\.eyebrow/,
