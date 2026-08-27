@@ -2,12 +2,15 @@ import { Menu } from "@mantine/core";
 import { MoreHorizontal, Settings } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "../../i18n";
+import { type SystemSetupAction } from "./systemSetupAction";
 import type { SystemOverviewCard as SystemOverviewCardData } from "./systemOverviewTypes";
 
 interface SystemOverviewCardProps {
   card: SystemOverviewCardData;
   manageLabel: string;
   onSelectSystem: (systemId: string) => void;
+  setupAction: SystemSetupAction;
+  setupPath: string;
   systemPath: string;
   systemSettingsPath: string;
 }
@@ -16,6 +19,8 @@ export function SystemOverviewCard({
   card,
   manageLabel,
   onSelectSystem,
+  setupAction,
+  setupPath,
   systemPath,
   systemSettingsPath,
 }: SystemOverviewCardProps) {
@@ -46,10 +51,14 @@ export function SystemOverviewCard({
       <div className="system-overview-card-actions">
         <Link
           className="new-flow-link"
-          to={systemPath}
+          to={setupAction ? setupPath : systemPath}
           onClick={() => onSelectSystem(card.id)}
         >
-          {t("ui.systemsOverview.openDashboard")}
+          {setupAction === "environment"
+            ? t("ui.systemsOverview.addEnvironment")
+            : setupAction === "flow"
+              ? t("ui.systemsOverview.createFlow")
+              : t("ui.systemsOverview.openDashboard")}
         </Link>
         <Menu position="bottom-end" shadow="md">
           <Menu.Target>

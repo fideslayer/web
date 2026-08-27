@@ -4,6 +4,7 @@ import { workspaceUrlSegment } from "../../auth/workspace-url";
 import { APP_PATHS } from "../../app/paths";
 import { useTranslation } from "../../i18n";
 import { SystemOverviewCard } from "./SystemOverviewCard";
+import { systemSetupAction } from "./systemSetupAction";
 import type { SystemOverviewCard as SystemOverviewCardData } from "./systemOverviewTypes";
 import "./system-overview-dashboard.css";
 
@@ -94,25 +95,42 @@ export function SystemOverviewDashboard({
           className="system-card-grid"
           aria-label={t("ui.systemsOverview.list")}
         >
-          {cards.map((card) => (
-            // screenshot-policy: nonvisual-navigation-rewire
-            <SystemOverviewCard
-              card={card}
-              key={card.id}
-              manageLabel={t("ui.systemsOverview.manageDisable")}
-              systemSettingsPath={
-                workspaceName
-                  ? APP_PATHS.workspaceSystemSettings(workspaceName, card.id)
-                  : APP_PATHS.systemEnvironments(card.id)
-              }
-              systemPath={
-                workspaceName
-                  ? APP_PATHS.workspaceSystemRuns(workspaceName, card.id)
-                  : APP_PATHS.systemRuns(card.id)
-              }
-              onSelectSystem={onSelectSystem}
-            />
-          ))}
+          {cards.map((card) => {
+            const setupAction = systemSetupAction(card);
+            const setupPath =
+              setupAction === "flow"
+                ? workspaceName
+                  ? APP_PATHS.workspaceSystemFlows(workspaceName, card.id)
+                  : APP_PATHS.systemFlows(card.id)
+                : workspaceName
+                  ? APP_PATHS.workspaceSystemEnvironments(
+                      workspaceName,
+                      card.id,
+                    )
+                  : APP_PATHS.systemEnvironments(card.id);
+
+            return (
+              // screenshot-policy: nonvisual-navigation-rewire
+              <SystemOverviewCard
+                card={card}
+                key={card.id}
+                manageLabel={t("ui.systemsOverview.manageDisable")}
+                setupAction={setupAction}
+                setupPath={setupPath}
+                systemSettingsPath={
+                  workspaceName
+                    ? APP_PATHS.workspaceSystemSettings(workspaceName, card.id)
+                    : APP_PATHS.systemEnvironments(card.id)
+                }
+                systemPath={
+                  workspaceName
+                    ? APP_PATHS.workspaceSystemRuns(workspaceName, card.id)
+                    : APP_PATHS.systemRuns(card.id)
+                }
+                onSelectSystem={onSelectSystem}
+              />
+            );
+          })}
         </div>
       ) : (
         <div className="empty-state-card systems-empty-state">
