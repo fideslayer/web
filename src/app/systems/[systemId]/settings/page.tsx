@@ -8,7 +8,7 @@ import {
   TextInput,
 } from "@mantine/core";
 import { useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { useWorkspaceContext } from "../../../../auth/workspace-context";
 import { EnvironmentSettings } from "../../../../components/SettingsPage/EnvironmentSettings";
 import "../../../../components/SettingsPage/settings-page.css";
@@ -23,7 +23,6 @@ import { useAppState } from "../../../state";
 
 export function SystemSettingsPage() {
   const { t } = useTranslation();
-  const navigate = useNavigate();
   const { selectedWorkspaceId } = useWorkspaceContext();
   const { setSelectedSystemId } = useAppState();
   const { systemId: encodedSystemId, workspaceName } = useParams();
@@ -51,11 +50,11 @@ export function SystemSettingsPage() {
     try {
       await deleteSystem.mutateAsync(system.id);
       setSelectedSystemId(null);
-      void navigate(
+      closeConfirmation();
+      window.location.replace(
         workspaceName
           ? `/${encodeURIComponent(workspaceName)}`
           : APP_PATHS.home,
-        { replace: true },
       );
     } catch (cause) {
       setError(
