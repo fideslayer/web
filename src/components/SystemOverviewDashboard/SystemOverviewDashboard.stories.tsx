@@ -34,7 +34,7 @@ export const Overview: Story = {
                 id: "Marketing site",
                 name: "Marketing workspace",
                 environmentCount: 1,
-                flowCount: 1,
+                flowCount: 0,
               },
               {
                 id: "New portal",

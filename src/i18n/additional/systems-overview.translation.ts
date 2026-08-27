@@ -24,6 +24,8 @@ export const SYSTEMS_OVERVIEW_TRANSLATIONS = {
     "ui.systemsOverview.setupNeeded": "Setup needed",
     "ui.systemsOverview.active": "Active",
     "ui.systemsOverview.openDashboard": "Open dashboard",
+    "ui.systemsOverview.addEnvironment": "Add an Environment",
+    "ui.systemsOverview.createFlow": "Create a Flow",
     "ui.systemsOverview.manageDisable": "Manage / disable",
     "ui.systemsOverview.emptyTitle": "No Systems yet",
     "ui.systemsOverview.emptyDescription":
@@ -52,6 +54,8 @@ export const SYSTEMS_OVERVIEW_TRANSLATIONS = {
     "ui.systemsOverview.setupNeeded": "सेटअप की आवश्यकता है",
     "ui.systemsOverview.active": "सक्रिय",
     "ui.systemsOverview.openDashboard": "डैशबोर्ड खोलें",
+    "ui.systemsOverview.addEnvironment": "वातावरण जोड़ें",
+    "ui.systemsOverview.createFlow": "फ़्लो बनाएं",
     "ui.systemsOverview.manageDisable": "प्रबंधित/अक्षम करें",
     "ui.systemsOverview.emptyTitle": "अभी तक कोई सिस्टम नहीं",
     "ui.systemsOverview.emptyDescription":
@@ -80,6 +84,8 @@ export const SYSTEMS_OVERVIEW_TRANSLATIONS = {
     "ui.systemsOverview.setupNeeded": "Configuración necesaria",
     "ui.systemsOverview.active": "Activo",
     "ui.systemsOverview.openDashboard": "Abrir panel",
+    "ui.systemsOverview.addEnvironment": "Añadir un entorno",
+    "ui.systemsOverview.createFlow": "Crear un flujo",
     "ui.systemsOverview.manageDisable": "Gestionar / desactivar",
     "ui.systemsOverview.emptyTitle": "Aún no hay sistemas",
     "ui.systemsOverview.emptyDescription":
@@ -107,6 +113,8 @@ export const SYSTEMS_OVERVIEW_TRANSLATIONS = {
     "ui.systemsOverview.setupNeeded": "נדרשת הגדרה",
     "ui.systemsOverview.active": "פעילה",
     "ui.systemsOverview.openDashboard": "פתיחת לוח הבקרה",
+    "ui.systemsOverview.addEnvironment": "הוספת סביבה",
+    "ui.systemsOverview.createFlow": "יצירת זרימה",
     "ui.systemsOverview.manageDisable": "ניהול / השבתה",
     "ui.systemsOverview.emptyTitle": "אין עדיין מערכות",
     "ui.systemsOverview.emptyDescription":
