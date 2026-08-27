@@ -37,6 +37,12 @@ export function SystemSettingsPage() {
     system && confirmationName === system.name && !deleteSystem.isPending,
   );
 
+  function closeConfirmation() {
+    setConfirmationOpen(false);
+    setConfirmationName("");
+    setError(null);
+  }
+
   async function confirmDeletion() {
     if (!system || !canConfirmDeletion) return;
     setError(null);
@@ -87,11 +93,7 @@ export function SystemSettingsPage() {
       </div>
       <Modal
         centered
-        onClose={() => {
-          setConfirmationOpen(false);
-          setConfirmationName("");
-          setError(null);
-        }}
+        onClose={closeConfirmation}
         opened={confirmationOpen}
         title={t("ui.system.deleteModalTitle")}
       >
@@ -106,10 +108,7 @@ export function SystemSettingsPage() {
           />
           {error ? <Alert color="red">{error}</Alert> : null}
           <Group justify="flex-end">
-            <Button
-              onClick={() => setConfirmationOpen(false)}
-              variant="default"
-            >
+            <Button onClick={closeConfirmation} variant="default">
               {t("wf.settings.cancel")}
             </Button>
             <Button

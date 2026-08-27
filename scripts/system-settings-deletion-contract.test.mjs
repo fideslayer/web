@@ -22,6 +22,17 @@ test("System Settings deletes only after an exact name confirmation", () => {
   assert.match(page, /await deleteSystem\.mutateAsync\(system\.id\)/);
 });
 
+test("Cancel discards a previously typed System-name confirmation", () => {
+  const page = read("../src/app/systems/[systemId]/settings/page.tsx");
+
+  assert.match(
+    page,
+    /function closeConfirmation\(\)[\s\S]*setConfirmationOpen\(false\)[\s\S]*setConfirmationName\(""\)[\s\S]*setError\(null\)/,
+  );
+  assert.match(page, /onClose=\{closeConfirmation\}/);
+  assert.match(page, /onClick=\{closeConfirmation\}/);
+});
+
 test("workspace System Settings uses the active scoped route and returns home after deletion", () => {
   const paths = read("../src/app/paths.ts");
   const router = read("../src/app/systems/[systemId]/router.tsx");
