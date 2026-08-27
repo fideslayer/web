@@ -1,6 +1,6 @@
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ChangeCoverageBoard } from "../components/ChangeCoverageBoard";
-import type { Flow } from "../api";
+import type { Flow, Run } from "../api";
 import type { EnvironmentPromptDraft } from "../components/RunSetupPage/runEnvironment";
 import type { SystemRecord } from "../systems";
 import { SystemOverviewDashboard } from "../components/SystemOverviewDashboard";
@@ -36,6 +36,7 @@ export function HomePage() {
     systemsQuery.systems,
     systemsQuery.environments,
     flows,
+    runs,
   );
   const systemFlows = activeSystemId
     ? flows.filter((flow) => flow.system_id === activeSystemId)
@@ -95,6 +96,7 @@ function systemCardsForEnvironments(
   systems: SystemRecord[],
   environments: EnvironmentPromptDraft[],
   flows: Flow[],
+  runs: Run[],
 ) {
   const counts = new Map<string, SystemOverviewCard>();
   for (const system of systems) {
@@ -103,6 +105,7 @@ function systemCardsForEnvironments(
       flowCount: 0,
       id: system.id,
       name: system.name,
+      runCount: 0,
     });
   }
   for (const environment of environments) {
@@ -116,6 +119,13 @@ function systemCardsForEnvironments(
     if (!systemId) continue;
     const current = counts.get(systemId);
     if (current) current.flowCount += 1;
+  }
+  for (const run of runs) {
+    const flow = flows.find(({ id }) => id === run.flow_id);
+    const systemId = flow?.system_id?.trim();
+    if (!systemId) continue;
+    const current = counts.get(systemId);
+    if (current) current.runCount += 1;
   }
   return [...counts.values()].sort((a, b) => a.name.localeCompare(b.name));
 }

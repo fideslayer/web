@@ -26,6 +26,7 @@ export function SystemOverviewCard({
 }: SystemOverviewCardProps) {
   const { t } = useTranslation();
   const needsSetup = card.environmentCount === 0 || card.flowCount === 0;
+  const needsFirstRun = setupAction === "run";
 
   return (
     <article className="system-card-link system-overview-card">
@@ -34,7 +35,9 @@ export function SystemOverviewCard({
         <span className={`status ${needsSetup ? "stopped" : "done"}`}>
           {needsSetup
             ? t("ui.systemsOverview.setupNeeded")
-            : t("ui.systemsOverview.active")}
+            : needsFirstRun
+              ? t("ui.systemsOverview.readyToRun")
+              : t("ui.systemsOverview.active")}
         </span>
       </div>
       <strong>{card.name}</strong>
@@ -47,6 +50,10 @@ export function SystemOverviewCard({
           <dt>{t("ui.systemsOverview.flows")}</dt>
           <dd>{card.flowCount}</dd>
         </div>
+        <div>
+          <dt>{t("ui.systemsOverview.runs")}</dt>
+          <dd>{card.runCount}</dd>
+        </div>
       </dl>
       <div className="system-overview-card-actions">
         <Link
@@ -58,7 +65,9 @@ export function SystemOverviewCard({
             ? t("ui.systemsOverview.addEnvironment")
             : setupAction === "flow"
               ? t("ui.systemsOverview.createFlow")
-              : t("ui.systemsOverview.openDashboard")}
+              : setupAction === "run"
+                ? t("ui.systemsOverview.startFirstRun")
+                : t("ui.systemsOverview.openDashboard")}
         </Link>
         <Menu position="bottom-end" shadow="md">
           <Menu.Target>

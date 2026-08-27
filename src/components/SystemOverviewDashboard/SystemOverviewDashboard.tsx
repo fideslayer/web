@@ -5,6 +5,7 @@ import { APP_PATHS } from "../../app/paths";
 import { useTranslation } from "../../i18n";
 import { SystemOverviewCard } from "./SystemOverviewCard";
 import { systemSetupAction } from "./systemSetupAction";
+import { SystemOverviewSummary } from "./SystemOverviewSummary";
 import type { SystemOverviewCard as SystemOverviewCardData } from "./systemOverviewTypes";
 import "./system-overview-dashboard.css";
 
@@ -28,17 +29,6 @@ export function SystemOverviewDashboard({
     ? workspaceUrlSegment(selectedWorkspace.name)
     : null;
   const { t } = useTranslation();
-  const totalEnvironmentCount = cards.reduce(
-    (total, card) => total + card.environmentCount,
-    0,
-  );
-  const totalFlowCount = cards.reduce(
-    (total, card) => total + card.flowCount,
-    0,
-  );
-  const setupNeededCount = cards.filter(
-    (card) => card.environmentCount === 0 || card.flowCount === 0,
-  ).length;
 
   return (
     <section
@@ -55,41 +45,7 @@ export function SystemOverviewDashboard({
           {t("ui.systemsOverview.create")}
         </Link>
       </div>
-      <div
-        className="systems-overview-stats"
-        aria-label={t("ui.systemsOverview.summary")}
-      >
-        <article>
-          <span className="summary-label">
-            {t("ui.systemsOverview.systems")}
-          </span>
-          <strong>{cards.length}</strong>
-          <span className="muted">
-            {t("ui.systemsOverview.productBoundaries")}
-          </span>
-        </article>
-        <article>
-          <span className="summary-label">
-            {t("ui.systemsOverview.environments")}
-          </span>
-          <strong>{totalEnvironmentCount}</strong>
-          <span className="muted">
-            {t("ui.systemsOverview.runnableTargets")}
-          </span>
-        </article>
-        <article>
-          <span className="summary-label">{t("ui.systemsOverview.flows")}</span>
-          <strong>{totalFlowCount}</strong>
-          <span className="muted">{t("ui.systemsOverview.scopedChecks")}</span>
-        </article>
-        <article>
-          <span className="summary-label">
-            {t("ui.systemsOverview.needsSetup")}
-          </span>
-          <strong>{setupNeededCount}</strong>
-          <span className="muted">{t("ui.systemsOverview.missingSetup")}</span>
-        </article>
-      </div>
+      <SystemOverviewSummary cards={cards} />
       {cards.length > 0 ? (
         <div
           className="system-card-grid"
@@ -102,12 +58,16 @@ export function SystemOverviewDashboard({
                 ? workspaceName
                   ? APP_PATHS.workspaceSystemFlows(workspaceName, card.id)
                   : APP_PATHS.systemFlows(card.id)
-                : workspaceName
-                  ? APP_PATHS.workspaceSystemEnvironments(
-                      workspaceName,
-                      card.id,
-                    )
-                  : APP_PATHS.systemEnvironments(card.id);
+                : setupAction === "environment"
+                  ? workspaceName
+                    ? APP_PATHS.workspaceSystemEnvironments(
+                        workspaceName,
+                        card.id,
+                      )
+                    : APP_PATHS.systemEnvironments(card.id)
+                  : workspaceName
+                    ? APP_PATHS.workspaceSystemRuns(workspaceName, card.id)
+                    : APP_PATHS.systemRuns(card.id);
 
             return (
               // screenshot-policy: nonvisual-navigation-rewire

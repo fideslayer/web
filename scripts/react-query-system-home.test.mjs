@@ -24,10 +24,10 @@ test("system home reads flow and run data from TanStack Query", () => {
     /useStartRunMutation/,
     "home should start runs with a query mutation",
   );
-  assert.doesNotMatch(
+  assert.match(
     page,
-    /\bflows,\s*\n\s*runs,/,
-    "home should not receive server data from legacy app state",
+    /const \{ selectedSystemId, setSelectedSystemId \} = useAppState\(\);/,
+    "home should keep only client-owned selection state in app state",
   );
   assert.doesNotMatch(
     page,
