@@ -6,7 +6,7 @@ export const SYSTEM_MEMBER_ROLES: SystemMemberRole[] = [
   "viewer",
 ];
 
-export const SYSTEM_MEMBER_ROLE_LABEL_KEYS = {
+const SYSTEM_MEMBER_ROLE_LABEL_KEYS = {
   manager: "ui.system.accessRoleManager",
   owner: "ui.system.accessRoleOwner",
   viewer: "ui.system.accessRoleViewer",
