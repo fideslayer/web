@@ -14,12 +14,14 @@ export function ChangeCoverageBoard({
   runs,
   onOpenRun,
   onStartRun,
+  flowPath,
   initialStartFailed = false,
 }: {
   flows: Flow[];
   runs: Run[];
   onOpenRun: (runId: string) => void;
   onStartRun: (flowId: string) => Promise<void>;
+  flowPath?: (flowId: string) => string;
   initialStartFailed?: boolean;
 }) {
   const { t } = useTranslation();
@@ -80,6 +82,8 @@ export function ChangeCoverageBoard({
         {rows.map((row) => (
           <ChangeCoverageRowItem
             key={row.flow.id}
+            // screenshot-policy: nonvisual-navigation-rewire
+            flowPath={flowPath}
             onOpenRun={onOpenRun}
             onStartRun={handleStartRun}
             pendingFlowId={pendingFlowId}

@@ -18,3 +18,12 @@ export function systemRunsPath(
     ? APP_PATHS.workspaceSystemRuns(workspaceName, systemId)
     : APP_PATHS.systemRuns(systemId);
 }
+
+export function systemFlowPath(
+  workspaceName: string | undefined,
+  flowId: string,
+) {
+  return workspaceName
+    ? APP_PATHS.workspaceFlow(workspaceName, flowId)
+    : APP_PATHS.flow(flowId);
+}

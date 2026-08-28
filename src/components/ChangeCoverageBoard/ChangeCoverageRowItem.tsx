@@ -14,6 +14,7 @@ import { useTranslation } from "../../i18n";
 import type { ChangeCoverageRow } from "./changeCoverage";
 
 type Props = {
+  flowPath?: (flowId: string) => string;
   row: ChangeCoverageRow;
   onOpenRun: (runId: string) => void;
   onStartRun: (flowId: string) => Promise<void>;
@@ -21,13 +22,13 @@ type Props = {
 };
 
 export function ChangeCoverageRowItem({
+  flowPath,
   row,
   onOpenRun,
   onStartRun,
   pendingFlowId,
 }: Props) {
   const { t } = useTranslation();
-
   return (
     <li className="change-coverage-row">
       <Paper p="md" radius="md" withBorder>
@@ -42,7 +43,12 @@ export function ChangeCoverageRowItem({
             >
               {coverageStateLabel(row.state, t)}
             </Badge>
-            <Text component={Link} fw={600} to={APP_PATHS.flow(row.flow.id)}>
+            <Text
+              component={Link}
+              fw={600}
+              // screenshot-policy: nonvisual-navigation-rewire
+              to={flowPath?.(row.flow.id) ?? APP_PATHS.flow(row.flow.id)}
+            >
               {row.flow.name}
             </Text>
             <Text c="var(--text)" size="sm">
@@ -74,7 +80,6 @@ export function ChangeCoverageRowItem({
     </li>
   );
 }
-
 function CoverageDetail({ label, value }: { label: string; value: string }) {
   return (
     <Group align="flex-start" gap="xs" wrap="nowrap">
@@ -87,7 +92,6 @@ function CoverageDetail({ label, value }: { label: string; value: string }) {
     </Group>
   );
 }
-
 function coverageStateColor(state: ChangeCoverageRow["state"]) {
   return {
     needs_run: "gray",
@@ -98,7 +102,6 @@ function coverageStateColor(state: ChangeCoverageRow["state"]) {
     accepted: "green",
   }[state];
 }
-
 function coverageStateLabel(
   state: ChangeCoverageRow["state"],
   t: ReturnType<typeof useTranslation>["t"],
