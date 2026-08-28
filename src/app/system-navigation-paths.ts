@@ -13,6 +13,7 @@ export function systemNavigationPaths(
         activeSystemId,
       ),
       flowsPath: APP_PATHS.workspaceSystemFlows(workspaceName, activeSystemId),
+      overviewPath: APP_PATHS.workspaceSystem(workspaceName, activeSystemId),
       reportsPath: APP_PATHS.workspaceSystemReports(
         workspaceName,
         activeSystemId,
@@ -24,6 +25,7 @@ export function systemNavigationPaths(
   return {
     environmentsPath: APP_PATHS.systemEnvironments(activeSystemId),
     flowsPath: APP_PATHS.systemFlows(activeSystemId),
+    overviewPath: APP_PATHS.system(activeSystemId),
     reportsPath: APP_PATHS.systemReports(activeSystemId),
     runsPath: APP_PATHS.systemRuns(activeSystemId),
   };

@@ -43,3 +43,19 @@ test("active System navigation includes scoped Environments", () => {
     "Environments navigation should use the existing localized System label",
   );
 });
+
+test("active System navigation returns to the scoped System overview", () => {
+  const paths = navigationPaths();
+  const layout = read("app/layout.tsx");
+
+  assert.match(
+    paths,
+    /overviewPath: APP_PATHS\.workspaceSystem\([\s\S]*overviewPath: APP_PATHS\.system\(/,
+    "workspace and direct System navigation should both return to the System overview",
+  );
+  assert.match(
+    layout,
+    /overviewLabel=\{t\("ui\.system\.view"\)\}/,
+    "System overview navigation should use the existing localized label",
+  );
+});
