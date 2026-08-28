@@ -11,6 +11,7 @@ test("a System page links to its scoped Reports page", () => {
   const systemPage = source("app/systems/[systemId]/page.tsx");
   const router = source("app/systems/[systemId]/router.tsx");
   const reportsPagePath = "app/systems/[systemId]/reports/page.tsx";
+  const routeWorkspacePath = "app/route-workspace.ts";
   const newFlowPagePath =
     "app/workspaces/[workspaceId]/systems/[systemId]/flow/new/page.tsx";
   const flowFormPath = "components/FlowForm/FlowForm.tsx";
@@ -49,13 +50,19 @@ test("a System page links to its scoped Reports page", () => {
   );
   assert.match(
     reportsPage,
-    /const \{ selectedWorkspaceId \} = useWorkspaceContext\(\)/,
-    "the System Reports page should preserve the selected workspace when starting a Flow",
+    /const \{ selectedWorkspaceId, workspaces \} = useWorkspaceContext\(\)/,
+    "the System Reports page should resolve a Workspace before starting a Flow",
   );
   assert.match(
     reportsPage,
-    /APP_PATHS\.newSystemFlow\(selectedWorkspaceId, decodedSystemId\)/,
-    "the System Reports page should hand users off to Flow creation for the same System",
+    /APP_PATHS\.newSystemFlow\(workspaceId, decodedSystemId\)/,
+    "the System Reports page should hand users off to Flow creation for the same route Workspace and System",
+  );
+  assert.match(reportsPage, /workspaceIdForRoute\(/);
+  assert.match(
+    source(routeWorkspacePath),
+    /workspaceUrlSegment\(workspace\.name\) === workspaceName/,
+    "a workspace-scoped System route must not use a stale selected Workspace",
   );
   assert.match(
     reportsPage,

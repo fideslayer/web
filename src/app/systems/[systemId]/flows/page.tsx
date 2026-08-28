@@ -10,6 +10,7 @@ import {
 } from "@mantine/core";
 import { useWorkspaceContext } from "../../../../auth/workspace-context";
 import { APP_PATHS } from "../../../paths";
+import { workspaceIdForRoute } from "../../../route-workspace";
 import { useFlowsQuery } from "../../../queries/flowsAndRuns";
 import { useTranslation } from "../../../../i18n";
 import { FlowCatalogSearchControls } from "./FlowCatalogSearchControls";
@@ -24,7 +25,12 @@ export function SystemFlowsPage() {
   const { systemId: encodedSystemId = "", workspaceName } = useParams();
   const systemId = decodeURIComponent(encodedSystemId);
   const [searchParameters, setSearchParameters] = useSearchParams();
-  const { selectedWorkspaceId } = useWorkspaceContext();
+  const { selectedWorkspaceId, workspaces } = useWorkspaceContext();
+  const workspaceId = workspaceIdForRoute({
+    selectedWorkspaceId,
+    workspaceName,
+    workspaces,
+  });
   const flowsQuery = useFlowsQuery();
   const flows = (flowsQuery.data ?? []).filter(
     (flow) => flow.system_id === systemId,
@@ -37,10 +43,10 @@ export function SystemFlowsPage() {
       <div className="page-header">
         <p className="eyebrow">{t("ui.systemsOverview.system")}</p>
         <h2 id="system-flows-title">{t("ui.systemsOverview.flows")}</h2>
-        {selectedWorkspaceId ? (
+        {workspaceId ? (
           <Link
             className="onboarding-choice-action onboarding-choice-action-primary"
-            to={APP_PATHS.newSystemFlow(selectedWorkspaceId, systemId)}
+            to={APP_PATHS.newSystemFlow(workspaceId, systemId)}
           >
             {t("ui.flow.new")}
           </Link>
