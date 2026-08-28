@@ -37,16 +37,20 @@ export function SystemFlowsPage() {
   );
   const query = flowCatalogSearchFromSearchParameters(searchParameters);
   const filteredFlows = filterSystemFlows(flows, query);
+  const newFlowPath = workspaceId
+    ? APP_PATHS.newSystemFlow(workspaceId, systemId)
+    : null;
 
   return (
     <section className="system-home" aria-labelledby="system-flows-title">
       <div className="page-header">
         <p className="eyebrow">{t("ui.systemsOverview.system")}</p>
         <h2 id="system-flows-title">{t("ui.systemsOverview.flows")}</h2>
-        {workspaceId ? (
+        <p className="muted">{t("ui.system.flowsDescription")}</p>
+        {newFlowPath ? (
           <Link
             className="onboarding-choice-action onboarding-choice-action-primary"
-            to={APP_PATHS.newSystemFlow(workspaceId, systemId)}
+            to={newFlowPath}
           >
             {t("ui.flow.new")}
           </Link>
@@ -102,7 +106,17 @@ export function SystemFlowsPage() {
         : null}
       {!flowsQuery.isPending && !flowsQuery.isError && flows.length === 0 ? (
         <Paper className="empty" p="xl" withBorder>
-          <Text>{t("ui.system.flowsEmpty")}</Text>
+          <Stack align="flex-start" gap="sm">
+            <Text fw={600}>{t("ui.system.flowsEmptyTitle")}</Text>
+            <Text>{t("ui.system.flowsEmpty")}</Text>
+            {newFlowPath ? (
+              <Button component={Link} to={newFlowPath}>
+                {t("ui.flow.new")}
+              </Button>
+            ) : (
+              <Text c="dimmed">{t("ui.system.flowsWorkspaceRequired")}</Text>
+            )}
+          </Stack>
         </Paper>
       ) : null}
     </section>

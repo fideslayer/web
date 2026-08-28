@@ -30,6 +30,11 @@ export const FLOW_TRANSLATIONS = {
     "ui.flow.saved": "Flow changes saved.",
     "ui.flow.createVersion": "Create version",
     "ui.flow.versionCreated": "Flow version created",
+    "ui.system.flowsDescription":
+      "Create reusable validation instructions for this System, then run them against an Environment.",
+    "ui.system.flowsEmptyTitle": "Create the first Flow",
+    "ui.system.flowsWorkspaceRequired":
+      "Select an available Workspace before creating a Flow.",
   },
   hi: {
     "ui.flow.new": "नया प्रवाह",
@@ -60,6 +65,11 @@ export const FLOW_TRANSLATIONS = {
     "ui.flow.saved": "फ़्लो परिवर्तन सहेजे गए।",
     "ui.flow.createVersion": "संस्करण बनाएँ",
     "ui.flow.versionCreated": "फ़्लो संस्करण बनाया गया",
+    "ui.system.flowsDescription":
+      "इस सिस्टम के लिए दोबारा इस्तेमाल किए जा सकने वाले सत्यापन निर्देश बनाएं, फिर उन्हें किसी एनवायरनमेंट में चलाएं।",
+    "ui.system.flowsEmptyTitle": "पहला फ्लो बनाएं",
+    "ui.system.flowsWorkspaceRequired":
+      "फ़्लो बनाने से पहले उपलब्ध वर्कस्पेस चुनें।",
   },
   es: {
     "ui.flow.new": "Nuevo flujo",
@@ -90,6 +100,11 @@ export const FLOW_TRANSLATIONS = {
     "ui.flow.saved": "Se guardaron los cambios del flujo.",
     "ui.flow.createVersion": "Crear versión",
     "ui.flow.versionCreated": "Versión del flujo creada",
+    "ui.system.flowsDescription":
+      "Crea instrucciones de validación reutilizables para este Sistema y ejecútalas en un entorno.",
+    "ui.system.flowsEmptyTitle": "Crea el primer flujo",
+    "ui.system.flowsWorkspaceRequired":
+      "Selecciona un espacio de trabajo disponible antes de crear un flujo.",
   },
   he: {
     "ui.flow.new": "זרימה חדשה",
@@ -119,6 +134,11 @@ export const FLOW_TRANSLATIONS = {
     "ui.flow.saved": "שינויי הזרימה נשמרו.",
     "ui.flow.createVersion": "יצירת גרסה",
     "ui.flow.versionCreated": "גרסת הזרימה נוצרה",
+    "ui.system.flowsDescription":
+      "יצרו הנחיות אימות לשימוש חוזר עבור מערכת זו, ואז הריצו אותן מול סביבה.",
+    "ui.system.flowsEmptyTitle": "יצירת ה-Flow הראשון",
+    "ui.system.flowsWorkspaceRequired":
+      "בחרו סביבת עבודה זמינה לפני יצירת Flow.",
   },
 } as const;
 

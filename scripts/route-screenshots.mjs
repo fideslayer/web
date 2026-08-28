@@ -94,6 +94,10 @@ const routes = [
     output: "src/app/systems/[systemId]/flows/screenshots/default.png",
   },
   {
+    path: "/systems/empty-system/flows",
+    output: "src/app/systems/[systemId]/flows/screenshots/empty.png",
+  },
+  {
     path: "/systems/demo-system/reports",
     output: "src/app/systems/[systemId]/reports/screenshots/default.png",
   },
