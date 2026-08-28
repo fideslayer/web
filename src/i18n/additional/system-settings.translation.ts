@@ -6,6 +6,13 @@ export const SYSTEM_SETTINGS_TRANSLATIONS = {
     "ui.system.settingsTitle": "Manage this System",
     "ui.system.settingsDescription":
       "Manage this System's environments and lifecycle.",
+    "ui.system.identityTitle": "System identity",
+    "ui.system.identityDescription":
+      "Use a clear name so teammates can recognize this System across its Flows, Runs, and Reports.",
+    "ui.system.nameLabel": "System name",
+    "ui.system.saveName": "Save name",
+    "ui.system.renameSaved": "System name saved.",
+    "ui.system.renameError": "The System name could not be saved. Try again.",
     "ui.system.deleteTitle": "Delete System",
     "ui.system.deleteDescription":
       "Permanently delete this System and its associated data.",
@@ -21,6 +28,13 @@ export const SYSTEM_SETTINGS_TRANSLATIONS = {
     "ui.system.settingsTitle": "इस सिस्टम को प्रबंधित करें",
     "ui.system.settingsDescription":
       "इस सिस्टम के वातावरण और जीवनचक्र को प्रबंधित करें।",
+    "ui.system.identityTitle": "सिस्टम की पहचान",
+    "ui.system.identityDescription":
+      "स्पष्ट नाम का उपयोग करें ताकि टीम के साथी इस सिस्टम को इसके प्रवाह, रन और रिपोर्ट में पहचान सकें।",
+    "ui.system.nameLabel": "सिस्टम का नाम",
+    "ui.system.saveName": "नाम सहेजें",
+    "ui.system.renameSaved": "सिस्टम का नाम सहेजा गया।",
+    "ui.system.renameError": "सिस्टम का नाम सहेजा नहीं जा सका। फिर कोशिश करें।",
     "ui.system.deleteTitle": "सिस्टम हटाएं",
     "ui.system.deleteDescription":
       "इस सिस्टम और इसके संबद्ध डेटा को स्थायी रूप से हटाएं।",
@@ -36,6 +50,14 @@ export const SYSTEM_SETTINGS_TRANSLATIONS = {
     "ui.system.settingsTitle": "Gestiona este sistema",
     "ui.system.settingsDescription":
       "Gestiona los entornos y el ciclo de vida de este sistema.",
+    "ui.system.identityTitle": "Identidad del sistema",
+    "ui.system.identityDescription":
+      "Usa un nombre claro para que el equipo reconozca este sistema en sus flujos, ejecuciones e informes.",
+    "ui.system.nameLabel": "Nombre del sistema",
+    "ui.system.saveName": "Guardar nombre",
+    "ui.system.renameSaved": "Nombre del sistema guardado.",
+    "ui.system.renameError":
+      "No se pudo guardar el nombre del sistema. Inténtalo de nuevo.",
     "ui.system.deleteTitle": "Eliminar sistema",
     "ui.system.deleteDescription":
       "Elimina permanentemente este sistema y sus datos asociados.",
@@ -51,6 +73,13 @@ export const SYSTEM_SETTINGS_TRANSLATIONS = {
     "ui.system.settingsEyebrow": "הגדרות מערכת",
     "ui.system.settingsTitle": "ניהול מערכת זו",
     "ui.system.settingsDescription": "ניהול סביבות ומחזור החיים של מערכת זו.",
+    "ui.system.identityTitle": "זהות המערכת",
+    "ui.system.identityDescription":
+      "השתמשו בשם ברור כדי שחברי הצוות יוכלו לזהות מערכת זו בזרימות, בהרצות ובדוחות שלה.",
+    "ui.system.nameLabel": "שם המערכת",
+    "ui.system.saveName": "שמירת השם",
+    "ui.system.renameSaved": "שם המערכת נשמר.",
+    "ui.system.renameError": "לא ניתן היה לשמור את שם המערכת. נסו שוב.",
     "ui.system.deleteTitle": "מחיקת מערכת",
     "ui.system.deleteDescription":
       "מחיקה לצמיתות של מערכת זו והנתונים הקשורים אליה.",
