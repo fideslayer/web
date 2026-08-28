@@ -123,8 +123,8 @@ test("environments are managed under their System, not as a global workspace pag
   );
   assert.match(
     systemPage,
-    /APP_PATHS\.systemEnvironments\(decodedSystemId\)/,
-    "System dashboard should link to its own environments",
+    /APP_PATHS\.systemSettings\(decodedSystemId\)/,
+    "System dashboard configuration should link to scoped Settings",
   );
   assert.match(
     paths,

@@ -48,13 +48,14 @@ export function SystemPage() {
             </div>
             <Link
               className="use-in-run-link"
+              // screenshot-policy: nonvisual-navigation-rewire
               to={
                 workspaceName
-                  ? APP_PATHS.workspaceSystemEnvironments(
+                  ? APP_PATHS.workspaceSystemSettings(
                       workspaceName,
                       decodedSystemId,
                     )
-                  : APP_PATHS.systemEnvironments(decodedSystemId)
+                  : APP_PATHS.systemSettings(decodedSystemId)
               }
             >
               {t("ui.system.edit")}
