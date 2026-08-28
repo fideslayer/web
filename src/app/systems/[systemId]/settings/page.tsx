@@ -20,6 +20,7 @@ import {
   useSystemQuery,
 } from "../../../queries/workspaceData";
 import { useAppState } from "../../../state";
+import { SystemIdentitySettingsCard } from "./SystemIdentitySettingsCard";
 
 export function SystemSettingsPage() {
   const { t } = useTranslation();
@@ -71,6 +72,10 @@ export function SystemSettingsPage() {
         <p className="muted">{t("ui.system.settingsDescription")}</p>
       </div>
       <SystemRunModelMap />
+      <SystemIdentitySettingsCard
+        isLoading={systemQuery.isPending}
+        system={system}
+      />
       <EnvironmentSettings
         flowCreationPath={
           selectedWorkspaceId
