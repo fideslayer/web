@@ -46,6 +46,7 @@ export function ChangeCoverageRowItem({
             <Text
               component={Link}
               fw={600}
+              // screenshot-policy: nonvisual-navigation-rewire
               to={flowPath?.(row.flow.id) ?? APP_PATHS.flow(row.flow.id)}
             >
               {row.flow.name}

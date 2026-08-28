@@ -82,6 +82,7 @@ export function ChangeCoverageBoard({
         {rows.map((row) => (
           <ChangeCoverageRowItem
             key={row.flow.id}
+            // screenshot-policy: nonvisual-navigation-rewire
             flowPath={flowPath}
             onOpenRun={onOpenRun}
             onStartRun={handleStartRun}
