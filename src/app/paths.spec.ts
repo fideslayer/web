@@ -16,9 +16,15 @@ describe("APP_PATHS", () => {
     expect(APP_PATHS.systemRun("payments/api", "run?1")).toBe(
       "/systems/payments%2Fapi/runs/run%3F1",
     );
+    expect(APP_PATHS.systemRunHistory("payments/api")).toBe(
+      "/systems/payments%2Fapi/runs/history",
+    );
     expect(
       APP_PATHS.workspaceSystemRun("acme & co", "payments/api", "run?1"),
     ).toBe("/workspace/acme%20%26%20co/systems/payments%2Fapi/runs/run%3F1");
+    expect(
+      APP_PATHS.workspaceSystemRunHistory("acme & co", "payments/api"),
+    ).toBe("/workspace/acme%20%26%20co/systems/payments%2Fapi/runs/history");
     expect(APP_PATHS.systemCreationDone("development", "payments & api")).toBe(
       "/development/systems/new/done?systemId=payments%20%26%20api",
     );
