@@ -15,7 +15,7 @@ const SYSTEM_MEMBER_ROLE_LABEL_KEYS = {
 export function isSystemMemberRole(
   value: string | null,
 ): value is SystemMemberRole {
-  return SYSTEM_MEMBER_ROLES.includes(value as SystemMemberRole);
+  return value === "owner" || value === "manager" || value === "viewer";
 }
 
 export function systemMemberRoleLabelKey(role: SystemMemberRole) {
