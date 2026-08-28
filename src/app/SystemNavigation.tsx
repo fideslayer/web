@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 
 type SystemNavigationProps = {
+  environmentsLabel: string;
+  environmentsPath: string;
   flowsPath: string;
   reportsLabel: string;
   reportsPath: string;
@@ -10,6 +12,8 @@ type SystemNavigationProps = {
 };
 
 export function SystemNavigation({
+  environmentsLabel,
+  environmentsPath,
   flowsPath,
   reportsLabel,
   reportsPath,
@@ -19,6 +23,9 @@ export function SystemNavigation({
 }: SystemNavigationProps) {
   return (
     <div className="primary-nav">
+      <Link className="settings-link" to={environmentsPath}>
+        {environmentsLabel}
+      </Link>
       <Link className="settings-link" to={flowsPath}>
         {systemFlowsLabel}
       </Link>

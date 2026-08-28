@@ -15,6 +15,7 @@ import { NavbarBreadcrumbs } from "./NavbarBreadcrumbs";
 import { NavbarControls } from "./NavbarControls";
 import { WorkspaceUrlSynchronizer } from "./WorkspaceUrlSynchronizer";
 import { SystemNavigation } from "./SystemNavigation";
+import { systemNavigationPaths } from "./system-navigation-paths";
 export function AppLayout() {
   return (
     <AppStateProvider>
@@ -67,21 +68,7 @@ function AppShell() {
   const isFullWidthLayout =
     isAssistantPage || (!agentRuntimeAvailable && !tokenError);
   const { t } = useTranslation();
-  const systemFlowsPath = activeSystemId
-    ? workspaceName
-      ? APP_PATHS.workspaceSystemFlows(workspaceName, activeSystemId)
-      : APP_PATHS.systemFlows(activeSystemId)
-    : null;
-  const systemReportsPath = activeSystemId
-    ? workspaceName
-      ? APP_PATHS.workspaceSystemReports(workspaceName, activeSystemId)
-      : APP_PATHS.systemReports(activeSystemId)
-    : null;
-  const systemRunsPath = activeSystemId
-    ? workspaceName
-      ? APP_PATHS.workspaceSystemRuns(workspaceName, activeSystemId)
-      : APP_PATHS.systemRuns(activeSystemId)
-    : null;
+  const systemNavigation = systemNavigationPaths(activeSystemId, workspaceName);
 
   return (
     <div className={`layout ${isFullWidthLayout ? "layout--full-width" : ""}`}>
@@ -106,12 +93,14 @@ function AppShell() {
           </span>
         </Link>
         <NavbarBreadcrumbs activeSystemId={activeSystemId} />
-        {systemFlowsPath && systemReportsPath && systemRunsPath ? (
+        {systemNavigation ? (
           <SystemNavigation
-            flowsPath={systemFlowsPath}
+            environmentsLabel={t("ui.system.environments")}
+            environmentsPath={systemNavigation.environmentsPath}
+            flowsPath={systemNavigation.flowsPath}
             reportsLabel={t("ui.system.reportsTitle")}
-            reportsPath={systemReportsPath}
-            runsPath={systemRunsPath}
+            reportsPath={systemNavigation.reportsPath}
+            runsPath={systemNavigation.runsPath}
             systemFlowsLabel={t("app.layout.systemFlows")}
             systemRunsLabel={t("app.layout.systemRuns")}
           />

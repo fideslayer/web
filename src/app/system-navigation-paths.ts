@@ -1,0 +1,30 @@
+import { APP_PATHS } from "./paths";
+
+export function systemNavigationPaths(
+  activeSystemId: string | null,
+  workspaceName: string | null,
+) {
+  if (!activeSystemId) return null;
+
+  if (workspaceName) {
+    return {
+      environmentsPath: APP_PATHS.workspaceSystemEnvironments(
+        workspaceName,
+        activeSystemId,
+      ),
+      flowsPath: APP_PATHS.workspaceSystemFlows(workspaceName, activeSystemId),
+      reportsPath: APP_PATHS.workspaceSystemReports(
+        workspaceName,
+        activeSystemId,
+      ),
+      runsPath: APP_PATHS.workspaceSystemRuns(workspaceName, activeSystemId),
+    };
+  }
+
+  return {
+    environmentsPath: APP_PATHS.systemEnvironments(activeSystemId),
+    flowsPath: APP_PATHS.systemFlows(activeSystemId),
+    reportsPath: APP_PATHS.systemReports(activeSystemId),
+    runsPath: APP_PATHS.systemRuns(activeSystemId),
+  };
+}
