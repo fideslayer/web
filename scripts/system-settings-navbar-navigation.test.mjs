@@ -33,3 +33,28 @@ test("active System navigation includes scoped Configuration", () => {
     "Configuration navigation should use the existing localized System label",
   );
 });
+
+test("System navigation exposes exactly one current page for the active route", () => {
+  const navigation = read("app/SystemNavigation.tsx");
+
+  assert.match(
+    navigation,
+    /import \{ NavLink \} from "react-router-dom"/,
+    "System navigation should use route-aware links that announce the current page",
+  );
+  assert.doesNotMatch(
+    navigation,
+    /import \{ Link \} from "react-router-dom"/,
+    "System navigation should not use plain links that cannot expose current location",
+  );
+  assert.equal(
+    (navigation.match(/<NavLink\b/g) ?? []).length,
+    7,
+    "each System destination should be a route-aware navigation link",
+  );
+  assert.equal(
+    (navigation.match(/\bend\b/g) ?? []).length,
+    7,
+    "every System destination should match exactly so nested routes do not announce multiple current pages",
+  );
+});
