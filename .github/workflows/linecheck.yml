@@ -1,7 +1,8 @@
 name: linecheck
 
-# CI is temporarily disabled; workflows remain manually runnable.
+# Run accessibility regression coverage on every pull request; keep manual dispatch for maintenance runs.
 on:
+  pull_request:
   workflow_dispatch:
 
 permissions:
