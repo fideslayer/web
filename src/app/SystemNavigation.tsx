@@ -11,6 +11,8 @@ type SystemNavigationProps = {
   reportsLabel: string;
   reportsPath: string;
   runsPath: string;
+  settingsLabel: string;
+  settingsPath: string;
   systemFlowsLabel: string;
   systemRunsLabel: string;
 };
@@ -26,6 +28,8 @@ export function SystemNavigation({
   reportsLabel,
   reportsPath,
   runsPath,
+  settingsLabel,
+  settingsPath,
   systemFlowsLabel,
   systemRunsLabel,
 }: SystemNavigationProps) {
@@ -33,6 +37,9 @@ export function SystemNavigation({
     <div className="primary-nav">
       <Link className="settings-link" to={overviewPath}>
         {overviewLabel}
+      </Link>
+      <Link className="settings-link" to={settingsPath}>
+        {settingsLabel}
       </Link>
       <Link className="settings-link" to={environmentsPath}>
         {environmentsLabel}
