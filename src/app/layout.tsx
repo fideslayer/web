@@ -98,6 +98,8 @@ function AppShell() {
             environmentsLabel={t("ui.system.environments")}
             environmentsPath={systemNavigation.environmentsPath}
             flowsPath={systemNavigation.flowsPath}
+            historyLabel={t("ui.system.runHistory")}
+            historyPath={systemNavigation.historyPath}
             overviewLabel={t("ui.system.view")}
             overviewPath={systemNavigation.overviewPath}
             reportsLabel={t("ui.system.reportsTitle")}

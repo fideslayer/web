@@ -44,6 +44,22 @@ test("active System navigation includes scoped Environments", () => {
   );
 });
 
+test("active System navigation includes scoped Run history", () => {
+  const paths = navigationPaths();
+  const layout = read("app/layout.tsx");
+
+  assert.match(
+    paths,
+    /APP_PATHS\.workspaceSystemRunHistory\([\s\S]*APP_PATHS\.systemRunHistory\(/,
+    "workspace and direct System navigation should both keep Run history scoped",
+  );
+  assert.match(
+    layout,
+    /historyLabel=\{t\("ui\.system\.runHistory"\)\}/,
+    "Run history navigation should use the existing localized System label",
+  );
+});
+
 test("active System navigation returns to the scoped System overview", () => {
   const paths = navigationPaths();
   const layout = read("app/layout.tsx");

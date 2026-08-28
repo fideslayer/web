@@ -4,6 +4,8 @@ type SystemNavigationProps = {
   environmentsLabel: string;
   environmentsPath: string;
   flowsPath: string;
+  historyLabel: string;
+  historyPath: string;
   overviewLabel: string;
   overviewPath: string;
   reportsLabel: string;
@@ -17,6 +19,8 @@ export function SystemNavigation({
   environmentsLabel,
   environmentsPath,
   flowsPath,
+  historyLabel,
+  historyPath,
   overviewLabel,
   overviewPath,
   reportsLabel,
@@ -41,6 +45,9 @@ export function SystemNavigation({
       </Link>
       <Link className="settings-link" to={runsPath}>
         {systemRunsLabel}
+      </Link>
+      <Link className="settings-link" to={historyPath}>
+        {historyLabel}
       </Link>
     </div>
   );
