@@ -1,17 +1,8 @@
-import {
-  Alert,
-  Group,
-  Paper,
-  Stack,
-  Text,
-  TextInput,
-  Title,
-} from "@mantine/core";
+import { Alert, Group, Paper, Stack, Text, Title } from "@mantine/core";
 import type { FormEvent } from "react";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { FidesButton } from "../../../components/FidesButton/FidesButton";
-import { FlowReportSelector } from "../../../components/FlowReportSelector/FlowReportSelector";
 import { useTranslation } from "../../../i18n";
 import {
   useCreateFlowVersionMutation,
@@ -19,6 +10,8 @@ import {
   useSystemReportsQuery,
   useUpdateFlowMutation,
 } from "../../queries/flowsAndRuns";
+import { FlowEditorFields } from "./FlowEditorFields";
+import { FlowSaveFeedback } from "./FlowSaveFeedback";
 
 export function FlowPage() {
   const { t } = useTranslation();
@@ -30,6 +23,7 @@ export function FlowPage() {
   const [skill, setSkill] = useState("");
   const [reportIds, setReportIds] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const [saved, setSaved] = useState(false);
   const [versionCreated, setVersionCreated] = useState(false);
   const systemReportsQuery = useSystemReportsQuery(flowQuery.data?.system_id);
 
@@ -43,6 +37,7 @@ export function FlowPage() {
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError(null);
+    setSaved(false);
     try {
       await updateFlowMutation.mutateAsync({
         flowId,
@@ -50,6 +45,7 @@ export function FlowPage() {
         skill,
         report_ids: reportIds,
       });
+      setSaved(true);
     } catch (error_) {
       setError(error_ instanceof Error ? error_.message : String(error_));
     }
@@ -98,32 +94,30 @@ export function FlowPage() {
         onSubmit={(event) => void submit(event)}
       >
         <Stack>
-          <TextInput
-            label={t("ui.flow.name")}
-            required
-            value={name}
-            onChange={(event) => setName(event.currentTarget.value)}
-          />
-          <TextInput
-            label={t("ui.flow.skill")}
-            required
-            value={skill}
-            onChange={(event) => setSkill(event.currentTarget.value)}
-          />
-          <FlowReportSelector
+          <FlowEditorFields
             isLoading={systemReportsQuery.isLoading}
+            name={name}
+            onChangeName={(nextName) => {
+              setName(nextName);
+              setSaved(false);
+            }}
+            onChangeReportIds={(nextReportIds) => {
+              setReportIds(nextReportIds);
+              setSaved(false);
+            }}
+            onChangeSkill={(nextSkill) => {
+              setSkill(nextSkill);
+              setSaved(false);
+            }}
             reportIds={reportIds}
             reports={systemReportsQuery.data ?? []}
-            onChange={setReportIds}
+            skill={skill}
           />
-          {error ? (
-            <Alert color="red" role="alert">
-              {error}
-            </Alert>
-          ) : null}
-          {versionCreated ? (
-            <Text c="green">{t("ui.flow.versionCreated")}</Text>
-          ) : null}
+          <FlowSaveFeedback
+            error={error}
+            saved={saved}
+            versionCreated={versionCreated}
+          />
           <Group>
             <FidesButton
               loading={createFlowVersionMutation.isPending}
