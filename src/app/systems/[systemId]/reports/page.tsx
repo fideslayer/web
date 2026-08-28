@@ -20,6 +20,7 @@ import {
   reportCatalogSearchFromSearchParameters,
   serializeReportCatalogSearch,
 } from "./reportCatalogSearch";
+import { systemReportPath } from "../../../system-report-navigation";
 
 export function SystemReportsPage() {
   const { t } = useTranslation();
@@ -99,19 +100,29 @@ export function SystemReportsPage() {
                     {report.description ||
                       t("ui.workspaceReports.noDescription")}
                   </Text>
-                  {workspaceId ? (
+                  <Group gap="xs">
                     <Button
                       component={Link}
                       size="compact-sm"
-                      to={APP_PATHS.newSystemFlowWithReport(
-                        workspaceId,
-                        decodedSystemId,
-                        report.id,
-                      )}
+                      to={systemReportPath(workspaceName, report.id)}
+                      variant="outline"
                     >
-                      {t("ui.system.reportsUseInFlow")}
+                      {t("ui.workspaceReports.edit")}
                     </Button>
-                  ) : null}
+                    {workspaceId ? (
+                      <Button
+                        component={Link}
+                        size="compact-sm"
+                        to={APP_PATHS.newSystemFlowWithReport(
+                          workspaceId,
+                          decodedSystemId,
+                          report.id,
+                        )}
+                      >
+                        {t("ui.system.reportsUseInFlow")}
+                      </Button>
+                    ) : null}
+                  </Group>
                 </Stack>
               </Paper>
             </li>
