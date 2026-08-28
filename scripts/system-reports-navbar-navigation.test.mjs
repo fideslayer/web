@@ -8,11 +8,16 @@ function read(path) {
   return readFileSync(`${root}src/${path}`, "utf8");
 }
 
+function navigationPaths() {
+  return read("app/system-navigation-paths.ts");
+}
+
 test("active System navigation includes scoped Reports", () => {
+  const paths = navigationPaths();
   const layout = read("app/layout.tsx");
 
   assert.match(
-    layout,
+    paths,
     /APP_PATHS\.workspaceSystemReports\([\s\S]*APP_PATHS\.systemReports\(/,
     "workspace and direct System navigation should both keep Reports scoped",
   );
@@ -20,5 +25,21 @@ test("active System navigation includes scoped Reports", () => {
     layout,
     /reportsLabel=\{t\("ui\.system\.reportsTitle"\)\}/,
     "Reports navigation should use the existing localized System label",
+  );
+});
+
+test("active System navigation includes scoped Environments", () => {
+  const paths = navigationPaths();
+  const layout = read("app/layout.tsx");
+
+  assert.match(
+    paths,
+    /APP_PATHS\.workspaceSystemEnvironments\([\s\S]*APP_PATHS\.systemEnvironments\(/,
+    "workspace and direct System navigation should both keep Environments scoped",
+  );
+  assert.match(
+    layout,
+    /environmentsLabel=\{t\("ui\.system\.environments"\)\}/,
+    "Environments navigation should use the existing localized System label",
   );
 });
