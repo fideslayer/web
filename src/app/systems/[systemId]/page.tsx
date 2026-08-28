@@ -63,6 +63,25 @@ export function SystemPage() {
           </div>
           <div className="settings-card settings-link-card">
             <div>
+              <h3>{t("ui.system.environments")}</h3>
+              <p className="muted">{t("ui.system.environmentsDescription")}</p>
+            </div>
+            <Link
+              className="use-in-run-link"
+              to={
+                workspaceName
+                  ? APP_PATHS.workspaceSystemEnvironments(
+                      workspaceName,
+                      decodedSystemId,
+                    )
+                  : APP_PATHS.systemEnvironments(decodedSystemId)
+              }
+            >
+              {t("ui.system.createEnvironment")}
+            </Link>
+          </div>
+          <div className="settings-card settings-link-card">
+            <div>
               <h3>{t("ui.system.runsTitle")}</h3>
               <p className="muted">{t("ui.system.runsDescription")}</p>
             </div>
