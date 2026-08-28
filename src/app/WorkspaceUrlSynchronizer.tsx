@@ -31,6 +31,7 @@ export function WorkspaceUrlSynchronizer() {
   // prettier-ignore
   const isLegacySystemCreationRoute = location.pathname.startsWith("/systems/new");
   const isLegacyWorkspaceResourceRoute =
+    location.pathname.startsWith("/flows") ||
     location.pathname.startsWith("/reports") ||
     location.pathname === APP_PATHS.newRun;
   const {

@@ -128,7 +128,7 @@ export function FlowPage() {
             <FidesButton
               loading={createFlowVersionMutation.isPending}
               type="button"
-              variant="light"
+              variant="default"
               onClick={() => void createVersion()}
             >
               {t("ui.flow.createVersion")}

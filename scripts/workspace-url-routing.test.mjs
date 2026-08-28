@@ -145,4 +145,19 @@ test("the app route and shell synchronize the selected workspace with the URL", 
     /path: "\/workspaces\/development\/systems\/demo-system\/flow\/new"/,
     "route screenshots should exercise the Workspace-scoped Flow creation page",
   );
+  assert.match(
+    workspaceNameRouter,
+    /path: "flows\/:flowId", element: <FlowPage \/>/,
+    "workspace URLs should expose the Flow detail editor",
+  );
+  assert.match(
+    routeScreenshots,
+    /path: "\/development\/flows\/flow-demo"/,
+    "route screenshots should exercise the workspace-scoped Flow detail editor",
+  );
+  assert.match(
+    workspaceUrlSynchronizer,
+    /location\.pathname\.startsWith\("\/flows"\)/,
+    "legacy Flow detail URLs should be identified for workspace canonicalization",
+  );
 });

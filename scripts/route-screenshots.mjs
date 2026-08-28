@@ -49,6 +49,10 @@ const routes = [
       "src/app/[workspaceName]/systems/new/done/screenshots/already-exists.png",
   },
   {
+    path: "/development/flows/flow-demo",
+    output: "src/app/flows/[flowId]/screenshots/workspace-scoped.png",
+  },
+  {
     path: "/systems/demo-system",
     output: "src/app/systems/[systemId]/screenshots/default.png",
   },

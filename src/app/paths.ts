@@ -5,6 +5,7 @@ const ROUTE_PATTERNS = {
   newSystemFlow: "workspaces/:workspaceId/systems/:systemId/flow/new",
   newSystemFlowWithReport: "workspaces/:workspaceId/systems/:systemId/flow/new",
   flow: "flows/:flowId",
+  workspaceFlow: ":workspaceName/flows/:flowId",
   newRun: "runs/new",
   reports: "reports",
   newReport: "reports/new",
@@ -84,6 +85,8 @@ export const APP_PATHS = {
   ) =>
     `/workspaces/${encodeURIComponent(workspaceId)}/systems/${encodeURIComponent(systemId)}/flow/new?report=${encodeURIComponent(reportId)}`,
   flow: (flowId: string) => `/flows/${encodeURIComponent(flowId)}`,
+  workspaceFlow: (workspaceName: string, flowId: string) =>
+    `/${encodeURIComponent(workspaceName)}/flows/${encodeURIComponent(flowId)}`,
   newRun: "/runs/new",
   reports: "/reports",
   newReport: "/reports/new",

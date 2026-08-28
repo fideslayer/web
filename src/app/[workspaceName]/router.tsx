@@ -7,6 +7,7 @@ import { ReportsPage } from "../reports/page";
 import { NewReportPage } from "../reports/new/page";
 import { EditReportPage } from "../reports/[reportId]/page";
 import { NewRunPage } from "../runs/new/page";
+import { FlowPage } from "../flows/[flowId]/page";
 
 export const workspaceNameRoutes = [
   {
@@ -24,6 +25,7 @@ export const workspaceNameRoutes = [
       { path: "reports", element: <ReportsPage /> },
       { path: "reports/new", element: <NewReportPage /> },
       { path: "reports/:reportId", element: <EditReportPage /> },
+      { path: "flows/:flowId", element: <FlowPage /> },
       { path: "runs/new", element: <NewRunPage /> },
     ],
   },

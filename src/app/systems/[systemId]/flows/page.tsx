@@ -21,7 +21,8 @@ import {
 
 export function SystemFlowsPage() {
   const { t } = useTranslation();
-  const systemId = decodeURIComponent(useParams().systemId ?? "");
+  const { systemId: encodedSystemId = "", workspaceName } = useParams();
+  const systemId = decodeURIComponent(encodedSystemId);
   const [searchParameters, setSearchParameters] = useSearchParams();
   const { selectedWorkspaceId } = useWorkspaceContext();
   const flowsQuery = useFlowsQuery();
@@ -80,7 +81,14 @@ export function SystemFlowsPage() {
                 <h3>{flow.name}</h3>
                 <p className="muted">{flow.skill}</p>
               </div>
-              <Link className="use-in-run-link" to={APP_PATHS.flow(flow.id)}>
+              <Link
+                className="use-in-run-link"
+                to={
+                  workspaceName
+                    ? APP_PATHS.workspaceFlow(workspaceName, flow.id)
+                    : APP_PATHS.flow(flow.id)
+                }
+              >
                 {t("ui.flow.open")}
               </Link>
             </article>
