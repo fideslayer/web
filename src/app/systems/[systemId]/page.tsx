@@ -3,6 +3,7 @@ import { Alert, Button, Group, Loader, Stack, Text } from "@mantine/core";
 import { APP_PATHS } from "../../paths";
 import { useTranslation } from "../../../i18n";
 import { useSystemQuery } from "../../queries/workspaceData";
+import { SystemRunHistoryCard } from "./SystemRunHistoryCard";
 
 export function SystemPage() {
   const { systemId = "", workspaceName } = useParams();
@@ -93,6 +94,10 @@ export function SystemPage() {
               {t("ui.system.runsTitle")}
             </Link>
           </div>
+          <SystemRunHistoryCard
+            systemId={decodedSystemId}
+            workspaceName={workspaceName}
+          />
           <div className="settings-card settings-link-card">
             <div>
               <h3>{t("ui.systemsOverview.flows")}</h3>
