@@ -1,5 +1,7 @@
 // cspell:disable
 
+import { SYSTEM_ACCESS_TRANSLATIONS } from "./system-access.translation";
+
 export const SYSTEM_SETTINGS_TRANSLATIONS = {
   en: {
     "ui.system.settingsEyebrow": "System settings",
@@ -22,6 +24,7 @@ export const SYSTEM_SETTINGS_TRANSLATIONS = {
       "To confirm, enter the exact System name shown below.",
     "ui.system.deleteConfirmationLabel": "System name",
     "ui.system.deleteError": "The System could not be deleted. Try again.",
+    ...SYSTEM_ACCESS_TRANSLATIONS.en,
   },
   hi: {
     "ui.system.settingsEyebrow": "सिस्टम सेटिंग्स",
@@ -44,6 +47,7 @@ export const SYSTEM_SETTINGS_TRANSLATIONS = {
       "पुष्टि करने के लिए, नीचे दिखाया गया सटीक सिस्टम नाम दर्ज करें।",
     "ui.system.deleteConfirmationLabel": "सिस्टम का नाम",
     "ui.system.deleteError": "सिस्टम हटाया नहीं जा सका। फिर कोशिश करें।",
+    ...SYSTEM_ACCESS_TRANSLATIONS.hi,
   },
   es: {
     "ui.system.settingsEyebrow": "Configuración del sistema",
@@ -68,6 +72,7 @@ export const SYSTEM_SETTINGS_TRANSLATIONS = {
     "ui.system.deleteConfirmationLabel": "Nombre del sistema",
     "ui.system.deleteError":
       "No se pudo eliminar el sistema. Inténtalo de nuevo.",
+    ...SYSTEM_ACCESS_TRANSLATIONS.es,
   },
   he: {
     "ui.system.settingsEyebrow": "הגדרות מערכת",
@@ -89,5 +94,6 @@ export const SYSTEM_SETTINGS_TRANSLATIONS = {
       "לאישור, יש להזין את שם המערכת המדויק שמופיע למטה.",
     "ui.system.deleteConfirmationLabel": "שם המערכת",
     "ui.system.deleteError": "לא ניתן היה למחוק את המערכת. נסו שוב.",
+    ...SYSTEM_ACCESS_TRANSLATIONS.he,
   },
 } as const;

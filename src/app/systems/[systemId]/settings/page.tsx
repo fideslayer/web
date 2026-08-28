@@ -20,6 +20,7 @@ import {
   useSystemQuery,
 } from "../../../queries/workspaceData";
 import { useAppState } from "../../../state";
+import { SystemAccessSettingsCard } from "./SystemAccessSettingsCard";
 import { SystemIdentitySettingsCard } from "./SystemIdentitySettingsCard";
 
 export function SystemSettingsPage() {
@@ -76,6 +77,7 @@ export function SystemSettingsPage() {
         isLoading={systemQuery.isPending}
         system={system}
       />
+      {system ? <SystemAccessSettingsCard systemId={system.id} /> : null}
       <EnvironmentSettings
         flowCreationPath={
           selectedWorkspaceId
