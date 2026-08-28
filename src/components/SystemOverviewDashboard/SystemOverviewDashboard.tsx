@@ -77,10 +77,11 @@ export function SystemOverviewDashboard({
                 manageLabel={t("ui.systemsOverview.manageDisable")}
                 setupAction={setupAction}
                 setupPath={setupPath}
+                // screenshot-policy: nonvisual-navigation-rewire
                 systemSettingsPath={
                   workspaceName
                     ? APP_PATHS.workspaceSystemSettings(workspaceName, card.id)
-                    : APP_PATHS.systemEnvironments(card.id)
+                    : APP_PATHS.systemSettings(card.id)
                 }
                 systemPath={
                   workspaceName

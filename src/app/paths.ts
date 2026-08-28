@@ -36,6 +36,7 @@ const ROUTE_PATTERNS = {
   systemFlows: "systems/:systemId/flows",
   systemReports: "systems/:systemId/reports",
   systemEnvironments: "systems/:systemId/environments",
+  systemSettings: "systems/:systemId/settings",
   systemRuns: "systems/:systemId/runs",
   systemRunHistory: "systems/:systemId/runs/history",
   systemRun: "systems/:systemId/runs/:runId",
@@ -131,6 +132,8 @@ export const APP_PATHS = {
     `/systems/${encodeURIComponent(systemId)}/reports`,
   systemEnvironments: (systemId: string) =>
     `/systems/${encodeURIComponent(systemId)}/environments`,
+  systemSettings: (systemId: string) =>
+    `/systems/${encodeURIComponent(systemId)}/settings`,
   systemRuns: (systemId: string) =>
     `/systems/${encodeURIComponent(systemId)}/runs`,
   systemRunHistory: (systemId: string) =>
