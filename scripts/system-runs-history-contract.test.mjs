@@ -20,3 +20,17 @@ test("System runs expose a scoped dashboard and filterable history route", () =>
   assert.match(router, /path: "runs\/history"/);
   assert.match(router, /SystemRunHistoryPage/);
 });
+
+test("System configuration links use the scoped Settings destination", () => {
+  const systemPage = source("app/systems/[systemId]/page.tsx");
+
+  assert.match(
+    systemPage,
+    /APP_PATHS\.workspaceSystemSettings\(\s*workspaceName,\s*decodedSystemId,?\s*\)/,
+  );
+  assert.match(systemPage, /APP_PATHS\.systemSettings\(decodedSystemId\)/);
+  assert.doesNotMatch(
+    systemPage,
+    /APP_PATHS\.systemEnvironments\(decodedSystemId\)/,
+  );
+});
