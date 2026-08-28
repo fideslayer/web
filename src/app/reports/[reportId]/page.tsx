@@ -1,10 +1,11 @@
 import { Alert, Stack, Text } from "@mantine/core";
 import { useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { FidesButton } from "../../../components/FidesButton/FidesButton";
 import { WorkspaceReportForm } from "../../../components/WorkspaceReportForm/WorkspaceReportForm";
 import { useTranslation } from "../../../i18n";
 import { APP_PATHS } from "../../paths";
+import { systemReportReturnPath } from "../../system-report-navigation";
 import {
   useCreateReportVersionMutation,
   useUpdateWorkspaceReportMutation,
@@ -20,6 +21,7 @@ export function EditReportPage() {
   const createReportVersion = useCreateReportVersionMutation(workspaceId);
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const [searchParameters] = useSearchParams();
   const [versionError, setVersionError] = useState<string | null>(null);
   const [versionCreated, setVersionCreated] = useState(false);
 
@@ -54,6 +56,10 @@ export function EditReportPage() {
     );
 
   const report = reportQuery.data;
+  const returnPath = systemReportReturnPath(
+    searchParameters.get("returnTo"),
+    APP_PATHS.workspaceReports(workspaceName),
+  );
   return (
     <section className="report-editor-page">
       <div className="page-header">
@@ -85,7 +91,7 @@ export function EditReportPage() {
             reportId: report.id,
             report: changes,
           });
-          void navigate(APP_PATHS.workspaceReports(workspaceName));
+          void navigate(returnPath);
         }}
       />
     </section>
