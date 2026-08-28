@@ -57,6 +57,11 @@ test("app router is isolated in an app folder with route modules", () => {
     /path: "environments"/,
     "the System route module should expose environments under the selected System route",
   );
+  assert.match(
+    systemRouter,
+    /path: "settings"/,
+    "the System route module should expose lifecycle settings under the selected System route",
+  );
   assert.doesNotMatch(
     router,
     /path: "environments"/,
@@ -120,6 +125,16 @@ test("environments are managed under their System, not as a global workspace pag
     systemPage,
     /APP_PATHS\.systemEnvironments\(decodedSystemId\)/,
     "System dashboard should link to its own environments",
+  );
+  assert.match(
+    paths,
+    /systemSettings: \(systemId: string\) =>\s*`\/systems\/\$\{encodeURIComponent\(systemId\)\}\/settings`/,
+    "app paths should build a System-owned settings path",
+  );
+  assert.match(
+    routeScreenshots,
+    /path: "\/systems\/demo-system\/settings"/,
+    "route screenshots should exercise the direct System settings URL",
   );
   assert.match(
     routeScreenshots,
