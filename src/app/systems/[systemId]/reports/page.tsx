@@ -8,7 +8,12 @@ import {
   Text,
   Title,
 } from "@mantine/core";
-import { Link, useParams, useSearchParams } from "react-router-dom";
+import {
+  Link,
+  useLocation,
+  useParams,
+  useSearchParams,
+} from "react-router-dom";
 import { useWorkspaceContext } from "../../../../auth/workspace-context";
 import { useTranslation } from "../../../../i18n";
 import { APP_PATHS } from "../../../paths";
@@ -20,11 +25,11 @@ import {
   reportCatalogSearchFromSearchParameters,
   serializeReportCatalogSearch,
 } from "./reportCatalogSearch";
-import { systemReportPath } from "../../../system-report-navigation";
-
+import { SystemReportEditLink } from "./SystemReportEditLink";
 export function SystemReportsPage() {
   const { t } = useTranslation();
   const { systemId = "", workspaceName } = useParams();
+  const location = useLocation();
   const decodedSystemId = decodeURIComponent(systemId);
   const [searchParameters, setSearchParameters] = useSearchParams();
   const { selectedWorkspaceId, workspaces } = useWorkspaceContext();
@@ -101,14 +106,12 @@ export function SystemReportsPage() {
                       t("ui.workspaceReports.noDescription")}
                   </Text>
                   <Group gap="xs">
-                    <Button
-                      component={Link}
-                      size="compact-sm"
-                      to={systemReportPath(workspaceName, report.id)}
-                      variant="outline"
-                    >
-                      {t("ui.workspaceReports.edit")}
-                    </Button>
+                    <SystemReportEditLink
+                      label={t("ui.workspaceReports.edit")}
+                      reportId={report.id}
+                      returnTo={`${location.pathname}${location.search}`}
+                      workspaceName={workspaceName}
+                    />
                     {workspaceId ? (
                       <Button
                         component={Link}

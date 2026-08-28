@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { systemReportPath } from "./system-report-navigation";
+import {
+  systemReportPath,
+  systemReportReturnPath,
+} from "./system-report-navigation";
 
 describe("systemReportPath", () => {
   it("keeps report editing inside the current workspace route", () => {
@@ -10,5 +13,37 @@ describe("systemReportPath", () => {
 
   it("uses the global report route outside a workspace URL", () => {
     expect(systemReportPath(undefined, "report-1")).toBe("/reports/report-1");
+  });
+
+  it("preserves the System catalog path and search when opening an editor", () => {
+    expect(
+      systemReportPath(
+        "quality-team",
+        "report-1",
+        "/workspace/quality-team/systems/system-1/reports?query=release",
+      ),
+    ).toBe(
+      "/quality-team/reports/report-1?returnTo=%2Fworkspace%2Fquality-team%2Fsystems%2Fsystem-1%2Freports%3Fquery%3Drelease",
+    );
+  });
+});
+
+describe("systemReportReturnPath", () => {
+  it("returns to the originating System report catalog", () => {
+    expect(
+      systemReportReturnPath(
+        "/workspace/quality-team/systems/system-1/reports?query=release",
+        "/quality-team/reports",
+      ),
+    ).toBe("/workspace/quality-team/systems/system-1/reports?query=release");
+  });
+
+  it("falls back for a missing or unsafe return path", () => {
+    expect(systemReportReturnPath(null, "/quality-team/reports")).toBe(
+      "/quality-team/reports",
+    );
+    expect(
+      systemReportReturnPath("https://example.com", "/quality-team/reports"),
+    ).toBe("/quality-team/reports");
   });
 });
