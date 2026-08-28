@@ -23,6 +23,10 @@ export function systemNavigationPaths(
         activeSystemId,
       ),
       runsPath: APP_PATHS.workspaceSystemRuns(workspaceName, activeSystemId),
+      settingsPath: APP_PATHS.workspaceSystemSettings(
+        workspaceName,
+        activeSystemId,
+      ),
     };
   }
 
@@ -33,5 +37,6 @@ export function systemNavigationPaths(
     overviewPath: APP_PATHS.system(activeSystemId),
     reportsPath: APP_PATHS.systemReports(activeSystemId),
     runsPath: APP_PATHS.systemRuns(activeSystemId),
+    settingsPath: APP_PATHS.systemSettings(activeSystemId),
   };
 }

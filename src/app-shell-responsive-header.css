@@ -14,7 +14,7 @@
   margin-inline-start: 0;
 }
 
-@media (max-width: 55rem) {
+@media (max-width: 95rem) {
   .primary-nav {
     flex-wrap: wrap;
     overflow-x: visible;

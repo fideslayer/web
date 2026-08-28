@@ -105,6 +105,8 @@ function AppShell() {
             reportsLabel={t("ui.system.reportsTitle")}
             reportsPath={systemNavigation.reportsPath}
             runsPath={systemNavigation.runsPath}
+            settingsLabel={t("ui.system.configuration")}
+            settingsPath={systemNavigation.settingsPath}
             systemFlowsLabel={t("app.layout.systemFlows")}
             systemRunsLabel={t("app.layout.systemRuns")}
           />
