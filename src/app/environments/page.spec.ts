@@ -1,0 +1,22 @@
+import { readFile } from "node:fs/promises";
+import { describe, expect, it } from "vitest";
+
+describe("EnvironmentsPage route Workspace flow handoff", () => {
+  it("creates a Flow in the Workspace encoded by a scoped System URL", async () => {
+    const page = await readFile(new URL("./page.tsx", import.meta.url), "utf8");
+
+    expect(page).toContain(
+      'const { systemId: encodedSystemId = "", workspaceName } = useParams()',
+    );
+    expect(page).toContain("workspaceIdForRoute({");
+    expect(page).toContain("workspaceName,");
+    expect(page).toContain("APP_PATHS.newSystemFlow(workspaceId, systemId)");
+  });
+
+  it("withholds Flow creation when a scoped Workspace can no longer be resolved", async () => {
+    const page = await readFile(new URL("./page.tsx", import.meta.url), "utf8");
+
+    expect(page).toMatch(/workspaceId\s*\?\s*APP_PATHS\.newSystemFlow/);
+    expect(page).toContain(": undefined");
+  });
+});

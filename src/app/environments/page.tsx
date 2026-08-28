@@ -6,13 +6,20 @@ import { useTranslation } from "../../i18n";
 import { useWorkspaceContext } from "../../auth/workspace-context";
 import { APP_PATHS } from "../paths";
 import { useSystemQuery } from "../queries/workspaceData";
+import { workspaceIdForRoute } from "../route-workspace";
 
 export function EnvironmentsPage() {
   const { t } = useTranslation();
-  const systemId = decodeURIComponent(useParams().systemId ?? "");
+  const { systemId: encodedSystemId = "", workspaceName } = useParams();
+  const systemId = decodeURIComponent(encodedSystemId);
   const systemQuery = useSystemQuery(systemId);
   const systemName = systemQuery.data?.name ?? systemId;
-  const { selectedWorkspaceId } = useWorkspaceContext();
+  const { selectedWorkspaceId, workspaces } = useWorkspaceContext();
+  const workspaceId = workspaceIdForRoute({
+    selectedWorkspaceId,
+    workspaceName,
+    workspaces,
+  });
   return (
     <section className="settings-page" aria-labelledby="environments-title">
       <div className="page-header">
@@ -23,8 +30,8 @@ export function EnvironmentsPage() {
       <SystemRunModelMap />
       <EnvironmentSettings
         flowCreationPath={
-          selectedWorkspaceId
-            ? APP_PATHS.newSystemFlow(selectedWorkspaceId, systemId)
+          workspaceId
+            ? APP_PATHS.newSystemFlow(workspaceId, systemId)
             : undefined
         }
         systemId={systemId}
