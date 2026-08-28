@@ -43,7 +43,7 @@ export function FlowReportSelector({
         onChange={onChange}
       />
       {!isLoading && reports.length === 0 ? (
-        <Text c="dimmed" mt="xs" size="sm">
+        <Text c="var(--mantine-color-text)" mt="xs" size="sm">
           {t("ui.flow.reportsEmpty")}
         </Text>
       ) : null}

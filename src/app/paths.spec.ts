@@ -28,6 +28,9 @@ describe("APP_PATHS", () => {
     expect(APP_PATHS.workspaceNewRun("acme & co")).toBe(
       "/acme%20%26%20co/runs/new",
     );
+    expect(APP_PATHS.workspaceFlow("acme & co", "flow/1")).toBe(
+      "/acme%20%26%20co/flows/flow%2F1",
+    );
   });
   it("does not expose unregistered detail routes", () => {
     expect("systemFlow" in APP_PATHS).toBe(false);
