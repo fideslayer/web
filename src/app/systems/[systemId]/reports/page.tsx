@@ -12,6 +12,7 @@ import { Link, useParams, useSearchParams } from "react-router-dom";
 import { useWorkspaceContext } from "../../../../auth/workspace-context";
 import { useTranslation } from "../../../../i18n";
 import { APP_PATHS } from "../../../paths";
+import { workspaceIdForRoute } from "../../../route-workspace";
 import { useSystemReportsQuery } from "../../../queries/flowsAndRuns";
 import { ReportCatalogSearchControls } from "./ReportCatalogSearchControls";
 import {
@@ -22,15 +23,21 @@ import {
 
 export function SystemReportsPage() {
   const { t } = useTranslation();
-  const decodedSystemId = decodeURIComponent(useParams().systemId ?? "");
+  const { systemId = "", workspaceName } = useParams();
+  const decodedSystemId = decodeURIComponent(systemId);
   const [searchParameters, setSearchParameters] = useSearchParams();
-  const { selectedWorkspaceId } = useWorkspaceContext();
+  const { selectedWorkspaceId, workspaces } = useWorkspaceContext();
+  const workspaceId = workspaceIdForRoute({
+    selectedWorkspaceId,
+    workspaceName,
+    workspaces,
+  });
   const reportsQuery = useSystemReportsQuery(decodedSystemId);
   const reports = reportsQuery.data ?? [];
   const query = reportCatalogSearchFromSearchParameters(searchParameters);
   const filteredReports = filterSystemReports(reports, query);
-  const newFlowPath = selectedWorkspaceId
-    ? APP_PATHS.newSystemFlow(selectedWorkspaceId, decodedSystemId)
+  const newFlowPath = workspaceId
+    ? APP_PATHS.newSystemFlow(workspaceId, decodedSystemId)
     : null;
 
   return (
@@ -92,12 +99,12 @@ export function SystemReportsPage() {
                     {report.description ||
                       t("ui.workspaceReports.noDescription")}
                   </Text>
-                  {selectedWorkspaceId ? (
+                  {workspaceId ? (
                     <Button
                       component={Link}
                       size="compact-sm"
                       to={APP_PATHS.newSystemFlowWithReport(
-                        selectedWorkspaceId,
+                        workspaceId,
                         decodedSystemId,
                         report.id,
                       )}
