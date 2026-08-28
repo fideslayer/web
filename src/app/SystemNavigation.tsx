@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 
 type SystemNavigationProps = {
   environmentsLabel: string;
@@ -35,27 +35,27 @@ export function SystemNavigation({
 }: SystemNavigationProps) {
   return (
     <div className="primary-nav">
-      <Link className="settings-link" to={overviewPath}>
+      <NavLink className="settings-link" end to={overviewPath}>
         {overviewLabel}
-      </Link>
-      <Link className="settings-link" to={settingsPath}>
+      </NavLink>
+      <NavLink className="settings-link" end to={settingsPath}>
         {settingsLabel}
-      </Link>
-      <Link className="settings-link" to={environmentsPath}>
+      </NavLink>
+      <NavLink className="settings-link" end to={environmentsPath}>
         {environmentsLabel}
-      </Link>
-      <Link className="settings-link" to={flowsPath}>
+      </NavLink>
+      <NavLink className="settings-link" end to={flowsPath}>
         {systemFlowsLabel}
-      </Link>
-      <Link className="settings-link" to={reportsPath}>
+      </NavLink>
+      <NavLink className="settings-link" end to={reportsPath}>
         {reportsLabel}
-      </Link>
-      <Link className="settings-link" to={runsPath}>
+      </NavLink>
+      <NavLink className="settings-link" end to={runsPath}>
         {systemRunsLabel}
-      </Link>
-      <Link className="settings-link" to={historyPath}>
+      </NavLink>
+      <NavLink className="settings-link" end to={historyPath}>
         {historyLabel}
-      </Link>
+      </NavLink>
     </div>
   );
 }
