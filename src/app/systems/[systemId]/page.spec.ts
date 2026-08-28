@@ -27,4 +27,30 @@ describe("SystemPage resource states", () => {
     expect(page).toContain("APP_PATHS.workspaceSystemEnvironments(");
     expect(page).toContain("APP_PATHS.systemEnvironments(decodedSystemId)");
   });
+
+  it("keeps System access management with the scoped Settings resource", async () => {
+    const settingsPage = await readFile(
+      new URL("./settings/page.tsx", import.meta.url),
+      "utf8",
+    );
+    const accessCard = await readFile(
+      new URL("./settings/SystemAccessSettingsCard.tsx", import.meta.url),
+      "utf8",
+    );
+
+    const accessFeedback = await readFile(
+      new URL("./settings/SystemAccessFeedback.tsx", import.meta.url),
+      "utf8",
+    );
+
+    expect(settingsPage).toContain(
+      "<SystemAccessSettingsCard systemId={system.id} />",
+    );
+    expect(accessCard).toContain("useSystemMembersQuery(systemId)");
+    expect(accessCard).toContain("useUpsertSystemMemberMutation(systemId)");
+    expect(accessCard).toContain("useRemoveSystemMemberMutation(systemId)");
+    expect(accessCard).toContain('t("ui.system.accessTitle")');
+    expect(accessFeedback).toContain('role="status"');
+    expect(accessFeedback).toContain('role="alert"');
+  });
 });
