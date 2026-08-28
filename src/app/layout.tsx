@@ -9,12 +9,12 @@ import {
 import { useTranslation } from "../i18n";
 import { useWorkspaceContext } from "../auth/workspace-context";
 import { workspaceUrlSegment } from "../auth/workspace-url";
-
 import { AppStateProvider, useAppState } from "./state";
 import { APP_PATHS } from "./paths";
 import { NavbarBreadcrumbs } from "./NavbarBreadcrumbs";
 import { NavbarControls } from "./NavbarControls";
 import { WorkspaceUrlSynchronizer } from "./WorkspaceUrlSynchronizer";
+import { SystemNavigation } from "./SystemNavigation";
 export function AppLayout() {
   return (
     <AppStateProvider>
@@ -61,13 +61,27 @@ function AppShell() {
   const workspaceName =
     workspaceSystemMatch?.params.workspaceName ??
     (selectedWorkspace ? workspaceUrlSegment(selectedWorkspace.name) : null);
-
   const isAssistantPage = Boolean(useMatch(APP_PATHS.assistant));
   const agentRuntimeAvailable = useAppSelector(selectAgentRuntimeAvailable);
   const tokenError = useAppSelector(selectAgentNeedsAttention);
   const isFullWidthLayout =
     isAssistantPage || (!agentRuntimeAvailable && !tokenError);
   const { t } = useTranslation();
+  const systemFlowsPath = activeSystemId
+    ? workspaceName
+      ? APP_PATHS.workspaceSystemFlows(workspaceName, activeSystemId)
+      : APP_PATHS.systemFlows(activeSystemId)
+    : null;
+  const systemReportsPath = activeSystemId
+    ? workspaceName
+      ? APP_PATHS.workspaceSystemReports(workspaceName, activeSystemId)
+      : APP_PATHS.systemReports(activeSystemId)
+    : null;
+  const systemRunsPath = activeSystemId
+    ? workspaceName
+      ? APP_PATHS.workspaceSystemRuns(workspaceName, activeSystemId)
+      : APP_PATHS.systemRuns(activeSystemId)
+    : null;
 
   return (
     <div className={`layout ${isFullWidthLayout ? "layout--full-width" : ""}`}>
@@ -92,38 +106,18 @@ function AppShell() {
           </span>
         </Link>
         <NavbarBreadcrumbs activeSystemId={activeSystemId} />
-        <div className="primary-nav">
-          {activeSystemId ? (
-            <>
-              <Link
-                to={
-                  workspaceName
-                    ? APP_PATHS.workspaceSystemFlows(
-                        workspaceName,
-                        activeSystemId,
-                      )
-                    : APP_PATHS.systemFlows(activeSystemId)
-                }
-                className="settings-link"
-              >
-                {t("app.layout.systemFlows")}
-              </Link>
-              <Link
-                to={
-                  workspaceName
-                    ? APP_PATHS.workspaceSystemRuns(
-                        workspaceName,
-                        activeSystemId,
-                      )
-                    : APP_PATHS.systemRuns(activeSystemId)
-                }
-                className="settings-link"
-              >
-                {t("app.layout.systemRuns")}
-              </Link>
-            </>
-          ) : null}
-        </div>
+        {systemFlowsPath && systemReportsPath && systemRunsPath ? (
+          <SystemNavigation
+            flowsPath={systemFlowsPath}
+            reportsLabel={t("ui.system.reportsTitle")}
+            reportsPath={systemReportsPath}
+            runsPath={systemRunsPath}
+            systemFlowsLabel={t("app.layout.systemFlows")}
+            systemRunsLabel={t("app.layout.systemRuns")}
+          />
+        ) : (
+          <div className="primary-nav" />
+        )}
         <NavbarControls
           activeSystemId={activeSystemId}
           decideWorkspaceImport={decideWorkspaceImport}
