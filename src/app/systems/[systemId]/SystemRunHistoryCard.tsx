@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import { APP_PATHS } from "../../../paths";
-import { useTranslation } from "../../../../i18n";
+import { APP_PATHS } from "../../paths";
+import { useTranslation } from "../../../i18n";
 
 type SystemRunHistoryCardProps = {
   systemId: string;
