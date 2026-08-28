@@ -8,7 +8,7 @@ import {
   useRunsQuery,
   useStartRunMutation,
 } from "../../../queries/flowsAndRuns";
-import { systemRunDetailPath } from "./runNavigation";
+import { systemFlowPath, systemRunDetailPath } from "./runNavigation";
 
 export function SystemRunsPage() {
   const { systemId = "", workspaceName } = useParams();
@@ -64,6 +64,7 @@ export function SystemRunsPage() {
       {!isLoading && !isError ? (
         <ChangeCoverageBoard
           flows={flows}
+          flowPath={(flowId) => systemFlowPath(workspaceName, flowId)}
           runs={runs}
           onOpenRun={(runId) => {
             void navigate(

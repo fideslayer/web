@@ -27,4 +27,12 @@ describe("SystemRunsPage resource states", () => {
       "systemRunDetailPath(workspaceName, decodedSystemId, run.id)",
     );
   });
+
+  it("preserves the workspace URL when opening a Flow from coverage", async () => {
+    const page = await readFile(new URL("page.tsx", import.meta.url), "utf8");
+
+    expect(page).toContain(
+      "flowPath={(flowId) => systemFlowPath(workspaceName, flowId)}",
+    );
+  });
 });
