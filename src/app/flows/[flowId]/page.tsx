@@ -95,7 +95,7 @@ export function FlowPage() {
       >
         <Stack>
           <FlowEditorFields
-            isLoading={systemReportsQuery.isLoading}
+            isLoadingReports={systemReportsQuery.isLoading}
             name={name}
             onChangeName={(nextName) => {
               setName(nextName);
