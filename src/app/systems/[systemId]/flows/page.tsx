@@ -14,6 +14,7 @@ import { workspaceIdForRoute } from "../../../route-workspace";
 import { useFlowsQuery } from "../../../queries/flowsAndRuns";
 import { useTranslation } from "../../../../i18n";
 import { FlowCatalogSearchControls } from "./FlowCatalogSearchControls";
+import { FlowCatalogRunActions } from "./FlowCatalogRunActions";
 import {
   filterSystemFlows,
   flowCatalogSearchFromSearchParameters,
@@ -72,6 +73,7 @@ export function SystemFlowsPage() {
           </Stack>
         </Alert>
       ) : null}
+
       {!flowsQuery.isPending && !flowsQuery.isError ? (
         <FlowCatalogSearchControls
           hasFlows={flows.length > 0}
@@ -91,16 +93,11 @@ export function SystemFlowsPage() {
                 <h3>{flow.name}</h3>
                 <p className="muted">{flow.skill}</p>
               </div>
-              <Link
-                className="use-in-run-link"
-                to={
-                  workspaceName
-                    ? APP_PATHS.workspaceFlow(workspaceName, flow.id)
-                    : APP_PATHS.flow(flow.id)
-                }
-              >
-                {t("ui.flow.open")}
-              </Link>
+              <FlowCatalogRunActions
+                flowId={flow.id}
+                systemId={systemId}
+                workspaceName={workspaceName}
+              />
             </article>
           ))
         : null}
