@@ -61,6 +61,10 @@ const routes = [
     output: "src/app/reports/screenshots/workspace-scoped.png",
   },
   {
+    path: "/development/reports/report-checkout?returnTo=%2Fworkspace%2Fdevelopment%2Fsystems%2Fdemo-system%2Freports%3Fquery%3Dcheckout",
+    output: "src/app/reports/[reportId]/screenshots/system-return.png",
+  },
+  {
     path: "/runs/run-demo",
     output: "src/app/runs/[runId]/screenshots/default.png",
   },
@@ -281,6 +285,11 @@ async function startMockServer() {
     else if (path === "/workspaces") body = fixtures.workspaces;
     else if (path.match(/^\/workspaces\/[^/]+\/memberships$/))
       body = fixtures.workspaceMemberships;
+    else if (path.match(/^\/workspaces\/[^/]+\/reports\/[^/]+$/))
+      body =
+        fixtures.workspaceReports.find(
+          (report) => report.id === path.split("/").at(-1),
+        ) ?? {};
     else if (path.match(/^\/workspaces\/[^/]+\/reports$/))
       body = fixtures.workspaceReports;
     else if (path === "/validations") body = fixtures.validations;

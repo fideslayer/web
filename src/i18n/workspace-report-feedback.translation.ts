@@ -1,5 +1,6 @@
 export const WORKSPACE_REPORT_FEEDBACK_TRANSLATIONS = {
   en: {
+    "ui.workspaceReports.backToReports": "Back to reports",
     "ui.workspaceReports.cancel": "Cancel",
     "ui.workspaceReports.confirmDelete": "Delete report",
     "ui.workspaceReports.deleteConfirmation":
@@ -17,6 +18,7 @@ export const WORKSPACE_REPORT_FEEDBACK_TRANSLATIONS = {
     "ui.workspaceReports.clearSearch": "Clear search",
   },
   hi: {
+    "ui.workspaceReports.backToReports": "रिपोर्ट पर वापस जाएं",
     "ui.workspaceReports.cancel": "रद्द करें",
     "ui.workspaceReports.confirmDelete": "रिपोर्ट मिटाएं",
     "ui.workspaceReports.deleteConfirmation":
@@ -34,6 +36,7 @@ export const WORKSPACE_REPORT_FEEDBACK_TRANSLATIONS = {
     "ui.workspaceReports.clearSearch": "खोज साफ़ करें",
   },
   es: {
+    "ui.workspaceReports.backToReports": "Volver a los informes",
     "ui.workspaceReports.cancel": "Cancelar",
     "ui.workspaceReports.confirmDelete": "Eliminar informe",
     "ui.workspaceReports.deleteConfirmation":
@@ -52,6 +55,7 @@ export const WORKSPACE_REPORT_FEEDBACK_TRANSLATIONS = {
     "ui.workspaceReports.clearSearch": "Borrar búsqueda",
   },
   he: {
+    "ui.workspaceReports.backToReports": "חזרה לדוחות",
     "ui.workspaceReports.cancel": "ביטול",
     "ui.workspaceReports.confirmDelete": "מחיקת דוח",
     "ui.workspaceReports.deleteConfirmation":
