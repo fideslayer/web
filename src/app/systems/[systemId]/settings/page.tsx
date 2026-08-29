@@ -15,6 +15,7 @@ import "../../../../components/SettingsPage/settings-page.css";
 import { SystemRunModelMap } from "../../../../components/SystemRunModel/SystemRunModelMap";
 import { useTranslation } from "../../../../i18n";
 import { APP_PATHS } from "../../../paths";
+import { workspaceIdForRoute } from "../../../route-workspace";
 import {
   useDeleteSystemMutation,
   useSystemQuery,
@@ -25,10 +26,15 @@ import { SystemIdentitySettingsCard } from "./SystemIdentitySettingsCard";
 
 export function SystemSettingsPage() {
   const { t } = useTranslation();
-  const { selectedWorkspaceId } = useWorkspaceContext();
+  const { selectedWorkspaceId, workspaces } = useWorkspaceContext();
   const { setSelectedSystemId } = useAppState();
   const { systemId: encodedSystemId, workspaceName } = useParams();
   const systemId = decodeURIComponent(encodedSystemId ?? "");
+  const workspaceId = workspaceIdForRoute({
+    selectedWorkspaceId,
+    workspaceName,
+    workspaces,
+  });
   const systemQuery = useSystemQuery(systemId);
   const deleteSystem = useDeleteSystemMutation();
   const [confirmationOpen, setConfirmationOpen] = useState(false);
@@ -80,8 +86,8 @@ export function SystemSettingsPage() {
       {system ? <SystemAccessSettingsCard systemId={system.id} /> : null}
       <EnvironmentSettings
         flowCreationPath={
-          selectedWorkspaceId
-            ? APP_PATHS.newSystemFlow(selectedWorkspaceId, systemId)
+          workspaceId
+            ? APP_PATHS.newSystemFlow(workspaceId, systemId)
             : undefined
         }
         systemId={systemId}
