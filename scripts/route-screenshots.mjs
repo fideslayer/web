@@ -118,6 +118,10 @@ const routes = [
     output: "src/app/systems/[systemId]/runs/history/screenshots/default.png",
   },
   {
+    path: "/workspace/development/systems/empty-system/runs/history",
+    output: "src/app/systems/[systemId]/runs/history/screenshots/empty.png",
+  },
+  {
     path: "/release-review",
     output: "src/app/release-review/screenshots/default.png",
   },
