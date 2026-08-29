@@ -8,7 +8,7 @@ const source = (path) => readFileSync(join(root, "src", path), "utf8");
 
 test("System Flows has recoverable loading, failure, and empty feedback", () => {
   const page = source("app/systems/[systemId]/flows/page.tsx");
-  const translations = source("i18n/additional/system.translation.ts");
+  const translations = source("i18n/additional/system-flow.translation.ts");
   const controls = source(
     "app/systems/[systemId]/flows/FlowCatalogSearchControls.tsx",
   );

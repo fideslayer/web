@@ -1,0 +1,67 @@
+import { Alert, Button, Group, Stack } from "@mantine/core";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useTranslation } from "../../../../i18n";
+import { APP_PATHS } from "../../../paths";
+import { useStartRunMutation } from "../../../queries/flowsAndRuns";
+import { systemRunDetailPath } from "../runs/runNavigation";
+
+type FlowCatalogRunActionsProperties = {
+  flowId: string;
+  systemId: string;
+  workspaceName: string | undefined;
+};
+
+export function FlowCatalogRunActions({
+  flowId,
+  systemId,
+  workspaceName,
+}: FlowCatalogRunActionsProperties) {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const startRunMutation = useStartRunMutation();
+  const [startRunError, setStartRunError] = useState<string | null>(null);
+  const flowPath = workspaceName
+    ? APP_PATHS.workspaceFlow(workspaceName, flowId)
+    : APP_PATHS.flow(flowId);
+
+  async function startRun() {
+    setStartRunError(null);
+    try {
+      const run = await startRunMutation.mutateAsync({ flowId });
+      void navigate(systemRunDetailPath(workspaceName, systemId, run.id));
+    } catch (error_) {
+      setStartRunError(
+        error_ instanceof Error ? error_.message : String(error_),
+      );
+    }
+  }
+
+  return (
+    <Stack align="flex-end" gap="xs">
+      <Group gap="xs">
+        <Link className="use-in-run-link" to={flowPath}>
+          {t("ui.flow.open")}
+        </Link>
+        <Button
+          loading={startRunMutation.isPending}
+          onClick={() => {
+            void startRun();
+          }}
+          size="compact-sm"
+        >
+          {t("ui.coverage.start")}
+        </Button>
+      </Group>
+      {startRunError ? (
+        <Alert
+          color="red"
+          role="alert"
+          title={t("ui.system.flowsStartRunFailed")}
+        >
+          {startRunError}
+        </Alert>
+      ) : null}
+    </Stack>
+  );
+}

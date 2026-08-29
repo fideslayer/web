@@ -1,6 +1,7 @@
 // cspell:disable
 
 import { SYSTEM_REPORTS_TRANSLATIONS } from "./system-reports.translation";
+import { SYSTEM_FLOW_TRANSLATIONS } from "./system-flow.translation";
 import { SYSTEM_NAVIGATION_TRANSLATIONS } from "./system-navigation.translation";
 import { SYSTEM_RESOURCE_STATE_TRANSLATIONS } from "./system-resource-state.translation";
 import { SYSTEM_SETTINGS_TRANSLATIONS } from "./system-settings.translation";
@@ -29,16 +30,7 @@ export const SYSTEM_TRANSLATIONS = {
     "ui.system.configureFlow": "Configure a Flow",
     "ui.system.view": "View System",
     ...SYSTEM_REPORTS_TRANSLATIONS.en,
-    "ui.system.flowsLoading": "Loading Flows…",
-    "ui.system.flowsLoadFailed": "Flows could not be loaded",
-    "ui.system.flowsLoadFailedDescription":
-      "Check your connection and try again. Your saved Flows have not changed.",
-    "ui.system.flowsRetry": "Try again",
-    "ui.system.flowsEmpty": "No Flows are configured for this System yet.",
-    "ui.system.flowsSearch": "Search Flows",
-    "ui.system.flowsSearchPlaceholder": "Search by name or instructions",
-    "ui.system.flowsSearchEmpty": "No Flows match this search.",
-    "ui.system.flowsClearSearch": "Clear search",
+    ...SYSTEM_FLOW_TRANSLATIONS.en,
   },
   hi: {
     "ui.system.pageEyebrow": "प्रणाली",
@@ -63,17 +55,7 @@ export const SYSTEM_TRANSLATIONS = {
     "ui.system.configureFlow": "प्रवाह कॉन्फ़िगर करें",
     "ui.system.view": "सिस्टम देखें",
     ...SYSTEM_REPORTS_TRANSLATIONS.hi,
-    "ui.system.flowsLoading": "प्रवाह लोड हो रहे हैं…",
-    "ui.system.flowsLoadFailed": "प्रवाह लोड नहीं हो सके",
-    "ui.system.flowsLoadFailedDescription":
-      "अपना कनेक्शन जाँचें और फिर कोशिश करें। आपके सहेजे गए प्रवाह नहीं बदले हैं।",
-    "ui.system.flowsRetry": "फिर कोशिश करें",
-    "ui.system.flowsEmpty":
-      "इस सिस्टम के लिए अभी कोई प्रवाह कॉन्फ़िगर नहीं है।",
-    "ui.system.flowsSearch": "प्रवाह खोजें",
-    "ui.system.flowsSearchPlaceholder": "नाम या निर्देशों से खोजें",
-    "ui.system.flowsSearchEmpty": "इस खोज से कोई प्रवाह मेल नहीं खाता।",
-    "ui.system.flowsClearSearch": "खोज साफ़ करें",
+    ...SYSTEM_FLOW_TRANSLATIONS.hi,
   },
   es: {
     "ui.system.pageEyebrow": "Sistema",
@@ -98,18 +80,7 @@ export const SYSTEM_TRANSLATIONS = {
     "ui.system.configureFlow": "Configurar un flujo",
     "ui.system.view": "Ver sistema",
     ...SYSTEM_REPORTS_TRANSLATIONS.es,
-    "ui.system.flowsLoading": "Cargando flujos…",
-    "ui.system.flowsLoadFailed": "No se pudieron cargar los flujos",
-    "ui.system.flowsLoadFailedDescription":
-      "Comprueba tu conexión e inténtalo de nuevo. Tus flujos guardados no han cambiado.",
-    "ui.system.flowsRetry": "Intentar de nuevo",
-    "ui.system.flowsEmpty":
-      "Todavía no hay flujos configurados para este sistema.",
-    "ui.system.flowsSearch": "Buscar flujos",
-    "ui.system.flowsSearchPlaceholder": "Buscar por nombre o instrucciones",
-    "ui.system.flowsSearchEmpty":
-      "No hay flujos que coincidan con esta búsqueda.",
-    "ui.system.flowsClearSearch": "Borrar búsqueda",
+    ...SYSTEM_FLOW_TRANSLATIONS.es,
   },
   he: {
     "ui.system.pageEyebrow": "מערכת",
@@ -132,16 +103,7 @@ export const SYSTEM_TRANSLATIONS = {
     "ui.system.configureFlow": "הגדרת זרימה",
     "ui.system.view": "הצגת מערכת",
     ...SYSTEM_REPORTS_TRANSLATIONS.he,
-    "ui.system.flowsLoading": "טוען זרימות…",
-    "ui.system.flowsLoadFailed": "לא ניתן היה לטעון את הזרימות",
-    "ui.system.flowsLoadFailedDescription":
-      "יש לבדוק את החיבור ולנסות שוב. הזרימות השמורות לא השתנו.",
-    "ui.system.flowsRetry": "ניסיון חוזר",
-    "ui.system.flowsEmpty": "עדיין לא הוגדרו זרימות עבור מערכת זו.",
-    "ui.system.flowsSearch": "חיפוש זרימות",
-    "ui.system.flowsSearchPlaceholder": "חיפוש לפי שם או הוראות",
-    "ui.system.flowsSearchEmpty": "אין זרימות התואמות לחיפוש הזה.",
-    "ui.system.flowsClearSearch": "ניקוי החיפוש",
+    ...SYSTEM_FLOW_TRANSLATIONS.he,
   },
 } as const;
 
