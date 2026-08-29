@@ -11,6 +11,7 @@ import {
   useStartRunMutation,
 } from "../../../queries/flowsAndRuns";
 import { systemFlowPath, systemRunDetailPath } from "./runNavigation";
+import { SystemRunFlowCreationAction } from "./SystemRunFlowCreationAction";
 
 export function SystemRunsPage() {
   const { systemId = "", workspaceName } = useParams();
@@ -78,11 +79,7 @@ export function SystemRunsPage() {
           flowPath={(flowId) => systemFlowPath(workspaceName, flowId)}
           runs={runs}
           emptyAction={
-            newFlowPath ? (
-              <Button component={Link} to={newFlowPath}>
-                {t("ui.flow.new")}
-              </Button>
-            ) : null
+            <SystemRunFlowCreationAction newFlowPath={newFlowPath} />
           }
           onOpenRun={(runId) => {
             void navigate(
