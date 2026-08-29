@@ -40,4 +40,32 @@ describe("System Flow catalog", () => {
     expect(actions).toContain('role="alert"');
     expect(actions).toContain('t("ui.system.flowsStartRunFailed")');
   });
+
+  it("shows selected Report rules and preserves the catalog return route", async () => {
+    const page = await readFile(new URL("page.tsx", import.meta.url), "utf8");
+    const rules = await readFile(
+      new URL("FlowCatalogReportRules.tsx", import.meta.url),
+      "utf8",
+    );
+
+    expect(page).toContain("useSystemReportsQuery(systemId)");
+    expect(page).toContain("<FlowCatalogReportRules");
+    expect(page).toContain(
+      "returnTo={`${location.pathname}${location.search}`}",
+    );
+    expect(rules).toContain(
+      "systemReportPath(workspaceName, report.id, returnTo)",
+    );
+    expect(rules).toContain('t("ui.system.flowReportRules"');
+  });
+
+  it("explains when a Flow has no selected Report rules", async () => {
+    const rules = await readFile(
+      new URL("FlowCatalogReportRules.tsx", import.meta.url),
+      "utf8",
+    );
+
+    expect(rules).toContain("selectedReports.length === 0");
+    expect(rules).toContain('t("ui.system.flowReportRulesEmpty")');
+  });
 });

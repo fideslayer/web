@@ -11,6 +11,8 @@ export const SYSTEM_FLOW_TRANSLATIONS = {
     "ui.system.flowsSearchEmpty": "No Flows match this search.",
     "ui.system.flowsClearSearch": "Clear search",
     "ui.system.flowsStartRunFailed": "Run could not be started",
+    "ui.system.flowReportRules": "Report rules ({count})",
+    "ui.system.flowReportRulesEmpty": "No report rules selected.",
   },
   hi: {
     "ui.system.flowsLoading": "प्रवाह लोड हो रहे हैं…",
@@ -25,6 +27,8 @@ export const SYSTEM_FLOW_TRANSLATIONS = {
     "ui.system.flowsSearchEmpty": "इस खोज से कोई प्रवाह मेल नहीं खाता।",
     "ui.system.flowsClearSearch": "खोज साफ़ करें",
     "ui.system.flowsStartRunFailed": "रन शुरू नहीं हो सका",
+    "ui.system.flowReportRules": "रिपोर्ट नियम ({count})",
+    "ui.system.flowReportRulesEmpty": "कोई रिपोर्ट नियम चयनित नहीं है।",
   },
   es: {
     "ui.system.flowsLoading": "Cargando flujos…",
@@ -40,6 +44,8 @@ export const SYSTEM_FLOW_TRANSLATIONS = {
       "No hay flujos que coincidan con esta búsqueda.",
     "ui.system.flowsClearSearch": "Borrar búsqueda",
     "ui.system.flowsStartRunFailed": "No se pudo iniciar la ejecución",
+    "ui.system.flowReportRules": "Reglas de informes ({count})",
+    "ui.system.flowReportRulesEmpty": "No se seleccionaron reglas de informes.",
   },
   he: {
     "ui.system.flowsLoading": "טוען זרימות…",
@@ -53,5 +59,7 @@ export const SYSTEM_FLOW_TRANSLATIONS = {
     "ui.system.flowsSearchEmpty": "אין זרימות התואמות לחיפוש הזה.",
     "ui.system.flowsClearSearch": "ניקוי החיפוש",
     "ui.system.flowsStartRunFailed": "לא ניתן היה להתחיל את ההרצה",
+    "ui.system.flowReportRules": "כללי דוחות ({count})",
+    "ui.system.flowReportRulesEmpty": "לא נבחרו כללי דוחות.",
   },
 } as const;

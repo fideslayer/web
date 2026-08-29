@@ -133,6 +133,7 @@ const fixtures = {
     {
       id: "flow-demo",
       system_id: "demo-system",
+      report_ids: ["report-demo"],
       name: "Checkout smoke flow",
       skill: "Verify the checkout experience is ready for release.",
       site_url: "https://example.test",
