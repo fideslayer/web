@@ -1,0 +1,52 @@
+import { Alert, Button, Stack } from "@mantine/core";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useTranslation } from "../../../i18n";
+import { useStartRunMutation } from "../../queries/flowsAndRuns";
+import { systemRunDetailPath } from "../../systems/[systemId]/runs/runNavigation";
+
+type FlowRunActionProps = {
+  flowId: string;
+  systemId: string;
+  workspaceName: string | undefined;
+};
+
+export function FlowRunAction({
+  flowId,
+  systemId,
+  workspaceName,
+}: FlowRunActionProps) {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const startRunMutation = useStartRunMutation();
+  const [startRunError, setStartRunError] = useState<string | null>(null);
+
+  async function startRun() {
+    setStartRunError(null);
+    try {
+      const run = await startRunMutation.mutateAsync({ flowId });
+      void navigate(systemRunDetailPath(workspaceName, systemId, run.id));
+    } catch (error_) {
+      setStartRunError(
+        error_ instanceof Error ? error_.message : String(error_),
+      );
+    }
+  }
+
+  return (
+    <Stack align="flex-start" gap="xs">
+      <Button
+        loading={startRunMutation.isPending}
+        type="button"
+        onClick={() => void startRun()}
+      >
+        {t("ui.coverage.start")}
+      </Button>
+      {startRunError ? (
+        <Alert color="red" role="alert" title={t("ui.coverage.startFailed")}>
+          {startRunError}
+        </Alert>
+      ) : null}
+    </Stack>
+  );
+}
