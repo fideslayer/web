@@ -25,6 +25,7 @@ export function RunSetupPage({
   activeStepIndex = 0,
   existingFlows = [],
   existingReports = [],
+  initialFlowIds = [],
   initialReportIds = [],
   initialState,
   onStarted,
@@ -34,6 +35,7 @@ export function RunSetupPage({
   const environmentPromptsQuery = useEnvironmentPromptsQuery();
   const [state, setState] = useState<RunSetupState>(() => ({
     ...(initialState ?? createInitialRunSetup()),
+    selectedExistingFlowIds: initialFlowIds,
     selectedReportIds: initialReportIds,
   }));
   const includeSystemStep = systemNames(state).length > 1;

@@ -1,6 +1,7 @@
 // cspell:disable
 
 import { FLOW_TRANSLATIONS } from "./additional/flow.translation";
+import { FLOW_RUN_TRANSLATIONS } from "./additional/flow-run.translation";
 import { COVERAGE_TRANSLATIONS } from "./additional/coverage.translation";
 import { ENVIRONMENTS_TRANSLATIONS } from "./additional/environments.translation";
 import { ENV_TRANSLATIONS } from "./additional/env.translation";
@@ -24,6 +25,7 @@ export const ADDITIONAL_TRANSLATIONS = {
   en: {
     ...SYSTEMS_OVERVIEW_TRANSLATIONS.en,
     ...FLOW_TRANSLATIONS.en,
+    ...FLOW_RUN_TRANSLATIONS.en,
     ...RUNS_TRANSLATIONS.en,
     ...SETTINGS_TRANSLATIONS.en,
     ...HOME_TRANSLATIONS.en,
@@ -42,6 +44,7 @@ export const ADDITIONAL_TRANSLATIONS = {
   es: {
     ...SYSTEMS_OVERVIEW_TRANSLATIONS.es,
     ...FLOW_TRANSLATIONS.es,
+    ...FLOW_RUN_TRANSLATIONS.es,
     ...RUNS_TRANSLATIONS.es,
     ...SETTINGS_TRANSLATIONS.es,
     ...HOME_TRANSLATIONS.es,
@@ -60,6 +63,7 @@ export const ADDITIONAL_TRANSLATIONS = {
   hi: {
     ...SYSTEMS_OVERVIEW_TRANSLATIONS.hi,
     ...FLOW_TRANSLATIONS.hi,
+    ...FLOW_RUN_TRANSLATIONS.hi,
     ...RUNS_TRANSLATIONS.hi,
     ...SETTINGS_TRANSLATIONS.hi,
     ...HOME_TRANSLATIONS.hi,
@@ -78,6 +82,7 @@ export const ADDITIONAL_TRANSLATIONS = {
   he: {
     ...SYSTEMS_OVERVIEW_TRANSLATIONS.he,
     ...FLOW_TRANSLATIONS.he,
+    ...FLOW_RUN_TRANSLATIONS.he,
     ...RUNS_TRANSLATIONS.he,
     ...SETTINGS_TRANSLATIONS.he,
     ...HOME_TRANSLATIONS.he,

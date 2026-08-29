@@ -58,6 +58,8 @@ describe("Flow editor navigation", () => {
     );
     expect(action).toContain('role="alert"');
     expect(action).toContain("loading={startRunMutation.isPending}");
+    expect(action).toContain('t("ui.flow.configureRun")');
+    expect(action).toContain("runSetupPathForFlow");
     expect(page).toContain("<FlowRunAction");
   });
 });
