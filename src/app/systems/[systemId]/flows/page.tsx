@@ -112,6 +112,7 @@ export function SystemFlowsPage() {
               </div>
               <FlowCatalogRunActions
                 flowId={flow.id}
+                returnTo={`${location.pathname}${location.search}`}
                 systemId={systemId}
                 workspaceName={workspaceName}
               />

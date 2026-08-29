@@ -152,7 +152,7 @@ test("the app route and shell synchronize the selected workspace with the URL", 
   );
   assert.match(
     routeScreenshots,
-    /path: "\/development\/flows\/flow-demo"/,
+    /path: "\/development\/flows\/flow-demo\?returnTo=/,
     "route screenshots should exercise the workspace-scoped Flow detail editor",
   );
   assert.match(
