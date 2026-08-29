@@ -12,8 +12,8 @@ import {
   useUpdateFlowMutation,
 } from "../../queries/flowsAndRuns";
 import { FlowEditorFields } from "./FlowEditorFields";
+import { FlowRunAction } from "./FlowRunAction";
 import { FlowSaveFeedback } from "./FlowSaveFeedback";
-
 export function FlowPage() {
   const { t } = useTranslation();
   const { flowId = "", workspaceName } = useParams();
@@ -33,14 +33,12 @@ export function FlowPage() {
       ? APP_PATHS.workspaceSystemFlows(workspaceName, systemId)
       : APP_PATHS.systemFlows(systemId)
     : APP_PATHS.home;
-
   useEffect(() => {
     if (!flowQuery.data) return;
     setName(flowQuery.data.name);
     setSkill(flowQuery.data.skill);
     setReportIds(flowQuery.data.report_ids);
   }, [flowQuery.data]);
-
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError(null);
@@ -56,7 +54,6 @@ export function FlowPage() {
       setError(error_ instanceof Error ? error_.message : String(error_));
     }
   }
-
   async function createVersion() {
     setError(null);
     setVersionCreated(false);
@@ -125,6 +122,13 @@ export function FlowPage() {
             skill={skill}
           />
           <FlowSaveFeedback error={error} versionCreated={versionCreated} />
+          {systemId ? (
+            <FlowRunAction
+              flowId={flowId}
+              systemId={systemId}
+              workspaceName={workspaceName}
+            />
+          ) : null}
           <Group>
             <FidesButton
               loading={createFlowVersionMutation.isPending}

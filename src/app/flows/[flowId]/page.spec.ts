@@ -27,4 +27,21 @@ describe("Flow editor navigation", () => {
 
     expect(feedback).toContain('<Text aria-live="polite" c="green">');
   });
+
+  it("starts a Run from the editor and opens its scoped detail page", async () => {
+    const action = await readFile(
+      new URL("./FlowRunAction.tsx", import.meta.url),
+      "utf8",
+    );
+    const page = await readFile(new URL("./page.tsx", import.meta.url), "utf8");
+
+    expect(action).toContain("useStartRunMutation");
+    expect(action).toContain("mutateAsync({ flowId })");
+    expect(action).toContain(
+      "systemRunDetailPath(workspaceName, systemId, run.id)",
+    );
+    expect(action).toContain('role="alert"');
+    expect(action).toContain("loading={startRunMutation.isPending}");
+    expect(page).toContain("<FlowRunAction");
+  });
 });
