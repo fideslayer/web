@@ -12,6 +12,7 @@ export const RUNS_TRANSLATIONS = {
     "ui.runs.agent": "agent {score}",
     "ui.runs.archived": "archived",
     "ui.runs.flows": "Flows",
+    "ui.runs.viewFlow": "View Flow: {name}",
     "ui.runs.delete": "Delete run",
     "ui.runs.deleteConfirm":
       "Soft-delete this run? Its execution record and artifacts will be retained.",
@@ -45,6 +46,7 @@ export const RUNS_TRANSLATIONS = {
     "ui.runs.agent": "एजेंट {score}",
     "ui.runs.archived": "संग्रहीत",
     "ui.runs.flows": "प्रवाह",
+    "ui.runs.viewFlow": "फ़्लो देखें: {name}",
     "ui.runs.delete": "रन हटाएं",
     "ui.runs.deleteConfirm":
       "क्या इस रन को सॉफ्ट-डिलीट करें? इसका निष्पादन रिकॉर्ड और आर्टिफैक्ट सुरक्षित रहेंगे।",
@@ -78,6 +80,7 @@ export const RUNS_TRANSLATIONS = {
     "ui.runs.agent": "agente {score}",
     "ui.runs.archived": "archivada",
     "ui.runs.flows": "Flujos",
+    "ui.runs.viewFlow": "Ver flujo: {name}",
     "ui.runs.delete": "Eliminar ejecución",
     "ui.runs.deleteConfirm":
       "¿Eliminar temporalmente esta ejecución? Se conservarán su registro y artefactos.",
@@ -111,6 +114,7 @@ export const RUNS_TRANSLATIONS = {
     "ui.runs.agent": "סוכן {score}",
     "ui.runs.archived": "בארכיון",
     "ui.runs.flows": "זרימות",
+    "ui.runs.viewFlow": "הצגת זרימה: {name}",
     "ui.runs.delete": "מחיקת הרצה",
     "ui.runs.deleteConfirm":
       "למחוק את ההרצה באופן רך? רשומת ההרצה והארטיפקטים שלה יישמרו.",

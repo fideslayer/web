@@ -1,4 +1,4 @@
-import { Anchor } from "@mantine/core";
+import { Anchor, Stack } from "@mantine/core";
 import {
   Link,
   useNavigate,
@@ -13,6 +13,7 @@ import {
   systemRunHistoryReturnPath,
   systemRunsPath,
 } from "../../systems/[systemId]/runs/runNavigation";
+import { RunFlowLink } from "./RunFlowLink";
 
 export function RunDetailPage() {
   const navigate = useNavigate();
@@ -40,13 +41,16 @@ export function RunDetailPage() {
 
   return (
     <>
-      {systemId ? (
-        <Anchor component={Link} to={returnPath} w="fit-content">
-          {returnsToHistory
-            ? t("ui.system.runHistory")
-            : t("ui.system.backToRuns")}
-        </Anchor>
-      ) : null}
+      <Stack gap="xs">
+        {systemId ? (
+          <Anchor component={Link} to={returnPath} w="fit-content">
+            {returnsToHistory
+              ? t("ui.system.runHistory")
+              : t("ui.system.backToRuns")}
+          </Anchor>
+        ) : null}
+        <RunFlowLink flow={flow} workspaceName={workspaceName} />
+      </Stack>
       <RunDetail
         flow={flow}
         runId={runId}
