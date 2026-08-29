@@ -6,6 +6,7 @@ import { ProfileMenu } from "../components/ProfileMenu/ProfileMenu";
 import { WorkspaceSwitcher } from "../components/WorkspaceSwitcher/WorkspaceSwitcher";
 import type { RegistryWorkspaceImportPlan } from "../workspaceImportPlan";
 import { APP_PATHS } from "./paths";
+import { runSetupPathForSystem } from "./runs/new/run-setup-system-path";
 
 interface NavbarControlsProps {
   activeSystemId: string | null;
@@ -37,6 +38,14 @@ export function NavbarControls({
 }: NavbarControlsProps) {
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const selectedWorkspace = workspaces.find(
+    ({ id }) => id === selectedWorkspaceId,
+  );
+  const newRunPath = selectedWorkspace
+    ? activeSystemId
+      ? runSetupPathForSystem(selectedWorkspace.name, activeSystemId)
+      : APP_PATHS.workspaceNewRun(selectedWorkspace.name)
+    : APP_PATHS.home;
 
   return (
     <>
@@ -62,22 +71,14 @@ export function NavbarControls({
           exportWorkspace={exportWorkspace}
           planWorkspaceImport={planWorkspaceImport}
           targetWorkspaceName={
-            workspaces.find(({ id }) => id === selectedWorkspaceId)?.name ??
-            t("app.layout.workspace")
+            selectedWorkspace?.name ?? t("app.layout.workspace")
           }
           newFlowPath={
             activeSystemId && selectedWorkspaceId
               ? APP_PATHS.newSystemFlow(selectedWorkspaceId, activeSystemId)
               : undefined
           }
-          newRunPath={
-            selectedWorkspaceId
-              ? APP_PATHS.workspaceNewRun(
-                  workspaces.find(({ id }) => id === selectedWorkspaceId)
-                    ?.name ?? "",
-                )
-              : APP_PATHS.home
-          }
+          newRunPath={newRunPath}
           newReportPath={
             selectedWorkspaceId
               ? APP_PATHS.workspaceNewReport(

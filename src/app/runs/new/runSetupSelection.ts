@@ -1,18 +1,29 @@
 import type { Flow, WorkspaceReport } from "../../../api";
 
-export type RunSetupSelection = {
+type SelectableFlow = Pick<Flow, "id" | "report_ids" | "system_id">;
+
+export type RunSetupSelection<FlowRecord extends SelectableFlow> = {
+  availableFlows: FlowRecord[];
   flowIds: string[];
   reportIds: string[];
   systemId: string | undefined;
 };
 
-export function runSetupSelectionFromSearchParameters(
+export function runSetupSelectionFromSearchParameters<
+  FlowRecord extends SelectableFlow,
+>(
   searchParameters: URLSearchParams,
-  flows: readonly Pick<Flow, "id" | "report_ids" | "system_id">[],
+  flows: readonly FlowRecord[],
   reports: readonly Pick<WorkspaceReport, "id">[],
-): RunSetupSelection {
+): RunSetupSelection<FlowRecord> {
+  const requestedSystemId = searchParameters.get("system");
+  const availableFlows = requestedSystemId
+    ? flows.filter((flow) => flow.system_id === requestedSystemId)
+    : [...flows];
   const selectedFlow = flows.find(
-    (flow) => flow.id === searchParameters.get("flow"),
+    (flow) =>
+      flow.id === searchParameters.get("flow") &&
+      (!requestedSystemId || flow.system_id === requestedSystemId),
   );
   const reportIds = new Set<string>();
   const requestedReportId = searchParameters.get("report");
@@ -29,8 +40,12 @@ export function runSetupSelectionFromSearchParameters(
   }
 
   return {
+    availableFlows,
     flowIds: selectedFlow ? [selectedFlow.id] : [],
     reportIds: [...reportIds],
-    systemId: selectedFlow?.system_id ?? undefined,
+    systemId:
+      requestedSystemId && availableFlows.length > 0
+        ? requestedSystemId
+        : (selectedFlow?.system_id ?? undefined),
   };
 }
