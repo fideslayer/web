@@ -3,11 +3,12 @@ import type { Flow, WorkspaceReport } from "../../../api";
 export type RunSetupSelection = {
   flowIds: string[];
   reportIds: string[];
+  systemId: string | undefined;
 };
 
 export function runSetupSelectionFromSearchParameters(
   searchParameters: URLSearchParams,
-  flows: readonly Pick<Flow, "id" | "report_ids">[],
+  flows: readonly Pick<Flow, "id" | "report_ids" | "system_id">[],
   reports: readonly Pick<WorkspaceReport, "id">[],
 ): RunSetupSelection {
   const selectedFlow = flows.find(
@@ -30,5 +31,6 @@ export function runSetupSelectionFromSearchParameters(
   return {
     flowIds: selectedFlow ? [selectedFlow.id] : [],
     reportIds: [...reportIds],
+    systemId: selectedFlow?.system_id ?? undefined,
   };
 }

@@ -1,4 +1,4 @@
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { RunSetupPage } from "../../../components/RunSetupPage";
 import { useFlowsQuery } from "../../queries/flowsAndRuns";
 import { useWorkspaceReportsQuery } from "../../queries/workspaceReports";
@@ -15,6 +15,7 @@ export function NewRunPage() {
   const reports = reportsQuery.data ?? [];
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const { workspaceName } = useParams();
   const [searchParameters] = useSearchParams();
   const selection = runSetupSelectionFromSearchParameters(
     searchParameters,
@@ -36,7 +37,12 @@ export function NewRunPage() {
         initialFlowIds={selection.flowIds}
         initialReportIds={selection.reportIds}
         onStarted={(runs) => {
-          void navigate(runCreationHandoffPath(runs));
+          void navigate(
+            runCreationHandoffPath(runs, {
+              systemId: selection.systemId,
+              workspaceName,
+            }),
+          );
         }}
       />
     </section>
