@@ -4,28 +4,33 @@ import { test } from "vitest";
 
 const root = new URL("..", import.meta.url).pathname;
 
-test("System-scoped Run details keep a visible return to their Runs board", () => {
+test("System-scoped Run details preserve a safe return destination", () => {
   const page = readFileSync(`${root}src/app/runs/[runId]/page.tsx`, "utf8");
 
   assert.match(
     page,
     /const systemRuns = systemId[\s\S]*systemRunsPath\(workspaceName, systemId\)/,
-    "System Run details should derive their return destination from the active System route",
+    "System Run details should derive their fallback from the active System route",
   );
   assert.match(
     page,
-    /<Anchor component=\{Link\} to=\{systemRuns\}/,
+    /systemRunHistoryReturnPath\([\s\S]*searchParameters\.get\("returnTo"\)/,
+    "System Run details should validate a Run history return destination",
+  );
+  assert.match(
+    page,
+    /<Anchor component=\{Link\} to=\{returnPath\}/,
     "System Run details should expose a client-side return link",
   );
   assert.match(
     page,
-    /t\("ui\.system\.backToRuns"\)/,
-    "the return link should use the localized System Runs label",
+    /t\("ui\.system\.runHistory"\)/,
+    "a Run opened from history should use the localized history return label",
   );
   assert.match(
     page,
-    /navigate\(systemRuns \?\? APP_PATHS\.home\)/,
-    "deleting a scoped Run should continue returning to that System's Runs board",
+    /navigate\(returnPath\)/,
+    "deleting a scoped Run should preserve its validated return destination",
   );
 
   const screenshots = readFileSync(

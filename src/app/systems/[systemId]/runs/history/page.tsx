@@ -1,7 +1,7 @@
 import { Alert, Anchor, Button, Stack, Text, Title } from "@mantine/core";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { useMemo } from "react";
-import { useWorkspaceContext } from "../../../../../auth/workspace-context";
+
 import { useTranslation } from "../../../../../i18n";
 import { useFlowsQuery, useRunsQuery } from "../../../../queries/flowsAndRuns";
 import { filterSystemRuns, systemRunHistoryData } from "./runHistory";
@@ -15,16 +15,19 @@ import { RunHistoryEmptyState } from "./RunHistoryEmptyState";
 import { RunHistoryFilters } from "./RunHistoryFilters";
 import { HistoryPager } from "./HistoryPager";
 import { RunHistoryResultControls } from "./RunHistoryResultControls";
-import { newSystemFlowPathForRunHistory } from "./runHistoryRecoveryPaths";
+
 import { runHistoryPaginationState } from "./runHistoryPaginationState";
 import { systemFlowsForRunHistory } from "./systemFlowsForRunHistory";
 import { paginateRunHistory } from "./runHistoryPagination";
+import { useRunHistoryReturnTo } from "./use-run-history-return-to";
+import { useNewSystemFlowPathForRunHistory } from "./use-new-system-flow-path-for-run-history";
 export function SystemRunHistoryPage() {
   const { systemId = "", workspaceName } = useParams();
+  const returnTo = useRunHistoryReturnTo();
   const [searchParameters, setSearchParameters] = useSearchParams();
   const decodedSystemId = decodeURIComponent(systemId);
   const { t } = useTranslation();
-  const { selectedWorkspaceId, workspaces } = useWorkspaceContext();
+
   const flowsQuery = useFlowsQuery();
   const runsQuery = useRunsQuery();
   const filters = parseSystemRunHistoryFilters(searchParameters);
@@ -45,12 +48,10 @@ export function SystemRunHistoryPage() {
     runs.length,
   );
   const runsPath = systemRunsPath(workspaceName, decodedSystemId);
-  const newFlowPath = newSystemFlowPathForRunHistory({
-    selectedWorkspaceId,
-    systemId: decodedSystemId,
+  const newFlowPath = useNewSystemFlowPathForRunHistory(
+    decodedSystemId,
     workspaceName,
-    workspaces,
-  });
+  );
   const isLoading = flowsQuery.isLoading || runsQuery.isLoading;
   const isError = flowsQuery.isError || runsQuery.isError;
   return (
@@ -130,6 +131,7 @@ export function SystemRunHistoryPage() {
         <RunHistoryEntries
           flows={flows}
           runs={paginateRunHistory(runs, page)}
+          returnTo={returnTo}
           systemId={decodedSystemId}
           workspaceName={workspaceName}
         />

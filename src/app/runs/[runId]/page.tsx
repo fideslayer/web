@@ -1,14 +1,23 @@
 import { Anchor } from "@mantine/core";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import {
+  Link,
+  useNavigate,
+  useParams,
+  useSearchParams,
+} from "react-router-dom";
 import { RunDetail } from "../../../components/RunDetail";
 import { useTranslation } from "../../../i18n";
 import { APP_PATHS } from "../../paths";
 import { useFlowsQuery, useRunsQuery } from "../../queries/flowsAndRuns";
-import { systemRunsPath } from "../../systems/[systemId]/runs/runNavigation";
+import {
+  systemRunHistoryReturnPath,
+  systemRunsPath,
+} from "../../systems/[systemId]/runs/runNavigation";
 
 export function RunDetailPage() {
   const navigate = useNavigate();
   const { runId, systemId, workspaceName } = useParams();
+  const [searchParameters] = useSearchParams();
   const { t } = useTranslation();
   const flowsQuery = useFlowsQuery();
   const runsQuery = useRunsQuery();
@@ -23,19 +32,26 @@ export function RunDetailPage() {
   };
 
   const systemRuns = systemId ? systemRunsPath(workspaceName, systemId) : null;
+  const returnPath = systemRunHistoryReturnPath(
+    searchParameters.get("returnTo"),
+    systemRuns ?? APP_PATHS.home,
+  );
+  const returnsToHistory = returnPath !== systemRuns;
 
   return (
     <>
-      {systemRuns ? (
-        <Anchor component={Link} to={systemRuns} w="fit-content">
-          {t("ui.system.backToRuns")}
+      {systemId ? (
+        <Anchor component={Link} to={returnPath} w="fit-content">
+          {returnsToHistory
+            ? t("ui.system.runHistory")
+            : t("ui.system.backToRuns")}
         </Anchor>
       ) : null}
       <RunDetail
         flow={flow}
         runId={runId}
         onChanged={refreshRun}
-        onDeleted={() => navigate(systemRuns ?? APP_PATHS.home)}
+        onDeleted={() => navigate(returnPath)}
       />
     </>
   );
