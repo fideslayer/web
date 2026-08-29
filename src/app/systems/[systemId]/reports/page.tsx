@@ -26,6 +26,8 @@ import {
   serializeReportCatalogSearch,
 } from "./reportCatalogSearch";
 import { SystemReportEditLink } from "./SystemReportEditLink";
+import { SystemReportFlowCreationAction } from "./SystemReportFlowCreationAction";
+
 export function SystemReportsPage() {
   const { t } = useTranslation();
   const { systemId = "", workspaceName } = useParams();
@@ -54,11 +56,7 @@ export function SystemReportsPage() {
           {t("ui.system.reportsTitle")}
         </Title>
         <Text>{t("ui.system.reportsDescription")}</Text>
-        {newFlowPath ? (
-          <Button component={Link} to={newFlowPath}>
-            {t("ui.system.reportsCreateFlow")}
-          </Button>
-        ) : null}
+        <SystemReportFlowCreationAction newFlowPath={newFlowPath} />
       </Stack>
       {reportsQuery.isPending ? (
         <Group aria-live="polite" gap="xs">
@@ -137,11 +135,7 @@ export function SystemReportsPage() {
         <Paper className="empty" withBorder p="xl">
           <Stack align="flex-start" gap="sm">
             <Text>{t("ui.system.reportsEmpty")}</Text>
-            {newFlowPath ? (
-              <Button component={Link} to={newFlowPath}>
-                {t("ui.system.reportsCreateFlow")}
-              </Button>
-            ) : null}
+            <SystemReportFlowCreationAction newFlowPath={newFlowPath} />
           </Stack>
         </Paper>
       ) : null}

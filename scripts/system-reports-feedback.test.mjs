@@ -25,6 +25,24 @@ test("System Reports has recoverable loading and failure feedback", () => {
     /onClick=\{\(\) => void reportsQuery\.refetch\(\)\}/,
     "a failed report request should offer a retry action",
   );
+  const flowCreationAction = source(
+    "app/systems/[systemId]/reports/SystemReportFlowCreationAction.tsx",
+  );
+  assert.match(
+    page,
+    /<SystemReportFlowCreationAction newFlowPath=\{newFlowPath\} \/>/,
+    "header and empty Report states should share the scoped Flow handoff",
+  );
+  assert.match(
+    flowCreationAction,
+    /if \(!newFlowPath\)[\s\S]*?ui\.system\.flowsWorkspaceRequired/,
+    "a missing route Workspace should explain why Report-to-Flow actions are unavailable",
+  );
+  assert.match(
+    flowCreationAction,
+    /component=\{Link\}[\s\S]*?to=\{newFlowPath\}[\s\S]*?reportsCreateFlow/,
+    "an available route Workspace should preserve the direct Flow creation action",
+  );
   for (const key of [
     "ui.system.reportsLoadFailed",
     "ui.system.reportsLoadFailedDescription",
