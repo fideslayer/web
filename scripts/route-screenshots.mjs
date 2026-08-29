@@ -110,6 +110,10 @@ const routes = [
     output: "src/app/systems/[systemId]/runs/screenshots/default.png",
   },
   {
+    path: "/systems/empty-system/runs",
+    output: "src/app/systems/[systemId]/runs/screenshots/empty.png",
+  },
+  {
     path: "/systems/demo-system/runs/history",
     output: "src/app/systems/[systemId]/runs/history/screenshots/default.png",
   },

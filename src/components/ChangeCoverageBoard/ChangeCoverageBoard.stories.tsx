@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { MemoryRouter } from "react-router-dom";
+import { Button } from "@mantine/core";
+import { Link, MemoryRouter } from "react-router-dom";
 import { flows, runs } from "../../stories/sampleData";
 import type { Flow, Run } from "../../api";
 import "../ReleaseReview/coverage.css";
@@ -68,6 +69,20 @@ export const NoChangesConfigured: Story = {
     runs: [],
     onOpenRun: () => undefined,
     onStartRun: async () => undefined,
+  },
+};
+
+export const NoChangesConfiguredWithAction: Story = {
+  args: {
+    ...NoChangesConfigured.args,
+    emptyAction: (
+      <Button
+        component={Link}
+        to="/workspaces/development/systems/demo-system/flow/new"
+      >
+        New Flow
+      </Button>
+    ),
   },
 };
 

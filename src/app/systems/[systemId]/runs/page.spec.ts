@@ -35,4 +35,15 @@ describe("SystemRunsPage resource states", () => {
       "flowPath={(flowId) => systemFlowPath(workspaceName, flowId)}",
     );
   });
+
+  it("guides an empty System Run dashboard to Flow creation in its workspace", async () => {
+    const page = await readFile(new URL("page.tsx", import.meta.url), "utf8");
+
+    expect(page).toContain("workspaceIdForRoute");
+    expect(page).toContain(
+      "APP_PATHS.newSystemFlow(workspaceId, decodedSystemId)",
+    );
+    expect(page).toContain("emptyAction=");
+    expect(page).toContain('t("ui.flow.new")');
+  });
 });
