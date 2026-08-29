@@ -46,4 +46,27 @@ describe("SystemRunHistoryPage controls", () => {
     expect(page).toContain("runsQuery.refetch()");
     expect(page).toContain('t("ui.system.runHistoryRetry")');
   });
+
+  it("offers a recovery path for filtered and first-run history", async () => {
+    const [page, emptyState, recoveryPaths] = await Promise.all([
+      readFile(new URL("./page.tsx", import.meta.url), "utf8"),
+      readFile(new URL("./RunHistoryEmptyState.tsx", import.meta.url), "utf8"),
+      readFile(
+        new URL("./runHistoryRecoveryPaths.ts", import.meta.url),
+        "utf8",
+      ),
+    ]);
+
+    expect(page).toContain("<RunHistoryEmptyState");
+    expect(page).toContain("hasRecordedRuns={systemRuns.length > 0}");
+    expect(page).toContain("setSearchParameters({}, { replace: true })");
+    expect(page).toContain("newSystemFlowPathForRunHistory");
+    expect(recoveryPaths).toContain(
+      "APP_PATHS.newSystemFlow(workspaceId, systemId)",
+    );
+    expect(emptyState).toContain('t("ui.system.runHistoryEmpty")');
+    expect(emptyState).toContain('t("ui.system.runHistoryNoMatches")');
+    expect(emptyState).toContain('t("ui.system.runHistoryStartRun")');
+    expect(emptyState).toContain('t("ui.system.flowsWorkspaceRequired")');
+  });
 });
