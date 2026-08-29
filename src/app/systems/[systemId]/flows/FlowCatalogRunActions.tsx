@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "../../../../i18n";
 import { systemFlowPath } from "../../../flow-navigation";
+import { runSetupPathForFlow } from "../../../run-setup-flow-path";
 import { useStartRunMutation } from "../../../queries/flowsAndRuns";
 import { systemRunDetailPath } from "../runs/runNavigation";
 
@@ -24,6 +25,7 @@ export function FlowCatalogRunActions({
   const startRunMutation = useStartRunMutation();
   const [startRunError, setStartRunError] = useState<string | null>(null);
   const flowPath = systemFlowPath(workspaceName, flowId, returnTo);
+  const runSetupPath = runSetupPathForFlow(workspaceName, flowId);
 
   async function startRun() {
     setStartRunError(null);
@@ -43,6 +45,14 @@ export function FlowCatalogRunActions({
         <Link className="use-in-run-link" to={flowPath}>
           {t("ui.flow.open")}
         </Link>
+        <Button
+          component={Link}
+          size="compact-sm"
+          to={runSetupPath}
+          variant="light"
+        >
+          {t("ui.flow.configureRun")}
+        </Button>
         <Button
           loading={startRunMutation.isPending}
           onClick={() => {

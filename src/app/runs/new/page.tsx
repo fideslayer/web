@@ -4,6 +4,7 @@ import { useFlowsQuery } from "../../queries/flowsAndRuns";
 import { useWorkspaceReportsQuery } from "../../queries/workspaceReports";
 import { useTranslation } from "../../../i18n";
 import { runCreationHandoffPath } from "./run-creation-handoff";
+import { runSetupSelectionFromSearchParameters } from "./runSetupSelection";
 import { useWorkspaceReportScope } from "../../reports/workspace-report-scope";
 
 export function NewRunPage() {
@@ -15,11 +16,11 @@ export function NewRunPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [searchParameters] = useSearchParams();
-  const reportId = searchParameters.get("report");
-  const initialReportIds =
-    reportId && reports.some((report) => report.id === reportId)
-      ? [reportId]
-      : [];
+  const selection = runSetupSelectionFromSearchParameters(
+    searchParameters,
+    flows,
+    reports,
+  );
 
   return (
     <section className="new-run-page">
@@ -29,9 +30,11 @@ export function NewRunPage() {
         <p className="muted">{t("ui.newRun.description")}</p>
       </div>
       <RunSetupPage
+        key={`${selection.flowIds.join(",")}:${selection.reportIds.join(",")}`}
         existingFlows={flows}
         existingReports={reports}
-        initialReportIds={initialReportIds}
+        initialFlowIds={selection.flowIds}
+        initialReportIds={selection.reportIds}
         onStarted={(runs) => {
           void navigate(runCreationHandoffPath(runs));
         }}

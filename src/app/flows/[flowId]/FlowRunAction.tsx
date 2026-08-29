@@ -1,7 +1,8 @@
 import { Alert, Button, Stack } from "@mantine/core";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "../../../i18n";
+import { runSetupPathForFlow } from "../../run-setup-flow-path";
 import { useStartRunMutation } from "../../queries/flowsAndRuns";
 import { systemRunDetailPath } from "../../systems/[systemId]/runs/runNavigation";
 
@@ -19,6 +20,7 @@ export function FlowRunAction({
   const { t } = useTranslation();
   const navigate = useNavigate();
   const startRunMutation = useStartRunMutation();
+  const runSetupPath = runSetupPathForFlow(workspaceName, flowId);
   const [startRunError, setStartRunError] = useState<string | null>(null);
 
   async function startRun() {
@@ -35,6 +37,9 @@ export function FlowRunAction({
 
   return (
     <Stack align="flex-start" gap="xs">
+      <Button component={Link} to={runSetupPath} type="button" variant="light">
+        {t("ui.flow.configureRun")}
+      </Button>
       <Button
         loading={startRunMutation.isPending}
         type="button"
