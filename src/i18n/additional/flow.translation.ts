@@ -28,6 +28,7 @@ export const FLOW_TRANSLATIONS = {
     "ui.flow.open": "Open flow",
     "ui.flow.save": "Save flow",
     "ui.flow.saved": "Flow changes saved.",
+    "ui.flow.backToFlows": "Back to Flows",
     "ui.flow.createVersion": "Create version",
     "ui.flow.versionCreated": "Flow version created",
     "ui.system.flowsDescription":
@@ -63,6 +64,7 @@ export const FLOW_TRANSLATIONS = {
     "ui.flow.open": "प्रवाह खोलें",
     "ui.flow.save": "फ़्लो सहेजें",
     "ui.flow.saved": "फ़्लो परिवर्तन सहेजे गए।",
+    "ui.flow.backToFlows": "फ़्लो पर वापस जाएँ",
     "ui.flow.createVersion": "संस्करण बनाएँ",
     "ui.flow.versionCreated": "फ़्लो संस्करण बनाया गया",
     "ui.system.flowsDescription":
@@ -98,6 +100,7 @@ export const FLOW_TRANSLATIONS = {
     "ui.flow.open": "Abrir flujo",
     "ui.flow.save": "Guardar flujo",
     "ui.flow.saved": "Se guardaron los cambios del flujo.",
+    "ui.flow.backToFlows": "Volver a flujos",
     "ui.flow.createVersion": "Crear versión",
     "ui.flow.versionCreated": "Versión del flujo creada",
     "ui.system.flowsDescription":
@@ -132,6 +135,7 @@ export const FLOW_TRANSLATIONS = {
     "ui.flow.open": "פתיחת זרימה",
     "ui.flow.save": "שמור זרימה",
     "ui.flow.saved": "שינויי הזרימה נשמרו.",
+    "ui.flow.backToFlows": "חזרה לזרימות",
     "ui.flow.createVersion": "יצירת גרסה",
     "ui.flow.versionCreated": "גרסת הזרימה נוצרה",
     "ui.system.flowsDescription":

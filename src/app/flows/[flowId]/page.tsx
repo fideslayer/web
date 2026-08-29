@@ -1,9 +1,10 @@
-import { Alert, Group, Paper, Stack, Text, Title } from "@mantine/core";
+import { Alert, Button, Group, Paper, Stack, Text, Title } from "@mantine/core";
 import type { FormEvent } from "react";
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { FidesButton } from "../../../components/FidesButton/FidesButton";
 import { useTranslation } from "../../../i18n";
+import { APP_PATHS } from "../../paths";
 import {
   useCreateFlowVersionMutation,
   useFlowQuery,
@@ -15,7 +16,8 @@ import { FlowSaveFeedback } from "./FlowSaveFeedback";
 
 export function FlowPage() {
   const { t } = useTranslation();
-  const flowId = useParams().flowId ?? "";
+  const { flowId = "", workspaceName } = useParams();
+  const navigate = useNavigate();
   const flowQuery = useFlowQuery(flowId);
   const createFlowVersionMutation = useCreateFlowVersionMutation();
   const updateFlowMutation = useUpdateFlowMutation();
@@ -23,9 +25,14 @@ export function FlowPage() {
   const [skill, setSkill] = useState("");
   const [reportIds, setReportIds] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
-  const [saved, setSaved] = useState(false);
   const [versionCreated, setVersionCreated] = useState(false);
   const systemReportsQuery = useSystemReportsQuery(flowQuery.data?.system_id);
+  const systemId = flowQuery.data?.system_id;
+  const returnPath = systemId
+    ? workspaceName
+      ? APP_PATHS.workspaceSystemFlows(workspaceName, systemId)
+      : APP_PATHS.systemFlows(systemId)
+    : APP_PATHS.home;
 
   useEffect(() => {
     if (!flowQuery.data) return;
@@ -37,7 +44,6 @@ export function FlowPage() {
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError(null);
-    setSaved(false);
     try {
       await updateFlowMutation.mutateAsync({
         flowId,
@@ -45,7 +51,7 @@ export function FlowPage() {
         skill,
         report_ids: reportIds,
       });
-      setSaved(true);
+      void navigate(returnPath);
     } catch (error_) {
       setError(error_ instanceof Error ? error_.message : String(error_));
     }
@@ -86,6 +92,14 @@ export function FlowPage() {
         <Title id="flow-page-title" order={2}>
           {flowQuery.data.name}
         </Title>
+        <Button
+          component={Link}
+          to={returnPath}
+          variant="subtle"
+          w="fit-content"
+        >
+          {t("ui.flow.backToFlows")}
+        </Button>
       </Stack>
       <Paper
         component="form"
@@ -99,25 +113,18 @@ export function FlowPage() {
             name={name}
             onChangeName={(nextName) => {
               setName(nextName);
-              setSaved(false);
             }}
             onChangeReportIds={(nextReportIds) => {
               setReportIds(nextReportIds);
-              setSaved(false);
             }}
             onChangeSkill={(nextSkill) => {
               setSkill(nextSkill);
-              setSaved(false);
             }}
             reportIds={reportIds}
             reports={systemReportsQuery.data ?? []}
             skill={skill}
           />
-          <FlowSaveFeedback
-            error={error}
-            saved={saved}
-            versionCreated={versionCreated}
-          />
+          <FlowSaveFeedback error={error} versionCreated={versionCreated} />
           <Group>
             <FidesButton
               loading={createFlowVersionMutation.isPending}

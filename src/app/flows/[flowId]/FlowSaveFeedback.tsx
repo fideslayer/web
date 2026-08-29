@@ -3,13 +3,11 @@ import { useTranslation } from "../../../i18n";
 
 type FlowSaveFeedbackProps = {
   error: string | null;
-  saved: boolean;
   versionCreated: boolean;
 };
 
 export function FlowSaveFeedback({
   error,
-  saved,
   versionCreated,
 }: FlowSaveFeedbackProps) {
   const { t } = useTranslation();
@@ -19,11 +17,6 @@ export function FlowSaveFeedback({
       {error ? (
         <Alert color="red" role="alert">
           {error}
-        </Alert>
-      ) : null}
-      {saved ? (
-        <Alert color="green" role="status">
-          {t("ui.flow.saved")}
         </Alert>
       ) : null}
       {versionCreated ? (
