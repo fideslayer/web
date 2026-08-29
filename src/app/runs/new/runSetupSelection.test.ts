@@ -2,8 +2,12 @@ import { describe, expect, it } from "vitest";
 import { runSetupSelectionFromSearchParameters } from "./runSetupSelection";
 
 const flows = [
-  { id: "flow-checkout", report_ids: ["report-security", "report-stale"] },
-  { id: "flow-billing", report_ids: [] },
+  {
+    id: "flow-checkout",
+    report_ids: ["report-security", "report-stale"],
+    system_id: "system-checkout",
+  },
+  { id: "flow-billing", report_ids: [], system_id: "system-billing" },
 ];
 const reports = [{ id: "report-security" }, { id: "report-performance" }];
 
@@ -18,6 +22,7 @@ describe("runSetupSelectionFromSearchParameters", () => {
     ).toEqual({
       flowIds: ["flow-checkout"],
       reportIds: ["report-security"],
+      systemId: "system-checkout",
     });
   });
 
@@ -31,6 +36,7 @@ describe("runSetupSelectionFromSearchParameters", () => {
     ).toEqual({
       flowIds: ["flow-checkout"],
       reportIds: ["report-performance", "report-security"],
+      systemId: "system-checkout",
     });
   });
 
@@ -41,6 +47,6 @@ describe("runSetupSelectionFromSearchParameters", () => {
         flows,
         reports,
       ),
-    ).toEqual({ flowIds: [], reportIds: [] });
+    ).toEqual({ flowIds: [], reportIds: [], systemId: undefined });
   });
 });

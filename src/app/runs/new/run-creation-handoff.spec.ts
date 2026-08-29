@@ -8,6 +8,17 @@ describe("runCreationHandoffPath", () => {
     );
   });
 
+  it("keeps a configured Flow's System and Workspace scope for one Run", () => {
+    expect(
+      runCreationHandoffPath([{ id: "run/ready" }], {
+        systemId: "system/checkouts",
+        workspaceName: "acme & co",
+      }),
+    ).toBe(
+      "/workspace/acme%20%26%20co/systems/system%2Fcheckouts/runs/run%2Fready",
+    );
+  });
+
   it("keeps the release review handoff for a batch of newly created Runs", () => {
     expect(runCreationHandoffPath([{ id: "run-one" }, { id: "run-two" }])).toBe(
       "/release-review",
