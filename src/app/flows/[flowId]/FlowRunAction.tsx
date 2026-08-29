@@ -37,7 +37,12 @@ export function FlowRunAction({
 
   return (
     <Stack align="flex-start" gap="xs">
-      <Button component={Link} to={runSetupPath} type="button" variant="light">
+      <Button
+        component={Link}
+        to={runSetupPath}
+        type="button"
+        variant="outline"
+      >
         {t("ui.flow.configureRun")}
       </Button>
       <Button

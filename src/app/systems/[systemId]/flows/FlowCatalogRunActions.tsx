@@ -49,7 +49,7 @@ export function FlowCatalogRunActions({
           component={Link}
           size="compact-sm"
           to={runSetupPath}
-          variant="light"
+          variant="outline"
         >
           {t("ui.flow.configureRun")}
         </Button>
