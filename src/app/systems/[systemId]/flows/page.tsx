@@ -1,4 +1,9 @@
-import { Link, useParams, useSearchParams } from "react-router-dom";
+import {
+  Link,
+  useLocation,
+  useParams,
+  useSearchParams,
+} from "react-router-dom";
 import {
   Alert,
   Button,
@@ -11,10 +16,14 @@ import {
 import { useWorkspaceContext } from "../../../../auth/workspace-context";
 import { APP_PATHS } from "../../../paths";
 import { workspaceIdForRoute } from "../../../route-workspace";
-import { useFlowsQuery } from "../../../queries/flowsAndRuns";
+import {
+  useFlowsQuery,
+  useSystemReportsQuery,
+} from "../../../queries/flowsAndRuns";
 import { useTranslation } from "../../../../i18n";
 import { FlowCatalogSearchControls } from "./FlowCatalogSearchControls";
 import { FlowCatalogRunActions } from "./FlowCatalogRunActions";
+import { FlowCatalogReportRules } from "./FlowCatalogReportRules";
 import {
   filterSystemFlows,
   flowCatalogSearchFromSearchParameters,
@@ -24,6 +33,7 @@ import {
 export function SystemFlowsPage() {
   const { t } = useTranslation();
   const { systemId: encodedSystemId = "", workspaceName } = useParams();
+  const location = useLocation();
   const systemId = decodeURIComponent(encodedSystemId);
   const [searchParameters, setSearchParameters] = useSearchParams();
   const { selectedWorkspaceId, workspaces } = useWorkspaceContext();
@@ -33,6 +43,7 @@ export function SystemFlowsPage() {
     workspaces,
   });
   const flowsQuery = useFlowsQuery();
+  const reportsQuery = useSystemReportsQuery(systemId);
   const flows = (flowsQuery.data ?? []).filter(
     (flow) => flow.system_id === systemId,
   );
@@ -92,6 +103,12 @@ export function SystemFlowsPage() {
               <div>
                 <h3>{flow.name}</h3>
                 <p className="muted">{flow.skill}</p>
+                <FlowCatalogReportRules
+                  reportIds={flow.report_ids}
+                  reports={reportsQuery.data ?? []}
+                  returnTo={`${location.pathname}${location.search}`}
+                  workspaceName={workspaceName}
+                />
               </div>
               <FlowCatalogRunActions
                 flowId={flow.id}
