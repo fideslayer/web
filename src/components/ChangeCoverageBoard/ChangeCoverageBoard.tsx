@@ -1,5 +1,6 @@
 import { Alert, Paper, Stack, Text, Title } from "@mantine/core";
 import { useState } from "react";
+import type { ReactNode } from "react";
 
 import type { Flow, Run } from "../../api";
 import { useTranslation } from "../../i18n";
@@ -15,6 +16,7 @@ export function ChangeCoverageBoard({
   onOpenRun,
   onStartRun,
   flowPath,
+  emptyAction,
   initialStartFailed = false,
 }: {
   flows: Flow[];
@@ -22,6 +24,7 @@ export function ChangeCoverageBoard({
   onOpenRun: (runId: string) => void;
   onStartRun: (flowId: string) => Promise<void>;
   flowPath?: (flowId: string) => string;
+  emptyAction?: ReactNode;
   initialStartFailed?: boolean;
 }) {
   const { t } = useTranslation();
@@ -51,7 +54,8 @@ export function ChangeCoverageBoard({
           <Title id="change-coverage-empty-title" order={2}>
             {t("ui.coverage.emptyTitle")}
           </Title>
-          <Text c="dimmed">{t("ui.coverage.emptyDescription")}</Text>
+          <Text c="var(--text)">{t("ui.coverage.emptyDescription")}</Text>
+          {emptyAction}
         </Stack>
       </Paper>
     );
