@@ -7,8 +7,7 @@ describe("Flow editor navigation", () => {
 
     expect(page).toContain("await updateFlowMutation.mutateAsync");
     expect(page).toContain("void navigate(returnPath)");
-    expect(page).toContain("APP_PATHS.workspaceSystemFlows");
-    expect(page).toContain("APP_PATHS.systemFlows");
+    expect(page).toContain("useFlowEditorReturnPath");
   });
 
   it("provides an accessible return action before editing", async () => {
@@ -17,6 +16,23 @@ describe("Flow editor navigation", () => {
     expect(page).toContain("to={returnPath}");
     expect(page).toContain('t("ui.flow.backToFlows")');
     expect(page).toContain('variant="subtle"');
+  });
+
+  it("returns to a valid System Flow catalog location when one was supplied", async () => {
+    const page = await readFile(new URL("./page.tsx", import.meta.url), "utf8");
+    const navigation = await readFile(
+      new URL("../../flow-navigation.ts", import.meta.url),
+      "utf8",
+    );
+
+    const returnPath = await readFile(
+      new URL("./use-flow-editor-return-path.ts", import.meta.url),
+      "utf8",
+    );
+
+    expect(returnPath).toContain('searchParameters.get("returnTo")');
+    expect(page).toContain("useFlowEditorReturnPath");
+    expect(navigation).toContain("systemFlowsPathPattern.test(returnTo)");
   });
 
   it("announces version creation without moving focus", async () => {

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { FidesButton } from "../../../components/FidesButton/FidesButton";
 import { useTranslation } from "../../../i18n";
-import { APP_PATHS } from "../../paths";
+
 import {
   useCreateFlowVersionMutation,
   useFlowQuery,
@@ -14,6 +14,7 @@ import {
 import { FlowEditorFields } from "./FlowEditorFields";
 import { FlowRunAction } from "./FlowRunAction";
 import { FlowSaveFeedback } from "./FlowSaveFeedback";
+import { useFlowEditorReturnPath } from "./use-flow-editor-return-path";
 export function FlowPage() {
   const { t } = useTranslation();
   const { flowId = "", workspaceName } = useParams();
@@ -28,11 +29,7 @@ export function FlowPage() {
   const [versionCreated, setVersionCreated] = useState(false);
   const systemReportsQuery = useSystemReportsQuery(flowQuery.data?.system_id);
   const systemId = flowQuery.data?.system_id;
-  const returnPath = systemId
-    ? workspaceName
-      ? APP_PATHS.workspaceSystemFlows(workspaceName, systemId)
-      : APP_PATHS.systemFlows(systemId)
-    : APP_PATHS.home;
+  const returnPath = useFlowEditorReturnPath(workspaceName, systemId);
   useEffect(() => {
     if (!flowQuery.data) return;
     setName(flowQuery.data.name);

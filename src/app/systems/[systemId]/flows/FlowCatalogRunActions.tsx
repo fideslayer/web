@@ -2,18 +2,20 @@ import { Alert, Button, Group, Stack } from "@mantine/core";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "../../../../i18n";
-import { APP_PATHS } from "../../../paths";
+import { systemFlowPath } from "../../../flow-navigation";
 import { useStartRunMutation } from "../../../queries/flowsAndRuns";
 import { systemRunDetailPath } from "../runs/runNavigation";
 
 type FlowCatalogRunActionsProperties = {
   flowId: string;
+  returnTo: string;
   systemId: string;
   workspaceName: string | undefined;
 };
 
 export function FlowCatalogRunActions({
   flowId,
+  returnTo,
   systemId,
   workspaceName,
 }: FlowCatalogRunActionsProperties) {
@@ -21,9 +23,7 @@ export function FlowCatalogRunActions({
   const navigate = useNavigate();
   const startRunMutation = useStartRunMutation();
   const [startRunError, setStartRunError] = useState<string | null>(null);
-  const flowPath = workspaceName
-    ? APP_PATHS.workspaceFlow(workspaceName, flowId)
-    : APP_PATHS.flow(flowId);
+  const flowPath = systemFlowPath(workspaceName, flowId, returnTo);
 
   async function startRun() {
     setStartRunError(null);

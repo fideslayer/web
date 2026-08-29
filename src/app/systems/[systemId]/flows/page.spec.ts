@@ -30,6 +30,21 @@ describe("System Flow catalog", () => {
     expect(actions).toContain("startRunMutation.mutateAsync({ flowId })");
   });
 
+  it("preserves the filtered catalog location while opening a Flow", async () => {
+    const page = await readFile(new URL("page.tsx", import.meta.url), "utf8");
+    const actions = await readFile(
+      new URL("FlowCatalogRunActions.tsx", import.meta.url),
+      "utf8",
+    );
+
+    expect(page).toContain(
+      "returnTo={`${location.pathname}${location.search}`}",
+    );
+    expect(actions).toContain(
+      "systemFlowPath(workspaceName, flowId, returnTo)",
+    );
+  });
+
   it("keeps a recoverable start failure visible without navigating away", async () => {
     const actions = await readFile(
       new URL("FlowCatalogRunActions.tsx", import.meta.url),

@@ -49,7 +49,10 @@ test("the System Flow library lists persisted flows and offers scoped creation",
   );
   assert.match(flowPage, /ui\.flow\.new/);
   assert.match(flowActions, /ui\.flow\.open/);
-  assert.match(flowActions, /APP_PATHS\.flow\(flowId\)/);
+  assert.match(
+    flowActions,
+    /systemFlowPath\(workspaceName, flowId, returnTo\)/,
+  );
   assert.match(
     workspaceSynchronizer,
     /location\.pathname\.startsWith\("\/systems\/"\)/,
