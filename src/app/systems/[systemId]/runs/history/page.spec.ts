@@ -29,6 +29,8 @@ describe("SystemRunHistoryPage controls", () => {
     expect(pagination).toContain("getControlProps");
     expect(page).toContain("useSearchParams");
     expect(page).toContain("serializeSystemRunHistoryFilters");
+    expect(page).toContain("useRunHistoryReturnTo");
+    expect(page).toContain("returnTo={returnTo}");
     expect(filters).toContain('from "@mantine/core"');
     expect(filters).toContain("<TextInput");
     expect(filters).toContain("<Select");
@@ -60,7 +62,7 @@ describe("SystemRunHistoryPage controls", () => {
     expect(page).toContain("<RunHistoryEmptyState");
     expect(page).toContain("hasRecordedRuns={systemRuns.length > 0}");
     expect(page).toContain("setSearchParameters({}, { replace: true })");
-    expect(page).toContain("newSystemFlowPathForRunHistory");
+    expect(page).toContain("useNewSystemFlowPathForRunHistory");
     expect(recoveryPaths).toContain(
       "APP_PATHS.newSystemFlow(workspaceId, systemId)",
     );

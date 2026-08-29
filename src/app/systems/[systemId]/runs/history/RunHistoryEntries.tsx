@@ -8,6 +8,7 @@ import { systemRunDetailPath } from "../runNavigation";
 type RunHistoryEntriesProps = {
   flows: Flow[];
   runs: Run[];
+  returnTo: string;
   systemId: string;
   workspaceName: string | undefined;
 };
@@ -15,6 +16,7 @@ type RunHistoryEntriesProps = {
 export function RunHistoryEntries({
   flows,
   runs,
+  returnTo,
   systemId,
   workspaceName,
 }: RunHistoryEntriesProps) {
@@ -52,7 +54,7 @@ export function RunHistoryEntries({
         </Text>
         <Anchor
           component={Link}
-          to={systemRunDetailPath(workspaceName, systemId, run.id)}
+          to={systemRunDetailPath(workspaceName, systemId, run.id, returnTo)}
           w="fit-content"
         >
           {runStatusLabel[run.status]}

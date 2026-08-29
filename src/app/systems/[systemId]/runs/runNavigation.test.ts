@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   systemFlowPath,
   systemRunDetailPath,
+  systemRunHistoryReturnPath,
   systemRunsPath,
 } from "./runNavigation";
 
@@ -32,5 +33,29 @@ describe("System Run navigation", () => {
       "/acme%20%26%20co/flows/flow%3F1",
     );
     expect(systemFlowPath(undefined, "flow?1")).toBe("/flows/flow%3F1");
+  });
+
+  it("returns to the filtered System Run history after opening a Run", () => {
+    const historyPath =
+      "/workspace/acme/systems/payments/runs/history?environment=staging&page=2";
+
+    expect(systemRunDetailPath("acme", "payments", "run-1", historyPath)).toBe(
+      "/workspace/acme/systems/payments/runs/run-1?returnTo=%2Fworkspace%2Facme%2Fsystems%2Fpayments%2Fruns%2Fhistory%3Fenvironment%3Dstaging%26page%3D2",
+    );
+    expect(
+      systemRunHistoryReturnPath(
+        historyPath,
+        "/workspace/acme/systems/payments/runs",
+      ),
+    ).toBe(historyPath);
+  });
+
+  it("rejects unsafe Run return paths", () => {
+    expect(
+      systemRunHistoryReturnPath(
+        "https://example.com",
+        "/systems/payments/runs",
+      ),
+    ).toBe("/systems/payments/runs");
   });
 });

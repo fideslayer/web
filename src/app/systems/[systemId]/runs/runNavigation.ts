@@ -1,13 +1,21 @@
 import { APP_PATHS } from "../../../paths";
 
+const systemRunHistoryPathPattern =
+  /^\/(?:workspace\/[^/?#]+\/)?systems\/[^/?#]+\/runs\/history(?:\?[^#]*)?$/;
+
 export function systemRunDetailPath(
   workspaceName: string | undefined,
   systemId: string,
   runId: string,
+  returnTo?: string,
 ) {
-  return workspaceName
+  const runPath = workspaceName
     ? APP_PATHS.workspaceSystemRun(workspaceName, systemId, runId)
     : APP_PATHS.systemRun(systemId, runId);
+
+  return returnTo
+    ? `${runPath}?returnTo=${encodeURIComponent(returnTo)}`
+    : runPath;
 }
 
 export function systemRunsPath(
@@ -17,6 +25,15 @@ export function systemRunsPath(
   return workspaceName
     ? APP_PATHS.workspaceSystemRuns(workspaceName, systemId)
     : APP_PATHS.systemRuns(systemId);
+}
+
+export function systemRunHistoryReturnPath(
+  returnTo: string | null,
+  fallback: string,
+): string {
+  return returnTo && systemRunHistoryPathPattern.test(returnTo)
+    ? returnTo
+    : fallback;
 }
 
 export function systemFlowPath(
