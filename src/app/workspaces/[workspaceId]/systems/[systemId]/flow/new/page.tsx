@@ -1,13 +1,15 @@
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { useWorkspaceContext } from "../../../../../../../auth/workspace-context";
 import { FlowForm } from "../../../../../../../components/FlowForm/FlowForm";
-import { APP_PATHS } from "../../../../../../../app/paths";
 import { useSystemsQuery } from "../../../../../../../app/queries/systems";
 import { selectedReportIdFromSearch } from "./flowCreationSearch";
+import { flowCreationReturnPath } from "./flowCreationNavigation";
 
 export function NewSystemFlowPage() {
   const navigate = useNavigate();
-  const { systemId = "" } = useParams();
+  const { systemId = "", workspaceId } = useParams();
   const [searchParameters] = useSearchParams();
+  const { workspaces } = useWorkspaceContext();
   const decodedSystemId = decodeURIComponent(systemId);
   const systemsQuery = useSystemsQuery();
   const selectedReportId = selectedReportIdFromSearch(searchParameters);
@@ -20,7 +22,11 @@ export function NewSystemFlowPage() {
         systemRecords={systemsQuery.systems}
         onCreated={async (flow) => {
           await navigate(
-            APP_PATHS.systemFlows(flow.system_id ?? decodedSystemId),
+            flowCreationReturnPath(
+              workspaces,
+              workspaceId,
+              flow.system_id ?? decodedSystemId,
+            ),
           );
         }}
       />

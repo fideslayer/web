@@ -65,6 +65,9 @@ test("Flow creation is only available from a Workspace and System scoped route",
     "app/workspaces/[workspaceId]/systems/[systemId]/flow/new/page.tsx",
   );
   const flowForm = read("components/FlowForm/FlowForm.tsx");
+  const flowCreationNavigation = read(
+    "app/workspaces/[workspaceId]/systems/[systemId]/flow/new/flowCreationNavigation.ts",
+  );
   // The main entrypoint is a fixed repository-local fixture.
   // eslint-disable-next-line security/detect-non-literal-fs-filename
   const main = readFileSync(join(root, "src", "main.tsx"), "utf8");
@@ -95,10 +98,10 @@ test("Flow creation is only available from a Workspace and System scoped route",
   assert.match(scopedPage, /selectedSystemId=\{decodedSystemId\}/);
   assert.doesNotMatch(scopedPage, /FlowGoalStep/);
   assert.match(flowForm, /useCreateFlowMutation\(\)/);
-  assert.match(
-    scopedPage,
-    /APP_PATHS\.systemFlows\(flow\.system_id \?\? decodedSystemId\)/,
-  );
+  assert.match(scopedPage, /useWorkspaceContext/);
+  assert.match(scopedPage, /flowCreationReturnPath\(/);
+  assert.match(flowCreationNavigation, /APP_PATHS\.workspaceSystemFlows/);
+  assert.match(flowCreationNavigation, /APP_PATHS\.systemFlows/);
   assert.match(flowForm, /id="flow-system"/);
   assert.match(flowForm, /id="flow-prompt"/);
   assert.match(
