@@ -1,6 +1,11 @@
-import { Alert, Stack, Text } from "@mantine/core";
+import { Alert, Button, Stack, Text } from "@mantine/core";
 import { useState } from "react";
-import { useNavigate, useParams, useSearchParams } from "react-router-dom";
+import {
+  Link,
+  useNavigate,
+  useParams,
+  useSearchParams,
+} from "react-router-dom";
 import { FidesButton } from "../../../components/FidesButton/FidesButton";
 import { WorkspaceReportForm } from "../../../components/WorkspaceReportForm/WorkspaceReportForm";
 import { useTranslation } from "../../../i18n";
@@ -67,10 +72,13 @@ export function EditReportPage() {
         <h2>{t("ui.workspaceReports.edit")}</h2>
       </div>
       <Stack align="flex-start" gap="xs">
+        <Button component={Link} to={returnPath} variant="subtle">
+          {t("ui.workspaceReports.backToReports")}
+        </Button>
         <FidesButton
           loading={createReportVersion.isPending}
           type="button"
-          variant="light"
+          variant="default"
           onClick={() => void createVersion()}
         >
           {t("ui.workspaceReports.createVersion")}
