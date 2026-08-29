@@ -3,9 +3,9 @@ import { RunSetupPage } from "../../../components/RunSetupPage";
 import { useFlowsQuery } from "../../queries/flowsAndRuns";
 import { useWorkspaceReportsQuery } from "../../queries/workspaceReports";
 import { useTranslation } from "../../../i18n";
+import { useWorkspaceReportScope } from "../../reports/workspace-report-scope";
 import { runCreationHandoffPath } from "./run-creation-handoff";
 import { runSetupSelectionFromSearchParameters } from "./runSetupSelection";
-import { useWorkspaceReportScope } from "../../reports/workspace-report-scope";
 
 export function NewRunPage() {
   const flowsQuery = useFlowsQuery();
@@ -31,8 +31,8 @@ export function NewRunPage() {
         <p className="muted">{t("ui.newRun.description")}</p>
       </div>
       <RunSetupPage
-        key={`${selection.flowIds.join(",")}:${selection.reportIds.join(",")}`}
-        existingFlows={flows}
+        key={`${selection.systemId ?? ""}:${selection.flowIds.join(",")}:${selection.reportIds.join(",")}`}
+        existingFlows={selection.availableFlows}
         existingReports={reports}
         initialFlowIds={selection.flowIds}
         initialReportIds={selection.reportIds}

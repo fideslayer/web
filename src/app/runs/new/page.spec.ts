@@ -7,6 +7,7 @@ describe("NewRunPage configured Flow handoff", () => {
 
     expect(page).toContain("const { workspaceName } = useParams()");
     expect(page).toContain("systemId: selection.systemId");
+    expect(page).toContain("existingFlows={selection.availableFlows}");
     expect(page).toContain("workspaceName,");
     expect(page).toContain("runCreationHandoffPath(runs, {");
   });
