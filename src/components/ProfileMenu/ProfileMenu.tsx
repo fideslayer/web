@@ -1,16 +1,23 @@
 import { Menu } from "@mantine/core";
-import { LogOut, Settings, UserRound } from "lucide-react";
+import { Check, Globe2, LogOut, Settings, UserRound } from "lucide-react";
 import { Link, useMatch } from "react-router-dom";
 import { useAuthSession } from "../../auth/auth-session-context";
 import { APP_PATHS } from "../../app/paths";
-import { useTranslation } from "../../i18n";
+import { type Locale, type TranslationKey, useTranslation } from "../../i18n";
+
+const languageOptions: Array<{ label: TranslationKey; value: Locale }> = [
+  { label: "app.settings.language.english", value: "en" },
+  { label: "app.settings.language.spanish", value: "es" },
+  { label: "app.settings.language.hebrew", value: "he" },
+  { label: "app.settings.language.hindi", value: "hi" },
+];
 
 export interface ProfileMenuProperties {
   defaultOpened?: boolean;
 }
 
 export function ProfileMenu({ defaultOpened = false }: ProfileMenuProperties) {
-  const { t } = useTranslation();
+  const { locale, setLocale, t } = useTranslation();
   const authSession = useAuthSession();
   const isSettingsPage = Boolean(useMatch(APP_PATHS.settings));
   const isUserSettingsPage = Boolean(useMatch(APP_PATHS.userSettings));
@@ -53,6 +60,31 @@ export function ProfileMenu({ defaultOpened = false }: ProfileMenuProperties) {
           >
             {t("app.settings.userSettings")}
           </Menu.Item>
+          <Menu.Sub position="left-start">
+            <Menu.Sub.Target>
+              <Menu.Sub.Item
+                leftSection={<Globe2 aria-hidden="true" size={16} />}
+              >
+                {t("app.settings.language.title")}
+              </Menu.Sub.Item>
+            </Menu.Sub.Target>
+            <Menu.Sub.Dropdown>
+              {languageOptions.map(({ label, value }) => {
+                const selected = locale === value;
+                return (
+                  <Menu.Sub.Item
+                    key={value}
+                    rightSection={
+                      selected ? <Check aria-hidden="true" size={16} /> : null
+                    }
+                    onClick={() => setLocale(value)}
+                  >
+                    {t(label)}
+                  </Menu.Sub.Item>
+                );
+              })}
+            </Menu.Sub.Dropdown>
+          </Menu.Sub>
           {authSession ? (
             <>
               <Menu.Divider />
