@@ -6,6 +6,7 @@ import { useTranslation } from "../../../../i18n";
 
 import { SystemReportEditLink } from "./SystemReportEditLink";
 import { SystemReportFlowUsage } from "./SystemReportFlowUsage";
+import { SystemReportVersionStatus } from "./SystemReportVersionStatus";
 
 type SystemReportCatalogItemProperties = {
   flows: Flow[];
@@ -39,6 +40,7 @@ export function SystemReportCatalogItem({
           <Text>
             {report.description || t("ui.workspaceReports.noDescription")}
           </Text>
+          <SystemReportVersionStatus reportId={report.id} />
           <SystemReportFlowUsage
             flows={flows}
             isLoading={isFlowUsageLoading}

@@ -234,6 +234,14 @@ const fixtures = {
   ],
   reportVersions: [
     {
+      created_at: "2026-01-04T10:00:00Z",
+      data: {},
+      entity_id: "report-demo",
+      entity_type: "report",
+      id: "report-demo-version-3",
+      version: 3,
+    },
+    {
       created_at: "2026-01-03T10:00:00Z",
       data: {},
       entity_id: "report-checkout",
