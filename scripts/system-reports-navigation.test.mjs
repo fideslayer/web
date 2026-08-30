@@ -64,14 +64,17 @@ test("a System page links to its scoped Reports page", () => {
     /workspaceUrlSegment\(workspace\.name\) === workspaceName/,
     "a workspace-scoped System route must not use a stale selected Workspace",
   );
+  const reportCatalogItem = source(
+    "app/systems/[systemId]/reports/SystemReportCatalogItem.tsx",
+  );
   assert.match(
-    reportsPage,
+    reportCatalogItem,
     /ui\.system\.reportsUseInFlow/,
     "each persisted Report should provide a visible Flow handoff",
   );
   assert.match(
     reportsPage,
-    /APP_PATHS\.newSystemFlowWithReport\([\s\S]*?report\.id/,
+    /APP_PATHS\.newSystemFlowWithReport\([\s\S]*?reportId/,
     "the Report handoff should retain the chosen Report ID in Flow creation",
   );
   assert.match(
