@@ -17,12 +17,18 @@ Until the migration is complete, preserve the existing TanStack Query boundaries
 
 ## Verification
 
-Run the relevant checks before opening a pull request:
+Run the baseline checks before opening a pull request:
 
 ```sh
-pnpm run lint
-pnpm run build
-pnpm run test
+pnpm lint
+pnpm build
+pnpm test
 ```
 
-For UI changes, also run the applicable Storybook, screenshot, responsive, and WCAG checks described in the pull request.
+Before pushing, run the repository's complete delivery gate:
+
+```sh
+.husky/pre-push
+```
+
+The hook runs the browser accessibility audit, dead-code analysis, affected-source formatting check, component and route screenshot validation, TypeScript/i18n validation, responsive linting, tests, and the production build. For UI changes, inspect the generated screenshots and include the applicable visual evidence in the pull request.
