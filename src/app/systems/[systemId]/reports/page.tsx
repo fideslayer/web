@@ -3,29 +3,26 @@ import {
   Button,
   Group,
   Loader,
-  Paper,
   Stack,
   Text,
   Title,
 } from "@mantine/core";
-import {
-  Link,
-  useLocation,
-  useParams,
-  useSearchParams,
-} from "react-router-dom";
+import { useLocation, useParams, useSearchParams } from "react-router-dom";
 import { useWorkspaceContext } from "../../../../auth/workspace-context";
 import { useTranslation } from "../../../../i18n";
 import { APP_PATHS } from "../../../paths";
 import { workspaceIdForRoute } from "../../../route-workspace";
-import { useSystemReportsQuery } from "../../../queries/flowsAndRuns";
+import {
+  useFlowsQuery,
+  useSystemReportsQuery,
+} from "../../../queries/flowsAndRuns";
 import { ReportCatalogSearchControls } from "./ReportCatalogSearchControls";
 import {
   filterSystemReports,
   reportCatalogSearchFromSearchParameters,
   serializeReportCatalogSearch,
 } from "./reportCatalogSearch";
-import { SystemReportEditLink } from "./SystemReportEditLink";
+import { SystemReportCatalogItem } from "./SystemReportCatalogItem";
 import { SystemReportCreationAction } from "./SystemReportCreationAction";
 import { SystemReportEmptyState } from "./SystemReportEmptyState";
 import { SystemReportFlowCreationAction } from "./SystemReportFlowCreationAction";
@@ -43,7 +40,11 @@ export function SystemReportsPage() {
     workspaces,
   });
   const reportsQuery = useSystemReportsQuery(decodedSystemId);
+  const flowsQuery = useFlowsQuery();
   const reports = reportsQuery.data ?? [];
+  const flows = (flowsQuery.data ?? []).filter(
+    (flow) => flow.system_id === decodedSystemId,
+  );
   const query = reportCatalogSearchFromSearchParameters(searchParameters);
   const filteredReports = filterSystemReports(reports, query);
   const newFlowPath = workspaceId
@@ -101,38 +102,25 @@ export function SystemReportsPage() {
       filteredReports.length ? (
         <ul className="report-registry-list">
           {filteredReports.map((report) => (
-            <li key={report.id}>
-              <Paper withBorder p="md">
-                <Stack gap="xs">
-                  <Text fw={600}>{report.name}</Text>
-                  <Text>
-                    {report.description ||
-                      t("ui.workspaceReports.noDescription")}
-                  </Text>
-                  <Group gap="xs">
-                    <SystemReportEditLink
-                      label={t("ui.workspaceReports.edit")}
-                      reportId={report.id}
-                      returnTo={`${location.pathname}${location.search}`}
-                      workspaceName={workspaceName}
-                    />
-                    {workspaceId ? (
-                      <Button
-                        component={Link}
-                        size="compact-sm"
-                        to={APP_PATHS.newSystemFlowWithReport(
-                          workspaceId,
-                          decodedSystemId,
-                          report.id,
-                        )}
-                      >
-                        {t("ui.system.reportsUseInFlow")}
-                      </Button>
-                    ) : null}
-                  </Group>
-                </Stack>
-              </Paper>
-            </li>
+            <SystemReportCatalogItem
+              flows={flows}
+              isFlowUsageLoading={flowsQuery.isPending}
+              isFlowUsageUnavailable={flowsQuery.isError}
+              key={report.id}
+              newFlowPath={(reportId) =>
+                workspaceId
+                  ? APP_PATHS.newSystemFlowWithReport(
+                      workspaceId,
+                      decodedSystemId,
+                      reportId,
+                    )
+                  : null
+              }
+              onRetryFlowUsage={() => void flowsQuery.refetch()}
+              report={report}
+              returnTo={`${location.pathname}${location.search}`}
+              workspaceName={workspaceName}
+            />
           ))}
         </ul>
       ) : !reportsQuery.isPending &&

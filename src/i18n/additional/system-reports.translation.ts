@@ -17,6 +17,12 @@ export const SYSTEM_REPORTS_TRANSLATIONS = {
     "ui.system.reportsSearchPlaceholder": "Search by name or description",
     "ui.system.reportsSearchEmpty": "No Reports match this search.",
     "ui.system.reportsClearSearch": "Clear search",
+    "ui.system.reportFlowUsageLoading": "Checking Flow use…",
+    "ui.system.reportFlowUsageUnavailable":
+      "Flow use is unavailable right now.",
+    "ui.system.reportFlowUsageRetry": "Try again",
+    "ui.system.reportFlowUsageEmpty": "Not used by any Flows yet.",
+    "ui.system.reportFlowUsage": "Used by {count} Flow(s)",
   },
   hi: {
     "ui.system.reportsLoading": "रिपोर्ट लोड हो रही हैं…",
@@ -35,6 +41,12 @@ export const SYSTEM_REPORTS_TRANSLATIONS = {
     "ui.system.reportsSearchPlaceholder": "नाम या विवरण से खोजें",
     "ui.system.reportsSearchEmpty": "इस खोज से कोई रिपोर्ट मेल नहीं खाती।",
     "ui.system.reportsClearSearch": "खोज साफ़ करें",
+    "ui.system.reportFlowUsageLoading": "फ्लो उपयोग देखा जा रहा है…",
+    "ui.system.reportFlowUsageUnavailable": "फ्लो उपयोग अभी उपलब्ध नहीं है।",
+    "ui.system.reportFlowUsageRetry": "फिर कोशिश करें",
+    "ui.system.reportFlowUsageEmpty":
+      "अभी किसी फ्लो में उपयोग नहीं किया गया है।",
+    "ui.system.reportFlowUsage": "{count} फ्लो में उपयोग किया गया",
   },
   es: {
     "ui.system.reportsLoading": "Cargando informes…",
@@ -54,6 +66,12 @@ export const SYSTEM_REPORTS_TRANSLATIONS = {
     "ui.system.reportsSearchEmpty":
       "No hay informes que coincidan con esta búsqueda.",
     "ui.system.reportsClearSearch": "Borrar búsqueda",
+    "ui.system.reportFlowUsageLoading": "Comprobando el uso en flujos…",
+    "ui.system.reportFlowUsageUnavailable":
+      "El uso en flujos no está disponible ahora mismo.",
+    "ui.system.reportFlowUsageRetry": "Intentar de nuevo",
+    "ui.system.reportFlowUsageEmpty": "Aún no se usa en ningún flujo.",
+    "ui.system.reportFlowUsage": "Usado por {count} flujo(s)",
   },
   he: {
     "ui.system.reportsLoading": "טוען דוחות…",
@@ -71,5 +89,10 @@ export const SYSTEM_REPORTS_TRANSLATIONS = {
     "ui.system.reportsSearchPlaceholder": "חיפוש לפי שם או תיאור",
     "ui.system.reportsSearchEmpty": "אין דוחות התואמים לחיפוש הזה.",
     "ui.system.reportsClearSearch": "ניקוי החיפוש",
+    "ui.system.reportFlowUsageLoading": "בודק שימוש בזרימות…",
+    "ui.system.reportFlowUsageUnavailable": "השימוש בזרימות אינו זמין כעת.",
+    "ui.system.reportFlowUsageRetry": "ניסיון חוזר",
+    "ui.system.reportFlowUsageEmpty": "עדיין לא נעשה שימוש באף זרימה.",
+    "ui.system.reportFlowUsage": "בשימוש אצל {count} זרימות",
   },
 } as const;
