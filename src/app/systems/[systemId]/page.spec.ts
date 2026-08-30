@@ -53,4 +53,16 @@ describe("SystemPage resource states", () => {
     expect(accessFeedback).toContain('role="status"');
     expect(accessFeedback).toContain('role="alert"');
   });
+
+  it("summarizes persisted Report availability on the System overview", async () => {
+    const page = await readFile(new URL("./page.tsx", import.meta.url), "utf8");
+    const readinessCard = await readFile(
+      new URL("./SystemReportReadinessCard.tsx", import.meta.url),
+      "utf8",
+    );
+
+    expect(page).toContain("<SystemReportReadinessCard");
+    expect(readinessCard).toContain("useSystemReportsQuery(systemId)");
+    expect(readinessCard).toContain("reportsQuery.refetch()");
+  });
 });
