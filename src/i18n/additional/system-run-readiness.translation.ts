@@ -1,0 +1,34 @@
+// cspell:disable
+
+export const SYSTEM_RUN_READINESS_TRANSLATIONS = {
+  en: {
+    "ui.system.runsReadinessLoading": "Loading Run activity…",
+    "ui.system.runsReadinessUnavailable":
+      "Run activity is unavailable right now.",
+    "ui.system.runsReadinessCount": "{count} Runs recorded.",
+    "ui.system.runsReadinessNone": "No Runs have been recorded yet.",
+    "ui.system.runsReview": "Review Runs",
+  },
+  hi: {
+    "ui.system.runsReadinessLoading": "रन गतिविधि लोड हो रही है…",
+    "ui.system.runsReadinessUnavailable": "रन गतिविधि अभी उपलब्ध नहीं है।",
+    "ui.system.runsReadinessCount": "{count} रन दर्ज किए गए हैं।",
+    "ui.system.runsReadinessNone": "अभी तक कोई रन दर्ज नहीं किया गया है।",
+    "ui.system.runsReview": "रन की समीक्षा करें",
+  },
+  es: {
+    "ui.system.runsReadinessLoading": "Cargando actividad de ejecuciones…",
+    "ui.system.runsReadinessUnavailable":
+      "La actividad de ejecuciones no está disponible ahora mismo.",
+    "ui.system.runsReadinessCount": "{count} ejecuciones registradas.",
+    "ui.system.runsReadinessNone": "Todavía no se han registrado ejecuciones.",
+    "ui.system.runsReview": "Revisar ejecuciones",
+  },
+  he: {
+    "ui.system.runsReadinessLoading": "טוען פעילות הרצות…",
+    "ui.system.runsReadinessUnavailable": "פעילות ההרצות אינה זמינה כעת.",
+    "ui.system.runsReadinessCount": "נרשמו {count} הרצות.",
+    "ui.system.runsReadinessNone": "עדיין לא נרשמו הרצות.",
+    "ui.system.runsReview": "סקירת הרצות",
+  },
+} as const;
