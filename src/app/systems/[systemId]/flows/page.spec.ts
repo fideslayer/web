@@ -83,4 +83,20 @@ describe("System Flow catalog", () => {
     expect(rules).toContain("selectedReports.length === 0");
     expect(rules).toContain('t("ui.system.flowReportRulesEmpty")');
   });
+
+  it("keeps unavailable Report rules recoverable instead of presenting them as unselected", async () => {
+    const page = await readFile(new URL("page.tsx", import.meta.url), "utf8");
+    const rules = await readFile(
+      new URL("FlowCatalogReportRules.tsx", import.meta.url),
+      "utf8",
+    );
+
+    expect(page).toContain("isLoading={reportsQuery.isPending}");
+    expect(page).toContain("isUnavailable={reportsQuery.isError}");
+    expect(page).toContain("reportsQuery.refetch()");
+    expect(rules).toContain('t("ui.system.flowReportRulesLoading")');
+    expect(rules).toContain('t("ui.system.flowReportRulesUnavailable")');
+    expect(rules).toContain('t("ui.system.flowReportRulesRetry")');
+    expect(rules).toContain('t("ui.system.flowReportRulesSomeUnavailable")');
+  });
 });

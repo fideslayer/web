@@ -13,6 +13,11 @@ export const SYSTEM_FLOW_TRANSLATIONS = {
     "ui.system.flowsStartRunFailed": "Run could not be started",
     "ui.system.flowReportRules": "Report rules ({count})",
     "ui.system.flowReportRulesEmpty": "No report rules selected.",
+    "ui.system.flowReportRulesLoading": "Loading report rules…",
+    "ui.system.flowReportRulesUnavailable": "Report rules could not be loaded.",
+    "ui.system.flowReportRulesRetry": "Try again",
+    "ui.system.flowReportRulesSomeUnavailable":
+      "Some selected report rules are no longer available.",
   },
   hi: {
     "ui.system.flowsLoading": "प्रवाह लोड हो रहे हैं…",
@@ -29,6 +34,11 @@ export const SYSTEM_FLOW_TRANSLATIONS = {
     "ui.system.flowsStartRunFailed": "रन शुरू नहीं हो सका",
     "ui.system.flowReportRules": "रिपोर्ट नियम ({count})",
     "ui.system.flowReportRulesEmpty": "कोई रिपोर्ट नियम चयनित नहीं है।",
+    "ui.system.flowReportRulesLoading": "रिपोर्ट नियम लोड हो रहे हैं…",
+    "ui.system.flowReportRulesUnavailable": "रिपोर्ट नियम लोड नहीं हो सके।",
+    "ui.system.flowReportRulesRetry": "फिर कोशिश करें",
+    "ui.system.flowReportRulesSomeUnavailable":
+      "कुछ चयनित रिपोर्ट नियम अब उपलब्ध नहीं हैं।",
   },
   es: {
     "ui.system.flowsLoading": "Cargando flujos…",
@@ -46,6 +56,12 @@ export const SYSTEM_FLOW_TRANSLATIONS = {
     "ui.system.flowsStartRunFailed": "No se pudo iniciar la ejecución",
     "ui.system.flowReportRules": "Reglas de informes ({count})",
     "ui.system.flowReportRulesEmpty": "No se seleccionaron reglas de informes.",
+    "ui.system.flowReportRulesLoading": "Cargando reglas de informes…",
+    "ui.system.flowReportRulesUnavailable":
+      "No se pudieron cargar las reglas de informes.",
+    "ui.system.flowReportRulesRetry": "Intentar de nuevo",
+    "ui.system.flowReportRulesSomeUnavailable":
+      "Algunas reglas de informe seleccionadas ya no están disponibles.",
   },
   he: {
     "ui.system.flowsLoading": "טוען זרימות…",
@@ -61,5 +77,10 @@ export const SYSTEM_FLOW_TRANSLATIONS = {
     "ui.system.flowsStartRunFailed": "לא ניתן היה להתחיל את ההרצה",
     "ui.system.flowReportRules": "כללי דוחות ({count})",
     "ui.system.flowReportRulesEmpty": "לא נבחרו כללי דוחות.",
+    "ui.system.flowReportRulesLoading": "טוען כללי דוחות…",
+    "ui.system.flowReportRulesUnavailable": "לא ניתן היה לטעון את כללי הדוחות.",
+    "ui.system.flowReportRulesRetry": "ניסיון חוזר",
+    "ui.system.flowReportRulesSomeUnavailable":
+      "חלק מכללי הדוחות שנבחרו אינם זמינים עוד.",
   },
 } as const;

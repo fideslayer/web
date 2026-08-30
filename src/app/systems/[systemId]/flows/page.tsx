@@ -104,6 +104,9 @@ export function SystemFlowsPage() {
                 <h3>{flow.name}</h3>
                 <p className="muted">{flow.skill}</p>
                 <FlowCatalogReportRules
+                  isLoading={reportsQuery.isPending}
+                  isUnavailable={reportsQuery.isError}
+                  onRetry={() => void reportsQuery.refetch()}
                   reportIds={flow.report_ids}
                   reports={reportsQuery.data ?? []}
                   returnTo={`${location.pathname}${location.search}`}
