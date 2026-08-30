@@ -9,6 +9,9 @@ const source = (path) => readFileSync(join(root, "src", path), "utf8");
 test("a System page links to its scoped Reports page", () => {
   const paths = source("app/paths.ts");
   const systemPage = source("app/systems/[systemId]/page.tsx");
+  const systemReportReadinessCard = source(
+    "app/systems/[systemId]/SystemReportReadinessCard.tsx",
+  );
   const router = source("app/systems/[systemId]/router.tsx");
   const reportsPagePath = "app/systems/[systemId]/reports/page.tsx";
   const routeWorkspacePath = "app/route-workspace.ts";
@@ -28,8 +31,13 @@ test("a System page links to its scoped Reports page", () => {
   );
   assert.match(
     systemPage,
-    /APP_PATHS\.systemReports\(decodedSystemId\)/,
-    "the System page should provide a Reports link for itself",
+    /<SystemReportReadinessCard/,
+    "the System page should provide a Report availability card",
+  );
+  assert.match(
+    systemReportReadinessCard,
+    /APP_PATHS\.systemReports\(systemId\)/,
+    "the System Report availability card should provide a Reports link for itself",
   );
   assert.match(
     router,

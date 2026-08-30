@@ -4,6 +4,7 @@ import { APP_PATHS } from "../../paths";
 import { useTranslation } from "../../../i18n";
 import { useSystemQuery } from "../../queries/workspaceData";
 import { SystemRunHistoryCard } from "./SystemRunHistoryCard";
+import { SystemReportReadinessCard } from "./SystemReportReadinessCard";
 
 export function SystemPage() {
   const { systemId = "", workspaceName } = useParams();
@@ -81,6 +82,10 @@ export function SystemPage() {
               {t("ui.system.createEnvironment")}
             </Link>
           </div>
+          <SystemReportReadinessCard
+            systemId={decodedSystemId}
+            workspaceName={workspaceName}
+          />
           <div className="settings-card settings-link-card">
             <div>
               <h3>{t("ui.system.runsTitle")}</h3>
@@ -115,25 +120,6 @@ export function SystemPage() {
               }
             >
               {t("ui.systemsOverview.flows")}
-            </Link>
-          </div>
-          <div className="settings-card settings-link-card">
-            <div>
-              <h3>{t("ui.workspaceReports.title")}</h3>
-              <p className="muted">{t("ui.workspaceReports.description")}</p>
-            </div>
-            <Link
-              className="use-in-run-link"
-              to={
-                workspaceName
-                  ? APP_PATHS.workspaceSystemReports(
-                      workspaceName,
-                      decodedSystemId,
-                    )
-                  : APP_PATHS.systemReports(decodedSystemId)
-              }
-            >
-              {t("ui.workspaceReports.title")}
             </Link>
           </div>
         </>
