@@ -7,6 +7,7 @@ const queryKeys = {
     ["workspace-reports", workspaceId] as const,
   workspaceReport: (workspaceId: string, reportId: string) =>
     ["workspace-reports", workspaceId, reportId] as const,
+  reportVersions: (reportId: string) => ["report-versions", reportId] as const,
 };
 
 type ReportChanges = Pick<WorkspaceReport, "name" | "description" | "template">;
@@ -24,6 +25,14 @@ export function useWorkspaceReportQuery(workspaceId: string, reportId: string) {
     queryKey: queryKeys.workspaceReport(workspaceId, reportId),
     queryFn: () => api.getWorkspaceReport(workspaceId, reportId),
     enabled: Boolean(workspaceId && reportId),
+  });
+}
+
+export function useReportVersionsQuery(reportId: string) {
+  return useQuery({
+    queryKey: queryKeys.reportVersions(reportId),
+    queryFn: () => api.listReportVersions(reportId),
+    enabled: Boolean(reportId),
   });
 }
 
@@ -66,9 +75,14 @@ export function useCreateReportVersionMutation(workspaceId: string) {
   return useMutation({
     mutationFn: api.createReportVersion,
     onSuccess: (_, reportId) =>
-      queryClient.invalidateQueries({
-        queryKey: queryKeys.workspaceReport(workspaceId, reportId),
-      }),
+      Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: queryKeys.workspaceReport(workspaceId, reportId),
+        }),
+        queryClient.invalidateQueries({
+          queryKey: queryKeys.reportVersions(reportId),
+        }),
+      ]),
   });
 }
 

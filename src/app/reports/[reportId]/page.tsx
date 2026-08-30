@@ -1,27 +1,24 @@
-import { Alert, Button, Stack, Text } from "@mantine/core";
 import { useState } from "react";
-import {
-  Link,
-  useNavigate,
-  useParams,
-  useSearchParams,
-} from "react-router-dom";
-import { FidesButton } from "../../../components/FidesButton/FidesButton";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { WorkspaceReportForm } from "../../../components/WorkspaceReportForm/WorkspaceReportForm";
 import { useTranslation } from "../../../i18n";
 import { APP_PATHS } from "../../paths";
 import { systemReportReturnPath } from "../../system-report-navigation";
 import {
   useCreateReportVersionMutation,
+  useReportVersionsQuery,
   useUpdateWorkspaceReportMutation,
   useWorkspaceReportQuery,
 } from "../../queries/workspaceReports";
 import { useWorkspaceReportScope } from "../workspace-report-scope";
+import { ReportVersionActions } from "./ReportVersionActions";
+import { ReportVersionHistory } from "./ReportVersionHistory";
 
 export function EditReportPage() {
   const { reportId = "" } = useParams();
   const { workspaceId, workspaceName } = useWorkspaceReportScope();
   const reportQuery = useWorkspaceReportQuery(workspaceId, reportId);
+  const reportVersionsQuery = useReportVersionsQuery(reportId);
   const updateReport = useUpdateWorkspaceReportMutation(workspaceId);
   const createReportVersion = useCreateReportVersionMutation(workspaceId);
   const { t } = useTranslation();
@@ -71,27 +68,19 @@ export function EditReportPage() {
         <p className="eyebrow">{t("ui.workspaceReports.eyebrow")}</p>
         <h2>{t("ui.workspaceReports.edit")}</h2>
       </div>
-      <Stack align="flex-start" gap="xs">
-        <Button component={Link} to={returnPath} variant="subtle">
-          {t("ui.workspaceReports.backToReports")}
-        </Button>
-        <FidesButton
-          loading={createReportVersion.isPending}
-          type="button"
-          variant="default"
-          onClick={() => void createVersion()}
-        >
-          {t("ui.workspaceReports.createVersion")}
-        </FidesButton>
-        {versionCreated ? (
-          <Text c="green">{t("ui.workspaceReports.versionCreated")}</Text>
-        ) : null}
-        {versionError ? (
-          <Alert color="red" role="alert">
-            {versionError}
-          </Alert>
-        ) : null}
-      </Stack>
+      <ReportVersionActions
+        error={versionError}
+        isCreated={versionCreated}
+        isCreating={createReportVersion.isPending}
+        onCreate={() => void createVersion()}
+        returnPath={returnPath}
+      />
+      <ReportVersionHistory
+        error={reportVersionsQuery.error}
+        isLoading={reportVersionsQuery.isPending}
+        onRetry={() => void reportVersionsQuery.refetch()}
+        versions={reportVersionsQuery.data ?? []}
+      />
       <WorkspaceReportForm
         initialReport={report}
         onSave={async (changes) => {

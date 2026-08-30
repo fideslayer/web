@@ -1,12 +1,11 @@
 // cspell:disable
-import {
-  WORKSPACE_REPORT_FEEDBACK_TRANSLATIONS,
-  type WorkspaceReportFeedbackTranslationKey,
-} from "./workspace-report-feedback.translation";
+import { WORKSPACE_REPORT_FEEDBACK_TRANSLATIONS } from "./workspace-report-feedback.translation";
+import { WORKSPACE_REPORT_VERSION_TRANSLATIONS } from "./workspace-report-version.translation";
 
 export const WORKSPACE_REPORT_TRANSLATIONS = {
   en: {
     ...WORKSPACE_REPORT_FEEDBACK_TRANSLATIONS.en,
+    ...WORKSPACE_REPORT_VERSION_TRANSLATIONS.en,
     "ui.workspaceReports.eyebrow": "Workspace reports",
     "ui.workspaceReports.title": "Reports",
     "ui.workspaceReports.description":
@@ -40,6 +39,7 @@ export const WORKSPACE_REPORT_TRANSLATIONS = {
   },
   hi: {
     ...WORKSPACE_REPORT_FEEDBACK_TRANSLATIONS.hi,
+    ...WORKSPACE_REPORT_VERSION_TRANSLATIONS.hi,
     "ui.workspaceReports.eyebrow": "कार्यक्षेत्र रिपोर्ट",
     "ui.workspaceReports.title": "रिपोर्टों",
     "ui.workspaceReports.description":
@@ -51,7 +51,6 @@ export const WORKSPACE_REPORT_TRANSLATIONS = {
     "ui.workspaceReports.delete": "मिटाना",
     "ui.workspaceReports.createVersion": "संस्करण बनाएँ",
     "ui.workspaceReports.versionCreated": "रिपोर्ट संस्करण बनाया गया",
-
     "ui.workspaceReports.empty":
       "अभी तक कोई कार्यस्थान रिपोर्ट नहीं. सत्यापन प्रारंभ करने से पहले एक बनाएं.",
     "ui.workspaceReports.setup.eyebrow": "4. रिपोर्ट",
@@ -75,6 +74,7 @@ export const WORKSPACE_REPORT_TRANSLATIONS = {
   },
   es: {
     ...WORKSPACE_REPORT_FEEDBACK_TRANSLATIONS.es,
+    ...WORKSPACE_REPORT_VERSION_TRANSLATIONS.es,
     "ui.workspaceReports.eyebrow": "Informes del espacio de trabajo",
     "ui.workspaceReports.title": "Informes",
     "ui.workspaceReports.description":
@@ -86,7 +86,6 @@ export const WORKSPACE_REPORT_TRANSLATIONS = {
     "ui.workspaceReports.delete": "Eliminar",
     "ui.workspaceReports.createVersion": "Crear versión",
     "ui.workspaceReports.versionCreated": "Versión del informe creada",
-
     "ui.workspaceReports.empty":
       "Aún no hay informes del espacio de trabajo. Crea uno antes de iniciar una validación.",
     "ui.workspaceReports.setup.eyebrow": "4. Informe",
@@ -111,6 +110,7 @@ export const WORKSPACE_REPORT_TRANSLATIONS = {
   },
   he: {
     ...WORKSPACE_REPORT_FEEDBACK_TRANSLATIONS.he,
+    ...WORKSPACE_REPORT_VERSION_TRANSLATIONS.he,
     "ui.workspaceReports.eyebrow": "דוחות סביבת העבודה",
     "ui.workspaceReports.title": "דוחות",
     "ui.workspaceReports.description":
@@ -122,7 +122,6 @@ export const WORKSPACE_REPORT_TRANSLATIONS = {
     "ui.workspaceReports.delete": "מחיקה",
     "ui.workspaceReports.createVersion": "יצירת גרסה",
     "ui.workspaceReports.versionCreated": "גרסת הדוח נוצרה",
-
     "ui.workspaceReports.empty":
       "אין עדיין דוחות בסביבת העבודה. יש ליצור אחד לפני תחילת ולידציה.",
     "ui.workspaceReports.setup.eyebrow": "4. דוח",
@@ -146,5 +145,4 @@ export const WORKSPACE_REPORT_TRANSLATIONS = {
 } as const;
 
 export type WorkspaceReportTranslationKey =
-  | keyof typeof WORKSPACE_REPORT_TRANSLATIONS.en
-  | WorkspaceReportFeedbackTranslationKey;
+  keyof (typeof WORKSPACE_REPORT_TRANSLATIONS)["en"];

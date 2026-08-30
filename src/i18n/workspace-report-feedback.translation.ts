@@ -73,6 +73,3 @@ export const WORKSPACE_REPORT_FEEDBACK_TRANSLATIONS = {
     "ui.workspaceReports.clearSearch": "ניקוי החיפוש",
   },
 } as const;
-
-export type WorkspaceReportFeedbackTranslationKey =
-  keyof typeof WORKSPACE_REPORT_FEEDBACK_TRANSLATIONS.en;
