@@ -1,5 +1,6 @@
 // cspell:disable
 
+import { SYSTEM_ENVIRONMENT_READINESS_TRANSLATIONS } from "./system-environment-readiness.translation";
 import { SYSTEM_REPORTS_TRANSLATIONS } from "./system-reports.translation";
 import { SYSTEM_FLOW_READINESS_TRANSLATIONS } from "./system-flow-readiness.translation";
 import { SYSTEM_REPORT_READINESS_TRANSLATIONS } from "./system-report-readiness.translation";
@@ -20,6 +21,7 @@ export const SYSTEM_TRANSLATIONS = {
       "Update the System and its Environments.",
     "ui.system.edit": "Edit systems and environments",
     ...SYSTEM_NAVIGATION_TRANSLATIONS.en,
+    ...SYSTEM_ENVIRONMENT_READINESS_TRANSLATIONS.en,
     ...SYSTEM_RESOURCE_STATE_TRANSLATIONS.en,
     "ui.system.created": "System created",
     "ui.system.alreadyExists": "System already exists",
@@ -48,6 +50,7 @@ export const SYSTEM_TRANSLATIONS = {
       "सिस्टम और उसके परिवेश को अपडेट करें।",
     "ui.system.edit": "सिस्टम और परिवेश संपादित करें",
     ...SYSTEM_NAVIGATION_TRANSLATIONS.hi,
+    ...SYSTEM_ENVIRONMENT_READINESS_TRANSLATIONS.hi,
     ...SYSTEM_RESOURCE_STATE_TRANSLATIONS.hi,
     "ui.system.created": "सिस्टम बनाया गया",
     "ui.system.alreadyExists": "सिस्टम पहले से मौजूद है",
@@ -76,6 +79,7 @@ export const SYSTEM_TRANSLATIONS = {
       "Actualiza el sistema y sus entornos.",
     "ui.system.edit": "Editar sistemas y entornos",
     ...SYSTEM_NAVIGATION_TRANSLATIONS.es,
+    ...SYSTEM_ENVIRONMENT_READINESS_TRANSLATIONS.es,
     ...SYSTEM_RESOURCE_STATE_TRANSLATIONS.es,
     "ui.system.created": "Sistema creado",
     "ui.system.alreadyExists": "El sistema ya existe",
@@ -102,6 +106,7 @@ export const SYSTEM_TRANSLATIONS = {
     "ui.system.configurationDescription": "עדכון המערכת והסביבות שלה.",
     "ui.system.edit": "עריכת מערכות וסביבות",
     ...SYSTEM_NAVIGATION_TRANSLATIONS.he,
+    ...SYSTEM_ENVIRONMENT_READINESS_TRANSLATIONS.he,
     ...SYSTEM_RESOURCE_STATE_TRANSLATIONS.he,
     "ui.system.created": "המערכת נוצרה",
     "ui.system.alreadyExists": "המערכת כבר קיימת",

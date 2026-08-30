@@ -3,6 +3,7 @@ import { Alert, Button, Group, Loader, Stack, Text } from "@mantine/core";
 import { APP_PATHS } from "../../paths";
 import { useTranslation } from "../../../i18n";
 import { useSystemQuery } from "../../queries/workspaceData";
+import { SystemEnvironmentReadinessCard } from "./SystemEnvironmentReadinessCard";
 import { SystemFlowReadinessCard } from "./SystemFlowReadinessCard";
 import { SystemRunHistoryCard } from "./SystemRunHistoryCard";
 import { SystemReportReadinessCard } from "./SystemReportReadinessCard";
@@ -13,6 +14,9 @@ export function SystemPage() {
   const { t } = useTranslation();
   const decodedSystemId = decodeURIComponent(systemId);
   const systemQuery = useSystemQuery(decodedSystemId);
+  const environmentsPath = workspaceName
+    ? APP_PATHS.workspaceSystemEnvironments(workspaceName, decodedSystemId)
+    : APP_PATHS.systemEnvironments(decodedSystemId);
   const flowsPath = workspaceName
     ? APP_PATHS.workspaceSystemFlows(workspaceName, decodedSystemId)
     : APP_PATHS.systemFlows(decodedSystemId);
@@ -71,25 +75,10 @@ export function SystemPage() {
               {t("ui.system.edit")}
             </Link>
           </div>
-          <div className="settings-card settings-link-card">
-            <div>
-              <h3>{t("ui.system.environments")}</h3>
-              <p className="muted">{t("ui.system.environmentsDescription")}</p>
-            </div>
-            <Link
-              className="use-in-run-link"
-              to={
-                workspaceName
-                  ? APP_PATHS.workspaceSystemEnvironments(
-                      workspaceName,
-                      decodedSystemId,
-                    )
-                  : APP_PATHS.systemEnvironments(decodedSystemId)
-              }
-            >
-              {t("ui.system.createEnvironment")}
-            </Link>
-          </div>
+          <SystemEnvironmentReadinessCard
+            environmentsPath={environmentsPath}
+            systemId={decodedSystemId}
+          />
           <SystemFlowReadinessCard
             flowsPath={flowsPath}
             heading={t("ui.systemsOverview.flows")}
