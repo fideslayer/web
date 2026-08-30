@@ -232,6 +232,24 @@ const fixtures = {
       updated_at: "2026-01-01T10:00:00Z",
     },
   ],
+  reportVersions: [
+    {
+      created_at: "2026-01-03T10:00:00Z",
+      data: {},
+      entity_id: "report-checkout",
+      entity_type: "report",
+      id: "report-checkout-version-2",
+      version: 2,
+    },
+    {
+      created_at: "2026-01-02T10:00:00Z",
+      data: {},
+      entity_id: "report-checkout",
+      entity_type: "report",
+      id: "report-checkout-version-1",
+      version: 1,
+    },
+  ],
   reports: [
     {
       id: "report-demo",
@@ -294,6 +312,10 @@ async function startMockServer() {
     else if (path === "/workspaces") body = fixtures.workspaces;
     else if (path.match(/^\/workspaces\/[^/]+\/memberships$/))
       body = fixtures.workspaceMemberships;
+    else if (path.match(/^\/reports\/[^/]+\/versions$/))
+      body = fixtures.reportVersions.filter(
+        (version) => version.entity_id === path.split("/")[2],
+      );
     else if (path.match(/^\/workspaces\/[^/]+\/reports\/[^/]+$/))
       body =
         fixtures.workspaceReports.find(
