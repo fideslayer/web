@@ -28,6 +28,24 @@ test("workspace transfer delegates export, planning, and decisions to the Regist
   assert.doesNotMatch(transfer, /createSystem|createFlow|writeEnvironment/);
 });
 
+test("workspace settings plans Handbook imports through Registry before explicit resolution", () => {
+  const settings = source("components/SettingsPage/SettingsPage.tsx");
+  const section = source(
+    "components/SettingsPage/WorkspaceTransferSection.tsx",
+  );
+  const modal = source("components/SettingsPage/WorkspaceImportModal.tsx");
+
+  assert.match(settings, /<WorkspaceTransferSection/);
+  assert.match(
+    section,
+    /planWorkspaceImportFile\(\{ file, planWorkspaceImport \}\)/,
+  );
+  assert.match(section, /<WorkspaceImportModal/);
+  assert.match(modal, /<PlanImportView/);
+  assert.match(modal, /decideWorkspaceImport\(plan\.planId, "approve"\)/);
+  assert.match(modal, /decideWorkspaceImport\(plan\.planId, "deny"\)/);
+});
+
 test("mobile exports use the native share sheet before falling back to download", () => {
   const transfer = source("workspaceTransfer.ts");
 
