@@ -109,6 +109,23 @@ describe("SystemPage resource states", () => {
     expect(nextStepCard).toContain('t("ui.system.nextStepTitle")');
   });
 
+  it("shows the current System's recorded Run history with recoverable states", async () => {
+    const page = await readFile(new URL("./page.tsx", import.meta.url), "utf8");
+    const historyCard = await readFile(
+      new URL("./SystemRunHistoryCard.tsx", import.meta.url),
+      "utf8",
+    );
+
+    expect(page).toContain("<SystemRunHistoryCard");
+    expect(historyCard).toContain("useFlowsQuery");
+    expect(historyCard).toContain("useRunsQuery");
+    expect(historyCard).toContain("systemRunHistoryCount(");
+    expect(historyCard).toContain(
+      "Promise.all([flowsQuery.refetch(), runsQuery.refetch()])",
+    );
+    expect(historyCard).toContain('t("ui.system.runHistoryReadinessCount"');
+  });
+
   it("summarizes persisted Run activity on the System overview", async () => {
     const page = await readFile(new URL("./page.tsx", import.meta.url), "utf8");
     const readinessCard = await readFile(
