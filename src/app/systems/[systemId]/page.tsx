@@ -3,6 +3,7 @@ import { Alert, Button, Group, Loader, Stack, Text } from "@mantine/core";
 import { APP_PATHS } from "../../paths";
 import { useTranslation } from "../../../i18n";
 import { useSystemQuery } from "../../queries/workspaceData";
+import { SystemFlowReadinessCard } from "./SystemFlowReadinessCard";
 import { SystemRunHistoryCard } from "./SystemRunHistoryCard";
 import { SystemReportReadinessCard } from "./SystemReportReadinessCard";
 
@@ -11,6 +12,9 @@ export function SystemPage() {
   const { t } = useTranslation();
   const decodedSystemId = decodeURIComponent(systemId);
   const systemQuery = useSystemQuery(decodedSystemId);
+  const flowsPath = workspaceName
+    ? APP_PATHS.workspaceSystemFlows(workspaceName, decodedSystemId)
+    : APP_PATHS.systemFlows(decodedSystemId);
 
   return (
     <section className="system-page" aria-labelledby="system-page-title">
@@ -82,6 +86,11 @@ export function SystemPage() {
               {t("ui.system.createEnvironment")}
             </Link>
           </div>
+          <SystemFlowReadinessCard
+            flowsPath={flowsPath}
+            heading={t("ui.systemsOverview.flows")}
+            systemId={decodedSystemId}
+          />
           <SystemReportReadinessCard
             systemId={decodedSystemId}
             workspaceName={workspaceName}
@@ -103,25 +112,6 @@ export function SystemPage() {
             systemId={decodedSystemId}
             workspaceName={workspaceName}
           />
-          <div className="settings-card settings-link-card">
-            <div>
-              <h3>{t("ui.systemsOverview.flows")}</h3>
-              <p className="muted">{t("ui.system.pageDescription")}</p>
-            </div>
-            <Link
-              className="use-in-run-link"
-              to={
-                workspaceName
-                  ? APP_PATHS.workspaceSystemFlows(
-                      workspaceName,
-                      decodedSystemId,
-                    )
-                  : APP_PATHS.systemFlows(decodedSystemId)
-              }
-            >
-              {t("ui.systemsOverview.flows")}
-            </Link>
-          </div>
         </>
       ) : null}
     </section>
