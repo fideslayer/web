@@ -6,6 +6,7 @@ import { useSystemQuery } from "../../queries/workspaceData";
 import { SystemFlowReadinessCard } from "./SystemFlowReadinessCard";
 import { SystemRunHistoryCard } from "./SystemRunHistoryCard";
 import { SystemReportReadinessCard } from "./SystemReportReadinessCard";
+import { SystemRunReadinessCard } from "./SystemRunReadinessCard";
 
 export function SystemPage() {
   const { systemId = "", workspaceName } = useParams();
@@ -15,6 +16,9 @@ export function SystemPage() {
   const flowsPath = workspaceName
     ? APP_PATHS.workspaceSystemFlows(workspaceName, decodedSystemId)
     : APP_PATHS.systemFlows(decodedSystemId);
+  const runsPath = workspaceName
+    ? APP_PATHS.workspaceSystemRuns(workspaceName, decodedSystemId)
+    : APP_PATHS.systemRuns(decodedSystemId);
 
   return (
     <section className="system-page" aria-labelledby="system-page-title">
@@ -95,19 +99,10 @@ export function SystemPage() {
             systemId={decodedSystemId}
             workspaceName={workspaceName}
           />
-          <div className="settings-card settings-link-card">
-            <div>
-              <h3>{t("ui.system.runsTitle")}</h3>
-              <p className="muted">{t("ui.system.runsDescription")}</p>
-            </div>
-            <Link
-              className="use-in-run-link"
-              // prettier-ignore
-              to={workspaceName ? APP_PATHS.workspaceSystemRuns(workspaceName, decodedSystemId) : APP_PATHS.systemRuns(decodedSystemId)}
-            >
-              {t("ui.system.runsTitle")}
-            </Link>
-          </div>
+          <SystemRunReadinessCard
+            runsPath={runsPath}
+            systemId={decodedSystemId}
+          />
           <SystemRunHistoryCard
             systemId={decodedSystemId}
             workspaceName={workspaceName}

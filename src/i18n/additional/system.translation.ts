@@ -3,6 +3,7 @@
 import { SYSTEM_REPORTS_TRANSLATIONS } from "./system-reports.translation";
 import { SYSTEM_FLOW_READINESS_TRANSLATIONS } from "./system-flow-readiness.translation";
 import { SYSTEM_REPORT_READINESS_TRANSLATIONS } from "./system-report-readiness.translation";
+import { SYSTEM_RUN_READINESS_TRANSLATIONS } from "./system-run-readiness.translation";
 import { SYSTEM_FLOW_TRANSLATIONS } from "./system-flow.translation";
 import { SYSTEM_NAVIGATION_TRANSLATIONS } from "./system-navigation.translation";
 import { SYSTEM_RESOURCE_STATE_TRANSLATIONS } from "./system-resource-state.translation";
@@ -33,6 +34,7 @@ export const SYSTEM_TRANSLATIONS = {
     "ui.system.view": "View System",
     ...SYSTEM_REPORTS_TRANSLATIONS.en,
     ...SYSTEM_REPORT_READINESS_TRANSLATIONS.en,
+    ...SYSTEM_RUN_READINESS_TRANSLATIONS.en,
     ...SYSTEM_FLOW_READINESS_TRANSLATIONS.en,
     ...SYSTEM_FLOW_TRANSLATIONS.en,
   },
@@ -60,6 +62,7 @@ export const SYSTEM_TRANSLATIONS = {
     "ui.system.view": "सिस्टम देखें",
     ...SYSTEM_REPORTS_TRANSLATIONS.hi,
     ...SYSTEM_REPORT_READINESS_TRANSLATIONS.hi,
+    ...SYSTEM_RUN_READINESS_TRANSLATIONS.hi,
     ...SYSTEM_FLOW_READINESS_TRANSLATIONS.hi,
     ...SYSTEM_FLOW_TRANSLATIONS.hi,
   },
@@ -87,6 +90,7 @@ export const SYSTEM_TRANSLATIONS = {
     "ui.system.view": "Ver sistema",
     ...SYSTEM_REPORTS_TRANSLATIONS.es,
     ...SYSTEM_REPORT_READINESS_TRANSLATIONS.es,
+    ...SYSTEM_RUN_READINESS_TRANSLATIONS.es,
     ...SYSTEM_FLOW_READINESS_TRANSLATIONS.es,
     ...SYSTEM_FLOW_TRANSLATIONS.es,
   },
@@ -112,6 +116,7 @@ export const SYSTEM_TRANSLATIONS = {
     "ui.system.view": "הצגת מערכת",
     ...SYSTEM_REPORTS_TRANSLATIONS.he,
     ...SYSTEM_REPORT_READINESS_TRANSLATIONS.he,
+    ...SYSTEM_RUN_READINESS_TRANSLATIONS.he,
     ...SYSTEM_FLOW_READINESS_TRANSLATIONS.he,
     ...SYSTEM_FLOW_TRANSLATIONS.he,
   },

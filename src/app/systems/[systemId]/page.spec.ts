@@ -82,4 +82,23 @@ describe("SystemPage resource states", () => {
     expect(readinessCard).toContain("useSystemReportsQuery(systemId)");
     expect(readinessCard).toContain("reportsQuery.refetch()");
   });
+
+  it("summarizes persisted Run activity on the System overview", async () => {
+    const page = await readFile(new URL("./page.tsx", import.meta.url), "utf8");
+    const readinessCard = await readFile(
+      new URL("./SystemRunReadinessCard.tsx", import.meta.url),
+      "utf8",
+    );
+
+    expect(page).toContain("<SystemRunReadinessCard");
+    expect(readinessCard).toContain("useFlowsQuery");
+    expect(readinessCard).toContain("useRunsQuery");
+    expect(readinessCard).toContain("flow.system_id === systemId");
+    expect(readinessCard).toContain("flowIds.has(run.flow_id)");
+    expect(readinessCard).toContain(
+      "Promise.all([flowsQuery.refetch(), runsQuery.refetch()])",
+    );
+    expect(readinessCard).toContain('t("ui.system.runsReadinessNone")');
+    expect(readinessCard).toContain('t("ui.system.runsReadinessCount"');
+  });
 });
