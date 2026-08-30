@@ -36,16 +36,14 @@ export function ReportVersionHistory({
           <Title id="report-version-history-title" order={3}>
             {t("ui.workspaceReports.versionHistory")}
           </Title>
-          <Text c="dimmed" size="sm">
+          <Text size="sm">
             {t("ui.workspaceReports.versionHistoryDescription")}
           </Text>
         </div>
         {isLoading ? (
           <Group aria-live="polite" gap="xs">
             <Loader size="sm" />
-            <Text c="dimmed">
-              {t("ui.workspaceReports.versionHistoryLoading")}
-            </Text>
+            <Text>{t("ui.workspaceReports.versionHistoryLoading")}</Text>
           </Group>
         ) : null}
         {error ? (
@@ -63,7 +61,7 @@ export function ReportVersionHistory({
           </Alert>
         ) : null}
         {!isLoading && !error && versions.length === 0 ? (
-          <Text c="dimmed">{t("ui.workspaceReports.versionHistoryEmpty")}</Text>
+          <Text>{t("ui.workspaceReports.versionHistoryEmpty")}</Text>
         ) : null}
         {!isLoading && !error && versions.length > 0 ? (
           <ol>
@@ -74,7 +72,7 @@ export function ReportVersionHistory({
                     version: String(version.version),
                   })}
                 </Text>
-                <Text c="dimmed" size="sm">
+                <Text size="sm">
                   <time dateTime={version.created_at}>
                     {t("ui.workspaceReports.versionCreatedAt", {
                       createdAt: formatReportVersionTimestamp(
