@@ -26,6 +26,8 @@ import {
   serializeReportCatalogSearch,
 } from "./reportCatalogSearch";
 import { SystemReportEditLink } from "./SystemReportEditLink";
+import { SystemReportCreationAction } from "./SystemReportCreationAction";
+import { SystemReportEmptyState } from "./SystemReportEmptyState";
 import { SystemReportFlowCreationAction } from "./SystemReportFlowCreationAction";
 
 export function SystemReportsPage() {
@@ -56,6 +58,10 @@ export function SystemReportsPage() {
           {t("ui.system.reportsTitle")}
         </Title>
         <Text>{t("ui.system.reportsDescription")}</Text>
+        <SystemReportCreationAction
+          returnPath={`${location.pathname}${location.search}`}
+          workspaceName={workspaceName}
+        />
         <SystemReportFlowCreationAction newFlowPath={newFlowPath} />
       </Stack>
       {reportsQuery.isPending ? (
@@ -132,12 +138,11 @@ export function SystemReportsPage() {
       ) : !reportsQuery.isPending &&
         !reportsQuery.isError &&
         reports.length === 0 ? (
-        <Paper className="empty" withBorder p="xl">
-          <Stack align="flex-start" gap="sm">
-            <Text>{t("ui.system.reportsEmpty")}</Text>
-            <SystemReportFlowCreationAction newFlowPath={newFlowPath} />
-          </Stack>
-        </Paper>
+        <SystemReportEmptyState
+          newFlowPath={newFlowPath}
+          returnPath={`${location.pathname}${location.search}`}
+          workspaceName={workspaceName}
+        />
       ) : null}
     </section>
   );
