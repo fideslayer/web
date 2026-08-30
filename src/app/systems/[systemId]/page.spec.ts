@@ -10,6 +10,23 @@ describe("SystemPage resource states", () => {
     expect(page).toContain("!systemQuery.isPending && !systemQuery.isError");
   });
 
+  it("summarizes Flow readiness with recoverable loading, failure, and empty states", async () => {
+    const page = await readFile(new URL("page.tsx", import.meta.url), "utf8");
+    const readinessCard = await readFile(
+      new URL("SystemFlowReadinessCard.tsx", import.meta.url),
+      "utf8",
+    );
+
+    expect(page).toContain("<SystemFlowReadinessCard");
+    expect(readinessCard).toContain("useFlowsQuery");
+    expect(readinessCard).toContain("flow.system_id === systemId");
+    expect(readinessCard).toContain("flowsQuery.isPending");
+    expect(readinessCard).toContain("flowsQuery.isError");
+    expect(readinessCard).toContain("flowsQuery.refetch()");
+    expect(readinessCard).toContain('t("ui.system.flowsReadinessNone")');
+    expect(readinessCard).toContain('t("ui.system.flowsReadinessCount"');
+  });
+
   it("offers an accessible retry when the persisted System cannot be loaded", async () => {
     const page = await readFile(new URL("./page.tsx", import.meta.url), "utf8");
 
