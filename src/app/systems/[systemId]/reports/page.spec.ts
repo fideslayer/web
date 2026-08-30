@@ -18,11 +18,19 @@ describe("System Report catalog creation", () => {
       new URL("./SystemReportFlowUsage.tsx", import.meta.url),
       "utf8",
     );
+    const versionStatus = await readFile(
+      new URL("./SystemReportVersionStatus.tsx", import.meta.url),
+      "utf8",
+    );
 
     expect(page).toContain("<SystemReportCreationAction");
     expect(page).toContain("<SystemReportEmptyState");
     expect(page).toContain("<SystemReportCatalogItem");
     expect(usage).toContain("flowsUsingReport(flows, reportId)");
+    expect(versionStatus).toContain("useReportVersionsQuery(reportId)");
+    expect(versionStatus).toContain(
+      "latestReportVersion(versionsQuery.data ?? [])",
+    );
     expect(page).toContain("const flowsQuery = useFlowsQuery()");
     expect(page).toContain("`${location.pathname}${location.search}`");
     expect(action).toContain("systemReportCreationPath(");
