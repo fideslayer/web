@@ -20,6 +20,7 @@ describe("runSetupSelectionFromSearchParameters", () => {
         reports,
       ),
     ).toEqual({
+      availableFlows: flows,
       flowIds: ["flow-checkout"],
       reportIds: ["report-security"],
       systemId: "system-checkout",
@@ -34,6 +35,7 @@ describe("runSetupSelectionFromSearchParameters", () => {
         reports,
       ),
     ).toEqual({
+      availableFlows: flows,
       flowIds: ["flow-checkout"],
       reportIds: ["report-performance", "report-security"],
       systemId: "system-checkout",
@@ -47,6 +49,41 @@ describe("runSetupSelectionFromSearchParameters", () => {
         flows,
         reports,
       ),
-    ).toEqual({ flowIds: [], reportIds: [], systemId: undefined });
+    ).toEqual({
+      availableFlows: flows,
+      flowIds: [],
+      reportIds: [],
+      systemId: undefined,
+    });
+  });
+
+  it("limits available Flows and the Run handoff to a valid requested System", () => {
+    expect(
+      runSetupSelectionFromSearchParameters(
+        new URLSearchParams("system=system-billing&flow=flow-checkout"),
+        flows,
+        reports,
+      ),
+    ).toEqual({
+      availableFlows: [flows[1]],
+      flowIds: [],
+      reportIds: [],
+      systemId: "system-billing",
+    });
+  });
+
+  it("does not trust a System URL parameter that has no available Flow", () => {
+    expect(
+      runSetupSelectionFromSearchParameters(
+        new URLSearchParams("system=missing-system"),
+        flows,
+        reports,
+      ),
+    ).toEqual({
+      availableFlows: [],
+      flowIds: [],
+      reportIds: [],
+      systemId: undefined,
+    });
   });
 });
