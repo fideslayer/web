@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+  systemReportCreationContext,
+  systemReportCreationPath,
   systemReportPath,
   systemReportReturnPath,
 } from "./system-report-navigation";
@@ -45,5 +47,31 @@ describe("systemReportReturnPath", () => {
     expect(
       systemReportReturnPath("https://example.com", "/quality-team/reports"),
     ).toBe("/quality-team/reports");
+  });
+});
+
+describe("system report creation navigation", () => {
+  it("preserves the current catalog and System when starting report creation", () => {
+    expect(
+      systemReportCreationPath(
+        "/quality-team/reports/new",
+        "/workspace/quality-team/systems/system-1/reports?query=release",
+      ),
+    ).toBe(
+      "/quality-team/reports/new?returnTo=%2Fworkspace%2Fquality-team%2Fsystems%2Fsystem-1%2Freports%3Fquery%3Drelease",
+    );
+  });
+
+  it("recovers a System handoff only from a validated report catalog path", () => {
+    expect(
+      systemReportCreationContext(
+        "/workspace/quality-team/systems/system%2F1/reports?query=release",
+      ),
+    ).toEqual({
+      returnPath:
+        "/workspace/quality-team/systems/system%2F1/reports?query=release",
+      systemId: "system/1",
+    });
+    expect(systemReportCreationContext("https://example.com")).toBeNull();
   });
 });
