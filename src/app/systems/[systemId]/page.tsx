@@ -5,6 +5,7 @@ import { useTranslation } from "../../../i18n";
 import { useSystemQuery } from "../../queries/workspaceData";
 import { SystemEnvironmentReadinessCard } from "./SystemEnvironmentReadinessCard";
 import { SystemFlowReadinessCard } from "./SystemFlowReadinessCard";
+import { SystemNextStepCard } from "./SystemNextStepCard";
 import { SystemRunHistoryCard } from "./SystemRunHistoryCard";
 import { SystemReportReadinessCard } from "./SystemReportReadinessCard";
 import { SystemRunReadinessCard } from "./SystemRunReadinessCard";
@@ -23,6 +24,9 @@ export function SystemPage() {
   const runsPath = workspaceName
     ? APP_PATHS.workspaceSystemRuns(workspaceName, decodedSystemId)
     : APP_PATHS.systemRuns(decodedSystemId);
+  const runHistoryPath = workspaceName
+    ? APP_PATHS.workspaceSystemRunHistory(workspaceName, decodedSystemId)
+    : APP_PATHS.systemRunHistory(decodedSystemId);
 
   return (
     <section className="system-page" aria-labelledby="system-page-title">
@@ -75,6 +79,13 @@ export function SystemPage() {
               {t("ui.system.edit")}
             </Link>
           </div>
+          <SystemNextStepCard
+            environmentsPath={environmentsPath}
+            flowsPath={flowsPath}
+            runHistoryPath={runHistoryPath}
+            runsPath={runsPath}
+            systemId={decodedSystemId}
+          />
           <SystemEnvironmentReadinessCard
             environmentsPath={environmentsPath}
             systemId={decodedSystemId}

@@ -1,0 +1,53 @@
+// cspell:disable
+
+export const SYSTEM_NEXT_STEP_TRANSLATIONS = {
+  en: {
+    "ui.system.nextStepTitle": "Recommended next step",
+    "ui.system.nextStepLoading": "Checking what this System needs next…",
+    "ui.system.nextStepEnvironmentDescription":
+      "Configure an environment before starting validation runs.",
+    "ui.system.nextStepFlowDescription":
+      "Create a Flow to define the validation work for this System.",
+    "ui.system.nextStepRunDescription":
+      "Start a Run from a Flow to collect validation evidence.",
+    "ui.system.nextStepRunHistoryDescription":
+      "Review the recorded Run history and its validation evidence.",
+  },
+  hi: {
+    "ui.system.nextStepTitle": "सुझाया गया अगला चरण",
+    "ui.system.nextStepLoading": "जाँच रहा है कि इस सिस्टम को आगे क्या चाहिए…",
+    "ui.system.nextStepEnvironmentDescription":
+      "सत्यापन रन शुरू करने से पहले एक परिवेश कॉन्फ़िगर करें।",
+    "ui.system.nextStepFlowDescription":
+      "इस सिस्टम के लिए सत्यापन कार्य निर्धारित करने हेतु एक फ़्लो बनाएँ।",
+    "ui.system.nextStepRunDescription":
+      "सत्यापन साक्ष्य एकत्र करने के लिए फ़्लो से रन शुरू करें।",
+    "ui.system.nextStepRunHistoryDescription":
+      "रिकॉर्ड किए गए रन इतिहास और उसके सत्यापन साक्ष्य की समीक्षा करें।",
+  },
+  es: {
+    "ui.system.nextStepTitle": "Siguiente paso recomendado",
+    "ui.system.nextStepLoading":
+      "Comprobando qué necesita este sistema a continuación…",
+    "ui.system.nextStepEnvironmentDescription":
+      "Configura un entorno antes de iniciar ejecuciones de validación.",
+    "ui.system.nextStepFlowDescription":
+      "Crea un flujo para definir el trabajo de validación de este sistema.",
+    "ui.system.nextStepRunDescription":
+      "Inicia una ejecución desde un flujo para recopilar evidencia de validación.",
+    "ui.system.nextStepRunHistoryDescription":
+      "Revisa el historial de ejecuciones y su evidencia de validación.",
+  },
+  he: {
+    "ui.system.nextStepTitle": "השלב הבא המומלץ",
+    "ui.system.nextStepLoading": "בודק מה המערכת הזו צריכה בהמשך…",
+    "ui.system.nextStepEnvironmentDescription":
+      "יש להגדיר סביבה לפני הפעלת הרצות ולידציה.",
+    "ui.system.nextStepFlowDescription":
+      "יש ליצור זרימה כדי להגדיר את עבודת הוולידציה של המערכת.",
+    "ui.system.nextStepRunDescription":
+      "יש להתחיל הרצה מתוך זרימה כדי לאסוף ראיות ולידציה.",
+    "ui.system.nextStepRunHistoryDescription":
+      "יש לסקור את היסטוריית ההרצות ואת ראיות הוולידציה שלה.",
+  },
+} as const;
