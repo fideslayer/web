@@ -284,9 +284,8 @@ const fixtures = {
   environmentSettings: {
     environments: {
       staging: {
-        initial_prompt: "Open the checkout page and complete a test purchase.",
-        site_url: "https://staging.example.test",
-        system_name: "demo-system",
+        prompt: "Open the checkout page and complete a test purchase.",
+        system_id: "demo-system",
       },
     },
   },

@@ -93,6 +93,22 @@ describe("SystemPage resource states", () => {
     expect(readinessCard).toContain("reportsQuery.refetch()");
   });
 
+  it("guides the System owner to the next unmet validation prerequisite", async () => {
+    const page = await readFile(new URL("./page.tsx", import.meta.url), "utf8");
+    const nextStepCard = await readFile(
+      new URL("./SystemNextStepCard.tsx", import.meta.url),
+      "utf8",
+    );
+
+    expect(page).toContain("<SystemNextStepCard");
+    expect(page).toContain("runHistoryPath={runHistoryPath}");
+    expect(nextStepCard).toContain("useEnvironmentPromptsQuery");
+    expect(nextStepCard).toContain("useFlowsQuery");
+    expect(nextStepCard).toContain("useRunsQuery");
+    expect(nextStepCard).toContain("systemNextStep({");
+    expect(nextStepCard).toContain('t("ui.system.nextStepTitle")');
+  });
+
   it("summarizes persisted Run activity on the System overview", async () => {
     const page = await readFile(new URL("./page.tsx", import.meta.url), "utf8");
     const readinessCard = await readFile(

@@ -7,6 +7,7 @@ import { SYSTEM_REPORT_READINESS_TRANSLATIONS } from "./system-report-readiness.
 import { SYSTEM_RUN_READINESS_TRANSLATIONS } from "./system-run-readiness.translation";
 import { SYSTEM_FLOW_TRANSLATIONS } from "./system-flow.translation";
 import { SYSTEM_NAVIGATION_TRANSLATIONS } from "./system-navigation.translation";
+import { SYSTEM_NEXT_STEP_TRANSLATIONS } from "./system-next-step.translation";
 import { SYSTEM_RESOURCE_STATE_TRANSLATIONS } from "./system-resource-state.translation";
 import { SYSTEM_SETTINGS_TRANSLATIONS } from "./system-settings.translation";
 
@@ -21,6 +22,7 @@ export const SYSTEM_TRANSLATIONS = {
       "Update the System and its Environments.",
     "ui.system.edit": "Edit systems and environments",
     ...SYSTEM_NAVIGATION_TRANSLATIONS.en,
+    ...SYSTEM_NEXT_STEP_TRANSLATIONS.en,
     ...SYSTEM_ENVIRONMENT_READINESS_TRANSLATIONS.en,
     ...SYSTEM_RESOURCE_STATE_TRANSLATIONS.en,
     "ui.system.created": "System created",
@@ -50,6 +52,7 @@ export const SYSTEM_TRANSLATIONS = {
       "सिस्टम और उसके परिवेश को अपडेट करें।",
     "ui.system.edit": "सिस्टम और परिवेश संपादित करें",
     ...SYSTEM_NAVIGATION_TRANSLATIONS.hi,
+    ...SYSTEM_NEXT_STEP_TRANSLATIONS.hi,
     ...SYSTEM_ENVIRONMENT_READINESS_TRANSLATIONS.hi,
     ...SYSTEM_RESOURCE_STATE_TRANSLATIONS.hi,
     "ui.system.created": "सिस्टम बनाया गया",
@@ -79,6 +82,7 @@ export const SYSTEM_TRANSLATIONS = {
       "Actualiza el sistema y sus entornos.",
     "ui.system.edit": "Editar sistemas y entornos",
     ...SYSTEM_NAVIGATION_TRANSLATIONS.es,
+    ...SYSTEM_NEXT_STEP_TRANSLATIONS.es,
     ...SYSTEM_ENVIRONMENT_READINESS_TRANSLATIONS.es,
     ...SYSTEM_RESOURCE_STATE_TRANSLATIONS.es,
     "ui.system.created": "Sistema creado",
@@ -106,6 +110,7 @@ export const SYSTEM_TRANSLATIONS = {
     "ui.system.configurationDescription": "עדכון המערכת והסביבות שלה.",
     "ui.system.edit": "עריכת מערכות וסביבות",
     ...SYSTEM_NAVIGATION_TRANSLATIONS.he,
+    ...SYSTEM_NEXT_STEP_TRANSLATIONS.he,
     ...SYSTEM_ENVIRONMENT_READINESS_TRANSLATIONS.he,
     ...SYSTEM_RESOURCE_STATE_TRANSLATIONS.he,
     "ui.system.created": "המערכת נוצרה",
