@@ -14,8 +14,16 @@ describe("System Report catalog creation", () => {
       "utf8",
     );
 
+    const usage = await readFile(
+      new URL("./SystemReportFlowUsage.tsx", import.meta.url),
+      "utf8",
+    );
+
     expect(page).toContain("<SystemReportCreationAction");
     expect(page).toContain("<SystemReportEmptyState");
+    expect(page).toContain("<SystemReportCatalogItem");
+    expect(usage).toContain("flowsUsingReport(flows, reportId)");
+    expect(page).toContain("const flowsQuery = useFlowsQuery()");
     expect(page).toContain("`${location.pathname}${location.search}`");
     expect(action).toContain("systemReportCreationPath(");
     expect(action).toContain("APP_PATHS.workspaceNewReport(workspaceName)");
