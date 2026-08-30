@@ -5,9 +5,29 @@ describe("Report editor return navigation", () => {
   it("provides an accessible return action that preserves a validated System catalog path", async () => {
     const page = await readFile(new URL("./page.tsx", import.meta.url), "utf8");
 
-    expect(page).toContain("to={returnPath}");
-    expect(page).toContain('t("ui.workspaceReports.backToReports")');
-    expect(page).toContain('variant="subtle"');
-    expect(page).toContain('variant="default"');
+    expect(page).toContain("<ReportVersionActions");
+    const actions = await readFile(
+      new URL("./ReportVersionActions.tsx", import.meta.url),
+      "utf8",
+    );
+
+    expect(actions).toContain("to={returnPath}");
+    expect(actions).toContain('t("ui.workspaceReports.backToReports")');
+    expect(actions).toContain('variant="subtle"');
+    expect(actions).toContain('variant="default"');
+  });
+
+  it("shows the report's immutable version history and refreshes it after creation", async () => {
+    const page = await readFile(new URL("./page.tsx", import.meta.url), "utf8");
+    const history = await readFile(
+      new URL("./ReportVersionHistory.tsx", import.meta.url),
+      "utf8",
+    );
+
+    expect(page).toContain("useReportVersionsQuery(reportId)");
+    expect(page).toContain("<ReportVersionHistory");
+    expect(history).toContain("ui.workspaceReports.versionHistory");
+    expect(history).toContain("ui.workspaceReports.versionHistoryEmpty");
+    expect(history).toContain("ui.workspaceReports.versionHistoryLoadFailed");
   });
 });

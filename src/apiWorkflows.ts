@@ -72,6 +72,10 @@ export const workflowApi = {
       `/reports/${encodeURIComponent(reportId)}/versions`,
       { method: "POST" },
     ),
+  listReportVersions: (reportId: string) =>
+    requestApi<ImmutableVersionRecord[]>(
+      `/reports/${encodeURIComponent(reportId)}/versions`,
+    ),
   deleteWorkspaceReport: (workspaceId: string, reportId: string) =>
     requestApi<void>(
       `/workspaces/${encodeURIComponent(workspaceId)}/reports/${encodeURIComponent(reportId)}`,

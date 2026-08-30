@@ -8,7 +8,7 @@ describe("workflow version API", () => {
     vi.unstubAllGlobals();
   });
 
-  it("creates immutable Flow and Report versions through Registry", async () => {
+  it("creates and lists immutable Flow and Report versions through Registry", async () => {
     const fetchMock = vi
       .fn<typeof fetch>()
       .mockResolvedValueOnce(
@@ -19,6 +19,11 @@ describe("workflow version API", () => {
       .mockResolvedValueOnce(
         new Response(
           JSON.stringify({ id: "report-version-2", created_at: "now" }),
+        ),
+      )
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify([{ id: "report-version-1", created_at: "before" }]),
         ),
       );
     vi.stubGlobal("fetch", fetchMock);
@@ -33,6 +38,9 @@ describe("workflow version API", () => {
       id: "report-version-2",
       created_at: "now",
     });
+    await expect(
+      workflowApi.listReportVersions("report / one"),
+    ).resolves.toEqual([{ id: "report-version-1", created_at: "before" }]);
 
     expect(fetchMock).toHaveBeenNthCalledWith(
       1,
@@ -43,6 +51,11 @@ describe("workflow version API", () => {
       2,
       "/api/v1/reports/report%20%2F%20one/versions",
       expect.objectContaining({ method: "POST" }),
+    );
+    expect(fetchMock).toHaveBeenNthCalledWith(
+      3,
+      "/api/v1/reports/report%20%2F%20one/versions",
+      expect.not.objectContaining({ method: "POST" }),
     );
   });
 });
