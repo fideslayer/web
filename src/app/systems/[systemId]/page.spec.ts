@@ -36,13 +36,23 @@ describe("SystemPage resource states", () => {
     expect(page).toContain('t("ui.system.retry")');
   });
 
-  it("provides an environment-management destination for direct and workspace-scoped Systems", async () => {
+  it("summarizes configured environments with recoverable readiness states", async () => {
     const page = await readFile(new URL("./page.tsx", import.meta.url), "utf8");
+    const readinessCard = await readFile(
+      new URL("SystemEnvironmentReadinessCard.tsx", import.meta.url),
+      "utf8",
+    );
 
-    expect(page).toContain('t("ui.system.environments")');
-    expect(page).toContain('t("ui.system.environmentsDescription")');
+    expect(page).toContain("<SystemEnvironmentReadinessCard");
     expect(page).toContain("APP_PATHS.workspaceSystemEnvironments(");
     expect(page).toContain("APP_PATHS.systemEnvironments(decodedSystemId)");
+    expect(readinessCard).toContain("useEnvironmentPromptsQuery");
+    expect(readinessCard).toContain("environment.systemId === systemId");
+    expect(readinessCard).toContain("environment.name.trim()");
+    expect(readinessCard).toContain("environment.prompt.trim()");
+    expect(readinessCard).toContain("environmentsQuery.refetch()");
+    expect(readinessCard).toContain('t("ui.system.environmentsReadinessNone")');
+    expect(readinessCard).toContain('t("ui.system.environmentsReadinessCount"');
   });
 
   it("keeps System access management with the scoped Settings resource", async () => {
