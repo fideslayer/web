@@ -57,6 +57,11 @@ const routes = [
     output: "src/app/systems/[systemId]/screenshots/default.png",
   },
   {
+    path: "/systems/demo-system",
+    output: "src/app/systems/[systemId]/screenshots/run-status-summary.png",
+    scrollToHeading: "Runs",
+  },
+  {
     path: "/development/reports",
     output: "src/app/reports/screenshots/workspace-scoped.png",
   },
@@ -173,7 +178,8 @@ const fixtures = {
     ...Array.from({ length: 10 }, (_, index) => ({
       id: `run-history-${index + 1}`,
       flow_id: "flow-demo",
-      status: "done",
+      status:
+        index === 8 ? "failed" : index === 9 ? "running" : "done",
       confidence: 0.92,
       agent_result: 0.92,
       agent_summary: "Checkout completed successfully.",
@@ -700,6 +706,11 @@ async function main() {
             );
         }
         if (!runA11y) {
+          if (route.scrollToHeading) {
+            await page
+              .getByRole("heading", { name: route.scrollToHeading })
+              .scrollIntoViewIfNeeded();
+          }
           await waitForVisualStability(page, outputPath, { fullPage: true });
           const header = readFileSync(outputPath)
             .subarray(0, 8)

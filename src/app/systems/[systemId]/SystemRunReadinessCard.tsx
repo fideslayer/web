@@ -4,6 +4,7 @@ import { useTranslation } from "../../../i18n";
 import { runStatusLabel } from "../../../runStatus";
 import { useFlowsQuery, useRunsQuery } from "../../queries/flowsAndRuns";
 import { latestSystemRun } from "./systemLatestRun";
+import { systemRunStatusSummary } from "./systemRunStatusSummary";
 
 type SystemRunReadinessCardProps = {
   runPath: (runId: string) => string;
@@ -27,6 +28,11 @@ export function SystemRunReadinessCard({
   const runs = runsQuery.data ?? [];
   const runCount = runs.filter((run) => flowIds.has(run.flow_id)).length;
   const latestRun = latestSystemRun(flowsQuery.data ?? [], runs, systemId);
+  const statusSummary = systemRunStatusSummary(
+    flowsQuery.data ?? [],
+    runs,
+    systemId,
+  );
   const isLoading = flowsQuery.isPending || runsQuery.isPending;
   const isError = flowsQuery.isError || runsQuery.isError;
 
@@ -65,6 +71,20 @@ export function SystemRunReadinessCard({
                   })
                 : t("ui.system.runsReadinessNone")}
             </Text>
+            {statusSummary.attentionCount > 0 ? (
+              <Text c="red" size="sm">
+                {t("ui.system.runsNeedAttention", {
+                  count: String(statusSummary.attentionCount),
+                })}
+              </Text>
+            ) : null}
+            {statusSummary.activeCount > 0 ? (
+              <Text size="sm">
+                {t("ui.system.runsActive", {
+                  count: String(statusSummary.activeCount),
+                })}
+              </Text>
+            ) : null}
             {latestRun ? (
               <Link className="use-in-run-link" to={runPath(latestRun.id)}>
                 {t("ui.system.latestRun", {
