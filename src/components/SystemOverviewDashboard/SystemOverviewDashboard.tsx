@@ -65,9 +65,13 @@ export function SystemOverviewDashboard({
                         card.id,
                       )
                     : APP_PATHS.systemEnvironments(card.id)
-                  : workspaceName
-                    ? APP_PATHS.workspaceSystemRuns(workspaceName, card.id)
-                    : APP_PATHS.systemRuns(card.id);
+                  : setupAction === "report"
+                    ? workspaceName
+                      ? APP_PATHS.workspaceSystemReports(workspaceName, card.id)
+                      : APP_PATHS.systemReports(card.id)
+                    : workspaceName
+                      ? APP_PATHS.workspaceSystemRuns(workspaceName, card.id)
+                      : APP_PATHS.systemRuns(card.id);
 
             return (
               // screenshot-policy: nonvisual-navigation-rewire

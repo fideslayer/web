@@ -16,10 +16,15 @@ export function SystemOverviewSummary({ cards }: SystemOverviewSummaryProps) {
     (total, card) => total + card.flowCount,
     0,
   );
+  const totalReportCount = cards.reduce(
+    (total, card) => total + card.reportCount,
+    0,
+  );
   const totalRunCount = cards.reduce((total, card) => total + card.runCount, 0);
-  const setupNeededCount = cards.filter(
-    (card) => card.environmentCount === 0 || card.flowCount === 0,
-  ).length;
+  const setupNeededCount = cards.filter((card) => {
+    const action = systemSetupAction(card);
+    return action !== null && action !== "run";
+  }).length;
   const firstRunNeededCount = cards.filter(
     (card) => systemSetupAction(card) === "run",
   ).length;
@@ -43,6 +48,11 @@ export function SystemOverviewSummary({ cards }: SystemOverviewSummaryProps) {
         description={t("ui.systemsOverview.scopedChecks")}
         label={t("ui.systemsOverview.flows")}
         value={totalFlowCount}
+      />
+      <SystemOverviewMetric
+        description={t("ui.systemsOverview.reportContracts")}
+        label={t("ui.system.reportsTitle")}
+        value={totalReportCount}
       />
       <SystemOverviewMetric
         description={t("ui.systemsOverview.validationHistory")}

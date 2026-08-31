@@ -27,6 +27,7 @@ export const FirstRunReady: Story = {
               name: "Customer portal",
               environmentCount: 1,
               flowCount: 2,
+              reportCount: 1,
               runCount: 0,
             }}
             manageLabel="Manage / disable"
@@ -60,6 +61,7 @@ export const Overview: Story = {
                 name: "Checkout",
                 environmentCount: 2,
                 flowCount: 3,
+                reportCount: 2,
                 runCount: 5,
               },
               {
@@ -67,6 +69,7 @@ export const Overview: Story = {
                 name: "Customer portal",
                 environmentCount: 1,
                 flowCount: 2,
+                reportCount: 0,
                 runCount: 0,
               },
               {
@@ -74,6 +77,7 @@ export const Overview: Story = {
                 name: "Marketing workspace",
                 environmentCount: 1,
                 flowCount: 0,
+                reportCount: 0,
                 runCount: 0,
               },
               {
@@ -81,6 +85,7 @@ export const Overview: Story = {
                 name: "New portal",
                 environmentCount: 0,
                 flowCount: 0,
+                reportCount: 0,
                 runCount: 0,
               },
             ]}
