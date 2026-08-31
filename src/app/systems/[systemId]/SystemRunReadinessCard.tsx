@@ -1,14 +1,18 @@
 import { Button, Group, Loader, Stack, Text } from "@mantine/core";
 import { Link } from "react-router-dom";
 import { useTranslation } from "../../../i18n";
+import { runStatusLabel } from "../../../runStatus";
 import { useFlowsQuery, useRunsQuery } from "../../queries/flowsAndRuns";
+import { latestSystemRun } from "./systemLatestRun";
 
 type SystemRunReadinessCardProps = {
+  runPath: (runId: string) => string;
   runsPath: string;
   systemId: string;
 };
 
 export function SystemRunReadinessCard({
+  runPath,
   runsPath,
   systemId,
 }: SystemRunReadinessCardProps) {
@@ -20,9 +24,9 @@ export function SystemRunReadinessCard({
       .filter((flow) => flow.system_id === systemId)
       .map((flow) => flow.id),
   );
-  const runCount = (runsQuery.data ?? []).filter((run) =>
-    flowIds.has(run.flow_id),
-  ).length;
+  const runs = runsQuery.data ?? [];
+  const runCount = runs.filter((run) => flowIds.has(run.flow_id)).length;
+  const latestRun = latestSystemRun(flowsQuery.data ?? [], runs, systemId);
   const isLoading = flowsQuery.isPending || runsQuery.isPending;
   const isError = flowsQuery.isError || runsQuery.isError;
 
@@ -53,13 +57,22 @@ export function SystemRunReadinessCard({
           </Stack>
         ) : null}
         {!isLoading && !isError ? (
-          <Text size="sm">
-            {runCount > 0
-              ? t("ui.system.runsReadinessCount", {
-                  count: String(runCount),
-                })
-              : t("ui.system.runsReadinessNone")}
-          </Text>
+          <Stack gap={4}>
+            <Text size="sm">
+              {runCount > 0
+                ? t("ui.system.runsReadinessCount", {
+                    count: String(runCount),
+                  })
+                : t("ui.system.runsReadinessNone")}
+            </Text>
+            {latestRun ? (
+              <Link className="use-in-run-link" to={runPath(latestRun.id)}>
+                {t("ui.system.latestRun", {
+                  status: runStatusLabel[latestRun.status],
+                })}
+              </Link>
+            ) : null}
+          </Stack>
         ) : null}
       </div>
       <Link className="use-in-run-link" to={runsPath}>

@@ -28,6 +28,10 @@ export function SystemPage() {
   const runsPath = workspaceName
     ? APP_PATHS.workspaceSystemRuns(workspaceName, decodedSystemId)
     : APP_PATHS.systemRuns(decodedSystemId);
+  const runPath = (runId: string) =>
+    workspaceName
+      ? APP_PATHS.workspaceSystemRun(workspaceName, decodedSystemId, runId)
+      : APP_PATHS.systemRun(decodedSystemId, runId);
   const runHistoryPath = workspaceName
     ? APP_PATHS.workspaceSystemRunHistory(workspaceName, decodedSystemId)
     : APP_PATHS.systemRunHistory(decodedSystemId);
@@ -105,6 +109,7 @@ export function SystemPage() {
             workspaceName={workspaceName}
           />
           <SystemRunReadinessCard
+            runPath={runPath}
             runsPath={runsPath}
             systemId={decodedSystemId}
           />
