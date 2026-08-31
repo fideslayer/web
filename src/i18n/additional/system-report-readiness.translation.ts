@@ -7,6 +7,7 @@ export const SYSTEM_REPORT_READINESS_TRANSLATIONS = {
       "Report availability is unavailable right now.",
     "ui.system.reportsReadinessCount": "{count} Reports configured.",
     "ui.system.reportsReadinessNone": "No Reports are configured yet.",
+    "ui.system.latestReport": "Open latest Report: {name}",
     "ui.system.reportsReview": "Review Reports",
   },
   hi: {
@@ -16,6 +17,7 @@ export const SYSTEM_REPORT_READINESS_TRANSLATIONS = {
     "ui.system.reportsReadinessCount": "{count} रिपोर्ट कॉन्फ़िगर की गई हैं।",
     "ui.system.reportsReadinessNone":
       "अभी कोई रिपोर्ट कॉन्फ़िगर नहीं की गई है।",
+    "ui.system.latestReport": "नवीनतम रिपोर्ट खोलें: {name}",
     "ui.system.reportsReview": "रिपोर्ट की समीक्षा करें",
   },
   es: {
@@ -24,6 +26,7 @@ export const SYSTEM_REPORT_READINESS_TRANSLATIONS = {
       "La disponibilidad de informes no está disponible ahora mismo.",
     "ui.system.reportsReadinessCount": "{count} informes configurados.",
     "ui.system.reportsReadinessNone": "Todavía no hay informes configurados.",
+    "ui.system.latestReport": "Abrir el informe más reciente: {name}",
     "ui.system.reportsReview": "Revisar informes",
   },
   he: {
@@ -31,6 +34,7 @@ export const SYSTEM_REPORT_READINESS_TRANSLATIONS = {
     "ui.system.reportsReadinessUnavailable": "זמינות הדוחות אינה זמינה כעת.",
     "ui.system.reportsReadinessCount": "{count} דוחות מוגדרים.",
     "ui.system.reportsReadinessNone": "עדיין לא הוגדרו דוחות.",
+    "ui.system.latestReport": "פתיחת הדוח האחרון: {name}",
     "ui.system.reportsReview": "סקירת דוחות",
   },
 } as const;
