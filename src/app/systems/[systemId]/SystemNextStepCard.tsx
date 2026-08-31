@@ -10,6 +10,7 @@ import {
 import { systemNextStepDetails } from "./systemNextStepDetails";
 import { systemNextStep } from "./systemNextStep";
 import { systemSetupProgress } from "./systemSetupProgress";
+import { SystemSetupChecklistView } from "./SystemSetupChecklistView";
 
 type SystemNextStepCardProperties = {
   environmentsPath: string;
@@ -130,6 +131,14 @@ export function SystemNextStepCard({
           })}
         </Text>
         <p className="muted">{t(nextStepDetails.descriptionKey)}</p>
+        <SystemSetupChecklistView
+          environmentsPath={environmentsPath}
+          flowsPath={flowsPath}
+          nextStep={nextStep}
+          reportsPath={reportsPath}
+          runHistoryPath={runHistoryPath}
+          runsPath={runsPath}
+        />
       </div>
       <Button component={Link} to={nextStepDetails.path}>
         {t(nextStepDetails.actionKey)}
