@@ -4,6 +4,9 @@ export const SYSTEM_NEXT_STEP_TRANSLATIONS = {
   en: {
     "ui.system.nextStepTitle": "Recommended next step",
     "ui.system.nextStepLoading": "Checking what this System needs next…",
+    "ui.system.nextStepUnavailable": "Recommended next step is unavailable",
+    "ui.system.nextStepUnavailableDescription":
+      "We could not load the System data needed to recommend the next step. Your saved System has not changed.",
     "ui.system.nextStepEnvironmentDescription":
       "Configure an environment before starting validation runs.",
     "ui.system.nextStepFlowDescription":
@@ -18,6 +21,9 @@ export const SYSTEM_NEXT_STEP_TRANSLATIONS = {
   hi: {
     "ui.system.nextStepTitle": "सुझाया गया अगला चरण",
     "ui.system.nextStepLoading": "जाँच रहा है कि इस सिस्टम को आगे क्या चाहिए…",
+    "ui.system.nextStepUnavailable": "सुझाया गया अगला चरण उपलब्ध नहीं है",
+    "ui.system.nextStepUnavailableDescription":
+      "अगले चरण का सुझाव देने के लिए आवश्यक सिस्टम डेटा लोड नहीं हो सका। आपका सहेजा हुआ सिस्टम नहीं बदला है।",
     "ui.system.nextStepEnvironmentDescription":
       "सत्यापन रन शुरू करने से पहले एक परिवेश कॉन्फ़िगर करें।",
     "ui.system.nextStepFlowDescription":
@@ -33,6 +39,10 @@ export const SYSTEM_NEXT_STEP_TRANSLATIONS = {
     "ui.system.nextStepTitle": "Siguiente paso recomendado",
     "ui.system.nextStepLoading":
       "Comprobando qué necesita este sistema a continuación…",
+    "ui.system.nextStepUnavailable":
+      "El siguiente paso recomendado no está disponible",
+    "ui.system.nextStepUnavailableDescription":
+      "No se pudieron cargar los datos del sistema necesarios para recomendar el siguiente paso. Tu sistema guardado no ha cambiado.",
     "ui.system.nextStepEnvironmentDescription":
       "Configura un entorno antes de iniciar ejecuciones de validación.",
     "ui.system.nextStepFlowDescription":
@@ -47,6 +57,9 @@ export const SYSTEM_NEXT_STEP_TRANSLATIONS = {
   he: {
     "ui.system.nextStepTitle": "השלב הבא המומלץ",
     "ui.system.nextStepLoading": "בודק מה המערכת הזו צריכה בהמשך…",
+    "ui.system.nextStepUnavailable": "השלב הבא המומלץ אינו זמין",
+    "ui.system.nextStepUnavailableDescription":
+      "לא ניתן היה לטעון את נתוני המערכת הדרושים להמלצה על השלב הבא. המערכת השמורה לא השתנתה.",
     "ui.system.nextStepEnvironmentDescription":
       "יש להגדיר סביבה לפני הפעלת הרצות ולידציה.",
     "ui.system.nextStepFlowDescription":

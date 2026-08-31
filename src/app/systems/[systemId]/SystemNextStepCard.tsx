@@ -1,4 +1,4 @@
-import { Button, Group, Loader, Text } from "@mantine/core";
+import { Alert, Button, Group, Loader, Stack, Text } from "@mantine/core";
 import { Link } from "react-router-dom";
 import { useTranslation } from "../../../i18n";
 import { useEnvironmentPromptsQuery } from "../../queries/systems";
@@ -56,7 +56,41 @@ export function SystemNextStepCard({
     reportsQuery.isError ||
     runsQuery.isError;
 
-  if (isUnavailable) return null;
+  if (isUnavailable) {
+    return (
+      <div className="settings-card">
+        <h3>{t("ui.system.nextStepTitle")}</h3>
+        <Alert
+          color="red"
+          role="alert"
+          title={t("ui.system.nextStepUnavailable")}
+        >
+          <Stack align="flex-start" gap="xs">
+            <Text>{t("ui.system.nextStepUnavailableDescription")}</Text>
+            <Button
+              loading={
+                environmentsQuery.isFetching ||
+                flowsQuery.isFetching ||
+                reportsQuery.isFetching ||
+                runsQuery.isFetching
+              }
+              onClick={() => {
+                void Promise.all([
+                  environmentsQuery.refetch(),
+                  flowsQuery.refetch(),
+                  reportsQuery.refetch(),
+                  runsQuery.refetch(),
+                ]);
+              }}
+              variant="light"
+            >
+              {t("ui.system.retry")}
+            </Button>
+          </Stack>
+        </Alert>
+      </div>
+    );
+  }
 
   if (isLoading) {
     return (
