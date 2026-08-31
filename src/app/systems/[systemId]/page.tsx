@@ -22,6 +22,10 @@ export function SystemPage() {
   const flowsPath = workspaceName
     ? APP_PATHS.workspaceSystemFlows(workspaceName, decodedSystemId)
     : APP_PATHS.systemFlows(decodedSystemId);
+  const flowPath = (flowId: string) =>
+    workspaceName
+      ? APP_PATHS.workspaceFlow(workspaceName, flowId)
+      : APP_PATHS.flow(flowId);
   const reportsPath = workspaceName
     ? APP_PATHS.workspaceSystemReports(workspaceName, decodedSystemId)
     : APP_PATHS.systemReports(decodedSystemId);
@@ -100,6 +104,7 @@ export function SystemPage() {
             systemId={decodedSystemId}
           />
           <SystemFlowReadinessCard
+            flowPath={flowPath}
             flowsPath={flowsPath}
             heading={t("ui.systemsOverview.flows")}
             systemId={decodedSystemId}
