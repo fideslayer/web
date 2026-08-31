@@ -3,6 +3,8 @@
 export const SYSTEM_NEXT_STEP_TRANSLATIONS = {
   en: {
     "ui.system.nextStepTitle": "Recommended next step",
+    "ui.system.setupProgress":
+      "Setup progress: {completed} of {total} steps complete",
     "ui.system.nextStepLoading": "Checking what this System needs next…",
     "ui.system.nextStepUnavailable": "Recommended next step is unavailable",
     "ui.system.nextStepUnavailableDescription":
@@ -20,6 +22,8 @@ export const SYSTEM_NEXT_STEP_TRANSLATIONS = {
   },
   hi: {
     "ui.system.nextStepTitle": "सुझाया गया अगला चरण",
+    "ui.system.setupProgress":
+      "सेटअप प्रगति: {total} में से {completed} चरण पूरे",
     "ui.system.nextStepLoading": "जाँच रहा है कि इस सिस्टम को आगे क्या चाहिए…",
     "ui.system.nextStepUnavailable": "सुझाया गया अगला चरण उपलब्ध नहीं है",
     "ui.system.nextStepUnavailableDescription":
@@ -37,6 +41,8 @@ export const SYSTEM_NEXT_STEP_TRANSLATIONS = {
   },
   es: {
     "ui.system.nextStepTitle": "Siguiente paso recomendado",
+    "ui.system.setupProgress":
+      "Progreso de configuración: {completed} de {total} pasos completados",
     "ui.system.nextStepLoading":
       "Comprobando qué necesita este sistema a continuación…",
     "ui.system.nextStepUnavailable":
@@ -56,6 +62,8 @@ export const SYSTEM_NEXT_STEP_TRANSLATIONS = {
   },
   he: {
     "ui.system.nextStepTitle": "השלב הבא המומלץ",
+    "ui.system.setupProgress":
+      "התקדמות ההגדרה: {completed} מתוך {total} שלבים הושלמו",
     "ui.system.nextStepLoading": "בודק מה המערכת הזו צריכה בהמשך…",
     "ui.system.nextStepUnavailable": "השלב הבא המומלץ אינו זמין",
     "ui.system.nextStepUnavailableDescription":
