@@ -123,7 +123,7 @@ export function SystemNextStepCard({
     <div className="settings-card settings-link-card">
       <div>
         <h3>{t("ui.system.nextStepTitle")}</h3>
-        <Text c="dimmed" size="sm">
+        <Text c="var(--text)" size="sm">
           {t("ui.system.setupProgress", {
             completed: String(progress.completedSteps),
             total: String(progress.totalSteps),
