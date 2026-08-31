@@ -25,7 +25,7 @@ export function SystemOverviewCard({
   systemSettingsPath,
 }: SystemOverviewCardProps) {
   const { t } = useTranslation();
-  const needsSetup = card.environmentCount === 0 || card.flowCount === 0;
+  const needsSetup = setupAction !== null && setupAction !== "run";
   const needsFirstRun = setupAction === "run";
 
   return (
@@ -51,6 +51,10 @@ export function SystemOverviewCard({
           <dd>{card.flowCount}</dd>
         </div>
         <div>
+          <dt>{t("ui.system.reportsTitle")}</dt>
+          <dd>{card.reportCount}</dd>
+        </div>
+        <div>
           <dt>{t("ui.systemsOverview.runs")}</dt>
           <dd>{card.runCount}</dd>
         </div>
@@ -65,9 +69,11 @@ export function SystemOverviewCard({
             ? t("ui.systemsOverview.addEnvironment")
             : setupAction === "flow"
               ? t("ui.systemsOverview.createFlow")
-              : setupAction === "run"
-                ? t("ui.systemsOverview.startFirstRun")
-                : t("ui.systemsOverview.openDashboard")}
+              : setupAction === "report"
+                ? t("app.layout.createReport")
+                : setupAction === "run"
+                  ? t("ui.systemsOverview.startFirstRun")
+                  : t("ui.systemsOverview.openDashboard")}
         </Link>
         <Menu position="bottom-end" shadow="md">
           <Menu.Target>

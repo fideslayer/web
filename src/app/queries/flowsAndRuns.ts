@@ -11,6 +11,10 @@ export function useFlowsQuery() {
   return useQuery({ queryKey: queryKeys.flows, queryFn: api.listFlows });
 }
 
+export function useReportsQuery() {
+  return useQuery({ queryKey: queryKeys.reports, queryFn: api.listReports });
+}
+
 export function useFlowQuery(flowId: string) {
   return useQuery({
     queryKey: [...queryKeys.flows, flowId],

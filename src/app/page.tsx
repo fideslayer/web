@@ -1,6 +1,7 @@
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ChangeCoverageBoard } from "../components/ChangeCoverageBoard";
 import type { Flow, Run } from "../api";
+import type { SystemReport } from "../apiTypes";
 import type { EnvironmentPromptDraft } from "../components/RunSetupPage/runEnvironment";
 import type { SystemRecord } from "../systems";
 import { SystemOverviewDashboard } from "../components/SystemOverviewDashboard";
@@ -8,6 +9,7 @@ import type { SystemOverviewCard } from "../components/SystemOverviewDashboard";
 import { APP_PATHS } from "./paths";
 import {
   useFlowsQuery,
+  useReportsQuery,
   useRunsQuery,
   useStartRunMutation,
 } from "./queries/flowsAndRuns";
@@ -21,6 +23,7 @@ export function HomePage() {
   const { systemId } = useParams();
   const navigate = useNavigate();
   const flowsQuery = useFlowsQuery();
+  const reportsQuery = useReportsQuery();
   const runsQuery = useRunsQuery();
   const startRunMutation = useStartRunMutation();
   const { selectedSystemId, setSelectedSystemId } = useAppState();
@@ -36,6 +39,7 @@ export function HomePage() {
     systemsQuery.systems,
     systemsQuery.environments,
     flows,
+    reportsQuery.data ?? [],
     runs,
   );
   const systemFlows = activeSystemId
@@ -96,6 +100,7 @@ function systemCardsForEnvironments(
   systems: SystemRecord[],
   environments: EnvironmentPromptDraft[],
   flows: Flow[],
+  reports: SystemReport[],
   runs: Run[],
 ) {
   const counts = new Map<string, SystemOverviewCard>();
@@ -105,6 +110,7 @@ function systemCardsForEnvironments(
       flowCount: 0,
       id: system.id,
       name: system.name,
+      reportCount: 0,
       runCount: 0,
     });
   }
@@ -119,6 +125,12 @@ function systemCardsForEnvironments(
     if (!systemId) continue;
     const current = counts.get(systemId);
     if (current) current.flowCount += 1;
+  }
+  for (const report of reports) {
+    const systemId = report.system_id?.trim();
+    if (!systemId) continue;
+    const current = counts.get(systemId);
+    if (current) current.reportCount += 1;
   }
   for (const run of runs) {
     const flow = flows.find(({ id }) => id === run.flow_id);

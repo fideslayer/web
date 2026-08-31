@@ -23,7 +23,9 @@ export const SYSTEMS_OVERVIEW_TRANSLATIONS = {
     "ui.systemsOverview.runnableTargets": "Runnable targets",
     "ui.systemsOverview.scopedChecks": "Checks scoped to Systems",
     "ui.systemsOverview.validationHistory": "Validation history",
-    "ui.systemsOverview.missingSetup": "Missing Flows or Environments",
+    "ui.systemsOverview.missingSetup":
+      "Missing Reports, Flows, or Environments",
+    "ui.systemsOverview.reportContracts": "Report contracts for validation",
     "ui.systemsOverview.firstRunDescription":
       "Configured Systems awaiting validation",
     "ui.systemsOverview.list": "Systems list",
@@ -60,7 +62,8 @@ export const SYSTEMS_OVERVIEW_TRANSLATIONS = {
     "ui.systemsOverview.runnableTargets": "चलाने योग्य लक्ष्य",
     "ui.systemsOverview.scopedChecks": "चेक का दायरा सिस्टम तक है",
     "ui.systemsOverview.validationHistory": "सत्यापन इतिहास",
-    "ui.systemsOverview.missingSetup": "गुम प्रवाह या वातावरण",
+    "ui.systemsOverview.missingSetup": "रिपोर्ट, प्रवाह या वातावरण गायब हैं",
+    "ui.systemsOverview.reportContracts": "सत्यापन के लिए रिपोर्ट अनुबंध",
     "ui.systemsOverview.firstRunDescription":
       "कॉन्फ़िगर किए गए सिस्टम सत्यापन की प्रतीक्षा में हैं",
     "ui.systemsOverview.list": "सिस्टम सूची",
@@ -97,7 +100,9 @@ export const SYSTEMS_OVERVIEW_TRANSLATIONS = {
     "ui.systemsOverview.runnableTargets": "Objetivos ejecutables",
     "ui.systemsOverview.scopedChecks": "Comprobaciones por sistema",
     "ui.systemsOverview.validationHistory": "Historial de validación",
-    "ui.systemsOverview.missingSetup": "Faltan flujos o entornos",
+    "ui.systemsOverview.missingSetup": "Faltan informes, flujos o entornos",
+    "ui.systemsOverview.reportContracts":
+      "Contratos de informes para la validación",
     "ui.systemsOverview.firstRunDescription":
       "Sistemas configurados pendientes de validación",
     "ui.systemsOverview.list": "Lista de sistemas",
