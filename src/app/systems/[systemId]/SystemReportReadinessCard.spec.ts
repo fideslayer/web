@@ -13,6 +13,10 @@ describe("SystemReportReadinessCard", () => {
     expect(card).toContain("reportsQuery.isError");
     expect(card).toContain("reportsQuery.refetch()");
     expect(card).toContain("reportsQuery.data?.length ?? 0");
+    expect(card).toContain("latestSystemReport(reportsQuery.data ?? [])");
+    expect(card).toContain("systemReportPath(");
+    expect(card).toContain("latestReport.id");
+    expect(card).toContain("reportsPath,");
   });
 
   it("keeps Report navigation scoped to the selected workspace when present", async () => {

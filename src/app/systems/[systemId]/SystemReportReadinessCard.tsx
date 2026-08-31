@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "../../../i18n";
 import { APP_PATHS } from "../../paths";
 import { useSystemReportsQuery } from "../../queries/flowsAndRuns";
+import { systemReportPath } from "../../system-report-navigation";
+import { latestSystemReport } from "./systemLatestReport";
 
 type SystemReportReadinessCardProperties = {
   systemId: string;
@@ -19,6 +21,7 @@ export function SystemReportReadinessCard({
     ? APP_PATHS.workspaceSystemReports(workspaceName, systemId)
     : APP_PATHS.systemReports(systemId);
   const reportCount = reportsQuery.data?.length ?? 0;
+  const latestReport = latestSystemReport(reportsQuery.data ?? []);
 
   return (
     <div className="settings-card settings-link-card">
@@ -42,13 +45,27 @@ export function SystemReportReadinessCard({
           </Stack>
         ) : null}
         {!reportsQuery.isPending && !reportsQuery.isError ? (
-          <Text size="sm">
-            {reportCount > 0
-              ? t("ui.system.reportsReadinessCount", {
-                  count: String(reportCount),
-                })
-              : t("ui.system.reportsReadinessNone")}
-          </Text>
+          <Stack gap={4}>
+            <Text size="sm">
+              {reportCount > 0
+                ? t("ui.system.reportsReadinessCount", {
+                    count: String(reportCount),
+                  })
+                : t("ui.system.reportsReadinessNone")}
+            </Text>
+            {latestReport ? (
+              <Link
+                className="use-in-run-link"
+                to={systemReportPath(
+                  workspaceName,
+                  latestReport.id,
+                  reportsPath,
+                )}
+              >
+                {t("ui.system.latestReport", { name: latestReport.name })}
+              </Link>
+            ) : null}
+          </Stack>
         ) : null}
       </div>
       <Link className="use-in-run-link" to={reportsPath}>
