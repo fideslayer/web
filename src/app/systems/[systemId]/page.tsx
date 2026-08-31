@@ -3,6 +3,7 @@ import { Alert, Button, Group, Loader, Stack, Text } from "@mantine/core";
 import { APP_PATHS } from "../../paths";
 import { useTranslation } from "../../../i18n";
 import { useSystemQuery } from "../../queries/workspaceData";
+import { SystemAccessReadinessCard } from "./SystemAccessReadinessCard";
 import { SystemEnvironmentReadinessCard } from "./SystemEnvironmentReadinessCard";
 import { SystemFlowReadinessCard } from "./SystemFlowReadinessCard";
 import { SystemNextStepCard } from "./SystemNextStepCard";
@@ -30,6 +31,9 @@ export function SystemPage() {
   const runHistoryPath = workspaceName
     ? APP_PATHS.workspaceSystemRunHistory(workspaceName, decodedSystemId)
     : APP_PATHS.systemRunHistory(decodedSystemId);
+  const settingsPath = workspaceName
+    ? APP_PATHS.workspaceSystemSettings(workspaceName, decodedSystemId)
+    : APP_PATHS.systemSettings(decodedSystemId);
 
   return (
     <section className="system-page" aria-labelledby="system-page-title">
@@ -70,14 +74,7 @@ export function SystemPage() {
             <Link
               className="use-in-run-link"
               // screenshot-policy: nonvisual-navigation-rewire
-              to={
-                workspaceName
-                  ? APP_PATHS.workspaceSystemSettings(
-                      workspaceName,
-                      decodedSystemId,
-                    )
-                  : APP_PATHS.systemSettings(decodedSystemId)
-              }
+              to={settingsPath}
             >
               {t("ui.system.edit")}
             </Link>
@@ -92,6 +89,10 @@ export function SystemPage() {
           />
           <SystemEnvironmentReadinessCard
             environmentsPath={environmentsPath}
+            systemId={decodedSystemId}
+          />
+          <SystemAccessReadinessCard
+            settingsPath={settingsPath}
             systemId={decodedSystemId}
           />
           <SystemFlowReadinessCard

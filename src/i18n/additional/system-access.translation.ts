@@ -6,6 +6,12 @@ export const SYSTEM_ACCESS_TRANSLATIONS = {
     "ui.system.accessDescription":
       "Give teammates a role for this System. Access remains limited to explicit members.",
     "ui.system.accessLoading": "Loading System members…",
+    "ui.system.accessReadinessLoading": "Loading access summary…",
+    "ui.system.accessReadinessUnavailable":
+      "Access summary is unavailable right now.",
+    "ui.system.accessReadinessCount":
+      "{count} teammates have explicit access to this System.",
+    "ui.system.accessReview": "Manage access",
     "ui.system.accessLoadError": "System members could not be loaded",
     "ui.system.accessLoadErrorDescription":
       "Check your connection and try again. Existing access has not changed.",
@@ -33,6 +39,11 @@ export const SYSTEM_ACCESS_TRANSLATIONS = {
     "ui.system.accessDescription":
       "इस सिस्टम के लिए टीम के साथियों को भूमिका दें। एक्सेस केवल स्पष्ट सदस्यों तक सीमित रहता है।",
     "ui.system.accessLoading": "सिस्टम सदस्य लोड हो रहे हैं…",
+    "ui.system.accessReadinessLoading": "एक्सेस सारांश लोड हो रहा है…",
+    "ui.system.accessReadinessUnavailable": "एक्सेस सारांश अभी उपलब्ध नहीं है।",
+    "ui.system.accessReadinessCount":
+      "{count} टीम साथियों के पास इस सिस्टम का स्पष्ट एक्सेस है।",
+    "ui.system.accessReview": "एक्सेस प्रबंधित करें",
     "ui.system.accessLoadError": "सिस्टम सदस्य लोड नहीं हो सके",
     "ui.system.accessLoadErrorDescription":
       "अपना कनेक्शन जांचें और फिर कोशिश करें। मौजूदा एक्सेस नहीं बदला है।",
@@ -61,6 +72,12 @@ export const SYSTEM_ACCESS_TRANSLATIONS = {
     "ui.system.accessDescription":
       "Asigna un rol a los miembros del equipo para este sistema. El acceso se limita a miembros explícitos.",
     "ui.system.accessLoading": "Cargando miembros del sistema…",
+    "ui.system.accessReadinessLoading": "Cargando el resumen de acceso…",
+    "ui.system.accessReadinessUnavailable":
+      "El resumen de acceso no está disponible ahora mismo.",
+    "ui.system.accessReadinessCount":
+      "{count} compañeros tienen acceso explícito a este sistema.",
+    "ui.system.accessReview": "Gestionar acceso",
     "ui.system.accessLoadError":
       "No se pudieron cargar los miembros del sistema",
     "ui.system.accessLoadErrorDescription":
@@ -91,6 +108,11 @@ export const SYSTEM_ACCESS_TRANSLATIONS = {
     "ui.system.accessDescription":
       "אפשר להקצות לחברי הצוות תפקיד עבור מערכת זו. הגישה מוגבלת לחברים שהוגדרו במפורש.",
     "ui.system.accessLoading": "טוען חברי מערכת…",
+    "ui.system.accessReadinessLoading": "טוען סיכום גישה…",
+    "ui.system.accessReadinessUnavailable": "סיכום הגישה אינו זמין כעת.",
+    "ui.system.accessReadinessCount":
+      "ל-{count} חברי צוות יש גישה מפורשת למערכת זו.",
+    "ui.system.accessReview": "ניהול גישה",
     "ui.system.accessLoadError": "לא ניתן היה לטעון את חברי המערכת",
     "ui.system.accessLoadErrorDescription":
       "יש לבדוק את החיבור ולנסות שוב. הגישה הקיימת לא השתנתה.",
