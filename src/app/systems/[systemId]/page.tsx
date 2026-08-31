@@ -21,6 +21,9 @@ export function SystemPage() {
   const flowsPath = workspaceName
     ? APP_PATHS.workspaceSystemFlows(workspaceName, decodedSystemId)
     : APP_PATHS.systemFlows(decodedSystemId);
+  const reportsPath = workspaceName
+    ? APP_PATHS.workspaceSystemReports(workspaceName, decodedSystemId)
+    : APP_PATHS.systemReports(decodedSystemId);
   const runsPath = workspaceName
     ? APP_PATHS.workspaceSystemRuns(workspaceName, decodedSystemId)
     : APP_PATHS.systemRuns(decodedSystemId);
@@ -82,6 +85,7 @@ export function SystemPage() {
           <SystemNextStepCard
             environmentsPath={environmentsPath}
             flowsPath={flowsPath}
+            reportsPath={reportsPath}
             runHistoryPath={runHistoryPath}
             runsPath={runsPath}
             systemId={decodedSystemId}

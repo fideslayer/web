@@ -8,6 +8,8 @@ export const SYSTEM_NEXT_STEP_TRANSLATIONS = {
       "Configure an environment before starting validation runs.",
     "ui.system.nextStepFlowDescription":
       "Create a Flow to define the validation work for this System.",
+    "ui.system.nextStepReportDescription":
+      "Create a Report before starting a Run so its evidence has a review contract.",
     "ui.system.nextStepRunDescription":
       "Start a Run from a Flow to collect validation evidence.",
     "ui.system.nextStepRunHistoryDescription":
@@ -20,6 +22,8 @@ export const SYSTEM_NEXT_STEP_TRANSLATIONS = {
       "सत्यापन रन शुरू करने से पहले एक परिवेश कॉन्फ़िगर करें।",
     "ui.system.nextStepFlowDescription":
       "इस सिस्टम के लिए सत्यापन कार्य निर्धारित करने हेतु एक फ़्लो बनाएँ।",
+    "ui.system.nextStepReportDescription":
+      "रन शुरू करने से पहले एक रिपोर्ट बनाएँ, ताकि उसके साक्ष्य का समीक्षा अनुबंध हो।",
     "ui.system.nextStepRunDescription":
       "सत्यापन साक्ष्य एकत्र करने के लिए फ़्लो से रन शुरू करें।",
     "ui.system.nextStepRunHistoryDescription":
@@ -33,6 +37,8 @@ export const SYSTEM_NEXT_STEP_TRANSLATIONS = {
       "Configura un entorno antes de iniciar ejecuciones de validación.",
     "ui.system.nextStepFlowDescription":
       "Crea un flujo para definir el trabajo de validación de este sistema.",
+    "ui.system.nextStepReportDescription":
+      "Crea un informe antes de iniciar una ejecución para que su evidencia tenga un contrato de revisión.",
     "ui.system.nextStepRunDescription":
       "Inicia una ejecución desde un flujo para recopilar evidencia de validación.",
     "ui.system.nextStepRunHistoryDescription":
@@ -45,6 +51,8 @@ export const SYSTEM_NEXT_STEP_TRANSLATIONS = {
       "יש להגדיר סביבה לפני הפעלת הרצות ולידציה.",
     "ui.system.nextStepFlowDescription":
       "יש ליצור זרימה כדי להגדיר את עבודת הוולידציה של המערכת.",
+    "ui.system.nextStepReportDescription":
+      "יש ליצור דוח לפני הפעלת הרצה כדי שלראיות שלה יהיה חוזה סקירה.",
     "ui.system.nextStepRunDescription":
       "יש להתחיל הרצה מתוך זרימה כדי לאסוף ראיות ולידציה.",
     "ui.system.nextStepRunHistoryDescription":
