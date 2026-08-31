@@ -2,23 +2,27 @@ import { Button, Group, Loader, Stack, Text } from "@mantine/core";
 import { Link } from "react-router-dom";
 import { useTranslation } from "../../../i18n";
 import { useFlowsQuery } from "../../queries/flowsAndRuns";
+import { latestSystemFlow } from "./systemLatestFlow";
 
-type SystemFlowReadinessCardProps = {
+type SystemFlowReadinessCardProperties = {
+  flowPath: (flowId: string) => string;
   flowsPath: string;
   heading: string;
   systemId: string;
 };
 
 export function SystemFlowReadinessCard({
+  flowPath,
   flowsPath,
   heading,
   systemId,
-}: SystemFlowReadinessCardProps) {
+}: SystemFlowReadinessCardProperties) {
   const { t } = useTranslation();
   const flowsQuery = useFlowsQuery();
   const flowCount = (flowsQuery.data ?? []).filter(
     (flow) => flow.system_id === systemId,
   ).length;
+  const latestFlow = latestSystemFlow(flowsQuery.data ?? [], systemId);
 
   return (
     <div className="settings-card settings-link-card">
@@ -42,13 +46,20 @@ export function SystemFlowReadinessCard({
           </Stack>
         ) : null}
         {!flowsQuery.isPending && !flowsQuery.isError ? (
-          <Text size="sm">
-            {flowCount > 0
-              ? t("ui.system.flowsReadinessCount", {
-                  count: String(flowCount),
-                })
-              : t("ui.system.flowsReadinessNone")}
-          </Text>
+          <Stack gap={4}>
+            <Text size="sm">
+              {flowCount > 0
+                ? t("ui.system.flowsReadinessCount", {
+                    count: String(flowCount),
+                  })
+                : t("ui.system.flowsReadinessNone")}
+            </Text>
+            {latestFlow ? (
+              <Link className="use-in-run-link" to={flowPath(latestFlow.id)}>
+                {t("ui.system.latestFlow", { name: latestFlow.name })}
+              </Link>
+            ) : null}
+          </Stack>
         ) : null}
       </div>
       <Link className="use-in-run-link" to={flowsPath}>
