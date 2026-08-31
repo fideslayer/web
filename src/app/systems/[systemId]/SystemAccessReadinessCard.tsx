@@ -2,6 +2,7 @@ import { Button, Group, Loader, Stack, Text } from "@mantine/core";
 import { Link } from "react-router-dom";
 import { useTranslation } from "../../../i18n";
 import { useSystemMembersQuery } from "../../queries/systemMembers";
+import { systemAccessRoleSummary } from "./systemAccessRoleSummary";
 
 type SystemAccessReadinessCardProperties = {
   settingsPath: string;
@@ -15,6 +16,7 @@ export function SystemAccessReadinessCard({
   const { t } = useTranslation();
   const membersQuery = useSystemMembersQuery(systemId);
   const memberCount = membersQuery.data?.length ?? 0;
+  const roleSummary = systemAccessRoleSummary(membersQuery.data ?? []);
 
   return (
     <div className="settings-card settings-link-card">
@@ -38,13 +40,24 @@ export function SystemAccessReadinessCard({
           </Stack>
         ) : null}
         {!membersQuery.isPending && !membersQuery.isError ? (
-          <Text size="sm">
-            {memberCount > 0
-              ? t("ui.system.accessReadinessCount", {
-                  count: String(memberCount),
-                })
-              : t("ui.system.accessEmpty")}
-          </Text>
+          <Stack gap={4}>
+            <Text size="sm">
+              {memberCount > 0
+                ? t("ui.system.accessReadinessCount", {
+                    count: String(memberCount),
+                  })
+                : t("ui.system.accessEmpty")}
+            </Text>
+            {memberCount > 0 ? (
+              <Text c="var(--text)" size="sm">
+                {t("ui.system.accessRoleSummary", {
+                  managers: String(roleSummary.manager),
+                  owners: String(roleSummary.owner),
+                  viewers: String(roleSummary.viewer),
+                })}
+              </Text>
+            ) : null}
+          </Stack>
         ) : null}
       </div>
       <Link className="use-in-run-link" to={settingsPath}>

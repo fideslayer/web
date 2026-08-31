@@ -11,6 +11,8 @@ export const SYSTEM_ACCESS_TRANSLATIONS = {
       "Access summary is unavailable right now.",
     "ui.system.accessReadinessCount":
       "{count} teammates have explicit access to this System.",
+    "ui.system.accessRoleSummary":
+      "Owners: {owners} · Managers: {managers} · Viewers: {viewers}",
     "ui.system.accessReview": "Manage access",
     "ui.system.accessLoadError": "System members could not be loaded",
     "ui.system.accessLoadErrorDescription":
@@ -43,6 +45,8 @@ export const SYSTEM_ACCESS_TRANSLATIONS = {
     "ui.system.accessReadinessUnavailable": "एक्सेस सारांश अभी उपलब्ध नहीं है।",
     "ui.system.accessReadinessCount":
       "{count} टीम साथियों के पास इस सिस्टम का स्पष्ट एक्सेस है।",
+    "ui.system.accessRoleSummary":
+      "मालिक: {owners} · प्रबंधक: {managers} · दर्शक: {viewers}",
     "ui.system.accessReview": "एक्सेस प्रबंधित करें",
     "ui.system.accessLoadError": "सिस्टम सदस्य लोड नहीं हो सके",
     "ui.system.accessLoadErrorDescription":
@@ -77,6 +81,8 @@ export const SYSTEM_ACCESS_TRANSLATIONS = {
       "El resumen de acceso no está disponible ahora mismo.",
     "ui.system.accessReadinessCount":
       "{count} compañeros tienen acceso explícito a este sistema.",
+    "ui.system.accessRoleSummary":
+      "Propietarios: {owners} · Administradores: {managers} · Lectores: {viewers}",
     "ui.system.accessReview": "Gestionar acceso",
     "ui.system.accessLoadError":
       "No se pudieron cargar los miembros del sistema",
@@ -112,6 +118,8 @@ export const SYSTEM_ACCESS_TRANSLATIONS = {
     "ui.system.accessReadinessUnavailable": "סיכום הגישה אינו זמין כעת.",
     "ui.system.accessReadinessCount":
       "ל-{count} חברי צוות יש גישה מפורשת למערכת זו.",
+    "ui.system.accessRoleSummary":
+      "בעלים: {owners} · מנהלים: {managers} · צופים: {viewers}",
     "ui.system.accessReview": "ניהול גישה",
     "ui.system.accessLoadError": "לא ניתן היה לטעון את חברי המערכת",
     "ui.system.accessLoadErrorDescription":

@@ -274,6 +274,11 @@ const fixtures = {
     { user_id: "auth0|owner", role: "owner" },
     { user_id: "auth0|member", role: "member" },
   ],
+  systemMembers: [
+    { system_id: "demo-system", user_id: "auth0|owner", role: "owner" },
+    { system_id: "demo-system", user_id: "auth0|manager", role: "manager" },
+    { system_id: "demo-system", user_id: "auth0|viewer", role: "viewer" },
+  ],
   systems: [
     {
       id: "demo-system",
@@ -336,7 +341,10 @@ async function startMockServer() {
       body = fixtures.environmentSettings;
     else if (path === "/token-attribute-profile")
       body = fixtures.tokenAttributeProfile;
-    else if (path.match(/^\/systems\/[^/]+\/members$/)) body = [];
+    else if (path.match(/^\/systems\/[^/]+\/members$/))
+      body = fixtures.systemMembers.filter(
+        (member) => member.system_id === path.split("/")[2],
+      );
     else if (path === "/runs/run-demo/evidence") body = evidenceFixture();
     else if (url.pathname.startsWith("/api/copilotkit"))
       body = { threadId: "screenshots" };

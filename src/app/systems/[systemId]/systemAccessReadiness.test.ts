@@ -14,6 +14,10 @@ describe("System access readiness", () => {
     expect(readinessCard).toContain("useSystemMembersQuery(systemId)");
     expect(readinessCard).toContain("membersQuery.refetch()");
     expect(readinessCard).toContain('t("ui.system.accessReadinessCount"');
+    expect(readinessCard).toContain('t("ui.system.accessRoleSummary"');
+    expect(readinessCard).toContain(
+      "systemAccessRoleSummary(membersQuery.data ?? [])",
+    );
     expect(readinessCard).toContain('t("ui.system.accessEmpty")');
   });
 });
