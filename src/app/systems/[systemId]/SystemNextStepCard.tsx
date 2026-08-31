@@ -9,6 +9,7 @@ import {
 } from "../../queries/flowsAndRuns";
 import { systemNextStepDetails } from "./systemNextStepDetails";
 import { systemNextStep } from "./systemNextStep";
+import { systemSetupProgress } from "./systemSetupProgress";
 
 type SystemNextStepCardProperties = {
   environmentsPath: string;
@@ -116,11 +117,18 @@ export function SystemNextStepCard({
     runHistoryPath,
     runsPath,
   });
+  const progress = systemSetupProgress(nextStep);
 
   return (
     <div className="settings-card settings-link-card">
       <div>
         <h3>{t("ui.system.nextStepTitle")}</h3>
+        <Text c="dimmed" size="sm">
+          {t("ui.system.setupProgress", {
+            completed: String(progress.completedSteps),
+            total: String(progress.totalSteps),
+          })}
+        </Text>
         <p className="muted">{t(nextStepDetails.descriptionKey)}</p>
       </div>
       <Button component={Link} to={nextStepDetails.path}>
