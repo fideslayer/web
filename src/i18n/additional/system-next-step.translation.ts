@@ -5,6 +5,12 @@ export const SYSTEM_NEXT_STEP_TRANSLATIONS = {
     "ui.system.nextStepTitle": "Recommended next step",
     "ui.system.setupProgress":
       "Setup progress: {completed} of {total} steps complete",
+    "ui.system.setupChecklist": "System setup checklist",
+    "ui.system.setupChecklistComplete": "Complete",
+    "ui.system.setupChecklistEnvironment": "Configure an environment",
+    "ui.system.setupChecklistFlow": "Create a Flow",
+    "ui.system.setupChecklistReport": "Create a Report",
+    "ui.system.setupChecklistRun": "Start a Run",
     "ui.system.nextStepLoading": "Checking what this System needs next…",
     "ui.system.nextStepUnavailable": "Recommended next step is unavailable",
     "ui.system.nextStepUnavailableDescription":
@@ -24,6 +30,12 @@ export const SYSTEM_NEXT_STEP_TRANSLATIONS = {
     "ui.system.nextStepTitle": "सुझाया गया अगला चरण",
     "ui.system.setupProgress":
       "सेटअप प्रगति: {total} में से {completed} चरण पूरे",
+    "ui.system.setupChecklist": "सिस्टम सेटअप चेकलिस्ट",
+    "ui.system.setupChecklistComplete": "पूर्ण",
+    "ui.system.setupChecklistEnvironment": "एक परिवेश कॉन्फ़िगर करें",
+    "ui.system.setupChecklistFlow": "एक फ़्लो बनाएँ",
+    "ui.system.setupChecklistReport": "एक रिपोर्ट बनाएँ",
+    "ui.system.setupChecklistRun": "एक रन शुरू करें",
     "ui.system.nextStepLoading": "जाँच रहा है कि इस सिस्टम को आगे क्या चाहिए…",
     "ui.system.nextStepUnavailable": "सुझाया गया अगला चरण उपलब्ध नहीं है",
     "ui.system.nextStepUnavailableDescription":
@@ -43,6 +55,12 @@ export const SYSTEM_NEXT_STEP_TRANSLATIONS = {
     "ui.system.nextStepTitle": "Siguiente paso recomendado",
     "ui.system.setupProgress":
       "Progreso de configuración: {completed} de {total} pasos completados",
+    "ui.system.setupChecklist": "Lista de configuración del sistema",
+    "ui.system.setupChecklistComplete": "Completado",
+    "ui.system.setupChecklistEnvironment": "Configurar un entorno",
+    "ui.system.setupChecklistFlow": "Crear un flujo",
+    "ui.system.setupChecklistReport": "Crear un informe",
+    "ui.system.setupChecklistRun": "Iniciar una ejecución",
     "ui.system.nextStepLoading":
       "Comprobando qué necesita este sistema a continuación…",
     "ui.system.nextStepUnavailable":
@@ -64,6 +82,12 @@ export const SYSTEM_NEXT_STEP_TRANSLATIONS = {
     "ui.system.nextStepTitle": "השלב הבא המומלץ",
     "ui.system.setupProgress":
       "התקדמות ההגדרה: {completed} מתוך {total} שלבים הושלמו",
+    "ui.system.setupChecklist": "רשימת בדיקה להגדרת המערכת",
+    "ui.system.setupChecklistComplete": "הושלם",
+    "ui.system.setupChecklistEnvironment": "הגדרת סביבה",
+    "ui.system.setupChecklistFlow": "יצירת זרימה",
+    "ui.system.setupChecklistReport": "יצירת דוח",
+    "ui.system.setupChecklistRun": "התחלת הרצה",
     "ui.system.nextStepLoading": "בודק מה המערכת הזו צריכה בהמשך…",
     "ui.system.nextStepUnavailable": "השלב הבא המומלץ אינו זמין",
     "ui.system.nextStepUnavailableDescription":
