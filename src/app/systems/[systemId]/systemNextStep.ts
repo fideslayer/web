@@ -1,9 +1,5 @@
 export type SystemNextStep =
-  | "environment"
-  | "flow"
-  | "report"
-  | "run"
-  | "run-history";
+  "environment" | "flow" | "report" | "run" | "run-history";
 
 type SystemNextStepInput = {
   environmentCount: number;

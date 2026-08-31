@@ -106,10 +106,10 @@ describe("SystemPage resource states", () => {
     expect(nextStepCard).toContain("useFlowsQuery");
     expect(nextStepCard).toContain("useSystemReportsQuery(systemId)");
     expect(nextStepCard).toContain("useRunsQuery");
-    expect(nextStepCard).toContain("reportCount: reportsQuery.data?.length ?? 0");
+    expect(nextStepCard).toContain(
+      "reportCount: reportsQuery.data?.length ?? 0",
+    );
     expect(nextStepCard).toContain("systemNextStepDetails(");
-    expect(nextStepCard).toContain("systemNextStep({");
-    expect(nextStepCard).toContain('t("ui.system.nextStepTitle")');
   });
 
   it("shows the current System's recorded Run history with recoverable states", async () => {

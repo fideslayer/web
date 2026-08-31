@@ -75,16 +75,13 @@ export function SystemNextStepCard({
     reportCount: reportsQuery.data?.length ?? 0,
     runCount,
   });
-  const nextStepDetails = systemNextStepDetails(
-    nextStep,
-    {
-      environmentsPath,
-      flowsPath,
-      reportsPath,
-      runHistoryPath,
-      runsPath,
-    },
-  );
+  const nextStepDetails = systemNextStepDetails(nextStep, {
+    environmentsPath,
+    flowsPath,
+    reportsPath,
+    runHistoryPath,
+    runsPath,
+  });
 
   return (
     <div className="settings-card settings-link-card">
