@@ -88,6 +88,7 @@ export function SystemOverviewDashboard({
                     ? APP_PATHS.workspaceSystemSettings(workspaceName, card.id)
                     : APP_PATHS.systemSettings(card.id)
                 }
+                // screenshot-policy: nonvisual-navigation-rewire
                 systemPath={systemDashboardPath(workspaceName, card.id)}
                 onSelectSystem={onSelectSystem}
               />

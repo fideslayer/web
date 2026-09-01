@@ -34,6 +34,7 @@ export const FirstRunReady: Story = {
             onSelectSystem={() => {}}
             setupAction="run"
             setupPath="/systems/Customer%20portal/runs"
+            // screenshot-policy: nonvisual-navigation-rewire
             systemPath="/systems/Customer%20portal"
             systemSettingsPath="/systems/Customer%20portal/settings"
           />
