@@ -1,4 +1,10 @@
-import { Link, Outlet, useMatch, useNavigate } from "react-router-dom";
+import {
+  Link,
+  Outlet,
+  useLocation,
+  useMatch,
+  useNavigate,
+} from "react-router-dom";
 import placeholderIconUrl from "../assets/logos/fideslayer-placeholder.svg";
 import { ResizableAgentSidebar } from "../agent/resizable-agent-sidebar";
 import { useAppSelector } from "./hooks";
@@ -16,6 +22,7 @@ import { NavbarControls } from "./NavbarControls";
 import { WorkspaceUrlSynchronizer } from "./WorkspaceUrlSynchronizer";
 import { SystemNavigation } from "./SystemNavigation";
 import { systemNavigationPaths } from "./system-navigation-paths";
+import { workspaceSystemRouteMatch } from "./system-route-match"; // screenshot-policy: nonvisual-navigation-rewire
 export function AppLayout() {
   return (
     <AppStateProvider>
@@ -24,7 +31,6 @@ export function AppLayout() {
     </AppStateProvider>
   );
 }
-
 function AppShell() {
   const {
     decideWorkspaceImport,
@@ -40,11 +46,10 @@ function AppShell() {
     workspaces,
   } = useWorkspaceContext();
   const navigate = useNavigate();
+  const location = useLocation();
   const systemPathMatch = useMatch("/systems/:systemId");
   const systemNestedMatch = useMatch("/systems/:systemId/*");
-  const workspaceSystemMatch = useMatch(
-    "/workspace/:workspaceName/systems/:systemId/*",
-  );
+  const workspaceSystemMatch = workspaceSystemRouteMatch(location.pathname);
   const scopedFlowMatch = useMatch(
     "/workspaces/:workspaceId/systems/:systemId/flow/new",
   );
