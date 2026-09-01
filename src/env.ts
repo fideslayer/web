@@ -1,11 +1,37 @@
 import { normalizeClientEnv, parseClientEnv } from "./env.schema";
 
-const rawClientEnv = import.meta.env as Record<string, string | undefined>;
+const viteEnvironment = (import.meta.env ?? {}) as Record<
+  string,
+  string | undefined
+>;
+const nextEnvironment: Record<string, string | undefined> =
+  typeof process === "undefined"
+    ? {}
+    : {
+        VITE_AGENT_RUNTIME_ORIGIN: process.env.VITE_AGENT_RUNTIME_ORIGIN,
+        VITE_AGENT_RUNTIME_URL: process.env.VITE_AGENT_RUNTIME_URL,
+        VITE_AGENT_MCP_AUDIENCE: process.env.VITE_AGENT_MCP_AUDIENCE,
+        VITE_API_ORIGIN: process.env.VITE_API_ORIGIN,
+        VITE_APP_VERSION: process.env.VITE_APP_VERSION,
+        VITE_AUTH0_AUDIENCE: process.env.VITE_AUTH0_AUDIENCE,
+        VITE_AUTH0_CLIENT_ID: process.env.VITE_AUTH0_CLIENT_ID,
+        VITE_AUTH0_DOMAIN: process.env.VITE_AUTH0_DOMAIN,
+        VITE_AUTH0_EMAIL_CONNECTION: process.env.VITE_AUTH0_EMAIL_CONNECTION,
+        VITE_DEV_AUTH_BYPASS: process.env.VITE_DEV_AUTH_BYPASS,
+        VITE_OTEL_COLLECTOR_ORIGIN: process.env.VITE_OTEL_COLLECTOR_ORIGIN,
+        VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT:
+          process.env.VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT,
+        VITE_SCREENSHOT_MODE: process.env.VITE_SCREENSHOT_MODE,
+      };
+const rawClientEnv: Record<string, string | undefined> = {
+  ...viteEnvironment,
+  ...nextEnvironment,
+};
 
-/** Public Vite variables, normalized once rather than read throughout the app. */
+/** Public client variables, normalized once rather than read throughout the app. */
 export const clientEnv = normalizeClientEnv(rawClientEnv);
 
-export const viteMode = import.meta.env.MODE;
+export const viteMode = viteEnvironment.MODE ?? nextEnvironment.NODE_ENV;
 export const screenshotMode = clientEnv.VITE_SCREENSHOT_MODE === "true";
 
 /** Full validation keeps the app's missing-configuration screen available in non-bypass builds. */
