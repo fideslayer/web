@@ -114,6 +114,7 @@ export function SystemPage() {
             workspaceName={workspaceName}
           />
           <SystemRunReadinessCard
+            runHistoryPath={runHistoryPath}
             runPath={runPath}
             runsPath={runsPath}
             systemId={decodedSystemId}

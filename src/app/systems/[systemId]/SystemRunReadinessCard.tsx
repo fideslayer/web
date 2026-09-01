@@ -7,12 +7,14 @@ import { latestSystemRun } from "./systemLatestRun";
 import { systemRunStatusSummary } from "./systemRunStatusSummary";
 
 type SystemRunReadinessCardProps = {
+  runHistoryPath: string;
   runPath: (runId: string) => string;
   runsPath: string;
   systemId: string;
 };
 
 export function SystemRunReadinessCard({
+  runHistoryPath,
   runPath,
   runsPath,
   systemId,
@@ -72,11 +74,19 @@ export function SystemRunReadinessCard({
                 : t("ui.system.runsReadinessNone")}
             </Text>
             {statusSummary.attentionCount > 0 ? (
-              <Text c="red" size="sm">
-                {t("ui.system.runsNeedAttention", {
-                  count: String(statusSummary.attentionCount),
-                })}
-              </Text>
+              <Stack gap={0}>
+                <Text c="red" size="sm">
+                  {t("ui.system.runsNeedAttention", {
+                    count: String(statusSummary.attentionCount),
+                  })}
+                </Text>
+                <Link
+                  className="use-in-run-link"
+                  to={`${runHistoryPath}?attention=1`}
+                >
+                  {t("ui.system.runsReviewAttention")}
+                </Link>
+              </Stack>
             ) : null}
             {statusSummary.activeCount > 0 ? (
               <Text size="sm">

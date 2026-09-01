@@ -31,6 +31,8 @@ describe("SystemRunHistoryPage controls", () => {
     expect(page).toContain("serializeSystemRunHistoryFilters");
     expect(page).toContain("useRunHistoryReturnTo");
     expect(page).toContain("returnTo={returnTo}");
+    expect(page).toContain("AttentionRunHistoryNotice");
+    expect(page).toContain("attentionOnly={filters.attentionOnly}");
     expect(filters).toContain('from "@mantine/core"');
     expect(filters).toContain("<TextInput");
     expect(filters).toContain("<Select");

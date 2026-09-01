@@ -1,7 +1,6 @@
 import { Alert, Anchor, Button, Stack, Text, Title } from "@mantine/core";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { useMemo } from "react";
-
 import { useTranslation } from "../../../../../i18n";
 import { useFlowsQuery, useRunsQuery } from "../../../../queries/flowsAndRuns";
 import { filterSystemRuns, systemRunHistoryData } from "./runHistory";
@@ -15,12 +14,12 @@ import { RunHistoryEmptyState } from "./RunHistoryEmptyState";
 import { RunHistoryFilters } from "./RunHistoryFilters";
 import { HistoryPager } from "./HistoryPager";
 import { RunHistoryResultControls } from "./RunHistoryResultControls";
-
 import { runHistoryPaginationState } from "./runHistoryPaginationState";
 import { systemFlowsForRunHistory } from "./systemFlowsForRunHistory";
 import { paginateRunHistory } from "./runHistoryPagination";
 import { useRunHistoryReturnTo } from "./use-run-history-return-to";
 import { useNewSystemFlowPathForRunHistory } from "./use-new-system-flow-path-for-run-history";
+import { AttentionRunHistoryNotice } from "./AttentionRunHistoryNotice";
 export function SystemRunHistoryPage() {
   const { systemId = "", workspaceName } = useParams();
   const returnTo = useRunHistoryReturnTo();
@@ -85,6 +84,7 @@ export function SystemRunHistoryPage() {
           )
         }
       />
+      <AttentionRunHistoryNotice attentionOnly={filters.attentionOnly} />
       {isLoading ? (
         <Text aria-live="polite" c="dimmed">
           {t("ui.system.runHistoryLoading")}

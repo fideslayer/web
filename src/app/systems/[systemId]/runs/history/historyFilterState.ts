@@ -26,6 +26,7 @@ export function isRunStatus(
 }
 
 export type SystemRunHistoryFilters = {
+  attentionOnly: boolean;
   createdAfter: string;
   createdBefore: string;
   environmentKey: string;
@@ -38,6 +39,7 @@ export type SystemRunHistoryFilters = {
 };
 
 export const DEFAULT_SYSTEM_RUN_HISTORY_FILTERS: SystemRunHistoryFilters = {
+  attentionOnly: false,
   createdAfter: "",
   createdBefore: "",
   environmentKey: "all",
@@ -50,6 +52,7 @@ export const DEFAULT_SYSTEM_RUN_HISTORY_FILTERS: SystemRunHistoryFilters = {
 };
 
 const runHistorySearchSchema = z.object({
+  attention: z.enum(["1"]).optional(),
   createdAfter: z.string().date().optional(),
   createdBefore: z.string().date().optional(),
   environment: z.string().max(200).optional(),
@@ -65,6 +68,7 @@ export function parseSystemRunHistoryFilters(
   searchParameters: URLSearchParams,
 ): SystemRunHistoryFilters {
   const result = runHistorySearchSchema.safeParse({
+    attention: searchParameters.get("attention") ?? undefined,
     createdAfter: searchParameters.get("created_after") ?? undefined,
     createdBefore: searchParameters.get("created_before") ?? undefined,
     environment: searchParameters.get("environment") ?? undefined,
@@ -79,6 +83,7 @@ export function parseSystemRunHistoryFilters(
   if (!result.success) return DEFAULT_SYSTEM_RUN_HISTORY_FILTERS;
 
   return {
+    attentionOnly: result.data.attention === "1",
     createdAfter:
       result.data.createdAfter ??
       DEFAULT_SYSTEM_RUN_HISTORY_FILTERS.createdAfter,
@@ -99,6 +104,7 @@ export function parseSystemRunHistoryFilters(
 }
 
 export function serializeSystemRunHistoryFilters({
+  attentionOnly,
   createdAfter,
   createdBefore,
   environmentKey,
@@ -112,6 +118,7 @@ export function serializeSystemRunHistoryFilters({
   const searchParameters = new URLSearchParams();
   const normalizedQuery = query.trim();
 
+  if (attentionOnly) searchParameters.set("attention", "1");
   if (createdAfter) searchParameters.set("created_after", createdAfter);
   if (createdBefore) searchParameters.set("created_before", createdBefore);
   if (environmentKey !== DEFAULT_SYSTEM_RUN_HISTORY_FILTERS.environmentKey)
