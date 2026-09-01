@@ -10,6 +10,7 @@ import { SystemNextStepCard } from "./SystemNextStepCard";
 import { SystemRunHistoryCard } from "./SystemRunHistoryCard";
 import { SystemReportReadinessCard } from "./SystemReportReadinessCard";
 import { SystemRunReadinessCard } from "./SystemRunReadinessCard";
+import { runSetupPathForSystem } from "../../runs/new/run-setup-system-path";
 
 export function SystemPage() {
   const { systemId = "", workspaceName } = useParams();
@@ -39,6 +40,7 @@ export function SystemPage() {
   const runHistoryPath = workspaceName
     ? APP_PATHS.workspaceSystemRunHistory(workspaceName, decodedSystemId)
     : APP_PATHS.systemRunHistory(decodedSystemId);
+  const runSetupPath = runSetupPathForSystem(workspaceName, decodedSystemId);
   const settingsPath = workspaceName
     ? APP_PATHS.workspaceSystemSettings(workspaceName, decodedSystemId)
     : APP_PATHS.systemSettings(decodedSystemId);
@@ -92,6 +94,7 @@ export function SystemPage() {
             flowsPath={flowsPath}
             reportsPath={reportsPath}
             runHistoryPath={runHistoryPath}
+            runSetupPath={runSetupPath}
             runsPath={runsPath}
             systemId={decodedSystemId}
           />

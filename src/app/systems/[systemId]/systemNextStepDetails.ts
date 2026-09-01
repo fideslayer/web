@@ -5,6 +5,7 @@ type SystemNextStepPaths = {
   flowsPath: string;
   reportsPath: string;
   runHistoryPath: string;
+  runSetupPath: string;
   runsPath: string;
 };
 
@@ -32,10 +33,10 @@ export function systemNextStepDetails(
       path: paths.reportsPath,
     },
     run: {
-      actionKey: "ui.system.runsReview",
+      actionKey: "ui.system.runHistoryStartRun",
       descriptionKey: "ui.system.nextStepRunDescription",
       labelKey: "ui.system.setupChecklistRun",
-      path: paths.runsPath,
+      path: paths.runSetupPath,
     },
     "run-history": {
       actionKey: "ui.system.runHistory",

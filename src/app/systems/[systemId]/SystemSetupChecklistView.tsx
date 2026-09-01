@@ -12,6 +12,7 @@ type SystemSetupChecklistViewProperties = {
   nextStep: SystemNextStep;
   reportsPath: string;
   runHistoryPath: string;
+  runSetupPath: string;
   runsPath: string;
 };
 
@@ -21,6 +22,7 @@ export function SystemSetupChecklistView({
   nextStep,
   reportsPath,
   runHistoryPath,
+  runSetupPath,
   runsPath,
 }: SystemSetupChecklistViewProperties) {
   const { t } = useTranslation();
@@ -30,6 +32,7 @@ export function SystemSetupChecklistView({
     flowsPath,
     reportsPath,
     runHistoryPath,
+    runSetupPath,
     runsPath,
   };
 

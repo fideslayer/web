@@ -17,6 +17,7 @@ type SystemNextStepCardProperties = {
   flowsPath: string;
   reportsPath: string;
   runHistoryPath: string;
+  runSetupPath: string;
   runsPath: string;
   systemId: string;
 };
@@ -26,6 +27,7 @@ export function SystemNextStepCard({
   flowsPath,
   reportsPath,
   runHistoryPath,
+  runSetupPath,
   runsPath,
   systemId,
 }: SystemNextStepCardProperties) {
@@ -116,6 +118,7 @@ export function SystemNextStepCard({
     flowsPath,
     reportsPath,
     runHistoryPath,
+    runSetupPath,
     runsPath,
   });
   const progress = systemSetupProgress(nextStep);
@@ -137,6 +140,7 @@ export function SystemNextStepCard({
           nextStep={nextStep}
           reportsPath={reportsPath}
           runHistoryPath={runHistoryPath}
+          runSetupPath={runSetupPath}
           runsPath={runsPath}
         />
       </div>

@@ -102,6 +102,7 @@ describe("SystemPage resource states", () => {
 
     expect(page).toContain("<SystemNextStepCard");
     expect(page).toContain("runHistoryPath={runHistoryPath}");
+    expect(page).toContain("runSetupPath={runSetupPath}");
     expect(nextStepCard).toContain("useEnvironmentPromptsQuery");
     expect(nextStepCard).toContain("useFlowsQuery");
     expect(nextStepCard).toContain("useSystemReportsQuery(systemId)");
@@ -110,6 +111,7 @@ describe("SystemPage resource states", () => {
       "reportCount: reportsQuery.data?.length ?? 0",
     );
     expect(nextStepCard).toContain("systemNextStepDetails(");
+    expect(nextStepCard).toContain("runSetupPath");
   });
 
   it("shows the current System's recorded Run history with recoverable states", async () => {
