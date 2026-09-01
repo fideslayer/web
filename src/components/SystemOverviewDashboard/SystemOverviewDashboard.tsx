@@ -4,6 +4,7 @@ import { workspaceUrlSegment } from "../../auth/workspace-url";
 import { APP_PATHS } from "../../app/paths";
 import { useTranslation } from "../../i18n";
 import { SystemOverviewCard } from "./SystemOverviewCard";
+import { systemDashboardPath } from "./systemDashboardPath";
 import { systemSetupAction } from "./systemSetupAction";
 import { SystemOverviewSummary } from "./SystemOverviewSummary";
 import type { SystemOverviewCard as SystemOverviewCardData } from "./systemOverviewTypes";
@@ -87,11 +88,7 @@ export function SystemOverviewDashboard({
                     ? APP_PATHS.workspaceSystemSettings(workspaceName, card.id)
                     : APP_PATHS.systemSettings(card.id)
                 }
-                systemPath={
-                  workspaceName
-                    ? APP_PATHS.workspaceSystemRuns(workspaceName, card.id)
-                    : APP_PATHS.systemRuns(card.id)
-                }
+                systemPath={systemDashboardPath(workspaceName, card.id)}
                 onSelectSystem={onSelectSystem}
               />
             );
