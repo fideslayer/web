@@ -16,6 +16,8 @@ export const RUN_HISTORY_TRANSLATIONS = {
       "Run history could not be loaded. Try again.",
     "ui.system.runHistoryEmpty":
       "No Runs have been recorded for this System yet.",
+    "ui.system.runHistoryAttentionOnly":
+      "Showing Runs that need attention: blocked or failed.",
     "ui.system.runHistoryNoMatches": "No Runs match the selected filters.",
     "ui.system.runHistoryPage": "Page {page}",
     "ui.system.runHistoryRetry": "Try again",
@@ -40,6 +42,8 @@ export const RUN_HISTORY_TRANSLATIONS = {
       "रन इतिहास लोड नहीं हो सका। फिर से कोशिश करें।",
     "ui.system.runHistoryEmpty":
       "इस सिस्टम के लिए अभी तक कोई रन रिकॉर्ड नहीं किया गया है।",
+    "ui.system.runHistoryAttentionOnly":
+      "ध्यान देने योग्य रन दिखाए जा रहे हैं: अवरोधित या विफल।",
     "ui.system.runHistoryNoMatches": "चुने गए फ़िल्टर से कोई रन मेल नहीं खाता।",
     "ui.system.runHistoryPage": "पृष्ठ {page}",
     "ui.system.runHistoryRetry": "फिर से कोशिश करें",
@@ -64,6 +68,8 @@ export const RUN_HISTORY_TRANSLATIONS = {
       "No se pudo cargar el historial de ejecuciones. Inténtalo de nuevo.",
     "ui.system.runHistoryEmpty":
       "Todavía no se han registrado ejecuciones para este sistema.",
+    "ui.system.runHistoryAttentionOnly":
+      "Mostrando ejecuciones que requieren atención: bloqueadas o fallidas.",
     "ui.system.runHistoryNoMatches":
       "Ninguna ejecución coincide con los filtros seleccionados.",
     "ui.system.runHistoryPage": "Página {page}",
@@ -88,6 +94,8 @@ export const RUN_HISTORY_TRANSLATIONS = {
     "ui.system.runHistoryLoadFailed":
       "לא ניתן לטעון את היסטוריית ההרצות. נסו שוב.",
     "ui.system.runHistoryEmpty": "עדיין לא תועדה אף הרצה עבור המערכת הזו.",
+    "ui.system.runHistoryAttentionOnly":
+      "מוצגות הרצות הדורשות תשומת לב: חסומות או שנכשלו.",
     "ui.system.runHistoryNoMatches": "אין הרצות התואמות למסננים שנבחרו.",
     "ui.system.runHistoryPage": "עמוד {page}",
     "ui.system.runHistoryRetry": "ניסיון חוזר",

@@ -10,10 +10,11 @@ describe("System Run History filter search parameters", () => {
     expect(
       parseSystemRunHistoryFilters(
         new URLSearchParams(
-          "created_after=2026-08-18&created_before=2026-08-19&environment=production&flow=login&page=2&query=checkout&review=pass&status=done&sort=oldest&unexpected=value",
+          "attention=1&created_after=2026-08-18&created_before=2026-08-19&environment=production&flow=login&page=2&query=checkout&review=pass&status=done&sort=oldest&unexpected=value",
         ),
       ),
     ).toEqual({
+      attentionOnly: true,
       createdAfter: "2026-08-18",
       createdBefore: "2026-08-19",
       environmentKey: "production",
@@ -35,6 +36,7 @@ describe("System Run History filter search parameters", () => {
   it("omits defaults to keep shareable history links focused", () => {
     expect(
       serializeSystemRunHistoryFilters({
+        attentionOnly: true,
         createdAfter: "2026-08-18",
         createdBefore: "2026-08-19",
         environmentKey: "production",
@@ -46,7 +48,7 @@ describe("System Run History filter search parameters", () => {
         status: "done",
       }).toString(),
     ).toBe(
-      "created_after=2026-08-18&created_before=2026-08-19&environment=production&flow=login&page=2&query=checkout&review=pass&status=done&sort=oldest",
+      "attention=1&created_after=2026-08-18&created_before=2026-08-19&environment=production&flow=login&page=2&query=checkout&review=pass&status=done&sort=oldest",
     );
 
     expect(

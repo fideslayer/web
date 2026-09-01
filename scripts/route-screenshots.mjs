@@ -123,6 +123,10 @@ const routes = [
     output: "src/app/systems/[systemId]/runs/history/screenshots/default.png",
   },
   {
+    path: "/systems/demo-system/runs/history?attention=1",
+    output: "src/app/systems/[systemId]/runs/history/screenshots/attention.png",
+  },
+  {
     path: "/workspace/development/systems/empty-system/runs/history",
     output: "src/app/systems/[systemId]/runs/history/screenshots/empty.png",
   },
