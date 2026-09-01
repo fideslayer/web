@@ -18,6 +18,12 @@ test("Next.js compatibility entry preserves the legacy client router", () => {
     existsSync(new URL("../pages/_app.next.tsx", import.meta.url)),
     true,
   );
+  assert.equal(
+    existsSync(
+      new URL("../pages/oauth/mcp/authorize.next.tsx", import.meta.url),
+    ),
+    true,
+  );
 
   const packageJson = JSON.parse(read("package.json"));
   assert.equal(packageJson.scripts["dev:next"], "next dev");
@@ -39,6 +45,14 @@ test("Next.js compatibility entry preserves the legacy client router", () => {
   const fallbackPage = read("pages/[[...path]].next.tsx");
   assert.match(fallbackPage, /ssr:\s*false/);
   assert.match(fallbackPage, /LegacyApp/);
+
+  const mcpAuthorizationPage = read("pages/oauth/mcp/authorize.next.tsx");
+  assert.match(mcpAuthorizationPage, /ssr:\s*false/);
+  assert.match(mcpAuthorizationPage, /McpAuthorizationRoute/);
+
+  const mcpAuthorizationRoute = read("src/next/McpAuthorizationRoute.tsx");
+  assert.match(mcpAuthorizationRoute, /<I18nProvider>/);
+  assert.match(mcpAuthorizationRoute, /<McpAuthorizationPage\s*\/>/);
 
   const legacyApp = read("src/next/LegacyApp.tsx");
   assert.match(legacyApp, /<App\s*\/>/);
