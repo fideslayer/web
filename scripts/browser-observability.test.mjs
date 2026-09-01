@@ -9,13 +9,13 @@ const read = (path) => {
   return readFile(new URL(path, root), "utf8");
 };
 
-test("browser telemetry is initialized before React renders", async () => {
-  const [main, telemetry] = await Promise.all([
-    read("src/main.tsx"),
+test("browser telemetry is initialized by the shared client provider", async () => {
+  const [clientProviders, telemetry] = await Promise.all([
+    read("src/next/ClientProviders.tsx"),
     read("src/observability.ts"),
   ]);
 
-  assert.match(main, /initializeBrowserTelemetry\(\);/);
+  assert.match(clientProviders, /initializeBrowserTelemetry\(\);/);
   assert.match(telemetry, /WebTracerProvider/);
   assert.match(telemetry, /DocumentLoadInstrumentation/);
   assert.match(telemetry, /FetchInstrumentation/);

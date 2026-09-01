@@ -102,6 +102,7 @@ test("client exposes English, Spanish, Hebrew, and Hindi i18n preferences withou
   assertFile("components/LanguageToggle/LanguageToggle.tsx");
   const app = read("App.tsx");
   const main = read("main.tsx");
+  const clientProviders = read("next/ClientProviders.tsx");
   const i18n = read("i18n/index.tsx");
   const translations = read("i18n/translation.ts");
   const localStorageKeys = read("localStorageKeys.ts");
@@ -138,9 +139,9 @@ ${languageToggleStory}`;
     "language choice should persist as a client preference",
   );
   assert.match(
-    main,
+    clientProviders,
     /<I18nProvider>/,
-    "the React app should mount a client i18n provider",
+    "the shared client providers should mount a client i18n provider",
   );
   assert.match(
     surface,

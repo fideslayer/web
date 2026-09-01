@@ -51,11 +51,22 @@ test("Next.js compatibility entry preserves the legacy client router", () => {
   assert.match(mcpAuthorizationPage, /McpAuthorizationRoute/);
 
   const mcpAuthorizationRoute = read("src/next/McpAuthorizationRoute.tsx");
-  assert.match(mcpAuthorizationRoute, /<I18nProvider>/);
+  assert.match(mcpAuthorizationRoute, /<ClientProviders>/);
   assert.match(mcpAuthorizationRoute, /<McpAuthorizationPage\s*\/>/);
+
+  const clientProviders = read("src/next/ClientProviders.tsx");
+  assert.match(clientProviders, /initializeBrowserTelemetry/);
+  assert.match(clientProviders, /initializeThemeMode/);
+  assert.match(clientProviders, /<QueryClientProvider/);
+  assert.match(clientProviders, /<I18nProvider>/);
+  assert.match(clientProviders, /<Notifications\s*\/>/);
 
   const legacyApp = read("src/next/LegacyApp.tsx");
   assert.match(legacyApp, /<App\s*\/>/);
-  assert.match(legacyApp, /initializeBrowserTelemetry/);
-  assert.match(legacyApp, /initializeThemeMode/);
+  assert.match(legacyApp, /ClientProviders/);
+  assert.doesNotMatch(legacyApp, /<QueryClientProvider/);
+
+  const viteEntrypoint = read("src/main.tsx");
+  assert.match(viteEntrypoint, /ClientProviders/);
+  assert.doesNotMatch(viteEntrypoint, /<QueryClientProvider/);
 });

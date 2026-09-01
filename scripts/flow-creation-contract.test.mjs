@@ -71,6 +71,7 @@ test("Flow creation is only available from a Workspace and System scoped route",
   // The main entrypoint is a fixed repository-local fixture.
   // eslint-disable-next-line security/detect-non-literal-fs-filename
   const main = readFileSync(join(root, "src", "main.tsx"), "utf8");
+  const clientProviders = read("next/ClientProviders.tsx");
 
   assert.match(
     paths,
@@ -115,7 +116,7 @@ test("Flow creation is only available from a Workspace and System scoped route",
     "the notification library styles should load once at the app root",
   );
   assert.match(
-    main,
+    clientProviders,
     /<Notifications\s*\/>/,
     "the notification library host should render at the app root",
   );

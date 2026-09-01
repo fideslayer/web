@@ -1,10 +1,10 @@
 import { McpAuthorizationPage } from "../auth/McpAuthorizationPage";
-import { I18nProvider } from "../i18n";
+import { ClientProviders } from "./ClientProviders";
 
 export default function McpAuthorizationRoute() {
   return (
-    <I18nProvider>
+    <ClientProviders>
       <McpAuthorizationPage />
-    </I18nProvider>
+    </ClientProviders>
   );
 }
