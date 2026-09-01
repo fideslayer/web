@@ -2,6 +2,7 @@ import { Button, Group, Loader, Stack, Text } from "@mantine/core";
 import { Link } from "react-router-dom";
 import { useTranslation } from "../../../i18n";
 import { useEnvironmentPromptsQuery } from "../../queries/systems";
+import { systemEnvironmentTargets } from "./systemEnvironmentTargets";
 
 type SystemEnvironmentReadinessCardProperties = {
   environmentsPath: string;
@@ -14,12 +15,15 @@ export function SystemEnvironmentReadinessCard({
 }: SystemEnvironmentReadinessCardProperties) {
   const { t } = useTranslation();
   const environmentsQuery = useEnvironmentPromptsQuery();
-  const environmentCount = (environmentsQuery.data ?? []).filter(
+  const environments = environmentsQuery.data ?? [];
+  const environmentCount = environments.filter(
     (environment) =>
       environment.systemId === systemId &&
       environment.name.trim() &&
       environment.prompt.trim(),
   ).length;
+  const targets = systemEnvironmentTargets(environments, systemId);
+  const additionalTargetCount = environmentCount - targets.length;
 
   return (
     <div className="settings-card settings-link-card">
@@ -48,13 +52,29 @@ export function SystemEnvironmentReadinessCard({
           </Stack>
         ) : null}
         {!environmentsQuery.isPending && !environmentsQuery.isError ? (
-          <Text size="sm">
-            {environmentCount > 0
-              ? t("ui.system.environmentsReadinessCount", {
-                  count: String(environmentCount),
-                })
-              : t("ui.system.environmentsReadinessNone")}
-          </Text>
+          <Stack gap={4}>
+            <Text size="sm">
+              {environmentCount > 0
+                ? t("ui.system.environmentsReadinessCount", {
+                    count: String(environmentCount),
+                  })
+                : t("ui.system.environmentsReadinessNone")}
+            </Text>
+            {targets.length > 0 ? (
+              <Text size="sm">
+                {t("ui.system.environmentsReadinessTargets", {
+                  names: targets.join(", "),
+                })}
+              </Text>
+            ) : null}
+            {additionalTargetCount > 0 ? (
+              <Text size="sm">
+                {t("ui.system.environmentsReadinessMore", {
+                  count: String(additionalTargetCount),
+                })}
+              </Text>
+            ) : null}
+          </Stack>
         ) : null}
       </div>
       <Link className="use-in-run-link" to={environmentsPath}>
