@@ -11,13 +11,13 @@ async function readSource(path) {
 }
 
 test("the root app is protected by a recoverable error boundary", async () => {
-  const main = await readSource("main.tsx");
+  const clientProviders = await readSource("next/ClientProviders.tsx");
   const boundary = await readSource("app/error-boundary.tsx");
 
   assert.match(
-    main,
+    clientProviders,
     /<ErrorBoundary>/,
-    "main should mount the boundary around the app providers",
+    "shared client providers should mount the boundary around the app",
   );
   assert.match(
     boundary,
