@@ -41,6 +41,12 @@ export default function App() {
     );
   }
 
+  return <AuthenticatedRoot />;
+}
+
+// screenshot-policy: nonvisual-navigation-rewire
+// This boundary is shared by the legacy entry and explicit Next callback pages.
+export function AuthenticatedRoot() {
   if (!auth0Config || !authorizationParams) {
     return <MissingAuth0Config />;
   }
