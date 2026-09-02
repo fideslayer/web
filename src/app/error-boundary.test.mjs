@@ -2,11 +2,10 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "vitest";
 
-const sourceRoot = new URL("../src/", import.meta.url);
+const sourceRoot = new URL("../", import.meta.url);
 
 async function readSource(path) {
   // Paths are fixed repository-local fixtures.
-  // eslint-disable-next-line security/detect-non-literal-fs-filename
   return readFile(new URL(path, sourceRoot), "utf8");
 }
 
