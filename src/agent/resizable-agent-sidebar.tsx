@@ -3,6 +3,7 @@ import { lazy, Suspense, useSyncExternalStore, type ReactNode } from "react";
 import { AgentSidebarLayout } from "./agent-sidebar-layout";
 import { AgentRuntimeRecoveryPanel } from "./agent-runtime-recovery-panel";
 import { useAppDispatch, useAppSelector } from "../app/hooks";
+import { screenshotMode } from "../env";
 import { agentReconnectRequested } from "../features/agent/agent-slice";
 import {
   selectAgentNeedsAttention,
@@ -16,7 +17,6 @@ const LazyUserFacingAgent = lazy(async () => {
 
 const MAX_WIDTH = "75%";
 const MAX_WIDTH_PERCENTAGE = 75;
-const MOBILE_MEDIA_QUERY = "(max-width: 760px)";
 
 type ResizableAgentSidebarProps = {
   children: ReactNode;
@@ -35,10 +35,11 @@ export function ResizableAgentSidebar({
   const agentStatus = useAppSelector(selectAgentStatus);
   const isMobile = useIsMobileViewport();
 
+  const showAgent = agentRuntimeAvailable || screenshotMode;
   const showRecoveryPanel = tokenError || agentStatus === "connecting";
 
-  if (!agentRuntimeAvailable && !showRecoveryPanel) return <>{children}</>;
-  if (!agentRuntimeAvailable) {
+  if (!showAgent && !showRecoveryPanel) return <>{children}</>;
+  if (!showAgent) {
     return (
       <AgentRuntimeRecoveryPanel
         isMobile={isMobile}
@@ -89,11 +90,11 @@ export function ResizableAgentSidebar({
 function useIsMobileViewport() {
   return useSyncExternalStore(
     (notify) => {
-      const media = window.matchMedia(MOBILE_MEDIA_QUERY);
+      const media = window.matchMedia("(max-width: 760px)");
       media.addEventListener("change", notify);
       return () => media.removeEventListener("change", notify);
     },
-    () => window.matchMedia(MOBILE_MEDIA_QUERY).matches,
+    () => window.matchMedia("(max-width: 760px)").matches,
     () => false,
   );
 }

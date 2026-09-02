@@ -18,7 +18,7 @@ function assertFile(path) {
 }
 
 test("profile menu in the upper right owns settings navigation", () => {
-  const layout = read("app/layout.tsx");
+  const layout = [read("app/layout.tsx"), read("app/AppShell.tsx")].join("\n");
   const navbarControls = read("app/NavbarControls.tsx");
   const shellStyles = read("app-shell.css");
   const shellLayoutStyles = read("app-shell.part-1.css");
@@ -106,7 +106,7 @@ test("client exposes English, Spanish, Hebrew, and Hindi i18n preferences withou
   const i18n = read("i18n/index.tsx");
   const translations = read("i18n/translation.ts");
   const localStorageKeys = read("localStorageKeys.ts");
-  const layout = read("app/layout.tsx");
+  const layout = [read("app/layout.tsx"), read("app/AppShell.tsx")].join("\n");
   const userSettings = read("components/SettingsPage/UserSettingsPage.tsx");
   const languageToggle = read("components/LanguageToggle/LanguageToggle.tsx");
   const languageToggleStory = read(
