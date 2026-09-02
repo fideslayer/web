@@ -36,11 +36,16 @@ test("workflows only invoke package scripts that exist", () => {
   }
 });
 
-test("accessibility gates stay wired into CI", () => {
+test("browser accessibility gates run on main pull requests with read-only permissions", () => {
   const workflow = readFileSync(
     join(workflowDirectory, "linecheck.yml"),
     "utf8",
   );
+  assert.match(workflow, /pull_request:\n\s+branches: \[main\]/);
+  assert.match(workflow, /permissions:\n\s+contents: read/);
+  assert.doesNotMatch(workflow, /contents: write/);
+  assert.doesNotMatch(workflow, /git push origin/);
   assert.match(workflow, /pnpm lint:a11y/);
   assert.match(workflow, /pnpm audit:wcag/);
+  assert.match(workflow, /playwright install --with-deps chromium/);
 });
