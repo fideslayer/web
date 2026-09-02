@@ -1,0 +1,55 @@
+.layout {
+  grid-template-areas:
+    "navbar navbar"
+    "tabs tabs"
+    "aside main";
+  grid-template-rows: auto auto minmax(0, 1fr);
+}
+.primary-nav {
+  align-items: stretch;
+  background: var(--app-bg);
+  border-bottom: 0.0625rem solid var(--border);
+  display: flex;
+  gap: 0;
+  grid-area: tabs;
+  min-width: 0;
+  overflow-x: auto;
+  padding-inline: 1rem;
+  scrollbar-width: thin;
+}
+.primary-nav-tab {
+  align-items: center;
+  border-bottom: 0.1875rem solid transparent;
+  color: var(--muted);
+  display: inline-flex;
+  flex: 0 0 auto;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: 0.625rem 0.75rem 0.5rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.primary-nav-tab:hover {
+  background: var(--hover-bg);
+  color: var(--text);
+}
+.primary-nav-tab[aria-current="page"] {
+  border-bottom-color: var(--primary);
+  color: var(--text);
+}
+@media (max-width: 47.5rem) {
+  .layout {
+    grid-template-areas:
+      "navbar"
+      "tabs"
+      "aside"
+      "main";
+    grid-template-rows: auto auto auto minmax(0, 1fr);
+  }
+  .top-navbar {
+    grid-template-areas:
+      "brand actions"
+      "utilities utilities"
+      "breadcrumbs breadcrumbs";
+  }
+}

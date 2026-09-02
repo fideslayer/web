@@ -20,6 +20,7 @@ const separatorStyle: CSSProperties = {
 
 type AgentRuntimeRecoveryPanelProps = {
   children: ReactNode;
+  hasPrimaryNavigation: boolean;
   isMobile: boolean;
   onReconnect: () => void;
   status: AgentConnectionStatus;
@@ -27,6 +28,7 @@ type AgentRuntimeRecoveryPanelProps = {
 
 export function AgentRuntimeRecoveryPanel({
   children,
+  hasPrimaryNavigation,
   isMobile,
   onReconnect,
   status,
@@ -35,7 +37,7 @@ export function AgentRuntimeRecoveryPanel({
     <Group
       className="agent-sidebar-group"
       orientation="horizontal"
-      style={groupStyle(isMobile)}
+      style={groupStyle(isMobile, hasPrimaryNavigation)}
     >
       <Panel id="agent-content" style={panelStyle}>
         {children}
@@ -59,10 +61,19 @@ export function AgentRuntimeRecoveryPanel({
   );
 }
 
-function groupStyle(isMobile: boolean): CSSProperties {
+function groupStyle(
+  isMobile: boolean,
+  hasPrimaryNavigation: boolean,
+): CSSProperties {
   return {
     gridColumn: "1 / -1",
-    gridRow: isMobile ? "2 / 4" : "2 / 3",
+    gridRow: isMobile
+      ? hasPrimaryNavigation
+        ? "3 / 5"
+        : "2 / 4"
+      : hasPrimaryNavigation
+        ? "3 / 4"
+        : "2 / 3",
     minHeight: 0,
     minWidth: 0,
     width: "100%",

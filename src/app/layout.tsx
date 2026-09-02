@@ -98,26 +98,6 @@ function AppShell() {
           </span>
         </Link>
         <NavbarBreadcrumbs activeSystemId={activeSystemId} />
-        {systemNavigation ? (
-          <SystemNavigation
-            environmentsLabel={t("ui.system.environments")}
-            environmentsPath={systemNavigation.environmentsPath}
-            flowsPath={systemNavigation.flowsPath}
-            historyLabel={t("ui.system.runHistory")}
-            historyPath={systemNavigation.historyPath}
-            overviewLabel={t("ui.system.view")}
-            overviewPath={systemNavigation.overviewPath}
-            reportsLabel={t("ui.system.reportsTitle")}
-            reportsPath={systemNavigation.reportsPath}
-            runsPath={systemNavigation.runsPath}
-            settingsLabel={t("ui.system.configuration")}
-            settingsPath={systemNavigation.settingsPath}
-            systemFlowsLabel={t("app.layout.systemFlows")}
-            systemRunsLabel={t("app.layout.systemRuns")}
-          />
-        ) : (
-          <div className="primary-nav" />
-        )}
         <NavbarControls
           activeSystemId={activeSystemId}
           decideWorkspaceImport={decideWorkspaceImport}
@@ -130,8 +110,28 @@ function AppShell() {
           workspaces={workspaces}
         />
       </nav>
+      {systemNavigation ? (
+        <SystemNavigation
+          environmentsLabel={t("ui.system.environments")}
+          environmentsPath={systemNavigation.environmentsPath}
+          flowsPath={systemNavigation.flowsPath}
+          historyLabel={t("ui.system.runHistory")}
+          historyPath={systemNavigation.historyPath}
+          navigationLabel={t("ui.system.navigation")}
+          overviewLabel={t("ui.system.view")}
+          overviewPath={systemNavigation.overviewPath}
+          reportsLabel={t("ui.system.reportsTitle")}
+          reportsPath={systemNavigation.reportsPath}
+          runsPath={systemNavigation.runsPath}
+          settingsLabel={t("ui.system.configuration")}
+          settingsPath={systemNavigation.settingsPath}
+          systemFlowsLabel={t("app.layout.systemFlows")}
+          systemRunsLabel={t("app.layout.systemRuns")}
+        />
+      ) : null}
       {!isAssistantPage ? (
         <ResizableAgentSidebar
+          hasPrimaryNavigation={systemNavigation !== null}
           onOpenAssistant={() => {
             void navigate(APP_PATHS.assistant);
           }}

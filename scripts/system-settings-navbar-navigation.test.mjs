@@ -8,13 +8,34 @@ function read(path) {
   return readFileSync(`${root}src/${path}`, "utf8");
 }
 
-test("System Configuration navigation wraps before desktop controls overlap", () => {
-  const responsiveHeader = read("app-shell-responsive-header.css");
+test("System navigation renders as a tab bar below the top navbar", () => {
+  const tabStyles = read("app-shell-navigation-tabs.css");
+  const layout = read("app/layout.tsx");
+  const navigation = read("app/SystemNavigation.tsx");
 
   assert.match(
-    responsiveHeader,
-    /@media \(max-width: 95rem\) \{[\s\S]*\.primary-nav \{[\s\S]*flex-wrap: wrap;/,
-    "the System navigation should wrap before the desktop toolbar can clip links",
+    tabStyles,
+    /"navbar navbar"\s+"tabs tabs"\s+"aside main"/,
+    "the layout should reserve a row for System navigation below the navbar",
+  );
+  assert.ok(
+    layout.indexOf("</nav>") < layout.indexOf("<SystemNavigation"),
+    "System navigation should render after the top navbar rather than inside it",
+  );
+  assert.match(
+    navigation,
+    /<nav aria-label=\{navigationLabel\} className="primary-nav">/,
+    "System navigation should be landmarked as a tab bar",
+  );
+  assert.match(
+    tabStyles,
+    /\.primary-nav-tab\[aria-current="page"\] \{[\s\S]*border-bottom-color: var\(--primary\);/,
+    "the current System destination should be visually selected as a tab",
+  );
+  assert.match(
+    layout,
+    /hasPrimaryNavigation=\{systemNavigation !== null\}/,
+    "the app shell should reserve the content grid row when System tabs are present",
   );
 });
 
