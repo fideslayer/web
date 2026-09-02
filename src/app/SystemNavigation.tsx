@@ -6,6 +6,7 @@ type SystemNavigationProps = {
   flowsPath: string;
   historyLabel: string;
   historyPath: string;
+  navigationLabel: string;
   overviewLabel: string;
   overviewPath: string;
   reportsLabel: string;
@@ -23,6 +24,7 @@ export function SystemNavigation({
   flowsPath,
   historyLabel,
   historyPath,
+  navigationLabel,
   overviewLabel,
   overviewPath,
   reportsLabel,
@@ -34,28 +36,28 @@ export function SystemNavigation({
   systemRunsLabel,
 }: SystemNavigationProps) {
   return (
-    <div className="primary-nav">
-      <NavLink className="settings-link" end to={overviewPath}>
+    <nav aria-label={navigationLabel} className="primary-nav">
+      <NavLink className="primary-nav-tab" end to={overviewPath}>
         {overviewLabel}
       </NavLink>
-      <NavLink className="settings-link" end to={settingsPath}>
+      <NavLink className="primary-nav-tab" end to={settingsPath}>
         {settingsLabel}
       </NavLink>
-      <NavLink className="settings-link" end to={environmentsPath}>
+      <NavLink className="primary-nav-tab" end to={environmentsPath}>
         {environmentsLabel}
       </NavLink>
-      <NavLink className="settings-link" end to={flowsPath}>
+      <NavLink className="primary-nav-tab" end to={flowsPath}>
         {systemFlowsLabel}
       </NavLink>
-      <NavLink className="settings-link" end to={reportsPath}>
+      <NavLink className="primary-nav-tab" end to={reportsPath}>
         {reportsLabel}
       </NavLink>
-      <NavLink className="settings-link" end to={runsPath}>
+      <NavLink className="primary-nav-tab" end to={runsPath}>
         {systemRunsLabel}
       </NavLink>
-      <NavLink className="settings-link" end to={historyPath}>
+      <NavLink className="primary-nav-tab" end to={historyPath}>
         {historyLabel}
       </NavLink>
-    </div>
+    </nav>
   );
 }
