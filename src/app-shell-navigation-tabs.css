@@ -5,6 +5,11 @@
     "aside main";
   grid-template-rows: auto auto minmax(0, 1fr);
 }
+@media (min-width: 47.5625rem) {
+  .top-navbar > .navbar-breadcrumbs {
+    margin-inline-end: auto;
+  }
+}
 .primary-nav {
   align-items: stretch;
   background: var(--app-bg);
