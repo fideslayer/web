@@ -50,7 +50,7 @@ test("system member management uses the global Auth0 session", async () => {
 
 test("app shell uses provider-hosted passwordless email login", async () => {
   const app = await source("src/App.tsx");
-  const authenticatedApp = await source("src/auth/AuthenticatedApp.tsx");
+  const authenticatedApp = await source("src/auth/AuthenticatedRoute.tsx");
   const authRedirect = await source("src/auth/auth-redirect.ts");
   const authScreen = await source("src/auth/AuthScreen.tsx");
   const universalSignIn = await source("src/auth/UniversalEmailSignIn.tsx");
@@ -73,7 +73,12 @@ test("app shell uses provider-hosted passwordless email login", async () => {
 
 test("Auth0 owns the persisted browser session and token refresh", async () => {
   const app = await source("src/App.tsx");
-  const authenticatedApp = await source("src/auth/AuthenticatedApp.tsx");
+  const authenticatedRoute = await source("src/auth/AuthenticatedRoute.tsx");
+  const authenticatedSessionProviders = await source(
+    "src/auth/AuthenticatedSessionProviders.tsx",
+  );
+  const authenticatedApp = `${authenticatedRoute}\n${authenticatedSessionProviders}`;
+  const legacyAuthenticatedApp = await source("src/auth/AuthenticatedApp.tsx");
   const refreshingToken = await source(
     "src/auth/use-refreshing-access-token.ts",
   );
@@ -82,7 +87,7 @@ test("Auth0 owns the persisted browser session and token refresh", async () => {
   assert.match(app, /cacheLocation="localstorage"/);
   assert.match(app, /useRefreshTokens/);
   assert.ok(
-    authenticatedApp.includes("<RouterProvider"),
+    legacyAuthenticatedApp.includes("<RouterProvider"),
     "product routes must remain reachable when the optional agent token is unavailable",
   );
   assert.doesNotMatch(authenticatedApp, /if \(!agentToken\)/);

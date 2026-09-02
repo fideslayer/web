@@ -20,7 +20,11 @@ const appShellLayoutCssUrl = new URL(
 const appStateUrl = new URL("../src/app/state.tsx", import.meta.url);
 const appUrl = new URL("../src/App.tsx", import.meta.url);
 const authenticatedAppUrl = new URL(
-  "../src/auth/AuthenticatedApp.tsx",
+  "../src/auth/AuthenticatedRoute.tsx",
+  import.meta.url,
+);
+const authenticatedSessionProvidersUrl = new URL(
+  "../src/auth/AuthenticatedSessionProviders.tsx",
   import.meta.url,
 );
 
@@ -105,7 +109,10 @@ test("an agent runtime 401 does not expire the authenticated product session", a
   assert.doesNotMatch(provider, /onSessionExpired/);
   assert.doesNotMatch(provider, /response\.status === 401/);
   assert.doesNotMatch(provider, /isUnauthorizedAgentError\(error\)/);
-  assert.match(provider, /if \(!token\) \{\s*dispatch\(agentDisconnected\(\)\);/);
+  assert.match(
+    provider,
+    /if \(!token\) \{\s*dispatch\(agentDisconnected\(\)\);/,
+  );
   assert.match(
     provider,
     /onError=\{\(\) => \{\s*dispatch\(agentRuntimeUnavailable\(\)\);/,
@@ -119,12 +126,16 @@ test("an agent runtime 401 does not expire the authenticated product session", a
 });
 
 test("a failed agent token request remains visible and offers reconnection", async () => {
-  const [provider, authenticatedApp] = await Promise.all([
-    // eslint-disable-next-line security/detect-non-literal-fs-filename
-    readFile(providerUrl, "utf8"),
-    // eslint-disable-next-line security/detect-non-literal-fs-filename
-    readFile(authenticatedAppUrl, "utf8"),
-  ]);
+  const [provider, authenticatedRoute, authenticatedSessionProviders] =
+    await Promise.all([
+      // eslint-disable-next-line security/detect-non-literal-fs-filename
+      readFile(providerUrl, "utf8"),
+      // eslint-disable-next-line security/detect-non-literal-fs-filename
+      readFile(authenticatedAppUrl, "utf8"),
+      // eslint-disable-next-line security/detect-non-literal-fs-filename
+      readFile(authenticatedSessionProvidersUrl, "utf8"),
+    ]);
+  const authenticatedApp = `${authenticatedRoute}\n${authenticatedSessionProviders}`;
 
   assert.match(authenticatedApp, /error: agentTokenError/);
   assert.match(authenticatedApp, /tokenError=\{agentTokenError\}/);
