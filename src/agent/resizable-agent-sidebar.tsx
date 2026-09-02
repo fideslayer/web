@@ -84,6 +84,19 @@ export function ResizableAgentSidebar({
       orientation="horizontal"
       style={groupStyle(isMobile)}
     >
+      <Panel id="agent-content" style={panelStyle}>
+        {children}
+      </Panel>
+      <Separator
+        className="agent-sidebar-resize-handle"
+        id="agent-sidebar-resize-handle"
+        style={{
+          background: "var(--border)",
+          cursor: "col-resize",
+          minWidth: 14,
+          touchAction: "none",
+        }}
+      />
       <Panel
         defaultSize={320}
         id="agent-sidebar"
@@ -96,19 +109,6 @@ export function ResizableAgentSidebar({
             <LazyUserFacingAgent />
           </Suspense>
         </aside>
-      </Panel>
-      <Separator
-        className="agent-sidebar-resize-handle"
-        id="agent-sidebar-resize-handle"
-        style={{
-          background: "var(--border)",
-          cursor: "col-resize",
-          minWidth: 14,
-          touchAction: "none",
-        }}
-      />
-      <Panel id="agent-content" style={panelStyle}>
-        {children}
       </Panel>
     </Group>
   );

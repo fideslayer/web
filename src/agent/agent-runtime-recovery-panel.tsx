@@ -37,6 +37,14 @@ export function AgentRuntimeRecoveryPanel({
       orientation="horizontal"
       style={groupStyle(isMobile)}
     >
+      <Panel id="agent-content" style={panelStyle}>
+        {children}
+      </Panel>
+      <Separator
+        className="agent-sidebar-resize-handle"
+        id="agent-sidebar-resize-handle"
+        style={separatorStyle}
+      />
       <Panel
         defaultSize={DEFAULT_WIDTH}
         id="agent-sidebar"
@@ -46,14 +54,6 @@ export function AgentRuntimeRecoveryPanel({
         <aside className="agent-sidebar">
           <AgentRuntimeUnavailable onReconnect={onReconnect} status={status} />
         </aside>
-      </Panel>
-      <Separator
-        className="agent-sidebar-resize-handle"
-        id="agent-sidebar-resize-handle"
-        style={separatorStyle}
-      />
-      <Panel id="agent-content" style={panelStyle}>
-        {children}
       </Panel>
     </Group>
   );
