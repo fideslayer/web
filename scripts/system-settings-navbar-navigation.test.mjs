@@ -23,6 +23,11 @@ test("System navigation renders as a tab bar below the top navbar", () => {
     "System navigation should render after the top navbar rather than inside it",
   );
   assert.match(
+    tabStyles,
+    /\.top-navbar > \.navbar-breadcrumbs \{[\s\S]*margin-inline-end: auto;/,
+    "the top navbar should retain a flexible split before its utility controls",
+  );
+  assert.match(
     navigation,
     /<nav aria-label=\{navigationLabel\} className="primary-nav">/,
     "System navigation should be landmarked as a tab bar",
