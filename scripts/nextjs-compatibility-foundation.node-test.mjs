@@ -32,6 +32,10 @@ test("Next.js compatibility entry preserves the legacy client router", () => {
     existsSync(new URL("../pages/auth/callback.next.tsx", import.meta.url)),
     true,
   );
+  assert.equal(
+    existsSync(new URL("../pages/assistant.next.tsx", import.meta.url)),
+    true,
+  );
 
   const packageJson = JSON.parse(read("package.json"));
   assert.equal(packageJson.scripts["dev:next"], "next dev");
@@ -79,6 +83,23 @@ test("Next.js compatibility entry preserves the legacy client router", () => {
   assert.match(authCallbackPage, /ssr:\s*false/);
   assert.match(callbackPage, /AuthCallbackRoute/);
   assert.match(authCallbackPage, /AuthCallbackRoute/);
+
+  const assistantPage = read("pages/assistant.next.tsx");
+  assert.match(assistantPage, /ssr:\s*false/);
+  assert.match(assistantPage, /AssistantRoute/);
+
+  const assistantRoute = read("src/next/AssistantRoute.tsx");
+  assert.match(assistantRoute, /<ClientProviders>/);
+  assert.match(assistantRoute, /<AuthenticatedRoot>/);
+  assert.match(assistantRoute, /<AuthenticatedRoute>/);
+  assert.match(assistantRoute, /BrowserRouter/);
+  assert.match(assistantRoute, /AgentAssistantPage/);
+
+  const authenticatedApp = read("src/auth/AuthenticatedApp.tsx");
+  const authenticatedRoute = read("src/auth/AuthenticatedRoute.tsx");
+  assert.match(authenticatedRoute, /export function AuthenticatedRoute/);
+  assert.match(authenticatedApp, /<AuthenticatedRoute>/);
+  assert.match(authenticatedApp, /<RouterProvider router=\{router\}\s*\/>/);
 
   const legacyApp = read("src/next/LegacyApp.tsx");
   assert.match(legacyApp, /<App\s*\/>/);

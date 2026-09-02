@@ -1,5 +1,5 @@
 import { Auth0Provider } from "@auth0/auth0-react";
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, type ReactNode } from "react";
 import { RouterProvider } from "react-router-dom";
 import { router } from "./app/router";
 import { setAccessTokenProvider } from "./api";
@@ -46,7 +46,13 @@ export default function App() {
 
 // screenshot-policy: nonvisual-navigation-rewire
 // This boundary is shared by the legacy entry and explicit Next callback pages.
-export function AuthenticatedRoot() {
+export function AuthenticatedRoot({
+  // screenshot-policy: nonvisual-navigation-rewire
+  // Native Next routes inject a protected client route through this same provider.
+  children = <AuthenticatedApp />,
+}: {
+  children?: ReactNode;
+}) {
   if (!auth0Config || !authorizationParams) {
     return <MissingAuth0Config />;
   }
@@ -62,7 +68,7 @@ export function AuthenticatedRoot() {
       // screenshot-policy: nonvisual-query-rewire
       useRefreshTokensFallback
     >
-      <AuthenticatedApp />
+      {children}
     </Auth0Provider>
   );
 }

@@ -8,7 +8,7 @@ const source = (path) =>
 
 test("account deletion uses a TanStack Query mutation before ending the Auth0 session", () => {
   const mutation = source("app/queries/account.ts");
-  const authenticatedApp = source("auth/AuthenticatedApp.tsx");
+  const authenticatedApp = source("auth/AuthenticatedRoute.tsx");
 
   assert.match(mutation, /useMutation\(/);
   assert.match(mutation, /api\.deleteAccount/);
