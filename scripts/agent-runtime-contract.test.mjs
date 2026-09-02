@@ -12,7 +12,11 @@ const clientUrl = new URL(
 );
 const mobileSmokeUrl = new URL("mobile-overflow-smoke.mjs", import.meta.url);
 const nginxConfigUrl = new URL("../nginx.conf.template", import.meta.url);
-const appLayoutUrl = new URL("../src/app/layout.tsx", import.meta.url);
+const sidebarUrl = new URL(
+  "../src/agent/resizable-agent-sidebar.tsx",
+  import.meta.url,
+);
+const appLayoutUrl = new URL("../src/app/AppShell.tsx", import.meta.url);
 const appShellLayoutCssUrl = new URL(
   "../src/app-shell-layout.css",
   import.meta.url,
@@ -64,6 +68,18 @@ test("the browser forwards the MCP bearer token to runtime discovery and executi
   assert.ok(client.includes("Authorization:"));
   assert.ok(source.includes("available && !screenshotMode && token"));
   assert.ok(source.includes("headers={agentRuntimeHeaders(token)}"));
+});
+
+test("screenshot mode renders the deterministic agent sidebar fixture immediately", async () => {
+  // This is a fixed repository-local source file, not user-controlled input.
+  // eslint-disable-next-line security/detect-non-literal-fs-filename
+  const source = await readFile(sidebarUrl, "utf8");
+
+  assert.match(
+    source,
+    /const showAgent = agentRuntimeAvailable \|\| screenshotMode;/,
+  );
+  assert.match(source, /if \(!showAgent && !showRecoveryPanel\)/);
 });
 
 test("the app shell uses the full-width grid when the agent runtime is unavailable", async () => {

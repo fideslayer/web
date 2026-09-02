@@ -36,6 +36,10 @@ test("Next.js compatibility entry preserves the legacy client router", () => {
     existsSync(new URL("../pages/assistant.next.tsx", import.meta.url)),
     true,
   );
+  assert.equal(
+    existsSync(new URL("../pages/onboarding.next.tsx", import.meta.url)),
+    true,
+  );
 
   const packageJson = JSON.parse(read("package.json"));
   assert.equal(packageJson.scripts["dev:next"], "next dev");
@@ -94,6 +98,23 @@ test("Next.js compatibility entry preserves the legacy client router", () => {
   assert.match(assistantRoute, /<AuthenticatedRoute>/);
   assert.match(assistantRoute, /BrowserRouter/);
   assert.match(assistantRoute, /AgentAssistantPage/);
+
+  const onboardingPage = read("pages/onboarding.next.tsx");
+  assert.match(onboardingPage, /ssr:\s*false/);
+  assert.match(onboardingPage, /OnboardingRoute/);
+
+  const onboardingRoute = read("src/next/OnboardingRoute.tsx");
+  assert.match(onboardingRoute, /<ClientProviders>/);
+  assert.match(onboardingRoute, /<AuthenticatedRoot>/);
+  assert.match(onboardingRoute, /<AuthenticatedRoute>/);
+  assert.match(onboardingRoute, /BrowserRouter/);
+  assert.match(onboardingRoute, /<AuthenticatedLayout>/);
+  assert.match(onboardingRoute, /<OnboardingPage\s*\/>/);
+
+  const authenticatedLayout = read("src/app/layout.tsx");
+  assert.match(authenticatedLayout, /export function AuthenticatedLayout/);
+  assert.match(authenticatedLayout, /children: ReactNode/);
+  assert.match(authenticatedLayout, /<AuthenticatedLayout>/);
 
   const authenticatedApp = read("src/auth/AuthenticatedApp.tsx");
   const authenticatedRoute = read("src/auth/AuthenticatedRoute.tsx");

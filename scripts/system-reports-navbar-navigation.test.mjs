@@ -14,7 +14,7 @@ function navigationPaths() {
 
 test("active System navigation includes scoped Reports", () => {
   const paths = navigationPaths();
-  const layout = read("app/layout.tsx");
+  const layout = [read("app/layout.tsx"), read("app/AppShell.tsx")].join("\n");
 
   assert.match(
     paths,
@@ -30,7 +30,7 @@ test("active System navigation includes scoped Reports", () => {
 
 test("active System navigation includes scoped Environments", () => {
   const paths = navigationPaths();
-  const layout = read("app/layout.tsx");
+  const layout = [read("app/layout.tsx"), read("app/AppShell.tsx")].join("\n");
 
   assert.match(
     paths,
@@ -46,7 +46,7 @@ test("active System navigation includes scoped Environments", () => {
 
 test("active System navigation includes scoped Run history", () => {
   const paths = navigationPaths();
-  const layout = read("app/layout.tsx");
+  const layout = [read("app/layout.tsx"), read("app/AppShell.tsx")].join("\n");
 
   assert.match(
     paths,
@@ -62,7 +62,7 @@ test("active System navigation includes scoped Run history", () => {
 
 test("active System navigation returns to the scoped System overview", () => {
   const paths = navigationPaths();
-  const layout = read("app/layout.tsx");
+  const layout = [read("app/layout.tsx"), read("app/AppShell.tsx")].join("\n");
 
   assert.match(
     paths,

@@ -314,7 +314,7 @@ test("System-scoped pages show an accessible navbar breadcrumb hierarchy", () =>
 test("system UI models flows and environments as sibling resources", () => {
   assertFile("components/SystemRunModel/SystemRunModelMap.tsx");
   const paths = read("app/paths.ts");
-  const layout = read("app/layout.tsx");
+  const layout = [read("app/layout.tsx"), read("app/AppShell.tsx")].join("\n");
   const environmentsPage = read("app/environments/page.tsx");
   const modelMap = read("components/SystemRunModel/SystemRunModelMap.tsx");
   const environmentSettingsView = read(
@@ -372,7 +372,7 @@ test("system UI models flows and environments as sibling resources", () => {
 });
 test("workspace home requires selecting a System before showing Flow and Run surfaces", () => {
   const homePage = read("app/page.tsx");
-  const layout = read("app/layout.tsx");
+  const layout = [read("app/layout.tsx"), read("app/AppShell.tsx")].join("\n");
   const state = read("app/state.tsx");
   const router = read("app/router.tsx");
   const systemOverviewDashboard = read(
@@ -512,7 +512,7 @@ test("all manual System creation starts on the dedicated Systems new page", () =
   const paths = read("app/paths.ts");
   const router = read("app/router.tsx");
   const workspaceRouter = read("app/[workspaceName]/router.tsx");
-  const layout = read("app/layout.tsx");
+  const layout = [read("app/layout.tsx"), read("app/AppShell.tsx")].join("\n");
   const onboarding = read("app/onboarding-page.tsx");
   const dashboard = read(
     "components/SystemOverviewDashboard/SystemOverviewDashboard.tsx",
@@ -1125,7 +1125,7 @@ test("release review summarizes a run set for the human decision owner", () => {
   assertFile("components/ReleaseReview/ReleaseReview.tsx");
   const paths = read("app/paths.ts");
   const router = read("app/router.tsx");
-  const layout = read("app/layout.tsx");
+  const layout = [read("app/layout.tsx"), read("app/AppShell.tsx")].join("\n");
   const i18n = read("i18n/translation.ts");
   const releaseReview = read("components/ReleaseReview/ReleaseReview.tsx");
   const synthesisCard = read(

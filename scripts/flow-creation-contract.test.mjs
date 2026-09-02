@@ -58,7 +58,7 @@ test("Flow creation is only available from a Workspace and System scoped route",
   const workspaceSystemRouter = read(
     "app/workspaces/[workspaceId]/systems/[systemId]/router.tsx",
   );
-  const layout = read("app/layout.tsx");
+  const layout = [read("app/layout.tsx"), read("app/AppShell.tsx")].join("\n");
   const navbarControls = read("app/NavbarControls.tsx");
   const createMenu = read("components/CreateMenu/CreateMenu.tsx");
   const scopedPage = read(
