@@ -133,7 +133,9 @@ test("Next.js compatibility entry preserves the legacy client router", () => {
   assert.match(releaseReviewRoute, /<AuthenticatedLayout>/);
   assert.match(releaseReviewRoute, /<ReleaseReviewPage\s*\/>/);
 
-  const confidenceSpeedometerPage = read("pages/confidence-speedometer.next.tsx");
+  const confidenceSpeedometerPage = read(
+    "pages/confidence-speedometer.next.tsx",
+  );
   assert.match(confidenceSpeedometerPage, /ssr:\s*false/);
   assert.match(confidenceSpeedometerPage, /ConfidenceSpeedometerRoute/);
 
