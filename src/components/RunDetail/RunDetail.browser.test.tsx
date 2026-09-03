@@ -108,3 +108,20 @@ test("reports archive request failures through the supplied error boundary", asy
     );
   });
 });
+
+test("reports unarchive request failures through the supplied error boundary", async () => {
+  const error = vi.fn();
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async () => new Response("offline", { status: 503 })),
+  );
+  renderArchiveRunButton(vi.fn(), true, error);
+
+  await page.getByRole("button", { name: "Manual run actions" }).click();
+
+  await vi.waitFor(() => {
+    expect(error).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ message: "offline" }),
+    );
+  });
+});
