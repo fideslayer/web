@@ -100,3 +100,33 @@ test("shows the request failure through the supplied error boundary", async () =
     expect(error).toHaveBeenCalledExactlyOnceWith("Error: offline");
   });
 });
+
+test("reenables local execution after a failed request so the operator can retry", async () => {
+  const changed = vi.fn();
+  const error = vi.fn();
+  let attempt = 0;
+  const fetchAction = vi.fn(async () => {
+    attempt += 1;
+    if (attempt === 1) return new Response("offline", { status: 503 });
+    return Response.json(readyRun);
+  });
+  vi.stubGlobal("fetch", fetchAction);
+  renderExecutionActions(changed, error);
+
+  const local = page.getByRole("button", {
+    name: "Run with my local agent",
+  });
+  await local.click();
+
+  await vi.waitFor(() => {
+    expect(error).toHaveBeenCalledExactlyOnceWith("Error: offline");
+  });
+  await expect.element(local).toBeEnabled();
+
+  await local.click();
+
+  await vi.waitFor(() => {
+    expect(changed).toHaveBeenCalledOnce();
+  });
+  expect(fetchAction).toHaveBeenCalledTimes(2);
+});
