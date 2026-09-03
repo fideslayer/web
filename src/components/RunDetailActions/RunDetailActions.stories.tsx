@@ -67,3 +67,16 @@ export const StopRunButtonInitializing: Story = {
 export const StopRunButtonRunning: Story = {
   render: () => <StopRunButton run={runs[0]} onChanged={() => undefined} />,
 };
+
+export const StopRunButtonStopping: Story = {
+  loaders: [
+    () => {
+      globalThis.fetch = () => new Promise<Response>(() => {});
+      return {};
+    },
+  ],
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByText("Stop run", { selector: "button" }));
+  },
+  render: () => <StopRunButton run={runs[0]} onChanged={() => undefined} />,
+};
