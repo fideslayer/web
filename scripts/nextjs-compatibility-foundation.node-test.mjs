@@ -44,6 +44,12 @@ test("Next.js compatibility entry preserves the legacy client router", () => {
     existsSync(new URL("../pages/release-review.next.tsx", import.meta.url)),
     true,
   );
+  assert.equal(
+    existsSync(
+      new URL("../pages/confidence-speedometer.next.tsx", import.meta.url),
+    ),
+    true,
+  );
 
   const packageJson = JSON.parse(read("package.json"));
   assert.equal(packageJson.scripts["dev:next"], "next dev");
@@ -126,6 +132,22 @@ test("Next.js compatibility entry preserves the legacy client router", () => {
   assert.match(releaseReviewRoute, /BrowserRouter/);
   assert.match(releaseReviewRoute, /<AuthenticatedLayout>/);
   assert.match(releaseReviewRoute, /<ReleaseReviewPage\s*\/>/);
+
+  const confidenceSpeedometerPage = read(
+    "pages/confidence-speedometer.next.tsx",
+  );
+  assert.match(confidenceSpeedometerPage, /ssr:\s*false/);
+  assert.match(confidenceSpeedometerPage, /ConfidenceSpeedometerRoute/);
+
+  const confidenceSpeedometerRoute = read(
+    "src/next/ConfidenceSpeedometerRoute.tsx",
+  );
+  assert.match(confidenceSpeedometerRoute, /<ClientProviders>/);
+  assert.match(confidenceSpeedometerRoute, /<AuthenticatedRoot>/);
+  assert.match(confidenceSpeedometerRoute, /<AuthenticatedRoute>/);
+  assert.match(confidenceSpeedometerRoute, /BrowserRouter/);
+  assert.match(confidenceSpeedometerRoute, /<AuthenticatedLayout>/);
+  assert.match(confidenceSpeedometerRoute, /<ConfidenceSpeedometerPage\s*\/>/);
 
   const authenticatedLayout = read("src/app/layout.tsx");
   assert.match(authenticatedLayout, /export function AuthenticatedLayout/);
