@@ -38,7 +38,7 @@ export function proxyAuthServiceWorkspaces(
       if (name === "path") return [];
       return (Array.isArray(value) ? value : [value])
         .filter((item): item is string => typeof item === "string")
-        .map((item) => [name, item] as [string, string]);
+        .map((item): [string, string] => [name, item]);
     },
   );
   const query = new URLSearchParams(queryEntries).toString();
