@@ -440,6 +440,7 @@ test("workspace home requires selecting a System before showing Flow and Run sur
 });
 test("workspace home lists the user's Systems as the primary choice", () => {
   const homePage = read("app/page.tsx");
+  const homeSystemCards = read("app/home-system-cards.ts");
   const state = read("app/state.tsx");
   const queries = read("app/queries/workspaceData.ts");
   const surface = `${homePage}\n${state}`;
@@ -459,12 +460,12 @@ test("workspace home lists the user's Systems as the primary choice", () => {
     "home should derive cards from Systems, not only existing Flows",
   );
   assert.match(
-    homePage,
+    homeSystemCards,
     /environmentCount/,
     "System cards should show available environments for choosing context",
   );
   assert.match(
-    homePage,
+    homeSystemCards,
     /flowCount/,
     "System cards may summarize scoped Flows after choosing a System",
   );
