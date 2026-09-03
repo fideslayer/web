@@ -122,6 +122,9 @@
     ],
     "*.css": [
       "stylelint"
+    ],
+    "*.{css,js,mjs,ts,tsx,jsx,json,yaml,yml}": [
+      "prettier --check"
     ]
   }
 }
