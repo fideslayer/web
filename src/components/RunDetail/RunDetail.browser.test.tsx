@@ -1,0 +1,63 @@
+import { MantineProvider } from "@mantine/core";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { createRoot } from "react-dom/client";
+import { afterEach, expect, test, vi } from "vitest";
+import { page } from "vitest/browser";
+import { I18nProvider } from "../../i18n";
+import { ArchiveRunButton } from "./ArchiveRunButton";
+
+let root: ReturnType<typeof createRoot> | undefined;
+let container: HTMLDivElement | undefined;
+let queryClient: QueryClient | undefined;
+
+function renderArchiveRunButton(onChanged: () => void) {
+  container = document.createElement("div");
+  document.body.append(container);
+  queryClient = new QueryClient();
+  root = createRoot(container);
+  root.render(
+    <MantineProvider>
+      <QueryClientProvider client={queryClient}>
+        <I18nProvider initialLocale="en">
+          <ArchiveRunButton
+            archived={false}
+            onChanged={onChanged}
+            onError={vi.fn()}
+            runId="run-ready"
+          />
+        </I18nProvider>
+      </QueryClientProvider>
+    </MantineProvider>,
+  );
+}
+
+afterEach(() => {
+  root?.unmount();
+  container?.remove();
+  queryClient?.clear();
+  vi.unstubAllGlobals();
+});
+
+test("disables archiving until the archive request completes", async () => {
+  const changed = vi.fn();
+  let completeRequest: (() => void) | undefined;
+  const request = new Promise<Response>((resolve) => {
+    completeRequest = () => resolve(Response.json({ id: "run-ready" }));
+  });
+  const fetchAction = vi.fn(async () => request);
+  vi.stubGlobal("fetch", fetchAction);
+  renderArchiveRunButton(changed);
+
+  const archive = page.getByRole("button", { name: "Manual run actions" });
+  await archive.click();
+  expect(fetchAction).toHaveBeenCalledExactlyOnceWith(
+    "/api/v1/runs/run-ready/archive",
+    expect.objectContaining({ method: "POST" }),
+  );
+  await expect.element(archive).toBeDisabled();
+
+  if (!completeRequest) throw new Error("Archive request was not initialized");
+  completeRequest();
+  await vi.waitFor(() => expect(changed).toHaveBeenCalledOnce());
+  await expect.element(archive).toBeEnabled();
+});
