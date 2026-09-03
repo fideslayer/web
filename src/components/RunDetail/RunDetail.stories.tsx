@@ -27,15 +27,16 @@ const meta = {
   component: RunDetail,
   decorators: [
     (Story, context) => {
+      const isUnavailableEvidence = context.name === "Unavailable Evidence";
       const responseBody = JSON.stringify(
         Object.entries(storyEvidence).find(
           ([name]) => name === context.name,
         )?.[1] ?? evidence,
       );
       globalThis.fetch = async () =>
-        new Response(responseBody, {
+        new Response(isUnavailableEvidence ? "" : responseBody, {
           headers: { "content-type": "application/json" },
-          status: 200,
+          status: isUnavailableEvidence ? 500 : 200,
         });
 
       return (
@@ -80,6 +81,15 @@ export const LiveProgress: Story = {
 export const PartialEvidence: Story = {
   args: {
     runId: partialEvidence.run.id,
+    flow: flows[1],
+    onChanged: () => undefined,
+    onDeleted: () => undefined,
+  },
+};
+
+export const UnavailableEvidence: Story = {
+  args: {
+    runId: evidence.run.id,
     flow: flows[1],
     onChanged: () => undefined,
     onDeleted: () => undefined,

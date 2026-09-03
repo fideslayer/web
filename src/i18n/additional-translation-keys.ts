@@ -5,6 +5,7 @@ import type { FlowReportRecoveryTranslationKey } from "./additional/flow-report-
 import type { FlowCreationTranslationKey } from "./additional/flow-creation.translation";
 import type { FlowRunTranslationKey } from "./additional/flow-run.translation";
 import type { RunsTranslationKey } from "./additional/runs.translation";
+import type { RunDetailResourceStateTranslationKey } from "./additional/run-detail-resource-state.translation";
 import type { SettingsTranslationKey } from "./additional/settings.translation";
 import type { HomeTranslationKey } from "./additional/home.translation";
 import type { SystemTranslationKey } from "./additional/system.translation";
@@ -27,6 +28,7 @@ export type AdditionalTranslationKey =
   | FlowCreationTranslationKey
   | FlowRunTranslationKey
   | RunsTranslationKey
+  | RunDetailResourceStateTranslationKey
   | SettingsTranslationKey
   | HomeTranslationKey
   | SystemTranslationKey

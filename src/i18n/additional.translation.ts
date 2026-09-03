@@ -14,6 +14,7 @@ import { NEW_RUN_TRANSLATIONS } from "./additional/new-run.translation";
 import { REPORT_TRANSLATIONS } from "./additional/report.translation";
 import { REVIEW_TRANSLATIONS } from "./additional/review.translation";
 import { RUN_HISTORY_TRANSLATIONS } from "./additional/run-history.translation";
+import { RUN_DETAIL_RESOURCE_STATE_TRANSLATIONS } from "./additional/run-detail-resource-state.translation";
 import { RUNS_TRANSLATIONS } from "./additional/runs.translation";
 import { SETTINGS_TRANSLATIONS } from "./additional/settings.translation";
 import { SYSTEM_TRANSLATIONS } from "./additional/system.translation";
@@ -33,6 +34,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...FLOW_CREATION_TRANSLATIONS.en,
     ...FLOW_RUN_TRANSLATIONS.en,
     ...RUNS_TRANSLATIONS.en,
+    ...RUN_DETAIL_RESOURCE_STATE_TRANSLATIONS.en,
     ...SETTINGS_TRANSLATIONS.en,
     ...HOME_TRANSLATIONS.en,
     ...SYSTEM_TRANSLATIONS.en,
@@ -55,6 +57,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...FLOW_CREATION_TRANSLATIONS.es,
     ...FLOW_RUN_TRANSLATIONS.es,
     ...RUNS_TRANSLATIONS.es,
+    ...RUN_DETAIL_RESOURCE_STATE_TRANSLATIONS.es,
     ...SETTINGS_TRANSLATIONS.es,
     ...HOME_TRANSLATIONS.es,
     ...SYSTEM_TRANSLATIONS.es,
@@ -77,6 +80,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...FLOW_CREATION_TRANSLATIONS.hi,
     ...FLOW_RUN_TRANSLATIONS.hi,
     ...RUNS_TRANSLATIONS.hi,
+    ...RUN_DETAIL_RESOURCE_STATE_TRANSLATIONS.hi,
     ...SETTINGS_TRANSLATIONS.hi,
     ...HOME_TRANSLATIONS.hi,
     ...SYSTEM_TRANSLATIONS.hi,
@@ -99,6 +103,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...FLOW_CREATION_TRANSLATIONS.he,
     ...FLOW_RUN_TRANSLATIONS.he,
     ...RUNS_TRANSLATIONS.he,
+    ...RUN_DETAIL_RESOURCE_STATE_TRANSLATIONS.he,
     ...SETTINGS_TRANSLATIONS.he,
     ...HOME_TRANSLATIONS.he,
     ...SYSTEM_TRANSLATIONS.he,

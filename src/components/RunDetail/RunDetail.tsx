@@ -28,6 +28,7 @@ import {
 import { ReportSurface, type ReviewDecision } from "../ReportSurface";
 import { useRunRetry } from "./useRunRetry";
 import { RunProgressCard } from "./RunProgressCard";
+import { RunDetailResourceState } from "./RunDetailResourceState";
 import { useTranslation } from "../../i18n";
 export function RunDetail({
   flow,
@@ -49,10 +50,8 @@ export function RunDetail({
   const [error, setError] = useState<string | null>(null);
   const { retryError, retrying, retryRun } = useRunRetry(onChanged);
   if (error) return <div className="error">{error}</div>;
-  if (evidenceQuery.error)
-    return <div className="error">{String(evidenceQuery.error)}</div>;
-  if (!evidenceQuery.data)
-    return <div className="empty">{t("ui.report.runReport")}</div>;
+  if (!evidenceQuery.data || evidenceQuery.isError)
+    return <RunDetailResourceState query={evidenceQuery} />;
   const evidence = evidenceQuery.data;
 
   const { run, logs, manager } = evidence;
