@@ -62,6 +62,31 @@ test("Next.js compatibility entry preserves the legacy client router", () => {
   assert.match(config, /VITE_AUTH0_DOMAIN/);
   assert.match(config, /async rewrites/);
   assert.match(config, /api\/copilotkit/);
+  assert.match(config, /output:\s*"standalone"/);
+  assert.match(config, /auth\/v1\/workspaces/);
+  assert.match(config, /oauth-authorization-server/);
+  assert.equal(
+    existsSync(new URL("../pages/api/healthz.next.ts", import.meta.url)),
+    true,
+  );
+  assert.equal(
+    existsSync(
+      new URL(
+        "../pages/api/internal/auth/workspaces/[[...path]].next.ts",
+        import.meta.url,
+      ),
+    ),
+    true,
+  );
+  assert.equal(
+    existsSync(
+      new URL(
+        "../pages/api/oauth-authorization-server.next.ts",
+        import.meta.url,
+      ),
+    ),
+    true,
+  );
 
   const environmentModule = read("src/env.ts");
   assert.match(

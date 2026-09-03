@@ -1,15 +1,16 @@
 import { readFile } from "node:fs/promises";
 import { describe, expect, it } from "vitest";
 
-describe("nginx static assets", () => {
-  it("returns 404 for a missing hashed asset instead of the SPA document", async () => {
-    const nginxConfig = await readFile(
-      new URL("../nginx.conf.template", import.meta.url),
+describe("Next.js static assets", () => {
+  it("uses the Next.js server instead of SPA asset fallback", async () => {
+    const dockerfile = await readFile(
+      new URL("../Dockerfile", import.meta.url),
       "utf8",
     );
 
-    expect(nginxConfig).toContain(
-      "location /assets/ {\n        try_files $uri =404;\n    }",
-    );
+    expect(dockerfile).toContain("pnpm build:next");
+    expect(dockerfile).toContain("/src/.next/standalone");
+    expect(dockerfile).toContain('CMD ["node", "server.js"]');
+    expect(dockerfile).not.toContain("nginx:mainline-alpine");
   });
 });
