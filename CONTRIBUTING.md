@@ -32,3 +32,26 @@ Before pushing, run the repository's complete delivery gate:
 ```
 
 The hook runs the browser accessibility audit, dead-code analysis, affected-source formatting check, component and route screenshot validation, TypeScript/i18n validation, responsive linting, tests, and the production build. For UI changes, inspect the generated screenshots and include the applicable visual evidence in the pull request.
+
+## Navigation, layout, and screenshot baselines
+
+Before moving or removing navigation markup, inspect the layout contract that
+the original element provided. Preserve intentional flex growth, auto margins,
+grid areas, sticky positioning, and responsive wrapping. Verify desktop and
+mobile behavior separately.
+
+For routed UI changes, use the deterministic route suite as the baseline
+source:
+
+```sh
+pnpm screenshots:routes
+```
+
+After a rebase or binary screenshot conflict, regenerate the route screenshots,
+stage every changed `src/**/screenshots/*.png` baseline, amend the feature
+commit, and run the route suite again. The second run must leave no screenshot
+diff before the full pre-push gate runs. If pre-push regenerates a baseline,
+repeat that sequence rather than bypassing the screenshot check.
+
+Use isolated Playwright for browser verification. Do not use a personal browser
+profile for repository QA.
