@@ -11,6 +11,10 @@ export const WORKSPACE_REPORT_FEEDBACK_TRANSLATIONS = {
     "ui.workspaceReports.loadFailed": "Reports could not be loaded",
     "ui.workspaceReports.loadFailedDescription":
       "Try again to load the workspace reports.",
+    "ui.workspaceReports.editorLoadFailed": "Report could not be loaded",
+    "ui.workspaceReports.editorLoadFailedDescription":
+      "Try again to load this report and continue editing.",
+    "ui.workspaceReports.editorRetry": "Retry loading report",
     "ui.workspaceReports.retry": "Try again",
     "ui.workspaceReports.search": "Search reports",
     "ui.workspaceReports.searchPlaceholder": "Search by name or description",
@@ -29,6 +33,10 @@ export const WORKSPACE_REPORT_FEEDBACK_TRANSLATIONS = {
     "ui.workspaceReports.loadFailed": "रिपोर्ट लोड नहीं हो सकीं",
     "ui.workspaceReports.loadFailedDescription":
       "कार्यस्थान रिपोर्ट लोड करने के लिए फिर से कोशिश करें।",
+    "ui.workspaceReports.editorLoadFailed": "रिपोर्ट लोड नहीं हो सकी",
+    "ui.workspaceReports.editorLoadFailedDescription":
+      "इस रिपोर्ट को लोड करने और संपादन जारी रखने के लिए फिर से कोशिश करें।",
+    "ui.workspaceReports.editorRetry": "रिपोर्ट को फिर से लोड करें",
     "ui.workspaceReports.retry": "फिर से कोशिश करें",
     "ui.workspaceReports.search": "रिपोर्ट खोजें",
     "ui.workspaceReports.searchPlaceholder": "नाम या विवरण से खोजें",
@@ -47,6 +55,10 @@ export const WORKSPACE_REPORT_FEEDBACK_TRANSLATIONS = {
     "ui.workspaceReports.loadFailed": "No se pudieron cargar los informes",
     "ui.workspaceReports.loadFailedDescription":
       "Inténtalo de nuevo para cargar los informes del espacio de trabajo.",
+    "ui.workspaceReports.editorLoadFailed": "No se pudo cargar el informe",
+    "ui.workspaceReports.editorLoadFailedDescription":
+      "Inténtalo de nuevo para cargar este informe y seguir editándolo.",
+    "ui.workspaceReports.editorRetry": "Reintentar cargar el informe",
     "ui.workspaceReports.retry": "Intentarlo de nuevo",
     "ui.workspaceReports.search": "Buscar informes",
     "ui.workspaceReports.searchPlaceholder": "Buscar por nombre o descripción",
@@ -66,6 +78,10 @@ export const WORKSPACE_REPORT_FEEDBACK_TRANSLATIONS = {
     "ui.workspaceReports.loadFailed": "לא ניתן היה לטעון דוחות",
     "ui.workspaceReports.loadFailedDescription":
       "יש לנסות שוב כדי לטעון את דוחות סביבת העבודה.",
+    "ui.workspaceReports.editorLoadFailed": "לא ניתן היה לטעון את הדוח",
+    "ui.workspaceReports.editorLoadFailedDescription":
+      "יש לנסות שוב לטעון את הדוח הזה ולהמשיך לערוך אותו.",
+    "ui.workspaceReports.editorRetry": "נסה/י שוב לטעון את הדוח",
     "ui.workspaceReports.retry": "ניסיון חוזר",
     "ui.workspaceReports.search": "חיפוש דוחות",
     "ui.workspaceReports.searchPlaceholder": "חיפוש לפי שם או תיאור",
