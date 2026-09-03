@@ -1,4 +1,4 @@
-import { Paper, Select, SimpleGrid, TextInput } from "@mantine/core";
+import { Checkbox, Paper, Select, SimpleGrid, TextInput } from "@mantine/core";
 import type { Flow } from "../../../../../api";
 import { useTranslation } from "../../../../../i18n";
 import { runStatusLabel } from "../../../../../runStatus";
@@ -49,6 +49,16 @@ export function RunHistoryFilters({
           }
           onCreatedBeforeChange={(createdBefore) =>
             onChange((current) => ({ ...current, createdBefore }))
+          }
+        />
+        <Checkbox
+          checked={filters.attentionOnly}
+          label={t("ui.system.filterAttentionRequired")}
+          onChange={(event) =>
+            onChange((current) => ({
+              ...current,
+              attentionOnly: event.currentTarget.checked,
+            }))
           }
         />
         <TextInput

@@ -34,6 +34,9 @@ describe("SystemRunHistoryPage controls", () => {
     expect(page).toContain("AttentionRunHistoryNotice");
     expect(page).toContain("attentionOnly={filters.attentionOnly}");
     expect(filters).toContain('from "@mantine/core"');
+    expect(filters).toContain("<Checkbox");
+    expect(filters).toContain('t("ui.system.filterAttentionRequired")');
+    expect(filters).toContain("attentionOnly: event.currentTarget.checked");
     expect(filters).toContain("<TextInput");
     expect(filters).toContain("<Select");
     expect(filters).toContain("<RunHistoryResetButton");
