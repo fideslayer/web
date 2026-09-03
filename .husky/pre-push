@@ -10,6 +10,9 @@ export VITE_AGENT_MCP_AUDIENCE="${VITE_AGENT_MCP_AUDIENCE:-storybook-mcp-audienc
 printf '%s\n' 'Running accessibility lint...'
 pnpm lint:a11y
 
+printf '%s\n' 'Running complete ESLint validation...'
+pnpm lint
+
 printf '%s\n' 'Running Knip dead-code analysis...'
 pnpm knip
 

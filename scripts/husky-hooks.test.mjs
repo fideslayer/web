@@ -16,3 +16,10 @@ test("pre-commit gives staged source files fast local lint feedback", () => {
   assert.match(preCommit, /pnpm exec lint-staged/);
   assert.doesNotMatch(preCommit, /--diff=/);
 });
+
+test("pre-push validates the complete ESLint configuration", () => {
+  const prePush = hook("pre-push");
+
+  assert.match(prePush, /Running complete ESLint validation/);
+  assert.match(prePush, /pnpm lint/);
+});
