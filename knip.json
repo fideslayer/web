@@ -1,5 +1,6 @@
 {
   "$schema": "./node_modules/knip/schema.json",
+  "entry": ["lint-staged.pre-commit.config.mjs"],
   "ignoreBinaries": ["linecheck", "tsx"],
   "ignoreFiles": ["dist/**", "storybook-static/**"],
   "ignoreIssues": {
