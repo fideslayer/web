@@ -9,7 +9,7 @@ export default function OnboardingRoute() {
   return (
     <ClientProviders>
       <AuthenticatedRoot>
-        <AuthenticatedRoute>
+        <AuthenticatedRoute allowDevAuthBypass>
           <BrowserRouter>
             <AuthenticatedLayout>
               <OnboardingPage />

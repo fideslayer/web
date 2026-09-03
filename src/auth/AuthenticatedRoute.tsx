@@ -30,8 +30,14 @@ import { isAuthCallbackPath } from "./callback/auth-callback-path";
 import { useApiTokenProvider } from "./use-api-token-provider";
 import { useRefreshingAccessToken } from "./use-refreshing-access-token";
 
-export function AuthenticatedRoute({ children }: { children: ReactNode }) {
-  if (devAuthBypassEnabled) {
+export function AuthenticatedRoute({
+  children,
+  allowDevAuthBypass = false,
+}: {
+  children: ReactNode;
+  allowDevAuthBypass?: boolean;
+}) {
+  if (allowDevAuthBypass && devAuthBypassEnabled) {
     return <DevelopmentAuthBypass>{children}</DevelopmentAuthBypass>;
   }
 
