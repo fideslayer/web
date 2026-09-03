@@ -119,7 +119,12 @@ export function StopRunButton({
 
   return (
     <>
-      <Button color="red" onClick={() => void stop()}>
+      <Button
+        color="red"
+        disabled={stopRun.isPending}
+        loading={stopRun.isPending}
+        onClick={() => void stop()}
+      >
         {run.status === "initializing"
           ? t("ui.review.stopStartup")
           : t("ui.review.stopRun")}
