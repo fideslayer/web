@@ -12,6 +12,8 @@ export const RUN_HISTORY_TRANSLATIONS = {
     "ui.system.noEnvironment": "No environment selected",
     "ui.system.runHistoryExport": "Download CSV",
     "ui.system.runHistoryLoading": "Loading Run history…",
+    "ui.system.runHistoryInvalidDateRange":
+      "The end date must be the same as or later than the start date.",
     "ui.system.runHistoryLoadFailed":
       "Run history could not be loaded. Try again.",
     "ui.system.runHistoryEmpty":
@@ -38,6 +40,8 @@ export const RUN_HISTORY_TRANSLATIONS = {
     "ui.system.noEnvironment": "कोई परिवेश चयनित नहीं है",
     "ui.system.runHistoryExport": "CSV डाउनलोड करें",
     "ui.system.runHistoryLoading": "रन इतिहास लोड हो रहा है…",
+    "ui.system.runHistoryInvalidDateRange":
+      "समाप्ति तिथि आरंभ तिथि के समान या उसके बाद होनी चाहिए।",
     "ui.system.runHistoryLoadFailed":
       "रन इतिहास लोड नहीं हो सका। फिर से कोशिश करें।",
     "ui.system.runHistoryEmpty":
@@ -64,6 +68,8 @@ export const RUN_HISTORY_TRANSLATIONS = {
     "ui.system.noEnvironment": "No se ha seleccionado ningún entorno",
     "ui.system.runHistoryExport": "Descargar CSV",
     "ui.system.runHistoryLoading": "Cargando el historial de ejecuciones…",
+    "ui.system.runHistoryInvalidDateRange":
+      "La fecha de finalización debe ser igual o posterior a la fecha de inicio.",
     "ui.system.runHistoryLoadFailed":
       "No se pudo cargar el historial de ejecuciones. Inténtalo de nuevo.",
     "ui.system.runHistoryEmpty":
@@ -91,6 +97,8 @@ export const RUN_HISTORY_TRANSLATIONS = {
     "ui.system.noEnvironment": "לא נבחרה סביבה",
     "ui.system.runHistoryExport": "הורדת CSV",
     "ui.system.runHistoryLoading": "היסטוריית ההרצות נטענת…",
+    "ui.system.runHistoryInvalidDateRange":
+      "תאריך הסיום חייב להיות זהה לתאריך ההתחלה או מאוחר ממנו.",
     "ui.system.runHistoryLoadFailed":
       "לא ניתן לטעון את היסטוריית ההרצות. נסו שוב.",
     "ui.system.runHistoryEmpty": "עדיין לא תועדה אף הרצה עבור המערכת הזו.",
