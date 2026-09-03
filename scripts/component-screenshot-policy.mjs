@@ -51,6 +51,9 @@ function isComponentVisualSource(path) {
   if (isComponentScreenshot(normalized)) {
     return false;
   }
+  if (/\.browser\.(test|spec)\.(tsx|jsx)$/.test(normalized)) {
+    return false;
+  }
   return /\.(css|tsx|jsx)$/.test(normalized);
 }
 
