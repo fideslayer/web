@@ -19,4 +19,4 @@ if [ "$checked" -eq 0 ]; then
 fi
 
 printf '%s\n' 'Running staged ESLint and Stylelint checks...'
-pnpm exec lint-staged
+pnpm exec lint-staged --config lint-staged.pre-commit.config.mjs
