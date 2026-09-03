@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { MantineProvider } from "@mantine/core";
-import { expect, test } from "vitest";
+import { afterEach, expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { I18nProvider } from "../../i18n";
 import { LanguageToggle } from "./LanguageToggle";
@@ -11,11 +11,21 @@ function InteractiveLanguageToggle() {
   return <LanguageToggle locale={locale} onLocaleChange={setLocale} />;
 }
 
+let root: ReturnType<typeof createRoot> | undefined;
+let container: HTMLDivElement | undefined;
+
+afterEach(() => {
+  root?.unmount();
+  container?.remove();
+  root = undefined;
+  container = undefined;
+});
+
 test("changes the selected language through accessible controls", async () => {
-  const container = document.createElement("div");
+  container = document.createElement("div");
   document.body.append(container);
 
-  const root = createRoot(container);
+  root = createRoot(container);
   root.render(
     <MantineProvider>
       <I18nProvider initialLocale="en">
@@ -30,6 +40,4 @@ test("changes the selected language through accessible controls", async () => {
   await spanish.click();
 
   await expect.element(spanish).toHaveAttribute("aria-pressed", "true");
-  root.unmount();
-  container.remove();
 });
