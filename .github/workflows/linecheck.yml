@@ -17,7 +17,7 @@ jobs:
       VITE_AUTH0_CLIENT_ID: storybook-client
       VITE_AUTH0_AUDIENCE: storybook-audience
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 0
 
@@ -28,7 +28,7 @@ jobs:
         run: corepack enable
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: pnpm
@@ -56,7 +56,7 @@ jobs:
 
       - name: Upload route screenshots
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: fideslayer-route-screenshots-${{ github.sha }}
           path: src/app/**/screenshots/*.png
