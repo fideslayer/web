@@ -93,7 +93,7 @@ export const runApi = {
   startRun: async (flowId: string, environmentKey?: string | null) =>
     normalizeRun(
       await requestApi<RunResponse>(
-        `/runs/${flowId}/start`,
+        `/flows/${flowId}/runs`,
         environmentKey
           ? {
               method: "POST",
