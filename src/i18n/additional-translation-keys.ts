@@ -12,6 +12,7 @@ import type { EnvTranslationKey } from "./additional/env.translation";
 import type { CoverageTranslationKey } from "./additional/coverage.translation";
 import type { ReviewTranslationKey } from "./additional/review.translation";
 import type { ReportTranslationKey } from "./additional/report.translation";
+import type { ReleaseReviewResourceStateTranslationKey } from "./additional/release-review-resource-state.translation";
 import type { ModelTranslationKey } from "./additional/model.translation";
 import type { TokenAccessTranslationKey } from "./additional/token-access.translation";
 import type { RunHistoryTranslationKey } from "./additional/run-history.translation";
@@ -32,6 +33,7 @@ export type AdditionalTranslationKey =
   | CoverageTranslationKey
   | ReviewTranslationKey
   | ReportTranslationKey
+  | ReleaseReviewResourceStateTranslationKey
   | ModelTranslationKey
   | TokenAccessTranslationKey
   | WorkspaceImportTranslationKey

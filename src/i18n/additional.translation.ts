@@ -10,6 +10,7 @@ import { HOME_TRANSLATIONS } from "./additional/home.translation";
 import { MODEL_TRANSLATIONS } from "./additional/model.translation";
 import { NEW_RUN_TRANSLATIONS } from "./additional/new-run.translation";
 import { REPORT_TRANSLATIONS } from "./additional/report.translation";
+import { RELEASE_REVIEW_RESOURCE_STATE_TRANSLATIONS } from "./additional/release-review-resource-state.translation";
 import { REVIEW_TRANSLATIONS } from "./additional/review.translation";
 import { RUN_HISTORY_TRANSLATIONS } from "./additional/run-history.translation";
 import { RUNS_TRANSLATIONS } from "./additional/runs.translation";
@@ -38,6 +39,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...COVERAGE_TRANSLATIONS.en,
     ...REVIEW_TRANSLATIONS.en,
     ...REPORT_TRANSLATIONS.en,
+    ...RELEASE_REVIEW_RESOURCE_STATE_TRANSLATIONS.en,
     ...MODEL_TRANSLATIONS.en,
     ...TOKEN_ACCESS_TRANSLATIONS.en,
     ...WORKSPACE_IMPORT_TRANSLATIONS.en,
@@ -58,6 +60,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...COVERAGE_TRANSLATIONS.es,
     ...REVIEW_TRANSLATIONS.es,
     ...REPORT_TRANSLATIONS.es,
+    ...RELEASE_REVIEW_RESOURCE_STATE_TRANSLATIONS.es,
     ...MODEL_TRANSLATIONS.es,
     ...TOKEN_ACCESS_TRANSLATIONS.es,
     ...WORKSPACE_IMPORT_TRANSLATIONS.es,
@@ -78,6 +81,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...COVERAGE_TRANSLATIONS.hi,
     ...REVIEW_TRANSLATIONS.hi,
     ...REPORT_TRANSLATIONS.hi,
+    ...RELEASE_REVIEW_RESOURCE_STATE_TRANSLATIONS.hi,
     ...MODEL_TRANSLATIONS.hi,
     ...TOKEN_ACCESS_TRANSLATIONS.hi,
     ...WORKSPACE_IMPORT_TRANSLATIONS.hi,
@@ -98,6 +102,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...COVERAGE_TRANSLATIONS.he,
     ...REVIEW_TRANSLATIONS.he,
     ...REPORT_TRANSLATIONS.he,
+    ...RELEASE_REVIEW_RESOURCE_STATE_TRANSLATIONS.he,
     ...MODEL_TRANSLATIONS.he,
     ...TOKEN_ACCESS_TRANSLATIONS.he,
     ...WORKSPACE_IMPORT_TRANSLATIONS.he,
