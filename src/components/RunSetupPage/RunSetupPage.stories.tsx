@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-// screenshot-policy: story-provider-only
+// screenshot-policy: story-provider-only (Registry contract fixture only)
 import { RunSetupPage } from "./RunSetupPage";
 import { initialRunSetup } from "./runSetup";
 
@@ -24,7 +24,7 @@ const flows = [
 const reports = [
   {
     id: "report-release",
-    workspace_id: "workspace-guidde",
+    system_id: "Product web app",
     name: "Release readiness",
     description: "Required evidence",
     template: { blocks: [] },

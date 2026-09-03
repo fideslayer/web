@@ -14,6 +14,16 @@ test("starts a Flow Run through the Product API Flow contract", () => {
     /`\/flows\/\$\{flowId\}\/runs`/,
     "run starts must use Product API's flow-scoped runs endpoint",
   );
+  assert.match(
+    source,
+    /environment: environment \?\? null/,
+    "run starts must send Registry's System-scoped Environment reference",
+  );
+  assert.doesNotMatch(
+    source,
+    /environment_key:/,
+    "run starts must not serialize the removed environment-key request field",
+  );
   assert.doesNotMatch(
     source,
     /`\/runs\/\$\{flowId\}\/start`/,

@@ -1,17 +1,15 @@
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { Alert, Button, Group, Loader, Stack, Text } from "@mantine/core";
 import { RunSetupPage } from "../../../components/RunSetupPage";
-import { useFlowsQuery } from "../../queries/flowsAndRuns";
-import { useWorkspaceReportsQuery } from "../../queries/workspaceReports";
+import { useFlowsQuery, useReportsQuery } from "../../queries/flowsAndRuns";
 import { useTranslation } from "../../../i18n";
-import { useWorkspaceReportScope } from "../../reports/workspace-report-scope";
+
 import { runCreationHandoffPath } from "./run-creation-handoff";
 import { runSetupSelectionFromSearchParameters } from "./runSetupSelection";
 
 export function NewRunPage() {
   const flowsQuery = useFlowsQuery();
-  const { workspaceId } = useWorkspaceReportScope();
-  const reportsQuery = useWorkspaceReportsQuery(workspaceId);
+  const reportsQuery = useReportsQuery();
   const flows = flowsQuery.data ?? [];
   const reports = reportsQuery.data ?? [];
   const isLoading = flowsQuery.isPending || reportsQuery.isPending;

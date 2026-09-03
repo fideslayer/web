@@ -62,12 +62,11 @@ test("report routes do not make direct API calls or use legacy refresh", () => {
   }
 });
 
-test("report workflow delegates its workspace scope to the route-aware hook", () => {
+test("workspace report routes retain route-aware scope while run setup uses Registry reports", () => {
   for (const path of [
     "app/reports/page.tsx",
     "app/reports/new/page.tsx",
     "app/reports/[reportId]/page.tsx",
-    "app/runs/new/page.tsx",
   ]) {
     assert.match(
       source(path),
@@ -80,4 +79,16 @@ test("report workflow delegates its workspace scope to the route-aware hook", ()
       `${path} should not use a fixed workspace`,
     );
   }
+
+  const newRun = source("app/runs/new/page.tsx");
+  assert.match(
+    newRun,
+    /useReportsQuery/,
+    "run setup should read Registry system reports",
+  );
+  assert.doesNotMatch(
+    newRun,
+    /useWorkspaceReportScope/,
+    "run setup must not call the retired workspace-report contract",
+  );
 });

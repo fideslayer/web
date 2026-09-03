@@ -82,13 +82,13 @@ test("report routes use the workspace named in the address instead of a fabricat
   );
   assert.match(
     newRun,
-    /useWorkspaceReportsQuery/,
-    "run setup should source reports from the query cache",
+    /useReportsQuery/,
+    "run setup should source Registry system reports from the query cache",
   );
-  assert.match(
+  assert.doesNotMatch(
     newRun,
-    /useWorkspaceReportScope/,
-    "run setup should load reports for the current workspace",
+    /useWorkspaceReportsQuery|useWorkspaceReportScope/,
+    "run setup must not call the retired workspace report contract",
   );
   assert.match(
     reportScope,
