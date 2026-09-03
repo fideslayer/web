@@ -52,6 +52,12 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const ArchiveActionArchiving: Story = {
+  args: {
+    flow: flows[1],
+    onChanged: () => undefined,
+    onDeleted: () => undefined,
+    runId: "run-ready",
+  },
   play: async ({ canvas, userEvent }) => {
     globalThis.fetch = () => new Promise<Response>(() => {});
     await userEvent.click(
