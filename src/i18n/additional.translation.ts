@@ -8,6 +8,7 @@ import { FLOW_RUN_TRANSLATIONS } from "./additional/flow-run.translation";
 import { COVERAGE_TRANSLATIONS } from "./additional/coverage.translation";
 import { ENVIRONMENTS_TRANSLATIONS } from "./additional/environments.translation";
 import { ENV_TRANSLATIONS } from "./additional/env.translation";
+import { ENVIRONMENT_SETTINGS_RESOURCE_STATE_TRANSLATIONS } from "./additional/environment-settings-resource-state.translation";
 import { HOME_TRANSLATIONS } from "./additional/home.translation";
 import { MODEL_TRANSLATIONS } from "./additional/model.translation";
 import { NEW_RUN_TRANSLATIONS } from "./additional/new-run.translation";
@@ -39,6 +40,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...NEW_RUN_TRANSLATIONS.en,
     ...ENVIRONMENTS_TRANSLATIONS.en,
     ...ENV_TRANSLATIONS.en,
+    ...ENVIRONMENT_SETTINGS_RESOURCE_STATE_TRANSLATIONS.en,
     ...COVERAGE_TRANSLATIONS.en,
     ...REVIEW_TRANSLATIONS.en,
     ...REPORT_TRANSLATIONS.en,
@@ -61,6 +63,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...NEW_RUN_TRANSLATIONS.es,
     ...ENVIRONMENTS_TRANSLATIONS.es,
     ...ENV_TRANSLATIONS.es,
+    ...ENVIRONMENT_SETTINGS_RESOURCE_STATE_TRANSLATIONS.es,
     ...COVERAGE_TRANSLATIONS.es,
     ...REVIEW_TRANSLATIONS.es,
     ...REPORT_TRANSLATIONS.es,
@@ -83,6 +86,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...NEW_RUN_TRANSLATIONS.hi,
     ...ENVIRONMENTS_TRANSLATIONS.hi,
     ...ENV_TRANSLATIONS.hi,
+    ...ENVIRONMENT_SETTINGS_RESOURCE_STATE_TRANSLATIONS.hi,
     ...COVERAGE_TRANSLATIONS.hi,
     ...REVIEW_TRANSLATIONS.hi,
     ...REPORT_TRANSLATIONS.hi,
@@ -105,6 +109,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...NEW_RUN_TRANSLATIONS.he,
     ...ENVIRONMENTS_TRANSLATIONS.he,
     ...ENV_TRANSLATIONS.he,
+    ...ENVIRONMENT_SETTINGS_RESOURCE_STATE_TRANSLATIONS.he,
     ...COVERAGE_TRANSLATIONS.he,
     ...REVIEW_TRANSLATIONS.he,
     ...REPORT_TRANSLATIONS.he,

@@ -3,8 +3,10 @@ import { EnvironmentEditor } from "./environmentSettingsEditor";
 import { EnvironmentSummary } from "./environmentSettingsSummary";
 import { EnvironmentRunImpact } from "./environmentRunImpact";
 import { EnvironmentCreateModal } from "./EnvironmentCreateModal";
+import { EnvironmentSettingsResourceState } from "./EnvironmentSettingsResourceState";
 
 import "./system-settings.css";
+import { environmentSettingsResourceState } from "./environment-settings-resource-state";
 import { useEnvironmentSettingsState } from "./useEnvironmentSettingsState";
 import type { EnvironmentSettingsProps } from "./useEnvironmentSettingsState";
 
@@ -19,6 +21,10 @@ export function EnvironmentSettings({
   systemName?: string;
 } = {}) {
   const settings = useEnvironmentSettingsState(props);
+  const resourceState = environmentSettingsResourceState(
+    settings.loading,
+    settings.resourceUnavailable,
+  );
   const scopedEnvironments = systemId
     ? settings.state.environments.filter(
         (environment) => environment.systemId === systemId,
@@ -40,6 +46,16 @@ export function EnvironmentSettings({
     saved,
     saving,
   } = settings;
+
+  if (resourceState !== "ready") {
+    return (
+      <EnvironmentSettingsResourceState
+        isRetrying={settings.retryingResource}
+        state={resourceState}
+        onRetry={settings.retryResource}
+      />
+    );
+  }
 
   return (
     <div className="environment-settings-shell">
