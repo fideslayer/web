@@ -5,10 +5,12 @@ import type { SystemReport } from "../../../apiTypes";
 
 type FlowEditorFieldsProps = {
   isLoadingReports: boolean;
+  isReportsUnavailable: boolean;
   name: string;
   onChangeName: (name: string) => void;
   onChangeReportIds: (reportIds: string[]) => void;
   onChangeSkill: (skill: string) => void;
+  onRetryReports: () => void;
   reportIds: string[];
   reports: SystemReport[];
   skill: string;
@@ -16,10 +18,12 @@ type FlowEditorFieldsProps = {
 
 export function FlowEditorFields({
   isLoadingReports,
+  isReportsUnavailable,
   name,
   onChangeName,
   onChangeReportIds,
   onChangeSkill,
+  onRetryReports,
   reportIds,
   reports,
   skill,
@@ -42,7 +46,9 @@ export function FlowEditorFields({
       />
       <FlowReportSelector
         isLoading={isLoadingReports}
+        isUnavailable={isReportsUnavailable}
         onChange={onChangeReportIds}
+        onRetry={onRetryReports}
         reportIds={reportIds}
         reports={reports}
       />

@@ -45,6 +45,16 @@ export const NoReports: Story = {
   args: { reports: [], reportIds: [], onChange: () => undefined },
 };
 
+export const ReportsUnavailable: Story = {
+  args: {
+    reports: [],
+    reportIds: ["report-checkout"],
+    isUnavailable: true,
+    onChange: () => undefined,
+    onRetry: () => undefined,
+  },
+};
+
 function StatefulFlowReportSelector(
   props: ComponentProps<typeof FlowReportSelector>,
 ) {
