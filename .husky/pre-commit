@@ -17,3 +17,6 @@ EOF
 if [ "$checked" -eq 0 ]; then
   printf '%s\n' 'No staged TypeScript, TSX, or CSS files to check.'
 fi
+
+printf '%s\n' 'Running staged ESLint and Stylelint checks...'
+pnpm exec lint-staged
