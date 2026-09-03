@@ -10,7 +10,11 @@ let root: ReturnType<typeof createRoot> | undefined;
 let container: HTMLDivElement | undefined;
 let queryClient: QueryClient | undefined;
 
-function renderArchiveRunButton(onChanged: () => void, archived = false) {
+function renderArchiveRunButton(
+  onChanged: () => void,
+  archived = false,
+  onError: (error: unknown) => void = vi.fn(),
+) {
   container = document.createElement("div");
   document.body.append(container);
   queryClient = new QueryClient();
@@ -22,7 +26,7 @@ function renderArchiveRunButton(onChanged: () => void, archived = false) {
           <ArchiveRunButton
             archived={archived}
             onChanged={onChanged}
-            onError={vi.fn()}
+            onError={onError}
             runId="run-ready"
           />
         </I18nProvider>
@@ -86,4 +90,21 @@ test("disables unarchiving until the unarchive request completes", async () => {
   completeRequest();
   await vi.waitFor(() => expect(changed).toHaveBeenCalledOnce());
   await expect.element(unarchive).toBeEnabled();
+});
+
+test("reports archive request failures through the supplied error boundary", async () => {
+  const error = vi.fn();
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async () => new Response("offline", { status: 503 })),
+  );
+  renderArchiveRunButton(vi.fn(), false, error);
+
+  await page.getByRole("button", { name: "Manual run actions" }).click();
+
+  await vi.waitFor(() => {
+    expect(error).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ message: "offline" }),
+    );
+  });
 });
