@@ -5,8 +5,7 @@ const viteEnvironment = (import.meta.env ?? {}) as Record<
   string | undefined
 >;
 const nextEnvironment: Record<string, string | undefined> = {
-  VITE_AGENT_RUNTIME_ORIGIN:
-    process.env.NEXT_PUBLIC_VITE_AGENT_RUNTIME_ORIGIN,
+  VITE_AGENT_RUNTIME_ORIGIN: process.env.NEXT_PUBLIC_VITE_AGENT_RUNTIME_ORIGIN,
   VITE_AGENT_RUNTIME_URL: process.env.NEXT_PUBLIC_VITE_AGENT_RUNTIME_URL,
   VITE_AGENT_MCP_AUDIENCE: process.env.NEXT_PUBLIC_VITE_AGENT_MCP_AUDIENCE,
   VITE_API_ORIGIN: process.env.NEXT_PUBLIC_VITE_API_ORIGIN,

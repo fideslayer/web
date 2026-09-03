@@ -163,7 +163,10 @@ test("Next.js compatibility entry preserves the legacy client router", () => {
   const developmentAuthBypass = read("src/auth/DevelopmentAuthBypass.tsx");
   assert.match(authenticatedRoute, /export function AuthenticatedRoute/);
   assert.match(authenticatedRoute, /<DevelopmentAuthBypass>/);
-  assert.match(developmentAuthBypass, /fallbackWorkspaceIds=\{\["development"\]\}/);
+  assert.match(
+    developmentAuthBypass,
+    /fallbackWorkspaceIds=\{\["development"\]\}/,
+  );
   assert.match(authenticatedApp, /<AuthenticatedRoute>/);
   assert.match(authenticatedApp, /<RouterProvider router=\{router\}\s*\/>/);
 
