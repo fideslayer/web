@@ -10,7 +10,7 @@ let root: ReturnType<typeof createRoot> | undefined;
 let container: HTMLDivElement | undefined;
 let queryClient: QueryClient | undefined;
 
-function renderArchiveRunButton(onChanged: () => void) {
+function renderArchiveRunButton(onChanged: () => void, archived = false) {
   container = document.createElement("div");
   document.body.append(container);
   queryClient = new QueryClient();
@@ -20,7 +20,7 @@ function renderArchiveRunButton(onChanged: () => void) {
       <QueryClientProvider client={queryClient}>
         <I18nProvider initialLocale="en">
           <ArchiveRunButton
-            archived={false}
+            archived={archived}
             onChanged={onChanged}
             onError={vi.fn()}
             runId="run-ready"
@@ -60,4 +60,30 @@ test("disables archiving until the archive request completes", async () => {
   completeRequest();
   await vi.waitFor(() => expect(changed).toHaveBeenCalledOnce());
   await expect.element(archive).toBeEnabled();
+});
+
+test("disables unarchiving until the unarchive request completes", async () => {
+  const changed = vi.fn();
+  let completeRequest: (() => void) | undefined;
+  const request = new Promise<Response>((resolve) => {
+    completeRequest = () => resolve(Response.json({ id: "run-ready" }));
+  });
+  const fetchAction = vi.fn(async () => request);
+  vi.stubGlobal("fetch", fetchAction);
+  renderArchiveRunButton(changed, true);
+
+  const unarchive = page.getByRole("button", { name: "Manual run actions" });
+  await expect.element(unarchive).toHaveTextContent("Re-run manually");
+  await unarchive.click();
+  expect(fetchAction).toHaveBeenCalledExactlyOnceWith(
+    "/api/v1/runs/run-ready/unarchive",
+    expect.objectContaining({ method: "POST" }),
+  );
+  await expect.element(unarchive).toBeDisabled();
+
+  if (!completeRequest)
+    throw new Error("Unarchive request was not initialized");
+  completeRequest();
+  await vi.waitFor(() => expect(changed).toHaveBeenCalledOnce());
+  await expect.element(unarchive).toBeEnabled();
 });
