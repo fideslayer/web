@@ -32,12 +32,15 @@ test("telemetry exports only when an OTLP endpoint is configured", async () => {
   assert.match(telemetry, /OTLPTraceExporter/);
 });
 
-test("the production web server proxies browser OTLP trace requests", async () => {
-  const nginx = await read("nginx.conf.template");
+test("the Next.js server proxies browser OTLP trace requests", async () => {
+  const nextConfig = await read("next.config.mjs");
 
-  assert.match(nginx, /location = \/v1\/traces/);
-  assert.match(nginx, /otel-collector:4318/);
-  assert.match(nginx, /proxy_pass \$otel_collector\/v1\/traces/);
+  assert.match(nextConfig, /source: "\/v1\/traces\/:path\*"/);
+  assert.match(nextConfig, /otel-collector:4318/);
+  assert.match(
+    nextConfig,
+    /destination: `\$\{otlpOrigin\}\/v1\/traces\/:path\*`/,
+  );
 });
 
 test("the browser telemetry configuration is documented", async () => {
