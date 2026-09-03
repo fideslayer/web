@@ -11,8 +11,10 @@ import {
   useWorkspaceReportQuery,
 } from "../../queries/workspaceReports";
 import { useWorkspaceReportScope } from "../workspace-report-scope";
+import { ReportEditorResourceState } from "./ReportEditorResourceState";
 import { ReportVersionActions } from "./ReportVersionActions";
 import { ReportVersionHistory } from "./ReportVersionHistory";
+import { reportEditorResourceState } from "./report-editor-resource-state";
 
 export function EditReportPage() {
   const { reportId = "" } = useParams();
@@ -26,6 +28,11 @@ export function EditReportPage() {
   const [searchParameters] = useSearchParams();
   const [versionError, setVersionError] = useState<string | null>(null);
   const [versionCreated, setVersionCreated] = useState(false);
+  const resourceState = reportEditorResourceState(
+    Boolean(reportQuery.data),
+    reportQuery.isError,
+    reportQuery.isPending,
+  );
 
   async function createVersion() {
     setVersionError(null);
@@ -40,20 +47,13 @@ export function EditReportPage() {
     }
   }
 
-  if (reportQuery.error)
+  if (resourceState !== "ready" || !reportQuery.data)
     return (
       <section className="report-editor-page">
-        <p className="error" role="alert">
-          {reportQuery.error instanceof Error
-            ? reportQuery.error.message
-            : String(reportQuery.error)}
-        </p>
-      </section>
-    );
-  if (!reportQuery.data)
-    return (
-      <section className="report-editor-page">
-        <p>{t("ui.workspaceReports.loading")}</p>
+        <ReportEditorResourceState
+          onRetry={() => void reportQuery.refetch()}
+          state={resourceState === "ready" ? "unavailable" : resourceState}
+        />
       </section>
     );
 
