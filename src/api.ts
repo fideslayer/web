@@ -3,6 +3,7 @@ export type {
   Evidence,
   Flow,
   Run,
+  SystemReport,
   RunProgressItem,
   Validation,
   WorkspaceReport,

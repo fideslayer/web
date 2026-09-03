@@ -142,6 +142,7 @@ type NormalizedRunFields = {
   blocked_bucket: string | null;
   confidence: number | null;
   environment_key?: string | null;
+  environment?: RegistryRun["environment"];
   execution_target?: "local_agent" | "remote" | null;
   finished_at: string | null;
   report: string | null;
