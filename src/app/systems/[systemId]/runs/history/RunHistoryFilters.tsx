@@ -13,6 +13,7 @@ import {
   isReviewDecisionSelection,
   reviewDecisionOptions,
 } from "./reviewDecisionOptions";
+import { RunHistoryDateRangeFilters } from "./RunHistoryDateRangeFilters";
 import { RunHistoryResetButton } from "./RunHistoryResetButton";
 
 type RunHistoryFiltersProps = {
@@ -30,6 +31,7 @@ export function RunHistoryFilters({
   onChange,
 }: RunHistoryFiltersProps) {
   const { t } = useTranslation();
+
   return (
     <Paper
       component="form"
@@ -39,27 +41,15 @@ export function RunHistoryFilters({
       onSubmit={(event) => event.preventDefault()}
     >
       <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
-        <TextInput
-          label={t("ui.system.filterCreatedAfter")}
-          onChange={(event) =>
-            onChange((current) => ({
-              ...current,
-              createdAfter: event.currentTarget.value,
-            }))
+        <RunHistoryDateRangeFilters
+          createdAfter={filters.createdAfter}
+          createdBefore={filters.createdBefore}
+          onCreatedAfterChange={(createdAfter) =>
+            onChange((current) => ({ ...current, createdAfter }))
           }
-          type="date"
-          value={filters.createdAfter}
-        />
-        <TextInput
-          label={t("ui.system.filterCreatedBefore")}
-          onChange={(event) =>
-            onChange((current) => ({
-              ...current,
-              createdBefore: event.currentTarget.value,
-            }))
+          onCreatedBeforeChange={(createdBefore) =>
+            onChange((current) => ({ ...current, createdBefore }))
           }
-          type="date"
-          value={filters.createdBefore}
         />
         <TextInput
           label={t("ui.system.filterRuns")}

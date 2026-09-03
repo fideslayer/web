@@ -4,6 +4,7 @@ import {
   parseSystemRunHistoryFilters,
   serializeSystemRunHistoryFilters,
 } from "./historyFilterState";
+import { hasInvalidSystemRunHistoryDateRange } from "./runHistoryDateRange";
 
 describe("System Run History filter search parameters", () => {
   it("reads only supported filters and falls back safely for invalid values", () => {
@@ -56,5 +57,15 @@ describe("System Run History filter search parameters", () => {
         DEFAULT_SYSTEM_RUN_HISTORY_FILTERS,
       ).toString(),
     ).toBe("");
+  });
+
+  it("rejects an end date before the selected start date", () => {
+    expect(
+      hasInvalidSystemRunHistoryDateRange("2026-08-20", "2026-08-19"),
+    ).toBe(true);
+    expect(
+      hasInvalidSystemRunHistoryDateRange("2026-08-19", "2026-08-19"),
+    ).toBe(false);
+    expect(hasInvalidSystemRunHistoryDateRange("2026-08-19", "")).toBe(false);
   });
 });
