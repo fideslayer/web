@@ -9,7 +9,7 @@ export default function ReleaseReviewRoute() {
   return (
     <ClientProviders>
       <AuthenticatedRoot>
-        <AuthenticatedRoute>
+        <AuthenticatedRoute allowDevAuthBypass>
           <BrowserRouter>
             <AuthenticatedLayout>
               <ReleaseReviewPage />

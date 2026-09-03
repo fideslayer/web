@@ -58,12 +58,17 @@ test("Next.js compatibility entry preserves the legacy client router", () => {
 
   const config = read("next.config.mjs");
   assert.match(config, /pageExtensions/);
+  assert.match(config, /NEXT_PUBLIC_\$\{name\}/);
   assert.match(config, /VITE_AUTH0_DOMAIN/);
   assert.match(config, /async rewrites/);
   assert.match(config, /api\/copilotkit/);
 
   const environmentModule = read("src/env.ts");
-  assert.match(environmentModule, /process\.env\.VITE_DEV_AUTH_BYPASS/);
+  assert.match(
+    environmentModule,
+    /process\.env\.NEXT_PUBLIC_VITE_DEV_AUTH_BYPASS/,
+  );
+  assert.match(environmentModule, /typeof process === "undefined"/);
 
   const errorBoundary = read("src/app/error-boundary.tsx");
   assert.doesNotMatch(errorBoundary, /import\.meta\.env/);
@@ -105,7 +110,7 @@ test("Next.js compatibility entry preserves the legacy client router", () => {
   const assistantRoute = read("src/next/AssistantRoute.tsx");
   assert.match(assistantRoute, /<ClientProviders>/);
   assert.match(assistantRoute, /<AuthenticatedRoot>/);
-  assert.match(assistantRoute, /<AuthenticatedRoute>/);
+  assert.match(assistantRoute, /<AuthenticatedRoute allowDevAuthBypass>/);
   assert.match(assistantRoute, /BrowserRouter/);
   assert.match(assistantRoute, /AgentAssistantPage/);
 
@@ -116,7 +121,7 @@ test("Next.js compatibility entry preserves the legacy client router", () => {
   const onboardingRoute = read("src/next/OnboardingRoute.tsx");
   assert.match(onboardingRoute, /<ClientProviders>/);
   assert.match(onboardingRoute, /<AuthenticatedRoot>/);
-  assert.match(onboardingRoute, /<AuthenticatedRoute>/);
+  assert.match(onboardingRoute, /<AuthenticatedRoute allowDevAuthBypass>/);
   assert.match(onboardingRoute, /BrowserRouter/);
   assert.match(onboardingRoute, /<AuthenticatedLayout>/);
   assert.match(onboardingRoute, /<OnboardingPage\s*\/>/);
@@ -128,7 +133,7 @@ test("Next.js compatibility entry preserves the legacy client router", () => {
   const releaseReviewRoute = read("src/next/ReleaseReviewRoute.tsx");
   assert.match(releaseReviewRoute, /<ClientProviders>/);
   assert.match(releaseReviewRoute, /<AuthenticatedRoot>/);
-  assert.match(releaseReviewRoute, /<AuthenticatedRoute>/);
+  assert.match(releaseReviewRoute, /<AuthenticatedRoute allowDevAuthBypass>/);
   assert.match(releaseReviewRoute, /BrowserRouter/);
   assert.match(releaseReviewRoute, /<AuthenticatedLayout>/);
   assert.match(releaseReviewRoute, /<ReleaseReviewPage\s*\/>/);
@@ -144,7 +149,10 @@ test("Next.js compatibility entry preserves the legacy client router", () => {
   );
   assert.match(confidenceSpeedometerRoute, /<ClientProviders>/);
   assert.match(confidenceSpeedometerRoute, /<AuthenticatedRoot>/);
-  assert.match(confidenceSpeedometerRoute, /<AuthenticatedRoute>/);
+  assert.match(
+    confidenceSpeedometerRoute,
+    /<AuthenticatedRoute allowDevAuthBypass>/,
+  );
   assert.match(confidenceSpeedometerRoute, /BrowserRouter/);
   assert.match(confidenceSpeedometerRoute, /<AuthenticatedLayout>/);
   assert.match(confidenceSpeedometerRoute, /<ConfidenceSpeedometerPage\s*\/>/);
@@ -156,7 +164,16 @@ test("Next.js compatibility entry preserves the legacy client router", () => {
 
   const authenticatedApp = read("src/auth/AuthenticatedApp.tsx");
   const authenticatedRoute = read("src/auth/AuthenticatedRoute.tsx");
+  const developmentAuthBypass = read("src/auth/DevelopmentAuthBypass.tsx");
   assert.match(authenticatedRoute, /export function AuthenticatedRoute/);
+  assert.match(
+    authenticatedRoute,
+    /allowDevAuthBypass && devAuthBypassEnabled/,
+  );
+  assert.match(
+    developmentAuthBypass,
+    /fallbackWorkspaceIds=\{\["development"\]\}/,
+  );
   assert.match(authenticatedApp, /<AuthenticatedRoute>/);
   assert.match(authenticatedApp, /<RouterProvider router=\{router\}\s*\/>/);
 

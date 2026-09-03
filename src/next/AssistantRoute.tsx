@@ -8,7 +8,7 @@ export default function AssistantRoute() {
   return (
     <ClientProviders>
       <AuthenticatedRoot>
-        <AuthenticatedRoute>
+        <AuthenticatedRoute allowDevAuthBypass>
           <BrowserRouter>
             <main>
               <AgentAssistantPage />

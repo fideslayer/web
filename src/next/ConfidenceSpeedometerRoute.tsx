@@ -9,7 +9,7 @@ export default function ConfidenceSpeedometerRoute() {
   return (
     <ClientProviders>
       <AuthenticatedRoot>
-        <AuthenticatedRoute>
+        <AuthenticatedRoute allowDevAuthBypass>
           <BrowserRouter>
             <AuthenticatedLayout>
               <ConfidenceSpeedometerPage />

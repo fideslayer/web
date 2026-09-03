@@ -22,13 +22,29 @@ import {
   auth0AuthorizationScope,
   auth0Config,
   auth0RedirectUri,
+  devAuthBypassEnabled,
 } from "./authConfig";
+import { DevelopmentAuthBypass } from "./DevelopmentAuthBypass";
 import { AuthCallbackStatus } from "./callback/AuthCallbackStatus";
 import { isAuthCallbackPath } from "./callback/auth-callback-path";
 import { useApiTokenProvider } from "./use-api-token-provider";
 import { useRefreshingAccessToken } from "./use-refreshing-access-token";
 
-export function AuthenticatedRoute({ children }: { children: ReactNode }) {
+export function AuthenticatedRoute({
+  children,
+  allowDevAuthBypass = false,
+}: {
+  children: ReactNode;
+  allowDevAuthBypass?: boolean;
+}) {
+  if (allowDevAuthBypass && devAuthBypassEnabled) {
+    return <DevelopmentAuthBypass>{children}</DevelopmentAuthBypass>;
+  }
+
+  return <AuthenticatedRouteWithAuth0>{children}</AuthenticatedRouteWithAuth0>;
+}
+
+function AuthenticatedRouteWithAuth0({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
   const {
     error,

@@ -16,7 +16,7 @@ const clientEnvironmentNames = [
 
 const publicClientEnvironment = Object.fromEntries(
   clientEnvironmentNames.map((name) => [
-    name,
+    `NEXT_PUBLIC_${name}`,
     process.env[name] ?? process.env[`NEXT_PUBLIC_${name}`],
   ]),
 );

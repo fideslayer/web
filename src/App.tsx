@@ -1,11 +1,11 @@
 import { Auth0Provider } from "@auth0/auth0-react";
-import { lazy, Suspense, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import { RouterProvider } from "react-router-dom";
 import { router } from "./app/router";
-import { setAccessTokenProvider } from "./api";
+
 import { useTranslation } from "./i18n";
 import { AuthenticatedApp } from "./auth/AuthenticatedApp";
-import { WorkspaceContextProvider } from "./auth/workspace-context";
+import { DevelopmentAuthBypass } from "./auth/DevelopmentAuthBypass";
 import { AuthScreen } from "./auth/AuthScreen";
 import { McpAuthorizationPage } from "./auth/McpAuthorizationPage";
 import { isMcpAuthorizationPath } from "./auth/mcp-authorization-path";
@@ -17,27 +17,16 @@ import {
   missingAuth0ConfigKeys,
 } from "./auth/authConfig";
 
-const LazyAgentRuntimeProvider = lazy(async () => {
-  const module = await import("./agent/AgentRuntimeProvider");
-  return { default: module.AgentRuntimeProvider };
-});
-
 export default function App() {
   if (isMcpAuthorizationPath()) {
     return <McpAuthorizationPage />; // screenshot-policy: nonvisual-navigation-rewire
   }
 
   if (devAuthBypassEnabled) {
-    setAccessTokenProvider(null);
     return (
-      <Suspense fallback={null}>
-        <WorkspaceContextProvider fallbackWorkspaceIds={["development"]}>
-          {/* screenshot-policy: nonvisual-query-rewire */}
-          <LazyAgentRuntimeProvider token="dev-ui-token" tokenError={null}>
-            <RouterProvider router={router} />
-          </LazyAgentRuntimeProvider>
-        </WorkspaceContextProvider>
-      </Suspense>
+      <DevelopmentAuthBypass>
+        <RouterProvider router={router} />
+      </DevelopmentAuthBypass>
     );
   }
 
@@ -53,6 +42,8 @@ export function AuthenticatedRoot({
 }: {
   children?: ReactNode;
 }) {
+  if (devAuthBypassEnabled) return <>{children}</>;
+
   if (!auth0Config || !authorizationParams) {
     return <MissingAuth0Config />;
   }
