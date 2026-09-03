@@ -58,12 +58,16 @@ test("Next.js compatibility entry preserves the legacy client router", () => {
 
   const config = read("next.config.mjs");
   assert.match(config, /pageExtensions/);
+  assert.match(config, /NEXT_PUBLIC_\$\{name\}/);
   assert.match(config, /VITE_AUTH0_DOMAIN/);
   assert.match(config, /async rewrites/);
   assert.match(config, /api\/copilotkit/);
 
   const environmentModule = read("src/env.ts");
-  assert.match(environmentModule, /process\.env\.VITE_DEV_AUTH_BYPASS/);
+  assert.match(
+    environmentModule,
+    /process\.env\.NEXT_PUBLIC_VITE_DEV_AUTH_BYPASS/,
+  );
 
   const errorBoundary = read("src/app/error-boundary.tsx");
   assert.doesNotMatch(errorBoundary, /import\.meta\.env/);
@@ -156,7 +160,10 @@ test("Next.js compatibility entry preserves the legacy client router", () => {
 
   const authenticatedApp = read("src/auth/AuthenticatedApp.tsx");
   const authenticatedRoute = read("src/auth/AuthenticatedRoute.tsx");
+  const developmentAuthBypass = read("src/auth/DevelopmentAuthBypass.tsx");
   assert.match(authenticatedRoute, /export function AuthenticatedRoute/);
+  assert.match(authenticatedRoute, /<DevelopmentAuthBypass>/);
+  assert.match(developmentAuthBypass, /fallbackWorkspaceIds=\{\["development"\]\}/);
   assert.match(authenticatedApp, /<AuthenticatedRoute>/);
   assert.match(authenticatedApp, /<RouterProvider router=\{router\}\s*\/>/);
 
