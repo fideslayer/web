@@ -25,6 +25,7 @@
     "scripts/breadcrumbs.spec.ts",
     "src",
     "vitest.config.ts",
+    "vitest.browser.config.ts",
     ".next/types/**/*.ts"
   ],
   "exclude": ["node_modules"]

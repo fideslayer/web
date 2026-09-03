@@ -47,6 +47,9 @@ pnpm exec lint-staged --diff=origin/main...HEAD
 printf '%s\n' 'Running Vitest suite...'
 pnpm test
 
+printf '%s\n' 'Running browser interaction tests...'
+pnpm test:browser
+
 printf '%s\n' 'Running Next.js compatibility foundation test...'
 pnpm test:next-foundation
 
