@@ -104,6 +104,7 @@ export function FlowPage() {
         <Stack>
           <FlowEditorFields
             isLoadingReports={systemReportsQuery.isLoading}
+            isReportsUnavailable={systemReportsQuery.isError}
             name={name}
             onChangeName={(nextName) => {
               setName(nextName);
@@ -114,6 +115,7 @@ export function FlowPage() {
             onChangeSkill={(nextSkill) => {
               setSkill(nextSkill);
             }}
+            onRetryReports={() => void systemReportsQuery.refetch()}
             reportIds={reportIds}
             reports={systemReportsQuery.data ?? []}
             skill={skill}
