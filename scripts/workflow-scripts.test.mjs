@@ -43,6 +43,7 @@ test("browser accessibility gates run on main pull requests with read-only permi
   );
   assert.match(workflow, /pull_request:\n\s+branches: \[main\]/);
   assert.match(workflow, /permissions:\n\s+contents: read/);
+  assert.match(workflow, /web-screenshots:\n\s+timeout-minutes: 60/);
   assert.doesNotMatch(workflow, /contents: write/);
   assert.doesNotMatch(workflow, /git push origin/);
   assert.match(workflow, /pnpm lint:a11y/);

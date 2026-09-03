@@ -10,6 +10,7 @@ permissions:
 
 jobs:
   web-screenshots:
+    timeout-minutes: 60
     runs-on: ubuntu-latest
     env:
       VITE_AUTH0_DOMAIN: storybook.example.test
