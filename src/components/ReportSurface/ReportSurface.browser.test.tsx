@@ -22,13 +22,35 @@ test("prevents duplicate manual retries while the retry is pending", async () =>
   const retry = vi.fn();
   renderReportSurface(retry);
 
-  const rerun = page.getByRole("button").filter({ hasText: "Re-run manually" });
+  const rerun = manualRerunButton();
   await rerun.click();
 
   expect(retry).toHaveBeenCalledOnce();
   await expect.element(rerun).toBeDisabled();
   expect(retry).toHaveBeenCalledOnce();
 });
+
+test("keeps manual retry available after showing a retry failure", async () => {
+  const retry = vi.fn();
+  renderManualRetryRecovery(retry);
+
+  const rerun = manualRerunButton();
+  await rerun.click();
+  await expect
+    .element(page.getByText("Registry is unavailable", { exact: true }))
+    .toBeVisible();
+  await expect.element(rerun).toBeEnabled();
+
+  await rerun.click();
+  expect(retry).toHaveBeenCalledTimes(2);
+  await expect
+    .poll(() => container?.textContent)
+    .not.toContain("Registry is unavailable");
+});
+
+function manualRerunButton() {
+  return page.getByRole("button").filter({ hasText: "Re-run manually" });
+}
 
 function renderReportSurface(onRetry: () => void) {
   container = document.createElement("div");
@@ -61,5 +83,42 @@ function ManualRetryHarness({ onRetry }: { onRetry: () => void }) {
       retrying={retrying}
       setNote={() => undefined}
     />
+  );
+}
+
+function ManualRetryRecoveryHarness({ onRetry }: { onRetry: () => void }) {
+  const [attempts, setAttempts] = useState(0);
+  const [retryError, setRetryError] = useState<string | null>(null);
+
+  return (
+    <ReportSurface
+      error={null}
+      evidence={partialEvidence}
+      flow={flows[0]}
+      note=""
+      onDecide={() => undefined}
+      onRetry={() => {
+        const nextAttempt = attempts + 1;
+        setAttempts(nextAttempt);
+        setRetryError(nextAttempt === 1 ? "Registry is unavailable" : null);
+        onRetry();
+      }}
+      retryError={retryError}
+      retrying={false}
+      setNote={() => undefined}
+    />
+  );
+}
+
+function renderManualRetryRecovery(onRetry: () => void) {
+  container = document.createElement("div");
+  document.body.append(container);
+  root = createRoot(container);
+  root.render(
+    <MantineProvider>
+      <I18nProvider initialLocale="en">
+        <ManualRetryRecoveryHarness onRetry={onRetry} />
+      </I18nProvider>
+    </MantineProvider>,
   );
 }
