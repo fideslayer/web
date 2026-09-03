@@ -47,6 +47,7 @@ test("browser accessibility gates run on main pull requests with read-only permi
   assert.doesNotMatch(workflow, /contents: write/);
   assert.doesNotMatch(workflow, /git push origin/);
   assert.match(workflow, /pnpm lint:a11y/);
+  assert.match(workflow, /pnpm test/);
   assert.match(workflow, /pnpm audit:wcag/);
   assert.match(workflow, /playwright install --with-deps chromium/);
   assert.match(workflow, /actions\/checkout@v6/);
