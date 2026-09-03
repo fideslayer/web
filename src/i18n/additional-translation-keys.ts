@@ -11,6 +11,7 @@ import type { SystemTranslationKey } from "./additional/system.translation";
 import type { NewRunTranslationKey } from "./additional/new-run.translation";
 import type { EnvironmentsTranslationKey } from "./additional/environments.translation";
 import type { EnvTranslationKey } from "./additional/env.translation";
+import type { EnvironmentSettingsResourceStateTranslationKey } from "./additional/environment-settings-resource-state.translation";
 import type { CoverageTranslationKey } from "./additional/coverage.translation";
 import type { ReviewTranslationKey } from "./additional/review.translation";
 import type { ReportTranslationKey } from "./additional/report.translation";
@@ -33,6 +34,7 @@ export type AdditionalTranslationKey =
   | NewRunTranslationKey
   | EnvironmentsTranslationKey
   | EnvTranslationKey
+  | EnvironmentSettingsResourceStateTranslationKey
   | CoverageTranslationKey
   | ReviewTranslationKey
   | ReportTranslationKey

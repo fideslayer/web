@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { WorkspaceContextProvider } from "../../auth/workspace-context";
 import { EnvironmentSettings } from "./EnvironmentSettings";
+import { EnvironmentSettingsResourceState } from "./EnvironmentSettingsResourceState";
 import { SettingsPage } from "./SettingsPage";
 import { SystemMembersManager } from "./SystemMembersManager";
 
@@ -64,6 +65,21 @@ export const EnvironmentValidationError: Story = {
             prompt: "",
           },
         ]}
+      />
+    </section>
+  ),
+};
+
+export const EnvironmentSettingsUnavailable: Story = {
+  render: () => (
+    <section
+      className="settings-page"
+      aria-label="Environment settings unavailable preview"
+    >
+      <EnvironmentSettingsResourceState
+        isRetrying={false}
+        state="unavailable"
+        onRetry={() => undefined}
       />
     </section>
   ),
