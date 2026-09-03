@@ -1,4 +1,4 @@
-import { Alert, Button, Group, Paper, Stack, Text, Title } from "@mantine/core";
+import { Button, Group, Paper, Stack, Text, Title } from "@mantine/core";
 import type { FormEvent } from "react";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
@@ -12,6 +12,7 @@ import {
   useUpdateFlowMutation,
 } from "../../queries/flowsAndRuns";
 import { FlowEditorFields } from "./FlowEditorFields";
+import { FlowResourceState } from "./FlowResourceState";
 import { FlowRunAction } from "./FlowRunAction";
 import { FlowSaveFeedback } from "./FlowSaveFeedback";
 import { useFlowEditorReturnPath } from "./use-flow-editor-return-path";
@@ -62,14 +63,15 @@ export function FlowPage() {
     }
   }
 
-  if (flowQuery.isLoading) {
-    return <Text className="muted">{t("ui.flow.loading")}</Text>;
-  }
-  if (flowQuery.error || !flowQuery.data) {
+  if (flowQuery.isPending || flowQuery.isError || !flowQuery.data) {
     return (
-      <Alert color="red" role="alert">
-        {String(flowQuery.error ?? t("ui.flow.notFound"))}
-      </Alert>
+      <FlowResourceState
+        isError={flowQuery.isError}
+        isFetching={flowQuery.isFetching}
+        isMissing={!flowQuery.data}
+        isPending={flowQuery.isPending}
+        onRetry={() => void flowQuery.refetch()}
+      />
     );
   }
 

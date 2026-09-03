@@ -1,6 +1,7 @@
 // cspell:disable
 
 import { FLOW_TRANSLATIONS } from "./additional/flow.translation";
+import { FLOW_RESOURCE_STATE_TRANSLATIONS } from "./additional/flow-resource-state.translation";
 import { FLOW_REPORT_RECOVERY_TRANSLATIONS } from "./additional/flow-report-recovery.translation";
 import { FLOW_CREATION_TRANSLATIONS } from "./additional/flow-creation.translation";
 import { FLOW_RUN_TRANSLATIONS } from "./additional/flow-run.translation";
@@ -27,6 +28,7 @@ export const ADDITIONAL_TRANSLATIONS = {
   en: {
     ...SYSTEMS_OVERVIEW_TRANSLATIONS.en,
     ...FLOW_TRANSLATIONS.en,
+    ...FLOW_RESOURCE_STATE_TRANSLATIONS.en,
     ...FLOW_REPORT_RECOVERY_TRANSLATIONS.en,
     ...FLOW_CREATION_TRANSLATIONS.en,
     ...FLOW_RUN_TRANSLATIONS.en,
@@ -48,6 +50,7 @@ export const ADDITIONAL_TRANSLATIONS = {
   es: {
     ...SYSTEMS_OVERVIEW_TRANSLATIONS.es,
     ...FLOW_TRANSLATIONS.es,
+    ...FLOW_RESOURCE_STATE_TRANSLATIONS.es,
     ...FLOW_REPORT_RECOVERY_TRANSLATIONS.es,
     ...FLOW_CREATION_TRANSLATIONS.es,
     ...FLOW_RUN_TRANSLATIONS.es,
@@ -69,6 +72,7 @@ export const ADDITIONAL_TRANSLATIONS = {
   hi: {
     ...SYSTEMS_OVERVIEW_TRANSLATIONS.hi,
     ...FLOW_TRANSLATIONS.hi,
+    ...FLOW_RESOURCE_STATE_TRANSLATIONS.hi,
     ...FLOW_REPORT_RECOVERY_TRANSLATIONS.hi,
     ...FLOW_CREATION_TRANSLATIONS.hi,
     ...FLOW_RUN_TRANSLATIONS.hi,
@@ -90,6 +94,7 @@ export const ADDITIONAL_TRANSLATIONS = {
   he: {
     ...SYSTEMS_OVERVIEW_TRANSLATIONS.he,
     ...FLOW_TRANSLATIONS.he,
+    ...FLOW_RESOURCE_STATE_TRANSLATIONS.he,
     ...FLOW_REPORT_RECOVERY_TRANSLATIONS.he,
     ...FLOW_CREATION_TRANSLATIONS.he,
     ...FLOW_RUN_TRANSLATIONS.he,
