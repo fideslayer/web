@@ -1,4 +1,4 @@
-import { Alert, Paper, Stack, Text, Title } from "@mantine/core";
+import { Alert, Button, Paper, Stack, Text, Title } from "@mantine/core";
 import { useState } from "react";
 import type { ReactNode } from "react";
 
@@ -31,13 +31,16 @@ export function ChangeCoverageBoard({
   const rows = deriveCoverageRows(flows, runs);
   const [pendingFlowId, setPendingFlowId] = useState<string | null>(null);
   const [startFailed, setStartFailed] = useState(initialStartFailed);
+  const [failedFlowId, setFailedFlowId] = useState<string | null>(null);
 
   async function handleStartRun(flowId: string) {
     setPendingFlowId(flowId);
     setStartFailed(false);
+    setFailedFlowId(null);
     const result = await startCoverageRun(onStartRun, flowId);
     setPendingFlowId(null);
     setStartFailed(!result.ok);
+    setFailedFlowId(result.ok ? null : flowId);
   }
 
   if (rows.length === 0) {
@@ -79,7 +82,18 @@ export function ChangeCoverageBoard({
       <ReleaseCoverageSummary rows={rows} />
       {startFailed ? (
         <Alert color="red" role="alert" variant="light">
-          {t("ui.coverage.startFailed")}
+          <Stack align="flex-start" gap="xs">
+            <Text>{t("ui.coverage.startFailed")}</Text>
+            {failedFlowId ? (
+              <Button
+                loading={pendingFlowId === failedFlowId}
+                onClick={() => void handleStartRun(failedFlowId)}
+                variant="light"
+              >
+                {t("ui.coverage.retry")}
+              </Button>
+            ) : null}
+          </Stack>
         </Alert>
       ) : null}
       <Stack component="ul" className="change-coverage-list" gap="sm">
