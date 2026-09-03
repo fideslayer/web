@@ -29,6 +29,7 @@
     "audit:wcag": "node scripts/route-screenshots.mjs --a11y",
     "test": "VITE_DEV_AUTH_BYPASS=true vitest run",
     "test:browser": "VITE_DEV_AUTH_BYPASS=true vitest run --config vitest.browser.config.ts",
+    "test:browser:coverage": "VITE_DEV_AUTH_BYPASS=true vitest run --config vitest.browser.config.ts --coverage",
     "test:coverage": "VITE_DEV_AUTH_BYPASS=true vitest run --coverage",
     "test:next-foundation": "node --test scripts/nextjs-compatibility-foundation.node-test.mjs",
     "smoke:mobile-overflow": "node scripts/mobile-overflow-smoke.mjs",

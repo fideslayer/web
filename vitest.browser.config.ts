@@ -6,6 +6,10 @@ export default defineConfig({
   plugins: [react()],
   test: {
     include: ["src/**/*.browser.{test,spec}.{ts,tsx}"],
+    coverage: {
+      provider: "v8",
+      reportsDirectory: "coverage/browser",
+    },
     browser: {
       enabled: true,
       headless: true,

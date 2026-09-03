@@ -41,9 +41,9 @@ test("pre-push validates the complete ESLint configuration", () => {
   assert.match(prePush, /pnpm lint/);
 });
 
-test("pre-push runs the browser interaction suite", () => {
+test("pre-push reports browser interaction coverage", () => {
   const prePush = hook("pre-push");
 
-  assert.match(prePush, /Running browser interaction tests/);
-  assert.match(prePush, /pnpm test:browser/);
+  assert.match(prePush, /Running browser interaction coverage/);
+  assert.match(prePush, /pnpm test:browser:coverage/);
 });
