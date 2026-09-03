@@ -25,23 +25,7 @@ test("retries the same Flow after its Run start request fails", async () => {
     attempt += 1;
     if (attempt === 1) throw new Error("Registry is unavailable");
   };
-  container = document.createElement("div");
-  document.body.append(container);
-  root = createRoot(container);
-  root.render(
-    <MantineProvider>
-      <MemoryRouter>
-        <I18nProvider initialLocale="en">
-          <ChangeCoverageBoard
-            flows={[flows[0]]}
-            onOpenRun={() => undefined}
-            onStartRun={startRun}
-            runs={[]}
-          />
-        </I18nProvider>
-      </MemoryRouter>
-    </MantineProvider>,
-  );
+  renderChangeCoverageBoard(startRun);
 
   await page.getByRole("button", { name: "Start run" }).click();
   await expect
@@ -52,5 +36,58 @@ test("retries the same Flow after its Run start request fails", async () => {
   await expect.poll(() => startedFlowIds).toHaveLength(2);
   expect(startedFlowIds).toEqual([flows[0].id, flows[0].id]);
 });
+
+test("hides the retry action until its coverage request completes", async () => {
+  let attempt = 0;
+  let retryCompleted = false;
+  let completeRetry: (() => void) | undefined;
+  const retry = new Promise<void>((resolve) => {
+    completeRetry = resolve;
+  });
+  const startRun: ChangeCoverageBoardProps["onStartRun"] = async () => {
+    attempt += 1;
+    if (attempt === 1) throw new Error("Registry is unavailable");
+    await retry;
+    retryCompleted = true;
+  };
+  renderChangeCoverageBoard(startRun);
+
+  await page.getByRole("button", { name: "Start run" }).click();
+  const retryButton = page.getByRole("button", { name: "Retry coverage" });
+  await retryButton.click();
+
+  await expect.poll(() => attempt).toBe(2);
+  await expect
+    .poll(() => container?.querySelector('[role="alert"]'))
+    .toBeNull();
+  expect(attempt).toBe(2);
+
+  if (!completeRetry) throw new Error("Retry request was not initialized");
+  completeRetry();
+
+  await expect.poll(() => retryCompleted).toBe(true);
+});
+
+function renderChangeCoverageBoard(
+  onStartRun: ChangeCoverageBoardProps["onStartRun"],
+) {
+  container = document.createElement("div");
+  document.body.append(container);
+  root = createRoot(container);
+  root.render(
+    <MantineProvider>
+      <MemoryRouter>
+        <I18nProvider initialLocale="en">
+          <ChangeCoverageBoard
+            flows={[flows[0]]}
+            onOpenRun={() => undefined}
+            onStartRun={onStartRun}
+            runs={[]}
+          />
+        </I18nProvider>
+      </MemoryRouter>
+    </MantineProvider>,
+  );
+}
 
 type ChangeCoverageBoardProps = Parameters<typeof ChangeCoverageBoard>[0];
