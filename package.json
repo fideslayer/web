@@ -123,7 +123,7 @@
     "*.css": [
       "stylelint"
     ],
-    "*.{css,js,mjs,ts,tsx,jsx,json,yaml,yml}": [
+    "*.{css,js,mjs,ts,tsx,jsx,json,yaml,yml,md}": [
       "prettier --check"
     ]
   }

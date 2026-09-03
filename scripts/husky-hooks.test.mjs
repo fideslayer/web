@@ -25,12 +25,12 @@ test("pre-commit gives staged source files fast local lint feedback", () => {
   );
   assert.doesNotMatch(preCommit, /--diff=/);
   assert.deepEqual(
-    packageJson["lint-staged"]["*.{css,js,mjs,ts,tsx,jsx,json,yaml,yml}"],
+    packageJson["lint-staged"]["*.{css,js,mjs,ts,tsx,jsx,json,yaml,yml,md}"],
     ["prettier --check"],
   );
   assert.equal(
     readFileSync(resolve(webRoot, "lint-staged.pre-commit.config.mjs"), "utf8"),
-    `export default {\n  "*.{js,mjs,ts,tsx,jsx}": ["eslint"],\n  "*.css": ["stylelint"],\n  "*.{css,js,mjs,ts,tsx,jsx,json,yaml,yml}": ["prettier --write"],\n};\n`,
+    `export default {\n  "*.{js,mjs,ts,tsx,jsx}": ["eslint"],\n  "*.css": ["stylelint"],\n  "*.{css,js,mjs,ts,tsx,jsx,json,yaml,yml,md}": ["prettier --write"],\n};\n`,
   );
 });
 
