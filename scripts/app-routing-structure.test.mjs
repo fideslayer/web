@@ -685,6 +685,7 @@ test("product runtime surfaces avoid mock and dogfood framing", () => {
   const checkedFiles = roots.flatMap((root) =>
     readdirSync(root, { recursive: true })
       .map((entry) => join(root, String(entry)))
+      .filter((entry) => statSync(entry).isFile())
       .filter((entry) => /\.(ts|tsx|css)$/.test(entry)),
   );
   const offenders = checkedFiles.flatMap((file) => {
