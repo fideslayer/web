@@ -90,11 +90,13 @@ export function ResizableAgentSidebar({
 function useIsMobileViewport() {
   return useSyncExternalStore(
     (notify) => {
-      const media = window.matchMedia("(max-width: 760px)");
+      const media = window.matchMedia(
+        "(max-width: 760px), (max-height: 30rem)",
+      );
       media.addEventListener("change", notify);
       return () => media.removeEventListener("change", notify);
     },
-    () => window.matchMedia("(max-width: 760px)").matches,
+    () => window.matchMedia("(max-width: 760px), (max-height: 30rem)").matches,
     () => false,
   );
 }

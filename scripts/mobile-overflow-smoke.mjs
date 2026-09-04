@@ -4,6 +4,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import playwright from "playwright";
+import {
+  collectHeaderMetrics,
+  collectMobileOverflowMetrics,
+  removeFloatingElementsOutsideLayout,
+} from "./mobile-overflow-metrics.mjs";
 
 const { chromium } = playwright;
 const repoRoot = fileURLToPath(new URL("../../..", import.meta.url));
@@ -35,9 +40,13 @@ const agentDesktopScreenshot = join(
 );
 const longToken =
   "super-long-unbroken-mobile-overflow-regression-token-".repeat(10);
+const mobileViewports = [
+  { label: "portrait", width: 390, height: 844 },
+  { label: "landscape", width: 844, height: 390 },
+];
 const headerViewports = [
   { label: "phone", width: 320, height: 720 },
-  { label: "mobile", width: 390, height: 844 },
+  ...mobileViewports,
   { label: "tablet", width: 768, height: 1024 },
   { label: "desktop", width: 1280, height: 800 },
 ];
@@ -230,128 +239,48 @@ try {
     "/release-review",
   ];
   const failures = [];
-  for (const route of routes) {
-    await page.goto(`${baseUrl}${route}`, { waitUntil: "load" });
-    await page.waitForTimeout(700);
-    await page.evaluate(() => {
-      document.querySelectorAll("*").forEach((element) => {
-        if (window.getComputedStyle(element).position === "fixed")
-          element.remove();
-      });
-    });
-    const metrics = await page.evaluate(() => {
-      const overflowing = Array.from(document.querySelectorAll("*"))
-        .map((element) => {
-          const style = window.getComputedStyle(element);
-          if (
-            style.display === "none" ||
-            style.visibility === "hidden" ||
-            Number(style.opacity) === 0
-          )
-            return null;
-          const rect = element.getBoundingClientRect();
-          let current = element.parentElement;
-          let insideHorizontalScroll = false;
-          while (current) {
-            const overflowX = window.getComputedStyle(current).overflowX;
-            if (overflowX === "auto" || overflowX === "scroll") {
-              insideHorizontalScroll = true;
-              break;
-            }
-            current = current.parentElement;
-          }
-          return {
-            tag: element.tagName.toLowerCase(),
-            className:
-              typeof element.className === "string" ? element.className : "",
-            text: (element.textContent || "").trim().slice(0, 96),
-            left: Math.round(rect.left),
-            right: Math.round(rect.right),
-            width: Math.round(rect.width),
-            insideHorizontalScroll,
-          };
-        })
-        .filter(
-          (item) =>
-            item &&
-            !item.insideHorizontalScroll &&
-            (item.right > window.innerWidth + 1 || item.left < -1),
-        )
-        .slice(0, 8);
-      return {
-        route: location.pathname,
-        innerWidth: window.innerWidth,
-        innerHeight: window.innerHeight,
-        docScrollWidth: document.documentElement.scrollWidth,
-        bodyScrollWidth: document.body.scrollWidth,
-        agentSidebarBottom: Math.round(
-          document.querySelector(".agent-sidebar")?.getBoundingClientRect()
-            .bottom ?? 0,
-        ),
-        agentChatInputBottom: Math.round(
-          document
-            .querySelector(
-              '.user-facing-agent-chat [data-testid="copilot-chat-input"]',
-            )
-            ?.getBoundingClientRect().bottom ?? 0,
-        ),
-        agentChatBottom: Math.round(
-          document
-            .querySelector(".user-facing-agent-chat")
-            ?.getBoundingClientRect().bottom ?? 0,
-        ),
-        agentAddButtonVisible: Boolean(
-          document
-            .querySelector(
-              '.user-facing-agent-chat [data-testid="copilot-add-menu-button"]',
-            )
-            ?.getBoundingClientRect().width,
-        ),
-        suggestedPromptCount: document.querySelectorAll(
-          ".user-facing-agent-suggestion",
-        ).length,
-        mobileAgentLauncherVisible: Boolean(
-          document
-            .querySelector(".mobile-agent-launcher")
-            ?.getBoundingClientRect().width,
-        ),
-        theme: document.documentElement.dataset.theme,
-        overflowing,
-      };
-    });
-    const screenshotName =
-      route === shellRoute
-        ? "shell.png"
-        : `${route.replaceAll("/", "_") || "home"}.png`;
-    const screenshotPath = join(screenshotDir, screenshotName);
-    await page.screenshot({ path: screenshotPath, fullPage: true });
-    if (route === shellRoute) {
-      const agentLocator = page.locator(".agent-sidebar");
-      const agentBounds =
-        (await agentLocator.count()) > 0
-          ? await agentLocator.boundingBox()
-          : null;
-      if (agentBounds)
-        await page.screenshot({ path: agentScreenshot, clip: agentBounds });
-    }
-    console.log(JSON.stringify(metrics));
-    if (
-      metrics.docScrollWidth > metrics.innerWidth + 1 ||
-      metrics.bodyScrollWidth > metrics.innerWidth + 1 ||
-      metrics.agentSidebarBottom > metrics.innerHeight + 1 ||
-      (route === shellRoute && !metrics.mobileAgentLauncherVisible) ||
-      metrics.agentAddButtonVisible ||
-      (metrics.agentSidebarBottom > 0 &&
-        !metrics.mobileAgentLauncherVisible &&
-        metrics.suggestedPromptCount < 3) ||
-      (metrics.agentChatInputBottom > 0 &&
-        metrics.agentChatInputBottom < metrics.agentChatBottom - 100) ||
-      metrics.theme !== screenshotTheme ||
-      metrics.overflowing.length
-    ) {
-      failures.push(metrics);
+  for (const viewport of mobileViewports) {
+    await page.setViewportSize(viewport);
+    for (const route of routes) {
+      await page.goto(`${baseUrl}${route}`, { waitUntil: "load" });
+      await page.waitForTimeout(700);
+      await removeFloatingElementsOutsideLayout(page);
+      const metrics = await collectMobileOverflowMetrics(page);
+      const screenshotName =
+        route === shellRoute
+          ? `shell-${viewport.label}.png`
+          : `${viewport.label}-${route.replaceAll("/", "_") || "home"}.png`;
+      const screenshotPath = join(screenshotDir, screenshotName);
+      await page.screenshot({ path: screenshotPath, fullPage: true });
+      if (route === shellRoute && viewport.label === "portrait") {
+        const agentLocator = page.locator(".agent-sidebar");
+        const agentBounds =
+          (await agentLocator.count()) > 0
+            ? await agentLocator.boundingBox()
+            : null;
+        if (agentBounds)
+          await page.screenshot({ path: agentScreenshot, clip: agentBounds });
+      }
+      console.log(JSON.stringify(metrics));
+      if (
+        metrics.docScrollWidth > metrics.innerWidth + 1 ||
+        metrics.bodyScrollWidth > metrics.innerWidth + 1 ||
+        metrics.agentSidebarBottom > metrics.innerHeight + 1 ||
+        (route === shellRoute && !metrics.mobileAgentLauncherVisible) ||
+        metrics.agentAddButtonVisible ||
+        (metrics.agentSidebarBottom > 0 &&
+          !metrics.mobileAgentLauncherVisible &&
+          metrics.suggestedPromptCount < 3) ||
+        (metrics.agentChatInputBottom > 0 &&
+          metrics.agentChatInputBottom < metrics.agentChatBottom - 100) ||
+        metrics.theme !== screenshotTheme ||
+        metrics.overflowing.length
+      ) {
+        failures.push(metrics);
+      }
     }
   }
+  await page.setViewportSize(mobileViewports[0]);
   await page.goto(`${baseUrl}${shellRoute}`, { waitUntil: "load" });
   await page.getByRole("button", { name: "Open FidesLayer agent" }).click();
   await page.waitForTimeout(300);
@@ -376,33 +305,7 @@ try {
     await page.setViewportSize(viewport);
     await page.goto(`${baseUrl}${shellRoute}`, { waitUntil: "load" });
     await page.waitForTimeout(700);
-    const headerMetrics = await page.evaluate(() => {
-      const navbar = document.querySelector(".top-navbar");
-      const style = navbar ? window.getComputedStyle(navbar) : null;
-      const controls = Array.from(
-        document.querySelectorAll(
-          ".top-navbar a, .top-navbar button, .top-navbar input",
-        ),
-      ).map((element) => {
-        const rect = element.getBoundingClientRect();
-        return {
-          label:
-            element.getAttribute("aria-label") ||
-            element.textContent?.trim() ||
-            element.tagName.toLowerCase(),
-          left: Math.round(rect.left),
-          right: Math.round(rect.right),
-          top: Math.round(rect.top),
-          bottom: Math.round(rect.bottom),
-        };
-      });
-      return {
-        display: style?.display ?? null,
-        docScrollWidth: document.documentElement.scrollWidth,
-        bodyScrollWidth: document.body.scrollWidth,
-        controls,
-      };
-    });
+    const headerMetrics = await collectHeaderMetrics(page);
     const navbarBounds = await page.locator(".top-navbar").boundingBox();
     if (navbarBounds) {
       await page.screenshot({
@@ -433,12 +336,7 @@ try {
     (await agentDesktopLocator.count()) > 0
       ? await agentDesktopLocator.boundingBox()
       : null;
-  await page.evaluate(() => {
-    document.querySelectorAll("*").forEach((element) => {
-      if (window.getComputedStyle(element).position === "fixed")
-        element.remove();
-    });
-  });
+  await removeFloatingElementsOutsideLayout(page);
   if (agentDesktopBounds)
     await page.screenshot({
       path: agentDesktopScreenshot,
