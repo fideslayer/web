@@ -63,6 +63,12 @@ test("Next.js route migration preserves the legacy fallback", () => {
     true,
   );
   assert.equal(
+    existsSync(
+      new URL("../pages/reports/[reportId].next.tsx", import.meta.url),
+    ),
+    true,
+  );
+  assert.equal(
     existsSync(new URL("../pages/runs/new.next.tsx", import.meta.url)),
     true,
   );
@@ -177,6 +183,18 @@ test("Next.js route migration preserves the legacy fallback", () => {
   assert.match(newReportRoute, /BrowserRouter/);
   assert.match(newReportRoute, /<AuthenticatedLayout>/);
   assert.match(newReportRoute, /<NewReportPage\s*\/>/);
+
+  const reportDetailPage = read("pages/reports/[reportId].next.tsx");
+  assert.match(reportDetailPage, /ssr:\s*false/);
+  assert.match(reportDetailPage, /ReportDetailRoute/);
+
+  const reportDetailRoute = read("src/next/ReportDetailRoute.tsx");
+  assert.match(reportDetailRoute, /<ClientProviders>/);
+  assert.match(reportDetailRoute, /<AuthenticatedRoot>/);
+  assert.match(reportDetailRoute, /<AuthenticatedRoute allowDevAuthBypass>/);
+  assert.match(reportDetailRoute, /BrowserRouter/);
+  assert.match(reportDetailRoute, /<AuthenticatedLayout>/);
+  assert.match(reportDetailRoute, /<EditReportPage\s*\/>/);
 
   const newRunPage = read("pages/runs/new.next.tsx");
   assert.match(newRunPage, /ssr:\s*false/);
