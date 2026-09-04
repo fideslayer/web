@@ -1,4 +1,4 @@
-import { BrowserRouter } from "react-router-dom";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { AuthenticatedRoot } from "../App";
 import { AuthenticatedRoute } from "../auth/AuthenticatedApp";
 import { AuthenticatedLayout } from "../app/layout";
@@ -12,7 +12,13 @@ export default function ReportDetailRoute() {
         <AuthenticatedRoute allowDevAuthBypass>
           <BrowserRouter>
             <AuthenticatedLayout>
-              <EditReportPage />
+              <Routes>
+                <Route path="/reports/:reportId" element={<EditReportPage />} />
+                <Route
+                  path="/:workspaceName/reports/:reportId"
+                  element={<EditReportPage />}
+                />
+              </Routes>
             </AuthenticatedLayout>
           </BrowserRouter>
         </AuthenticatedRoute>
