@@ -1,4 +1,4 @@
-import { BrowserRouter } from "react-router-dom";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { AuthenticatedRoot } from "../App";
 import { AuthenticatedRoute } from "../auth/AuthenticatedApp";
 import { AuthenticatedLayout } from "../app/layout";
@@ -12,7 +12,16 @@ export default function SystemRunsRoute() {
         <AuthenticatedRoute allowDevAuthBypass>
           <BrowserRouter>
             <AuthenticatedLayout>
-              <SystemRunsPage />
+              <Routes>
+                <Route
+                  element={<SystemRunsPage />}
+                  path="/systems/:systemId/runs"
+                />
+                <Route
+                  element={<SystemRunsPage />}
+                  path="/workspace/:workspaceName/systems/:systemId/runs"
+                />
+              </Routes>
             </AuthenticatedLayout>
           </BrowserRouter>
         </AuthenticatedRoute>
