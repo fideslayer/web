@@ -113,6 +113,24 @@ test("Next.js route migration preserves the legacy fallback", () => {
   );
   assert.equal(
     existsSync(
+      new URL(
+        "../pages/systems/[systemId]/runs/[runId].next.tsx",
+        import.meta.url,
+      ),
+    ),
+    true,
+  );
+  assert.equal(
+    existsSync(
+      new URL(
+        "../pages/workspace/[workspaceName]/systems/[systemId]/runs/[runId].next.tsx",
+        import.meta.url,
+      ),
+    ),
+    true,
+  );
+  assert.equal(
+    existsSync(
       new URL("../pages/systems/[systemId]/flows.next.tsx", import.meta.url),
     ),
     true,
@@ -391,6 +409,32 @@ test("Next.js route migration preserves the legacy fallback", () => {
     /\/workspace\/:workspaceName\/systems\/:systemId\/runs/,
   );
   assert.match(systemRunsRoute, /<SystemRunsPage\s*\/>/);
+
+  const systemRunDetailPage = read(
+    "pages/systems/[systemId]/runs/[runId].next.tsx",
+  );
+  assert.match(systemRunDetailPage, /ssr:\s*false/);
+  assert.match(systemRunDetailPage, /SystemRunDetailRoute/);
+
+  const workspaceSystemRunDetailPage = read(
+    "pages/workspace/[workspaceName]/systems/[systemId]/runs/[runId].next.tsx",
+  );
+  assert.match(workspaceSystemRunDetailPage, /ssr:\s*false/);
+  assert.match(workspaceSystemRunDetailPage, /SystemRunDetailRoute/);
+
+  const systemRunDetailRoute = read("src/next/SystemRunDetailRoute.tsx");
+  assert.match(systemRunDetailRoute, /<ClientProviders>/);
+  assert.match(systemRunDetailRoute, /<AuthenticatedRoot>/);
+  assert.match(systemRunDetailRoute, /<AuthenticatedRoute allowDevAuthBypass>/);
+  assert.match(systemRunDetailRoute, /<BrowserRouter>/);
+  assert.match(systemRunDetailRoute, /<AuthenticatedLayout>/);
+  assert.match(systemRunDetailRoute, /<Routes>/);
+  assert.match(systemRunDetailRoute, /\/systems\/:systemId\/runs\/:runId/);
+  assert.match(
+    systemRunDetailRoute,
+    /\/workspace\/:workspaceName\/systems\/:systemId\/runs\/:runId/,
+  );
+  assert.match(systemRunDetailRoute, /<RunDetailPage\s*\/>/);
 
   const systemFlowsPage = read("pages/systems/[systemId]/flows.next.tsx");
   assert.match(systemFlowsPage, /ssr:\s*false/);
