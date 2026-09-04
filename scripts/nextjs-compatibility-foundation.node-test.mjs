@@ -317,17 +317,35 @@ test("Next.js route migration preserves the legacy fallback", () => {
   assert.match(systemFlowsPage, /ssr:\s*false/);
   assert.match(systemFlowsPage, /SystemFlowsRoute/);
 
+  const workspaceSystemFlowsPage = read(
+    "pages/workspace/[workspaceName]/systems/[systemId]/flows.next.tsx",
+  );
+  assert.match(workspaceSystemFlowsPage, /ssr:\s*false/);
+  assert.match(workspaceSystemFlowsPage, /SystemFlowsRoute/);
+
   const systemFlowsRoute = read("src/next/SystemFlowsRoute.tsx");
   assert.match(systemFlowsRoute, /<ClientProviders>/);
   assert.match(systemFlowsRoute, /<AuthenticatedRoot>/);
   assert.match(systemFlowsRoute, /<AuthenticatedRoute allowDevAuthBypass>/);
   assert.match(systemFlowsRoute, /<BrowserRouter/);
   assert.match(systemFlowsRoute, /<AuthenticatedLayout>/);
+  assert.match(systemFlowsRoute, /<Routes>/);
+  assert.match(systemFlowsRoute, /\/systems\/:systemId\/flows/);
+  assert.match(
+    systemFlowsRoute,
+    /\/workspace\/:workspaceName\/systems\/:systemId\/flows/,
+  );
   assert.match(systemFlowsRoute, /<SystemFlowsPage\s*\/>/);
 
   const systemReportsPage = read("pages/systems/[systemId]/reports.next.tsx");
   assert.match(systemReportsPage, /ssr:\s*false/);
   assert.match(systemReportsPage, /SystemReportsRoute/);
+
+  const workspaceSystemReportsPage = read(
+    "pages/workspace/[workspaceName]/systems/[systemId]/reports.next.tsx",
+  );
+  assert.match(workspaceSystemReportsPage, /ssr:\s*false/);
+  assert.match(workspaceSystemReportsPage, /SystemReportsRoute/);
 
   const systemReportsRoute = read("src/next/SystemReportsRoute.tsx");
   assert.match(systemReportsRoute, /<ClientProviders>/);
@@ -335,6 +353,12 @@ test("Next.js route migration preserves the legacy fallback", () => {
   assert.match(systemReportsRoute, /<AuthenticatedRoute allowDevAuthBypass>/);
   assert.match(systemReportsRoute, /<BrowserRouter/);
   assert.match(systemReportsRoute, /<AuthenticatedLayout>/);
+  assert.match(systemReportsRoute, /<Routes>/);
+  assert.match(systemReportsRoute, /\/systems\/:systemId\/reports/);
+  assert.match(
+    systemReportsRoute,
+    /\/workspace\/:workspaceName\/systems\/:systemId\/reports/,
+  );
   assert.match(systemReportsRoute, /<SystemReportsPage\s*\/>/);
 
   const systemRunHistoryPage = read(
