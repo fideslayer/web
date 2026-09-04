@@ -19,6 +19,10 @@ test("Next.js route migration preserves the legacy fallback", () => {
     true,
   );
   assert.equal(
+    existsSync(new URL("../pages/[userId]/index.next.tsx", import.meta.url)),
+    true,
+  );
+  assert.equal(
     existsSync(new URL("../pages/_app.next.tsx", import.meta.url)),
     true,
   );
@@ -264,12 +268,19 @@ test("Next.js route migration preserves the legacy fallback", () => {
   assert.match(homePage, /ssr:\s*false/);
   assert.match(homePage, /HomeRoute/);
 
+  const workspaceHomePage = read("pages/[userId]/index.next.tsx");
+  assert.match(workspaceHomePage, /ssr:\s*false/);
+  assert.match(workspaceHomePage, /HomeRoute/);
+
   const homeRoute = read("src/next/HomeRoute.tsx");
   assert.match(homeRoute, /<ClientProviders>/);
   assert.match(homeRoute, /<AuthenticatedRoot>/);
   assert.match(homeRoute, /<AuthenticatedRoute allowDevAuthBypass>/);
   assert.match(homeRoute, /BrowserRouter/);
   assert.match(homeRoute, /<AuthenticatedLayout>/);
+  assert.match(homeRoute, /<Routes>/);
+  assert.match(homeRoute, /path="\/"/);
+  assert.match(homeRoute, /\/:workspaceName/);
   assert.match(homeRoute, /<HomePage\s*\/>/);
 
   const reportsPage = read("pages/reports/index.next.tsx");
