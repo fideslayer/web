@@ -52,11 +52,27 @@ test("Next.js route migration preserves the legacy fallback", () => {
     existsSync(new URL("../pages/release-review.next.tsx", import.meta.url)),
     true,
   );
+  assert.equal(existsSync(new URL("../app/layout.tsx", import.meta.url)), true);
+  assert.equal(
+    existsSync(
+      new URL("../app/confidence-speedometer/page.tsx", import.meta.url),
+    ),
+    true,
+  );
+  assert.equal(
+    existsSync(
+      new URL(
+        "../app/confidence-speedometer/ConfidenceSpeedometerClient.tsx",
+        import.meta.url,
+      ),
+    ),
+    true,
+  );
   assert.equal(
     existsSync(
       new URL("../pages/confidence-speedometer.next.tsx", import.meta.url),
     ),
-    true,
+    false,
   );
   assert.equal(
     existsSync(new URL("../pages/reports/index.next.tsx", import.meta.url)),
@@ -764,8 +780,9 @@ test("Next.js route migration preserves the legacy fallback", () => {
   assert.match(releaseReviewRoute, /<ReleaseReviewPage\s*\/>/);
 
   const confidenceSpeedometerPage = read(
-    "pages/confidence-speedometer.next.tsx",
+    "app/confidence-speedometer/ConfidenceSpeedometerClient.tsx",
   );
+  assert.match(confidenceSpeedometerPage, /"use client"/);
   assert.match(confidenceSpeedometerPage, /ssr:\s*false/);
   assert.match(confidenceSpeedometerPage, /ConfidenceSpeedometerRoute/);
 
