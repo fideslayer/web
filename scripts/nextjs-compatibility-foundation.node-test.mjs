@@ -123,6 +123,12 @@ test("Next.js route migration preserves the legacy fallback", () => {
     true,
   );
   assert.equal(
+    existsSync(
+      new URL("../pages/systems/[systemId]/settings.next.tsx", import.meta.url),
+    ),
+    true,
+  );
+  assert.equal(
     existsSync(new URL("../pages/user-settings.next.tsx", import.meta.url)),
     true,
   );
@@ -349,6 +355,18 @@ test("Next.js route migration preserves the legacy fallback", () => {
     systemRunHistoryRoute,
     /\/workspace\/:workspaceName\/systems\/:systemId\/runs\/history/,
   );
+
+  const systemSettingsPage = read("pages/systems/[systemId]/settings.next.tsx");
+  assert.match(systemSettingsPage, /ssr:\s*false/);
+  assert.match(systemSettingsPage, /SystemSettingsRoute/);
+
+  const systemSettingsRoute = read("src/next/SystemSettingsRoute.tsx");
+  assert.match(systemSettingsRoute, /<ClientProviders>/);
+  assert.match(systemSettingsRoute, /<AuthenticatedRoot>/);
+  assert.match(systemSettingsRoute, /<AuthenticatedRoute allowDevAuthBypass>/);
+  assert.match(systemSettingsRoute, /<BrowserRouter/);
+  assert.match(systemSettingsRoute, /<AuthenticatedLayout>/);
+  assert.match(systemSettingsRoute, /<SystemSettingsPage\s*\/>/);
 
   const userSettingsPage = read("pages/user-settings.next.tsx");
   assert.match(userSettingsPage, /ssr:\s*false/);
