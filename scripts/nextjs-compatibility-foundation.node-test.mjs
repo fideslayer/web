@@ -70,6 +70,10 @@ test("Next.js route migration preserves the legacy fallback", () => {
     existsSync(new URL("../pages/settings.next.tsx", import.meta.url)),
     true,
   );
+  assert.equal(
+    existsSync(new URL("../pages/user-settings.next.tsx", import.meta.url)),
+    true,
+  );
 
   const packageJson = JSON.parse(read("package.json"));
   assert.equal(packageJson.scripts["dev:next"], "next dev");
@@ -181,6 +185,18 @@ test("Next.js route migration preserves the legacy fallback", () => {
   assert.match(settingsRoute, /BrowserRouter/);
   assert.match(settingsRoute, /<AuthenticatedLayout>/);
   assert.match(settingsRoute, /<SettingsPageRoute\s*\/>/);
+
+  const userSettingsPage = read("pages/user-settings.next.tsx");
+  assert.match(userSettingsPage, /ssr:\s*false/);
+  assert.match(userSettingsPage, /UserSettingsRoute/);
+
+  const userSettingsRoute = read("src/next/UserSettingsRoute.tsx");
+  assert.match(userSettingsRoute, /<ClientProviders>/);
+  assert.match(userSettingsRoute, /<AuthenticatedRoot>/);
+  assert.match(userSettingsRoute, /<AuthenticatedRoute allowDevAuthBypass>/);
+  assert.match(userSettingsRoute, /BrowserRouter/);
+  assert.match(userSettingsRoute, /<AuthenticatedLayout>/);
+  assert.match(userSettingsRoute, /<UserSettingsPageRoute\s*\/>/);
 
   const mcpAuthorizationPage = read("pages/oauth/mcp/authorize.next.tsx");
   assert.match(mcpAuthorizationPage, /ssr:\s*false/);
