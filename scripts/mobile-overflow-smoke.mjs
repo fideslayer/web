@@ -87,6 +87,12 @@ const workspaceReport = {
   created_at: "2026-01-01T00:00:00.000Z",
   updated_at: "2026-01-01T00:00:00.000Z",
 };
+const tokenAttributeProfile = {
+  requested_capabilities: ["read", "write"],
+  effective_capabilities: ["read", "write"],
+  can_request_write: true,
+  updated_at: "2026-01-01T00:00:00.000Z",
+};
 const run = {
   id: "run-long",
   flow_id: flow.id,
@@ -236,15 +242,17 @@ try {
                 ? workspaceReport
                 : path === "/api/v1/reports/report-long/versions"
                   ? []
-                  : path === "/api/v1/runs"
-                    ? [run]
-                    : path === "/api/v1/validations"
-                      ? []
-                      : path === "/api/v1/settings/environments"
-                        ? { environments: flow.environments }
-                        : path === `/api/v1/runs/${run.id}/evidence`
-                          ? evidence
-                          : {};
+                  : path === "/api/v1/token-attribute-profile"
+                    ? tokenAttributeProfile
+                    : path === "/api/v1/runs"
+                      ? [run]
+                      : path === "/api/v1/validations"
+                        ? []
+                        : path === "/api/v1/settings/environments"
+                          ? { environments: flow.environments }
+                          : path === `/api/v1/runs/${run.id}/evidence`
+                            ? evidence
+                            : {};
     await route.fulfill({
       status: 200,
       contentType: "application/json",
@@ -256,6 +264,7 @@ try {
   const runSetupRoute = "/runs/new";
   const workspaceReportsRoute = "/development/reports";
   const workspaceReportRoute = "/development/reports/report-long";
+  const tokenAccessRoute = "/user-settings/token-access";
   const routes = [
     shellRoute,
     "/",
@@ -266,6 +275,7 @@ try {
     `/runs/${run.id}`,
     "/settings",
     "/user-settings",
+    tokenAccessRoute,
     "/systems/demo-system/environments",
     "/release-review",
   ];
@@ -316,6 +326,13 @@ try {
       baseUrl,
       workspaceReportsRoute,
       workspaceReportRoute,
+      viewport,
+      failures,
+    );
+    await assertTokenAccessConfirmation(
+      page,
+      baseUrl,
+      tokenAccessRoute,
       viewport,
       failures,
     );
@@ -428,6 +445,37 @@ async function assertRunSetupSteps(page, baseUrl, route, viewport, failures) {
       metrics.overflowing.length
     )
       failures.push({ runSetup: { viewport, index, metrics } });
+  }
+}
+
+async function assertTokenAccessConfirmation(
+  page,
+  baseUrl,
+  route,
+  viewport,
+  failures,
+) {
+  await page.goto(`${baseUrl}${route}`, { waitUntil: "load" });
+  const card = page.locator(".token-access-options");
+  try {
+    await card.waitFor({ state: "visible", timeout: 3_000 });
+    await page.locator(".token-access-options + .use-in-run-link").click();
+    await page
+      .getByRole("alertdialog")
+      .waitFor({ state: "visible", timeout: 1_000 });
+    await removeFloatingElementsOutsideLayout(page);
+    const metrics = await collectMobileOverflowMetrics(page);
+    console.log(JSON.stringify({ tokenAccess: { viewport, metrics } }));
+    if (
+      metrics.docScrollWidth > metrics.innerWidth + 1 ||
+      metrics.bodyScrollWidth > metrics.innerWidth + 1 ||
+      metrics.overflowing.length
+    )
+      failures.push({ tokenAccess: { viewport, metrics } });
+  } catch {
+    failures.push({
+      tokenAccess: { viewport, error: "capability confirmation missing" },
+    });
   }
 }
 
