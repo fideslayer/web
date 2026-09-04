@@ -72,3 +72,32 @@ test("disables the stop action until the run stop request completes", async () =
   });
   await expect.element(stop).toBeEnabled();
 });
+
+test("reenables the stop action after a failed request so the operator can retry", async () => {
+  const changed = vi.fn();
+  let attempt = 0;
+  const fetchAction = vi.fn(async () => {
+    attempt += 1;
+    if (attempt === 1) return new Response("offline", { status: 503 });
+    return new Response(null, { status: 204 });
+  });
+  vi.stubGlobal("fetch", fetchAction);
+  renderStopRunButton(changed);
+
+  const stop = page.getByRole("button").filter({ hasText: "Stop run" });
+  await page.getByRole("button").filter({ hasText: "Stop run" }).click();
+
+  await expect
+    .element(page.getByRole("alert"))
+    .toHaveTextContent("Error: offline");
+  await expect.element(stop).toBeEnabled();
+  await stop.click();
+
+  await vi.waitFor(() => {
+    expect(changed).toHaveBeenCalledOnce();
+  });
+  await expect
+    .poll(() => container?.querySelector('[role="alert"]'))
+    .toBeNull();
+  expect(fetchAction).toHaveBeenCalledTimes(2);
+});

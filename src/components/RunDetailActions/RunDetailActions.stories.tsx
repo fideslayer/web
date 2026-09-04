@@ -5,6 +5,7 @@ import {
   DeleteRunButton,
   HumanReview,
   StopRunButton,
+  StopRunFailure,
 } from "./RunDetailActions";
 
 const meta = {
@@ -79,4 +80,13 @@ export const StopRunButtonStopping: Story = {
     await userEvent.click(canvas.getByText("Stop run", { selector: "button" }));
   },
   render: () => <StopRunButton run={runs[0]} onChanged={() => undefined} />,
+};
+
+export const StopRunButtonFailed: Story = {
+  render: () => (
+    <>
+      <StopRunButton run={runs[0]} onChanged={() => undefined} />
+      <StopRunFailure error="Error: offline" />
+    </>
+  ),
 };
