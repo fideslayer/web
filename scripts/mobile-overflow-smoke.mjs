@@ -211,15 +211,17 @@ try {
         ? []
         : path === "/api/v1/flows"
           ? [flow]
-          : path === "/api/v1/runs"
-            ? [run]
-            : path === "/api/v1/validations"
-              ? []
-              : path === "/api/v1/settings/environments"
-                ? { environments: flow.environments }
-                : path === `/api/v1/runs/${run.id}/evidence`
-                  ? evidence
-                  : {};
+          : path === "/api/v1/reports"
+            ? []
+            : path === "/api/v1/runs"
+              ? [run]
+              : path === "/api/v1/validations"
+                ? []
+                : path === "/api/v1/settings/environments"
+                  ? { environments: flow.environments }
+                  : path === `/api/v1/runs/${run.id}/evidence`
+                    ? evidence
+                    : {};
     await route.fulfill({
       status: 200,
       contentType: "application/json",
@@ -228,10 +230,12 @@ try {
   });
 
   const shellRoute = "/systems/checkout";
+  const runSetupRoute = "/runs/new";
   const routes = [
     shellRoute,
     "/",
     "/workspaces/development/systems/checkout/flow/new",
+    runSetupRoute,
     `/runs/${run.id}`,
     "/settings",
     "/user-settings",
@@ -279,6 +283,7 @@ try {
         failures.push(metrics);
       }
     }
+    await assertRunSetupSteps(page, baseUrl, runSetupRoute, viewport, failures);
   }
   await page.setViewportSize(mobileViewports[0]);
   await page.goto(`${baseUrl}${shellRoute}`, { waitUntil: "load" });
@@ -358,6 +363,37 @@ try {
   else if (process.env.KEEP_SCREENSHOTS !== "true")
     await rm(screenshotDir, { recursive: true, force: true });
   process.exit(process.exitCode ?? 0);
+}
+
+async function assertRunSetupSteps(page, baseUrl, route, viewport, failures) {
+  await page.goto(`${baseUrl}${route}`, { waitUntil: "load" });
+  const steps = page.locator(".setup-stepper button");
+  try {
+    await steps.first().waitFor({ state: "visible", timeout: 3_000 });
+  } catch {
+    const alerts = await page.locator('[role="alert"]').allTextContents();
+    const mainText = await page.locator("main").innerText();
+    failures.push({
+      runSetup: { viewport, error: "stepper missing", alerts, mainText },
+    });
+    return;
+  }
+  const stepCount = await steps.count();
+  for (let index = 0; index < stepCount; index += 1) {
+    await steps.nth(index).click();
+    await page.waitForTimeout(150);
+    await removeFloatingElementsOutsideLayout(page);
+    const metrics = await collectMobileOverflowMetrics(page);
+    const activeStep = await steps.nth(index).getAttribute("aria-current");
+    console.log(JSON.stringify({ runSetup: { viewport, index, metrics } }));
+    if (
+      activeStep !== "step" ||
+      metrics.docScrollWidth > metrics.innerWidth + 1 ||
+      metrics.bodyScrollWidth > metrics.innerWidth + 1 ||
+      metrics.overflowing.length
+    )
+      failures.push({ runSetup: { viewport, index, metrics } });
+  }
 }
 
 async function stopServer() {
