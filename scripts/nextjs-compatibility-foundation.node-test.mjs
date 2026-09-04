@@ -5,13 +5,17 @@ import { test } from "node:test";
 const read = (path) =>
   readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
-test("Next.js compatibility entry preserves the legacy client router", () => {
+test("Next.js route migration preserves the legacy fallback", () => {
   assert.equal(
     existsSync(new URL("../next.config.mjs", import.meta.url)),
     true,
   );
   assert.equal(
-    existsSync(new URL("../pages/[[...path]].next.tsx", import.meta.url)),
+    existsSync(new URL("../pages/[...path].next.tsx", import.meta.url)),
+    true,
+  );
+  assert.equal(
+    existsSync(new URL("../pages/index.next.tsx", import.meta.url)),
     true,
   );
   assert.equal(
@@ -98,9 +102,21 @@ test("Next.js compatibility entry preserves the legacy client router", () => {
   const errorBoundary = read("src/app/error-boundary.tsx");
   assert.doesNotMatch(errorBoundary, /import\.meta\.env/);
 
-  const fallbackPage = read("pages/[[...path]].next.tsx");
+  const fallbackPage = read("pages/[...path].next.tsx");
   assert.match(fallbackPage, /ssr:\s*false/);
   assert.match(fallbackPage, /LegacyApp/);
+
+  const homePage = read("pages/index.next.tsx");
+  assert.match(homePage, /ssr:\s*false/);
+  assert.match(homePage, /HomeRoute/);
+
+  const homeRoute = read("src/next/HomeRoute.tsx");
+  assert.match(homeRoute, /<ClientProviders>/);
+  assert.match(homeRoute, /<AuthenticatedRoot>/);
+  assert.match(homeRoute, /<AuthenticatedRoute allowDevAuthBypass>/);
+  assert.match(homeRoute, /BrowserRouter/);
+  assert.match(homeRoute, /<AuthenticatedLayout>/);
+  assert.match(homeRoute, /<HomePage\s*\/>/);
 
   const mcpAuthorizationPage = read("pages/oauth/mcp/authorize.next.tsx");
   assert.match(mcpAuthorizationPage, /ssr:\s*false/);
