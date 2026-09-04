@@ -70,6 +70,23 @@ const flow = {
   agent_roles: ["visual", "runtime"],
   created_at: "2026-01-01T00:00:00.000Z",
 };
+const workspaceReport = {
+  id: "report-long",
+  workspace_id: "development",
+  name: `Release decision report ${longToken}`,
+  description: `A detailed report description ${longToken}`,
+  template: {
+    blocks: [
+      {
+        id: "summary",
+        type: "markdown",
+        value: `Release summary ${longToken}`,
+      },
+    ],
+  },
+  created_at: "2026-01-01T00:00:00.000Z",
+  updated_at: "2026-01-01T00:00:00.000Z",
+};
 const run = {
   id: "run-long",
   flow_id: flow.id,
@@ -213,15 +230,21 @@ try {
           ? [flow]
           : path === "/api/v1/reports"
             ? []
-            : path === "/api/v1/runs"
-              ? [run]
-              : path === "/api/v1/validations"
-                ? []
-                : path === "/api/v1/settings/environments"
-                  ? { environments: flow.environments }
-                  : path === `/api/v1/runs/${run.id}/evidence`
-                    ? evidence
-                    : {};
+            : path === "/api/v1/workspaces/development/reports"
+              ? [workspaceReport]
+              : path === "/api/v1/workspaces/development/reports/report-long"
+                ? workspaceReport
+                : path === "/api/v1/reports/report-long/versions"
+                  ? []
+                  : path === "/api/v1/runs"
+                    ? [run]
+                    : path === "/api/v1/validations"
+                      ? []
+                      : path === "/api/v1/settings/environments"
+                        ? { environments: flow.environments }
+                        : path === `/api/v1/runs/${run.id}/evidence`
+                          ? evidence
+                          : {};
     await route.fulfill({
       status: 200,
       contentType: "application/json",
@@ -231,11 +254,15 @@ try {
 
   const shellRoute = "/systems/checkout";
   const runSetupRoute = "/runs/new";
+  const workspaceReportsRoute = "/development/reports";
+  const workspaceReportRoute = "/development/reports/report-long";
   const routes = [
     shellRoute,
     "/",
     "/workspaces/development/systems/checkout/flow/new",
     runSetupRoute,
+    workspaceReportsRoute,
+    workspaceReportRoute,
     `/runs/${run.id}`,
     "/settings",
     "/user-settings",
@@ -284,6 +311,14 @@ try {
       }
     }
     await assertRunSetupSteps(page, baseUrl, runSetupRoute, viewport, failures);
+    await assertWorkspaceReportStates(
+      page,
+      baseUrl,
+      workspaceReportsRoute,
+      workspaceReportRoute,
+      viewport,
+      failures,
+    );
   }
   await page.setViewportSize(mobileViewports[0]);
   await page.goto(`${baseUrl}${shellRoute}`, { waitUntil: "load" });
@@ -393,6 +428,68 @@ async function assertRunSetupSteps(page, baseUrl, route, viewport, failures) {
       metrics.overflowing.length
     )
       failures.push({ runSetup: { viewport, index, metrics } });
+  }
+}
+
+async function assertWorkspaceReportStates(
+  page,
+  baseUrl,
+  reportsRoute,
+  reportRoute,
+  viewport,
+  failures,
+) {
+  await page.goto(`${baseUrl}${reportsRoute}`, { waitUntil: "load" });
+  const reportList = page.locator(".report-registry-list");
+  try {
+    await reportList.waitFor({ state: "visible", timeout: 3_000 });
+    await page.getByRole("button", { name: "Delete" }).click();
+    await page.getByRole("alert").waitFor({ state: "visible", timeout: 1_000 });
+    await removeFloatingElementsOutsideLayout(page);
+    const metrics = await collectMobileOverflowMetrics(page);
+    console.log(JSON.stringify({ workspaceReports: { viewport, metrics } }));
+    if (
+      metrics.docScrollWidth > metrics.innerWidth + 1 ||
+      metrics.bodyScrollWidth > metrics.innerWidth + 1 ||
+      metrics.overflowing.length
+    )
+      failures.push({ workspaceReports: { viewport, metrics } });
+    await page.getByRole("button", { name: "Cancel" }).click();
+  } catch {
+    failures.push({
+      workspaceReports: {
+        viewport,
+        error: "catalogue or delete confirmation missing",
+      },
+    });
+  }
+
+  await page.goto(`${baseUrl}${reportRoute}`, { waitUntil: "load" });
+  const reportForm = page.locator(".workspace-report-form");
+  try {
+    await reportForm.waitFor({ state: "visible", timeout: 3_000 });
+    const metrics = await collectMobileOverflowMetrics(page);
+    const templateVisible = await page
+      .locator(".workspace-report-template")
+      .isVisible();
+    console.log(
+      JSON.stringify({
+        workspaceReportEditor: { viewport, metrics, templateVisible },
+      }),
+    );
+    if (
+      !templateVisible ||
+      metrics.docScrollWidth > metrics.innerWidth + 1 ||
+      metrics.bodyScrollWidth > metrics.innerWidth + 1 ||
+      metrics.overflowing.length
+    )
+      failures.push({
+        workspaceReportEditor: { viewport, metrics, templateVisible },
+      });
+  } catch {
+    failures.push({
+      workspaceReportEditor: { viewport, error: "editor form missing" },
+    });
   }
 }
 
