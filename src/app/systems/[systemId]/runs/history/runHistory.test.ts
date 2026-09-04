@@ -65,7 +65,7 @@ const flows: Flow[] = [
     id: "checkout",
     name: "Checkout coverage",
     report_ids: [],
-    skill: "Validate checkout",
+    instructions: "Validate checkout",
     system_id: "payments",
   },
   {
@@ -73,7 +73,7 @@ const flows: Flow[] = [
     id: "login",
     name: "Login regression coverage",
     report_ids: [],
-    skill: "Validate login",
+    instructions: "Validate login",
     system_id: "payments",
   },
 ];

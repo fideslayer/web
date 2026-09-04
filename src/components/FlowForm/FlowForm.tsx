@@ -30,7 +30,7 @@ export function FlowForm({
   const { t } = useTranslation();
   const createFlowMutation = useCreateFlowMutation();
   const [systemId, setSystemId] = useState("");
-  const [skill, setSkill] = useState("");
+  const [instructions, setInstructions] = useState("");
   const [reportIds, setReportIds] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -73,11 +73,11 @@ export function FlowForm({
     try {
       const flow = await createFlowMutation.mutateAsync({
         system_id: systemId,
-        name: nameFromPrompt(skill),
-        skill,
+        name: nameFromPrompt(instructions),
+        instructions,
         report_ids: reportIds,
       });
-      setSkill("");
+      setInstructions("");
       setReportIds([]);
       notifications.show({ color: "teal", message: t("ui.flow.created") });
       await onCreated(flow);
@@ -95,14 +95,14 @@ export function FlowForm({
           {t("ui.flow.new")}
         </Text>
         <MarkdownEditor
-          ariaLabel={t("ui.flow.skill")}
+          ariaLabel={t("ui.flow.instructions")}
           flowReferenceNames={flowReferenceNames}
           id="flow-prompt"
           minRows={6}
-          placeholder={t("ui.flow.skillPlaceholder")}
+          placeholder={t("ui.flow.instructionsPlaceholder")}
           required
-          value={skill}
-          onChange={setSkill}
+          value={instructions}
+          onChange={setInstructions}
         />
         <Select
           data={systemRecords.map((system) => ({

@@ -58,8 +58,8 @@ export function ChangeCoverageRowItem({
 
           <Stack component="dl" gap={4} m={0}>
             <CoverageDetail
-              label={t("ui.flow.skill")}
-              value={row.flow.skill || t("ui.coverage.missing")}
+              label={t("ui.flow.instructions")}
+              value={row.flow.instructions || t("ui.coverage.missing")}
             />
             <CoverageDetail
               label={t("ui.coverage.latestRun")}

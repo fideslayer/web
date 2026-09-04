@@ -22,7 +22,7 @@ export interface RegistryWorkspaceImportPlan {
   flows: {
     system: string;
     name: string;
-    skill: string;
+    instructions: string;
     action: "create";
   }[];
   environments: {

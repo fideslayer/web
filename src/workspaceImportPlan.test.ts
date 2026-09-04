@@ -23,11 +23,16 @@ const registryPlan: RegistryWorkspaceImportPlan = {
     { name: "Back office", action: "create" },
   ],
   flows: [
-    { system: "Storefront", name: "Checkout", skill: "Pay", action: "create" },
+    {
+      system: "Storefront",
+      name: "Checkout",
+      instructions: "Pay",
+      action: "create",
+    },
     {
       system: "Back office",
       name: "Refund",
-      skill: "Refund",
+      instructions: "Refund",
       action: "create",
     },
   ],

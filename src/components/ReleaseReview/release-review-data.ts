@@ -12,7 +12,7 @@ export interface CoverageRow {
   blocker: string;
   confidence: number;
   flowName: string;
-  skill: string;
+  instructions: string;
   nextStep: string;
   outcome: "PASS" | "REVIEW" | "BLOCKED";
   runId: string;
@@ -28,7 +28,7 @@ export function toCoverageRow(run: Run, flow?: Flow): CoverageRow {
       (outcome === "BLOCKED" ? "Needs owner" : "0 blockers"),
     confidence: Math.round((run.confidence ?? run.agent_result ?? 0.5) * 100),
     flowName: flow?.name ?? run.flow_id.slice(0, 8),
-    skill: flow?.skill ?? "Review run output and evidence.",
+    instructions: flow?.instructions ?? "Review run output and evidence.",
     nextStep:
       outcome === "PASS"
         ? "Report ready"

@@ -12,7 +12,7 @@ const flow: Flow = {
   id: "checkout",
   name: 'Checkout, "primary"',
   report_ids: [],
-  skill: "Validate checkout",
+  instructions: "Validate checkout",
   system_id: "payments",
 };
 

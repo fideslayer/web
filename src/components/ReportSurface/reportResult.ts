@@ -118,7 +118,7 @@ export function reportContext(flow: Flow | null, run: Run) {
   return {
     change: fallbackRunChange(run),
     environment: run.environment_key ?? "Unknown environment",
-    goal: flow?.skill ?? "Unknown flow skill",
+    goal: flow?.instructions ?? "Unknown flow instructions",
   };
 }
 
