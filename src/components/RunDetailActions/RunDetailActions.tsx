@@ -1,4 +1,5 @@
 import { Button, Group, Stack, Text, Title } from "@mantine/core";
+import { useState } from "react";
 import type { Run } from "../../api";
 import { runApi } from "../../apiRuns";
 import {
@@ -109,12 +110,18 @@ export function StopRunButton({
   onChanged: () => void;
 }) {
   const { t } = useTranslation();
+  const [error, setError] = useState<string | null>(null);
   const stopRun = useStopRunMutation();
   if (run.status !== "running" && run.status !== "initializing") return null;
 
   const stop = async () => {
-    await stopRun.mutateAsync(run.id);
-    onChanged();
+    try {
+      setError(null);
+      await stopRun.mutateAsync(run.id);
+      onChanged();
+    } catch (error) {
+      setError(String(error));
+    }
   };
 
   return (
@@ -129,9 +136,14 @@ export function StopRunButton({
           ? t("ui.review.stopStartup")
           : t("ui.review.stopRun")}
       </Button>
+      <StopRunFailure error={error} />
       <HelpTooltip label={t("ui.review.stopRun")}>
         {t("ui.report.manualActions")}
       </HelpTooltip>
     </>
   );
+}
+
+export function StopRunFailure({ error }: { error: string | null }) {
+  return error ? <p role="alert">{error}</p> : null;
 }
