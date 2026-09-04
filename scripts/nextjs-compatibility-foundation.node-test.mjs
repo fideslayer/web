@@ -201,6 +201,7 @@ test("Next.js route migration preserves the legacy fallback", () => {
   assert.match(reportDetailRoute, /BrowserRouter/);
   assert.match(reportDetailRoute, /<AuthenticatedLayout>/);
   assert.match(reportDetailRoute, /<EditReportPage\s*\/>/);
+  assert.match(reportDetailRoute, /path="\/reports\/:reportId"/);
 
   const newRunPage = read("pages/runs/new.next.tsx");
   assert.match(newRunPage, /ssr:\s*false/);
@@ -225,6 +226,7 @@ test("Next.js route migration preserves the legacy fallback", () => {
   assert.match(flowRoute, /<BrowserRouter/);
   assert.match(flowRoute, /<AuthenticatedLayout>/);
   assert.match(flowRoute, /<FlowPage\s*\/>/);
+  assert.match(flowRoute, /path="\/flows\/:flowId"/);
 
   const settingsPage = read("pages/settings.next.tsx");
   assert.match(settingsPage, /ssr:\s*false/);
@@ -249,6 +251,7 @@ test("Next.js route migration preserves the legacy fallback", () => {
   assert.match(systemRoute, /<BrowserRouter/);
   assert.match(systemRoute, /<AuthenticatedLayout>/);
   assert.match(systemRoute, /<SystemPage\s*\/>/);
+  assert.match(systemRoute, /path="\/systems\/:systemId"/);
 
   const systemRunsPage = read("pages/systems/[systemId]/runs.next.tsx");
   assert.match(systemRunsPage, /ssr:\s*false/);
@@ -261,6 +264,25 @@ test("Next.js route migration preserves the legacy fallback", () => {
   assert.match(systemRunsRoute, /<BrowserRouter/);
   assert.match(systemRunsRoute, /<AuthenticatedLayout>/);
   assert.match(systemRunsRoute, /<SystemRunsPage\s*\/>/);
+  assert.match(systemRunsRoute, /path="\/systems\/:systemId\/runs"/);
+
+  assert.equal(
+    existsSync(new URL("../pages/runs/[runId].next.tsx", import.meta.url)),
+    true,
+  );
+
+  const runDetailPage = read("pages/runs/[runId].next.tsx");
+  assert.match(runDetailPage, /ssr:\s*false/);
+  assert.match(runDetailPage, /RunDetailRoute/);
+
+  const runDetailRoute = read("src/next/RunDetailRoute.tsx");
+  assert.match(runDetailRoute, /<ClientProviders>/);
+  assert.match(runDetailRoute, /<AuthenticatedRoot>/);
+  assert.match(runDetailRoute, /<AuthenticatedRoute allowDevAuthBypass>/);
+  assert.match(runDetailRoute, /<BrowserRouter/);
+  assert.match(runDetailRoute, /<AuthenticatedLayout>/);
+  assert.match(runDetailRoute, /<RunDetailPage\s*\/>/);
+  assert.match(runDetailRoute, /path="\/runs\/:runId"/);
 
   const userSettingsPage = read("pages/user-settings.next.tsx");
   assert.match(userSettingsPage, /ssr:\s*false/);
