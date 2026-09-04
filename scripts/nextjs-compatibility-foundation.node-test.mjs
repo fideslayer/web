@@ -258,12 +258,19 @@ test("Next.js route migration preserves the legacy fallback", () => {
   assert.match(newReportPage, /ssr:\s*false/);
   assert.match(newReportPage, /NewReportRoute/);
 
+  const workspaceNewReportPage = read("pages/[userId]/reports/new.next.tsx");
+  assert.match(workspaceNewReportPage, /ssr:\s*false/);
+  assert.match(workspaceNewReportPage, /NewReportRoute/);
+
   const newReportRoute = read("src/next/NewReportRoute.tsx");
   assert.match(newReportRoute, /<ClientProviders>/);
   assert.match(newReportRoute, /<AuthenticatedRoot>/);
   assert.match(newReportRoute, /<AuthenticatedRoute allowDevAuthBypass>/);
   assert.match(newReportRoute, /BrowserRouter/);
   assert.match(newReportRoute, /<AuthenticatedLayout>/);
+  assert.match(newReportRoute, /<Routes>/);
+  assert.match(newReportRoute, /\/reports\/new/);
+  assert.match(newReportRoute, /\/:workspaceName\/reports\/new/);
   assert.match(newReportRoute, /<NewReportPage\s*\/>/);
 
   const reportDetailPage = read("pages/reports/[reportId].next.tsx");
