@@ -52,12 +52,25 @@ test("Next.js route migration preserves the legacy fallback", () => {
     existsSync(new URL("../pages/release-review.next.tsx", import.meta.url)),
     true,
   );
-  assert.equal(existsSync(new URL("../app/layout.tsx", import.meta.url)), true);
+  assert.equal(
+    existsSync(new URL("../app/layout.next.tsx", import.meta.url)),
+    true,
+  );
+  assert.equal(
+    existsSync(
+      new URL("../app/confidence-speedometer/page.next.tsx", import.meta.url),
+    ),
+    true,
+  );
+  assert.equal(
+    existsSync(new URL("../app/layout.tsx", import.meta.url)),
+    false,
+  );
   assert.equal(
     existsSync(
       new URL("../app/confidence-speedometer/page.tsx", import.meta.url),
     ),
-    true,
+    false,
   );
   assert.equal(
     existsSync(
