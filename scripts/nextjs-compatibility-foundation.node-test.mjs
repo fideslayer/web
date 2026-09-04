@@ -100,6 +100,15 @@ test("Next.js route migration preserves the legacy fallback", () => {
   );
   assert.equal(
     existsSync(
+      new URL(
+        "../pages/workspace/[workspaceName]/systems/[systemId]/runs.next.tsx",
+        import.meta.url,
+      ),
+    ),
+    true,
+  );
+  assert.equal(
+    existsSync(
       new URL("../pages/systems/[systemId]/flows.next.tsx", import.meta.url),
     ),
     true,
@@ -352,12 +361,24 @@ test("Next.js route migration preserves the legacy fallback", () => {
   assert.match(systemRunsPage, /ssr:\s*false/);
   assert.match(systemRunsPage, /SystemRunsRoute/);
 
+  const workspaceSystemRunsPage = read(
+    "pages/workspace/[workspaceName]/systems/[systemId]/runs.next.tsx",
+  );
+  assert.match(workspaceSystemRunsPage, /ssr:\s*false/);
+  assert.match(workspaceSystemRunsPage, /SystemRunsRoute/);
+
   const systemRunsRoute = read("src/next/SystemRunsRoute.tsx");
   assert.match(systemRunsRoute, /<ClientProviders>/);
   assert.match(systemRunsRoute, /<AuthenticatedRoot>/);
   assert.match(systemRunsRoute, /<AuthenticatedRoute allowDevAuthBypass>/);
   assert.match(systemRunsRoute, /<BrowserRouter/);
   assert.match(systemRunsRoute, /<AuthenticatedLayout>/);
+  assert.match(systemRunsRoute, /<Routes>/);
+  assert.match(systemRunsRoute, /\/systems\/:systemId\/runs/);
+  assert.match(
+    systemRunsRoute,
+    /\/workspace\/:workspaceName\/systems\/:systemId\/runs/,
+  );
   assert.match(systemRunsRoute, /<SystemRunsPage\s*\/>/);
 
   const systemFlowsPage = read("pages/systems/[systemId]/flows.next.tsx");
