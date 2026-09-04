@@ -131,7 +131,25 @@ test("Next.js route migration preserves the legacy fallback", () => {
   assert.equal(
     existsSync(
       new URL(
+        "../pages/systems/[systemId]/environments.next.tsx",
+        import.meta.url,
+      ),
+    ),
+    true,
+  );
+  assert.equal(
+    existsSync(
+      new URL(
         "../pages/workspace/[workspaceName]/systems/[systemId]/settings.next.tsx",
+        import.meta.url,
+      ),
+    ),
+    true,
+  );
+  assert.equal(
+    existsSync(
+      new URL(
+        "../pages/workspace/[workspaceName]/systems/[systemId]/environments.next.tsx",
         import.meta.url,
       ),
     ),
@@ -410,6 +428,34 @@ test("Next.js route migration preserves the legacy fallback", () => {
   assert.match(
     systemSettingsRoute,
     /\/workspace\/:workspaceName\/systems\/:systemId\/settings/,
+  );
+
+  const systemEnvironmentsPage = read(
+    "pages/systems/[systemId]/environments.next.tsx",
+  );
+  assert.match(systemEnvironmentsPage, /ssr:\s*false/);
+  assert.match(systemEnvironmentsPage, /SystemEnvironmentsRoute/);
+
+  const workspaceSystemEnvironmentsPage = read(
+    "pages/workspace/[workspaceName]/systems/[systemId]/environments.next.tsx",
+  );
+  assert.match(workspaceSystemEnvironmentsPage, /ssr:\s*false/);
+  assert.match(workspaceSystemEnvironmentsPage, /SystemEnvironmentsRoute/);
+
+  const systemEnvironmentsRoute = read("src/next/SystemEnvironmentsRoute.tsx");
+  assert.match(systemEnvironmentsRoute, /<ClientProviders>/);
+  assert.match(systemEnvironmentsRoute, /<AuthenticatedRoot>/);
+  assert.match(
+    systemEnvironmentsRoute,
+    /<AuthenticatedRoute allowDevAuthBypass>/,
+  );
+  assert.match(systemEnvironmentsRoute, /<BrowserRouter/);
+  assert.match(systemEnvironmentsRoute, /<AuthenticatedLayout>/);
+  assert.match(systemEnvironmentsRoute, /<EnvironmentsPage\s*\/>/);
+  assert.match(systemEnvironmentsRoute, /\/systems\/:systemId\/environments/);
+  assert.match(
+    systemEnvironmentsRoute,
+    /\/workspace\/:workspaceName\/systems\/:systemId\/environments/,
   );
 
   const userSettingsPage = read("pages/user-settings.next.tsx");
