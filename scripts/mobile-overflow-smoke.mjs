@@ -117,8 +117,10 @@ const evidence = {
   logs: [`log ${longToken}`],
   artifacts: [
     {
+      content_type: "image/png",
       kind: "screenshot",
-      label: `Screenshot ${longToken}`,
+      name: `screenshot-${longToken}.png`,
+      path: `/tmp/runs/${run.id}/screenshot.png`,
       url: `https://example.com/${longToken}.png`,
     },
   ],
@@ -136,11 +138,12 @@ const evidence = {
   artifact_status: "ready",
   run_timeline: [
     {
-      phase: "report_ready",
-      status: "complete",
+      event_type: "report_ready",
       label: `Ready ${longToken}`,
+      occurred_at: "2026-01-01T00:05:00.000Z",
+      source: "server",
+      artifact_url: null,
       detail: longToken,
-      timestamp: "2026-01-01T00:05:00.000Z",
     },
   ],
   run_progress: [
@@ -165,18 +168,109 @@ const evidence = {
     run_id: run.id,
     trace_url: `https://trace.example.com/${longToken}`,
   },
-  comparison: { status: "not_applicable", summary: longToken, changes: [] },
-  parallelism: {
-    status: "pass",
-    summary: longToken,
-    agent_count: 2,
-    outcomes: [],
+  comparison: {
+    verdict: "improved",
+    current_run_id: run.id,
+    baseline_run_id: "run-baseline",
+    comparison_key: {
+      flow_id: flow.id,
+      flow_version: "release_readiness",
+      environment_key: run.environment_key,
+    },
+    baseline_selection: {
+      strategy: "latest_completed_prior_same_comparison_key",
+      selected_completed_at: "2025-12-31T00:05:00.000Z",
+      reason: null,
+    },
+    baseline_run: {
+      run_id: "run-baseline",
+      status: "failed",
+      agent_result: 0.2,
+      environment_key: run.environment_key,
+      completed_at: "2025-12-31T00:05:00.000Z",
+    },
+    current_run: {
+      run_id: run.id,
+      status: run.status,
+      agent_result: run.agent_result,
+      environment_key: run.environment_key,
+      completed_at: run.finished_at,
+    },
+    meaningful_changes: [
+      {
+        change_type: "status",
+        label: `Run status ${longToken}`,
+        baseline: "failed",
+        current: "done",
+      },
+    ],
+    evidence_links: [
+      {
+        label: `Evidence ${longToken}`,
+        current_url: `/api/v1/runs/${run.id}/evidence`,
+        baseline_url: "/api/v1/runs/run-baseline/evidence",
+      },
+    ],
+    recommended_action: "no_action",
+    comparison_status: "complete",
+    reason: null,
   },
-  parent_review: { status: "pass", summary: longToken, blockers: [] },
+  parallelism: {
+    agent_policy: {
+      requested_agent_count: 2,
+      effective_agent_count: 2,
+      roles: [
+        {
+          agent_run_id: `${run.id}-primary`,
+          role: "primary_path",
+          mission: `Verify ${longToken}`,
+        },
+      ],
+      parallelism_status: "complete",
+      degraded_reason: null,
+    },
+    agent_outcomes: [
+      {
+        agent_run_id: `${run.id}-primary`,
+        role: "primary_path",
+        status: "done",
+        verdict: "passed",
+        summary: `Passed ${longToken}`,
+        evidence_refs: [],
+        degraded_reason: null,
+      },
+    ],
+    merge_notes: [],
+    parallelism_status: "complete",
+  },
+  parent_review: {
+    verdict: "pass",
+    recommended_action: "no_action",
+    summary: `Review ${longToken}`,
+    agent_outcomes: [
+      {
+        agent_run_id: `${run.id}-primary`,
+        role: "primary_path",
+        status: "done",
+        verdict: "passed",
+        summary: `Passed ${longToken}`,
+        evidence_refs: [],
+        degraded_reason: null,
+      },
+    ],
+    merge_notes: [],
+  },
   adapter_status: {
-    job_status: "not_applicable",
-    message: longToken,
-    details: null,
+    adapter_status: "available",
+    namespace: `preview-${longToken}`,
+    job_name: `fideslayer-run-${run.id}`,
+    job_status: "complete",
+    pod_status_summary: "1 pod completed",
+    artifact_status: "available",
+    last_transition_at: run.finished_at,
+    reason: null,
+    message: `Evidence uploaded ${longToken}`,
+    diagnostic_refs: [],
   },
   langsmith: null,
   manager: { current: null, last_result: null },
@@ -265,6 +359,7 @@ try {
   const workspaceReportsRoute = "/development/reports";
   const workspaceReportRoute = "/development/reports/report-long";
   const tokenAccessRoute = "/user-settings/token-access";
+  const runDetailRoute = `/runs/${run.id}`;
   const routes = [
     shellRoute,
     "/",
@@ -272,7 +367,7 @@ try {
     runSetupRoute,
     workspaceReportsRoute,
     workspaceReportRoute,
-    `/runs/${run.id}`,
+    runDetailRoute,
     "/settings",
     "/user-settings",
     tokenAccessRoute,
@@ -333,6 +428,13 @@ try {
       page,
       baseUrl,
       tokenAccessRoute,
+      viewport,
+      failures,
+    );
+    await assertRunDetailState(
+      page,
+      baseUrl,
+      runDetailRoute,
       viewport,
       failures,
     );
@@ -445,6 +547,46 @@ async function assertRunSetupSteps(page, baseUrl, route, viewport, failures) {
       metrics.overflowing.length
     )
       failures.push({ runSetup: { viewport, index, metrics } });
+  }
+}
+
+async function assertRunDetailState(page, baseUrl, route, viewport, failures) {
+  await page.addInitScript(() => {
+    window.confirm = () => false;
+  });
+  await page.goto(`${baseUrl}${route}`, { waitUntil: "load" });
+  const detail = page.locator(".detail");
+  const deleteRun = page.getByRole("button", { name: "Delete" });
+  try {
+    await detail.waitFor({ state: "visible", timeout: 3_000 });
+    await deleteRun.waitFor({ state: "visible", timeout: 1_000 });
+    await deleteRun.click();
+    await removeFloatingElementsOutsideLayout(page);
+    const metrics = await collectMobileOverflowMetrics(page);
+    const evidenceLoaded =
+      (await page.getByText(`Summary ${longToken}`).count()) > 0;
+    console.log(
+      JSON.stringify({ runDetail: { viewport, metrics, evidenceLoaded } }),
+    );
+    if (
+      !evidenceLoaded ||
+      metrics.docScrollWidth > metrics.innerWidth + 1 ||
+      metrics.bodyScrollWidth > metrics.innerWidth + 1 ||
+      metrics.overflowing.length
+    )
+      failures.push({ runDetail: { viewport, metrics, evidenceLoaded } });
+  } catch (error) {
+    const alerts = await page.locator('[role="alert"]').allTextContents();
+    const mainText = await page.locator("body").innerText();
+    failures.push({
+      runDetail: {
+        viewport,
+        error: error instanceof Error ? error.message : String(error),
+        alerts,
+        mainText,
+        route: await page.evaluate(() => location.pathname),
+      },
+    });
   }
 }
 
