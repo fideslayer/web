@@ -67,6 +67,10 @@ test("Next.js route migration preserves the legacy fallback", () => {
     true,
   );
   assert.equal(
+    existsSync(new URL("../pages/flows/[flowId].next.tsx", import.meta.url)),
+    true,
+  );
+  assert.equal(
     existsSync(new URL("../pages/settings.next.tsx", import.meta.url)),
     true,
   );
@@ -170,6 +174,18 @@ test("Next.js route migration preserves the legacy fallback", () => {
   assert.match(newRunRoute, /<AuthenticatedLayout>/);
   assert.match(newRunRoute, /<NewRunPage\s*\/>/);
 
+  const flowPage = read("pages/flows/[flowId].next.tsx");
+  assert.match(flowPage, /ssr:\s*false/);
+  assert.match(flowPage, /FlowRoute/);
+
+  const flowRoute = read("src/next/FlowRoute.tsx");
+  assert.match(flowRoute, /<ClientProviders>/);
+  assert.match(flowRoute, /<AuthenticatedRoot>/);
+  assert.match(flowRoute, /<AuthenticatedRoute allowDevAuthBypass>/);
+  assert.match(flowRoute, /<BrowserRouter/);
+  assert.match(flowRoute, /<AuthenticatedLayout>/);
+  assert.match(flowRoute, /<FlowPage\s*\/>/);
+
   const settingsPage = read("pages/settings.next.tsx");
   assert.match(settingsPage, /ssr:\s*false/);
   assert.match(settingsPage, /SettingsRoute/);
@@ -178,7 +194,7 @@ test("Next.js route migration preserves the legacy fallback", () => {
   assert.match(settingsRoute, /<ClientProviders>/);
   assert.match(settingsRoute, /<AuthenticatedRoot>/);
   assert.match(settingsRoute, /<AuthenticatedRoute allowDevAuthBypass>/);
-  assert.match(settingsRoute, /BrowserRouter/);
+  assert.match(settingsRoute, /<BrowserRouter/);
   assert.match(settingsRoute, /<AuthenticatedLayout>/);
   assert.match(settingsRoute, /<SettingsPageRoute\s*\/>/);
 
