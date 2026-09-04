@@ -24,7 +24,7 @@ export function FlowPage() {
   const createFlowVersionMutation = useCreateFlowVersionMutation();
   const updateFlowMutation = useUpdateFlowMutation();
   const [name, setName] = useState("");
-  const [skill, setSkill] = useState("");
+  const [instructions, setInstructions] = useState("");
   const [reportIds, setReportIds] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [versionCreated, setVersionCreated] = useState(false);
@@ -34,7 +34,7 @@ export function FlowPage() {
   useEffect(() => {
     if (!flowQuery.data) return;
     setName(flowQuery.data.name);
-    setSkill(flowQuery.data.skill);
+    setInstructions(flowQuery.data.instructions);
     setReportIds(flowQuery.data.report_ids);
   }, [flowQuery.data]);
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -44,7 +44,7 @@ export function FlowPage() {
       await updateFlowMutation.mutateAsync({
         flowId,
         name,
-        skill,
+        instructions,
         report_ids: reportIds,
       });
       void navigate(returnPath);
@@ -114,13 +114,13 @@ export function FlowPage() {
             onChangeReportIds={(nextReportIds) => {
               setReportIds(nextReportIds);
             }}
-            onChangeSkill={(nextSkill) => {
-              setSkill(nextSkill);
+            onChangeInstructions={(nextInstructions) => {
+              setInstructions(nextInstructions);
             }}
             onRetryReports={() => void systemReportsQuery.refetch()}
             reportIds={reportIds}
             reports={systemReportsQuery.data ?? []}
-            skill={skill}
+            instructions={instructions}
           />
           <FlowSaveFeedback error={error} versionCreated={versionCreated} />
           {systemId ? (

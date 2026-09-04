@@ -102,7 +102,7 @@ export function SystemFlowsPage() {
             <article className="settings-card settings-link-card" key={flow.id}>
               <div>
                 <h3>{flow.name}</h3>
-                <p className="muted">{flow.skill}</p>
+                <p className="muted">{flow.instructions}</p>
                 <FlowCatalogReportRules
                   isLoading={reportsQuery.isPending}
                   isUnavailable={reportsQuery.isError}

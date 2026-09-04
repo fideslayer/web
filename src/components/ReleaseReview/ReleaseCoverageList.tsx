@@ -36,7 +36,7 @@ export function ReleaseCoverageList({
           >
             <div>
               <strong>{row.flowName}</strong>
-              <p>{row.skill}</p>
+              <p>{row.instructions}</p>
             </div>
             <span className={`coverage-status ${row.outcome.toLowerCase()}`}>
               {row.outcome}

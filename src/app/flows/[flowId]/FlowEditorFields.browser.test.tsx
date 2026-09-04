@@ -15,9 +15,9 @@ afterEach(() => {
   container = undefined;
 });
 
-test("forwards Flow name and skill edits to the editor callbacks", async () => {
+test("forwards Flow name and instructions edits to the editor callbacks", async () => {
   const changeName = vi.fn();
-  const changeSkill = vi.fn();
+  const changeInstructions = vi.fn();
   container = document.createElement("div");
   document.body.append(container);
 
@@ -31,11 +31,11 @@ test("forwards Flow name and skill edits to the editor callbacks", async () => {
           name="Release readiness"
           onChangeName={changeName}
           onChangeReportIds={() => undefined}
-          onChangeSkill={changeSkill}
+          onChangeInstructions={changeInstructions}
           onRetryReports={() => undefined}
           reportIds={[]}
           reports={[]}
-          skill="Check the release"
+          instructions="Check the release"
         />
       </I18nProvider>
     </MantineProvider>,
@@ -43,11 +43,11 @@ test("forwards Flow name and skill edits to the editor callbacks", async () => {
 
   await page.getByRole("textbox", { name: "Name" }).fill("Deploy readiness");
   await page
-    .getByRole("textbox", { name: "Skill" })
+    .getByRole("textbox", { name: "Instructions" })
     .fill("Verify the production deployment");
 
   expect(changeName).toHaveBeenLastCalledWith("Deploy readiness");
-  expect(changeSkill).toHaveBeenLastCalledWith(
+  expect(changeInstructions).toHaveBeenLastCalledWith(
     "Verify the production deployment",
   );
 });

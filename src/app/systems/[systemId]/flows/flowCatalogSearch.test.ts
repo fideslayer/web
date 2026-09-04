@@ -10,7 +10,7 @@ const flows: Flow[] = [
   {
     id: "checkout",
     name: "Checkout smoke test",
-    skill: "Confirm payment and order confirmation evidence.",
+    instructions: "Confirm payment and order confirmation evidence.",
     system_id: "storefront",
     report_ids: [],
     created_at: "2026-08-26T00:00:00Z",
@@ -18,7 +18,7 @@ const flows: Flow[] = [
   {
     id: "accessibility",
     name: "Accessibility review",
-    skill: "Review keyboard and screen-reader evidence.",
+    instructions: "Review keyboard and screen-reader evidence.",
     system_id: "storefront",
     report_ids: [],
     created_at: "2026-08-26T00:00:00Z",

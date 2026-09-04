@@ -16,7 +16,7 @@ export function FlowGoalStep({ systemId }: FlowGoalStepProperties) {
   const navigate = useNavigate();
   const createFlowMutation = useCreateFlowMutation();
   const flowReferenceNames = useSystemFlowReferenceNames(systemId);
-  const [skill, setSkill] = useState("");
+  const [instructions, setInstructions] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -27,8 +27,8 @@ export function FlowGoalStep({ systemId }: FlowGoalStepProperties) {
     try {
       const flow = await createFlowMutation.mutateAsync({
         system_id: systemId,
-        name: nameFromPrompt(skill),
-        skill,
+        name: nameFromPrompt(instructions),
+        instructions,
         report_ids: [],
       });
       await navigateToSystemFlows(navigate, flow);
@@ -41,16 +41,16 @@ export function FlowGoalStep({ systemId }: FlowGoalStepProperties) {
 
   return (
     <form onSubmit={(event) => void submit(event)}>
-      <label htmlFor="flow-prompt">{t("ui.flow.skill")}</label>
+      <label htmlFor="flow-prompt">{t("ui.flow.instructions")}</label>
       <MarkdownEditor
-        ariaLabel={t("ui.flow.skill")}
+        ariaLabel={t("ui.flow.instructions")}
         flowReferenceNames={flowReferenceNames}
         id="flow-prompt"
         minRows={6}
-        placeholder={t("ui.flow.skillPlaceholder")}
+        placeholder={t("ui.flow.instructionsPlaceholder")}
         required
-        value={skill}
-        onChange={setSkill}
+        value={instructions}
+        onChange={setInstructions}
       />
       {error ? (
         <div className="error" role="alert">
