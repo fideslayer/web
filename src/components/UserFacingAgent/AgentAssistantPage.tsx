@@ -11,18 +11,32 @@ import {
 import "@copilotkit/react-core/v2/styles.css";
 import { screenshotMode } from "../../env";
 import { useTranslation } from "../../i18n";
-import { useAppSelector } from "../../app/hooks";
-import { selectAgentRuntimeAvailable } from "../../features/agent/agent-selectors";
+import { useAppDispatch, useAppSelector } from "../../app/hooks";
+import {
+  selectAgentRuntimeAvailable,
+  selectAgentStatus,
+} from "../../features/agent/agent-selectors";
+import { agentReconnectRequested } from "../../features/agent/agent-slice";
 import { AgentProductActionResults } from "./AgentProductActionResults";
+import { AgentRuntimeUnavailable } from "./AgentRuntimeUnavailable/AgentRuntimeUnavailable";
 import { AgentScreenshotFixture } from "./AgentScreenshotFixture";
 import "./agent-surface.css";
 
 type ChatViewProps = ComponentProps<typeof CopilotChatView>;
 
 export function AgentAssistantPage() {
+  const dispatch = useAppDispatch();
   const agentRuntimeAvailable = useAppSelector(selectAgentRuntimeAvailable);
+  const agentStatus = useAppSelector(selectAgentStatus);
 
-  if (!agentRuntimeAvailable) return null;
+  if (!agentRuntimeAvailable) {
+    return (
+      <AgentRuntimeUnavailable
+        onReconnect={() => dispatch(agentReconnectRequested())}
+        status={agentStatus}
+      />
+    );
+  }
   if (screenshotMode) return <AgentAssistantScreenshotPage />;
 
   return <InteractiveAgentAssistantPage />;
