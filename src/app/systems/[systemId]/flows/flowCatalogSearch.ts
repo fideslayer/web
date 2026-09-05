@@ -30,7 +30,7 @@ export function filterSystemFlows(flows: Flow[], query: string) {
   if (!normalizedQuery) return flows;
 
   return flows.filter((flow) =>
-    [flow.name, flow.skill].some((value) =>
+    [flow.name, flow.instructions].some((value) =>
       value.toLocaleLowerCase().includes(normalizedQuery),
     ),
   );

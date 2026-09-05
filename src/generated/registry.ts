@@ -49,14 +49,14 @@ export interface paths {
     get: operations["list_flows"];
     put?: never;
     /**
-     * Creates an environment-agnostic standalone or composite Flow; `/flow-name` in `skill` calls a named Flow.
-     * @description A Flow can stand alone or compose other Flows. Before authoring `skill`, list the authorized
+     * Creates an environment-agnostic standalone or composite Flow; `/flow-name` in `instructions` calls a named Flow.
+     * @description A Flow can stand alone or compose other Flows. Before authoring `instructions`, list the authorized
      *     workspace's existing Flows. In an MCP client, call `registry__list_flows`; when a requested
      *     prerequisite (such as sign-in, email OTP, setup, or navigation) has an existing Flow, compose it
      *     with its exact `/flow-name` token rather than replacing it with generic prose. Each `/flow-name`
      *     reference calls the Flow named `flow-name` in textual order before the next instruction. The
      *     reference is a composition token, not a URL. Do not include target URLs, hostnames, ports,
-     *     deployment names, credentials, or execution location in `skill`; the selected Registry-owned
+     *     deployment names, credentials, or execution location in `instructions`; the selected Registry-owned
      *     Environment supplies target-specific access instructions when a Run is created.
      */
     post: operations["create_flow"];
@@ -94,10 +94,10 @@ export interface paths {
     get: operations["get_flow"];
     /**
      * Updates one persisted standalone or composite Flow after authorization for its owning System.
-     * @description Before authoring `skill`, list the authorized workspace's existing Flows. In an MCP client, call
+     * @description Before authoring `instructions`, list the authorized workspace's existing Flows. In an MCP client, call
      *     `registry__list_flows`; when a requested prerequisite (such as sign-in, email OTP, setup, or
      *     navigation) has an existing Flow, compose it with its exact `/flow-name` token rather than
-     *     replacing it with generic prose. A `/flow-name` string in `skill` calls the Flow named
+     *     replacing it with generic prose. A `/flow-name` string in `instructions` calls the Flow named
      *     `flow-name` in textual order before the next instruction. The reference is a Flow-composition
      *     token, not a URL; target-specific access instructions belong to the selected Registry-owned
      *     Environment.
@@ -998,8 +998,8 @@ export interface components {
       /**
        * @description Reusable, environment-agnostic instruction that defines a standalone Flow or composes named Flows.
        *
-       *     A `/flow-name` string in `skill` calls the Flow named `flow-name`; referenced Flows run in
-       *     textual order before the next instruction. Before authoring `skill`, list the authorized
+       *     A `/flow-name` string in `instructions` calls the Flow named `flow-name`; referenced Flows run in
+       *     textual order before the next instruction. Before authoring `instructions`, list the authorized
        *     workspace's existing Flows. In an MCP client, call `registry__list_flows`; when a requested
        *     prerequisite (such as sign-in, email OTP, setup, or navigation) has an existing Flow, compose
        *     it with its exact `/flow-name` token rather than replacing it with generic prose. For example,
@@ -1008,7 +1008,7 @@ export interface components {
        *     names, credentials, or execution location. The selected Registry-owned Environment supplies
        *     target-specific access instructions when a Run is created.
        */
-      skill: string;
+      instructions: string;
       /** @description Owning System id for this Flow. */
       system_id?: string | null;
     };
@@ -1204,8 +1204,8 @@ export interface components {
       /**
        * @description Reusable, environment-agnostic instruction that defines a standalone Flow or composes named Flows.
        *
-       *     A `/flow-name` string in `skill` calls the Flow named `flow-name`; referenced Flows run in
-       *     textual order before the next instruction. Before authoring `skill`, list the authorized
+       *     A `/flow-name` string in `instructions` calls the Flow named `flow-name`; referenced Flows run in
+       *     textual order before the next instruction. Before authoring `instructions`, list the authorized
        *     workspace's existing Flows. In an MCP client, call `registry__list_flows`; when a requested
        *     prerequisite (such as sign-in, email OTP, setup, or navigation) has an existing Flow, compose
        *     it with its exact `/flow-name` token rather than replacing it with generic prose. For example,
@@ -1214,7 +1214,7 @@ export interface components {
        *     names, credentials, or execution location. The selected Registry-owned Environment supplies
        *     target-specific access instructions when a Run is created.
        */
-      skill: string;
+      instructions: string;
       /** @description Owning System id. Product authorization is scoped to this shared System resource. */
       system_id?: string | null;
     };
@@ -1240,7 +1240,7 @@ export interface components {
       /** @description Existing Flows selected by the agent for composition. */
       selected_flows: components["schemas"]["McpFlowSelection"][];
       /** @description New Flow instructions and ordered slash references. */
-      skill: string;
+      instructions: string;
       /** @description System that owns the new Flow. */
       system_id: string;
     } & {
@@ -1563,8 +1563,8 @@ export interface components {
       /**
        * @description Reusable, environment-agnostic instruction that defines a standalone Flow or composes named Flows.
        *
-       *     A `/flow-name` string in `skill` calls the Flow named `flow-name`; referenced Flows run in
-       *     textual order before the next instruction. Before authoring `skill`, list the authorized
+       *     A `/flow-name` string in `instructions` calls the Flow named `flow-name`; referenced Flows run in
+       *     textual order before the next instruction. Before authoring `instructions`, list the authorized
        *     workspace's existing Flows. In an MCP client, call `registry__list_flows`; when a requested
        *     prerequisite (such as sign-in, email OTP, setup, or navigation) has an existing Flow, compose
        *     it with its exact `/flow-name` token rather than replacing it with generic prose. For example,
@@ -1573,7 +1573,7 @@ export interface components {
        *     credentials, or execution location. The selected Registry-owned Environment supplies
        *     target-specific access instructions when a Run is created.
        */
-      skill?: string | null;
+      instructions?: string | null;
     };
     /** @description Request for replacing the editable contents of a report template. */
     UpdateReportRequest: {
@@ -1670,8 +1670,8 @@ export interface components {
       mermaid_flowchart?: string | null;
       /** @description Holds the `name` value. */
       name: string;
-      /** @description Holds the `skill` value. */
-      skill: string;
+      /** @description Holds the `instructions` value. */
+      instructions: string;
     };
     /** @description One System and its portable children in a workspace transfer document. */
     WorkspaceExportSystem: {
@@ -1771,8 +1771,8 @@ export interface components {
       action: components["schemas"]["WorkspaceImportPlanAction"];
       /** @description Holds the `name` value. */
       name: string;
-      /** @description Holds the `skill` value. */
-      skill: string;
+      /** @description Holds the `instructions` value. */
+      instructions: string;
       /** @description Holds the `system` value. */
       system: string;
     };

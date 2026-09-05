@@ -5,7 +5,7 @@ export const FLOW_TRANSLATIONS = {
     "ui.flow.new": "New flow",
     "ui.flow.systemId": "System ID",
     "ui.flow.nameOptional": "Name (optional)",
-    "ui.flow.skill": "Skill",
+    "ui.flow.instructions": "Instructions",
     "ui.flow.reports": "Reports to check",
     "ui.flow.reportsHelp":
       "Reports are checks the agent performs during a flow.",
@@ -17,7 +17,7 @@ export const FLOW_TRANSLATIONS = {
     "ui.flow.diagramPreview": "Diagram preview",
     "ui.flow.diagramRendering": "Rendering diagram…",
     "ui.flow.diagramLabel": "Flowchart diagram",
-    "ui.flow.skillPlaceholder":
+    "ui.flow.instructionsPlaceholder":
       "Reusable Flow instruction. Type / to reference another Flow.",
     "ui.flow.creating": "Creating…",
     "ui.flow.create": "Create flow",
@@ -41,7 +41,7 @@ export const FLOW_TRANSLATIONS = {
     "ui.flow.new": "नया प्रवाह",
     "ui.flow.systemId": "सिस्टम आईडी",
     "ui.flow.nameOptional": "नाम: (वैकल्पिक)",
-    "ui.flow.skill": "कौशल",
+    "ui.flow.instructions": "निर्देश",
     "ui.flow.reports": "जांचने के लिए रिपोर्ट",
     "ui.flow.reportsHelp":
       "रिपोर्ट वे जांच हैं जो एजेंट फ्लो के दौरान करता है।",
@@ -53,7 +53,7 @@ export const FLOW_TRANSLATIONS = {
     "ui.flow.diagramPreview": "Diagram preview",
     "ui.flow.diagramRendering": "Rendering diagram…",
     "ui.flow.diagramLabel": "Flowchart diagram",
-    "ui.flow.skillPlaceholder":
+    "ui.flow.instructionsPlaceholder":
       "Reusable Flow instruction. Type / to reference another Flow.",
     "ui.flow.creating": "बनाया जा रहा है...",
     "ui.flow.create": "प्रवाह बनाएँ",
@@ -77,7 +77,7 @@ export const FLOW_TRANSLATIONS = {
     "ui.flow.new": "Nuevo flujo",
     "ui.flow.systemId": "ID del sistema",
     "ui.flow.nameOptional": "Nombre (opcional)",
-    "ui.flow.skill": "Habilidad",
+    "ui.flow.instructions": "Instrucciones",
     "ui.flow.reports": "Informes que comprobar",
     "ui.flow.reportsHelp":
       "Los informes son comprobaciones que el agente realiza durante un flujo.",
@@ -89,7 +89,7 @@ export const FLOW_TRANSLATIONS = {
     "ui.flow.diagramPreview": "Diagram preview",
     "ui.flow.diagramRendering": "Rendering diagram…",
     "ui.flow.diagramLabel": "Flowchart diagram",
-    "ui.flow.skillPlaceholder":
+    "ui.flow.instructionsPlaceholder":
       "Instrucción reutilizable. Escribe / para referenciar otro flujo.",
     "ui.flow.creating": "Creando…",
     "ui.flow.create": "Crear flujo",
@@ -113,7 +113,7 @@ export const FLOW_TRANSLATIONS = {
     "ui.flow.new": "זרימה חדשה",
     "ui.flow.systemId": "מזהה מערכת",
     "ui.flow.nameOptional": "שם (אופציונלי)",
-    "ui.flow.skill": "מיומנות",
+    "ui.flow.instructions": "הוראות",
     "ui.flow.reports": "דוחות לבדיקה",
     "ui.flow.reportsHelp": "דוחות הם בדיקות שהסוכן מבצע במהלך Flow.",
     "ui.flow.reportsPlaceholder": "בחירת דוחות",
@@ -124,7 +124,7 @@ export const FLOW_TRANSLATIONS = {
     "ui.flow.diagramPreview": "Diagram preview",
     "ui.flow.diagramRendering": "Rendering diagram…",
     "ui.flow.diagramLabel": "Flowchart diagram",
-    "ui.flow.skillPlaceholder":
+    "ui.flow.instructionsPlaceholder":
       "הנחיית Flow חוזרת. הקלידו / כדי להפנות ל-Flow אחר.",
     "ui.flow.creating": "יוצר…",
     "ui.flow.create": "יצירת זרימה",

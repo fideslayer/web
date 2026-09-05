@@ -11,11 +11,12 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const flows = [
+  // screenshot-policy: nonvisual-query-rewire
   {
     id: "flow-export",
     system_id: "Product web app",
     name: "Export review evidence",
-    skill: "Confirm exports",
+    instructions: "Confirm exports",
     mermaid_flowchart: "flowchart TD\nStart --> Complete",
     report_ids: [],
     created_at: "2026-08-01T00:00:00Z",

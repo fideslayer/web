@@ -9,11 +9,11 @@ type FlowEditorFieldsProps = {
   name: string;
   onChangeName: (name: string) => void;
   onChangeReportIds: (reportIds: string[]) => void;
-  onChangeSkill: (skill: string) => void;
+  onChangeInstructions: (instructions: string) => void;
   onRetryReports: () => void;
   reportIds: string[];
   reports: SystemReport[];
-  skill: string;
+  instructions: string;
 };
 
 export function FlowEditorFields({
@@ -22,11 +22,11 @@ export function FlowEditorFields({
   name,
   onChangeName,
   onChangeReportIds,
-  onChangeSkill,
+  onChangeInstructions,
   onRetryReports,
   reportIds,
   reports,
-  skill,
+  instructions,
 }: FlowEditorFieldsProps) {
   const { t } = useTranslation();
 
@@ -39,10 +39,10 @@ export function FlowEditorFields({
         value={name}
       />
       <TextInput
-        label={t("ui.flow.skill")}
-        onChange={(event) => onChangeSkill(event.currentTarget.value)}
+        label={t("ui.flow.instructions")}
+        onChange={(event) => onChangeInstructions(event.currentTarget.value)}
         required
-        value={skill}
+        value={instructions}
       />
       <FlowReportSelector
         isLoading={isLoadingReports}
