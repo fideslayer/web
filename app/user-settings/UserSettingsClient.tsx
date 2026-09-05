@@ -1,12 +1,14 @@
+"use client";
+
 import dynamic from "next/dynamic";
 
 const UserSettingsRoute = dynamic(
-  async () => import("../src/next/UserSettingsRoute"),
+  async () => import("../../src/next/UserSettingsRoute"),
   {
     ssr: false,
   },
 );
 
-export default function UserSettingsPageRoute() {
+export default function UserSettingsClient() {
   return <UserSettingsRoute />;
 }
