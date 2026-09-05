@@ -1,3 +1,5 @@
+"use client";
+
 import dynamic from "next/dynamic";
 
 const ReportDetailRoute = dynamic(
@@ -7,6 +9,6 @@ const ReportDetailRoute = dynamic(
   },
 );
 
-export default function WorkspaceReportDetailPageRoute() {
+export default function ReportDetailClient() {
   return <ReportDetailRoute />;
 }
