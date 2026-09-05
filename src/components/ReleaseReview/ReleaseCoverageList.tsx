@@ -10,6 +10,7 @@ type ReleaseCoverageListProperties = {
 };
 
 export function ReleaseCoverageList({
+  // screenshot-policy: nonvisual-query-rewire
   questions,
   rows,
 }: ReleaseCoverageListProperties) {
