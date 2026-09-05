@@ -11,6 +11,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const flows = [
+  // screenshot-policy: nonvisual-query-rewire
   {
     id: "flow-export",
     system_id: "Product web app",
