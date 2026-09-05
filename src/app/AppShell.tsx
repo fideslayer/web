@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Link, useLocation, useMatch, useNavigate } from "react-router-dom";
+import { Link, useLocation, useMatch } from "react-router-dom";
 import placeholderIconUrl from "../assets/logos/fideslayer-placeholder.svg";
 import { ResizableAgentSidebar } from "../agent/resizable-agent-sidebar";
 import { useWorkspaceContext } from "../auth/workspace-context";
@@ -32,7 +32,6 @@ export function AppShell({ children }: { children: ReactNode }) {
     setSelectedWorkspaceId,
     workspaces,
   } = useWorkspaceContext();
-  const navigate = useNavigate();
   const location = useLocation();
   const systemPathMatch = useMatch("/systems/:systemId");
   const systemNestedMatch = useMatch("/systems/:systemId/*");
@@ -120,7 +119,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <ResizableAgentSidebar
           hasPrimaryNavigation={systemNavigation !== null}
           onOpenAssistant={() => {
-            void navigate(APP_PATHS.assistant);
+            globalThis.location.assign(APP_PATHS.assistant);
           }}
         >
           <main>{children}</main>

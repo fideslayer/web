@@ -25,6 +25,7 @@ export function WorkspaceUrlSynchronizer() {
   const isAssistantRoute = location.pathname === "/assistant";
   const isStaticProductRoute =
     location.pathname === APP_PATHS.releaseReview ||
+    location.pathname === APP_PATHS.confidenceSpeedometer ||
     location.pathname === APP_PATHS.settings ||
     location.pathname.startsWith("/runs/") ||
     location.pathname.startsWith("/user-settings");
