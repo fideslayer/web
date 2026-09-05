@@ -46,6 +46,16 @@ test("Next.js route migration preserves the legacy fallback", () => {
   );
   assert.equal(
     existsSync(new URL("../pages/auth/callback.next.tsx", import.meta.url)),
+    false,
+  );
+  assert.equal(
+    existsSync(new URL("../app/auth/callback/page.next.tsx", import.meta.url)),
+    true,
+  );
+  assert.equal(
+    existsSync(
+      new URL("../app/auth/callback/AuthCallbackClient.tsx", import.meta.url),
+    ),
     true,
   );
   assert.equal(
@@ -941,14 +951,18 @@ test("Next.js route migration preserves the legacy fallback", () => {
 
   const callbackPage = read("app/callback/page.next.tsx");
   const callbackClient = read("app/callback/CallbackClient.tsx");
-  const authCallbackPage = read("pages/auth/callback.next.tsx");
+  const authCallbackPage = read("app/auth/callback/page.next.tsx");
+  const authCallbackClient = read("app/auth/callback/AuthCallbackClient.tsx");
   assert.match(callbackPage, /CallbackClient/);
   assert.match(callbackClient, /"use client"/);
   assert.match(callbackClient, /dynamic/);
   assert.match(callbackClient, /ssr:\s*false/);
   assert.match(callbackClient, /AuthCallbackRoute/);
-  assert.match(authCallbackPage, /ssr:\s*false/);
-  assert.match(authCallbackPage, /AuthCallbackRoute/);
+  assert.match(authCallbackPage, /AuthCallbackClient/);
+  assert.match(authCallbackClient, /"use client"/);
+  assert.match(authCallbackClient, /dynamic/);
+  assert.match(authCallbackClient, /ssr:\s*false/);
+  assert.match(authCallbackClient, /AuthCallbackRoute/);
 
   const assistantPage = read("app/assistant/page.next.tsx");
   assert.match(assistantPage, /AssistantClient/);
