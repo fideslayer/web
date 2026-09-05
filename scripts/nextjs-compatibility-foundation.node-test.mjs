@@ -77,6 +77,15 @@ test("Next.js route migration preserves the legacy fallback", () => {
     true,
   );
   assert.equal(
+    existsSync(
+      new URL(
+        "../app/user-settings/token-access/page.next.tsx",
+        import.meta.url,
+      ),
+    ),
+    true,
+  );
+  assert.equal(
     existsSync(new URL("../app/reports/page.next.tsx", import.meta.url)),
     true,
   );
@@ -93,6 +102,15 @@ test("Next.js route migration preserves the legacy fallback", () => {
   assert.equal(
     existsSync(
       new URL("../app/user-settings/UserSettingsClient.tsx", import.meta.url),
+    ),
+    true,
+  );
+  assert.equal(
+    existsSync(
+      new URL(
+        "../app/user-settings/token-access/TokenAccessClient.tsx",
+        import.meta.url,
+      ),
     ),
     true,
   );
@@ -332,7 +350,7 @@ test("Next.js route migration preserves the legacy fallback", () => {
     existsSync(
       new URL("../pages/user-settings/token-access.next.tsx", import.meta.url),
     ),
-    true,
+    false,
   );
 
   const packageJson = JSON.parse(read("package.json"));
@@ -802,9 +820,16 @@ test("Next.js route migration preserves the legacy fallback", () => {
   assert.match(userSettingsRoute, /<AuthenticatedLayout>/);
   assert.match(userSettingsRoute, /<UserSettingsPageRoute\s*\/>/);
 
-  const tokenAccessPage = read("pages/user-settings/token-access.next.tsx");
-  assert.match(tokenAccessPage, /ssr:\s*false/);
-  assert.match(tokenAccessPage, /TokenAccessRoute/);
+  const tokenAccessPage = read("app/user-settings/token-access/page.next.tsx");
+  assert.match(tokenAccessPage, /TokenAccessClient/);
+
+  const tokenAccessClient = read(
+    "app/user-settings/token-access/TokenAccessClient.tsx",
+  );
+  assert.match(tokenAccessClient, /"use client"/);
+  assert.match(tokenAccessClient, /dynamic/);
+  assert.match(tokenAccessClient, /ssr:\s*false/);
+  assert.match(tokenAccessClient, /TokenAccessRoute/);
 
   const tokenAccessRoute = read("src/next/TokenAccessRoute.tsx");
   assert.match(tokenAccessRoute, /<ClientProviders>/);
