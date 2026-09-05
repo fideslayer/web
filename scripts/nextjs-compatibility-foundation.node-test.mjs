@@ -307,6 +307,21 @@ test("Next.js route migration preserves the legacy fallback", () => {
     existsSync(
       new URL("../pages/[userId]/systems/new.next.tsx", import.meta.url),
     ),
+    false,
+  );
+  assert.equal(
+    existsSync(
+      new URL("../app/[userId]/systems/new/page.next.tsx", import.meta.url),
+    ),
+    true,
+  );
+  assert.equal(
+    existsSync(
+      new URL(
+        "../app/[userId]/systems/new/WorkspaceNewSystemClient.tsx",
+        import.meta.url,
+      ),
+    ),
     true,
   );
   assert.equal(
@@ -643,9 +658,15 @@ test("Next.js route migration preserves the legacy fallback", () => {
   );
   assert.match(newSystemFlowRoute, /<NewSystemFlowPage\s*\/>/);
 
-  const workspaceNewSystemPage = read("pages/[userId]/systems/new.next.tsx");
-  assert.match(workspaceNewSystemPage, /ssr:\s*false/);
-  assert.match(workspaceNewSystemPage, /NewSystemRoute/);
+  const workspaceNewSystemPage = read("app/[userId]/systems/new/page.next.tsx");
+  const workspaceNewSystemClient = read(
+    "app/[userId]/systems/new/WorkspaceNewSystemClient.tsx",
+  );
+  assert.match(workspaceNewSystemPage, /WorkspaceNewSystemClient/);
+  assert.match(workspaceNewSystemClient, /"use client"/);
+  assert.match(workspaceNewSystemClient, /dynamic/);
+  assert.match(workspaceNewSystemClient, /ssr:\s*false/);
+  assert.match(workspaceNewSystemClient, /NewSystemRoute/);
 
   const newSystemRoute = read("src/next/NewSystemRoute.tsx");
   assert.match(newSystemRoute, /<ClientProviders>/);
