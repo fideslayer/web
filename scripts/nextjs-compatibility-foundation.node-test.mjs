@@ -45,6 +45,10 @@ test("Next.js route migration preserves the legacy fallback", () => {
     true,
   );
   assert.equal(
+    existsSync(new URL("../app/settings/page.next.tsx", import.meta.url)),
+    true,
+  );
+  assert.equal(
     existsSync(new URL("../pages/release-review.next.tsx", import.meta.url)),
     true,
   );
@@ -76,6 +80,10 @@ test("Next.js route migration preserves the legacy fallback", () => {
     existsSync(
       new URL("../app/user-settings/UserSettingsClient.tsx", import.meta.url),
     ),
+    true,
+  );
+  assert.equal(
+    existsSync(new URL("../app/settings/SettingsClient.tsx", import.meta.url)),
     true,
   );
   assert.equal(
@@ -113,6 +121,10 @@ test("Next.js route migration preserves the legacy fallback", () => {
   );
   assert.equal(
     existsSync(new URL("../pages/user-settings.next.tsx", import.meta.url)),
+    false,
+  );
+  assert.equal(
+    existsSync(new URL("../pages/settings.next.tsx", import.meta.url)),
     false,
   );
   assert.equal(
@@ -175,10 +187,6 @@ test("Next.js route migration preserves the legacy fallback", () => {
   );
   assert.equal(
     existsSync(new URL("../pages/flows/[flowId].next.tsx", import.meta.url)),
-    true,
-  );
-  assert.equal(
-    existsSync(new URL("../pages/settings.next.tsx", import.meta.url)),
     true,
   );
   assert.equal(
@@ -527,9 +535,14 @@ test("Next.js route migration preserves the legacy fallback", () => {
   assert.match(flowRoute, /<AuthenticatedLayout>/);
   assert.match(flowRoute, /<FlowPage\s*\/>/);
 
-  const settingsPage = read("pages/settings.next.tsx");
-  assert.match(settingsPage, /ssr:\s*false/);
-  assert.match(settingsPage, /SettingsRoute/);
+  const settingsPage = read("app/settings/page.next.tsx");
+  assert.match(settingsPage, /SettingsClient/);
+
+  const settingsClient = read("app/settings/SettingsClient.tsx");
+  assert.match(settingsClient, /"use client"/);
+  assert.match(settingsClient, /dynamic/);
+  assert.match(settingsClient, /ssr:\s*false/);
+  assert.match(settingsClient, /SettingsRoute/);
 
   const settingsRoute = read("src/next/SettingsRoute.tsx");
   assert.match(settingsRoute, /<ClientProviders>/);
