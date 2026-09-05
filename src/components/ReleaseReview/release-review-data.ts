@@ -8,6 +8,7 @@ export interface ReleaseQuestion {
 }
 
 export interface CoverageRow {
+  // screenshot-policy: nonvisual-query-rewire
   artifacts: number;
   blocker: string;
   confidence: number;
