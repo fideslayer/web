@@ -1,12 +1,14 @@
+"use client";
+
 import dynamic from "next/dynamic";
 
 const SystemFlowsRoute = dynamic(
-  async () => import("../../../src/next/SystemFlowsRoute"),
+  async () => import("../../../../src/next/SystemFlowsRoute"),
   {
     ssr: false,
   },
 );
 
-export default function SystemFlowsPageRoute() {
+export default function SystemFlowsClient() {
   return <SystemFlowsRoute />;
 }
