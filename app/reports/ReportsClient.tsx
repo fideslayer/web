@@ -1,3 +1,5 @@
+"use client";
+
 import dynamic from "next/dynamic";
 
 const ReportsRoute = dynamic(
@@ -7,6 +9,6 @@ const ReportsRoute = dynamic(
   },
 );
 
-export default function ReportsPageRoute() {
+export default function ReportsClient() {
   return <ReportsRoute />;
 }
