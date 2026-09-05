@@ -112,6 +112,28 @@ const run = {
   trigger: "manual",
   environment_key: `preview-${longToken}`,
 };
+const historyFlow = {
+  ...flow,
+  id: "flow-history",
+  system_id: "checkout",
+  name: "Checkout history flow",
+  environments: {
+    checkout: {
+      initial_prompt: `Verify checkout ${longToken}`,
+      runtime: "kubernetes",
+      system_name: "checkout",
+    },
+  },
+};
+const historyRuns = Array.from({ length: 11 }, (_, index) => ({
+  ...run,
+  id: `history-run-${String(index + 1).padStart(2, "0")}-${longToken}`,
+  flow_id: historyFlow.id,
+  status: index === 10 ? "failed" : "done",
+  review_decision: index === 10 ? "block" : null,
+  created_at: `2026-01-${String(index + 1).padStart(2, "0")}T00:00:00.000Z`,
+  environment_key: "checkout",
+}));
 const evidence = {
   run,
   logs: [`log ${longToken}`],
@@ -327,7 +349,7 @@ try {
       path === "/api/v1/systems"
         ? []
         : path === "/api/v1/flows"
-          ? [flow]
+          ? [flow, historyFlow]
           : path === "/api/v1/reports"
             ? []
             : path === "/api/v1/workspaces/development/reports"
@@ -339,7 +361,7 @@ try {
                   : path === "/api/v1/token-attribute-profile"
                     ? tokenAttributeProfile
                     : path === "/api/v1/runs"
-                      ? [run]
+                      ? [run, ...historyRuns]
                       : path === "/api/v1/validations"
                         ? []
                         : path === "/api/v1/settings/environments"
@@ -360,6 +382,7 @@ try {
   const workspaceReportRoute = "/development/reports/report-long";
   const tokenAccessRoute = "/user-settings/token-access";
   const runDetailRoute = `/runs/${run.id}`;
+  const runHistoryRoute = "/systems/checkout/runs/history";
   const routes = [
     shellRoute,
     "/",
@@ -368,6 +391,7 @@ try {
     workspaceReportsRoute,
     workspaceReportRoute,
     runDetailRoute,
+    runHistoryRoute,
     "/settings",
     "/user-settings",
     tokenAccessRoute,
@@ -380,6 +404,11 @@ try {
     for (const route of routes) {
       await page.goto(`${baseUrl}${route}`, { waitUntil: "load" });
       await page.waitForTimeout(700);
+      if (route === shellRoute) {
+        await page
+          .getByRole("button", { name: "Open FidesLayer agent" })
+          .waitFor({ state: "visible", timeout: 10_000 });
+      }
       await removeFloatingElementsOutsideLayout(page);
       const metrics = await collectMobileOverflowMetrics(page);
       const screenshotName =
@@ -438,11 +467,20 @@ try {
       viewport,
       failures,
     );
+    await assertRunHistoryState(
+      page,
+      baseUrl,
+      runHistoryRoute,
+      viewport,
+      failures,
+    );
   }
   await page.setViewportSize(mobileViewports[0]);
   await page.goto(`${baseUrl}${shellRoute}`, { waitUntil: "load" });
   await page.getByRole("button", { name: "Open FidesLayer agent" }).click();
-  await page.waitForTimeout(300);
+  await page
+    .locator(".agent-assistant-page")
+    .waitFor({ state: "visible", timeout: 3_000 });
   const mobileAgentNavigation = await page.evaluate(() => ({
     route: location.pathname,
     assistantVisible: Boolean(
@@ -463,6 +501,9 @@ try {
   for (const viewport of headerViewports) {
     await page.setViewportSize(viewport);
     await page.goto(`${baseUrl}${shellRoute}`, { waitUntil: "load" });
+    await page
+      .locator(".top-navbar")
+      .waitFor({ state: "visible", timeout: 10_000 });
     await page.waitForTimeout(700);
     const headerMetrics = await collectHeaderMetrics(page);
     const navbarBounds = await page.locator(".top-navbar").boundingBox();
@@ -547,6 +588,92 @@ async function assertRunSetupSteps(page, baseUrl, route, viewport, failures) {
       metrics.overflowing.length
     )
       failures.push({ runSetup: { viewport, index, metrics } });
+  }
+}
+
+async function assertRunHistoryState(page, baseUrl, route, viewport, failures) {
+  await page.goto(`${baseUrl}${route}`, { waitUntil: "load" });
+  const heading = page.getByRole("heading", { name: "Run history" });
+  const pageTwo = page
+    .locator('[aria-label="Run history pages"]')
+    .locator("button, a")
+    .filter({ hasText: "2" })
+    .first();
+  const attentionOnly = page.getByRole("checkbox", {
+    name: "Show only Runs needing attention",
+  });
+  const clearFilters = page.getByRole("button", { name: "Clear filters" });
+  try {
+    await heading.waitFor({ state: "visible", timeout: 3_000 });
+    await page.getByRole("button", { name: "Download CSV" }).waitFor({
+      state: "visible",
+      timeout: 1_000,
+    });
+    await pageTwo.click();
+    await page.waitForTimeout(150);
+    const onPageTwo = new URL(page.url()).searchParams.get("page") === "2";
+    await attentionOnly.click();
+    await page.waitForURL((url) => url.searchParams.get("attention") === "1");
+    const attentionFilterApplied =
+      new URL(page.url()).searchParams.get("attention") === "1";
+    const attentionNotice = page.getByText(
+      "Showing Runs that need attention: blocked or failed.",
+    );
+    await attentionNotice.waitFor({ state: "visible", timeout: 3_000 });
+    const attentionNoticeVisible = await attentionNotice.isVisible();
+    await clearFilters.click();
+    await page.waitForTimeout(150);
+    await removeFloatingElementsOutsideLayout(page);
+    const metrics = await collectMobileOverflowMetrics(page);
+    const filtersReset = new URL(page.url()).search === "";
+    const resultsText = await page
+      .locator('[aria-live="polite"]')
+      .allTextContents();
+    console.log(
+      JSON.stringify({
+        runHistory: {
+          viewport,
+          metrics,
+          onPageTwo,
+          attentionFilterApplied,
+          attentionNoticeVisible,
+          filtersReset,
+          resultsText,
+        },
+      }),
+    );
+    if (
+      !onPageTwo ||
+      !attentionFilterApplied ||
+      !attentionNoticeVisible ||
+      !filtersReset ||
+      metrics.docScrollWidth > metrics.innerWidth + 1 ||
+      metrics.bodyScrollWidth > metrics.innerWidth + 1 ||
+      metrics.overflowing.length
+    ) {
+      failures.push({
+        runHistory: {
+          viewport,
+          metrics,
+          onPageTwo,
+          attentionFilterApplied,
+          attentionNoticeVisible,
+          filtersReset,
+          resultsText,
+        },
+      });
+    }
+  } catch (error) {
+    const alerts = await page.locator('[role="alert"]').allTextContents();
+    const mainText = await page.locator("main").innerText();
+    failures.push({
+      runHistory: {
+        viewport,
+        error: error instanceof Error ? error.message : String(error),
+        alerts,
+        mainText,
+      },
+    });
   }
 }
 
