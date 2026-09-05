@@ -96,6 +96,22 @@ test("Next.js route migration preserves the legacy fallback", () => {
     true,
   );
   assert.equal(
+    existsSync(new URL("../app/reports/new/page.next.tsx", import.meta.url)),
+    true,
+  );
+  assert.equal(
+    existsSync(
+      new URL("../app/[userId]/reports/new/page.next.tsx", import.meta.url),
+    ),
+    true,
+  );
+  assert.equal(
+    existsSync(
+      new URL("../app/reports/new/NewReportClient.tsx", import.meta.url),
+    ),
+    true,
+  );
+  assert.equal(
     existsSync(new URL("../app/reports/ReportsClient.tsx", import.meta.url)),
     true,
   );
@@ -182,7 +198,13 @@ test("Next.js route migration preserves the legacy fallback", () => {
 
   assert.equal(
     existsSync(new URL("../pages/reports/new.next.tsx", import.meta.url)),
-    true,
+    false,
+  );
+  assert.equal(
+    existsSync(
+      new URL("../pages/[userId]/reports/new.next.tsx", import.meta.url),
+    ),
+    false,
   );
   assert.equal(
     existsSync(
@@ -446,13 +468,17 @@ test("Next.js route migration preserves the legacy fallback", () => {
   assert.match(reportsRoute, /\/:workspaceName\/reports/);
   assert.match(reportsRoute, /<ReportsPage\s*\/>/);
 
-  const newReportPage = read("pages/reports/new.next.tsx");
-  assert.match(newReportPage, /ssr:\s*false/);
-  assert.match(newReportPage, /NewReportRoute/);
+  const newReportPage = read("app/reports/new/page.next.tsx");
+  assert.match(newReportPage, /NewReportClient/);
 
-  const workspaceNewReportPage = read("pages/[userId]/reports/new.next.tsx");
-  assert.match(workspaceNewReportPage, /ssr:\s*false/);
-  assert.match(workspaceNewReportPage, /NewReportRoute/);
+  const workspaceNewReportPage = read("app/[userId]/reports/new/page.next.tsx");
+  assert.match(workspaceNewReportPage, /NewReportClient/);
+
+  const newReportClient = read("app/reports/new/NewReportClient.tsx");
+  assert.match(newReportClient, /"use client"/);
+  assert.match(newReportClient, /dynamic/);
+  assert.match(newReportClient, /ssr:\s*false/);
+  assert.match(newReportClient, /NewReportRoute/);
 
   const newReportRoute = read("src/next/NewReportRoute.tsx");
   assert.match(newReportRoute, /<ClientProviders>/);
