@@ -467,6 +467,21 @@ test("Next.js route migration preserves the legacy fallback", () => {
     existsSync(
       new URL("../pages/[userId]/workspace/new.next.tsx", import.meta.url),
     ),
+    false,
+  );
+  assert.equal(
+    existsSync(
+      new URL("../app/[userId]/workspace/new/page.next.tsx", import.meta.url),
+    ),
+    true,
+  );
+  assert.equal(
+    existsSync(
+      new URL(
+        "../app/[userId]/workspace/new/NewWorkspaceClient.tsx",
+        import.meta.url,
+      ),
+    ),
     true,
   );
   assert.equal(
@@ -1002,9 +1017,15 @@ test("Next.js route migration preserves the legacy fallback", () => {
   assert.match(tokenAccessRoute, /<AuthenticatedLayout>/);
   assert.match(tokenAccessRoute, /<TokenAccessPage\s*\/>/);
 
-  const newWorkspacePage = read("pages/[userId]/workspace/new.next.tsx");
-  assert.match(newWorkspacePage, /ssr:\s*false/);
-  assert.match(newWorkspacePage, /NewWorkspaceRoute/);
+  const newWorkspacePage = read("app/[userId]/workspace/new/page.next.tsx");
+  const newWorkspaceClient = read(
+    "app/[userId]/workspace/new/NewWorkspaceClient.tsx",
+  );
+  assert.match(newWorkspacePage, /NewWorkspaceClient/);
+  assert.match(newWorkspaceClient, /"use client"/);
+  assert.match(newWorkspaceClient, /dynamic/);
+  assert.match(newWorkspaceClient, /ssr:\s*false/);
+  assert.match(newWorkspaceClient, /NewWorkspaceRoute/);
 
   const newWorkspaceRoute = read("src/next/NewWorkspaceRoute.tsx");
   assert.match(newWorkspaceRoute, /<ClientProviders>/);
