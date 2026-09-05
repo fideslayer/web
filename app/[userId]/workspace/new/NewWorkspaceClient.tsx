@@ -1,12 +1,14 @@
+"use client";
+
 import dynamic from "next/dynamic";
 
 const NewWorkspaceRoute = dynamic(
-  async () => import("../../../src/next/NewWorkspaceRoute"),
+  async () => import("../../../../src/next/NewWorkspaceRoute"),
   {
     ssr: false,
   },
 );
 
-export default function NewWorkspacePageRoute() {
+export default function NewWorkspaceClient() {
   return <NewWorkspaceRoute />;
 }
