@@ -30,6 +30,21 @@ test("Next.js route migration preserves the legacy fallback", () => {
     existsSync(
       new URL("../pages/oauth/mcp/authorize.next.tsx", import.meta.url),
     ),
+    false,
+  );
+  assert.equal(
+    existsSync(
+      new URL("../app/oauth/mcp/authorize/page.next.tsx", import.meta.url),
+    ),
+    true,
+  );
+  assert.equal(
+    existsSync(
+      new URL(
+        "../app/oauth/mcp/authorize/McpAuthorizationClient.tsx",
+        import.meta.url,
+      ),
+    ),
     true,
   );
   assert.equal(
@@ -930,9 +945,15 @@ test("Next.js route migration preserves the legacy fallback", () => {
   assert.match(newWorkspaceRoute, /<AuthenticatedLayout>/);
   assert.match(newWorkspaceRoute, /<NewWorkspacePage\s*\/>/);
 
-  const mcpAuthorizationPage = read("pages/oauth/mcp/authorize.next.tsx");
-  assert.match(mcpAuthorizationPage, /ssr:\s*false/);
-  assert.match(mcpAuthorizationPage, /McpAuthorizationRoute/);
+  const mcpAuthorizationPage = read("app/oauth/mcp/authorize/page.next.tsx");
+  const mcpAuthorizationClient = read(
+    "app/oauth/mcp/authorize/McpAuthorizationClient.tsx",
+  );
+  assert.match(mcpAuthorizationPage, /McpAuthorizationClient/);
+  assert.match(mcpAuthorizationClient, /"use client"/);
+  assert.match(mcpAuthorizationClient, /dynamic/);
+  assert.match(mcpAuthorizationClient, /ssr:\s*false/);
+  assert.match(mcpAuthorizationClient, /McpAuthorizationRoute/);
 
   const mcpAuthorizationRoute = read("src/next/McpAuthorizationRoute.tsx");
   assert.match(mcpAuthorizationRoute, /<ClientProviders>/);
