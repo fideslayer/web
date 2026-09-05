@@ -49,7 +49,7 @@ test("Next.js route migration preserves the legacy fallback", () => {
     true,
   );
   assert.equal(
-    existsSync(new URL("../pages/release-review.next.tsx", import.meta.url)),
+    existsSync(new URL("../app/release-review/page.next.tsx", import.meta.url)),
     true,
   );
   assert.equal(
@@ -101,6 +101,12 @@ test("Next.js route migration preserves the legacy fallback", () => {
     true,
   );
   assert.equal(
+    existsSync(
+      new URL("../app/release-review/ReleaseReviewClient.tsx", import.meta.url),
+    ),
+    true,
+  );
+  assert.equal(
     existsSync(new URL("../app/layout.tsx", import.meta.url)),
     false,
   );
@@ -139,6 +145,10 @@ test("Next.js route migration preserves the legacy fallback", () => {
   );
   assert.equal(
     existsSync(new URL("../pages/settings.next.tsx", import.meta.url)),
+    false,
+  );
+  assert.equal(
+    existsSync(new URL("../pages/release-review.next.tsx", import.meta.url)),
     false,
   );
   assert.equal(
@@ -874,9 +884,16 @@ test("Next.js route migration preserves the legacy fallback", () => {
   assert.match(onboardingRoute, /<AuthenticatedLayout>/);
   assert.match(onboardingRoute, /<OnboardingPage\s*\/>/);
 
-  const releaseReviewPage = read("pages/release-review.next.tsx");
-  assert.match(releaseReviewPage, /ssr:\s*false/);
-  assert.match(releaseReviewPage, /ReleaseReviewRoute/);
+  const releaseReviewPage = read("app/release-review/page.next.tsx");
+  assert.match(releaseReviewPage, /ReleaseReviewClient/);
+
+  const releaseReviewClient = read(
+    "app/release-review/ReleaseReviewClient.tsx",
+  );
+  assert.match(releaseReviewClient, /"use client"/);
+  assert.match(releaseReviewClient, /dynamic/);
+  assert.match(releaseReviewClient, /ssr:\s*false/);
+  assert.match(releaseReviewClient, /ReleaseReviewRoute/);
 
   const releaseReviewRoute = read("src/next/ReleaseReviewRoute.tsx");
   assert.match(releaseReviewRoute, /<ClientProviders>/);
