@@ -41,10 +41,6 @@ test("Next.js route migration preserves the legacy fallback", () => {
     true,
   );
   assert.equal(
-    existsSync(new URL("../pages/assistant.next.tsx", import.meta.url)),
-    true,
-  );
-  assert.equal(
     existsSync(new URL("../pages/onboarding.next.tsx", import.meta.url)),
     true,
   );
@@ -60,6 +56,10 @@ test("Next.js route migration preserves the legacy fallback", () => {
     existsSync(
       new URL("../app/confidence-speedometer/page.next.tsx", import.meta.url),
     ),
+    true,
+  );
+  assert.equal(
+    existsSync(new URL("../app/assistant/page.next.tsx", import.meta.url)),
     true,
   );
   assert.equal(
@@ -85,6 +85,10 @@ test("Next.js route migration preserves the legacy fallback", () => {
     existsSync(
       new URL("../pages/confidence-speedometer.next.tsx", import.meta.url),
     ),
+    false,
+  );
+  assert.equal(
+    existsSync(new URL("../pages/assistant.next.tsx", import.meta.url)),
     false,
   );
   assert.equal(
@@ -775,9 +779,13 @@ test("Next.js route migration preserves the legacy fallback", () => {
   assert.match(callbackPage, /AuthCallbackRoute/);
   assert.match(authCallbackPage, /AuthCallbackRoute/);
 
-  const assistantPage = read("pages/assistant.next.tsx");
-  assert.match(assistantPage, /ssr:\s*false/);
-  assert.match(assistantPage, /AssistantRoute/);
+  const assistantPage = read("app/assistant/page.next.tsx");
+  assert.match(assistantPage, /AssistantClient/);
+
+  const assistantClient = read("app/assistant/AssistantClient.tsx");
+  assert.match(assistantClient, /"use client"/);
+  assert.match(assistantClient, /ssr:\s*false/);
+  assert.match(assistantClient, /AssistantRoute/);
 
   const assistantRoute = read("src/next/AssistantRoute.tsx");
   assert.match(assistantRoute, /<ClientProviders>/);
