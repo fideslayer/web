@@ -424,12 +424,39 @@ test("Next.js route migration preserves the legacy fallback", () => {
         import.meta.url,
       ),
     ),
-    true,
+    false,
   );
   assert.equal(
     existsSync(
       new URL(
         "../pages/workspace/[workspaceName]/systems/[systemId]/runs/[runId].next.tsx",
+        import.meta.url,
+      ),
+    ),
+    false,
+  );
+  assert.equal(
+    existsSync(
+      new URL(
+        "../app/systems/[systemId]/runs/[runId]/page.next.tsx",
+        import.meta.url,
+      ),
+    ),
+    true,
+  );
+  assert.equal(
+    existsSync(
+      new URL(
+        "../app/workspace/[workspaceName]/systems/[systemId]/runs/[runId]/page.next.tsx",
+        import.meta.url,
+      ),
+    ),
+    true,
+  );
+  assert.equal(
+    existsSync(
+      new URL(
+        "../app/systems/[systemId]/runs/[runId]/SystemRunDetailClient.tsx",
         import.meta.url,
       ),
     ),
@@ -1014,16 +1041,22 @@ test("Next.js route migration preserves the legacy fallback", () => {
   assert.match(systemRunsRoute, /<SystemRunsPage\s*\/>/);
 
   const systemRunDetailPage = read(
-    "pages/systems/[systemId]/runs/[runId].next.tsx",
+    "app/systems/[systemId]/runs/[runId]/page.next.tsx",
   );
-  assert.match(systemRunDetailPage, /ssr:\s*false/);
-  assert.match(systemRunDetailPage, /SystemRunDetailRoute/);
+  assert.match(systemRunDetailPage, /SystemRunDetailClient/);
 
   const workspaceSystemRunDetailPage = read(
-    "pages/workspace/[workspaceName]/systems/[systemId]/runs/[runId].next.tsx",
+    "app/workspace/[workspaceName]/systems/[systemId]/runs/[runId]/page.next.tsx",
   );
-  assert.match(workspaceSystemRunDetailPage, /ssr:\s*false/);
-  assert.match(workspaceSystemRunDetailPage, /SystemRunDetailRoute/);
+  assert.match(workspaceSystemRunDetailPage, /SystemRunDetailClient/);
+
+  const systemRunDetailClient = read(
+    "app/systems/[systemId]/runs/[runId]/SystemRunDetailClient.tsx",
+  );
+  assert.match(systemRunDetailClient, /"use client"/);
+  assert.match(systemRunDetailClient, /dynamic/);
+  assert.match(systemRunDetailClient, /ssr:\s*false/);
+  assert.match(systemRunDetailClient, /SystemRunDetailRoute/);
 
   const systemRunDetailRoute = read("src/next/SystemRunDetailRoute.tsx");
   assert.match(systemRunDetailRoute, /<ClientProviders>/);
