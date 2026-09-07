@@ -424,6 +424,15 @@ test("Next.js route migration preserves the legacy fallback", () => {
         import.meta.url,
       ),
     ),
+    false,
+  );
+  assert.equal(
+    existsSync(
+      new URL(
+        "../app/systems/[systemId]/runs/[runId]/page.next.tsx",
+        import.meta.url,
+      ),
+    ),
     true,
   );
   assert.equal(
@@ -1041,10 +1050,9 @@ test("Next.js route migration preserves the legacy fallback", () => {
   assert.match(systemRunsRoute, /<SystemRunsPage\s*\/>/);
 
   const systemRunDetailPage = read(
-    "pages/systems/[systemId]/runs/[runId].next.tsx",
+    "app/systems/[systemId]/runs/[runId]/page.next.tsx",
   );
-  assert.match(systemRunDetailPage, /ssr:\s*false/);
-  assert.match(systemRunDetailPage, /SystemRunDetailRoute/);
+  assert.match(systemRunDetailPage, /SystemRunDetailClient/);
 
   const workspaceSystemRunDetailPage = read(
     "app/workspace/[workspaceName]/systems/[systemId]/runs/[runId]/page.next.tsx",
