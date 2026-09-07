@@ -495,6 +495,24 @@ test("Next.js route migration preserves the legacy fallback", () => {
     existsSync(
       new URL("../pages/systems/[systemId]/settings.next.tsx", import.meta.url),
     ),
+    false,
+  );
+  assert.equal(
+    existsSync(
+      new URL(
+        "../app/systems/[systemId]/settings/page.next.tsx",
+        import.meta.url,
+      ),
+    ),
+    true,
+  );
+  assert.equal(
+    existsSync(
+      new URL(
+        "../app/systems/[systemId]/settings/SystemSettingsClient.tsx",
+        import.meta.url,
+      ),
+    ),
     true,
   );
   assert.equal(
@@ -1047,9 +1065,18 @@ test("Next.js route migration preserves the legacy fallback", () => {
     /\/workspace\/:workspaceName\/systems\/:systemId\/runs\/history/,
   );
 
-  const systemSettingsPage = read("pages/systems/[systemId]/settings.next.tsx");
-  assert.match(systemSettingsPage, /ssr:\s*false/);
-  assert.match(systemSettingsPage, /SystemSettingsRoute/);
+  const systemSettingsPage = read(
+    "app/systems/[systemId]/settings/page.next.tsx",
+  );
+  assert.match(systemSettingsPage, /SystemSettingsClient/);
+
+  const systemSettingsClient = read(
+    "app/systems/[systemId]/settings/SystemSettingsClient.tsx",
+  );
+  assert.match(systemSettingsClient, /"use client"/);
+  assert.match(systemSettingsClient, /dynamic/);
+  assert.match(systemSettingsClient, /ssr:\s*false/);
+  assert.match(systemSettingsClient, /SystemSettingsRoute/);
 
   const workspaceSystemSettingsPage = read(
     "pages/workspace/[workspaceName]/systems/[systemId]/settings.next.tsx",
