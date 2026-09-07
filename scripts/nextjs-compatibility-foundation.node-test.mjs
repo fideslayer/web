@@ -123,6 +123,10 @@ test("Next.js route migration preserves the legacy fallback", () => {
     true,
   );
   assert.equal(
+    existsSync(new URL("../app/runs/[runId]/page.next.tsx", import.meta.url)),
+    true,
+  );
+  assert.equal(
     existsSync(new URL("../app/reports/page.next.tsx", import.meta.url)),
     true,
   );
@@ -773,6 +777,25 @@ test("Next.js route migration preserves the legacy fallback", () => {
   assert.match(newRunRoute, /\/runs\/new/);
   assert.match(newRunRoute, /\/:workspaceName\/runs\/new/);
   assert.match(newRunRoute, /<NewRunPage\s*\/>/);
+
+  const runDetailPage = read("app/runs/[runId]/page.next.tsx");
+  assert.match(runDetailPage, /RunDetailClient/);
+
+  const runDetailClient = read("app/runs/[runId]/RunDetailClient.tsx");
+  assert.match(runDetailClient, /"use client"/);
+  assert.match(runDetailClient, /dynamic/);
+  assert.match(runDetailClient, /ssr:\s*false/);
+  assert.match(runDetailClient, /RunDetailRoute/);
+
+  const runDetailRoute = read("src/next/RunDetailRoute.tsx");
+  assert.match(runDetailRoute, /<ClientProviders>/);
+  assert.match(runDetailRoute, /<AuthenticatedRoot>/);
+  assert.match(runDetailRoute, /<AuthenticatedRoute allowDevAuthBypass>/);
+  assert.match(runDetailRoute, /BrowserRouter/);
+  assert.match(runDetailRoute, /<AuthenticatedLayout>/);
+  assert.match(runDetailRoute, /<Routes>/);
+  assert.match(runDetailRoute, /\/runs\/:runId/);
+  assert.match(runDetailRoute, /<RunDetailPage\s*\/>/);
 
   const flowPage = read("pages/flows/[flowId].next.tsx");
   assert.match(flowPage, /ssr:\s*false/);
