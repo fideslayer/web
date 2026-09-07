@@ -1,12 +1,14 @@
+"use client";
+
 import dynamic from "next/dynamic";
 
 const SystemRunsRoute = dynamic(
-  async () => import("../../../src/next/SystemRunsRoute"),
+  async () => import("../../../../src/next/SystemRunsRoute"),
   {
     ssr: false,
   },
 );
 
-export default function SystemRunsPageRoute() {
+export default function SystemRunsClient() {
   return <SystemRunsRoute />;
 }

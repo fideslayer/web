@@ -375,12 +375,27 @@ test("Next.js route migration preserves the legacy fallback", () => {
     existsSync(
       new URL("../pages/systems/[systemId]/runs.next.tsx", import.meta.url),
     ),
-    true,
+    false,
   );
   assert.equal(
     existsSync(
       new URL(
         "../pages/workspace/[workspaceName]/systems/[systemId]/runs.next.tsx",
+        import.meta.url,
+      ),
+    ),
+    false,
+  );
+  assert.equal(
+    existsSync(
+      new URL("../app/systems/[systemId]/runs/page.next.tsx", import.meta.url),
+    ),
+    true,
+  );
+  assert.equal(
+    existsSync(
+      new URL(
+        "../app/workspace/[workspaceName]/systems/[systemId]/runs/page.next.tsx",
         import.meta.url,
       ),
     ),
@@ -851,15 +866,21 @@ test("Next.js route migration preserves the legacy fallback", () => {
   assert.match(systemRoute, /\/workspace\/:workspaceName\/systems\/:systemId/);
   assert.match(systemRoute, /<SystemPage\s*\/>/);
 
-  const systemRunsPage = read("pages/systems/[systemId]/runs.next.tsx");
-  assert.match(systemRunsPage, /ssr:\s*false/);
-  assert.match(systemRunsPage, /SystemRunsRoute/);
+  const systemRunsPage = read("app/systems/[systemId]/runs/page.next.tsx");
+  assert.match(systemRunsPage, /SystemRunsClient/);
 
   const workspaceSystemRunsPage = read(
-    "pages/workspace/[workspaceName]/systems/[systemId]/runs.next.tsx",
+    "app/workspace/[workspaceName]/systems/[systemId]/runs/page.next.tsx",
   );
-  assert.match(workspaceSystemRunsPage, /ssr:\s*false/);
-  assert.match(workspaceSystemRunsPage, /SystemRunsRoute/);
+  assert.match(workspaceSystemRunsPage, /SystemRunsClient/);
+
+  const systemRunsClient = read(
+    "app/systems/[systemId]/runs/SystemRunsClient.tsx",
+  );
+  assert.match(systemRunsClient, /"use client"/);
+  assert.match(systemRunsClient, /dynamic/);
+  assert.match(systemRunsClient, /ssr:\s*false/);
+  assert.match(systemRunsClient, /SystemRunsRoute/);
 
   const systemRunsRoute = read("src/next/SystemRunsRoute.tsx");
   assert.match(systemRunsRoute, /<ClientProviders>/);
