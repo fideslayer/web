@@ -1,12 +1,14 @@
+"use client";
+
 import dynamic from "next/dynamic";
 
 const SystemRunHistoryRoute = dynamic(
-  async () => import("../../../../../../src/next/SystemRunHistoryRoute"),
+  async () => import("../../../../../src/next/SystemRunHistoryRoute"),
   {
     ssr: false,
   },
 );
 
-export default function WorkspaceSystemRunHistoryPageRoute() {
+export default function SystemRunHistoryClient() {
   return <SystemRunHistoryRoute />;
 }

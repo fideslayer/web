@@ -480,7 +480,7 @@ test("Next.js route migration preserves the legacy fallback", () => {
         import.meta.url,
       ),
     ),
-    true,
+    false,
   );
   assert.equal(
     existsSync(
@@ -489,13 +489,16 @@ test("Next.js route migration preserves the legacy fallback", () => {
         import.meta.url,
       ),
     ),
-    true,
+    false,
   );
   assert.equal(
     existsSync(
-      new URL("../pages/systems/[systemId]/settings.next.tsx", import.meta.url),
+      new URL(
+        "../app/systems/[systemId]/runs/history/page.next.tsx",
+        import.meta.url,
+      ),
     ),
-    false,
+    true,
   );
   assert.equal(
     existsSync(
@@ -523,6 +526,24 @@ test("Next.js route migration preserves the legacy fallback", () => {
       ),
     ),
     false,
+  );
+  assert.equal(
+    existsSync(
+      new URL(
+        "../app/workspace/[workspaceName]/systems/[systemId]/runs/history/page.next.tsx",
+        import.meta.url,
+      ),
+    ),
+    true,
+  );
+  assert.equal(
+    existsSync(
+      new URL(
+        "../app/systems/[systemId]/runs/history/SystemRunHistoryClient.tsx",
+        import.meta.url,
+      ),
+    ),
+    true,
   );
   assert.equal(
     existsSync(
@@ -1038,16 +1059,22 @@ test("Next.js route migration preserves the legacy fallback", () => {
   assert.match(systemReportsRoute, /<SystemReportsPage\s*\/>/);
 
   const systemRunHistoryPage = read(
-    "pages/systems/[systemId]/runs/history.next.tsx",
+    "app/systems/[systemId]/runs/history/page.next.tsx",
   );
-  assert.match(systemRunHistoryPage, /ssr:\s*false/);
-  assert.match(systemRunHistoryPage, /SystemRunHistoryRoute/);
+  assert.match(systemRunHistoryPage, /SystemRunHistoryClient/);
 
   const workspaceSystemRunHistoryPage = read(
-    "pages/workspace/[workspaceName]/systems/[systemId]/runs/history.next.tsx",
+    "app/workspace/[workspaceName]/systems/[systemId]/runs/history/page.next.tsx",
   );
-  assert.match(workspaceSystemRunHistoryPage, /ssr:\s*false/);
-  assert.match(workspaceSystemRunHistoryPage, /SystemRunHistoryRoute/);
+  assert.match(workspaceSystemRunHistoryPage, /SystemRunHistoryClient/);
+
+  const systemRunHistoryClient = read(
+    "app/systems/[systemId]/runs/history/SystemRunHistoryClient.tsx",
+  );
+  assert.match(systemRunHistoryClient, /"use client"/);
+  assert.match(systemRunHistoryClient, /dynamic/);
+  assert.match(systemRunHistoryClient, /ssr:\s*false/);
+  assert.match(systemRunHistoryClient, /SystemRunHistoryRoute/);
 
   const systemRunHistoryRoute = read("src/next/SystemRunHistoryRoute.tsx");
   assert.match(systemRunHistoryRoute, /<ClientProviders>/);
