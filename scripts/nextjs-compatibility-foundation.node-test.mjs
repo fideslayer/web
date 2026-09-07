@@ -451,9 +451,45 @@ test("Next.js route migration preserves the legacy fallback", () => {
   );
   assert.equal(
     existsSync(
-      new URL("../pages/systems/[systemId]/reports.next.tsx", import.meta.url),
+      new URL(
+        "../app/systems/[systemId]/reports/page.next.tsx",
+        import.meta.url,
+      ),
     ),
     true,
+  );
+  assert.equal(
+    existsSync(
+      new URL(
+        "../app/workspace/[workspaceName]/systems/[systemId]/reports/page.next.tsx",
+        import.meta.url,
+      ),
+    ),
+    true,
+  );
+  assert.equal(
+    existsSync(
+      new URL(
+        "../app/systems/[systemId]/reports/SystemReportsClient.tsx",
+        import.meta.url,
+      ),
+    ),
+    true,
+  );
+  assert.equal(
+    existsSync(
+      new URL("../pages/systems/[systemId]/reports.next.tsx", import.meta.url),
+    ),
+    false,
+  );
+  assert.equal(
+    existsSync(
+      new URL(
+        "../pages/workspace/[workspaceName]/systems/[systemId]/reports.next.tsx",
+        import.meta.url,
+      ),
+    ),
+    false,
   );
   assert.equal(
     existsSync(
@@ -969,15 +1005,23 @@ test("Next.js route migration preserves the legacy fallback", () => {
   );
   assert.match(systemFlowsRoute, /<SystemFlowsPage\s*\/>/);
 
-  const systemReportsPage = read("pages/systems/[systemId]/reports.next.tsx");
-  assert.match(systemReportsPage, /ssr:\s*false/);
-  assert.match(systemReportsPage, /SystemReportsRoute/);
+  const systemReportsPage = read(
+    "app/systems/[systemId]/reports/page.next.tsx",
+  );
+  assert.match(systemReportsPage, /SystemReportsClient/);
 
   const workspaceSystemReportsPage = read(
-    "pages/workspace/[workspaceName]/systems/[systemId]/reports.next.tsx",
+    "app/workspace/[workspaceName]/systems/[systemId]/reports/page.next.tsx",
   );
-  assert.match(workspaceSystemReportsPage, /ssr:\s*false/);
-  assert.match(workspaceSystemReportsPage, /SystemReportsRoute/);
+  assert.match(workspaceSystemReportsPage, /SystemReportsClient/);
+
+  const systemReportsClient = read(
+    "app/systems/[systemId]/reports/SystemReportsClient.tsx",
+  );
+  assert.match(systemReportsClient, /"use client"/);
+  assert.match(systemReportsClient, /dynamic/);
+  assert.match(systemReportsClient, /ssr:\s*false/);
+  assert.match(systemReportsClient, /SystemReportsRoute/);
 
   const systemReportsRoute = read("src/next/SystemReportsRoute.tsx");
   assert.match(systemReportsRoute, /<ClientProviders>/);
