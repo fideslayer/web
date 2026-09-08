@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useCallback, type ReactNode } from "react";
 import { Link, useLocation, useMatch } from "react-router-dom";
 import placeholderIconUrl from "../assets/logos/fideslayer-placeholder.svg";
 import { ResizableAgentSidebar } from "../agent/resizable-agent-sidebar";
@@ -8,10 +8,11 @@ import {
   selectAgentNeedsAttention,
   selectAgentRuntimeAvailable,
 } from "../features/agent/agent-selectors";
+import { selectSystem } from "../features/system-navigation/system-navigation-slice";
 import { useTranslation } from "../i18n";
 import { NavbarBreadcrumbs } from "./NavbarBreadcrumbs";
 import { NavbarControls } from "./NavbarControls";
-import { useAppSelector } from "./hooks";
+import { useAppDispatch, useAppSelector } from "./hooks";
 import { APP_PATHS } from "./paths";
 import { useAppState } from "./state";
 import { SystemNavigation } from "./SystemNavigation";
@@ -19,13 +20,16 @@ import { systemNavigationPaths } from "./system-navigation-paths";
 import { workspaceSystemRouteMatch } from "./system-route-match";
 
 export function AppShell({ children }: { children: ReactNode }) {
-  const {
-    decideWorkspaceImport,
-    exportWorkspace,
-    planWorkspaceImport,
-    selectedSystemId,
-    setSelectedSystemId,
-  } = useAppState();
+  const { decideWorkspaceImport, exportWorkspace, planWorkspaceImport } =
+    useAppState();
+  const dispatch = useAppDispatch();
+  const selectedSystemId = useAppSelector(
+    (state) => state.systemNavigation.selectedSystemId,
+  );
+  const setSelectedSystemId = useCallback(
+    (systemId: string | null) => dispatch(selectSystem(systemId)),
+    [dispatch],
+  );
   const {
     isLoading: workspacesLoading,
     selectedWorkspaceId,

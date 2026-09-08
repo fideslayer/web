@@ -413,9 +413,14 @@ test("workspace home requires selecting a System before showing Flow and Run sur
     "sidebar should label Runs as active-System scoped",
   );
   assert.match(
-    state,
+    read("features/system-navigation/system-navigation-slice.ts"),
     /selectedSystemId/,
-    "app state should track the selected System context",
+    "client navigation state should track the selected System context",
+  );
+  assert.match(
+    state,
+    /systemSelectionCleared/,
+    "workspace changes should clear the client-selected System context",
   );
   assert.match(
     read("app/systems/[systemId]/router.tsx"),
