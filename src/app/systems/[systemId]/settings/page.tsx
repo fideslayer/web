@@ -14,20 +14,22 @@ import { EnvironmentSettings } from "../../../../components/SettingsPage/Environ
 import "../../../../components/SettingsPage/settings-page.css";
 import { SystemRunModelMap } from "../../../../components/SystemRunModel/SystemRunModelMap";
 import { useTranslation } from "../../../../i18n";
+import { selectSystem } from "../../../../features/system-navigation/system-navigation-slice";
+import { useAppDispatch } from "../../../hooks";
 import { APP_PATHS } from "../../../paths";
 import { workspaceIdForRoute } from "../../../route-workspace";
 import {
   useDeleteSystemMutation,
   useSystemQuery,
 } from "../../../queries/workspaceData";
-import { useAppState } from "../../../state";
+
 import { SystemAccessSettingsCard } from "./SystemAccessSettingsCard";
 import { SystemIdentitySettingsCard } from "./SystemIdentitySettingsCard";
 
 export function SystemSettingsPage() {
   const { t } = useTranslation();
   const { selectedWorkspaceId, workspaces } = useWorkspaceContext();
-  const { setSelectedSystemId } = useAppState();
+  const dispatch = useAppDispatch();
   const { systemId: encodedSystemId, workspaceName } = useParams();
   const systemId = decodeURIComponent(encodedSystemId ?? "");
   const workspaceId = workspaceIdForRoute({
@@ -57,7 +59,7 @@ export function SystemSettingsPage() {
     setError(null);
     try {
       await deleteSystem.mutateAsync(system.id);
-      setSelectedSystemId(null);
+      dispatch(selectSystem(null));
       closeConfirmation();
       window.location.replace(
         workspaceName

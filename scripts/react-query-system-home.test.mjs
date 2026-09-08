@@ -26,9 +26,10 @@ test("system home reads flow and run data from TanStack Query", () => {
   );
   assert.match(
     page,
-    /const \{ selectedSystemId, setSelectedSystemId \} = useAppState\(\);/,
-    "home should keep only client-owned selection state in app state",
+    /const selectedSystemId = useAppSelector\(/,
+    "home should keep client-owned selection state in Redux",
   );
+  assert.match(page, /state\.systemNavigation\.selectedSystemId/);
   assert.doesNotMatch(
     page,
     /\bstartRun,/,

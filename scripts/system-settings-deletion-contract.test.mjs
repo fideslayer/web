@@ -20,7 +20,7 @@ test("System Settings deletes only after an exact name confirmation", () => {
   );
   assert.match(page, /disabled=\{!canConfirmDeletion\}/);
   assert.match(page, /await deleteSystem\.mutateAsync\(system\.id\)/);
-  assert.match(page, /setSelectedSystemId\(null\);/);
+  assert.match(page, /dispatch\(selectSystem\(null\)\);/);
   assert.match(
     page,
     /window\.location\.replace\([\s\S]*workspaceName[\s\S]*APP_PATHS\.home/,

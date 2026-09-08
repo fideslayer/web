@@ -14,7 +14,8 @@ import {
   useStartRunMutation,
 } from "./queries/flowsAndRuns";
 import { useSystemsQuery } from "./queries/systems";
-import { useAppState } from "./state";
+import { useAppDispatch, useAppSelector } from "./hooks";
+import { selectSystem } from "../features/system-navigation/system-navigation-slice";
 import { useTranslation } from "../i18n";
 import "./onboarding.css";
 
@@ -26,7 +27,10 @@ export function HomePage() {
   const reportsQuery = useReportsQuery();
   const runsQuery = useRunsQuery();
   const startRunMutation = useStartRunMutation();
-  const { selectedSystemId, setSelectedSystemId } = useAppState();
+  const dispatch = useAppDispatch();
+  const selectedSystemId = useAppSelector(
+    (state) => state.systemNavigation.selectedSystemId,
+  );
   const systemsQuery = useSystemsQuery();
   const flows = flowsQuery.data ?? [];
   const runs = runsQuery.data ?? [];
@@ -78,7 +82,7 @@ export function HomePage() {
         ) : null}
         <SystemOverviewDashboard
           cards={systemCards}
-          onSelectSystem={setSelectedSystemId}
+          onSelectSystem={(systemId) => dispatch(selectSystem(systemId))}
         />
       </>
     );
