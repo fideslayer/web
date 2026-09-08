@@ -1,4 +1,4 @@
-import { Alert, Anchor, Button, Stack, Text, Title } from "@mantine/core";
+import { Anchor, Stack, Text, Title } from "@mantine/core";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { useMemo } from "react";
 import { useTranslation } from "../../../../../i18n";
@@ -9,17 +9,17 @@ import {
   serializeSystemRunHistoryFilters,
 } from "./historyFilterState";
 import { systemRunsPath } from "../runNavigation";
-import { RunHistoryEntries } from "./RunHistoryEntries";
-import { RunHistoryEmptyState } from "./RunHistoryEmptyState";
-import { RunHistoryFilters } from "./RunHistoryFilters";
-import { HistoryPager } from "./HistoryPager";
-import { RunHistoryResultControls } from "./RunHistoryResultControls";
 import { runHistoryPaginationState } from "./runHistoryPaginationState";
 import { systemFlowsForRunHistory } from "./systemFlowsForRunHistory";
-import { paginateRunHistory } from "./runHistoryPagination";
 import { useRunHistoryReturnTo } from "./use-run-history-return-to";
 import { useNewSystemFlowPathForRunHistory } from "./use-new-system-flow-path-for-run-history";
-import { AttentionRunHistoryNotice } from "./AttentionRunHistoryNotice";
+import { SystemRunHistoryContent } from "./SystemRunHistoryContent";
+import { SystemRunHistoryResourceState } from "./SystemRunHistoryResourceState";
+import {
+  systemRunHistoryResourceState,
+  unavailableSystemRunHistoryResources,
+} from "./system-run-history-resource-state";
+
 export function SystemRunHistoryPage() {
   const { systemId = "", workspaceName } = useParams();
   const returnTo = useRunHistoryReturnTo();
@@ -51,8 +51,14 @@ export function SystemRunHistoryPage() {
     decodedSystemId,
     workspaceName,
   );
-  const isLoading = flowsQuery.isLoading || runsQuery.isLoading;
-  const isError = flowsQuery.isError || runsQuery.isError;
+  const resourceState = systemRunHistoryResourceState({
+    flows: flowsQuery,
+    runs: runsQuery,
+  });
+  const unavailableResources = unavailableSystemRunHistoryResources({
+    flows: flowsQuery,
+    runs: runsQuery,
+  });
   return (
     <Stack
       component="section"
@@ -71,52 +77,35 @@ export function SystemRunHistoryPage() {
           {t("ui.system.backToRuns")}
         </Anchor>
       </Stack>
-      <RunHistoryFilters
-        environmentKeys={environmentKeys}
-        filters={filters}
-        flows={flows}
-        onChange={(update) =>
-          setSearchParameters(
-            serializeSystemRunHistoryFilters({ ...update(filters), page: 1 }),
-            {
-              replace: true,
-            },
-          )
-        }
-      />
-      <AttentionRunHistoryNotice attentionOnly={filters.attentionOnly} />
-      {isLoading ? (
-        <Text aria-live="polite" c="dimmed">
-          {t("ui.system.runHistoryLoading")}
-        </Text>
-      ) : null}
-      {isError ? (
-        <Alert
-          color="red"
-          role="alert"
-          title={t("ui.system.runHistoryLoadFailed")}
-        >
-          <Button
-            loading={flowsQuery.isFetching || runsQuery.isFetching}
-            onClick={() => {
-              void Promise.all([flowsQuery.refetch(), runsQuery.refetch()]);
-            }}
-            variant="light"
-          >
-            {t("ui.system.runHistoryRetry")}
-          </Button>
-        </Alert>
-      ) : null}
-      {!isLoading && !isError ? (
-        <RunHistoryResultControls
-          flows={flows}
-          page={page}
-          pageCount={pageCount}
-          runs={runs}
+      {resourceState !== "ready" ? (
+        <SystemRunHistoryResourceState
+          isRetrying={flowsQuery.isFetching || runsQuery.isFetching}
+          onRetry={() => {
+            void Promise.all(
+              unavailableResources.map((resource) =>
+                resource === "flows"
+                  ? flowsQuery.refetch()
+                  : runsQuery.refetch(),
+              ),
+            );
+          }}
+          state={resourceState}
+          unavailableResources={unavailableResources}
         />
       ) : null}
-      {!isLoading && !isError && runs.length > 0 ? (
-        <HistoryPager
+      {resourceState === "ready" ? (
+        <SystemRunHistoryContent
+          environmentKeys={environmentKeys}
+          filters={filters}
+          flows={flows}
+          newFlowPath={newFlowPath}
+          onClearFilters={() => setSearchParameters({}, { replace: true })}
+          onFiltersChange={(update) =>
+            setSearchParameters(
+              serializeSystemRunHistoryFilters({ ...update(filters), page: 1 }),
+              { replace: true },
+            )
+          }
           onPageChange={(nextPage) =>
             setSearchParameters(
               serializeSystemRunHistoryFilters({ ...filters, page: nextPage }),
@@ -125,24 +114,12 @@ export function SystemRunHistoryPage() {
           }
           page={page}
           pageCount={pageCount}
-        />
-      ) : null}
-      {!isLoading && !isError ? (
-        <RunHistoryEntries
-          flows={flows}
-          runs={paginateRunHistory(runs, page)}
           returnTo={returnTo}
-          systemId={decodedSystemId}
-          workspaceName={workspaceName}
-        />
-      ) : null}
-      {!isLoading && !isError && runs.length === 0 ? (
-        <RunHistoryEmptyState
-          hasFlows={flows.length > 0}
-          hasRecordedRuns={systemRuns.length > 0}
-          newFlowPath={newFlowPath}
-          onClearFilters={() => setSearchParameters({}, { replace: true })}
+          runs={runs}
           runsPath={runsPath}
+          systemId={decodedSystemId}
+          systemRuns={systemRuns}
+          workspaceName={workspaceName}
         />
       ) : null}
     </Stack>
