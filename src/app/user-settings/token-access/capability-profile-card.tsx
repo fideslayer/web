@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { TokenAttributeProfile } from "../../../api";
 import { useTranslation } from "../../../i18n";
+import { CapabilityRequestSummary } from "./CapabilityRequestSummary";
 
 const READ_CAPABILITY = "read";
 const WRITE_CAPABILITY = "write";
@@ -109,6 +110,9 @@ export function CapabilityProfileCard({
           <p id="token-access-confirmation-description">
             {t("ui.tokenAccess.confirmDescription")}
           </p>
+          <CapabilityRequestSummary
+            requestedCapabilities={requestedCapabilities}
+          />
           <div className="settings-actions">
             <button
               className="secondary-button"
