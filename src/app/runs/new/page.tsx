@@ -1,19 +1,29 @@
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { Alert, Button, Group, Loader, Stack, Text } from "@mantine/core";
 import { RunSetupPage } from "../../../components/RunSetupPage";
 import { useFlowsQuery, useReportsQuery } from "../../queries/flowsAndRuns";
 import { useTranslation } from "../../../i18n";
 
 import { runCreationHandoffPath } from "./run-creation-handoff";
 import { runSetupSelectionFromSearchParameters } from "./runSetupSelection";
+import {
+  runSetupResourceState,
+  unavailableRunSetupResources,
+} from "./run-setup-resource-state";
+import { RunSetupResourceState } from "./RunSetupResourceState";
 
 export function NewRunPage() {
   const flowsQuery = useFlowsQuery();
   const reportsQuery = useReportsQuery();
   const flows = flowsQuery.data ?? [];
   const reports = reportsQuery.data ?? [];
-  const isLoading = flowsQuery.isPending || reportsQuery.isPending;
-  const isError = flowsQuery.isError || reportsQuery.isError;
+  const resourceState = runSetupResourceState({
+    flows: flowsQuery,
+    reports: reportsQuery,
+  });
+  const unavailableResources = unavailableRunSetupResources({
+    flows: flowsQuery,
+    reports: reportsQuery,
+  });
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { workspaceName } = useParams();
@@ -31,32 +41,22 @@ export function NewRunPage() {
         <h2>{t("ui.newRun.title")}</h2>
         <p className="muted">{t("ui.newRun.description")}</p>
       </div>
-      {isLoading ? (
-        <Group aria-live="polite" gap="xs">
-          <Loader size="sm" />
-          <Text c="dimmed">{t("ui.newRun.loading")}</Text>
-        </Group>
-      ) : null}
-      {isError ? (
-        <Alert color="red" role="alert" title={t("ui.newRun.loadFailed")}>
-          <Stack align="flex-start" gap="xs">
-            <Text>{t("ui.newRun.loadFailedDescription")}</Text>
-            <Button
-              loading={flowsQuery.isFetching || reportsQuery.isFetching}
-              onClick={() => {
-                void Promise.all([
-                  flowsQuery.refetch(),
-                  reportsQuery.refetch(),
-                ]);
-              }}
-              variant="light"
-            >
-              {t("ui.newRun.retry")}
-            </Button>
-          </Stack>
-        </Alert>
-      ) : null}
-      {!isLoading && !isError ? (
+      {resourceState !== "ready" ? (
+        <RunSetupResourceState
+          isRetrying={flowsQuery.isFetching || reportsQuery.isFetching}
+          onRetry={() => {
+            void Promise.all(
+              unavailableResources.map((resource) =>
+                resource === "flows"
+                  ? flowsQuery.refetch()
+                  : reportsQuery.refetch(),
+              ),
+            );
+          }}
+          state={resourceState}
+          unavailableResources={unavailableResources}
+        />
+      ) : (
         <RunSetupPage
           key={`${selection.systemId ?? ""}:${selection.flowIds.join(",")}:${selection.reportIds.join(",")}`}
           existingFlows={selection.availableFlows}
@@ -72,7 +72,7 @@ export function NewRunPage() {
             );
           }}
         />
-      ) : null}
+      )}
     </section>
   );
 }
