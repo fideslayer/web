@@ -17,6 +17,7 @@ import type { ReviewTranslationKey } from "./additional/review.translation";
 import type { ReportTranslationKey } from "./additional/report.translation";
 import type { ModelTranslationKey } from "./additional/model.translation";
 import type { TokenAccessTranslationKey } from "./additional/token-access.translation";
+import type { TokenAccessReviewTranslationKey } from "./additional/token-access-review.translation";
 import type { RunHistoryTranslationKey } from "./additional/run-history.translation";
 import type { WorkspaceImportTranslationKey } from "./workspace-import.translation";
 
@@ -40,5 +41,6 @@ export type AdditionalTranslationKey =
   | ReportTranslationKey
   | ModelTranslationKey
   | TokenAccessTranslationKey
+  | TokenAccessReviewTranslationKey
   | WorkspaceImportTranslationKey
   | RunHistoryTranslationKey;
