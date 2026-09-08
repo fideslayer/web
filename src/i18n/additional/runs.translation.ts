@@ -1,6 +1,7 @@
 // cspell:disable
 
 import { RUN_HISTORY_TRANSLATIONS } from "./run-history.translation";
+import { SYSTEM_RUN_HISTORY_RESOURCE_STATE_TRANSLATIONS } from "./system-run-history-resource-state.translation";
 import { SYSTEM_RUNS_RESOURCE_STATE_TRANSLATIONS } from "./system-runs-resource-state.translation";
 
 export const RUNS_TRANSLATIONS = {
@@ -36,6 +37,7 @@ export const RUNS_TRANSLATIONS = {
     "ui.system.newestFirst": "Newest first",
     "ui.system.oldestFirst": "Oldest first",
     "ui.system.noRuns": "No Runs match these filters.",
+    ...SYSTEM_RUN_HISTORY_RESOURCE_STATE_TRANSLATIONS.en,
     ...RUN_HISTORY_TRANSLATIONS.en,
   },
   hi: {
@@ -70,6 +72,7 @@ export const RUNS_TRANSLATIONS = {
     "ui.system.newestFirst": "नवीनतम पहले",
     "ui.system.oldestFirst": "सबसे पुराना पहले",
     "ui.system.noRuns": "इन फ़िल्टरों से कोई रन मेल नहीं खाता।",
+    ...SYSTEM_RUN_HISTORY_RESOURCE_STATE_TRANSLATIONS.hi,
     ...RUN_HISTORY_TRANSLATIONS.hi,
   },
   es: {
@@ -104,6 +107,7 @@ export const RUNS_TRANSLATIONS = {
     "ui.system.newestFirst": "Más reciente primero",
     "ui.system.oldestFirst": "Más antiguo primero",
     "ui.system.noRuns": "Ninguna ejecución coincide con estos filtros.",
+    ...SYSTEM_RUN_HISTORY_RESOURCE_STATE_TRANSLATIONS.es,
     ...RUN_HISTORY_TRANSLATIONS.es,
   },
   he: {
@@ -138,6 +142,7 @@ export const RUNS_TRANSLATIONS = {
     "ui.system.newestFirst": "החדש ביותר ראשון",
     "ui.system.oldestFirst": "הישן ביותר ראשון",
     "ui.system.noRuns": "אין הרצות התואמות את המסננים האלה.",
+    ...SYSTEM_RUN_HISTORY_RESOURCE_STATE_TRANSLATIONS.he,
     ...RUN_HISTORY_TRANSLATIONS.he,
   },
 } as const;
