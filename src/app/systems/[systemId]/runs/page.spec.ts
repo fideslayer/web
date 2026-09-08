@@ -2,22 +2,21 @@ import { readFile } from "node:fs/promises";
 import { describe, expect, it } from "vitest";
 
 describe("SystemRunsPage resource states", () => {
-  it("keeps coverage actions unavailable until the persisted flows and Runs load", async () => {
+  it("keeps coverage actions unavailable until the persisted resources load", async () => {
     const page = await readFile(new URL("page.tsx", import.meta.url), "utf8");
 
-    expect(page).toContain("flowsQuery.isPending || runsQuery.isPending");
-    expect(page).toContain("<Loader");
-    expect(page).toContain("!isLoading && !isError ? (");
+    expect(page).toContain("systemRunsResourceState({");
+    expect(page).toContain("unavailableSystemRunsResources({");
+    expect(page).toContain("<SystemRunsResourceState");
+    expect(page).toContain('resourceState !== "ready"');
   });
 
-  it("retries both persisted resources after a recoverable load failure", async () => {
+  it("retries only unavailable persisted resources after a recoverable failure", async () => {
     const page = await readFile(new URL("page.tsx", import.meta.url), "utf8");
 
-    expect(page).toContain('role="alert"');
-    expect(page).toContain(
-      "Promise.all([flowsQuery.refetch(), runsQuery.refetch()])",
-    );
-    expect(page).toContain('t("ui.system.runsRetry")');
+    expect(page).toContain("unavailableResources.map((resource) =>");
+    expect(page).toContain('resource === "flows"');
+    expect(page).toContain('resourceState !== "ready"');
   });
 
   it("preserves the workspace URL after starting a Run", async () => {
