@@ -1,5 +1,4 @@
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { Alert, Button, Group, Loader, Stack, Text } from "@mantine/core";
 import { ChangeCoverageBoard } from "../../../../components/ChangeCoverageBoard";
 import { useWorkspaceContext } from "../../../../auth/workspace-context";
 import { useTranslation } from "../../../../i18n";
@@ -12,6 +11,11 @@ import {
 } from "../../../queries/flowsAndRuns";
 import { systemFlowPath, systemRunDetailPath } from "./runNavigation";
 import { SystemRunFlowCreationAction } from "./SystemRunFlowCreationAction";
+import {
+  systemRunsResourceState,
+  unavailableSystemRunsResources,
+} from "./system-runs-resource-state";
+import { SystemRunsResourceState } from "./SystemRunsResourceState";
 
 export function SystemRunsPage() {
   const { systemId = "", workspaceName } = useParams();
@@ -27,8 +31,14 @@ export function SystemRunsPage() {
   );
   const flowIds = new Set(flows.map((flow) => flow.id));
   const runs = (runsQuery.data ?? []).filter((run) => flowIds.has(run.flow_id));
-  const isLoading = flowsQuery.isPending || runsQuery.isPending;
-  const isError = flowsQuery.isError || runsQuery.isError;
+  const resourceState = systemRunsResourceState({
+    flows: flowsQuery,
+    runs: runsQuery,
+  });
+  const unavailableResources = unavailableSystemRunsResources({
+    flows: flowsQuery,
+    runs: runsQuery,
+  });
   const workspaceId = workspaceIdForRoute({
     selectedWorkspaceId,
     workspaceName,
@@ -51,29 +61,22 @@ export function SystemRunsPage() {
           {t("ui.system.runHistory")}
         </Link>
       </div>
-      {isLoading ? (
-        <Group aria-live="polite" gap="xs">
-          <Loader size="sm" />
-          <Text c="dimmed">{t("ui.system.runsLoading")}</Text>
-        </Group>
-      ) : null}
-      {isError ? (
-        <Alert color="red" role="alert" title={t("ui.system.runsLoadFailed")}>
-          <Stack align="flex-start" gap="xs">
-            <Text>{t("ui.system.runsLoadFailedDescription")}</Text>
-            <Button
-              loading={flowsQuery.isFetching || runsQuery.isFetching}
-              onClick={() => {
-                void Promise.all([flowsQuery.refetch(), runsQuery.refetch()]);
-              }}
-              variant="light"
-            >
-              {t("ui.system.runsRetry")}
-            </Button>
-          </Stack>
-        </Alert>
-      ) : null}
-      {!isLoading && !isError ? (
+      {resourceState !== "ready" ? (
+        <SystemRunsResourceState
+          isRetrying={flowsQuery.isFetching || runsQuery.isFetching}
+          onRetry={() => {
+            void Promise.all(
+              unavailableResources.map((resource) =>
+                resource === "flows"
+                  ? flowsQuery.refetch()
+                  : runsQuery.refetch(),
+              ),
+            );
+          }}
+          state={resourceState}
+          unavailableResources={unavailableResources}
+        />
+      ) : (
         <ChangeCoverageBoard
           flows={flows}
           flowPath={(flowId) => systemFlowPath(workspaceName, flowId)}
@@ -93,7 +96,7 @@ export function SystemRunsPage() {
             );
           }}
         />
-      ) : null}
+      )}
     </section>
   );
 }
