@@ -21,6 +21,7 @@ import { SYSTEM_TRANSLATIONS } from "./additional/system.translation";
 import { SYSTEMS_OVERVIEW_TRANSLATIONS } from "./additional/systems-overview.translation";
 import { TOKEN_ACCESS_TRANSLATIONS } from "./additional/token-access.translation";
 import { TOKEN_ACCESS_REVIEW_TRANSLATIONS } from "./additional/token-access-review.translation";
+import { REPORT_VERSION_HISTORY_TRANSLATIONS } from "./additional/report-version-history.translation";
 import type { AdditionalTranslationKey } from "./additional-translation-keys";
 import { WORKSPACE_IMPORT_TRANSLATIONS } from "./workspace-import.translation";
 
@@ -48,6 +49,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...MODEL_TRANSLATIONS.en,
     ...TOKEN_ACCESS_TRANSLATIONS.en,
     ...TOKEN_ACCESS_REVIEW_TRANSLATIONS.en,
+    ...REPORT_VERSION_HISTORY_TRANSLATIONS.en,
     ...WORKSPACE_IMPORT_TRANSLATIONS.en,
     ...RUN_HISTORY_TRANSLATIONS.en,
   },
@@ -72,6 +74,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...MODEL_TRANSLATIONS.es,
     ...TOKEN_ACCESS_TRANSLATIONS.es,
     ...TOKEN_ACCESS_REVIEW_TRANSLATIONS.es,
+    ...REPORT_VERSION_HISTORY_TRANSLATIONS.es,
     ...WORKSPACE_IMPORT_TRANSLATIONS.es,
     ...RUN_HISTORY_TRANSLATIONS.es,
   },
@@ -96,6 +99,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...MODEL_TRANSLATIONS.hi,
     ...TOKEN_ACCESS_TRANSLATIONS.hi,
     ...TOKEN_ACCESS_REVIEW_TRANSLATIONS.hi,
+    ...REPORT_VERSION_HISTORY_TRANSLATIONS.hi,
     ...WORKSPACE_IMPORT_TRANSLATIONS.hi,
     ...RUN_HISTORY_TRANSLATIONS.hi,
   },
@@ -120,6 +124,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...MODEL_TRANSLATIONS.he,
     ...TOKEN_ACCESS_TRANSLATIONS.he,
     ...TOKEN_ACCESS_REVIEW_TRANSLATIONS.he,
+    ...REPORT_VERSION_HISTORY_TRANSLATIONS.he,
     ...WORKSPACE_IMPORT_TRANSLATIONS.he,
     ...RUN_HISTORY_TRANSLATIONS.he,
   },
