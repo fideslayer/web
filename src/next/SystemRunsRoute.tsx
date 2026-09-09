@@ -21,6 +21,10 @@ export default function SystemRunsRoute() {
                   element={<SystemRunsPage />}
                   path="/workspace/:workspaceName/systems/:systemId/runs"
                 />
+                <Route
+                  element={<SystemRunsPage />}
+                  path="/workspaces/:workspaceId/systems/:systemId/runs"
+                />
               </Routes>
             </AuthenticatedLayout>
           </BrowserRouter>
