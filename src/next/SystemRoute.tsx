@@ -18,6 +18,10 @@ export default function SystemRoute() {
                   element={<SystemPage />}
                   path="/workspace/:workspaceName/systems/:systemId"
                 />
+                <Route
+                  element={<SystemPage />}
+                  path="/workspaces/:workspaceId/systems/:systemId"
+                />
               </Routes>
             </AuthenticatedLayout>
           </BrowserRouter>
