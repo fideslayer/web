@@ -116,9 +116,11 @@ export function FlowForm({
           onChange={(value) => setSystemId(value ?? "")}
         />
         <FlowReportSelector
-          isLoading={systemReportsQuery.isLoading}
+          isLoading={systemReportsQuery.isPending}
+          isUnavailable={systemReportsQuery.isError}
           reportIds={reportIds}
           reports={systemReportsQuery.data ?? []}
+          onRetry={() => void systemReportsQuery.refetch()}
           onChange={setReportIds}
         />
         {systemRecords.length === 0 ? (
