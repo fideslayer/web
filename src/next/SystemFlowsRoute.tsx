@@ -21,6 +21,10 @@ export default function SystemFlowsRoute() {
                   element={<SystemFlowsPage />}
                   path="/workspace/:workspaceName/systems/:systemId/flows"
                 />
+                <Route
+                  element={<SystemFlowsPage />}
+                  path="/workspaces/:workspaceId/systems/:systemId/flows"
+                />
               </Routes>
             </AuthenticatedLayout>
           </BrowserRouter>
