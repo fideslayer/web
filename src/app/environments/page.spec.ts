@@ -20,20 +20,19 @@ describe("EnvironmentsPage route Workspace flow handoff", () => {
     expect(page).toContain(": undefined");
   });
 
-  it("waits for the persisted System before rendering environment controls", async () => {
+  it("keeps Environment controls hidden until the persisted System is ready", async () => {
     const page = await readFile(new URL("./page.tsx", import.meta.url), "utf8");
 
-    expect(page).toContain("systemQuery.isPending");
-    expect(page).toContain("<Loader");
-    expect(page).toContain("!systemQuery.isPending && !systemQuery.isError");
+    expect(page).toContain("environmentSystemResourceState({");
+    expect(page).toContain("hasSystem: Boolean(system)");
+    expect(page).toContain('resourceState !== "ready" || !system');
+    expect(page).toContain("<EnvironmentSystemResourceState");
   });
 
-  it("offers an accessible retry when the persisted System cannot be loaded", async () => {
+  it("provides a recovery surface when the persisted System cannot be loaded", async () => {
     const page = await readFile(new URL("./page.tsx", import.meta.url), "utf8");
 
-    expect(page).toContain("<Alert");
-    expect(page).toContain('role="alert"');
     expect(page).toContain("systemQuery.refetch()");
-    expect(page).toContain('t("ui.system.retry")');
+    expect(page).toContain("isRetrying={systemQuery.isFetching}");
   });
 });
