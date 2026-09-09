@@ -21,6 +21,10 @@ export default function SystemRunHistoryRoute() {
                   element={<SystemRunHistoryPage />}
                   path="/workspace/:workspaceName/systems/:systemId/runs/history"
                 />
+                <Route
+                  element={<SystemRunHistoryPage />}
+                  path="/workspaces/:workspaceId/systems/:systemId/runs/history"
+                />
               </Routes>
             </AuthenticatedLayout>
           </BrowserRouter>
