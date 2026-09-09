@@ -21,6 +21,10 @@ export default function SystemReportsRoute() {
                   element={<SystemReportsPage />}
                   path="/workspace/:workspaceName/systems/:systemId/reports"
                 />
+                <Route
+                  element={<SystemReportsPage />}
+                  path="/workspaces/:workspaceId/systems/:systemId/reports"
+                />
               </Routes>
             </AuthenticatedLayout>
           </BrowserRouter>
