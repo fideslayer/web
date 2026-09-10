@@ -32,16 +32,22 @@ import {
 
 export function SystemFlowsPage() {
   const { t } = useTranslation();
-  const { systemId: encodedSystemId = "", workspaceName } = useParams();
+  const {
+    systemId: encodedSystemId = "",
+    workspaceId: routeWorkspaceId,
+    workspaceName,
+  } = useParams();
   const location = useLocation();
   const systemId = decodeURIComponent(encodedSystemId);
   const [searchParameters, setSearchParameters] = useSearchParams();
   const { selectedWorkspaceId, workspaces } = useWorkspaceContext();
-  const workspaceId = workspaceIdForRoute({
-    selectedWorkspaceId,
-    workspaceName,
-    workspaces,
-  });
+  const workspaceId =
+    routeWorkspaceId ??
+    workspaceIdForRoute({
+      selectedWorkspaceId,
+      workspaceName,
+      workspaces,
+    });
   const flowsQuery = useFlowsQuery();
   const reportsQuery = useSystemReportsQuery(systemId);
   const flows = (flowsQuery.data ?? []).filter(
@@ -117,6 +123,7 @@ export function SystemFlowsPage() {
                 flowId={flow.id}
                 returnTo={`${location.pathname}${location.search}`}
                 systemId={systemId}
+                workspaceId={workspaceId ?? undefined}
                 workspaceName={workspaceName}
               />
             </article>

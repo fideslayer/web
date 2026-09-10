@@ -2,7 +2,10 @@ import { Alert, Button, Group, Stack } from "@mantine/core";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "../../../../i18n";
-import { systemFlowPath } from "../../../flow-navigation";
+import {
+  systemFlowPath,
+  workspaceSystemFlowPath,
+} from "../../../flow-navigation";
 import { runSetupPathForFlow } from "../../../run-setup-flow-path";
 import { useStartRunMutation } from "../../../queries/flowsAndRuns";
 import { systemRunDetailPath } from "../runs/runNavigation";
@@ -11,6 +14,7 @@ type FlowCatalogRunActionsProperties = {
   flowId: string;
   returnTo: string;
   systemId: string;
+  workspaceId: string | undefined;
   workspaceName: string | undefined;
 };
 
@@ -18,13 +22,16 @@ export function FlowCatalogRunActions({
   flowId,
   returnTo,
   systemId,
+  workspaceId,
   workspaceName,
 }: FlowCatalogRunActionsProperties) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const startRunMutation = useStartRunMutation();
   const [startRunError, setStartRunError] = useState<string | null>(null);
-  const flowPath = systemFlowPath(workspaceName, flowId, returnTo);
+  const flowPath = workspaceId
+    ? workspaceSystemFlowPath(workspaceId, systemId, flowId, returnTo)
+    : systemFlowPath(workspaceName, flowId, returnTo);
   const runSetupPath = runSetupPathForFlow(workspaceName, flowId);
 
   async function startRun() {

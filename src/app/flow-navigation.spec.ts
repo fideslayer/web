@@ -3,6 +3,7 @@ import {
   flowEditorReturnPath,
   systemFlowPath,
   systemFlowReturnPath,
+  workspaceSystemFlowPath,
 } from "./flow-navigation";
 
 describe("System Flow navigation", () => {
@@ -15,6 +16,19 @@ describe("System Flow navigation", () => {
       ),
     ).toBe(
       "/development/flows/flow-demo?returnTo=%2Fworkspace%2Fdevelopment%2Fsystems%2Fdemo-system%2Fflows%3Fquery%3Dcheckout",
+    );
+  });
+
+  it("keeps UUID Workspace and System context while opening a Flow", () => {
+    expect(
+      workspaceSystemFlowPath(
+        "workspace/north",
+        "system/payments",
+        "flow/checkout",
+        "/workspaces/workspace%2Fnorth/systems/system%2Fpayments/flows?query=checkout",
+      ),
+    ).toBe(
+      "/workspaces/workspace%2Fnorth/systems/system%2Fpayments/flows/flow%2Fcheckout?returnTo=%2Fworkspaces%2Fworkspace%252Fnorth%2Fsystems%2Fsystem%252Fpayments%2Fflows%3Fquery%3Dcheckout",
     );
   });
 
