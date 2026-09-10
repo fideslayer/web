@@ -17,6 +17,10 @@ export default function SystemCreationDoneRoute() {
                   path="/:workspaceName/systems/new/done"
                   element={<SystemCreationDonePage />}
                 />
+                <Route
+                  path="/workspaces/:workspaceId/systems/new/done"
+                  element={<SystemCreationDonePage />}
+                />
               </Routes>
             </AuthenticatedLayout>
           </BrowserRouter>

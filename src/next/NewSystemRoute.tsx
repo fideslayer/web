@@ -17,6 +17,10 @@ export default function NewSystemRoute() {
                   path="/:workspaceName/systems/new"
                   element={<NewSystemPage />}
                 />
+                <Route
+                  path="/workspaces/:workspaceId/systems/new"
+                  element={<NewSystemPage />}
+                />
               </Routes>
             </AuthenticatedLayout>
           </BrowserRouter>

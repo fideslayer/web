@@ -1023,7 +1023,13 @@ test("Next.js route migration preserves the legacy fallback", () => {
   assert.match(newSystemRoute, /<AuthenticatedLayout>/);
   assert.match(newSystemRoute, /<Routes>/);
   assert.match(newSystemRoute, /\/:workspaceName\/systems\/new/);
+  assert.match(newSystemRoute, /\/workspaces\/:workspaceId\/systems\/new/);
   assert.match(newSystemRoute, /<NewSystemPage\s*\/>/);
+
+  const workspaceIdNewSystemPage = read(
+    "app/workspaces/[workspaceId]/systems/new/page.next.tsx",
+  );
+  assert.match(workspaceIdNewSystemPage, /WorkspaceNewSystemClient/);
 
   const workspaceSystemCreationDonePage = read(
     "app/[userId]/systems/new/done/page.next.tsx",
@@ -1051,7 +1057,19 @@ test("Next.js route migration preserves the legacy fallback", () => {
   assert.match(systemCreationDoneRoute, /<AuthenticatedLayout>/);
   assert.match(systemCreationDoneRoute, /<Routes>/);
   assert.match(systemCreationDoneRoute, /\/:workspaceName\/systems\/new\/done/);
+  assert.match(
+    systemCreationDoneRoute,
+    /\/workspaces\/:workspaceId\/systems\/new\/done/,
+  );
   assert.match(systemCreationDoneRoute, /<SystemCreationDonePage\s*\/>/);
+
+  const workspaceIdSystemCreationDonePage = read(
+    "app/workspaces/[workspaceId]/systems/new/done/page.next.tsx",
+  );
+  assert.match(
+    workspaceIdSystemCreationDonePage,
+    /WorkspaceSystemCreationDoneClient/,
+  );
 
   const newRunRoute = read("src/next/NewRunRoute.tsx");
   assert.match(newRunRoute, /<ClientProviders>/);
