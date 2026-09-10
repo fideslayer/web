@@ -21,6 +21,10 @@ export default function SystemSettingsRoute() {
                   element={<SystemSettingsPage />}
                   path="/workspace/:workspaceName/systems/:systemId/settings"
                 />
+                <Route
+                  element={<SystemSettingsPage />}
+                  path="/workspaces/:workspaceId/systems/:systemId/settings"
+                />
               </Routes>
             </AuthenticatedLayout>
           </BrowserRouter>
