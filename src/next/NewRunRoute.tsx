@@ -18,6 +18,10 @@ export default function NewRunRoute() {
                   path="/:workspaceName/runs/new"
                   element={<NewRunPage />}
                 />
+                <Route
+                  path="/workspaces/:workspaceId/runs/new"
+                  element={<NewRunPage />}
+                />
               </Routes>
             </AuthenticatedLayout>
           </BrowserRouter>
