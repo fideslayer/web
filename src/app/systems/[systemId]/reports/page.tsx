@@ -29,16 +29,22 @@ import { SystemReportFlowCreationAction } from "./SystemReportFlowCreationAction
 
 export function SystemReportsPage() {
   const { t } = useTranslation();
-  const { systemId = "", workspaceName } = useParams();
+  const {
+    systemId = "",
+    workspaceId: routeWorkspaceId,
+    workspaceName,
+  } = useParams();
   const location = useLocation();
   const decodedSystemId = decodeURIComponent(systemId);
   const [searchParameters, setSearchParameters] = useSearchParams();
   const { selectedWorkspaceId, workspaces } = useWorkspaceContext();
-  const workspaceId = workspaceIdForRoute({
-    selectedWorkspaceId,
-    workspaceName,
-    workspaces,
-  });
+  const workspaceId =
+    routeWorkspaceId ??
+    workspaceIdForRoute({
+      selectedWorkspaceId,
+      workspaceName,
+      workspaces,
+    });
   const reportsQuery = useSystemReportsQuery(decodedSystemId);
   const flowsQuery = useFlowsQuery();
   const reports = reportsQuery.data ?? [];
@@ -119,6 +125,8 @@ export function SystemReportsPage() {
               onRetryFlowUsage={() => void flowsQuery.refetch()}
               report={report}
               returnTo={`${location.pathname}${location.search}`}
+              systemId={decodedSystemId}
+              workspaceId={routeWorkspaceId ?? null}
               workspaceName={workspaceName}
             />
           ))}

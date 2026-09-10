@@ -1,7 +1,7 @@
 import { APP_PATHS } from "./paths";
 
 const systemReportsPathPattern =
-  /^\/(?:workspace\/[^/?#]+\/)?systems\/([^/?#]+)\/reports(?:\?[^#]*)?$/;
+  /^\/(?:(?:workspace|workspaces)\/[^/?#]+\/)?systems\/([^/?#]+)\/reports(?:\?[^#]*)?$/;
 
 export type SystemReportCreationContext = {
   returnPath: string;
@@ -16,6 +16,19 @@ export function systemReportPath(
   const reportPath = workspaceName
     ? APP_PATHS.workspaceReport(workspaceName, reportId)
     : APP_PATHS.report(reportId);
+
+  return returnTo
+    ? `${reportPath}?returnTo=${encodeURIComponent(returnTo)}`
+    : reportPath;
+}
+
+export function workspaceSystemReportPath(
+  workspaceId: string,
+  systemId: string,
+  reportId: string,
+  returnTo?: string,
+): string {
+  const reportPath = `/workspaces/${encodeURIComponent(workspaceId)}/systems/${encodeURIComponent(systemId)}/reports/${encodeURIComponent(reportId)}`;
 
   return returnTo
     ? `${reportPath}?returnTo=${encodeURIComponent(returnTo)}`

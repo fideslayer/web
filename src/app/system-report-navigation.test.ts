@@ -4,6 +4,7 @@ import {
   systemReportCreationPath,
   systemReportPath,
   systemReportReturnPath,
+  workspaceSystemReportPath,
 } from "./system-report-navigation";
 
 describe("systemReportPath", () => {
@@ -28,6 +29,19 @@ describe("systemReportPath", () => {
       "/quality-team/reports/report-1?returnTo=%2Fworkspace%2Fquality-team%2Fsystems%2Fsystem-1%2Freports%3Fquery%3Drelease",
     );
   });
+
+  it("keeps UUID Workspace and System context while opening a Report", () => {
+    expect(
+      workspaceSystemReportPath(
+        "workspace/north",
+        "system/payments",
+        "report/release",
+        "/workspaces/workspace%2Fnorth/systems/system%2Fpayments/reports?query=release",
+      ),
+    ).toBe(
+      "/workspaces/workspace%2Fnorth/systems/system%2Fpayments/reports/report%2Frelease?returnTo=%2Fworkspaces%2Fworkspace%252Fnorth%2Fsystems%2Fsystem%252Fpayments%2Freports%3Fquery%3Drelease",
+    );
+  });
 });
 
 describe("systemReportReturnPath", () => {
@@ -38,6 +52,15 @@ describe("systemReportReturnPath", () => {
         "/quality-team/reports",
       ),
     ).toBe("/workspace/quality-team/systems/system-1/reports?query=release");
+  });
+
+  it("returns to a UUID-scoped System report catalog", () => {
+    expect(
+      systemReportReturnPath(
+        "/workspaces/workspace-1/systems/system-1/reports?query=release",
+        "/reports",
+      ),
+    ).toBe("/workspaces/workspace-1/systems/system-1/reports?query=release");
   });
 
   it("falls back for a missing or unsafe return path", () => {
