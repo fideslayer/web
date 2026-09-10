@@ -16,6 +16,8 @@ type SystemReportCatalogItemProperties = {
   onRetryFlowUsage: () => void;
   report: SystemReport;
   returnTo: string;
+  systemId: string;
+  workspaceId: string | null;
   workspaceName: string | undefined;
 };
 
@@ -27,6 +29,8 @@ export function SystemReportCatalogItem({
   onRetryFlowUsage,
   report,
   returnTo,
+  systemId,
+  workspaceId,
   workspaceName,
 }: SystemReportCatalogItemProperties) {
   const { t } = useTranslation();
@@ -55,6 +59,8 @@ export function SystemReportCatalogItem({
               label={t("ui.workspaceReports.edit")}
               reportId={report.id}
               returnTo={returnTo}
+              systemId={systemId}
+              workspaceId={workspaceId}
               workspaceName={workspaceName}
             />
             {flowPath ? (
