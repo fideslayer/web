@@ -21,6 +21,10 @@ export default function SystemEnvironmentsRoute() {
                   element={<EnvironmentsPage />}
                   path="/workspace/:workspaceName/systems/:systemId/environments"
                 />
+                <Route
+                  element={<EnvironmentsPage />}
+                  path="/workspaces/:workspaceId/systems/:systemId/environments"
+                />
               </Routes>
             </AuthenticatedLayout>
           </BrowserRouter>
