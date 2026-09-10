@@ -7,6 +7,7 @@ import {
   HomeDashboardResourceState,
   homeDashboardResourceState,
 } from "./HomeResourceState";
+import { HomeSelectedSystemRecovery } from "./HomeSelectedSystemRecovery";
 import {
   useFlowsQuery,
   useReportsQuery,
@@ -15,7 +16,10 @@ import {
 } from "./queries/flowsAndRuns";
 import { useSystemsQuery } from "./queries/systems";
 import { useAppDispatch, useAppSelector } from "./hooks";
-import { selectSystem } from "../features/system-navigation/system-navigation-slice";
+import {
+  selectSystem,
+  systemSelectionCleared,
+} from "../features/system-navigation/system-navigation-slice";
 import { useTranslation } from "../i18n";
 import "./onboarding.css";
 
@@ -61,6 +65,16 @@ export function HomePage() {
 
   if (homeDashboardResourceState(homeQueries) !== "ready")
     return <HomeDashboardResourceState queries={homeQueries} />;
+
+  if (activeSystemId && !activeSystem)
+    return (
+      <HomeSelectedSystemRecovery
+        onReturnToSystems={() => {
+          dispatch(systemSelectionCleared());
+          void navigate(APP_PATHS.home);
+        }}
+      />
+    );
 
   if (!activeSystemId) {
     return (
