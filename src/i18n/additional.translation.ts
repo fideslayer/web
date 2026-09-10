@@ -4,6 +4,7 @@ import { FLOW_TRANSLATIONS } from "./additional/flow.translation";
 import { FLOW_RESOURCE_STATE_TRANSLATIONS } from "./additional/flow-resource-state.translation";
 import { FLOW_REPORT_RECOVERY_TRANSLATIONS } from "./additional/flow-report-recovery.translation";
 import { FLOW_CREATION_TRANSLATIONS } from "./additional/flow-creation.translation";
+import { FLOW_CREATION_SYSTEM_RESOURCE_STATE_TRANSLATIONS } from "./additional/flow-creation-system-resource-state.translation";
 import { FLOW_RUN_TRANSLATIONS } from "./additional/flow-run.translation";
 import { COVERAGE_TRANSLATIONS } from "./additional/coverage.translation";
 import { ENVIRONMENTS_TRANSLATIONS } from "./additional/environments.translation";
@@ -35,6 +36,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...FLOW_RESOURCE_STATE_TRANSLATIONS.en,
     ...FLOW_REPORT_RECOVERY_TRANSLATIONS.en,
     ...FLOW_CREATION_TRANSLATIONS.en,
+    ...FLOW_CREATION_SYSTEM_RESOURCE_STATE_TRANSLATIONS.en,
     ...FLOW_RUN_TRANSLATIONS.en,
     ...RUNS_TRANSLATIONS.en,
     ...SETTINGS_TRANSLATIONS.en,
@@ -61,6 +63,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...FLOW_RESOURCE_STATE_TRANSLATIONS.es,
     ...FLOW_REPORT_RECOVERY_TRANSLATIONS.es,
     ...FLOW_CREATION_TRANSLATIONS.es,
+    ...FLOW_CREATION_SYSTEM_RESOURCE_STATE_TRANSLATIONS.es,
     ...FLOW_RUN_TRANSLATIONS.es,
     ...RUNS_TRANSLATIONS.es,
     ...SETTINGS_TRANSLATIONS.es,
@@ -87,6 +90,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...FLOW_RESOURCE_STATE_TRANSLATIONS.hi,
     ...FLOW_REPORT_RECOVERY_TRANSLATIONS.hi,
     ...FLOW_CREATION_TRANSLATIONS.hi,
+    ...FLOW_CREATION_SYSTEM_RESOURCE_STATE_TRANSLATIONS.hi,
     ...FLOW_RUN_TRANSLATIONS.hi,
     ...RUNS_TRANSLATIONS.hi,
     ...SETTINGS_TRANSLATIONS.hi,
@@ -113,6 +117,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...FLOW_RESOURCE_STATE_TRANSLATIONS.he,
     ...FLOW_REPORT_RECOVERY_TRANSLATIONS.he,
     ...FLOW_CREATION_TRANSLATIONS.he,
+    ...FLOW_CREATION_SYSTEM_RESOURCE_STATE_TRANSLATIONS.he,
     ...FLOW_RUN_TRANSLATIONS.he,
     ...RUNS_TRANSLATIONS.he,
     ...SETTINGS_TRANSLATIONS.he,
