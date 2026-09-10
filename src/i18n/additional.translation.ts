@@ -15,6 +15,7 @@ import { NEW_RUN_TRANSLATIONS } from "./additional/new-run.translation";
 import { REPORT_TRANSLATIONS } from "./additional/report.translation";
 import { REVIEW_TRANSLATIONS } from "./additional/review.translation";
 import { RUN_HISTORY_TRANSLATIONS } from "./additional/run-history.translation";
+import { RUN_DETAIL_NAVIGATION_TRANSLATIONS } from "./additional/run-detail-navigation.translation";
 import { RUNS_TRANSLATIONS } from "./additional/runs.translation";
 import { SETTINGS_TRANSLATIONS } from "./additional/settings.translation";
 import { SYSTEM_TRANSLATIONS } from "./additional/system.translation";
@@ -52,6 +53,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...REPORT_VERSION_HISTORY_TRANSLATIONS.en,
     ...WORKSPACE_IMPORT_TRANSLATIONS.en,
     ...RUN_HISTORY_TRANSLATIONS.en,
+    ...RUN_DETAIL_NAVIGATION_TRANSLATIONS.en,
   },
   es: {
     ...SYSTEMS_OVERVIEW_TRANSLATIONS.es,
@@ -77,6 +79,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...REPORT_VERSION_HISTORY_TRANSLATIONS.es,
     ...WORKSPACE_IMPORT_TRANSLATIONS.es,
     ...RUN_HISTORY_TRANSLATIONS.es,
+    ...RUN_DETAIL_NAVIGATION_TRANSLATIONS.es,
   },
   hi: {
     ...SYSTEMS_OVERVIEW_TRANSLATIONS.hi,
@@ -102,6 +105,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...REPORT_VERSION_HISTORY_TRANSLATIONS.hi,
     ...WORKSPACE_IMPORT_TRANSLATIONS.hi,
     ...RUN_HISTORY_TRANSLATIONS.hi,
+    ...RUN_DETAIL_NAVIGATION_TRANSLATIONS.hi,
   },
   he: {
     ...SYSTEMS_OVERVIEW_TRANSLATIONS.he,
@@ -127,5 +131,6 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...REPORT_VERSION_HISTORY_TRANSLATIONS.he,
     ...WORKSPACE_IMPORT_TRANSLATIONS.he,
     ...RUN_HISTORY_TRANSLATIONS.he,
+    ...RUN_DETAIL_NAVIGATION_TRANSLATIONS.he,
   },
 } as const;
