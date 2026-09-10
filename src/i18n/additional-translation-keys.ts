@@ -3,6 +3,7 @@ import type { FlowTranslationKey } from "./additional/flow.translation";
 import type { FlowResourceStateTranslationKey } from "./additional/flow-resource-state.translation";
 import type { FlowReportRecoveryTranslationKey } from "./additional/flow-report-recovery.translation";
 import type { FlowCreationTranslationKey } from "./additional/flow-creation.translation";
+import type { FlowCreationSystemResourceStateTranslationKey } from "./additional/flow-creation-system-resource-state.translation";
 import type { FlowRunTranslationKey } from "./additional/flow-run.translation";
 import type { RunsTranslationKey } from "./additional/runs.translation";
 import type { SettingsTranslationKey } from "./additional/settings.translation";
@@ -29,6 +30,7 @@ export type AdditionalTranslationKey =
   | FlowResourceStateTranslationKey
   | FlowReportRecoveryTranslationKey
   | FlowCreationTranslationKey
+  | FlowCreationSystemResourceStateTranslationKey
   | FlowRunTranslationKey
   | RunsTranslationKey
   | SettingsTranslationKey
