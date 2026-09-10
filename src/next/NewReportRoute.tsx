@@ -18,6 +18,10 @@ export default function NewReportRoute() {
                   path="/:workspaceName/reports/new"
                   element={<NewReportPage />}
                 />
+                <Route
+                  path="/workspaces/:workspaceId/reports/new"
+                  element={<NewReportPage />}
+                />
               </Routes>
             </AuthenticatedLayout>
           </BrowserRouter>

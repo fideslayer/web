@@ -28,7 +28,13 @@ export function NewReportPage() {
         )
       : null;
   const returnPath =
-    creationContext?.returnPath ?? APP_PATHS.workspaceReports(workspaceName);
+    creationContext?.returnPath ??
+    (workspaceName
+      ? APP_PATHS.workspaceReports(workspaceName)
+      : APP_PATHS.reports);
+  const runSetupPath = workspaceId
+    ? `/workspaces/${encodeURIComponent(workspaceId)}/runs/new`
+    : APP_PATHS.workspaceNewRun(workspaceName);
 
   if (createdReport)
     return (
@@ -45,7 +51,7 @@ export function NewReportPage() {
           ) : (
             <Button
               component={Link}
-              to={`${APP_PATHS.workspaceNewRun(workspaceName)}?report=${encodeURIComponent(createdReport.id)}`}
+              to={`${runSetupPath}?report=${encodeURIComponent(createdReport.id)}`}
             >
               {t("app.layout.createRun")}
             </Button>
