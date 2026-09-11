@@ -3,23 +3,31 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "../../../i18n";
 import { APP_PATHS } from "../../paths";
 import { useSystemReportsQuery } from "../../queries/flowsAndRuns";
-import { systemReportPath } from "../../system-report-navigation";
+import {
+  systemReportPath,
+  workspaceSystemReportPath,
+} from "../../system-report-navigation";
+import { workspaceIdSystemPath } from "../../workspace-id-system-path";
 import { latestSystemReport } from "./systemLatestReport";
 
 type SystemReportReadinessCardProperties = {
   systemId: string;
+  workspaceId: string | undefined;
   workspaceName: string | undefined;
 };
 
 export function SystemReportReadinessCard({
   systemId,
+  workspaceId,
   workspaceName,
 }: SystemReportReadinessCardProperties) {
   const { t } = useTranslation();
   const reportsQuery = useSystemReportsQuery(systemId);
-  const reportsPath = workspaceName
-    ? APP_PATHS.workspaceSystemReports(workspaceName, systemId)
-    : APP_PATHS.systemReports(systemId);
+  const reportsPath = workspaceId
+    ? workspaceIdSystemPath(workspaceId, systemId, "reports")
+    : workspaceName
+      ? APP_PATHS.workspaceSystemReports(workspaceName, systemId)
+      : APP_PATHS.systemReports(systemId);
   const reportCount = reportsQuery.data?.length ?? 0;
   const latestReport = latestSystemReport(reportsQuery.data ?? []);
 
@@ -56,11 +64,21 @@ export function SystemReportReadinessCard({
             {latestReport ? (
               <Link
                 className="use-in-run-link"
-                to={systemReportPath(
-                  workspaceName,
-                  latestReport.id,
-                  reportsPath,
-                )}
+                // screenshot-policy: nonvisual-navigation-rewire (preserve UUID workspace scope)
+                to={
+                  workspaceId
+                    ? workspaceSystemReportPath(
+                        workspaceId,
+                        systemId,
+                        latestReport.id,
+                        reportsPath,
+                      )
+                    : systemReportPath(
+                        workspaceName,
+                        latestReport.id,
+                        reportsPath,
+                      )
+                }
               >
                 {t("ui.system.latestReport", { name: latestReport.name })}
               </Link>
@@ -68,7 +86,11 @@ export function SystemReportReadinessCard({
           </Stack>
         ) : null}
       </div>
-      <Link className="use-in-run-link" to={reportsPath}>
+      <Link
+        className="use-in-run-link"
+        // screenshot-policy: nonvisual-navigation-rewire (preserve UUID workspace scope)
+        to={reportsPath}
+      >
         {t("ui.system.reportsReview")}
       </Link>
     </div>

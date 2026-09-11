@@ -7,15 +7,17 @@ const root = new URL("..", import.meta.url).pathname;
 const source = (path) => readFileSync(join(root, "src", path), "utf8");
 
 test("a System page leads to its Flow library", () => {
-  const systemPage = source("app/systems/[systemId]/page.tsx");
+  const systemDashboardPaths = source(
+    "app/systems/[systemId]/system-dashboard-paths.ts",
+  );
 
   assert.match(
-    systemPage,
-    /APP_PATHS\.systemFlows\(decodedSystemId\)/,
+    systemDashboardPaths,
+    /APP_PATHS\.systemFlows\(systemId\)/,
     "the System dashboard should offer a Flow-library link scoped to itself",
   );
   assert.match(
-    systemPage,
+    source("app/systems/[systemId]/page.tsx"),
     /ui\.systemsOverview\.flows/,
     "the Flow-library entry should have translated Flows copy",
   );
