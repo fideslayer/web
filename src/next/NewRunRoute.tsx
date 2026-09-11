@@ -19,6 +19,10 @@ export default function NewRunRoute() {
                   element={<NewRunPage />}
                 />
                 <Route
+                  path="/workspace/:workspaceName/runs/new"
+                  element={<NewRunPage />}
+                />
+                <Route
                   path="/workspaces/:workspaceId/runs/new"
                   element={<NewRunPage />}
                 />
