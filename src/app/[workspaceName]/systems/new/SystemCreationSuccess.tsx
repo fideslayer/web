@@ -4,6 +4,7 @@ import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "../../../../i18n";
 import { APP_PATHS } from "../../../paths";
 import { useWorkspaceContext } from "../../../../auth/workspace-context";
+import { workspaceIdForRoute } from "../../../route-workspace";
 import "./page.css";
 
 type SystemCreationSuccessProperties = {
@@ -17,7 +18,12 @@ export function SystemCreationSuccess({
 }: SystemCreationSuccessProperties) {
   const { t } = useTranslation();
   const { workspaceName } = useParams();
-  const { selectedWorkspaceId } = useWorkspaceContext();
+  const { selectedWorkspaceId, workspaces } = useWorkspaceContext();
+  const workspaceId = workspaceIdForRoute({
+    selectedWorkspaceId,
+    workspaceName,
+    workspaces,
+  });
 
   return (
     <section className="new-system-page" aria-labelledby="new-system-title">
@@ -64,13 +70,14 @@ export function SystemCreationSuccess({
           </Button>
           <Button
             component={Link}
-            disabled={!selectedWorkspaceId}
+            disabled={!workspaceId}
             to={
-              selectedWorkspaceId
-                ? APP_PATHS.newSystemFlow(selectedWorkspaceId, systemId)
+              workspaceId
+                ? APP_PATHS.newSystemFlow(workspaceId, systemId)
                 : APP_PATHS.home
             }
             variant="default"
+            // screenshot-policy: nonvisual-navigation-rewire
           >
             {t("ui.system.configureFlow")}
           </Button>

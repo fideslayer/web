@@ -611,8 +611,13 @@ test("all manual System creation starts on the dedicated Systems new page", () =
   );
   assert.match(
     systemCreationSuccess,
-    /APP_PATHS\.newSystemFlow\(selectedWorkspaceId, systemId\)/,
-    "the success state should offer Flow configuration",
+    /workspaceIdForRoute\([\s\S]*workspaceName,[\s\S]*workspaces,[\s\S]*\)/,
+    "the success state should resolve the Workspace encoded in its completion route",
+  );
+  assert.match(
+    systemCreationSuccess,
+    /APP_PATHS\.newSystemFlow\(workspaceId, systemId\)/,
+    "the success state should offer Flow configuration in the completion route's Workspace",
   );
   assert.match(
     layout,
