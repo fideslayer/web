@@ -19,6 +19,10 @@ export default function ReportDetailRoute() {
                   element={<EditReportPage />}
                 />
                 <Route
+                  path="/workspace/:workspaceName/reports/:reportId"
+                  element={<EditReportPage />}
+                />
+                <Route
                   path="/workspaces/:workspaceId/systems/:systemId/reports/:reportId"
                   element={<EditReportPage />}
                 />
