@@ -16,7 +16,7 @@ import { flowCreationSystemResourceState } from "./flow-creation-system-resource
 
 export function NewSystemFlowPage() {
   const navigate = useNavigate();
-  const { systemId = "", workspaceId } = useParams();
+  const { systemId = "", workspaceId, workspaceName } = useParams();
   const [searchParameters] = useSearchParams();
   const { workspaces } = useWorkspaceContext();
   const { t } = useTranslation();
@@ -34,6 +34,7 @@ export function NewSystemFlowPage() {
   const returnPath = flowCreationReturnPath(
     workspaces,
     workspaceId,
+    workspaceName,
     decodedSystemId,
   );
 
@@ -58,6 +59,7 @@ export function NewSystemFlowPage() {
               flowCreationReturnPath(
                 workspaces,
                 workspaceId,
+                workspaceName,
                 flow.system_id ?? decodedSystemId,
               ),
             );

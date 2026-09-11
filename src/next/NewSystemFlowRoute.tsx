@@ -14,6 +14,10 @@ export default function NewSystemFlowRoute() {
             <AuthenticatedLayout>
               <Routes>
                 <Route
+                  path="/workspace/:workspaceName/systems/:systemId/flow/new"
+                  element={<NewSystemFlowPage />}
+                />
+                <Route
                   path="/workspaces/:workspaceId/systems/:systemId/flow/new"
                   element={<NewSystemFlowPage />}
                 />
