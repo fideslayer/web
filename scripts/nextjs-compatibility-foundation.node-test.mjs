@@ -363,6 +363,15 @@ test("Next.js route migration preserves the legacy fallback", () => {
   assert.equal(
     existsSync(
       new URL(
+        "../app/workspace/[workspaceName]/systems/[systemId]/flows/[flowId]/page.next.tsx",
+        import.meta.url,
+      ),
+    ),
+    true,
+  );
+  assert.equal(
+    existsSync(
+      new URL(
         "../app/workspaces/[workspaceId]/systems/[systemId]/environments/page.next.tsx",
         import.meta.url,
       ),
@@ -1186,6 +1195,10 @@ test("Next.js route migration preserves the legacy fallback", () => {
     flowRoute,
     /\/workspaces\/:workspaceId\/systems\/:systemId\/flows\/:flowId/,
   );
+  assert.match(
+    flowRoute,
+    /\/workspace\/:workspaceName\/systems\/:systemId\/flows\/:flowId/,
+  );
   assert.match(flowRoute, /<FlowPage\s*\/>/);
 
   const settingsPage = read("app/settings/page.next.tsx");
@@ -1356,6 +1369,11 @@ test("Next.js route migration preserves the legacy fallback", () => {
     "app/workspaces/[workspaceId]/systems/[systemId]/flows/[flowId]/page.next.tsx",
   );
   assert.match(workspaceIdSystemFlowDetailPage, /FlowDetailClient/);
+
+  const workspaceNameSystemFlowDetailPage = read(
+    "app/workspace/[workspaceName]/systems/[systemId]/flows/[flowId]/page.next.tsx",
+  );
+  assert.match(workspaceNameSystemFlowDetailPage, /FlowDetailClient/);
 
   const systemReportsPage = read(
     "app/systems/[systemId]/reports/page.next.tsx",

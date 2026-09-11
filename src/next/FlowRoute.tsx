@@ -22,6 +22,10 @@ export default function FlowRoute() {
                   element={<FlowPage />}
                   path="/workspaces/:workspaceId/systems/:systemId/flows/:flowId"
                 />
+                <Route
+                  element={<FlowPage />}
+                  path="/workspace/:workspaceName/systems/:systemId/flows/:flowId"
+                />
               </Routes>
             </AuthenticatedLayout>
           </BrowserRouter>
