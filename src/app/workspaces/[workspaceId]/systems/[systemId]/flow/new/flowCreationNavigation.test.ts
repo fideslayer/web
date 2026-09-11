@@ -7,14 +7,21 @@ describe("flowCreationReturnPath", () => {
       flowCreationReturnPath(
         [{ id: "workspace-id", name: "Release Engineering" }],
         "workspace-id",
+        undefined,
         "checkout",
       ),
     ).toBe("/workspace/release-engineering/systems/checkout/flows");
   });
 
   it("falls back to the direct System catalog when the route workspace is unavailable", () => {
-    expect(flowCreationReturnPath([], "missing-workspace", "checkout")).toBe(
-      "/systems/checkout/flows",
-    );
+    expect(
+      flowCreationReturnPath([], "missing-workspace", undefined, "checkout"),
+    ).toBe("/systems/checkout/flows");
+  });
+
+  it("keeps the workspace-name System Flow catalog after creating a Flow", () => {
+    expect(
+      flowCreationReturnPath([], undefined, "release-engineering", "checkout"),
+    ).toBe("/workspace/release-engineering/systems/checkout/flows");
   });
 });

@@ -9,8 +9,12 @@ type WorkspaceReference = {
 export function flowCreationReturnPath(
   workspaces: WorkspaceReference[],
   workspaceId: string | undefined,
+  workspaceName: string | undefined,
   systemId: string,
 ) {
+  if (workspaceName)
+    return APP_PATHS.workspaceSystemFlows(workspaceName, systemId);
+
   const workspace = workspaces.find(({ id }) => id === workspaceId);
 
   return workspace
