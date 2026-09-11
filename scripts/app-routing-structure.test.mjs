@@ -92,6 +92,9 @@ test("environments are managed under their System, not as a global workspace pag
   const settingsPage = read("components/SettingsPage/SettingsPage.tsx");
   const environmentsPage = read("app/environments/page.tsx");
   const systemPage = read("app/systems/[systemId]/page.tsx");
+  const systemDashboardPaths = read(
+    "app/systems/[systemId]/system-dashboard-paths.ts",
+  );
   const routeScreenshots = readFileSync(
     join(root, "scripts/route-screenshots.mjs"),
     "utf8",
@@ -122,8 +125,8 @@ test("environments are managed under their System, not as a global workspace pag
     "environments page should pass the System scope into the editor",
   );
   assert.match(
-    systemPage,
-    /APP_PATHS\.systemSettings\(decodedSystemId\)/,
+    systemDashboardPaths,
+    /APP_PATHS\.systemSettings\(systemId\)/,
     "System dashboard configuration should link to scoped Settings",
   );
   assert.match(

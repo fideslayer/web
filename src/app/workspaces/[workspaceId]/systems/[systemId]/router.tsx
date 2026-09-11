@@ -1,8 +1,9 @@
 import type { RouteObject } from "react-router-dom";
+import { systemRoutes as dashboardSystemRoutes } from "../../../../systems/[systemId]/router";
 import { SystemFlowPage } from "./flow/page";
 import { NewSystemFlowPage } from "./flow/new/page";
 
-export const systemRoutes = [
+const flowSystemRoutes = [
   {
     path: "systems/:systemId",
     children: [
@@ -10,4 +11,9 @@ export const systemRoutes = [
       { path: "flow/new", element: <NewSystemFlowPage /> },
     ],
   },
+] satisfies RouteObject[];
+
+export const systemRoutes = [
+  ...dashboardSystemRoutes,
+  ...flowSystemRoutes,
 ] satisfies RouteObject[];

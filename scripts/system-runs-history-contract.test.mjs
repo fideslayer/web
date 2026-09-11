@@ -8,30 +8,37 @@ const source = (path) => readFileSync(join(root, "src", path), "utf8");
 
 test("System runs expose a scoped dashboard and filterable history route", () => {
   const paths = source("app/paths.ts");
-  const systemPage = source("app/systems/[systemId]/page.tsx");
+  const systemDashboardPaths = source(
+    "app/systems/[systemId]/system-dashboard-paths.ts",
+  );
   const router = source("app/systems/[systemId]/router.tsx");
 
   assert.match(paths, /workspaceSystemRunHistory:/);
   assert.match(paths, /systemRunHistory:/);
   assert.match(
-    systemPage,
-    /APP_PATHS\.workspaceSystemRuns\(workspaceName, decodedSystemId\)/,
+    systemDashboardPaths,
+    /APP_PATHS\.workspaceSystemRuns\(workspaceName, systemId\)/,
   );
   assert.match(router, /path: "runs\/history"/);
   assert.match(router, /SystemRunHistoryPage/);
 });
 
 test("System overview preserves scoped Settings and Environments destinations", () => {
-  const systemPage = source("app/systems/[systemId]/page.tsx");
+  const systemDashboardPaths = source(
+    "app/systems/[systemId]/system-dashboard-paths.ts",
+  );
 
   assert.match(
-    systemPage,
-    /APP_PATHS\.workspaceSystemSettings\(\s*workspaceName,\s*decodedSystemId,?\s*\)/,
+    systemDashboardPaths,
+    /APP_PATHS\.workspaceSystemSettings\(\s*workspaceName,\s*systemId,?\s*\)/,
   );
-  assert.match(systemPage, /APP_PATHS\.systemSettings\(decodedSystemId\)/);
+  assert.match(systemDashboardPaths, /APP_PATHS\.systemSettings\(systemId\)/);
   assert.match(
-    systemPage,
-    /APP_PATHS\.workspaceSystemEnvironments\(\s*workspaceName,\s*decodedSystemId,?\s*\)/,
+    systemDashboardPaths,
+    /APP_PATHS\.workspaceSystemEnvironments\(\s*workspaceName,\s*systemId,?\s*\)/,
   );
-  assert.match(systemPage, /APP_PATHS\.systemEnvironments\(decodedSystemId\)/);
+  assert.match(
+    systemDashboardPaths,
+    /APP_PATHS\.systemEnvironments\(systemId\)/,
+  );
 });

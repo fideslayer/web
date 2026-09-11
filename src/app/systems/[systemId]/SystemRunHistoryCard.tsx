@@ -3,23 +3,28 @@ import { Link } from "react-router-dom";
 import { APP_PATHS } from "../../paths";
 import { useTranslation } from "../../../i18n";
 import { useFlowsQuery, useRunsQuery } from "../../queries/flowsAndRuns";
+import { workspaceIdSystemPath } from "../../workspace-id-system-path";
 import { systemRunHistoryCount } from "./systemRunHistoryReadiness";
 
 type SystemRunHistoryCardProps = {
   systemId: string;
+  workspaceId: string | undefined;
   workspaceName: string | undefined;
 };
 
 export function SystemRunHistoryCard({
   systemId,
+  workspaceId,
   workspaceName,
 }: SystemRunHistoryCardProps) {
   const { t } = useTranslation();
   const flowsQuery = useFlowsQuery();
   const runsQuery = useRunsQuery();
-  const historyPath = workspaceName
-    ? APP_PATHS.workspaceSystemRunHistory(workspaceName, systemId)
-    : APP_PATHS.systemRunHistory(systemId);
+  const historyPath = workspaceId
+    ? workspaceIdSystemPath(workspaceId, systemId, "runs/history")
+    : workspaceName
+      ? APP_PATHS.workspaceSystemRunHistory(workspaceName, systemId)
+      : APP_PATHS.systemRunHistory(systemId);
   const historyCount = systemRunHistoryCount(
     flowsQuery.data ?? [],
     runsQuery.data ?? [],
@@ -64,7 +69,11 @@ export function SystemRunHistoryCard({
           </Text>
         ) : null}
       </div>
-      <Link className="use-in-run-link" to={historyPath}>
+      <Link
+        className="use-in-run-link"
+        // screenshot-policy: nonvisual-navigation-rewire (preserve UUID workspace scope)
+        to={historyPath}
+      >
         {t("ui.system.runHistory")}
       </Link>
     </div>

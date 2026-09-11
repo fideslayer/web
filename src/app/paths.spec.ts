@@ -8,6 +8,10 @@ describe("APP_PATHS", () => {
       "/workspace/acme%20%26%20co/systems/payments%2Fapi",
     );
     expect(
+      APP_PATHS.workspaceSystemRunHistory("acme & co", "payments/api"),
+    ).toBe("/workspace/acme%20%26%20co/systems/payments%2Fapi/runs/history");
+
+    expect(
       APP_PATHS.workspaceSystemEnvironments("acme & co", "payments/api"),
     ).toBe("/workspace/acme%20%26%20co/systems/payments%2Fapi/environments");
     expect(APP_PATHS.systemSettings("payments/api")).toBe(
