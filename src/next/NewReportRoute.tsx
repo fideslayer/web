@@ -19,6 +19,10 @@ export default function NewReportRoute() {
                   element={<NewReportPage />}
                 />
                 <Route
+                  path="/workspace/:workspaceName/reports/new"
+                  element={<NewReportPage />}
+                />
+                <Route
                   path="/workspaces/:workspaceId/reports/new"
                   element={<NewReportPage />}
                 />
