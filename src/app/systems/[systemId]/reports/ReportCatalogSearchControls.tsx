@@ -1,19 +1,33 @@
-import { Button, Group, Paper, Stack, Text, TextInput } from "@mantine/core";
+import {
+  Button,
+  Checkbox,
+  Group,
+  Paper,
+  Stack,
+  Text,
+  TextInput,
+} from "@mantine/core";
 import { useTranslation } from "../../../../i18n";
 import { reportCatalogSearchFeedback } from "../../../reportCatalogSearchFeedback";
 
 type ReportCatalogSearchControlsProps = {
   filteredCount: number;
   onQueryChange: (query: string) => void;
+  onUnusedOnlyChange: (unusedOnly: boolean) => void;
   query: string;
   totalCount: number;
+  unusedOnly: boolean;
+  usageFilterAvailable: boolean;
 };
 
 export function ReportCatalogSearchControls({
   filteredCount,
   onQueryChange,
+  onUnusedOnlyChange,
   query,
   totalCount,
+  unusedOnly,
+  usageFilterAvailable,
 }: ReportCatalogSearchControlsProps) {
   const { t } = useTranslation();
   const feedback = reportCatalogSearchFeedback({
@@ -32,6 +46,18 @@ export function ReportCatalogSearchControls({
         onChange={(event) => onQueryChange(event.currentTarget.value)}
         placeholder={t("ui.system.reportsSearchPlaceholder")}
         value={query}
+      />
+      <Checkbox
+        checked={unusedOnly}
+        description={
+          usageFilterAvailable
+            ? undefined
+            : t("ui.system.reportsUnusedFilterUnavailable")
+        }
+        disabled={!usageFilterAvailable && !unusedOnly}
+        label={t("ui.system.reportsUnusedFilter")}
+        onChange={(event) => onUnusedOnlyChange(event.currentTarget.checked)}
+        size="lg"
       />
       <Group aria-live="polite" gap="xs" role="status">
         <Text size="sm">
