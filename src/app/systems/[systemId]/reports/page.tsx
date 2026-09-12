@@ -63,6 +63,8 @@ export function SystemReportsPage() {
         <Text>{t("ui.system.reportsDescription")}</Text>
         <SystemReportCreationAction
           returnPath={`${location.pathname}${location.search}`}
+          systemId={decodedSystemId}
+          workspaceId={routeWorkspaceId ?? null}
           workspaceName={workspaceName}
         />
         <SystemReportFlowCreationAction newFlowPath={newFlowPath} />
@@ -132,6 +134,8 @@ export function SystemReportsPage() {
         <SystemReportEmptyState
           newFlowPath={newFlowPath}
           returnPath={`${location.pathname}${location.search}`}
+          systemId={decodedSystemId}
+          workspaceId={routeWorkspaceId ?? null}
           workspaceName={workspaceName}
         />
       ) : null}

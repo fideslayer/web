@@ -6,17 +6,23 @@ import { systemReportCreationPath } from "../../../system-report-navigation";
 
 type SystemReportCreationActionProps = {
   returnPath: string;
+  systemId: string;
+  workspaceId: string | null;
   workspaceName: string | undefined;
 };
 
 export function SystemReportCreationAction({
   returnPath,
+  systemId,
+  workspaceId,
   workspaceName,
 }: SystemReportCreationActionProps) {
   const { t } = useTranslation();
-  const newReportPath = workspaceName
-    ? APP_PATHS.workspaceNewReport(workspaceName)
-    : APP_PATHS.newReport;
+  const newReportPath = workspaceId
+    ? APP_PATHS.workspaceIdSystemNewReport(workspaceId, systemId)
+    : workspaceName
+      ? APP_PATHS.workspaceSystemNewReport(workspaceName, systemId)
+      : APP_PATHS.newReport;
   const reportCreationPath = systemReportCreationPath(
     newReportPath,
     returnPath,
