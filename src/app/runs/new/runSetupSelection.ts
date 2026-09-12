@@ -15,8 +15,9 @@ export function runSetupSelectionFromSearchParameters<
   searchParameters: URLSearchParams,
   flows: readonly FlowRecord[],
   reports: readonly Pick<WorkspaceReport, "id">[],
+  routeSystemId?: string,
 ): RunSetupSelection<FlowRecord> {
-  const requestedSystemId = searchParameters.get("system");
+  const requestedSystemId = routeSystemId ?? searchParameters.get("system");
   const availableFlows = requestedSystemId
     ? flows.filter((flow) => flow.system_id === requestedSystemId)
     : [...flows];

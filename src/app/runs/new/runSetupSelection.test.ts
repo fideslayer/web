@@ -86,4 +86,20 @@ describe("runSetupSelectionFromSearchParameters", () => {
       systemId: undefined,
     });
   });
+
+  it("scopes to the route System over a query System parameter", () => {
+    expect(
+      runSetupSelectionFromSearchParameters(
+        new URLSearchParams("system=system-billing&flow=flow-checkout"),
+        flows,
+        reports,
+        "system-checkout",
+      ),
+    ).toEqual({
+      availableFlows: [flows[0]],
+      flowIds: ["flow-checkout"],
+      reportIds: ["report-security"],
+      systemId: "system-checkout",
+    });
+  });
 });
