@@ -24,6 +24,7 @@ import { SYSTEMS_OVERVIEW_TRANSLATIONS } from "./additional/systems-overview.tra
 import { TOKEN_ACCESS_TRANSLATIONS } from "./additional/token-access.translation";
 import { TOKEN_ACCESS_REVIEW_TRANSLATIONS } from "./additional/token-access-review.translation";
 import { REPORT_VERSION_HISTORY_TRANSLATIONS } from "./additional/report-version-history.translation";
+import { NOT_FOUND_TRANSLATIONS } from "../app/not-found.translation";
 import type { AdditionalTranslationKey } from "./additional-translation-keys";
 import { WORKSPACE_IMPORT_TRANSLATIONS } from "./workspace-import.translation";
 
@@ -56,6 +57,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...WORKSPACE_IMPORT_TRANSLATIONS.en,
     ...RUN_HISTORY_TRANSLATIONS.en,
     ...RUN_DETAIL_NAVIGATION_TRANSLATIONS.en,
+    ...NOT_FOUND_TRANSLATIONS.en,
   },
   es: {
     ...SYSTEMS_OVERVIEW_TRANSLATIONS.es,
@@ -83,6 +85,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...WORKSPACE_IMPORT_TRANSLATIONS.es,
     ...RUN_HISTORY_TRANSLATIONS.es,
     ...RUN_DETAIL_NAVIGATION_TRANSLATIONS.es,
+    ...NOT_FOUND_TRANSLATIONS.es,
   },
   hi: {
     ...SYSTEMS_OVERVIEW_TRANSLATIONS.hi,
@@ -110,6 +113,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...WORKSPACE_IMPORT_TRANSLATIONS.hi,
     ...RUN_HISTORY_TRANSLATIONS.hi,
     ...RUN_DETAIL_NAVIGATION_TRANSLATIONS.hi,
+    ...NOT_FOUND_TRANSLATIONS.hi,
   },
   he: {
     ...SYSTEMS_OVERVIEW_TRANSLATIONS.he,
@@ -137,5 +141,6 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...WORKSPACE_IMPORT_TRANSLATIONS.he,
     ...RUN_HISTORY_TRANSLATIONS.he,
     ...RUN_DETAIL_NAVIGATION_TRANSLATIONS.he,
+    ...NOT_FOUND_TRANSLATIONS.he,
   },
 } as const;
