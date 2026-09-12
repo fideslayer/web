@@ -43,6 +43,14 @@ export function SystemRunsResourceState({
             </List.Item>
           ))}
         </List>
+        {isRetrying && (
+          <Group aria-live="polite" gap="xs">
+            <Loader size="xs" />
+            <Text c="dimmed" size="sm">
+              {t("ui.system.runsRetrying")}
+            </Text>
+          </Group>
+        )}
         <Button loading={isRetrying} onClick={onRetry} variant="light">
           {t("ui.system.runsRetry")}
         </Button>
