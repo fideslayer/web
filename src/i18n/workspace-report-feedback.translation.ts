@@ -20,6 +20,7 @@ export const WORKSPACE_REPORT_FEEDBACK_TRANSLATIONS = {
     "ui.workspaceReports.searchPlaceholder": "Search by name or description",
     "ui.workspaceReports.searchEmpty": "No reports match this search.",
     "ui.workspaceReports.clearSearch": "Clear search",
+    "ui.workspaceReports.resultCount": "Showing {filtered} of {total} reports",
   },
   hi: {
     "ui.workspaceReports.backToReports": "रिपोर्ट पर वापस जाएं",
@@ -42,6 +43,8 @@ export const WORKSPACE_REPORT_FEEDBACK_TRANSLATIONS = {
     "ui.workspaceReports.searchPlaceholder": "नाम या विवरण से खोजें",
     "ui.workspaceReports.searchEmpty": "इस खोज से कोई रिपोर्ट मेल नहीं खाती।",
     "ui.workspaceReports.clearSearch": "खोज साफ़ करें",
+    "ui.workspaceReports.resultCount":
+      "{total} में से {filtered} रिपोर्ट दिखाई जा रही हैं",
   },
   es: {
     "ui.workspaceReports.backToReports": "Volver a los informes",
@@ -65,6 +68,8 @@ export const WORKSPACE_REPORT_FEEDBACK_TRANSLATIONS = {
     "ui.workspaceReports.searchEmpty":
       "No hay informes que coincidan con esta búsqueda.",
     "ui.workspaceReports.clearSearch": "Borrar búsqueda",
+    "ui.workspaceReports.resultCount":
+      "Mostrando {filtered} de {total} informes",
   },
   he: {
     "ui.workspaceReports.backToReports": "חזרה לדוחות",
@@ -87,5 +92,6 @@ export const WORKSPACE_REPORT_FEEDBACK_TRANSLATIONS = {
     "ui.workspaceReports.searchPlaceholder": "חיפוש לפי שם או תיאור",
     "ui.workspaceReports.searchEmpty": "אין דוחות התואמים לחיפוש הזה.",
     "ui.workspaceReports.clearSearch": "ניקוי החיפוש",
+    "ui.workspaceReports.resultCount": "מוצגים {filtered} מתוך {total} דוחות",
   },
 } as const;

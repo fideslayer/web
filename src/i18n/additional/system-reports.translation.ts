@@ -17,6 +17,7 @@ export const SYSTEM_REPORTS_TRANSLATIONS = {
     "ui.system.reportsSearchPlaceholder": "Search by name or description",
     "ui.system.reportsSearchEmpty": "No Reports match this search.",
     "ui.system.reportsClearSearch": "Clear search",
+    "ui.system.reportsResultCount": "Showing {filtered} of {total} Reports",
     "ui.system.reportFlowUsageLoading": "Checking Flow use…",
     "ui.system.reportFlowUsageUnavailable":
       "Flow use is unavailable right now.",
@@ -41,6 +42,8 @@ export const SYSTEM_REPORTS_TRANSLATIONS = {
     "ui.system.reportsSearchPlaceholder": "नाम या विवरण से खोजें",
     "ui.system.reportsSearchEmpty": "इस खोज से कोई रिपोर्ट मेल नहीं खाती।",
     "ui.system.reportsClearSearch": "खोज साफ़ करें",
+    "ui.system.reportsResultCount":
+      "{total} में से {filtered} रिपोर्ट दिखाई जा रही हैं",
     "ui.system.reportFlowUsageLoading": "फ्लो उपयोग देखा जा रहा है…",
     "ui.system.reportFlowUsageUnavailable": "फ्लो उपयोग अभी उपलब्ध नहीं है।",
     "ui.system.reportFlowUsageRetry": "फिर कोशिश करें",
@@ -66,6 +69,7 @@ export const SYSTEM_REPORTS_TRANSLATIONS = {
     "ui.system.reportsSearchEmpty":
       "No hay informes que coincidan con esta búsqueda.",
     "ui.system.reportsClearSearch": "Borrar búsqueda",
+    "ui.system.reportsResultCount": "Mostrando {filtered} de {total} informes",
     "ui.system.reportFlowUsageLoading": "Comprobando el uso en flujos…",
     "ui.system.reportFlowUsageUnavailable":
       "El uso en flujos no está disponible ahora mismo.",
@@ -89,6 +93,7 @@ export const SYSTEM_REPORTS_TRANSLATIONS = {
     "ui.system.reportsSearchPlaceholder": "חיפוש לפי שם או תיאור",
     "ui.system.reportsSearchEmpty": "אין דוחות התואמים לחיפוש הזה.",
     "ui.system.reportsClearSearch": "ניקוי החיפוש",
+    "ui.system.reportsResultCount": "מוצגים {filtered} מתוך {total} דוחות",
     "ui.system.reportFlowUsageLoading": "בודק שימוש בזרימות…",
     "ui.system.reportFlowUsageUnavailable": "השימוש בזרימות אינו זמין כעת.",
     "ui.system.reportFlowUsageRetry": "ניסיון חוזר",

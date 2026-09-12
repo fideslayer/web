@@ -93,8 +93,8 @@ export function SystemReportsPage() {
       ) : null}
       {!reportsQuery.isPending && !reportsQuery.isError ? (
         <ReportCatalogSearchControls
-          hasMatches={filteredReports.length > 0}
-          hasReports={reports.length > 0}
+          filteredCount={filteredReports.length}
+          totalCount={reports.length}
           onQueryChange={(nextQuery) =>
             setSearchParameters(serializeReportCatalogSearch(nextQuery), {
               replace: true,
