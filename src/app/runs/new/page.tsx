@@ -26,12 +26,13 @@ export function NewRunPage() {
   });
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { workspaceName } = useParams();
+  const { systemId: routeSystemId, workspaceName } = useParams();
   const [searchParameters] = useSearchParams();
   const selection = runSetupSelectionFromSearchParameters(
     searchParameters,
     flows,
     reports,
+    routeSystemId ? decodeURIComponent(routeSystemId) : undefined,
   );
 
   return (
