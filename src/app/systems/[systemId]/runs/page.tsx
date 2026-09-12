@@ -9,7 +9,11 @@ import {
   useRunsQuery,
   useStartRunMutation,
 } from "../../../queries/flowsAndRuns";
-import { systemFlowPath, systemRunDetailPath } from "./runNavigation";
+import {
+  systemFlowPath,
+  systemRunDetailPath,
+  systemRunHistoryPath,
+} from "./runNavigation";
 import { SystemRunFlowCreationAction } from "./SystemRunFlowCreationAction";
 import {
   systemRunsResourceState,
@@ -18,7 +22,11 @@ import {
 import { SystemRunsResourceState } from "./SystemRunsResourceState";
 
 export function SystemRunsPage() {
-  const { systemId = "", workspaceName } = useParams();
+  const {
+    systemId = "",
+    workspaceId: routeWorkspaceId,
+    workspaceName,
+  } = useParams();
   const decodedSystemId = decodeURIComponent(systemId);
   const navigate = useNavigate();
   const { t } = useTranslation();
@@ -47,9 +55,11 @@ export function SystemRunsPage() {
   const newFlowPath = workspaceId
     ? APP_PATHS.newSystemFlow(workspaceId, decodedSystemId)
     : null;
-  const historyPath = workspaceName
-    ? APP_PATHS.workspaceSystemRunHistory(workspaceName, decodedSystemId)
-    : APP_PATHS.systemRunHistory(decodedSystemId);
+  const historyPath = systemRunHistoryPath(
+    workspaceName,
+    decodedSystemId,
+    routeWorkspaceId,
+  );
 
   return (
     <section className="system-home" aria-labelledby="system-runs-title">
@@ -79,20 +89,39 @@ export function SystemRunsPage() {
       ) : (
         <ChangeCoverageBoard
           flows={flows}
-          flowPath={(flowId) => systemFlowPath(workspaceName, flowId)}
+          flowPath={(flowId) =>
+            systemFlowPath(
+              workspaceName,
+              flowId,
+              routeWorkspaceId,
+              decodedSystemId,
+            )
+          }
           runs={runs}
           emptyAction={
             <SystemRunFlowCreationAction newFlowPath={newFlowPath} />
           }
           onOpenRun={(runId) => {
             void navigate(
-              systemRunDetailPath(workspaceName, decodedSystemId, runId),
+              systemRunDetailPath(
+                workspaceName,
+                decodedSystemId,
+                runId,
+                undefined,
+                routeWorkspaceId,
+              ),
             );
           }}
           onStartRun={async (flowId) => {
             const run = await startRunMutation.mutateAsync({ flowId });
             void navigate(
-              systemRunDetailPath(workspaceName, decodedSystemId, run.id),
+              systemRunDetailPath(
+                workspaceName,
+                decodedSystemId,
+                run.id,
+                undefined,
+                routeWorkspaceId,
+              ),
             );
           }}
         />

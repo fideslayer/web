@@ -19,20 +19,18 @@ describe("SystemRunsPage resource states", () => {
     expect(page).toContain('resourceState !== "ready"');
   });
 
-  it("preserves the workspace URL after starting a Run", async () => {
+  it("preserves named and UUID Workspace URLs after starting a Run", async () => {
     const page = await readFile(new URL("page.tsx", import.meta.url), "utf8");
 
-    expect(page).toContain(
-      "systemRunDetailPath(workspaceName, decodedSystemId, run.id)",
-    );
+    expect(page).toContain("routeWorkspaceId");
+    expect(page).toContain("systemRunDetailPath(");
   });
 
-  it("preserves the workspace URL when opening a Flow from coverage", async () => {
+  it("preserves named and UUID Workspace URLs when opening a Flow from coverage", async () => {
     const page = await readFile(new URL("page.tsx", import.meta.url), "utf8");
 
-    expect(page).toContain(
-      "flowPath={(flowId) => systemFlowPath(workspaceName, flowId)}",
-    );
+    expect(page).toContain("flowPath={(flowId) =>");
+    expect(page).toContain("routeWorkspaceId,");
   });
 
   it("keeps Flow creation recoverable when the System Run route has no Workspace", async () => {

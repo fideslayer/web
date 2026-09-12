@@ -25,6 +25,7 @@ type SystemRunHistoryContentProperties = {
   runsPath: string;
   systemId: string;
   systemRuns: Run[];
+  workspaceId: string | undefined;
   workspaceName: string | undefined;
 };
 
@@ -43,6 +44,7 @@ export function SystemRunHistoryContent({
   runsPath,
   systemId,
   systemRuns,
+  workspaceId,
   workspaceName,
 }: SystemRunHistoryContentProperties) {
   return (
@@ -72,6 +74,7 @@ export function SystemRunHistoryContent({
         runs={paginateRunHistory(runs, page)}
         returnTo={returnTo}
         systemId={systemId}
+        workspaceId={workspaceId}
         workspaceName={workspaceName}
       />
       {runs.length === 0 ? (

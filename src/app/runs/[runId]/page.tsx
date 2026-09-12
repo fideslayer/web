@@ -19,7 +19,7 @@ import { RunDetailNavigationRecovery } from "./RunDetailNavigationRecovery";
 
 export function RunDetailPage() {
   const navigate = useNavigate();
-  const { runId, systemId, workspaceName } = useParams();
+  const { runId, systemId, workspaceId, workspaceName } = useParams();
   const [searchParameters] = useSearchParams();
   const { t } = useTranslation();
   const flowsQuery = useFlowsQuery();
@@ -38,7 +38,9 @@ export function RunDetailPage() {
     runs: runsQuery,
   });
 
-  const systemRuns = systemId ? systemRunsPath(workspaceName, systemId) : null;
+  const systemRuns = systemId
+    ? systemRunsPath(workspaceName, systemId, workspaceId)
+    : null;
   const returnPath = systemRunHistoryReturnPath(
     searchParameters.get("returnTo"),
     systemRuns ?? APP_PATHS.home,
@@ -55,7 +57,11 @@ export function RunDetailPage() {
               : t("ui.system.backToRuns")}
           </Anchor>
         ) : null}
-        <RunFlowLink flow={flow} workspaceName={workspaceName} />
+        <RunFlowLink
+          flow={flow}
+          workspaceId={workspaceId}
+          workspaceName={workspaceName}
+        />
       </Stack>
       {unavailableResources.length > 0 ? (
         <RunDetailNavigationRecovery

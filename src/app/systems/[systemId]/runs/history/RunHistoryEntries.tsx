@@ -10,6 +10,7 @@ type RunHistoryEntriesProps = {
   runs: Run[];
   returnTo: string;
   systemId: string;
+  workspaceId: string | undefined;
   workspaceName: string | undefined;
 };
 
@@ -18,6 +19,7 @@ export function RunHistoryEntries({
   runs,
   returnTo,
   systemId,
+  workspaceId,
   workspaceName,
 }: RunHistoryEntriesProps) {
   const { t } = useTranslation();
@@ -54,7 +56,13 @@ export function RunHistoryEntries({
         </Text>
         <Anchor
           component={Link}
-          to={systemRunDetailPath(workspaceName, systemId, run.id, returnTo)}
+          to={systemRunDetailPath(
+            workspaceName,
+            systemId,
+            run.id,
+            returnTo,
+            workspaceId,
+          )}
           w="fit-content"
         >
           {runStatusLabel[run.status]}
