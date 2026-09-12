@@ -8,6 +8,9 @@ import { NewReportPage } from "../reports/new/page";
 import { EditReportPage } from "../reports/[reportId]/page";
 import { NewRunPage } from "../runs/new/page";
 import { FlowPage } from "../flows/[flowId]/page";
+import { RunDetailPage } from "../runs/[runId]/page";
+import { SystemRunHistoryPage } from "../systems/[systemId]/runs/history/page";
+import { SystemRunsPage } from "../systems/[systemId]/runs/page";
 
 export const workspaceNameRoutes = [
   {
@@ -27,6 +30,16 @@ export const workspaceNameRoutes = [
       { path: "reports/:reportId", element: <EditReportPage /> },
       { path: "flows/:flowId", element: <FlowPage /> },
       { path: "runs/new", element: <NewRunPage /> },
+      { path: "systems/:systemId/runs", element: <SystemRunsPage /> },
+      {
+        path: "systems/:systemId/runs/history",
+        element: <SystemRunHistoryPage />,
+      },
+      { path: "systems/:systemId/runs/new", element: <NewRunPage /> },
+      {
+        path: "systems/:systemId/runs/:runId",
+        element: <RunDetailPage />,
+      },
     ],
   },
 ] satisfies RouteObject[];
