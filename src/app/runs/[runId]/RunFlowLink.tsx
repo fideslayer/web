@@ -6,10 +6,15 @@ import { systemFlowPath } from "../../systems/[systemId]/runs/runNavigation";
 
 type RunFlowLinkProperties = {
   flow: Flow | null;
+  workspaceId: string | undefined;
   workspaceName: string | undefined;
 };
 
-export function RunFlowLink({ flow, workspaceName }: RunFlowLinkProperties) {
+export function RunFlowLink({
+  flow,
+  workspaceId,
+  workspaceName,
+}: RunFlowLinkProperties) {
   const { t } = useTranslation();
 
   if (!flow) return null;
@@ -17,7 +22,7 @@ export function RunFlowLink({ flow, workspaceName }: RunFlowLinkProperties) {
   return (
     <Anchor
       component={Link}
-      to={systemFlowPath(workspaceName, flow.id)}
+      to={systemFlowPath(workspaceName, flow.id, workspaceId, flow.system_id)}
       w="fit-content"
     >
       {t("ui.runs.viewFlow", { name: flow.name })}

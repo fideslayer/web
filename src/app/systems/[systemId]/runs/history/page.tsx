@@ -21,7 +21,11 @@ import {
 } from "./system-run-history-resource-state";
 
 export function SystemRunHistoryPage() {
-  const { systemId = "", workspaceName } = useParams();
+  const {
+    systemId = "",
+    workspaceId: routeWorkspaceId,
+    workspaceName,
+  } = useParams();
   const returnTo = useRunHistoryReturnTo();
   const [searchParameters, setSearchParameters] = useSearchParams();
   const decodedSystemId = decodeURIComponent(systemId);
@@ -46,7 +50,11 @@ export function SystemRunHistoryPage() {
     filters.page,
     runs.length,
   );
-  const runsPath = systemRunsPath(workspaceName, decodedSystemId);
+  const runsPath = systemRunsPath(
+    workspaceName,
+    decodedSystemId,
+    routeWorkspaceId,
+  );
   const newFlowPath = useNewSystemFlowPathForRunHistory(
     decodedSystemId,
     workspaceName,
@@ -119,6 +127,7 @@ export function SystemRunHistoryPage() {
           runsPath={runsPath}
           systemId={decodedSystemId}
           systemRuns={systemRuns}
+          workspaceId={routeWorkspaceId}
           workspaceName={workspaceName}
         />
       ) : null}

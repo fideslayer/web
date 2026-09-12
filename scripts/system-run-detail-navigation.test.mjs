@@ -9,7 +9,7 @@ test("System-scoped Run details preserve a safe return destination", () => {
 
   assert.match(
     page,
-    /const systemRuns = systemId[\s\S]*systemRunsPath\(workspaceName, systemId\)/,
+    /const systemRuns = systemId[\s\S]*systemRunsPath\(workspaceName, systemId, workspaceId\)/,
     "System Run details should derive their fallback from the active System route",
   );
   assert.match(
