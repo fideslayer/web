@@ -949,6 +949,15 @@ test("Next.js route migration preserves the legacy fallback", () => {
   );
   assert.match(workspaceNameNewReportPage, /NewReportClient/);
 
+  const workspaceNameSystemNewReportPage = read(
+    "app/workspace/[workspaceName]/systems/[systemId]/reports/new/page.next.tsx",
+  );
+  assert.match(workspaceNameSystemNewReportPage, /NewReportClient/);
+  const workspaceIdSystemNewReportPage = read(
+    "app/workspaces/[workspaceId]/systems/[systemId]/reports/new/page.next.tsx",
+  );
+  assert.match(workspaceIdSystemNewReportPage, /NewReportClient/);
+
   const newReportClient = read("app/reports/new/NewReportClient.tsx");
   assert.match(newReportClient, /"use client"/);
   assert.match(newReportClient, /dynamic/);
@@ -966,6 +975,14 @@ test("Next.js route migration preserves the legacy fallback", () => {
   assert.match(newReportRoute, /\/:workspaceName\/reports\/new/);
   assert.match(newReportRoute, /\/workspace\/:workspaceName\/reports\/new/);
   assert.match(newReportRoute, /\/workspaces\/:workspaceId\/reports\/new/);
+  assert.match(
+    newReportRoute,
+    /\/workspace\/:workspaceName\/systems\/:systemId\/reports\/new/,
+  );
+  assert.match(
+    newReportRoute,
+    /\/workspaces\/:workspaceId\/systems\/:systemId\/reports\/new/,
+  );
   assert.match(newReportRoute, /<NewReportPage\s*\/>/);
 
   const reportDetailPage = read("app/reports/[reportId]/page.next.tsx");
