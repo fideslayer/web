@@ -7,7 +7,7 @@ import {
   Text,
   Title,
 } from "@mantine/core";
-import { useLocation, useParams, useSearchParams } from "react-router-dom";
+import { useLocation, useParams } from "react-router-dom";
 import { useWorkspaceContext } from "../../../../auth/workspace-context";
 import { useTranslation } from "../../../../i18n";
 import { APP_PATHS } from "../../../paths";
@@ -17,15 +17,11 @@ import {
   useSystemReportsQuery,
 } from "../../../queries/flowsAndRuns";
 import { ReportCatalogSearchControls } from "./ReportCatalogSearchControls";
-import {
-  filterSystemReports,
-  reportCatalogSearchFromSearchParameters,
-  serializeReportCatalogSearch,
-} from "./reportCatalogSearch";
 import { SystemReportCatalogItem } from "./SystemReportCatalogItem";
 import { SystemReportCreationAction } from "./SystemReportCreationAction";
 import { SystemReportEmptyState } from "./SystemReportEmptyState";
 import { SystemReportFlowCreationAction } from "./SystemReportFlowCreationAction";
+import { useSystemReportCatalogFilters } from "./useSystemReportCatalogFilters";
 
 export function SystemReportsPage() {
   const { t } = useTranslation();
@@ -36,7 +32,6 @@ export function SystemReportsPage() {
   } = useParams();
   const location = useLocation();
   const decodedSystemId = decodeURIComponent(systemId);
-  const [searchParameters, setSearchParameters] = useSearchParams();
   const { selectedWorkspaceId, workspaces } = useWorkspaceContext();
   const workspaceId =
     routeWorkspaceId ??
@@ -51,8 +46,9 @@ export function SystemReportsPage() {
   const flows = (flowsQuery.data ?? []).filter(
     (flow) => flow.system_id === decodedSystemId,
   );
-  const query = reportCatalogSearchFromSearchParameters(searchParameters);
-  const filteredReports = filterSystemReports(reports, query);
+  const usageFilterAvailable = flowsQuery.isSuccess;
+  const { filteredReports, query, setQuery, setUnusedOnly, unusedOnly } =
+    useSystemReportCatalogFilters({ flows, reports, usageFilterAvailable });
   const newFlowPath = workspaceId
     ? APP_PATHS.newSystemFlow(workspaceId, decodedSystemId)
     : null;
@@ -94,13 +90,12 @@ export function SystemReportsPage() {
       {!reportsQuery.isPending && !reportsQuery.isError ? (
         <ReportCatalogSearchControls
           filteredCount={filteredReports.length}
+          onUnusedOnlyChange={setUnusedOnly}
           totalCount={reports.length}
-          onQueryChange={(nextQuery) =>
-            setSearchParameters(serializeReportCatalogSearch(nextQuery), {
-              replace: true,
-            })
-          }
+          onQueryChange={setQuery}
           query={query}
+          unusedOnly={unusedOnly}
+          usageFilterAvailable={usageFilterAvailable}
         />
       ) : null}
       {!reportsQuery.isPending &&

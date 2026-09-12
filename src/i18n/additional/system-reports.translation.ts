@@ -18,6 +18,9 @@ export const SYSTEM_REPORTS_TRANSLATIONS = {
     "ui.system.reportsSearchEmpty": "No Reports match this search.",
     "ui.system.reportsClearSearch": "Clear search",
     "ui.system.reportsResultCount": "Showing {filtered} of {total} Reports",
+    "ui.system.reportsUnusedFilter": "Only Reports not used in a Flow",
+    "ui.system.reportsUnusedFilterUnavailable":
+      "Report usage must load before this filter is available.",
     "ui.system.reportFlowUsageLoading": "Checking Flow use…",
     "ui.system.reportFlowUsageUnavailable":
       "Flow use is unavailable right now.",
@@ -44,6 +47,10 @@ export const SYSTEM_REPORTS_TRANSLATIONS = {
     "ui.system.reportsClearSearch": "खोज साफ़ करें",
     "ui.system.reportsResultCount":
       "{total} में से {filtered} रिपोर्ट दिखाई जा रही हैं",
+    "ui.system.reportsUnusedFilter":
+      "केवल वे रिपोर्ट जो किसी फ्लो में उपयोग नहीं हुई हैं",
+    "ui.system.reportsUnusedFilterUnavailable":
+      "इस फ़िल्टर के उपलब्ध होने से पहले रिपोर्ट उपयोग लोड होना चाहिए।",
     "ui.system.reportFlowUsageLoading": "फ्लो उपयोग देखा जा रहा है…",
     "ui.system.reportFlowUsageUnavailable": "फ्लो उपयोग अभी उपलब्ध नहीं है।",
     "ui.system.reportFlowUsageRetry": "फिर कोशिश करें",
@@ -70,6 +77,9 @@ export const SYSTEM_REPORTS_TRANSLATIONS = {
       "No hay informes que coincidan con esta búsqueda.",
     "ui.system.reportsClearSearch": "Borrar búsqueda",
     "ui.system.reportsResultCount": "Mostrando {filtered} de {total} informes",
+    "ui.system.reportsUnusedFilter": "Solo informes que no se usan en un flujo",
+    "ui.system.reportsUnusedFilterUnavailable":
+      "El uso de los informes debe cargarse antes de que este filtro esté disponible.",
     "ui.system.reportFlowUsageLoading": "Comprobando el uso en flujos…",
     "ui.system.reportFlowUsageUnavailable":
       "El uso en flujos no está disponible ahora mismo.",
@@ -94,6 +104,9 @@ export const SYSTEM_REPORTS_TRANSLATIONS = {
     "ui.system.reportsSearchEmpty": "אין דוחות התואמים לחיפוש הזה.",
     "ui.system.reportsClearSearch": "ניקוי החיפוש",
     "ui.system.reportsResultCount": "מוצגים {filtered} מתוך {total} דוחות",
+    "ui.system.reportsUnusedFilter": "רק דוחות שלא נעשה בהם שימוש בזרימה",
+    "ui.system.reportsUnusedFilterUnavailable":
+      "יש לטעון את השימוש בדוחות לפני שהמסנן הזה זמין.",
     "ui.system.reportFlowUsageLoading": "בודק שימוש בזרימות…",
     "ui.system.reportFlowUsageUnavailable": "השימוש בזרימות אינו זמין כעת.",
     "ui.system.reportFlowUsageRetry": "ניסיון חוזר",
