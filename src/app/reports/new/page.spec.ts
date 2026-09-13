@@ -6,6 +6,7 @@ describe("New Report System handoff", () => {
     const page = await readFile(new URL("./page.tsx", import.meta.url), "utf8");
 
     expect(page).toContain("systemReportCreationContext(");
+    expect(page).toContain("systemReportCreationRouteContext(");
     expect(page).toContain("APP_PATHS.newSystemFlowWithReport(");
     expect(page).toContain('t("ui.system.reportsUseInFlow")');
     expect(page).toContain('t("ui.workspaceReports.backToReports")');

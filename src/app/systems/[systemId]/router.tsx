@@ -2,6 +2,7 @@ import type { RouteObject } from "react-router-dom";
 import { EnvironmentsPage } from "../../environments/page";
 import { FlowPage } from "../../flows/[flowId]/page";
 import { EditReportPage } from "../../reports/[reportId]/page";
+import { NewReportPage } from "../../reports/new/page";
 import { RunDetailPage } from "../../runs/[runId]/page";
 import { NewRunPage } from "../../runs/new/page";
 import { SystemFlowsPage } from "./flows/page";
@@ -19,6 +20,7 @@ export const systemRoutes = [
       { path: "flows", element: <SystemFlowsPage /> },
       { path: "flows/:flowId", element: <FlowPage /> },
       { path: "reports", element: <SystemReportsPage /> },
+      { path: "reports/new", element: <NewReportPage /> },
       { path: "reports/:reportId", element: <EditReportPage /> },
       { path: "runs", element: <SystemRunsPage /> },
       { path: "runs/history", element: <SystemRunHistoryPage /> },
@@ -37,6 +39,7 @@ export const workspaceSystemRoutes = [
       { path: "flows", element: <SystemFlowsPage /> },
       { path: "flows/:flowId", element: <FlowPage /> },
       { path: "reports", element: <SystemReportsPage /> },
+      { path: "reports/new", element: <NewReportPage /> },
       { path: "reports/:reportId", element: <EditReportPage /> },
       { path: "runs", element: <SystemRunsPage /> },
       { path: "runs/history", element: <SystemRunHistoryPage /> },

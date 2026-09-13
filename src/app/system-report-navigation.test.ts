@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   systemReportCreationContext,
+  systemReportCreationRouteContext,
   systemReportCreationPath,
   systemReportPath,
   systemReportReturnPath,
@@ -96,5 +97,28 @@ describe("system report creation navigation", () => {
       systemId: "system/1",
     });
     expect(systemReportCreationContext("https://example.com")).toBeNull();
+  });
+
+  it("derives the System catalog context from a direct creation route", () => {
+    expect(
+      systemReportCreationRouteContext({
+        systemId: "system%2F1",
+        workspaceId: "workspace/1",
+        workspaceName: undefined,
+      }),
+    ).toEqual({
+      returnPath: "/workspaces/workspace%2F1/systems/system%2F1/reports",
+      systemId: "system/1",
+    });
+    expect(
+      systemReportCreationRouteContext({
+        systemId: "system%2F1",
+        workspaceId: undefined,
+        workspaceName: "quality-team",
+      }),
+    ).toEqual({
+      returnPath: "/workspace/quality-team/systems/system%2F1/reports",
+      systemId: "system/1",
+    });
   });
 });

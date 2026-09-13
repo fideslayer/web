@@ -2,25 +2,25 @@ import { Button } from "@mantine/core";
 import { Link } from "react-router-dom";
 import { useTranslation } from "../../../../i18n";
 import { APP_PATHS } from "../../../paths";
-import { systemReportCreationPath } from "../../../system-report-navigation";
+import { workspaceIdSystemPath } from "../../../workspace-id-system-path";
 
 type SystemReportCreationActionProps = {
-  returnPath: string;
+  systemId: string;
+  workspaceId: string | undefined;
   workspaceName: string | undefined;
 };
 
 export function SystemReportCreationAction({
-  returnPath,
+  systemId,
+  workspaceId,
   workspaceName,
 }: SystemReportCreationActionProps) {
   const { t } = useTranslation();
-  const newReportPath = workspaceName
-    ? APP_PATHS.workspaceNewReport(workspaceName)
-    : APP_PATHS.newReport;
-  const reportCreationPath = systemReportCreationPath(
-    newReportPath,
-    returnPath,
-  );
+  const reportCreationPath = workspaceId
+    ? workspaceIdSystemPath(workspaceId, systemId, "reports/new")
+    : workspaceName
+      ? `${APP_PATHS.workspaceSystemReports(workspaceName, systemId)}/new`
+      : `${APP_PATHS.systemReports(systemId)}/new`;
 
   return (
     <Button component={Link} to={reportCreationPath}>

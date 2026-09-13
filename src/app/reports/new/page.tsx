@@ -1,11 +1,14 @@
 import { useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import { Button, Group, Paper, Stack, Title } from "@mantine/core";
 import { useCreateWorkspaceReportMutation } from "../../queries/workspaceReports";
 import { WorkspaceReportForm } from "../../../components/WorkspaceReportForm/WorkspaceReportForm";
 import { useTranslation } from "../../../i18n";
 import { APP_PATHS } from "../../paths";
-import { systemReportCreationContext } from "../../system-report-navigation";
+import {
+  systemReportCreationContext,
+  systemReportCreationRouteContext,
+} from "../../system-report-navigation";
 import { useWorkspaceReportScope } from "../workspace-report-scope";
 
 export function NewReportPage() {
@@ -13,12 +16,21 @@ export function NewReportPage() {
   const createReport = useCreateWorkspaceReportMutation(workspaceId);
   const { t } = useTranslation();
   const [searchParameters] = useSearchParams();
+  const {
+    systemId: routeSystemId,
+    workspaceId: routeWorkspaceId,
+    workspaceName: routeWorkspaceName,
+  } = useParams();
   const [createdReport, setCreatedReport] = useState<{ id: string } | null>(
     null,
   );
-  const creationContext = systemReportCreationContext(
-    searchParameters.get("returnTo"),
-  );
+  const creationContext =
+    systemReportCreationContext(searchParameters.get("returnTo")) ??
+    systemReportCreationRouteContext({
+      systemId: routeSystemId,
+      workspaceId: routeWorkspaceId,
+      workspaceName: routeWorkspaceName,
+    });
   const systemFlowPath =
     creationContext && workspaceId && createdReport
       ? APP_PATHS.newSystemFlowWithReport(

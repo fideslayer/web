@@ -1,4 +1,5 @@
 import { APP_PATHS } from "./paths";
+import { workspaceIdSystemPath } from "./workspace-id-system-path";
 
 const systemReportsPathPattern =
   /^\/(?:(?:workspace|workspaces)\/[^/?#]+\/)?systems\/([^/?#]+)\/reports(?:\?[^#]*)?$/;
@@ -61,6 +62,31 @@ export function systemReportCreationContext(
 
   try {
     return { returnPath, systemId: decodeURIComponent(encodedSystemId) };
+  } catch {
+    return null;
+  }
+}
+
+export function systemReportCreationRouteContext({
+  systemId,
+  workspaceId,
+  workspaceName,
+}: {
+  systemId: string | undefined;
+  workspaceId: string | undefined;
+  workspaceName: string | undefined;
+}): SystemReportCreationContext | null {
+  if (!systemId) return null;
+
+  try {
+    const decodedSystemId = decodeURIComponent(systemId);
+    const returnPath = workspaceId
+      ? workspaceIdSystemPath(workspaceId, decodedSystemId, "reports")
+      : workspaceName
+        ? APP_PATHS.workspaceSystemReports(workspaceName, decodedSystemId)
+        : APP_PATHS.systemReports(decodedSystemId);
+
+    return { returnPath, systemId: decodedSystemId };
   } catch {
     return null;
   }
