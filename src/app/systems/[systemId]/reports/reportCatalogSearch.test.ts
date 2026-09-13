@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { SystemReport } from "../../../../apiTypes";
 import {
+  activeUnusedReportsFilterFromSearchParameters,
   filterUnusedSystemReports,
   filterSystemReports,
   reportCatalogSearchFromSearchParameters,
@@ -76,6 +77,12 @@ describe("System Report catalog search", () => {
     ).toBe(true);
     expect(
       unusedReportsFilterFromSearchParameters(new URLSearchParams("usage=all")),
+    ).toBe(false);
+    expect(
+      activeUnusedReportsFilterFromSearchParameters(
+        new URLSearchParams("usage=unused"),
+        false,
+      ),
     ).toBe(false);
   });
 });
