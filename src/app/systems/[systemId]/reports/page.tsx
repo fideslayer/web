@@ -47,8 +47,14 @@ export function SystemReportsPage() {
     (flow) => flow.system_id === decodedSystemId,
   );
   const usageFilterAvailable = flowsQuery.isSuccess;
-  const { filteredReports, query, setQuery, setUnusedOnly, unusedOnly } =
-    useSystemReportCatalogFilters({ flows, reports, usageFilterAvailable });
+  const {
+    clearFilters,
+    filteredReports,
+    query,
+    setQuery,
+    setUnusedOnly,
+    unusedOnly,
+  } = useSystemReportCatalogFilters({ flows, reports, usageFilterAvailable });
   const newFlowPath = workspaceId
     ? APP_PATHS.newSystemFlow(workspaceId, decodedSystemId)
     : null;
@@ -90,6 +96,7 @@ export function SystemReportsPage() {
       {!reportsQuery.isPending && !reportsQuery.isError ? (
         <ReportCatalogSearchControls
           filteredCount={filteredReports.length}
+          onClearFilters={clearFilters}
           onUnusedOnlyChange={setUnusedOnly}
           totalCount={reports.length}
           onQueryChange={setQuery}

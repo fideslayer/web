@@ -17,6 +17,7 @@ export const SYSTEM_REPORTS_TRANSLATIONS = {
     "ui.system.reportsSearchPlaceholder": "Search by name or description",
     "ui.system.reportsSearchEmpty": "No Reports match this search.",
     "ui.system.reportsClearSearch": "Clear search",
+    "ui.system.reportsClearFilters": "Clear filters",
     "ui.system.reportsResultCount": "Showing {filtered} of {total} Reports",
     "ui.system.reportsUnusedFilter": "Only Reports not used in a Flow",
     "ui.system.reportsUnusedFilterUnavailable":
@@ -45,6 +46,7 @@ export const SYSTEM_REPORTS_TRANSLATIONS = {
     "ui.system.reportsSearchPlaceholder": "नाम या विवरण से खोजें",
     "ui.system.reportsSearchEmpty": "इस खोज से कोई रिपोर्ट मेल नहीं खाती।",
     "ui.system.reportsClearSearch": "खोज साफ़ करें",
+    "ui.system.reportsClearFilters": "फ़िल्टर साफ़ करें",
     "ui.system.reportsResultCount":
       "{total} में से {filtered} रिपोर्ट दिखाई जा रही हैं",
     "ui.system.reportsUnusedFilter":
@@ -76,6 +78,7 @@ export const SYSTEM_REPORTS_TRANSLATIONS = {
     "ui.system.reportsSearchEmpty":
       "No hay informes que coincidan con esta búsqueda.",
     "ui.system.reportsClearSearch": "Borrar búsqueda",
+    "ui.system.reportsClearFilters": "Borrar filtros",
     "ui.system.reportsResultCount": "Mostrando {filtered} de {total} informes",
     "ui.system.reportsUnusedFilter": "Solo informes que no se usan en un flujo",
     "ui.system.reportsUnusedFilterUnavailable":
@@ -103,6 +106,7 @@ export const SYSTEM_REPORTS_TRANSLATIONS = {
     "ui.system.reportsSearchPlaceholder": "חיפוש לפי שם או תיאור",
     "ui.system.reportsSearchEmpty": "אין דוחות התואמים לחיפוש הזה.",
     "ui.system.reportsClearSearch": "ניקוי החיפוש",
+    "ui.system.reportsClearFilters": "ניקוי מסננים",
     "ui.system.reportsResultCount": "מוצגים {filtered} מתוך {total} דוחות",
     "ui.system.reportsUnusedFilter": "רק דוחות שלא נעשה בהם שימוש בזרימה",
     "ui.system.reportsUnusedFilterUnavailable":
