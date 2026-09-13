@@ -2,8 +2,11 @@ name: Web image
 
 # cspell:ignore buildx
 
-# CI/CD is temporarily disabled; image validation and publishing remain manually runnable.
 on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       publish:
@@ -26,6 +29,10 @@ concurrency:
 
 env:
   IMAGE_TAG: ${{ github.sha }}
+  VITE_AUTH0_DOMAIN: storybook.example.test
+  VITE_AUTH0_CLIENT_ID: storybook-client
+  VITE_AUTH0_AUDIENCE: storybook-audience
+  VITE_AGENT_MCP_AUDIENCE: storybook-mcp-audience
 
 jobs:
   validate:
@@ -34,6 +41,24 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Validate WCAG AA with axe
+        run: pnpm audit:wcag
 
       - name: Set up Docker builder
         uses: docker/setup-buildx-action@v3

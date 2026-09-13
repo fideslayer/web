@@ -54,3 +54,18 @@ test("browser accessibility gates run on main pull requests with read-only permi
   assert.match(workflow, /actions\/setup-node@v6/);
   assert.match(workflow, /actions\/upload-artifact@v5/);
 });
+
+test("Web image validation audits WCAG on main pull requests and pushes", () => {
+  const workflow = readFileSync(
+    join(workflowDirectory, "web-image.yml"),
+    "utf8",
+  );
+  assert.match(workflow, /pull_request:\n\s+branches: \[main\]/);
+  assert.match(workflow, /push:\n\s+branches: \[main\]/);
+  assert.match(workflow, /permissions:\n\s+contents: read/);
+  assert.match(workflow, /corepack enable/);
+  assert.match(workflow, /actions\/setup-node@v4/);
+  assert.match(workflow, /pnpm install --frozen-lockfile/);
+  assert.match(workflow, /playwright install --with-deps chromium/);
+  assert.match(workflow, /pnpm audit:wcag/);
+});
