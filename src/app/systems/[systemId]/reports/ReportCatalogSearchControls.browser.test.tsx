@@ -45,7 +45,26 @@ test("clears the active unused Reports filter", async () => {
     .toHaveTextContent("Showing 2 of 2 Reports");
 });
 
-function SearchControlsHarness() {
+test("does not present an inactive usage filter as selected", async () => {
+  renderSearchControls({ usageFilterAvailable: false });
+
+  await expect
+    .element(
+      page.getByRole("checkbox", { name: "Only Reports not used in a Flow" }),
+    )
+    .not.toBeChecked();
+  await expect
+    .element(
+      page.getByRole("checkbox", { name: "Only Reports not used in a Flow" }),
+    )
+    .toBeDisabled();
+});
+
+function SearchControlsHarness({
+  usageFilterAvailable = true,
+}: {
+  usageFilterAvailable?: boolean;
+}) {
   const [unusedOnly, setUnusedOnly] = useState(false);
 
   return (
@@ -57,19 +76,23 @@ function SearchControlsHarness() {
       query=""
       totalCount={2}
       unusedOnly={unusedOnly}
-      usageFilterAvailable
+      usageFilterAvailable={usageFilterAvailable}
     />
   );
 }
 
-function renderSearchControls() {
+function renderSearchControls({
+  usageFilterAvailable,
+}: {
+  usageFilterAvailable?: boolean;
+} = {}) {
   container = document.createElement("div");
   document.body.append(container);
   root = createRoot(container);
   root.render(
     <MantineProvider>
       <I18nProvider initialLocale="en">
-        <SearchControlsHarness />
+        <SearchControlsHarness usageFilterAvailable={usageFilterAvailable} />
       </I18nProvider>
     </MantineProvider>,
   );

@@ -27,6 +27,16 @@ export function unusedReportsFilterFromSearchParameters(
   return result.success && result.data.usage === "unused";
 }
 
+export function activeUnusedReportsFilterFromSearchParameters(
+  searchParameters: URLSearchParams,
+  usageFilterAvailable: boolean,
+) {
+  return (
+    usageFilterAvailable &&
+    unusedReportsFilterFromSearchParameters(searchParameters)
+  );
+}
+
 export function serializeReportCatalogSearch(
   query: string,
   unusedOnly = false,
