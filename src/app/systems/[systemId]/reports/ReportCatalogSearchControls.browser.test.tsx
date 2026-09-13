@@ -27,12 +27,31 @@ test("filters the System Report catalogue to reports unused by Flows", async () 
     .toHaveTextContent("Showing 1 of 2 Reports");
 });
 
+test("clears the active unused Reports filter", async () => {
+  renderSearchControls();
+
+  await page
+    .getByRole("checkbox", { name: "Only Reports not used in a Flow" })
+    .click();
+  await page.getByRole("button", { name: "Clear filters" }).click();
+
+  await expect
+    .element(
+      page.getByRole("checkbox", { name: "Only Reports not used in a Flow" }),
+    )
+    .not.toBeChecked();
+  await expect
+    .element(page.getByRole("status"))
+    .toHaveTextContent("Showing 2 of 2 Reports");
+});
+
 function SearchControlsHarness() {
   const [unusedOnly, setUnusedOnly] = useState(false);
 
   return (
     <ReportCatalogSearchControls
       filteredCount={unusedOnly ? 1 : 2}
+      onClearFilters={() => setUnusedOnly(false)}
       onQueryChange={() => undefined}
       onUnusedOnlyChange={setUnusedOnly}
       query=""

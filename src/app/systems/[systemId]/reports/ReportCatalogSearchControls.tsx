@@ -12,6 +12,7 @@ import { reportCatalogSearchFeedback } from "../../../reportCatalogSearchFeedbac
 
 type ReportCatalogSearchControlsProps = {
   filteredCount: number;
+  onClearFilters: () => void;
   onQueryChange: (query: string) => void;
   onUnusedOnlyChange: (unusedOnly: boolean) => void;
   query: string;
@@ -22,6 +23,7 @@ type ReportCatalogSearchControlsProps = {
 
 export function ReportCatalogSearchControls({
   filteredCount,
+  onClearFilters,
   onQueryChange,
   onUnusedOnlyChange,
   query,
@@ -66,9 +68,9 @@ export function ReportCatalogSearchControls({
             total: String(totalCount),
           })}
         </Text>
-        {feedback.showClearSearchAction ? (
-          <Button onClick={() => onQueryChange("")} size="xs" variant="subtle">
-            {t("ui.system.reportsClearSearch")}
+        {feedback.hasActiveQuery || unusedOnly ? (
+          <Button onClick={onClearFilters} size="xs" variant="subtle">
+            {t("ui.system.reportsClearFilters")}
           </Button>
         ) : null}
       </Group>
@@ -76,8 +78,8 @@ export function ReportCatalogSearchControls({
         <Paper className="empty" p="xl" role="status" withBorder>
           <Stack align="flex-start">
             <Text>{t("ui.system.reportsSearchEmpty")}</Text>
-            <Button onClick={() => onQueryChange("")} variant="light">
-              {t("ui.system.reportsClearSearch")}
+            <Button onClick={onClearFilters} variant="light">
+              {t("ui.system.reportsClearFilters")}
             </Button>
           </Stack>
         </Paper>

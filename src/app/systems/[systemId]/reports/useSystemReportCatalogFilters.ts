@@ -38,6 +38,16 @@ export function useSystemReportCatalogFilters({
       replace: true,
     });
   };
+  const clearFilters = () => {
+    setSearchParameters({}, { replace: true });
+  };
 
-  return { filteredReports, query, setQuery, setUnusedOnly, unusedOnly };
+  return {
+    clearFilters,
+    filteredReports,
+    query,
+    setQuery,
+    setUnusedOnly,
+    unusedOnly,
+  };
 }
