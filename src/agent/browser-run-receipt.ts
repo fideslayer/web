@@ -38,11 +38,12 @@ export function createBrowserRun(
       },
       parent,
     );
-  const clean = () => {
+  const clean = (preserveIds = false) => {
     clearTimeout(timer);
     clearTimeout(receiptTimer);
     disconnect?.();
-    ids.clear();
+    disconnect = undefined;
+    if (!preserveIds) ids.clear();
   };
   const arm = () => {
     clearTimeout(timer);
@@ -50,10 +51,23 @@ export function createBrowserRun(
       () =>
         bestEffort(() => {
           report("stalled");
-          clean();
+          // A stall is nonterminal; retain only the capped IDs for recovery.
+          clean(true);
         }),
       stallMs,
     );
+  };
+  const watch = () => {
+    if (!dom) {
+      disconnect?.();
+      disconnect = watchAssistantReceipt(ids, () => {
+        if (dom || disposed) return;
+        dom = true;
+        report("dom_received");
+        clearTimeout(receiptTimer);
+        disconnect?.();
+      });
+    }
   };
   report("initialized");
   if (submitted) report("submitted");
@@ -72,16 +86,7 @@ export function createBrowserRun(
       if (messageId && messageId.length <= 128 && ids.size < 128)
         ids.add(messageId);
       if (count === 1) report("first_content");
-      if (!dom) {
-        disconnect?.();
-        disconnect = watchAssistantReceipt(ids, () => {
-          if (dom || disposed) return;
-          dom = true;
-          report("dom_received");
-          clearTimeout(receiptTimer);
-          disconnect?.();
-        });
-      }
+      watch();
       arm();
     },
     finish: (event: BrowserEvent) => {
@@ -90,7 +95,8 @@ export function createBrowserRun(
       clearTimeout(timer);
       report(event === "completed" && !count ? "empty" : event);
       if (!count || dom) clean();
-      else
+      else {
+        if (!disconnect) watch();
         receiptTimer = setTimeout(
           () =>
             bestEffort(() => {
@@ -99,6 +105,7 @@ export function createBrowserRun(
             }),
           receiptMs,
         );
+      }
     },
     dispose: () => {
       if (disposed) return;
