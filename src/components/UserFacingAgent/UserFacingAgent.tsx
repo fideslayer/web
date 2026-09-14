@@ -1,3 +1,4 @@
+import { AgentChatView } from "../../agent/AgentChatView";
 import { CopilotChat } from "@copilotkit/react-core/v2";
 import "@copilotkit/react-core/v2/styles.css";
 import { screenshotMode } from "../../env";
@@ -12,7 +13,11 @@ export function UserFacingAgent() {
       {screenshotMode ? (
         <AgentScreenshotFixture />
       ) : (
-        <CopilotChat agentId="default" attachments={{ enabled: false }} />
+        <CopilotChat
+          chatView={AgentChatView}
+          agentId="default"
+          attachments={{ enabled: false }}
+        />
       )}
     </UserFacingAgentShell>
   );

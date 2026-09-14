@@ -1,6 +1,8 @@
 vi.mock("./browser-telemetry", { spy: true });
 import { expect, test, vi } from "vitest";
 import { CopilotKit, CopilotChat } from "@copilotkit/react-core/v2";
+import { ProductSurface } from "./browser-product-surface-test-fixture";
+import { AgentChatView } from "./AgentChatView";
 import { AgentBrowserObservability } from "./AgentBrowserObservability";
 import { clientEnv } from "../env";
 import {
@@ -52,9 +54,7 @@ test.each(["user-facing-agent-chat", "agent-assistant-chat"])(
         showDevConsole={false}
       >
         <AgentBrowserObservability />
-        <div className={surface}>
-          <CopilotChat agentId="default" attachments={{ enabled: false }} />
-        </div>
+        <ProductSurface surface={surface} />
       </CopilotKit>,
     );
     await vi.waitFor(() =>
@@ -110,7 +110,11 @@ test("disabled telemetry leaves CopilotChat usable without subscriptions", async
       showDevConsole={false}
     >
       <AgentBrowserObservability />
-      <CopilotChat agentId="default" attachments={{ enabled: false }} />
+      <CopilotChat
+        chatView={AgentChatView}
+        agentId="default"
+        attachments={{ enabled: false }}
+      />
     </CopilotKit>,
   );
   await vi.waitFor(() =>

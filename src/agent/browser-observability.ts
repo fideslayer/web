@@ -1,6 +1,7 @@
 import type { useAgent } from "@copilotkit/react-core/v2";
 import { createHistoryObservers } from "./browser-history";
-import { createBrowserRun } from "./browser-run-receipt";
+import { createBrowserRuns } from "./browser-run-set";
+import { browserDomScope } from "./browser-dom-scope";
 import {
   bestEffort,
   emitBrowserReceipt,
@@ -36,7 +37,12 @@ export function subscribeBrowserObservability(
     options.receiptMs ?? 10_000,
   );
   histories.forThread(agent.threadId, agent.messages.length);
-  const runs = new Map<string, ReturnType<typeof createBrowserRun>>();
+  const runs = createBrowserRuns(
+    emit,
+    browserDomScope(agent),
+    options.stallMs ?? 60_000,
+    options.receiptMs ?? 10_000,
+  );
   let pendingSubmission = false;
   let disposed = false;
   const subscriber: Subscriber = {
@@ -45,28 +51,11 @@ export function subscribeBrowserObservability(
     },
     onRunInitialized: ({ input }) => {
       histories.forThread(input.threadId, input.messages.length);
-      if (runs.size >= 32) {
-        const oldest = runs.keys().next().value;
-        if (oldest) {
-          runs.get(oldest)?.dispose();
-          runs.delete(oldest);
-        }
-      }
-      runs.get(input.runId)?.dispose();
-      runs.set(
-        input.runId,
-        createBrowserRun(
-          input,
-          emit,
-          options.stallMs ?? 60_000,
-          options.receiptMs ?? 10_000,
-          pendingSubmission,
-        ),
-      );
+      runs.initialize(input, pendingSubmission);
       pendingSubmission = false;
     },
     onRunStartedEvent: ({ input, event }) => {
-      runs.get(input.runId)?.started(event);
+      runs.start(input, event);
     },
     onTextMessageContentEvent: ({ input, event }) => {
       if (event.delta.length) runs.get(input.runId)?.content(event.messageId);
@@ -135,7 +124,6 @@ export function subscribeBrowserObservability(
     disposed = true;
     bestEffort(() => subscription.unsubscribe());
     histories.dispose();
-    for (const run of runs.values()) bestEffort(run.dispose);
-    runs.clear();
+    bestEffort(runs.dispose);
   };
 }

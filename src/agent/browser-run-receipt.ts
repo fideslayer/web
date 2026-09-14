@@ -1,4 +1,6 @@
-import { context } from "@opentelemetry/api";
+import { context, type Context } from "@opentelemetry/api";
+import { createDomBaseline } from "./browser-dom-baseline";
+import type { BrowserDomScope } from "./browser-dom-scope";
 import { watchAssistantReceipt } from "./browser-dom-receipt";
 import {
   bestEffort,
@@ -14,11 +16,14 @@ export function createBrowserRun(
   stallMs: number,
   receiptMs: number,
   submitted: boolean,
+  scope: BrowserDomScope = { roots: new Set(), listeners: new Set() },
+  parent: Context = context.active(),
+  initialEvent: "initialized" | "started" = "initialized",
 ) {
-  let runId = opaqueId(run.runId),
+  const runId = opaqueId(run.runId),
     threadId = opaqueId(run.threadId);
-  const parent = context.active(),
-    start = performance.now(),
+  const changed = createDomBaseline(scope.roots);
+  const start = performance.now(),
     ids = new Set<string>();
   let count = 0,
     terminal = false,
@@ -60,31 +65,40 @@ export function createBrowserRun(
   const watch = () => {
     if (!dom) {
       disconnect?.();
-      disconnect = watchAssistantReceipt(ids, () => {
-        if (dom || disposed) return;
-        dom = true;
-        report("dom_received");
-        clearTimeout(receiptTimer);
-        disconnect?.();
-      });
+      disconnect = watchAssistantReceipt(
+        ids,
+        () => {
+          if (dom || disposed) return;
+          dom = true;
+          report("dom_received");
+          clearTimeout(receiptTimer);
+          disconnect?.();
+        },
+        scope,
+        changed,
+      );
     }
   };
-  report("initialized");
+  report(initialEvent);
   if (submitted) report("submitted");
   arm();
   return {
-    started: (event: { runId: string; threadId: string }) => {
-      // Replay may supply a server run ID different from the connect request's ID.
-      runId = opaqueId(event.runId);
-      threadId = opaqueId(event.threadId);
-      report("started");
-      arm();
+    handoff: () => {
+      terminal = true;
+      clean();
     },
     content: (messageId?: string) => {
       if (terminal || disposed) return;
       count++;
-      if (messageId && messageId.length <= 128 && ids.size < 128)
+      if (
+        messageId &&
+        messageId.length <= 128 &&
+        ids.size < 128 &&
+        !ids.has(messageId)
+      ) {
+        changed.track(messageId);
         ids.add(messageId);
+      }
       if (count === 1) report("first_content");
       watch();
       arm();

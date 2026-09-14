@@ -23,7 +23,9 @@ and status messages; those spans retain only a finite HTTP status and generic na
 connect/history requests. `submitted` additionally requires a preceding local
 user-message addition (`onNewMessage` without a run input). It does not represent
 all possible programmatic submissions or tool continuations. `started` uses the
-actual RUN_STARTED run/thread IDs: replay can replace a connect request's ID.
+actual RUN_STARTED run/thread IDs. Each server start in a replay request gets
+independent, immutable correlation, counters, terminal state, and pending DOM
+receipts. The request UUID remains on initialized/submitted; it is not overwritten.
 `first_content` means nonempty text delta or tool-call start reached the SDK;
 `content_count` counts these events, not tokens or characters. `completed`, `empty`
 (no live content events), `interrupted`, `failed`, and `aborted` are finite terminal
@@ -47,13 +49,26 @@ from subsequent server run IDs.
 A supported `useAgent({ agentId: "default" })` subscription is mounted under
 CopilotKit and replaced when the SDK replaces its provisional agent. A core
 `onAgentRunStarted` subscription also observes actual runtime thread clones. The observer
-never modifies the engine, request, messages, or chat rendering.
+never modifies the engine, request, or messages. Both production consumers use
+`AgentChatView` inside CopilotChat’s configuration. Its display-contents wrapper
+registers a DOM root against the concrete `useAgent()` object, including clones.
+Registrations are removed on unmount and agent replacement.
 
-`dom_received` is separate from SDK receipt. It matches the installed SDK's
-`data-testid="copilot-assistant-message"` and `data-message-id` inside the existing
-`.user-facing-agent-chat` region and checks that the message's content container
-has child nodes after a DOM commit. Message IDs are bounded, local-only comparisons;
-no text, HTML, mutation payload, or arbitrary DOM attributes are collected.
+`dom_received` is separate from SDK receipt. The installed SDK's
+`data-testid="copilot-assistant-message"` and `data-message-id` are matched only
+inside roots registered by that agent, in either `.user-facing-agent-chat` or
+`.agent-assistant-chat`. Observation never searches the document. A content
+container must have child nodes and must be newly mounted or changed since that
+message's first content callback. Preexisting unchanged same-ID DOM and another
+agent instance's DOM cannot acknowledge a pending receipt. Scoped mutation
+observers also follow late root registration and replacement.
+
+The baseline retains weak DOM identities and numeric fingerprints only. Text is
+read transiently to detect character-data updates, including commits during a
+stall's disconnected interval; no text, HTML, or fingerprints are exported or
+persisted. Fingerprint collisions can suppress a change receipt. Message IDs are
+bounded local comparisons. The baseline survives stall recovery until bounded
+run cleanup; no observer remains active during a permanent stall.
 This is a structural render signal, not proof of visibility, correct semantic
 content, accessibility, or a human reading the response. SDK markup changes may
 require updating the selector; the real SDK browser test protects that contract.
@@ -63,7 +78,8 @@ A run with SDK content but no matching DOM receipt within 10 seconds after finis
 emits `receipt_missing`. No progress for 60 seconds emits `stalled` (a long tool
 execution can legitimately trigger it). Both are harmless telemetry timers; they
 do not abort or retry chat. Disconnect, replacement, unmount, and terminal paths
-clean observers and timers. At most four SDK agent instances, 32 recent runs per instance, and 128 message IDs
+clean observers and timers. At most four observed SDK agent instances, 32 request routes and 32 retained
+server/request receipt states per instance, and 128 message IDs
 per run are retained. Eviction/unmount of an unfinished observation emits `disposed`, not a
 fabricated abort or failure.
 
@@ -122,7 +138,8 @@ receipt. This is observation only; it does not fix or guarantee history recovery
 
 `pnpm test:browser src/agent/browser-observability.browser.test.tsx
 src/agent/browser-lifecycle.browser.test.ts src/agent/browser-history*.browser.test.ts
-src/agent/browser-dom-receipt.browser.test.ts` uses the real installed HTTP/SSE SDK,
+src/agent/browser-dom*.browser.test.ts src/agent/browser-replay*.browser.test.*
+src/agent/browser-preexisting.browser.test.tsx` uses the real installed HTTP/SSE SDK,
 CopilotKit provider, and CopilotChat DOM. Reload reconstruction creates a new SDK
 and subscription with only sessionStorage surviving. The exporter tests verify
 that secret-bearing automatic span names, attributes, events, and errors are

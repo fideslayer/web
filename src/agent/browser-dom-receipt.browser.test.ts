@@ -22,7 +22,10 @@ test("only matching committed content inside the assistant region counts; discon
   region.append(old.element, own.element);
   document.body.append(outside.element, region);
   const received = vi.fn();
-  const disconnect = watchAssistantReceipt(new Set(["own"]), received);
+  const disconnect = watchAssistantReceipt(new Set(["own"]), received, {
+    roots: new Set([region]),
+    listeners: new Set(),
+  });
   await new Promise((resolve) => setTimeout(resolve, 0));
   expect(received).not.toHaveBeenCalled();
   own.content.append(document.createElement("p"));
@@ -30,7 +33,10 @@ test("only matching committed content inside the assistant region counts; discon
   disconnect();
   received.mockClear();
   own.content.append(document.createElement("p"));
-  const queuedDisconnect = watchAssistantReceipt(new Set(["own"]), received);
+  const queuedDisconnect = watchAssistantReceipt(new Set(["own"]), received, {
+    roots: new Set([region]),
+    listeners: new Set(),
+  });
   queuedDisconnect();
   await new Promise((resolve) => setTimeout(resolve, 0));
   expect(received).not.toHaveBeenCalled();
@@ -53,6 +59,7 @@ function stalledRun() {
     40,
     20,
     false,
+    { roots: new Set([region]), listeners: new Set() },
   );
   onTestFinished(() => {
     run.dispose();

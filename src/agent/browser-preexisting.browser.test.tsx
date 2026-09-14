@@ -1,0 +1,98 @@
+vi.mock("./browser-telemetry", { spy: true });
+import { expect, test, vi } from "vitest";
+import {
+  CopilotKit,
+  CopilotChat,
+  CopilotChatView,
+} from "@copilotkit/react-core/v2";
+import type { ComponentProps } from "react";
+import { AgentChatView } from "./AgentChatView";
+import {
+  root,
+  container,
+  makeAgent,
+  observe,
+  requested,
+  send,
+  finishStream,
+  threadId,
+  runId,
+  messageId,
+  secret,
+  receipts,
+} from "./browser-observability-test-fixture";
+
+test.each(
+  ["user-facing-agent-chat", "agent-assistant-chat"].flatMap((surface) =>
+    [false, true].map((commit) => ({ surface, commit })),
+  ),
+)(
+  "preexisting same-ID owning DOM needs a new SDK commit: $surface, commit=$commit",
+  async ({ surface, commit }) => {
+    const agent = makeAgent();
+    let frozen = true;
+    const oldMessages = [
+      {
+        id: messageId,
+        role: "assistant" as const,
+        content: "previous response",
+      },
+    ];
+    const View = Object.assign(
+      (props: ComponentProps<typeof CopilotChatView>) => (
+        <AgentChatView
+          {...props}
+          messages={frozen ? oldMessages : props.messages}
+        />
+      ),
+      CopilotChatView,
+    );
+    const render = () =>
+      root.render(
+        <CopilotKit
+          agents__unsafe_dev_only={{ default: agent }}
+          showDevConsole={false}
+        >
+          <div className={surface}>
+            <CopilotChat
+              className={String(frozen)}
+              agentId="default"
+              chatView={View}
+              attachments={{ enabled: false }}
+            />
+          </div>
+        </CopilotKit>,
+      );
+    render();
+    await vi.waitFor(() =>
+      expect(container.querySelector("[data-message-id]")).not.toBeNull(),
+    );
+    observe(agent, { emit: receipts, receiptMs: 300 });
+    const running = agent.runAgent({ runId });
+    await vi.waitFor(() => expect(requested).toBeDefined());
+    send({ type: "RUN_STARTED", threadId, runId });
+    send({ type: "TEXT_MESSAGE_START", messageId, role: "assistant" });
+    send({ type: "TEXT_MESSAGE_CONTENT", messageId, delta: secret });
+    send({ type: "TEXT_MESSAGE_END", messageId });
+    send({ type: "RUN_FINISHED", threadId, runId });
+    finishStream();
+    await running;
+    await new Promise((resolve) => setTimeout(resolve, 30));
+    expect(receipts.mock.calls.map(([event]) => event)).not.toContain(
+      "dom_received",
+    );
+    if (commit) {
+      frozen = false;
+      render();
+    }
+    await vi.waitFor(() =>
+      expect(receipts.mock.calls.map(([event]) => event)).toContain(
+        commit ? "dom_received" : "receipt_missing",
+      ),
+    );
+    expect(
+      receipts.mock.calls.filter(([event]) => event === "dom_received"),
+    ).toHaveLength(commit ? 1 : 0);
+    expect(JSON.stringify(receipts.mock.calls)).not.toContain(secret);
+  },
+);

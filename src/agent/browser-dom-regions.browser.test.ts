@@ -31,6 +31,7 @@ test.each(
       40,
       20,
       false,
+      { roots: new Set([host]), listeners: new Set() },
     );
     onTestFinished(() => {
       run.dispose();
@@ -91,6 +92,7 @@ test.each(["stall", "timeout", "dispose"])(
       40,
       20,
       false,
+      { roots: new Set([host]), listeners: new Set() },
     );
     onTestFinished(() => {
       run.dispose();

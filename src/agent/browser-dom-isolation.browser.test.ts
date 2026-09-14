@@ -15,8 +15,14 @@ test("concurrent run instances only acknowledge their own committed message", as
   };
   const firstEmit = vi.fn<Parameters<typeof createBrowserRun>[1]>();
   const secondEmit = vi.fn<Parameters<typeof createBrowserRun>[1]>();
-  const first = createBrowserRun(firstIdentity, firstEmit, 40, 20, true);
-  const second = createBrowserRun(secondIdentity, secondEmit, 40, 20, true);
+  const first = createBrowserRun(firstIdentity, firstEmit, 40, 20, true, {
+    roots: new Set([host]),
+    listeners: new Set(),
+  });
+  const second = createBrowserRun(secondIdentity, secondEmit, 40, 20, true, {
+    roots: new Set([host]),
+    listeners: new Set(),
+  });
   onTestFinished(() => {
     first.dispose();
     second.dispose();

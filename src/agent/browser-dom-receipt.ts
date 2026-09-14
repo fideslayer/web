@@ -1,23 +1,24 @@
 import { bestEffort } from "./browser-telemetry";
+import { assistantElements, createDomBaseline } from "./browser-dom-baseline";
+import type { BrowserDomScope } from "./browser-dom-scope";
 
-/** Inspect structural matches only, in the product's assistant region after DOM commit. */
+/** Observe only registered roots owned by the concrete SDK agent rendering this chat. */
 export function watchAssistantReceipt(
   messageIds: Set<string>,
   received: () => void,
+  scope: BrowserDomScope,
+  changed = createDomBaseline(scope.roots, messageIds),
 ) {
   let active = true;
   const check = () =>
     bestEffort(() => {
       if (!active) return;
-      const matches = document.querySelectorAll(
-        '.user-facing-agent-chat [data-testid="copilot-assistant-message"], ' +
-          '.agent-assistant-chat [data-testid="copilot-assistant-message"]',
-      );
-      for (const element of matches) {
-        // IDs are compared locally, never exported or interpolated into selectors.
+      for (const element of assistantElements(scope.roots)) {
         if (
+          element.isConnected &&
           messageIds.has(element.getAttribute("data-message-id") ?? "") &&
-          (element.firstElementChild?.childNodes.length ?? 0) > 0
+          (element.firstElementChild?.childNodes.length ?? 0) > 0 &&
+          changed(element)
         ) {
           received();
           break;
@@ -25,11 +26,23 @@ export function watchAssistantReceipt(
       }
     });
   const observer = new MutationObserver(check);
-  // Requery every current surface, including mounts/replacements, until run cleanup.
-  observer.observe(document.body, { childList: true, subtree: true });
-  queueMicrotask(check);
+  let observing = false;
+  const observe = () => {
+    if (observing) observer.disconnect();
+    observing = true;
+    for (const root of scope.roots)
+      observer.observe(root, {
+        childList: true,
+        characterData: true,
+        subtree: true,
+      });
+    queueMicrotask(check);
+  };
+  scope.listeners.add(observe);
+  observe();
   return () => {
     active = false;
+    scope.listeners.delete(observe);
     observer.disconnect();
   };
 }
