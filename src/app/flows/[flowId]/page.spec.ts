@@ -69,6 +69,25 @@ describe("Flow editor navigation", () => {
     expect(feedback).toContain('<Text aria-live="polite" c="green">');
   });
 
+  it("shows and refreshes immutable Flow version history", async () => {
+    const page = await readFile(new URL("./page.tsx", import.meta.url), "utf8");
+    const history = await readFile(
+      new URL("./FlowVersionHistory.tsx", import.meta.url),
+      "utf8",
+    );
+    const queries = await readFile(
+      new URL("../../queries/flowsAndRuns.ts", import.meta.url),
+      "utf8",
+    );
+
+    expect(page).toContain("<FlowVersionHistorySection flowId={flowId} />");
+    expect(history).toContain("useFlowVersionsQuery(flowId)");
+    expect(history).toContain('role="alert"');
+    expect(history).toContain('t("ui.flow.versionHistoryEmpty")');
+    expect(queries).toContain("api.listFlowVersions(flowId)");
+    expect(queries).toContain("queryKeys.flowVersions(flowId)");
+  });
+
   it("starts a Run from the editor and opens its scoped detail page", async () => {
     const action = await readFile(
       new URL("./FlowRunAction.tsx", import.meta.url),

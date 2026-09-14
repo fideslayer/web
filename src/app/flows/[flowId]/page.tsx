@@ -15,6 +15,7 @@ import { FlowEditorFields } from "./FlowEditorFields";
 import { FlowResourceState } from "./FlowResourceState";
 import { FlowRunAction } from "./FlowRunAction";
 import { FlowSaveFeedback } from "./FlowSaveFeedback";
+import { FlowVersionHistorySection } from "./FlowVersionHistory";
 import { useFlowEditorReturnPath } from "./use-flow-editor-return-path";
 export function FlowPage() {
   const { t } = useTranslation();
@@ -22,6 +23,7 @@ export function FlowPage() {
     useParams<Record<string, string>>() ?? {};
   const router = useRouter();
   const flowQuery = useFlowQuery(flowId);
+
   const createFlowVersionMutation = useCreateFlowVersionMutation();
   const updateFlowMutation = useUpdateFlowMutation();
   const [name, setName] = useState("");
@@ -107,9 +109,7 @@ export function FlowPage() {
             isLoadingReports={systemReportsQuery.isLoading}
             isReportsUnavailable={systemReportsQuery.isError}
             name={name}
-            onChangeName={(nextName) => {
-              setName(nextName);
-            }}
+            onChangeName={(nextName) => setName(nextName)}
             onChangeReportIds={(nextReportIds) => {
               setReportIds(nextReportIds);
             }}
@@ -122,6 +122,7 @@ export function FlowPage() {
             instructions={instructions}
           />
           <FlowSaveFeedback error={error} versionCreated={versionCreated} />
+          <FlowVersionHistorySection flowId={flowId} />
           {systemId ? (
             <FlowRunAction
               flowId={flowId}

@@ -6,6 +6,7 @@ type EnvironmentRef = registryComponents["schemas"]["EnvironmentRef"];
 
 const queryKeys = {
   flows: ["flows"] as const,
+  flowVersions: (flowId: string) => ["flow-versions", flowId] as const,
   reports: ["reports"] as const,
   runs: ["runs"] as const,
 };
@@ -22,6 +23,14 @@ export function useFlowQuery(flowId: string) {
   return useQuery({
     queryKey: [...queryKeys.flows, flowId],
     queryFn: () => api.getFlow(flowId),
+    enabled: Boolean(flowId),
+  });
+}
+
+export function useFlowVersionsQuery(flowId: string) {
+  return useQuery({
+    queryKey: queryKeys.flowVersions(flowId),
+    queryFn: () => api.listFlowVersions(flowId),
     enabled: Boolean(flowId),
   });
 }
@@ -78,9 +87,14 @@ export function useCreateFlowVersionMutation() {
   return useMutation({
     mutationFn: api.createFlowVersion,
     onSuccess: (_, flowId) =>
-      queryClient.invalidateQueries({
-        queryKey: [...queryKeys.flows, flowId],
-      }),
+      Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: [...queryKeys.flows, flowId],
+        }),
+        queryClient.invalidateQueries({
+          queryKey: queryKeys.flowVersions(flowId),
+        }),
+      ]),
   });
 }
 

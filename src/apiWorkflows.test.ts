@@ -18,6 +18,11 @@ describe("workflow version API", () => {
       )
       .mockResolvedValueOnce(
         new Response(
+          JSON.stringify([{ id: "flow-version-1", created_at: "before" }]),
+        ),
+      )
+      .mockResolvedValueOnce(
+        new Response(
           JSON.stringify({ id: "report-version-2", created_at: "now" }),
         ),
       )
@@ -32,6 +37,9 @@ describe("workflow version API", () => {
       id: "flow-version-2",
       created_at: "now",
     });
+    await expect(workflowApi.listFlowVersions("flow / one")).resolves.toEqual([
+      { id: "flow-version-1", created_at: "before" },
+    ]);
     await expect(
       workflowApi.createReportVersion("report / one"),
     ).resolves.toEqual({
@@ -49,11 +57,16 @@ describe("workflow version API", () => {
     );
     expect(fetchMock).toHaveBeenNthCalledWith(
       2,
+      "/api/v1/flows/flow%20%2F%20one/versions",
+      expect.not.objectContaining({ method: "POST" }),
+    );
+    expect(fetchMock).toHaveBeenNthCalledWith(
+      3,
       "/api/v1/reports/report%20%2F%20one/versions",
       expect.objectContaining({ method: "POST" }),
     );
     expect(fetchMock).toHaveBeenNthCalledWith(
-      3,
+      4,
       "/api/v1/reports/report%20%2F%20one/versions",
       expect.not.objectContaining({ method: "POST" }),
     );

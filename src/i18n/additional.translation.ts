@@ -1,6 +1,7 @@
 // cspell:disable
 
 import { FLOW_TRANSLATIONS } from "./additional/flow.translation";
+import { FLOW_VERSION_HISTORY_TRANSLATIONS } from "./additional/flow-version-history.translation";
 import { FLOW_RESOURCE_STATE_TRANSLATIONS } from "./additional/flow-resource-state.translation";
 import { FLOW_REPORT_RECOVERY_TRANSLATIONS } from "./additional/flow-report-recovery.translation";
 import { FLOW_CREATION_TRANSLATIONS } from "./additional/flow-creation.translation";
@@ -25,7 +26,6 @@ import { TOKEN_ACCESS_TRANSLATIONS } from "./additional/token-access.translation
 import { TOKEN_ACCESS_REVIEW_TRANSLATIONS } from "./additional/token-access-review.translation";
 import { REPORT_VERSION_HISTORY_TRANSLATIONS } from "./additional/report-version-history.translation";
 import { NOT_FOUND_TRANSLATIONS } from "../app/not-found.translation";
-import type { AdditionalTranslationKey } from "./additional-translation-keys";
 import { WORKSPACE_IMPORT_TRANSLATIONS } from "./workspace-import.translation";
 
 export type { AdditionalTranslationKey } from "./additional-translation-keys";
@@ -34,6 +34,7 @@ export const ADDITIONAL_TRANSLATIONS = {
   en: {
     ...SYSTEMS_OVERVIEW_TRANSLATIONS.en,
     ...FLOW_TRANSLATIONS.en,
+    ...FLOW_VERSION_HISTORY_TRANSLATIONS.en,
     ...FLOW_RESOURCE_STATE_TRANSLATIONS.en,
     ...FLOW_REPORT_RECOVERY_TRANSLATIONS.en,
     ...FLOW_CREATION_TRANSLATIONS.en,
@@ -62,6 +63,7 @@ export const ADDITIONAL_TRANSLATIONS = {
   es: {
     ...SYSTEMS_OVERVIEW_TRANSLATIONS.es,
     ...FLOW_TRANSLATIONS.es,
+    ...FLOW_VERSION_HISTORY_TRANSLATIONS.es,
     ...FLOW_RESOURCE_STATE_TRANSLATIONS.es,
     ...FLOW_REPORT_RECOVERY_TRANSLATIONS.es,
     ...FLOW_CREATION_TRANSLATIONS.es,
@@ -90,6 +92,7 @@ export const ADDITIONAL_TRANSLATIONS = {
   hi: {
     ...SYSTEMS_OVERVIEW_TRANSLATIONS.hi,
     ...FLOW_TRANSLATIONS.hi,
+    ...FLOW_VERSION_HISTORY_TRANSLATIONS.hi,
     ...FLOW_RESOURCE_STATE_TRANSLATIONS.hi,
     ...FLOW_REPORT_RECOVERY_TRANSLATIONS.hi,
     ...FLOW_CREATION_TRANSLATIONS.hi,
@@ -118,6 +121,7 @@ export const ADDITIONAL_TRANSLATIONS = {
   he: {
     ...SYSTEMS_OVERVIEW_TRANSLATIONS.he,
     ...FLOW_TRANSLATIONS.he,
+    ...FLOW_VERSION_HISTORY_TRANSLATIONS.he,
     ...FLOW_RESOURCE_STATE_TRANSLATIONS.he,
     ...FLOW_REPORT_RECOVERY_TRANSLATIONS.he,
     ...FLOW_CREATION_TRANSLATIONS.he,

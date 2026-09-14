@@ -42,6 +42,10 @@ export const workflowApi = {
       `/flows/${encodeURIComponent(flowId)}/versions`,
       { method: "POST" },
     ),
+  listFlowVersions: (flowId: string) =>
+    requestApi<ImmutableVersionRecord[]>(
+      `/flows/${encodeURIComponent(flowId)}/versions`,
+    ),
   listWorkspaceReports: (workspaceId: string) =>
     requestApi<WorkspaceReport[]>(
       `/workspaces/${encodeURIComponent(workspaceId)}/reports`,

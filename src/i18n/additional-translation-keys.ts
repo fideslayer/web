@@ -1,5 +1,6 @@
 import type { SystemsOverviewTranslationKey } from "./additional/systems-overview.translation";
 import type { FlowTranslationKey } from "./additional/flow.translation";
+import type { FlowVersionHistoryTranslationKey } from "./additional/flow-version-history.translation";
 import type { FlowResourceStateTranslationKey } from "./additional/flow-resource-state.translation";
 import type { FlowReportRecoveryTranslationKey } from "./additional/flow-report-recovery.translation";
 import type { FlowCreationTranslationKey } from "./additional/flow-creation.translation";
@@ -28,6 +29,7 @@ import type { NotFoundTranslationKey } from "../app/not-found.translation";
 export type AdditionalTranslationKey =
   | SystemsOverviewTranslationKey
   | FlowTranslationKey
+  | FlowVersionHistoryTranslationKey
   | FlowResourceStateTranslationKey
   | FlowReportRecoveryTranslationKey
   | FlowCreationTranslationKey
