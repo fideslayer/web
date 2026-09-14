@@ -38,6 +38,7 @@ export function useApiTokenProvider(
   isAuthenticated: boolean,
   getAccessTokenSilently: GetAccessTokenSilently,
   userId: string | undefined,
+  getIdTokenClaims: () => Promise<Record<string, unknown> | undefined>,
 ): ApiTokenState {
   const dispatch = useAppDispatch();
   const error = useAppSelector(selectAuthTokenError);
@@ -83,7 +84,13 @@ export function useApiTokenProvider(
           return;
         }
 
-        setDiagnosticAccessTokenProvider(provider, generation);
+        setDiagnosticAccessTokenProvider(async () => {
+          const diagnosticToken = await provider();
+          // Read the SDK cache: its identity can advance before React commits.
+          // Missing or changed claims fail closed; identity never leaves the client.
+          const claims = await getIdTokenClaims();
+          return claims?.sub === userId ? diagnosticToken : "";
+        }, generation);
         setAccessTokenProvider(provider);
         setAuthServiceAccessTokenProvider(provider);
         setRegistryAccessTokenProvider(provider);
@@ -112,7 +119,13 @@ export function useApiTokenProvider(
       cancelled = true;
       setDiagnosticAccessTokenProvider(null);
     };
-  }, [dispatch, getAccessTokenSilently, isAuthenticated, userId]);
+  }, [
+    dispatch,
+    getAccessTokenSilently,
+    getIdTokenClaims,
+    isAuthenticated,
+    userId,
+  ]);
 
   return { error, isReady };
 }

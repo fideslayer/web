@@ -32,3 +32,17 @@ export const Default: Story = {
     </div>
   ),
 };
+
+export const ConsentDenied: Story = {
+  args: { children: null },
+  render: () => (
+    <I18nProvider initialLocale="en">
+      <div className="agent-story-frame">
+        <AgentRuntimeUnavailable
+          onReconnect={() => {}}
+          status="consent-required"
+        />
+      </div>
+    </I18nProvider>
+  ),
+};

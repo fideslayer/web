@@ -26,7 +26,6 @@ import { isAuthCallbackPath } from "./callback/auth-callback-path";
 import { useApiTokenProvider } from "./use-api-token-provider";
 import { useAssistantAuthorization } from "./use-assistant-authorization";
 import { useRefreshingAccessToken } from "./use-refreshing-access-token";
-
 export function AuthenticatedRoute({
   children,
   allowDevAuthBypass = false,
@@ -37,15 +36,14 @@ export function AuthenticatedRoute({
   if (allowDevAuthBypass && devAuthBypassEnabled) {
     return <DevelopmentAuthBypass>{children}</DevelopmentAuthBypass>;
   }
-
   return <AuthenticatedRouteWithAuth0>{children}</AuthenticatedRouteWithAuth0>;
 }
-
 function AuthenticatedRouteWithAuth0({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
   const {
     error,
     getAccessTokenSilently,
+    getIdTokenClaims,
     isAuthenticated,
     isLoading,
     loginWithRedirect,
@@ -67,8 +65,12 @@ function AuthenticatedRouteWithAuth0({ children }: { children: ReactNode }) {
       user?.sub,
     );
   const { error: apiTokenError, isReady: isApiTokenProviderReady } =
-    useApiTokenProvider(isAuthenticated, getAccessTokenSilently, user?.sub);
-
+    useApiTokenProvider(
+      isAuthenticated,
+      getAccessTokenSilently,
+      user?.sub,
+      getIdTokenClaims,
+    );
   const assistantAuthorizationError = useAssistantAuthorization({
     enabled:
       isAuthenticated &&
@@ -83,7 +85,6 @@ function AuthenticatedRouteWithAuth0({ children }: { children: ReactNode }) {
     returnTo: signInReturnTo,
     loginWithRedirect,
   });
-
   const clearSession = useCallback(() => {
     dispatch(agentDisconnected());
     dispatch(authRuntimeReset());
@@ -132,7 +133,6 @@ function AuthenticatedRouteWithAuth0({ children }: { children: ReactNode }) {
       <AuthErrorScreen detail={apiTokenError} onSignOut={handleAuthReset} />
     );
   if (!isApiTokenProviderReady) return <AuthLoadingScreen />;
-
   const identity = user?.email ?? user?.name ?? "Signed in";
   return (
     <AuthenticatedSessionProviders

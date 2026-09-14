@@ -14,6 +14,7 @@ const event = {
   tokenPurpose: "assistant",
   correlationId: "a66d5552-13c1-4e76-aaf9-74cc1d457451",
 } as const;
+const claimsGetter = vi.fn<() => Promise<{ sub: string }>>();
 const getter = vi.fn<() => Promise<string>>();
 let root: ReturnType<typeof createRoot>;
 let container: HTMLDivElement;
@@ -21,10 +22,11 @@ let ready = false;
 let resolveToken: (token: string) => void;
 const fetchMock = vi.fn();
 function Probe({ identity }: { identity: string }) {
-  ready = useApiTokenProvider(true, getter, identity).isReady;
+  ready = useApiTokenProvider(true, getter, identity, claimsGetter).isReady;
   return null;
 }
 function render(identity: string) {
+  claimsGetter.mockResolvedValue({ sub: identity });
   root.render(
     <Provider store={store}>
       <Probe identity={identity} />
