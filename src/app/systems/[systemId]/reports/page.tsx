@@ -10,7 +10,7 @@ import {
 import { useLocation, useParams } from "react-router-dom";
 import { useWorkspaceContext } from "../../../../auth/workspace-context";
 import { useTranslation } from "../../../../i18n";
-import { APP_PATHS } from "../../../paths";
+import { newSystemFlowPath } from "../../../flow-navigation";
 import { workspaceIdForRoute } from "../../../route-workspace";
 import {
   useFlowsQuery,
@@ -55,9 +55,11 @@ export function SystemReportsPage() {
     setUnusedOnly,
     unusedOnly,
   } = useSystemReportCatalogFilters({ flows, reports, usageFilterAvailable });
-  const newFlowPath = workspaceId
-    ? APP_PATHS.newSystemFlow(workspaceId, decodedSystemId)
-    : null;
+  const newFlowPath = newSystemFlowPath(
+    workspaceName,
+    workspaceId,
+    decodedSystemId,
+  );
 
   return (
     <section className="reports-page" aria-labelledby="system-reports-title">
@@ -116,12 +118,8 @@ export function SystemReportsPage() {
               isFlowUsageUnavailable={flowsQuery.isError}
               key={report.id}
               newFlowPath={(reportId) =>
-                workspaceId
-                  ? APP_PATHS.newSystemFlowWithReport(
-                      workspaceId,
-                      decodedSystemId,
-                      reportId,
-                    )
+                newFlowPath
+                  ? `${newFlowPath}?report=${encodeURIComponent(reportId)}`
                   : null
               }
               onRetryFlowUsage={() => void flowsQuery.refetch()}

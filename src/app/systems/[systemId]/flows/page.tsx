@@ -14,7 +14,7 @@ import {
   Text,
 } from "@mantine/core";
 import { useWorkspaceContext } from "../../../../auth/workspace-context";
-import { APP_PATHS } from "../../../paths";
+import { newSystemFlowPath } from "../../../flow-navigation";
 import { workspaceIdForRoute } from "../../../route-workspace";
 import {
   useFlowsQuery,
@@ -55,9 +55,7 @@ export function SystemFlowsPage() {
   );
   const query = flowCatalogSearchFromSearchParameters(searchParameters);
   const filteredFlows = filterSystemFlows(flows, query);
-  const newFlowPath = workspaceId
-    ? APP_PATHS.newSystemFlow(workspaceId, systemId)
-    : null;
+  const newFlowPath = newSystemFlowPath(workspaceName, workspaceId, systemId);
 
   return (
     <section className="system-home" aria-labelledby="system-flows-title">
