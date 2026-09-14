@@ -1,12 +1,16 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Button, Group, Paper, Stack, Title } from "@mantine/core";
+import { Alert, Button, Group, Paper, Stack, Title } from "@mantine/core";
 import { useCreateWorkspaceReportMutation } from "../../queries/workspaceReports";
 import { WorkspaceReportForm } from "../../../components/WorkspaceReportForm/WorkspaceReportForm";
 import { useTranslation } from "../../../i18n";
 import { APP_PATHS } from "../../paths";
-import { systemReportCreationContext } from "../../system-report-navigation";
+import {
+  systemReportCreationContext,
+  systemReportPath,
+  workspaceSystemReportPath,
+} from "../../system-report-navigation";
 import { useWorkspaceReportScope } from "../workspace-report-scope";
 
 export function NewReportPage() {
@@ -14,9 +18,10 @@ export function NewReportPage() {
   const createReport = useCreateWorkspaceReportMutation(workspaceId);
   const { t } = useTranslation();
   const searchParameters = new URLSearchParams(useSearchParams()?.toString());
-  const [createdReport, setCreatedReport] = useState<{ id: string } | null>(
-    null,
-  );
+  const [createdReport, setCreatedReport] = useState<{
+    id: string;
+    name: string;
+  } | null>(null);
   const creationContext = systemReportCreationContext(
     searchParameters.get("returnTo"),
   );
@@ -36,6 +41,21 @@ export function NewReportPage() {
   const runSetupPath = workspaceId
     ? `/workspaces/${encodeURIComponent(workspaceId)}/runs/new`
     : APP_PATHS.workspaceNewRun(workspaceName);
+  const reportPath =
+    creationContext &&
+    workspaceId &&
+    creationContext.returnPath.startsWith("/workspaces/")
+      ? workspaceSystemReportPath(
+          workspaceId,
+          creationContext.systemId,
+          createdReport?.id ?? "",
+          creationContext.returnPath,
+        )
+      : systemReportPath(
+          workspaceName,
+          createdReport?.id ?? "",
+          creationContext?.returnPath,
+        );
 
   if (createdReport)
     return (
@@ -44,7 +64,19 @@ export function NewReportPage() {
           <p className="eyebrow">{t("ui.workspaceReports.eyebrow")}</p>
           <Title order={2}>{t("ui.workspaceReports.create")}</Title>
         </Stack>
+        <Alert
+          color="green"
+          role="status"
+          title={t("ui.workspaceReports.created")}
+        >
+          {t("ui.workspaceReports.createdDescription", {
+            name: createdReport.name,
+          })}
+        </Alert>
         <Group>
+          <Button component={Link} href={reportPath} variant="default">
+            {t("ui.workspaceReports.view")}
+          </Button>
           {systemFlowPath ? (
             <Button component={Link} href={systemFlowPath}>
               {t("ui.system.reportsUseInFlow")}
