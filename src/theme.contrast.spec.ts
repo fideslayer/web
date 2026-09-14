@@ -1,10 +1,7 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-
-// WCAG 2.1 SC 1.4.3 Contrast (Minimum), level AA, for normal-size text.
 const MINIMUM_CONTRAST = 4.5;
-
 const themeCss = readFileSync(
   fileURLToPath(new URL("./theme.css", import.meta.url)),
   "utf8",
@@ -19,8 +16,6 @@ const TEXT_TOKENS = [
 ] as const;
 
 const SURFACE_TOKENS = ["--app-bg", "--panel", "--panel-raised"] as const;
-
-// Status text is only ever painted on its own status surface.
 const STATUS_PAIRS = [
   ["--success-text", "--success-bg"],
   ["--warning-text", "--warning-bg"],
@@ -29,12 +24,12 @@ const STATUS_PAIRS = [
   ["--initializing-text", "--initializing-bg"],
 ] as const;
 
-function readCustomProperties(selector: string) {
-  const selectorIndex = themeCss.indexOf(selector);
+function readCustomProperties(selector: string, css = themeCss) {
+  const selectorIndex = css.indexOf(selector);
   if (selectorIndex === -1) throw new Error(`${selector} is missing`);
-  const start = themeCss.indexOf("{", selectorIndex);
-  const end = themeCss.indexOf("}", start);
-  const declarations = themeCss.slice(start + 1, end);
+  const start = css.indexOf("{", selectorIndex);
+  const end = css.indexOf("}", start);
+  const declarations = css.slice(start + 1, end);
   const properties = new Map<string, string>();
   for (const [, name, value] of declarations.matchAll(
     /(--[\w-]+):\s*([^;]+);/g,
@@ -70,20 +65,33 @@ function contrastRatio(foreground: string, background: string) {
   return (lighter + 0.05) / (darker + 0.05);
 }
 
-// `src/theme.ts` defaults to the dark theme, so `:root` is the dark palette and
-// the light palette is the opt-in override. Both ship to users, so both are
-// asserted here — a browser audit that only exercises one theme cannot see a
-// regression in the other.
-const themes = [
-  { name: "dark", properties: readCustomProperties(":root {") },
-  {
-    name: "light",
-    properties: readCustomProperties(':root[data-theme="light"]'),
-  },
-] as const;
+const themes = ["dark", "light"].map((name) => {
+  const css = readFileSync(
+    new URL(`../design-system/build/css/${name}.css`, import.meta.url),
+    "utf8",
+  );
+  return {
+    name,
+    properties: new Map([
+      ...readCustomProperties(`:root[data-theme="${name}"]`, css),
+      ...readCustomProperties(":root {"),
+      ...(name === "light"
+        ? readCustomProperties(':root[data-theme="light"]')
+        : []),
+    ]),
+  };
+});
 
 function requireColor(properties: Map<string, string>, token: string) {
-  const value = properties.get(token);
+  let value = properties.get(token);
+  const visited = new Set([token]);
+  while (value?.startsWith("var(")) {
+    const reference = value.slice(4, -1).trim();
+    if (visited.has(reference))
+      throw new Error(`Circular color alias: ${token}`);
+    visited.add(reference);
+    value = properties.get(reference);
+  }
   if (!value) throw new Error(`${token} is missing`);
   if (!/^#[\da-f]{3,8}$/i.test(value))
     throw new Error(`${token} is not a plain hex color: ${value}`);
@@ -113,4 +121,33 @@ describe.each(themes)("$name theme palette", ({ properties }) => {
       expect(ratio).toBeGreaterThanOrEqual(MINIMUM_CONTRAST);
     },
   );
+});
+
+it("maps Web aliases only to generated semantic tokens", () => {
+  const aliases = [
+    ...themeCss.matchAll(/(--[\w-]+):\s*var\((--fl-[\w-]+)\);/g),
+  ].map(([, alias, semantic]) => ({ alias, semantic }));
+  expect(aliases).toHaveLength(30);
+  expect(new Set(aliases.map(({ alias }) => alias))).toHaveLength(
+    aliases.length,
+  );
+  for (const { semantic } of aliases) {
+    for (const { properties } of themes)
+      expect(properties.has(semantic)).toBe(true);
+  }
+});
+
+it.each([
+  "src/main.tsx",
+  ".storybook/preview.ts",
+  "app/layout.next.tsx",
+  "pages/_app.next.tsx",
+])("loads shared CSS before Web aliases at %s", (entrypoint) => {
+  const source = readFileSync(
+    new URL(`../${entrypoint}`, import.meta.url),
+    "utf8",
+  );
+  const sharedImport = source.indexOf('design-system/build/css/themes.css"');
+  expect(sharedImport).toBeGreaterThanOrEqual(0);
+  expect(source.indexOf('theme.css"')).toBeGreaterThan(sharedImport);
 });

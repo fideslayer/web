@@ -1,6 +1,7 @@
 import ReactDOM from "react-dom/client";
 import App from "./App";
 import "@mantine/core/styles.css";
+import "../design-system/build/css/themes.css";
 import "@mantine/notifications/styles.css";
 import "./components/UserFacingAgent/agent-surface.css";
 import "./theme.css";
