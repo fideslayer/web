@@ -25,7 +25,7 @@ test("System Settings creates Flows in the workspace named by its route", () => 
   );
   assert.match(
     page,
-    /workspaceId\s*\? APP_PATHS\.newSystemFlow\(workspaceId, systemId\)/,
+    /newSystemFlowPath\(workspaceName, workspaceId, systemId\)/,
   );
   assert.doesNotMatch(page, /newSystemFlow\(selectedWorkspaceId, systemId\)/);
 });

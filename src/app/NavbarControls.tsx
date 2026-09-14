@@ -75,7 +75,10 @@ export function NavbarControls({
           }
           newFlowPath={
             activeSystemId && selectedWorkspaceId
-              ? APP_PATHS.newSystemFlow(selectedWorkspaceId, activeSystemId)
+              ? APP_PATHS.newWorkspaceFlow(
+                  workspaceUrlSegment(selectedWorkspace?.name ?? ""),
+                  activeSystemId,
+                )
               : undefined
           }
           newRunPath={newRunPath}

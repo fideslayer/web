@@ -3,7 +3,7 @@ import { useParams, useRouter } from "next/navigation";
 import { ChangeCoverageBoard } from "../../../../components/ChangeCoverageBoard";
 import { useWorkspaceContext } from "../../../../auth/workspace-context";
 import { useTranslation } from "../../../../i18n";
-import { APP_PATHS } from "../../../paths";
+import { newSystemFlowPath } from "../../../flow-navigation";
 import { workspaceIdForRoute } from "../../../route-workspace";
 import {
   useFlowsQuery,
@@ -53,9 +53,11 @@ export function SystemRunsPage() {
     workspaceName,
     workspaces,
   });
-  const newFlowPath = workspaceId
-    ? APP_PATHS.newSystemFlow(workspaceId, decodedSystemId)
-    : null;
+  const newFlowPath = newSystemFlowPath(
+    workspaceName,
+    workspaceId,
+    decodedSystemId,
+  );
   const historyPath = systemRunHistoryPath(
     workspaceName,
     decodedSystemId,

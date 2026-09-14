@@ -18,6 +18,7 @@ test("a System page links to its scoped Reports page", () => {
   const newFlowPagePath =
     "app/workspaces/[workspaceId]/systems/[systemId]/flow/new/page.tsx";
   const flowFormPath = "components/FlowForm/FlowForm.tsx";
+  const flowNavigationPath = "app/flow-navigation.ts";
 
   assert.match(
     paths,
@@ -63,8 +64,12 @@ test("a System page links to its scoped Reports page", () => {
   );
   assert.match(
     reportsPage,
-    /APP_PATHS\.newSystemFlow\(workspaceId, decodedSystemId\)/,
-    "the System Reports page should hand users off to Flow creation for the same route Workspace and System",
+    /newSystemFlowPath\([\s\S]*workspaceName,[\s\S]*workspaceId,[\s\S]*decodedSystemId/,
+    "the System Reports page should hand users off to Flow creation for the same named route Workspace and System",
+  );
+  assert.match(
+    source(flowNavigationPath),
+    /APP_PATHS\.newWorkspaceFlow\(workspaceName, systemId\)/,
   );
   assert.match(reportsPage, /workspaceIdForRoute\(/);
   assert.match(
@@ -82,7 +87,7 @@ test("a System page links to its scoped Reports page", () => {
   );
   assert.match(
     reportsPage,
-    /APP_PATHS\.newSystemFlowWithReport\([\s\S]*?reportId/,
+    /newFlowPath[\s\S]*\?report=\$\{encodeURIComponent\(reportId\)\}/,
     "the Report handoff should retain the chosen Report ID in Flow creation",
   );
   assert.match(

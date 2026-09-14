@@ -41,6 +41,9 @@ describe("APP_PATHS", () => {
     expect(APP_PATHS.workspaceFlow("acme & co", "flow/1")).toBe(
       "/acme%20%26%20co/flows/flow%2F1",
     );
+    expect(APP_PATHS.newWorkspaceFlow("acme & co", "payments/api")).toBe(
+      "/workspace/acme%20%26%20co/systems/payments%2Fapi/flow/new",
+    );
   });
   it("does not expose unregistered detail routes", () => {
     expect("systemFlow" in APP_PATHS).toBe(false);

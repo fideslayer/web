@@ -10,14 +10,20 @@ describe("EnvironmentsPage route Workspace flow handoff", () => {
     );
     expect(page).toContain("workspaceIdForRoute({");
     expect(page).toContain("workspaceName,");
-    expect(page).toContain("APP_PATHS.newSystemFlow(workspaceId, systemId)");
+    expect(page).toContain(
+      "newSystemFlowPath(workspaceName, workspaceId, systemId)",
+    );
   });
 
   it("withholds Flow creation when a scoped Workspace can no longer be resolved", async () => {
     const page = await readFile(new URL("./page.tsx", import.meta.url), "utf8");
 
-    expect(page).toMatch(/workspaceId\s*\?\s*APP_PATHS\.newSystemFlow/);
-    expect(page).toContain(": undefined");
+    expect(page).toContain(
+      "newSystemFlowPath(workspaceName, workspaceId, systemId)",
+    );
+    expect(page).toMatch(
+      /newSystemFlowPath\(workspaceName, workspaceId, systemId\)\s*\?\?\s*undefined/,
+    );
   });
 
   it("keeps Environment controls hidden until the persisted System is ready", async () => {

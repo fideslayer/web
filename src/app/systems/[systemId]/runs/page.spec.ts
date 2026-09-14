@@ -55,9 +55,7 @@ describe("SystemRunsPage resource states", () => {
     );
 
     expect(page).toContain("workspaceIdForRoute");
-    expect(page).toContain(
-      "APP_PATHS.newSystemFlow(workspaceId, decodedSystemId)",
-    );
+    expect(page).toContain("newSystemFlowPath(");
     expect(page).toContain("emptyAction=");
     expect(flowCreationAction).toContain('t("ui.flow.new")');
   });

@@ -63,6 +63,7 @@ test("Flow creation is only available from a Workspace and System scoped route",
     read("app/AppShell.tsx"),
   ].join("\n");
   const navbarControls = read("app/NavbarControls.tsx");
+  const flowNavigation = read("app/flow-navigation.ts");
   const createMenu = read("components/CreateMenu/CreateMenu.tsx");
   const scopedPage = read(
     "app/workspaces/[workspaceId]/systems/[systemId]/flow/new/page.tsx",
@@ -80,6 +81,10 @@ test("Flow creation is only available from a Workspace and System scoped route",
     paths,
     /newSystemFlow: \(workspaceId: string, systemId: string\)[\s\S]*\/workspaces\/\$\{encodeURIComponent\(workspaceId\)\}\/systems\/\$\{encodeURIComponent\(systemId\)\}\/flow\/new/,
   );
+  assert.match(
+    paths,
+    /newWorkspaceFlow: \(workspaceName: string, systemId: string\)[\s\S]*\/workspace\/\$\{encodeURIComponent\(workspaceName\)\}\/systems\/\$\{encodeURIComponent\(systemId\)\}\/flow\/new/,
+  );
   assert.doesNotMatch(paths, /\/flows\/new/);
   assert.match(
     router,
@@ -90,7 +95,13 @@ test("Flow creation is only available from a Workspace and System scoped route",
   assert.doesNotMatch(router, /path: "flows\/new/);
   assert.match(
     navbarControls,
-    /APP_PATHS\.newSystemFlow\(selectedWorkspaceId, activeSystemId\)/,
+    /APP_PATHS\.newWorkspaceFlow\([\s\S]*workspaceUrlSegment\(selectedWorkspace\?\.name \?\? ""\),[\s\S]*activeSystemId/,
+    "the global create menu should keep the selected Workspace in the Flow creation URL",
+  );
+  assert.match(
+    flowNavigation,
+    /workspaceName[\s\S]*APP_PATHS\.newWorkspaceFlow\(workspaceName, systemId\)/,
+    "named workspace routes should remain named when entering Flow creation",
   );
   assert.match(layout, /params\.systemId/);
   assert.match(createMenu, /disabled=\{!newFlowPath\}/);
