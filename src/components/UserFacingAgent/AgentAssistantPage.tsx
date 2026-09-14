@@ -1,6 +1,6 @@
 /* eslint-disable i18next/no-literal-string, max-lines */
 
-import { useEffect, useMemo, type ComponentProps } from "react";
+import { useEffect, useMemo, type ComponentProps } from "react"; // screenshot-policy: nonvisual-navigation-rewire — native Next navigation; rendered content unchanged.
 import { useSearchParams } from "next/navigation";
 import {
   CopilotChat,

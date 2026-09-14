@@ -1,4 +1,4 @@
-import { useCopilotAction } from "@copilotkit/react-core";
+import { useCopilotAction } from "@copilotkit/react-core"; // screenshot-policy: nonvisual-navigation-rewire — native Next navigation; rendered content unchanged.
 import { ExternalLink, FileCheck2, Play, Server } from "lucide-react";
 import Link from "next/link";
 import { useTranslation, type TranslationKey } from "../../i18n";

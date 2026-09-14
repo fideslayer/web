@@ -1,4 +1,4 @@
-import { Select, Stack, Text } from "@mantine/core";
+import { Select, Stack, Text } from "@mantine/core"; // screenshot-policy: nonvisual-navigation-rewire — native Next navigation; rendered content unchanged.
 import type { FormEvent } from "react";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";

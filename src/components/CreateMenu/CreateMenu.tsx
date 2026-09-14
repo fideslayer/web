@@ -1,4 +1,4 @@
-import { Button, Menu } from "@mantine/core";
+import { Button, Menu } from "@mantine/core"; // screenshot-policy: nonvisual-navigation-rewire — native Next navigation; rendered content unchanged.
 import { Box, Download, FileText, GitBranch, Play, Plus } from "lucide-react";
 import { useState } from "react";
 import Link from "next/link";

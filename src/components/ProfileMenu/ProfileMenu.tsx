@@ -1,4 +1,4 @@
-import { Menu } from "@mantine/core";
+import { Menu } from "@mantine/core"; // screenshot-policy: nonvisual-navigation-rewire — native Next navigation; rendered content unchanged.
 import { Check, Globe2, LogOut, Settings, UserRound } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";

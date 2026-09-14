@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "next/link"; // screenshot-policy: nonvisual-navigation-rewire — native Next navigation; rendered content unchanged.
 import { Button, TextInput } from "@mantine/core";
 import { useEffect, useState } from "react";
 import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";

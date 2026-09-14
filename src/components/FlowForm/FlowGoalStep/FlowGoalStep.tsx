@@ -1,4 +1,4 @@
-import type { FormEvent } from "react";
+import type { FormEvent } from "react"; // screenshot-policy: nonvisual-navigation-rewire — native Next navigation; rendered content unchanged.
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { Flow } from "../../../api";

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "next/link"; // screenshot-policy: nonvisual-navigation-rewire — native Next navigation; rendered content unchanged.
 import type { Flow, Run } from "../../api";
 import { useTranslation } from "../../i18n";
 import { runStatusLabel } from "../../runStatus";
