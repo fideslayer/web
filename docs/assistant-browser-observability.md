@@ -121,7 +121,7 @@ receipt. This is observation only; it does not fix or guarantee history recovery
    even without a snapshot, while its snapshot expectation remains unknown.
 
 `pnpm test:browser src/agent/browser-observability.browser.test.tsx
-src/agent/browser-lifecycle.browser.test.ts src/agent/browser-history.browser.test.ts
+src/agent/browser-lifecycle.browser.test.ts src/agent/browser-history*.browser.test.ts
 src/agent/browser-dom-receipt.browser.test.ts` uses the real installed HTTP/SSE SDK,
 CopilotKit provider, and CopilotChat DOM. Reload reconstruction creates a new SDK
 and subscription with only sessionStorage surviving. The exporter tests verify
