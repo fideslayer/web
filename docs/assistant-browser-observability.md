@@ -12,8 +12,8 @@ storage, timer, DOM, and telemetry failures are best effort and cannot reject ch
 
 Every receipt is a short, ended OTel span named `agent.browser.<event>` so an
 unfinished stream can export its earlier receipts. Only validated UUID `runId`
-and `threadId`, finite nonnegative `duration_ms`, `content_count`, `message_count`,
-and `expected_count` are attributes. Identifiers are trace attributes, not metric
+and `threadId` and `previousThreadId`, finite nonnegative `duration_ms`, `content_count`, `message_count`,
+`expected_count`, and `previous_count` are attributes. Identifiers are trace attributes, not metric
 labels. No message content, prompt, response, error message, tool name/arguments,
 token, account identifier, email, or URL is exported. The export boundary also
 removes automatic HTTP/document span URLs, arbitrary attributes, events, links,
@@ -77,7 +77,19 @@ thread or messages. A new/different thread or fresh/blocked storage reports
 `history_expected_unknown`, including a legitimate empty session. New thread
 counts replace the single entry; closing the tab clears its storage lifetime.
 The entry must not be used as an account identifier or to share history across
-accounts. If the product creates a new UUID on reload, expectation stays unknown.
+accounts.
+
+When a validated different UUID follows a nonempty stored tab history,
+`history_replaced` reports `previousThreadId`, `previous_count`, current `threadId`,
+and the SDK's current `message_count` at attachment/run initialization, without
+waiting for a snapshot. This detects a new empty SDK instance after reload even
+when no history request runs. It reports an identity transition, **not confirmed
+data loss or its cause**: deliberate new chat, account changes, and provisional
+SDK replacements can produce the same receipt. Counts across different UUIDs are
+not comparable; the new thread's snapshot expectation still remains unknown.
+Replacement is independent of snapshot status, so it can accompany
+`history_expected_unknown`. Same-thread absence remains `history_missing`.
+No navigation inference or intent/account labels are stored or exported.
 
 A MESSAGES_SNAPSHOT is the authoritative loaded-count receipt. Against an
 established same-thread baseline, fewer messages emits `history_mismatch`; equal
@@ -105,7 +117,8 @@ receipt. This is observation only; it does not fix or guarantee history recovery
 4. Stop a running chat to exercise aborted. A successful zero-content SSE stream
    exercises empty. Block receipt/rendering or stall a stream to exercise the
    timeouts. Reload the same product thread to compare a previously established
-   count; a fresh generated UUID correctly remains expected_unknown.
+   count; a generated replacement UUID after nonempty history emits history_replaced
+   even without a snapshot, while its snapshot expectation remains unknown.
 
 `pnpm test:browser src/agent/browser-observability.browser.test.tsx
 src/agent/browser-lifecycle.browser.test.ts src/agent/browser-history.browser.test.ts

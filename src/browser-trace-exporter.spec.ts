@@ -54,3 +54,26 @@ test("agent spans retain only opaque UUIDs and finite nonnegative counts and dur
   expect(result[0].attributes).toEqual({ runId, message_count: 2 });
   expect(JSON.stringify(result)).not.toContain(secret);
 });
+
+test("replacement receipts export only validated prior UUID and count metadata", () => {
+  const previousThreadId = "10000000-0000-4000-8000-000000000001";
+  const result = spans("agent.browser.history_replaced", {
+    previousThreadId,
+    previous_count: 1,
+    message_count: 0,
+    account: secret,
+  });
+  expect(result[0].name).toBe("agent.browser.history_replaced");
+  expect(result[0].attributes).toEqual({
+    previousThreadId,
+    previous_count: 1,
+    message_count: 0,
+  });
+  expect(JSON.stringify(result)).not.toContain(secret);
+  expect(
+    spans("agent.browser.history_replaced", {
+      previousThreadId: secret,
+      previous_count: -1,
+    })[0].attributes,
+  ).toEqual({});
+});

@@ -25,11 +25,14 @@ export const browserEvents = [
   "history_mismatch",
   "history_expected_unknown",
   "history_missing",
+  "history_replaced",
 ] as const;
 export type BrowserEvent = (typeof browserEvents)[number];
 type BrowserReceipt = {
   runId?: string;
   threadId?: string;
+  previousThreadId?: string;
+  previous_count?: number;
   duration_ms?: number;
   message_count?: number;
   expected_count?: number;
@@ -64,7 +67,7 @@ export const emitBrowserReceipt: BrowserEmitter = (event, receipt, parent) => {
   bestEffort(() => {
     if (!clientEnv.VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT) return;
     const attributes: Attributes = {};
-    for (const key of ["runId", "threadId"] as const) {
+    for (const key of ["runId", "threadId", "previousThreadId"] as const) {
       const value = opaqueId(receipt[key]);
       if (value) attributes[key] = value;
     }
@@ -72,6 +75,7 @@ export const emitBrowserReceipt: BrowserEmitter = (event, receipt, parent) => {
       "duration_ms",
       "message_count",
       "expected_count",
+      "previous_count",
       "content_count",
     ] as const) {
       const value = receipt[key];

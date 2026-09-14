@@ -7,6 +7,7 @@ function observeHistory(
   thread: string,
   emit: BrowserEmitter,
   storage?: Storage,
+  currentCount?: number,
 ) {
   const threadId = opaqueId(thread);
   let expected: number | undefined;
@@ -18,13 +19,21 @@ function observeHistory(
       saved &&
       typeof saved === "object" &&
       "threadId" in saved &&
-      saved.threadId === threadId &&
+      opaqueId(saved.threadId) &&
       "count" in saved &&
       typeof saved.count === "number" &&
       Number.isSafeInteger(saved.count) &&
       saved.count >= 0
-    )
-      expected = saved.count;
+    ) {
+      if (saved.threadId === threadId) expected = saved.count;
+      else if (saved.count > 0)
+        emit("history_replaced", {
+          threadId,
+          previousThreadId: opaqueId(saved.threadId),
+          previous_count: saved.count,
+          message_count: currentCount,
+        });
+    }
   });
   const report = (count: number) => {
     if (loaded) return;
@@ -73,7 +82,7 @@ export function createHistoryObservers(
     }
   >();
   return {
-    forThread: (thread: string) => {
+    forThread: (thread: string, currentCount?: number) => {
       const id = opaqueId(thread) ?? "unknown";
       const existing = entries.get(id);
       if (existing) return existing.history;
@@ -84,7 +93,7 @@ export function createHistoryObservers(
           entries.delete(oldest);
         }
       }
-      const history = observeHistory(thread, emit, storage);
+      const history = observeHistory(thread, emit, storage, currentCount);
       const timer = setTimeout(
         () => bestEffort(() => history.missing()),
         timeout,

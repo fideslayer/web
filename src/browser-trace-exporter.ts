@@ -11,7 +11,7 @@ export function redactBrowserSpans(spans: ExportSpans): ExportSpans {
     );
     const attributes: Record<string, string | number> = {};
     if (agentEvent) {
-      for (const key of ["runId", "threadId"]) {
+      for (const key of ["runId", "threadId", "previousThreadId"]) {
         const value = opaqueId(span.attributes[key]);
         if (value) attributes[key] = value;
       }
@@ -19,6 +19,7 @@ export function redactBrowserSpans(spans: ExportSpans): ExportSpans {
         "duration_ms",
         "message_count",
         "expected_count",
+        "previous_count",
         "content_count",
       ]) {
         const value = span.attributes[key];

@@ -35,7 +35,7 @@ export function subscribeBrowserObservability(
     storage,
     options.receiptMs ?? 10_000,
   );
-  histories.forThread(agent.threadId);
+  histories.forThread(agent.threadId, agent.messages.length);
   const runs = new Map<string, ReturnType<typeof createBrowserRun>>();
   let pendingSubmission = false;
   let disposed = false;
@@ -44,7 +44,7 @@ export function subscribeBrowserObservability(
       if (!input && message.role === "user") pendingSubmission = true;
     },
     onRunInitialized: ({ input }) => {
-      histories.forThread(input.threadId);
+      histories.forThread(input.threadId, input.messages.length);
       if (runs.size >= 32) {
         const oldest = runs.keys().next().value;
         if (oldest) {
