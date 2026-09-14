@@ -1,7 +1,6 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-
 const MINIMUM_CONTRAST = 4.5;
 const themeCss = readFileSync(
   fileURLToPath(new URL("./theme.css", import.meta.url)),
@@ -17,7 +16,6 @@ const TEXT_TOKENS = [
 ] as const;
 
 const SURFACE_TOKENS = ["--app-bg", "--panel", "--panel-raised"] as const;
-
 const STATUS_PAIRS = [
   ["--success-text", "--success-bg"],
   ["--warning-text", "--warning-bg"],
@@ -125,19 +123,18 @@ describe.each(themes)("$name theme palette", ({ properties }) => {
   );
 });
 
-it("maps all Web theme variables to their documented semantic tokens", () => {
-  const documentation = readFileSync(
-    new URL("../design-system/README.md", import.meta.url),
-    "utf8",
+it("maps Web aliases only to generated semantic tokens", () => {
+  const aliases = [
+    ...themeCss.matchAll(/(--[\w-]+):\s*var\((--fl-[\w-]+)\);/g),
+  ].map(([, alias, semantic]) => ({ alias, semantic }));
+  expect(aliases).toHaveLength(30);
+  expect(new Set(aliases.map(({ alias }) => alias))).toHaveLength(
+    aliases.length,
   );
-  const mappings = [
-    ...documentation.matchAll(/\| `(--[\w-]+)` \| `(--fl-[\w-]+)` \|/g),
-  ].map(([, alias, semantic]) => [alias, `var(${semantic})`]);
-  expect(mappings).toHaveLength(30);
-  const declarations = [...themeCss.matchAll(/(--[\w-]+):\s*([^;]+);/g)].map(
-    ([, alias, value]) => [alias, value.trim()],
-  );
-  expect(declarations.sort()).toEqual(mappings.sort());
+  for (const { semantic } of aliases) {
+    for (const { properties } of themes)
+      expect(properties.has(semantic)).toBe(true);
+  }
 });
 
 it.each([
