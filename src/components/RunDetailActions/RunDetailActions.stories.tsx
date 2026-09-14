@@ -1,12 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { runs } from "../../stories/sampleData";
 import { ExecutionActions } from "./ExecutionActions";
-import {
-  DeleteRunButton,
-  HumanReview,
-  StopRunButton,
-  StopRunFailure,
-} from "./RunDetailActions";
+import { DeleteRunButton } from "./DeleteRunButton";
+import { HumanReview, StopRunButton, StopRunFailure } from "./RunDetailActions";
 
 const meta = {
   title: "Components/RunDetailActions",
@@ -29,6 +25,18 @@ export const DeleteRun: Story = {
   render: () => (
     <DeleteRunButton
       run={{ ...runs[0], id: "run-delete", status: "ready" }}
+      onDeleted={() => undefined}
+    />
+  ),
+};
+
+export const DeleteRunConfirmation: Story = {
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Delete run" }));
+  },
+  render: () => (
+    <DeleteRunButton
+      run={{ ...runs[0], id: "run-delete-confirmation", status: "ready" }}
       onDeleted={() => undefined}
     />
   ),
