@@ -1096,6 +1096,11 @@ test("Next.js route migration preserves the legacy fallback", () => {
   );
   assert.match(workspaceNameNewSystemFlowPage, /WorkspaceNewSystemFlowClient/);
 
+  const systemNewFlowPage = read(
+    "app/systems/[systemId]/flow/new/page.next.tsx",
+  );
+  assert.match(systemNewFlowPage, /WorkspaceNewSystemFlowClient/);
+
   const newSystemFlowRoute = read("src/next/NewSystemFlowRoute.tsx");
 
   assert.match(newSystemFlowRoute, /<NewSystemFlowPage\s*\/>/);
