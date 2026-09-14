@@ -33,7 +33,6 @@ export function missingAuth0ConfigKeys() {
 export const authorizationParams = auth0Config
   ? {
       audience: auth0Config.audience,
-      connection: "email",
       redirect_uri: auth0RedirectUri,
       scope: auth0AuthorizationScope,
     }

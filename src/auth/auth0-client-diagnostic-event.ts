@@ -1,3 +1,5 @@
+import type { components } from "../generated/registry-client-auth";
+
 export type TokenFailureDiagnostic = {
   code?: string;
   error?: string;
@@ -5,20 +7,8 @@ export type TokenFailureDiagnostic = {
   statusCode?: number;
 };
 
-type ClientAuthEvent = {
-  auth0Domain: string;
-  failure:
-    | "access_denied"
-    | "consent_required"
-    | "interaction_required"
-    | "invalid_grant"
-    | "login_required"
-    | "network_error"
-    | "timeout"
-    | "unauthorized_client"
-    | "unknown";
-  httpStatus?: number;
-};
+export type TokenPurpose = components["schemas"]["TokenPurpose"];
+export type ClientAuthEvent = components["schemas"]["ClientAuthDiagnostic"];
 
 export function clientAuthEvent(
   diagnostic: TokenFailureDiagnostic,
@@ -27,7 +17,10 @@ export function clientAuthEvent(
   return {
     auth0Domain,
     failure: clientAuthFailure(diagnostic),
-    ...(diagnostic.statusCode === undefined
+    ...(diagnostic.statusCode === undefined ||
+    !Number.isInteger(diagnostic.statusCode) ||
+    diagnostic.statusCode < 100 ||
+    diagnostic.statusCode > 599
       ? {}
       : { httpStatus: diagnostic.statusCode }),
   };

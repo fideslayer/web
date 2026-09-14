@@ -24,14 +24,7 @@ describe("Auth0 token failure diagnostics", () => {
       token,
     });
 
-    expect(diagnostic).toEqual({
-      code: "access_denied",
-      description: expect.stringContaining("[redacted-url]"),
-      error: "access_denied",
-      name: "Auth0Error [redacted]",
-      requestId: "req_123",
-      statusCode: 403,
-    });
+    expect(diagnostic).toEqual({ error: "access_denied", statusCode: 403 });
     expect(JSON.stringify(diagnostic)).not.toContain(token);
     expect(JSON.stringify(diagnostic)).not.toContain("auth-code");
     expect(JSON.stringify(diagnostic)).not.toContain("tenant.example");
@@ -49,7 +42,7 @@ describe("Auth0 token failure diagnostics", () => {
       statusCode: 403,
     });
 
-    await reportAuth0TokenFailure(diagnostic);
+    await reportAuth0TokenFailure(diagnostic, "api");
 
     expect(fetchMock).toHaveBeenCalledWith("/api/v1/client-auth/diagnostics", {
       body: expect.stringContaining('"failure":"access_denied"'),
@@ -70,13 +63,13 @@ describe("Auth0 token failure diagnostics", () => {
       error: "consent_required",
     });
 
-    await reportAuth0TokenFailure(diagnostic);
-    await reportAuth0TokenFailure(diagnostic);
+    await reportAuth0TokenFailure(diagnostic, "api");
+    await reportAuth0TokenFailure(diagnostic, "api");
 
     expect(fetchMock).toHaveBeenCalledTimes(1);
 
     clearAuth0TokenFailureSuppression();
-    await reportAuth0TokenFailure(diagnostic);
+    await reportAuth0TokenFailure(diagnostic, "api");
 
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
@@ -91,8 +84,8 @@ describe("Auth0 token failure diagnostics", () => {
       error: "network_error",
     });
 
-    await reportAuth0TokenFailure(diagnostic);
-    await reportAuth0TokenFailure(diagnostic);
+    await reportAuth0TokenFailure(diagnostic, "api");
+    await reportAuth0TokenFailure(diagnostic, "api");
 
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
@@ -110,29 +103,42 @@ describe("Auth0 token failure diagnostics", () => {
       statusCode: 403,
     });
 
-    await reportAuth0TokenFailure(diagnostic);
+    await reportAuth0TokenFailure(diagnostic, "api");
 
     expect(errorSpy).toHaveBeenCalledWith(
       "Auth0 token acquisition failed",
-      diagnostic,
+      expect.objectContaining({
+        failure: "access_denied",
+        tokenPurpose: "api",
+      }),
     );
   });
 
-  it("reports failures from both Auth0 silent-token acquisition paths", async () => {
-    const { readFile } = await import("node:fs/promises");
-    const [apiProvider, refreshingToken] = await Promise.all([
-      readFile(new URL("use-api-token-provider.ts", import.meta.url), "utf8"),
-      readFile(
-        new URL("use-refreshing-access-token.ts", import.meta.url),
-        "utf8",
-      ),
+  it("separates API and assistant consent suppression and excludes provider text", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValue(new Response(null, { status: 204 }));
+    const errorSpy = vi
+      .spyOn(console, "error")
+      .mockImplementation(() => undefined);
+    vi.stubGlobal("fetch", fetchMock);
+    const diagnostic = {
+      error: "consent_required",
+      description: "email person@example.test OTP 123456 cookie secret",
+      requestId: "raw-provider-id",
+    };
+    await reportAuth0TokenFailure(diagnostic, "api");
+    await reportAuth0TokenFailure(diagnostic, "assistant");
+    await reportAuth0TokenFailure(diagnostic, "assistant");
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    const serialized = JSON.stringify([
+      fetchMock.mock.calls,
+      errorSpy.mock.calls,
     ]);
-
-    expect(apiProvider).toContain(
-      "reportAuth0TokenFailure(auth0TokenFailureDiagnostic(error_))",
-    );
-    expect(refreshingToken).toContain(
-      "reportAuth0TokenFailure(auth0TokenFailureDiagnostic(error))",
-    );
+    expect(serialized).not.toContain("person@example.test");
+    expect(serialized).not.toContain("123456");
+    expect(serialized).not.toContain("raw-provider-id");
+    expect(serialized).toContain("tokenPurpose");
+    expect(serialized).toContain("correlationId");
   });
 });

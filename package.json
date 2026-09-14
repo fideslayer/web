@@ -36,7 +36,8 @@
     "smoke:mobile-overflow": "node scripts/mobile-overflow-smoke.mjs",
     "validate:i18n": "tsc -b --pretty false",
     "check:lines": "linecheck .",
-    "prepare": "husky"
+    "prepare": "husky",
+    "generate:registry-auth-client": "node scripts/generate-registry-auth-client.mjs"
   },
   "dependencies": {
     "@auth0/auth0-react": "^2.3.0",
