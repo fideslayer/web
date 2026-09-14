@@ -17,6 +17,7 @@ import {
   auth0TokenFailureDiagnostic,
   reportAuth0TokenFailure,
 } from "./auth0-token-diagnostics";
+import { setDiagnosticAccessTokenProvider } from "./auth0-diagnostic-attribution";
 import { auth0Config } from "./authConfig";
 import { accessTokenOptions } from "./access-token-options/access-token-options";
 
@@ -41,6 +42,7 @@ export function useApiTokenProvider(
     let cancelled = false;
 
     if (!isAuthenticated) {
+      setDiagnosticAccessTokenProvider(null);
       setAccessTokenProvider(null);
       setAuthServiceAccessTokenProvider(null);
       setRegistryAccessTokenProvider(null);
@@ -59,25 +61,33 @@ export function useApiTokenProvider(
         );
         if (cancelled) return;
         if (!token) {
+          setDiagnosticAccessTokenProvider(null);
           setAccessTokenProvider(null);
           setAuthServiceAccessTokenProvider(null);
           setRegistryAccessTokenProvider(null);
           dispatch(
-            authTokenAcquisitionFailed("Unable to acquire an API access token."),
+            authTokenAcquisitionFailed(
+              "Unable to acquire an API access token.",
+            ),
           );
           return;
         }
 
+        setDiagnosticAccessTokenProvider(provider);
         setAccessTokenProvider(provider);
         setAuthServiceAccessTokenProvider(provider);
         setRegistryAccessTokenProvider(provider);
         dispatch(authTokenAcquisitionSucceeded());
       } catch (error_) {
+        if (cancelled) return;
+        setDiagnosticAccessTokenProvider(null);
         setAccessTokenProvider(null);
         setAuthServiceAccessTokenProvider(null);
         setRegistryAccessTokenProvider(null);
-        void reportAuth0TokenFailure(auth0TokenFailureDiagnostic(error_));
-        if (cancelled) return;
+        void reportAuth0TokenFailure(
+          auth0TokenFailureDiagnostic(error_),
+          "api",
+        );
         dispatch(
           authTokenAcquisitionFailed(
             error_ instanceof Error
@@ -90,6 +100,7 @@ export function useApiTokenProvider(
 
     return (): void => {
       cancelled = true;
+      setDiagnosticAccessTokenProvider(null);
     };
   }, [dispatch, getAccessTokenSilently, isAuthenticated]);
 

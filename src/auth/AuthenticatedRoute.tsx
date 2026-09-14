@@ -1,5 +1,5 @@
 import { useAuth0 } from "@auth0/auth0-react";
-import { useCallback, useEffect, type ReactNode } from "react";
+import { useCallback, type ReactNode } from "react";
 import { useAppDispatch, useAppSelector } from "../app/hooks";
 import { queryClient } from "../app/queryClient";
 import { useDeleteAccountMutation } from "../app/queries/account";
@@ -17,17 +17,14 @@ import { useTranslation } from "../i18n";
 import { AuthErrorScreen, AuthLoadingScreen } from "./AuthRouteScreens";
 import { AuthenticatedSessionProviders } from "./AuthenticatedSessionProviders";
 import { UniversalEmailSignIn } from "./UniversalEmailSignIn";
+import { setDiagnosticAccessTokenProvider } from "./auth0-diagnostic-attribution";
 import { clearAuth0TokenFailureSuppression } from "./auth0-token-diagnostics";
-import {
-  auth0AuthorizationScope,
-  auth0Config,
-  auth0RedirectUri,
-  devAuthBypassEnabled,
-} from "./authConfig";
+import { auth0Config, devAuthBypassEnabled } from "./authConfig";
 import { DevelopmentAuthBypass } from "./DevelopmentAuthBypass";
 import { AuthCallbackStatus } from "./callback/AuthCallbackStatus";
 import { isAuthCallbackPath } from "./callback/auth-callback-path";
 import { useApiTokenProvider } from "./use-api-token-provider";
+import { useAssistantAuthorization } from "./use-assistant-authorization";
 import { useRefreshingAccessToken } from "./use-refreshing-access-token";
 
 export function AuthenticatedRoute({
@@ -71,22 +68,25 @@ function AuthenticatedRouteWithAuth0({ children }: { children: ReactNode }) {
   const { error: apiTokenError, isReady: isApiTokenProviderReady } =
     useApiTokenProvider(isAuthenticated, getAccessTokenSilently);
 
-  useEffect(() => {
-    if (!reconnectRequestId) return;
-    clearAuth0TokenFailureSuppression();
-    void loginWithRedirect({
-      appState: { returnTo: signInReturnTo },
-      authorizationParams: {
-        audience: auth0Config?.agentMcpAudience,
-        redirect_uri: auth0RedirectUri,
-        scope: `${auth0AuthorizationScope} fideslayer:read`,
-      },
-    });
-  }, [loginWithRedirect, reconnectRequestId, signInReturnTo]);
+  const assistantAuthorizationError = useAssistantAuthorization({
+    enabled:
+      isAuthenticated &&
+      !isLoading &&
+      !error &&
+      !isAuthCallback &&
+      !requiresSignIn &&
+      isApiTokenProviderReady,
+    error: agentTokenError,
+    userId: user?.sub,
+    reconnectRequestId,
+    returnTo: signInReturnTo,
+    loginWithRedirect,
+  });
 
   const clearSession = useCallback(() => {
     dispatch(agentDisconnected());
     dispatch(authRuntimeReset());
+    setDiagnosticAccessTokenProvider(null);
     setAccessTokenProvider(null);
     setAuthServiceAccessTokenProvider(null);
     setRegistryAccessTokenProvider(null);
@@ -98,6 +98,7 @@ function AuthenticatedRouteWithAuth0({ children }: { children: ReactNode }) {
     void logout({ logoutParams: { returnTo: globalThis.location.origin } });
   }, [clearSession, logout]);
   const handleWorkspaceUnauthorized = useCallback(() => {
+    setDiagnosticAccessTokenProvider(null);
     setAccessTokenProvider(null);
     setAuthServiceAccessTokenProvider(null);
     setRegistryAccessTokenProvider(null);
@@ -136,7 +137,7 @@ function AuthenticatedRouteWithAuth0({ children }: { children: ReactNode }) {
   return (
     <AuthenticatedSessionProviders
       agentToken={agentToken}
-      agentTokenError={agentTokenError}
+      agentTokenError={assistantAuthorizationError ?? agentTokenError}
       email={identity}
       onDeleteAccount={handleDeleteAccount}
       onSignOut={handleAuthReset}
