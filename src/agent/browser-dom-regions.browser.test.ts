@@ -61,7 +61,9 @@ test.each(
     expect(emit.mock.calls.map(([event]) => event)).not.toContain(
       "dom_received",
     );
-    const current = message.cloneNode(true) as HTMLElement;
+    const current = message.cloneNode(true);
+    if (!(current instanceof HTMLElement))
+      throw new Error("Expected an HTML message element");
     current.dataset.messageId = id;
     region.append(current);
     await Promise.resolve();
