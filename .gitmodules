@@ -1,3 +1,7 @@
 [submodule "assets"]
 	path = assets
 	url = https://github.com/fideslayer/assets.git
+[submodule "design-system"]
+	path = design-system
+	url = https://github.com/fideslayer/design-system.git
+	branch = main
