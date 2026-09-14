@@ -26,7 +26,7 @@ test("systems derive their persisted environment data from TanStack Query", () =
   );
   assert.match(
     newFlow,
-    /useParams\(\)/,
+    /useParams<Record<string, string>>\(\)/,
     "scoped Flow creation should read its System from the URL",
   );
   assert.doesNotMatch(

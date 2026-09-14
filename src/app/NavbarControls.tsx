@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { useRouter } from "next/navigation";
 import { workspaceUrlSegment } from "../auth/workspace-url";
 import { useTranslation } from "../i18n";
 import { CreateMenu } from "../components/CreateMenu/CreateMenu";
@@ -36,7 +36,7 @@ export function NavbarControls({
   setSelectedWorkspaceId,
   workspaces,
 }: NavbarControlsProps) {
-  const navigate = useNavigate();
+  const router = useRouter();
   const { t } = useTranslation();
   const selectedWorkspace = workspaces.find(
     ({ id }) => id === selectedWorkspaceId,
@@ -61,7 +61,7 @@ export function NavbarControls({
 
             setSelectedWorkspaceId(workspaceId);
             setSelectedSystemId(null);
-            void navigate(`/${workspaceUrlSegment(workspace.name)}`);
+            void router.push(`/${workspaceUrlSegment(workspace.name)}`);
           }}
         />
       </div>

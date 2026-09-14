@@ -1,6 +1,6 @@
 import type { FormEvent } from "react";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useRouter } from "next/navigation";
 import type { Flow } from "../../../api";
 import { APP_PATHS } from "../../../app/paths";
 import { useCreateFlowMutation } from "../../../app/queries/flowsAndRuns";
@@ -13,7 +13,7 @@ type FlowGoalStepProperties = { systemId: string };
 
 export function FlowGoalStep({ systemId }: FlowGoalStepProperties) {
   const { t } = useTranslation();
-  const navigate = useNavigate();
+  const router = useRouter();
   const createFlowMutation = useCreateFlowMutation();
   const flowReferenceNames = useSystemFlowReferenceNames(systemId);
   const [instructions, setInstructions] = useState("");
@@ -31,7 +31,7 @@ export function FlowGoalStep({ systemId }: FlowGoalStepProperties) {
         instructions,
         report_ids: [],
       });
-      await navigateToSystemFlows(navigate, flow);
+      await navigateToSystemFlows(router, flow);
     } catch (error_) {
       setError(error_ instanceof Error ? error_.message : String(error_));
     } finally {
@@ -65,10 +65,10 @@ export function FlowGoalStep({ systemId }: FlowGoalStepProperties) {
 }
 
 async function navigateToSystemFlows(
-  navigate: ReturnType<typeof useNavigate>,
+  router: ReturnType<typeof useRouter>,
   flow: Flow,
 ) {
-  await navigate(
+  await router.push(
     flow.system_id ? APP_PATHS.systemFlows(flow.system_id) : APP_PATHS.home,
   );
 }

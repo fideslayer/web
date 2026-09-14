@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import type { ThemeMode } from "../../theme";
 import { APP_PATHS } from "../../app/paths";
 import { useTranslation } from "../../i18n";
@@ -69,7 +69,7 @@ export function UserSettingsPage({
           <h3>{t("ui.tokenAccess.title")}</h3>
           <p className="muted">{t("ui.tokenAccess.description")}</p>
         </div>
-        <Link className="use-in-run-link" to={APP_PATHS.tokenAccess}>
+        <Link className="use-in-run-link" href={APP_PATHS.tokenAccess}>
           {t("ui.tokenAccess.manage")}
         </Link>
       </div>

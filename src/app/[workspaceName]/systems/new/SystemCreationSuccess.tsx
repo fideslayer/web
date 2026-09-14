@@ -1,6 +1,7 @@
 import { Badge, Button, Group, Paper, Stack, Text, Title } from "@mantine/core";
 import { Sparkles } from "lucide-react";
-import { Link, useParams } from "react-router-dom";
+import Link from "next/link";
+import { useParams } from "next/navigation";
 import { useTranslation } from "../../../../i18n";
 import { APP_PATHS } from "../../../paths";
 import { useWorkspaceContext } from "../../../../auth/workspace-context";
@@ -17,7 +18,7 @@ export function SystemCreationSuccess({
   systemId,
 }: SystemCreationSuccessProperties) {
   const { t } = useTranslation();
-  const { workspaceName } = useParams();
+  const { workspaceName } = useParams<Record<string, string>>() ?? {};
   const { selectedWorkspaceId, workspaces } = useWorkspaceContext();
   const workspaceId = workspaceIdForRoute({
     selectedWorkspaceId,
@@ -60,7 +61,7 @@ export function SystemCreationSuccess({
         <Stack gap="md">
           <Button
             component={Link}
-            to={
+            href={
               workspaceName
                 ? APP_PATHS.workspaceSystemEnvironments(workspaceName, systemId)
                 : APP_PATHS.systemEnvironments(systemId)
@@ -71,7 +72,7 @@ export function SystemCreationSuccess({
           <Button
             component={Link}
             disabled={!workspaceId}
-            to={
+            href={
               workspaceId
                 ? APP_PATHS.newSystemFlow(workspaceId, systemId)
                 : APP_PATHS.home
@@ -83,7 +84,7 @@ export function SystemCreationSuccess({
           </Button>
           <Button
             component={Link}
-            to={
+            href={
               workspaceName
                 ? APP_PATHS.workspaceSystem(workspaceName, systemId)
                 : APP_PATHS.system(systemId)

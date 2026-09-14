@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useRouter } from "next/navigation";
 import type { Run } from "../../api";
 import { useStartRunMutation } from "../../app/queries/flowsAndRuns";
 import { APP_PATHS } from "../../app/paths";
@@ -7,7 +7,7 @@ import { APP_PATHS } from "../../app/paths";
 export function useRunRetry(onChanged: () => void) {
   const [retryError, setRetryError] = useState<string | null>(null);
   const [retrying, setRetrying] = useState(false);
-  const navigate = useNavigate();
+  const router = useRouter();
   const startRun = useStartRunMutation();
 
   async function retryRun(run: Run) {
@@ -19,7 +19,7 @@ export function useRunRetry(onChanged: () => void) {
         flowId: run.flow_id,
       });
       await onChanged();
-      navigate(APP_PATHS.run(nextRun.id));
+      router.push(APP_PATHS.run(nextRun.id));
     } catch (e) {
       setRetryError(String(e));
     } finally {

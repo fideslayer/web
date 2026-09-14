@@ -6,13 +6,16 @@ import "../src/styles.css";
 import "../src/app-error-boundary.css";
 import "../src/app-not-found.css";
 import type { ReactNode } from "react";
+import { ApplicationClient } from "./ApplicationClient";
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <ApplicationClient>{children}</ApplicationClient>
+      </body>
     </html>
   );
 }

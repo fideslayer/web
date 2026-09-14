@@ -1,5 +1,5 @@
 import { Button } from "@mantine/core";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import {
   systemReportPath,
   workspaceSystemReportPath,
@@ -30,7 +30,7 @@ export function SystemReportEditLink({
     <Button
       component={Link}
       size="compact-sm"
-      to={reportPath}
+      href={reportPath}
       variant="outline"
     >
       {label}

@@ -29,7 +29,10 @@ test("workspace names have stable kebab-case URL segments", () => {
 test("the app route and shell synchronize the selected workspace with the URL", () => {
   const router = read("app/router.tsx");
   const workspaceNameRouter = read("app/[workspaceName]/router.tsx");
-  const layout = [read("app/layout.tsx"), read("app/AppShell.tsx")].join("\n");
+  const layout = [
+    read("app/AuthenticatedLayout.tsx"),
+    read("app/AppShell.tsx"),
+  ].join("\n");
   const workspaceUrlSynchronizer = read("app/WorkspaceUrlSynchronizer.tsx");
   const navbarControls = read("app/NavbarControls.tsx");
   const onboardingPage = read("app/onboarding-page.tsx");
@@ -92,7 +95,7 @@ test("the app route and shell synchronize the selected workspace with the URL", 
   }
   assert.match(
     systemCreationDonePage,
-    /useParams\(\)/,
+    /useParams<Record<string, string>>\(\)/,
     "the System creation completion page should retain the Workspace route parameter for its fallback",
   );
   assert.doesNotMatch(
@@ -112,12 +115,12 @@ test("the app route and shell synchronize the selected workspace with the URL", 
   );
   assert.match(
     navbarControls,
-    /navigate\(`\/\$\{workspaceUrlSegment\(workspace\.name\)\}`/,
+    /router\.push\(`\/\$\{workspaceUrlSegment\(workspace\.name\)\}`/,
     "switching workspaces should navigate to the selected workspace URL",
   );
   assert.match(
     workspaceUrlSynchronizer,
-    /const isAssistantRoute = location\.pathname === "\/assistant"/,
+    /const isAssistantRoute = pathname === "\/assistant"/,
     "the assistant route should remain available outside a workspace URL",
   );
   assert.match(
@@ -127,12 +130,12 @@ test("the app route and shell synchronize the selected workspace with the URL", 
   );
   assert.match(
     workspaceUrlSynchronizer,
-    /const isLegacySystemCreationRoute = location\.pathname\.startsWith\("\/systems\/new"\)/,
+    /const isLegacySystemCreationRoute = pathname\.startsWith\("\/systems\/new"\)/,
     "the legacy System creation route should be identified for canonicalization",
   );
   assert.match(
     workspaceUrlSynchronizer,
-    /\$\{workspacePath\}\$\{location\.pathname\}\$\{location\.search\}\$\{location\.hash\}/,
+    /\$\{workspacePath\}\$\{pathname\}\$\{search\}\$\{globalThis\.location\.hash\}/,
     "legacy System creation URLs should redirect to the selected Workspace path without losing success parameters",
   );
   assert.doesNotMatch(
@@ -157,7 +160,7 @@ test("the app route and shell synchronize the selected workspace with the URL", 
   );
   assert.match(
     workspaceUrlSynchronizer,
-    /location\.pathname\.startsWith\("\/flows"\)/,
+    /pathname\.startsWith\("\/flows"\)/,
     "legacy Flow detail URLs should be identified for workspace canonicalization",
   );
 });

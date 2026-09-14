@@ -1,10 +1,4 @@
-import { AuthenticatedRoot } from "../App";
-import { ClientProviders } from "./ClientProviders";
-
+import { AuthCallbackStatus } from "../auth/callback/AuthCallbackStatus";
 export default function AuthCallbackRoute() {
-  return (
-    <ClientProviders>
-      <AuthenticatedRoot />
-    </ClientProviders>
-  );
+  return <AuthCallbackStatus />;
 }

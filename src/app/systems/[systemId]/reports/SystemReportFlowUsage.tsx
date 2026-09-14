@@ -1,5 +1,5 @@
 import { Anchor, Button, Group, Stack, Text } from "@mantine/core";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 
 import type { Flow } from "../../../../apiTypes";
 import { useTranslation } from "../../../../i18n";
@@ -59,7 +59,7 @@ export function SystemReportFlowUsage({
             component={Link}
             key={flow.id}
             size="sm"
-            to={systemFlowPath(workspaceName, flow.id, returnTo)}
+            href={systemFlowPath(workspaceName, flow.id, returnTo)}
           >
             {flow.name}
           </Anchor>

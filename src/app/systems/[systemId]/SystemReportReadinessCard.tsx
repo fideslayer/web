@@ -1,5 +1,5 @@
 import { Button, Group, Loader, Stack, Text } from "@mantine/core";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { useTranslation } from "../../../i18n";
 import { APP_PATHS } from "../../paths";
 import { useSystemReportsQuery } from "../../queries/flowsAndRuns";
@@ -65,7 +65,7 @@ export function SystemReportReadinessCard({
               <Link
                 className="use-in-run-link"
                 // screenshot-policy: nonvisual-navigation-rewire (preserve UUID workspace scope)
-                to={
+                href={
                   workspaceId
                     ? workspaceSystemReportPath(
                         workspaceId,
@@ -89,7 +89,7 @@ export function SystemReportReadinessCard({
       <Link
         className="use-in-run-link"
         // screenshot-policy: nonvisual-navigation-rewire (preserve UUID workspace scope)
-        to={reportsPath}
+        href={reportsPath}
       >
         {t("ui.system.reportsReview")}
       </Link>

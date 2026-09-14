@@ -1,5 +1,6 @@
+import { useCatalogSearchParameters } from "../use-catalog-search-parameters";
 import { useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import Link from "next/link";
 import {
   Alert,
   Button,
@@ -26,7 +27,8 @@ import {
 import { useWorkspaceReportScope } from "./workspace-report-scope";
 
 export function ReportsPage() {
-  const [searchParameters, setSearchParameters] = useSearchParams();
+  const { searchParameters, replaceSearchParameters } =
+    useCatalogSearchParameters();
   const { workspaceId, workspaceName } = useWorkspaceReportScope();
   const reportsQuery = useWorkspaceReportsQuery(workspaceId);
   const deleteReport = useDeleteWorkspaceReportMutation(workspaceId);
@@ -69,7 +71,7 @@ export function ReportsPage() {
         <Button
           component={Link}
           disabled={!workspaceName}
-          to={APP_PATHS.workspaceNewReport(workspaceName)}
+          href={APP_PATHS.workspaceNewReport(workspaceName)}
           w="fit-content"
         >
           {t("ui.workspaceReports.create")}
@@ -105,9 +107,7 @@ export function ReportsPage() {
           filteredCount={filteredReports.length}
           totalCount={reportsAvailable.length}
           onQueryChange={(nextQuery) =>
-            setSearchParameters(serializeReportCatalogSearch(nextQuery), {
-              replace: true,
-            })
+            replaceSearchParameters(serializeReportCatalogSearch(nextQuery))
           }
           query={query}
         />
@@ -138,7 +138,7 @@ export function ReportsPage() {
             <Button
               component={Link}
               disabled={!workspaceName}
-              to={APP_PATHS.workspaceNewReport(workspaceName)}
+              href={APP_PATHS.workspaceNewReport(workspaceName)}
             >
               {t("ui.workspaceReports.create")}
             </Button>

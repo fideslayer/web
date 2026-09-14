@@ -1,4 +1,5 @@
-import { NavLink } from "react-router-dom";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 type SystemNavigationProps = {
   environmentsLabel: string;
@@ -35,29 +36,58 @@ export function SystemNavigation({
   systemFlowsLabel,
   systemRunsLabel,
 }: SystemNavigationProps) {
+  const pathname = usePathname();
   return (
     <nav aria-label={navigationLabel} className="primary-nav">
-      <NavLink className="primary-nav-tab" end to={overviewPath}>
+      <Link
+        className={`primary-nav-tab${pathname === overviewPath ? " active" : ""}`}
+        aria-current={pathname === overviewPath ? "page" : undefined}
+        href={overviewPath}
+      >
         {overviewLabel}
-      </NavLink>
-      <NavLink className="primary-nav-tab" end to={settingsPath}>
+      </Link>
+      <Link
+        className={`primary-nav-tab${pathname === settingsPath ? " active" : ""}`}
+        aria-current={pathname === settingsPath ? "page" : undefined}
+        href={settingsPath}
+      >
         {settingsLabel}
-      </NavLink>
-      <NavLink className="primary-nav-tab" end to={environmentsPath}>
+      </Link>
+      <Link
+        className={`primary-nav-tab${pathname === environmentsPath ? " active" : ""}`}
+        aria-current={pathname === environmentsPath ? "page" : undefined}
+        href={environmentsPath}
+      >
         {environmentsLabel}
-      </NavLink>
-      <NavLink className="primary-nav-tab" end to={flowsPath}>
+      </Link>
+      <Link
+        className={`primary-nav-tab${pathname === flowsPath ? " active" : ""}`}
+        aria-current={pathname === flowsPath ? "page" : undefined}
+        href={flowsPath}
+      >
         {systemFlowsLabel}
-      </NavLink>
-      <NavLink className="primary-nav-tab" end to={reportsPath}>
+      </Link>
+      <Link
+        className={`primary-nav-tab${pathname === reportsPath ? " active" : ""}`}
+        aria-current={pathname === reportsPath ? "page" : undefined}
+        href={reportsPath}
+      >
         {reportsLabel}
-      </NavLink>
-      <NavLink className="primary-nav-tab" end to={runsPath}>
+      </Link>
+      <Link
+        className={`primary-nav-tab${pathname === runsPath ? " active" : ""}`}
+        aria-current={pathname === runsPath ? "page" : undefined}
+        href={runsPath}
+      >
         {systemRunsLabel}
-      </NavLink>
-      <NavLink className="primary-nav-tab" end to={historyPath}>
+      </Link>
+      <Link
+        className={`primary-nav-tab${pathname === historyPath ? " active" : ""}`}
+        aria-current={pathname === historyPath ? "page" : undefined}
+        href={historyPath}
+      >
         {historyLabel}
-      </NavLink>
+      </Link>
     </nav>
   );
 }

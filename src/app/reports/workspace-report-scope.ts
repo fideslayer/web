@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { useParams } from "react-router-dom";
+import { useParams } from "next/navigation";
 import { useWorkspaceContext } from "../../auth/workspace-context";
 import { workspaceUrlSegment } from "../../auth/workspace-url";
 
@@ -35,7 +35,8 @@ export function workspaceReportScope({
 }
 
 export function useWorkspaceReportScope() {
-  const { workspaceId: routeWorkspaceId, workspaceName } = useParams();
+  const { workspaceId: routeWorkspaceId, workspaceName } =
+    useParams<Record<string, string>>() ?? {};
   const { selectedWorkspaceId, workspaces } = useWorkspaceContext();
   return useMemo(
     () =>

@@ -1,7 +1,7 @@
 import { Select, Stack, Text } from "@mantine/core";
 import type { FormEvent } from "react";
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useRouter } from "next/navigation";
 import { APP_PATHS } from "../../../app/paths";
 import { useWorkspaceContext } from "../../../auth/workspace-context";
 import { useTranslation } from "../../../i18n";
@@ -18,7 +18,7 @@ export function FlowSystemStep({
   systemRecords,
 }: FlowSystemStepProperties) {
   const { t } = useTranslation();
-  const navigate = useNavigate();
+  const router = useRouter();
   const { selectedWorkspaceId } = useWorkspaceContext();
   const [systemId, setSystemId] = useState("");
 
@@ -37,7 +37,7 @@ export function FlowSystemStep({
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (selectedWorkspaceId)
-      void navigate(APP_PATHS.newSystemFlow(selectedWorkspaceId, systemId));
+      void router.push(APP_PATHS.newSystemFlow(selectedWorkspaceId, systemId));
   }
 
   return (

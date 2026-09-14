@@ -1,10 +1,6 @@
 import { Button } from "@mantine/core";
-import {
-  Link,
-  useNavigate,
-  useParams,
-  useSearchParams,
-} from "react-router-dom";
+import Link from "next/link";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { useWorkspaceContext } from "../../../../../../../auth/workspace-context";
 import { FlowForm } from "../../../../../../../components/FlowForm/FlowForm";
 import { useSystemsQuery } from "../../../../../../queries/systems";
@@ -15,9 +11,13 @@ import { FlowCreationSystemResourceState } from "./FlowCreationSystemResourceSta
 import { flowCreationSystemResourceState } from "./flow-creation-system-resource-state";
 
 export function NewSystemFlowPage() {
-  const navigate = useNavigate();
-  const { systemId = "", workspaceId, workspaceName } = useParams();
-  const [searchParameters] = useSearchParams();
+  const router = useRouter();
+  const {
+    systemId = "",
+    workspaceId,
+    workspaceName,
+  } = useParams<Record<string, string>>() ?? {};
+  const searchParameters = new URLSearchParams(useSearchParams()?.toString());
   const { workspaces } = useWorkspaceContext();
   const { t } = useTranslation();
   const decodedSystemId = decodeURIComponent(systemId);
@@ -40,7 +40,7 @@ export function NewSystemFlowPage() {
 
   return (
     <section className="new-flow-page">
-      <Button component={Link} to={returnPath} variant="subtle">
+      <Button component={Link} href={returnPath} variant="subtle">
         {t("ui.flow.cancelCreation")}
       </Button>
       {resourceState !== "ready" ? (
@@ -55,7 +55,7 @@ export function NewSystemFlowPage() {
           selectedReportId={selectedReportId}
           systemRecords={systemsQuery.systems}
           onCreated={async (flow) => {
-            await navigate(
+            await router.push(
               flowCreationReturnPath(
                 workspaces,
                 workspaceId,

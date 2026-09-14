@@ -1,5 +1,5 @@
 import { Button, Group, Paper, Stack, Text } from "@mantine/core";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import type { WorkspaceReport } from "../../apiTypes";
 import { ReportDeleteConfirmation } from "../../components/WorkspaceReportForm/ReportDeleteConfirmation";
 import { useTranslation } from "../../i18n";
@@ -41,7 +41,7 @@ export function ReportRegistryList({
               <Group>
                 <Button
                   component={Link}
-                  to={APP_PATHS.workspaceReport(workspaceName, report.id)}
+                  href={APP_PATHS.workspaceReport(workspaceName, report.id)}
                   variant="subtle"
                 >
                   {t("ui.workspaceReports.edit")}

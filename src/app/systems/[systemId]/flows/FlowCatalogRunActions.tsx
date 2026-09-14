@@ -1,6 +1,7 @@
 import { Alert, Button, Group, Stack } from "@mantine/core";
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useTranslation } from "../../../../i18n";
 import {
   systemFlowPath,
@@ -26,7 +27,7 @@ export function FlowCatalogRunActions({
   workspaceName,
 }: FlowCatalogRunActionsProperties) {
   const { t } = useTranslation();
-  const navigate = useNavigate();
+  const router = useRouter();
   const startRunMutation = useStartRunMutation();
   const [startRunError, setStartRunError] = useState<string | null>(null);
   const flowPath = workspaceId
@@ -38,7 +39,7 @@ export function FlowCatalogRunActions({
     setStartRunError(null);
     try {
       const run = await startRunMutation.mutateAsync({ flowId });
-      void navigate(systemRunDetailPath(workspaceName, systemId, run.id));
+      void router.push(systemRunDetailPath(workspaceName, systemId, run.id));
     } catch (error_) {
       setStartRunError(
         error_ instanceof Error ? error_.message : String(error_),
@@ -49,13 +50,13 @@ export function FlowCatalogRunActions({
   return (
     <Stack align="flex-end" gap="xs">
       <Group gap="xs">
-        <Link className="use-in-run-link" to={flowPath}>
+        <Link className="use-in-run-link" href={flowPath}>
           {t("ui.flow.open")}
         </Link>
         <Button
           component={Link}
           size="compact-sm"
-          to={runSetupPath}
+          href={runSetupPath}
           variant="outline"
         >
           {t("ui.flow.configureRun")}

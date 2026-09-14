@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { useTranslation } from "../../i18n";
 import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
@@ -44,7 +44,7 @@ export function EnvironmentRunImpact({
         <p>{selected?.prompt.trim() || t("ui.env.addPrompt")}</p>
       </div>
       {flowCreationPath ? (
-        <Link className="use-in-run-link" to={flowCreationPath}>
+        <Link className="use-in-run-link" href={flowCreationPath}>
           {t("ui.env.useInRun")}
         </Link>
       ) : null}

@@ -1,4 +1,5 @@
-import { Link, useNavigate, useParams } from "react-router-dom";
+import Link from "next/link";
+import { useParams, useRouter } from "next/navigation";
 import { ChangeCoverageBoard } from "../components/ChangeCoverageBoard";
 import { SystemOverviewDashboard } from "../components/SystemOverviewDashboard";
 import { APP_PATHS } from "./paths";
@@ -25,8 +26,8 @@ import "./onboarding.css";
 
 export function HomePage() {
   const { t } = useTranslation();
-  const { systemId } = useParams();
-  const navigate = useNavigate();
+  const { systemId } = useParams<Record<string, string>>() ?? {};
+  const router = useRouter();
   const flowsQuery = useFlowsQuery();
   const reportsQuery = useReportsQuery();
   const runsQuery = useRunsQuery();
@@ -71,7 +72,7 @@ export function HomePage() {
       <HomeSelectedSystemRecovery
         onReturnToSystems={() => {
           dispatch(systemSelectionCleared());
-          void navigate(APP_PATHS.home);
+          void router.push(APP_PATHS.home);
         }}
       />
     );
@@ -88,7 +89,7 @@ export function HomePage() {
             </div>
             <Link
               className="onboarding-choice-action onboarding-choice-action-primary"
-              to={APP_PATHS.onboarding}
+              href={APP_PATHS.onboarding}
             >
               {t("app.layout.getStarted")}
             </Link>
@@ -114,10 +115,10 @@ export function HomePage() {
       <ChangeCoverageBoard
         flows={systemFlows}
         runs={systemRuns}
-        onOpenRun={(runId) => navigate(APP_PATHS.run(runId))}
+        onOpenRun={(runId) => router.push(APP_PATHS.run(runId))}
         onStartRun={async (flowId) => {
           const run = await startRunMutation.mutateAsync({ flowId });
-          navigate(APP_PATHS.run(run.id));
+          router.push(APP_PATHS.run(run.id));
         }}
       />
     </section>

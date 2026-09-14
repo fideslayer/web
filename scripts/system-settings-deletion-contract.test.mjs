@@ -25,9 +25,9 @@ test("System Settings deletes only after an exact name confirmation", () => {
   assert.match(card, /dispatch\(selectSystem\(null\)\);/);
   assert.match(
     card,
-    /window\.location\.replace\([\s\S]*workspaceName[\s\S]*APP_PATHS\.home/,
+    /router\.replace\([\s\S]*workspaceName[\s\S]*APP_PATHS\.home/,
   );
-  assert.doesNotMatch(card, /void navigate\(/);
+  assert.doesNotMatch(card, /void router\.push\(/);
 });
 
 test("Cancel discards a previously typed System-name confirmation", () => {

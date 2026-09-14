@@ -7,7 +7,7 @@ import {
   Stack,
   Text,
 } from "@mantine/core";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 
 import { APP_PATHS } from "../../app/paths";
 import { useTranslation } from "../../i18n";
@@ -47,7 +47,7 @@ export function ChangeCoverageRowItem({
               component={Link}
               fw={600}
               // screenshot-policy: nonvisual-navigation-rewire
-              to={flowPath?.(row.flow.id) ?? APP_PATHS.flow(row.flow.id)}
+              href={flowPath?.(row.flow.id) ?? APP_PATHS.flow(row.flow.id)}
             >
               {row.flow.name}
             </Text>

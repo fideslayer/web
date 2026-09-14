@@ -49,14 +49,14 @@ test("system member management uses the global Auth0 session", async () => {
 });
 
 test("app shell uses provider-hosted passwordless email login", async () => {
-  const app = await source("src/App.tsx");
+  const app = await source("src/auth/AuthenticatedRoot.tsx");
   const authenticatedApp = await source("src/auth/AuthenticatedRoute.tsx");
   const authRedirect = await source("src/auth/auth-redirect.ts");
   const authScreen = await source("src/auth/AuthScreen.tsx");
   const universalSignIn = await source("src/auth/UniversalEmailSignIn.tsx");
 
   assert.doesNotMatch(app, /skipRedirectCallback/);
-  assert.match(app, /onRedirectCallback=\{restoreAuthRedirectPath\}/);
+  assert.match(app, /onRedirectCallback = restoreAuthRedirectPath/);
   assert.match(authRedirect, /returnTo\?\.startsWith\(["']\/["']\)/);
   assert.match(authRedirect, /!returnTo\.startsWith\(["']\/\/["']\)/);
   assert.match(authRedirect, /location\.replace\(safeReturnTo\)/);
@@ -72,7 +72,7 @@ test("app shell uses provider-hosted passwordless email login", async () => {
 });
 
 test("Auth0 owns the persisted browser session and token refresh", async () => {
-  const app = await source("src/App.tsx");
+  const app = await source("src/auth/AuthenticatedRoot.tsx");
   const authenticatedRoute = await source("src/auth/AuthenticatedRoute.tsx");
   const authenticatedSessionProviders = await source(
     "src/auth/AuthenticatedSessionProviders.tsx",

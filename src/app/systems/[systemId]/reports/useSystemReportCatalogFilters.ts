@@ -1,4 +1,4 @@
-import { useSearchParams } from "react-router-dom";
+import { useCatalogSearchParameters } from "../../../use-catalog-search-parameters";
 import type { Flow, SystemReport } from "../../../../apiTypes";
 import {
   activeUnusedReportsFilterFromSearchParameters,
@@ -20,7 +20,8 @@ export function useSystemReportCatalogFilters({
   reports,
   usageFilterAvailable,
 }: UseSystemReportCatalogFiltersInput) {
-  const [searchParameters, setSearchParameters] = useSearchParams();
+  const { searchParameters, replaceSearchParameters } =
+    useCatalogSearchParameters();
   const query = reportCatalogSearchFromSearchParameters(searchParameters);
   const requestedUnusedOnly =
     unusedReportsFilterFromSearchParameters(searchParameters);
@@ -35,20 +36,17 @@ export function useSystemReportCatalogFilters({
       : searchFilteredReports;
 
   const setQuery = (nextQuery: string) => {
-    setSearchParameters(
+    replaceSearchParameters(
       serializeReportCatalogSearch(nextQuery, requestedUnusedOnly),
-      {
-        replace: true,
-      },
     );
   };
   const setUnusedOnly = (nextUnusedOnly: boolean) => {
-    setSearchParameters(serializeReportCatalogSearch(query, nextUnusedOnly), {
-      replace: true,
-    });
+    replaceSearchParameters(
+      serializeReportCatalogSearch(query, nextUnusedOnly),
+    );
   };
   const clearFilters = () => {
-    setSearchParameters({}, { replace: true });
+    replaceSearchParameters({});
   };
 
   return {

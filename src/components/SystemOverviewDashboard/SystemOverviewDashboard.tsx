@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { useWorkspaceContext } from "../../auth/workspace-context";
 import { workspaceUrlSegment } from "../../auth/workspace-url";
 import { APP_PATHS } from "../../app/paths";
@@ -42,7 +42,7 @@ export function SystemOverviewDashboard({
           <h2 id="workspace-home-title">{t("ui.systemsOverview.title")}</h2>
           <p className="muted">{t("ui.systemsOverview.description")}</p>
         </div>
-        <Link className="new-flow-link" to={newSystemPath}>
+        <Link className="new-flow-link" href={newSystemPath}>
           {t("ui.systemsOverview.create")}
         </Link>
       </div>

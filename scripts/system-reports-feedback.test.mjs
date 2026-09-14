@@ -40,7 +40,7 @@ test("System Reports has recoverable loading and failure feedback", () => {
   );
   assert.match(
     flowCreationAction,
-    /component=\{Link\}[\s\S]*?to=\{newFlowPath\}[\s\S]*?reportsCreateFlow/,
+    /component=\{Link\}[\s\S]*?href=\{newFlowPath\}[\s\S]*?reportsCreateFlow/,
     "an available route Workspace should preserve the direct Flow creation action",
   );
   for (const key of [

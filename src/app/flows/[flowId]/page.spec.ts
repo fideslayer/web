@@ -6,14 +6,14 @@ describe("Flow editor navigation", () => {
     const page = await readFile(new URL("./page.tsx", import.meta.url), "utf8");
 
     expect(page).toContain("await updateFlowMutation.mutateAsync");
-    expect(page).toContain("void navigate(returnPath)");
+    expect(page).toContain("void router.push(returnPath)");
     expect(page).toContain("useFlowEditorReturnPath");
   });
 
   it("provides an accessible return action before editing", async () => {
     const page = await readFile(new URL("./page.tsx", import.meta.url), "utf8");
 
-    expect(page).toContain("to={returnPath}");
+    expect(page).toContain("href={returnPath}");
     expect(page).toContain('t("ui.flow.backToFlows")');
     expect(page).toContain('variant="subtle"');
   });

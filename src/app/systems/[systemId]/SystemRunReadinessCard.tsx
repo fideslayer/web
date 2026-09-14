@@ -1,5 +1,5 @@
 import { Button, Group, Loader, Stack, Text } from "@mantine/core";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { useTranslation } from "../../../i18n";
 import { runStatusLabel } from "../../../runStatus";
 import { useFlowsQuery, useRunsQuery } from "../../queries/flowsAndRuns";
@@ -82,7 +82,7 @@ export function SystemRunReadinessCard({
                 </Text>
                 <Link
                   className="use-in-run-link"
-                  to={`${runHistoryPath}?attention=1`}
+                  href={`${runHistoryPath}?attention=1`}
                 >
                   {t("ui.system.runsReviewAttention")}
                 </Link>
@@ -96,7 +96,7 @@ export function SystemRunReadinessCard({
               </Text>
             ) : null}
             {latestRun ? (
-              <Link className="use-in-run-link" to={runPath(latestRun.id)}>
+              <Link className="use-in-run-link" href={runPath(latestRun.id)}>
                 {t("ui.system.latestRun", {
                   status: runStatusLabel[latestRun.status],
                 })}
@@ -105,7 +105,7 @@ export function SystemRunReadinessCard({
           </Stack>
         ) : null}
       </div>
-      <Link className="use-in-run-link" to={runsPath}>
+      <Link className="use-in-run-link" href={runsPath}>
         {t("ui.system.runsReview")}
       </Link>
     </div>

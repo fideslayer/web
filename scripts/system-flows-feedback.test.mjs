@@ -52,7 +52,7 @@ test("System Flows has recoverable loading, failure, and empty feedback", () => 
   }
   assert.match(
     page,
-    /serializeFlowCatalogSearch[\s\S]*?replace: true/,
+    /serializeFlowCatalogSearch[\s\S]*?queryRouter\.replace\(/,
     "Flow search should keep shareable URL state without adding history entries",
   );
   assert.match(
