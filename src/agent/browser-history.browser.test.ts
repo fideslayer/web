@@ -1,42 +1,12 @@
 import { HttpAgent } from "@ag-ui/client";
-import { beforeEach, expect, test, vi } from "vitest";
+import { expect, test, vi } from "vitest";
 import { subscribeBrowserObservability } from "./browser-observability";
-import type { BrowserEmitter } from "./browser-telemetry";
-
-const threadId = "10000000-0000-4000-8000-000000000001";
-const emit = vi.fn<BrowserEmitter>();
-const secret = "alice@example.test private-history";
-beforeEach(() => {
-  sessionStorage.clear();
-  emit.mockClear();
-});
-
-async function restore(count: number, thread = threadId) {
-  const runId = crypto.randomUUID();
-  const messages = Array.from({ length: count }, () => ({
-    id: crypto.randomUUID(),
-    role: "assistant",
-    content: secret,
-  }));
-  const events = [
-    { type: "RUN_STARTED", threadId: thread, runId },
-    { type: "MESSAGES_SNAPSHOT", messages },
-    { type: "RUN_FINISHED", threadId: thread, runId },
-  ];
-  const agent = new HttpAgent({
-    agentId: "default",
-    threadId: thread,
-    url: "http://localhost/agent",
-    fetch: async () =>
-      new Response(
-        events.map((event) => `data: ${JSON.stringify(event)}\n\n`).join(""),
-        { headers: { "Content-Type": "text/event-stream" } },
-      ),
-  });
-  const dispose = subscribeBrowserObservability(agent, { emit });
-  await agent.runAgent({ runId });
-  dispose();
-}
+import {
+  threadId,
+  emit,
+  secret,
+  restore,
+} from "./browser-history-test-fixture";
 
 test("reload reconstruction compares same-thread received history counts without retaining messages", async () => {
   await restore(3);
@@ -108,75 +78,4 @@ test("blocked storage is harmless and missing-history requires an established ba
   );
   dispose();
   blocked.mockRestore();
-});
-
-test("SDK reload with a new generated thread reports replacement before any snapshot", async () => {
-  await restore(1);
-  emit.mockClear();
-  const agent = new HttpAgent({ url: "http://localhost/agent" });
-  expect(agent.threadId).not.toBe(threadId);
-  expect(agent.messages).toEqual([]);
-  const dispose = subscribeBrowserObservability(agent, { emit, receiptMs: 10 });
-  expect(emit).toHaveBeenCalledWith("history_replaced", {
-    threadId: agent.threadId,
-    previousThreadId: threadId,
-    previous_count: 1,
-    message_count: 0,
-  });
-  await vi.waitFor(() =>
-    expect(emit).toHaveBeenCalledWith("history_expected_unknown", {
-      threadId: agent.threadId,
-      expected_count: undefined,
-    }),
-  );
-  expect(emit.mock.calls.map(([event]) => event)).toEqual([
-    "history_replaced",
-    "history_expected_unknown",
-  ]);
-  expect(sessionStorage.getItem("fideslayer.agent.observed-count.v1")).toBe(
-    JSON.stringify({ threadId, count: 1 }),
-  );
-  expect(JSON.stringify(emit.mock.calls)).not.toContain(secret);
-  dispose();
-});
-
-test("intentional new chat is a replacement observation, never a same-thread loss claim", async () => {
-  await restore(2);
-  emit.mockClear();
-  const newThread = crypto.randomUUID();
-  await restore(0, newThread);
-  expect(emit).toHaveBeenCalledWith("history_replaced", {
-    threadId: newThread,
-    previousThreadId: threadId,
-    previous_count: 2,
-    message_count: 0,
-  });
-  expect(emit).toHaveBeenCalledWith(
-    "history_expected_unknown",
-    expect.objectContaining({ threadId: newThread, message_count: 0 }),
-  );
-  expect(emit.mock.calls.map(([event]) => event)).not.toContain(
-    "history_mismatch",
-  );
-  expect(emit.mock.calls.map(([event]) => event)).not.toContain(
-    "history_missing",
-  );
-});
-
-test("empty or invalid prior identities do not establish replacement", async () => {
-  for (const saved of [
-    { threadId, count: 0 },
-    { threadId: secret, count: 3 },
-  ]) {
-    sessionStorage.setItem(
-      "fideslayer.agent.observed-count.v1",
-      JSON.stringify(saved),
-    );
-    emit.mockClear();
-    await restore(0, crypto.randomUUID());
-    expect(emit.mock.calls.map(([event]) => event)).not.toContain(
-      "history_replaced",
-    );
-    expect(JSON.stringify(emit.mock.calls)).not.toContain(secret);
-  }
 });
