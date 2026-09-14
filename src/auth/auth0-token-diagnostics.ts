@@ -37,6 +37,7 @@ export function auth0TokenFailureDiagnostic(
 export async function reportAuth0TokenFailure(
   diagnostic: Auth0TokenFailureDiagnostic,
   tokenPurpose: TokenPurpose,
+  sessionGeneration?: number,
 ): Promise<void> {
   const auth0Domain = auth0Config?.domain ?? "unknown.invalid";
   const event = {
@@ -53,7 +54,8 @@ export async function reportAuth0TokenFailure(
   if (event.failure === "consent_required")
     suppressedFailureKeys.add(suppressionKey);
   console.error("Auth0 token acquisition failed", event);
-  if (tokenPurpose === "assistant") attributeClientAuthEvent(event);
+  if (tokenPurpose === "assistant")
+    attributeClientAuthEvent(event, sessionGeneration);
   try {
     await fetch(diagnosticEndpoint, {
       body: JSON.stringify(event),

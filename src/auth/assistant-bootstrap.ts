@@ -27,3 +27,30 @@ export function claimAssistantBootstrap(
     return false;
   }
 }
+
+export function markAssistantDenied(userId: string, audience: string) {
+  try {
+    sessionStorage.setItem(
+      `${storageKey}:${JSON.stringify([userId, audience])}`,
+      "denied",
+    );
+  } catch {
+    // Bootstrap also fails closed when storage is unavailable.
+  }
+}
+
+export function assistantDenialError(userId?: string, audience?: string) {
+  try {
+    if (
+      sessionStorage.getItem(
+        `${storageKey}:${JSON.stringify([userId, audience])}`,
+      ) === "denied"
+    )
+      return Object.assign(new Error("Assistant authorization denied"), {
+        error: "access_denied",
+      });
+  } catch {
+    return null;
+  }
+  return null;
+}

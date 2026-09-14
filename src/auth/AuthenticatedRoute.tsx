@@ -64,9 +64,10 @@ function AuthenticatedRouteWithAuth0({ children }: { children: ReactNode }) {
       getAccessTokenSilently,
       auth0Config?.agentMcpAudience,
       "fideslayer:read",
+      user?.sub,
     );
   const { error: apiTokenError, isReady: isApiTokenProviderReady } =
-    useApiTokenProvider(isAuthenticated, getAccessTokenSilently);
+    useApiTokenProvider(isAuthenticated, getAccessTokenSilently, user?.sub);
 
   const assistantAuthorizationError = useAssistantAuthorization({
     enabled:
@@ -110,7 +111,6 @@ function AuthenticatedRouteWithAuth0({ children }: { children: ReactNode }) {
     clearSession();
     await logout({ logoutParams: { returnTo: globalThis.location.origin } });
   }, [clearSession, deleteAccount, logout]);
-
   if (isLoading) {
     if (isAuthCallback) return <AuthCallbackStatus />;
     return <AuthLoadingScreen />;

@@ -59,7 +59,7 @@ test("automatically requests MCP consent once under StrictMode without forcing e
   render();
   await vi.waitFor(() => expect(observedError).toBeInstanceOf(Error));
   expect(login).toHaveBeenCalledExactlyOnceWith({
-    appState: { returnTo: "/systems?view=list" },
+    appState: { returnTo: "/systems?view=list", assistantAuthorization: true },
     authorizationParams: {
       audience: "https://mcp.example.test",
       redirect_uri: "https://app.example.test/auth/callback",

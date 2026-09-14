@@ -1,5 +1,6 @@
 import type { GetTokenSilentlyOptions } from "@auth0/auth0-react";
 import { useEffect, useState } from "react";
+import { diagnosticSessionGeneration } from "./auth0-diagnostic-attribution";
 import { accessTokenOptions } from "./access-token-options/access-token-options";
 import {
   auth0TokenFailureDiagnostic,
@@ -25,10 +26,12 @@ export function useRefreshingAccessToken(
   getAccessTokenSilently: GetAccessToken,
   audience: string | undefined,
   scope?: string,
+  userId?: string,
 ): TokenState {
   const [state, setState] = useState<TokenState>({ error: null, token: null });
 
   useEffect(() => {
+    const sessionGeneration = diagnosticSessionGeneration();
     let cancelled = false;
     let refreshTimer: ReturnType<typeof setTimeout> | undefined;
 
@@ -43,7 +46,11 @@ export function useRefreshingAccessToken(
       );
       if (cancelled) return;
       if (result.error) {
-        void reportAuth0TokenFailure(result.diagnostic, "assistant");
+        void reportAuth0TokenFailure(
+          result.diagnostic,
+          "assistant",
+          sessionGeneration,
+        );
         setState(result);
         return;
       }
@@ -61,7 +68,7 @@ export function useRefreshingAccessToken(
       cancelled = true;
       if (refreshTimer) clearTimeout(refreshTimer);
     };
-  }, [audience, enabled, getAccessTokenSilently, scope]);
+  }, [audience, enabled, getAccessTokenSilently, scope, userId]);
 
   return state;
 }

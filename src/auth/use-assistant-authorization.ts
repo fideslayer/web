@@ -1,6 +1,9 @@
 import type { RedirectLoginOptions } from "@auth0/auth0-react";
 import { useEffect, useRef, useState } from "react";
-import { claimAssistantBootstrap } from "./assistant-bootstrap";
+import {
+  assistantDenialError,
+  claimAssistantBootstrap,
+} from "./assistant-bootstrap";
 import { clearAuth0TokenFailureSuppression } from "./auth0-token-diagnostics";
 import {
   auth0AuthorizationScope,
@@ -49,7 +52,7 @@ export function useAssistantAuthorization(options: Authorization) {
     void Promise.resolve()
       .then(() =>
         loginWithRedirect({
-          appState: { returnTo },
+          appState: { returnTo, assistantAuthorization: true },
           authorizationParams: {
             audience: auth0Config?.agentMcpAudience,
             redirect_uri: auth0RedirectUri,
@@ -62,5 +65,8 @@ export function useAssistantAuthorization(options: Authorization) {
         setRedirectError(new Error("Assistant authorization failed"));
       });
   }, [enabled, error, userId, reconnectRequestId, returnTo, loginWithRedirect]);
-  return error ? redirectError : null;
+  return error
+    ? (redirectError ??
+        assistantDenialError(userId, auth0Config?.agentMcpAudience))
+    : null;
 }

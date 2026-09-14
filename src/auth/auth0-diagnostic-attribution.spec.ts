@@ -1,6 +1,8 @@
-import { afterEach, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import {
   attributeClientAuthEvent,
+  setDiagnosticIdentity,
+  diagnosticSessionGeneration,
   setDiagnosticAccessTokenProvider,
 } from "./auth0-diagnostic-attribution";
 
@@ -10,6 +12,9 @@ const event = {
   auth0Domain: "tenant.example.test",
   correlationId: "a66d5552-13c1-4e76-aaf9-74cc1d457451",
 } as const;
+beforeEach(() => {
+  setDiagnosticIdentity("user-a");
+});
 afterEach(() => {
   setDiagnosticAccessTokenProvider(null);
   vi.unstubAllGlobals();
@@ -67,5 +72,16 @@ test("does not retry or recursively report API acquisition failures", async () =
   attributeClientAuthEvent(event);
   await Promise.resolve();
   expect(provider).toHaveBeenCalledTimes(1);
+  expect(fetchMock).not.toHaveBeenCalled();
+});
+
+test("drops a late acquisition failure originating in a previous identity generation", async () => {
+  const fetchMock = vi.fn();
+  vi.stubGlobal("fetch", fetchMock);
+  const oldGeneration = diagnosticSessionGeneration();
+  setDiagnosticIdentity("user-b");
+  setDiagnosticAccessTokenProvider(async () => "token-b");
+  attributeClientAuthEvent(event, oldGeneration);
+  await Promise.resolve();
   expect(fetchMock).not.toHaveBeenCalled();
 });
