@@ -58,7 +58,10 @@ test("Flow creation is only available from a Workspace and System scoped route",
   const workspaceSystemRouter = read(
     "app/workspaces/[workspaceId]/systems/[systemId]/router.tsx",
   );
-  const layout = [read("app/layout.tsx"), read("app/AppShell.tsx")].join("\n");
+  const layout = [
+    read("app/AuthenticatedLayout.tsx"),
+    read("app/AppShell.tsx"),
+  ].join("\n");
   const navbarControls = read("app/NavbarControls.tsx");
   const flowNavigation = read("app/flow-navigation.ts");
   const createMenu = read("components/CreateMenu/CreateMenu.tsx");
@@ -100,12 +103,9 @@ test("Flow creation is only available from a Workspace and System scoped route",
     /workspaceName[\s\S]*APP_PATHS\.newWorkspaceFlow\(workspaceName, systemId\)/,
     "named workspace routes should remain named when entering Flow creation",
   );
-  assert.match(
-    layout,
-    /workspaces\/:workspaceId\/systems\/:systemId\/flow\/new/,
-  );
+  assert.match(layout, /params\.systemId/);
   assert.match(createMenu, /disabled=\{!newFlowPath\}/);
-  assert.match(createMenu, /to=\{newFlowPath \?\? "#"\}/);
+  assert.match(createMenu, /href=\{newFlowPath \?\? "#"\}/);
   assert.match(scopedPage, /FlowForm[\s\S]*systemRecords/);
   assert.match(scopedPage, /selectedSystemId=\{decodedSystemId\}/);
   assert.doesNotMatch(scopedPage, /FlowGoalStep/);

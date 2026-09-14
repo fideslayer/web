@@ -11,7 +11,7 @@ describe("Report editor return navigation", () => {
       "utf8",
     );
 
-    expect(actions).toContain("to={returnPath}");
+    expect(actions).toContain("href={returnPath}");
     expect(actions).toContain('t("ui.workspaceReports.backToReports")');
     expect(actions).toContain('variant="subtle"');
     expect(actions).toContain('variant="default"');

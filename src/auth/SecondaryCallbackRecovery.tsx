@@ -1,4 +1,8 @@
-import { AuthenticationError, useAuth0 } from "@auth0/auth0-react";
+import {
+  AuthenticationError,
+  useAuth0,
+  type AppState,
+} from "@auth0/auth0-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { z } from "zod";
 import { accessTokenOptions } from "./access-token-options/access-token-options";
@@ -43,11 +47,13 @@ export function SecondaryCallbackRecovery({
   clientId,
   assistantAudience,
   apiAudience,
+  onRedirectCallback = restoreAuthRedirectPath,
 }: {
   children: ReactNode;
   clientId: string;
   assistantAudience: string;
   apiAudience: string;
+  onRedirectCallback?: (appState?: AppState) => void;
 }) {
   const [transaction] = useState(() =>
     readSecondaryTransaction(clientId, assistantAudience),
@@ -72,7 +78,7 @@ export function SecondaryCallbackRecovery({
         const claims = await getIdTokenClaims();
         if (typeof claims?.sub !== "string" || !claims.sub) return;
         markAssistantDenied(claims.sub, assistantAudience);
-        restoreAuthRedirectPath(transaction.appState);
+        onRedirectCallback(transaction.appState);
       })
       .catch(() => undefined);
   }, [
@@ -82,6 +88,7 @@ export function SecondaryCallbackRecovery({
     getAccessTokenSilently,
     getIdTokenClaims,
     transaction,
+    onRedirectCallback,
   ]);
   return <>{children}</>;
 }

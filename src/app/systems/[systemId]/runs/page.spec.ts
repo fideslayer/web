@@ -44,7 +44,7 @@ describe("SystemRunsPage resource states", () => {
       "<SystemRunFlowCreationAction newFlowPath={newFlowPath} />",
     );
     expect(flowCreationAction).toContain("ui.system.flowsWorkspaceRequired");
-    expect(flowCreationAction).toContain("component={Link} to={newFlowPath}");
+    expect(flowCreationAction).toContain("component={Link} href={newFlowPath}");
   });
 
   it("guides an empty System Run dashboard to Flow creation in its workspace", async () => {

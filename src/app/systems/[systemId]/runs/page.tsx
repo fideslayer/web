@@ -1,4 +1,5 @@
-import { Link, useNavigate, useParams } from "react-router-dom";
+import Link from "next/link";
+import { useParams, useRouter } from "next/navigation";
 import { ChangeCoverageBoard } from "../../../../components/ChangeCoverageBoard";
 import { useWorkspaceContext } from "../../../../auth/workspace-context";
 import { useTranslation } from "../../../../i18n";
@@ -26,9 +27,9 @@ export function SystemRunsPage() {
     systemId = "",
     workspaceId: routeWorkspaceId,
     workspaceName,
-  } = useParams();
+  } = useParams<Record<string, string>>() ?? {};
   const decodedSystemId = decodeURIComponent(systemId);
-  const navigate = useNavigate();
+  const router = useRouter();
   const { t } = useTranslation();
   const { selectedWorkspaceId, workspaces } = useWorkspaceContext();
   const flowsQuery = useFlowsQuery();
@@ -69,7 +70,7 @@ export function SystemRunsPage() {
         <p className="eyebrow">{t("ui.system.runsEyebrow")}</p>
         <h2 id="system-runs-title">{t("ui.system.runsTitle")}</h2>
         <p className="muted">{t("ui.system.runsDescription")}</p>
-        <Link className="new-flow-link" to={historyPath}>
+        <Link className="new-flow-link" href={historyPath}>
           {t("ui.system.runHistory")}
         </Link>
       </div>
@@ -104,7 +105,7 @@ export function SystemRunsPage() {
             <SystemRunFlowCreationAction newFlowPath={newFlowPath} />
           }
           onOpenRun={(runId) => {
-            void navigate(
+            void router.push(
               systemRunDetailPath(
                 workspaceName,
                 decodedSystemId,
@@ -116,7 +117,7 @@ export function SystemRunsPage() {
           }}
           onStartRun={async (flowId) => {
             const run = await startRunMutation.mutateAsync({ flowId });
-            void navigate(
+            void router.push(
               systemRunDetailPath(
                 workspaceName,
                 decodedSystemId,

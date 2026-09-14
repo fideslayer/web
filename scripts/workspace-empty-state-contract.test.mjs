@@ -37,12 +37,12 @@ test("an authenticated user with a successfully empty Workspace query is sent to
   );
   assert.match(
     synchronizer,
-    /APP_PATHS\.newWorkspace\(authSession\.userId\)\}\$\{location\.search\}\$\{location\.hash\}/,
+    /APP_PATHS\.newWorkspace\(authSession\.userId\)\}\$\{search\}\$\{globalThis\.location\.hash\}/,
     "the redirect should target the authenticated user's creation route and preserve query/hash semantics",
   );
   assert.match(
     synchronizer,
-    /replace: true/,
+    /router\.replace\(/,
     "the empty-state redirect should replace the unusable route in history",
   );
 });

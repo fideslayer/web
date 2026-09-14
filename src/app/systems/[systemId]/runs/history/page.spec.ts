@@ -88,7 +88,7 @@ describe("SystemRunHistoryPage controls", () => {
     expect(page).toContain("<SystemRunHistoryContent");
     expect(content).toContain("<RunHistoryEmptyState");
     expect(content).toContain("hasRecordedRuns={systemRuns.length > 0}");
-    expect(page).toContain("setSearchParameters({}, { replace: true })");
+    expect(page).toContain("replaceSearchParameters({})");
     expect(page).toContain("useNewSystemFlowPathForRunHistory");
     expect(recoveryPaths).toContain(
       "newSystemFlowPath(workspaceName, workspaceId, systemId)",

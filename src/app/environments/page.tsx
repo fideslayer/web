@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { useParams } from "next/navigation";
 import { EnvironmentSettings } from "../../components/SettingsPage/EnvironmentSettings";
 import { SystemRunModelMap } from "../../components/SystemRunModel/SystemRunModelMap";
 import "../../components/SettingsPage/settings-page.css";
@@ -12,16 +12,22 @@ import { environmentSystemResourceState } from "./environment-system-resource-st
 
 export function EnvironmentsPage() {
   const { t } = useTranslation();
-  const { systemId: encodedSystemId = "", workspaceName } = useParams();
+  const {
+    systemId: encodedSystemId = "",
+    workspaceName,
+    workspaceId: routeWorkspaceId,
+  } = useParams<Record<string, string>>() ?? {};
   const systemId = decodeURIComponent(encodedSystemId);
   const systemQuery = useSystemQuery(systemId);
   const system = systemQuery.data;
   const { selectedWorkspaceId, workspaces } = useWorkspaceContext();
-  const workspaceId = workspaceIdForRoute({
-    selectedWorkspaceId,
-    workspaceName,
-    workspaces,
-  });
+  const workspaceId =
+    routeWorkspaceId ??
+    workspaceIdForRoute({
+      selectedWorkspaceId,
+      workspaceName,
+      workspaces,
+    });
   const resourceState = environmentSystemResourceState({
     hasSystem: Boolean(system),
     isError: systemQuery.isError,

@@ -1,6 +1,8 @@
+import { legacyNextAliases } from "./scripts/legacy-next-aliases";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
+  resolve: { alias: legacyNextAliases },
   test: {
     include: [
       "scripts/**/*.{test,spec}.{js,mjs,ts,tsx}",

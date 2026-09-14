@@ -1,5 +1,6 @@
 import { useCallback, type ReactNode } from "react";
-import { Link, useLocation, useMatch } from "react-router-dom";
+import Link from "next/link";
+import { usePathname, useParams, useRouter } from "next/navigation";
 import placeholderIconUrl from "../assets/logos/fideslayer-placeholder.svg";
 import { ResizableAgentSidebar } from "../agent/resizable-agent-sidebar";
 import { useWorkspaceContext } from "../auth/workspace-context";
@@ -17,7 +18,6 @@ import { APP_PATHS } from "./paths";
 import { useAppState } from "./state";
 import { SystemNavigation } from "./SystemNavigation";
 import { systemNavigationPaths } from "./system-navigation-paths";
-import { workspaceSystemRouteMatch } from "./system-route-match";
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { decideWorkspaceImport, exportWorkspace, planWorkspaceImport } =
@@ -36,40 +36,39 @@ export function AppShell({ children }: { children: ReactNode }) {
     setSelectedWorkspaceId,
     workspaces,
   } = useWorkspaceContext();
-  const location = useLocation();
-  const systemPathMatch = useMatch("/systems/:systemId");
-  const systemNestedMatch = useMatch("/systems/:systemId/*");
-  const workspaceSystemMatch = workspaceSystemRouteMatch(location.pathname);
-  const scopedFlowMatch = useMatch(
-    "/workspaces/:workspaceId/systems/:systemId/flow/new",
-  );
-  const isNewSystemPage = Boolean(useMatch("/:workspaceName/systems/new"));
+  const pathname = usePathname() ?? "/";
+  const params = useParams<Record<string, string>>() ?? {};
+  const router = useRouter();
+  const isNewSystemPage =
+    pathname.endsWith("/systems/new") || pathname.endsWith("/systems/new/done");
   const activeSystemId = isNewSystemPage
     ? null
-    : (workspaceSystemMatch?.params.systemId ??
-      scopedFlowMatch?.params.systemId ??
-      systemNestedMatch?.params.systemId ??
-      systemPathMatch?.params.systemId ??
-      selectedSystemId);
+    : (params.systemId ?? selectedSystemId);
   const selectedWorkspace = workspaces.find(
     ({ id }) => id === selectedWorkspaceId,
   );
   const workspaceName =
-    workspaceSystemMatch?.params.workspaceName ??
-    (selectedWorkspace ? workspaceUrlSegment(selectedWorkspace.name) : null);
-  const isAssistantPage = Boolean(useMatch(APP_PATHS.assistant));
+    params.workspaceName ??
+    (!params.systemId && selectedWorkspace
+      ? workspaceUrlSegment(selectedWorkspace.name)
+      : null);
+  const isAssistantPage = pathname === APP_PATHS.assistant;
   const agentRuntimeAvailable = useAppSelector(selectAgentRuntimeAvailable);
   const tokenError = useAppSelector(selectAgentNeedsAttention);
   const isFullWidthLayout =
     isAssistantPage || (!agentRuntimeAvailable && !tokenError);
   const { t } = useTranslation();
-  const systemNavigation = systemNavigationPaths(activeSystemId, workspaceName);
+  const systemNavigation = systemNavigationPaths(
+    activeSystemId,
+    workspaceName,
+    params.workspaceId,
+  );
 
   return (
     <div className={`layout ${isFullWidthLayout ? "layout--full-width" : ""}`}>
       <nav className="top-navbar">
         <Link
-          to={APP_PATHS.home}
+          href={APP_PATHS.home}
           className="brand-link"
           onClick={() => {
             setSelectedSystemId(null);
@@ -123,7 +122,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <ResizableAgentSidebar
           hasPrimaryNavigation={systemNavigation !== null}
           onOpenAssistant={() => {
-            globalThis.location.assign(APP_PATHS.assistant);
+            router.push(APP_PATHS.assistant);
           }}
         >
           <main>{children}</main>

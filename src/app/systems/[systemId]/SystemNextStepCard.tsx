@@ -1,5 +1,5 @@
 import { Button, Text } from "@mantine/core";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { useTranslation } from "../../../i18n";
 import { useEnvironmentPromptsQuery } from "../../queries/systems";
 import {
@@ -125,7 +125,7 @@ export function SystemNextStepCard({
           runsPath={runsPath}
         />
       </div>
-      <Button component={Link} to={nextStepDetails.path}>
+      <Button component={Link} href={nextStepDetails.path}>
         {t(nextStepDetails.actionKey)}
       </Button>
     </div>

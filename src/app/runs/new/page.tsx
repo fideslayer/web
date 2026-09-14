@@ -1,4 +1,4 @@
-import { useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { RunSetupPage } from "../../../components/RunSetupPage";
 import { useFlowsQuery, useReportsQuery } from "../../queries/flowsAndRuns";
 import { useTranslation } from "../../../i18n";
@@ -25,9 +25,10 @@ export function NewRunPage() {
     reports: reportsQuery,
   });
   const { t } = useTranslation();
-  const navigate = useNavigate();
-  const { systemId: routeSystemId, workspaceName } = useParams();
-  const [searchParameters] = useSearchParams();
+  const router = useRouter();
+  const { systemId: routeSystemId, workspaceName } =
+    useParams<Record<string, string>>() ?? {};
+  const searchParameters = new URLSearchParams(useSearchParams()?.toString());
   const selection = runSetupSelectionFromSearchParameters(
     searchParameters,
     flows,
@@ -65,7 +66,7 @@ export function NewRunPage() {
           initialFlowIds={selection.flowIds}
           initialReportIds={selection.reportIds}
           onStarted={(runs) => {
-            void navigate(
+            void router.push(
               runCreationHandoffPath(runs, {
                 systemId: selection.systemId,
                 workspaceName,

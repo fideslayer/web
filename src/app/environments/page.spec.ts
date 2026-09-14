@@ -5,8 +5,8 @@ describe("EnvironmentsPage route Workspace flow handoff", () => {
   it("creates a Flow in the Workspace encoded by a scoped System URL", async () => {
     const page = await readFile(new URL("./page.tsx", import.meta.url), "utf8");
 
-    expect(page).toContain(
-      'const { systemId: encodedSystemId = "", workspaceName } = useParams()',
+    expect(page).toMatch(
+      /systemId: (?:encodedSystemId|routeSystemId)[\s\S]*workspaceName[\s\S]*useParams<Record<string, string>>/,
     );
     expect(page).toContain("workspaceIdForRoute({");
     expect(page).toContain("workspaceName,");

@@ -8,7 +8,7 @@ describe("System Flow catalog", () => {
     expect(page).toContain(
       "newSystemFlowPath(workspaceName, workspaceId, systemId)",
     );
-    expect(page.match(/to=\{newFlowPath\}/g)).toHaveLength(2);
+    expect(page.match(/href=\{newFlowPath\}/g)).toHaveLength(2);
   });
 
   it("keeps the empty state actionable without guessing an unavailable Workspace", async () => {
@@ -38,9 +38,7 @@ describe("System Flow catalog", () => {
       "utf8",
     );
 
-    expect(page).toContain(
-      "returnTo={`${location.pathname}${location.search}`}",
-    );
+    expect(page).toContain("returnTo={`${pathname}${search}`}");
     expect(actions).toContain(
       "systemFlowPath(workspaceName, flowId, returnTo)",
     );
@@ -66,9 +64,7 @@ describe("System Flow catalog", () => {
 
     expect(page).toContain("useSystemReportsQuery(systemId)");
     expect(page).toContain("<FlowCatalogReportRules");
-    expect(page).toContain(
-      "returnTo={`${location.pathname}${location.search}`}",
-    );
+    expect(page).toContain("returnTo={`${pathname}${search}`}");
     expect(rules).toContain(
       "systemReportPath(workspaceName, report.id, returnTo)",
     );

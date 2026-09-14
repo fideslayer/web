@@ -62,7 +62,7 @@ test("the System Flow library lists persisted flows and offers scoped creation",
   );
   assert.match(
     workspaceSynchronizer,
-    /location\.pathname\.startsWith\("\/systems\/"\)/,
+    /pathname\.startsWith\("\/systems\/"\)/,
     "System pages must not be redirected to the workspace home before their Flow links can be used",
   );
 });

@@ -981,7 +981,7 @@ test("new Flow, Report, and Run have independent creation routes", () => {
   );
   assert.match(
     menu,
-    /to=\{newRunPath\}/,
+    /href=\{newRunPath\}/,
     "create menu should link Run creation directly instead of a query mode",
   );
   assert.doesNotMatch(

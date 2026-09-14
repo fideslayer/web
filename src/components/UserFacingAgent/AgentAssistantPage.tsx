@@ -1,7 +1,7 @@
 /* eslint-disable i18next/no-literal-string, max-lines */
 
-import { useEffect, useMemo, type ComponentProps } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useEffect, useMemo, type ComponentProps } from "react"; // screenshot-policy: nonvisual-navigation-rewire — native Next navigation; rendered content unchanged.
+import { useSearchParams } from "next/navigation";
 import {
   CopilotChat,
   CopilotChatView,
@@ -59,7 +59,7 @@ function AgentAssistantScreenshotPage() {
 }
 
 function InteractiveAgentAssistantPage() {
-  const [searchParams] = useSearchParams();
+  const searchParams = new URLSearchParams(useSearchParams()?.toString());
   const isOnboarding = searchParams.get("onboarding") === "1";
   const { t } = useTranslation();
   const { agent } = useAgent({

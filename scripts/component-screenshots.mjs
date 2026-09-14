@@ -283,6 +283,12 @@ async function main() {
             "*, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important; }",
         });
         await page.waitForTimeout(1_500);
+        const storyError = page.locator(".sb-errordisplay");
+        if (await storyError.isVisible()) {
+          throw new Error(
+            `Story ${story.id} failed: ${await storyError.innerText()}`,
+          );
+        }
         await writeStableScreenshot(page, screenshotPath);
         assertPng(screenshotPath);
       } finally {

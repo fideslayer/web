@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 describe("App Auth0 provider", () => {
   it("falls back to silent iframe authentication when a secondary audience has no refresh token", async () => {
     const source = await readFile(
-      new URL("./App.tsx", import.meta.url),
+      new URL("./auth/AuthenticatedRoot.tsx", import.meta.url),
       "utf8",
     );
 

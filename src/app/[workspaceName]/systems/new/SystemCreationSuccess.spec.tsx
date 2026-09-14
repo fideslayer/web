@@ -21,6 +21,6 @@ describe("SystemCreationSuccess Workspace Flow handoff", () => {
     );
 
     expect(page).toContain("disabled={!flowCreationPath}");
-    expect(page).toContain("to={flowCreationPath ?? APP_PATHS.home}");
+    expect(page).toContain("href={flowCreationPath ?? APP_PATHS.home}");
   });
 });

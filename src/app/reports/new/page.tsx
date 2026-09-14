@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { Button, Group, Paper, Stack, Title } from "@mantine/core";
 import { useCreateWorkspaceReportMutation } from "../../queries/workspaceReports";
 import { WorkspaceReportForm } from "../../../components/WorkspaceReportForm/WorkspaceReportForm";
@@ -12,7 +13,7 @@ export function NewReportPage() {
   const { workspaceId, workspaceName } = useWorkspaceReportScope();
   const createReport = useCreateWorkspaceReportMutation(workspaceId);
   const { t } = useTranslation();
-  const [searchParameters] = useSearchParams();
+  const searchParameters = new URLSearchParams(useSearchParams()?.toString());
   const [createdReport, setCreatedReport] = useState<{ id: string } | null>(
     null,
   );
@@ -45,18 +46,18 @@ export function NewReportPage() {
         </Stack>
         <Group>
           {systemFlowPath ? (
-            <Button component={Link} to={systemFlowPath}>
+            <Button component={Link} href={systemFlowPath}>
               {t("ui.system.reportsUseInFlow")}
             </Button>
           ) : (
             <Button
               component={Link}
-              to={`${runSetupPath}?report=${encodeURIComponent(createdReport.id)}`}
+              href={`${runSetupPath}?report=${encodeURIComponent(createdReport.id)}`}
             >
               {t("app.layout.createRun")}
             </Button>
           )}
-          <Button component={Link} to={returnPath} variant="subtle">
+          <Button component={Link} href={returnPath} variant="subtle">
             {creationContext
               ? t("ui.workspaceReports.backToReports")
               : t("ui.workspaceReports.title")}
@@ -71,7 +72,7 @@ export function NewReportPage() {
         <Title order={2}>{t("ui.workspaceReports.create")}</Title>
       </Stack>
       {creationContext ? (
-        <Button component={Link} to={returnPath} variant="subtle">
+        <Button component={Link} href={returnPath} variant="subtle">
           {t("ui.workspaceReports.backToReports")}
         </Button>
       ) : null}

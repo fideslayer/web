@@ -1,4 +1,5 @@
-import { Link, useParams } from "react-router-dom";
+import Link from "next/link";
+import { useParams } from "next/navigation";
 import { Alert, Button, Group, Loader, Stack, Text } from "@mantine/core";
 import { useTranslation } from "../../../i18n";
 import { useSystemQuery } from "../../queries/workspaceData";
@@ -12,7 +13,11 @@ import { SystemRunReadinessCard } from "./SystemRunReadinessCard";
 import { systemDashboardPaths } from "./system-dashboard-paths";
 
 export function SystemPage() {
-  const { systemId = "", workspaceId, workspaceName } = useParams();
+  const {
+    systemId = "",
+    workspaceId,
+    workspaceName,
+  } = useParams<Record<string, string>>() ?? {};
   const { t } = useTranslation();
   const decodedSystemId = decodeURIComponent(systemId);
   const systemQuery = useSystemQuery(decodedSystemId);
@@ -71,7 +76,7 @@ export function SystemPage() {
             <Link
               className="use-in-run-link"
               // screenshot-policy: nonvisual-navigation-rewire
-              to={settingsPath}
+              href={settingsPath}
             >
               {t("ui.system.edit")}
             </Link>

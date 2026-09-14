@@ -144,7 +144,7 @@ test("the create menu opens report creation and run setup starts only selected s
   );
   assert.match(
     menu,
-    /to=\{newReportPath\}/,
+    /href=\{newReportPath\}/,
     "CreateMenu report item should use the dedicated route",
   );
   assert.match(

@@ -7,7 +7,7 @@ import {
   Text,
   Title,
 } from "@mantine/core";
-import { useLocation, useParams } from "react-router-dom";
+import { useParams, usePathname, useSearchParams } from "next/navigation";
 import { useWorkspaceContext } from "../../../../auth/workspace-context";
 import { useTranslation } from "../../../../i18n";
 import { newSystemFlowPath } from "../../../flow-navigation";
@@ -29,8 +29,10 @@ export function SystemReportsPage() {
     systemId = "",
     workspaceId: routeWorkspaceId,
     workspaceName,
-  } = useParams();
-  const location = useLocation();
+  } = useParams<Record<string, string>>() ?? {};
+  const pathname = usePathname() ?? "/";
+  const routeSearch = useSearchParams()?.toString() ?? "";
+  const search = routeSearch ? `?${routeSearch}` : "";
   const decodedSystemId = decodeURIComponent(systemId);
   const { selectedWorkspaceId, workspaces } = useWorkspaceContext();
   const workspaceId =
@@ -70,7 +72,7 @@ export function SystemReportsPage() {
         </Title>
         <Text>{t("ui.system.reportsDescription")}</Text>
         <SystemReportCreationAction
-          returnPath={`${location.pathname}${location.search}`}
+          returnPath={`${pathname}${search}`}
           workspaceName={workspaceName}
         />
         <SystemReportFlowCreationAction newFlowPath={newFlowPath} />
@@ -124,7 +126,7 @@ export function SystemReportsPage() {
               }
               onRetryFlowUsage={() => void flowsQuery.refetch()}
               report={report}
-              returnTo={`${location.pathname}${location.search}`}
+              returnTo={`${pathname}${search}`}
               systemId={decodedSystemId}
               workspaceId={routeWorkspaceId ?? null}
               workspaceName={workspaceName}
@@ -136,7 +138,7 @@ export function SystemReportsPage() {
         reports.length === 0 ? (
         <SystemReportEmptyState
           newFlowPath={newFlowPath}
-          returnPath={`${location.pathname}${location.search}`}
+          returnPath={`${pathname}${search}`}
           workspaceName={workspaceName}
         />
       ) : null}

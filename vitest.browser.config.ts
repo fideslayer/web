@@ -1,8 +1,10 @@
+import { legacyNextAliases } from "./scripts/legacy-next-aliases";
 import react from "@vitejs/plugin-react";
 import { playwright } from "@vitest/browser-playwright";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
+  resolve: { alias: legacyNextAliases },
   plugins: [react()],
   test: {
     include: ["src/**/*.browser.{test,spec}.{ts,tsx}"],

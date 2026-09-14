@@ -1,5 +1,5 @@
 import { Anchor, Paper, Stack, Text, Title } from "@mantine/core";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import type { Flow, Run } from "../../../../../api";
 import { useTranslation } from "../../../../../i18n";
 import { runStatusLabel } from "../../../../../runStatus";
@@ -56,7 +56,7 @@ export function RunHistoryEntries({
         </Text>
         <Anchor
           component={Link}
-          to={systemRunDetailPath(
+          href={systemRunDetailPath(
             workspaceName,
             systemId,
             run.id,

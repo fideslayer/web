@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { WorkspaceReportForm } from "../../../components/WorkspaceReportForm/WorkspaceReportForm";
 import { useTranslation } from "../../../i18n";
 import { APP_PATHS } from "../../paths";
@@ -17,15 +17,15 @@ import { ReportVersionHistory } from "./ReportVersionHistory";
 import { reportEditorResourceState } from "./report-editor-resource-state";
 
 export function EditReportPage() {
-  const { reportId = "" } = useParams();
+  const { reportId = "" } = useParams<Record<string, string>>() ?? {};
   const { workspaceId, workspaceName } = useWorkspaceReportScope();
   const reportQuery = useWorkspaceReportQuery(workspaceId, reportId);
   const reportVersionsQuery = useReportVersionsQuery(reportId);
   const updateReport = useUpdateWorkspaceReportMutation(workspaceId);
   const createReportVersion = useCreateReportVersionMutation(workspaceId);
   const { t } = useTranslation();
-  const navigate = useNavigate();
-  const [searchParameters] = useSearchParams();
+  const router = useRouter();
+  const searchParameters = new URLSearchParams(useSearchParams()?.toString());
   const [versionError, setVersionError] = useState<string | null>(null);
   const [versionCreated, setVersionCreated] = useState(false);
   const resourceState = reportEditorResourceState(
@@ -88,7 +88,7 @@ export function EditReportPage() {
             reportId: report.id,
             report: changes,
           });
-          void navigate(returnPath);
+          void router.push(returnPath);
         }}
       />
     </section>

@@ -1,9 +1,6 @@
-import {
-  Link,
-  useLocation,
-  useParams,
-  useSearchParams,
-} from "react-router-dom";
+import { useCatalogSearchParameters } from "../../../use-catalog-search-parameters";
+import Link from "next/link";
+import { useParams, usePathname, useSearchParams } from "next/navigation";
 import {
   Alert,
   Button,
@@ -36,10 +33,13 @@ export function SystemFlowsPage() {
     systemId: encodedSystemId = "",
     workspaceId: routeWorkspaceId,
     workspaceName,
-  } = useParams();
-  const location = useLocation();
+  } = useParams<Record<string, string>>() ?? {};
+  const pathname = usePathname() ?? "/";
+  const routeSearch = useSearchParams()?.toString() ?? "";
+  const search = routeSearch ? `?${routeSearch}` : "";
   const systemId = decodeURIComponent(encodedSystemId);
-  const [searchParameters, setSearchParameters] = useSearchParams();
+  const { searchParameters, replaceSearchParameters } =
+    useCatalogSearchParameters();
   const { selectedWorkspaceId, workspaces } = useWorkspaceContext();
   const workspaceId =
     routeWorkspaceId ??
@@ -66,7 +66,7 @@ export function SystemFlowsPage() {
         {newFlowPath ? (
           <Link
             className="onboarding-choice-action onboarding-choice-action-primary"
-            to={newFlowPath}
+            href={newFlowPath}
           >
             {t("ui.flow.new")}
           </Link>
@@ -94,9 +94,7 @@ export function SystemFlowsPage() {
           hasFlows={flows.length > 0}
           hasMatches={filteredFlows.length > 0}
           onQueryChange={(nextQuery) =>
-            setSearchParameters(serializeFlowCatalogSearch(nextQuery), {
-              replace: true,
-            })
+            replaceSearchParameters(serializeFlowCatalogSearch(nextQuery))
           }
           query={query}
         />
@@ -113,13 +111,13 @@ export function SystemFlowsPage() {
                   onRetry={() => void reportsQuery.refetch()}
                   reportIds={flow.report_ids}
                   reports={reportsQuery.data ?? []}
-                  returnTo={`${location.pathname}${location.search}`}
+                  returnTo={`${pathname}${search}`}
                   workspaceName={workspaceName}
                 />
               </div>
               <FlowCatalogRunActions
                 flowId={flow.id}
-                returnTo={`${location.pathname}${location.search}`}
+                returnTo={`${pathname}${search}`}
                 systemId={systemId}
                 workspaceId={workspaceId ?? undefined}
                 workspaceName={workspaceName}
@@ -133,7 +131,7 @@ export function SystemFlowsPage() {
             <Text fw={600}>{t("ui.system.flowsEmptyTitle")}</Text>
             <Text>{t("ui.system.flowsEmpty")}</Text>
             {newFlowPath ? (
-              <Button component={Link} to={newFlowPath}>
+              <Button component={Link} href={newFlowPath}>
                 {t("ui.flow.new")}
               </Button>
             ) : (

@@ -1,10 +1,10 @@
 import { Button, Group, Paper, Stack, Text, Title } from "@mantine/core";
 import type { FormEvent } from "react";
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import Link from "next/link";
+import { useParams, useRouter } from "next/navigation";
 import { FidesButton } from "../../../components/FidesButton/FidesButton";
 import { useTranslation } from "../../../i18n";
-
 import {
   useCreateFlowVersionMutation,
   useFlowQuery,
@@ -18,8 +18,9 @@ import { FlowSaveFeedback } from "./FlowSaveFeedback";
 import { useFlowEditorReturnPath } from "./use-flow-editor-return-path";
 export function FlowPage() {
   const { t } = useTranslation();
-  const { flowId = "", workspaceName } = useParams();
-  const navigate = useNavigate();
+  const { flowId = "", workspaceName } =
+    useParams<Record<string, string>>() ?? {};
+  const router = useRouter();
   const flowQuery = useFlowQuery(flowId);
   const createFlowVersionMutation = useCreateFlowVersionMutation();
   const updateFlowMutation = useUpdateFlowMutation();
@@ -47,7 +48,7 @@ export function FlowPage() {
         instructions,
         report_ids: reportIds,
       });
-      void navigate(returnPath);
+      void router.push(returnPath);
     } catch (error_) {
       setError(error_ instanceof Error ? error_.message : String(error_));
     }
@@ -62,7 +63,6 @@ export function FlowPage() {
       setError(error_ instanceof Error ? error_.message : String(error_));
     }
   }
-
   if (flowQuery.isPending || flowQuery.isError || !flowQuery.data) {
     return (
       <FlowResourceState
@@ -74,7 +74,6 @@ export function FlowPage() {
       />
     );
   }
-
   return (
     <Stack
       component="section"
@@ -90,7 +89,7 @@ export function FlowPage() {
         </Title>
         <Button
           component={Link}
-          to={returnPath}
+          href={returnPath}
           variant="subtle"
           w="fit-content"
         >
