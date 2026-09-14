@@ -25,8 +25,8 @@ const globalVisualPaths = new Set([
 const globalScreenshotPaths = new Set([
   "screenshots/app-shell/navbar-desktop.png",
   "screenshots/app-shell/navbar-mobile.png",
-  "src/app/assistant/screenshots/default.png",
-  "src/app/systems/[systemId]/screenshots/default.png",
+  "app/assistant/screenshots/default.desktop.png",
+  "app/workspace/[workspaceName]/systems/[systemId]/screenshots/default.desktop.png",
 ]);
 
 function normalizePath(path) {

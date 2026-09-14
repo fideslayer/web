@@ -141,3 +141,18 @@ test("translation-only rewires do not require a duplicate screenshot", () => {
     false,
   );
 });
+
+test("canonical route screenshots satisfy global visual policy and legacy paths do not", () => {
+  for (const path of [
+    "app/assistant/screenshots/default.desktop.png",
+    "app/workspace/[workspaceName]/systems/[systemId]/screenshots/default.desktop.png",
+  ]) {
+    assert.equal(evaluateScreenshotPolicy(["src/theme.css", path]).ok, true);
+  }
+  for (const path of [
+    "src/app/assistant/screenshots/default.png",
+    "src/app/systems/[systemId]/screenshots/default.png",
+  ]) {
+    assert.equal(evaluateScreenshotPolicy(["src/theme.css", path]).ok, false);
+  }
+});

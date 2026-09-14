@@ -62,7 +62,7 @@ jobs:
         uses: actions/upload-artifact@v5
         with:
           name: fideslayer-route-screenshots-${{ github.sha }}
-          path: src/app/**/screenshots/*.png
+          path: app/**/screenshots/*.png
           if-no-files-found: error
 
       - name: Validate mobile overflow smoke
