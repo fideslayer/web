@@ -761,8 +761,8 @@ async function assertWorkspaceReportStates(
   try {
     await reportList.waitFor({ state: "visible", timeout: 3_000 });
     await page.getByRole("button", { name: "Delete" }).click();
-    await page.getByRole("alert").waitFor({ state: "visible", timeout: 1_000 });
-    await removeFloatingElementsOutsideLayout(page);
+    const confirmation = page.getByRole("dialog", { name: "Delete" });
+    await confirmation.waitFor({ state: "visible", timeout: 1_000 });
     const metrics = await collectMobileOverflowMetrics(page);
     console.log(JSON.stringify({ workspaceReports: { viewport, metrics } }));
     if (
@@ -771,7 +771,8 @@ async function assertWorkspaceReportStates(
       metrics.overflowing.length
     )
       failures.push({ workspaceReports: { viewport, metrics } });
-    await page.getByRole("button", { name: "Cancel" }).click();
+    await confirmation.getByRole("button", { name: "Cancel" }).click();
+    await confirmation.waitFor({ state: "hidden", timeout: 1_000 });
   } catch {
     failures.push({
       workspaceReports: {
