@@ -29,6 +29,7 @@ test("the System Flow library lists persisted flows and offers scoped creation",
   const flowActions = source(
     "app/systems/[systemId]/flows/FlowCatalogRunActions.tsx",
   );
+  const flowNavigation = source("app/flow-navigation.ts");
   const routeWorkspace = source("app/route-workspace.ts");
   const workspaceSynchronizer = source("app/WorkspaceUrlSynchronizer.tsx");
 
@@ -41,8 +42,12 @@ test("the System Flow library lists persisted flows and offers scoped creation",
   assert.match(flowPage, /flow\.system_id === systemId/);
   assert.match(
     flowPage,
-    /APP_PATHS\.newSystemFlow\(workspaceId, systemId\)/,
-    "New flow must keep the resolved route Workspace and System ownership in the URL",
+    /newSystemFlowPath\(workspaceName, workspaceId, systemId\)/,
+    "New flow must preserve a named route Workspace and System ownership in the URL",
+  );
+  assert.match(
+    flowNavigation,
+    /APP_PATHS\.newWorkspaceFlow\(workspaceName, systemId\)/,
   );
   assert.match(flowPage, /workspaceIdForRoute\(/);
   assert.match(

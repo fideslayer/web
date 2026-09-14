@@ -30,6 +30,18 @@ export function workspaceSystemFlowPath(
     : flowPath;
 }
 
+export function newSystemFlowPath(
+  workspaceName: string | undefined,
+  workspaceId: string | null | undefined,
+  systemId: string,
+): string | null {
+  if (!workspaceId) return null;
+
+  if (workspaceName) return APP_PATHS.newWorkspaceFlow(workspaceName, systemId);
+
+  return APP_PATHS.newSystemFlow(workspaceId, systemId);
+}
+
 export function systemFlowReturnPath(
   returnTo: string | null,
   fallback: string,

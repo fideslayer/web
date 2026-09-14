@@ -81,6 +81,6 @@ test("System rename persists the System record without rewriting environments", 
   assert.match(environmentPage, /workspaceIdForRoute\(/);
   assert.match(
     environmentPage,
-    /APP_PATHS\.newSystemFlow\(workspaceId, systemId\)/,
+    /newSystemFlowPath\(workspaceName, workspaceId, systemId\)/,
   );
 });

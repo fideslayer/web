@@ -1,4 +1,4 @@
-import { APP_PATHS } from "../../../../paths";
+import { newSystemFlowPath } from "../../../../flow-navigation";
 import { workspaceIdForRoute } from "../../../../route-workspace";
 
 type RunHistoryRecoveryPathInput = {
@@ -20,5 +20,5 @@ export function newSystemFlowPathForRunHistory({
     workspaces,
   });
 
-  return workspaceId ? APP_PATHS.newSystemFlow(workspaceId, systemId) : null;
+  return newSystemFlowPath(workspaceName, workspaceId, systemId);
 }

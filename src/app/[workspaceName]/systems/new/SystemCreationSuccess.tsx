@@ -2,6 +2,7 @@ import { Badge, Button, Group, Paper, Stack, Text, Title } from "@mantine/core";
 import { Sparkles } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "../../../../i18n";
+import { newSystemFlowPath } from "../../../flow-navigation";
 import { APP_PATHS } from "../../../paths";
 import { useWorkspaceContext } from "../../../../auth/workspace-context";
 import { workspaceIdForRoute } from "../../../route-workspace";
@@ -24,6 +25,11 @@ export function SystemCreationSuccess({
     workspaceName,
     workspaces,
   });
+  const flowCreationPath = newSystemFlowPath(
+    workspaceName,
+    workspaceId,
+    systemId,
+  );
 
   return (
     <section className="new-system-page" aria-labelledby="new-system-title">
@@ -70,12 +76,8 @@ export function SystemCreationSuccess({
           </Button>
           <Button
             component={Link}
-            disabled={!workspaceId}
-            to={
-              workspaceId
-                ? APP_PATHS.newSystemFlow(workspaceId, systemId)
-                : APP_PATHS.home
-            }
+            disabled={!flowCreationPath}
+            to={flowCreationPath ?? APP_PATHS.home}
             variant="default"
             // screenshot-policy: nonvisual-navigation-rewire
           >

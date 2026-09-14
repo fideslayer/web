@@ -4,7 +4,7 @@ import { SystemRunModelMap } from "../../components/SystemRunModel/SystemRunMode
 import "../../components/SettingsPage/settings-page.css";
 import { useTranslation } from "../../i18n";
 import { useWorkspaceContext } from "../../auth/workspace-context";
-import { APP_PATHS } from "../paths";
+import { newSystemFlowPath } from "../flow-navigation";
 import { useSystemQuery } from "../queries/workspaceData";
 import { workspaceIdForRoute } from "../route-workspace";
 import { EnvironmentSystemResourceState } from "./EnvironmentSystemResourceState";
@@ -45,9 +45,8 @@ export function EnvironmentsPage() {
           <SystemRunModelMap />
           <EnvironmentSettings
             flowCreationPath={
-              workspaceId
-                ? APP_PATHS.newSystemFlow(workspaceId, systemId)
-                : undefined
+              newSystemFlowPath(workspaceName, workspaceId, systemId) ??
+              undefined
             }
             systemId={systemId}
             systemName={system.name}

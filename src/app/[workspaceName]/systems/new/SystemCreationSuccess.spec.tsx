@@ -11,7 +11,7 @@ describe("SystemCreationSuccess Workspace Flow handoff", () => {
     expect(page).toContain("workspaceIdForRoute({");
     expect(page).toContain("workspaceName,");
     expect(page).toContain("workspaces,");
-    expect(page).toContain("APP_PATHS.newSystemFlow(workspaceId, systemId)");
+    expect(page).toContain("newSystemFlowPath(");
   });
 
   it("withholds the Flow handoff when the scoped Workspace no longer resolves", async () => {
@@ -20,7 +20,7 @@ describe("SystemCreationSuccess Workspace Flow handoff", () => {
       "utf8",
     );
 
-    expect(page).toContain("disabled={!workspaceId}");
-    expect(page).toContain(": APP_PATHS.home");
+    expect(page).toContain("disabled={!flowCreationPath}");
+    expect(page).toContain("to={flowCreationPath ?? APP_PATHS.home}");
   });
 });

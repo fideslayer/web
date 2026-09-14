@@ -5,8 +5,9 @@ describe("System Flow catalog", () => {
   it("uses one Workspace-scoped creation path in the header and empty state", async () => {
     const page = await readFile(new URL("page.tsx", import.meta.url), "utf8");
 
-    expect(page).toContain("const newFlowPath = workspaceId");
-    expect(page).toContain("APP_PATHS.newSystemFlow(workspaceId, systemId)");
+    expect(page).toContain(
+      "newSystemFlowPath(workspaceName, workspaceId, systemId)",
+    );
     expect(page.match(/to=\{newFlowPath\}/g)).toHaveLength(2);
   });
 
