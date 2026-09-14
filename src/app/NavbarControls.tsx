@@ -7,6 +7,7 @@ import { WorkspaceSwitcher } from "../components/WorkspaceSwitcher/WorkspaceSwit
 import type { RegistryWorkspaceImportPlan } from "../workspaceImportPlan";
 import { APP_PATHS } from "./paths";
 import { runSetupPathForSystem } from "./runs/new/run-setup-system-path";
+import { systemReportCreationPathForSystem } from "./system-report-navigation";
 
 interface NavbarControlsProps {
   activeSystemId: string | null;
@@ -46,6 +47,18 @@ export function NavbarControls({
       ? runSetupPathForSystem(selectedWorkspace.name, activeSystemId)
       : APP_PATHS.workspaceNewRun(selectedWorkspace.name)
     : APP_PATHS.home;
+  const newReportPath = activeSystemId
+    ? systemReportCreationPathForSystem(
+        selectedWorkspace
+          ? workspaceUrlSegment(selectedWorkspace.name)
+          : undefined,
+        activeSystemId,
+      )
+    : selectedWorkspaceId
+      ? APP_PATHS.workspaceNewReport(
+          workspaces.find(({ id }) => id === selectedWorkspaceId)?.name ?? "",
+        )
+      : APP_PATHS.home;
 
   return (
     <>
@@ -82,14 +95,7 @@ export function NavbarControls({
               : undefined
           }
           newRunPath={newRunPath}
-          newReportPath={
-            selectedWorkspaceId
-              ? APP_PATHS.workspaceNewReport(
-                  workspaces.find(({ id }) => id === selectedWorkspaceId)
-                    ?.name ?? "",
-                )
-              : APP_PATHS.home
-          }
+          newReportPath={newReportPath}
           newSystemPath={
             selectedWorkspaceId
               ? APP_PATHS.newSystem(

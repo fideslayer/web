@@ -47,7 +47,7 @@ afterEach(() => {
   container = undefined;
 });
 
-test("opens the create menu and exposes the enabled workspace creation routes", async () => {
+test("opens the create menu and exposes System-aware creation routes", async () => {
   container = document.createElement("div");
   document.body.append(container);
 
@@ -60,7 +60,7 @@ test("opens the create menu and exposes the enabled workspace creation routes", 
             decideWorkspaceImport={decideWorkspaceImport}
             exportWorkspace={() => ({})}
             newFlowPath="/workspaces/release/systems/checkout/flow/new"
-            newReportPath="/workspaces/release/reports/new"
+            newReportPath="/release/reports/new?returnTo=%2Fworkspace%2Frelease%2Fsystems%2Fcheckout%2Freports"
             newRunPath="/workspaces/release/runs/new"
             newSystemPath="/workspaces/release/systems/new"
             planWorkspaceImport={planWorkspaceImport}
@@ -84,7 +84,10 @@ test("opens the create menu and exposes the enabled workspace creation routes", 
     .toHaveAttribute("href", "/workspaces/release/systems/checkout/flow/new");
   await expect
     .element(page.getByRole("menuitem", { name: "Create Report" }))
-    .toHaveAttribute("href", "/workspaces/release/reports/new");
+    .toHaveAttribute(
+      "href",
+      "/release/reports/new?returnTo=%2Fworkspace%2Frelease%2Fsystems%2Fcheckout%2Freports",
+    );
   await expect
     .element(page.getByRole("menuitem", { name: "Create Run" }))
     .toHaveAttribute("href", "/workspaces/release/runs/new");
