@@ -44,7 +44,7 @@ test("the app route and shell synchronize the selected workspace with the URL", 
   );
   const workspaceContext = read("auth/workspace-context.tsx");
   const routeScreenshots = readFileSync(
-    join(root, "scripts/route-screenshots.mjs"),
+    join(root, "scripts/route-screenshot-manifest.mjs"),
     "utf8",
   );
 
@@ -145,7 +145,7 @@ test("the app route and shell synchronize the selected workspace with the URL", 
   );
   assert.match(
     routeScreenshots,
-    /path: "\/workspaces\/development\/systems\/demo-system\/flow\/new"/,
+    /path: "\/workspace\/development\/systems\/demo-system\/flow\/new"/,
     "route screenshots should exercise the Workspace-scoped Flow creation page",
   );
   assert.match(

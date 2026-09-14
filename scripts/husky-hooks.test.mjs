@@ -1,6 +1,15 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import {
+  readFileSync,
+  realpathSync,
+  mkdtempSync,
+  mkdirSync,
+  writeFileSync,
+  rmSync,
+} from "node:fs";
+import { execFileSync, spawnSync } from "node:child_process";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
 import { test } from "vitest";
 
 const webRoot = resolve(import.meta.dirname, "..");
@@ -17,7 +26,10 @@ test("pre-commit gives staged source files fast local lint feedback", () => {
 
   const knip = JSON.parse(readFileSync(resolve(webRoot, "knip.json"), "utf8"));
 
-  assert.deepEqual(knip.entry, ["lint-staged.pre-commit.config.mjs"]);
+  assert.deepEqual(knip.entry, [
+    "lint-staged.pre-commit.config.mjs",
+    "scripts/route-screenshot-vite.config.mjs",
+  ]);
   assert.match(preCommit, /linecheck on staged source files/);
   assert.match(
     preCommit,
@@ -46,4 +58,74 @@ test("pre-push reports browser interaction coverage", () => {
 
   assert.match(prePush, /Running browser interaction coverage/);
   assert.match(prePush, /pnpm test:browser:coverage/);
+});
+
+test("pre-push rejects modified and untracked route and component screenshots", () => {
+  const prePush = hook("pre-push");
+
+  assert.match(prePush, /git status --porcelain/);
+  assert.match(prePush, /:\(glob\)src\/\*\*\/screenshots\/\*\.png/);
+  assert.match(prePush, /:\(glob\)app\/\*\*\/screenshots\/\*\.png/);
+  assert.doesNotMatch(prePush, /git diff --quiet HEAD -- ':\(glob\)/);
+});
+
+test("screenshot guard executes against modified, staged, and untracked PNGs", () => {
+  const directory = realpathSync(
+    mkdtempSync(join(tmpdir(), "route-screenshot-guard-")),
+  );
+  // Git hooks export repository selectors; cwd alone does not isolate Git.
+  const environment = Object.fromEntries(
+    Object.entries(process.env).filter(([key]) => !key.startsWith("GIT_")),
+  );
+  const git = (...args) =>
+    execFileSync("git", args, { cwd: directory, env: environment });
+  const guard = hook("pre-push")
+    .split("dirty_screenshots=")[1]
+    .split("printf '%s\\n' 'Running i18n")[0];
+  try {
+    git("init", "--quiet");
+    assert.equal(
+      git("rev-parse", "--absolute-git-dir").toString().trim(),
+      join(directory, ".git"),
+    );
+    git("config", "user.email", "test@example.test");
+    git("config", "user.name", "Screenshot guard test");
+    for (const scope of [
+      "app/workspace/[workspaceName]/systems/[systemId]",
+      "src/components/Example",
+      "src/agent",
+    ]) {
+      const folder = join(directory, scope, "screenshots");
+      mkdirSync(folder, { recursive: true });
+      writeFileSync(join(folder, "default.desktop.png"), "baseline");
+    }
+    git("add", ".");
+    git("commit", "--quiet", "-m", "fixture");
+    const run = () =>
+      spawnSync("sh", ["-c", `set -eu\ndirty_screenshots=${guard}`], {
+        cwd: directory,
+        env: environment,
+        encoding: "utf8",
+      });
+    assert.equal(run().status, 0);
+    for (const scope of [
+      "app/workspace/[workspaceName]/systems/[systemId]",
+      "src/components/Example",
+      "src/agent",
+    ]) {
+      const file = join(directory, scope, "screenshots/default.desktop.png");
+      writeFileSync(file, "changed");
+      assert.equal(run().status, 1, `modified ${scope}`);
+      git("add", ".");
+      assert.equal(run().status, 1, `staged ${scope}`);
+      git("reset", "--hard", "HEAD");
+      const untracked = join(directory, scope, "screenshots/new.mobile.png");
+      writeFileSync(untracked, "new");
+      assert.equal(run().status, 1, `untracked ${scope}`);
+      rmSync(untracked);
+    }
+    assert.equal(run().status, 0);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
 });

@@ -2,12 +2,19 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { spawn } from "node:child_process";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import pixelmatch from "pixelmatch";
 import { PNG } from "pngjs";
 import AxeBuilder from "@axe-core/playwright";
+import {
+  outputPathFor,
+  routes,
+  uniqueRoutePaths,
+  viewportSizes,
+  viewportSuffix,
+} from "./route-screenshot-manifest.mjs";
 
 const scriptPath = fileURLToPath(import.meta.url);
 const webRoot = resolve(dirname(scriptPath), "..");
@@ -18,124 +25,6 @@ const maxUnchangedScreenshotPixels = 50;
 // user asks for it, so the dark theme is what most users actually see. Screenshot
 // baselines stay on the single light theme; the accessibility audit covers both.
 const auditedColorSchemes = runA11y ? ["dark", "light"] : ["light"];
-
-const routes = [
-  {
-    path: "/oauth/mcp/authorize?client_id=storybook-client&redirect_uri=http%3A%2F%2Flocalhost%3A6274%2Foauth%2Fcallback&response_type=code&scope=openid%20fideslayer%3Aread%20fideslayer%3Awrite&state=storybook-state&code_challenge=storybook-challenge&code_challenge_method=S256",
-    output: "src/auth/screenshots/mcp-permission-page.png",
-  },
-  { path: "/", output: "src/app/screenshots/home.png" },
-  {
-    path: "/development",
-    output: "src/app/[workspaceName]/screenshots/home.png",
-  },
-
-  {
-    path: "/workspaces/development/systems/demo-system/flow/new",
-    output:
-      "src/app/workspaces/[workspaceId]/systems/[systemId]/flow/new/screenshots/default.png",
-  },
-  {
-    path: "/development/systems/new",
-    output: "src/app/[workspaceName]/systems/new/screenshots/default.png",
-  },
-  {
-    path: "/development/systems/new/done?systemId=demo-system",
-    output: "src/app/[workspaceName]/systems/new/done/screenshots/default.png",
-  },
-  {
-    path: "/development/systems/new/done?systemId=demo-system&alreadyExisted=true",
-    output:
-      "src/app/[workspaceName]/systems/new/done/screenshots/already-exists.png",
-  },
-  {
-    path: "/development/flows/flow-demo?returnTo=%2Fworkspace%2Fdevelopment%2Fsystems%2Fdemo-system%2Fflows%3Fquery%3Dcheckout",
-    output: "src/app/flows/[flowId]/screenshots/workspace-scoped.png",
-  },
-  {
-    path: "/systems/demo-system",
-    output: "src/app/systems/[systemId]/screenshots/default.png",
-  },
-  {
-    path: "/systems/demo-system",
-    output: "src/app/systems/[systemId]/screenshots/run-status-summary.png",
-    scrollToHeading: "Runs",
-  },
-  {
-    path: "/development/reports",
-    output: "src/app/reports/screenshots/workspace-scoped.png",
-  },
-  {
-    path: "/development/reports/report-checkout?returnTo=%2Fworkspace%2Fdevelopment%2Fsystems%2Fdemo-system%2Freports%3Fquery%3Dcheckout",
-    output: "src/app/reports/[reportId]/screenshots/system-return.png",
-  },
-  {
-    path: "/runs/run-demo",
-    output: "src/app/runs/[runId]/screenshots/default.png",
-  },
-  {
-    path: "/workspace/development/systems/demo-system/runs/run-demo",
-    output: "src/app/runs/[runId]/screenshots/system-scoped.png",
-  },
-  { path: "/settings", output: "src/app/settings/screenshots/default.png" },
-  {
-    path: "/user-settings",
-    output: "src/app/user-settings/screenshots/default.png",
-  },
-  {
-    path: "/user-settings/token-access",
-    output: "src/app/user-settings/token-access/screenshots/default.png",
-  },
-  {
-    path: "/auth0%7Cowner/workspace/new",
-    output: "src/app/[userId]/workspace/new/screenshots/default.png",
-  },
-  {
-    path: "/systems/demo-system/environments",
-    output: "src/app/environments/screenshots/default.png",
-  },
-  {
-    path: "/systems/demo-system/settings",
-    output: "src/app/systems/[systemId]/settings/screenshots/default.png",
-  },
-  {
-    path: "/systems/demo-system/flows",
-    output: "src/app/systems/[systemId]/flows/screenshots/default.png",
-  },
-  {
-    path: "/systems/empty-system/flows",
-    output: "src/app/systems/[systemId]/flows/screenshots/empty.png",
-  },
-  {
-    path: "/systems/demo-system/reports",
-    output: "src/app/systems/[systemId]/reports/screenshots/default.png",
-  },
-  {
-    path: "/systems/demo-system/runs",
-    output: "src/app/systems/[systemId]/runs/screenshots/default.png",
-  },
-  {
-    path: "/systems/empty-system/runs",
-    output: "src/app/systems/[systemId]/runs/screenshots/empty.png",
-  },
-  {
-    path: "/systems/demo-system/runs/history",
-    output: "src/app/systems/[systemId]/runs/history/screenshots/default.png",
-  },
-  {
-    path: "/systems/demo-system/runs/history?attention=1",
-    output: "src/app/systems/[systemId]/runs/history/screenshots/attention.png",
-  },
-  {
-    path: "/workspace/development/systems/empty-system/runs/history",
-    output: "src/app/systems/[systemId]/runs/history/screenshots/empty.png",
-  },
-  {
-    path: "/release-review",
-    output: "src/app/release-review/screenshots/default.png",
-  },
-  { path: "/assistant", output: "src/app/assistant/screenshots/default.png" },
-];
 
 const fixtures = {
   flows: [
@@ -323,6 +212,7 @@ async function startMockServer() {
         mode: "sse",
       };
     else if (path === "/flows") body = fixtures.flows;
+    else if (path === "/flows/flow-demo") body = fixtures.flows[0];
     else if (path === "/reports") body = fixtures.reports;
     else if (path === "/runs") body = fixtures.runs;
     else if (path === "/workspaces") body = fixtures.workspaces;
@@ -453,7 +343,16 @@ function evidenceFixture() {
 function startVite(vitePort, apiPort, runtimePort) {
   const child = spawn(
     "pnpm",
-    ["exec", "vite", "--host", "127.0.0.1", "--port", String(vitePort)],
+    [
+      "exec",
+      "vite",
+      "--config",
+      "scripts/route-screenshot-vite.config.mjs",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      String(vitePort),
+    ],
     {
       cwd: webRoot,
       detached: process.platform !== "win32",
@@ -591,6 +490,8 @@ async function main() {
         viewport: { width: 1440, height: 1000 },
       });
       const page = await context.newPage();
+      const browserErrors = [];
+      page.on("pageerror", (error) => browserErrors.push(error.message));
       await page.clock.setFixedTime(new Date("2026-01-01T10:00:00.000Z"));
       await page.addInitScript(() => {
         localStorage.setItem(
@@ -611,11 +512,22 @@ async function main() {
       });
       // The Vite proxy forwards to the deterministic local mock servers above.
 
-      for (const route of routes) {
-        const outputPath = join(webRoot, route.output);
+      const routesToVisit = runA11y
+        ? routes.filter(
+            (route, index) =>
+              routes.findIndex((other) => other.path === route.path) === index,
+          )
+        : routes;
+
+      for (const route of routesToVisit) {
+        browserErrors.length = 0;
+        const outputPath = join(webRoot, outputPathFor(route));
         if (!runA11y) {
+          await page.setViewportSize(viewportSizes[viewportSuffix(route)]);
           mkdirSync(dirname(outputPath), { recursive: true });
-          console.log(`capturing ${route.path} -> ${route.output}`);
+          console.log(
+            `capturing ${route.path} -> ${relative(webRoot, outputPath)}`,
+          );
         }
         await page.goto(`${baseUrl}${route.path}`, {
           waitUntil: "networkidle",
@@ -631,15 +543,43 @@ async function main() {
         });
         // Let initial React effects and their mocked API reads settle before capture.
         await page.waitForTimeout(1_500);
+        if (new URL(route.path, baseUrl).pathname.endsWith("/flow/new")) {
+          await page
+            .getByRole("button", { name: "Create flow", exact: true })
+            .waitFor();
+        }
         const bodyText = await page.locator("body").innerText();
         if (
+          browserErrors.length > 0 ||
+          bodyText.trim().length === 0 ||
           bodyText.includes("Failed to fetch") ||
-          bodyText.includes("Cannot read properties")
+          bodyText.includes("Cannot read properties") ||
+          /unexpected application error|404 not found/i.test(bodyText)
         ) {
           throw new Error(
-            `route ${route.path} rendered an error: ${bodyText.slice(0, 300)}`,
+            `route ${route.path} rendered an error: ${browserErrors.join("; ")} ${bodyText.slice(0, 300)}`,
           );
         }
+        if (
+          new URL(route.path, baseUrl).pathname.endsWith("/flows/flow-demo")
+        ) {
+          await page
+            .getByRole("heading", { name: "Checkout smoke flow", exact: true })
+            .waitFor();
+        }
+        if (route.path.startsWith("/workspace/development/systems/")) {
+          const expected = new URL(route.path, baseUrl);
+          const actual = new URL(page.url());
+          if (
+            actual.pathname !== expected.pathname ||
+            actual.search !== expected.search
+          ) {
+            throw new Error(`route ${route.path} redirected to ${page.url()}`);
+          }
+        }
+        console.log(
+          `verified ${route.path}: ${JSON.stringify(await page.getByRole("heading").allTextContents())}`,
+        );
         if (runA11y) {
           const accessibilityResults = await new AxeBuilder({ page })
             .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
@@ -736,7 +676,7 @@ async function main() {
   }
   console.log(
     runA11y
-      ? `validated ${routes.length} routes with axe in the ${auditedColorSchemes.join(" and ")} themes`
+      ? `validated ${uniqueRoutePaths.length} routes with axe in the ${auditedColorSchemes.join(" and ")} themes`
       : `generated ${routes.length} route screenshots`,
   );
 }

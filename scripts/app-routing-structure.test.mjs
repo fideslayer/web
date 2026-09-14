@@ -68,7 +68,7 @@ test("app router is isolated in an app folder with route modules", () => {
     "router should not expose a global environments route",
   );
 });
-test("every route page owns screenshot and mock directories", () => {
+test("legacy route pages retain mock directories", () => {
   const routeDirectories = [
     "app",
     "app/workspaces/[workspaceId]/systems/[systemId]/flow/new",
@@ -83,7 +83,6 @@ test("every route page owns screenshot and mock directories", () => {
     "app/release-review",
   ];
   for (const routeDirectory of routeDirectories) {
-    assertDirectory(`${routeDirectory}/screenshots`);
     assertDirectory(`${routeDirectory}/mocks`);
   }
 });
@@ -96,7 +95,7 @@ test("environments are managed under their System, not as a global workspace pag
     "app/systems/[systemId]/system-dashboard-paths.ts",
   );
   const routeScreenshots = readFileSync(
-    join(root, "scripts/route-screenshots.mjs"),
+    join(root, "scripts/route-screenshot-manifest.mjs"),
     "utf8",
   );
   assert.match(
@@ -136,12 +135,12 @@ test("environments are managed under their System, not as a global workspace pag
   );
   assert.match(
     routeScreenshots,
-    /path: "\/systems\/demo-system\/settings"/,
+    /path: "\/workspace\/development\/systems\/demo-system\/settings"/,
     "route screenshots should exercise the direct System settings URL",
   );
   assert.match(
     routeScreenshots,
-    /path: "\/systems\/demo-system\/environments"/,
+    /path: "\/workspace\/development\/systems\/demo-system\/environments"/,
     "route screenshots should exercise the System-scoped environments URL",
   );
 });
@@ -532,7 +531,7 @@ test("all manual System creation starts on the dedicated Systems new page", () =
   );
   const state = read("app/state.tsx");
   const routeScreenshots = readFileSync(
-    join(root, "scripts/route-screenshots.mjs"),
+    join(root, "scripts/route-screenshot-manifest.mjs"),
     "utf8",
   );
   const surface = `${paths}\n${router}\n${workspaceRouter}\n${layout}\n${onboarding}\n${dashboard}\n${page}`;
@@ -564,7 +563,7 @@ test("all manual System creation starts on the dedicated Systems new page", () =
   );
   assert.match(
     routeScreenshots,
-    /output: "src\/app\/\[workspaceName\]\/systems\/new\/done\/screenshots\/default\.png"/,
+    /output: "app\/\[workspaceName\]\/systems\/new\/done\/screenshots\/default\.png"/,
     "the completion screenshot should live with its dedicated route",
   );
   assert.match(
@@ -1087,7 +1086,7 @@ test("pre-push validates all screenshot suites", () => {
   );
   assert.match(
     prePush,
-    /git diff --quiet HEAD -- ':\(glob\)src\/\*\*\/screenshots\/\*\.png'/,
+    /git status --porcelain/,
     "pre-push should reject generated screenshots that differ from HEAD",
   );
   assert.match(

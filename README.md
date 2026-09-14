@@ -93,3 +93,28 @@ It also needs the FidesLayer Registry API resource-server audience,
 `VITE_AUTH0_AUDIENCE` and Auth Service `AUTH0_AUDIENCE`. The identifier comes
 from the `api_audience` output of the canonical OpenTofu module in
 [`fideslayer/infrastructure`](https://github.com/fideslayer/infrastructure/tree/main/infra/auth0).
+
+Route screenshot baselines live beside the actual App Router `page.next.tsx` in
+`app/<route>/screenshots/<state>.<viewport>.png`. The URL/output inventory is
+`scripts/route-screenshot-manifest.mjs`; dynamic folders retain parameter names,
+never fixture IDs. System captures use `/workspace/development/systems/...` and
+belong to `app/workspace/[workspaceName]/systems/[systemId]`. Overview, settings,
+and environments include desktop and mobile defaults. Distinct workspace detail
+return-navigation scenarios remain covered; identical route aliases do not get
+additional baselines.
+
+Run `pnpm screenshots:routes` to capture deterministic fixtures in isolated
+Playwright Chromium (fixed time, locale, timezone, and a 50-pixel unchanged
+threshold). The capture-only Vite config mounts the existing named-workspace
+flow-creation page missing from the legacy router; it does not change product
+routing. Blank pages and application error screens fail generation. Review real
+rendered content, commit generated PNGs, and rerun generation to verify stability.
+The pre-push hook rejects modified, staged, or untracked screenshot PNGs in both
+`app` and `src`.
+
+Reusable Storybook component screenshots stay under `src/components`, with their
+separate collision map in `scripts/screenshot-paths.mjs`. The component generator
+rejects stories outside that owner tree, preventing legacy route Storybook output.
+Existing `src/agent` screenshots and `screenshots/app-shell` navbar crops are
+component/shell evidence, not full route baselines. Mobile overflow smoke captures
+remain temporary diagnostic artifacts.

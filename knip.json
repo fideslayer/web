@@ -1,6 +1,9 @@
 {
   "$schema": "./node_modules/knip/schema.json",
-  "entry": ["lint-staged.pre-commit.config.mjs"],
+  "entry": [
+    "lint-staged.pre-commit.config.mjs",
+    "scripts/route-screenshot-vite.config.mjs"
+  ],
   "ignoreBinaries": ["linecheck"],
   "ignoreIssues": {
     "src/generated/**": ["exports", "types"],
