@@ -19,7 +19,7 @@ test("Auth0 config is driven by Vite env and includes audience", async () => {
   assert.match(config, /VITE_AUTH0_AUDIENCE/);
   assert.match(config, /authorizationParams/);
   assert.match(config, /audience/);
-  assert.match(config, /connection:\s*["']email["']/);
+  assert.doesNotMatch(config, /connection:/);
   assert.match(config, /\/auth\/callback/);
   assert.match(config, /auth0Config: Auth0RuntimeConfig \| null/);
   assert.match(config, /VITE_DEV_AUTH_BYPASS/);

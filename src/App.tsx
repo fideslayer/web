@@ -4,6 +4,7 @@ import { RouterProvider } from "react-router-dom";
 import { router } from "./app/router";
 
 import { useTranslation } from "./i18n";
+import { SecondaryCallbackRecovery } from "./auth/SecondaryCallbackRecovery";
 import { AuthenticatedApp } from "./auth/AuthenticatedApp";
 import { DevelopmentAuthBypass } from "./auth/DevelopmentAuthBypass";
 import { AuthScreen } from "./auth/AuthScreen";
@@ -59,7 +60,13 @@ export function AuthenticatedRoot({
       // screenshot-policy: nonvisual-query-rewire
       useRefreshTokensFallback
     >
-      {children}
+      <SecondaryCallbackRecovery
+        clientId={auth0Config.clientId}
+        assistantAudience={auth0Config.agentMcpAudience}
+        apiAudience={auth0Config.audience}
+      >
+        {children}
+      </SecondaryCallbackRecovery>
     </Auth0Provider>
   );
 }
