@@ -1,4 +1,5 @@
 import "@mantine/core/styles.css";
+import "../design-system/build/css/themes.css";
 import "@mantine/notifications/styles.css";
 import "../src/components/UserFacingAgent/agent-surface.css";
 import "../src/theme.css";
@@ -12,7 +13,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-theme="dark">
       <body>
         <ApplicationClient>{children}</ApplicationClient>
       </body>

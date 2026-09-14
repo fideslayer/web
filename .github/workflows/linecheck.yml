@@ -21,6 +21,19 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Read pinned design-system revision
+        id: design-system
+        run: echo "sha=$(git rev-parse HEAD:design-system)" >> "$GITHUB_OUTPUT"
+
+      - name: Check out design-system
+        uses: actions/checkout@v6
+        with:
+          repository: fideslayer/design-system
+          ref: ${{ steps.design-system.outputs.sha }}
+          path: design-system
+          token: ${{ secrets.DESIGN_SYSTEM_READ_TOKEN }}
+          persist-credentials: false
+
       - name: Install linecheck
         run: cargo install linecheck --locked
 
