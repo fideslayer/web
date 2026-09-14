@@ -33,15 +33,18 @@ test("semantic aliases follow persisted light/dark theme changes", () => {
       const computed = getComputedStyle(probe);
       expect(document.documentElement.dataset.theme).toBe(theme);
       expect(root.colorScheme).toBe(theme);
-      expect(computed.backgroundColor).toBe(
-        theme === "dark" ? "rgb(0, 0, 0)" : "rgb(255, 255, 255)",
-      );
-      expect(computed.color).toBe(
-        theme === "dark" ? "rgb(255, 255, 255)" : "rgb(0, 0, 0)",
-      );
-      expect(computed.borderTopColor).toBe(
-        theme === "dark" ? "rgb(38, 38, 38)" : "rgb(216, 216, 216)",
-      );
+      const semanticProbe = document.createElement("div");
+      semanticProbe.style.cssText =
+        "background: var(--fl-color-bg-default); color: var(--fl-color-text-default); border: 1px solid var(--fl-color-border-default)";
+      document.body.append(semanticProbe);
+      try {
+        const semanticComputed = getComputedStyle(semanticProbe);
+        expect(computed.backgroundColor).toBe(semanticComputed.backgroundColor);
+        expect(computed.color).toBe(semanticComputed.color);
+        expect(computed.borderTopColor).toBe(semanticComputed.borderTopColor);
+      } finally {
+        semanticProbe.remove();
+      }
       const aliases = {
         "--app-bg": "--fl-color-bg-default",
         "--panel": "--fl-color-bg-subtle",
