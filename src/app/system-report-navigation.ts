@@ -51,6 +51,20 @@ export function systemReportCreationPath(
   return `${newReportPath}?returnTo=${encodeURIComponent(returnPath)}`;
 }
 
+export function systemReportCreationPathForSystem(
+  workspaceName: string | undefined,
+  systemId: string,
+): string {
+  const newReportPath = workspaceName
+    ? APP_PATHS.workspaceNewReport(workspaceName)
+    : APP_PATHS.newReport;
+  const returnPath = workspaceName
+    ? APP_PATHS.workspaceSystemReports(workspaceName, systemId)
+    : APP_PATHS.systemReports(systemId);
+
+  return systemReportCreationPath(newReportPath, returnPath);
+}
+
 export function systemReportCreationContext(
   returnPath: string | null,
 ): SystemReportCreationContext | null {

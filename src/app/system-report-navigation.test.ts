@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   systemReportCreationContext,
   systemReportCreationPath,
+  systemReportCreationPathForSystem,
   systemReportPath,
   systemReportReturnPath,
   workspaceSystemReportPath,
@@ -82,6 +83,20 @@ describe("system report creation navigation", () => {
       ),
     ).toBe(
       "/quality-team/reports/new?returnTo=%2Fworkspace%2Fquality-team%2Fsystems%2Fsystem-1%2Freports%3Fquery%3Drelease",
+    );
+  });
+
+  it("uses the selected System catalog as the return destination from global creation", () => {
+    expect(
+      systemReportCreationPathForSystem("quality-team", "system/1?draft"),
+    ).toBe(
+      "/quality-team/reports/new?returnTo=%2Fworkspace%2Fquality-team%2Fsystems%2Fsystem%252F1%253Fdraft%2Freports",
+    );
+  });
+
+  it("keeps global System context when no workspace is selected", () => {
+    expect(systemReportCreationPathForSystem(undefined, "system-1")).toBe(
+      "/reports/new?returnTo=%2Fsystems%2Fsystem-1%2Freports",
     );
   });
 
