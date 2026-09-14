@@ -1,5 +1,6 @@
 /* eslint-disable i18next/no-literal-string, max-lines */
 
+import { AgentChatView } from "../../agent/AgentChatView";
 import { useEffect, useMemo, type ComponentProps } from "react"; // screenshot-policy: nonvisual-navigation-rewire — native Next navigation; rendered content unchanged.
 import { useSearchParams } from "next/navigation";
 import {
@@ -85,7 +86,7 @@ function InteractiveAgentAssistantPage() {
   }, [agent, isOnboarding, t]);
 
   const chatView = useMemo(() => {
-    if (!isOnboarding) return undefined;
+    if (!isOnboarding) return AgentChatView;
 
     const welcomeMessage = {
       id: `onboarding-welcome-${agent.threadId}`,
@@ -100,7 +101,7 @@ function InteractiveAgentAssistantPage() {
           (message) => message.id === welcomeMessage.id,
         );
         return (
-          <CopilotChatView
+          <AgentChatView
             {...props}
             messages={
               hasWelcomeMessage ? messages : [welcomeMessage, ...messages]

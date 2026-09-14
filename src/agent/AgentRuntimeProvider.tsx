@@ -1,3 +1,4 @@
+import { AgentBrowserObservability } from "./AgentBrowserObservability";
 import { CopilotKit } from "@copilotkit/react-core/v2";
 import { useEffect, type ReactNode } from "react";
 import { useAppDispatch, useAppSelector } from "../app/hooks";
@@ -88,6 +89,7 @@ export function AgentRuntimeProvider({
       }}
       runtimeUrl={agentRuntimeUrl}
     >
+      <AgentBrowserObservability />
       {children}
     </CopilotKit>
   ) : (
