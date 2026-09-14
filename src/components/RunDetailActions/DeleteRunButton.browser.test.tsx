@@ -5,7 +5,7 @@ import { afterEach, expect, test, vi } from "vitest";
 import { page } from "vitest/browser";
 import { I18nProvider } from "../../i18n";
 import { runs } from "../../stories/sampleData";
-import { DeleteRunButton } from "./RunDetailActions";
+import { DeleteRunButton } from "./DeleteRunButton";
 
 let root: ReturnType<typeof createRoot> | undefined;
 let container: HTMLDivElement | undefined;
@@ -40,21 +40,21 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-test("does not delete when the operator cancels the confirmation", async () => {
+test("does not delete when the operator cancels the confirmation dialog", async () => {
   const fetchAction = vi.fn();
-  vi.stubGlobal(
-    "confirm",
-    vi.fn(() => false),
-  );
   vi.stubGlobal("fetch", fetchAction);
   renderDeleteRunButton(vi.fn());
 
   await page.getByRole("button", { name: "Delete run" }).click();
+  await expect
+    .element(page.getByRole("dialog", { name: "Delete run" }))
+    .toBeVisible();
+  await page.getByRole("button", { name: "Cancel" }).click();
 
   expect(fetchAction).not.toHaveBeenCalled();
 });
 
-test("disables deletion until the confirmed delete request completes", async () => {
+test("keeps the confirmation dialog pending until the delete request completes", async () => {
   const deleted = vi.fn();
   let completeRequest: (() => void) | undefined;
   const request = new Promise<Response>((resolve) => {
@@ -66,21 +66,25 @@ test("disables deletion until the confirmed delete request completes", async () 
     await Promise.resolve();
     return request;
   });
-  vi.stubGlobal(
-    "confirm",
-    vi.fn(() => true),
-  );
   vi.stubGlobal("fetch", fetchAction);
   renderDeleteRunButton(deleted);
 
   const remove = page.getByRole("button", { name: "Delete run" });
   await remove.click();
+  const dialog = page.getByRole("dialog", { name: "Delete run" });
+  const confirm = dialog.getByRole("button", { name: "Delete run" });
+  await confirm.click();
 
-  expect(fetchAction).toHaveBeenCalledExactlyOnceWith(
-    "/api/v1/runs/run-ready",
-    expect.objectContaining({ method: "DELETE" }),
-  );
-  await expect.element(remove).toBeDisabled();
+  await vi.waitFor(() => {
+    expect(fetchAction).toHaveBeenCalledExactlyOnceWith(
+      "/api/v1/runs/run-ready",
+      expect.objectContaining({ method: "DELETE" }),
+    );
+  });
+  await expect.element(confirm).toBeDisabled();
+  await expect
+    .element(dialog.getByRole("button", { name: "Cancel" }))
+    .toBeDisabled();
 
   if (!completeRequest) throw new Error("Delete request was not initialized");
   completeRequest();
@@ -88,5 +92,26 @@ test("disables deletion until the confirmed delete request completes", async () 
   await vi.waitFor(() => {
     expect(deleted).toHaveBeenCalledOnce();
   });
-  await expect.element(remove).toBeEnabled();
+  await expect.element(page.getByRole("dialog")).not.toBeInTheDocument();
+});
+
+test("keeps the dialog open and explains a failed delete", async () => {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(() => Promise.reject(new Error("Registry is unavailable"))),
+  );
+  renderDeleteRunButton(vi.fn());
+
+  await page.getByRole("button", { name: "Delete run" }).click();
+  await page
+    .getByRole("dialog", { name: "Delete run" })
+    .getByRole("button", { name: "Delete run" })
+    .click();
+
+  await expect
+    .element(page.getByRole("alert"))
+    .toHaveTextContent("Registry is unavailable");
+  await expect
+    .element(page.getByRole("dialog", { name: "Delete run" }))
+    .toBeVisible();
 });
