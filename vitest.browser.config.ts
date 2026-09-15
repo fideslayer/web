@@ -6,6 +6,7 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   resolve: { alias: legacyNextAliases },
   plugins: [react()],
+  optimizeDeps: { include: ["mermaid"] },
   test: {
     include: ["src/**/*.browser.{test,spec}.{ts,tsx}"],
     coverage: {
