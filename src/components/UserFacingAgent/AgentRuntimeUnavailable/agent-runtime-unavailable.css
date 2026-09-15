@@ -11,6 +11,6 @@
 }
 
 .agent-runtime-unavailable p {
-  color: var(--muted);
+  color: var(--fl-color-text-muted);
   line-height: 1.45;
 }

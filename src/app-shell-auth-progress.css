@@ -1,35 +1,35 @@
 .auth-actions {
-  margin-top: 24px;
+  margin-top: 1.5rem;
 }
 .auth-progress {
   align-items: center;
-  color: var(--muted-dim);
+  color: var(--fl-color-text-muted);
   display: flex;
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.04em;
-  margin-bottom: 24px;
+  margin-bottom: 1.5rem;
   text-transform: uppercase;
 }
 .auth-progress-step {
   align-items: center;
   display: inline-flex;
-  gap: 6px;
+  gap: 0.375rem;
   white-space: nowrap;
 }
 .auth-progress-step::first-letter {
-  color: var(--muted);
+  color: var(--fl-color-text-muted);
 }
 .auth-progress-step span {
   color: inherit;
 }
 .auth-progress-step.is-complete,
 .auth-progress-step.is-active {
-  color: var(--primary-hover);
+  color: var(--fl-color-action-primary-hover);
 }
 .auth-progress-line {
-  background: var(--border);
+  background: var(--fl-color-border-default);
   flex: 1;
-  height: 1px;
-  margin: 0 12px;
+  height: 0.0625rem;
+  margin: 0 0.75rem;
 }

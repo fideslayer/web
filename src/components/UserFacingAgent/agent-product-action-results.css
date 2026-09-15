@@ -1,13 +1,13 @@
 /* stylelint-disable unit-disallowed-list */
 .agent-product-action-results {
   display: grid;
-  gap: 8px;
-  margin: 10px 0;
+  gap: 0.5rem;
+  margin: 0.625rem 0;
 }
 
 .agent-product-action-results-heading {
-  color: var(--muted);
-  font-size: 12px;
+  color: var(--fl-color-text-muted);
+  font-size: 0.75rem;
   font-weight: 700;
   margin: 0;
   text-transform: uppercase;
@@ -15,47 +15,64 @@
 
 .agent-product-action-results-grid {
   display: grid;
-  gap: 8px;
+  gap: 0.5rem;
 }
 
 .agent-product-card {
   align-items: center;
-  background: color-mix(in srgb, var(--panel-raised) 88%, var(--primary) 12%);
-  border: 1px solid color-mix(in srgb, var(--border) 74%, var(--primary) 26%);
-  border-radius: 10px;
-  color: var(--text);
+  background: color-mix(
+    in srgb,
+    var(--fl-color-bg-inset) 88%,
+    var(--fl-color-action-primary-default) 12%
+  );
+  border: 0.0625rem solid
+    color-mix(
+      in srgb,
+      var(--fl-color-border-default) 74%,
+      var(--fl-color-action-primary-default) 26%
+    );
+  border-radius: 0.625rem;
+  color: var(--fl-color-text-default);
   display: grid;
-  gap: 10px;
+  gap: 0.625rem;
   grid-template-columns: auto minmax(0, 1fr) auto;
-  padding: 10px;
+  padding: 0.625rem;
   text-decoration: none;
 }
 
 .agent-product-card:hover,
 .agent-product-card:focus-visible {
-  background: color-mix(in srgb, var(--panel-raised) 76%, var(--primary) 24%);
-  border-color: var(--primary);
+  background: color-mix(
+    in srgb,
+    var(--fl-color-bg-inset) 76%,
+    var(--fl-color-action-primary-default) 24%
+  );
+  border-color: var(--fl-color-action-primary-default);
 }
 
 .agent-product-card:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 2px;
+  outline: 0.125rem solid var(--fl-color-action-primary-default);
+  outline-offset: 0.125rem;
 }
 
 .agent-product-card-icon {
   align-items: center;
-  background: color-mix(in srgb, var(--primary) 18%, var(--surface));
-  border-radius: 8px;
-  color: var(--primary);
+  background: color-mix(
+    in srgb,
+    var(--fl-color-action-primary-default) 18%,
+    var(--fl-color-bg-subtle)
+  );
+  border-radius: 0.5rem;
+  color: var(--fl-color-action-primary-default);
   display: inline-flex;
-  height: 32px;
+  height: 2rem;
   justify-content: center;
-  width: 32px;
+  width: 2rem;
 }
 
 .agent-product-card-content {
   display: grid;
-  gap: 2px;
+  gap: 0.125rem;
   min-width: 0;
 }
 
@@ -67,17 +84,17 @@
 }
 
 .agent-product-card-content span:last-child {
-  color: var(--muted);
-  font-size: 12px;
+  color: var(--fl-color-text-muted);
+  font-size: 0.75rem;
 }
 
 .agent-product-card-kind {
-  color: var(--primary);
-  font-size: 11px;
+  color: var(--fl-color-action-primary-default);
+  font-size: 0.6875rem;
   font-weight: 700;
   text-transform: uppercase;
 }
 
 .agent-product-card-link-icon {
-  color: var(--muted);
+  color: var(--fl-color-text-muted);
 }

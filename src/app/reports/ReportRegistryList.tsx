@@ -35,7 +35,7 @@ export function ReportRegistryList({
           <Paper withBorder p="md">
             <Stack gap="xs">
               <Text fw={600}>{report.name}</Text>
-              <Text c="var(--muted)">
+              <Text c="var(--fl-color-text-muted)">
                 {report.description || t("ui.workspaceReports.noDescription")}
               </Text>
               <Group>
@@ -48,7 +48,7 @@ export function ReportRegistryList({
                 </Button>
                 <Button
                   onClick={() => onRequestDelete(report)}
-                  style={{ color: "var(--danger-text)" }}
+                  style={{ color: "var(--fl-color-status-danger-text)" }}
                   variant="subtle"
                 >
                   {t("ui.workspaceReports.delete")}

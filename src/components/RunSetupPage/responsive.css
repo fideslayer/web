@@ -1,6 +1,15 @@
-@media (max-width: 760px) {
-  .run-setup.redesigned { grid-template-columns: minmax(0, 1fr); }
-  .receipt-rail { position: static; }
-  .setup-stepper { grid-template-columns: minmax(0, 1fr); }
-  .setup-stepper li { border-right: 0; border-bottom: 1px solid var(--border); }
+@media (max-width: 47.5rem) {
+  .run-setup.redesigned {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .receipt-rail {
+    position: static;
+  }
+  .setup-stepper {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .setup-stepper li {
+    border-right: 0;
+    border-bottom: 0.0625rem solid var(--fl-color-border-default);
+  }
 }

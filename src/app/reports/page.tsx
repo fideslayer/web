@@ -25,7 +25,6 @@ import {
   serializeReportCatalogSearch,
 } from "./reportCatalogSearch";
 import { useWorkspaceReportScope } from "./workspace-report-scope";
-
 export function ReportsPage() {
   const { searchParameters, replaceSearchParameters } =
     useCatalogSearchParameters();
@@ -47,7 +46,6 @@ export function ReportsPage() {
   );
   const remove = async () => {
     if (!reportPendingDeletion) return;
-
     setDeleteError(null);
     try {
       await deleteReport.mutateAsync(reportPendingDeletion.id);
@@ -67,7 +65,9 @@ export function ReportsPage() {
       <Stack className="page-header" gap="xs">
         <p className="eyebrow">{t("ui.workspaceReports.eyebrow")}</p>
         <Title order={2}>{t("ui.workspaceReports.title")}</Title>
-        <Text c="var(--muted)">{t("ui.workspaceReports.description")}</Text>
+        <Text c="var(--fl-color-text-muted)">
+          {t("ui.workspaceReports.description")}
+        </Text>
         <Button
           component={Link}
           disabled={!workspaceName}

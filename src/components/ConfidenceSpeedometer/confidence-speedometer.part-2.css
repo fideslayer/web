@@ -1,18 +1,17 @@
-
 .confidence-speedometer-delta {
-  background: var(--success-bg);
-  border: 1px solid var(--success-border);
-  border-radius: 999px;
-  color: var(--success-text) !important;
-  padding: 7px 10px;
+  background: var(--fl-color-status-success-bg);
+  border: 0.0625rem solid var(--fl-color-status-success-border);
+  border-radius: 62.4375rem;
+  color: var(--fl-color-status-success-text) !important;
+  padding: 0.4375rem 0.625rem;
   text-transform: none !important;
   white-space: nowrap;
 }
 
 .confidence-gauge {
-  height: 296px;
-  margin: 18px auto 0;
-  max-width: 520px;
+  height: 18.5rem;
+  margin: 1.125rem auto 0;
+  max-width: 32.5rem;
   position: relative;
 }
 
@@ -27,36 +26,36 @@
   fill: none;
   path-length: 650;
   stroke-linecap: round;
-  stroke-width: 28px;
+  stroke-width: 1.75rem;
 }
 
 .confidence-gauge-track {
-  stroke: var(--border);
-  stroke-width: 32px;
+  stroke: var(--fl-color-border-default);
+  stroke-width: 2rem;
 }
 
 .confidence-gauge-zone.blocked {
-  stroke: var(--danger-border-strong);
+  stroke: var(--fl-color-status-danger-border-strong);
   stroke-dasharray: 150 660;
   stroke-dashoffset: 0;
 }
 
 .confidence-gauge-zone.investigate {
-  stroke: var(--warning-border);
+  stroke: var(--fl-color-status-warning-border);
   stroke-dasharray: 145 660;
   stroke-dashoffset: -150;
   stroke-linecap: butt;
 }
 
 .confidence-gauge-zone.review {
-  stroke: var(--primary);
+  stroke: var(--fl-color-action-primary-default);
   stroke-dasharray: 120 660;
   stroke-dashoffset: -295;
   stroke-linecap: butt;
 }
 
 .confidence-gauge-zone.ready {
-  stroke: var(--success-border);
+  stroke: var(--fl-color-status-success-border);
   stroke-dasharray: 235 660;
   stroke-dashoffset: -415;
 }
@@ -64,16 +63,16 @@
 .confidence-gauge-tick {
   stroke: rgba(230, 232, 238, 0.55);
   stroke-linecap: round;
-  stroke-width: 3px;
+  stroke-width: 0.1875rem;
 }
 
 .confidence-gauge-tick.major {
   stroke: rgba(230, 232, 238, 0.85);
-  stroke-width: 4px;
+  stroke-width: 0.25rem;
 }
 
 .confidence-gauge text {
-  fill: var(--muted);
-  font-size: 13px;
+  fill: var(--fl-color-text-muted);
+  font-size: 0.8125rem;
   font-weight: 800;
 }

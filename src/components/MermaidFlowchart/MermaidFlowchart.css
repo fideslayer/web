@@ -1,5 +1,5 @@
 .mermaid-flowchart {
-  border: 0.0625rem solid var(--border);
+  border: 0.0625rem solid var(--fl-color-border-default);
   border-radius: 0.5rem;
   margin: 1.25rem 0;
   padding: 1rem;

@@ -1,21 +1,21 @@
 @import "./flow-reference-autocomplete.css";
 .markdown-editor {
-  background: var(--panel-bg);
-  border: 0.0625rem solid var(--border);
+  background: var(--fl-color-bg-subtle);
+  border: 0.0625rem solid var(--fl-color-border-default);
   border-radius: 0.5rem;
-  color: var(--text);
+  color: var(--fl-color-text-default);
   overflow: hidden;
 }
 .markdown-editor:focus-within {
-  border-color: var(--primary);
+  border-color: var(--fl-color-action-primary-default);
   box-shadow: 0 0 0 0.1875rem
-    color-mix(in srgb, var(--primary) 22%, transparent);
+    color-mix(in srgb, var(--fl-color-action-primary-default) 22%, transparent);
 }
 
 .markdown-editor-toolbar {
   align-items: center;
-  background: var(--hover-bg);
-  border-bottom: 0.0625rem solid var(--border);
+  background: var(--fl-color-bg-subtle);
+  border-bottom: 0.0625rem solid var(--fl-color-border-default);
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem;
@@ -27,7 +27,7 @@
   background: transparent;
   border: 0.0625rem solid transparent;
   border-radius: 0.25rem;
-  color: var(--muted);
+  color: var(--fl-color-text-muted);
   cursor: pointer;
   display: inline-flex;
   justify-content: center;
@@ -37,9 +37,9 @@
 
 .markdown-editor-toolbar-button:hover,
 .markdown-editor-toolbar-button[aria-pressed="true"] {
-  background: var(--panel-bg);
-  border-color: var(--border);
-  color: var(--text);
+  background: var(--fl-color-bg-subtle);
+  border-color: var(--fl-color-border-default);
+  color: var(--fl-color-text-default);
 }
 
 .markdown-editor .tiptap {
@@ -77,7 +77,7 @@
 }
 
 .markdown-editor .tiptap p.is-editor-empty:first-child::before {
-  color: var(--muted);
+  color: var(--fl-color-text-muted);
   content: attr(data-placeholder);
   float: left;
   height: 0;
@@ -85,7 +85,7 @@
 }
 
 .markdown-editor .tiptap pre {
-  background: var(--hover-bg);
+  background: var(--fl-color-bg-subtle);
   border-radius: 0.25rem;
   overflow-x: auto;
   padding: 0.75rem;

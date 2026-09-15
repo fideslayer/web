@@ -10,7 +10,7 @@ h2 {
   font-size: 0.8125rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--muted);
+  color: var(--fl-color-text-muted);
   margin: 1.25rem 0 0.5rem;
 }
 .brand-link {

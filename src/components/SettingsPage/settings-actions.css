@@ -1,35 +1,34 @@
-
 .settings-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 0.5rem;
 }
 
 .secondary-button,
 .ghost-danger-button {
   background: transparent;
-  border: 1px solid var(--border);
-  color: var(--text);
+  border: 0.0625rem solid var(--fl-color-border-default);
+  color: var(--fl-color-text-default);
 }
 
 .ghost-danger-button {
-  color: var(--danger-text);
-  padding: 8px 10px;
+  color: var(--fl-color-status-danger-text);
+  padding: 0.5rem 0.625rem;
 }
 
 .success {
-  color: var(--success-text);
+  color: var(--fl-color-status-success-text);
   font-weight: 700;
 }
 
 .settings-error {
   background: rgba(248, 113, 113, 0.14);
-  border: 1px solid rgba(248, 113, 113, 0.45);
-  border-radius: 10px;
-  color: var(--danger-text);
+  border: 0.0625rem solid rgba(248, 113, 113, 0.45);
+  border-radius: 0.625rem;
+  color: var(--fl-color-status-danger-text);
   font-weight: 700;
   margin: 0;
-  padding: 10px 12px;
+  padding: 0.625rem 0.75rem;
 }
 
 .settings-danger-card {
@@ -37,17 +36,17 @@
 }
 
 .danger-button {
-  background: var(--danger-text);
-  border: 1px solid var(--danger-text);
+  background: var(--fl-color-status-danger-text);
+  border: 0.0625rem solid var(--fl-color-status-danger-text);
   color: white;
 }
 
 .delete-account-confirmation {
-  border: 1px solid rgba(248, 113, 113, 0.45);
-  border-radius: 12px;
+  border: 0.0625rem solid rgba(248, 113, 113, 0.45);
+  border-radius: 0.75rem;
   display: grid;
-  gap: 10px;
-  padding: 14px;
+  gap: 0.625rem;
+  padding: 0.875rem;
 }
 
 .delete-account-confirmation h4,

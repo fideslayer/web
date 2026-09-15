@@ -1,8 +1,7 @@
-
 .summary-label,
 .environment-number {
-  color: var(--muted);
-  font-size: 12px;
+  color: var(--fl-color-text-muted);
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -11,8 +10,8 @@
 .environment-management-layout {
   align-items: start;
   display: grid;
-  gap: 16px;
-  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr) 20rem;
   min-width: 0;
 }
 
@@ -30,7 +29,7 @@
 .environment-save-bar {
   align-items: center;
   display: flex;
-  gap: 12px;
+  gap: 0.75rem;
   justify-content: space-between;
   min-width: 0;
 }
@@ -55,20 +54,32 @@
   width: 100%;
 }
 
-.environment-access-policy { border: 1px dashed var(--border); border-radius: 14px; display: grid; gap: 10px; margin: 0; padding: 12px; }
-.environment-access-policy legend { font-weight: 800; padding: 0 6px; }
-.environment-access-policy p { margin: 0; }
+.environment-access-policy {
+  border: 0.0625rem dashed var(--fl-color-border-default);
+  border-radius: 0.875rem;
+  display: grid;
+  gap: 0.625rem;
+  margin: 0;
+  padding: 0.75rem;
+}
+.environment-access-policy legend {
+  font-weight: 800;
+  padding: 0 0.375rem;
+}
+.environment-access-policy p {
+  margin: 0;
+}
 
 .environment-settings .environment-map-editor {
   display: grid;
-  gap: 12px;
+  gap: 0.75rem;
 }
 
 .environment-run-impact {
   display: grid;
-  gap: 14px;
+  gap: 0.875rem;
   position: sticky;
-  top: 20px;
+  top: 1.25rem;
 }
 
 .environment-run-impact h3,
@@ -77,11 +88,11 @@
 }
 
 .environment-run-impact ol {
-  color: var(--muted);
+  color: var(--fl-color-text-muted);
   display: grid;
-  gap: 10px;
+  gap: 0.625rem;
   margin: 0;
-  padding-left: 20px;
+  padding-left: 1.25rem;
 }
 
 .selected-environment-receipt p {

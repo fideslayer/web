@@ -1,19 +1,19 @@
 .auth-field input[name="code"] {
-  font-size: 24px;
+  font-size: 1.5rem;
   font-variant-numeric: tabular-nums;
   font-weight: 700;
   letter-spacing: 0.42em;
-  padding-inline-start: 16px;
+  padding-inline-start: 1rem;
 }
 .auth-hint {
-  color: var(--muted);
-  font-size: 12px;
+  color: var(--fl-color-text-muted);
+  font-size: 0.75rem;
   line-height: 1.45;
-  margin: -1px 0 4px;
+  margin: -0.0625rem 0 0.25rem;
 }
 .auth-submit {
-  margin-top: 8px;
-  min-height: 46px;
+  margin-top: 0.5rem;
+  min-height: 2.875rem;
   width: 100%;
 }
 .auth-submit:disabled {
@@ -23,34 +23,34 @@
 .auth-inline-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 16px;
-  margin-top: -2px;
+  gap: 0.25rem 1rem;
+  margin-top: -0.125rem;
 }
 .auth-link-button {
   background: transparent;
-  color: var(--link);
-  font-size: 12px;
-  padding: 4px 0;
+  color: var(--fl-color-link-default);
+  font-size: 0.75rem;
+  padding: 0.25rem 0;
 }
 .auth-link-button:hover {
   background: transparent;
   text-decoration: underline;
 }
 .auth-link-button:focus-visible {
-  outline: 0.125rem solid var(--link);
+  outline: 0.125rem solid var(--fl-color-link-default);
   outline-offset: 0.125rem;
 }
 .auth-status {
-  background: var(--active-bg);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  color: var(--status-neutral-text);
-  font-size: 12px;
+  background: var(--fl-color-bg-inset);
+  border: 0.0625rem solid var(--fl-color-border-default);
+  border-radius: 0.5rem;
+  color: var(--fl-color-status-neutral-text);
+  font-size: 0.75rem;
   line-height: 1.45;
-  margin: 4px 0 0;
-  padding: 10px 12px;
+  margin: 0.25rem 0 0;
+  padding: 0.625rem 0.75rem;
 }
-@media (max-width: 760px) {
+@media (max-width: 47.5rem) {
   .layout {
     grid-template-areas:
       "navbar"
@@ -61,12 +61,12 @@
   }
   aside {
     border-inline-end: 0;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 0.0625rem solid var(--fl-color-border-default);
   }
   .top-navbar {
     align-items: flex-start;
     flex-wrap: wrap;
-    padding: 12px 16px;
+    padding: 0.75rem 1rem;
   }
   .navbar-breadcrumbs {
     order: 3;
@@ -78,10 +78,10 @@
   }
   .auth-screen {
     align-items: flex-start;
-    padding: 16px;
+    padding: 1rem;
   }
   .auth-card {
     margin-top: 8vh;
-    padding: 28px 22px;
+    padding: 1.75rem 1.375rem;
   }
 }

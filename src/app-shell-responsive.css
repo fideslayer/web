@@ -18,7 +18,7 @@
   }
   aside {
     border-inline-end: 0;
-    border-bottom: 0.0625rem solid var(--border);
+    border-bottom: 0.0625rem solid var(--fl-color-border-default);
   }
   .top-navbar {
     align-items: flex-start;

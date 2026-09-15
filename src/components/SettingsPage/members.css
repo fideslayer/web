@@ -1,11 +1,10 @@
-
 .system-members-manager {
   background: rgba(14, 165, 233, 0.08);
-  border: 1px solid rgba(56, 189, 248, 0.28);
-  border-radius: 14px;
+  border: 0.0625rem solid rgba(56, 189, 248, 0.28);
+  border-radius: 0.875rem;
   display: grid;
-  gap: 10px;
-  padding: 12px;
+  gap: 0.625rem;
+  padding: 0.75rem;
 }
 
 .system-members-heading,
@@ -13,8 +12,8 @@
 .system-member-form {
   align-items: end;
   display: grid;
-  gap: 10px;
-  grid-template-columns: minmax(240px, 1fr) auto auto;
+  gap: 0.625rem;
+  grid-template-columns: minmax(15rem, 1fr) auto auto;
 }
 
 .system-members-heading {
@@ -24,7 +23,7 @@
 
 .system-member-list {
   display: grid;
-  gap: 8px;
+  gap: 0.5rem;
 }
 
 .system-member-form input,
@@ -34,7 +33,7 @@
 
 .system-member-row {
   background: rgba(15, 23, 42, 0.18);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 8px;
+  border: 0.0625rem solid var(--fl-color-border-default);
+  border-radius: 0.75rem;
+  padding: 0.5rem;
 }

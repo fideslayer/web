@@ -37,7 +37,7 @@ test("System navigation renders as a tab bar below the top navbar", () => {
   );
   assert.match(
     tabStyles,
-    /\.primary-nav-tab\[aria-current="page"\] \{[\s\S]*border-bottom-color: var\(--primary\);/,
+    /\.primary-nav-tab\[aria-current="page"\] \{[\s\S]*border-bottom-color: var\(--fl-color-action-primary-default\);/,
     "the current System destination should be visually selected as a tab",
   );
   assert.match(

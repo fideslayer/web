@@ -1,19 +1,19 @@
 .release-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.9fr);
+  grid-template-columns: minmax(0, 1fr) minmax(20rem, 0.9fr);
   gap: 1rem;
   padding: 1rem;
 }
 .decision-card,
 .release-summary-card {
   background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--border);
-  border-radius: 20px;
+  border: 0.0625rem solid var(--fl-color-border-default);
+  border-radius: 1.25rem;
   padding: 1rem;
 }
 .confidence-bar {
   background: rgba(148, 163, 184, 0.2);
-  border-radius: 999px;
+  border-radius: 62.4375rem;
   height: 0.75rem;
   margin: 1rem 0;
   overflow: hidden;
@@ -30,13 +30,13 @@
 }
 .release-summary-card div {
   background: rgba(15, 23, 42, 0.45);
-  border-radius: 16px;
+  border-radius: 1rem;
   padding: 0.9rem;
 }
 .release-summary-card span,
 .coverage-row p,
 .evidence-bundle-card p {
-  color: var(--muted);
+  color: var(--fl-color-text-muted);
 }
 .release-summary-card strong {
   display: block;

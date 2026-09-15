@@ -1,3 +1,4 @@
+import { assertDirectSemanticTokenUse } from "./theme.source-guard";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
@@ -8,23 +9,26 @@ const themeCss = readFileSync(
 );
 
 const TEXT_TOKENS = [
-  "--text",
-  "--muted",
-  "--muted-dim",
-  "--link",
-  "--status-neutral-text",
+  "--fl-color-text-default",
+  "--fl-color-text-muted",
+  "--fl-color-link-default",
+  "--fl-color-status-neutral-text",
 ] as const;
 
-const SURFACE_TOKENS = ["--app-bg", "--panel", "--panel-raised"] as const;
+const SURFACE_TOKENS = [
+  "--fl-color-bg-default",
+  "--fl-color-bg-subtle",
+  "--fl-color-bg-inset",
+] as const;
 const STATUS_PAIRS = [
-  ["--success-text", "--success-bg"],
-  ["--warning-text", "--warning-bg"],
-  ["--danger-text", "--danger-bg"],
-  ["--danger-soft-text", "--danger-panel"],
-  ["--initializing-text", "--initializing-bg"],
+  ["--fl-color-status-success-text", "--fl-color-status-success-bg"],
+  ["--fl-color-status-warning-text", "--fl-color-status-warning-bg"],
+  ["--fl-color-status-danger-text", "--fl-color-status-danger-bg"],
+  ["--fl-color-status-danger-text-soft", "--fl-color-status-danger-panel"],
+  ["--fl-color-status-initializing-text", "--fl-color-status-initializing-bg"],
 ] as const;
 
-function readCustomProperties(selector: string, css = themeCss) {
+function readCustomProperties(selector: string, css: string) {
   const selectorIndex = css.indexOf(selector);
   if (selectorIndex === -1) throw new Error(`${selector} is missing`);
   const start = css.indexOf("{", selectorIndex);
@@ -72,13 +76,7 @@ const themes = ["dark", "light"].map((name) => {
   );
   return {
     name,
-    properties: new Map([
-      ...readCustomProperties(`:root[data-theme="${name}"]`, css),
-      ...readCustomProperties(":root {"),
-      ...(name === "light"
-        ? readCustomProperties(':root[data-theme="light"]')
-        : []),
-    ]),
+    properties: readCustomProperties(`:root[data-theme="${name}"]`, css),
   };
 });
 
@@ -123,18 +121,9 @@ describe.each(themes)("$name theme palette", ({ properties }) => {
   );
 });
 
-it("maps Web aliases only to generated semantic tokens", () => {
-  const aliases = [
-    ...themeCss.matchAll(/(--[\w-]+):\s*var\((--fl-[\w-]+)\);/g),
-  ].map(([, alias, semantic]) => ({ alias, semantic }));
-  expect(aliases).toHaveLength(30);
-  expect(new Set(aliases.map(({ alias }) => alias))).toHaveLength(
-    aliases.length,
-  );
-  for (const { semantic } of aliases) {
-    for (const { properties } of themes)
-      expect(properties.has(semantic)).toBe(true);
-  }
+it("uses generated semantic tokens directly without legacy declarations or references", () => {
+  assertDirectSemanticTokenUse(themes);
+  expect(themeCss).not.toMatch(/--[\w-]+\s*:/);
 });
 
 it.each([
@@ -142,7 +131,7 @@ it.each([
   ".storybook/preview.ts",
   "app/layout.next.tsx",
   "pages/_app.next.tsx",
-])("loads shared CSS before Web aliases at %s", (entrypoint) => {
+])("loads shared CSS before Web theme state at %s", (entrypoint) => {
   const source = readFileSync(
     new URL(`../${entrypoint}`, import.meta.url),
     "utf8",

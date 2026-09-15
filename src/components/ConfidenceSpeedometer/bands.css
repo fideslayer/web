@@ -1,40 +1,39 @@
-
 .confidence-band-list {
   display: grid;
-  gap: 8px;
+  gap: 0.5rem;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-top: 12px;
+  margin-top: 0.75rem;
 }
 
 .confidence-band {
-  background: var(--app-bg);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 8px;
+  background: var(--fl-color-bg-default);
+  border: 0.0625rem solid var(--fl-color-border-default);
+  border-radius: 0.625rem;
+  padding: 0.5rem;
 }
 
 .confidence-band.active {
-  background: var(--success-bg);
-  border-color: var(--success-border);
+  background: var(--fl-color-status-success-bg);
+  border-color: var(--fl-color-status-success-border);
 }
 
 .confidence-band strong,
 .confidence-band span {
   display: block;
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 
 .confidence-band.active strong {
-  color: var(--success-text);
+  color: var(--fl-color-status-success-text);
 }
 
 .confidence-band span {
-  color: var(--muted);
-  margin-top: 4px;
+  color: var(--fl-color-text-muted);
+  margin-top: 0.25rem;
 }
 
 .confidence-speedometer-context {
   display: grid;
-  gap: 10px;
-  padding: 14px;
+  gap: 0.625rem;
+  padding: 0.875rem;
 }

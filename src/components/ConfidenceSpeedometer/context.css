@@ -1,25 +1,24 @@
-
 .confidence-context-card,
 .confidence-speedometer-callout {
-  background: var(--app-bg);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 14px;
+  background: var(--fl-color-bg-default);
+  border: 0.0625rem solid var(--fl-color-border-default);
+  border-radius: 0.875rem;
+  padding: 0.875rem;
 }
 
 .confidence-context-card h3 {
-  margin: 0 0 10px;
+  margin: 0 0 0.625rem;
 }
 
 .confidence-context-card p {
-  color: var(--muted);
+  color: var(--fl-color-text-muted);
   line-height: 1.35;
   margin: 0;
 }
 
 .confidence-signal-list {
   display: grid;
-  gap: 8px;
+  gap: 0.5rem;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -27,13 +26,13 @@
 
 .confidence-signal-list li {
   align-items: center;
-  background: var(--app-bg);
-  border: 1px solid var(--border);
-  border-radius: 10px;
+  background: var(--fl-color-bg-default);
+  border: 0.0625rem solid var(--fl-color-border-default);
+  border-radius: 0.625rem;
   display: flex;
-  gap: 12px;
+  gap: 0.75rem;
   justify-content: space-between;
-  padding: 8px;
+  padding: 0.5rem;
 }
 
 .confidence-signal-list strong,
@@ -42,29 +41,29 @@
 }
 
 .confidence-signal-list strong {
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 
 .confidence-signal-list span {
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 2px;
+  color: var(--fl-color-text-muted);
+  font-size: 0.75rem;
+  margin-top: 0.125rem;
 }
 
 .confidence-signal-list em {
-  background: var(--panel-raised);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  color: var(--link);
-  font-size: 11px;
+  background: var(--fl-color-bg-inset);
+  border: 0.0625rem solid var(--fl-color-border-default);
+  border-radius: 62.4375rem;
+  color: var(--fl-color-link-default);
+  font-size: 0.6875rem;
   font-style: normal;
   font-weight: 850;
-  padding: 4px 8px;
+  padding: 0.25rem 0.5rem;
   white-space: nowrap;
 }
 
 .confidence-signal-list em.good {
-  background: var(--success-bg);
-  border-color: var(--success-border);
-  color: var(--success-text);
+  background: var(--fl-color-status-success-bg);
+  border-color: var(--fl-color-status-success-border);
+  color: var(--fl-color-status-success-text);
 }

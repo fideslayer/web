@@ -1,32 +1,31 @@
-
 .confidence-gauge-needle {
-  background: linear-gradient(180deg, #fff, var(--link));
-  border-radius: 999px;
-  bottom: 106px;
-  box-shadow: 0 0 16px rgba(125, 179, 255, 0.55);
-  height: 185px;
+  background: linear-gradient(180deg, #fff, var(--fl-color-link-default));
+  border-radius: 62.4375rem;
+  bottom: 6.625rem;
+  box-shadow: 0 0 1rem rgba(125, 179, 255, 0.55);
+  height: 11.5625rem;
   left: 50%;
   position: absolute;
   transform: translateX(-50%) rotate(55deg);
   transform-origin: 50% 100%;
-  width: 6px;
+  width: 0.375rem;
 }
 
 .confidence-gauge-hub {
-  background: var(--panel-raised);
-  border: 7px solid var(--text);
-  border-radius: 999px;
-  bottom: 80px;
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.42);
-  height: 58px;
+  background: var(--fl-color-bg-inset);
+  border: 0.4375rem solid var(--fl-color-text-default);
+  border-radius: 62.4375rem;
+  bottom: 5rem;
+  box-shadow: 0 0.875rem 1.875rem rgba(0, 0, 0, 0.42);
+  height: 3.625rem;
   left: 50%;
   position: absolute;
   transform: translateX(-50%);
-  width: 58px;
+  width: 3.625rem;
 }
 
 .confidence-gauge-score {
-  bottom: 8px;
+  bottom: 0.5rem;
   left: 0;
   position: absolute;
   right: 0;
@@ -35,14 +34,14 @@
 
 .confidence-gauge-score strong {
   display: block;
-  font-size: 56px;
+  font-size: 3.5rem;
   letter-spacing: -0.07em;
   line-height: 0.9;
 }
 
 .confidence-gauge-score span {
-  color: var(--success-text);
-  font-size: 12px;
+  color: var(--fl-color-status-success-text);
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -50,40 +49,40 @@
 
 .confidence-band-list {
   display: grid;
-  gap: 8px;
+  gap: 0.5rem;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-top: 12px;
+  margin-top: 0.75rem;
 }
 
 .confidence-band {
-  background: var(--app-bg);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 8px;
+  background: var(--fl-color-bg-default);
+  border: 0.0625rem solid var(--fl-color-border-default);
+  border-radius: 0.625rem;
+  padding: 0.5rem;
 }
 
 .confidence-band.active {
-  background: var(--success-bg);
-  border-color: var(--success-border);
+  background: var(--fl-color-status-success-bg);
+  border-color: var(--fl-color-status-success-border);
 }
 
 .confidence-band strong,
 .confidence-band span {
   display: block;
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 
 .confidence-band.active strong {
-  color: var(--success-text);
+  color: var(--fl-color-status-success-text);
 }
 
 .confidence-band span {
-  color: var(--muted);
-  margin-top: 4px;
+  color: var(--fl-color-text-muted);
+  margin-top: 0.25rem;
 }
 
 .confidence-speedometer-context {
   display: grid;
-  gap: 10px;
-  padding: 14px;
+  gap: 0.625rem;
+  padding: 0.875rem;
 }
