@@ -1,7 +1,7 @@
 .system-run-model {
-  border: 1px solid var(--fl-color-border-default);
-  border-radius: 24px;
-  background: var(--surface);
+  border: 0.0625rem solid var(--fl-color-border-default);
+  border-radius: 1.5rem;
+  background: var(--fl-color-bg-subtle);
   padding: 1.25rem;
   display: grid;
   gap: 1rem;
@@ -9,15 +9,15 @@
 
 .system-run-model-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(11.25rem, 1fr));
   gap: 0.75rem;
 }
 
 .system-run-model-node {
-  border: 1px solid var(--fl-color-border-default);
-  border-radius: 16px;
+  border: 0.0625rem solid var(--fl-color-border-default);
+  border-radius: 1rem;
   padding: 0.9rem;
-  background: var(--background);
+  background: var(--fl-color-bg-default);
   display: grid;
   gap: 0.4rem;
 }

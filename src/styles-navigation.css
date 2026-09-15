@@ -1,64 +1,71 @@
 .new-flow-link,
 .settings-link {
   align-items: center;
-  border-radius: 8px;
+  border-radius: 0.5rem;
   display: flex;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 600;
   justify-content: center;
-  margin: 0 0 10px;
-  padding: 10px 12px;
+  margin: 0 0 0.625rem;
+  padding: 0.625rem 0.75rem;
   text-decoration: none;
 }
 .new-flow-link {
   background: var(--fl-color-action-primary-default);
   color: var(--fl-color-text-on-primary);
 }
-.settings-link { background: transparent; border: 1px solid var(--fl-color-border-default); color: var(--fl-color-text-default); }
+.settings-link {
+  background: transparent;
+  border: 0.0625rem solid var(--fl-color-border-default);
+  color: var(--fl-color-text-default);
+}
 .new-flow-link:hover,
 .new-flow-link.active {
   background: var(--fl-color-action-primary-hover);
 }
 .settings-link:hover,
-.settings-link.active { background: var(--fl-color-bg-subtle); border-color: var(--fl-color-bg-inset); }
+.settings-link.active {
+  background: var(--fl-color-bg-subtle);
+  border-color: var(--fl-color-bg-inset);
+}
 .tag {
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--fl-color-text-muted);
-  margin: 0 0 16px;
+  margin: 0 0 1rem;
 }
 .active-system-pill,
 .system-required-note {
-  border: 1px solid var(--fl-color-border-default);
-  border-radius: 10px;
+  border: 0.0625rem solid var(--fl-color-border-default);
+  border-radius: 0.625rem;
   color: var(--fl-color-text-muted);
-  font-size: 12px;
-  margin: 0 0 12px;
-  padding: 10px;
+  font-size: 0.75rem;
+  margin: 0 0 0.75rem;
+  padding: 0.625rem;
 }
 .active-system-pill strong {
   color: var(--fl-color-text-default);
   display: block;
-  margin-top: 4px;
+  margin-top: 0.25rem;
 }
 .workspace-home,
 .system-home {
-  max-width: 1040px;
+  max-width: 65rem;
 }
 .system-card-grid {
   display: grid;
-  gap: 16px;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(16.25rem, 1fr));
 }
 .system-card-link,
 .empty-state-card {
-  background: var(--panel-bg);
-  border: 1px solid var(--fl-color-border-default);
-  border-radius: 14px;
+  background: var(--fl-color-bg-subtle);
+  border: 0.0625rem solid var(--fl-color-border-default);
+  border-radius: 0.875rem;
   color: inherit;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 18px;
+  gap: 0.5rem;
+  padding: 1.125rem;
   text-decoration: none;
 }
 a.system-card-link:hover,
@@ -66,10 +73,10 @@ a.system-card-link:hover,
   border-color: var(--fl-color-action-primary-default);
 }
 .system-card-link strong {
-  font-size: 20px;
+  font-size: 1.25rem;
 }
 .empty-state-card {
-  max-width: 520px;
+  max-width: 32.5rem;
 }
 .empty-state-card h3 {
   margin: 0;

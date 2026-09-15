@@ -9,7 +9,7 @@
 }
 
 .mcp-authorization-card {
-  background: var(--panel-bg);
+  background: var(--fl-color-bg-subtle);
   border: 0.0625rem solid var(--fl-color-border-default);
   border-radius: 1rem;
   max-width: 42rem;

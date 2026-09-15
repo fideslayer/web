@@ -17,10 +17,10 @@
   padding: 1.5rem;
 }
 .not-found-card {
-  background: var(--panel-bg);
+  background: var(--fl-color-bg-subtle);
   border: 0.0625rem solid var(--fl-color-border-default);
   border-radius: 1rem;
-  box-shadow: 0 1.125rem 3.125rem var(--shadow);
+  box-shadow: 0 1.125rem 3.125rem var(--fl-color-text-default);
   margin: 0 auto;
   max-width: 35rem;
   padding: 2.25rem;

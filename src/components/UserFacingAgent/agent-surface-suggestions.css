@@ -2,18 +2,22 @@
 
 .user-facing-agent-suggestions {
   align-items: flex-start;
-  background: color-mix(in srgb, var(--fl-color-bg-subtle) 76%, var(--surface));
-  border-bottom: 1px solid
+  background: color-mix(
+    in srgb,
+    var(--fl-color-bg-subtle) 76%,
+    var(--fl-color-bg-subtle)
+  );
+  border-bottom: 0.0625rem solid
     color-mix(in srgb, var(--fl-color-border-default) 82%, transparent);
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 12px;
+  gap: 0.5rem;
+  padding: 0.75rem;
 }
 
 .user-facing-agent-suggestions p {
   color: var(--fl-color-text-muted);
-  font-size: 10px;
+  font-size: 0.625rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   margin: 0;
@@ -23,14 +27,14 @@
 .user-facing-agent-suggestion-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 0.375rem;
 }
 
 .user-facing-agent-suggestion {
   background: color-mix(
     in srgb,
     var(--fl-color-action-primary-default) 7%,
-    var(--surface)
+    var(--fl-color-bg-subtle)
   );
   border-color: color-mix(
     in srgb,
@@ -38,10 +42,10 @@
     var(--fl-color-border-default)
   );
   color: var(--fl-color-text-default);
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 500;
-  min-height: 28px;
-  padding-inline: 9px;
+  min-height: 1.75rem;
+  padding-inline: 0.5625rem;
 }
 
 .user-facing-agent-suggestion:hover,
@@ -49,7 +53,7 @@
   background: color-mix(
     in srgb,
     var(--fl-color-action-primary-default) 16%,
-    var(--surface)
+    var(--fl-color-bg-subtle)
   );
   border-color: var(--fl-color-action-primary-default);
 }

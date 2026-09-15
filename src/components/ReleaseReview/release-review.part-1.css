@@ -8,10 +8,10 @@
 .flow-coverage-card,
 .agent-synthesis-card,
 .release-side-rail > section {
-  border: 1px solid var(--fl-color-border-default);
-  border-radius: 24px;
+  border: 0.0625rem solid var(--fl-color-border-default);
+  border-radius: 1.5rem;
   background: var(--fl-color-bg-subtle);
-  box-shadow: var(--shadow);
+  box-shadow: var(--fl-color-text-default);
 }
 .release-hero {
   align-items: center;
@@ -34,7 +34,7 @@
   margin: 0;
 }
 .release-verdict {
-  border-radius: 999px;
+  border-radius: 62.4375rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   padding: 0.75rem 1rem;
@@ -56,20 +56,20 @@
 }
 .release-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.9fr);
+  grid-template-columns: minmax(0, 1fr) minmax(20rem, 0.9fr);
   gap: 1rem;
   padding: 1rem;
 }
 .decision-card,
 .release-summary-card {
   background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--fl-color-border-default);
-  border-radius: 20px;
+  border: 0.0625rem solid var(--fl-color-border-default);
+  border-radius: 1.25rem;
   padding: 1rem;
 }
 .confidence-bar {
   background: rgba(148, 163, 184, 0.2);
-  border-radius: 999px;
+  border-radius: 62.4375rem;
   height: 0.75rem;
   margin: 1rem 0;
   overflow: hidden;

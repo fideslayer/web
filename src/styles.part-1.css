@@ -78,7 +78,7 @@ h2 {
 }
 .system-card-link,
 .empty-state-card {
-  background: var(--panel-bg);
+  background: var(--fl-color-bg-subtle);
   border: 0.0625rem solid var(--fl-color-border-default);
   border-radius: 0.875rem;
   color: inherit;

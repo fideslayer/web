@@ -30,4 +30,10 @@ export const LEGACY_TOKEN_REPLACEMENTS = [
   ["--danger-border", "--fl-color-status-danger-border"],
   ["--danger-border-strong", "--fl-color-status-danger-border-strong"],
   ["--status-neutral-text", "--fl-color-status-neutral-text"],
+  ["--panel-bg", "--fl-color-bg-subtle"],
+  ["--border-strong", "--fl-color-border-strong"],
+  ["--accent", "--fl-color-action-primary-default"],
+  ["--background", "--fl-color-bg-default"],
+  ["--surface", "--fl-color-bg-subtle"],
+  ["--shadow", "--fl-color-text-default"],
 ] as const;
