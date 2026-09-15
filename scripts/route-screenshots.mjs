@@ -230,6 +230,7 @@ async function startMockServer() {
     else if (path.match(/^\/workspaces\/[^/]+\/reports$/))
       body = fixtures.workspaceReports;
     else if (path === "/validations") body = fixtures.validations;
+    else if (path === "/systems/demo-system") body = fixtures.systems[0];
     else if (path === "/systems") body = fixtures.systems;
     else if (path === "/settings/environments")
       body = fixtures.environmentSettings;
@@ -547,6 +548,26 @@ async function main() {
           await page
             .getByRole("button", { name: "Create flow", exact: true })
             .waitFor();
+        }
+        if (new URL(route.path, baseUrl).pathname.endsWith("/environments")) {
+          const management = page.locator(".environment-management-only");
+          await management.waitFor();
+          await management
+            .getByRole("textbox", { name: "Environment name", exact: true })
+            .first()
+            .waitFor();
+          const unrelatedContent = page.locator(
+            ".system-run-model, .environment-summary-grid, .environment-run-impact, .system-card",
+          );
+          if (await unrelatedContent.count()) {
+            throw new Error(
+              `route ${route.path} contains non-management content`,
+            );
+          }
+          await management
+            .getByRole("button", { name: "Add environment", exact: true })
+            .waitFor();
+          await page.locator(".environment-save-bar").waitFor();
         }
         const bodyText = await page.locator("body").innerText();
         if (
