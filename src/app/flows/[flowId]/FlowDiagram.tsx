@@ -15,7 +15,7 @@ export function FlowDiagram({ source }: FlowDiagramProperties) {
           <Title id="flow-diagram-empty-title" order={3}>
             {t("ui.flow.diagramPreview")}
           </Title>
-          <Text c="dimmed">{t("ui.flow.diagramEmpty")}</Text>
+          <Text>{t("ui.flow.diagramEmpty")}</Text>
         </section>
       )}
     </Paper>
