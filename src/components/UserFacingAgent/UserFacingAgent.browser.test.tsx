@@ -122,4 +122,6 @@ test.each(["sidebar", "page"])(
     expect(bounds.width).toBeGreaterThan(0);
     expect(bounds.right).toBeLessThanOrEqual(368);
   },
+  // Two streamed runs plus keyboard interaction can exceed 15s under coverage.
+  30_000,
 );
