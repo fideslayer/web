@@ -1,10 +1,13 @@
 /* eslint-disable i18next/no-literal-string, max-lines */
 
+import { NewThreadButton } from "./NewThreadButton";
+import { useNewAgentThread } from "./use-new-agent-thread";
 import { AgentChatView } from "../../agent/AgentChatView";
 import { useEffect, useMemo, type ComponentProps } from "react"; // screenshot-policy: nonvisual-navigation-rewire — native Next navigation; rendered content unchanged.
 import { useSearchParams } from "next/navigation";
 import {
   CopilotChat,
+  CopilotChatConfigurationProvider,
   CopilotChatView,
   UseAgentUpdate,
   useAgent,
@@ -20,7 +23,7 @@ import {
 import { agentReconnectRequested } from "../../features/agent/agent-slice";
 import { AgentProductActionResults } from "./AgentProductActionResults";
 import { AgentRuntimeUnavailable } from "./AgentRuntimeUnavailable/AgentRuntimeUnavailable";
-import { AgentScreenshotFixture } from "./AgentScreenshotFixture";
+import { AgentAssistantScreenshotPage } from "./AgentAssistantScreenshotPage";
 import "./agent-surface.css";
 
 type ChatViewProps = ComponentProps<typeof CopilotChatView>;
@@ -40,26 +43,15 @@ export function AgentAssistantPage() {
   }
   if (screenshotMode) return <AgentAssistantScreenshotPage />;
 
-  return <InteractiveAgentAssistantPage />;
-}
-
-function AgentAssistantScreenshotPage() {
   return (
-    <section className="agent-assistant-page">
-      <p className="eyebrow">FidesLayer assistant</p>
-      <h2>Ask the FidesLayer agent</h2>
-      <p className="agent-assistant-description">
-        Ask questions about FidesLayer. Product tools and MCP-backed actions
-        will be enabled in a later phase.
-      </p>
-      <div className="agent-assistant-chat">
-        <AgentScreenshotFixture />
-      </div>
-    </section>
+    <CopilotChatConfigurationProvider agentId="default">
+      <InteractiveAgentAssistantPage />
+    </CopilotChatConfigurationProvider>
   );
 }
 
-function InteractiveAgentAssistantPage() {
+export function InteractiveAgentAssistantPage() {
+  const { startNewThread, disabled, threadId } = useNewAgentThread();
   const searchParams = new URLSearchParams(useSearchParams()?.toString());
   const isOnboarding = searchParams.get("onboarding") === "1";
   const { t } = useTranslation();
@@ -72,24 +64,24 @@ function InteractiveAgentAssistantPage() {
     if (
       !isOnboarding ||
       agent.messages.some(
-        (message) => message.id === `onboarding-welcome-${agent.threadId}`,
+        (message) => message.id === `onboarding-welcome-${threadId}`,
       )
     ) {
       return;
     }
 
     agent.addMessage({
-      id: `onboarding-welcome-${agent.threadId}`,
+      id: `onboarding-welcome-${threadId}`,
       role: "assistant",
       content: `${t("onboarding.agentWelcome")}\n${t("onboarding.agentQuestion")}`,
     });
-  }, [agent, isOnboarding, t]);
+  }, [agent, isOnboarding, t, threadId]);
 
   const chatView = useMemo(() => {
     if (!isOnboarding) return AgentChatView;
 
     const welcomeMessage = {
-      id: `onboarding-welcome-${agent.threadId}`,
+      id: `onboarding-welcome-${threadId}`,
       role: "assistant" as const,
       content: `${t("onboarding.agentWelcome")}\n${t("onboarding.agentQuestion")}`,
     };
@@ -117,19 +109,27 @@ function InteractiveAgentAssistantPage() {
         WelcomeScreen: CopilotChatView.WelcomeScreen,
       },
     );
-  }, [agent.threadId, isOnboarding, t]);
+  }, [threadId, isOnboarding, t]);
 
   return (
     <section className="agent-assistant-page">
       <p className="eyebrow">FidesLayer assistant</p>
-      <h2>Ask the FidesLayer agent</h2>
+      <div>
+        <h2>Ask the FidesLayer agent</h2>
+        <NewThreadButton onClick={startNewThread} disabled={disabled} />
+      </div>
       <p className="agent-assistant-description">
         Ask questions about FidesLayer. Product tools and MCP-backed actions
         will be enabled in a later phase.
       </p>
       <div className="agent-assistant-chat">
         <AgentProductActionResults />
-        <CopilotChat agentId="default" chatView={chatView} />
+        <CopilotChat
+          key={threadId}
+          agentId="default"
+          chatView={chatView}
+          attachments={{ enabled: false }}
+        />
       </div>
     </section>
   );

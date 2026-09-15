@@ -25,9 +25,26 @@ export const AssistantUnavailable: Story = {
 };
 
 export const Default: Story = {
-  args: { children: <AgentScreenshotFixture /> },
+  args: { children: <AgentScreenshotFixture />, onNewThread: () => {} },
   render: (args) => (
     <div className="agent-story-frame">
+      <UserFacingAgentShell {...args} />
+    </div>
+  ),
+};
+
+export const Responding: Story = {
+  ...Default,
+  args: { ...Default.args, newThreadDisabled: true },
+};
+
+export const Mobile: Story = {
+  args: { ...Default.args },
+  render: (args) => (
+    <div
+      className="agent-story-frame"
+      style={{ width: "22.5rem", maxWidth: "100%" }}
+    >
       <UserFacingAgentShell {...args} />
     </div>
   ),

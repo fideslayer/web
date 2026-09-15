@@ -11,7 +11,7 @@ const productModelUrl = new URL(
   import.meta.url,
 );
 const sidebarUrl = new URL(
-  "../src/components/UserFacingAgent/UserFacingAgent.tsx",
+  "../src/components/UserFacingAgent/UserFacingAgentConversation.tsx",
   import.meta.url,
 );
 const assistantPageUrl = new URL(

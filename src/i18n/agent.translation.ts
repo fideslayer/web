@@ -2,6 +2,9 @@
 
 export const AGENT_TRANSLATIONS = {
   en: {
+    "agent.newThread.label": "New thread",
+    "agent.newThread.hint":
+      "Start a separate conversation after the current response finishes.",
     "agent.productResults.aria": "Agent action results",
     "agent.productResults.heading": "Open in workspace",
     "agent.productResults.system": "System",
@@ -32,6 +35,9 @@ export const AGENT_TRANSLATIONS = {
     "agent.suggestions.prompt": "Try asking",
   },
   hi: {
+    "agent.newThread.label": "नई बातचीत",
+    "agent.newThread.hint":
+      "मौजूदा जवाब पूरा होने के बाद अलग बातचीत शुरू करें।",
     "agent.productResults.aria": "एजेंट कार्रवाई परिणाम",
     "agent.productResults.heading": "कार्यस्थान में खोलें",
     "agent.productResults.system": "सिस्टम",
@@ -63,6 +69,9 @@ export const AGENT_TRANSLATIONS = {
     "agent.suggestions.prompt": "पूछने का प्रयास करें",
   },
   es: {
+    "agent.newThread.label": "Nueva conversación",
+    "agent.newThread.hint":
+      "Inicia otra conversación cuando termine la respuesta actual.",
     "agent.productResults.aria": "Resultados de acciones del agente",
     "agent.productResults.heading": "Abrir en el espacio de trabajo",
     "agent.productResults.system": "Sistema",
@@ -93,6 +102,8 @@ export const AGENT_TRANSLATIONS = {
     "agent.suggestions.prompt": "Prueba a preguntar",
   },
   he: {
+    "agent.newThread.label": "שיחה חדשה",
+    "agent.newThread.hint": "אפשר להתחיל שיחה נפרדת לאחר סיום התשובה הנוכחית.",
     "agent.productResults.aria": "תוצאות פעולות הסוכן",
     "agent.productResults.heading": "פתיחה במרחב העבודה",
     "agent.productResults.system": "מערכת",
