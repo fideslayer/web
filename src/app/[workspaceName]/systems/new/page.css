@@ -3,7 +3,7 @@
 }
 
 .new-system-page__intro {
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--fl-layout-space-6);
 }
 
 .new-system-page__description {
@@ -22,13 +22,13 @@
 
 .new-system-page__actions {
   border-top: thin solid var(--fl-color-border-default);
-  margin-top: 0.25rem;
-  padding-top: 1rem;
+  margin-top: var(--fl-layout-space-1);
+  padding-top: var(--fl-layout-space-4);
 }
 
 @media (max-width: 47.5rem) {
   .new-system-page__card {
-    padding: 1.25rem;
+    padding: var(--fl-layout-space-5);
   }
 
   .new-system-page__actions {

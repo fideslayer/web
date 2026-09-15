@@ -2,7 +2,7 @@
 
 @media (max-width: 760px) {
   .agent-sidebar {
-    padding: 0.75rem;
+    padding: var(--fl-layout-space-3);
   }
 
   .mobile-agent-launcher {

@@ -1,9 +1,9 @@
 .capture-state {
-  border-radius: 0.5rem;
+  border-radius: var(--fl-layout-radius-md);
   font-size: 0.8125rem;
-  margin: 0 0 0.5rem;
+  margin: 0 0 var(--fl-layout-space-2);
   max-width: 47.5rem;
-  padding: 0.625rem 0.75rem;
+  padding: var(--fl-layout-space-2-5) var(--fl-layout-space-3);
 }
 .capture-state.ready {
   background: var(--fl-color-status-success-bg);
@@ -15,7 +15,7 @@
 }
 .capture-list {
   display: grid;
-  gap: 0.5rem;
+  gap: var(--fl-layout-space-2);
   list-style: none;
   margin: 0;
   max-width: 47.5rem;
@@ -25,11 +25,11 @@
   align-items: center;
   background: var(--fl-color-bg-subtle);
   border: 0.0625rem solid var(--fl-color-border-default);
-  border-radius: 0.5rem;
+  border-radius: var(--fl-layout-radius-md);
   display: flex;
-  gap: 0.75rem;
+  gap: var(--fl-layout-space-3);
   justify-content: space-between;
-  padding: 0.625rem 0.75rem;
+  padding: var(--fl-layout-space-2-5) var(--fl-layout-space-3);
 }
 .capture-item.ready {
   border-color: var(--fl-color-status-success-border);

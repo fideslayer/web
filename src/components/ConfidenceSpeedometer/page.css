@@ -1,6 +1,6 @@
 .confidence-speedometer-page {
   display: grid;
-  gap: 0.75rem;
+  gap: var(--fl-layout-space-3);
   max-width: 70rem;
 }
 
@@ -12,18 +12,18 @@
     var(--fl-color-bg-default)
   );
   border: 0.0625rem solid var(--fl-color-border-default);
-  border-radius: 1rem;
+  border-radius: var(--fl-layout-radius-lg);
   display: flex;
-  gap: 1.125rem;
+  gap: var(--fl-layout-space-1-125);
   justify-content: space-between;
-  padding: 1rem;
+  padding: var(--fl-layout-space-4);
 }
 
 .confidence-speedometer-header h2 {
   color: var(--fl-color-text-default);
   font-size: 1.875rem;
   letter-spacing: -0.04em;
-  margin: 0 0 0.5rem;
+  margin: 0 0 var(--fl-layout-space-2);
   text-transform: none;
 }
 
@@ -40,14 +40,14 @@
   color: var(--fl-color-status-success-text);
   font-size: 0.6875rem;
   font-weight: 900;
-  padding: 0.4375rem 0.6875rem;
+  padding: var(--fl-layout-space-0-4375) var(--fl-layout-space-0-6875);
   text-transform: uppercase;
   white-space: nowrap;
 }
 
 .confidence-speedometer-stage {
   display: grid;
-  gap: 0.75rem;
+  gap: var(--fl-layout-space-3);
   grid-template-columns: minmax(0, 1.08fr) minmax(20rem, 0.92fr);
 }
 
@@ -55,5 +55,5 @@
 .confidence-speedometer-context {
   background: var(--fl-color-bg-subtle);
   border: 0.0625rem solid var(--fl-color-border-default);
-  border-radius: 1rem;
+  border-radius: var(--fl-layout-radius-lg);
 }

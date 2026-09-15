@@ -1,6 +1,6 @@
 .release-review {
   display: grid;
-  gap: 1rem;
+  gap: var(--fl-layout-space-4);
 }
 .release-hero,
 .release-check-card,
@@ -9,7 +9,7 @@
 .agent-synthesis-card,
 .release-side-rail > section {
   border: 0.0625rem solid var(--fl-color-border-default);
-  border-radius: 1.5rem;
+  border-radius: var(--fl-layout-radius-xl);
   background: var(--fl-color-bg-subtle);
   box-shadow: var(--fl-color-text-default);
 }
@@ -17,12 +17,12 @@
   align-items: center;
   display: flex;
   justify-content: space-between;
-  padding: 1.5rem;
+  padding: var(--fl-layout-space-6);
 }
 .release-check-card {
   display: grid;
-  gap: 0.35rem;
-  padding: 1rem 1.25rem;
+  gap: var(--fl-layout-space-0-35);
+  padding: var(--fl-layout-space-4) var(--fl-layout-space-5);
 }
 .release-check-card span {
   color: var(--fl-color-text-muted);
@@ -37,7 +37,7 @@
   border-radius: 62.4375rem;
   font-weight: 800;
   letter-spacing: 0.08em;
-  padding: 0.75rem 1rem;
+  padding: var(--fl-layout-space-3) var(--fl-layout-space-4);
 }
 .release-verdict.report-ready,
 .coverage-status.pass {
@@ -57,21 +57,21 @@
 .release-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(20rem, 0.9fr);
-  gap: 1rem;
-  padding: 1rem;
+  gap: var(--fl-layout-space-4);
+  padding: var(--fl-layout-space-4);
 }
 .decision-card,
 .release-summary-card {
   background: rgba(255, 255, 255, 0.03);
   border: 0.0625rem solid var(--fl-color-border-default);
   border-radius: 1.25rem;
-  padding: 1rem;
+  padding: var(--fl-layout-space-4);
 }
 .confidence-bar {
   background: rgba(148, 163, 184, 0.2);
   border-radius: 62.4375rem;
   height: 0.75rem;
-  margin: 1rem 0;
+  margin: var(--fl-layout-space-4) 0;
   overflow: hidden;
 }
 .confidence-bar span {
@@ -82,5 +82,5 @@
 .release-summary-card {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
+  gap: var(--fl-layout-space-3);
 }

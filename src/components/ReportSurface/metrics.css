@@ -1,13 +1,13 @@
 .decision-metrics {
   display: grid;
-  gap: 0.625rem;
+  gap: var(--fl-layout-space-2-5);
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 .decision-metric {
   background: var(--fl-color-bg-default);
   border: 0.0625rem solid var(--fl-color-border-default);
   border-radius: 0.75rem;
-  padding: 0.75rem;
+  padding: var(--fl-layout-space-3);
   position: relative;
 }
 .decision-metric span {
@@ -18,11 +18,11 @@
 .decision-metric strong {
   display: block;
   font-size: 1.375rem;
-  margin-top: 0.25rem;
+  margin-top: var(--fl-layout-space-1);
 }
 .confidence-metric {
   overflow: hidden;
-  padding-left: 1.5rem;
+  padding-left: var(--fl-layout-space-6);
 }
 .trust-bar {
   background: var(--fl-color-bg-inset);
@@ -47,7 +47,7 @@
   width: 100%;
 }
 .required-evidence-metric strong {
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--fl-layout-space-2);
 }
 .required-evidence-progress {
   background: var(--fl-color-bg-inset);
