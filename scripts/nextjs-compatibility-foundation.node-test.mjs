@@ -1039,6 +1039,11 @@ test("Next.js route migration preserves the legacy fallback", () => {
   );
   assert.match(workspaceNameSystemReportDetailPage, /ReportDetailClient/);
 
+  const namedWorkspaceSystemReportDetailPage = read(
+    "app/[workspaceName]/systems/[systemId]/reports/[reportId]/page.next.tsx",
+  );
+  assert.match(namedWorkspaceSystemReportDetailPage, /ReportDetailClient/);
+
   const systemReportDetailPage = read(
     "app/systems/[systemId]/reports/[reportId]/page.next.tsx",
   );
