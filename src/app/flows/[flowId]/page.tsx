@@ -11,6 +11,7 @@ import {
   useSystemReportsQuery,
   useUpdateFlowMutation,
 } from "../../queries/flowsAndRuns";
+import { FlowDiagram } from "./FlowDiagram";
 import { FlowEditorFields } from "./FlowEditorFields";
 import { FlowResourceState } from "./FlowResourceState";
 import { FlowRunAction } from "./FlowRunAction";
@@ -96,6 +97,7 @@ export function FlowPage() {
           {t("ui.flow.backToFlows")}
         </Button>
       </Stack>
+      <FlowDiagram source={flowQuery.data.mermaid_flowchart} />
       <Paper
         component="form"
         p="md"
@@ -107,9 +109,7 @@ export function FlowPage() {
             isLoadingReports={systemReportsQuery.isLoading}
             isReportsUnavailable={systemReportsQuery.isError}
             name={name}
-            onChangeName={(nextName) => {
-              setName(nextName);
-            }}
+            onChangeName={setName}
             onChangeReportIds={(nextReportIds) => {
               setReportIds(nextReportIds);
             }}
