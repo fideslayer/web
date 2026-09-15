@@ -1,4 +1,4 @@
-import { useRouter } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { workspaceUrlSegment } from "../auth/workspace-url";
 import { useTranslation } from "../i18n";
 import { CreateMenu } from "../components/CreateMenu/CreateMenu";
@@ -6,6 +6,7 @@ import { ProfileMenu } from "../components/ProfileMenu/ProfileMenu";
 import { WorkspaceSwitcher } from "../components/WorkspaceSwitcher/WorkspaceSwitcher";
 import type { RegistryWorkspaceImportPlan } from "../workspaceImportPlan";
 import { APP_PATHS } from "./paths";
+import { workspaceIdForRoute } from "./route-workspace";
 import { runSetupPathForSystem } from "./runs/new/run-setup-system-path";
 import { systemReportCreationPathForSystem } from "./system-report-navigation";
 
@@ -38,6 +39,11 @@ export function NavbarControls({
   workspaces,
 }: NavbarControlsProps) {
   const router = useRouter();
+  const {
+    workspaceId: routeWorkspaceId,
+    systemId: routeSystemId,
+    workspaceName,
+  } = useParams<Record<string, string>>() ?? {};
   const { t } = useTranslation();
   const selectedWorkspace = workspaces.find(
     ({ id }) => id === selectedWorkspaceId,
@@ -47,12 +53,16 @@ export function NavbarControls({
       ? runSetupPathForSystem(selectedWorkspace.name, activeSystemId)
       : APP_PATHS.workspaceNewRun(selectedWorkspace.name)
     : APP_PATHS.home;
-  const newReportPath = activeSystemId
+  const reportSystemId = routeSystemId ?? activeSystemId;
+  const newReportPath = reportSystemId
     ? systemReportCreationPathForSystem(
-        selectedWorkspace
-          ? workspaceUrlSegment(selectedWorkspace.name)
-          : undefined,
-        activeSystemId,
+        routeWorkspaceId ??
+          workspaceIdForRoute({
+            selectedWorkspaceId,
+            workspaceName,
+            workspaces,
+          }),
+        reportSystemId,
       )
     : selectedWorkspaceId
       ? APP_PATHS.workspaceNewReport(

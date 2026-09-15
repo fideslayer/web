@@ -1,6 +1,6 @@
 import { useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import { Alert, Button, Group, Paper, Stack, Title } from "@mantine/core";
 import { useCreateWorkspaceReportMutation } from "../../queries/workspaceReports";
 import { WorkspaceReportForm } from "../../../components/WorkspaceReportForm/WorkspaceReportForm";
@@ -15,6 +15,8 @@ import { useWorkspaceReportScope } from "../workspace-report-scope";
 
 export function NewReportPage() {
   const { workspaceId, workspaceName } = useWorkspaceReportScope();
+  const { systemId, workspaceName: routeWorkspaceName } =
+    useParams<Record<string, string>>() ?? {};
   const createReport = useCreateWorkspaceReportMutation(workspaceId);
   const { t } = useTranslation();
   const searchParameters = new URLSearchParams(useSearchParams()?.toString());
@@ -24,6 +26,7 @@ export function NewReportPage() {
   } | null>(null);
   const creationContext = systemReportCreationContext(
     searchParameters.get("returnTo"),
+    { systemId, workspaceId, workspaceName: routeWorkspaceName },
   );
   const systemFlowPath =
     creationContext && workspaceId && createdReport
@@ -49,7 +52,7 @@ export function NewReportPage() {
           workspaceId,
           creationContext.systemId,
           createdReport?.id ?? "",
-          creationContext.returnPath,
+          systemId ? undefined : creationContext.returnPath,
         )
       : systemReportPath(
           workspaceName,

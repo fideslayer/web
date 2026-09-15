@@ -5,14 +5,14 @@ import { SystemReportFlowCreationAction } from "./SystemReportFlowCreationAction
 
 type SystemReportEmptyStateProps = {
   newFlowPath: string | null;
-  returnPath: string;
-  workspaceName: string | undefined;
+  systemId: string;
+  workspaceId: string | null;
 };
 
 export function SystemReportEmptyState({
   newFlowPath,
-  returnPath,
-  workspaceName,
+  systemId,
+  workspaceId,
 }: SystemReportEmptyStateProps) {
   const { t } = useTranslation();
 
@@ -21,8 +21,8 @@ export function SystemReportEmptyState({
       <Stack align="flex-start" gap="sm">
         <Text>{t("ui.system.reportsEmpty")}</Text>
         <SystemReportCreationAction
-          returnPath={returnPath}
-          workspaceName={workspaceName}
+          systemId={systemId}
+          workspaceId={workspaceId}
         />
         <SystemReportFlowCreationAction newFlowPath={newFlowPath} />
       </Stack>

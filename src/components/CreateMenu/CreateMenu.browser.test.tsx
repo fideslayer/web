@@ -60,7 +60,7 @@ test("opens the create menu and exposes System-aware creation routes", async () 
             decideWorkspaceImport={decideWorkspaceImport}
             exportWorkspace={() => ({})}
             newFlowPath="/workspaces/release/systems/checkout/flow/new"
-            newReportPath="/release/reports/new?returnTo=%2Fworkspace%2Frelease%2Fsystems%2Fcheckout%2Freports"
+            newReportPath="/workspaces/release/systems/checkout/reports/new"
             newRunPath="/workspaces/release/runs/new"
             newSystemPath="/workspaces/release/systems/new"
             planWorkspaceImport={planWorkspaceImport}
@@ -86,7 +86,7 @@ test("opens the create menu and exposes System-aware creation routes", async () 
     .element(page.getByRole("menuitem", { name: "Create Report" }))
     .toHaveAttribute(
       "href",
-      "/release/reports/new?returnTo=%2Fworkspace%2Frelease%2Fsystems%2Fcheckout%2Freports",
+      "/workspaces/release/systems/checkout/reports/new",
     );
   await expect
     .element(page.getByRole("menuitem", { name: "Create Run" }))

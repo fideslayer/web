@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
   systemReportCreationContext,
-  systemReportCreationPath,
   systemReportCreationPathForSystem,
   systemReportPath,
   systemReportReturnPath,
@@ -46,6 +45,20 @@ describe("systemReportPath", () => {
 });
 
 describe("systemReportReturnPath", () => {
+  it("preserves same-catalog filters but rejects cross-scope editor returns", () => {
+    const catalog = "/workspaces/route-workspace/systems/payments/reports";
+    expect(
+      systemReportReturnPath(`${catalog}?query=release`, catalog, true),
+    ).toBe(`${catalog}?query=release`);
+    expect(
+      systemReportReturnPath(
+        "/workspaces/other/systems/payments/reports",
+        catalog,
+        true,
+      ),
+    ).toBe(catalog);
+    expect(systemReportReturnPath(null, catalog, true)).toBe(catalog);
+  });
   it("returns to the originating System report catalog", () => {
     expect(
       systemReportReturnPath(
@@ -75,28 +88,36 @@ describe("systemReportReturnPath", () => {
 });
 
 describe("system report creation navigation", () => {
-  it("preserves the current catalog and System when starting report creation", () => {
+  it("derives context from route parameters, ignoring conflicting returnTo", () => {
     expect(
-      systemReportCreationPath(
-        "/quality-team/reports/new",
-        "/workspace/quality-team/systems/system-1/reports?query=release",
-      ),
-    ).toBe(
-      "/quality-team/reports/new?returnTo=%2Fworkspace%2Fquality-team%2Fsystems%2Fsystem-1%2Freports%3Fquery%3Drelease",
-    );
+      systemReportCreationContext("/workspaces/other/systems/other/reports", {
+        workspaceId: "workspace/1",
+        systemId: "system/1",
+      }),
+    ).toEqual({
+      systemId: "system/1",
+      returnPath: "/workspaces/workspace%2F1/systems/system%2F1/reports",
+    });
+  });
+
+  it("rejects cross-workspace legacy context", () => {
+    expect(
+      systemReportCreationContext("/workspaces/other/systems/other/reports", {
+        workspaceId: "workspace-1",
+      }),
+    ).toBeNull();
+    expect(systemReportCreationContext("/systems/%ZZ/reports")).toBeNull();
   });
 
   it("uses the selected System catalog as the return destination from global creation", () => {
     expect(
       systemReportCreationPathForSystem("quality-team", "system/1?draft"),
-    ).toBe(
-      "/quality-team/reports/new?returnTo=%2Fworkspace%2Fquality-team%2Fsystems%2Fsystem%252F1%253Fdraft%2Freports",
-    );
+    ).toBe("/workspaces/quality-team/systems/system%2F1%3Fdraft/reports/new");
   });
 
   it("keeps global System context when no workspace is selected", () => {
     expect(systemReportCreationPathForSystem(undefined, "system-1")).toBe(
-      "/reports/new?returnTo=%2Fsystems%2Fsystem-1%2Freports",
+      "/systems/system-1/reports/new",
     );
   });
 

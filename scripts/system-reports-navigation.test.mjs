@@ -90,8 +90,9 @@ test("a System page links to its scoped Reports page", () => {
     /newFlowPath[\s\S]*\?report=\$\{encodeURIComponent\(reportId\)\}/,
     "the Report handoff should retain the chosen Report ID in Flow creation",
   );
+  assert.match(paths, /\.\.\.SYSTEM_PATHS/);
   assert.match(
-    paths,
+    source("app/system-paths.ts"),
     /newSystemFlowWithReport:[\s\S]*?\?report=\$\{encodeURIComponent\(reportId\)\}/,
     "the Flow creation path should encode an optional selected Report",
   );

@@ -119,6 +119,11 @@ export const routes = [
       "app/workspace/[workspaceName]/systems/[systemId]/flows/screenshots/empty.png",
   },
   {
+    path: "/workspaces/development/systems/demo-system/reports/new",
+    output:
+      "app/workspaces/[workspaceId]/systems/[systemId]/reports/new/screenshots/default.png",
+  },
+  {
     path: "/workspace/development/systems/demo-system/reports",
     output:
       "app/workspace/[workspaceName]/systems/[systemId]/reports/screenshots/default.png",

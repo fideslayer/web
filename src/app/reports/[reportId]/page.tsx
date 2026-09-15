@@ -3,7 +3,10 @@ import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { WorkspaceReportForm } from "../../../components/WorkspaceReportForm/WorkspaceReportForm";
 import { useTranslation } from "../../../i18n";
 import { APP_PATHS } from "../../paths";
-import { systemReportReturnPath } from "../../system-report-navigation";
+import {
+  systemReportCreationContext,
+  systemReportReturnPath,
+} from "../../system-report-navigation";
 import {
   useCreateReportVersionMutation,
   useReportVersionsQuery,
@@ -17,7 +20,11 @@ import { ReportVersionHistory } from "./ReportVersionHistory";
 import { reportEditorResourceState } from "./report-editor-resource-state";
 
 export function EditReportPage() {
-  const { reportId = "" } = useParams<Record<string, string>>() ?? {};
+  const {
+    reportId = "",
+    systemId,
+    workspaceId: routeWorkspaceId,
+  } = useParams<Record<string, string>>() ?? {};
   const { workspaceId, workspaceName } = useWorkspaceReportScope();
   const reportQuery = useWorkspaceReportQuery(workspaceId, reportId);
   const reportVersionsQuery = useReportVersionsQuery(reportId);
@@ -58,9 +65,15 @@ export function EditReportPage() {
     );
 
   const report = reportQuery.data;
+  const routeReturnPath = systemReportCreationContext(null, {
+    systemId,
+    workspaceId: routeWorkspaceId,
+    workspaceName,
+  })?.returnPath;
   const returnPath = systemReportReturnPath(
     searchParameters.get("returnTo"),
-    APP_PATHS.workspaceReports(workspaceName),
+    routeReturnPath ?? APP_PATHS.workspaceReports(workspaceName),
+    Boolean(routeReturnPath),
   );
   return (
     <section className="report-editor-page">

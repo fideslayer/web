@@ -33,8 +33,8 @@ describe("System Report catalog creation", () => {
     );
     expect(page).toContain("const flowsQuery = useFlowsQuery()");
     expect(page).toContain("`${pathname}${search}`");
-    expect(action).toContain("systemReportCreationPath(");
-    expect(action).toContain("APP_PATHS.workspaceNewReport(workspaceName)");
+    expect(action).toContain("systemReportCreationPathForSystem(");
+    expect(page).toContain("workspaceId={workspaceId}");
     expect(emptyState).toContain("<SystemReportCreationAction");
   });
 });

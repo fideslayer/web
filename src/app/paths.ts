@@ -1,10 +1,13 @@
+import { SYSTEM_PATHS, SYSTEM_ROUTE_PATTERNS } from "./system-paths";
+
 const ROUTE_PATTERNS = {
+  ...SYSTEM_ROUTE_PATTERNS,
   home: "",
   newSystem: ":workspaceName/systems/new",
   systemCreationDone: ":workspaceName/systems/new/done",
   newSystemFlow: "workspaces/:workspaceId/systems/:systemId/flow/new",
   newWorkspaceFlow: "workspace/:workspaceName/systems/:systemId/flow/new",
-  newSystemFlowWithReport: "workspaces/:workspaceId/systems/:systemId/flow/new",
+
   flow: "flows/:flowId",
   workspaceFlow: ":workspaceName/flows/:flowId",
   newRun: "runs/new",
@@ -66,6 +69,7 @@ export type AppPath = RoutePath | `${RoutePath}?${string}`;
 type PathBuilder = (...arguments_: never[]) => AppPath;
 
 export const APP_PATHS = {
+  ...SYSTEM_PATHS,
   home: "/",
   newSystem: (workspaceName: string) =>
     `/${encodeURIComponent(workspaceName)}/systems/new`,
@@ -81,18 +85,14 @@ export const APP_PATHS = {
     `/workspaces/${encodeURIComponent(workspaceId)}/systems/${encodeURIComponent(systemId)}/flow/new`,
   newWorkspaceFlow: (workspaceName: string, systemId: string) =>
     `/workspace/${encodeURIComponent(workspaceName)}/systems/${encodeURIComponent(systemId)}/flow/new`,
-  newSystemFlowWithReport: (
-    workspaceId: string,
-    systemId: string,
-    reportId: string,
-  ) =>
-    `/workspaces/${encodeURIComponent(workspaceId)}/systems/${encodeURIComponent(systemId)}/flow/new?report=${encodeURIComponent(reportId)}`,
+
   flow: (flowId: string) => `/flows/${encodeURIComponent(flowId)}`,
   workspaceFlow: (workspaceName: string, flowId: string) =>
     `/${encodeURIComponent(workspaceName)}/flows/${encodeURIComponent(flowId)}`,
   newRun: "/runs/new",
   reports: "/reports",
   newReport: "/reports/new",
+
   report: (reportId: string) => `/reports/${encodeURIComponent(reportId)}`,
   workspaceNewRun: (workspaceName: string) =>
     `/${encodeURIComponent(workspaceName)}/runs/new`,

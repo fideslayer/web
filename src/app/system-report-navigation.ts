@@ -38,36 +38,47 @@ export function workspaceSystemReportPath(
 export function systemReportReturnPath(
   returnTo: string | null,
   fallback: string,
+  requireSameCatalog = false,
 ): string {
-  return returnTo && systemReportsPathPattern.test(returnTo)
+  return returnTo &&
+    systemReportsPathPattern.test(returnTo) &&
+    (!requireSameCatalog || returnTo.split("?")[0] === fallback)
     ? returnTo
     : fallback;
 }
 
-export function systemReportCreationPath(
-  newReportPath: string,
-  returnPath: string,
-): string {
-  return `${newReportPath}?returnTo=${encodeURIComponent(returnPath)}`;
-}
-
 export function systemReportCreationPathForSystem(
-  workspaceName: string | undefined,
+  workspaceId: string | null | undefined,
   systemId: string,
 ): string {
-  const newReportPath = workspaceName
-    ? APP_PATHS.workspaceNewReport(workspaceName)
-    : APP_PATHS.newReport;
-  const returnPath = workspaceName
-    ? APP_PATHS.workspaceSystemReports(workspaceName, systemId)
-    : APP_PATHS.systemReports(systemId);
-
-  return systemReportCreationPath(newReportPath, returnPath);
+  return workspaceId
+    ? APP_PATHS.workspaceIdSystemNewReport(workspaceId, systemId)
+    : APP_PATHS.systemNewReport(systemId);
 }
 
 export function systemReportCreationContext(
   returnPath: string | null,
+  route: {
+    systemId?: string;
+    workspaceId?: string;
+    workspaceName?: string;
+  } = {},
 ): SystemReportCreationContext | null {
+  if (route.systemId) {
+    const catalogPath = route.workspaceId
+      ? `/workspaces/${encodeURIComponent(route.workspaceId)}/systems/${encodeURIComponent(route.systemId)}/reports`
+      : route.workspaceName
+        ? APP_PATHS.workspaceSystemReports(route.workspaceName, route.systemId)
+        : APP_PATHS.systemReports(route.systemId);
+    return { systemId: route.systemId, returnPath: catalogPath };
+  }
+  const legacyWorkspace = returnPath?.match(/^\/workspaces\/([^/?#]+)\//)?.[1];
+  if (
+    legacyWorkspace &&
+    route.workspaceId &&
+    legacyWorkspace !== encodeURIComponent(route.workspaceId)
+  )
+    return null;
   const matchedPath = returnPath?.match(systemReportsPathPattern);
   const encodedSystemId = matchedPath?.[1];
 

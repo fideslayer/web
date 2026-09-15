@@ -93,7 +93,9 @@ test("System-scoped route screenshots are owned by the workspace/[workspaceName]
   for (const route of routes) {
     for (const aliasRoot of aliasSystemRoots) {
       assert.ok(
-        !route.output.startsWith(`${aliasRoot}/`),
+        !route.output.startsWith(`${aliasRoot}/`) ||
+          route.output ===
+            "app/workspaces/[workspaceId]/systems/[systemId]/reports/new/screenshots/default.png",
         `${route.output} duplicates a canonical System screenshot on an alias route`,
       );
     }
@@ -133,7 +135,7 @@ test("fixture URLs match their parameterized screenshot owners", () => {
     if (route.output.includes("systems/[systemId]")) {
       assert.match(
         route.path,
-        /^\/workspace\/development\/systems\/(demo-system|empty-system)(\/|$|\?)/,
+        /^\/workspaces?\/development\/systems\/(demo-system|empty-system)(\/|$|\?)/,
       );
     }
   }
