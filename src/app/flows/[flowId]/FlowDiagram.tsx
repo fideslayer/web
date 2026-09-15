@@ -2,9 +2,9 @@ import { Paper, Text, Title } from "@mantine/core";
 import { MermaidFlowchart } from "../../../components/MermaidFlowchart/MermaidFlowchart";
 import { useTranslation } from "../../../i18n";
 
-type FlowDiagramProps = { source: string | null | undefined };
+type FlowDiagramProperties = { source: string | null | undefined };
 
-export function FlowDiagram({ source }: FlowDiagramProps) {
+export function FlowDiagram({ source }: FlowDiagramProperties) {
   const { t } = useTranslation();
   return (
     <Paper p="md" withBorder>

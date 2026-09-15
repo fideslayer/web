@@ -1,7 +1,6 @@
 import { MantineProvider } from "@mantine/core";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
-import { FlowDiagram } from "./FlowDiagram";
 import { createRoot } from "react-dom/client";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, expect, test, vi } from "vitest";
@@ -9,6 +8,7 @@ import { page } from "vitest/browser";
 import { api } from "../../../api";
 import type { Flow } from "../../../apiTypes";
 import { I18nProvider } from "../../../i18n";
+import { FlowDiagram } from "./FlowDiagram";
 import { FlowPage } from "./page";
 
 vi.mock("../../../api", { spy: true });
@@ -117,7 +117,7 @@ test("handles a nullable source defensively without inventing a diagram", async 
 });
 
 test("keeps loading state without a diagram", async () => {
-  vi.mocked(api.getFlow).mockReturnValue(new Promise(() => undefined));
+  vi.mocked(api.getFlow).mockReturnValue(new Promise(() => {}));
   renderFlow();
   await expect.element(page.getByText("Loading flow…")).toBeVisible();
   expect(container?.querySelector(".mermaid-flowchart")).toBeNull();
