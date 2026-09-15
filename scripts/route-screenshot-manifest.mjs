@@ -156,6 +156,13 @@ export const routes = [
     path: "/workspace/development/systems/demo-system/flows/flow-demo",
     output:
       "app/workspace/[workspaceName]/systems/[systemId]/flows/[flowId]/screenshots/default.png",
+    flowDiagram: "empty",
+  },
+  {
+    path: "/workspace/development/systems/demo-system/flows/flow-diagram",
+    output:
+      "app/workspace/[workspaceName]/systems/[systemId]/flows/[flowId]/screenshots/saved-diagram.png",
+    flowDiagram: "saved",
   },
   { path: "/assistant", output: "app/assistant/screenshots/default.png" },
 ];

@@ -16,6 +16,11 @@ import {
   viewportSuffix,
 } from "./route-screenshot-manifest.mjs";
 
+import {
+  savedDiagramFlow,
+  waitForFlowDiagram,
+} from "./flow-diagram-screenshot.mjs";
+
 const scriptPath = fileURLToPath(import.meta.url);
 const webRoot = resolve(dirname(scriptPath), "..");
 const runA11y = process.argv.includes("--a11y");
@@ -213,6 +218,7 @@ async function startMockServer() {
       };
     else if (path === "/flows") body = fixtures.flows;
     else if (path === "/flows/flow-demo") body = fixtures.flows[0];
+    else if (path === `/flows/${savedDiagramFlow.id}`) body = savedDiagramFlow;
     else if (path === "/reports") body = fixtures.reports;
     else if (path === "/runs") body = fixtures.runs;
     else if (path === "/workspaces") body = fixtures.workspaces;
@@ -543,7 +549,11 @@ async function main() {
           content: "cpk-web-inspector { display: none !important; }",
         });
         // Let initial React effects and their mocked API reads settle before capture.
-        await page.waitForTimeout(1_500);
+        if (route.flowDiagram) {
+          await waitForFlowDiagram(page, route.flowDiagram);
+        } else {
+          await page.waitForTimeout(1_500);
+        }
         if (new URL(route.path, baseUrl).pathname.endsWith("/flow/new")) {
           await page
             .getByRole("button", { name: "Create flow", exact: true })
