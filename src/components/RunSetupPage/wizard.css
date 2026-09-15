@@ -1,13 +1,13 @@
 .setup-wizard-panel {
-  background: var(--panel);
-  border: 1px solid var(--border);
+  background: var(--fl-color-bg-subtle);
+  border: 1px solid var(--fl-color-border-default);
   display: grid;
   gap: 16px;
   min-width: 0;
   padding: 18px;
 }
 .wizard-header {
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--fl-color-border-default);
   display: grid;
   gap: 6px;
   padding-bottom: 14px;
@@ -15,7 +15,7 @@
 .wizard-header h2, .wizard-header p { margin: 0; }
 .setup-flow .setup-card h2 { font-size: 20px; letter-spacing: -0.02em; }
 .wizard-controls {
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--fl-color-border-default);
   display: flex;
   gap: 10px;
   justify-content: space-between;
@@ -24,15 +24,15 @@
 .wizard-controls button { min-width: 120px; }
 .environment-select-field { display: grid; gap: 6px; margin: 12px 0; }
 .environment-select-field select {
-  background: var(--panel);
-  border: 1px solid var(--border);
+  background: var(--fl-color-bg-subtle);
+  border: 1px solid var(--fl-color-border-default);
   border-radius: 10px;
-  color: var(--text);
+  color: var(--fl-color-text-default);
   padding: 10px 12px;
 }
 .selected-environment-preview {
-  background: var(--app-bg);
-  border: 1px solid var(--border);
+  background: var(--fl-color-bg-default);
+  border: 1px solid var(--fl-color-border-default);
   border-radius: 12px;
   display: grid;
   gap: 6px;
@@ -43,8 +43,8 @@
 .flow-bundle-card { display: grid; gap: 12px; }
 .flow-bundle-summary {
   align-items: center;
-  background: var(--app-bg);
-  border: 1px solid var(--border);
+  background: var(--fl-color-bg-default);
+  border: 1px solid var(--fl-color-border-default);
   border-radius: 12px;
   display: flex;
   gap: 10px;
@@ -54,11 +54,11 @@
 .flow-bundle-list { display: grid; gap: 8px; }
 .flow-bundle-row {
   align-items: start;
-  background: var(--app-bg);
-  border: 1px solid var(--border);
+  background: var(--fl-color-bg-default);
+  border: 1px solid var(--fl-color-border-default);
   border-radius: 12px;
   padding: 10px;
 }
 .flow-bundle-row span { display: grid; gap: 4px; }
-.flow-bundle-row small { color: var(--muted); }
+.flow-bundle-row small { color: var(--fl-color-text-muted); }
 .receipt-rail { position: sticky; top: 18px; }

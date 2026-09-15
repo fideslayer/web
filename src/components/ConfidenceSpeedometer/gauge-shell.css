@@ -2,7 +2,7 @@
 .confidence-speedometer-gauge-card {
   background:
     radial-gradient(circle at 50% 62%, rgba(53, 99, 233, 0.18), transparent 35%),
-    linear-gradient(135deg, var(--panel-raised), var(--app-bg));
+    linear-gradient(135deg, var(--fl-color-bg-inset), var(--fl-color-bg-default));
   min-height: 450px;
   overflow: hidden;
   padding: 18px;
@@ -17,7 +17,7 @@
 
 .confidence-speedometer-card-head span,
 .confidence-context-card h3 {
-  color: var(--muted);
+  color: var(--fl-color-text-muted);
   font-size: 12px;
   font-weight: 850;
   letter-spacing: 0.08em;
@@ -31,10 +31,10 @@
 }
 
 .confidence-speedometer-delta {
-  background: var(--success-bg);
-  border: 1px solid var(--success-border);
+  background: var(--fl-color-status-success-bg);
+  border: 1px solid var(--fl-color-status-success-border);
   border-radius: 999px;
-  color: var(--success-text) !important;
+  color: var(--fl-color-status-success-text) !important;
   padding: 7px 10px;
   text-transform: none !important;
   white-space: nowrap;

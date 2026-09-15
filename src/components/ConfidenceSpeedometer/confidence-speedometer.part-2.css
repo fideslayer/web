@@ -1,9 +1,9 @@
 
 .confidence-speedometer-delta {
-  background: var(--success-bg);
-  border: 1px solid var(--success-border);
+  background: var(--fl-color-status-success-bg);
+  border: 1px solid var(--fl-color-status-success-border);
   border-radius: 999px;
-  color: var(--success-text) !important;
+  color: var(--fl-color-status-success-text) !important;
   padding: 7px 10px;
   text-transform: none !important;
   white-space: nowrap;
@@ -31,32 +31,32 @@
 }
 
 .confidence-gauge-track {
-  stroke: var(--border);
+  stroke: var(--fl-color-border-default);
   stroke-width: 32px;
 }
 
 .confidence-gauge-zone.blocked {
-  stroke: var(--danger-border-strong);
+  stroke: var(--fl-color-status-danger-border-strong);
   stroke-dasharray: 150 660;
   stroke-dashoffset: 0;
 }
 
 .confidence-gauge-zone.investigate {
-  stroke: var(--warning-border);
+  stroke: var(--fl-color-status-warning-border);
   stroke-dasharray: 145 660;
   stroke-dashoffset: -150;
   stroke-linecap: butt;
 }
 
 .confidence-gauge-zone.review {
-  stroke: var(--primary);
+  stroke: var(--fl-color-action-primary-default);
   stroke-dasharray: 120 660;
   stroke-dashoffset: -295;
   stroke-linecap: butt;
 }
 
 .confidence-gauge-zone.ready {
-  stroke: var(--success-border);
+  stroke: var(--fl-color-status-success-border);
   stroke-dasharray: 235 660;
   stroke-dashoffset: -415;
 }
@@ -73,7 +73,7 @@
 }
 
 .confidence-gauge text {
-  fill: var(--muted);
+  fill: var(--fl-color-text-muted);
   font-size: 13px;
   font-weight: 800;
 }

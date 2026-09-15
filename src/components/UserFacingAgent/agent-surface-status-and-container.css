@@ -13,13 +13,13 @@
 }
 
 .user-facing-agent-status {
-  background: var(--success-bg) !important;
-  border-color: var(--success-border) !important;
-  color: var(--success-text) !important;
+  background: var(--fl-color-status-success-bg) !important;
+  border-color: var(--fl-color-status-success-border) !important;
+  color: var(--fl-color-status-success-text) !important;
 }
 
 .user-facing-agent-description {
-  color: var(--muted);
+  color: var(--fl-color-text-muted);
   font-size: 12px;
   line-height: 1.45;
   margin-top: 9px !important;
@@ -28,7 +28,8 @@
 
 .user-facing-agent-chat {
   background: var(--surface);
-  border: 1px solid color-mix(in srgb, var(--border) 82%, white 8%);
+  border: 1px solid
+    color-mix(in srgb, var(--fl-color-border-default) 82%, white 8%);
   border-radius: 14px;
   box-shadow: 0 16px 34px color-mix(in srgb, var(--shadow) 65%, transparent);
   display: flex;
@@ -42,8 +43,8 @@
 .user-facing-agent-chat::before {
   background: linear-gradient(
     90deg,
-    var(--primary),
-    color-mix(in srgb, var(--primary) 20%, transparent)
+    var(--fl-color-action-primary-default),
+    color-mix(in srgb, var(--fl-color-action-primary-default) 20%, transparent)
   );
   content: "";
   height: 2px;

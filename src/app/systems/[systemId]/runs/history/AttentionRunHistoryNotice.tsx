@@ -13,7 +13,7 @@ export function AttentionRunHistoryNotice({
   if (!attentionOnly) return null;
 
   return (
-    <Text c="var(--text)" fw={600} role="status">
+    <Text c="var(--fl-color-text-default)" fw={600} role="status">
       {t("ui.system.runHistoryAttentionOnly")}
     </Text>
   );

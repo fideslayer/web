@@ -109,7 +109,7 @@ export function SystemNextStepCard({
     <div className="settings-card settings-link-card">
       <div>
         <h3>{t("ui.system.nextStepTitle")}</h3>
-        <Text c="var(--text)" size="sm">
+        <Text c="var(--fl-color-text-default)" size="sm">
           {t("ui.system.setupProgress", {
             completed: String(progress.completedSteps),
             total: String(progress.totalSteps),

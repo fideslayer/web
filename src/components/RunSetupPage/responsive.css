@@ -2,5 +2,5 @@
   .run-setup.redesigned { grid-template-columns: minmax(0, 1fr); }
   .receipt-rail { position: static; }
   .setup-stepper { grid-template-columns: minmax(0, 1fr); }
-  .setup-stepper li { border-right: 0; border-bottom: 1px solid var(--border); }
+  .setup-stepper li { border-right: 0; border-bottom: 1px solid var(--fl-color-border-default); }
 }

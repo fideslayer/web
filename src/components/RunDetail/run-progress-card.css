@@ -1,6 +1,6 @@
 .run-progress-card {
-  background: linear-gradient(135deg, var(--panel), var(--panel-raised));
-  border: 1px solid var(--border);
+  background: linear-gradient(135deg, var(--fl-color-bg-subtle), var(--fl-color-bg-inset));
+  border: 1px solid var(--fl-color-border-default);
   border-radius: 16px;
   display: grid;
   gap: 16px;
@@ -15,13 +15,13 @@
   justify-content: space-between;
 }
 .run-progress-header h2 {
-  color: var(--text);
+  color: var(--fl-color-text-default);
   font-size: 24px;
   letter-spacing: normal;
   margin: 0 0 6px;
   text-transform: none;
 }
-.run-progress-header p { color: var(--muted); margin: 0; }
+.run-progress-header p { color: var(--fl-color-text-muted); margin: 0; }
 .run-progress-state {
   border-radius: 999px;
   font-size: 12px;
@@ -30,9 +30,9 @@
   padding: 6px 10px;
   text-transform: uppercase;
 }
-.run-progress-state.active { background: var(--running-bg); color: var(--link); }
-.run-progress-state.complete { background: var(--success-bg); color: var(--success-text); }
-.run-progress-state.blocked { background: var(--danger-bg); color: var(--danger-text); }
+.run-progress-state.active { background: var(--fl-color-status-running-bg); color: var(--fl-color-link-default); }
+.run-progress-state.complete { background: var(--fl-color-status-success-bg); color: var(--fl-color-status-success-text); }
+.run-progress-state.blocked { background: var(--fl-color-status-danger-bg); color: var(--fl-color-status-danger-text); }
 .run-progress-steps {
   display: grid;
   gap: 10px;
@@ -42,8 +42,8 @@
   padding: 0;
 }
 .run-progress-steps li {
-  background: var(--panel);
-  border: 1px solid var(--border);
+  background: var(--fl-color-bg-subtle);
+  border: 1px solid var(--fl-color-border-default);
   border-radius: 12px;
   display: grid;
   gap: 8px;
@@ -53,7 +53,7 @@
 }
 .run-progress-steps li > span {
   align-items: center;
-  background: var(--control-bg);
+  background: var(--fl-color-bg-inset);
   border-radius: 999px;
   display: inline-flex;
   font-weight: 800;
@@ -65,19 +65,19 @@
 .run-progress-steps strong { display: block; font-size: 13px; }
 .run-progress-steps small,
 .run-progress-steps em {
-  color: var(--muted);
+  color: var(--fl-color-text-muted);
   display: block;
   font-size: 12px;
   font-style: normal;
   margin-top: 4px;
   overflow-wrap: anywhere;
 }
-.run-progress-steps em { color: var(--link); }
-.run-progress-steps .complete > span { background: var(--success-bg); color: var(--success-text); }
-.run-progress-steps .active { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
-.run-progress-steps .active > span { background: var(--running-bg); color: var(--link); }
-.run-progress-steps .blocked { border-color: var(--danger-border); }
-.run-progress-steps .blocked > span { background: var(--danger-bg); color: var(--danger-text); }
+.run-progress-steps em { color: var(--fl-color-link-default); }
+.run-progress-steps .complete > span { background: var(--fl-color-status-success-bg); color: var(--fl-color-status-success-text); }
+.run-progress-steps .active { border-color: var(--fl-color-action-primary-default); box-shadow: 0 0 0 1px var(--fl-color-action-primary-default); }
+.run-progress-steps .active > span { background: var(--fl-color-status-running-bg); color: var(--fl-color-link-default); }
+.run-progress-steps .blocked { border-color: var(--fl-color-status-danger-border); }
+.run-progress-steps .blocked > span { background: var(--fl-color-status-danger-bg); color: var(--fl-color-status-danger-text); }
 @media (max-width: 960px) {
   .run-progress-steps { grid-template-columns: 1fr; }
 }

@@ -8,9 +8,9 @@
 .flow-coverage-card,
 .agent-synthesis-card,
 .release-side-rail > section {
-  border: 1px solid var(--border);
+  border: 1px solid var(--fl-color-border-default);
   border-radius: 24px;
-  background: var(--panel);
+  background: var(--fl-color-bg-subtle);
   box-shadow: var(--shadow);
 }
 .release-hero {
@@ -25,7 +25,7 @@
   padding: 1rem 1.25rem;
 }
 .release-check-card span {
-  color: var(--muted);
+  color: var(--fl-color-text-muted);
 }
 .release-hero h1,
 .decision-card h2,
@@ -63,7 +63,7 @@
 .decision-card,
 .release-summary-card {
   background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--border);
+  border: 1px solid var(--fl-color-border-default);
   border-radius: 20px;
   padding: 1rem;
 }

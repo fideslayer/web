@@ -7,15 +7,15 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  color: var(--muted);
+  color: var(--fl-color-text-muted);
   font-size: 12px;
   text-decoration: none;
 }
 .shots img {
   width: 260px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--fl-color-border-default);
   border-radius: 8px;
-  background: var(--on-primary);
+  background: var(--fl-color-text-on-primary);
 }
 .files {
   list-style: none;
@@ -23,6 +23,6 @@
   margin: 0;
 }
 .files a {
-  color: var(--link);
+  color: var(--fl-color-link-default);
   font-size: 13px;
 }

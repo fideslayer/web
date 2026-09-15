@@ -19,8 +19,8 @@
 }
 
 .environment-create-modal {
-  background: var(--panel);
-  border: 1px solid var(--border);
+  background: var(--fl-color-bg-subtle);
+  border: 1px solid var(--fl-color-border-default);
   border-radius: 20px;
   box-shadow: 0 24px 80px rgba(2, 6, 23, 0.45);
   display: grid;

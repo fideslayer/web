@@ -1,7 +1,7 @@
 .confidence-loading span {
   animation: confidence-spin 0.8s linear infinite;
-  border: 3px solid var(--border);
-  border-top-color: var(--link);
+  border: 3px solid var(--fl-color-border-default);
+  border-top-color: var(--fl-color-link-default);
   border-radius: 999px;
   display: inline-block;
   height: 18px;
@@ -11,30 +11,30 @@
   to { transform: rotate(360deg); }
 }
 .report-context-grid { display: grid; gap: 8px 14px; grid-template-columns: 160px minmax(0, 1fr); margin: 0; }
-.report-context-grid dt { color: var(--muted); }
+.report-context-grid dt { color: var(--fl-color-text-muted); }
 .report-context-grid dd { margin: 0; }
-.report-disclosure { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
-.report-disclosure summary { color: var(--muted); cursor: pointer; font-size: 12px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+.report-disclosure { border: 1px solid var(--fl-color-border-default); border-radius: 10px; padding: 10px 12px; }
+.report-disclosure summary { color: var(--fl-color-text-muted); cursor: pointer; font-size: 12px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
 .report-disclosure[open] summary { margin-bottom: 10px; }
 .retry-guidance,
 .review-recorded { margin: 0; }
-.retry-guidance { color: var(--warning-text); }
+.retry-guidance { color: var(--fl-color-status-warning-text); }
 .manual-run-actions {
   align-items: center;
-  background: var(--app-bg);
-  border: 1px solid var(--border);
+  background: var(--fl-color-bg-default);
+  border: 1px solid var(--fl-color-border-default);
   border-radius: 12px;
   display: flex;
   gap: 12px;
   justify-content: space-between;
   padding: 12px;
 }
-.manual-run-actions p { color: var(--muted); margin: 4px 0 0; max-width: 560px; }
+.manual-run-actions p { color: var(--fl-color-text-muted); margin: 4px 0 0; max-width: 560px; }
 .manual-run-actions button { white-space: nowrap; }
-.report-result h3 { color: var(--muted); font-size: 12px; letter-spacing: 0.06em; margin: 6px 0 8px; text-transform: uppercase; }
+.report-result h3 { color: var(--fl-color-text-muted); font-size: 12px; letter-spacing: 0.06em; margin: 6px 0 8px; text-transform: uppercase; }
 .evidence-gap-callout {
   align-items: center;
-  border: 1px solid var(--border);
+  border: 1px solid var(--fl-color-border-default);
   border-radius: 12px;
   display: flex;
   gap: 8px;
@@ -42,31 +42,31 @@
   margin: 0 0 12px;
   padding: 10px 12px;
 }
-.evidence-gap-callout.ready { background: var(--success-bg); border-color: var(--success-border); color: var(--success-text); }
-.evidence-gap-callout.needs-evidence { background: var(--warning-bg); border-color: var(--warning-border); color: var(--warning-text); }
+.evidence-gap-callout.ready { background: var(--fl-color-status-success-bg); border-color: var(--fl-color-status-success-border); color: var(--fl-color-status-success-text); }
+.evidence-gap-callout.needs-evidence { background: var(--fl-color-status-warning-bg); border-color: var(--fl-color-status-warning-border); color: var(--fl-color-status-warning-text); }
 .evidence-gap-callout strong { font-size: 18px; margin-right: 8px; }
 .evidence-gap-callout span { font-weight: 800; }
-.evidence-gap-callout details { color: var(--muted); font-size: 12px; text-align: right; }
+.evidence-gap-callout details { color: var(--fl-color-text-muted); font-size: 12px; text-align: right; }
 .evidence-gap-callout summary { cursor: pointer; font-weight: 800; }
 .evidence-gap-callout p { margin: 6px 0 0; max-width: 360px; }
 .report-answer-list,
 .evidence-checklist { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; }
 .report-answer-list li,
-.evidence-checklist li { background: var(--app-bg); border: 1px solid var(--border); border-radius: 10px; display: grid; gap: 4px; padding: 10px 12px; }
+.evidence-checklist li { background: var(--fl-color-bg-default); border: 1px solid var(--fl-color-border-default); border-radius: 10px; display: grid; gap: 4px; padding: 10px 12px; }
 .report-answer-list span,
 .report-answer-list small,
 .evidence-checklist span,
-.evidence-checklist small { color: var(--muted); font-size: 12px; }
+.evidence-checklist small { color: var(--fl-color-text-muted); font-size: 12px; }
 .report-answer-headline { align-items: center; display: flex; gap: 10px; justify-content: space-between; }
-.report-answer-headline span { background: var(--panel-raised); border: 1px solid var(--border); border-radius: 999px; color: var(--text); font-weight: 800; padding: 4px 8px; }
+.report-answer-headline span { background: var(--fl-color-bg-inset); border: 1px solid var(--fl-color-border-default); border-radius: 999px; color: var(--fl-color-text-default); font-weight: 800; padding: 4px 8px; }
 .report-answer-evidence { display: flex; flex-wrap: wrap; gap: 6px; }
 .report-answer-evidence a,
-.report-answer-evidence span { background: var(--panel-raised); border: 1px solid var(--border); border-radius: 999px; color: var(--link); font-size: 12px; font-weight: 700; padding: 4px 8px; text-decoration: none; }
-.evidence-checklist li.ready { border-color: var(--success-border); }
-.evidence-checklist li.warning { border-color: var(--warning-border); }
+.report-answer-evidence span { background: var(--fl-color-bg-inset); border: 1px solid var(--fl-color-border-default); border-radius: 999px; color: var(--fl-color-link-default); font-size: 12px; font-weight: 700; padding: 4px 8px; text-decoration: none; }
+.evidence-checklist li.ready { border-color: var(--fl-color-status-success-border); }
+.evidence-checklist li.warning { border-color: var(--fl-color-status-warning-border); }
 .evidence-checklist li.blocked,
-.evidence-checklist li.missing { border-color: var(--danger-border-strong); }
-.evidence-checklist a { color: var(--link); font-size: 13px; }
+.evidence-checklist li.missing { border-color: var(--fl-color-status-danger-border-strong); }
+.evidence-checklist a { color: var(--fl-color-link-default); font-size: 13px; }
 .release-decision-panel textarea { display: block; margin-bottom: 8px; max-width: 560px; width: 100%; }
 @media (max-width: 760px) {
   .decision-hero { flex-direction: column; }

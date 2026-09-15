@@ -1,6 +1,6 @@
 .report-result {
-  background: var(--panel);
-  border: 1px solid var(--border);
+  background: var(--fl-color-bg-subtle);
+  border: 1px solid var(--fl-color-border-default);
   border-radius: 16px;
   display: grid;
   gap: 16px;
@@ -9,15 +9,15 @@
   padding: 18px;
 }
 .report-result.ready_for_decision,
-.report-result.released_or_accepted { border-color: var(--success-border); }
+.report-result.released_or_accepted { border-color: var(--fl-color-status-success-border); }
 .report-result.evidence_incomplete,
 .report-result.needs_investigation,
-.report-result.needs_retry { border-color: var(--warning-border); }
+.report-result.needs_retry { border-color: var(--fl-color-status-warning-border); }
 .report-result.blocked_before_report,
-.report-result.blocked_release { border-color: var(--danger-border-strong); }
+.report-result.blocked_release { border-color: var(--fl-color-status-danger-border-strong); }
 .decision-hero {
-  background: linear-gradient(135deg, var(--panel-raised), var(--app-bg));
-  border: 1px solid var(--border);
+  background: linear-gradient(135deg, var(--fl-color-bg-inset), var(--fl-color-bg-default));
+  border: 1px solid var(--fl-color-border-default);
   border-radius: 14px;
   display: flex;
   gap: 18px;
@@ -25,7 +25,7 @@
   padding: 18px;
 }
 .decision-hero h2 {
-  color: var(--text);
+  color: var(--fl-color-text-default);
   font-size: 28px;
   letter-spacing: -0.03em;
   margin: 0 0 8px;
@@ -41,20 +41,20 @@
   text-transform: uppercase;
 }
 .report-state.ready_for_decision,
-.report-state.released_or_accepted { background: var(--success-bg); color: var(--success-text); }
+.report-state.released_or_accepted { background: var(--fl-color-status-success-bg); color: var(--fl-color-status-success-text); }
 .report-state.evidence_incomplete,
 .report-state.needs_investigation,
-.report-state.needs_retry { background: var(--warning-bg); color: var(--warning-text); }
+.report-state.needs_retry { background: var(--fl-color-status-warning-bg); color: var(--fl-color-status-warning-text); }
 .report-state.blocked_before_report,
-.report-state.blocked_release { background: var(--danger-bg); color: var(--danger-text); }
+.report-state.blocked_release { background: var(--fl-color-status-danger-bg); color: var(--fl-color-status-danger-text); }
 .decision-metrics { display: grid; gap: 10px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.decision-metric { background: var(--app-bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px; position: relative; }
-.decision-metric span { color: var(--muted); display: block; font-size: 12px; }
+.decision-metric { background: var(--fl-color-bg-default); border: 1px solid var(--fl-color-border-default); border-radius: 12px; padding: 12px; position: relative; }
+.decision-metric span { color: var(--fl-color-text-muted); display: block; font-size: 12px; }
 .decision-metric strong { display: block; font-size: 22px; margin-top: 4px; }
 .confidence-metric { overflow: hidden; padding-left: 24px; }
 .trust-bar {
-  background: var(--panel-raised);
-  border-right: 1px solid var(--border);
+  background: var(--fl-color-bg-inset);
+  border-right: 1px solid var(--fl-color-border-default);
   bottom: 0;
   left: 0;
   position: absolute;
@@ -62,7 +62,7 @@
   width: 10px;
 }
 .trust-bar span {
-  background: linear-gradient(180deg, var(--success-border), var(--link));
+  background: linear-gradient(180deg, var(--fl-color-status-success-border), var(--fl-color-link-default));
   bottom: 0;
   display: block;
   left: 0;
@@ -72,19 +72,19 @@
 }
 .required-evidence-metric strong { margin-bottom: 8px; }
 .required-evidence-progress {
-  background: var(--panel-raised);
-  border: 1px solid var(--border);
+  background: var(--fl-color-bg-inset);
+  border: 1px solid var(--fl-color-border-default);
   border-radius: 999px;
   height: 8px;
   overflow: hidden;
 }
 .required-evidence-progress span {
-  background: var(--success-border);
+  background: var(--fl-color-status-success-border);
   border-radius: inherit;
   display: block;
   height: 100%;
   transition: width 220ms ease;
 }
-.required-evidence-progress.warning span { background: var(--warning-border); }
-.required-evidence-progress.blocked span { background: var(--danger-border-strong); }
+.required-evidence-progress.warning span { background: var(--fl-color-status-warning-border); }
+.required-evidence-progress.blocked span { background: var(--fl-color-status-danger-border-strong); }
 .confidence-loading { align-items: center; display: inline-flex; min-height: 27px; }

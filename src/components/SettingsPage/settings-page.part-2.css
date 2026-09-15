@@ -1,7 +1,7 @@
 
 .summary-label,
 .environment-number {
-  color: var(--muted);
+  color: var(--fl-color-text-muted);
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -55,7 +55,7 @@
   width: 100%;
 }
 
-.environment-access-policy { border: 1px dashed var(--border); border-radius: 14px; display: grid; gap: 10px; margin: 0; padding: 12px; }
+.environment-access-policy { border: 1px dashed var(--fl-color-border-default); border-radius: 14px; display: grid; gap: 10px; margin: 0; padding: 12px; }
 .environment-access-policy legend { font-weight: 800; padding: 0 6px; }
 .environment-access-policy p { margin: 0; }
 
@@ -77,7 +77,7 @@
 }
 
 .environment-run-impact ol {
-  color: var(--muted);
+  color: var(--fl-color-text-muted);
   display: grid;
   gap: 10px;
   margin: 0;

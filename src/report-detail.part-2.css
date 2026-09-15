@@ -1,11 +1,11 @@
 .capture-item small,
 .capture-item em {
-  color: var(--muted);
+  color: var(--fl-color-text-muted);
   font-size: 12px;
   font-style: normal;
 }
 .capture-item a {
-  color: var(--link);
+  color: var(--fl-color-link-default);
   font-size: 13px;
 }
 .timeline-list {
@@ -17,8 +17,8 @@
   padding: 0;
 }
 .timeline-list li {
-  background: var(--panel);
-  border: 1px solid var(--border);
+  background: var(--fl-color-bg-subtle);
+  border: 1px solid var(--fl-color-border-default);
   border-radius: 8px;
   display: grid;
   gap: 4px;
@@ -26,18 +26,18 @@
 }
 .timeline-list span,
 .timeline-list small {
-  color: var(--muted);
+  color: var(--fl-color-text-muted);
   font-size: 12px;
 }
 .timeline-list a {
-  color: var(--link);
+  color: var(--fl-color-link-default);
   font-size: 13px;
 }
 .comparison-card,
 .comparison-summary,
 .comparison-changes li {
-  background: var(--panel);
-  border: 1px solid var(--border);
+  background: var(--fl-color-bg-subtle);
+  border: 1px solid var(--fl-color-border-default);
   border-radius: 8px;
   padding: 10px 12px;
 }
@@ -48,16 +48,16 @@
   margin-bottom: 10px;
 }
 .comparison-card.improved {
-  border-color: var(--success-border);
+  border-color: var(--fl-color-status-success-border);
 }
 .comparison-card.regressed {
-  border-color: var(--danger-border-strong);
+  border-color: var(--fl-color-status-danger-border-strong);
 }
 .comparison-card span,
 .comparison-card small,
 .comparison-changes span,
 .comparison-link-group {
-  color: var(--muted);
+  color: var(--fl-color-text-muted);
   font-size: 12px;
 }
 .comparison-grid {

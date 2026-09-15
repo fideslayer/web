@@ -1,19 +1,19 @@
-.receipt-section { border-top: 1px solid var(--border); padding-top: 12px; }
+.receipt-section { border-top: 1px solid var(--fl-color-border-default); padding-top: 12px; }
 .start-run-button { font-size: 14px; font-weight: 800; width: 100%; }
 .receipt-footnote {
-  color: var(--muted);
+  color: var(--fl-color-text-muted);
   font-size: 12px;
   line-height: 1.45;
   margin: -6px 0 0;
 }
 .run-phases {
-  background: var(--app-bg);
-  border: 1px solid var(--border);
+  background: var(--fl-color-bg-default);
+  border: 1px solid var(--fl-color-border-default);
   border-radius: 12px;
   padding: 12px;
 }
 .run-phases ol {
-  color: var(--muted);
+  color: var(--fl-color-text-muted);
   display: grid;
   gap: 6px;
   margin: 8px 0 0;
@@ -23,5 +23,5 @@
   .run-setup.redesigned { grid-template-columns: minmax(0, 1fr); }
   .receipt-rail { position: static; }
   .setup-stepper { grid-template-columns: minmax(0, 1fr); }
-  .setup-stepper li { border-right: 0; border-bottom: 1px solid var(--border); }
+  .setup-stepper li { border-right: 0; border-bottom: 1px solid var(--fl-color-border-default); }
 }

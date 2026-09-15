@@ -4,7 +4,7 @@
   }
 
   aside {
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--fl-color-border-default);
     border-right: 0;
   }
 
@@ -16,5 +16,5 @@
 
 .empty,
 .muted {
-  color: var(--muted-dim);
+  color: var(--fl-color-text-muted);
 }

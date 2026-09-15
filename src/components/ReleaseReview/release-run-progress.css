@@ -1,6 +1,6 @@
 .grouped-run-progress {
-  background: var(--panel);
-  border: 1px solid var(--border);
+  background: var(--fl-color-bg-subtle);
+  border: 1px solid var(--fl-color-border-default);
   border-radius: 24px;
   box-shadow: var(--shadow);
   display: grid;
@@ -30,7 +30,7 @@
 .progress-metrics div,
 .progress-run-list li {
   background: rgba(15, 23, 42, 0.45);
-  border: 1px solid var(--border);
+  border: 1px solid var(--fl-color-border-default);
   border-radius: 16px;
 }
 .progress-metrics div {
@@ -38,7 +38,7 @@
 }
 .progress-metrics span,
 .progress-run-list p {
-  color: var(--muted);
+  color: var(--fl-color-text-muted);
 }
 .progress-metrics strong {
   display: block;

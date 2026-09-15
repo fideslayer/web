@@ -6,7 +6,7 @@
   padding-inline-start: 16px;
 }
 .auth-hint {
-  color: var(--muted);
+  color: var(--fl-color-text-muted);
   font-size: 12px;
   line-height: 1.45;
   margin: -1px 0 4px;
@@ -28,7 +28,7 @@
 }
 .auth-link-button {
   background: transparent;
-  color: var(--link);
+  color: var(--fl-color-link-default);
   font-size: 12px;
   padding: 4px 0;
 }
@@ -37,14 +37,14 @@
   text-decoration: underline;
 }
 .auth-link-button:focus-visible {
-  outline: 0.125rem solid var(--link);
+  outline: 0.125rem solid var(--fl-color-link-default);
   outline-offset: 0.125rem;
 }
 .auth-status {
-  background: var(--active-bg);
-  border: 1px solid var(--border);
+  background: var(--fl-color-bg-inset);
+  border: 1px solid var(--fl-color-border-default);
   border-radius: 8px;
-  color: var(--status-neutral-text);
+  color: var(--fl-color-status-neutral-text);
   font-size: 12px;
   line-height: 1.45;
   margin: 4px 0 0;
@@ -61,7 +61,7 @@
   }
   aside {
     border-inline-end: 0;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--fl-color-border-default);
   }
   .top-navbar {
     align-items: flex-start;

@@ -6,10 +6,10 @@
 }
 .setup-help-trigger {
   align-items: center;
-  background: var(--control-bg);
-  border: 1px solid var(--border);
+  background: var(--fl-color-bg-inset);
+  border: 1px solid var(--fl-color-border-default);
   border-radius: 999px;
-  color: var(--link);
+  color: var(--fl-color-link-default);
   cursor: help;
   display: inline-flex;
   font-size: 11px;
@@ -22,15 +22,15 @@
 }
 .setup-help-trigger svg { display: block; }
 .setup-help-trigger:focus-visible {
-  outline: 2px solid var(--link);
+  outline: 2px solid var(--fl-color-link-default);
   outline-offset: 2px;
 }
 .setup-help-tooltip {
-  background: var(--panel);
-  border: 1px solid var(--border);
+  background: var(--fl-color-bg-subtle);
+  border: 1px solid var(--fl-color-border-default);
   border-radius: 10px;
   box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
-  color: var(--text);
+  color: var(--fl-color-text-default);
   font-size: 12px;
   font-weight: 500;
   line-height: 1.45;

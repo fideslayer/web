@@ -5,8 +5,8 @@
   min-width: 0;
 }
 .settings-card {
-  background: var(--panel);
-  border: 1px solid var(--border);
+  background: var(--fl-color-bg-subtle);
+  border: 1px solid var(--fl-color-border-default);
   border-radius: 16px;
   display: grid;
   gap: 18px;
@@ -28,7 +28,7 @@
 }
 .settings-toggle-card {
   align-items: center;
-  border: 1px solid var(--border);
+  border: 1px solid var(--fl-color-border-default);
   border-radius: 14px;
   display: flex;
   gap: 14px;
@@ -41,7 +41,7 @@
 }
 
 .settings-toggle-card small {
-  color: var(--muted);
+  color: var(--fl-color-text-muted);
 }
 
 .settings-toggle-card input {

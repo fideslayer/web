@@ -1,11 +1,11 @@
 .decision-metrics { display: grid; gap: 10px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.decision-metric { background: var(--app-bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px; position: relative; }
-.decision-metric span { color: var(--muted); display: block; font-size: 12px; }
+.decision-metric { background: var(--fl-color-bg-default); border: 1px solid var(--fl-color-border-default); border-radius: 12px; padding: 12px; position: relative; }
+.decision-metric span { color: var(--fl-color-text-muted); display: block; font-size: 12px; }
 .decision-metric strong { display: block; font-size: 22px; margin-top: 4px; }
 .confidence-metric { overflow: hidden; padding-left: 24px; }
 .trust-bar {
-  background: var(--panel-raised);
-  border-right: 1px solid var(--border);
+  background: var(--fl-color-bg-inset);
+  border-right: 1px solid var(--fl-color-border-default);
   bottom: 0;
   left: 0;
   position: absolute;
@@ -13,7 +13,7 @@
   width: 10px;
 }
 .trust-bar span {
-  background: linear-gradient(180deg, var(--success-border), var(--link));
+  background: linear-gradient(180deg, var(--fl-color-status-success-border), var(--fl-color-link-default));
   bottom: 0;
   display: block;
   left: 0;
@@ -23,26 +23,26 @@
 }
 .required-evidence-metric strong { margin-bottom: 8px; }
 .required-evidence-progress {
-  background: var(--panel-raised);
-  border: 1px solid var(--border);
+  background: var(--fl-color-bg-inset);
+  border: 1px solid var(--fl-color-border-default);
   border-radius: 999px;
   height: 8px;
   overflow: hidden;
 }
 .required-evidence-progress span {
-  background: var(--success-border);
+  background: var(--fl-color-status-success-border);
   border-radius: inherit;
   display: block;
   height: 100%;
   transition: width 220ms ease;
 }
-.required-evidence-progress.warning span { background: var(--warning-border); }
-.required-evidence-progress.blocked span { background: var(--danger-border-strong); }
+.required-evidence-progress.warning span { background: var(--fl-color-status-warning-border); }
+.required-evidence-progress.blocked span { background: var(--fl-color-status-danger-border-strong); }
 .confidence-loading { align-items: center; display: inline-flex; min-height: 27px; }
 .confidence-loading span {
   animation: confidence-spin 0.8s linear infinite;
-  border: 3px solid var(--border);
-  border-top-color: var(--link);
+  border: 3px solid var(--fl-color-border-default);
+  border-top-color: var(--fl-color-link-default);
   border-radius: 999px;
   display: inline-block;
   height: 18px;

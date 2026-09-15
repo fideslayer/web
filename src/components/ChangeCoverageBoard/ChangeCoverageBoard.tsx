@@ -57,7 +57,9 @@ export function ChangeCoverageBoard({
           <Title id="change-coverage-empty-title" order={2}>
             {t("ui.coverage.emptyTitle")}
           </Title>
-          <Text c="var(--text)">{t("ui.coverage.emptyDescription")}</Text>
+          <Text c="var(--fl-color-text-default)">
+            {t("ui.coverage.emptyDescription")}
+          </Text>
           {emptyAction}
         </Stack>
       </Paper>
@@ -72,7 +74,12 @@ export function ChangeCoverageBoard({
       gap="md"
     >
       <Stack gap={4}>
-        <Text c="var(--text)" fw={700} size="xs" tt="uppercase">
+        <Text
+          c="var(--fl-color-text-default)"
+          fw={700}
+          size="xs"
+          tt="uppercase"
+        >
           {t("ui.coverage.eyebrow")}
         </Text>
         <Title id="change-coverage-title" order={2}>

@@ -11,14 +11,14 @@
 }
 
 .agent-assistant-description {
-  color: var(--muted);
+  color: var(--fl-color-text-muted);
   margin: 0 0 12px;
   max-width: 720px;
 }
 
 .agent-assistant-chat {
   min-height: 520px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--fl-color-border-default);
   border-radius: 14px;
   overflow: hidden;
   background: var(--surface);
@@ -32,14 +32,18 @@
 .agent-sidebar {
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--panel) 92%, var(--primary) 8%),
-    var(--panel)
+    color-mix(
+      in srgb,
+      var(--fl-color-bg-subtle) 92%,
+      var(--fl-color-action-primary-default) 8%
+    ),
+    var(--fl-color-bg-subtle)
   );
   padding: 18px;
 }
 
 .agent-story-frame {
-  background: var(--app-bg);
+  background: var(--fl-color-bg-default);
   min-height: 700px;
   padding: 18px;
   width: 320px;
@@ -69,21 +73,25 @@
 }
 
 .agent-screenshot-message-user {
-  background: color-mix(in srgb, var(--primary) 22%, var(--surface));
+  background: color-mix(
+    in srgb,
+    var(--fl-color-action-primary-default) 22%,
+    var(--surface)
+  );
   justify-self: end;
 }
 
 .agent-screenshot-message-agent {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  color: var(--muted);
+  background: var(--fl-color-bg-subtle);
+  border: 1px solid var(--fl-color-border-default);
+  color: var(--fl-color-text-muted);
 }
 
 .agent-screenshot-composer {
   align-items: center;
-  border: 1px solid var(--border);
+  border: 1px solid var(--fl-color-border-default);
   border-radius: 10px;
-  color: var(--muted);
+  color: var(--fl-color-text-muted);
   display: flex;
   font-size: 12px;
   gap: 8px;

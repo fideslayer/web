@@ -3,15 +3,15 @@
 .agent-outcomes li,
 .merge-notes li,
 .diagnostic-refs li {
-  background: var(--panel);
-  border: 1px solid var(--border);
+  background: var(--fl-color-bg-subtle);
+  border: 1px solid var(--fl-color-border-default);
   border-radius: 8px;
   padding: 10px 12px;
 }
 .agent-report-review-summary {
   align-items: center;
-  background: var(--panel);
-  border: 1px solid var(--success-border);
+  background: var(--fl-color-bg-subtle);
+  border: 1px solid var(--fl-color-status-success-border);
   border-radius: 8px;
   display: flex;
   flex-wrap: wrap;
@@ -22,7 +22,7 @@
 }
 .agent-report-review-summary span,
 .agent-report-review-summary small {
-  color: var(--muted);
+  color: var(--fl-color-text-muted);
   font-size: 12px;
 }
 .parallel-review {
@@ -32,14 +32,14 @@
   max-width: 760px;
 }
 .parallel-review.pass {
-  border-color: var(--success-border);
+  border-color: var(--fl-color-status-success-border);
 }
 .parallel-review.blocked {
-  border-color: var(--danger-border-strong);
+  border-color: var(--fl-color-status-danger-border-strong);
 }
 .parallel-review.degraded,
 .parallel-review.needs_human_review {
-  border-color: var(--warning-border);
+  border-color: var(--fl-color-status-warning-border);
 }
 .adapter-status {
   display: grid;
@@ -48,13 +48,13 @@
   max-width: 760px;
 }
 .adapter-status.available {
-  border-color: var(--success-border);
+  border-color: var(--fl-color-status-success-border);
 }
 .adapter-status.degraded {
-  border-color: var(--warning-border);
+  border-color: var(--fl-color-status-warning-border);
 }
 .adapter-status.unavailable {
-  border-color: var(--danger-border-strong);
+  border-color: var(--fl-color-status-danger-border-strong);
 }
 .adapter-status.not_applicable {
   border-color: var(--border-strong);
@@ -67,7 +67,7 @@
   row-gap: 6px;
 }
 .adapter-status-grid dt {
-  color: var(--muted);
+  color: var(--fl-color-text-muted);
 }
 .adapter-status-grid dd {
   margin: 0;
@@ -79,6 +79,6 @@
 .agent-outcomes small,
 .merge-notes li,
 .diagnostic-refs li {
-  color: var(--muted);
+  color: var(--fl-color-text-muted);
   font-size: 12px;
 }

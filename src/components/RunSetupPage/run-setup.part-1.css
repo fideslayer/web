@@ -6,8 +6,8 @@
   min-width: 0;
 }
 .setup-stepper {
-  background: var(--panel);
-  border: 1px solid var(--border);
+  background: var(--fl-color-bg-subtle);
+  border: 1px solid var(--fl-color-border-default);
   border-radius: 14px;
   display: grid;
   grid-column: 1 / -1;
@@ -19,8 +19,8 @@
   padding: 0;
 }
 .setup-stepper li {
-  border-right: 1px solid var(--border);
-  color: var(--muted);
+  border-right: 1px solid var(--fl-color-border-default);
+  color: var(--fl-color-text-muted);
   min-height: 76px;
   min-width: 0;
 }
@@ -54,24 +54,24 @@
   place-items: center;
   width: 26px;
 }
-.setup-stepper .done { color: var(--success-text); }
+.setup-stepper .done { color: var(--fl-color-status-success-text); }
 .setup-stepper .done span,
-.receipt-checklist .ready span { background: var(--success-bg); color: var(--success-text); }
-.setup-stepper .active { background: var(--active-bg); color: var(--link); }
-.setup-stepper .active span { background: var(--primary); color: var(--on-primary); }
+.receipt-checklist .ready span { background: var(--fl-color-status-success-bg); color: var(--fl-color-status-success-text); }
+.setup-stepper .active { background: var(--fl-color-bg-inset); color: var(--fl-color-link-default); }
+.setup-stepper .active span { background: var(--fl-color-action-primary-default); color: var(--fl-color-text-on-primary); }
 .setup-wizard-panel, .setup-flow .setup-card {
   border-radius: 14px;
 }
 .setup-wizard-panel {
-  background: var(--panel);
-  border: 1px solid var(--border);
+  background: var(--fl-color-bg-subtle);
+  border: 1px solid var(--fl-color-border-default);
   display: grid;
   gap: 16px;
   min-width: 0;
   padding: 18px;
 }
 .wizard-header {
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--fl-color-border-default);
   display: grid;
   gap: 6px;
   padding-bottom: 14px;
@@ -79,7 +79,7 @@
 .wizard-header h2, .wizard-header p { margin: 0; }
 .setup-flow .setup-card h2 { font-size: 20px; letter-spacing: -0.02em; }
 .wizard-controls {
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--fl-color-border-default);
   display: flex;
   gap: 10px;
   justify-content: space-between;

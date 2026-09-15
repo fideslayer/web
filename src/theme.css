@@ -1,36 +1,5 @@
-/* Web aliases follow the semantic palette in design-system/build/css/themes.css. */
 :root {
   color-scheme: dark;
-  --app-bg: var(--fl-color-bg-default);
-  --panel: var(--fl-color-bg-subtle);
-  --panel-raised: var(--fl-color-bg-inset);
-  --text: var(--fl-color-text-default);
-  --muted: var(--fl-color-text-muted);
-  --muted-dim: var(--fl-color-text-muted);
-  --border: var(--fl-color-border-default);
-  --control-bg: var(--fl-color-bg-inset);
-  --hover-bg: var(--fl-color-bg-subtle);
-  --active-bg: var(--fl-color-bg-inset);
-  --primary: var(--fl-color-action-primary-default);
-  --primary-hover: var(--fl-color-action-primary-hover);
-  --on-primary: var(--fl-color-text-on-primary);
-  --link: var(--fl-color-link-default);
-  --running-bg: var(--fl-color-status-running-bg);
-  --initializing-bg: var(--fl-color-status-initializing-bg);
-  --initializing-text: var(--fl-color-status-initializing-text);
-  --success-bg: var(--fl-color-status-success-bg);
-  --success-text: var(--fl-color-status-success-text);
-  --success-border: var(--fl-color-status-success-border);
-  --warning-bg: var(--fl-color-status-warning-bg);
-  --warning-text: var(--fl-color-status-warning-text);
-  --warning-border: var(--fl-color-status-warning-border);
-  --danger-bg: var(--fl-color-status-danger-bg);
-  --danger-panel: var(--fl-color-status-danger-panel);
-  --danger-text: var(--fl-color-status-danger-text);
-  --danger-soft-text: var(--fl-color-status-danger-text-soft);
-  --danger-border: var(--fl-color-status-danger-border);
-  --danger-border-strong: var(--fl-color-status-danger-border-strong);
-  --status-neutral-text: var(--fl-color-status-neutral-text);
 }
 :root[data-theme="light"] {
   color-scheme: light;

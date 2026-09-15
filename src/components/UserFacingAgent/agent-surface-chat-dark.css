@@ -34,11 +34,12 @@
 }
 
 .user-facing-agent-chat [data-testid="copilot-send-button"] {
-  background: var(--primary) !important;
+  background: var(--fl-color-action-primary-default) !important;
   border: 0 !important;
   border-radius: 10px !important;
-  box-shadow: 0 5px 12px color-mix(in srgb, var(--primary) 24%, transparent);
-  color: var(--on-primary) !important;
+  box-shadow: 0 5px 12px
+    color-mix(in srgb, var(--fl-color-action-primary-default) 24%, transparent);
+  color: var(--fl-color-text-on-primary) !important;
   transition:
     background-color 160ms ease,
     box-shadow 160ms ease,
@@ -47,8 +48,9 @@
 
 .user-facing-agent-chat
   [data-testid="copilot-send-button"]:hover:not(:disabled) {
-  background: var(--primary-hover) !important;
-  box-shadow: 0 7px 16px color-mix(in srgb, var(--primary) 30%, transparent);
+  background: var(--fl-color-action-primary-hover) !important;
+  box-shadow: 0 7px 16px
+    color-mix(in srgb, var(--fl-color-action-primary-default) 30%, transparent);
   transform: translateY(-1px);
 }
 
@@ -61,9 +63,14 @@
   background: color-mix(
     in srgb,
     var(--surface) 94%,
-    var(--primary) 6%
+    var(--fl-color-action-primary-default) 6%
   ) !important;
-  border: 1px solid color-mix(in srgb, var(--border) 82%, var(--primary) 18%) !important;
+  border: 1px solid
+    color-mix(
+      in srgb,
+      var(--fl-color-border-default) 82%,
+      var(--fl-color-action-primary-default) 18%
+    ) !important;
   border-radius: 16px !important;
   box-shadow: 0 10px 24px color-mix(in srgb, var(--shadow) 48%, transparent) !important;
   transition:
@@ -74,15 +81,20 @@
 .user-facing-agent-chat [data-testid="copilot-chat-input"]:focus-within {
   border-color: color-mix(
     in srgb,
-    var(--primary) 68%,
-    var(--border)
+    var(--fl-color-action-primary-default) 68%,
+    var(--fl-color-border-default)
   ) !important;
   box-shadow:
-    0 0 0 3px color-mix(in srgb, var(--primary) 14%, transparent),
+    0 0 0 3px
+      color-mix(
+        in srgb,
+        var(--fl-color-action-primary-default) 14%,
+        transparent
+      ),
     0 10px 24px color-mix(in srgb, var(--shadow) 52%, transparent) !important;
 }
 
 .user-facing-agent-chat [data-testid="copilot-assistant-message"] {
-  background: var(--panel) !important;
-  color: var(--text);
+  background: var(--fl-color-bg-subtle) !important;
+  color: var(--fl-color-text-default);
 }

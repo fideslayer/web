@@ -1,6 +1,6 @@
 
 .confidence-speedometer-callout span {
-  color: var(--muted);
+  color: var(--fl-color-text-muted);
   font-size: 13px;
   margin-top: 4px;
 }

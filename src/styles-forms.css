@@ -5,8 +5,8 @@ form {
 }
 input,
 textarea {
-  background: var(--app-bg);
-  border: 1px solid var(--control-bg);
+  background: var(--fl-color-bg-default);
+  border: 1px solid var(--fl-color-bg-inset);
   border-radius: 6px;
   color: inherit;
   padding: 8px 10px;
@@ -20,8 +20,8 @@ button {
   font: inherit;
   font-size: 13px;
   cursor: pointer;
-  background: var(--primary);
-  color: var(--on-primary);
+  background: var(--fl-color-action-primary-default);
+  color: var(--fl-color-text-on-primary);
 }
 button:disabled {
   opacity: 0.5;

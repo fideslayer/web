@@ -12,10 +12,10 @@
   margin-bottom: 2px;
 }
 .run-item:hover {
-  background: var(--hover-bg);
+  background: var(--fl-color-bg-subtle);
 }
 .run-item.active {
-  background: var(--active-bg);
+  background: var(--fl-color-bg-inset);
 }
 .run-item.archived {
   opacity: 0.65;
@@ -31,32 +31,32 @@
   border-radius: 999px;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  background: var(--control-bg);
+  background: var(--fl-color-bg-inset);
 }
 .status.big {
   font-size: 13px;
   padding: 4px 12px;
 }
 .status.running {
-  background: var(--running-bg);
-  color: var(--link);
+  background: var(--fl-color-status-running-bg);
+  color: var(--fl-color-link-default);
 }
 .status.initializing {
-  background: var(--initializing-bg);
-  color: var(--initializing-text);
+  background: var(--fl-color-status-initializing-bg);
+  color: var(--fl-color-status-initializing-text);
 }
 .status.done {
-  background: var(--success-bg);
-  color: var(--success-text);
+  background: var(--fl-color-status-success-bg);
+  color: var(--fl-color-status-success-text);
 }
 .status.blocked,
 .status.failed {
-  background: var(--danger-bg);
-  color: var(--danger-text);
+  background: var(--fl-color-status-danger-bg);
+  color: var(--fl-color-status-danger-text);
 }
 .status.stopped {
-  background: var(--warning-bg);
-  color: var(--warning-text);
+  background: var(--fl-color-status-warning-bg);
+  color: var(--fl-color-status-warning-text);
 }
 .decision {
   font-size: 11px;
@@ -65,36 +65,36 @@
   text-transform: uppercase;
 }
 .decision.pass {
-  background: var(--success-bg);
-  color: var(--success-text);
+  background: var(--fl-color-status-success-bg);
+  color: var(--fl-color-status-success-text);
 }
 .decision.exception {
-  background: var(--warning-bg);
-  color: var(--warning-text);
+  background: var(--fl-color-status-warning-bg);
+  color: var(--fl-color-status-warning-text);
 }
 .decision.block {
-  background: var(--danger-bg);
-  color: var(--danger-text);
+  background: var(--fl-color-status-danger-bg);
+  color: var(--fl-color-status-danger-text);
 }
 .decision.failed {
-  background: var(--danger-bg);
-  color: var(--danger-text);
+  background: var(--fl-color-status-danger-bg);
+  color: var(--fl-color-status-danger-text);
 }
 .archive-badge {
-  color: var(--muted);
+  color: var(--fl-color-text-muted);
   font-size: 11px;
   margin-inline-start: auto;
   text-transform: uppercase;
 }
 .confidence {
-  color: var(--muted);
+  color: var(--fl-color-text-muted);
   font-size: 14px;
 }
 .confidence strong {
-  color: var(--text);
+  color: var(--fl-color-text-default);
   font-size: 16px;
 }
 .bucket {
   font-size: 12px;
-  color: var(--danger-text);
+  color: var(--fl-color-status-danger-text);
 }

@@ -1,8 +1,8 @@
 
 .confidence-speedometer-callout {
   align-items: center;
-  background: linear-gradient(135deg, var(--success-bg), var(--panel));
-  border-color: var(--success-border);
+  background: linear-gradient(135deg, var(--fl-color-status-success-bg), var(--fl-color-bg-subtle));
+  border-color: var(--fl-color-status-success-border);
   display: flex;
   gap: 14px;
   justify-content: space-between;
@@ -14,12 +14,12 @@
 }
 
 .confidence-speedometer-callout strong {
-  color: var(--success-text);
+  color: var(--fl-color-status-success-text);
   font-size: 18px;
 }
 
 .confidence-speedometer-callout span {
-  color: var(--muted);
+  color: var(--fl-color-text-muted);
   font-size: 13px;
   margin-top: 4px;
 }

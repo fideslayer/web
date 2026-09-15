@@ -7,8 +7,8 @@
   padding: 0;
 }
 .timeline-list li {
-  background: var(--panel);
-  border: 1px solid var(--border);
+  background: var(--fl-color-bg-subtle);
+  border: 1px solid var(--fl-color-border-default);
   border-radius: 8px;
   display: grid;
   gap: 4px;
@@ -16,10 +16,10 @@
 }
 .timeline-list span,
 .timeline-list small {
-  color: var(--muted);
+  color: var(--fl-color-text-muted);
   font-size: 12px;
 }
 .timeline-list a {
-  color: var(--link);
+  color: var(--fl-color-link-default);
   font-size: 13px;
 }

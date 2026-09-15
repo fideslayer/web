@@ -17,8 +17,8 @@
 }
 .top-navbar {
   align-items: center;
-  background: var(--app-bg);
-  border-bottom: 0.0625rem solid var(--border);
+  background: var(--fl-color-bg-default);
+  border-bottom: 0.0625rem solid var(--fl-color-border-default);
   display: flex;
   gap: 1rem;
   grid-area: navbar;
@@ -30,7 +30,7 @@
   z-index: 10;
 }
 .top-navbar > .brand-link {
-  color: var(--text);
+  color: var(--fl-color-text-default);
   flex: 0 0 auto;
   text-decoration: none;
 }
@@ -63,7 +63,7 @@
   white-space: nowrap;
 }
 .navbar-context {
-  color: var(--muted);
+  color: var(--fl-color-text-muted);
   display: flex;
   flex-wrap: wrap;
   font-size: 0.75rem;
@@ -71,7 +71,7 @@
   min-width: 0;
 }
 .navbar-context strong {
-  color: var(--text);
+  color: var(--fl-color-text-default);
 }
 .profile-menu {
   justify-self: end;

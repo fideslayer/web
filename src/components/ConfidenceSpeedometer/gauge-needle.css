@@ -1,6 +1,6 @@
 
 .confidence-gauge-needle {
-  background: linear-gradient(180deg, #fff, var(--link));
+  background: linear-gradient(180deg, #fff, var(--fl-color-link-default));
   border-radius: 999px;
   bottom: 106px;
   box-shadow: 0 0 16px rgba(125, 179, 255, 0.55);
@@ -13,8 +13,8 @@
 }
 
 .confidence-gauge-hub {
-  background: var(--panel-raised);
-  border: 7px solid var(--text);
+  background: var(--fl-color-bg-inset);
+  border: 7px solid var(--fl-color-text-default);
   border-radius: 999px;
   bottom: 80px;
   box-shadow: 0 14px 30px rgba(0, 0, 0, 0.42);
@@ -41,7 +41,7 @@
 }
 
 .confidence-gauge-score span {
-  color: var(--success-text);
+  color: var(--fl-color-status-success-text);
   font-size: 12px;
   font-weight: 900;
   letter-spacing: 0.08em;

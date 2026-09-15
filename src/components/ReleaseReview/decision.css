@@ -7,7 +7,7 @@
 .decision-card,
 .release-summary-card {
   background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--border);
+  border: 1px solid var(--fl-color-border-default);
   border-radius: 20px;
   padding: 1rem;
 }
@@ -36,7 +36,7 @@
 .release-summary-card span,
 .coverage-row p,
 .evidence-bundle-card p {
-  color: var(--muted);
+  color: var(--fl-color-text-muted);
 }
 .release-summary-card strong {
   display: block;
