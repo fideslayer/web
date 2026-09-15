@@ -78,9 +78,6 @@ test("System rename persists the System record without rewriting environments", 
   assert.match(state, /renameSystem\.mutate/);
   assert.doesNotMatch(actions, /renameSystem/);
   assert.match(card, /onBlur=\{\(\) => onSystemRename\(group\.systemId/);
-  assert.match(environmentPage, /workspaceIdForRoute\(/);
-  assert.match(
-    environmentPage,
-    /newSystemFlowPath\(workspaceName, workspaceId, systemId\)/,
-  );
+  assert.match(environmentPage, /managementOnly/);
+  assert.doesNotMatch(environmentPage, /newSystemFlowPath/);
 });
