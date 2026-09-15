@@ -1,20 +1,20 @@
 .shots {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 0.75rem;
 }
 .shots a {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 0.25rem;
   color: var(--fl-color-text-muted);
-  font-size: 12px;
+  font-size: 0.75rem;
   text-decoration: none;
 }
 .shots img {
-  width: 260px;
-  border: 1px solid var(--fl-color-border-default);
-  border-radius: 8px;
+  width: 16.25rem;
+  border: 0.0625rem solid var(--fl-color-border-default);
+  border-radius: 0.5rem;
   background: var(--fl-color-text-on-primary);
 }
 .files {
@@ -24,5 +24,5 @@
 }
 .files a {
   color: var(--fl-color-link-default);
-  font-size: 13px;
+  font-size: 0.8125rem;
 }

@@ -1,39 +1,38 @@
-
 .onboarding-page {
   display: grid;
-  gap: 32px;
+  gap: 2rem;
   margin: 0 auto;
-  max-width: 1040px;
-  padding: 24px 0 56px;
+  max-width: 65rem;
+  padding: 1.5rem 0 3.5rem;
 }
 
 .onboarding-header {
   align-items: start;
   display: flex;
-  gap: 24px;
+  gap: 1.5rem;
   justify-content: space-between;
 }
 
 .onboarding-header h1 {
-  font-size: clamp(30px, 5vw, 56px);
+  font-size: clamp(1.875rem, 5vw, 3.5rem);
   letter-spacing: -0.05em;
   line-height: 1.02;
   margin: 0;
-  max-width: 720px;
+  max-width: 45rem;
 }
 
 .onboarding-description {
   color: var(--fl-color-text-muted);
-  font-size: 17px;
+  font-size: 1.0625rem;
   line-height: 1.6;
-  margin: 16px 0 0;
-  max-width: 680px;
+  margin: 1rem 0 0;
+  max-width: 42.5rem;
 }
 
 .onboarding-back-link {
   color: var(--fl-color-text-muted);
   flex: 0 0 auto;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 700;
-  padding-top: 8px;
+  padding-top: 0.5rem;
 }

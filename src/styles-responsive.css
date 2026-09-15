@@ -1,16 +1,16 @@
-@media (max-width: 760px) {
+@media (max-width: 47.5rem) {
   .layout {
     grid-template-columns: 1fr;
   }
 
   aside {
-    border-bottom: 1px solid var(--fl-color-border-default);
+    border-bottom: 0.0625rem solid var(--fl-color-border-default);
     border-right: 0;
   }
 
   main {
     overflow-y: visible;
-    padding: 20px;
+    padding: 1.25rem;
   }
 }
 

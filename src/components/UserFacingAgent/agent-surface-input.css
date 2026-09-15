@@ -3,11 +3,11 @@
 .user-facing-agent-chat [data-testid="copilot-chat-input"] textarea {
   background: transparent !important;
   color: var(--fl-color-text-default) !important;
-  font-size: 13px !important;
+  font-size: 0.8125rem !important;
   line-height: 1.45 !important;
-  max-height: 112px;
-  min-height: 44px !important;
-  padding: 11px 2px !important;
+  max-height: 7rem;
+  min-height: 2.75rem !important;
+  padding: 0.6875rem 0.125rem !important;
   resize: none !important;
   scrollbar-width: thin;
 }

@@ -1,14 +1,13 @@
-
 .confidence-context-card,
 .confidence-speedometer-callout {
   background: var(--fl-color-bg-default);
-  border: 1px solid var(--fl-color-border-default);
-  border-radius: 14px;
-  padding: 14px;
+  border: 0.0625rem solid var(--fl-color-border-default);
+  border-radius: 0.875rem;
+  padding: 0.875rem;
 }
 
 .confidence-context-card h3 {
-  margin: 0 0 10px;
+  margin: 0 0 0.625rem;
 }
 
 .confidence-context-card p {
@@ -19,7 +18,7 @@
 
 .confidence-signal-list {
   display: grid;
-  gap: 8px;
+  gap: 0.5rem;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -28,12 +27,12 @@
 .confidence-signal-list li {
   align-items: center;
   background: var(--fl-color-bg-default);
-  border: 1px solid var(--fl-color-border-default);
-  border-radius: 10px;
+  border: 0.0625rem solid var(--fl-color-border-default);
+  border-radius: 0.625rem;
   display: flex;
-  gap: 12px;
+  gap: 0.75rem;
   justify-content: space-between;
-  padding: 8px;
+  padding: 0.5rem;
 }
 
 .confidence-signal-list strong,
@@ -42,24 +41,24 @@
 }
 
 .confidence-signal-list strong {
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 
 .confidence-signal-list span {
   color: var(--fl-color-text-muted);
-  font-size: 12px;
-  margin-top: 2px;
+  font-size: 0.75rem;
+  margin-top: 0.125rem;
 }
 
 .confidence-signal-list em {
   background: var(--fl-color-bg-inset);
-  border: 1px solid var(--fl-color-border-default);
-  border-radius: 999px;
+  border: 0.0625rem solid var(--fl-color-border-default);
+  border-radius: 62.4375rem;
   color: var(--fl-color-link-default);
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-style: normal;
   font-weight: 850;
-  padding: 4px 8px;
+  padding: 0.25rem 0.5rem;
   white-space: nowrap;
 }
 
@@ -71,10 +70,14 @@
 
 .confidence-speedometer-callout {
   align-items: center;
-  background: linear-gradient(135deg, var(--fl-color-status-success-bg), var(--fl-color-bg-subtle));
+  background: linear-gradient(
+    135deg,
+    var(--fl-color-status-success-bg),
+    var(--fl-color-bg-subtle)
+  );
   border-color: var(--fl-color-status-success-border);
   display: flex;
-  gap: 14px;
+  gap: 0.875rem;
   justify-content: space-between;
 }
 
@@ -85,5 +88,5 @@
 
 .confidence-speedometer-callout strong {
   color: var(--fl-color-status-success-text);
-  font-size: 18px;
+  font-size: 1.125rem;
 }

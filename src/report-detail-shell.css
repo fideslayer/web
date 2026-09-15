@@ -1,7 +1,7 @@
 .fideslayer-hint {
   color: var(--fl-color-status-initializing-text);
-  font-size: 13px;
-  margin: 16px 0;
+  font-size: 0.8125rem;
+  margin: 1rem 0;
 }
 .failure-card .report {
   background: var(--fl-color-status-danger-panel);
@@ -10,12 +10,12 @@
 }
 .report {
   background: var(--fl-color-bg-subtle);
-  border: 1px solid var(--fl-color-border-default);
-  border-radius: 8px;
-  padding: 14px;
+  border: 0.0625rem solid var(--fl-color-border-default);
+  border-radius: 0.5rem;
+  padding: 0.875rem;
   line-height: 1.5;
   white-space: pre-wrap;
-  max-width: 760px;
+  max-width: 47.5rem;
 }
 .report-json {
   overflow-x: auto;
@@ -23,20 +23,20 @@
 .quick-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 0.5rem;
 }
 .quick-links a {
-  border: 1px solid var(--fl-color-bg-inset);
-  border-radius: 999px;
+  border: 0.0625rem solid var(--fl-color-bg-inset);
+  border-radius: 62.4375rem;
   color: var(--fl-color-link-default);
-  font-size: 13px;
-  padding: 8px 12px;
+  font-size: 0.8125rem;
+  padding: 0.5rem 0.75rem;
   text-decoration: none;
 }
 .quick-links .pending-link {
   color: var(--fl-color-text-muted);
-  font-size: 13px;
-  padding: 8px 0;
+  font-size: 0.8125rem;
+  padding: 0.5rem 0;
 }
 .quick-links a:hover {
   background: var(--fl-color-bg-subtle);

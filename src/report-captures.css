@@ -1,9 +1,9 @@
 .capture-state {
-  border-radius: 8px;
-  font-size: 13px;
-  margin: 0 0 8px;
-  max-width: 760px;
-  padding: 10px 12px;
+  border-radius: 0.5rem;
+  font-size: 0.8125rem;
+  margin: 0 0 0.5rem;
+  max-width: 47.5rem;
+  padding: 0.625rem 0.75rem;
 }
 .capture-state.ready {
   background: var(--fl-color-status-success-bg);
@@ -15,21 +15,21 @@
 }
 .capture-list {
   display: grid;
-  gap: 8px;
+  gap: 0.5rem;
   list-style: none;
   margin: 0;
-  max-width: 760px;
+  max-width: 47.5rem;
   padding: 0;
 }
 .capture-item {
   align-items: center;
   background: var(--fl-color-bg-subtle);
-  border: 1px solid var(--fl-color-border-default);
-  border-radius: 8px;
+  border: 0.0625rem solid var(--fl-color-border-default);
+  border-radius: 0.5rem;
   display: flex;
-  gap: 12px;
+  gap: 0.75rem;
   justify-content: space-between;
-  padding: 10px 12px;
+  padding: 0.625rem 0.75rem;
 }
 .capture-item.ready {
   border-color: var(--fl-color-status-success-border);
@@ -44,10 +44,10 @@
 .capture-item small,
 .capture-item em {
   color: var(--fl-color-text-muted);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-style: normal;
 }
 .capture-item a {
   color: var(--fl-color-link-default);
-  font-size: 13px;
+  font-size: 0.8125rem;
 }

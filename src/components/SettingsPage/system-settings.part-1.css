@@ -1,42 +1,44 @@
 .system-card {
   background: rgba(15, 23, 42, 0.18);
-  border: 1px solid var(--fl-color-border-default);
-  border-radius: 18px;
+  border: 0.0625rem solid var(--fl-color-border-default);
+  border-radius: 1.125rem;
   display: grid;
-  gap: 12px;
-  padding: 12px;
+  gap: 0.75rem;
+  padding: 0.75rem;
 }
 
 .system-card-header {
   align-items: start;
   display: flex;
-  gap: 12px;
+  gap: 0.75rem;
   justify-content: space-between;
-  padding: 4px 2px;
+  padding: 0.25rem 0.125rem;
 }
 
 .system-card-header strong {
-  font-size: 22px;
+  font-size: 1.375rem;
 }
 
 .environment-settings article {
   background: rgba(15, 23, 42, 0.22);
-  border: 1px solid var(--fl-color-border-default);
-  border-radius: 16px;
+  border: 0.0625rem solid var(--fl-color-border-default);
+  border-radius: 1rem;
   display: grid;
-  gap: 12px;
+  gap: 0.75rem;
   grid-template-columns: minmax(0, 1fr);
-  padding: 14px;
+  padding: 0.875rem;
 }
 
 .environment-settings article.selected {
   border-color: rgba(96, 165, 250, 0.8);
-  box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.15), 0 18px 60px rgba(37, 99, 235, 0.10);
+  box-shadow:
+    0 0 0 0.0625rem rgba(96, 165, 250, 0.15),
+    0 1.125rem 3.75rem rgba(37, 99, 235, 0.1);
 }
 
 .system-environment-list {
   display: grid;
-  gap: 12px;
+  gap: 0.75rem;
 }
 
 .system-metadata-field {
@@ -46,13 +48,13 @@
 
 .environment-row-header strong {
   display: block;
-  font-size: 18px;
-  margin-top: 4px;
+  font-size: 1.125rem;
+  margin-top: 0.25rem;
 }
 
 .environment-settings label {
   display: grid;
-  gap: 6px;
+  gap: 0.375rem;
   grid-template-columns: minmax(0, 1fr);
 }
 
@@ -60,13 +62,13 @@
 .selected-environment-receipt,
 .system-access-summary {
   background: rgba(148, 163, 184, 0.08);
-  border: 1px solid var(--fl-color-border-default);
-  border-radius: 12px;
+  border: 0.0625rem solid var(--fl-color-border-default);
+  border-radius: 0.75rem;
   display: grid;
-  gap: 6px;
+  gap: 0.375rem;
   grid-template-columns: minmax(0, 1fr);
   min-width: 0;
-  padding: 12px;
+  padding: 0.75rem;
 }
 
 .environment-prompt-preview > *,
@@ -78,11 +80,11 @@
 
 .environment-prompt-preview span {
   color: var(--fl-color-text-muted);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 800;
   text-transform: uppercase;
 }
 
 .system-access-summary {
-  gap: 8px;
+  gap: 0.5rem;
 }
