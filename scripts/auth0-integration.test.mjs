@@ -126,3 +126,34 @@ test("explicit dev preview mode can render the product without Auth0 config", as
   assert.match(app, /devAuthBypassEnabled/);
   assert.match(app, /<RouterProvider router=\{router\}/);
 });
+
+test("the assistant token requests both read and write scopes", async () => {
+  const authenticatedRoute = await source("src/auth/AuthenticatedRoute.tsx");
+  const assistantAccessToken = await source(
+    "src/auth/use-assistant-access-token.ts",
+  );
+  const assistantAuthorization = await source(
+    "src/auth/use-assistant-authorization.ts",
+  );
+  const config = await source("src/auth/authConfig.ts");
+
+  assert.match(
+    config,
+    /assistantAuthorizationScope = ["']fideslayer:read fideslayer:write["']/,
+  );
+  assert.match(
+    authenticatedRoute,
+    /useAssistantAccessToken\(\s*isAuthenticated,\s*getAccessTokenSilently,\s*auth0Config\?\.agentMcpAudience,/,
+    "the initial and refreshed assistant token call must go through the shared read+write scope hook",
+  );
+  assert.match(
+    assistantAccessToken,
+    /useRefreshingAccessToken\(\s*enabled,\s*getAccessTokenSilently,\s*audience,\s*assistantAuthorizationScope,/,
+    "the assistant token hook must request the shared read+write scope",
+  );
+  assert.match(
+    assistantAuthorization,
+    /scope: `\$\{auth0AuthorizationScope\} \$\{assistantAuthorizationScope\}`/,
+    "the Auth0 consent/reconnect redirect must request the shared read+write scope",
+  );
+});
