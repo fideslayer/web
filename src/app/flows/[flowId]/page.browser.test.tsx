@@ -117,7 +117,11 @@ test("handles a nullable source defensively without inventing a diagram", async 
 });
 
 test("keeps loading state without a diagram", async () => {
-  vi.mocked(api.getFlow).mockReturnValue(new Promise(() => {}));
+  vi.mocked(api.getFlow).mockReturnValue(
+    new Promise(() => {
+      // Keep the request pending to exercise the loading resource state.
+    }),
+  );
   renderFlow();
   await expect.element(page.getByText("Loading flow…")).toBeVisible();
   expect(container?.querySelector(".mermaid-flowchart")).toBeNull();
