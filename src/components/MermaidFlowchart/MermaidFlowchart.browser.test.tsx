@@ -12,6 +12,45 @@ afterEach(() => {
   container?.remove();
 });
 
+test.each(["flowchart TD", "graph TB", "flowchart BT", "graph RL"])(
+  "renders %s source left-to-right without modifying its labels",
+  async (declaration) => {
+    container = document.createElement("div");
+    document.body.append(container);
+    root = createRoot(container);
+    root.render(
+      <MantineProvider>
+        <I18nProvider initialLocale="en">
+          <MermaidFlowchart
+            source={`${declaration}\n start[TD label] --> done[RL label]`}
+          />
+        </I18nProvider>
+      </MantineProvider>,
+    );
+    await expect
+      .poll(
+        () => {
+          const first = container
+            ?.querySelector('[id*="-start-"]')
+            ?.getBoundingClientRect();
+          const last = container
+            ?.querySelector('[id*="-done-"]')
+            ?.getBoundingClientRect();
+          return Boolean(
+            first &&
+            last &&
+            last.left > first.right &&
+            Math.abs(first.top - last.top) < 1,
+          );
+        },
+        { timeout: 15_000 },
+      )
+      .toBe(true);
+    expect(container.querySelector("svg")?.textContent).toContain("TD label");
+    expect(container.querySelector("svg")?.textContent).toContain("RL label");
+  },
+);
+
 test("re-renders saved SVG labels when the application theme changes", async () => {
   container = document.createElement("div");
   document.body.append(container);
