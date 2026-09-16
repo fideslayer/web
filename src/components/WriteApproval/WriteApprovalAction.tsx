@@ -16,7 +16,13 @@ export function WriteApprovalAction({
   const { t } = useTranslation();
   return (
     <Stack gap="xs">
-      <Text fw={600} style={{ overflowWrap: "anywhere" }}>
+      <Text
+        fw={600}
+        pos="sticky"
+        top={0}
+        bg="var(--fl-color-bg-subtle)"
+        style={{ overflowWrap: "anywhere", zIndex: 1 }}
+      >
         {action.name}
       </Text>
       {action.description && <Text size="sm">{action.description}</Text>}

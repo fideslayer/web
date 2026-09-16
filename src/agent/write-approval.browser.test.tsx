@@ -41,6 +41,31 @@ test("keyboard approval renders resource strings safely and does not optimistica
     .toBeVisible();
 });
 
+test("short approval viewport keeps the command name visible above decision buttons", async () => {
+  const fixture = renderApproval();
+  const approve = page.getByRole("button", { name: "Approve", exact: true });
+  await expect.element(approve).toBeVisible();
+  const card = fixture.container.querySelector<HTMLElement>(
+    "[data-write-approval]",
+  );
+  expect(card).not.toBeNull();
+  const viewport = document.createElement("div");
+  Object.assign(viewport.style, { height: "200px", overflow: "auto" });
+  card!.before(viewport);
+  viewport.append(card!);
+  approve.element().scrollIntoView({ block: "end" });
+  await vi.waitFor(() => {
+    const name = page.getByText("create_system", { exact: true }).element();
+    const bounds = name.getBoundingClientRect();
+    const visible = viewport.getBoundingClientRect();
+    expect(viewport.scrollTop).toBeGreaterThan(0);
+    expect(bounds.top).toBeGreaterThanOrEqual(visible.top);
+    expect(bounds.bottom).toBeLessThanOrEqual(visible.bottom);
+  });
+  viewport.before(card!);
+  viewport.remove();
+});
+
 // Real CopilotKit useInterrupt and HttpAgent serialization; only HTTP is a fixture.
 test.each([
   {
