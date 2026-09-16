@@ -75,7 +75,7 @@ test("nested component screenshots satisfy their top-level component policy", ()
 
 test("startup telemetry wiring does not require irrelevant visual screenshots", () => {
   const result = evaluateScreenshotPolicy([
-    "src/main.tsx",
+    "src/next/ClientProviders.tsx",
     "src/observability.ts",
   ]);
 

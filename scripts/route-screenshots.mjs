@@ -1,7 +1,13 @@
 #!/usr/bin/env node
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  writeFileSync,
+  cpSync,
+} from "node:fs";
 import { createServer } from "node:http";
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
@@ -15,15 +21,14 @@ import {
   viewportSizes,
   viewportSuffix,
 } from "./route-screenshot-manifest.mjs";
+import { startMockServer } from "./next-navigation-fixtures.mjs";
 
-import {
-  savedDiagramFlow,
-  waitForFlowDiagram,
-} from "./flow-diagram-screenshot.mjs";
+import { waitForFlowDiagram } from "./flow-diagram-screenshot.mjs";
 
 const scriptPath = fileURLToPath(import.meta.url);
 const webRoot = resolve(dirname(scriptPath), "..");
 const runA11y = process.argv.includes("--a11y");
+const skipBuild = process.argv.includes("--skip-build");
 const maxUnchangedScreenshotPixels = 50;
 
 // `src/theme.ts` defaults to the dark theme and only switches to light when the
@@ -31,352 +36,52 @@ const maxUnchangedScreenshotPixels = 50;
 // baselines stay on the single light theme; the accessibility audit covers both.
 const auditedColorSchemes = runA11y ? ["dark", "light"] : ["light"];
 
-const fixtures = {
-  flows: [
-    {
-      id: "flow-demo",
-      system_id: "demo-system",
-      report_ids: ["report-demo"],
-      name: "Checkout smoke flow",
-      instructions: "Verify the checkout experience is ready for release.",
-      site_url: "https://example.test",
-      goal: "Verify the checkout experience is ready for release.",
-      auth_hint: "Use the demo account.",
-      success_hint: "The confirmation page is visible.",
-      environments: {
-        staging: {
-          initial_prompt:
-            "Open the checkout page and complete a test purchase.",
-          site_url: "https://staging.example.test",
-          system_name: "demo-system",
-        },
-      },
-      created_at: "2026-01-01T10:00:00Z",
-    },
-  ],
-  runs: [
-    {
-      id: "run-demo",
-      flow_id: "flow-demo",
-      status: "done",
-      confidence: 0.92,
-      agent_result: 0.92,
-      agent_summary: "Checkout completed successfully.",
-      report: "The checkout flow passed and the confirmation page was visible.",
-      report_answers: null,
-      blocked_bucket: null,
-      review_decision: "pass",
-      review_note: "Ready for release.",
-      created_at: "2026-01-01T10:05:00Z",
-      finished_at: "2026-01-01T10:06:00Z",
-      reviewed_at: "2026-01-01T10:07:00Z",
-      archived_at: null,
-      environment_key: "staging",
-    },
-    ...Array.from({ length: 10 }, (_, index) => ({
-      id: `run-history-${index + 1}`,
-      flow_id: "flow-demo",
-      status: index === 8 ? "failed" : index === 9 ? "running" : "done",
-      confidence: 0.92,
-      agent_result: 0.92,
-      agent_summary: "Checkout completed successfully.",
-      report: "The checkout flow passed and the confirmation page was visible.",
-      report_answers: null,
-      blocked_bucket: null,
-      review_decision: "pass",
-      review_note: "Ready for release.",
-      created_at: `2026-01-${String(index + 2).padStart(2, "0")}T10:05:00Z`,
-      finished_at: `2026-01-${String(index + 2).padStart(2, "0")}T10:06:00Z`,
-      reviewed_at: `2026-01-${String(index + 2).padStart(2, "0")}T10:07:00Z`,
-      archived_at: null,
-      environment_key: "staging",
-    })),
-  ],
-  validations: [
-    {
-      id: "validation-demo",
-      change_context: { summary: "Checkout release candidate" },
-      environment_key: "staging",
-      flow_ids: ["flow-demo"],
-      run_ids: ["run-demo"],
-      status: "ready",
-      synthesis: {
-        summary: "The release candidate is ready.",
-        run_report_count: 1,
-        flow_count: 1,
-        conclusions: ["Checkout passed."],
-        blockers: [],
-        gaps: [],
-        open_questions: [],
-      },
-      created_at: "2026-01-01T10:05:00Z",
-      updated_at: "2026-01-01T10:07:00Z",
-    },
-  ],
-  workspaceReports: [
-    {
-      id: "report-checkout",
-      workspace_id: "development",
-      name: "Checkout validation",
-      description: "Collect evidence for the payment confirmation journey.",
-      template: { checkout: { question: "Did checkout complete?" } },
-      created_at: "2026-01-01T10:00:00Z",
-      updated_at: "2026-01-01T10:00:00Z",
-    },
-    {
-      id: "report-accessibility",
-      workspace_id: "development",
-      name: "Accessibility review",
-      description: "Review keyboard and screen-reader evidence.",
-      template: {
-        accessibility: { question: "Are critical flows accessible?" },
-      },
-      created_at: "2026-01-01T10:00:00Z",
-      updated_at: "2026-01-01T10:00:00Z",
-    },
-  ],
-  reportVersions: [
-    {
-      created_at: "2026-01-04T10:00:00Z",
-      data: {},
-      entity_id: "report-demo",
-      entity_type: "report",
-      id: "report-demo-version-3",
-      version: 3,
-    },
-    {
-      created_at: "2026-01-03T10:00:00Z",
-      data: {},
-      entity_id: "report-checkout",
-      entity_type: "report",
-      id: "report-checkout-version-2",
-      version: 2,
-    },
-    {
-      created_at: "2026-01-02T10:00:00Z",
-      data: {},
-      entity_id: "report-checkout",
-      entity_type: "report",
-      id: "report-checkout-version-1",
-      version: 1,
-    },
-  ],
-  reports: [
-    {
-      id: "report-demo",
-      system_id: "demo-system",
-      name: "Checkout release report",
-      description: "Summarize checkout validation evidence.",
-      template: { checkout: { question: "Did checkout complete?" } },
-      created_at: "2026-01-01T10:00:00Z",
-      updated_at: "2026-01-01T10:00:00Z",
-    },
-  ],
-  workspaces: [{ id: "development", name: "Development" }],
-  workspaceMemberships: [
-    { user_id: "auth0|owner", role: "owner" },
-    { user_id: "auth0|member", role: "member" },
-  ],
-  systems: [
-    {
-      id: "demo-system",
-      name: "Demo Storefront",
-      workspace_id: "development",
-    },
-  ],
-  environmentSettings: {
-    environments: {
-      staging: {
-        prompt: "Open the checkout page and complete a test purchase.",
-        system_id: "demo-system",
-      },
-    },
-  },
-  tokenAttributeProfile: {
-    requested_capabilities: ["read"],
-    effective_capabilities: ["read"],
-    can_request_write: true,
-    updated_at: "2026-01-01T10:00:00Z",
-  },
+const screenshotEnv = {
+  VITE_DEV_AUTH_BYPASS: "true",
+  VITE_SCREENSHOT_MODE: "true",
+  VITE_AUTH0_DOMAIN: "screenshots.example.test",
+  VITE_AUTH0_CLIENT_ID: "screenshots-client",
+  VITE_AUTH0_AUDIENCE: "screenshots-audience",
 };
 
-async function startMockServer() {
-  const server = createServer((request, response) => {
-    const url = new URL(request.url ?? "/", "http://127.0.0.1");
-    const path = url.pathname.replace("/api/v1", "");
-    let body = {};
-    if (
-      url.pathname.endsWith("/info") &&
-      url.pathname.includes("/api/copilotkit")
-    )
-      body = {
-        agents: {
-          default: { description: "Screenshot agent", capabilities: {} },
-        },
-        version: "screenshots",
-        mode: "sse",
-      };
-    else if (path === "/flows") body = fixtures.flows;
-    else if (path === "/flows/flow-demo") body = fixtures.flows[0];
-    else if (path === `/flows/${savedDiagramFlow.id}`) body = savedDiagramFlow;
-    else if (path === "/reports") body = fixtures.reports;
-    else if (path === "/runs") body = fixtures.runs;
-    else if (path === "/workspaces") body = fixtures.workspaces;
-    else if (path.match(/^\/workspaces\/[^/]+\/memberships$/))
-      body = fixtures.workspaceMemberships;
-    else if (path.match(/^\/reports\/[^/]+\/versions$/))
-      body = fixtures.reportVersions.filter(
-        (version) => version.entity_id === path.split("/")[2],
-      );
-    else if (path.match(/^\/workspaces\/[^/]+\/reports\/[^/]+$/))
-      body =
-        fixtures.workspaceReports.find(
-          (report) => report.id === path.split("/").at(-1),
-        ) ?? {};
-    else if (path.match(/^\/workspaces\/[^/]+\/reports$/))
-      body = fixtures.workspaceReports;
-    else if (path === "/validations") body = fixtures.validations;
-    else if (path === "/systems/demo-system") body = fixtures.systems[0];
-    else if (path === "/systems") body = fixtures.systems;
-    else if (path === "/settings/environments")
-      body = fixtures.environmentSettings;
-    else if (path === "/token-attribute-profile")
-      body = fixtures.tokenAttributeProfile;
-    else if (path.match(/^\/systems\/[^/]+\/members$/)) body = [];
-    else if (path === "/runs/run-demo/evidence") body = evidenceFixture();
-    else if (url.pathname.startsWith("/api/copilotkit"))
-      body = { threadId: "screenshots" };
-    response.writeHead(200, { "content-type": "application/json" });
-    response.end(JSON.stringify(body));
-  });
-  await new Promise((resolveListen, rejectListen) => {
-    server.once("error", rejectListen);
-    server.listen(0, "127.0.0.1", () => {
-      server.removeListener("error", rejectListen);
-      resolveListen();
-    });
-  });
-  const address = server.address();
-  if (address === null || typeof address === "string")
-    throw new Error("Mock server did not expose a port");
-  return { server, port: address.port };
-}
-
-function evidenceFixture() {
-  return {
-    run: fixtures.runs[0],
-    logs: [],
-    artifacts: [],
-    artifact_summary: [],
-    artifact_manifest: [],
-    artifact_status: "ready",
-    run_timeline: [],
-    run_progress: [],
-    trace: {
-      trace_status: "unavailable",
-      trace_status_reason: null,
-      remote_trace_export_status: "unavailable",
-      remote_trace_export_status_reason: null,
-      trace_correlation_status: "degraded",
-      trace_correlation_status_reason: null,
-      trace_id: null,
-      traceparent: null,
-      harness_job_id: null,
-    },
-    comparison: {
-      verdict: "unchanged",
-      current_run_id: "run-demo",
-      baseline_run_id: null,
-      comparison_key: {
-        flow_id: "flow-demo",
-        flow_version: "current",
-        environment_key: "staging",
-      },
-      baseline_selection: {
-        strategy: "none",
-        selected_completed_at: null,
-        reason: null,
-      },
-      baseline_run: null,
-      current_run: {
-        run_id: "run-demo",
-        status: "done",
-        agent_result: 0.92,
-        environment_key: "staging",
-        completed_at: "2026-01-01T10:06:00Z",
-      },
-      meaningful_changes: [],
-      evidence_links: [],
-      recommended_action: "no_action",
-      comparison_status: "complete",
-      reason: null,
-    },
-    parallelism: {
-      agent_policy: {
-        requested_agent_count: 1,
-        effective_agent_count: 1,
-        roles: [],
-        parallelism_status: "single_agent",
-        degraded_reason: null,
-      },
-      agent_outcomes: [],
-      merge_notes: [],
-      parallelism_status: "single_agent",
-    },
-    parent_review: {
-      verdict: "pass",
-      recommended_action: "no_action",
-      summary: "Ready for release.",
-      agent_outcomes: [],
-      merge_notes: [],
-    },
-    adapter_status: {
-      adapter_status: "not_applicable",
-      namespace: null,
-      job_name: null,
-      job_status: "not_applicable",
-      pod_status_summary: null,
-      artifact_status: "not_applicable",
-      last_transition_at: null,
-      reason: null,
-      message: null,
-      diagnostic_refs: [],
-    },
-    langsmith: null,
-    manager: { current: null, last_result: null },
+function startNext(port, apiPort, runtimePort) {
+  // Next's rewrites() destinations are resolved from process.env when the
+  // config is evaluated at build time, not at server start. The mock origins
+  // must be present during the build itself or the standalone server bakes in
+  // (and proxies to) the next.config.mjs fallback hosts instead of the mocks.
+  // page.route interception below is the actual safety net for --skip-build,
+  // where a prior build's baked-in ports can no longer match this run's mocks.
+  const buildEnv = {
+    ...process.env,
+    ...screenshotEnv,
+    AGENT_RUNTIME_ORIGIN: `http://127.0.0.1:${runtimePort}`,
+    API_ORIGIN: `http://127.0.0.1:${apiPort}`,
   };
-}
-
-function startVite(vitePort, apiPort, runtimePort) {
-  const child = spawn(
-    "pnpm",
-    [
-      "exec",
-      "vite",
-      "--config",
-      "scripts/route-screenshot-vite.config.mjs",
-      "--host",
-      "127.0.0.1",
-      "--port",
-      String(vitePort),
-    ],
-    {
-      cwd: webRoot,
-      detached: process.platform !== "win32",
-      env: {
-        ...process.env,
-        VITE_DEV_AUTH_BYPASS: "true",
-        VITE_SCREENSHOT_MODE: "true",
-        VITE_AUTH0_DOMAIN: "screenshots.example.test",
-        VITE_AUTH0_CLIENT_ID: "screenshots-client",
-        VITE_AUTH0_AUDIENCE: "screenshots-audience",
-        VITE_AGENT_RUNTIME_ORIGIN: `http://127.0.0.1:${runtimePort}`,
-        VITE_API_ORIGIN: `http://127.0.0.1:${apiPort}`,
-      },
-      stdio: "inherit",
-    },
+  const build = skipBuild
+    ? { status: 0 }
+    : spawnSync("pnpm", ["build:next"], {
+        cwd: webRoot,
+        env: buildEnv,
+        stdio: "inherit",
+      });
+  if (build.status !== 0) throw new Error("Next production build must succeed");
+  cpSync(
+    join(webRoot, ".next/static"),
+    join(webRoot, ".next/standalone/.next/static"),
+    { recursive: true },
   );
-  return child;
+  cpSync(join(webRoot, "public"), join(webRoot, ".next/standalone/public"), {
+    recursive: true,
+  });
+  return spawn("node", [join(webRoot, ".next/standalone/server.js")], {
+    detached: process.platform !== "win32",
+    stdio: "inherit",
+    env: {
+      ...buildEnv,
+      PORT: String(port),
+      HOSTNAME: "127.0.0.1",
+    },
+  });
 }
 
 async function getFreePort() {
@@ -392,17 +97,19 @@ async function getFreePort() {
   return address.port;
 }
 
-async function waitForServer(baseUrl) {
-  for (let attempt = 0; attempt < 60; attempt += 1) {
+async function waitForServer(baseUrl, server) {
+  for (let attempt = 0; attempt < 120; attempt += 1) {
     try {
       const response = await fetch(baseUrl);
       if (response.ok) return;
     } catch {
-      // Vite is still starting.
+      // Next is still starting.
     }
+    if (server.exitCode !== null)
+      throw new Error("Next server exited during startup");
     await new Promise((resolveWait) => setTimeout(resolveWait, 500));
   }
-  throw new Error("Vite did not become ready on port 5173");
+  throw new Error("Next did not become ready");
 }
 
 async function stopProcess(child) {
@@ -477,12 +184,12 @@ async function waitForVisualStability(page, outputPath, options) {
 async function main() {
   const api = await startMockServer();
   const runtime = await startMockServer();
-  const vitePort = await getFreePort();
-  const baseUrl = `http://127.0.0.1:${vitePort}`;
-  const server = startVite(vitePort, api.port, runtime.port);
+  const port = await getFreePort();
+  const baseUrl = `http://127.0.0.1:${port}`;
+  const server = startNext(port, api.port, runtime.port);
   let browser;
   try {
-    await waitForServer(baseUrl);
+    await waitForServer(baseUrl, server);
     browser = await chromium.launch({
       args: ["--disable-gpu", "--force-color-profile=srgb"],
       timeout: 30_000,
@@ -497,6 +204,19 @@ async function main() {
         viewport: { width: 1440, height: 1000 },
       });
       const page = await context.newPage();
+      // The standalone build's rewrites() destinations are fixed at build time
+      // (see startNext). This interception is the actual routing guarantee at
+      // runtime, including for --skip-build reruns against a stale build.
+      await page.route("**/api/**", async (route) => {
+        const url = new URL(route.request().url());
+        const targetPort = url.pathname.startsWith("/api/copilotkit")
+          ? runtime.port
+          : api.port;
+        const response = await route.fetch({
+          url: `http://127.0.0.1:${targetPort}${url.pathname}${url.search}`,
+        });
+        await route.fulfill({ response });
+      });
       const browserErrors = [];
       page.on("pageerror", (error) => browserErrors.push(error.message));
       await page.clock.setFixedTime(new Date("2026-01-01T10:00:00.000Z"));
@@ -517,8 +237,6 @@ async function main() {
           }),
         );
       });
-      // The Vite proxy forwards to the deterministic local mock servers above.
-
       const routesToVisit = runA11y
         ? routes.filter(
             (route, index) =>
@@ -579,6 +297,17 @@ async function main() {
             .waitFor();
           await page.locator(".environment-save-bar").waitFor();
         }
+        const brokenImages = await page
+          .locator("img")
+          .evaluateAll((images) =>
+            images
+              .filter((image) => !image.complete || image.naturalWidth === 0)
+              .map((image) => image.getAttribute("src")),
+          );
+        if (brokenImages.length)
+          throw new Error(
+            `Broken images on ${route.path}: ${brokenImages.join(", ")}`,
+          );
         const bodyText = await page.locator("body").innerText();
         if (
           browserErrors.length > 0 ||

@@ -1662,7 +1662,6 @@ test("Next.js route migration preserves the legacy fallback", () => {
   assert.match(authenticatedLayout, /children: ReactNode/);
   assert.match(authenticatedLayout, /<AppShell>/);
 
-  const authenticatedApp = read("src/auth/AuthenticatedApp.tsx");
   const authenticatedRoute = read("src/auth/AuthenticatedRoute.tsx");
   const developmentAuthBypass = read("src/auth/DevelopmentAuthBypass.tsx");
   assert.match(authenticatedRoute, /export function AuthenticatedRoute/);
@@ -1674,17 +1673,13 @@ test("Next.js route migration preserves the legacy fallback", () => {
     developmentAuthBypass,
     /fallbackWorkspaceIds=\{\["development"\]\}/,
   );
-  assert.match(authenticatedApp, /<AuthenticatedRoute>/);
-  assert.match(authenticatedApp, /<RouterProvider router=\{router\}\s*\/>/);
+  const applicationLayout = read("src/next/ApplicationLayout.tsx");
+  assert.match(applicationLayout, /<AuthenticatedRoute allowDevAuthBypass>/);
 
   const legacyApp = read("src/next/LegacyApp.tsx");
   assert.match(legacyApp, /<NotFoundScreen\s*\/>/);
   assert.match(legacyApp, /ClientProviders/);
   assert.doesNotMatch(legacyApp, /<QueryClientProvider/);
-
-  const viteEntrypoint = read("src/main.tsx");
-  assert.match(viteEntrypoint, /ClientProviders/);
-  assert.doesNotMatch(viteEntrypoint, /<QueryClientProvider/);
 });
 
 test("App Router owns one persistent protected shell and every page transition", () => {

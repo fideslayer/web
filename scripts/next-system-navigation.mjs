@@ -98,7 +98,7 @@ try {
     );
   };
   await visit("/settings", "Manage this System");
-  await visit("/environments", "System management");
+  await visit("/environments", "Environments");
   await page.goBack();
   await expect(page.locator("#system-settings-title")).toBeVisible();
   await expect(
@@ -147,7 +147,7 @@ try {
     for (const [suffix, text] of [
       ["", "Manage this System's Flows"],
       ["/settings", "Manage this System"],
-      ["/environments", "System management"],
+      ["/environments", "Environments"],
     ]) {
       await page.goto(baseURL + alias + suffix, {
         waitUntil: "domcontentloaded",

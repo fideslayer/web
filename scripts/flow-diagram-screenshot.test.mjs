@@ -54,7 +54,11 @@ test("Flow detail captures saved diagram separately from the existing empty stat
     new URL("./route-screenshots.mjs", import.meta.url),
     "utf8",
   );
-  assert.ok(runner.includes("body = savedDiagramFlow"));
+  const fixtures = readFileSync(
+    new URL("./next-navigation-fixtures.mjs", import.meta.url),
+    "utf8",
+  );
+  assert.ok(fixtures.includes("body = savedDiagramFlow"));
   assert.ok(
     runner.includes("await waitForFlowDiagram(page, route.flowDiagram)"),
   );

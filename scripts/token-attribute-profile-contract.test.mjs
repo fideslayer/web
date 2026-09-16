@@ -1,10 +1,9 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { test } from "vitest";
 
 test("token access is a self-service user settings route backed by the Registry profile contract", () => {
   const api = readFileSync("src/apiSystems.ts", "utf8");
-  const router = readFileSync("src/app/router.tsx", "utf8");
   const paths = readFileSync("src/app/paths.ts", "utf8");
   const userSettings = readFileSync(
     "src/components/SettingsPage/UserSettingsPage.tsx",
@@ -31,7 +30,10 @@ test("token access is a self-service user settings route backed by the Registry 
     "the API client must only submit requested capabilities",
   );
   assert.match(paths, /tokenAccess: "\/user-settings\/token-access"/);
-  assert.match(router, /path: "user-settings\/token-access"/);
+  assert.doesNotThrow(
+    () => statSync("app/user-settings/token-access/page.next.tsx"),
+    "the Next App Router should expose the token access route",
+  );
   assert.match(userSettings, /APP_PATHS\.tokenAccess/);
   assert.match(query, /useQuery[\s\S]*getTokenAttributeProfile/);
   assert.match(query, /useMutation[\s\S]*updateTokenAttributeProfile/);
