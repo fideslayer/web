@@ -1,0 +1,65 @@
+.system-spatial-dashboard.spg-root {
+  --spg-canvas: var(--fl-color-bg-default);
+  --spg-foreground: var(--fl-color-text-default);
+  --spg-muted: var(--fl-color-text-muted);
+  --spg-border: var(--fl-color-border-default);
+  --spg-surface: var(--fl-color-bg-subtle);
+  --spg-surface-hover: var(--fl-color-bg-subtle);
+  --spg-surface-raised: var(--fl-color-bg-subtle);
+  --spg-control: var(--fl-color-bg-default);
+  --spg-focus: var(--fl-color-action-primary-default);
+  --spg-accent: var(--fl-color-action-primary-default);
+  --spg-accent-hover: var(--fl-color-action-primary-hover);
+  --spg-on-accent: var(--fl-color-text-on-primary);
+  --spg-shadow: transparent;
+  --spg-highlight: var(--fl-color-border-default);
+
+  position: relative;
+  inset: auto;
+  height: 64rem;
+  width: 100%;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.system-spatial-dashboard .settings-card {
+  margin: 0;
+  padding: 0.75rem;
+  border: 0;
+  background: transparent;
+  min-width: 0;
+}
+
+.system-spatial-dashboard .settings-link-card {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.75rem;
+  justify-content: flex-start;
+}
+
+.system-spatial-dashboard .settings-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+}
+
+.system-spatial-dashboard .settings-card p {
+  margin-block: 0.5rem;
+}
+
+.system-spatial-dashboard .spg-plugin-body {
+  scrollbar-gutter: stable;
+}
+
+.system-spatial-dashboard .spg-home {
+  font-size: 0.875rem;
+}
+
+.system-spatial-dashboard .spg-composer:empty {
+  display: none;
+}
+
+.system-spatial-stack {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}

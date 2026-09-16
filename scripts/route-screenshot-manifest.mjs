@@ -54,6 +54,18 @@ export const routes = [
     scrollToHeading: "Runs",
   },
   {
+    path: "/workspace/development/systems/demo-system",
+    output:
+      "app/workspace/[workspaceName]/systems/[systemId]/screenshots/spatial-expanded.png",
+    spatialExpanded: true,
+  },
+  {
+    path: "/workspace/development/systems/demo-system",
+    output:
+      "app/workspace/[workspaceName]/systems/[systemId]/screenshots/spatial-next-step.png",
+    scrollToHeading: "Recommended next step",
+  },
+  {
     path: "/development/reports",
     output: "app/[workspaceName]/reports/screenshots/workspace-scoped.png",
   },

@@ -23,6 +23,7 @@ import {
 } from "./route-screenshot-manifest.mjs";
 import { startMockServer } from "./next-navigation-fixtures.mjs";
 
+import { verifySystemSpatialDashboard } from "./system-spatial-screenshot.mjs";
 import { waitForFlowDiagram } from "./flow-diagram-screenshot.mjs";
 
 const scriptPath = fileURLToPath(import.meta.url);
@@ -296,6 +297,19 @@ async function main() {
             .getByRole("button", { name: "Add environment", exact: true })
             .waitFor();
           await page.locator(".environment-save-bar").waitFor();
+        }
+        if (route.path === "/workspace/development/systems/demo-system") {
+          await verifySystemSpatialDashboard(page);
+        }
+        if (route.spatialExpanded) {
+          const panel = page.getByRole("region", {
+            name: "Environments",
+            exact: true,
+          });
+          await panel.getByRole("combobox").selectOption("2x2");
+          if ((await panel.getAttribute("data-size")) !== "2x2") {
+            throw new Error("System dashboard plugin did not expand");
+          }
         }
         const brokenImages = await page
           .locator("img")
