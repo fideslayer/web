@@ -58,6 +58,16 @@
   min-height: 0;
 }
 
+/* Let history yield space before the fixture's anchored input is clipped. */
+.dynamic-dashboard-grid .agent-screenshot-messages {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.dynamic-dashboard-grid .agent-screenshot-composer {
+  flex-shrink: 0;
+}
+
 .dynamic-dashboard-grid .user-facing-agent-chat,
 .dynamic-dashboard-grid .user-facing-agent-chat .copilotKitChat {
   min-height: 0;

@@ -29,7 +29,7 @@ export function renderAgent(surface = "sidebar") {
   );
   const agent = new HttpAgent({ url: "https://agent.test/run" });
   container = document.createElement("div");
-  container.style.width = "360px";
+  container.style.width = surface === "dynamic-dashboard" ? "100%" : "360px";
   container.style.height = "800px";
   document.body.append(container);
   root = createRoot(container);
