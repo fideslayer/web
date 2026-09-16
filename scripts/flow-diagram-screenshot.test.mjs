@@ -32,9 +32,20 @@ test("saved diagram readiness rejects empty, hidden, zero-size and incomplete di
       await assert.rejects(waitForFlowDiagram(page, "saved", 100));
     }
     await page.setContent(
-      `<div role="img" aria-label="Flowchart diagram"><svg width="400" height="200">${diagramNodeLabels.map((label, index) => `<text y="${20 + index * 25}">${label}</text>`).join("")}</svg></div>`,
+      `<div role="img" aria-label="Flowchart diagram"><svg width="1200" height="200"><g id="test-checkout-0"><text x="0" y="20">Open checkout</text></g><g id="test-payment-1"><text x="200" y="20">Submit payment</text></g>${diagramNodeLabels
+        .slice(2)
+        .map(
+          (label, index) =>
+            `<text x="${400 + index * 200}" y="20">${label}</text>`,
+        )
+        .join("")}</svg></div>`,
     );
     await waitForFlowDiagram(page, "saved", 1000);
+    await page.locator('[id="test-payment-1"] text').evaluate((label) => {
+      label.setAttribute("x", "0");
+      label.setAttribute("y", "60");
+    });
+    await assert.rejects(waitForFlowDiagram(page, "saved", 100));
   } finally {
     await page.close();
   }
