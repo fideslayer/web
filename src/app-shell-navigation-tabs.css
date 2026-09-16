@@ -19,7 +19,7 @@
   grid-area: tabs;
   min-width: 0;
   overflow-x: auto;
-  padding-inline: 1rem;
+  padding-inline: var(--fl-layout-space-4);
   scrollbar-width: thin;
 }
 .primary-nav-tab {
@@ -30,7 +30,8 @@
   flex: 0 0 auto;
   font-size: 0.8125rem;
   font-weight: 600;
-  padding: 0.625rem 0.75rem 0.5rem;
+  padding: var(--fl-layout-space-2-5) var(--fl-layout-space-3)
+    var(--fl-layout-space-2);
   text-decoration: none;
   white-space: nowrap;
 }

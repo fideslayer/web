@@ -1,7 +1,7 @@
 .run-setup.redesigned {
   align-items: start;
   display: grid;
-  gap: 1rem;
+  gap: var(--fl-layout-space-4);
   grid-template-columns: minmax(0, 1fr) minmax(18.75rem, 22.5rem);
   min-width: 0;
 }
@@ -31,9 +31,9 @@
   color: inherit;
   cursor: pointer;
   display: grid;
-  gap: 0.5rem;
+  gap: var(--fl-layout-space-2);
   height: 100%;
-  padding: 0.875rem;
+  padding: var(--fl-layout-space-3-5);
   text-align: left;
   width: 100%;
 }

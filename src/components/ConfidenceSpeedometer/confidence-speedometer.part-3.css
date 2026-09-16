@@ -49,16 +49,16 @@
 
 .confidence-band-list {
   display: grid;
-  gap: 0.5rem;
+  gap: var(--fl-layout-space-2);
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-top: 0.75rem;
+  margin-top: var(--fl-layout-space-3);
 }
 
 .confidence-band {
   background: var(--fl-color-bg-default);
   border: 0.0625rem solid var(--fl-color-border-default);
   border-radius: 0.625rem;
-  padding: 0.5rem;
+  padding: var(--fl-layout-space-2);
 }
 
 .confidence-band.active {
@@ -78,11 +78,11 @@
 
 .confidence-band span {
   color: var(--fl-color-text-muted);
-  margin-top: 0.25rem;
+  margin-top: var(--fl-layout-space-1);
 }
 
 .confidence-speedometer-context {
   display: grid;
-  gap: 0.625rem;
-  padding: 0.875rem;
+  gap: var(--fl-layout-space-2-5);
+  padding: var(--fl-layout-space-3-5);
 }

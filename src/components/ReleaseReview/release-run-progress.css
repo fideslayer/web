@@ -1,11 +1,11 @@
 .grouped-run-progress {
   background: var(--fl-color-bg-subtle);
   border: 0.0625rem solid var(--fl-color-border-default);
-  border-radius: 1.5rem;
+  border-radius: var(--fl-layout-radius-xl);
   box-shadow: var(--fl-color-text-default);
   display: grid;
-  gap: 0.85rem;
-  padding: 1rem;
+  gap: var(--fl-layout-space-0-85);
+  padding: var(--fl-layout-space-4);
 }
 .progress-heading {
   grid-template-columns: minmax(0, 1fr) auto;
@@ -24,17 +24,17 @@
 }
 .progress-metrics {
   display: grid;
-  gap: 0.75rem;
+  gap: var(--fl-layout-space-3);
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .progress-metrics div,
 .progress-run-list li {
   background: rgba(15, 23, 42, 0.45);
   border: 0.0625rem solid var(--fl-color-border-default);
-  border-radius: 1rem;
+  border-radius: var(--fl-layout-radius-lg);
 }
 .progress-metrics div {
-  padding: 0.85rem;
+  padding: var(--fl-layout-space-0-85);
 }
 .progress-metrics span,
 .progress-run-list p {
@@ -43,11 +43,11 @@
 .progress-metrics strong {
   display: block;
   font-size: 1.5rem;
-  margin-top: 0.25rem;
+  margin-top: var(--fl-layout-space-1);
 }
 .progress-run-list {
   display: grid;
-  gap: 0.65rem;
+  gap: var(--fl-layout-space-0-65);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -55,9 +55,9 @@
 .progress-run-list li {
   align-items: center;
   display: grid;
-  gap: 0.75rem;
+  gap: var(--fl-layout-space-3);
   grid-template-columns: auto minmax(0, 1fr);
-  padding: 0.85rem;
+  padding: var(--fl-layout-space-0-85);
 }
 .progress-run-list li > span {
   align-items: center;
@@ -84,7 +84,7 @@
   color: #fecaca;
 }
 .progress-run-list p {
-  margin: 0.2rem 0 0;
+  margin: var(--fl-layout-space-0-2) 0 0;
 }
 @media (max-width: 56.25rem) {
   .progress-heading,

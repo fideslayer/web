@@ -4,7 +4,7 @@
 .archived-note {
   color: var(--fl-color-text-muted);
   font-size: 0.8125rem;
-  margin: 0.75rem 0;
+  margin: var(--fl-layout-space-3) 0;
 }
 @media (max-width: 47.5rem) {
   .layout {
@@ -18,7 +18,7 @@
 
   main {
     overflow-y: visible;
-    padding: 1.25rem;
+    padding: var(--fl-layout-space-5);
   }
 }
 

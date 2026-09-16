@@ -1,16 +1,16 @@
 .workspace-report-form {
   background: var(--fl-color-bg-inset);
   border: 0.0625rem solid var(--fl-color-border-default);
-  border-radius: 1rem;
+  border-radius: var(--fl-layout-radius-lg);
   display: grid;
-  gap: 1.5rem;
+  gap: var(--fl-layout-space-6);
   max-width: 47.5rem;
-  padding: 1.75rem;
+  padding: var(--fl-layout-space-7);
 }
 
 .workspace-report-form > label {
   display: grid;
-  gap: 0.5rem;
+  gap: var(--fl-layout-space-2);
 }
 .workspace-report-form > label > span,
 .workspace-report-template-heading {
@@ -28,7 +28,7 @@
   color: var(--fl-color-text-default);
   font: inherit;
   min-height: 2.625rem;
-  padding: 0.625rem 0.75rem;
+  padding: var(--fl-layout-space-2-5) var(--fl-layout-space-3);
   width: 100%;
 }
 
@@ -47,8 +47,8 @@
 .workspace-report-template {
   border-top: 0.0625rem solid var(--fl-color-border-default);
   display: grid;
-  gap: 0.75rem;
-  padding-top: 1.375rem;
+  gap: var(--fl-layout-space-3);
+  padding-top: var(--fl-layout-space-1-375);
 }
 .workspace-report-template h2 {
   font-size: 1rem;
@@ -56,7 +56,7 @@
 }
 .workspace-report-template .muted {
   line-height: 1.5;
-  margin: -0.25rem 0 0.25rem;
+  margin: calc(-1 * var(--fl-layout-space-1)) 0 var(--fl-layout-space-1);
 }
 .workspace-report-form-submit {
   justify-self: start;
@@ -66,7 +66,7 @@
 @media (max-width: 40rem) {
   .workspace-report-form {
     border-radius: 0.75rem;
-    padding: 1.125rem;
+    padding: var(--fl-layout-space-1-125);
   }
   .workspace-report-form-submit {
     justify-self: stretch;

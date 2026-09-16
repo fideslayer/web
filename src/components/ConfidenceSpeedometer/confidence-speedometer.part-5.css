@@ -1,7 +1,7 @@
 .confidence-speedometer-callout span {
   color: var(--fl-color-text-muted);
   font-size: 0.8125rem;
-  margin-top: 0.25rem;
+  margin-top: var(--fl-layout-space-1);
 }
 
 @media (max-width: 61.25rem) {

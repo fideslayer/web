@@ -62,7 +62,7 @@ export function renderAgent(surface = "sidebar") {
   return agent;
 }
 
-export function createRuntimeFixture() {
+export function createRuntimeFixture(outcome?: object) {
   const requests: {
     threadId: string;
     messages: { content: string }[];
@@ -99,9 +99,16 @@ export function createRuntimeFixture() {
           });
           finish = () => {
             event({
+              type: "TEXT_MESSAGE_START",
+              messageId: "empty-ai",
+              role: "assistant",
+            });
+            event({ type: "TEXT_MESSAGE_END", messageId: "empty-ai" });
+            event({
               type: "RUN_FINISHED",
               threadId: body.threadId,
               runId: body.runId,
+              ...(outcome ? { outcome } : {}),
             });
             controller.close();
           };

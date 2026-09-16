@@ -10,7 +10,7 @@
 
   main {
     overflow-y: visible;
-    padding: 1.25rem;
+    padding: var(--fl-layout-space-5);
   }
 }
 
