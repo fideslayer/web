@@ -300,7 +300,7 @@ const evidence = {
 
 const server = spawn(
   "pnpm",
-  ["dev", "--host", "127.0.0.1", "--port", String(port)],
+  ["dev", "--hostname", "127.0.0.1", "--port", String(port)],
   {
     cwd: appRoot,
     detached: true,
@@ -832,7 +832,7 @@ function killServerGroup(signal) {
 }
 
 async function waitForServer() {
-  const deadline = Date.now() + 30_000;
+  const deadline = Date.now() + 60_000;
   while (Date.now() < deadline) {
     try {
       const response = await fetch(baseUrl);
@@ -840,5 +840,5 @@ async function waitForServer() {
     } catch {}
     await new Promise((resolve) => setTimeout(resolve, 250));
   }
-  throw new Error(`Vite server did not start. Logs:\n${logs.join("")}`);
+  throw new Error(`Next dev server did not start. Logs:\n${logs.join("")}`);
 }

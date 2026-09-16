@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Alert, Button, Group, Loader, Stack, Text } from "@mantine/core";
+// .use-in-run-link is defined here; the checklist below is the only
+// consumer on this page tree that isn't already under settings-page.css.
+import "../../../components/SettingsPage/settings-page.part-3.css";
 import { useTranslation } from "../../../i18n";
 import { useSystemQuery } from "../../queries/workspaceData";
 import { SystemAccessReadinessCard } from "./SystemAccessReadinessCard";

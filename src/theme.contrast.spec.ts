@@ -127,7 +127,6 @@ it("uses generated semantic tokens directly without legacy declarations or refer
 });
 
 it.each([
-  "src/main.tsx",
   ".storybook/preview.ts",
   "app/layout.next.tsx",
   "pages/_app.next.tsx",

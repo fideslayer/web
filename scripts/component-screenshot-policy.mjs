@@ -10,9 +10,9 @@ const webRoot = resolve(dirname(scriptPath), "..");
 const repoRoot = webRoot;
 
 const globalVisualPaths = new Set([
-  "src/app/layout.tsx",
+  "app/layout.next.tsx",
+  "src/next/ApplicationLayout.tsx",
   "src/app-shell.css",
-  "src/App.tsx",
   "src/styles.css",
   "src/theme.css",
   "src/theme.ts",

@@ -187,6 +187,7 @@ export async function startMockServer() {
         mode: "sse",
       };
     else if (path === "/flows") body = fixtures.flows;
+    else if (path === "/flows/flow-demo") body = fixtures.flows[0];
     else if (path === "/reports") body = fixtures.reports;
     else if (path === "/runs") body = fixtures.runs;
     else if (path === "/workspaces") body = fixtures.workspaces;
