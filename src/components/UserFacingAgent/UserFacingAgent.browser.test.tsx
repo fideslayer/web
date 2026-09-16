@@ -16,6 +16,9 @@ test.each(["sidebar", "page"])(
       { id: "old", role: "assistant", content: "Previous conversation" },
     ]);
     agent.setState({ previousContext: "private old context" });
+    agent.pendingInterrupts = [
+      { id: "old-pending-write", reason: "write_approval" },
+    ];
     await expect
       .element(page.getByText("Previous conversation", { exact: true }))
       .toBeVisible();
@@ -26,6 +29,7 @@ test.each(["sidebar", "page"])(
     });
     expect(agent.messages).toEqual([]);
     expect(agent.state).toEqual({});
+    expect(agent.pendingInterrupts).toEqual([]);
     await expect.element(composer()).toHaveValue("");
     const nextId = agent.threadId;
     await newThread().click();

@@ -1,7 +1,9 @@
 // cspell:disable
+import { WRITE_APPROVAL_TRANSLATIONS } from "./write-approval.translation";
 
 export const AGENT_TRANSLATIONS = {
   en: {
+    ...WRITE_APPROVAL_TRANSLATIONS.en,
     "agent.newThread.label": "New thread",
     "agent.newThread.hint":
       "Start a separate conversation after the current response finishes.",
@@ -35,6 +37,7 @@ export const AGENT_TRANSLATIONS = {
     "agent.suggestions.prompt": "Try asking",
   },
   hi: {
+    ...WRITE_APPROVAL_TRANSLATIONS.hi,
     "agent.newThread.label": "नई बातचीत",
     "agent.newThread.hint":
       "मौजूदा जवाब पूरा होने के बाद अलग बातचीत शुरू करें।",
@@ -69,6 +72,7 @@ export const AGENT_TRANSLATIONS = {
     "agent.suggestions.prompt": "पूछने का प्रयास करें",
   },
   es: {
+    ...WRITE_APPROVAL_TRANSLATIONS.es,
     "agent.newThread.label": "Nueva conversación",
     "agent.newThread.hint":
       "Inicia otra conversación cuando termine la respuesta actual.",
@@ -102,6 +106,7 @@ export const AGENT_TRANSLATIONS = {
     "agent.suggestions.prompt": "Prueba a preguntar",
   },
   he: {
+    ...WRITE_APPROVAL_TRANSLATIONS.he,
     "agent.newThread.label": "שיחה חדשה",
     "agent.newThread.hint": "אפשר להתחיל שיחה נפרדת לאחר סיום התשובה הנוכחית.",
     "agent.productResults.aria": "תוצאות פעולות הסוכן",

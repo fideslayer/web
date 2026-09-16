@@ -1,6 +1,6 @@
 import { CopilotChat } from "@copilotkit/react-core/v2";
 import { useNewAgentThread } from "./use-new-agent-thread";
-import { AgentChatView } from "../../agent/AgentChatView";
+import { ApprovalChatView as AgentChatView } from "../../agent/ApprovalChatView";
 import { AgentProductActionResults } from "./AgentProductActionResults";
 import { UserFacingAgentShell } from "./UserFacingAgentShell";
 
