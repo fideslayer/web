@@ -1,5 +1,6 @@
 // Deterministic API fixtures, not authenticated/live service evidence.
 import { createServer } from "node:http";
+import { savedDiagramFlow } from "./flow-diagram-screenshot.mjs";
 
 const fixtures = {
   flows: [
@@ -188,6 +189,7 @@ export async function startMockServer() {
       };
     else if (path === "/flows") body = fixtures.flows;
     else if (path === "/flows/flow-demo") body = fixtures.flows[0];
+    else if (path === `/flows/${savedDiagramFlow.id}`) body = savedDiagramFlow;
     else if (path === "/reports") body = fixtures.reports;
     else if (path === "/runs") body = fixtures.runs;
     else if (path === "/workspaces") body = fixtures.workspaces;
