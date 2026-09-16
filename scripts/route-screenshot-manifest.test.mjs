@@ -120,8 +120,8 @@ test("overview, settings, and environments have real desktop and mobile captures
 
 test("system spatial dashboard has expanded plugin regression evidence", () => {
   const expanded = routes.find((route) => route.spatialExpanded);
-  assert.equal(expanded?.path, "/workspace/development/systems/demo-system");
-  assert.ok(outputPathFor(expanded).endsWith("spatial-expanded.desktop.png"));
+  assert.equal(expanded?.path, "/dynamic-dashboard");
+  assert.ok(outputPathFor(expanded).endsWith("expanded.desktop.png"));
 });
 
 test("fixture URLs match their parameterized screenshot owners", () => {

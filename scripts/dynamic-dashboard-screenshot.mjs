@@ -1,7 +1,7 @@
-export async function verifySystemSpatialDashboard(page) {
-  const dashboard = page.locator(".system-spatial-dashboard");
+export async function verifyDynamicDashboard(page) {
+  const dashboard = page.locator(".dynamic-dashboard-grid");
   if (page.viewportSize().width < 1280) {
-    await page.locator(".system-spatial-stack").waitFor();
+    await page.locator(".dynamic-dashboard-stack").waitFor();
     return;
   }
   await dashboard.waitFor();
@@ -12,9 +12,14 @@ export async function verifySystemSpatialDashboard(page) {
   for (const heading of await headings.all()) {
     await heading.waitFor({ state: "visible" });
   }
-  await dashboard
+  await page
     .getByRole("heading", { name: "Recommended next step", exact: true })
     .waitFor();
+  if (await dashboard.getByRole("log").count()) {
+    throw new Error(
+      "Unused conversation stage must not be exposed to accessibility",
+    );
+  }
   const themeMapped = await dashboard.evaluate((element) => {
     const style = getComputedStyle(element);
     return (
@@ -41,11 +46,12 @@ export async function verifySystemSpatialDashboard(page) {
   for (const title of ["Flows", "Reports"]) {
     const panel = dashboard.getByRole("region", { name: title, exact: true });
     await panel.getByRole("combobox").focus();
+    await page.keyboard.press("Tab");
     const links = panel.getByRole("link");
     for (let index = 0; index < (await links.count()); index += 1) {
       await page.keyboard.press("Tab");
       const visibleFocus = await links.nth(index).evaluate((link) => {
-        const body = link.closest(".spg-plugin-body");
+        const body = link.closest(".dynamic-dashboard-panel");
         const bounds = link.getBoundingClientRect();
         const viewport = body.getBoundingClientRect();
         return (
@@ -57,10 +63,24 @@ export async function verifySystemSpatialDashboard(page) {
       if (!visibleFocus)
         throw new Error(`${title} keyboard action is clipped or unreachable`);
     }
-    await panel.locator(".spg-plugin-body").evaluate((body) => {
+    await panel.locator(".dynamic-dashboard-panel").evaluate((body) => {
       body.scrollTop = 0;
     });
   }
+  const runContent = dashboard.getByRole("group", {
+    name: "System Runs",
+    exact: true,
+  });
+  await runContent.focus();
+  const hasOverflow = await runContent.evaluate(
+    (element) => element.scrollHeight > element.clientHeight,
+  );
+  if (!hasOverflow)
+    throw new Error("Run fixture must exercise overflowing actual card text");
+  await page.keyboard.press("End");
+  await page.waitForFunction(() => document.activeElement?.scrollTop > 0);
+  await page.keyboard.press("Home");
+  await page.waitForFunction(() => document.activeElement?.scrollTop === 0);
   await dashboard.evaluate((element, positions) => {
     let index = 0;
     for (

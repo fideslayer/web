@@ -1,8 +1,8 @@
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import { I18nProvider, type Locale } from "../../../i18n";
-import { SystemSpatialDashboard } from "./SystemSpatialDashboard";
+import { I18nProvider, type Locale } from "../../i18n";
+import { DynamicDashboardGrid } from "./DynamicDashboardGrid";
 
 let container: HTMLDivElement | undefined;
 let root: ReturnType<typeof createRoot> | undefined;
@@ -20,7 +20,7 @@ function renderDashboard(locale: Locale = "en") {
   root = createRoot(container);
   root.render(
     <I18nProvider initialLocale={locale}>
-      <SystemSpatialDashboard
+      <DynamicDashboardGrid
         nextStep={
           <a href="/workspace/demo/systems/test/runs/history">{nextStep}</a>
         }
@@ -69,24 +69,16 @@ test("desktop mounts the published grid, expands a card and restores it with Esc
     .element(page.getByRole("link", { name: nextStep }))
     .toHaveAttribute("href", "/workspace/demo/systems/test/runs/history");
   expect(document.querySelectorAll("a")).toHaveLength(7);
-  await page.getByRole("button", { name: "Expand ↗", exact: true }).click();
+  await expect.element(page.getByRole("log")).not.toBeInTheDocument();
+  expect(document.querySelector(".spg-stage")?.textContent).not.toContain(
+    nextStep,
+  );
+  expect(
+    page.getByRole("link", { name: nextStep }).element().closest(".spg-root"),
+  ).toBeNull();
   await expect
-    .poll(() =>
-      document.querySelector(".spg-stage")?.getAttribute("data-expanded"),
-    )
-    .toBe("true");
-  await page
-    .getByRole("button", { name: "Lock expanded stage", exact: true })
-    .click();
-  await expect
-    .poll(() =>
-      document.querySelector(".spg-stage")?.getAttribute("data-locked"),
-    )
-    .toBe("true");
-  await expect
-    .element(page.getByRole("link", { name: nextStep }))
-    .toBeVisible();
-  expect(document.querySelectorAll("textarea, input")).toHaveLength(0);
+    .element(page.getByRole("group", { name: "Environments", exact: true }))
+    .toHaveAttribute("tabindex", "0");
 });
 
 test("every readiness plugin supports every published size within the host grid", async () => {

@@ -13,7 +13,6 @@ import { SystemNextStepCard } from "./SystemNextStepCard";
 import { SystemRunHistoryCard } from "./SystemRunHistoryCard";
 import { SystemReportReadinessCard } from "./SystemReportReadinessCard";
 import { SystemRunReadinessCard } from "./SystemRunReadinessCard";
-import { SystemSpatialDashboard } from "./SystemSpatialDashboard";
 import { systemDashboardPaths } from "./system-dashboard-paths";
 
 export function SystemPage() {
@@ -85,60 +84,43 @@ export function SystemPage() {
               {t("ui.system.edit")}
             </Link>
           </div>
-          <SystemSpatialDashboard
-            nextStep={
-              <SystemNextStepCard
-                environmentsPath={environmentsPath}
-                flowsPath={flowsPath}
-                reportsPath={reportsPath}
-                runHistoryPath={runHistoryPath}
-                runsPath={runsPath}
-                systemId={decodedSystemId}
-              />
-            }
-
-            environment={
-              <SystemEnvironmentReadinessCard
-                environmentsPath={environmentsPath}
-                systemId={decodedSystemId}
-              />
-            }
-            access={
-              <SystemAccessReadinessCard
-                settingsPath={settingsPath}
-                systemId={decodedSystemId}
-              />
-            }
-            flow={
-              <SystemFlowReadinessCard
-                flowPath={flowPath}
-                flowsPath={flowsPath}
-                heading={t("ui.systemsOverview.flows")}
-                systemId={decodedSystemId}
-              />
-            }
-            report={
-              <SystemReportReadinessCard
-                systemId={decodedSystemId}
-                workspaceId={workspaceId}
-                workspaceName={workspaceName}
-              />
-            }
-            run={
-              <SystemRunReadinessCard
-                runHistoryPath={runHistoryPath}
-                runPath={runPath}
-                runsPath={runsPath}
-                systemId={decodedSystemId}
-              />
-            }
-            history={
-              <SystemRunHistoryCard
-                systemId={decodedSystemId}
-                workspaceId={workspaceId}
-                workspaceName={workspaceName}
-              />
-            }
+          <SystemNextStepCard
+            environmentsPath={environmentsPath}
+            flowsPath={flowsPath}
+            reportsPath={reportsPath}
+            runHistoryPath={runHistoryPath}
+            runsPath={runsPath}
+            systemId={decodedSystemId}
+          />
+          <SystemEnvironmentReadinessCard
+            environmentsPath={environmentsPath}
+            systemId={decodedSystemId}
+          />
+          <SystemAccessReadinessCard
+            settingsPath={settingsPath}
+            systemId={decodedSystemId}
+          />
+          <SystemFlowReadinessCard
+            flowPath={flowPath}
+            flowsPath={flowsPath}
+            heading={t("ui.systemsOverview.flows")}
+            systemId={decodedSystemId}
+          />
+          <SystemReportReadinessCard
+            systemId={decodedSystemId}
+            workspaceId={workspaceId}
+            workspaceName={workspaceName}
+          />
+          <SystemRunReadinessCard
+            runHistoryPath={runHistoryPath}
+            runPath={runPath}
+            runsPath={runsPath}
+            systemId={decodedSystemId}
+          />
+          <SystemRunHistoryCard
+            systemId={decodedSystemId}
+            workspaceId={workspaceId}
+            workspaceName={workspaceName}
           />
         </>
       ) : null}

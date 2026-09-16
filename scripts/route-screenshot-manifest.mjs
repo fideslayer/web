@@ -54,15 +54,32 @@ export const routes = [
     scrollToHeading: "Runs",
   },
   {
-    path: "/workspace/development/systems/demo-system",
-    output:
-      "app/workspace/[workspaceName]/systems/[systemId]/screenshots/spatial-expanded.png",
-    spatialExpanded: true,
+    path: "/dynamic-dashboard",
+    output: "app/dynamic-dashboard/screenshots/empty.png",
   },
   {
-    path: "/workspace/development/systems/demo-system",
-    output:
-      "app/workspace/[workspaceName]/systems/[systemId]/screenshots/spatial-next-step.png",
+    path: "/dynamic-dashboard",
+    output: "app/dynamic-dashboard/screenshots/default.png",
+    dynamicSystem: "demo-system",
+    spatialGrid: true,
+  },
+  {
+    path: "/dynamic-dashboard",
+    output: "app/dynamic-dashboard/screenshots/default.png",
+    dynamicSystem: "demo-system",
+    viewport: "mobile",
+  },
+  {
+    path: "/dynamic-dashboard",
+    output: "app/dynamic-dashboard/screenshots/expanded.png",
+    dynamicSystem: "demo-system",
+    spatialExpanded: true,
+    spatialGrid: true,
+  },
+  {
+    path: "/dynamic-dashboard",
+    output: "app/dynamic-dashboard/screenshots/next-step.png",
+    dynamicSystem: "demo-system",
     scrollToHeading: "Recommended next step",
   },
   {

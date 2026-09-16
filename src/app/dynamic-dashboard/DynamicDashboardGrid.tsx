@@ -3,8 +3,8 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { SpatialPluginGrid, type PluginDefinition } from "spatial-plugin-grid";
 import "spatial-plugin-grid/styles.css";
-import { useTranslation } from "../../../i18n";
-import "./system-spatial-dashboard.css";
+import { useTranslation } from "../../i18n";
+import "./dynamic-dashboard-grid.css";
 
 type DashboardSlots = {
   environment: ReactNode;
@@ -27,11 +27,20 @@ function plugin(
     title,
     home,
     allowedSizes: ["1x1", "2x1", "1x2", "2x2"],
-    render: (): ReactNode => card,
+    render: (): ReactNode => (
+      <div
+        className="dynamic-dashboard-panel"
+        role="group"
+        aria-label={title}
+        tabIndex={0}
+      >
+        {card}
+      </div>
+    ),
   };
 }
 
-export function SystemSpatialDashboard(slots: DashboardSlots) {
+export function DynamicDashboardGrid(slots: DashboardSlots) {
   const { t, locale } = useTranslation();
   const [wide, setWide] = useState(false);
   useEffect(() => {
@@ -58,7 +67,7 @@ export function SystemSpatialDashboard(slots: DashboardSlots) {
   // once in document flow; crossing the breakpoint discards overlay state.
   if (!wide) {
     return (
-      <div className="system-spatial-stack">
+      <div className="dynamic-dashboard-stack">
         {slots.nextStep}
         {slots.environment}
         {slots.access}
@@ -70,21 +79,20 @@ export function SystemSpatialDashboard(slots: DashboardSlots) {
     );
   }
   return (
-    <SpatialPluginGrid
-      className="system-spatial-dashboard"
-      dir={locale === "he" ? "rtl" : "ltr"}
-      preset={{
-        name: t("ui.system.pageEyebrow"),
-        navbarHeight: 0,
-        gap: 12,
-        padding: 0,
-      }}
-      plugins={plugins}
-      mainStage={{
-        title: t("ui.system.nextStepTitle"),
-        transcript: (): ReactNode => slots.nextStep,
-        composer: null,
-      }}
-    />
+    <div className="dynamic-dashboard-stack">
+      {slots.nextStep}
+      <SpatialPluginGrid
+        className="dynamic-dashboard-grid"
+        dir={locale === "he" ? "rtl" : "ltr"}
+        preset={{
+          name: t("ui.system.pageEyebrow"),
+          navbarHeight: 0,
+          gap: 12,
+          padding: 0,
+        }}
+        plugins={plugins}
+        mainStage={{ transcript: [], composer: null }}
+      />
+    </div>
   );
 }

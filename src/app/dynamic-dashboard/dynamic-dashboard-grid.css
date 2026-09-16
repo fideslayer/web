@@ -1,4 +1,4 @@
-.system-spatial-dashboard.spg-root {
+.dynamic-dashboard-grid.spg-root {
   --spg-canvas: var(--fl-color-bg-default);
   --spg-foreground: var(--fl-color-text-default);
   --spg-muted: var(--fl-color-text-muted);
@@ -16,13 +16,13 @@
 
   position: relative;
   inset: auto;
-  height: 64rem;
+  height: 42rem;
   width: 100%;
   font-family: inherit;
   font-size: inherit;
 }
 
-.system-spatial-dashboard .settings-card {
+.dynamic-dashboard-grid .settings-card {
   margin: 0;
   padding: 0.75rem;
   border: 0;
@@ -30,35 +30,52 @@
   min-width: 0;
 }
 
-.system-spatial-dashboard .settings-link-card {
+.dynamic-dashboard-grid .settings-link-card {
   flex-direction: column;
   align-items: stretch;
   gap: 0.75rem;
   justify-content: flex-start;
 }
 
-.system-spatial-dashboard .settings-card h3 {
+.dynamic-dashboard-grid .settings-card h3 {
   margin: 0 0 0.5rem;
   font-size: 1.125rem;
 }
 
-.system-spatial-dashboard .settings-card p {
+.dynamic-dashboard-grid .settings-card p {
   margin-block: 0.5rem;
 }
 
-.system-spatial-dashboard .spg-plugin-body {
-  scrollbar-gutter: stable;
+.dynamic-dashboard-grid .spg-plugin-body {
+  overflow: hidden;
+  display: flex;
+  padding: 0;
 }
 
-.system-spatial-dashboard .spg-home {
+.dynamic-dashboard-panel {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-gutter: stable;
+  padding: 0.5rem;
+}
+
+/* All registered homes and expansions fit the preset's first two rows.
+   The always-mounted legacy conversation stage is unused and inaccessible. */
+.dynamic-dashboard-grid .spg-grid {
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+.dynamic-dashboard-grid .spg-home {
   font-size: 0.875rem;
 }
 
-.system-spatial-dashboard .spg-composer:empty {
+.dynamic-dashboard-grid .spg-stage {
   display: none;
 }
 
-.system-spatial-stack {
+.dynamic-dashboard-stack {
   display: grid;
   gap: 1rem;
   min-width: 0;

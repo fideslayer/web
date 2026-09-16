@@ -23,7 +23,7 @@ import {
 } from "./route-screenshot-manifest.mjs";
 import { startMockServer } from "./next-navigation-fixtures.mjs";
 
-import { verifySystemSpatialDashboard } from "./system-spatial-screenshot.mjs";
+import { verifyDynamicDashboard } from "./dynamic-dashboard-screenshot.mjs";
 import { waitForFlowDiagram } from "./flow-diagram-screenshot.mjs";
 
 const scriptPath = fileURLToPath(import.meta.url);
@@ -241,7 +241,11 @@ async function main() {
       const routesToVisit = runA11y
         ? routes.filter(
             (route, index) =>
-              routes.findIndex((other) => other.path === route.path) === index,
+              routes.findIndex(
+                (other) =>
+                  other.path === route.path &&
+                  other.dynamicSystem === route.dynamicSystem,
+              ) === index,
           )
         : routes;
 
@@ -298,8 +302,28 @@ async function main() {
             .waitFor();
           await page.locator(".environment-save-bar").waitFor();
         }
-        if (route.path === "/workspace/development/systems/demo-system") {
-          await verifySystemSpatialDashboard(page);
+        if (route.path === "/dynamic-dashboard") {
+          if (route.dynamicSystem) {
+            await page
+              .getByRole("combobox", { name: "Select a System", exact: true })
+              .selectOption(route.dynamicSystem);
+            await page
+              .getByRole("heading", {
+                name: "Recommended next step",
+                exact: true,
+              })
+              .waitFor();
+            await verifyDynamicDashboard(page);
+          } else {
+            await page
+              .getByText(
+                "Select a workspace and a System to view live readiness cards.",
+                { exact: true },
+              )
+              .waitFor();
+            if (await page.locator(".dynamic-dashboard-grid").count())
+              throw new Error("No grid may render without a selected System");
+          }
         }
         if (route.spatialExpanded) {
           const panel = page.getByRole("region", {
@@ -427,6 +451,13 @@ async function main() {
             await page
               .getByRole("heading", { name: route.scrollToHeading })
               .scrollIntoViewIfNeeded();
+          }
+          if (route.spatialGrid) {
+            await page
+              .locator(".dynamic-dashboard-grid")
+              .evaluate((element) => {
+                element.scrollIntoView({ block: "start" });
+              });
           }
           await waitForVisualStability(page, outputPath, { fullPage: true });
           const header = readFileSync(outputPath)
