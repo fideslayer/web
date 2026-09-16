@@ -1,6 +1,7 @@
 /* eslint-disable i18next/no-literal-string */
 
 import { Badge } from "@mantine/core";
+import { NewThreadButton } from "./NewThreadButton";
 import { Sparkles } from "lucide-react";
 import type { ReactNode } from "react";
 import { AgentSuggestedPrompts } from "./AgentSuggestedPrompts";
@@ -9,9 +10,13 @@ import "./agent-surface.css";
 export function UserFacingAgentShell({
   children,
   status = "Ready",
+  onNewThread,
+  newThreadDisabled = false,
 }: {
   children: ReactNode;
   status?: ReactNode;
+  onNewThread?: () => void;
+  newThreadDisabled?: boolean;
 }) {
   return (
     <section
@@ -37,6 +42,9 @@ export function UserFacingAgentShell({
             {status}
           </Badge>
         </div>
+        {onNewThread ? (
+          <NewThreadButton onClick={onNewThread} disabled={newThreadDisabled} />
+        ) : null}
       </header>
       <div className="user-facing-agent-chat">
         <AgentSuggestedPrompts />
