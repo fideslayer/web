@@ -1,3 +1,4 @@
+@import "./onboarding-note-icon.css";
 .onboarding-options {
   display: grid;
   gap: var(--fl-layout-space-4);
@@ -56,9 +57,6 @@
   height: 3rem;
   justify-content: center;
   width: 3rem;
-}
-.onboarding-note svg {
-  flex: 0 0 auto;
 }
 .onboarding-choice-content {
   display: flex;

@@ -16,9 +16,6 @@ export function WriteApprovalAction({
   const { t } = useTranslation();
   return (
     <Stack gap="xs">
-      <Text fw={600} style={{ overflowWrap: "anywhere" }}>
-        {action.name}
-      </Text>
       {action.description && <Text size="sm">{action.description}</Text>}
       <Code
         c="var(--fl-color-text-default)"
@@ -29,6 +26,9 @@ export function WriteApprovalAction({
         {JSON.stringify(action.args, null, 2)}
       </Code>
       <Text size="sm">{t("agent.approval.scope")}</Text>
+      <Text fw={600} style={{ overflowWrap: "anywhere" }}>
+        {action.name}
+      </Text>
       <Group gap="xs">
         <Button
           size="xs"
