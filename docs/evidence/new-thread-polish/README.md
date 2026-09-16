@@ -12,6 +12,6 @@ Light/dark captures set both the shared `data-theme` and Mantine color-scheme
 attributes in an isolated browser. Existing chat/composer styling is not part of
 this polish. The owned SDK story uses fixture-only messages and no live runtime.
 
-Canonical component/route baselines must be regenerated with the repository
-scripts before pushing. Full screenshot validation was paused to avoid contention
-with #604's merge gates; these focused captures do not replace pre-push checks.
+Canonical component/route baselines are generated separately by the repository
+scripts and committed alongside this visual change. These focused captures
+supplement, rather than replace, the normal pre-push screenshot and browser gates.
