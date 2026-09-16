@@ -8,6 +8,7 @@ import { createRoot } from "react-dom/client";
 import { afterEach, vi } from "vitest";
 import { z } from "zod";
 import { I18nProvider } from "../../i18n";
+import { DynamicDashboardGrid } from "../../app/dynamic-dashboard/DynamicDashboardGrid";
 import { UserFacingAgent } from "./UserFacingAgent";
 import { InteractiveAgentAssistantPage } from "./AgentAssistantPage";
 import { BrowserRouter } from "react-router-dom";
@@ -40,7 +41,11 @@ export function renderAgent(surface = "sidebar") {
           enableInspector={false}
         >
           <BrowserRouter>
-            {surface === "sidebar" ? (
+            {surface === "dynamic-dashboard" ? (
+              <DynamicDashboardGrid>
+                <UserFacingAgent />
+              </DynamicDashboardGrid>
+            ) : surface === "sidebar" ? (
               <UserFacingAgent />
             ) : (
               <CopilotChatConfigurationProvider agentId="default">

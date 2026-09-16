@@ -6,7 +6,7 @@ const newThread = () =>
   page.getByRole("button", { name: "New thread", exact: true });
 const composer = () => page.getByTestId("copilot-chat-textarea");
 
-test.each(["sidebar", "page"])(
+test.each(["sidebar", "page", "dynamic-dashboard"])(
   "%s: New thread rotates the SDK thread and clears messages, state and draft",
   async (surface) => {
     const agent = renderAgent(surface);
@@ -82,7 +82,7 @@ test("onboarding: each new thread has exactly one fresh welcome and no old conve
   await expect.element(newThread()).toBeEnabled();
 });
 
-test.each(["sidebar", "page"])(
+test.each(["sidebar", "page", "dynamic-dashboard"])(
   "%s: active response blocks switching; keyboard new thread preserves old history and sends under new id",
   async (surface) => {
     const runtime = createRuntimeFixture();

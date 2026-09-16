@@ -33,22 +33,24 @@ test("dynamic dashboard is an independent Next client route, not the System page
   );
 });
 
-test("dynamic route evidence covers empty, selected, mobile and expanded states", () => {
+test("empty agent workspace evidence covers default, mobile, expanded and pinned states", () => {
   const captures = routes.filter(
     (route) => route.path === "/dynamic-dashboard",
   );
-  assert.ok(captures.some((route) => !route.dynamicSystem));
-  assert.ok(
-    captures.some(
-      (route) => route.dynamicSystem && route.viewport === "mobile",
-    ),
+  assert.ok(captures.some((route) => route.viewport === "mobile"));
+  assert.ok(captures.some((route) => route.spatialExpanded));
+  assert.ok(captures.some((route) => route.spatialPinned));
+  const grid = read("src/app/dynamic-dashboard/DynamicDashboardGrid.tsx");
+  assert.match(grid, /plugins={\[\]}/);
+  assert.match(grid, /composer: children/);
+  const page = read("src/app/dynamic-dashboard/DynamicDashboardPage.tsx");
+  assert.match(page, /<UserFacingAgent \/>/);
+  assert.match(page, /agentReconnectRequested/);
+  assert.doesNotMatch(page, /useSystemsQuery|NativeSelect|DynamicSystemCards/);
+  const shell = read("src/app/AppShell.tsx");
+  assert.match(
+    shell,
+    /pathname === APP_PATHS.assistant \|\| isDynamicDashboard/,
   );
-  assert.ok(
-    captures.some((route) => route.dynamicSystem && route.spatialExpanded),
-  );
-  assert.ok(
-    captures.every((route) =>
-      route.output.startsWith("app/dynamic-dashboard/screenshots/"),
-    ),
-  );
+  assert.match(shell, /!routeOwnsAgent/);
 });

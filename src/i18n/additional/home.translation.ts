@@ -3,8 +3,6 @@
 export const HOME_TRANSLATIONS = {
   en: {
     "app.layout.dynamicDashboard": "Dynamic dashboard",
-    "app.layout.dynamicDashboardEmpty":
-      "Select a workspace and a System to view live readiness cards.",
     "ui.home.selectedSystem": "Selected System",
     "ui.home.selectedSystemDescription":
       "System owns Flows and Environments. Runs below are only the runs for this selected System.",
@@ -20,8 +18,6 @@ export const HOME_TRANSLATIONS = {
   },
   hi: {
     "app.layout.dynamicDashboard": "डायनेमिक डैशबोर्ड",
-    "app.layout.dynamicDashboardEmpty":
-      "तैयारी की लाइव जानकारी देखने के लिए कार्यक्षेत्र और सिस्टम चुनें।",
     "ui.home.selectedSystem": "चयनित सिस्टम",
     "ui.home.selectedSystemDescription":
       "सिस्टम प्रवाह और वातावरण का स्वामी है। नीचे दिए गए रन केवल इस चयनित सिस्टम के लिए रन हैं।",
@@ -37,8 +33,6 @@ export const HOME_TRANSLATIONS = {
   },
   es: {
     "app.layout.dynamicDashboard": "Panel dinámico",
-    "app.layout.dynamicDashboardEmpty":
-      "Selecciona un espacio de trabajo y un sistema para ver su preparación.",
     "ui.home.selectedSystem": "Sistema seleccionado",
     "ui.home.selectedSystemDescription":
       "El sistema contiene los flujos y entornos. Las ejecuciones mostradas pertenecen solo a este sistema.",
@@ -55,8 +49,6 @@ export const HOME_TRANSLATIONS = {
   },
   he: {
     "app.layout.dynamicDashboard": "לוח בקרה דינמי",
-    "app.layout.dynamicDashboardEmpty":
-      "יש לבחור סביבת עבודה ומערכת כדי להציג נתוני מוכנות עדכניים.",
     "ui.home.selectedSystem": "מערכת נבחרת",
     "ui.home.selectedSystemDescription":
       "המערכת מכילה את הזרימות והסביבות. ההרצות המוצגות שייכות רק למערכת שנבחרה.",

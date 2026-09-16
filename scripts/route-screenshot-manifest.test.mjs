@@ -118,7 +118,7 @@ test("overview, settings, and environments have real desktop and mobile captures
   }
 });
 
-test("system spatial dashboard has expanded plugin regression evidence", () => {
+test("empty agent dashboard has expanded main-stage regression evidence", () => {
   const expanded = routes.find((route) => route.spatialExpanded);
   assert.equal(expanded?.path, "/dynamic-dashboard");
   assert.ok(outputPathFor(expanded).endsWith("expanded.desktop.png"));

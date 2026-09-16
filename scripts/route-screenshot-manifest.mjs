@@ -55,32 +55,22 @@ export const routes = [
   },
   {
     path: "/dynamic-dashboard",
-    output: "app/dynamic-dashboard/screenshots/empty.png",
+    output: "app/dynamic-dashboard/screenshots/default.png",
   },
   {
     path: "/dynamic-dashboard",
     output: "app/dynamic-dashboard/screenshots/default.png",
-    dynamicSystem: "demo-system",
-    spatialGrid: true,
-  },
-  {
-    path: "/dynamic-dashboard",
-    output: "app/dynamic-dashboard/screenshots/default.png",
-    dynamicSystem: "demo-system",
     viewport: "mobile",
   },
   {
     path: "/dynamic-dashboard",
     output: "app/dynamic-dashboard/screenshots/expanded.png",
-    dynamicSystem: "demo-system",
     spatialExpanded: true,
-    spatialGrid: true,
   },
   {
     path: "/dynamic-dashboard",
-    output: "app/dynamic-dashboard/screenshots/next-step.png",
-    dynamicSystem: "demo-system",
-    scrollToHeading: "Recommended next step",
+    output: "app/dynamic-dashboard/screenshots/pinned.png",
+    spatialPinned: true,
   },
   {
     path: "/development/reports",

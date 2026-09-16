@@ -241,11 +241,7 @@ async function main() {
       const routesToVisit = runA11y
         ? routes.filter(
             (route, index) =>
-              routes.findIndex(
-                (other) =>
-                  other.path === route.path &&
-                  other.dynamicSystem === route.dynamicSystem,
-              ) === index,
+              routes.findIndex((other) => other.path === route.path) === index,
           )
         : routes;
 
@@ -303,37 +299,16 @@ async function main() {
           await page.locator(".environment-save-bar").waitFor();
         }
         if (route.path === "/dynamic-dashboard") {
-          if (route.dynamicSystem) {
-            await page
-              .getByRole("combobox", { name: "Select a System", exact: true })
-              .selectOption(route.dynamicSystem);
-            await page
-              .getByRole("heading", {
-                name: "Recommended next step",
-                exact: true,
-              })
-              .waitFor();
-            await verifyDynamicDashboard(page);
-          } else {
-            await page
-              .getByText(
-                "Select a workspace and a System to view live readiness cards.",
-                { exact: true },
-              )
-              .waitFor();
-            if (await page.locator(".dynamic-dashboard-grid").count())
-              throw new Error("No grid may render without a selected System");
-          }
+          await verifyDynamicDashboard(page);
         }
         if (route.spatialExpanded) {
-          const panel = page.getByRole("region", {
-            name: "Environments",
-            exact: true,
-          });
-          await panel.getByRole("combobox").selectOption("2x2");
-          if ((await panel.getAttribute("data-size")) !== "2x2") {
-            throw new Error("System dashboard plugin did not expand");
-          }
+          await page
+            .locator(".spg-stage")
+            .getByRole("button", { name: "Expand ↗", exact: true })
+            .click();
+        }
+        if (route.spatialPinned) {
+          await page.locator(".spg-stage-lock").click();
         }
         const brokenImages = await page
           .locator("img")
