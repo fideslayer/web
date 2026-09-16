@@ -4,6 +4,7 @@ import {
   CopilotKit,
 } from "@copilotkit/react-core/v2";
 import { MantineProvider } from "@mantine/core";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createRoot } from "react-dom/client";
 import { afterEach, vi } from "vitest";
 import { z } from "zod";
@@ -33,29 +34,35 @@ export function renderAgent(surface = "sidebar") {
   document.body.append(container);
   root = createRoot(container);
   root.render(
-    <MantineProvider>
-      <I18nProvider initialLocale="en">
-        <CopilotKit
-          agents__unsafe_dev_only={{ default: agent }}
-          enableInspector={false}
-        >
-          <BrowserRouter>
-            {surface === "sidebar" ? (
-              <UserFacingAgent />
-            ) : (
-              <CopilotChatConfigurationProvider agentId="default">
-                <InteractiveAgentAssistantPage />
-              </CopilotChatConfigurationProvider>
-            )}
-          </BrowserRouter>
-        </CopilotKit>
-      </I18nProvider>
-    </MantineProvider>,
+    <QueryClientProvider
+      client={
+        new QueryClient({ defaultOptions: { queries: { retry: false } } })
+      }
+    >
+      <MantineProvider>
+        <I18nProvider initialLocale="en">
+          <CopilotKit
+            agents__unsafe_dev_only={{ default: agent }}
+            enableInspector={false}
+          >
+            <BrowserRouter>
+              {surface === "sidebar" ? (
+                <UserFacingAgent />
+              ) : (
+                <CopilotChatConfigurationProvider agentId="default">
+                  <InteractiveAgentAssistantPage />
+                </CopilotChatConfigurationProvider>
+              )}
+            </BrowserRouter>
+          </CopilotKit>
+        </I18nProvider>
+      </MantineProvider>
+    </QueryClientProvider>,
   );
   return agent;
 }
 
-export function createRuntimeFixture() {
+export function createRuntimeFixture(outcome?: object) {
   const requests: {
     threadId: string;
     messages: { content: string }[];
@@ -66,6 +73,8 @@ export function createRuntimeFixture() {
   vi.stubGlobal(
     "fetch",
     vi.fn(async (_url: unknown, init: RequestInit) => {
+      if (init.method === "GET")
+        return Response.json({ alwaysApprovedTools: [] });
       const body = z
         .object({
           threadId: z.string(),
@@ -90,9 +99,16 @@ export function createRuntimeFixture() {
           });
           finish = () => {
             event({
+              type: "TEXT_MESSAGE_START",
+              messageId: "empty-ai",
+              role: "assistant",
+            });
+            event({ type: "TEXT_MESSAGE_END", messageId: "empty-ai" });
+            event({
               type: "RUN_FINISHED",
               threadId: body.threadId,
               runId: body.runId,
+              ...(outcome ? { outcome } : {}),
             });
             controller.close();
           };

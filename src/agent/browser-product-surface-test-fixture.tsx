@@ -1,4 +1,6 @@
 import { MantineProvider } from "@mantine/core";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { useState } from "react";
 import { Provider } from "react-redux";
 import { MemoryRouter } from "react-router-dom";
 import { store } from "../app/store";
@@ -9,20 +11,25 @@ import { AgentAssistantPage } from "../components/UserFacingAgent/AgentAssistant
 
 /** Production consumers, with only their ordinary application providers supplied. */
 export function ProductSurface({ surface }: { surface: string }) {
+  const [queryClient] = useState(
+    () => new QueryClient({ defaultOptions: { queries: { retry: false } } }),
+  );
   store.dispatch(agentRuntimeAvailable());
   return (
     <Provider store={store}>
-      <MantineProvider>
-        <I18nProvider initialLocale="en">
-          <MemoryRouter>
-            {surface === "user-facing-agent-chat" ? (
-              <UserFacingAgent />
-            ) : (
-              <AgentAssistantPage />
-            )}
-          </MemoryRouter>
-        </I18nProvider>
-      </MantineProvider>
+      <QueryClientProvider client={queryClient}>
+        <MantineProvider>
+          <I18nProvider initialLocale="en">
+            <MemoryRouter>
+              {surface === "user-facing-agent-chat" ? (
+                <UserFacingAgent />
+              ) : (
+                <AgentAssistantPage />
+              )}
+            </MemoryRouter>
+          </I18nProvider>
+        </MantineProvider>
+      </QueryClientProvider>
     </Provider>
   );
 }
