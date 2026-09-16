@@ -65,6 +65,13 @@ test("renders actual saved Mermaid SVG on the Flow detail page", async () => {
       { timeout: 15_000 },
     )
     .toContain("Saved source");
+  // Mermaid 11 uses global htmlLabels; SVG text must not become HTML labels.
+  expect(
+    container?.querySelector(".mermaid-flowchart foreignObject"),
+  ).toBeNull();
+  expect(
+    container?.querySelector(".mermaid-flowchart svg text"),
+  ).not.toBeNull();
   const diagram = page.getByRole("img", { name: "Flowchart diagram" });
   await expect.element(diagram).toBeVisible();
   expect(
