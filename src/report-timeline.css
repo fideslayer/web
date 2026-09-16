@@ -1,6 +1,6 @@
 .timeline-list {
   display: grid;
-  gap: 0.5rem;
+  gap: var(--fl-layout-space-2);
   list-style-position: inside;
   margin: 0;
   max-width: 47.5rem;
@@ -9,10 +9,10 @@
 .timeline-list li {
   background: var(--fl-color-bg-subtle);
   border: 0.0625rem solid var(--fl-color-border-default);
-  border-radius: 0.5rem;
+  border-radius: var(--fl-layout-radius-md);
   display: grid;
-  gap: 0.25rem;
-  padding: 0.625rem 0.75rem;
+  gap: var(--fl-layout-space-1);
+  padding: var(--fl-layout-space-2-5) var(--fl-layout-space-3);
 }
 .timeline-list span,
 .timeline-list small {

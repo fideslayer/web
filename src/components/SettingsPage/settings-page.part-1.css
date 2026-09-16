@@ -1,21 +1,21 @@
 .settings-page {
   display: grid;
-  gap: 1.125rem;
+  gap: var(--fl-layout-space-1-125);
   max-width: 68.75rem;
   min-width: 0;
 }
 .settings-card {
   background: var(--fl-color-bg-subtle);
   border: 0.0625rem solid var(--fl-color-border-default);
-  border-radius: 1rem;
+  border-radius: var(--fl-layout-radius-lg);
   display: grid;
-  gap: 1.125rem;
+  gap: var(--fl-layout-space-1-125);
   min-width: 0;
-  padding: 1.25rem;
+  padding: var(--fl-layout-space-5);
 }
 .settings-card h3 {
   font-size: 1.125rem;
-  margin: 0 0 0.375rem;
+  margin: 0 0 var(--fl-layout-space-1-5);
 }
 .settings-card .theme-switcher {
   margin: 0;
@@ -31,13 +31,13 @@
   border: 0.0625rem solid var(--fl-color-border-default);
   border-radius: 0.875rem;
   display: flex;
-  gap: 0.875rem;
+  gap: var(--fl-layout-space-3-5);
   justify-content: space-between;
-  padding: 0.875rem;
+  padding: var(--fl-layout-space-3-5);
 }
 .settings-toggle-card span {
   display: grid;
-  gap: 0.25rem;
+  gap: var(--fl-layout-space-1);
 }
 
 .settings-toggle-card small {
@@ -51,14 +51,14 @@
 
 .environment-settings-shell {
   display: grid;
-  gap: 1rem;
+  gap: var(--fl-layout-space-4);
   min-width: 0;
-  padding-bottom: 7rem;
+  padding-bottom: var(--fl-layout-space-7);
 }
 
 .environment-summary-grid {
   display: grid;
-  gap: 0.75rem;
+  gap: var(--fl-layout-space-3);
   grid-template-columns: repeat(4, minmax(0, 1fr));
   min-width: 0;
 }
@@ -72,13 +72,13 @@
     rgba(15, 23, 42, 0)
   );
   border: 0.0625rem solid var(--fl-color-border-default);
-  border-radius: 1rem;
-  padding: 1rem;
+  border-radius: var(--fl-layout-radius-lg);
+  padding: var(--fl-layout-space-4);
 }
 
 .environment-summary-grid article {
   display: grid;
-  gap: 0.375rem;
+  gap: var(--fl-layout-space-1-5);
   min-width: 0;
 }
 

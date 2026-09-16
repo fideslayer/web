@@ -1,5 +1,5 @@
 .auth-actions {
-  margin-top: 1.5rem;
+  margin-top: var(--fl-layout-space-6);
 }
 .auth-progress {
   align-items: center;
@@ -8,13 +8,13 @@
   font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.04em;
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--fl-layout-space-6);
   text-transform: uppercase;
 }
 .auth-progress-step {
   align-items: center;
   display: inline-flex;
-  gap: 0.375rem;
+  gap: var(--fl-layout-space-1-5);
   white-space: nowrap;
 }
 .auth-progress-step::first-letter {
@@ -31,5 +31,5 @@
   background: var(--fl-color-border-default);
   flex: 1;
   height: 0.0625rem;
-  margin: 0 0.75rem;
+  margin: 0 var(--fl-layout-space-3);
 }

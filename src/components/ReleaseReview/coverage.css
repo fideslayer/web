@@ -1,10 +1,10 @@
 .flow-coverage-card {
-  padding: 1rem;
+  padding: var(--fl-layout-space-4);
 }
 .agent-synthesis-card {
   display: grid;
-  gap: 0.85rem;
-  padding: 1rem;
+  gap: var(--fl-layout-space-0-85);
+  padding: var(--fl-layout-space-4);
 }
 .synthesis-heading {
   grid-template-columns: minmax(0, 1fr) auto;
@@ -14,12 +14,12 @@
 .evidence-requirements-matrix {
   background: rgba(15, 23, 42, 0.45);
   border: 0.0625rem solid var(--fl-color-border-default);
-  border-radius: 1rem;
-  padding: 0.85rem;
+  border-radius: var(--fl-layout-radius-lg);
+  padding: var(--fl-layout-space-0-85);
 }
 .synthesis-list ul {
-  margin: 0.5rem 0 0;
-  padding-left: 1.2rem;
+  margin: var(--fl-layout-space-2) 0 0;
+  padding-left: var(--fl-layout-space-1-2);
 }
 :root[data-theme="light"] .synthesis-list,
 :root[data-theme="light"] .evidence-requirements-matrix {
@@ -28,9 +28,9 @@
 .evidence-requirement-row {
   border-top: 0.0625rem solid var(--fl-color-border-default);
   display: grid;
-  gap: 0.35rem;
+  gap: var(--fl-layout-space-0-35);
   grid-template-columns: minmax(0, 1fr) auto auto;
-  padding: 0.55rem 0;
+  padding: var(--fl-layout-space-0-55) 0;
 }
 .evidence-requirement-row.missing {
   color: #fde68a;
@@ -39,34 +39,34 @@
 .coverage-row {
   align-items: center;
   display: grid;
-  gap: 1rem;
+  gap: var(--fl-layout-space-4);
   grid-template-columns: minmax(15rem, 1fr) 6.875rem 7.5rem 6.875rem 8.125rem;
 }
 .section-heading-row {
   color: var(--fl-color-text-muted);
-  margin-bottom: 0.75rem;
+  margin-bottom: var(--fl-layout-space-3);
 }
 .coverage-row {
   border-top: 0.0625rem solid var(--fl-color-border-default);
   color: inherit;
-  padding: 0.9rem 0;
+  padding: var(--fl-layout-space-0-9) 0;
   text-decoration: none;
 }
 .coverage-row:first-of-type {
   border-top: 0;
 }
 .coverage-row p {
-  margin: 0.25rem 0 0;
+  margin: var(--fl-layout-space-1) 0 0;
 }
 .coverage-status {
   border-radius: 62.4375rem;
   font-size: 0.78rem;
   font-weight: 800;
-  padding: 0.35rem 0.65rem;
+  padding: var(--fl-layout-space-0-35) var(--fl-layout-space-0-65);
   text-align: center;
 }
 .release-side-rail {
   display: grid;
-  gap: 1rem;
+  gap: var(--fl-layout-space-4);
   grid-template-columns: minmax(0, 1fr) minmax(18.75rem, 0.7fr);
 }

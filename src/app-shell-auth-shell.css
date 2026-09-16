@@ -1,7 +1,7 @@
 main {
   grid-area: main;
   min-width: 0;
-  padding: 1.5rem;
+  padding: var(--fl-layout-space-6);
   overflow-y: auto;
 }
 .secondary-button {
@@ -24,16 +24,16 @@ main {
   color: var(--fl-color-text-default);
   display: flex;
   min-height: 100vh;
-  padding: 1.5rem;
+  padding: var(--fl-layout-space-6);
 }
 .auth-card {
   background: var(--fl-color-bg-subtle);
   border: 0.0625rem solid var(--fl-color-border-default);
-  border-radius: 1rem;
+  border-radius: var(--fl-layout-radius-lg);
   box-shadow: 0 1.125rem 3.125rem var(--fl-color-text-default);
   margin: 0 auto;
   max-width: 28rem;
-  padding: 2.25rem;
+  padding: var(--fl-layout-space-2-25);
   width: 100%;
 }
 .auth-brand {
@@ -46,7 +46,7 @@ main {
   font-weight: 800;
   height: 2.25rem;
   justify-content: center;
-  margin-bottom: 1.125rem;
+  margin-bottom: var(--fl-layout-space-1-125);
   width: 2.25rem;
 }
 .auth-card .eyebrow {
@@ -54,14 +54,14 @@ main {
   font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.1em;
-  margin: 0 0 0.625rem;
+  margin: 0 0 var(--fl-layout-space-2-5);
   text-transform: uppercase;
 }
 .auth-card h1 {
   font-size: 1.875rem;
   letter-spacing: -0.03em;
   line-height: 1.1;
-  margin: 0 0 0.625rem;
+  margin: 0 0 var(--fl-layout-space-2-5);
 }
 .auth-card > .muted {
   line-height: 1.55;

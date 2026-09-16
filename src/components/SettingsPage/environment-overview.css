@@ -1,13 +1,13 @@
 .environment-settings-shell {
   display: grid;
-  gap: 1rem;
+  gap: var(--fl-layout-space-4);
   min-width: 0;
-  padding-bottom: 7rem;
+  padding-bottom: var(--fl-layout-space-7);
 }
 
 .environment-summary-grid {
   display: grid;
-  gap: 0.75rem;
+  gap: var(--fl-layout-space-3);
   grid-template-columns: repeat(4, minmax(0, 1fr));
   min-width: 0;
 }
@@ -21,13 +21,13 @@
     rgba(15, 23, 42, 0)
   );
   border: 0.0625rem solid var(--fl-color-border-default);
-  border-radius: 1rem;
-  padding: 1rem;
+  border-radius: var(--fl-layout-radius-lg);
+  padding: var(--fl-layout-space-4);
 }
 
 .environment-summary-grid article {
   display: grid;
-  gap: 0.375rem;
+  gap: var(--fl-layout-space-1-5);
   min-width: 0;
 }
 
@@ -48,7 +48,7 @@
 .environment-management-layout {
   align-items: start;
   display: grid;
-  gap: 1rem;
+  gap: var(--fl-layout-space-4);
   grid-template-columns: minmax(0, 1fr) 20rem;
   min-width: 0;
 }

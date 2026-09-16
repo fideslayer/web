@@ -11,7 +11,7 @@
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
-  padding-bottom: 5rem;
+  padding-bottom: var(--fl-layout-space-20);
 }
 
 .user-facing-agent-chat [data-testid="copilot-welcome-screen"] {

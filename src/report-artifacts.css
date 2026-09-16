@@ -1,12 +1,12 @@
 .shots {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: var(--fl-layout-space-3);
 }
 .shots a {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: var(--fl-layout-space-1);
   color: var(--fl-color-text-muted);
   font-size: 0.75rem;
   text-decoration: none;
@@ -14,7 +14,7 @@
 .shots img {
   width: 16.25rem;
   border: 0.0625rem solid var(--fl-color-border-default);
-  border-radius: 0.5rem;
+  border-radius: var(--fl-layout-radius-md);
   background: var(--fl-color-text-on-primary);
 }
 .files {

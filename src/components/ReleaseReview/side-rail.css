@@ -1,21 +1,21 @@
 .release-side-rail > section {
-  padding: 1rem;
+  padding: var(--fl-layout-space-4);
 }
 .question-card {
   background: rgba(245, 158, 11, 0.1);
-  border: 1px solid rgba(245, 158, 11, 0.45);
-  border-radius: 18px;
-  margin-top: 0.75rem;
-  padding: 1rem;
+  border: 0.0625rem solid rgba(245, 158, 11, 0.45);
+  border-radius: 1.125rem;
+  margin-top: var(--fl-layout-space-3);
+  padding: var(--fl-layout-space-4);
 }
 .question-card h3 {
-  margin: 0 0 0.35rem;
+  margin: 0 0 var(--fl-layout-space-0-35);
 }
 .question-card button {
-  margin-right: 0.5rem;
+  margin-right: var(--fl-layout-space-2);
 }
 .evidence-bundle-card ul {
   line-height: 1.8;
-  margin: 0.5rem 0;
-  padding-left: 1.2rem;
+  margin: var(--fl-layout-space-2) 0;
+  padding-left: var(--fl-layout-space-1-2);
 }

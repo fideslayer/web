@@ -1,31 +1,28 @@
 .onboarding-options {
   display: grid;
-  gap: 1rem;
+  gap: var(--fl-layout-space-4);
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-
 .onboarding-choice {
   background: var(--fl-color-bg-subtle);
   border: 0.0625rem solid var(--fl-color-border-default);
   border-radius: 1.25rem;
   display: grid;
-  gap: 1.25rem;
+  gap: var(--fl-layout-space-5);
   grid-template-columns: auto minmax(0, 1fr);
   min-height: 20.625rem;
-  padding: 1.5rem;
+  padding: var(--fl-layout-space-6);
   transition:
     border-color 160ms ease,
     transform 160ms ease,
     box-shadow 160ms ease;
 }
-
 .onboarding-choice:hover,
 .onboarding-choice:focus-within {
   border-color: var(--fl-color-action-primary-default);
   box-shadow: 0 1.125rem 2.75rem rgb(0 0 0 / 14%);
-  transform: translateY(-0.125rem);
+  transform: translateY(calc(-1 * var(--fl-layout-space-0-5)));
 }
-
 .onboarding-choice-guided {
   background: linear-gradient(
     145deg,
@@ -37,7 +34,6 @@
     )
   );
 }
-
 .onboarding-choice-manual {
   background: linear-gradient(
     145deg,
@@ -49,7 +45,6 @@
     )
   );
 }
-
 .onboarding-choice-icon {
   align-items: center;
   background: var(--fl-color-bg-inset);
@@ -65,35 +60,30 @@
 .onboarding-note svg {
   flex: 0 0 auto;
 }
-
 .onboarding-choice-content {
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
-
 .onboarding-choice-label {
   color: var(--fl-color-text-muted);
   font-size: 0.6875rem;
   font-weight: 800;
   letter-spacing: 0.12em;
-  margin: 0.125rem 0 0.875rem;
+  margin: var(--fl-layout-space-0-5) 0 var(--fl-layout-space-3-5);
   text-transform: uppercase;
 }
-
 .onboarding-choice h2 {
   font-size: 1.625rem;
   letter-spacing: -0.03em;
   margin: 0;
 }
-
 .onboarding-choice-content > p:not(.onboarding-choice-label) {
   color: var(--fl-color-text-muted);
   line-height: 1.6;
-  margin: 0.75rem 0 1.5rem;
+  margin: var(--fl-layout-space-3) 0 var(--fl-layout-space-6);
   max-width: 42ch;
 }
-
 .onboarding-choice-action {
   align-items: center;
   border: 0.0625rem solid var(--fl-color-border-default);
@@ -105,7 +95,7 @@
   justify-content: center;
   margin-top: auto;
   min-height: 2.75rem;
-  padding: 0.625rem 1rem;
+  padding: var(--fl-layout-space-2-5) var(--fl-layout-space-4);
   text-decoration: none;
   width: fit-content;
 }

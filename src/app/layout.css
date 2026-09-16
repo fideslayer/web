@@ -1,15 +1,15 @@
 .onboarding-page {
   display: grid;
-  gap: 2rem;
+  gap: var(--fl-layout-space-8);
   margin: 0 auto;
   max-width: 65rem;
-  padding: 1.5rem 0 3.5rem;
+  padding: var(--fl-layout-space-6) 0 var(--fl-layout-space-3-5);
 }
 
 .onboarding-header {
   align-items: start;
   display: flex;
-  gap: 1.5rem;
+  gap: var(--fl-layout-space-6);
   justify-content: space-between;
 }
 
@@ -25,7 +25,7 @@
   color: var(--fl-color-text-muted);
   font-size: 1.0625rem;
   line-height: 1.6;
-  margin: 1rem 0 0;
+  margin: var(--fl-layout-space-4) 0 0;
   max-width: 42.5rem;
 }
 
@@ -34,5 +34,5 @@
   flex: 0 0 auto;
   font-size: 0.8125rem;
   font-weight: 700;
-  padding-top: 0.5rem;
+  padding-top: var(--fl-layout-space-2);
 }

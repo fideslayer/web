@@ -4,14 +4,14 @@
 
 h1 {
   font-size: 1.25rem;
-  margin: 0 0 0.25rem;
+  margin: 0 0 var(--fl-layout-space-1);
 }
 h2 {
   font-size: 0.8125rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--fl-color-text-muted);
-  margin: 1.25rem 0 0.5rem;
+  margin: var(--fl-layout-space-5) 0 var(--fl-layout-space-2);
 }
 .brand-link {
   color: inherit;
@@ -21,13 +21,13 @@ h2 {
 .new-flow-link,
 .settings-link {
   align-items: center;
-  border-radius: 0.5rem;
+  border-radius: var(--fl-layout-radius-md);
   display: flex;
   font-size: 0.8125rem;
   font-weight: 600;
   justify-content: center;
-  margin: 0 0 0.625rem;
-  padding: 0.625rem 0.75rem;
+  margin: 0 0 var(--fl-layout-space-2-5);
+  padding: var(--fl-layout-space-2-5) var(--fl-layout-space-3);
   text-decoration: none;
 }
 .new-flow-link {
@@ -51,7 +51,7 @@ h2 {
 .tag {
   font-size: 0.75rem;
   color: var(--fl-color-text-muted);
-  margin: 0 0 1rem;
+  margin: 0 0 var(--fl-layout-space-4);
 }
 .active-system-pill,
 .system-required-note {
@@ -59,13 +59,13 @@ h2 {
   border-radius: 0.625rem;
   color: var(--fl-color-text-muted);
   font-size: 0.75rem;
-  margin: 0 0 0.75rem;
-  padding: 0.625rem;
+  margin: 0 0 var(--fl-layout-space-3);
+  padding: var(--fl-layout-space-2-5);
 }
 .active-system-pill strong {
   color: var(--fl-color-text-default);
   display: block;
-  margin-top: 0.25rem;
+  margin-top: var(--fl-layout-space-1);
 }
 .workspace-home,
 .system-home {
@@ -73,7 +73,7 @@ h2 {
 }
 .system-card-grid {
   display: grid;
-  gap: 1rem;
+  gap: var(--fl-layout-space-4);
   grid-template-columns: repeat(auto-fit, minmax(16.25rem, 1fr));
 }
 .system-card-link,
@@ -84,8 +84,8 @@ h2 {
   color: inherit;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  padding: 1.125rem;
+  gap: var(--fl-layout-space-2);
+  padding: var(--fl-layout-space-1-125);
   text-decoration: none;
 }
 a.system-card-link:hover,
