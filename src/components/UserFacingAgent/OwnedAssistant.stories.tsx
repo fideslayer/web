@@ -1,36 +1,43 @@
-import { HttpAgent, type Message, type RunAgentInput } from "@ag-ui/client";
+import {
+  fixtureMessages,
+  ScreenshotAgent,
+} from "./owned-assistant-screenshot-fixture";
 import { CopilotChat, CopilotKit } from "@copilotkit/react-core/v2";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { useState } from "react";
+import { useState, type ComponentProps } from "react";
+import { WriteApprovalInterrupt } from "../../agent/WriteApprovalInterrupt";
+import { ConversationWriteGrantsView } from "../WriteApproval/ConversationWriteGrantsView";
 import { AgentChatView } from "../../agent/AgentChatView";
 import { I18nProvider } from "../../i18n";
 import { UserFacingAgentShell } from "./UserFacingAgentShell";
 import { NewThreadButton } from "./NewThreadButton";
 import "@copilotkit/react-core/v2/styles.css";
 
-const fixtureMessages: Message[] = [
-  {
-    id: "fixture-question",
-    role: "user",
-    content: "FIXTURE: Review my release.",
-  },
-  {
-    id: "fixture-answer",
-    role: "assistant",
-    content:
-      "FIXTURE assistant response: Review release evidence before starting a check. " +
-      "No live tools or product data were used.",
-  },
-];
-
-class ScreenshotAgent extends HttpAgent {
-  connect(input: RunAgentInput) {
-    return this.run(input);
-  }
-}
+const WriteApprovalFixtureView = Object.assign(
+  (props: ComponentProps<typeof AgentChatView>) => (
+    <>
+      <ConversationWriteGrantsView
+        tools={[]}
+        pending={false}
+        disabled={false}
+        error={false}
+        onRevoke={() => {}}
+      />
+      <WriteApprovalInterrupt />
+      <AgentChatView {...props} />
+    </>
+  ),
+  AgentChatView,
+);
 
 /** Screenshot fixtures only: real SDK rendering, no runtime or deployment proof. */
-function OwnedAssistantFixture({ page = false }: { page?: boolean }) {
+function OwnedAssistantFixture({
+  page = false,
+  write = false,
+}: {
+  page?: boolean;
+  write?: boolean;
+}) {
   const [agents] = useState(() => ({
     default: new ScreenshotAgent({
       agentId: "default",
@@ -43,7 +50,33 @@ function OwnedAssistantFixture({ page = false }: { page?: boolean }) {
         const events = [
           { type: "RUN_STARTED", threadId, runId },
           { type: "MESSAGES_SNAPSHOT", messages: fixtureMessages },
-          { type: "RUN_FINISHED", threadId, runId },
+          {
+            type: "RUN_FINISHED",
+            threadId,
+            runId,
+            ...(write
+              ? {
+                  outcome: {
+                    type: "interrupt",
+                    interrupts: [
+                      {
+                        id: "fixture-write",
+                        reason: "write_approval",
+                        metadata: {
+                          actionRequests: [
+                            {
+                              name: "create_system",
+                              args: { name: "Checkout", workspace: "demo" },
+                              description: "Create a system in your workspace",
+                            },
+                          ],
+                        },
+                      },
+                    ],
+                  },
+                }
+              : {}),
+          },
         ];
         return new Response(
           events.map((event) => `data: ${JSON.stringify(event)}\n\n`).join(""),
@@ -58,7 +91,7 @@ function OwnedAssistantFixture({ page = false }: { page?: boolean }) {
     <CopilotChat
       agentId="default"
       threadId="owned-assistant-screenshot-fixture"
-      chatView={AgentChatView}
+      chatView={write ? WriteApprovalFixtureView : AgentChatView}
       attachments={{ enabled: false }}
     />
   );
@@ -105,3 +138,6 @@ type Story = StoryObj<typeof meta>;
 
 export const OwnedAssistantSidebar: Story = {};
 export const OwnedAssistantPage: Story = { args: { page: true } };
+
+export const WriteApprovalSidebar: Story = { args: { write: true } };
+export const WriteApprovalPage: Story = { args: { write: true, page: true } };

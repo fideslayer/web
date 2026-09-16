@@ -4,6 +4,7 @@ import {
   CopilotKit,
 } from "@copilotkit/react-core/v2";
 import { MantineProvider } from "@mantine/core";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createRoot } from "react-dom/client";
 import { afterEach, vi } from "vitest";
 import { z } from "zod";
@@ -33,24 +34,30 @@ export function renderAgent(surface = "sidebar") {
   document.body.append(container);
   root = createRoot(container);
   root.render(
-    <MantineProvider>
-      <I18nProvider initialLocale="en">
-        <CopilotKit
-          agents__unsafe_dev_only={{ default: agent }}
-          enableInspector={false}
-        >
-          <BrowserRouter>
-            {surface === "sidebar" ? (
-              <UserFacingAgent />
-            ) : (
-              <CopilotChatConfigurationProvider agentId="default">
-                <InteractiveAgentAssistantPage />
-              </CopilotChatConfigurationProvider>
-            )}
-          </BrowserRouter>
-        </CopilotKit>
-      </I18nProvider>
-    </MantineProvider>,
+    <QueryClientProvider
+      client={
+        new QueryClient({ defaultOptions: { queries: { retry: false } } })
+      }
+    >
+      <MantineProvider>
+        <I18nProvider initialLocale="en">
+          <CopilotKit
+            agents__unsafe_dev_only={{ default: agent }}
+            enableInspector={false}
+          >
+            <BrowserRouter>
+              {surface === "sidebar" ? (
+                <UserFacingAgent />
+              ) : (
+                <CopilotChatConfigurationProvider agentId="default">
+                  <InteractiveAgentAssistantPage />
+                </CopilotChatConfigurationProvider>
+              )}
+            </BrowserRouter>
+          </CopilotKit>
+        </I18nProvider>
+      </MantineProvider>
+    </QueryClientProvider>,
   );
   return agent;
 }
@@ -66,6 +73,8 @@ export function createRuntimeFixture() {
   vi.stubGlobal(
     "fetch",
     vi.fn(async (_url: unknown, init: RequestInit) => {
+      if (init.method === "GET")
+        return Response.json({ alwaysApprovedTools: [] });
       const body = z
         .object({
           threadId: z.string(),

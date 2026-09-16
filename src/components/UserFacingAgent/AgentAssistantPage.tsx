@@ -2,7 +2,7 @@
 
 import { NewThreadButton } from "./NewThreadButton";
 import { useNewAgentThread } from "./use-new-agent-thread";
-import { AgentChatView } from "../../agent/AgentChatView";
+import { ApprovalChatView as AgentChatView } from "../../agent/ApprovalChatView";
 import { useEffect, useMemo, type ComponentProps } from "react"; // screenshot-policy: nonvisual-navigation-rewire — native Next navigation; rendered content unchanged.
 import { useSearchParams } from "next/navigation";
 import {

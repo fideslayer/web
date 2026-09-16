@@ -1,0 +1,7 @@
+/* A pending review is the current turn: keep the native scroll surface, but
+   remove its floating composer so it cannot obscure decisions or submit a
+   second turn while the server is waiting for approval. */
+.copilotKitChat:has([data-write-approval])
+  [data-testid="copilot-input-overlay"] {
+  display: none;
+}
