@@ -114,7 +114,7 @@ export function InteractiveAgentAssistantPage() {
   return (
     <section className="agent-assistant-page">
       <p className="eyebrow">FidesLayer assistant</p>
-      <div>
+      <div className="agent-assistant-title-row">
         <h2>Ask the FidesLayer agent</h2>
         <NewThreadButton onClick={startNewThread} disabled={disabled} />
       </div>

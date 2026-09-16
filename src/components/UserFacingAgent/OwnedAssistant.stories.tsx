@@ -5,6 +5,7 @@ import { useState } from "react";
 import { AgentChatView } from "../../agent/AgentChatView";
 import { I18nProvider } from "../../i18n";
 import { UserFacingAgentShell } from "./UserFacingAgentShell";
+import { NewThreadButton } from "./NewThreadButton";
 import "@copilotkit/react-core/v2/styles.css";
 
 const fixtureMessages: Message[] = [
@@ -72,7 +73,10 @@ function OwnedAssistantFixture({ page = false }: { page?: boolean }) {
         {page ? (
           <section className="agent-assistant-page" style={{ padding: 18 }}>
             <p className="eyebrow">FidesLayer assistant</p>
-            <h2>Ask the FidesLayer agent</h2>
+            <div className="agent-assistant-title-row">
+              <h2>Ask the FidesLayer agent</h2>
+              <NewThreadButton onClick={() => {}} />
+            </div>
             <p className="agent-assistant-description">
               FIXTURE — full-page SDK chat screenshot. No live runtime.
             </p>
@@ -80,7 +84,9 @@ function OwnedAssistantFixture({ page = false }: { page?: boolean }) {
           </section>
         ) : (
           <div className="agent-story-frame" style={{ height: 700 }}>
-            <UserFacingAgentShell status="Fixture">{chat}</UserFacingAgentShell>
+            <UserFacingAgentShell status="Fixture" onNewThread={() => {}}>
+              {chat}
+            </UserFacingAgentShell>
           </div>
         )}
       </CopilotKit>
