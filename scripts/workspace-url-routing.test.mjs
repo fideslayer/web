@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "vitest";
 
 const root = new URL("..", import.meta.url).pathname;
 const read = (path) => readFileSync(join(root, "src", path), "utf8");
+const assertTopFile = (path) =>
+  assert.doesNotThrow(() => statSync(join(root, path)), `${path} should exist`);
 
 test("workspace names have stable kebab-case URL segments", () => {
   const workspaceUrl = read("auth/workspace-url.ts");
@@ -27,8 +29,6 @@ test("workspace names have stable kebab-case URL segments", () => {
 });
 
 test("the app route and shell synchronize the selected workspace with the URL", () => {
-  const router = read("app/router.tsx");
-  const workspaceNameRouter = read("app/[workspaceName]/router.tsx");
   const layout = [
     read("app/AuthenticatedLayout.tsx"),
     read("app/AppShell.tsx"),
@@ -48,26 +48,8 @@ test("the app route and shell synchronize the selected workspace with the URL", 
     "utf8",
   );
 
-  assert.match(
-    router,
-    /\.\.\.workspaceNameRoutes/,
-    "the app shell should compose the workspace-name route module",
-  );
-  assert.match(
-    workspaceNameRouter,
-    /path: "\/:workspaceName"/,
-    "the workspace-name route module should accept a workspace name at the URL root",
-  );
-  assert.match(
-    workspaceNameRouter,
-    /element: <AppLayout \/>/,
-    "the workspace-name route should keep the app shell page binding",
-  );
-  assert.match(
-    workspaceNameRouter,
-    /children: \[[\s\S]*?\{ index: true, element: <HomePage \/> \}[\s\S]*?path: "systems\/new"/,
-    "the workspace-name route should keep the home page and scoped System creation bindings",
-  );
+  assertTopFile("app/[workspaceName]/page.next.tsx");
+  assertTopFile("app/[workspaceName]/systems/new/page.next.tsx");
   assert.match(
     layout,
     /WorkspaceUrlSynchronizer/,
@@ -148,11 +130,7 @@ test("the app route and shell synchronize the selected workspace with the URL", 
     /path: "\/workspace\/development\/systems\/demo-system\/flow\/new"/,
     "route screenshots should exercise the Workspace-scoped Flow creation page",
   );
-  assert.match(
-    workspaceNameRouter,
-    /path: "flows\/:flowId", element: <FlowPage \/>/,
-    "workspace URLs should expose the Flow detail editor",
-  );
+  assertTopFile("app/[workspaceName]/flows/[flowId]/page.next.tsx");
   assert.match(
     routeScreenshots,
     /path: "\/development\/flows\/flow-demo\?returnTo=/,

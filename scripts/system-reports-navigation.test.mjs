@@ -12,7 +12,7 @@ test("a System page links to its scoped Reports page", () => {
   const systemReportReadinessCard = source(
     "app/systems/[systemId]/SystemReportReadinessCard.tsx",
   );
-  const router = source("app/systems/[systemId]/router.tsx");
+  const systemReportsRoute = source("next/SystemReportsRoute.tsx");
   const reportsPagePath = "app/systems/[systemId]/reports/page.tsx";
   const routeWorkspacePath = "app/route-workspace.ts";
   const newFlowPagePath =
@@ -41,9 +41,9 @@ test("a System page links to its scoped Reports page", () => {
     "the System Report availability card should provide a Reports link for itself",
   );
   assert.match(
-    router,
-    /path: "reports"[\s\S]*element: <SystemReportsPage \/>/,
-    "the System router should resolve the dedicated Reports page",
+    systemReportsRoute,
+    /<SystemReportsPage\s*\/>/,
+    "the System Reports route should resolve the dedicated Reports page",
   );
   assert.equal(
     existsSync(join(root, "src", reportsPagePath)),

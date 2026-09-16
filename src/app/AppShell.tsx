@@ -1,7 +1,6 @@
 import { useCallback, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useParams, useRouter } from "next/navigation";
-import placeholderIconUrl from "../assets/logos/fideslayer-placeholder.svg";
 import { ResizableAgentSidebar } from "../agent/resizable-agent-sidebar";
 import { useWorkspaceContext } from "../auth/workspace-context";
 import { workspaceUrlSegment } from "../auth/workspace-url";
@@ -76,7 +75,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         >
           <span className="brand-lockup">
             <img
-              src={placeholderIconUrl}
+              src="/fideslayer-placeholder.svg"
               alt=""
               className="brand-icon"
               aria-hidden="true"

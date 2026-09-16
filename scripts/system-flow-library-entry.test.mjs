@@ -24,7 +24,7 @@ test("a System page leads to its Flow library", () => {
 });
 
 test("the System Flow library lists persisted flows and offers scoped creation", () => {
-  const router = source("app/systems/[systemId]/router.tsx");
+  const systemFlowsRoute = source("next/SystemFlowsRoute.tsx");
   const flowPage = source("app/systems/[systemId]/flows/page.tsx");
   const flowActions = source(
     "app/systems/[systemId]/flows/FlowCatalogRunActions.tsx",
@@ -34,9 +34,9 @@ test("the System Flow library lists persisted flows and offers scoped creation",
   const workspaceSynchronizer = source("app/WorkspaceUrlSynchronizer.tsx");
 
   assert.match(
-    router,
-    /path: "flows"[\s\S]*element: <SystemFlowsPage \/>/,
-    "the System router should resolve the dedicated Flow library",
+    systemFlowsRoute,
+    /<SystemFlowsPage\s*\/>/,
+    "the System Flow-library route should resolve the dedicated Flow library",
   );
   assert.match(flowPage, /useFlowsQuery\(\)/);
   assert.match(flowPage, /flow\.system_id === systemId/);

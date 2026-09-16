@@ -1,4 +1,4 @@
-import { readFile } from "node:fs/promises";
+import { readFile, stat } from "node:fs/promises";
 import { describe, expect, it } from "vitest";
 
 describe("UUID Workspace System dashboard navigation", () => {
@@ -14,14 +14,17 @@ describe("UUID Workspace System dashboard navigation", () => {
       ),
       "utf8",
     );
-    const workspaceRouter = await readFile(
-      new URL("./workspaces/[workspaceId]/router.tsx", import.meta.url),
-      "utf8",
-    );
 
     expect(page).toContain("systemDashboardPaths");
     expect(paths).toContain("workspaceIdSystemPath");
     expect(paths).toContain("workspaceSystemFlowPath(workspaceId");
-    expect(workspaceRouter).toContain("./systems/[systemId]/router");
+    await expect(
+      stat(
+        new URL(
+          "../../app/workspaces/[workspaceId]/systems/[systemId]/page.next.tsx",
+          import.meta.url,
+        ),
+      ),
+    ).resolves.toBeDefined();
   });
 });

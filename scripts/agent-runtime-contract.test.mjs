@@ -22,7 +22,7 @@ const appShellLayoutCssUrl = new URL(
   import.meta.url,
 );
 const appStateUrl = new URL("../src/app/state.tsx", import.meta.url);
-const appUrl = new URL("../src/App.tsx", import.meta.url);
+const appUrl = new URL("../src/next/ApplicationLayout.tsx", import.meta.url);
 const authenticatedAppUrl = new URL(
   "../src/auth/AuthenticatedRoute.tsx",
   import.meta.url,
