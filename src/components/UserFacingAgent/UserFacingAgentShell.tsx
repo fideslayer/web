@@ -28,10 +28,12 @@ export function UserFacingAgentShell({
           <div className="user-facing-agent-mark" aria-hidden="true">
             <Sparkles size={18} strokeWidth={2.1} />
           </div>
-          <div>
+          <div className="user-facing-agent-title">
             <p className="user-facing-agent-kicker">Workspace copilot</p>
             <h2 id="user-facing-agent-title">FidesLayer agent</h2>
           </div>
+        </div>
+        <div className="user-facing-agent-header-actions">
           <Badge
             className="user-facing-agent-status"
             color="green"
@@ -41,10 +43,13 @@ export function UserFacingAgentShell({
             <span className="user-facing-agent-status-dot" aria-hidden="true" />
             {status}
           </Badge>
+          {onNewThread ? (
+            <NewThreadButton
+              onClick={onNewThread}
+              disabled={newThreadDisabled}
+            />
+          ) : null}
         </div>
-        {onNewThread ? (
-          <NewThreadButton onClick={onNewThread} disabled={newThreadDisabled} />
-        ) : null}
       </header>
       <div className="user-facing-agent-chat">
         <AgentSuggestedPrompts />

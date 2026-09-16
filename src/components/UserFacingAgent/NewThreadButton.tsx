@@ -1,4 +1,5 @@
 import { Button } from "@mantine/core";
+import { MessageSquarePlus } from "lucide-react";
 import { useTranslation } from "../../i18n";
 
 export function NewThreadButton({
@@ -11,8 +12,12 @@ export function NewThreadButton({
   const { t } = useTranslation();
   return (
     <Button
+      className="user-facing-agent-new-thread"
       size="xs"
-      variant="subtle"
+      variant="light"
+      leftSection={
+        <MessageSquarePlus size={14} strokeWidth={2.2} aria-hidden="true" />
+      }
       onClick={onClick}
       disabled={disabled}
       title={t("agent.newThread.hint")}
