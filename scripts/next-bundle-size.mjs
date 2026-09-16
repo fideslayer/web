@@ -2,10 +2,7 @@ const ROOT_LAYOUT_PAGE = "/layout.next";
 const APP_SHELL_LOADABLE_KEY =
   "app/ApplicationClient.tsx -> ../src/next/ApplicationLayout";
 
-export function collectBundleFiles({
-  appBuildManifest,
-  reactLoadableManifest,
-}) {
+function collectBundleFiles({ appBuildManifest, reactLoadableManifest }) {
   const rootFiles = appBuildManifest?.pages?.[ROOT_LAYOUT_PAGE];
   if (!rootFiles?.length)
     throw new Error(`Missing files for ${ROOT_LAYOUT_PAGE}`);
