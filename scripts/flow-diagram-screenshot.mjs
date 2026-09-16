@@ -6,7 +6,7 @@ export const savedDiagramFlow = {
   name: "Checkout diagram flow",
   instructions: "Verify checkout, payment, and order confirmation.",
   created_at: "2026-01-01T10:00:00Z",
-  mermaid_flowchart: `flowchart LR
+  mermaid_flowchart: `flowchart TD
     checkout[Open checkout] --> payment[Submit payment]
     payment --> approved{Payment approved?}
     approved -->|Yes| confirmation[Order confirmed]
@@ -40,7 +40,16 @@ export async function waitForFlowDiagram(page, state, timeout = 15_000) {
         if (!svg) return false;
         const rect = svg.getBoundingClientRect();
         const style = getComputedStyle(svg);
+        const checkout = svg
+          .querySelector('[id*="-checkout-"]')
+          ?.getBoundingClientRect();
+        const payment = svg
+          .querySelector('[id*="-payment-"]')
+          ?.getBoundingClientRect();
         return (
+          checkout &&
+          payment &&
+          payment.left > checkout.right &&
           rect.width > 0 &&
           rect.height > 0 &&
           style.visibility === "visible" &&

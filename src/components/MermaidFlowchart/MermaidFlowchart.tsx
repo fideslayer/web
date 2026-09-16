@@ -2,6 +2,7 @@ import { useComputedColorScheme } from "@mantine/core";
 import { useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "../../i18n";
 import { validateFlowchartSource } from "./flowchartSource";
+import { horizontalFlowchartSource } from "./horizontalFlowchartSource";
 import "./MermaidFlowchart.css";
 
 type MermaidFlowchartProperties = {
@@ -41,10 +42,11 @@ export function MermaidFlowchart({
           theme: colorScheme === "dark" ? "dark" : "base",
           htmlLabels: false,
         });
-        await mermaid.parse(validation.source);
+        const displaySource = horizontalFlowchartSource(validation.source);
+        await mermaid.parse(displaySource);
         const rendered = await mermaid.render(
           `flowchart-${renderId}`,
-          validation.source,
+          displaySource,
         );
         if (cancelled || !containerRef.current) return;
         const documentNode = new DOMParser().parseFromString(
