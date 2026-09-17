@@ -49,11 +49,11 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Run unit tests
-        run: pnpm test
-
       - name: Install Playwright Chromium
         run: pnpm exec playwright install --with-deps chromium
+
+      - name: Run unit and document-reload tests
+        run: pnpm test
 
       - name: Validate ARIA semantics
         run: pnpm lint:a11y

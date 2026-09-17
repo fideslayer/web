@@ -1,4 +1,6 @@
 import { AgentBrowserObservability } from "./AgentBrowserObservability";
+import { AgentThreadSelection } from "./AgentThreadSelection";
+import { useAuthSession } from "../auth/auth-session-context";
 import { CopilotKit } from "@copilotkit/react-core/v2";
 import { useEffect, type ReactNode } from "react";
 import { useAppDispatch, useAppSelector } from "../app/hooks";
@@ -28,6 +30,7 @@ export function AgentRuntimeProvider({
   tokenError: Error | null;
 }) {
   const dispatch = useAppDispatch();
+  const userId = useAuthSession()?.userId;
   const available = useAppSelector(selectAgentRuntimeAvailable);
   const reconnectRequestId = useAppSelector(selectAgentReconnectRequestId);
 
@@ -83,14 +86,17 @@ export function AgentRuntimeProvider({
   const connected = available && !screenshotMode && token;
   return connected ? (
     <CopilotKit
+      key={userId}
       headers={agentRuntimeHeaders(token)}
       onError={() => {
         dispatch(agentRuntimeUnavailable());
       }}
       runtimeUrl={agentRuntimeUrl}
     >
-      <AgentBrowserObservability />
-      {children}
+      <AgentThreadSelection userId={userId}>
+        <AgentBrowserObservability />
+        {children}
+      </AgentThreadSelection>
     </CopilotKit>
   ) : (
     children
