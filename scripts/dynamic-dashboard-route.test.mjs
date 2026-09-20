@@ -41,7 +41,16 @@ test("empty agent workspace evidence covers default, mobile, expanded and pinned
   assert.ok(captures.some((route) => route.spatialExpanded));
   assert.ok(captures.some((route) => route.spatialPinned));
   const grid = read("src/app/dynamic-dashboard/DynamicDashboardGrid.tsx");
-  assert.match(grid, /plugins={\[\]}/);
+  assert.match(grid, /plugins={plugins}/);
+  assert.match(grid, /blocks = \[\]/);
+  assert.ok(
+    routes.some(
+      (route) => route.path === "/dynamic-dashboard?dashboardFixture=clock",
+    ),
+  );
+  const subscription = read("src/app/dynamic-dashboard/AgentDashboardGrid.tsx");
+  assert.match(subscription, /UseAgentUpdate.OnStateChanged/);
+  assert.match(subscription, /readDashboard\(agent.state\)/);
   assert.match(grid, /composer: children/);
   const page = read("src/app/dynamic-dashboard/DynamicDashboardPage.tsx");
   assert.match(page, /<UserFacingAgent \/>/);

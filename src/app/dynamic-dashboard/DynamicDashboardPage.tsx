@@ -7,22 +7,27 @@ import {
 } from "../../features/agent/agent-selectors";
 import { agentReconnectRequested } from "../../features/agent/agent-slice";
 import { useAppDispatch, useAppSelector } from "../hooks";
+import { DashboardScreenshotFixture } from "./DashboardScreenshotFixture";
+import { AgentDashboardGrid } from "./AgentDashboardGrid";
 import { DynamicDashboardGrid } from "./DynamicDashboardGrid";
 
 export function DynamicDashboardPage() {
   const dispatch = useAppDispatch();
   const available = useAppSelector(selectAgentRuntimeAvailable);
   const status = useAppSelector(selectAgentStatus);
+  if (screenshotMode) return <DashboardScreenshotFixture />;
+  if (available)
+    return (
+      <AgentDashboardGrid>
+        <UserFacingAgent />
+      </AgentDashboardGrid>
+    );
   return (
     <DynamicDashboardGrid>
-      {available || screenshotMode ? (
-        <UserFacingAgent />
-      ) : (
-        <AgentRuntimeUnavailable
-          status={status}
-          onReconnect={() => dispatch(agentReconnectRequested())}
-        />
-      )}
+      <AgentRuntimeUnavailable
+        status={status}
+        onReconnect={() => dispatch(agentReconnectRequested())}
+      />
     </DynamicDashboardGrid>
   );
 }

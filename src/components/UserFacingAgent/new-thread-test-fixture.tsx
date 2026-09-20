@@ -9,7 +9,7 @@ import { createRoot } from "react-dom/client";
 import { afterEach, vi } from "vitest";
 import { z } from "zod";
 import { I18nProvider } from "../../i18n";
-import { DynamicDashboardGrid } from "../../app/dynamic-dashboard/DynamicDashboardGrid";
+import { AgentDashboardGrid } from "../../app/dynamic-dashboard/AgentDashboardGrid";
 import { UserFacingAgent } from "./UserFacingAgent";
 import { InteractiveAgentAssistantPage } from "./AgentAssistantPage";
 import { BrowserRouter } from "react-router-dom";
@@ -48,9 +48,9 @@ export function renderAgent(surface = "sidebar") {
           >
             <BrowserRouter>
               {surface === "dynamic-dashboard" ? (
-                <DynamicDashboardGrid>
+                <AgentDashboardGrid>
                   <UserFacingAgent />
-                </DynamicDashboardGrid>
+                </AgentDashboardGrid>
               ) : surface === "sidebar" ? (
                 <UserFacingAgent />
               ) : (
@@ -75,6 +75,7 @@ export function createRuntimeFixture(outcome?: object) {
   }[] = [];
   const saved = new Map<string, unknown>();
   let finish = () => {};
+  let snapshot = (_state: object) => {};
   vi.stubGlobal(
     "fetch",
     vi.fn(async (_url: unknown, init: RequestInit) => {
@@ -102,6 +103,9 @@ export function createRuntimeFixture(outcome?: object) {
             threadId: body.threadId,
             runId: body.runId,
           });
+          snapshot = (state: object) => {
+            event({ type: "STATE_SNAPSHOT", snapshot: state });
+          };
           finish = () => {
             event({
               type: "TEXT_MESSAGE_START",
@@ -127,6 +131,9 @@ export function createRuntimeFixture(outcome?: object) {
   return {
     requests,
     saved,
+    snapshot: (state: object) => {
+      snapshot(state);
+    },
     finish: () => {
       finish();
     },

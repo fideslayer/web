@@ -45,6 +45,27 @@ export const DynamicDashboard: Story = {
   ),
 };
 
+export const DynamicDashboardClocks: Story = {
+  args: { ...Default.args },
+  render: (args) => (
+    <I18nProvider initialLocale="en">
+      <DynamicDashboardGrid
+        blocks={[
+          { id: "utc", type: "clock", home: "11", timeZone: "UTC" },
+          {
+            id: "new-york",
+            type: "clock",
+            home: "14",
+            timeZone: "America/New_York",
+          },
+        ]}
+      >
+        <UserFacingAgentShell {...args} />
+      </DynamicDashboardGrid>
+    </I18nProvider>
+  ),
+};
+
 export const Responding: Story = {
   ...Default,
   args: { ...Default.args, newThreadDisabled: true },

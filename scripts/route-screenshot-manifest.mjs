@@ -73,6 +73,17 @@ export const routes = [
     spatialPinned: true,
   },
   {
+    path: "/dynamic-dashboard?dashboardFixture=clock",
+    output: "app/dynamic-dashboard/screenshots/clock-fixture.png",
+  },
+  {
+    // A center-column clock and the complete assistant fit together on mobile.
+    // Side-column navigation is covered by the physical-grid browser tests.
+    path: "/dynamic-dashboard?dashboardFixture=clock&clockHome=12",
+    output: "app/dynamic-dashboard/screenshots/clock-fixture.png",
+    viewport: "mobile",
+  },
+  {
     path: "/development/reports",
     output: "app/[workspaceName]/reports/screenshots/workspace-scoped.png",
   },

@@ -298,8 +298,11 @@ async function main() {
             .waitFor();
           await page.locator(".environment-save-bar").waitFor();
         }
-        if (route.path === "/dynamic-dashboard") {
-          await verifyDynamicDashboard(page);
+        if (route.path.startsWith("/dynamic-dashboard")) {
+          await verifyDynamicDashboard(
+            page,
+            route.path.includes("dashboardFixture=clock"),
+          );
         }
         if (route.spatialExpanded) {
           await page
@@ -434,7 +437,19 @@ async function main() {
                 element.scrollIntoView({ block: "start" });
               });
           }
-          await waitForVisualStability(page, outputPath, { fullPage: true });
+          // A mobile dashboard is a panned viewport, not a full-document image.
+          // Chromium full-page capture changes its horizontal scroll offset.
+          const mobileDashboard =
+            route.path.startsWith("/dynamic-dashboard") &&
+            viewportSuffix(route) === "mobile";
+          await waitForVisualStability(page, outputPath, {
+            fullPage: !mobileDashboard,
+          });
+          if (mobileDashboard)
+            await verifyDynamicDashboard(
+              page,
+              route.path.includes("dashboardFixture=clock"),
+            );
           const header = readFileSync(outputPath)
             .subarray(0, 8)
             .toString("hex");

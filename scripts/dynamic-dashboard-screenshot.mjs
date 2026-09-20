@@ -1,11 +1,18 @@
-export async function verifyDynamicDashboard(page) {
+export async function verifyDynamicDashboard(page, clockFixture = false) {
   const dashboard = page.locator(".dynamic-dashboard-grid");
   await dashboard.waitFor();
   await dashboard.locator(".user-facing-agent").waitFor();
   if ((await page.locator(".user-facing-agent").count()) !== 1)
     throw new Error("Dashboard must own exactly one agent mount");
-  if (await dashboard.locator(".spg-plugin").count())
-    throw new Error("Dashboard must start without widgets");
+  const expected = clockFixture ? 1 : 0;
+  if ((await dashboard.locator(".spg-plugin").count()) !== expected)
+    throw new Error("Dashboard must render only its declared fixture blocks");
+  if (clockFixture) {
+    await dashboard.locator("time").waitFor();
+    const time = await dashboard.locator("time").boundingBox();
+    if (!time || time.x < 0 || time.x + time.width > page.viewportSize().width)
+      throw new Error("Clock fixture must be visible in the captured viewport");
+  }
   if (
     await page
       .getByRole("combobox", { name: "Select a System", exact: true })
@@ -22,6 +29,19 @@ export async function verifyDynamicDashboard(page) {
     exact: true,
   });
   await send.waitFor();
+  if (page.viewportSize().width < 768) {
+    const stage = await dashboard.locator(".spg-stage").boundingBox();
+    if (
+      !stage ||
+      stage.x < 0 ||
+      stage.x + stage.width > page.viewportSize().width ||
+      stage.y < 0 ||
+      stage.y + stage.height > page.viewportSize().height
+    )
+      throw new Error(
+        "Mobile assistant must fit completely inside the viewport",
+      );
+  }
   const visibleComposer = await send.evaluate((button) => {
     const bounds = button.getBoundingClientRect();
     const stage = button.closest(".spg-stage").getBoundingClientRect();

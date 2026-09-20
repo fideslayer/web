@@ -1,3 +1,5 @@
+import { HttpAgent } from "@ag-ui/client";
+import { CopilotKit } from "@copilotkit/react-core/v2";
 import { MantineProvider } from "@mantine/core";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, test, vi } from "vitest";
@@ -25,7 +27,14 @@ function renderPage() {
   root.render(
     <MantineProvider>
       <I18nProvider initialLocale="en">
-        <DynamicDashboardPage />
+        <CopilotKit
+          agents__unsafe_dev_only={{
+            default: new HttpAgent({ url: "https://agent.test/run" }),
+          }}
+          enableInspector={false}
+        >
+          <DynamicDashboardPage />
+        </CopilotKit>
       </I18nProvider>
     </MantineProvider>,
   );
