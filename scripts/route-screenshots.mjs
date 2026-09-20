@@ -23,6 +23,7 @@ import {
 } from "./route-screenshot-manifest.mjs";
 import { startMockServer } from "./next-navigation-fixtures.mjs";
 
+import { verifyDynamicDashboard } from "./dynamic-dashboard-screenshot.mjs";
 import { waitForFlowDiagram } from "./flow-diagram-screenshot.mjs";
 
 const scriptPath = fileURLToPath(import.meta.url);
@@ -297,6 +298,18 @@ async function main() {
             .waitFor();
           await page.locator(".environment-save-bar").waitFor();
         }
+        if (route.path === "/dynamic-dashboard") {
+          await verifyDynamicDashboard(page);
+        }
+        if (route.spatialExpanded) {
+          await page
+            .locator(".spg-stage")
+            .getByRole("button", { name: "Expand ↗", exact: true })
+            .click();
+        }
+        if (route.spatialPinned) {
+          await page.locator(".spg-stage-lock").click();
+        }
         const brokenImages = await page
           .locator("img")
           .evaluateAll((images) =>
@@ -413,6 +426,13 @@ async function main() {
             await page
               .getByRole("heading", { name: route.scrollToHeading })
               .scrollIntoViewIfNeeded();
+          }
+          if (route.spatialGrid) {
+            await page
+              .locator(".dynamic-dashboard-grid")
+              .evaluate((element) => {
+                element.scrollIntoView({ block: "start" });
+              });
           }
           await waitForVisualStability(page, outputPath, { fullPage: true });
           const header = readFileSync(outputPath)

@@ -88,7 +88,7 @@ test("the app shell uses the full-width grid when the agent runtime is unavailab
   assert.match(source, /useAppSelector\(selectAgentRuntimeAvailable\)/);
   assert.match(
     source,
-    /isAssistantPage \|\| \(!agentRuntimeAvailable && !tokenError\)/,
+    /routeOwnsAgent \|\| \(!agentRuntimeAvailable && !tokenError\)/,
   );
   assert.match(source, /isFullWidthLayout \? "layout--full-width"/);
 });

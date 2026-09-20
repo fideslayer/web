@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { I18nProvider } from "../../i18n";
+import { DynamicDashboardGrid } from "../../app/dynamic-dashboard/DynamicDashboardGrid";
 import { AgentScreenshotFixture } from "./AgentScreenshotFixture";
 import { AgentRuntimeUnavailable } from "./AgentRuntimeUnavailable/AgentRuntimeUnavailable";
 import { UserFacingAgentShell } from "./UserFacingAgentShell";
@@ -30,6 +31,17 @@ export const Default: Story = {
     <div className="agent-story-frame">
       <UserFacingAgentShell {...args} />
     </div>
+  ),
+};
+
+export const DynamicDashboard: Story = {
+  args: { ...Default.args },
+  render: (args) => (
+    <I18nProvider initialLocale="en">
+      <DynamicDashboardGrid>
+        <UserFacingAgentShell {...args} />
+      </DynamicDashboardGrid>
+    </I18nProvider>
   ),
 };
 

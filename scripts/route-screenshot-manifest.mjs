@@ -54,6 +54,25 @@ export const routes = [
     scrollToHeading: "Runs",
   },
   {
+    path: "/dynamic-dashboard",
+    output: "app/dynamic-dashboard/screenshots/default.png",
+  },
+  {
+    path: "/dynamic-dashboard",
+    output: "app/dynamic-dashboard/screenshots/default.png",
+    viewport: "mobile",
+  },
+  {
+    path: "/dynamic-dashboard",
+    output: "app/dynamic-dashboard/screenshots/expanded.png",
+    spatialExpanded: true,
+  },
+  {
+    path: "/dynamic-dashboard",
+    output: "app/dynamic-dashboard/screenshots/pinned.png",
+    spatialPinned: true,
+  },
+  {
     path: "/development/reports",
     output: "app/[workspaceName]/reports/screenshots/workspace-scoped.png",
   },

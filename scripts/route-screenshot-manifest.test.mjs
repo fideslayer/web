@@ -118,6 +118,12 @@ test("overview, settings, and environments have real desktop and mobile captures
   }
 });
 
+test("empty agent dashboard has expanded main-stage regression evidence", () => {
+  const expanded = routes.find((route) => route.spatialExpanded);
+  assert.equal(expanded?.path, "/dynamic-dashboard");
+  assert.ok(outputPathFor(expanded).endsWith("expanded.desktop.png"));
+});
+
 test("fixture URLs match their parameterized screenshot owners", () => {
   for (const route of routes) {
     const segments = route.output.split("/screenshots/")[0].split("/").slice(1);

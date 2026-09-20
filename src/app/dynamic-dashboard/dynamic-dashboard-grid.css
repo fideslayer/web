@@ -1,0 +1,100 @@
+.dynamic-dashboard-grid.spg-root {
+  --spg-canvas: var(--fl-color-bg-default);
+  --spg-foreground: var(--fl-color-text-default);
+  --spg-muted: var(--fl-color-text-muted);
+  --spg-border: var(--fl-color-border-default);
+  --spg-surface: var(--fl-color-bg-subtle);
+  --spg-surface-hover: var(--fl-color-bg-subtle);
+  --spg-surface-raised: var(--fl-color-bg-subtle);
+  --spg-control: var(--fl-color-bg-default);
+  --spg-focus: var(--fl-color-action-primary-default);
+  --spg-accent: var(--fl-color-action-primary-default);
+  --spg-accent-hover: var(--fl-color-action-primary-hover);
+  --spg-on-accent: var(--fl-color-text-on-primary);
+  --spg-shadow: transparent;
+  --spg-highlight: var(--fl-color-border-default);
+
+  position: relative;
+  inset: auto;
+  height: calc(100dvh - 9rem);
+  min-height: 32rem;
+  width: 100%;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* The host gives the existing chat usable space without remounting its thread. */
+.dynamic-dashboard-grid .spg-stage {
+  grid-row: 1 / 4;
+  height: 75%;
+}
+
+.dynamic-dashboard-grid .spg-stage[data-expanded="true"] {
+  height: 100%;
+}
+
+/* The agent owns scrolling and log semantics, not the empty preset log. */
+.dynamic-dashboard-grid .spg-history {
+  display: none;
+}
+
+.dynamic-dashboard-grid .spg-composer {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  overflow: hidden;
+  display: flex;
+  background: transparent;
+  box-shadow: none;
+}
+
+.dynamic-dashboard-grid .user-facing-agent {
+  height: 100%;
+  width: 100%;
+}
+
+.dynamic-dashboard-grid .agent-screenshot-fixture {
+  flex: 1;
+  min-height: 0;
+}
+
+/* Let history yield space before the fixture's anchored input is clipped. */
+.dynamic-dashboard-grid .agent-screenshot-messages {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.dynamic-dashboard-grid .agent-screenshot-composer {
+  flex-shrink: 0;
+}
+
+.dynamic-dashboard-grid .user-facing-agent-chat,
+.dynamic-dashboard-grid .user-facing-agent-chat .copilotKitChat {
+  min-height: 0;
+}
+
+.dynamic-dashboard-grid .user-facing-agent .mantine-Button-root {
+  background: var(--button-bg);
+  color: var(--button-color);
+  border: var(--button-bd);
+  font-size: var(--button-fz);
+  padding-inline: var(--button-padding-x);
+}
+
+.dynamic-dashboard-grid .user-facing-agent .mantine-Button-root:hover {
+  background: var(--button-hover);
+  color: var(--button-hover-color);
+}
+
+/* SDK autosizing sets an inline viewport-derived maximum; bound it to this
+   embedded surface so a draft cannot push the send action outside the stage. */
+.dynamic-dashboard-grid .user-facing-agent-chat textarea {
+  max-height: 7rem !important;
+}
+
+@media (max-width: 60rem) {
+  .dynamic-dashboard-grid .spg-stage {
+    grid-column: 1 / -1;
+    height: 90%;
+  }
+}

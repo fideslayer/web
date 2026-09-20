@@ -6,7 +6,7 @@ const newThread = () =>
   page.getByRole("button", { name: "New thread", exact: true });
 const composer = () => page.getByTestId("copilot-chat-textarea");
 
-test.each(["sidebar", "page"])(
+test.each(["sidebar", "page", "dynamic-dashboard"])(
   "%s: New thread rotates the SDK thread and clears messages, state and draft",
   async (surface) => {
     const agent = renderAgent(surface);
@@ -86,7 +86,7 @@ test("onboarding: each new thread has exactly one fresh welcome and no old conve
   await expect.element(newThread()).toBeEnabled();
 });
 
-test.each(["sidebar", "page"])(
+test.each(["sidebar", "page", "dynamic-dashboard"])(
   "%s: active response blocks switching; keyboard new thread preserves old history and sends under new id",
   async (surface) => {
     const runtime = createRuntimeFixture();
@@ -124,7 +124,16 @@ test.each(["sidebar", "page"])(
     await expect.element(newThread()).toBeEnabled();
     const bounds = newThread().element().getBoundingClientRect();
     expect(bounds.width).toBeGreaterThan(0);
-    expect(bounds.right).toBeLessThanOrEqual(368);
+    if (surface === "dynamic-dashboard") {
+      const stage = document
+        .querySelector(".spg-stage")
+        ?.getBoundingClientRect();
+      if (!stage) throw new Error("Missing main stage");
+      expect(bounds.left).toBeGreaterThanOrEqual(stage.left);
+      expect(bounds.right).toBeLessThanOrEqual(stage.right);
+    } else {
+      expect(bounds.right).toBeLessThanOrEqual(368);
+    }
   },
   // Two streamed runs plus keyboard interaction can exceed 15s under coverage.
   30_000,

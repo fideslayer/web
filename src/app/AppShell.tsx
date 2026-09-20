@@ -40,9 +40,11 @@ export function AppShell({ children }: { children: ReactNode }) {
   const router = useRouter();
   const isNewSystemPage =
     pathname.endsWith("/systems/new") || pathname.endsWith("/systems/new/done");
-  const activeSystemId = isNewSystemPage
-    ? null
-    : (params.systemId ?? selectedSystemId);
+  const isDynamicDashboard = pathname === APP_PATHS.dynamicDashboard;
+  const activeSystemId =
+    isNewSystemPage || isDynamicDashboard
+      ? null
+      : (params.systemId ?? selectedSystemId);
   const selectedWorkspace = workspaces.find(
     ({ id }) => id === selectedWorkspaceId,
   );
@@ -51,11 +53,11 @@ export function AppShell({ children }: { children: ReactNode }) {
     (!params.systemId && selectedWorkspace
       ? workspaceUrlSegment(selectedWorkspace.name)
       : null);
-  const isAssistantPage = pathname === APP_PATHS.assistant;
+  const routeOwnsAgent = pathname === APP_PATHS.assistant || isDynamicDashboard;
   const agentRuntimeAvailable = useAppSelector(selectAgentRuntimeAvailable);
   const tokenError = useAppSelector(selectAgentNeedsAttention);
   const isFullWidthLayout =
-    isAssistantPage || (!agentRuntimeAvailable && !tokenError);
+    routeOwnsAgent || (!agentRuntimeAvailable && !tokenError);
   const { t } = useTranslation();
   const systemNavigation = systemNavigationPaths(
     activeSystemId,
@@ -85,7 +87,13 @@ export function AppShell({ children }: { children: ReactNode }) {
             <span className="brand-name">FidesLayer</span>
           </span>
         </Link>
-        <NavbarBreadcrumbs activeSystemId={activeSystemId} />
+        {isDynamicDashboard ? (
+          <span className="navbar-breadcrumbs" aria-current="page">
+            {t("app.layout.dynamicDashboard")}
+          </span>
+        ) : (
+          <NavbarBreadcrumbs activeSystemId={activeSystemId} />
+        )}
         <NavbarControls
           activeSystemId={activeSystemId}
           decideWorkspaceImport={decideWorkspaceImport}
@@ -117,7 +125,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           systemRunsLabel={t("app.layout.systemRuns")}
         />
       ) : null}
-      {!isAssistantPage ? (
+      {!routeOwnsAgent ? (
         <ResizableAgentSidebar
           hasPrimaryNavigation={systemNavigation !== null}
           onOpenAssistant={() => {
