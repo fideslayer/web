@@ -21,7 +21,9 @@ export function DynamicDashboardGrid({
   const viewport = useDashboardViewport();
   const plugins: PluginDefinition[] = blocks.map((block) => ({
     id: block.id,
-    title: t("app.dashboard.clock"),
+    title: t("app.dashboard.clockAt", {
+      timeZone: block.timeZone ?? t("app.dashboard.localTime"),
+    }),
     home: block.home,
     allowedSizes: ["1x1"],
     render: (): ReactNode => <ClockBlock timeZone={block.timeZone} />,

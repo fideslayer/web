@@ -64,3 +64,29 @@ test.each([1440, 390])(
     expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(width);
   },
 );
+
+test("gives each clock section its configured or local timezone label", async () => {
+  await page.viewport(1440, 1000);
+  container = document.createElement("div");
+  document.body.append(container);
+  root = createRoot(container);
+  root.render(
+    <I18nProvider initialLocale="en">
+      <DynamicDashboardGrid
+        blocks={[
+          { id: "utc", type: "clock", home: "11", timeZone: "UTC" },
+          { id: "local", type: "clock", home: "12" },
+        ]}
+      >
+        <input aria-label={draftLabel} />
+      </DynamicDashboardGrid>
+    </I18nProvider>,
+  );
+  await expect
+    .poll(() =>
+      [...document.querySelectorAll<HTMLElement>(".spg-plugin")].map(
+        (plugin) => plugin.ariaLabel,
+      ),
+    )
+    .toEqual(["Clock · UTC", "Clock · Local time"]);
+});
