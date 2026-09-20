@@ -298,8 +298,11 @@ async function main() {
             .waitFor();
           await page.locator(".environment-save-bar").waitFor();
         }
-        if (route.path === "/dynamic-dashboard") {
-          await verifyDynamicDashboard(page);
+        if (route.path.startsWith("/dynamic-dashboard")) {
+          await verifyDynamicDashboard(
+            page,
+            route.path.includes("dashboardFixture=clock"),
+          );
         }
         if (route.spatialExpanded) {
           await page

@@ -1,0 +1,74 @@
+/* Suggestions are optional navigation, not conversation history. Compact mode
+   prioritizes the real input; expansion reveals suggestions without remounting. */
+.dynamic-dashboard-grid
+  .spg-stage[data-expanded="false"]
+  .user-facing-agent-suggestions {
+  display: none;
+}
+
+.dynamic-dashboard-grid
+  .user-facing-agent-chat
+  [data-testid="copilot-input-overlay"] {
+  position: relative !important;
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+/* The agent owns scrolling and log semantics, not the empty preset log. */
+.dynamic-dashboard-grid .spg-history {
+  display: none;
+}
+
+.dynamic-dashboard-grid .spg-composer {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  overflow: hidden;
+  display: flex;
+  background: transparent;
+  box-shadow: none;
+}
+
+.dynamic-dashboard-grid .user-facing-agent {
+  height: 100%;
+  width: 100%;
+}
+
+.dynamic-dashboard-grid .agent-screenshot-fixture {
+  flex: 1;
+  min-height: 0;
+}
+
+/* Let history yield space before the fixture's anchored input is clipped. */
+.dynamic-dashboard-grid .agent-screenshot-messages {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.dynamic-dashboard-grid .agent-screenshot-composer {
+  flex-shrink: 0;
+}
+
+.dynamic-dashboard-grid .user-facing-agent-chat,
+.dynamic-dashboard-grid .user-facing-agent-chat .copilotKitChat {
+  min-height: 0;
+}
+
+.dynamic-dashboard-grid .user-facing-agent .mantine-Button-root {
+  background: var(--button-bg);
+  color: var(--button-color);
+  border: var(--button-bd);
+  font-size: var(--button-fz);
+  padding-inline: var(--button-padding-x);
+}
+
+.dynamic-dashboard-grid .user-facing-agent .mantine-Button-root:hover {
+  background: var(--button-hover);
+  color: var(--button-hover-color);
+}
+
+/* SDK autosizing sets an inline viewport-derived maximum; bound it to this
+   embedded surface so a draft cannot push the send action outside the stage. */
+.dynamic-dashboard-grid .user-facing-agent-chat textarea {
+  max-height: 4rem !important;
+}

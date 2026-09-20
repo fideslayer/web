@@ -1,0 +1,54 @@
+# Agent-owned dashboard
+
+The live route reads the `default` CopilotKit v2 agent using
+`UseAgentUpdate.OnStateChanged`. `readDashboard` validates the checkpoint
+projection before it reaches `spatial-plugin-grid` **0.1.0**.
+
+```json
+{
+  "dashboard": {
+    "version": 1,
+    "blocks": [
+      { "id": "clock-1", "type": "clock", "home": "11", "timeZone": "UTC" }
+    ]
+  },
+  "writeApproval": {}
+}
+```
+
+- Homes: `11`, `12`, `13`, `14`, `21`, `22`, `23`, `24`, `31`, `34`.
+- IDs and homes must be unique. IDs must be nonempty, have no surrounding
+  whitespace, be at most 100 characters, and cannot be inherited Object property names (the published
+  grid indexes its size state with object keys).
+- `timeZone` is optional: omitted means the viewer's local zone. Configured zones
+  must be at most 100 characters and recognized IANA identifiers/aliases by Intl; numeric offsets are not
+  accepted. Times come from `Date`, tick every second, and are not live-announced.
+- Absent or malformed dashboards render no blocks. Validation is atomic, with
+  unknown versions, plugin types, properties, positions and duplicate IDs rejected.
+- The projection never writes agent state, including the independent
+  `writeApproval` sibling. There is no local storage, prose parsing, keyword
+  trigger, frontend tool or product-API layout mutation.
+- Runtime tools `dashboard_inspect`, `dashboard_place`, `dashboard_move`, and
+  `dashboard_remove` own checkpoint updates and emit AG-UI snapshots. They are
+  implemented in the runtime repository, not here.
+- Existing New thread clears the SDK's transient state. The runtime retains
+  prior checkpoints and restores a selected thread through AG-UI replay.
+
+The grid retains physical columns in RTL. The compact agent occupies 32–33;
+expanded/pinned it covers only 22–23 as well. The bottom row reserves enough
+height for the real chat. On narrow displays the named, keyboard-focusable grid
+viewport scrolls horizontally rather than changing cell identities or covering
+ordinary blocks. Expansion/pinning and snapshot updates preserve the mounted
+agent and draft. Compact mode hides optional suggested prompts, not the agent.
+
+## Evidence boundaries
+
+`DashboardState.browser.test.tsx` streams real `STATE_SNAPSHOT` SSE bytes through
+HttpAgent and CopilotKit; its HTTP runtime is a **protocol fixture**, not a real
+Postgres/backend E2E. Clock and geometry tests run in Chromium. Parent delivery
+must separately verify the runtime tools and persisted checkpoints end to end.
+
+Storybook and route PNGs are **visual fixtures**. Only a screenshot-mode build
+can select `?dashboardFixture=clock`; normal builds ignore this fixture path and
+subscribe solely to the runtime. The screenshot harness fixes browser time;
+production clocks never use fixed values.
