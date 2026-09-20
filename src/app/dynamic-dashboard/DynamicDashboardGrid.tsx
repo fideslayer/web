@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { SpatialPluginGrid, type PluginDefinition } from "spatial-plugin-grid";
 import "spatial-plugin-grid/styles.css";
 import { useTranslation } from "../../i18n";
 import "./dynamic-dashboard-grid.css";
 
 import { ClockBlock } from "./ClockBlock";
+import { useDashboardViewport } from "./use-dashboard-viewport";
 import type { DashboardBlock } from "./dashboard-state";
 
 export function DynamicDashboardGrid({
@@ -17,12 +18,7 @@ export function DynamicDashboardGrid({
   blocks?: readonly DashboardBlock[];
 }) {
   const { t, locale } = useTranslation();
-  const viewport = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const element = viewport.current;
-    if (element)
-      element.scrollLeft = (element.scrollWidth - element.clientWidth) / 2;
-  }, []);
+  const viewport = useDashboardViewport();
   const plugins: PluginDefinition[] = blocks.map((block) => ({
     id: block.id,
     title: t("app.dashboard.clock"),
