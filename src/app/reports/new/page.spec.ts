@@ -18,6 +18,7 @@ describe("New Report System handoff", () => {
     expect(page).toContain('t("ui.workspaceReports.created")');
     expect(page).toContain('t("ui.workspaceReports.createdDescription"');
     expect(page).toContain("workspaceSystemReportPath(");
+    expect(page).toContain("namedWorkspaceSystemReportPath(");
     expect(page).toContain("systemReportPath(");
     expect(page).toContain('t("ui.workspaceReports.view")');
   });
