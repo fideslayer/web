@@ -16,6 +16,9 @@ test.each(["sidebar", "page", "dynamic-dashboard"])(
       { id: "old", role: "assistant", content: "Previous conversation" },
     ]);
     agent.setState({ previousContext: "private old context" });
+    agent.pendingInterrupts = [
+      { id: "old-pending-write", reason: "write_approval" },
+    ];
     await expect
       .element(page.getByText("Previous conversation", { exact: true }))
       .toBeVisible();
@@ -26,6 +29,7 @@ test.each(["sidebar", "page", "dynamic-dashboard"])(
     });
     expect(agent.messages).toEqual([]);
     expect(agent.state).toEqual({});
+    expect(agent.pendingInterrupts).toEqual([]);
     await expect.element(composer()).toHaveValue("");
     const nextId = agent.threadId;
     await newThread().click();
@@ -120,7 +124,16 @@ test.each(["sidebar", "page", "dynamic-dashboard"])(
     await expect.element(newThread()).toBeEnabled();
     const bounds = newThread().element().getBoundingClientRect();
     expect(bounds.width).toBeGreaterThan(0);
-    expect(bounds.right).toBeLessThanOrEqual(368);
+    if (surface === "dynamic-dashboard") {
+      const stage = document
+        .querySelector(".spg-stage")
+        ?.getBoundingClientRect();
+      if (!stage) throw new Error("Missing main stage");
+      expect(bounds.left).toBeGreaterThanOrEqual(stage.left);
+      expect(bounds.right).toBeLessThanOrEqual(stage.right);
+    } else {
+      expect(bounds.right).toBeLessThanOrEqual(368);
+    }
   },
   // Two streamed runs plus keyboard interaction can exceed 15s under coverage.
   30_000,

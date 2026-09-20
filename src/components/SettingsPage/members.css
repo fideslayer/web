@@ -3,8 +3,8 @@
   border: 0.0625rem solid rgba(56, 189, 248, 0.28);
   border-radius: 0.875rem;
   display: grid;
-  gap: 0.625rem;
-  padding: 0.75rem;
+  gap: var(--fl-layout-space-2-5);
+  padding: var(--fl-layout-space-3);
 }
 
 .system-members-heading,
@@ -12,7 +12,7 @@
 .system-member-form {
   align-items: end;
   display: grid;
-  gap: 0.625rem;
+  gap: var(--fl-layout-space-2-5);
   grid-template-columns: minmax(15rem, 1fr) auto auto;
 }
 
@@ -23,7 +23,7 @@
 
 .system-member-list {
   display: grid;
-  gap: 0.5rem;
+  gap: var(--fl-layout-space-2);
 }
 
 .system-member-form input,
@@ -35,5 +35,5 @@
   background: rgba(15, 23, 42, 0.18);
   border: 0.0625rem solid var(--fl-color-border-default);
   border-radius: 0.75rem;
-  padding: 0.5rem;
+  padding: var(--fl-layout-space-2);
 }

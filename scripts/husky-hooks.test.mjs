@@ -26,7 +26,10 @@ test("pre-commit gives staged source files fast local lint feedback", () => {
 
   const knip = JSON.parse(readFileSync(resolve(webRoot, "knip.json"), "utf8"));
 
-  assert.deepEqual(knip.entry, ["lint-staged.pre-commit.config.mjs"]);
+  assert.deepEqual(knip.entry, [
+    "lint-staged.pre-commit.config.mjs",
+    "src/agent/thread-reload-fixture.tsx",
+  ]);
   assert.match(preCommit, /linecheck on staged source files/);
   assert.match(
     preCommit,

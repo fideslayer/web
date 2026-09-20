@@ -11,8 +11,8 @@
     color-mix(in srgb, var(--fl-color-border-default) 82%, transparent);
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  padding: 0.75rem;
+  gap: var(--fl-layout-space-2);
+  padding: var(--fl-layout-space-3);
 }
 
 .user-facing-agent-suggestions p {
@@ -27,7 +27,7 @@
 .user-facing-agent-suggestion-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.375rem;
+  gap: var(--fl-layout-space-1-5);
 }
 
 .user-facing-agent-suggestion {
@@ -45,7 +45,7 @@
   font-size: 0.6875rem;
   font-weight: 500;
   min-height: 1.75rem;
-  padding-inline: 0.5625rem;
+  padding-inline: var(--fl-layout-space-0-5625);
 }
 
 .user-facing-agent-suggestion:hover,

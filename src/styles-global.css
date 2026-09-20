@@ -4,14 +4,14 @@
 
 h1 {
   font-size: 1.25rem;
-  margin: 0 0 0.25rem;
+  margin: 0 0 var(--fl-layout-space-1);
 }
 h2 {
   font-size: 0.8125rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--fl-color-text-muted);
-  margin: 1.25rem 0 0.5rem;
+  margin: var(--fl-layout-space-5) 0 var(--fl-layout-space-2);
 }
 .brand-link {
   color: inherit;

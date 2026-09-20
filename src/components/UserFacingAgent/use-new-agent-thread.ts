@@ -11,6 +11,9 @@ export function useNewAgentThread() {
     if (!isReady || agent.isRunning || !configuration) return;
     // Reset transient client context only. Persisted history stays in the runtime.
     agent.setState({});
+    // AG-UI keeps pending interrupts on the agent instance. They belong to the
+    // old server thread; do not cancel/approve them or carry them into the new one.
+    agent.pendingInterrupts = [];
     configuration.startNewThread();
   }
   return {

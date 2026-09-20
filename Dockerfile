@@ -29,5 +29,6 @@ ENV MCP_AUTH0_DOMAIN=${VITE_AUTH0_DOMAIN}
 ENV PORT=80
 COPY --from=build /src/.next/standalone ./
 COPY --from=build /src/.next/static ./.next/static
+COPY --from=build /src/public ./public
 EXPOSE 80
 CMD ["node", "server.js"]

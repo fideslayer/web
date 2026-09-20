@@ -1,6 +1,6 @@
 .ghost-danger-button {
   color: var(--fl-color-status-danger-text);
-  padding: 0.5rem 0.625rem;
+  padding: var(--fl-layout-space-2) var(--fl-layout-space-2-5);
 }
 
 .success {
@@ -15,7 +15,7 @@
   color: var(--fl-color-status-danger-text);
   font-weight: 700;
   margin: 0;
-  padding: 0.625rem 0.75rem;
+  padding: var(--fl-layout-space-2-5) var(--fl-layout-space-3);
 }
 
 .settings-danger-card {
@@ -32,8 +32,8 @@
   border: 0.0625rem solid rgba(248, 113, 113, 0.45);
   border-radius: 0.75rem;
   display: grid;
-  gap: 0.625rem;
-  padding: 0.875rem;
+  gap: var(--fl-layout-space-2-5);
+  padding: var(--fl-layout-space-3-5);
 }
 
 .delete-account-confirmation h4,

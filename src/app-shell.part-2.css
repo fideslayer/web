@@ -18,7 +18,7 @@
   font-size: 0.8125rem;
   font-weight: 800;
   list-style: none;
-  padding: 0.5rem 0.8125rem;
+  padding: var(--fl-layout-space-2) var(--fl-layout-space-0-8125);
 }
 .create-trigger::-webkit-details-marker {
   display: none;
@@ -35,9 +35,9 @@
   border-radius: 0.75rem;
   box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 24%);
   display: grid;
-  gap: 0.125rem;
+  gap: var(--fl-layout-space-0-5);
   min-width: 11.875rem;
-  padding: 0.5rem;
+  padding: var(--fl-layout-space-2);
   position: absolute;
   inset-inline-end: 0;
   top: calc(100% + 0.5rem);
@@ -46,10 +46,10 @@
 .create-menu-panel a,
 .create-menu-panel button {
   background: transparent;
-  border-radius: 0.5rem;
+  border-radius: var(--fl-layout-radius-md);
   color: var(--fl-color-text-default);
   font-size: 0.8125rem;
-  padding: 0.625rem 0.75rem;
+  padding: var(--fl-layout-space-2-5) var(--fl-layout-space-3);
   text-align: start;
   text-decoration: none;
   width: 100%;
@@ -68,9 +68,9 @@
   display: flex;
   font-size: 0.8125rem;
   font-weight: 700;
-  gap: 0.5rem;
+  gap: var(--fl-layout-space-2);
   list-style: none;
-  padding: 0.4375rem 0.625rem;
+  padding: var(--fl-layout-space-0-4375) var(--fl-layout-space-2-5);
 }
 .profile-trigger::-webkit-details-marker {
   display: none;

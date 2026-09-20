@@ -2,15 +2,15 @@
   align-items: center;
   background: var(--fl-color-bg-subtle);
   border: 0.0625rem solid var(--fl-color-border-default);
-  border-radius: 999rem;
+  border-radius: var(--fl-layout-radius-full);
   color: var(--fl-color-text-default);
   cursor: pointer;
   display: flex;
   font-size: 0.8125rem;
   font-weight: 700;
-  gap: 0.5rem;
+  gap: var(--fl-layout-space-2);
   list-style: none;
-  padding: 0.4375rem 0.625rem;
+  padding: var(--fl-layout-space-0-4375) var(--fl-layout-space-2-5);
 }
 .profile-trigger::-webkit-details-marker {
   display: none;
@@ -30,5 +30,5 @@ aside {
   border-inline-end: 0.0625rem solid var(--fl-color-border-default);
   grid-area: aside;
   min-width: 0;
-  padding: 1.25rem;
+  padding: var(--fl-layout-space-5);
 }

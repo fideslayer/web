@@ -5,46 +5,46 @@
   display: flex;
   justify-content: center;
   min-height: 100vh;
-  padding: 2rem;
+  padding: var(--fl-layout-space-8);
 }
 
 .mcp-authorization-card {
   background: var(--fl-color-bg-subtle);
   border: 0.0625rem solid var(--fl-color-border-default);
-  border-radius: 1rem;
+  border-radius: var(--fl-layout-radius-lg);
   max-width: 42rem;
-  padding: 2rem;
+  padding: var(--fl-layout-space-8);
   width: 100%;
 }
 
 .mcp-authorization-card h1 {
-  margin: 0.25rem 0 0.75rem;
+  margin: var(--fl-layout-space-1) 0 var(--fl-layout-space-3);
 }
 
 .mcp-authorization-scope-group {
   border-top: 0.0625rem solid var(--fl-color-border-default);
-  margin-top: 1.5rem;
-  padding-top: 1.25rem;
+  margin-top: var(--fl-layout-space-6);
+  padding-top: var(--fl-layout-space-5);
 }
 
 .mcp-authorization-scope-group h2 {
   font-size: 0.9rem;
-  margin: 0 0 0.75rem;
+  margin: 0 0 var(--fl-layout-space-3);
 }
 
 .mcp-authorization-scope {
   align-items: flex-start;
   display: flex;
-  gap: 0.75rem;
+  gap: var(--fl-layout-space-3);
 }
 
 .mcp-authorization-scope input {
-  margin-top: 0.25rem;
+  margin-top: var(--fl-layout-space-1);
 }
 
 .mcp-authorization-scope span {
   display: grid;
-  gap: 0.25rem;
+  gap: var(--fl-layout-space-1);
 }
 
 .mcp-authorization-scope small {
@@ -53,14 +53,14 @@
 
 .mcp-authorization-warning {
   color: #f4b7b7;
-  margin-top: 1.25rem;
+  margin-top: var(--fl-layout-space-5);
 }
 
 .mcp-authorization-actions {
   display: flex;
-  gap: 0.75rem;
+  gap: var(--fl-layout-space-3);
   justify-content: flex-end;
-  margin-top: 2rem;
+  margin-top: var(--fl-layout-space-8);
 }
 
 .mcp-authorization-actions button {
@@ -68,7 +68,7 @@
   border-radius: 0.375rem;
   cursor: pointer;
   font: inherit;
-  padding: 0.75rem 1rem;
+  padding: var(--fl-layout-space-3) var(--fl-layout-space-4);
 }
 
 .mcp-authorization-actions .primary-button {

@@ -3,14 +3,14 @@
   border: 0.0625rem solid var(--fl-color-status-success-border);
   border-radius: 62.4375rem;
   color: var(--fl-color-status-success-text) !important;
-  padding: 0.4375rem 0.625rem;
+  padding: var(--fl-layout-space-0-4375) var(--fl-layout-space-2-5);
   text-transform: none !important;
   white-space: nowrap;
 }
 
 .confidence-gauge {
   height: 18.5rem;
-  margin: 1.125rem auto 0;
+  margin: var(--fl-layout-space-1-125) auto 0;
   max-width: 32.5rem;
   position: relative;
 }
