@@ -38,7 +38,8 @@ The grid retains physical columns in RTL. The compact agent occupies 32–33;
 expanded/pinned it covers only 22–23 as well. The bottom row reserves enough
 height for the real chat. On narrow displays the named, keyboard-focusable grid
 viewport scrolls horizontally rather than changing cell identities or covering
-ordinary blocks. Expansion/pinning and snapshot updates preserve the mounted
+ordinary blocks. It initially centers the full-width assistant; side columns
+remain reachable by native scrolling. Expansion/pinning and snapshot updates preserve the mounted
 agent and draft. Compact mode hides optional suggested prompts, not the agent.
 
 ## Evidence boundaries
@@ -51,4 +52,8 @@ must separately verify the runtime tools and persisted checkpoints end to end.
 Storybook and route PNGs are **visual fixtures**. Only a screenshot-mode build
 can select `?dashboardFixture=clock`; normal builds ignore this fixture path and
 subscribe solely to the runtime. The screenshot harness fixes browser time;
-production clocks never use fixed values.
+production clocks never use fixed values. The mobile fixture places its clock
+at 12 so it and the complete assistant are visible together; desktop uses 11.
+Mobile route evidence uses viewport captures because Chromium full-page capture
+changes nested horizontal scroll offsets. Bounds are asserted before and after
+capture; real SDK tests separately cover all ten occupied homes and pin/expand.

@@ -34,7 +34,9 @@ export async function verifyDynamicDashboard(page, clockFixture = false) {
     if (
       !stage ||
       stage.x < 0 ||
-      stage.x + stage.width > page.viewportSize().width
+      stage.x + stage.width > page.viewportSize().width ||
+      stage.y < 0 ||
+      stage.y + stage.height > page.viewportSize().height
     )
       throw new Error(
         "Mobile assistant must fit completely inside the viewport",
