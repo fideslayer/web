@@ -107,6 +107,9 @@ test("report routes use the workspace named in the address instead of a fabricat
   assertTopFile("app/reports/[reportId]/page.next.tsx");
   assertTopFile("app/[workspaceName]/reports/page.next.tsx");
   assertTopFile("app/[workspaceName]/reports/new/page.next.tsx");
+  assertTopFile(
+    "app/[workspaceName]/systems/[systemId]/reports/new/page.next.tsx",
+  );
   assertTopFile("app/[workspaceName]/runs/new/page.next.tsx");
 });
 
