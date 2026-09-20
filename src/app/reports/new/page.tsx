@@ -7,6 +7,7 @@ import { WorkspaceReportForm } from "../../../components/WorkspaceReportForm/Wor
 import { useTranslation } from "../../../i18n";
 import { APP_PATHS } from "../../paths";
 import {
+  namedWorkspaceSystemReportPath,
   systemReportCreationContext,
   systemReportPath,
   workspaceSystemReportPath,
@@ -51,11 +52,22 @@ export function NewReportPage() {
           createdReport?.id ?? "",
           creationContext.returnPath,
         )
-      : systemReportPath(
-          workspaceName,
-          createdReport?.id ?? "",
-          creationContext?.returnPath,
-        );
+      : creationContext &&
+          workspaceName &&
+          creationContext.returnPath.startsWith(
+            `/${encodeURIComponent(workspaceName)}/systems/`,
+          )
+        ? namedWorkspaceSystemReportPath(
+            workspaceName,
+            creationContext.systemId,
+            createdReport?.id ?? "",
+            creationContext.returnPath,
+          )
+        : systemReportPath(
+            workspaceName,
+            createdReport?.id ?? "",
+            creationContext?.returnPath,
+          );
 
   if (createdReport)
     return (
