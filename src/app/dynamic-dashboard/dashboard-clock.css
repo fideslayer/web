@@ -4,7 +4,7 @@
 }
 
 .dynamic-dashboard-grid .spg-plugin-header {
-  padding: 0.25rem 0.5rem;
+  padding: var(--fl-layout-space-1) var(--fl-layout-space-2);
 }
 
 .dynamic-dashboard-grid .spg-home {
@@ -14,7 +14,7 @@
 .dashboard-clock {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: var(--fl-layout-space-1);
   font-variant-numeric: tabular-nums;
 }
 
