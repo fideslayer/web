@@ -45,13 +45,15 @@ agent and draft. Compact mode hides optional suggested prompts, not the agent.
 ## Plugin ownership
 
 Each dashboard plugin owns a folder under `plugins/`. The clock implementation
-is colocated with its browser test, stylesheet, and grid-definition factory:
+is colocated with its translations, tests, stylesheet, and grid-definition factory:
 
 ```text
 plugins/
 └── clock/
     ├── ClockBlock.tsx
     ├── ClockBlock.browser.test.tsx
+    ├── clock.translation.ts
+    ├── clock.translation.test.ts
     ├── create-clock-plugin.tsx
     └── dashboard-clock.css
 ```
@@ -60,6 +62,18 @@ plugins/
 through `dynamic-dashboard-grid.css`. Shared state validation, viewport behavior,
 and AG-UI integration remain in this parent folder; plugins do not own or mutate
 agent checkpoints.
+
+Each plugin owns all of its UI copy in `<plugin>.translation.ts`, including
+labels, accessibility text, and fallback labels such as the clock’s local time.
+Export a key union and a catalog covering every `Locale` with identical keys.
+The central `src/i18n/translation.ts` imports the leaf catalog, composes every
+locale, and includes its keys in `TranslationKey`; components keep using the
+shared typed `useTranslation` provider for interpolation and RTL behavior.
+Catalogs contain data only and may import shared types with `import type`, never
+the provider or plugin components, so composition introduces no runtime cycle.
+Do not duplicate plugin copy in shared catalogs. Dashboard shell and navigation
+copy stays shared. Colocated tests must cover locale parity, preserved values,
+and central composition.
 
 ## Evidence boundaries
 
