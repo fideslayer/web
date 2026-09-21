@@ -37,12 +37,28 @@ test("ticks real date formatting in the configured timezone, stays quiet and cle
     }).format(new Date()),
   );
   expect(time?.dateTime).toBe("2026-01-15T12:34:56.000Z");
+  const date = container.querySelector(".dashboard-clock-date");
+  expect(date?.textContent).toBe(
+    new Intl.DateTimeFormat("en", {
+      dateStyle: "long",
+      timeZone: "America/New_York",
+    }).format(new Date()),
+  );
+  expect(time?.getAttribute("aria-label")).toBe(
+    `${date?.textContent}, ${time?.textContent} · America/New_York`,
+  );
   expect(time?.closest("[aria-live]")?.getAttribute("aria-live")).toBe("off");
   expect(vi.getTimerCount()).toBe(before + 1);
   act(() => {
     vi.advanceTimersByTime(1000);
   });
   expect(time?.dateTime).toBe("2026-01-15T12:34:57.000Z");
+  expect(date?.textContent).toBe(
+    new Intl.DateTimeFormat("en", {
+      dateStyle: "long",
+      timeZone: "America/New_York",
+    }).format(new Date()),
+  );
   act(() => {
     root?.render(
       <I18nProvider initialLocale="en">
@@ -51,6 +67,12 @@ test("ticks real date formatting in the configured timezone, stays quiet and cle
     );
   });
   expect(time?.textContent).toContain("09:34:57");
+  expect(date?.textContent).toBe(
+    new Intl.DateTimeFormat("en", {
+      dateStyle: "long",
+      timeZone: "Asia/Tokyo",
+    }).format(new Date()),
+  );
   expect(vi.getTimerCount()).toBe(before + 1);
   act(() => {
     root?.unmount();

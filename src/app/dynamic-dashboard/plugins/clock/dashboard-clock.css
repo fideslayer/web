@@ -22,6 +22,10 @@
   font-size: clamp(1rem, 2vw, 2rem);
 }
 
+.dashboard-clock-date {
+  font-size: var(--fl-typography-font-size-body-sm);
+}
+
 .dashboard-clock span {
   font-size: var(--fl-typography-font-size-body-xs);
 }

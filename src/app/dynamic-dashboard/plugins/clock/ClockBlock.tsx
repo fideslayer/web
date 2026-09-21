@@ -14,6 +14,14 @@ export function ClockBlock({ timeZone }: { timeZone?: string }) {
       }),
     [locale, timeZone],
   );
+  const dateFormatter = useMemo(
+    () =>
+      new Intl.DateTimeFormat(locale, {
+        dateStyle: "long",
+        timeZone,
+      }),
+    [locale, timeZone],
+  );
   useEffect(() => {
     const timer = globalThis.setInterval(() => {
       setNow(new Date());
@@ -24,7 +32,17 @@ export function ClockBlock({ timeZone }: { timeZone?: string }) {
   }, []);
   return (
     <div className="dashboard-clock" aria-live="off">
-      <time dateTime={now.toISOString()}>{formatter.format(now)}</time>
+      <time
+        aria-label={t("app.dashboard.clockDateTime", {
+          date: dateFormatter.format(now),
+          time: formatter.format(now),
+          timeZone: timeZone ?? t("app.dashboard.localTime"),
+        })}
+        dateTime={now.toISOString()}
+      >
+        {formatter.format(now)}
+      </time>
+      <span className="dashboard-clock-date">{dateFormatter.format(now)}</span>
       <span>{timeZone ?? t("app.dashboard.localTime")}</span>
     </div>
   );
