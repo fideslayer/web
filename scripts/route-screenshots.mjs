@@ -22,6 +22,7 @@ import {
   viewportSuffix,
 } from "./route-screenshot-manifest.mjs";
 import { startMockServer } from "./next-navigation-fixtures.mjs";
+import { fetchFixtureRoute } from "./route-fixture-fetch.mjs";
 
 import { verifyDynamicDashboard } from "./dynamic-dashboard-screenshot.mjs";
 import { waitForFlowDiagram } from "./flow-diagram-screenshot.mjs";
@@ -213,9 +214,7 @@ async function main() {
         const targetPort = url.pathname.startsWith("/api/copilotkit")
           ? runtime.port
           : api.port;
-        const response = await route.fetch({
-          url: `http://127.0.0.1:${targetPort}${url.pathname}${url.search}`,
-        });
+        const response = await fetchFixtureRoute(route, targetPort);
         await route.fulfill({ response });
       });
       const browserErrors = [];
