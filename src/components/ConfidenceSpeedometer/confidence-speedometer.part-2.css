@@ -1,6 +1,7 @@
 .confidence-speedometer-delta {
   background: var(--fl-color-status-success-bg);
-  border: 0.0625rem solid var(--fl-color-status-success-border);
+  border: var(--fl-stroke-width-default) solid
+    var(--fl-color-status-success-border);
   border-radius: 62.4375rem;
   color: var(--fl-color-status-success-text) !important;
   padding: var(--fl-layout-space-0-4375) var(--fl-layout-space-2-5);
@@ -63,7 +64,7 @@
 .confidence-gauge-tick {
   stroke: rgba(230, 232, 238, 0.55);
   stroke-linecap: round;
-  stroke-width: 0.1875rem;
+  stroke-width: var(--fl-stroke-width-strong);
 }
 
 .confidence-gauge-tick.major {

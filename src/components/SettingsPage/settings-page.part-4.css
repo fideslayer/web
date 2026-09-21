@@ -10,7 +10,7 @@
 
 .settings-error {
   background: rgba(248, 113, 113, 0.14);
-  border: 0.0625rem solid rgba(248, 113, 113, 0.45);
+  border: var(--fl-stroke-width-default) solid rgba(248, 113, 113, 0.45);
   border-radius: 0.625rem;
   color: var(--fl-color-status-danger-text);
   font-weight: var(--fl-typography-font-weight-bold);
@@ -24,12 +24,13 @@
 
 .danger-button {
   background: var(--fl-color-status-danger-text);
-  border: 0.0625rem solid var(--fl-color-status-danger-text);
+  border: var(--fl-stroke-width-default) solid
+    var(--fl-color-status-danger-text);
   color: white;
 }
 
 .delete-account-confirmation {
-  border: 0.0625rem solid rgba(248, 113, 113, 0.45);
+  border: var(--fl-stroke-width-default) solid rgba(248, 113, 113, 0.45);
   border-radius: 0.75rem;
   display: grid;
   gap: var(--fl-layout-space-2-5);

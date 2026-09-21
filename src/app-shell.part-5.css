@@ -37,12 +37,12 @@
   text-decoration: underline;
 }
 .auth-link-button:focus-visible {
-  outline: 0.125rem solid var(--fl-color-link-default);
+  outline: var(--fl-stroke-width-focus) solid var(--fl-color-link-default);
   outline-offset: 0.125rem;
 }
 .auth-status {
   background: var(--fl-color-bg-inset);
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: var(--fl-layout-radius-md);
   color: var(--fl-color-status-neutral-text);
   font-size: var(--fl-typography-font-size-body-xs);
@@ -61,7 +61,8 @@
   }
   aside {
     border-inline-end: 0;
-    border-bottom: 0.0625rem solid var(--fl-color-border-default);
+    border-bottom: var(--fl-stroke-width-default) solid
+      var(--fl-color-border-default);
   }
   .top-navbar {
     align-items: flex-start;

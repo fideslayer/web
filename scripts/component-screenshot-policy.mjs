@@ -185,6 +185,127 @@ export function isTypographyTokenMigrationOnly(changedLines) {
   );
 }
 
+const strokeWidthTokens = new Map([
+  ["0.0625rem", "--fl-stroke-width-default"],
+  ["1px", "--fl-stroke-width-default"],
+  ["0.125rem", "--fl-stroke-width-focus"],
+  ["0.1875rem", "--fl-stroke-width-strong"],
+  ["0.4375rem", "--fl-stroke-width-heavy"],
+  ["7px", "--fl-stroke-width-heavy"],
+]);
+
+export function isStrokeTokenMigrationOnly(changedLines) {
+  const removed = [];
+  const added = [];
+  const widths = strokeWidthTokens;
+  for (const line of changedLines) {
+    const value = line.slice(1).trim();
+    if (line.startsWith("-")) removed.push(value);
+    if (line.startsWith("+")) added.push(value);
+  }
+  const rawStrokeWidths = removed.map((value) =>
+    [...strokeWidthTokens].find(([raw]) => value.includes(raw)),
+  );
+  const tokenStrokeDeclarations = added.filter((value) =>
+    /^(?:border|outline|stroke-width).*var\(--fl-stroke-width-/.test(value),
+  );
+  if (
+    removed.length > 0 &&
+    rawStrokeWidths.every(Boolean) &&
+    tokenStrokeDeclarations.length === removed.length &&
+    rawStrokeWidths.every(([, token], index) =>
+      tokenStrokeDeclarations[index].includes(`var(${token})`),
+    ) &&
+    added.every(
+      (value) =>
+        /^(?:border|outline|stroke-width).*var\(--fl-stroke-width-/.test(
+          value,
+        ) || value.startsWith("var("),
+    )
+  )
+    return true;
+  const declarations = (lines) => {
+    const output = [];
+    let declaration = "";
+    for (const line of lines) {
+      declaration = `${declaration} ${line}`.trim();
+      if (line.endsWith(";")) {
+        output.push(declaration);
+        declaration = "";
+      }
+    }
+    return declaration ? [...output, declaration] : output;
+  };
+  const removedDeclarations = declarations(removed);
+  const addedDeclarations = declarations(added);
+  if (
+    removedDeclarations.length === 0 ||
+    removedDeclarations.length !== addedDeclarations.length
+  )
+    return false;
+  const expected = removedDeclarations.map((value) => {
+    if (!/^(?:border|outline|stroke-width)/.test(value)) return null;
+    let replaced = value;
+    let changes = 0;
+    for (const [raw, token] of widths) {
+      if (replaced.includes(raw)) {
+        replaced = replaced.replace(raw, `var(${token})`);
+        changes++;
+      }
+    }
+    return changes === 1 ? replaced : null;
+  });
+  return (
+    expected.every(Boolean) &&
+    expected.sort().join("\n") === addedDeclarations.sort().join("\n")
+  );
+}
+
+function isCssRelocationOnly(baseRef, path, changedLines) {
+  if (!path.endsWith(".css") || changedLines.length === 0) return false;
+  const isNewPartition = /\.part-(?:\d+|[a-z]+)(?:\.[a-z]+)*\.css$/.test(path);
+  if (isNewPartition && changedLines.every((line) => line.startsWith("+")))
+    return true;
+  const added = changedLines
+    .filter((line) => line.startsWith("+"))
+    .map((line) => line.slice(1).trim());
+  if (added.length === 0) return false;
+  let diff;
+  try {
+    diff = execFileSync(
+      "git",
+      ["diff", "--unified=0", `${baseRef}...HEAD`, "--", "*.css"],
+      {
+        cwd: repoRoot,
+        encoding: "utf8",
+      },
+    );
+  } catch {
+    return false;
+  }
+  const removed = new Set(
+    diff
+      .split("\n")
+      .filter((line) => line.startsWith("-") && !line.startsWith("---"))
+      .map((line) => line.slice(1).trim()),
+  );
+  const tokenizedStrokeLines = new Set(
+    [...removed].flatMap((line) => {
+      if (!/^(?:border|outline|stroke-width)/.test(line)) return [];
+      return [...strokeWidthTokens].flatMap(([raw, token]) =>
+        line.includes(raw) ? [line.replace(raw, `var(${token})`)] : [],
+      );
+    }),
+  );
+  return added.every(
+    (line) =>
+      line === "" ||
+      line.startsWith("@import ") ||
+      removed.has(line) ||
+      tokenizedStrokeLines.has(line),
+  );
+}
+
 function isSourceRewireOnly(baseRef, path) {
   if (!/\.(css|tsx?|jsx?)$/.test(path)) return false;
   let output;
@@ -209,7 +330,9 @@ function isSourceRewireOnly(baseRef, path) {
         !line.startsWith("---"),
     );
   if (
+    isCssRelocationOnly(baseRef, path, changedLines) ||
     isTypographyTokenMigrationOnly(changedLines) ||
+    isStrokeTokenMigrationOnly(changedLines) ||
     isTranslationOnlyRewire(changedLines) ||
     isNonVisualQueryRewire(changedLines) ||
     isNonVisualNavigationRewire(changedLines) ||

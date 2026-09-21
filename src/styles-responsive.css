@@ -4,7 +4,8 @@
   }
 
   aside {
-    border-bottom: 0.0625rem solid var(--fl-color-border-default);
+    border-bottom: var(--fl-stroke-width-default) solid
+      var(--fl-color-border-default);
     border-right: 0;
   }
 

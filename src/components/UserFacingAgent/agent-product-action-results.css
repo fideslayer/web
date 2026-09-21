@@ -25,7 +25,7 @@
     var(--fl-color-bg-inset) 88%,
     var(--fl-color-action-primary-default) 12%
   );
-  border: 0.0625rem solid
+  border: var(--fl-stroke-width-default) solid
     color-mix(
       in srgb,
       var(--fl-color-border-default) 74%,
@@ -51,7 +51,8 @@
 }
 
 .agent-product-card:focus-visible {
-  outline: 0.125rem solid var(--fl-color-action-primary-default);
+  outline: var(--fl-stroke-width-focus) solid
+    var(--fl-color-action-primary-default);
   outline-offset: 0.125rem;
 }
 

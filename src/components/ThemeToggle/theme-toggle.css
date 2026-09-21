@@ -1,5 +1,5 @@
 .theme-switcher {
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: 0.625rem;
   display: grid;
   gap: var(--fl-layout-space-2);
@@ -15,7 +15,7 @@
 }
 .theme-options {
   background: var(--fl-color-bg-default);
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: 62.4375rem;
   display: grid;
   grid-template-columns: 1fr 1fr;

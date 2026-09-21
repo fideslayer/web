@@ -10,7 +10,7 @@
 }
 .report {
   background: var(--fl-color-bg-subtle);
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: var(--fl-layout-radius-md);
   padding: var(--fl-layout-space-3-5);
   line-height: 1.5;
@@ -26,7 +26,7 @@
   gap: var(--fl-layout-space-2);
 }
 .quick-links a {
-  border: 0.0625rem solid var(--fl-color-bg-inset);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-bg-inset);
   border-radius: 62.4375rem;
   color: var(--fl-color-link-default);
   font-size: var(--fl-typography-font-size-body-sm);

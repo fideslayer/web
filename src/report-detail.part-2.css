@@ -18,7 +18,7 @@
 }
 .timeline-list li {
   background: var(--fl-color-bg-subtle);
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: var(--fl-layout-radius-md);
   display: grid;
   gap: var(--fl-layout-space-1);
@@ -37,7 +37,7 @@
 .comparison-summary,
 .comparison-changes li {
   background: var(--fl-color-bg-subtle);
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: var(--fl-layout-radius-md);
   padding: var(--fl-layout-space-2-5) var(--fl-layout-space-3);
 }

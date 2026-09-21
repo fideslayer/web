@@ -13,7 +13,8 @@
 .primary-nav {
   align-items: stretch;
   background: var(--fl-color-bg-default);
-  border-bottom: 0.0625rem solid var(--fl-color-border-default);
+  border-bottom: var(--fl-stroke-width-default) solid
+    var(--fl-color-border-default);
   display: flex;
   gap: 0;
   grid-area: tabs;
@@ -24,7 +25,7 @@
 }
 .primary-nav-tab {
   align-items: center;
-  border-bottom: 0.1875rem solid transparent;
+  border-bottom: var(--fl-stroke-width-strong) solid transparent;
   color: var(--fl-color-text-muted);
   display: inline-flex;
   flex: 0 0 auto;

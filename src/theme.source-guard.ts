@@ -7,6 +7,10 @@ import { LEGACY_TOKEN_REPLACEMENTS } from "./theme.test-tokens";
 const SHARED_LAYOUT_PROPERTY =
   /^\s*(?:gap|row-gap|column-gap|padding(?:-[\w]+)?|margin(?:-[\w]+)?|inset(?:-[\w]+)?|scroll-margin(?:-[\w]+)?|scroll-padding(?:-[\w]+)?|border(?:-[\w]+)?-radius)\s*:/;
 const RAW_DIMENSION = /(?<![\w.-])\d+(?:\.\d+)?(?:rem|px)\b/;
+const SHARED_STROKE_PROPERTY =
+  /^\s*(?:border(?:-(?:top|right|bottom|left|inline(?:-start|-end)?|block(?:-start|-end)?))?(?:-width)?|outline(?:-width)?|stroke-width)\s*:/;
+const RAW_SHARED_STROKE_WIDTH =
+  /(?<![\w.-])(?:0\.0625rem|1px|0\.125rem|0\.1875rem|0\.4375rem|7px)\b/;
 
 export function assertNoRawSharedLayoutDimensions(
   file: string,
@@ -20,6 +24,16 @@ export function assertNoRawSharedLayoutDimensions(
   }
 }
 
+export function assertNoRawSharedStrokeWidths(file: string, source: string) {
+  for (const [index, line] of source.split("\n").entries()) {
+    if (/border-width\s*:\s*\S+\s+\S+/.test(line)) continue;
+    if (SHARED_STROKE_PROPERTY.test(line) && RAW_SHARED_STROKE_WIDTH.test(line))
+      throw new Error(
+        `${file}:${index + 1}: use a generated --fl-stroke-width-* token for shared stroke widths`,
+      );
+  }
+}
+
 function assertNoRawSharedLayoutRegressions() {
   const root = fileURLToPath(new URL("..", import.meta.url));
   const diff = execFileSync(
@@ -28,10 +42,20 @@ function assertNoRawSharedLayoutRegressions() {
     { cwd: root, encoding: "utf8" },
   );
   let file = "unknown";
+  const removedLines = new Set(
+    diff
+      .split("\n")
+      .filter((line) => line.startsWith("-") && !line.startsWith("---"))
+      .map((line) => line.slice(1).trim()),
+  );
   for (const line of diff.split("\n")) {
     if (line.startsWith("+++ b/")) file = line.slice(6);
-    if (line.startsWith("+") && !line.startsWith("+++"))
-      assertNoRawSharedLayoutDimensions(file, line.slice(1));
+    if (line.startsWith("+") && !line.startsWith("+++")) {
+      const added = line.slice(1);
+      if (removedLines.has(added.trim())) continue;
+      assertNoRawSharedLayoutDimensions(file, added);
+      assertNoRawSharedStrokeWidths(file, added);
+    }
   }
 }
 

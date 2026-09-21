@@ -55,7 +55,7 @@
 }
 
 .environment-access-policy {
-  border: 0.0625rem dashed var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) dashed var(--fl-color-border-default);
   border-radius: 0.875rem;
   display: grid;
   gap: var(--fl-layout-space-2-5);

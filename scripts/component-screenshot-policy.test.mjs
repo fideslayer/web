@@ -7,6 +7,7 @@ import {
   evaluateScreenshotPolicy,
   isNonVisualQueryRewire,
   isStoryProviderOnly,
+  isStrokeTokenMigrationOnly,
   isTypographyTokenMigrationOnly,
   isTranslationOnlyRewire,
 } from "./component-screenshot-policy.mjs";
@@ -157,6 +158,23 @@ test("exact typography token substitutions do not require duplicate screenshots"
     isTypographyTokenMigrationOnly([
       "-  font-size: 0.8125rem;",
       "+  font-size: var(--fl-typography-font-size-heading-lg);",
+    ]),
+    false,
+  );
+});
+
+test("exact stroke token substitutions do not require duplicate screenshots", () => {
+  assert.equal(
+    isStrokeTokenMigrationOnly([
+      "-  border: 0.0625rem solid var(--fl-color-border-default);",
+      "+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);",
+    ]),
+    true,
+  );
+  assert.equal(
+    isStrokeTokenMigrationOnly([
+      "-  border: 0.0625rem solid var(--fl-color-border-default);",
+      "+  border: var(--fl-stroke-width-focus) solid var(--fl-color-border-default);",
     ]),
     false,
   );

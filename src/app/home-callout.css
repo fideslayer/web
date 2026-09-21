@@ -9,7 +9,7 @@
     ),
     var(--fl-color-bg-subtle)
   );
-  border: 0.0625rem solid
+  border: var(--fl-stroke-width-default) solid
     color-mix(
       in srgb,
       var(--fl-color-action-primary-default) 45%,
