@@ -1,7 +1,7 @@
 import { APP_PATHS } from "./paths";
 
 const systemFlowsPathPattern =
-  /^\/(?:(?:workspace|workspaces)\/[^/?#]+\/)?systems\/[^/?#]+\/flows(?:\?[^#]*)?$/;
+  /^\/(?:(?:workspace|workspaces)\/[^/?#]+\/|[^/?#]+\/)?systems\/[^/?#]+\/flows(?:\?[^#]*)?$/;
 
 export function systemFlowPath(
   workspaceName: string | undefined,
