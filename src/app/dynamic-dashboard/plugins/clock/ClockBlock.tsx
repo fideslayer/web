@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useTranslation } from "../../i18n";
+import { useTranslation } from "../../../../i18n";
 
 export function ClockBlock({ timeZone }: { timeZone?: string }) {
   const { locale, t } = useTranslation();

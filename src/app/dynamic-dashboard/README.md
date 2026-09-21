@@ -42,6 +42,25 @@ ordinary blocks. It initially centers the full-width assistant; side columns
 remain reachable by native scrolling. Expansion/pinning and snapshot updates preserve the mounted
 agent and draft. Compact mode hides optional suggested prompts, not the agent.
 
+## Plugin ownership
+
+Each dashboard plugin owns a folder under `plugins/`. The clock implementation
+is colocated with its browser test, stylesheet, and grid-definition factory:
+
+```text
+plugins/
+└── clock/
+    ├── ClockBlock.tsx
+    ├── ClockBlock.browser.test.tsx
+    ├── create-clock-plugin.tsx
+    └── dashboard-clock.css
+```
+
+`DynamicDashboardGrid.tsx` composes the clock definitions and imports their styles
+through `dynamic-dashboard-grid.css`. Shared state validation, viewport behavior,
+and AG-UI integration remain in this parent folder; plugins do not own or mutate
+agent checkpoints.
+
 ## Evidence boundaries
 
 `DashboardState.browser.test.tsx` streams real `STATE_SNAPSHOT` SSE bytes through

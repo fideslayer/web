@@ -6,7 +6,7 @@ import "spatial-plugin-grid/styles.css";
 import { useTranslation } from "../../i18n";
 import "./dynamic-dashboard-grid.css";
 
-import { ClockBlock } from "./ClockBlock";
+import { createClockPlugin } from "./plugins/clock/create-clock-plugin";
 import { useDashboardViewport } from "./use-dashboard-viewport";
 import type { DashboardBlock } from "./dashboard-state";
 
@@ -19,15 +19,9 @@ export function DynamicDashboardGrid({
 }) {
   const { t, locale } = useTranslation();
   const viewport = useDashboardViewport();
-  const plugins: PluginDefinition[] = blocks.map((block) => ({
-    id: block.id,
-    title: t("app.dashboard.clockAt", {
-      timeZone: block.timeZone ?? t("app.dashboard.localTime"),
-    }),
-    home: block.home,
-    allowedSizes: ["1x1"],
-    render: (): ReactNode => <ClockBlock timeZone={block.timeZone} />,
-  }));
+  const plugins: PluginDefinition[] = blocks.map((block) =>
+    createClockPlugin(block, t),
+  );
   return (
     <section
       ref={viewport}
