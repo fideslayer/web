@@ -1,7 +1,7 @@
 import { createRoot } from "react-dom/client";
 import { act } from "react";
 import { afterEach, expect, test, vi } from "vitest";
-import { I18nProvider } from "../../i18n";
+import { I18nProvider } from "../../../../i18n";
 import { ClockBlock } from "./ClockBlock";
 
 let root: ReturnType<typeof createRoot> | undefined;

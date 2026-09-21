@@ -28,6 +28,30 @@ budget includes framework overhead absent from the former Vite entry budget;
 it is not a claim that all recursively loaded lazy dependencies fit in 1 MiB.
 Tests reject missing asset sets and oversized dynamic JS/CSS.
 
+## Dynamic dashboard plugins
+
+Dashboard plugins live in one folder per plugin, with their component, styles,
+and tests colocated. The grid composes plugin definitions; shared dashboard state,
+viewport handling, and AG-UI agent integration remain in the parent folder.
+
+```text
+src/app/dynamic-dashboard/
+├── DynamicDashboardGrid.tsx
+├── AgentDashboardGrid.tsx
+├── dashboard-state.ts
+├── dynamic-dashboard-grid.css
+└── plugins/
+    └── clock/
+        ├── ClockBlock.tsx
+        ├── ClockBlock.browser.test.tsx
+        ├── create-clock-plugin.tsx
+        └── dashboard-clock.css
+```
+
+The clock factory owns its translated title, permitted size, and renderer. This
+organization does not add a registry or change the spatial-grid package or agent
+runtime contract.
+
 ## Auth0 configuration
 
 Build or serve the web app with these public variables (the existing `VITE_` names are retained):
