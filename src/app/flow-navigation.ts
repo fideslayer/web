@@ -30,6 +30,14 @@ export function workspaceSystemFlowPath(
     : flowPath;
 }
 
+export function namedWorkspaceSystemFlowCreationPath(
+  workspaceName: string,
+  systemId: string,
+  reportId: string,
+): string {
+  return `/${encodeURIComponent(workspaceName)}/systems/${encodeURIComponent(systemId)}/flow/new?report=${encodeURIComponent(reportId)}`;
+}
+
 export function newSystemFlowPath(
   workspaceName: string | undefined,
   workspaceId: string | null | undefined,

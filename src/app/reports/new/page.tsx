@@ -6,6 +6,7 @@ import { useCreateWorkspaceReportMutation } from "../../queries/workspaceReports
 import { WorkspaceReportForm } from "../../../components/WorkspaceReportForm/WorkspaceReportForm";
 import { useTranslation } from "../../../i18n";
 import { APP_PATHS } from "../../paths";
+import { namedWorkspaceSystemFlowCreationPath } from "../../flow-navigation";
 import {
   namedWorkspaceSystemReportPath,
   systemReportCreationContext,
@@ -27,13 +28,24 @@ export function NewReportPage() {
     searchParameters.get("returnTo"),
   );
   const systemFlowPath =
-    creationContext && workspaceId && createdReport
-      ? APP_PATHS.newSystemFlowWithReport(
-          workspaceId,
+    creationContext &&
+    createdReport &&
+    workspaceName &&
+    creationContext.returnPath.startsWith(
+      `/${encodeURIComponent(workspaceName)}/systems/`,
+    )
+      ? namedWorkspaceSystemFlowCreationPath(
+          workspaceName,
           creationContext.systemId,
           createdReport.id,
         )
-      : null;
+      : creationContext && workspaceId && createdReport
+        ? APP_PATHS.newSystemFlowWithReport(
+            workspaceId,
+            creationContext.systemId,
+            createdReport.id,
+          )
+        : null;
   const returnPath =
     creationContext?.returnPath ??
     (workspaceName

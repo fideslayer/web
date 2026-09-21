@@ -11,7 +11,11 @@ export function flowCreationReturnPath(
   workspaceId: string | undefined,
   workspaceName: string | undefined,
   systemId: string,
+  isNamedWorkspaceRoute = false,
 ) {
+  if (workspaceName && isNamedWorkspaceRoute)
+    return `/${encodeURIComponent(workspaceName)}/systems/${encodeURIComponent(systemId)}/flows`;
+
   if (workspaceName)
     return APP_PATHS.workspaceSystemFlows(workspaceName, systemId);
 
