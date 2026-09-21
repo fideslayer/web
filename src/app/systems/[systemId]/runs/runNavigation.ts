@@ -38,6 +38,18 @@ export function systemRunsPath(
       : APP_PATHS.systemRuns(systemId);
 }
 
+export function systemNewRunPath(
+  workspaceName: string | undefined,
+  systemId: string,
+  workspaceId?: string,
+) {
+  return workspaceId
+    ? workspaceIdSystemPath(workspaceId, systemId, "runs/new")
+    : workspaceName
+      ? `${APP_PATHS.workspaceSystemRuns(workspaceName, systemId)}/new`
+      : `${APP_PATHS.systemRuns(systemId)}/new`;
+}
+
 export function systemRunHistoryPath(
   workspaceName: string | undefined,
   systemId: string,

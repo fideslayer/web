@@ -26,6 +26,21 @@ describe("SystemRunsPage resource states", () => {
     expect(page).toContain("systemRunDetailPath(");
   });
 
+  it("lets users configure a Run from the System dashboard", async () => {
+    const page = await readFile(new URL("page.tsx", import.meta.url), "utf8");
+    const navigation = await readFile(
+      new URL("runNavigation.ts", import.meta.url),
+      "utf8",
+    );
+
+    expect(page).toContain("systemNewRunPath(");
+    expect(page).toContain("href={newRunPath}");
+    expect(page).toContain('t("ui.flow.configureRun")');
+    expect(navigation).toContain(
+      'workspaceIdSystemPath(workspaceId, systemId, "runs/new")',
+    );
+  });
+
   it("preserves named and UUID Workspace URLs when opening a Flow from coverage", async () => {
     const page = await readFile(new URL("page.tsx", import.meta.url), "utf8");
 

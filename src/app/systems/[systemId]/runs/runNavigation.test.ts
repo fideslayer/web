@@ -4,6 +4,7 @@ import {
   systemRunDetailPath,
   systemRunHistoryPath,
   systemRunHistoryReturnPath,
+  systemNewRunPath,
   systemRunsPath,
 } from "./runNavigation";
 
@@ -27,6 +28,9 @@ describe("System Run navigation", () => {
     expect(systemRunsPath("acme & co", "payments/api")).toBe(
       "/workspace/acme%20%26%20co/systems/payments%2Fapi/runs",
     );
+    expect(systemNewRunPath("acme & co", "payments/api")).toBe(
+      "/workspace/acme%20%26%20co/systems/payments%2Fapi/runs/new",
+    );
   });
 
   it("keeps UUID Workspace context across System Run navigation", () => {
@@ -38,6 +42,9 @@ describe("System Run navigation", () => {
     );
     expect(systemRunHistoryPath(undefined, systemId, workspaceId)).toBe(
       "/workspaces/workspace%2Fnorth/systems/payments%2Fapi/runs/history",
+    );
+    expect(systemNewRunPath(undefined, systemId, workspaceId)).toBe(
+      "/workspaces/workspace%2Fnorth/systems/payments%2Fapi/runs/new",
     );
     expect(
       systemRunDetailPath(undefined, systemId, "run?1", undefined, workspaceId),

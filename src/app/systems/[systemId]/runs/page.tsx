@@ -14,6 +14,7 @@ import {
   systemFlowPath,
   systemRunDetailPath,
   systemRunHistoryPath,
+  systemNewRunPath,
 } from "./runNavigation";
 import { SystemRunFlowCreationAction } from "./SystemRunFlowCreationAction";
 import {
@@ -66,6 +67,11 @@ export function SystemRunsPage() {
     decodedSystemId,
     routeWorkspaceId,
   );
+  const newRunPath = systemNewRunPath(
+    workspaceName,
+    decodedSystemId,
+    routeWorkspaceId,
+  );
 
   return (
     <section className="system-home" aria-labelledby="system-runs-title">
@@ -75,6 +81,9 @@ export function SystemRunsPage() {
         <p className="muted">{t("ui.system.runsDescription")}</p>
         <Link className="new-flow-link" href={historyPath}>
           {t("ui.system.runHistory")}
+        </Link>
+        <Link className="new-flow-link" href={newRunPath}>
+          {t("ui.flow.configureRun")}
         </Link>
       </div>
       {resourceState !== "ready" ? (
