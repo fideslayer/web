@@ -1,12 +1,12 @@
 .capture-item small,
 .capture-item em {
   color: var(--fl-color-text-muted);
-  font-size: 0.75rem;
+  font-size: var(--fl-typography-font-size-body-xs);
   font-style: normal;
 }
 .capture-item a {
   color: var(--fl-color-link-default);
-  font-size: 0.8125rem;
+  font-size: var(--fl-typography-font-size-body-sm);
 }
 .timeline-list {
   display: grid;
@@ -27,11 +27,11 @@
 .timeline-list span,
 .timeline-list small {
   color: var(--fl-color-text-muted);
-  font-size: 0.75rem;
+  font-size: var(--fl-typography-font-size-body-xs);
 }
 .timeline-list a {
   color: var(--fl-color-link-default);
-  font-size: 0.8125rem;
+  font-size: var(--fl-typography-font-size-body-sm);
 }
 .comparison-card,
 .comparison-summary,
@@ -58,7 +58,7 @@
 .comparison-changes span,
 .comparison-link-group {
   color: var(--fl-color-text-muted);
-  font-size: 0.75rem;
+  font-size: var(--fl-typography-font-size-body-xs);
 }
 .comparison-grid {
   display: grid;

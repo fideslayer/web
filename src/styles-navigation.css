@@ -3,8 +3,8 @@
   align-items: center;
   border-radius: var(--fl-layout-radius-md);
   display: flex;
-  font-size: 0.8125rem;
-  font-weight: 600;
+  font-size: var(--fl-typography-font-size-body-sm);
+  font-weight: var(--fl-typography-font-weight-semibold);
   justify-content: center;
   margin: 0 0 var(--fl-layout-space-2-5);
   padding: var(--fl-layout-space-2-5) var(--fl-layout-space-3);
@@ -29,7 +29,7 @@
   border-color: var(--fl-color-bg-inset);
 }
 .tag {
-  font-size: 0.75rem;
+  font-size: var(--fl-typography-font-size-body-xs);
   color: var(--fl-color-text-muted);
   margin: 0 0 var(--fl-layout-space-4);
 }
@@ -38,7 +38,7 @@
   border: 0.0625rem solid var(--fl-color-border-default);
   border-radius: 0.625rem;
   color: var(--fl-color-text-muted);
-  font-size: 0.75rem;
+  font-size: var(--fl-typography-font-size-body-xs);
   margin: 0 0 var(--fl-layout-space-3);
   padding: var(--fl-layout-space-2-5);
 }
@@ -73,7 +73,7 @@ a.system-card-link:hover,
   border-color: var(--fl-color-action-primary-default);
 }
 .system-card-link strong {
-  font-size: 1.25rem;
+  font-size: var(--fl-typography-font-size-heading-md);
 }
 .empty-state-card {
   max-width: 32.5rem;

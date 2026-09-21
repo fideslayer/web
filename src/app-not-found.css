@@ -28,14 +28,14 @@
 }
 .not-found-eyebrow {
   color: var(--fl-color-text-muted);
-  font-size: 0.6875rem;
-  font-weight: 700;
+  font-size: var(--fl-typography-font-size-label);
+  font-weight: var(--fl-typography-font-weight-bold);
   letter-spacing: 0.1em;
   margin: 0 0 var(--fl-layout-space-2-5);
   text-transform: uppercase;
 }
 .not-found-card h1 {
-  font-size: 1.875rem;
+  font-size: var(--fl-typography-font-size-display-md);
   letter-spacing: -0.03em;
   line-height: 1.1;
   margin: 0 0 var(--fl-layout-space-2-5);
@@ -56,7 +56,7 @@
   border-radius: var(--fl-layout-radius-md);
   color: var(--fl-color-text-on-primary);
   display: inline-flex;
-  font-weight: 600;
+  font-weight: var(--fl-typography-font-weight-semibold);
   padding: var(--fl-layout-space-2-5) var(--fl-layout-space-5);
   text-decoration: none;
 }

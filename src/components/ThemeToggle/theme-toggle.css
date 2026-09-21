@@ -8,8 +8,8 @@
 }
 .theme-switcher-label {
   color: var(--fl-color-text-muted);
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-size: var(--fl-typography-font-size-body-xs);
+  font-weight: var(--fl-typography-font-weight-bold);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -32,7 +32,7 @@
 }
 .language-options-control .label {
   color: var(--fl-color-text-muted);
-  font-weight: 600;
+  font-weight: var(--fl-typography-font-weight-semibold);
 }
 .language-options-control .label[data-active] {
   color: var(--fl-color-text-on-primary);

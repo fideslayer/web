@@ -71,7 +71,7 @@
 .coverage-status {
   border-radius: 62.4375rem;
   font-size: 0.78rem;
-  font-weight: 800;
+  font-weight: var(--fl-typography-font-weight-heavy);
   padding: var(--fl-layout-space-0-35) var(--fl-layout-space-0-65);
   text-align: center;
 }

@@ -7,6 +7,7 @@ import {
   evaluateScreenshotPolicy,
   isNonVisualQueryRewire,
   isStoryProviderOnly,
+  isTypographyTokenMigrationOnly,
   isTranslationOnlyRewire,
 } from "./component-screenshot-policy.mjs";
 import { screenshotPathCollisions } from "./screenshot-paths.mjs";
@@ -138,6 +139,25 @@ test("translation-only rewires do not require a duplicate screenshot", () => {
   );
   assert.equal(
     isTranslationOnlyRewire(["+        <Text>Selected system</Text>"]),
+    false,
+  );
+});
+
+test("exact typography token substitutions do not require duplicate screenshots", () => {
+  assert.equal(
+    isTypographyTokenMigrationOnly([
+      "-  font-size: 0.8125rem;",
+      "+  font-size: var(--fl-typography-font-size-body-sm);",
+      "-  font-weight: 700;",
+      "+  font-weight: var(--fl-typography-font-weight-bold);",
+    ]),
+    true,
+  );
+  assert.equal(
+    isTypographyTokenMigrationOnly([
+      "-  font-size: 0.8125rem;",
+      "+  font-size: var(--fl-typography-font-size-heading-lg);",
+    ]),
     false,
   );
 });

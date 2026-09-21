@@ -48,7 +48,7 @@
 
 .environment-row-header strong {
   display: block;
-  font-size: 1.125rem;
+  font-size: var(--fl-typography-font-size-heading-sm);
   margin-top: var(--fl-layout-space-1);
 }
 

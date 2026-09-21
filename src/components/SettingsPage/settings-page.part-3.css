@@ -1,7 +1,7 @@
 .selected-environment-receipt a,
 .use-in-run-link {
   color: var(--fl-color-action-primary-default);
-  font-weight: 800;
+  font-weight: var(--fl-typography-font-weight-heavy);
   overflow-wrap: anywhere;
 }
 

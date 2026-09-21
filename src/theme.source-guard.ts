@@ -63,10 +63,7 @@ export function assertDirectSemanticTokenUse(
     for (const [, declaration, reference] of tokens) {
       const token = declaration ?? reference;
       expect(token, `${file}: ${token}`).not.toMatch(legacy);
-      if (
-        reference?.startsWith("--fl-color-") ||
-        reference?.startsWith("--fl-layout-")
-      ) {
+      if (reference?.startsWith("--fl-")) {
         references++;
         for (const { properties } of themes)
           expect(properties.has(reference), `${file}: ${reference}`).toBe(true);

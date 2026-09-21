@@ -39,8 +39,8 @@
 
 .agent-screenshot-message {
   border-radius: 0.75rem;
-  font-size: 0.8125rem;
-  line-height: 1.45;
+  font-size: var(--fl-typography-font-size-body-sm);
+  line-height: var(--fl-typography-line-height-default);
   max-width: 92%;
   padding: var(--fl-layout-space-2-5) var(--fl-layout-space-3);
 }
@@ -66,7 +66,7 @@
   border-radius: 0.625rem;
   color: var(--fl-color-text-muted);
   display: flex;
-  font-size: 0.75rem;
+  font-size: var(--fl-typography-font-size-body-xs);
   gap: var(--fl-layout-space-2);
   justify-content: space-between;
   padding: var(--fl-layout-space-2) var(--fl-layout-space-2-5);
@@ -77,7 +77,7 @@
   border: 0;
   border-radius: 0.4375rem;
   color: var(--fl-color-text-on-primary);
-  font-size: 1rem;
+  font-size: var(--fl-typography-font-size-body-lg);
   height: 1.75rem;
   width: 1.75rem;
 }
