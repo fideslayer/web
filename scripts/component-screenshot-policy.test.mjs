@@ -9,6 +9,7 @@ import {
   isNonVisualQueryRewire,
   isStoryProviderOnly,
   isStrokeTokenMigrationOnly,
+  isTypeOnlyRewire,
   isTypographyTokenMigrationOnly,
   isTranslationOnlyRewire,
 } from "./component-screenshot-policy.mjs";
@@ -204,4 +205,28 @@ test("canonical route screenshots satisfy global visual policy and legacy paths 
   ]) {
     assert.equal(evaluateScreenshotPolicy(["src/theme.css", path]).ok, false);
   }
+});
+
+test("type-only rewires and test fixtures are not visual sources", () => {
+  assert.equal(
+    isTypeOnlyRewire([
+      '-import type { A } from "../a";',
+      '+import type { B } from "../a";',
+      "-  block: A,",
+      "+  block: B,",
+    ]),
+    true,
+  );
+  assert.equal(isTypeOnlyRewire(["+  color: Red,", "+  <p>hi</p>"]), false);
+  assert.equal(isTypeOnlyRewire([]), false);
+  const result = evaluateScreenshotPolicy([
+    "src/components/UserFacingAgent/new-thread-test-fixture.tsx",
+  ]);
+  assert.deepEqual(result.componentsMissingScreenshots, []);
+  assert.deepEqual(
+    evaluateScreenshotPolicy([
+      "src/components/UserFacingAgent/UserFacingAgent.tsx",
+    ]).componentsMissingScreenshots,
+    ["UserFacingAgent"],
+  );
 });

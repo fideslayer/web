@@ -61,6 +61,10 @@ function isComponentVisualSource(path) {
   if (/\.browser\.(test|spec)\.(tsx|jsx)$/.test(normalized)) {
     return false;
   }
+  // Test-support fixtures never ship to users.
+  if (/-test-fixture\.(tsx|jsx)$/.test(normalized)) {
+    return false;
+  }
   return /\.(css|tsx|jsx)$/.test(normalized);
 }
 
@@ -89,6 +93,16 @@ export function isNonVisualQueryRewire(changedLines) {
 export function isNonVisualNavigationRewire(changedLines) {
   return changedLines.some((line) =>
     /screenshot-policy: nonvisual-navigation-rewire/.test(line),
+  );
+}
+
+// A diff that only retypes imports or a single typed parameter cannot change pixels.
+export function isTypeOnlyRewire(changedLines) {
+  return (
+    changedLines.length > 0 &&
+    changedLines.every((line) =>
+      /^[+-](?:\s*import type\b.*|\s+\w+: [A-Z]\w*(?:<[^>]*>)?,?)$/.test(line),
+    )
   );
 }
 
@@ -343,7 +357,8 @@ function isSourceRewireOnly(baseRef, path) {
     isNonVisualPromptExtraction(changedLines) ||
     isNonVisualQueryRewire(changedLines) ||
     isNonVisualNavigationRewire(changedLines) ||
-    isStoryProviderOnly(changedLines)
+    isStoryProviderOnly(changedLines) ||
+    isTypeOnlyRewire(changedLines)
   )
     return true;
   return (
