@@ -19,7 +19,7 @@
 }
 
 .dashboard-clock time {
-  font-size: clamp(var(--fl-typography-font-size-body-lg), 2vw, 2rem);
+  font-size: clamp(1rem, 2vw, 2rem);
 }
 
 .dashboard-clock span {

@@ -14,11 +14,7 @@
 }
 
 .onboarding-header h1 {
-  font-size: clamp(
-    var(--fl-typography-font-size-display-md),
-    5vw,
-    var(--fl-typography-font-size-display-lg)
-  );
+  font-size: clamp(1.875rem, 5vw, 3.5rem);
   letter-spacing: -0.05em;
   line-height: 1.02;
   margin: 0;
