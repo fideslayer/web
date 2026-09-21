@@ -47,8 +47,13 @@ test("the browser intercepts every /api request instead of trusting the build-ti
     /const targetPort = url\.pathname\.startsWith\("\/api\/copilotkit"\)\s*\?\s*runtime\.port\s*:\s*api\.port;/,
     "copilotkit calls must reach the agent-runtime mock, other /api calls the API mock",
   );
+  assert.match(source, /await fetchFixtureRoute\(route, targetPort\)/);
+  const fixtureSource = readFileSync(
+    join(root, "scripts/route-fixture-fetch.mjs"),
+    "utf8",
+  );
   assert.match(
-    source,
-    /url: `http:\/\/127\.0\.0\.1:\$\{targetPort\}\$\{url\.pathname\}\$\{url\.search\}`/,
+    fixtureSource,
+    /url: `http:\/\/127\.0\.0\.1:\$\{port\}\$\{url\.pathname\}\$\{url\.search\}`/,
   );
 });
