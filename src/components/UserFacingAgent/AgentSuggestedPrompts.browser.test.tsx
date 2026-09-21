@@ -4,6 +4,7 @@ import { afterEach, expect, test, vi } from "vitest";
 import { page } from "vitest/browser";
 import { I18nProvider } from "../../i18n";
 import { AgentSuggestedPrompts } from "./AgentSuggestedPrompts";
+import { activeSystemsPrompt } from "./suggested-prompts/active-systems";
 
 let root: ReturnType<typeof createRoot> | undefined;
 let container: HTMLDivElement | undefined;
@@ -43,13 +44,11 @@ test("sends a selected prompt through the agent composer", async () => {
   const send = vi.fn();
   renderSuggestedPrompts(send);
 
-  await page
-    .getByRole("button", { name: "Where are my active Systems?" })
-    .click();
+  await page.getByRole("button", { name: activeSystemsPrompt }).click();
 
   await expect
     .element(page.getByRole("textbox", { name: "Message" }))
-    .toHaveValue("Where are my active Systems?");
+    .toHaveValue(activeSystemsPrompt);
   await vi.waitFor(() => {
     expect(send).toHaveBeenCalledOnce();
   });

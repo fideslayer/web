@@ -5,6 +5,7 @@ import { resolve } from "node:path";
 
 import {
   evaluateScreenshotPolicy,
+  isNonVisualPromptExtraction,
   isNonVisualQueryRewire,
   isStoryProviderOnly,
   isTypographyTokenMigrationOnly,
@@ -114,6 +115,16 @@ test("screenshot generators disable animation and wait for fonts before capture"
     assert.match(source, /document\.fonts\.ready/);
     assert.match(source, /animation:\s*none !important/);
   }
+});
+
+test("nonvisual prompt extractions require an explicit source marker", () => {
+  assert.equal(
+    isNonVisualPromptExtraction([
+      "+  // screenshot-policy: nonvisual-prompt-extraction",
+    ]),
+    true,
+  );
+  assert.equal(isNonVisualPromptExtraction(["+ const visible = true;"]), false);
 });
 
 test("nonvisual query rewires require an explicit source marker", () => {
