@@ -18,6 +18,7 @@ test("composes every plugin locale with identical keys", () => {
 const clockKeys = [
   "app.dashboard.clock",
   "app.dashboard.clockAt",
+  "app.dashboard.clockDateTime",
   "app.dashboard.localTime",
 ] as const;
 
@@ -39,6 +40,9 @@ test.each([
     expect(TRANSLATIONS[locale]["app.dashboard.clock"]).toBe(clock);
     expect(TRANSLATIONS[locale]["app.dashboard.clockAt"]).toBe(
       `${clock} · {timeZone}`,
+    );
+    expect(TRANSLATIONS[locale]["app.dashboard.clockDateTime"]).toBe(
+      "{date}, {time} · {timeZone}",
     );
     expect(TRANSLATIONS[locale]["app.dashboard.localTime"]).toBe(localTime);
   },
