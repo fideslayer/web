@@ -1,7 +1,10 @@
+import { Button } from "@mantine/core";
+import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { RunSetupPage } from "../../../components/RunSetupPage";
 import { useFlowsQuery, useReportsQuery } from "../../queries/flowsAndRuns";
 import { useTranslation } from "../../../i18n";
+import { systemFlowReturnPath } from "../../flow-navigation";
 
 import { runCreationHandoffPath } from "./run-creation-handoff";
 import { runSetupSelectionFromSearchParameters } from "./runSetupSelection";
@@ -29,6 +32,10 @@ export function NewRunPage() {
   const { systemId: routeSystemId, workspaceName } =
     useParams<Record<string, string>>() ?? {};
   const searchParameters = new URLSearchParams(useSearchParams()?.toString());
+  const flowCatalogReturnPath = systemFlowReturnPath(
+    searchParameters.get("returnTo"),
+    "",
+  );
   const selection = runSetupSelectionFromSearchParameters(
     searchParameters,
     flows,
@@ -42,6 +49,16 @@ export function NewRunPage() {
         <p className="eyebrow">{t("ui.newRun.eyebrow")}</p>
         <h2>{t("ui.newRun.title")}</h2>
         <p className="muted">{t("ui.newRun.description")}</p>
+        {flowCatalogReturnPath ? (
+          <Button
+            component={Link}
+            href={flowCatalogReturnPath}
+            variant="subtle"
+            w="fit-content"
+          >
+            {t("ui.flow.backToFlows")}
+          </Button>
+        ) : null}
       </div>
       {resourceState !== "ready" ? (
         <RunSetupResourceState
