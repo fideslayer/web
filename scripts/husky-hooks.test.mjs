@@ -93,6 +93,7 @@ test("screenshot guard executes against modified, staged, and untracked PNGs", (
     for (const scope of [
       "app/workspace/[workspaceName]/systems/[systemId]",
       "src/components/Example",
+      "src/app/dynamic-dashboard/plugins/clock",
       "src/agent",
     ]) {
       const folder = join(directory, scope, "screenshots");
@@ -111,6 +112,7 @@ test("screenshot guard executes against modified, staged, and untracked PNGs", (
     for (const scope of [
       "app/workspace/[workspaceName]/systems/[systemId]",
       "src/components/Example",
+      "src/app/dynamic-dashboard/plugins/clock",
       "src/agent",
     ]) {
       const file = join(directory, scope, "screenshots/default.desktop.png");

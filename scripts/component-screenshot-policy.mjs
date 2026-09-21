@@ -4,6 +4,7 @@ import { dirname, resolve } from "node:path";
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { format } from "prettier";
+import { pluginCoverageFailures } from "./screenshot-paths.mjs";
 
 const scriptPath = fileURLToPath(import.meta.url);
 const webRoot = resolve(dirname(scriptPath), "..");
@@ -34,18 +35,24 @@ function normalizePath(path) {
 }
 
 function componentFromPath(path) {
-  return normalizePath(path).match(/^src\/components\/([^/]+)\//)?.[1] ?? null;
+  const normalized = normalizePath(path);
+  const plugin = normalized.match(
+    /^src\/app\/dynamic-dashboard\/plugins\/([^/]+)\//,
+  )?.[1];
+  return plugin
+    ? `plugin:${plugin}`
+    : (normalized.match(/^src\/components\/([^/]+)\//)?.[1] ?? null);
 }
 
 function isComponentScreenshot(path) {
-  return /^src\/components\/[^/]+(?:\/[^/]+)*\/screenshots\/.*\.png$/.test(
+  return /^src\/(?:components|app\/dynamic-dashboard\/plugins)\/[^/]+(?:\/[^/]+)*\/screenshots\/.*\.png$/.test(
     normalizePath(path),
   );
 }
 
 function isComponentVisualSource(path) {
   const normalized = normalizePath(path);
-  if (!/^src\/components\/[^/]+\//.test(normalized)) {
+  if (!componentFromPath(normalized)) {
     return false;
   }
   if (isComponentScreenshot(normalized)) {
@@ -255,6 +262,16 @@ function printFailure(result) {
 }
 
 async function main() {
+  const trackedPaths = execFileSync("git", ["ls-files", "-z"], {
+    cwd: repoRoot,
+    encoding: "utf8",
+  })
+    .split("\0")
+    .filter((path) => path && existsSync(resolve(repoRoot, path)));
+  const coverageFailures = pluginCoverageFailures(trackedPaths);
+  if (coverageFailures.length > 0) {
+    throw new Error(coverageFailures.join("\n"));
+  }
   const baseRef = parseBaseRef(process.argv.slice(2));
   const result = evaluateScreenshotPolicy(await readChangedPaths(baseRef));
   if (!result.ok) {

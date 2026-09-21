@@ -4,6 +4,7 @@ import {
   existsSync,
   mkdirSync,
   readFileSync,
+  readdirSync,
   rmSync,
   statSync,
   writeFileSync,
@@ -15,13 +16,18 @@ import { spawnSync } from "node:child_process";
 import { chromium } from "playwright";
 import pixelmatch from "pixelmatch";
 import { PNG } from "pngjs";
-import { screenshotPathCollisions } from "./screenshot-paths.mjs";
+import {
+  assertPluginStories,
+  dashboardPluginsRoot,
+  storyScreenshotPath,
+  screenshotPathCollisions,
+} from "./screenshot-paths.mjs";
 
 const scriptPath = fileURLToPath(import.meta.url);
 const webRoot = resolve(dirname(scriptPath), "..");
 const repoRoot = resolve(webRoot, "../..");
 const staticRoot = join(webRoot, "storybook-static");
-const componentsRoot = join(webRoot, "src/components");
+
 const checkMode = process.argv.includes("--check");
 const maxUnchangedScreenshotPixels = 50;
 
@@ -47,29 +53,6 @@ function run(command, args, options = {}) {
       `${command} ${args.join(" ")} failed with exit ${result.status}`,
     );
   }
-}
-
-function slugifyStoryName(name) {
-  return name
-    .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
-    .replace(/[^a-zA-Z0-9]+/g, "-")
-    .replace(/^-|-$/g, "")
-    .toLowerCase();
-}
-
-function storyComponentDirectory(entry) {
-  const importPath = entry.importPath;
-  if (typeof importPath !== "string") {
-    throw new Error(`Story ${entry.id} is missing importPath`);
-  }
-
-  const sourcePath = resolve(webRoot, importPath);
-  if (!sourcePath.startsWith(`${componentsRoot}/`)) {
-    throw new Error(
-      `Story ${entry.id} importPath is outside src/components: ${importPath}`,
-    );
-  }
-  return dirname(sourcePath);
 }
 
 function startStaticServer() {
@@ -192,9 +175,7 @@ async function writeStableScreenshot(page, screenshotPath) {
 }
 
 function expectedScreenshotPath(story) {
-  const componentDirectory = storyComponentDirectory(story);
-  const screenshotName = `${slugifyStoryName(story.name)}.png`;
-  return join(componentDirectory, "screenshots", screenshotName);
+  return storyScreenshotPath(webRoot, story);
 }
 
 function validateUniqueScreenshotPaths(stories) {
@@ -245,6 +226,13 @@ async function main() {
     );
   }
   validateUniqueScreenshotPaths(stories);
+  assertPluginStories(
+    webRoot,
+    readdirSync(join(webRoot, dashboardPluginsRoot), { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => entry.name),
+    stories,
+  );
 
   if (checkMode) {
     validateExistingScreenshots(stories);
