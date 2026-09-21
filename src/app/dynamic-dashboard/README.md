@@ -52,6 +52,10 @@ plugins/
 └── clock/
     ├── ClockBlock.tsx
     ├── ClockBlock.browser.test.tsx
+    ├── ClockBlock.stories.tsx
+    ├── screenshots/
+    │   ├── utc.png
+    │   └── new-york.png
     ├── clock.translation.ts
     ├── clock.translation.test.ts
     ├── create-clock-plugin.tsx
@@ -62,6 +66,20 @@ plugins/
 through `dynamic-dashboard-grid.css`. Shared state validation, viewport behavior,
 and AG-UI integration remain in this parent folder; plugins do not own or mutate
 agent checkpoints.
+
+Every plugin directory must include a colocated `*.stories.tsx` story rendering
+its real component with the production styles and theme, plus generated PNGs in
+its own `screenshots/` directory. Dashboard route images are additional integration
+evidence, not a substitute for isolated plugin captures. Give each story a unique,
+meaningful state name; the existing `pnpm screenshots:components` producer derives
+the filename from that name. The clock stories cover UTC and New York using the
+shared screenshot harness's fixed browser time and explicit fixture timezones;
+production timekeeping is unchanged.
+
+Run `pnpm screenshots:components:validate` and commit the resulting PNGs together
+with the story. The checker rejects plugins without indexed stories or any story
+without its PNG, coverage requires committed stories and screenshots for every
+plugin, and the pre-push guard rejects modified, staged, or untracked plugin PNGs.
 
 Each plugin owns all of its UI copy in `<plugin>.translation.ts`, including
 labels, accessibility text, and fallback labels such as the clock’s local time.

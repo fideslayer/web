@@ -154,7 +154,14 @@ test("all route PNGs belong to the manifest and none remain in legacy owners", (
   for (const directory of ["src/app", "src/auth"]) {
     assert.deepEqual(
       readdirSync(resolve(webRoot, directory), { recursive: true }).filter(
-        (path) => /screenshots\/.*\.(png|gitkeep)$/.test(path),
+        (path) =>
+          /screenshots\/.*\.(png|gitkeep)$/.test(path) &&
+          !(
+            directory === "src/app" &&
+            /^dynamic-dashboard\/plugins\/[^/]+\/screenshots\/[^/]+\.png$/.test(
+              path,
+            )
+          ),
       ),
       [],
     );
