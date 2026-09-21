@@ -15,7 +15,7 @@ import { UserFacingAgent } from "./UserFacingAgent";
 import { InteractiveAgentAssistantPage } from "./AgentAssistantPage";
 import { BrowserRouter } from "react-router-dom";
 import { Provider } from "react-redux";
-import { store } from "../../app/store"; // screenshot-policy: story-provider-only
+import { store } from "../../app/store";
 import { WorkspaceContextProvider } from "../../auth/workspace-context";
 
 let root: ReturnType<typeof createRoot> | undefined;

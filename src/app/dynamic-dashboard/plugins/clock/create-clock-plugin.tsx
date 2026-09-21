@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { PluginDefinition } from "spatial-plugin-grid";
 import type { useTranslation } from "../../../../i18n";
-import type { ClockDashboardBlock } from "../../dashboard-state"; // screenshot-policy: nonvisual-query-rewire
+import type { ClockDashboardBlock } from "../../dashboard-state";
 import { ClockBlock } from "./ClockBlock";
 
 export function createClockPlugin(
