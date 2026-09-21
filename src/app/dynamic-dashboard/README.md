@@ -42,28 +42,32 @@ ordinary blocks. It initially centers the full-width assistant; side columns
 remain reachable by native scrolling. Expansion/pinning and snapshot updates preserve the mounted
 agent and draft. Compact mode hides optional suggested prompts, not the agent.
 
-## Plugin ownership
+## Plugin folder blueprint
 
-Each dashboard plugin owns a folder under `plugins/`. The clock implementation
-is colocated with its translations, tests, stylesheet, and grid-definition factory:
+Each dashboard plugin owns a folder under `plugins/` with its implementation,
+translations, tests, stylesheet, and grid-definition factory. The following is a
+reusable template, not a literal directory listing: replace `plugin-name`,
+`PluginComponent`, and `state-name` with the plugin's name, component name, and
+meaningful story state name. This folder convention does not add runtime support
+for new plugin types; the checkpoint validator must explicitly support each type.
 
 ```text
 plugins/
-└── clock/
-    ├── ClockBlock.tsx
-    ├── ClockBlock.browser.test.tsx
-    ├── ClockBlock.stories.tsx
+└── plugin-name/
+    ├── PluginComponent.tsx
+    ├── PluginComponent.browser.test.tsx
+    ├── PluginComponent.stories.tsx
     ├── screenshots/
-    │   ├── utc.png
-    │   └── new-york.png
-    ├── clock.translation.ts
-    ├── clock.translation.test.ts
-    ├── create-clock-plugin.tsx
-    └── dashboard-clock.css
+    │   └── state-name.png
+    ├── plugin-name.translation.ts
+    ├── plugin-name.translation.test.ts
+    ├── create-plugin-name-plugin.tsx
+    └── plugin-name.css
 ```
 
-`DynamicDashboardGrid.tsx` composes the clock definitions and imports their styles
-through `dynamic-dashboard-grid.css`. Shared state validation, viewport behavior,
+The plugin factory owns its grid definition and component wiring.
+`DynamicDashboardGrid.tsx` composes supported plugin definitions and imports their
+styles through `dynamic-dashboard-grid.css`. Shared state validation, viewport behavior,
 and AG-UI integration remain in this parent folder; plugins do not own or mutate
 agent checkpoints.
 
@@ -72,17 +76,18 @@ its real component with the production styles and theme, plus generated PNGs in
 its own `screenshots/` directory. Dashboard route images are additional integration
 evidence, not a substitute for isolated plugin captures. Give each story a unique,
 meaningful state name; the existing `pnpm screenshots:components` producer derives
-the filename from that name. The clock stories cover UTC and New York using the
-shared screenshot harness's fixed browser time and explicit fixture timezones;
-production timekeeping is unchanged.
+the filename from that name. Keep screenshots deterministic with explicit fixture
+inputs and the shared screenshot harness: fix time and other variable inputs in
+fixtures only, and specify relevant locale and timezone settings. Render the real
+component without changing its production behavior.
 
 Run `pnpm screenshots:components:validate` and commit the resulting PNGs together
 with the story. The checker rejects plugins without indexed stories or any story
 without its PNG, coverage requires committed stories and screenshots for every
 plugin, and the pre-push guard rejects modified, staged, or untracked plugin PNGs.
 
-Each plugin owns all of its UI copy in `<plugin>.translation.ts`, including
-labels, accessibility text, and fallback labels such as the clock’s local time.
+Each plugin owns all of its UI copy in `plugin-name.translation.ts` (replace the
+template name), including labels, accessibility text, and fallback labels.
 Export a key union and a catalog covering every `Locale` with identical keys.
 The central `src/i18n/translation.ts` imports the leaf catalog, composes every
 locale, and includes its keys in `TranslationKey`; components keep using the
