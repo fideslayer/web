@@ -24,7 +24,7 @@
 .onboarding-description {
   color: var(--fl-color-text-muted);
   font-size: 1.0625rem;
-  line-height: 1.6;
+  line-height: var(--fl-typography-line-height-relaxed);
   margin: var(--fl-layout-space-4) 0 0;
   max-width: 42.5rem;
 }
@@ -32,7 +32,7 @@
 .onboarding-back-link {
   color: var(--fl-color-text-muted);
   flex: 0 0 auto;
-  font-size: 0.8125rem;
-  font-weight: 700;
+  font-size: var(--fl-typography-font-size-body-sm);
+  font-weight: var(--fl-typography-font-weight-bold);
   padding-top: var(--fl-layout-space-2);
 }

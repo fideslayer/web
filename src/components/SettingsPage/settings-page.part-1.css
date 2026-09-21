@@ -14,7 +14,7 @@
   padding: var(--fl-layout-space-5);
 }
 .settings-card h3 {
-  font-size: 1.125rem;
+  font-size: var(--fl-typography-font-size-heading-sm);
   margin: 0 0 var(--fl-layout-space-1-5);
 }
 .settings-card .theme-switcher {
@@ -83,6 +83,6 @@
 }
 
 .environment-summary-grid strong {
-  font-size: 1.75rem;
+  font-size: var(--fl-typography-font-size-display-sm);
   letter-spacing: -0.04em;
 }

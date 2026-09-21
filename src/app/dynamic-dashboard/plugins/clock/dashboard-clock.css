@@ -8,7 +8,7 @@
 }
 
 .dynamic-dashboard-grid .spg-home {
-  font-size: 0.875rem;
+  font-size: var(--fl-typography-font-size-body-md);
 }
 
 .dashboard-clock {
@@ -23,5 +23,5 @@
 }
 
 .dashboard-clock span {
-  font-size: 0.75rem;
+  font-size: var(--fl-typography-font-size-body-xs);
 }

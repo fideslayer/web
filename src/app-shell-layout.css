@@ -45,8 +45,8 @@
   width: 1.75rem;
 }
 .brand-name {
-  font-size: 1.125rem;
-  font-weight: 800;
+  font-size: var(--fl-typography-font-size-heading-sm);
+  font-weight: var(--fl-typography-font-weight-heavy);
   letter-spacing: -0.02em;
 }
 .primary-nav {
@@ -66,7 +66,7 @@
   color: var(--fl-color-text-muted);
   display: flex;
   flex-wrap: wrap;
-  font-size: 0.75rem;
+  font-size: var(--fl-typography-font-size-body-xs);
   gap: var(--fl-layout-space-2);
   min-width: 0;
 }

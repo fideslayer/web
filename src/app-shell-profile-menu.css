@@ -6,8 +6,8 @@
   color: var(--fl-color-text-default);
   cursor: pointer;
   display: flex;
-  font-size: 0.8125rem;
-  font-weight: 700;
+  font-size: var(--fl-typography-font-size-body-sm);
+  font-weight: var(--fl-typography-font-weight-bold);
   gap: var(--fl-layout-space-2);
   list-style: none;
   padding: var(--fl-layout-space-0-4375) var(--fl-layout-space-2-5);

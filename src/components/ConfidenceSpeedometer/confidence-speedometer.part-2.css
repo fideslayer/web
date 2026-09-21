@@ -73,6 +73,6 @@
 
 .confidence-gauge text {
   fill: var(--fl-color-text-muted);
-  font-size: 0.8125rem;
-  font-weight: 800;
+  font-size: var(--fl-typography-font-size-body-sm);
+  font-weight: var(--fl-typography-font-weight-heavy);
 }

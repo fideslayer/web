@@ -20,7 +20,7 @@
 .confidence-band strong,
 .confidence-band span {
   display: block;
-  font-size: 0.6875rem;
+  font-size: var(--fl-typography-font-size-label);
 }
 
 .confidence-band.active strong {

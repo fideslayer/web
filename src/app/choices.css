@@ -53,7 +53,7 @@
   border-radius: 0.875rem;
   color: var(--fl-color-action-primary-default);
   display: flex;
-  font-size: 1.5rem;
+  font-size: var(--fl-typography-font-size-heading-lg);
   height: 3rem;
   justify-content: center;
   width: 3rem;
@@ -65,8 +65,8 @@
 }
 .onboarding-choice-label {
   color: var(--fl-color-text-muted);
-  font-size: 0.6875rem;
-  font-weight: 800;
+  font-size: var(--fl-typography-font-size-label);
+  font-weight: var(--fl-typography-font-weight-heavy);
   letter-spacing: 0.12em;
   margin: var(--fl-layout-space-0-5) 0 var(--fl-layout-space-3-5);
   text-transform: uppercase;
@@ -78,7 +78,7 @@
 }
 .onboarding-choice-content > p:not(.onboarding-choice-label) {
   color: var(--fl-color-text-muted);
-  line-height: 1.6;
+  line-height: var(--fl-typography-line-height-relaxed);
   margin: var(--fl-layout-space-3) 0 var(--fl-layout-space-6);
   max-width: 42ch;
 }
@@ -88,8 +88,8 @@
   border-radius: 0.625rem;
   color: var(--fl-color-text-default);
   display: inline-flex;
-  font-size: 0.875rem;
-  font-weight: 800;
+  font-size: var(--fl-typography-font-size-body-md);
+  font-weight: var(--fl-typography-font-weight-heavy);
   justify-content: center;
   margin-top: auto;
   min-height: 2.75rem;

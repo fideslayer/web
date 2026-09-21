@@ -17,7 +17,7 @@
   margin: 0;
 }
 .setup-flow .setup-card h2 {
-  font-size: 1.25rem;
+  font-size: var(--fl-typography-font-size-heading-md);
   letter-spacing: -0.02em;
 }
 .wizard-controls {
@@ -68,7 +68,7 @@
   padding: var(--fl-layout-space-3);
 }
 .flow-bundle-summary strong {
-  font-size: 1.75rem;
+  font-size: var(--fl-typography-font-size-display-sm);
 }
 .flow-bundle-list {
   display: grid;

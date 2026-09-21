@@ -28,8 +28,8 @@
   color: var(--fl-color-text-muted);
   display: inline-flex;
   flex: 0 0 auto;
-  font-size: 0.8125rem;
-  font-weight: 600;
+  font-size: var(--fl-typography-font-size-body-sm);
+  font-weight: var(--fl-typography-font-weight-semibold);
   padding: var(--fl-layout-space-2-5) var(--fl-layout-space-3)
     var(--fl-layout-space-2);
   text-decoration: none;

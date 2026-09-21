@@ -26,7 +26,7 @@
   white-space: nowrap;
 }
 .status {
-  font-size: 0.6875rem;
+  font-size: var(--fl-typography-font-size-label);
   padding: var(--fl-layout-space-0-5) var(--fl-layout-space-2);
   border-radius: 62.4375rem;
   text-transform: uppercase;
@@ -34,7 +34,7 @@
   background: var(--fl-color-bg-inset);
 }
 .status.big {
-  font-size: 0.8125rem;
+  font-size: var(--fl-typography-font-size-body-sm);
   padding: var(--fl-layout-space-1) var(--fl-layout-space-3);
 }
 .status.running {
@@ -59,7 +59,7 @@
   color: var(--fl-color-status-warning-text);
 }
 .decision {
-  font-size: 0.6875rem;
+  font-size: var(--fl-typography-font-size-label);
   padding: var(--fl-layout-space-0-5) var(--fl-layout-space-2);
   border-radius: 62.4375rem;
   text-transform: uppercase;
@@ -82,19 +82,19 @@
 }
 .archive-badge {
   color: var(--fl-color-text-muted);
-  font-size: 0.6875rem;
+  font-size: var(--fl-typography-font-size-label);
   margin-inline-start: auto;
   text-transform: uppercase;
 }
 .confidence {
   color: var(--fl-color-text-muted);
-  font-size: 0.875rem;
+  font-size: var(--fl-typography-font-size-body-md);
 }
 .confidence strong {
   color: var(--fl-color-text-default);
-  font-size: 1rem;
+  font-size: var(--fl-typography-font-size-body-lg);
 }
 .bucket {
-  font-size: 0.75rem;
+  font-size: var(--fl-typography-font-size-body-xs);
   color: var(--fl-color-status-danger-text);
 }

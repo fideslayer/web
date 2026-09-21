@@ -48,7 +48,7 @@
 
 .environment-row-header strong {
   display: block;
-  font-size: 1.125rem;
+  font-size: var(--fl-typography-font-size-heading-sm);
   margin-top: var(--fl-layout-space-1);
 }
 
@@ -80,8 +80,8 @@
 
 .environment-prompt-preview span {
   color: var(--fl-color-text-muted);
-  font-size: 0.75rem;
-  font-weight: 800;
+  font-size: var(--fl-typography-font-size-body-xs);
+  font-weight: var(--fl-typography-font-weight-heavy);
   text-transform: uppercase;
 }
 

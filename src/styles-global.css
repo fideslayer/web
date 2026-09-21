@@ -3,11 +3,11 @@
 @import "./components/ReportTemplateEditor/report-template-editor.css";
 
 h1 {
-  font-size: 1.25rem;
+  font-size: var(--fl-typography-font-size-heading-md);
   margin: 0 0 var(--fl-layout-space-1);
 }
 h2 {
-  font-size: 0.8125rem;
+  font-size: var(--fl-typography-font-size-body-sm);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--fl-color-text-muted);

@@ -42,7 +42,7 @@
 }
 .progress-metrics strong {
   display: block;
-  font-size: 1.5rem;
+  font-size: var(--fl-typography-font-size-heading-lg);
   margin-top: var(--fl-layout-space-1);
 }
 .progress-run-list {
@@ -63,7 +63,7 @@
   align-items: center;
   border-radius: 62.4375rem;
   display: inline-flex;
-  font-weight: 800;
+  font-weight: var(--fl-typography-font-weight-heavy);
   height: 2rem;
   justify-content: center;
   width: 2rem;

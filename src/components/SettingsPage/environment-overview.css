@@ -32,15 +32,15 @@
 }
 
 .environment-summary-grid strong {
-  font-size: 1.75rem;
+  font-size: var(--fl-typography-font-size-display-sm);
   letter-spacing: -0.04em;
 }
 
 .summary-label,
 .environment-number {
   color: var(--fl-color-text-muted);
-  font-size: 0.75rem;
-  font-weight: 800;
+  font-size: var(--fl-typography-font-size-body-xs);
+  font-weight: var(--fl-typography-font-weight-heavy);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }

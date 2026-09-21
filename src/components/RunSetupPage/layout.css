@@ -54,7 +54,7 @@
 .receipt-checklist span {
   border-radius: 62.4375rem;
   display: grid;
-  font-weight: 800;
+  font-weight: var(--fl-typography-font-weight-heavy);
   height: 1.625rem;
   place-items: center;
   width: 1.625rem;
