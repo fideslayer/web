@@ -16,6 +16,7 @@ import { spawnSync } from "node:child_process";
 import { chromium } from "playwright";
 import pixelmatch from "pixelmatch";
 import { PNG } from "pngjs";
+import { withScreenshotCleanup } from "./screenshot-cleanup.mjs";
 import {
   assertPluginStories,
   dashboardPluginsRoot,
@@ -243,7 +244,7 @@ async function main() {
 
   const { server, port } = await startStaticServer();
   let browser;
-  try {
+  await withScreenshotCleanup(async () => {
     browser = await launchChromium();
 
     for (const story of stories) {
@@ -257,8 +258,9 @@ async function main() {
         timezoneId: "UTC",
         viewport: { width: 1000, height: 700 },
       });
-      const page = await context.newPage();
-      try {
+      await withScreenshotCleanup(async () => {
+        const page = await context.newPage();
+        page.on("crash", () => console.error(`Page crashed: ${story.id}`));
         await page.clock.setFixedTime(new Date("2026-01-01T10:00:00.000Z"));
         const url = `http://127.0.0.1:${port}/iframe.html?id=${story.id}&viewMode=story`;
         console.log(
@@ -279,22 +281,23 @@ async function main() {
         }
         await writeStableScreenshot(page, screenshotPath);
         assertPng(screenshotPath);
-      } finally {
-        await context.close();
-      }
+      }, [() => context.close()]);
     }
-  } finally {
-    if (browser) {
-      await browser.close();
-    }
-    await new Promise((resolveClose) => server.close(resolveClose));
-    rmSync(staticRoot, { recursive: true, force: true });
-  }
+  }, [
+    async () => {
+      if (browser) await browser.close();
+    },
+    () =>
+      new Promise((resolveClose, rejectClose) =>
+        server.close((error) => (error ? rejectClose(error) : resolveClose())),
+      ),
+    () => rmSync(staticRoot, { recursive: true, force: true }),
+  ]);
 
   console.log(`generated ${stories.length} component screenshots`);
 }
 
 main().catch((error) => {
-  console.error(error instanceof Error ? error.message : error);
+  console.error(error);
   process.exitCode = 1;
 });
