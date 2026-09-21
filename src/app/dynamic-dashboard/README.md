@@ -9,13 +9,15 @@ projection before it reaches `spatial-plugin-grid` **0.1.0**.
   "dashboard": {
     "version": 1,
     "blocks": [
-      { "id": "clock-1", "type": "clock", "home": "11", "timeZone": "UTC" }
+      { "id": "clock-1", "type": "clock", "home": "11", "timeZone": "UTC" },
+      { "id": "workspace-systems-1", "type": "workspace-systems", "home": "12" }
     ]
   },
   "writeApproval": {}
 }
 ```
 
+- Block types: `clock` (optional `timeZone`) and `workspace-systems` (no settings).
 - Homes: `11`, `12`, `13`, `14`, `21`, `22`, `23`, `24`, `31`, `34`.
 - IDs and homes must be unique. IDs must be nonempty, have no surrounding
   whitespace, be at most 100 characters, and cannot be inherited Object property names (the published
@@ -89,7 +91,8 @@ plugin, and the pre-push guard rejects modified, staged, or untracked plugin PNG
 Each plugin owns all of its UI copy in `plugin-name.translation.ts` (replace the
 template name), including labels, accessibility text, and fallback labels.
 Export a key union and a catalog covering every `Locale` with identical keys.
-The central `src/i18n/translation.ts` imports the leaf catalog, composes every
+Register each catalog in `plugins/plugin-translations.ts`; the central
+`src/i18n/translation.ts` imports that composition, composes every
 locale, and includes its keys in `TranslationKey`; components keep using the
 shared typed `useTranslation` provider for interpolation and RTL behavior.
 Catalogs contain data only and may import shared types with `import type`, never
@@ -97,6 +100,19 @@ the provider or plugin components, so composition introduces no runtime cycle.
 Do not duplicate plugin copy in shared catalogs. Dashboard shell and navigation
 copy stays shared. Colocated tests must cover locale parity, preserved values,
 and central composition.
+
+## Selected system context
+
+The `workspace-systems` plugin lists the current workspace's systems from the
+authorized `useSystemsQuery` (`['systems', workspaceId]`) and writes the shared
+`systemNavigation.selectedSystemId`. `useSelectedSystemContext`, mounted in
+`AgentDashboardGrid` (not in the plugin, so collapsing or removing the block keeps
+it), registers the selection with `useAgentContext` as
+`fideslayer.selected_system` = `{ workspaceId, systemId }`, or `null` when nothing
+valid is selected. A selection is honored only while the current workspace's query
+has succeeded and lists it; anything else is cleared. It is an untrusted hint, never
+authorization: the runtime validates it, adds it to that request's system prompt
+only, and never persists it.
 
 ## Evidence boundaries
 
