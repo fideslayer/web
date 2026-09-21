@@ -20,6 +20,18 @@ describe("runSetupPathForFlow", () => {
     );
   });
 
+  it("preserves the canonical named Workspace catalog return location", () => {
+    expect(
+      runSetupPathForFlow(
+        "development",
+        "flow-1",
+        "/development/systems/payments/flows?query=checkout",
+      ),
+    ).toBe(
+      "/development/runs/new?flow=flow-1&returnTo=%2Fdevelopment%2Fsystems%2Fpayments%2Fflows%3Fquery%3Dcheckout",
+    );
+  });
+
   it("uses the unscoped run setup when no workspace is present", () => {
     expect(runSetupPathForFlow(undefined, "flow-1")).toBe(
       "/runs/new?flow=flow-1",

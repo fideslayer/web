@@ -1,5 +1,3 @@
-import { Button } from "@mantine/core";
-import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { RunSetupPage } from "../../../components/RunSetupPage";
 import { useFlowsQuery, useReportsQuery } from "../../queries/flowsAndRuns";
@@ -13,6 +11,7 @@ import {
   unavailableRunSetupResources,
 } from "./run-setup-resource-state";
 import { RunSetupResourceState } from "./RunSetupResourceState";
+import { FlowCatalogReturnLink } from "./FlowCatalogReturnLink";
 
 export function NewRunPage() {
   const flowsQuery = useFlowsQuery();
@@ -50,14 +49,7 @@ export function NewRunPage() {
         <h2>{t("ui.newRun.title")}</h2>
         <p className="muted">{t("ui.newRun.description")}</p>
         {flowCatalogReturnPath ? (
-          <Button
-            component={Link}
-            href={flowCatalogReturnPath}
-            variant="subtle"
-            w="fit-content"
-          >
-            {t("ui.flow.backToFlows")}
-          </Button>
+          <FlowCatalogReturnLink href={flowCatalogReturnPath} />
         ) : null}
       </div>
       {resourceState !== "ready" ? (

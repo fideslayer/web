@@ -19,8 +19,8 @@ describe("NewRunPage configured Flow handoff", () => {
 
     expect(page).toContain("systemFlowReturnPath(");
     expect(page).toContain('searchParameters.get("returnTo")');
+    expect(page).toContain("<FlowCatalogReturnLink");
     expect(page).toContain("href={flowCatalogReturnPath}");
-    expect(page).toContain('t("ui.flow.backToFlows")');
   });
 
   it("shows a targeted recovery state until both Flow and Report resources load", async () => {

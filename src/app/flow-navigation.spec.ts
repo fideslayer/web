@@ -65,6 +65,12 @@ describe("System Flow navigation", () => {
         fallback,
       ),
     ).toBe("/workspace/development/systems/demo-system/flows?query=checkout");
+    expect(
+      systemFlowReturnPath(
+        "/development/systems/demo-system/flows?query=checkout",
+        fallback,
+      ),
+    ).toBe("/development/systems/demo-system/flows?query=checkout");
     expect(systemFlowReturnPath("https://example.test", fallback)).toBe(
       fallback,
     );
