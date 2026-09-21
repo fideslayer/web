@@ -9,5 +9,7 @@ describe("New System Flow cancellation", () => {
     expect(page).toContain("href={returnPath}");
     expect(page).toContain('t("ui.flow.cancelCreation")');
     expect(page).toContain("flow.system_id ?? decodedSystemId");
+    expect(page).toContain("const isNamedWorkspaceRoute = Boolean(");
+    expect(page).toContain("isNamedWorkspaceRoute,");
   });
 });
