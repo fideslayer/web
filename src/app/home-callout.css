@@ -24,7 +24,7 @@
 }
 
 .onboarding-home-callout h2 {
-  font-size: 1.25rem;
+  font-size: var(--fl-typography-font-size-heading-md);
   margin: 0;
 }
 

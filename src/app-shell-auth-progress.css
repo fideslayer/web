@@ -5,8 +5,8 @@
   align-items: center;
   color: var(--fl-color-text-muted);
   display: flex;
-  font-size: 0.6875rem;
-  font-weight: 700;
+  font-size: var(--fl-typography-font-size-label);
+  font-weight: var(--fl-typography-font-weight-bold);
   letter-spacing: 0.04em;
   margin-bottom: var(--fl-layout-space-6);
   text-transform: uppercase;

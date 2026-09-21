@@ -7,8 +7,8 @@
 
 .agent-product-action-results-heading {
   color: var(--fl-color-text-muted);
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-size: var(--fl-typography-font-size-body-xs);
+  font-weight: var(--fl-typography-font-weight-bold);
   margin: 0;
   text-transform: uppercase;
 }
@@ -85,13 +85,13 @@
 
 .agent-product-card-content span:last-child {
   color: var(--fl-color-text-muted);
-  font-size: 0.75rem;
+  font-size: var(--fl-typography-font-size-body-xs);
 }
 
 .agent-product-card-kind {
   color: var(--fl-color-action-primary-default);
-  font-size: 0.6875rem;
-  font-weight: 700;
+  font-size: var(--fl-typography-font-size-label);
+  font-weight: var(--fl-typography-font-weight-bold);
   text-transform: uppercase;
 }
 

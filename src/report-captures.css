@@ -1,6 +1,6 @@
 .capture-state {
   border-radius: var(--fl-layout-radius-md);
-  font-size: 0.8125rem;
+  font-size: var(--fl-typography-font-size-body-sm);
   margin: 0 0 var(--fl-layout-space-2);
   max-width: 47.5rem;
   padding: var(--fl-layout-space-2-5) var(--fl-layout-space-3);
@@ -44,10 +44,10 @@
 .capture-item small,
 .capture-item em {
   color: var(--fl-color-text-muted);
-  font-size: 0.75rem;
+  font-size: var(--fl-typography-font-size-body-xs);
   font-style: normal;
 }
 .capture-item a {
   color: var(--fl-color-link-default);
-  font-size: 0.8125rem;
+  font-size: var(--fl-typography-font-size-body-sm);
 }

@@ -42,8 +42,8 @@ main {
   border-radius: 0.75rem;
   color: var(--fl-color-text-on-primary);
   display: flex;
-  font-size: 1.125rem;
-  font-weight: 800;
+  font-size: var(--fl-typography-font-size-heading-sm);
+  font-weight: var(--fl-typography-font-weight-heavy);
   height: 2.25rem;
   justify-content: center;
   margin-bottom: var(--fl-layout-space-1-125);
@@ -51,14 +51,14 @@ main {
 }
 .auth-card .eyebrow {
   color: var(--fl-color-text-muted);
-  font-size: 0.6875rem;
-  font-weight: 700;
+  font-size: var(--fl-typography-font-size-label);
+  font-weight: var(--fl-typography-font-weight-bold);
   letter-spacing: 0.1em;
   margin: 0 0 var(--fl-layout-space-2-5);
   text-transform: uppercase;
 }
 .auth-card h1 {
-  font-size: 1.875rem;
+  font-size: var(--fl-typography-font-size-display-md);
   letter-spacing: -0.03em;
   line-height: 1.1;
   margin: 0 0 var(--fl-layout-space-2-5);

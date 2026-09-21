@@ -5,7 +5,7 @@
 
 .success {
   color: var(--fl-color-status-success-text);
-  font-weight: 700;
+  font-weight: var(--fl-typography-font-weight-bold);
 }
 
 .settings-error {
@@ -13,7 +13,7 @@
   border: 0.0625rem solid rgba(248, 113, 113, 0.45);
   border-radius: 0.625rem;
   color: var(--fl-color-status-danger-text);
-  font-weight: 700;
+  font-weight: var(--fl-typography-font-weight-bold);
   margin: 0;
   padding: var(--fl-layout-space-2-5) var(--fl-layout-space-3);
 }

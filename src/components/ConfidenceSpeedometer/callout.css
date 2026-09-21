@@ -18,11 +18,11 @@
 
 .confidence-speedometer-callout strong {
   color: var(--fl-color-status-success-text);
-  font-size: 1.125rem;
+  font-size: var(--fl-typography-font-size-heading-sm);
 }
 
 .confidence-speedometer-callout span {
   color: var(--fl-color-text-muted);
-  font-size: 0.8125rem;
+  font-size: var(--fl-typography-font-size-body-sm);
   margin-top: var(--fl-layout-space-1);
 }

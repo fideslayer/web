@@ -60,8 +60,8 @@ textarea {
   text-decoration: none;
 }
 .brand-name {
-  font-size: 1.125rem;
-  font-weight: 800;
+  font-size: var(--fl-typography-font-size-heading-sm);
+  font-weight: var(--fl-typography-font-weight-heavy);
   letter-spacing: -0.02em;
 }
 .primary-nav {
@@ -80,7 +80,7 @@ textarea {
 .navbar-breadcrumbs {
   color: var(--fl-color-text-muted);
   flex: 0 0 auto;
-  font-size: 0.75rem;
+  font-size: var(--fl-typography-font-size-body-xs);
   max-width: 100%;
   min-width: 0;
   overflow-x: auto;
@@ -91,5 +91,5 @@ textarea {
 }
 .navbar-breadcrumbs [aria-current="page"] {
   color: var(--fl-color-text-default);
-  font-weight: 700;
+  font-weight: var(--fl-typography-font-weight-bold);
 }

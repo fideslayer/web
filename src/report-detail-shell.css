@@ -1,6 +1,6 @@
 .fideslayer-hint {
   color: var(--fl-color-status-initializing-text);
-  font-size: 0.8125rem;
+  font-size: var(--fl-typography-font-size-body-sm);
   margin: var(--fl-layout-space-4) 0;
 }
 .failure-card .report {
@@ -29,13 +29,13 @@
   border: 0.0625rem solid var(--fl-color-bg-inset);
   border-radius: 62.4375rem;
   color: var(--fl-color-link-default);
-  font-size: 0.8125rem;
+  font-size: var(--fl-typography-font-size-body-sm);
   padding: var(--fl-layout-space-2) var(--fl-layout-space-3);
   text-decoration: none;
 }
 .quick-links .pending-link {
   color: var(--fl-color-text-muted);
-  font-size: 0.8125rem;
+  font-size: var(--fl-typography-font-size-body-sm);
   padding: var(--fl-layout-space-2) 0;
 }
 .quick-links a:hover {

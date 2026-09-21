@@ -23,7 +23,7 @@
 .agent-report-review-summary span,
 .agent-report-review-summary small {
   color: var(--fl-color-text-muted);
-  font-size: 0.75rem;
+  font-size: var(--fl-typography-font-size-body-xs);
 }
 .parallel-review {
   display: grid;
@@ -80,5 +80,5 @@
 .merge-notes li,
 .diagnostic-refs li {
   color: var(--fl-color-text-muted);
-  font-size: 0.75rem;
+  font-size: var(--fl-typography-font-size-body-xs);
 }
