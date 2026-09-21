@@ -33,7 +33,7 @@ export function FlowCatalogRunActions({
   const flowPath = workspaceId
     ? workspaceSystemFlowPath(workspaceId, systemId, flowId, returnTo)
     : systemFlowPath(workspaceName, flowId, returnTo);
-  const runSetupPath = runSetupPathForFlow(workspaceName, flowId);
+  const runSetupPath = runSetupPathForFlow(workspaceName, flowId, returnTo);
 
   async function startRun() {
     setStartRunError(null);
