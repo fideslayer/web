@@ -10,6 +10,8 @@ export interface RegistryWorkspaceImportPlan {
     systems_create: number;
     systems_reuse: number;
     flows_create: number;
+    flows_update?: number;
+    flows_unchanged?: number;
     environments_create: number;
     environments_update: number;
     environments_unchanged: number;
@@ -23,7 +25,7 @@ export interface RegistryWorkspaceImportPlan {
     system: string;
     name: string;
     instructions: string;
-    action: "create";
+    action: Exclude<RegistryImportAction, "reuse">;
   }[];
   environments: {
     system: string;
@@ -48,18 +50,30 @@ type ImportStatus = "add" | "conflict" | "existing" | "unchanged" | "update";
 
 export interface WorkspaceImportPlan {
   planId: string;
+  valid?: boolean;
+  blockers?: RegistryWorkspaceImportPlan["blockers"];
   systems: {
     name: string;
     status: Extract<ImportStatus, "add" | "existing">;
   }[];
-  flows: { name: string; status: "add"; systemName: string }[];
+  flows: {
+    name: string;
+    status: Exclude<ImportStatus, "existing">;
+    systemName: string;
+    instructions?: string;
+  }[];
   environments: {
     currentSystemName?: string;
     key: string;
     status: Extract<ImportStatus, "add" | "conflict" | "unchanged" | "update">;
     systemName: string;
   }[];
-  summary: { additions: number; blockers: number; updates: number };
+  summary: {
+    additions: number;
+    blockers: number;
+    updates: number;
+    unchanged?: number;
+  };
 }
 
 export function presentWorkspaceImportPlan(
@@ -67,13 +81,16 @@ export function presentWorkspaceImportPlan(
 ): WorkspaceImportPlan {
   return {
     planId: registryPlan.plan_id,
+    valid: registryPlan.valid,
+    blockers: registryPlan.blockers,
     systems: registryPlan.systems.map((system) => ({
       name: system.name,
       status: system.action === "create" ? "add" : "existing",
     })),
     flows: registryPlan.flows.map((flow) => ({
       name: flow.name,
-      status: "add",
+      status: flow.action === "create" ? "add" : flow.action,
+      instructions: flow.instructions,
       systemName: flow.system,
     })),
     environments: registryPlan.environments.map((environment) => ({
@@ -88,7 +105,13 @@ export function presentWorkspaceImportPlan(
         registryPlan.summary.flows_create +
         registryPlan.summary.environments_create,
       blockers: registryPlan.summary.conflicts,
-      updates: registryPlan.summary.environments_update,
+      updates:
+        registryPlan.summary.environments_update +
+        (registryPlan.summary.flows_update ?? 0),
+      unchanged:
+        registryPlan.summary.systems_reuse +
+        registryPlan.summary.environments_unchanged +
+        (registryPlan.summary.flows_unchanged ?? 0),
     },
   };
 }
