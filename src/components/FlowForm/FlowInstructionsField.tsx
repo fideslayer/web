@@ -65,7 +65,8 @@ export function FlowInstructionsField({
         styles={{
           input: {
             ...FLOW_INSTRUCTIONS_LAYOUT,
-            outline: "1px solid var(--mantine-color-default-border)",
+            outline:
+              "var(--fl-stroke-width-default) solid var(--mantine-color-default-border)",
           },
           description: {
             color: "var(--fl-color-text-muted)",
