@@ -7,6 +7,7 @@ import { useTranslation } from "../../i18n";
 import "./dynamic-dashboard-grid.css";
 
 import { createClockPlugin } from "./plugins/clock/create-clock-plugin";
+import { createWorkspaceSystemsPlugin } from "./plugins/workspace-systems/create-workspace-systems-plugin";
 import { useDashboardViewport } from "./use-dashboard-viewport";
 import type { DashboardBlock } from "./dashboard-state";
 
@@ -20,7 +21,9 @@ export function DynamicDashboardGrid({
   const { t, locale } = useTranslation();
   const viewport = useDashboardViewport();
   const plugins: PluginDefinition[] = blocks.map((block) =>
-    createClockPlugin(block, t),
+    block.type === "clock"
+      ? createClockPlugin(block, t)
+      : createWorkspaceSystemsPlugin(block, t),
   );
   return (
     <section

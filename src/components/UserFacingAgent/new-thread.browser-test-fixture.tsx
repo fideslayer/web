@@ -5,6 +5,7 @@ import {
 } from "@copilotkit/react-core/v2";
 import { MantineProvider } from "@mantine/core";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import type { ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, vi } from "vitest";
 import { z } from "zod";
@@ -13,6 +14,9 @@ import { AgentDashboardGrid } from "../../app/dynamic-dashboard/AgentDashboardGr
 import { UserFacingAgent } from "./UserFacingAgent";
 import { InteractiveAgentAssistantPage } from "./AgentAssistantPage";
 import { BrowserRouter } from "react-router-dom";
+import { Provider } from "react-redux";
+import { store } from "../../app/store";
+import { WorkspaceContextProvider } from "../../auth/workspace-context";
 
 let root: ReturnType<typeof createRoot> | undefined;
 let container: HTMLDivElement | undefined;
@@ -22,7 +26,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-export function renderAgent(surface = "sidebar") {
+export function renderAgent(surface = "sidebar", probe?: ReactNode) {
   window.history.replaceState(
     {},
     "",
@@ -41,26 +45,31 @@ export function renderAgent(surface = "sidebar") {
       }
     >
       <MantineProvider>
-        <I18nProvider initialLocale="en">
-          <CopilotKit
-            agents__unsafe_dev_only={{ default: agent }}
-            enableInspector={false}
-          >
-            <BrowserRouter>
-              {surface === "dynamic-dashboard" ? (
-                <AgentDashboardGrid>
-                  <UserFacingAgent />
-                </AgentDashboardGrid>
-              ) : surface === "sidebar" ? (
-                <UserFacingAgent />
-              ) : (
-                <CopilotChatConfigurationProvider agentId="default">
-                  <InteractiveAgentAssistantPage />
-                </CopilotChatConfigurationProvider>
-              )}
-            </BrowserRouter>
-          </CopilotKit>
-        </I18nProvider>
+        <Provider store={store}>
+          <WorkspaceContextProvider fallbackWorkspaceIds={["ws-1", "ws-2"]}>
+            {probe}
+            <I18nProvider initialLocale="en">
+              <CopilotKit
+                agents__unsafe_dev_only={{ default: agent }}
+                enableInspector={false}
+              >
+                <BrowserRouter>
+                  {surface === "dynamic-dashboard" ? (
+                    <AgentDashboardGrid>
+                      <UserFacingAgent />
+                    </AgentDashboardGrid>
+                  ) : surface === "sidebar" ? (
+                    <UserFacingAgent />
+                  ) : (
+                    <CopilotChatConfigurationProvider agentId="default">
+                      <InteractiveAgentAssistantPage />
+                    </CopilotChatConfigurationProvider>
+                  )}
+                </BrowserRouter>
+              </CopilotKit>
+            </I18nProvider>
+          </WorkspaceContextProvider>
+        </Provider>
       </MantineProvider>
     </QueryClientProvider>,
   );

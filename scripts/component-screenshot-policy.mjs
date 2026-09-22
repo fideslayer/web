@@ -4,6 +4,7 @@ import { dirname, resolve } from "node:path";
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { format } from "prettier";
+import ts from "typescript";
 import { pluginCoverageFailures } from "./screenshot-paths.mjs";
 
 const scriptPath = fileURLToPath(import.meta.url);
@@ -61,6 +62,10 @@ function isComponentVisualSource(path) {
   if (/\.browser\.(test|spec)\.(tsx|jsx)$/.test(normalized)) {
     return false;
   }
+  // Test-support fixtures never ship to users.
+  if (/\.browser-test-fixture\.(tsx|jsx)$/.test(normalized)) {
+    return false;
+  }
   return /\.(css|tsx|jsx)$/.test(normalized);
 }
 
@@ -89,6 +94,34 @@ export function isNonVisualQueryRewire(changedLines) {
 export function isNonVisualNavigationRewire(changedLines) {
   return changedLines.some((line) =>
     /screenshot-policy: nonvisual-navigation-rewire/.test(line),
+  );
+}
+
+// Compare emitted JavaScript, not diff-line syntax: object values can look like types.
+export function isTypeOnlyRewire(before, after) {
+  if (
+    typeof before !== "string" ||
+    typeof after !== "string" ||
+    before === after
+  )
+    return false;
+  const emit = (source) =>
+    ts.transpileModule(source, {
+      fileName: "component.tsx",
+      compilerOptions: {
+        jsx: ts.JsxEmit.Preserve,
+        target: ts.ScriptTarget.ESNext,
+        module: ts.ModuleKind.ESNext,
+        verbatimModuleSyntax: true,
+      },
+      reportDiagnostics: true,
+    });
+  const previous = emit(before);
+  const current = emit(after);
+  return (
+    !previous.diagnostics?.length &&
+    !current.diagnostics?.length &&
+    previous.outputText === current.outputText
   );
 }
 
@@ -373,6 +406,9 @@ async function isPrettierOnly(baseRef, path) {
       encoding: "utf8",
       stdio: ["ignore", "pipe", "ignore"],
     });
+    const currentSource = readFileSync(resolve(repoRoot, path), "utf8");
+    if (/\.tsx?$/.test(path) && isTypeOnlyRewire(baseSource, currentSource))
+      return true;
     const formattedBaseSource = await format(baseSource, { filepath: path });
     return (
       readFileSync(resolve(repoRoot, path), "utf8") === formattedBaseSource
