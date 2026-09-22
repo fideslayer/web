@@ -44,10 +44,10 @@ main {
   display: flex;
   font-size: var(--fl-typography-font-size-heading-sm);
   font-weight: var(--fl-typography-font-weight-heavy);
-  height: 2.25rem;
+  height: var(--fl-component-control-icon-lg);
   justify-content: center;
   margin-bottom: var(--fl-layout-space-1-125);
-  width: 2.25rem;
+  width: var(--fl-component-control-icon-lg);
 }
 .auth-card .eyebrow {
   color: var(--fl-color-text-muted);

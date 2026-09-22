@@ -4,7 +4,6 @@
   gap: var(--fl-layout-space-2);
   margin: var(--fl-layout-space-2-5) 0;
 }
-
 .agent-product-action-results-heading {
   color: var(--fl-color-text-muted);
   font-size: var(--fl-typography-font-size-body-xs);
@@ -66,9 +65,9 @@
   border-radius: var(--fl-layout-radius-md);
   color: var(--fl-color-action-primary-default);
   display: inline-flex;
-  height: 2rem;
+  height: var(--fl-component-control-icon-md);
   justify-content: center;
-  width: 2rem;
+  width: var(--fl-component-control-icon-md);
 }
 
 .agent-product-card-content {

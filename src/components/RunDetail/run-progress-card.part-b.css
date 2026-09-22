@@ -14,9 +14,9 @@
   border-radius: 62.4375rem;
   display: inline-flex;
   font-weight: 800;
-  height: 1.75rem;
+  height: var(--fl-component-control-icon-sm);
   justify-content: center;
-  width: 1.75rem;
+  width: var(--fl-component-control-icon-sm);
 }
 .run-progress-steps li > span svg {
   display: block;

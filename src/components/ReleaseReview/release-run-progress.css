@@ -64,9 +64,9 @@
   border-radius: 62.4375rem;
   display: inline-flex;
   font-weight: var(--fl-typography-font-weight-heavy);
-  height: 2rem;
+  height: var(--fl-component-control-icon-md);
   justify-content: center;
-  width: 2rem;
+  width: var(--fl-component-control-icon-md);
 }
 .progress-run-list li > span svg {
   display: block;

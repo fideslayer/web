@@ -30,8 +30,8 @@ main {
 
 .brand-icon {
   display: block;
-  height: 1.75rem;
-  width: 1.75rem;
+  height: var(--fl-component-control-icon-sm);
+  width: var(--fl-component-control-icon-sm);
 }
 
 @media (max-width: 47.5rem) {

@@ -6,7 +6,7 @@
   font-size: var(--fl-typography-font-size-body-sm) !important;
   line-height: var(--fl-typography-line-height-default) !important;
   max-height: 7rem !important;
-  min-height: 2.75rem !important;
+  min-height: var(--fl-component-control-height-xl) !important;
   padding: var(--fl-layout-space-0-6875) var(--fl-layout-space-0-5) !important;
   resize: none !important;
   outline: none;
