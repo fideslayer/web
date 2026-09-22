@@ -82,6 +82,8 @@ const nextConfig = {
   },
   pageExtensions: ["next.tsx", "next.ts", "next.jsx", "next.js"],
   output: "standalone",
+  // Nested linked worktrees must emit the same standalone layout as a normal clone.
+  outputFileTracingRoot: import.meta.dirname,
   reactStrictMode: true,
 };
 
