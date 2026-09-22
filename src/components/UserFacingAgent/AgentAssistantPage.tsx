@@ -122,7 +122,7 @@ export function InteractiveAgentAssistantPage() {
         Ask questions about FidesLayer. Product tools and MCP-backed actions
         will be enabled in a later phase.
       </p>
-      <div className="agent-assistant-chat">
+      <div className="agent-assistant-chat user-facing-agent-chat">
         <AgentProductActionResults />
         <CopilotChat
           key={threadId}

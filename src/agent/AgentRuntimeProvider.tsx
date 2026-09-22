@@ -87,6 +87,8 @@ export function AgentRuntimeProvider({
   return connected ? (
     <CopilotKit
       key={userId}
+      enableInspector={false}
+      showDevConsole={false}
       headers={agentRuntimeHeaders(token)}
       onError={() => {
         dispatch(agentRuntimeUnavailable());
