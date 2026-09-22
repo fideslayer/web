@@ -74,6 +74,12 @@ export function isTranslationOnlyRewire(changedLines) {
   );
 }
 
+export function isNonVisualPromptExtraction(changedLines) {
+  return changedLines.some((line) =>
+    /screenshot-policy: nonvisual-prompt-extraction/.test(line),
+  );
+}
+
 export function isNonVisualQueryRewire(changedLines) {
   return changedLines.some((line) =>
     /screenshot-policy: nonvisual-query-rewire/.test(line),
@@ -211,6 +217,7 @@ function isSourceRewireOnly(baseRef, path) {
   if (
     isTypographyTokenMigrationOnly(changedLines) ||
     isTranslationOnlyRewire(changedLines) ||
+    isNonVisualPromptExtraction(changedLines) ||
     isNonVisualQueryRewire(changedLines) ||
     isNonVisualNavigationRewire(changedLines) ||
     isStoryProviderOnly(changedLines)
