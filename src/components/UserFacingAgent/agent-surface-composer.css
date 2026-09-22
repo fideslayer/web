@@ -1,31 +1,32 @@
-/* stylelint-disable unit-disallowed-list */
+/* Keep the composer in flow, so its measured height never covers history. */
 .user-facing-agent-chat .copilotKitChat {
-  flex: 1 1 auto !important;
-  height: 100% !important;
+  flex: 1 1 0 !important;
+  height: auto !important;
   min-height: 0 !important;
   overflow: hidden;
   position: relative;
 }
 
 .user-facing-agent-chat [data-testid="copilot-message-list"] {
-  flex: 1 1 auto;
   min-height: 0;
-  overflow-y: auto;
-  padding-bottom: var(--fl-layout-space-20);
+  padding-bottom: var(--fl-layout-space-3);
+}
+
+.user-facing-agent-chat [data-testid="copilot-scroll-content"] {
+  padding-bottom: 0 !important;
 }
 
 .user-facing-agent-chat [data-testid="copilot-welcome-screen"] {
-  display: flex !important;
-  flex-direction: column !important;
-  height: 100% !important;
   min-height: 0 !important;
-  position: relative !important;
+  overflow-y: auto;
 }
 
 .user-facing-agent-chat [data-testid="copilot-input-overlay"] {
-  bottom: 0 !important;
-  inset-inline: 0 !important;
-  inset-block-end: 0 !important;
-  position: absolute !important;
-  top: auto !important;
+  position: relative !important;
+  flex-shrink: 0;
+  margin-top: auto;
+}
+
+.user-facing-agent-chat:has([data-message-id]) .user-facing-agent-suggestions {
+  display: none;
 }

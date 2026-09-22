@@ -11,8 +11,8 @@
   border: var(--fl-stroke-width-default) solid
     color-mix(in srgb, var(--fl-color-border-default) 82%, white 8%);
   border-radius: 0.875rem;
-  box-shadow: 0 1rem 2.125rem
-    color-mix(in srgb, var(--fl-color-text-default) 65%, transparent);
+  display: flex;
+  flex-direction: column;
   flex: 1 1 auto;
   min-height: 0;
   overflow: hidden;
