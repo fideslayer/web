@@ -20,9 +20,3 @@ export class ScreenshotAgent extends HttpAgent {
     return this.run(input);
   }
 }
-
-export const fixtureLabels = {
-  eyebrow: "FidesLayer assistant",
-  title: "Ask the FidesLayer agent",
-  description: "FIXTURE — full-page SDK chat screenshot. No live runtime.",
-};

@@ -1,7 +1,6 @@
 import { DynamicDashboardGrid } from "../../app/dynamic-dashboard/DynamicDashboardGrid";
 import {
   fixtureMessages,
-  fixtureLabels,
   ScreenshotAgent,
 } from "./owned-assistant-screenshot-fixture";
 import { CopilotChat, CopilotKit } from "@copilotkit/react-core/v2";
@@ -11,7 +10,6 @@ import { ConversationWriteGrantsView } from "../WriteApproval/ConversationWriteG
 import { AgentChatView } from "../../agent/AgentChatView";
 import { I18nProvider } from "../../i18n";
 import { UserFacingAgentShell } from "./UserFacingAgentShell";
-import { NewThreadButton } from "./NewThreadButton";
 import "@copilotkit/react-core/v2/styles.css";
 
 const WriteApprovalFixtureView = Object.assign(
@@ -109,28 +107,32 @@ export function OwnedAssistantFixture({
         enableInspector={false}
       >
         {page ? (
-          <section className="agent-assistant-page" style={{ padding: 18 }}>
-            <p className="eyebrow">{fixtureLabels.eyebrow}</p>
-            <div className="agent-assistant-title-row">
-              <h2>{fixtureLabels.title}</h2>
-              <NewThreadButton onClick={() => {}} />
-            </div>
-            <p className="agent-assistant-description">
-              {fixtureLabels.description}
-            </p>
-            <div className="agent-assistant-chat user-facing-agent-chat">
+          <div className="agent-assistant-page" style={{ padding: 18 }}>
+            <UserFacingAgentShell
+              status="Fixture"
+              onNewThread={() => {}}
+              suggestionsVisible={empty}
+            >
               {chat}
-            </div>
-          </section>
+            </UserFacingAgentShell>
+          </div>
         ) : dashboard ? (
           <DynamicDashboardGrid>
-            <UserFacingAgentShell status="Fixture" onNewThread={() => {}}>
+            <UserFacingAgentShell
+              status="Fixture"
+              onNewThread={() => {}}
+              suggestionsVisible={empty}
+            >
               {chat}
             </UserFacingAgentShell>
           </DynamicDashboardGrid>
         ) : (
           <div className="agent-story-frame" style={{ height: 700 }}>
-            <UserFacingAgentShell status="Fixture" onNewThread={() => {}}>
+            <UserFacingAgentShell
+              status="Fixture"
+              onNewThread={() => {}}
+              suggestionsVisible={empty}
+            >
               {chat}
             </UserFacingAgentShell>
           </div>
