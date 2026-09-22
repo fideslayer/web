@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { PluginDefinition } from "spatial-plugin-grid";
+import { sizesFor, type PluginDefinition } from "spatial-plugin-grid";
 import type { useTranslation } from "../../../../i18n";
 import type { WorkspaceSystemsDashboardBlock } from "../../dashboard-state";
 import { WorkspaceSystems } from "./WorkspaceSystems";
@@ -12,7 +12,11 @@ export function createWorkspaceSystemsPlugin(
     id: block.id,
     title: t("app.dashboard.workspaceSystems"),
     home: block.home,
-    allowedSizes: ["1x1"],
-    render: (): ReactNode => <WorkspaceSystems />,
+    allowedSizes: sizesFor(block.home).filter(
+      (size) => size === "1x1" || size === "1x2",
+    ),
+    render: ({ size }): ReactNode => (
+      <WorkspaceSystems compact={size === "1x1"} />
+    ),
   };
 }

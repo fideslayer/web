@@ -16,6 +16,7 @@ const ENGLISH_TRANSLATIONS = {
   "app.dashboard.workspaceSystems.none":
     "No system selected. The assistant uses workspace-level context.",
   "app.dashboard.workspaceSystems.clear": "Clear selection",
+  "app.dashboard.workspaceSystems.noSelection": "No system selected",
 } as const;
 
 export type WorkspaceSystemsTranslationKey = keyof typeof ENGLISH_TRANSLATIONS;
@@ -38,6 +39,7 @@ export const WORKSPACE_SYSTEMS_TRANSLATIONS = {
     "app.dashboard.workspaceSystems.none":
       "Ningún sistema seleccionado. El asistente usa el contexto del workspace.",
     "app.dashboard.workspaceSystems.clear": "Borrar selección",
+    "app.dashboard.workspaceSystems.noSelection": "Ningún sistema seleccionado",
   },
   he: {
     "app.dashboard.workspaceSystems": "מערכות סביבת העבודה",
@@ -53,6 +55,7 @@ export const WORKSPACE_SYSTEMS_TRANSLATIONS = {
     "app.dashboard.workspaceSystems.none":
       "לא נבחרה מערכת. העוזר משתמש בהקשר של סביבת העבודה.",
     "app.dashboard.workspaceSystems.clear": "ניקוי הבחירה",
+    "app.dashboard.workspaceSystems.noSelection": "לא נבחרה מערכת",
   },
   hi: {
     "app.dashboard.workspaceSystems": "कार्यस्थान के सिस्टम",
@@ -70,6 +73,7 @@ export const WORKSPACE_SYSTEMS_TRANSLATIONS = {
     "app.dashboard.workspaceSystems.none":
       "कोई सिस्टम चयनित नहीं है। सहायक कार्यस्थान-स्तरीय संदर्भ का उपयोग करता है।",
     "app.dashboard.workspaceSystems.clear": "चयन हटाएँ",
+    "app.dashboard.workspaceSystems.noSelection": "कोई सिस्टम चयनित नहीं",
   },
 } as const satisfies Record<
   Locale,

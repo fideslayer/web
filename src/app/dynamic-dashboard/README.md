@@ -101,6 +101,11 @@ Do not duplicate plugin copy in shared catalogs. Dashboard shell and navigation
 copy stays shared. Colocated tests must cover locale parity, preserved values,
 and central composition.
 
+The systems plugin exposes the grid's supported `1x2` vertical expansion where
+its home permits it. Compact cells retain native scrolling; expansion is grid UI
+state, not a new checkpoint field. Short-viewport browser tests verify the selected
+button fits inside the expanded panel on desktop and mobile.
+
 ## Selected system context
 
 The `workspace-systems` plugin lists the current workspace's systems from the

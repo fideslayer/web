@@ -19,7 +19,12 @@ test.each([1440, 390])(
     await send("hello");
     block();
     await expect
-      .element(page.getByRole("button", { name: /Alpha/ }))
+      .element(
+        page.getByRole("combobox", {
+          name: "Systems in this workspace",
+          exact: true,
+        }),
+      )
       .toBeVisible();
     await expect
       .element(page.getByText("Workspace systems", { exact: true }))
@@ -33,16 +38,25 @@ test.each([1440, 390])(
     runtime.finish();
     await expect.poll(() => agent.isRunning).toBe(false);
 
-    await page.getByRole("button", { name: /Alpha/ }).click();
+    await page
+      .getByRole("combobox", { name: "Systems in this workspace", exact: true })
+      .selectOptions("sys-a");
     await expect
-      .element(page.getByRole("button", { name: /Alpha/ }))
-      .toHaveAttribute("aria-pressed", "true");
+      .element(
+        page.getByRole("combobox", {
+          name: "Systems in this workspace",
+          exact: true,
+        }),
+      )
+      .toHaveValue("sys-a");
     await send("first");
     expect(JSON.parse(selection() ?? "")).toEqual({
       workspaceId: "ws-1",
       systemId: "sys-a",
     });
-    await page.getByRole("button", { name: /Beta/ }).click();
+    await page
+      .getByRole("combobox", { name: "Systems in this workspace", exact: true })
+      .selectOptions("sys-b");
     const draft = "draft kept across context changes";
     const composer = page.getByTestId("copilot-chat-textarea");
     await composer.fill(draft);

@@ -26,7 +26,9 @@ test.each(["forbidden", "deleted"])(
     });
     await send("mount");
     block();
-    await page.getByRole("button", { name: /Use Alpha/ }).click();
+    await page
+      .getByRole("combobox", { name: "Systems in this workspace", exact: true })
+      .selectOptions("sys-a");
     runtime.finish();
     await expect.poll(() => agent.isRunning).toBe(false);
     await send("selected");
@@ -42,7 +44,12 @@ test.each(["forbidden", "deleted"])(
       .poll(() => store.getState().systemNavigation.selectedSystemId)
       .toBeNull();
     await expect
-      .element(page.getByRole("button", { name: /Use Alpha/ }))
+      .element(
+        page.getByRole("combobox", {
+          name: "Systems in this workspace",
+          exact: true,
+        }),
+      )
       .not.toBeInTheDocument();
     await send("after refetch");
     expect(selection()).toBe("null");
@@ -65,7 +72,9 @@ test("late responses during rapid workspace switches never restore another works
   );
   await send("mount");
   block();
-  await page.getByRole("button", { name: /Use Alpha/ }).click();
+  await page
+    .getByRole("combobox", { name: "Systems in this workspace", exact: true })
+    .selectOptions("sys-a");
   runtime.finish();
   await expect.poll(() => agent.isRunning).toBe(false);
   act(() => setWorkspace("ws-2"));
@@ -75,7 +84,9 @@ test("late responses during rapid workspace switches never restore another works
   runtime.finish();
   await expect.poll(() => agent.isRunning).toBe(false);
   act(() => setWorkspace("ws-1"));
-  await page.getByRole("button", { name: /Use Alpha/ }).click();
+  await page
+    .getByRole("combobox", { name: "Systems in this workspace", exact: true })
+    .selectOptions("sys-a");
   resolveOther(
     Response.json([{ id: "sys-c", name: "Gamma", workspace_id: "ws-2" }]),
   );
@@ -98,7 +109,12 @@ test("an out-of-workspace API record cannot be displayed or submitted as selecte
   await send("mount");
   block();
   await expect
-    .element(page.getByRole("button", { name: /Use Alpha/ }))
+    .element(
+      page.getByRole("combobox", {
+        name: "Systems in this workspace",
+        exact: true,
+      }),
+    )
     .toBeVisible();
   await expect
     .element(page.getByText("Foreign secret"))

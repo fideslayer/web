@@ -64,7 +64,7 @@ function GridFixture({ locale = "en" }: { locale?: Locale }) {
                 {
                   id: "fixture-systems",
                   type: "workspace-systems",
-                  home: "31",
+                  home: "11",
                 },
               ]}
             >
@@ -84,5 +84,36 @@ const meta = {
 } satisfies Meta<typeof GridFixture>;
 export default meta;
 type Story = StoryObj<typeof meta>;
-export const GridFrame: Story = {};
-export const HebrewFrame: Story = { args: { locale: "he" } };
+
+function selectFixture({ canvasElement }: { canvasElement: HTMLElement }) {
+  const select = canvasElement.querySelector(
+    ".workspace-systems-selector select",
+  );
+  if (!(select instanceof HTMLSelectElement))
+    throw new Error("Missing system selector");
+  select.value = "fixture-orders";
+  select.dispatchEvent(new Event("change", { bubbles: true }));
+}
+async function expandFixture({
+  canvasElement,
+}: {
+  canvasElement: HTMLElement;
+}) {
+  selectFixture({ canvasElement });
+  const size = canvasElement.querySelector(".spg-plugin-header select");
+  if (!(size instanceof HTMLSelectElement))
+    throw new Error("Missing size control");
+  size.value = "1x2";
+  size.dispatchEvent(new Event("change", { bubbles: true }));
+}
+export const CompactUnselected: Story = {};
+export const CompactSelected: Story = { play: selectFixture };
+export const CompactHebrew: Story = {
+  args: { locale: "he" },
+  play: selectFixture,
+};
+export const GridFrame: Story = { play: expandFixture };
+export const HebrewFrame: Story = {
+  args: { locale: "he" },
+  play: expandFixture,
+};
