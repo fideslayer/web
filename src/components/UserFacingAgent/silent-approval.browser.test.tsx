@@ -1,6 +1,9 @@
 import { expect, test, vi } from "vitest";
 import { page } from "vitest/browser";
-import { createRuntimeFixture, renderAgent } from "./new-thread-test-fixture";
+import {
+  createRuntimeFixture,
+  renderAgent,
+} from "./new-thread.browser-test-fixture";
 
 test.each(["sidebar", "page"])(
   "%s: empty model text with native interrupt shows actionable approval in the production consumer",

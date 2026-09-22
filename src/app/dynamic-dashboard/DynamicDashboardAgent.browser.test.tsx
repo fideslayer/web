@@ -3,7 +3,7 @@ import { page } from "vitest/browser";
 import {
   createRuntimeFixture,
   renderAgent,
-} from "../../components/UserFacingAgent/new-thread-test-fixture";
+} from "../../components/UserFacingAgent/new-thread.browser-test-fixture";
 
 test("real SDK can send a multiline draft at the 700px screenshot viewport", async () => {
   await page.viewport(1000, 700);

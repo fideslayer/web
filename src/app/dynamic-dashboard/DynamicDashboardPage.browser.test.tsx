@@ -15,6 +15,11 @@ vi.mock("../hooks", () => ({
       : "network-error",
   useAppDispatch: () => state.dispatch,
 }));
+// This page test has no workspace/query providers; context has its own suite.
+vi.mock("./use-selected-system", async (original) => ({
+  ...(await original<object>()),
+  useSelectedSystemContext: () => {},
+}));
 vi.mock("../../components/UserFacingAgent/UserFacingAgent", () => ({
   UserFacingAgent: () => <div data-testid="runtime-agent" />,
 }));

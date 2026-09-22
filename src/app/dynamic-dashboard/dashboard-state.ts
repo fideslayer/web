@@ -14,27 +14,37 @@ const timeZoneSchema = z
       return false;
     }
   });
+const blockBase = {
+  id: z
+    .string()
+    .min(1)
+    .max(100)
+    .refine(
+      (id) =>
+        id.trim() === id &&
+        id.length > 0 &&
+        !Object.hasOwn(Object.prototype, id),
+    ),
+  home: z.enum(pluginHomes),
+};
 const clockBlockSchema = z
   .object({
-    id: z
-      .string()
-      .min(1)
-      .max(100)
-      .refine(
-        (id) =>
-          id.trim() === id &&
-          id.length > 0 &&
-          !Object.hasOwn(Object.prototype, id),
-      ),
+    ...blockBase,
     type: z.literal("clock"),
-    home: z.enum(pluginHomes),
     timeZone: timeZoneSchema.optional(),
   })
   .strict();
+const workspaceSystemsBlockSchema = z
+  .object({ ...blockBase, type: z.literal("workspace-systems") })
+  .strict();
+const blockSchema = z.discriminatedUnion("type", [
+  clockBlockSchema,
+  workspaceSystemsBlockSchema,
+]);
 const dashboardSchema = z
   .object({
     version: z.literal(1),
-    blocks: z.array(clockBlockSchema).max(pluginHomes.length),
+    blocks: z.array(blockSchema).max(pluginHomes.length),
   })
   .strict()
   .refine(
@@ -45,7 +55,11 @@ const dashboardSchema = z
 // Parse only this projection. Never replace agent.state: writeApproval and other
 // checkpoint siblings are owned by their respective runtime integrations.
 const publicStateSchema = z.object({ dashboard: dashboardSchema.optional() });
-export type DashboardBlock = z.infer<typeof clockBlockSchema>;
+export type DashboardBlock = z.infer<typeof blockSchema>;
+export type ClockDashboardBlock = z.infer<typeof clockBlockSchema>;
+export type WorkspaceSystemsDashboardBlock = z.infer<
+  typeof workspaceSystemsBlockSchema
+>;
 export function readDashboard(state: unknown): DashboardBlock[] {
   const parsed = publicStateSchema.safeParse(state);
   return parsed.success ? (parsed.data.dashboard?.blocks ?? []) : [];

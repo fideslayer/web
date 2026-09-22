@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
 import type { PluginDefinition } from "spatial-plugin-grid";
 import type { useTranslation } from "../../../../i18n";
-import type { DashboardBlock } from "../../dashboard-state";
+import type { ClockDashboardBlock } from "../../dashboard-state";
 import { ClockBlock } from "./ClockBlock";
 
 export function createClockPlugin(
-  block: DashboardBlock,
+  block: ClockDashboardBlock,
   t: ReturnType<typeof useTranslation>["t"],
 ): PluginDefinition {
   return {

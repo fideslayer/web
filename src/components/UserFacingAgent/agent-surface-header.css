@@ -3,7 +3,7 @@
 .user-facing-agent {
   display: flex;
   flex-direction: column;
-  gap: var(--fl-layout-space-3-5);
+  gap: var(--fl-layout-space-3);
   height: 100%;
   min-height: 0;
 }

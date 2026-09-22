@@ -1,9 +1,10 @@
-/* stylelint-disable unit-disallowed-list */
+/* The page owns viewport sizing; the shared chat owns history and composer. */
 .agent-assistant-page {
   display: grid;
   grid-template-rows: auto auto auto minmax(0, 1fr);
   gap: var(--fl-layout-space-2);
-  min-height: calc(100vh - 3rem);
+  height: calc(100dvh - 10rem);
+  min-height: 28rem;
 }
 
 .agent-assistant-page h2 {
@@ -12,89 +13,10 @@
 
 .agent-assistant-description {
   color: var(--fl-color-text-muted);
-  margin: 0 0 var(--fl-layout-space-3);
+  margin: 0;
   max-width: 45rem;
 }
 
 .agent-assistant-chat {
-  min-height: 32.5rem;
-  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
-  border-radius: 0.875rem;
-  overflow: hidden;
-  background: var(--fl-color-bg-subtle);
-}
-
-.agent-assistant-chat .copilotKitChat {
-  height: 100%;
-  min-height: 32.5rem;
-}
-
-.agent-sidebar {
-  background: linear-gradient(
-    180deg,
-    color-mix(
-      in srgb,
-      var(--fl-color-bg-subtle) 92%,
-      var(--fl-color-action-primary-default) 8%
-    ),
-    var(--fl-color-bg-subtle)
-  );
-  padding: var(--fl-layout-space-1-125);
-}
-
-.agent-story-frame {
-  background: var(--fl-color-bg-default);
-  min-height: 43.75rem;
-  padding: var(--fl-layout-space-1-125);
-  width: 20rem;
-}
-
-.agent-screenshot-fixture {
-  display: flex;
-  flex-direction: column;
-  gap: var(--fl-layout-space-3-5);
-  height: 100%;
-  min-height: 26.25rem;
-  padding: var(--fl-layout-space-4);
-}
-
-.agent-screenshot-messages {
-  display: grid;
-  gap: var(--fl-layout-space-3);
-  margin-top: auto;
-}
-
-.agent-screenshot-message {
-  border-radius: 0.75rem;
-  font-size: var(--fl-typography-font-size-body-sm);
-  line-height: var(--fl-typography-line-height-default);
-  max-width: 92%;
-  padding: var(--fl-layout-space-2-5) var(--fl-layout-space-3);
-}
-
-.agent-screenshot-message-user {
-  background: color-mix(
-    in srgb,
-    var(--fl-color-action-primary-default) 22%,
-    var(--fl-color-bg-subtle)
-  );
-  justify-self: end;
-}
-
-.agent-screenshot-message-agent {
-  background: var(--fl-color-bg-subtle);
-  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
-  color: var(--fl-color-text-muted);
-}
-
-.agent-screenshot-composer {
-  align-items: center;
-  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
-  border-radius: 0.625rem;
-  color: var(--fl-color-text-muted);
-  display: flex;
-  font-size: var(--fl-typography-font-size-body-xs);
-  gap: var(--fl-layout-space-2);
-  justify-content: space-between;
-  padding: var(--fl-layout-space-2) var(--fl-layout-space-2-5);
+  min-height: 0;
 }

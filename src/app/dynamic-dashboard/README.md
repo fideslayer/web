@@ -9,13 +9,15 @@ projection before it reaches `spatial-plugin-grid` **0.1.0**.
   "dashboard": {
     "version": 1,
     "blocks": [
-      { "id": "clock-1", "type": "clock", "home": "11", "timeZone": "UTC" }
+      { "id": "clock-1", "type": "clock", "home": "11", "timeZone": "UTC" },
+      { "id": "workspace-systems-1", "type": "workspace-systems", "home": "12" }
     ]
   },
   "writeApproval": {}
 }
 ```
 
+- Block types: `clock` (optional `timeZone`) and `workspace-systems` (no settings).
 - Homes: `11`, `12`, `13`, `14`, `21`, `22`, `23`, `24`, `31`, `34`.
 - IDs and homes must be unique. IDs must be nonempty, have no surrounding
   whitespace, be at most 100 characters, and cannot be inherited Object property names (the published
@@ -89,7 +91,8 @@ plugin, and the pre-push guard rejects modified, staged, or untracked plugin PNG
 Each plugin owns all of its UI copy in `plugin-name.translation.ts` (replace the
 template name), including labels, accessibility text, and fallback labels.
 Export a key union and a catalog covering every `Locale` with identical keys.
-The central `src/i18n/translation.ts` imports the leaf catalog, composes every
+Register each catalog in `plugins/plugin-translations.ts`; the central
+`src/i18n/translation.ts` imports that composition, composes every
 locale, and includes its keys in `TranslationKey`; components keep using the
 shared typed `useTranslation` provider for interpolation and RTL behavior.
 Catalogs contain data only and may import shared types with `import type`, never
@@ -98,7 +101,37 @@ Do not duplicate plugin copy in shared catalogs. Dashboard shell and navigation
 copy stays shared. Colocated tests must cover locale parity, preserved values,
 and central composition.
 
+The systems plugin exposes the grid's supported `1x2` vertical expansion where
+its home permits it. Compact cells retain native scrolling; expansion is grid UI
+state, not a new checkpoint field. Short-viewport browser tests verify the selected
+button fits inside the expanded panel on desktop and mobile.
+
+## Selected system context
+
+The `workspace-systems` plugin lists the current workspace's systems from the
+authorized `useSystemsQuery` (`['systems', workspaceId]`) and writes the shared
+`systemNavigation.selectedSystemId`. `useSelectedSystemContext`, mounted in
+`AgentDashboardGrid` (not in the plugin, so collapsing or removing the block keeps
+it), registers the selection with `useAgentContext` as
+`fideslayer.selected_system` = `{ workspaceId, systemId }`, or `null` when nothing
+valid is selected. A selection is honored only while the current workspace's query
+has succeeded and lists it; a settled error or missing record clears the stored selection. Pending workspace queries send null context. It is an untrusted hint, never
+authorization: the runtime validates it, adds it to that request's system prompt
+only, and never persists it.
+
 ## Evidence boundaries
+
+`SelectedSystemContext.browser.test.tsx` and `SelectedSystemRaces.browser.test.tsx`
+exercise the real Query/Redux/CopilotKit/HttpAgent request path with fixture HTTP.
+They cover desktop/mobile selection, draft preservation and plugin removal,
+forged IDs, a 403 after successful selection, refetch deletion, delayed responses
+across workspace switches, and foreign-workspace records. These do not establish
+live Registry authorization or a live model response. The runtime independently
+validates the untrusted context and its product tools enforce access.
+
+The workspace-systems grid stories render the production grid and plugin with
+explicitly labeled cached fixture systems, including Hebrew RTL. Isolated states
+remain in the block stories; all generated images live in the plugin folder.
 
 `DashboardState.browser.test.tsx` streams real `STATE_SNAPSHOT` SSE bytes through
 HttpAgent and CopilotKit; its HTTP runtime is a **protocol fixture**, not a real
