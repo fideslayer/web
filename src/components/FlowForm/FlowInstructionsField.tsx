@@ -67,6 +67,9 @@ export function FlowInstructionsField({
             ...FLOW_INSTRUCTIONS_LAYOUT,
             outline: "1px solid var(--mantine-color-default-border)",
           },
+          description: {
+            color: "var(--fl-color-text-muted)",
+          },
         }}
         autosize
         minRows={6}
