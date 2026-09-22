@@ -1,8 +1,10 @@
+import { FLOW_MERMAID_TRANSLATIONS } from "./flow-mermaid.translation";
 import { FLOW_COMMON_TRANSLATIONS } from "./flow-common.translation";
 
 export const FLOW_TRANSLATIONS = {
   en: {
     ...FLOW_COMMON_TRANSLATIONS.en,
+    ...FLOW_MERMAID_TRANSLATIONS.en,
     "ui.flow.budgetCounting": "Measuring visible lines…",
     "ui.flow.budgetUnavailable":
       "The Flow preview is unavailable. Retry without discarding your draft.",
@@ -15,6 +17,7 @@ export const FLOW_TRANSLATIONS = {
   },
   hi: {
     ...FLOW_COMMON_TRANSLATIONS.hi,
+    ...FLOW_MERMAID_TRANSLATIONS.hi,
     "ui.flow.budgetCounting": "दिखाई देने वाली पंक्तियाँ गिनी जा रही हैं…",
     "ui.flow.budgetUnavailable":
       "फ़्लो का पूर्वावलोकन उपलब्ध नहीं है। मसौदा हटाए बिना फिर कोशिश करें।",
@@ -28,6 +31,7 @@ export const FLOW_TRANSLATIONS = {
   },
   es: {
     ...FLOW_COMMON_TRANSLATIONS.es,
+    ...FLOW_MERMAID_TRANSLATIONS.es,
     "ui.flow.budgetCounting": "Midiendo líneas visibles…",
     "ui.flow.budgetUnavailable":
       "La vista previa no está disponible. Vuelve a intentarlo sin descartar el borrador.",
@@ -42,6 +46,7 @@ export const FLOW_TRANSLATIONS = {
   },
   he: {
     ...FLOW_COMMON_TRANSLATIONS.he,
+    ...FLOW_MERMAID_TRANSLATIONS.he,
     "ui.flow.budgetCounting": "מודדים שורות גלויות…",
     "ui.flow.budgetUnavailable":
       "תצוגת ה־Flow אינה זמינה. נסו שוב בלי למחוק את הטיוטה.",
