@@ -1,5 +1,6 @@
 import { expect, it } from "vitest";
 import {
+  assertNoRawSharedControlDimensions,
   assertNoRawSharedLayoutDimensions,
   assertNoRawSharedStrokeWidths,
 } from "./theme.source-guard";
@@ -19,17 +20,32 @@ it("rejects raw shared layout dimensions while allowing intrinsic geometry", () 
   ).not.toThrow();
 });
 
-it("rejects raw shared stroke widths while allowing directional geometry", () => {
+it("rejects raw reusable control and icon dimensions", () => {
   expect(() =>
-    assertNoRawSharedStrokeWidths(
+    assertNoRawSharedControlDimensions(
       "fixture.css",
-      ".card {\n  border: 1px solid black;\n}",
+      ".button {\n  min-height: 2.75rem;\n}",
     ),
   ).toThrow("fixture.css:2");
   expect(() =>
-    assertNoRawSharedStrokeWidths(
+    assertNoRawSharedControlDimensions(
       "fixture.css",
-      ".arrow {\n  border-width: 0 7px 7px;\n}",
+      ".chart {\n  stroke-width: 2rem;\n}",
+    ),
+  ).not.toThrow();
+});
+
+it("rejects raw reusable control and icon dimensions", () => {
+  expect(() =>
+    assertNoRawSharedControlDimensions(
+      "fixture.css",
+      ".button {\n  min-height: 2.75rem;\n}",
+    ),
+  ).toThrow("fixture.css:2");
+  expect(() =>
+    assertNoRawSharedControlDimensions(
+      "fixture.css",
+      ".chart {\n  stroke-width: 2rem;\n}",
     ),
   ).not.toThrow();
 });

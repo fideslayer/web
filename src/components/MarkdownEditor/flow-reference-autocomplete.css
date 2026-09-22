@@ -13,7 +13,7 @@
   border-radius: var(--fl-layout-radius-sm);
   color: var(--fl-color-text-default);
   cursor: pointer;
-  min-height: 2rem;
+  min-height: var(--fl-component-control-height-md);
   padding: var(--fl-layout-space-1) var(--fl-layout-space-2);
 }
 

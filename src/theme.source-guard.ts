@@ -11,6 +11,9 @@ const SHARED_STROKE_PROPERTY =
   /^\s*(?:border(?:-(?:top|right|bottom|left|inline(?:-start|-end)?|block(?:-start|-end)?))?(?:-width)?|outline(?:-width)?|stroke-width)\s*:/;
 const RAW_SHARED_STROKE_WIDTH =
   /(?<![\w.-])(?:0\.0625rem|1px|0\.125rem|0\.1875rem|0\.4375rem|7px)\b/;
+const SHARED_CONTROL_PROPERTY = /^\s*(?:min-)?(?:height|width)\s*:/;
+const RAW_SHARED_CONTROL_DIMENSION =
+  /(?<![\w.-])(?:1\.75rem|2rem|2\.25rem|2\.75rem|3rem)\b/;
 
 export function assertNoRawSharedLayoutDimensions(
   file: string,
@@ -30,6 +33,21 @@ export function assertNoRawSharedStrokeWidths(file: string, source: string) {
     if (SHARED_STROKE_PROPERTY.test(line) && RAW_SHARED_STROKE_WIDTH.test(line))
       throw new Error(
         `${file}:${index + 1}: use a generated --fl-stroke-width-* token for shared stroke widths`,
+      );
+  }
+}
+
+export function assertNoRawSharedControlDimensions(
+  file: string,
+  source: string,
+) {
+  for (const [index, line] of source.split("\n").entries()) {
+    if (
+      SHARED_CONTROL_PROPERTY.test(line) &&
+      RAW_SHARED_CONTROL_DIMENSION.test(line)
+    )
+      throw new Error(
+        `${file}:${index + 1}: use a generated --fl-component-control-* token for shared controls and icons`,
       );
   }
 }
@@ -55,6 +73,7 @@ function assertNoRawSharedLayoutRegressions() {
       if (removedLines.has(added.trim())) continue;
       assertNoRawSharedLayoutDimensions(file, added);
       assertNoRawSharedStrokeWidths(file, added);
+      assertNoRawSharedControlDimensions(file, added);
     }
   }
 }

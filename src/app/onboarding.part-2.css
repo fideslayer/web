@@ -18,9 +18,9 @@
   color: var(--fl-color-action-primary-default);
   display: flex;
   font-size: var(--fl-typography-font-size-heading-lg);
-  height: 3rem;
+  height: var(--fl-component-control-icon-3xl);
   justify-content: center;
-  width: 3rem;
+  width: var(--fl-component-control-icon-3xl);
 }
 
 .onboarding-choice-content {
@@ -61,7 +61,7 @@
   font-weight: var(--fl-typography-font-weight-heavy);
   justify-content: center;
   margin-top: auto;
-  min-height: 2.75rem;
+  min-height: var(--fl-component-control-height-xl);
   padding: var(--fl-layout-space-2-5) var(--fl-layout-space-4);
   text-decoration: none;
   width: fit-content;

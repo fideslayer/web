@@ -42,9 +42,9 @@
   display: inline-flex;
   flex: 0 0 auto;
   font-size: 1.0625rem;
-  height: 2.25rem;
+  height: var(--fl-component-control-icon-lg);
   justify-content: center;
-  width: 2.25rem;
+  width: var(--fl-component-control-icon-lg);
 }
 
 .user-facing-agent-header h2,

@@ -78,6 +78,6 @@
   border-radius: 0.4375rem;
   color: var(--fl-color-text-on-primary);
   font-size: var(--fl-typography-font-size-body-lg);
-  height: 1.75rem;
-  width: 1.75rem;
+  height: var(--fl-component-control-icon-sm);
+  width: var(--fl-component-control-icon-sm);
 }
