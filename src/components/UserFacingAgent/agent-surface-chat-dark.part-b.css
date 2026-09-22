@@ -16,8 +16,7 @@
       var(--fl-color-action-primary-default) 18%
     ) !important;
   border-radius: 1rem !important;
-  box-shadow: 0 0.625rem 1.5rem
-    color-mix(in srgb, var(--fl-color-text-default) 48%, transparent) !important;
+  box-shadow: none !important;
   transition:
     border-color 160ms ease,
     box-shadow 160ms ease;
@@ -29,15 +28,8 @@
     var(--fl-color-action-primary-default) 68%,
     var(--fl-color-border-default)
   ) !important;
-  box-shadow:
-    0 0 0 0.1875rem
-      color-mix(
-        in srgb,
-        var(--fl-color-action-primary-default) 14%,
-        transparent
-      ),
-    0 0.625rem 1.5rem
-      color-mix(in srgb, var(--fl-color-text-default) 52%, transparent) !important;
+  outline: var(--fl-stroke-width-focus) solid var(--fl-color-focus-ring);
+  outline-offset: var(--fl-layout-space-0-5);
 }
 
 .user-facing-agent-chat [data-testid="copilot-assistant-message"] {

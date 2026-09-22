@@ -1,5 +1,6 @@
 vi.mock("./browser-telemetry", { spy: true });
 import { expect, test, vi } from "vitest";
+import { I18nProvider } from "../i18n";
 import {
   CopilotKit,
   CopilotChat,
@@ -48,19 +49,21 @@ test.each(["user-facing-agent-chat", "agent-assistant-chat"])(
     );
     const render = () =>
       root.render(
-        <CopilotKit
-          agents__unsafe_dev_only={{ default: agent }}
-          showDevConsole={false}
-        >
-          <div className={surface}>
-            <CopilotChat
-              className={String(visible)}
-              agentId="default"
-              chatView={View}
-              attachments={{ enabled: false }}
-            />
-          </div>
-        </CopilotKit>,
+        <I18nProvider initialLocale="en">
+          <CopilotKit
+            agents__unsafe_dev_only={{ default: agent }}
+            showDevConsole={false}
+          >
+            <div className={surface}>
+              <CopilotChat
+                className={String(visible)}
+                agentId="default"
+                chatView={View}
+                attachments={{ enabled: false }}
+              />
+            </div>
+          </CopilotKit>
+        </I18nProvider>,
       );
     render();
     await vi.waitFor(() =>
