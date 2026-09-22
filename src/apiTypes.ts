@@ -88,18 +88,12 @@ export type StartValidationRunsResponse = Omit<
   runs: Run[];
   validation: Validation;
 };
-export interface WorkspaceReport {
-  id: string;
-  workspace_id: string;
-  name: string;
-  description: string | null;
-  template: Record<string, unknown>;
-  created_at: string;
-  updated_at: string;
-}
-
 /** A reusable validation template owned and authorized by one System. */
 export type SystemReport = RegistryReport;
+export type CreateReportRequest =
+  registryComponents["schemas"]["CreateReportRequest"];
+export type UpdateReportRequest =
+  registryComponents["schemas"]["UpdateReportRequest"];
 
 type RegistryFlow = registryComponents["schemas"]["Flow"];
 

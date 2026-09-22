@@ -6,7 +6,6 @@ export type {
   SystemReport,
   RunProgressItem,
   Validation,
-  WorkspaceReport,
 } from "./apiTypes";
 export type { TokenAttributeProfile } from "./apiSystems";
 export { setAccessTokenProvider } from "./apiClient";

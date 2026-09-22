@@ -7,14 +7,19 @@ const root = new URL("..", import.meta.url).pathname;
 const source = (path) => readFileSync(join(root, "src", path), "utf8");
 const file = (path) => statSync(join(root, "src", path));
 
-test("workspace reports have typed CRUD client methods and selected ids in validation starts", () => {
+test("System Reports have typed CRUD client methods scoped by owning System, and selected ids in validation starts", () => {
   const api = source("apiWorkflows.ts");
   const types = source("apiTypes.ts");
 
   assert.match(
     types,
-    /interface WorkspaceReport/,
-    "WorkspaceReport should model the persisted report contract",
+    /SystemReport = RegistryReport/,
+    "SystemReport should model the Registry-owned report contract",
+  );
+  assert.match(
+    types,
+    /CreateReportRequest =\s*\n?\s*registryComponents\["schemas"\]\["CreateReportRequest"\]/,
+    "report creation should require the Registry's owning-System request contract",
   );
   assert.match(
     types,
@@ -26,30 +31,36 @@ test("workspace reports have typed CRUD client methods and selected ids in valid
     /report_ids: string\[\]/,
     "validation starts should carry selected report ids",
   );
+  assert.match(api, /listReports:/, "API should list System Reports");
   assert.match(
     api,
-    /listWorkspaceReports/,
-    "API should list workspace reports",
+    /getReport: \(reportId: string\)/,
+    "API should read a System Report by id",
   );
   assert.match(
     api,
-    /createWorkspaceReport/,
-    "API should create workspace reports",
+    /createReport: \(report: CreateReportRequest\)/,
+    "API should create a System Report with an explicit owning system_id",
   );
   assert.match(
     api,
-    /updateWorkspaceReport/,
-    "API should update workspace reports",
+    /updateReport: \(reportId: string, report: UpdateReportRequest\)/,
+    "API should update a System Report by id",
   );
   assert.match(
     api,
-    /deleteWorkspaceReport/,
-    "API should delete workspace reports",
+    /deleteReport: \(reportId: string\)/,
+    "API should delete a System Report by id",
   );
   assert.match(
+    api,
+    /createReport: \(report: CreateReportRequest\) =>\s*\n\s*requestApi<SystemReport>\("\/reports", \{\s*\n\s*method: "POST"/,
+    "report creation should POST the owning-System request to /reports",
+  );
+  assert.doesNotMatch(
     api,
     /\/workspaces\/\$\{encodeURIComponent\(workspaceId\)\}\/reports/,
-    "CRUD calls should be workspace-scoped",
+    "CRUD calls must not use the retired workspace-scoped report route",
   );
 });
 

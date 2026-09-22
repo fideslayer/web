@@ -1,6 +1,6 @@
 import { Button, Group, Paper, Stack, Text } from "@mantine/core";
 import Link from "next/link";
-import type { WorkspaceReport } from "../../apiTypes";
+import type { SystemReport } from "../../apiTypes";
 import { ReportDeleteConfirmation } from "../../components/WorkspaceReportForm/ReportDeleteConfirmation";
 import { useTranslation } from "../../i18n";
 import { APP_PATHS } from "../paths";
@@ -10,8 +10,8 @@ type ReportRegistryListProps = {
   isDeleting: boolean;
   onCancelDelete: () => void;
   onConfirmDelete: () => void;
-  onRequestDelete: (report: WorkspaceReport) => void;
-  reports: WorkspaceReport[];
+  onRequestDelete: (report: SystemReport) => void;
+  reports: SystemReport[];
   reportPendingDeletionId: string | null;
   workspaceName: string;
 };
