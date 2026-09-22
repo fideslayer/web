@@ -42,5 +42,7 @@ test("agent product action results use internal System, Run, and Evidence links"
   assert.match(productModel, /if \(runId\)/);
   assert.match(productCards, /<Link[\s\S]*className="agent-product-card"/);
   assert.match(sidebar, /<AgentProductActionResults \/>/);
-  assert.match(assistantPage, /<AgentProductActionResults \/>/);
+  // The /assistant page reuses the same conversation shell as the sidebar
+  // (no duplicate markup), so it picks up AgentProductActionResults transitively.
+  assert.match(assistantPage, /<UserFacingAgentConversation/);
 });
