@@ -38,7 +38,7 @@
 .onboarding-choice:hover,
 .onboarding-choice:focus-within {
   border-color: var(--fl-color-action-primary-default);
-  box-shadow: 0 1.125rem 2.75rem rgb(0 0 0 / 14%);
+  box-shadow: var(--fl-elevation-raised);
   transform: translateY(-0.125rem);
 }
 

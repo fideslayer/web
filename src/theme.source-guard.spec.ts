@@ -1,6 +1,7 @@
 import { expect, it } from "vitest";
 import {
   assertNoRawSharedControlDimensions,
+  assertNoRawSharedElevation,
   assertNoRawSharedLayoutDimensions,
   assertNoRawSharedMotion,
   assertNoRawSharedStrokeWidths,
@@ -32,6 +33,21 @@ it("rejects raw reusable motion decisions while allowing unrelated content", () 
     assertNoRawSharedMotion(
       "fixture.css",
       ".chart {\n  background: linear-gradient(red, blue);\n}",
+    ),
+  ).not.toThrow();
+});
+
+it("rejects raw reusable elevation while allowing content-specific effects", () => {
+  expect(() =>
+    assertNoRawSharedElevation(
+      "fixture.css",
+      ".popover {\n  box-shadow: 0 0.75rem 1.875rem rgba(15, 23, 42, 0.18);\n}",
+    ),
+  ).toThrow("fixture.css:2");
+  expect(() =>
+    assertNoRawSharedElevation(
+      "fixture.css",
+      ".gauge {\n  box-shadow: 0 0 1rem rgba(125, 179, 255, 0.55);\n}",
     ),
   ).not.toThrow();
 });
