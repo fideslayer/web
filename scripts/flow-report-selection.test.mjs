@@ -43,7 +43,11 @@ test("Flow report selection is scoped to the Flow System in create and edit", ()
     /useSystemReportsQuery\(flowQuery\.data\?\.system_id\)/,
   );
   assert.match(createForm, /report_ids: reportIds/);
-  assert.match(editPage, /report_ids: reportIds/);
+  assert.match(editPage, /useFlowEditorActions/);
+  assert.match(
+    source("app/flows/[flowId]/use-flow-editor-actions.ts"),
+    /report_ids: reportIds/,
+  );
   assert.match(selector, /MultiSelect/);
   assert.match(
     selector,

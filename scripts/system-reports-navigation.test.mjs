@@ -98,6 +98,7 @@ test("a System page links to its scoped Reports page", () => {
 
   const newFlowPage = source(newFlowPagePath);
   const flowForm = source(flowFormPath);
+  assert.match(flowForm, /useFlowReportSelection/);
   assert.match(
     newFlowPage,
     /selectedReportIdFromSearch\(searchParameters\)/,
@@ -109,8 +110,8 @@ test("a System page links to its scoped Reports page", () => {
     "Flow creation should pass the validated Report to the form",
   );
   assert.match(
-    flowForm,
-    /reports\.some\(\(report\) => report\.id === selectedReportId\)/,
+    source("components/FlowForm/use-flow-report-selection.ts"),
+    /reports\?\.some\(\(report\) => report\.id === selectedReportId\)/,
     "the form should only preselect a Report that belongs to the chosen System",
   );
 });

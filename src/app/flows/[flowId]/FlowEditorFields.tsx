@@ -1,4 +1,5 @@
 import { TextInput } from "@mantine/core";
+import { FlowInstructionsField } from "../../../components/FlowForm/FlowInstructionsField";
 import { FlowReportSelector } from "../../../components/FlowReportSelector/FlowReportSelector";
 import { useTranslation } from "../../../i18n";
 import type { SystemReport } from "../../../apiTypes";
@@ -13,6 +14,7 @@ type FlowEditorFieldsProps = {
   onRetryReports: () => void;
   reportIds: string[];
   reports: SystemReport[];
+  instructionsError?: string | null;
   instructions: string;
 };
 
@@ -27,6 +29,7 @@ export function FlowEditorFields({
   reportIds,
   reports,
   instructions,
+  instructionsError,
 }: FlowEditorFieldsProps) {
   const { t } = useTranslation();
 
@@ -38,10 +41,9 @@ export function FlowEditorFields({
         required
         value={name}
       />
-      <TextInput
-        label={t("ui.flow.instructions")}
-        onChange={(event) => onChangeInstructions(event.currentTarget.value)}
-        required
+      <FlowInstructionsField
+        error={instructionsError}
+        onChange={onChangeInstructions}
         value={instructions}
       />
       <FlowReportSelector
