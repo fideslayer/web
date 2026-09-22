@@ -8,6 +8,7 @@ import {
   useFlowQuery,
   useSystemReportsQuery,
 } from "../../queries/flowsAndRuns";
+import { FlowMermaidAction } from "./FlowMermaidAction";
 import { FlowDiagram } from "./FlowDiagram";
 import { FlowEditorFields } from "./FlowEditorFields";
 import { useFlowEditorActions } from "./use-flow-editor-actions";
@@ -45,12 +46,18 @@ export function FlowPage() {
       void router.push(returnPath);
     },
   });
+  const savedName = flowQuery.data?.name;
+  const savedInstructions = flowQuery.data?.instructions;
+  const savedReportIds = flowQuery.data?.report_ids;
   useEffect(() => {
-    if (!flowQuery.data) return;
-    setName(flowQuery.data.name);
-    setInstructions(flowQuery.data.instructions);
-    setReportIds(flowQuery.data.report_ids);
-  }, [flowQuery.data]);
+    if (savedName !== undefined) setName(savedName);
+  }, [flowId, savedName]);
+  useEffect(() => {
+    if (savedInstructions !== undefined) setInstructions(savedInstructions);
+  }, [flowId, savedInstructions]);
+  useEffect(() => {
+    if (savedReportIds) setReportIds(savedReportIds);
+  }, [flowId, savedReportIds]);
   if (flowQuery.isPending || flowQuery.isError || !flowQuery.data) {
     return (
       <FlowResourceState
@@ -84,6 +91,7 @@ export function FlowPage() {
           {t("ui.flow.backToFlows")}
         </Button>
       </Stack>
+      <FlowMermaidAction flowId={flowId} />
       <FlowDiagram source={flowQuery.data.mermaid_flowchart} />
       <Paper
         component="form"

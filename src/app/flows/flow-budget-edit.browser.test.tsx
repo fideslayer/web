@@ -13,6 +13,10 @@ import {
 } from "../../components/FlowForm/flow-instructions-budget";
 
 vi.mock("../../api", { spy: true });
+vi.mock("../hooks", () => ({ useAppSelector: () => false }));
+vi.mock("../../auth/workspace-context", () => ({
+  useWorkspaceContext: () => ({ selectedWorkspaceId: "workspace-fixture" }),
+}));
 let root: ReturnType<typeof createRoot> | undefined;
 let container: HTMLDivElement | undefined;
 let client: QueryClient | undefined;
