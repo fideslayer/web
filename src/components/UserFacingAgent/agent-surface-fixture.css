@@ -56,13 +56,13 @@
 
 .agent-screenshot-message-agent {
   background: var(--fl-color-bg-subtle);
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   color: var(--fl-color-text-muted);
 }
 
 .agent-screenshot-composer {
   align-items: center;
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: 0.625rem;
   color: var(--fl-color-text-muted);
   display: flex;

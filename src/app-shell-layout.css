@@ -18,7 +18,8 @@
 .top-navbar {
   align-items: center;
   background: var(--fl-color-bg-default);
-  border-bottom: 0.0625rem solid var(--fl-color-border-default);
+  border-bottom: var(--fl-stroke-width-default) solid
+    var(--fl-color-border-default);
   display: flex;
   gap: var(--fl-layout-space-4);
   grid-area: navbar;

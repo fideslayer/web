@@ -7,7 +7,7 @@
     var(--fl-color-bg-subtle) 76%,
     var(--fl-color-bg-subtle)
   );
-  border-bottom: 0.0625rem solid
+  border-bottom: var(--fl-stroke-width-default) solid
     color-mix(in srgb, var(--fl-color-border-default) 82%, transparent);
   display: flex;
   flex-direction: column;

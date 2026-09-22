@@ -13,7 +13,7 @@
 }
 .shots img {
   width: 16.25rem;
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: var(--fl-layout-radius-md);
   background: var(--fl-color-text-on-primary);
 }

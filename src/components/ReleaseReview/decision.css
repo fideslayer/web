@@ -7,7 +7,7 @@
 .decision-card,
 .release-summary-card {
   background: rgba(255, 255, 255, 0.03);
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: 1.25rem;
   padding: var(--fl-layout-space-4);
 }

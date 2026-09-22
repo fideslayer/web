@@ -46,7 +46,7 @@
 .confidence-gauge-tick {
   stroke: rgba(230, 232, 238, 0.55);
   stroke-linecap: round;
-  stroke-width: 0.1875rem;
+  stroke-width: var(--fl-stroke-width-strong);
 }
 
 .confidence-gauge-tick.major {

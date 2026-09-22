@@ -1,5 +1,6 @@
 .auth-callback-status {
-  border-top: 0.0625rem solid var(--fl-color-border-default);
+  border-top: var(--fl-stroke-width-default) solid
+    var(--fl-color-border-default);
   margin-top: var(--fl-layout-space-7);
   padding-top: var(--fl-layout-space-6);
 }
@@ -11,7 +12,7 @@
 }
 .auth-callback-spinner {
   animation: auth-callback-spin 900ms linear infinite;
-  border: 0.1875rem solid
+  border: var(--fl-stroke-width-strong) solid
     color-mix(in srgb, var(--fl-color-action-primary-default) 18%, transparent);
   border-radius: 50%;
   border-top-color: var(--fl-color-action-primary-default);
@@ -51,7 +52,7 @@
 }
 .auth-callback-step-indicator {
   background: var(--fl-color-border-default);
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: 50%;
   display: block;
   flex: 0 0 auto;

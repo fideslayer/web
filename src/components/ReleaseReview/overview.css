@@ -8,7 +8,7 @@
 .flow-coverage-card,
 .agent-synthesis-card,
 .release-side-rail > section {
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: var(--fl-layout-radius-xl);
   background: var(--fl-color-bg-subtle);
   box-shadow: var(--fl-color-text-default);

@@ -1,6 +1,7 @@
 .plan-import-summary {
   padding: var(--mantine-spacing-md);
-  border: 0.0625rem solid var(--mantine-color-default-border);
+  border: var(--fl-stroke-width-default) solid
+    var(--mantine-color-default-border);
   border-radius: var(--mantine-radius-lg);
   background: color-mix(
     in srgb,

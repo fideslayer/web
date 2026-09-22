@@ -16,7 +16,7 @@
 }
 .settings-link {
   background: transparent;
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   color: var(--fl-color-text-default);
 }
 .new-flow-link:hover,
@@ -35,7 +35,7 @@
 }
 .active-system-pill,
 .system-required-note {
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: 0.625rem;
   color: var(--fl-color-text-muted);
   font-size: var(--fl-typography-font-size-body-xs);
@@ -59,7 +59,7 @@
 .system-card-link,
 .empty-state-card {
   background: var(--fl-color-bg-subtle);
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: 0.875rem;
   color: inherit;
   display: flex;

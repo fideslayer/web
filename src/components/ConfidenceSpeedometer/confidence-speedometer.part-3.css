@@ -13,7 +13,7 @@
 
 .confidence-gauge-hub {
   background: var(--fl-color-bg-inset);
-  border: 0.4375rem solid var(--fl-color-text-default);
+  border: var(--fl-stroke-width-heavy) solid var(--fl-color-text-default);
   border-radius: 62.4375rem;
   bottom: 5rem;
   box-shadow: 0 0.875rem 1.875rem rgba(0, 0, 0, 0.42);
@@ -56,7 +56,7 @@
 
 .confidence-band {
   background: var(--fl-color-bg-default);
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: 0.625rem;
   padding: var(--fl-layout-space-2);
 }

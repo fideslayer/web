@@ -1,7 +1,7 @@
 @import "./flow-reference-autocomplete.css";
 .markdown-editor {
   background: var(--fl-color-bg-subtle);
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: var(--fl-layout-radius-md);
   color: var(--fl-color-text-default);
   overflow: hidden;
@@ -15,7 +15,8 @@
 .markdown-editor-toolbar {
   align-items: center;
   background: var(--fl-color-bg-subtle);
-  border-bottom: 0.0625rem solid var(--fl-color-border-default);
+  border-bottom: var(--fl-stroke-width-default) solid
+    var(--fl-color-border-default);
   display: flex;
   flex-wrap: wrap;
   gap: var(--fl-layout-space-1);
@@ -25,7 +26,7 @@
 .markdown-editor-toolbar-button {
   align-items: center;
   background: transparent;
-  border: 0.0625rem solid transparent;
+  border: var(--fl-stroke-width-default) solid transparent;
   border-radius: var(--fl-layout-radius-sm);
   color: var(--fl-color-text-muted);
   cursor: pointer;

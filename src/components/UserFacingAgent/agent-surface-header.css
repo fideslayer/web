@@ -33,7 +33,7 @@
     var(--fl-color-action-primary-default),
     color-mix(in srgb, var(--fl-color-action-primary-default) 62%, #7c9cff)
   );
-  border: 0.0625rem solid
+  border: var(--fl-stroke-width-default) solid
     color-mix(in srgb, var(--fl-color-action-primary-default) 60%, white 20%);
   border-radius: 0.6875rem;
   box-shadow: 0 0.5rem 1.125rem
@@ -71,7 +71,7 @@
 .user-facing-agent-status {
   align-items: center;
   background: color-mix(in srgb, var(--fl-color-bg-inset) 72%, transparent);
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: 62.4375rem;
   color: var(--fl-color-text-muted);
   display: inline-flex;

@@ -6,7 +6,7 @@ form {
 input,
 textarea {
   background: var(--fl-color-bg-default);
-  border: 0.0625rem solid var(--fl-color-bg-inset);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-bg-inset);
   border-radius: 0.375rem;
   color: inherit;
   padding: var(--fl-layout-space-2) var(--fl-layout-space-2-5);

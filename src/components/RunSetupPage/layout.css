@@ -7,7 +7,7 @@
 }
 .setup-stepper {
   background: var(--fl-color-bg-subtle);
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: 0.875rem;
   display: grid;
   grid-column: 1 / -1;
@@ -19,7 +19,8 @@
   padding: 0;
 }
 .setup-stepper li {
-  border-right: 0.0625rem solid var(--fl-color-border-default);
+  border-right: var(--fl-stroke-width-default) solid
+    var(--fl-color-border-default);
   color: var(--fl-color-text-muted);
   min-height: 4.75rem;
   min-width: 0;
