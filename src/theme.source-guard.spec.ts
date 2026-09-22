@@ -2,6 +2,7 @@ import { expect, it } from "vitest";
 import {
   assertNoRawSharedControlDimensions,
   assertNoRawSharedLayoutDimensions,
+  assertNoRawSharedMotion,
   assertNoRawSharedStrokeWidths,
 } from "./theme.source-guard";
 
@@ -20,17 +21,17 @@ it("rejects raw shared layout dimensions while allowing intrinsic geometry", () 
   ).not.toThrow();
 });
 
-it("rejects raw reusable control and icon dimensions", () => {
+it("rejects raw reusable motion decisions while allowing unrelated content", () => {
   expect(() =>
-    assertNoRawSharedControlDimensions(
+    assertNoRawSharedMotion(
       "fixture.css",
-      ".button {\n  min-height: 2.75rem;\n}",
+      ".button {\n  transition: opacity 160ms ease;\n}",
     ),
   ).toThrow("fixture.css:2");
   expect(() =>
-    assertNoRawSharedControlDimensions(
+    assertNoRawSharedMotion(
       "fixture.css",
-      ".chart {\n  stroke-width: 2rem;\n}",
+      ".chart {\n  background: linear-gradient(red, blue);\n}",
     ),
   ).not.toThrow();
 });

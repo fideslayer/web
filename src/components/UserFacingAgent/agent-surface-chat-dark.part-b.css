@@ -18,8 +18,8 @@
   border-radius: 1rem !important;
   box-shadow: none !important;
   transition:
-    border-color 160ms ease,
-    box-shadow 160ms ease;
+    border-color var(--fl-motion-duration-fast) var(--fl-motion-easing-default),
+    box-shadow var(--fl-motion-duration-fast) var(--fl-motion-easing-default);
 }
 
 .user-facing-agent-chat [data-testid="copilot-chat-input"]:focus-within {

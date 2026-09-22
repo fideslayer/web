@@ -41,9 +41,10 @@
     color-mix(in srgb, var(--fl-color-action-primary-default) 24%, transparent);
   color: var(--fl-color-text-on-primary) !important;
   transition:
-    background-color 160ms ease,
-    box-shadow 160ms ease,
-    transform 160ms ease;
+    background-color var(--fl-motion-duration-fast)
+      var(--fl-motion-easing-default),
+    box-shadow var(--fl-motion-duration-fast) var(--fl-motion-easing-default),
+    transform var(--fl-motion-duration-fast) var(--fl-motion-easing-default);
 }
 
 .user-facing-agent-chat
