@@ -11,10 +11,33 @@
   height: 100%;
   min-height: 0;
   overflow-y: auto;
+  padding: var(--fl-layout-space-1);
 }
 
 .workspace-systems-panel > * {
   flex-shrink: 0;
+}
+
+/* Small enough to render in full at panel width, so it never truncates against the
+   workspace name (the higher-priority identity, which gets the remaining space). */
+.workspace-systems-kicker {
+  color: var(--fl-color-text-muted);
+  flex: 0 0 auto;
+  font-size: var(--fl-typography-size-1);
+}
+
+.workspace-systems-identity {
+  color: var(--fl-color-text-muted);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* A ring on the selector's own root, independent of Mantine's internal border-color
+   chain on the native select, so the accent is guaranteed to render when selected. */
+.workspace-systems-selector--selected {
+  border-radius: var(--mantine-radius-default);
+  box-shadow: inset 0 0 0 var(--mantine-border-width-thin)
+    var(--fl-color-action-primary-default);
 }
 
 .workspace-systems {

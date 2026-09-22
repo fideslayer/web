@@ -3,6 +3,7 @@ import type { Locale } from "../../../../i18n/translation";
 
 const ENGLISH_TRANSLATIONS = {
   "app.dashboard.workspaceSystems": "Workspace systems",
+  "app.dashboard.workspaceSystems.cue": "Context",
   "app.dashboard.workspaceSystems.list": "Systems in this workspace",
   "app.dashboard.workspaceSystems.loading": "Loading systems…",
   "app.dashboard.workspaceSystems.error": "We could not load your systems.",
@@ -25,6 +26,7 @@ export const WORKSPACE_SYSTEMS_TRANSLATIONS = {
   en: ENGLISH_TRANSLATIONS,
   es: {
     "app.dashboard.workspaceSystems": "Sistemas del workspace",
+    "app.dashboard.workspaceSystems.cue": "Contexto",
     "app.dashboard.workspaceSystems.list": "Sistemas de este workspace",
     "app.dashboard.workspaceSystems.loading": "Cargando sistemas…",
     "app.dashboard.workspaceSystems.error": "No pudimos cargar tus sistemas.",
@@ -43,6 +45,7 @@ export const WORKSPACE_SYSTEMS_TRANSLATIONS = {
   },
   he: {
     "app.dashboard.workspaceSystems": "מערכות סביבת העבודה",
+    "app.dashboard.workspaceSystems.cue": "הקשר",
     "app.dashboard.workspaceSystems.list": "מערכות בסביבת העבודה הזו",
     "app.dashboard.workspaceSystems.loading": "טוען מערכות…",
     "app.dashboard.workspaceSystems.error": "לא הצלחנו לטעון את המערכות שלך.",
@@ -59,6 +62,7 @@ export const WORKSPACE_SYSTEMS_TRANSLATIONS = {
   },
   hi: {
     "app.dashboard.workspaceSystems": "कार्यस्थान के सिस्टम",
+    "app.dashboard.workspaceSystems.cue": "संदर्भ",
     "app.dashboard.workspaceSystems.list": "इस कार्यस्थान के सिस्टम",
     "app.dashboard.workspaceSystems.loading": "सिस्टम लोड हो रहे हैं…",
     "app.dashboard.workspaceSystems.error": "हम आपके सिस्टम लोड नहीं कर सके।",

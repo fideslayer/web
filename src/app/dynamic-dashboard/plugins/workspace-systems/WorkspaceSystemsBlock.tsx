@@ -1,14 +1,8 @@
-import {
-  Alert,
-  Badge,
-  Button,
-  Group,
-  Loader,
-  Stack,
-  Text,
-} from "@mantine/core";
+import { Alert, Button, Group, Loader, Stack, Text } from "@mantine/core";
+import { X } from "lucide-react";
 import { useTranslation } from "../../../../i18n";
 import type { SystemRecord } from "../../../../systems";
+import { SystemRow } from "./WorkspaceSystemsRow";
 import "./workspace-systems.css";
 
 export type WorkspaceSystemsBlockProps = {
@@ -69,31 +63,23 @@ export function WorkspaceSystemsBlock({
       >
         {systems.map(({ id, name }) => (
           <li key={id}>
-            <Button
-              fullWidth
-              size="xs"
-              justify="space-between"
-              variant={id === selectedSystemId ? "filled" : "default"}
-              aria-pressed={id === selectedSystemId}
-              aria-label={t("app.dashboard.workspaceSystems.select", { name })}
-              onClick={() => {
-                onSelect(id);
-              }}
-              rightSection={
-                id === selectedSystemId ? (
-                  <Badge size="xs" variant="white">
-                    {t("app.dashboard.workspaceSystems.selectedBadge")}
-                  </Badge>
-                ) : undefined
-              }
-            >
-              {name}
-            </Button>
+            <SystemRow
+              name={name}
+              isSelected={id === selectedSystemId}
+              selectedLabel={t("app.dashboard.workspaceSystems.selectedBadge")}
+              ariaLabel={t("app.dashboard.workspaceSystems.select", { name })}
+              onSelect={() => onSelect(id)}
+            />
           </li>
         ))}
       </ul>
       {selected ? (
-        <Button size="xs" variant="subtle" onClick={onClear}>
+        <Button
+          size="xs"
+          variant="subtle"
+          leftSection={<X size={14} aria-hidden="true" focusable={false} />}
+          onClick={onClear}
+        >
           {t("app.dashboard.workspaceSystems.clear")}
         </Button>
       ) : null}

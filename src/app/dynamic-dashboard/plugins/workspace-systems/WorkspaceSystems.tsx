@@ -5,6 +5,39 @@ import { useWorkspaceContext } from "../../../../auth/workspace-context";
 import { selectSystem } from "../../../../features/system-navigation/system-navigation-slice";
 import { useSelectedSystem } from "../../use-selected-system";
 import { WorkspaceSystemsBlock } from "./WorkspaceSystemsBlock";
+import "./workspace-systems.css";
+
+/** Concise context cue plus subdued workspace identity, kept out of the main body. */
+function WorkspaceSystemsHeader({
+  title,
+  workspaceName,
+}: {
+  title: string;
+  workspaceName: string | undefined;
+}) {
+  return (
+    <Group
+      className="workspace-systems-header"
+      gap="xs"
+      wrap="nowrap"
+      justify="space-between"
+    >
+      <Text className="workspace-systems-kicker" fw={600} truncate>
+        {title}
+      </Text>
+      {workspaceName ? (
+        <Text
+          className="workspace-systems-identity"
+          c="dimmed"
+          truncate
+          title={workspaceName}
+        >
+          {workspaceName}
+        </Text>
+      ) : null}
+    </Group>
+  );
+}
 
 /** Compact mode keeps selection usable in the grid's smallest default cell. */
 export function WorkspaceSystems({ compact = true }: { compact?: boolean }) {
@@ -13,21 +46,22 @@ export function WorkspaceSystems({ compact = true }: { compact?: boolean }) {
   const { workspaces } = useWorkspaceContext();
   const { query, systems, selected, workspaceId } = useSelectedSystem();
   const workspace = workspaces.find(({ id }) => id === workspaceId);
+  const status: "loading" | "error" | "success" = query.isPending
+    ? "loading"
+    : query.isError
+      ? "error"
+      : "success";
   return (
     <Stack className="workspace-systems-panel" gap={compact ? 0 : "xs"}>
-      <Group gap="xs" wrap="nowrap" justify="space-between">
-        <Text size="xs" fw={600} truncate>
-          {t("app.dashboard.workspaceSystems")}
-        </Text>
-        {workspace ? (
-          <Text size="xs" truncate title={workspace.name}>
-            {workspace.name}
-          </Text>
-        ) : null}
-      </Group>
+      <WorkspaceSystemsHeader
+        title={t("app.dashboard.workspaceSystems.cue")}
+        workspaceName={workspace?.name}
+      />
       {compact && query.isSuccess && systems.length > 0 ? (
         <NativeSelect
-          className="workspace-systems-selector"
+          className={`workspace-systems-selector${
+            selected ? " workspace-systems-selector--selected" : ""
+          }`}
           size="xs"
           aria-label={t("app.dashboard.workspaceSystems.list")}
           title={
@@ -51,9 +85,7 @@ export function WorkspaceSystems({ compact = true }: { compact?: boolean }) {
         />
       ) : (
         <WorkspaceSystemsBlock
-          status={
-            query.isPending ? "loading" : query.isError ? "error" : "success"
-          }
+          status={status}
           systems={systems}
           selectedSystemId={selected?.id ?? null}
           onSelect={(systemId) => dispatch(selectSystem(systemId))}

@@ -12,7 +12,7 @@ import { systemNavigationReducer } from "../../../../features/system-navigation/
 import { DynamicDashboardGrid } from "../../DynamicDashboardGrid";
 
 // Cached, explicitly labeled fixtures. No live workspace or authorization is implied.
-function GridFixture({ locale = "en" }: { locale?: Locale }) {
+export function GridFixture({ locale = "en" }: { locale?: Locale }) {
   const [fixtureStore] = useState(() =>
     configureStore({
       reducer: {
