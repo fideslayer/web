@@ -11,6 +11,21 @@ type Story = StoryObj<typeof meta>;
 
 export const Create: Story = { args: { onSave: async () => {} } };
 
+export const SystemReportWithoutTemplate: Story = {
+  args: {
+    initialReport: {
+      id: "report-empty-template",
+      system_id: "system-guidde",
+      name: "System report without a template",
+      description: null,
+      template: null,
+      created_at: "2026-08-08T00:00:00Z",
+      updated_at: "2026-08-08T00:00:00Z",
+    },
+    onSave: async () => {},
+  },
+};
+
 export const Edit: Story = {
   args: {
     initialReport: {
