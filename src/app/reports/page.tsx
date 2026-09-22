@@ -11,10 +11,8 @@ import {
   Text,
   Title,
 } from "@mantine/core";
-import {
-  useDeleteWorkspaceReportMutation,
-  useWorkspaceReportsQuery,
-} from "../queries/workspaceReports";
+import { useDeleteWorkspaceReportMutation } from "../queries/workspaceReports";
+import { useReportsQuery } from "../queries/flowsAndRuns";
 import { useTranslation } from "../../i18n";
 import { APP_PATHS } from "../paths";
 import { ReportCatalogSearchControls } from "./ReportCatalogSearchControls";
@@ -28,9 +26,9 @@ import { useWorkspaceReportScope } from "./workspace-report-scope";
 export function ReportsPage() {
   const { searchParameters, replaceSearchParameters } =
     useCatalogSearchParameters();
-  const { workspaceId, workspaceName } = useWorkspaceReportScope();
-  const reportsQuery = useWorkspaceReportsQuery(workspaceId);
-  const deleteReport = useDeleteWorkspaceReportMutation(workspaceId);
+  const { workspaceName } = useWorkspaceReportScope();
+  const reportsQuery = useReportsQuery();
+  const deleteReport = useDeleteWorkspaceReportMutation();
   const reports = reportsQuery.data ?? [];
   const reportsAvailable = reports.length > 0 ? reports : [];
   const query = reportCatalogSearchFromSearchParameters(searchParameters);

@@ -1,7 +1,8 @@
 import { Alert, Stack, Text, TextInput, Title } from "@mantine/core";
 import { useEffect, useState } from "react";
-import type { WorkspaceReport } from "../../api";
+import type { SystemReport } from "../../api";
 import { useTranslation } from "../../i18n";
+import { isRecord } from "../../type-guards";
 import { FidesButton } from "../FidesButton/FidesButton";
 import { MarkdownEditor } from "../MarkdownEditor/MarkdownEditor";
 import { ReportTemplateEditor } from "../ReportTemplateEditor/ReportTemplateEditor";
@@ -13,9 +14,9 @@ import {
 import type { ReportTemplateBlock } from "../ReportTemplateEditor/reportTemplate";
 
 export interface WorkspaceReportFormProps {
-  initialReport?: WorkspaceReport;
+  initialReport?: SystemReport;
   onSave: (
-    report: Pick<WorkspaceReport, "name" | "description" | "template">,
+    report: Pick<SystemReport, "name" | "description" | "template">,
   ) => Promise<void> | void;
 }
 
@@ -29,7 +30,9 @@ export function WorkspaceReportForm({
     initialReport?.description ?? "",
   );
   const [blocks, setBlocks] = useState<ReportTemplateBlock[]>(() =>
-    initialReport ? reportBlocksFromTemplate(initialReport.template) : [],
+    initialReport
+      ? reportBlocksFromTemplate(templateRecord(initialReport))
+      : [],
   );
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -38,7 +41,9 @@ export function WorkspaceReportForm({
     setName(initialReport?.name ?? "");
     setDescription(initialReport?.description ?? "");
     setBlocks(
-      initialReport ? reportBlocksFromTemplate(initialReport.template) : [],
+      initialReport
+        ? reportBlocksFromTemplate(templateRecord(initialReport))
+        : [],
     );
   }, [initialReport]);
 
@@ -100,4 +105,8 @@ export function WorkspaceReportForm({
       </Stack>
     </form>
   );
+}
+
+function templateRecord(report: SystemReport): Record<string, unknown> {
+  return isRecord(report.template) ? report.template : {};
 }
