@@ -3,10 +3,10 @@ import { CopilotKit } from "@copilotkit/react-core/v2";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Provider } from "react-redux";
 import { useState } from "react";
-import { WorkspaceContextProvider } from "../../../auth/workspace-context";
-import { store } from "../../store";
-import { FlowMermaidAction } from "./FlowMermaidAction";
-import { FlowMermaidSession } from "./FlowMermaidSession";
+import { WorkspaceContextProvider } from "../../auth/workspace-context";
+import { store } from "../../app/store";
+import { FlowMermaidAction } from "../../app/flows/[flowId]/FlowMermaidAction";
+import { FlowMermaidSession } from "../../app/flows/[flowId]/FlowMermaidSession";
 
 const meta = {
   title: "Flows/MermaidGeneration",

@@ -13,7 +13,7 @@ import { api } from "../../../api";
 import type { Flow } from "../../../apiTypes";
 import { I18nProvider } from "../../../i18n";
 import { FlowPage } from "./page";
-
+import { UserFacingAgent } from "../../../components/UserFacingAgent/UserFacingAgent";
 class RestorableAgent extends HttpAgent {
   connect(input: RunAgentInput) {
     return this.run(input);
@@ -25,7 +25,7 @@ afterEach(() => {
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
 });
-export function renderFlowMermaid(source?: string) {
+export function renderFlowMermaid(source?: string, sidebar = false) {
   let flow: Flow = {
     id: "flow-target",
     system_id: "system-target",
@@ -100,7 +100,25 @@ export function renderFlowMermaid(source?: string) {
           >
             <MemoryRouter initialEntries={["/flows/flow-target"]}>
               <Routes>
-                <Route path="/flows/:flowId" element={<FlowPage />} />
+                <Route
+                  path="/flows/:flowId"
+                  element={
+                    <>
+                      <FlowPage />
+                      {sidebar ? (
+                        <div
+                          style={{
+                            height: 800,
+                            width: 400,
+                            position: "relative",
+                          }}
+                        >
+                          <UserFacingAgent />
+                        </div>
+                      ) : null}
+                    </>
+                  }
+                />
               </Routes>
             </MemoryRouter>
           </CopilotKit>
