@@ -1,6 +1,7 @@
 import { MantineProvider } from "@mantine/core";
 import { createRoot } from "react-dom/client";
 import { act } from "react";
+import { userEvent } from "vitest/browser";
 import { afterEach, expect, test, vi } from "vitest";
 import { I18nProvider } from "../../../../i18n";
 import type { Locale } from "../../../../i18n/translation";
@@ -52,8 +53,7 @@ function render(
 }
 const text = () =>
   container?.querySelector(".workspace-systems")?.textContent ?? "";
-const buttons = () =>
-  [...(container?.querySelectorAll("button") ?? [])] as HTMLButtonElement[];
+const buttons = () => [...(container?.querySelectorAll("button") ?? [])];
 
 test("loading, error with retry, and empty states use translated copy", () => {
   render({ status: "loading", systems: [] });
@@ -68,7 +68,7 @@ test("loading, error with retry, and empty states use translated copy", () => {
   expect(text()).toBe("Este workspace todavía no tiene sistemas.");
 });
 
-test("marks the selected system, selects by keyboard-native buttons, and clears", () => {
+test("marks the selected system, selects by keyboard-native buttons, and clears", async () => {
   const { onSelect, onClear } = render({ selectedSystemId: "b" });
   const [alpha, beta, clear] = buttons();
   expect(alpha.getAttribute("aria-pressed")).toBe("false");
@@ -76,9 +76,11 @@ test("marks the selected system, selects by keyboard-native buttons, and clears"
   expect(beta.textContent).toContain("Selected");
   expect(text()).toContain("The assistant is using Beta as context.");
   expect(alpha.tabIndex).toBe(0);
-  act(() => alpha.click());
+  alpha.focus();
+  await userEvent.keyboard("{Enter}");
   expect(onSelect).toHaveBeenCalledWith("a");
-  act(() => clear.click());
+  clear.focus();
+  await userEvent.keyboard(" ");
   expect(onClear).toHaveBeenCalledOnce();
 });
 

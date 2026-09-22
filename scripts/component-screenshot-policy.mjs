@@ -4,6 +4,7 @@ import { dirname, resolve } from "node:path";
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { format } from "prettier";
+import ts from "typescript";
 import { pluginCoverageFailures } from "./screenshot-paths.mjs";
 
 const scriptPath = fileURLToPath(import.meta.url);
@@ -62,7 +63,7 @@ function isComponentVisualSource(path) {
     return false;
   }
   // Test-support fixtures never ship to users.
-  if (/-test-fixture\.(tsx|jsx)$/.test(normalized)) {
+  if (/\.browser-test-fixture\.(tsx|jsx)$/.test(normalized)) {
     return false;
   }
   return /\.(css|tsx|jsx)$/.test(normalized);
@@ -96,13 +97,31 @@ export function isNonVisualNavigationRewire(changedLines) {
   );
 }
 
-// A diff that only retypes imports or a single typed parameter cannot change pixels.
-export function isTypeOnlyRewire(changedLines) {
+// Compare emitted JavaScript, not diff-line syntax: object values can look like types.
+export function isTypeOnlyRewire(before, after) {
+  if (
+    typeof before !== "string" ||
+    typeof after !== "string" ||
+    before === after
+  )
+    return false;
+  const emit = (source) =>
+    ts.transpileModule(source, {
+      fileName: "component.tsx",
+      compilerOptions: {
+        jsx: ts.JsxEmit.Preserve,
+        target: ts.ScriptTarget.ESNext,
+        module: ts.ModuleKind.ESNext,
+        verbatimModuleSyntax: true,
+      },
+      reportDiagnostics: true,
+    });
+  const previous = emit(before);
+  const current = emit(after);
   return (
-    changedLines.length > 0 &&
-    changedLines.every((line) =>
-      /^[+-](?:\s*import type\b.*|\s+\w+: [A-Z]\w*(?:<[^>]*>)?,?)$/.test(line),
-    )
+    !previous.diagnostics?.length &&
+    !current.diagnostics?.length &&
+    previous.outputText === current.outputText
   );
 }
 
@@ -357,8 +376,7 @@ function isSourceRewireOnly(baseRef, path) {
     isNonVisualPromptExtraction(changedLines) ||
     isNonVisualQueryRewire(changedLines) ||
     isNonVisualNavigationRewire(changedLines) ||
-    isStoryProviderOnly(changedLines) ||
-    isTypeOnlyRewire(changedLines)
+    isStoryProviderOnly(changedLines)
   )
     return true;
   return (
@@ -388,6 +406,9 @@ async function isPrettierOnly(baseRef, path) {
       encoding: "utf8",
       stdio: ["ignore", "pipe", "ignore"],
     });
+    const currentSource = readFileSync(resolve(repoRoot, path), "utf8");
+    if (/\.tsx?$/.test(path) && isTypeOnlyRewire(baseSource, currentSource))
+      return true;
     const formattedBaseSource = await format(baseSource, { filepath: path });
     return (
       readFileSync(resolve(repoRoot, path), "utf8") === formattedBaseSource

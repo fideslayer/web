@@ -31,7 +31,7 @@ export function useSelectedSystem() {
         )
       : noSystems;
   const selected = systems.find(({ id }) => id === storedId) ?? null;
-  const settled = query.isSuccess;
+  const settled = query.isSuccess || query.isError;
   useEffect(() => {
     if (storedId && settled && !selected) dispatch(selectSystem(null));
   }, [dispatch, selected, settled, storedId]);

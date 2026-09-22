@@ -110,11 +110,23 @@ authorized `useSystemsQuery` (`['systems', workspaceId]`) and writes the shared
 it), registers the selection with `useAgentContext` as
 `fideslayer.selected_system` = `{ workspaceId, systemId }`, or `null` when nothing
 valid is selected. A selection is honored only while the current workspace's query
-has succeeded and lists it; anything else is cleared. It is an untrusted hint, never
+has succeeded and lists it; a settled error or missing record clears the stored selection. Pending workspace queries send null context. It is an untrusted hint, never
 authorization: the runtime validates it, adds it to that request's system prompt
 only, and never persists it.
 
 ## Evidence boundaries
+
+`SelectedSystemContext.browser.test.tsx` and `SelectedSystemRaces.browser.test.tsx`
+exercise the real Query/Redux/CopilotKit/HttpAgent request path with fixture HTTP.
+They cover desktop/mobile selection, draft preservation and plugin removal,
+forged IDs, a 403 after successful selection, refetch deletion, delayed responses
+across workspace switches, and foreign-workspace records. These do not establish
+live Registry authorization or a live model response. The runtime independently
+validates the untrusted context and its product tools enforce access.
+
+The workspace-systems grid stories render the production grid and plugin with
+explicitly labeled cached fixture systems, including Hebrew RTL. Isolated states
+remain in the block stories; all generated images live in the plugin folder.
 
 `DashboardState.browser.test.tsx` streams real `STATE_SNAPSHOT` SSE bytes through
 HttpAgent and CopilotKit; its HTTP runtime is a **protocol fixture**, not a real

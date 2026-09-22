@@ -209,18 +209,29 @@ test("canonical route screenshots satisfy global visual policy and legacy paths 
 
 test("type-only rewires and test fixtures are not visual sources", () => {
   assert.equal(
-    isTypeOnlyRewire([
-      '-import type { A } from "../a";',
-      '+import type { B } from "../a";',
-      "-  block: A,",
-      "+  block: B,",
-    ]),
+    isTypeOnlyRewire(
+      'import type { A } from "../a"; export function render(block: A) { return <p>{block.name}</p>; }',
+      'import type { B } from "../a"; export function render(block: B) { return <p>{block.name}</p>; }',
+    ),
     true,
   );
   assert.equal(isTypeOnlyRewire(["+  color: Red,", "+  <p>hi</p>"]), false);
   assert.equal(isTypeOnlyRewire([]), false);
+  assert.equal(
+    isTypeOnlyRewire("const x = { color: Red };", "const x = { color: Blue };"),
+    false,
+  );
+  assert.equal(
+    isTypeOnlyRewire('import { Red } from "a";', 'import { Blue } from "a";'),
+    false,
+  );
+  assert.equal(
+    isTypeOnlyRewire("const x = <p>old</p>;", "const x = <p>new</p>;"),
+    false,
+  );
+  assert.equal(isTypeOnlyRewire("const x: A = ;", "const x: B = ;"), false);
   const result = evaluateScreenshotPolicy([
-    "src/components/UserFacingAgent/new-thread-test-fixture.tsx",
+    "src/components/UserFacingAgent/new-thread.browser-test-fixture.tsx",
   ]);
   assert.deepEqual(result.componentsMissingScreenshots, []);
   assert.deepEqual(
@@ -228,5 +239,11 @@ test("type-only rewires and test fixtures are not visual sources", () => {
       "src/components/UserFacingAgent/UserFacingAgent.tsx",
     ]).componentsMissingScreenshots,
     ["UserFacingAgent"],
+  );
+  assert.deepEqual(
+    evaluateScreenshotPolicy([
+      "src/components/Example/production-test-fixture.tsx",
+    ]).componentsMissingScreenshots,
+    ["Example"],
   );
 });
