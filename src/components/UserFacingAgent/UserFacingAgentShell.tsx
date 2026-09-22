@@ -12,11 +12,13 @@ export function UserFacingAgentShell({
   status = "Ready",
   onNewThread,
   newThreadDisabled = false,
+  suggestionsVisible = true,
 }: {
   children: ReactNode;
   status?: ReactNode;
   onNewThread?: () => void;
   newThreadDisabled?: boolean;
+  suggestionsVisible?: boolean;
 }) {
   return (
     <section
@@ -52,7 +54,7 @@ export function UserFacingAgentShell({
         </div>
       </header>
       <div className="user-facing-agent-chat">
-        <AgentSuggestedPrompts />
+        {suggestionsVisible ? <AgentSuggestedPrompts /> : null}
         {children}
       </div>
     </section>
