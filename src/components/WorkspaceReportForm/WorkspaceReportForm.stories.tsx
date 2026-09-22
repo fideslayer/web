@@ -15,7 +15,7 @@ export const Edit: Story = {
   args: {
     initialReport: {
       id: "report-release-readiness",
-      workspace_id: "workspace-guidde",
+      system_id: "system-guidde",
       name: "Release readiness",
       description: "Questions to fill before approving a release.",
       template: {
