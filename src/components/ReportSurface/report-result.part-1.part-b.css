@@ -44,7 +44,8 @@
   display: block;
   left: 0;
   position: absolute;
-  transition: height 220ms ease;
+  transition: height var(--fl-motion-duration-default)
+    var(--fl-motion-easing-default);
   width: 100%;
 }
 .required-evidence-metric strong {
@@ -62,7 +63,8 @@
   border-radius: inherit;
   display: block;
   height: 100%;
-  transition: width 220ms ease;
+  transition: width var(--fl-motion-duration-default)
+    var(--fl-motion-easing-default);
 }
 .required-evidence-progress.warning span {
   background: var(--fl-color-status-warning-border);

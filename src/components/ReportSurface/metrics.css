@@ -44,7 +44,8 @@
   display: block;
   left: 0;
   position: absolute;
-  transition: height 220ms ease;
+  transition: height var(--fl-motion-duration-default)
+    var(--fl-motion-easing-default);
   width: 100%;
 }
 .required-evidence-metric strong {
@@ -62,7 +63,8 @@
   border-radius: inherit;
   display: block;
   height: 100%;
-  transition: width 220ms ease;
+  transition: width var(--fl-motion-duration-default)
+    var(--fl-motion-easing-default);
 }
 .required-evidence-progress.warning span {
   background: var(--fl-color-status-warning-border);
@@ -76,7 +78,8 @@
   min-height: 1.6875rem;
 }
 .confidence-loading span {
-  animation: confidence-spin 0.8s linear infinite;
+  animation: confidence-spin var(--fl-motion-duration-long)
+    var(--fl-motion-easing-linear) infinite;
   border: var(--fl-stroke-width-strong) solid var(--fl-color-border-default);
   border-top-color: var(--fl-color-link-default);
   border-radius: 62.4375rem;

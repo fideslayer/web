@@ -14,6 +14,8 @@ const RAW_SHARED_STROKE_WIDTH =
 const SHARED_CONTROL_PROPERTY = /^\s*(?:min-)?(?:height|width)\s*:/;
 const RAW_SHARED_CONTROL_DIMENSION =
   /(?<![\w.-])(?:1\.75rem|2rem|2\.25rem|2\.75rem|3rem)\b/;
+const RAW_SHARED_MOTION =
+  /(?<![\w.-])(?:120ms|160ms|220ms|0\.8s|900ms|1\.8s|ease|ease-in-out|linear)(?![\w-])/;
 
 export function assertNoRawSharedLayoutDimensions(
   file: string,
@@ -52,6 +54,15 @@ export function assertNoRawSharedControlDimensions(
   }
 }
 
+export function assertNoRawSharedMotion(file: string, source: string) {
+  for (const [index, line] of source.split("\n").entries()) {
+    if (RAW_SHARED_MOTION.test(line))
+      throw new Error(
+        `${file}:${index + 1}: use generated --fl-motion-* tokens for reusable durations and easing`,
+      );
+  }
+}
+
 function assertNoRawSharedLayoutRegressions() {
   const root = fileURLToPath(new URL("..", import.meta.url));
   const diff = execFileSync(
@@ -74,6 +85,7 @@ function assertNoRawSharedLayoutRegressions() {
       assertNoRawSharedLayoutDimensions(file, added);
       assertNoRawSharedStrokeWidths(file, added);
       assertNoRawSharedControlDimensions(file, added);
+      if (file.endsWith(".css")) assertNoRawSharedMotion(file, added);
     }
   }
 }

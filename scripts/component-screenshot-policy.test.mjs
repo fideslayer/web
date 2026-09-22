@@ -7,6 +7,7 @@ import {
   evaluateScreenshotPolicy,
   isNonVisualPromptExtraction,
   isNonVisualQueryRewire,
+  isMotionTokenMigrationOnly,
   isStoryProviderOnly,
   isStrokeTokenMigrationOnly,
   isTypeOnlyRewire,
@@ -187,6 +188,25 @@ test("exact stroke token substitutions do not require duplicate screenshots", ()
     isStrokeTokenMigrationOnly([
       "-  border: 0.0625rem solid var(--fl-color-border-default);",
       "+  border: var(--fl-stroke-width-focus) solid var(--fl-color-border-default);",
+    ]),
+    false,
+  );
+});
+
+test("exact motion token substitutions do not require duplicate screenshots", () => {
+  assert.equal(
+    isMotionTokenMigrationOnly([
+      "-  transition: width 220ms ease;",
+      "+  transition: width var(--fl-motion-duration-default) var(--fl-motion-easing-default);",
+      "-  animation: confidence-spin 0.8s linear infinite;",
+      "+  animation: confidence-spin var(--fl-motion-duration-long) var(--fl-motion-easing-linear) infinite;",
+    ]),
+    true,
+  );
+  assert.equal(
+    isMotionTokenMigrationOnly([
+      "-  transition: width 220ms ease;",
+      "+  transition: width var(--fl-motion-duration-fast) var(--fl-motion-easing-default);",
     ]),
     false,
   );

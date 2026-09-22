@@ -30,9 +30,9 @@
   min-height: 20.625rem;
   padding: 1.5rem;
   transition:
-    border-color 160ms ease,
-    transform 160ms ease,
-    box-shadow 160ms ease;
+    border-color var(--fl-motion-duration-fast) var(--fl-motion-easing-default),
+    transform var(--fl-motion-duration-fast) var(--fl-motion-easing-default),
+    box-shadow var(--fl-motion-duration-fast) var(--fl-motion-easing-default);
 }
 
 .onboarding-choice:hover,
