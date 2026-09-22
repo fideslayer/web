@@ -27,7 +27,7 @@ test.each([1440, 390])(
       )
       .toBeVisible();
     await expect
-      .element(page.getByText("Workspace systems", { exact: true }))
+      .element(page.getByText("Context", { exact: true }))
       .toBeVisible();
     await expect.element(page.getByText("ws-1", { exact: true })).toBeVisible();
     const panel = document.querySelector(".workspace-systems-panel");
