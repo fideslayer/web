@@ -73,6 +73,20 @@ export function PlanImportSection({
                     {entryName(entry)}
                   </Text>
                   <EntryContext entry={entry} />
+                  {"instructions" in entry && entry.instructions ? (
+                    <details>
+                      <summary>{t("ui.flow.instructions")}</summary>
+                      <Text
+                        size="sm"
+                        style={{
+                          whiteSpace: "pre-wrap",
+                          overflowWrap: "anywhere",
+                        }}
+                      >
+                        {entry.instructions}
+                      </Text>
+                    </details>
+                  ) : null}
                 </div>
                 <Badge color={presentation.color} variant="light">
                   {t(presentation.label)}

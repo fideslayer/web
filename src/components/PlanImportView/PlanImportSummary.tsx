@@ -6,6 +6,11 @@ export function PlanImportSummary({ plan }: { plan: WorkspaceImportPlan }) {
   const { t } = useTranslation();
   const items = [
     {
+      color: "gray",
+      label: t("ui.workspaceImport.unchanged"),
+      value: plan.summary.unchanged ?? 0,
+    },
+    {
       color: "teal",
       label: t("ui.workspaceImport.additions"),
       value: plan.summary.additions,
@@ -22,7 +27,7 @@ export function PlanImportSummary({ plan }: { plan: WorkspaceImportPlan }) {
     },
   ];
   return (
-    <SimpleGrid className="plan-import-summary" cols={{ base: 1, sm: 3 }}>
+    <SimpleGrid className="plan-import-summary" cols={{ base: 1, sm: 4 }}>
       {items.map((item) => (
         <div className="plan-import-summary__item" key={item.label}>
           <Badge color={item.color} size="lg" variant="light">

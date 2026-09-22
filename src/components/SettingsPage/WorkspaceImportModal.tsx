@@ -23,7 +23,7 @@ export function WorkspaceImportModal({
       plan={plan}
       targetWorkspaceName={targetWorkspaceName}
       onApprove={async () => {
-        await decideWorkspaceImport(plan.planId, "approve");
+        return await decideWorkspaceImport(plan.planId, "approve");
       }}
       onDeny={async () => {
         await decideWorkspaceImport(plan.planId, "deny");

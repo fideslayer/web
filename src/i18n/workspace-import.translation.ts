@@ -2,12 +2,16 @@
 
 export const WORKSPACE_IMPORT_TRANSLATIONS = {
   en: {
+    "ui.workspaceImport.applied":
+      "Import applied. Open a System to review its Flows.",
+    "ui.workspaceImport.invalidResult":
+      "Registry did not confirm that the import was applied. Refresh before trying again.",
     "ui.workspaceImport.action": "Approve and apply",
     "ui.workspaceImport.add": "Add",
     "ui.workspaceImport.additions": "Additions",
     "ui.workspaceImport.blocked": "Blocked",
     "ui.workspaceImport.blockerDescription":
-      "Resolve Environment ownership conflicts in the handbook before applying it.",
+      "Resolve identity and Environment ownership conflicts before applying the handbook.",
     "ui.workspaceImport.cancel": "Deny import",
     "ui.workspaceImport.conflict": "Conflict",
     "ui.workspaceImport.description":
@@ -28,12 +32,16 @@ export const WORKSPACE_IMPORT_TRANSLATIONS = {
     "ui.workspaceImport.updates": "Updates",
   },
   es: {
+    "ui.workspaceImport.applied":
+      "Importación aplicada. Abre un Sistema para revisar sus Flujos.",
+    "ui.workspaceImport.invalidResult":
+      "Registry no confirmó la importación. Actualiza antes de volver a intentarlo.",
     "ui.workspaceImport.action": "Aprobar y aplicar",
     "ui.workspaceImport.add": "Añadir",
     "ui.workspaceImport.additions": "Adiciones",
     "ui.workspaceImport.blocked": "Bloqueado",
     "ui.workspaceImport.blockerDescription":
-      "Resuelve los conflictos de propiedad de Entornos en el handbook antes de aplicarlo.",
+      "Resuelve los conflictos de identidad y propiedad de Entornos antes de aplicar el handbook.",
     "ui.workspaceImport.cancel": "Denegar importación",
     "ui.workspaceImport.conflict": "Conflicto",
     "ui.workspaceImport.description":
@@ -54,12 +62,16 @@ export const WORKSPACE_IMPORT_TRANSLATIONS = {
     "ui.workspaceImport.updates": "Actualizaciones",
   },
   he: {
+    "ui.workspaceImport.applied":
+      "הייבוא הוחל. פתחו מערכת כדי לעיין בזרימות שלה.",
+    "ui.workspaceImport.invalidResult":
+      "Registry לא אישר שהייבוא הוחל. יש לרענן לפני ניסיון נוסף.",
     "ui.workspaceImport.action": "אישור והחלה",
     "ui.workspaceImport.add": "הוספה",
     "ui.workspaceImport.additions": "תוספות",
     "ui.workspaceImport.blocked": "חסום",
     "ui.workspaceImport.blockerDescription":
-      "יש לפתור התנגשויות בעלות על סביבות ב-handbook לפני ההחלה.",
+      "יש לפתור התנגשויות זהות ובעלות על סביבות לפני החלת ה-handbook.",
     "ui.workspaceImport.cancel": "דחיית הייבוא",
     "ui.workspaceImport.conflict": "התנגשות",
     "ui.workspaceImport.description":
@@ -80,12 +92,16 @@ export const WORKSPACE_IMPORT_TRANSLATIONS = {
     "ui.workspaceImport.updates": "עדכונים",
   },
   hi: {
+    "ui.workspaceImport.applied":
+      "इंपोर्ट लागू हो गया। Flows देखने के लिए System खोलें।",
+    "ui.workspaceImport.invalidResult":
+      "Registry ने इंपोर्ट लागू होने की पुष्टि नहीं की। दोबारा प्रयास करने से पहले रीफ़्रेश करें।",
     "ui.workspaceImport.action": "स्वीकृत करके लागू करें",
     "ui.workspaceImport.add": "जोड़ें",
     "ui.workspaceImport.additions": "नए संसाधन",
     "ui.workspaceImport.blocked": "अवरुद्ध",
     "ui.workspaceImport.blockerDescription":
-      "लागू करने से पहले हैंडबुक में Environment स्वामित्व टकराव सुलझाएँ।",
+      "हैंडबुक लागू करने से पहले पहचान और Environment स्वामित्व टकराव सुलझाएँ।",
     "ui.workspaceImport.cancel": "इंपोर्ट अस्वीकार करें",
     "ui.workspaceImport.conflict": "टकराव",
     "ui.workspaceImport.description":

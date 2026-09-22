@@ -9,7 +9,12 @@ const plan: WorkspaceImportPlan = {
     { name: "Back office", status: "add" },
   ],
   flows: [
-    { name: "Checkout", status: "add", systemName: "Storefront" },
+    {
+      name: "Checkout",
+      status: "update",
+      systemName: "Storefront",
+      instructions: "Complete checkout and verify the receipt.",
+    },
     { name: "Returns", status: "add", systemName: "Storefront" },
     { name: "Issue refund", status: "add", systemName: "Back office" },
   ],
@@ -23,7 +28,7 @@ const plan: WorkspaceImportPlan = {
       systemName: "Back office",
     },
   ],
-  summary: { additions: 5, blockers: 1, updates: 1 },
+  summary: { additions: 4, blockers: 1, updates: 2, unchanged: 1 },
 };
 
 const meta = {
@@ -40,7 +45,13 @@ export const ChangesWithConflict: Story = {
     opened: true,
     plan,
     targetWorkspaceName: "Release workspace",
-    onApprove: async () => {},
+    onApprove: async () => ({
+      status: "applied",
+      result: {
+        workspace_id: "workspace-release",
+        systems: [{ id: "storefront", name: "Storefront" }],
+      },
+    }),
     onDeny: async () => {},
     onResolved: () => {},
   },

@@ -1,8 +1,10 @@
 import { Alert, Button, Group, Modal, Stack, Text } from "@mantine/core";
 import { AlertTriangle, ShieldCheck } from "lucide-react";
 import { useState } from "react";
+import Link from "next/link";
 import { useTranslation } from "../../i18n";
 import type { WorkspaceImportPlan } from "../../workspaceImportPlan";
+import { importedSystems } from "./importResult";
 import { PlanImportSection } from "./PlanImportSection";
 import { PlanImportSummary } from "./PlanImportSummary";
 import "./plan-import-view.css";
@@ -11,7 +13,7 @@ interface PlanImportViewProperties {
   opened: boolean;
   plan: WorkspaceImportPlan;
   targetWorkspaceName: string;
-  onApprove: () => Promise<void>;
+  onApprove: () => Promise<unknown>;
   onDeny: () => Promise<void>;
   onResolved: () => void;
 }
@@ -26,22 +28,52 @@ export function PlanImportView({
 }: PlanImportViewProperties) {
   const { t } = useTranslation();
   const [isDeciding, setIsDeciding] = useState(false);
+  const [appliedSystems, setAppliedSystems] =
+    useState<ReturnType<typeof importedSystems>>(null);
   const [error, setError] = useState<string | null>(null);
-  const hasBlockers = plan.summary.blockers > 0;
-  const decide = async (action: () => Promise<void>) => {
+  const hasBlockers =
+    plan.valid === false ||
+    plan.summary.blockers > 0 ||
+    (plan.blockers?.length ?? 0) > 0;
+  const decide = async (action: () => Promise<unknown>, approve = false) => {
     if (isDeciding) return;
     setError(null);
     setIsDeciding(true);
     try {
-      await action();
-      onResolved();
+      const result = await action();
+      const systems = approve ? importedSystems(result) : null;
+      if (approve && !systems)
+        throw new Error(t("ui.workspaceImport.invalidResult"));
+      if (systems) setAppliedSystems(systems);
+      else onResolved();
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : String(cause));
     } finally {
       setIsDeciding(false);
     }
   };
-
+  if (appliedSystems) {
+    return (
+      <Modal
+        opened={opened}
+        title={t("ui.workspaceImport.title")}
+        onClose={onResolved}
+      >
+        <Stack>
+          <Text role="status">{t("ui.workspaceImport.applied")}</Text>
+          {appliedSystems.map((system) => (
+            <Link
+              href={`/systems/${encodeURIComponent(system.id)}`}
+              key={system.id}
+            >
+              {system.name}
+            </Link>
+          ))}
+          <Button onClick={onResolved}>{t("wf.settings.close")}</Button>
+        </Stack>
+      </Modal>
+    );
+  }
   return (
     <Modal
       centered
@@ -74,20 +106,28 @@ export function PlanImportView({
           </Alert>
         ) : null}
         {error ? <Alert color="red">{error}</Alert> : null}
-        <div className="plan-import-grid">
-          <PlanImportSection
-            entries={plan.systems}
-            title={t("ui.workspaceImport.systems")}
-          />
-          <PlanImportSection
-            entries={plan.flows}
-            title={t("ui.workspaceImport.flows")}
-          />
-          <PlanImportSection
-            entries={plan.environments}
-            title={t("ui.workspaceImport.environments")}
-          />
-        </div>
+        {plan.blockers?.map((blocker, index) => (
+          <Alert color="red" key={`${blocker.code}-${index}`}>
+            {blocker.message}
+          </Alert>
+        ))}
+        {plan.systems.map((system, index) => (
+          <Stack gap="sm" key={`${system.name}-${index}`}>
+            <PlanImportSection entries={[system]} title={system.name} />
+            <PlanImportSection
+              entries={plan.flows.filter(
+                (flow) => flow.systemName === system.name,
+              )}
+              title={t("ui.workspaceImport.flows")}
+            />
+            <PlanImportSection
+              entries={plan.environments.filter(
+                (environment) => environment.systemName === system.name,
+              )}
+              title={t("ui.workspaceImport.environments")}
+            />
+          </Stack>
+        ))}
         <Group justify="flex-end">
           <Button
             loading={isDeciding}
@@ -99,7 +139,7 @@ export function PlanImportView({
           <Button
             disabled={hasBlockers || isDeciding}
             loading={isDeciding}
-            onClick={() => void decide(onApprove)}
+            onClick={() => void decide(onApprove, true)}
           >
             {t("ui.workspaceImport.action")}
           </Button>

@@ -137,7 +137,7 @@ export function CreateMenu({
           plan={pendingImport}
           targetWorkspaceName={targetWorkspaceName}
           onApprove={async () => {
-            await decideWorkspaceImport(pendingImport.planId, "approve");
+            return await decideWorkspaceImport(pendingImport.planId, "approve");
           }}
           onDeny={async () => {
             await decideWorkspaceImport(pendingImport.planId, "deny");
