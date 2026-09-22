@@ -1,0 +1,32 @@
+/* The clock's shared grid styling hides size controls; this plugin supports expansion. */
+.dynamic-dashboard-grid
+  .spg-plugin:has(.workspace-systems-panel)
+  .spg-plugin-header
+  label {
+  display: flex;
+}
+
+/* Grid cells may be shorter than the list; retain native pointer/keyboard scrolling. */
+.workspace-systems-panel {
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.workspace-systems-panel > * {
+  flex-shrink: 0;
+}
+
+.workspace-systems {
+  width: 100%;
+  overflow-y: auto;
+}
+
+.workspace-systems-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fl-layout-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
