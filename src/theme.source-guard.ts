@@ -16,6 +16,8 @@ const RAW_SHARED_CONTROL_DIMENSION =
   /(?<![\w.-])(?:1\.75rem|2rem|2\.25rem|2\.75rem|3rem)\b/;
 const RAW_SHARED_MOTION =
   /(?<![\w.-])(?:120ms|160ms|220ms|0\.8s|900ms|1\.8s|ease|ease-in-out|linear)(?![\w-])/;
+const RAW_SHARED_ELEVATION =
+  /(?:0 1rem 2\.5rem rgb\(0 0 0 \/ 24%\)|0 1\.125rem 2\.75rem rgb\(0 0 0 \/ 14%\)|0 0\.75rem 1\.875rem rgba\(15, 23, 42, 0\.18\)|0 1\.5rem 5rem rgba\(2, 6, 23, 0\.45\))/;
 
 export function assertNoRawSharedLayoutDimensions(
   file: string,
@@ -63,6 +65,15 @@ export function assertNoRawSharedMotion(file: string, source: string) {
   }
 }
 
+export function assertNoRawSharedElevation(file: string, source: string) {
+  for (const [index, line] of source.split("\n").entries()) {
+    if (RAW_SHARED_ELEVATION.test(line))
+      throw new Error(
+        `${file}:${index + 1}: use a generated --fl-elevation-* token for reusable elevation`,
+      );
+  }
+}
+
 function assertNoRawSharedLayoutRegressions() {
   const root = fileURLToPath(new URL("..", import.meta.url));
   const diff = execFileSync(
@@ -85,7 +96,10 @@ function assertNoRawSharedLayoutRegressions() {
       assertNoRawSharedLayoutDimensions(file, added);
       assertNoRawSharedStrokeWidths(file, added);
       assertNoRawSharedControlDimensions(file, added);
-      if (file.endsWith(".css")) assertNoRawSharedMotion(file, added);
+      if (file.endsWith(".css")) {
+        assertNoRawSharedMotion(file, added);
+        assertNoRawSharedElevation(file, added);
+      }
     }
   }
 }

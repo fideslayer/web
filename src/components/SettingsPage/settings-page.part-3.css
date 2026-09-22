@@ -39,7 +39,7 @@
   background: var(--fl-color-bg-subtle);
   border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: 1.25rem;
-  box-shadow: 0 1.5rem 5rem rgba(2, 6, 23, 0.45);
+  box-shadow: var(--fl-elevation-modal);
   display: grid;
   gap: var(--fl-layout-space-4);
   max-width: 35rem;

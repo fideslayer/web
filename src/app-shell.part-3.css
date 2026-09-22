@@ -2,7 +2,7 @@
   background: var(--fl-color-bg-subtle);
   border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: 0.75rem;
-  box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 24%);
+  box-shadow: var(--fl-elevation-dropdown);
   display: grid;
   min-width: 15rem;
   padding: var(--fl-layout-space-2);

@@ -5,6 +5,7 @@ import { resolve } from "node:path";
 
 import {
   evaluateScreenshotPolicy,
+  isElevationTokenMigrationOnly,
   isNonVisualPromptExtraction,
   isNonVisualQueryRewire,
   isMotionTokenMigrationOnly,
@@ -207,6 +208,23 @@ test("exact motion token substitutions do not require duplicate screenshots", ()
     isMotionTokenMigrationOnly([
       "-  transition: width 220ms ease;",
       "+  transition: width var(--fl-motion-duration-fast) var(--fl-motion-easing-default);",
+    ]),
+    false,
+  );
+});
+
+test("exact elevation token substitutions do not require duplicate screenshots", () => {
+  assert.equal(
+    isElevationTokenMigrationOnly([
+      "-  box-shadow: 0 0.75rem 1.875rem rgba(15, 23, 42, 0.18);",
+      "+  box-shadow: var(--fl-elevation-popover);",
+    ]),
+    true,
+  );
+  assert.equal(
+    isElevationTokenMigrationOnly([
+      "-  box-shadow: 0 0.75rem 1.875rem rgba(15, 23, 42, 0.18);",
+      "+  box-shadow: var(--fl-elevation-modal);",
     ]),
     false,
   );
