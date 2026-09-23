@@ -11,7 +11,8 @@ test.each([1440, 390])(
   "at %i px selection reaches each next request, survives removal and never leaks",
   async (width) => {
     await page.viewport(width, 1000);
-    const { agent, runtime, selection, send, block } = setup();
+    const { agent, runtime, selection, currentWorkspace, send, block } =
+      setup();
     await expect
       .element(page.getByTestId("copilot-chat-textarea"))
       .toBeVisible();
@@ -35,6 +36,9 @@ test.each([1440, 390])(
     if (panel) expect(getComputedStyle(panel).overflowY).toBe("auto");
     // Nothing selected: the registered context is null, which the runtime ignores.
     expect(selection()).toBe("null");
+    // Distinct hint, sent as a plain (non-JSON) string, present regardless
+    // of whether a system is selected.
+    expect(currentWorkspace()).toBe("ws-1");
     runtime.finish();
     await expect.poll(() => agent.isRunning).toBe(false);
 
@@ -88,6 +92,7 @@ test.each([1440, 390])(
       .toBeNull();
     await send("other workspace");
     expect(selection()).toBe("null");
+    expect(currentWorkspace()).toBe("ws-2");
     runtime.finish();
   },
 );
