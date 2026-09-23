@@ -1,4 +1,5 @@
 @import "./dashboard-agent.css";
+@import "./systems-picker.css";
 @import "./plugins/clock/dashboard-clock.css";
 
 .dynamic-dashboard-grid.spg-root {
@@ -58,43 +59,4 @@
   .spg-stage[data-state="expanded"] {
   grid-row: 2 / 4 !important;
   height: 100% !important;
-}
-
-.systems-dashboard {
-  display: flex;
-  flex-direction: column;
-  height: calc(100dvh - 9rem);
-  min-height: 32rem;
-}
-
-.systems-dashboard .dashboard-viewport {
-  flex: 1;
-  min-height: 0;
-}
-
-.systems-dashboard .dynamic-dashboard-grid.spg-root {
-  height: 100%;
-  min-height: 0;
-}
-
-@media (max-width: 48rem) {
-  .systems-dashboard {
-    height: calc(100dvh - 10rem);
-  }
-}
-
-.systems-context-bar {
-  flex-shrink: 0;
-  padding-block: var(--mantine-spacing-xs);
-}
-
-.dynamic-dashboard-grid .spg-overlay .spg-action-block {
-  width: 100%;
-  height: 100%;
-  overflow-wrap: anywhere;
-}
-
-.dynamic-dashboard-grid .spg-overlay {
-  min-width: 0;
-  min-height: 0;
 }
