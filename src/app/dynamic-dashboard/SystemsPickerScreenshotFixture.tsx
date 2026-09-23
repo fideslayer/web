@@ -25,7 +25,7 @@ export function SystemsPickerScreenshotFixture() {
   const [page, setPage] = useState(0);
   const [selectedId, setSelectedId] = useState<string>();
   return (
-    <>
+    <div className="systems-dashboard">
       <SystemsContextBar
         name={systems.find(({ id }) => id === selectedId)?.name}
         open={open}
@@ -60,6 +60,6 @@ export function SystemsPickerScreenshotFixture() {
       >
         <UserFacingAgent />
       </DynamicDashboardGrid>
-    </>
+    </div>
   );
 }

@@ -62,7 +62,7 @@ export function AgentDashboardGrid({ children }: { children: ReactNode }) {
     t,
   });
   return (
-    <>
+    <div className="systems-dashboard">
       <SystemsContextBar
         name={selection.selected?.name}
         open={Boolean(id)}
@@ -91,6 +91,6 @@ export function AgentDashboardGrid({ children }: { children: ReactNode }) {
       >
         {children}
       </DynamicDashboardGrid>
-    </>
+    </div>
   );
 }

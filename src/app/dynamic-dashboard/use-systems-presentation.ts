@@ -21,6 +21,7 @@ export function useSystemsPresentation(workspaceId: string | null | undefined) {
   const scope = JSON.stringify([userId, threadId, workspaceId]);
   const currentScope = useRef(scope);
   const revision = useRef(0);
+  const operationId = useRef(0);
   const dismissed = useRef(new Set<string>());
   const [view, setView] = useState<{
     scope: string;
@@ -39,6 +40,7 @@ export function useSystemsPresentation(workspaceId: string | null | undefined) {
     let active = true;
     dismissed.current = new Set();
     revision.current += 1;
+    operationId.current += 1;
     const publish = (value: DashboardPresentation) => {
       if (!active || currentScope.current !== scope) return;
       setView({
@@ -80,7 +82,8 @@ export function useSystemsPresentation(workspaceId: string | null | undefined) {
   const close = async () => {
     if (!presentation || currentScope.current !== scope) return;
     const id = presentation.id;
-    const observed = revision.current;
+    const observed = ++revision.current;
+    const requestId = ++operationId.current;
     dismissed.current.add(id);
     setView({ scope, value: null });
     setOperation({ scope, pending: true, failed: false });
@@ -91,10 +94,11 @@ export function useSystemsPresentation(workspaceId: string | null | undefined) {
         id,
         headers,
       );
-      if (currentScope.current === scope)
+      if (currentScope.current === scope && operationId.current === requestId)
         setOperation({ scope, pending: false, failed: false });
     } catch {
-      if (currentScope.current !== scope) return;
+      if (currentScope.current !== scope || operationId.current !== requestId)
+        return;
       dismissed.current.delete(id);
       if (revision.current === observed)
         setView({ scope, value: presentation });
@@ -109,7 +113,8 @@ export function useSystemsPresentation(workspaceId: string | null | undefined) {
       currentScope.current !== scope
     )
       return;
-    const observed = revision.current;
+    const observed = ++revision.current;
+    const requestId = ++operationId.current;
     setOperation({ scope, pending: true, failed: false });
     try {
       const value = await showDashboardPresentation(
@@ -118,12 +123,13 @@ export function useSystemsPresentation(workspaceId: string | null | undefined) {
         workspaceId,
         headers,
       );
-      if (currentScope.current !== scope) return;
+      if (currentScope.current !== scope || operationId.current !== requestId)
+        return;
       if (revision.current === observed && value?.workspaceId === workspaceId)
         setView({ scope, value });
       setOperation({ scope, pending: false, failed: false });
     } catch {
-      if (currentScope.current === scope)
+      if (currentScope.current === scope && operationId.current === requestId)
         setOperation({ scope, pending: false, failed: true });
     }
   };
