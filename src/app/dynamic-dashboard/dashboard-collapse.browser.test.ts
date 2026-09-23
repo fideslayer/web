@@ -46,6 +46,13 @@ for (const input of ["wheel", "End"] as const) {
     await Promise.all(
       stage.getAnimations().map((animation) => animation.finished),
     );
+    await new Promise<void>((resolve) => {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          resolve();
+        });
+      });
+    });
     observer.disconnect();
     expect(transcript.clientHeight).toBeLessThan(expandedHeight);
     expect(samples.length).toBeGreaterThan(0);

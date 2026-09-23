@@ -45,6 +45,13 @@ for (const interrupt of [false, true]) {
       await Promise.all(
         stage.getAnimations().map((animation) => animation.finished),
       );
+      await new Promise<void>((resolve) => {
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            resolve();
+          });
+        });
+      });
       if (!interrupt) {
         expect(
           Math.max(...samples),
