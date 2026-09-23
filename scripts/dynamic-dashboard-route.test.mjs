@@ -51,7 +51,11 @@ test("empty agent workspace evidence covers default, mobile, expanded and pinned
   const subscription = read("src/app/dynamic-dashboard/AgentDashboardGrid.tsx");
   assert.match(subscription, /UseAgentUpdate.OnStateChanged/);
   assert.match(subscription, /readDashboard\(agent.state\)/);
-  assert.match(grid, /composer: children/);
+  assert.match(grid, /composer: \(context\): ReactNode/);
+  assert.match(
+    grid,
+    /<DashboardAgentScrollGuard context={context}>\s*{children}/,
+  );
   const page = read("src/app/dynamic-dashboard/DynamicDashboardPage.tsx");
   assert.match(page, /<UserFacingAgent \/>/);
   assert.match(page, /agentReconnectRequested/);

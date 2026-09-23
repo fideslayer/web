@@ -23,11 +23,13 @@
 .workspace-systems-kicker {
   color: var(--fl-color-text-muted);
   flex: 0 0 auto;
-  font-size: var(--fl-typography-size-1);
+  font-size: var(--fl-typography-font-size-caption);
 }
 
 .workspace-systems-identity {
   color: var(--fl-color-text-muted);
+  font-size: var(--fl-typography-font-size-body-xs);
+  line-height: var(--fl-typography-line-height-compact);
   flex: 1 1 auto;
   min-width: 0;
 }
@@ -36,7 +38,7 @@
    chain on the native select, so the accent is guaranteed to render when selected. */
 .workspace-systems-selector--selected {
   border-radius: var(--mantine-radius-default);
-  box-shadow: inset 0 0 0 var(--mantine-border-width-thin)
+  box-shadow: inset 0 0 0 var(--fl-stroke-width-default)
     var(--fl-color-action-primary-default);
 }
 

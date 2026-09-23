@@ -47,9 +47,10 @@ describe.each([390, 1000])(
     test.each(["light", "dark"] as const)("%s scheme", async (scheme) => {
       await page.viewport(width, 700);
       mount(scheme);
-      const wrapper = container?.querySelector(
+      const wrapper = container?.querySelector<HTMLElement>(
         ".workspace-systems-selector",
-      ) as HTMLElement;
+      );
+      if (!wrapper) throw new Error("Missing system selector wrapper");
       expect(getComputedStyle(wrapper).boxShadow).toBe("none");
       selectFirstSystem();
       expect(getComputedStyle(wrapper).boxShadow).not.toBe("none");
