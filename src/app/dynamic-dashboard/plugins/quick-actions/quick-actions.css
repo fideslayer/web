@@ -9,7 +9,7 @@
 
 .dashboard-quick-action {
   justify-content: flex-start;
-  min-height: 3rem;
+  min-height: var(--fl-component-control-height-2xl);
   white-space: normal;
   text-align: start;
 }

@@ -30,15 +30,14 @@ function mount(colorScheme: "light" | "dark", locale: "en" | "he" = "en") {
   });
 }
 
-function selectFirstSystem() {
+async function selectFirstSystem() {
   const select = container?.querySelector(".workspace-systems-selector select");
   if (!(select instanceof HTMLSelectElement))
     throw new Error("Missing system selector");
-  act(() => {
-    select.value = "fixture-orders";
-    select.dispatchEvent(new Event("change", { bubbles: true }));
-  });
-  return select;
+  await page
+    .getByRole("combobox", { name: "Systems in this workspace", exact: true })
+    .selectOptions("fixture-orders");
+  return container?.querySelector(".workspace-systems-selector");
 }
 
 describe.each([390, 1000])(
@@ -47,12 +46,19 @@ describe.each([390, 1000])(
     test.each(["light", "dark"] as const)("%s scheme", async (scheme) => {
       await page.viewport(width, 700);
       mount(scheme);
-      const wrapper = container?.querySelector(
-        ".workspace-systems-selector",
-      ) as HTMLElement;
+      const wrapper = container?.querySelector(".workspace-systems-selector");
+      if (!(wrapper instanceof HTMLElement))
+        throw new Error("Missing system selector wrapper");
       expect(getComputedStyle(wrapper).boxShadow).toBe("none");
-      selectFirstSystem();
-      expect(getComputedStyle(wrapper).boxShadow).not.toBe("none");
+      const selected = await selectFirstSystem();
+      if (!(selected instanceof HTMLElement))
+        throw new Error("Missing selected system wrapper");
+      await expect
+        .poll(() =>
+          selected.classList.contains("workspace-systems-selector--selected"),
+        )
+        .toBe(true);
+      expect(getComputedStyle(selected).boxShadow).not.toBe("none");
     });
   },
 );
@@ -65,7 +71,7 @@ test("header renders the full context cue and the workspace identity on one row 
   expect(kicker?.textContent).toBe("Context");
   expect(identity?.textContent).toBe("Fixture · Commerce");
   const select = container?.querySelector(".workspace-systems-selector select");
-  const frame = container?.querySelector(".spg-plugin");
+  const frame = select?.closest(".spg-plugin");
   expect(select).not.toBeNull();
   expect(frame).not.toBeNull();
   if (select && frame) {
