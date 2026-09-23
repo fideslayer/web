@@ -10,14 +10,22 @@ projection before it reaches `spatial-plugin-grid` **0.1.0**.
     "version": 1,
     "blocks": [
       { "id": "clock-1", "type": "clock", "home": "11", "timeZone": "UTC" },
-      { "id": "workspace-systems-1", "type": "workspace-systems", "home": "12" }
+      {
+        "id": "workspace-systems-1",
+        "type": "workspace-systems",
+        "home": "12"
+      },
+      { "id": "quick-actions-1", "type": "quick-actions", "home": "13" }
     ]
   },
   "writeApproval": {}
 }
 ```
 
-- Block types: `clock` (optional `timeZone`) and `workspace-systems` (no settings).
+- Block types: `clock` (optional `timeZone`), `workspace-systems` (no settings),
+  and `quick-actions` (no settings). Quick actions provides four callback-backed
+  controls: create flow, run system, review reports, and inspect runs. Its factory
+  is exported from `plugins/index.ts` so consumers can register their own action handler.
 - Homes: `11`, `12`, `13`, `14`, `21`, `22`, `23`, `24`, `31`, `34`.
 - IDs and homes must be unique. IDs must be nonempty, have no surrounding
   whitespace, be at most 100 characters, and cannot be inherited Object property names (the published

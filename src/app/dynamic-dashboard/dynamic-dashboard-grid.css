@@ -1,5 +1,6 @@
 @import "./dashboard-agent.css";
 @import "./plugins/clock/dashboard-clock.css";
+@import "./plugins/quick-actions/quick-actions.css";
 
 .dynamic-dashboard-grid.spg-root {
   --spg-canvas: var(--fl-color-bg-default);

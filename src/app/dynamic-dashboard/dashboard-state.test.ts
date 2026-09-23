@@ -2,6 +2,11 @@ import { describe, expect, test } from "vitest";
 import { readDashboard } from "./dashboard-state";
 
 const clock = { id: "clock-1", type: "clock", home: "11" };
+const quickActions = {
+  id: "quick-actions-1",
+  type: "quick-actions",
+  home: "12",
+};
 const state = (blocks: unknown[]) => ({ dashboard: { version: 1, blocks } });
 describe("dashboard checkpoint boundary", () => {
   test("absent layout is empty and sibling state is untouched", () => {
@@ -39,4 +44,7 @@ describe("dashboard checkpoint boundary", () => {
       ]);
     },
   );
+  test("accepts the stateless quick-actions plugin", () => {
+    expect(readDashboard(state([quickActions]))).toEqual([quickActions]);
+  });
 });

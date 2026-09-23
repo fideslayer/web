@@ -1,0 +1,20 @@
+/* Four equally weighted controls remain visible without horizontal scrolling. */
+.dashboard-quick-actions {
+  min-width: 0;
+}
+
+.dashboard-quick-actions-description {
+  color: var(--fl-color-text-muted);
+}
+
+.dashboard-quick-action {
+  justify-content: flex-start;
+  min-height: 3rem;
+  white-space: normal;
+  text-align: start;
+}
+
+.dashboard-quick-action .mantine-Button-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

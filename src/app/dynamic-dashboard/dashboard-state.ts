@@ -37,9 +37,13 @@ const clockBlockSchema = z
 const workspaceSystemsBlockSchema = z
   .object({ ...blockBase, type: z.literal("workspace-systems") })
   .strict();
+const quickActionsBlockSchema = z
+  .object({ ...blockBase, type: z.literal("quick-actions") })
+  .strict();
 const blockSchema = z.discriminatedUnion("type", [
   clockBlockSchema,
   workspaceSystemsBlockSchema,
+  quickActionsBlockSchema,
 ]);
 const dashboardSchema = z
   .object({
@@ -59,6 +63,9 @@ export type DashboardBlock = z.infer<typeof blockSchema>;
 export type ClockDashboardBlock = z.infer<typeof clockBlockSchema>;
 export type WorkspaceSystemsDashboardBlock = z.infer<
   typeof workspaceSystemsBlockSchema
+>;
+export type QuickActionsDashboardBlock = z.infer<
+  typeof quickActionsBlockSchema
 >;
 export function readDashboard(state: unknown): DashboardBlock[] {
   const parsed = publicStateSchema.safeParse(state);
