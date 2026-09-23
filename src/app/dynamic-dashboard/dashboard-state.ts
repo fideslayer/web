@@ -61,27 +61,32 @@ const dashboardPresentationSchema = z
   })
   .strict()
   .nullable();
-// Parse only this projection. Never replace agent.state: writeApproval and other
-// checkpoint siblings are owned by their respective runtime integrations.
-const publicStateSchema = z.object({
-  dashboard: dashboardSchema.optional(),
-  dashboardPresentation: dashboardPresentationSchema.optional(),
-});
 export type DashboardBlock = z.infer<typeof blockSchema>;
 export type ClockDashboardBlock = z.infer<typeof clockBlockSchema>;
 export type WorkspaceSystemsDashboardBlock = z.infer<
   typeof workspaceSystemsBlockSchema
 >;
 export type DashboardPresentation = z.infer<typeof dashboardPresentationSchema>;
+// Never replace agent.state: writeApproval and other checkpoint siblings are
+// owned by their respective runtime integrations.
+const stateFieldSchema = z.object({}).passthrough().catch({});
+function readField(state: unknown, field: string): unknown {
+  return stateFieldSchema.parse(state)[field];
+}
+// Parses dashboard and dashboardPresentation independently: a malformed
+// presentation must never blank out an otherwise-valid dashboard, and vice
+// versa - they are unmounted/mounted by unrelated host surfaces.
 export function readDashboard(state: unknown): DashboardBlock[] {
-  const parsed = publicStateSchema.safeParse(state);
-  return parsed.success ? (parsed.data.dashboard?.blocks ?? []) : [];
+  const parsed = dashboardSchema.safeParse(readField(state, "dashboard"));
+  return parsed.success ? parsed.data.blocks : [];
 }
 // Absent and null both mean "no active presentation" - runtime omits the
 // field when idle, and explicitly nulls it on dismiss.
 export function readDashboardPresentation(
   state: unknown,
 ): DashboardPresentation {
-  const parsed = publicStateSchema.safeParse(state);
-  return parsed.success ? (parsed.data.dashboardPresentation ?? null) : null;
+  const raw = readField(state, "dashboardPresentation");
+  if (raw === undefined) return null;
+  const parsed = dashboardPresentationSchema.safeParse(raw);
+  return parsed.success ? parsed.data : null;
 }

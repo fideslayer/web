@@ -71,10 +71,22 @@ describe("dashboardPresentation checkpoint boundary", () => {
     { ...presentation, id: "" },
     { ...presentation, workspaceId: "" },
     { ...presentation, unexpected: true },
-  ])("rejects invalid presentation atomically: %j", (invalid) => {
+  ])("rejects invalid presentation: %j", (invalid) => {
     expect(
       readDashboardPresentation({ dashboardPresentation: invalid }),
     ).toBeNull();
-    expect(readDashboard({ dashboardPresentation: invalid })).toEqual([]);
+  });
+  test("invalid presentation does not blank a valid dashboard", () => {
+    const input = { ...state([clock]), dashboardPresentation: { bad: true } };
+    expect(readDashboard(input)).toEqual([clock]);
+    expect(readDashboardPresentation(input)).toBeNull();
+  });
+  test("invalid dashboard does not block a valid presentation", () => {
+    const input = {
+      dashboard: { version: 2, blocks: [] },
+      dashboardPresentation: presentation,
+    };
+    expect(readDashboard(input)).toEqual([]);
+    expect(readDashboardPresentation(input)).toEqual(presentation);
   });
 });
