@@ -1,8 +1,14 @@
 import { describe, expect, test } from "vitest";
-import { readDashboard } from "./dashboard-state";
+import { readDashboard, readDashboardPresentation } from "./dashboard-state";
 
 const clock = { id: "clock-1", type: "clock", home: "11" };
 const state = (blocks: unknown[]) => ({ dashboard: { version: 1, blocks } });
+const presentation = {
+  version: 1,
+  id: "pres-1",
+  type: "systems-picker",
+  workspaceId: "ws-1",
+};
 describe("dashboard checkpoint boundary", () => {
   test("absent layout is empty and sibling state is untouched", () => {
     expect(readDashboard({})).toEqual([]);
@@ -39,4 +45,36 @@ describe("dashboard checkpoint boundary", () => {
       ]);
     },
   );
+});
+
+describe("dashboardPresentation checkpoint boundary", () => {
+  test("absent presentation reads as null and sibling state is untouched", () => {
+    expect(readDashboardPresentation({})).toBeNull();
+    const input = { ...state([clock]), writeApproval: { grants: ["keep"] } };
+    const before = structuredClone(input);
+    expect(readDashboardPresentation(input)).toBeNull();
+    expect(input).toEqual(before);
+  });
+  test("explicit null reads as null", () => {
+    expect(
+      readDashboardPresentation({ dashboardPresentation: null }),
+    ).toBeNull();
+  });
+  test("valid presentation round-trips", () => {
+    expect(
+      readDashboardPresentation({ dashboardPresentation: presentation }),
+    ).toEqual(presentation);
+  });
+  test.each([
+    { ...presentation, version: 2 },
+    { ...presentation, type: "unknown" },
+    { ...presentation, id: "" },
+    { ...presentation, workspaceId: "" },
+    { ...presentation, unexpected: true },
+  ])("rejects invalid presentation atomically: %j", (invalid) => {
+    expect(
+      readDashboardPresentation({ dashboardPresentation: invalid }),
+    ).toBeNull();
+    expect(readDashboard({ dashboardPresentation: invalid })).toEqual([]);
+  });
 });

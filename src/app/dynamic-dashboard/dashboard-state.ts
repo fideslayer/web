@@ -52,15 +52,36 @@ const dashboardSchema = z
       new Set(blocks.map(({ id }) => id)).size === blocks.length &&
       new Set(blocks.map(({ home }) => home)).size === blocks.length,
   );
+const dashboardPresentationSchema = z
+  .object({
+    version: z.literal(1),
+    id: z.string().min(1).max(100),
+    type: z.literal("systems-picker"),
+    workspaceId: z.string().min(1).max(200),
+  })
+  .strict()
+  .nullable();
 // Parse only this projection. Never replace agent.state: writeApproval and other
 // checkpoint siblings are owned by their respective runtime integrations.
-const publicStateSchema = z.object({ dashboard: dashboardSchema.optional() });
+const publicStateSchema = z.object({
+  dashboard: dashboardSchema.optional(),
+  dashboardPresentation: dashboardPresentationSchema.optional(),
+});
 export type DashboardBlock = z.infer<typeof blockSchema>;
 export type ClockDashboardBlock = z.infer<typeof clockBlockSchema>;
 export type WorkspaceSystemsDashboardBlock = z.infer<
   typeof workspaceSystemsBlockSchema
 >;
+export type DashboardPresentation = z.infer<typeof dashboardPresentationSchema>;
 export function readDashboard(state: unknown): DashboardBlock[] {
   const parsed = publicStateSchema.safeParse(state);
   return parsed.success ? (parsed.data.dashboard?.blocks ?? []) : [];
+}
+// Absent and null both mean "no active presentation" - runtime omits the
+// field when idle, and explicitly nulls it on dismiss.
+export function readDashboardPresentation(
+  state: unknown,
+): DashboardPresentation {
+  const parsed = publicStateSchema.safeParse(state);
+  return parsed.success ? (parsed.data.dashboardPresentation ?? null) : null;
 }
