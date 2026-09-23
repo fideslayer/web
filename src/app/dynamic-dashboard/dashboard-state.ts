@@ -52,7 +52,7 @@ const dashboardSchema = z
       new Set(blocks.map(({ id }) => id)).size === blocks.length &&
       new Set(blocks.map(({ home }) => home)).size === blocks.length,
   );
-const dashboardPresentationSchema = z
+export const dashboardPresentationSchema = z
   .object({
     version: z.literal(1),
     id: z.string().min(1).max(100),

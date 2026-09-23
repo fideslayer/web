@@ -63,7 +63,7 @@ test.each([1440, 390])(
       expect(stage.getBoundingClientRect().right).toBeLessThanOrEqual(width);
     }
     await page.getByRole("button", { name: "Expand ↗", exact: true }).click();
-    await expect.poll(() => stage.dataset.expanded).toBe("true");
+    await expect.poll(() => stage.dataset.state).toBe("expanded");
     expect(stage.getBoundingClientRect().top).toBe(
       cell("22").getBoundingClientRect().top,
     );

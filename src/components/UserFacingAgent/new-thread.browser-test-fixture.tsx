@@ -1,3 +1,5 @@
+import "@mantine/core/styles.css";
+import "../../styles.css";
 import { HttpAgent } from "@ag-ui/client";
 import {
   CopilotChatConfigurationProvider,
@@ -25,7 +27,6 @@ afterEach(() => {
   container?.remove();
   vi.unstubAllGlobals();
 });
-
 export function renderAgent(surface = "sidebar", probe?: ReactNode) {
   window.history.replaceState(
     {},
@@ -75,7 +76,6 @@ export function renderAgent(surface = "sidebar", probe?: ReactNode) {
   );
   return agent;
 }
-
 export function createRuntimeFixture(outcome?: object) {
   const requests: {
     threadId: string;

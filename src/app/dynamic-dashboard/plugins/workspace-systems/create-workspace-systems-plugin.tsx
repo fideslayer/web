@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { sizesFor, type PluginDefinition } from "spatial-plugin-grid";
+import { sizesFor, type GroupedPluginDefinition } from "spatial-plugin-grid";
 import type { useTranslation } from "../../../../i18n";
 import type { WorkspaceSystemsDashboardBlock } from "../../dashboard-state";
 import { WorkspaceSystems } from "./WorkspaceSystems";
@@ -7,7 +7,7 @@ import { WorkspaceSystems } from "./WorkspaceSystems";
 export function createWorkspaceSystemsPlugin(
   block: WorkspaceSystemsDashboardBlock,
   t: ReturnType<typeof useTranslation>["t"],
-): PluginDefinition {
+): GroupedPluginDefinition {
   return {
     id: block.id,
     title: t("app.dashboard.workspaceSystems"),
