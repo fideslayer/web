@@ -20,6 +20,10 @@
   box-shadow: none;
 }
 
+.dynamic-dashboard-grid .dashboard-agent-scroll-guard {
+  display: flex;
+}
+
 .dynamic-dashboard-grid .user-facing-agent-identity {
   display: none;
 }
@@ -33,6 +37,7 @@
   width: 100%;
 }
 
+.dynamic-dashboard-grid .dashboard-agent-scroll-guard,
 .dynamic-dashboard-grid .agent-screenshot-fixture {
   flex: 1;
   min-height: 0;

@@ -10,6 +10,7 @@ import { createClockPlugin } from "./plugins/clock/create-clock-plugin";
 import { createWorkspaceSystemsPlugin } from "./plugins/workspace-systems/create-workspace-systems-plugin";
 import { useDashboardViewport } from "./use-dashboard-viewport";
 import type { DashboardBlock } from "./dashboard-state";
+import { DashboardAgentScrollGuard } from "./dashboard-agent-scroll-guard";
 
 export function DynamicDashboardGrid({
   children,
@@ -44,10 +45,17 @@ export function DynamicDashboardGrid({
         plugins={plugins}
         // The agent owns its transcript and anchored input. The composer slot is
         // outside the legacy faded log, so it never nests or dims the real chat.
+        // The guard stops downward gestures inside the real transcript from
+        // reaching the stage's own collapse check, which otherwise watches the
+        // hidden, empty legacy log instead of the SDK's actual scroll bottom.
         mainStage={{
           title: t("app.layout.dynamicDashboard"),
           transcript: [],
-          composer: children,
+          composer: (context): ReactNode => (
+            <DashboardAgentScrollGuard context={context}>
+              {children}
+            </DashboardAgentScrollGuard>
+          ),
         }}
       />
     </section>
