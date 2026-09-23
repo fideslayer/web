@@ -73,6 +73,15 @@ export const routes = [
     spatialPinned: true,
   },
   {
+    path: "/dynamic-dashboard?dashboardFixture=systems-picker",
+    output: "app/dynamic-dashboard/screenshots/systems-picker.png",
+  },
+  {
+    path: "/dynamic-dashboard?dashboardFixture=systems-picker",
+    output: "app/dynamic-dashboard/screenshots/systems-picker.png",
+    viewport: "mobile",
+  },
+  {
     path: "/dynamic-dashboard?dashboardFixture=clock",
     output: "app/dynamic-dashboard/screenshots/clock-fixture.png",
   },
