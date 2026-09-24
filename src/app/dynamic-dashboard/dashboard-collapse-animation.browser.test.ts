@@ -14,15 +14,15 @@ for (const interrupt of [false, true]) {
     stage.style.gridRow = "2 / 4";
     stage.style.height = `${String(stage.clientHeight)}px`;
     const mutation = new MutationObserver(() => {
-      if (stage.dataset.expanded === "false") stage.style.height = "320px";
+      if (stage.dataset.state === "collapsed") stage.style.height = "320px";
     });
     mutation.observe(stage, {
       attributes: true,
-      attributeFilter: ["data-expanded"],
+      attributeFilter: ["data-state"],
     });
     const samples: number[] = [];
     const resize = new ResizeObserver(() => {
-      if (stage.dataset.expanded === "false")
+      if (stage.dataset.state === "collapsed")
         samples.push(remaining(transcript));
     });
     resize.observe(transcript);
