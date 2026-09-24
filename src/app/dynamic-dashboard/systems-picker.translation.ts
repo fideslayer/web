@@ -5,6 +5,8 @@ const english = {
   "app.dashboard.picker.next": "Next systems",
   "app.dashboard.picker.close": "Return to dashboard",
   "app.dashboard.picker.page": "Page {page} of {pages}",
+  "app.dashboard.picker.heading": "Choose a system",
+  "app.dashboard.picker.helper": "Pick a system to continue the conversation.",
   "app.dashboard.picker.error":
     "The dashboard change could not be saved. Please try again.",
   "app.dashboard.picker.busy":
@@ -19,6 +21,9 @@ export const SYSTEMS_PICKER_TRANSLATIONS = {
     "app.dashboard.picker.next": "Sistemas siguientes",
     "app.dashboard.picker.close": "Volver al panel",
     "app.dashboard.picker.page": "Página {page} de {pages}",
+    "app.dashboard.picker.heading": "Elige un sistema",
+    "app.dashboard.picker.helper":
+      "Elige un sistema para continuar la conversación.",
     "app.dashboard.picker.error":
       "No se pudo guardar el cambio del panel. Inténtalo de nuevo.",
     "app.dashboard.picker.busy":
@@ -30,6 +35,8 @@ export const SYSTEMS_PICKER_TRANSLATIONS = {
     "app.dashboard.picker.next": "המערכות הבאות",
     "app.dashboard.picker.close": "חזרה ללוח הבקרה",
     "app.dashboard.picker.page": "עמוד {page} מתוך {pages}",
+    "app.dashboard.picker.heading": "בחירת מערכת",
+    "app.dashboard.picker.helper": "יש לבחור מערכת כדי להמשיך בשיחה.",
     "app.dashboard.picker.error":
       "לא ניתן לשמור את השינוי בלוח הבקרה. יש לנסות שוב.",
     "app.dashboard.picker.busy":
@@ -41,6 +48,8 @@ export const SYSTEMS_PICKER_TRANSLATIONS = {
     "app.dashboard.picker.next": "अगले सिस्टम",
     "app.dashboard.picker.close": "डैशबोर्ड पर वापस जाएँ",
     "app.dashboard.picker.page": "पृष्ठ {page} / {pages}",
+    "app.dashboard.picker.heading": "सिस्टम चुनें",
+    "app.dashboard.picker.helper": "बातचीत जारी रखने के लिए एक सिस्टम चुनें।",
     "app.dashboard.picker.error":
       "डैशबोर्ड का बदलाव सहेजा नहीं जा सका। फिर से कोशिश करें।",
     "app.dashboard.picker.busy":

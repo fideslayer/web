@@ -1,4 +1,4 @@
-import { Alert, Button, Group, Text } from "@mantine/core";
+import { Alert, Button, Group, Stack, Text } from "@mantine/core";
 import { useTranslation } from "../../i18n";
 export function SystemsContextBar({
   name,
@@ -26,6 +26,16 @@ export function SystemsContextBar({
   const { t } = useTranslation();
   return (
     <div className="systems-context-bar">
+      {open && (
+        <Stack gap={2} mb="xs">
+          <Text size="sm" className="systems-context-bar-heading">
+            {t("app.dashboard.picker.heading")}
+          </Text>
+          <Text size="xs" className="systems-context-bar-helper">
+            {t("app.dashboard.picker.helper")}
+          </Text>
+        </Stack>
+      )}
       <Group justify="space-between" gap="xs" wrap="nowrap">
         <Text
           size="sm"
