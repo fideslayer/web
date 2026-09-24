@@ -1,4 +1,5 @@
 import type { StageRenderContext } from "spatial-plugin-grid";
+import { createDashboardBottomAnchor } from "./create-dashboard-bottom-anchor";
 
 function transcriptViewport(stage: HTMLElement) {
   let node = stage.querySelector<HTMLElement>(
@@ -20,6 +21,7 @@ export function createDashboardScrollIntent(
   stage: HTMLElement,
   state: () => StageRenderContext,
 ) {
+  const anchor = createDashboardBottomAnchor(stage, state);
   let pending: {
     node: HTMLElement;
     top: number;
@@ -50,7 +52,7 @@ export function createDashboardScrollIntent(
     )
       return;
     if (atBottom(node)) {
-      state().setExpanded(false);
+      anchor.collapse(node);
       return;
     }
     const content = stage.querySelector(
@@ -88,15 +90,20 @@ export function createDashboardScrollIntent(
     pending.top = node.scrollTop;
     if (atBottom(node)) {
       clear();
-      state().setExpanded(false);
+      anchor.collapse(node);
     } else refresh();
   };
   return {
-    clear,
+    clear: () => {
+      clear();
+      anchor.clear();
+    },
+    invalidate: clear,
     downward,
     scroll,
     dispose: () => {
       clear();
+      anchor.clear();
       mutation.disconnect();
     },
   };
