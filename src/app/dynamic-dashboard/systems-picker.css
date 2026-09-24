@@ -1,6 +1,7 @@
 .systems-dashboard {
   display: flex;
   flex-direction: column;
+  gap: var(--fl-layout-space-1);
   height: calc(100dvh - 9rem);
   min-height: 32rem;
 }
@@ -21,13 +22,9 @@
   }
 }
 
-.systems-dashboard .dynamic-dashboard-grid .spg-grid {
-  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) minmax(19rem, 1.5fr) !important;
-}
-
 .systems-context-bar {
   flex-shrink: 0;
-  padding-block: var(--mantine-spacing-xs);
+  padding-block: 0;
 }
 
 .dynamic-dashboard-grid .spg-overlay .spg-action-block {
