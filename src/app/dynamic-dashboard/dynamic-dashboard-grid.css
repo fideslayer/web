@@ -1,4 +1,5 @@
 @import "./dashboard-agent.css";
+@import "./systems-picker.css";
 @import "./plugins/clock/dashboard-clock.css";
 
 .dynamic-dashboard-grid.spg-root {
@@ -50,10 +51,12 @@
 }
 
 .dynamic-dashboard-grid .spg-grid {
-  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) minmax(20rem, 1.5fr);
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) minmax(20rem, 1.5fr) !important;
 }
 
-.dynamic-dashboard-grid .spg-stage[data-expanded="true"] {
-  grid-row: 2 / 4;
-  height: 100%;
+.dashboard-viewport:not([data-takeover="true"])
+  .dynamic-dashboard-grid
+  .spg-stage[data-state="expanded"] {
+  grid-row: 2 / 4 !important;
+  height: 100% !important;
 }

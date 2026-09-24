@@ -19,6 +19,13 @@ vi.mock("../hooks", () => ({
 vi.mock("./use-selected-system", async (original) => ({
   ...(await original<object>()),
   useSelectedSystemContext: () => {},
+  useCurrentWorkspaceContext: () => {},
+  useSelectedSystem: () => ({
+    workspaceId: null,
+    systems: [],
+    selected: null,
+    query: { isSuccess: true, isError: false, refetch: vi.fn() },
+  }),
 }));
 vi.mock("../../components/UserFacingAgent/UserFacingAgent", () => ({
   UserFacingAgent: () => <div data-testid="runtime-agent" />,

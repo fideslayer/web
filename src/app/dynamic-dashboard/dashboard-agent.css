@@ -1,6 +1,6 @@
 /* Compact mode prioritizes conversation over optional suggestions. */
 .dynamic-dashboard-grid
-  .spg-stage[data-expanded="false"]
+  .spg-stage[data-state="collapsed"]
   .user-facing-agent-suggestions {
   display: none;
 }

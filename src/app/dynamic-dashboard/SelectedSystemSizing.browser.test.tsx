@@ -16,8 +16,9 @@ test.each([1000, 390])(
       exact: true,
     });
     await panel
-      .getByRole("combobox", { name: /Workspace systems size/ })
-      .selectOptions("1x2");
+      .getByRole("button", { name: /Expand Workspace systems .* to 1x2/ })
+      .click();
+    await expect.element(panel).toHaveAttribute("data-state", "1x2");
     await page.getByRole("button", { name: /Use Alpha/ }).click();
     await expect
       .element(page.getByRole("button", { name: /Use Alpha/ }))

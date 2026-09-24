@@ -68,6 +68,12 @@ export function setup(
       ?.context?.find(
         ({ description }) => description === "fideslayer.selected_system",
       )?.value;
+  const currentWorkspace = () =>
+    bodies
+      .at(-1)
+      ?.context?.find(
+        ({ description }) => description === "fideslayer.current_workspace",
+      )?.value;
   const send = async (text: string) => {
     const before = runtime.requests.length;
     await page.getByTestId("copilot-chat-textarea").fill(text);
@@ -80,5 +86,5 @@ export function setup(
     blocks: object[] = [{ id: "ws-1", type: "workspace-systems", home: "11" }],
   ) =>
     runtime.snapshot({ dashboard: { version: 1, blocks }, writeApproval: {} });
-  return { agent, runtime, selection, send, block };
+  return { agent, runtime, selection, currentWorkspace, send, block };
 }

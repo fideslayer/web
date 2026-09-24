@@ -35,9 +35,9 @@ test.each([1440, 390])(
     await page.getByRole("button", { name: "Expand ↗", exact: true }).click();
     await expect
       .poll(() =>
-        document.querySelector(".spg-stage")?.getAttribute("data-expanded"),
+        document.querySelector(".spg-stage")?.getAttribute("data-state"),
       )
-      .toBe("true");
+      .toBe("expanded");
     const lock = document.querySelector<HTMLButtonElement>(".spg-stage-lock");
     if (!lock) throw new Error("Missing pin control");
     lock.click();
@@ -46,16 +46,16 @@ test.each([1440, 390])(
       .element(page.getByRole("button", { name: "Collapse ↙", exact: true }))
       .toHaveAttribute("aria-disabled", "true");
     expect(
-      document.querySelector(".spg-stage")?.getAttribute("data-expanded"),
-    ).toBe("true");
+      document.querySelector(".spg-stage")?.getAttribute("data-state"),
+    ).toBe("expanded");
     lock.click();
     await expect.poll(() => lock.getAttribute("aria-pressed")).toBe("false");
     await page.getByRole("button", { name: "Collapse ↙", exact: true }).click();
     await expect
       .poll(() =>
-        document.querySelector(".spg-stage")?.getAttribute("data-expanded"),
+        document.querySelector(".spg-stage")?.getAttribute("data-state"),
       )
-      .toBe("false");
+      .toBe("collapsed");
     expect(draft.element()).toBe(original);
     await expect.element(draft).toHaveValue("Keep my draft");
     expect(document.querySelector(".spg-root")?.getAttribute("dir")).toBe(

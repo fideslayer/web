@@ -100,11 +100,12 @@ async function expandFixture({
   canvasElement: HTMLElement;
 }) {
   selectFixture({ canvasElement });
-  const size = canvasElement.querySelector(".spg-plugin-header select");
-  if (!(size instanceof HTMLSelectElement))
-    throw new Error("Missing size control");
-  size.value = "1x2";
-  size.dispatchEvent(new Event("change", { bubbles: true }));
+  const expand = canvasElement.querySelector(
+    '.spg-edge-control[aria-label$="to 1x2"]',
+  );
+  if (!(expand instanceof HTMLButtonElement))
+    throw new Error("Missing vertical expansion control");
+  expand.click();
 }
 export const CompactUnselected: Story = {};
 export const CompactSelected: Story = { play: selectFixture };

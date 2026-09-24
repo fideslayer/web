@@ -1,3 +1,8 @@
+/* Fixed-size plugins need no space reserved for absent edge controls. */
+.dynamic-dashboard-grid .spg-directional-panel:not(:has(.spg-edge-control)) {
+  padding: 0;
+}
+
 /* Clock blocks have one permitted size; do not expose a no-op size picker. */
 .dynamic-dashboard-grid .spg-plugin-header label {
   display: none;

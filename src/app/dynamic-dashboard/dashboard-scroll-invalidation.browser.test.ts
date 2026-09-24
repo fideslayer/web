@@ -15,7 +15,7 @@ test("short non-overflowing SDK history is already at bottom and may collapse", 
   });
   await userEvent.wheel(transcript, { delta: { y: 30 } });
   await vi.waitFor(() => {
-    expect(stage.dataset.expanded).toBe("false");
+    expect(stage.dataset.state).toBe("collapsed");
   });
 });
 
@@ -36,7 +36,7 @@ test("streaming content and resize invalidate downward intent before programmati
   await vi.waitFor(() => {
     expect(remaining(transcript)).toBe(0);
   });
-  expect(stage.dataset.expanded).toBe("true");
+  expect(stage.dataset.state).toBe("expanded");
   await userEvent.wheel(transcript, { delta: { y: -100000 } });
   await vi.waitFor(() => {
     expect(transcript.scrollTop).toBe(0);
@@ -49,7 +49,7 @@ test("streaming content and resize invalidate downward intent before programmati
   await vi.waitFor(() => {
     expect(remaining(transcript)).toBe(0);
   });
-  expect(stage.dataset.expanded).toBe("true");
+  expect(stage.dataset.state).toBe("expanded");
 });
 
 test("touch direction uses actual transcript bottom and zoom wheels do not collapse", async () => {
@@ -64,16 +64,16 @@ test("touch direction uses actual transcript bottom and zoom wheels do not colla
   };
   touch("touchstart", 200);
   touch("touchmove", 160);
-  expect(stage.dataset.expanded).toBe("true");
+  expect(stage.dataset.state).toBe("expanded");
   transcript.dispatchEvent(new TouchEvent("touchcancel", { bubbles: true }));
   transcript.scrollTop = transcript.scrollHeight;
   transcript.dispatchEvent(
     new WheelEvent("wheel", { bubbles: true, deltaY: 50, ctrlKey: true }),
   );
-  expect(stage.dataset.expanded).toBe("true");
+  expect(stage.dataset.state).toBe("expanded");
   touch("touchstart", 200);
   touch("touchmove", 160);
   await vi.waitFor(() => {
-    expect(stage.dataset.expanded).toBe("false");
+    expect(stage.dataset.state).toBe("collapsed");
   });
 });

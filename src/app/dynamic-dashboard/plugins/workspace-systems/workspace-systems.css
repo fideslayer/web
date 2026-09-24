@@ -1,9 +1,23 @@
-/* The clock's shared grid styling hides size controls; this plugin supports expansion. */
+/* Reserve only occupied directional edges. The top/bottom band without a
+   control must remain available to the compact selector on short grid rows. */
+.dynamic-dashboard-grid
+  .spg-directional-panel:has(.workspace-systems-panel):not(
+    :has(.spg-edge-control[data-edge^="top"])
+  ) {
+  padding-top: 0;
+}
+
+.dynamic-dashboard-grid
+  .spg-directional-panel:has(.workspace-systems-panel):not(
+    :has(.spg-edge-control[data-edge^="bottom"])
+  ) {
+  padding-bottom: 0;
+}
+
 .dynamic-dashboard-grid
   .spg-plugin:has(.workspace-systems-panel)
-  .spg-plugin-header
-  label {
-  display: flex;
+  .spg-plugin-body {
+  padding: 0;
 }
 
 /* Grid cells may be shorter than the list; retain native pointer/keyboard scrolling. */

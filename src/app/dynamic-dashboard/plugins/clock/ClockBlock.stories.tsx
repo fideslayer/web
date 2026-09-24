@@ -24,3 +24,6 @@ type Story = StoryObj<typeof meta>;
 
 export const Utc: Story = { args: { timeZone: "UTC" } };
 export const NewYork: Story = { args: { timeZone: "America/New_York" } };
+export const LongTimezone: Story = {
+  args: { timeZone: "America/Argentina/Buenos_Aires" },
+};
