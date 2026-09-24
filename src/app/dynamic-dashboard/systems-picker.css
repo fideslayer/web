@@ -21,7 +21,7 @@
   }
 }
 
-.systems-dashboard .spg-grid {
+.systems-dashboard .dynamic-dashboard-grid .spg-grid {
   grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) minmax(16rem, 1.5fr) !important;
 }
 
