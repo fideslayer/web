@@ -83,6 +83,7 @@ export function AgentDashboardGrid({ children }: { children: ReactNode }) {
         blocks={isReady ? readDashboard(agent.state) : []}
         takeover={{
           open: Boolean(id),
+          focus: "preserve",
           regions,
           onOpenChange: (open) => {
             if (!open) void picker.close();

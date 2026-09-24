@@ -15,6 +15,17 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const Granted: Story = {};
+export const DashboardCompact: Story = {
+  decorators: [
+    (Story) => (
+      <div className="dynamic-dashboard-grid">
+        <div className="spg-stage">
+          <Story />
+        </div>
+      </div>
+    ),
+  ],
+};
 export const Empty: Story = { args: { tools: [] } };
 export const Revoking: Story = { args: { pending: true } };
 export const RevokeFailed: Story = { args: { error: true } };

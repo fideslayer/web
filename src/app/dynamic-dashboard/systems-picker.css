@@ -37,3 +37,52 @@
   min-width: 0;
   min-height: 0;
 }
+
+/* Systems picker cells: one clean border on the action itself, no nested
+   card-in-card chrome and no default focus-colored ring on every cell. */
+.dynamic-dashboard-grid .spg-overlay[data-plugin-id^="systems-picker-"] {
+  border: none;
+  border-radius: 0;
+  background: var(--spg-canvas);
+  box-shadow: none;
+}
+
+.dynamic-dashboard-grid
+  .spg-overlay[data-plugin-id^="systems-picker-"]
+  .spg-takeover-region {
+  padding: 0;
+  background: transparent;
+}
+
+.dynamic-dashboard-grid
+  .spg-overlay[data-plugin-id^="systems-picker-"]
+  .spg-action-block {
+  border-radius: var(--fl-layout-radius-md);
+  border-color: var(--fl-color-border-default);
+  background: var(--fl-color-bg-subtle);
+  transition:
+    border-color var(--fl-motion-duration-fast) var(--fl-motion-easing-default),
+    background-color var(--fl-motion-duration-fast)
+      var(--fl-motion-easing-default);
+}
+
+.dynamic-dashboard-grid
+  .spg-overlay[data-plugin-id^="systems-picker-"]
+  .spg-action-block:hover:not(:disabled) {
+  border-color: var(--fl-color-action-primary-default);
+  background: var(--fl-color-bg-hover);
+}
+
+.dynamic-dashboard-grid
+  .spg-overlay[data-plugin-id^="systems-picker-"]
+  .spg-action-block[data-selected="true"] {
+  border-color: var(--fl-color-action-primary-default);
+  background: var(--fl-color-bg-active);
+  box-shadow: none;
+}
+
+.dynamic-dashboard-grid
+  .spg-overlay[data-plugin-id^="systems-picker-"]
+  .spg-action-block-icon {
+  color: var(--fl-color-action-primary-default);
+}

@@ -1,0 +1,54 @@
+.dynamic-dashboard-grid
+  .spg-overlay[data-plugin-id="systems-picker-previous"]
+  .spg-action-block,
+.dynamic-dashboard-grid
+  .spg-overlay[data-plugin-id="systems-picker-next"]
+  .spg-action-block {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: var(--fl-layout-space-1);
+  height: 100%;
+  padding-block: var(--fl-layout-space-1);
+  background: transparent;
+  border-color: transparent;
+  color: var(--fl-color-text-muted);
+}
+
+.dynamic-dashboard-grid
+  .spg-overlay[data-plugin-id="systems-picker-previous"]
+  .spg-action-block:hover:not(:disabled),
+.dynamic-dashboard-grid
+  .spg-overlay[data-plugin-id="systems-picker-next"]
+  .spg-action-block:hover:not(:disabled) {
+  border-color: var(--fl-color-border-default);
+  background: var(--fl-color-bg-subtle);
+  color: var(--fl-color-text-default);
+}
+
+.dynamic-dashboard-grid
+  .spg-overlay[data-plugin-id="systems-picker-previous"]
+  .spg-action-block:disabled,
+.dynamic-dashboard-grid
+  .spg-overlay[data-plugin-id="systems-picker-next"]
+  .spg-action-block:disabled {
+  opacity: 0.35;
+}
+
+.dynamic-dashboard-grid
+  .spg-overlay[data-plugin-id="systems-picker-previous"]
+  .spg-action-block-icon,
+.dynamic-dashboard-grid
+  .spg-overlay[data-plugin-id="systems-picker-next"]
+  .spg-action-block-icon {
+  color: inherit;
+  font-size: inherit;
+}
+
+.systems-context-bar-heading {
+  font-weight: 600;
+}
+
+.systems-context-bar-helper {
+  color: var(--fl-color-text-muted);
+}

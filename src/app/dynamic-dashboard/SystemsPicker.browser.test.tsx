@@ -1,6 +1,7 @@
 import { expect, test, vi } from "vitest";
-import { page } from "vitest/browser";
+import { page, userEvent } from "vitest/browser";
 import { setup } from "./SelectedSystemContext.browser-test-fixture";
+import { pickerFixture } from "./SystemsPicker.browser-test-fixture";
 
 test("systems takeover selects context during a run without remounting chat or creating a message", async () => {
   await page.viewport(1440, 1000);
@@ -50,4 +51,55 @@ test("systems takeover selects context during a run without remounting chat or c
     systemId: "sys-a",
   });
   runtime.finish();
+});
+
+test("native Space selects a system and Escape restores the real SDK stage", async () => {
+  await page.viewport(390, 844);
+  const f = pickerFixture();
+  await f.send("show systems");
+  const composer = page.getByTestId("copilot-chat-textarea");
+  const mounted = composer.element();
+  f.open("picker-space");
+  const system = page.getByRole("button", { name: "System 0", exact: true });
+  await expect.element(system).toBeVisible();
+  system.element().focus();
+  await userEvent.keyboard(" ");
+  await expect.element(system).not.toBeInTheDocument();
+  expect(composer.element()).toBe(mounted);
+  f.runtime.finish();
+  await expect.poll(() => f.agent.isRunning).toBe(false);
+  await page
+    .getByRole("button", { name: "Change system", exact: true })
+    .click();
+  await expect
+    .element(page.getByRole("button", { name: "System 0", exact: true }))
+    .toBeVisible();
+  await composer.click();
+  await userEvent.keyboard("{Escape}");
+  await expect
+    .element(page.getByRole("button", { name: "System 0", exact: true }))
+    .not.toBeInTheDocument();
+});
+
+test("mobile takeover keeps the focused composer in the visible viewport", async () => {
+  await page.viewport(390, 844);
+  const f = pickerFixture();
+  await f.send("show systems");
+  const composer = page.getByTestId("copilot-chat-textarea");
+  await composer.fill("retain my draft");
+  await composer.click();
+  const viewport = document.querySelector<HTMLElement>(".dashboard-viewport");
+  if (!viewport) throw new Error("Missing dashboard viewport");
+  const scrollLeft = viewport.scrollLeft;
+  f.open("focus-picker");
+  await expect
+    .element(page.getByRole("button", { name: "System 0", exact: true }))
+    .toBeVisible();
+  expect(document.activeElement).toBe(composer.element());
+  const input = composer.element().getBoundingClientRect();
+  const view = viewport.getBoundingClientRect();
+  expect(input.left).toBeGreaterThanOrEqual(view.left);
+  expect(input.right).toBeLessThanOrEqual(view.right);
+  expect(input.bottom).toBeLessThanOrEqual(innerHeight);
+  expect(viewport.scrollLeft).toBe(scrollLeft);
 });

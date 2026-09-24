@@ -1,4 +1,5 @@
 import { Alert, Button, Loader, Stack, Text } from "@mantine/core";
+import { Check, ChevronLeft, ChevronRight } from "lucide-react";
 import { ActionBlock, type LayoutTakeoverOptions } from "spatial-plugin-grid";
 import type { useTranslation } from "../../i18n";
 import type { SystemRecord } from "../../systems";
@@ -41,6 +42,11 @@ export function systemsPickerRegions({
             <ActionBlock
               label={system.name}
               selected={system.id === selectedId}
+              icon={
+                system.id === selectedId ? (
+                  <Check size={16} aria-hidden="true" focusable={false} />
+                ) : undefined
+              }
               onActivate={() => onSelect(system.id)}
             />
           ) : null,
@@ -83,6 +89,7 @@ export function systemsPickerRegions({
       render: () => (
         <ActionBlock
           label={t("app.dashboard.picker.previous")}
+          icon={<ChevronLeft size={18} aria-hidden="true" focusable={false} />}
           disabled={page === 0 || status !== "success"}
           onActivate={() => onPage(page - 1)}
         />
@@ -95,6 +102,7 @@ export function systemsPickerRegions({
       render: () => (
         <ActionBlock
           label={t("app.dashboard.picker.next")}
+          icon={<ChevronRight size={18} aria-hidden="true" focusable={false} />}
           disabled={page + 1 >= pages || status !== "success"}
           onActivate={() => onPage(page + 1)}
         />
