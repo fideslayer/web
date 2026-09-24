@@ -26,13 +26,18 @@ export function SystemsContextBar({
   const { t } = useTranslation();
   return (
     <div className="systems-context-bar">
-      <Group justify="space-between" gap="xs">
-        <Text size="sm" role="status">
+      <Group justify="space-between" gap="xs" wrap="nowrap">
+        <Text
+          size="sm"
+          role="status"
+          truncate="end"
+          style={{ flex: 1, minWidth: 0 }}
+        >
           {name
             ? t("app.dashboard.workspaceSystems.selected", { name })
             : t("app.dashboard.workspaceSystems.none")}
         </Text>
-        <Group gap="xs">
+        <Group gap="xs" wrap="nowrap" style={{ flexShrink: 0 }}>
           {open && (
             <Text size="sm">
               {t("app.dashboard.picker.page", {
