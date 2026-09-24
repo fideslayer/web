@@ -80,3 +80,26 @@ test("native Space selects a system and Escape restores the real SDK stage", asy
     .element(page.getByRole("button", { name: "System 0", exact: true }))
     .not.toBeInTheDocument();
 });
+
+test("mobile takeover keeps the focused composer in the visible viewport", async () => {
+  await page.viewport(390, 844);
+  const f = pickerFixture();
+  await f.send("show systems");
+  const composer = page.getByTestId("copilot-chat-textarea");
+  await composer.fill("retain my draft");
+  await composer.click();
+  const viewport = document.querySelector<HTMLElement>(".dashboard-viewport");
+  if (!viewport) throw new Error("Missing dashboard viewport");
+  const scrollLeft = viewport.scrollLeft;
+  f.open("focus-picker");
+  await expect
+    .element(page.getByRole("button", { name: "System 0", exact: true }))
+    .toBeVisible();
+  expect(document.activeElement).toBe(composer.element());
+  const input = composer.element().getBoundingClientRect();
+  const view = viewport.getBoundingClientRect();
+  expect(input.left).toBeGreaterThanOrEqual(view.left);
+  expect(input.right).toBeLessThanOrEqual(view.right);
+  expect(input.bottom).toBeLessThanOrEqual(innerHeight);
+  expect(viewport.scrollLeft).toBe(scrollLeft);
+});
