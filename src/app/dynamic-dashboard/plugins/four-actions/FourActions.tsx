@@ -32,7 +32,8 @@ export function FourActions({
           role: "user",
           content: label,
         });
-        void copilotkit.runAgent({ agent });
+        // Run failures surface in the conversation, which owns run errors.
+        copilotkit.runAgent({ agent }).catch(() => undefined);
       }}
     />
   );

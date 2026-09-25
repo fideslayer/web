@@ -42,7 +42,7 @@ const agentTextSchema = (max: number) =>
     .string()
     .min(1)
     .max(max)
-    .refine((text) => text.trim() === text && text.length > 0);
+    .refine((text) => text.trim() === text);
 const fourActionSchema = z.object({ label: agentTextSchema(40) }).strict();
 const fourActionsBlockSchema = z
   .object({
