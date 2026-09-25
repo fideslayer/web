@@ -72,7 +72,7 @@
     "react-redux": "^9.3.0",
     "react-resizable-panels": "^4.12.2",
     "react-router-dom": "^7.18.2",
-    "spatial-plugin-grid": "0.2.1",
+    "spatial-plugin-grid": "0.3.0",
     "zod": "3.25.76"
   },
   "devDependencies": {

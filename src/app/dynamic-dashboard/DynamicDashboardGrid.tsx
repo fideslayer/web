@@ -11,6 +11,7 @@ import { useTranslation } from "../../i18n";
 import "./dynamic-dashboard-grid.css";
 
 import { createClockPlugin } from "./plugins/clock/create-clock-plugin";
+import { createFourActionsPlugin } from "./plugins/four-actions/create-four-actions-plugin";
 import { createWorkspaceSystemsPlugin } from "./plugins/workspace-systems/create-workspace-systems-plugin";
 import { useDashboardViewport } from "./use-dashboard-viewport";
 import type { DashboardBlock } from "./dashboard-state";
@@ -30,7 +31,9 @@ export function DynamicDashboardGrid({
   const plugins: GroupedPluginDefinition[] = blocks.map((block) =>
     block.type === "clock"
       ? createClockPlugin(block, t)
-      : createWorkspaceSystemsPlugin(block, t),
+      : block.type === "four-actions"
+        ? createFourActionsPlugin(block)
+        : createWorkspaceSystemsPlugin(block, t),
   );
   return (
     <section

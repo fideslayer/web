@@ -3,6 +3,7 @@
 @import "./systems-picker.css";
 @import "./systems-picker-navigation.css";
 @import "./plugins/clock/dashboard-clock.css";
+@import "./plugins/four-actions/four-actions.css";
 
 .dynamic-dashboard-grid.spg-root {
   --spg-canvas: var(--fl-color-bg-default);

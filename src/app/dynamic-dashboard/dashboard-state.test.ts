@@ -2,6 +2,22 @@ import { describe, expect, test } from "vitest";
 import { readDashboard, readDashboardPresentation } from "./dashboard-state";
 
 const clock = { id: "clock-1", type: "clock", home: "11" };
+const fourActions = {
+  id: "four-actions-1",
+  type: "four-actions",
+  home: "12",
+  title: "Next step",
+  actions: [
+    { label: "Plan" },
+    { label: "Build" },
+    { label: "Review" },
+    { label: "Ship" },
+  ],
+};
+const withActions = (...labels: string[]) => ({
+  ...fourActions,
+  actions: labels.map((label) => ({ label })),
+});
 const state = (blocks: unknown[]) => ({ dashboard: { version: 1, blocks } });
 const presentation = {
   version: 1,
@@ -34,8 +50,30 @@ describe("dashboard checkpoint boundary", () => {
     state([clock, { ...clock, id: "clock-2" }]),
     state([{ ...clock, timeZone: "Not/A_Zone" }]),
     state([{ ...clock, unexpected: true }]),
+    state([clock, withActions("Plan", "Build", "Review")]),
+    state([clock, withActions("Plan", "Build", "Review", "Ship", "More")]),
+    state([clock, withActions("Plan", "Plan", "Review", "Ship")]),
+    state([clock, withActions("Plan", " Build", "Review", "Ship")]),
+    state([clock, withActions("Plan", "", "Review", "Ship")]),
+    state([clock, withActions("Plan", "x".repeat(41), "Review", "Ship")]),
+    state([clock, { ...fourActions, title: "" }]),
+    state([clock, { ...fourActions, title: "x".repeat(61) }]),
+    state([clock, { ...fourActions, timeZone: "UTC" }]),
+    state([
+      clock,
+      {
+        ...fourActions,
+        actions: [{ label: "A", prompt: "x" }, ...fourActions.actions.slice(1)],
+      },
+    ]),
   ])("rejects invalid snapshots atomically: %j", (input) => {
     expect(readDashboard(input)).toEqual([]);
+  });
+  test("accepts an agent-authored four-actions block beside other blocks", () => {
+    expect(readDashboard(state([clock, fourActions]))).toEqual([
+      clock,
+      fourActions,
+    ]);
   });
   test.each(["UTC", "America/New_York", "Asia/Jerusalem"])(
     "accepts IANA timezone %s",

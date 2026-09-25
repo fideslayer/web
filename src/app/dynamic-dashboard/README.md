@@ -2,7 +2,7 @@
 
 The live route reads the `default` CopilotKit v2 agent using
 `UseAgentUpdate.OnStateChanged`. `readDashboard` validates the checkpoint
-projection before it reaches the published `spatial-plugin-grid` **0.2.0**.
+projection before it reaches the published `spatial-plugin-grid` **0.3.0**.
 
 ```json
 {
@@ -10,14 +10,37 @@ projection before it reaches the published `spatial-plugin-grid` **0.2.0**.
     "version": 1,
     "blocks": [
       { "id": "clock-1", "type": "clock", "home": "11", "timeZone": "UTC" },
-      { "id": "workspace-systems-1", "type": "workspace-systems", "home": "12" }
+      {
+        "id": "workspace-systems-1",
+        "type": "workspace-systems",
+        "home": "12"
+      },
+      {
+        "id": "four-actions-1",
+        "type": "four-actions",
+        "home": "13",
+        "title": "Next step",
+        "actions": [
+          { "label": "Plan" },
+          { "label": "Build" },
+          { "label": "Review" },
+          { "label": "Ship" }
+        ]
+      }
     ]
   },
   "writeApproval": {}
 }
 ```
 
-- Block types: `clock` (optional `timeZone`) and `workspace-systems` (no settings).
+- Block types: `clock` (optional `timeZone`), `workspace-systems` (no settings)
+  and `four-actions` (required `title` and exactly four `actions`).
+- `four-actions` is the agent's generic four-button tool: `title` (1–60
+  characters) is only the panel's accessible name, and each action is
+  `{ "label": string }` (1–40 characters, unique, no surrounding whitespace).
+  It renders the library's titleless `FourActionGrid`. Choosing an action sends
+  its label as the next user message and runs the agent; actions are disabled
+  while the agent is running or awaiting approval.
 - Homes: `11`, `12`, `13`, `14`, `21`, `22`, `23`, `24`, `31`, `34`.
 - IDs and homes must be unique. IDs must be nonempty, have no surrounding
   whitespace, be at most 100 characters, and cannot be inherited Object property names (the published

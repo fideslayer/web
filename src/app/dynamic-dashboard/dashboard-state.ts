@@ -37,9 +37,35 @@ const clockBlockSchema = z
 const workspaceSystemsBlockSchema = z
   .object({ ...blockBase, type: z.literal("workspace-systems") })
   .strict();
+const agentTextSchema = (max: number) =>
+  z
+    .string()
+    .min(1)
+    .max(max)
+    .refine((text) => text.trim() === text);
+const fourActionSchema = z.object({ label: agentTextSchema(40) }).strict();
+const fourActionsBlockSchema = z
+  .object({
+    ...blockBase,
+    type: z.literal("four-actions"),
+    title: agentTextSchema(60),
+    actions: z
+      .tuple([
+        fourActionSchema,
+        fourActionSchema,
+        fourActionSchema,
+        fourActionSchema,
+      ])
+      .refine(
+        (actions) =>
+          new Set(actions.map(({ label }) => label)).size === actions.length,
+      ),
+  })
+  .strict();
 const blockSchema = z.discriminatedUnion("type", [
   clockBlockSchema,
   workspaceSystemsBlockSchema,
+  fourActionsBlockSchema,
 ]);
 const dashboardSchema = z
   .object({
@@ -66,6 +92,7 @@ export type ClockDashboardBlock = z.infer<typeof clockBlockSchema>;
 export type WorkspaceSystemsDashboardBlock = z.infer<
   typeof workspaceSystemsBlockSchema
 >;
+export type FourActionsDashboardBlock = z.infer<typeof fourActionsBlockSchema>;
 export type DashboardPresentation = z.infer<typeof dashboardPresentationSchema>;
 // Never replace agent.state: writeApproval and other checkpoint siblings are
 // owned by their respective runtime integrations.

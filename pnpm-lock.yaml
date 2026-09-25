@@ -105,8 +105,8 @@ importers:
         specifier: ^7.18.2
         version: 7.18.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       spatial-plugin-grid:
-        specifier: 0.2.1
-        version: 0.2.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        specifier: 0.3.0
+        version: 0.3.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       zod:
         specifier: 3.25.76
         version: 3.25.76
@@ -5951,8 +5951,8 @@ packages:
   space-separated-tokens@2.0.2:
     resolution: {integrity: sha512-PEGlAwrG8yXGXRjW32fGbg66JAlOAwbObuqVoJpv/mRgoWDQfgH1wDPvtzWyUSNAXBGSk8h755YDbbcEy3SH2Q==}
 
-  spatial-plugin-grid@0.2.1:
-    resolution: {integrity: sha512-1bWPuokAByW29Vu5zS/h4DOwGV0z/mTkNHQHvHUKwONhPo6h3332u4TReyqt5CKuJ+tw7Ny1BNyOtdLW535k6g==}
+  spatial-plugin-grid@0.3.0:
+    resolution: {integrity: sha512-6rRoxUSmViB5kfk8o1wI40mxGEV2oeHL+N+5N8JEt8VGI6g8Po8LFUypayeCdaB48AZvwCBMwq/c9mRr16BCQA==}
     peerDependencies:
       react: ^18.3.0 || ^19.0.0
       react-dom: ^18.3.0 || ^19.0.0
@@ -13174,7 +13174,7 @@ snapshots:
 
   space-separated-tokens@2.0.2: {}
 
-  spatial-plugin-grid@0.2.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
+  spatial-plugin-grid@0.3.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
     dependencies:
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
