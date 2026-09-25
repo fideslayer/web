@@ -30,7 +30,9 @@ test("mounts titleless and edge to edge in the dashboard grid", async () => {
     expect(
       view
         .buttons()
-        .filter(({ textContent }) => labels.includes(textContent as never)),
+        .filter(({ textContent }) =>
+          new Set<string>(labels).has(textContent ?? ""),
+        ),
     ).toHaveLength(4),
   );
   const panel = document.querySelector<HTMLElement>(
