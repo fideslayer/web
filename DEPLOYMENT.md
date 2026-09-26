@@ -14,22 +14,25 @@ secret; the API, Auth0, and agent runtime remain separate services.
 
 ## Image contract
 
-The image is built from this repository and serves the Vite output with nginx on
-container port `80`.
+The image is built from this repository and runs the Next.js standalone server
+on container port `80`.
 
 - Image name: `fideslayer-web`
 - Image reference: `<registry>/fideslayer-web:<40-character Git SHA>` or an
   equivalent immutable digest
 - Container port: `80`
-- Health path: `/`
-- Runtime target: ECS Fargate service behind the shared infrastructure ALB
+- Health path: `/healthz`
+- Runtime target: Cloud Run service composed by `infrastructure`
 - Public production host: `app.fideslayer.com`
 - Public staging host: `app.staging.fideslayer.com`
 - Public development host: `app.dev.fideslayer.com`
 
-The nginx image proxies `/api/` and `/artifacts/` to the private API service in
-an environment-specific deployment. The runtime-agent-manager is not exposed
-through the Web App proxy.
+The server proxies `/api/` and `/artifacts/` to the Registry and
+`/api/copilotkit/` to the user-facing agent runtime. Next.js resolves these
+rewrite destinations at build time, so each environment's image is built with
+the `API_ORIGIN`, `AGENT_RUNTIME_ORIGIN`, and optional `OTEL_COLLECTOR_ORIGIN`
+build arguments; unset values fall back to the local Compose service names.
+The runtime-agent-manager is not exposed through the Web App.
 
 ## Browser tracing
 
