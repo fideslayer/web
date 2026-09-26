@@ -7,20 +7,58 @@ export VITE_AUTH0_CLIENT_ID="${VITE_AUTH0_CLIENT_ID:-storybook-client}"
 export VITE_AUTH0_AUDIENCE="${VITE_AUTH0_AUDIENCE:-storybook-audience}"
 export VITE_AGENT_MCP_AUDIENCE="${VITE_AGENT_MCP_AUDIENCE:-storybook-mcp-audience}"
 
+# Independent read-only checks run concurrently; each log prints once it
+# finishes and any failure fails the hook.
+check_logs=$(mktemp -d)
+trap 'rm -rf "$check_logs"' EXIT
+check_pids=""
+check_names=""
+start_check() {
+  name=$1
+  shift
+  (
+    if "$@" >"$check_logs/$name.log" 2>&1; then status=0; else status=$?; fi
+    echo "$status" >"$check_logs/$name.status"
+  ) &
+  check_pids="$check_pids $!"
+  check_names="$check_names $name"
+}
+finish_checks() {
+  for pid in $check_pids; do wait "$pid" || true; done
+  failed=0
+  for name in $check_names; do
+    printf '%s\n' "--- $name ---"
+    cat "$check_logs/$name.log"
+    if [ "$(cat "$check_logs/$name.status" 2>/dev/null)" != 0 ]; then
+      printf '%s\n' "$name failed" >&2
+      failed=1
+    fi
+  done
+  check_pids=""
+  check_names=""
+  rm -f "$check_logs"/*
+  [ "$failed" = 0 ]
+}
+check_format() {
+  format_files=$(git diff --name-only --diff-filter=ACMR origin/main...HEAD -- '*.css' '*.js' '*.jsx' '*.mjs' '*.ts' '*.tsx' '*.json' '*.yaml' '*.yml' '*.md') || return
+  if [ -n "$format_files" ]; then
+    printf '%s\n' "$format_files" | xargs pnpm exec prettier --check
+  fi
+}
+
 printf '%s\n' 'Running accessibility lint...'
-pnpm lint:a11y
-
+start_check lint-a11y pnpm lint:a11y --cache --cache-location node_modules/.cache/eslint-a11y/
 printf '%s\n' 'Running complete ESLint validation...'
-pnpm lint
-
+start_check lint pnpm lint --cache --cache-location node_modules/.cache/eslint/
 printf '%s\n' 'Running Knip dead-code analysis...'
-pnpm knip
-
+start_check knip pnpm knip
 printf '%s\n' 'Running Prettier check for changed source files...'
-format_files=$(git diff --name-only --diff-filter=ACMR origin/main...HEAD -- '*.css' '*.js' '*.jsx' '*.mjs' '*.ts' '*.tsx' '*.json' '*.yaml' '*.yml' '*.md')
-if [ -n "$format_files" ]; then
-  printf '%s\n' "$format_files" | xargs pnpm exec prettier --check
-fi
+start_check prettier check_format
+printf '%s\n' 'Running i18n catalog validation...'
+start_check i18n pnpm validate:i18n
+printf '%s\n' 'Running Vitest suite...'
+start_check vitest pnpm test
+finish_checks
 
 printf '%s\n' 'Running WCAG browser audit...'
 pnpm audit:wcag
@@ -29,7 +67,8 @@ printf '%s\n' 'Generating component screenshots in an isolated temporary output.
 pnpm screenshots:components:validate
 
 printf '%s\n' 'Generating deterministic route screenshots...'
-pnpm screenshots:routes
+# Reuses the audit's Next build: both runs build with identical screenshot env.
+pnpm screenshots:routes --skip-build
 
 printf '%s\n' 'Checking generated screenshots are committed...'
 dirty_screenshots=$(git status --porcelain --untracked-files=all -- ':(glob)src/**/screenshots/*.png' ':(glob)app/**/screenshots/*.png')
@@ -39,14 +78,8 @@ if [ -n "$dirty_screenshots" ]; then
   exit 1
 fi
 
-printf '%s\n' 'Running i18n catalog validation...'
-pnpm validate:i18n
-
 printf '%s\n' 'Running responsive CSS lint and lint-staged...'
 pnpm exec lint-staged --diff=origin/main...HEAD
-
-printf '%s\n' 'Running Vitest suite...'
-pnpm test
 
 printf '%s\n' 'Running browser interaction coverage...'
 pnpm test:browser:coverage

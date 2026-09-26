@@ -196,7 +196,8 @@ async function main() {
       args: ["--disable-gpu", "--force-color-profile=srgb"],
       timeout: 30_000,
     });
-    for (const colorScheme of auditedColorSchemes) {
+    // Themes use isolated contexts, so the a11y audit checks them concurrently.
+    const visitRoutes = async (colorScheme) => {
       const context = await browser.newContext({
         colorScheme,
         deviceScaleFactor: 1,
@@ -457,7 +458,8 @@ async function main() {
         }
       }
       await context.close();
-    }
+    };
+    await Promise.all(auditedColorSchemes.map(visitRoutes));
   } finally {
     try {
       await browser?.close();
