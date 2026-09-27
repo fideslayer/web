@@ -72,3 +72,5 @@ jobs:
             VITE_AGENT_MCP_AUDIENCE=https://mcp.fideslayer.com
             API_ORIGIN=${{ vars.STAGING_API_ORIGIN }}
             AGENT_RUNTIME_ORIGIN=${{ vars.STAGING_AGENT_RUNTIME_ORIGIN }}
+            # No public trace collector in staging; empty disables browser tracing.
+            VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=
