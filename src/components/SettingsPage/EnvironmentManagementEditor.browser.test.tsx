@@ -2,7 +2,7 @@ import { MantineProvider } from "@mantine/core";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, test, vi } from "vitest";
 import { page } from "vitest/browser";
-import { I18nProvider } from "../../i18n";
+import { I18nProvider, type Locale } from "../../i18n";
 import { EnvironmentManagementEditor } from "./EnvironmentManagementEditor";
 
 let container: HTMLDivElement | undefined;
@@ -13,7 +13,10 @@ afterEach(() => {
   container?.remove();
 });
 
-function renderEditor(empty = false) {
+function renderEditor({
+  empty = false,
+  locale = "en",
+}: { empty?: boolean; locale?: Locale } = {}) {
   const onCreateEnvironment = vi.fn();
   const onUpdate = vi.fn();
   const onRemove = vi.fn();
@@ -22,7 +25,7 @@ function renderEditor(empty = false) {
   root = createRoot(container);
   root.render(
     <MantineProvider>
-      <I18nProvider initialLocale="en">
+      <I18nProvider initialLocale={locale}>
         <EnvironmentManagementEditor
           environments={
             empty
@@ -75,7 +78,7 @@ test("shows environment editing without system identity or access management", a
 });
 
 test("can create the first environment within the route system", async () => {
-  const actions = renderEditor(true);
+  const actions = renderEditor({ empty: true });
   await page
     .getByRole("button", { name: "Add environment", exact: true })
     .click();
@@ -83,4 +86,58 @@ test("can create the first environment within the route system", async () => {
     "system-one",
     "Storefront",
   );
+});
+
+test("filters by environment name, preserves original positions, and clears the search", async () => {
+  const actions = renderEditor();
+  const search = page.getByRole("textbox", {
+    name: "Search environments",
+    exact: true,
+  });
+
+  await expect
+    .element(page.getByRole("status").first())
+    .toHaveTextContent("Showing 2 of 2 environments");
+  await search.fill("PROD");
+  await expect
+    .element(page.getByRole("status").first())
+    .toHaveTextContent("Showing 1 of 2 environments");
+  await expect
+    .element(page.getByText("environment 2", { exact: true }))
+    .toBeVisible();
+
+  await page
+    .getByRole("button", { name: "Remove environment", exact: true })
+    .click();
+  expect(actions.onRemove).toHaveBeenCalledWith("production");
+
+  await page.getByRole("button", { name: "Clear search", exact: true }).click();
+  await expect.element(search).toHaveFocus();
+  await expect
+    .element(page.getByRole("status").first())
+    .toHaveTextContent("Showing 2 of 2 environments");
+  await expect
+    .element(page.getByText("environment 1", { exact: true }))
+    .toBeVisible();
+});
+
+test("shows localized no-match feedback and resets it", async () => {
+  renderEditor({ locale: "he" });
+  const search = page.getByRole("textbox", {
+    name: "חיפוש סביבות",
+    exact: true,
+  });
+
+  await search.fill("missing");
+  await expect
+    .element(page.getByText("אין סביבות התואמות לחיפוש הזה.", { exact: true }))
+    .toBeVisible();
+  await page
+    .getByRole("button", { name: "ניקוי החיפוש", exact: true })
+    .last()
+    .click();
+  await expect.element(search).toHaveFocus();
+  await expect
+    .element(page.getByText("Staging", { exact: true }))
+    .toBeVisible();
 });
