@@ -1,5 +1,4 @@
 // cspell:disable
-
 import { FLOW_TRANSLATIONS } from "./additional/flow.translation";
 import { FLOW_RESOURCE_STATE_TRANSLATIONS } from "./additional/flow-resource-state.translation";
 import { FLOW_REPORT_RECOVERY_TRANSLATIONS } from "./additional/flow-report-recovery.translation";
@@ -16,6 +15,7 @@ import { NEW_RUN_TRANSLATIONS } from "./additional/new-run.translation";
 import { REPORT_TRANSLATIONS } from "./additional/report.translation";
 import { REVIEW_TRANSLATIONS } from "./additional/review.translation";
 import { RUN_HISTORY_TRANSLATIONS } from "./additional/run-history.translation";
+import { RUN_LOGS_TRANSLATIONS } from "./additional/run-logs.translation";
 import { RUN_DETAIL_NAVIGATION_TRANSLATIONS } from "./additional/run-detail-navigation.translation";
 import { RUNS_TRANSLATIONS } from "./additional/runs.translation";
 import { SETTINGS_TRANSLATIONS } from "./additional/settings.translation";
@@ -27,11 +27,11 @@ import { REPORT_VERSION_HISTORY_TRANSLATIONS } from "./additional/report-version
 import { NOT_FOUND_TRANSLATIONS } from "../app/not-found.translation";
 import type { AdditionalTranslationKey } from "./additional-translation-keys";
 import { WORKSPACE_IMPORT_TRANSLATIONS } from "./workspace-import.translation";
-
 export type { AdditionalTranslationKey } from "./additional-translation-keys";
 
 export const ADDITIONAL_TRANSLATIONS = {
   en: {
+    ...RUN_LOGS_TRANSLATIONS.en,
     ...SYSTEMS_OVERVIEW_TRANSLATIONS.en,
     ...FLOW_TRANSLATIONS.en,
     ...FLOW_RESOURCE_STATE_TRANSLATIONS.en,
@@ -60,6 +60,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...NOT_FOUND_TRANSLATIONS.en,
   },
   es: {
+    ...RUN_LOGS_TRANSLATIONS.es,
     ...SYSTEMS_OVERVIEW_TRANSLATIONS.es,
     ...FLOW_TRANSLATIONS.es,
     ...FLOW_RESOURCE_STATE_TRANSLATIONS.es,
@@ -88,6 +89,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...NOT_FOUND_TRANSLATIONS.es,
   },
   hi: {
+    ...RUN_LOGS_TRANSLATIONS.hi,
     ...SYSTEMS_OVERVIEW_TRANSLATIONS.hi,
     ...FLOW_TRANSLATIONS.hi,
     ...FLOW_RESOURCE_STATE_TRANSLATIONS.hi,
@@ -116,6 +118,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...NOT_FOUND_TRANSLATIONS.hi,
   },
   he: {
+    ...RUN_LOGS_TRANSLATIONS.he,
     ...SYSTEMS_OVERVIEW_TRANSLATIONS.he,
     ...FLOW_TRANSLATIONS.he,
     ...FLOW_RESOURCE_STATE_TRANSLATIONS.he,
