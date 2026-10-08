@@ -12,7 +12,7 @@ const reports: SystemReport[] = [
     description: "Covers checkout evidence and customer payment confirmation.",
     id: "checkout",
     name: "Checkout validation",
-    template: {},
+    template: { blocks: [{ id: "evidence", type: "evidence" }] },
     updated_at: "2026-08-25T09:00:00Z",
     system_id: "system-a",
   },
@@ -21,35 +21,61 @@ const reports: SystemReport[] = [
     description: null,
     id: "accessibility",
     name: "Accessibility review",
-    template: {},
+    template: { blocks: [] },
     updated_at: "2026-08-25T09:00:00Z",
     system_id: "system-a",
   },
 ];
 
-describe("workspace report catalog search", () => {
-  it("matches report names and descriptions without changing saved report order", () => {
-    expect(filterWorkspaceReports(reports, "payment")).toEqual([reports[0]]);
-    expect(filterWorkspaceReports(reports, "ACCESSIBILITY")).toEqual([
-      reports[1],
-    ]);
-    expect(filterWorkspaceReports(reports, "")).toEqual(reports);
+describe("workspace report catalog filters", () => {
+  it("composes name and description search with template readiness", () => {
+    expect(
+      filterWorkspaceReports(reports, { query: "payment", template: "all" }),
+    ).toEqual([reports[0]]);
+    expect(
+      filterWorkspaceReports(reports, {
+        query: "ACCESSIBILITY",
+        template: "all",
+      }),
+    ).toEqual([reports[1]]);
+    expect(
+      filterWorkspaceReports(reports, { query: "", template: "configured" }),
+    ).toEqual([reports[0]]);
+    expect(
+      filterWorkspaceReports(reports, { query: "", template: "missing" }),
+    ).toEqual([reports[1]]);
+    expect(
+      filterWorkspaceReports(reports, {
+        query: "checkout",
+        template: "missing",
+      }),
+    ).toEqual([]);
   });
 
-  it("accepts bounded URL state and omits an empty search from shareable links", () => {
+  it("accepts bounded, validated URL state and omits default filters", () => {
     expect(
       reportCatalogSearchFromSearchParameters(
-        new URLSearchParams("query=%20checkout%20"),
+        new URLSearchParams("query=%20checkout%20&template=configured"),
       ),
-    ).toBe("checkout");
+    ).toEqual({ query: "checkout", template: "configured" });
     expect(
       reportCatalogSearchFromSearchParameters(
         new URLSearchParams(`query=${"x".repeat(201)}`),
       ),
+    ).toEqual({ query: "", template: "all" });
+    expect(
+      reportCatalogSearchFromSearchParameters(
+        new URLSearchParams("template=invalid"),
+      ),
+    ).toEqual({ query: "", template: "all" });
+    expect(
+      serializeReportCatalogSearch({
+        query: " checkout ",
+        template: "configured",
+      }).toString(),
+    ).toBe("query=checkout&template=configured");
+    expect(
+      serializeReportCatalogSearch({ query: " ", template: "all" }).toString(),
     ).toBe("");
-    expect(serializeReportCatalogSearch(" checkout ").toString()).toBe(
-      "query=checkout",
-    );
-    expect(serializeReportCatalogSearch(" ").toString()).toBe("");
   });
 });

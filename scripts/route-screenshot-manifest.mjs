@@ -88,6 +88,11 @@ export const routes = [
     output: "app/[workspaceName]/reports/screenshots/workspace-scoped.png",
   },
   {
+    path: "/development/reports?template=missing",
+    output: "app/[workspaceName]/reports/screenshots/missing-template.png",
+    viewport: "mobile",
+  },
+  {
     path: "/development/reports/report-checkout?returnTo=%2Fworkspace%2Fdevelopment%2Fsystems%2Fdemo-system%2Freports%3Fquery%3Dcheckout",
     output:
       "app/[workspaceName]/reports/[reportId]/screenshots/system-return.png",

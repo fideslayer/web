@@ -16,27 +16,45 @@ afterEach(() => {
   root = undefined;
 });
 
-test("announces matching report totals and clears an active matching search", async () => {
+test("announces matching report totals and clears active readiness filters", async () => {
   renderSearchControls();
 
   await expect
     .element(page.getByRole("status"))
     .toHaveTextContent("Showing 1 of 2 reports");
-  await page.getByRole("button", { name: "Clear search" }).click();
+  await page.getByRole("button", { name: "Clear filters" }).click();
   await expect
     .element(page.getByRole("status"))
     .toHaveTextContent("Showing 2 of 2 reports");
+  await page.getByRole("textbox", { name: "Template readiness" }).click();
+  await page.getByRole("option", { name: "Template missing" }).click();
+  await expect
+    .element(page.getByRole("textbox", { name: "Template readiness" }))
+    .toHaveValue("Template missing");
+  await expect
+    .element(page.getByRole("status"))
+    .toHaveTextContent("Showing 1 of 2 reports");
 });
 
 function SearchControlsHarness() {
   const [query, setQuery] = useState("checkout");
-  const filteredCount = query ? 1 : 2;
+  const [template, setTemplate] = useState<"all" | "configured" | "missing">(
+    "configured",
+  );
+  const filteredCount = query || template !== "all" ? 1 : 2;
 
   return (
     <ReportCatalogSearchControls
       filteredCount={filteredCount}
-      onQueryChange={setQuery}
-      query={query}
+      filters={{ query, template }}
+      onClearFilters={() => {
+        setQuery("");
+        setTemplate("all");
+      }}
+      onFiltersChange={(filters) => {
+        setQuery(filters.query);
+        setTemplate(filters.template);
+      }}
       totalCount={2}
     />
   );

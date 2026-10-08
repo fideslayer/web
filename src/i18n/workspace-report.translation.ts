@@ -1,5 +1,6 @@
 import { REPORT_FORM_TRANSLATIONS } from "./report-form.translation";
 // cspell:disable
+import { WORKSPACE_REPORT_CATALOG_FILTER_TRANSLATIONS } from "./workspace-report-catalog-filter.translation";
 import { WORKSPACE_REPORT_FEEDBACK_TRANSLATIONS } from "./workspace-report-feedback.translation";
 import { WORKSPACE_REPORT_VERSION_TRANSLATIONS } from "./workspace-report-version.translation";
 
@@ -7,6 +8,7 @@ export const WORKSPACE_REPORT_TRANSLATIONS = {
   en: {
     ...WORKSPACE_REPORT_FEEDBACK_TRANSLATIONS.en,
     ...WORKSPACE_REPORT_VERSION_TRANSLATIONS.en,
+    ...WORKSPACE_REPORT_CATALOG_FILTER_TRANSLATIONS.en,
     "ui.workspaceReports.eyebrow": "Workspace reports",
     "ui.workspaceReports.title": "Reports",
     "ui.workspaceReports.description":
@@ -14,6 +16,7 @@ export const WORKSPACE_REPORT_TRANSLATIONS = {
     "ui.workspaceReports.create": "Create report",
     "ui.workspaceReports.edit": "Edit report",
     "ui.workspaceReports.loading": "Loading report…",
+
     "ui.workspaceReports.noDescription": "No description",
     "ui.workspaceReports.delete": "Delete",
     "ui.workspaceReports.createVersion": "Create version",
@@ -35,6 +38,7 @@ export const WORKSPACE_REPORT_TRANSLATIONS = {
   hi: {
     ...WORKSPACE_REPORT_FEEDBACK_TRANSLATIONS.hi,
     ...WORKSPACE_REPORT_VERSION_TRANSLATIONS.hi,
+    ...WORKSPACE_REPORT_CATALOG_FILTER_TRANSLATIONS.hi,
     "ui.workspaceReports.eyebrow": "कार्यक्षेत्र रिपोर्ट",
     "ui.workspaceReports.title": "रिपोर्टों",
     "ui.workspaceReports.description":
@@ -42,6 +46,7 @@ export const WORKSPACE_REPORT_TRANSLATIONS = {
     "ui.workspaceReports.create": "रिपोर्ट बनाएं",
     "ui.workspaceReports.edit": "रिपोर्ट संपादित करें",
     "ui.workspaceReports.loading": "रिपोर्ट लोड हो रही है...",
+
     "ui.workspaceReports.noDescription": "कोई विवरण नहीं",
     "ui.workspaceReports.delete": "मिटाना",
     "ui.workspaceReports.createVersion": "संस्करण बनाएँ",
@@ -64,6 +69,7 @@ export const WORKSPACE_REPORT_TRANSLATIONS = {
   es: {
     ...WORKSPACE_REPORT_FEEDBACK_TRANSLATIONS.es,
     ...WORKSPACE_REPORT_VERSION_TRANSLATIONS.es,
+    ...WORKSPACE_REPORT_CATALOG_FILTER_TRANSLATIONS.es,
     "ui.workspaceReports.eyebrow": "Informes del espacio de trabajo",
     "ui.workspaceReports.title": "Informes",
     "ui.workspaceReports.description":
@@ -71,6 +77,7 @@ export const WORKSPACE_REPORT_TRANSLATIONS = {
     "ui.workspaceReports.create": "Crear informe",
     "ui.workspaceReports.edit": "Editar informe",
     "ui.workspaceReports.loading": "Cargando informe…",
+
     "ui.workspaceReports.noDescription": "Sin descripción",
     "ui.workspaceReports.delete": "Eliminar",
     "ui.workspaceReports.createVersion": "Crear versión",
@@ -94,6 +101,7 @@ export const WORKSPACE_REPORT_TRANSLATIONS = {
   he: {
     ...WORKSPACE_REPORT_FEEDBACK_TRANSLATIONS.he,
     ...WORKSPACE_REPORT_VERSION_TRANSLATIONS.he,
+    ...WORKSPACE_REPORT_CATALOG_FILTER_TRANSLATIONS.he,
     "ui.workspaceReports.eyebrow": "דוחות סביבת העבודה",
     "ui.workspaceReports.title": "דוחות",
     "ui.workspaceReports.description":
@@ -101,6 +109,7 @@ export const WORKSPACE_REPORT_TRANSLATIONS = {
     "ui.workspaceReports.create": "יצירת דוח",
     "ui.workspaceReports.edit": "עריכת דוח",
     "ui.workspaceReports.loading": "טוען דוח…",
+
     "ui.workspaceReports.noDescription": "ללא תיאור",
     "ui.workspaceReports.delete": "מחיקה",
     "ui.workspaceReports.createVersion": "יצירת גרסה",

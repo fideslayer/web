@@ -31,8 +31,8 @@ export function ReportsPage() {
   const deleteReport = useDeleteWorkspaceReportMutation();
   const reports = reportsQuery.data ?? [];
   const reportsAvailable = reports.length > 0 ? reports : [];
-  const query = reportCatalogSearchFromSearchParameters(searchParameters);
-  const filteredReports = filterWorkspaceReports(reportsAvailable, query);
+  const filters = reportCatalogSearchFromSearchParameters(searchParameters);
+  const filteredReports = filterWorkspaceReports(reportsAvailable, filters);
   const { t } = useTranslation();
   const [reportPendingDeletion, setReportPendingDeletion] = useState<{
     id: string;
@@ -104,10 +104,11 @@ export function ReportsPage() {
         <ReportCatalogSearchControls
           filteredCount={filteredReports.length}
           totalCount={reportsAvailable.length}
-          onQueryChange={(nextQuery) =>
-            replaceSearchParameters(serializeReportCatalogSearch(nextQuery))
+          filters={filters}
+          onClearFilters={() => replaceSearchParameters({})}
+          onFiltersChange={(nextFilters) =>
+            replaceSearchParameters(serializeReportCatalogSearch(nextFilters))
           }
-          query={query}
         />
       ) : null}
       {!reportsQuery.isPending &&

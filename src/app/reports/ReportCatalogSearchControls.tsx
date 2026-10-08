@@ -1,26 +1,39 @@
-import { Button, Group, Paper, Stack, Text, TextInput } from "@mantine/core";
+import {
+  Button,
+  Group,
+  Paper,
+  Select,
+  Stack,
+  Text,
+  TextInput,
+} from "@mantine/core";
 import { useTranslation } from "../../i18n";
 import { reportCatalogSearchFeedback } from "../reportCatalogSearchFeedback";
+import type { WorkspaceReportCatalogFilters } from "./reportCatalogSearch";
 
 type ReportCatalogSearchControlsProps = {
   filteredCount: number;
-  onQueryChange: (query: string) => void;
-  query: string;
+  filters: WorkspaceReportCatalogFilters;
+  onClearFilters: () => void;
+  onFiltersChange: (filters: WorkspaceReportCatalogFilters) => void;
   totalCount: number;
 };
 
 export function ReportCatalogSearchControls({
   filteredCount,
-  onQueryChange,
-  query,
+  filters,
+  onClearFilters,
+  onFiltersChange,
   totalCount,
 }: ReportCatalogSearchControlsProps) {
   const { t } = useTranslation();
   const feedback = reportCatalogSearchFeedback({
     filteredCount,
-    query,
+    query: filters.query,
     totalCount,
   });
+  const hasActiveFilters =
+    feedback.hasActiveQuery || filters.template !== "all";
 
   if (!feedback.showControls) return null;
 
@@ -29,9 +42,34 @@ export function ReportCatalogSearchControls({
       <TextInput
         label={t("ui.workspaceReports.search")}
         maxLength={200}
-        onChange={(event) => onQueryChange(event.currentTarget.value)}
+        onChange={(event) =>
+          onFiltersChange({ ...filters, query: event.currentTarget.value })
+        }
         placeholder={t("ui.workspaceReports.searchPlaceholder")}
-        value={query}
+        value={filters.query}
+      />
+      <Select
+        data={[
+          { value: "all", label: t("ui.workspaceReports.templateFilterAll") },
+          {
+            value: "configured",
+            label: t("ui.workspaceReports.templateFilterConfigured"),
+          },
+          {
+            value: "missing",
+            label: t("ui.workspaceReports.templateFilterMissing"),
+          },
+        ]}
+        label={t("ui.workspaceReports.templateFilter")}
+        onChange={(template) => {
+          if (
+            template === "all" ||
+            template === "configured" ||
+            template === "missing"
+          )
+            onFiltersChange({ ...filters, template });
+        }}
+        value={filters.template}
       />
       <Group aria-live="polite" gap="xs" role="status">
         <Text size="sm">
@@ -40,18 +78,18 @@ export function ReportCatalogSearchControls({
             total: String(totalCount),
           })}
         </Text>
-        {feedback.showClearSearchAction ? (
-          <Button onClick={() => onQueryChange("")} size="xs" variant="subtle">
-            {t("ui.workspaceReports.clearSearch")}
+        {hasActiveFilters ? (
+          <Button onClick={onClearFilters} size="xs" variant="subtle">
+            {t("ui.workspaceReports.clearFilters")}
           </Button>
         ) : null}
       </Group>
       {!feedback.hasMatches ? (
         <Paper className="empty" withBorder p="xl" role="status">
           <Stack align="flex-start">
-            <Text>{t("ui.workspaceReports.searchEmpty")}</Text>
-            <Button onClick={() => onQueryChange("")} variant="light">
-              {t("ui.workspaceReports.clearSearch")}
+            <Text>{t("ui.workspaceReports.filtersEmpty")}</Text>
+            <Button onClick={onClearFilters} variant="light">
+              {t("ui.workspaceReports.clearFilters")}
             </Button>
           </Stack>
         </Paper>
