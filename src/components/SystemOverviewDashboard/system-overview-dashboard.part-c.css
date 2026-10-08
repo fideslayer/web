@@ -1,0 +1,72 @@
+.systems-overview-filters {
+  background: var(--fl-color-bg-subtle);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
+  border-radius: 1rem;
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+}
+
+.systems-overview-filter-fields {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, 0.35fr);
+}
+
+.systems-overview-filter-fields label {
+  color: var(--fl-color-text-default);
+  display: grid;
+  font-weight: 700;
+  gap: 0.375rem;
+}
+
+.systems-overview-filter-fields input,
+.systems-overview-filter-fields select {
+  background: var(--fl-color-bg-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
+  border-radius: 0.5rem;
+  color: var(--fl-color-text-default);
+  font: inherit;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.625rem;
+}
+
+.systems-overview-filter-fields input:focus-visible,
+.systems-overview-filter-fields select:focus-visible,
+.systems-overview-filter-results button:focus-visible {
+  outline: 0.1875rem solid var(--fl-color-action-primary-default);
+  outline-offset: 0.125rem;
+}
+
+.systems-overview-filter-results {
+  align-items: center;
+  display: flex;
+  gap: 0.75rem;
+  justify-content: space-between;
+}
+
+.systems-overview-filter-results button {
+  background: transparent;
+  border: 0;
+  color: var(--fl-color-text-default);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  padding: 0.25rem;
+  text-decoration: underline;
+}
+
+.systems-overview-no-results {
+  margin: 0;
+}
+
+@media (max-width: 47.5rem) {
+  .systems-overview-filter-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .systems-overview-filter-results {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

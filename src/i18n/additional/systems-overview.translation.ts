@@ -1,9 +1,11 @@
 // cspell:disable
 
 import { SYSTEMS_OVERVIEW_HEBREW_TRANSLATIONS } from "./systems-overview.hebrew.translation";
+import { SYSTEMS_OVERVIEW_FILTER_TRANSLATIONS } from "./systems-overview-filter.translation";
 
 export const SYSTEMS_OVERVIEW_TRANSLATIONS = {
   en: {
+    ...SYSTEMS_OVERVIEW_FILTER_TRANSLATIONS.en,
     "ui.systemsOverview.eyebrow": "Systems overview",
     "ui.systemsOverview.title":
       "Manage every FidesLayer System from one dashboard",
@@ -43,6 +45,7 @@ export const SYSTEMS_OVERVIEW_TRANSLATIONS = {
       "Create your first System to define the product/site boundary FidesLayer should validate.",
   },
   hi: {
+    ...SYSTEMS_OVERVIEW_FILTER_TRANSLATIONS.hi,
     "ui.systemsOverview.eyebrow": "सिस्टम सिंहावलोकन",
     "ui.systemsOverview.title":
       "प्रत्येक FidesLayer सिस्टम को एक डैशबोर्ड से प्रबंधित करें",
@@ -81,6 +84,7 @@ export const SYSTEMS_OVERVIEW_TRANSLATIONS = {
       "उत्पाद/साइट सीमा को परिभाषित करने के लिए अपना पहला सिस्टम बनाएं जिसे FidesLayer द्वारा मान्य किया जाना चाहिए।",
   },
   es: {
+    ...SYSTEMS_OVERVIEW_FILTER_TRANSLATIONS.es,
     "ui.systemsOverview.eyebrow": "Resumen de sistemas",
     "ui.systemsOverview.title":
       "Gestiona cada sistema de FidesLayer desde un panel",
@@ -119,7 +123,10 @@ export const SYSTEMS_OVERVIEW_TRANSLATIONS = {
     "ui.systemsOverview.emptyDescription":
       "Crea tu primer sistema para definir el límite de producto/sitio que FidesLayer debe validar.",
   },
-  he: SYSTEMS_OVERVIEW_HEBREW_TRANSLATIONS,
+  he: {
+    ...SYSTEMS_OVERVIEW_HEBREW_TRANSLATIONS,
+    ...SYSTEMS_OVERVIEW_FILTER_TRANSLATIONS.he,
+  },
 } as const;
 
 export type SystemsOverviewTranslationKey =
