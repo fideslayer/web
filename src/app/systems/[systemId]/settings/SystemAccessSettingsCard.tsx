@@ -10,6 +10,7 @@ import {
 import { SystemAccessFeedback } from "./SystemAccessFeedback";
 import { SystemAccessMemberForm } from "./SystemAccessMemberForm";
 import { SystemAccessMemberList } from "./SystemAccessMemberList";
+import { SystemAccessRemoveMemberConfirmation } from "./SystemAccessRemoveMemberConfirmation";
 
 import {
   isSystemMemberRole,
@@ -28,6 +29,7 @@ export function SystemAccessSettingsCard({
   const removeMember = useRemoveSystemMemberMutation(systemId);
   const [userId, setUserId] = useState("");
   const [role, setRole] = useState<SystemMemberRole>("viewer");
+  const [memberToRemove, setMemberToRemove] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [status, setStatus] = useState<string | null>(null);
   const members = membersQuery.data ?? [];
@@ -83,12 +85,8 @@ export function SystemAccessSettingsCard({
 
   async function deleteMember(memberUserId: string) {
     clearFeedback();
-    try {
-      await removeMember.mutateAsync(memberUserId);
-      setStatus(t("ui.system.accessMemberRemoved"));
-    } catch (error_) {
-      reportError(error_, t("ui.system.accessRemoveError"));
-    }
+    await removeMember.mutateAsync(memberUserId);
+    setStatus(t("ui.system.accessMemberRemoved"));
   }
 
   return (
@@ -113,7 +111,7 @@ export function SystemAccessSettingsCard({
             <SystemAccessMemberList
               isSaving={isSaving}
               members={members}
-              onRemove={(memberUserId) => void deleteMember(memberUserId)}
+              onRemove={setMemberToRemove}
               onUpdateRole={(memberUserId, nextRole) =>
                 void updateMemberRole(memberUserId, nextRole)
               }
@@ -132,6 +130,12 @@ export function SystemAccessSettingsCard({
               role={role}
               roleOptions={roleOptions}
               userId={userId}
+            />
+            <SystemAccessRemoveMemberConfirmation
+              isPending={removeMember.isPending}
+              onCancel={() => setMemberToRemove(null)}
+              onConfirm={deleteMember}
+              userId={memberToRemove}
             />
           </>
         ) : null}
