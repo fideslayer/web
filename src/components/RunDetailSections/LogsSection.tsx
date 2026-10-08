@@ -1,5 +1,8 @@
+import { Button, Stack, Text, TextInput } from "@mantine/core";
+import { useId, useRef, useState } from "react";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 import { useTranslation } from "../../i18n";
+import { filterRunLogs } from "./filter-run-logs";
 
 export function LogsSection({
   devMode = false,
@@ -11,7 +14,10 @@ export function LogsSection({
   logs: string[];
 }) {
   const { t } = useTranslation();
-  if (logs.length === 0) return null;
+  const [query, setQuery] = useState("");
+  const input = useRef<HTMLInputElement>(null);
+  const resultsId = useId();
+  const filteredLogs = filterRunLogs(logs, query);
 
   if (isKubernetesRuntime && !devMode) {
     return (
@@ -33,7 +39,46 @@ export function LogsSection({
           {t("ui.report.evidenceDetails")}
         </HelpLabel>
       </h2>
-      <p className="report">{logs.join("\n")}</p>
+      <Stack gap="sm">
+        <TextInput
+          ref={input}
+          type="search"
+          label={t("ui.runLogs.search")}
+          description={t("ui.runLogs.description")}
+          value={query}
+          onChange={(event) => setQuery(event.currentTarget.value)}
+          aria-controls={resultsId}
+        />
+        <Text role="status" aria-live="polite">
+          {logs.length === 0
+            ? t("ui.runLogs.empty")
+            : filteredLogs.length === 0
+              ? t("ui.runLogs.noMatches")
+              : t("ui.runLogs.count", {
+                  visible: String(filteredLogs.length),
+                  total: String(logs.length),
+                })}
+        </Text>
+        {query.length > 0 ? (
+          <Button
+            variant="light"
+            w="fit-content"
+            onClick={() => {
+              setQuery("");
+              input.current?.focus();
+            }}
+          >
+            {t("ui.runLogs.clear")}
+          </Button>
+        ) : null}
+        <div id={resultsId}>
+          {filteredLogs.length > 0 ? (
+            <p className="report" dir="auto">
+              {filteredLogs.join("\n")}
+            </p>
+          ) : null}
+        </div>
+      </Stack>
     </section>
   );
 }
