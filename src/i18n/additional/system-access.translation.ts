@@ -1,7 +1,9 @@
 // cspell:disable
+import { SYSTEM_ACCESS_SEARCH_TRANSLATIONS } from "./system-access-search.translation";
 
 export const SYSTEM_ACCESS_TRANSLATIONS = {
   en: {
+    ...SYSTEM_ACCESS_SEARCH_TRANSLATIONS.en,
     "ui.system.accessTitle": "System access",
     "ui.system.accessDescription":
       "Give teammates a role for this System. Access remains limited to explicit members.",
@@ -35,6 +37,7 @@ export const SYSTEM_ACCESS_TRANSLATIONS = {
       "The teammate could not be removed. Try again.",
   },
   hi: {
+    ...SYSTEM_ACCESS_SEARCH_TRANSLATIONS.hi,
     "ui.system.accessTitle": "सिस्टम एक्सेस",
     "ui.system.accessDescription":
       "इस सिस्टम के लिए टीम के साथियों को भूमिका दें। एक्सेस केवल स्पष्ट सदस्यों तक सीमित रहता है।",
@@ -68,6 +71,7 @@ export const SYSTEM_ACCESS_TRANSLATIONS = {
       "टीम सदस्य को हटाया नहीं जा सका। फिर कोशिश करें।",
   },
   es: {
+    ...SYSTEM_ACCESS_SEARCH_TRANSLATIONS.es,
     "ui.system.accessTitle": "Acceso al sistema",
     "ui.system.accessDescription":
       "Asigna un rol a los miembros del equipo para este sistema. El acceso se limita a miembros explícitos.",
@@ -104,6 +108,7 @@ export const SYSTEM_ACCESS_TRANSLATIONS = {
       "No se pudo eliminar al compañero. Inténtalo de nuevo.",
   },
   he: {
+    ...SYSTEM_ACCESS_SEARCH_TRANSLATIONS.he,
     "ui.system.accessTitle": "גישה למערכת",
     "ui.system.accessDescription":
       "אפשר להקצות לחברי הצוות תפקיד עבור מערכת זו. הגישה מוגבלת לחברים שהוגדרו במפורש.",

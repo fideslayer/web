@@ -109,6 +109,7 @@ export function SystemAccessSettingsCard({
         {!membersQuery.isPending && !membersQuery.isError ? (
           <>
             <SystemAccessMemberList
+              key={systemId}
               isSaving={isSaving}
               members={members}
               onRemove={setMemberToRemove}
