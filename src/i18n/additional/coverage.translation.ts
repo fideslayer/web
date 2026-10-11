@@ -1,5 +1,7 @@
 // cspell:disable
 
+import { COVERAGE_FILTER_TRANSLATIONS } from "./coverage-filter.translation";
+
 export const COVERAGE_TRANSLATIONS = {
   en: {
     "ui.coverage.emptyTitle": "Change coverage",
@@ -33,6 +35,7 @@ export const COVERAGE_TRANSLATIONS = {
     "ui.coverage.state.blocked": "blocked",
     "ui.coverage.state.stale": "stale",
     "ui.coverage.state.accepted": "accepted",
+    ...COVERAGE_FILTER_TRANSLATIONS.en,
   },
   hi: {
     "ui.coverage.emptyTitle": "कवरेज बदलें",
@@ -66,6 +69,7 @@ export const COVERAGE_TRANSLATIONS = {
     "ui.coverage.state.blocked": "अवरोधित",
     "ui.coverage.state.stale": "बासी",
     "ui.coverage.state.accepted": "स्वीकृत",
+    ...COVERAGE_FILTER_TRANSLATIONS.hi,
   },
   es: {
     "ui.coverage.emptyTitle": "Cobertura de cambios",
@@ -102,6 +106,7 @@ export const COVERAGE_TRANSLATIONS = {
     "ui.coverage.state.blocked": "bloqueada",
     "ui.coverage.state.stale": "obsoleta",
     "ui.coverage.state.accepted": "aceptada",
+    ...COVERAGE_FILTER_TRANSLATIONS.es,
   },
   he: {
     "ui.coverage.emptyTitle": "כיסוי שינויים",
@@ -133,6 +138,7 @@ export const COVERAGE_TRANSLATIONS = {
     "ui.coverage.state.blocked": "חסומה",
     "ui.coverage.state.stale": "מיושנת",
     "ui.coverage.state.accepted": "אושרה",
+    ...COVERAGE_FILTER_TRANSLATIONS.he,
   },
 } as const;
 

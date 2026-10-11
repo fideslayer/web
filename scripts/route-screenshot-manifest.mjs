@@ -168,6 +168,12 @@ export const routes = [
       "app/workspace/[workspaceName]/systems/[systemId]/runs/screenshots/default.png",
   },
   {
+    path: "/workspace/development/systems/demo-system/runs",
+    output:
+      "app/workspace/[workspaceName]/systems/[systemId]/runs/screenshots/default.png",
+    viewport: "mobile",
+  },
+  {
     path: "/workspace/development/systems/empty-system/runs",
     output:
       "app/workspace/[workspaceName]/systems/[systemId]/runs/screenshots/empty.png",

@@ -68,8 +68,54 @@ test("hides the retry action until its coverage request completes", async () => 
   await expect.poll(() => retryCompleted).toBe(true);
 });
 
+test("returns to the full coverage list after clearing an empty state filter", async () => {
+  renderChangeCoverageBoard(async () => undefined);
+
+  await page.getByRole("textbox", { name: "Coverage state" }).click();
+  await page.getByRole("option", { name: "blocked" }).click();
+
+  await expect
+    .element(page.getByText("No changes match this coverage state."))
+    .toBeVisible();
+  await page.getByRole("button", { name: "Clear filter" }).click();
+
+  await expect
+    .element(page.getByRole("status"))
+    .toHaveTextContent("Showing 1 of 1 changes.");
+  await expect.element(page.getByText(flows[0].name)).toBeVisible();
+});
+
+test("filters mixed coverage and restores hidden rows", async () => {
+  const blockedFlow = {
+    ...flows[0],
+    id: "blocked-flow",
+    name: "Blocked flow",
+    instructions: "",
+  };
+  renderChangeCoverageBoard(async () => undefined, [flows[0], blockedFlow]);
+  await page.getByRole("textbox", { name: "Coverage state" }).click();
+  await page.getByRole("option", { name: "blocked" }).click();
+  await expect
+    .element(page.getByRole("status"))
+    .toHaveTextContent("Showing 1 of 2 changes.");
+  await expect
+    .element(page.getByText("Blocked flow", { exact: true }))
+    .toBeVisible();
+  await expect
+    .element(page.getByText(flows[0].name, { exact: true }))
+    .not.toBeInTheDocument();
+  await page.getByRole("button", { name: "Clear filter" }).click();
+  await expect
+    .element(page.getByRole("status"))
+    .toHaveTextContent("Showing 2 of 2 changes.");
+  await expect
+    .element(page.getByText(flows[0].name, { exact: true }))
+    .toBeVisible();
+});
+
 function renderChangeCoverageBoard(
   onStartRun: ChangeCoverageBoardProps["onStartRun"],
+  coverageFlows = [flows[0]],
 ) {
   container = document.createElement("div");
   document.body.append(container);
@@ -79,7 +125,7 @@ function renderChangeCoverageBoard(
       <MemoryRouter>
         <I18nProvider initialLocale="en">
           <ChangeCoverageBoard
-            flows={[flows[0]]}
+            flows={coverageFlows}
             onOpenRun={() => undefined}
             onStartRun={onStartRun}
             runs={[]}

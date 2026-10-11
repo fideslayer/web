@@ -8,6 +8,15 @@ export type CoverageState =
   | "blocked"
   | "stale"
   | "accepted";
+export const COVERAGE_STATES: CoverageState[] = [
+  "needs_run",
+  "running",
+  "ready_for_decision",
+  "blocked",
+  "stale",
+  "accepted",
+];
+export type CoverageStateFilter = "all" | CoverageState;
 type CoverageAction = "start" | "retry" | "open_result" | "none";
 
 export interface ChangeCoverageRow {
@@ -52,6 +61,20 @@ export function coverageCounts(rows: ChangeCoverageRow[]) {
       stale: 0,
     },
   );
+}
+
+export function filterCoverageRows(
+  rows: ChangeCoverageRow[],
+  state: CoverageStateFilter,
+) {
+  if (state === "all") return rows;
+  return rows.filter((row) => row.state === state);
+}
+
+export function isCoverageStateFilter(
+  value: string | null,
+): value is CoverageStateFilter {
+  return value === "all" || COVERAGE_STATES.some((state) => state === value);
 }
 
 function deriveChangeCoverageState(flow: Flow, run: Run | null): CoverageState {

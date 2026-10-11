@@ -95,6 +95,13 @@ export const NeedsRun: Story = {
   },
 };
 
+export const FilteredToBlocked: Story = {
+  args: {
+    ...MixedCoverage.args,
+    initialCoverageState: "blocked",
+  },
+};
+
 export const RunStartFailure: Story = {
   args: {
     ...NeedsRun.args,
