@@ -11,6 +11,7 @@ vi.mock("../../../../api", () => ({
   api: {
     listSystemMembers: vi.fn(),
     removeSystemMember: vi.fn(),
+    upsertSystemMember: vi.fn(),
   },
 }));
 

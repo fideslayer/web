@@ -110,6 +110,7 @@ export function SystemAccessSettingsCard({
           <>
             <SystemAccessMemberList
               isSaving={isSaving}
+              key={systemId}
               members={members}
               onRemove={setMemberToRemove}
               onUpdateRole={(memberUserId, nextRole) =>
