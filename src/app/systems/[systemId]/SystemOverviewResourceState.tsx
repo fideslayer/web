@@ -27,10 +27,16 @@ export function SystemOverviewResourceState({
 
   if (state === "missing")
     return (
-      <Alert color="yellow" role="alert" title={t("ui.system.notFound")}>
+      <Alert
+        bg="var(--mantine-color-body)"
+        color="gray"
+        role="alert"
+        styles={{ title: { color: "var(--mantine-color-text)" } }}
+        title={t("ui.system.notFound")}
+      >
         <Stack align="flex-start" gap="xs">
           <Text>{t("ui.system.notFoundDescription")}</Text>
-          <Button component={Link} href={APP_PATHS.home} variant="light">
+          <Button component={Link} href={APP_PATHS.home} variant="default">
             {t("ui.system.returnToSystems")}
           </Button>
         </Stack>
@@ -38,11 +44,20 @@ export function SystemOverviewResourceState({
     );
 
   return (
-    <Alert color="red" role="alert" title={t("ui.system.loadFailed")}>
+    <Alert
+      bg="var(--mantine-color-body)"
+      color="gray"
+      role="alert"
+      styles={{ title: { color: "var(--mantine-color-text)" } }}
+      title={t("ui.system.loadFailed")}
+    >
       <Stack align="flex-start" gap="xs">
         <Text>{t("ui.system.loadFailedDescription")}</Text>
-        <Button loading={isRetrying} onClick={onRetry} variant="light">
+        <Button loading={isRetrying} onClick={onRetry} variant="default">
           {t("ui.system.retry")}
+        </Button>
+        <Button component={Link} href={APP_PATHS.home} variant="default">
+          {t("ui.system.returnToSystems")}
         </Button>
       </Stack>
     </Alert>

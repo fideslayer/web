@@ -35,6 +35,9 @@ test("retries an unavailable System overview", async () => {
 
   await page.getByRole("button", { name: "Try again" }).click();
   expect(onRetry).toHaveBeenCalledOnce();
+  await expect
+    .element(page.getByRole("link", { name: "Return to Systems" }))
+    .toHaveAttribute("href", "/");
 });
 
 test("explains a missing System and offers a safe return", async () => {
