@@ -1,6 +1,7 @@
 // cspell:disable
 
 import { SYSTEM_ACCESS_TRANSLATIONS } from "./system-access.translation";
+import { SYSTEM_ACCESS_MEMBER_SEARCH_TRANSLATIONS } from "./system-access-member-search.translation";
 import { SYSTEM_ACCESS_REMOVE_MEMBER_TRANSLATIONS } from "./system-access-remove-member.translation";
 
 export const SYSTEM_SETTINGS_TRANSLATIONS = {
@@ -26,6 +27,7 @@ export const SYSTEM_SETTINGS_TRANSLATIONS = {
     "ui.system.deleteConfirmationLabel": "System name",
     "ui.system.deleteError": "The System could not be deleted. Try again.",
     ...SYSTEM_ACCESS_TRANSLATIONS.en,
+    ...SYSTEM_ACCESS_MEMBER_SEARCH_TRANSLATIONS.en,
     ...SYSTEM_ACCESS_REMOVE_MEMBER_TRANSLATIONS.en,
   },
   hi: {
@@ -50,6 +52,7 @@ export const SYSTEM_SETTINGS_TRANSLATIONS = {
     "ui.system.deleteConfirmationLabel": "सिस्टम का नाम",
     "ui.system.deleteError": "सिस्टम हटाया नहीं जा सका। फिर कोशिश करें।",
     ...SYSTEM_ACCESS_TRANSLATIONS.hi,
+    ...SYSTEM_ACCESS_MEMBER_SEARCH_TRANSLATIONS.hi,
     ...SYSTEM_ACCESS_REMOVE_MEMBER_TRANSLATIONS.hi,
   },
   es: {
@@ -76,6 +79,7 @@ export const SYSTEM_SETTINGS_TRANSLATIONS = {
     "ui.system.deleteError":
       "No se pudo eliminar el sistema. Inténtalo de nuevo.",
     ...SYSTEM_ACCESS_TRANSLATIONS.es,
+    ...SYSTEM_ACCESS_MEMBER_SEARCH_TRANSLATIONS.es,
     ...SYSTEM_ACCESS_REMOVE_MEMBER_TRANSLATIONS.es,
   },
   he: {
@@ -99,6 +103,7 @@ export const SYSTEM_SETTINGS_TRANSLATIONS = {
     "ui.system.deleteConfirmationLabel": "שם המערכת",
     "ui.system.deleteError": "לא ניתן היה למחוק את המערכת. נסו שוב.",
     ...SYSTEM_ACCESS_TRANSLATIONS.he,
+    ...SYSTEM_ACCESS_MEMBER_SEARCH_TRANSLATIONS.he,
     ...SYSTEM_ACCESS_REMOVE_MEMBER_TRANSLATIONS.he,
   },
 } as const;

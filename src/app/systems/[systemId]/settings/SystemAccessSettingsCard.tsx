@@ -116,6 +116,7 @@ export function SystemAccessSettingsCard({
                 void updateMemberRole(memberUserId, nextRole)
               }
               roleOptions={roleOptions}
+              systemId={systemId}
             />
             <SystemAccessMemberForm
               isSaving={upsertMember.isPending}
