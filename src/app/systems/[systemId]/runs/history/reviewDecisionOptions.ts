@@ -1,8 +1,12 @@
-import {
-  isReviewDecision,
-  REVIEW_DECISIONS,
-  type SystemRunHistoryFilters,
-} from "./historyFilterState";
+import type { SystemRunHistoryFilters } from "./historyFilterState";
+
+export const REVIEW_DECISIONS = ["pass", "block", "exception"] as const;
+
+function isReviewDecision(
+  decision: string,
+): decision is (typeof REVIEW_DECISIONS)[number] {
+  return REVIEW_DECISIONS.some((candidate) => candidate === decision);
+}
 
 type Translate = (
   key:

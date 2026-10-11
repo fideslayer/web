@@ -14,6 +14,7 @@ export function systemRunHistoryData(runs: Run[], flows: Flow[]) {
 export function filterSystemRuns(
   runs: Run[],
   {
+    archive,
     attentionOnly,
     createdAfter,
     createdBefore,
@@ -33,6 +34,13 @@ export function filterSystemRuns(
   );
 
   return runs
+    .filter((run) =>
+      archive === "all"
+        ? true
+        : archive === "archived"
+          ? Boolean(run.archived_at)
+          : !run.archived_at,
+    )
     .filter(
       (run) =>
         !attentionOnly || run.status === "blocked" || run.status === "failed",

@@ -1,5 +1,7 @@
 import type { Run } from "../../../../../api";
 import { z } from "zod";
+import { archiveFilterSchema } from "./runHistoryArchive";
+import { REVIEW_DECISIONS } from "./reviewDecisionOptions";
 
 export const RUN_STATUSES = [
   "ready",
@@ -11,14 +13,6 @@ export const RUN_STATUSES = [
   "failed",
 ] as const;
 
-export const REVIEW_DECISIONS = ["pass", "block", "exception"] as const;
-
-export function isReviewDecision(
-  decision: string,
-): decision is (typeof REVIEW_DECISIONS)[number] {
-  return REVIEW_DECISIONS.some((candidate) => candidate === decision);
-}
-
 export function isRunStatus(
   status: string,
 ): status is (typeof RUN_STATUSES)[number] {
@@ -26,6 +20,7 @@ export function isRunStatus(
 }
 
 export type SystemRunHistoryFilters = {
+  archive: z.infer<typeof archiveFilterSchema>;
   attentionOnly: boolean;
   createdAfter: string;
   createdBefore: string;
@@ -39,6 +34,7 @@ export type SystemRunHistoryFilters = {
 };
 
 export const DEFAULT_SYSTEM_RUN_HISTORY_FILTERS: SystemRunHistoryFilters = {
+  archive: "all",
   attentionOnly: false,
   createdAfter: "",
   createdBefore: "",
@@ -52,6 +48,7 @@ export const DEFAULT_SYSTEM_RUN_HISTORY_FILTERS: SystemRunHistoryFilters = {
 };
 
 const runHistorySearchSchema = z.object({
+  archive: archiveFilterSchema.catch("all"),
   attention: z.enum(["1"]).optional(),
   createdAfter: z.string().date().optional(),
   createdBefore: z.string().date().optional(),
@@ -68,6 +65,7 @@ export function parseSystemRunHistoryFilters(
   searchParameters: URLSearchParams,
 ): SystemRunHistoryFilters {
   const result = runHistorySearchSchema.safeParse({
+    archive: searchParameters.get("archive") ?? "all",
     attention: searchParameters.get("attention") ?? undefined,
     createdAfter: searchParameters.get("created_after") ?? undefined,
     createdBefore: searchParameters.get("created_before") ?? undefined,
@@ -83,6 +81,7 @@ export function parseSystemRunHistoryFilters(
   if (!result.success) return DEFAULT_SYSTEM_RUN_HISTORY_FILTERS;
 
   return {
+    archive: result.data.archive,
     attentionOnly: result.data.attention === "1",
     createdAfter:
       result.data.createdAfter ??
@@ -104,6 +103,7 @@ export function parseSystemRunHistoryFilters(
 }
 
 export function serializeSystemRunHistoryFilters({
+  archive,
   attentionOnly,
   createdAfter,
   createdBefore,
@@ -117,7 +117,7 @@ export function serializeSystemRunHistoryFilters({
 }: SystemRunHistoryFilters) {
   const searchParameters = new URLSearchParams();
   const normalizedQuery = query.trim();
-
+  if (archive !== "all") searchParameters.set("archive", archive);
   if (attentionOnly) searchParameters.set("attention", "1");
   if (createdAfter) searchParameters.set("created_after", createdAfter);
   if (createdBefore) searchParameters.set("created_before", createdBefore);

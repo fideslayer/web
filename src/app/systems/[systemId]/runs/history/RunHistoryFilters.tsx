@@ -15,6 +15,7 @@ import {
 } from "./reviewDecisionOptions";
 import { RunHistoryDateRangeFilters } from "./RunHistoryDateRangeFilters";
 import { RunHistoryResetButton } from "./RunHistoryResetButton";
+import { RunHistoryArchiveFilter } from "./RunHistoryArchiveFilter";
 
 type RunHistoryFiltersProps = {
   environmentKeys: string[];
@@ -41,6 +42,12 @@ export function RunHistoryFilters({
       onSubmit={(event) => event.preventDefault()}
     >
       <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
+        <RunHistoryArchiveFilter
+          value={filters.archive}
+          onChange={(archive) =>
+            onChange((current) => ({ ...current, archive }))
+          }
+        />
         <RunHistoryDateRangeFilters
           createdAfter={filters.createdAfter}
           createdBefore={filters.createdBefore}

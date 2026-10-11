@@ -1,4 +1,4 @@
-import { Anchor, Paper, Stack, Text, Title } from "@mantine/core";
+import { Anchor, Badge, Paper, Stack, Text, Title } from "@mantine/core";
 import Link from "next/link";
 import type { Flow, Run } from "../../../../../api";
 import { useTranslation } from "../../../../../i18n";
@@ -37,6 +37,9 @@ export function RunHistoryEntries({
         <Title order={3} size="h4">
           {flows.find((flow) => flow.id === run.flow_id)?.name ?? run.flow_id}
         </Title>
+        {run.archived_at ? (
+          <Badge w="fit-content">{t("ui.runs.archived")}</Badge>
+        ) : null}
         <Text className="muted" size="sm">
           {new Date(run.created_at).toLocaleString()}
         </Text>

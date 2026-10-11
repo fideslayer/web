@@ -15,6 +15,7 @@ describe("System Run History filter search parameters", () => {
         ),
       ),
     ).toEqual({
+      archive: "all",
       attentionOnly: true,
       createdAfter: "2026-08-18",
       createdBefore: "2026-08-19",
@@ -37,6 +38,7 @@ describe("System Run History filter search parameters", () => {
   it("omits defaults to keep shareable history links focused", () => {
     expect(
       serializeSystemRunHistoryFilters({
+        archive: "all",
         attentionOnly: true,
         createdAfter: "2026-08-18",
         createdBefore: "2026-08-19",

@@ -1,7 +1,9 @@
 // cspell:disable
+import { RUN_HISTORY_ARCHIVE_TRANSLATIONS } from "./run-history-archive.translation";
 
 export const RUN_HISTORY_TRANSLATIONS = {
   en: {
+    ...RUN_HISTORY_ARCHIVE_TRANSLATIONS.en,
     "ui.system.allEnvironments": "All environments",
     "ui.system.allReviewDecisions": "All review decisions",
     "ui.system.clearRunFilters": "Clear filters",
@@ -34,6 +36,7 @@ export const RUN_HISTORY_TRANSLATIONS = {
     "ui.system.unreviewed": "Not reviewed",
   },
   hi: {
+    ...RUN_HISTORY_ARCHIVE_TRANSLATIONS.hi,
     "ui.system.allEnvironments": "सभी परिवेश",
     "ui.system.allReviewDecisions": "सभी समीक्षा निर्णय",
     "ui.system.clearRunFilters": "फ़िल्टर साफ़ करें",
@@ -66,6 +69,7 @@ export const RUN_HISTORY_TRANSLATIONS = {
     "ui.system.unreviewed": "समीक्षा नहीं की गई",
   },
   es: {
+    ...RUN_HISTORY_ARCHIVE_TRANSLATIONS.es,
     "ui.system.allEnvironments": "Todos los entornos",
     "ui.system.allReviewDecisions": "Todas las decisiones de revisión",
     "ui.system.clearRunFilters": "Borrar filtros",
@@ -101,6 +105,7 @@ export const RUN_HISTORY_TRANSLATIONS = {
     "ui.system.unreviewed": "Sin revisión",
   },
   he: {
+    ...RUN_HISTORY_ARCHIVE_TRANSLATIONS.he,
     "ui.system.allEnvironments": "כל הסביבות",
     "ui.system.allReviewDecisions": "כל החלטות הסקירה",
     "ui.system.clearRunFilters": "ניקוי מסננים",
