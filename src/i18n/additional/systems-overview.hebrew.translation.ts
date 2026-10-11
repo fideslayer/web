@@ -32,6 +32,13 @@ export const SYSTEMS_OVERVIEW_HEBREW_TRANSLATIONS = {
   "ui.systemsOverview.createFlow": "יצירת זרימה",
   "ui.systemsOverview.startFirstRun": "התחלת הרצה ראשונה",
   "ui.systemsOverview.manageDisable": "ניהול / השבתה",
+  "ui.systemsOverview.search": "חיפוש מערכות",
+  "ui.systemsOverview.searchPlaceholder": "חיפוש לפי שם או מזהה",
+  "ui.systemsOverview.clearSearch": "ניקוי החיפוש",
+  "ui.systemsOverview.resultCount": "מוצגות {filtered} מתוך {total} מערכות",
+  "ui.systemsOverview.searchEmptyTitle": "לא נמצאו מערכות תואמות",
+  "ui.systemsOverview.searchEmptyDescription":
+    "יש לנסות שם או מזהה מערכת אחרים, או לנקות את החיפוש.",
   "ui.systemsOverview.emptyTitle": "אין עדיין מערכות",
   "ui.systemsOverview.emptyDescription":
     "יש ליצור את המערכת הראשונה כדי להגדיר את גבול המוצר/האתר ש־FidesLayer צריך לבדוק.",

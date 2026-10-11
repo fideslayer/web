@@ -97,3 +97,13 @@ export const Overview: Story = {
     </WorkspaceContextProvider>
   ),
 };
+
+export const NoMatchingSearch: Story = {
+  ...Overview,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.type(
+      canvas.getByRole("searchbox", { name: "Search systems" }),
+      "missing-system",
+    );
+  },
+};

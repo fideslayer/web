@@ -38,6 +38,13 @@ export const SYSTEMS_OVERVIEW_TRANSLATIONS = {
     "ui.systemsOverview.createFlow": "Create a Flow",
     "ui.systemsOverview.startFirstRun": "Start first Run",
     "ui.systemsOverview.manageDisable": "Manage / disable",
+    "ui.systemsOverview.search": "Search systems",
+    "ui.systemsOverview.searchPlaceholder": "Search by name or ID",
+    "ui.systemsOverview.clearSearch": "Clear search",
+    "ui.systemsOverview.resultCount": "Showing {filtered} of {total} systems",
+    "ui.systemsOverview.searchEmptyTitle": "No matching systems",
+    "ui.systemsOverview.searchEmptyDescription":
+      "Try a different system name or ID, or clear the search.",
     "ui.systemsOverview.emptyTitle": "No Systems yet",
     "ui.systemsOverview.emptyDescription":
       "Create your first System to define the product/site boundary FidesLayer should validate.",
@@ -76,6 +83,14 @@ export const SYSTEMS_OVERVIEW_TRANSLATIONS = {
     "ui.systemsOverview.createFlow": "फ़्लो बनाएं",
     "ui.systemsOverview.startFirstRun": "पहला रन शुरू करें",
     "ui.systemsOverview.manageDisable": "प्रबंधित/अक्षम करें",
+    "ui.systemsOverview.search": "सिस्टम खोजें",
+    "ui.systemsOverview.searchPlaceholder": "नाम या आईडी से खोजें",
+    "ui.systemsOverview.clearSearch": "खोज साफ़ करें",
+    "ui.systemsOverview.resultCount":
+      "{total} में से {filtered} सिस्टम दिखाए जा रहे हैं",
+    "ui.systemsOverview.searchEmptyTitle": "कोई मेल खाता सिस्टम नहीं",
+    "ui.systemsOverview.searchEmptyDescription":
+      "कोई दूसरा सिस्टम नाम या आईडी आज़माएं, या खोज साफ़ करें।",
     "ui.systemsOverview.emptyTitle": "अभी तक कोई सिस्टम नहीं",
     "ui.systemsOverview.emptyDescription":
       "उत्पाद/साइट सीमा को परिभाषित करने के लिए अपना पहला सिस्टम बनाएं जिसे FidesLayer द्वारा मान्य किया जाना चाहिए।",
@@ -115,6 +130,14 @@ export const SYSTEMS_OVERVIEW_TRANSLATIONS = {
     "ui.systemsOverview.createFlow": "Crear un flujo",
     "ui.systemsOverview.startFirstRun": "Iniciar primera ejecución",
     "ui.systemsOverview.manageDisable": "Gestionar / desactivar",
+    "ui.systemsOverview.search": "Buscar sistemas",
+    "ui.systemsOverview.searchPlaceholder": "Buscar por nombre o ID",
+    "ui.systemsOverview.clearSearch": "Borrar búsqueda",
+    "ui.systemsOverview.resultCount":
+      "Mostrando {filtered} de {total} sistemas",
+    "ui.systemsOverview.searchEmptyTitle": "No hay sistemas coincidentes",
+    "ui.systemsOverview.searchEmptyDescription":
+      "Prueba con otro nombre o ID de sistema, o borra la búsqueda.",
     "ui.systemsOverview.emptyTitle": "Aún no hay sistemas",
     "ui.systemsOverview.emptyDescription":
       "Crea tu primer sistema para definir el límite de producto/sitio que FidesLayer debe validar.",
