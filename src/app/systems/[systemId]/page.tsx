@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { Alert, Button, Group, Loader, Stack, Text } from "@mantine/core";
 // .use-in-run-link is defined here; the checklist below is the only
 // consumer on this page tree that isn't already under settings-page.css.
 import "../../../components/SettingsPage/settings-page.part-3.css";
@@ -14,6 +13,8 @@ import { SystemRunHistoryCard } from "./SystemRunHistoryCard";
 import { SystemReportReadinessCard } from "./SystemReportReadinessCard";
 import { SystemRunReadinessCard } from "./SystemRunReadinessCard";
 import { systemDashboardPaths } from "./system-dashboard-paths";
+import { SystemOverviewResourceState } from "./SystemOverviewResourceState";
+import { systemOverviewResourceState } from "./system-overview-resource-state";
 
 export function SystemPage() {
   const {
@@ -24,6 +25,12 @@ export function SystemPage() {
   const { t } = useTranslation();
   const decodedSystemId = decodeURIComponent(systemId);
   const systemQuery = useSystemQuery(decodedSystemId);
+  const system = systemQuery.data;
+  const resourceState = systemOverviewResourceState({
+    hasSystem: Boolean(system),
+    isError: systemQuery.isError,
+    isPending: systemQuery.isPending,
+  });
   // screenshot-policy: nonvisual-navigation-rewire (preserve UUID workspace scope)
   const {
     environmentsPath,
@@ -45,31 +52,19 @@ export function SystemPage() {
       <div className="page-header">
         <p className="eyebrow">{t("ui.system.pageEyebrow")}</p>
         <h2 id="system-page-title">
-          {systemQuery.isPending
-            ? t("ui.system.loading")
-            : (systemQuery.data?.name ??
-              decodedSystemId ??
-              t("ui.system.pageEyebrow"))}
+          {resourceState === "ready"
+            ? system?.name
+            : t("ui.system.pageEyebrow")}
         </h2>
         <p className="muted">{t("ui.system.pageDescription")}</p>
       </div>
-      {systemQuery.isPending ? (
-        <Group aria-live="polite" gap="xs">
-          <Loader size="sm" />
-          <Text c="dimmed">{t("ui.system.loading")}</Text>
-        </Group>
-      ) : null}
-      {systemQuery.isError ? (
-        <Alert color="red" role="alert" title={t("ui.system.loadFailed")}>
-          <Stack align="flex-start" gap="xs">
-            <Text>{t("ui.system.loadFailedDescription")}</Text>
-            <Button onClick={() => void systemQuery.refetch()} variant="light">
-              {t("ui.system.retry")}
-            </Button>
-          </Stack>
-        </Alert>
-      ) : null}
-      {!systemQuery.isPending && !systemQuery.isError ? (
+      {resourceState !== "ready" || !system ? (
+        <SystemOverviewResourceState
+          isRetrying={systemQuery.isFetching}
+          onRetry={() => void systemQuery.refetch()}
+          state={resourceState === "ready" ? "missing" : resourceState}
+        />
+      ) : (
         <>
           <div className="settings-card settings-link-card">
             <div>
@@ -123,7 +118,7 @@ export function SystemPage() {
             workspaceName={workspaceName}
           />
         </>
-      ) : null}
+      )}
     </section>
   );
 }
