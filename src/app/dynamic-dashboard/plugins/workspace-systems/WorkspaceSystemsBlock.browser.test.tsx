@@ -90,6 +90,28 @@ test("without a selection it explains workspace-level context and offers no clea
   expect(buttons()).toHaveLength(2);
 });
 
+test("filters systems, reports result counts, and clears a no-match search", async () => {
+  render({ selectedSystemId: "b" });
+  const search = container?.querySelector<HTMLInputElement>("input");
+  expect(search).toBeDefined();
+  await userEvent.fill(search!, "alpha");
+  expect(text()).toContain("Showing 1 of 2 systems");
+  expect(buttons().map((button) => button.textContent)).toEqual([
+    "Clear search",
+    "Alpha",
+    "Clear selection",
+  ]);
+  await userEvent.fill(search!, "missing");
+  expect(text()).toContain("No systems match your search.");
+  const reset = buttons().find(
+    (button) => button.textContent === "Clear search",
+  );
+  expect(reset).toBeDefined();
+  await userEvent.click(reset!);
+  expect(text()).toContain("Showing 2 of 2 systems");
+  expect(text()).toContain("The assistant is using Beta as context.");
+});
+
 test.each(["he", "hi"] as const)("renders %s labels", (locale) => {
   render({ selectedSystemId: "a" }, locale);
   expect(buttons()[0].getAttribute("aria-label")).toContain("Alpha");

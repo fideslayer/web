@@ -18,6 +18,12 @@ const ENGLISH_TRANSLATIONS = {
     "No system selected. The assistant uses workspace-level context.",
   "app.dashboard.workspaceSystems.clear": "Clear selection",
   "app.dashboard.workspaceSystems.noSelection": "No system selected",
+  "app.dashboard.workspaceSystems.search": "Search systems",
+  "app.dashboard.workspaceSystems.searchPlaceholder": "Search systems",
+  "app.dashboard.workspaceSystems.resultCount":
+    "Showing {filtered} of {total} systems",
+  "app.dashboard.workspaceSystems.searchEmpty": "No systems match your search.",
+  "app.dashboard.workspaceSystems.clearSearch": "Clear search",
 } as const;
 
 export type WorkspaceSystemsTranslationKey = keyof typeof ENGLISH_TRANSLATIONS;
@@ -42,6 +48,13 @@ export const WORKSPACE_SYSTEMS_TRANSLATIONS = {
       "Ningún sistema seleccionado. El asistente usa el contexto del workspace.",
     "app.dashboard.workspaceSystems.clear": "Borrar selección",
     "app.dashboard.workspaceSystems.noSelection": "Ningún sistema seleccionado",
+    "app.dashboard.workspaceSystems.search": "Buscar sistemas",
+    "app.dashboard.workspaceSystems.searchPlaceholder": "Buscar sistemas",
+    "app.dashboard.workspaceSystems.resultCount":
+      "Mostrando {filtered} de {total} sistemas",
+    "app.dashboard.workspaceSystems.searchEmpty":
+      "Ningún sistema coincide con tu búsqueda.",
+    "app.dashboard.workspaceSystems.clearSearch": "Borrar búsqueda",
   },
   he: {
     "app.dashboard.workspaceSystems": "מערכות סביבת העבודה",
@@ -59,6 +72,12 @@ export const WORKSPACE_SYSTEMS_TRANSLATIONS = {
       "לא נבחרה מערכת. העוזר משתמש בהקשר של סביבת העבודה.",
     "app.dashboard.workspaceSystems.clear": "ניקוי הבחירה",
     "app.dashboard.workspaceSystems.noSelection": "לא נבחרה מערכת",
+    "app.dashboard.workspaceSystems.search": "חיפוש מערכות",
+    "app.dashboard.workspaceSystems.searchPlaceholder": "חיפוש מערכות",
+    "app.dashboard.workspaceSystems.resultCount":
+      "מוצגות {filtered} מתוך {total} מערכות",
+    "app.dashboard.workspaceSystems.searchEmpty": "אין מערכות שתואמות לחיפוש.",
+    "app.dashboard.workspaceSystems.clearSearch": "ניקוי החיפוש",
   },
   hi: {
     "app.dashboard.workspaceSystems": "कार्यस्थान के सिस्टम",
@@ -78,6 +97,13 @@ export const WORKSPACE_SYSTEMS_TRANSLATIONS = {
       "कोई सिस्टम चयनित नहीं है। सहायक कार्यस्थान-स्तरीय संदर्भ का उपयोग करता है।",
     "app.dashboard.workspaceSystems.clear": "चयन हटाएँ",
     "app.dashboard.workspaceSystems.noSelection": "कोई सिस्टम चयनित नहीं",
+    "app.dashboard.workspaceSystems.search": "सिस्टम खोजें",
+    "app.dashboard.workspaceSystems.searchPlaceholder": "सिस्टम खोजें",
+    "app.dashboard.workspaceSystems.resultCount":
+      "{total} में से {filtered} सिस्टम दिखाए जा रहे हैं",
+    "app.dashboard.workspaceSystems.searchEmpty":
+      "कोई सिस्टम आपकी खोज से मेल नहीं खाता।",
+    "app.dashboard.workspaceSystems.clearSearch": "खोज साफ़ करें",
   },
 } as const satisfies Record<
   Locale,

@@ -1,8 +1,9 @@
 import { Alert, Button, Group, Loader, Stack, Text } from "@mantine/core";
+import { useState } from "react";
 import { X } from "lucide-react";
 import { useTranslation } from "../../../../i18n";
 import type { SystemRecord } from "../../../../systems";
-import { SystemRow } from "./WorkspaceSystemsRow";
+import { WorkspaceSystemsSearch } from "./WorkspaceSystemsSearch";
 import "./workspace-systems.css";
 
 export type WorkspaceSystemsBlockProps = {
@@ -23,6 +24,7 @@ export function WorkspaceSystemsBlock({
   onRetry,
 }: WorkspaceSystemsBlockProps) {
   const { t } = useTranslation();
+  const [query, setQuery] = useState("");
   const selected = systems.find(({ id }) => id === selectedSystemId);
   if (status === "loading")
     return (
@@ -57,22 +59,13 @@ export function WorkspaceSystemsBlock({
             })
           : t("app.dashboard.workspaceSystems.none")}
       </Text>
-      <ul
-        className="workspace-systems-list"
-        aria-label={t("app.dashboard.workspaceSystems.list")}
-      >
-        {systems.map(({ id, name }) => (
-          <li key={id}>
-            <SystemRow
-              name={name}
-              isSelected={id === selectedSystemId}
-              selectedLabel={t("app.dashboard.workspaceSystems.selectedBadge")}
-              ariaLabel={t("app.dashboard.workspaceSystems.select", { name })}
-              onSelect={() => onSelect(id)}
-            />
-          </li>
-        ))}
-      </ul>
+      <WorkspaceSystemsSearch
+        onSelect={onSelect}
+        query={query}
+        selectedSystemId={selectedSystemId}
+        setQuery={setQuery}
+        systems={systems}
+      />
       {selected ? (
         <Button
           size="xs"
