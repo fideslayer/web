@@ -29,6 +29,7 @@
     "audit:wcag": "node scripts/route-screenshots.mjs --a11y",
     "test": "VITE_DEV_AUTH_BYPASS=true vitest run",
     "test:browser": "VITE_DEV_AUTH_BYPASS=true vitest run --config vitest.browser.config.ts",
+    "test:run-log-download": "node scripts/run-log-download.browser-check.mjs",
     "test:run-log-search": "node scripts/run-log-search.browser-check.mjs",
     "test:system-access-removal": "node scripts/system-access-removal.browser-check.mjs",
     "test:system-member-search": "node scripts/system-member-search.browser-check.mjs",

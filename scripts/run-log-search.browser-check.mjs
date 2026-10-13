@@ -30,7 +30,7 @@ try {
         await search.fill("no-entry-matches-this-search-12345");
         assert.equal(await page.locator("p.report").count(), 0);
         assert.ok(await page.getByRole("status").textContent());
-        const clear = page.getByRole("button").filter({ hasText: /.+/ });
+        const clear = page.locator('button[data-variant="light"]');
         await clear.click();
         assert.equal(await search.inputValue(), "");
         assert.equal(

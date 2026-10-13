@@ -87,11 +87,17 @@ test("distinguishes no available logs from no search matches", async () => {
   await expect
     .element(page.getByRole("status"))
     .toHaveTextContent("No log entries are available for this run yet.");
+  await expect
+    .element(page.getByRole("button", { name: "Download matching logs" }))
+    .toBeDisabled();
 });
 
 test("never exposes Kubernetes logs or their search controls outside developer mode", async () => {
   renderLogs(logs, true);
   await expect.element(page.getByText("Manual run actions")).toBeVisible();
   await expect.element(page.getByRole("searchbox")).not.toBeInTheDocument();
+  await expect
+    .element(page.getByRole("button", { name: "Download matching logs" }))
+    .not.toBeInTheDocument();
   expect(container?.textContent).not.toContain("ERROR");
 });

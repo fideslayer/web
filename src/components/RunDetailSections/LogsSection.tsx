@@ -3,6 +3,7 @@ import { useId, useRef, useState } from "react";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 import { useTranslation } from "../../i18n";
 import { filterRunLogs } from "./filter-run-logs";
+import { RunLogsDownload } from "./RunLogsDownload";
 
 export function LogsSection({
   devMode = false,
@@ -59,6 +60,11 @@ export function LogsSection({
                   total: String(logs.length),
                 })}
         </Text>
+        <RunLogsDownload
+          logs={logs}
+          matchingLogs={filteredLogs}
+          query={query}
+        />
         {query.length > 0 ? (
           <Button
             variant="light"
