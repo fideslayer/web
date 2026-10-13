@@ -9,7 +9,7 @@ import {
 } from "../../../queries/systemMembers";
 import { SystemAccessFeedback } from "./SystemAccessFeedback";
 import { SystemAccessMemberForm } from "./SystemAccessMemberForm";
-import { SystemAccessMemberList } from "./SystemAccessMemberList";
+import { SystemAccessMemberDirectory } from "./SystemAccessMemberDirectory";
 import { SystemAccessRemoveMemberConfirmation } from "./SystemAccessRemoveMemberConfirmation";
 
 import {
@@ -108,7 +108,8 @@ export function SystemAccessSettingsCard({
         />
         {!membersQuery.isPending && !membersQuery.isError ? (
           <>
-            <SystemAccessMemberList
+            <SystemAccessMemberDirectory
+              key={systemId}
               isSaving={isSaving}
               members={members}
               onRemove={setMemberToRemove}

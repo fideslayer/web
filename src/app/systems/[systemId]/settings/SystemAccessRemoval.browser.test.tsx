@@ -77,7 +77,9 @@ test("System settings confirms the selected member before the existing API mutat
   await dialog.getByRole("button", { name: "Remove access" }).click();
   await expect.element(dialog).not.toBeInTheDocument();
   await expect
-    .element(page.getByRole("status"))
+    .element(
+      page.getByRole("status").filter({ hasText: "Teammate access removed." }),
+    )
     .toHaveTextContent("Teammate access removed.");
   await expect
     .element(page.getByText("No teammates have access to this System yet."))

@@ -34,7 +34,9 @@ export function SystemAccessMemberList({
           key={member.user_id}
           wrap="wrap"
         >
-          <Text fw={600}>{member.user_id}</Text>
+          <Text fw={600} style={{ overflowWrap: "anywhere", minWidth: 0 }}>
+            {member.user_id}
+          </Text>
           <Group align="end" wrap="wrap">
             <Select
               aria-label={t("ui.system.accessRoleFor", {
