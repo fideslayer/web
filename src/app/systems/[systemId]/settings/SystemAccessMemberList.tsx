@@ -1,9 +1,11 @@
 import { Button, Group, Select, Stack, Text } from "@mantine/core";
+import { useState } from "react";
 import type {
   SystemMember,
   SystemMemberRole,
 } from "../../../../systemAccessTypes";
 import { useTranslation } from "../../../../i18n";
+import { SystemAccessMemberFilters } from "./SystemAccessMemberFilters";
 
 type SystemAccessMemberListProperties = {
   isSaving: boolean;
@@ -21,20 +23,46 @@ export function SystemAccessMemberList({
   roleOptions,
 }: SystemAccessMemberListProperties) {
   const { t } = useTranslation();
+  const [search, setSearch] = useState("");
+  const [role, setRole] = useState<SystemMemberRole | "all">("all");
+  const query = search.trim().toLowerCase();
+  const filteredMembers = members.filter(
+    (member) =>
+      member.user_id.toLowerCase().includes(query) &&
+      (role === "all" || member.role === role),
+  );
 
   if (members.length === 0)
     return <Text c="dimmed">{t("ui.system.accessEmpty")}</Text>;
 
   return (
     <Stack gap="xs">
-      {members.map((member) => (
+      <SystemAccessMemberFilters
+        search={search}
+        role={role}
+        roleOptions={roleOptions}
+        onSearch={setSearch}
+        onRole={setRole}
+      />
+      <Text role="status" aria-live="polite" c="dimmed">
+        {t("ui.system.accessFilterCount", {
+          count: String(filteredMembers.length),
+          total: String(members.length),
+        })}
+        {filteredMembers.length === 0
+          ? ` ${t("ui.system.accessNoMatches")}`
+          : null}
+      </Text>
+      {filteredMembers.map((member) => (
         <Group
           align="end"
           justify="space-between"
           key={member.user_id}
           wrap="wrap"
         >
-          <Text fw={600}>{member.user_id}</Text>
+          <Text fw={600} style={{ overflowWrap: "anywhere", minWidth: 0 }}>
+            {member.user_id}
+          </Text>
           <Group align="end" wrap="wrap">
             <Select
               aria-label={t("ui.system.accessRoleFor", {
