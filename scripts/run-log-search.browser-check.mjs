@@ -21,18 +21,30 @@ try {
       try {
         const page = await context.newPage();
         await page.goto(
-          `${base}/iframe.html?id=components-rundetailsections--logs&viewMode=story`,
+          `${base}/iframe.html?id=components-rundetailsections--log-severity&viewMode=story`,
         );
         const search = page.getByRole("searchbox");
         await search.waitFor();
         const initialLogs = await page.locator("p.report").textContent();
         assert.ok(initialLogs?.length);
+        const severity = page.getByRole("combobox");
+        await severity.selectOption("warning");
+        assert.equal(
+          await page.locator("p.report").textContent(),
+          "WARN [cache]: retrying request",
+        );
+        await severity.selectOption("error");
+        assert.equal(
+          await page.locator("p.report").textContent(),
+          "ERROR [api]: failed\n  at fetch()",
+        );
         await search.fill("no-entry-matches-this-search-12345");
         assert.equal(await page.locator("p.report").count(), 0);
         assert.ok(await page.getByRole("status").textContent());
         const clear = page.getByRole("button").filter({ hasText: /.+/ });
         await clear.click();
         assert.equal(await search.inputValue(), "");
+        assert.equal(await severity.inputValue(), "all");
         assert.equal(
           await search.evaluate(
             (element) => element === document.activeElement,
@@ -52,12 +64,12 @@ try {
           .analyze();
         assert.deepEqual(audit.violations, []);
         await page.screenshot({
-          path: `src/components/RunDetailSections/screenshots/log-search-${locale}-${name}.png`,
+          path: `src/components/RunDetailSections/screenshots/log-severity-${locale}-${name}.png`,
           fullPage: true,
           animations: "disabled",
         });
         console.log(
-          `${locale} ${name}: search, clear, focus, overflow and WCAG AA passed`,
+          `${locale} ${name}: severity, combined search, clear, focus, overflow and WCAG AA passed`,
         );
       } finally {
         await context.close();

@@ -83,6 +83,19 @@ export const Logs: Story = {
   render: () => <LogsSection logs={evidence.logs} />,
 };
 
+export const LogSeverity: Story = {
+  render: () => (
+    <LogsSection
+      logs={[
+        "Starting run",
+        "ERROR [api]: failed\n  at fetch()",
+        "WARN [cache]: retrying request",
+        "Run complete",
+      ]}
+    />
+  ),
+};
+
 export const KubernetesLogsHiddenUntilDevMode: Story = {
   render: () => (
     <LogsSection devMode={false} isKubernetesRuntime logs={evidence.logs} />

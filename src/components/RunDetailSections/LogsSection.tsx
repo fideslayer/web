@@ -1,8 +1,10 @@
-import { Button, Stack, Text, TextInput } from "@mantine/core";
+import { Button, NativeSelect, Stack, Text, TextInput } from "@mantine/core";
 import { useId, useRef, useState } from "react";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 import { useTranslation } from "../../i18n";
-import { filterRunLogs } from "./filter-run-logs";
+import { filterRunLogs, type RunLogSeverity } from "./filter-run-logs";
+
+const severityOptions = ["all", "error", "warning"] as const;
 
 export function LogsSection({
   devMode = false,
@@ -15,9 +17,11 @@ export function LogsSection({
 }) {
   const { t } = useTranslation();
   const [query, setQuery] = useState("");
+  const [severity, setSeverity] = useState<RunLogSeverity>("all");
   const input = useRef<HTMLInputElement>(null);
   const resultsId = useId();
-  const filteredLogs = filterRunLogs(logs, query);
+  const filteredLogs = filterRunLogs(logs, query, severity);
+  const hasFilters = query.length > 0 || severity !== "all";
 
   if (isKubernetesRuntime && !devMode) {
     return (
@@ -49,6 +53,21 @@ export function LogsSection({
           onChange={(event) => setQuery(event.currentTarget.value)}
           aria-controls={resultsId}
         />
+        <NativeSelect
+          data={severityOptions.map((value) => ({
+            value,
+            label: t(`ui.runLogs.severity.${value}`),
+          }))}
+          label={t("ui.runLogs.severity")}
+          value={severity}
+          onChange={(event) => {
+            const value = event.currentTarget.value;
+            if (value === "all" || value === "error" || value === "warning") {
+              setSeverity(value);
+            }
+          }}
+          aria-controls={resultsId}
+        />
         <Text role="status" aria-live="polite">
           {logs.length === 0
             ? t("ui.runLogs.empty")
@@ -59,12 +78,13 @@ export function LogsSection({
                   total: String(logs.length),
                 })}
         </Text>
-        {query.length > 0 ? (
+        {hasFilters ? (
           <Button
             variant="light"
             w="fit-content"
             onClick={() => {
               setQuery("");
+              setSeverity("all");
               input.current?.focus();
             }}
           >
