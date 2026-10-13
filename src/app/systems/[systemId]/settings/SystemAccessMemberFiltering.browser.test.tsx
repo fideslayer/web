@@ -16,14 +16,16 @@ vi.mock("../../../../api", () => ({
   },
 }));
 
-const members = [
-  ["auth0|Alpha-owner", "owner"],
-  ["auth0|Manager-teammate", "manager"],
-  ["auth0|Viewer-teammate", "viewer"],
-].map(([user_id, role]) => ({
+const members: SystemMember[] = (
+  [
+    ["auth0|Alpha-owner", "owner"],
+    ["auth0|Manager-teammate", "manager"],
+    ["auth0|Viewer-teammate", "viewer"],
+  ] as const
+).map(([user_id, role]) => ({
   system_id: "system-alpha",
   user_id,
-  role: role as SystemMember["role"],
+  role,
 }));
 
 let root: ReturnType<typeof createRoot> | undefined;
