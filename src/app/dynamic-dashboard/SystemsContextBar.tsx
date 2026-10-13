@@ -1,4 +1,5 @@
-import { Alert, Button, Group, Stack, Text } from "@mantine/core";
+import { Alert, Button, Group, Stack, Text, TextInput } from "@mantine/core";
+import { useRef } from "react";
 import { useTranslation } from "../../i18n";
 export function SystemsContextBar({
   name,
@@ -6,8 +7,12 @@ export function SystemsContextBar({
   canShow,
   pending,
   failed,
+  search,
+  filteredCount,
+  totalCount,
   page,
   pages,
+  onSearchChange,
   onShow,
   onClose,
   onClear,
@@ -17,13 +22,23 @@ export function SystemsContextBar({
   canShow: boolean;
   pending: boolean;
   failed: boolean;
+  search: string;
+  filteredCount: number;
+  totalCount: number;
   page: number;
   pages: number;
+  onSearchChange: (query: string) => void;
   onShow: () => void;
   onClose: () => void;
   onClear: () => void;
 }) {
   const { t } = useTranslation();
+  const searchInput = useRef<HTMLInputElement>(null);
+  const hasSearch = Boolean(search.trim());
+  const clearSearch = () => {
+    onSearchChange("");
+    searchInput.current?.focus();
+  };
   return (
     <div className="systems-context-bar">
       {open && (
@@ -34,6 +49,28 @@ export function SystemsContextBar({
           <Text size="xs" className="systems-context-bar-helper">
             {t("app.dashboard.picker.helper")}
           </Text>
+          <TextInput
+            ref={searchInput}
+            label={t("app.dashboard.picker.search")}
+            maxLength={200}
+            onChange={(event) => onSearchChange(event.currentTarget.value)}
+            placeholder={t("app.dashboard.picker.searchPlaceholder")}
+            type="search"
+            value={search}
+          />
+          <Group aria-live="polite" gap="xs" role="status">
+            <Text size="sm">
+              {t("app.dashboard.picker.resultCount", {
+                filtered: String(filteredCount),
+                total: String(totalCount),
+              })}
+            </Text>
+            {hasSearch ? (
+              <Button onClick={clearSearch} size="xs" variant="subtle">
+                {t("app.dashboard.picker.clearSearch")}
+              </Button>
+            ) : null}
+          </Group>
         </Stack>
       )}
       <Group justify="space-between" gap="xs" wrap="nowrap">

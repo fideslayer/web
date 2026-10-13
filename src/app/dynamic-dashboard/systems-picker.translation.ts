@@ -11,6 +11,11 @@ const english = {
     "The dashboard change could not be saved. Please try again.",
   "app.dashboard.picker.busy":
     "Finish the current response or approval before changing the system view.",
+  "app.dashboard.picker.search": "Search systems",
+  "app.dashboard.picker.searchPlaceholder": "Search by system name",
+  "app.dashboard.picker.resultCount": "Showing {filtered} of {total} systems.",
+  "app.dashboard.picker.clearSearch": "Clear search",
+  "app.dashboard.picker.noResults": "No systems match your search.",
 } as const;
 export type SystemsPickerTranslationKey = keyof typeof english;
 export const SYSTEMS_PICKER_TRANSLATIONS = {
@@ -28,6 +33,13 @@ export const SYSTEMS_PICKER_TRANSLATIONS = {
       "No se pudo guardar el cambio del panel. Inténtalo de nuevo.",
     "app.dashboard.picker.busy":
       "Finaliza la respuesta o aprobación actual antes de cambiar la vista.",
+    "app.dashboard.picker.search": "Buscar sistemas",
+    "app.dashboard.picker.searchPlaceholder": "Buscar por nombre del sistema",
+    "app.dashboard.picker.resultCount":
+      "Mostrando {filtered} de {total} sistemas.",
+    "app.dashboard.picker.clearSearch": "Borrar búsqueda",
+    "app.dashboard.picker.noResults":
+      "Ningún sistema coincide con tu búsqueda.",
   },
   he: {
     "app.dashboard.picker.change": "החלפת מערכת",
@@ -41,6 +53,12 @@ export const SYSTEMS_PICKER_TRANSLATIONS = {
       "לא ניתן לשמור את השינוי בלוח הבקרה. יש לנסות שוב.",
     "app.dashboard.picker.busy":
       "יש לסיים את התשובה או האישור הנוכחיים לפני החלפת התצוגה.",
+    "app.dashboard.picker.search": "חיפוש מערכות",
+    "app.dashboard.picker.searchPlaceholder": "חיפוש לפי שם מערכת",
+    "app.dashboard.picker.resultCount":
+      "מוצגות {filtered} מתוך {total} מערכות.",
+    "app.dashboard.picker.clearSearch": "ניקוי החיפוש",
+    "app.dashboard.picker.noResults": "אין מערכות שתואמות לחיפוש.",
   },
   hi: {
     "app.dashboard.picker.change": "सिस्टम बदलें",
@@ -54,6 +72,12 @@ export const SYSTEMS_PICKER_TRANSLATIONS = {
       "डैशबोर्ड का बदलाव सहेजा नहीं जा सका। फिर से कोशिश करें।",
     "app.dashboard.picker.busy":
       "दृश्य बदलने से पहले वर्तमान उत्तर या अनुमति पूरी करें।",
+    "app.dashboard.picker.search": "सिस्टम खोजें",
+    "app.dashboard.picker.searchPlaceholder": "सिस्टम नाम से खोजें",
+    "app.dashboard.picker.resultCount":
+      "{total} में से {filtered} सिस्टम दिख रहे हैं।",
+    "app.dashboard.picker.clearSearch": "खोज साफ़ करें",
+    "app.dashboard.picker.noResults": "आपकी खोज से कोई सिस्टम मेल नहीं खाता।",
   },
 } as const satisfies Record<
   Locale,

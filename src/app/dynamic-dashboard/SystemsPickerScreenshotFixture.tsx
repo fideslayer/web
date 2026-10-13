@@ -3,6 +3,10 @@ import { UserFacingAgent } from "../../components/UserFacingAgent/UserFacingAgen
 import { useTranslation } from "../../i18n";
 import { DynamicDashboardGrid } from "./DynamicDashboardGrid";
 import { SystemsContextBar } from "./SystemsContextBar";
+import {
+  filterSystemsPicker,
+  normalizeSystemsPickerQuery,
+} from "./systems-picker-search";
 import { systemsPickerRegions } from "./systems-picker-regions";
 
 const systems = [
@@ -20,10 +24,18 @@ const systems = [
 
 /** Deterministic route-only evidence; never uses a live thread or account. */
 export function SystemsPickerScreenshotFixture() {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
   const [open, setOpen] = useState(true);
   const [page, setPage] = useState(0);
+  const [search, setSearch] = useState("");
   const [selectedId, setSelectedId] = useState<string>();
+  const filteredSystems = filterSystemsPicker(systems, search, locale);
+  const pages = Math.max(1, Math.ceil(filteredSystems.length / 8));
+  const currentPage = Math.min(page, pages - 1);
+  const updateSearch = (query: string) => {
+    setSearch(query);
+    setPage(0);
+  };
   return (
     <div className="systems-dashboard">
       <SystemsContextBar
@@ -32,8 +44,12 @@ export function SystemsPickerScreenshotFixture() {
         canShow
         pending={false}
         failed={false}
-        page={page}
-        pages={2}
+        search={search}
+        filteredCount={filteredSystems.length}
+        totalCount={systems.length}
+        page={currentPage}
+        pages={pages}
+        onSearchChange={updateSearch}
         onShow={() => setOpen(true)}
         onClose={() => setOpen(false)}
         onClear={() => setSelectedId(undefined)}
@@ -43,10 +59,11 @@ export function SystemsPickerScreenshotFixture() {
           open,
           onOpenChange: setOpen,
           regions: systemsPickerRegions({
-            systems,
+            systems: filteredSystems,
             selectedId,
-            page,
-            pages: 2,
+            page: currentPage,
+            pages,
+            searchActive: Boolean(normalizeSystemsPickerQuery(search, locale)),
             status: "success",
             t,
             onSelect: (id) => {
@@ -54,6 +71,7 @@ export function SystemsPickerScreenshotFixture() {
               setOpen(false);
             },
             onPage: setPage,
+            onClearSearch: () => updateSearch(""),
             onRetry: () => {},
           }),
         }}

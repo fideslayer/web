@@ -7,20 +7,24 @@ export function systemsPickerRegions({
   systems,
   page,
   pages,
+  searchActive,
   status,
   selectedId,
   onSelect,
   onPage,
+  onClearSearch,
   onRetry,
   t,
 }: {
   systems: readonly SystemRecord[];
   page: number;
   pages: number;
+  searchActive: boolean;
   status: "loading" | "error" | "success";
   selectedId: string | undefined;
   onSelect: (id: string) => void;
   onPage: (page: number) => void;
+  onClearSearch: () => void;
   onRetry: () => void;
   t: ReturnType<typeof useTranslation>["t"];
 }): Array<LayoutTakeoverOptions["regions"][number]> {
@@ -71,6 +75,13 @@ export function systemsPickerRegions({
                 {t("app.dashboard.workspaceSystems.retry")}
               </Button>
             </Alert>
+          ) : searchActive ? (
+            <Stack align="flex-start">
+              <Text role="status">{t("app.dashboard.picker.noResults")}</Text>
+              <Button onClick={onClearSearch} variant="light">
+                {t("app.dashboard.picker.clearSearch")}
+              </Button>
+            </Stack>
           ) : (
             <Text role="status">
               {t("app.dashboard.workspaceSystems.empty")}
