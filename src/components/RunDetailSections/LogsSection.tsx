@@ -3,6 +3,7 @@ import { useId, useRef, useState } from "react";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 import { useTranslation } from "../../i18n";
 import { filterRunLogs } from "./filter-run-logs";
+import { VisibleRunLogsCopyButton } from "./VisibleRunLogsCopyButton";
 
 export function LogsSection({
   devMode = false,
@@ -59,6 +60,7 @@ export function LogsSection({
                   total: String(logs.length),
                 })}
         </Text>
+        <VisibleRunLogsCopyButton logs={filteredLogs} />
         {query.length > 0 ? (
           <Button
             variant="light"

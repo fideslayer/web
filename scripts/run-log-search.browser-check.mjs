@@ -30,7 +30,9 @@ try {
         await search.fill("no-entry-matches-this-search-12345");
         assert.equal(await page.locator("p.report").count(), 0);
         assert.ok(await page.getByRole("status").textContent());
-        const clear = page.getByRole("button").filter({ hasText: /.+/ });
+        const clear = page
+          .locator("#storybook-root button:enabled")
+          .filter({ hasText: /.+/ });
         await clear.click();
         assert.equal(await search.inputValue(), "");
         assert.equal(
