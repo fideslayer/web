@@ -8,7 +8,9 @@ set -eu
 
 # Keep the tag version equal to @playwright/test in package.json. The
 # playwright-dependency-alignment test checks it. Bump the digest with the tag.
-PLAYWRIGHT_IMAGE="mcr.microsoft.com/playwright:v1.62.1-noble@sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e"
+# The digest is the linux/amd64 manifest, so every host renders on amd64.
+# Apple Silicon runs it under emulation, which is slower.
+PLAYWRIGHT_IMAGE="mcr.microsoft.com/playwright:v1.62.1-noble@sha256:c091b21d9fae78c76e85cd4356431e9b018402f172a214fc7d7a5e9a7e29d8ac"
 
 if [ "${PINNED_BROWSER:-}" = 1 ]; then
   export HOME=/tmp/home COREPACK_HOME=/tmp/corepack COREPACK_ENABLE_DOWNLOAD_PROMPT=0
@@ -17,7 +19,7 @@ if [ "${PINNED_BROWSER:-}" = 1 ]; then
   corepack enable --install-directory /tmp/bin
   PATH="/tmp/bin:$PATH"
   export PATH
-  cd /work
+  cd "$PINNED_ROOT"
   # Install into container-only node_modules. Host installs are never reused.
   pnpm install --frozen-lockfile --ignore-scripts --store-dir /pnpm-store
   (cd design-system && pnpm install --frozen-lockfile --ignore-scripts --store-dir /pnpm-store)
@@ -37,15 +39,24 @@ root=$(cd "$(dirname "$0")/.." && pwd)
 cache="${XDG_CACHE_HOME:-$HOME/.cache}/fideslayer-web/screenshots-$(printf '%s' "$root" | cksum | cut -d' ' -f1)"
 mkdir -p "$cache/node_modules" "$cache/design-system-node_modules" "$cache/pnpm-store"
 
+# Fixed fixture values, never host values, so the environment cannot change rendering.
+# The git common dir is mounted read-only at its host path, so worktree git metadata resolves.
+gitcommon=$(git -C "$root" rev-parse --path-format=absolute --git-common-dir)
+
+# The repo is mounted at its host path, so relative submodule git paths resolve the same.
 # Container node_modules shadow the host copies, so host Mac or Linux binaries never run in the container.
-exec docker run --rm --init --ipc=host \
+exec docker run --rm --init --ipc=host --platform linux/amd64 \
   --user "$(id -u):$(id -g)" \
-  -e PINNED_BROWSER=1 \
-  -e VITE_AUTH0_DOMAIN -e VITE_AUTH0_CLIENT_ID -e VITE_AUTH0_AUDIENCE -e VITE_AGENT_MCP_AUDIENCE \
-  -v "$root:/work" \
-  -v "$cache/node_modules:/work/node_modules" \
-  -v "$cache/design-system-node_modules:/work/design-system/node_modules" \
+  -e PINNED_BROWSER=1 -e PINNED_ROOT="$root" \
+  -e VITE_AUTH0_DOMAIN=storybook.example.test \
+  -e VITE_AUTH0_CLIENT_ID=storybook-client \
+  -e VITE_AUTH0_AUDIENCE=storybook-audience \
+  -e VITE_AGENT_MCP_AUDIENCE=storybook-mcp-audience \
+  -v "$root:$root" \
+  -v "$gitcommon:$gitcommon:ro" \
+  -v "$cache/node_modules:$root/node_modules" \
+  -v "$cache/design-system-node_modules:$root/design-system/node_modules" \
   -v "$cache/pnpm-store:/pnpm-store" \
-  -w /work \
+  -w "$root" \
   "$PLAYWRIGHT_IMAGE" \
-  sh /work/scripts/in-pinned-browser.sh "$@"
+  sh "$root/scripts/in-pinned-browser.sh" "$@"

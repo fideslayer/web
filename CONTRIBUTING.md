@@ -47,13 +47,17 @@ source:
 pnpm screenshots:routes
 ```
 
-Screenshot, WCAG audit, component-screenshot, and browser test commands run inside the pinned
-Playwright image in `scripts/in-pinned-browser.sh`. Host fonts and OS
-rendering do not affect the output, so macOS and Linux produce the same PNGs.
-These commands need Docker. If Docker is missing, they stop with an error and
-do not skip the check.
+Screenshot, WCAG audit, component-screenshot, and browser test commands run
+inside the pinned Playwright image in `scripts/in-pinned-browser.sh`. Host fonts
+and OS rendering do not affect the output, so macOS and Linux produce the same
+PNGs. These commands need Docker. If Docker is missing, they stop with an error
+and do not skip the check.
 
-To confirm baselines on macOS, run `pnpm screenshots:routes && git status --short -- 'app/**/screenshots/*.png' 'src/**/screenshots/*.png'`. The status command must print nothing.
+To confirm baselines on macOS, run this from the repo root. It must print nothing:
+
+```sh
+pnpm screenshots:components:validate && pnpm screenshots:routes && git status --porcelain -- 'src/**/screenshots/*.png' 'app/**/screenshots/*.png'
+```
 
 After a rebase or binary screenshot conflict, regenerate the route screenshots,
 stage every changed `src/**/screenshots/*.png` baseline, amend the feature
