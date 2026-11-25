@@ -93,6 +93,13 @@ export function createDashboardScrollIntent(
       anchor.collapse(node);
     } else refresh();
   };
+  // scrollend can fire before the final scroll event of the same gesture. At bottom it
+  // settles the gesture; anywhere else it drops it.
+  const scrollEnd = (event: Event) => {
+    if (pending && event.target === pending.node && atBottom(pending.node))
+      scroll(event);
+    else clear();
+  };
   return {
     clear: () => {
       clear();
@@ -101,6 +108,7 @@ export function createDashboardScrollIntent(
     invalidate: clear,
     downward,
     scroll,
+    scrollEnd,
     dispose: () => {
       clear();
       anchor.clear();

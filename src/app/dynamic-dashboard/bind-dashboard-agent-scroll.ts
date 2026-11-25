@@ -7,7 +7,7 @@ export function bindDashboardAgentScroll(
   state: () => StageRenderContext,
 ) {
   const intent = createDashboardScrollIntent(stage, state);
-  const { clear, downward, scroll, invalidate } = intent;
+  const { clear, downward, scroll, scrollEnd, invalidate } = intent;
   let touchY: number | undefined;
   const wheel = (event: WheelEvent) => {
     if (event.ctrlKey || !event.deltaY) {
@@ -66,7 +66,7 @@ export function bindDashboardAgentScroll(
   stage.addEventListener("touchcancel", clear);
   stage.addEventListener("keydown", key);
   stage.addEventListener("scroll", scroll, true);
-  stage.addEventListener("scrollend", invalidate, true);
+  stage.addEventListener("scrollend", scrollEnd, true);
   stage.addEventListener("click", clear);
   return () => {
     intent.dispose();
@@ -77,7 +77,7 @@ export function bindDashboardAgentScroll(
     stage.removeEventListener("touchcancel", clear);
     stage.removeEventListener("keydown", key);
     stage.removeEventListener("scroll", scroll, true);
-    stage.removeEventListener("scrollend", invalidate, true);
+    stage.removeEventListener("scrollend", scrollEnd, true);
     stage.removeEventListener("click", clear);
   };
 }
