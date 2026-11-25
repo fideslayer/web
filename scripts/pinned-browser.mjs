@@ -4,15 +4,15 @@ import { fileURLToPath } from "node:url";
 
 const webRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
-// Screenshot scripts render only inside the pinned container. A host run would
-// produce OS-dependent PNGs, so outside the container this re-runs the caller there.
-export function runInScreenshotContainer(callerUrl) {
-  if (process.env.SCREENSHOT_CONTAINER === "1") return;
+// Browser checks run only inside the pinned Playwright image, so every OS renders
+// the same pixels. Outside the image this re-runs the caller there.
+export function runInPinnedBrowser(callerUrl) {
+  if (process.env.PINNED_BROWSER === "1") return;
   const script = relative(webRoot, fileURLToPath(callerUrl));
   const result = spawnSync(
     "sh",
     [
-      join(webRoot, "scripts/screenshots-in-container.sh"),
+      join(webRoot, "scripts/in-pinned-browser.sh"),
       "node",
       script,
       ...process.argv.slice(2),

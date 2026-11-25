@@ -156,7 +156,7 @@ additional baselines.
 Run `pnpm screenshots:routes` to capture deterministic fixtures in isolated
 Playwright Chromium (fixed time, locale, timezone, and a 50-pixel unchanged
 threshold). Every screenshot command runs in the Playwright image pinned in
-`scripts/screenshots-in-container.sh`, so PNGs match across macOS and Linux.
+`scripts/in-pinned-browser.sh`, so PNGs match across macOS and Linux.
 Docker must be running; the commands fail with a clear message if it is not. The runner builds and serves Next standalone with isolated mock API
 origins. Request interception keeps reused builds pointed at the current mocks.
 Blank pages and application error screens fail generation. Review real

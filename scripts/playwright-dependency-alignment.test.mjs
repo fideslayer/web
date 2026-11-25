@@ -4,10 +4,7 @@ import { test } from "vitest";
 
 const packageUrl = new URL("../package.json", import.meta.url);
 const prettierIgnoreUrl = new URL("../.prettierignore", import.meta.url);
-const containerScriptUrl = new URL(
-  "./screenshots-in-container.sh",
-  import.meta.url,
-);
+const containerScriptUrl = new URL("./in-pinned-browser.sh", import.meta.url);
 
 test("Playwright packages use the same version", async () => {
   const { devDependencies } = JSON.parse(await readFile(packageUrl, "utf8"));

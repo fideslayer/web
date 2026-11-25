@@ -1,16 +1,16 @@
 #!/usr/bin/env sh
-# Renders screenshots inside one pinned Playwright image so every OS produces
+# Runs screenshot and browser checks inside one pinned Playwright image so every OS produces
 # the same pixels. Host fonts, GPU and Chromium builds no longer matter.
 #
-# Host:      sh scripts/screenshots-in-container.sh <command> [args...]
-# Container: SCREENSHOT_CONTAINER=1 is set; the arguments run directly.
+# Host:      sh scripts/in-pinned-browser.sh <command> [args...]
+# Container: PINNED_BROWSER=1 is set; the arguments run directly.
 set -eu
 
 # Keep the tag version equal to @playwright/test in package.json. The
 # playwright-dependency-alignment test checks it. Bump the digest with the tag.
 PLAYWRIGHT_IMAGE="mcr.microsoft.com/playwright:v1.62.1-noble@sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e"
 
-if [ "${SCREENSHOT_CONTAINER:-}" = 1 ]; then
+if [ "${PINNED_BROWSER:-}" = 1 ]; then
   export HOME=/tmp/home COREPACK_HOME=/tmp/corepack COREPACK_ENABLE_DOWNLOAD_PROMPT=0
   export NEXT_TELEMETRY_DISABLED=1
   mkdir -p "$HOME" "$COREPACK_HOME" /tmp/bin
@@ -25,7 +25,7 @@ if [ "${SCREENSHOT_CONTAINER:-}" = 1 ]; then
 fi
 
 if ! command -v docker >/dev/null 2>&1; then
-  echo "Docker is required for screenshots. Install Docker (Docker Desktop on macOS, Docker Engine on Linux), then rerun." >&2
+  echo "Docker is required for screenshot and browser checks. Install Docker (Docker Desktop on macOS, Docker Engine on Linux), then rerun." >&2
   exit 1
 fi
 if ! docker info >/dev/null 2>&1; then
@@ -40,7 +40,7 @@ mkdir -p "$cache/node_modules" "$cache/design-system-node_modules" "$cache/pnpm-
 # Container node_modules shadow the host copies, so host Mac or Linux binaries never run in the container.
 exec docker run --rm --init --ipc=host \
   --user "$(id -u):$(id -g)" \
-  -e SCREENSHOT_CONTAINER=1 \
+  -e PINNED_BROWSER=1 \
   -e VITE_AUTH0_DOMAIN -e VITE_AUTH0_CLIENT_ID -e VITE_AUTH0_AUDIENCE -e VITE_AGENT_MCP_AUDIENCE \
   -v "$root:/work" \
   -v "$cache/node_modules:/work/node_modules" \
@@ -48,4 +48,4 @@ exec docker run --rm --init --ipc=host \
   -v "$cache/pnpm-store:/pnpm-store" \
   -w /work \
   "$PLAYWRIGHT_IMAGE" \
-  sh /work/scripts/screenshots-in-container.sh "$@"
+  sh /work/scripts/in-pinned-browser.sh "$@"
