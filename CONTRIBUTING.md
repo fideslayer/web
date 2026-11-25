@@ -47,7 +47,7 @@ source:
 pnpm screenshots:routes
 ```
 
-Screenshot, WCAG audit, and component-screenshot commands run inside the pinned
+Screenshot, WCAG audit, component-screenshot, and browser test commands run inside the pinned
 Playwright image in `scripts/in-pinned-browser.sh`. Host fonts and OS
 rendering do not affect the output, so macOS and Linux produce the same PNGs.
 These commands need Docker. If Docker is missing, they stop with an error and
