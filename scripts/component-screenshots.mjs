@@ -17,12 +17,15 @@ import { chromium } from "playwright";
 import pixelmatch from "pixelmatch";
 import { PNG } from "pngjs";
 import { withScreenshotCleanup } from "./screenshot-cleanup.mjs";
+import { runInScreenshotContainer } from "./screenshot-container.mjs";
 import {
   assertPluginStories,
   dashboardPluginsRoot,
   storyScreenshotPath,
   screenshotPathCollisions,
 } from "./screenshot-paths.mjs";
+
+runInScreenshotContainer(import.meta.url);
 
 const scriptPath = fileURLToPath(import.meta.url);
 const webRoot = resolve(dirname(scriptPath), "..");

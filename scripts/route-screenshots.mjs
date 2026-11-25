@@ -26,6 +26,9 @@ import { fetchFixtureRoute } from "./route-fixture-fetch.mjs";
 
 import { verifyDynamicDashboard } from "./dynamic-dashboard-screenshot.mjs";
 import { waitForFlowDiagram } from "./flow-diagram-screenshot.mjs";
+import { runInScreenshotContainer } from "./screenshot-container.mjs";
+
+runInScreenshotContainer(import.meta.url);
 
 const scriptPath = fileURLToPath(import.meta.url);
 const webRoot = resolve(dirname(scriptPath), "..");
