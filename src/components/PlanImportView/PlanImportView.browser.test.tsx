@@ -113,3 +113,32 @@ test("shows successful destination links without prematurely closing", async () 
   expect(onApprove).toHaveBeenCalledOnce();
   expect(onResolved).not.toHaveBeenCalled();
 });
+
+test("shows Flow budget warnings and a Too long badge without blocking approval", async () => {
+  const { onApprove } = render({
+    ...plan,
+    warnings: [
+      {
+        code: "flow_instructions_budget",
+        system: "Checkout System",
+        flow: "Pay",
+        rows: 25,
+        limit: 20,
+        message: "Split this Flow so each Flow has one behavior.",
+      },
+    ],
+  });
+  await expect
+    .element(page.getByRole("alert"))
+    .toHaveTextContent("Checkout System · Pay: 25/20 lines");
+  await expect
+    .element(page.getByText("Split this Flow so each Flow has one behavior."))
+    .toBeVisible();
+  await expect
+    .element(page.getByText("Too long", { exact: true }))
+    .toBeVisible();
+  await expect
+    .element(page.getByRole("button", { name: "Approve and apply" }))
+    .toBeEnabled();
+  expect(onApprove).not.toHaveBeenCalled();
+});

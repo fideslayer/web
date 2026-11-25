@@ -1,4 +1,4 @@
-import { Badge, Paper, Stack, Text } from "@mantine/core";
+import { Badge, Group, Paper, Stack, Text } from "@mantine/core";
 import type { TranslationKey } from "../../i18n";
 import { useTranslation } from "../../i18n";
 import type { WorkspaceImportPlan } from "../../workspaceImportPlan";
@@ -39,11 +39,19 @@ function EntryContext({ entry }: { entry: PlanEntry }) {
 export function PlanImportSection({
   entries,
   title,
+  warnings = [],
 }: {
   entries: PlanEntry[];
   title: string;
+  warnings?: WorkspaceImportPlan["warnings"];
 }) {
   const { t } = useTranslation();
+  const isTooLong = (entry: PlanEntry) =>
+    "instructions" in entry &&
+    warnings.some(
+      (warning) =>
+        warning.system === entry.systemName && warning.flow === entry.name,
+    );
   return (
     <section className="plan-import-section">
       <div className="plan-import-section__heading">
@@ -88,9 +96,16 @@ export function PlanImportSection({
                     </details>
                   ) : null}
                 </div>
-                <Badge color={presentation.color} variant="light">
-                  {t(presentation.label)}
-                </Badge>
+                <Group gap="xs" wrap="nowrap">
+                  {isTooLong(entry) ? (
+                    <Badge color="yellow" variant="light">
+                      {t("ui.workspaceImport.tooLong")}
+                    </Badge>
+                  ) : null}
+                  <Badge color={presentation.color} variant="light">
+                    {t(presentation.label)}
+                  </Badge>
+                </Group>
               </Paper>
             );
           })

@@ -1,7 +1,10 @@
 // cspell:disable
 
+import { WORKSPACE_IMPORT_WARNING_TRANSLATIONS } from "./workspace-import-warning.translation";
+
 export const WORKSPACE_IMPORT_TRANSLATIONS = {
   en: {
+    ...WORKSPACE_IMPORT_WARNING_TRANSLATIONS.en,
     "ui.workspaceImport.applied":
       "Import applied. Open a System to review its Flows.",
     "ui.workspaceImport.invalidResult":
@@ -32,6 +35,7 @@ export const WORKSPACE_IMPORT_TRANSLATIONS = {
     "ui.workspaceImport.updates": "Updates",
   },
   es: {
+    ...WORKSPACE_IMPORT_WARNING_TRANSLATIONS.es,
     "ui.workspaceImport.applied":
       "Importación aplicada. Abre un Sistema para revisar sus Flujos.",
     "ui.workspaceImport.invalidResult":
@@ -62,6 +66,7 @@ export const WORKSPACE_IMPORT_TRANSLATIONS = {
     "ui.workspaceImport.updates": "Actualizaciones",
   },
   he: {
+    ...WORKSPACE_IMPORT_WARNING_TRANSLATIONS.he,
     "ui.workspaceImport.applied":
       "הייבוא הוחל. פתחו מערכת כדי לעיין בזרימות שלה.",
     "ui.workspaceImport.invalidResult":
@@ -92,6 +97,7 @@ export const WORKSPACE_IMPORT_TRANSLATIONS = {
     "ui.workspaceImport.updates": "עדכונים",
   },
   hi: {
+    ...WORKSPACE_IMPORT_WARNING_TRANSLATIONS.hi,
     "ui.workspaceImport.applied":
       "इंपोर्ट लागू हो गया। Flows देखने के लिए System खोलें।",
     "ui.workspaceImport.invalidResult":

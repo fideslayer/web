@@ -1,3 +1,12 @@
+interface RegistryFlowBudgetWarning {
+  code: string;
+  system: string;
+  flow: string;
+  rows: number;
+  limit: number;
+  message: string;
+}
+
 type RegistryImportAction =
   "conflict" | "create" | "reuse" | "unchanged" | "update";
 
@@ -44,6 +53,7 @@ export interface RegistryWorkspaceImportPlan {
     resource_type: string;
     resource_key: string;
   }[];
+  warnings?: RegistryFlowBudgetWarning[];
 }
 
 type ImportStatus = "add" | "conflict" | "existing" | "unchanged" | "update";
@@ -52,6 +62,7 @@ export interface WorkspaceImportPlan {
   planId: string;
   valid?: boolean;
   blockers?: RegistryWorkspaceImportPlan["blockers"];
+  warnings?: RegistryFlowBudgetWarning[];
   systems: {
     name: string;
     status: Extract<ImportStatus, "add" | "existing">;
@@ -83,6 +94,7 @@ export function presentWorkspaceImportPlan(
     planId: registryPlan.plan_id,
     valid: registryPlan.valid,
     blockers: registryPlan.blockers,
+    warnings: registryPlan.warnings ?? [],
     systems: registryPlan.systems.map((system) => ({
       name: system.name,
       status: system.action === "create" ? "add" : "existing",
