@@ -56,10 +56,13 @@ export function homeDashboardResourceState(queries: HomeQueryState[]) {
 
 type HomeDashboardResourceStateProps = {
   queries: HomeQueryState[];
+  // Only a settled, empty systems list shows the new-workspace intro.
+  showSystemsIntro: boolean;
 };
 
 export function HomeDashboardResourceState({
   queries,
+  showSystemsIntro,
 }: HomeDashboardResourceStateProps) {
   const { t } = useTranslation();
   const state = homeDashboardResourceState(queries);
@@ -68,11 +71,13 @@ export function HomeDashboardResourceState({
 
   return (
     <section className="system-home" aria-labelledby="home-resource-title">
-      <div className="page-header">
-        <p className="eyebrow">{t("ui.systemsOverview.eyebrow")}</p>
-        <h2 id="home-resource-title">{t("ui.systemsOverview.title")}</h2>
-        <p className="muted">{t("ui.systemsOverview.description")}</p>
-      </div>
+      {showSystemsIntro ? (
+        <div className="page-header">
+          <p className="eyebrow">{t("ui.systemsOverview.eyebrow")}</p>
+          <h2 id="home-resource-title">{t("ui.systemsOverview.title")}</h2>
+          <p className="muted">{t("ui.systemsOverview.description")}</p>
+        </div>
+      ) : null}
       <HomeResourceState
         isError={state === "error"}
         isFetching={queries.some((query) => query.isFetching)}
