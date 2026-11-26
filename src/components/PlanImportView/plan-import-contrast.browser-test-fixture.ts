@@ -22,7 +22,7 @@ function blend(top: Rgba, bottom: Rgba): Rgba {
   };
 }
 
-export function backgroundBehind(element: HTMLElement): Rgba {
+function backgroundBehind(element: HTMLElement): Rgba {
   const layers: Rgba[] = [];
   for (
     let node: HTMLElement | null = element;
