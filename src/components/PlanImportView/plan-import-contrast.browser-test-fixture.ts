@@ -1,6 +1,6 @@
 export type Rgba = { r: number; g: number; b: number; a: number };
 
-export function parseColor(value: string): Rgba {
+function parseColor(value: string): Rgba {
   const parts = value.match(/[\d.]+/g)?.map(Number) ?? [];
   // color(srgb r g b / a) uses 0-1 channels; rgb()/rgba() use 0-255.
   const scale = value.startsWith("color(") ? 255 : 1;
@@ -12,7 +12,7 @@ export function parseColor(value: string): Rgba {
   };
 }
 
-export function blend(top: Rgba, bottom: Rgba): Rgba {
+function blend(top: Rgba, bottom: Rgba): Rgba {
   const mix = (t: number, b: number) => t * top.a + b * (1 - top.a);
   return {
     r: mix(top.r, bottom.r),
@@ -41,7 +41,7 @@ export function backgroundBehind(element: HTMLElement): Rgba {
   });
 }
 
-export function luminance({ r, g, b }: Rgba) {
+function luminance({ r, g, b }: Rgba) {
   const linear = [r, g, b].map((channel) => {
     const value = channel / 255;
     return value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
