@@ -11,16 +11,16 @@ export function PlanImportWarnings({
   const { t } = useTranslation();
   return (
     <Alert
+      className="plan-import-warning-alert"
       color="yellow"
       icon={<AlertTriangle aria-hidden="true" size={18} />}
-      role="alert"
       title={t("ui.workspaceImport.warningsTitle")}
     >
       <Stack gap="xs">
         <Text size="sm">{t("ui.workspaceImport.warningsDescription")}</Text>
         <ul className="plan-import-warnings">
-          {warnings.map((warning) => (
-            <li key={`${warning.system}:${warning.flow}`}>
+          {warnings.map((warning, index) => (
+            <li key={`${warning.system}:${warning.flow}:${index}`}>
               <Text fw={600} size="sm">
                 {t("ui.workspaceImport.warningLine", {
                   system: warning.system,

@@ -36,7 +36,14 @@ export function PlanImportSummary({ plan }: { plan: WorkspaceImportPlan }) {
     <SimpleGrid className="plan-import-summary" cols={{ base: 1, sm: 5 }}>
       {items.map((item) => (
         <div className="plan-import-summary__item" key={item.label}>
-          <Badge color={item.color} size="lg" variant="light">
+          <Badge
+            className={
+              item.color === "yellow" ? "plan-import-warning-count" : undefined
+            }
+            color={item.color}
+            size="lg"
+            variant="light"
+          >
             {item.value}
           </Badge>
           <Text c="dimmed" fw={600} size="sm">

@@ -1,3 +1,4 @@
+// Mirrors Registry WorkspaceImportPlanWarning by hand until src/generated/registry.ts is regenerated.
 interface RegistryFlowBudgetWarning {
   code: string;
   system: string;

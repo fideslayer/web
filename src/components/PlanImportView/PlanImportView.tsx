@@ -85,9 +85,6 @@ export function PlanImportView({
           </Group>
         </div>
         <PlanImportSummary plan={plan} />
-        {plan.warnings?.length ? (
-          <PlanImportWarnings warnings={plan.warnings} />
-        ) : null}
         {hasBlockers ? (
           <Alert
             color="red"
@@ -102,6 +99,9 @@ export function PlanImportView({
             {blocker.message}
           </Alert>
         ))}
+        {plan.warnings?.length ? (
+          <PlanImportWarnings warnings={plan.warnings} />
+        ) : null}
         {plan.systems.map((system, index) => (
           <Stack gap="sm" key={`${system.name}-${index}`}>
             <PlanImportSection entries={[system]} title={system.name} />

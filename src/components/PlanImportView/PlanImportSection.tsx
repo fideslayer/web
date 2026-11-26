@@ -98,7 +98,11 @@ export function PlanImportSection({
                 </div>
                 <Group gap="xs" wrap="nowrap">
                   {isTooLong(entry) ? (
-                    <Badge color="yellow" variant="light">
+                    <Badge
+                      className="plan-import-too-long"
+                      color="yellow"
+                      variant="light"
+                    >
                       {t("ui.workspaceImport.tooLong")}
                     </Badge>
                   ) : null}
