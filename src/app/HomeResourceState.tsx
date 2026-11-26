@@ -70,7 +70,10 @@ export function HomeDashboardResourceState({
   if (state === "ready") return null;
 
   return (
-    <section className="system-home" aria-labelledby="home-resource-title">
+    <section
+      className="system-home"
+      aria-labelledby={showSystemsIntro ? "home-resource-title" : undefined}
+    >
       {showSystemsIntro ? (
         <div className="page-header">
           <p className="eyebrow">{t("ui.systemsOverview.eyebrow")}</p>
