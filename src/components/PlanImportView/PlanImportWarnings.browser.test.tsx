@@ -1,8 +1,5 @@
 import { expect, test } from "vitest";
-import {
-  backgroundBehind,
-  contrastRatio,
-} from "./plan-import-contrast.browser-test-fixture";
+import { contrastRatio } from "./plan-import-contrast.browser-test-fixture";
 import {
   budgetWarning,
   plan,
@@ -71,19 +68,26 @@ test("warnings render after the blocker alerts", async () => {
     ],
     warnings: [budgetWarning],
   });
-  const warningsAlert = document
-    .querySelector(".plan-import-warnings")
-    ?.closest(".mantine-Alert-root");
-  const blockerAlert = findLeaf("Blocked import.").closest(
-    ".mantine-Alert-root",
+  const warningsAlert = requireElement(
+    document
+      .querySelector(".plan-import-warnings")
+      ?.closest(".mantine-Alert-root"),
+    "warnings alert",
   );
-  expect(warningsAlert).toBeTruthy();
-  expect(blockerAlert).toBeTruthy();
+  const blockerAlert = requireElement(
+    findLeaf("Blocked import.").closest(".mantine-Alert-root"),
+    "blocker alert",
+  );
   expect(
-    (blockerAlert as Node).compareDocumentPosition(warningsAlert as Node) &
+    blockerAlert.compareDocumentPosition(warningsAlert) &
       Node.DOCUMENT_POSITION_FOLLOWING,
   ).toBeTruthy();
 });
+
+function requireElement(element: Element | null | undefined, name: string) {
+  if (!(element instanceof HTMLElement)) throw new Error(`Missing ${name}`);
+  return element;
+}
 
 test.each(["light", "dark"] as const)(
   "warning text, counter, and Too long badge meet WCAG AA contrast in %s",
@@ -99,20 +103,15 @@ test.each(["light", "dark"] as const)(
       alertLine: findLeaf("Checkout System · Pay: 25/20 lines"),
       alertMessage: findLeaf(budgetWarning.message),
       counter: counterBadge(),
-      tooLong: tooLongBadges()[0] as HTMLElement,
+      tooLong: requireElement(tooLongBadges()[0], "Too long badge"),
     };
-    const ratios = Object.entries(targets).map(([name, element]) => [
-      name,
-      Number(contrastRatio(element).toFixed(2)),
-      getComputedStyle(element).color,
-      JSON.stringify(backgroundBehind(element)),
-    ]);
-    const summaryBackground = getComputedStyle(
-      document.querySelector(".plan-import-summary") as Element,
-    ).backgroundColor;
+    const ratios = Object.entries(targets).map(
+      ([name, element]) =>
+        [name, Number(contrastRatio(element).toFixed(2))] as const,
+    );
     expect(
-      ratios.filter(([, ratio]) => (ratio as number) < 4.5),
-      JSON.stringify(ratios) + " summary=" + summaryBackground,
+      ratios.filter(([, ratio]) => ratio < 4.5),
+      JSON.stringify(ratios),
     ).toEqual([]);
   },
 );
