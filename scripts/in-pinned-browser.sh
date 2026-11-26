@@ -38,6 +38,17 @@ fi
 root=$(cd "$(dirname "$0")/.." && pwd)
 cache="${XDG_CACHE_HOME:-$HOME/.cache}/fideslayer-web/screenshots-$(printf '%s' "$root" | cksum | cut -d' ' -f1)"
 mkdir -p "$cache/node_modules" "$cache/design-system-node_modules" "$cache/pnpm-store"
+# Create the mount points as this user. Docker would otherwise create them as root on Linux.
+mkdir -p "$root/node_modules" "$root/design-system/node_modules"
+
+# Linux arm64 hosts need qemu binfmt to run the linux/amd64 image. Fail with the fix, not a crash.
+arch=${PINNED_UNAME_M:-$(uname -m)}
+if [ "$(uname -s)" = Linux ] && { [ "$arch" = aarch64 ] || [ "$arch" = arm64 ]; }; then
+  if ! docker run --rm --platform linux/amd64 "$PLAYWRIGHT_IMAGE" true >/dev/null 2>&1; then
+    echo "This Linux arm64 host cannot run the linux/amd64 pinned image. Install qemu user emulation and binfmt, for example: sudo apt-get install qemu-user-static binfmt-support. On NixOS set boot.binfmt.emulatedSystems = [ \"x86_64-linux\" ]. Then rerun." >&2
+    exit 1
+  fi
+fi
 
 # Fixed fixture values, never host values, so the environment cannot change rendering.
 # The git common dir is mounted read-only at its host path, so worktree git metadata resolves.

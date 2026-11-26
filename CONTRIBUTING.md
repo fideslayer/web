@@ -52,7 +52,8 @@ inside the pinned Playwright image in `scripts/in-pinned-browser.sh`. Host fonts
 and OS rendering do not affect the output, so macOS and Linux produce the same
 PNGs. These commands need Docker. If Docker is missing, they stop with an error
 and do not skip the check. The image is linux/amd64. On Apple Silicon, Docker
-runs it under emulation, so these commands are slower there.
+runs it under emulation, so these commands are slower there. Linux arm64 hosts
+need qemu binfmt for amd64; the script stops with the install step if it is missing.
 
 To confirm baselines on macOS, run this from the repo root. It must print nothing:
 
