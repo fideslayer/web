@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { format } from "prettier";
 import ts from "typescript";
 import { pluginCoverageFailures } from "./screenshot-paths.mjs";
+import { runInPinnedBrowser } from "./pinned-browser.mjs";
 
 const scriptPath = fileURLToPath(import.meta.url);
 const webRoot = resolve(dirname(scriptPath), "..");
@@ -713,6 +714,7 @@ async function main() {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
+  runInPinnedBrowser(import.meta.url);
   main().catch((error) => {
     console.error(error);
     process.exitCode = 1;
