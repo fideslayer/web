@@ -51,7 +51,8 @@ Screenshot, WCAG audit, component-screenshot, and browser test commands run
 inside the pinned Playwright image in `scripts/in-pinned-browser.sh`. Host fonts
 and OS rendering do not affect the output, so macOS and Linux produce the same
 PNGs. These commands need Docker. If Docker is missing, they stop with an error
-and do not skip the check.
+and do not skip the check. The image is linux/amd64. On Apple Silicon, Docker
+runs it under emulation, so these commands are slower there.
 
 To confirm baselines on macOS, run this from the repo root. It must print nothing:
 
