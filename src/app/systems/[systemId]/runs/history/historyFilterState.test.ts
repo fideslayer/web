@@ -34,6 +34,14 @@ describe("System Run History filter search parameters", () => {
     ).toEqual(DEFAULT_SYSTEM_RUN_HISTORY_FILTERS);
   });
 
+  it("keeps valid filters when another filter is invalid", () => {
+    expect(
+      parseSystemRunHistoryFilters(
+        new URLSearchParams("status=done&sort=sideways&page=0"),
+      ),
+    ).toEqual({ ...DEFAULT_SYSTEM_RUN_HISTORY_FILTERS, status: "done" });
+  });
+
   it("omits defaults to keep shareable history links focused", () => {
     expect(
       serializeSystemRunHistoryFilters({

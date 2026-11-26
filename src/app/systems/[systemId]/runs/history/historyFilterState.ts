@@ -1,4 +1,10 @@
 import type { Run } from "../../../../../api";
+import {
+  createLoader,
+  createParser,
+  createSerializer,
+  parseAsStringLiteral,
+} from "nuqs";
 import { z } from "zod";
 
 export const RUN_STATUSES = [
@@ -51,91 +57,82 @@ export const DEFAULT_SYSTEM_RUN_HISTORY_FILTERS: SystemRunHistoryFilters = {
   status: "all",
 };
 
-const runHistorySearchSchema = z.object({
-  attention: z.enum(["1"]).optional(),
-  createdAfter: z.string().date().optional(),
-  createdBefore: z.string().date().optional(),
-  environment: z.string().max(200).optional(),
-  flow: z.string().max(200).optional(),
-  page: z.coerce.number().int().positive().max(10_000).optional(),
-  query: z.string().max(200).optional(),
-  review: z.enum(["all", "unreviewed", ...REVIEW_DECISIONS]).optional(),
-  sort: z.enum(["newest", "oldest"]).optional(),
-  status: z.enum(["all", ...RUN_STATUSES]).optional(),
+const boundedText = createParser({
+  parse: (value) => (value && value.length <= 200 ? value : null),
+  serialize: (value: string) => value,
+});
+
+const isoDate = createParser({
+  parse: (value) => (z.string().date().safeParse(value).success ? value : null),
+  serialize: (value: string) => value,
+});
+
+const historyPage = createParser({
+  parse: (value) => {
+    const page = /^\d+$/.test(value) ? Number(value) : 0;
+    return page >= 1 && page <= 10_000 ? page : null;
+  },
+  serialize: String,
+});
+
+const attentionFlag = createParser<boolean>({
+  parse: (value) => (value === "1" ? true : null),
+  serialize: () => "1",
+});
+
+const defaults = DEFAULT_SYSTEM_RUN_HISTORY_FILTERS;
+
+// Key order is the order of the serialized query string.
+const runHistorySearchParsers = {
+  attentionOnly: attentionFlag.withDefault(defaults.attentionOnly),
+  createdAfter: isoDate.withDefault(defaults.createdAfter),
+  createdBefore: isoDate.withDefault(defaults.createdBefore),
+  environmentKey: boundedText.withDefault(defaults.environmentKey),
+  flowId: boundedText.withDefault(defaults.flowId),
+  page: historyPage.withDefault(defaults.page),
+  query: boundedText.withDefault(defaults.query),
+  reviewDecision: parseAsStringLiteral([
+    "all",
+    "unreviewed",
+    ...REVIEW_DECISIONS,
+  ] as const).withDefault(defaults.reviewDecision),
+  status: parseAsStringLiteral(["all", ...RUN_STATUSES] as const).withDefault(
+    defaults.status,
+  ),
+  sort: parseAsStringLiteral(["newest", "oldest"] as const).withDefault(
+    defaults.sort,
+  ),
+};
+
+const urlKeys = {
+  attentionOnly: "attention",
+  createdAfter: "created_after",
+  createdBefore: "created_before",
+  environmentKey: "environment",
+  flowId: "flow",
+  reviewDecision: "review",
+} as const;
+
+const loadRunHistoryFilters = createLoader(runHistorySearchParsers, {
+  urlKeys,
+});
+const serializeRunHistoryFilters = createSerializer(runHistorySearchParsers, {
+  urlKeys,
+  clearOnDefault: true,
 });
 
 export function parseSystemRunHistoryFilters(
   searchParameters: URLSearchParams,
 ): SystemRunHistoryFilters {
-  const result = runHistorySearchSchema.safeParse({
-    attention: searchParameters.get("attention") ?? undefined,
-    createdAfter: searchParameters.get("created_after") ?? undefined,
-    createdBefore: searchParameters.get("created_before") ?? undefined,
-    environment: searchParameters.get("environment") ?? undefined,
-    flow: searchParameters.get("flow") ?? undefined,
-    page: searchParameters.get("page") ?? undefined,
-    query: searchParameters.get("query") ?? undefined,
-    review: searchParameters.get("review") ?? undefined,
-    sort: searchParameters.get("sort") ?? undefined,
-    status: searchParameters.get("status") ?? undefined,
-  });
-
-  if (!result.success) return DEFAULT_SYSTEM_RUN_HISTORY_FILTERS;
-
-  return {
-    attentionOnly: result.data.attention === "1",
-    createdAfter:
-      result.data.createdAfter ??
-      DEFAULT_SYSTEM_RUN_HISTORY_FILTERS.createdAfter,
-    createdBefore:
-      result.data.createdBefore ??
-      DEFAULT_SYSTEM_RUN_HISTORY_FILTERS.createdBefore,
-    environmentKey:
-      result.data.environment ||
-      DEFAULT_SYSTEM_RUN_HISTORY_FILTERS.environmentKey,
-    flowId: result.data.flow || DEFAULT_SYSTEM_RUN_HISTORY_FILTERS.flowId,
-    page: result.data.page ?? DEFAULT_SYSTEM_RUN_HISTORY_FILTERS.page,
-    query: result.data.query || DEFAULT_SYSTEM_RUN_HISTORY_FILTERS.query,
-    reviewDecision:
-      result.data.review ?? DEFAULT_SYSTEM_RUN_HISTORY_FILTERS.reviewDecision,
-    sort: result.data.sort ?? DEFAULT_SYSTEM_RUN_HISTORY_FILTERS.sort,
-    status: result.data.status ?? DEFAULT_SYSTEM_RUN_HISTORY_FILTERS.status,
-  };
+  return loadRunHistoryFilters(searchParameters);
 }
 
-export function serializeSystemRunHistoryFilters({
-  attentionOnly,
-  createdAfter,
-  createdBefore,
-  environmentKey,
-  flowId,
-  page,
-  query,
-  reviewDecision,
-  sort,
-  status,
-}: SystemRunHistoryFilters) {
-  const searchParameters = new URLSearchParams();
-  const normalizedQuery = query.trim();
-
-  if (attentionOnly) searchParameters.set("attention", "1");
-  if (createdAfter) searchParameters.set("created_after", createdAfter);
-  if (createdBefore) searchParameters.set("created_before", createdBefore);
-  if (environmentKey !== DEFAULT_SYSTEM_RUN_HISTORY_FILTERS.environmentKey)
-    searchParameters.set("environment", environmentKey);
-  if (flowId !== DEFAULT_SYSTEM_RUN_HISTORY_FILTERS.flowId)
-    searchParameters.set("flow", flowId);
-  if (page !== DEFAULT_SYSTEM_RUN_HISTORY_FILTERS.page)
-    searchParameters.set("page", String(page));
-  if (normalizedQuery) searchParameters.set("query", normalizedQuery);
-  if (reviewDecision !== DEFAULT_SYSTEM_RUN_HISTORY_FILTERS.reviewDecision)
-    searchParameters.set("review", reviewDecision);
-  if (status !== DEFAULT_SYSTEM_RUN_HISTORY_FILTERS.status)
-    searchParameters.set("status", status);
-  if (sort !== DEFAULT_SYSTEM_RUN_HISTORY_FILTERS.sort)
-    searchParameters.set("sort", sort);
-
-  return searchParameters;
+export function serializeSystemRunHistoryFilters(
+  filters: SystemRunHistoryFilters,
+) {
+  return new URLSearchParams(
+    serializeRunHistoryFilters({ ...filters, query: filters.query.trim() }),
+  );
 }
 
 export function hasActiveSystemRunHistoryFilters(
