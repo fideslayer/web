@@ -1,0 +1,102 @@
+# Copy this file to .github/workflows/. No secret: it signs in with GitHub OIDC.
+# Gate only: no LLM, no agent, no tests run here.
+name: FidesLayer
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  id-token: write
+  contents: read
+  pull-requests: write
+
+env:
+  REGISTRY_URL: https://registry.fideslayer.com
+  FIDESLAYER_SYSTEM_ID: "" # your System id from the FidesLayer web app (not a secret)
+  OIDC_AUDIENCE: https://registry.fideslayer.com
+  POLL_INTERVAL_SECONDS: 30
+  POLL_TIMEOUT_SECONDS: 1200
+
+jobs:
+  validation:
+    name: validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check the FidesLayer run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          PR: ${{ github.event.pull_request.number }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          if [ -z "$FIDESLAYER_SYSTEM_ID" ]; then
+            echo "Set FIDESLAYER_SYSTEM_ID in the workflow env to your System id from the FidesLayer web app." >&2
+            exit 1
+          fi
+          deadline=$((SECONDS + POLL_TIMEOUT_SECONDS))
+          status=pending
+          run_id=
+          report_url=
+          while :; do
+            # Short-lived OIDC token, requested per poll and masked before use.
+            jwt=$(curl -sS -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+              -G "$ACTIONS_ID_TOKEN_REQUEST_URL" --data-urlencode "audience=$OIDC_AUDIENCE" \
+              | jq -r '.value // empty') || jwt=
+            if [ -z "$jwt" ]; then
+              echo "Could not get a GitHub OIDC token. Check that the workflow has id-token: write." >&2
+              exit 1
+            fi
+            echo "::add-mask::$jwt"
+            code=$(curl -sS -o resp.json -w '%{http_code}' \
+              -H "Authorization: Bearer $jwt" \
+              -G "$REGISTRY_URL/api/v1/systems/$FIDESLAYER_SYSTEM_ID/pr-validations" \
+              --data-urlencode "sha=$SHA") || code=000
+            case "$code" in
+              200)
+                status=$(jq -r '.status // "pending"' resp.json)
+                run_id=$(jq -r '.run_id // empty' resp.json)
+                report_url=$(jq -r '.report_url // empty' resp.json) ;;
+              401|403) status=denied; break ;;
+              404)
+                if [ "$(jq -r '.reason // empty' resp.json)" = repository_not_linked ]; then
+                  status=notlinked
+                else
+                  status=norun # no run: the agent must create one
+                fi
+                break ;;
+              *) status=pending ;; # registry not reachable: retry
+            esac
+            case "$status" in approved|failed|rejected) break ;; esac
+            [ "$SECONDS" -ge "$deadline" ] && break
+            sleep "$POLL_INTERVAL_SECONDS"
+          done
+
+          case "$status" in
+            approved) text="FidesLayer: approved for $SHA." ;;
+            failed|rejected) text="FidesLayer: $status for $SHA." ;;
+            denied) text="FidesLayer rejected the GitHub OIDC token for $REPO (audience or issuer mismatch)." ;;
+            notlinked) text="This repository is not linked to a FidesLayer System. Link $REPO to your System in the FidesLayer web app, then re-run this check. Re-run: gh run rerun $RUN_ID --repo $REPO" ;;
+            norun) text="No FidesLayer run for $REPO@$SHA. Agent: pick the matching flows with list_flows and get_flow on the FidesLayer MCP server, build your plan, create a run with create_run_for_flow (flow_id plus repo, pr_number and head_sha), run it, submit it with submit_run_result, then re-run this check. Re-run: gh run rerun $RUN_ID --repo $REPO" ;;
+            *) text="Run ${run_id:-unknown} for $SHA is still pending. Re-run this check after it is submitted. Re-run: gh run rerun $RUN_ID --repo $REPO" ;;
+          esac
+          [ -n "$report_url" ] && text="$text [Report]($report_url)"
+
+          echo "$text" >> "$GITHUB_STEP_SUMMARY"
+          echo "$text"
+
+          if [ -n "$PR" ]; then
+            marker='<!-- fideslayer-validate -->'
+            msg="$marker"$'\n'"$text"
+            id=$(gh api "repos/$REPO/issues/$PR/comments" --paginate \
+              -q "[.[] | select(.body | startswith(\"$marker\"))][0].id // empty")
+            if [ -n "$id" ]; then
+              gh api -X PATCH "repos/$REPO/issues/comments/$id" -f body="$msg" >/dev/null
+            else
+              gh api "repos/$REPO/issues/$PR/comments" -f body="$msg" >/dev/null
+            fi
+          fi
+
+          [ "$status" = approved ]
