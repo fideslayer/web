@@ -8,6 +8,8 @@ export default defineConfig({
   plugins: [react()],
   optimizeDeps: { include: ["mermaid"] },
   test: {
+    // Pages in parallel files compete for focus, animation frames and CPU, which made focus and scroll tests flaky.
+    fileParallelism: false,
     include: ["src/**/*.browser.{test,spec}.{ts,tsx}"],
     coverage: {
       provider: "v8",
