@@ -6,7 +6,10 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   resolve: { alias: legacyNextAliases },
   plugins: [react()],
+  optimizeDeps: { include: ["mermaid"] },
   test: {
+    // Pages in parallel files compete for focus, animation frames and CPU, which made focus and scroll tests flaky.
+    fileParallelism: false,
     include: ["src/**/*.browser.{test,spec}.{ts,tsx}"],
     coverage: {
       provider: "v8",

@@ -5,15 +5,15 @@
   "packageManager": "pnpm@10.6.3",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "next dev --port 5173",
     "dev:next": "next dev",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && next build",
     "build:next": "next build",
     "start:next": "next start",
-    "check:chunks": "pnpm build && size-limit",
+    "check:chunks": "pnpm build && node scripts/check-next-bundle-size.mjs",
     "generate:manager-client": "openapi-typescript http://127.0.0.1:5790/api-docs/openapi.json -o src/generated/runtime-agent-manager.ts",
     "generate:registry-client": "node scripts/generate-registry-client.mjs",
-    "preview": "vite preview",
+    "preview": "next start",
     "lint": "eslint .",
     "lint:strict": "eslint --config eslint.strict.config.js .",
     "knip": "VITE_DEV_AUTH_BYPASS=true knip",
@@ -28,8 +28,8 @@
     "screenshots:routes": "node scripts/route-screenshots.mjs",
     "audit:wcag": "node scripts/route-screenshots.mjs --a11y",
     "test": "VITE_DEV_AUTH_BYPASS=true vitest run",
-    "test:browser": "VITE_DEV_AUTH_BYPASS=true vitest run --config vitest.browser.config.ts",
-    "test:browser:coverage": "VITE_DEV_AUTH_BYPASS=true vitest run --config vitest.browser.config.ts --coverage",
+    "test:browser": "node scripts/browser-tests.mjs",
+    "test:browser:coverage": "node scripts/browser-tests.mjs --coverage",
     "test:coverage": "VITE_DEV_AUTH_BYPASS=true vitest run --coverage",
     "test:next-navigation": "node scripts/next-system-navigation.mjs",
     "test:next-foundation": "node --test scripts/nextjs-compatibility-foundation.node-test.mjs",
@@ -72,12 +72,13 @@
     "react-redux": "^9.3.0",
     "react-resizable-panels": "^4.12.2",
     "react-router-dom": "^7.18.2",
+    "spatial-plugin-grid": "0.3.0",
     "zod": "3.25.76"
   },
   "devDependencies": {
+    "@ag-ui/client": "0.0.57",
     "@axe-core/playwright": "^4.12.1",
     "@playwright/test": "1.62.1",
-    "@size-limit/file": "^12.0.0",
     "@storybook/addon-docs": "10.5.4",
     "@storybook/react-vite": "10.5.4",
     "@types/react": "^18.3.12",
@@ -98,7 +99,6 @@
     "playwright": "1.62.1",
     "pngjs": "^7.0.0",
     "prettier": "^3.9.6",
-    "size-limit": "^12.0.0",
     "storybook": "10.5.4",
     "stylelint": "^17.14.1",
     "tsx": "^4.23.11",
@@ -106,23 +106,6 @@
     "vite": "^6.0.5",
     "vitest": "^4.1.10"
   },
-  "size-limit": [
-    {
-      "path": "./dist/assets/app-*.js",
-      "limit": "700 KB",
-      "brotli": false
-    },
-    {
-      "path": "./dist/assets/chunk-index*.js",
-      "limit": "100 KB",
-      "brotli": false
-    },
-    {
-      "path": "./dist/assets/*.css",
-      "limit": "500 KB",
-      "brotli": false
-    }
-  ],
   "lint-staged": {
     "*.{js,mjs,ts,tsx,jsx}": [
       "eslint"

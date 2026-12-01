@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  namedWorkspaceSystemReportPath,
   systemReportCreationContext,
   systemReportCreationPath,
   systemReportCreationPathForSystem,
@@ -43,6 +44,19 @@ describe("systemReportPath", () => {
       "/workspaces/workspace%2Fnorth/systems/system%2Fpayments/reports/report%2Frelease?returnTo=%2Fworkspaces%2Fworkspace%252Fnorth%2Fsystems%2Fsystem%252Fpayments%2Freports%3Fquery%3Drelease",
     );
   });
+
+  it("keeps named Workspace and System context while opening a Report", () => {
+    expect(
+      namedWorkspaceSystemReportPath(
+        "quality/team",
+        "system/payments",
+        "report/release",
+        "/quality%2Fteam/systems/system%2Fpayments/reports?query=release",
+      ),
+    ).toBe(
+      "/quality%2Fteam/systems/system%2Fpayments/reports/report%2Frelease?returnTo=%2Fquality%252Fteam%2Fsystems%2Fsystem%252Fpayments%2Freports%3Fquery%3Drelease",
+    );
+  });
 });
 
 describe("systemReportReturnPath", () => {
@@ -62,6 +76,15 @@ describe("systemReportReturnPath", () => {
         "/reports",
       ),
     ).toBe("/workspaces/workspace-1/systems/system-1/reports?query=release");
+  });
+
+  it("returns to a named Workspace System report catalog", () => {
+    expect(
+      systemReportReturnPath(
+        "/quality-team/systems/system-1/reports?query=release",
+        "/quality-team/reports",
+      ),
+    ).toBe("/quality-team/systems/system-1/reports?query=release");
   });
 
   it("falls back for a missing or unsafe return path", () => {
@@ -108,6 +131,14 @@ describe("system report creation navigation", () => {
     ).toEqual({
       returnPath:
         "/workspace/quality-team/systems/system%2F1/reports?query=release",
+      systemId: "system/1",
+    });
+    expect(
+      systemReportCreationContext(
+        "/quality-team/systems/system%2F1/reports?query=release",
+      ),
+    ).toEqual({
+      returnPath: "/quality-team/systems/system%2F1/reports?query=release",
       systemId: "system/1",
     });
     expect(systemReportCreationContext("https://example.com")).toBeNull();

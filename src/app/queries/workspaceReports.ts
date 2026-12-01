@@ -1,30 +1,20 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "../../api";
-import type { WorkspaceReport } from "../../api";
+import type { SystemReport } from "../../api";
 
 const queryKeys = {
-  workspaceReports: (workspaceId: string) =>
-    ["workspace-reports", workspaceId] as const,
-  workspaceReport: (workspaceId: string, reportId: string) =>
-    ["workspace-reports", workspaceId, reportId] as const,
+  reports: ["reports"] as const,
+  report: (reportId: string) => ["reports", reportId] as const,
   reportVersions: (reportId: string) => ["report-versions", reportId] as const,
 };
 
-type ReportChanges = Pick<WorkspaceReport, "name" | "description" | "template">;
+type ReportChanges = Pick<SystemReport, "name" | "description" | "template">;
 
-export function useWorkspaceReportsQuery(workspaceId: string) {
+export function useWorkspaceReportQuery(reportId: string) {
   return useQuery({
-    queryKey: queryKeys.workspaceReports(workspaceId),
-    queryFn: () => api.listWorkspaceReports(workspaceId),
-    enabled: Boolean(workspaceId),
-  });
-}
-
-export function useWorkspaceReportQuery(workspaceId: string, reportId: string) {
-  return useQuery({
-    queryKey: queryKeys.workspaceReport(workspaceId, reportId),
-    queryFn: () => api.getWorkspaceReport(workspaceId, reportId),
-    enabled: Boolean(workspaceId && reportId),
+    queryKey: queryKeys.report(reportId),
+    queryFn: () => api.getReport(reportId),
+    enabled: Boolean(reportId),
   });
 }
 
@@ -36,19 +26,17 @@ export function useReportVersionsQuery(reportId: string) {
   });
 }
 
-export function useCreateWorkspaceReportMutation(workspaceId: string) {
+export function useCreateWorkspaceReportMutation(systemId: string) {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (report: ReportChanges) =>
-      api.createWorkspaceReport(workspaceId, report),
+      api.createReport({ ...report, system_id: systemId }),
     onSuccess: () =>
-      queryClient.invalidateQueries({
-        queryKey: queryKeys.workspaceReports(workspaceId),
-      }),
+      queryClient.invalidateQueries({ queryKey: queryKeys.reports }),
   });
 }
 
-export function useUpdateWorkspaceReportMutation(workspaceId: string) {
+export function useUpdateWorkspaceReportMutation() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: ({
@@ -57,27 +45,22 @@ export function useUpdateWorkspaceReportMutation(workspaceId: string) {
     }: {
       reportId: string;
       report: ReportChanges;
-    }) => api.updateWorkspaceReport(workspaceId, reportId, report),
+    }) => api.updateReport(reportId, report),
     onSuccess: (report) => {
-      void queryClient.invalidateQueries({
-        queryKey: queryKeys.workspaceReports(workspaceId),
-      });
-      queryClient.setQueryData(
-        queryKeys.workspaceReport(workspaceId, report.id),
-        report,
-      );
+      void queryClient.invalidateQueries({ queryKey: queryKeys.reports });
+      queryClient.setQueryData(queryKeys.report(report.id), report);
     },
   });
 }
 
-export function useCreateReportVersionMutation(workspaceId: string) {
+export function useCreateReportVersionMutation() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: api.createReportVersion,
     onSuccess: (_, reportId) =>
       Promise.all([
         queryClient.invalidateQueries({
-          queryKey: queryKeys.workspaceReport(workspaceId, reportId),
+          queryKey: queryKeys.report(reportId),
         }),
         queryClient.invalidateQueries({
           queryKey: queryKeys.reportVersions(reportId),
@@ -86,18 +69,13 @@ export function useCreateReportVersionMutation(workspaceId: string) {
   });
 }
 
-export function useDeleteWorkspaceReportMutation(workspaceId: string) {
+export function useDeleteWorkspaceReportMutation() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (reportId: string) =>
-      api.deleteWorkspaceReport(workspaceId, reportId),
+    mutationFn: (reportId: string) => api.deleteReport(reportId),
     onSuccess: (_, reportId) => {
-      void queryClient.invalidateQueries({
-        queryKey: queryKeys.workspaceReports(workspaceId),
-      });
-      queryClient.removeQueries({
-        queryKey: queryKeys.workspaceReport(workspaceId, reportId),
-      });
+      void queryClient.invalidateQueries({ queryKey: queryKeys.reports });
+      queryClient.removeQueries({ queryKey: queryKeys.report(reportId) });
     },
   });
 }

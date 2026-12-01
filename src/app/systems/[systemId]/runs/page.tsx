@@ -48,11 +48,14 @@ export function SystemRunsPage() {
     flows: flowsQuery,
     runs: runsQuery,
   });
-  const workspaceId = workspaceIdForRoute({
-    selectedWorkspaceId,
-    workspaceName,
-    workspaces,
-  });
+  // screenshot-policy: nonvisual-navigation-rewire
+  const workspaceId =
+    routeWorkspaceId ??
+    workspaceIdForRoute({
+      selectedWorkspaceId,
+      workspaceName,
+      workspaces,
+    });
   const newFlowPath = newSystemFlowPath(
     workspaceName,
     workspaceId,

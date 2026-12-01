@@ -59,4 +59,11 @@ describe("SystemRunsPage resource states", () => {
     expect(page).toContain("emptyAction=");
     expect(flowCreationAction).toContain('t("ui.flow.new")');
   });
+
+  it("keeps an explicit UUID Workspace route when creating the first Flow", async () => {
+    const page = await readFile(new URL("page.tsx", import.meta.url), "utf8");
+
+    expect(page).toContain("routeWorkspaceId ??");
+    expect(page).toContain("workspaceIdForRoute({");
+  });
 });

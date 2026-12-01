@@ -1,40 +1,39 @@
+import { assertDirectSemanticTokenUse } from "./theme.source-guard";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-
-// WCAG 2.1 SC 1.4.3 Contrast (Minimum), level AA, for normal-size text.
 const MINIMUM_CONTRAST = 4.5;
-
 const themeCss = readFileSync(
   fileURLToPath(new URL("./theme.css", import.meta.url)),
   "utf8",
 );
 
 const TEXT_TOKENS = [
-  "--text",
-  "--muted",
-  "--muted-dim",
-  "--link",
-  "--status-neutral-text",
+  "--fl-color-text-default",
+  "--fl-color-text-muted",
+  "--fl-color-link-default",
+  "--fl-color-status-neutral-text",
 ] as const;
 
-const SURFACE_TOKENS = ["--app-bg", "--panel", "--panel-raised"] as const;
-
-// Status text is only ever painted on its own status surface.
+const SURFACE_TOKENS = [
+  "--fl-color-bg-default",
+  "--fl-color-bg-subtle",
+  "--fl-color-bg-inset",
+] as const;
 const STATUS_PAIRS = [
-  ["--success-text", "--success-bg"],
-  ["--warning-text", "--warning-bg"],
-  ["--danger-text", "--danger-bg"],
-  ["--danger-soft-text", "--danger-panel"],
-  ["--initializing-text", "--initializing-bg"],
+  ["--fl-color-status-success-text", "--fl-color-status-success-bg"],
+  ["--fl-color-status-warning-text", "--fl-color-status-warning-bg"],
+  ["--fl-color-status-danger-text", "--fl-color-status-danger-bg"],
+  ["--fl-color-status-danger-text-soft", "--fl-color-status-danger-panel"],
+  ["--fl-color-status-initializing-text", "--fl-color-status-initializing-bg"],
 ] as const;
 
-function readCustomProperties(selector: string) {
-  const selectorIndex = themeCss.indexOf(selector);
+function readCustomProperties(selector: string, css: string) {
+  const selectorIndex = css.indexOf(selector);
   if (selectorIndex === -1) throw new Error(`${selector} is missing`);
-  const start = themeCss.indexOf("{", selectorIndex);
-  const end = themeCss.indexOf("}", start);
-  const declarations = themeCss.slice(start + 1, end);
+  const start = css.indexOf("{", selectorIndex);
+  const end = css.indexOf("}", start);
+  const declarations = css.slice(start + 1, end);
   const properties = new Map<string, string>();
   for (const [, name, value] of declarations.matchAll(
     /(--[\w-]+):\s*([^;]+);/g,
@@ -70,20 +69,27 @@ function contrastRatio(foreground: string, background: string) {
   return (lighter + 0.05) / (darker + 0.05);
 }
 
-// `src/theme.ts` defaults to the dark theme, so `:root` is the dark palette and
-// the light palette is the opt-in override. Both ship to users, so both are
-// asserted here — a browser audit that only exercises one theme cannot see a
-// regression in the other.
-const themes = [
-  { name: "dark", properties: readCustomProperties(":root {") },
-  {
-    name: "light",
-    properties: readCustomProperties(':root[data-theme="light"]'),
-  },
-] as const;
+const themes = ["dark", "light"].map((name) => {
+  const css = readFileSync(
+    new URL(`../design-system/build/css/${name}.css`, import.meta.url),
+    "utf8",
+  );
+  return {
+    name,
+    properties: readCustomProperties(`:root[data-theme="${name}"]`, css),
+  };
+});
 
 function requireColor(properties: Map<string, string>, token: string) {
-  const value = properties.get(token);
+  let value = properties.get(token);
+  const visited = new Set([token]);
+  while (value?.startsWith("var(")) {
+    const reference = value.slice(4, -1).trim();
+    if (visited.has(reference))
+      throw new Error(`Circular color alias: ${token}`);
+    visited.add(reference);
+    value = properties.get(reference);
+  }
   if (!value) throw new Error(`${token} is missing`);
   if (!/^#[\da-f]{3,8}$/i.test(value))
     throw new Error(`${token} is not a plain hex color: ${value}`);
@@ -113,4 +119,23 @@ describe.each(themes)("$name theme palette", ({ properties }) => {
       expect(ratio).toBeGreaterThanOrEqual(MINIMUM_CONTRAST);
     },
   );
+});
+
+it("uses generated semantic tokens directly without legacy declarations or references", () => {
+  assertDirectSemanticTokenUse(themes);
+  expect(themeCss).not.toMatch(/--[\w-]+\s*:/);
+});
+
+it.each([
+  ".storybook/preview.ts",
+  "app/layout.next.tsx",
+  "pages/_app.next.tsx",
+])("loads shared CSS before Web theme state at %s", (entrypoint) => {
+  const source = readFileSync(
+    new URL(`../${entrypoint}`, import.meta.url),
+    "utf8",
+  );
+  const sharedImport = source.indexOf('design-system/build/css/themes.css"');
+  expect(sharedImport).toBeGreaterThanOrEqual(0);
+  expect(source.indexOf('theme.css"')).toBeGreaterThan(sharedImport);
 });

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "vitest";
 
@@ -9,35 +9,22 @@ function read(path) {
   // eslint-disable-next-line security/detect-non-literal-fs-filename
   return readFileSync(join(root, "src", path), "utf8");
 }
+const assertTopFile = (path) =>
+  assert.doesNotThrow(() => statSync(join(root, path)), `${path} should exist`);
 
 test("System Flow library is available from the Workspace and System scoped route", () => {
-  const workspaceRouter = read("app/workspaces/[workspaceId]/router.tsx");
-  const systemRouter = read(
-    "app/workspaces/[workspaceId]/systems/[systemId]/router.tsx",
-  );
+  const systemFlowRoute = read("next/SystemFlowRoute.tsx");
   const flowPage = read(
     "app/workspaces/[workspaceId]/systems/[systemId]/flow/page.tsx",
   );
 
-  assert.match(
-    workspaceRouter,
-    /import \{ systemRoutes \} from "\.\/systems\/\[systemId\]\/router"/,
-    "the workspace router should compose the System-owned route module",
+  assertTopFile(
+    "app/workspaces/[workspaceId]/systems/[systemId]/flow/page.next.tsx",
   );
   assert.match(
-    workspaceRouter,
-    /\.\.\.systemRoutes/,
-    "the workspace router should register System-owned routes",
-  );
-  assert.match(
-    systemRouter,
-    /path: "systems\/:systemId"/,
-    "the System route module should own the workspace-scoped System URL prefix",
-  );
-  assert.match(
-    systemRouter,
-    /path: "flow"[\s\S]*element: <SystemFlowPage \/>/,
-    "the System Flow library should resolve the supplied workspace-scoped URL",
+    systemFlowRoute,
+    /<SystemFlowPage\s*\/>/,
+    "the System Flow library route should resolve the supplied workspace-scoped URL",
   );
   assert.match(
     flowPage,
@@ -53,11 +40,6 @@ test("System Flow library is available from the Workspace and System scoped rout
 
 test("Flow creation is only available from a Workspace and System scoped route", () => {
   const paths = read("app/paths.ts");
-  const router = read("app/router.tsx");
-  const workspaceRouter = read("app/workspaces/[workspaceId]/router.tsx");
-  const workspaceSystemRouter = read(
-    "app/workspaces/[workspaceId]/systems/[systemId]/router.tsx",
-  );
   const layout = [
     read("app/AuthenticatedLayout.tsx"),
     read("app/AppShell.tsx"),
@@ -72,9 +54,9 @@ test("Flow creation is only available from a Workspace and System scoped route",
   const flowCreationNavigation = read(
     "app/workspaces/[workspaceId]/systems/[systemId]/flow/new/flowCreationNavigation.ts",
   );
-  // The main entrypoint is a fixed repository-local fixture.
+  // The root Next entrypoint is a fixed repository-local fixture.
   // eslint-disable-next-line security/detect-non-literal-fs-filename
-  const main = readFileSync(join(root, "src", "main.tsx"), "utf8");
+  const rootLayout = readFileSync(join(root, "app", "layout.next.tsx"), "utf8");
   const clientProviders = read("next/ClientProviders.tsx");
 
   assert.match(
@@ -86,13 +68,13 @@ test("Flow creation is only available from a Workspace and System scoped route",
     /newWorkspaceFlow: \(workspaceName: string, systemId: string\)[\s\S]*\/workspace\/\$\{encodeURIComponent\(workspaceName\)\}\/systems\/\$\{encodeURIComponent\(systemId\)\}\/flow\/new/,
   );
   assert.doesNotMatch(paths, /\/flows\/new/);
-  assert.match(
-    router,
-    /import \{ workspaceRoutes \} from "\.\/workspaces\/\[workspaceId\]\/router"/,
+  assertTopFile(
+    "app/workspaces/[workspaceId]/systems/[systemId]/flow/new/page.next.tsx",
   );
-  assert.match(workspaceRouter, /path: "workspaces\/:workspaceId"/);
-  assert.match(workspaceSystemRouter, /path: "flow\/new"/);
-  assert.doesNotMatch(router, /path: "flows\/new/);
+  assert.throws(
+    () => statSync(join(root, "app/flows/new/page.next.tsx")),
+    "Flow creation should not be globally available outside a Workspace/System scope",
+  );
   assert.match(
     navbarControls,
     /APP_PATHS\.newWorkspaceFlow\([\s\S]*workspaceUrlSegment\(selectedWorkspace\?\.name \?\? ""\),[\s\S]*activeSystemId/,
@@ -122,7 +104,7 @@ test("Flow creation is only available from a Workspace and System scoped route",
     "creating a Flow should acknowledge success with a library toast",
   );
   assert.match(
-    main,
+    rootLayout,
     /@mantine\/notifications\/styles\.css/,
     "the notification library styles should load once at the app root",
   );

@@ -18,7 +18,7 @@ function assertFile(path) {
 }
 
 test("profile menu in the upper right owns settings navigation", () => {
-  const layout = [read("app/layout.tsx"), read("app/AppShell.tsx")].join("\n");
+  const layout = read("app/AppShell.tsx");
   const navbarControls = read("app/NavbarControls.tsx");
   const shellStyles = read("app-shell.css");
   const shellLayoutStyles = read("app-shell.part-1.css");
@@ -100,13 +100,11 @@ test("client exposes English, Spanish, Hebrew, and Hindi i18n preferences withou
   assertFile("i18n/index.tsx");
   assertFile("i18n/translation.ts");
   assertFile("components/LanguageToggle/LanguageToggle.tsx");
-  const app = read("App.tsx");
-  const main = read("main.tsx");
   const clientProviders = read("next/ClientProviders.tsx");
   const i18n = read("i18n/index.tsx");
   const translations = read("i18n/translation.ts");
   const localStorageKeys = read("localStorageKeys.ts");
-  const layout = [read("app/layout.tsx"), read("app/AppShell.tsx")].join("\n");
+  const layout = read("app/AppShell.tsx");
   const userSettings = read("components/SettingsPage/UserSettingsPage.tsx");
   const languageToggle = read("components/LanguageToggle/LanguageToggle.tsx");
   const languageToggleStory = read(
@@ -115,9 +113,7 @@ test("client exposes English, Spanish, Hebrew, and Hindi i18n preferences withou
   const languageToggleStyles = read(
     "components/LanguageToggle/language-toggle.css",
   );
-  const surface = `${app}
-${main}
-${i18n}
+  const surface = `${i18n}
 ${layout}
 ${userSettings}
 ${languageToggle}
@@ -270,8 +266,8 @@ test("workspace import section headings render translated labels", () => {
 
   assert.match(
     view,
-    /title=\{t\("ui\.workspaceImport\.systems"\)\}/,
-    "system import heading should be translated before rendering",
+    /title=\{system\.name\}/,
+    "System groups must display the Registry-owned System name",
   );
   assert.match(
     view,

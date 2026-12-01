@@ -1,5 +1,6 @@
 import { ZoneContextManager } from "@opentelemetry/context-zone";
-import { OTLPTraceExporter } from "@opentelemetry/exporter-trace-otlp-http";
+import { SafeBrowserTraceExporter } from "./browser-trace-exporter";
+import { bestEffort } from "./agent/browser-telemetry";
 import { registerInstrumentations } from "@opentelemetry/instrumentation";
 import { DocumentLoadInstrumentation } from "@opentelemetry/instrumentation-document-load";
 import { FetchInstrumentation } from "@opentelemetry/instrumentation-fetch";
@@ -41,41 +42,43 @@ function configuredApiBaseUrl(): string {
 export function initializeBrowserTelemetry(): void {
   if (!endpoint) return;
 
-  const provider = new WebTracerProvider({
-    resource: resourceFromAttributes({
-      "service.name": "fideslayer-web",
-      "service.version": clientEnvironment.VITE_APP_VERSION ?? "development",
-      "deployment.environment.name": viteMode,
-    }),
-    spanProcessors: [
-      new BatchSpanProcessor(
-        new OTLPTraceExporter({
-          url: traceEndpoint(endpoint),
+  bestEffort(() => {
+    const provider = new WebTracerProvider({
+      resource: resourceFromAttributes({
+        "service.name": "fideslayer-web",
+        "service.version": clientEnvironment.VITE_APP_VERSION ?? "development",
+        "deployment.environment.name": viteMode,
+      }),
+      spanProcessors: [
+        new BatchSpanProcessor(
+          new SafeBrowserTraceExporter({
+            url: traceEndpoint(endpoint),
+          }),
+        ),
+      ],
+    });
+
+    provider.register({
+      contextManager: new ZoneContextManager(),
+    });
+
+    const propagationOrigins = tracePropagationOrigins(
+      globalThis.location.origin,
+      configuredApiBaseUrl(),
+    );
+
+    registerInstrumentations({
+      instrumentations: [
+        new DocumentLoadInstrumentation(),
+        new FetchInstrumentation({
+          ignoreUrls: ["/v1/traces"],
+          propagateTraceHeaderCorsUrls: propagationOrigins,
         }),
-      ),
-    ],
-  });
-
-  provider.register({
-    contextManager: new ZoneContextManager(),
-  });
-
-  const propagationOrigins = tracePropagationOrigins(
-    globalThis.location.origin,
-    configuredApiBaseUrl(),
-  );
-
-  registerInstrumentations({
-    instrumentations: [
-      new DocumentLoadInstrumentation(),
-      new FetchInstrumentation({
-        ignoreUrls: ["/v1/traces"],
-        propagateTraceHeaderCorsUrls: propagationOrigins,
-      }),
-      new XMLHttpRequestInstrumentation({
-        ignoreUrls: ["/v1/traces"],
-        propagateTraceHeaderCorsUrls: propagationOrigins,
-      }),
-    ],
+        new XMLHttpRequestInstrumentation({
+          ignoreUrls: ["/v1/traces"],
+          propagateTraceHeaderCorsUrls: propagationOrigins,
+        }),
+      ],
+    });
   });
 }

@@ -1,0 +1,36 @@
+/* Fixed-size plugins need no space reserved for absent edge controls. */
+.dynamic-dashboard-grid .spg-directional-panel:not(:has(.spg-edge-control)) {
+  padding: 0;
+}
+
+/* Clock blocks have one permitted size; do not expose a no-op size picker. */
+.dynamic-dashboard-grid .spg-plugin-header label {
+  display: none;
+}
+
+.dynamic-dashboard-grid .spg-plugin-header {
+  padding: var(--fl-layout-space-1) var(--fl-layout-space-2);
+}
+
+.dynamic-dashboard-grid .spg-home {
+  font-size: var(--fl-typography-font-size-body-md);
+}
+
+.dashboard-clock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fl-layout-space-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard-clock time {
+  font-size: clamp(1rem, 2vw, 2rem);
+}
+
+.dashboard-clock-date {
+  font-size: var(--fl-typography-font-size-body-sm);
+}
+
+.dashboard-clock span {
+  font-size: var(--fl-typography-font-size-body-xs);
+}
