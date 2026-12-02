@@ -12,8 +12,8 @@ permissions:
   pull-requests: write
 
 env:
-  REGISTRY_URL: https://registry.fideslayer.com
-  FIDESLAYER_SYSTEM_ID: "" # your System id from the FidesLayer web app (not a secret)
+  REGISTRY_URL: https://fideslayer-registry-255157723255.us-east4.run.app
+  FIDESLAYER_SYSTEM_ID: a5977869-0850-4945-affd-ced726a42544 # FidesLayer web System in production (not a secret)
   OIDC_AUDIENCE: https://registry.fideslayer.com
   POLL_INTERVAL_SECONDS: 30
   POLL_TIMEOUT_SECONDS: 1200
