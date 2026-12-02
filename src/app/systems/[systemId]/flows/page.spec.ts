@@ -56,6 +56,7 @@ describe("System Flow catalog", () => {
     expect(actions).toContain("setStartRunError");
     expect(actions).toContain('role="alert"');
     expect(actions).toContain('t("ui.system.flowsStartRunFailed")');
+    expect(actions).toContain('t("ui.system.flowsStartRunRetry")');
   });
 
   it("shows selected Report rules and preserves the catalog return route", async () => {
