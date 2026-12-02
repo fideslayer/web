@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 import {
   AgentWorkspace,
   type GroupedPluginDefinition,
-  type LayoutTakeoverOptions,
 } from "spatial-plugin-grid";
 import "spatial-plugin-grid/styles.css";
 import { useTranslation } from "../../i18n";
@@ -20,11 +19,9 @@ import { DashboardAgentScrollGuard } from "./dashboard-agent-scroll-guard";
 export function DynamicDashboardGrid({
   children,
   blocks = [],
-  takeover,
 }: {
   children: ReactNode;
   blocks?: readonly DashboardBlock[];
-  takeover?: LayoutTakeoverOptions;
 }) {
   const { t, locale } = useTranslation();
   const viewport = useDashboardViewport();
@@ -39,7 +36,6 @@ export function DynamicDashboardGrid({
     <section
       ref={viewport}
       className="dashboard-viewport"
-      data-takeover={takeover?.open || undefined}
       aria-label={t("app.layout.dynamicDashboard")}
       tabIndex={0}
     >
@@ -53,7 +49,6 @@ export function DynamicDashboardGrid({
           padding: 0,
         }}
         plugins={plugins}
-        takeover={takeover}
         // The agent owns its transcript and anchored input. The composer slot is
         // outside the legacy faded log, so it never nests or dims the real chat.
         // The guard stops downward gestures inside the real transcript from

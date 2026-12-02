@@ -1,7 +1,5 @@
 // cspell:disable
 
-import { SYSTEM_ACCESS_FILTER_TRANSLATIONS } from "./system-access-filter.translation";
-
 export const SYSTEM_ACCESS_TRANSLATIONS = {
   en: {
     "ui.system.accessTitle": "System access",
@@ -18,7 +16,6 @@ export const SYSTEM_ACCESS_TRANSLATIONS = {
     "ui.system.accessLoadErrorDescription":
       "Check your connection and try again. Existing access has not changed.",
     "ui.system.accessEmpty": "No teammates have access to this System yet.",
-    ...SYSTEM_ACCESS_FILTER_TRANSLATIONS.en,
     "ui.system.accessUserIdLabel": "Teammate user ID",
     "ui.system.accessUserIdPlaceholder": "auth0|teammate-id",
     "ui.system.accessUserRequired": "Enter a teammate user ID.",
@@ -52,7 +49,6 @@ export const SYSTEM_ACCESS_TRANSLATIONS = {
       "अपना कनेक्शन जांचें और फिर कोशिश करें। मौजूदा एक्सेस नहीं बदला है।",
     "ui.system.accessEmpty":
       "अभी तक किसी टीम सदस्य के पास इस सिस्टम का एक्सेस नहीं है।",
-    ...SYSTEM_ACCESS_FILTER_TRANSLATIONS.hi,
     "ui.system.accessUserIdLabel": "टीम सदस्य यूज़र आईडी",
     "ui.system.accessUserIdPlaceholder": "auth0|teammate-id",
     "ui.system.accessUserRequired": "टीम सदस्य की यूज़र आईडी दर्ज करें।",
@@ -88,7 +84,6 @@ export const SYSTEM_ACCESS_TRANSLATIONS = {
       "Comprueba tu conexión e inténtalo de nuevo. El acceso existente no ha cambiado.",
     "ui.system.accessEmpty":
       "Ningún miembro del equipo tiene acceso a este sistema todavía.",
-    ...SYSTEM_ACCESS_FILTER_TRANSLATIONS.es,
     "ui.system.accessUserIdLabel": "ID de usuario del compañero",
     "ui.system.accessUserIdPlaceholder": "auth0|teammate-id",
     "ui.system.accessUserRequired":
@@ -122,7 +117,6 @@ export const SYSTEM_ACCESS_TRANSLATIONS = {
     "ui.system.accessLoadErrorDescription":
       "יש לבדוק את החיבור ולנסות שוב. הגישה הקיימת לא השתנתה.",
     "ui.system.accessEmpty": "עדיין אין חברי צוות עם גישה למערכת זו.",
-    ...SYSTEM_ACCESS_FILTER_TRANSLATIONS.he,
     "ui.system.accessUserIdLabel": "מזהה משתמש של חבר צוות",
     "ui.system.accessUserIdPlaceholder": "auth0|teammate-id",
     "ui.system.accessUserRequired": "יש להזין מזהה משתמש של חבר צוות.",

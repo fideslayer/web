@@ -21,13 +21,11 @@ import type { TokenAccessTranslationKey } from "./additional/token-access.transl
 import type { TokenAccessReviewTranslationKey } from "./additional/token-access-review.translation";
 import type { ReportVersionHistoryTranslationKey } from "./additional/report-version-history.translation";
 import type { RunHistoryTranslationKey } from "./additional/run-history.translation";
-import type { RunLogsTranslationKey } from "./additional/run-logs.translation";
 import type { RunDetailNavigationTranslationKey } from "./additional/run-detail-navigation.translation";
 import type { WorkspaceImportTranslationKey } from "./workspace-import.translation";
 import type { NotFoundTranslationKey } from "../app/not-found.translation";
 
 export type AdditionalTranslationKey =
-  | RunLogsTranslationKey
   | SystemsOverviewTranslationKey
   | FlowTranslationKey
   | FlowResourceStateTranslationKey

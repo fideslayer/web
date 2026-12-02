@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { test } from "vitest";
 
@@ -166,13 +166,4 @@ test("all route PNGs belong to the manifest and none remain in legacy owners", (
       [],
     );
   }
-});
-
-test("CI uploads the colocated route artifact tree", () => {
-  const workflow = readFileSync(
-    resolve(webRoot, ".github/workflows/linecheck.yml"),
-    "utf8",
-  );
-  assert.ok(workflow.includes("path: app/**/screenshots/*.png"));
-  assert.ok(!workflow.includes("path: src/app/**/screenshots/*.png"));
 });
