@@ -24,6 +24,7 @@ import { DevelopmentAuthBypass } from "./DevelopmentAuthBypass";
 import { AuthCallbackStatus } from "./callback/AuthCallbackStatus";
 import { isAuthCallbackPath } from "./callback/auth-callback-path";
 import { useApiTokenProvider } from "./use-api-token-provider";
+import { useMagicLinkLanding } from "./use-magic-link-landing";
 import { useAssistantAccessToken } from "./use-assistant-access-token";
 import { useAssistantAuthorization } from "./use-assistant-authorization";
 export function AuthenticatedRoute({
@@ -55,6 +56,7 @@ function AuthenticatedRouteWithAuth0({ children }: { children: ReactNode }) {
   const reconnectRequestId = useAppSelector(selectAgentReconnectRequestId);
   const requiresSignIn = useAppSelector(selectAuthRequiresSignIn);
   const isAuthCallback = isAuthCallbackPath();
+  const isFinishingMagicLink = useMagicLinkLanding(isAuthCallback);
   const signInReturnTo = `${globalThis.location.pathname}${globalThis.location.search}${globalThis.location.hash}`;
   const { error: agentTokenError, token: agentToken } = useAssistantAccessToken(
     isAuthenticated,
@@ -110,7 +112,7 @@ function AuthenticatedRouteWithAuth0({ children }: { children: ReactNode }) {
     clearSession();
     await logout({ logoutParams: { returnTo: globalThis.location.origin } });
   }, [clearSession, deleteAccount, logout]);
-  if (isLoading) {
+  if (isLoading || isFinishingMagicLink) {
     if (isAuthCallback) return <AuthCallbackStatus />;
     return <AuthLoadingScreen />;
   }
