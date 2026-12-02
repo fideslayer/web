@@ -36,8 +36,19 @@ if ! docker info >/dev/null 2>&1; then
 fi
 
 root=$(cd "$(dirname "$0")/.." && pwd)
-cache="${XDG_CACHE_HOME:-$HOME/.cache}/fideslayer-web/screenshots-$(printf '%s' "$root" | cksum | cut -d' ' -f1)"
-mkdir -p "$cache/node_modules" "$cache/design-system-node_modules" "$cache/pnpm-store"
+cache_base="${XDG_CACHE_HOME:-$HOME/.cache}/fideslayer-web"
+cache="$cache_base/screenshots-$(printf '%s' "$root" | cksum | cut -d' ' -f1)"
+# node_modules stay per checkout. The pnpm store is shared, because pnpm stores are safe for concurrent use.
+mkdir -p "$cache/node_modules" "$cache/design-system-node_modules" "$cache_base/pnpm-store"
+printf '%s\n' "$root" > "$cache/.root"
+# Hold a shared lock for the whole run, so cleanup in other checkouts skips this cache.
+# The lock file descriptor is inherited by the exec'd docker process.
+if command -v flock >/dev/null 2>&1; then
+  exec 9>"$cache/.lock"
+  flock -s 9
+fi
+# Every checkout makes its own cache, so remove caches of deleted checkouts.
+sh "$root/scripts/gc-screenshot-caches.sh" "$cache_base" "$cache"
 # Create the mount points as this user. Docker would otherwise create them as root on Linux.
 mkdir -p "$root/node_modules" "$root/design-system/node_modules"
 
@@ -67,7 +78,7 @@ exec docker run --rm --init --ipc=host --platform linux/amd64 \
   -v "$gitcommon:$gitcommon:ro" \
   -v "$cache/node_modules:$root/node_modules" \
   -v "$cache/design-system-node_modules:$root/design-system/node_modules" \
-  -v "$cache/pnpm-store:/pnpm-store" \
+  -v "$cache_base/pnpm-store:/pnpm-store" \
   -w "$root" \
   "$PLAYWRIGHT_IMAGE" \
   sh "$root/scripts/in-pinned-browser.sh" "$@"

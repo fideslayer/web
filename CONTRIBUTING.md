@@ -55,6 +55,9 @@ and do not skip the check. The image is linux/amd64. On Apple Silicon, Docker
 runs it under emulation, so these commands are slower there. Linux arm64 hosts
 need qemu binfmt for amd64; the script stops with the install step if it is missing.
 
+Each checkout keeps about 2.8 GB of `node_modules` under `~/.cache/fideslayer-web/screenshots-*`.
+Every run deletes the caches of checkouts that no longer exist. The pnpm store is shared.
+
 To confirm baselines on macOS, run this from the repo root. It must print nothing:
 
 ```sh
