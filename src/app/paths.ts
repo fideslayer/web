@@ -22,6 +22,7 @@ const ROUTE_PATTERNS = {
   releaseReview: "release-review",
   confidenceSpeedometer: "confidence-speedometer",
   assistant: "assistant",
+  dynamicDashboard: "dynamic-dashboard",
   onboarding: "onboarding",
   workspaceSystem: "workspace/:workspaceName/systems/:systemId",
   workspaceSystemFlows: "workspace/:workspaceName/systems/:systemId/flows",
@@ -46,7 +47,6 @@ const ROUTE_PATTERNS = {
 } as const;
 
 export type PageRoute = keyof typeof ROUTE_PATTERNS;
-
 type ReplaceRouteParameters<Pattern extends string> =
   Pattern extends `${infer Prefix}:${string}/${infer Suffix}`
     ? `${Prefix}${string}/${ReplaceRouteParameters<Suffix>}`
@@ -64,7 +64,6 @@ type RoutePath =
 export type AppPath = RoutePath | `${RoutePath}?${string}`;
 
 type PathBuilder = (...arguments_: never[]) => AppPath;
-
 export const APP_PATHS = {
   home: "/",
   newSystem: (workspaceName: string) =>
@@ -110,6 +109,7 @@ export const APP_PATHS = {
   releaseReview: "/release-review",
   confidenceSpeedometer: "/confidence-speedometer",
   assistant: "/assistant",
+  dynamicDashboard: "/dynamic-dashboard",
   onboarding: "/onboarding",
   workspaceSystem: (workspaceName: string, systemId: string) =>
     `/workspace/${encodeURIComponent(workspaceName)}/systems/${encodeURIComponent(systemId)}`,

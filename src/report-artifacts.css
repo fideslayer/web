@@ -1,21 +1,21 @@
 .shots {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: var(--fl-layout-space-3);
 }
 .shots a {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  color: var(--muted);
-  font-size: 12px;
+  gap: var(--fl-layout-space-1);
+  color: var(--fl-color-text-muted);
+  font-size: var(--fl-typography-font-size-body-xs);
   text-decoration: none;
 }
 .shots img {
-  width: 260px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--on-primary);
+  width: 16.25rem;
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
+  border-radius: var(--fl-layout-radius-md);
+  background: var(--fl-color-text-on-primary);
 }
 .files {
   list-style: none;
@@ -23,6 +23,6 @@
   margin: 0;
 }
 .files a {
-  color: var(--link);
-  font-size: 13px;
+  color: var(--fl-color-link-default);
+  font-size: var(--fl-typography-font-size-body-sm);
 }

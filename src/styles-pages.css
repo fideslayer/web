@@ -1,48 +1,48 @@
 .detail header {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: var(--fl-layout-space-4);
   flex-wrap: wrap;
 }
 .new-flow-page {
-  max-width: 1040px;
+  max-width: 65rem;
 }
 .page-header {
-  margin-bottom: 24px;
+  margin-bottom: var(--fl-layout-space-6);
 }
 .page-header h2 {
-  color: var(--text);
-  font-size: 28px;
+  color: var(--fl-color-text-default);
+  font-size: var(--fl-typography-font-size-display-sm);
   letter-spacing: normal;
-  margin: 0 0 8px;
+  margin: 0 0 var(--fl-layout-space-2);
   text-transform: none;
 }
 .eyebrow {
-  color: var(--link);
-  font-size: 12px;
-  font-weight: 700;
+  color: var(--fl-color-link-default);
+  font-size: var(--fl-typography-font-size-body-xs);
+  font-weight: var(--fl-typography-font-weight-bold);
   letter-spacing: 0.08em;
-  margin: 0 0 8px;
+  margin: 0 0 var(--fl-layout-space-2);
   text-transform: uppercase;
 }
 .section-heading {
   align-items: center;
   display: flex;
-  gap: 12px;
+  gap: var(--fl-layout-space-3);
   justify-content: space-between;
 }
 .archive-toggle {
   align-items: center;
-  color: var(--muted);
+  color: var(--fl-color-text-muted);
   display: flex;
-  font-size: 12px;
-  gap: 6px;
+  font-size: var(--fl-typography-font-size-body-xs);
+  gap: var(--fl-layout-space-1-5);
 }
 .archive-toggle input {
-  accent-color: var(--primary);
+  accent-color: var(--fl-color-action-primary-default);
 }
 .archived-note {
-  color: var(--muted);
-  font-size: 13px;
-  margin: 12px 0;
+  color: var(--fl-color-text-muted);
+  font-size: var(--fl-typography-font-size-body-sm);
+  margin: var(--fl-layout-space-3) 0;
 }

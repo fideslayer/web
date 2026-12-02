@@ -1,4 +1,5 @@
 import { EnvironmentSaveBar } from "./environmentSettingsView";
+import { EnvironmentManagementEditor } from "./EnvironmentManagementEditor";
 import { EnvironmentEditor } from "./environmentSettingsEditor";
 import { EnvironmentSummary } from "./environmentSettingsSummary";
 import { EnvironmentRunImpact } from "./environmentRunImpact";
@@ -12,14 +13,19 @@ import type { EnvironmentSettingsProps } from "./useEnvironmentSettingsState";
 
 export function EnvironmentSettings({
   flowCreationPath,
+  managementOnly = false,
   systemId,
   systemName,
   ...props
 }: EnvironmentSettingsProps & {
   flowCreationPath?: string;
+  managementOnly?: boolean;
   systemId?: string;
   systemName?: string;
 } = {}) {
+  const Editor = managementOnly
+    ? EnvironmentManagementEditor
+    : EnvironmentEditor;
   const settings = useEnvironmentSettingsState(props);
   const resourceState = environmentSettingsResourceState(
     settings.loading,
@@ -59,13 +65,21 @@ export function EnvironmentSettings({
 
   return (
     <div className="environment-settings-shell">
-      <EnvironmentSummary
-        completeCount={completeCount}
-        environments={scopedEnvironments}
-        selected={selected}
-      />
-      <div className="environment-management-layout">
-        <EnvironmentEditor
+      {!managementOnly ? (
+        <EnvironmentSummary
+          completeCount={completeCount}
+          environments={scopedEnvironments}
+          selected={selected}
+        />
+      ) : null}
+      <div
+        className={
+          managementOnly
+            ? "environment-management-only"
+            : "environment-management-layout"
+        }
+      >
+        <Editor
           environments={scopedEnvironments}
           error={error}
           loading={loading}
@@ -80,10 +94,12 @@ export function EnvironmentSettings({
           onSystemRename={settings.renameSystem}
           onUpdate={settings.update}
         />
-        <EnvironmentRunImpact
-          flowCreationPath={flowCreationPath}
-          selected={selected}
-        />
+        {!managementOnly ? (
+          <EnvironmentRunImpact
+            flowCreationPath={flowCreationPath}
+            selected={selected}
+          />
+        ) : null}
       </div>
       {createModalOpen ? (
         <EnvironmentCreateModal
@@ -97,6 +113,7 @@ export function EnvironmentSettings({
       ) : null}
 
       <EnvironmentSaveBar
+        managementOnly={managementOnly}
         loading={loading}
         saved={saved}
         saving={saving}

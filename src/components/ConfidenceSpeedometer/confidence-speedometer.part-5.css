@@ -1,11 +1,10 @@
-
 .confidence-speedometer-callout span {
-  color: var(--muted);
-  font-size: 13px;
-  margin-top: 4px;
+  color: var(--fl-color-text-muted);
+  font-size: var(--fl-typography-font-size-body-sm);
+  margin-top: var(--fl-layout-space-1);
 }
 
-@media (max-width: 980px) {
+@media (max-width: 61.25rem) {
   .confidence-speedometer-stage,
   .confidence-band-list {
     grid-template-columns: 1fr;

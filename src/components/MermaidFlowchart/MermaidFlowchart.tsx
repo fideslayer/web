@@ -1,6 +1,8 @@
+import { useComputedColorScheme } from "@mantine/core";
 import { useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "../../i18n";
 import { validateFlowchartSource } from "./flowchartSource";
+import { horizontalFlowchartSource } from "./horizontalFlowchartSource";
 import "./MermaidFlowchart.css";
 
 type MermaidFlowchartProperties = {
@@ -13,6 +15,7 @@ export function MermaidFlowchart({
   onValidationChange,
 }: MermaidFlowchartProperties) {
   const { t } = useTranslation();
+  const colorScheme = useComputedColorScheme();
   const containerRef = useRef<HTMLDivElement>(null);
   const renderId = useId().replaceAll(":", "-");
   const [error, setError] = useState<string | null>(null);
@@ -36,13 +39,14 @@ export function MermaidFlowchart({
         mermaid.initialize({
           securityLevel: "strict",
           startOnLoad: false,
-          theme: "base",
-          flowchart: { htmlLabels: false },
+          theme: colorScheme === "dark" ? "dark" : "base",
+          htmlLabels: false,
         });
-        await mermaid.parse(validation.source);
+        const displaySource = horizontalFlowchartSource(validation.source);
+        await mermaid.parse(displaySource);
         const rendered = await mermaid.render(
           `flowchart-${renderId}`,
-          validation.source,
+          displaySource,
         );
         if (cancelled || !containerRef.current) return;
         const documentNode = new DOMParser().parseFromString(
@@ -68,7 +72,7 @@ export function MermaidFlowchart({
     return () => {
       cancelled = true;
     };
-  }, [onValidationChange, renderId, source]);
+  }, [colorScheme, onValidationChange, renderId, source]);
 
   return (
     <section

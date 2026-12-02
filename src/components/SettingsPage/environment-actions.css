@@ -1,10 +1,9 @@
-
 .environment-save-bar {
   position: static;
 }
 
 .environment-save-bar p {
-  margin: 4px 0 0;
+  margin: var(--fl-layout-space-1) 0 0;
 }
 
 .environment-modal-backdrop {
@@ -13,33 +12,33 @@
   display: flex;
   inset: 0;
   justify-content: center;
-  padding: 20px;
+  padding: var(--fl-layout-space-5);
   position: fixed;
   z-index: 20;
 }
 
 .environment-create-modal {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  box-shadow: 0 24px 80px rgba(2, 6, 23, 0.45);
+  background: var(--fl-color-bg-subtle);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
+  border-radius: 1.25rem;
+  box-shadow: var(--fl-elevation-modal);
   display: grid;
-  gap: 16px;
-  max-width: 560px;
-  padding: 22px;
-  width: min(560px, 100%);
+  gap: var(--fl-layout-space-4);
+  max-width: 35rem;
+  padding: var(--fl-layout-space-1-375);
+  width: min(35rem, 100%);
 }
 
 .environment-create-modal label {
   display: grid;
-  gap: 6px;
+  gap: var(--fl-layout-space-1-5);
 }
 
 .environment-modal-heading,
 .environment-modal-actions {
   align-items: center;
   display: flex;
-  gap: 12px;
+  gap: var(--fl-layout-space-3);
   justify-content: space-between;
 }
 

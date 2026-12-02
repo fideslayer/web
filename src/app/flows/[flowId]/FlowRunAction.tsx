@@ -54,8 +54,17 @@ export function FlowRunAction({
         {t("ui.coverage.start")}
       </Button>
       {startRunError ? (
-        <Alert color="red" role="alert" title={t("ui.coverage.startFailed")}>
-          {startRunError}
+        <Alert color="red" role="alert" title={t("ui.flow.runStartFailed")}>
+          <Stack align="flex-start" gap="xs">
+            <span>{startRunError}</span>
+            <Button
+              loading={startRunMutation.isPending}
+              onClick={() => void startRun()}
+              variant="light"
+            >
+              {t("ui.flow.runStartRetry")}
+            </Button>
+          </Stack>
         </Alert>
       ) : null}
     </Stack>

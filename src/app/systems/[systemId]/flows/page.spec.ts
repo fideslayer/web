@@ -42,6 +42,9 @@ describe("System Flow catalog", () => {
     expect(actions).toContain(
       "systemFlowPath(workspaceName, flowId, returnTo)",
     );
+    expect(actions).toContain(
+      "runSetupPathForFlow(workspaceName, flowId, returnTo)",
+    );
   });
 
   it("keeps a recoverable start failure visible without navigating away", async () => {
