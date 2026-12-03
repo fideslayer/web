@@ -23,9 +23,9 @@ const result = evaluateBundleBudget({
       );
     return sizes.get(file);
   },
-  // Retain the previous gzip entry/CSS budgets; include the larger Next
-  // framework+shell+lazy-chunk combination under a separate explicit budget.
-  limits: { js: 700 * 1024, css: 500 * 1024, route: 1024 * 1024 },
+  // JS budget sits ~10% above the 375 KiB gzip shell measured after the
+  // OpenTelemetry SDK moved out of the first load, so the gain cannot regress.
+  limits: { js: 415 * 1024, css: 500 * 1024, route: 1024 * 1024 },
 });
 
 for (const [kind, entry] of Object.entries(result)) {
