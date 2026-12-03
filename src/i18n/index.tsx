@@ -5,28 +5,33 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
 import type { ReactNode } from "react";
 import { LOCAL_STORAGE_KEYS } from "../localStorageKeys";
-import { TRANSLATIONS, type Locale, type TranslationKey } from "./translation";
+import {
+  LOCALES,
+  getLoadedMessages,
+  isLocale,
+  loadMessages,
+  localeDirection,
+  type Locale,
+  type Messages,
+  type TranslationKey,
+} from "./locales";
 
-export type { Locale, TranslationKey } from "./translation";
+export type { Locale, TranslationKey } from "./locales";
 
 type TranslationVariables = Record<string, string>;
 
 type I18nContextValue = {
   locale: Locale;
+  pendingLocale: Locale | null;
   setLocale: (locale: Locale) => void;
   t: (key: TranslationKey, variables?: TranslationVariables) => string;
 };
 
-const SUPPORTED_LOCALES: ReadonlySet<string> = new Set<Locale>([
-  "en",
-  "es",
-  "he",
-  "hi",
-]);
 const I18nContext = createContext<I18nContextValue | null>(null);
 
 export function I18nProvider({
@@ -39,31 +44,55 @@ export function I18nProvider({
   const [locale, setLocaleState] = useState<Locale>(
     () => initialLocale ?? readLocale(),
   );
+  const [messages, setMessages] = useState<Messages | undefined>(() =>
+    getLoadedMessages(locale),
+  );
+  const [pendingLocale, setPendingLocale] = useState<Locale | null>(null);
+  const requestedLocale = useRef<Locale | null>(null);
 
+  // Loads the initial locale when it was not cached. setLocale loads before it switches.
   useEffect(() => {
-    persistLocale(locale);
-    if (typeof document !== "undefined") {
-      document.documentElement.lang = locale;
-      document.documentElement.dir = locale === "he" ? "rtl" : "ltr";
-    }
-  }, [locale]);
+    if (messages) return;
+    let cancelled = false;
+    void loadMessages(locale).then((loaded) => {
+      if (!cancelled) setMessages(loaded);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [locale, messages]);
 
+  // Keeps the old language on screen until the next locale chunk arrives.
   const setLocale = useCallback((nextLocale: Locale) => {
-    setLocaleState(nextLocale);
+    requestedLocale.current = nextLocale;
+    setPendingLocale(nextLocale);
+    void loadMessages(nextLocale).then((loaded) => {
+      if (requestedLocale.current !== nextLocale) return;
+      setLocaleState(nextLocale);
+      setMessages(loaded);
+      setPendingLocale(null);
+    });
   }, []);
 
+  useEffect(() => {
+    if (!messages) return;
+    persistLocale(locale);
+    document.documentElement.lang = locale;
+    document.documentElement.dir = localeDirection(locale);
+  }, [locale, messages]);
+
   const t = useCallback(
-    (key: TranslationKey, variables: TranslationVariables = {}) => {
-      return formatTranslation(TRANSLATIONS[locale][key], variables);
-    },
-    [locale],
+    (key: TranslationKey, variables: TranslationVariables = {}) =>
+      messages ? formatTranslation(messages[key], variables) : key,
+    [messages],
   );
 
   const value = useMemo(
-    () => ({ locale, setLocale, t }),
-    [locale, setLocale, t],
+    () => ({ locale, pendingLocale, setLocale, t }),
+    [locale, pendingLocale, setLocale, t],
   );
 
+  if (!messages) return null;
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }
 
@@ -87,10 +116,13 @@ function readLocale(): Locale {
   const stored = window.localStorage.getItem(LOCAL_STORAGE_KEYS.language);
   if (isLocale(stored)) return stored;
 
-  const preferred = window.navigator.language.toLowerCase();
-  if (preferred.startsWith("he")) return "he";
-  if (preferred.startsWith("hi")) return "hi";
-  return preferred.startsWith("es") ? "es" : "en";
+  for (const tag of window.navigator.languages) {
+    const match = LOCALES.find((entry) =>
+      tag.toLowerCase().startsWith(entry.code),
+    );
+    if (match) return match.code;
+  }
+  return "en";
 }
 
 function persistLocale(locale: Locale) {
@@ -102,8 +134,4 @@ function isBrowser() {
   return (
     typeof window !== "undefined" && typeof window.localStorage !== "undefined"
   );
-}
-
-function isLocale(value: string | null): value is Locale {
-  return value !== null && SUPPORTED_LOCALES.has(value);
 }

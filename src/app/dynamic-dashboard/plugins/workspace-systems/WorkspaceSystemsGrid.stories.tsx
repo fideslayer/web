@@ -4,7 +4,7 @@ import { Provider } from "react-redux";
 import { useState } from "react";
 import { WorkspaceContextProvider } from "../../../../auth/workspace-context";
 import { I18nProvider } from "../../../../i18n";
-import type { Locale } from "../../../../i18n/translation";
+import type { Locale } from "../../../../i18n/locales";
 import { configureStore } from "@reduxjs/toolkit";
 import { agentReducer } from "../../../../features/agent/agent-slice";
 import { authRuntimeReducer } from "../../../../features/auth/auth-slice";

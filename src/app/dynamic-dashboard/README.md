@@ -84,8 +84,6 @@ plugins/
     ├── PluginComponent.stories.tsx
     ├── screenshots/
     │   └── state-name.png
-    ├── plugin-name.translation.ts
-    ├── plugin-name.translation.test.ts
     ├── create-plugin-name-plugin.tsx
     └── plugin-name.css
 ```
@@ -111,18 +109,14 @@ with the story. The checker rejects plugins without indexed stories or any story
 without its PNG, coverage requires committed stories and screenshots for every
 plugin, and the pre-push guard rejects modified, staged, or untracked plugin PNGs.
 
-Each plugin owns all of its UI copy in `plugin-name.translation.ts` (replace the
-template name), including labels, accessibility text, and fallback labels.
-Export a key union and a catalog covering every `Locale` with identical keys.
-Register each catalog in `plugins/plugin-translations.ts`; the central
-`src/i18n/translation.ts` imports that composition, composes every
-locale, and includes its keys in `TranslationKey`; components keep using the
-shared typed `useTranslation` provider for interpolation and RTL behavior.
-Catalogs contain data only and may import shared types with `import type`, never
-the provider or plugin components, so composition introduces no runtime cycle.
-Do not duplicate plugin copy in shared catalogs. Dashboard shell and navigation
-copy stays shared. Colocated tests must cover locale parity, preserved values,
-and central composition.
+Plugin UI copy (labels, accessibility text, and fallback labels) lives in the
+flat per-locale JSON files under `src/i18n/locales/` (`en.json`, `es.json`,
+`he.json`, `hi.json`). Each locale loads as its own chunk. `src/i18n/locales.test.ts`
+enforces identical keys, non-empty values, and matching placeholders in every
+locale. The `satisfies Messages` loaders in `src/i18n/locales.ts` make tsc fail
+when a locale misses a key. Components keep using the shared typed
+`useTranslation` provider for interpolation and RTL behavior. Do not duplicate
+plugin copy in shared catalogs. Dashboard shell and navigation copy stays shared.
 
 The systems plugin exposes the grid's supported `1x2` vertical expansion where
 its home permits it. Compact cells retain native scrolling; expansion is grid UI

@@ -24,7 +24,7 @@ test("profile menu in the upper right owns settings navigation", () => {
   const shellLayoutStyles = read("app-shell.part-1.css");
   const profileMenuStyles = read("app-shell.part-2.css");
   const styles = read("styles.css");
-  const i18n = read("i18n/translation.ts");
+  const i18n = read("i18n/locales/en.json");
   const profileMenu = read("components/ProfileMenu/ProfileMenu.tsx");
   const surface = `${layout}
 ${shellStyles}
@@ -98,11 +98,12 @@ ${profileMenu}`;
 
 test("client exposes English, Spanish, Hebrew, and Hindi i18n preferences without server coupling", () => {
   assertFile("i18n/index.tsx");
-  assertFile("i18n/translation.ts");
+  assertFile("i18n/locales.ts");
+  assertFile("i18n/locales/en.json");
   assertFile("components/LanguageToggle/LanguageToggle.tsx");
   const clientProviders = read("next/ClientProviders.tsx");
   const i18n = read("i18n/index.tsx");
-  const translations = read("i18n/translation.ts");
+  const translations = read("i18n/locales.ts");
   const localStorageKeys = read("localStorageKeys.ts");
   const layout = read("app/AppShell.tsx");
   const userSettings = read("components/SettingsPage/UserSettingsPage.tsx");
@@ -121,13 +122,13 @@ ${languageToggleStory}`;
 
   assert.match(
     translations,
-    /export type Locale = "en" \| "es" \| "he" \| "hi"/,
+    /code: "en"[\s\S]*code: "es"[\s\S]*code: "he"[\s\S]*code: "hi"/,
     "client should support English, Spanish, Hebrew, and Hindi",
   );
   assert.match(
     translations,
-    /en:\s*{[\s\S]*\.\.\.ENGLISH_TRANSLATIONS,[\s\S]*es:\s*{[\s\S]*hi:\s*{[\s\S]*he:\s*{/m,
-    "translation bundles should include English, Spanish, Hebrew, and Hindi dictionaries",
+    /\.\/locales\/en\.json[\s\S]*\.\/locales\/es\.json[\s\S]*\.\/locales\/he\.json[\s\S]*\.\/locales\/hi\.json/,
+    "each locale should load its own JSON catalog",
   );
   assert.match(
     localStorageKeys,
@@ -199,9 +200,9 @@ test("agent, onboarding, and run setup labels use translated copy", () => {
   const runSetup = read(
     "components/RunSetupPage/IntegratedEnvironmentSetup.tsx",
   );
-  const agentTranslations = read("i18n/agent.translation.ts");
-  const onboardingTranslations = read("i18n/onboarding.translation.ts");
-  const workflowTranslations = read("i18n/workflow.translation.ts");
+  const agentTranslations = read("i18n/locales/en.json");
+  const onboardingTranslations = read("i18n/locales/en.json");
+  const workflowTranslations = read("i18n/locales/en.json");
 
   assert.match(
     agentPrompts,

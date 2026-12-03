@@ -1117,7 +1117,7 @@ test("release review summarizes a run set for the human decision owner", () => {
   assertFile("components/ReleaseReview/ReleaseReview.tsx");
   const paths = read("app/paths.ts");
   const layout = read("app/AppShell.tsx");
-  const i18n = read("i18n/translation.ts");
+  const i18n = read("i18n/locales/en.json");
   const releaseReview = read("components/ReleaseReview/ReleaseReview.tsx");
   const synthesisCard = read(
     "components/ReleaseReview/ReleaseSynthesisCard.tsx",

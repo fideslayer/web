@@ -4,7 +4,7 @@ import { act } from "react";
 import { userEvent } from "vitest/browser";
 import { afterEach, expect, test, vi } from "vitest";
 import { I18nProvider } from "../../../../i18n";
-import type { Locale } from "../../../../i18n/translation";
+import type { Locale } from "../../../../i18n/locales";
 import {
   WorkspaceSystemsBlock,
   type WorkspaceSystemsBlockProps,

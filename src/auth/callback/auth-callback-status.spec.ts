@@ -11,9 +11,7 @@ async function source(path: string) {
 describe("AuthCallbackStatus", () => {
   it("explains the secure callback without exposing callback parameters", async () => {
     const component = await source("auth/callback/AuthCallbackStatus.tsx");
-    const translations = await source(
-      "auth/callback/auth-callback.translation.ts",
-    );
+    const translations = await source("i18n/locales/en.json");
 
     expect(component).toContain('role="status"');
     expect(component).toContain('aria-live="polite"');

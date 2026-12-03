@@ -7,6 +7,7 @@ import {
 } from "spatial-plugin-grid";
 import "spatial-plugin-grid/styles.css";
 import { useTranslation } from "../../i18n";
+import { localeDirection } from "../../i18n/locales";
 import "./dynamic-dashboard-grid.css";
 
 import { createClockPlugin } from "./plugins/clock/create-clock-plugin";
@@ -41,7 +42,7 @@ export function DynamicDashboardGrid({
     >
       <AgentWorkspace
         className="dynamic-dashboard-grid"
-        dir={locale === "he" ? "rtl" : "ltr"}
+        dir={localeDirection(locale)}
         preset={{
           name: t("app.layout.dynamicDashboard"),
           navbarHeight: 0,

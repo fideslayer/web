@@ -23,9 +23,9 @@ test("System Configuration lets a user rename a persisted System safely", () => 
 });
 
 test("System identity copy is localized in every supported language", () => {
-  const translations = read(
-    "src/i18n/additional/system-settings.translation.ts",
-  );
+  const translations = ["en", "es", "he", "hi"]
+    .map((locale) => read(`src/i18n/locales/${locale}.json`))
+    .join("\n");
 
   for (const key of [
     "ui.system.identityTitle",

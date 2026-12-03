@@ -10,7 +10,7 @@ test("the only Workspace cannot be archived from settings", () => {
   const lifecycle = read(
     "components/SettingsPage/WorkspaceLifecycleSection.tsx",
   );
-  const translations = read("i18n/additional/settings.translation.ts");
+  const translations = read("i18n/locales/en.json");
 
   assert.match(
     lifecycle,
@@ -29,10 +29,8 @@ test("the only Workspace cannot be archived from settings", () => {
   );
   for (const locale of ["en", "es", "he", "hi"]) {
     assert.match(
-      translations,
-      new RegExp(
-        `${locale}:\\s*\\{[\\s\\S]*?"ui\\.settings\\.cannotArchiveOnlyWorkspace":`,
-      ),
+      read(`i18n/locales/${locale}.json`),
+      /"ui\.settings\.cannotArchiveOnlyWorkspace":/,
       `the archive constraint needs a typed ${locale} translation`,
     );
   }
