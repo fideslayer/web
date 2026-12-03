@@ -5,7 +5,8 @@ export const flows: Flow[] = [
     id: "flow-checkout",
     system_id: "Marketing website",
     name: "Checkout smoke",
-    skill: "Add an item to the cart and complete checkout with the test card.",
+    instructions:
+      "Add an item to the cart and complete checkout with the test card.",
     mermaid_flowchart: "flowchart TD\nStart --> Complete",
     report_ids: ["report-checkout"],
     created_at: "2026-07-26T09:00:00Z",
@@ -14,7 +15,7 @@ export const flows: Flow[] = [
     id: "flow-login",
     system_id: "Marketing website",
     name: "Login smoke",
-    skill: "Sign in and reach the dashboard.",
+    instructions: "Sign in and reach the dashboard.",
     mermaid_flowchart: "flowchart TD\nStart --> Complete",
     report_ids: [],
     created_at: "2026-07-26T09:05:00Z",

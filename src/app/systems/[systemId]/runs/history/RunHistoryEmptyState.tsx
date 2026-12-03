@@ -1,5 +1,5 @@
 import { Button, Paper, Stack, Text } from "@mantine/core";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { useTranslation } from "../../../../../i18n";
 
 type RunHistoryEmptyStateProps = {
@@ -32,11 +32,11 @@ export function RunHistoryEmptyState({
             {t("ui.system.clearRunFilters")}
           </Button>
         ) : hasFlows ? (
-          <Button component={Link} to={runsPath}>
+          <Button component={Link} href={runsPath}>
             {t("ui.system.runHistoryStartRun")}
           </Button>
         ) : newFlowPath ? (
-          <Button component={Link} to={newFlowPath}>
+          <Button component={Link} href={newFlowPath}>
             {t("ui.flow.new")}
           </Button>
         ) : (

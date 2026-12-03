@@ -1,22 +1,44 @@
-import { Button, Paper, Stack, Text, TextInput } from "@mantine/core";
+import {
+  Button,
+  Checkbox,
+  Group,
+  Paper,
+  Stack,
+  Text,
+  TextInput,
+} from "@mantine/core";
 import { useTranslation } from "../../../../i18n";
+import { reportCatalogSearchFeedback } from "../../../reportCatalogSearchFeedback";
 
 type ReportCatalogSearchControlsProps = {
-  hasMatches: boolean;
-  hasReports: boolean;
+  filteredCount: number;
+  onClearFilters: () => void;
   onQueryChange: (query: string) => void;
+  onUnusedOnlyChange: (unusedOnly: boolean) => void;
   query: string;
+  totalCount: number;
+  unusedOnly: boolean;
+  usageFilterAvailable: boolean;
 };
 
 export function ReportCatalogSearchControls({
-  hasMatches,
-  hasReports,
+  filteredCount,
+  onClearFilters,
   onQueryChange,
+  onUnusedOnlyChange,
   query,
+  totalCount,
+  unusedOnly,
+  usageFilterAvailable,
 }: ReportCatalogSearchControlsProps) {
   const { t } = useTranslation();
+  const feedback = reportCatalogSearchFeedback({
+    filteredCount,
+    query,
+    totalCount,
+  });
 
-  if (!hasReports) return null;
+  if (!feedback.showControls) return null;
 
   return (
     <>
@@ -27,12 +49,37 @@ export function ReportCatalogSearchControls({
         placeholder={t("ui.system.reportsSearchPlaceholder")}
         value={query}
       />
-      {!hasMatches ? (
+      <Checkbox
+        checked={unusedOnly}
+        description={
+          usageFilterAvailable
+            ? undefined
+            : t("ui.system.reportsUnusedFilterUnavailable")
+        }
+        disabled={!usageFilterAvailable && !unusedOnly}
+        label={t("ui.system.reportsUnusedFilter")}
+        onChange={(event) => onUnusedOnlyChange(event.currentTarget.checked)}
+        size="lg"
+      />
+      <Group aria-live="polite" gap="xs" role="status">
+        <Text size="sm">
+          {t("ui.system.reportsResultCount", {
+            filtered: String(filteredCount),
+            total: String(totalCount),
+          })}
+        </Text>
+        {feedback.hasActiveQuery || unusedOnly ? (
+          <Button onClick={onClearFilters} size="xs" variant="subtle">
+            {t("ui.system.reportsClearFilters")}
+          </Button>
+        ) : null}
+      </Group>
+      {!feedback.hasMatches ? (
         <Paper className="empty" p="xl" role="status" withBorder>
           <Stack align="flex-start">
             <Text>{t("ui.system.reportsSearchEmpty")}</Text>
-            <Button onClick={() => onQueryChange("")} variant="light">
-              {t("ui.system.reportsClearSearch")}
+            <Button onClick={onClearFilters} variant="light">
+              {t("ui.system.reportsClearFilters")}
             </Button>
           </Stack>
         </Paper>

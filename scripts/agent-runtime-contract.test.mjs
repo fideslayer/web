@@ -11,7 +11,7 @@ const clientUrl = new URL(
   import.meta.url,
 );
 const mobileSmokeUrl = new URL("mobile-overflow-smoke.mjs", import.meta.url);
-const nginxConfigUrl = new URL("../nginx.conf.template", import.meta.url);
+const nextConfigUrl = new URL("../next.config.mjs", import.meta.url);
 const sidebarUrl = new URL(
   "../src/agent/resizable-agent-sidebar.tsx",
   import.meta.url,
@@ -22,7 +22,7 @@ const appShellLayoutCssUrl = new URL(
   import.meta.url,
 );
 const appStateUrl = new URL("../src/app/state.tsx", import.meta.url);
-const appUrl = new URL("../src/App.tsx", import.meta.url);
+const appUrl = new URL("../src/next/ApplicationLayout.tsx", import.meta.url);
 const authenticatedAppUrl = new URL(
   "../src/auth/AuthenticatedRoute.tsx",
   import.meta.url,
@@ -34,13 +34,13 @@ const authenticatedSessionProvidersUrl = new URL(
 
 test("the availability probe reaches the CopilotKit base path without a redirect", async () => {
   // These URLs are fixed repository-local paths, not user-controlled input.
-  const [client, mobileSmoke, nginxConfig] = await Promise.all([
+  const [client, mobileSmoke, nextConfig] = await Promise.all([
     // eslint-disable-next-line security/detect-non-literal-fs-filename
     readFile(clientUrl, "utf8"),
     // eslint-disable-next-line security/detect-non-literal-fs-filename
     readFile(mobileSmokeUrl, "utf8"),
     // eslint-disable-next-line security/detect-non-literal-fs-filename
-    readFile(nginxConfigUrl, "utf8"),
+    readFile(nextConfigUrl, "utf8"),
   ]);
 
   assert.match(client, /fetchImpl\(runtimeUrl,\s*\{/);
@@ -50,10 +50,8 @@ test("the availability probe reaches the CopilotKit base path without a redirect
   assert.doesNotMatch(client, /`\$\{runtimeUrl\}\/info`/);
   assert.match(mobileSmoke, /path === "\/api\/copilotkit"/);
   assert.doesNotMatch(mobileSmoke, /path === "\/api\/copilotkit\/info"/);
-  assert.match(
-    nginxConfig,
-    /location = \/api\/copilotkit \{[\s\S]*set \$agent_runtime http:\/\/user-facing-agent-runtime:8787;\s*proxy_pass \$agent_runtime\/api\/copilotkit;/,
-  );
+  assert.match(nextConfig, /source: "\/api\/copilotkit\/:path\*"/);
+  assert.match(nextConfig, /user-facing-agent-runtime:8787/);
 });
 
 test("the browser forwards the MCP bearer token to runtime discovery and execution", async () => {
@@ -90,7 +88,7 @@ test("the app shell uses the full-width grid when the agent runtime is unavailab
   assert.match(source, /useAppSelector\(selectAgentRuntimeAvailable\)/);
   assert.match(
     source,
-    /isAssistantPage \|\| \(!agentRuntimeAvailable && !tokenError\)/,
+    /routeOwnsAgent \|\| \(!agentRuntimeAvailable && !tokenError\)/,
   );
   assert.match(source, /isFullWidthLayout \? "layout--full-width"/);
 });

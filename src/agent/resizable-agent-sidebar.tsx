@@ -1,4 +1,4 @@
-import { MobileAgentLauncher } from "../components/UserFacingAgent/MobileAgentLauncher";
+import { MobileAgentLayout } from "../components/UserFacingAgent/MobileAgentLauncher";
 import { lazy, Suspense, useSyncExternalStore, type ReactNode } from "react";
 import { AgentSidebarLayout } from "./agent-sidebar-layout";
 import { AgentRuntimeRecoveryPanel } from "./agent-runtime-recovery-panel";
@@ -39,6 +39,11 @@ export function ResizableAgentSidebar({
   const showRecoveryPanel = tokenError || agentStatus === "connecting";
 
   if (!showAgent && !showRecoveryPanel) return <>{children}</>;
+  if (!showAgent && isMobile) {
+    return (
+      <MobileAgentLayout onOpen={onOpenAssistant}>{children}</MobileAgentLayout>
+    );
+  }
   if (!showAgent) {
     return (
       <AgentRuntimeRecoveryPanel
@@ -60,12 +65,7 @@ export function ResizableAgentSidebar({
 
   if (isMobile) {
     return (
-      <>
-        <aside className="agent-sidebar">
-          <MobileAgentLauncher onOpen={onOpenAssistant} />
-        </aside>
-        {children}
-      </>
+      <MobileAgentLayout onOpen={onOpenAssistant}>{children}</MobileAgentLayout>
     );
   }
 
@@ -90,11 +90,13 @@ export function ResizableAgentSidebar({
 function useIsMobileViewport() {
   return useSyncExternalStore(
     (notify) => {
-      const media = window.matchMedia("(max-width: 760px)");
+      const media = window.matchMedia(
+        "(max-width: 760px), (max-height: 30rem)",
+      );
       media.addEventListener("change", notify);
       return () => media.removeEventListener("change", notify);
     },
-    () => window.matchMedia("(max-width: 760px)").matches,
+    () => window.matchMedia("(max-width: 760px), (max-height: 30rem)").matches,
     () => false,
   );
 }

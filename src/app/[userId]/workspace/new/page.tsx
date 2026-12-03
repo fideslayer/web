@@ -1,6 +1,6 @@
 import { Alert, Button, Stack, TextInput } from "@mantine/core";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useRouter } from "next/navigation";
 import { APP_PATHS } from "../../../paths";
 import { useCreateWorkspaceMutation } from "../../../queries/workspaces/useCreateWorkspaceMutation";
 import { useWorkspaceContext } from "../../../../auth/workspace-context";
@@ -9,7 +9,7 @@ import "../../../../components/SettingsPage/settings-page.css";
 
 export function NewWorkspacePage() {
   const { t } = useTranslation();
-  const navigate = useNavigate();
+  const router = useRouter();
   const { setSelectedWorkspaceId } = useWorkspaceContext();
   const createWorkspace = useCreateWorkspaceMutation();
   const [name, setName] = useState("");
@@ -20,7 +20,7 @@ export function NewWorkspacePage() {
     try {
       const workspace = await createWorkspace.mutateAsync(name.trim());
       setSelectedWorkspaceId(workspace.id);
-      void navigate(APP_PATHS.settings);
+      void router.push(APP_PATHS.settings);
     } catch (error_) {
       setError(
         error_ instanceof Error ? error_.message : t("ui.settings.createError"),

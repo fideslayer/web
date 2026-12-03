@@ -1,4 +1,5 @@
-import type { Flow, WorkspaceReport } from "../../api";
+// screenshot-policy: nonvisual-query-rewire (Registry report type only)
+import type { Flow, SystemReport } from "../../api";
 import { useTranslation } from "../../i18n";
 import { ChangeContextSetup } from "./ChangeContextSetup";
 import { FlowBundleSetup } from "./FlowBundleSetup";
@@ -9,7 +10,7 @@ import type { SetupStepKey } from "./runSetupSteps";
 
 interface Props {
   flows: Flow[];
-  reports: WorkspaceReport[];
+  reports: SystemReport[];
   state: RunSetupState;
   step: SetupStepKey;
   onChange: (patch: Partial<RunSetupState>) => void;

@@ -1,4 +1,4 @@
-import { Alert, Button, Group, Stack, Text } from "@mantine/core";
+import { Alert, Button, Group, Modal, Stack, Text, Title } from "@mantine/core";
 import { useTranslation } from "../../i18n";
 
 export function ReportDeleteConfirmation({
@@ -17,11 +17,22 @@ export function ReportDeleteConfirmation({
   const { t } = useTranslation();
 
   return (
-    <Alert color="red" role="alert">
+    <Modal
+      centered
+      closeOnClickOutside={!isPending}
+      closeOnEscape={!isPending}
+      onClose={onCancel}
+      opened
+      title={<Title order={3}>{t("ui.workspaceReports.delete")}</Title>}
+    >
       <Stack align="flex-start" gap="xs">
         <Text>{t("ui.workspaceReports.deleteConfirmation", { name })}</Text>
-        {error ? <Text>{error}</Text> : null}
-        <Group>
+        {error ? (
+          <Alert color="red" role="alert">
+            {error}
+          </Alert>
+        ) : null}
+        <Group justify="flex-end" w="100%">
           <Button disabled={isPending} onClick={onCancel} variant="default">
             {t("ui.workspaceReports.cancel")}
           </Button>
@@ -30,6 +41,6 @@ export function ReportDeleteConfirmation({
           </Button>
         </Group>
       </Stack>
-    </Alert>
+    </Modal>
   );
 }

@@ -6,8 +6,10 @@ describe("New System Flow cancellation", () => {
     const page = await readFile(new URL("./page.tsx", import.meta.url), "utf8");
 
     expect(page).toContain("const returnPath = flowCreationReturnPath(");
-    expect(page).toContain("to={returnPath}");
+    expect(page).toContain("href={returnPath}");
     expect(page).toContain('t("ui.flow.cancelCreation")');
     expect(page).toContain("flow.system_id ?? decodedSystemId");
+    expect(page).toContain("const isNamedWorkspaceRoute = Boolean(");
+    expect(page).toContain("isNamedWorkspaceRoute,");
   });
 });

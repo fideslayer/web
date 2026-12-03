@@ -1,21 +1,34 @@
 .onboarding-home-callout {
   align-items: center;
-  background: linear-gradient(120deg, color-mix(in srgb, var(--primary) 12%, var(--panel)), var(--panel));
-  border: 1px solid color-mix(in srgb, var(--primary) 45%, var(--border));
-  border-radius: 16px;
+  background: linear-gradient(
+    120deg,
+    color-mix(
+      in srgb,
+      var(--fl-color-action-primary-default) 12%,
+      var(--fl-color-bg-subtle)
+    ),
+    var(--fl-color-bg-subtle)
+  );
+  border: var(--fl-stroke-width-default) solid
+    color-mix(
+      in srgb,
+      var(--fl-color-action-primary-default) 45%,
+      var(--fl-color-border-default)
+    );
+  border-radius: var(--fl-layout-radius-lg);
   display: flex;
-  gap: 20px;
+  gap: var(--fl-layout-space-5);
   justify-content: space-between;
-  margin-bottom: 20px;
-  padding: 20px 22px;
+  margin-bottom: var(--fl-layout-space-5);
+  padding: var(--fl-layout-space-5) var(--fl-layout-space-1-375);
 }
 
 .onboarding-home-callout h2 {
-  font-size: 20px;
+  font-size: var(--fl-typography-font-size-heading-md);
   margin: 0;
 }
 
 .onboarding-home-callout p:not(.eyebrow) {
-  color: var(--muted);
-  margin: 6px 0 0;
+  color: var(--fl-color-text-muted);
+  margin: var(--fl-layout-space-1-5) 0 0;
 }

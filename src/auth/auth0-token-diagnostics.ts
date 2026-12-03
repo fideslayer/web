@@ -1,79 +1,61 @@
-type Auth0ErrorLike = {
-  code?: unknown;
-  description?: unknown;
-  error?: unknown;
-  error_description?: unknown;
-  message?: unknown;
-  name?: unknown;
-  requestId?: unknown;
-  request_id?: unknown;
-  statusCode?: unknown;
-};
-
-export type Auth0TokenFailureDiagnostic = {
-  code?: string;
-  description?: string;
-  error?: string;
-  name?: string;
-  requestId?: string;
-  statusCode?: number;
-};
-
 import { auth0Config } from "./authConfig";
-import { clientAuthEvent } from "./auth0-client-diagnostic-event";
+import { attributeClientAuthEvent } from "./auth0-diagnostic-attribution";
+import {
+  clientAuthEvent,
+  type TokenFailureDiagnostic,
+  type TokenPurpose,
+} from "./auth0-client-diagnostic-event";
 
+export type Auth0TokenFailureDiagnostic = TokenFailureDiagnostic;
 const diagnosticEndpoint = "/api/v1/client-auth/diagnostics";
-const maxDiagnosticTextLength = 512;
 const suppressedFailureKeys = new Set<string>();
 
 export function clearAuth0TokenFailureSuppression(): void {
   suppressedFailureKeys.clear();
 }
 
+// Provider messages and transaction IDs can contain credentials or personal data.
+// Extract only a fixed classification and a bounded HTTP status, even for console logs.
 export function auth0TokenFailureDiagnostic(
   error: unknown,
 ): Auth0TokenFailureDiagnostic {
-  const providerError = asAuth0Error(error);
-  const diagnostic: Auth0TokenFailureDiagnostic = {};
-
-  setNumber(diagnostic, "statusCode", providerError.statusCode);
-  setText(diagnostic, "error", providerError.error);
-  setText(diagnostic, "code", providerError.code);
-  setText(
-    diagnostic,
-    "description",
-    providerError.description ??
-      providerError.error_description ??
-      providerError.message,
+  const event = clientAuthEvent(
+    {
+      error: textProperty(error, "error"),
+      code: textProperty(error, "code"),
+      name: textProperty(error, "name"),
+      statusCode: numberProperty(error, "statusCode"),
+    },
+    "unknown.invalid",
   );
-  setText(diagnostic, "name", providerError.name);
-  setText(
-    diagnostic,
-    "requestId",
-    providerError.requestId ?? providerError.request_id,
-  );
-
-  return diagnostic;
+  return {
+    error: event.failure,
+    ...(event.httpStatus == null ? {} : { statusCode: event.httpStatus }),
+  };
 }
 
 export async function reportAuth0TokenFailure(
   diagnostic: Auth0TokenFailureDiagnostic,
+  tokenPurpose: TokenPurpose,
+  sessionGeneration?: number,
 ): Promise<void> {
   const auth0Domain = auth0Config?.domain ?? "unknown.invalid";
-  const event = clientAuthEvent(diagnostic, auth0Domain);
-  const suppressionKey = `${auth0Domain}:${event.failure}`;
+  const event = {
+    ...clientAuthEvent(diagnostic, auth0Domain),
+    tokenPurpose,
+    correlationId: newCorrelationId(),
+  };
+  const suppressionKey = `${auth0Domain}:${tokenPurpose}:${event.failure}`;
   if (
     event.failure === "consent_required" &&
     suppressedFailureKeys.has(suppressionKey)
-  ) {
+  )
     return;
-  }
-  if (event.failure === "consent_required") {
+  if (event.failure === "consent_required")
     suppressedFailureKeys.add(suppressionKey);
-  }
-
-  console.error("Auth0 token acquisition failed", diagnostic);
-
+  console.error("Auth0 token acquisition failed", event);
+  if (tokenPurpose === "assistant")
+    attributeClientAuthEvent(event, sessionGeneration);
   try {
     await fetch(diagnosticEndpoint, {
       body: JSON.stringify(event),
@@ -83,63 +65,26 @@ export async function reportAuth0TokenFailure(
       method: "POST",
     });
   } catch {
-    // Token acquisition has already failed; diagnostics must never affect recovery.
+    // Diagnostics must never affect recovery or recursively acquire failed tokens.
   }
 }
 
-function asAuth0Error(error: unknown): Auth0ErrorLike {
-  if (error === null || typeof error !== "object") return {};
-
-  return {
-    code: readErrorProperty(error, "code"),
-    description: readErrorProperty(error, "description"),
-    error: readErrorProperty(error, "error"),
-    error_description: readErrorProperty(error, "error_description"),
-    message:
-      error instanceof Error
-        ? error.message
-        : readErrorProperty(error, "message"),
-    name:
-      error instanceof Error ? error.name : readErrorProperty(error, "name"),
-    requestId: readErrorProperty(error, "requestId"),
-    request_id: readErrorProperty(error, "request_id"),
-    statusCode: readErrorProperty(error, "statusCode"),
-  };
-}
-
-function readErrorProperty(error: object, key: string): unknown {
+function property(error: unknown, key: string): unknown {
+  if (error === null || typeof error !== "object") return undefined;
   return Object.getOwnPropertyDescriptor(error, key)?.value;
 }
-
-function setNumber(
-  diagnostic: Auth0TokenFailureDiagnostic,
-  key: "statusCode",
-  value: unknown,
-): void {
-  if (typeof value === "number" && Number.isInteger(value)) {
-    diagnostic[key] = value;
+function textProperty(error: unknown, key: string): string | undefined {
+  const value = property(error, key);
+  return typeof value === "string" ? value : undefined;
+}
+function numberProperty(error: unknown, key: string): number | undefined {
+  const value = property(error, key);
+  return typeof value === "number" ? value : undefined;
+}
+function newCorrelationId(): string | undefined {
+  try {
+    return globalThis.crypto.randomUUID();
+  } catch {
+    return undefined;
   }
-}
-
-function setText(
-  diagnostic: Auth0TokenFailureDiagnostic,
-  key: Exclude<keyof Auth0TokenFailureDiagnostic, "statusCode">,
-  value: unknown,
-): void {
-  if (typeof value !== "string" || !value.trim()) return;
-  diagnostic[key] = redactProviderText(value);
-}
-
-function redactProviderText(value: string): string {
-  return value
-    .replace(/(?:https?:)?\/\/[^\s"'<>]+/gi, "[redacted-url]")
-    .replace(
-      /\b(?<credentialName>access_token|id_token|refresh_token|token|code)\s*[=:]\s*[^\s,;&"']+/gi,
-      "$<credentialName>=[redacted]",
-    )
-    .replace(/\bBearer\s+[^\s,;&"']+/gi, "Bearer [redacted]")
-    .replace(/\beyJ[a-zA-Z0-9_-]+(?:\.[a-zA-Z0-9_-]+){2,}\b/g, "[redacted]")
-    .replace(/\s+/g, " ")
-    .trim()
-    .slice(0, maxDiagnosticTextLength);
 }

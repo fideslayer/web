@@ -8,6 +8,7 @@ const browserConfigUrl = new URL(
   import.meta.url,
 );
 const tsconfigUrl = new URL("../tsconfig.json", import.meta.url);
+const packageJsonUrl = new URL("../package.json", import.meta.url);
 
 test("Vitest only discovers the repository's canonical src and scripts suites", async () => {
   const [config, browserConfig, tsconfig] = await Promise.all([
@@ -25,4 +26,19 @@ test("Vitest only discovers the repository's canonical src and scripts suites", 
   assert.match(browserConfig, /browser:\s*"chromium"/);
   assert.match(tsconfig, /"vitest\.config\.ts"/);
   assert.match(tsconfig, /"vitest\.browser\.config\.ts"/);
+});
+
+test("browser interaction coverage stays visible without overwriting node coverage", async () => {
+  const [browserConfig, packageJson] = await Promise.all([
+    readFile(browserConfigUrl, "utf8"),
+    readFile(packageJsonUrl, "utf8"),
+  ]);
+  const scripts = JSON.parse(packageJson).scripts;
+
+  assert.equal(
+    scripts["test:browser:coverage"],
+    "node scripts/browser-tests.mjs --coverage",
+  );
+  assert.match(browserConfig, /provider:\s*"v8"/);
+  assert.match(browserConfig, /reportsDirectory:\s*"coverage\/browser"/);
 });

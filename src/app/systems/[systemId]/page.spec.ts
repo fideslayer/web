@@ -44,8 +44,7 @@ describe("SystemPage resource states", () => {
     );
 
     expect(page).toContain("<SystemEnvironmentReadinessCard");
-    expect(page).toContain("APP_PATHS.workspaceSystemEnvironments(");
-    expect(page).toContain("APP_PATHS.systemEnvironments(decodedSystemId)");
+    expect(page).toContain("systemDashboardPaths");
     expect(readinessCard).toContain("useEnvironmentPromptsQuery");
     expect(readinessCard).toContain("environment.systemId === systemId");
     expect(readinessCard).toContain("environment.name.trim()");

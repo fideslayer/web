@@ -1,8 +1,10 @@
 {
   "$schema": "./node_modules/knip/schema.json",
-  "entry": ["lint-staged.pre-commit.config.mjs"],
-  "ignoreBinaries": ["linecheck", "tsx"],
-  "ignoreFiles": ["dist/**", "storybook-static/**"],
+  "entry": [
+    "lint-staged.pre-commit.config.mjs",
+    "src/agent/thread-reload-fixture.tsx"
+  ],
+  "ignoreBinaries": ["linecheck"],
   "ignoreIssues": {
     "src/generated/**": ["exports", "types"],
     "src/apiTypes.ts": ["types"],
@@ -13,5 +15,6 @@
     "src/components/RunSetupPage/runEnvironment.ts": ["exports"],
     "src/components/RunSetupPage/runSetupValidation.ts": ["files"],
     "public/runtime-config.js": ["files"]
-  }
+  },
+  "ignore": ["design-system/**"]
 }

@@ -9,14 +9,19 @@ import {
   selectAuthTokenError,
   selectAuthTokenReady,
 } from "../features/auth/auth-selectors";
-import { useEffect } from "react";
+import { useLayoutEffect } from "react";
 import { setAccessTokenProvider } from "../api";
 import { setAuthServiceAccessTokenProvider } from "../generated/auth-service-client";
 import { setRegistryAccessTokenProvider } from "../generated/registry-client";
 import {
   auth0TokenFailureDiagnostic,
+  clearAuth0TokenFailureSuppression,
   reportAuth0TokenFailure,
 } from "./auth0-token-diagnostics";
+import {
+  setDiagnosticIdentity,
+  setDiagnosticAccessTokenProvider,
+} from "./auth0-diagnostic-attribution";
 import { auth0Config } from "./authConfig";
 import { accessTokenOptions } from "./access-token-options/access-token-options";
 
@@ -32,15 +37,18 @@ type ApiTokenState = {
 export function useApiTokenProvider(
   isAuthenticated: boolean,
   getAccessTokenSilently: GetAccessTokenSilently,
+  userId: string | undefined,
+  getIdTokenClaims: () => Promise<Record<string, unknown> | undefined>,
 ): ApiTokenState {
   const dispatch = useAppDispatch();
   const error = useAppSelector(selectAuthTokenError);
   const isReady = useAppSelector(selectAuthTokenReady);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     let cancelled = false;
 
-    if (!isAuthenticated) {
+    if (!isAuthenticated || !userId) {
+      setDiagnosticAccessTokenProvider(null);
       setAccessTokenProvider(null);
       setAuthServiceAccessTokenProvider(null);
       setRegistryAccessTokenProvider(null);
@@ -48,6 +56,11 @@ export function useApiTokenProvider(
       return;
     }
 
+    const generation = setDiagnosticIdentity(userId);
+    clearAuth0TokenFailureSuppression();
+    setAccessTokenProvider(null);
+    setAuthServiceAccessTokenProvider(null);
+    setRegistryAccessTokenProvider(null);
     dispatch(authTokenAcquisitionStarted());
     const provider = async (): Promise<string> =>
       getAccessTokenSilently(accessTokenOptions(auth0Config?.audience));
@@ -59,25 +72,39 @@ export function useApiTokenProvider(
         );
         if (cancelled) return;
         if (!token) {
+          setDiagnosticAccessTokenProvider(null);
           setAccessTokenProvider(null);
           setAuthServiceAccessTokenProvider(null);
           setRegistryAccessTokenProvider(null);
           dispatch(
-            authTokenAcquisitionFailed("Unable to acquire an API access token."),
+            authTokenAcquisitionFailed(
+              "Unable to acquire an API access token.",
+            ),
           );
           return;
         }
 
+        setDiagnosticAccessTokenProvider(async () => {
+          const diagnosticToken = await provider();
+          // Read the SDK cache: its identity can advance before React commits.
+          // Missing or changed claims fail closed; identity never leaves the client.
+          const claims = await getIdTokenClaims();
+          return claims?.sub === userId ? diagnosticToken : "";
+        }, generation);
         setAccessTokenProvider(provider);
         setAuthServiceAccessTokenProvider(provider);
         setRegistryAccessTokenProvider(provider);
         dispatch(authTokenAcquisitionSucceeded());
       } catch (error_) {
+        if (cancelled) return;
+        setDiagnosticAccessTokenProvider(null);
         setAccessTokenProvider(null);
         setAuthServiceAccessTokenProvider(null);
         setRegistryAccessTokenProvider(null);
-        void reportAuth0TokenFailure(auth0TokenFailureDiagnostic(error_));
-        if (cancelled) return;
+        void reportAuth0TokenFailure(
+          auth0TokenFailureDiagnostic(error_),
+          "api",
+        );
         dispatch(
           authTokenAcquisitionFailed(
             error_ instanceof Error
@@ -90,8 +117,15 @@ export function useApiTokenProvider(
 
     return (): void => {
       cancelled = true;
+      setDiagnosticAccessTokenProvider(null);
     };
-  }, [dispatch, getAccessTokenSilently, isAuthenticated]);
+  }, [
+    dispatch,
+    getAccessTokenSilently,
+    getIdTokenClaims,
+    isAuthenticated,
+    userId,
+  ]);
 
   return { error, isReady };
 }

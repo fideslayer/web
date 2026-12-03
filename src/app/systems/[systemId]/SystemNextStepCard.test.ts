@@ -7,15 +7,25 @@ describe("SystemNextStepCard", () => {
       new URL("./SystemNextStepCard.tsx", import.meta.url),
       "utf8",
     );
+    const resourceState = await readFile(
+      new URL("./SystemNextStepResourceState.tsx", import.meta.url),
+      "utf8",
+    );
 
-    expect(card).toContain('role="alert"');
-    expect(card).toContain('t("ui.system.nextStepUnavailable")');
-    expect(card).toContain('t("ui.system.nextStepUnavailableDescription")');
-    expect(card).toContain("Promise.all([");
-    expect(card).toContain("environmentsQuery.refetch()");
-    expect(card).toContain("flowsQuery.refetch()");
-    expect(card).toContain("reportsQuery.refetch()");
-    expect(card).toContain("runsQuery.refetch()");
+    expect(card).toContain("<SystemNextStepResourceState");
+    expect(card).toContain("unavailableResources.map((resource) =>");
+    expect(card).toContain('resource === "environments"');
+    expect(card).toContain('resource === "flows"');
+    expect(card).toContain('resource === "reports"');
+    expect(resourceState).toContain('role="alert"');
+    expect(resourceState).toContain('t("ui.system.nextStepUnavailable")');
+    expect(resourceState).toContain(
+      't("ui.system.nextStepUnavailableDescription")',
+    );
+    expect(resourceState).toContain("nextStepEnvironmentsUnavailable");
+    expect(resourceState).toContain("nextStepFlowsUnavailable");
+    expect(resourceState).toContain("nextStepReportsUnavailable");
+    expect(resourceState).toContain("nextStepRunsUnavailable");
   });
 
   it("links an accessible setup checklist to every prerequisite", async () => {

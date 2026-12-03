@@ -1,7 +1,7 @@
-import { Button, Menu } from "@mantine/core";
+import { Button, Menu } from "@mantine/core"; // screenshot-policy: nonvisual-query-rewire — forward Registry results; PlanImportView owns the reviewed success UI.
 import { Box, Download, FileText, GitBranch, Play, Plus } from "lucide-react";
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { useTranslation } from "../../i18n";
 import type {
   RegistryWorkspaceImportPlan,
@@ -80,7 +80,7 @@ export function CreateMenu({
           <Menu.Item
             component={Link}
             leftSection={<CreateMenuIcon name="system" />}
-            to={newSystemPath}
+            href={newSystemPath}
           >
             {t("app.layout.createSystem")}
           </Menu.Item>
@@ -88,21 +88,21 @@ export function CreateMenu({
             component={Link}
             disabled={!newFlowPath}
             leftSection={<CreateMenuIcon name="flow" />}
-            to={newFlowPath ?? "#"}
+            href={newFlowPath ?? "#"}
           >
             {t("app.layout.createFlow")}
           </Menu.Item>
           <Menu.Item
             component={Link}
             leftSection={<CreateMenuIcon name="report" />}
-            to={newReportPath}
+            href={newReportPath}
           >
             {t("app.layout.createReport")}
           </Menu.Item>
           <Menu.Item
             component={Link}
             leftSection={<CreateMenuIcon name="run" />}
-            to={newRunPath}
+            href={newRunPath}
           >
             {t("app.layout.createRun")}
           </Menu.Item>
@@ -137,7 +137,7 @@ export function CreateMenu({
           plan={pendingImport}
           targetWorkspaceName={targetWorkspaceName}
           onApprove={async () => {
-            await decideWorkspaceImport(pendingImport.planId, "approve");
+            return decideWorkspaceImport(pendingImport.planId, "approve");
           }}
           onDeny={async () => {
             await decideWorkspaceImport(pendingImport.planId, "deny");

@@ -2,6 +2,7 @@
 
 import { Button } from "@mantine/core";
 import { MessageCircle } from "lucide-react";
+import type { ReactNode } from "react";
 
 type MobileAgentLauncherProps = {
   onOpen: () => void;
@@ -19,5 +20,19 @@ export function MobileAgentLauncher({ onOpen }: MobileAgentLauncherProps) {
     >
       Open FidesLayer agent
     </Button>
+  );
+}
+
+export function MobileAgentLayout({
+  children,
+  onOpen,
+}: MobileAgentLauncherProps & { children: ReactNode }) {
+  return (
+    <>
+      <aside className="agent-sidebar">
+        <MobileAgentLauncher onOpen={onOpen} />
+      </aside>
+      {children}
+    </>
   );
 }

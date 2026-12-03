@@ -1,5 +1,6 @@
+import { useCatalogSearchParameters } from "../use-catalog-search-parameters";
 import { useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import Link from "next/link";
 import {
   Alert,
   Button,
@@ -10,10 +11,8 @@ import {
   Text,
   Title,
 } from "@mantine/core";
-import {
-  useDeleteWorkspaceReportMutation,
-  useWorkspaceReportsQuery,
-} from "../queries/workspaceReports";
+import { useDeleteWorkspaceReportMutation } from "../queries/workspaceReports";
+import { useReportsQuery } from "../queries/flowsAndRuns";
 import { useTranslation } from "../../i18n";
 import { APP_PATHS } from "../paths";
 import { ReportCatalogSearchControls } from "./ReportCatalogSearchControls";
@@ -24,12 +23,12 @@ import {
   serializeReportCatalogSearch,
 } from "./reportCatalogSearch";
 import { useWorkspaceReportScope } from "./workspace-report-scope";
-
 export function ReportsPage() {
-  const [searchParameters, setSearchParameters] = useSearchParams();
-  const { workspaceId, workspaceName } = useWorkspaceReportScope();
-  const reportsQuery = useWorkspaceReportsQuery(workspaceId);
-  const deleteReport = useDeleteWorkspaceReportMutation(workspaceId);
+  const { searchParameters, replaceSearchParameters } =
+    useCatalogSearchParameters();
+  const { workspaceName } = useWorkspaceReportScope();
+  const reportsQuery = useReportsQuery();
+  const deleteReport = useDeleteWorkspaceReportMutation();
   const reports = reportsQuery.data ?? [];
   const reportsAvailable = reports.length > 0 ? reports : [];
   const query = reportCatalogSearchFromSearchParameters(searchParameters);
@@ -45,7 +44,6 @@ export function ReportsPage() {
   );
   const remove = async () => {
     if (!reportPendingDeletion) return;
-
     setDeleteError(null);
     try {
       await deleteReport.mutateAsync(reportPendingDeletion.id);
@@ -65,11 +63,13 @@ export function ReportsPage() {
       <Stack className="page-header" gap="xs">
         <p className="eyebrow">{t("ui.workspaceReports.eyebrow")}</p>
         <Title order={2}>{t("ui.workspaceReports.title")}</Title>
-        <Text c="var(--muted)">{t("ui.workspaceReports.description")}</Text>
+        <Text c="var(--fl-color-text-muted)">
+          {t("ui.workspaceReports.description")}
+        </Text>
         <Button
           component={Link}
           disabled={!workspaceName}
-          to={APP_PATHS.workspaceNewReport(workspaceName)}
+          href={APP_PATHS.workspaceNewReport(workspaceName)}
           w="fit-content"
         >
           {t("ui.workspaceReports.create")}
@@ -102,12 +102,10 @@ export function ReportsPage() {
       ) : null}
       {!reportsQuery.isPending && !reportsQuery.isError ? (
         <ReportCatalogSearchControls
-          hasMatches={filteredReports.length > 0}
-          hasReports={reportsAvailable.length > 0}
+          filteredCount={filteredReports.length}
+          totalCount={reportsAvailable.length}
           onQueryChange={(nextQuery) =>
-            setSearchParameters(serializeReportCatalogSearch(nextQuery), {
-              replace: true,
-            })
+            replaceSearchParameters(serializeReportCatalogSearch(nextQuery))
           }
           query={query}
         />
@@ -138,7 +136,7 @@ export function ReportsPage() {
             <Button
               component={Link}
               disabled={!workspaceName}
-              to={APP_PATHS.workspaceNewReport(workspaceName)}
+              href={APP_PATHS.workspaceNewReport(workspaceName)}
             >
               {t("ui.workspaceReports.create")}
             </Button>

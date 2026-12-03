@@ -20,20 +20,36 @@ const publicClientEnvironment = Object.fromEntries(
     process.env[name] ?? process.env[`NEXT_PUBLIC_${name}`],
   ]),
 );
-const apiOrigin = process.env.VITE_API_ORIGIN ?? "http://127.0.0.1:8877";
+const apiOrigin =
+  process.env.API_ORIGIN ?? process.env.VITE_API_ORIGIN ?? "http://api:8787";
 const agentRuntimeOrigin =
-  process.env.VITE_AGENT_RUNTIME_ORIGIN ?? "http://127.0.0.1:8799";
+  process.env.AGENT_RUNTIME_ORIGIN ??
+  process.env.VITE_AGENT_RUNTIME_ORIGIN ??
+  "http://user-facing-agent-runtime:8787";
 const otlpOrigin =
-  process.env.VITE_OTEL_COLLECTOR_ORIGIN ?? "http://127.0.0.1:4318";
-const runtimeAgentManagerOrigin = "http://127.0.0.1:5790";
+  process.env.OTEL_COLLECTOR_ORIGIN ??
+  process.env.VITE_OTEL_COLLECTOR_ORIGIN ??
+  "http://otel-collector:4318";
 
 /** @type {import("next").NextConfig} */
 const nextConfig = {
   async rewrites() {
     return [
       {
-        source: "/runtime-agent-manager/:path*",
-        destination: `${runtimeAgentManagerOrigin}/:path*`,
+        source: "/auth/v1/workspaces",
+        destination: "/api/internal/auth/workspaces",
+      },
+      {
+        source: "/auth/v1/workspaces/:path*",
+        destination: "/api/internal/auth/workspaces/:path*",
+      },
+      {
+        source: "/healthz",
+        destination: "/api/healthz",
+      },
+      {
+        source: "/.well-known/oauth-authorization-server",
+        destination: "/api/oauth-authorization-server",
       },
       {
         source: "/api/copilotkit/:path*",
@@ -59,6 +75,9 @@ const nextConfig = {
     ignoreDuringBuilds: true,
   },
   pageExtensions: ["next.tsx", "next.ts", "next.jsx", "next.js"],
+  output: "standalone",
+  // Nested linked worktrees must emit the same standalone layout as a normal clone.
+  outputFileTracingRoot: import.meta.dirname,
   reactStrictMode: true,
 };
 

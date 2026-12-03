@@ -1,5 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "../../api";
+import type { components as registryComponents } from "../../generated/registry";
+
+type EnvironmentRef = registryComponents["schemas"]["EnvironmentRef"];
 
 const queryKeys = {
   flows: ["flows"] as const,
@@ -86,11 +89,11 @@ export function useStartRunMutation() {
   return useMutation({
     mutationFn: ({
       flowId,
-      environmentKey,
+      environment,
     }: {
       flowId: string;
-      environmentKey?: string | null;
-    }) => api.startRun(flowId, environmentKey),
+      environment?: EnvironmentRef | null;
+    }) => api.startRun(flowId, environment),
     onSuccess: () =>
       Promise.all([
         queryClient.invalidateQueries({ queryKey: queryKeys.runs }),

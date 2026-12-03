@@ -1,9 +1,12 @@
 import { describe, expect, it } from "vitest";
 import type { SystemReport } from "../../../../apiTypes";
 import {
+  activeUnusedReportsFilterFromSearchParameters,
+  filterUnusedSystemReports,
   filterSystemReports,
   reportCatalogSearchFromSearchParameters,
   serializeReportCatalogSearch,
+  unusedReportsFilterFromSearchParameters,
 } from "./reportCatalogSearch";
 
 const reports: SystemReport[] = [
@@ -48,6 +51,38 @@ describe("System Report catalog search", () => {
     expect(serializeReportCatalogSearch(" checkout ").toString()).toBe(
       "query=checkout",
     );
+    expect(serializeReportCatalogSearch("checkout", true).toString()).toBe(
+      "query=checkout&usage=unused",
+    );
     expect(serializeReportCatalogSearch(" ").toString()).toBe("");
+  });
+
+  it("filters Reports unused by a Flow and validates the shareable usage filter", () => {
+    const flows = [
+      {
+        created_at: "2026-08-26T00:00:00Z",
+        id: "checkout-flow",
+        instructions: "Check checkout evidence.",
+        name: "Checkout flow",
+        report_ids: ["checkout"],
+        system_id: "storefront",
+      },
+    ];
+
+    expect(filterUnusedSystemReports(reports, flows)).toEqual([reports[1]]);
+    expect(
+      unusedReportsFilterFromSearchParameters(
+        new URLSearchParams("usage=unused"),
+      ),
+    ).toBe(true);
+    expect(
+      unusedReportsFilterFromSearchParameters(new URLSearchParams("usage=all")),
+    ).toBe(false);
+    expect(
+      activeUnusedReportsFilterFromSearchParameters(
+        new URLSearchParams("usage=unused"),
+        false,
+      ),
+    ).toBe(false);
   });
 });

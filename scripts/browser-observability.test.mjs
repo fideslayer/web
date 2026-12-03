@@ -29,19 +29,42 @@ test("telemetry exports only when an OTLP endpoint is configured", async () => {
 
   assert.match(telemetry, /VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT/);
   assert.match(telemetry, /if \(!endpoint\)\s*return/);
-  assert.match(telemetry, /OTLPTraceExporter/);
+  assert.match(telemetry, /SafeBrowserTraceExporter/);
 });
 
-test("the production web server proxies browser OTLP trace requests", async () => {
-  const nginx = await read("nginx.conf.template");
+test("the Next.js server proxies browser OTLP trace requests", async () => {
+  const nextConfig = await read("next.config.mjs");
 
-  assert.match(nginx, /location = \/v1\/traces/);
-  assert.match(nginx, /otel-collector:4318/);
-  assert.match(nginx, /proxy_pass \$otel_collector\/v1\/traces/);
+  assert.match(nextConfig, /source: "\/v1\/traces\/:path\*"/);
+  assert.match(nextConfig, /otel-collector:4318/);
+  assert.match(
+    nextConfig,
+    /destination: `\$\{otlpOrigin\}\/v1\/traces\/:path\*`/,
+  );
 });
 
 test("the browser telemetry configuration is documented", async () => {
   const environmentExample = await read(".env.example");
 
   assert.match(environmentExample, /VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT/);
+});
+
+test("supported SDK observer is under CopilotKit and export is redacted", async () => {
+  const [provider, observer, exporter] = await Promise.all([
+    read("src/agent/AgentRuntimeProvider.tsx"),
+    read("src/agent/AgentBrowserObservability.tsx"),
+    read("src/browser-trace-exporter.ts"),
+  ]);
+  assert.match(
+    provider,
+    /<CopilotKit[\s\S]*<AgentBrowserObservability \/>[\s\S]*<\/CopilotKit>/,
+  );
+  assert.match(observer, /useAgent\(\{ agentId: "default" \}\)/);
+  assert.match(exporter, /redactBrowserSpans\(spans\)/);
+});
+
+test("Next preserves runtime and OTLP proxies in development and preview", async () => {
+  const config = await read("next.config.mjs");
+  assert.match(config, /source: "\/v1\/traces\/:path\*"/);
+  assert.match(config, /source: "\/api\/copilotkit\/:path\*"/);
 });

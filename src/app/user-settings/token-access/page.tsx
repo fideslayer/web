@@ -7,6 +7,8 @@ import {
 } from "../../queries/token-attribute-profile";
 import "../../../components/SettingsPage/settings-page.css";
 import { CapabilityProfileCard } from "./capability-profile-card";
+import { TokenAccessResourceState } from "./TokenAccessResourceState";
+import { tokenAccessResourceState } from "./token-access-resource-state";
 
 export function TokenAccessPage() {
   const { t } = useTranslation();
@@ -14,30 +16,25 @@ export function TokenAccessPage() {
   const updateProfile = useUpdateTokenAttributeProfileMutation();
   const [confirmedProfile, setConfirmedProfile] =
     useState<TokenAttributeProfile | null>(null);
+  const resourceState = tokenAccessResourceState(profileQuery);
 
   useEffect(() => {
     setConfirmedProfile(profileQuery.data ?? null);
   }, [profileQuery.data]);
 
-  if (profileQuery.isPending) {
-    return <p className="muted">{t("ui.tokenAccess.loading")}</p>;
-  }
-  if (profileQuery.isError || !confirmedProfile) {
+  if (resourceState !== "ready" || !confirmedProfile) {
     return (
       <section className="settings-page" aria-labelledby="token-access-title">
-        <h2 id="token-access-title">{t("ui.tokenAccess.title")}</h2>
-        <p className="settings-error" role="alert">
-          {profileQuery.error instanceof Error
-            ? profileQuery.error.message
-            : t("ui.tokenAccess.loadError")}
-        </p>
-        <button
-          className="secondary-button"
-          type="button"
-          onClick={() => void profileQuery.refetch()}
-        >
-          {t("ui.tokenAccess.retry")}
-        </button>
+        <div className="page-header">
+          <p className="eyebrow">{t("ui.tokenAccess.eyebrow")}</p>
+          <h2 id="token-access-title">{t("ui.tokenAccess.title")}</h2>
+          <p className="muted">{t("ui.tokenAccess.description")}</p>
+        </div>
+        <TokenAccessResourceState
+          isRetrying={profileQuery.isFetching}
+          onRetry={() => void profileQuery.refetch()}
+          state={resourceState === "ready" ? "unavailable" : resourceState}
+        />
       </section>
     );
   }

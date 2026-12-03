@@ -7,49 +7,61 @@ import {
   Text,
   Title,
 } from "@mantine/core";
-import { useLocation, useParams, useSearchParams } from "react-router-dom";
+import { useParams, usePathname, useSearchParams } from "next/navigation";
 import { useWorkspaceContext } from "../../../../auth/workspace-context";
 import { useTranslation } from "../../../../i18n";
-import { APP_PATHS } from "../../../paths";
+import { newSystemFlowPath } from "../../../flow-navigation";
 import { workspaceIdForRoute } from "../../../route-workspace";
 import {
   useFlowsQuery,
   useSystemReportsQuery,
 } from "../../../queries/flowsAndRuns";
 import { ReportCatalogSearchControls } from "./ReportCatalogSearchControls";
-import {
-  filterSystemReports,
-  reportCatalogSearchFromSearchParameters,
-  serializeReportCatalogSearch,
-} from "./reportCatalogSearch";
 import { SystemReportCatalogItem } from "./SystemReportCatalogItem";
 import { SystemReportCreationAction } from "./SystemReportCreationAction";
 import { SystemReportEmptyState } from "./SystemReportEmptyState";
 import { SystemReportFlowCreationAction } from "./SystemReportFlowCreationAction";
+import { useSystemReportCatalogFilters } from "./useSystemReportCatalogFilters";
 
 export function SystemReportsPage() {
   const { t } = useTranslation();
-  const { systemId = "", workspaceName } = useParams();
-  const location = useLocation();
-  const decodedSystemId = decodeURIComponent(systemId);
-  const [searchParameters, setSearchParameters] = useSearchParams();
-  const { selectedWorkspaceId, workspaces } = useWorkspaceContext();
-  const workspaceId = workspaceIdForRoute({
-    selectedWorkspaceId,
+  const {
+    systemId = "",
+    workspaceId: routeWorkspaceId,
     workspaceName,
-    workspaces,
-  });
+  } = useParams<Record<string, string>>() ?? {};
+  const pathname = usePathname() ?? "/";
+  const routeSearch = useSearchParams()?.toString() ?? "";
+  const search = routeSearch ? `?${routeSearch}` : "";
+  const decodedSystemId = decodeURIComponent(systemId);
+  const { selectedWorkspaceId, workspaces } = useWorkspaceContext();
+  const workspaceId =
+    routeWorkspaceId ??
+    workspaceIdForRoute({
+      selectedWorkspaceId,
+      workspaceName,
+      workspaces,
+    });
   const reportsQuery = useSystemReportsQuery(decodedSystemId);
   const flowsQuery = useFlowsQuery();
   const reports = reportsQuery.data ?? [];
   const flows = (flowsQuery.data ?? []).filter(
     (flow) => flow.system_id === decodedSystemId,
   );
-  const query = reportCatalogSearchFromSearchParameters(searchParameters);
-  const filteredReports = filterSystemReports(reports, query);
-  const newFlowPath = workspaceId
-    ? APP_PATHS.newSystemFlow(workspaceId, decodedSystemId)
-    : null;
+  const usageFilterAvailable = flowsQuery.isSuccess;
+  const {
+    clearFilters,
+    filteredReports,
+    query,
+    setQuery,
+    setUnusedOnly,
+    unusedOnly,
+  } = useSystemReportCatalogFilters({ flows, reports, usageFilterAvailable });
+  const newFlowPath = newSystemFlowPath(
+    workspaceName,
+    workspaceId,
+    decodedSystemId,
+  );
 
   return (
     <section className="reports-page" aria-labelledby="system-reports-title">
@@ -60,7 +72,7 @@ export function SystemReportsPage() {
         </Title>
         <Text>{t("ui.system.reportsDescription")}</Text>
         <SystemReportCreationAction
-          returnPath={`${location.pathname}${location.search}`}
+          returnPath={`${pathname}${search}`}
           workspaceName={workspaceName}
         />
         <SystemReportFlowCreationAction newFlowPath={newFlowPath} />
@@ -87,14 +99,14 @@ export function SystemReportsPage() {
       ) : null}
       {!reportsQuery.isPending && !reportsQuery.isError ? (
         <ReportCatalogSearchControls
-          hasMatches={filteredReports.length > 0}
-          hasReports={reports.length > 0}
-          onQueryChange={(nextQuery) =>
-            setSearchParameters(serializeReportCatalogSearch(nextQuery), {
-              replace: true,
-            })
-          }
+          filteredCount={filteredReports.length}
+          onClearFilters={clearFilters}
+          onUnusedOnlyChange={setUnusedOnly}
+          totalCount={reports.length}
+          onQueryChange={setQuery}
           query={query}
+          unusedOnly={unusedOnly}
+          usageFilterAvailable={usageFilterAvailable}
         />
       ) : null}
       {!reportsQuery.isPending &&
@@ -108,17 +120,15 @@ export function SystemReportsPage() {
               isFlowUsageUnavailable={flowsQuery.isError}
               key={report.id}
               newFlowPath={(reportId) =>
-                workspaceId
-                  ? APP_PATHS.newSystemFlowWithReport(
-                      workspaceId,
-                      decodedSystemId,
-                      reportId,
-                    )
+                newFlowPath
+                  ? `${newFlowPath}?report=${encodeURIComponent(reportId)}`
                   : null
               }
               onRetryFlowUsage={() => void flowsQuery.refetch()}
               report={report}
-              returnTo={`${location.pathname}${location.search}`}
+              returnTo={`${pathname}${search}`}
+              systemId={decodedSystemId}
+              workspaceId={routeWorkspaceId ?? null}
               workspaceName={workspaceName}
             />
           ))}
@@ -128,7 +138,7 @@ export function SystemReportsPage() {
         reports.length === 0 ? (
         <SystemReportEmptyState
           newFlowPath={newFlowPath}
-          returnPath={`${location.pathname}${location.search}`}
+          returnPath={`${pathname}${search}`}
           workspaceName={workspaceName}
         />
       ) : null}

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { WorkspaceReportForm } from "../../../components/WorkspaceReportForm/WorkspaceReportForm";
 import { useTranslation } from "../../../i18n";
 import { APP_PATHS } from "../../paths";
@@ -11,21 +11,28 @@ import {
   useWorkspaceReportQuery,
 } from "../../queries/workspaceReports";
 import { useWorkspaceReportScope } from "../workspace-report-scope";
+import { ReportEditorResourceState } from "./ReportEditorResourceState";
 import { ReportVersionActions } from "./ReportVersionActions";
 import { ReportVersionHistory } from "./ReportVersionHistory";
+import { reportEditorResourceState } from "./report-editor-resource-state";
 
 export function EditReportPage() {
-  const { reportId = "" } = useParams();
-  const { workspaceId, workspaceName } = useWorkspaceReportScope();
-  const reportQuery = useWorkspaceReportQuery(workspaceId, reportId);
+  const { reportId = "" } = useParams<Record<string, string>>() ?? {};
+  const { workspaceName } = useWorkspaceReportScope();
+  const reportQuery = useWorkspaceReportQuery(reportId);
   const reportVersionsQuery = useReportVersionsQuery(reportId);
-  const updateReport = useUpdateWorkspaceReportMutation(workspaceId);
-  const createReportVersion = useCreateReportVersionMutation(workspaceId);
+  const updateReport = useUpdateWorkspaceReportMutation();
+  const createReportVersion = useCreateReportVersionMutation();
   const { t } = useTranslation();
-  const navigate = useNavigate();
-  const [searchParameters] = useSearchParams();
+  const router = useRouter();
+  const searchParameters = new URLSearchParams(useSearchParams()?.toString());
   const [versionError, setVersionError] = useState<string | null>(null);
   const [versionCreated, setVersionCreated] = useState(false);
+  const resourceState = reportEditorResourceState(
+    Boolean(reportQuery.data),
+    reportQuery.isError,
+    reportQuery.isPending,
+  );
 
   async function createVersion() {
     setVersionError(null);
@@ -40,20 +47,13 @@ export function EditReportPage() {
     }
   }
 
-  if (reportQuery.error)
+  if (resourceState !== "ready" || !reportQuery.data)
     return (
       <section className="report-editor-page">
-        <p className="error" role="alert">
-          {reportQuery.error instanceof Error
-            ? reportQuery.error.message
-            : String(reportQuery.error)}
-        </p>
-      </section>
-    );
-  if (!reportQuery.data)
-    return (
-      <section className="report-editor-page">
-        <p>{t("ui.workspaceReports.loading")}</p>
+        <ReportEditorResourceState
+          onRetry={() => void reportQuery.refetch()}
+          state={resourceState === "ready" ? "unavailable" : resourceState}
+        />
       </section>
     );
 
@@ -88,7 +88,7 @@ export function EditReportPage() {
             reportId: report.id,
             report: changes,
           });
-          void navigate(returnPath);
+          void router.push(returnPath);
         }}
       />
     </section>

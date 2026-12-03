@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-// screenshot-policy: story-provider-only
+// screenshot-policy: story-provider-only (Registry contract fixture only)
 import { RunSetupPage } from "./RunSetupPage";
 import { initialRunSetup } from "./runSetup";
 
@@ -11,11 +11,12 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const flows = [
+  // screenshot-policy: nonvisual-query-rewire
   {
     id: "flow-export",
     system_id: "Product web app",
     name: "Export review evidence",
-    skill: "Confirm exports",
+    instructions: "Confirm exports",
     mermaid_flowchart: "flowchart TD\nStart --> Complete",
     report_ids: [],
     created_at: "2026-08-01T00:00:00Z",
@@ -24,7 +25,7 @@ const flows = [
 const reports = [
   {
     id: "report-release",
-    workspace_id: "workspace-guidde",
+    system_id: "Product web app",
     name: "Release readiness",
     description: "Required evidence",
     template: { blocks: [] },

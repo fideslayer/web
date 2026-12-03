@@ -1,9 +1,6 @@
-import {
-  Link,
-  useLocation,
-  useParams,
-  useSearchParams,
-} from "react-router-dom";
+import { useCatalogSearchParameters } from "../../../use-catalog-search-parameters";
+import Link from "next/link";
+import { useParams, usePathname, useSearchParams } from "next/navigation";
 import {
   Alert,
   Button,
@@ -14,7 +11,7 @@ import {
   Text,
 } from "@mantine/core";
 import { useWorkspaceContext } from "../../../../auth/workspace-context";
-import { APP_PATHS } from "../../../paths";
+import { newSystemFlowPath } from "../../../flow-navigation";
 import { workspaceIdForRoute } from "../../../route-workspace";
 import {
   useFlowsQuery,
@@ -32,16 +29,25 @@ import {
 
 export function SystemFlowsPage() {
   const { t } = useTranslation();
-  const { systemId: encodedSystemId = "", workspaceName } = useParams();
-  const location = useLocation();
-  const systemId = decodeURIComponent(encodedSystemId);
-  const [searchParameters, setSearchParameters] = useSearchParams();
-  const { selectedWorkspaceId, workspaces } = useWorkspaceContext();
-  const workspaceId = workspaceIdForRoute({
-    selectedWorkspaceId,
+  const {
+    systemId: encodedSystemId = "",
+    workspaceId: routeWorkspaceId,
     workspaceName,
-    workspaces,
-  });
+  } = useParams<Record<string, string>>() ?? {};
+  const pathname = usePathname() ?? "/";
+  const routeSearch = useSearchParams()?.toString() ?? "";
+  const search = routeSearch ? `?${routeSearch}` : "";
+  const systemId = decodeURIComponent(encodedSystemId);
+  const { searchParameters, replaceSearchParameters } =
+    useCatalogSearchParameters();
+  const { selectedWorkspaceId, workspaces } = useWorkspaceContext();
+  const workspaceId =
+    routeWorkspaceId ??
+    workspaceIdForRoute({
+      selectedWorkspaceId,
+      workspaceName,
+      workspaces,
+    });
   const flowsQuery = useFlowsQuery();
   const reportsQuery = useSystemReportsQuery(systemId);
   const flows = (flowsQuery.data ?? []).filter(
@@ -49,9 +55,7 @@ export function SystemFlowsPage() {
   );
   const query = flowCatalogSearchFromSearchParameters(searchParameters);
   const filteredFlows = filterSystemFlows(flows, query);
-  const newFlowPath = workspaceId
-    ? APP_PATHS.newSystemFlow(workspaceId, systemId)
-    : null;
+  const newFlowPath = newSystemFlowPath(workspaceName, workspaceId, systemId);
 
   return (
     <section className="system-home" aria-labelledby="system-flows-title">
@@ -62,7 +66,7 @@ export function SystemFlowsPage() {
         {newFlowPath ? (
           <Link
             className="onboarding-choice-action onboarding-choice-action-primary"
-            to={newFlowPath}
+            href={newFlowPath}
           >
             {t("ui.flow.new")}
           </Link>
@@ -90,9 +94,7 @@ export function SystemFlowsPage() {
           hasFlows={flows.length > 0}
           hasMatches={filteredFlows.length > 0}
           onQueryChange={(nextQuery) =>
-            setSearchParameters(serializeFlowCatalogSearch(nextQuery), {
-              replace: true,
-            })
+            replaceSearchParameters(serializeFlowCatalogSearch(nextQuery))
           }
           query={query}
         />
@@ -102,21 +104,22 @@ export function SystemFlowsPage() {
             <article className="settings-card settings-link-card" key={flow.id}>
               <div>
                 <h3>{flow.name}</h3>
-                <p className="muted">{flow.skill}</p>
+                <p className="muted">{flow.instructions}</p>
                 <FlowCatalogReportRules
                   isLoading={reportsQuery.isPending}
                   isUnavailable={reportsQuery.isError}
                   onRetry={() => void reportsQuery.refetch()}
                   reportIds={flow.report_ids}
                   reports={reportsQuery.data ?? []}
-                  returnTo={`${location.pathname}${location.search}`}
+                  returnTo={`${pathname}${search}`}
                   workspaceName={workspaceName}
                 />
               </div>
               <FlowCatalogRunActions
                 flowId={flow.id}
-                returnTo={`${location.pathname}${location.search}`}
+                returnTo={`${pathname}${search}`}
                 systemId={systemId}
+                workspaceId={workspaceId ?? undefined}
                 workspaceName={workspaceName}
               />
             </article>
@@ -128,7 +131,7 @@ export function SystemFlowsPage() {
             <Text fw={600}>{t("ui.system.flowsEmptyTitle")}</Text>
             <Text>{t("ui.system.flowsEmpty")}</Text>
             {newFlowPath ? (
-              <Button component={Link} to={newFlowPath}>
+              <Button component={Link} href={newFlowPath}>
                 {t("ui.flow.new")}
               </Button>
             ) : (
