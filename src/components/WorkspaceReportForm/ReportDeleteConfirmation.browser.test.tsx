@@ -1,3 +1,4 @@
+/* eslint-disable i18next/no-literal-string -- test fixtures pass English copy on purpose */
 import { MantineProvider } from "@mantine/core";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, test, vi } from "vitest";

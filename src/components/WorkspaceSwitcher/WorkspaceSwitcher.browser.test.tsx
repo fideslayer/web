@@ -1,3 +1,4 @@
+/* eslint-disable i18next/no-literal-string -- test fixtures pass English copy on purpose */
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { MantineProvider } from "@mantine/core";
