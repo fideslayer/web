@@ -1,3 +1,4 @@
+import type { RedirectLoginOptions } from "@auth0/auth0-react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 vi.mock("./authConfig", () => ({
@@ -6,25 +7,42 @@ vi.mock("./authConfig", () => ({
   auth0RedirectUri: "https://app.example/auth/callback",
 }));
 
-const RETURN_TO_KEY = "fideslayer.magicLink.returnTo";
+const SAVED_TX_KEY = "fideslayer.magicLink.transaction";
+const SDK_TX_KEY = "a0.spajs.txs.spa-client";
+const SAVED_TX = '{"state":"s1"}';
+const AUTHORIZE_URL =
+  "https://tenant.example/authorize?client_id=spa-client&redirect_uri=https%3A%2F%2Fapp.example%2Fauth%2Fcallback&response_type=code&response_mode=query&scope=openid&audience=api&state=s1&nonce=n1&code_challenge=c1&code_challenge_method=S256&connection=email";
 
-beforeEach(() => {
+function createStorage() {
   const values = new Map<string, string>();
-  vi.stubGlobal("localStorage", {
+  return {
     getItem: (key: string) => values.get(key) ?? null,
     setItem: (key: string, value: string) => values.set(key, value),
     removeItem: (key: string) => values.delete(key),
+  };
+}
+
+// Mimics the SDK: it saves its transaction, then hands the authorize URL to openUrl.
+function fakeLoginWithRedirect() {
+  return vi.fn(async (options?: RedirectLoginOptions) => {
+    sessionStorage.setItem(SDK_TX_KEY, SAVED_TX);
+    await options?.openUrl?.(AUTHORIZE_URL);
   });
+}
+
+beforeEach(() => {
+  vi.stubGlobal("localStorage", createStorage());
+  vi.stubGlobal("sessionStorage", createStorage());
 });
 afterEach(() => vi.unstubAllGlobals());
 
-test("posts a magic link request and returns to the saved path once", async () => {
-  const { sendMagicLink, takeMagicLinkReturnTo } = await import("./magic-link");
+test("sends the SDK state, nonce and PKCE challenge with the magic link request", async () => {
+  const { sendMagicLink } = await import("./magic-link");
   const fetchImpl = vi.fn<typeof fetch>(() =>
     Promise.resolve(new Response("{}", { status: 200 })),
   );
 
-  await sendMagicLink("a@b.co", "/systems", fetchImpl);
+  await sendMagicLink("a@b.co", "/systems", fakeLoginWithRedirect(), fetchImpl);
 
   const [url, init] = fetchImpl.mock.calls[0] ?? [];
   expect(url).toBe("https://tenant.example/passwordless/start");
@@ -38,11 +56,16 @@ test("posts a magic link request and returns to the saved path once", async () =
     authParams: {
       redirect_uri: "https://app.example/auth/callback",
       response_type: "code",
-      scope: "openid profile email offline_access",
+      response_mode: "query",
+      scope: "openid",
+      audience: "api",
+      state: "s1",
+      nonce: "n1",
+      code_challenge: "c1",
+      code_challenge_method: "S256",
     },
   });
-  expect(takeMagicLinkReturnTo()).toBe("/systems");
-  expect(takeMagicLinkReturnTo()).toBe("/");
+  expect(localStorage.getItem(SAVED_TX_KEY)).toBe(SAVED_TX);
 });
 
 test("rejects with the Auth0 error description", async () => {
@@ -55,31 +78,46 @@ test("rejects with the Auth0 error description", async () => {
     ),
   );
 
-  await expect(sendMagicLink("bad", "/", fetchImpl)).rejects.toThrow(
-    "bad email",
-  );
+  await expect(
+    sendMagicLink("bad", "/", fakeLoginWithRedirect(), fetchImpl),
+  ).rejects.toThrow("bad email");
 });
 
-test("detects only the magic link landing without state", async () => {
-  const { isMagicLinkLanding } = await import("./magic-link");
+test("restores the SDK transaction when the callback state matches", async () => {
+  const { restoreMagicLinkTransaction } = await import("./magic-link");
+  localStorage.setItem(SAVED_TX_KEY, SAVED_TX);
 
-  expect(
-    isMagicLinkLanding({ pathname: "/auth/callback", search: "?code=c" }),
-  ).toBe(true);
-  expect(
-    isMagicLinkLanding({
-      pathname: "/auth/callback",
-      search: "?code=c&state=s",
-    }),
-  ).toBe(false);
-  expect(isMagicLinkLanding({ pathname: "/systems", search: "?code=c" })).toBe(
-    false,
-  );
+  restoreMagicLinkTransaction("spa-client", {
+    pathname: "/auth/callback",
+    search: "?code=c&state=s1",
+  });
+
+  expect(sessionStorage.getItem(SDK_TX_KEY)).toBe(SAVED_TX);
+  expect(localStorage.getItem(SAVED_TX_KEY)).toBeNull();
 });
 
-test("ignores return paths that leave the origin", async () => {
-  const { takeMagicLinkReturnTo } = await import("./magic-link");
-  localStorage.setItem(RETURN_TO_KEY, "//evil.example");
+test("keeps the saved transaction when the callback state differs", async () => {
+  const { restoreMagicLinkTransaction } = await import("./magic-link");
+  localStorage.setItem(SAVED_TX_KEY, SAVED_TX);
 
-  expect(takeMagicLinkReturnTo()).toBe("/");
+  restoreMagicLinkTransaction("spa-client", {
+    pathname: "/auth/callback",
+    search: "?code=c&state=other",
+  });
+
+  expect(sessionStorage.getItem(SDK_TX_KEY)).toBeNull();
+  expect(localStorage.getItem(SAVED_TX_KEY)).toBe(SAVED_TX);
+});
+
+test("ignores pages that are not the auth callback", async () => {
+  const { restoreMagicLinkTransaction } = await import("./magic-link");
+  localStorage.setItem(SAVED_TX_KEY, SAVED_TX);
+
+  restoreMagicLinkTransaction("spa-client", {
+    pathname: "/systems",
+    search: "?code=c&state=s1",
+  });
+
+  expect(sessionStorage.getItem(SDK_TX_KEY)).toBeNull();
+  expect(localStorage.getItem(SAVED_TX_KEY)).toBe(SAVED_TX);
 });

@@ -30,7 +30,7 @@ export function UniversalEmailSignIn({
     setIsSubmitting(true);
     setStatus(null);
     try {
-      await sendMagicLink(email.trim(), returnTo);
+      await sendMagicLink(email.trim(), returnTo, loginWithRedirect);
       setStatus(t("app.auth.magicLink.sent"));
     } catch (error) {
       setStatus(

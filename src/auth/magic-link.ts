@@ -1,3 +1,4 @@
+import type { RedirectLoginOptions } from "@auth0/auth0-react";
 import { z } from "zod";
 import {
   auth0AuthorizationScope,
@@ -6,18 +7,73 @@ import {
 } from "./authConfig";
 import { isAuthCallbackPath } from "./callback/auth-callback-path";
 
-const RETURN_TO_KEY = "fideslayer.magicLink.returnTo";
+type LoginWithRedirect = (options?: RedirectLoginOptions) => Promise<void>;
 
-// New Universal Login has no magic-link mode, so the app starts the link itself.
-// Auth0's /passwordless/verify_redirect opens an Auth0 session and returns to the
-// callback without `state`; the app then runs the normal PKCE login on that session.
+const SAVED_TX_KEY = "fideslayer.magicLink.transaction";
+const AUTHORIZE_PARAM_KEYS = [
+  "redirect_uri",
+  "response_type",
+  "response_mode",
+  "scope",
+  "audience",
+  "state",
+  "nonce",
+  "code_challenge",
+  "code_challenge_method",
+] as const;
+const transactionSchema = z.object({ state: z.string() });
+
+function transactionKey(clientId: string) {
+  return `a0.spajs.txs.${clientId}`;
+}
+
+function readSavedState(saved: string): string | null {
+  try {
+    const parsed = transactionSchema.safeParse(JSON.parse(saved));
+    return parsed.success ? parsed.data.state : null;
+  } catch {
+    return null;
+  }
+}
+
+// New Universal Login has no magic-link mode. The SDK builds the authorize URL
+// (state, nonce, PKCE). We stop before navigating and pass those values to
+// /passwordless/start, so the link opens a session the callback can redeem.
 export async function sendMagicLink(
   email: string,
   returnTo: string,
+  loginWithRedirect: LoginWithRedirect,
   fetchImpl: typeof fetch = fetch,
 ) {
   if (!auth0Config) throw new Error("Auth0 is not configured.");
-  localStorage.setItem(RETURN_TO_KEY, returnTo);
+  const authorizeUrls: URL[] = [];
+  await loginWithRedirect({
+    appState: { returnTo },
+    authorizationParams: {
+      audience: auth0Config.audience,
+      connection: "email",
+      redirect_uri: auth0RedirectUri,
+      scope: auth0AuthorizationScope,
+    },
+    openUrl: (url) => {
+      authorizeUrls.push(new URL(url));
+    },
+  });
+  const authorizeUrl = authorizeUrls.at(0);
+  if (!authorizeUrl) throw new Error("Auth0 did not build a sign-in request.");
+
+  const authParams: Record<string, string> = {};
+  for (const key of AUTHORIZE_PARAM_KEYS) {
+    const value = authorizeUrl.searchParams.get(key);
+    if (value !== null) authParams[key] = value;
+  }
+
+  // The link usually opens in a new tab, which has no sessionStorage, so carry the SDK transaction over.
+  const transaction = sessionStorage.getItem(
+    transactionKey(auth0Config.clientId),
+  );
+  if (transaction) localStorage.setItem(SAVED_TX_KEY, transaction);
+
   const response = await fetchImpl(
     `https://${auth0Config.domain}/passwordless/start`,
     {
@@ -28,11 +84,7 @@ export async function sendMagicLink(
         connection: "email",
         email,
         send: "link",
-        authParams: {
-          redirect_uri: auth0RedirectUri,
-          response_type: "code",
-          scope: auth0AuthorizationScope,
-        },
+        authParams,
       }),
     },
   );
@@ -48,20 +100,20 @@ export async function sendMagicLink(
   }
 }
 
-export function isMagicLinkLanding(
+// Restores the SDK's own transaction verbatim, only when the callback state matches.
+export function restoreMagicLinkTransaction(
+  clientId: string,
   location: Pick<Location, "pathname" | "search"> = globalThis.location,
-) {
+): void {
   const query = new URLSearchParams(location.search);
-  return (
-    isAuthCallbackPath(location.pathname) &&
-    query.has("code") &&
-    !query.has("state")
-  );
-}
+  const state = query.get("state");
+  if (!isAuthCallbackPath(location.pathname) || !query.has("code") || !state) {
+    return;
+  }
+  const saved = localStorage.getItem(SAVED_TX_KEY);
+  if (saved === null || readSavedState(saved) !== state) return;
 
-export function takeMagicLinkReturnTo() {
-  const value = localStorage.getItem(RETURN_TO_KEY);
-  localStorage.removeItem(RETURN_TO_KEY);
-  // Only same-origin paths; never `//host` or absolute URLs.
-  return value?.startsWith("/") && !value.startsWith("//") ? value : "/";
+  localStorage.removeItem(SAVED_TX_KEY);
+  const key = transactionKey(clientId);
+  if (sessionStorage.getItem(key) === null) sessionStorage.setItem(key, saved);
 }
