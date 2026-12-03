@@ -17,6 +17,7 @@ import { useAppDispatch } from "./hooks";
 import { useCreateSystemMutation } from "./queries/workspaceData";
 import type { AppState } from "./stateTypes";
 import { useWorkspaceTransfer } from "./workspaceTransfer";
+import { translate } from "../i18n";
 
 const AppStateContext = createContext<AppState | null>(null);
 
@@ -32,7 +33,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const createSystem = useCallback(
     async (draft: SystemCreateDraft) => {
       if (!selectedWorkspaceId) {
-        throw new Error("Your session does not include a workspace claim.");
+        throw new Error(translate("wf.settings.workspaceClaimRequired"));
       }
       const system = await createSystemMutation.mutateAsync({
         name: draft.systemName.trim(),

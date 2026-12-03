@@ -1,4 +1,5 @@
 import { auth0TokenFailureDiagnostic } from "./auth0-token-diagnostics";
+import { translate } from "../i18n";
 
 const storageKey = "fideslayer.assistant.authorization-attempt";
 
@@ -46,7 +47,7 @@ export function assistantDenialError(userId?: string, audience?: string) {
         `${storageKey}:${JSON.stringify([userId, audience])}`,
       ) === "denied"
     )
-      return Object.assign(new Error("Assistant authorization denied"), {
+      return Object.assign(new Error(translate("agent.auth.errorDenied")), {
         error: "access_denied",
       });
   } catch {

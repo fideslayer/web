@@ -10,9 +10,11 @@ import {
 } from "react";
 import type { ReactNode } from "react";
 import {
+  formatTranslation,
   getLoadedMessages,
   loadMessages,
   localeDirection,
+  setActiveLocale,
   type Locale,
   type Messages,
   type TranslationKey,
@@ -20,6 +22,7 @@ import {
 import { persistLocale, readLocale } from "./locale-storage";
 
 export type { Locale, TranslationKey } from "./locales";
+export { translate } from "./locales";
 
 type TranslationVariables = Record<string, string>;
 
@@ -101,6 +104,7 @@ export function I18nProvider({
 
   useEffect(() => {
     if (!messages) return;
+    setActiveLocale(locale);
     persistLocale(locale);
     document.documentElement.lang = locale;
     document.documentElement.dir = localeDirection(locale);
@@ -126,13 +130,6 @@ export function useTranslation() {
   if (!value)
     throw new Error("useTranslation must be used inside I18nProvider");
   return value;
-}
-
-function formatTranslation(template: string, variables: TranslationVariables) {
-  return template.replace(
-    /\{([a-zA-Z0-9_]+)\}/g,
-    (match, name: string) => variables[name] ?? match,
-  );
 }
 
 function reportLoadFailure(locale: Locale, error: unknown) {

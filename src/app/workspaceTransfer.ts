@@ -1,5 +1,6 @@
 import { useCallback } from "react";
 import { workspaceApi } from "../apiWorkspace";
+import { translate } from "../i18n";
 
 interface WorkspaceTransferProperties {
   workspaceId: string | null;
@@ -10,7 +11,7 @@ export function useWorkspaceTransfer({
 }: WorkspaceTransferProperties) {
   const requireWorkspaceId = useCallback(() => {
     if (!workspaceId) {
-      throw new Error("Your session does not include a workspace claim.");
+      throw new Error(translate("wf.settings.workspaceClaimRequired"));
     }
     return workspaceId;
   }, [workspaceId]);

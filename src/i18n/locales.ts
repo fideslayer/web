@@ -43,3 +43,29 @@ export async function loadMessages(locale: Locale): Promise<Messages> {
   cache.set(locale, messages);
   return messages;
 }
+
+let activeLocale: Locale = "en";
+
+// Called by I18nProvider when a locale's messages are applied.
+export function setActiveLocale(locale: Locale) {
+  activeLocale = locale;
+}
+
+export function formatTranslation(
+  template: string,
+  variables: Record<string, string> = {},
+) {
+  return template.replace(
+    /\{([a-zA-Z0-9_]+)\}/g,
+    (match, name: string) => variables[name] ?? match,
+  );
+}
+
+// For code outside React, such as thrown errors. Returns the key only if nothing is loaded.
+export function translate(
+  key: TranslationKey,
+  variables: Record<string, string> = {},
+) {
+  const messages = getLoadedMessages(activeLocale) ?? getLoadedMessages("en");
+  return formatTranslation(messages?.[key] ?? key, variables);
+}

@@ -1,3 +1,4 @@
+import { translate } from "./i18n";
 type AccessTokenProvider = () => Promise<string | null>;
 
 const apiBaseUrl =
@@ -35,7 +36,8 @@ export async function requestApi<T>(
 }
 
 function parseApiErrorMessage(body: string, status: number) {
-  if (!body) return `API request failed: HTTP ${status}`;
+  if (!body)
+    return translate("app.api.requestFailed", { status: String(status) });
   try {
     const parsed = JSON.parse(body) as { error?: unknown };
     if (typeof parsed.error === "string" && parsed.error.trim()) {

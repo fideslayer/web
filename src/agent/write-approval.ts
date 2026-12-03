@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { translate } from "../i18n";
 
 export const writeApprovalSchema = z.object({
   id: z.string().min(1),
@@ -40,6 +41,6 @@ export async function fetchWriteGrants(
   if (method === "GET" && response.status === 404)
     return { alwaysApprovedTools: [] };
   if (!response.ok)
-    throw new Error("Could not update conversation write approvals");
+    throw new Error(translate("agent.writeApproval.errorUpdate"));
   return writeGrantsSchema.parse(await response.json());
 }

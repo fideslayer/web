@@ -8,6 +8,7 @@ import {
   clearAuth0TokenFailureSuppression,
   reportAuth0TokenFailure,
 } from "./auth0-token-diagnostics";
+import { translate } from "../i18n";
 
 const refreshIntervalMs = 10 * 60 * 1000;
 
@@ -86,9 +87,12 @@ async function requestAccessToken(
       error:
         error instanceof Error
           ? error
-          : Object.assign(new Error("Access token acquisition failed"), {
-              error: auth0TokenFailureDiagnostic(error).error,
-            }),
+          : Object.assign(
+              new Error(translate("app.auth.errorTokenAcquisition")),
+              {
+                error: auth0TokenFailureDiagnostic(error).error,
+              },
+            ),
       diagnostic: auth0TokenFailureDiagnostic(error),
       token: null,
     };

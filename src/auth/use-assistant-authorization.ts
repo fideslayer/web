@@ -11,6 +11,7 @@ import {
   auth0Config,
   auth0RedirectUri,
 } from "./authConfig";
+import { translate } from "../i18n";
 
 type Authorization = {
   enabled: boolean;
@@ -63,7 +64,7 @@ export function useAssistantAuthorization(options: Authorization) {
       )
       .catch(() => {
         redirectPending.current = false;
-        setRedirectError(new Error("Assistant authorization failed"));
+        setRedirectError(new Error(translate("agent.auth.errorFailed")));
       });
   }, [enabled, error, userId, reconnectRequestId, returnTo, loginWithRedirect]);
   return error

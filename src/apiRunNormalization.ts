@@ -8,6 +8,7 @@ import type {
   StartValidationRunsResponse,
   Validation,
 } from "./apiTypes";
+import { translate } from "./i18n";
 
 type ArtifactReferenceResponse = Omit<
   ArtifactReference,
@@ -59,7 +60,7 @@ export function normalizeValidation(
   const environment_key =
     validation.environment?.key ?? validation.environment_key;
   if (!environment_key)
-    throw new Error("Registry Validation response has no environment key");
+    throw new Error(translate("ui.errors.registryNoEnvironmentKey"));
 
   return {
     ...validation,
