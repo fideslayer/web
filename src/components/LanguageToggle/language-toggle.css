@@ -1,3 +1,16 @@
-.language-option {
-  flex: 1 1 7rem;
+.language-options {
+  display: grid;
+  gap: var(--mantine-spacing-xs);
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+}
+
+.language-option-label {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.language-option-secondary {
+  color: var(--mantine-color-dimmed);
+  font-size: var(--mantine-font-size-xs);
 }

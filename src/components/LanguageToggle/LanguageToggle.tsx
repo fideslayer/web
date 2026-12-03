@@ -1,6 +1,8 @@
-import { Button, Group, Stack, Text } from "@mantine/core";
-import type { Locale } from "../../i18n";
+import { Group, Loader, Radio, Stack } from "@mantine/core";
 import { useTranslation } from "../../i18n";
+import { isLocale, loadMessages, type Locale } from "../../i18n/locales";
+import { LanguageOptionLabel } from "./LanguageOptionLabel";
+import { useLanguageOptions } from "./use-language-options";
 import "./language-toggle.css";
 
 export function LanguageToggle({
@@ -10,13 +12,8 @@ export function LanguageToggle({
   locale: Locale;
   onLocaleChange: (locale: Locale) => void;
 }) {
-  const { t } = useTranslation();
-  const options: Array<{ label: string; value: Locale }> = [
-    { label: t("app.settings.language.english"), value: "en" },
-    { label: t("app.settings.language.spanish"), value: "es" },
-    { label: t("app.settings.language.hebrew"), value: "he" },
-    { label: t("app.settings.language.hindi"), value: "hi" },
-  ];
+  const { t, pendingLocale } = useTranslation();
+  const options = useLanguageOptions(locale);
 
   return (
     <Stack
@@ -24,32 +21,36 @@ export function LanguageToggle({
       gap="xs"
       aria-label={t("app.settings.language.switcherAria")}
     >
-      <Text component="span" fw={600} size="sm">
-        {t("app.settings.language.title")}
-      </Text>
-      <Group
-        className="language-options"
-        gap="xs"
-        role="group"
-        wrap="wrap"
-        aria-label={t("app.settings.language.groupAria")}
+      <Radio.Group
+        label={t("app.settings.language.title")}
+        value={locale}
+        onChange={(value) => {
+          if (isLocale(value)) onLocaleChange(value);
+        }}
       >
-        {options.map((option) => {
-          const selected = locale === option.value;
-          return (
-            <Button
-              aria-pressed={selected}
+        <div
+          className="language-options"
+          role="group"
+          aria-label={t("app.settings.language.groupAria")}
+          aria-busy={pendingLocale !== null}
+        >
+          {options.map((option) => (
+            <Radio.Card
+              key={option.code}
               className="language-option"
-              key={option.value}
-              type="button"
-              variant={selected ? "filled" : "default"}
-              onClick={() => onLocaleChange(option.value)}
+              value={option.code}
+              onMouseEnter={() => void loadMessages(option.code)}
+              onFocus={() => void loadMessages(option.code)}
             >
-              {option.label}
-            </Button>
-          );
-        })}
-      </Group>
+              <Group gap="sm" wrap="nowrap">
+                <Radio.Indicator />
+                <LanguageOptionLabel option={option} />
+                {pendingLocale === option.code ? <Loader size="xs" /> : null}
+              </Group>
+            </Radio.Card>
+          ))}
+        </div>
+      </Radio.Group>
     </Stack>
   );
 }
