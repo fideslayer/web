@@ -37,6 +37,7 @@ export function AuthenticatedRoot({
       domain={auth0Config.domain}
       onRedirectCallback={onRedirectCallback}
       useRefreshTokens
+      useMrrt
       // screenshot-policy: nonvisual-query-rewire
       useRefreshTokensFallback
     >
