@@ -2,7 +2,6 @@
 import type { Evidence } from "../../api";
 import type { TranslationKey } from "../../i18n";
 
-// Optional translator: without it, the built-in labels stay in English.
 export type AnswerTranslate = (
   key: TranslationKey,
   variables?: Record<string, string>,
@@ -55,7 +54,7 @@ export function buildEvidenceLabelIndex(evidence: Evidence) {
 export function resolveEvidenceReference(
   reference: string,
   labels: Map<string, ReportEvidenceReference>,
-  translate?: AnswerTranslate,
+  translate: AnswerTranslate,
 ) {
   const direct = labels.get(reference);
   if (direct) return direct;
@@ -72,7 +71,7 @@ export function resolveEvidenceReference(
   };
 }
 
-function inferEvidenceKind(reference: string, translate?: AnswerTranslate) {
+function inferEvidenceKind(reference: string, translate: AnswerTranslate) {
   const kind = reference.includes("screenshot")
     ? "screenshot"
     : reference.includes("trace")
@@ -80,13 +79,6 @@ function inferEvidenceKind(reference: string, translate?: AnswerTranslate) {
       : reference.includes("log")
         ? "log"
         : "evidence";
-  const labels = {
-    screenshot: "Screenshot",
-    trace: "Trace",
-    log: "Log",
-    evidence: "Evidence",
-  } as const;
-  if (!translate) return labels[kind];
   return translate(`ui.report.kind.${kind}`);
 }
 

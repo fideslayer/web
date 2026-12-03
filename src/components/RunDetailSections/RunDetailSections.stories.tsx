@@ -1,12 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { containerSnapshot, evidence, runs } from "../../stories/sampleData";
-import {
-  AgentReport,
-  AgentVerdict,
-  ContainerSnapshot,
-  LangSmithSection,
-  RunLinks,
-} from "./RunDetailSections";
+import { AgentReport, AgentVerdict, RunLinks } from "./RunDetailSections";
+import { ContainerSnapshot, LangSmithSection } from "./RunDetailTraceSections";
 import { LogsSection } from "./LogsSection";
 import { AdapterStatusSection } from "./AdapterStatusSection";
 import { ParallelAgentSection } from "./ParallelAgentSection";

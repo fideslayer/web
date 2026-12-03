@@ -2,15 +2,17 @@ import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 import { useTranslation } from "../../i18n";
 import {
   artifactCount,
-  artifactCountForms,
-  blockingIssueForms,
   type CoverageRow,
-  pluralKey,
   reportStateKeys,
   type ReportState,
+} from "./release-review-data";
+import {
+  artifactCountForms,
+  blockingIssueForms,
+  pluralKey,
   questionCardForms,
   summaryLineForms,
-} from "./release-review-data";
+} from "./release-review-plurals";
 
 type ReleaseReviewSummaryProperties = {
   blockers: number;

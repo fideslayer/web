@@ -26,12 +26,19 @@ export function formatScore(score: number | null) {
   return typeof score === "number" ? `${Math.round(score * 100)}%` : "";
 }
 
+const runtimeLabelKeys: Record<Evidence["run"]["status"], TranslationKey> = {
+  blocked: "ui.report.runtimeBlocked",
+  done: "ui.report.runtimeDone",
+  failed: "ui.report.runtimeFailed",
+  initializing: "ui.report.runtimeRunning",
+  ready: "ui.report.runtimeReady",
+  running: "ui.report.runtimeRunning",
+  stopped: "ui.report.runtimeStopped",
+};
+
 export function runRuntimeLabel(
   status: Evidence["run"]["status"],
   t: (key: TranslationKey) => string,
 ) {
-  if (status === "done") return t("ui.report.runtimeDone");
-  if (status === "running" || status === "initializing")
-    return t("ui.report.runtimeRunning");
-  return status;
+  return t(runtimeLabelKeys[status]);
 }

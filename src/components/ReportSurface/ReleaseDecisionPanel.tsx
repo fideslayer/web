@@ -33,7 +33,7 @@ export function ReleaseDecisionPanel({
   if (decision)
     return (
       <p className="review-recorded">
-        {t("ui.review.marked")}: {decision}
+        {t("ui.review.marked")}: {decisionLabel(decision, t)}
         {reviewNote ? ` — ${reviewNote}` : ""}
         {reviewedAt ? ` ${t("ui.review.at")} ${reviewedAt}` : ""}
       </p>
@@ -76,6 +76,20 @@ export function ReleaseDecisionPanel({
       </div>
     </div>
   );
+}
+
+function decisionLabel(
+  decision: ReviewDecision,
+  translate: (
+    key:
+      | "ui.review.decision.block"
+      | "ui.review.decision.exception"
+      | "ui.review.decision.pass",
+  ) => string,
+) {
+  if (decision === "pass") return translate("ui.review.decision.pass");
+  if (decision === "block") return translate("ui.review.decision.block");
+  return translate("ui.review.decision.exception");
 }
 
 function buttonClass(decision: ReviewDecision) {

@@ -13,6 +13,11 @@ import {
   toCoverageRow,
   validationTitle,
 } from "./release-review-data";
+import {
+  flowCountForms,
+  pluralKey,
+  runCountForms,
+} from "./release-review-plurals";
 import { ReleaseReviewSummary } from "./ReleaseReviewSummary";
 import "./release-review.css";
 
@@ -89,7 +94,9 @@ function ReleaseHero({ reportState }: { reportState: ReportState }) {
 }
 
 function ReleaseCheckCard({ validation }: { validation: Validation | null }) {
-  const { t } = useTranslation();
+  const { locale, t } = useTranslation();
+  const flowCount = validation?.flow_ids.length ?? 0;
+  const runCount = validation?.run_ids.length ?? 0;
   return (
     <section className="release-check-card">
       <p className="eyebrow">
@@ -104,7 +111,7 @@ function ReleaseCheckCard({ validation }: { validation: Validation | null }) {
       </strong>
       <span>
         {validation
-          ? `${validation.environment_key} · ${validation.flow_ids.length} ${t("wf.setup.flows")} · ${validation.run_ids.length} ${t("ui.runs.title")}`
+          ? `${validation.environment_key} · ${t(pluralKey(locale, flowCount, flowCountForms), { count: String(flowCount) })} · ${t(pluralKey(locale, runCount, runCountForms), { count: String(runCount) })}`
           : t("wf.setup.reviewDescription")}
       </span>
     </section>

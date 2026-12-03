@@ -92,8 +92,8 @@ export function AgentReport({
   const { t } = useTranslation();
   const reportText = report ?? evidence?.run.report ?? null;
   const answerEntries = evidence
-    ? deriveReportAnswerEntries(evidence)
-    : deriveReportAnswerEntriesFromAnswers(answers);
+    ? deriveReportAnswerEntries(evidence, t)
+    : deriveReportAnswerEntriesFromAnswers(answers, new Map(), t);
   const hasStructuredAnswers = answerEntries.length > 0;
   if (!reportText && !hasStructuredAnswers) return null;
   const summary = deriveReportAnswerReviewSummary(answerEntries);
@@ -120,82 +120,6 @@ export function AgentReport({
           <p className="report">{reportText}</p>
         </details>
       ) : null}
-    </section>
-  );
-}
-
-export function ContainerSnapshot({
-  snapshot,
-}: {
-  snapshot: Evidence["manager"]["current"];
-}) {
-  const { t } = useTranslation();
-  if (!snapshot) return null;
-
-  return (
-    <section>
-      <h2>
-        <HelpLabel help={t("ui.report.evidenceDetails")}>
-          {t("ui.report.evidenceDetails")}
-        </HelpLabel>
-      </h2>
-      <p className="report">
-        {t("ui.report.runContext")}: {snapshot.name}
-        {"\n"}
-        {t("ui.report.evidenceDetails")}: {snapshot.image}
-        {"\n"}
-        {t("ui.report.confidence")}: {snapshot.status}
-        {"\n"}
-        {t("ui.report.why")}: {snapshot.command_line}
-        {"\n"}
-        {t("wf.detail.reason")}:{" "}
-        {snapshot.exit_code ?? t("ui.report.headlineIncomplete")}
-        {"\n"}
-        {t("ui.report.started")}: {snapshot.started_at}
-        {snapshot.finished_at
-          ? `\n${t("ui.report.finished")}: ${snapshot.finished_at}`
-          : ""}
-      </p>
-    </section>
-  );
-}
-
-export function LangSmithSection({
-  langsmith,
-  langsmithTraceHref,
-}: {
-  langsmith: Evidence["langsmith"];
-  langsmithTraceHref: string | null | false | undefined;
-}) {
-  const { t } = useTranslation();
-  if (!langsmith) return null;
-
-  return (
-    <section>
-      <h2>
-        <HelpLabel help={t("ui.report.evidenceDetails")}>
-          {t("ui.report.evidenceDetails")}
-        </HelpLabel>
-      </h2>
-      <p className="report">
-        {t("ui.report.evidenceDetails")}:{" "}
-        {langsmith.enabled
-          ? t("ui.coverage.reasonReady")
-          : t("ui.report.headlineBlocked")}
-        {"\n"}
-        {t("ui.report.runContext")}: {langsmith.project}
-        {langsmith.endpoint ? `\nendpoint: ${langsmith.endpoint}` : ""}
-        {langsmithTraceHref ? (
-          <>
-            {"\n"}
-            <a href={langsmithTraceHref} target="_blank" rel="noreferrer">
-              {t("ui.report.evidenceDetails")}
-            </a>
-          </>
-        ) : langsmith.url ? (
-          <>{`\n${t("ui.report.confidenceLoading")}`}</>
-        ) : null}
-      </p>
     </section>
   );
 }

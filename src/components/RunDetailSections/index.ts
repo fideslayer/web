@@ -1,10 +1,5 @@
-export {
-  AgentReport,
-  AgentVerdict,
-  ContainerSnapshot,
-  LangSmithSection,
-  RunLinks,
-} from "./RunDetailSections";
+export { AgentReport, AgentVerdict, RunLinks } from "./RunDetailSections";
+export { ContainerSnapshot, LangSmithSection } from "./RunDetailTraceSections";
 export { LogsSection } from "./LogsSection";
 export { EvidenceCaptureSummary } from "./EvidenceCaptureSummary";
 export { AdapterStatusSection } from "./AdapterStatusSection";
