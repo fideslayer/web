@@ -20,7 +20,7 @@ export function EvidenceCaptureSummary({
   return (
     <section>
       <h2>
-        <HelpLabel help="Evidence capture summarizes which required and optional artifacts the runtime produced. Missing required evidence should block or weaken the review decision.">
+        <HelpLabel help={t("ui.report.help.evidenceCapture")}>
           {t("ui.report.evidenceDetails")}
         </HelpLabel>
       </h2>

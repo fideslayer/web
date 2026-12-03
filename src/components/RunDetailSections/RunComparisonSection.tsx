@@ -70,15 +70,18 @@ function ComparisonSummary({
   label: string;
   summary: NonNullable<Evidence["comparison"]["baseline_run"]>;
 }) {
+  const { locale, t } = useTranslation();
   return (
     <p className="comparison-summary">
       <strong>{label}</strong>
-      {`\nrun: ${summary.run_id}`}
-      {`\nstatus: ${summary.status}`}
+      {`\n${t("ui.runs.summaryRun", { value: summary.run_id })}`}
+      {`\n${t("ui.runs.summaryStatus", { value: summary.status })}`}
       {summary.agent_result === null
         ? ""
-        : `\nagent score: ${summary.agent_result.toFixed(2)}`}
-      {summary.completed_at ? `\ncompleted: ${summary.completed_at}` : ""}
+        : `\n${t("ui.runs.agentScore", { score: summary.agent_result.toLocaleString(locale, { maximumFractionDigits: 2, minimumFractionDigits: 2 }) })}`}
+      {summary.completed_at
+        ? `\n${t("ui.runs.summaryCompleted", { value: summary.completed_at })}`
+        : ""}
     </p>
   );
 }

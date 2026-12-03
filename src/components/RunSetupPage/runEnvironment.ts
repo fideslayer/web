@@ -112,9 +112,18 @@ export function environmentMap(state: EnvironmentPromptState) {
   );
 }
 
-export function environmentPreview(state: EnvironmentPromptState) {
+export interface EnvironmentPreview {
+  name: string | null;
+  system: string;
+}
+
+export function environmentPreview(
+  state: EnvironmentPromptState,
+): EnvironmentPreview | null {
   const environment = selectedEnvironment(state);
-  if (!environment) return "Missing system environment";
-  const name = environment.name.trim() || "Unnamed environment";
-  return `${systemName(environment)} · ${name}`;
+  if (!environment) return null;
+  return {
+    name: environment.name.trim() || null,
+    system: systemName(environment),
+  };
 }

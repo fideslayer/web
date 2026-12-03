@@ -24,7 +24,7 @@ export function FlowBundleSetup({ flows, state, onChange }: Props) {
     <section className="setup-card flow-bundle-card">
       <p className="eyebrow">3. {t("wf.setup.flows")}</p>
       <h2>
-        <HelpLabel help="Select the saved Flow missions that this Validation should run against the selected Environment. New Flows are created separately and are never created by Run setup.">
+        <HelpLabel help={t("ui.setup.help.connectFlows")}>
           {t("wf.setup.connectFlows")}
         </HelpLabel>
       </h2>
@@ -32,7 +32,7 @@ export function FlowBundleSetup({ flows, state, onChange }: Props) {
       <div className="flow-bundle-summary">
         <strong>{state.selectedExistingFlowIds.length}</strong>
         <span>
-          <HelpLabel help="The unified trigger starts one Run per selected saved Flow and attaches them to one review surface.">
+          <HelpLabel help={t("ui.setup.help.trigger")}>
             {t("wf.setup.flows")}
           </HelpLabel>
         </span>
@@ -43,7 +43,7 @@ export function FlowBundleSetup({ flows, state, onChange }: Props) {
           aria-label={t("wf.setup.existingFlows")}
         >
           <strong>
-            <HelpLabel help="Select saved Flows when this Validation should cover multiple journeys. Leave them unchecked for a focused single-Flow Report.">
+            <HelpLabel help={t("ui.setup.help.existingFlows")}>
               {t("wf.setup.existingFlows")}
             </HelpLabel>
           </strong>

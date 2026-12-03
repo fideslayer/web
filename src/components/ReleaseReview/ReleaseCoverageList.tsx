@@ -2,7 +2,11 @@ import Link from "next/link"; // screenshot-policy: nonvisual-navigation-rewire 
 import { APP_PATHS } from "../../app/paths";
 import { HelpLabel, HelpTooltip } from "../HelpTooltip/HelpTooltip";
 import { useTranslation } from "../../i18n";
-import type { CoverageRow, ReleaseQuestion } from "./release-review-data";
+import {
+  type CoverageRow,
+  outcomeKeys,
+  type ReleaseQuestion,
+} from "./release-review-data";
 import { ReleaseEvidenceBundle } from "./ReleaseReviewSummary";
 
 type ReleaseCoverageListProperties = {
@@ -38,16 +42,23 @@ export function ReleaseCoverageList({
           >
             <div>
               <strong>{row.flowName}</strong>
-              <p>{row.instructions}</p>
+              <p>{row.instructions ?? t("ui.release.defaultInstructions")}</p>
             </div>
             <span className={`coverage-status ${row.outcome.toLowerCase()}`}>
-              {row.outcome}
+              {t(outcomeKeys[row.outcome])}
             </span>
-            <span>{row.blocker}</span>
+            <span>
+              {row.blocker ??
+                t(
+                  row.outcome === "BLOCKED"
+                    ? "ui.release.needsOwner"
+                    : "ui.release.noBlockers",
+                )}
+            </span>
             <span>
               {row.artifacts} {t("ui.report.requiredEvidence")}
             </span>
-            <span>{row.nextStep}</span>
+            <span>{t(row.nextStep)}</span>
           </Link>
         ))}
       </section>
@@ -63,10 +74,18 @@ export function ReleaseCoverageList({
           ) : null}
           {questions.map((question) => (
             <article className="question-card" key={question.id}>
-              <h3>{question.title}</h3>
-              <p>{question.detail}</p>
-              <button type="button">{question.action}</button>
-              <HelpTooltip label={question.action}>
+              <h3>
+                {t("ui.release.questionTitle", { flow: question.flowName })}
+              </h3>
+              <p>
+                {question.outcome === "BLOCKED"
+                  ? t("ui.release.blockerDetail", {
+                      blocker: question.blocker ?? t("ui.release.needsOwner"),
+                    })
+                  : t("ui.release.evidencePartial")}
+              </p>
+              <button type="button">{t(question.action)}</button>
+              <HelpTooltip label={t(question.action)}>
                 {t("ui.report.why")}
               </HelpTooltip>
               <button className="secondary" type="button">

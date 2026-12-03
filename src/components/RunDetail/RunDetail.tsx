@@ -41,7 +41,7 @@ export function RunDetail({
   onChanged: () => void;
   onDeleted: () => void;
 }) {
-  const { t } = useTranslation();
+  const { locale, t } = useTranslation();
   const evidenceQuery = useRunEvidenceQuery(runId);
   const reviewRun = useReviewRunMutation();
   const [devMode] = useState(() => readDevModePreference());
@@ -81,13 +81,13 @@ export function RunDetail({
         {run.confidence != null && (
           <span className="confidence">
             <HelpLabel help={t("ui.report.confidence")}>{t("ui.report.confidence")}</HelpLabel>{" "}
-            <strong>{run.confidence.toFixed(2)}</strong>
+            <strong>{run.confidence.toLocaleString(locale, { maximumFractionDigits: 2, minimumFractionDigits: 2 })}</strong>
           </span>
         )}
         {typeof run.agent_result === "number" && (
           <span className="decision agent-score">
             <HelpLabel help={t("ui.runs.agent")}>{t("ui.runs.agent")}</HelpLabel>
-            : {run.agent_result.toFixed(2)}
+            : {run.agent_result.toLocaleString(locale, { maximumFractionDigits: 2, minimumFractionDigits: 2 })}
           </span>
         )}
         {run.blocked_bucket && <span className="bucket">{run.blocked_bucket.replaceAll("_", " ")}</span>}
@@ -103,7 +103,11 @@ export function RunDetail({
         />
         <HelpTooltip label={t("ui.report.manualActions")}>{t("ui.report.manualActions")}</HelpTooltip>
       </header>
-      {run.archived_at && <p className="archived-note">{t("ui.report.runTiming")} {run.archived_at}</p>}
+      {run.archived_at && (
+        <p className="archived-note">
+          {t("ui.report.runTiming")} {new Date(run.archived_at).toLocaleString(locale)}
+        </p>
+      )}
       {run.status === "initializing" && (
         <p className="fideslayer-hint">{t("ui.report.runContext")}</p>
       )}

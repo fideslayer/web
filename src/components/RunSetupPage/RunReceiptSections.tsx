@@ -54,7 +54,9 @@ export function ReceiptChecklist({
             type="button"
             onClick={() => onJump?.(item.step)}
           >
-            {item.ready ? item.label : `${t("wf.setup.review")}: ${item.label}`}
+            {item.ready
+              ? item.label
+              : t("wf.setup.reviewItem", { label: item.label })}
           </button>
         </li>
       ))}
