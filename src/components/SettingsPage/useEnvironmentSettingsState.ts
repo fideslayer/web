@@ -7,6 +7,7 @@ import {
   useEnvironmentSettingsDraftActions,
   type EnvironmentSettingsState,
 } from "./environmentSettingsDraftActions";
+import { useTranslation } from "../../i18n";
 import { useEnvironmentSettingsPersistence } from "./useEnvironmentSettingsPersistence";
 
 export interface EnvironmentSettingsProps {
@@ -24,6 +25,7 @@ export function useEnvironmentSettingsState({
 }: EnvironmentSettingsProps = {}) {
   const systemsQuery = useSystemsQuery();
   const renameSystem = useRenameSystemMutation();
+  const { t } = useTranslation();
   const [state, setState] = useState<EnvironmentSettingsState>(() => {
     const environments = initialEnvironments ?? [];
     return { selectedEnvironment: environments[0]?.id ?? "", environments };
@@ -73,9 +75,7 @@ export function useEnvironmentSettingsState({
   const createEnvironment = () => {
     const { name, prompt, systemId, systemName } = createDraft;
     if (![systemId, systemName, name, prompt].every((value) => value.trim())) {
-      return setCreateError(
-        "Environment name and target prompt are required before adding an environment.",
-      );
+      return setCreateError(t("ui.env.errorRequiredBeforeAdd"));
     }
     if (
       actions.addEnvironment(

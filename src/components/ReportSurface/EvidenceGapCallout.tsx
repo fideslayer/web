@@ -1,5 +1,6 @@
 import type { ReadinessEntry } from "./ReportSections";
-import { useTranslation } from "../../i18n";
+import { readinessLabel, readinessReason } from "./reportResult";
+import { useTranslation, type TranslationKey } from "../../i18n";
 
 export function EvidenceGapCallout({ items }: { items: ReadinessEntry[] }) {
   const { t } = useTranslation();
@@ -20,7 +21,7 @@ export function EvidenceGapCallout({ items }: { items: ReadinessEntry[] }) {
         <strong>
           {String(gaps.length)} {t("ui.report.requiredEvidence")}
         </strong>
-        <span>{primaryGap.label}</span>
+        <span>{readinessLabel(primaryGap, t)}</span>
       </div>
       <details style={{ color: "inherit" }}>
         <summary>{t("ui.report.why")}</summary>
@@ -43,13 +44,9 @@ function evidenceGaps(items: ReadinessEntry[]) {
   );
 }
 
-function gapCopy(
-  item: ReadinessEntry,
-  t: (
-    key: "ui.report.requiredEvidence" | "ui.report.headlineIncomplete",
-  ) => string,
-) {
-  if (item.reason) return item.reason;
+function gapCopy(item: ReadinessEntry, t: (key: TranslationKey) => string) {
+  const reason = readinessReason(item, t);
+  if (reason) return reason;
   if (item.status === "warning") return t("ui.report.requiredEvidence");
   return t("ui.report.headlineIncomplete");
 }

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "../../i18n";
 import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
 import { defaultEnvironmentPrompts } from "../RunSetupPage/environmentPreferences";
 import { useWriteEnvironmentPromptsMutation } from "../../app/queries/systems";
@@ -12,6 +13,7 @@ export function useEnvironmentSettingsPersistence(
   setError: (error: string | null) => void,
 ) {
   const mutation = useWriteEnvironmentPromptsMutation();
+  const { t } = useTranslation();
   const [saving, setSaving] = useState(false);
   const persist = async (environments: EnvironmentPromptDraft[]) => {
     setError(null);
@@ -30,10 +32,10 @@ export function useEnvironmentSettingsPersistence(
     }
   };
   const save = async () => {
-    const errors = validateEnvironmentPromptDrafts(state.environments);
+    const errors = validateEnvironmentPromptDrafts(state.environments, t);
     if (errors.length)
       return setError(
-        `Fix environment settings before saving: ${errors.join(" ")}`,
+        t("ui.env.fixBeforeSaving", { errors: errors.join(" ") }),
       );
     await persist(state.environments);
   };

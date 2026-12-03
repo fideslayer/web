@@ -4,6 +4,7 @@ import {
   updateEnvironment,
 } from "../RunSetupPage/runEnvironment";
 import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
+import { useTranslation } from "../../i18n";
 import { uniqueEnvironmentId } from "./environmentSettingsHelpers";
 
 export const emptyEnvironmentDraft = {
@@ -30,6 +31,7 @@ export function useEnvironmentSettingsDraftActions({
   setSaved: Dispatch<SetStateAction<boolean>>;
   setState: SetState;
 }) {
+  const { t } = useTranslation();
   const mutate = (
     updater: (current: EnvironmentSettingsState) => EnvironmentSettingsState,
   ) => {
@@ -61,7 +63,7 @@ export function useEnvironmentSettingsDraftActions({
           (environment) => environment.name.trim() === name,
         )
       ) {
-        setCreateError(`Environment name ${name} already exists.`);
+        setCreateError(t("ui.env.errorNameExists", { name }));
         return current;
       }
       wasAdded = true;

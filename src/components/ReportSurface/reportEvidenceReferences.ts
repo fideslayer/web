@@ -1,5 +1,12 @@
 // screenshot-policy: nonvisual-query-rewire
 import type { Evidence } from "../../api";
+import type { TranslationKey } from "../../i18n";
+
+// Optional translator: without it, the built-in labels stay in English.
+export type AnswerTranslate = (
+  key: TranslationKey,
+  variables?: Record<string, string>,
+) => string;
 
 export interface ReportEvidenceReference {
   key: string;
@@ -48,6 +55,7 @@ export function buildEvidenceLabelIndex(evidence: Evidence) {
 export function resolveEvidenceReference(
   reference: string,
   labels: Map<string, ReportEvidenceReference>,
+  translate?: AnswerTranslate,
 ) {
   const direct = labels.get(reference);
   if (direct) return direct;
@@ -59,16 +67,27 @@ export function resolveEvidenceReference(
   const filename = parts[parts.length - 1] ?? reference;
   return {
     key: reference,
-    label: `${inferEvidenceKind(reference)} · ${filename}`,
+    label: `${inferEvidenceKind(reference, translate)} · ${filename}`,
     url: publicReferenceUrl(reference),
   };
 }
 
-function inferEvidenceKind(reference: string) {
-  if (reference.includes("screenshot")) return "Screenshot";
-  if (reference.includes("trace")) return "Trace";
-  if (reference.includes("log")) return "Log";
-  return "Evidence";
+function inferEvidenceKind(reference: string, translate?: AnswerTranslate) {
+  const kind = reference.includes("screenshot")
+    ? "screenshot"
+    : reference.includes("trace")
+      ? "trace"
+      : reference.includes("log")
+        ? "log"
+        : "evidence";
+  const labels = {
+    screenshot: "Screenshot",
+    trace: "Trace",
+    log: "Log",
+    evidence: "Evidence",
+  } as const;
+  if (!translate) return labels[kind];
+  return translate(`ui.report.kind.${kind}`);
 }
 
 function publicReferenceUrl(reference: string) {

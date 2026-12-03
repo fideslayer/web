@@ -42,7 +42,7 @@ export function SystemMembersManager({ systemId }: SystemMembersManagerProps) {
       setUserId("");
       setRole("viewer");
     } catch (nextError) {
-      setError(errorMessage(nextError));
+      setError(errorMessage(nextError, t("ui.members.requestFailed")));
     }
   }
 
@@ -51,7 +51,7 @@ export function SystemMembersManager({ systemId }: SystemMembersManagerProps) {
     try {
       await removeMemberMutation.mutateAsync(member.user_id);
     } catch (nextError) {
-      setError(errorMessage(nextError));
+      setError(errorMessage(nextError, t("ui.members.requestFailed")));
     }
   }
 
@@ -64,7 +64,7 @@ export function SystemMembersManager({ systemId }: SystemMembersManagerProps) {
         <div>
           <span className="summary-label">{t("wf.settings.accessPolicy")}</span>
           <strong>
-            <HelpLabel help="Members are persisted through the System members API. They connect real users to owner, manager, or viewer roles for this System.">
+            <HelpLabel help={t("ui.members.help.members")}>
               {t("wf.settings.accessPolicy")}
             </HelpLabel>
           </strong>
@@ -95,8 +95,6 @@ export function SystemMembersManager({ systemId }: SystemMembersManagerProps) {
   );
 }
 
-function errorMessage(error: unknown) {
-  return error instanceof Error
-    ? error.message
-    : "System members request failed.";
+function errorMessage(error: unknown, fallback: string) {
+  return error instanceof Error ? error.message : fallback;
 }

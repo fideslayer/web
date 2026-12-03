@@ -1,6 +1,6 @@
 import { useComputedColorScheme } from "@mantine/core";
 import { useEffect, useId, useRef, useState } from "react";
-import { useTranslation } from "../../i18n";
+import { useTranslation, type TranslationKey } from "../../i18n";
 import { validateFlowchartSource } from "./flowchartSource";
 import { horizontalFlowchartSource } from "./horizontalFlowchartSource";
 import "./MermaidFlowchart.css";
@@ -18,7 +18,7 @@ export function MermaidFlowchart({
   const colorScheme = useComputedColorScheme();
   const containerRef = useRef<HTMLDivElement>(null);
   const renderId = useId().replaceAll(":", "-");
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<TranslationKey | null>(null);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -26,7 +26,7 @@ export function MermaidFlowchart({
     onValidationChange?.(validation.valid);
     containerRef.current?.replaceChildren();
     if (!validation.valid) {
-      setError(validation.message);
+      setError(validation.messageKey);
       setLoading(false);
       return;
     }
@@ -63,8 +63,7 @@ export function MermaidFlowchart({
         containerRef.current.replaceChildren(document.importNode(svg, true));
       })
       .catch(() => {
-        if (!cancelled)
-          setError("The diagram could not be rendered. Check its syntax.");
+        if (!cancelled) setError("ui.mermaid.renderFailed");
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
@@ -87,7 +86,7 @@ export function MermaidFlowchart({
       ) : null}
       {error ? (
         <p className="error" role="alert">
-          {error}
+          {t(error)}
         </p>
       ) : null}
       <div

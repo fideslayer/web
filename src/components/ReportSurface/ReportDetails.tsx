@@ -21,19 +21,19 @@ export function ReportDetails({ context, timing }: ReportDetailsProperties) {
               {t("ui.report.change")}
             </HelpLabel>
           </dt>
-          <dd>{context.change}</dd>
+          <dd>{t(context.change)}</dd>
           <dt>
             <HelpLabel help={t("ui.report.environment")}>
               {t("ui.report.environment")}
             </HelpLabel>
           </dt>
-          <dd>{context.environment}</dd>
+          <dd>{context.environment ?? t("ui.report.unknownEnvironment")}</dd>
           <dt>
             <HelpLabel help={t("ui.report.goal")}>
               {t("ui.report.goal")}
             </HelpLabel>
           </dt>
-          <dd>{context.goal}</dd>
+          <dd>{context.goal ?? t("ui.report.unknownInstructions")}</dd>
         </dl>
       </details>
       <details className="report-disclosure">

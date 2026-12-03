@@ -4,6 +4,7 @@ import {
   buildEvidenceLabelIndex,
   humanizeReportKey,
   resolveEvidenceReference,
+  type AnswerTranslate,
   type ReportEvidenceReference,
 } from "./reportEvidenceReferences";
 
@@ -11,6 +12,7 @@ export interface ReportAnswerEntry {
   key: string;
   label: string;
   value: string;
+  answered: boolean;
   confidence: string | null;
   evidence: ReportEvidenceReference[];
 }
@@ -24,17 +26,20 @@ export interface ReportAnswerReviewSummary {
 
 export function deriveReportAnswerEntries(
   evidence: Evidence,
+  translate?: AnswerTranslate,
 ): ReportAnswerEntry[] {
   const labels = buildEvidenceLabelIndex(evidence);
   return deriveReportAnswerEntriesFromAnswers(
     evidence.run.report_answers,
     labels,
+    translate,
   );
 }
 
 export function deriveReportAnswerEntriesFromAnswers(
   answers: unknown,
   labels = new Map<string, ReportEvidenceReference>(),
+  translate?: AnswerTranslate,
 ): ReportAnswerEntry[] {
   if (!answers || typeof answers !== "object" || Array.isArray(answers))
     return [];
@@ -44,13 +49,18 @@ export function deriveReportAnswerEntriesFromAnswers(
     return {
       key,
       label: humanizeReportKey(key),
-      value: formatReportAnswerValue(data.value),
+      value: formatReportAnswerValue(data.value, translate),
+      answered: data.value !== null && data.value !== undefined,
       confidence:
         typeof data.confidence === "number"
-          ? `${Math.round(data.confidence * 100)}% confidence`
+          ? translate
+            ? translate("ui.report.confidencePercent", {
+                percent: String(Math.round(data.confidence * 100)),
+              })
+            : `${Math.round(data.confidence * 100)}% confidence`
           : null,
       evidence: data.evidenceRefs.map((reference) =>
-        resolveEvidenceReference(reference, labels),
+        resolveEvidenceReference(reference, labels, translate),
       ),
     };
   });
@@ -61,7 +71,7 @@ export function deriveReportAnswerReviewSummary(
 ): ReportAnswerReviewSummary {
   return {
     total: entries.length,
-    answered: entries.filter((entry) => entry.value !== "Unknown").length,
+    answered: entries.filter((entry) => entry.answered).length,
     evidenceBacked: entries.filter((entry) => entry.evidence.length > 0).length,
     withConfidence: entries.filter((entry) => entry.confidence !== null).length,
   };
@@ -80,10 +90,16 @@ function normalizeReportAnswer(value: unknown) {
   };
 }
 
-function formatReportAnswerValue(value: unknown) {
-  if (typeof value === "boolean") return value ? "Yes" : "No";
+function formatReportAnswerValue(value: unknown, translate?: AnswerTranslate) {
+  if (typeof value === "boolean")
+    return translate
+      ? translate(value ? "ui.report.yes" : "ui.report.no")
+      : value
+        ? "Yes"
+        : "No";
   if (typeof value === "number") return String(value);
   if (typeof value === "string") return value;
-  if (value === null || value === undefined) return "Unknown";
+  if (value === null || value === undefined)
+    return translate ? translate("ui.report.unknown") : "Unknown";
   return JSON.stringify(value);
 }
