@@ -108,6 +108,9 @@ test("client exposes English, Spanish, Hebrew, and Hindi i18n preferences withou
   const layout = read("app/AppShell.tsx");
   const userSettings = read("components/SettingsPage/UserSettingsPage.tsx");
   const languageToggle = read("components/LanguageToggle/LanguageToggle.tsx");
+  const languageOptions = read(
+    "components/LanguageToggle/use-language-options.ts",
+  );
   const languageToggleStory = read(
     "components/LanguageToggle/LanguageToggle.stories.tsx",
   );
@@ -151,24 +154,9 @@ ${languageToggleStory}`;
     "user settings should expose language selection",
   );
   assert.match(
-    languageToggle,
-    /value: "en"/,
-    "language toggle should let users choose English",
-  );
-  assert.match(
-    languageToggle,
-    /value: "es"/,
-    "language toggle should let users choose Spanish",
-  );
-  assert.match(
-    languageToggle,
-    /value: "he"/,
-    "language toggle should let users choose Hebrew",
-  );
-  assert.match(
-    languageToggle,
-    /value: "hi"/,
-    "language toggle should let users choose Hindi",
+    languageOptions,
+    /LOCALES\.map/,
+    "language toggle should offer every supported locale",
   );
   assert.match(
     languageToggleStory,
@@ -177,13 +165,13 @@ ${languageToggleStory}`;
   );
   assert.match(
     languageToggleStyles,
-    /flex: 1 1 7rem/,
+    /repeat\(auto-fill, minmax\(11rem, 1fr\)\)/,
     "language choices should wrap when their container narrows",
   );
   assert.match(
     languageToggle,
-    /<Group[\s\S]*wrap="wrap"/,
-    "language choices should use the UI library's responsive group",
+    /<Radio\.Group[\s\S]*<Radio\.Card/,
+    "language choices should use the UI library's radio cards",
   );
   assert.doesNotMatch(
     surface,

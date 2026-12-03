@@ -1,17 +1,13 @@
-import { Menu } from "@mantine/core";
+import { Menu, Text } from "@mantine/core";
 import { Check, Globe2, LogOut, Settings, UserRound } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuthSession } from "../../auth/auth-session-context";
 import { APP_PATHS } from "../../app/paths";
-import { type Locale, type TranslationKey, useTranslation } from "../../i18n";
-
-const languageOptions: Array<{ label: TranslationKey; value: Locale }> = [
-  { label: "app.settings.language.english", value: "en" },
-  { label: "app.settings.language.spanish", value: "es" },
-  { label: "app.settings.language.hebrew", value: "he" },
-  { label: "app.settings.language.hindi", value: "hi" },
-];
+import { useTranslation } from "../../i18n";
+import { loadMessages } from "../../i18n/locales";
+import { LanguageOptionLabel } from "../LanguageToggle/LanguageOptionLabel";
+import { useLanguageOptions } from "../LanguageToggle/use-language-options";
 
 export interface ProfileMenuProperties {
   defaultOpened?: boolean;
@@ -19,6 +15,10 @@ export interface ProfileMenuProperties {
 
 export function ProfileMenu({ defaultOpened = false }: ProfileMenuProperties) {
   const { locale, setLocale, t } = useTranslation();
+  const languageOptions = useLanguageOptions(locale);
+  const currentLanguage = languageOptions.find(
+    (option) => option.code === locale,
+  );
   const authSession = useAuthSession();
   const pathname = usePathname();
   const isSettingsPage = pathname === APP_PATHS.settings;
@@ -69,25 +69,39 @@ export function ProfileMenu({ defaultOpened = false }: ProfileMenuProperties) {
             <Menu.Sub.Target>
               <Menu.Sub.Item
                 leftSection={<Globe2 aria-hidden="true" size={16} />}
+                rightSection={
+                  currentLanguage ? (
+                    <Text
+                      component="span"
+                      c="dimmed"
+                      lang={currentLanguage.code}
+                      dir={currentLanguage.dir}
+                      size="sm"
+                    >
+                      {currentLanguage.nativeName}
+                    </Text>
+                  ) : null
+                }
               >
                 {t("app.settings.language.title")}
               </Menu.Sub.Item>
             </Menu.Sub.Target>
             <Menu.Sub.Dropdown>
-              {languageOptions.map(({ label, value }) => {
-                const selected = locale === value;
-                return (
-                  <Menu.Sub.Item
-                    key={value}
-                    rightSection={
-                      selected ? <Check aria-hidden="true" size={16} /> : null
-                    }
-                    onClick={() => setLocale(value)}
-                  >
-                    {t(label)}
-                  </Menu.Sub.Item>
-                );
-              })}
+              {languageOptions.map((option) => (
+                <Menu.Sub.Item
+                  key={option.code}
+                  rightSection={
+                    option.code === locale ? (
+                      <Check aria-hidden="true" size={16} />
+                    ) : null
+                  }
+                  onClick={() => setLocale(option.code)}
+                  onMouseEnter={() => void loadMessages(option.code)}
+                  onFocus={() => void loadMessages(option.code)}
+                >
+                  <LanguageOptionLabel option={option} />
+                </Menu.Sub.Item>
+              ))}
             </Menu.Sub.Dropdown>
           </Menu.Sub>
           {authSession ? (

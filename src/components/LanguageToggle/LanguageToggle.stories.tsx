@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { I18nProvider } from "../../i18n";
+import { I18nProvider, type Locale } from "../../i18n";
 import { LanguageToggle } from "./LanguageToggle";
 
 const meta = {
@@ -18,16 +18,14 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const storyOnLocaleChange = (locale: "en" | "es" | "he" | "hi") => locale;
+const storyOnLocaleChange = (locale: Locale) => locale;
 
 function InteractiveLanguageToggle({
   initialLocale,
 }: {
-  initialLocale: "en" | "es" | "he" | "hi";
+  initialLocale: Locale;
 }) {
-  const [locale, setLocale] = useState<"en" | "es" | "he" | "hi">(
-    initialLocale,
-  );
+  const [locale, setLocale] = useState<Locale>(initialLocale);
   return <LanguageToggle locale={locale} onLocaleChange={setLocale} />;
 }
 
