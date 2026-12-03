@@ -41,12 +41,12 @@ export function ReportSurface({
   retrying,
   error,
 }: ReportSurfaceProps) {
-  const { t } = useTranslation();
+  const { locale, t } = useTranslation();
   const state = deriveReportResultState(evidence);
   const context = reportContext(flow, evidence.run);
   const readiness = deriveEvidenceReadiness(evidence);
   const guidance = deriveRetryGuidance(evidence);
-  const timing = deriveRunTiming(evidence.run);
+  const timing = deriveRunTiming(evidence.run, t, locale);
   const reviewEvidence = readiness.filter(
     (item) => item.requirement !== "optional",
   );
@@ -62,7 +62,7 @@ export function ReportSurface({
         <div>
           <p className="eyebrow">{t("ui.report.runReport")}</p>
           <h2>
-            <HelpLabel help="The Report is the run output a human reviews before deciding whether the change is safe. It summarizes answers, Evidence, blockers, and uncertainty; it does not ship automatically.">
+            <HelpLabel help={t("ui.report.help.report")}>
               {t(reportHeadline(state))}
             </HelpLabel>
           </h2>
@@ -76,7 +76,9 @@ export function ReportSurface({
         runtimeStatus={evidence.run.status}
       />
       <ReportDetails context={context} timing={timing} />
-      {guidance && <p className="retry-guidance">{guidance}</p>}
+      {guidance && (
+        <p className="retry-guidance">{t(guidance.key, guidance.variables)}</p>
+      )}
       {canManualRetry ? (
         <div
           className="manual-run-actions"
@@ -105,7 +107,7 @@ export function ReportSurface({
           </HelpTooltip>
         </div>
       ) : null}
-      <ReportAnswers entries={deriveReportAnswerEntries(evidence)} />
+      <ReportAnswers entries={deriveReportAnswerEntries(evidence, t)} />
       <EvidenceBundleChecklist items={readiness} />
       <ReleaseDecisionPanel
         decision={evidence.run.review_decision}
@@ -125,8 +127,11 @@ function ReportResultStateBadge({
 }: {
   state: ReturnType<typeof deriveReportResultState>;
 }) {
+  const { t } = useTranslation();
   return (
-    <span className={`report-state ${state}`}>{reportStatusCopy(state)}</span>
+    <span className={`report-state ${state}`}>
+      {t(reportStatusCopy(state))}
+    </span>
   );
 }
 

@@ -45,7 +45,7 @@ export function SystemMembersReady({
             <span>{member.user_id}</span>
             <strong>{member.role}</strong>
             <span>
-              <HelpLabel help="Remove revokes this persisted member role for the System, so future access checks stop granting its permissions.">
+              <HelpLabel help={t("ui.members.help.remove")}>
                 {t("wf.settings.close")}
               </HelpLabel>
             </span>
@@ -64,7 +64,7 @@ export function SystemMembersReady({
       </div>
       <div className="system-member-form">
         <label>
-          <HelpLabel help="User ID identifies the person receiving access. Use the same identity value the Auth0 JWT maps into the product principal.">
+          <HelpLabel help={t("ui.members.help.userId")}>
             {t("wf.settings.environmentName")}
           </HelpLabel>
           <input
@@ -75,7 +75,7 @@ export function SystemMembersReady({
           />
         </label>
         <label>
-          <HelpLabel help="Role determines whether the member owns the System, manages runs/environments, or only views Reports. Permissions remain deny-by-default outside explicit grants.">
+          <HelpLabel help={t("ui.members.help.role")}>
             {t("wf.settings.accessPolicy")}
           </HelpLabel>
           <Select
@@ -87,7 +87,7 @@ export function SystemMembersReady({
             }}
           />
         </label>
-        <HelpLabel help="Save member persists this user's role through the System members API, affecting future manage, run, and report access.">
+        <HelpLabel help={t("ui.members.help.save")}>
           {t("wf.settings.close")}
         </HelpLabel>
         <button disabled={saving} type="button" onClick={onSave}>

@@ -37,7 +37,7 @@ export function ReportTemplateEditor({ blocks, onChange }: Props) {
   );
 
   const addBlock = (type: ReportBlockType) => {
-    onChange([...blocks, createReportBlock(type)]);
+    onChange([...blocks, createReportBlock(type, t)]);
   };
 
   const updateBlock = (id: string, patch: Partial<ReportTemplateBlock>) => {

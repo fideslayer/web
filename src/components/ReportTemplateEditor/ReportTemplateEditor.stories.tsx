@@ -5,20 +5,20 @@ import { createReportBlock, type ReportTemplateBlock } from "./reportTemplate";
 
 const defaultBlocks: ReportTemplateBlock[] = [
   {
-    ...createReportBlock("section"),
+    ...createReportBlock("section", (key) => key),
     id: "story_summary",
     title: "Validation confidence summary",
     prompt:
       "Summarize what changed, what was tested, and the human review context.",
   },
   {
-    ...createReportBlock("question"),
+    ...createReportBlock("question", (key) => key),
     id: "story_question_checkout",
     title: "Checkout works",
     prompt: "Can the reviewer trust the checkout workflow after this change?",
   },
   {
-    ...createReportBlock("evidence"),
+    ...createReportBlock("evidence", (key) => key),
     id: "story_evidence_screenshot",
     title: "Key state screenshot",
     prompt:

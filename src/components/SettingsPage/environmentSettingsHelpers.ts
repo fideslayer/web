@@ -1,7 +1,12 @@
 import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
+import type { TranslationKey } from "../../i18n";
 
 export function validateEnvironmentPromptDrafts(
   environments: EnvironmentPromptDraft[],
+  translate: (
+    key: TranslationKey,
+    variables?: Record<string, string>,
+  ) => string,
 ) {
   const errors: string[] = [];
   const seen = new Set<string>();
@@ -9,13 +14,15 @@ export function validateEnvironmentPromptDrafts(
     const systemName = environment.systemName?.trim() ?? "";
     const name = environment.name.trim();
     const prompt = environment.prompt.trim();
+    const row = String(index + 1);
     if (!systemName)
-      errors.push(`System name is required for row ${index + 1}.`);
-    if (!name)
-      errors.push(`Environment name is required for row ${index + 1}.`);
-    if (name && !prompt) errors.push(`Initial prompt is required for ${name}.`);
+      errors.push(translate("ui.env.errorSystemRequiredRow", { row }));
+    if (!name) errors.push(translate("ui.env.errorNameRequiredRow", { row }));
+    if (name && !prompt)
+      errors.push(translate("ui.env.errorPromptRequired", { name }));
     if (!name) return;
-    if (seen.has(name)) errors.push(`Environment name ${name} is duplicated.`);
+    if (seen.has(name))
+      errors.push(translate("ui.env.errorNameDuplicate", { name }));
     seen.add(name);
   });
   return errors;

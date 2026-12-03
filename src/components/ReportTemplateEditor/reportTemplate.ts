@@ -1,3 +1,5 @@
+import type { TranslationKey } from "../../i18n";
+
 export { reportBlocksFromTemplate } from "./reportTemplateParser"; // screenshot-policy: nonvisual-query-rewire
 
 export type ReportBlockType = "section" | "question" | "evidence";
@@ -12,12 +14,16 @@ export interface ReportTemplateBlock {
   required: boolean;
 }
 
-export function createReportBlock(type: ReportBlockType): ReportTemplateBlock {
+// Seeded text is translated once, when the block is created. It is then user data.
+export function createReportBlock(
+  type: ReportBlockType,
+  translate: (key: TranslationKey) => string,
+): ReportTemplateBlock {
   return {
     id: `${type}_${randomId()}`,
     type,
-    title: defaultTitle[type],
-    prompt: defaultPrompt[type],
+    title: translate(defaultTitle[type]),
+    prompt: translate(defaultPrompt[type]),
     answerType: type === "question" ? "narrative" : "boolean",
     required: type !== "section",
   };
@@ -54,7 +60,7 @@ export function normalizeReportBlocks(
     .filter((block) => block.title || block.prompt)
     .map((block) => ({
       ...block,
-      title: block.title || fallbackTitle(block),
+      title: block.title || block.prompt,
     }));
 }
 
@@ -77,10 +83,6 @@ function isEvidenceBlock(block: ReportTemplateBlock) {
   return block.type === "evidence";
 }
 
-function fallbackTitle(block: ReportTemplateBlock) {
-  return block.type === "question" ? block.prompt : defaultTitle[block.type];
-}
-
 function randomId() {
   if ("crypto" in globalThis && "randomUUID" in globalThis.crypto) {
     return globalThis.crypto.randomUUID().slice(0, 8);
@@ -88,35 +90,26 @@ function randomId() {
   return Math.random().toString(36).slice(2, 10);
 }
 
-const defaultTitle: Record<ReportBlockType, string> = {
-  section: "Validation confidence summary",
-  question: "Reviewer question",
-  evidence: "Evidence requirement",
+const defaultTitle: Record<ReportBlockType, TranslationKey> = {
+  section: "ui.reportTemplate.defaultSection",
+  question: "ui.reportTemplate.defaultQuestionTitle",
+  evidence: "ui.reportTemplate.defaultEvidenceTitle",
 };
 
-const defaultPrompt: Record<ReportBlockType, string> = {
-  section:
-    "Summarize what changed, what was tested, and the human review context.",
-  question:
-    "What should the reviewer know before trusting the validation recommendation?",
-  evidence:
-    "Attach proof from the run, such as screenshots, timelines, traces, or logs.",
+const defaultPrompt: Record<ReportBlockType, TranslationKey> = {
+  section: "ui.reportTemplate.defaultSectionInstruction",
+  question: "ui.reportTemplate.defaultQuestion",
+  evidence: "ui.reportTemplate.defaultEvidence",
 };
 
-export const blockLabels: Record<ReportBlockType, string> = {
-  section: "Section",
-  question: "Question",
-  evidence: "Evidence",
+export const titlePlaceholder: Record<ReportBlockType, TranslationKey> = {
+  section: "ui.reportTemplate.placeholderSection",
+  question: "ui.reportTemplate.placeholderQuestion",
+  evidence: "ui.reportTemplate.placeholderEvidence",
 };
 
-export const titlePlaceholder: Record<ReportBlockType, string> = {
-  section: "Section title, e.g. Validation confidence summary",
-  question: "Question title, e.g. Login works",
-  evidence: "Evidence name, e.g. Checkout screenshot",
-};
-
-export const promptPlaceholder: Record<ReportBlockType, string> = {
-  section: "Instructions for this Report section",
-  question: "Question the agent must answer with rationale and confidence",
-  evidence: "Evidence the agent must collect or link",
+export const promptPlaceholder: Record<ReportBlockType, TranslationKey> = {
+  section: "ui.reportTemplate.placeholderSectionHint",
+  question: "ui.reportTemplate.placeholderQuestionHint",
+  evidence: "ui.reportTemplate.placeholderEvidenceHint",
 };

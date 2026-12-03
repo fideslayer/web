@@ -1,5 +1,8 @@
+import type { TranslationKey } from "../../i18n";
+
 export type FlowchartValidation =
-  { valid: true; source: string } | { valid: false; message: string };
+  | { valid: true; source: string }
+  | { valid: false; messageKey: TranslationKey };
 
 const unsafeSyntax =
   /(?:%%\{|\bclick\b|\bhref\b|\bhttps?:\/\/|<\/?[a-z][^>]*>|&(?:#\d+|#x[\da-f]+|[a-z]+);)/i;
@@ -10,19 +13,13 @@ export function validateFlowchartSource(source: string): FlowchartValidation {
     .replaceAll("\r", "\n")
     .trim();
   if (!normalized) {
-    return { valid: false, message: "Add a flowchart before saving." };
+    return { valid: false, messageKey: "ui.mermaid.errorEmpty" };
   }
   if (unsafeSyntax.test(normalized)) {
-    return {
-      valid: false,
-      message: "Only safe flowchart syntax is supported.",
-    };
+    return { valid: false, messageKey: "ui.mermaid.errorUnsafe" };
   }
   if (!/^(?:flowchart|graph)\b/i.test(normalized)) {
-    return {
-      valid: false,
-      message: "Start the diagram with flowchart or graph.",
-    };
+    return { valid: false, messageKey: "ui.mermaid.errorStart" };
   }
   return { valid: true, source: normalized };
 }

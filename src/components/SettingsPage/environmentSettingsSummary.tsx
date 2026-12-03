@@ -13,7 +13,8 @@ export function EnvironmentSummary({
   const { t } = useTranslation();
   const systemCount = new Set(
     environments.map(
-      (environment) => environment.systemName?.trim() || "Primary website",
+      (environment) =>
+        environment.systemName?.trim() || t("ui.env.defaultSystemSite"),
     ),
   ).size;
   return (

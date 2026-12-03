@@ -2,7 +2,6 @@ import { useSortable } from "@dnd-kit/sortable"; // screenshot-policy: nonvisual
 import { Checkbox, Select, TextInput } from "@mantine/core";
 import { CSS } from "@dnd-kit/utilities";
 import {
-  blockLabels,
   promptPlaceholder,
   titlePlaceholder,
   type ReportTemplateBlock,
@@ -58,13 +57,13 @@ export function SortableReportBlock({ block, onRemove, onUpdate }: Properties) {
       </div>
       <TextInput
         aria-label={`${blockLabel} ${t("wf.setup.summary")}`}
-        placeholder={titlePlaceholder[block.type]}
+        placeholder={t(titlePlaceholder[block.type])}
         value={block.title}
         onChange={(event) => onUpdate({ title: event.currentTarget.value })}
       />
       <MarkdownEditor
         ariaLabel={`${blockLabel} ${t("wf.setup.mission")}`}
-        placeholder={promptPlaceholder[block.type]}
+        placeholder={t(promptPlaceholder[block.type])}
         minRows={block.type === "section" ? 2 : 3}
         value={block.prompt}
         onChange={(prompt) => onUpdate({ prompt })}

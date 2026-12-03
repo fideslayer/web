@@ -1,4 +1,5 @@
 import type { Run } from "../../api";
+import type { Locale, TranslationKey } from "../../i18n";
 
 export interface RunTiming {
   duration: string;
@@ -7,20 +8,33 @@ export interface RunTiming {
   started: string;
 }
 
-export function deriveRunTiming(run: Run): RunTiming {
+type Translate = (
+  key: TranslationKey,
+  variables?: Record<string, string>,
+) => string;
+
+export function deriveRunTiming(
+  run: Run,
+  translate: Translate,
+  locale: Locale,
+): RunTiming {
   return {
-    duration: formatDuration(run.created_at, run.finished_at),
-    finished: formatDateTime(run.finished_at),
-    reviewed: formatDateTime(run.reviewed_at),
-    started: formatDateTime(run.created_at),
+    duration: formatDuration(run.created_at, run.finished_at, translate),
+    finished: formatDateTime(run.finished_at, translate, locale),
+    reviewed: formatDateTime(run.reviewed_at, translate, locale),
+    started: formatDateTime(run.created_at, translate, locale),
   };
 }
 
-function formatDateTime(value: string | null) {
-  if (!value) return "Pending";
+function formatDateTime(
+  value: string | null,
+  translate: Translate,
+  locale: Locale,
+) {
+  if (!value) return translate("ui.report.pending");
   const date = new Date(value);
   if (isNaN(date.getTime())) return value;
-  return new Intl.DateTimeFormat(undefined, {
+  return new Intl.DateTimeFormat(locale, {
     day: "2-digit",
     hour: "2-digit",
     minute: "2-digit",
@@ -28,19 +42,33 @@ function formatDateTime(value: string | null) {
   }).format(date);
 }
 
-function formatDuration(startedAt: string, finishedAt: string | null) {
+function formatDuration(
+  startedAt: string,
+  finishedAt: string | null,
+  translate: Translate,
+) {
   const started = Date.parse(startedAt);
   const finished = finishedAt ? Date.parse(finishedAt) : Date.now();
   if (!isFinite(started) || !isFinite(finished) || finished < started)
-    return "Pending";
+    return translate("ui.report.pending");
 
   const totalSeconds = Math.max(0, Math.round((finished - started) / 1000));
   const minutes = Math.floor(totalSeconds / 60);
   const seconds = totalSeconds % 60;
-  if (minutes === 0) return `${String(seconds)}s`;
-  if (minutes < 60) return `${String(minutes)}m ${pad2(seconds)}s`;
+  if (minutes === 0)
+    return translate("ui.report.durationSeconds", {
+      seconds: String(seconds),
+    });
+  if (minutes < 60)
+    return translate("ui.report.durationMinutes", {
+      minutes: String(minutes),
+      seconds: pad2(seconds),
+    });
   const hours = Math.floor(minutes / 60);
-  return `${String(hours)}h ${pad2(minutes % 60)}m`;
+  return translate("ui.report.durationHours", {
+    hours: String(hours),
+    minutes: pad2(minutes % 60),
+  });
 }
 
 function pad2(value: number) {

@@ -21,7 +21,7 @@ describe("validateFlowchartSource", () => {
       ),
     ).toEqual({
       valid: false,
-      message: "Only safe flowchart syntax is supported.",
+      messageKey: "ui.mermaid.errorUnsafe",
     });
   });
 
@@ -30,7 +30,7 @@ describe("validateFlowchartSource", () => {
       validateFlowchartSource("sequenceDiagram\nAlice->>Bob: hello"),
     ).toEqual({
       valid: false,
-      message: "Start the diagram with flowchart or graph.",
+      messageKey: "ui.mermaid.errorStart",
     });
   });
 });

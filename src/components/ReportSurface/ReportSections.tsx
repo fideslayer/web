@@ -1,16 +1,14 @@
 import { useTranslation } from "../../i18n"; // screenshot-policy: nonvisual-query-rewire
 import type { ReportAnswerEntry } from "./reportAnswers";
+import {
+  readinessLabel,
+  readinessReason,
+  type EvidenceReadinessItem,
+} from "./reportResult";
 import { EvidenceGapCallout } from "./EvidenceGapCallout";
 import { HelpLabel, HelpTooltip } from "../HelpTooltip/HelpTooltip";
 
-export interface ReadinessEntry {
-  key: string;
-  label: string;
-  status: "ready" | "warning" | "blocked" | "missing";
-  requirement: "required" | "conditional" | "optional";
-  reason: string | null;
-  url: string | null;
-}
+export type ReadinessEntry = EvidenceReadinessItem;
 
 export function ReportAnswers({
   defaultOpen = false,
@@ -32,7 +30,7 @@ export function ReportAnswers({
           <li key={entry.key}>
             <div className="report-answer-headline">
               <strong>
-                <HelpLabel help="This answer is one reviewer-facing conclusion from the Report template. It should be supported by Evidence below, not accepted blindly.">
+                <HelpLabel help={t("ui.report.help.answer")}>
                   {entry.label}
                 </HelpLabel>
               </strong>
@@ -82,14 +80,16 @@ export function EvidenceBundleChecklist({
           {items.map((item) => (
             <li className={item.status} key={item.key}>
               <strong>
-                <HelpLabel help="Each Evidence item is proof the Report needs for review. Its status tells whether the reviewer can trust that part of the answer.">
-                  {item.label}
+                <HelpLabel help={t("ui.report.help.evidence")}>
+                  {readinessLabel(item, t)}
                 </HelpLabel>
               </strong>
               <span>
                 {item.status} · {item.requirement}
               </span>
-              {item.reason ? <small>{item.reason}</small> : null}
+              {readinessReason(item, t) ? (
+                <small>{readinessReason(item, t)}</small>
+              ) : null}
               {item.url ? (
                 <a href={item.url}>{t("ui.report.openArtifact")}</a>
               ) : null}
