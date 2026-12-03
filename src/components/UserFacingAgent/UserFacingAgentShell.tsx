@@ -1,15 +1,14 @@
-/* eslint-disable i18next/no-literal-string */
-
 import { Badge } from "@mantine/core";
 import { NewThreadButton } from "./NewThreadButton";
 import { Sparkles } from "lucide-react";
 import type { ReactNode } from "react";
+import { useTranslation } from "../../i18n";
 import { AgentSuggestedPrompts } from "./AgentSuggestedPrompts";
 import "./agent-surface.css";
 
 export function UserFacingAgentShell({
   children,
-  status = "Ready",
+  status,
   onNewThread,
   newThreadDisabled = false,
   suggestionsVisible = true,
@@ -20,6 +19,7 @@ export function UserFacingAgentShell({
   newThreadDisabled?: boolean;
   suggestionsVisible?: boolean;
 }) {
+  const { t } = useTranslation();
   return (
     <section
       className="user-facing-agent"
@@ -31,8 +31,10 @@ export function UserFacingAgentShell({
             <Sparkles size={18} strokeWidth={2.1} />
           </div>
           <div className="user-facing-agent-title">
-            <p className="user-facing-agent-kicker">Workspace copilot</p>
-            <h2 id="user-facing-agent-title">FidesLayer agent</h2>
+            <p className="user-facing-agent-kicker">
+              {t("agent.shell.kicker")}
+            </p>
+            <h2 id="user-facing-agent-title">{t("agent.shell.title")}</h2>
           </div>
         </div>
         <div className="user-facing-agent-header-actions">
@@ -43,7 +45,7 @@ export function UserFacingAgentShell({
             variant="light"
           >
             <span className="user-facing-agent-status-dot" aria-hidden="true" />
-            {status}
+            {status ?? t("agent.status.ready")}
           </Badge>
           {onNewThread ? (
             <NewThreadButton

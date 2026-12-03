@@ -9,7 +9,8 @@ import {
   selectAuthTokenError,
   selectAuthTokenReady,
 } from "../features/auth/auth-selectors";
-import { useLayoutEffect } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
+import { useTranslation } from "../i18n";
 import { setAccessTokenProvider } from "../api";
 import { setAuthServiceAccessTokenProvider } from "../generated/auth-service-client";
 import { setRegistryAccessTokenProvider } from "../generated/registry-client";
@@ -43,6 +44,12 @@ export function useApiTokenProvider(
   const dispatch = useAppDispatch();
   const error = useAppSelector(selectAuthTokenError);
   const isReady = useAppSelector(selectAuthTokenReady);
+  const { t } = useTranslation();
+  // A ref keeps a locale switch from re-running the token effect.
+  const translateReference = useRef(t);
+  useEffect(() => {
+    translateReference.current = t;
+  }, [t]);
 
   useLayoutEffect(() => {
     let cancelled = false;
@@ -78,7 +85,7 @@ export function useApiTokenProvider(
           setRegistryAccessTokenProvider(null);
           dispatch(
             authTokenAcquisitionFailed(
-              "Unable to acquire an API access token.",
+              translateReference.current("app.auth.errorApiToken"),
             ),
           );
           return;
@@ -109,7 +116,7 @@ export function useApiTokenProvider(
           authTokenAcquisitionFailed(
             error_ instanceof Error
               ? error_.message
-              : "Unable to acquire an API access token.",
+              : translateReference.current("app.auth.errorApiToken"),
           ),
         );
       }

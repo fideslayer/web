@@ -8,9 +8,18 @@ import {
   auth0RedirectUri,
 } from "./authConfig";
 import { AuthScreen } from "./AuthScreen";
-import { sendMagicLink } from "./magic-link";
+import { MagicLinkError, sendMagicLink } from "./magic-link";
+import type { TranslationKey } from "../i18n";
 
 type LoginWithRedirect = (options?: RedirectLoginOptions) => Promise<void>;
+
+function signInErrorText(
+  error: unknown,
+  t: (key: TranslationKey) => string,
+): string {
+  if (error instanceof MagicLinkError) return t(error.messageKey);
+  return error instanceof Error ? error.message : t("app.auth.error.title");
+}
 
 export function UniversalEmailSignIn({
   loginWithRedirect,
@@ -33,9 +42,7 @@ export function UniversalEmailSignIn({
       await sendMagicLink(email.trim(), returnTo, loginWithRedirect);
       setStatus(t("app.auth.magicLink.sent"));
     } catch (error) {
-      setStatus(
-        error instanceof Error ? error.message : t("app.auth.error.title"),
-      );
+      setStatus(signInErrorText(error, t));
     } finally {
       setIsSubmitting(false);
     }
