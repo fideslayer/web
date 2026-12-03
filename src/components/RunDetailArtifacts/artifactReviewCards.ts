@@ -1,5 +1,8 @@
 import type { ArtifactReference } from "../../apiTypes";
 import type { RuntimeArtifact } from "./RunDetailArtifacts";
+import type { useTranslation } from "../../i18n";
+
+type Translator = ReturnType<typeof useTranslation>["t"];
 
 export interface ReviewArtifactCard {
   actions: { href: string; label: string }[];
@@ -15,11 +18,13 @@ export function reviewArtifactCards({
   missingPlaywrightTraceReason,
   playwrightTrace,
   screenshots,
+  t,
 }: {
   manifest: ArtifactReference[];
   missingPlaywrightTraceReason?: string | null;
   playwrightTrace: RuntimeArtifact | undefined;
   screenshots: RuntimeArtifact[];
+  t: Translator;
 }): ReviewArtifactCard[] {
   const traceReference =
     manifest.find((item) => item.kind === "playwright-trace") ?? null;
@@ -29,19 +34,22 @@ export function reviewArtifactCards({
     traceCard({
       missingPlaywrightTraceReason,
       playwrightTrace,
+      t,
       traceReference,
     }),
-    screenshotCard({ screenshotReference, screenshots }),
+    screenshotCard({ screenshotReference, screenshots, t }),
   ].filter((card): card is ReviewArtifactCard => card !== null);
 }
 
 function traceCard({
   missingPlaywrightTraceReason,
   playwrightTrace,
+  t,
   traceReference,
 }: {
   missingPlaywrightTraceReason?: string | null;
   playwrightTrace: RuntimeArtifact | undefined;
+  t: Translator;
   traceReference: ArtifactReference | null;
 }): ReviewArtifactCard | null {
   if (!playwrightTrace && !traceReference && !missingPlaywrightTraceReason)
@@ -52,13 +60,16 @@ function traceCard({
       ? [
           {
             href: playwrightViewerHref(playwrightTrace.url),
-            label: "Open trace viewer",
+            label: t("ui.artifacts.openTraceViewer"),
           },
-          { href: artifactHref(playwrightTrace.url), label: "Download zip" },
+          {
+            href: artifactHref(playwrightTrace.url),
+            label: t("ui.artifacts.downloadZip"),
+          },
         ]
       : [],
     key: traceReference?.artifact_id ?? "playwright-trace",
-    label: traceReference?.label ?? "Playwright trace",
+    label: traceReference?.label ?? t("ui.artifacts.playwrightTrace"),
     reason: traceReference?.reason ?? missingPlaywrightTraceReason ?? null,
     requirement: traceReference?.requirement ?? "required",
     status: playwrightTrace ? "ready" : (traceReference?.status ?? "missing"),
@@ -68,9 +79,11 @@ function traceCard({
 function screenshotCard({
   screenshotReference,
   screenshots,
+  t,
 }: {
   screenshotReference: ArtifactReference | null;
   screenshots: RuntimeArtifact[];
+  t: Translator;
 }): ReviewArtifactCard | null {
   if (screenshots.length === 0 && !screenshotReference) return null;
 
@@ -81,16 +94,16 @@ function screenshotCard({
             href: artifactHref(screenshots[0].url),
             label:
               screenshots.length > 1
-                ? "Open first screenshot"
-                : "Open screenshot",
+                ? t("ui.artifacts.openFirstScreenshot")
+                : t("ui.artifacts.openScreenshot"),
           },
         ]
       : [],
     key: screenshotReference?.artifact_id ?? "screenshots",
     label:
       screenshots.length > 1
-        ? `Screenshots · ${String(screenshots.length)}`
-        : (screenshotReference?.label ?? "Screenshot"),
+        ? t("ui.artifacts.screenshots", { count: String(screenshots.length) })
+        : (screenshotReference?.label ?? t("ui.artifacts.screenshot")),
     reason: screenshotReference?.reason ?? null,
     requirement: screenshotReference?.requirement ?? "required",
     status:

@@ -3,6 +3,7 @@ import { useWorkspaceContext } from "../../auth/workspace-context";
 import { api } from "../../api";
 import { workspaceApi } from "../../apiWorkspace";
 import { registryClient } from "../../generated/registry-client";
+import { useTranslation } from "../../i18n";
 import { isRecord } from "../../type-guards";
 
 const queryKeys = {
@@ -42,6 +43,7 @@ export function useRenameSystemMutation() {
 
 export function useDeleteSystemMutation() {
   const queryClient = useQueryClient();
+  const { t } = useTranslation();
   return useMutation({
     mutationFn: async (systemId: string) => {
       const { response } = await registryClient.DELETE(
@@ -50,7 +52,9 @@ export function useDeleteSystemMutation() {
       );
       if (!response.ok)
         throw new Error(
-          `Registry returned HTTP ${String(response.status)} while deleting the System.`,
+          t("ui.errors.registryDeleteSystem", {
+            status: String(response.status),
+          }),
         );
     },
     onSuccess: (_, systemId) => {
@@ -72,6 +76,7 @@ export interface SystemCreateResult {
 
 export function useCreateSystemMutation() {
   const queryClient = useQueryClient();
+  const { t } = useTranslation();
   return useMutation({
     mutationFn: async ({ name, workspaceId }: SystemCreateInput) => {
       const canonicalDisplayName = name.trim().toLowerCase();
@@ -86,7 +91,9 @@ export function useCreateSystemMutation() {
       });
       if (!response.ok) {
         throw new Error(
-          `Registry returned HTTP ${String(response.status)} while creating the System.`,
+          t("ui.errors.registryCreateSystem", {
+            status: String(response.status),
+          }),
         );
       }
       const responseData: unknown = data;
@@ -95,7 +102,7 @@ export function useCreateSystemMutation() {
         typeof responseData.id !== "string" ||
         typeof responseData.name !== "string"
       ) {
-        throw new Error("Registry returned an invalid persisted System.");
+        throw new Error(t("ui.errors.registryInvalidSystem"));
       }
       return { alreadyExisted: false, systemId: responseData.id };
     },

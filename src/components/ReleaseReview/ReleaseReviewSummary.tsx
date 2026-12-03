@@ -2,8 +2,14 @@ import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 import { useTranslation } from "../../i18n";
 import {
   artifactCount,
+  artifactCountForms,
+  blockingIssueForms,
   type CoverageRow,
-  reportReason,
+  pluralKey,
+  reportStateKeys,
+  type ReportState,
+  questionCardForms,
+  summaryLineForms,
 } from "./release-review-data";
 
 type ReleaseReviewSummaryProperties = {
@@ -11,7 +17,7 @@ type ReleaseReviewSummaryProperties = {
   confidence: number;
   passed: number;
   questions: number;
-  reportState: string;
+  reportState: ReportState;
   rows: CoverageRow[];
 };
 
@@ -23,7 +29,20 @@ export function ReleaseReviewSummary({
   reportState,
   rows,
 }: ReleaseReviewSummaryProperties) {
-  const { t } = useTranslation();
+  const { locale, t } = useTranslation();
+  const total = rows.length;
+  const reason =
+    reportState === "REPORT READY"
+      ? t("ui.release.evidenceReady")
+      : reportState === "BLOCKERS FOUND"
+        ? t(pluralKey(locale, blockers, blockingIssueForms), {
+            count: String(blockers),
+          })
+        : t(pluralKey(locale, questions, summaryLineForms), {
+            count: String(questions),
+            passed: String(passed),
+            total: String(total),
+          });
   return (
     <div className="release-grid">
       <section className="decision-card">
@@ -32,7 +51,7 @@ export function ReleaseReviewSummary({
             {t("wf.setup.summary")}
           </HelpLabel>
         </p>
-        <h2>{reportState}</h2>
+        <h2>{t(reportStateKeys[reportState])}</h2>
         <div
           aria-label={`${t("ui.report.confidence")} ${confidence}%`}
           aria-valuemax={100}
@@ -43,30 +62,35 @@ export function ReleaseReviewSummary({
         >
           <span style={{ width: `${confidence}%` }} />
         </div>
-        <p>
-          {reportReason(reportState, passed, rows.length, blockers, questions)}
-        </p>
+        <p>{reason}</p>
       </section>
       <section className="release-summary-card">
         <SummaryMetric
           help={t("ui.report.evidenceDetails")}
           label={t("wf.setup.flows")}
-          value={`${passed}/${rows.length || 0} passed`}
+          value={t("ui.release.passedRatio", {
+            passed: String(passed),
+            total: String(total),
+          })}
         />
         <SummaryMetric
           help={t("ui.report.headlineBlocked")}
           label={t("wf.detail.reason")}
-          value={`${blockers} blocking`}
+          value={t("ui.release.blockingCount", { count: String(blockers) })}
         />
         <SummaryMetric
           help={t("ui.report.headlineIncomplete")}
           label={t("wf.setup.report")}
-          value={`${questions} question cards`}
+          value={t(pluralKey(locale, questions, questionCardForms), {
+            count: String(questions),
+          })}
         />
         <SummaryMetric
           help={t("ui.report.requiredEvidence")}
           label={t("wf.detail.agentReport")}
-          value={`${artifactCount(rows)} artifacts`}
+          value={t(pluralKey(locale, artifactCount(rows), artifactCountForms), {
+            count: String(artifactCount(rows)),
+          })}
         />
       </section>
     </div>

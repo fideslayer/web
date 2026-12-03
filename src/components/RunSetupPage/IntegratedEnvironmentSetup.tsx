@@ -30,7 +30,7 @@ export function IntegratedEnvironmentSetup({ state, onChange }: Props) {
     <section className="setup-card">
       <p className="eyebrow">2. {t("wf.setup.system")}</p>
       <h2>
-        <HelpLabel help="A Flow belongs to a System. The run resolves that System's managed default environment internally, so Flow authors never choose an environment.">
+        <HelpLabel help={t("ui.setup.help.system")}>
           {t("wf.setup.chooseSystem")}
         </HelpLabel>
       </h2>
@@ -51,7 +51,7 @@ export function IntegratedEnvironmentSetup({ state, onChange }: Props) {
             label={selectedSystem}
             rightSection={
               <Badge color="fidesBlue" size="sm" variant="light">
-                Selected
+                {t("app.dashboard.workspaceSystems.selectedBadge")}
               </Badge>
             }
             variant="light"

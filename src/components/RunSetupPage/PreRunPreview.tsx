@@ -37,7 +37,7 @@ export function PreRunPreview({
             {t("wf.setup.review")} · {t("wf.setup.report")}
           </p>
           <h2>
-            <HelpLabel help="The receipt is the final human check before runtime starts. It shows the System, Flow bundle, Report questions, and Evidence expectations that will shape the Validation output.">
+            <HelpLabel help={t("ui.setup.help.receipt")}>
               {t("wf.setup.ready")}
             </HelpLabel>
           </h2>

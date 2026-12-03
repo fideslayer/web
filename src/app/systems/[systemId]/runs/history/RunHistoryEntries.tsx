@@ -22,7 +22,7 @@ export function RunHistoryEntries({
   workspaceId,
   workspaceName,
 }: RunHistoryEntriesProps) {
-  const { t } = useTranslation();
+  const { locale, t } = useTranslation();
 
   return runs.map((run) => (
     <Paper
@@ -38,7 +38,7 @@ export function RunHistoryEntries({
           {flows.find((flow) => flow.id === run.flow_id)?.name ?? run.flow_id}
         </Title>
         <Text className="muted" size="sm">
-          {new Date(run.created_at).toLocaleString()}
+          {new Date(run.created_at).toLocaleString(locale)}
         </Text>
         <Text className="muted" size="sm">
           {t("ui.system.filterEnvironment")}:{" "}

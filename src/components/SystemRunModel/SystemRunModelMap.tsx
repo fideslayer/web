@@ -15,17 +15,20 @@ export function SystemRunModelMap() {
         <p className="muted">{t("ui.model.description")}</p>
       </div>
       <div className="system-run-model-grid" aria-label={t("ui.model.paths")}>
-        <ModelNode label="System" path={APP_PATHS.system("product-web-app")} />
         <ModelNode
-          label="Flows"
+          label={t("wf.setup.system")}
+          path={APP_PATHS.system("product-web-app")}
+        />
+        <ModelNode
+          label={t("wf.setup.flows")}
           path={APP_PATHS.systemFlows("product-web-app")}
         />
         <ModelNode
-          label="Environments"
+          label={t("ui.env.environments")}
           path={APP_PATHS.systemEnvironments("product-web-app")}
         />
         <ModelNode
-          label="Runs"
+          label={t("ui.runs.title")}
           path={APP_PATHS.systemRun("product-web-app", "run_123")}
         />
       </div>

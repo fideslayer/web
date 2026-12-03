@@ -71,7 +71,7 @@ export function RunSetupPage({
     setError(null);
     try {
       const validation = validateRunSetup(state);
-      if (validation) throw new Error(validation);
+      if (validation) throw new Error(t(validation));
       // screenshot-policy: nonvisual-navigation-rewire (Registry contract only)
       const runs = await Promise.all(
         state.selectedExistingFlowIds.map((flowId) => {

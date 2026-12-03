@@ -6,8 +6,10 @@ import { ReleaseRunProgress } from "./ReleaseRunProgress";
 import { ReleaseSynthesisCard } from "./ReleaseSynthesisCard";
 import {
   averageConfidence,
+  type ReportState,
   questionCards,
   releaseReportState,
+  reportStateKeys,
   toCoverageRow,
   validationTitle,
 } from "./release-review-data";
@@ -64,7 +66,7 @@ export function ReleaseReview({
   );
 }
 
-function ReleaseHero({ reportState }: { reportState: string }) {
+function ReleaseHero({ reportState }: { reportState: ReportState }) {
   const { t } = useTranslation();
   return (
     <header className="release-hero">
@@ -80,7 +82,7 @@ function ReleaseHero({ reportState }: { reportState: string }) {
       <span
         className={`release-verdict ${reportState.toLowerCase().replaceAll(" ", "-")}`}
       >
-        {reportState}
+        {t(reportStateKeys[reportState])}
       </span>
     </header>
   );

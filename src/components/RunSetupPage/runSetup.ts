@@ -2,10 +2,12 @@ import type { EnvironmentPromptDraft } from "./runEnvironment";
 import type { ReportTemplateBlock } from "../ReportTemplateEditor/reportTemplate";
 import {
   environmentPreview,
+  type EnvironmentPreview,
   selectedEnvironment,
   systemName,
 } from "./runEnvironment";
 import { defaultEnvironmentPrompts } from "./environmentPreferences";
+import type { TranslationKey } from "../../i18n";
 
 type ChangeKind =
   "pull_request" | "branch" | "release_candidate" | "manual_check";
@@ -28,7 +30,7 @@ export interface RunSetupState {
 
 export interface RunPreview {
   change: string;
-  environment: string;
+  environment: EnvironmentPreview | null;
   environmentPrompt: string;
   mission: string;
   agentCount: number | null;
@@ -63,15 +65,13 @@ export function createInitialRunSetup(): RunSetupState {
   };
 }
 
-export function validateRunSetup(state: RunSetupState): string | null {
-  if (!selectedEnvironment(state))
-    return "Pick an environment with an initial prompt.";
+export function validateRunSetup(state: RunSetupState): TranslationKey | null {
+  if (!selectedEnvironment(state)) return "wf.setup.errorPickEnvironment";
   if (!selectedEnvironment(state)?.prompt.trim())
-    return "Environment initial prompt is required.";
+    return "wf.setup.errorPromptRequired";
   if (state.selectedExistingFlowIds.length === 0)
-    return "Select at least one saved Flow.";
-  if (state.selectedReportIds.length === 0)
-    return "Select at least one workspace Report.";
+    return "wf.setup.errorSelectFlow";
+  if (state.selectedReportIds.length === 0) return "wf.setup.errorSelectReport";
   return null;
 }
 

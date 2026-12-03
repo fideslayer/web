@@ -10,28 +10,33 @@ interface Props {
 
 export function RunReceiptDetails({ flowCount, preview, reportCount }: Props) {
   const { t } = useTranslation();
+  const environment = preview.environment;
   return (
     <dl className="preview-grid compact">
       <dt>
-        <HelpLabel help="The selected Environment adds a saved access instruction to this Run.">
+        <HelpLabel help={t("ui.setup.help.environment")}>
           {t("wf.setup.chooseEnvironment")}
         </HelpLabel>
       </dt>
-      <dd>{preview.environment}</dd>
+      <dd>
+        {environment
+          ? `${environment.system} · ${environment.name ?? t("wf.setup.unnamedEnvironment")}`
+          : t("wf.setup.missingEnvironment")}
+      </dd>
       <dt>
-        <HelpLabel help="This saved prompt tells the agent how to access the selected environment.">
+        <HelpLabel help={t("ui.setup.help.initialPrompt")}>
           {t("wf.settings.initialPrompt")}
         </HelpLabel>
       </dt>
       <dd>{preview.environmentPrompt}</dd>
       <dt>
-        <HelpLabel help="Each selected saved Flow becomes one backend-started Run. The grouped result becomes one reviewable Validation receipt.">
+        <HelpLabel help={t("ui.setup.help.flows")}>
           {t("wf.setup.flows")}
         </HelpLabel>
       </dt>
       <dd>{flowCount}</dd>
       <dt>
-        <HelpLabel help="Selected workspace Reports define the reusable questions and evidence requirements for this Validation.">
+        <HelpLabel help={t("ui.setup.help.report")}>
           {t("wf.setup.report")}
         </HelpLabel>
       </dt>
