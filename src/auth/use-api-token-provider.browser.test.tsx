@@ -2,6 +2,7 @@ import { createRoot } from "react-dom/client";
 import { Provider } from "react-redux";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { store } from "../app/store";
+import { I18nProvider } from "../i18n";
 import { useApiTokenProvider } from "./use-api-token-provider";
 import {
   attributeClientAuthEvent,
@@ -29,7 +30,9 @@ function render(identity: string) {
   claimsGetter.mockResolvedValue({ sub: identity });
   root.render(
     <Provider store={store}>
-      <Probe identity={identity} />
+      <I18nProvider initialLocale="en">
+        <Probe identity={identity} />
+      </I18nProvider>
     </Provider>,
   );
 }

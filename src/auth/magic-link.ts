@@ -1,5 +1,6 @@
 import type { RedirectLoginOptions } from "@auth0/auth0-react";
 import { z } from "zod";
+import type { TranslationKey } from "../i18n";
 import {
   auth0AuthorizationScope,
   auth0Config,
@@ -8,6 +9,14 @@ import {
 import { isAuthCallbackPath } from "./callback/auth-callback-path";
 
 type LoginWithRedirect = (options?: RedirectLoginOptions) => Promise<void>;
+
+// The UI translates these by key. Auth0 and server messages stay as they arrive.
+export class MagicLinkError extends Error {
+  constructor(readonly messageKey: TranslationKey) {
+    super(messageKey);
+    this.name = "MagicLinkError";
+  }
+}
 
 const SAVED_TX_KEY = "fideslayer.magicLink.transaction";
 const AUTHORIZE_PARAM_KEYS = [
@@ -45,7 +54,7 @@ export async function sendMagicLink(
   loginWithRedirect: LoginWithRedirect,
   fetchImpl: typeof fetch = fetch,
 ) {
-  if (!auth0Config) throw new Error("Auth0 is not configured.");
+  if (!auth0Config) throw new MagicLinkError("app.auth.errorNotConfigured");
   const authorizeUrls: URL[] = [];
   await loginWithRedirect({
     appState: { returnTo },
@@ -60,7 +69,9 @@ export async function sendMagicLink(
     },
   });
   const authorizeUrl = authorizeUrls.at(0);
-  if (!authorizeUrl) throw new Error("Auth0 did not build a sign-in request.");
+  if (!authorizeUrl) {
+    throw new MagicLinkError("app.auth.errorNoSignInRequest");
+  }
 
   const authParams: Record<string, string> = {};
   for (const key of AUTHORIZE_PARAM_KEYS) {

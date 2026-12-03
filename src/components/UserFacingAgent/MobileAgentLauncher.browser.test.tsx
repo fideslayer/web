@@ -2,6 +2,7 @@ import { MantineProvider } from "@mantine/core";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, test, vi } from "vitest";
 import { page } from "vitest/browser";
+import { I18nProvider } from "../../i18n";
 import { MobileAgentLauncher } from "./MobileAgentLauncher";
 
 let root: ReturnType<typeof createRoot> | undefined;
@@ -21,7 +22,9 @@ function renderLauncher(onOpen: () => void) {
   root = createRoot(container);
   root.render(
     <MantineProvider>
-      <MobileAgentLauncher onOpen={onOpen} />
+      <I18nProvider initialLocale="en">
+        <MobileAgentLauncher onOpen={onOpen} />
+      </I18nProvider>
     </MantineProvider>,
   );
 }
