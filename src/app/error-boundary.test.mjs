@@ -25,8 +25,18 @@ test("the root app is protected by a recoverable error boundary", async () => {
   );
   assert.match(
     boundary,
-    /fallbackRender=\{ErrorFallback\}/,
-    "the library boundary should render the product fallback",
+    /FallbackComponent=\{ErrorFallback\}/,
+    "the library boundary should render the product fallback as a component",
+  );
+  assert.match(
+    boundary,
+    /function OfflineFallback\(/,
+    "the boundary should offer an offline fallback when no locale loads",
+  );
+  assert.match(
+    boundary,
+    /const OFFLINE_FALLBACK = \{[^}]*reload: "Reload app"/,
+    "the offline fallback should carry its English reload label",
   );
   assert.match(
     boundary,
@@ -40,7 +50,7 @@ test("the root app is protected by a recoverable error boundary", async () => {
   );
   assert.match(
     boundary,
-    /Reload app/,
+    /ReloadButton/,
     "the fallback should offer a full-page recovery action",
   );
 });
