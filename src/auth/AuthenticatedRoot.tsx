@@ -4,6 +4,7 @@ import { useTranslation } from "../i18n";
 import { SecondaryCallbackRecovery } from "./SecondaryCallbackRecovery";
 import { AuthScreen } from "./AuthScreen";
 import { restoreAuthRedirectPath } from "./auth-redirect";
+import { restoreMagicLinkTransaction } from "./magic-link";
 import {
   auth0Config,
   authorizationParams,
@@ -25,6 +26,8 @@ export function AuthenticatedRoot({
   if (!auth0Config || !authorizationParams) {
     return <MissingAuth0Config />;
   }
+  // Before Auth0Provider mounts, so the SDK finds the transaction for a magic-link callback.
+  restoreMagicLinkTransaction(auth0Config.clientId);
 
   return (
     <Auth0Provider
