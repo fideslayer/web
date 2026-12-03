@@ -9,17 +9,15 @@ import {
   useState,
 } from "react";
 import type { ReactNode } from "react";
-import { LOCAL_STORAGE_KEYS } from "../localStorageKeys";
 import {
-  LOCALES,
   getLoadedMessages,
-  isLocale,
   loadMessages,
   localeDirection,
   type Locale,
   type Messages,
   type TranslationKey,
 } from "./locales";
+import { persistLocale, readLocale } from "./locale-storage";
 
 export type { Locale, TranslationKey } from "./locales";
 
@@ -54,9 +52,29 @@ export function I18nProvider({
   useEffect(() => {
     if (messages) return;
     let cancelled = false;
-    void loadMessages(locale).then((loaded) => {
-      if (!cancelled) setMessages(loaded);
-    });
+    void loadMessages(locale).then(
+      (loaded) => {
+        if (!cancelled) setMessages(loaded);
+      },
+      (error: unknown) => {
+        if (cancelled) return;
+        if (locale === "en") {
+          reportLoadFailure(locale, error);
+          return;
+        }
+        // Falls back to English when the chunk for the stored locale fails.
+        void loadMessages("en").then(
+          (fallback) => {
+            if (cancelled) return;
+            setLocaleState("en");
+            setMessages(fallback);
+          },
+          (fallbackError: unknown) => {
+            if (!cancelled) reportLoadFailure("en", fallbackError);
+          },
+        );
+      },
+    );
     return () => {
       cancelled = true;
     };
@@ -66,12 +84,19 @@ export function I18nProvider({
   const setLocale = useCallback((nextLocale: Locale) => {
     requestedLocale.current = nextLocale;
     setPendingLocale(nextLocale);
-    void loadMessages(nextLocale).then((loaded) => {
-      if (requestedLocale.current !== nextLocale) return;
-      setLocaleState(nextLocale);
-      setMessages(loaded);
-      setPendingLocale(null);
-    });
+    void loadMessages(nextLocale).then(
+      (loaded) => {
+        if (requestedLocale.current !== nextLocale) return;
+        setLocaleState(nextLocale);
+        setMessages(loaded);
+        setPendingLocale(null);
+      },
+      (error: unknown) => {
+        if (requestedLocale.current !== nextLocale) return;
+        setPendingLocale(null);
+        reportLoadFailure(nextLocale, error);
+      },
+    );
   }, []);
 
   useEffect(() => {
@@ -110,28 +135,6 @@ function formatTranslation(template: string, variables: TranslationVariables) {
   );
 }
 
-function readLocale(): Locale {
-  if (!isBrowser()) return "en";
-
-  const stored = window.localStorage.getItem(LOCAL_STORAGE_KEYS.language);
-  if (isLocale(stored)) return stored;
-
-  for (const tag of window.navigator.languages) {
-    const match = LOCALES.find((entry) =>
-      tag.toLowerCase().startsWith(entry.code),
-    );
-    if (match) return match.code;
-  }
-  return "en";
-}
-
-function persistLocale(locale: Locale) {
-  if (!isBrowser()) return;
-  window.localStorage.setItem(LOCAL_STORAGE_KEYS.language, locale);
-}
-
-function isBrowser() {
-  return (
-    typeof window !== "undefined" && typeof window.localStorage !== "undefined"
-  );
+function reportLoadFailure(locale: Locale, error: unknown) {
+  console.error(`Failed to load the ${locale} translations.`, error);
 }
