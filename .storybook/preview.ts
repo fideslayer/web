@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createElement } from "react";
 import { FidesThemeProvider } from "../src/ui/FidesThemeProvider";
 import { I18nProvider } from "../src/i18n";
+import { LOCALES, loadMessages } from "../src/i18n/locales";
 import "@mantine/core/styles.css";
 import "../design-system/build/css/themes.css";
 import "../src/theme.css";
@@ -28,6 +29,13 @@ const preview: Preview = {
           ),
         ),
       ),
+  ],
+  // Preloads every locale so stories and play functions see rendered copy.
+  loaders: [
+    async () => {
+      await Promise.all(LOCALES.map((entry) => loadMessages(entry.code)));
+      return {};
+    },
   ],
   parameters: {
     controls: {
