@@ -1,13 +1,18 @@
 import type { Evidence } from "../../api";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 import { useTranslation } from "../../i18n";
+import {
+  missingOptionalForms,
+  missingRequiredForms,
+  pluralKey,
+} from "../ReleaseReview/release-review-plurals";
 
 export function EvidenceCaptureSummary({
   summary,
 }: {
   summary: Evidence["artifact_summary"];
 }) {
-  const { t } = useTranslation();
+  const { locale, t } = useTranslation();
   if (summary.length === 0) return null;
 
   const missingRequiredCount = summary.filter(
@@ -32,8 +37,26 @@ export function EvidenceCaptureSummary({
         }
       >
         {missingRequiredCount > 0
-          ? `${missingRequiredCount} ${t("ui.report.evidenceDetails")} ${t("wf.setup.change")}`
-          : `${t("wf.setup.ready")}${missingOptionalCount > 0 ? `; ${String(missingOptionalCount)} ${t("ui.report.evidenceDetails")} ${t("wf.setup.change")}.` : "."}`}
+          ? t(pluralKey(locale, missingRequiredCount, missingRequiredForms), {
+              count: String(missingRequiredCount),
+            })
+          : [
+              t("ui.capture.ready"),
+              missingOptionalCount > 0
+                ? t(
+                    pluralKey(
+                      locale,
+                      missingOptionalCount,
+                      missingOptionalForms,
+                    ),
+                    {
+                      count: String(missingOptionalCount),
+                    },
+                  )
+                : "",
+            ]
+              .filter(Boolean)
+              .join(" ")}
       </p>
       <ul className="capture-list">
         {summary.map((item) => (

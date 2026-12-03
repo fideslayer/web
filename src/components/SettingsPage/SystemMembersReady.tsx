@@ -68,7 +68,7 @@ export function SystemMembersReady({
             {t("wf.settings.environmentName")}
           </HelpLabel>
           <input
-            aria-label={`${systemId} member user id`}
+            aria-label={t("ui.members.userIdAria", { system: systemId })}
             placeholder={t("wf.settings.environmentName")}
             value={userId}
             onChange={(event) => onUserIdChange(event.target.value)}

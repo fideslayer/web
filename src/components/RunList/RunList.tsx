@@ -1,7 +1,7 @@
 import Link from "next/link"; // screenshot-policy: nonvisual-navigation-rewire — native Next navigation; rendered content unchanged.
 import type { Flow, Run } from "../../api";
 import { useTranslation } from "../../i18n";
-import { runStatusLabel } from "../../runStatus";
+import { runStatusKeys } from "../../runStatus";
 
 export function RunList({
   flows,
@@ -20,7 +20,7 @@ export function RunList({
   onShowArchivedChange: (showArchived: boolean) => void;
   onStart: (flowId: string) => void;
 }) {
-  const { t } = useTranslation();
+  const { locale, t } = useTranslation();
   const flowName = (id: string) =>
     flows.find((f) => f.id === id)?.name ?? id.slice(0, 8);
   const archivedCount = runs.filter((run) => run.archived_at).length;
@@ -66,12 +66,17 @@ export function RunList({
           }}
         >
           <span className={`status ${run.status}`}>
-            {runStatusLabel[run.status]}
+            {t(runStatusKeys[run.status])}
           </span>
           <span className="run-name">{flowName(run.flow_id)}</span>
           {typeof run.agent_result === "number" && (
             <span className="decision agent-score">
-              {t("ui.runs.agent", { score: run.agent_result.toFixed(2) })}
+              {t("ui.runs.agent", {
+                score: run.agent_result.toLocaleString(locale, {
+                  maximumFractionDigits: 2,
+                  minimumFractionDigits: 2,
+                }),
+              })}
             </span>
           )}
           {run.review_decision && (

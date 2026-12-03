@@ -73,7 +73,7 @@ function EffectiveCapabilities({
 }: {
   profile: TokenAttributeProfile;
 }) {
-  const { t } = useTranslation();
+  const { locale, t } = useTranslation();
   return (
     <div className="settings-card">
       <div>
@@ -86,7 +86,7 @@ function EffectiveCapabilities({
       {profile.updated_at ? (
         <p className="muted">
           {t("ui.tokenAccess.updatedAt", {
-            updatedAt: new Intl.DateTimeFormat(undefined, {
+            updatedAt: new Intl.DateTimeFormat(locale, {
               dateStyle: "medium",
               timeStyle: "short",
             }).format(new Date(profile.updated_at)),

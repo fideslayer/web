@@ -13,7 +13,7 @@ type SystemReportVersionStatusProps = {
 export function SystemReportVersionStatus({
   reportId,
 }: SystemReportVersionStatusProps) {
-  const { t } = useTranslation();
+  const { locale, t } = useTranslation();
   const versionsQuery = useReportVersionsQuery(reportId);
 
   if (versionsQuery.isPending)
@@ -61,7 +61,10 @@ export function SystemReportVersionStatus({
       })}
       {" · "}
       {t("ui.workspaceReports.versionCreatedAt", {
-        createdAt: formatReportVersionTimestamp(latestVersion.created_at),
+        createdAt: formatReportVersionTimestamp(
+          latestVersion.created_at,
+          locale,
+        ),
       })}
     </Text>
   );

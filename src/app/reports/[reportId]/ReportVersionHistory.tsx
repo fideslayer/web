@@ -27,7 +27,7 @@ export function ReportVersionHistory({
   onRetry,
   versions,
 }: ReportVersionHistoryProps) {
-  const { t } = useTranslation();
+  const { locale, t } = useTranslation();
 
   return (
     <section aria-labelledby="report-version-history-title">
@@ -79,6 +79,7 @@ export function ReportVersionHistory({
                     {t("ui.workspaceReports.versionCreatedAt", {
                       createdAt: formatReportVersionTimestamp(
                         version.created_at,
+                        locale,
                       ),
                     })}
                   </time>

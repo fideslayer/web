@@ -4,7 +4,7 @@ import {
   createRuntimeFixture,
   renderAgent,
 } from "./new-thread.browser-test-fixture";
-import { activeSystemsPrompt } from "./suggested-prompts/active-systems";
+const activeSystemsPrompt = "Where are my active Systems?";
 
 const newThread = () =>
   page.getByRole("button", { name: "New thread", exact: true });

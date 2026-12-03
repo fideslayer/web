@@ -63,7 +63,9 @@ export function LangSmithSection({
           : t("ui.report.headlineBlocked")}
         {"\n"}
         {t("ui.report.runContext")}: {langsmith.project}
-        {langsmith.endpoint ? `\nendpoint: ${langsmith.endpoint}` : ""}
+        {langsmith.endpoint
+          ? `\n${t("ui.report.endpoint")}: ${langsmith.endpoint}`
+          : ""}
         {langsmithTraceHref ? (
           <>
             {"\n"}

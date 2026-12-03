@@ -5,7 +5,7 @@ import {
   useRunEvidenceQuery,
 } from "../../app/queries/runDetails";
 import { LOCAL_STORAGE_KEYS } from "../../localStorageKeys";
-import { runStatusLabel } from "../../runStatus";
+import { runStatusKeys } from "../../runStatus";
 import { HelpLabel, HelpTooltip } from "../HelpTooltip/HelpTooltip";
 import { DeleteRunButton, ExecutionActions, StopRunButton } from "../RunDetailActions";
 import { isLangSmithTraceUrl, playwrightViewerHref, RunArtifacts } from "../RunDetailArtifacts";
@@ -77,7 +77,7 @@ export function RunDetail({
   return (
     <div className="detail">
       <header>
-        <span className={`status big ${run.status}`}>{runStatusLabel[run.status]}</span>
+        <span className={`status big ${run.status}`}>{t(runStatusKeys[run.status])}</span>
         {run.confidence != null && (
           <span className="confidence">
             <HelpLabel help={t("ui.report.confidence")}>{t("ui.report.confidence")}</HelpLabel>{" "}

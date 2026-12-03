@@ -53,3 +53,15 @@ export function pluralKey(
   if (category === "two") return forms.two;
   return forms.other;
 }
+
+export const missingRequiredForms: PluralForms = {
+  one: "ui.capture.missingRequired.one",
+  other: "ui.capture.missingRequired.other",
+  two: "ui.capture.missingRequired.two",
+};
+
+export const missingOptionalForms: PluralForms = {
+  one: "ui.capture.missingOptional.one",
+  other: "ui.capture.missingOptional.other",
+  two: "ui.capture.missingOptional.two",
+};

@@ -2,7 +2,7 @@ import { Anchor, Paper, Stack, Text, Title } from "@mantine/core";
 import Link from "next/link";
 import type { Flow, Run } from "../../../../../api";
 import { useTranslation } from "../../../../../i18n";
-import { runStatusLabel } from "../../../../../runStatus";
+import { runStatusKeys } from "../../../../../runStatus";
 import { systemRunDetailPath } from "../runNavigation";
 
 type RunHistoryEntriesProps = {
@@ -65,7 +65,7 @@ export function RunHistoryEntries({
           )}
           w="fit-content"
         >
-          {runStatusLabel[run.status]}
+          {t(runStatusKeys[run.status])}
         </Anchor>
       </Stack>
     </Paper>

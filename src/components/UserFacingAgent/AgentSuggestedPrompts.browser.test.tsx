@@ -4,7 +4,7 @@ import { afterEach, expect, test, vi } from "vitest";
 import { page } from "vitest/browser";
 import { I18nProvider } from "../../i18n";
 import { AgentSuggestedPrompts } from "./AgentSuggestedPrompts";
-import { activeSystemsPrompt } from "./suggested-prompts/active-systems";
+const activeSystemsPrompt = "Where are my active Systems?";
 
 let root: ReturnType<typeof createRoot> | undefined;
 let container: HTMLDivElement | undefined;

@@ -1,7 +1,7 @@
 import { Button, Group, Loader, Stack, Text } from "@mantine/core";
 import Link from "next/link";
 import { useTranslation } from "../../../i18n";
-import { runStatusLabel } from "../../../runStatus";
+import { runStatusKeys } from "../../../runStatus";
 import { useFlowsQuery, useRunsQuery } from "../../queries/flowsAndRuns";
 import { latestSystemRun } from "./systemLatestRun";
 import { systemRunStatusSummary } from "./systemRunStatusSummary";
@@ -98,7 +98,7 @@ export function SystemRunReadinessCard({
             {latestRun ? (
               <Link className="use-in-run-link" href={runPath(latestRun.id)}>
                 {t("ui.system.latestRun", {
-                  status: runStatusLabel[latestRun.status],
+                  status: t(runStatusKeys[latestRun.status]),
                 })}
               </Link>
             ) : null}

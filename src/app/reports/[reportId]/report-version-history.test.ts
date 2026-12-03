@@ -41,7 +41,7 @@ describe("report version history", () => {
   });
 
   it("keeps an unparseable Registry timestamp visible", () => {
-    expect(formatReportVersionTimestamp("not-a-timestamp")).toBe(
+    expect(formatReportVersionTimestamp("not-a-timestamp", "en")).toBe(
       "not-a-timestamp",
     );
   });

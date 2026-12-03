@@ -9,6 +9,8 @@ import {
 import { defaultEnvironmentPrompts } from "./environmentPreferences";
 import type { TranslationKey } from "../../i18n";
 
+type Translate = (key: TranslationKey) => string;
+
 type ChangeKind =
   "pull_request" | "branch" | "release_candidate" | "manual_check";
 
@@ -75,12 +77,15 @@ export function validateRunSetup(state: RunSetupState): TranslationKey | null {
   return null;
 }
 
-export function deriveRunPreview(state: RunSetupState): RunPreview {
+export function deriveRunPreview(
+  state: RunSetupState,
+  translate: Translate,
+): RunPreview {
   return {
-    change: describeChange(state),
+    change: describeChange(state, translate),
     environment: environmentPreview(state),
     environmentPrompt: selectedEnvironment(state)?.prompt.trim() || "",
-    mission: state.goal.trim() || "No Flow goal provided.",
+    mission: state.goal.trim() || translate("wf.setup.noFlowGoal"),
     agentCount: Number.isInteger(Number(state.agentCount))
       ? Number(state.agentCount)
       : null,
@@ -89,17 +94,19 @@ export function deriveRunPreview(state: RunSetupState): RunPreview {
   };
 }
 
-function describeChange(state: RunSetupState): string {
+function describeChange(state: RunSetupState, translate: Translate) {
   const summary = state.changeSummary.trim();
   const reference = state.changeRef.trim();
-  const label = {
-    pull_request: "Pull request",
-    branch: "Branch",
-    release_candidate: "Release candidate",
-    manual_check: "Manual check",
-  }[state.changeKind];
+  const label = translate(changeKindKeys[state.changeKind]);
   if (summary && reference) return `${label} ${reference}: ${summary}`;
   if (summary) return `${label}: ${summary}`;
   if (reference) return `${label} ${reference}`;
-  return "Manual validation";
+  return translate("ui.setup.manualValidation");
 }
+
+const changeKindKeys: Record<ChangeKind, TranslationKey> = {
+  pull_request: "wf.setup.pullRequest",
+  branch: "ui.setup.changeKind.branch",
+  release_candidate: "ui.setup.changeKind.releaseCandidate",
+  manual_check: "ui.setup.changeKind.manualCheck",
+};

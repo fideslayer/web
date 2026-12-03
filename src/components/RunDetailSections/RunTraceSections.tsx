@@ -24,9 +24,9 @@ export function TraceStatusSection({ trace }: { trace: Evidence["trace"] }) {
         {trace.trace_correlation_status_reason
           ? `\n${trace.trace_correlation_status_reason}`
           : ""}
-        {trace.trace_id ? `\ntrace id: ${trace.trace_id}` : ""}
+        {trace.trace_id ? `\n${t("ui.report.traceId")}: ${trace.trace_id}` : ""}
         {trace.harness_job_id
-          ? `\nharness job id: ${trace.harness_job_id}`
+          ? `\n${t("ui.report.harnessJobId")}: ${trace.harness_job_id}`
           : ""}
       </p>
     </section>

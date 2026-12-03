@@ -44,7 +44,7 @@ export function RunSetupPage({
   );
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const preview = useMemo(() => deriveRunPreview(state), [state]);
+  const preview = useMemo(() => deriveRunPreview(state, t), [state, t]);
   const readiness = setupReadiness(state);
   const steps = setupSteps(readiness, includeSystemStep);
   const step = steps[activeStep];

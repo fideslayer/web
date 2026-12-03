@@ -36,7 +36,7 @@ export function NewSystemPage() {
         ({ id }) => id === selectedWorkspaceId,
       );
       if (!selectedWorkspace)
-        throw new Error("Selected Workspace is unavailable");
+        throw new Error(t("app.layout.errorWorkspaceUnavailable"));
       void router.push(
         APP_PATHS.systemCreationDone(
           workspaceUrlSegment(selectedWorkspace.name),

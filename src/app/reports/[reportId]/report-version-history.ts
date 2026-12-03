@@ -6,11 +6,14 @@ export function sortReportVersions(
   return [...versions].sort((left, right) => right.version - left.version);
 }
 
-export function formatReportVersionTimestamp(createdAt: string): string {
+export function formatReportVersionTimestamp(
+  createdAt: string,
+  locale: string,
+): string {
   const timestamp = new Date(createdAt);
   if (Number.isNaN(timestamp.getTime())) return createdAt;
 
-  return new Intl.DateTimeFormat(undefined, {
+  return new Intl.DateTimeFormat(locale, {
     dateStyle: "medium",
     timeStyle: "short",
   }).format(timestamp);

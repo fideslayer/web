@@ -131,7 +131,7 @@ function AuthenticatedRouteWithAuth0({ children }: { children: ReactNode }) {
       <AuthErrorScreen detail={apiTokenError} onSignOut={handleAuthReset} />
     );
   if (!isApiTokenProviderReady) return <AuthLoadingScreen />;
-  const identity = user?.email ?? user?.name ?? "Signed in";
+  const identity = user?.email ?? user?.name ?? t("app.auth.signedIn");
   return (
     <AuthenticatedSessionProviders
       agentToken={agentToken}

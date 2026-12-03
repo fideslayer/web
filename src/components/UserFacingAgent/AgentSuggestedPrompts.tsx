@@ -1,14 +1,12 @@
 import { Button } from "@mantine/core";
 import { useTranslation } from "../../i18n";
-import { activeSystemsPrompt } from "./suggested-prompts/active-systems";
-import { evidenceNeedingAttentionPrompt } from "./suggested-prompts/evidence-needing-attention";
-import { latestRunReviewPrompt } from "./suggested-prompts/latest-run-review";
+import type { TranslationKey } from "../../i18n";
 
 // screenshot-policy: nonvisual-prompt-extraction — source-only extraction; rendered strings unchanged.
-const SUGGESTED_PROMPTS = [
-  activeSystemsPrompt,
-  latestRunReviewPrompt,
-  evidenceNeedingAttentionPrompt,
+const SUGGESTED_PROMPTS: TranslationKey[] = [
+  "agent.suggestions.activeSystems",
+  "agent.suggestions.latestRunReview",
+  "agent.suggestions.evidenceAttention",
 ];
 
 function sendAgentPrompt(prompt: string) {
@@ -42,17 +40,19 @@ export function AgentSuggestedPrompts() {
     >
       <p>{t("agent.suggestions.prompt")}</p>
       <div className="user-facing-agent-suggestion-list">
-        {SUGGESTED_PROMPTS.map((prompt) => (
+        {SUGGESTED_PROMPTS.map((promptKey) => (
           <Button
             className="user-facing-agent-suggestion"
-            key={prompt}
-            onClick={() => sendAgentPrompt(prompt)}
+            key={promptKey}
+            onClick={() => {
+              sendAgentPrompt(t(promptKey));
+            }}
             radius="xl"
             size="compact-xs"
             type="button"
             variant="default"
           >
-            {prompt}
+            {t(promptKey)}
           </Button>
         ))}
       </div>

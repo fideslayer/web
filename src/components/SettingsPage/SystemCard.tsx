@@ -85,7 +85,9 @@ export function SystemCard({
       </div>
       <TextInput
         label={t("wf.settings.systemName")}
-        aria-label={`${group.systemName} system display name`}
+        aria-label={t("ui.system.displayNameAria", {
+          system: group.systemName,
+        })}
         value={name}
         onChange={(event) => setName(event.target.value)}
         onBlur={() => onSystemRename(group.systemId, name)}

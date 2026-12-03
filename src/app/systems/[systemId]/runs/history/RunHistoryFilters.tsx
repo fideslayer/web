@@ -1,7 +1,7 @@
 import { Checkbox, Paper, Select, SimpleGrid, TextInput } from "@mantine/core";
 import type { Flow } from "../../../../../api";
 import { useTranslation } from "../../../../../i18n";
-import { runStatusLabel } from "../../../../../runStatus";
+import { runStatusKeys } from "../../../../../runStatus";
 import {
   DEFAULT_SYSTEM_RUN_HISTORY_FILTERS,
   hasActiveSystemRunHistoryFilters,
@@ -102,7 +102,7 @@ export function RunHistoryFilters({
             { value: "all", label: t("ui.system.allStatuses") },
             ...RUN_STATUSES.map((status) => ({
               value: status,
-              label: runStatusLabel[status],
+              label: t(runStatusKeys[status]),
             })),
           ]}
           label={t("ui.system.filterStatus")}
