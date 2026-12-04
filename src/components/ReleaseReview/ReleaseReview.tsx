@@ -78,7 +78,7 @@ function ReleaseHero({ reportState }: { reportState: ReportState }) {
       <div>
         <p className="eyebrow">{t("wf.setup.review")}</p>
         <h1>
-          <HelpLabel help={t("ui.report.evidenceDetails")}>
+          <HelpLabel help={t("ui.release.help.validationReport")}>
             {t("wf.setup.report")}
           </HelpLabel>
         </h1>
@@ -100,7 +100,7 @@ function ReleaseCheckCard({ validation }: { validation: Validation | null }) {
   return (
     <section className="release-check-card">
       <p className="eyebrow">
-        <HelpLabel help={t("ui.report.runContext")}>
+        <HelpLabel help={t("ui.release.help.validation")}>
           {t("wf.setup.review")}
         </HelpLabel>
       </p>

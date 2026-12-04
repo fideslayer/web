@@ -49,8 +49,8 @@ export function ReleaseReviewSummary({
     <div className="release-grid">
       <section className="decision-card">
         <p className="eyebrow">
-          <HelpLabel help={t("ui.report.confidence")}>
-            {t("wf.setup.summary")}
+          <HelpLabel help={t("ui.release.help.reportSummary")}>
+            {t("ui.release.reportSummary")}
           </HelpLabel>
         </p>
         <h2>{t(reportStateKeys[reportState])}</h2>
@@ -68,7 +68,7 @@ export function ReleaseReviewSummary({
       </section>
       <section className="release-summary-card">
         <SummaryMetric
-          help={t("ui.report.evidenceDetails")}
+          help={t("ui.release.help.flowCoverage")}
           label={t("wf.setup.flows")}
           value={t("ui.release.passedRatio", {
             passed: String(passed),
@@ -81,14 +81,14 @@ export function ReleaseReviewSummary({
           value={t("ui.release.blockingCount", { count: String(blockers) })}
         />
         <SummaryMetric
-          help={t("ui.report.headlineIncomplete")}
+          help={t("ui.release.help.uncertainty")}
           label={t("wf.setup.report")}
           value={t(pluralKey(locale, questions, questionCardForms), {
             count: String(questions),
           })}
         />
         <SummaryMetric
-          help={t("ui.report.requiredEvidence")}
+          help={t("ui.release.help.evidenceBundle")}
           label={t("wf.detail.agentReport")}
           value={t(pluralKey(locale, artifactCount(rows), artifactCountForms), {
             count: String(artifactCount(rows)),
@@ -123,21 +123,21 @@ export function ReleaseEvidenceBundle() {
   return (
     <section className="evidence-bundle-card">
       <h2>
-        <HelpLabel help={t("ui.report.requiredEvidence")}>
+        <HelpLabel help={t("ui.release.help.evidenceBundleCard")}>
           {t("wf.detail.agentReport")}
         </HelpLabel>
       </h2>
       <ul>
         <li>{t("wf.detail.agentReport")}</li>
-        <li>{t("ui.report.runContext")}</li>
-        <li>{t("ui.report.evidenceDetails")}</li>
-        <li>{t("ui.report.requiredEvidence")}</li>
+        <li>{t("ui.release.evidenceTimelines")}</li>
+        <li>{t("ui.release.evidenceTraces")}</li>
+        <li>{t("ui.release.evidenceScreenshots")}</li>
       </ul>
       <p>
-        <HelpLabel help={t("ui.report.evidenceDetails")}>
-          {t("ui.report.evidenceDetails")}
+        <HelpLabel help={t("ui.release.help.devMode")}>
+          {t("ui.release.devLogsHidden")}
         </HelpLabel>{" "}
-        <span className="muted">{t("ui.report.manualActions")}</span>
+        <span className="muted">{t("ui.release.enableDevMode")}</span>
       </p>
     </section>
   );
