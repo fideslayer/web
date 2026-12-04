@@ -19,7 +19,6 @@ vi.mock("../hooks", () => ({
 vi.mock("./use-selected-system", async (original) => ({
   ...(await original<object>()),
   useSelectedSystemContext: () => {},
-  useCurrentWorkspaceContext: () => {},
   useSelectedSystem: () => ({
     workspaceId: null,
     systems: [],

@@ -13,6 +13,14 @@ describe("HomePage dashboard resource recovery", () => {
     expect(page).toContain("homeDashboardResourceState(homeQueries)");
   });
 
+  it("shows the systems intro only after systems settle as empty", async () => {
+    const page = await readFile(new URL("./page.tsx", import.meta.url), "utf8");
+
+    expect(page).toContain(
+      "systemsQuery.isSuccess && systemsQuery.systems.length === 0",
+    );
+  });
+
   it("recovers every failed summary resource through the existing query contracts", async () => {
     const resourceState = await readFile(
       new URL("./HomeResourceState.tsx", import.meta.url),

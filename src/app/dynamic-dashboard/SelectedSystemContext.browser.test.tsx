@@ -36,9 +36,8 @@ test.each([1440, 390])(
     if (panel) expect(getComputedStyle(panel).overflowY).toBe("auto");
     // Nothing selected: the registered context is null, which the runtime ignores.
     expect(selection()).toBe("null");
-    // Distinct hint, sent as a plain (non-JSON) string, present regardless
-    // of whether a system is selected.
-    expect(currentWorkspace()).toBe("ws-1");
+    // The picker-only workspace hint is no longer sent.
+    expect(currentWorkspace()).toBeUndefined();
     runtime.finish();
     await expect.poll(() => agent.isRunning).toBe(false);
 
@@ -92,7 +91,7 @@ test.each([1440, 390])(
       .toBeNull();
     await send("other workspace");
     expect(selection()).toBe("null");
-    expect(currentWorkspace()).toBe("ws-2");
+    expect(currentWorkspace()).toBeUndefined();
     runtime.finish();
   },
 );

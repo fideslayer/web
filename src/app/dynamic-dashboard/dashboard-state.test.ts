@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { readDashboard, readDashboardPresentation } from "./dashboard-state";
+import { readDashboard } from "./dashboard-state";
 
 const clock = { id: "clock-1", type: "clock", home: "11" };
 const fourActions = {
@@ -19,12 +19,6 @@ const withActions = (...labels: string[]) => ({
   actions: labels.map((label) => ({ label })),
 });
 const state = (blocks: unknown[]) => ({ dashboard: { version: 1, blocks } });
-const presentation = {
-  version: 1,
-  id: "pres-1",
-  type: "systems-picker",
-  workspaceId: "ws-1",
-};
 describe("dashboard checkpoint boundary", () => {
   test("absent layout is empty and sibling state is untouched", () => {
     expect(readDashboard({})).toEqual([]);
@@ -83,48 +77,4 @@ describe("dashboard checkpoint boundary", () => {
       ]);
     },
   );
-});
-
-describe("dashboardPresentation checkpoint boundary", () => {
-  test("absent presentation reads as null and sibling state is untouched", () => {
-    expect(readDashboardPresentation({})).toBeNull();
-    const input = { ...state([clock]), writeApproval: { grants: ["keep"] } };
-    const before = structuredClone(input);
-    expect(readDashboardPresentation(input)).toBeNull();
-    expect(input).toEqual(before);
-  });
-  test("explicit null reads as null", () => {
-    expect(
-      readDashboardPresentation({ dashboardPresentation: null }),
-    ).toBeNull();
-  });
-  test("valid presentation round-trips", () => {
-    expect(
-      readDashboardPresentation({ dashboardPresentation: presentation }),
-    ).toEqual(presentation);
-  });
-  test.each([
-    { ...presentation, version: 2 },
-    { ...presentation, type: "unknown" },
-    { ...presentation, id: "" },
-    { ...presentation, workspaceId: "" },
-    { ...presentation, unexpected: true },
-  ])("rejects invalid presentation: %j", (invalid) => {
-    expect(
-      readDashboardPresentation({ dashboardPresentation: invalid }),
-    ).toBeNull();
-  });
-  test("invalid presentation does not blank a valid dashboard", () => {
-    const input = { ...state([clock]), dashboardPresentation: { bad: true } };
-    expect(readDashboard(input)).toEqual([clock]);
-    expect(readDashboardPresentation(input)).toBeNull();
-  });
-  test("invalid dashboard does not block a valid presentation", () => {
-    const input = {
-      dashboard: { version: 2, blocks: [] },
-      dashboardPresentation: presentation,
-    };
-    expect(readDashboard(input)).toEqual([]);
-    expect(readDashboardPresentation(input)).toEqual(presentation);
-  });
 });

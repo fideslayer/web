@@ -57,6 +57,27 @@ export const ChangesWithConflict: Story = {
   },
 };
 
+export const FlowBudgetWarnings: Story = {
+  args: {
+    ...ChangesWithConflict.args,
+    plan: {
+      ...plan,
+      environments: plan.environments.slice(0, 2),
+      summary: { ...plan.summary, blockers: 0 },
+      warnings: [
+        {
+          code: "flow_instructions_budget",
+          system: "Storefront",
+          flow: "Checkout",
+          rows: 25,
+          limit: 20,
+          message: "Split this Flow so each Flow has one behavior.",
+        },
+      ],
+    },
+  },
+};
+
 export const ReadyToApply: Story = {
   args: {
     ...ChangesWithConflict.args,
