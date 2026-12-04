@@ -11,6 +11,6 @@
 }
 
 .language-option-secondary {
-  color: var(--mantine-color-dimmed);
+  color: var(--fl-color-text-muted);
   font-size: var(--mantine-font-size-xs);
 }
