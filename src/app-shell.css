@@ -6,6 +6,7 @@
 @import "./app-shell-agent-runtime.css";
 @import "./app-shell-responsive-header.css";
 @import "./app-shell-navigation-tabs.css";
+@import "./app-frame-shell.css";
 
 /* Keep the persistent agent inside the viewport grid row. */
 .layout {
