@@ -1,5 +1,6 @@
 import type { Evidence } from "../../api";
 import { useTranslation } from "../../i18n";
+import { pluralKey, reviewArtifactsReadyForms } from "../../i18n/plurals";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 import {
   artifactHref,
@@ -81,7 +82,7 @@ function ArtifactSummary({
   readyCount: number;
   total: number;
 }) {
-  const { t } = useTranslation();
+  const { locale, t } = useTranslation();
   return (
     <div className={`artifact-review-summary ${artifactStatus}`}>
       <strong>
@@ -90,7 +91,8 @@ function ArtifactSummary({
         </HelpLabel>
       </strong>
       <span>
-        {String(readyCount)}/{String(total)} {t("ui.run.reviewArtifactsReady")}
+        {String(readyCount)}/{String(total)}{" "}
+        {t(pluralKey(locale, total, reviewArtifactsReadyForms))}
       </span>
     </div>
   );

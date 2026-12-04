@@ -1,6 +1,7 @@
 import { Button, Group, Loader, Stack, Text } from "@mantine/core";
 import Link from "next/link";
 import { useTranslation } from "../../../i18n";
+import { environmentsReadinessForms, pluralKey } from "../../../i18n/plurals";
 import { useEnvironmentPromptsQuery } from "../../queries/systems";
 
 type SystemEnvironmentReadinessCardProperties = {
@@ -12,7 +13,7 @@ export function SystemEnvironmentReadinessCard({
   environmentsPath,
   systemId,
 }: SystemEnvironmentReadinessCardProperties) {
-  const { t } = useTranslation();
+  const { locale, t } = useTranslation();
   const environmentsQuery = useEnvironmentPromptsQuery();
   const environmentCount = (environmentsQuery.data ?? []).filter(
     (environment) =>
@@ -50,9 +51,16 @@ export function SystemEnvironmentReadinessCard({
         {!environmentsQuery.isPending && !environmentsQuery.isError ? (
           <Text size="sm">
             {environmentCount > 0
-              ? t("ui.system.environmentsReadinessCount", {
-                  count: String(environmentCount),
-                })
+              ? t(
+                  pluralKey(
+                    locale,
+                    environmentCount,
+                    environmentsReadinessForms,
+                  ),
+                  {
+                    count: String(environmentCount),
+                  },
+                )
               : t("ui.system.environmentsReadinessNone")}
           </Text>
         ) : null}

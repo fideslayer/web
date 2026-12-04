@@ -1,5 +1,6 @@
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 import { useTranslation } from "../../i18n";
+import { pluralKey } from "../../i18n/plurals";
 import {
   artifactCount,
   type CoverageRow,
@@ -9,7 +10,6 @@ import {
 import {
   artifactCountForms,
   blockingIssueForms,
-  pluralKey,
   questionCardForms,
   summaryLineForms,
 } from "./release-review-plurals";

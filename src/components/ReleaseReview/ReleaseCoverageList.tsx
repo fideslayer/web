@@ -2,7 +2,8 @@ import Link from "next/link"; // screenshot-policy: nonvisual-navigation-rewire 
 import { APP_PATHS } from "../../app/paths";
 import { HelpLabel, HelpTooltip } from "../HelpTooltip/HelpTooltip";
 import { useTranslation } from "../../i18n";
-import { artifactCountForms, pluralKey } from "./release-review-plurals";
+import { pluralKey } from "../../i18n/plurals";
+import { artifactCountForms } from "./release-review-plurals";
 import {
   type CoverageRow,
   outcomeKeys,

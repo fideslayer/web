@@ -1,6 +1,7 @@
 import { Button, Group, Loader, Stack, Text } from "@mantine/core";
 import Link from "next/link";
 import { useTranslation } from "../../../i18n";
+import { flowsReadinessForms, pluralKey } from "../../../i18n/plurals";
 import { useFlowsQuery } from "../../queries/flowsAndRuns";
 import { latestSystemFlow } from "./systemLatestFlow";
 
@@ -17,7 +18,7 @@ export function SystemFlowReadinessCard({
   heading,
   systemId,
 }: SystemFlowReadinessCardProperties) {
-  const { t } = useTranslation();
+  const { locale, t } = useTranslation();
   const flowsQuery = useFlowsQuery();
   const flowCount = (flowsQuery.data ?? []).filter(
     (flow) => flow.system_id === systemId,
@@ -49,7 +50,7 @@ export function SystemFlowReadinessCard({
           <Stack gap={4}>
             <Text size="sm">
               {flowCount > 0
-                ? t("ui.system.flowsReadinessCount", {
+                ? t(pluralKey(locale, flowCount, flowsReadinessForms), {
                     count: String(flowCount),
                   })
                 : t("ui.system.flowsReadinessNone")}

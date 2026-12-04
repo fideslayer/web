@@ -24,7 +24,7 @@ describe("SystemPage resource states", () => {
     expect(readinessCard).toContain("flowsQuery.isError");
     expect(readinessCard).toContain("flowsQuery.refetch()");
     expect(readinessCard).toContain('t("ui.system.flowsReadinessNone")');
-    expect(readinessCard).toContain('t("ui.system.flowsReadinessCount"');
+    expect(readinessCard).toContain("flowsReadinessForms");
   });
 
   it("offers an accessible retry when the persisted System cannot be loaded", async () => {
@@ -51,7 +51,7 @@ describe("SystemPage resource states", () => {
     expect(readinessCard).toContain("environment.prompt.trim()");
     expect(readinessCard).toContain("environmentsQuery.refetch()");
     expect(readinessCard).toContain('t("ui.system.environmentsReadinessNone")');
-    expect(readinessCard).toContain('t("ui.system.environmentsReadinessCount"');
+    expect(readinessCard).toContain("environmentsReadinessForms");
   });
 
   it("keeps System access management with the scoped Settings resource", async () => {
@@ -125,7 +125,7 @@ describe("SystemPage resource states", () => {
     expect(historyCard).toContain(
       "Promise.all([flowsQuery.refetch(), runsQuery.refetch()])",
     );
-    expect(historyCard).toContain('t("ui.system.runHistoryReadinessCount"');
+    expect(historyCard).toContain("runHistoryReadinessForms");
   });
 
   it("summarizes persisted Run activity on the System overview", async () => {
@@ -144,6 +144,6 @@ describe("SystemPage resource states", () => {
       "Promise.all([flowsQuery.refetch(), runsQuery.refetch()])",
     );
     expect(readinessCard).toContain('t("ui.system.runsReadinessNone")');
-    expect(readinessCard).toContain('t("ui.system.runsReadinessCount"');
+    expect(readinessCard).toContain("runsReadinessForms");
   });
 });

@@ -1,6 +1,12 @@
 import { Button, Group, Loader, Stack, Text } from "@mantine/core";
 import Link from "next/link";
 import { useTranslation } from "../../../i18n";
+import {
+  pluralKey,
+  runsActiveForms,
+  runsNeedAttentionForms,
+  runsReadinessForms,
+} from "../../../i18n/plurals";
 import { runStatusKeys } from "../../../runStatus";
 import { useFlowsQuery, useRunsQuery } from "../../queries/flowsAndRuns";
 import { latestSystemRun } from "./systemLatestRun";
@@ -19,7 +25,7 @@ export function SystemRunReadinessCard({
   runsPath,
   systemId,
 }: SystemRunReadinessCardProps) {
-  const { t } = useTranslation();
+  const { locale, t } = useTranslation();
   const flowsQuery = useFlowsQuery();
   const runsQuery = useRunsQuery();
   const flowIds = new Set(
@@ -68,7 +74,7 @@ export function SystemRunReadinessCard({
           <Stack gap={4}>
             <Text size="sm">
               {runCount > 0
-                ? t("ui.system.runsReadinessCount", {
+                ? t(pluralKey(locale, runCount, runsReadinessForms), {
                     count: String(runCount),
                   })
                 : t("ui.system.runsReadinessNone")}
@@ -76,9 +82,16 @@ export function SystemRunReadinessCard({
             {statusSummary.attentionCount > 0 ? (
               <Stack gap={0}>
                 <Text c="red" size="sm">
-                  {t("ui.system.runsNeedAttention", {
-                    count: String(statusSummary.attentionCount),
-                  })}
+                  {t(
+                    pluralKey(
+                      locale,
+                      statusSummary.attentionCount,
+                      runsNeedAttentionForms,
+                    ),
+                    {
+                      count: String(statusSummary.attentionCount),
+                    },
+                  )}
                 </Text>
                 <Link
                   className="use-in-run-link"
@@ -90,9 +103,12 @@ export function SystemRunReadinessCard({
             ) : null}
             {statusSummary.activeCount > 0 ? (
               <Text size="sm">
-                {t("ui.system.runsActive", {
-                  count: String(statusSummary.activeCount),
-                })}
+                {t(
+                  pluralKey(locale, statusSummary.activeCount, runsActiveForms),
+                  {
+                    count: String(statusSummary.activeCount),
+                  },
+                )}
               </Text>
             ) : null}
             {latestRun ? (

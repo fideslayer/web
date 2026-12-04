@@ -3,6 +3,7 @@ import { Download, Link2 } from "lucide-react";
 import { useState } from "react";
 import type { Flow, Run } from "../../../../../api";
 import { useTranslation } from "../../../../../i18n";
+import { pluralKey, runHistoryResultsForms } from "../../../../../i18n/plurals";
 import { downloadRunHistoryCsv } from "./runHistoryExport";
 import { copyRunHistoryUrl } from "./runHistoryShare";
 
@@ -19,7 +20,7 @@ export function RunHistoryResultControls({
   pageCount,
   runs,
 }: RunHistoryResultControlsProps) {
-  const { t } = useTranslation();
+  const { locale, t } = useTranslation();
   const [copyStatus, setCopyStatus] = useState<
     "copied" | "unavailable" | undefined
   >();
@@ -28,7 +29,7 @@ export function RunHistoryResultControls({
     <Stack gap="xs">
       <Group justify="space-between">
         <Text aria-live="polite" className="muted" size="sm">
-          {t("ui.system.runHistoryResults", {
+          {t(pluralKey(locale, runs.length, runHistoryResultsForms), {
             count: String(runs.length),
             page: String(page),
             pageCount: String(pageCount),

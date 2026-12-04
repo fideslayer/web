@@ -8,6 +8,7 @@ import {
   TextInput,
 } from "@mantine/core";
 import { useTranslation } from "../../../../i18n";
+import { pluralKey, reportsResultForms } from "../../../../i18n/plurals";
 import { reportCatalogSearchFeedback } from "../../../reportCatalogSearchFeedback";
 
 type ReportCatalogSearchControlsProps = {
@@ -31,7 +32,7 @@ export function ReportCatalogSearchControls({
   unusedOnly,
   usageFilterAvailable,
 }: ReportCatalogSearchControlsProps) {
-  const { t } = useTranslation();
+  const { locale, t } = useTranslation();
   const feedback = reportCatalogSearchFeedback({
     filteredCount,
     query,
@@ -63,7 +64,7 @@ export function ReportCatalogSearchControls({
       />
       <Group aria-live="polite" gap="xs" role="status">
         <Text size="sm">
-          {t("ui.system.reportsResultCount", {
+          {t(pluralKey(locale, totalCount, reportsResultForms), {
             filtered: String(filteredCount),
             total: String(totalCount),
           })}

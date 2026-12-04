@@ -1,5 +1,6 @@
 import type { Flow, Run, Validation } from "../../api";
 import { useTranslation } from "../../i18n";
+import { pluralKey } from "../../i18n/plurals";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 import { ReleaseCoverageList } from "./ReleaseCoverageList";
 import { ReleaseRunProgress } from "./ReleaseRunProgress";
@@ -13,11 +14,7 @@ import {
   toCoverageRow,
   validationTitle,
 } from "./release-review-data";
-import {
-  flowCountForms,
-  pluralKey,
-  runCountForms,
-} from "./release-review-plurals";
+import { flowCountForms, runCountForms } from "./release-review-plurals";
 import { ReleaseReviewSummary } from "./ReleaseReviewSummary";
 import "./release-review.css";
 

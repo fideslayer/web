@@ -1,6 +1,7 @@
 import { Button, Text } from "@mantine/core";
 import Link from "next/link";
 import { useTranslation } from "../../../i18n";
+import { pluralKey, setupProgressForms } from "../../../i18n/plurals";
 import { useEnvironmentPromptsQuery } from "../../queries/systems";
 import {
   useFlowsQuery,
@@ -34,7 +35,7 @@ export function SystemNextStepCard({
   runsPath,
   systemId,
 }: SystemNextStepCardProperties) {
-  const { t } = useTranslation();
+  const { locale, t } = useTranslation();
   const environmentsQuery = useEnvironmentPromptsQuery();
   const flowsQuery = useFlowsQuery();
   const reportsQuery = useSystemReportsQuery(systemId);
@@ -110,7 +111,7 @@ export function SystemNextStepCard({
       <div>
         <h3>{t("ui.system.nextStepTitle")}</h3>
         <Text c="var(--fl-color-text-default)" size="sm">
-          {t("ui.system.setupProgress", {
+          {t(pluralKey(locale, progress.totalSteps, setupProgressForms), {
             completed: String(progress.completedSteps),
             total: String(progress.totalSteps),
           })}
