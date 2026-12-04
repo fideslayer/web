@@ -30,24 +30,24 @@ export function RunLinks({
   return (
     <section>
       <h2>
-        <HelpLabel help={t("ui.report.evidenceDetails")}>
-          {t("ui.report.evidenceDetails")}
+        <HelpLabel help={t("ui.runLinks.help")}>
+          {t("ui.runLinks.title")}
         </HelpLabel>
       </h2>
       <div className="quick-links">
         {langsmithTraceHref && (
           <a href={langsmithTraceHref} target="_blank" rel="noreferrer">
-            {t("ui.report.evidenceDetails")}
+            {t("ui.runLinks.langsmithTrace")}
           </a>
         )}
         {langsmithTracePending && (
           <span className="pending-link">
-            {t("ui.report.confidenceLoading")}
+            {t("ui.runLinks.langsmithPending")}
           </span>
         )}
         {playwrightTraceViewerHref && (
           <a href={playwrightTraceViewerHref} target="_blank" rel="noreferrer">
-            {t("ui.report.evidenceDetails")}
+            {t("ui.runLinks.playwrightTrace")}
           </a>
         )}
       </div>
@@ -62,12 +62,12 @@ export function AgentVerdict({ run }: { run: Run }) {
   return (
     <section>
       <h2>
-        <HelpLabel help={t("ui.report.confidence")}>
-          {t("wf.detail.agentReport")}
+        <HelpLabel help={t("ui.run.help.agentResult")}>
+          {t("ui.run.agentResult")}
         </HelpLabel>
       </h2>
       <p>
-        {t("ui.report.confidence")}{" "}
+        {t("ui.report.agentScored")}{" "}
         <span className="decision agent-score">
           {run.agent_result.toLocaleString(locale, {
             maximumFractionDigits: 2,
@@ -101,7 +101,7 @@ export function AgentReport({
   return (
     <section>
       <h2>
-        <HelpLabel help={t("ui.report.evidenceDetails")}>
+        <HelpLabel help={t("ui.run.help.agentReport")}>
           {t("wf.detail.agentReport")}
         </HelpLabel>
       </h2>
@@ -116,7 +116,7 @@ export function AgentReport({
       ) : null}
       {reportText && hasStructuredAnswers ? (
         <details className="report-disclosure">
-          <summary>{t("ui.report.evidenceDetails")}</summary>
+          <summary>{t("ui.run.debugReport")}</summary>
           <p className="report">{reportText}</p>
         </details>
       ) : null}

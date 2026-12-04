@@ -25,12 +25,12 @@ export function ArchiveRunButton({
 
   return (
     <button
-      aria-label={t("ui.report.manualActions")}
+      aria-label={archived ? t("ui.run.unarchive") : t("ui.run.archive")}
       className="secondary"
       disabled={archiveRun.isPending}
       onClick={() => void setArchived()}
     >
-      {archived ? t("ui.report.rerun") : t("ui.report.manualActions")}
+      {archived ? t("ui.run.unarchive") : t("ui.run.archive")}
     </button>
   );
 }

@@ -60,9 +60,7 @@ export const ArchiveActionArchiving: Story = {
   },
   play: async ({ canvas, userEvent }) => {
     globalThis.fetch = () => new Promise<Response>(() => {});
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Manual run actions" }),
-    );
+    await userEvent.click(canvas.getByRole("button", { name: "Archive run" }));
   },
   render: () => (
     <ArchiveRunButton

@@ -7,8 +7,8 @@ export function artifactStatusLabel(
   status: Evidence["artifact_status"],
   t: Translator,
 ) {
-  if (status === "ready") return t("ui.coverage.reasonReady");
-  if (status === "warning") return t("ui.report.headlineIncomplete");
-  if (status === "blocked") return t("ui.report.headlineBlocked");
-  return t("ui.report.requiredEvidence");
+  if (status === "ready") return t("ui.run.evidenceReady");
+  if (status === "warning") return t("ui.run.evidencePartial");
+  if (status === "blocked") return t("ui.run.evidenceBlocked");
+  return t("ui.run.evidenceMissing");
 }

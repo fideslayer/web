@@ -45,7 +45,7 @@ test("archives through Enter keyboard activation", async () => {
   renderArchiveRunButton(changed);
 
   await userEvent.tab();
-  const archive = page.getByRole("button", { name: "Manual run actions" });
+  const archive = page.getByRole("button", { name: "Archive run" });
   await expect.element(archive).toHaveFocus();
   await userEvent.keyboard("{Enter}");
 
@@ -65,7 +65,7 @@ test("unarchives through Space keyboard activation", async () => {
   renderArchiveRunButton(changed, true);
 
   await userEvent.tab();
-  const unarchive = page.getByRole("button", { name: "Manual run actions" });
+  const unarchive = page.getByRole("button", { name: "Unarchive run" });
   await expect.element(unarchive).toHaveFocus();
   await userEvent.keyboard(" ");
 

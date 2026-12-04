@@ -22,8 +22,8 @@ export function RunProgressCard({ evidence }: { evidence: Evidence }) {
       <div className="run-progress-header">
         <div>
           <p className="eyebrow">
-            <HelpLabel help={t("ui.report.evidenceDetails")}>
-              {t("ui.report.headlineProgress")}
+            <HelpLabel help={t("ui.run.help.liveProgress")}>
+              {t("ui.run.liveProgress")}
             </HelpLabel>
           </p>
           <h2>{activePhase?.label ?? t("ui.report.headlineProgress")}</h2>

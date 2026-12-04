@@ -26,7 +26,7 @@ export function EvidenceCaptureSummary({
     <section>
       <h2>
         <HelpLabel help={t("ui.report.help.evidenceCapture")}>
-          {t("ui.report.evidenceDetails")}
+          {t("ui.run.evidenceCapture")}
         </HelpLabel>
       </h2>
       <p

@@ -20,7 +20,7 @@ export function RunRuntimeFailure({ failure }: { failure: RuntimeFailure }) {
           ? `\n${failure.browser_trace_reason}`
           : ""}
         {failure.evidence
-          ? `\n${t("ui.report.requiredEvidence")}: ${failure.evidence}`
+          ? `\n${t("ui.run.evidence")}: ${failure.evidence}`
           : ""}
       </p>
     </section>
