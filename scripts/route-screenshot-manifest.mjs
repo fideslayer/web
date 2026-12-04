@@ -54,6 +54,36 @@ export const routes = [
     scrollToHeading: "Runs",
   },
   {
+    path: "/dynamic-dashboard",
+    output: "app/dynamic-dashboard/screenshots/default.png",
+  },
+  {
+    path: "/dynamic-dashboard",
+    output: "app/dynamic-dashboard/screenshots/default.png",
+    viewport: "mobile",
+  },
+  {
+    path: "/dynamic-dashboard",
+    output: "app/dynamic-dashboard/screenshots/expanded.png",
+    spatialExpanded: true,
+  },
+  {
+    path: "/dynamic-dashboard",
+    output: "app/dynamic-dashboard/screenshots/pinned.png",
+    spatialPinned: true,
+  },
+  {
+    path: "/dynamic-dashboard?dashboardFixture=clock",
+    output: "app/dynamic-dashboard/screenshots/clock-fixture.png",
+  },
+  {
+    // A center-column clock and the complete assistant fit together on mobile.
+    // Side-column navigation is covered by the physical-grid browser tests.
+    path: "/dynamic-dashboard?dashboardFixture=clock&clockHome=12",
+    output: "app/dynamic-dashboard/screenshots/clock-fixture.png",
+    viewport: "mobile",
+  },
+  {
     path: "/development/reports",
     output: "app/[workspaceName]/reports/screenshots/workspace-scoped.png",
   },
@@ -156,6 +186,13 @@ export const routes = [
     path: "/workspace/development/systems/demo-system/flows/flow-demo",
     output:
       "app/workspace/[workspaceName]/systems/[systemId]/flows/[flowId]/screenshots/default.png",
+    flowDiagram: "empty",
+  },
+  {
+    path: "/workspace/development/systems/demo-system/flows/flow-diagram",
+    output:
+      "app/workspace/[workspaceName]/systems/[systemId]/flows/[flowId]/screenshots/saved-diagram.png",
+    flowDiagram: "saved",
   },
   { path: "/assistant", output: "app/assistant/screenshots/default.png" },
 ];

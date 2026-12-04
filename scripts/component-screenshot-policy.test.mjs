@@ -5,8 +5,14 @@ import { resolve } from "node:path";
 
 import {
   evaluateScreenshotPolicy,
+  isElevationTokenMigrationOnly,
+  isNonVisualPromptExtraction,
   isNonVisualQueryRewire,
+  isMotionTokenMigrationOnly,
   isStoryProviderOnly,
+  isStrokeTokenMigrationOnly,
+  isTypeOnlyRewire,
+  isTypographyTokenMigrationOnly,
   isTranslationOnlyRewire,
 } from "./component-screenshot-policy.mjs";
 import { screenshotPathCollisions } from "./screenshot-paths.mjs";
@@ -75,7 +81,7 @@ test("nested component screenshots satisfy their top-level component policy", ()
 
 test("startup telemetry wiring does not require irrelevant visual screenshots", () => {
   const result = evaluateScreenshotPolicy([
-    "src/main.tsx",
+    "src/next/ClientProviders.tsx",
     "src/observability.ts",
   ]);
 
@@ -115,6 +121,16 @@ test("screenshot generators disable animation and wait for fonts before capture"
   }
 });
 
+test("nonvisual prompt extractions require an explicit source marker", () => {
+  assert.equal(
+    isNonVisualPromptExtraction([
+      "+  // screenshot-policy: nonvisual-prompt-extraction",
+    ]),
+    true,
+  );
+  assert.equal(isNonVisualPromptExtraction(["+ const visible = true;"]), false);
+});
+
 test("nonvisual query rewires require an explicit source marker", () => {
   assert.equal(
     isNonVisualQueryRewire(["+  // screenshot-policy: nonvisual-query-rewire"]),
@@ -142,6 +158,78 @@ test("translation-only rewires do not require a duplicate screenshot", () => {
   );
 });
 
+test("exact typography token substitutions do not require duplicate screenshots", () => {
+  assert.equal(
+    isTypographyTokenMigrationOnly([
+      "-  font-size: 0.8125rem;",
+      "+  font-size: var(--fl-typography-font-size-body-sm);",
+      "-  font-weight: 700;",
+      "+  font-weight: var(--fl-typography-font-weight-bold);",
+    ]),
+    true,
+  );
+  assert.equal(
+    isTypographyTokenMigrationOnly([
+      "-  font-size: 0.8125rem;",
+      "+  font-size: var(--fl-typography-font-size-heading-lg);",
+    ]),
+    false,
+  );
+});
+
+test("exact stroke token substitutions do not require duplicate screenshots", () => {
+  assert.equal(
+    isStrokeTokenMigrationOnly([
+      "-  border: 0.0625rem solid var(--fl-color-border-default);",
+      "+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);",
+    ]),
+    true,
+  );
+  assert.equal(
+    isStrokeTokenMigrationOnly([
+      "-  border: 0.0625rem solid var(--fl-color-border-default);",
+      "+  border: var(--fl-stroke-width-focus) solid var(--fl-color-border-default);",
+    ]),
+    false,
+  );
+});
+
+test("exact motion token substitutions do not require duplicate screenshots", () => {
+  assert.equal(
+    isMotionTokenMigrationOnly([
+      "-  transition: width 220ms ease;",
+      "+  transition: width var(--fl-motion-duration-default) var(--fl-motion-easing-default);",
+      "-  animation: confidence-spin 0.8s linear infinite;",
+      "+  animation: confidence-spin var(--fl-motion-duration-long) var(--fl-motion-easing-linear) infinite;",
+    ]),
+    true,
+  );
+  assert.equal(
+    isMotionTokenMigrationOnly([
+      "-  transition: width 220ms ease;",
+      "+  transition: width var(--fl-motion-duration-fast) var(--fl-motion-easing-default);",
+    ]),
+    false,
+  );
+});
+
+test("exact elevation token substitutions do not require duplicate screenshots", () => {
+  assert.equal(
+    isElevationTokenMigrationOnly([
+      "-  box-shadow: 0 0.75rem 1.875rem rgba(15, 23, 42, 0.18);",
+      "+  box-shadow: var(--fl-elevation-popover);",
+    ]),
+    true,
+  );
+  assert.equal(
+    isElevationTokenMigrationOnly([
+      "-  box-shadow: 0 0.75rem 1.875rem rgba(15, 23, 42, 0.18);",
+      "+  box-shadow: var(--fl-elevation-modal);",
+    ]),
+    false,
+  );
+});
+
 test("canonical route screenshots satisfy global visual policy and legacy paths do not", () => {
   for (const path of [
     "app/assistant/screenshots/default.desktop.png",
@@ -155,4 +243,45 @@ test("canonical route screenshots satisfy global visual policy and legacy paths 
   ]) {
     assert.equal(evaluateScreenshotPolicy(["src/theme.css", path]).ok, false);
   }
+});
+
+test("type-only rewires and test fixtures are not visual sources", () => {
+  assert.equal(
+    isTypeOnlyRewire(
+      'import type { A } from "../a"; export function render(block: A) { return <p>{block.name}</p>; }',
+      'import type { B } from "../a"; export function render(block: B) { return <p>{block.name}</p>; }',
+    ),
+    true,
+  );
+  assert.equal(isTypeOnlyRewire(["+  color: Red,", "+  <p>hi</p>"]), false);
+  assert.equal(isTypeOnlyRewire([]), false);
+  assert.equal(
+    isTypeOnlyRewire("const x = { color: Red };", "const x = { color: Blue };"),
+    false,
+  );
+  assert.equal(
+    isTypeOnlyRewire('import { Red } from "a";', 'import { Blue } from "a";'),
+    false,
+  );
+  assert.equal(
+    isTypeOnlyRewire("const x = <p>old</p>;", "const x = <p>new</p>;"),
+    false,
+  );
+  assert.equal(isTypeOnlyRewire("const x: A = ;", "const x: B = ;"), false);
+  const result = evaluateScreenshotPolicy([
+    "src/components/UserFacingAgent/new-thread.browser-test-fixture.tsx",
+  ]);
+  assert.deepEqual(result.componentsMissingScreenshots, []);
+  assert.deepEqual(
+    evaluateScreenshotPolicy([
+      "src/components/UserFacingAgent/UserFacingAgent.tsx",
+    ]).componentsMissingScreenshots,
+    ["UserFacingAgent"],
+  );
+  assert.deepEqual(
+    evaluateScreenshotPolicy([
+      "src/components/Example/production-test-fixture.tsx",
+    ]).componentsMissingScreenshots,
+    ["Example"],
+  );
 });

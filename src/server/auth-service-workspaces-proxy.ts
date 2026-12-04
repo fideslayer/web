@@ -1,5 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from "next";
-import { request as upstreamRequest } from "node:http";
+import { request as httpRequest } from "node:http";
+import { request as httpsRequest } from "node:https";
 
 const authServiceOrigin =
   process.env.AUTH_SERVICE_ORIGIN ?? "http://auth-service:8788";
@@ -10,6 +11,12 @@ function upstreamWorkspacePath(
 ): string {
   const suffix = path?.map(encodeURIComponent).join("/") ?? "";
   return `/v1/workspaces${suffix ? `/${suffix}` : ""}${query}`;
+}
+
+export function upstreamRequestFor(
+  protocol: string,
+): typeof httpRequest | typeof httpsRequest {
+  return protocol === "https:" ? httpsRequest : httpRequest;
 }
 
 function forwardedHeaders(request: NextApiRequest): Record<string, string> {
@@ -45,7 +52,7 @@ export function proxyAuthServiceWorkspaces(
   const requestPath = upstreamWorkspacePath(path, query ? `?${query}` : "");
 
   return new Promise((resolve, reject) => {
-    const upstreamResponse = upstreamRequest(
+    const upstreamResponse = upstreamRequestFor(upstream.protocol)(
       {
         headers: forwardedHeaders(request),
         hostname: upstream.hostname,

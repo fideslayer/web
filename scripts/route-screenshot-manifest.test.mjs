@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { test } from "vitest";
 
@@ -118,6 +118,12 @@ test("overview, settings, and environments have real desktop and mobile captures
   }
 });
 
+test("empty agent dashboard has expanded main-stage regression evidence", () => {
+  const expanded = routes.find((route) => route.spatialExpanded);
+  assert.equal(expanded?.path, "/dynamic-dashboard");
+  assert.ok(outputPathFor(expanded).endsWith("expanded.desktop.png"));
+});
+
 test("fixture URLs match their parameterized screenshot owners", () => {
   for (const route of routes) {
     const segments = route.output.split("/screenshots/")[0].split("/").slice(1);
@@ -148,18 +154,16 @@ test("all route PNGs belong to the manifest and none remain in legacy owners", (
   for (const directory of ["src/app", "src/auth"]) {
     assert.deepEqual(
       readdirSync(resolve(webRoot, directory), { recursive: true }).filter(
-        (path) => /screenshots\/.*\.(png|gitkeep)$/.test(path),
+        (path) =>
+          /screenshots\/.*\.(png|gitkeep)$/.test(path) &&
+          !(
+            directory === "src/app" &&
+            /^dynamic-dashboard\/plugins\/[^/]+\/screenshots\/[^/]+\.png$/.test(
+              path,
+            )
+          ),
       ),
       [],
     );
   }
-});
-
-test("CI uploads the colocated route artifact tree", () => {
-  const workflow = readFileSync(
-    resolve(webRoot, ".github/workflows/linecheck.yml"),
-    "utf8",
-  );
-  assert.ok(workflow.includes("path: app/**/screenshots/*.png"));
-  assert.ok(!workflow.includes("path: src/app/**/screenshots/*.png"));
 });

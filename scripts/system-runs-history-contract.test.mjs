@@ -11,7 +11,7 @@ test("System runs expose a scoped dashboard and filterable history route", () =>
   const systemDashboardPaths = source(
     "app/systems/[systemId]/system-dashboard-paths.ts",
   );
-  const router = source("app/systems/[systemId]/router.tsx");
+  const systemRunHistoryRoute = source("next/SystemRunHistoryRoute.tsx");
 
   assert.match(paths, /workspaceSystemRunHistory:/);
   assert.match(paths, /systemRunHistory:/);
@@ -19,8 +19,7 @@ test("System runs expose a scoped dashboard and filterable history route", () =>
     systemDashboardPaths,
     /APP_PATHS\.workspaceSystemRuns\(workspaceName, systemId\)/,
   );
-  assert.match(router, /path: "runs\/history"/);
-  assert.match(router, /SystemRunHistoryPage/);
+  assert.match(systemRunHistoryRoute, /SystemRunHistoryPage/);
 });
 
 test("System overview preserves scoped Settings and Environments destinations", () => {

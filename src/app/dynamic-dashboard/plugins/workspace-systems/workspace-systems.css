@@ -1,0 +1,71 @@
+/* Reserve only occupied directional edges. The top/bottom band without a
+   control must remain available to the compact selector on short grid rows. */
+.dynamic-dashboard-grid
+  .spg-directional-panel:has(.workspace-systems-panel):not(
+    :has(.spg-edge-control[data-edge^="top"])
+  ) {
+  padding-top: 0;
+}
+
+.dynamic-dashboard-grid
+  .spg-directional-panel:has(.workspace-systems-panel):not(
+    :has(.spg-edge-control[data-edge^="bottom"])
+  ) {
+  padding-bottom: 0;
+}
+
+.dynamic-dashboard-grid
+  .spg-plugin:has(.workspace-systems-panel)
+  .spg-plugin-body {
+  padding: 0;
+}
+
+/* Grid cells may be shorter than the list; retain native pointer/keyboard scrolling. */
+.workspace-systems-panel {
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--fl-layout-space-1);
+}
+
+.workspace-systems-panel > * {
+  flex-shrink: 0;
+}
+
+/* Small enough to render in full at panel width, so it never truncates against the
+   workspace name (the higher-priority identity, which gets the remaining space). */
+.workspace-systems-kicker {
+  color: var(--fl-color-text-muted);
+  flex: 0 0 auto;
+  font-size: var(--fl-typography-font-size-caption);
+}
+
+.workspace-systems-identity {
+  color: var(--fl-color-text-muted);
+  font-size: var(--fl-typography-font-size-body-xs);
+  line-height: var(--fl-typography-line-height-compact);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* A ring on the selector's own root, independent of Mantine's internal border-color
+   chain on the native select, so the accent is guaranteed to render when selected. */
+.workspace-systems-selector--selected {
+  border-radius: var(--mantine-radius-default);
+  box-shadow: inset 0 0 0 var(--fl-stroke-width-default)
+    var(--fl-color-action-primary-default);
+}
+
+.workspace-systems {
+  width: 100%;
+  overflow-y: auto;
+}
+
+.workspace-systems-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fl-layout-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

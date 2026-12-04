@@ -38,5 +38,5 @@ describe("TypeScript casts", () => {
     }
 
     expect([...new Set(violations)]).toEqual([]);
-  });
+  }, 60_000); // Parses all sources; 5s is too tight under load.
 });

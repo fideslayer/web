@@ -63,8 +63,8 @@ test("supported SDK observer is under CopilotKit and export is redacted", async 
   assert.match(exporter, /redactBrowserSpans\(spans\)/);
 });
 
-test("Vite preserves runtime and OTLP proxies in development and preview", async () => {
-  const config = await read("vite.config.ts");
-  assert.equal((config.match(/"\/v1\/traces": otlpOrigin/g) ?? []).length, 2);
-  assert.equal((config.match(/"\/api\/copilotkit": \{/g) ?? []).length, 2);
+test("Next preserves runtime and OTLP proxies in development and preview", async () => {
+  const config = await read("next.config.mjs");
+  assert.match(config, /source: "\/v1\/traces\/:path\*"/);
+  assert.match(config, /source: "\/api\/copilotkit\/:path\*"/);
 });

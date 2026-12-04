@@ -4,9 +4,15 @@ import { useRouter } from "next/navigation";
 import type { Flow } from "../../../api";
 import { APP_PATHS } from "../../../app/paths";
 import { useCreateFlowMutation } from "../../../app/queries/flowsAndRuns";
+import { flowInstructionErrorMessage } from "../flow-instructions-error";
 import { useTranslation } from "../../../i18n";
 import { FidesButton } from "../../FidesButton/FidesButton";
-import { MarkdownEditor } from "../../MarkdownEditor/MarkdownEditor";
+import { FlowInstructionsField } from "../FlowInstructionsField";
+import {
+  FLOW_INSTRUCTIONS_MAX_ROWS,
+  measureFlowInstructions,
+  prepareFlowInstructionsLayout,
+} from "../flow-instructions-budget";
 import { useSystemFlowReferenceNames } from "../useSystemFlowReferenceNames";
 
 type FlowGoalStepProperties = { systemId: string };
@@ -25,6 +31,11 @@ export function FlowGoalStep({ systemId }: FlowGoalStepProperties) {
     setBusy(true);
     setError(null);
     try {
+      await prepareFlowInstructionsLayout();
+      if (measureFlowInstructions(instructions) > FLOW_INSTRUCTIONS_MAX_ROWS) {
+        setError(t("ui.flow.budgetError"));
+        return;
+      }
       const flow = await createFlowMutation.mutateAsync({
         system_id: systemId,
         name: nameFromPrompt(instructions),
@@ -33,7 +44,7 @@ export function FlowGoalStep({ systemId }: FlowGoalStepProperties) {
       });
       await navigateToSystemFlows(router, flow);
     } catch (error_) {
-      setError(error_ instanceof Error ? error_.message : String(error_));
+      setError(flowInstructionErrorMessage(error_, t));
     } finally {
       setBusy(false);
     }
@@ -41,16 +52,15 @@ export function FlowGoalStep({ systemId }: FlowGoalStepProperties) {
 
   return (
     <form onSubmit={(event) => void submit(event)}>
-      <label htmlFor="flow-prompt">{t("ui.flow.instructions")}</label>
-      <MarkdownEditor
-        ariaLabel={t("ui.flow.instructions")}
-        flowReferenceNames={flowReferenceNames}
+      <FlowInstructionsField
         id="flow-prompt"
-        minRows={6}
-        placeholder={t("ui.flow.instructionsPlaceholder")}
-        required
+        flowReferenceNames={flowReferenceNames}
+        error={error === t("ui.flow.budgetError") ? error : null}
         value={instructions}
-        onChange={setInstructions}
+        onChange={(value) => {
+          setInstructions(value);
+          setError(null);
+        }}
       />
       {error ? (
         <div className="error" role="alert">

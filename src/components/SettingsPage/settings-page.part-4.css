@@ -1,22 +1,21 @@
-
 .ghost-danger-button {
-  color: var(--danger-text);
-  padding: 8px 10px;
+  color: var(--fl-color-status-danger-text);
+  padding: var(--fl-layout-space-2) var(--fl-layout-space-2-5);
 }
 
 .success {
-  color: var(--success-text);
-  font-weight: 700;
+  color: var(--fl-color-status-success-text);
+  font-weight: var(--fl-typography-font-weight-bold);
 }
 
 .settings-error {
   background: rgba(248, 113, 113, 0.14);
-  border: 1px solid rgba(248, 113, 113, 0.45);
-  border-radius: 10px;
-  color: var(--danger-text);
-  font-weight: 700;
+  border: var(--fl-stroke-width-default) solid rgba(248, 113, 113, 0.45);
+  border-radius: 0.625rem;
+  color: var(--fl-color-status-danger-text);
+  font-weight: var(--fl-typography-font-weight-bold);
   margin: 0;
-  padding: 10px 12px;
+  padding: var(--fl-layout-space-2-5) var(--fl-layout-space-3);
 }
 
 .settings-danger-card {
@@ -24,17 +23,18 @@
 }
 
 .danger-button {
-  background: var(--danger-text);
-  border: 1px solid var(--danger-text);
+  background: var(--fl-color-status-danger-text);
+  border: var(--fl-stroke-width-default) solid
+    var(--fl-color-status-danger-text);
   color: white;
 }
 
 .delete-account-confirmation {
-  border: 1px solid rgba(248, 113, 113, 0.45);
-  border-radius: 12px;
+  border: var(--fl-stroke-width-default) solid rgba(248, 113, 113, 0.45);
+  border-radius: 0.75rem;
   display: grid;
-  gap: 10px;
-  padding: 14px;
+  gap: var(--fl-layout-space-2-5);
+  padding: var(--fl-layout-space-3-5);
 }
 
 .delete-account-confirmation h4,
@@ -42,7 +42,7 @@
   margin: 0;
 }
 
-@media (max-width: 980px) {
+@media (max-width: 61.25rem) {
   .environment-summary-grid,
   .environment-management-layout {
     grid-template-columns: minmax(0, 1fr);
@@ -58,14 +58,13 @@
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 40rem) {
   .environment-card-heading,
   .environment-row-header,
   .environment-save-bar {
     align-items: stretch;
     flex-direction: column;
   }
-
 
   .environment-save-bar .settings-actions,
   .environment-save-bar button,

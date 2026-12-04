@@ -6,8 +6,18 @@ import "../src/theme.css";
 import "../src/styles.css";
 import "../src/app-error-boundary.css";
 import "../src/app-not-found.css";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { ApplicationClient } from "./ApplicationClient";
+
+export const metadata: Metadata = {
+  title: "FidesLayer",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+};
 
 export default function RootLayout({
   children,

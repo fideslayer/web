@@ -6,6 +6,7 @@ import {
 } from "./assistant-bootstrap";
 import { clearAuth0TokenFailureSuppression } from "./auth0-token-diagnostics";
 import {
+  assistantAuthorizationScope,
   auth0AuthorizationScope,
   auth0Config,
   auth0RedirectUri,
@@ -56,7 +57,7 @@ export function useAssistantAuthorization(options: Authorization) {
           authorizationParams: {
             audience: auth0Config?.agentMcpAudience,
             redirect_uri: auth0RedirectUri,
-            scope: `${auth0AuthorizationScope} fideslayer:read`,
+            scope: `${auth0AuthorizationScope} ${assistantAuthorizationScope}`,
           },
         }),
       )

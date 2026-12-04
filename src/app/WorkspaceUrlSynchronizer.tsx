@@ -32,6 +32,7 @@ export function WorkspaceUrlSynchronizer() {
     /\/[^/]+\/workspace\/new$/.test(pathname);
   const isAssistantRoute = pathname === "/assistant";
   const isStaticProductRoute =
+    pathname === APP_PATHS.dynamicDashboard ||
     pathname === APP_PATHS.releaseReview ||
     pathname === APP_PATHS.confidenceSpeedometer ||
     pathname === APP_PATHS.settings ||

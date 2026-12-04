@@ -1,33 +1,18 @@
 import { useParams } from "next/navigation";
 import { EnvironmentSettings } from "../../components/SettingsPage/EnvironmentSettings";
-import { SystemRunModelMap } from "../../components/SystemRunModel/SystemRunModelMap";
 import "../../components/SettingsPage/settings-page.css";
 import { useTranslation } from "../../i18n";
-import { useWorkspaceContext } from "../../auth/workspace-context";
-import { newSystemFlowPath } from "../flow-navigation";
 import { useSystemQuery } from "../queries/workspaceData";
-import { workspaceIdForRoute } from "../route-workspace";
 import { EnvironmentSystemResourceState } from "./EnvironmentSystemResourceState";
 import { environmentSystemResourceState } from "./environment-system-resource-state";
 
 export function EnvironmentsPage() {
   const { t } = useTranslation();
-  const {
-    systemId: encodedSystemId = "",
-    workspaceName,
-    workspaceId: routeWorkspaceId,
-  } = useParams<Record<string, string>>() ?? {};
+  const { systemId: encodedSystemId = "" } =
+    useParams<Record<string, string>>() ?? {};
   const systemId = decodeURIComponent(encodedSystemId);
   const systemQuery = useSystemQuery(systemId);
   const system = systemQuery.data;
-  const { selectedWorkspaceId, workspaces } = useWorkspaceContext();
-  const workspaceId =
-    routeWorkspaceId ??
-    workspaceIdForRoute({
-      selectedWorkspaceId,
-      workspaceName,
-      workspaces,
-    });
   const resourceState = environmentSystemResourceState({
     hasSystem: Boolean(system),
     isError: systemQuery.isError,
@@ -47,17 +32,11 @@ export function EnvironmentsPage() {
           state={resourceState === "ready" ? "missing" : resourceState}
         />
       ) : (
-        <>
-          <SystemRunModelMap />
-          <EnvironmentSettings
-            flowCreationPath={
-              newSystemFlowPath(workspaceName, workspaceId, systemId) ??
-              undefined
-            }
-            systemId={systemId}
-            systemName={system.name}
-          />
-        </>
+        <EnvironmentSettings
+          managementOnly
+          systemId={systemId}
+          systemName={system.name}
+        />
       )}
     </section>
   );
