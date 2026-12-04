@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { Provider } from "react-redux";
 import { afterEach, expect, test, vi } from "vitest";
 import { store } from "../app/store";
+import { I18nProvider } from "../i18n";
 import { useApiTokenProvider } from "./use-api-token-provider";
 import {
   attributeClientAuthEvent,
@@ -102,9 +103,11 @@ test.each([false, true])(
         cache={cache}
         authorizationParams={{ audience: "api-regression", scope }}
       >
-        <Provider store={store}>
-          <Probe />
-        </Provider>
+        <I18nProvider initialLocale="en">
+          <Provider store={store}>
+            <Probe />
+          </Provider>
+        </I18nProvider>
       </Auth0Provider>,
     );
     await vi.waitFor(() => expect(ready).toBe(true));
