@@ -158,6 +158,41 @@ test("translation-only rewires do not require a duplicate screenshot", () => {
   );
 });
 
+test("literal text moved to translation keys does not require a screenshot", () => {
+  assert.equal(
+    isTranslationOnlyRewire(["-        Open agent", '+        {t("ui.x.y")}']),
+    true,
+  );
+  assert.equal(
+    isTranslationOnlyRewire([
+      '-  aria-label="Open"',
+      '+  aria-label={t("agent.launcher.open")}',
+    ]),
+    true,
+  );
+  assert.equal(
+    isTranslationOnlyRewire([
+      '+import { useTranslation } from "react-i18next";',
+      "+  const { t } = useTranslation();",
+    ]),
+    true,
+  );
+});
+
+test("translation rewires that remove elements or change styling still require a screenshot", () => {
+  assert.equal(
+    isTranslationOnlyRewire(["-  <Badge>Beta</Badge>", '+  {t("ui.x.beta")}']),
+    false,
+  );
+  assert.equal(
+    isTranslationOnlyRewire([
+      '-  className="launcher-open"',
+      '+  className="launcher-open launcher-active"',
+    ]),
+    false,
+  );
+});
+
 test("exact typography token substitutions do not require duplicate screenshots", () => {
   assert.equal(
     isTypographyTokenMigrationOnly([
