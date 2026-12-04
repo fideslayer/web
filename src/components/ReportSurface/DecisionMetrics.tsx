@@ -37,7 +37,7 @@ export function DecisionMetrics({
         total={reviewEvidence.length}
       />
       <MetricCard
-        help={t("ui.report.runTiming")}
+        help={t("ui.report.help.duration")}
         label={t("ui.report.runTiming")}
         value={duration}
       />

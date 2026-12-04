@@ -94,9 +94,9 @@ function QuestionAnswerSelect({
   const { t } = useTranslation();
   return (
     <label>
-      {t("wf.setup.changeType")}
+      {t("ui.report.answerType")}
       <Select
-        aria-label={t("wf.setup.changeType")}
+        aria-label={t("ui.report.answerType")}
         data={[
           { value: "narrative", label: t("ui.report.answer.narrative") },
           { value: "boolean", label: t("ui.report.answer.boolean") },

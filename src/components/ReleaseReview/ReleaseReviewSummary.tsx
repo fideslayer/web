@@ -69,7 +69,7 @@ export function ReleaseReviewSummary({
       <section className="release-summary-card">
         <SummaryMetric
           help={t("ui.release.help.flowCoverage")}
-          label={t("wf.setup.flows")}
+          label={t("ui.release.flowCoverage")}
           value={t("ui.release.passedRatio", {
             passed: String(passed),
             total: String(total),
@@ -82,14 +82,14 @@ export function ReleaseReviewSummary({
         />
         <SummaryMetric
           help={t("ui.release.help.uncertainty")}
-          label={t("wf.setup.report")}
+          label={t("ui.release.uncertainty")}
           value={t(pluralKey(locale, questions, questionCardForms), {
             count: String(questions),
           })}
         />
         <SummaryMetric
           help={t("ui.release.help.evidenceBundle")}
-          label={t("wf.detail.agentReport")}
+          label={t("ui.release.evidenceBundle")}
           value={t(pluralKey(locale, artifactCount(rows), artifactCountForms), {
             count: String(artifactCount(rows)),
           })}
@@ -124,7 +124,7 @@ export function ReleaseEvidenceBundle() {
     <section className="evidence-bundle-card">
       <h2>
         <HelpLabel help={t("ui.release.help.evidenceBundleCard")}>
-          {t("wf.detail.agentReport")}
+          {t("ui.release.evidenceBundle")}
         </HelpLabel>
       </h2>
       <ul>
