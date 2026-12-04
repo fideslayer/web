@@ -54,6 +54,7 @@
   "app.auth.config.detail": "संरक्षित उत्पाद यूआई परोसने से पहले {missing} सेट करें।",
   "app.auth.config.title": "Auth0 कॉन्फ़िगरेशन आवश्यक है",
   "app.auth.error.title": "प्रमाणीकरण विफल होना",
+  "app.auth.magicLink.openInbox": "अपना इनबॉक्स खोलें",
   "app.auth.magicLink.send": "मुझे साइन-इन लिंक ईमेल करें",
   "app.auth.magicLink.sent": "अपना ईमेल देखें। जारी रखने के लिए साइन-इन लिंक इसी ब्राउज़र में खोलें।",
   "app.auth.passwordless.codeHint": "इसे आने में कुछ सेकंड लग सकते हैं. अपना स्पैम फ़ोल्डर भी जांचें.",
