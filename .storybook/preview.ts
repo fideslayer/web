@@ -3,7 +3,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createElement } from "react";
 import { FidesThemeProvider } from "../src/ui/FidesThemeProvider";
 import { I18nProvider } from "../src/i18n";
-import { LOCALES, loadMessages } from "../src/i18n/locales";
+import { LOCALES, loadMessages, type Locale } from "../src/i18n/locales";
 import "@mantine/core/styles.css";
 import "../design-system/build/css/themes.css";
 import "../src/theme.css";
@@ -18,7 +18,7 @@ const preview: Preview = {
     (Story, context) =>
       createElement(
         I18nProvider,
-        null,
+        { initialLocale: context.parameters.locale as Locale | undefined },
         createElement(
           FidesThemeProvider,
           { forcedColorScheme: context.parameters.colorScheme ?? "dark" },
