@@ -72,8 +72,8 @@ export function RunPhases() {
       <ol>
         <li>{t("ui.report.headlineProgress")}</li>
         <li>{t("ui.coverage.state.running")}</li>
-        <li>{t("ui.report.requiredEvidence")}</li>
-        <li>{t("ui.report.evidenceDetails")}</li>
+        <li>{t("ui.setup.phase.collectingEvidence")}</li>
+        <li>{t("ui.setup.phase.reportReady")}</li>
         <li>{t("ui.report.headlineReady")}</li>
       </ol>
     </div>

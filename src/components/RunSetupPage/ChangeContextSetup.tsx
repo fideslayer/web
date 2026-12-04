@@ -68,7 +68,7 @@ export function ChangeContextSetup({ state, onChange }: Props) {
         </HelpLabel>
         <MarkdownEditor
           ariaLabel={t("wf.setup.summary")}
-          placeholder={t("wf.setup.summary")}
+          placeholder={t("ui.setup.summaryPlaceholder")}
           minRows={3}
           value={state.changeSummary}
           onChange={(changeSummary) => onChange({ changeSummary })}
