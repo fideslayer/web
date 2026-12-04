@@ -1,21 +1,61 @@
-import { Link } from "react-router-dom";
-import { Button, Group, Paper, Stack, Text, Title } from "@mantine/core";
+import { useCatalogSearchParameters } from "../use-catalog-search-parameters";
+import { useState } from "react";
+import Link from "next/link";
 import {
-  useDeleteWorkspaceReportMutation,
-  useWorkspaceReportsQuery,
-} from "../queries/workspaceReports";
+  Alert,
+  Button,
+  Group,
+  Loader,
+  Paper,
+  Stack,
+  Text,
+  Title,
+} from "@mantine/core";
+import { useDeleteWorkspaceReportMutation } from "../queries/workspaceReports";
+import { useReportsQuery } from "../queries/flowsAndRuns";
 import { useTranslation } from "../../i18n";
 import { APP_PATHS } from "../paths";
-import { DEFAULT_WORKSPACE_ID } from "../../workspaceReports";
-
+import { ReportCatalogSearchControls } from "./ReportCatalogSearchControls";
+import { ReportRegistryList } from "./ReportRegistryList";
+import {
+  filterWorkspaceReports,
+  reportCatalogSearchFromSearchParameters,
+  serializeReportCatalogSearch,
+} from "./reportCatalogSearch";
+import { useWorkspaceReportScope } from "./workspace-report-scope";
 export function ReportsPage() {
-  const reportsQuery = useWorkspaceReportsQuery(DEFAULT_WORKSPACE_ID);
-  const deleteReport = useDeleteWorkspaceReportMutation(DEFAULT_WORKSPACE_ID);
+  const { searchParameters, replaceSearchParameters } =
+    useCatalogSearchParameters();
+  const { workspaceName } = useWorkspaceReportScope();
+  const reportsQuery = useReportsQuery();
+  const deleteReport = useDeleteWorkspaceReportMutation();
   const reports = reportsQuery.data ?? [];
+  const reportsAvailable = reports.length > 0 ? reports : [];
+  const query = reportCatalogSearchFromSearchParameters(searchParameters);
+  const filteredReports = filterWorkspaceReports(reportsAvailable, query);
   const { t } = useTranslation();
-
-  const remove = async (reportId: string) => {
-    await deleteReport.mutateAsync(reportId);
+  const [reportPendingDeletion, setReportPendingDeletion] = useState<{
+    id: string;
+    name: string;
+  } | null>(null);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
+  const [deletedReportName, setDeletedReportName] = useState<string | null>(
+    null,
+  );
+  const remove = async () => {
+    if (!reportPendingDeletion) return;
+    setDeleteError(null);
+    try {
+      await deleteReport.mutateAsync(reportPendingDeletion.id);
+      setDeletedReportName(reportPendingDeletion.name);
+      setReportPendingDeletion(null);
+    } catch (error) {
+      setDeleteError(
+        error instanceof Error
+          ? error.message
+          : t("ui.workspaceReports.deleteFailed"),
+      );
+    }
   };
 
   return (
@@ -23,55 +63,86 @@ export function ReportsPage() {
       <Stack className="page-header" gap="xs">
         <p className="eyebrow">{t("ui.workspaceReports.eyebrow")}</p>
         <Title order={2}>{t("ui.workspaceReports.title")}</Title>
-        <Text c="dimmed">{t("ui.workspaceReports.description")}</Text>
-        <Button component={Link} to={APP_PATHS.newReport} w="fit-content">
+        <Text c="var(--fl-color-text-muted)">
+          {t("ui.workspaceReports.description")}
+        </Text>
+        <Button
+          component={Link}
+          disabled={!workspaceName}
+          href={APP_PATHS.workspaceNewReport(workspaceName)}
+          w="fit-content"
+        >
           {t("ui.workspaceReports.create")}
         </Button>
       </Stack>
-      {reports.length ? (
-        <ul className="report-registry-list">
-          {reports.map((report) => (
-            <li key={report.id}>
-              <Paper withBorder p="md">
-                <Stack gap="xs">
-                  <Text fw={600}>{report.name}</Text>
-                  <Text c="dimmed">
-                    {report.description ||
-                      t("ui.workspaceReports.noDescription")}
-                  </Text>
-                  <Group>
-                    <Button
-                      component={Link}
-                      to={APP_PATHS.report(report.id)}
-                      variant="subtle"
-                    >
-                      {t("ui.workspaceReports.edit")}
-                    </Button>
-                    <Button
-                      onClick={() => {
-                        void remove(report.id);
-                      }}
-                      variant="subtle"
-                      color="red"
-                    >
-                      {t("ui.workspaceReports.delete")}
-                    </Button>
-                  </Group>
-                </Stack>
-              </Paper>
-            </li>
-          ))}
-        </ul>
-      ) : (
+      {deletedReportName ? (
+        <Alert aria-live="polite" color="green" role="status">
+          {t("ui.workspaceReports.deleteSuccess", { name: deletedReportName })}
+        </Alert>
+      ) : null}
+      {reportsQuery.isPending ? (
+        <Group aria-live="polite" gap="xs">
+          <Loader size="sm" />
+          <Text c="dimmed">{t("ui.workspaceReports.loading")}</Text>
+        </Group>
+      ) : null}
+      {reportsQuery.isError ? (
+        <Alert
+          color="red"
+          role="alert"
+          title={t("ui.workspaceReports.loadFailed")}
+        >
+          <Stack align="flex-start" gap="xs">
+            <Text>{t("ui.workspaceReports.loadFailedDescription")}</Text>
+            <Button onClick={() => void reportsQuery.refetch()} variant="light">
+              {t("ui.workspaceReports.retry")}
+            </Button>
+          </Stack>
+        </Alert>
+      ) : null}
+      {!reportsQuery.isPending && !reportsQuery.isError ? (
+        <ReportCatalogSearchControls
+          filteredCount={filteredReports.length}
+          totalCount={reportsAvailable.length}
+          onQueryChange={(nextQuery) =>
+            replaceSearchParameters(serializeReportCatalogSearch(nextQuery))
+          }
+          query={query}
+        />
+      ) : null}
+      {!reportsQuery.isPending &&
+      !reportsQuery.isError &&
+      filteredReports.length > 0 ? (
+        <ReportRegistryList
+          deleteError={deleteError}
+          isDeleting={deleteReport.isPending}
+          reportPendingDeletionId={reportPendingDeletion?.id ?? null}
+          reports={filteredReports}
+          workspaceName={workspaceName}
+          onCancelDelete={() => setReportPendingDeletion(null)}
+          onConfirmDelete={() => void remove()}
+          onRequestDelete={(report) => {
+            setDeletedReportName(null);
+            setDeleteError(null);
+            setReportPendingDeletion({ id: report.id, name: report.name });
+          }}
+        />
+      ) : !reportsQuery.isPending &&
+        !reportsQuery.isError &&
+        reportsAvailable.length === 0 ? (
         <Paper className="empty" withBorder p="xl">
           <Stack align="flex-start">
             <Text>{t("ui.workspaceReports.empty")}</Text>
-            <Button component={Link} to={APP_PATHS.newReport}>
+            <Button
+              component={Link}
+              disabled={!workspaceName}
+              href={APP_PATHS.workspaceNewReport(workspaceName)}
+            >
               {t("ui.workspaceReports.create")}
             </Button>
           </Stack>
         </Paper>
-      )}
+      ) : null}
     </section>
   );
 }

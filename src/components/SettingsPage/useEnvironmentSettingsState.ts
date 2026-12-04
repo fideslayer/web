@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
-import { useEnvironmentPromptsQuery } from "../../app/queries/systems";
+import { useSystemsQuery } from "../../app/queries/systems";
+import { useRenameSystemMutation } from "../../app/queries/workspaceData";
 import {
   emptyEnvironmentDraft,
   useEnvironmentSettingsDraftActions,
@@ -13,6 +14,8 @@ export interface EnvironmentSettingsProps {
   initialEnvironments?: EnvironmentPromptDraft[];
   initialError?: string | null;
   loadOnMount?: boolean;
+  /** Undefined edits the shared list; a System id edits that System's own list. */
+  systemId?: string;
 }
 
 export function useEnvironmentSettingsState({
@@ -20,8 +23,10 @@ export function useEnvironmentSettingsState({
   initialEnvironments,
   initialError = null,
   loadOnMount = true,
+  systemId,
 }: EnvironmentSettingsProps = {}) {
-  const environmentsQuery = useEnvironmentPromptsQuery();
+  const systemsQuery = useSystemsQuery();
+  const renameSystem = useRenameSystemMutation();
   const [state, setState] = useState<EnvironmentSettingsState>(() => {
     const environments = initialEnvironments ?? [];
     return { selectedEnvironment: environments[0]?.id ?? "", environments };
@@ -32,6 +37,7 @@ export function useEnvironmentSettingsState({
     initialCreateModalOpen,
   );
   const [createDraft, setCreateDraft] = useState(emptyEnvironmentDraft);
+  const [createSystemId, setCreateSystemId] = useState<string | undefined>();
   const [createError, setCreateError] = useState<string | null>(null);
   const actions = useEnvironmentSettingsDraftActions({
     setError,
@@ -40,10 +46,17 @@ export function useEnvironmentSettingsState({
   });
 
   useEffect(() => {
-    if (!loadOnMount || !environmentsQuery.data) return;
-    const environments = environmentsQuery.data;
-    setState({ selectedEnvironment: environments[0]?.id ?? "", environments });
-  }, [environmentsQuery.data, loadOnMount]);
+    if (!loadOnMount || !systemsQuery.environmentsQuery.data) return;
+    const environments = systemsQuery.environments;
+    setState({
+      selectedEnvironment: environments[0]?.id ?? "",
+      environments,
+    });
+  }, [
+    loadOnMount,
+    systemsQuery.environments,
+    systemsQuery.environmentsQuery.data,
+  ]);
 
   const selected = useMemo(
     () =>
@@ -52,21 +65,31 @@ export function useEnvironmentSettingsState({
       ) ?? state.environments[0],
     [state],
   );
+  const completeCount = state.environments.filter(
+    (item) => item.name.trim() && item.prompt.trim(),
+  ).length;
   const persistence = useEnvironmentSettingsPersistence(
     state,
     setState,
     setSaved,
     setError,
+    systemId,
   );
   const createEnvironment = () => {
     const { name, prompt } = createDraft;
     if (![name, prompt].every((value) => value.trim())) {
-      setCreateError(
+      return setCreateError(
         "Environment key and prompt are required before adding an environment.",
       );
-      return;
     }
-    if (actions.addEnvironment(name.trim(), prompt.trim(), setCreateError)) {
+    if (
+      actions.addEnvironment(
+        createSystemId,
+        name.trim(),
+        prompt.trim(),
+        setCreateError,
+      )
+    ) {
       setCreateModalOpen(false);
     }
   };
@@ -74,20 +97,29 @@ export function useEnvironmentSettingsState({
   return {
     ...actions,
     ...persistence,
+    completeCount,
     createDraft,
     createEnvironment,
     createError,
     createModalOpen,
     error,
-    loading: loadOnMount && environmentsQuery.isLoading,
+    loading: loadOnMount && systemsQuery.environmentsQuery.isLoading,
+    resourceUnavailable: loadOnMount && systemsQuery.environmentsQuery.isError,
+    retryResource: () => void systemsQuery.environmentsQuery.refetch(),
+    retryingResource: systemsQuery.environmentsQuery.isFetching,
     saved,
     selected,
     state,
+    systems: systemsQuery.systems,
     closeCreateModal: () => {
       setCreateModalOpen(false);
       setCreateError(null);
     },
-    openCreateModal: () => {
+    renameSystem: (systemId: string, name: string) => {
+      if (name.trim()) renameSystem.mutate({ systemId, name: name.trim() });
+    },
+    openCreateModal: (targetSystemId?: string) => {
+      setCreateSystemId(targetSystemId);
       setCreateDraft(emptyEnvironmentDraft);
       setCreateError(null);
       setCreateModalOpen(true);

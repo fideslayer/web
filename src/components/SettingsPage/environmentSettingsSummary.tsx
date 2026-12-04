@@ -11,11 +11,21 @@ export function EnvironmentSummary({
   selected: EnvironmentPromptDraft | undefined;
 }) {
   const { t } = useTranslation();
+  const systemCount = new Set(
+    environments.flatMap((environment) =>
+      environment.systemId ? [environment.systemId] : [],
+    ),
+  ).size;
   return (
     <section
       className="environment-summary-grid"
       aria-label={t("ui.env.environments")}
     >
+      <SummaryItem
+        label={t("ui.env.managedSystems")}
+        value={systemCount}
+        note={t("ui.env.managedSystemsNote")}
+      />
       <SummaryItem
         label={t("ui.env.environments")}
         value={environments.length}
@@ -28,12 +38,19 @@ export function EnvironmentSummary({
       />
       <SummaryItem
         label={t("ui.env.selectedPreview")}
-        value={selected?.name.trim() || t("ui.env.none")}
-        note={selected?.prompt.trim() || t("ui.env.previewFirst")}
+        value={
+          selected?.systemId ? t("ui.env.systemList") : t("ui.env.sharedList")
+        }
+        note={
+          selected?.name.trim()
+            ? `${selected.name.trim()} ${t("ui.env.environment")}`
+            : t("ui.env.previewFirst")
+        }
       />
     </section>
   );
 }
+
 function SummaryItem({
   label,
   note,

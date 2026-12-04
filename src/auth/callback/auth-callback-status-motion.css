@@ -1,0 +1,23 @@
+@keyframes auth-callback-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes auth-callback-progress {
+  0%,
+  100% {
+    transform: translateX(-40%);
+  }
+  50% {
+    transform: translateX(140%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-callback-spinner,
+  .auth-callback-progress-value {
+    animation: none;
+  }
+  .auth-callback-progress-value {
+    transform: none;
+  }
+}

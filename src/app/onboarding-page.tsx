@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { Info, Settings2, Sparkles } from "lucide-react";
 import { workspaceUrlSegment } from "../auth/workspace-url";
 import { useWorkspaceContext } from "../auth/workspace-context";
@@ -26,7 +26,7 @@ export function OnboardingPage() {
             {t("onboarding.description")}
           </p>
         </div>
-        <Link className="onboarding-back-link" to={APP_PATHS.home}>
+        <Link className="onboarding-back-link" href={APP_PATHS.home}>
           {t("onboarding.back")}
         </Link>
       </div>
@@ -44,7 +44,7 @@ export function OnboardingPage() {
             <p>{t("onboarding.guided.description")}</p>
             <Link
               className="onboarding-choice-action onboarding-choice-action-primary"
-              to={`${APP_PATHS.assistant}?onboarding=1`}
+              href={`${APP_PATHS.assistant}?onboarding=1`}
             >
               {t("onboarding.guided.action")}
             </Link>
@@ -61,7 +61,7 @@ export function OnboardingPage() {
             </p>
             <h2>{t("onboarding.manual.title")}</h2>
             <p>{t("onboarding.manual.description")}</p>
-            <Link className="onboarding-choice-action" to={newSystemPath}>
+            <Link className="onboarding-choice-action" href={newSystemPath}>
               {t("onboarding.manual.action")}
             </Link>
           </div>

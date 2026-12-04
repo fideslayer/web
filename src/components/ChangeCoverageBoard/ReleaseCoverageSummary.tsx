@@ -1,3 +1,5 @@
+import { Badge, Group, Text } from "@mantine/core";
+
 import { useTranslation } from "../../i18n";
 import {
   coverageCounts,
@@ -30,12 +32,14 @@ export function ReleaseCoverageSummary({
   } as const;
 
   return (
-    <div className="coverage-summary">
+    <Group gap="xs" wrap="wrap">
       {states.map((state) => (
-        <span key={state}>
-          {labels[state]}: <strong>{counts[state]}</strong>
-        </span>
+        <Badge key={state} size="lg" variant="default">
+          <Text component="span" fw={500} inherit>
+            {labels[state]}: {counts[state]}
+          </Text>
+        </Badge>
       ))}
-    </div>
+    </Group>
   );
 }

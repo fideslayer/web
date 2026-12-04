@@ -6,8 +6,7 @@ import {
 import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
 import { uniqueEnvironmentId } from "./environmentSettingsHelpers";
 
-export const emptyEnvironmentDraft: EnvironmentPromptDraft = {
-  id: "",
+export const emptyEnvironmentDraft = {
   name: "",
   prompt: "",
 };
@@ -46,7 +45,9 @@ export function useEnvironmentSettingsDraftActions({
     mutate((current) => removeEnvironment(current, id));
   const select = (id: string) =>
     setState((current) => ({ ...current, selectedEnvironment: id }));
+  // systemId undefined adds to the shared list; a System id adds to that System's own list.
   const addEnvironment = (
+    systemId: string | undefined,
     name: string,
     prompt: string,
     setCreateError: (value: string) => void,
@@ -55,10 +56,12 @@ export function useEnvironmentSettingsDraftActions({
     mutate((current) => {
       if (
         current.environments.some(
-          (environment) => environment.name.trim() === name,
+          (environment) =>
+            environment.systemId === systemId &&
+            environment.name.trim() === name,
         )
       ) {
-        setCreateError(`Environment key ${name} already exists.`);
+        setCreateError(`Environment name ${name} already exists.`);
         return current;
       }
       wasAdded = true;
@@ -66,7 +69,7 @@ export function useEnvironmentSettingsDraftActions({
       return {
         ...current,
         selectedEnvironment: id,
-        environments: [...current.environments, { id, name, prompt }],
+        environments: [...current.environments, { id, systemId, name, prompt }],
       };
     });
     return wasAdded;

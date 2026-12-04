@@ -6,42 +6,78 @@ const providerUrl = new URL(
   "../src/agent/AgentRuntimeProvider.tsx",
   import.meta.url,
 );
+const clientUrl = new URL(
+  "../src/agent/agentRuntimeClient.ts",
+  import.meta.url,
+);
 const mobileSmokeUrl = new URL("mobile-overflow-smoke.mjs", import.meta.url);
-const nginxConfigUrl = new URL("../nginx.conf.template", import.meta.url);
-const appLayoutUrl = new URL("../src/app/layout.tsx", import.meta.url);
+const nextConfigUrl = new URL("../next.config.mjs", import.meta.url);
+const sidebarUrl = new URL(
+  "../src/agent/resizable-agent-sidebar.tsx",
+  import.meta.url,
+);
+const appLayoutUrl = new URL("../src/app/AppShell.tsx", import.meta.url);
 const appShellLayoutCssUrl = new URL(
   "../src/app-shell-layout.css",
   import.meta.url,
 );
 const appStateUrl = new URL("../src/app/state.tsx", import.meta.url);
-const appUrl = new URL("../src/App.tsx", import.meta.url);
+const appUrl = new URL("../src/next/ApplicationLayout.tsx", import.meta.url);
 const authenticatedAppUrl = new URL(
-  "../src/auth/AuthenticatedApp.tsx",
+  "../src/auth/AuthenticatedRoute.tsx",
+  import.meta.url,
+);
+const authenticatedSessionProvidersUrl = new URL(
+  "../src/auth/AuthenticatedSessionProviders.tsx",
   import.meta.url,
 );
 
 test("the availability probe reaches the CopilotKit base path without a redirect", async () => {
   // These URLs are fixed repository-local paths, not user-controlled input.
-  const [source, mobileSmoke, nginxConfig] = await Promise.all([
+  const [client, mobileSmoke, nextConfig] = await Promise.all([
     // eslint-disable-next-line security/detect-non-literal-fs-filename
-    readFile(providerUrl, "utf8"),
+    readFile(clientUrl, "utf8"),
     // eslint-disable-next-line security/detect-non-literal-fs-filename
     readFile(mobileSmokeUrl, "utf8"),
     // eslint-disable-next-line security/detect-non-literal-fs-filename
-    readFile(nginxConfigUrl, "utf8"),
+    readFile(nextConfigUrl, "utf8"),
   ]);
 
-  assert.match(source, /fetch\(agentRuntimeUrl,\s*\{/);
-  assert.match(source, /method:\s*"POST"/);
-  assert.match(source, /"content-type":\s*"application\/json"/);
-  assert.match(source, /body:\s*JSON\.stringify\(\{ method:\s*"info" \}\)/);
-  assert.doesNotMatch(source, /`\$\{agentRuntimeUrl\}\/info`/);
+  assert.match(client, /fetchImpl\(runtimeUrl,\s*\{/);
+  assert.match(client, /method:\s*"POST"/);
+  assert.match(client, /"content-type":\s*"application\/json"/);
+  assert.match(client, /body:\s*JSON\.stringify\(\{ method:\s*"info" \}\)/);
+  assert.doesNotMatch(client, /`\$\{runtimeUrl\}\/info`/);
   assert.match(mobileSmoke, /path === "\/api\/copilotkit"/);
   assert.doesNotMatch(mobileSmoke, /path === "\/api\/copilotkit\/info"/);
+  assert.match(nextConfig, /source: "\/api\/copilotkit\/:path\*"/);
+  assert.match(nextConfig, /user-facing-agent-runtime:8787/);
+});
+
+test("the browser forwards the MCP bearer token to runtime discovery and execution", async () => {
+  // This is a fixed repository-local source file, not user-controlled input.
+  const [source, client] = await Promise.all([
+    // eslint-disable-next-line security/detect-non-literal-fs-filename
+    readFile(providerUrl, "utf8"),
+    // eslint-disable-next-line security/detect-non-literal-fs-filename
+    readFile(clientUrl, "utf8"),
+  ]);
+
+  assert.ok(client.includes("Authorization:"));
+  assert.ok(source.includes("available && !screenshotMode && token"));
+  assert.ok(source.includes("headers={agentRuntimeHeaders(token)}"));
+});
+
+test("screenshot mode renders the deterministic agent sidebar fixture immediately", async () => {
+  // This is a fixed repository-local source file, not user-controlled input.
+  // eslint-disable-next-line security/detect-non-literal-fs-filename
+  const source = await readFile(sidebarUrl, "utf8");
+
   assert.match(
-    nginxConfig,
-    /location = \/api\/copilotkit \{\s*proxy_pass http:\/\/user-facing-agent-runtime:8787\/api\/copilotkit;/,
+    source,
+    /const showAgent = agentRuntimeAvailable \|\| screenshotMode;/,
   );
+  assert.match(source, /if \(!showAgent && !showRecoveryPanel\)/);
 });
 
 test("the app shell uses the full-width grid when the agent runtime is unavailable", async () => {
@@ -49,10 +85,10 @@ test("the app shell uses the full-width grid when the agent runtime is unavailab
   // eslint-disable-next-line security/detect-non-literal-fs-filename
   const source = await readFile(appLayoutUrl, "utf8");
 
-  assert.match(source, /useAgentRuntimeAvailable/);
+  assert.match(source, /useAppSelector\(selectAgentRuntimeAvailable\)/);
   assert.match(
     source,
-    /isFullWidthLayout = isAssistantPage \|\| !agentRuntimeAvailable/,
+    /routeOwnsAgent \|\| \(!agentRuntimeAvailable && !tokenError\)/,
   );
   assert.match(source, /isFullWidthLayout \? "layout--full-width"/);
 });
@@ -87,12 +123,38 @@ test("an agent runtime 401 does not expire the authenticated product session", a
   assert.doesNotMatch(provider, /onSessionExpired/);
   assert.doesNotMatch(provider, /response\.status === 401/);
   assert.doesNotMatch(provider, /isUnauthorizedAgentError\(error\)/);
-  assert.match(provider, /if \(!token\) \{\s*setAvailable\(false\);/);
-  assert.match(provider, /onError=\{\(\) => \{\s*setAvailable\(false\);/);
+  assert.match(
+    provider,
+    /if \(!token\) \{\s*dispatch\(agentDisconnected\(\)\);/,
+  );
+  assert.match(
+    provider,
+    /onError=\{\(\) => \{\s*dispatch\(agentRuntimeUnavailable\(\)\);/,
+  );
   assert.doesNotMatch(app, /onSessionExpired=/);
   assert.doesNotMatch(authenticatedApp, /sessionExpired/);
   assert.doesNotMatch(authenticatedApp, /SessionExpiredScreen/);
   assert.doesNotMatch(authenticatedApp, /onSessionExpired=/);
   assert.doesNotMatch(authenticatedApp, /if \(tokenError\)/);
   assert.doesNotMatch(authenticatedApp, /if \(!agentToken\)/);
+});
+
+test("a failed agent token request remains visible and offers reconnection", async () => {
+  const [provider, authenticatedRoute, authenticatedSessionProviders] =
+    await Promise.all([
+      // eslint-disable-next-line security/detect-non-literal-fs-filename
+      readFile(providerUrl, "utf8"),
+      // eslint-disable-next-line security/detect-non-literal-fs-filename
+      readFile(authenticatedAppUrl, "utf8"),
+      // eslint-disable-next-line security/detect-non-literal-fs-filename
+      readFile(authenticatedSessionProvidersUrl, "utf8"),
+    ]);
+  const authenticatedApp = `${authenticatedRoute}\n${authenticatedSessionProviders}`;
+
+  assert.match(authenticatedApp, /error: agentTokenError/);
+  assert.match(authenticatedApp, /tokenError=\{agentTokenError\}/);
+  assert.match(authenticatedApp, /reconnectRequestId/);
+  assert.match(authenticatedApp, /clearAuth0TokenFailureSuppression\(\)/);
+  assert.match(provider, /tokenError: Error \| null/);
+  assert.match(provider, /agentTokenAcquisitionFailed/);
 });

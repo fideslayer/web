@@ -1,6 +1,6 @@
-import { useCopilotAction } from "@copilotkit/react-core";
+import { useCopilotAction } from "@copilotkit/react-core"; // screenshot-policy: nonvisual-navigation-rewire — native Next navigation; rendered content unchanged.
 import { ExternalLink, FileCheck2, Play, Server } from "lucide-react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { useTranslation, type TranslationKey } from "../../i18n";
 import {
   productCardsFromActionResult,
@@ -44,7 +44,7 @@ export function ProductCards({ cards }: { cards: ProductCard[] }) {
             <Link
               className="agent-product-card"
               key={`${card.kind}-${card.id}`}
-              to={card.path}
+              href={card.path}
             >
               <span className="agent-product-card-icon" aria-hidden="true">
                 <Icon size={16} strokeWidth={2} />

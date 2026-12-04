@@ -1,7 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { MemoryRouter } from "react-router-dom";
+import { Button } from "@mantine/core";
+import { Link, MemoryRouter } from "react-router-dom";
 import { flows, runs } from "../../stories/sampleData";
 import type { Flow, Run } from "../../api";
+import "../ReleaseReview/coverage.css";
 import { ChangeCoverageBoard } from "./ChangeCoverageBoard";
 
 const meta = {
@@ -19,11 +21,11 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const missingSkillFlow: Flow = {
+const missingInstructionsFlow: Flow = {
   ...flows[0],
   id: "flow-missing-env",
   name: "Billing preview",
-  skill: "",
+  instructions: "",
 };
 
 const staleFlow: Flow = {
@@ -44,10 +46,10 @@ const staleRun: Run = {
 
 export const MixedCoverage: Story = {
   args: {
-    flows: [...flows, missingSkillFlow, staleFlow],
+    flows: [...flows, missingInstructionsFlow, staleFlow],
     runs: [...runs, staleRun],
     onOpenRun: () => undefined,
-    onStartRun: () => undefined,
+    onStartRun: async () => undefined,
   },
 };
 
@@ -66,7 +68,21 @@ export const NoChangesConfigured: Story = {
     flows: [],
     runs: [],
     onOpenRun: () => undefined,
-    onStartRun: () => undefined,
+    onStartRun: async () => undefined,
+  },
+};
+
+export const NoChangesConfiguredWithAction: Story = {
+  args: {
+    ...NoChangesConfigured.args,
+    emptyAction: (
+      <Button
+        component={Link}
+        to="/workspaces/development/systems/demo-system/flow/new"
+      >
+        New Flow
+      </Button>
+    ),
   },
 };
 
@@ -75,6 +91,17 @@ export const NeedsRun: Story = {
     flows: [flows[0]],
     runs: [],
     onOpenRun: () => undefined,
-    onStartRun: () => undefined,
+    onStartRun: async () => undefined,
   },
+};
+
+export const RunStartFailure: Story = {
+  args: {
+    ...NeedsRun.args,
+    initialStartFailed: true,
+  },
+};
+
+export const ReleaseReviewStyleIsolation: Story = {
+  args: MixedCoverage.args,
 };

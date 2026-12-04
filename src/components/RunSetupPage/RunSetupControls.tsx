@@ -15,7 +15,11 @@ export function SetupStepper({
     <ol className="setup-stepper" aria-label={t("wf.setup.runSetup")}>
       {steps.map((step, index) => (
         <li className={stepClass(step, index, activeStep)} key={step.key}>
-          <button type="button" onClick={() => onSelect(index)}>
+          <button
+            aria-current={index === activeStep ? "step" : undefined}
+            type="button"
+            onClick={() => onSelect(index)}
+          >
             <span>{step.ready ? String.fromCodePoint(0x2713) : index + 1}</span>
             <strong>{t(step.label)}</strong>
           </button>

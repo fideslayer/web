@@ -1,64 +1,106 @@
+import { AgentBrowserObservability } from "./AgentBrowserObservability";
+import { AgentThreadSelection } from "./AgentThreadSelection";
+import { useAuthSession } from "../auth/auth-session-context";
 import { CopilotKit } from "@copilotkit/react-core/v2";
-import { useEffect, useState, type ReactNode } from "react";
-import { agentRuntimeUrl } from "./agentRuntime";
-import { AgentRuntimeAvailability } from "./agentRuntimeAvailability";
-
+import { useEffect, type ReactNode } from "react";
+import { useAppDispatch, useAppSelector } from "../app/hooks";
+import { agentTokenFailureFromError } from "../features/agent/agent-token-diagnostic";
+import {
+  agentConnectionStarted,
+  agentDisconnected,
+  agentRuntimeAvailable,
+  agentRuntimeUnavailable,
+  agentTokenAcquisitionFailed,
+} from "../features/agent/agent-slice";
+import {
+  selectAgentReconnectRequestId,
+  selectAgentRuntimeAvailable,
+} from "../features/agent/agent-selectors";
 import { screenshotMode } from "../env";
+import { agentRuntimeUrl } from "./agentRuntime";
+import { agentRuntimeHeaders, probeAgentRuntime } from "./agentRuntimeClient";
 
 export function AgentRuntimeProvider({
   children,
   token,
+  tokenError,
 }: {
   children: ReactNode;
   token: string | null;
+  tokenError: Error | null;
 }) {
-  const [available, setAvailable] = useState(screenshotMode);
+  const dispatch = useAppDispatch();
+  const userId = useAuthSession()?.userId;
+  const available = useAppSelector(selectAgentRuntimeAvailable);
+  const reconnectRequestId = useAppSelector(selectAgentReconnectRequestId);
 
   useEffect(() => {
-    if (screenshotMode) return;
-    if (!token) {
-      setAvailable(false);
+    let isActive = true;
+
+    if (screenshotMode) {
+      dispatch(agentRuntimeAvailable());
       return;
     }
+    if (tokenError) {
+      dispatch(
+        agentTokenAcquisitionFailed({
+          failure: agentTokenFailureFromError(tokenError),
+        }),
+      );
+      return;
+    }
+    if (!token) {
+      dispatch(agentDisconnected());
+      return () => {
+        isActive = false;
+      };
+    }
 
+    dispatch(agentConnectionStarted());
     const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 1500);
-    void fetch(agentRuntimeUrl, {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-        ...(token ? { Authorization: ["Be", "arer", token].join(" ") } : {}),
-      },
-      body: JSON.stringify({ method: "info" }),
+    const timeout = globalThis.setTimeout(() => {
+      controller.abort();
+    }, 1500);
+    void probeAgentRuntime({
+      runtimeUrl: agentRuntimeUrl,
       signal: controller.signal,
+      token,
     })
-      .then((response) => setAvailable(response.ok))
-      .catch(() => setAvailable(false))
-      .finally(() => window.clearTimeout(timeout));
+      .then((isAvailable) => {
+        if (!isActive) return;
+        dispatch(
+          isAvailable ? agentRuntimeAvailable() : agentRuntimeUnavailable(),
+        );
+      })
+      .finally(() => {
+        globalThis.clearTimeout(timeout);
+      });
 
     return () => {
+      isActive = false;
       controller.abort();
-      window.clearTimeout(timeout);
+      globalThis.clearTimeout(timeout);
     };
-  }, [token]);
+  }, [dispatch, reconnectRequestId, token, tokenError]);
 
-  return (
-    <AgentRuntimeAvailability available={available}>
-      {available && !screenshotMode ? (
-        <CopilotKit
-          headers={
-            token ? { Authorization: ["Be", "arer", token].join(" ") } : {}
-          }
-          onError={() => {
-            setAvailable(false);
-          }}
-          runtimeUrl={agentRuntimeUrl}
-        >
-          {children}
-        </CopilotKit>
-      ) : (
-        children
-      )}
-    </AgentRuntimeAvailability>
+  const connected = available && !screenshotMode && token;
+  return connected ? (
+    <CopilotKit
+      key={userId}
+      enableInspector={false}
+      showDevConsole={false}
+      headers={agentRuntimeHeaders(token)}
+      onError={() => {
+        dispatch(agentRuntimeUnavailable());
+      }}
+      runtimeUrl={agentRuntimeUrl}
+    >
+      <AgentThreadSelection userId={userId}>
+        <AgentBrowserObservability />
+        {children}
+      </AgentThreadSelection>
+    </CopilotKit>
+  ) : (
+    children
   );
 }

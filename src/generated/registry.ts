@@ -4,6 +4,40 @@
  */
 
 export interface paths {
+  "/api-docs/openapi.json": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Serves the `OpenAPI` JSON document. */
+    get: operations["openapi_json"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/client-auth/diagnostics": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Records a deliberately narrow, credential-free Auth0 token-acquisition failure. */
+    post: operations["ingest_client_auth_diagnostic"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/flows": {
     parameters: {
       query?: never;
@@ -11,11 +45,38 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** List flows */
-    get: operations["get_api_v1_flows"];
+    /** Lists flows visible to the request principal. */
+    get: operations["list_flows"];
     put?: never;
-    /** Create a flow */
-    post: operations["post_api_v1_flows"];
+    /**
+     * Creates an environment-agnostic standalone or composite Flow; `/flow-name` in `instructions` calls a named Flow.
+     * @description A Flow can stand alone or compose other Flows. Before authoring `instructions`, list the authorized
+     *     workspace's existing Flows. In an MCP client, call `registry__list_flows`; when a requested
+     *     prerequisite (such as sign-in, email OTP, setup, or navigation) has an existing Flow, compose it
+     *     with its exact `/flow-name` token rather than replacing it with generic prose. Each `/flow-name`
+     *     reference calls the Flow named `flow-name` in textual order before the next instruction. The
+     *     reference is a composition token, not a URL. Do not include target URLs, hostnames, ports,
+     *     deployment names, credentials, or execution location in `instructions`; the selected Registry-owned
+     *     Environment supplies target-specific access instructions when a Run is created.
+     */
+    post: operations["create_flow"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/flows/create-after-discovery": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Creates a Flow after validating the discovery capability and composition. */
+    post: operations["create_flow_after_discovery"];
     delete?: never;
     options?: never;
     head?: never;
@@ -29,10 +90,128 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    get?: never;
-    /** Updates one persisted Flow after authorization for its owning System. */
+    /** Reads one persisted Flow after authorization for its owning System. */
+    get: operations["get_flow"];
+    /**
+     * Updates one persisted standalone or composite Flow after authorization for its owning System.
+     * @description Before authoring `instructions`, list the authorized workspace's existing Flows. In an MCP client, call
+     *     `registry__list_flows`; when a requested prerequisite (such as sign-in, email OTP, setup, or
+     *     navigation) has an existing Flow, compose it with its exact `/flow-name` token rather than
+     *     replacing it with generic prose. A `/flow-name` string in `instructions` calls the Flow named
+     *     `flow-name` in textual order before the next instruction. The reference is a Flow-composition
+     *     token, not a URL; target-specific access instructions belong to the selected Registry-owned
+     *     Environment.
+     */
     put: operations["update_flow"];
     post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/flows/{flow_id}/runs": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Creates a ready manual Run for a Flow after parsing the optional request body. */
+    post: operations["create_run_for_flow"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/flows/{flow_id}/versions": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Lists immutable versions created explicitly for one Flow. */
+    get: operations["list_flow_versions"];
+    put?: never;
+    /** Creates an explicit immutable version of the current Flow state. */
+    post: operations["create_flow_version"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/release-checks": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Lists validations through the legacy release-check alias. */
+    get: operations["list_release_checks_alias"];
+    put?: never;
+    /** Creates a validation through the legacy release-check alias. */
+    post: operations["create_release_check_alias"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/reports": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Lists report templates visible through their owning Systems. */
+    get: operations["list_reports"];
+    put?: never;
+    /** Creates a standalone System-owned report template. */
+    post: operations["create_report"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/reports/{report_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Reads one active report template. */
+    get: operations["get_report"];
+    /** Replaces the editable content of a report template. */
+    put: operations["update_report"];
+    post?: never;
+    /** Soft-deletes a report template while retaining its audit record. */
+    delete: operations["delete_report"];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/reports/{report_id}/versions": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Lists immutable versions created explicitly for one Report. */
+    get: operations["list_report_versions"];
+    put?: never;
+    /** Creates an explicit immutable version of the current Report state. */
+    post: operations["create_report_version"];
     delete?: never;
     options?: never;
     head?: never;
@@ -46,11 +225,11 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** List runs */
-    get: operations["get_api_v1_runs"];
+    /** List runs operation for the product API server. */
+    get: operations["list_runs"];
     put?: never;
-    /** Create a Run */
-    post: operations["post_api_v1_runs"];
+    /** Creates a Run for a persisted Flow. */
+    post: operations["create_run"];
     delete?: never;
     options?: never;
     head?: never;
@@ -66,25 +245,8 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Start a grouped validation through the legacy run alias */
-    post: operations["post_api_v1_runs_start"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/runs/{flow_id}/start": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Start a single flow run */
-    post: operations["post_api_v1_runs_flow_id_start"];
+    /** Starts grouped manual runs through the legacy run alias. */
+    post: operations["start_runs_alias"];
     delete?: never;
     options?: never;
     head?: never;
@@ -98,13 +260,13 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Read a Run */
-    get: operations["get_api_v1_runs_run_id"];
-    /** Update a Run's human review */
-    put: operations["put_api_v1_runs_run_id"];
+    /** Reads one non-deleted Run after authorization for its owning System. */
+    get: operations["get_run"];
+    /** Updates the editable human-review fields of one non-deleted Run. */
+    put: operations["update_run"];
     post?: never;
-    /** Soft-delete a Run */
-    delete: operations["delete_api_v1_runs_run_id"];
+    /** Soft-deletes one non-deleted Run and retains its execution record. */
+    delete: operations["delete_run"];
     options?: never;
     head?: never;
     patch?: never;
@@ -119,8 +281,8 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Archive a run */
-    post: operations["post_api_v1_runs_run_id_archive"];
+    /** Archives a run. */
+    post: operations["archive_run"];
     delete?: never;
     options?: never;
     head?: never;
@@ -134,8 +296,8 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Get run evidence */
-    get: operations["get_api_v1_runs_run_id_evidence"];
+    /** Get evidence operation for the product API server. */
+    get: operations["get_evidence"];
     put?: never;
     post?: never;
     delete?: never;
@@ -153,8 +315,12 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Execute a ready Run with an explicit local configuration */
-    post: operations["post_api_v1_runs_run_id_execute"];
+    /**
+     * Records how an already-created Run will be handled.
+     * @description Local-agent handling leaves the Run ready for the user to execute with their
+     *     own agent. Managed remote execution is reserved and currently unavailable.
+     */
+    post: operations["execute_run"];
     delete?: never;
     options?: never;
     head?: never;
@@ -170,8 +336,8 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Review a run */
-    post: operations["post_api_v1_runs_run_id_review"];
+    /** Records a review decision for a run. */
+    post: operations["review_run"];
     delete?: never;
     options?: never;
     head?: never;
@@ -187,8 +353,8 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Stop a run */
-    post: operations["post_api_v1_runs_run_id_stop"];
+    /** Stops a run. */
+    post: operations["stop_run"];
     delete?: never;
     options?: never;
     head?: never;
@@ -204,60 +370,8 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Unarchive a run */
-    post: operations["post_api_v1_runs_run_id_unarchive"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/schedules": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** List schedules */
-    get: operations["get_api_v1_schedules"];
-    put?: never;
-    /** Create a schedule */
-    post: operations["post_api_v1_schedules"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/schedules/{schedule_id}/pause": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Pause a schedule */
-    post: operations["post_api_v1_schedules_schedule_id_pause"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/schedules/{schedule_id}/resume": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Resume a schedule */
-    post: operations["post_api_v1_schedules_schedule_id_resume"];
+    /** Restores an archived run. */
+    post: operations["unarchive_run"];
     delete?: never;
     options?: never;
     head?: never;
@@ -271,10 +385,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Get environment settings */
-    get: operations["get_api_v1_settings_environments"];
-    /** Update environment settings */
-    put: operations["put_api_v1_settings_environments"];
+    /** Loads predefined system environment settings. */
+    get: operations["get_environment_settings"];
+    /** Replaces predefined system environment settings. */
+    put: operations["update_environment_settings"];
     post?: never;
     delete?: never;
     options?: never;
@@ -289,11 +403,11 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** List authorized Systems */
-    get: operations["get_api_v1_systems"];
+    /** Lists only persisted Systems that the authenticated principal may view. */
+    get: operations["list_systems"];
     put?: never;
-    /** Create a System */
-    post: operations["post_api_v1_systems"];
+    /** Persists Registry-owned System data after Auth Service authorizes its workspace. */
+    post: operations["create_system"];
     delete?: never;
     options?: never;
     head?: never;
@@ -307,13 +421,13 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Read an authorized System */
-    get: operations["get_api_v1_systems_system_id"];
-    /** Update an authorized System */
-    put: operations["put_api_v1_systems_system_id"];
+    /** Reads one persisted System only after Auth Service authorizes its workspace. */
+    get: operations["get_system"];
+    /** Updates one Registry-owned System after Auth Service authorizes its persisted workspace. */
+    put: operations["update_system"];
     post?: never;
-    /** Delete an authorized System */
-    delete: operations["delete_api_v1_systems_system_id"];
+    /** Deletes one Registry-owned System after Auth Service authorizes its persisted workspace. */
+    delete: operations["delete_system"];
     options?: never;
     head?: never;
     patch?: never;
@@ -326,8 +440,8 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** List system members */
-    get: operations["get_api_v1_systems_system_id_members"];
+    /** Lists members for one shared System. */
+    get: operations["list_system_members"];
     put?: never;
     post?: never;
     delete?: never;
@@ -344,29 +458,11 @@ export interface paths {
       cookie?: never;
     };
     get?: never;
-    /** Upsert a system member */
-    put: operations["put_api_v1_systems_system_id_members_user_id"];
+    /** Creates or updates one member for one shared System. */
+    put: operations["upsert_system_member"];
     post?: never;
-    /** Remove a system member */
-    delete: operations["delete_api_v1_systems_system_id_members_user_id"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/systems/{system_id}/schedules": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** List system schedules */
-    get: operations["get_api_v1_systems_system_id_schedules"];
-    put?: never;
-    /** Create a system schedule */
-    post: operations["post_api_v1_systems_system_id_schedules"];
-    delete?: never;
+    /** Deletes one member from one shared System. */
+    delete: operations["remove_system_member"];
     options?: never;
     head?: never;
     patch?: never;
@@ -379,10 +475,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Get the signed-in user's User Custom Agent capability profile */
-    get: operations["get_api_v1_token_attribute_profile"];
-    /** Update the signed-in user's User Custom Agent capability profile */
-    put: operations["put_api_v1_token_attribute_profile"];
+    /** Reads the signed-in user's User Custom Agent capability profile. */
+    get: operations["get_token_attribute_profile"];
+    /** Replaces the signed-in user's bounded User Custom Agent capability profile. */
+    put: operations["put_token_attribute_profile"];
     post?: never;
     delete?: never;
     options?: never;
@@ -397,11 +493,11 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** List validations */
-    get: operations["get_api_v1_validations"];
+    /** Lists validations with current run-state projections. */
+    get: operations["list_validations"];
     put?: never;
-    /** Create a validation */
-    post: operations["post_api_v1_validations"];
+    /** Creates a pending validation. */
+    post: operations["create_validation"];
     delete?: never;
     options?: never;
     head?: never;
@@ -417,8 +513,8 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Start a grouped validation */
-    post: operations["post_api_v1_validations_start"];
+    /** Starts a grouped manual run through the unified trigger endpoint. */
+    post: operations["start_validation_runs"];
     delete?: never;
     options?: never;
     head?: never;
@@ -432,11 +528,11 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** List authorized Workspaces */
-    get: operations["get_api_v1_workspaces"];
+    /** Lists workspaces the authenticated caller may access through Auth Service. */
+    get: operations["list_workspaces"];
     put?: never;
-    /** Create a Workspace */
-    post: operations["post_api_v1_workspaces"];
+    /** Creates a Workspace through the Auth Service boundary. */
+    post: operations["create_workspace"];
     delete?: never;
     options?: never;
     head?: never;
@@ -450,15 +546,15 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Read an authorized Workspace */
-    get: operations["get_api_v1_workspaces_workspace_id"];
+    /** Reads a single Workspace the authenticated caller may access through Auth Service. */
+    get: operations["get_workspace"];
     put?: never;
     post?: never;
     delete?: never;
     options?: never;
     head?: never;
-    /** Update an authorized Workspace */
-    patch: operations["patch_api_v1_workspaces_workspace_id"];
+    /** Updates a Workspace after Auth Service confirms the caller may administer it. */
+    patch: operations["update_workspace"];
     trace?: never;
   };
   "/api/v1/workspaces/{workspace_id}/archive": {
@@ -470,12 +566,121 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Archive an authorized Workspace */
-    post: operations["post_api_v1_workspaces_workspace_id_archive"];
+    /**
+     * Archives a Workspace, the safe retirement path Auth Service exposes in place
+     *     of a destructive delete.
+     * @description Auth Service answers `409` when archiving would leave the caller without an
+     *     active Workspace; that conflict is surfaced to the caller unchanged.
+     */
+    post: operations["archive_workspace"];
     delete?: never;
     options?: never;
     head?: never;
     patch?: never;
+    trace?: never;
+  };
+  "/api/v1/workspaces/{workspace_id}/export": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Exports Registry-owned data for one Workspace after Auth Service authorizes access. */
+    get: operations["export_workspace"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/workspaces/{workspace_id}/import": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Imports Registry-owned data into one authorized Workspace using fresh server-owned identifiers. */
+    post: operations["import_workspace"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/workspaces/{workspace_id}/import/plan": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Plans and persists a Registry-owned workspace import without applying resources. */
+    post: operations["plan_workspace_import"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/workspaces/{workspace_id}/import/plans/{plan_id}/decision": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Approves or denies a persisted plan; Registry alone applies approved documents. */
+    post: operations["decide_workspace_import"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/workspaces/{workspace_id}/memberships": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Lists persisted memberships for a Workspace after Auth Service confirms owner access. */
+    get: operations["list_workspace_memberships"];
+    put?: never;
+    /** Adds a persisted Workspace membership through the private Auth Service boundary. */
+    post: operations["create_workspace_membership"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/workspaces/{workspace_id}/memberships/{user_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    /** Removes a persisted Workspace membership through Auth Service. */
+    delete: operations["delete_workspace_membership"];
+    options?: never;
+    head?: never;
+    /** Changes a persisted Workspace membership role through Auth Service. */
+    patch: operations["update_workspace_membership"];
     trace?: never;
   };
   "/artifacts/{path}": {
@@ -485,8 +690,8 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Download a recorded run artifact */
-    get: operations["get_artifacts_path"];
+    /** Artifact operation for the product API server. */
+    get: operations["artifact"];
     put?: never;
     post?: never;
     delete?: never;
@@ -502,8 +707,8 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Check product API health */
-    get: operations["get_health"];
+    /** Health operation for the product API server. */
+    get: operations["health"];
     put?: never;
     post?: never;
     delete?: never;
@@ -521,8 +726,42 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Call product MCP JSON-RPC endpoint */
-    post: operations["post_mcp"];
+    /** Handles JSON-RPC requests for the centralized product MCP endpoint. */
+    post: operations["mcp"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/swagger-ui": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Serves a Swagger UI page backed by the generated `OpenAPI` document. */
+    get: operations["swagger_ui"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/swagger-ui/": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Documents the trailing-slash Swagger UI alias served by [`swagger_ui`]. */
+    get: operations["swagger_ui_trailing_slash_openapi"];
+    put?: never;
+    post?: never;
     delete?: never;
     options?: never;
     head?: never;
@@ -533,28 +772,1040 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
   schemas: {
+    JsonObject: {
+      [key: string]: unknown;
+    };
+    /**
+     * @description Artifact upload health values.
+     * @enum {string}
+     */
+    AdapterArtifactStatus:
+      "available" | "degraded" | "missing" | "not_applicable";
+    /**
+     * @description Product-level adapter health values.
+     * @enum {string}
+     */
+    AdapterHealth: "available" | "degraded" | "unavailable" | "not_applicable";
+    /**
+     * @description Normalized runtime Job status values.
+     * @enum {string}
+     */
+    AdapterJobStatus:
+      | "pending"
+      | "running"
+      | "complete"
+      | "failed"
+      | "timed_out"
+      | "unknown"
+      | "not_applicable";
+    /** @description Product-normalized adapter/runtime status snapshot. */
+    AdapterStatusSnapshot: {
+      /** @description Product-level adapter health. */
+      adapter_status: components["schemas"]["AdapterHealth"];
+      /** @description Run artifact upload status. */
+      artifact_status: components["schemas"]["AdapterArtifactStatus"];
+      /** @description Diagnostic log/event artifact references. */
+      diagnostic_refs: string[];
+      /** @description Kubernetes Job name for debug/correlation only. */
+      job_name?: string | null;
+      /** @description Normalized Job lifecycle status. */
+      job_status: components["schemas"]["AdapterJobStatus"];
+      /** @description Last adapter status transition time. */
+      last_transition_at?: string | null;
+      /** @description Status message. */
+      message?: string | null;
+      /** @description Environment namespace, when available. */
+      namespace?: string | null;
+      /** @description Compact pod/container status summary. */
+      pod_status_summary?: string | null;
+      /** @description Status reason. */
+      reason?: string | null;
+    };
+    /** @description One child-agent outcome included in the merged parent result. */
+    AgentOutcome: {
+      /** @description Child-agent run identifier. */
+      agent_run_id: string;
+      /** @description Reason this child outcome is degraded, timed out, or missing. */
+      degraded_reason?: string | null;
+      /** @description Evidence references produced by this child agent. */
+      evidence_refs: string[];
+      /** @description Child-agent role. */
+      role: string;
+      /** @description Child-agent execution status. */
+      status: string;
+      /** @description Child-agent summary, when reported. */
+      summary?: string | null;
+      /** @description Child-agent product verdict, when reported. */
+      verdict?: string | null;
+    };
+    /** @description Bounded parallel child-agent policy for a flow run. */
+    AgentPolicy: {
+      /** @description Degradation reason when requested parallelism is constrained. */
+      degraded_reason?: string | null;
+      /**
+       * Format: int32
+       * @description Effective child-agent count after product bounds are applied.
+       */
+      effective_agent_count: number;
+      /** @description Parallelism status for this run. */
+      parallelism_status: components["schemas"]["ParallelismStatus"];
+      /**
+       * Format: int32
+       * @description User-requested child-agent count before clamping.
+       */
+      requested_agent_count: number;
+      /** @description Child-agent roles sent to the runtime. */
+      roles: components["schemas"]["AgentRoleAssignment"][];
+    };
+    /** @description Role assignment for one child agent under a parent run. */
+    AgentRoleAssignment: {
+      /** @description Stable child-agent run identifier. */
+      agent_run_id: string;
+      /** @description Natural-language mission for this child agent. */
+      mission: string;
+      /** @description Role name for this child agent. */
+      role: string;
+    };
+    /**
+     * @description Product purpose for a durable artifact reference.
+     * @enum {string}
+     */
+    ArtifactPurpose: "review" | "debug";
+    /** @description Durable artifact metadata exposed in Evidence. */
+    ArtifactReference: {
+      /** @description Product artifact identifier. */
+      artifact_id: string;
+      /** @description Report fields or findings that cite this artifact. */
+      cited_by: string[];
+      /** @description Content type, when known. */
+      content_type?: string | null;
+      /** @description Artifact kind. */
+      kind: string;
+      /** @description Human-readable artifact label. */
+      label: string;
+      /** @description Stable object key, when bytes exist in durable storage. */
+      object_key?: string | null;
+      /** @description Product purpose. */
+      purpose: components["schemas"]["ArtifactPurpose"];
+      /** @description Missing or removed reason. */
+      reason?: string | null;
+      /** @description Requirement level for reviewability. */
+      requirement: components["schemas"]["ArtifactRequirementLevel"];
+      /** @description Retention state. */
+      retention_status: components["schemas"]["ArtifactRetentionStatus"];
+      /** @description Upload/access status. */
+      status: components["schemas"]["EvidenceArtifactStatus"];
+      /** @description Product-owned artifact URL. */
+      url?: string | null;
+    };
+    /**
+     * @description Requirement level for a durable artifact reference.
+     * @enum {string}
+     */
+    ArtifactRequirementLevel: "required" | "conditional" | "optional";
+    /**
+     * @description Retention state for artifact bytes.
+     * @enum {string}
+     */
+    ArtifactRetentionStatus: "retained" | "manually_removed" | "missing";
+    /** @description Baseline selection metadata used by comparison surfaces. */
+    BaselineSelection: {
+      /** @description Reason value for this API data type. */
+      reason?: string | null;
+      /** @description Selected completed timestamp, when a baseline exists. */
+      selected_completed_at?: string | null;
+      /** @description Selection strategy value for this API data type. */
+      strategy: string;
+    };
+    /** @description Strict, non-extensible diagnostic fields that are safe to write to application logs. */
+    ClientAuthDiagnostic: {
+      /** @description Auth0 tenant/custom domain hostname only; URLs, ports, and query strings are rejected. */
+      auth0Domain: string;
+      /** @description Auth0 OAuth failure category, mapped by the browser rather than copied from an error message. */
+      failure: components["schemas"]["ClientAuthFailure"];
+      /**
+       * Format: int32
+       * @description HTTP response status when Auth0 returned a response; omitted for browser/network failures.
+       */
+      httpStatus?: number | null;
+    };
+    /**
+     * @description Fixed OAuth/browser failure classifications allowed in a diagnostic event.
+     * @enum {string}
+     */
+    ClientAuthFailure:
+      | "unauthorized_client"
+      | "access_denied"
+      | "invalid_grant"
+      | "login_required"
+      | "consent_required"
+      | "interaction_required"
+      | "network_error"
+      | "timeout"
+      | "unknown";
+    /** @description Evidence link used by the comparison panel. */
+    ComparisonEvidenceLink: {
+      /** @description Baseline run evidence URL. */
+      baseline_url?: string | null;
+      /** @description Current run evidence URL. */
+      current_url?: string | null;
+      /** @description Link label value for this API data type. */
+      label: string;
+    };
+    /** @description Stable identity fields used to select compatible baselines. */
+    ComparisonKey: {
+      /** @description System-scoped Environment identity value for this API data type. */
+      environment: components["schemas"]["EnvironmentRef"];
+      /** @description Flow id value for this API data type. */
+      flow_id: string;
+      /** @description Flow version value for this API data type. */
+      flow_version: string;
+    };
+    /** @description Compact run summary used by comparison surfaces. */
+    ComparisonRunSummary: {
+      /**
+       * Format: double
+       * @description Verdict score value for this API data type.
+       */
+      agent_result?: number | null;
+      /** @description Completed at value for this API data type. */
+      completed_at?: string | null;
+      /** @description Target System-scoped Environment for this run. */
+      environment: components["schemas"]["EnvironmentRef"];
+      /** @description Run id value for this API data type. */
+      run_id: string;
+      /** @description Status value for this API data type. */
+      status: components["schemas"]["RunStatus"];
+    };
+    /**
+     * @description Comparison completeness states used by the product API server.
+     * @enum {string}
+     */
+    ComparisonStatus: "complete" | "partial" | "degraded" | "inconclusive";
+    /**
+     * @description Comparison verdict states used by the product API server.
+     * @enum {string}
+     */
+    ComparisonVerdict: "improved" | "regressed" | "unchanged" | "inconclusive";
+    /** @description Create flow request data used by the product API server. */
+    CreateFlowRequest: {
+      /** @description Optional safe Mermaid flowchart source that documents this Flow. */
+      mermaid_flowchart?: string | null;
+      /** @description Name value for this API data type. */
+      name?: string | null;
+      /** @description Active Report identifiers owned by the same System as this Flow. */
+      report_ids?: string[];
+      /**
+       * @description Reusable, environment-agnostic instruction that defines a standalone Flow or composes named Flows.
+       *
+       *     A `/flow-name` string in `instructions` calls the Flow named `flow-name`; referenced Flows run in
+       *     textual order before the next instruction. Before authoring `instructions`, list the authorized
+       *     workspace's existing Flows. In an MCP client, call `registry__list_flows`; when a requested
+       *     prerequisite (such as sign-in, email OTP, setup, or navigation) has an existing Flow, compose
+       *     it with its exact `/flow-name` token rather than replacing it with generic prose. For example,
+       *     start a Flow with `/login-email-otp` before its follow-on instructions. The reference is a
+       *     Flow-composition token, not a URL. Do not include target URLs, hostnames, ports, deployment
+       *     names, credentials, or execution location. The selected Registry-owned Environment supplies
+       *     target-specific access instructions when a Run is created.
+       */
+      instructions: string;
+      /** @description Owning System id for this Flow. */
+      system_id?: string | null;
+    };
+    /** @description Request for creating a System-owned report template. */
+    CreateReportRequest: {
+      /** @description Optional description of the validation objective. */
+      description?: string | null;
+      /** @description Report name. */
+      name: string;
+      /** @description Owning System identifier. */
+      system_id: string;
+      /** @description Structured template used by agents during validation. */
+      template: unknown;
+    };
+    /** @description Create-run-for-flow request data used by the product API server. */
+    CreateRunForFlowRequest: {
+      environment?: null | components["schemas"]["EnvironmentRef"];
+    };
+    /** @description Request to create a Run for a persisted Flow. */
+    CreateRunRequest: {
+      environment?: null | components["schemas"]["EnvironmentRef"];
+      /** @description Flow identifier that owns the new Run. */
+      flow_id: string;
+    };
+    /** @description Defines the `CreateSystemRequest` internal type. */
+    CreateSystemRequest: {
+      /** @description Holds the `name` value. */
+      name: string;
+      /** @description Holds the `workspace_id` value. */
+      workspace_id: string;
+    };
+    /** @description Request body for creating a validation/run set. */
+    CreateValidationRequest: {
+      /** @description Product change context under review. */
+      change_context: Record<string, never>;
+      /** @description Selected system-scoped Environment identity. */
+      environment: components["schemas"]["EnvironmentRef"];
+      /** @description Flow ids to run/review as one validation. */
+      flow_ids: string[];
+      /** @description Optional run ids already started for this validation. */
+      run_ids?: string[];
+    };
+    /** @description Registry-owned deployment Environment configuration. */
+    DeploymentEnvironment: {
+      /** @description Reusable agent instruction for this deployment target. */
+      prompt: string;
+      /** @description Canonical System-scoped Environment identity. */
+      reference: components["schemas"]["EnvironmentRef"];
+      /** @description Optional display name for the owning System. */
+      system_name?: string | null;
+    };
+    /** @description An immutable snapshot created explicitly from a current Registry entity. */
+    EntityVersion: {
+      /** @description Timestamp when Registry persisted this immutable version. */
+      created_at: string;
+      /** @description Exact current entity representation when the version action was requested. */
+      data: Record<string, never>;
+      /** @description Identifier of the current entity captured by this version. */
+      entity_id: string;
+      /** @description Kind of Registry entity captured by this version. */
+      entity_type: components["schemas"]["VersionedEntityType"];
+      /** @description Server-generated immutable version identifier. */
+      id: string;
+      /**
+       * Format: int32
+       * @description Monotonically increasing sequence for this entity's explicit versions.
+       */
+      version: number;
+    };
+    /**
+     * @description Canonical Registry-owned deployment environment identifier.
+     *
+     *     The key identifies the application deployment under test (for example,
+     *     `dev1`, `staging`, or `prod`), never an agent execution layer.
+     */
+    EnvironmentKey: string;
+    /**
+     * @description Canonical Registry-owned reference to one System-scoped deployment environment.
+     *
+     *     This reference is intentionally distinct from the agent execution layer.
+     */
+    EnvironmentRef: {
+      /** @description Canonical deployment environment identifier within the owning System. */
+      key: components["schemas"]["EnvironmentKey"];
+      /** @description Stable owning System identifier. */
+      system_id: string;
+    };
+    /** @description Shared environment prompt settings for product runs. */
+    EnvironmentSettings: {
+      /** @description Predefined System-scoped deployment Environments. */
+      environments?: components["schemas"]["DeploymentEnvironment"][];
+    };
+    /** @description Evidence data used by the product API server. */
+    Evidence: {
+      /** @description Product-normalized adapter/runtime status snapshot. */
+      adapter_status: components["schemas"]["AdapterStatusSnapshot"];
+      /** @description Durable artifact manifest with object-store references. */
+      artifact_manifest: components["schemas"]["ArtifactReference"][];
+      /** @description Overall artifact persistence status for reviewability. */
+      artifact_status: components["schemas"]["EvidenceArtifactStatus"];
+      /** @description Artifact summary value for this API data type. */
+      artifact_summary: components["schemas"]["EvidenceArtifactSummary"][];
+      /** @description Artifacts value for this API data type. */
+      artifacts: Record<string, never>[];
+      /** @description Canonical current-vs-baseline comparison for this run. */
+      comparison: components["schemas"]["RunComparison"];
+      /** @description Langsmith value for this API data type. */
+      langsmith: Record<string, never>;
+      /** @description Logs value for this API data type. */
+      logs: string[];
+      /** @description Manager value for this API data type. */
+      manager: components["schemas"]["EvidenceManager"];
+      /** @description Parallel child-agent merge status for the parent run. */
+      parallelism: components["schemas"]["ParallelismReview"];
+      /** @description Compact parent review result merged from comparison and child agents. */
+      parent_review: components["schemas"]["ParentReviewResult"];
+      /** @description Run value for this API data type. */
+      run: components["schemas"]["Run"];
+      /** @description Goal-language progress phases for live Run review. */
+      run_progress: components["schemas"]["RunProgressItem"][];
+      /** @description Review-oriented timeline derived from useful trace and fallback events. */
+      run_timeline: components["schemas"]["RunTimelineEvent"][];
+      /** @description Trace availability and correlation status for this run. */
+      trace: components["schemas"]["TraceReviewStatus"];
+    };
+    /**
+     * @description Evidence artifact status data used by the product API server.
+     * @enum {string}
+     */
+    EvidenceArtifactStatus: "ready" | "warning" | "blocked" | "missing";
+    /** @description Evidence artifact summary data used by the product API server. */
+    EvidenceArtifactSummary: {
+      /** @description Kind value for this API data type. */
+      kind: string;
+      /** @description Label value for this API data type. */
+      label: string;
+      /** @description Reason value for this API data type. */
+      reason?: string | null;
+      /** @description Requirement level for reviewability. */
+      requirement: components["schemas"]["ArtifactRequirementLevel"];
+      /** @description Status value for this API data type. */
+      status: components["schemas"]["EvidenceArtifactStatus"];
+      /** @description Url value for this API data type. */
+      url?: string | null;
+    };
+    /** @description Evidence manager data used by the product API server. */
+    EvidenceManager: {
+      /** @description Current value for this API data type. */
+      current: Record<string, never>;
+      /** @description Last result value for this API data type. */
+      last_result: Record<string, never>;
+    };
+    /** @description One Flow-owned evidence requirement projected into the suite report. */
+    EvidenceRequirementRow: {
+      /** @description Evidence refs found in the Run report answers. */
+      evidence_refs: string[];
+      /** @description Flow that owns this required evidence. */
+      flow_id: string;
+      /** @description Required evidence text from the Flow report template. */
+      requirement: string;
+      /** @description Run report that was checked for this evidence, when a run exists. */
+      run_id?: string | null;
+      /** @description Whether the attached Run report cites evidence for this requirement. */
+      status: components["schemas"]["EvidenceRequirementStatus"];
+    };
+    /**
+     * @description Requirement coverage status in the release report evidence matrix.
+     * @enum {string}
+     */
+    EvidenceRequirementStatus: "satisfied" | "missing";
+    /** @description Explicit request to execute a previously created Run. */
+    ExecuteRunRequest: {
+      /**
+       * @description Handling selected after the deployment environment and Run have already
+       *     been chosen. `local_agent` hands the Run to the user's own agent without
+       *     launching a `FidesLayer` runtime. `remote` is reserved for `FidesLayer`'s
+       *     managed runtime and is currently unavailable.
+       */
+      execution_target: components["schemas"]["RunExecutionTarget"];
+    };
     /** @description Flow data used by the product API server. */
     Flow: {
       /** @description Created at value for this API data type. */
       created_at: string;
       /** @description Id value for this API data type. */
       id: string;
+      /** @description Optional safe Mermaid flowchart source that documents this Flow. */
+      mermaid_flowchart?: string;
       /** @description Name value for this API data type. */
       name: string;
-      /** @description Reusable instruction that defines the user journey to validate. */
-      skill?: string;
+      /** @description Stable identifiers for active System-owned Reports evaluated during each Run. */
+      report_ids?: string[];
+      /**
+       * @description Reusable, environment-agnostic instruction that defines a standalone Flow or composes named Flows.
+       *
+       *     A `/flow-name` string in `instructions` calls the Flow named `flow-name`; referenced Flows run in
+       *     textual order before the next instruction. Before authoring `instructions`, list the authorized
+       *     workspace's existing Flows. In an MCP client, call `registry__list_flows`; when a requested
+       *     prerequisite (such as sign-in, email OTP, setup, or navigation) has an existing Flow, compose
+       *     it with its exact `/flow-name` token rather than replacing it with generic prose. For example,
+       *     start a Flow with `/login-email-otp` before its follow-on instructions. The reference is a
+       *     Flow-composition token, not a URL. Do not include target URLs, hostnames, ports, deployment
+       *     names, credentials, or execution location. The selected Registry-owned Environment supplies
+       *     target-specific access instructions when a Run is created.
+       */
+      instructions: string;
       /** @description Owning System id. Product authorization is scoped to this shared System resource. */
       system_id?: string | null;
     };
-    JsonObject: {
+    /** @description Health response data used by the product API server. */
+    HealthResponse: {
+      /** @description Ok value for this API data type. */
+      ok: boolean;
+      /** @description Service value for this API data type. */
+      service: string;
+    };
+    /** @description Creates a Flow after validating a prior discovery capability. */
+    McpFlowCreateRequest: {
+      /** @description Signed capability returned by discovery. */
+      capability_token: string;
+      /** @description Catalog kind bound to the capability. */
+      catalog?: string;
+      /** @description Optional Mermaid documentation for the new Flow. */
+      mermaid_flowchart?: string | null;
+      /** @description Optional explicit name for the new Flow. */
+      name?: string | null;
+      /** @description Reports attached to the new Flow. */
+      report_ids?: string[];
+      /** @description Existing Flows selected by the agent for composition. */
+      selected_flows: components["schemas"]["McpFlowSelection"][];
+      /** @description New Flow instructions and ordered slash references. */
+      instructions: string;
+      /** @description System that owns the new Flow. */
+      system_id: string;
+    } & {
       [key: string]: unknown;
     };
-    /** @description Update flow request data used by the product API server. */
-    UpdateFlowRequest: {
-      /** @description Human-readable Flow name. */
+    /** @description A Flow ID/name pair selected from discovery. */
+    McpFlowSelection: {
+      /** @description Stable Flow identifier returned by discovery. */
+      id: string;
+      /** @description Exact Flow name used by slash composition references. */
       name: string;
-      /** @description Reusable instruction the Flow validates. */
-      skill: string;
+    };
+    /** @description Meaningful comparison change used by release review. */
+    MeaningfulChange: {
+      /** @description Baseline value summary. */
+      baseline?: string | null;
+      /** @description Change type value for this API data type. */
+      change_type: string;
+      /** @description Current value summary. */
+      current?: string | null;
+      /** @description Human-readable label for this change. */
+      label: string;
+    };
+    /** @description Review status for child agents under one parent run. */
+    ParallelismReview: {
+      /** @description Observed child-agent outcomes from runtime output. */
+      agent_outcomes: components["schemas"]["AgentOutcome"][];
+      /** @description Child-agent policy used for this run. */
+      agent_policy: components["schemas"]["AgentPolicy"];
+      /** @description Merge notes that explain degraded or contradictory child evidence. */
+      merge_notes: string[];
+      /** @description Overall parallel evidence status for the parent run. */
+      parallelism_status: components["schemas"]["ParallelismStatus"];
+    };
+    /**
+     * @description Parallel child-agent completeness states.
+     * @enum {string}
+     */
+    ParallelismStatus: "complete" | "degraded" | "single_agent";
+    /** @description Compact review result synthesized for the parent run. */
+    ParentReviewResult: {
+      /** @description Child-agent outcome summaries included in the merge. */
+      agent_outcomes: components["schemas"]["AgentOutcome"][];
+      /** @description Merge notes and uncertainty/degradation explanations. */
+      merge_notes: string[];
+      /** @description Recommended reviewer action. */
+      recommended_action: components["schemas"]["RecommendedAction"];
+      /** @description One-sentence merged review summary. */
+      summary: string;
+      /** @description Parent-level verdict after union-plus-severity merge. */
+      verdict: components["schemas"]["ParentVerdict"];
+    };
+    /**
+     * @description Parent review verdict after merging child-agent evidence.
+     * @enum {string}
+     */
+    ParentVerdict: "pass" | "blocked" | "degraded" | "needs_human_review";
+    /**
+     * @description Reviewer action recommended by the canonical comparison.
+     * @enum {string}
+     */
+    RecommendedAction:
+      "no_action" | "investigate" | "rerun" | "block_release" | "manual_review";
+    /**
+     * @description Remote trace export status states used by the product API server.
+     * @enum {string}
+     */
+    RemoteTraceExportStatus: "available" | "unavailable";
+    /** @description Reusable agent-validation template owned by one System. */
+    Report: {
+      /** @description Creation timestamp. */
+      created_at: string;
+      /** @description Soft-deletion timestamp, retained for auditability. */
+      deleted_at?: string | null;
+      /** @description Optional explanation of the validation focus. */
+      description?: string | null;
+      /** @description Stable report identifier. */
+      id: string;
+      /** @description Human-readable report name. */
+      name: string;
+      /** @description System that owns this standalone report template. */
+      system_id: string;
+      /** @description Structured agent-validation questions and evidence requirements. */
+      template: unknown;
+      /** @description Last update timestamp. */
+      updated_at: string;
+    };
+    /**
+     * @description Review decision states used by the product API server.
+     * @enum {string}
+     */
+    ReviewDecision: "pass" | "block" | "exception";
+    /** @description Review request data used by the product API server. */
+    ReviewRequest: {
+      /** @description Decision value for this API data type. */
+      decision: components["schemas"]["ReviewDecision"];
+      /** @description Note value for this API data type. */
+      note?: string | null;
+    };
+    /** @description Run data used by the product API server. */
+    Run: {
+      /**
+       * Format: double
+       * @description Agent result score from 0.0 to 1.0.
+       */
+      agent_result?: number | null;
+      /** @description Agent summary value for this API data type. */
+      agent_summary?: string | null;
+      /** @description Archived at value for this API data type. */
+      archived_at?: string | null;
+      /** @description Blocked bucket value for this API data type. */
+      blocked_bucket?: string | null;
+      /**
+       * Format: double
+       * @description Confidence value for this API data type.
+       */
+      confidence?: number | null;
+      /** @description Created at value for this API data type. */
+      created_at: string;
+      /** @description Soft-deletion timestamp; deleted Runs are not returned by product APIs. */
+      deleted_at?: string | null;
+      environment?: null | components["schemas"]["EnvironmentRef"];
+      execution_target?: null | components["schemas"]["RunExecutionTarget"];
+      /** @description Finished at value for this API data type. */
+      finished_at?: string | null;
+      /** @description Flow id value for this API data type. */
+      flow_id: string;
+      /** @description Id value for this API data type. */
+      id: string;
+      /** @description Report value for this API data type. */
+      report?: string | null;
+      /** @description Structured report answers returned by the runtime agent. */
+      report_answers?: Record<string, never>;
+      review_decision?: null | components["schemas"]["ReviewDecision"];
+      /** @description Review note value for this API data type. */
+      review_note?: string | null;
+      /** @description Reviewed at value for this API data type. */
+      reviewed_at?: string | null;
+      /** @description Status value for this API data type. */
+      status: components["schemas"]["RunStatus"];
+      /** @description Source that created the run. */
+      trigger?: components["schemas"]["RunTrigger"];
+    };
+    /** @description Canonical comparison result for a current run and selected baseline. */
+    RunComparison: {
+      baseline_run?: null | components["schemas"]["ComparisonRunSummary"];
+      /** @description Selected baseline run id, when available. */
+      baseline_run_id?: string | null;
+      /** @description Baseline selection metadata. */
+      baseline_selection: components["schemas"]["BaselineSelection"];
+      /** @description Comparison key used for baseline selection. */
+      comparison_key: components["schemas"]["ComparisonKey"];
+      /** @description Completeness status for this comparison. */
+      comparison_status: components["schemas"]["ComparisonStatus"];
+      /** @description Current run summary. */
+      current_run: components["schemas"]["ComparisonRunSummary"];
+      /** @description Current run id value for this API data type. */
+      current_run_id: string;
+      /** @description Evidence links for current and baseline run outputs. */
+      evidence_links: components["schemas"]["ComparisonEvidenceLink"][];
+      /** @description Meaningful changes that may affect release confidence. */
+      meaningful_changes: components["schemas"]["MeaningfulChange"][];
+      /** @description Reason for partial, degraded, or inconclusive status. */
+      reason?: string | null;
+      /** @description Recommended reviewer action. */
+      recommended_action: components["schemas"]["RecommendedAction"];
+      /** @description Comparison verdict for release review. */
+      verdict: components["schemas"]["ComparisonVerdict"];
+    };
+    /**
+     * @description Agent execution layers for a Run. These are independent of the deployment
+     *     environment that identifies the application target under test.
+     * @enum {string}
+     */
+    RunExecutionTarget: "local_agent" | "remote";
+    /** @description Goal-language progress phase with proof for the Run detail UI. */
+    RunProgressItem: {
+      /** @description Human-readable detail. */
+      detail: string;
+      /** @description Human-readable label. */
+      label: string;
+      /** @description Stable phase key. */
+      phase: components["schemas"]["RunProgressPhase"];
+      /** @description Optional evidence/proof string. */
+      proof?: string | null;
+      /** @description Current phase state. */
+      state: components["schemas"]["RunProgressState"];
+    };
+    /**
+     * @description Goal-language run progress phases used by the product API server.
+     * @enum {string}
+     */
+    RunProgressPhase:
+      | "queued"
+      | "starting_agent"
+      | "running_checks"
+      | "collecting_evidence"
+      | "report_ready";
+    /**
+     * @description Goal-language run progress state.
+     * @enum {string}
+     */
+    RunProgressState: "complete" | "active" | "pending" | "blocked";
+    /**
+     * @description Canonical lifecycle states for a Run.
+     * @enum {string}
+     */
+    RunStatus:
+      | "ready"
+      | "initializing"
+      | "running"
+      | "done"
+      | "blocked"
+      | "stopped"
+      | "failed";
+    /** @description Run timeline event data exposed to QA leads. */
+    RunTimelineEvent: {
+      /** @description Artifact url value for this API data type. */
+      artifact_url?: string | null;
+      /** @description Detail value for this API data type. */
+      detail?: string | null;
+      /** @description Event type value for this API data type. */
+      event_type: string;
+      /** @description Label value for this API data type. */
+      label: string;
+      /** @description Occurred at value for this API data type. */
+      occurred_at?: string | null;
+      /** @description Source value for this API data type. */
+      source: string;
+    };
+    /**
+     * @description Run trigger sources used by the product API server.
+     * @enum {string}
+     */
+    RunTrigger: "manual";
+    /** @description Request body for the unified manual run trigger endpoint. */
+    StartValidationRunsRequest: {
+      /** @description Product change context under review. */
+      change_context?: Record<string, never>;
+      /** @description Selected system-scoped Environment identity shared by every Flow Run. */
+      environment: components["schemas"]["EnvironmentRef"];
+      /** @description Flow ids to trigger as one validation/run set. */
+      flow_ids: string[];
+    };
+    /** @description Response body returned after triggering a grouped manual run. */
+    StartValidationRunsResponse: {
+      /** @description Flow definitions selected for this grouped run. */
+      flows: components["schemas"]["Flow"][];
+      /** @description Transitional compatibility alias for older Release Check clients. */
+      release_check: components["schemas"]["Validation"];
+      /** @description Flow Run records created by this trigger. */
+      runs: components["schemas"]["Run"][];
+      /** @description Canonical parent Validation record. */
+      validation: components["schemas"]["Validation"];
+    };
+    /** @description Stop request data used by the product API server. */
+    StopRequest: Record<string, never>;
+    /** @description Defines the `System` internal type. */
+    System: {
+      /** @description Holds the `id` value. */
+      id: string;
+      /** @description Holds the `name` value. */
+      name: string;
+      /** @description Holds the `workspace_id` value. */
+      workspace_id: string;
+    };
+    /** @description Persistent membership row connecting a user to a shared System. */
+    SystemMember: {
+      /** @description System-scoped role for this user. */
+      role: components["schemas"]["SystemMemberRole"];
+      /** @description Stable System identifier. */
+      system_id: string;
+      /** @description Stable user/principal identifier. */
+      user_id: string;
+    };
+    /**
+     * @description Role assigned to one user on one System.
+     * @enum {string}
+     */
+    SystemMemberRole: "owner" | "manager" | "viewer";
+    /**
+     * @description Trace correlation status states used by the product API server.
+     * @enum {string}
+     */
+    TraceCorrelationStatus: "available" | "degraded";
+    /** @description Trace review status shown alongside the Evidence Bundle. */
+    TraceReviewStatus: {
+      /** @description Harness job id value for this API data type. */
+      harness_job_id?: string | null;
+      /** @description Remote trace export status value for this API data type. */
+      remote_trace_export_status: components["schemas"]["RemoteTraceExportStatus"];
+      /** @description Remote trace export reason value for this API data type. */
+      remote_trace_export_status_reason?: string | null;
+      /** @description Trace correlation status value for this API data type. */
+      trace_correlation_status: components["schemas"]["TraceCorrelationStatus"];
+      /** @description Trace correlation reason value for this API data type. */
+      trace_correlation_status_reason?: string | null;
+      /** @description Trace id value for this API data type. */
+      trace_id?: string | null;
+      /** @description Local trace capture status value for this API data type. */
+      trace_status: components["schemas"]["TraceStatus"];
+      /** @description Local trace capture reason value for this API data type. */
+      trace_status_reason?: string | null;
+      /** @description Traceparent value for this API data type. */
+      traceparent?: string | null;
+    };
+    /**
+     * @description Local trace capture status states used by the product API server.
+     * @enum {string}
+     */
+    TraceStatus: "available" | "partial" | "unavailable";
+    /** @description Partial update request for one persisted Flow. */
+    UpdateFlowRequest: {
+      /** @description Optional Mermaid Flowchart source supplied by an authorized MCP client. */
+      mermaid_flowchart?: string | null;
+      /** @description Optional replacement human-readable Flow name. */
+      name?: string | null;
+      /** @description Optional replacement active Report identifiers owned by the Flow System. */
+      report_ids?: string[] | null;
+      /**
+       * @description Reusable, environment-agnostic instruction that defines a standalone Flow or composes named Flows.
+       *
+       *     A `/flow-name` string in `instructions` calls the Flow named `flow-name`; referenced Flows run in
+       *     textual order before the next instruction. Before authoring `instructions`, list the authorized
+       *     workspace's existing Flows. In an MCP client, call `registry__list_flows`; when a requested
+       *     prerequisite (such as sign-in, email OTP, setup, or navigation) has an existing Flow, compose
+       *     it with its exact `/flow-name` token rather than replacing it with generic prose. For example,
+       *     start a Flow with `/login-email-otp` before its follow-on instructions. The reference is a
+       *     Flow-composition token, not a URL. Do not add target URLs, hostnames, ports, deployment names,
+       *     credentials, or execution location. The selected Registry-owned Environment supplies
+       *     target-specific access instructions when a Run is created.
+       */
+      instructions?: string | null;
+    };
+    /** @description Request for replacing the editable contents of a report template. */
+    UpdateReportRequest: {
+      /** @description Optional description of the validation objective. */
+      description?: string | null;
+      /** @description Report name. */
+      name: string;
+      /** @description Structured template used by agents during validation. */
+      template: unknown;
+    };
+    /** @description Editable human-review fields for a persisted Run. */
+    UpdateRunRequest: {
+      review_decision?: null | components["schemas"]["ReviewDecision"];
+      /** @description Optional human-review note to record or clear. */
+      review_note?: string | null;
+    };
+    /** @description Defines the `UpdateSystemRequest` internal type. */
+    UpdateSystemRequest: {
+      /** @description Holds the `name` value. */
+      name: string;
+    };
+    /** @description Request body for changing one System member role. */
+    UpsertSystemMemberRequest: {
+      /** @description Role to assign to the user for this System. */
+      role: components["schemas"]["SystemMemberRole"];
+    };
+    /** @description Validation / run set record for one human release report. */
+    Validation: {
+      /** @description Product change context under review: PR, branch, release candidate, or manual note. */
+      change_context: Record<string, never>;
+      /** @description Creation timestamp. */
+      created_at: string;
+      /** @description Selected system-scoped Environment shared by every run in the set. */
+      environment: components["schemas"]["EnvironmentRef"];
+      /** @description Flow ids selected for this validation. */
+      flow_ids: string[];
+      /** @description Stable validation identifier. */
+      id: string;
+      /** @description Run ids created or attached to this validation. */
+      run_ids: string[];
+      /** @description Current roll-up status for the check. */
+      status: components["schemas"]["ValidationStatus"];
+      synthesis?: null | components["schemas"]["ValidationSynthesis"];
+      /** @description Last update timestamp. */
+      updated_at: string;
+    };
+    /**
+     * @description Validation roll-up state used by the human review surface.
+     * @enum {string}
+     */
+    ValidationStatus: "pending" | "running" | "blocked" | "failed" | "ready";
+    /** @description Agent-prepared full report synthesis over all Flow Run reports in the suite. */
+    ValidationSynthesis: {
+      /** @description Blocking findings that need product/engineering ownership. */
+      blockers: string[];
+      /** @description Conclusions extracted across the individual Flow Run reports. */
+      conclusions: string[];
+      /** @description Matrix of Flow-owned evidence requirements and whether attached Run reports satisfy them. */
+      evidence_matrix?: components["schemas"]["EvidenceRequirementRow"][];
+      /** @description Number of selected flows expected in the run set. */
+      flow_count: number;
+      /** @description Missing evidence or gaps across the suite. */
+      gaps: string[];
+      /** @description Questions left for the human reviewer. */
+      open_questions: string[];
+      /** @description Number of Flow Run reports included in the synthesis. */
+      run_report_count: number;
+      /** @description Human-readable summary for the full release report. */
+      summary: string;
+    };
+    /**
+     * @description Entity kinds that support explicit immutable Registry versions.
+     * @enum {string}
+     */
+    VersionedEntityType: "flow" | "report";
+    /** @description Portable Registry-owned data exported from a Workspace. */
+    WorkspaceExport: {
+      /** @description Holds the `systems` value. */
+      systems: components["schemas"]["WorkspaceExportSystem"][];
+      /**
+       * Format: int32
+       * @description Holds the `version` value.
+       */
+      version: number;
+    };
+    /** @description Portable Environment data which is scoped by its containing System. */
+    WorkspaceExportEnvironment: {
+      /** @description Holds the `prompt` value. */
+      prompt: string;
+    };
+    /** @description Portable Flow data which excludes server-owned identifiers and timestamps. */
+    WorkspaceExportFlow: {
+      /** @description Optional validated Mermaid source for rendering the Flow's composition. */
+      mermaid_flowchart?: string | null;
+      /** @description Holds the `name` value. */
+      name: string;
+      /** @description Holds the `instructions` value. */
+      instructions: string;
+    };
+    /** @description One System and its portable children in a workspace transfer document. */
+    WorkspaceExportSystem: {
+      /** @description Holds the `environments` value. */
+      environments: {
+        [key: string]: components["schemas"]["WorkspaceExportEnvironment"];
+      };
+      /** @description Holds the `flows` value. */
+      flows: components["schemas"]["WorkspaceExportFlow"][];
+      /** @description Holds the `name` value. */
+      name: string;
+    };
+    /** @description Typed request body accepted by the Registry-owned workspace import endpoint. */
+    WorkspaceImport: {
+      /** @description Holds the `systems` value. */
+      systems: components["schemas"]["WorkspaceExportSystem"][];
+      /**
+       * Format: int32
+       * @description Holds the `version` value.
+       */
+      version: number;
+    };
+    /**
+     * @description Explicit decision supplied for a persisted Registry import plan.
+     * @enum {string}
+     */
+    WorkspaceImportDecision: "approve" | "deny";
+    /** @description Request body for approving or denying a pending import plan. */
+    WorkspaceImportDecisionRequest: {
+      /** @description Holds the `decision` value. */
+      decision: components["schemas"]["WorkspaceImportDecision"];
+    };
+    /** @description Result of a Registry-owned import-plan decision. */
+    WorkspaceImportDecisionResult: {
+      /** @description Holds the `plan_id` value. */
+      plan_id: string;
+      result?: null | components["schemas"]["WorkspaceImportResult"];
+      /** @description Holds the `status` value. */
+      status: string;
+    };
+    /** @description Registry-owned preview awaiting an explicit decision. */
+    WorkspaceImportPlan: {
+      /** @description Holds the `blockers` value. */
+      blockers: components["schemas"]["WorkspaceImportPlanBlocker"][];
+      /** @description Holds the `environments` value. */
+      environments: components["schemas"]["WorkspaceImportPlanEnvironment"][];
+      /** @description Holds the `flows` value. */
+      flows: components["schemas"]["WorkspaceImportPlanFlow"][];
+      /** @description Holds the `plan_id` value. */
+      plan_id: string;
+      /** @description Holds the `status` value. */
+      status: string;
+      /** @description Holds the `summary` value. */
+      summary: components["schemas"]["WorkspaceImportPlanSummary"];
+      /** @description Holds the `systems` value. */
+      systems: components["schemas"]["WorkspaceImportPlanSystem"][];
+      /** @description Holds the `valid` value. */
+      valid: boolean;
+      /** @description Holds the `workspace_id` value. */
+      workspace_id: string;
+    };
+    /**
+     * @description Action Registry would take for one imported resource.
+     * @enum {string}
+     */
+    WorkspaceImportPlanAction:
+      "create" | "reuse" | "update" | "unchanged" | "conflict";
+    /** @description A Registry-owned reason an import plan cannot be approved. */
+    WorkspaceImportPlanBlocker: {
+      /** @description Holds the `code` value. */
+      code: string;
+      /** @description Holds the `message` value. */
+      message: string;
+      /** @description Holds the `resource_key` value. */
+      resource_key: string;
+      /** @description Holds the `resource_type` value. */
+      resource_type: string;
+    };
+    /** @description Planned before/after values for one imported Environment. */
+    WorkspaceImportPlanEnvironment: {
+      /** @description Holds the `action` value. */
+      action: components["schemas"]["WorkspaceImportPlanAction"];
+      /** @description Holds the `current_prompt` value. */
+      current_prompt?: string | null;
+      /** @description Holds the `current_system` value. */
+      current_system?: string | null;
+      /** @description Holds the `key` value. */
+      key: string;
+      /** @description Holds the `proposed_prompt` value. */
+      proposed_prompt: string;
+      /** @description Holds the `system` value. */
+      system: string;
+    };
+    /** @description Planned action and proposed content for one imported Flow. */
+    WorkspaceImportPlanFlow: {
+      /** @description Holds the `action` value. */
+      action: components["schemas"]["WorkspaceImportPlanAction"];
+      /** @description Holds the `name` value. */
+      name: string;
+      /** @description Holds the `instructions` value. */
+      instructions: string;
+      /** @description Holds the `system` value. */
+      system: string;
+    };
+    /** @description Counts of actions in a workspace import plan. */
+    WorkspaceImportPlanSummary: {
+      /** @description Holds the `conflicts` value. */
+      conflicts: number;
+      /** @description Holds the `environments_create` value. */
+      environments_create: number;
+      /** @description Holds the `environments_unchanged` value. */
+      environments_unchanged: number;
+      /** @description Holds the `environments_update` value. */
+      environments_update: number;
+      /** @description Holds the `flows_create` value. */
+      flows_create: number;
+      /** @description Holds the `systems_create` value. */
+      systems_create: number;
+      /** @description Holds the `systems_reuse` value. */
+      systems_reuse: number;
+    };
+    /** @description Planned action for one imported System. */
+    WorkspaceImportPlanSystem: {
+      /** @description Holds the `action` value. */
+      action: components["schemas"]["WorkspaceImportPlanAction"];
+      /** @description Holds the `name` value. */
+      name: string;
+    };
+    /** @description Server-owned resources created or reused by a workspace import. */
+    WorkspaceImportResult: {
+      /** @description Holds the `systems` value. */
+      systems: components["schemas"]["System"][];
+      /** @description Holds the `workspace_id` value. */
+      workspace_id: string;
     };
   };
   responses: never;
@@ -565,7 +1816,7 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
-  get_api_v1_flows: {
+  openapi_json: {
     parameters: {
       query?: never;
       header?: never;
@@ -574,15 +1825,46 @@ export interface operations {
     };
     requestBody?: never;
     responses: {
-      /** @description Successful response */
+      /** @description Generated OpenAPI document */
       200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+    };
+  };
+  ingest_client_auth_diagnostic: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ClientAuthDiagnostic"];
+      };
+    };
+    responses: {
+      /** @description Diagnostic accepted */
+      204: {
         headers: {
           [name: string]: unknown;
         };
         content?: never;
       };
-      /** @description Error response */
-      default: {
+      /** @description Invalid or credential-bearing diagnostic */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Diagnostic body exceeds 1 KiB */
+      413: {
         headers: {
           [name: string]: unknown;
         };
@@ -590,28 +1872,97 @@ export interface operations {
       };
     };
   };
-  post_api_v1_flows: {
+  list_flows: {
     parameters: {
       query?: never;
       header?: never;
       path?: never;
       cookie?: never;
     };
-    requestBody?: {
-      content: {
-        "application/json": components["schemas"]["JsonObject"];
-      };
-    };
+    requestBody?: never;
     responses: {
-      /** @description Successful response */
+      /** @description Visible flows */
       200: {
         headers: {
           [name: string]: unknown;
         };
-        content?: never;
+        content: {
+          "application/json": components["schemas"]["Flow"][];
+        };
       };
-      /** @description Error response */
-      default: {
+    };
+  };
+  create_flow: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["CreateFlowRequest"];
+      };
+    };
+    responses: {
+      /** @description Created flow */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Flow"];
+        };
+      };
+    };
+  };
+  create_flow_after_discovery: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["McpFlowCreateRequest"];
+      };
+    };
+    responses: {
+      /** @description Created flow after MCP read-before-mutation validation */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Flow"];
+        };
+      };
+    };
+  };
+  get_flow: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /** @description Persisted Flow identifier */
+        flow_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Flow */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Flow"];
+        };
+      };
+      /** @description Flow not found */
+      404: {
         headers: {
           [name: string]: unknown;
         };
@@ -653,140 +2004,57 @@ export interface operations {
       };
     };
   };
-  get_api_v1_runs: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Error response */
-      default: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-    };
-  };
-  post_api_v1_runs: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: {
-      content: {
-        "application/json": components["schemas"]["JsonObject"];
-      };
-    };
-    responses: {
-      /** @description Successful response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Error response */
-      default: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-    };
-  };
-  post_api_v1_runs_start: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: {
-      content: {
-        "application/json": components["schemas"]["JsonObject"];
-      };
-    };
-    responses: {
-      /** @description Successful response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Error response */
-      default: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-    };
-  };
-  post_api_v1_runs_flow_id_start: {
+  create_run_for_flow: {
     parameters: {
       query?: never;
       header?: never;
       path: {
+        /** @description Persisted Flow identifier */
         flow_id: string;
       };
       cookie?: never;
     };
     requestBody?: {
       content: {
-        "application/json": components["schemas"]["JsonObject"];
+        "application/json":
+          null | components["schemas"]["CreateRunForFlowRequest"];
       };
     };
     responses: {
-      /** @description Successful response */
+      /** @description Created ready manual Run */
       200: {
         headers: {
           [name: string]: unknown;
         };
-        content?: never;
-      };
-      /** @description Error response */
-      default: {
-        headers: {
-          [name: string]: unknown;
+        content: {
+          "application/json": components["schemas"]["Run"];
         };
-        content?: never;
       };
     };
   };
-  get_api_v1_runs_run_id: {
+  list_flow_versions: {
     parameters: {
       query?: never;
       header?: never;
       path: {
-        run_id: string;
+        /** @description Persisted Flow identifier */
+        flow_id: string;
       };
       cookie?: never;
     };
     requestBody?: never;
     responses: {
-      /** @description Successful response */
+      /** @description Immutable Flow versions */
       200: {
         headers: {
           [name: string]: unknown;
         };
-        content?: never;
+        content: {
+          "application/json": components["schemas"]["EntityVersion"][];
+        };
       };
-      /** @description Error response */
-      default: {
+      /** @description Flow not found */
+      404: {
         headers: {
           [name: string]: unknown;
         };
@@ -794,57 +2062,29 @@ export interface operations {
       };
     };
   };
-  put_api_v1_runs_run_id: {
+  create_flow_version: {
     parameters: {
       query?: never;
       header?: never;
       path: {
-        run_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: {
-      content: {
-        "application/json": components["schemas"]["JsonObject"];
-      };
-    };
-    responses: {
-      /** @description Successful response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Error response */
-      default: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-    };
-  };
-  delete_api_v1_runs_run_id: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        run_id: string;
+        /** @description Persisted Flow identifier */
+        flow_id: string;
       };
       cookie?: never;
     };
     requestBody?: never;
     responses: {
-      /** @description Successful response */
+      /** @description Created immutable Flow version */
       200: {
         headers: {
           [name: string]: unknown;
         };
-        content?: never;
+        content: {
+          "application/json": components["schemas"]["EntityVersion"];
+        };
       };
-      /** @description Error response */
-      default: {
+      /** @description Flow not found */
+      404: {
         headers: {
           [name: string]: unknown;
         };
@@ -852,189 +2092,7 @@ export interface operations {
       };
     };
   };
-  post_api_v1_runs_run_id_archive: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        run_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: {
-      content: {
-        "application/json": components["schemas"]["JsonObject"];
-      };
-    };
-    responses: {
-      /** @description Successful response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Error response */
-      default: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-    };
-  };
-  get_api_v1_runs_run_id_evidence: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        run_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Error response */
-      default: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-    };
-  };
-  post_api_v1_runs_run_id_execute: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        run_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: {
-      content: {
-        "application/json": components["schemas"]["JsonObject"];
-      };
-    };
-    responses: {
-      /** @description Successful response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Error response */
-      default: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-    };
-  };
-  post_api_v1_runs_run_id_review: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        run_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: {
-      content: {
-        "application/json": components["schemas"]["JsonObject"];
-      };
-    };
-    responses: {
-      /** @description Successful response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Error response */
-      default: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-    };
-  };
-  post_api_v1_runs_run_id_stop: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        run_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: {
-      content: {
-        "application/json": components["schemas"]["JsonObject"];
-      };
-    };
-    responses: {
-      /** @description Successful response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Error response */
-      default: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-    };
-  };
-  post_api_v1_runs_run_id_unarchive: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        run_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: {
-      content: {
-        "application/json": components["schemas"]["JsonObject"];
-      };
-    };
-    responses: {
-      /** @description Successful response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Error response */
-      default: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-    };
-  };
-  get_api_v1_schedules: {
+  list_release_checks_alias: {
     parameters: {
       query?: never;
       header?: never;
@@ -1043,114 +2101,42 @@ export interface operations {
     };
     requestBody?: never;
     responses: {
-      /** @description Successful response */
+      /** @description Release checks */
       200: {
         headers: {
           [name: string]: unknown;
         };
-        content?: never;
-      };
-      /** @description Error response */
-      default: {
-        headers: {
-          [name: string]: unknown;
+        content: {
+          "application/json": components["schemas"]["Validation"][];
         };
-        content?: never;
       };
     };
   };
-  post_api_v1_schedules: {
+  create_release_check_alias: {
     parameters: {
       query?: never;
       header?: never;
       path?: never;
       cookie?: never;
     };
-    requestBody?: {
+    requestBody: {
       content: {
-        "application/json": components["schemas"]["JsonObject"];
+        "application/json": components["schemas"]["CreateValidationRequest"];
       };
     };
     responses: {
-      /** @description Successful response */
+      /** @description Created release check */
       200: {
         headers: {
           [name: string]: unknown;
         };
-        content?: never;
-      };
-      /** @description Error response */
-      default: {
-        headers: {
-          [name: string]: unknown;
+        content: {
+          "application/json": components["schemas"]["Validation"];
         };
-        content?: never;
       };
     };
   };
-  post_api_v1_schedules_schedule_id_pause: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        schedule_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: {
-      content: {
-        "application/json": components["schemas"]["JsonObject"];
-      };
-    };
-    responses: {
-      /** @description Successful response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Error response */
-      default: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-    };
-  };
-  post_api_v1_schedules_schedule_id_resume: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        schedule_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: {
-      content: {
-        "application/json": components["schemas"]["JsonObject"];
-      };
-    };
-    responses: {
-      /** @description Successful response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Error response */
-      default: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-    };
-  };
-  get_api_v1_settings_environments: {
+  list_reports: {
     parameters: {
       query?: never;
       header?: never;
@@ -1159,44 +2145,64 @@ export interface operations {
     };
     requestBody?: never;
     responses: {
-      /** @description Successful response */
+      /** @description Visible report templates */
       200: {
         headers: {
           [name: string]: unknown;
         };
-        content?: never;
-      };
-      /** @description Error response */
-      default: {
-        headers: {
-          [name: string]: unknown;
+        content: {
+          "application/json": components["schemas"]["Report"][];
         };
-        content?: never;
       };
     };
   };
-  put_api_v1_settings_environments: {
+  create_report: {
     parameters: {
       query?: never;
       header?: never;
       path?: never;
       cookie?: never;
     };
-    requestBody?: {
+    requestBody: {
       content: {
-        "application/json": components["schemas"]["JsonObject"];
+        "application/json": components["schemas"]["CreateReportRequest"];
       };
     };
     responses: {
-      /** @description Successful response */
+      /** @description Created report template */
       200: {
         headers: {
           [name: string]: unknown;
         };
-        content?: never;
+        content: {
+          "application/json": components["schemas"]["Report"];
+        };
       };
-      /** @description Error response */
-      default: {
+    };
+  };
+  get_report: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /** @description Persisted Report identifier */
+        report_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Report template */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Report"];
+        };
+      };
+      /** @description Report not found */
+      404: {
         headers: {
           [name: string]: unknown;
         };
@@ -1204,7 +2210,131 @@ export interface operations {
       };
     };
   };
-  get_api_v1_systems: {
+  update_report: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /** @description Persisted Report identifier */
+        report_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["UpdateReportRequest"];
+      };
+    };
+    responses: {
+      /** @description Updated report template */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Report"];
+        };
+      };
+      /** @description Report not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  delete_report: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /** @description Persisted Report identifier */
+        report_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Soft-deleted report template */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Report"];
+        };
+      };
+      /** @description Report not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  list_report_versions: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /** @description Persisted Report identifier */
+        report_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Immutable Report versions */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["EntityVersion"][];
+        };
+      };
+      /** @description Report not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  create_report_version: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /** @description Persisted Report identifier */
+        report_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Created immutable Report version */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["EntityVersion"];
+        };
+      };
+      /** @description Report not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  list_runs: {
     parameters: {
       query?: never;
       header?: never;
@@ -1213,44 +2343,88 @@ export interface operations {
     };
     requestBody?: never;
     responses: {
-      /** @description Successful response */
+      /** @description Visible runs */
       200: {
         headers: {
           [name: string]: unknown;
         };
-        content?: never;
-      };
-      /** @description Error response */
-      default: {
-        headers: {
-          [name: string]: unknown;
+        content: {
+          "application/json": components["schemas"]["Run"][];
         };
-        content?: never;
       };
     };
   };
-  post_api_v1_systems: {
+  create_run: {
     parameters: {
       query?: never;
       header?: never;
       path?: never;
       cookie?: never;
     };
-    requestBody?: {
+    requestBody: {
       content: {
-        "application/json": components["schemas"]["JsonObject"];
+        "application/json": components["schemas"]["CreateRunRequest"];
       };
     };
     responses: {
-      /** @description Successful response */
+      /** @description Created run */
       200: {
         headers: {
           [name: string]: unknown;
         };
-        content?: never;
+        content: {
+          "application/json": components["schemas"]["Run"];
+        };
       };
-      /** @description Error response */
-      default: {
+    };
+  };
+  start_runs_alias: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["StartValidationRunsRequest"];
+      };
+    };
+    responses: {
+      /** @description Started grouped runs */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["StartValidationRunsResponse"];
+        };
+      };
+    };
+  };
+  get_run: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /** @description Persisted Run identifier */
+        run_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Run */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Run"];
+        };
+      };
+      /** @description Run not found */
+      404: {
         headers: {
           [name: string]: unknown;
         };
@@ -1258,26 +2432,341 @@ export interface operations {
       };
     };
   };
-  get_api_v1_systems_system_id: {
+  update_run: {
     parameters: {
       query?: never;
       header?: never;
       path: {
+        /** @description Persisted Run identifier */
+        run_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["UpdateRunRequest"];
+      };
+    };
+    responses: {
+      /** @description Updated run */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Run"];
+        };
+      };
+      /** @description Run not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  delete_run: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /** @description Persisted Run identifier */
+        run_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Soft-deleted run */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Run"];
+        };
+      };
+      /** @description Run not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  archive_run: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /** @description Persisted Run identifier */
+        run_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Archived run */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Run"];
+        };
+      };
+    };
+  };
+  get_evidence: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /** @description Persisted Run identifier */
+        run_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Run evidence bundle */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Evidence"];
+        };
+      };
+    };
+  };
+  execute_run: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /** @description Persisted Run identifier */
+        run_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ExecuteRunRequest"];
+      };
+    };
+    responses: {
+      /** @description Recorded local-agent handoff */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Run"];
+        };
+      };
+      /** @description Managed remote execution is unavailable */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  review_run: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /** @description Persisted Run identifier */
+        run_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ReviewRequest"];
+      };
+    };
+    responses: {
+      /** @description Reviewed run */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Run"];
+        };
+      };
+    };
+  };
+  stop_run: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /** @description Persisted Run identifier */
+        run_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["StopRequest"];
+      };
+    };
+    responses: {
+      /** @description Stopped run */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Run"];
+        };
+      };
+    };
+  };
+  unarchive_run: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /** @description Persisted Run identifier */
+        run_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Unarchived run */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Run"];
+        };
+      };
+    };
+  };
+  get_environment_settings: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Environment settings */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["EnvironmentSettings"];
+        };
+      };
+    };
+  };
+  update_environment_settings: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["EnvironmentSettings"];
+      };
+    };
+    responses: {
+      /** @description Updated environment settings */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["EnvironmentSettings"];
+        };
+      };
+    };
+  };
+  list_systems: {
+    parameters: {
+      query?: {
+        /** @description Holds the `workspace_id` value. */
+        workspace_id?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Visible systems */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["System"][];
+        };
+      };
+    };
+  };
+  create_system: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["CreateSystemRequest"];
+      };
+    };
+    responses: {
+      /** @description Created system */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["System"];
+        };
+      };
+    };
+  };
+  get_system: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /** @description Persisted System identifier */
         system_id: string;
       };
       cookie?: never;
     };
     requestBody?: never;
     responses: {
-      /** @description Successful response */
+      /** @description System */
       200: {
         headers: {
           [name: string]: unknown;
         };
-        content?: never;
+        content: {
+          "application/json": components["schemas"]["System"];
+        };
       };
-      /** @description Error response */
-      default: {
+      /** @description System not found */
+      404: {
         headers: {
           [name: string]: unknown;
         };
@@ -1285,30 +2774,33 @@ export interface operations {
       };
     };
   };
-  put_api_v1_systems_system_id: {
+  update_system: {
     parameters: {
       query?: never;
       header?: never;
       path: {
+        /** @description Persisted System identifier */
         system_id: string;
       };
       cookie?: never;
     };
-    requestBody?: {
+    requestBody: {
       content: {
-        "application/json": components["schemas"]["JsonObject"];
+        "application/json": components["schemas"]["UpdateSystemRequest"];
       };
     };
     responses: {
-      /** @description Successful response */
+      /** @description Updated system */
       200: {
         headers: {
           [name: string]: unknown;
         };
-        content?: never;
+        content: {
+          "application/json": components["schemas"]["System"];
+        };
       };
-      /** @description Error response */
-      default: {
+      /** @description System not found */
+      404: {
         headers: {
           [name: string]: unknown;
         };
@@ -1316,26 +2808,27 @@ export interface operations {
       };
     };
   };
-  delete_api_v1_systems_system_id: {
+  delete_system: {
     parameters: {
       query?: never;
       header?: never;
       path: {
+        /** @description Persisted System identifier */
         system_id: string;
       };
       cookie?: never;
     };
     requestBody?: never;
     responses: {
-      /** @description Successful response */
-      200: {
+      /** @description System deleted */
+      204: {
         headers: {
           [name: string]: unknown;
         };
         content?: never;
       };
-      /** @description Error response */
-      default: {
+      /** @description System not found */
+      404: {
         headers: {
           [name: string]: unknown;
         };
@@ -1343,424 +2836,312 @@ export interface operations {
       };
     };
   };
-  get_api_v1_systems_system_id_members: {
+  list_system_members: {
     parameters: {
       query?: never;
       header?: never;
       path: {
+        /** @description Persisted System identifier */
         system_id: string;
       };
       cookie?: never;
     };
     requestBody?: never;
     responses: {
-      /** @description Successful response */
+      /** @description System members */
       200: {
         headers: {
           [name: string]: unknown;
         };
-        content?: never;
-      };
-      /** @description Error response */
-      default: {
-        headers: {
-          [name: string]: unknown;
+        content: {
+          "application/json": components["schemas"]["SystemMember"][];
         };
-        content?: never;
       };
     };
   };
-  put_api_v1_systems_system_id_members_user_id: {
+  upsert_system_member: {
     parameters: {
       query?: never;
       header?: never;
       path: {
+        /** @description Persisted System identifier */
         system_id: string;
+        /** @description Stable user identifier */
         user_id: string;
       };
       cookie?: never;
     };
-    requestBody?: {
+    requestBody: {
       content: {
-        "application/json": components["schemas"]["JsonObject"];
+        "application/json": components["schemas"]["UpsertSystemMemberRequest"];
       };
     };
     responses: {
-      /** @description Successful response */
+      /** @description Upserted system member */
       200: {
         headers: {
           [name: string]: unknown;
         };
-        content?: never;
-      };
-      /** @description Error response */
-      default: {
-        headers: {
-          [name: string]: unknown;
+        content: {
+          "application/json": components["schemas"]["SystemMember"];
         };
-        content?: never;
       };
     };
   };
-  delete_api_v1_systems_system_id_members_user_id: {
+  remove_system_member: {
     parameters: {
       query?: never;
       header?: never;
       path: {
+        /** @description Persisted System identifier */
         system_id: string;
+        /** @description Stable user identifier */
         user_id: string;
       };
       cookie?: never;
     };
     requestBody?: never;
     responses: {
-      /** @description Successful response */
+      /** @description Remaining system members */
       200: {
         headers: {
           [name: string]: unknown;
         };
-        content?: never;
-      };
-      /** @description Error response */
-      default: {
-        headers: {
-          [name: string]: unknown;
+        content: {
+          "application/json": components["schemas"]["SystemMember"][];
         };
-        content?: never;
       };
     };
   };
-  get_api_v1_systems_system_id_schedules: {
+  get_token_attribute_profile: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Token attribute profile */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+    };
+  };
+  put_token_attribute_profile: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": Record<string, never>;
+      };
+    };
+    responses: {
+      /** @description Updated token attribute profile */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+    };
+  };
+  list_validations: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Validations */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Validation"][];
+        };
+      };
+    };
+  };
+  create_validation: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["CreateValidationRequest"];
+      };
+    };
+    responses: {
+      /** @description Created validation */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Validation"];
+        };
+      };
+    };
+  };
+  start_validation_runs: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["StartValidationRunsRequest"];
+      };
+    };
+    responses: {
+      /** @description Started validation runs */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["StartValidationRunsResponse"];
+        };
+      };
+    };
+  };
+  list_workspaces: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Visible workspaces */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": Record<string, never>[];
+        };
+      };
+    };
+  };
+  create_workspace: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": Record<string, never>;
+      };
+    };
+    responses: {
+      /** @description Created workspace */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+    };
+  };
+  get_workspace: {
     parameters: {
       query?: never;
       header?: never;
       path: {
-        system_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Error response */
-      default: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-    };
-  };
-  post_api_v1_systems_system_id_schedules: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        system_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: {
-      content: {
-        "application/json": components["schemas"]["JsonObject"];
-      };
-    };
-    responses: {
-      /** @description Successful response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Error response */
-      default: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-    };
-  };
-  get_api_v1_token_attribute_profile: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Error response */
-      default: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-    };
-  };
-  put_api_v1_token_attribute_profile: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: {
-      content: {
-        "application/json": components["schemas"]["JsonObject"];
-      };
-    };
-    responses: {
-      /** @description Successful response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Error response */
-      default: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-    };
-  };
-  get_api_v1_validations: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Error response */
-      default: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-    };
-  };
-  post_api_v1_validations: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: {
-      content: {
-        "application/json": components["schemas"]["JsonObject"];
-      };
-    };
-    responses: {
-      /** @description Successful response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Error response */
-      default: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-    };
-  };
-  post_api_v1_validations_start: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: {
-      content: {
-        "application/json": components["schemas"]["JsonObject"];
-      };
-    };
-    responses: {
-      /** @description Successful response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Error response */
-      default: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-    };
-  };
-  get_api_v1_workspaces: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Error response */
-      default: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-    };
-  };
-  post_api_v1_workspaces: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: {
-      content: {
-        "application/json": components["schemas"]["JsonObject"];
-      };
-    };
-    responses: {
-      /** @description Successful response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Error response */
-      default: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-    };
-  };
-  get_api_v1_workspaces_workspace_id: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
+        /** @description Workspace identifier */
         workspace_id: string;
       };
       cookie?: never;
     };
     requestBody?: never;
     responses: {
-      /** @description Successful response */
+      /** @description Workspace */
       200: {
         headers: {
           [name: string]: unknown;
         };
-        content?: never;
-      };
-      /** @description Error response */
-      default: {
-        headers: {
-          [name: string]: unknown;
+        content: {
+          "application/json": Record<string, never>;
         };
-        content?: never;
       };
     };
   };
-  patch_api_v1_workspaces_workspace_id: {
+  update_workspace: {
     parameters: {
       query?: never;
       header?: never;
       path: {
+        /** @description Workspace identifier */
         workspace_id: string;
       };
       cookie?: never;
     };
-    requestBody?: {
+    requestBody: {
       content: {
-        "application/json": components["schemas"]["JsonObject"];
+        "application/json": Record<string, never>;
       };
     };
     responses: {
-      /** @description Successful response */
+      /** @description Updated workspace */
       200: {
         headers: {
           [name: string]: unknown;
         };
-        content?: never;
-      };
-      /** @description Error response */
-      default: {
-        headers: {
-          [name: string]: unknown;
+        content: {
+          "application/json": Record<string, never>;
         };
-        content?: never;
       };
     };
   };
-  post_api_v1_workspaces_workspace_id_archive: {
+  archive_workspace: {
     parameters: {
       query?: never;
       header?: never;
       path: {
+        /** @description Workspace identifier */
         workspace_id: string;
       };
       cookie?: never;
     };
-    requestBody?: {
-      content: {
-        "application/json": components["schemas"]["JsonObject"];
-      };
-    };
+    requestBody?: never;
     responses: {
-      /** @description Successful response */
+      /** @description Archived workspace */
       200: {
         headers: {
           [name: string]: unknown;
         };
-        content?: never;
+        content: {
+          "application/json": Record<string, never>;
+        };
       };
-      /** @description Error response */
-      default: {
+      /** @description Archiving would remove the caller's last active workspace */
+      409: {
         headers: {
           [name: string]: unknown;
         };
@@ -1768,26 +3149,237 @@ export interface operations {
       };
     };
   };
-  get_artifacts_path: {
+  export_workspace: {
     parameters: {
       query?: never;
       header?: never;
       path: {
+        /** @description Workspace identifier */
+        workspace_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Registry-owned workspace data */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["WorkspaceExport"];
+        };
+      };
+    };
+  };
+  import_workspace: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /** @description Destination workspace identifier */
+        workspace_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["WorkspaceImport"];
+      };
+    };
+    responses: {
+      /** @description Imported Registry-owned workspace data */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["WorkspaceImportResult"];
+        };
+      };
+    };
+  };
+  plan_workspace_import: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /** @description Destination workspace identifier */
+        workspace_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["WorkspaceImport"];
+      };
+    };
+    responses: {
+      /** @description Persisted Registry-owned workspace import plan */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["WorkspaceImportPlan"];
+        };
+      };
+    };
+  };
+  decide_workspace_import: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /** @description Destination workspace identifier */
+        workspace_id: string;
+        /** @description Persisted import plan identifier */
+        plan_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["WorkspaceImportDecisionRequest"];
+      };
+    };
+    responses: {
+      /** @description Registry import-plan decision */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["WorkspaceImportDecisionResult"];
+        };
+      };
+    };
+  };
+  list_workspace_memberships: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /** @description Workspace identifier */
+        workspace_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Workspace memberships */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": Record<string, never>[];
+        };
+      };
+    };
+  };
+  create_workspace_membership: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /** @description Workspace identifier */
+        workspace_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": Record<string, never>;
+      };
+    };
+    responses: {
+      /** @description Created workspace membership */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+    };
+  };
+  delete_workspace_membership: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /** @description Workspace identifier */
+        workspace_id: string;
+        /** @description Stable user identifier */
+        user_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Deleted workspace membership */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+    };
+  };
+  update_workspace_membership: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /** @description Workspace identifier */
+        workspace_id: string;
+        /** @description Stable user identifier */
+        user_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": Record<string, never>;
+      };
+    };
+    responses: {
+      /** @description Updated workspace membership */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+    };
+  };
+  artifact: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /** @description Recorded artifact path */
         path: string;
       };
       cookie?: never;
     };
     requestBody?: never;
     responses: {
-      /** @description Successful response */
+      /** @description Artifact bytes */
       200: {
         headers: {
           [name: string]: unknown;
         };
         content?: never;
       };
-      /** @description Error response */
-      default: {
+      /** @description Artifact not found */
+      404: {
         headers: {
           [name: string]: unknown;
         };
@@ -1795,7 +3387,7 @@ export interface operations {
       };
     };
   };
-  get_health: {
+  health: {
     parameters: {
       query?: never;
       header?: never;
@@ -1804,48 +3396,78 @@ export interface operations {
     };
     requestBody?: never;
     responses: {
-      /** @description Successful response */
+      /** @description Health check */
       200: {
         headers: {
           [name: string]: unknown;
         };
-        content?: never;
-      };
-      /** @description Error response */
-      default: {
-        headers: {
-          [name: string]: unknown;
+        content: {
+          "application/json": components["schemas"]["HealthResponse"];
         };
-        content?: never;
       };
     };
   };
-  post_mcp: {
+  mcp: {
     parameters: {
       query?: never;
       header?: never;
       path?: never;
       cookie?: never;
     };
-    requestBody?: {
+    requestBody: {
       content: {
-        "application/json": components["schemas"]["JsonObject"];
+        "application/json": Record<string, never>;
       };
     };
     responses: {
-      /** @description Successful response */
+      /** @description MCP JSON-RPC response */
       200: {
         headers: {
           [name: string]: unknown;
         };
-        content?: never;
+        content: {
+          "application/json": Record<string, never>;
+        };
       };
-      /** @description Error response */
-      default: {
+    };
+  };
+  swagger_ui: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Swagger UI HTML */
+      200: {
         headers: {
           [name: string]: unknown;
         };
-        content?: never;
+        content: {
+          "text/html": unknown;
+        };
+      };
+    };
+  };
+  swagger_ui_trailing_slash_openapi: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Swagger UI HTML */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "text/html": unknown;
+        };
       };
     };
   };

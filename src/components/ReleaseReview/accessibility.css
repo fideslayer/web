@@ -1,4 +1,4 @@
 .release-verdict.report-ready,
 .coverage-status.pass {
-  color: var(--success-text);
+  color: #166534;
 }

@@ -4,7 +4,6 @@ import {
   environmentSettingsToDrafts,
   normalizeEnvironmentPrompts,
 } from "../../components/RunSetupPage/environmentPreferences";
-import { environmentMap } from "../../components/RunSetupPage/runEnvironment";
 import type { EnvironmentPromptDraft } from "../../components/RunSetupPage/runEnvironment";
 import { useSystemsQuery as usePersistedSystemsQuery } from "./workspaceData";
 
@@ -36,10 +35,11 @@ export function useWriteEnvironmentPromptsMutation() {
       const normalized = normalizeEnvironmentPrompts(environments);
       return environmentSettingsToDrafts(
         await api.updateEnvironmentSettings({
-          environments: environmentMap({
-            environments: normalized,
-            selectedEnvironment: normalized[0]?.id ?? "",
-          }),
+          environments: normalized.map((environment) => ({
+            key: environment.name,
+            prompt: environment.prompt,
+            system_id: environment.systemId ?? null,
+          })),
         }),
       );
     },

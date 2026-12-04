@@ -10,6 +10,7 @@ export interface RunSetupState {
   changeKind: ChangeKind;
   changeRef: string;
   changeSummary: string;
+  selectedSystemId: string;
   selectedEnvironment: string;
   environments: EnvironmentPromptDraft[];
   privateEnvironment: boolean;
@@ -35,6 +36,7 @@ export const initialRunSetup: RunSetupState = {
   changeKind: "manual_check",
   changeRef: "",
   changeSummary: "",
+  selectedSystemId: "",
   selectedEnvironment: "staging",
   environments: defaultEnvironmentPrompts,
   privateEnvironment: false,

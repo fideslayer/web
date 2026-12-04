@@ -1,4 +1,5 @@
-import type { components } from "./generated/runtime-agent-manager";
+import type { components as managerComponents } from "./generated/runtime-agent-manager";
+import type { components as registryComponents } from "./generated/registry";
 import type {
   AdapterStatusSnapshot,
   ParallelismReview,
@@ -7,131 +8,162 @@ import type {
   RunTimelineEvent,
   TraceReviewStatus,
 } from "./evidenceTypes";
+type RegistryEnvironmentSettings =
+  registryComponents["schemas"]["EnvironmentSettings"];
+
+/**
+ * One deployment Environment. `system_id` null marks an entry in the shared
+ * default list; a System's own entries carry that System's id.
+ */
 export interface FlowEnvironment {
+  key: string;
   prompt: string;
+  system_id: string | null;
 }
 export interface EnvironmentSettings {
-  environments: Record<string, FlowEnvironment>;
+  environments: FlowEnvironment[];
 }
+export type EnvironmentSettingsResponse = RegistryEnvironmentSettings;
+type RegistryEvidenceRequirementRow =
+  registryComponents["schemas"]["EvidenceRequirementRow"];
+type RegistryReport = registryComponents["schemas"]["Report"];
+type RegistryValidationSynthesis =
+  registryComponents["schemas"]["ValidationSynthesis"];
+
 export type ValidationStatus =
-  "pending" | "running" | "blocked" | "failed" | "ready";
-export type EvidenceRequirementStatus = "satisfied" | "missing";
-export interface EvidenceRequirementRow {
-  flow_id: string;
-  run_id?: string | null;
-  requirement: string;
-  status: EvidenceRequirementStatus;
-  evidence_refs: string[];
-}
-export interface ValidationSynthesis {
-  summary: string;
-  run_report_count: number;
-  flow_count: number;
-  conclusions: string[];
-  blockers: string[];
-  gaps: string[];
-  open_questions: string[];
-  evidence_matrix?: EvidenceRequirementRow[];
-}
+  registryComponents["schemas"]["ValidationStatus"];
+export type EvidenceRequirementStatus =
+  registryComponents["schemas"]["EvidenceRequirementStatus"];
+export type EvidenceRequirementRow = RegistryEvidenceRequirementRow;
+export type ValidationSynthesis = RegistryValidationSynthesis;
 export type ReleaseCheckStatus = ValidationStatus;
 export type ReleaseCheckSynthesis = ValidationSynthesis;
 export type ReleaseCheck = Validation;
 export type StartReleaseCheckRunsRequest = StartValidationRunsRequest;
-export interface Validation {
-  id: string;
+export type StartReleaseCheckRunsResponse = StartValidationRunsResponse;
+export type RegistryValidation = registryComponents["schemas"]["Validation"];
+
+/**
+ * Registry returns a System-scoped Environment reference; UI keeps the legacy
+ * display key and an empty report-id list at the API boundary.
+ */
+type NormalizedValidationFields = {
   change_context: Record<string, unknown>;
   environment_key: string;
-  flow_ids: string[];
   report_ids: string[];
-  run_ids: string[];
-  status: ValidationStatus;
-  synthesis?: ValidationSynthesis | null;
-  created_at: string;
-  updated_at: string;
-}
-export interface StartValidationRunsRequest {
+};
+
+export type Validation = Omit<
+  RegistryValidation,
+  "environment" | keyof NormalizedValidationFields
+> &
+  NormalizedValidationFields;
+type RegistryStartValidationRunsRequest =
+  registryComponents["schemas"]["StartValidationRunsRequest"];
+type RegistryStartValidationRunsResponse =
+  registryComponents["schemas"]["StartValidationRunsResponse"];
+
+/**
+ * Registry's StartValidationRuns request, including a System-scoped
+ * Environment reference. `report_ids` remains an explicit UI compatibility
+ * selection until Registry owns that selection in its request contract.
+ */
+export type StartValidationRunsRequest = Omit<
+  RegistryStartValidationRunsRequest,
+  "change_context"
+> & {
   change_context?: Record<string, unknown>;
-  environment_key: string;
-  flow_ids: string[];
-  report_ids: string[];
-}
-export interface StartValidationRunsResponse {
-  validation: Validation;
+  report_ids?: string[];
+};
+export type StartValidationRunsResponse = Omit<
+  RegistryStartValidationRunsResponse,
+  "flows" | "release_check" | "runs" | "validation"
+> & {
+  flows: Flow[];
   release_check?: Validation;
   runs: Run[];
-  flows: Flow[];
-}
-export interface WorkspaceReport {
-  id: string;
-  workspace_id: string;
-  name: string;
-  description: string | null;
-  template: Record<string, unknown>;
-  created_at: string;
-  updated_at: string;
-}
+  validation: Validation;
+};
+/** A reusable validation template owned and authorized by one System. */
+export type SystemReport = RegistryReport;
+export type CreateReportRequest =
+  registryComponents["schemas"]["CreateReportRequest"];
+export type UpdateReportRequest =
+  registryComponents["schemas"]["UpdateReportRequest"];
 
-export interface Flow {
-  id: string;
-  system_id?: string | null;
-  workspace_id?: string | null;
-  name: string;
-  skill: string;
-  created_at: string;
-}
+type RegistryFlow = registryComponents["schemas"]["Flow"];
 
-export interface ArtifactReference {
-  artifact_id: string;
-  kind: string;
-  label: string;
-  requirement: "required" | "conditional" | "optional";
-  purpose: "review" | "debug";
-  status: "ready" | "warning" | "blocked" | "missing";
-  object_key: string | null;
+/**
+ * Registry's Flow response with the UI's empty-list normalization applied.
+ * Registry omits `report_ids` when no Reports are selected; UI consumers always
+ * receive a list.
+ */
+export type Flow = Omit<RegistryFlow, "report_ids"> & {
+  report_ids: string[];
+};
+
+/** Immutable revision created when a Flow or Report is explicitly versioned. */
+export type ImmutableVersionRecord =
+  registryComponents["schemas"]["EntityVersion"];
+
+type RegistryArtifactReference =
+  registryComponents["schemas"]["ArtifactReference"];
+
+/**
+ * Registry omits nullable artifact metadata. Evidence views receive explicit
+ * nulls after `normalizeEvidence` at the API boundary.
+ */
+export type ArtifactReference = Omit<
+  RegistryArtifactReference,
+  "content_type" | "object_key" | "reason" | "url"
+> & {
   content_type: string | null;
-  url: string | null;
-  retention_status: "retained" | "manually_removed" | "missing";
+  object_key: string | null;
   reason: string | null;
-  cited_by: string[];
-}
+  url: string | null;
+};
 
-export interface Run {
-  id: string;
-  flow_id: string;
-  status:
-    | "ready"
-    | "initializing"
-    | "running"
-    | "done"
-    | "blocked"
-    | "stopped"
-    | "failed";
-  confidence: number | null;
+export type RegistryRun = registryComponents["schemas"]["Run"];
+
+type NormalizedRunFields = {
   agent_result: number | null;
   agent_summary: string | null;
+  archived_at: string | null;
+  blocked_bucket: string | null;
+  confidence: number | null;
+  environment_key?: string | null;
+  environment?: RegistryRun["environment"];
+  execution_target?: "local_agent" | "remote" | null;
+  finished_at: string | null;
   report: string | null;
   report_answers: unknown | null;
-  blocked_bucket: string | null;
   review_decision: "pass" | "block" | "exception" | null;
   review_note: string | null;
-  created_at: string;
-  finished_at: string | null;
   reviewed_at: string | null;
-  archived_at: string | null;
-  environment_key?: string | null;
-  execution_target?: "local_agent" | "remote" | null;
-}
+};
+
+/**
+ * Registry's Run schema with UI-ready nullable fields and the legacy display
+ * environment key derived once at the API boundary.
+ */
+export type Run = Omit<RegistryRun, keyof NormalizedRunFields | "environment"> &
+  NormalizedRunFields;
 
 export type ManagerContainerSnapshot =
-  components["schemas"]["ContainerStateSnapshot"];
-export type ManagerReport = components["schemas"]["RuntimeReport"];
-export type ManagerAgentReport = components["schemas"]["AgentReport"];
-export type ManagerRuntimeArtifact = components["schemas"]["RuntimeArtifact"];
-export type ManagerLangSmithInfo = components["schemas"]["LangSmithInfo"];
-export type ManagerStatusResponse = components["schemas"]["StatusResponse"];
-export type ManagerStartRequest = components["schemas"]["StartRequest"];
-export type ManagerStartResponse = components["schemas"]["StartResponse"];
-export type ManagerStopRequest = components["schemas"]["StopRequest"];
+  managerComponents["schemas"]["ContainerStateSnapshot"];
+export type ManagerReport = managerComponents["schemas"]["RuntimeReport"];
+export type ManagerAgentReport = managerComponents["schemas"]["AgentReport"];
+export type ManagerRuntimeArtifact =
+  managerComponents["schemas"]["RuntimeArtifact"];
+export type ManagerLangSmithInfo =
+  managerComponents["schemas"]["LangSmithInfo"];
+export type ManagerStatusResponse =
+  managerComponents["schemas"]["StatusResponse"];
+export type ManagerStartRequest = managerComponents["schemas"]["StartRequest"];
+export type ManagerStartResponse =
+  managerComponents["schemas"]["StartResponse"];
+export type ManagerStopRequest = managerComponents["schemas"]["StopRequest"];
+export type ManagerStopResponse = managerComponents["schemas"]["StopResponse"];
 
 export interface Evidence {
   run: Run;
@@ -153,26 +185,21 @@ export interface Evidence {
     last_result: ManagerReport | null;
   };
 }
-export interface EvidenceArtifactSummary {
-  kind: string;
-  label: string;
-  status: "ready" | "warning" | "blocked" | "missing";
-  requirement: "required" | "conditional" | "optional";
-  url: string | null;
+
+type RegistryEvidenceArtifactSummary =
+  registryComponents["schemas"]["EvidenceArtifactSummary"];
+
+/** Registry omits nullable summary metadata; normalize it at the API boundary. */
+export type EvidenceArtifactSummary = Omit<
+  RegistryEvidenceArtifactSummary,
+  "reason" | "url"
+> & {
   reason: string | null;
-}
-export interface RunProgressItem {
-  phase:
-    | "queued"
-    | "starting_agent"
-    | "running_checks"
-    | "collecting_evidence"
-    | "report_ready";
-  label: string;
-  detail: string;
-  state: "complete" | "active" | "pending" | "blocked";
-  proof: string | null;
-}
+  url: string | null;
+};
+
+export type RunProgressItem = registryComponents["schemas"]["RunProgressItem"];
+
 export type StoredRun = Run & {
   manager_current?: ManagerContainerSnapshot | null;
   manager_last_result?: ManagerReport | null;

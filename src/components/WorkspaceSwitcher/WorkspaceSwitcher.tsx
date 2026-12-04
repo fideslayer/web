@@ -26,7 +26,6 @@ export function WorkspaceSwitcher({
       className="workspace-switcher"
       data={workspaces.map(({ id, name }) => ({ value: id, label: name }))}
       disabled={isLoading || workspaces.length === 0}
-      label={label}
       size="sm"
       value={selectedWorkspaceId}
       onChange={(workspaceId) => {

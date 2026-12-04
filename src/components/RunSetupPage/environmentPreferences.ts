@@ -5,12 +5,12 @@ export const defaultEnvironmentPrompts: EnvironmentPromptDraft[] = [
   {
     id: "staging",
     name: "staging",
-    prompt: "Go to https://staging.x.com and use seeded data.",
+    prompt: "Use the staging target at https://stg.x.com with seeded data.",
   },
   {
     id: "prod",
     name: "prod",
-    prompt: "Go to https://app.x.com as the release owner.",
+    prompt: "Use the production release-owner target at https://app.x.com.",
   },
 ];
 
@@ -19,8 +19,8 @@ export function normalizeEnvironmentPrompts(
 ) {
   const normalized = environments
     .map((environment, index) => ({
-      id:
-        environment.name.trim() || environment.id || `env_${String(index + 1)}`,
+      id: environment.id || `env_${String(index + 1)}`,
+      systemId: environment.systemId?.trim() || undefined,
       name: environment.name.trim(),
       prompt: environment.prompt.trim(),
     }))
@@ -30,9 +30,10 @@ export function normalizeEnvironmentPrompts(
 
 export function environmentSettingsToDrafts(settings: EnvironmentSettings) {
   return normalizeEnvironmentPrompts(
-    Object.entries(settings.environments).map(([name, environment]) => ({
-      id: name,
-      name,
+    settings.environments.map((environment, index) => ({
+      id: `env_${String(index + 1)}`,
+      systemId: environment.system_id ?? undefined,
+      name: environment.key,
       prompt: environment.prompt,
     })),
   );

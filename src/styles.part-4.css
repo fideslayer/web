@@ -1,28 +1,29 @@
 .archive-toggle input {
-  accent-color: var(--primary);
+  accent-color: var(--fl-color-action-primary-default);
 }
 .archived-note {
-  color: var(--muted);
-  font-size: 13px;
-  margin: 12px 0;
+  color: var(--fl-color-text-muted);
+  font-size: var(--fl-typography-font-size-body-sm);
+  margin: var(--fl-layout-space-3) 0;
 }
-@media (max-width: 760px) {
+@media (max-width: 47.5rem) {
   .layout {
     grid-template-columns: 1fr;
   }
 
   aside {
-    border-bottom: 1px solid var(--border);
+    border-bottom: var(--fl-stroke-width-default) solid
+      var(--fl-color-border-default);
     border-right: 0;
   }
 
   main {
     overflow-y: visible;
-    padding: 20px;
+    padding: var(--fl-layout-space-5);
   }
 }
 
 .empty,
 .muted {
-  color: var(--muted-dim);
+  color: var(--fl-color-text-muted);
 }

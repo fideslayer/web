@@ -1,91 +1,39 @@
-import type { Flow } from "./api";
-import type { EnvironmentPromptDraft } from "./components/RunSetupPage/runEnvironment";
-import type { SystemRecord } from "./systems";
+export type WorkspaceTransferFile = unknown;
 
-const WORKSPACE_TRANSFER_VERSION = 2;
+const workspaceTransferFilename = () =>
+  `fideslayer-workspace-${new Date().toISOString().slice(0, 10)}.json`;
 
-interface WorkspaceSystemTransfer {
-  system: SystemRecord;
-  flows: Flow[];
-  environments: EnvironmentPromptDraft[];
-}
-
-export interface WorkspaceTransferFile {
-  format: "fideslayer-workspace";
-  version: typeof WORKSPACE_TRANSFER_VERSION;
-  exported_at: string;
-  systems: WorkspaceSystemTransfer[];
-}
-
-export interface WorkspaceTransferInput {
-  systems: SystemRecord[];
-  flows: Flow[];
-  environments: EnvironmentPromptDraft[];
-}
-
-export function createWorkspaceTransferFile(
-  input: WorkspaceTransferInput,
-): WorkspaceTransferFile {
-  return {
-    format: "fideslayer-workspace",
-    version: WORKSPACE_TRANSFER_VERSION,
-    exported_at: new Date().toISOString(),
-    systems: input.systems.map((system) => ({
-      system,
-      flows: input.flows.filter(({ system_id }) => system_id === system.id),
-      environments: [],
-    })),
-  };
-}
-
-export function downloadWorkspaceTransferFile(snapshot: WorkspaceTransferFile) {
+export async function downloadWorkspaceTransferFile(
+  snapshot: WorkspaceTransferFile,
+) {
+  const filename = workspaceTransferFilename();
   const blob = new Blob([JSON.stringify(snapshot, null, 2)], {
     type: "application/json",
   });
+  const file = new File([blob], filename, { type: blob.type });
+  const shareData = { files: [file], title: filename };
+  const isTouchFirst =
+    window.matchMedia?.("(pointer: coarse)").matches ?? false;
+
+  if (isTouchFirst && navigator.canShare?.(shareData) && navigator.share) {
+    await navigator.share(shareData);
+    return;
+  }
+
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement("a");
   anchor.href = url;
-  anchor.download = `fideslayer-workspace-${new Date().toISOString().slice(0, 10)}.json`;
+  anchor.download = filename;
+  anchor.style.display = "none";
+  document.body.append(anchor);
   anchor.click();
-  URL.revokeObjectURL(url);
+  anchor.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1_000);
 }
 
-export function parseWorkspaceTransferFile(
-  value: unknown,
-): WorkspaceTransferFile {
-  if (
-    !isRecord(value) ||
-    value.format !== "fideslayer-workspace" ||
-    value.version !== WORKSPACE_TRANSFER_VERSION ||
-    !Array.isArray(value.systems) ||
-    !value.systems.every(isWorkspaceSystemTransfer)
-  ) {
-    throw new Error("This is not a supported FidesLayer workspace export.");
+export function parseWorkspaceTransferFile(value: unknown): unknown {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) {
+    throw new Error("Choose a JSON workspace export.");
   }
-  return {
-    format: "fideslayer-workspace",
-    version: WORKSPACE_TRANSFER_VERSION,
-    exported_at:
-      typeof value.exported_at === "string"
-        ? value.exported_at
-        : new Date(0).toISOString(),
-    systems: value.systems,
-  };
-}
-
-function isWorkspaceSystemTransfer(
-  value: unknown,
-): value is WorkspaceSystemTransfer {
-  return (
-    isRecord(value) &&
-    isRecord(value.system) &&
-    typeof value.system.id === "string" &&
-    typeof value.system.name === "string" &&
-    Array.isArray(value.flows) &&
-    Array.isArray(value.environments)
-  );
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null;
+  return value;
 }

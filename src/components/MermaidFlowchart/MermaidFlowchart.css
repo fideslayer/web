@@ -1,0 +1,30 @@
+.mermaid-flowchart {
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
+  border-radius: var(--fl-layout-radius-md);
+  margin: var(--fl-layout-space-5) 0;
+  padding: var(--fl-layout-space-4);
+}
+
+.mermaid-flowchart h3 {
+  margin-top: 0;
+}
+
+.mermaid-flowchart__canvas {
+  min-height: 4rem;
+  overflow-x: auto;
+}
+
+.mermaid-flowchart__canvas svg {
+  min-width: 32.5rem;
+}
+
+.flowchart-editor {
+  min-height: 11.25rem;
+  width: 100%;
+}
+
+@media (max-width: 40rem) {
+  .mermaid-flowchart__canvas svg {
+    min-width: 26.25rem;
+  }
+}

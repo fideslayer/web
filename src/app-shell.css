@@ -3,8 +3,10 @@
 @import "./app-shell.part-3.css";
 @import "./app-shell.part-4.css";
 @import "./app-shell.part-5.css";
+@import "./app-shell-auth-inbox.css";
 @import "./app-shell-agent-runtime.css";
 @import "./app-shell-responsive-header.css";
+@import "./app-shell-navigation-tabs.css";
 
 /* Keep the persistent agent inside the viewport grid row. */
 .layout {
@@ -24,13 +26,13 @@ main {
 .brand-lockup {
   align-items: center;
   display: inline-flex;
-  gap: 0.5rem;
+  gap: var(--fl-layout-space-2);
 }
 
 .brand-icon {
   display: block;
-  height: 1.75rem;
-  width: 1.75rem;
+  height: var(--fl-component-control-icon-sm);
+  width: var(--fl-component-control-icon-sm);
 }
 
 @media (max-width: 47.5rem) {
@@ -62,19 +64,19 @@ main {
 
 /* Keep the shared sidebar link styles from inflating the compact top navbar. */
 .top-navbar {
-  gap: 0.75rem;
-  padding: 0.375rem 1rem;
+  gap: var(--fl-layout-space-3);
+  padding: var(--fl-layout-space-1-5) var(--fl-layout-space-4);
 }
 
 .top-navbar .settings-link {
   margin: 0;
-  padding: 0.4375rem 0.625rem;
+  padding: var(--fl-layout-space-0-4375) var(--fl-layout-space-2-5);
 }
 
 .top-navbar .create-trigger {
-  padding: 0.375rem 0.625rem;
+  padding: var(--fl-layout-space-1-5) var(--fl-layout-space-2-5);
 }
 
 .top-navbar .profile-trigger {
-  padding: 0.3125rem 0.5rem;
+  padding: var(--fl-layout-space-0-3125) var(--fl-layout-space-2);
 }

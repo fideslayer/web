@@ -1,50 +1,126 @@
 import { EnvironmentSaveBar } from "./environmentSettingsView";
+import { EnvironmentManagementEditor } from "./EnvironmentManagementEditor";
 import { EnvironmentEditor } from "./environmentSettingsEditor";
 import { EnvironmentSummary } from "./environmentSettingsSummary";
 import { EnvironmentRunImpact } from "./environmentRunImpact";
 import { EnvironmentCreateModal } from "./EnvironmentCreateModal";
+import { EnvironmentSettingsResourceState } from "./EnvironmentSettingsResourceState";
+
 import "./system-settings.css";
+import { environmentSettingsResourceState } from "./environment-settings-resource-state";
 import { useEnvironmentSettingsState } from "./useEnvironmentSettingsState";
 import type { EnvironmentSettingsProps } from "./useEnvironmentSettingsState";
 
-export function EnvironmentSettings(props: EnvironmentSettingsProps = {}) {
-  const settings = useEnvironmentSettingsState(props);
-  const completeCount = settings.state.environments.filter(
+/** Edits the shared list when `systemId` is absent, else that System's own list. */
+export function EnvironmentSettings({
+  flowCreationPath,
+  managementOnly = false,
+  systemId,
+  ...props
+}: EnvironmentSettingsProps & {
+  flowCreationPath?: string;
+  managementOnly?: boolean;
+} = {}) {
+  const settings = useEnvironmentSettingsState({ ...props, systemId });
+  const resourceState = environmentSettingsResourceState(
+    settings.loading,
+    settings.resourceUnavailable,
+  );
+  const scopedEnvironments = settings.state.environments.filter(
+    (environment) => (environment.systemId ?? undefined) === systemId,
+  );
+  const selected =
+    scopedEnvironments.find(
+      (environment) => environment.id === settings.selected?.id,
+    ) ?? scopedEnvironments[0];
+  const completeCount = scopedEnvironments.filter(
     (environment) => environment.name.trim() && environment.prompt.trim(),
   ).length;
+  const {
+    createDraft,
+    createError,
+    createModalOpen,
+    error,
+    loading,
+    saved,
+    saving,
+  } = settings;
+
+  if (resourceState !== "ready") {
+    return (
+      <EnvironmentSettingsResourceState
+        isRetrying={settings.retryingResource}
+        state={resourceState}
+        onRetry={settings.retryResource}
+      />
+    );
+  }
+
   return (
     <div className="environment-settings-shell">
-      <EnvironmentSummary
-        completeCount={completeCount}
-        environments={settings.state.environments}
-        selected={settings.selected}
-      />
-      <div className="environment-management-layout">
-        <EnvironmentEditor
-          environments={settings.state.environments}
-          error={settings.error}
-          loading={settings.loading}
-          selectedId={settings.selected?.id}
-          onCreateEnvironment={settings.openCreateModal}
-          onRemove={settings.remove}
-          onSelect={settings.select}
-          onUpdate={settings.update}
+      {!managementOnly ? (
+        <EnvironmentSummary
+          completeCount={completeCount}
+          environments={scopedEnvironments}
+          selected={selected}
         />
-        <EnvironmentRunImpact selected={settings.selected} />
+      ) : null}
+      <div
+        className={
+          managementOnly
+            ? "environment-management-only"
+            : "environment-management-layout"
+        }
+      >
+        {managementOnly ? (
+          <EnvironmentManagementEditor
+            environments={scopedEnvironments}
+            error={error}
+            loading={loading}
+            selectedId={selected?.id}
+            systemId={systemId}
+            onCreateEnvironment={settings.openCreateModal}
+            onRemove={settings.remove}
+            onSelect={settings.select}
+            onUpdate={settings.update}
+          />
+        ) : (
+          <EnvironmentEditor
+            environments={scopedEnvironments}
+            error={error}
+            loading={loading}
+            selectedId={selected?.id}
+            systemId={systemId}
+            systems={settings.systems}
+            onCreateEnvironment={settings.openCreateModal}
+            onRemove={settings.remove}
+            onSelect={settings.select}
+            onSystemRename={settings.renameSystem}
+            onUpdate={settings.update}
+          />
+        )}
+        {!managementOnly ? (
+          <EnvironmentRunImpact
+            flowCreationPath={flowCreationPath}
+            selected={selected}
+          />
+        ) : null}
       </div>
-      {settings.createModalOpen ? (
+      {createModalOpen ? (
         <EnvironmentCreateModal
-          createDraft={settings.createDraft}
-          createError={settings.createError}
+          createDraft={createDraft}
+          createError={createError}
           onClose={settings.closeCreateModal}
           onCreate={settings.createEnvironment}
           onDraftChange={settings.setCreateDraft}
         />
       ) : null}
+
       <EnvironmentSaveBar
-        loading={settings.loading}
-        saved={settings.saved}
-        saving={settings.saving}
+        managementOnly={managementOnly}
+        loading={loading}
+        saved={saved}
+        saving={saving}
         onReset={settings.reset}
         onSave={settings.save}
       />

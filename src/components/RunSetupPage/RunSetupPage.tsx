@@ -1,17 +1,20 @@
 import { useEffect, useMemo, useState } from "react";
 import { runApi } from "../../apiRuns";
-import type { Flow, WorkspaceReport } from "../../api";
+import type { Flow, SystemReport } from "../../api";
 import { PreRunPreview } from "./PreRunPreview";
 import { SetupStepper, WizardControls } from "./RunSetupControls";
 import { RunSetupStep } from "./RunSetupStep";
-import { selectedEnvironmentKey } from "./runEnvironment";
+import { selectedEnvironmentReference } from "./runEnvironment";
 import {
   createInitialRunSetup,
   deriveRunPreview,
   validateRunSetup,
 } from "./runSetup";
 import type { RunSetupState } from "./runSetup";
-import { useEnvironmentPromptsQuery } from "../../app/queries/systems";
+import {
+  useEnvironmentPromptsQuery,
+  useSystemsQuery,
+} from "../../app/queries/systems";
 import { clampStep, setupReadiness, setupSteps } from "./runSetupSteps";
 import "./run-setup.css";
 import { useTranslation } from "../../i18n";
@@ -21,6 +24,7 @@ export function RunSetupPage({
   activeStepIndex = 0,
   existingFlows = [],
   existingReports = [],
+  initialFlowIds = [],
   initialReportIds = [],
   initialState,
   onStarted,
@@ -30,16 +34,19 @@ export function RunSetupPage({
   const environmentPromptsQuery = useEnvironmentPromptsQuery();
   const [state, setState] = useState<RunSetupState>(() => ({
     ...(initialState ?? createInitialRunSetup()),
+    selectedExistingFlowIds: initialFlowIds,
     selectedReportIds: initialReportIds,
   }));
+  const systems = useSystemsQuery().systems;
+  const includeSystemStep = systems.length > 1;
   const [activeStep, setActiveStep] = useState(() =>
-    clampStep(activeStepIndex, 4),
+    clampStep(activeStepIndex, includeSystemStep ? 5 : 4),
   );
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const preview = useMemo(() => deriveRunPreview(state), [state]);
   const readiness = setupReadiness(state);
-  const steps = setupSteps(readiness, false);
+  const steps = setupSteps(readiness, includeSystemStep);
   const step = steps[activeStep];
 
   useEffect(() => {
@@ -51,10 +58,11 @@ export function RunSetupPage({
     const environments = environmentPromptsQuery.data;
     setState((current) => ({
       ...current,
+      selectedSystemId: current.selectedSystemId || systems[0]?.id || "",
       selectedEnvironment: environments[0]?.id ?? "",
       environments,
     }));
-  }, [environmentPromptsQuery.data, initialState]);
+  }, [environmentPromptsQuery.data, initialState, systems]);
 
   const update = (patch: Partial<RunSetupState>) =>
     setState((current) => ({ ...current, ...patch }));
@@ -64,12 +72,20 @@ export function RunSetupPage({
     try {
       const validation = validateRunSetup(state);
       if (validation) throw new Error(validation);
-      await Promise.all(
-        state.selectedExistingFlowIds.map((flowId) =>
-          runApi.createRun(flowId, selectedEnvironmentKey(state)),
-        ),
+      // screenshot-policy: nonvisual-navigation-rewire (Registry contract only)
+      const runs = await Promise.all(
+        state.selectedExistingFlowIds.map((flowId) => {
+          const flow = existingFlows.find(({ id }) => id === flowId);
+          return runApi.createRun(
+            flowId,
+            selectedEnvironmentReference(
+              state,
+              flow?.system_id || state.selectedSystemId,
+            ),
+          );
+        }),
       );
-      await onStarted();
+      await onStarted(runs);
       setState(createInitialRunSetup());
       setActiveStep(0);
     } catch (error_) {
@@ -103,6 +119,7 @@ export function RunSetupPage({
             reports={existingReports}
             state={state}
             step={step.key}
+            systems={systems}
             onChange={update}
           />
         </div>

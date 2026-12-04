@@ -1,7 +1,12 @@
+import { REPORT_FORM_TRANSLATIONS } from "./report-form.translation";
 // cspell:disable
+import { WORKSPACE_REPORT_FEEDBACK_TRANSLATIONS } from "./workspace-report-feedback.translation";
+import { WORKSPACE_REPORT_VERSION_TRANSLATIONS } from "./workspace-report-version.translation";
 
 export const WORKSPACE_REPORT_TRANSLATIONS = {
   en: {
+    ...WORKSPACE_REPORT_FEEDBACK_TRANSLATIONS.en,
+    ...WORKSPACE_REPORT_VERSION_TRANSLATIONS.en,
     "ui.workspaceReports.eyebrow": "Workspace reports",
     "ui.workspaceReports.title": "Reports",
     "ui.workspaceReports.description":
@@ -11,6 +16,8 @@ export const WORKSPACE_REPORT_TRANSLATIONS = {
     "ui.workspaceReports.loading": "Loading report…",
     "ui.workspaceReports.noDescription": "No description",
     "ui.workspaceReports.delete": "Delete",
+    "ui.workspaceReports.createVersion": "Create version",
+    "ui.workspaceReports.versionCreated": "Report version created",
     "ui.workspaceReports.empty":
       "No workspace reports yet. Create one before starting a Validation.",
     "ui.workspaceReports.setup.eyebrow": "4. Report",
@@ -23,15 +30,11 @@ export const WORKSPACE_REPORT_TRANSLATIONS = {
     "ui.workspaceReports.setup.defaultDescription": "Reusable report template",
     "ui.workspaceReports.setup.empty":
       "No workspace reports exist yet. Create a report before starting this Validation.",
-    "ui.workspaceReports.form.name": "Report name",
-    "ui.workspaceReports.form.description": "Description",
-    "ui.workspaceReports.form.template": "Report template",
-    "ui.workspaceReports.form.templateDescription":
-      "Add the questions and evidence requirements this reusable report should collect.",
-    "ui.workspaceReports.form.saving": "Saving report…",
-    "ui.workspaceReports.form.save": "Save report",
+    ...REPORT_FORM_TRANSLATIONS.en,
   },
   hi: {
+    ...WORKSPACE_REPORT_FEEDBACK_TRANSLATIONS.hi,
+    ...WORKSPACE_REPORT_VERSION_TRANSLATIONS.hi,
     "ui.workspaceReports.eyebrow": "कार्यक्षेत्र रिपोर्ट",
     "ui.workspaceReports.title": "रिपोर्टों",
     "ui.workspaceReports.description":
@@ -41,6 +44,8 @@ export const WORKSPACE_REPORT_TRANSLATIONS = {
     "ui.workspaceReports.loading": "रिपोर्ट लोड हो रही है...",
     "ui.workspaceReports.noDescription": "कोई विवरण नहीं",
     "ui.workspaceReports.delete": "मिटाना",
+    "ui.workspaceReports.createVersion": "संस्करण बनाएँ",
+    "ui.workspaceReports.versionCreated": "रिपोर्ट संस्करण बनाया गया",
     "ui.workspaceReports.empty":
       "अभी तक कोई कार्यस्थान रिपोर्ट नहीं. सत्यापन प्रारंभ करने से पहले एक बनाएं.",
     "ui.workspaceReports.setup.eyebrow": "4. रिपोर्ट",
@@ -54,15 +59,11 @@ export const WORKSPACE_REPORT_TRANSLATIONS = {
       "पुन: प्रयोज्य रिपोर्ट टेम्पलेट",
     "ui.workspaceReports.setup.empty":
       "अभी तक कोई कार्यस्थान रिपोर्ट मौजूद नहीं है. इस सत्यापन को शुरू करने से पहले एक रिपोर्ट बनाएं।",
-    "ui.workspaceReports.form.name": "रिपोर्ट का नाम",
-    "ui.workspaceReports.form.description": "विवरण",
-    "ui.workspaceReports.form.template": "रिपोर्ट टेम्पलेट",
-    "ui.workspaceReports.form.templateDescription":
-      "इस पुन: प्रयोज्य रिपोर्ट को एकत्रित करने के लिए आवश्यक प्रश्न और साक्ष्य जोड़ें।",
-    "ui.workspaceReports.form.saving": "रिपोर्ट सहेजी जा रही है...",
-    "ui.workspaceReports.form.save": "रिपोर्ट सहेजें",
+    ...REPORT_FORM_TRANSLATIONS.hi,
   },
   es: {
+    ...WORKSPACE_REPORT_FEEDBACK_TRANSLATIONS.es,
+    ...WORKSPACE_REPORT_VERSION_TRANSLATIONS.es,
     "ui.workspaceReports.eyebrow": "Informes del espacio de trabajo",
     "ui.workspaceReports.title": "Informes",
     "ui.workspaceReports.description":
@@ -72,6 +73,8 @@ export const WORKSPACE_REPORT_TRANSLATIONS = {
     "ui.workspaceReports.loading": "Cargando informe…",
     "ui.workspaceReports.noDescription": "Sin descripción",
     "ui.workspaceReports.delete": "Eliminar",
+    "ui.workspaceReports.createVersion": "Crear versión",
+    "ui.workspaceReports.versionCreated": "Versión del informe creada",
     "ui.workspaceReports.empty":
       "Aún no hay informes del espacio de trabajo. Crea uno antes de iniciar una validación.",
     "ui.workspaceReports.setup.eyebrow": "4. Informe",
@@ -86,15 +89,11 @@ export const WORKSPACE_REPORT_TRANSLATIONS = {
       "Plantilla de informe reutilizable",
     "ui.workspaceReports.setup.empty":
       "Aún no hay informes del espacio de trabajo. Crea un informe antes de iniciar esta validación.",
-    "ui.workspaceReports.form.name": "Nombre del informe",
-    "ui.workspaceReports.form.description": "Descripción",
-    "ui.workspaceReports.form.template": "Plantilla del informe",
-    "ui.workspaceReports.form.templateDescription":
-      "Añade las preguntas y los requisitos de evidencia que debe recopilar este informe reutilizable.",
-    "ui.workspaceReports.form.saving": "Guardando informe…",
-    "ui.workspaceReports.form.save": "Guardar informe",
+    ...REPORT_FORM_TRANSLATIONS.es,
   },
   he: {
+    ...WORKSPACE_REPORT_FEEDBACK_TRANSLATIONS.he,
+    ...WORKSPACE_REPORT_VERSION_TRANSLATIONS.he,
     "ui.workspaceReports.eyebrow": "דוחות סביבת העבודה",
     "ui.workspaceReports.title": "דוחות",
     "ui.workspaceReports.description":
@@ -104,6 +103,8 @@ export const WORKSPACE_REPORT_TRANSLATIONS = {
     "ui.workspaceReports.loading": "טוען דוח…",
     "ui.workspaceReports.noDescription": "ללא תיאור",
     "ui.workspaceReports.delete": "מחיקה",
+    "ui.workspaceReports.createVersion": "יצירת גרסה",
+    "ui.workspaceReports.versionCreated": "גרסת הדוח נוצרה",
     "ui.workspaceReports.empty":
       "אין עדיין דוחות בסביבת העבודה. יש ליצור אחד לפני תחילת ולידציה.",
     "ui.workspaceReports.setup.eyebrow": "4. דוח",
@@ -116,15 +117,9 @@ export const WORKSPACE_REPORT_TRANSLATIONS = {
     "ui.workspaceReports.setup.defaultDescription": "תבנית דוח לשימוש חוזר",
     "ui.workspaceReports.setup.empty":
       "אין עדיין דוחות בסביבת העבודה. יש ליצור דוח לפני תחילת הוולידציה הזו.",
-    "ui.workspaceReports.form.name": "שם הדוח",
-    "ui.workspaceReports.form.description": "תיאור",
-    "ui.workspaceReports.form.template": "תבנית דוח",
-    "ui.workspaceReports.form.templateDescription":
-      "יש להוסיף את השאלות ודרישות הראיות שהדוח הזה לשימוש חוזר צריך לאסוף.",
-    "ui.workspaceReports.form.saving": "שומר דוח…",
-    "ui.workspaceReports.form.save": "שמירת דוח",
+    ...REPORT_FORM_TRANSLATIONS.he,
   },
 } as const;
 
 export type WorkspaceReportTranslationKey =
-  keyof typeof WORKSPACE_REPORT_TRANSLATIONS.en;
+  keyof (typeof WORKSPACE_REPORT_TRANSLATIONS)["en"];

@@ -10,14 +10,16 @@ import {
 } from "@mantine/core";
 import { useTranslation } from "../../i18n";
 import { MarkdownEditor } from "../MarkdownEditor/MarkdownEditor";
-import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
 
 interface EnvironmentCreateModalProps {
-  createDraft: EnvironmentPromptDraft;
+  createDraft: {
+    name: string;
+    prompt: string;
+  };
   createError: string | null;
   onClose: () => void;
   onCreate: () => void;
-  onDraftChange: (draft: EnvironmentPromptDraft) => void;
+  onDraftChange: (draft: { name: string; prompt: string }) => void;
 }
 
 export function EnvironmentCreateModal({

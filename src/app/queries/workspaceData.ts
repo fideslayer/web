@@ -28,6 +28,38 @@ export function useSystemQuery(systemId: string) {
   });
 }
 
+export function useRenameSystemMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ systemId, name }: { systemId: string; name: string }) =>
+      api.updateSystem(systemId, name),
+    onSuccess: (system) => {
+      queryClient.setQueryData(["system", system.id], system);
+      return queryClient.invalidateQueries({ queryKey: ["systems"] });
+    },
+  });
+}
+
+export function useDeleteSystemMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (systemId: string) => {
+      const { response } = await registryClient.DELETE(
+        "/api/v1/systems/{system_id}",
+        { params: { path: { system_id: systemId } } },
+      );
+      if (!response.ok)
+        throw new Error(
+          `Registry returned HTTP ${String(response.status)} while deleting the System.`,
+        );
+    },
+    onSuccess: (_, systemId) => {
+      queryClient.removeQueries({ queryKey: ["system", systemId] });
+      return queryClient.invalidateQueries({ queryKey: ["systems"] });
+    },
+  });
+}
+
 export interface SystemCreateInput {
   name: string;
   workspaceId: string;

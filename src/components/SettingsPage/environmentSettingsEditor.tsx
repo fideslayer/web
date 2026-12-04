@@ -2,27 +2,36 @@ import { Button } from "@mantine/core";
 import { useTranslation } from "../../i18n";
 import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
-import { EnvironmentRow } from "./EnvironmentRow";
+import { SystemCard } from "./SystemCard";
+import { systemGroups } from "./environmentSystemGroups";
+import type { SystemRecord } from "../../systems";
 
-interface EnvironmentEditorProps {
+export interface EnvironmentEditorProps {
   environments: EnvironmentPromptDraft[];
   error: string | null;
   loading: boolean;
   selectedId: string | undefined;
-  onCreateEnvironment: () => void;
+  /** Undefined edits the shared list; a System id edits that System's own list. */
+  systemId?: string;
+  systems: SystemRecord[];
+  onCreateEnvironment: (systemId?: string) => void;
+
   onRemove: (id: string) => void;
   onSelect: (id: string) => void;
+  onSystemRename: (systemId: string, nextName: string) => void;
   onUpdate: (id: string, patch: Partial<EnvironmentPromptDraft>) => void;
 }
-
 export function EnvironmentEditor({
   environments,
   error,
   loading,
   selectedId,
+  systemId,
+  systems,
   onCreateEnvironment,
   onRemove,
   onSelect,
+  onSystemRename,
   onUpdate,
 }: EnvironmentEditorProps) {
   const { t } = useTranslation();
@@ -35,15 +44,12 @@ export function EnvironmentEditor({
         <div>
           <p className="eyebrow">{t("ui.env.library")}</p>
           <h3 id="environment-editor-title">
-            <HelpLabel help="A flat library maps each environment key to the prompt sent with a Run.">
-              {t("ui.env.library")}
+            <HelpLabel help={t("ui.env.systemsTitle")}>
+              {t("ui.env.systemsTitle")}
             </HelpLabel>
           </h3>
           <p className="muted">{t("ui.env.libraryDescription")}</p>
         </div>
-        <Button onClick={onCreateEnvironment}>
-          {t("wf.settings.addEnvironment")}
-        </Button>
       </div>
       {loading ? <p className="muted">{t("ui.env.loading")}</p> : null}
       {error ? (
@@ -52,18 +58,27 @@ export function EnvironmentEditor({
         </p>
       ) : null}
       <div className="environment-map-editor">
-        {environments.map((environment, index) => (
-          <EnvironmentRow
-            environment={environment}
-            index={index}
-            isSelected={environment.id === selectedId}
-            key={environment.id}
-            removeDisabled={environments.length === 1}
+        {systemGroups(
+          environments,
+          new Map(systems.map((system) => [system.id, system.name])),
+        ).map((group) => (
+          <SystemCard
+            environments={environments}
+            group={group}
+            key={group.systemId}
+            selectedId={selectedId}
+            onCreateEnvironment={onCreateEnvironment}
             onRemove={onRemove}
             onSelect={onSelect}
+            onSystemRename={onSystemRename}
             onUpdate={onUpdate}
           />
         ))}
+        {environments.length === 0 ? (
+          <Button onClick={() => onCreateEnvironment(systemId)}>
+            {t("wf.settings.addEnvironment")}
+          </Button>
+        ) : null}
       </div>
     </section>
   );

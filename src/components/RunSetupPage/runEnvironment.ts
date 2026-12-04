@@ -1,5 +1,7 @@
 export interface EnvironmentPromptDraft {
   id: string;
+  /** Owning System. Absent for an entry in the shared default list. */
+  systemId?: string;
   name: string;
   prompt: string;
 }
@@ -9,8 +11,34 @@ export interface EnvironmentPromptState {
   environments: EnvironmentPromptDraft[];
 }
 
-export function selectedEnvironmentKey(state: EnvironmentPromptState): string {
-  return state.selectedEnvironment;
+/** A System uses its own list when it has one, else the shared list. */
+export function environmentsForSystem(
+  environments: EnvironmentPromptDraft[],
+  systemId?: string | null,
+): EnvironmentPromptDraft[] {
+  const own = systemId
+    ? environments.filter((environment) => environment.systemId === systemId)
+    : [];
+  return own.length > 0
+    ? own
+    : environments.filter((environment) => !environment.systemId);
+}
+
+/** The Run's System picks its own list, else the shared list; the selected key wins when it resolves. */
+// screenshot-policy: nonvisual-query-rewire (request normalization only)
+export function selectedEnvironmentReference(
+  state: EnvironmentPromptState,
+  systemId?: string | null,
+) {
+  const system_id = systemId?.trim();
+  if (!system_id) return null;
+  const choices = environmentsForSystem(state.environments, system_id);
+  const chosen =
+    choices.find(
+      (environment) => environment.id === state.selectedEnvironment,
+    ) ?? choices[0];
+  const key = chosen?.name.trim();
+  return key ? { key, system_id } : null;
 }
 
 export function updateEnvironment(
@@ -37,6 +65,10 @@ export function removeEnvironment<T extends EnvironmentPromptState>(
   };
 }
 
+export function selectedEnvironmentKey(state: EnvironmentPromptState): string {
+  return selectedEnvironment(state)?.name.trim() || state.selectedEnvironment;
+}
+
 export function selectedEnvironment(
   state: EnvironmentPromptState,
 ): EnvironmentPromptDraft | undefined {
@@ -44,20 +76,6 @@ export function selectedEnvironment(
     state.environments.find(
       (environment) => environment.id === state.selectedEnvironment,
     ) ?? state.environments[0]
-  );
-}
-
-export function environmentMap(state: EnvironmentPromptState) {
-  return Object.fromEntries(
-    state.environments
-      .map(
-        (environment) =>
-          [
-            environment.name.trim(),
-            { prompt: environment.prompt.trim() },
-          ] as const,
-      )
-      .filter(([name, environment]) => name && environment.prompt),
   );
 }
 

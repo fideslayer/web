@@ -1,9 +1,12 @@
 import { Badge, Button, Group, Paper, Stack, Text, Title } from "@mantine/core";
 import { Sparkles } from "lucide-react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
+import { useParams } from "next/navigation";
 import { useTranslation } from "../../../../i18n";
+import { newSystemFlowPath } from "../../../flow-navigation";
 import { APP_PATHS } from "../../../paths";
 import { useWorkspaceContext } from "../../../../auth/workspace-context";
+import { workspaceIdForRoute } from "../../../route-workspace";
 import "./page.css";
 
 type SystemCreationSuccessProperties = {
@@ -16,15 +19,26 @@ export function SystemCreationSuccess({
   systemId,
 }: SystemCreationSuccessProperties) {
   const { t } = useTranslation();
-  const { selectedWorkspaceId } = useWorkspaceContext();
+  const { workspaceName } = useParams<Record<string, string>>() ?? {};
+  const { selectedWorkspaceId, workspaces } = useWorkspaceContext();
+  const workspaceId = workspaceIdForRoute({
+    selectedWorkspaceId,
+    workspaceName,
+    workspaces,
+  });
+  const flowCreationPath = newSystemFlowPath(
+    workspaceName,
+    workspaceId,
+    systemId,
+  );
 
   return (
     <section className="new-system-page" aria-labelledby="new-system-title">
       <Stack className="new-system-page__intro" gap="xs">
         <Group gap="xs">
           <Badge
-            c="dark.9"
-            color="green"
+            bg="var(--fl-color-status-success-bg)"
+            c="var(--fl-color-status-success-text)"
             leftSection={<Sparkles aria-hidden="true" size={12} />}
             variant="light"
           >
@@ -51,24 +65,32 @@ export function SystemCreationSuccess({
 
       <Paper className="new-system-page__card" p="xl" radius="lg" withBorder>
         <Stack gap="md">
-          <Button component={Link} to={APP_PATHS.environments}>
+          <Button
+            component={Link}
+            href={
+              workspaceName
+                ? APP_PATHS.workspaceSystemEnvironments(workspaceName, systemId)
+                : APP_PATHS.systemEnvironments(systemId)
+            }
+          >
             {t("ui.system.createEnvironment")}
           </Button>
           <Button
             component={Link}
-            disabled={!selectedWorkspaceId}
-            to={
-              selectedWorkspaceId
-                ? APP_PATHS.newSystemFlow(selectedWorkspaceId, systemId)
-                : APP_PATHS.home
-            }
+            disabled={!flowCreationPath}
+            href={flowCreationPath ?? APP_PATHS.home}
             variant="default"
+            // screenshot-policy: nonvisual-navigation-rewire
           >
             {t("ui.system.configureFlow")}
           </Button>
           <Button
             component={Link}
-            to={APP_PATHS.system(systemId)}
+            href={
+              workspaceName
+                ? APP_PATHS.workspaceSystem(workspaceName, systemId)
+                : APP_PATHS.system(systemId)
+            }
             variant="subtle"
           >
             {t("ui.system.view")}
