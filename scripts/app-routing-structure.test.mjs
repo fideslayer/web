@@ -179,7 +179,7 @@ test("environment management page explains impact and keeps save actions clear",
   );
   assert.match(
     environmentSurface,
-    /System display name|system display name/,
+    /System display name|system display name|wf\.settings\.systemName/,
     "system cards should own editable system metadata",
   );
   assert.match(
@@ -1164,12 +1164,12 @@ test("release review summarizes a run set for the human decision owner", () => {
   );
   assert.match(
     surface,
-    /Full report conclusions|ui\.report\.runReport/,
+    /Full report conclusions|ui\.release\.synthesisIntro|ui\.report\.runReport/,
     "release review should turn per-run reports into full release report conclusions",
   );
   assert.match(
     surface,
-    /Evidence requirements matrix|ui\.report\.requiredEvidence/,
+    /Evidence requirements matrix|ui\.release\.evidenceRequirementsMatrix|ui\.report\.requiredEvidence/,
     "release review should show which required evidence was satisfied or missing",
   );
   assert.match(
@@ -1189,7 +1189,7 @@ test("release review summarizes a run set for the human decision owner", () => {
   );
   assert.match(
     surface,
-    /Evidence bundle|wf\.detail\.agentReport/,
+    /Evidence bundle|ui\.release\.evidenceBundle|wf\.detail\.agentReport/,
     "release review should make evidence retrievable",
   );
   assert.doesNotMatch(
