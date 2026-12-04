@@ -454,6 +454,7 @@
   "ui.release.synthesisIntro": "पूर्ण रिपोर्ट निष्कर्ष · साक्ष्य आवश्यकता मैट्रिक्स",
   "ui.release.uncertainty": "अनिश्चितता",
   "ui.release.validation": "सत्यापन",
+  "ui.release.validationReport": "सत्यापन रिपोर्ट",
   "ui.release.validationReview": "सत्यापन समीक्षा",
   "ui.report.agentScored": "एजेंट का स्कोर",
   "ui.report.answer.boolean": "हाँ / नहीं",

@@ -454,6 +454,7 @@
   "ui.release.synthesisIntro": "Conclusiones completas del informe · Matriz de requisitos de evidencia",
   "ui.release.uncertainty": "Incertidumbre",
   "ui.release.validation": "Validación",
+  "ui.release.validationReport": "Informe de validación",
   "ui.release.validationReview": "Revisión de validación",
   "ui.report.agentScored": "El agente obtuvo",
   "ui.report.answer.boolean": "Sí / No",

@@ -454,6 +454,7 @@
   "ui.release.synthesisIntro": "מסקנות הדוח המלא · מטריצת דרישות ראיות",
   "ui.release.uncertainty": "אי-ודאות",
   "ui.release.validation": "אימות",
+  "ui.release.validationReport": "דוח אימות",
   "ui.release.validationReview": "בדיקת אימות",
   "ui.report.agentScored": "הסוכן קיבל",
   "ui.report.answer.boolean": "כן / לא",

@@ -128,7 +128,7 @@ export function ReleaseEvidenceBundle() {
         </HelpLabel>
       </h2>
       <ul>
-        <li>{t("wf.detail.agentReport")}</li>
+        <li>{t("ui.report.reportAnswers")}</li>
         <li>{t("ui.release.evidenceTimelines")}</li>
         <li>{t("ui.release.evidenceTraces")}</li>
         <li>{t("ui.release.evidenceScreenshots")}</li>

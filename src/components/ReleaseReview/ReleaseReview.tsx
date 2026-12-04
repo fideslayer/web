@@ -79,7 +79,7 @@ function ReleaseHero({ reportState }: { reportState: ReportState }) {
         <p className="eyebrow">{t("ui.release.validationReview")}</p>
         <h1>
           <HelpLabel help={t("ui.release.help.validationReport")}>
-            {t("wf.setup.report")}
+            {t("ui.release.validationReport")}
           </HelpLabel>
         </h1>
         <p className="muted">{t("wf.setup.reviewDescription")}</p>
