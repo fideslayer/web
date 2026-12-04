@@ -96,3 +96,9 @@ export const ConsentDenied: Story = {
     </I18nProvider>
   ),
 };
+
+export const Hebrew: Story = {
+  ...Default,
+  name: "Hebrew",
+  parameters: { locale: "he" },
+};
