@@ -156,12 +156,12 @@ const fixtures = {
     },
   ],
   environmentSettings: {
-    environments: {
-      staging: {
+    environments: [
+      {
         prompt: "Open the checkout page and complete a test purchase.",
-        system_id: "demo-system",
+        reference: { key: "staging", system_id: "demo-system" },
       },
-    },
+    ],
   },
   tokenAttributeProfile: {
     requested_capabilities: ["read"],
