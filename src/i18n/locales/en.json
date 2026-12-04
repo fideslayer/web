@@ -54,6 +54,7 @@
   "app.auth.config.detail": "Set {missing} before serving the protected product UI.",
   "app.auth.config.title": "Auth0 configuration required",
   "app.auth.error.title": "Authentication failed",
+  "app.auth.magicLink.openInbox": "Open your inbox",
   "app.auth.magicLink.send": "Email me a sign-in link",
   "app.auth.magicLink.sent": "Check your email. Open the sign-in link in this browser to continue.",
   "app.auth.passwordless.codeHint": "It may take a few seconds to arrive. Check your spam folder too.",

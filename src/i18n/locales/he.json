@@ -54,6 +54,7 @@
   "app.auth.config.detail": "יש להגדיר את {missing} לפני הצגת ממשק המוצר המוגן.",
   "app.auth.config.title": "נדרשת הגדרת Auth0",
   "app.auth.error.title": "האימות נכשל",
+  "app.auth.magicLink.openInbox": "פתיחת תיבת הדואר",
   "app.auth.magicLink.send": "שליחת קישור כניסה באימייל",
   "app.auth.magicLink.sent": "יש לבדוק את האימייל. יש לפתוח את קישור הכניסה בדפדפן הזה כדי להמשיך.",
   "app.auth.passwordless.codeHint": "הקוד עשוי להגיע תוך כמה שניות. יש לבדוק גם בתיקיית הספאם.",
