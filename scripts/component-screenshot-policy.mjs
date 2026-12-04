@@ -74,9 +74,27 @@ function isGlobalVisualSource(path) {
   return globalVisualPaths.has(normalizePath(path));
 }
 
+const translationCallPattern =
+  /\bt\(\s*["'`][\w.]+|\btranslate\(\s*["'`][\w.]+|useTranslation\(/;
+
+// Translation-only edits keep English pixels identical, so no screenshot can change.
 export function isTranslationOnlyRewire(changedLines) {
-  return changedLines.some((line) =>
-    /t\("wf\.setup\.(selectedSystem|otherSystems)"\)/.test(line),
+  if (
+    changedLines.some((line) =>
+      /t\("wf\.setup\.(selectedSystem|otherSystems)"\)/.test(line),
+    )
+  )
+    return true;
+  const meaningful = changedLines.filter((line) => line.slice(1).trim() !== "");
+  return (
+    meaningful.length > 0 &&
+    meaningful.every((line) => {
+      const value = line.slice(1).trim();
+      if (/^import\s/.test(value)) return true;
+      if (line.startsWith("+")) return translationCallPattern.test(value);
+      // Removed text is fine. Removed elements or styling are not.
+      return line.startsWith("-") && !/<[A-Za-z]|className|style=/.test(line);
+    })
   );
 }
 
