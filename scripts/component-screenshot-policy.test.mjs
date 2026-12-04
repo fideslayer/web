@@ -158,9 +158,12 @@ test("translation-only rewires do not require a duplicate screenshot", () => {
   );
 });
 
-test("literal text moved to translation keys does not require a screenshot", () => {
+test("text swapped for translation calls does not require a screenshot", () => {
   assert.equal(
-    isTranslationOnlyRewire(["-        Open agent", '+        {t("ui.x.y")}']),
+    isTranslationOnlyRewire([
+      '-  <p className="k">Workspace copilot</p>',
+      '+  <p className="k">{t("agent.shell.kicker")}</p>',
+    ]),
     true,
   );
   assert.equal(
@@ -172,16 +175,48 @@ test("literal text moved to translation keys does not require a screenshot", () 
   );
   assert.equal(
     isTranslationOnlyRewire([
+      '-  <p className="k">Workspace copilot</p>',
+      '+  <p className="k">',
+      '+    {t("agent.shell.kicker")}',
+      "+  </p>",
+    ]),
+    true,
+  );
+  assert.equal(
+    isTranslationOnlyRewire([
       '+import { useTranslation } from "react-i18next";',
-      "+  const { t } = useTranslation();",
+      '-  <p className="k">Workspace copilot</p>',
+      '+  <p className="k">{t("agent.shell.kicker")}</p>',
     ]),
     true,
   );
 });
 
-test("translation rewires that remove elements or change styling still require a screenshot", () => {
+test("hook-only or import-only edits are not translation text swaps", () => {
+  assert.equal(
+    isTranslationOnlyRewire([
+      '+import { useTranslation } from "react-i18next";',
+      "+  const { t } = useTranslation();",
+    ]),
+    false,
+  );
+});
+
+test("translation rewires that change structure or styling still require a screenshot", () => {
+  assert.equal(
+    isTranslationOnlyRewire([
+      '-  <p className="k-a">Workspace copilot</p>',
+      '+  <p className="k-b">{t("agent.shell.kicker")}</p>',
+    ]),
+    false,
+  );
   assert.equal(
     isTranslationOnlyRewire(["-  <Badge>Beta</Badge>", '+  {t("ui.x.beta")}']),
+    false,
+  );
+  assert.equal(isTranslationOnlyRewire(["+  <Badge>Beta</Badge>"]), false);
+  assert.equal(
+    isTranslationOnlyRewire(['-  status = "Ready",', "+  status,"]),
     false,
   );
   assert.equal(
