@@ -22,3 +22,9 @@ export const TopDownSource: Story = {
       "flowchart TD\n  checkout[Open checkout] --> payment[Submit payment] --> confirmation[Order confirmed]",
   },
 };
+
+export const Hebrew: Story = {
+  ...Preview,
+  name: "Hebrew",
+  parameters: { locale: "he" },
+};

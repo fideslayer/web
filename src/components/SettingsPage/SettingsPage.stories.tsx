@@ -144,3 +144,7 @@ export const SystemMembers: Story = {
     );
   },
 };
+export const Hebrew: Story = {
+  ...WorkspaceSettings,
+  parameters: { locale: "he" },
+};
