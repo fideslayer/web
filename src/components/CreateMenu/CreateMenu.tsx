@@ -1,4 +1,4 @@
-import { Button, Menu } from "@mantine/core"; // screenshot-policy: nonvisual-navigation-rewire — native Next navigation; rendered content unchanged.
+import { Button, Menu } from "@mantine/core"; // screenshot-policy: nonvisual-query-rewire — forward Registry results; PlanImportView owns the reviewed success UI.
 import { Box, Download, FileText, GitBranch, Play, Plus } from "lucide-react";
 import { useState } from "react";
 import Link from "next/link";
@@ -137,7 +137,7 @@ export function CreateMenu({
           plan={pendingImport}
           targetWorkspaceName={targetWorkspaceName}
           onApprove={async () => {
-            await decideWorkspaceImport(pendingImport.planId, "approve");
+            return decideWorkspaceImport(pendingImport.planId, "approve");
           }}
           onDeny={async () => {
             await decideWorkspaceImport(pendingImport.planId, "deny");

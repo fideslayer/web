@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   flowEditorReturnPath,
+  namedWorkspaceSystemFlowCreationPath,
   newSystemFlowPath,
   systemFlowPath,
   systemFlowReturnPath,
@@ -43,6 +44,18 @@ describe("System Flow navigation", () => {
     expect(newSystemFlowPath(undefined, null, "system/payments")).toBeNull();
   });
 
+  it("keeps the named Workspace and selected Report when starting Flow creation", () => {
+    expect(
+      namedWorkspaceSystemFlowCreationPath(
+        "acme & co",
+        "system/payments",
+        "report/release",
+      ),
+    ).toBe(
+      "/acme%20%26%20co/systems/system%2Fpayments/flow/new?report=report%2Frelease",
+    );
+  });
+
   it("only accepts a System Flow catalog as a return location", () => {
     const fallback = "/workspace/development/systems/demo-system/flows";
 
@@ -52,6 +65,12 @@ describe("System Flow navigation", () => {
         fallback,
       ),
     ).toBe("/workspace/development/systems/demo-system/flows?query=checkout");
+    expect(
+      systemFlowReturnPath(
+        "/development/systems/demo-system/flows?query=checkout",
+        fallback,
+      ),
+    ).toBe("/development/systems/demo-system/flows?query=checkout");
     expect(systemFlowReturnPath("https://example.test", fallback)).toBe(
       fallback,
     );

@@ -1,0 +1,65 @@
+.run-setup.redesigned {
+  align-items: start;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr) minmax(18.75rem, 22.5rem);
+  min-width: 0;
+}
+.setup-stepper {
+  background: var(--fl-color-bg-subtle);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
+  border-radius: 0.875rem;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(6, 1fr);
+  list-style: none;
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+}
+.setup-stepper li {
+  border-right: var(--fl-stroke-width-default) solid
+    var(--fl-color-border-default);
+  color: var(--fl-color-text-muted);
+  min-height: 4.75rem;
+  min-width: 0;
+}
+.setup-stepper button {
+  align-items: start;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  display: grid;
+  gap: 0.5rem;
+  height: 100%;
+  padding: 0.875rem;
+  text-align: left;
+  width: 100%;
+}
+.setup-stepper strong,
+.wizard-header h2 {
+  overflow-wrap: anywhere;
+}
+.run-setup.redesigned > *,
+.setup-flow .setup-card,
+.setup-summary,
+.run-receipt {
+  min-width: 0;
+}
+.setup-stepper li:last-child {
+  border-right: 0;
+}
+.setup-stepper span,
+.receipt-checklist span {
+  border-radius: 62.4375rem;
+  display: grid;
+  font-weight: 800;
+  height: 1.625rem;
+  place-items: center;
+  width: 1.625rem;
+}
+.setup-stepper .done {
+  color: var(--fl-color-status-success-text);
+}

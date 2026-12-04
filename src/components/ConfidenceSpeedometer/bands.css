@@ -1,40 +1,39 @@
-
 .confidence-band-list {
   display: grid;
-  gap: 8px;
+  gap: var(--fl-layout-space-2);
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-top: 12px;
+  margin-top: var(--fl-layout-space-3);
 }
 
 .confidence-band {
-  background: var(--app-bg);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 8px;
+  background: var(--fl-color-bg-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
+  border-radius: 0.625rem;
+  padding: var(--fl-layout-space-2);
 }
 
 .confidence-band.active {
-  background: var(--success-bg);
-  border-color: var(--success-border);
+  background: var(--fl-color-status-success-bg);
+  border-color: var(--fl-color-status-success-border);
 }
 
 .confidence-band strong,
 .confidence-band span {
   display: block;
-  font-size: 11px;
+  font-size: var(--fl-typography-font-size-label);
 }
 
 .confidence-band.active strong {
-  color: var(--success-text);
+  color: var(--fl-color-status-success-text);
 }
 
 .confidence-band span {
-  color: var(--muted);
-  margin-top: 4px;
+  color: var(--fl-color-text-muted);
+  margin-top: var(--fl-layout-space-1);
 }
 
 .confidence-speedometer-context {
   display: grid;
-  gap: 10px;
-  padding: 14px;
+  gap: var(--fl-layout-space-2-5);
+  padding: var(--fl-layout-space-3-5);
 }

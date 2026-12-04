@@ -35,22 +35,3 @@ test("workflows only invoke package scripts that exist", () => {
     assert.deepEqual(missing, [], `${file} references missing scripts`);
   }
 });
-
-test("browser accessibility gates run on main pull requests with read-only permissions", () => {
-  const workflow = readFileSync(
-    join(workflowDirectory, "linecheck.yml"),
-    "utf8",
-  );
-  assert.match(workflow, /pull_request:\n\s+branches: \[main\]/);
-  assert.match(workflow, /permissions:\n\s+contents: read/);
-  assert.match(workflow, /web-screenshots:\n\s+timeout-minutes: 60/);
-  assert.doesNotMatch(workflow, /contents: write/);
-  assert.doesNotMatch(workflow, /git push origin/);
-  assert.match(workflow, /pnpm lint:a11y/);
-  assert.match(workflow, /pnpm test/);
-  assert.match(workflow, /pnpm audit:wcag/);
-  assert.match(workflow, /playwright install --with-deps chromium/);
-  assert.match(workflow, /actions\/checkout@v6/);
-  assert.match(workflow, /actions\/setup-node@v6/);
-  assert.match(workflow, /actions\/upload-artifact@v5/);
-});

@@ -78,7 +78,7 @@ test("Auth0 owns the persisted browser session and token refresh", async () => {
     "src/auth/AuthenticatedSessionProviders.tsx",
   );
   const authenticatedApp = `${authenticatedRoute}\n${authenticatedSessionProviders}`;
-  const legacyAuthenticatedApp = await source("src/auth/AuthenticatedApp.tsx");
+  const applicationLayout = await source("src/next/ApplicationLayout.tsx");
   const refreshingToken = await source(
     "src/auth/use-refreshing-access-token.ts",
   );
@@ -86,8 +86,9 @@ test("Auth0 owns the persisted browser session and token refresh", async () => {
 
   assert.match(app, /cacheLocation="localstorage"/);
   assert.match(app, /useRefreshTokens/);
-  assert.ok(
-    legacyAuthenticatedApp.includes("<RouterProvider"),
+  assert.match(
+    applicationLayout,
+    /<AuthenticatedRoute allowDevAuthBypass>[\s\S]*<\/AuthenticatedRoute>/,
     "product routes must remain reachable when the optional agent token is unavailable",
   );
   assert.doesNotMatch(authenticatedApp, /if \(!agentToken\)/);
@@ -116,13 +117,45 @@ test("Auth0 owns the persisted browser session and token refresh", async () => {
 });
 
 test("explicit dev preview mode can render the product without Auth0 config", async () => {
-  const app = await source("src/App.tsx");
+  const authenticatedRoute = await source("src/auth/AuthenticatedRoute.tsx");
+  const applicationLayout = await source("src/next/ApplicationLayout.tsx");
   const config = await source("src/auth/authConfig.ts");
   const environmentTypes = await source("src/vite-env.d.ts");
 
   assert.match(config, /VITE_DEV_AUTH_BYPASS/);
   assert.match(config, /devAuthBypassEnabled/);
   assert.match(environmentTypes, /VITE_DEV_AUTH_BYPASS/);
-  assert.match(app, /devAuthBypassEnabled/);
-  assert.match(app, /<RouterProvider router=\{router\}/);
+  assert.match(authenticatedRoute, /devAuthBypassEnabled/);
+  assert.match(applicationLayout, /<AuthenticatedRoute allowDevAuthBypass>/);
+});
+
+test("the assistant token requests both read and write scopes", async () => {
+  const authenticatedRoute = await source("src/auth/AuthenticatedRoute.tsx");
+  const assistantAccessToken = await source(
+    "src/auth/use-assistant-access-token.ts",
+  );
+  const assistantAuthorization = await source(
+    "src/auth/use-assistant-authorization.ts",
+  );
+  const config = await source("src/auth/authConfig.ts");
+
+  assert.match(
+    config,
+    /assistantAuthorizationScope = ["']fideslayer:read fideslayer:write["']/,
+  );
+  assert.match(
+    authenticatedRoute,
+    /useAssistantAccessToken\(\s*isAuthenticated,\s*getAccessTokenSilently,\s*auth0Config\?\.agentMcpAudience,/,
+    "the initial and refreshed assistant token call must go through the shared read+write scope hook",
+  );
+  assert.match(
+    assistantAccessToken,
+    /useRefreshingAccessToken\(\s*enabled,\s*getAccessTokenSilently,\s*audience,\s*assistantAuthorizationScope,/,
+    "the assistant token hook must request the shared read+write scope",
+  );
+  assert.match(
+    assistantAuthorization,
+    /scope: `\$\{auth0AuthorizationScope\} \$\{assistantAuthorizationScope\}`/,
+    "the Auth0 consent/reconnect redirect must request the shared read+write scope",
+  );
 });

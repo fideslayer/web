@@ -3,73 +3,81 @@
 .agent-sidebar {
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--panel) 92%, var(--primary) 8%),
-    var(--panel)
+    color-mix(
+      in srgb,
+      var(--fl-color-bg-subtle) 92%,
+      var(--fl-color-action-primary-default) 8%
+    ),
+    var(--fl-color-bg-subtle)
   );
   min-height: 0;
   overflow: hidden;
-  padding: 18px;
+  padding: var(--fl-layout-space-1-125);
 }
 
 .agent-story-frame {
-  background: var(--app-bg);
-  min-height: 700px;
-  padding: 18px;
-  width: 320px;
+  background: var(--fl-color-bg-default);
+  min-height: 43.75rem;
+  padding: var(--fl-layout-space-1-125);
+  width: 20rem;
 }
 
 .agent-screenshot-fixture {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--fl-layout-space-3-5);
   height: 100%;
-  min-height: 420px;
-  padding: 16px;
+  min-height: 26.25rem;
+  padding: var(--fl-layout-space-4);
 }
 
 .agent-screenshot-messages {
   display: grid;
-  gap: 12px;
+  gap: var(--fl-layout-space-3);
   margin-top: auto;
 }
 
 .agent-screenshot-message {
-  border-radius: 12px;
-  font-size: 13px;
-  line-height: 1.45;
+  border-radius: 0.75rem;
+  font-size: var(--fl-typography-font-size-body-sm);
+  line-height: var(--fl-typography-line-height-default);
   max-width: 92%;
-  padding: 10px 12px;
+  padding: var(--fl-layout-space-2-5) var(--fl-layout-space-3);
 }
 
 .agent-screenshot-message-user {
-  background: color-mix(in srgb, var(--primary) 22%, var(--surface));
+  background: color-mix(
+    in srgb,
+    var(--fl-color-action-primary-default) 22%,
+    var(--fl-color-bg-subtle)
+  );
   justify-self: end;
 }
 
 .agent-screenshot-message-agent {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  color: var(--muted);
+  background: var(--fl-color-bg-subtle);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
+  color: var(--fl-color-text-muted);
 }
 
 .agent-screenshot-composer {
   align-items: center;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  color: var(--muted);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
+  border-radius: 0.625rem;
+  color: var(--fl-color-text-muted);
   display: flex;
-  font-size: 12px;
-  gap: 8px;
+  font-size: var(--fl-typography-font-size-body-xs);
+  gap: var(--fl-layout-space-2);
   justify-content: space-between;
-  padding: 8px 10px;
+  padding: var(--fl-layout-space-2) var(--fl-layout-space-2-5);
 }
 
 .agent-screenshot-composer button {
-  background: var(--primary);
+  background: var(--fl-color-action-primary-default);
   border: 0;
-  border-radius: 7px;
-  color: var(--on-primary);
-  font-size: 16px;
-  height: 28px;
-  width: 28px;
+  border-radius: 0.4375rem;
+  color: var(--fl-color-text-on-primary);
+  font-size: var(--fl-typography-font-size-body-lg);
+  height: var(--fl-component-control-icon-sm);
+  width: var(--fl-component-control-icon-sm);
 }

@@ -1,10 +1,13 @@
-
 .confidence-speedometer-callout {
   align-items: center;
-  background: linear-gradient(135deg, var(--success-bg), var(--panel));
-  border-color: var(--success-border);
+  background: linear-gradient(
+    135deg,
+    var(--fl-color-status-success-bg),
+    var(--fl-color-bg-subtle)
+  );
+  border-color: var(--fl-color-status-success-border);
   display: flex;
-  gap: 14px;
+  gap: var(--fl-layout-space-3-5);
   justify-content: space-between;
 }
 
@@ -14,12 +17,12 @@
 }
 
 .confidence-speedometer-callout strong {
-  color: var(--success-text);
-  font-size: 18px;
+  color: var(--fl-color-status-success-text);
+  font-size: var(--fl-typography-font-size-heading-sm);
 }
 
 .confidence-speedometer-callout span {
-  color: var(--muted);
-  font-size: 13px;
-  margin-top: 4px;
+  color: var(--fl-color-text-muted);
+  font-size: var(--fl-typography-font-size-body-sm);
+  margin-top: var(--fl-layout-space-1);
 }

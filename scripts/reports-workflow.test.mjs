@@ -7,14 +7,19 @@ const root = new URL("..", import.meta.url).pathname;
 const source = (path) => readFileSync(join(root, "src", path), "utf8");
 const file = (path) => statSync(join(root, "src", path));
 
-test("workspace reports have typed CRUD client methods and selected ids in validation starts", () => {
+test("System Reports have typed CRUD client methods scoped by owning System, and selected ids in validation starts", () => {
   const api = source("apiWorkflows.ts");
   const types = source("apiTypes.ts");
 
   assert.match(
     types,
-    /interface WorkspaceReport/,
-    "WorkspaceReport should model the persisted report contract",
+    /SystemReport = RegistryReport/,
+    "SystemReport should model the Registry-owned report contract",
+  );
+  assert.match(
+    types,
+    /CreateReportRequest =\s*\n?\s*registryComponents\["schemas"\]\["CreateReportRequest"\]/,
+    "report creation should require the Registry's owning-System request contract",
   );
   assert.match(
     types,
@@ -26,41 +31,49 @@ test("workspace reports have typed CRUD client methods and selected ids in valid
     /report_ids: string\[\]/,
     "validation starts should carry selected report ids",
   );
+  assert.match(api, /listReports:/, "API should list System Reports");
   assert.match(
     api,
-    /listWorkspaceReports/,
-    "API should list workspace reports",
+    /getReport: \(reportId: string\)/,
+    "API should read a System Report by id",
   );
   assert.match(
     api,
-    /createWorkspaceReport/,
-    "API should create workspace reports",
+    /createReport: \(report: CreateReportRequest\)/,
+    "API should create a System Report with an explicit owning system_id",
   );
   assert.match(
     api,
-    /updateWorkspaceReport/,
-    "API should update workspace reports",
+    /updateReport: \(reportId: string, report: UpdateReportRequest\)/,
+    "API should update a System Report by id",
   );
   assert.match(
     api,
-    /deleteWorkspaceReport/,
-    "API should delete workspace reports",
+    /deleteReport: \(reportId: string\)/,
+    "API should delete a System Report by id",
   );
   assert.match(
+    api,
+    /createReport: \(report: CreateReportRequest\) =>\s*\n\s*requestApi<SystemReport>\("\/reports", \{\s*\n\s*method: "POST"/,
+    "report creation should POST the owning-System request to /reports",
+  );
+  assert.doesNotMatch(
     api,
     /\/workspaces\/\$\{encodeURIComponent\(workspaceId\)\}\/reports/,
-    "CRUD calls should be workspace-scoped",
+    "CRUD calls must not use the retired workspace-scoped report route",
   );
 });
 
 test("report routes use the workspace named in the address instead of a fabricated workspace", () => {
   const state = source("app/state.tsx");
   const stateTypes = source("app/stateTypes.ts");
-  const router = source("app/router.tsx");
-  const reportRouter = source("app/reports/[reportId]/router.tsx");
   const newRun = source("app/runs/new/page.tsx");
-  const workspaceRoutes = source("app/[workspaceName]/router.tsx");
   const reportScope = source("app/reports/workspace-report-scope.ts");
+  const assertTopFile = (path) =>
+    assert.doesNotThrow(
+      () => statSync(join(root, path)),
+      `${path} should exist`,
+    );
 
   for (const path of [
     "app/reports/page.tsx",
@@ -100,36 +113,15 @@ test("report routes use the workspace named in the address instead of a fabricat
     /workspace-guidde/,
     "report scope must not use a fabricated workspace",
   );
-  assert.match(
-    router,
-    /path: "reports"/,
-    "router should expose the reports registry",
+  assertTopFile("app/reports/page.next.tsx");
+  assertTopFile("app/reports/new/page.next.tsx");
+  assertTopFile("app/reports/[reportId]/page.next.tsx");
+  assertTopFile("app/[workspaceName]/reports/page.next.tsx");
+  assertTopFile("app/[workspaceName]/reports/new/page.next.tsx");
+  assertTopFile(
+    "app/[workspaceName]/systems/[systemId]/reports/new/page.next.tsx",
   );
-  assert.match(
-    router,
-    /path: "reports\/new"/,
-    "router should expose report creation",
-  );
-  assert.match(
-    reportRouter,
-    /path: "reports\/:reportId"/,
-    "the Report route module should expose report editing",
-  );
-  assert.match(
-    workspaceRoutes,
-    /path: "reports"[\s\S]*element: <ReportsPage \/>/,
-    "workspace routes should expose the report registry",
-  );
-  assert.match(
-    workspaceRoutes,
-    /path: "reports\/new"[\s\S]*element: <NewReportPage \/>/,
-    "workspace routes should expose report creation",
-  );
-  assert.match(
-    workspaceRoutes,
-    /path: "runs\/new"[\s\S]*element: <NewRunPage \/>/,
-    "workspace routes should expose run setup",
-  );
+  assertTopFile("app/[workspaceName]/runs/new/page.next.tsx");
 });
 
 test("the create menu opens report creation and run setup starts only selected saved resources", () => {

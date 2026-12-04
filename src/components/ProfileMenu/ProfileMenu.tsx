@@ -1,4 +1,4 @@
-import { Menu } from "@mantine/core"; // screenshot-policy: nonvisual-navigation-rewire — native Next navigation; rendered content unchanged.
+import { Menu } from "@mantine/core";
 import { Check, Globe2, LogOut, Settings, UserRound } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -61,6 +61,9 @@ export function ProfileMenu({ defaultOpened = false }: ProfileMenuProperties) {
             className={isUserSettingsPage ? "active" : undefined}
           >
             {t("app.settings.userSettings")}
+          </Menu.Item>
+          <Menu.Item component={Link} href={APP_PATHS.dynamicDashboard}>
+            {t("app.layout.dynamicDashboard")}
           </Menu.Item>
           <Menu.Sub position="left-start">
             <Menu.Sub.Target>
