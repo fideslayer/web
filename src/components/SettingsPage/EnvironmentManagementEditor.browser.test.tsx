@@ -76,8 +76,5 @@ test("can create the first environment within the route system", async () => {
   await page
     .getByRole("button", { name: "Add environment", exact: true })
     .click();
-  expect(actions.onCreateEnvironment).toHaveBeenCalledWith(
-    "system-one",
-    "Storefront",
-  );
+  expect(actions.onCreateEnvironment).toHaveBeenCalledWith("system-one");
 });
