@@ -44,3 +44,8 @@ export const Empty: Story = {
     selected: null,
   },
 };
+
+export const Hebrew: Story = {
+  ...ActiveRuns,
+  parameters: { locale: "he" },
+};

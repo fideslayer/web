@@ -10,3 +10,8 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const ReadyLane: Story = {};
+
+export const Hebrew: Story = {
+  ...ReadyLane,
+  parameters: { locale: "he" },
+};
