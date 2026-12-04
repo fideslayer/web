@@ -1,8 +1,6 @@
-import { AgentBrowserObservability } from "./AgentBrowserObservability";
-import { AgentThreadSelection } from "./AgentThreadSelection";
+import { useEffect, useState, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import { useAuthSession } from "../auth/auth-session-context";
-import { CopilotKit } from "@copilotkit/react-core/v2";
-import { useEffect, type ReactNode } from "react";
 import { useAppDispatch, useAppSelector } from "../app/hooks";
 import { agentTokenFailureFromError } from "../features/agent/agent-token-diagnostic";
 import {
@@ -17,8 +15,13 @@ import {
   selectAgentRuntimeAvailable,
 } from "../features/agent/agent-selectors";
 import { screenshotMode } from "../env";
+import { probeAgentRuntime } from "./agentRuntimeClient";
 import { agentRuntimeUrl } from "./agentRuntime";
-import { agentRuntimeHeaders, probeAgentRuntime } from "./agentRuntimeClient";
+import type { CopilotRuntime as CopilotRuntimeComponent } from "./CopilotRuntime";
+
+// Load the runtime chunk before `available` turns true. Consumers render agent UI on `available`.
+const loadCopilotRuntime = async () =>
+  (await import("./CopilotRuntime")).CopilotRuntime;
 
 export function AgentRuntimeProvider({
   children,
@@ -33,6 +36,9 @@ export function AgentRuntimeProvider({
   const userId = useAuthSession()?.userId;
   const available = useAppSelector(selectAgentRuntimeAvailable);
   const reconnectRequestId = useAppSelector(selectAgentReconnectRequestId);
+  const [CopilotRuntime, setCopilotRuntime] = useState<
+    typeof CopilotRuntimeComponent | null
+  >(null);
 
   useEffect(() => {
     let isActive = true;
@@ -66,11 +72,20 @@ export function AgentRuntimeProvider({
       signal: controller.signal,
       token,
     })
-      .then((isAvailable) => {
+      .then(async (isAvailable) => {
         if (!isActive) return;
+        if (isAvailable) {
+          const Loaded = await loadCopilotRuntime();
+          if (!isActive) return;
+          // Commit the runtime first: the store update below renders synchronously.
+          flushSync(() => setCopilotRuntime(() => Loaded));
+        }
         dispatch(
           isAvailable ? agentRuntimeAvailable() : agentRuntimeUnavailable(),
         );
+      })
+      .catch(() => {
+        if (isActive) dispatch(agentRuntimeUnavailable());
       })
       .finally(() => {
         globalThis.clearTimeout(timeout);
@@ -84,22 +99,16 @@ export function AgentRuntimeProvider({
   }, [dispatch, reconnectRequestId, token, tokenError]);
 
   const connected = available && !screenshotMode && token;
-  return connected ? (
-    <CopilotKit
-      key={userId}
-      enableInspector={false}
-      showDevConsole={false}
-      headers={agentRuntimeHeaders(token)}
+  return connected && CopilotRuntime ? (
+    <CopilotRuntime
       onError={() => {
         dispatch(agentRuntimeUnavailable());
       }}
-      runtimeUrl={agentRuntimeUrl}
+      token={token}
+      userId={userId}
     >
-      <AgentThreadSelection userId={userId}>
-        <AgentBrowserObservability />
-        {children}
-      </AgentThreadSelection>
-    </CopilotKit>
+      {children}
+    </CopilotRuntime>
   ) : (
     children
   );
