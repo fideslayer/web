@@ -16,7 +16,12 @@ export function ConversationWriteGrantsView({
 }) {
   const { t } = useTranslation();
   return (
-    <Stack gap="xs" p="xs" style={{ flexShrink: 0, overflowWrap: "anywhere" }}>
+    <Stack
+      className="conversation-write-grants"
+      gap="xs"
+      p="xs"
+      style={{ flexShrink: 0, overflowWrap: "anywhere" }}
+    >
       <Text size="sm">
         {t("agent.approval.grants")}
         {": "}

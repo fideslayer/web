@@ -65,7 +65,14 @@ export function HomePage() {
   const systemRuns = runs.filter((run) => systemFlowIds.has(run.flow_id));
 
   if (homeDashboardResourceState(homeQueries) !== "ready")
-    return <HomeDashboardResourceState queries={homeQueries} />;
+    return (
+      <HomeDashboardResourceState
+        queries={homeQueries}
+        showSystemsIntro={
+          systemsQuery.isSuccess && systemsQuery.systems.length === 0
+        }
+      />
+    );
 
   if (activeSystemId && !activeSystem)
     return (

@@ -8,6 +8,9 @@ export const AUTH_CALLBACK_TRANSLATIONS = {
     "app.auth.callback.step.openWorkspace": "Opening your workspace",
     "app.auth.callback.step.verifyIdentity": "Confirming your identity",
     "app.auth.callback.title": "Finishing your sign-in",
+    "app.auth.magicLink.send": "Email me a sign-in link",
+    "app.auth.magicLink.sent":
+      "Check your email. Open the sign-in link in this browser to continue.",
   },
   es: {
     "app.auth.callback.detail":
@@ -19,6 +22,9 @@ export const AUTH_CALLBACK_TRANSLATIONS = {
     "app.auth.callback.step.openWorkspace": "Abriendo tu espacio de trabajo",
     "app.auth.callback.step.verifyIdentity": "Confirmando tu identidad",
     "app.auth.callback.title": "Finalizando tu inicio de sesión",
+    "app.auth.magicLink.send": "Enviarme un enlace de inicio de sesión",
+    "app.auth.magicLink.sent":
+      "Revisa tu correo. Abre el enlace de inicio de sesión en este navegador para continuar.",
   },
   he: {
     "app.auth.callback.detail":
@@ -29,6 +35,9 @@ export const AUTH_CALLBACK_TRANSLATIONS = {
     "app.auth.callback.step.openWorkspace": "פותח את סביבת העבודה שלך",
     "app.auth.callback.step.verifyIdentity": "מאמת את הזהות שלך",
     "app.auth.callback.title": "מסיים את הכניסה שלך",
+    "app.auth.magicLink.send": "שליחת קישור כניסה באימייל",
+    "app.auth.magicLink.sent":
+      "יש לבדוק את האימייל. יש לפתוח את קישור הכניסה בדפדפן הזה כדי להמשיך.",
   },
   hi: {
     "app.auth.callback.detail":
@@ -40,6 +49,9 @@ export const AUTH_CALLBACK_TRANSLATIONS = {
     "app.auth.callback.step.openWorkspace": "आपका कार्यस्थान खोला जा रहा है",
     "app.auth.callback.step.verifyIdentity": "आपकी पहचान की पुष्टि हो रही है",
     "app.auth.callback.title": "आपका साइन-इन पूरा हो रहा है",
+    "app.auth.magicLink.send": "मुझे साइन-इन लिंक ईमेल करें",
+    "app.auth.magicLink.sent":
+      "अपना ईमेल देखें। जारी रखने के लिए साइन-इन लिंक इसी ब्राउज़र में खोलें।",
   },
 } as const;
 

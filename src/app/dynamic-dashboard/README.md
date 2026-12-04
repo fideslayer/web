@@ -2,7 +2,7 @@
 
 The live route reads the `default` CopilotKit v2 agent using
 `UseAgentUpdate.OnStateChanged`. `readDashboard` validates the checkpoint
-projection before it reaches the published `spatial-plugin-grid` **0.2.0**.
+projection before it reaches the published `spatial-plugin-grid` **0.3.0**.
 
 ```json
 {
@@ -10,14 +10,37 @@ projection before it reaches the published `spatial-plugin-grid` **0.2.0**.
     "version": 1,
     "blocks": [
       { "id": "clock-1", "type": "clock", "home": "11", "timeZone": "UTC" },
-      { "id": "workspace-systems-1", "type": "workspace-systems", "home": "12" }
+      {
+        "id": "workspace-systems-1",
+        "type": "workspace-systems",
+        "home": "12"
+      },
+      {
+        "id": "four-actions-1",
+        "type": "four-actions",
+        "home": "13",
+        "title": "Next step",
+        "actions": [
+          { "label": "Plan" },
+          { "label": "Build" },
+          { "label": "Review" },
+          { "label": "Ship" }
+        ]
+      }
     ]
   },
   "writeApproval": {}
 }
 ```
 
-- Block types: `clock` (optional `timeZone`) and `workspace-systems` (no settings).
+- Block types: `clock` (optional `timeZone`), `workspace-systems` (no settings)
+  and `four-actions` (required `title` and exactly four `actions`).
+- `four-actions` is the agent's generic four-button tool: `title` (1–60
+  characters) is only the panel's accessible name, and each action is
+  `{ "label": string }` (1–40 characters, unique, no surrounding whitespace).
+  It renders the library's titleless `FourActionGrid`. Choosing an action sends
+  its label as the next user message and runs the agent; actions are disabled
+  while the agent is running or awaiting approval.
 - Homes: `11`, `12`, `13`, `14`, `21`, `22`, `23`, `24`, `31`, `34`.
 - IDs and homes must be unique. IDs must be nonempty, have no surrounding
   whitespace, be at most 100 characters, and cannot be inherited Object property names (the published
@@ -118,35 +141,6 @@ valid is selected. A selection is honored only while the current workspace's que
 has succeeded and lists it; a settled error or missing record clears the stored selection. Pending workspace queries send null context. It is an untrusted hint, never
 authorization: the runtime validates it, adds it to that request's system prompt
 only, and never persists it.
-
-## Temporary systems picker
-
-The independently validated `dashboardPresentation` checkpoint sibling projects
-`{ version: 1, id, type: "systems-picker", workspaceId }` into the library's generic
-layout takeover. It does not become a persistent dashboard block. The root agent
-opens it through its runtime presentation tool; `fideslayer.current_workspace`
-provides an untrusted workspace hint, not authorization.
-
-The host fills cells 11–14 and 21–24 with authorized system actions, 31 with
-Previous, and 34 with Next. Chat stays mounted in 32–33. Opening, pagination,
-selection and Escape preserve the draft/thread and restore the underlying
-plugins' expansion and pin state. Selection sends no synthetic message: only the
-next agent request receives the changed selected-system context. The context bar
-provides Change, Clear and Return to dashboard.
-
-The authenticated runtime's thread presentation GET, POST `/show` and POST
-`/dismiss` own durable visibility. Dismiss requires an instance-matched receipt;
-local optimistic hiding rolls back on failure without overwriting newer snapshots.
-Scope and operation fences reject late reads or responses after workspace/thread
-changes. Manual Change is unavailable while a run is active; selecting or closing
-an already-open picker is allowed. Runtime deployment must apply migration
-`20260923160000_dashboard_presentation_dismissals.sql` after deploying this Web.
-
-`SystemsPicker*.browser.test.tsx` exercises real SDK transport with fixture HTTP,
-including next-request context, pagination, draft identity, pinned geometry,
-Escape and late-response fences. `?dashboardFixture=systems-picker` adds separate
-desktop/mobile **visual fixture** route captures only in screenshot mode. Neither
-is evidence of live model behavior, authentication or database persistence.
 
 ## Evidence boundaries
 

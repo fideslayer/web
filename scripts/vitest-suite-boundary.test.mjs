@@ -37,7 +37,7 @@ test("browser interaction coverage stays visible without overwriting node covera
 
   assert.equal(
     scripts["test:browser:coverage"],
-    "VITE_DEV_AUTH_BYPASS=true vitest run --config vitest.browser.config.ts --coverage",
+    "node scripts/browser-tests.mjs --coverage",
   );
   assert.match(browserConfig, /provider:\s*"v8"/);
   assert.match(browserConfig, /reportsDirectory:\s*"coverage\/browser"/);

@@ -1,12 +1,13 @@
 import { Alert, Button, Group, Modal, Stack, Text } from "@mantine/core";
 import { AlertTriangle, ShieldCheck } from "lucide-react";
 import { useState } from "react";
-import Link from "next/link";
 import { useTranslation } from "../../i18n";
 import type { WorkspaceImportPlan } from "../../workspaceImportPlan";
+import { PlanImportApplied } from "./PlanImportApplied";
 import { importedSystems } from "./importResult";
 import { PlanImportSection } from "./PlanImportSection";
 import { PlanImportSummary } from "./PlanImportSummary";
+import { PlanImportWarnings } from "./PlanImportWarnings";
 import "./plan-import-view.css";
 
 interface PlanImportViewProperties {
@@ -54,24 +55,11 @@ export function PlanImportView({
   };
   if (appliedSystems) {
     return (
-      <Modal
+      <PlanImportApplied
+        onResolved={onResolved}
         opened={opened}
-        title={t("ui.workspaceImport.title")}
-        onClose={onResolved}
-      >
-        <Stack>
-          <Text role="status">{t("ui.workspaceImport.applied")}</Text>
-          {appliedSystems.map((system) => (
-            <Link
-              href={`/systems/${encodeURIComponent(system.id)}`}
-              key={system.id}
-            >
-              {system.name}
-            </Link>
-          ))}
-          <Button onClick={onResolved}>{t("wf.settings.close")}</Button>
-        </Stack>
-      </Modal>
+        systems={appliedSystems}
+      />
     );
   }
   return (
@@ -111,6 +99,9 @@ export function PlanImportView({
             {blocker.message}
           </Alert>
         ))}
+        {plan.warnings?.length ? (
+          <PlanImportWarnings warnings={plan.warnings} />
+        ) : null}
         {plan.systems.map((system, index) => (
           <Stack gap="sm" key={`${system.name}-${index}`}>
             <PlanImportSection entries={[system]} title={system.name} />
@@ -118,6 +109,7 @@ export function PlanImportView({
               entries={plan.flows.filter(
                 (flow) => flow.systemName === system.name,
               )}
+              warnings={plan.warnings}
               title={t("ui.workspaceImport.flows")}
             />
             <PlanImportSection

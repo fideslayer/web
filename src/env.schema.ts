@@ -53,12 +53,24 @@ const clientEnvSchema = z.preprocess(
 
 type ClientEnv = z.infer<typeof publicEnvSchema>;
 
+/** Build args often arrive as "" when unset, so blank values count as unset. */
+function withoutBlankValues(
+  raw: Record<string, string | undefined>,
+): Record<string, string | undefined> {
+  return Object.fromEntries(
+    Object.entries(raw).map(([key, value]) => [
+      key,
+      typeof value === "string" && value.trim() === "" ? undefined : value,
+    ]),
+  );
+}
+
 export function parseClientEnv(raw: Record<string, string | undefined>) {
-  return clientEnvSchema.safeParse(raw);
+  return clientEnvSchema.safeParse(withoutBlankValues(raw));
 }
 
 export function normalizeClientEnv(
   raw: Record<string, string | undefined>,
 ): ClientEnv {
-  return publicEnvSchema.parse(raw);
+  return publicEnvSchema.parse(withoutBlankValues(raw));
 }

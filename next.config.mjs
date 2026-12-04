@@ -30,8 +30,6 @@ const otlpOrigin =
   process.env.OTEL_COLLECTOR_ORIGIN ??
   process.env.VITE_OTEL_COLLECTOR_ORIGIN ??
   "http://otel-collector:4318";
-const runtimeAgentManagerOrigin =
-  process.env.RUNTIME_AGENT_MANAGER_ORIGIN ?? "http://manager:5790";
 
 /** @type {import("next").NextConfig} */
 const nextConfig = {
@@ -52,10 +50,6 @@ const nextConfig = {
       {
         source: "/.well-known/oauth-authorization-server",
         destination: "/api/oauth-authorization-server",
-      },
-      {
-        source: "/runtime-agent-manager/:path*",
-        destination: `${runtimeAgentManagerOrigin}/:path*`,
       },
       {
         source: "/api/copilotkit/:path*",
