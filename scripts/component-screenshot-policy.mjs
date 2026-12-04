@@ -75,7 +75,9 @@ function isGlobalVisualSource(path) {
 }
 
 const translationCallPattern =
-  /\bt\(\s*["'`][\w.]+|\btranslate\(\s*["'`][\w.]+|useTranslation\(/;
+  /\b(?:t|translate)\(\s*["'`][^"'`]+["'`](?:\s*,\s*\{[^}]*\})?\s*\)/g;
+const translationHookPattern =
+  /^(?:const|let)\s*\{[^}]*\}\s*=\s*useTranslation\(\)/;
 
 // Translation-only edits keep English pixels identical, so no screenshot can change.
 export function isTranslationOnlyRewire(changedLines) {
@@ -85,17 +87,29 @@ export function isTranslationOnlyRewire(changedLines) {
     )
   )
     return true;
-  const meaningful = changedLines.filter((line) => line.slice(1).trim() !== "");
-  return (
-    meaningful.length > 0 &&
-    meaningful.every((line) => {
-      const value = line.slice(1).trim();
-      if (/^import\s/.test(value)) return true;
-      if (line.startsWith("+")) return translationCallPattern.test(value);
-      // Removed text is fine. Removed elements or styling are not.
-      return line.startsWith("-") && !/<[A-Za-z]|className|style=/.test(line);
-    })
-  );
+  const kept = changedLines.filter((line) => {
+    const value = line.slice(1).trim();
+    return (
+      value !== "" &&
+      !/^import\s/.test(value) &&
+      !translationHookPattern.test(value)
+    );
+  });
+  const side = (sign) =>
+    kept
+      .filter((line) => line.startsWith(sign))
+      .map((line) => normalizeTranslationLine(line.slice(1)))
+      .join("");
+  return kept.length > 0 && side("-") === side("+");
+}
+
+function normalizeTranslationLine(source) {
+  return source
+    .replace(translationCallPattern, "§")
+    .replace(/>[^<>]+</g, ">§<")
+    .replace(/(?<!(?:className|style)=)(?:"[^"]*"|'[^']*'|`[^`]*`)/g, "§")
+    .replace(/\{§\}/g, "§")
+    .replace(/\s+/g, "");
 }
 
 export function isNonVisualPromptExtraction(changedLines) {
