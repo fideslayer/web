@@ -1,3 +1,4 @@
+// shortcut: zod stays in the shell because Auth0 config validates env at startup; build-time validation would change the missing-config screen.
 import { z } from "zod";
 
 const optionalText = z.string().trim().min(1).optional();
