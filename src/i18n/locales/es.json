@@ -61,6 +61,7 @@
   "app.auth.errorApiToken": "No se pudo obtener un token de acceso a la API.",
   "app.auth.errorNoSignInRequest": "Auth0 no creó una solicitud de inicio de sesión.",
   "app.auth.errorNotConfigured": "Auth0 no está configurado.",
+  "app.auth.magicLink.openInbox": "Abre tu bandeja de entrada",
   "app.auth.magicLink.send": "Enviarme un enlace de inicio de sesión",
   "app.auth.magicLink.sent": "Revisa tu correo. Abre el enlace de inicio de sesión en este navegador para continuar.",
   "app.auth.passwordless.codeHint": "El código puede tardar unos segundos. Revisa también la carpeta de spam.",

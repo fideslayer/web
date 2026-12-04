@@ -61,6 +61,7 @@
   "app.auth.errorApiToken": "API एक्सेस टोकन प्राप्त नहीं किया जा सका।",
   "app.auth.errorNoSignInRequest": "Auth0 ने साइन-इन अनुरोध नहीं बनाया।",
   "app.auth.errorNotConfigured": "Auth0 कॉन्फ़िगर नहीं है।",
+  "app.auth.magicLink.openInbox": "अपना इनबॉक्स खोलें",
   "app.auth.magicLink.send": "मुझे साइन-इन लिंक ईमेल करें",
   "app.auth.magicLink.sent": "अपना ईमेल देखें। जारी रखने के लिए साइन-इन लिंक इसी ब्राउज़र में खोलें।",
   "app.auth.passwordless.codeHint": "इसे आने में कुछ सेकंड लग सकते हैं. अपना स्पैम फ़ोल्डर भी जांचें.",
