@@ -61,3 +61,9 @@ export const PathlessRuntimeArtifacts: Story = {
     missingPlaywrightTraceReason: null,
   },
 };
+
+export const Hebrew: Story = {
+  ...TraceScreenshotsAndFiles,
+  name: "Hebrew",
+  parameters: { locale: "he" },
+};

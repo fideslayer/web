@@ -128,3 +128,9 @@ export const DuplicateFallbackChildOutcomes: Story = {
     />
   ),
 };
+
+export const Hebrew: Story = {
+  ...RunLinksReady,
+  name: "Hebrew",
+  parameters: { locale: "he" },
+};
