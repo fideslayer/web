@@ -20,7 +20,10 @@ for dir in "$base"/screenshots-*; do
     [ "$have_flock" = 1 ] || continue
     # shortcut: directory mtimes only move when entries are added, so a long-lived cache
     # that was not reinstalled counts as idle. Upgrade if a marker-less cache is deleted in use.
-    [ -z "$(find "$dir" -maxdepth 1 -mtime -7 -print -quit 2>/dev/null)" ] || continue
+    # Fail closed: a find error (EACCES, unknown option) keeps the cache. No -quit, so BSD find works;
+    # -maxdepth 1 keeps the output small.
+    recent=$(find "$dir" -maxdepth 1 -mtime -7 -print 2>/dev/null) || continue
+    [ -z "$recent" ] || continue
   fi
   if [ "$have_flock" = 1 ] && [ -e "$dir/.lock" ]; then
     flock -n -x "$dir/.lock" rm -rf "$dir" || continue

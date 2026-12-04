@@ -43,8 +43,8 @@ function cache(name, root, { age = false } = {}) {
     ]);
   return dir;
 }
-const gc = (current) =>
-  execFileSync("sh", [script, tmp, current], { env: { ...process.env } });
+const gc = (current, env = process.env) =>
+  execFileSync("sh", [script, tmp, current], { env: { ...env } });
 
 test("removes caches of missing checkouts and keeps live, current and recent ones", () => {
   const live = mkdtempSync(join(tmpdir(), "gc-root-"));
@@ -87,3 +87,16 @@ test.skipIf(!hasFlock)(
     }
   },
 );
+
+test.skipIf(!hasFlock)("keeps an old cache when find fails", () => {
+  const current = cache("current", null);
+  const old = cache("old-findfail", null, { age: true });
+  const bin = mkdtempSync(join(tmpdir(), "gc-bin-"));
+  try {
+    writeFileSync(join(bin, "find"), "#!/bin/sh\nexit 1\n", { mode: 0o755 });
+    gc(current, { ...process.env, PATH: `${bin}:${process.env.PATH}` });
+    assert.ok(existsSync(old), "a failed find must keep the cache");
+  } finally {
+    rmSync(bin, { recursive: true, force: true });
+  }
+});
