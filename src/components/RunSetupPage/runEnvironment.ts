@@ -1,13 +1,9 @@
-import type { SystemAccessPolicy } from "../../systemAccessTypes";
-
 export interface EnvironmentPromptDraft {
   id: string;
-  accessPolicy?: SystemAccessPolicy | null;
   systemId?: string;
   systemName?: string;
   name: string;
-  siteUrl?: string;
-  initialPrompt: string;
+  prompt: string;
 }
 
 export interface EnvironmentPromptState {
@@ -50,6 +46,17 @@ export function environmentsForSystem(
 
 export function selectedEnvironmentKey(state: EnvironmentPromptState): string {
   return selectedEnvironment(state)?.name.trim() || state.selectedEnvironment;
+}
+
+// screenshot-policy: nonvisual-query-rewire (request normalization only)
+export function selectedEnvironmentReference(
+  state: EnvironmentPromptState,
+  fallbackSystemId?: string | null,
+) {
+  const environment = selectedEnvironment(state);
+  const key = environment?.name.trim() || environment?.id;
+  const system_id = environment?.systemId?.trim() || fallbackSystemId?.trim();
+  return key && system_id ? { key, system_id } : null;
 }
 
 export function updateEnvironment(
@@ -96,18 +103,12 @@ export function environmentMap(state: EnvironmentPromptState) {
           [
             environment.name.trim(),
             {
-              access_policy: environment.accessPolicy ?? undefined,
-              initial_prompt: environment.initialPrompt.trim(),
-              runtime: "kubernetes",
-              site_url:
-                environment.siteUrl?.trim() ||
-                extractFirstUrl(environment.initialPrompt) ||
-                undefined,
+              prompt: environment.prompt.trim(),
               system_id: environment.systemId?.trim() || undefined,
             },
           ] as const,
       )
-      .filter(([name, environment]) => name && environment.initial_prompt),
+      .filter(([name, environment]) => name && environment.prompt),
   );
 }
 
@@ -115,23 +116,5 @@ export function environmentPreview(state: EnvironmentPromptState) {
   const environment = selectedEnvironment(state);
   if (!environment) return "Missing system environment";
   const name = environment.name.trim() || "Unnamed environment";
-  const target = selectedSiteUrl(state) || "Missing target URL";
-  return `${systemName(environment)} · ${name} · ${target}`;
-}
-
-export function selectedSiteUrl(state: EnvironmentPromptState) {
-  return (
-    selectedEnvironment(state)?.siteUrl?.trim() ||
-    extractFirstUrl(selectedEnvironment(state)?.initialPrompt ?? "") ||
-    ""
-  );
-}
-
-function extractFirstUrl(prompt: string) {
-  return (
-    prompt
-      .split(/\s+/)
-      .find((word) => word.startsWith("https://") || word.startsWith("http://"))
-      ?.replace(/[.,)\]]+$/, "") ?? null
-  );
+  return `${systemName(environment)} · ${name}`;
 }

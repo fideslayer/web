@@ -1,82 +1,95 @@
 .profile-menu-panel {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: 0 16px 40px rgb(0 0 0 / 24%);
+  background: var(--fl-color-bg-subtle);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
+  border-radius: 0.75rem;
+  box-shadow: var(--fl-elevation-dropdown);
   display: grid;
-  min-width: 240px;
-  padding: 8px;
+  min-width: 15rem;
+  padding: var(--fl-layout-space-2);
   position: absolute;
   inset-inline-end: 0;
-  top: calc(100% + 8px);
+  top: calc(100% + 0.5rem);
   z-index: 20;
 }
 .profile-menu-email {
-  border-bottom: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 12px;
-  margin: 0 4px 4px;
+  border-bottom: var(--fl-stroke-width-default) solid
+    var(--fl-color-border-default);
+  color: var(--fl-color-text-muted);
+  font-size: var(--fl-typography-font-size-body-xs);
+  margin: 0 var(--fl-layout-space-1) var(--fl-layout-space-1);
   overflow: hidden;
-  padding: 6px 8px 10px;
+  padding: var(--fl-layout-space-1-5) var(--fl-layout-space-2)
+    var(--fl-layout-space-2-5);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .profile-menu-signout {
   background: transparent;
-  border-radius: 8px;
-  color: var(--muted);
-  font-size: 13px;
-  padding: 10px 12px;
+  border-radius: var(--fl-layout-radius-md);
+  color: var(--fl-color-text-muted);
+  font-size: var(--fl-typography-font-size-body-sm);
+  padding: var(--fl-layout-space-2-5) var(--fl-layout-space-3);
   text-align: start;
   width: 100%;
 }
 .profile-menu-signout:hover {
-  background: var(--hover-bg);
-  color: var(--text);
+  background: var(--fl-color-bg-subtle);
+  color: var(--fl-color-text-default);
 }
 .profile-menu-link {
-  border-radius: 8px;
-  color: var(--text);
-  font-size: 13px;
-  padding: 10px 12px;
+  border-radius: var(--fl-layout-radius-md);
+  color: var(--fl-color-text-default);
+  font-size: var(--fl-typography-font-size-body-sm);
+  padding: var(--fl-layout-space-2-5) var(--fl-layout-space-3);
   text-decoration: none;
 }
 .profile-menu-link:hover,
 .profile-menu-link.active {
-  background: var(--hover-bg);
+  background: var(--fl-color-bg-subtle);
 }
 aside {
-  background: var(--panel);
-  border-inline-end: 1px solid var(--border);
+  background: var(--fl-color-bg-subtle);
+  border-inline-end: var(--fl-stroke-width-default) solid
+    var(--fl-color-border-default);
   grid-area: aside;
   min-width: 0;
-  padding: 20px;
+  padding: var(--fl-layout-space-5);
 }
 main {
   grid-area: main;
   min-width: 0;
-  padding: 24px;
+  padding: var(--fl-layout-space-6);
   overflow-y: auto;
 }
 .secondary-button {
-  background: var(--control-bg);
-  color: var(--text);
+  background: var(--fl-color-bg-inset);
+  color: var(--fl-color-text-default);
 }
 .auth-screen {
   align-items: center;
-  background: radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--primary) 12%, transparent), transparent 42%), var(--app-bg);
-  color: var(--text);
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      color-mix(
+        in srgb,
+        var(--fl-color-action-primary-default) 12%,
+        transparent
+      ),
+      transparent 42%
+    ),
+    var(--fl-color-bg-default);
+  color: var(--fl-color-text-default);
   display: flex;
   min-height: 100vh;
-  padding: 24px;
+  padding: var(--fl-layout-space-6);
 }
 .auth-card {
-  background: var(--panel-bg);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  box-shadow: 0 18px 50px var(--shadow);
+  background: var(--fl-color-bg-subtle);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
+  border-radius: var(--fl-layout-radius-lg);
+  box-shadow: 0 1.125rem 3.125rem var(--fl-color-text-default);
   margin: 0 auto;
-  max-width: 448px;
-  padding: 36px;
+  max-width: 28rem;
+  padding: var(--fl-layout-space-2-25);
   width: 100%;
 }

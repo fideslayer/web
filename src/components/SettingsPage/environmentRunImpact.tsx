@@ -1,8 +1,7 @@
-import { Link } from "react-router-dom";
+import Link from "next/link"; // screenshot-policy: nonvisual-navigation-rewire — native Next navigation; rendered content unchanged.
 import { useTranslation } from "../../i18n";
 import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
-import { extractFirstUrl } from "./environmentSettingsHelpers";
 
 type EnvironmentRunImpactProperties = {
   flowCreationPath?: string;
@@ -14,7 +13,6 @@ export function EnvironmentRunImpact({
   selected,
 }: EnvironmentRunImpactProperties) {
   const { t } = useTranslation();
-  const selectedTarget = extractFirstUrl(selected?.initialPrompt ?? "");
   return (
     <aside
       className="environment-run-impact"
@@ -28,7 +26,7 @@ export function EnvironmentRunImpact({
       </h3>
       <ol>
         <li>{t("ui.env.whatChanges")}</li>
-        <li>{t("wf.settings.accessPolicy")}</li>
+        <li>{t("wf.settings.initialPrompt")}</li>
         <li>{t("wf.setup.authHints")}</li>
         <li>{t("wf.setup.existingFlows")}</li>
         <li>{t("wf.settings.kubernetesRuntime")}</li>
@@ -43,16 +41,10 @@ export function EnvironmentRunImpact({
             {selected.name.trim()} {t("ui.env.environment")}
           </span>
         ) : null}
-        <span>
-          {t("ui.env.workspace", {
-            workspace: selected?.accessPolicy?.workspace_id || "default",
-          })}
-        </span>
-        <p>{selected?.initialPrompt.trim() || t("ui.env.addPrompt")}</p>
-        {selectedTarget ? <a href={selectedTarget}>{selectedTarget}</a> : null}
+        <p>{selected?.prompt.trim() || t("ui.env.addPrompt")}</p>
       </div>
       {flowCreationPath ? (
-        <Link className="use-in-run-link" to={flowCreationPath}>
+        <Link className="use-in-run-link" href={flowCreationPath}>
           {t("ui.env.useInRun")}
         </Link>
       ) : null}

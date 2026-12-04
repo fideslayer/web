@@ -18,7 +18,7 @@ function assertFile(path) {
 }
 
 test("profile menu in the upper right owns settings navigation", () => {
-  const layout = read("app/layout.tsx");
+  const layout = read("app/AppShell.tsx");
   const navbarControls = read("app/NavbarControls.tsx");
   const shellStyles = read("app-shell.css");
   const shellLayoutStyles = read("app-shell.part-1.css");
@@ -100,12 +100,11 @@ test("client exposes English, Spanish, Hebrew, and Hindi i18n preferences withou
   assertFile("i18n/index.tsx");
   assertFile("i18n/translation.ts");
   assertFile("components/LanguageToggle/LanguageToggle.tsx");
-  const app = read("App.tsx");
-  const main = read("main.tsx");
+  const clientProviders = read("next/ClientProviders.tsx");
   const i18n = read("i18n/index.tsx");
   const translations = read("i18n/translation.ts");
   const localStorageKeys = read("localStorageKeys.ts");
-  const layout = read("app/layout.tsx");
+  const layout = read("app/AppShell.tsx");
   const userSettings = read("components/SettingsPage/UserSettingsPage.tsx");
   const languageToggle = read("components/LanguageToggle/LanguageToggle.tsx");
   const languageToggleStory = read(
@@ -114,9 +113,7 @@ test("client exposes English, Spanish, Hebrew, and Hindi i18n preferences withou
   const languageToggleStyles = read(
     "components/LanguageToggle/language-toggle.css",
   );
-  const surface = `${app}
-${main}
-${i18n}
+  const surface = `${i18n}
 ${layout}
 ${userSettings}
 ${languageToggle}
@@ -138,9 +135,9 @@ ${languageToggleStory}`;
     "language choice should persist as a client preference",
   );
   assert.match(
-    main,
+    clientProviders,
     /<I18nProvider>/,
-    "the React app should mount a client i18n provider",
+    "the shared client providers should mount a client i18n provider",
   );
   assert.match(
     surface,
@@ -260,5 +257,31 @@ test("agent, onboarding, and run setup labels use translated copy", () => {
     workflowTranslations,
     /"wf\.setup\.otherSystems"/,
     "run setup translations should include the other systems label",
+  );
+});
+
+test("workspace import section headings render translated labels", () => {
+  const view = read("components/PlanImportView/PlanImportView.tsx");
+  const section = read("components/PlanImportView/PlanImportSection.tsx");
+
+  assert.match(
+    view,
+    /title=\{system\.name\}/,
+    "System groups must display the Registry-owned System name",
+  );
+  assert.match(
+    view,
+    /title=\{t\("ui\.workspaceImport\.flows"\)\}/,
+    "flow import heading should be translated before rendering",
+  );
+  assert.match(
+    view,
+    /title=\{t\("ui\.workspaceImport\.environments"\)\}/,
+    "environment import heading should be translated before rendering",
+  );
+  assert.match(
+    section,
+    /<h3>\{title\}<\/h3>/,
+    "import sections should render the translated heading",
   );
 });

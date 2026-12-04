@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+// screenshot-policy: story-provider-only (Registry contract fixture only)
 import { RunSetupPage } from "./RunSetupPage";
 import { initialRunSetup } from "./runSetup";
 
@@ -10,18 +11,21 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const flows = [
+  // screenshot-policy: nonvisual-query-rewire
   {
     id: "flow-export",
     system_id: "Product web app",
-    name: "Export evidence",
-    skill: "Confirm exports",
+    name: "Export review evidence",
+    instructions: "Confirm exports",
+    mermaid_flowchart: "flowchart TD\nStart --> Complete",
+    report_ids: [],
     created_at: "2026-08-01T00:00:00Z",
   },
 ];
 const reports = [
   {
     id: "report-release",
-    workspace_id: "workspace-guidde",
+    system_id: "Product web app",
     name: "Release readiness",
     description: "Required evidence",
     template: { blocks: [] },
@@ -43,12 +47,37 @@ export const Default: Story = {
   },
 };
 
+export const CreatesReadyRun: Story = {
+  args: {
+    existingFlows: flows,
+    existingReports: reports,
+    initialState: {
+      ...initialRunSetup,
+      selectedExistingFlowIds: ["flow-export"],
+      selectedReportIds: ["report-release"],
+    },
+    onStarted: () => undefined,
+  },
+};
+
 export const ReportPreselected: Story = {
   args: {
     existingFlows: flows,
     existingReports: reports,
     initialState: initialRunSetup,
     initialReportIds: ["report-release"],
+    onStarted: () => undefined,
+  },
+};
+
+export const FlowchartContract: Story = {
+  args: {
+    existingFlows: flows,
+    existingReports: reports,
+    initialState: {
+      ...initialRunSetup,
+      selectedExistingFlowIds: ["flow-export"],
+    },
     onStarted: () => undefined,
   },
 };

@@ -1,45 +1,71 @@
 import { requestApi } from "./apiClient";
-import type { Flow, WorkspaceReport } from "./apiTypes";
+import type { components as registryComponents } from "./generated/registry";
+import type {
+  CreateReportRequest,
+  Flow,
+  ImmutableVersionRecord,
+  SystemReport,
+  UpdateReportRequest,
+} from "./apiTypes";
+
+type FlowResponse = Omit<Flow, "report_ids"> & { report_ids?: string[] };
+type CreateFlowRequest = registryComponents["schemas"]["CreateFlowRequest"];
+type UpdateFlowRequest = registryComponents["schemas"]["UpdateFlowRequest"];
+
+function normalizeFlow(flow: FlowResponse): Flow {
+  return { ...flow, report_ids: flow.report_ids ?? [] };
+}
 
 export const workflowApi = {
-  createFlow: (flow: Omit<Flow, "id" | "created_at">) =>
-    requestApi<Flow>("/flows", { method: "POST", body: JSON.stringify(flow) }),
-  listFlows: () => requestApi<Flow[]>("/flows"),
-  getFlow: (flowId: string) =>
-    requestApi<Flow>(`/flows/${encodeURIComponent(flowId)}`),
-  updateFlow: (flowId: string, flow: Pick<Flow, "name" | "skill">) =>
-    requestApi<Flow>(`/flows/${encodeURIComponent(flowId)}`, {
-      method: "PUT",
-      body: JSON.stringify(flow),
+  createFlow: async (flow: CreateFlowRequest) =>
+    normalizeFlow(
+      await requestApi<FlowResponse>("/flows", {
+        method: "POST",
+        body: JSON.stringify(flow),
+      }),
+    ),
+  listFlows: async () =>
+    (await requestApi<FlowResponse[]>("/flows")).map(normalizeFlow),
+  getFlow: async (flowId: string) =>
+    normalizeFlow(
+      await requestApi<FlowResponse>(`/flows/${encodeURIComponent(flowId)}`),
+    ),
+  listReports: () => requestApi<SystemReport[]>("/reports"),
+  getReport: (reportId: string) =>
+    requestApi<SystemReport>(`/reports/${encodeURIComponent(reportId)}`),
+  createReport: (report: CreateReportRequest) =>
+    requestApi<SystemReport>("/reports", {
+      method: "POST",
+      body: JSON.stringify(report),
     }),
-  listWorkspaceReports: (workspaceId: string) =>
-    requestApi<WorkspaceReport[]>(
-      `/workspaces/${encodeURIComponent(workspaceId)}/reports`,
+  updateReport: (reportId: string, report: UpdateReportRequest) =>
+    requestApi<SystemReport>(`/reports/${encodeURIComponent(reportId)}`, {
+      method: "PUT",
+      body: JSON.stringify(report),
+    }),
+  deleteReport: (reportId: string) =>
+    requestApi<SystemReport>(`/reports/${encodeURIComponent(reportId)}`, {
+      method: "DELETE",
+    }),
+  updateFlow: async (flowId: string, flow: UpdateFlowRequest) =>
+    normalizeFlow(
+      await requestApi<FlowResponse>(`/flows/${encodeURIComponent(flowId)}`, {
+        method: "PUT",
+        body: JSON.stringify(flow),
+      }),
     ),
-  getWorkspaceReport: (workspaceId: string, reportId: string) =>
-    requestApi<WorkspaceReport>(
-      `/workspaces/${encodeURIComponent(workspaceId)}/reports/${encodeURIComponent(reportId)}`,
+  createFlowVersion: (flowId: string) =>
+    requestApi<ImmutableVersionRecord>(
+      `/flows/${encodeURIComponent(flowId)}/versions`,
+      { method: "POST" },
     ),
-  createWorkspaceReport: (
-    workspaceId: string,
-    report: Pick<WorkspaceReport, "name" | "description" | "template">,
-  ) =>
-    requestApi<WorkspaceReport>(
-      `/workspaces/${encodeURIComponent(workspaceId)}/reports`,
-      { method: "POST", body: JSON.stringify(report) },
+  createReportVersion: (reportId: string) =>
+    requestApi<ImmutableVersionRecord>(
+      `/reports/${encodeURIComponent(reportId)}/versions`,
+      { method: "POST" },
     ),
-  updateWorkspaceReport: (
-    workspaceId: string,
-    reportId: string,
-    report: Pick<WorkspaceReport, "name" | "description" | "template">,
-  ) =>
-    requestApi<WorkspaceReport>(
-      `/workspaces/${encodeURIComponent(workspaceId)}/reports/${encodeURIComponent(reportId)}`,
-      { method: "PUT", body: JSON.stringify(report) },
-    ),
-  deleteWorkspaceReport: (workspaceId: string, reportId: string) =>
-    requestApi<void>(
-      `/workspaces/${encodeURIComponent(workspaceId)}/reports/${encodeURIComponent(reportId)}`,
-      { method: "DELETE" },
+  listReportVersions: (reportId: string) =>
+    requestApi<ImmutableVersionRecord[]>(
+      `/reports/${encodeURIComponent(reportId)}/versions`,
     ),
 };

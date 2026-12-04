@@ -1,6 +1,8 @@
+import { MemoryRouter } from "react-router-dom";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { WorkspaceContextProvider } from "../../auth/workspace-context";
 import { EnvironmentSettings } from "./EnvironmentSettings";
+import { EnvironmentSettingsResourceState } from "./EnvironmentSettingsResourceState";
 import { SettingsPage } from "./SettingsPage";
 import { SystemMembersManager } from "./SystemMembersManager";
 
@@ -8,6 +10,11 @@ const meta = {
   title: "Components/SettingsPage",
   component: SettingsPage,
   decorators: [
+    (Story) => (
+      <MemoryRouter>
+        <Story />
+      </MemoryRouter>
+    ),
     // screenshot-policy: nonvisual-query-rewire
     (Story) => (
       <WorkspaceContextProvider
@@ -17,7 +24,7 @@ const meta = {
             created_at: "",
             created_by: "storybook",
             id: "development",
-            name: "Development",
+            name: "Development workspace",
             updated_at: "",
           },
           {
@@ -55,26 +62,30 @@ export const EnvironmentValidationError: Story = {
             id: "blank-name",
             systemName: "Checkout website",
             name: "",
-            initialPrompt: "Run against staging.",
+            prompt: "Run against staging.",
           },
           {
             id: "prod",
             systemName: "Primary website",
             name: "prod",
-            initialPrompt: "",
-            accessPolicy: {
-              workspace_id: "default",
-              grants: {
-                view_system: [{ required: { system_role: "admin" } }],
-                edit_system: [{ required: { system_role: "admin" } }],
-                manage_environments: [{ required: { system_role: "admin" } }],
-                trigger_run: [{ required: { system_role: "runner" } }],
-                view_report: [{ required: { system_role: "viewer" } }],
-                manage_access: [{ required: { system_role: "admin" } }],
-              },
-            },
+            prompt: "",
           },
         ]}
+      />
+    </section>
+  ),
+};
+
+export const EnvironmentSettingsUnavailable: Story = {
+  render: () => (
+    <section
+      className="settings-page"
+      aria-label="Environment settings unavailable preview"
+    >
+      <EnvironmentSettingsResourceState
+        isRetrying={false}
+        state="unavailable"
+        onRetry={() => undefined}
       />
     </section>
   ),
@@ -94,7 +105,7 @@ export const EnvironmentCreateModal: Story = {
             id: "staging",
             systemName: "Checkout website",
             name: "staging",
-            initialPrompt:
+            prompt:
               "Run against https://staging.example.com with seeded QA users.",
           },
         ]}

@@ -27,9 +27,9 @@ export interface RunSetupState {
 }
 
 export interface RunPreview {
-  accessPolicy: string;
   change: string;
   environment: string;
+  environmentPrompt: string;
   mission: string;
   agentCount: number | null;
   blocks: ReportTemplateBlock[];
@@ -66,7 +66,7 @@ export function createInitialRunSetup(): RunSetupState {
 export function validateRunSetup(state: RunSetupState): string | null {
   if (!selectedEnvironment(state))
     return "Pick an environment with an initial prompt.";
-  if (!selectedEnvironment(state)?.initialPrompt.trim())
+  if (!selectedEnvironment(state)?.prompt.trim())
     return "Environment initial prompt is required.";
   if (state.selectedExistingFlowIds.length === 0)
     return "Select at least one saved Flow.";
@@ -77,11 +77,9 @@ export function validateRunSetup(state: RunSetupState): string | null {
 
 export function deriveRunPreview(state: RunSetupState): RunPreview {
   return {
-    accessPolicy:
-      selectedEnvironment(state)?.accessPolicy?.workspace_id ||
-      "default workspace policy",
     change: describeChange(state),
     environment: environmentPreview(state),
+    environmentPrompt: selectedEnvironment(state)?.prompt.trim() || "",
     mission: state.goal.trim() || "No Flow goal provided.",
     agentCount: Number.isInteger(Number(state.agentCount))
       ? Number(state.agentCount)

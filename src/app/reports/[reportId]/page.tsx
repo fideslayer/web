@@ -1,44 +1,86 @@
-import { useNavigate, useParams } from "react-router-dom";
+import { useState } from "react";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { WorkspaceReportForm } from "../../../components/WorkspaceReportForm/WorkspaceReportForm";
 import { useTranslation } from "../../../i18n";
-import { DEFAULT_WORKSPACE_ID } from "../../../workspaceReports";
 import { APP_PATHS } from "../../paths";
+import { systemReportReturnPath } from "../../system-report-navigation";
 import {
+  useCreateReportVersionMutation,
+  useReportVersionsQuery,
   useUpdateWorkspaceReportMutation,
   useWorkspaceReportQuery,
 } from "../../queries/workspaceReports";
+import { useWorkspaceReportScope } from "../workspace-report-scope";
+import { ReportEditorResourceState } from "./ReportEditorResourceState";
+import { ReportVersionActions } from "./ReportVersionActions";
+import { ReportVersionHistory } from "./ReportVersionHistory";
+import { reportEditorResourceState } from "./report-editor-resource-state";
 
 export function EditReportPage() {
-  const { reportId = "" } = useParams();
-  const reportQuery = useWorkspaceReportQuery(DEFAULT_WORKSPACE_ID, reportId);
-  const updateReport = useUpdateWorkspaceReportMutation(DEFAULT_WORKSPACE_ID);
+  const { reportId = "" } = useParams<Record<string, string>>() ?? {};
+  const { workspaceName } = useWorkspaceReportScope();
+  const reportQuery = useWorkspaceReportQuery(reportId);
+  const reportVersionsQuery = useReportVersionsQuery(reportId);
+  const updateReport = useUpdateWorkspaceReportMutation();
+  const createReportVersion = useCreateReportVersionMutation();
   const { t } = useTranslation();
-  const navigate = useNavigate();
+  const router = useRouter();
+  const searchParameters = new URLSearchParams(useSearchParams()?.toString());
+  const [versionError, setVersionError] = useState<string | null>(null);
+  const [versionCreated, setVersionCreated] = useState(false);
+  const resourceState = reportEditorResourceState(
+    Boolean(reportQuery.data),
+    reportQuery.isError,
+    reportQuery.isPending,
+  );
 
-  if (reportQuery.error)
+  async function createVersion() {
+    setVersionError(null);
+    setVersionCreated(false);
+    try {
+      await createReportVersion.mutateAsync(reportId);
+      setVersionCreated(true);
+    } catch (error_) {
+      setVersionError(
+        error_ instanceof Error ? error_.message : String(error_),
+      );
+    }
+  }
+
+  if (resourceState !== "ready" || !reportQuery.data)
     return (
       <section className="report-editor-page">
-        <p className="error" role="alert">
-          {reportQuery.error instanceof Error
-            ? reportQuery.error.message
-            : String(reportQuery.error)}
-        </p>
-      </section>
-    );
-  if (!reportQuery.data)
-    return (
-      <section className="report-editor-page">
-        <p>{t("ui.workspaceReports.loading")}</p>
+        <ReportEditorResourceState
+          onRetry={() => void reportQuery.refetch()}
+          state={resourceState === "ready" ? "unavailable" : resourceState}
+        />
       </section>
     );
 
   const report = reportQuery.data;
+  const returnPath = systemReportReturnPath(
+    searchParameters.get("returnTo"),
+    APP_PATHS.workspaceReports(workspaceName),
+  );
   return (
     <section className="report-editor-page">
       <div className="page-header">
         <p className="eyebrow">{t("ui.workspaceReports.eyebrow")}</p>
         <h2>{t("ui.workspaceReports.edit")}</h2>
       </div>
+      <ReportVersionActions
+        error={versionError}
+        isCreated={versionCreated}
+        isCreating={createReportVersion.isPending}
+        onCreate={() => void createVersion()}
+        returnPath={returnPath}
+      />
+      <ReportVersionHistory
+        error={reportVersionsQuery.error}
+        isLoading={reportVersionsQuery.isPending}
+        onRetry={() => void reportVersionsQuery.refetch()}
+        versions={reportVersionsQuery.data ?? []}
+      />
       <WorkspaceReportForm
         initialReport={report}
         onSave={async (changes) => {
@@ -46,7 +88,7 @@ export function EditReportPage() {
             reportId: report.id,
             report: changes,
           });
-          void navigate(APP_PATHS.reports);
+          void router.push(returnPath);
         }}
       />
     </section>

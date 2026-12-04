@@ -1,9 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "../../api";
-import type { Flow } from "../../api";
+import type { components as registryComponents } from "../../generated/registry";
+
+type EnvironmentRef = registryComponents["schemas"]["EnvironmentRef"];
 
 const queryKeys = {
   flows: ["flows"] as const,
+  reports: ["reports"] as const,
   runs: ["runs"] as const,
 };
 
@@ -11,11 +14,25 @@ export function useFlowsQuery() {
   return useQuery({ queryKey: queryKeys.flows, queryFn: api.listFlows });
 }
 
+export function useReportsQuery() {
+  return useQuery({ queryKey: queryKeys.reports, queryFn: api.listReports });
+}
+
 export function useFlowQuery(flowId: string) {
   return useQuery({
     queryKey: [...queryKeys.flows, flowId],
     queryFn: () => api.getFlow(flowId),
     enabled: Boolean(flowId),
+  });
+}
+
+export function useSystemReportsQuery(systemId: string | null | undefined) {
+  return useQuery({
+    queryKey: [...queryKeys.reports, systemId],
+    queryFn: api.listReports,
+    enabled: Boolean(systemId),
+    select: (reports) =>
+      reports.filter((report) => report.system_id === systemId),
   });
 }
 
@@ -31,7 +48,7 @@ export function useRunsQuery() {
 export function useCreateFlowMutation() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (flow: Omit<Flow, "id" | "created_at">) => api.createFlow(flow),
+    mutationFn: api.createFlow,
     onSuccess: () =>
       queryClient.invalidateQueries({ queryKey: queryKeys.flows }),
   });
@@ -43,8 +60,9 @@ export function useUpdateFlowMutation() {
     mutationFn: ({
       flowId,
       ...flow
-    }: { flowId: string } & Pick<Flow, "name" | "skill">) =>
-      api.updateFlow(flowId, flow),
+    }: Parameters<typeof api.updateFlow>[1] & {
+      flowId: string;
+    }) => api.updateFlow(flowId, flow),
     onSuccess: (flow) =>
       Promise.all([
         queryClient.invalidateQueries({ queryKey: queryKeys.flows }),
@@ -55,16 +73,27 @@ export function useUpdateFlowMutation() {
   });
 }
 
+export function useCreateFlowVersionMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: api.createFlowVersion,
+    onSuccess: (_, flowId) =>
+      queryClient.invalidateQueries({
+        queryKey: [...queryKeys.flows, flowId],
+      }),
+  });
+}
+
 export function useStartRunMutation() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: ({
       flowId,
-      environmentKey,
+      environment,
     }: {
       flowId: string;
-      environmentKey?: string | null;
-    }) => api.startRun(flowId, environmentKey),
+      environment?: EnvironmentRef | null;
+    }) => api.startRun(flowId, environment),
     onSuccess: () =>
       Promise.all([
         queryClient.invalidateQueries({ queryKey: queryKeys.runs }),

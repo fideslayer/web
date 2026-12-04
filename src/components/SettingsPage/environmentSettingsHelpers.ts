@@ -8,7 +8,7 @@ export function validateEnvironmentPromptDrafts(
   environments.forEach((environment, index) => {
     const systemName = environment.systemName?.trim() ?? "";
     const name = environment.name.trim();
-    const prompt = environment.initialPrompt.trim();
+    const prompt = environment.prompt.trim();
     if (!systemName)
       errors.push(`System name is required for row ${index + 1}.`);
     if (!name)
@@ -38,8 +38,4 @@ export function uniqueEnvironmentId(
     suffix += 1;
   }
   return candidate;
-}
-
-export function extractFirstUrl(value: string) {
-  return value.match(/https?:\/\/[^\s)]+/)?.[0] ?? "";
 }

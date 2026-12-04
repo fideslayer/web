@@ -4,6 +4,7 @@ import { MemoryRouter } from "react-router-dom";
 import { evidence, flows } from "../../stories/sampleData";
 import { partialEvidence } from "../../stories/partialEvidence";
 import { runningEvidence } from "../../stories/runningEvidence";
+import { ArchiveRunButton } from "./ArchiveRunButton";
 import { RunDetail } from "./RunDetail";
 
 const archivedEvidence = {
@@ -50,11 +51,35 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+export const ArchiveActionArchiving: Story = {
+  args: {
+    flow: flows[1],
+    onChanged: () => undefined,
+    onDeleted: () => undefined,
+    runId: "run-ready",
+  },
+  play: async ({ canvas, userEvent }) => {
+    globalThis.fetch = () => new Promise<Response>(() => {});
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Manual run actions" }),
+    );
+  },
+  render: () => (
+    <ArchiveRunButton
+      archived={false}
+      onChanged={() => undefined}
+      onError={() => undefined}
+      runId="run-ready"
+    />
+  ),
+};
+
 export const ArchivedEvidence: Story = {
   args: {
     runId: archivedEvidence.run.id,
     flow: flows[1],
     onChanged: () => undefined,
+    onDeleted: () => undefined,
   },
 };
 
@@ -63,6 +88,7 @@ export const LoadedEvidence: Story = {
     runId: evidence.run.id,
     flow: flows[1],
     onChanged: () => undefined,
+    onDeleted: () => undefined,
   },
 };
 
@@ -71,6 +97,7 @@ export const LiveProgress: Story = {
     runId: runningEvidence.run.id,
     flow: flows[0],
     onChanged: () => undefined,
+    onDeleted: () => undefined,
   },
 };
 
@@ -79,5 +106,6 @@ export const PartialEvidence: Story = {
     runId: partialEvidence.run.id,
     flow: flows[1],
     onChanged: () => undefined,
+    onDeleted: () => undefined,
   },
 };

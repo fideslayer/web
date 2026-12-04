@@ -1,0 +1,24 @@
+.markdown-editor-flow-references {
+  border-top: var(--fl-stroke-width-default) solid
+    var(--fl-color-border-default);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fl-layout-space-1-5);
+  padding: var(--fl-layout-space-2) var(--fl-layout-space-3);
+}
+
+.markdown-editor-flow-reference {
+  background: var(--fl-color-bg-subtle);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
+  border-radius: var(--fl-layout-radius-sm);
+  color: var(--fl-color-text-default);
+  cursor: pointer;
+  min-height: var(--fl-component-control-height-md);
+  padding: var(--fl-layout-space-1) var(--fl-layout-space-2);
+}
+
+.markdown-editor-flow-reference:hover,
+.markdown-editor-flow-reference:focus-visible {
+  border-color: var(--fl-color-action-primary-default);
+  outline: none;
+}

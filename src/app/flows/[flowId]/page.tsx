@@ -1,82 +1,148 @@
+import { Button, Group, Paper, Stack, Text, Title } from "@mantine/core";
 import { useEffect, useState } from "react";
-import type { FormEvent } from "react";
-import { useParams } from "react-router-dom";
+import Link from "next/link";
+import { useParams, useRouter } from "next/navigation";
 import { FidesButton } from "../../../components/FidesButton/FidesButton";
 import { useTranslation } from "../../../i18n";
 import {
   useFlowQuery,
-  useUpdateFlowMutation,
+  useSystemReportsQuery,
 } from "../../queries/flowsAndRuns";
-
+import { FlowMermaidAction } from "./FlowMermaidAction";
+import { FlowDiagram } from "./FlowDiagram";
+import { FlowEditorFields } from "./FlowEditorFields";
+import { useFlowEditorActions } from "./use-flow-editor-actions";
+import { FlowResourceState } from "./FlowResourceState";
+import { FlowRunAction } from "./FlowRunAction";
+import { FlowSaveFeedback } from "./FlowSaveFeedback";
+import { useFlowEditorReturnPath } from "./use-flow-editor-return-path";
 export function FlowPage() {
   const { t } = useTranslation();
-  const flowId = useParams().flowId ?? "";
+  const { flowId = "", workspaceName } =
+    useParams<Record<string, string>>() ?? {};
+  const router = useRouter();
   const flowQuery = useFlowQuery(flowId);
-  const updateFlowMutation = useUpdateFlowMutation();
   const [name, setName] = useState("");
-  const [skill, setSkill] = useState("");
-  const [error, setError] = useState<string | null>(null);
-
+  const [instructions, setInstructions] = useState("");
+  const [reportIds, setReportIds] = useState<string[]>([]);
+  const systemReportsQuery = useSystemReportsQuery(flowQuery.data?.system_id);
+  const systemId = flowQuery.data?.system_id;
+  const returnPath = useFlowEditorReturnPath(workspaceName, systemId);
+  const {
+    error,
+    setError,
+    versionCreated,
+    submit,
+    createVersion,
+    isSaving,
+    isCreatingVersion,
+  } = useFlowEditorActions({
+    flowId,
+    name,
+    instructions,
+    originalInstructions: flowQuery.data?.instructions,
+    reportIds,
+    onSaved: () => {
+      void router.push(returnPath);
+    },
+  });
+  const savedName = flowQuery.data?.name;
+  const savedInstructions = flowQuery.data?.instructions;
+  const savedReportIds = flowQuery.data?.report_ids;
   useEffect(() => {
-    if (!flowQuery.data) return;
-    setName(flowQuery.data.name);
-    setSkill(flowQuery.data.skill);
-  }, [flowQuery.data]);
-
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setError(null);
-    try {
-      await updateFlowMutation.mutateAsync({ flowId, name, skill });
-    } catch (error_) {
-      setError(error_ instanceof Error ? error_.message : String(error_));
-    }
-  }
-
-  if (flowQuery.isLoading)
-    return <p className="muted">{t("ui.flow.loading")}</p>;
-  if (flowQuery.error || !flowQuery.data) {
+    if (savedName !== undefined) setName(savedName);
+  }, [flowId, savedName]);
+  useEffect(() => {
+    if (savedInstructions !== undefined) setInstructions(savedInstructions);
+  }, [flowId, savedInstructions]);
+  useEffect(() => {
+    if (savedReportIds) setReportIds(savedReportIds);
+  }, [flowId, savedReportIds]);
+  if (flowQuery.isPending || flowQuery.isError || !flowQuery.data) {
     return (
-      <p className="error" role="alert">
-        {String(flowQuery.error ?? t("ui.flow.notFound"))}
-      </p>
+      <FlowResourceState
+        isError={flowQuery.isError}
+        isFetching={flowQuery.isFetching}
+        isMissing={!flowQuery.data}
+        isPending={flowQuery.isPending}
+        onRetry={() => void flowQuery.refetch()}
+      />
     );
   }
-
   return (
-    <section className="new-flow-page" aria-labelledby="flow-page-title">
-      <div className="page-header">
-        <p className="eyebrow">{t("ui.flow.new")}</p>
-        <h2 id="flow-page-title">{flowQuery.data.name}</h2>
-      </div>
-      <form onSubmit={(event) => void submit(event)}>
-        <label htmlFor="flow-name">{t("ui.flow.name")}</label>
-        <input
-          id="flow-name"
-          required
-          value={name}
-          onChange={(event) => {
-            setName(event.target.value);
-          }}
-        />
-        <label htmlFor="flow-skill">{t("ui.flow.skill")}</label>
-        <input
-          id="flow-skill"
-          required
-          value={skill}
-          onChange={(event) => {
-            setSkill(event.target.value);
-          }}
-        />
-        {error ? (
-          <p className="error" role="alert">
-            {error}
-          </p>
-        ) : null}
-        <FidesButton loading={updateFlowMutation.isPending} type="submit">
-          {t("ui.flow.save")}
-        </FidesButton>
-      </form>
-    </section>
+    <Stack
+      component="section"
+      className="new-flow-page"
+      aria-labelledby="flow-page-title"
+    >
+      <Stack className="page-header" gap="xs">
+        <Text className="eyebrow" size="sm">
+          {t("ui.flow.new")}
+        </Text>
+        <Title id="flow-page-title" order={2}>
+          {flowQuery.data.name}
+        </Title>
+        <Button
+          component={Link}
+          href={returnPath}
+          variant="subtle"
+          w="fit-content"
+        >
+          {t("ui.flow.backToFlows")}
+        </Button>
+      </Stack>
+      <FlowMermaidAction flowId={flowId} />
+      <FlowDiagram source={flowQuery.data.mermaid_flowchart} />
+      <Paper
+        component="form"
+        p="md"
+        withBorder
+        onSubmit={(event) => void submit(event)}
+      >
+        <Stack>
+          <FlowEditorFields
+            isLoadingReports={systemReportsQuery.isLoading}
+            isReportsUnavailable={systemReportsQuery.isError}
+            name={name}
+            onChangeName={setName}
+            onChangeReportIds={(nextReportIds) => {
+              setReportIds(nextReportIds);
+            }}
+            onChangeInstructions={(nextInstructions) => {
+              setInstructions(nextInstructions);
+              setError(null);
+            }}
+            onRetryReports={() => void systemReportsQuery.refetch()}
+            reportIds={reportIds}
+            reports={systemReportsQuery.data ?? []}
+            instructionsError={
+              error === t("ui.flow.budgetError") ? error : null
+            }
+            instructions={instructions}
+          />
+          <FlowSaveFeedback error={error} versionCreated={versionCreated} />
+          {systemId ? (
+            <FlowRunAction
+              flowId={flowId}
+              systemId={systemId}
+              workspaceName={workspaceName}
+            />
+          ) : null}
+          <Group>
+            <FidesButton
+              loading={isCreatingVersion}
+              type="button"
+              variant="default"
+              onClick={() => void createVersion()}
+            >
+              {t("ui.flow.createVersion")}
+            </FidesButton>
+            <FidesButton loading={isSaving} type="submit">
+              {t("ui.flow.save")}
+            </FidesButton>
+          </Group>
+        </Stack>
+      </Paper>
+    </Stack>
   );
 }

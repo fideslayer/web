@@ -1,319 +1,92 @@
 #!/usr/bin/env node
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  writeFileSync,
+  cpSync,
+} from "node:fs";
 import { createServer } from "node:http";
-import { spawn } from "node:child_process";
-import { dirname, join, resolve } from "node:path";
+import { spawn, spawnSync } from "node:child_process";
+import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import pixelmatch from "pixelmatch";
 import { PNG } from "pngjs";
 import AxeBuilder from "@axe-core/playwright";
+import {
+  outputPathFor,
+  routes,
+  uniqueRoutePaths,
+  viewportSizes,
+  viewportSuffix,
+} from "./route-screenshot-manifest.mjs";
+import { startMockServer } from "./next-navigation-fixtures.mjs";
+import { fetchFixtureRoute } from "./route-fixture-fetch.mjs";
+
+import { verifyDynamicDashboard } from "./dynamic-dashboard-screenshot.mjs";
+import { waitForFlowDiagram } from "./flow-diagram-screenshot.mjs";
+import { runInPinnedBrowser } from "./pinned-browser.mjs";
+
+runInPinnedBrowser(import.meta.url);
 
 const scriptPath = fileURLToPath(import.meta.url);
 const webRoot = resolve(dirname(scriptPath), "..");
 const runA11y = process.argv.includes("--a11y");
+const skipBuild = process.argv.includes("--skip-build");
 const maxUnchangedScreenshotPixels = 50;
 
-const routes = [
-  { path: "/", output: "src/app/screenshots/home.png" },
+// `src/theme.ts` defaults to the dark theme and only switches to light when the
+// user asks for it, so the dark theme is what most users actually see. Screenshot
+// baselines stay on the single light theme; the accessibility audit covers both.
+const auditedColorSchemes = runA11y ? ["dark", "light"] : ["light"];
 
-  {
-    path: "/workspaces/development/systems/demo-system/flow/new",
-    output:
-      "src/app/workspaces/[workspaceId]/systems/[systemId]/flow/new/screenshots/default.png",
-  },
-  {
-    path: "/development/systems/new",
-    output: "src/app/[workspaceName]/systems/new/screenshots/default.png",
-  },
-  {
-    path: "/development/systems/new/done?systemId=demo-system",
-    output: "src/app/[workspaceName]/systems/new/done/screenshots/default.png",
-  },
-  {
-    path: "/development/systems/new/done?systemId=demo-system&alreadyExisted=true",
-    output:
-      "src/app/[workspaceName]/systems/new/done/screenshots/already-exists.png",
-  },
-  {
-    path: "/systems/demo-system",
-    output: "src/app/systems/[systemId]/screenshots/default.png",
-  },
-  {
-    path: "/runs/run-demo",
-    output: "src/app/runs/[runId]/screenshots/default.png",
-  },
-  { path: "/settings", output: "src/app/settings/screenshots/default.png" },
-  {
-    path: "/user-settings",
-    output: "src/app/user-settings/screenshots/default.png",
-  },
-  {
-    path: "/user-settings/token-access",
-    output: "src/app/user-settings/token-access/screenshots/default.png",
-  },
-  {
-    path: "/auth0%7Cowner/workspace/new",
-    output: "src/app/[userId]/workspace/new/screenshots/default.png",
-  },
-  {
-    path: "/systems/demo-system/environments",
-    output: "src/app/environments/screenshots/default.png",
-  },
-  {
-    path: "/release-review",
-    output: "src/app/release-review/screenshots/default.png",
-  },
-  { path: "/assistant", output: "src/app/assistant/screenshots/default.png" },
-];
-
-const fixtures = {
-  flows: [
-    {
-      id: "flow-demo",
-      system_id: "demo-system",
-      name: "Checkout smoke flow",
-      site_url: "https://example.test",
-      goal: "Verify the checkout experience is ready for release.",
-      auth_hint: "Use the demo account.",
-      success_hint: "The confirmation page is visible.",
-      environments: {
-        staging: {
-          initial_prompt:
-            "Open the checkout page and complete a test purchase.",
-          site_url: "https://staging.example.test",
-          system_name: "demo-system",
-        },
-      },
-      created_at: "2026-01-01T10:00:00Z",
-    },
-  ],
-  runs: [
-    {
-      id: "run-demo",
-      flow_id: "flow-demo",
-      status: "done",
-      confidence: 0.92,
-      agent_result: 0.92,
-      agent_summary: "Checkout completed successfully.",
-      report: "The checkout flow passed and the confirmation page was visible.",
-      report_answers: null,
-      blocked_bucket: null,
-      review_decision: "pass",
-      review_note: "Ready for release.",
-      created_at: "2026-01-01T10:05:00Z",
-      finished_at: "2026-01-01T10:06:00Z",
-      reviewed_at: "2026-01-01T10:07:00Z",
-      archived_at: null,
-      environment_key: "staging",
-    },
-  ],
-  validations: [
-    {
-      id: "validation-demo",
-      change_context: { summary: "Checkout release candidate" },
-      environment_key: "staging",
-      flow_ids: ["flow-demo"],
-      run_ids: ["run-demo"],
-      status: "ready",
-      synthesis: {
-        summary: "The release candidate is ready.",
-        run_report_count: 1,
-        flow_count: 1,
-        conclusions: ["Checkout passed."],
-        blockers: [],
-        gaps: [],
-        open_questions: [],
-      },
-      created_at: "2026-01-01T10:05:00Z",
-      updated_at: "2026-01-01T10:07:00Z",
-    },
-  ],
-  workspaceReports: [],
-  workspaces: [{ id: "development", name: "Development" }],
-  workspaceMemberships: [
-    { user_id: "auth0|owner", role: "owner" },
-    { user_id: "auth0|member", role: "member" },
-  ],
-  systems: [
-    {
-      id: "demo-system",
-      name: "Demo Storefront",
-      workspace_id: "development",
-    },
-  ],
-  environmentSettings: {
-    environments: {
-      staging: {
-        initial_prompt: "Open the checkout page and complete a test purchase.",
-        site_url: "https://staging.example.test",
-        system_name: "demo-system",
-      },
-    },
-  },
-  tokenAttributeProfile: {
-    requested_capabilities: ["read"],
-    effective_capabilities: ["read"],
-    can_request_write: true,
-    updated_at: "2026-01-01T10:00:00Z",
-  },
+const screenshotEnv = {
+  VITE_DEV_AUTH_BYPASS: "true",
+  VITE_SCREENSHOT_MODE: "true",
+  VITE_AUTH0_DOMAIN: "screenshots.example.test",
+  VITE_AUTH0_CLIENT_ID: "screenshots-client",
+  VITE_AUTH0_AUDIENCE: "screenshots-audience",
 };
 
-async function startMockServer() {
-  const server = createServer((request, response) => {
-    const url = new URL(request.url ?? "/", "http://127.0.0.1");
-    const path = url.pathname.replace("/api/v1", "");
-    let body = {};
-    if (
-      url.pathname.endsWith("/info") &&
-      url.pathname.includes("/api/copilotkit")
-    )
-      body = {
-        agents: {
-          default: { description: "Screenshot agent", capabilities: {} },
-        },
-        version: "screenshots",
-        mode: "sse",
-      };
-    else if (path === "/flows") body = fixtures.flows;
-    else if (path === "/runs") body = fixtures.runs;
-    else if (path === "/workspaces") body = fixtures.workspaces;
-    else if (path.match(/^\/workspaces\/[^/]+\/memberships$/))
-      body = fixtures.workspaceMemberships;
-    else if (path.match(/^\/workspaces\/[^/]+\/reports$/))
-      body = fixtures.workspaceReports;
-    else if (path === "/validations") body = fixtures.validations;
-    else if (path === "/systems") body = fixtures.systems;
-    else if (path === "/settings/environments")
-      body = fixtures.environmentSettings;
-    else if (path === "/token-attribute-profile")
-      body = fixtures.tokenAttributeProfile;
-    else if (path.match(/^\/systems\/[^/]+\/members$/)) body = [];
-    else if (path === "/runs/run-demo/evidence") body = evidenceFixture();
-    else if (url.pathname.startsWith("/api/copilotkit"))
-      body = { threadId: "screenshots" };
-    response.writeHead(200, { "content-type": "application/json" });
-    response.end(JSON.stringify(body));
-  });
-  await new Promise((resolveListen, rejectListen) => {
-    server.once("error", rejectListen);
-    server.listen(0, "127.0.0.1", () => {
-      server.removeListener("error", rejectListen);
-      resolveListen();
-    });
-  });
-  const address = server.address();
-  if (address === null || typeof address === "string")
-    throw new Error("Mock server did not expose a port");
-  return { server, port: address.port };
-}
-
-function evidenceFixture() {
-  return {
-    run: fixtures.runs[0],
-    logs: [],
-    artifacts: [],
-    artifact_summary: [],
-    artifact_manifest: [],
-    artifact_status: "ready",
-    run_timeline: [],
-    run_progress: [],
-    trace: {
-      trace_status: "unavailable",
-      trace_status_reason: null,
-      remote_trace_export_status: "unavailable",
-      remote_trace_export_status_reason: null,
-      trace_correlation_status: "degraded",
-      trace_correlation_status_reason: null,
-      trace_id: null,
-      traceparent: null,
-      harness_job_id: null,
-    },
-    comparison: {
-      verdict: "unchanged",
-      current_run_id: "run-demo",
-      baseline_run_id: null,
-      comparison_key: {
-        flow_id: "flow-demo",
-        flow_version: "current",
-        environment_key: "staging",
-      },
-      baseline_selection: {
-        strategy: "none",
-        selected_completed_at: null,
-        reason: null,
-      },
-      baseline_run: null,
-      current_run: {
-        run_id: "run-demo",
-        status: "done",
-        agent_result: 0.92,
-        environment_key: "staging",
-        completed_at: "2026-01-01T10:06:00Z",
-      },
-      meaningful_changes: [],
-      evidence_links: [],
-      recommended_action: "no_action",
-      comparison_status: "complete",
-      reason: null,
-    },
-    parallelism: {
-      agent_policy: {
-        requested_agent_count: 1,
-        effective_agent_count: 1,
-        roles: [],
-        parallelism_status: "single_agent",
-        degraded_reason: null,
-      },
-      agent_outcomes: [],
-      merge_notes: [],
-      parallelism_status: "single_agent",
-    },
-    parent_review: {
-      verdict: "pass",
-      recommended_action: "no_action",
-      summary: "Ready for release.",
-      agent_outcomes: [],
-      merge_notes: [],
-    },
-    adapter_status: {
-      adapter_status: "not_applicable",
-      namespace: null,
-      job_name: null,
-      job_status: "not_applicable",
-      pod_status_summary: null,
-      artifact_status: "not_applicable",
-      last_transition_at: null,
-      reason: null,
-      message: null,
-      diagnostic_refs: [],
-    },
-    langsmith: null,
-    manager: { current: null, last_result: null },
+function startNext(port, apiPort, runtimePort) {
+  // Next's rewrites() destinations are resolved from process.env when the
+  // config is evaluated at build time, not at server start. The mock origins
+  // must be present during the build itself or the standalone server bakes in
+  // (and proxies to) the next.config.mjs fallback hosts instead of the mocks.
+  // page.route interception below is the actual safety net for --skip-build,
+  // where a prior build's baked-in ports can no longer match this run's mocks.
+  const buildEnv = {
+    ...process.env,
+    ...screenshotEnv,
+    AGENT_RUNTIME_ORIGIN: `http://127.0.0.1:${runtimePort}`,
+    API_ORIGIN: `http://127.0.0.1:${apiPort}`,
   };
-}
-
-function startVite(vitePort, apiPort, runtimePort) {
-  const child = spawn(
-    "pnpm",
-    ["exec", "vite", "--host", "127.0.0.1", "--port", String(vitePort)],
-    {
-      cwd: webRoot,
-      detached: process.platform !== "win32",
-      env: {
-        ...process.env,
-        VITE_DEV_AUTH_BYPASS: "true",
-        VITE_SCREENSHOT_MODE: "true",
-        VITE_AUTH0_DOMAIN: "screenshots.example.test",
-        VITE_AUTH0_CLIENT_ID: "screenshots-client",
-        VITE_AUTH0_AUDIENCE: "screenshots-audience",
-        VITE_AGENT_RUNTIME_ORIGIN: `http://127.0.0.1:${runtimePort}`,
-        VITE_API_ORIGIN: `http://127.0.0.1:${apiPort}`,
-      },
-      stdio: "inherit",
-    },
+  const build = skipBuild
+    ? { status: 0 }
+    : spawnSync("pnpm", ["build:next"], {
+        cwd: webRoot,
+        env: buildEnv,
+        stdio: "inherit",
+      });
+  if (build.status !== 0) throw new Error("Next production build must succeed");
+  cpSync(
+    join(webRoot, ".next/static"),
+    join(webRoot, ".next/standalone/.next/static"),
+    { recursive: true },
   );
-  return child;
+  cpSync(join(webRoot, "public"), join(webRoot, ".next/standalone/public"), {
+    recursive: true,
+  });
+  return spawn("node", [join(webRoot, ".next/standalone/server.js")], {
+    detached: process.platform !== "win32",
+    stdio: "inherit",
+    env: {
+      ...buildEnv,
+      PORT: String(port),
+      HOSTNAME: "127.0.0.1",
+    },
+  });
 }
 
 async function getFreePort() {
@@ -329,17 +102,19 @@ async function getFreePort() {
   return address.port;
 }
 
-async function waitForServer(baseUrl) {
-  for (let attempt = 0; attempt < 60; attempt += 1) {
+async function waitForServer(baseUrl, server) {
+  for (let attempt = 0; attempt < 120; attempt += 1) {
     try {
       const response = await fetch(baseUrl);
       if (response.ok) return;
     } catch {
-      // Vite is still starting.
+      // Next is still starting.
     }
+    if (server.exitCode !== null)
+      throw new Error("Next server exited during startup");
     await new Promise((resolveWait) => setTimeout(resolveWait, 500));
   }
-  throw new Error("Vite did not become ready on port 5173");
+  throw new Error("Next did not become ready");
 }
 
 async function stopProcess(child) {
@@ -414,141 +189,277 @@ async function waitForVisualStability(page, outputPath, options) {
 async function main() {
   const api = await startMockServer();
   const runtime = await startMockServer();
-  const vitePort = await getFreePort();
-  const baseUrl = `http://127.0.0.1:${vitePort}`;
-  const server = startVite(vitePort, api.port, runtime.port);
+  const port = await getFreePort();
+  const baseUrl = `http://127.0.0.1:${port}`;
+  const server = startNext(port, api.port, runtime.port);
   let browser;
   try {
-    await waitForServer(baseUrl);
+    await waitForServer(baseUrl, server);
     browser = await chromium.launch({
       args: ["--disable-gpu", "--force-color-profile=srgb"],
       timeout: 30_000,
     });
-    const context = await browser.newContext({
-      colorScheme: "light",
-      deviceScaleFactor: 1,
-      locale: "en-US",
-      reducedMotion: "reduce",
-      timezoneId: "UTC",
-      viewport: { width: 1440, height: 1000 },
-    });
-    const page = await context.newPage();
-    await page.clock.setFixedTime(new Date("2026-01-01T10:00:00.000Z"));
-    await page.addInitScript(() => {
-      localStorage.setItem(
-        "fideslayer.user.systems",
-        JSON.stringify([{ id: "demo-system", name: "demo-system" }]),
-      );
-      localStorage.setItem(
-        "fideslayer.environment.prompts",
-        JSON.stringify({
-          staging: {
-            initial_prompt:
-              "Open the checkout page and complete a test purchase.",
-            site_url: "https://staging.example.test",
-            system_name: "demo-system",
-          },
-        }),
-      );
-    });
-    // The Vite proxy forwards to the deterministic local mock servers above.
-
-    for (const route of routes) {
-      const outputPath = join(webRoot, route.output);
-      if (!runA11y) {
-        mkdirSync(dirname(outputPath), { recursive: true });
-        console.log(`capturing ${route.path} -> ${route.output}`);
-      }
-      await page.goto(`${baseUrl}${route.path}`, {
-        waitUntil: "networkidle",
-        timeout: 60_000,
+    for (const colorScheme of auditedColorSchemes) {
+      const context = await browser.newContext({
+        colorScheme,
+        deviceScaleFactor: 1,
+        locale: "en-US",
+        reducedMotion: "reduce",
+        timezoneId: "UTC",
+        viewport: { width: 1440, height: 1000 },
       });
-      await page.evaluate(async () => document.fonts.ready);
-      await page.addStyleTag({
-        content:
-          "*, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important; }",
+      const page = await context.newPage();
+      // The standalone build's rewrites() destinations are fixed at build time
+      // (see startNext). This interception is the actual routing guarantee at
+      // runtime, including for --skip-build reruns against a stale build.
+      await page.route("**/api/**", async (route) => {
+        const url = new URL(route.request().url());
+        const targetPort = url.pathname.startsWith("/api/copilotkit")
+          ? runtime.port
+          : api.port;
+        const response = await fetchFixtureRoute(route, targetPort);
+        await route.fulfill({ response });
       });
-      await page.addStyleTag({
-        content: "cpk-web-inspector { display: none !important; }",
-      });
-      // Let initial React effects and their mocked API reads settle before capture.
-      await page.waitForTimeout(1_500);
-      const bodyText = await page.locator("body").innerText();
-      if (
-        bodyText.includes("Failed to fetch") ||
-        bodyText.includes("Cannot read properties")
-      ) {
-        throw new Error(
-          `route ${route.path} rendered an error: ${bodyText.slice(0, 300)}`,
+      const browserErrors = [];
+      page.on("pageerror", (error) => browserErrors.push(error.message));
+      await page.clock.setFixedTime(new Date("2026-01-01T10:00:00.000Z"));
+      await page.addInitScript(() => {
+        localStorage.setItem(
+          "fideslayer.user.systems",
+          JSON.stringify([{ id: "demo-system", name: "demo-system" }]),
         );
-      }
-      if (runA11y) {
-        const accessibilityResults = await new AxeBuilder({ page })
-          .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-          .analyze();
-        if (accessibilityResults.violations.length > 0) {
-          throw new Error(
-            `${route.path} has WCAG violations:\n${JSON.stringify(accessibilityResults.violations, null, 2)}`,
+        localStorage.setItem(
+          "fideslayer.environment.prompts",
+          JSON.stringify({
+            staging: {
+              initial_prompt:
+                "Open the checkout page and complete a test purchase.",
+              site_url: "https://staging.example.test",
+              system_name: "demo-system",
+            },
+          }),
+        );
+      });
+      const routesToVisit = runA11y
+        ? routes.filter(
+            (route, index) =>
+              routes.findIndex((other) => other.path === route.path) === index,
+          )
+        : routes;
+
+      for (const route of routesToVisit) {
+        browserErrors.length = 0;
+        const outputPath = join(webRoot, outputPathFor(route));
+        if (!runA11y) {
+          await page.setViewportSize(viewportSizes[viewportSuffix(route)]);
+          mkdirSync(dirname(outputPath), { recursive: true });
+          console.log(
+            `capturing ${route.path} -> ${relative(webRoot, outputPath)}`,
           );
         }
-      }
-      if (runA11y) {
-        const activeControls = [];
-        await page.evaluate(() => document.activeElement?.blur());
-        for (let index = 0; index < 16; index += 1) {
-          await page.keyboard.press("Tab");
-          const control = await page.evaluate(() => {
-            const element = document.activeElement;
-            if (!(element instanceof HTMLElement) || element === document.body)
-              return null;
-            const rect = element.getBoundingClientRect();
-            const style = getComputedStyle(element);
-            const focusSurface = element.matches(
-              ".mantine-SegmentedControl-input",
-            )
-              ? element.parentElement?.getBoundingClientRect()
-              : rect;
-            const visuallyRepresented =
-              focusSurface && focusSurface.width > 0 && focusSurface.height > 0;
-            return {
-              visible:
-                (rect.width > 0 &&
-                  rect.height > 0 &&
-                  style.visibility !== "hidden" &&
-                  style.display !== "none") ||
-                Boolean(visuallyRepresented),
-              inViewport: rect.bottom >= 0 && rect.top <= window.innerHeight,
-              tag: element.tagName,
-              className: element.className,
-              label:
-                element.getAttribute("aria-label") ??
-                element.textContent?.trim().slice(0, 80),
-              rect: {
-                top: rect.top,
-                bottom: rect.bottom,
-                width: rect.width,
-                height: rect.height,
-              },
-            };
-          });
-          if (control) {
-            if (!control.visible || !control.inViewport) {
-              throw new Error(
-                `${route.path} moved keyboard focus to a non-visible control: ${JSON.stringify(control)}`,
-              );
-            }
-            activeControls.push(control);
+        await page.goto(`${baseUrl}${route.path}`, {
+          waitUntil: "networkidle",
+          timeout: 60_000,
+        });
+        await page.evaluate(async () => document.fonts.ready);
+        await page.addStyleTag({
+          content:
+            "*, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important; }",
+        });
+        await page.addStyleTag({
+          content: "cpk-web-inspector { display: none !important; }",
+        });
+        // Let initial React effects and their mocked API reads settle before capture.
+        if (route.flowDiagram) {
+          await waitForFlowDiagram(page, route.flowDiagram);
+        } else {
+          await page.waitForTimeout(1_500);
+        }
+        if (new URL(route.path, baseUrl).pathname.endsWith("/flow/new")) {
+          await page
+            .getByRole("button", { name: "Create flow", exact: true })
+            .waitFor();
+        }
+        if (new URL(route.path, baseUrl).pathname.endsWith("/environments")) {
+          const management = page.locator(".environment-management-only");
+          await management.waitFor();
+          await management
+            .getByRole("textbox", { name: "Environment name", exact: true })
+            .first()
+            .waitFor();
+          const unrelatedContent = page.locator(
+            ".system-run-model, .environment-summary-grid, .environment-run-impact, .system-card",
+          );
+          if (await unrelatedContent.count()) {
+            throw new Error(
+              `route ${route.path} contains non-management content`,
+            );
+          }
+          await management
+            .getByRole("button", { name: "Add environment", exact: true })
+            .waitFor();
+          await page.locator(".environment-save-bar").waitFor();
+        }
+        if (route.path.startsWith("/dynamic-dashboard")) {
+          await verifyDynamicDashboard(
+            page,
+            route.path.includes("dashboardFixture=clock"),
+          );
+        }
+        if (route.spatialExpanded) {
+          await page
+            .locator(".spg-stage")
+            .getByRole("button", { name: "Expand ↗", exact: true })
+            .click();
+        }
+        if (route.spatialPinned) {
+          await page.locator(".spg-stage-lock").click();
+        }
+        const brokenImages = await page
+          .locator("img")
+          .evaluateAll((images) =>
+            images
+              .filter((image) => !image.complete || image.naturalWidth === 0)
+              .map((image) => image.getAttribute("src")),
+          );
+        if (brokenImages.length)
+          throw new Error(
+            `Broken images on ${route.path}: ${brokenImages.join(", ")}`,
+          );
+        const bodyText = await page.locator("body").innerText();
+        if (
+          browserErrors.length > 0 ||
+          bodyText.trim().length === 0 ||
+          bodyText.includes("Failed to fetch") ||
+          bodyText.includes("Cannot read properties") ||
+          /unexpected application error|404 not found/i.test(bodyText)
+        ) {
+          throw new Error(
+            `route ${route.path} rendered an error: ${browserErrors.join("; ")} ${bodyText.slice(0, 300)}`,
+          );
+        }
+        if (
+          new URL(route.path, baseUrl).pathname.endsWith("/flows/flow-demo")
+        ) {
+          await page
+            .getByRole("heading", { name: "Checkout smoke flow", exact: true })
+            .waitFor();
+        }
+        if (route.path.startsWith("/workspace/development/systems/")) {
+          const expected = new URL(route.path, baseUrl);
+          const actual = new URL(page.url());
+          if (
+            actual.pathname !== expected.pathname ||
+            actual.search !== expected.search
+          ) {
+            throw new Error(`route ${route.path} redirected to ${page.url()}`);
           }
         }
-        if (activeControls.length === 0)
-          throw new Error(`${route.path} has no keyboard-focusable controls`);
+        console.log(
+          `verified ${route.path}: ${JSON.stringify(await page.getByRole("heading").allTextContents())}`,
+        );
+        if (runA11y) {
+          const accessibilityResults = await new AxeBuilder({ page })
+            .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+            .analyze();
+          if (accessibilityResults.violations.length > 0) {
+            throw new Error(
+              `${route.path} (${colorScheme} theme) has WCAG violations:\n${JSON.stringify(accessibilityResults.violations, null, 2)}`,
+            );
+          }
+        }
+        if (runA11y) {
+          const activeControls = [];
+          await page.evaluate(() => document.activeElement?.blur());
+          for (let index = 0; index < 16; index += 1) {
+            await page.keyboard.press("Tab");
+            const control = await page.evaluate(() => {
+              const element = document.activeElement;
+              if (
+                !(element instanceof HTMLElement) ||
+                element === document.body
+              )
+                return null;
+              const rect = element.getBoundingClientRect();
+              const style = getComputedStyle(element);
+              const focusSurface = element.matches(
+                ".mantine-SegmentedControl-input",
+              )
+                ? element.parentElement?.getBoundingClientRect()
+                : rect;
+              const visuallyRepresented =
+                focusSurface &&
+                focusSurface.width > 0 &&
+                focusSurface.height > 0;
+              return {
+                visible:
+                  (rect.width > 0 &&
+                    rect.height > 0 &&
+                    style.visibility !== "hidden" &&
+                    style.display !== "none") ||
+                  Boolean(visuallyRepresented),
+                inViewport: rect.bottom >= 0 && rect.top <= window.innerHeight,
+                tag: element.tagName,
+                className: element.className,
+                label:
+                  element.getAttribute("aria-label") ??
+                  element.textContent?.trim().slice(0, 80),
+                rect: {
+                  top: rect.top,
+                  bottom: rect.bottom,
+                  width: rect.width,
+                  height: rect.height,
+                },
+              };
+            });
+            if (control) {
+              if (!control.visible || !control.inViewport) {
+                throw new Error(
+                  `${route.path} (${colorScheme} theme) moved keyboard focus to a non-visible control: ${JSON.stringify(control)}`,
+                );
+              }
+              activeControls.push(control);
+            }
+          }
+          if (activeControls.length === 0)
+            throw new Error(
+              `${route.path} (${colorScheme} theme) has no keyboard-focusable controls`,
+            );
+        }
+        if (!runA11y) {
+          if (route.scrollToHeading) {
+            await page
+              .getByRole("heading", { name: route.scrollToHeading })
+              .scrollIntoViewIfNeeded();
+          }
+          if (route.spatialGrid) {
+            await page
+              .locator(".dynamic-dashboard-grid")
+              .evaluate((element) => {
+                element.scrollIntoView({ block: "start" });
+              });
+          }
+          // A mobile dashboard is a panned viewport, not a full-document image.
+          // Chromium full-page capture changes its horizontal scroll offset.
+          const mobileDashboard =
+            route.path.startsWith("/dynamic-dashboard") &&
+            viewportSuffix(route) === "mobile";
+          await waitForVisualStability(page, outputPath, {
+            fullPage: !mobileDashboard,
+          });
+          if (mobileDashboard)
+            await verifyDynamicDashboard(
+              page,
+              route.path.includes("dashboardFixture=clock"),
+            );
+          const header = readFileSync(outputPath)
+            .subarray(0, 8)
+            .toString("hex");
+          if (header !== "89504e470d0a1a0a")
+            throw new Error(`${route.output} is not a PNG`);
+        }
       }
-      if (!runA11y) {
-        await waitForVisualStability(page, outputPath, { fullPage: true });
-        const header = readFileSync(outputPath).subarray(0, 8).toString("hex");
-        if (header !== "89504e470d0a1a0a")
-          throw new Error(`${route.output} is not a PNG`);
-      }
+      await context.close();
     }
   } finally {
     try {
@@ -562,7 +473,7 @@ async function main() {
   }
   console.log(
     runA11y
-      ? `validated ${routes.length} routes with axe`
+      ? `validated ${uniqueRoutePaths.length} routes with axe in the ${auditedColorSchemes.join(" and ")} themes`
       : `generated ${routes.length} route screenshots`,
   );
 }

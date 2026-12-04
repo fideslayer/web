@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
-import { useStartValidationRunsMutation } from "../../app/queries/validations";
-import type { Flow, WorkspaceReport } from "../../api";
+import { runApi } from "../../apiRuns";
+import type { Flow, SystemReport } from "../../api";
 import { PreRunPreview } from "./PreRunPreview";
 import { SetupStepper, WizardControls } from "./RunSetupControls";
 import { RunSetupStep } from "./RunSetupStep";
 import {
-  selectedEnvironmentKey,
+  selectedEnvironmentReference,
   systemName,
   systemNames,
 } from "./runEnvironment";
@@ -14,7 +14,6 @@ import {
   deriveRunPreview,
   validateRunSetup,
 } from "./runSetup";
-import { buildValidationContext } from "./runSetupValidation";
 import type { RunSetupState } from "./runSetup";
 import { useEnvironmentPromptsQuery } from "../../app/queries/systems";
 import { clampStep, setupReadiness, setupSteps } from "./runSetupSteps";
@@ -26,16 +25,17 @@ export function RunSetupPage({
   activeStepIndex = 0,
   existingFlows = [],
   existingReports = [],
+  initialFlowIds = [],
   initialReportIds = [],
   initialState,
   onStarted,
 }: RunSetupPageProps) {
   const { t } = useTranslation();
-  const startValidationRunsMutation = useStartValidationRunsMutation();
   // screenshot-policy: nonvisual-query-rewire
   const environmentPromptsQuery = useEnvironmentPromptsQuery();
   const [state, setState] = useState<RunSetupState>(() => ({
     ...(initialState ?? createInitialRunSetup()),
+    selectedExistingFlowIds: initialFlowIds,
     selectedReportIds: initialReportIds,
   }));
   const includeSystemStep = systemNames(state).length > 1;
@@ -72,13 +72,17 @@ export function RunSetupPage({
     try {
       const validation = validateRunSetup(state);
       if (validation) throw new Error(validation);
-      const result = await startValidationRunsMutation.mutateAsync({
-        change_context: buildValidationContext(state),
-        environment_key: selectedEnvironmentKey(state),
-        flow_ids: state.selectedExistingFlowIds,
-        report_ids: state.selectedReportIds,
-      });
-      await onStarted(result.validation);
+      // screenshot-policy: nonvisual-navigation-rewire (Registry contract only)
+      const runs = await Promise.all(
+        state.selectedExistingFlowIds.map((flowId) => {
+          const flow = existingFlows.find(({ id }) => id === flowId);
+          return runApi.createRun(
+            flowId,
+            selectedEnvironmentReference(state, flow?.system_id),
+          );
+        }),
+      );
+      await onStarted(runs);
       setState(createInitialRunSetup());
       setActiveStep(0);
     } catch (error_) {

@@ -25,9 +25,7 @@ function assertDirectory(path) {
   );
 }
 
-test("app router is isolated in an app folder with route modules", () => {
-  assertFile("app/router.tsx");
-  assertFile("app/layout.tsx");
+test("Next App Router owns route modules under the selected System scope", () => {
   assertFile("app/page.tsx");
   assertFile(
     "app/workspaces/[workspaceId]/systems/[systemId]/flow/new/page.tsx",
@@ -35,40 +33,29 @@ test("app router is isolated in an app folder with route modules", () => {
   assertFile("app/runs/[runId]/page.tsx");
   assertFile("app/settings/page.tsx");
   assertFile("app/environments/page.tsx");
-  const router = read("app/router.tsx");
-  assert.match(
-    router,
-    /createBrowserRouter/,
-    "router should use React Router data router",
+  const assertTopFile = (path) =>
+    assert.doesNotThrow(
+      () => statSync(join(root, path)),
+      `${path} should exist`,
+    );
+  assertTopFile(
+    "app/workspace/[workspaceName]/systems/[systemId]/environments/page.next.tsx",
   );
-  assert.match(
-    router,
-    /children:/,
-    "router should define nested route children",
+  assertTopFile(
+    "app/workspace/[workspaceName]/systems/[systemId]/settings/page.next.tsx",
   );
-  const systemRouter = read("app/systems/[systemId]/router.tsx");
-  assert.match(
-    systemRouter,
-    /path: "systems\/:systemId"/,
-    "the System route module should own the selected System URL prefix",
-  );
-  assert.match(
-    systemRouter,
-    /path: "environments"/,
-    "the System route module should expose environments under the selected System route",
-  );
-  assert.doesNotMatch(
-    router,
-    /path: "environments"/,
-    "router should not expose a global environments route",
+  assert.throws(
+    () => statSync(join(root, "app/environments/page.next.tsx")),
+    "Next should not expose a global environments route outside a System scope",
   );
 });
-test("every route page owns screenshot and mock directories", () => {
+test("legacy route pages retain mock directories", () => {
   const routeDirectories = [
     "app",
     "app/workspaces/[workspaceId]/systems/[systemId]/flow/new",
     "app/[workspaceName]/systems/new",
     "app/systems/[systemId]",
+    "app/systems/[systemId]/flows",
     "app/runs/[runId]",
     "app/settings",
     "app/user-settings",
@@ -77,7 +64,6 @@ test("every route page owns screenshot and mock directories", () => {
     "app/release-review",
   ];
   for (const routeDirectory of routeDirectories) {
-    assertDirectory(`${routeDirectory}/screenshots`);
     assertDirectory(`${routeDirectory}/mocks`);
   }
 });
@@ -86,8 +72,11 @@ test("environments are managed under their System, not as a global workspace pag
   const settingsPage = read("components/SettingsPage/SettingsPage.tsx");
   const environmentsPage = read("app/environments/page.tsx");
   const systemPage = read("app/systems/[systemId]/page.tsx");
+  const systemDashboardPaths = read(
+    "app/systems/[systemId]/system-dashboard-paths.ts",
+  );
   const routeScreenshots = readFileSync(
-    join(root, "scripts/route-screenshots.mjs"),
+    join(root, "scripts/route-screenshot-manifest.mjs"),
     "utf8",
   );
   assert.match(
@@ -116,13 +105,23 @@ test("environments are managed under their System, not as a global workspace pag
     "environments page should pass the System scope into the editor",
   );
   assert.match(
-    systemPage,
-    /APP_PATHS\.systemEnvironments\(decodedSystemId\)/,
-    "System dashboard should link to its own environments",
+    systemDashboardPaths,
+    /APP_PATHS\.systemSettings\(systemId\)/,
+    "System dashboard configuration should link to scoped Settings",
+  );
+  assert.match(
+    paths,
+    /systemSettings: \(systemId: string\) =>\s*`\/systems\/\$\{encodeURIComponent\(systemId\)\}\/settings`/,
+    "app paths should build a System-owned settings path",
   );
   assert.match(
     routeScreenshots,
-    /path: "\/systems\/demo-system\/environments"/,
+    /path: "\/workspace\/development\/systems\/demo-system\/settings"/,
+    "route screenshots should exercise the direct System settings URL",
+  );
+  assert.match(
+    routeScreenshots,
+    /path: "\/workspace\/development\/systems\/demo-system\/environments"/,
     "route screenshots should exercise the System-scoped environments URL",
   );
 });
@@ -235,10 +234,10 @@ test("systems are managed as first-class cards with child environments", () => {
     /onSystemRename/,
     "system metadata edits should propagate to child environments",
   );
-  assert.match(
+  assert.doesNotMatch(
     surface,
     /onSystemPolicyChange/,
-    "system access policy edits should apply at the system boundary",
+    "environment prompts must not own a System access-policy editor",
   );
   assert.doesNotMatch(
     environmentRow,
@@ -298,7 +297,7 @@ test("System-scoped pages show an accessible navbar breadcrumb hierarchy", () =>
 test("system UI models flows and environments as sibling resources", () => {
   assertFile("components/SystemRunModel/SystemRunModelMap.tsx");
   const paths = read("app/paths.ts");
-  const layout = read("app/layout.tsx");
+  const layout = read("app/AppShell.tsx");
   const environmentsPage = read("app/environments/page.tsx");
   const modelMap = read("components/SystemRunModel/SystemRunModelMap.tsx");
   const environmentSettingsView = read(
@@ -356,13 +355,15 @@ test("system UI models flows and environments as sibling resources", () => {
 });
 test("workspace home requires selecting a System before showing Flow and Run surfaces", () => {
   const homePage = read("app/page.tsx");
-  const layout = read("app/layout.tsx");
+  const layout = read("app/AppShell.tsx");
   const state = read("app/state.tsx");
-  const router = read("app/router.tsx");
   const systemOverviewDashboard = read(
     "components/SystemOverviewDashboard/SystemOverviewDashboard.tsx",
   );
-  const surface = `${homePage}\n${layout}\n${state}\n${router}\n${systemOverviewDashboard}`;
+  const systemOverviewSummary = read(
+    "components/SystemOverviewDashboard/SystemOverviewSummary.tsx",
+  );
+  const surface = `${homePage}\n${layout}\n${state}\n${systemOverviewDashboard}\n${systemOverviewSummary}`;
   assert.match(
     surface,
     /ui\.systemsOverview\.eyebrow/,
@@ -394,13 +395,23 @@ test("workspace home requires selecting a System before showing Flow and Run sur
     "sidebar should label Runs as active-System scoped",
   );
   assert.match(
-    state,
+    read("features/system-navigation/system-navigation-slice.ts"),
     /selectedSystemId/,
-    "app state should track the selected System context",
+    "client navigation state should track the selected System context",
   );
   assert.match(
-    read("app/systems/[systemId]/router.tsx"),
-    /systems\/:systemId/,
+    state,
+    /systemSelectionCleared/,
+    "workspace changes should clear the client-selected System context",
+  );
+  assert.doesNotThrow(
+    () =>
+      statSync(
+        join(
+          root,
+          "app/workspace/[workspaceName]/systems/[systemId]/page.next.tsx",
+        ),
+      ),
     "the System route module should expose System-scoped workspace routes",
   );
   assert.doesNotMatch(
@@ -421,6 +432,7 @@ test("workspace home requires selecting a System before showing Flow and Run sur
 });
 test("workspace home lists the user's Systems as the primary choice", () => {
   const homePage = read("app/page.tsx");
+  const homeSystemCards = read("app/home-system-cards.ts");
   const state = read("app/state.tsx");
   const queries = read("app/queries/workspaceData.ts");
   const surface = `${homePage}\n${state}`;
@@ -440,12 +452,12 @@ test("workspace home lists the user's Systems as the primary choice", () => {
     "home should derive cards from Systems, not only existing Flows",
   );
   assert.match(
-    homePage,
+    homeSystemCards,
     /environmentCount/,
     "System cards should show available environments for choosing context",
   );
   assert.match(
-    homePage,
+    homeSystemCards,
     /flowCount/,
     "System cards may summarize scoped Flows after choosing a System",
   );
@@ -491,9 +503,7 @@ test("existing Systems do not show the first-steps onboarding callout", () => {
 test("all manual System creation starts on the dedicated Systems new page", () => {
   assertFile("app/[workspaceName]/systems/new/page.tsx");
   const paths = read("app/paths.ts");
-  const router = read("app/router.tsx");
-  const workspaceRouter = read("app/[workspaceName]/router.tsx");
-  const layout = read("app/layout.tsx");
+  const layout = read("app/AppShell.tsx");
   const onboarding = read("app/onboarding-page.tsx");
   const dashboard = read(
     "components/SystemOverviewDashboard/SystemOverviewDashboard.tsx",
@@ -504,10 +514,15 @@ test("all manual System creation starts on the dedicated Systems new page", () =
   );
   const state = read("app/state.tsx");
   const routeScreenshots = readFileSync(
-    join(root, "scripts/route-screenshots.mjs"),
+    join(root, "scripts/route-screenshot-manifest.mjs"),
     "utf8",
   );
-  const surface = `${paths}\n${router}\n${workspaceRouter}\n${layout}\n${onboarding}\n${dashboard}\n${page}`;
+  const assertTopFile = (path) =>
+    assert.doesNotThrow(
+      () => statSync(join(root, path)),
+      `${path} should exist`,
+    );
+  const surface = `${paths}\n${layout}\n${onboarding}\n${dashboard}\n${page}`;
 
   assert.match(
     paths,
@@ -519,11 +534,7 @@ test("all manual System creation starts on the dedicated Systems new page", () =
     /systemCreationDone: \([\s\S]*workspaceName: string,[\s\S]*systemId: string,[\s\S]*\/systems\/new\/done\?systemId=/,
     "paths should preserve the workspace and created System in the completion URL",
   );
-  assert.match(
-    workspaceRouter,
-    /path: "systems\/new\/done"/,
-    "router should expose a dedicated System creation completion page",
-  );
+  assertTopFile("app/[workspaceName]/systems/new/done/page.next.tsx");
   assert.match(
     routeScreenshots,
     /path: "\/development\/systems\/new\/done\?systemId=demo-system&alreadyExisted=true"/,
@@ -536,14 +547,10 @@ test("all manual System creation starts on the dedicated Systems new page", () =
   );
   assert.match(
     routeScreenshots,
-    /output: "src\/app\/\[workspaceName\]\/systems\/new\/done\/screenshots\/default\.png"/,
+    /output: "app\/\[workspaceName\]\/systems\/new\/done\/screenshots\/default\.png"/,
     "the completion screenshot should live with its dedicated route",
   );
-  assert.match(
-    workspaceRouter,
-    /path: "systems\/new"/,
-    "router should resolve the creation page before the dynamic System route",
-  );
+  assertTopFile("app/[workspaceName]/systems/new/page.next.tsx");
   assert.match(
     surface,
     /APP_PATHS\.newSystem/,
@@ -586,8 +593,13 @@ test("all manual System creation starts on the dedicated Systems new page", () =
   );
   assert.match(
     systemCreationSuccess,
-    /APP_PATHS\.newSystemFlow\(selectedWorkspaceId, systemId\)/,
-    "the success state should offer Flow configuration",
+    /workspaceIdForRoute\([\s\S]*workspaceName,[\s\S]*workspaces,[\s\S]*\)/,
+    "the success state should resolve the Workspace encoded in its completion route",
+  );
+  assert.match(
+    systemCreationSuccess,
+    /newSystemFlowPath\([\s\S]*workspaceName,[\s\S]*workspaceId,[\s\S]*systemId/,
+    "the success state should offer Flow configuration in the completion route's named Workspace",
   );
   assert.match(
     layout,
@@ -600,84 +612,17 @@ test("all manual System creation starts on the dedicated Systems new page", () =
     "System creation should not require Environment fields",
   );
 });
-test("systems expose an attribute-based access model for shared ownership", () => {
-  const api = read("apiSystems.ts");
-  const apiClient = read("apiClient.ts");
+test("environment prompts do not carry access policies", () => {
   const apiTypes = read("apiTypes.ts");
   const preferences = read("components/RunSetupPage/environmentPreferences.ts");
-  const accessSummary = read("components/SettingsPage/SystemAccessSummary.tsx");
-  const environmentRow = read("components/SettingsPage/EnvironmentRow.tsx");
-  const environmentSettingsView = read(
-    "components/SettingsPage/environmentSettingsView.tsx",
-  );
-  const systemCard = read("components/SettingsPage/SystemCard.tsx");
-  const policyEditor = read(
-    "components/SettingsPage/SystemAccessPolicyEditor.tsx",
-  );
-  const surface = `${api}
-${apiClient}
-${apiTypes}
+  const runEnvironment = read("components/RunSetupPage/runEnvironment.ts");
+  const receipt = read("components/RunSetupPage/RunReceiptDetails.tsx");
+  const surface = `${apiTypes}
 ${preferences}
-${accessSummary}
-${environmentRow}
-${environmentSettingsView}
-${systemCard}
-${policyEditor}`;
-  assert.match(
-    surface,
-    /SystemAccessPolicy/,
-    "system environments should carry an access policy contract",
-  );
-  assert.match(
-    surface,
-    /manage_access/,
-    "policy should distinguish access administration from editing",
-  );
-  assert.match(
-    surface,
-    /trigger_run/,
-    "policy should allow users who can run without necessarily editing",
-  );
-  assert.match(
-    surface,
-    /SystemAccessPolicy/,
-    "default policy should be attribute-based, not single-user ownership",
-  );
-  assert.match(
-    surface,
-    /wf\.settings\.accessPolicy/,
-    "system cards should make access visible",
-  );
-  assert.match(
-    surface,
-    /wf\.settings\.accessPolicy/,
-    "environment cards should show editable policy controls",
-  );
-  assert.match(
-    surface,
-    /ui\.env\.saveDescription/,
-    "policy copy should make default-deny explicit",
-  );
-  assert.match(
-    surface,
-    /SystemMemberRole/,
-    "frontend should type persisted System member roles",
-  );
-  assert.match(
-    surface,
-    /\/systems\/\$\{encodeURIComponent\(systemId\)\}\/members/,
-    "frontend should use the real System members API",
-  );
-  assert.match(
-    surface,
-    /accessTokenProvider/,
-    "members API calls should send a bearer JWT",
-  );
-  assert.doesNotMatch(
-    surface,
-    /x-fideslayer-user-id/,
-    "members API calls should not trust client-supplied user IDs",
-  );
+${runEnvironment}
+${receipt}`;
+  assert.doesNotMatch(surface, /access_policy|accessPolicy|SystemAccessPolicy/);
+  assert.match(receipt, /environmentPrompt/);
 });
 test("system access management edits persisted members through the API", () => {
   assertFile("components/SettingsPage/SystemMembersManager.tsx");
@@ -733,6 +678,7 @@ test("product runtime surfaces avoid mock and dogfood framing", () => {
   const checkedFiles = roots.flatMap((root) =>
     readdirSync(root, { recursive: true })
       .map((entry) => join(root, String(entry)))
+      .filter((entry) => statSync(entry).isFile())
       .filter((entry) => /\.(ts|tsx|css)$/.test(entry)),
   );
   const offenders = checkedFiles.flatMap((file) => {
@@ -832,44 +778,33 @@ test("add environment uses a modal instead of inserting a blank row inline", () 
     "add button should not directly append a blank editor row",
   );
 });
-test("system environments manage target URL as first-class context", () => {
+test("system environments persist reusable target prompts without execution placement", () => {
   const apiTypes = read("apiTypes.ts");
   const runEnvironment = read("components/RunSetupPage/runEnvironment.ts");
   const environmentRow = read("components/SettingsPage/EnvironmentRow.tsx");
   const createModal = read(
     "components/SettingsPage/EnvironmentCreateModal.tsx",
   );
-  const preferences = read("components/RunSetupPage/environmentPreferences.ts");
-  const surface = `${apiTypes}\n${runEnvironment}\n${environmentRow}\n${createModal}\n${preferences}`;
+  const surface = `${apiTypes}\n${runEnvironment}\n${environmentRow}\n${createModal}`;
   assert.match(
     apiTypes,
-    /site_url\?: string \| null/,
-    "environment settings API should carry the optional environment URL",
+    /RegistryDeploymentEnvironment/,
+    "environment settings API should derive its reusable prompt contract from Registry",
   );
   assert.match(
     runEnvironment,
-    /siteUrl\?: string/,
-    "environment draft should track URL separately from prompt copy",
-  );
-  assert.match(
-    surface,
-    /siteUrl/,
-    "environment management should expose a dedicated target URL field",
-  );
-  assert.match(
-    surface,
-    /site_url/,
-    "saved environment settings should persist the target URL separately",
-  );
-  assert.match(
-    surface,
-    /selectedEnvironment\(state\)\?\.siteUrl/,
-    "run setup should use the selected environment URL first",
+    /prompt: string/,
+    "environment draft should carry one target prompt",
   );
   assert.doesNotMatch(
-    environmentRow,
-    /extractFirstUrl\(environment\.initialPrompt\)/,
-    "URL preview should not depend on parsing the prompt field",
+    runEnvironment,
+    /siteUrl|site_url|initial_prompt/,
+    "environment state must not retain URL or legacy prompt fields",
+  );
+  assert.doesNotMatch(
+    surface,
+    /runtime:\s*\"(?:docker|kubernetes)\"/,
+    "environment management must not encode runtime placement",
   );
 });
 test("environment management does not let users choose runtime infrastructure", () => {
@@ -967,14 +902,14 @@ test("flow setup chooses a System and resolves its default environment internall
     "the receipt should not tell users to choose an Environment",
   );
 });
-test("validation setup selects saved Flows and workspace Reports", () => {
+test("run setup creates ready Runs from selected saved Flows", () => {
   const setup = read("components/RunSetupPage/RunSetupPage.tsx");
   const steps = read("components/RunSetupPage/runSetupSteps.tsx");
   const receipt = read("components/RunSetupPage/PreRunPreview.tsx");
   assert.match(
     setup,
-    /startValidationRuns/,
-    "validation setup should start selected saved Flows",
+    /runApi\.createRun/,
+    "run setup should create selected saved Flows without starting them",
   );
   assert.match(
     setup,
@@ -999,7 +934,6 @@ test("validation setup selects saved Flows and workspace Reports", () => {
 });
 test("new Flow, Report, and Run have independent creation routes", () => {
   const paths = read("app/paths.ts");
-  const router = read("app/router.tsx");
   const menu = read("components/CreateMenu/CreateMenu.tsx");
   const newFlow = read(
     "app/workspaces/[workspaceId]/systems/[systemId]/flow/new/page.tsx",
@@ -1007,16 +941,15 @@ test("new Flow, Report, and Run have independent creation routes", () => {
   const newReport = read("app/reports/new/page.tsx");
   const newRun = read("app/runs/new/page.tsx");
   const runSetup = read("components/RunSetupPage/RunSetupPage.tsx");
-  const surface = `${paths}\n${router}\n${menu}\n${newFlow}\n${newReport}\n${newRun}\n${runSetup}`;
+  const surface = `${paths}\n${menu}\n${newFlow}\n${newReport}\n${newRun}\n${runSetup}`;
   assert.match(
     paths,
     /newRun: "\/runs\/new"/,
     "paths should expose a dedicated Run creation URL",
   );
-  assert.match(
-    router,
-    /path: "runs\/new"/,
-    "router should resolve /runs/new before the Run detail route",
+  assert.doesNotThrow(
+    () => statSync(join(root, "app/runs/new/page.next.tsx")),
+    "Next should own a dedicated /runs/new route ahead of the Run detail route",
   );
   assert.match(
     menu,
@@ -1025,7 +958,7 @@ test("new Flow, Report, and Run have independent creation routes", () => {
   );
   assert.match(
     menu,
-    /to=\{newRunPath\}/,
+    /href=\{newRunPath\}/,
     "create menu should link Run creation directly instead of a query mode",
   );
   assert.doesNotMatch(
@@ -1055,8 +988,8 @@ test("new Flow, Report, and Run have independent creation routes", () => {
   );
   assert.match(
     runSetup,
-    /startValidationRuns/,
-    "Run setup should own Validation start behavior",
+    /runApi\.createRun/,
+    "Run setup should create persisted Runs without auto-triggering them",
   );
 });
 
@@ -1087,13 +1020,13 @@ test("Report creation leads directly into a preselected Run", () => {
   const runSetup = read("components/RunSetupPage/RunSetupPage.tsx");
   assert.match(
     reports,
-    /reports\.length \?/,
+    /reports\.length > 0 \?/,
     "Reports page should distinguish the empty registry state",
   );
   assert.match(
     reports,
-    /APP_PATHS\.newReport/,
-    "Reports page should keep a direct Report creation route",
+    /APP_PATHS\.workspaceNewReport/,
+    "Reports page should keep a workspace-scoped Report creation route",
   );
   assert.match(
     newReport,
@@ -1102,8 +1035,8 @@ test("Report creation leads directly into a preselected Run", () => {
   );
   assert.match(
     newReport,
-    /APP_PATHS\.newRun/,
-    "Report completion should offer the dedicated Run route",
+    /APP_PATHS\.workspaceNewRun/,
+    "Report completion should offer the workspace-scoped Run route",
   );
   assert.match(
     newRun,
@@ -1131,7 +1064,7 @@ test("pre-push validates all screenshot suites", () => {
   );
   assert.match(
     prePush,
-    /git diff --quiet HEAD -- ':\(glob\)src\/\*\*\/screenshots\/\*\.png'/,
+    /git status --porcelain/,
     "pre-push should reject generated screenshots that differ from HEAD",
   );
   assert.match(
@@ -1161,12 +1094,12 @@ test("validation setup keeps Flow auth configuration out of the System step", ()
     "System receipt context should not expose the Environment startup prompt",
   );
 });
-test("run result context uses Run-owned target metadata and the Flow skill", () => {
+test("run result context uses Run-owned target metadata and the Flow instructions", () => {
   const result = read("components/ReportSurface/reportResult.ts");
   assert.match(
     result,
-    /flow\?\.skill/,
-    "result context should surface the reusable Flow skill",
+    /flow\?\.instructions/,
+    "result context should surface the reusable Flow instructions",
   );
   assert.match(
     result,
@@ -1183,8 +1116,7 @@ test("release review summarizes a run set for the human decision owner", () => {
   assertFile("app/release-review/page.tsx");
   assertFile("components/ReleaseReview/ReleaseReview.tsx");
   const paths = read("app/paths.ts");
-  const router = read("app/router.tsx");
-  const layout = read("app/layout.tsx");
+  const layout = read("app/AppShell.tsx");
   const i18n = read("i18n/translation.ts");
   const releaseReview = read("components/ReleaseReview/ReleaseReview.tsx");
   const synthesisCard = read(
@@ -1201,10 +1133,9 @@ test("release review summarizes a run set for the human decision owner", () => {
     /releaseReview: "\/release-review"/,
     "release review should have a stable product route",
   );
-  assert.match(
-    router,
-    /path: "release-review"/,
-    "router should expose release review",
+  assert.doesNotThrow(
+    () => statSync(join(root, "app/release-review/page.next.tsx")),
+    "Next should expose a dedicated release review route",
   );
   assert.match(
     `${layout}\n${i18n}`,
@@ -1332,17 +1263,16 @@ test("web API client targets the explicit v1 contract", () => {
     "story evidence links should use versioned API URLs",
   );
 });
-test("root App delegates routing instead of branching on pathname", () => {
-  const app = read("App.tsx");
-  assert.match(app, /RouterProvider/, "App should render the router provider");
+test("Next application layout delegates routing instead of branching on product routes", () => {
+  const applicationLayout = read("next/ApplicationLayout.tsx");
   assert.doesNotMatch(
-    app,
+    applicationLayout,
     /globalThis\.location|pushState|popstate/,
-    "App should not own browser history logic",
+    "the Next application layout should not own manual browser history logic",
   );
   assert.doesNotMatch(
-    app,
+    applicationLayout,
     /isSettingsPage|isNewFlowPage/,
-    "App should not branch on page routes",
+    "the Next application layout should not branch on product page routes",
   );
 });

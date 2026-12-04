@@ -11,8 +11,8 @@ body,
 }
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background: var(--app-bg);
-  color: var(--text);
+  background: var(--fl-color-bg-default);
+  color: var(--fl-color-text-default);
 }
 img,
 svg,
@@ -35,40 +35,41 @@ textarea {
   grid-template-areas:
     "navbar navbar"
     "aside main";
-  grid-template-columns: 320px minmax(0, 1fr);
+  grid-template-columns: 20rem minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr);
   min-height: 100vh;
   max-width: 100vw;
 }
 .top-navbar {
   align-items: center;
-  background: var(--app-bg);
-  border-bottom: 1px solid var(--border);
+  background: var(--fl-color-bg-default);
+  border-bottom: var(--fl-stroke-width-default) solid
+    var(--fl-color-border-default);
   display: flex;
-  gap: 16px;
+  gap: var(--fl-layout-space-4);
   grid-area: navbar;
   justify-content: flex-start;
   min-width: 0;
-  padding: 14px 24px;
+  padding: var(--fl-layout-space-3-5) var(--fl-layout-space-6);
   position: sticky;
   top: 0;
   z-index: 10;
 }
 .top-navbar > .brand-link {
-  color: var(--text);
+  color: var(--fl-color-text-default);
   flex: 0 0 auto;
   text-decoration: none;
 }
 .brand-name {
-  font-size: 18px;
-  font-weight: 800;
+  font-size: var(--fl-typography-font-size-heading-sm);
+  font-weight: var(--fl-typography-font-weight-heavy);
   letter-spacing: -0.02em;
 }
 .primary-nav {
   align-items: center;
   display: flex;
   flex: 1 1 auto;
-  gap: 6px;
+  gap: var(--fl-layout-space-1-5);
   min-width: 0;
   overflow-x: auto;
   scrollbar-width: thin;
@@ -78,9 +79,9 @@ textarea {
   white-space: nowrap;
 }
 .navbar-breadcrumbs {
-  color: var(--muted);
+  color: var(--fl-color-text-muted);
   flex: 0 0 auto;
-  font-size: 12px;
+  font-size: var(--fl-typography-font-size-body-xs);
   max-width: 100%;
   min-width: 0;
   overflow-x: auto;
@@ -90,6 +91,6 @@ textarea {
   white-space: nowrap;
 }
 .navbar-breadcrumbs [aria-current="page"] {
-  color: var(--text);
-  font-weight: 700;
+  color: var(--fl-color-text-default);
+  font-weight: var(--fl-typography-font-weight-bold);
 }

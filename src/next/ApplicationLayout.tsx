@@ -1,0 +1,45 @@
+import { usePathname, useRouter } from "next/navigation";
+import { useCallback, type ReactNode } from "react";
+import type { AppState } from "@auth0/auth0-react";
+import { AuthenticatedRoot } from "../auth/AuthenticatedRoot";
+import { AuthenticatedRoute } from "../auth/AuthenticatedRoute";
+import { AuthenticatedLayout } from "../app/AuthenticatedLayout";
+import { ClientProviders } from "./ClientProviders";
+
+export default function ApplicationLayout({
+  children,
+}: {
+  children: ReactNode;
+}) {
+  const pathname = usePathname();
+  const router = useRouter();
+  const onRedirectCallback = useCallback(
+    (appState?: AppState) => {
+      const returnTo = appState?.returnTo;
+      router.replace(
+        returnTo?.startsWith("/") && !returnTo.startsWith("//")
+          ? returnTo
+          : "/",
+      );
+    },
+    [router],
+  );
+  const isCallback = pathname === "/callback" || pathname === "/auth/callback";
+  return (
+    <ClientProviders>
+      {pathname === "/oauth/mcp/authorize" ? (
+        children
+      ) : (
+        <AuthenticatedRoot onRedirectCallback={onRedirectCallback}>
+          <AuthenticatedRoute allowDevAuthBypass>
+            {isCallback ? (
+              children
+            ) : (
+              <AuthenticatedLayout>{children}</AuthenticatedLayout>
+            )}
+          </AuthenticatedRoute>
+        </AuthenticatedRoot>
+      )}
+    </ClientProviders>
+  );
+}

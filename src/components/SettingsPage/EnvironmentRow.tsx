@@ -33,7 +33,7 @@ export function EnvironmentRow({
       <Stack gap="sm">
         <Group justify="space-between">
           <div>
-            <Text size="xs" c="dimmed">
+            <Text size="xs" c="var(--fl-color-text-muted)">
               {environmentLabel}
             </Text>
             <Text fw={600}>{environment.name.trim() || t("ui.env.none")}</Text>
@@ -54,23 +54,13 @@ export function EnvironmentRow({
             onUpdate(environment.id, { name: event.target.value })
           }
         />
-        <TextInput
-          label={t("wf.settings.targetUrl")}
-          placeholder={t("wf.settings.targetUrl")}
-          value={environment.siteUrl ?? ""}
-          onChange={(event) =>
-            onUpdate(environment.id, { siteUrl: event.target.value })
-          }
-        />
         <label>
           {t("wf.settings.initialPrompt")}
           <MarkdownEditor
             ariaLabel={t("wf.settings.initialPrompt")}
             minRows={4}
-            value={environment.initialPrompt}
-            onChange={(initialPrompt) =>
-              onUpdate(environment.id, { initialPrompt })
-            }
+            value={environment.prompt}
+            onChange={(prompt) => onUpdate(environment.id, { prompt })}
           />
         </label>
       </Stack>

@@ -1,0 +1,49 @@
+.systems-overview-stats strong {
+  font-size: 1.75rem;
+  letter-spacing: -0.04em;
+}
+.system-overview-card:focus-within {
+  border-color: var(--fl-color-action-primary-default);
+}
+.system-overview-card-heading {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+.system-overview-metrics {
+  display: grid;
+  gap: 0.625rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0.25rem 0 0.5rem;
+}
+.system-overview-metrics div {
+  background: rgba(148, 163, 184, 0.08);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
+  border-radius: 0.75rem;
+  padding: 0.625rem;
+}
+.system-overview-metrics dt {
+  color: var(--fl-color-text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.system-overview-metrics dd {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin: 0.125rem 0 0;
+}
+@media (max-width: 47.5rem) {
+  .systems-overview-hero,
+  .systems-overview-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .systems-overview-actions,
+  .systems-overview-actions button,
+  .systems-overview-actions .settings-link,
+  .system-overview-card-actions,
+  .system-overview-card-actions .new-flow-link,
+  .system-overview-card-actions .settings-link {
+    width: 100%;
+  }
+}

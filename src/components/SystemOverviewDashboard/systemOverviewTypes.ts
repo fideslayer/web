@@ -3,4 +3,6 @@ export interface SystemOverviewCard {
   flowCount: number;
   id: string;
   name: string;
+  reportCount: number;
+  runCount: number;
 }

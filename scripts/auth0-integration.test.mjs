@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { test } from "vitest";
 import { fileURLToPath } from "node:url";
+import { test } from "vitest";
 
 const appRoot = fileURLToPath(new URL("..", import.meta.url));
 
 async function source(path) {
+  // All paths are fixed repository-local fixtures.
+  // eslint-disable-next-line security/detect-non-literal-fs-filename
   return readFile(new URL(path, `file://${appRoot}/`), "utf8");
 }
 
@@ -17,7 +19,7 @@ test("Auth0 config is driven by Vite env and includes audience", async () => {
   assert.match(config, /VITE_AUTH0_AUDIENCE/);
   assert.match(config, /authorizationParams/);
   assert.match(config, /audience/);
-  assert.match(config, /connection:\s*["']email["']/);
+  assert.doesNotMatch(config, /connection:/);
   assert.match(config, /\/auth\/callback/);
   assert.match(config, /auth0Config: Auth0RuntimeConfig \| null/);
   assert.match(config, /VITE_DEV_AUTH_BYPASS/);
@@ -47,14 +49,14 @@ test("system member management uses the global Auth0 session", async () => {
 });
 
 test("app shell uses provider-hosted passwordless email login", async () => {
-  const app = await source("src/App.tsx");
-  const authenticatedApp = await source("src/auth/AuthenticatedApp.tsx");
+  const app = await source("src/auth/AuthenticatedRoot.tsx");
+  const authenticatedApp = await source("src/auth/AuthenticatedRoute.tsx");
   const authRedirect = await source("src/auth/auth-redirect.ts");
   const authScreen = await source("src/auth/AuthScreen.tsx");
   const universalSignIn = await source("src/auth/UniversalEmailSignIn.tsx");
 
   assert.doesNotMatch(app, /skipRedirectCallback/);
-  assert.match(app, /onRedirectCallback=\{restoreAuthRedirectPath\}/);
+  assert.match(app, /onRedirectCallback = restoreAuthRedirectPath/);
   assert.match(authRedirect, /returnTo\?\.startsWith\(["']\/["']\)/);
   assert.match(authRedirect, /!returnTo\.startsWith\(["']\/\/["']\)/);
   assert.match(authRedirect, /location\.replace\(safeReturnTo\)/);
@@ -70,8 +72,13 @@ test("app shell uses provider-hosted passwordless email login", async () => {
 });
 
 test("Auth0 owns the persisted browser session and token refresh", async () => {
-  const app = await source("src/App.tsx");
-  const authenticatedApp = await source("src/auth/AuthenticatedApp.tsx");
+  const app = await source("src/auth/AuthenticatedRoot.tsx");
+  const authenticatedRoute = await source("src/auth/AuthenticatedRoute.tsx");
+  const authenticatedSessionProviders = await source(
+    "src/auth/AuthenticatedSessionProviders.tsx",
+  );
+  const authenticatedApp = `${authenticatedRoute}\n${authenticatedSessionProviders}`;
+  const applicationLayout = await source("src/next/ApplicationLayout.tsx");
   const refreshingToken = await source(
     "src/auth/use-refreshing-access-token.ts",
   );
@@ -79,12 +86,14 @@ test("Auth0 owns the persisted browser session and token refresh", async () => {
 
   assert.match(app, /cacheLocation="localstorage"/);
   assert.match(app, /useRefreshTokens/);
-  assert.ok(
-    authenticatedApp.indexOf("<RouterProvider") > -1,
+  assert.match(
+    applicationLayout,
+    /<AuthenticatedRoute allowDevAuthBypass>[\s\S]*<\/AuthenticatedRoute>/,
     "product routes must remain reachable when the optional agent token is unavailable",
   );
   assert.doesNotMatch(authenticatedApp, /if \(!agentToken\)/);
-  assert.doesNotMatch(authenticatedApp, /tokenError/);
+  assert.match(authenticatedApp, /error: agentTokenError/);
+  assert.match(authenticatedApp, /tokenError=\{agentTokenError\}/);
   assert.match(refreshingToken, /getAccessTokenSilently/);
   assert.match(refreshingToken, /setTimeout/);
   assert.match(refreshingToken, /refreshIntervalMs/);
@@ -95,21 +104,58 @@ test("Auth0 owns the persisted browser session and token refresh", async () => {
     /const token = await getAccessTokenSilently\(\s*accessTokenOptions\(auth0Config\?\.audience\),\s*\)/,
     "authenticated routes must acquire an API-audience token before becoming ready",
   );
-  assert.ok(
-    apiTokenProvider.indexOf("const token = await getAccessTokenSilently") <
-      apiTokenProvider.indexOf("isReady: Boolean(token)"),
-    "API readiness must follow successful API token acquisition",
+  assert.match(
+    apiTokenProvider,
+    /authTokenAcquisitionSucceeded\(\)/,
+    "API readiness must be recorded in Redux after successful API token acquisition",
+  );
+  assert.match(
+    apiTokenProvider,
+    /authTokenAcquisitionFailed\(/,
+    "API token failures must be recorded in Redux for recovery",
   );
 });
 
 test("explicit dev preview mode can render the product without Auth0 config", async () => {
-  const app = await source("src/App.tsx");
+  const authenticatedRoute = await source("src/auth/AuthenticatedRoute.tsx");
+  const applicationLayout = await source("src/next/ApplicationLayout.tsx");
   const config = await source("src/auth/authConfig.ts");
-  const envTypes = await source("src/vite-env.d.ts");
+  const environmentTypes = await source("src/vite-env.d.ts");
 
   assert.match(config, /VITE_DEV_AUTH_BYPASS/);
   assert.match(config, /devAuthBypassEnabled/);
-  assert.match(envTypes, /VITE_DEV_AUTH_BYPASS/);
-  assert.match(app, /devAuthBypassEnabled/);
-  assert.match(app, /<RouterProvider router=\{router\}/);
+  assert.match(environmentTypes, /VITE_DEV_AUTH_BYPASS/);
+  assert.match(authenticatedRoute, /devAuthBypassEnabled/);
+  assert.match(applicationLayout, /<AuthenticatedRoute allowDevAuthBypass>/);
+});
+
+test("the assistant token requests both read and write scopes", async () => {
+  const authenticatedRoute = await source("src/auth/AuthenticatedRoute.tsx");
+  const assistantAccessToken = await source(
+    "src/auth/use-assistant-access-token.ts",
+  );
+  const assistantAuthorization = await source(
+    "src/auth/use-assistant-authorization.ts",
+  );
+  const config = await source("src/auth/authConfig.ts");
+
+  assert.match(
+    config,
+    /assistantAuthorizationScope = ["']fideslayer:read fideslayer:write["']/,
+  );
+  assert.match(
+    authenticatedRoute,
+    /useAssistantAccessToken\(\s*isAuthenticated,\s*getAccessTokenSilently,\s*auth0Config\?\.agentMcpAudience,/,
+    "the initial and refreshed assistant token call must go through the shared read+write scope hook",
+  );
+  assert.match(
+    assistantAccessToken,
+    /useRefreshingAccessToken\(\s*enabled,\s*getAccessTokenSilently,\s*audience,\s*assistantAuthorizationScope,/,
+    "the assistant token hook must request the shared read+write scope",
+  );
+  assert.match(
+    assistantAuthorization,
+    /scope: `\$\{auth0AuthorizationScope\} \$\{assistantAuthorizationScope\}`/,
+    "the Auth0 consent/reconnect redirect must request the shared read+write scope",
+  );
 });

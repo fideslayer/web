@@ -1,30 +1,52 @@
-import { useEffect, useState } from "react";
-import type { FormEvent } from "react";
+import { Alert, Select, Stack, Text } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
-import { useCreateFlowMutation } from "../../app/queries/flowsAndRuns";
+import type { FormEvent } from "react";
+import { useEffect, useState } from "react";
 import type { Flow } from "../../api";
+import {
+  useCreateFlowMutation,
+  useSystemReportsQuery,
+} from "../../app/queries/flowsAndRuns";
+import { flowInstructionErrorMessage } from "./flow-instructions-error";
 import { useTranslation } from "../../i18n";
 import type { SystemRecord } from "../../systems";
 import { FidesButton } from "../FidesButton/FidesButton";
-import { MarkdownEditor } from "../MarkdownEditor/MarkdownEditor";
+import { FlowReportSelector } from "../FlowReportSelector/FlowReportSelector";
+import { FlowInstructionsField } from "./FlowInstructionsField";
+import {
+  FLOW_INSTRUCTIONS_MAX_ROWS,
+  measureFlowInstructions,
+  prepareFlowInstructionsLayout,
+} from "./flow-instructions-budget";
+import { useFlowReportSelection } from "./use-flow-report-selection";
+import { useSystemFlowReferenceNames } from "./useSystemFlowReferenceNames";
 
 type FlowFormProperties = {
   onCreated: (flow: Flow) => Promise<void> | void;
   selectedSystemId?: string | null;
+  selectedReportId?: string;
   systemRecords: SystemRecord[];
 };
 
 export function FlowForm({
   onCreated,
   selectedSystemId,
+  selectedReportId,
   systemRecords,
 }: FlowFormProperties) {
   const { t } = useTranslation();
   const createFlowMutation = useCreateFlowMutation();
   const [systemId, setSystemId] = useState("");
-  const [skill, setSkill] = useState("");
+  const [instructions, setInstructions] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const flowReferenceNames = useSystemFlowReferenceNames(systemId);
+  const systemReportsQuery = useSystemReportsQuery(systemId);
+  const { reportIds, setReportIds } = useFlowReportSelection(
+    systemId,
+    systemReportsQuery.data,
+    selectedReportId,
+  );
 
   useEffect(() => {
     setSystemId((current) => {
@@ -32,8 +54,9 @@ export function FlowForm({
       if (
         selectedSystemId &&
         systemRecords.some((system) => system.id === selectedSystemId)
-      )
+      ) {
         return selectedSystemId;
+      }
       return systemRecords[0]?.id ?? "";
     });
   }, [selectedSystemId, systemRecords]);
@@ -43,16 +66,23 @@ export function FlowForm({
     setBusy(true);
     setError(null);
     try {
+      await prepareFlowInstructionsLayout();
+      if (measureFlowInstructions(instructions) > FLOW_INSTRUCTIONS_MAX_ROWS) {
+        setError(t("ui.flow.budgetError"));
+        return;
+      }
       const flow = await createFlowMutation.mutateAsync({
         system_id: systemId,
-        name: nameFromPrompt(skill),
-        skill,
+        name: nameFromPrompt(instructions),
+        instructions,
+        report_ids: reportIds,
       });
-      setSkill("");
+      setInstructions("");
+      setReportIds([]);
       notifications.show({ color: "teal", message: t("ui.flow.created") });
       await onCreated(flow);
     } catch (error_) {
-      setError(error_ instanceof Error ? error_.message : String(error_));
+      setError(flowInstructionErrorMessage(error_, t));
     } finally {
       setBusy(false);
     }
@@ -60,45 +90,57 @@ export function FlowForm({
 
   return (
     <form onSubmit={(event) => void submit(event)}>
-      <h2>{t("ui.flow.new")}</h2>
-      <label htmlFor="flow-prompt">{t("ui.flow.skill")}</label>
-      <MarkdownEditor
-        ariaLabel={t("ui.flow.skill")}
-        id="flow-prompt"
-        minRows={6}
-        placeholder={t("ui.flow.skillPlaceholder")}
-        required
-        value={skill}
-        onChange={setSkill}
-      />
-      <label htmlFor="flow-system">{t("ui.systemsOverview.system")}</label>
-      <select
-        id="flow-system"
-        required
-        value={systemId}
-        onChange={(event) => setSystemId(event.target.value)}
-      >
-        {systemRecords.map((system) => (
-          <option key={system.id} value={system.id}>
-            {system.name}
-          </option>
-        ))}
-      </select>
-      {systemRecords.length === 0 ? (
-        <p className="muted">{t("ui.systemsOverview.emptyDescription")}</p>
-      ) : null}
-      {error ? (
-        <div className="error" role="alert">
-          {error}
-        </div>
-      ) : null}
-      <FidesButton
-        disabled={busy || systemRecords.length === 0}
-        loading={busy}
-        type="submit"
-      >
-        {busy ? t("ui.flow.creating") : t("ui.flow.create")}
-      </FidesButton>
+      <Stack>
+        <Text fw={600} size="lg">
+          {t("ui.flow.new")}
+        </Text>
+        <FlowInstructionsField
+          id="flow-prompt"
+          flowReferenceNames={flowReferenceNames}
+          error={error === t("ui.flow.budgetError") ? error : null}
+          value={instructions}
+          onChange={(value) => {
+            setInstructions(value);
+            setError(null);
+          }}
+        />
+        <Select
+          data={systemRecords.map((system) => ({
+            value: system.id,
+            label: system.name,
+          }))}
+          id="flow-system"
+          label={t("ui.systemsOverview.system")}
+          required
+          value={systemId}
+          onChange={(value) => setSystemId(value ?? "")}
+        />
+        <FlowReportSelector
+          isLoading={systemReportsQuery.isPending}
+          isUnavailable={systemReportsQuery.isError}
+          reportIds={reportIds}
+          reports={systemReportsQuery.data ?? []}
+          onRetry={() => void systemReportsQuery.refetch()}
+          onChange={setReportIds}
+        />
+        {systemRecords.length === 0 ? (
+          <Text className="muted">
+            {t("ui.systemsOverview.emptyDescription")}
+          </Text>
+        ) : null}
+        {error ? (
+          <Alert color="red" role="alert">
+            {error}
+          </Alert>
+        ) : null}
+        <FidesButton
+          disabled={busy || systemRecords.length === 0}
+          loading={busy}
+          type="submit"
+        >
+          {busy ? t("ui.flow.creating") : t("ui.flow.create")}
+        </FidesButton>
+      </Stack>
     </form>
   );
 }

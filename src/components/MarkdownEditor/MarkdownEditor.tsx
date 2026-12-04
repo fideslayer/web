@@ -2,16 +2,22 @@ import { EditorContent, useEditor } from "@tiptap/react";
 import Placeholder from "@tiptap/extension-placeholder";
 import { Markdown } from "@tiptap/markdown";
 import StarterKit from "@tiptap/starter-kit";
-import { Bold, Code2, Heading2, Italic, List, ListOrdered } from "lucide-react";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import {
+  matchingFlowReferences,
+  replaceTrailingFlowReference,
+  trailingFlowReferenceQuery,
+} from "./flow-reference-autocomplete";
 import { normalizeMarkdown } from "./markdown-content";
 import "./markdown-editor.css";
-import { MarkdownEditorToolbarButton } from "./MarkdownEditorToolbarButton";
+import { FlowReferenceSuggestions } from "./FlowReferenceSuggestions";
+import { MarkdownEditorToolbar } from "./MarkdownEditorToolbar";
 
 type MarkdownEditorRows = 2 | 3 | 4 | 5 | 6;
 
 interface MarkdownEditorProps {
   ariaLabel: string;
+  flowReferenceNames?: readonly string[];
   id?: string;
   minRows?: MarkdownEditorRows;
   onChange: (value: string) => void;
@@ -22,6 +28,7 @@ interface MarkdownEditorProps {
 
 export function MarkdownEditor({
   ariaLabel,
+  flowReferenceNames = [],
   id,
   minRows = 3,
   onChange,
@@ -29,6 +36,11 @@ export function MarkdownEditor({
   required = false,
   value,
 }: MarkdownEditorProps) {
+  const [referenceQuery, setReferenceQuery] = useState<string | null>(null);
+  const suggestions =
+    referenceQuery === null
+      ? []
+      : matchingFlowReferences(flowReferenceNames, referenceQuery);
   const editor = useEditor({
     content: value,
     contentType: "markdown",
@@ -43,9 +55,15 @@ export function MarkdownEditor({
     extensions: [StarterKit, Placeholder.configure({ placeholder }), Markdown],
     immediatelyRender: false,
     onUpdate: ({ editor: updatedEditor }) => {
-      onChange(normalizeMarkdown(updatedEditor.getMarkdown()));
+      const nextValue = normalizeMarkdown(updatedEditor.getMarkdown());
+      setReferenceQuery(trailingFlowReferenceQuery(nextValue));
+      onChange(nextValue);
     },
   });
+
+  useEffect(() => {
+    setReferenceQuery(trailingFlowReferenceQuery(value));
+  }, [value]);
 
   useEffect(() => {
     if (
@@ -66,53 +84,26 @@ export function MarkdownEditor({
       data-min-rows={minRows}
       data-testid="markdown-editor"
     >
-      <div className="markdown-editor-toolbar" aria-label={ariaLabel}>
-        <MarkdownEditorToolbarButton
-          active={editor?.isActive("bold") ?? false}
-          label="Bold"
-          onClick={() => editor?.chain().focus().toggleBold().run()}
-        >
-          <Bold aria-hidden size={16} />
-        </MarkdownEditorToolbarButton>
-        <MarkdownEditorToolbarButton
-          active={editor?.isActive("italic") ?? false}
-          label="Italic"
-          onClick={() => editor?.chain().focus().toggleItalic().run()}
-        >
-          <Italic aria-hidden size={16} />
-        </MarkdownEditorToolbarButton>
-        <MarkdownEditorToolbarButton
-          active={editor?.isActive("heading", { level: 2 }) ?? false}
-          label="Heading"
-          onClick={() =>
-            editor?.chain().focus().toggleHeading({ level: 2 }).run()
-          }
-        >
-          <Heading2 aria-hidden size={16} />
-        </MarkdownEditorToolbarButton>
-        <MarkdownEditorToolbarButton
-          active={editor?.isActive("bulletList") ?? false}
-          label="Bulleted list"
-          onClick={() => editor?.chain().focus().toggleBulletList().run()}
-        >
-          <List aria-hidden size={16} />
-        </MarkdownEditorToolbarButton>
-        <MarkdownEditorToolbarButton
-          active={editor?.isActive("orderedList") ?? false}
-          label="Numbered list"
-          onClick={() => editor?.chain().focus().toggleOrderedList().run()}
-        >
-          <ListOrdered aria-hidden size={16} />
-        </MarkdownEditorToolbarButton>
-        <MarkdownEditorToolbarButton
-          active={editor?.isActive("codeBlock") ?? false}
-          label="Code block"
-          onClick={() => editor?.chain().focus().toggleCodeBlock().run()}
-        >
-          <Code2 aria-hidden size={16} />
-        </MarkdownEditorToolbarButton>
-      </div>
+      <MarkdownEditorToolbar ariaLabel={ariaLabel} editor={editor} />
       <EditorContent editor={editor} id={id} />
+      <FlowReferenceSuggestions
+        ariaLabel={ariaLabel}
+        names={suggestions}
+        onSelect={(name) => {
+          if (!editor) return;
+          const nextValue = replaceTrailingFlowReference(
+            normalizeMarkdown(editor.getMarkdown()),
+            name,
+          );
+          editor.commands.setContent(nextValue, {
+            contentType: "markdown",
+            emitUpdate: false,
+          });
+          onChange(nextValue);
+          setReferenceQuery(null);
+          editor.commands.focus();
+        }}
+      />
       {required ? (
         <input
           aria-hidden="true"

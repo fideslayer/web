@@ -1,11 +1,13 @@
-import type { Flow, Validation, WorkspaceReport } from "../../api";
+// screenshot-policy: nonvisual-query-rewire (Registry report type only)
+import type { Flow, Run, SystemReport } from "../../api";
 import type { RunSetupState } from "./runSetup";
 
 export interface RunSetupPageProps {
   activeStepIndex?: number;
   existingFlows?: Flow[];
-  existingReports?: WorkspaceReport[];
+  existingReports?: SystemReport[];
+  initialFlowIds?: string[];
   initialReportIds?: string[];
   initialState?: RunSetupState;
-  onStarted: (validation: Validation) => Promise<void> | void;
+  onStarted: (runs: Run[]) => Promise<void> | void;
 }

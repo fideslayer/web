@@ -1,4 +1,7 @@
-// cspell:disable
+import { RUN_HISTORY_TRANSLATIONS } from "./run-history.translation";
+import { RUN_DELETE_CONFIRMATION_TRANSLATIONS } from "./run-delete-confirmation.translation";
+import { SYSTEM_RUN_HISTORY_RESOURCE_STATE_TRANSLATIONS } from "./system-run-history-resource-state.translation";
+import { SYSTEM_RUNS_RESOURCE_STATE_TRANSLATIONS } from "./system-runs-resource-state.translation";
 
 export const RUNS_TRANSLATIONS = {
   en: {
@@ -9,6 +12,31 @@ export const RUNS_TRANSLATIONS = {
     "ui.runs.agent": "agent {score}",
     "ui.runs.archived": "archived",
     "ui.runs.flows": "Flows",
+    "ui.runs.viewFlow": "View Flow: {name}",
+    "ui.runs.delete": "Delete run",
+    ...RUN_DELETE_CONFIRMATION_TRANSLATIONS.en,
+    "ui.runs.executeLocal": "Run with my local agent",
+    "ui.runs.executeRemote": "Run remotely",
+    "ui.system.runsEyebrow": "System activity",
+    "ui.system.runsTitle": "System Runs",
+    "ui.system.runsDescription":
+      "Start, review, and monitor Runs for this System.",
+    ...SYSTEM_RUNS_RESOURCE_STATE_TRANSLATIONS.en,
+    "ui.system.runHistory": "Run history",
+    "ui.system.runHistoryDescription":
+      "Browse every Run for this System with filters and sorting.",
+    "ui.system.backToRuns": "Back to System Runs",
+    "ui.system.filterRuns": "Search Run ID or Flow",
+    "ui.system.filterFlow": "Flow",
+    "ui.system.filterStatus": "Status",
+    "ui.system.sortRuns": "Sort by",
+    "ui.system.allFlows": "All Flows",
+    "ui.system.allStatuses": "All statuses",
+    "ui.system.newestFirst": "Newest first",
+    "ui.system.oldestFirst": "Oldest first",
+    "ui.system.noRuns": "No Runs match these filters.",
+    ...SYSTEM_RUN_HISTORY_RESOURCE_STATE_TRANSLATIONS.en,
+    ...RUN_HISTORY_TRANSLATIONS.en,
   },
   hi: {
     "ui.runs.title": "चलता है",
@@ -18,6 +46,31 @@ export const RUNS_TRANSLATIONS = {
     "ui.runs.agent": "एजेंट {score}",
     "ui.runs.archived": "संग्रहीत",
     "ui.runs.flows": "प्रवाह",
+    "ui.runs.viewFlow": "फ़्लो देखें: {name}",
+    "ui.runs.delete": "रन हटाएं",
+    ...RUN_DELETE_CONFIRMATION_TRANSLATIONS.hi,
+    "ui.runs.executeLocal": "मेरे स्थानीय एजेंट के साथ चलाएं",
+    "ui.runs.executeRemote": "दूरस्थ रूप से चलाएं",
+    "ui.system.runsEyebrow": "सिस्टम गतिविधि",
+    "ui.system.runsTitle": "सिस्टम रन",
+    "ui.system.runsDescription":
+      "इस सिस्टम के रन शुरू करें, समीक्षा करें और मॉनिटर करें।",
+    ...SYSTEM_RUNS_RESOURCE_STATE_TRANSLATIONS.hi,
+    "ui.system.runHistory": "रन इतिहास",
+    "ui.system.runHistoryDescription":
+      "फ़िल्टर और सॉर्टिंग के साथ इस सिस्टम के सभी रन देखें।",
+    "ui.system.backToRuns": "सिस्टम रन पर वापस जाएँ",
+    "ui.system.filterRuns": "रन आईडी या फ़्लो खोजें",
+    "ui.system.filterFlow": "फ़्लो",
+    "ui.system.filterStatus": "स्थिति",
+    "ui.system.sortRuns": "इसके अनुसार सॉर्ट करें",
+    "ui.system.allFlows": "सभी फ़्लो",
+    "ui.system.allStatuses": "सभी स्थितियाँ",
+    "ui.system.newestFirst": "नवीनतम पहले",
+    "ui.system.oldestFirst": "सबसे पुराना पहले",
+    "ui.system.noRuns": "इन फ़िल्टरों से कोई रन मेल नहीं खाता।",
+    ...SYSTEM_RUN_HISTORY_RESOURCE_STATE_TRANSLATIONS.hi,
+    ...RUN_HISTORY_TRANSLATIONS.hi,
   },
   es: {
     "ui.runs.title": "Ejecuciones",
@@ -27,6 +80,31 @@ export const RUNS_TRANSLATIONS = {
     "ui.runs.agent": "agente {score}",
     "ui.runs.archived": "archivada",
     "ui.runs.flows": "Flujos",
+    "ui.runs.viewFlow": "Ver flujo: {name}",
+    "ui.runs.delete": "Eliminar ejecución",
+    ...RUN_DELETE_CONFIRMATION_TRANSLATIONS.es,
+    "ui.runs.executeLocal": "Ejecutar con mi agente local",
+    "ui.runs.executeRemote": "Ejecutar de forma remota",
+    "ui.system.runsEyebrow": "Actividad del sistema",
+    "ui.system.runsTitle": "Ejecuciones del sistema",
+    "ui.system.runsDescription":
+      "Inicia, revisa y supervisa las ejecuciones de este sistema.",
+    ...SYSTEM_RUNS_RESOURCE_STATE_TRANSLATIONS.es,
+    "ui.system.runHistory": "Historial de ejecuciones",
+    "ui.system.runHistoryDescription":
+      "Consulta todas las ejecuciones de este sistema con filtros y ordenación.",
+    "ui.system.backToRuns": "Volver a ejecuciones del sistema",
+    "ui.system.filterRuns": "Buscar ID de ejecución o flujo",
+    "ui.system.filterFlow": "Flujo",
+    "ui.system.filterStatus": "Estado",
+    "ui.system.sortRuns": "Ordenar por",
+    "ui.system.allFlows": "Todos los flujos",
+    "ui.system.allStatuses": "Todos los estados",
+    "ui.system.newestFirst": "Más reciente primero",
+    "ui.system.oldestFirst": "Más antiguo primero",
+    "ui.system.noRuns": "Ninguna ejecución coincide con estos filtros.",
+    ...SYSTEM_RUN_HISTORY_RESOURCE_STATE_TRANSLATIONS.es,
+    ...RUN_HISTORY_TRANSLATIONS.es,
   },
   he: {
     "ui.runs.title": "הרצות",
@@ -36,7 +114,31 @@ export const RUNS_TRANSLATIONS = {
     "ui.runs.agent": "סוכן {score}",
     "ui.runs.archived": "בארכיון",
     "ui.runs.flows": "זרימות",
+    "ui.runs.viewFlow": "הצגת זרימה: {name}",
+    "ui.runs.delete": "מחיקת הרצה",
+    ...RUN_DELETE_CONFIRMATION_TRANSLATIONS.he,
+    "ui.runs.executeLocal": "הפעל עם הסוכן המקומי שלי",
+    "ui.runs.executeRemote": "הפעלה מרחוק",
+    "ui.system.runsEyebrow": "פעילות מערכת",
+    "ui.system.runsTitle": "הרצות מערכת",
+    "ui.system.runsDescription":
+      "אפשר להתחיל, לבדוק ולעקוב אחר הרצות של מערכת זו.",
+    ...SYSTEM_RUNS_RESOURCE_STATE_TRANSLATIONS.he,
+    "ui.system.runHistory": "היסטוריית הרצות",
+    "ui.system.runHistoryDescription":
+      "אפשר לעיין בכל ההרצות של מערכת זו עם סינון ומיון.",
+    "ui.system.backToRuns": "חזרה להרצות המערכת",
+    "ui.system.filterRuns": "חיפוש מזהה הרצה או זרימה",
+    "ui.system.filterFlow": "זרימה",
+    "ui.system.filterStatus": "סטטוס",
+    "ui.system.sortRuns": "מיון לפי",
+    "ui.system.allFlows": "כל הזרימות",
+    "ui.system.allStatuses": "כל הסטטוסים",
+    "ui.system.newestFirst": "החדש ביותר ראשון",
+    "ui.system.oldestFirst": "הישן ביותר ראשון",
+    "ui.system.noRuns": "אין הרצות התואמות את המסננים האלה.",
+    ...SYSTEM_RUN_HISTORY_RESOURCE_STATE_TRANSLATIONS.he,
+    ...RUN_HISTORY_TRANSLATIONS.he,
   },
 } as const;
-
 export type RunsTranslationKey = keyof typeof RUNS_TRANSLATIONS.en;

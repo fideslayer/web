@@ -34,7 +34,7 @@ export function ReleaseReviewSummary({
         </p>
         <h2>{reportState}</h2>
         <div
-          aria-label={`Confidence ${confidence}%`}
+          aria-label={`${t("ui.report.confidence")} ${confidence}%`}
           aria-valuemax={100}
           aria-valuemin={0}
           aria-valuenow={confidence}

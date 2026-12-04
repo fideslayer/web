@@ -55,7 +55,7 @@ export function coverageCounts(rows: ChangeCoverageRow[]) {
 }
 
 function deriveChangeCoverageState(flow: Flow, run: Run | null): CoverageState {
-  if (!flow.skill.trim()) return "blocked";
+  if (!flow.instructions.trim()) return "blocked";
   if (!run) return "needs_run";
   if (run.status === "initializing" || run.status === "running")
     return "running";
@@ -95,7 +95,8 @@ function coverageReason(
   run: Run | null,
   state: CoverageState,
 ): TranslationMessage {
-  if (!flow.skill.trim()) return { key: "ui.coverage.reasonMissingGoal" };
+  if (!flow.instructions.trim())
+    return { key: "ui.coverage.reasonMissingGoal" };
   if (!run) return { key: "ui.coverage.reasonNoRun" };
   if (state === "running") return { key: "ui.coverage.reasonRunning" };
   if (state === "accepted")

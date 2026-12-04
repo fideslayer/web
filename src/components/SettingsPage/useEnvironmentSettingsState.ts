@@ -62,7 +62,7 @@ export function useEnvironmentSettingsState({
     [state],
   );
   const completeCount = state.environments.filter(
-    (item) => item.name.trim() && item.initialPrompt.trim(),
+    (item) => item.name.trim() && item.prompt.trim(),
   ).length;
   const persistence = useEnvironmentSettingsPersistence(
     state,
@@ -71,14 +71,10 @@ export function useEnvironmentSettingsState({
     setError,
   );
   const createEnvironment = () => {
-    const { initialPrompt, name, siteUrl, systemId, systemName } = createDraft;
-    if (
-      ![systemId, systemName, name, siteUrl, initialPrompt].every((value) =>
-        value.trim(),
-      )
-    ) {
+    const { name, prompt, systemId, systemName } = createDraft;
+    if (![systemId, systemName, name, prompt].every((value) => value.trim())) {
       return setCreateError(
-        "Environment name, target URL, and initial prompt are required before adding an environment.",
+        "Environment name and target prompt are required before adding an environment.",
       );
     }
     if (
@@ -86,8 +82,7 @@ export function useEnvironmentSettingsState({
         systemId.trim(),
         systemName.trim(),
         name.trim(),
-        siteUrl.trim(),
-        initialPrompt.trim(),
+        prompt.trim(),
         setCreateError,
       )
     ) {
@@ -105,6 +100,9 @@ export function useEnvironmentSettingsState({
     createModalOpen,
     error,
     loading: loadOnMount && systemsQuery.environmentsQuery.isLoading,
+    resourceUnavailable: loadOnMount && systemsQuery.environmentsQuery.isError,
+    retryResource: () => void systemsQuery.environmentsQuery.refetch(),
+    retryingResource: systemsQuery.environmentsQuery.isFetching,
     saved,
     selected,
     state,

@@ -1,24 +1,36 @@
 import { EnvironmentSaveBar } from "./environmentSettingsView";
+import { EnvironmentManagementEditor } from "./EnvironmentManagementEditor";
 import { EnvironmentEditor } from "./environmentSettingsEditor";
 import { EnvironmentSummary } from "./environmentSettingsSummary";
 import { EnvironmentRunImpact } from "./environmentRunImpact";
 import { EnvironmentCreateModal } from "./EnvironmentCreateModal";
+import { EnvironmentSettingsResourceState } from "./EnvironmentSettingsResourceState";
 
 import "./system-settings.css";
+import { environmentSettingsResourceState } from "./environment-settings-resource-state";
 import { useEnvironmentSettingsState } from "./useEnvironmentSettingsState";
 import type { EnvironmentSettingsProps } from "./useEnvironmentSettingsState";
 
 export function EnvironmentSettings({
   flowCreationPath,
+  managementOnly = false,
   systemId,
   systemName,
   ...props
 }: EnvironmentSettingsProps & {
   flowCreationPath?: string;
+  managementOnly?: boolean;
   systemId?: string;
   systemName?: string;
 } = {}) {
+  const Editor = managementOnly
+    ? EnvironmentManagementEditor
+    : EnvironmentEditor;
   const settings = useEnvironmentSettingsState(props);
+  const resourceState = environmentSettingsResourceState(
+    settings.loading,
+    settings.resourceUnavailable,
+  );
   const scopedEnvironments = systemId
     ? settings.state.environments.filter(
         (environment) => environment.systemId === systemId,
@@ -29,8 +41,7 @@ export function EnvironmentSettings({
       (environment) => environment.id === settings.selected?.id,
     ) ?? scopedEnvironments[0];
   const completeCount = scopedEnvironments.filter(
-    (environment) =>
-      environment.name.trim() && environment.initialPrompt.trim(),
+    (environment) => environment.name.trim() && environment.prompt.trim(),
   ).length;
   const {
     createDraft,
@@ -42,15 +53,33 @@ export function EnvironmentSettings({
     saving,
   } = settings;
 
+  if (resourceState !== "ready") {
+    return (
+      <EnvironmentSettingsResourceState
+        isRetrying={settings.retryingResource}
+        state={resourceState}
+        onRetry={settings.retryResource}
+      />
+    );
+  }
+
   return (
     <div className="environment-settings-shell">
-      <EnvironmentSummary
-        completeCount={completeCount}
-        environments={scopedEnvironments}
-        selected={selected}
-      />
-      <div className="environment-management-layout">
-        <EnvironmentEditor
+      {!managementOnly ? (
+        <EnvironmentSummary
+          completeCount={completeCount}
+          environments={scopedEnvironments}
+          selected={selected}
+        />
+      ) : null}
+      <div
+        className={
+          managementOnly
+            ? "environment-management-only"
+            : "environment-management-layout"
+        }
+      >
+        <Editor
           environments={scopedEnvironments}
           error={error}
           loading={loading}
@@ -62,14 +91,15 @@ export function EnvironmentSettings({
 
           onRemove={settings.remove}
           onSelect={settings.select}
-          onSystemPolicyChange={settings.updateSystemPolicy}
           onSystemRename={settings.renameSystem}
           onUpdate={settings.update}
         />
-        <EnvironmentRunImpact
-          flowCreationPath={flowCreationPath}
-          selected={selected}
-        />
+        {!managementOnly ? (
+          <EnvironmentRunImpact
+            flowCreationPath={flowCreationPath}
+            selected={selected}
+          />
+        ) : null}
       </div>
       {createModalOpen ? (
         <EnvironmentCreateModal
@@ -83,6 +113,7 @@ export function EnvironmentSettings({
       ) : null}
 
       <EnvironmentSaveBar
+        managementOnly={managementOnly}
         loading={loading}
         saved={saved}
         saving={saving}

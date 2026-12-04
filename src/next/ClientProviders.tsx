@@ -1,0 +1,41 @@
+import { Notifications } from "@mantine/notifications";
+import { QueryClientProvider } from "@tanstack/react-query";
+import { StrictMode, Suspense, lazy, useEffect, type ReactNode } from "react";
+import { Provider } from "react-redux";
+import { ErrorBoundary } from "../app/error-boundary";
+import { queryClient } from "../app/queryClient";
+import { store } from "../app/store";
+import { I18nProvider } from "../i18n";
+import { initializeBrowserTelemetry } from "../observability";
+import { initializeThemeMode } from "../theme";
+
+const LazyFidesThemeProvider = lazy(async () => {
+  const { FidesThemeProvider } = await import("../ui/FidesThemeProvider");
+  return { default: FidesThemeProvider };
+});
+
+export function ClientProviders({ children }: { children: ReactNode }) {
+  useEffect(() => {
+    initializeBrowserTelemetry();
+    initializeThemeMode();
+  }, []);
+
+  return (
+    <StrictMode>
+      <ErrorBoundary>
+        <Suspense fallback={null}>
+          <LazyFidesThemeProvider>
+            <Provider store={store}>
+              <QueryClientProvider client={queryClient}>
+                <I18nProvider>
+                  <Notifications />
+                  {children}
+                </I18nProvider>
+              </QueryClientProvider>
+            </Provider>
+          </LazyFidesThemeProvider>
+        </Suspense>
+      </ErrorBoundary>
+    </StrictMode>
+  );
+}

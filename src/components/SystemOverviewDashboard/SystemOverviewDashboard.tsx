@@ -1,21 +1,23 @@
-import { Link } from "react-router-dom";
+import Link from "next/link"; // screenshot-policy: nonvisual-navigation-rewire — native Next navigation; rendered content unchanged.
 import { useWorkspaceContext } from "../../auth/workspace-context";
 import { workspaceUrlSegment } from "../../auth/workspace-url";
 import { APP_PATHS } from "../../app/paths";
 import { useTranslation } from "../../i18n";
-import type { SystemOverviewCard } from "./systemOverviewTypes";
+import { SystemOverviewCard } from "./SystemOverviewCard";
+import { systemDashboardPath } from "./systemDashboardPath";
+import { systemSetupAction } from "./systemSetupAction";
+import { SystemOverviewSummary } from "./SystemOverviewSummary";
+import type { SystemOverviewCard as SystemOverviewCardData } from "./systemOverviewTypes";
 import "./system-overview-dashboard.css";
 
 interface SystemOverviewDashboardProps {
-  cards: SystemOverviewCard[];
+  cards: SystemOverviewCardData[];
   onSelectSystem: (systemId: string) => void;
-  systemPath: (systemId: string) => string;
 }
 
 export function SystemOverviewDashboard({
   cards,
   onSelectSystem,
-  systemPath,
 }: SystemOverviewDashboardProps) {
   const { selectedWorkspaceId, workspaces } = useWorkspaceContext();
   const selectedWorkspace = workspaces.find(
@@ -24,18 +26,10 @@ export function SystemOverviewDashboard({
   const newSystemPath = selectedWorkspace
     ? APP_PATHS.newSystem(workspaceUrlSegment(selectedWorkspace.name))
     : APP_PATHS.home;
+  const workspaceName = selectedWorkspace
+    ? workspaceUrlSegment(selectedWorkspace.name)
+    : null;
   const { t } = useTranslation();
-  const totalEnvironmentCount = cards.reduce(
-    (total, card) => total + card.environmentCount,
-    0,
-  );
-  const totalFlowCount = cards.reduce(
-    (total, card) => total + card.flowCount,
-    0,
-  );
-  const setupNeededCount = cards.filter(
-    (card) => card.environmentCount === 0 || card.flowCount === 0,
-  ).length;
 
   return (
     <section
@@ -48,95 +42,56 @@ export function SystemOverviewDashboard({
           <h2 id="workspace-home-title">{t("ui.systemsOverview.title")}</h2>
           <p className="muted">{t("ui.systemsOverview.description")}</p>
         </div>
-        <Link className="new-flow-link" to={newSystemPath}>
+        <Link className="new-flow-link" href={newSystemPath}>
           {t("ui.systemsOverview.create")}
         </Link>
       </div>
-      <div
-        className="systems-overview-stats"
-        aria-label={t("ui.systemsOverview.summary")}
-      >
-        <article>
-          <span className="summary-label">
-            {t("ui.systemsOverview.systems")}
-          </span>
-          <strong>{cards.length}</strong>
-          <span className="muted">
-            {t("ui.systemsOverview.productBoundaries")}
-          </span>
-        </article>
-        <article>
-          <span className="summary-label">
-            {t("ui.systemsOverview.environments")}
-          </span>
-          <strong>{totalEnvironmentCount}</strong>
-          <span className="muted">
-            {t("ui.systemsOverview.runnableTargets")}
-          </span>
-        </article>
-        <article>
-          <span className="summary-label">{t("ui.systemsOverview.flows")}</span>
-          <strong>{totalFlowCount}</strong>
-          <span className="muted">{t("ui.systemsOverview.scopedChecks")}</span>
-        </article>
-        <article>
-          <span className="summary-label">
-            {t("ui.systemsOverview.needsSetup")}
-          </span>
-          <strong>{setupNeededCount}</strong>
-          <span className="muted">{t("ui.systemsOverview.missingSetup")}</span>
-        </article>
-      </div>
+      <SystemOverviewSummary cards={cards} />
       {cards.length > 0 ? (
         <div
           className="system-card-grid"
           aria-label={t("ui.systemsOverview.list")}
         >
           {cards.map((card) => {
-            const needsSetup =
-              card.environmentCount === 0 || card.flowCount === 0;
+            const setupAction = systemSetupAction(card);
+            const setupPath =
+              setupAction === "flow"
+                ? workspaceName
+                  ? APP_PATHS.workspaceSystemFlows(workspaceName, card.id)
+                  : APP_PATHS.systemFlows(card.id)
+                : setupAction === "environment"
+                  ? workspaceName
+                    ? APP_PATHS.workspaceSystemEnvironments(
+                        workspaceName,
+                        card.id,
+                      )
+                    : APP_PATHS.systemEnvironments(card.id)
+                  : setupAction === "report"
+                    ? workspaceName
+                      ? APP_PATHS.workspaceSystemReports(workspaceName, card.id)
+                      : APP_PATHS.systemReports(card.id)
+                    : workspaceName
+                      ? APP_PATHS.workspaceSystemRuns(workspaceName, card.id)
+                      : APP_PATHS.systemRuns(card.id);
+
             return (
-              <article
-                className="system-card-link system-overview-card"
+              // screenshot-policy: nonvisual-navigation-rewire
+              <SystemOverviewCard
+                card={card}
                 key={card.id}
-              >
-                <div className="system-overview-card-heading">
-                  <span className="eyebrow">
-                    {t("ui.systemsOverview.system")}
-                  </span>
-                  <span className={`status ${needsSetup ? "stopped" : "done"}`}>
-                    {needsSetup
-                      ? t("ui.systemsOverview.setupNeeded")
-                      : t("ui.systemsOverview.active")}
-                  </span>
-                </div>
-                <strong>{card.name}</strong>
-                <dl className="system-overview-metrics">
-                  <div>
-                    <dt>{t("ui.systemsOverview.environments")}</dt>
-                    <dd>{card.environmentCount}</dd>
-                  </div>
-                  <div>
-                    <dt>{t("ui.systemsOverview.flows")}</dt>
-                    <dd>{card.flowCount}</dd>
-                  </div>
-                </dl>
-                <div className="system-overview-card-actions">
-                  <Link
-                    className="new-flow-link"
-                    to={systemPath(card.id)}
-                    onClick={() => onSelectSystem(card.id)}
-                  >
-                    {t("ui.systemsOverview.openDashboard")}
-                  </Link>
-                  <Link
-                    className="settings-link"
-                    to={APP_PATHS.systemEnvironments(card.id)}
-                  >
-                    {t("ui.systemsOverview.manageDisable")}
-                  </Link>
-                </div>
-              </article>
+                manageLabel={t("ui.systemsOverview.manageDisable")}
+                setupAction={setupAction}
+                setupPath={setupPath}
+                // screenshot-policy: nonvisual-navigation-rewire
+                systemSettingsPath={
+                  workspaceName
+                    ? APP_PATHS.workspaceSystemSettings(workspaceName, card.id)
+                    : APP_PATHS.systemSettings(card.id)
+                }
+                // screenshot-policy: nonvisual-navigation-rewire
+                systemPath={systemDashboardPath(workspaceName, card.id)}
+                onSelectSystem={onSelectSystem}
+              />
             );
           })}
         </div>

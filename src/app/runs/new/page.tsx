@@ -1,24 +1,46 @@
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { RunSetupPage } from "../../../components/RunSetupPage";
-import { APP_PATHS } from "../../paths";
-import { useFlowsQuery } from "../../queries/flowsAndRuns";
-import { useWorkspaceReportsQuery } from "../../queries/workspaceReports";
-import { DEFAULT_WORKSPACE_ID } from "../../../workspaceReports";
+import { useFlowsQuery, useReportsQuery } from "../../queries/flowsAndRuns";
 import { useTranslation } from "../../../i18n";
+import { systemFlowReturnPath } from "../../flow-navigation";
+
+import { runCreationHandoffPath } from "./run-creation-handoff";
+import { runSetupSelectionFromSearchParameters } from "./runSetupSelection";
+import {
+  runSetupResourceState,
+  unavailableRunSetupResources,
+} from "./run-setup-resource-state";
+import { RunSetupResourceState } from "./RunSetupResourceState";
+import { FlowCatalogReturnLink } from "./FlowCatalogReturnLink";
 
 export function NewRunPage() {
   const flowsQuery = useFlowsQuery();
-  const reportsQuery = useWorkspaceReportsQuery(DEFAULT_WORKSPACE_ID);
+  const reportsQuery = useReportsQuery();
   const flows = flowsQuery.data ?? [];
   const reports = reportsQuery.data ?? [];
+  const resourceState = runSetupResourceState({
+    flows: flowsQuery,
+    reports: reportsQuery,
+  });
+  const unavailableResources = unavailableRunSetupResources({
+    flows: flowsQuery,
+    reports: reportsQuery,
+  });
   const { t } = useTranslation();
-  const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
-  const reportId = searchParams.get("report");
-  const initialReportIds =
-    reportId && reports.some((report) => report.id === reportId)
-      ? [reportId]
-      : [];
+  const router = useRouter();
+  const { systemId: routeSystemId, workspaceName } =
+    useParams<Record<string, string>>() ?? {};
+  const searchParameters = new URLSearchParams(useSearchParams()?.toString());
+  const flowCatalogReturnPath = systemFlowReturnPath(
+    searchParameters.get("returnTo"),
+    "",
+  );
+  const selection = runSetupSelectionFromSearchParameters(
+    searchParameters,
+    flows,
+    reports,
+    routeSystemId ? decodeURIComponent(routeSystemId) : undefined,
+  );
 
   return (
     <section className="new-run-page">
@@ -26,13 +48,42 @@ export function NewRunPage() {
         <p className="eyebrow">{t("ui.newRun.eyebrow")}</p>
         <h2>{t("ui.newRun.title")}</h2>
         <p className="muted">{t("ui.newRun.description")}</p>
+        {flowCatalogReturnPath ? (
+          <FlowCatalogReturnLink href={flowCatalogReturnPath} />
+        ) : null}
       </div>
-      <RunSetupPage
-        existingFlows={flows}
-        existingReports={reports}
-        initialReportIds={initialReportIds}
-        onStarted={() => navigate(APP_PATHS.releaseReview)}
-      />
+      {resourceState !== "ready" ? (
+        <RunSetupResourceState
+          isRetrying={flowsQuery.isFetching || reportsQuery.isFetching}
+          onRetry={() => {
+            void Promise.all(
+              unavailableResources.map((resource) =>
+                resource === "flows"
+                  ? flowsQuery.refetch()
+                  : reportsQuery.refetch(),
+              ),
+            );
+          }}
+          state={resourceState}
+          unavailableResources={unavailableResources}
+        />
+      ) : (
+        <RunSetupPage
+          key={`${selection.systemId ?? ""}:${selection.flowIds.join(",")}:${selection.reportIds.join(",")}`}
+          existingFlows={selection.availableFlows}
+          existingReports={reports}
+          initialFlowIds={selection.flowIds}
+          initialReportIds={selection.reportIds}
+          onStarted={(runs) => {
+            void router.push(
+              runCreationHandoffPath(runs, {
+                systemId: selection.systemId,
+                workspaceName,
+              }),
+            );
+          }}
+        />
+      )}
     </section>
   );
 }

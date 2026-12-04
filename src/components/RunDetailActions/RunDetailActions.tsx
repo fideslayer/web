@@ -1,3 +1,5 @@
+import { Button, Group } from "@mantine/core";
+import { useState } from "react";
 import type { Run } from "../../api";
 import { useStopRunMutation } from "../../app/queries/runDetails";
 import { useTranslation } from "../../i18n";
@@ -48,20 +50,20 @@ export function HumanReview({
             minRows={2}
             onChange={setNote}
           />
-          <div className="actions">
-            <button className="pass" onClick={() => onDecide("pass")}>
+          <Group className="actions">
+            <Button color="green" onClick={() => onDecide("pass")}>
               {t("ui.review.accept")}
-            </button>
+            </Button>
             <HelpTooltip label={t("ui.review.accept")}>
               {t("ui.report.decisionReadyEvidence")}
             </HelpTooltip>
-            <button className="exception" onClick={() => onDecide("exception")}>
+            <Button color="orange" onClick={() => onDecide("exception")}>
               {t("ui.review.exception")}
-            </button>
+            </Button>
             <HelpTooltip label={t("ui.review.exception")}>
               {t("ui.report.requiredReviewNote")}
             </HelpTooltip>
-          </div>
+          </Group>
         </>
       )}
     </section>
@@ -76,24 +78,40 @@ export function StopRunButton({
   onChanged: () => void;
 }) {
   const { t } = useTranslation();
+  const [error, setError] = useState<string | null>(null);
   const stopRun = useStopRunMutation();
   if (run.status !== "running" && run.status !== "initializing") return null;
 
   const stop = async () => {
-    await stopRun.mutateAsync(run.id);
-    onChanged();
+    try {
+      setError(null);
+      await stopRun.mutateAsync(run.id);
+      onChanged();
+    } catch (error) {
+      setError(String(error));
+    }
   };
 
   return (
     <>
-      <button className="danger" onClick={() => void stop()}>
+      <Button
+        color="red"
+        disabled={stopRun.isPending}
+        loading={stopRun.isPending}
+        onClick={() => void stop()}
+      >
         {run.status === "initializing"
           ? t("ui.review.stopStartup")
           : t("ui.review.stopRun")}
-      </button>
+      </Button>
+      <StopRunFailure error={error} />
       <HelpTooltip label={t("ui.review.stopRun")}>
         {t("ui.report.manualActions")}
       </HelpTooltip>
     </>
   );
+}
+
+export function StopRunFailure({ error }: { error: string | null }) {
+  return error ? <p role="alert">{error}</p> : null;
 }

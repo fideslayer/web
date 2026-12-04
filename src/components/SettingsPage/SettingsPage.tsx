@@ -1,5 +1,6 @@
 import { useTranslation } from "../../i18n";
 import { WorkspaceLifecycleSection } from "./WorkspaceLifecycleSection";
+import { WorkspaceTransferSection } from "./WorkspaceTransferSection";
 import "./settings-page.css";
 
 export function SettingsPage() {
@@ -12,6 +13,7 @@ export function SettingsPage() {
         <h2 id="settings-title">{t("ui.settings.workspaceTitle")}</h2>
         <p className="muted">{t("ui.settings.workspaceDescription")}</p>
       </div>
+      <WorkspaceTransferSection />
       <WorkspaceLifecycleSection />
       <div className="settings-card settings-link-card">
         <div>

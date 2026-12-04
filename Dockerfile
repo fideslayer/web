@@ -1,9 +1,7 @@
-# Standalone client service image: static build served by nginx, proxying /api and /artifacts to
-# the API service. The runtime-agent-manager is intentionally not exposed through nginx.
-# Build context is the repository root.
+# Next.js production server. The browser receives only build-time public values;
+# private service credentials stay in this server process.
 FROM node:22 AS build
 WORKDIR /src
-# The bundled corepack has stale npm signing keys and cannot fetch pnpm.
 RUN npm install -g corepack@latest && corepack enable
 ENV CI=true
 ARG VITE_AUTH0_DOMAIN
@@ -11,9 +9,12 @@ ARG VITE_AUTH0_CLIENT_ID
 ARG VITE_AUTH0_AUDIENCE
 ARG VITE_AGENT_MCP_AUDIENCE
 ARG VITE_APP_VERSION=development
-# The public-environment schema rejects an empty value. Keep static-image builds
-# valid when no external collector endpoint is configured.
 ARG VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=/v1/traces
+# Next.js resolves rewrite destinations at build time, so upstream origins are
+# build arguments. Unset values keep next.config.mjs's local Compose defaults.
+ARG API_ORIGIN
+ARG AGENT_RUNTIME_ORIGIN
+ARG OTEL_COLLECTOR_ORIGIN
 ENV VITE_AUTH0_DOMAIN=${VITE_AUTH0_DOMAIN}
 ENV VITE_AUTH0_CLIENT_ID=${VITE_AUTH0_CLIENT_ID}
 ENV VITE_AUTH0_AUDIENCE=${VITE_AUTH0_AUDIENCE}
@@ -22,11 +23,17 @@ ENV VITE_APP_VERSION=${VITE_APP_VERSION}
 ENV VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=${VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT}
 COPY package.json pnpm-lock.yaml ./
 COPY . ./
-RUN pnpm install --frozen-lockfile && pnpm build
+RUN pnpm install --frozen-lockfile && pnpm build:next
 
-FROM nginx:1.27-alpine
-# The official entrypoint renders templates with the container environment,
-# keeping the Auth Service key out of the browser bundle.
-COPY nginx.conf.template /etc/nginx/templates/default.conf.template
-COPY --from=build /src/dist /usr/share/nginx/html
+FROM node:22-alpine
+ARG VITE_AUTH0_DOMAIN
+WORKDIR /app
+ENV NODE_ENV=production
+ENV HOSTNAME=0.0.0.0
+ENV MCP_AUTH0_DOMAIN=${VITE_AUTH0_DOMAIN}
+ENV PORT=80
+COPY --from=build /src/.next/standalone ./
+COPY --from=build /src/.next/static ./.next/static
+COPY --from=build /src/public ./public
 EXPOSE 80
+CMD ["node", "server.js"]
