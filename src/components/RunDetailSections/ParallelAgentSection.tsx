@@ -30,8 +30,8 @@ export function ParallelAgentSection({ evidence }: { evidence: Evidence }) {
   return (
     <section>
       <h2>
-        <HelpLabel help={t("ui.report.runContext")}>
-          {t("ui.report.runContext")}
+        <HelpLabel help={t("ui.run.help.parallelAgents")}>
+          {t("ui.run.parallelAgents")}
         </HelpLabel>
       </h2>
       <div className={`parallel-review ${parentReview.verdict}`}>

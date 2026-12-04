@@ -1,10 +1,4 @@
-import type { TranslationKey } from "../../i18n";
-
-export interface PluralForms {
-  one: TranslationKey;
-  other: TranslationKey;
-  two: TranslationKey;
-}
+import type { PluralForms } from "../../i18n/plurals";
 
 export const artifactCountForms: PluralForms = {
   one: "ui.release.artifactCount.one",
@@ -41,18 +35,6 @@ export const summaryLineForms: PluralForms = {
   other: "ui.release.summaryLine.other",
   two: "ui.release.summaryLine.two",
 };
-
-// Picks the plural form for the app locale, such as Hebrew "two" or Hindi "one".
-export function pluralKey(
-  locale: string,
-  count: number,
-  forms: PluralForms,
-): TranslationKey {
-  const category = new Intl.PluralRules(locale).select(count);
-  if (category === "one") return forms.one;
-  if (category === "two") return forms.two;
-  return forms.other;
-}
 
 export const missingRequiredForms: PluralForms = {
   one: "ui.capture.missingRequired.one",

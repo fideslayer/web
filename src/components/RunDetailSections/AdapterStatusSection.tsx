@@ -22,38 +22,37 @@ export function AdapterStatusSection({
   return (
     <section>
       <h2>
-        <HelpLabel help={t("ui.report.evidenceDetails")}>
-          {t("ui.report.evidenceDetails")}
+        <HelpLabel help={t("ui.run.help.adapterStatus")}>
+          {t("ui.run.adapterStatus")}
         </HelpLabel>
       </h2>
       <div className={`adapter-status ${status.adapter_status}`}>
         <strong>{t(statusLabel[status.adapter_status])}</strong>
         <span>
           {status.job_status === "not_applicable"
-            ? t("ui.report.requiredEvidence")
-            : `${t("ui.report.runContext")} ${status.job_status.replaceAll("_", " ")}`}
+            ? t("ui.run.k8sUnavailable")
+            : `${t("ui.run.job")} ${status.job_status.replaceAll("_", " ")}`}
         </span>
         <small>
-          {t("ui.report.requiredEvidence")}{" "}
-          {status.artifact_status.replaceAll("_", " ")}
+          {t("ui.run.artifacts")} {status.artifact_status.replaceAll("_", " ")}
         </small>
       </div>
       <dl className="adapter-status-grid">
         {status.namespace && (
           <>
-            <dt>{t("ui.report.runContext")}</dt>
+            <dt>{t("ui.run.namespace")}</dt>
             <dd>{status.namespace}</dd>
           </>
         )}
         {status.job_name && (
           <>
-            <dt>{t("ui.report.runContext")}</dt>
+            <dt>{t("ui.run.job")}</dt>
             <dd>{status.job_name}</dd>
           </>
         )}
         {status.pod_status_summary && (
           <>
-            <dt>{t("ui.report.evidenceDetails")}</dt>
+            <dt>{t("ui.run.podStatus")}</dt>
             <dd>{status.pod_status_summary}</dd>
           </>
         )}
@@ -65,7 +64,7 @@ export function AdapterStatusSection({
         )}
         {status.message && (
           <>
-            <dt>{t("ui.report.why")}</dt>
+            <dt>{t("ui.run.message")}</dt>
             <dd>{status.message}</dd>
           </>
         )}

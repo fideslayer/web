@@ -1,6 +1,7 @@
 import { Button, Group, Loader, Stack, Text } from "@mantine/core";
 import Link from "next/link";
 import { useTranslation } from "../../../i18n";
+import { accessReadinessForms, pluralKey } from "../../../i18n/plurals";
 import { useSystemMembersQuery } from "../../queries/systemMembers";
 
 type SystemAccessReadinessCardProperties = {
@@ -12,7 +13,7 @@ export function SystemAccessReadinessCard({
   settingsPath,
   systemId,
 }: SystemAccessReadinessCardProperties) {
-  const { t } = useTranslation();
+  const { locale, t } = useTranslation();
   const membersQuery = useSystemMembersQuery(systemId);
   const memberCount = membersQuery.data?.length ?? 0;
 
@@ -40,7 +41,7 @@ export function SystemAccessReadinessCard({
         {!membersQuery.isPending && !membersQuery.isError ? (
           <Text size="sm">
             {memberCount > 0
-              ? t("ui.system.accessReadinessCount", {
+              ? t(pluralKey(locale, memberCount, accessReadinessForms), {
                   count: String(memberCount),
                 })
               : t("ui.system.accessEmpty")}

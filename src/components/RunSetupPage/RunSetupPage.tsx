@@ -105,7 +105,10 @@ export function RunSetupPage({
       >
         <div className="wizard-header">
           <p className="eyebrow">
-            {t("wf.setup.summary")} {activeStep + 1} / {steps.length}
+            {t("ui.setup.stepOf", {
+              step: String(activeStep + 1),
+              total: String(steps.length),
+            })}
           </p>
           <h2 id="setup-step-title">{t(step.title)}</h2>
           <p>{t(step.description)}</p>

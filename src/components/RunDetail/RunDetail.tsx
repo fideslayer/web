@@ -80,7 +80,7 @@ export function RunDetail({
         <span className={`status big ${run.status}`}>{t(runStatusKeys[run.status])}</span>
         {run.confidence != null && (
           <span className="confidence">
-            <HelpLabel help={t("ui.report.confidence")}>{t("ui.report.confidence")}</HelpLabel>{" "}
+            <HelpLabel help={t("ui.report.help.confidence")}>{t("ui.report.confidence")}</HelpLabel>{" "}
             <strong>{run.confidence.toLocaleString(locale, { maximumFractionDigits: 2, minimumFractionDigits: 2 })}</strong>
           </span>
         )}
@@ -101,7 +101,7 @@ export function RunDetail({
           onError={(error) => setError(String(error))}
           runId={run.id}
         />
-        <HelpTooltip label={t("ui.report.manualActions")}>{t("ui.report.manualActions")}</HelpTooltip>
+        <HelpTooltip label={t("ui.report.manualActions")}>{t("ui.run.help.manualActions")}</HelpTooltip>
       </header>
       {run.archived_at && (
         <p className="archived-note">
@@ -109,7 +109,7 @@ export function RunDetail({
         </p>
       )}
       {run.status === "initializing" && (
-        <p className="fideslayer-hint">{t("ui.report.runContext")}</p>
+        <p className="fideslayer-hint">{t("ui.run.preparing")}</p>
       )}
       <RunProgressCard evidence={evidence} />
       <ReportSurface

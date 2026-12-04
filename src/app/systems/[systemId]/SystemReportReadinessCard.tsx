@@ -1,6 +1,7 @@
 import { Button, Group, Loader, Stack, Text } from "@mantine/core";
 import Link from "next/link";
 import { useTranslation } from "../../../i18n";
+import { pluralKey, reportsReadinessForms } from "../../../i18n/plurals";
 import { APP_PATHS } from "../../paths";
 import { useSystemReportsQuery } from "../../queries/flowsAndRuns";
 import {
@@ -21,7 +22,7 @@ export function SystemReportReadinessCard({
   workspaceId,
   workspaceName,
 }: SystemReportReadinessCardProperties) {
-  const { t } = useTranslation();
+  const { locale, t } = useTranslation();
   const reportsQuery = useSystemReportsQuery(systemId);
   const reportsPath = workspaceId
     ? workspaceIdSystemPath(workspaceId, systemId, "reports")
@@ -56,7 +57,7 @@ export function SystemReportReadinessCard({
           <Stack gap={4}>
             <Text size="sm">
               {reportCount > 0
-                ? t("ui.system.reportsReadinessCount", {
+                ? t(pluralKey(locale, reportCount, reportsReadinessForms), {
                     count: String(reportCount),
                   })
                 : t("ui.system.reportsReadinessNone")}

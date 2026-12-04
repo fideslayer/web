@@ -47,7 +47,7 @@ export function SystemCard({
       <div className="system-card-header">
         <div>
           <span className="summary-label">
-            <HelpLabel help={t("ui.report.runContext")}>
+            <HelpLabel help={t("ui.system.help.system")}>
               {t("wf.setup.system")}
             </HelpLabel>
           </span>

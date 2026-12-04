@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import type { Flow } from "../../../../apiTypes";
 import { useTranslation } from "../../../../i18n";
+import { pluralKey, reportFlowUsageForms } from "../../../../i18n/plurals";
 import { systemFlowPath } from "../../../flow-navigation";
 
 import { flowsUsingReport } from "./reportFlowUsage";
@@ -26,7 +27,7 @@ export function SystemReportFlowUsage({
   returnTo,
   workspaceName,
 }: SystemReportFlowUsageProperties) {
-  const { t } = useTranslation();
+  const { locale, t } = useTranslation();
 
   if (isLoading)
     return <Text c="dimmed">{t("ui.system.reportFlowUsageLoading")}</Text>;
@@ -49,7 +50,7 @@ export function SystemReportFlowUsage({
   return (
     <Stack gap={4}>
       <Text fw={500} size="sm">
-        {t("ui.system.reportFlowUsage", {
+        {t(pluralKey(locale, usingFlows.length, reportFlowUsageForms), {
           count: String(usingFlows.length),
         })}
       </Text>

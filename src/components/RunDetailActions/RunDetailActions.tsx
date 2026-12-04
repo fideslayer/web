@@ -106,7 +106,7 @@ export function StopRunButton({
       </Button>
       <StopRunFailure error={error} />
       <HelpTooltip label={t("ui.review.stopRun")}>
-        {t("ui.report.manualActions")}
+        {t("ui.run.help.stopRun")}
       </HelpTooltip>
     </>
   );

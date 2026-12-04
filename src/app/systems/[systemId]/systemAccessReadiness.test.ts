@@ -13,7 +13,7 @@ describe("System access readiness", () => {
     expect(page).toContain("settingsPath={settingsPath}");
     expect(readinessCard).toContain("useSystemMembersQuery(systemId)");
     expect(readinessCard).toContain("membersQuery.refetch()");
-    expect(readinessCard).toContain('t("ui.system.accessReadinessCount"');
+    expect(readinessCard).toContain("accessReadinessForms");
     expect(readinessCard).toContain('t("ui.system.accessEmpty")');
   });
 });

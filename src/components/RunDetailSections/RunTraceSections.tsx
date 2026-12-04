@@ -7,15 +7,15 @@ export function TraceStatusSection({ trace }: { trace: Evidence["trace"] }) {
   return (
     <section>
       <h2>
-        <HelpLabel help={t("ui.report.evidenceDetails")}>
-          {t("ui.report.evidenceDetails")}
+        <HelpLabel help={t("ui.run.help.traceStatus")}>
+          {t("ui.run.traceStatus")}
         </HelpLabel>
       </h2>
       <p className="report">
-        {t("ui.report.runContext")}: {trace.trace_status}
+        {t("ui.run.localTrace")}: {trace.trace_status}
         {trace.trace_status_reason ? `\n${trace.trace_status_reason}` : ""}
         {"\n"}
-        {t("ui.report.evidenceDetails")}: {trace.remote_trace_export_status}
+        {t("ui.run.remoteExport")}: {trace.remote_trace_export_status}
         {trace.remote_trace_export_status_reason
           ? `\n${trace.remote_trace_export_status_reason}`
           : ""}

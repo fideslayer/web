@@ -52,7 +52,7 @@ test("disables archiving until the archive request completes", async () => {
   vi.stubGlobal("fetch", fetchAction);
   renderArchiveRunButton(changed);
 
-  const archive = page.getByRole("button", { name: "Manual run actions" });
+  const archive = page.getByRole("button", { name: "Archive run" });
   await archive.click();
   expect(fetchAction).toHaveBeenCalledExactlyOnceWith(
     "/api/v1/runs/run-ready/archive",
@@ -76,8 +76,8 @@ test("disables unarchiving until the unarchive request completes", async () => {
   vi.stubGlobal("fetch", fetchAction);
   renderArchiveRunButton(changed, true);
 
-  const unarchive = page.getByRole("button", { name: "Manual run actions" });
-  await expect.element(unarchive).toHaveTextContent("Re-run manually");
+  const unarchive = page.getByRole("button", { name: "Unarchive run" });
+  await expect.element(unarchive).toHaveTextContent("Unarchive run");
   await unarchive.click();
   expect(fetchAction).toHaveBeenCalledExactlyOnceWith(
     "/api/v1/runs/run-ready/unarchive",
@@ -100,7 +100,7 @@ test("reports archive request failures through the supplied error boundary", asy
   );
   renderArchiveRunButton(vi.fn(), false, error);
 
-  await page.getByRole("button", { name: "Manual run actions" }).click();
+  await page.getByRole("button", { name: "Archive run" }).click();
 
   await vi.waitFor(() => {
     expect(error).toHaveBeenCalledExactlyOnceWith(
@@ -117,7 +117,7 @@ test("reports unarchive request failures through the supplied error boundary", a
   );
   renderArchiveRunButton(vi.fn(), true, error);
 
-  await page.getByRole("button", { name: "Manual run actions" }).click();
+  await page.getByRole("button", { name: "Unarchive run" }).click();
 
   await vi.waitFor(() => {
     expect(error).toHaveBeenCalledExactlyOnceWith(

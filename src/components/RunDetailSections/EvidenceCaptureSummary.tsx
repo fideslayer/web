@@ -1,10 +1,10 @@
 import type { Evidence } from "../../api";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 import { useTranslation } from "../../i18n";
+import { pluralKey } from "../../i18n/plurals";
 import {
   missingOptionalForms,
   missingRequiredForms,
-  pluralKey,
 } from "../ReleaseReview/release-review-plurals";
 
 export function EvidenceCaptureSummary({
@@ -26,7 +26,7 @@ export function EvidenceCaptureSummary({
     <section>
       <h2>
         <HelpLabel help={t("ui.report.help.evidenceCapture")}>
-          {t("ui.report.evidenceDetails")}
+          {t("ui.run.evidenceCapture")}
         </HelpLabel>
       </h2>
       <p

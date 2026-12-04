@@ -6,10 +6,10 @@ export function ConfidenceContextPanel() {
   return (
     <aside
       className="confidence-speedometer-context"
-      aria-label={t("ui.report.confidence")}
+      aria-label={t("ui.speedometer.contextLabel")}
     >
       <section className="confidence-context-card">
-        <h3>{t("ui.report.confidence")}</h3>
+        <h3>{t("ui.speedometer.inputsTitle")}</h3>
         <ul className="confidence-signal-list">
           {confidenceSignals.map(([label, detail, badge, tone]) => (
             <li key={label}>
@@ -24,13 +24,13 @@ export function ConfidenceContextPanel() {
       </section>
 
       <section className="confidence-context-card">
-        <h3>{t("wf.setup.summary")}</h3>
-        <p>{t("ui.report.evidenceDetails")}</p>
+        <h3>{t("ui.speedometer.separatedTitle")}</h3>
+        <p>{t("ui.speedometer.separatedBody")}</p>
       </section>
 
       <section className="confidence-speedometer-callout">
         <div>
-          <strong>{t("ui.report.confidence")}</strong>
+          <strong>{t("ui.speedometer.calloutTitle")}</strong>
           <span>{t("ui.review.title")}</span>
         </div>
         <button type="button" className="secondary">

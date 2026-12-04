@@ -2,6 +2,8 @@ import Link from "next/link"; // screenshot-policy: nonvisual-navigation-rewire 
 import { APP_PATHS } from "../../app/paths";
 import { HelpLabel, HelpTooltip } from "../HelpTooltip/HelpTooltip";
 import { useTranslation } from "../../i18n";
+import { pluralKey } from "../../i18n/plurals";
+import { artifactCountForms } from "./release-review-plurals";
 import {
   type CoverageRow,
   outcomeKeys,
@@ -19,17 +21,17 @@ export function ReleaseCoverageList({
   questions,
   rows,
 }: ReleaseCoverageListProperties) {
-  const { t } = useTranslation();
+  const { locale, t } = useTranslation();
   return (
     <>
       <section className="flow-coverage-card">
         <div className="section-heading-row">
           <h2>
-            <HelpLabel help={t("ui.report.evidenceDetails")}>
+            <HelpLabel help={t("ui.release.help.flowCoverageList")}>
               {t("wf.setup.flows")}
             </HelpLabel>
           </h2>
-          <span>{t("ui.report.runContext")}</span>
+          <span>{t("ui.release.runSetProjection")}</span>
         </div>
         {rows.length === 0 ? (
           <p className="muted">{t("wf.detail.noChanges")}</p>
@@ -56,7 +58,9 @@ export function ReleaseCoverageList({
                 )}
             </span>
             <span>
-              {row.artifacts} {t("ui.report.requiredEvidence")}
+              {t(pluralKey(locale, row.artifacts, artifactCountForms), {
+                count: String(row.artifacts),
+              })}
             </span>
             <span>{t(row.nextStep)}</span>
           </Link>
@@ -65,12 +69,12 @@ export function ReleaseCoverageList({
       <aside className="release-side-rail">
         <section>
           <h2>
-            <HelpLabel help={t("ui.report.why")}>
+            <HelpLabel help={t("ui.release.help.openQuestions")}>
               {t("wf.setup.report")}
             </HelpLabel>
           </h2>
           {questions.length === 0 ? (
-            <p className="muted">{t("ui.report.headlineIncomplete")}</p>
+            <p className="muted">{t("ui.release.noQuestions")}</p>
           ) : null}
           {questions.map((question) => (
             <article className="question-card" key={question.id}>
@@ -86,13 +90,13 @@ export function ReleaseCoverageList({
               </p>
               <button type="button">{t(question.action)}</button>
               <HelpTooltip label={t(question.action)}>
-                {t("ui.report.why")}
+                {t("ui.release.help.questionAction")}
               </HelpTooltip>
               <button className="secondary" type="button">
                 {t("ui.review.note")}
               </button>
               <HelpTooltip label={t("ui.review.note")}>
-                {t("ui.report.evidenceDetails")}
+                {t("ui.release.help.reportNote")}
               </HelpTooltip>
             </article>
           ))}

@@ -14,20 +14,18 @@ export function ReleaseSynthesisCard({ synthesis }: ReleaseSynthesisCardProps) {
     <section className="agent-synthesis-card">
       <div className="section-heading-row synthesis-heading">
         <h2>
-          <HelpLabel help={t("ui.report.confidence")}>
-            {t("ui.report.confidence")}
+          <HelpLabel help={t("ui.release.help.agentSynthesis")}>
+            {t("ui.release.agentSynthesis")}
           </HelpLabel>
         </h2>
         <span>{t("ui.report.finished")}</span>
       </div>
-      <p className="eyebrow">
-        {t("ui.report.runReport")} · {t("ui.report.requiredEvidence")}
-      </p>
+      <p className="eyebrow">{t("ui.release.synthesisIntro")}</p>
       <p>{synthesis?.summary ?? t("ui.report.confidenceLoading")}</p>
       {synthesis ? (
         <SynthesisList
-          help={t("ui.report.why")}
-          title={t("ui.report.why")}
+          help={t("ui.release.help.conclusions")}
+          title={t("ui.release.conclusions")}
           items={synthesis.conclusions}
         />
       ) : null}
@@ -40,8 +38,8 @@ export function ReleaseSynthesisCard({ synthesis }: ReleaseSynthesisCardProps) {
       ) : null}
       {synthesis ? (
         <SynthesisList
-          help={t("ui.report.headlineIncomplete")}
-          title={t("ui.report.headlineIncomplete")}
+          help={t("ui.release.help.gaps")}
+          title={t("ui.release.gaps")}
           items={synthesis.gaps}
         />
       ) : null}
@@ -50,8 +48,8 @@ export function ReleaseSynthesisCard({ synthesis }: ReleaseSynthesisCardProps) {
       ) : null}
       {synthesis ? (
         <SynthesisList
-          help={t("ui.report.why")}
-          title={t("ui.report.why")}
+          help={t("ui.release.help.synthesisOpenQuestions")}
+          title={t("ui.release.openQuestions")}
           items={synthesis.open_questions}
         />
       ) : null}
@@ -75,7 +73,7 @@ function SynthesisList({
         <HelpLabel help={help}>{title}</HelpLabel>
       </strong>
       {items.length === 0 ? (
-        <p className="muted">{t("ui.report.headlineIncomplete")}</p>
+        <p className="muted">{t("ui.release.noneCalledOut")}</p>
       ) : null}
       <ul>
         {items.map((item) => (
@@ -91,12 +89,12 @@ function EvidenceRequirementsMatrix({ rows }: { rows: EvidenceMatrix }) {
   return (
     <div className="evidence-requirements-matrix">
       <strong>
-        <HelpLabel help={t("ui.report.requiredEvidence")}>
-          {t("ui.report.requiredEvidence")}
+        <HelpLabel help={t("ui.release.help.evidenceMatrix")}>
+          {t("ui.release.evidenceRequirementsMatrix")}
         </HelpLabel>
       </strong>
       {rows.length === 0 ? (
-        <p className="muted">{t("ui.report.headlineIncomplete")}</p>
+        <p className="muted">{t("ui.release.noEvidenceRequirements")}</p>
       ) : null}
       {rows.map((row) => (
         <div
@@ -107,7 +105,7 @@ function EvidenceRequirementsMatrix({ rows }: { rows: EvidenceMatrix }) {
           <span>
             {row.status === "satisfied"
               ? t("ui.coverage.reasonReady")
-              : t("ui.report.requiredEvidence")}
+              : t("ui.release.missingEvidence")}
           </span>
           <small>
             {row.evidence_refs.length

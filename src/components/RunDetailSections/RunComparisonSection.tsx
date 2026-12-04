@@ -21,13 +21,12 @@ export function RunComparisonSection({
   const { t } = useTranslation();
   return (
     <section>
-      <h2>{t("ui.report.runContext")}</h2>
+      <h2>{t("ui.run.comparison")}</h2>
       <div className={`comparison-card ${comparison.verdict}`}>
         <strong>{comparison.verdict.replaceAll("_", " ")}</strong>
         <span>{comparison.comparison_status.replaceAll("_", " ")}</span>
         <span>
-          {t("ui.report.manualActions")}:{" "}
-          {t(actionLabel[comparison.recommended_action])}
+          {t("ui.run.action")}: {t(actionLabel[comparison.recommended_action])}
         </span>
         {comparison.reason && (
           <small>{comparison.reason.replaceAll("_", " ")}</small>
@@ -55,9 +54,9 @@ function ComparisonSummaries({
         summary={comparison.current_run}
       />
       {baseline ? (
-        <ComparisonSummary label={t("ui.report.finished")} summary={baseline} />
+        <ComparisonSummary label={t("ui.run.baseline")} summary={baseline} />
       ) : (
-        <p className="muted">{t("ui.report.headlineIncomplete")}</p>
+        <p className="muted">{t("ui.run.noBaseline")}</p>
       )}
     </div>
   );
@@ -92,7 +91,7 @@ function MeaningfulChanges({
   changes: Evidence["comparison"]["meaningful_changes"];
 }) {
   const { t } = useTranslation();
-  const missingValue = t("ui.report.headlineIncomplete");
+  const missingValue = t("ui.run.notAvailable");
   if (changes.length === 0)
     return <p className="muted">{t("ui.report.change")}</p>;
 

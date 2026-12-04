@@ -16,13 +16,13 @@ export function AgentReportReviewSummary({
     >
       <strong>{t("wf.setup.ready")}</strong>
       <span>
-        {summary.answered}/{summary.total} {t("wf.setup.summary")}
+        {summary.answered}/{summary.total} {t("ui.run.answered")}
       </span>
       <span>
-        {summary.evidenceBacked} {t("ui.report.evidenceDetails")}
+        {summary.evidenceBacked} {t("ui.run.evidenceBacked")}
       </span>
       <span>
-        {summary.withConfidence} {t("ui.report.confidence")}
+        {summary.withConfidence} {t("ui.run.withConfidence")}
       </span>
       {missing > 0 ? (
         <small>

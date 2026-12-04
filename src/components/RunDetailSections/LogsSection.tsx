@@ -17,11 +17,11 @@ export function LogsSection({
     return (
       <section>
         <h2>
-          <HelpLabel help={t("ui.report.evidenceDetails")}>
-            {t("ui.report.evidenceDetails")}
+          <HelpLabel help={t("ui.run.help.kubernetesLogs")}>
+            {t("ui.run.kubernetesLogs")}
           </HelpLabel>
         </h2>
-        <p className="muted-copy">{t("ui.report.manualActions")}</p>
+        <p className="muted-copy">{t("ui.run.kubernetesLogsHidden")}</p>
       </section>
     );
   }
@@ -29,8 +29,10 @@ export function LogsSection({
   return (
     <section>
       <h2>
-        <HelpLabel help={t("ui.report.evidenceDetails")}>
-          {t("ui.report.evidenceDetails")}
+        <HelpLabel help={t("ui.run.help.logs")}>
+          {isKubernetesRuntime
+            ? t("ui.run.kubernetesLogsDev")
+            : t("ui.run.logs")}
         </HelpLabel>
       </h2>
       <p className="report">{logs.join("\n")}</p>

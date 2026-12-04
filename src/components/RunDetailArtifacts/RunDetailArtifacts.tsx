@@ -1,13 +1,15 @@
 import type { Evidence } from "../../api";
 import { useTranslation } from "../../i18n";
+import { pluralKey, reviewArtifactsReadyForms } from "../../i18n/plurals";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 import {
   artifactHref,
   artifactKey,
   playwrightViewerHref,
   reviewArtifactCards,
-  type ReviewArtifactCard,
 } from "./artifactReviewCards";
+import { ArtifactCards } from "./ArtifactReviewCards";
+import { DebugManifest } from "./RunArtifactDebugFiles";
 import { artifactStatusLabel } from "./artifactStatusLabel";
 import "./run-detail-artifacts.css";
 
@@ -53,8 +55,8 @@ export function RunArtifacts({
   return (
     <section>
       <h2>
-        <HelpLabel help={t("ui.report.evidenceDetails")}>
-          {t("ui.report.evidenceDetails")}
+        <HelpLabel help={t("ui.run.help.reviewEvidence")}>
+          {t("ui.run.reviewEvidence")}
         </HelpLabel>
       </h2>
       <ArtifactSummary
@@ -80,61 +82,18 @@ function ArtifactSummary({
   readyCount: number;
   total: number;
 }) {
-  const { t } = useTranslation();
+  const { locale, t } = useTranslation();
   return (
     <div className={`artifact-review-summary ${artifactStatus}`}>
       <strong>
-        <HelpLabel help={t("ui.report.requiredEvidence")}>
+        <HelpLabel help={t("ui.run.help.artifactStatus")}>
           {artifactStatusLabel(artifactStatus, t)}
         </HelpLabel>
       </strong>
       <span>
-        {String(readyCount)}/{String(total)} {t("ui.report.requiredEvidence")}
+        {String(readyCount)}/{String(total)}{" "}
+        {t(pluralKey(locale, total, reviewArtifactsReadyForms))}
       </span>
-    </div>
-  );
-}
-
-function ArtifactCards({ cards }: { cards: ReviewArtifactCard[] }) {
-  if (cards.length === 0) return null;
-
-  return (
-    <ul className="artifact-review-grid">
-      {cards.map((card) => (
-        <li className={card.status} key={card.key}>
-          <div>
-            <strong>{card.label}</strong>
-            <span>
-              {card.requirement} · {card.status}
-            </span>
-            {card.reason ? <small>{card.reason}</small> : null}
-          </div>
-          {card.actions.length > 0 ? (
-            <ArtifactActions actions={card.actions} />
-          ) : null}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function ArtifactActions({
-  actions,
-}: {
-  actions: ReviewArtifactCard["actions"];
-}) {
-  return (
-    <div className="artifact-actions">
-      {actions.map((action) => (
-        <a
-          href={action.href}
-          key={action.label}
-          target="_blank"
-          rel="noreferrer"
-        >
-          {action.label}
-        </a>
-      ))}
     </div>
   );
 }
@@ -170,88 +129,6 @@ function ScreenshotLink({
       <img src={href} alt={artifact.name} />
       <span>{artifact.name}</span>
     </a>
-  );
-}
-
-function DebugManifest({
-  artifacts,
-  manifest,
-}: {
-  artifacts: RuntimeArtifact[];
-  manifest: Evidence["artifact_manifest"];
-}) {
-  const { t } = useTranslation();
-  if (artifacts.length === 0 && manifest.length === 0) return null;
-
-  return (
-    <details className="artifact-debug-details">
-      <summary>
-        <HelpLabel
-          label={t("ui.report.evidenceDetails")}
-          help={t("ui.report.evidenceDetails")}
-        >
-          {`${t("ui.report.evidenceDetails")} · ${String(manifest.length + artifacts.length)}`}
-        </HelpLabel>
-      </summary>
-      <RuntimeFiles artifacts={artifacts} />
-      <ManifestFiles manifest={manifest} />
-    </details>
-  );
-}
-
-function RuntimeFiles({ artifacts }: { artifacts: RuntimeArtifact[] }) {
-  if (artifacts.length === 0) return null;
-
-  return (
-    <ul className="files">
-      {artifacts.map((artifact, index) => (
-        <RuntimeFile
-          artifact={artifact}
-          index={index}
-          key={artifactKey(artifact, index)}
-        />
-      ))}
-    </ul>
-  );
-}
-
-function RuntimeFile({
-  artifact,
-}: {
-  artifact: RuntimeArtifact;
-  index: number;
-}) {
-  const label = `${artifact.name} (${artifact.kind})`;
-  return (
-    <li>
-      {artifact.url ? (
-        <a href={artifactHref(artifact.url)} target="_blank" rel="noreferrer">
-          {label}
-        </a>
-      ) : (
-        <span>{label}</span>
-      )}
-    </li>
-  );
-}
-
-function ManifestFiles({
-  manifest,
-}: {
-  manifest: Evidence["artifact_manifest"];
-}) {
-  if (manifest.length === 0) return null;
-
-  return (
-    <ul className="files artifact-manifest">
-      {manifest.map((item) => (
-        <li key={item.artifact_id}>
-          <span>{item.label}</span>
-          <span className={`status ${item.status}`}>{item.status}</span>
-          {item.object_key ? <code>{item.object_key}</code> : null}
-        </li>
-      ))}
-    </ul>
   );
 }
 

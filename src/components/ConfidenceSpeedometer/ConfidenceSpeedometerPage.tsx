@@ -13,7 +13,7 @@ export function ConfidenceSpeedometerPage() {
       <div className="confidence-speedometer-header">
         <div>
           <h2 id="confidence-speedometer-title">{t("ui.report.confidence")}</h2>
-          <p>{t("ui.report.confidence")}</p>
+          <p>{t("ui.speedometer.intro")}</p>
         </div>
         <span className="confidence-speedometer-lane">
           {t("wf.setup.ready")}
@@ -126,7 +126,7 @@ export function ConfidenceSpeedometerPage() {
 
           <div
             className="confidence-band-list"
-            aria-label={t("ui.report.confidence")}
+            aria-label={t("ui.speedometer.ranges")}
           >
             {confidenceBands.map(([range, label, detail, active]) => (
               <div

@@ -40,10 +40,12 @@ export function ReportAnswers({
             {entry.evidence.length > 0 && (
               <div
                 className="report-answer-evidence"
-                aria-label={t("ui.report.evidenceDetails")}
+                aria-label={t("ui.report.evidenceFor", { label: entry.label })}
               >
-                <HelpTooltip label={t("ui.report.evidenceDetails")}>
-                  {t("ui.report.evidenceDetails")}
+                <HelpTooltip
+                  label={t("ui.report.evidenceFor", { label: entry.label })}
+                >
+                  {t("ui.report.help.answerEvidence")}
                 </HelpTooltip>
                 {entry.evidence.map((reference) =>
                   reference.url ? (

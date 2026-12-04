@@ -13,21 +13,20 @@ export function ContainerSnapshot({
   return (
     <section>
       <h2>
-        <HelpLabel help={t("ui.report.evidenceDetails")}>
-          {t("ui.report.evidenceDetails")}
+        <HelpLabel help={t("ui.run.help.containerSnapshot")}>
+          {t("ui.run.containerSnapshot")}
         </HelpLabel>
       </h2>
       <p className="report">
-        {t("ui.report.runContext")}: {snapshot.name}
+        {t("ui.run.container")}: {snapshot.name}
         {"\n"}
-        {t("ui.report.evidenceDetails")}: {snapshot.image}
+        {t("ui.run.image")}: {snapshot.image}
         {"\n"}
-        {t("ui.report.confidence")}: {snapshot.status}
+        {t("ui.run.status")}: {snapshot.status}
         {"\n"}
-        {t("ui.report.why")}: {snapshot.command_line}
+        {t("ui.run.command")}: {snapshot.command_line}
         {"\n"}
-        {t("wf.detail.reason")}:{" "}
-        {snapshot.exit_code ?? t("ui.report.headlineIncomplete")}
+        {t("ui.run.exitCode")}: {snapshot.exit_code ?? t("ui.run.notAvailable")}
         {"\n"}
         {t("ui.report.started")}:{" "}
         {new Date(snapshot.started_at).toLocaleString(locale)}
@@ -52,17 +51,16 @@ export function LangSmithSection({
   return (
     <section>
       <h2>
-        <HelpLabel help={t("ui.report.evidenceDetails")}>
-          {t("ui.report.evidenceDetails")}
+        <HelpLabel help={t("ui.run.help.langsmith")}>
+          {t("ui.run.langsmith")}
         </HelpLabel>
       </h2>
       <p className="report">
-        {t("ui.report.evidenceDetails")}:{" "}
         {langsmith.enabled
-          ? t("ui.coverage.reasonReady")
-          : t("ui.report.headlineBlocked")}
+          ? t("ui.run.tracingEnabled")
+          : t("ui.run.tracingDisabled")}
         {"\n"}
-        {t("ui.report.runContext")}: {langsmith.project}
+        {t("ui.run.project")}: {langsmith.project}
         {langsmith.endpoint
           ? `\n${t("ui.report.endpoint")}: ${langsmith.endpoint}`
           : ""}
@@ -70,11 +68,11 @@ export function LangSmithSection({
           <>
             {"\n"}
             <a href={langsmithTraceHref} target="_blank" rel="noreferrer">
-              {t("ui.report.evidenceDetails")}
+              {t("ui.runLinks.langsmithTrace")}
             </a>
           </>
         ) : langsmith.url ? (
-          <>{`\n${t("ui.report.confidenceLoading")}`}</>
+          <>{`\n${t("ui.run.langsmithPendingHint")}`}</>
         ) : null}
       </p>
     </section>

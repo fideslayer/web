@@ -19,7 +19,12 @@ export function EvidenceGapCallout({ items }: { items: ReadinessEntry[] }) {
     <div className="evidence-gap-callout needs-evidence">
       <div>
         <strong>
-          {String(gaps.length)} {t("ui.report.requiredEvidence")}
+          {String(gaps.length)}{" "}
+          {t(
+            gaps.length === 1
+              ? "ui.report.evidenceGap"
+              : "ui.report.evidenceGaps",
+          )}
         </strong>
         <span>{readinessLabel(primaryGap, t)}</span>
       </div>
@@ -47,6 +52,7 @@ function evidenceGaps(items: ReadinessEntry[]) {
 function gapCopy(item: ReadinessEntry, t: (key: TranslationKey) => string) {
   const reason = readinessReason(item, t);
   if (reason) return reason;
-  if (item.status === "warning") return t("ui.report.requiredEvidence");
-  return t("ui.report.headlineIncomplete");
+  if (item.status === "warning") return t("ui.report.gapWarning");
+  if (item.status === "blocked") return t("ui.report.gapBlocked");
+  return t("ui.report.gapMissing");
 }

@@ -1,5 +1,6 @@
 import type { Flow, Run, Validation } from "../../api";
 import { useTranslation } from "../../i18n";
+import { pluralKey } from "../../i18n/plurals";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 import { ReleaseCoverageList } from "./ReleaseCoverageList";
 import { ReleaseRunProgress } from "./ReleaseRunProgress";
@@ -13,11 +14,7 @@ import {
   toCoverageRow,
   validationTitle,
 } from "./release-review-data";
-import {
-  flowCountForms,
-  pluralKey,
-  runCountForms,
-} from "./release-review-plurals";
+import { flowCountForms, runCountForms } from "./release-review-plurals";
 import { ReleaseReviewSummary } from "./ReleaseReviewSummary";
 import "./release-review.css";
 
@@ -76,10 +73,10 @@ function ReleaseHero({ reportState }: { reportState: ReportState }) {
   return (
     <header className="release-hero">
       <div>
-        <p className="eyebrow">{t("wf.setup.review")}</p>
+        <p className="eyebrow">{t("ui.release.validationReview")}</p>
         <h1>
-          <HelpLabel help={t("ui.report.evidenceDetails")}>
-            {t("wf.setup.report")}
+          <HelpLabel help={t("ui.release.help.validationReport")}>
+            {t("ui.release.validationReport")}
           </HelpLabel>
         </h1>
         <p className="muted">{t("wf.setup.reviewDescription")}</p>
@@ -100,8 +97,8 @@ function ReleaseCheckCard({ validation }: { validation: Validation | null }) {
   return (
     <section className="release-check-card">
       <p className="eyebrow">
-        <HelpLabel help={t("ui.report.runContext")}>
-          {t("wf.setup.review")}
+        <HelpLabel help={t("ui.release.help.validation")}>
+          {t("ui.release.validation")}
         </HelpLabel>
       </p>
       <strong>

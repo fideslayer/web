@@ -2,6 +2,7 @@ import { Button, Group, Loader, Stack, Text } from "@mantine/core";
 import Link from "next/link";
 import { APP_PATHS } from "../../paths";
 import { useTranslation } from "../../../i18n";
+import { pluralKey, runHistoryReadinessForms } from "../../../i18n/plurals";
 import { useFlowsQuery, useRunsQuery } from "../../queries/flowsAndRuns";
 import { workspaceIdSystemPath } from "../../workspace-id-system-path";
 import { systemRunHistoryCount } from "./systemRunHistoryReadiness";
@@ -17,7 +18,7 @@ export function SystemRunHistoryCard({
   workspaceId,
   workspaceName,
 }: SystemRunHistoryCardProps) {
-  const { t } = useTranslation();
+  const { locale, t } = useTranslation();
   const flowsQuery = useFlowsQuery();
   const runsQuery = useRunsQuery();
   const historyPath = workspaceId
@@ -62,7 +63,7 @@ export function SystemRunHistoryCard({
         {!isLoading && !isError ? (
           <Text size="sm">
             {historyCount > 0
-              ? t("ui.system.runHistoryReadinessCount", {
+              ? t(pluralKey(locale, historyCount, runHistoryReadinessForms), {
                   count: String(historyCount),
                 })
               : t("ui.system.runHistoryReadinessNone")}
