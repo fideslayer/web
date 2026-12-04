@@ -81,3 +81,9 @@ export const FlowchartContract: Story = {
     onStarted: () => undefined,
   },
 };
+
+export const Hebrew: Story = {
+  ...Default,
+  name: "Hebrew",
+  parameters: { locale: "he" },
+};
