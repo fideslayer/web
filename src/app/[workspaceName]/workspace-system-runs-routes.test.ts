@@ -1,20 +1,30 @@
-import { readFile } from "node:fs/promises";
+import { statSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 describe("workspace-name System Run routes", () => {
-  it("serves the complete System Run journey from named Workspace URLs", async () => {
-    const router = await readFile(
-      new URL("router.tsx", import.meta.url),
-      "utf8",
-    );
+  it("serves the complete System Run journey from named Workspace URLs", () => {
+    const root = new URL("../../../", import.meta.url);
+    const topFile = (path: string) => statSync(new URL(path, root));
 
-    expect(router).toContain('path: "systems/:systemId/runs"');
-    expect(router).toContain('path: "systems/:systemId/runs/history"');
-    expect(router).toContain('path: "systems/:systemId/runs/new"');
-    expect(router).toContain('path: "systems/:systemId/runs/:runId"');
-    expect(router).toContain("<SystemRunsPage />");
-    expect(router).toContain("<SystemRunHistoryPage />");
-    expect(router).toContain("<NewRunPage />");
-    expect(router).toContain("<RunDetailPage />");
+    expect(() =>
+      topFile(
+        "app/workspace/[workspaceName]/systems/[systemId]/runs/page.next.tsx",
+      ),
+    ).not.toThrow();
+    expect(() =>
+      topFile(
+        "app/workspace/[workspaceName]/systems/[systemId]/runs/history/page.next.tsx",
+      ),
+    ).not.toThrow();
+    expect(() =>
+      topFile(
+        "app/workspace/[workspaceName]/systems/[systemId]/runs/new/page.next.tsx",
+      ),
+    ).not.toThrow();
+    expect(() =>
+      topFile(
+        "app/workspace/[workspaceName]/systems/[systemId]/runs/[runId]/page.next.tsx",
+      ),
+    ).not.toThrow();
   });
 });

@@ -1,7 +1,7 @@
 import { APP_PATHS } from "./paths";
 
 const systemFlowsPathPattern =
-  /^\/(?:(?:workspace|workspaces)\/[^/?#]+\/)?systems\/[^/?#]+\/flows(?:\?[^#]*)?$/;
+  /^\/(?:(?:workspace|workspaces)\/[^/?#]+\/|[^/?#]+\/)?systems\/[^/?#]+\/flows(?:\?[^#]*)?$/;
 
 export function systemFlowPath(
   workspaceName: string | undefined,
@@ -28,6 +28,14 @@ export function workspaceSystemFlowPath(
   return returnTo
     ? `${flowPath}?returnTo=${encodeURIComponent(returnTo)}`
     : flowPath;
+}
+
+export function namedWorkspaceSystemFlowCreationPath(
+  workspaceName: string,
+  systemId: string,
+  reportId: string,
+): string {
+  return `/${encodeURIComponent(workspaceName)}/systems/${encodeURIComponent(systemId)}/flow/new?report=${encodeURIComponent(reportId)}`;
 }
 
 export function newSystemFlowPath(

@@ -1,6 +1,6 @@
 .release-review {
   display: grid;
-  gap: 1rem;
+  gap: var(--fl-layout-space-4);
 }
 .release-hero,
 .release-check-card,
@@ -8,24 +8,24 @@
 .flow-coverage-card,
 .agent-synthesis-card,
 .release-side-rail > section {
-  border: 1px solid var(--border);
-  border-radius: 24px;
-  background: var(--panel);
-  box-shadow: var(--shadow);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
+  border-radius: var(--fl-layout-radius-xl);
+  background: var(--fl-color-bg-subtle);
+  box-shadow: var(--fl-color-text-default);
 }
 .release-hero {
   align-items: center;
   display: flex;
   justify-content: space-between;
-  padding: 1.5rem;
+  padding: var(--fl-layout-space-6);
 }
 .release-check-card {
   display: grid;
-  gap: 0.35rem;
-  padding: 1rem 1.25rem;
+  gap: var(--fl-layout-space-0-35);
+  padding: var(--fl-layout-space-4) var(--fl-layout-space-5);
 }
 .release-check-card span {
-  color: var(--muted);
+  color: var(--fl-color-text-muted);
 }
 .release-hero h1,
 .decision-card h2,
@@ -34,10 +34,10 @@
   margin: 0;
 }
 .release-verdict {
-  border-radius: 999px;
-  font-weight: 800;
+  border-radius: 62.4375rem;
+  font-weight: var(--fl-typography-font-weight-heavy);
   letter-spacing: 0.08em;
-  padding: 0.75rem 1rem;
+  padding: var(--fl-layout-space-3) var(--fl-layout-space-4);
 }
 .release-verdict.report-ready,
 .coverage-status.pass {

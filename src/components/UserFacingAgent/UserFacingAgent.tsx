@@ -1,19 +1,21 @@
-import { CopilotChat } from "@copilotkit/react-core/v2";
+import { CopilotChatConfigurationProvider } from "@copilotkit/react-core/v2";
 import "@copilotkit/react-core/v2/styles.css";
 import { screenshotMode } from "../../env";
-import { AgentProductActionResults } from "./AgentProductActionResults";
 import { AgentScreenshotFixture } from "./AgentScreenshotFixture";
+import { UserFacingAgentConversation } from "./UserFacingAgentConversation";
 import { UserFacingAgentShell } from "./UserFacingAgentShell";
 
 export function UserFacingAgent() {
-  return (
-    <UserFacingAgentShell>
-      {!screenshotMode ? <AgentProductActionResults /> : null}
-      {screenshotMode ? (
+  if (screenshotMode) {
+    return (
+      <UserFacingAgentShell onNewThread={() => {}}>
         <AgentScreenshotFixture />
-      ) : (
-        <CopilotChat agentId="default" attachments={{ enabled: false }} />
-      )}
-    </UserFacingAgentShell>
+      </UserFacingAgentShell>
+    );
+  }
+  return (
+    <CopilotChatConfigurationProvider agentId="default">
+      <UserFacingAgentConversation />
+    </CopilotChatConfigurationProvider>
   );
 }

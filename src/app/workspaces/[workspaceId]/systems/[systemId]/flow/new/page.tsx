@@ -1,6 +1,11 @@
 import { Button } from "@mantine/core";
 import Link from "next/link";
-import { useParams, useRouter, useSearchParams } from "next/navigation";
+import {
+  useParams,
+  usePathname,
+  useRouter,
+  useSearchParams,
+} from "next/navigation";
 import { useWorkspaceContext } from "../../../../../../../auth/workspace-context";
 import { FlowForm } from "../../../../../../../components/FlowForm/FlowForm";
 import { useSystemsQuery } from "../../../../../../queries/systems";
@@ -12,6 +17,7 @@ import { flowCreationSystemResourceState } from "./flow-creation-system-resource
 
 export function NewSystemFlowPage() {
   const router = useRouter();
+  const pathname = usePathname() ?? "";
   const {
     systemId = "",
     workspaceId,
@@ -31,11 +37,16 @@ export function NewSystemFlowPage() {
     isPending: systemsQuery.isPending,
   });
   const selectedReportId = selectedReportIdFromSearch(searchParameters);
+  const isNamedWorkspaceRoute = Boolean(
+    workspaceName &&
+    pathname.startsWith(`/${encodeURIComponent(workspaceName)}/systems/`),
+  );
   const returnPath = flowCreationReturnPath(
     workspaces,
     workspaceId,
     workspaceName,
     decodedSystemId,
+    isNamedWorkspaceRoute,
   );
 
   return (
@@ -61,6 +72,7 @@ export function NewSystemFlowPage() {
                 workspaceId,
                 workspaceName,
                 flow.system_id ?? decodedSystemId,
+                isNamedWorkspaceRoute,
               ),
             );
           }}

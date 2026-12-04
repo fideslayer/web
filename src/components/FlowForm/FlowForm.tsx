@@ -7,11 +7,18 @@ import {
   useCreateFlowMutation,
   useSystemReportsQuery,
 } from "../../app/queries/flowsAndRuns";
+import { flowInstructionErrorMessage } from "./flow-instructions-error";
 import { useTranslation } from "../../i18n";
 import type { SystemRecord } from "../../systems";
 import { FidesButton } from "../FidesButton/FidesButton";
 import { FlowReportSelector } from "../FlowReportSelector/FlowReportSelector";
-import { MarkdownEditor } from "../MarkdownEditor/MarkdownEditor";
+import { FlowInstructionsField } from "./FlowInstructionsField";
+import {
+  FLOW_INSTRUCTIONS_MAX_ROWS,
+  measureFlowInstructions,
+  prepareFlowInstructionsLayout,
+} from "./flow-instructions-budget";
+import { useFlowReportSelection } from "./use-flow-report-selection";
 import { useSystemFlowReferenceNames } from "./useSystemFlowReferenceNames";
 
 type FlowFormProperties = {
@@ -31,11 +38,15 @@ export function FlowForm({
   const createFlowMutation = useCreateFlowMutation();
   const [systemId, setSystemId] = useState("");
   const [instructions, setInstructions] = useState("");
-  const [reportIds, setReportIds] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const flowReferenceNames = useSystemFlowReferenceNames(systemId);
   const systemReportsQuery = useSystemReportsQuery(systemId);
+  const { reportIds, setReportIds } = useFlowReportSelection(
+    systemId,
+    systemReportsQuery.data,
+    selectedReportId,
+  );
 
   useEffect(() => {
     setSystemId((current) => {
@@ -50,27 +61,16 @@ export function FlowForm({
     });
   }, [selectedSystemId, systemRecords]);
 
-  useEffect(() => {
-    setReportIds([]);
-  }, [systemId]);
-
-  useEffect(() => {
-    const reports = systemReportsQuery.data ?? [];
-    if (
-      selectedReportId &&
-      reports.some((report) => report.id === selectedReportId)
-    ) {
-      setReportIds((current) =>
-        current.length === 0 ? [selectedReportId] : current,
-      );
-    }
-  }, [selectedReportId, systemReportsQuery.data]);
-
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setBusy(true);
     setError(null);
     try {
+      await prepareFlowInstructionsLayout();
+      if (measureFlowInstructions(instructions) > FLOW_INSTRUCTIONS_MAX_ROWS) {
+        setError(t("ui.flow.budgetError"));
+        return;
+      }
       const flow = await createFlowMutation.mutateAsync({
         system_id: systemId,
         name: nameFromPrompt(instructions),
@@ -82,7 +82,7 @@ export function FlowForm({
       notifications.show({ color: "teal", message: t("ui.flow.created") });
       await onCreated(flow);
     } catch (error_) {
-      setError(error_ instanceof Error ? error_.message : String(error_));
+      setError(flowInstructionErrorMessage(error_, t));
     } finally {
       setBusy(false);
     }
@@ -94,15 +94,15 @@ export function FlowForm({
         <Text fw={600} size="lg">
           {t("ui.flow.new")}
         </Text>
-        <MarkdownEditor
-          ariaLabel={t("ui.flow.instructions")}
-          flowReferenceNames={flowReferenceNames}
+        <FlowInstructionsField
           id="flow-prompt"
-          minRows={6}
-          placeholder={t("ui.flow.instructionsPlaceholder")}
-          required
+          flowReferenceNames={flowReferenceNames}
+          error={error === t("ui.flow.budgetError") ? error : null}
           value={instructions}
-          onChange={setInstructions}
+          onChange={(value) => {
+            setInstructions(value);
+            setError(null);
+          }}
         />
         <Select
           data={systemRecords.map((system) => ({

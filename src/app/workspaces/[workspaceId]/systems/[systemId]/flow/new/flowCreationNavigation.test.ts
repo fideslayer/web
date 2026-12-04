@@ -24,4 +24,16 @@ describe("flowCreationReturnPath", () => {
       flowCreationReturnPath([], undefined, "release-engineering", "checkout"),
     ).toBe("/workspace/release-engineering/systems/checkout/flows");
   });
+
+  it("keeps a bare named Workspace URL after creating a Flow", () => {
+    expect(
+      flowCreationReturnPath(
+        [],
+        undefined,
+        "release engineering",
+        "checkout/payments",
+        true,
+      ),
+    ).toBe("/release%20engineering/systems/checkout%2Fpayments/flows");
+  });
 });

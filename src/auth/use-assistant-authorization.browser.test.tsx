@@ -7,6 +7,7 @@ vi.mock("./authConfig", () => ({
   auth0Config: { agentMcpAudience: "https://mcp.example.test" },
   auth0RedirectUri: "https://app.example.test/auth/callback",
   auth0AuthorizationScope: "openid profile email offline_access",
+  assistantAuthorizationScope: "fideslayer:read fideslayer:write",
 }));
 
 const consent = Object.assign(new Error("Consent required"), {
@@ -63,7 +64,8 @@ test("automatically requests MCP consent once under StrictMode without forcing e
     authorizationParams: {
       audience: "https://mcp.example.test",
       redirect_uri: "https://app.example.test/auth/callback",
-      scope: "openid profile email offline_access fideslayer:read",
+      scope:
+        "openid profile email offline_access fideslayer:read fideslayer:write",
     },
   });
   root.unmount();

@@ -24,8 +24,8 @@ import { DevelopmentAuthBypass } from "./DevelopmentAuthBypass";
 import { AuthCallbackStatus } from "./callback/AuthCallbackStatus";
 import { isAuthCallbackPath } from "./callback/auth-callback-path";
 import { useApiTokenProvider } from "./use-api-token-provider";
+import { useAssistantAccessToken } from "./use-assistant-access-token";
 import { useAssistantAuthorization } from "./use-assistant-authorization";
-import { useRefreshingAccessToken } from "./use-refreshing-access-token";
 export function AuthenticatedRoute({
   children,
   allowDevAuthBypass = false,
@@ -56,14 +56,12 @@ function AuthenticatedRouteWithAuth0({ children }: { children: ReactNode }) {
   const requiresSignIn = useAppSelector(selectAuthRequiresSignIn);
   const isAuthCallback = isAuthCallbackPath();
   const signInReturnTo = `${globalThis.location.pathname}${globalThis.location.search}${globalThis.location.hash}`;
-  const { error: agentTokenError, token: agentToken } =
-    useRefreshingAccessToken(
-      isAuthenticated,
-      getAccessTokenSilently,
-      auth0Config?.agentMcpAudience,
-      "fideslayer:read",
-      user?.sub,
-    );
+  const { error: agentTokenError, token: agentToken } = useAssistantAccessToken(
+    isAuthenticated,
+    getAccessTokenSilently,
+    auth0Config?.agentMcpAudience,
+    user?.sub,
+  );
   const { error: apiTokenError, isReady: isApiTokenProviderReady } =
     useApiTokenProvider(
       isAuthenticated,

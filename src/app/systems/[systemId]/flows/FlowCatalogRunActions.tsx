@@ -33,7 +33,7 @@ export function FlowCatalogRunActions({
   const flowPath = workspaceId
     ? workspaceSystemFlowPath(workspaceId, systemId, flowId, returnTo)
     : systemFlowPath(workspaceName, flowId, returnTo);
-  const runSetupPath = runSetupPathForFlow(workspaceName, flowId);
+  const runSetupPath = runSetupPathForFlow(workspaceName, flowId, returnTo);
 
   async function startRun() {
     setStartRunError(null);
@@ -77,7 +77,18 @@ export function FlowCatalogRunActions({
           role="alert"
           title={t("ui.system.flowsStartRunFailed")}
         >
-          {startRunError}
+          <Stack align="flex-start" gap="xs">
+            <span>{startRunError}</span>
+            <Button
+              loading={startRunMutation.isPending}
+              onClick={() => {
+                void startRun();
+              }}
+              variant="light"
+            >
+              {t("ui.system.flowsStartRunRetry")}
+            </Button>
+          </Stack>
         </Alert>
       ) : null}
     </Stack>

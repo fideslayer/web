@@ -1,0 +1,23 @@
+/* The embedded stage has much less vertical budget than the page assistant.
+   Keep grants visible and actionable, while returning space to the real SDK
+   transcript and its native input. */
+.dynamic-dashboard-grid .spg-stage .conversation-write-grants {
+  gap: var(--fl-layout-space-0-5) !important;
+  padding: var(--fl-layout-space-0-5) var(--fl-layout-space-1) !important;
+}
+
+.dynamic-dashboard-grid
+  .spg-stage
+  .conversation-write-grants
+  .mantine-Text-root {
+  font-size: var(--fl-typography-font-size-body-xs);
+  line-height: var(--fl-typography-line-height-compact);
+}
+
+.dynamic-dashboard-grid
+  .spg-stage
+  .user-facing-agent-chat
+  [data-testid="copilot-input-overlay"]
+  > div:first-child {
+  padding: var(--fl-layout-space-1) !important;
+}

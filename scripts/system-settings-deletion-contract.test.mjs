@@ -45,7 +45,7 @@ test("Cancel discards a previously typed System-name confirmation", () => {
 
 test("workspace System Settings uses the active scoped route and returns home after deletion", () => {
   const paths = read("../src/app/paths.ts");
-  const router = read("../src/app/systems/[systemId]/router.tsx");
+  const systemSettingsRoute = read("../src/next/SystemSettingsRoute.tsx");
   const card = read(
     "../src/app/systems/[systemId]/settings/SystemDeleteSettingsCard.tsx",
   );
@@ -54,6 +54,6 @@ test("workspace System Settings uses the active scoped route and returns home af
     paths,
     /workspaceSystemSettings:\s*"workspace\/:workspaceName\/systems\/:systemId\/settings"/,
   );
-  assert.match(router, /path: "settings", element: <SystemSettingsPage \/>/);
+  assert.match(systemSettingsRoute, /<SystemSettingsPage\s*\/>/);
   assert.match(card, /\? `\/\$\{encodeURIComponent\(workspaceName\)\}`/);
 });

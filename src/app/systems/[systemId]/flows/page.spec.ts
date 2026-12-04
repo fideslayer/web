@@ -42,6 +42,9 @@ describe("System Flow catalog", () => {
     expect(actions).toContain(
       "systemFlowPath(workspaceName, flowId, returnTo)",
     );
+    expect(actions).toContain(
+      "runSetupPathForFlow(workspaceName, flowId, returnTo)",
+    );
   });
 
   it("keeps a recoverable start failure visible without navigating away", async () => {
@@ -53,6 +56,7 @@ describe("System Flow catalog", () => {
     expect(actions).toContain("setStartRunError");
     expect(actions).toContain('role="alert"');
     expect(actions).toContain('t("ui.system.flowsStartRunFailed")');
+    expect(actions).toContain('t("ui.system.flowsStartRunRetry")');
   });
 
   it("shows selected Report rules and preserves the catalog return route", async () => {
