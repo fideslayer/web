@@ -42,8 +42,8 @@ export function DecisionMetrics({
         value={duration}
       />
       <MetricCard
-        help={t("ui.report.runContext")}
-        label={t("ui.report.runContext")}
+        help={t("ui.report.help.runtime")}
+        label={t("ui.report.runtime")}
         value={runRuntimeLabel(runtimeStatus, t)}
       />
     </div>
@@ -80,7 +80,7 @@ function ConfidenceMetric({ confidence }: { confidence: number | null }) {
         <span style={{ height: `${String(percent)}%` }} />
       </div>
       <span>
-        <HelpLabel help={t("ui.report.confidence")}>
+        <HelpLabel help={t("ui.report.help.confidence")}>
           {t("ui.report.confidence")}
         </HelpLabel>
       </span>
@@ -106,7 +106,7 @@ function RequiredEvidenceMetric({
   return (
     <div className="decision-metric required-evidence-metric">
       <span>
-        <HelpLabel help={t("ui.report.requiredEvidence")}>
+        <HelpLabel help={t("ui.report.help.requiredEvidence")}>
           {t("ui.report.requiredEvidence")}
         </HelpLabel>
       </span>

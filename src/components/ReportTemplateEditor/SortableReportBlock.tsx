@@ -74,7 +74,7 @@ export function SortableReportBlock({ block, onRemove, onUpdate }: Properties) {
         )}
         <Checkbox
           checked={block.required}
-          label={t("ui.report.requiredEvidence")}
+          label={t("ui.report.requiredInReport")}
           onChange={(event) =>
             onUpdate({ required: event.currentTarget.checked })
           }
@@ -98,9 +98,9 @@ function QuestionAnswerSelect({
       <Select
         aria-label={t("wf.setup.changeType")}
         data={[
-          { value: "narrative", label: t("wf.setup.summary") },
-          { value: "boolean", label: t("wf.setup.review") },
-          { value: "rating", label: t("ui.report.confidence") },
+          { value: "narrative", label: t("ui.report.answer.narrative") },
+          { value: "boolean", label: t("ui.report.answer.boolean") },
+          { value: "rating", label: t("ui.report.answer.rating") },
         ]}
         value={block.answerType}
         onChange={(value) => {

@@ -81,7 +81,7 @@ export function ReportTemplateEditor({ blocks, onChange }: Props) {
           type="button"
           onClick={() => addBlock("evidence")}
         >
-          + {t("ui.report.evidenceDetails")}
+          + {t("ui.report.kind.evidence")}
         </Button>
       </Group>
       <DndContext
