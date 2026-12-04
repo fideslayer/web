@@ -136,3 +136,9 @@ export const ExceptionRequiresNote: Story = {
     note: "Ship under exception for this cohort.",
   },
 };
+
+export const Hebrew: Story = {
+  ...ReadyForDecision,
+  name: "Hebrew",
+  parameters: { locale: "he" },
+};

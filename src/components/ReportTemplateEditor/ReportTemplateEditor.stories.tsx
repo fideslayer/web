@@ -46,3 +46,9 @@ function ReportTemplateEditorStory() {
   const [blocks, setBlocks] = useState<ReportTemplateBlock[]>(defaultBlocks);
   return <ReportTemplateEditor blocks={blocks} onChange={setBlocks} />;
 }
+
+export const Hebrew: Story = {
+  ...Default,
+  name: "Hebrew",
+  parameters: { locale: "he" },
+};
