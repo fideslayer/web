@@ -114,8 +114,9 @@ export function initializeBrowserTelemetry(): void {
   const otlpEndpoint = endpoint;
 
   whenPageIsIdle(() => {
-    startBrowserTracing(otlpEndpoint).catch(() => {
-      /* Telemetry is intentionally lossy. */
+    // Tracing stays optional, but a failed chunk load must stay visible.
+    startBrowserTracing(otlpEndpoint).catch((error: unknown) => {
+      console.error("Browser tracing failed to start", error);
     });
   });
 }
