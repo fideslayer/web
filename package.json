@@ -27,6 +27,7 @@
     "screenshots:components:validate": "pnpm screenshots:components && pnpm screenshots:components:check && pnpm screenshots:components:coverage",
     "screenshots:routes": "node scripts/route-screenshots.mjs",
     "audit:wcag": "node scripts/route-screenshots.mjs --a11y",
+    "pretest": "PLAYWRIGHT_BROWSERS_PATH=$HOME/.cache/ms-playwright playwright install chromium",
     "test": "VITE_DEV_AUTH_BYPASS=true vitest run",
     "test:browser": "node scripts/browser-tests.mjs",
     "test:browser:coverage": "node scripts/browser-tests.mjs --coverage",
