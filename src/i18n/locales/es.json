@@ -54,6 +54,7 @@
   "app.auth.config.detail": "Configura {missing} antes de servir la interfaz protegida del producto.",
   "app.auth.config.title": "Se requiere configuración de Auth0",
   "app.auth.error.title": "Falló la autenticación",
+  "app.auth.magicLink.openInbox": "Abre tu bandeja de entrada",
   "app.auth.magicLink.send": "Enviarme un enlace de inicio de sesión",
   "app.auth.magicLink.sent": "Revisa tu correo. Abre el enlace de inicio de sesión en este navegador para continuar.",
   "app.auth.passwordless.codeHint": "El código puede tardar unos segundos. Revisa también la carpeta de spam.",
