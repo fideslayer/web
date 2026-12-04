@@ -74,10 +74,42 @@ function isGlobalVisualSource(path) {
   return globalVisualPaths.has(normalizePath(path));
 }
 
+const translationCallPattern =
+  /\b(?:t|translate)\(\s*["'`][^"'`]+["'`](?:\s*,\s*\{[^}]*\})?\s*\)/g;
+const translationHookPattern =
+  /^(?:const|let)\s*\{[^}]*\}\s*=\s*useTranslation\(\)/;
+
+// Translation-only edits keep English pixels identical, so no screenshot can change.
 export function isTranslationOnlyRewire(changedLines) {
-  return changedLines.some((line) =>
-    /t\("wf\.setup\.(selectedSystem|otherSystems)"\)/.test(line),
-  );
+  if (
+    changedLines.some((line) =>
+      /t\("wf\.setup\.(selectedSystem|otherSystems)"\)/.test(line),
+    )
+  )
+    return true;
+  const kept = changedLines.filter((line) => {
+    const value = line.slice(1).trim();
+    return (
+      value !== "" &&
+      !/^import\s/.test(value) &&
+      !translationHookPattern.test(value)
+    );
+  });
+  const side = (sign) =>
+    kept
+      .filter((line) => line.startsWith(sign))
+      .map((line) => normalizeTranslationLine(line.slice(1)))
+      .join("");
+  return kept.length > 0 && side("-") === side("+");
+}
+
+function normalizeTranslationLine(source) {
+  return source
+    .replace(translationCallPattern, "§")
+    .replace(/>[^<>]+</g, ">§<")
+    .replace(/(?<!(?:className|style)=)(?:"[^"]*"|'[^']*'|`[^`]*`)/g, "§")
+    .replace(/\{§\}/g, "§")
+    .replace(/\s+/g, "");
 }
 
 export function isNonVisualPromptExtraction(changedLines) {
