@@ -56,3 +56,7 @@ pnpm test:next-foundation
 
 printf '%s\n' 'Running production build...'
 pnpm build
+
+# Fails the push when the gzip first-load JS grows past the budget in check-next-bundle-size.mjs.
+printf '%s\n' 'Running first-load JS budget check...'
+node scripts/check-next-bundle-size.mjs
