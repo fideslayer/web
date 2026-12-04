@@ -5,8 +5,11 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   resolve: { alias: legacyNextAliases },
   test: {
-    // Chromium tests launch from this writable path, filled by the pretest script.
-    env: { PLAYWRIGHT_BROWSERS_PATH: `${homedir()}/.cache/ms-playwright` },
+    // A Nix store browser path is read-only and pins another Playwright
+    // revision, so tests use the writable cache that pretest fills instead.
+    env: process.env.PLAYWRIGHT_BROWSERS_PATH?.startsWith("/nix/store/")
+      ? { PLAYWRIGHT_BROWSERS_PATH: `${homedir()}/.cache/ms-playwright` }
+      : {},
     include: [
       "scripts/**/*.{test,spec}.{js,mjs,ts,tsx}",
       "src/**/*.{test,spec}.{js,mjs,ts,tsx}",
