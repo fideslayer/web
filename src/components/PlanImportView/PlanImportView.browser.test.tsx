@@ -1,76 +1,6 @@
-import { MantineProvider } from "@mantine/core";
-import { MemoryRouter } from "react-router-dom";
-import { createRoot } from "react-dom/client";
-import { afterEach, expect, test, vi } from "vitest";
+import { expect, test } from "vitest";
 import { page } from "vitest/browser";
-import { I18nProvider } from "../../i18n";
-import type { WorkspaceImportPlan } from "../../workspaceImportPlan";
-import { PlanImportView } from "./PlanImportView";
-
-let root: ReturnType<typeof createRoot> | undefined;
-let container: HTMLDivElement | undefined;
-const plan: WorkspaceImportPlan = {
-  planId: "preview",
-  valid: true,
-  blockers: [],
-  systems: [
-    { name: "Checkout System", status: "existing" },
-    { name: "Accounts System", status: "add" },
-  ],
-  flows: [
-    {
-      name: "Pay",
-      systemName: "Checkout System",
-      instructions: "Complete payment safely.",
-      status: "update",
-    },
-    {
-      name: "Sign in",
-      systemName: "Accounts System",
-      instructions: "Sign in safely.",
-      status: "add",
-    },
-  ],
-  environments: [],
-  summary: { additions: 2, updates: 1, unchanged: 1, blockers: 0 },
-};
-const applied = {
-  status: "applied",
-  result: {
-    workspace_id: "workspace",
-    systems: [{ id: "system-checkout", name: "Checkout System" }],
-  },
-};
-function render(
-  candidate = plan,
-  onApprove = vi.fn(async () => applied),
-  onResolved = vi.fn(),
-) {
-  container = document.createElement("div");
-  document.body.append(container);
-  root = createRoot(container);
-  root.render(
-    <MantineProvider>
-      <I18nProvider initialLocale="en">
-        <MemoryRouter>
-          <PlanImportView
-            opened
-            plan={candidate}
-            targetWorkspaceName="Workspace"
-            onApprove={onApprove}
-            onDeny={async () => {}}
-            onResolved={onResolved}
-          />
-        </MemoryRouter>
-      </I18nProvider>
-    </MantineProvider>,
-  );
-  return { onApprove, onResolved };
-}
-afterEach(() => {
-  root?.unmount();
-  container?.remove();
-});
+import { plan, render } from "./plan-import-view.browser-test-fixture";
 
 test("groups by System and keeps instructions collapsed until expanded", async () => {
   render();
@@ -112,4 +42,33 @@ test("shows successful destination links without prematurely closing", async () 
     .toHaveAttribute("href", "/systems/system-checkout");
   expect(onApprove).toHaveBeenCalledOnce();
   expect(onResolved).not.toHaveBeenCalled();
+});
+
+test("shows Flow budget warnings and a Too long badge without blocking approval", async () => {
+  const { onApprove } = render({
+    ...plan,
+    warnings: [
+      {
+        code: "flow_instructions_budget",
+        system: "Checkout System",
+        flow: "Pay",
+        rows: 25,
+        limit: 20,
+        message: "Split this Flow so each Flow has one behavior.",
+      },
+    ],
+  });
+  await expect
+    .element(page.getByRole("alert"))
+    .toHaveTextContent("Checkout System · Pay: 25/20 lines");
+  await expect
+    .element(page.getByText("Split this Flow so each Flow has one behavior."))
+    .toBeVisible();
+  await expect
+    .element(page.getByText("Too long", { exact: true }))
+    .toBeVisible();
+  await expect
+    .element(page.getByRole("button", { name: "Approve and apply" }))
+    .toBeEnabled();
+  expect(onApprove).not.toHaveBeenCalled();
 });

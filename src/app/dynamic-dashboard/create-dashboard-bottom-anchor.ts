@@ -27,7 +27,13 @@ export function createDashboardBottomAnchor(
     void Promise.allSettled(
       animations.map((animation) => animation.finished),
     ).then(() => {
-      if (generation === current) clear();
+      // `finished` resolves before the frame that commits the final height is laid
+      // out. Two frames later that last resize has been observed and re-anchored.
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          if (generation === current) clear();
+        });
+      });
     });
   });
   return {

@@ -1,5 +1,5 @@
 import type { FormEvent } from "react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { RedirectLoginOptions } from "@auth0/auth0-react";
 import { useTranslation } from "../i18n";
 import {
@@ -8,6 +8,7 @@ import {
   auth0RedirectUri,
 } from "./authConfig";
 import { AuthScreen } from "./AuthScreen";
+import { sendMagicLink } from "./magic-link";
 
 type LoginWithRedirect = (options?: RedirectLoginOptions) => Promise<void>;
 
@@ -22,6 +23,23 @@ export function UniversalEmailSignIn({
   const [email, setEmail] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  const handleMagicLink = async () => {
+    if (!formRef.current?.reportValidity()) return;
+    setIsSubmitting(true);
+    setStatus(null);
+    try {
+      await sendMagicLink(email.trim(), returnTo, loginWithRedirect);
+      setStatus(t("app.auth.magicLink.sent"));
+    } catch (error) {
+      setStatus(
+        error instanceof Error ? error.message : t("app.auth.error.title"),
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -52,6 +70,7 @@ export function UniversalEmailSignIn({
       detail={t("app.auth.signIn.detail")}
     >
       <form
+        ref={formRef}
         onSubmit={(event) => {
           void handleSubmit(event);
         }}
@@ -78,6 +97,16 @@ export function UniversalEmailSignIn({
         </div>
         <button className="auth-submit" type="submit" disabled={isSubmitting}>
           {t("app.auth.passwordless.sendCode")}
+        </button>
+        <button
+          className="auth-submit"
+          type="button"
+          disabled={isSubmitting}
+          onClick={() => {
+            void handleMagicLink();
+          }}
+        >
+          {t("app.auth.magicLink.send")}
         </button>
         {status ? (
           <p className="auth-status" role="status" aria-live="polite">
