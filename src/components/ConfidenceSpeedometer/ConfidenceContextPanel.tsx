@@ -24,8 +24,8 @@ export function ConfidenceContextPanel() {
       </section>
 
       <section className="confidence-context-card">
-        <h3>{t("ui.speedometer.separatedTitle")}</h3>
-        <p>{t("ui.speedometer.separatedBody")}</p>
+        <h3>{t("ui.speedometer.supportingTitle")}</h3>
+        <p>{t("ui.speedometer.supportingBody")}</p>
       </section>
 
       <section className="confidence-speedometer-callout">
