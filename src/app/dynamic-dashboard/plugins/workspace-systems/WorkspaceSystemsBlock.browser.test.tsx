@@ -5,6 +5,7 @@ import { userEvent } from "vitest/browser";
 import { afterEach, expect, test, vi } from "vitest";
 import { I18nProvider } from "../../../../i18n";
 import type { Locale } from "../../../../i18n/locales";
+import es from "../../../../i18n/locales/es.json";
 import {
   WorkspaceSystemsBlock,
   type WorkspaceSystemsBlockProps,
@@ -65,7 +66,7 @@ test("loading, error with retry, and empty states use translated copy", () => {
   act(() => buttons()[0].click());
   expect(onRetry).toHaveBeenCalledOnce();
   render({ systems: [] }, "es");
-  expect(text()).toBe("Este workspace todavía no tiene sistemas.");
+  expect(text()).toBe(es["app.dashboard.workspaceSystems.empty"]);
 });
 
 test("marks the selected system, selects by keyboard-native buttons, and clears", async () => {
