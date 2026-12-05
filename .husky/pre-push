@@ -146,7 +146,7 @@ if [ -n "$dirty_screenshots" ]; then
 fi
 
 printf '%s\n' 'Running responsive CSS lint and lint-staged...'
-step lint-staged pnpm exec lint-staged --diff=origin/main...HEAD
+step lint-staged pnpm exec lint-staged --diff="$base...HEAD"
 
 printf '%s\n' 'Running browser interaction coverage...'
 if [ "$PRE_PUSH_FULL" = 1 ]; then
@@ -160,9 +160,10 @@ step next-foundation pnpm test:next-foundation
 
 # The audit and route screenshots use one Next build made with the screenshot env.
 # This production build uses the real env, so it is a separate build by design.
+# Its tsc step is skipped here: validate:i18n already type-checks the same code.
 printf '%s\n' 'Running production build...'
 if [ "$PRE_PUSH_BUILD" = 1 ]; then
-  step build pnpm build
+  step build pnpm build:next
 else
   printf '%s\n' 'No app code changed: production build skipped.'
 fi
