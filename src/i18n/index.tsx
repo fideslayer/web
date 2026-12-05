@@ -18,6 +18,7 @@ import {
   type TranslationKey,
 } from "./locales";
 import { persistLocale, readLocale } from "./locale-storage";
+import { reportLoadFailure } from "./locale-telemetry";
 
 export type { Locale, TranslationKey } from "./locales";
 
@@ -133,8 +134,4 @@ function formatTranslation(template: string, variables: TranslationVariables) {
     /\{([a-zA-Z0-9_]+)\}/g,
     (match, name: string) => variables[name] ?? match,
   );
-}
-
-function reportLoadFailure(locale: Locale, error: unknown) {
-  console.error(`Failed to load the ${locale} translations.`, error);
 }
