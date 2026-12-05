@@ -8,6 +8,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { trace } from "@opentelemetry/api";
 import type { ReactNode } from "react";
 import {
   getLoadedMessages,
@@ -136,5 +137,14 @@ function formatTranslation(template: string, variables: TranslationVariables) {
 }
 
 function reportLoadFailure(locale: Locale, error: unknown) {
-  console.error(`Failed to load the ${locale} translations.`, error);
+  const spanContext = trace.getActiveSpan()?.spanContext();
+  console.error(
+    {
+      event: "translation_load_failure",
+      locale,
+      traceId: spanContext?.traceId,
+      spanId: spanContext?.spanId,
+    },
+    error,
+  );
 }
