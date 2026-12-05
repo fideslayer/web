@@ -118,11 +118,10 @@ async function launchChromium() {
     return await chromium.launch(launchOptions);
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    if (message.includes("Executable doesn't exist")) {
-      run("pnpm", ["exec", "playwright", "install", "chromium"]);
-      return chromium.launch(launchOptions);
-    }
-    return chromium.launch({ ...launchOptions, channel: "chrome" });
+    // The pinned image ships the bundled Chromium; no system Chrome channel is used.
+    if (!message.includes("Executable doesn't exist")) throw error;
+    run("pnpm", ["exec", "playwright", "install", "chromium"]);
+    return chromium.launch(launchOptions);
   }
 }
 

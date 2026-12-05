@@ -117,7 +117,7 @@ finish_checks
 
 printf '%s\n' 'Running WCAG browser audit...'
 if [ -n "$SCREENSHOT_ROUTE_OUTPUTS" ]; then
-  step wcag-audit pnpm audit:wcag
+  step wcag-audit pnpm audit:wcag --capture
 else
   printf '%s\n' 'No route changed: WCAG audit skipped.'
 fi
@@ -131,9 +131,8 @@ fi
 
 printf '%s\n' 'Generating deterministic route screenshots...'
 # Reuses the audit's Next build: both runs build with identical screenshot env.
-if [ -n "$SCREENSHOT_ROUTE_OUTPUTS" ]; then
-  step route-screenshots pnpm screenshots:routes --skip-build
-else
+# The audit call above also captured the routes: one container, one server, one build.
+if [ -z "$SCREENSHOT_ROUTE_OUTPUTS" ]; then
   printf '%s\n' 'No route changed: route screenshots skipped.'
 fi
 
