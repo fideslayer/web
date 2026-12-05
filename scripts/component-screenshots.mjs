@@ -238,6 +238,17 @@ async function main() {
     stories,
   );
 
+  // The pre-push hook sets this to the stories its diff touches. Unset captures every story.
+  const selectedImportPaths =
+    process.env.SCREENSHOT_STORY_IMPORT_PATHS === undefined
+      ? null
+      : new Set(
+          process.env.SCREENSHOT_STORY_IMPORT_PATHS.split(",").filter(Boolean),
+        );
+  const storiesToCapture = selectedImportPaths
+    ? stories.filter((story) => selectedImportPaths.has(story.importPath))
+    : stories;
+
   if (checkMode) {
     validateExistingScreenshots(stories);
     rmSync(staticRoot, { recursive: true, force: true });
@@ -250,7 +261,7 @@ async function main() {
   await withScreenshotCleanup(async () => {
     browser = await launchChromium();
 
-    for (const story of stories) {
+    for (const story of storiesToCapture) {
       const screenshotPath = expectedScreenshotPath(story);
       mkdirSync(dirname(screenshotPath), { recursive: true });
       const context = await browser.newContext({
@@ -297,7 +308,7 @@ async function main() {
     () => rmSync(staticRoot, { recursive: true, force: true }),
   ]);
 
-  console.log(`generated ${stories.length} component screenshots`);
+  console.log(`generated ${storiesToCapture.length} component screenshots`);
 }
 
 main().catch((error) => {

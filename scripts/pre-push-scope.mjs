@@ -1,0 +1,185 @@
+#!/usr/bin/env node
+// Decides which slow pre-push steps a diff touches. The CLI prints shell
+// assignments for the hook to eval; the functions are exported for tests.
+import { execFileSync } from "node:child_process";
+import { readFileSync, statSync, existsSync } from "node:fs";
+import { dirname, join, posix, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import ts from "typescript";
+import { routes } from "./route-screenshot-manifest.mjs";
+
+const webRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+
+// A change here can affect every step, so the hook runs the full set.
+// Submodules (design-system, assets) and scripts/ are shared tooling.
+const fullRunPatterns = [
+  /^package\.json$/,
+  /^pnpm-lock\.yaml$/,
+  /^next\.config\.mjs$/,
+  /^tsconfig[^/]*\.json$/,
+  /^eslint[^/]*\.(js|mjs|cjs)$/,
+  /^vitest[^/]*\.ts$/,
+  /^knip\.json$/,
+  /^\.husky\//,
+  /^\.storybook\//,
+  /^(design-system|assets)(\/|$)/,
+  /^scripts\/(?!.*\.test\.mjs$)/,
+];
+
+// Only app code can change a route or a story render, so only it needs a build.
+const buildPattern = /^(app|pages|src|public)\//;
+
+export function isFullRun(changed) {
+  return changed.some((file) =>
+    fullRunPatterns.some((pattern) => pattern.test(file)),
+  );
+}
+
+export function needsBuild(changed) {
+  return changed.some((file) => buildPattern.test(file));
+}
+
+// Resolves a relative import to a project file, or null for packages.
+export function resolveImport(fromFile, specifier, isFile) {
+  if (!specifier.startsWith(".")) return null;
+  const base = posix.normalize(posix.join(posix.dirname(fromFile), specifier));
+  const candidates = [
+    base,
+    `${base}.ts`,
+    `${base}.tsx`,
+    `${base}.js`,
+    `${base}.mjs`,
+    `${base}/index.ts`,
+    `${base}/index.tsx`,
+  ];
+  return candidates.find((candidate) => isFile(candidate)) ?? null;
+}
+
+// Every project file a file imports, directly or through other imports.
+export function makeClosure(readText, isFile) {
+  const importsCache = new Map();
+  const importsOf = (file) => {
+    if (importsCache.has(file)) return importsCache.get(file);
+    const found = [];
+    if (/\.(ts|tsx|js|mjs|jsx)$/.test(file)) {
+      const info = ts.preProcessFile(readText(file), true, true);
+      for (const imported of info.importedFiles) {
+        const target = resolveImport(file, imported.fileName, isFile);
+        if (target) found.push(target);
+      }
+    }
+    importsCache.set(file, found);
+    return found;
+  };
+  return (entry) => {
+    const seen = new Set([entry]);
+    const queue = [entry];
+    while (queue.length) {
+      for (const next of importsOf(queue.pop())) {
+        if (!seen.has(next)) {
+          seen.add(next);
+          queue.push(next);
+        }
+      }
+    }
+    return seen;
+  };
+}
+
+// A route renders its page and every layout from app/ down to the page folder.
+export function routeEntries(output, isFile) {
+  const pageDir = posix.dirname(posix.dirname(output));
+  const page = `${pageDir}/page.next.tsx`;
+  const layouts = [];
+  const parts = pageDir.split("/");
+  for (let index = 1; index <= parts.length; index += 1) {
+    const layout = `${parts.slice(0, index).join("/")}/layout.next.tsx`;
+    if (isFile(layout)) layouts.push(layout);
+  }
+  return { page: isFile(page) ? page : null, layouts };
+}
+
+export function scopeFor({
+  changed,
+  routeOutputs,
+  storyFiles,
+  closureOf,
+  isFile,
+}) {
+  if (isFullRun(changed)) {
+    return {
+      full: true,
+      build: true,
+      routeOutputs: [...routeOutputs],
+      storyFiles: [...storyFiles],
+    };
+  }
+  const changedSet = new Set(changed);
+  const touches = (entries) =>
+    [...entries].some((file) => changedSet.has(file));
+  const routeHits = routeOutputs.filter((output) => {
+    const { page, layouts } = routeEntries(output, isFile);
+    // A route with no page file cannot be proven unchanged, so it runs.
+    if (!page) return true;
+    return (
+      touches(closureOf(page)) ||
+      layouts.some((layout) => touches(closureOf(layout)))
+    );
+  });
+  const storyHits = storyFiles.filter((story) => touches(closureOf(story)));
+  return {
+    full: false,
+    build: needsBuild(changed),
+    routeOutputs: routeHits,
+    storyFiles: storyHits,
+  };
+}
+
+function gitLines(args) {
+  return execFileSync("git", args, { cwd: webRoot, encoding: "utf8" })
+    .split("\n")
+    .filter(Boolean);
+}
+
+export function shellAssignments(scope) {
+  const quote = (value) => `'${value.replaceAll("'", "'\\''")}'`;
+  return [
+    `PRE_PUSH_FULL=${scope.full ? 1 : 0}`,
+    `PRE_PUSH_BUILD=${scope.build ? 1 : 0}`,
+    `SCREENSHOT_ROUTE_OUTPUTS=${quote([...new Set(scope.routeOutputs)].join(","))}`,
+    `SCREENSHOT_STORY_IMPORT_PATHS=${quote(scope.storyFiles.map((file) => `./${file}`).join(","))}`,
+  ].join("\n");
+}
+
+function main() {
+  const base = process.argv[2];
+  if (!base) {
+    console.error("usage: pre-push-scope.mjs <base-ref>");
+    process.exitCode = 2;
+    return;
+  }
+  const changed = gitLines(["diff", "--name-only", `${base}...HEAD`]);
+  const isFile = (path) => {
+    const full = join(webRoot, path);
+    return existsSync(full) && statSync(full).isFile();
+  };
+  const closureOf = makeClosure(
+    (file) => readFileSync(join(webRoot, file), "utf8"),
+    isFile,
+  );
+  const storyFiles = gitLines([
+    "ls-files",
+    "src/**/*.stories.ts",
+    "src/**/*.stories.tsx",
+  ]);
+  const scope = scopeFor({
+    changed,
+    routeOutputs: routes.map((route) => route.output),
+    storyFiles,
+    closureOf,
+    isFile,
+  });
+  console.log(shellAssignments(scope));
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) main();

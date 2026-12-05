@@ -36,6 +36,15 @@ const runA11y = process.argv.includes("--a11y");
 const skipBuild = process.argv.includes("--skip-build");
 const maxUnchangedScreenshotPixels = 50;
 
+// The pre-push hook sets this to the outputs its diff touches. Unset runs every route.
+const selectedRouteOutputs =
+  process.env.SCREENSHOT_ROUTE_OUTPUTS === undefined
+    ? null
+    : new Set(process.env.SCREENSHOT_ROUTE_OUTPUTS.split(",").filter(Boolean));
+const selectedRoutes = selectedRouteOutputs
+  ? routes.filter((route) => selectedRouteOutputs.has(route.output))
+  : routes;
+
 // `src/theme.ts` defaults to the dark theme and only switches to light when the
 // user asks for it, so the dark theme is what most users actually see. Screenshot
 // baselines stay on the single light theme; the accessibility audit covers both.
@@ -242,11 +251,11 @@ async function main() {
         );
       });
       const routesToVisit = runA11y
-        ? routes.filter(
+        ? selectedRoutes.filter(
             (route, index) =>
               routes.findIndex((other) => other.path === route.path) === index,
           )
-        : routes;
+        : selectedRoutes;
 
       for (const route of routesToVisit) {
         browserErrors.length = 0;
@@ -476,7 +485,7 @@ async function main() {
   console.log(
     runA11y
       ? `validated ${uniqueRoutePaths.length} routes with axe in the ${auditedColorSchemes.join(" and ")} themes`
-      : `generated ${routes.length} route screenshots`,
+      : `generated ${selectedRoutes.length} route screenshots`,
   );
 }
 

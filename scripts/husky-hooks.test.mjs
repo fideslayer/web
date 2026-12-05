@@ -131,3 +131,43 @@ test("screenshot guard executes against modified, staged, and untracked PNGs", (
     rmSync(directory, { recursive: true, force: true });
   }
 });
+
+test("pre-push budget guard fails an over-budget run and passes an in-budget run", () => {
+  const directory = mkdtempSync(join(tmpdir(), "pre-push-budget-"));
+  const log = join(directory, "steps.log");
+  writeFileSync(log, "120 lint\n80 vitest\n30 knip\n");
+  const guard = resolve(webRoot, "scripts", "pre-push-budget.mjs");
+  const run = (elapsed, budget) =>
+    spawnSync(process.execPath, [guard, log, String(elapsed)], {
+      encoding: "utf8",
+      env: { ...process.env, PRE_PUSH_BUDGET_SECONDS: String(budget) },
+    });
+  try {
+    const over = run(601, 600);
+    assert.equal(over.status, 1);
+    assert.match(
+      over.stderr,
+      /pre-push took 601s, budget 600s; slowest: lint 120s, vitest 80s, knip 30s/,
+    );
+    const inside = run(600, 600);
+    assert.equal(inside.status, 0);
+    assert.match(inside.stdout, /pre-push took 600s, budget 600s/);
+    assert.equal(run(11, 10).status, 1);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
+
+test("pre-push runs the budget guard last with the wall-clock elapsed time", () => {
+  const prePush = hook("pre-push");
+
+  assert.match(prePush, /scripts\/pre-push-budget\.mjs/);
+  assert.match(prePush, /hook_started=\$\(date \+%s\)/);
+  assert.doesNotMatch(prePush, /\bno-verify\b/);
+  assert.ok(
+    prePush
+      .trimEnd()
+      .endsWith('node scripts/pre-push-budget.mjs "$timing_log" "$elapsed"'),
+    "budget guard must be the last command",
+  );
+});

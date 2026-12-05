@@ -7,18 +7,36 @@ export VITE_AUTH0_CLIENT_ID="${VITE_AUTH0_CLIENT_ID:-storybook-client}"
 export VITE_AUTH0_AUDIENCE="${VITE_AUTH0_AUDIENCE:-storybook-audience}"
 export VITE_AGENT_MCP_AUDIENCE="${VITE_AGENT_MCP_AUDIENCE:-storybook-mcp-audience}"
 
+# Every step appends "<seconds> <name>" to this log. The budget guard reads it last.
+hook_started=$(date +%s)
+timing_log=$(mktemp)
+
+# The base is the branch this change lands on. A stacked branch sets PRE_PUSH_BASE
+# to its parent. Without it, the merge base with origin/develop is used.
+base=${PRE_PUSH_BASE:-$(git merge-base HEAD origin/develop 2>/dev/null || printf '%s' origin/develop)}
+
+# Picks the slow steps from the diff: full run for shared tooling, otherwise only
+# the routes, stories and build that the diff touches.
+eval "$(node scripts/pre-push-scope.mjs "$base")"
+export SCREENSHOT_ROUTE_OUTPUTS SCREENSHOT_STORY_IMPORT_PATHS
+if [ "$PRE_PUSH_FULL" = 1 ]; then
+  printf '%s\n' 'Shared tooling changed: running the full check set.'
+fi
+
 # Independent read-only checks run concurrently; each log prints once it
 # finishes and any failure fails the hook.
 check_logs=$(mktemp -d)
-trap 'rm -rf "$check_logs"' EXIT
+trap 'rm -rf "$check_logs" "$timing_log"' EXIT
 check_pids=""
 check_names=""
 start_check() {
   name=$1
   shift
   (
+    started=$(date +%s)
     if "$@" >"$check_logs/$name.log" 2>&1; then status=0; else status=$?; fi
     echo "$status" >"$check_logs/$name.status"
+    printf '%s %s\n' "$(( $(date +%s) - started ))" "$name" >>"$timing_log"
   ) &
   check_pids="$check_pids $!"
   check_names="$check_names $name"
@@ -39,10 +57,29 @@ finish_checks() {
   rm -f "$check_logs"/*
   [ "$failed" = 0 ]
 }
+# Runs one sequential step and records its time. A failing step stops the hook.
+step() {
+  name=$1
+  shift
+  step_started=$(date +%s)
+  if "$@"; then status=0; else status=$?; fi
+  seconds=$(( $(date +%s) - step_started ))
+  printf '%s %s\n' "$seconds" "$name" >>"$timing_log"
+  printf '%s\n' "$name took ${seconds}s"
+  return "$status"
+}
 check_format() {
   format_files=$(git diff --name-only --diff-filter=ACMR origin/main...HEAD -- '*.css' '*.js' '*.jsx' '*.mjs' '*.ts' '*.tsx' '*.json' '*.yaml' '*.yml' '*.md') || return
   if [ -n "$format_files" ]; then
     printf '%s\n' "$format_files" | xargs pnpm exec prettier --check
+  fi
+}
+# Vitest runs the related tests of the diff. A full run covers every test.
+run_vitest() {
+  if [ "$PRE_PUSH_FULL" = 1 ]; then
+    pnpm test
+  else
+    VITE_DEV_AUTH_BYPASS=true pnpm exec vitest run --changed="$base" --passWithNoTests
   fi
 }
 
@@ -57,18 +94,31 @@ start_check prettier check_format
 printf '%s\n' 'Running i18n catalog validation...'
 start_check i18n pnpm validate:i18n
 printf '%s\n' 'Running Vitest suite...'
-start_check vitest pnpm test
+start_check vitest run_vitest
 finish_checks
 
 printf '%s\n' 'Running WCAG browser audit...'
-pnpm audit:wcag
+if [ -n "$SCREENSHOT_ROUTE_OUTPUTS" ]; then
+  step wcag-audit pnpm audit:wcag
+else
+  printf '%s\n' 'No route changed: WCAG audit skipped.'
+fi
 
 printf '%s\n' 'Generating component screenshots in an isolated temporary output...'
-pnpm screenshots:components:validate
+if [ -n "$SCREENSHOT_STORY_IMPORT_PATHS" ]; then
+  step component-screenshots pnpm screenshots:components:validate
+else
+  step component-coverage pnpm screenshots:components:coverage
+  printf '%s\n' 'No story changed: component capture skipped.'
+fi
 
 printf '%s\n' 'Generating deterministic route screenshots...'
 # Reuses the audit's Next build: both runs build with identical screenshot env.
-pnpm screenshots:routes --skip-build
+if [ -n "$SCREENSHOT_ROUTE_OUTPUTS" ]; then
+  step route-screenshots pnpm screenshots:routes --skip-build
+else
+  printf '%s\n' 'No route changed: route screenshots skipped.'
+fi
 
 printf '%s\n' 'Checking generated screenshots are committed...'
 dirty_screenshots=$(git status --porcelain --untracked-files=all -- ':(glob)src/**/screenshots/*.png' ':(glob)app/**/screenshots/*.png')
@@ -79,13 +129,25 @@ if [ -n "$dirty_screenshots" ]; then
 fi
 
 printf '%s\n' 'Running responsive CSS lint and lint-staged...'
-pnpm exec lint-staged --diff=origin/main...HEAD
+step lint-staged pnpm exec lint-staged --diff=origin/main...HEAD
 
 printf '%s\n' 'Running browser interaction coverage...'
-pnpm test:browser:coverage
+if [ "$PRE_PUSH_FULL" = 1 ]; then
+  step browser-coverage pnpm test:browser:coverage
+else
+  step browser-coverage pnpm test:browser:coverage --changed="$base" --passWithNoTests
+fi
 
 printf '%s\n' 'Running Next.js compatibility foundation test...'
-pnpm test:next-foundation
+step next-foundation pnpm test:next-foundation
 
 printf '%s\n' 'Running production build...'
-pnpm build
+if [ "$PRE_PUSH_BUILD" = 1 ]; then
+  step build pnpm build
+else
+  printf '%s\n' 'No app code changed: production build skipped.'
+fi
+
+# Last: fails the push when the whole run passed the budget, and lists the slowest steps.
+elapsed=$(( $(date +%s) - hook_started ))
+node scripts/pre-push-budget.mjs "$timing_log" "$elapsed"
