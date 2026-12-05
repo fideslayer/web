@@ -40,7 +40,7 @@ export function needsBuild(changed) {
 }
 
 // Resolves a relative import to a project file, or null for packages.
-export function resolveImport(fromFile, specifier, isFile) {
+function resolveImport(fromFile, specifier, isFile) {
   if (!specifier.startsWith(".")) return null;
   const base = posix.normalize(posix.join(posix.dirname(fromFile), specifier));
   const candidates = [
