@@ -31,8 +31,9 @@ export function createReportBlock(
 
 export function reportBlocksToTemplate(
   blocks: ReportTemplateBlock[],
+  translate: (key: TranslationKey) => string,
 ): Record<string, unknown> | null {
-  const normalized = normalizeReportBlocks(blocks);
+  const normalized = normalizeReportBlocks(blocks, translate);
   if (normalized.length === 0) return null;
   return {
     mode: "block_report_template",
@@ -48,8 +49,13 @@ export function reportBlocksToTemplate(
   };
 }
 
+/**
+ * A cleared title keeps the default title for the block type, so prompt text
+ * is never saved as the section title.
+ */
 export function normalizeReportBlocks(
   blocks: ReportTemplateBlock[],
+  translate: (key: TranslationKey) => string,
 ): ReportTemplateBlock[] {
   return blocks
     .map((block) => ({
@@ -60,7 +66,7 @@ export function normalizeReportBlocks(
     .filter((block) => block.title || block.prompt)
     .map((block) => ({
       ...block,
-      title: block.title || block.prompt,
+      title: block.title || translate(defaultTitle[block.type]),
     }));
 }
 
