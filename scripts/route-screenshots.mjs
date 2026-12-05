@@ -34,6 +34,7 @@ const scriptPath = fileURLToPath(import.meta.url);
 const webRoot = resolve(dirname(scriptPath), "..");
 const runA11y = process.argv.includes("--a11y");
 const skipBuild = process.argv.includes("--skip-build");
+const captureAfterAudit = process.argv.includes("--capture");
 const maxUnchangedScreenshotPixels = 50;
 
 // The pre-push hook sets this to the outputs its diff touches. Unset runs every route.
@@ -210,7 +211,8 @@ async function main() {
       timeout: 120_000,
     });
     // Themes use isolated contexts, so the a11y audit checks them concurrently.
-    const visitRoutes = async (colorScheme) => {
+    // The audit and the capture share this server. The parameter shadows runA11y per pass.
+    const visitRoutes = async (colorScheme, runA11y) => {
       const context = await browser.newContext({
         colorScheme,
         deviceScaleFactor: 1,
@@ -473,7 +475,15 @@ async function main() {
       }
       await context.close();
     };
-    await Promise.all(auditedColorSchemes.map(visitRoutes));
+    if (runA11y) {
+      await Promise.all(
+        auditedColorSchemes.map((scheme) => visitRoutes(scheme, true)),
+      );
+    }
+    // --capture adds the screenshot pass to the audit, in the same run and server.
+    if (!runA11y || captureAfterAudit) {
+      await Promise.all(["light"].map((scheme) => visitRoutes(scheme, false)));
+    }
   } finally {
     try {
       await browser?.close();
