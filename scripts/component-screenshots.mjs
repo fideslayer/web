@@ -111,7 +111,8 @@ function startStaticServer() {
 async function launchChromium() {
   const launchOptions = {
     args: ["--disable-gpu", "--force-color-profile=srgb"],
-    timeout: 30_000,
+    // Launch can exceed 30 s on a host under load; a longer wait keeps the run from failing.
+    timeout: 120_000,
   };
   try {
     return await chromium.launch(launchOptions);

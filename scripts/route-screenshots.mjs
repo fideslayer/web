@@ -206,7 +206,8 @@ async function main() {
     await waitForServer(baseUrl, server);
     browser = await chromium.launch({
       args: ["--disable-gpu", "--force-color-profile=srgb"],
-      timeout: 30_000,
+      // A host under load can take longer than 30 s to start Chromium.
+      timeout: 120_000,
     });
     // Themes use isolated contexts, so the a11y audit checks them concurrently.
     const visitRoutes = async (colorScheme) => {
