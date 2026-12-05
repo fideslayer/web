@@ -26,7 +26,6 @@ type TranslationVariables = Record<string, string>;
 
 type I18nContextValue = {
   locale: Locale;
-  pendingLocale: Locale | null;
   setLocale: (locale: Locale) => void;
   t: (key: TranslationKey, variables?: TranslationVariables) => string;
 };
@@ -46,7 +45,6 @@ export function I18nProvider({
   const [messages, setMessages] = useState<Messages | undefined>(() =>
     getLoadedMessages(locale),
   );
-  const [pendingLocale, setPendingLocale] = useState<Locale | null>(null);
   const requestedLocale = useRef<Locale | null>(null);
 
   // Loads the initial locale when it was not cached. setLocale loads before it switches.
@@ -84,17 +82,14 @@ export function I18nProvider({
   // Keeps the old language on screen until the next locale chunk arrives.
   const setLocale = useCallback((nextLocale: Locale) => {
     requestedLocale.current = nextLocale;
-    setPendingLocale(nextLocale);
     void loadMessages(nextLocale).then(
       (loaded) => {
         if (requestedLocale.current !== nextLocale) return;
         setLocaleState(nextLocale);
         setMessages(loaded);
-        setPendingLocale(null);
       },
       (error: unknown) => {
         if (requestedLocale.current !== nextLocale) return;
-        setPendingLocale(null);
         reportLoadFailure(nextLocale, error);
       },
     );
@@ -114,8 +109,8 @@ export function I18nProvider({
   );
 
   const value = useMemo(
-    () => ({ locale, pendingLocale, setLocale, t }),
-    [locale, pendingLocale, setLocale, t],
+    () => ({ locale, setLocale, t }),
+    [locale, setLocale, t],
   );
 
   if (!messages) return null;
