@@ -50,7 +50,10 @@ test("System IDs are stable routing, membership, and environment boundaries", ()
   const environmentPage = source("app/environments/page.tsx");
 
   assert.match(systemApi, /getSystem: \(systemId: string\)/);
-  assert.match(systemApi, /updateSystem: \(systemId: string, name: string\)/);
+  assert.match(
+    systemApi,
+    /updateSystem: \(\s*systemId: string,\s*name: string,\s*approvalScope\?: SystemApprovalScope,?\s*\)/,
+  );
   assert.match(systemApi, /`\/systems\/\$\{encodeURIComponent\(systemId\)\}`/);
   assert.match(environmentTypes, /system_id\?: string \| null/);
   assert.doesNotMatch(environmentTypes, /system_name\?:/);
@@ -73,6 +76,7 @@ test("System rename persists the System record without rewriting environments", 
   const environmentPage = source("app/environments/page.tsx");
 
   assert.match(hooks, /useRenameSystemMutation/);
+  assert.match(hooks, /useUpdateSystemApprovalScopeMutation/);
   assert.match(hooks, /api\.updateSystem/);
   assert.match(state, /useRenameSystemMutation\(\)/);
   assert.match(state, /renameSystem\.mutate/);

@@ -7,7 +7,7 @@ import type {
   EnvironmentSettings,
   EnvironmentSettingsResponse,
 } from "./apiTypes";
-import type { SystemRecord } from "./systems";
+import type { SystemApprovalScope, SystemRecord } from "./systems";
 import type { SystemMember, SystemMemberRole } from "./systemAccessTypes";
 
 export type TokenAttributeProfile = {
@@ -20,10 +20,15 @@ export type TokenAttributeProfile = {
 export const systemApi = {
   getSystem: (systemId: string) =>
     requestApi<SystemRecord>(`/systems/${encodeURIComponent(systemId)}`),
-  updateSystem: (systemId: string, name: string) =>
+  updateSystem: (
+    systemId: string,
+    name: string,
+    approvalScope?: SystemApprovalScope,
+  ) =>
     requestApi<SystemRecord>(`/systems/${encodeURIComponent(systemId)}`, {
       method: "PUT",
-      body: JSON.stringify({ name }),
+      // JSON.stringify drops an undefined approval_scope, so renames send only name.
+      body: JSON.stringify({ name, approval_scope: approvalScope }),
     }),
   getTokenAttributeProfile: () =>
     requestApi<TokenAttributeProfile>("/token-attribute-profile"),

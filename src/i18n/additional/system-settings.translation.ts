@@ -24,6 +24,18 @@ export const SYSTEM_SETTINGS_TRANSLATIONS = {
       "To confirm, enter the exact System name shown below.",
     "ui.system.deleteConfirmationLabel": "System name",
     "ui.system.deleteError": "The System could not be deleted. Try again.",
+    "ui.system.approvalTitle": "Pull request approval",
+    "ui.system.approvalDescription":
+      "Choose what one approved run covers. You can change this setting at any time.",
+    "ui.system.approvalScopeLabel": "Approval scope",
+    "ui.system.approvalHeadCommitOption":
+      "Each new commit needs its own approved run",
+    "ui.system.approvalPullRequestOption":
+      "One approved run covers the whole pull request",
+    "ui.system.saveApprovalScope": "Save approval setting",
+    "ui.system.approvalScopeSaved": "Pull request approval setting saved.",
+    "ui.system.approvalScopeError":
+      "The approval setting could not be saved. Try again.",
     ...SYSTEM_ACCESS_TRANSLATIONS.en,
   },
   hi: {
@@ -47,6 +59,18 @@ export const SYSTEM_SETTINGS_TRANSLATIONS = {
       "पुष्टि करने के लिए, नीचे दिखाया गया सटीक सिस्टम नाम दर्ज करें।",
     "ui.system.deleteConfirmationLabel": "सिस्टम का नाम",
     "ui.system.deleteError": "सिस्टम हटाया नहीं जा सका। फिर कोशिश करें।",
+    "ui.system.approvalTitle": "Pull request की स्वीकृति",
+    "ui.system.approvalDescription":
+      "चुनें कि एक स्वीकृत रन किस पर लागू होता है। यह सेटिंग कभी भी बदलें।",
+    "ui.system.approvalScopeLabel": "स्वीकृति का दायरा",
+    "ui.system.approvalHeadCommitOption":
+      "हर नए commit को अपना स्वीकृत रन चाहिए",
+    "ui.system.approvalPullRequestOption":
+      "एक स्वीकृत रन पूरे pull request को कवर करता है",
+    "ui.system.saveApprovalScope": "स्वीकृति सेटिंग सहेजें",
+    "ui.system.approvalScopeSaved": "Pull request की स्वीकृति सेटिंग सहेजी गई।",
+    "ui.system.approvalScopeError":
+      "स्वीकृति सेटिंग सहेजी नहीं जा सकी। फिर कोशिश करें।",
     ...SYSTEM_ACCESS_TRANSLATIONS.hi,
   },
   es: {
@@ -72,6 +96,19 @@ export const SYSTEM_SETTINGS_TRANSLATIONS = {
     "ui.system.deleteConfirmationLabel": "Nombre del sistema",
     "ui.system.deleteError":
       "No se pudo eliminar el sistema. Inténtalo de nuevo.",
+    "ui.system.approvalTitle": "Aprobación de pull requests",
+    "ui.system.approvalDescription":
+      "Elige qué cubre una ejecución aprobada. Puedes cambiar este ajuste en cualquier momento.",
+    "ui.system.approvalScopeLabel": "Alcance de la aprobación",
+    "ui.system.approvalHeadCommitOption":
+      "Cada commit nuevo necesita su propia ejecución aprobada",
+    "ui.system.approvalPullRequestOption":
+      "Una ejecución aprobada cubre todo el pull request",
+    "ui.system.saveApprovalScope": "Guardar ajuste de aprobación",
+    "ui.system.approvalScopeSaved":
+      "Ajuste de aprobación de pull request guardado.",
+    "ui.system.approvalScopeError":
+      "No se pudo guardar el ajuste de aprobación. Inténtalo de nuevo.",
     ...SYSTEM_ACCESS_TRANSLATIONS.es,
   },
   he: {
@@ -94,6 +131,17 @@ export const SYSTEM_SETTINGS_TRANSLATIONS = {
       "לאישור, יש להזין את שם המערכת המדויק שמופיע למטה.",
     "ui.system.deleteConfirmationLabel": "שם המערכת",
     "ui.system.deleteError": "לא ניתן היה למחוק את המערכת. נסו שוב.",
+    "ui.system.approvalTitle": "אישור Pull request",
+    "ui.system.approvalDescription":
+      "בחרו מה הרצה מאושרת אחת מכסה. אפשר לשנות הגדרה זו בכל עת.",
+    "ui.system.approvalScopeLabel": "היקף האישור",
+    "ui.system.approvalHeadCommitOption": "כל commit חדש צריך הרצה מאושרת משלו",
+    "ui.system.approvalPullRequestOption":
+      "הרצה מאושרת אחת מכסה את כל ה-Pull request",
+    "ui.system.saveApprovalScope": "שמירת הגדרת האישור",
+    "ui.system.approvalScopeSaved": "הגדרת אישור ה-Pull request נשמרה.",
+    "ui.system.approvalScopeError":
+      "לא ניתן היה לשמור את הגדרת האישור. נסו שוב.",
     ...SYSTEM_ACCESS_TRANSLATIONS.he,
   },
 } as const;

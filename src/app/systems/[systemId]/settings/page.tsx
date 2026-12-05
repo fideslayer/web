@@ -9,6 +9,7 @@ import { workspaceIdForRoute } from "../../../route-workspace";
 import { useSystemQuery } from "../../../queries/workspaceData";
 
 import { SystemAccessSettingsCard } from "./SystemAccessSettingsCard";
+import { SystemApprovalSettingsCard } from "./SystemApprovalSettingsCard";
 import { SystemDeleteSettingsCard } from "./SystemDeleteSettingsCard";
 import { SystemIdentitySettingsCard } from "./SystemIdentitySettingsCard";
 import { SystemSettingsResourceState } from "./SystemSettingsResourceState";
@@ -66,6 +67,7 @@ export function SystemSettingsPage() {
       </div>
       <SystemRunModelMap />
       <SystemIdentitySettingsCard isLoading={false} system={system} />
+      <SystemApprovalSettingsCard system={system} />
       <SystemAccessSettingsCard systemId={system.id} />
       <EnvironmentSettings
         flowCreationPath={

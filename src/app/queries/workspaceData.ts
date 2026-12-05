@@ -4,6 +4,7 @@ import { api } from "../../api";
 import { workspaceApi } from "../../apiWorkspace";
 import { registryClient } from "../../generated/registry-client";
 import { isRecord } from "../../type-guards";
+import type { SystemApprovalScope } from "../../systems";
 
 const queryKeys = {
   systems: (workspaceId: string) => ["systems", workspaceId] as const,
@@ -33,6 +34,25 @@ export function useRenameSystemMutation() {
   return useMutation({
     mutationFn: ({ systemId, name }: { systemId: string; name: string }) =>
       api.updateSystem(systemId, name),
+    onSuccess: (system) => {
+      queryClient.setQueryData(["system", system.id], system);
+      return queryClient.invalidateQueries({ queryKey: ["systems"] });
+    },
+  });
+}
+
+export function useUpdateSystemApprovalScopeMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      systemId,
+      name,
+      approvalScope,
+    }: {
+      systemId: string;
+      name: string;
+      approvalScope: SystemApprovalScope;
+    }) => api.updateSystem(systemId, name, approvalScope),
     onSuccess: (system) => {
       queryClient.setQueryData(["system", system.id], system);
       return queryClient.invalidateQueries({ queryKey: ["systems"] });
