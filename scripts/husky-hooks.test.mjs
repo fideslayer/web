@@ -171,3 +171,15 @@ test("pre-push runs the budget guard last with the wall-clock elapsed time", () 
     "budget guard must be the last command",
   );
 });
+
+test("the pinned browser container receives the pre-push screenshot filters", () => {
+  const wrapper = readFileSync(
+    resolve(webRoot, "scripts/in-pinned-browser.sh"),
+    "utf8",
+  );
+
+  assert.match(
+    wrapper,
+    /-e SCREENSHOT_ROUTE_OUTPUTS -e SCREENSHOT_STORY_IMPORT_PATHS/,
+  );
+});
