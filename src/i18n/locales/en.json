@@ -69,6 +69,7 @@
   "app.auth.errorNoSignInRequest": "Auth0 did not build a sign-in request.",
   "app.auth.errorNotConfigured": "Auth0 is not configured.",
   "app.auth.errorTokenAcquisition": "Access token acquisition failed",
+  "app.auth.magicLink.openInbox": "Open your inbox",
   "app.auth.magicLink.send": "Email me a sign-in link",
   "app.auth.magicLink.sent": "Check your email. Open the sign-in link in this browser to continue.",
   "app.auth.passwordless.codeHint": "It may take a few seconds to arrive. Check your spam folder too.",

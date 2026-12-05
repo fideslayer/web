@@ -69,6 +69,7 @@
   "app.auth.errorNoSignInRequest": "Auth0 לא יצר בקשת כניסה.",
   "app.auth.errorNotConfigured": "Auth0 אינו מוגדר.",
   "app.auth.errorTokenAcquisition": "קבלת אסימון הגישה נכשלה",
+  "app.auth.magicLink.openInbox": "פתיחת תיבת הדואר",
   "app.auth.magicLink.send": "שליחת קישור כניסה באימייל",
   "app.auth.magicLink.sent": "יש לבדוק את האימייל. יש לפתוח את קישור הכניסה בדפדפן הזה כדי להמשיך.",
   "app.auth.passwordless.codeHint": "הקוד עשוי להגיע תוך כמה שניות. יש לבדוק גם בתיקיית הספאם.",

@@ -8,6 +8,7 @@ import {
   auth0RedirectUri,
 } from "./authConfig";
 import { AuthScreen } from "./AuthScreen";
+import { inboxProviders } from "./inbox-providers";
 import { MagicLinkError, sendMagicLink } from "./magic-link";
 import type { TranslationKey } from "../i18n";
 
@@ -24,23 +25,28 @@ function signInErrorText(
 export function UniversalEmailSignIn({
   loginWithRedirect,
   returnTo = "/",
+  initialLinkSent = false,
 }: {
   loginWithRedirect: LoginWithRedirect;
   returnTo?: string;
+  initialLinkSent?: boolean;
 }) {
   const { t } = useTranslation();
   const [email, setEmail] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
+  const [linkSent, setLinkSent] = useState(initialLinkSent);
   const formRef = useRef<HTMLFormElement>(null);
 
   const handleMagicLink = async () => {
     if (!formRef.current?.reportValidity()) return;
     setIsSubmitting(true);
     setStatus(null);
+    setLinkSent(false);
     try {
       await sendMagicLink(email.trim(), returnTo, loginWithRedirect);
       setStatus(t("app.auth.magicLink.sent"));
+      setLinkSent(true);
     } catch (error) {
       setStatus(signInErrorText(error, t));
     } finally {
@@ -52,6 +58,7 @@ export function UniversalEmailSignIn({
     event.preventDefault();
     setIsSubmitting(true);
     setStatus(null);
+    setLinkSent(false);
     try {
       await loginWithRedirect({
         appState: { returnTo },
@@ -64,9 +71,7 @@ export function UniversalEmailSignIn({
         },
       });
     } catch (error) {
-      setStatus(
-        error instanceof Error ? error.message : t("app.auth.error.title"),
-      );
+      setStatus(signInErrorText(error, t));
       setIsSubmitting(false);
     }
   };
@@ -119,6 +124,25 @@ export function UniversalEmailSignIn({
           <p className="auth-status" role="status" aria-live="polite">
             {status}
           </p>
+        ) : null}
+        {linkSent ? (
+          <>
+            <p className="auth-hint">{t("app.auth.magicLink.openInbox")}</p>
+            <ul className="auth-inbox-links">
+              {inboxProviders.map((provider) => (
+                <li key={provider.name}>
+                  <a
+                    className="auth-inbox-link"
+                    href={provider.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {provider.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
         ) : null}
       </form>
     </AuthScreen>
