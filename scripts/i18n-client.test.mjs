@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync, statSync } from "node:fs";
 import { test } from "vitest";
 import { join } from "node:path";
+import { readLocaleText } from "./locale-source.mjs";
 
 const root = new URL("..", import.meta.url).pathname;
 const sourceDirectory = join(root, "src");
@@ -24,7 +25,7 @@ test("profile menu in the upper right owns settings navigation", () => {
   const shellLayoutStyles = read("app-shell.part-1.css");
   const profileMenuStyles = read("app-shell.part-2.css");
   const styles = read("styles.css");
-  const i18n = read("i18n/locales/en.json");
+  const i18n = readLocaleText(sourceDirectory, "en");
   const profileMenu = read("components/ProfileMenu/ProfileMenu.tsx");
   const surface = `${layout}
 ${shellStyles}
@@ -99,7 +100,7 @@ ${profileMenu}`;
 test("client exposes English, Spanish, Hebrew, and Hindi i18n preferences without server coupling", () => {
   assertFile("i18n/index.tsx");
   assertFile("i18n/locales.ts");
-  assertFile("i18n/locales/en.json");
+  assertFile("i18n/locales/en/index.ts");
   assertFile("components/LanguageToggle/LanguageToggle.tsx");
   const clientProviders = read("next/ClientProviders.tsx");
   const i18n = read("i18n/index.tsx");
@@ -130,7 +131,7 @@ ${languageToggleStory}`;
   );
   assert.match(
     translations,
-    /\.\/locales\/en\.json[\s\S]*\.\/locales\/es\.json[\s\S]*\.\/locales\/he\.json[\s\S]*\.\/locales\/hi\.json/,
+    /\.\/locales\/en[\s\S]*\.\/locales\/es[\s\S]*\.\/locales\/he[\s\S]*\.\/locales\/hi/,
     "each locale should load its own JSON catalog",
   );
   assert.match(
@@ -188,9 +189,9 @@ test("agent, onboarding, and run setup labels use translated copy", () => {
   const runSetup = read(
     "components/RunSetupPage/IntegratedEnvironmentSetup.tsx",
   );
-  const agentTranslations = read("i18n/locales/en.json");
-  const onboardingTranslations = read("i18n/locales/en.json");
-  const workflowTranslations = read("i18n/locales/en.json");
+  const agentTranslations = readLocaleText(sourceDirectory, "en");
+  const onboardingTranslations = readLocaleText(sourceDirectory, "en");
+  const workflowTranslations = readLocaleText(sourceDirectory, "en");
 
   assert.match(
     agentPrompts,

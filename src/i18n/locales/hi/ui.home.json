@@ -1,0 +1,11 @@
+{
+  "ui.home.loadFailed": "आपका सिस्टम अवलोकन लोड नहीं हो सका",
+  "ui.home.loadFailedDescription": "अपना कनेक्शन जाँचें और फिर कोशिश करें। आपके सहेजे गए सिस्टम, फ़्लो, रिपोर्ट और रन नहीं बदले हैं।",
+  "ui.home.loading": "आपका सिस्टम अवलोकन लोड हो रहा है…",
+  "ui.home.retry": "फिर कोशिश करें",
+  "ui.home.returnToSystems": "सिस्टम पर लौटें",
+  "ui.home.selectedSystem": "चयनित सिस्टम",
+  "ui.home.selectedSystemDescription": "सिस्टम फ़्लो और वातावरण का स्वामी है। नीचे दिए गए रन केवल इस चयनित सिस्टम के हैं।",
+  "ui.home.selectedSystemUnavailable": "चयनित सिस्टम उपलब्ध नहीं है",
+  "ui.home.selectedSystemUnavailableDescription": "यह सिस्टम हटाया गया हो सकता है या अब आपके लिए उपलब्ध नहीं है। दूसरा सिस्टम चुनने के लिए अपने सिस्टम पर लौटें।"
+}

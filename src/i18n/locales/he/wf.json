@@ -1,0 +1,10 @@
+{
+  "wf.auth.checking": "בודק את ההפעלה שלך",
+  "wf.auth.failed": "האימות נכשל",
+  "wf.auth.secureAccess": "גישה מאובטחת",
+  "wf.auth.signIn": "כניסה ל־FidesLayer",
+  "wf.auth.signedIn": "מחובר",
+  "wf.detail.agentReport": "דוח הסוכן",
+  "wf.detail.noChanges": "לא זוהו שינויים משמעותיים.",
+  "wf.detail.reason": "סיבה"
+}

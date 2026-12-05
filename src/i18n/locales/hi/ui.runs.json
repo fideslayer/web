@@ -1,0 +1,20 @@
+{
+  "ui.runs.agent": "एजेंट {score}",
+  "ui.runs.agentScore": "एजेंट स्कोर: {score}",
+  "ui.runs.archived": "संग्रहीत",
+  "ui.runs.cancelDelete": "रद्द करें",
+  "ui.runs.confirmDelete": "रन हटाएँ",
+  "ui.runs.delete": "रन हटाएँ",
+  "ui.runs.deleteConfirm": "क्या इस रन को सॉफ़्ट-डिलीट करें? इसका निष्पादन रिकॉर्ड और आर्टिफ़ैक्ट सुरक्षित रहेंगे।",
+  "ui.runs.executeLocal": "मेरे स्थानीय एजेंट के साथ चलाएँ",
+  "ui.runs.executeRemote": "दूरस्थ रूप से चलाएँ",
+  "ui.runs.flows": "फ़्लो",
+  "ui.runs.noActive": "कोई सक्रिय रन नहीं।",
+  "ui.runs.none": "अभी तक कोई रन नहीं।",
+  "ui.runs.showArchived": "संग्रहीत दिखाएँ ({count})",
+  "ui.runs.summaryCompleted": "पूर्ण: {value}",
+  "ui.runs.summaryRun": "रन: {value}",
+  "ui.runs.summaryStatus": "स्थिति: {value}",
+  "ui.runs.title": "रन",
+  "ui.runs.viewFlow": "फ़्लो देखें: {name}"
+}

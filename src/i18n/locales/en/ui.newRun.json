@@ -1,0 +1,11 @@
+{
+  "ui.newRun.description": "Capture the change, environment, flow goal, Report questions, and evidence expectations before runtime starts.",
+  "ui.newRun.eyebrow": "Run setup",
+  "ui.newRun.flowsUnavailable": "Flows could not be loaded.",
+  "ui.newRun.loadFailed": "Run setup could not be loaded",
+  "ui.newRun.loadFailedDescription": "Flows or Reports could not be loaded. Try again before starting a Run.",
+  "ui.newRun.loading": "Loading Run setup…",
+  "ui.newRun.reportsUnavailable": "Reports could not be loaded.",
+  "ui.newRun.retry": "Try again",
+  "ui.newRun.title": "Start a validation run"
+}

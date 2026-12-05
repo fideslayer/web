@@ -1,4 +1,7 @@
 // Single source of truth for locale metadata. Each locale loads as its own chunk.
+// Type-only: the en catalog is not bundled by this import.
+import type enMessages from "./locales/en";
+
 export const LOCALES = [
   { code: "en", nativeName: "English", dir: "ltr" },
   { code: "es", nativeName: "Español", dir: "ltr" },
@@ -7,19 +10,14 @@ export const LOCALES = [
 ] as const;
 
 export type Locale = (typeof LOCALES)[number]["code"];
-// Type-only: the JSON is not bundled by this import.
-export type TranslationKey = keyof typeof import("./locales/en.json");
+export type TranslationKey = keyof typeof enMessages;
 export type Messages = Record<TranslationKey, string>;
 
 const LOADERS: Record<Locale, () => Promise<Messages>> = {
-  en: () =>
-    import("./locales/en.json").then((m) => m.default satisfies Messages),
-  es: () =>
-    import("./locales/es.json").then((m) => m.default satisfies Messages),
-  he: () =>
-    import("./locales/he.json").then((m) => m.default satisfies Messages),
-  hi: () =>
-    import("./locales/hi.json").then((m) => m.default satisfies Messages),
+  en: () => import("./locales/en").then((m) => m.default satisfies Messages),
+  es: () => import("./locales/es").then((m) => m.default satisfies Messages),
+  he: () => import("./locales/he").then((m) => m.default satisfies Messages),
+  hi: () => import("./locales/hi").then((m) => m.default satisfies Messages),
 };
 
 const cache = new Map<Locale, Messages>();

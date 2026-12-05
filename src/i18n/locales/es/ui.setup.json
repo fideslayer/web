@@ -1,0 +1,23 @@
+{
+  "ui.setup.changeKind.branch": "Rama",
+  "ui.setup.changeKind.manualCheck": "Revisión manual",
+  "ui.setup.changeKind.releaseCandidate": "Candidato de lanzamiento",
+  "ui.setup.help.changeContext": "Explica qué evalúa la validación. Solo es metadato del informe: todas las opciones usan el mismo disparador de ejecución del backend y el mismo flujo de evidencia.",
+  "ui.setup.help.changeType": "Elige el tipo de cambio para que el informe indique si fue una revisión manual, un PR, una rama o un candidato de lanzamiento. No crea una ruta de disparo separada.",
+  "ui.setup.help.connectFlows": "Selecciona los flujos guardados que esta validación debe ejecutar en el entorno seleccionado. Los flujos nuevos se crean por separado y la configuración de ejecución nunca los crea.",
+  "ui.setup.help.environment": "El entorno seleccionado añade una instrucción de acceso guardada a esta ejecución.",
+  "ui.setup.help.existingFlows": "Selecciona flujos guardados cuando esta validación deba cubrir varios recorridos. Déjalos sin marcar para un informe centrado en un solo flujo.",
+  "ui.setup.help.flows": "Cada flujo guardado seleccionado se convierte en una ejecución iniciada por el backend. El resultado agrupado se convierte en un recibo de validación revisable.",
+  "ui.setup.help.initialPrompt": "Este prompt guardado indica al agente cómo acceder al entorno seleccionado.",
+  "ui.setup.help.receipt": "El recibo es la última comprobación humana antes de que empiece la ejecución. Muestra el sistema, el paquete de flujos, las preguntas del informe y las expectativas de evidencia que darán forma al resultado de la validación.",
+  "ui.setup.help.reference": "Una referencia legible, como un número de PR, un nombre de rama o una etiqueta RC. Ayuda a los revisores a relacionar los hallazgos del informe y la evidencia con el cambio revisado.",
+  "ui.setup.help.report": "Los informes del espacio de trabajo seleccionados definen las preguntas reutilizables y los requisitos de evidencia de esta validación.",
+  "ui.setup.help.summary": "Contexto breve para el agente y el revisor. Úsalo para explicar por qué existe esta validación y qué comportamiento inusual o riesgo debe vigilar el informe.",
+  "ui.setup.help.system": "Un flujo pertenece a un sistema. La ejecución resuelve internamente el entorno predeterminado gestionado de ese sistema, así que quienes crean flujos nunca eligen un entorno.",
+  "ui.setup.help.trigger": "El disparador unificado inicia una ejecución por cada flujo guardado seleccionado y las une a una sola superficie de revisión.",
+  "ui.setup.manualValidation": "Validación manual",
+  "ui.setup.phase.collectingEvidence": "Recopilando evidencia",
+  "ui.setup.phase.reportReady": "Informe listo",
+  "ui.setup.stepOf": "Paso {step} de {total}",
+  "ui.setup.summaryPlaceholder": "Resumen breve del cambio del producto o de la comprobación manual"
+}

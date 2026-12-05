@@ -1,0 +1,19 @@
+{
+  "app.dashboard.clock": "שעון",
+  "app.dashboard.clockAt": "שעון · {timeZone}",
+  "app.dashboard.clockDateTime": "{date}, {time} · {timeZone}",
+  "app.dashboard.localTime": "זמן מקומי",
+  "app.dashboard.workspaceSystems": "מערכות סביבת העבודה",
+  "app.dashboard.workspaceSystems.clear": "ניקוי הבחירה",
+  "app.dashboard.workspaceSystems.cue": "הקשר",
+  "app.dashboard.workspaceSystems.empty": "בסביבת העבודה הזו עדיין אין מערכות.",
+  "app.dashboard.workspaceSystems.error": "לא הצלחנו לטעון את המערכות שלך.",
+  "app.dashboard.workspaceSystems.list": "מערכות בסביבת העבודה הזו",
+  "app.dashboard.workspaceSystems.loading": "טוען מערכות…",
+  "app.dashboard.workspaceSystems.noSelection": "לא נבחרה מערכת",
+  "app.dashboard.workspaceSystems.none": "לא נבחרה מערכת. הסוכן משתמש בהקשר של סביבת העבודה.",
+  "app.dashboard.workspaceSystems.retry": "ניסיון חוזר",
+  "app.dashboard.workspaceSystems.select": "שימוש ב־{name} כהקשר לשיחה",
+  "app.dashboard.workspaceSystems.selected": "הסוכן משתמש ב־{name} כהקשר.",
+  "app.dashboard.workspaceSystems.selectedBadge": "נבחרה"
+}

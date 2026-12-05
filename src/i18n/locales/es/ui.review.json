@@ -1,0 +1,14 @@
+{
+  "ui.review.accept": "Aceptar",
+  "ui.review.at": "a las",
+  "ui.review.decision.block": "Bloqueo",
+  "ui.review.decision.exception": "Excepción",
+  "ui.review.decision.pass": "Aprobado",
+  "ui.review.exception": "Excepción",
+  "ui.review.exceptionLabel": "Decisión de excepción",
+  "ui.review.marked": "Marcado",
+  "ui.review.note": "Nota de revisión (opcional)",
+  "ui.review.stopRun": "Detener ejecución",
+  "ui.review.stopStartup": "Detener inicio",
+  "ui.review.title": "Revisión humana"
+}

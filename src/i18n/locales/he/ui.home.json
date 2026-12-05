@@ -1,0 +1,11 @@
+{
+  "ui.home.loadFailed": "לא ניתן היה לטעון את סקירת המערכות",
+  "ui.home.loadFailedDescription": "יש לבדוק את החיבור ולנסות שוב. המערכות, הזרימות, הדוחות וההרצות השמורים לא השתנו.",
+  "ui.home.loading": "סקירת המערכות נטענת…",
+  "ui.home.retry": "ניסיון חוזר",
+  "ui.home.returnToSystems": "חזרה למערכות",
+  "ui.home.selectedSystem": "מערכת נבחרת",
+  "ui.home.selectedSystemDescription": "המערכת מכילה את הזרימות והסביבות. ההרצות המוצגות שייכות רק למערכת שנבחרה.",
+  "ui.home.selectedSystemUnavailable": "המערכת שנבחרה אינה זמינה",
+  "ui.home.selectedSystemUnavailableDescription": "ייתכן שהמערכת הוסרה או שאינה זמינה לך עוד. יש לחזור למערכות כדי לבחור מערכת אחרת."
+}

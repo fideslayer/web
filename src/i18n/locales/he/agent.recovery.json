@@ -1,0 +1,14 @@
+{
+  "agent.recovery.connecting.action": "מתחבר מחדש לסוכן…",
+  "agent.recovery.connecting.detail": "FidesLayer בודקת את חיבור הסוכן. סביבת העבודה שלך נשארת זמינה.",
+  "agent.recovery.connecting.title": "מתחבר מחדש לסוכן",
+  "agent.recovery.consent.detail": "הסוכן זקוק להרשאה לפני שיוכל לעזור. יש להתחבר מחדש כדי להמשיך.",
+  "agent.recovery.consent.title": "נדרשת הרשאה לסוכן",
+  "agent.recovery.network.detail": "FidesLayer לא הצליחה להגיע לסוכן. יש לבדוק את החיבור ולנסות שוב.",
+  "agent.recovery.network.title": "חיבור הסוכן נותק",
+  "agent.recovery.reconnect": "התחברות מחדש לסוכן",
+  "agent.recovery.session.detail": "צריך לרענן את הפעלת הסוכן. יש להתחבר מחדש כדי להמשיך.",
+  "agent.recovery.session.title": "תוקף הפעלת הסוכן פג",
+  "agent.recovery.unavailable.detail": "הסוכן אינו זמין זמנית. סביבת העבודה שלך נשארת זמינה.",
+  "agent.recovery.unavailable.title": "הסוכן אינו זמין"
+}

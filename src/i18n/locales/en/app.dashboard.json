@@ -1,0 +1,19 @@
+{
+  "app.dashboard.clock": "Clock",
+  "app.dashboard.clockAt": "Clock · {timeZone}",
+  "app.dashboard.clockDateTime": "{date}, {time} · {timeZone}",
+  "app.dashboard.localTime": "Local time",
+  "app.dashboard.workspaceSystems": "Workspace systems",
+  "app.dashboard.workspaceSystems.clear": "Clear selection",
+  "app.dashboard.workspaceSystems.cue": "Context",
+  "app.dashboard.workspaceSystems.empty": "This workspace has no systems yet.",
+  "app.dashboard.workspaceSystems.error": "We could not load your systems.",
+  "app.dashboard.workspaceSystems.list": "Systems in this workspace",
+  "app.dashboard.workspaceSystems.loading": "Loading systems…",
+  "app.dashboard.workspaceSystems.noSelection": "No system selected",
+  "app.dashboard.workspaceSystems.none": "No system selected. The assistant uses workspace-level context.",
+  "app.dashboard.workspaceSystems.retry": "Try again",
+  "app.dashboard.workspaceSystems.select": "Use {name} as the conversation context",
+  "app.dashboard.workspaceSystems.selected": "The assistant is using {name} as context.",
+  "app.dashboard.workspaceSystems.selectedBadge": "Selected"
+}

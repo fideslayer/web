@@ -110,9 +110,9 @@ without its PNG, coverage requires committed stories and screenshots for every
 plugin, and the pre-push guard rejects modified, staged, or untracked plugin PNGs.
 
 Plugin UI copy (labels, accessibility text, and fallback labels) lives in the
-flat per-locale JSON files under `src/i18n/locales/` (`en.json`, `es.json`,
-`he.json`, `hi.json`). Each locale loads as its own chunk. `src/i18n/locales.test.ts`
-enforces identical keys, non-empty values, and matching placeholders in every
+per-area JSON files under `src/i18n/locales/<code>/` (`en`, `es`, `he`, `hi`).
+Each locale loads as its own chunk. `src/i18n/locales.test.ts`
+enforces identical files and keys, non-empty values, and matching placeholders in every
 locale. The `satisfies Messages` loaders in `src/i18n/locales.ts` make tsc fail
 when a locale misses a key. Components keep using the shared typed
 `useTranslation` provider for interpolation and RTL behavior. Do not duplicate

@@ -1,0 +1,18 @@
+{
+  "onboarding.agentQuestion": "מה השם של המערכת?",
+  "onboarding.agentWelcome": "היי! בואו ניצור את המערכת החדשה שלך.",
+  "onboarding.back": "חזרה לסביבת העבודה",
+  "onboarding.description": "אפשר לבחור שיחה מודרכת עם הסוכן או להגדיר את המערכת הראשונה באופן ידני. ניתן להחליף מסלול בכל שלב.",
+  "onboarding.eyebrow": "צעדים ראשונים",
+  "onboarding.guided.action": "התחלה עם הסוכן",
+  "onboarding.guided.description": "יש לתאר מה רוצים לבדוק. הסוכן יעזור לבחור מערכת, לעצב את הזרימה הראשונה ולהכין את הדרך להרצה.",
+  "onboarding.guided.label": "01 · מודרך",
+  "onboarding.guided.title": "להתקדם עם הסוכן",
+  "onboarding.manual.action": "פתיחת הגדרה ידנית",
+  "onboarding.manual.description": "יצירת המערכת הראשונה והגדרת גבול המוצר או האתר באופן ידני, ולאחר מכן המשך לזרימות ולסביבות.",
+  "onboarding.manual.label": "02 · ידני",
+  "onboarding.manual.title": "הגדרה ידנית",
+  "onboarding.note": "אין בדף הזה פעולה בלתי הפיכה. פרטי ההגדרה ייבדקו לפני שמירה או הרצה.",
+  "onboarding.options": "אפשרויות הגדרה",
+  "onboarding.title": "איך רוצים להגדיר את FidesLayer?"
+}

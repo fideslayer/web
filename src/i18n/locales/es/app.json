@@ -1,0 +1,19 @@
+{
+  "app.api.requestFailed": "La solicitud a la API falló: HTTP {status}",
+  "app.error.copy": "El espacio de trabajo no pudo terminar de mostrarse. Intenta recuperar la vista actual o recarga la aplicación si el problema continúa.",
+  "app.error.details": "Detalles técnicos",
+  "app.error.eyebrow": "Espacio de trabajo de FidesLayer",
+  "app.error.fallbackMessage": "Un error inesperado interrumpió el espacio de trabajo.",
+  "app.error.reload": "Recargar la aplicación",
+  "app.error.retry": "Intentar de nuevo",
+  "app.error.title": "Algo salió mal",
+  "app.notFound.backHome": "Volver al inicio",
+  "app.notFound.description": "La página que buscas no existe o el enlace puede estar roto. Comprueba la dirección o vuelve al inicio de tu espacio de trabajo.",
+  "app.notFound.eyebrow": "Espacio de trabajo de FidesLayer",
+  "app.notFound.title": "Página no encontrada",
+  "app.theme.dark": "Oscuro",
+  "app.theme.groupAria": "Elegir tema de color",
+  "app.theme.label": "Tema",
+  "app.theme.light": "Claro",
+  "app.theme.switcherAria": "Modo de tema"
+}

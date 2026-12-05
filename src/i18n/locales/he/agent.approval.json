@@ -1,0 +1,20 @@
+{
+  "agent.approval.always": "אישור תמידי",
+  "agent.approval.approveAll": "אישור כל הפעולות",
+  "agent.approval.batchCompatibility": "באצווה השמורה הזו אי אפשר לשלב אישור וביטול. דבר לא נשלח. אפשר לשנות את הבחירות, לאשר את כל הפעולות או לבטל את האצווה כולה. בחירות באישור תמידי נשמרות באישור הכול.",
+  "agent.approval.cancel": "ביטול",
+  "agent.approval.cancelAll": "ביטול האצווה כולה",
+  "agent.approval.error": "לא ניתן לאמת את התשובה. יש לשחזר את השיחה כדי לבדוק את מצב השרת לפני החלטה נוספת.",
+  "agent.approval.grants": "פקודות מאושרות תמיד בשיחה זו",
+  "agent.approval.grantsError": "לא ניתן לאמת את הרשאות השיחה. יש לנסות שוב.",
+  "agent.approval.loadingGrants": "טוען הרשאות שיחה…",
+  "agent.approval.noGrants": "אין",
+  "agent.approval.once": "אישור",
+  "agent.approval.pending": "שולח החלטות…",
+  "agent.approval.restore": "שחזור השיחה",
+  "agent.approval.retry": "ניסיון חוזר",
+  "agent.approval.reviewAll": "יש לבחור עבור כל פעולה. השינויים נשלחים רק לאחר בדיקת כל הפעולות.",
+  "agent.approval.revoke": "ביטול כל האישורים",
+  "agent.approval.scope": "אישור תמידי מאפשר את אותו סוג פקודה בשיחה הנוכחית בלבד. אפשר לבטל אותו בהרשאות השיחה.",
+  "agent.approval.title": "בדיקת השינויים המוצעים"
+}

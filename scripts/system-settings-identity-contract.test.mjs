@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "vitest";
+import { readLocaleText } from "./locale-source.mjs";
 
 const root = new URL("..", import.meta.url).pathname;
 
@@ -24,7 +25,7 @@ test("System Configuration lets a user rename a persisted System safely", () => 
 
 test("System identity copy is localized in every supported language", () => {
   const translations = ["en", "es", "he", "hi"]
-    .map((locale) => read(`src/i18n/locales/${locale}.json`))
+    .map((locale) => readLocaleText(`${root}src`, locale))
     .join("\n");
 
   for (const key of [

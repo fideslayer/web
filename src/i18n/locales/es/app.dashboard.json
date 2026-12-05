@@ -1,0 +1,19 @@
+{
+  "app.dashboard.clock": "Reloj",
+  "app.dashboard.clockAt": "Reloj · {timeZone}",
+  "app.dashboard.clockDateTime": "{date}, {time} · {timeZone}",
+  "app.dashboard.localTime": "Hora local",
+  "app.dashboard.workspaceSystems": "Sistemas del espacio de trabajo",
+  "app.dashboard.workspaceSystems.clear": "Borrar selección",
+  "app.dashboard.workspaceSystems.cue": "Contexto",
+  "app.dashboard.workspaceSystems.empty": "Este espacio de trabajo todavía no tiene sistemas.",
+  "app.dashboard.workspaceSystems.error": "No pudimos cargar tus sistemas.",
+  "app.dashboard.workspaceSystems.list": "Sistemas de este espacio de trabajo",
+  "app.dashboard.workspaceSystems.loading": "Cargando sistemas…",
+  "app.dashboard.workspaceSystems.noSelection": "Ningún sistema seleccionado",
+  "app.dashboard.workspaceSystems.none": "Ningún sistema seleccionado. El asistente usa el contexto del espacio de trabajo.",
+  "app.dashboard.workspaceSystems.retry": "Intentar de nuevo",
+  "app.dashboard.workspaceSystems.select": "Usar {name} como contexto de la conversación",
+  "app.dashboard.workspaceSystems.selected": "El asistente usa {name} como contexto.",
+  "app.dashboard.workspaceSystems.selectedBadge": "Seleccionado"
+}

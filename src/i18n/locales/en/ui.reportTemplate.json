@@ -1,0 +1,14 @@
+{
+  "ui.reportTemplate.defaultEvidence": "Attach proof from the run, such as screenshots, timelines, traces, or logs.",
+  "ui.reportTemplate.defaultEvidenceTitle": "Evidence requirement",
+  "ui.reportTemplate.defaultQuestion": "What should the reviewer know before trusting the validation recommendation?",
+  "ui.reportTemplate.defaultQuestionTitle": "Reviewer question",
+  "ui.reportTemplate.defaultSection": "Validation confidence summary",
+  "ui.reportTemplate.defaultSectionInstruction": "Summarize what changed, what was tested, and the human review context.",
+  "ui.reportTemplate.placeholderEvidence": "Evidence name, e.g. Checkout screenshot",
+  "ui.reportTemplate.placeholderEvidenceHint": "Evidence the agent must collect or link",
+  "ui.reportTemplate.placeholderQuestion": "Question title, e.g. Login works",
+  "ui.reportTemplate.placeholderQuestionHint": "Question the agent must answer with rationale and confidence",
+  "ui.reportTemplate.placeholderSection": "Section title, e.g. Validation confidence summary",
+  "ui.reportTemplate.placeholderSectionHint": "Instructions for this Report section"
+}

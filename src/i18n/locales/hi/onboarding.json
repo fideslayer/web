@@ -1,0 +1,18 @@
+{
+  "onboarding.agentQuestion": "सिस्टम का नाम क्या है?",
+  "onboarding.agentWelcome": "नमस्ते! आइए अपना नया सिस्टम बनाएँ।",
+  "onboarding.back": "कार्यस्थान पर वापस जाएँ",
+  "onboarding.description": "एजेंट के साथ निर्देशित बातचीत चुनें या अपना पहला सिस्टम स्वयं कॉन्फ़िगर करें। आप किसी भी समय पथ बदल सकते हैं।",
+  "onboarding.eyebrow": "पहले कदम",
+  "onboarding.guided.action": "एजेंट से शुरुआत करें",
+  "onboarding.guided.description": "वर्णन करें कि आप क्या सत्यापित करना चाहते हैं। एजेंट आपको एक सिस्टम चुनने, पहला फ़्लो तैयार करने और रन के लिए पथ तैयार करने में मदद करेगा।",
+  "onboarding.guided.label": "01 · मार्गदर्शन किया गया",
+  "onboarding.guided.title": "एजेंट के साथ आगे बढ़ें",
+  "onboarding.manual.action": "मैन्युअल सेटअप खोलें",
+  "onboarding.manual.description": "अपना पहला सिस्टम बनाएँ और उसके उत्पाद या साइट की सीमा स्वयं परिभाषित करें, फिर फ़्लो और वातावरण में आगे बढ़ें।",
+  "onboarding.manual.label": "02 · मैनुअल",
+  "onboarding.manual.title": "मैन्युअल रूप से सेट करें",
+  "onboarding.note": "इस पृष्ठ पर कोई अपरिवर्तनीय कार्रवाई नहीं होती। कुछ भी सहेजने या चलाने से पहले आप सेटअप विवरण की समीक्षा करेंगे।",
+  "onboarding.options": "सेटअप विकल्प",
+  "onboarding.title": "FidesLayer को आप कैसे सेट अप करना चाहते हैं?"
+}

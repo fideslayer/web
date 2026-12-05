@@ -1,0 +1,11 @@
+{
+  "ui.newRun.description": "रनटाइम शुरू होने से पहले बदलाव, वातावरण, फ़्लो लक्ष्य, रिपोर्ट प्रश्न और साक्ष्य अपेक्षाएँ कैप्चर करें।",
+  "ui.newRun.eyebrow": "रन सेटअप",
+  "ui.newRun.flowsUnavailable": "फ़्लो लोड नहीं हो सके।",
+  "ui.newRun.loadFailed": "रन सेटअप लोड नहीं हो सका",
+  "ui.newRun.loadFailedDescription": "फ़्लो या रिपोर्ट लोड नहीं हो सके। रन शुरू करने से पहले फिर कोशिश करें।",
+  "ui.newRun.loading": "रन सेटअप लोड हो रहा है…",
+  "ui.newRun.reportsUnavailable": "रिपोर्ट लोड नहीं हो सकीं।",
+  "ui.newRun.retry": "फिर कोशिश करें",
+  "ui.newRun.title": "सत्यापन रन शुरू करें"
+}

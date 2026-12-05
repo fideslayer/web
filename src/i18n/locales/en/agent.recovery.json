@@ -1,0 +1,14 @@
+{
+  "agent.recovery.connecting.action": "Reconnecting assistant…",
+  "agent.recovery.connecting.detail": "FidesLayer is checking the assistant connection. Your workspace remains available.",
+  "agent.recovery.connecting.title": "Reconnecting assistant",
+  "agent.recovery.consent.detail": "The assistant needs permission before it can help. Reconnect to continue.",
+  "agent.recovery.consent.title": "Assistant permission needed",
+  "agent.recovery.network.detail": "FidesLayer could not reach the assistant. Check your connection, then try again.",
+  "agent.recovery.network.title": "Assistant connection interrupted",
+  "agent.recovery.reconnect": "Reconnect assistant",
+  "agent.recovery.session.detail": "Your assistant session needs to be refreshed. Reconnect to continue.",
+  "agent.recovery.session.title": "Assistant session expired",
+  "agent.recovery.unavailable.detail": "The assistant is temporarily unavailable. Your workspace remains available.",
+  "agent.recovery.unavailable.title": "Assistant unavailable"
+}

@@ -1,0 +1,20 @@
+{
+  "ui.runs.agent": "agent {score}",
+  "ui.runs.agentScore": "agent score: {score}",
+  "ui.runs.archived": "archived",
+  "ui.runs.cancelDelete": "Cancel",
+  "ui.runs.confirmDelete": "Delete run",
+  "ui.runs.delete": "Delete run",
+  "ui.runs.deleteConfirm": "Soft-delete this run? Its execution record and artifacts will be retained.",
+  "ui.runs.executeLocal": "Run with my local agent",
+  "ui.runs.executeRemote": "Run remotely",
+  "ui.runs.flows": "Flows",
+  "ui.runs.noActive": "No active runs.",
+  "ui.runs.none": "No runs yet.",
+  "ui.runs.showArchived": "Show archived ({count})",
+  "ui.runs.summaryCompleted": "completed: {value}",
+  "ui.runs.summaryRun": "run: {value}",
+  "ui.runs.summaryStatus": "status: {value}",
+  "ui.runs.title": "Runs",
+  "ui.runs.viewFlow": "View Flow: {name}"
+}

@@ -1,0 +1,14 @@
+{
+  "ui.reportTemplate.defaultEvidence": "रन से प्रमाण जोड़ें, जैसे स्क्रीनशॉट, टाइमलाइन, ट्रेस या लॉग।",
+  "ui.reportTemplate.defaultEvidenceTitle": "साक्ष्य आवश्यकता",
+  "ui.reportTemplate.defaultQuestion": "समीक्षक को सत्यापन की सिफ़ारिश पर भरोसा करने से पहले क्या जानना चाहिए?",
+  "ui.reportTemplate.defaultQuestionTitle": "समीक्षक का प्रश्न",
+  "ui.reportTemplate.defaultSection": "सत्यापन विश्वास सारांश",
+  "ui.reportTemplate.defaultSectionInstruction": "बताएँ कि क्या बदला, क्या परखा गया, और मानव समीक्षा का संदर्भ क्या है।",
+  "ui.reportTemplate.placeholderEvidence": "साक्ष्य नाम, उदा. चेकआउट स्क्रीनशॉट",
+  "ui.reportTemplate.placeholderEvidenceHint": "साक्ष्य जिसे एजेंट को एकत्र करना या लिंक करना है",
+  "ui.reportTemplate.placeholderQuestion": "प्रश्न शीर्षक, उदा. लॉगिन काम करता है",
+  "ui.reportTemplate.placeholderQuestionHint": "एजेंट को तर्क और विश्वास के साथ जिस प्रश्न का उत्तर देना है",
+  "ui.reportTemplate.placeholderSection": "अनुभाग शीर्षक, उदा. सत्यापन विश्वास सारांश",
+  "ui.reportTemplate.placeholderSectionHint": "इस रिपोर्ट अनुभाग के लिए निर्देश"
+}

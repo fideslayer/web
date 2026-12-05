@@ -5,7 +5,7 @@ import { userEvent } from "vitest/browser";
 import { afterEach, expect, test, vi } from "vitest";
 import { I18nProvider } from "../../../../i18n";
 import type { Locale } from "../../../../i18n/locales";
-import es from "../../../../i18n/locales/es.json";
+import es from "../../../../i18n/locales/es";
 import {
   WorkspaceSystemsBlock,
   type WorkspaceSystemsBlockProps,

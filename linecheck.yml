@@ -21,7 +21,7 @@ exclude:
   - "dist/**"
   - "storybook-static/**"
   - "src/generated/**"
-  # Flat per-locale message catalogs: one key per line, one file per locale chunk.
-  - "src/i18n/locales/*.json"
+  # Per-area message catalogs: one key per line, one folder per locale.
+  - "src/i18n/locales/**/*.json"
   - "node_modules/**"
   - "pnpm-lock.yaml"

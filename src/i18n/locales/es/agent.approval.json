@@ -1,0 +1,20 @@
+{
+  "agent.approval.always": "Aprobar siempre",
+  "agent.approval.approveAll": "Aprobar todas las acciones",
+  "agent.approval.batchCompatibility": "Este lote guardado no puede combinar aprobación y cancelación. No se ha enviado nada. Cambia tus elecciones, aprueba todas las acciones o cancela el lote completo. Las elecciones Aprobar siempre se conservan al aprobar todo.",
+  "agent.approval.cancel": "Cancelar",
+  "agent.approval.cancelAll": "Cancelar el lote completo",
+  "agent.approval.error": "No se pudo confirmar la respuesta. Restaura la conversación para comprobar el estado del servidor antes de decidir otra vez.",
+  "agent.approval.grants": "Comandos siempre aprobados en esta conversación",
+  "agent.approval.grantsError": "No se pudieron confirmar los permisos. Inténtalo de nuevo.",
+  "agent.approval.loadingGrants": "Cargando permisos de la conversación…",
+  "agent.approval.noGrants": "Ninguno",
+  "agent.approval.once": "Aprobar",
+  "agent.approval.pending": "Enviando decisiones…",
+  "agent.approval.restore": "Restaurar conversación",
+  "agent.approval.retry": "Reintentar",
+  "agent.approval.reviewAll": "Elige para cada acción. Los cambios se envían solo después de revisar todas las acciones.",
+  "agent.approval.revoke": "Revocar todas las aprobaciones",
+  "agent.approval.scope": "Aprobar siempre permite este mismo tipo de comando solo en esta conversación. Puedes revocarlo en los permisos de la conversación.",
+  "agent.approval.title": "Revisar cambios propuestos"
+}

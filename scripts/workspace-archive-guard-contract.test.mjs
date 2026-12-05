@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "vitest";
+import { readLocaleText } from "./locale-source.mjs";
 
 const root = new URL("..", import.meta.url).pathname;
 const read = (path) => readFileSync(join(root, "src", path), "utf8");
@@ -10,7 +11,7 @@ test("the only Workspace cannot be archived from settings", () => {
   const lifecycle = read(
     "components/SettingsPage/WorkspaceLifecycleSection.tsx",
   );
-  const translations = read("i18n/locales/en.json");
+  const translations = readLocaleText(join(root, "src"), "en");
 
   assert.match(
     lifecycle,
@@ -29,7 +30,7 @@ test("the only Workspace cannot be archived from settings", () => {
   );
   for (const locale of ["en", "es", "he", "hi"]) {
     assert.match(
-      read(`i18n/locales/${locale}.json`),
+      readLocaleText(join(root, "src"), locale),
       /"ui\.settings\.cannotArchiveOnlyWorkspace":/,
       `the archive constraint needs a typed ${locale} translation`,
     );

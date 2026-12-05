@@ -1,0 +1,20 @@
+{
+  "ui.runs.agent": "agente {score}",
+  "ui.runs.agentScore": "puntuación del agente: {score}",
+  "ui.runs.archived": "archivada",
+  "ui.runs.cancelDelete": "Cancelar",
+  "ui.runs.confirmDelete": "Eliminar ejecución",
+  "ui.runs.delete": "Eliminar ejecución",
+  "ui.runs.deleteConfirm": "¿Eliminar temporalmente esta ejecución? Se conservarán su registro y artefactos.",
+  "ui.runs.executeLocal": "Ejecutar con mi agente local",
+  "ui.runs.executeRemote": "Ejecutar de forma remota",
+  "ui.runs.flows": "Flujos",
+  "ui.runs.noActive": "No hay ejecuciones activas.",
+  "ui.runs.none": "Aún no hay ejecuciones.",
+  "ui.runs.showArchived": "Mostrar archivadas ({count})",
+  "ui.runs.summaryCompleted": "completada: {value}",
+  "ui.runs.summaryRun": "ejecución: {value}",
+  "ui.runs.summaryStatus": "estado: {value}",
+  "ui.runs.title": "Ejecuciones",
+  "ui.runs.viewFlow": "Ver flujo: {name}"
+}

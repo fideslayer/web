@@ -1,0 +1,11 @@
+{
+  "ui.home.loadFailed": "Your System overview could not be loaded",
+  "ui.home.loadFailedDescription": "Check your connection and try again. Your saved Systems, Flows, Reports, and Runs have not changed.",
+  "ui.home.loading": "Loading your System overview…",
+  "ui.home.retry": "Try again",
+  "ui.home.returnToSystems": "Return to Systems",
+  "ui.home.selectedSystem": "Selected System",
+  "ui.home.selectedSystemDescription": "System owns Flows and Environments. Runs below are only the runs for this selected System.",
+  "ui.home.selectedSystemUnavailable": "Selected System is unavailable",
+  "ui.home.selectedSystemUnavailableDescription": "This System may have been removed or is no longer available to you. Return to your Systems to choose another one."
+}

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { test } from "vitest";
 import { join } from "node:path";
+import { readLocaleText } from "./locale-source.mjs";
 const root = new URL("..", import.meta.url).pathname;
 const sourceDirectory = join(root, "src");
 function read(path) {
@@ -1117,7 +1118,7 @@ test("release review summarizes a run set for the human decision owner", () => {
   assertFile("components/ReleaseReview/ReleaseReview.tsx");
   const paths = read("app/paths.ts");
   const layout = read("app/AppShell.tsx");
-  const i18n = read("i18n/locales/en.json");
+  const i18n = readLocaleText(sourceDirectory, "en");
   const releaseReview = read("components/ReleaseReview/ReleaseReview.tsx");
   const synthesisCard = read(
     "components/ReleaseReview/ReleaseSynthesisCard.tsx",

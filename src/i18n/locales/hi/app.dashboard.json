@@ -1,0 +1,19 @@
+{
+  "app.dashboard.clock": "घड़ी",
+  "app.dashboard.clockAt": "घड़ी · {timeZone}",
+  "app.dashboard.clockDateTime": "{date}, {time} · {timeZone}",
+  "app.dashboard.localTime": "स्थानीय समय",
+  "app.dashboard.workspaceSystems": "कार्यस्थान के सिस्टम",
+  "app.dashboard.workspaceSystems.clear": "चयन हटाएँ",
+  "app.dashboard.workspaceSystems.cue": "संदर्भ",
+  "app.dashboard.workspaceSystems.empty": "इस कार्यस्थान में अभी कोई सिस्टम नहीं है।",
+  "app.dashboard.workspaceSystems.error": "हम आपके सिस्टम लोड नहीं कर सके।",
+  "app.dashboard.workspaceSystems.list": "इस कार्यस्थान के सिस्टम",
+  "app.dashboard.workspaceSystems.loading": "सिस्टम लोड हो रहे हैं…",
+  "app.dashboard.workspaceSystems.noSelection": "कोई सिस्टम चयनित नहीं",
+  "app.dashboard.workspaceSystems.none": "कोई सिस्टम चयनित नहीं है। सहायक कार्यस्थान-स्तरीय संदर्भ का उपयोग करता है।",
+  "app.dashboard.workspaceSystems.retry": "फिर से कोशिश करें",
+  "app.dashboard.workspaceSystems.select": "{name} को बातचीत के संदर्भ के रूप में उपयोग करें",
+  "app.dashboard.workspaceSystems.selected": "सहायक {name} को संदर्भ के रूप में उपयोग कर रहा है।",
+  "app.dashboard.workspaceSystems.selectedBadge": "चयनित"
+}

@@ -1,0 +1,18 @@
+{
+  "onboarding.agentQuestion": "¿Cuál es el nombre del sistema?",
+  "onboarding.agentWelcome": "Hola. Vamos a crear tu nuevo sistema.",
+  "onboarding.back": "Volver al espacio de trabajo",
+  "onboarding.description": "Elige una conversación guiada con el agente o configura tu primer sistema por tu cuenta. Puedes cambiar de ruta en cualquier momento.",
+  "onboarding.eyebrow": "Primeros pasos",
+  "onboarding.guided.action": "Empezar con el agente",
+  "onboarding.guided.description": "Describe lo que quieres validar. El agente te ayudará a elegir un sistema, definir el primer flujo y preparar el camino hacia una ejecución.",
+  "onboarding.guided.label": "01 · Guiado",
+  "onboarding.guided.title": "Ir con el agente",
+  "onboarding.manual.action": "Abrir configuración manual",
+  "onboarding.manual.description": "Crea tu primer sistema y define por tu cuenta el límite del producto o sitio; después continúa con los flujos y entornos.",
+  "onboarding.manual.label": "02 · Manual",
+  "onboarding.manual.title": "Configurar manualmente",
+  "onboarding.note": "En esta página no ocurre ninguna acción irreversible. Revisarás los detalles antes de guardar o ejecutar algo.",
+  "onboarding.options": "Opciones de configuración",
+  "onboarding.title": "¿Cómo quieres configurar FidesLayer?"
+}

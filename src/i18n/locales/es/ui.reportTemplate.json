@@ -1,0 +1,14 @@
+{
+  "ui.reportTemplate.defaultEvidence": "Adjunta pruebas de la ejecución, como capturas, cronologías, trazas o registros.",
+  "ui.reportTemplate.defaultEvidenceTitle": "Requisito de evidencia",
+  "ui.reportTemplate.defaultQuestion": "¿Qué debe saber el revisor antes de confiar en la recomendación de validación?",
+  "ui.reportTemplate.defaultQuestionTitle": "Pregunta del revisor",
+  "ui.reportTemplate.defaultSection": "Resumen de confianza de la validación",
+  "ui.reportTemplate.defaultSectionInstruction": "Resume qué cambió, qué se probó y el contexto de la revisión humana.",
+  "ui.reportTemplate.placeholderEvidence": "Nombre de la evidencia, p. ej. Captura del pago",
+  "ui.reportTemplate.placeholderEvidenceHint": "Evidencia que el agente debe recopilar o enlazar",
+  "ui.reportTemplate.placeholderQuestion": "Título de la pregunta, p. ej. El inicio de sesión funciona",
+  "ui.reportTemplate.placeholderQuestionHint": "Pregunta que el agente debe responder con justificación y confianza",
+  "ui.reportTemplate.placeholderSection": "Título de sección, p. ej. Resumen de confianza de la validación",
+  "ui.reportTemplate.placeholderSectionHint": "Instrucciones para esta sección del informe"
+}

@@ -1,0 +1,14 @@
+{
+  "ui.review.accept": "स्वीकार करें",
+  "ui.review.at": "पर",
+  "ui.review.decision.block": "अवरोध",
+  "ui.review.decision.exception": "अपवाद",
+  "ui.review.decision.pass": "पास",
+  "ui.review.exception": "अपवाद",
+  "ui.review.exceptionLabel": "अपवाद निर्णय",
+  "ui.review.marked": "चिन्हित",
+  "ui.review.note": "समीक्षा नोट (वैकल्पिक)",
+  "ui.review.stopRun": "रन रोकें",
+  "ui.review.stopStartup": "स्टार्टअप रोकें",
+  "ui.review.title": "मानव समीक्षा"
+}

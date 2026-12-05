@@ -1,0 +1,11 @@
+{
+  "ui.newRun.description": "Captura el cambio, el entorno, el objetivo del flujo, las preguntas del informe y las evidencias esperadas antes de iniciar la ejecución.",
+  "ui.newRun.eyebrow": "Configuración de ejecución",
+  "ui.newRun.flowsUnavailable": "No se pudieron cargar los flujos.",
+  "ui.newRun.loadFailed": "No se pudo cargar la configuración de ejecución",
+  "ui.newRun.loadFailedDescription": "No se pudieron cargar los flujos o informes. Inténtalo de nuevo antes de iniciar una ejecución.",
+  "ui.newRun.loading": "Cargando la configuración de ejecución…",
+  "ui.newRun.reportsUnavailable": "No se pudieron cargar los informes.",
+  "ui.newRun.retry": "Intentar de nuevo",
+  "ui.newRun.title": "Iniciar una ejecución de validación"
+}

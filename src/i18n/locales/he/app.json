@@ -1,0 +1,19 @@
+{
+  "app.api.requestFailed": "בקשת ה-API נכשלה: HTTP {status}",
+  "app.error.copy": "סביבת העבודה לא הצליחה להסתיים את הטעינה. יש לנסות לשחזר את התצוגה הנוכחית, או לטעון מחדש את האפליקציה אם הבעיה נמשכת.",
+  "app.error.details": "פרטים טכניים",
+  "app.error.eyebrow": "סביבת העבודה של FidesLayer",
+  "app.error.fallbackMessage": "שגיאה לא צפויה קטעה את סביבת העבודה.",
+  "app.error.reload": "טען מחדש את האפליקציה",
+  "app.error.retry": "נסה שוב",
+  "app.error.title": "משהו השתבש",
+  "app.notFound.backHome": "חזרה לדף הבית",
+  "app.notFound.description": "הדף שמחפשים אינו קיים או שהקישור עשוי להיות שבור. יש לבדוק את הכתובת, או לחזור לדף הבית של סביבת העבודה.",
+  "app.notFound.eyebrow": "סביבת עבודה של FidesLayer",
+  "app.notFound.title": "הדף לא נמצא",
+  "app.theme.dark": "כהה",
+  "app.theme.groupAria": "בחירת ערכת צבעים",
+  "app.theme.label": "ערכת נושא",
+  "app.theme.light": "בהיר",
+  "app.theme.switcherAria": "מצב ערכת נושא"
+}

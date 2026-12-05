@@ -1,0 +1,11 @@
+{
+  "ui.newRun.description": "תיעוד השינוי, הסביבה, מטרת הזרימה, שאלות הדוח והראיות הצפויות לפני תחילת ההרצה.",
+  "ui.newRun.eyebrow": "הגדרת הרצה",
+  "ui.newRun.flowsUnavailable": "לא ניתן היה לטעון זרימות.",
+  "ui.newRun.loadFailed": "לא ניתן היה לטעון את הגדרת ההרצה",
+  "ui.newRun.loadFailedDescription": "לא ניתן היה לטעון זרימות או דוחות. יש לנסות שוב לפני התחלת הרצה.",
+  "ui.newRun.loading": "הגדרת ההרצה נטענת…",
+  "ui.newRun.reportsUnavailable": "לא ניתן היה לטעון דוחות.",
+  "ui.newRun.retry": "ניסיון חוזר",
+  "ui.newRun.title": "התחלת הרצת תיקוף"
+}

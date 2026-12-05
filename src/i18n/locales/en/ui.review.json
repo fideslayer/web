@@ -1,0 +1,14 @@
+{
+  "ui.review.accept": "Accept",
+  "ui.review.at": "at",
+  "ui.review.decision.block": "Block",
+  "ui.review.decision.exception": "Exception",
+  "ui.review.decision.pass": "Pass",
+  "ui.review.exception": "Exception",
+  "ui.review.exceptionLabel": "Exception decision",
+  "ui.review.marked": "Marked",
+  "ui.review.note": "Review note (optional)",
+  "ui.review.stopRun": "Stop run",
+  "ui.review.stopStartup": "Stop startup",
+  "ui.review.title": "Human review"
+}

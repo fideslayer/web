@@ -1,0 +1,14 @@
+{
+  "agent.recovery.connecting.action": "सहायक से फिर से कनेक्ट किया जा रहा है…",
+  "agent.recovery.connecting.detail": "FidesLayer सहायक कनेक्शन की जाँच कर रहा है। आपका कार्यस्थान उपलब्ध है।",
+  "agent.recovery.connecting.title": "सहायक से फिर से कनेक्ट हो रहा है",
+  "agent.recovery.consent.detail": "सहायक को मदद करने से पहले अनुमति चाहिए। जारी रखने के लिए फिर से कनेक्ट करें।",
+  "agent.recovery.consent.title": "सहायक की अनुमति चाहिए",
+  "agent.recovery.network.detail": "FidesLayer सहायक तक नहीं पहुँच सका। अपना कनेक्शन जाँचें और फिर कोशिश करें।",
+  "agent.recovery.network.title": "सहायक कनेक्शन बाधित हुआ",
+  "agent.recovery.reconnect": "सहायक से फिर से कनेक्ट करें",
+  "agent.recovery.session.detail": "आपके सहायक सत्र को रीफ़्रेश करने की आवश्यकता है। जारी रखने के लिए फिर से कनेक्ट करें।",
+  "agent.recovery.session.title": "सहायक सत्र समाप्त हो गया",
+  "agent.recovery.unavailable.detail": "सहायक अस्थायी रूप से अनुपलब्ध है। आपका कार्यस्थान उपलब्ध है।",
+  "agent.recovery.unavailable.title": "सहायक अनुपलब्ध है"
+}

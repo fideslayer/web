@@ -1,0 +1,11 @@
+{
+  "ui.home.loadFailed": "No se pudo cargar tu resumen de sistemas",
+  "ui.home.loadFailedDescription": "Comprueba tu conexión e inténtalo de nuevo. Tus sistemas, flujos, informes y ejecuciones guardados no han cambiado.",
+  "ui.home.loading": "Cargando tu resumen de sistemas…",
+  "ui.home.retry": "Intentar de nuevo",
+  "ui.home.returnToSystems": "Volver a sistemas",
+  "ui.home.selectedSystem": "Sistema seleccionado",
+  "ui.home.selectedSystemDescription": "El sistema contiene los flujos y entornos. Las ejecuciones mostradas pertenecen solo a este sistema.",
+  "ui.home.selectedSystemUnavailable": "El sistema seleccionado no está disponible",
+  "ui.home.selectedSystemUnavailableDescription": "Este sistema puede haberse eliminado o ya no estar disponible para ti. Vuelve a tus sistemas para elegir otro."
+}

@@ -1,0 +1,20 @@
+{
+  "ui.runs.agent": "סוכן {score}",
+  "ui.runs.agentScore": "ציון סוכן: {score}",
+  "ui.runs.archived": "בארכיון",
+  "ui.runs.cancelDelete": "ביטול",
+  "ui.runs.confirmDelete": "מחיקת הרצה",
+  "ui.runs.delete": "מחיקת הרצה",
+  "ui.runs.deleteConfirm": "למחוק את ההרצה באופן רך? רשומת ההרצה והארטיפקטים שלה יישמרו.",
+  "ui.runs.executeLocal": "הפעלה עם הסוכן המקומי שלי",
+  "ui.runs.executeRemote": "הפעלה מרחוק",
+  "ui.runs.flows": "זרימות",
+  "ui.runs.noActive": "אין הרצות פעילות.",
+  "ui.runs.none": "אין עדיין הרצות.",
+  "ui.runs.showArchived": "הצגת הרצות בארכיון ({count})",
+  "ui.runs.summaryCompleted": "הושלמה: {value}",
+  "ui.runs.summaryRun": "הרצה: {value}",
+  "ui.runs.summaryStatus": "סטטוס: {value}",
+  "ui.runs.title": "הרצות",
+  "ui.runs.viewFlow": "הצגת זרימה: {name}"
+}

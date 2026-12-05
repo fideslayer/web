@@ -1,0 +1,14 @@
+{
+  "ui.reportTemplate.defaultEvidence": "יש לצרף הוכחות מההרצה, כמו צילומי מסך, ציר זמן, עקבות או יומנים.",
+  "ui.reportTemplate.defaultEvidenceTitle": "דרישת ראיה",
+  "ui.reportTemplate.defaultQuestion": "מה הבודק צריך לדעת לפני שהוא סומך על המלצת התיקוף?",
+  "ui.reportTemplate.defaultQuestionTitle": "שאלת הבודק",
+  "ui.reportTemplate.defaultSection": "סיכום ודאות התיקוף",
+  "ui.reportTemplate.defaultSectionInstruction": "יש לסכם מה השתנה, מה נבדק והקשר הבדיקה האנושית.",
+  "ui.reportTemplate.placeholderEvidence": "שם ראיה, למשל צילום מסך של התשלום",
+  "ui.reportTemplate.placeholderEvidenceHint": "ראיה שהסוכן חייב לאסוף או לקשר",
+  "ui.reportTemplate.placeholderQuestion": "כותרת שאלה, למשל ההתחברות עובדת",
+  "ui.reportTemplate.placeholderQuestionHint": "שאלה שהסוכן חייב לענות עליה עם נימוק וודאות",
+  "ui.reportTemplate.placeholderSection": "כותרת סעיף, למשל סיכום ודאות התיקוף",
+  "ui.reportTemplate.placeholderSectionHint": "הוראות לסעיף דוח זה"
+}

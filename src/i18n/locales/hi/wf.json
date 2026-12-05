@@ -1,0 +1,10 @@
+{
+  "wf.auth.checking": "आपके सत्र की जाँच हो रही है",
+  "wf.auth.failed": "प्रमाणीकरण विफल रहा",
+  "wf.auth.secureAccess": "सुरक्षित पहुँच",
+  "wf.auth.signIn": "FidesLayer में साइन इन करें",
+  "wf.auth.signedIn": "साइन इन किया गया",
+  "wf.detail.agentReport": "एजेंट की रिपोर्ट",
+  "wf.detail.noChanges": "कोई सार्थक बदलाव नहीं पाया गया।",
+  "wf.detail.reason": "कारण"
+}

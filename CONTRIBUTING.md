@@ -15,6 +15,12 @@ Do not duplicate TanStack Query data in Redux. Do not move component-local state
 
 Until the migration is complete, preserve the existing TanStack Query boundaries and move one feature at a time. New client-owned global state should follow Redux Toolkit conventions rather than introducing another store pattern.
 
+## Translations
+
+Each locale lives in `src/i18n/locales/<code>/`, with one JSON file per area. An area is the first two key segments, such as `ui.report` for `ui.report.title`. Areas with fewer than 8 keys merge into the first-segment file, such as `ui.json`.
+
+To add a key, add it to the area file in all four locales (`en`, `es`, `he`, `hi`). Keep the key sorted, and keep the same placeholders as `en`. `src/i18n/locales.test.ts` fails when a file, key, or placeholder differs.
+
 ## Verification
 
 Run the baseline checks before opening a pull request:

@@ -1,0 +1,10 @@
+{
+  "wf.auth.checking": "Comprobando tu sesión",
+  "wf.auth.failed": "Error de autenticación",
+  "wf.auth.secureAccess": "Acceso seguro",
+  "wf.auth.signIn": "Iniciar sesión en FidesLayer",
+  "wf.auth.signedIn": "Sesión iniciada",
+  "wf.detail.agentReport": "Informe del agente",
+  "wf.detail.noChanges": "No se detectaron cambios relevantes.",
+  "wf.detail.reason": "Motivo"
+}
