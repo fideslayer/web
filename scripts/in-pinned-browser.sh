@@ -59,6 +59,7 @@ gitcommon=$(git -C "$root" rev-parse --path-format=absolute --git-common-dir)
 exec docker run --rm --init --ipc=host --platform linux/amd64 \
   --user "$(id -u):$(id -g)" \
   -e PINNED_BROWSER=1 -e PINNED_ROOT="$root" \
+  -e SCREENSHOT_ROUTE_OUTPUTS -e SCREENSHOT_STORY_IMPORT_PATHS \
   -e VITE_AUTH0_DOMAIN=storybook.example.test \
   -e VITE_AUTH0_CLIENT_ID=storybook-client \
   -e VITE_AUTH0_AUDIENCE=storybook-audience \

@@ -253,7 +253,8 @@ async function main() {
       const routesToVisit = runA11y
         ? selectedRoutes.filter(
             (route, index) =>
-              routes.findIndex((other) => other.path === route.path) === index,
+              selectedRoutes.findIndex((other) => other.path === route.path) ===
+              index,
           )
         : selectedRoutes;
 
