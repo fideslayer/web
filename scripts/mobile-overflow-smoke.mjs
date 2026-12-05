@@ -15,6 +15,10 @@ const repoRoot = fileURLToPath(new URL("../../..", import.meta.url));
 const appRoot = fileURLToPath(new URL("..", import.meta.url));
 const port = 5187;
 const baseUrl = `http://127.0.0.1:${port}`;
+// Cold Next dev compiles of one route can take over 100 s on a loaded box.
+const navigationTimeoutMs = Number(
+  process.env.SMOKE_NAVIGATION_TIMEOUT_MS ?? 180_000,
+);
 const screenshotTheme =
   process.env.SCREENSHOT_THEME === "light" ? "light" : "dark";
 const screenshotDir = await mkdtemp(
@@ -324,6 +328,7 @@ try {
     deviceScaleFactor: 2,
     isMobile: true,
   });
+  page.setDefaultNavigationTimeout(navigationTimeoutMs);
   await page.addInitScript((theme) => {
     localStorage.setItem("fideslayer:web:theme", theme);
     sessionStorage.setItem(
@@ -832,7 +837,7 @@ function killServerGroup(signal) {
 }
 
 async function waitForServer() {
-  const deadline = Date.now() + 60_000;
+  const deadline = Date.now() + navigationTimeoutMs;
   while (Date.now() < deadline) {
     try {
       const response = await fetch(baseUrl);
