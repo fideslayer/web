@@ -26,7 +26,7 @@ export interface ReportAnswerReviewSummary {
 
 export function deriveReportAnswerEntries(
   evidence: Evidence,
-  translate?: AnswerTranslate,
+  translate: AnswerTranslate,
 ): ReportAnswerEntry[] {
   const labels = buildEvidenceLabelIndex(evidence);
   return deriveReportAnswerEntriesFromAnswers(
@@ -39,7 +39,7 @@ export function deriveReportAnswerEntries(
 export function deriveReportAnswerEntriesFromAnswers(
   answers: unknown,
   labels = new Map<string, ReportEvidenceReference>(),
-  translate?: AnswerTranslate,
+  translate: AnswerTranslate,
 ): ReportAnswerEntry[] {
   if (!answers || typeof answers !== "object" || Array.isArray(answers))
     return [];
@@ -53,11 +53,9 @@ export function deriveReportAnswerEntriesFromAnswers(
       answered: data.value !== null && data.value !== undefined,
       confidence:
         typeof data.confidence === "number"
-          ? translate
-            ? translate("ui.report.confidencePercent", {
-                percent: String(Math.round(data.confidence * 100)),
-              })
-            : `${Math.round(data.confidence * 100)}% confidence`
+          ? translate("ui.report.confidencePercent", {
+              percent: String(Math.round(data.confidence * 100)),
+            })
           : null,
       evidence: data.evidenceRefs.map((reference) =>
         resolveEvidenceReference(reference, labels, translate),
@@ -90,16 +88,12 @@ function normalizeReportAnswer(value: unknown) {
   };
 }
 
-function formatReportAnswerValue(value: unknown, translate?: AnswerTranslate) {
+function formatReportAnswerValue(value: unknown, translate: AnswerTranslate) {
   if (typeof value === "boolean")
-    return translate
-      ? translate(value ? "ui.report.yes" : "ui.report.no")
-      : value
-        ? "Yes"
-        : "No";
+    return translate(value ? "ui.report.yes" : "ui.report.no");
   if (typeof value === "number") return String(value);
   if (typeof value === "string") return value;
   if (value === null || value === undefined)
-    return translate ? translate("ui.report.unknown") : "Unknown";
+    return translate("ui.report.unknown");
   return JSON.stringify(value);
 }

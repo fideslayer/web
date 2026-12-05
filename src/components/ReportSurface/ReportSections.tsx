@@ -7,6 +7,26 @@ import {
 } from "./reportResult";
 import { EvidenceGapCallout } from "./EvidenceGapCallout";
 import { HelpLabel, HelpTooltip } from "../HelpTooltip/HelpTooltip";
+import type { TranslationKey } from "../../i18n";
+
+const readinessStatusLabels: Record<
+  EvidenceReadinessItem["status"],
+  TranslationKey
+> = {
+  ready: "ui.report.evidenceStatusReady",
+  warning: "ui.report.evidenceStatusWarning",
+  blocked: "ui.report.evidenceStatusBlocked",
+  missing: "ui.report.evidenceStatusMissing",
+};
+
+const readinessRequirementLabels: Record<
+  EvidenceReadinessItem["requirement"],
+  TranslationKey
+> = {
+  required: "ui.report.evidenceRequirementRequired",
+  conditional: "ui.report.evidenceRequirementConditional",
+  optional: "ui.report.evidenceRequirementOptional",
+};
 
 export type ReadinessEntry = EvidenceReadinessItem;
 
@@ -85,7 +105,8 @@ export function EvidenceBundleChecklist({
                 </HelpLabel>
               </strong>
               <span>
-                {item.status} · {item.requirement}
+                {t(readinessStatusLabels[item.status])} ·{" "}
+                {t(readinessRequirementLabels[item.requirement])}
               </span>
               {readinessReason(item, t) ? (
                 <small>{readinessReason(item, t)}</small>
