@@ -28,6 +28,8 @@ test("pre-commit gives staged source files fast local lint feedback", () => {
 
   assert.deepEqual(knip.entry, [
     "lint-staged.pre-commit.config.mjs",
+    "scripts/pre-push-budget.mjs",
+    "scripts/pre-push-scope.mjs",
     "src/agent/thread-reload-fixture.tsx",
   ]);
   assert.match(preCommit, /linecheck on staged source files/);
