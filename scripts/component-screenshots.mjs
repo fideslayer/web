@@ -33,6 +33,8 @@ const repoRoot = resolve(webRoot, "../..");
 const staticRoot = join(webRoot, "storybook-static");
 
 const checkMode = process.argv.includes("--check");
+// --validate builds Storybook once, captures, then checks every story has a screenshot.
+const validateMode = process.argv.includes("--validate");
 const maxUnchangedScreenshotPixels = 50;
 
 const contentTypes = new Map([
@@ -309,6 +311,7 @@ async function main() {
   ]);
 
   console.log(`generated ${storiesToCapture.length} component screenshots`);
+  if (validateMode) validateExistingScreenshots(stories);
 }
 
 main().catch((error) => {
