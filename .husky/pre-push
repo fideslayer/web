@@ -75,6 +75,12 @@ check_format() {
     printf '%s\n' "$format_files" | xargs pnpm exec prettier --check
   fi
 }
+lint_changed() {
+  changed_js=$(git diff --name-only --diff-filter=ACMR "$base"...HEAD -- '*.js' '*.jsx' '*.mjs' '*.ts' '*.tsx') || return
+  if [ -n "$changed_js" ]; then
+    printf '%s\n' "$changed_js" | xargs pnpm exec eslint --cache --cache-location node_modules/.cache/eslint/
+  fi
+}
 # Vitest runs the related tests of the diff. A full run covers every test.
 run_vitest() {
   if [ "$PRE_PUSH_FULL" = 1 ]; then
@@ -87,7 +93,13 @@ run_vitest() {
 printf '%s\n' 'Running accessibility lint...'
 start_check lint-a11y pnpm lint:a11y --cache --cache-location node_modules/.cache/eslint-a11y/
 printf '%s\n' 'Running complete ESLint validation...'
-start_check lint pnpm lint --cache --cache-location node_modules/.cache/eslint/
+# A full run lints every file. A scoped run lints the changed files with the same
+# config; the ESLint cache keeps unchanged files fast on later pushes.
+if [ "$PRE_PUSH_FULL" = 1 ]; then
+  start_check lint pnpm lint --cache --cache-location node_modules/.cache/eslint/
+else
+  start_check lint lint_changed
+fi
 printf '%s\n' 'Running Knip dead-code analysis...'
 start_check knip pnpm knip
 printf '%s\n' 'Running Prettier check for changed source files...'
@@ -96,6 +108,11 @@ printf '%s\n' 'Running i18n catalog validation...'
 start_check i18n pnpm validate:i18n
 printf '%s\n' 'Running Vitest suite...'
 start_check vitest run_vitest
+# The policy check only reads the diff, so it overlaps with the other checks.
+# When stories changed, the validate step below runs it after the capture.
+if [ -z "$SCREENSHOT_STORY_IMPORT_PATHS" ]; then
+  start_check component-coverage pnpm screenshots:components:coverage
+fi
 finish_checks
 
 printf '%s\n' 'Running WCAG browser audit...'
@@ -109,7 +126,6 @@ printf '%s\n' 'Generating component screenshots in an isolated temporary output.
 if [ -n "$SCREENSHOT_STORY_IMPORT_PATHS" ]; then
   step component-screenshots pnpm screenshots:components:validate
 else
-  step component-coverage pnpm screenshots:components:coverage
   printf '%s\n' 'No story changed: component capture skipped.'
 fi
 
@@ -142,6 +158,8 @@ fi
 printf '%s\n' 'Running Next.js compatibility foundation test...'
 step next-foundation pnpm test:next-foundation
 
+# The audit and route screenshots use one Next build made with the screenshot env.
+# This production build uses the real env, so it is a separate build by design.
 printf '%s\n' 'Running production build...'
 if [ "$PRE_PUSH_BUILD" = 1 ]; then
   step build pnpm build
