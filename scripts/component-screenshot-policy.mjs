@@ -80,6 +80,7 @@ const translationHookPattern =
   /^(?:const|let)\s*\{[^}]*\}\s*=\s*useTranslation\(\)/;
 
 // Translation-only edits keep English pixels identical, so no screenshot can change.
+// Only a removed JSX text node or aria-label that an added t("...") call replaces counts.
 export function isTranslationOnlyRewire(changedLines) {
   if (
     changedLines.some((line) =>
@@ -95,21 +96,35 @@ export function isTranslationOnlyRewire(changedLines) {
       !translationHookPattern.test(value)
     );
   });
-  const side = (sign) =>
-    kept
-      .filter((line) => line.startsWith(sign))
-      .map((line) => normalizeTranslationLine(line.slice(1)))
-      .join("");
-  return kept.length > 0 && side("-") === side("+");
+  const removed = kept
+    .filter((line) => line.startsWith("-"))
+    .map((line) => line.slice(1));
+  const added = kept
+    .filter((line) => line.startsWith("+"))
+    .map((line) => line.slice(1));
+  // A changed key can change English copy, so a removed t(...) call is never translation-only.
+  if (!hasTranslationCall(added) || hasTranslationCall(removed)) return false;
+  return translationSkeleton(removed, "-") === translationSkeleton(added, "+");
 }
 
-function normalizeTranslationLine(source) {
-  return source
+function hasTranslationCall(lines) {
+  return lines.some((line) => line.search(translationCallPattern) !== -1);
+}
+
+// Only removed literals become placeholders. Every other literal stays exact,
+// so prop, style, cx and text changes still differ.
+function translationSkeleton(lines, sign) {
+  const source = lines
+    .join("")
     .replace(translationCallPattern, "§")
-    .replace(/>[^<>]+</g, ">§<")
-    .replace(/(?<!(?:className|style)=)(?:"[^"]*"|'[^']*'|`[^`]*`)/g, "§")
-    .replace(/\{§\}/g, "§")
-    .replace(/\s+/g, "");
+    .replace(/\{§\}/g, "§");
+  const skeleton =
+    sign === "-"
+      ? source
+          .replace(/>[^<>{}]+</g, ">§<")
+          .replace(/aria-label="[^"]*"/g, "aria-label=§")
+      : source;
+  return skeleton.replace(/\s+/g, "");
 }
 
 export function isNonVisualPromptExtraction(changedLines) {
