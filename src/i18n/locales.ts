@@ -47,3 +47,19 @@ export async function loadMessages(locale: Locale): Promise<Messages> {
   cache.set(locale, messages);
   return messages;
 }
+
+// Test seam: swaps one locale's loader and drops its cached catalog, because test-setup.ts
+// preloads every locale. Returns a function that restores the previous state.
+export function replaceLocaleLoaderForTests(
+  locale: Locale,
+  loader: () => Promise<Messages>,
+): () => void {
+  const original = LOADERS[locale];
+  const cached = cache.get(locale);
+  LOADERS[locale] = loader;
+  cache.delete(locale);
+  return () => {
+    LOADERS[locale] = original;
+    if (cached) cache.set(locale, cached);
+  };
+}
