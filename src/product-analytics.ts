@@ -28,6 +28,12 @@ export function withoutUrlQueries(
   );
 }
 
+/** True on Auth0 callback URLs, where the query holds OAuth `code` and `state`. */
+export function hasOAuthCallbackParams(search: string): boolean {
+  const parameters = new URLSearchParams(search);
+  return parameters.has("code") || parameters.has("state");
+}
+
 /** Starts PostHog only with a key, outside tests and screenshot captures. */
 export function initializeProductAnalytics(
   config: ProductAnalyticsConfig = {
@@ -49,7 +55,10 @@ export function initializeProductAnalytics(
     // Autocapture sends clicked element text and attributes unless masked; replay masking does not cover it.
     mask_all_text: true,
     mask_all_element_attributes: true,
-    disable_session_recording: false,
+    // Recording waits for the Auth0 callback to clear OAuth params from the URL.
+    disable_session_recording: hasOAuthCallbackParams(
+      globalThis.location?.search ?? "",
+    ),
     respect_dnt: true,
     session_recording: { maskAllInputs: true, maskTextSelector: "*" },
     before_send: (event) =>
@@ -68,6 +77,13 @@ export function initializeProductAnalytics(
 export function identifyProductAnalyticsUser(subject: string): void {
   if (started) posthog.identify(subject);
   else pendingSubject = subject;
+}
+
+/** Starts recording once the callback URL no longer carries OAuth params. */
+export function resumeProductAnalyticsRecording(): void {
+  if (!started || posthog.sessionRecordingStarted()) return;
+  if (hasOAuthCallbackParams(globalThis.location?.search ?? "")) return;
+  posthog.startSessionRecording();
 }
 
 export function resetProductAnalytics(): void {
