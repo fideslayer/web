@@ -159,7 +159,13 @@ export function scopeFor({
   const storyHits = storyFiles.filter((story) => touches(closureOf(story)));
 
   const nextConfig = changed.some((file) => nextConfigPattern.test(file));
-  const storybook = changed.some((file) => storybookPattern.test(file));
+  // The preview imports shared styles and providers that every story renders with.
+  const previewClosure = isFile(".storybook/preview.ts")
+    ? closureOf(".storybook/preview.ts")
+    : new Set();
+  const storybook =
+    changed.some((file) => storybookPattern.test(file)) ||
+    touches(previewClosure);
   const tooling = touchesTooling(changed);
 
   const outputs = nextConfig ? allRoutes : routeHits;
