@@ -338,7 +338,9 @@ async function main() {
           undefined,
           { timeout: 60_000 },
         );
-        await page.waitForTimeout(200);
+        // storyRendered can fire while a lazy component still shows its Suspense fallback.
+        await page.waitForLoadState("networkidle", { timeout: 60_000 });
+        await page.waitForTimeout(1_500);
         const storyError = page.locator(".sb-errordisplay");
         if (await storyError.isVisible()) {
           throw new Error(
