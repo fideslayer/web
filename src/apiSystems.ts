@@ -32,16 +32,24 @@ export const systemApi = {
       method: "PUT",
       body: JSON.stringify({ requested_capabilities }),
     }),
-  getEnvironmentSettings: async () =>
+  getEnvironmentSettings: async (workspaceId: string) =>
     normalizeEnvironmentSettings(
-      await requestApi<EnvironmentSettingsResponse>("/settings/environments"),
+      await requestApi<EnvironmentSettingsResponse>(
+        `/settings/environments?workspace_id=${encodeURIComponent(workspaceId)}`,
+      ),
     ),
-  updateEnvironmentSettings: async (settings: EnvironmentSettings) =>
+  updateEnvironmentSettings: async (
+    workspaceId: string,
+    settings: EnvironmentSettings,
+  ) =>
     normalizeEnvironmentSettings(
-      await requestApi<EnvironmentSettingsResponse>("/settings/environments", {
-        method: "PUT",
-        body: JSON.stringify(serializeEnvironmentSettings(settings)),
-      }),
+      await requestApi<EnvironmentSettingsResponse>(
+        `/settings/environments?workspace_id=${encodeURIComponent(workspaceId)}`,
+        {
+          method: "PUT",
+          body: JSON.stringify(serializeEnvironmentSettings(settings)),
+        },
+      ),
     ),
   listSystemMembers: (systemId: string) =>
     requestApi<SystemMember[]>(
