@@ -3,7 +3,7 @@
 import { PNG } from "pngjs";
 
 // A committed component baseline holds at least this share of non-white pixels.
-export const minimumInkRatio = 0.02;
+const minimumInkRatio = 0.02;
 
 // Stories whose baseline is intentionally blank opt out with this Storybook tag.
 export const allowBlankTag = "screenshot-allow-blank";
