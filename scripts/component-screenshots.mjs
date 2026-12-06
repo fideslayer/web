@@ -18,6 +18,7 @@ import { chromium } from "playwright";
 import pixelmatch from "pixelmatch";
 import { PNG } from "pngjs";
 import { withScreenshotCleanup } from "./screenshot-cleanup.mjs";
+import { isBlankCapture, mustHaveContent } from "./screenshot-content.mjs";
 import { runInPinnedBrowser } from "./pinned-browser.mjs";
 import {
   assertPluginStories,
@@ -235,6 +236,20 @@ function validateExistingScreenshots(stories) {
   console.log(`validated ${expectedPaths.length} component screenshots`);
 }
 
+// Waits until the page shows content: a lazy component can still be on its spinner.
+async function waitForContent(page, storyId) {
+  const deadline = Date.now() + 60_000;
+  while (Date.now() < deadline) {
+    const capture = await page.screenshot({
+      animations: "disabled",
+      caret: "hide",
+    });
+    if (!isBlankCapture(capture)) return;
+    await page.waitForTimeout(500);
+  }
+  throw new Error(`Story ${storyId} stayed blank: its content never rendered`);
+}
+
 async function main() {
   // Storybook 10.5 emits the static story index for screenshot inventory in test builds.
   // A narrowed capture builds only the stories its diff touches (see .storybook/main.ts).
@@ -341,6 +356,7 @@ async function main() {
         // storyRendered can fire while a lazy component still shows its Suspense fallback.
         await page.waitForLoadState("networkidle", { timeout: 60_000 });
         await page.waitForTimeout(1_500);
+        if (mustHaveContent(story)) await waitForContent(page, story.id);
         const storyError = page.locator(".sb-errordisplay");
         if (await storyError.isVisible()) {
           throw new Error(
