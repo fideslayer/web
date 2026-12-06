@@ -19,7 +19,6 @@ const fullRunPatterns = [
   /^eslint[^/]*\.(js|mjs|cjs)$/,
   /^vitest[^/]*\.ts$/,
   /^playwright[^/]*\.(ts|js|mjs|cjs)$/,
-  /^knip\.json$/,
   /^(design-system|assets)(\/|$)/,
 ];
 

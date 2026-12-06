@@ -89,7 +89,6 @@ test("dependencies, type and lint config, test config and submodules run the ful
     "vitest.config.ts",
     "vitest.browser.config.ts",
     "playwright.config.ts",
-    "knip.json",
     "design-system/src/index.ts",
     "assets/logo.svg",
   ]) {
