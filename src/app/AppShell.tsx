@@ -4,10 +4,7 @@ import { usePathname, useParams, useRouter } from "next/navigation";
 import { ResizableAgentSidebar } from "../agent/resizable-agent-sidebar";
 import { useWorkspaceContext } from "../auth/workspace-context";
 import { workspaceUrlSegment } from "../auth/workspace-url";
-import {
-  selectAgentNeedsAttention,
-  selectAgentRuntimeAvailable,
-} from "../features/agent/agent-selectors";
+import { selectAgentRuntimeAvailable } from "../features/agent/agent-selectors";
 import { selectSystem } from "../features/system-navigation/system-navigation-slice";
 import { useTranslation } from "../i18n";
 import { NavbarBreadcrumbs } from "./NavbarBreadcrumbs";
@@ -55,9 +52,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       : null);
   const routeOwnsAgent = pathname === APP_PATHS.assistant || isDynamicDashboard;
   const agentRuntimeAvailable = useAppSelector(selectAgentRuntimeAvailable);
-  const tokenError = useAppSelector(selectAgentNeedsAttention);
-  const isFullWidthLayout =
-    routeOwnsAgent || (!agentRuntimeAvailable && !tokenError);
+  const isFullWidthLayout = routeOwnsAgent || !agentRuntimeAvailable;
   const { t } = useTranslation();
   const systemNavigation = systemNavigationPaths(
     activeSystemId,

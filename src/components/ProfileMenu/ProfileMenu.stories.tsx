@@ -1,30 +1,37 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Provider } from "react-redux";
 import { MemoryRouter } from "react-router-dom";
+import { store } from "../../app/store";
 import { AuthSessionProvider } from "../../auth/auth-session-context";
+import { agentRuntimeAvailable } from "../../features/agent/agent-slice";
 import { ProfileMenu } from "./ProfileMenu";
+
+store.dispatch(agentRuntimeAvailable());
 
 const meta = {
   title: "Components/ProfileMenu",
   component: ProfileMenu,
   decorators: [
     (Story) => (
-      <MemoryRouter>
-        <AuthSessionProvider
-          email="ofek@example.com"
-          onDeleteAccount={async () => {}}
-          onSignOut={() => {}}
-        >
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "flex-end",
-              minHeight: 220,
-            }}
+      <Provider store={store}>
+        <MemoryRouter>
+          <AuthSessionProvider
+            email="ofek@example.com"
+            onDeleteAccount={async () => {}}
+            onSignOut={() => {}}
           >
-            <Story />
-          </div>
-        </AuthSessionProvider>
-      </MemoryRouter>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "flex-end",
+                minHeight: 220,
+              }}
+            >
+              <Story />
+            </div>
+          </AuthSessionProvider>
+        </MemoryRouter>
+      </Provider>
     ),
   ],
 } satisfies Meta<typeof ProfileMenu>;

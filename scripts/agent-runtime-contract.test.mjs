@@ -75,9 +75,8 @@ test("screenshot mode renders the deterministic agent sidebar fixture immediatel
 
   assert.match(
     source,
-    /const showAgent = agentRuntimeAvailable \|\| screenshotMode;/,
+    /if \(!agentRuntimeAvailable && !screenshotMode\) return <>\{children\}<\/>;/,
   );
-  assert.match(source, /if \(!showAgent && !showRecoveryPanel\)/);
 });
 
 test("the app shell uses the full-width grid when the agent runtime is unavailable", async () => {
@@ -86,10 +85,7 @@ test("the app shell uses the full-width grid when the agent runtime is unavailab
   const source = await readFile(appLayoutUrl, "utf8");
 
   assert.match(source, /useAppSelector\(selectAgentRuntimeAvailable\)/);
-  assert.match(
-    source,
-    /routeOwnsAgent \|\| \(!agentRuntimeAvailable && !tokenError\)/,
-  );
+  assert.match(source, /routeOwnsAgent \|\| !agentRuntimeAvailable/);
   assert.match(source, /isFullWidthLayout \? "layout--full-width"/);
 });
 
