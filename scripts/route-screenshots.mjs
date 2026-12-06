@@ -287,7 +287,13 @@ async function main() {
         } else {
           // Route pages have no render event: wait for the network to go idle, then settle.
           await page.waitForLoadState("networkidle", { timeout: 60_000 });
-          await page.waitForTimeout(300);
+          // Client-rendered pages fetch after the first network idle: wait for text, then settle.
+          await page.waitForFunction(
+            () => document.body.innerText.trim().length > 0,
+            undefined,
+            { timeout: 60_000 },
+          );
+          await page.waitForTimeout(500);
         }
         if (new URL(route.path, baseUrl).pathname.endsWith("/flow/new")) {
           await page
