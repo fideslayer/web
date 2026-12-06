@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "../../api";
+import { useWorkspaceContext } from "../../auth/workspace-context";
 import {
   environmentSettingsToDrafts,
   normalizeEnvironmentPrompts,
@@ -9,13 +10,23 @@ import { environmentMap } from "../../components/RunSetupPage/runEnvironment";
 import type { EnvironmentPromptDraft } from "../../components/RunSetupPage/runEnvironment";
 import { useSystemsQuery as usePersistedSystemsQuery } from "./workspaceData";
 
-const queryKeys = { environments: ["environment-settings"] as const };
+const queryKeys = {
+  environments: (workspaceId: string | null) =>
+    ["environment-settings", workspaceId] as const,
+};
 
+// The shared list is per workspace: every read and write names the selected one.
 export function useEnvironmentPromptsQuery() {
+  const { selectedWorkspaceId } = useWorkspaceContext();
   return useQuery({
-    queryKey: queryKeys.environments,
-    queryFn: async () =>
-      environmentSettingsToDrafts(await api.getEnvironmentSettings()),
+    queryKey: queryKeys.environments(selectedWorkspaceId),
+    enabled: Boolean(selectedWorkspaceId),
+    queryFn: async () => {
+      if (!selectedWorkspaceId) throw new Error("No workspace is selected.");
+      return environmentSettingsToDrafts(
+        await api.getEnvironmentSettings(selectedWorkspaceId),
+      );
+    },
   });
 }
 
@@ -45,11 +56,13 @@ export function useSystemsQuery() {
 
 export function useWriteEnvironmentPromptsMutation() {
   const queryClient = useQueryClient();
+  const { selectedWorkspaceId } = useWorkspaceContext();
   return useMutation({
     mutationFn: async (environments: EnvironmentPromptDraft[]) => {
+      if (!selectedWorkspaceId) throw new Error("No workspace is selected.");
       const normalized = normalizeEnvironmentPrompts(environments);
       return environmentSettingsToDrafts(
-        await api.updateEnvironmentSettings({
+        await api.updateEnvironmentSettings(selectedWorkspaceId, {
           environments: environmentMap({
             environments: normalized,
             selectedEnvironment: normalized[0]?.id ?? "",
@@ -58,6 +71,9 @@ export function useWriteEnvironmentPromptsMutation() {
       );
     },
     onSuccess: (environments) =>
-      queryClient.setQueryData(queryKeys.environments, environments),
+      queryClient.setQueryData(
+        queryKeys.environments(selectedWorkspaceId),
+        environments,
+      ),
   });
 }
