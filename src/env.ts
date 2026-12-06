@@ -25,6 +25,8 @@ const nextEnvironment: Record<string, string | undefined> =
           process.env.NEXT_PUBLIC_VITE_OTEL_COLLECTOR_ORIGIN,
         VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT:
           process.env.NEXT_PUBLIC_VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT,
+        VITE_POSTHOG_HOST: process.env.NEXT_PUBLIC_VITE_POSTHOG_HOST,
+        VITE_POSTHOG_KEY: process.env.NEXT_PUBLIC_VITE_POSTHOG_KEY,
         VITE_SCREENSHOT_MODE: process.env.NEXT_PUBLIC_VITE_SCREENSHOT_MODE,
       };
 const rawClientEnv: Record<string, string | undefined> = {
