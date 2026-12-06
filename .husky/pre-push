@@ -110,14 +110,16 @@ printf '%s\n' 'Running Prettier check for changed source files...'
 start_check prettier check_format
 printf '%s\n' 'Running i18n catalog validation...'
 start_check i18n pnpm validate:i18n
-printf '%s\n' 'Running Vitest suite...'
-start_check vitest run_vitest
 # The policy check only reads the diff, so it overlaps with the other checks.
 # When stories changed, the validate step below runs it after the capture.
 if [ -z "$SCREENSHOT_STORY_IMPORT_PATHS" ]; then
   start_check component-coverage pnpm screenshots:components:coverage
 fi
 finish_checks
+
+# Vitest runs after the concurrent checks: its timing tests fail when they compete for CPU.
+printf '%s\n' 'Running Vitest suite...'
+step vitest run_vitest
 
 # The production build (own output dir) and browser coverage do not depend on the
 # screenshot chain, so they run beside it. finish_checks joins them before the guard.
