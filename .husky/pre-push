@@ -164,6 +164,8 @@ step next-foundation pnpm test:next-foundation
 
 # Joins the production build and browser coverage started above.
 finish_checks
+# Next rewrites these generated files on every build; the pushed commit keeps the committed copies.
+git checkout -q -- next-env.d.ts tsconfig.json
 
 # Last: fails the push when the whole run passed the budget, and lists the slowest steps.
 elapsed=$(( $(date +%s) - hook_started ))
