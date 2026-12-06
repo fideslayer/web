@@ -1,19 +1,26 @@
 #!/usr/bin/env node
 // Fails the pre-push hook when a run exceeds its time budget, and names the slowest steps.
 import { readFileSync } from "node:fs";
+import { availableParallelism, loadavg } from "node:os";
 
 export const defaultBudgetSeconds = 600;
 
 // The elapsed time comes from the hook's wall clock. The step log only names the slow steps.
-export function budgetReport({ steps, elapsed, budget }) {
+// Load above the core count means a shared host slowed the run, so the guard warns instead of failing.
+export function budgetReport({ steps, elapsed, budget, load, cores }) {
   const sorted = [...steps].sort((left, right) => right.seconds - left.seconds);
   const table = sorted.map((step) => `${step.name} ${step.seconds}s`);
   const over = elapsed > budget;
+  const overloaded = load > cores;
   const slowest = table.slice(0, 5).join(", ");
-  const text = over
-    ? `pre-push took ${elapsed}s, budget ${budget}s; slowest: ${slowest}`
-    : `pre-push took ${elapsed}s, budget ${budget}s`;
-  return { over, text, table };
+  const fail = over && !overloaded;
+  let text = `pre-push took ${elapsed}s, budget ${budget}s`;
+  if (over && overloaded) {
+    text = `pre-push warning: took ${elapsed}s, budget ${budget}s; load ${load} on ${cores} cores; slowest: ${slowest}`;
+  } else if (over) {
+    text = `${text}; slowest: ${slowest}`;
+  }
+  return { over, overloaded, fail, text, table };
 }
 
 export function parseStepLog(content) {
@@ -40,12 +47,18 @@ function main() {
     return;
   }
   const steps = parseStepLog(readFileSync(logPath, "utf8"));
-  const report = budgetReport({ steps, elapsed, budget });
+  const report = budgetReport({
+    steps,
+    elapsed,
+    budget,
+    load: loadavg()[1],
+    cores: availableParallelism(),
+  });
   for (const line of report.table) console.log(line);
   console.log(report.text);
   if (report.over) {
     console.error(report.text);
-    process.exitCode = 1;
+    process.exitCode = report.fail ? 1 : 0;
   }
 }
 
