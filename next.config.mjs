@@ -69,6 +69,20 @@ const nextConfig = {
         source: "/v1/traces/:path*",
         destination: `${otlpOrigin}/v1/traces/:path*`,
       },
+      // Same-origin PostHog proxy: ad blockers drop direct posthog.com calls.
+      // Order matters: the static and array asset paths must match before /ingest.
+      {
+        source: "/ingest/static/:path*",
+        destination: "https://eu-assets.i.posthog.com/static/:path*",
+      },
+      {
+        source: "/ingest/array/:path*",
+        destination: "https://eu-assets.i.posthog.com/array/:path*",
+      },
+      {
+        source: "/ingest/:path*",
+        destination: "https://eu.i.posthog.com/:path*",
+      },
     ];
   },
   env: publicClientEnvironment,
@@ -81,6 +95,8 @@ const nextConfig = {
   // Nested linked worktrees must emit the same standalone layout as a normal clone.
   outputFileTracingRoot: import.meta.dirname,
   reactStrictMode: true,
+  // PostHog's ingest proxy requires trailing slashes to reach upstream unchanged.
+  skipTrailingSlashRedirect: true,
 };
 
 export default nextConfig;
