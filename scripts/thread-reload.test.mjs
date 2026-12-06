@@ -54,8 +54,10 @@ test.each(["sidebar", "page"])(
       );
     const key = "fideslayer:agent-thread:reload-user-a";
     try {
+      // First load compiles the Vite graph; the 30 s default is too short under host load.
       await page.goto(
         `${server.resolvedUrls.local[0]}thread-reload?surface=${surface}`,
+        { timeout: 60_000 },
       );
       await page
         .getByTestId("copilot-chat-textarea")

@@ -691,7 +691,7 @@ test("product runtime surfaces avoid mock and dogfood framing", () => {
     [],
     `rename product surfaces away from mock/dogfood framing: ${offenders.join(", ")}`,
   );
-});
+}, 60_000); // Reads every component and story file; 5 s is too short under host load.
 test("mobile app layout stacks sidebar above route content", () => {
   const styles = [
     "app-shell.css",

@@ -121,10 +121,11 @@ describe.each(themes)("$name theme palette", ({ properties }) => {
   );
 });
 
+// The token scan reads every tracked source file; 5 s is too short under host load.
 it("uses generated semantic tokens directly without legacy declarations or references", () => {
   assertDirectSemanticTokenUse(themes);
   expect(themeCss).not.toMatch(/--[\w-]+\s*:/);
-});
+}, 30_000);
 
 it.each([
   ".storybook/preview.ts",

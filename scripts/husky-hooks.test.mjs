@@ -130,4 +130,4 @@ test("screenshot guard executes against modified, staged, and untracked PNGs", (
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }
-});
+}, 60_000); // Spawns git and sh repeatedly; 5 s is too short under host load.

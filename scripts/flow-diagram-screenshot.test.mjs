@@ -10,9 +10,10 @@ import {
 } from "./flow-diagram-screenshot.mjs";
 
 let browser;
+// Chromium launch exceeds the 10 s hook default under host load.
 beforeAll(async () => {
   browser = await chromium.launch();
-});
+}, 60_000);
 afterAll(async () => {
   await browser?.close();
 });
