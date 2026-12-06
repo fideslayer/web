@@ -2,7 +2,8 @@ name: Production image
 
 # main is the production branch: each merge builds this service's image and
 # pushes it to the production registry as `main` and `<commit sha>`. The
-# infrastructure repository's GCP production workflow deploys a digest.
+# infrastructure repository's GCP production workflow resolves the `main` tag
+# to a digest. The last step dispatches that workflow.
 
 # GitHub Actions only builds and publishes images here; it does not run
 # tests or lints. Those run locally in the pre-push hook before code
@@ -79,3 +80,11 @@ jobs:
             # PostHog project key is a public client token, safe in browser code.
             VITE_POSTHOG_HOST=/ingest
             VITE_POSTHOG_KEY=phc_tQM2z8gdSNuaxorudnoXvmh9sp3ML8Gw78MTQg6aGNEj
+
+      # Production deploys the `main` tag. GITHUB_TOKEN cannot start a workflow
+      # in another repository, so this token (Actions write on infrastructure
+      # only) does. The workflow runs on infrastructure's main branch.
+      - name: Deploy production
+        env:
+          GH_TOKEN: ${{ secrets.INFRA_DISPATCH_TOKEN }}
+        run: gh workflow run gcp-production.yml --repo fideslayer/infrastructure --ref main -f apply=true
