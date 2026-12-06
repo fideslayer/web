@@ -28,6 +28,13 @@ export function withoutUrlQueries(
   );
 }
 
+/** Person properties (`$set`, `$set_once`) carry URLs too, so they get the same scrub. */
+function withoutPersonUrlQueries(
+  properties: Record<string, unknown> | undefined,
+): Record<string, unknown> | undefined {
+  return properties ? withoutUrlQueries(properties) : properties;
+}
+
 /** True on Auth0 callback URLs, where the query holds OAuth `code` and `state`. */
 export function hasOAuthCallbackParams(search: string): boolean {
   const parameters = new URLSearchParams(search);
@@ -63,7 +70,12 @@ export function initializeProductAnalytics(
     session_recording: { maskAllInputs: true, maskTextSelector: "*" },
     before_send: (event) =>
       event
-        ? { ...event, properties: withoutUrlQueries(event.properties) }
+        ? {
+            ...event,
+            properties: withoutUrlQueries(event.properties),
+            $set: withoutPersonUrlQueries(event.$set),
+            $set_once: withoutPersonUrlQueries(event.$set_once),
+          }
         : event,
   });
   started = true;
