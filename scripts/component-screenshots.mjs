@@ -304,6 +304,18 @@ async function main() {
         timezoneId: "UTC",
         viewport: { width: 1000, height: 700 },
       });
+      // Storybook announces each finished render on its channel. The hook records it before the page loads.
+      await context.addInitScript(() => {
+        window.__storyRendered = false;
+        const attach = setInterval(() => {
+          const channel = window.__STORYBOOK_ADDONS_CHANNEL__;
+          if (!channel) return;
+          clearInterval(attach);
+          channel.on("storyRendered", () => {
+            window.__storyRendered = true;
+          });
+        }, 10);
+      });
       await withScreenshotCleanup(async () => {
         const page = await context.newPage();
         page.on("crash", () => console.error(`Page crashed: ${story.id}`));
@@ -318,7 +330,15 @@ async function main() {
           content:
             "*, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important; }",
         });
-        await page.waitForTimeout(1_500);
+        // The render is done when Storybook says so, or when it reports an error.
+        await page.waitForFunction(
+          () =>
+            window.__storyRendered === true ||
+            document.querySelector(".sb-errordisplay") !== null,
+          undefined,
+          { timeout: 60_000 },
+        );
+        await page.waitForTimeout(200);
         const storyError = page.locator(".sb-errordisplay");
         if (await storyError.isVisible()) {
           throw new Error(
