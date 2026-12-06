@@ -75,5 +75,5 @@ jobs:
             # No public trace collector in staging; empty disables browser tracing.
             VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=
             # PostHog project key is a public client token, safe in browser code.
-            VITE_POSTHOG_HOST=https://eu.i.posthog.com
+            VITE_POSTHOG_HOST=/ingest
             VITE_POSTHOG_KEY=phc_tQM2z8gdSNuaxorudnoXvmh9sp3ML8Gw78MTQg6aGNEj

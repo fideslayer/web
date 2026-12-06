@@ -1,7 +1,8 @@
 import posthog from "posthog-js";
 import { clientEnv, screenshotMode, viteMode } from "./env";
 
-const defaultIngestHost = "https://eu.i.posthog.com";
+// Same-origin path rewritten by next.config.mjs, so ad blockers do not drop events.
+const defaultIngestHost = "/ingest";
 
 export interface ProductAnalyticsConfig {
   apiKey: string | undefined;
@@ -41,6 +42,7 @@ export function initializeProductAnalytics(
 
   posthog.init(config.apiKey, {
     api_host: config.apiHost ?? defaultIngestHost,
+    ui_host: "https://eu.posthog.com",
     person_profiles: "identified_only",
     capture_pageview: "history_change",
     autocapture: true,

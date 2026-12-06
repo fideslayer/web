@@ -10,7 +10,7 @@ ARG VITE_AUTH0_AUDIENCE
 ARG VITE_AGENT_MCP_AUDIENCE
 ARG VITE_APP_VERSION=development
 ARG VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=/v1/traces
-ARG VITE_POSTHOG_HOST=https://eu.i.posthog.com
+ARG VITE_POSTHOG_HOST=/ingest
 ARG VITE_POSTHOG_KEY=
 # Next.js resolves rewrite destinations at build time, so upstream origins are
 # build arguments. Unset values keep next.config.mjs's local Compose defaults.
