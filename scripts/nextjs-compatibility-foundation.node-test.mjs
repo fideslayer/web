@@ -5,6 +5,17 @@ import { test } from "node:test";
 const read = (path) =>
   readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
+test("bare /settings renders 404 and workspace settings live under the slug", () => {
+  const bareSettings = read("app/settings/page.next.tsx");
+  assert.match(bareSettings, /notFound\(\)/);
+  assert.equal(
+    existsSync(
+      new URL("../app/[workspaceName]/settings/page.next.tsx", import.meta.url),
+    ),
+    true,
+  );
+});
+
 test("Next.js route migration preserves the legacy fallback", () => {
   assert.equal(
     existsSync(new URL("../next.config.mjs", import.meta.url)),
@@ -198,7 +209,12 @@ test("Next.js route migration preserves the legacy fallback", () => {
     true,
   );
   assert.equal(
-    existsSync(new URL("../app/settings/SettingsClient.tsx", import.meta.url)),
+    existsSync(
+      new URL(
+        "../app/[workspaceName]/settings/SettingsClient.tsx",
+        import.meta.url,
+      ),
+    ),
     true,
   );
   assert.equal(
@@ -1271,10 +1287,12 @@ test("Next.js route migration preserves the legacy fallback", () => {
 
   assert.match(flowRoute, /<FlowPage\s*\/>/);
 
-  const settingsPage = read("app/settings/page.next.tsx");
+  const settingsPage = read("app/[workspaceName]/settings/page.next.tsx");
   assert.match(settingsPage, /SettingsClient/);
 
-  const settingsClient = read("app/settings/SettingsClient.tsx");
+  const settingsClient = read(
+    "app/[workspaceName]/settings/SettingsClient.tsx",
+  );
   assert.match(settingsClient, /"use client"/);
   assert.match(settingsClient, /dynamic/);
   assert.match(settingsClient, /ssr:\s*false/);

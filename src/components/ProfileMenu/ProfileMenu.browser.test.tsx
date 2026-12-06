@@ -4,6 +4,7 @@ import { MemoryRouter } from "react-router-dom";
 import { afterEach, expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { AuthSessionProvider } from "../../auth/auth-session-context";
+import { WorkspaceContextProvider } from "../../auth/workspace-context";
 import { I18nProvider } from "../../i18n";
 import { ProfileMenu } from "./ProfileMenu";
 
@@ -11,17 +12,19 @@ let signOutCalls = 0;
 
 function InteractiveProfileMenu() {
   return (
-    <AuthSessionProvider
-      email="ofek@example.com"
-      onDeleteAccount={async () => {
-        await Promise.resolve();
-      }}
-      onSignOut={() => {
-        signOutCalls += 1;
-      }}
-    >
-      <ProfileMenu />
-    </AuthSessionProvider>
+    <WorkspaceContextProvider fallbackWorkspaceIds={["development"]}>
+      <AuthSessionProvider
+        email="ofek@example.com"
+        onDeleteAccount={async () => {
+          await Promise.resolve();
+        }}
+        onSignOut={() => {
+          signOutCalls += 1;
+        }}
+      >
+        <ProfileMenu />
+      </AuthSessionProvider>
+    </WorkspaceContextProvider>
   );
 }
 

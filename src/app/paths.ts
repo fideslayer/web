@@ -15,7 +15,7 @@ const ROUTE_PATTERNS = {
   workspaceReports: ":workspaceName/reports",
   workspaceNewReport: ":workspaceName/reports/new",
   workspaceReport: ":workspaceName/reports/:reportId",
-  settings: "settings",
+  settings: ":workspaceName/settings",
   userSettings: "user-settings",
   newWorkspace: ":userId/workspace/new",
   tokenAccess: "user-settings/token-access",
@@ -101,7 +101,7 @@ export const APP_PATHS = {
     `/${encodeURIComponent(workspaceName)}/reports/new`,
   workspaceReport: (workspaceName: string, reportId: string) =>
     `/${encodeURIComponent(workspaceName)}/reports/${encodeURIComponent(reportId)}`,
-  settings: "/settings",
+  settings: (slug: string) => `/${encodeURIComponent(slug)}/settings`,
   userSettings: "/user-settings",
   newWorkspace: (userId: string) =>
     `/${encodeURIComponent(userId)}/workspace/new`,

@@ -3,6 +3,8 @@ import { Check, Globe2, LogOut, Settings, UserRound } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuthSession } from "../../auth/auth-session-context";
+import { useWorkspaceContext } from "../../auth/workspace-context";
+import { workspaceUrlSegment } from "../../auth/workspace-url";
 import { APP_PATHS } from "../../app/paths";
 import { type Locale, type TranslationKey, useTranslation } from "../../i18n";
 
@@ -21,7 +23,12 @@ export function ProfileMenu({ defaultOpened = false }: ProfileMenuProperties) {
   const { locale, setLocale, t } = useTranslation();
   const authSession = useAuthSession();
   const pathname = usePathname();
-  const isSettingsPage = pathname === APP_PATHS.settings;
+  const { selectedWorkspaceId, workspaces } = useWorkspaceContext();
+  const workspace = workspaces.find(({ id }) => id === selectedWorkspaceId);
+  const settingsPath = workspace
+    ? APP_PATHS.settings(workspaceUrlSegment(workspace.name))
+    : null;
+  const isSettingsPage = settingsPath !== null && pathname === settingsPath;
   const isUserSettingsPage = pathname === APP_PATHS.userSettings;
 
   return (
@@ -46,14 +53,16 @@ export function ProfileMenu({ defaultOpened = false }: ProfileMenuProperties) {
         </Menu.Target>
         <Menu.Dropdown aria-label={t("app.layout.profileAria")}>
           {authSession ? <Menu.Label>{authSession.email}</Menu.Label> : null}
-          <Menu.Item
-            component={Link}
-            leftSection={<Settings aria-hidden="true" size={16} />}
-            href={APP_PATHS.settings}
-            className={isSettingsPage ? "active" : undefined}
-          >
-            {t("app.layout.workspaceSettings")}
-          </Menu.Item>
+          {settingsPath ? (
+            <Menu.Item
+              component={Link}
+              leftSection={<Settings aria-hidden="true" size={16} />}
+              href={settingsPath}
+              className={isSettingsPage ? "active" : undefined}
+            >
+              {t("app.layout.workspaceSettings")}
+            </Menu.Item>
+          ) : null}
           <Menu.Item
             component={Link}
             leftSection={<UserRound aria-hidden="true" size={16} />}

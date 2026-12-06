@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MemoryRouter } from "react-router-dom";
 import { AuthSessionProvider } from "../../auth/auth-session-context";
+import { WorkspaceContextProvider } from "../../auth/workspace-context";
 import { ProfileMenu } from "./ProfileMenu";
 
 const meta = {
@@ -14,15 +15,17 @@ const meta = {
           onDeleteAccount={async () => {}}
           onSignOut={() => {}}
         >
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "flex-end",
-              minHeight: 220,
-            }}
-          >
-            <Story />
-          </div>
+          <WorkspaceContextProvider fallbackWorkspaceIds={["development"]}>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "flex-end",
+                minHeight: 220,
+              }}
+            >
+              <Story />
+            </div>
+          </WorkspaceContextProvider>
         </AuthSessionProvider>
       </MemoryRouter>
     ),
