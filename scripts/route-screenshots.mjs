@@ -8,6 +8,7 @@ import {
 } from "node:fs";
 import { createServer } from "node:http";
 import { spawn, spawnSync } from "node:child_process";
+import { availableParallelism } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
@@ -42,6 +43,11 @@ const selectedRouteOutputs =
   process.env.SCREENSHOT_ROUTE_OUTPUTS === undefined
     ? null
     : new Set(process.env.SCREENSHOT_ROUTE_OUTPUTS.split(",").filter(Boolean));
+// Routes are split across this many pages; each page gets its own context.
+const routeWorkers = Math.max(
+  1,
+  Math.min(3, Math.floor(availableParallelism() / 4)),
+);
 const selectedRoutes = selectedRouteOutputs
   ? routes.filter((route) => selectedRouteOutputs.has(route.output))
   : routes;
@@ -212,7 +218,7 @@ async function main() {
     });
     // Themes use isolated contexts, so the a11y audit checks them concurrently.
     // The audit and the capture share this server. The parameter shadows runA11y per pass.
-    const visitRoutes = async (colorScheme, runA11y) => {
+    const visitRoutes = async (colorScheme, runA11y, routeList) => {
       const context = await browser.newContext({
         colorScheme,
         deviceScaleFactor: 1,
@@ -253,15 +259,7 @@ async function main() {
           }),
         );
       });
-      const routesToVisit = runA11y
-        ? selectedRoutes.filter(
-            (route, index) =>
-              selectedRoutes.findIndex((other) => other.path === route.path) ===
-              index,
-          )
-        : selectedRoutes;
-
-      for (const route of routesToVisit) {
+      for (const route of routeList) {
         browserErrors.length = 0;
         const outputPath = join(webRoot, outputPathFor(route));
         if (!runA11y) {
@@ -475,14 +473,30 @@ async function main() {
       }
       await context.close();
     };
+    // Each shard is a page of its own; shards run concurrently in one browser and one server.
+    const shardsOf = (list) =>
+      Array.from({ length: routeWorkers }, (_, shard) =>
+        list.filter((_, index) => index % routeWorkers === shard),
+      ).filter((shard) => shard.length > 0);
     if (runA11y) {
+      const audited = selectedRoutes.filter(
+        (route, index) =>
+          selectedRoutes.findIndex((other) => other.path === route.path) ===
+          index,
+      );
       await Promise.all(
-        auditedColorSchemes.map((scheme) => visitRoutes(scheme, true)),
+        auditedColorSchemes.flatMap((scheme) =>
+          shardsOf(audited).map((shard) => visitRoutes(scheme, true, shard)),
+        ),
       );
     }
     // --capture adds the screenshot pass to the audit, in the same run and server.
     if (!runA11y || captureAfterAudit) {
-      await Promise.all(["light"].map((scheme) => visitRoutes(scheme, false)));
+      await Promise.all(
+        shardsOf(selectedRoutes).map((shard) =>
+          visitRoutes("light", false, shard),
+        ),
+      );
     }
   } finally {
     try {

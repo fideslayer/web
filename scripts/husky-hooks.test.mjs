@@ -83,7 +83,7 @@ test("screenshot guard executes against modified, staged, and untracked PNGs", (
     execFileSync("git", args, { cwd: directory, env: environment });
   const guard = hook("pre-push")
     .split("dirty_screenshots=")[1]
-    .split("printf '%s\\n' 'Running responsive CSS lint")[0];
+    .split("printf '%s\\n' 'Running Vitest suite")[0];
   try {
     git("init", "--quiet");
     assert.equal(
