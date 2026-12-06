@@ -7,6 +7,8 @@ import {
   routeEntries,
   scopeFor,
   shellAssignments,
+  toolingTestFiles,
+  touchesTooling,
 } from "./pre-push-scope.mjs";
 
 // A fake project: file path -> source text.
@@ -41,6 +43,7 @@ test("docs-only change runs no route, story, or build step", () => {
   assert.equal(result.build, false);
   assert.deepEqual(result.routeOutputs, []);
   assert.deepEqual(result.storyFiles, []);
+  assert.deepEqual(result.testFiles, []);
 });
 
 test("one component change runs only the routes and stories that import it", () => {
@@ -76,30 +79,82 @@ test("a route without a page file always runs", () => {
   ]);
 });
 
-test("shared config, submodules and scripts run the full set", () => {
+test("dependencies, type and lint config, test config and submodules run the full set", () => {
   for (const file of [
     "package.json",
     "pnpm-lock.yaml",
     "tsconfig.json",
+    "tsconfig.build.json",
     "eslint.config.js",
     "vitest.config.ts",
-    ".husky/pre-push",
+    "vitest.browser.config.ts",
+    "playwright.config.ts",
+    "knip.json",
     "design-system/src/index.ts",
-    "scripts/route-screenshots.mjs",
+    "assets/logo.svg",
   ]) {
     assert.equal(isFullRun([file]), true, file);
     const result = scope([file]);
     assert.equal(result.full, true, file);
+    assert.equal(result.allRoutes, true, file);
+    assert.equal(result.allStories, true, file);
     assert.deepEqual(result.routeOutputs, routeOutputs, file);
     assert.deepEqual(result.storyFiles, storyFiles, file);
   }
-  assert.equal(isFullRun(["scripts/husky-hooks.test.mjs"]), false);
 });
 
-test("the build runs only for app code", () => {
+test("the hook and its scripts run their own tests plus one representative route and story", () => {
+  for (const file of [
+    ".husky/pre-push",
+    "scripts/pre-push-budget.mjs",
+    "scripts/pre-push-scope.mjs",
+    "scripts/route-screenshots.mjs",
+    "scripts/component-screenshots.mjs",
+    "scripts/in-pinned-browser.sh",
+  ]) {
+    assert.equal(touchesTooling([file]), true, file);
+    assert.equal(isFullRun([file]), false, file);
+    const result = scope([file]);
+    assert.equal(result.full, false, file);
+    assert.equal(result.build, false, file);
+    assert.deepEqual(result.testFiles, toolingTestFiles, file);
+    assert.deepEqual(result.routeOutputs, ["app/screenshots/home.png"], file);
+    assert.deepEqual(result.storyFiles, [storyFiles[0]], file);
+  }
+});
+
+test("a unit test file under scripts/ is not a tooling change", () => {
+  assert.equal(touchesTooling(["scripts/husky-hooks.test.mjs"]), false);
+  const result = scope(["scripts/husky-hooks.test.mjs"]);
+  assert.equal(result.full, false);
+  assert.deepEqual(result.testFiles, []);
+  assert.deepEqual(result.routeOutputs, []);
+});
+
+test("next.config.mjs runs the production build and every route, not the full lint or unit set", () => {
+  const result = scope(["next.config.mjs"]);
+  assert.equal(result.full, false);
+  assert.equal(result.build, true);
+  assert.deepEqual(result.routeOutputs, routeOutputs);
+  assert.deepEqual(result.storyFiles, []);
+  assert.deepEqual(result.testFiles, []);
+});
+
+test(".storybook changes run every story, not the full lint or unit set", () => {
+  const result = scope([".storybook/main.ts"]);
+  assert.equal(result.full, false);
+  assert.equal(result.allStories, true);
+  assert.deepEqual(result.storyFiles, storyFiles);
+  assert.deepEqual(result.routeOutputs, []);
+  assert.deepEqual(result.testFiles, []);
+  assert.match(shellAssignments(result), /^SCREENSHOT_STORYBOOK_NARROW=0$/m);
+});
+
+test("the build runs only for app code and the Next config", () => {
   assert.equal(needsBuild(["docs/a.md"]), false);
   assert.equal(needsBuild(["src/components/Badge/Badge.tsx"]), true);
   assert.equal(needsBuild(["app/page.next.tsx"]), true);
+  assert.equal(needsBuild(["next.config.mjs"]), true);
 });
 
 test("route page lookup finds the page and its layouts", () => {
@@ -108,15 +163,21 @@ test("route page lookup finds the page and its layouts", () => {
   assert.deepEqual(entries.layouts, ["app/layout.next.tsx"]);
 });
 
-test("shell assignments quote paths safely", () => {
+test("shell assignments quote paths safely and carry the test list", () => {
   const text = shellAssignments({
     full: false,
     build: true,
+    allStories: false,
+    testFiles: ["scripts/husky-hooks.test.mjs"],
     routeOutputs: ["app/[a]/screenshots/x.png"],
     storyFiles: ["src/a'b.stories.tsx"],
   });
   assert.match(text, /^PRE_PUSH_FULL=0$/m);
   assert.match(text, /^PRE_PUSH_BUILD=1$/m);
+  assert.match(
+    text,
+    /^PRE_PUSH_TEST_FILES='scripts\/husky-hooks\.test\.mjs'$/m,
+  );
   assert.match(
     text,
     /^SCREENSHOT_ROUTE_OUTPUTS='app\/\[a\]\/screenshots\/x\.png'$/m,
@@ -125,4 +186,5 @@ test("shell assignments quote paths safely", () => {
     text,
     /SCREENSHOT_STORY_IMPORT_PATHS='\.\/src\/a'\\''b\.stories\.tsx'/,
   );
+  assert.match(text, /^SCREENSHOT_STORYBOOK_NARROW=1$/m);
 });

@@ -24,7 +24,7 @@
     "screenshots:components": "node scripts/component-screenshots.mjs",
     "screenshots:components:check": "node scripts/component-screenshots.mjs --check",
     "screenshots:components:coverage": "node scripts/component-screenshot-policy.mjs",
-    "screenshots:components:validate": "node scripts/component-screenshots.mjs --validate && pnpm screenshots:components:coverage",
+    "screenshots:components:validate": "pnpm screenshots:components && pnpm screenshots:components:check && pnpm screenshots:components:coverage",
     "screenshots:routes": "node scripts/route-screenshots.mjs",
     "audit:wcag": "node scripts/route-screenshots.mjs --a11y",
     "pretest": "case \"$PLAYWRIGHT_BROWSERS_PATH\" in /nix/store/*) export PLAYWRIGHT_BROWSERS_PATH=$HOME/.cache/ms-playwright;; esac; playwright install chromium",

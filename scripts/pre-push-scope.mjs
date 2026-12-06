@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Decides which slow pre-push steps a diff touches. The CLI prints shell
+// Decides which pre-push steps a diff touches. The CLI prints shell
 // assignments for the hook to eval; the functions are exported for tests.
 import { execFileSync } from "node:child_process";
 import { readFileSync, statSync, existsSync } from "node:fs";
@@ -10,20 +10,36 @@ import { routes } from "./route-screenshot-manifest.mjs";
 
 const webRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
-// A change here can affect every step, so the hook runs the full set.
-// Submodules (design-system, assets) and scripts/ are shared tooling.
+// Full set: these files can change the result of every check.
+// Submodules (design-system, assets) are shared code and tooling.
 const fullRunPatterns = [
   /^package\.json$/,
   /^pnpm-lock\.yaml$/,
-  /^next\.config\.mjs$/,
   /^tsconfig[^/]*\.json$/,
   /^eslint[^/]*\.(js|mjs|cjs)$/,
   /^vitest[^/]*\.ts$/,
+  /^playwright[^/]*\.(ts|js|mjs|cjs)$/,
   /^knip\.json$/,
-  /^\.husky\//,
-  /^\.storybook\//,
   /^(design-system|assets)(\/|$)/,
-  /^scripts\/(?!.*\.test\.mjs$)/,
+];
+
+// The production build and the screenshot route set; not lint or unit tests.
+const nextConfigPattern = /^next\.config\.mjs$/;
+
+// The full story capture; not lint or unit tests.
+const storybookPattern = /^\.storybook\//;
+
+// The hook and its scripts: their own tests, plus one representative route and story.
+const toolingPatterns = [/^\.husky\//, /^scripts\/(?!.*\.test\.)/];
+
+// Tests that exercise the hook and the capture scripts.
+export const toolingTestFiles = [
+  "scripts/husky-hooks.test.mjs",
+  "scripts/pre-push-scope.test.mjs",
+  "scripts/route-screenshot-manifest.test.mjs",
+  "scripts/route-screenshots-mock-routing.test.mjs",
+  "scripts/component-screenshot-policy.test.mjs",
+  "scripts/app-routing-structure.test.mjs",
 ];
 
 // Only app code can change a route or a story render, so only it needs a build.
@@ -36,7 +52,15 @@ export function isFullRun(changed) {
 }
 
 export function needsBuild(changed) {
-  return changed.some((file) => buildPattern.test(file));
+  return changed.some(
+    (file) => buildPattern.test(file) || nextConfigPattern.test(file),
+  );
+}
+
+export function touchesTooling(changed) {
+  return changed.some((file) =>
+    toolingPatterns.some((pattern) => pattern.test(file)),
+  );
 }
 
 // Resolves a relative import to a project file, or null for packages.
@@ -99,6 +123,8 @@ export function routeEntries(output, isFile) {
   return { page: isFile(page) ? page : null, layouts };
 }
 
+const representativeRouteOutput = "app/screenshots/home.png";
+
 export function scopeFor({
   changed,
   routeOutputs,
@@ -106,12 +132,17 @@ export function scopeFor({
   closureOf,
   isFile,
 }) {
+  const allRoutes = [...routeOutputs];
+  const allStories = [...storyFiles];
   if (isFullRun(changed)) {
     return {
       full: true,
       build: true,
-      routeOutputs: [...routeOutputs],
-      storyFiles: [...storyFiles],
+      allRoutes: true,
+      allStories: true,
+      testFiles: [],
+      routeOutputs: allRoutes,
+      storyFiles: allStories,
     };
   }
   const changedSet = new Set(changed);
@@ -127,11 +158,28 @@ export function scopeFor({
     );
   });
   const storyHits = storyFiles.filter((story) => touches(closureOf(story)));
+
+  const nextConfig = changed.some((file) => nextConfigPattern.test(file));
+  const storybook = changed.some((file) => storybookPattern.test(file));
+  const tooling = touchesTooling(changed);
+
+  const outputs = nextConfig ? allRoutes : routeHits;
+  const stories = storybook ? allStories : storyHits;
+  if (tooling) {
+    const representativeRoute = allRoutes.includes(representativeRouteOutput)
+      ? representativeRouteOutput
+      : allRoutes[0];
+    if (representativeRoute) outputs.push(representativeRoute);
+    if (allStories[0]) stories.push(allStories[0]);
+  }
   return {
     full: false,
     build: needsBuild(changed),
-    routeOutputs: routeHits,
-    storyFiles: storyHits,
+    allRoutes: false,
+    allStories: storybook,
+    testFiles: tooling ? [...toolingTestFiles] : [],
+    routeOutputs: [...new Set(outputs)],
+    storyFiles: [...new Set(stories)],
   };
 }
 
@@ -146,9 +194,11 @@ export function shellAssignments(scope) {
   return [
     `PRE_PUSH_FULL=${scope.full ? 1 : 0}`,
     `PRE_PUSH_BUILD=${scope.build ? 1 : 0}`,
+    `PRE_PUSH_TEST_FILES=${quote(scope.testFiles.join(" "))}`,
     `SCREENSHOT_ROUTE_OUTPUTS=${quote([...new Set(scope.routeOutputs)].join(","))}`,
     `SCREENSHOT_STORY_IMPORT_PATHS=${quote(scope.storyFiles.map((file) => `./${file}`).join(","))}`,
-    `SCREENSHOT_STORYBOOK_NARROW=${scope.full ? 0 : 1}`,
+    // A narrowed Storybook build skips the plugin coverage check, so only partial builds set it.
+    `SCREENSHOT_STORYBOOK_NARROW=${scope.allStories ? 0 : 1}`,
   ].join("\n");
 }
 
