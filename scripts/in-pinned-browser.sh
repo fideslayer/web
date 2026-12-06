@@ -22,13 +22,17 @@ if [ "${PINNED_BROWSER:-}" = 1 ]; then
   cd "$PINNED_ROOT"
   # Install into container-only node_modules. Host installs are never reused.
   # The cached node_modules keeps a stamp keyed by both lockfiles, so an unchanged lockfile skips the install.
+  # Concurrent containers share this cache: the lock lets one install at a time, and the rest find the stamp.
+  exec 9>node_modules/.pinned-install.lock
+  flock 9
   stamp="node_modules/.pinned-install-$(cat pnpm-lock.yaml design-system/pnpm-lock.yaml | cksum | cut -d' ' -f1)"
   if [ ! -f "$stamp" ]; then
     pnpm install --frozen-lockfile --ignore-scripts --store-dir /pnpm-store
     (cd design-system && pnpm install --frozen-lockfile --ignore-scripts --store-dir /pnpm-store)
-    rm -f node_modules/.pinned-install-*
+    rm -f node_modules/.pinned-install-[0-9]*
     touch "$stamp"
   fi
+  flock -u 9
   exec "$@"
 fi
 

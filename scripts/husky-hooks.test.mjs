@@ -185,3 +185,13 @@ test("the pinned browser container receives the pre-push screenshot filters", ()
     /-e SCREENSHOT_ROUTE_OUTPUTS -e SCREENSHOT_STORY_IMPORT_PATHS/,
   );
 });
+
+test("concurrent pinned containers install under one lock", () => {
+  const wrapper = readFileSync(
+    resolve(webRoot, "scripts/in-pinned-browser.sh"),
+    "utf8",
+  );
+
+  assert.match(wrapper, /flock 9/);
+  assert.match(wrapper, /flock -u 9/);
+});
