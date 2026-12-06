@@ -42,7 +42,8 @@ describe("product analytics", () => {
     expect(posthog.init).toHaveBeenCalledWith(
       "phc_test",
       expect.objectContaining({
-        api_host: "https://eu.i.posthog.com",
+        api_host: "/ingest",
+        ui_host: "https://eu.posthog.com",
         person_profiles: "identified_only",
         mask_all_text: true,
         mask_all_element_attributes: true,
