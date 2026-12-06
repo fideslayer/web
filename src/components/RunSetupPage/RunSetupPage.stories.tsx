@@ -7,6 +7,7 @@ import { initialRunSetup } from "./runSetup";
 const meta = {
   title: "Components/RunSetupPage",
   component: RunSetupPage,
+  // screenshot-policy: story-provider-only (the provider adds no visible UI)
   decorators: [
     (Story) => (
       <WorkspaceContextProvider fallbackWorkspaceIds={["workspace-story"]}>
