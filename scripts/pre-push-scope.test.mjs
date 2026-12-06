@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "vitest";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import {
+  legacyAliases,
   isFullRun,
   makeClosure,
   needsBuild,
@@ -24,7 +28,10 @@ const files = {
   "src/components/Dash/Dash.stories.tsx": 'import { Dash } from "./Dash";',
   "src/components/Shell/Shell.stories.tsx": 'import { Shell } from "./Shell";',
   ".storybook/preview.ts": 'import "../src/theme.css";',
-  "src/theme.css": "",
+  "src/theme.css": '@import "./theme.part.css";',
+  "src/theme.part.css": "",
+  "src/legacy/next-link.tsx": "export default function Link() {}",
+  "src/components/Nav/Nav.stories.tsx": 'import Link from "next/link";',
 };
 const isFile = (path) => path in files;
 const closureOf = makeClosure((file) => files[file], isFile);
@@ -156,6 +163,29 @@ test("a shared file imported by the Storybook preview runs every story", () => {
   assert.equal(result.allStories, true);
   assert.deepEqual(result.storyFiles, storyFiles);
   assert.match(shellAssignments(result), /^SCREENSHOT_STORYBOOK_NARROW=0$/m);
+});
+
+test("a CSS file pulls in the parts it @imports", () => {
+  assert.equal(closureOf("src/theme.css").has("src/theme.part.css"), true);
+  const result = scope(["src/theme.part.css"]);
+  assert.equal(result.allStories, true);
+});
+
+test("a Storybook alias maps the package to its project file", () => {
+  assert.equal(
+    closureOf("src/components/Nav/Nav.stories.tsx").has(
+      "src/legacy/next-link.tsx",
+    ),
+    true,
+  );
+  assert.equal(legacyAliases["next/link"], "src/legacy/next-link.tsx");
+  const aliasFile = readFileSync(
+    join(dirname(fileURLToPath(import.meta.url)), "legacy-next-aliases.ts"),
+    "utf8",
+  );
+  for (const target of Object.values(legacyAliases)) {
+    assert.ok(aliasFile.includes(target), target);
+  }
 });
 
 test("the build runs only for app code and the Next config", () => {
