@@ -13,6 +13,7 @@ import { createServer } from "node:http";
 import { dirname, extname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
+import { availableParallelism } from "node:os";
 import { chromium } from "playwright";
 import pixelmatch from "pixelmatch";
 import { PNG } from "pngjs";
@@ -33,6 +34,23 @@ const repoRoot = resolve(webRoot, "../..");
 const staticRoot = join(webRoot, "storybook-static");
 
 const checkMode = process.argv.includes("--check");
+// Stories run in a small pool: each worker has its own browser context in the same browser.
+const captureWorkers = Math.max(
+  1,
+  Math.min(4, Math.floor(availableParallelism() / 3)),
+);
+async function runPool(items, size, task) {
+  let next = 0;
+  await Promise.all(
+    Array.from({ length: Math.min(size, items.length) }, async () => {
+      while (next < items.length) {
+        const item = items[next];
+        next += 1;
+        await task(item);
+      }
+    }),
+  );
+}
 // --validate builds Storybook once, captures, then checks every story has a screenshot.
 const validateMode = process.argv.includes("--validate");
 const maxUnchangedScreenshotPixels = 50;
@@ -275,7 +293,7 @@ async function main() {
   await withScreenshotCleanup(async () => {
     browser = await launchChromium();
 
-    for (const story of storiesToCapture) {
+    await runPool(storiesToCapture, captureWorkers, async (story) => {
       const screenshotPath = expectedScreenshotPath(story);
       mkdirSync(dirname(screenshotPath), { recursive: true });
       const context = await browser.newContext({
@@ -310,7 +328,7 @@ async function main() {
         await writeStableScreenshot(page, screenshotPath);
         assertPng(screenshotPath);
       }, [() => context.close()]);
-    }
+    });
   }, [
     async () => {
       if (browser) await browser.close();
