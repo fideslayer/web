@@ -37,6 +37,8 @@ test.each(["sidebar", "page"])(
       server: { host: "127.0.0.1", port: 0 },
     });
     await server.listen();
+    // Compile the entry before launching Chromium so the timed goto does not wait on Vite.
+    await server.warmupRequest(fixture);
     const browser = await chromium.launch();
     const page = await browser.newPage({
       viewport: { width: 500, height: 1000 },
@@ -139,5 +141,6 @@ test.each(["sidebar", "page"])(
       await server.close();
     }
   },
-  120_000,
+  // Warm-up runs inside the test; loaded hosts need more than 120 s in total.
+  180_000,
 );
