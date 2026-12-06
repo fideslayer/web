@@ -51,6 +51,7 @@ function run(command, args, options = {}) {
   console.log(`== ${command} ${args.join(" ")} ==`);
   const result = spawnSync(command, args, {
     cwd: options.cwd ?? webRoot,
+    env: options.env ?? process.env,
     stdio: "inherit",
     shell: false,
   });
@@ -218,7 +219,16 @@ function validateExistingScreenshots(stories) {
 
 async function main() {
   // Storybook 10.5 emits the static story index for screenshot inventory in test builds.
-  run("pnpm", ["exec", "storybook", "build", "--test"]);
+  // A narrowed capture builds only the stories its diff touches (see .storybook/main.ts).
+  const narrowed = process.env.SCREENSHOT_STORYBOOK_NARROW === "1";
+  run("pnpm", ["exec", "storybook", "build", "--test"], {
+    env: {
+      ...process.env,
+      STORYBOOK_STORY_FILES: narrowed
+        ? (process.env.SCREENSHOT_STORY_IMPORT_PATHS ?? "")
+        : "",
+    },
+  });
 
   const indexPath = join(staticRoot, "index.json");
   const storybookIndex = JSON.parse(readFileSync(indexPath, "utf8"));
