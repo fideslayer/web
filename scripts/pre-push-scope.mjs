@@ -62,8 +62,18 @@ export function touchesTooling(changed) {
   );
 }
 
+// Storybook aliases these packages to project files (see scripts/legacy-next-aliases.ts).
+// A test checks that this table matches that file.
+export const legacyAliases = {
+  "next/link": "src/legacy/next-link.tsx",
+  "next/navigation": "src/legacy/next-navigation.ts",
+};
+
 // Resolves a relative import to a project file, or null for packages.
 function resolveImport(fromFile, specifier, isFile) {
+  if (legacyAliases[specifier]) {
+    return isFile(legacyAliases[specifier]) ? legacyAliases[specifier] : null;
+  }
   if (!specifier.startsWith(".")) return null;
   const base = posix.normalize(posix.join(posix.dirname(fromFile), specifier));
   const candidates = [
@@ -88,6 +98,15 @@ export function makeClosure(readText, isFile) {
       const info = ts.preProcessFile(readText(file), true, true);
       for (const imported of info.importedFiles) {
         const target = resolveImport(file, imported.fileName, isFile);
+        if (target) found.push(target);
+      }
+    }
+    // CSS files pull in the parts they @import.
+    if (/\.css$/.test(file)) {
+      for (const match of readText(file).matchAll(
+        /@import\s+(?:url\(\s*)?["']([^"']+)["']/g,
+      )) {
+        const target = resolveImport(file, match[1], isFile);
         if (target) found.push(target);
       }
     }
