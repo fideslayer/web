@@ -25,6 +25,15 @@ export const systemApi = {
       method: "PUT",
       body: JSON.stringify({ name }),
     }),
+  setPrGateEnforcement: (
+    systemId: string,
+    name: string,
+    enforcement: boolean,
+  ) =>
+    requestApi<SystemRecord>(`/systems/${encodeURIComponent(systemId)}`, {
+      method: "PUT",
+      body: JSON.stringify({ name, pr_gate_enforcement: enforcement }),
+    }),
   getTokenAttributeProfile: () =>
     requestApi<TokenAttributeProfile>("/token-attribute-profile"),
   updateTokenAttributeProfile: (requested_capabilities: string[]) =>
