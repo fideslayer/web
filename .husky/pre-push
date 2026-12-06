@@ -9,6 +9,8 @@ export VITE_AGENT_MCP_AUDIENCE="${VITE_AGENT_MCP_AUDIENCE:-storybook-mcp-audienc
 
 # Every step appends "<seconds> <name>" to this log. The budget guard reads it last.
 hook_started=$(date +%s)
+# Next rewrites next-env.d.ts and tsconfig.json on builds. Only files that were clean before the run are restored.
+generated_dirty=$(git status --porcelain -- next-env.d.ts tsconfig.json)
 timing_log=$(mktemp)
 
 # The base is the branch this change lands on. A stacked branch sets PRE_PUSH_BASE
@@ -154,7 +156,9 @@ printf '%s\n' 'Running Next.js compatibility foundation test...'
 step next-foundation pnpm test:next-foundation
 
 # Next rewrites these generated files on every build; the pushed commit keeps the committed copies.
-git checkout -q -- next-env.d.ts tsconfig.json
+if [ -z "$generated_dirty" ]; then
+  git checkout -q -- next-env.d.ts tsconfig.json
+fi
 
 # Last: fails the push when the whole run passed the budget, and lists the slowest steps.
 elapsed=$(( $(date +%s) - hook_started ))

@@ -23,6 +23,8 @@ const files = {
   "src/components/Dash/Dash.tsx": "export const Dash = 1;",
   "src/components/Dash/Dash.stories.tsx": 'import { Dash } from "./Dash";',
   "src/components/Shell/Shell.stories.tsx": 'import { Shell } from "./Shell";',
+  ".storybook/preview.ts": 'import "../src/theme.css";',
+  "src/theme.css": "",
 };
 const isFile = (path) => path in files;
 const closureOf = makeClosure((file) => files[file], isFile);
@@ -146,6 +148,13 @@ test(".storybook changes run every story, not the full lint or unit set", () => 
   assert.deepEqual(result.storyFiles, storyFiles);
   assert.deepEqual(result.routeOutputs, []);
   assert.deepEqual(result.testFiles, []);
+  assert.match(shellAssignments(result), /^SCREENSHOT_STORYBOOK_NARROW=0$/m);
+});
+
+test("a shared file imported by the Storybook preview runs every story", () => {
+  const result = scope(["src/theme.css"]);
+  assert.equal(result.allStories, true);
+  assert.deepEqual(result.storyFiles, storyFiles);
   assert.match(shellAssignments(result), /^SCREENSHOT_STORYBOOK_NARROW=0$/m);
 });
 
