@@ -285,7 +285,9 @@ async function main() {
         if (route.flowDiagram) {
           await waitForFlowDiagram(page, route.flowDiagram);
         } else {
-          await page.waitForTimeout(1_500);
+          // Route pages have no render event: wait for the network to go idle, then settle.
+          await page.waitForLoadState("networkidle", { timeout: 60_000 });
+          await page.waitForTimeout(300);
         }
         if (new URL(route.path, baseUrl).pathname.endsWith("/flow/new")) {
           await page
