@@ -232,13 +232,15 @@ async function main() {
     );
   }
   validateUniqueScreenshotPaths(stories);
-  assertPluginStories(
-    webRoot,
-    readdirSync(join(webRoot, dashboardPluginsRoot), { withFileTypes: true })
-      .filter((entry) => entry.isDirectory())
-      .map((entry) => entry.name),
-    stories,
-  );
+  // A narrowed index holds only the touched stories, so the plugin coverage check runs on full builds only.
+  if (process.env.SCREENSHOT_STORYBOOK_NARROW !== "1")
+    assertPluginStories(
+      webRoot,
+      readdirSync(join(webRoot, dashboardPluginsRoot), { withFileTypes: true })
+        .filter((entry) => entry.isDirectory())
+        .map((entry) => entry.name),
+      stories,
+    );
 
   // The pre-push hook sets this to the stories its diff touches. Unset captures every story.
   const selectedImportPaths =
@@ -311,7 +313,8 @@ async function main() {
   ]);
 
   console.log(`generated ${storiesToCapture.length} component screenshots`);
-  if (validateMode) validateExistingScreenshots(stories);
+  // A narrowed build holds only the touched stories; unchanged stories keep their committed PNGs.
+  if (validateMode) validateExistingScreenshots(storiesToCapture);
 }
 
 main().catch((error) => {

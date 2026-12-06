@@ -18,7 +18,7 @@ base=${PRE_PUSH_BASE:-$(git merge-base HEAD origin/develop 2>/dev/null || printf
 # Picks the slow steps from the diff: full run for shared tooling, otherwise only
 # the routes, stories and build that the diff touches.
 eval "$(node scripts/pre-push-scope.mjs "$base")"
-export SCREENSHOT_ROUTE_OUTPUTS SCREENSHOT_STORY_IMPORT_PATHS
+export SCREENSHOT_ROUTE_OUTPUTS SCREENSHOT_STORY_IMPORT_PATHS SCREENSHOT_STORYBOOK_NARROW
 if [ "$PRE_PUSH_FULL" = 1 ]; then
   printf '%s\n' 'Shared tooling changed: running the full check set.'
 fi
@@ -115,6 +115,18 @@ if [ -z "$SCREENSHOT_STORY_IMPORT_PATHS" ]; then
 fi
 finish_checks
 
+# The production build (own output dir) and browser coverage do not depend on the
+# screenshot chain, so they run beside it. finish_checks joins them before the guard.
+if [ "$PRE_PUSH_BUILD" = 1 ]; then
+  start_check build-production sh -c 'NEXT_DIST_DIR=.next-prod pnpm build:next'
+fi
+printf '%s\n' 'Running browser interaction coverage...'
+if [ "$PRE_PUSH_FULL" = 1 ]; then
+  start_check browser-coverage pnpm test:browser:coverage
+else
+  start_check browser-coverage pnpm test:browser:coverage --changed="$base" --passWithNoTests
+fi
+
 printf '%s\n' 'Running WCAG browser audit...'
 if [ -n "$SCREENSHOT_ROUTE_OUTPUTS" ]; then
   step wcag-audit pnpm audit:wcag --capture
@@ -147,27 +159,11 @@ fi
 printf '%s\n' 'Running responsive CSS lint and lint-staged...'
 step lint-staged pnpm exec lint-staged --diff="$base...HEAD"
 
-printf '%s\n' 'Running browser interaction coverage...'
-if [ "$PRE_PUSH_FULL" = 1 ]; then
-  step browser-coverage pnpm test:browser:coverage
-else
-  step browser-coverage pnpm test:browser:coverage --changed="$base" --passWithNoTests
-fi
-
 printf '%s\n' 'Running Next.js compatibility foundation test...'
 step next-foundation pnpm test:next-foundation
 
-# The WCAG audit builds the app once with the screenshot env and compiles every
-# page it captures. That build is the compile check, so a second Next build runs
-# only when no route was built. Its tsc step is skipped: validate:i18n covers it.
-printf '%s\n' 'Running production build...'
-if [ "$PRE_PUSH_BUILD" = 1 ] && [ -z "$SCREENSHOT_ROUTE_OUTPUTS" ]; then
-  step build pnpm build:next
-elif [ "$PRE_PUSH_BUILD" = 1 ]; then
-  printf '%s\n' 'The screenshot build above compiled the app: production build skipped.'
-else
-  printf '%s\n' 'No app code changed: production build skipped.'
-fi
+# Joins the production build and browser coverage started above.
+finish_checks
 
 # Last: fails the push when the whole run passed the budget, and lists the slowest steps.
 elapsed=$(( $(date +%s) - hook_started ))
