@@ -35,6 +35,8 @@ const otlpOrigin =
 
 /** @type {import("next").NextConfig} */
 const nextConfig = {
+  // The pre-push hook builds the production app next to the screenshot build; each needs its own output dir.
+  ...(process.env.NEXT_DIST_DIR ? { distDir: process.env.NEXT_DIST_DIR } : {}),
   async rewrites() {
     return [
       {

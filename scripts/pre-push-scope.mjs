@@ -148,6 +148,7 @@ export function shellAssignments(scope) {
     `PRE_PUSH_BUILD=${scope.build ? 1 : 0}`,
     `SCREENSHOT_ROUTE_OUTPUTS=${quote([...new Set(scope.routeOutputs)].join(","))}`,
     `SCREENSHOT_STORY_IMPORT_PATHS=${quote(scope.storyFiles.map((file) => `./${file}`).join(","))}`,
+    `SCREENSHOT_STORYBOOK_NARROW=${scope.full ? 0 : 1}`,
   ].join("\n");
 }
 
