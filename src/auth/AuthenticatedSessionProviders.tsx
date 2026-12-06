@@ -1,8 +1,9 @@
-import { lazy, Suspense, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, type ReactNode } from "react";
 import { AuthSessionProvider } from "./auth-session-context";
 import { AuthScreen } from "./AuthScreen";
 import { WorkspaceContextProvider } from "./workspace-context";
 import { useTranslation } from "../i18n";
+import { resumeProductAnalyticsRecording } from "../product-analytics";
 
 const LazyAgentRuntimeProvider = lazy(async () => {
   const module = await import("../agent/AgentRuntimeProvider");
@@ -31,6 +32,8 @@ export function AuthenticatedSessionProviders({
   userId,
 }: AuthenticatedSessionProvidersProps) {
   const { t } = useTranslation();
+  // Mounts only after Auth0 settles, so the callback has already cleared the URL.
+  useEffect(() => resumeProductAnalyticsRecording(), []);
 
   return (
     <WorkspaceContextProvider onUnauthorized={onUnauthorized}>
