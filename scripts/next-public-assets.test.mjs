@@ -15,7 +15,7 @@ test("standalone production image includes public assets beside Next static chun
   );
   assert.ok(
     existsSync(
-      new URL("../public/fideslayer-placeholder.svg", import.meta.url),
+      new URL("../assets/logos/fideslayer-placeholder.svg", import.meta.url),
     ),
   );
 });
