@@ -1,5 +1,6 @@
 import { createRoot } from "react-dom/client";
 import { MantineProvider } from "@mantine/core";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, expect, test } from "vitest";
 import { page } from "vitest/browser";
@@ -9,22 +10,25 @@ import { I18nProvider } from "../../i18n";
 import { ProfileMenu } from "./ProfileMenu";
 
 let signOutCalls = 0;
+const queryClient = new QueryClient();
 
 function InteractiveProfileMenu() {
   return (
-    <WorkspaceContextProvider fallbackWorkspaceIds={["development"]}>
-      <AuthSessionProvider
-        email="ofek@example.com"
-        onDeleteAccount={async () => {
-          await Promise.resolve();
-        }}
-        onSignOut={() => {
-          signOutCalls += 1;
-        }}
-      >
-        <ProfileMenu />
-      </AuthSessionProvider>
-    </WorkspaceContextProvider>
+    <QueryClientProvider client={queryClient}>
+      <WorkspaceContextProvider fallbackWorkspaceIds={["development"]}>
+        <AuthSessionProvider
+          email="ofek@example.com"
+          onDeleteAccount={async () => {
+            await Promise.resolve();
+          }}
+          onSignOut={() => {
+            signOutCalls += 1;
+          }}
+        >
+          <ProfileMenu />
+        </AuthSessionProvider>
+      </WorkspaceContextProvider>
+    </QueryClientProvider>
   );
 }
 
