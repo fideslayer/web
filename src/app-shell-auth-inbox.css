@@ -1,0 +1,19 @@
+.auth-inbox-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fl-layout-space-2);
+  list-style: none;
+  margin: var(--fl-layout-space-1) 0 0;
+  padding: 0;
+}
+.auth-inbox-link {
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
+  border-radius: var(--fl-layout-radius-md);
+  color: var(--fl-color-link-default);
+  font-size: var(--fl-typography-font-size-body-xs);
+  padding: var(--fl-layout-space-2) var(--fl-layout-space-3);
+  text-decoration: none;
+}
+.auth-inbox-link:hover {
+  text-decoration: underline;
+}

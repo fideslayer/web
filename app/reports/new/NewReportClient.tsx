@@ -9,6 +9,6 @@ const NewReportRoute = dynamic(
   },
 );
 
-export default function NewReportClient() {
-  return <NewReportRoute />;
+export default function NewReportClient({ systemId }: { systemId?: string }) {
+  return <NewReportRoute systemId={systemId} />;
 }
