@@ -21,8 +21,18 @@ if [ "${PINNED_BROWSER:-}" = 1 ]; then
   export PATH
   cd "$PINNED_ROOT"
   # Install into container-only node_modules. Host installs are never reused.
-  pnpm install --frozen-lockfile --ignore-scripts --store-dir /pnpm-store
-  (cd design-system && pnpm install --frozen-lockfile --ignore-scripts --store-dir /pnpm-store)
+  # The cached node_modules keeps a stamp keyed by both lockfiles, so an unchanged lockfile skips the install.
+  # Concurrent containers share this cache: the lock lets one install at a time, and the rest find the stamp.
+  exec 9>node_modules/.pinned-install.lock
+  flock 9
+  stamp="node_modules/.pinned-install-$(cat pnpm-lock.yaml design-system/pnpm-lock.yaml | cksum | cut -d' ' -f1)"
+  if [ ! -f "$stamp" ]; then
+    pnpm install --frozen-lockfile --ignore-scripts --store-dir /pnpm-store
+    (cd design-system && pnpm install --frozen-lockfile --ignore-scripts --store-dir /pnpm-store)
+    rm -f node_modules/.pinned-install-[0-9]*
+    touch "$stamp"
+  fi
+  flock -u 9
   exec "$@"
 fi
 
@@ -59,6 +69,7 @@ gitcommon=$(git -C "$root" rev-parse --path-format=absolute --git-common-dir)
 exec docker run --rm --init --ipc=host --platform linux/amd64 \
   --user "$(id -u):$(id -g)" \
   -e PINNED_BROWSER=1 -e PINNED_ROOT="$root" \
+  -e SCREENSHOT_ROUTE_OUTPUTS -e SCREENSHOT_STORY_IMPORT_PATHS -e SCREENSHOT_STORYBOOK_NARROW \
   -e VITE_AUTH0_DOMAIN=storybook.example.test \
   -e VITE_AUTH0_CLIENT_ID=storybook-client \
   -e VITE_AUTH0_AUDIENCE=storybook-audience \

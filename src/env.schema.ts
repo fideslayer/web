@@ -25,6 +25,8 @@ const publicEnvSchema = z.object({
   VITE_DEV_AUTH_BYPASS: z.enum(["true", "false"]).optional(),
   VITE_OTEL_COLLECTOR_ORIGIN: optionalHttpUrl,
   VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: optionalRelativeOrHttpUrl,
+  VITE_POSTHOG_HOST: optionalRelativeOrHttpUrl,
+  VITE_POSTHOG_KEY: optionalText,
   VITE_SCREENSHOT_MODE: z.enum(["true", "false"]).optional(),
 });
 
