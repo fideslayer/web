@@ -121,11 +121,14 @@ describe.each(themes)("$name theme palette", ({ properties }) => {
   );
 });
 
-// The token scan reads every tracked source file synchronously; it takes ~10 s at load 19, so 30 s leaves 3x headroom.
+// The token scan reads every tracked source file synchronously: about 10 s at load 19, more under load.
+// The 60 s limit covers host load 50-70; the logged duration shows the real cost of the scan.
 it("uses generated semantic tokens directly without legacy declarations or references", () => {
+  const started = performance.now();
   assertDirectSemanticTokenUse(themes);
+  console.log(`token scan: ${Math.round(performance.now() - started)} ms`);
   expect(themeCss).not.toMatch(/--[\w-]+\s*:/);
-}, 30_000);
+}, 60_000);
 
 it.each([
   ".storybook/preview.ts",
