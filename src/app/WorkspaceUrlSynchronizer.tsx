@@ -35,6 +35,7 @@ export function WorkspaceUrlSynchronizer() {
     pathname === APP_PATHS.dynamicDashboard ||
     pathname === APP_PATHS.releaseReview ||
     pathname === APP_PATHS.confidenceSpeedometer ||
+    pathname === "/settings" || // bare /settings is a 404, not a redirect
     pathname.startsWith("/runs/") ||
     pathname.startsWith("/user-settings");
   // prettier-ignore
