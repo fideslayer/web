@@ -23,9 +23,8 @@ const result = evaluateBundleBudget({
       );
     return sizes.get(file);
   },
-  // Retain the previous gzip entry/CSS budgets; include the larger Next
-  // framework+shell+lazy-chunk combination under a separate explicit budget.
-  limits: { js: 700 * 1024, css: 500 * 1024, route: 1024 * 1024 },
+  // Measured 496.2 KiB gzip first-load JS at this head; develop is 539.1 KiB.
+  limits: { js: 500 * 1024, css: 500 * 1024, route: 1024 * 1024 },
 });
 
 for (const [kind, entry] of Object.entries(result)) {
