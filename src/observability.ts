@@ -29,7 +29,6 @@ function configuredApiBaseUrl(): string {
 
 /**
  * Runs work after the page load event and an idle slot, so tracing code never blocks first paint.
- * Work that starts after the load event does not record the document-load span.
  * @param start The work to run once the page is idle.
  */
 function whenPageIsIdle(start: () => void): void {
