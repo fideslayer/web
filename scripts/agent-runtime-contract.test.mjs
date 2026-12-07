@@ -35,6 +35,10 @@ const authenticatedSessionProvidersUrl = new URL(
   "../src/auth/AuthenticatedSessionProviders.tsx",
   import.meta.url,
 );
+const authSessionResetUrl = new URL(
+  "../src/auth/use-auth-session-reset.ts",
+  import.meta.url,
+);
 
 test("the availability probe reaches the CopilotKit base path without a redirect", async () => {
   // These URLs are fixed repository-local paths, not user-controlled input.
@@ -146,21 +150,27 @@ test("an agent runtime 401 does not expire the authenticated product session", a
 });
 
 test("a failed agent token request remains visible and offers reconnection", async () => {
-  const [provider, authenticatedRoute, authenticatedSessionProviders] =
-    await Promise.all([
-      // eslint-disable-next-line security/detect-non-literal-fs-filename
-      readFile(providerUrl, "utf8"),
-      // eslint-disable-next-line security/detect-non-literal-fs-filename
-      readFile(authenticatedAppUrl, "utf8"),
-      // eslint-disable-next-line security/detect-non-literal-fs-filename
-      readFile(authenticatedSessionProvidersUrl, "utf8"),
-    ]);
+  const [
+    provider,
+    authenticatedRoute,
+    authenticatedSessionProviders,
+    authSessionReset,
+  ] = await Promise.all([
+    // eslint-disable-next-line security/detect-non-literal-fs-filename
+    readFile(providerUrl, "utf8"),
+    // eslint-disable-next-line security/detect-non-literal-fs-filename
+    readFile(authenticatedAppUrl, "utf8"),
+    // eslint-disable-next-line security/detect-non-literal-fs-filename
+    readFile(authenticatedSessionProvidersUrl, "utf8"),
+    // eslint-disable-next-line security/detect-non-literal-fs-filename
+    readFile(authSessionResetUrl, "utf8"),
+  ]);
   const authenticatedApp = `${authenticatedRoute}\n${authenticatedSessionProviders}`;
 
   assert.match(authenticatedApp, /error: agentTokenError/);
   assert.match(authenticatedApp, /tokenError=\{agentTokenError\}/);
   assert.match(authenticatedApp, /reconnectRequestId/);
-  assert.match(authenticatedApp, /clearAuth0TokenFailureSuppression\(\)/);
+  assert.match(authSessionReset, /clearAuth0TokenFailureSuppression\(\)/);
   assert.match(provider, /tokenError: Error \| null/);
   assert.match(provider, /agentTokenAcquisitionFailed/);
 });
