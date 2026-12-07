@@ -50,13 +50,13 @@ test("the browser telemetry configuration is documented", async () => {
 });
 
 test("supported SDK observer is under CopilotKit and export is redacted", async () => {
-  const [provider, observer, exporter] = await Promise.all([
-    read("src/agent/AgentRuntimeProvider.tsx"),
+  const [copilotRuntime, observer, exporter] = await Promise.all([
+    read("src/agent/CopilotRuntime.tsx"),
     read("src/agent/AgentBrowserObservability.tsx"),
     read("src/browser-trace-exporter.ts"),
   ]);
   assert.match(
-    provider,
+    copilotRuntime,
     /<CopilotKit[\s\S]*<AgentBrowserObservability \/>[\s\S]*<\/CopilotKit>/,
   );
   assert.match(observer, /useAgent\(\{ agentId: "default" \}\)/);
