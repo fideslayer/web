@@ -3,10 +3,8 @@ import { repoRoot } from "./paths.mjs";
 import { isCssRelocationOnly } from "./css-relocation.mjs";
 import { isTypographyTokenMigrationOnly } from "./typography-token-migration.mjs";
 import { isStrokeTokenMigrationOnly } from "./stroke-token-migration.mjs";
-import {
-  isControlTokenMigrationOnly,
-  isElevationTokenMigrationOnly,
-} from "./control-elevation-token-migration.mjs";
+import { isControlTokenMigrationOnly } from "./control-elevation-token-migration.mjs";
+import { isElevationTokenMigrationOnly } from "./elevation-token-migration.mjs";
 import { isMotionTokenMigrationOnly } from "./motion-token-migration.mjs";
 import {
   isNonVisualNavigationRewire,

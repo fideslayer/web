@@ -18,10 +18,8 @@ export {
 } from "./component-screenshot-policy/rewire-markers.mjs";
 export { isTypographyTokenMigrationOnly } from "./component-screenshot-policy/typography-token-migration.mjs";
 export { isStrokeTokenMigrationOnly } from "./component-screenshot-policy/stroke-token-migration.mjs";
-export {
-  isControlTokenMigrationOnly,
-  isElevationTokenMigrationOnly,
-} from "./component-screenshot-policy/control-elevation-token-migration.mjs";
+export { isControlTokenMigrationOnly } from "./component-screenshot-policy/control-elevation-token-migration.mjs";
+export { isElevationTokenMigrationOnly } from "./component-screenshot-policy/elevation-token-migration.mjs";
 export { isMotionTokenMigrationOnly } from "./component-screenshot-policy/motion-token-migration.mjs";
 export { evaluateScreenshotPolicy } from "./component-screenshot-policy/policy-evaluation.mjs";
 
