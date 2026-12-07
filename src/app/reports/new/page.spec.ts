@@ -34,7 +34,7 @@ describe("New Report System handoff", () => {
 
     expect(page).toContain("useCreateWorkspaceReportMutation(systemId)");
     expect(page).toContain(
-      "systemId = creationContext?.systemId ?? selectedSystemId",
+      "creationContext?.systemId ?? routeSystemId ?? selectedSystemId",
     );
     expect(page).toContain("useSystemsQuery(");
     expect(page).toContain("{systemId ? (\n          <WorkspaceReportForm");
