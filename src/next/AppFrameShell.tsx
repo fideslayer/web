@@ -1,12 +1,18 @@
 // Server-rendered first paint: the same top navbar and brand as AppShell, plus a neutral skeleton.
 // Keep it hook-free and free of user data. Text needs i18n, which only exists after the client mounts.
+// fideslayer/assets is the single source of truth for brand media, as in AppShell.
+const brandIconUrl = new URL(
+  "../../assets/logos/fideslayer-placeholder.svg",
+  import.meta.url,
+).href;
+
 export function AppFrameShell() {
   return (
     <div className="layout layout--full-width">
       <nav className="top-navbar">
         <span className="brand-lockup">
           <img
-            src="/fideslayer-placeholder.svg"
+            src={brandIconUrl}
             alt=""
             className="brand-icon"
             aria-hidden="true"
