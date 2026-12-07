@@ -20,7 +20,7 @@ import { namedWorkspaceSystemFlowCreationPath } from "../../flow-navigation";
 import { systemReportCreationContext } from "../../system-report-navigation";
 import { useWorkspaceReportScope } from "../workspace-report-scope";
 
-export function NewReportPage() {
+export function NewReportPage({ routeSystemId }: { routeSystemId?: string }) {
   const { workspaceId, workspaceName } = useWorkspaceReportScope();
   const { t } = useTranslation();
   const searchParameters = new URLSearchParams(useSearchParams()?.toString());
@@ -32,7 +32,8 @@ export function NewReportPage() {
     searchParameters.get("returnTo"),
   );
   const [selectedSystemId, setSelectedSystemId] = useState("");
-  const systemId = creationContext?.systemId ?? selectedSystemId;
+  const systemId =
+    creationContext?.systemId ?? routeSystemId ?? selectedSystemId;
   const systemsQuery = useSystemsQuery();
   const createReport = useCreateWorkspaceReportMutation(systemId);
   const systemFlowPath =
