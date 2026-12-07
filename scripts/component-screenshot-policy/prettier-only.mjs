@@ -17,9 +17,7 @@ export async function isPrettierOnly(baseRef, path) {
     if (/\.tsx?$/.test(path) && isTypeOnlyRewire(baseSource, currentSource))
       return true;
     const formattedBaseSource = await format(baseSource, { filepath: path });
-    return (
-      readFileSync(resolve(repoRoot, path), "utf8") === formattedBaseSource
-    );
+    return currentSource === formattedBaseSource;
   } catch {
     return false;
   }
