@@ -8,6 +8,7 @@ import {
 } from "node:fs";
 import { createServer } from "node:http";
 import { spawn, spawnSync } from "node:child_process";
+import { availableParallelism } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
@@ -34,7 +35,22 @@ const scriptPath = fileURLToPath(import.meta.url);
 const webRoot = resolve(dirname(scriptPath), "..");
 const runA11y = process.argv.includes("--a11y");
 const skipBuild = process.argv.includes("--skip-build");
+const captureAfterAudit = process.argv.includes("--capture");
 const maxUnchangedScreenshotPixels = 50;
+
+// The pre-push hook sets this to the outputs its diff touches. Unset runs every route.
+const selectedRouteOutputs =
+  process.env.SCREENSHOT_ROUTE_OUTPUTS === undefined
+    ? null
+    : new Set(process.env.SCREENSHOT_ROUTE_OUTPUTS.split(",").filter(Boolean));
+// Routes are split across this many pages; each page gets its own context.
+const routeWorkers = Math.max(
+  1,
+  Math.min(3, Math.floor(availableParallelism() / 4)),
+);
+const selectedRoutes = selectedRouteOutputs
+  ? routes.filter((route) => selectedRouteOutputs.has(route.output))
+  : routes;
 
 // `src/theme.ts` defaults to the dark theme and only switches to light when the
 // user asks for it, so the dark theme is what most users actually see. Screenshot
@@ -197,10 +213,12 @@ async function main() {
     await waitForServer(baseUrl, server);
     browser = await chromium.launch({
       args: ["--disable-gpu", "--force-color-profile=srgb"],
-      timeout: 30_000,
+      // A host under load can take longer than 30 s to start Chromium.
+      timeout: 120_000,
     });
     // Themes use isolated contexts, so the a11y audit checks them concurrently.
-    const visitRoutes = async (colorScheme) => {
+    // The audit and the capture share this server. The parameter shadows runA11y per pass.
+    const visitRoutes = async (colorScheme, runA11y, routeList) => {
       const context = await browser.newContext({
         colorScheme,
         deviceScaleFactor: 1,
@@ -241,14 +259,7 @@ async function main() {
           }),
         );
       });
-      const routesToVisit = runA11y
-        ? routes.filter(
-            (route, index) =>
-              routes.findIndex((other) => other.path === route.path) === index,
-          )
-        : routes;
-
-      for (const route of routesToVisit) {
+      for (const route of routeList) {
         browserErrors.length = 0;
         const outputPath = join(webRoot, outputPathFor(route));
         if (!runA11y) {
@@ -274,7 +285,15 @@ async function main() {
         if (route.flowDiagram) {
           await waitForFlowDiagram(page, route.flowDiagram);
         } else {
-          await page.waitForTimeout(1_500);
+          // Route pages have no render event: wait for the network to go idle, then settle.
+          await page.waitForLoadState("networkidle", { timeout: 60_000 });
+          // Client-rendered pages fetch after the first network idle: wait for text, then settle.
+          await page.waitForFunction(
+            () => document.body.innerText.trim().length > 0,
+            undefined,
+            { timeout: 60_000 },
+          );
+          await page.waitForTimeout(500);
         }
         if (new URL(route.path, baseUrl).pathname.endsWith("/flow/new")) {
           await page
@@ -462,7 +481,31 @@ async function main() {
       }
       await context.close();
     };
-    await Promise.all(auditedColorSchemes.map(visitRoutes));
+    // Each shard is a page of its own; shards run concurrently in one browser and one server.
+    const shardsOf = (list) =>
+      Array.from({ length: routeWorkers }, (_, shard) =>
+        list.filter((_, index) => index % routeWorkers === shard),
+      ).filter((shard) => shard.length > 0);
+    if (runA11y) {
+      const audited = selectedRoutes.filter(
+        (route, index) =>
+          selectedRoutes.findIndex((other) => other.path === route.path) ===
+          index,
+      );
+      await Promise.all(
+        auditedColorSchemes.flatMap((scheme) =>
+          shardsOf(audited).map((shard) => visitRoutes(scheme, true, shard)),
+        ),
+      );
+    }
+    // --capture adds the screenshot pass to the audit, in the same run and server.
+    if (!runA11y || captureAfterAudit) {
+      await Promise.all(
+        shardsOf(selectedRoutes).map((shard) =>
+          visitRoutes("light", false, shard),
+        ),
+      );
+    }
   } finally {
     try {
       await browser?.close();
@@ -476,7 +519,7 @@ async function main() {
   console.log(
     runA11y
       ? `validated ${uniqueRoutePaths.length} routes with axe in the ${auditedColorSchemes.join(" and ")} themes`
-      : `generated ${routes.length} route screenshots`,
+      : `generated ${selectedRoutes.length} route screenshots`,
   );
 }
 
