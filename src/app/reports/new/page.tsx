@@ -122,7 +122,7 @@ export function NewReportPage({ routeSystemId }: { routeSystemId?: string }) {
         </Button>
       ) : null}
       <Paper withBorder p="md">
-        {creationContext ? null : (
+        {creationContext || routeSystemId ? null : (
           <Stack gap="xs" mb="md">
             <Select
               label={t("ui.workspaceReports.form.system")}
