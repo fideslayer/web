@@ -112,14 +112,13 @@ printf '%s\n' 'Running Prettier check for changed source files...'
 start_check prettier check_format
 printf '%s\n' 'Running i18n catalog validation...'
 start_check i18n pnpm validate:i18n
+# Checks that may read tsconfig.json or next-env.d.ts, which next build rewrites. Waited on below.
+config_readers=$check_pids
 # Everything below runs at once: the read-only checks, lint-staged, the production
 # build, browser coverage and both screenshot chains. Each writes only its own output
 # (own dist dir, own screenshot folders, own containers and servers). finish_checks joins them.
 start_check component-policy pnpm screenshots:components:coverage
 start_check lint-staged pnpm exec lint-staged --diff="$base...HEAD"
-if [ "$PRE_PUSH_BUILD" = 1 ]; then
-  start_check build-production sh -c 'NEXT_DIST_DIR=node_modules/.cache/next-prod pnpm build:next'
-fi
 printf '%s\n' 'Running browser interaction coverage...'
 if [ "$PRE_PUSH_FULL" = 1 ]; then
   start_check browser-coverage pnpm test:browser:coverage
@@ -137,6 +136,12 @@ if [ -n "$SCREENSHOT_STORY_IMPORT_PATHS" ]; then
   start_check component-screenshots node scripts/component-screenshots.mjs --validate
 else
   printf '%s\n' 'No story changed: component capture skipped.'
+fi
+if [ "$PRE_PUSH_BUILD" = 1 ]; then
+  # next build rewrites tsconfig.json and next-env.d.ts under its own distDir, so it
+  # starts only after the checks that read those files have exited.
+  for pid in $config_readers; do wait "$pid" || true; done
+  start_check build-production sh -c 'NEXT_DIST_DIR=node_modules/.cache/next-prod pnpm build:next'
 fi
 finish_checks
 
