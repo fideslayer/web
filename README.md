@@ -27,6 +27,7 @@ root/application-plus-route or lazy-chunk group (1 MiB). The separate lazy-group
 budget includes framework overhead absent from the former Vite entry budget;
 it is not a claim that all recursively loaded lazy dependencies fit in 1 MiB.
 Tests reject missing asset sets and oversized dynamic JS/CSS.
+The pre-push hook runs the same budget check after its production build when `PRE_PUSH_BUILD=1`.
 
 ## Dynamic dashboard plugins
 
