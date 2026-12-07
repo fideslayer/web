@@ -3,10 +3,11 @@ import { Provider } from "react-redux";
 import { MemoryRouter } from "react-router-dom";
 import { store } from "../../app/store";
 import { AuthSessionProvider } from "../../auth/auth-session-context";
-import { agentRuntimeAvailable } from "../../features/agent/agent-slice";
+import {
+  agentRuntimeAvailable,
+  agentRuntimeUnavailable,
+} from "../../features/agent/agent-slice";
 import { ProfileMenu } from "./ProfileMenu";
-
-store.dispatch(agentRuntimeAvailable());
 
 const meta = {
   title: "Components/ProfileMenu",
@@ -39,5 +40,26 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Open: Story = { args: { defaultOpened: true } };
-export const Collapsed: Story = { args: { defaultOpened: false } };
+// The store is shared, so each story sets the agent state it shows.
+const withAgent =
+  (available: boolean): NonNullable<Story["decorators"]> =>
+  (Story) => {
+    store.dispatch(
+      available ? agentRuntimeAvailable() : agentRuntimeUnavailable(),
+    );
+    return <Story />;
+  };
+
+export const Open: Story = {
+  args: { defaultOpened: true },
+  decorators: withAgent(true),
+};
+export const Collapsed: Story = {
+  args: { defaultOpened: false },
+  decorators: withAgent(true),
+};
+/** The agent runtime is down, so the dynamic dashboard item is hidden. */
+export const OpenAgentUnavailable: Story = {
+  args: { defaultOpened: true },
+  decorators: withAgent(false),
+};
