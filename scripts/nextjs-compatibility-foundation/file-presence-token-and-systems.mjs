@@ -99,6 +99,24 @@ export function checkFilePresenceTokenAndSystems() {
   );
   assert.equal(
     existsSync(
+      new URL(
+        "../../pages/systems/[systemId]/reports/new.next.tsx",
+        import.meta.url,
+      ),
+    ),
+    false,
+  );
+  assert.equal(
+    existsSync(
+      new URL(
+        "../../app/systems/[systemId]/reports/new/page.next.tsx",
+        import.meta.url,
+      ),
+    ),
+    true,
+  );
+  assert.equal(
+    existsSync(
       new URL("../../app/reports/[reportId]/page.next.tsx", import.meta.url),
     ),
     true,
