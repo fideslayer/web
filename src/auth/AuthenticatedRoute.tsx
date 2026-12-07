@@ -1,5 +1,5 @@
 import { useAuth0 } from "@auth0/auth0-react";
-import { useCallback, type ReactNode } from "react";
+import { useCallback, useEffect, type ReactNode } from "react";
 import { useAppDispatch, useAppSelector } from "../app/hooks";
 import { queryClient } from "../app/queryClient";
 import { useDeleteAccountMutation } from "../app/queries/account";
@@ -20,6 +20,10 @@ import { UniversalEmailSignIn } from "./UniversalEmailSignIn";
 import { setDiagnosticAccessTokenProvider } from "./auth0-diagnostic-attribution";
 import { clearAuth0TokenFailureSuppression } from "./auth0-token-diagnostics";
 import { auth0Config, devAuthBypassEnabled } from "./authConfig";
+import {
+  identifyProductAnalyticsUser,
+  resetProductAnalytics,
+} from "../product-analytics";
 import { DevelopmentAuthBypass } from "./DevelopmentAuthBypass";
 import { AuthCallbackStatus } from "./callback/AuthCallbackStatus";
 import { isAuthCallbackPath } from "./callback/auth-callback-path";
@@ -52,6 +56,9 @@ function AuthenticatedRouteWithAuth0({ children }: { children: ReactNode }) {
   } = useAuth0();
   const deleteAccount = useDeleteAccountMutation();
   const dispatch = useAppDispatch();
+  useEffect(() => {
+    if (isAuthenticated && user?.sub) identifyProductAnalyticsUser(user.sub);
+  }, [isAuthenticated, user?.sub]);
   const reconnectRequestId = useAppSelector(selectAgentReconnectRequestId);
   const requiresSignIn = useAppSelector(selectAuthRequiresSignIn);
   const isAuthCallback = isAuthCallbackPath();
@@ -92,6 +99,7 @@ function AuthenticatedRouteWithAuth0({ children }: { children: ReactNode }) {
     setRegistryAccessTokenProvider(null);
     queryClient.clear();
     clearAuth0TokenFailureSuppression();
+    resetProductAnalytics();
   }, [dispatch]);
   const handleAuthReset = useCallback(() => {
     clearSession();
