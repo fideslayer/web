@@ -26,9 +26,9 @@ export function ProfileMenu({ defaultOpened = false }: ProfileMenuProperties) {
   // screenshot-policy: nonvisual-navigation-rewire
   const { selectedWorkspaceId, workspaces } = useWorkspaceContext();
   const workspace = workspaces.find(({ id }) => id === selectedWorkspaceId);
-  const settingsPath = workspace
-    ? APP_PATHS.settings(workspaceUrlSegment(workspace.name))
-    : null;
+  // An empty slug would build "//settings", an off-site link, so hide the item.
+  const slug = workspace ? workspaceUrlSegment(workspace.name) : "";
+  const settingsPath = slug ? APP_PATHS.settings(slug) : null;
   const isSettingsPage = settingsPath !== null && pathname === settingsPath;
   const isUserSettingsPage = pathname === APP_PATHS.userSettings;
 

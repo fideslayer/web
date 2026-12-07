@@ -13,8 +13,11 @@ export function WorkspaceLifecycleSection() {
   const { selectedWorkspaceId, workspaces } = useWorkspaceContext();
   const router = useRouter();
   // The URL names the workspace, so every change goes through the URL.
-  const openSettings = (workspaceName: string) =>
-    router.push(APP_PATHS.settings(workspaceUrlSegment(workspaceName)));
+  const openSettings = (workspaceName: string) => {
+    const slug = workspaceUrlSegment(workspaceName);
+    // An empty slug would build "//settings", an off-site link.
+    router.push(slug ? APP_PATHS.settings(slug) : APP_PATHS.home);
+  };
   const updateWorkspace = useUpdateWorkspaceMutation();
   const archiveWorkspace = useArchiveWorkspaceMutation();
   const workspace = workspaces.find(({ id }) => id === selectedWorkspaceId);
@@ -78,11 +81,11 @@ export function WorkspaceLifecycleSection() {
                   loading={isSaving}
                   onClick={() =>
                     void run(async () => {
-                      await updateWorkspace.mutateAsync({
+                      const renamed = await updateWorkspace.mutateAsync({
                         workspaceId: workspace.id,
                         name: name.trim(),
                       });
-                      openSettings(name.trim());
+                      openSettings(renamed.name);
                     }, "ui.settings.renameError")
                   }
                 >

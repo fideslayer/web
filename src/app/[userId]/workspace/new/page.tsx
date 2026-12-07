@@ -21,7 +21,9 @@ export function NewWorkspacePage() {
     try {
       const workspace = await createWorkspace.mutateAsync(name.trim());
       setSelectedWorkspaceId(workspace.id);
-      void router.push(APP_PATHS.settings(workspaceUrlSegment(workspace.name)));
+      // An empty slug (a name with no Latin letters or digits) would build "//settings".
+      const slug = workspaceUrlSegment(workspace.name);
+      void router.push(slug ? APP_PATHS.settings(slug) : APP_PATHS.home);
     } catch (error_) {
       setError(
         error_ instanceof Error ? error_.message : t("ui.settings.createError"),
