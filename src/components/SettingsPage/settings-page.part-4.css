@@ -53,15 +53,17 @@
     position: static;
   }
 
-  .environment-settings-shell {
+  /* shortcut: parts are separate CSS chunks with unstable link order; doubled class wins regardless, upgrade: merge the parts into one module. */
+  .environment-settings-shell.environment-settings-shell {
     padding-bottom: 0;
   }
 }
 
 @media (max-width: 40rem) {
+  /* shortcut: parts are separate CSS chunks with unstable link order; doubled class wins regardless, upgrade: merge the parts into one module. */
   .environment-card-heading,
   .environment-row-header,
-  .environment-save-bar {
+  .environment-save-bar.environment-save-bar {
     align-items: stretch;
     flex-direction: column;
   }
