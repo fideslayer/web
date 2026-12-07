@@ -15,6 +15,8 @@ import {
   selectAgentRuntimeAvailable,
 } from "../features/agent/agent-selectors";
 import { screenshotMode } from "../env";
+import { SpanStatusCode, trace } from "@opentelemetry/api";
+import { bestEffort } from "./browser-telemetry";
 import { probeAgentRuntime } from "./agentRuntimeClient";
 import { agentRuntimeUrl } from "./agentRuntime";
 import type { CopilotRuntime as CopilotRuntimeComponent } from "./CopilotRuntime";
@@ -86,6 +88,14 @@ export function AgentRuntimeProvider({
       })
       .catch((error: unknown) => {
         console.error("Agent runtime failed to load", error);
+        bestEffort(() => {
+          const span = trace
+            .getTracer("fideslayer-agent-runtime")
+            .startSpan("agent.runtime.load_failed");
+          span.recordException(error instanceof Error ? error : String(error));
+          span.setStatus({ code: SpanStatusCode.ERROR });
+          span.end();
+        });
         if (isActive) dispatch(agentRuntimeUnavailable());
       })
       .finally(() => {
