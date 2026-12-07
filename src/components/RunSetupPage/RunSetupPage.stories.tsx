@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 // screenshot-policy: story-provider-only (Registry contract fixture only)
+import { WorkspaceContextProvider } from "../../auth/workspace-context";
 import { RunSetupPage } from "./RunSetupPage";
 import { initialRunSetup } from "./runSetup";
 import { HelpLabel } from "./SetupHelp";
@@ -7,6 +8,14 @@ import { HelpLabel } from "./SetupHelp";
 const meta = {
   title: "Components/RunSetupPage",
   component: RunSetupPage,
+  // screenshot-policy: story-provider-only (the provider adds no visible UI)
+  decorators: [
+    (Story) => (
+      <WorkspaceContextProvider fallbackWorkspaceIds={["workspace-story"]}>
+        <Story />
+      </WorkspaceContextProvider>
+    ),
+  ],
 } satisfies Meta<typeof RunSetupPage>;
 export default meta;
 type Story = StoryObj<typeof meta>;
