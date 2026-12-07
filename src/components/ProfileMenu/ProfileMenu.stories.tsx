@@ -15,6 +15,7 @@ const meta = {
           onDeleteAccount={async () => {}}
           onSignOut={() => {}}
         >
+          {/* screenshot-policy: story-provider-only */}
           <WorkspaceContextProvider fallbackWorkspaceIds={["development"]}>
             <div
               style={{

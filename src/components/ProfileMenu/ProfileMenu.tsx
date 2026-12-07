@@ -23,6 +23,7 @@ export function ProfileMenu({ defaultOpened = false }: ProfileMenuProperties) {
   const { locale, setLocale, t } = useTranslation();
   const authSession = useAuthSession();
   const pathname = usePathname();
+  // screenshot-policy: nonvisual-navigation-rewire
   const { selectedWorkspaceId, workspaces } = useWorkspaceContext();
   const workspace = workspaces.find(({ id }) => id === selectedWorkspaceId);
   const settingsPath = workspace
