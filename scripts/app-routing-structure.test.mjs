@@ -429,7 +429,7 @@ test("workspace home requires selecting a System before showing Flow and Run sur
     /<RunList[\s\S]*flows=\{flows\}[\s\S]*runs=\{runs\}/,
     "sidebar should not pass every workspace Flow and Run into the list",
   );
-}, 60_000); // Reads many source files; 5 s is too short under host load.
+}, 20_000); // Synchronous reads of a few source files; ~0.1 s here, 20 s allows for host load.
 test("workspace home lists the user's Systems as the primary choice", () => {
   const homePage = read("app/page.tsx");
   const homeSystemCards = read("app/home-system-cards.ts");
@@ -691,7 +691,7 @@ test("product runtime surfaces avoid mock and dogfood framing", () => {
     [],
     `rename product surfaces away from mock/dogfood framing: ${offenders.join(", ")}`,
   );
-}, 60_000); // Reads every component and story file; 5 s is too short under host load.
+}, 20_000); // Synchronous reads of every component and story file; 20 s allows for host load.
 test("mobile app layout stacks sidebar above route content", () => {
   const styles = [
     "app-shell.css",

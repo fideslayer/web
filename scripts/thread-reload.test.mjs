@@ -37,15 +37,10 @@ test.each(["sidebar", "page"])(
       server: { host: "127.0.0.1", port: 0 },
     });
     await server.listen();
-    // Compile the entry before launching Chromium so the timed goto does not wait on Vite.
-    await server.warmupRequest(fixture);
-    const browser = await chromium.launch();
-    const page = await browser.newPage({
-      viewport: { width: 500, height: 1000 },
-    });
+    let browser;
+    let page;
+    let runtime;
     const errors = [];
-    page.on("pageerror", (error) => errors.push(error.message));
-    const runtime = await mockThreadRuntime(page);
     const selection = () =>
       page.evaluate(() =>
         Object.fromEntries(
@@ -56,6 +51,14 @@ test.each(["sidebar", "page"])(
       );
     const key = "fideslayer:agent-thread:reload-user-a";
     try {
+      // Compile the entry before launching Chromium so the timed goto does not wait on Vite.
+      await server.warmupRequest(fixture);
+      browser = await chromium.launch();
+      page = await browser.newPage({
+        viewport: { width: 500, height: 1000 },
+      });
+      page.on("pageerror", (error) => errors.push(error.message));
+      runtime = await mockThreadRuntime(page);
       // First load compiles the Vite graph; the 30 s default is too short under host load.
       await page.goto(
         `${server.resolvedUrls.local[0]}thread-reload?surface=${surface}`,
@@ -137,7 +140,7 @@ test.each(["sidebar", "page"])(
       );
       throw error;
     } finally {
-      await browser.close();
+      await browser?.close();
       await server.close();
     }
   },
