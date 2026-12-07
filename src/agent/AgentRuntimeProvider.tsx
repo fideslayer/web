@@ -84,7 +84,8 @@ export function AgentRuntimeProvider({
           isAvailable ? agentRuntimeAvailable() : agentRuntimeUnavailable(),
         );
       })
-      .catch(() => {
+      .catch((error: unknown) => {
+        console.error("Agent runtime failed to load", error);
         if (isActive) dispatch(agentRuntimeUnavailable());
       })
       .finally(() => {
