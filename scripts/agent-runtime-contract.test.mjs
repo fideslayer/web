@@ -154,3 +154,14 @@ test("a failed agent token request remains visible and offers reconnection", asy
   assert.match(provider, /tokenError: Error \| null/);
   assert.match(provider, /agentTokenAcquisitionFailed/);
 });
+
+test("the provider probes again on a timer while the runtime is unavailable", async () => {
+  // This is a fixed repository-local source file, not user-controlled input.
+  // eslint-disable-next-line security/detect-non-literal-fs-filename
+  const source = await readFile(providerUrl, "utf8");
+
+  assert.match(source, /status !== "unavailable"/);
+  assert.match(source, /globalThis\.setInterval\(/);
+  assert.match(source, /dispatch\(agentReconnectRequested\(\)\)/);
+  assert.match(source, /globalThis\.clearInterval\(timer\)/);
+});

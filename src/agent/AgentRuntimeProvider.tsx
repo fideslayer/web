@@ -6,6 +6,7 @@ import { useEffect, type ReactNode } from "react";
 import { useAppDispatch, useAppSelector } from "../app/hooks";
 import { agentTokenFailureFromError } from "../features/agent/agent-token-diagnostic";
 import {
+  agentReconnectRequested,
   agentConnectionStarted,
   agentDisconnected,
   agentRuntimeAvailable,
@@ -15,10 +16,13 @@ import {
 import {
   selectAgentReconnectRequestId,
   selectAgentRuntimeAvailable,
+  selectAgentStatus,
 } from "../features/agent/agent-selectors";
 import { screenshotMode } from "../env";
 import { agentRuntimeUrl } from "./agentRuntime";
 import { agentRuntimeHeaders, probeAgentRuntime } from "./agentRuntimeClient";
+
+const AGENT_REPROBE_INTERVAL_MS = 60_000;
 
 export function AgentRuntimeProvider({
   children,
@@ -32,6 +36,7 @@ export function AgentRuntimeProvider({
   const dispatch = useAppDispatch();
   const userId = useAuthSession()?.userId;
   const available = useAppSelector(selectAgentRuntimeAvailable);
+  const status = useAppSelector(selectAgentStatus);
   const reconnectRequestId = useAppSelector(selectAgentReconnectRequestId);
 
   useEffect(() => {
@@ -82,6 +87,18 @@ export function AgentRuntimeProvider({
       globalThis.clearTimeout(timeout);
     };
   }, [dispatch, reconnectRequestId, token, tokenError]);
+
+  // The agent is hidden while the runtime is down, so no Reconnect button is
+  // visible: probe again on a timer so the agent appears once the runtime is up.
+  useEffect(() => {
+    if (status !== "unavailable" || screenshotMode) return;
+    const timer = globalThis.setInterval(() => {
+      dispatch(agentReconnectRequested());
+    }, AGENT_REPROBE_INTERVAL_MS);
+    return () => {
+      globalThis.clearInterval(timer);
+    };
+  }, [dispatch, status]);
 
   const connected = available && !screenshotMode && token;
   return connected ? (
