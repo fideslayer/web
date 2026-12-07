@@ -70,22 +70,23 @@ export const legacyAliases = {
 };
 
 // Resolves a relative import to a project file, or null for packages.
-function resolveImport(fromFile, specifier, isFile) {
+export function resolveImport(fromFile, specifier, isFile) {
   if (legacyAliases[specifier]) {
     return isFile(legacyAliases[specifier]) ? legacyAliases[specifier] : null;
   }
   if (!specifier.startsWith(".")) return null;
-  const base = posix.normalize(posix.join(posix.dirname(fromFile), specifier));
-  const candidates = [
-    base,
-    `${base}.ts`,
-    `${base}.tsx`,
-    `${base}.js`,
-    `${base}.mjs`,
-    `${base}/index.ts`,
-    `${base}/index.tsx`,
-  ];
-  return candidates.find((candidate) => isFile(candidate)) ?? null;
+  const { resolvedModule } = ts.resolveModuleName(
+    specifier,
+    fromFile,
+    { moduleResolution: ts.ModuleResolutionKind.Bundler, allowJs: true },
+    { fileExists: isFile, readFile: () => undefined },
+  );
+  if (resolvedModule && isFile(resolvedModule.resolvedFileName)) {
+    return resolvedModule.resolvedFileName;
+  }
+  // Exact match for CSS and asset imports such as ./globals.css, which TypeScript does not resolve.
+  const exact = posix.normalize(posix.join(posix.dirname(fromFile), specifier));
+  return isFile(exact) ? exact : null;
 }
 
 // Every project file a file imports, directly or through other imports.

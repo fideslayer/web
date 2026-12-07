@@ -8,6 +8,7 @@ import {
   isFullRun,
   makeClosure,
   needsBuild,
+  resolveImport,
   routeEntries,
   scopeFor,
   shellAssignments,
@@ -45,6 +46,25 @@ const storyFiles = [
 ];
 const scope = (changed) =>
   scopeFor({ changed, routeOutputs, storyFiles, closureOf, isFile });
+
+test("resolveImport resolves files and rejects packages", () => {
+  assert.equal(
+    resolveImport("app/layout.next.tsx", "./globals.css", isFile),
+    "app/globals.css",
+  );
+  assert.equal(
+    resolveImport("src/components/Shell/Shell.tsx", "../Badge/Badge", isFile),
+    "src/components/Badge/Badge.tsx",
+  );
+  assert.equal(
+    resolveImport("src/components/Badge/Badge.tsx", "./Badge.js", isFile),
+    "src/components/Badge/Badge.tsx",
+  );
+  assert.equal(
+    resolveImport("src/components/Shell/Shell.tsx", "react", isFile),
+    null,
+  );
+});
 
 test("docs-only change runs no route, story, or build step", () => {
   const result = scope(["docs/guide.md"]);
