@@ -2,6 +2,8 @@
   "$schema": "./node_modules/knip/schema.json",
   "entry": [
     "lint-staged.pre-commit.config.mjs",
+    "scripts/pre-push-budget.mjs",
+    "scripts/pre-push-scope.mjs",
     "src/agent/thread-reload-fixture.tsx"
   ],
   "ignoreBinaries": ["linecheck"],
