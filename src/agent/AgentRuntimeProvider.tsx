@@ -91,7 +91,9 @@ export function AgentRuntimeProvider({
         bestEffort(() => {
           const span = trace
             .getTracer("fideslayer-agent-runtime")
-            .startSpan("agent.runtime.load_failed");
+            .startSpan("agent.runtime.load_failed", {
+              attributes: { "agent.runtime.module": "./CopilotRuntime" },
+            });
           span.recordException(error instanceof Error ? error : String(error));
           span.setStatus({ code: SpanStatusCode.ERROR });
           span.end();
@@ -106,6 +108,8 @@ export function AgentRuntimeProvider({
       isActive = false;
       controller.abort();
       globalThis.clearTimeout(timeout);
+      // A remount must not render agent UI on an `available` left true by the last mount.
+      dispatch(agentConnectionStarted());
     };
   }, [dispatch, reconnectRequestId, token, tokenError]);
 
