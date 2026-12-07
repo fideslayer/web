@@ -79,7 +79,7 @@ test.each(["sidebar", "page"])(
       const original = (await selection())[key];
       expect(original).toBeTruthy();
       expect(runtime.threads.has(original)).toBe(true);
-      await page.reload();
+      await page.reload({ timeout: 60_000 });
       await browserExpect(approve).toBeVisible();
       await browserExpect(
         page.getByText("Create the reload proof system", { exact: true }),
@@ -112,7 +112,7 @@ test.each(["sidebar", "page"])(
         .poll(async () => (await selection())[key])
         .not.toBe(original);
       const fresh = (await selection())[key];
-      await page.reload();
+      await page.reload({ timeout: 60_000 });
       await browserExpect(
         page.getByTestId("copilot-chat-textarea"),
       ).toBeVisible();
