@@ -2,11 +2,10 @@ import { AgentBrowserObservability } from "./AgentBrowserObservability";
 import { AgentThreadSelection } from "./AgentThreadSelection";
 import { useAuthSession } from "../auth/auth-session-context";
 import { CopilotKit } from "@copilotkit/react-core/v2";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useAppDispatch, useAppSelector } from "../app/hooks";
 import { agentTokenFailureFromError } from "../features/agent/agent-token-diagnostic";
 import {
-  agentReconnectRequested,
   agentConnectionStarted,
   agentDisconnected,
   agentRuntimeAvailable,
@@ -38,6 +37,7 @@ export function AgentRuntimeProvider({
   const available = useAppSelector(selectAgentRuntimeAvailable);
   const status = useAppSelector(selectAgentStatus);
   const reconnectRequestId = useAppSelector(selectAgentReconnectRequestId);
+  const [probeTick, setProbeTick] = useState(0);
 
   useEffect(() => {
     let isActive = true;
@@ -86,19 +86,21 @@ export function AgentRuntimeProvider({
       controller.abort();
       globalThis.clearTimeout(timeout);
     };
-  }, [dispatch, reconnectRequestId, token, tokenError]);
+  }, [dispatch, probeTick, reconnectRequestId, token, tokenError]);
 
   // The agent is hidden while the runtime is down, so no Reconnect button is
-  // visible: probe again on a timer so the agent appears once the runtime is up.
+  // visible: probe again on a timer so the agent appears once the runtime is
+  // up. A local tick, not the global reconnect counter, which starts an Auth0
+  // redirect.
   useEffect(() => {
     if (status !== "unavailable" || screenshotMode) return;
     const timer = globalThis.setInterval(() => {
-      dispatch(agentReconnectRequested());
+      setProbeTick((tick) => tick + 1);
     }, AGENT_REPROBE_INTERVAL_MS);
     return () => {
       globalThis.clearInterval(timer);
     };
-  }, [dispatch, status]);
+  }, [status]);
 
   const connected = available && !screenshotMode && token;
   return connected ? (

@@ -162,6 +162,7 @@ test("the provider probes again on a timer while the runtime is unavailable", as
 
   assert.match(source, /status !== "unavailable"/);
   assert.match(source, /globalThis\.setInterval\(/);
-  assert.match(source, /dispatch\(agentReconnectRequested\(\)\)/);
+  assert.match(source, /setProbeTick\(/);
+  assert.doesNotMatch(source, /agentReconnectRequested/);
   assert.match(source, /globalThis\.clearInterval\(timer\)/);
 });
