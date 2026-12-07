@@ -13,6 +13,12 @@ import { useAppDispatch, useAppSelector } from "./hooks";
 import { APP_PATHS } from "./paths";
 import { useAppState } from "./state";
 import { SystemNavigation } from "./SystemNavigation";
+
+// fideslayer/assets is the single source of truth for brand media.
+const brandIconUrl = new URL(
+  "../../assets/logos/fideslayer-placeholder.svg",
+  import.meta.url,
+).href;
 import { systemNavigationPaths } from "./system-navigation-paths";
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -62,6 +68,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className={`layout ${isFullWidthLayout ? "layout--full-width" : ""}`}>
+      <link rel="icon" type="image/svg+xml" href={brandIconUrl} />
       <nav className="top-navbar">
         <Link
           href={APP_PATHS.home}
@@ -72,7 +79,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         >
           <span className="brand-lockup">
             <img
-              src="/fideslayer-placeholder.svg"
+              src={brandIconUrl}
               alt=""
               className="brand-icon"
               aria-hidden="true"
