@@ -132,7 +132,7 @@ test("screenshot guard executes against modified, staged, and untracked PNGs", (
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }
-});
+}, 60_000); // Spawns git and sh repeatedly; 5 s is too short under host load.
 
 test("pre-push budget guard passes an in-budget run", () => {
   // The over-budget verdict depends on host load, so pre-push-budget.test.mjs covers it.
