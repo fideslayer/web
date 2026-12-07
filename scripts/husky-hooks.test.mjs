@@ -28,6 +28,8 @@ test("pre-commit gives staged source files fast local lint feedback", () => {
 
   assert.deepEqual(knip.entry, [
     "lint-staged.pre-commit.config.mjs",
+    "scripts/pre-push-budget.mjs",
+    "scripts/pre-push-scope.mjs",
     "src/agent/thread-reload-fixture.tsx",
   ]);
   assert.match(preCommit, /linecheck on staged source files/);
@@ -81,7 +83,7 @@ test("screenshot guard executes against modified, staged, and untracked PNGs", (
     execFileSync("git", args, { cwd: directory, env: environment });
   const guard = hook("pre-push")
     .split("dirty_screenshots=")[1]
-    .split("printf '%s\\n' 'Running responsive CSS lint")[0];
+    .split("printf '%s\\n' 'Running Vitest suite")[0];
   try {
     git("init", "--quiet");
     assert.equal(
@@ -130,4 +132,60 @@ test("screenshot guard executes against modified, staged, and untracked PNGs", (
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }
+}, 60_000); // Spawns git and sh repeatedly; 5 s is too short under host load.
+
+test("pre-push budget guard passes an in-budget run", () => {
+  // The over-budget verdict depends on host load, so pre-push-budget.test.mjs covers it.
+  const directory = mkdtempSync(join(tmpdir(), "pre-push-budget-"));
+  const log = join(directory, "steps.log");
+  writeFileSync(log, "120 lint\n80 vitest\n30 knip\n");
+  const guard = resolve(webRoot, "scripts", "pre-push-budget.mjs");
+  const run = (elapsed, budget) =>
+    spawnSync(process.execPath, [guard, log, String(elapsed)], {
+      encoding: "utf8",
+      env: { ...process.env, PRE_PUSH_BUDGET_SECONDS: String(budget) },
+    });
+  try {
+    const inside = run(600, 600);
+    assert.equal(inside.status, 0);
+    assert.match(inside.stdout, /pre-push took 600s, budget 600s/);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
+
+test("pre-push runs the budget guard last with the wall-clock elapsed time", () => {
+  const prePush = hook("pre-push");
+
+  assert.match(prePush, /scripts\/pre-push-budget\.mjs/);
+  assert.match(prePush, /hook_started=\$\(date \+%s\)/);
+  assert.doesNotMatch(prePush, /\bno-verify\b/);
+  assert.ok(
+    prePush
+      .trimEnd()
+      .endsWith('node scripts/pre-push-budget.mjs "$timing_log" "$elapsed"'),
+    "budget guard must be the last command",
+  );
+});
+
+test("the pinned browser container receives the pre-push screenshot filters", () => {
+  const wrapper = readFileSync(
+    resolve(webRoot, "scripts/in-pinned-browser.sh"),
+    "utf8",
+  );
+
+  assert.match(
+    wrapper,
+    /-e SCREENSHOT_ROUTE_OUTPUTS -e SCREENSHOT_STORY_IMPORT_PATHS/,
+  );
+});
+
+test("concurrent pinned containers install under one lock", () => {
+  const wrapper = readFileSync(
+    resolve(webRoot, "scripts/in-pinned-browser.sh"),
+    "utf8",
+  );
+
+  assert.match(wrapper, /flock 9/);
+  assert.match(wrapper, /flock -u 9/);
 });
