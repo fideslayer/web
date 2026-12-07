@@ -1054,13 +1054,13 @@ test("pre-push validates all screenshot suites", () => {
   const prePush = read("../.husky/pre-push");
   assert.match(
     prePush,
-    /pnpm screenshots:components:validate/,
+    /node scripts\/component-screenshots\.mjs --validate/,
     "pre-push should validate component screenshots",
   );
   assert.match(
     prePush,
-    /pnpm screenshots:routes/,
-    "pre-push should regenerate deterministic route screenshots",
+    /pnpm audit:wcag --capture/,
+    "pre-push should regenerate deterministic route screenshots in the audit run",
   );
   assert.match(
     prePush,
