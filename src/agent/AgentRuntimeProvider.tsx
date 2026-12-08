@@ -13,6 +13,7 @@ import {
 import {
   selectAgentReconnectRequestId,
   selectAgentRuntimeAvailable,
+  selectAgentStatus,
 } from "../features/agent/agent-selectors";
 import { screenshotMode } from "../env";
 import { SpanStatusCode, trace } from "@opentelemetry/api";
@@ -24,6 +25,8 @@ import type { CopilotRuntime as CopilotRuntimeComponent } from "./CopilotRuntime
 // Load the runtime chunk before `available` turns true. Consumers render agent UI on `available`.
 const loadCopilotRuntime = async () =>
   (await import("./CopilotRuntime")).CopilotRuntime;
+
+const AGENT_REPROBE_INTERVAL_MS = 60_000;
 
 export function AgentRuntimeProvider({
   children,
@@ -37,7 +40,9 @@ export function AgentRuntimeProvider({
   const dispatch = useAppDispatch();
   const userId = useAuthSession()?.userId;
   const available = useAppSelector(selectAgentRuntimeAvailable);
+  const status = useAppSelector(selectAgentStatus);
   const reconnectRequestId = useAppSelector(selectAgentReconnectRequestId);
+  const [probeTick, setProbeTick] = useState(0);
   const [CopilotRuntime, setCopilotRuntime] = useState<
     typeof CopilotRuntimeComponent | null
   >(null);
@@ -111,7 +116,21 @@ export function AgentRuntimeProvider({
       // A remount must not render agent UI on an `available` left true by the last mount.
       dispatch(agentConnectionStarted());
     };
-  }, [dispatch, reconnectRequestId, token, tokenError]);
+  }, [dispatch, probeTick, reconnectRequestId, token, tokenError]);
+
+  // The agent is hidden while the runtime is down, so no Reconnect button is
+  // visible: probe again on a timer so the agent appears once the runtime is
+  // up. A local tick, not the global reconnect counter, which starts an Auth0
+  // redirect.
+  useEffect(() => {
+    if (status !== "unavailable" || screenshotMode) return;
+    const timer = globalThis.setInterval(() => {
+      setProbeTick((tick) => tick + 1);
+    }, AGENT_REPROBE_INTERVAL_MS);
+    return () => {
+      globalThis.clearInterval(timer);
+    };
+  }, [status]);
 
   const connected = available && !screenshotMode && token;
   return connected && CopilotRuntime ? (
