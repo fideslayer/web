@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import { useAuthSession } from "../../auth/auth-session-context";
 import { useWorkspaceContext } from "../../auth/workspace-context";
 import { workspaceUrlSegment } from "../../auth/workspace-url";
+import { useAppSelector } from "../../app/hooks";
+import { selectAgentRuntimeAvailable } from "../../features/agent/agent-selectors";
 import { APP_PATHS } from "../../app/paths";
 import { type Locale, type TranslationKey, useTranslation } from "../../i18n";
 
@@ -22,6 +24,7 @@ export interface ProfileMenuProperties {
 export function ProfileMenu({ defaultOpened = false }: ProfileMenuProperties) {
   const { locale, setLocale, t } = useTranslation();
   const authSession = useAuthSession();
+  const agentRuntimeAvailable = useAppSelector(selectAgentRuntimeAvailable);
   const pathname = usePathname();
   // screenshot-policy: nonvisual-navigation-rewire
   const { selectedWorkspaceId, workspaces } = useWorkspaceContext();
@@ -72,9 +75,11 @@ export function ProfileMenu({ defaultOpened = false }: ProfileMenuProperties) {
           >
             {t("app.settings.userSettings")}
           </Menu.Item>
-          <Menu.Item component={Link} href={APP_PATHS.dynamicDashboard}>
-            {t("app.layout.dynamicDashboard")}
-          </Menu.Item>
+          {agentRuntimeAvailable ? (
+            <Menu.Item component={Link} href={APP_PATHS.dynamicDashboard}>
+              {t("app.layout.dynamicDashboard")}
+            </Menu.Item>
+          ) : null}
           <Menu.Sub position="left-start">
             <Menu.Sub.Target>
               <Menu.Sub.Item
