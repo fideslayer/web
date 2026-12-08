@@ -85,9 +85,8 @@ test("screenshot mode renders the deterministic agent sidebar fixture immediatel
 
   assert.match(
     source,
-    /const showAgent = agentRuntimeAvailable \|\| screenshotMode;/,
+    /if \(!agentRuntimeAvailable && !screenshotMode\) return <>\{children\}<\/>;/,
   );
-  assert.match(source, /if \(!showAgent && !showRecoveryPanel\)/);
 });
 
 test("the app shell uses the full-width grid when the agent runtime is unavailable", async () => {
@@ -96,10 +95,7 @@ test("the app shell uses the full-width grid when the agent runtime is unavailab
   const source = await readFile(appLayoutUrl, "utf8");
 
   assert.match(source, /useAppSelector\(selectAgentRuntimeAvailable\)/);
-  assert.match(
-    source,
-    /routeOwnsAgent \|\| \(!agentRuntimeAvailable && !tokenError\)/,
-  );
+  assert.match(source, /routeOwnsAgent \|\| !agentRuntimeAvailable/);
   assert.match(source, /isFullWidthLayout \? "layout--full-width"/);
 });
 
@@ -173,4 +169,16 @@ test("a failed agent token request remains visible and offers reconnection", asy
   assert.match(authSessionReset, /clearAuth0TokenFailureSuppression\(\)/);
   assert.match(provider, /tokenError: Error \| null/);
   assert.match(provider, /agentTokenAcquisitionFailed/);
+});
+
+test("the provider probes again on a timer while the runtime is unavailable", async () => {
+  // This is a fixed repository-local source file, not user-controlled input.
+  // eslint-disable-next-line security/detect-non-literal-fs-filename
+  const source = await readFile(providerUrl, "utf8");
+
+  assert.match(source, /status !== "unavailable"/);
+  assert.match(source, /globalThis\.setInterval\(/);
+  assert.match(source, /setProbeTick\(/);
+  assert.doesNotMatch(source, /agentReconnectRequested/);
+  assert.match(source, /globalThis\.clearInterval\(timer\)/);
 });
