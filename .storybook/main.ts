@@ -1,7 +1,28 @@
+import { legacyNextAliases } from "../scripts/legacy-next-aliases";
 import type { StorybookConfig } from "@storybook/react-vite";
+import react from "@vitejs/plugin-react";
+
+// The screenshot capture sets STORYBOOK_STORY_FILES to the story files its diff touches.
+// Unset, every story is built, so knip and other tools keep the full story list.
+const storyGlobs = process.env.STORYBOOK_STORY_FILES
+  ? process.env.STORYBOOK_STORY_FILES.split(",")
+      .filter(Boolean)
+      .map((path) => "../" + path.replace(/^\.\//, ""))
+  : ["../src/**/*.stories.@(ts|tsx)"];
 
 const config: StorybookConfig = {
-  stories: ["../src/**/*.stories.@(ts|tsx)"],
+  async viteFinal(config) {
+    return {
+      ...config,
+      plugins: [...(config.plugins ?? []), react()],
+      resolve: {
+        ...config.resolve,
+        alias: { ...config.resolve?.alias, ...legacyNextAliases },
+      },
+    };
+  },
+  staticDirs: ["../public"],
+  stories: storyGlobs,
   addons: ["@storybook/addon-docs"],
   framework: {
     name: "@storybook/react-vite",

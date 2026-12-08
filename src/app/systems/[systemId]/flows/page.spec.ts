@@ -5,9 +5,10 @@ describe("System Flow catalog", () => {
   it("uses one Workspace-scoped creation path in the header and empty state", async () => {
     const page = await readFile(new URL("page.tsx", import.meta.url), "utf8");
 
-    expect(page).toContain("const newFlowPath = workspaceId");
-    expect(page).toContain("APP_PATHS.newSystemFlow(workspaceId, systemId)");
-    expect(page.match(/to=\{newFlowPath\}/g)).toHaveLength(2);
+    expect(page).toContain(
+      "newSystemFlowPath(workspaceName, workspaceId, systemId)",
+    );
+    expect(page.match(/href=\{newFlowPath\}/g)).toHaveLength(2);
   });
 
   it("keeps the empty state actionable without guessing an unavailable Workspace", async () => {
@@ -37,11 +38,12 @@ describe("System Flow catalog", () => {
       "utf8",
     );
 
-    expect(page).toContain(
-      "returnTo={`${location.pathname}${location.search}`}",
-    );
+    expect(page).toContain("returnTo={`${pathname}${search}`}");
     expect(actions).toContain(
       "systemFlowPath(workspaceName, flowId, returnTo)",
+    );
+    expect(actions).toContain(
+      "runSetupPathForFlow(workspaceName, flowId, returnTo)",
     );
   });
 
@@ -54,6 +56,7 @@ describe("System Flow catalog", () => {
     expect(actions).toContain("setStartRunError");
     expect(actions).toContain('role="alert"');
     expect(actions).toContain('t("ui.system.flowsStartRunFailed")');
+    expect(actions).toContain('t("ui.system.flowsStartRunRetry")');
   });
 
   it("shows selected Report rules and preserves the catalog return route", async () => {
@@ -65,9 +68,7 @@ describe("System Flow catalog", () => {
 
     expect(page).toContain("useSystemReportsQuery(systemId)");
     expect(page).toContain("<FlowCatalogReportRules");
-    expect(page).toContain(
-      "returnTo={`${location.pathname}${location.search}`}",
-    );
+    expect(page).toContain("returnTo={`${pathname}${search}`}");
     expect(rules).toContain(
       "systemReportPath(workspaceName, report.id, returnTo)",
     );

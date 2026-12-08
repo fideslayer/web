@@ -3,6 +3,7 @@ const ROUTE_PATTERNS = {
   newSystem: ":workspaceName/systems/new",
   systemCreationDone: ":workspaceName/systems/new/done",
   newSystemFlow: "workspaces/:workspaceId/systems/:systemId/flow/new",
+  newWorkspaceFlow: "workspace/:workspaceName/systems/:systemId/flow/new",
   newSystemFlowWithReport: "workspaces/:workspaceId/systems/:systemId/flow/new",
   flow: "flows/:flowId",
   workspaceFlow: ":workspaceName/flows/:flowId",
@@ -21,6 +22,7 @@ const ROUTE_PATTERNS = {
   releaseReview: "release-review",
   confidenceSpeedometer: "confidence-speedometer",
   assistant: "assistant",
+  dynamicDashboard: "dynamic-dashboard",
   onboarding: "onboarding",
   workspaceSystem: "workspace/:workspaceName/systems/:systemId",
   workspaceSystemFlows: "workspace/:workspaceName/systems/:systemId/flows",
@@ -33,7 +35,6 @@ const ROUTE_PATTERNS = {
   workspaceSystemRunHistory:
     "workspace/:workspaceName/systems/:systemId/runs/history",
   workspaceSystemRun: "workspace/:workspaceName/systems/:systemId/runs/:runId",
-
   system: "systems/:systemId",
   systemFlows: "systems/:systemId/flows",
   systemReports: "systems/:systemId/reports",
@@ -46,7 +47,6 @@ const ROUTE_PATTERNS = {
 } as const;
 
 export type PageRoute = keyof typeof ROUTE_PATTERNS;
-
 type ReplaceRouteParameters<Pattern extends string> =
   Pattern extends `${infer Prefix}:${string}/${infer Suffix}`
     ? `${Prefix}${string}/${ReplaceRouteParameters<Suffix>}`
@@ -64,7 +64,6 @@ type RoutePath =
 export type AppPath = RoutePath | `${RoutePath}?${string}`;
 
 type PathBuilder = (...arguments_: never[]) => AppPath;
-
 export const APP_PATHS = {
   home: "/",
   newSystem: (workspaceName: string) =>
@@ -79,6 +78,8 @@ export const APP_PATHS = {
     }`,
   newSystemFlow: (workspaceId: string, systemId: string) =>
     `/workspaces/${encodeURIComponent(workspaceId)}/systems/${encodeURIComponent(systemId)}/flow/new`,
+  newWorkspaceFlow: (workspaceName: string, systemId: string) =>
+    `/workspace/${encodeURIComponent(workspaceName)}/systems/${encodeURIComponent(systemId)}/flow/new`,
   newSystemFlowWithReport: (
     workspaceId: string,
     systemId: string,
@@ -108,6 +109,7 @@ export const APP_PATHS = {
   releaseReview: "/release-review",
   confidenceSpeedometer: "/confidence-speedometer",
   assistant: "/assistant",
+  dynamicDashboard: "/dynamic-dashboard",
   onboarding: "/onboarding",
   workspaceSystem: (workspaceName: string, systemId: string) =>
     `/workspace/${encodeURIComponent(workspaceName)}/systems/${encodeURIComponent(systemId)}`,
@@ -129,7 +131,6 @@ export const APP_PATHS = {
     runId: string,
   ) =>
     `/workspace/${encodeURIComponent(workspaceName)}/systems/${encodeURIComponent(systemId)}/runs/${encodeURIComponent(runId)}`,
-
   system: (systemId: string) => `/systems/${encodeURIComponent(systemId)}`,
   systemFlows: (systemId: string) =>
     `/systems/${encodeURIComponent(systemId)}/flows`,

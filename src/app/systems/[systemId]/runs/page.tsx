@@ -1,15 +1,20 @@
-import { Link, useNavigate, useParams } from "react-router-dom";
+import Link from "next/link";
+import { useParams, useRouter } from "next/navigation";
 import { ChangeCoverageBoard } from "../../../../components/ChangeCoverageBoard";
 import { useWorkspaceContext } from "../../../../auth/workspace-context";
 import { useTranslation } from "../../../../i18n";
-import { APP_PATHS } from "../../../paths";
+import { newSystemFlowPath } from "../../../flow-navigation";
 import { workspaceIdForRoute } from "../../../route-workspace";
 import {
   useFlowsQuery,
   useRunsQuery,
   useStartRunMutation,
 } from "../../../queries/flowsAndRuns";
-import { systemFlowPath, systemRunDetailPath } from "./runNavigation";
+import {
+  systemFlowPath,
+  systemRunDetailPath,
+  systemRunHistoryPath,
+} from "./runNavigation";
 import { SystemRunFlowCreationAction } from "./SystemRunFlowCreationAction";
 import {
   systemRunsResourceState,
@@ -18,9 +23,13 @@ import {
 import { SystemRunsResourceState } from "./SystemRunsResourceState";
 
 export function SystemRunsPage() {
-  const { systemId = "", workspaceName } = useParams();
+  const {
+    systemId = "",
+    workspaceId: routeWorkspaceId,
+    workspaceName,
+  } = useParams<Record<string, string>>() ?? {};
   const decodedSystemId = decodeURIComponent(systemId);
-  const navigate = useNavigate();
+  const router = useRouter();
   const { t } = useTranslation();
   const { selectedWorkspaceId, workspaces } = useWorkspaceContext();
   const flowsQuery = useFlowsQuery();
@@ -39,17 +48,24 @@ export function SystemRunsPage() {
     flows: flowsQuery,
     runs: runsQuery,
   });
-  const workspaceId = workspaceIdForRoute({
-    selectedWorkspaceId,
+  // screenshot-policy: nonvisual-navigation-rewire
+  const workspaceId =
+    routeWorkspaceId ??
+    workspaceIdForRoute({
+      selectedWorkspaceId,
+      workspaceName,
+      workspaces,
+    });
+  const newFlowPath = newSystemFlowPath(
     workspaceName,
-    workspaces,
-  });
-  const newFlowPath = workspaceId
-    ? APP_PATHS.newSystemFlow(workspaceId, decodedSystemId)
-    : null;
-  const historyPath = workspaceName
-    ? APP_PATHS.workspaceSystemRunHistory(workspaceName, decodedSystemId)
-    : APP_PATHS.systemRunHistory(decodedSystemId);
+    workspaceId,
+    decodedSystemId,
+  );
+  const historyPath = systemRunHistoryPath(
+    workspaceName,
+    decodedSystemId,
+    routeWorkspaceId,
+  );
 
   return (
     <section className="system-home" aria-labelledby="system-runs-title">
@@ -57,7 +73,7 @@ export function SystemRunsPage() {
         <p className="eyebrow">{t("ui.system.runsEyebrow")}</p>
         <h2 id="system-runs-title">{t("ui.system.runsTitle")}</h2>
         <p className="muted">{t("ui.system.runsDescription")}</p>
-        <Link className="new-flow-link" to={historyPath}>
+        <Link className="new-flow-link" href={historyPath}>
           {t("ui.system.runHistory")}
         </Link>
       </div>
@@ -79,20 +95,39 @@ export function SystemRunsPage() {
       ) : (
         <ChangeCoverageBoard
           flows={flows}
-          flowPath={(flowId) => systemFlowPath(workspaceName, flowId)}
+          flowPath={(flowId) =>
+            systemFlowPath(
+              workspaceName,
+              flowId,
+              routeWorkspaceId,
+              decodedSystemId,
+            )
+          }
           runs={runs}
           emptyAction={
             <SystemRunFlowCreationAction newFlowPath={newFlowPath} />
           }
           onOpenRun={(runId) => {
-            void navigate(
-              systemRunDetailPath(workspaceName, decodedSystemId, runId),
+            void router.push(
+              systemRunDetailPath(
+                workspaceName,
+                decodedSystemId,
+                runId,
+                undefined,
+                routeWorkspaceId,
+              ),
             );
           }}
           onStartRun={async (flowId) => {
             const run = await startRunMutation.mutateAsync({ flowId });
-            void navigate(
-              systemRunDetailPath(workspaceName, decodedSystemId, run.id),
+            void router.push(
+              systemRunDetailPath(
+                workspaceName,
+                decodedSystemId,
+                run.id,
+                undefined,
+                routeWorkspaceId,
+              ),
             );
           }}
         />

@@ -1,88 +1,74 @@
 import { describe, expect, it } from "vitest";
-import {
-  presentWorkspaceImportPlan,
-  type RegistryWorkspaceImportPlan,
-} from "./workspaceImportPlan";
-
-const registryPlan: RegistryWorkspaceImportPlan = {
-  plan_id: "plan-1",
-  workspace_id: "workspace-main",
-  status: "pending",
-  valid: false,
-  summary: {
-    systems_create: 1,
-    systems_reuse: 1,
-    flows_create: 2,
-    environments_create: 1,
-    environments_update: 1,
-    environments_unchanged: 0,
-    conflicts: 1,
-  },
-  systems: [
-    { name: "Storefront", action: "reuse" },
-    { name: "Back office", action: "create" },
-  ],
-  flows: [
-    {
-      system: "Storefront",
-      name: "Checkout",
-      instructions: "Pay",
-      action: "create",
-    },
-    {
-      system: "Back office",
-      name: "Refund",
-      instructions: "Refund",
-      action: "create",
-    },
-  ],
-  environments: [
-    {
-      system: "Storefront",
-      key: "staging",
-      current_system: "Storefront",
-      current_prompt: "Old",
-      proposed_prompt: "New",
-      action: "update",
-    },
-    {
-      system: "Back office",
-      key: "preview",
-      current_system: null,
-      current_prompt: null,
-      proposed_prompt: "Preview",
-      action: "create",
-    },
-    {
-      system: "Back office",
-      key: "shared",
-      current_system: "Storefront",
-      current_prompt: "Shared",
-      proposed_prompt: "Other",
-      action: "conflict",
-    },
-  ],
-  blockers: [
-    {
-      code: "environment_ownership_conflict",
-      message: "Environment belongs to Storefront",
-      resource_type: "environment",
-      resource_key: "shared",
-    },
-  ],
-};
+import { presentWorkspaceImportPlan } from "./workspaceImportPlan";
+import { registryPlan } from "./workspaceImportPlan.test-fixture";
 
 describe("presentWorkspaceImportPlan", () => {
+  it("preserves update, unchanged and conflict Flow decisions and counts", () => {
+    const plan = presentWorkspaceImportPlan({
+      ...registryPlan,
+      summary: {
+        ...registryPlan.summary,
+        flows_create: 0,
+        flows_update: 1,
+        flows_unchanged: 1,
+      },
+      flows: [
+        {
+          system: "Storefront",
+          name: "Changed",
+          instructions: "Updated",
+          action: "update",
+        },
+        {
+          system: "Storefront",
+          name: "Same",
+          instructions: "Same",
+          action: "unchanged",
+        },
+        {
+          system: "Storefront",
+          name: "Duplicate",
+          instructions: "Blocked",
+          action: "conflict",
+        },
+      ],
+    });
+    expect(plan.flows.map((flow) => flow.status)).toEqual([
+      "update",
+      "unchanged",
+      "conflict",
+    ]);
+    expect(plan.summary).toEqual({
+      additions: 2,
+      blockers: 1,
+      updates: 2,
+      unchanged: 2,
+    });
+    expect(plan.valid).toBe(false);
+  });
   it("renders only decisions supplied by Registry", () => {
     expect(presentWorkspaceImportPlan(registryPlan)).toEqual({
       planId: "plan-1",
+      valid: false,
+      blockers: registryPlan.blockers,
+      warnings: [],
       systems: [
         { name: "Storefront", status: "existing" },
         { name: "Back office", status: "add" },
       ],
       flows: [
-        { name: "Checkout", status: "add", systemName: "Storefront" },
-        { name: "Refund", status: "add", systemName: "Back office" },
+        {
+          name: "Checkout",
+          status: "add",
+          systemName: "Storefront",
+          instructions: "Pay",
+        },
+        {
+          name: "Refund",
+          status: "add",
+          systemName: "Back office",
+          instructions: "Refund",
+        },
       ],
       environments: [
         {
@@ -104,7 +90,26 @@ describe("presentWorkspaceImportPlan", () => {
           systemName: "Back office",
         },
       ],
-      summary: { additions: 4, blockers: 1, updates: 1 },
+      summary: { additions: 4, blockers: 1, updates: 1, unchanged: 1 },
     });
+  });
+  it("passes Flow budget warnings through to the plan", () => {
+    const warning = {
+      code: "flow_instructions_budget",
+      system: "Storefront",
+      flow: "Checkout",
+      rows: 25,
+      limit: 20,
+      message: "Keep this Flow to one behavior.",
+    };
+    const plan = presentWorkspaceImportPlan({
+      ...registryPlan,
+      warnings: [warning],
+    });
+    expect(plan.warnings).toEqual([warning]);
+    expect(plan.summary.blockers).toBe(1);
+  });
+  it("treats warnings missing from an older Registry plan as none", () => {
+    expect(presentWorkspaceImportPlan(registryPlan).warnings).toEqual([]);
   });
 });

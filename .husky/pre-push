@@ -7,51 +7,170 @@ export VITE_AUTH0_CLIENT_ID="${VITE_AUTH0_CLIENT_ID:-storybook-client}"
 export VITE_AUTH0_AUDIENCE="${VITE_AUTH0_AUDIENCE:-storybook-audience}"
 export VITE_AGENT_MCP_AUDIENCE="${VITE_AGENT_MCP_AUDIENCE:-storybook-mcp-audience}"
 
-printf '%s\n' 'Running accessibility lint...'
-pnpm lint:a11y
+# Every step appends "<seconds> <name>" to this log. The budget guard reads it last.
+hook_started=$(date +%s)
+# Next rewrites next-env.d.ts and tsconfig.json on builds. Only files that were clean before the run are restored.
+generated_dirty=$(git status --porcelain -- next-env.d.ts tsconfig.json)
+timing_log=$(mktemp)
 
-printf '%s\n' 'Running complete ESLint validation...'
-pnpm lint
+# The base is the branch this change lands on. A stacked branch sets PRE_PUSH_BASE
+# to its parent. Without it, the merge base with origin/develop is used.
+base=${PRE_PUSH_BASE:-$(git merge-base HEAD origin/develop 2>/dev/null || printf '%s' origin/develop)}
 
-printf '%s\n' 'Running Knip dead-code analysis...'
-pnpm knip
-
-printf '%s\n' 'Running Prettier check for changed source files...'
-format_files=$(git diff --name-only --diff-filter=ACMR origin/main...HEAD -- '*.css' '*.js' '*.jsx' '*.mjs' '*.ts' '*.tsx' '*.json' '*.yaml' '*.yml' '*.md')
-if [ -n "$format_files" ]; then
-  printf '%s\n' "$format_files" | xargs pnpm exec prettier --check
+# Picks the slow steps from the diff: full run for shared tooling, otherwise only
+# the routes, stories and build that the diff touches.
+eval "$(node scripts/pre-push-scope.mjs "$base")"
+export SCREENSHOT_ROUTE_OUTPUTS SCREENSHOT_STORY_IMPORT_PATHS SCREENSHOT_STORYBOOK_NARROW
+if [ "$PRE_PUSH_FULL" = 1 ]; then
+  printf '%s\n' 'Shared tooling changed: running the full check set.'
 fi
 
-printf '%s\n' 'Running WCAG browser audit...'
-pnpm audit:wcag
+# Independent read-only checks run concurrently; each log prints once it
+# finishes and any failure fails the hook.
+check_logs=$(mktemp -d)
+# On failure, print the step times so the slow step is visible.
+trap 'status=$?; if [ "$status" -ne 0 ]; then sort -rn "$timing_log" >&2; fi; rm -rf "$check_logs" "$timing_log"' EXIT
+check_pids=""
+check_names=""
+start_check() {
+  name=$1
+  shift
+  (
+    started=$(date +%s)
+    if "$@" >"$check_logs/$name.log" 2>&1; then status=0; else status=$?; fi
+    echo "$status" >"$check_logs/$name.status"
+    printf '%s %s\n' "$(( $(date +%s) - started ))" "$name" >>"$timing_log"
+  ) &
+  check_pids="$check_pids $!"
+  check_names="$check_names $name"
+}
+finish_checks() {
+  for pid in $check_pids; do wait "$pid" || true; done
+  failed=0
+  for name in $check_names; do
+    printf '%s\n' "--- $name ---"
+    cat "$check_logs/$name.log"
+    if [ "$(cat "$check_logs/$name.status" 2>/dev/null)" != 0 ]; then
+      printf '%s\n' "$name failed" >&2
+      failed=1
+    fi
+  done
+  check_pids=""
+  check_names=""
+  rm -f "$check_logs"/*
+  [ "$failed" = 0 ]
+}
+# Runs one sequential step and records its time. A failing step stops the hook.
+step() {
+  name=$1
+  shift
+  step_started=$(date +%s)
+  if "$@"; then status=0; else status=$?; fi
+  seconds=$(( $(date +%s) - step_started ))
+  printf '%s %s\n' "$seconds" "$name" >>"$timing_log"
+  printf '%s\n' "$name took ${seconds}s"
+  return "$status"
+}
+check_format() {
+  format_files=$(git diff --name-only --diff-filter=ACMR origin/main...HEAD -- '*.css' '*.js' '*.jsx' '*.mjs' '*.ts' '*.tsx' '*.json' '*.yaml' '*.yml' '*.md') || return
+  if [ -n "$format_files" ]; then
+    printf '%s\n' "$format_files" | xargs pnpm exec prettier --check
+  fi
+}
+lint_changed() {
+  changed_js=$(git diff --name-only --diff-filter=ACMR "$base"...HEAD -- '*.js' '*.jsx' '*.mjs' '*.ts' '*.tsx') || return
+  if [ -n "$changed_js" ]; then
+    printf '%s\n' "$changed_js" | xargs pnpm exec eslint --cache --cache-location node_modules/.cache/eslint/
+  fi
+}
+# Vitest runs the related tests of the diff. A full run covers every test.
+# A hook or tooling change also runs the tests that exercise that tooling.
+run_vitest() {
+  if [ "$PRE_PUSH_FULL" = 1 ]; then
+    pnpm test
+  else
+    VITE_DEV_AUTH_BYPASS=true pnpm exec vitest run --changed="$base" --passWithNoTests || return
+    if [ -n "$PRE_PUSH_TEST_FILES" ]; then
+      VITE_DEV_AUTH_BYPASS=true pnpm exec vitest run $PRE_PUSH_TEST_FILES
+    fi
+  fi
+}
 
+printf '%s\n' 'Running accessibility lint...'
+start_check lint-a11y pnpm lint:a11y --cache --cache-location node_modules/.cache/eslint-a11y/
+printf '%s\n' 'Running complete ESLint validation...'
+# A full run lints every file. A scoped run lints the changed files with the same
+# config; the ESLint cache keeps unchanged files fast on later pushes.
+if [ "$PRE_PUSH_FULL" = 1 ]; then
+  start_check lint pnpm lint --cache --cache-location node_modules/.cache/eslint/
+else
+  start_check lint lint_changed
+fi
+printf '%s\n' 'Running Knip dead-code analysis...'
+start_check knip pnpm knip
+printf '%s\n' 'Running Prettier check for changed source files...'
+start_check prettier check_format
+printf '%s\n' 'Running i18n catalog validation...'
+start_check i18n pnpm validate:i18n
+# Checks that may read tsconfig.json or next-env.d.ts, which next build rewrites. Waited on below.
+config_readers=$check_pids
+# Everything below runs at once: the read-only checks, lint-staged, the production
+# build, browser coverage and both screenshot chains. Each writes only its own output
+# (own dist dir, own screenshot folders, own containers and servers). finish_checks joins them.
+start_check component-policy pnpm screenshots:components:coverage
+start_check lint-staged pnpm exec lint-staged --diff="$base...HEAD"
+printf '%s\n' 'Running browser interaction coverage...'
+if [ "$PRE_PUSH_FULL" = 1 ]; then
+  start_check browser-coverage pnpm test:browser:coverage
+else
+  start_check browser-coverage pnpm test:browser:coverage --changed="$base" --passWithNoTests
+fi
+printf '%s\n' 'Running WCAG browser audit and route screenshots...'
+if [ -n "$SCREENSHOT_ROUTE_OUTPUTS" ]; then
+  start_check wcag-audit pnpm audit:wcag --capture
+else
+  printf '%s\n' 'No route changed: WCAG audit and route screenshots skipped.'
+fi
 printf '%s\n' 'Generating component screenshots in an isolated temporary output...'
-pnpm screenshots:components:validate
-
-printf '%s\n' 'Generating deterministic route screenshots...'
-pnpm screenshots:routes
+if [ -n "$SCREENSHOT_STORY_IMPORT_PATHS" ]; then
+  start_check component-screenshots node scripts/component-screenshots.mjs --validate
+else
+  printf '%s\n' 'No story changed: component capture skipped.'
+fi
+if [ "$PRE_PUSH_BUILD" = 1 ]; then
+  # next build rewrites tsconfig.json and next-env.d.ts under its own distDir, so it
+  # starts only after the checks that read those files have exited.
+  for pid in $config_readers; do wait "$pid" || true; done
+  start_check build-production sh -c 'NEXT_DIST_DIR=node_modules/.cache/next-prod pnpm build:next'
+fi
+finish_checks
 
 printf '%s\n' 'Checking generated screenshots are committed...'
-if ! git diff --quiet HEAD -- ':(glob)src/**/screenshots/*.png'; then
-  printf '%s\n' 'Generated screenshot files changed. Stage and commit them before pushing:' >&2
-  git diff --name-only HEAD -- ':(glob)src/**/screenshots/*.png' >&2
+dirty_screenshots=$(git status --porcelain --untracked-files=all -- ':(glob)src/**/screenshots/*.png' ':(glob)app/**/screenshots/*.png')
+if [ -n "$dirty_screenshots" ]; then
+  printf '%s\n' 'Generated screenshot files changed or are untracked. Stage and commit them before pushing:' >&2
+  printf '%s\n' "$dirty_screenshots" >&2
   exit 1
 fi
 
-printf '%s\n' 'Running i18n catalog validation...'
-pnpm validate:i18n
-
-printf '%s\n' 'Running responsive CSS lint and lint-staged...'
-pnpm exec lint-staged --diff=origin/main...HEAD
-
+# Vitest runs alone: its timing tests fail when they compete for CPU.
 printf '%s\n' 'Running Vitest suite...'
-pnpm test
-
-printf '%s\n' 'Running browser interaction coverage...'
-pnpm test:browser:coverage
+step vitest run_vitest
 
 printf '%s\n' 'Running Next.js compatibility foundation test...'
-pnpm test:next-foundation
+step next-foundation pnpm test:next-foundation
 
-printf '%s\n' 'Running production build...'
-pnpm build
+# Next rewrites these generated files on every build; the pushed commit keeps the committed copies.
+if [ -z "$generated_dirty" ]; then
+  git checkout -q -- next-env.d.ts tsconfig.json
+fi
+
+# Gzip budgets (first-load JS, CSS, routes) of the production build above. Runs only with PRE_PUSH_BUILD=1.
+if [ "$PRE_PUSH_BUILD" = 1 ]; then
+  printf '%s\n' 'Running bundle budget check...'
+  step bundle-budget env NEXT_DIST_DIR=node_modules/.cache/next-prod node scripts/check-next-bundle-size.mjs
+fi
+
+# Last: fails the push when the whole run passed the budget, and lists the slowest steps.
+elapsed=$(( $(date +%s) - hook_started ))
+node scripts/pre-push-budget.mjs "$timing_log" "$elapsed"

@@ -9,7 +9,12 @@ export function AgentScreenshotFixture() {
       className="agent-screenshot-fixture"
       aria-label="Agent chat screenshot fixture"
     >
-      <div className="agent-screenshot-messages">
+      <div
+        className="agent-screenshot-messages"
+        role="region"
+        aria-label="Conversation history"
+        tabIndex={0}
+      >
         <div className="agent-screenshot-message agent-screenshot-message-user">
           Where are my active Systems?
         </div>

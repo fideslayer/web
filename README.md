@@ -2,9 +2,59 @@
 
 The FidesLayer web app uses Auth0 New Universal Login with Authorization Code + PKCE before rendering protected product routes. Authentication remains passwordless email OTP: FidesLayer collects the email address, while Auth0 hosts OTP entry and verification.
 
+## Next.js runtime and incremental migration
+
+Next.js App Router owns all application URLs in `app/**/page.next.tsx`.
+Run `pnpm dev` on port 5173, `pnpm build` for the production build, and
+`pnpm preview --port 5173` to serve it. The `*:next` commands remain aliases.
+Configure `API_ORIGIN` and `AGENT_RUNTIME_ORIGIN` for server-side proxying;
+Next rewrite destinations are resolved at build time.
+
+The obsolete React Router application route tables, Vite bootstrap, and
+application Vite configuration have been removed. Existing page components in
+`src/app` remain shared implementation modules, not a second routing system.
+Component tests and Storybook still use isolated MemoryRouter/Next API adapters
+in `src/legacy`; migrating those harnesses is a separate incremental step.
+The non-routing `src/app/system-route-match.ts` helper also still uses React
+Router's `matchPath`; it does not create a router or register application routes.
+Vite remains a test/Storybook build dependency, not an application server.
+
+`pnpm test:next-navigation` verifies real Next direct entry, links, and browser
+history against deterministic APIs. Route screenshots and WCAG audits also run
+Next standalone. `pnpm check:chunks` measures gzip sizes from Next manifests:
+shared root/application JS (700 KiB), all emitted CSS (500 KiB), and the largest
+root/application-plus-route or lazy-chunk group (1 MiB). The separate lazy-group
+budget includes framework overhead absent from the former Vite entry budget;
+it is not a claim that all recursively loaded lazy dependencies fit in 1 MiB.
+Tests reject missing asset sets and oversized dynamic JS/CSS.
+
+## Dynamic dashboard plugins
+
+Dashboard plugins live in one folder per plugin, with their component, styles,
+and tests colocated. The grid composes plugin definitions; shared dashboard state,
+viewport handling, and AG-UI agent integration remain in the parent folder.
+
+```text
+src/app/dynamic-dashboard/
+├── DynamicDashboardGrid.tsx
+├── AgentDashboardGrid.tsx
+├── dashboard-state.ts
+├── dynamic-dashboard-grid.css
+└── plugins/
+    └── clock/
+        ├── ClockBlock.tsx
+        ├── ClockBlock.browser.test.tsx
+        ├── create-clock-plugin.tsx
+        └── dashboard-clock.css
+```
+
+The clock factory owns its translated title, permitted size, and renderer. This
+organization does not add a registry or change the spatial-grid package or agent
+runtime contract.
+
 ## Auth0 configuration
 
-Build or serve the web app with these Vite variables:
+Build or serve the web app with these public variables (the existing `VITE_` names are retained):
 
 - `VITE_AUTH0_DOMAIN=fideslayer.us.auth0.com`
 - `VITE_AUTH0_CLIENT_ID=<Auth0 SPA application client ID>`
@@ -13,7 +63,7 @@ Build or serve the web app with these Vite variables:
 - `VITE_AGENT_MCP_AUDIENCE=https://mcp.fideslayer.com` (or
   `http://127.0.0.1:8080/mcp` for local Compose)
 - `VITE_AGENT_RUNTIME_URL=/api/copilotkit` (or the deployed runtime URL)
-- `VITE_AGENT_RUNTIME_ORIGIN=http://127.0.0.1:8799` for local Vite proxying
+- `AGENT_RUNTIME_ORIGIN=http://127.0.0.1:8799` for local Next proxying
 
 The agent availability probe uses the same CopilotKit v2 single-route contract as execution: it sends an authenticated `POST` with `{ "method": "info" }` to `VITE_AGENT_RUNTIME_URL`. Do not expose or probe a separate `/info` path when the runtime is configured for single-route envelopes.
 
@@ -93,3 +143,31 @@ It also needs the FidesLayer Registry API resource-server audience,
 `VITE_AUTH0_AUDIENCE` and Auth Service `AUTH0_AUDIENCE`. The identifier comes
 from the `api_audience` output of the canonical OpenTofu module in
 [`fideslayer/infrastructure`](https://github.com/fideslayer/infrastructure/tree/main/infra/auth0).
+
+Route screenshot baselines live beside the actual App Router `page.next.tsx` in
+`app/<route>/screenshots/<state>.<viewport>.png`. The URL/output inventory is
+`scripts/route-screenshot-manifest.mjs`; dynamic folders retain parameter names,
+never fixture IDs. System captures use `/workspace/development/systems/...` and
+belong to `app/workspace/[workspaceName]/systems/[systemId]`. Overview, settings,
+and environments include desktop and mobile defaults. Distinct workspace detail
+return-navigation scenarios remain covered; identical route aliases do not get
+additional baselines.
+
+Run `pnpm screenshots:routes` to capture deterministic fixtures in isolated
+Playwright Chromium (fixed time, locale, timezone, and a 50-pixel unchanged
+threshold). Every screenshot command runs in the Playwright image pinned in
+`scripts/in-pinned-browser.sh`, so PNGs match across macOS and Linux.
+Docker must be running; the commands fail with a clear message if it is not.
+The runner builds and serves Next standalone with isolated mock API origins.
+Request interception keeps reused builds pointed at the current mocks.
+Blank pages and application error screens fail generation. Review real
+rendered content, commit generated PNGs, and rerun generation to verify stability.
+The pre-push hook rejects modified, staged, or untracked screenshot PNGs in both
+`app` and `src`.
+
+Reusable Storybook component screenshots stay under `src/components`, with their
+separate collision map in `scripts/screenshot-paths.mjs`. The component generator
+rejects stories outside that owner tree, preventing legacy route Storybook output.
+Existing `src/agent` screenshots and `screenshots/app-shell` navbar crops are
+component/shell evidence, not full route baselines. Mobile overflow smoke captures
+remain temporary diagnostic artifacts.

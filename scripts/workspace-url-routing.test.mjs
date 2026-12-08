@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "vitest";
 
 const root = new URL("..", import.meta.url).pathname;
 const read = (path) => readFileSync(join(root, "src", path), "utf8");
+const assertTopFile = (path) =>
+  assert.doesNotThrow(() => statSync(join(root, path)), `${path} should exist`);
 
 test("workspace names have stable kebab-case URL segments", () => {
   const workspaceUrl = read("auth/workspace-url.ts");
@@ -27,9 +29,10 @@ test("workspace names have stable kebab-case URL segments", () => {
 });
 
 test("the app route and shell synchronize the selected workspace with the URL", () => {
-  const router = read("app/router.tsx");
-  const workspaceNameRouter = read("app/[workspaceName]/router.tsx");
-  const layout = [read("app/layout.tsx"), read("app/AppShell.tsx")].join("\n");
+  const layout = [
+    read("app/AuthenticatedLayout.tsx"),
+    read("app/AppShell.tsx"),
+  ].join("\n");
   const workspaceUrlSynchronizer = read("app/WorkspaceUrlSynchronizer.tsx");
   const navbarControls = read("app/NavbarControls.tsx");
   const onboardingPage = read("app/onboarding-page.tsx");
@@ -41,30 +44,12 @@ test("the app route and shell synchronize the selected workspace with the URL", 
   );
   const workspaceContext = read("auth/workspace-context.tsx");
   const routeScreenshots = readFileSync(
-    join(root, "scripts/route-screenshots.mjs"),
+    join(root, "scripts/route-screenshot-manifest.mjs"),
     "utf8",
   );
 
-  assert.match(
-    router,
-    /\.\.\.workspaceNameRoutes/,
-    "the app shell should compose the workspace-name route module",
-  );
-  assert.match(
-    workspaceNameRouter,
-    /path: "\/:workspaceName"/,
-    "the workspace-name route module should accept a workspace name at the URL root",
-  );
-  assert.match(
-    workspaceNameRouter,
-    /element: <AppLayout \/>/,
-    "the workspace-name route should keep the app shell page binding",
-  );
-  assert.match(
-    workspaceNameRouter,
-    /children: \[[\s\S]*?\{ index: true, element: <HomePage \/> \}[\s\S]*?path: "systems\/new"/,
-    "the workspace-name route should keep the home page and scoped System creation bindings",
-  );
+  assertTopFile("app/[workspaceName]/page.next.tsx");
+  assertTopFile("app/[workspaceName]/systems/new/page.next.tsx");
   assert.match(
     layout,
     /WorkspaceUrlSynchronizer/,
@@ -92,7 +77,7 @@ test("the app route and shell synchronize the selected workspace with the URL", 
   }
   assert.match(
     systemCreationDonePage,
-    /useParams\(\)/,
+    /useParams<Record<string, string>>\(\)/,
     "the System creation completion page should retain the Workspace route parameter for its fallback",
   );
   assert.doesNotMatch(
@@ -112,12 +97,12 @@ test("the app route and shell synchronize the selected workspace with the URL", 
   );
   assert.match(
     navbarControls,
-    /navigate\(`\/\$\{workspaceUrlSegment\(workspace\.name\)\}`/,
+    /router\.push\(`\/\$\{workspaceUrlSegment\(workspace\.name\)\}`/,
     "switching workspaces should navigate to the selected workspace URL",
   );
   assert.match(
     workspaceUrlSynchronizer,
-    /const isAssistantRoute = location\.pathname === "\/assistant"/,
+    /const isAssistantRoute = pathname === "\/assistant"/,
     "the assistant route should remain available outside a workspace URL",
   );
   assert.match(
@@ -127,12 +112,12 @@ test("the app route and shell synchronize the selected workspace with the URL", 
   );
   assert.match(
     workspaceUrlSynchronizer,
-    /const isLegacySystemCreationRoute = location\.pathname\.startsWith\("\/systems\/new"\)/,
+    /const isLegacySystemCreationRoute = pathname\.startsWith\("\/systems\/new"\)/,
     "the legacy System creation route should be identified for canonicalization",
   );
   assert.match(
     workspaceUrlSynchronizer,
-    /\$\{workspacePath\}\$\{location\.pathname\}\$\{location\.search\}\$\{location\.hash\}/,
+    /\$\{workspacePath\}\$\{pathname\}\$\{search\}\$\{globalThis\.location\.hash\}/,
     "legacy System creation URLs should redirect to the selected Workspace path without losing success parameters",
   );
   assert.doesNotMatch(
@@ -142,14 +127,10 @@ test("the app route and shell synchronize the selected workspace with the URL", 
   );
   assert.match(
     routeScreenshots,
-    /path: "\/workspaces\/development\/systems\/demo-system\/flow\/new"/,
+    /path: "\/workspace\/development\/systems\/demo-system\/flow\/new"/,
     "route screenshots should exercise the Workspace-scoped Flow creation page",
   );
-  assert.match(
-    workspaceNameRouter,
-    /path: "flows\/:flowId", element: <FlowPage \/>/,
-    "workspace URLs should expose the Flow detail editor",
-  );
+  assertTopFile("app/[workspaceName]/flows/[flowId]/page.next.tsx");
   assert.match(
     routeScreenshots,
     /path: "\/development\/flows\/flow-demo\?returnTo=/,
@@ -157,7 +138,7 @@ test("the app route and shell synchronize the selected workspace with the URL", 
   );
   assert.match(
     workspaceUrlSynchronizer,
-    /location\.pathname\.startsWith\("\/flows"\)/,
+    /pathname\.startsWith\("\/flows"\)/,
     "legacy Flow detail URLs should be identified for workspace canonicalization",
   );
 });

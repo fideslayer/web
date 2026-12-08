@@ -5,15 +5,21 @@ describe("Flow editor navigation", () => {
   it("returns to the parent System Flow catalog after saving", async () => {
     const page = await readFile(new URL("./page.tsx", import.meta.url), "utf8");
 
-    expect(page).toContain("await updateFlowMutation.mutateAsync");
-    expect(page).toContain("void navigate(returnPath)");
+    const actions = await readFile(
+      new URL("./use-flow-editor-actions.ts", import.meta.url),
+      "utf8",
+    );
+    expect(page).toContain("useFlowEditorActions");
+    expect(actions).toContain("await updateFlowMutation.mutateAsync");
+    expect(actions).toContain("onSaved()");
+    expect(page).toContain("void router.push(returnPath)");
     expect(page).toContain("useFlowEditorReturnPath");
   });
 
   it("provides an accessible return action before editing", async () => {
     const page = await readFile(new URL("./page.tsx", import.meta.url), "utf8");
 
-    expect(page).toContain("to={returnPath}");
+    expect(page).toContain("href={returnPath}");
     expect(page).toContain('t("ui.flow.backToFlows")');
     expect(page).toContain('variant="subtle"');
   });

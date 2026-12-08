@@ -1,8 +1,16 @@
+import { MemoryRouter } from "react-router-dom";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { flows, runs } from "../../stories/sampleData";
 import { RunList } from "./RunList";
 
 const meta = {
+  decorators: [
+    (Story) => (
+      <MemoryRouter>
+        <Story />
+      </MemoryRouter>
+    ),
+  ],
   title: "Components/RunList",
   component: RunList,
 } satisfies Meta<typeof RunList>;

@@ -9,7 +9,7 @@ const panelStyle: CSSProperties = {
 };
 
 const separatorStyle: CSSProperties = {
-  background: "var(--border)",
+  background: "var(--fl-color-border-default)",
   cursor: "col-resize",
   minWidth: 14,
   touchAction: "none",

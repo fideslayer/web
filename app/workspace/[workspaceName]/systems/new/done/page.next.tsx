@@ -1,4 +1,4 @@
-import WorkspaceSystemCreationDoneClient from "../../../../../[userId]/systems/new/done/WorkspaceSystemCreationDoneClient";
+import WorkspaceSystemCreationDoneClient from "../../../../../[workspaceName]/systems/new/done/WorkspaceSystemCreationDoneClient";
 
 export default function WorkspaceNameSystemCreationDonePage() {
   return <WorkspaceSystemCreationDoneClient />;

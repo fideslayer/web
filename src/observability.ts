@@ -1,14 +1,4 @@
-import { ZoneContextManager } from "@opentelemetry/context-zone";
-import { OTLPTraceExporter } from "@opentelemetry/exporter-trace-otlp-http";
-import { registerInstrumentations } from "@opentelemetry/instrumentation";
-import { DocumentLoadInstrumentation } from "@opentelemetry/instrumentation-document-load";
-import { FetchInstrumentation } from "@opentelemetry/instrumentation-fetch";
-import { XMLHttpRequestInstrumentation } from "@opentelemetry/instrumentation-xml-http-request";
-import { resourceFromAttributes } from "@opentelemetry/resources";
-import {
-  BatchSpanProcessor,
-  WebTracerProvider,
-} from "@opentelemetry/sdk-trace-web";
+import { bestEffort } from "./agent/browser-telemetry";
 import { clientEnv as clientEnvironment, viteMode } from "./env";
 
 const endpoint = clientEnvironment.VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT;
@@ -37,45 +27,96 @@ function configuredApiBaseUrl(): string {
   return (globalThis as unknown as RuntimeConfigWindow).__API_BASE_URL__ ?? "";
 }
 
-/** Starts opt-in browser tracing without collecting telemetry when no endpoint is configured. */
+/**
+ * Runs work after the page load event and an idle slot, so tracing code never blocks first paint.
+ * @param start The work to run once the page is idle.
+ */
+function whenPageIsIdle(start: () => void): void {
+  const scheduleIdle = (): void => {
+    if ("requestIdleCallback" in globalThis) requestIdleCallback(start);
+    else setTimeout(start, 0);
+  };
+  if (document.readyState === "complete") scheduleIdle();
+  else addEventListener("load", scheduleIdle, { once: true });
+}
+
+/**
+ * Loads the OpenTelemetry SDK on demand. Spans from before this point are not captured.
+ * @param otlpEndpoint The configured OTLP traces endpoint.
+ */
+async function startBrowserTracing(otlpEndpoint: string): Promise<void> {
+  const [
+    { ZoneContextManager },
+    { SafeBrowserTraceExporter },
+    { registerInstrumentations },
+    { DocumentLoadInstrumentation },
+    { FetchInstrumentation },
+    { XMLHttpRequestInstrumentation },
+    { resourceFromAttributes },
+    { BatchSpanProcessor, WebTracerProvider },
+  ] = await Promise.all([
+    import("@opentelemetry/context-zone"),
+    import("./browser-trace-exporter"),
+    import("@opentelemetry/instrumentation"),
+    import("@opentelemetry/instrumentation-document-load"),
+    import("@opentelemetry/instrumentation-fetch"),
+    import("@opentelemetry/instrumentation-xml-http-request"),
+    import("@opentelemetry/resources"),
+    import("@opentelemetry/sdk-trace-web"),
+  ]);
+
+  bestEffort(() => {
+    const provider = new WebTracerProvider({
+      resource: resourceFromAttributes({
+        "service.name": "fideslayer-web",
+        "service.version": clientEnvironment.VITE_APP_VERSION ?? "development",
+        "deployment.environment.name": viteMode,
+      }),
+      spanProcessors: [
+        new BatchSpanProcessor(
+          new SafeBrowserTraceExporter({
+            url: traceEndpoint(otlpEndpoint),
+          }),
+        ),
+      ],
+    });
+
+    provider.register({
+      contextManager: new ZoneContextManager(),
+    });
+
+    const propagationOrigins = tracePropagationOrigins(
+      globalThis.location.origin,
+      configuredApiBaseUrl(),
+    );
+
+    registerInstrumentations({
+      instrumentations: [
+        new DocumentLoadInstrumentation(),
+        new FetchInstrumentation({
+          ignoreUrls: ["/v1/traces"],
+          propagateTraceHeaderCorsUrls: propagationOrigins,
+        }),
+        new XMLHttpRequestInstrumentation({
+          ignoreUrls: ["/v1/traces"],
+          propagateTraceHeaderCorsUrls: propagationOrigins,
+        }),
+      ],
+    });
+  });
+}
+
+/**
+ * Starts opt-in browser tracing after first paint, without collecting telemetry when no endpoint is configured.
+ */
 export function initializeBrowserTelemetry(): void {
   if (!endpoint) return;
+  const otlpEndpoint = endpoint;
 
-  const provider = new WebTracerProvider({
-    resource: resourceFromAttributes({
-      "service.name": "fideslayer-web",
-      "service.version": clientEnvironment.VITE_APP_VERSION ?? "development",
-      "deployment.environment.name": viteMode,
-    }),
-    spanProcessors: [
-      new BatchSpanProcessor(
-        new OTLPTraceExporter({
-          url: traceEndpoint(endpoint),
-        }),
-      ),
-    ],
-  });
-
-  provider.register({
-    contextManager: new ZoneContextManager(),
-  });
-
-  const propagationOrigins = tracePropagationOrigins(
-    globalThis.location.origin,
-    configuredApiBaseUrl(),
-  );
-
-  registerInstrumentations({
-    instrumentations: [
-      new DocumentLoadInstrumentation(),
-      new FetchInstrumentation({
-        ignoreUrls: ["/v1/traces"],
-        propagateTraceHeaderCorsUrls: propagationOrigins,
-      }),
-      new XMLHttpRequestInstrumentation({
-        ignoreUrls: ["/v1/traces"],
-        propagateTraceHeaderCorsUrls: propagationOrigins,
-      }),
-    ],
+  whenPageIsIdle(() => {
+    // Tracing stays optional, but a failed chunk load must stay visible.
+    startBrowserTracing(otlpEndpoint).catch((error: unknown) => {
+      console.error("Browser tracing failed to start", error);
+    });
   });
 }

@@ -15,6 +15,7 @@ const AGENT_MCP_AUDIENCE = clientEnv.VITE_AGENT_MCP_AUDIENCE ?? "";
 export const devAuthBypassEnabled = clientEnv.VITE_DEV_AUTH_BYPASS === "true";
 export const auth0RedirectUri = `${globalThis.location?.origin ?? ""}/auth/callback`;
 export const auth0AuthorizationScope = "openid profile email offline_access";
+export const assistantAuthorizationScope = "fideslayer:read fideslayer:write";
 
 export const auth0Config: Auth0RuntimeConfig | null =
   AUTH0_DOMAIN && AUTH0_CLIENT_ID && AUTH0_AUDIENCE
@@ -33,7 +34,6 @@ export function missingAuth0ConfigKeys() {
 export const authorizationParams = auth0Config
   ? {
       audience: auth0Config.audience,
-      connection: "email",
       redirect_uri: auth0RedirectUri,
       scope: auth0AuthorizationScope,
     }

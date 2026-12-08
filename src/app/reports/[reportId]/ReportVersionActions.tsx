@@ -1,5 +1,5 @@
 import { Alert, Button, Stack, Text } from "@mantine/core";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { FidesButton } from "../../../components/FidesButton/FidesButton";
 import { useTranslation } from "../../../i18n";
 
@@ -22,7 +22,7 @@ export function ReportVersionActions({
 
   return (
     <Stack align="flex-start" gap="xs">
-      <Button component={Link} to={returnPath} variant="subtle">
+      <Button component={Link} href={returnPath} variant="subtle">
         {t("ui.workspaceReports.backToReports")}
       </Button>
       <FidesButton

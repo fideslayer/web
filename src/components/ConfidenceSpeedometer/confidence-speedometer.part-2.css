@@ -1,18 +1,18 @@
-
 .confidence-speedometer-delta {
-  background: var(--success-bg);
-  border: 1px solid var(--success-border);
-  border-radius: 999px;
-  color: var(--success-text) !important;
-  padding: 7px 10px;
+  background: var(--fl-color-status-success-bg);
+  border: var(--fl-stroke-width-default) solid
+    var(--fl-color-status-success-border);
+  border-radius: 62.4375rem;
+  color: var(--fl-color-status-success-text) !important;
+  padding: var(--fl-layout-space-0-4375) var(--fl-layout-space-2-5);
   text-transform: none !important;
   white-space: nowrap;
 }
 
 .confidence-gauge {
-  height: 296px;
-  margin: 18px auto 0;
-  max-width: 520px;
+  height: 18.5rem;
+  margin: var(--fl-layout-space-1-125) auto 0;
+  max-width: 32.5rem;
   position: relative;
 }
 
@@ -27,36 +27,36 @@
   fill: none;
   path-length: 650;
   stroke-linecap: round;
-  stroke-width: 28px;
+  stroke-width: 1.75rem;
 }
 
 .confidence-gauge-track {
-  stroke: var(--border);
-  stroke-width: 32px;
+  stroke: var(--fl-color-border-default);
+  stroke-width: 2rem;
 }
 
 .confidence-gauge-zone.blocked {
-  stroke: var(--danger-border-strong);
+  stroke: var(--fl-color-status-danger-border-strong);
   stroke-dasharray: 150 660;
   stroke-dashoffset: 0;
 }
 
 .confidence-gauge-zone.investigate {
-  stroke: var(--warning-border);
+  stroke: var(--fl-color-status-warning-border);
   stroke-dasharray: 145 660;
   stroke-dashoffset: -150;
   stroke-linecap: butt;
 }
 
 .confidence-gauge-zone.review {
-  stroke: var(--primary);
+  stroke: var(--fl-color-action-primary-default);
   stroke-dasharray: 120 660;
   stroke-dashoffset: -295;
   stroke-linecap: butt;
 }
 
 .confidence-gauge-zone.ready {
-  stroke: var(--success-border);
+  stroke: var(--fl-color-status-success-border);
   stroke-dasharray: 235 660;
   stroke-dashoffset: -415;
 }
@@ -64,16 +64,16 @@
 .confidence-gauge-tick {
   stroke: rgba(230, 232, 238, 0.55);
   stroke-linecap: round;
-  stroke-width: 3px;
+  stroke-width: var(--fl-stroke-width-strong);
 }
 
 .confidence-gauge-tick.major {
   stroke: rgba(230, 232, 238, 0.85);
-  stroke-width: 4px;
+  stroke-width: 0.25rem;
 }
 
 .confidence-gauge text {
-  fill: var(--muted);
-  font-size: 13px;
-  font-weight: 800;
+  fill: var(--fl-color-text-muted);
+  font-size: var(--fl-typography-font-size-body-sm);
+  font-weight: var(--fl-typography-font-weight-heavy);
 }

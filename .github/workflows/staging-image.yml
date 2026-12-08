@@ -1,0 +1,93 @@
+name: Staging image
+
+# develop is the staging branch: each merge builds this service's image and
+# pushes it to the staging registry as `develop` and `<commit sha>`. The
+# infrastructure repository's GCP staging workflow deploys the develop tag.
+
+# GitHub Actions only builds and publishes images here; it does not run
+# tests or lints. Those run locally in the pre-push hook before code
+# reaches GitHub.
+
+on:
+  push:
+    branches: [develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: staging-image
+  cancel-in-progress: true
+
+env:
+  REGISTRY: us-east4-docker.pkg.dev/fideslayer-staging/fideslayer
+  IMAGE: web
+
+jobs:
+  push:
+    name: Build and push staging image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Read pinned design-system revision
+        id: design-system
+        run: echo "sha=$(git rev-parse HEAD:design-system)" >> "$GITHUB_OUTPUT"
+
+      - name: Check out design-system
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: fideslayer/design-system
+          ref: ${{ steps.design-system.outputs.sha }}
+          path: design-system
+          token: ${{ secrets.DESIGN_SYSTEM_READ_TOKEN }}
+          persist-credentials: false
+
+      - name: Read pinned assets revision
+        id: assets
+        run: echo "sha=$(git rev-parse HEAD:assets)" >> "$GITHUB_OUTPUT"
+
+      # fideslayer/assets is the single source of truth for brand media.
+      - name: Check out assets
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: fideslayer/assets
+          ref: ${{ steps.assets.outputs.sha }}
+          path: assets
+          token: ${{ secrets.ASSETS_READ_TOKEN }}
+          persist-credentials: false
+
+      - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+        with:
+          workload_identity_provider: projects/974710668410/locations/global/workloadIdentityPools/github/providers/github
+
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3
+
+      - name: Configure Docker for the staging registry
+        run: gcloud auth configure-docker us-east4-docker.pkg.dev --quiet
+
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
+
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
+        with:
+          context: .
+          push: true
+          tags: |
+            ${{ env.REGISTRY }}/${{ env.IMAGE }}:develop
+            ${{ env.REGISTRY }}/${{ env.IMAGE }}:${{ github.sha }}
+          # Next.js resolves proxy targets at build time; public browser
+          # config comes from the staging Auth0 tenant.
+          build-args: |
+            VITE_AUTH0_DOMAIN=${{ vars.STAGING_AUTH0_DOMAIN }}
+            VITE_AUTH0_CLIENT_ID=${{ vars.STAGING_AUTH0_SPA_CLIENT_ID }}
+            VITE_AUTH0_AUDIENCE=https://registry.fideslayer.com
+            VITE_AGENT_MCP_AUDIENCE=https://mcp.fideslayer.com
+            API_ORIGIN=${{ vars.STAGING_API_ORIGIN }}
+            AGENT_RUNTIME_ORIGIN=${{ vars.STAGING_AGENT_RUNTIME_ORIGIN }}
+            # No public trace collector in staging; empty disables browser tracing.
+            VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=
+            # PostHog project key is a public client token, safe in browser code.
+            VITE_POSTHOG_HOST=/ingest
+            VITE_POSTHOG_KEY=phc_tQM2z8gdSNuaxorudnoXvmh9sp3ML8Gw78MTQg6aGNEj

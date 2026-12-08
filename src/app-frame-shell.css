@@ -1,0 +1,25 @@
+/* Server-rendered loading frame (src/next/AppFrameShell.tsx): static placeholder bars, no motion. */
+.app-frame-skeleton {
+  align-content: start;
+  display: grid;
+  gap: var(--fl-layout-space-3);
+  padding: var(--fl-layout-space-6);
+}
+
+.app-frame-skeleton > span {
+  background: var(--fl-color-bg-inset);
+  border-radius: var(--fl-layout-radius-md);
+  height: var(--fl-layout-space-4);
+}
+
+.app-frame-skeleton > span:nth-child(1) {
+  width: 40%;
+}
+
+.app-frame-skeleton > span:nth-child(2) {
+  width: 70%;
+}
+
+.app-frame-skeleton > span:nth-child(3) {
+  width: 55%;
+}

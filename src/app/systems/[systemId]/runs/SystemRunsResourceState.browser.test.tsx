@@ -17,19 +17,38 @@ afterEach(() => {
 
 test("names unavailable System Run prerequisites and retries recovery", async () => {
   const onRetry = vi.fn();
-  renderSystemRunsResourceState(onRetry);
+  renderSystemRunsResourceState(onRetry, false);
 
   const alert = page.getByRole("alert", {
     name: "System Runs could not be loaded",
   });
   await expect.element(alert).toHaveTextContent("Flows could not be loaded.");
   await expect.element(alert).toHaveTextContent("Runs could not be loaded.");
+  await expect.element(alert).not.toHaveTextContent("Retrying System Runs…");
 
   await page.getByRole("button", { name: "Try again" }).click();
   expect(onRetry).toHaveBeenCalledOnce();
 });
 
-function renderSystemRunsResourceState(onRetry: () => void) {
+test("announces retry progress while retrying System Runs", async () => {
+  const onRetry = vi.fn();
+  renderSystemRunsResourceState(onRetry, true);
+
+  const alert = page.getByRole("alert", {
+    name: "System Runs could not be loaded",
+  });
+  await expect.element(alert).toHaveTextContent("Flows could not be loaded.");
+  await expect.element(alert).toHaveTextContent("Runs could not be loaded.");
+  await expect.element(alert).toHaveTextContent("Retrying System Runs…");
+  await expect
+    .element(page.getByRole("button", { name: "Try again" }))
+    .toHaveAttribute("data-loading", "true");
+});
+
+function renderSystemRunsResourceState(
+  onRetry: () => void,
+  isRetrying: boolean,
+) {
   container = document.createElement("div");
   document.body.append(container);
   root = createRoot(container);
@@ -37,7 +56,7 @@ function renderSystemRunsResourceState(onRetry: () => void) {
     <MantineProvider>
       <I18nProvider initialLocale="en">
         <SystemRunsResourceState
-          isRetrying={false}
+          isRetrying={isRetrying}
           onRetry={onRetry}
           state="unavailable"
           unavailableResources={["flows", "runs"]}

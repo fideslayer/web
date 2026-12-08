@@ -1,12 +1,12 @@
-import { useParams, useSearchParams } from "react-router-dom";
+import { useParams, useSearchParams } from "next/navigation";
 import { flowEditorReturnPath } from "../../flow-navigation";
 
 export function useFlowEditorReturnPath(
   workspaceName: string | undefined,
   systemId: string | null | undefined,
 ): string {
-  const { workspaceId } = useParams();
-  const [searchParameters] = useSearchParams();
+  const { workspaceId } = useParams<Record<string, string>>() ?? {};
+  const searchParameters = new URLSearchParams(useSearchParams()?.toString());
 
   return flowEditorReturnPath(
     workspaceName,

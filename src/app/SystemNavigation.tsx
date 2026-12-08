@@ -1,4 +1,6 @@
-import { NavLink } from "react-router-dom";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { currentSystemNavigationPath } from "./system-navigation-state";
 
 type SystemNavigationProps = {
   environmentsLabel: string;
@@ -35,29 +37,72 @@ export function SystemNavigation({
   systemFlowsLabel,
   systemRunsLabel,
 }: SystemNavigationProps) {
+  const pathname = usePathname();
+  const flowCreationPath = flowsPath.replace(/\/flows$/, "/flow");
+  const currentPath = currentSystemNavigationPath(
+    pathname,
+    [
+      overviewPath,
+      settingsPath,
+      environmentsPath,
+      flowsPath,
+      reportsPath,
+      runsPath,
+      historyPath,
+    ],
+    new Map([[flowsPath, [flowCreationPath]]]),
+  );
   return (
     <nav aria-label={navigationLabel} className="primary-nav">
-      <NavLink className="primary-nav-tab" end to={overviewPath}>
+      <Link
+        className={`primary-nav-tab${currentPath === overviewPath ? " active" : ""}`}
+        aria-current={currentPath === overviewPath ? "page" : undefined}
+        href={overviewPath}
+      >
         {overviewLabel}
-      </NavLink>
-      <NavLink className="primary-nav-tab" end to={settingsPath}>
+      </Link>
+      <Link
+        className={`primary-nav-tab${currentPath === settingsPath ? " active" : ""}`}
+        aria-current={currentPath === settingsPath ? "page" : undefined}
+        href={settingsPath}
+      >
         {settingsLabel}
-      </NavLink>
-      <NavLink className="primary-nav-tab" end to={environmentsPath}>
+      </Link>
+      <Link
+        className={`primary-nav-tab${currentPath === environmentsPath ? " active" : ""}`}
+        aria-current={currentPath === environmentsPath ? "page" : undefined}
+        href={environmentsPath}
+      >
         {environmentsLabel}
-      </NavLink>
-      <NavLink className="primary-nav-tab" end to={flowsPath}>
+      </Link>
+      <Link
+        className={`primary-nav-tab${currentPath === flowsPath ? " active" : ""}`}
+        aria-current={currentPath === flowsPath ? "page" : undefined}
+        href={flowsPath}
+      >
         {systemFlowsLabel}
-      </NavLink>
-      <NavLink className="primary-nav-tab" end to={reportsPath}>
+      </Link>
+      <Link
+        className={`primary-nav-tab${currentPath === reportsPath ? " active" : ""}`}
+        aria-current={currentPath === reportsPath ? "page" : undefined}
+        href={reportsPath}
+      >
         {reportsLabel}
-      </NavLink>
-      <NavLink className="primary-nav-tab" end to={runsPath}>
+      </Link>
+      <Link
+        className={`primary-nav-tab${currentPath === runsPath ? " active" : ""}`}
+        aria-current={currentPath === runsPath ? "page" : undefined}
+        href={runsPath}
+      >
         {systemRunsLabel}
-      </NavLink>
-      <NavLink className="primary-nav-tab" end to={historyPath}>
+      </Link>
+      <Link
+        className={`primary-nav-tab${currentPath === historyPath ? " active" : ""}`}
+        aria-current={currentPath === historyPath ? "page" : undefined}
+        href={historyPath}
+      >
         {historyLabel}
-      </NavLink>
+      </Link>
     </nav>
   );
 }

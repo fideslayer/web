@@ -1,18 +1,32 @@
 import "@mantine/core/styles.css";
+import "../design-system/build/css/themes.css";
 import "@mantine/notifications/styles.css";
 import "../src/components/UserFacingAgent/agent-surface.css";
 import "../src/theme.css";
 import "../src/styles.css";
 import "../src/app-error-boundary.css";
 import "../src/app-not-found.css";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { ApplicationClient } from "./ApplicationClient";
+
+export const metadata: Metadata = {
+  title: "FidesLayer",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+};
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" data-theme="dark">
+      <body>
+        <ApplicationClient>{children}</ApplicationClient>
+      </body>
     </html>
   );
 }
