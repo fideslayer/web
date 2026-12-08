@@ -1,5 +1,5 @@
 import { useAgent } from "@copilotkit/react-core/v2";
-import { Button, Modal, Stack, Text } from "@mantine/core";
+import { Button, Modal } from "@mantine/core";
 import { useState } from "react";
 import { useAppSelector } from "../../hooks";
 import { selectAgentRuntimeAvailable } from "../../../features/agent/agent-selectors";
@@ -12,19 +12,13 @@ import { useAgentFlowRefresh } from "./use-agent-flow-refresh";
 export function FlowMermaidAction({ flowId }: { flowId: string }) {
   const available = useAppSelector(selectAgentRuntimeAvailable);
   const { selectedWorkspaceId } = useWorkspaceContext();
-  const { t } = useTranslation();
   return available && !screenshotMode && selectedWorkspaceId ? (
     <ConnectedFlowMermaidAction
       key={`${selectedWorkspaceId}:${flowId}`}
       flowId={flowId}
       workspaceId={selectedWorkspaceId}
     />
-  ) : (
-    <Stack gap="xs">
-      <Button disabled>{t("ui.flow.generateMermaid")}</Button>
-      <Text size="sm">{t("ui.flow.mermaidUnavailable")}</Text>
-    </Stack>
-  );
+  ) : null;
 }
 
 function ConnectedFlowMermaidAction({
