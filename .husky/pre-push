@@ -165,6 +165,12 @@ if [ -z "$generated_dirty" ]; then
   git checkout -q -- next-env.d.ts tsconfig.json
 fi
 
+# Gzip budgets (first-load JS, CSS, routes) of the production build above. Runs only with PRE_PUSH_BUILD=1.
+if [ "$PRE_PUSH_BUILD" = 1 ]; then
+  printf '%s\n' 'Running bundle budget check...'
+  step bundle-budget env NEXT_DIST_DIR=node_modules/.cache/next-prod node scripts/check-next-bundle-size.mjs
+fi
+
 # Last: fails the push when the whole run passed the budget, and lists the slowest steps.
 elapsed=$(( $(date +%s) - hook_started ))
 node scripts/pre-push-budget.mjs "$timing_log" "$elapsed"
