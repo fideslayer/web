@@ -29,7 +29,7 @@ test("dynamic dashboard is an independent Next client route, not the System page
   );
   assert.match(
     read("src/components/ProfileMenu/ProfileMenu.tsx"),
-    /href={APP_PATHS.dynamicDashboard}/,
+    /agentRuntimeAvailable \? \(\s*<Menu\.Item component={Link} href={APP_PATHS\.dynamicDashboard}>/,
   );
 });
 

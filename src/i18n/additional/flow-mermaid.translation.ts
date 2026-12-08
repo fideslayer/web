@@ -7,8 +7,6 @@ export const FLOW_MERMAID_TRANSLATIONS = {
     "ui.flow.mermaidFailed":
       "The assistant connection failed. Reconnect to check the request before trying again.",
     "ui.flow.mermaidReconnect": "Reconnect assistant",
-    "ui.flow.mermaidUnavailable":
-      "Connect the assistant to generate and save a diagram.",
   },
   hi: {
     "ui.flow.generateMermaid": "Mermaid बनाएँ",
@@ -18,8 +16,6 @@ export const FLOW_MERMAID_TRANSLATIONS = {
     "ui.flow.mermaidFailed":
       "सहायक से कनेक्शन विफल हुआ। फिर कोशिश करने से पहले अनुरोध जाँचने के लिए दोबारा कनेक्ट करें।",
     "ui.flow.mermaidReconnect": "सहायक से दोबारा कनेक्ट करें",
-    "ui.flow.mermaidUnavailable":
-      "आरेख बनाने और सहेजने के लिए सहायक से कनेक्ट करें।",
   },
   es: {
     "ui.flow.generateMermaid": "Generar Mermaid",
@@ -29,8 +25,6 @@ export const FLOW_MERMAID_TRANSLATIONS = {
     "ui.flow.mermaidFailed":
       "Falló la conexión con el asistente. Vuelve a conectarlo para comprobar la solicitud antes de reintentar.",
     "ui.flow.mermaidReconnect": "Reconectar asistente",
-    "ui.flow.mermaidUnavailable":
-      "Conecta el asistente para generar y guardar un diagrama.",
   },
   he: {
     "ui.flow.generateMermaid": "יצירת Mermaid",
@@ -40,6 +34,5 @@ export const FLOW_MERMAID_TRANSLATIONS = {
     "ui.flow.mermaidFailed":
       "החיבור לעוזר נכשל. התחברו מחדש כדי לבדוק את הבקשה לפני ניסיון נוסף.",
     "ui.flow.mermaidReconnect": "חיבור מחדש לעוזר",
-    "ui.flow.mermaidUnavailable": "חברו את העוזר כדי ליצור ולשמור תרשים.",
   },
 } as const;
