@@ -1,4 +1,5 @@
-import { spawn } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
+import net from "node:net";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -13,7 +14,8 @@ import {
 const { chromium } = playwright;
 const repoRoot = fileURLToPath(new URL("../../..", import.meta.url));
 const appRoot = fileURLToPath(new URL("..", import.meta.url));
-const port = 5187;
+// A fixed port collided with another session's dev server; pick a free one.
+const port = Number(process.env.SMOKE_PORT ?? (await freePort()));
 const baseUrl = `http://127.0.0.1:${port}`;
 // Cold Next dev compiles of one route can take over 100 s on a loaded box.
 const navigationTimeoutMs = Number(
@@ -581,7 +583,17 @@ async function assertRunSetupSteps(page, baseUrl, route, viewport, failures) {
   const stepCount = await steps.count();
   for (let index = 0; index < stepCount; index += 1) {
     await steps.nth(index).click();
-    await page.waitForTimeout(150);
+    // Wait for the step to become active; the aria-current check below still reports a miss.
+    await page
+      .waitForFunction(
+        (stepIndex) =>
+          document
+            .querySelectorAll(".setup-stepper button")
+            [stepIndex]?.getAttribute("aria-current") === "step",
+        index,
+        { timeout: 10_000 },
+      )
+      .catch(() => {});
     await removeFloatingElementsOutsideLayout(page);
     const metrics = await collectMobileOverflowMetrics(page);
     const activeStep = await steps.nth(index).getAttribute("aria-current");
@@ -615,7 +627,9 @@ async function assertRunHistoryState(page, baseUrl, route, viewport, failures) {
       timeout: 60_000,
     });
     await pageTwo.click();
-    await page.waitForTimeout(150);
+    await page.waitForURL((url) => url.searchParams.get("page") === "2", {
+      timeout: 60_000,
+    });
     const onPageTwo = new URL(page.url()).searchParams.get("page") === "2";
     await attentionOnly.click();
     await page.waitForURL((url) => url.searchParams.get("attention") === "1");
@@ -627,7 +641,7 @@ async function assertRunHistoryState(page, baseUrl, route, viewport, failures) {
     await attentionNotice.waitFor({ state: "visible", timeout: 60_000 });
     const attentionNoticeVisible = await attentionNotice.isVisible();
     await clearFilters.click();
-    await page.waitForTimeout(150);
+    await page.waitForURL((url) => url.search === "", { timeout: 60_000 });
     await removeFloatingElementsOutsideLayout(page);
     const metrics = await collectMobileOverflowMetrics(page);
     const filtersReset = new URL(page.url()).search === "";
@@ -839,11 +853,63 @@ function killServerGroup(signal) {
 async function waitForServer() {
   const deadline = Date.now() + navigationTimeoutMs;
   while (Date.now() < deadline) {
+    if (server.exitCode !== null || server.signalCode !== null) {
+      throw new Error(
+        `Next dev server exited before binding port ${port}. Logs:\n${logs.join("")}`,
+      );
+    }
+    const owners = listenerPids(port);
+    if (owners.length > 0 && !owners.some(isOwnedByServer)) {
+      throw new Error(
+        `Port ${port} is held by a process this smoke did not start (pids ${owners.join(", ")}). Set SMOKE_PORT to a free port.`,
+      );
+    }
     try {
       const response = await fetch(baseUrl);
       if (response.ok) return;
     } catch {}
     await new Promise((resolve) => setTimeout(resolve, 250));
   }
-  throw new Error(`Next dev server did not start. Logs:\n${logs.join("")}`);
+  throw new Error(
+    `Next dev server did not bind port ${port}. Logs:\n${logs.join("")}`,
+  );
+}
+
+async function freePort() {
+  const probe = net.createServer();
+  await new Promise((resolve, reject) =>
+    probe.once("error", reject).listen(0, "127.0.0.1", resolve),
+  );
+  const { port: chosen } = probe.address();
+  await new Promise((resolve) => probe.close(resolve));
+  return chosen;
+}
+
+function listenerPids(listenPort) {
+  try {
+    return execFileSync("lsof", [
+      "-nP",
+      `-iTCP:${listenPort}`,
+      "-sTCP:LISTEN",
+      "-t",
+    ])
+      .toString()
+      .split("\n")
+      .filter(Boolean)
+      .map(Number);
+  } catch {
+    return []; // lsof exits 1 when nothing listens
+  }
+}
+
+// The dev server runs detached, so its descendants share its process group.
+function isOwnedByServer(pid) {
+  try {
+    const group = execFileSync("ps", ["-o", "pgid=", "-p", String(pid)])
+      .toString()
+      .trim();
+    return Number(group) === server.pid;
+  } catch {
+    return false; // the process exited before ps ran
+  }
 }
