@@ -189,3 +189,11 @@ test("concurrent pinned containers install under one lock", () => {
   assert.match(wrapper, /flock 9/);
   assert.match(wrapper, /flock -u 9/);
 });
+
+test("pre-push lints changed CSS with stylelint and no longer runs lint-staged", () => {
+  const prePush = hook("pre-push");
+
+  assert.match(prePush, /start_check stylelint stylelint_changed/);
+  assert.match(prePush, /xargs pnpm exec stylelint/);
+  assert.doesNotMatch(prePush, /exec lint-staged/);
+});
