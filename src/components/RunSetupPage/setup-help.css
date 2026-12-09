@@ -45,6 +45,8 @@
   line-height: var(--fl-typography-line-height-default);
   max-width: min(17.5rem, calc(100vw - 2.25rem));
   min-width: 13.75rem;
+  /* Closed popovers take no layout: a hidden one at the right edge widens the page. */
+  display: none;
   opacity: 0;
   padding: var(--fl-layout-space-2-5) var(--fl-layout-space-3);
   pointer-events: none;
@@ -81,6 +83,7 @@
 }
 .setup-help:hover .setup-help-popover,
 .setup-help:focus-within .setup-help-popover {
+  display: block;
   opacity: 1;
   transform: translateX(-50%);
 }

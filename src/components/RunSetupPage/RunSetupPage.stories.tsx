@@ -90,3 +90,7 @@ export const FlowchartContract: Story = {
     onStarted: () => undefined,
   },
 };
+
+export const FlowsStep: Story = {
+  args: { ...Default.args, activeStepIndex: 1 },
+};
