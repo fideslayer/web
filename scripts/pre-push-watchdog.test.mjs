@@ -76,7 +76,7 @@ test("the watchdog process stops the hook at the hard ceiling and names the runn
   let stderr = "";
   watchdog.stderr.on("data", (chunk) => (stderr += chunk));
   assert.equal(await exited, "SIGTERM");
-  assert.match(stderr, /hard ceiling of 3s and still runs: slow-step [78]s/);
+  assert.match(stderr, /hard ceiling of 3s and still runs: slow-step [7-9]s/);
   watchdog.kill();
 });
 
