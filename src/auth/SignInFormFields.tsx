@@ -13,6 +13,7 @@ export function SignInFormFields({
   status,
   linkSent,
   formRef,
+  serverRender = false,
 }: {
   t: (key: TranslationKey) => string;
   email: string;
@@ -23,6 +24,8 @@ export function SignInFormFields({
   status: string | null;
   linkSent: boolean;
   formRef?: RefObject<HTMLFormElement>;
+  // Server copy: no input name and a disabled submit, so a pre-hydration submit cannot send the email.
+  serverRender?: boolean;
 }) {
   return (
     <form ref={formRef} onSubmit={onSubmit}>
@@ -32,7 +35,7 @@ export function SignInFormFields({
         </label>
         <input
           id="universal-email"
-          name="email"
+          name={serverRender ? undefined : "email"}
           required
           type="email"
           autoComplete="email"
@@ -46,7 +49,11 @@ export function SignInFormFields({
           {t("app.auth.passwordless.emailHint")}
         </p>
       </div>
-      <button className="auth-submit" type="submit" disabled={isSubmitting}>
+      <button
+        className="auth-submit"
+        type="submit"
+        disabled={isSubmitting || serverRender}
+      >
         {t("app.auth.passwordless.sendCode")}
       </button>
       <button

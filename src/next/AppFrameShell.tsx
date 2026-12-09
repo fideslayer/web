@@ -37,8 +37,9 @@ export function AppFrameShell() {
         title={TRANSLATIONS.en["app.auth.signIn.title"]}
         detail={TRANSLATIONS.en["app.auth.signIn.detail"]}
       >
-        {/* Inert until hydration: the submit is prevented so a pre-JS click does not reload the page. */}
+        {/* Inert until hydration: no input name and a disabled submit, so a pre-JS submit cannot put the email in a URL. */}
         <SignInFormFields
+          serverRender
           t={(key) => TRANSLATIONS.en[key]}
           email=""
           onEmailChange={noop}

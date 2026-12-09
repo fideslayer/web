@@ -13,6 +13,13 @@ describe("AppFrameShell server markup", () => {
     expect(html).toContain(TRANSLATIONS.en["app.auth.signIn.detail"]);
   });
 
+  it("sends no email field in the server form before hydration", () => {
+    expect(html).not.toContain('name="email"');
+    expect(html).toMatch(/<input[^>]*id="universal-email"/);
+    expect(html).not.toMatch(/<input[^>]*name=/);
+    expect(html).toMatch(/<button class="auth-submit" type="submit" disabled=""/);
+  });
+
   it("keeps the skeleton as a sibling of the card", () => {
     expect(html).toContain("app-frame-skeleton");
   });
