@@ -1,86 +1,51 @@
 #!/usr/bin/env sh
 set -eu
-
+# Build only. Tests, lint and screenshots run in GitHub Actions on the nixos
+# runner (.github/workflows/checks.yml). Owner order 2026-12-09.
 # Screenshot and build tooling require public Auth0 identifiers even in deterministic fixtures.
 export VITE_AUTH0_DOMAIN="${VITE_AUTH0_DOMAIN:-storybook.example.test}"
 export VITE_AUTH0_CLIENT_ID="${VITE_AUTH0_CLIENT_ID:-storybook-client}"
 export VITE_AUTH0_AUDIENCE="${VITE_AUTH0_AUDIENCE:-storybook-audience}"
 export VITE_AGENT_MCP_AUDIENCE="${VITE_AGENT_MCP_AUDIENCE:-storybook-mcp-audience}"
-
-# Every step appends "<seconds> <name>" to this log. The budget guard reads it last.
 hook_started=$(date +%s)
 # Next rewrites next-env.d.ts and tsconfig.json on builds. Only files that were clean before the run are restored.
 generated_dirty=$(git status --porcelain -- next-env.d.ts tsconfig.json tsconfig.next.json)
 timing_log=$(mktemp)
-
-# The base is the branch this change lands on. A stacked branch sets PRE_PUSH_BASE
-# to its parent. Without it, the merge base with origin/develop is used.
-base=${PRE_PUSH_BASE:-$(git merge-base HEAD origin/develop 2>/dev/null || printf '%s' origin/develop)}
-
-# Picks the slow steps from the diff: full run for shared tooling, otherwise only
-# the routes, stories and build that the diff touches.
-eval "$(node scripts/pre-push-scope.mjs "$base")"
-export NEXT_TSCONFIG_PATH=tsconfig.next.json
-export SCREENSHOT_ROUTE_OUTPUTS SCREENSHOT_STORY_IMPORT_PATHS SCREENSHOT_STORYBOOK_NARROW
-if [ "$PRE_PUSH_FULL" = 1 ]; then
-  printf '%s\n' 'Shared tooling changed: running the full check set.'
-fi
-
-# Independent read-only checks run concurrently; each log prints once it
-# finishes and any failure fails the hook.
-check_logs=$(mktemp -d)
-# On failure, print the step times so the slow step is visible.
-# Next rewrites next-env.d.ts, tsconfig.json and tsconfig.next.json on builds; the pushed commit keeps
-# the committed copies. The exit trap restores them, so a failed or killed run leaves them clean too.
+# Every step appends "<seconds> <name>" to this log. The budget guard runs on exit,
+# so the elapsed time and the slowest steps print even when a step fails.
+# Next rewrites these generated files on every build; the pushed commit keeps the committed copies.
+# The exit trap restores them, so a failed or killed build leaves them clean too.
 restore_generated() {
   if [ -z "$generated_dirty" ]; then
     git checkout -q -- next-env.d.ts tsconfig.json tsconfig.next.json
   fi
 }
-# Marks each running step (name -> start second) so the watchdog can name the slow ones.
+finish() {
+  status=$1
+  elapsed=$(( $(date +%s) - hook_started ))
+  node scripts/pre-push-budget.mjs "$timing_log" "$elapsed" || [ "$status" -ne 0 ] || status=1
+  rm -f "$timing_log"
+  exit "$status"
+}
+# Marks the running step (name -> start second) so the watchdog can name it.
 running_dir=$(mktemp -d)
 # Stops a process and everything it started.
 kill_tree() {
   for child in $(pgrep -P "$1" 2>/dev/null); do kill_tree "$child"; done
   kill "$1" 2>/dev/null || true
 }
-# The watchdog sends TERM at the budget; the exit trap then stops every running step.
+# The watchdog sends TERM at the budget; the exit trap then stops the running step.
 trap 'exit 143' TERM
-trap 'status=$?; trap - TERM; if [ "$status" -ne 0 ]; then sort -rn "$timing_log" >&2; fi; restore_generated; for child in $(pgrep -P $$ 2>/dev/null); do kill_tree "$child"; done; rm -rf "$check_logs" "$timing_log" "$running_dir"' EXIT
+trap 'status=$?; trap - TERM; for job in $(jobs -p); do kill_tree "$job"; done; restore_generated; rm -rf "$running_dir"; finish "$status"' EXIT
 node scripts/pre-push-watchdog.mjs "$running_dir" "$$" &
-check_pids=""
-check_names=""
-start_check() {
-  name=$1
-  shift
-  (
-    started=$(date +%s)
-    printf '%s' "$started" >"$running_dir/$name"
-    if "$@" >"$check_logs/$name.log" 2>&1; then status=0; else status=$?; fi
-    rm -f "$running_dir/$name"
-    echo "$status" >"$check_logs/$name.status"
-    printf '%s %s\n' "$(( $(date +%s) - started ))" "$name" >>"$timing_log"
-  ) &
-  check_pids="$check_pids $!"
-  check_names="$check_names $name"
-}
-finish_checks() {
-  for pid in $check_pids; do wait "$pid" || true; done
-  failed=0
-  for name in $check_names; do
-    printf '%s\n' "--- $name ---"
-    cat "$check_logs/$name.log"
-    if [ "$(cat "$check_logs/$name.status" 2>/dev/null)" != 0 ]; then
-      printf '%s\n' "$name failed" >&2
-      failed=1
-    fi
-  done
-  check_pids=""
-  check_names=""
-  rm -f "$check_logs"/*
-  [ "$failed" = 0 ]
-}
-# Runs one sequential step and records its time. A failing step stops the hook.
+# The base is the branch this change lands on. A stacked branch sets PRE_PUSH_BASE
+# to its parent. Without it, the merge base with origin/develop is used.
+base=${PRE_PUSH_BASE:-$(git merge-base HEAD origin/develop 2>/dev/null || printf '%s' origin/develop)}
+# Docs-only and CSS-only diffs skip the build: the scope script decides.
+eval "$(node scripts/pre-push-scope.mjs "$base")"
+export NEXT_DIST_DIR=node_modules/.cache/next-prod
+export NEXT_TSCONFIG_PATH=tsconfig.next.json
+# Runs one step and records its time. A failing step stops the hook.
 step() {
   name=$1
   shift
@@ -90,79 +55,15 @@ step() {
   "$@" &
   if wait $!; then status=0; else status=$?; fi
   rm -f "$running_dir/$name"
-  seconds=$(( $(date +%s) - step_started ))
-  printf '%s %s\n' "$seconds" "$name" >>"$timing_log"
-  printf '%s\n' "$name took ${seconds}s"
+  printf '%s %s\n' "$(( $(date +%s) - step_started ))" "$name" >>"$timing_log"
   return "$status"
 }
-check_format() {
-  format_files=$(git diff --name-only --diff-filter=ACMR origin/main...HEAD -- '*.css' '*.js' '*.jsx' '*.mjs' '*.ts' '*.tsx' '*.json' '*.yaml' '*.yml' '*.md') || return
-  if [ -n "$format_files" ]; then
-    printf '%s\n' "$format_files" | xargs pnpm exec prettier --check
-  fi
-}
-# ESLint and Prettier run in lint_changed and check_format; this is the CSS part of the old lint-staged check.
-stylelint_changed() {
-  changed_css=$(git diff --name-only --diff-filter=ACMR "$base"...HEAD -- "*.css") || return
-  if [ -n "$changed_css" ]; then
-    printf "%s\n" "$changed_css" | xargs pnpm exec stylelint
-  fi
-}
-lint_changed() {
-  changed_js=$(git diff --name-only --diff-filter=ACMR "$base"...HEAD -- '*.js' '*.jsx' '*.mjs' '*.ts' '*.tsx') || return
-  if [ -n "$changed_js" ]; then
-    printf '%s\n' "$changed_js" | xargs pnpm exec eslint --cache --cache-location node_modules/.cache/eslint/
-  fi
-}
-printf '%s\n' 'Running accessibility lint...'
-start_check lint-a11y pnpm lint:a11y --cache --cache-location node_modules/.cache/eslint-a11y/
-printf '%s\n' 'Running complete ESLint validation...'
-# A full run lints every file. A scoped run lints the changed files with the same
-# config; the ESLint cache keeps unchanged files fast on later pushes.
-if [ "$PRE_PUSH_FULL" = 1 ]; then
-  start_check lint pnpm lint --cache --cache-location node_modules/.cache/eslint/
+if [ "$PRE_PUSH_BUILD" = 1 ]; then
+  printf '%s\n' 'Building the app (build:next; CI static job runs tsc -b)...'
+  # build:next type-checks through next build, so the hook skips tsc -b. CI static job runs it.
+  step build pnpm build:next
+  printf '%s\n' 'Checking gzip bundle budgets...'
+  step bundle-budget node scripts/check-next-bundle-size.mjs
 else
-  start_check lint lint_changed
+  printf '%s\n' 'No app code changed: build skipped.'
 fi
-printf '%s\n' 'Running Knip dead-code analysis...'
-start_check knip pnpm knip
-printf '%s\n' 'Running Prettier check for changed source files...'
-start_check prettier check_format
-printf '%s\n' 'Running i18n catalog validation...'
-start_check i18n pnpm validate:i18n
-# Checks that may read tsconfig.json or next-env.d.ts, which next build rewrites. Waited on below.
-config_readers=$check_pids
-# The hook runs only build, typecheck and static checks. Tests, browser coverage, the WCAG audit
-# and screenshots run nightly on the nixos runner (.github/workflows/nightly-checks.yml).
-# The checks below run at once and finish_checks joins them.
-start_check stylelint stylelint_changed
-if [ "$PRE_PUSH_BUILD" = 1 ]; then
-  # next build rewrites tsconfig.json and next-env.d.ts under its own distDir, so it
-  # starts only after the checks that read those files have exited.
-  for pid in $config_readers; do wait "$pid" || true; done
-  start_check build-production sh -c 'NEXT_DIST_DIR=node_modules/.cache/next-prod pnpm build:next'
-fi
-finish_checks
-
-# Next rewrites these generated files on every build; the pushed commit keeps the committed copies.
-if [ -z "$generated_dirty" ]; then
-  git checkout -q -- next-env.d.ts tsconfig.json
-fi
-
-printf '%s\n' 'Checking generated screenshots are committed...'
-dirty_screenshots=$(git status --porcelain --untracked-files=all -- ':(glob)src/**/screenshots/*.png' ':(glob)app/**/screenshots/*.png')
-if [ -n "$dirty_screenshots" ]; then
-  printf '%s\n' 'Generated screenshot files changed or are untracked. Stage and commit them before pushing:' >&2
-  printf '%s\n' "$dirty_screenshots" >&2
-  exit 1
-fi
-
-# Gzip budgets (first-load JS, CSS, routes) of the production build above. Runs only with PRE_PUSH_BUILD=1.
-if [ "$PRE_PUSH_BUILD" = 1 ]; then
-  printf '%s\n' 'Running bundle budget check...'
-  step bundle-budget env NEXT_DIST_DIR=node_modules/.cache/next-prod node scripts/check-next-bundle-size.mjs
-fi
-
-# Last: fails the push when the whole run passed the budget, and lists the slowest steps.
-elapsed=$(( $(date +%s) - hook_started ))
-node scripts/pre-push-budget.mjs "$timing_log" "$elapsed"
