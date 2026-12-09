@@ -5,8 +5,6 @@ const meta = {
   title: "Components/Rule",
   component: Rule,
   parameters: { colorScheme: "light" },
-  // A rule is one thin line, so it stays under the ink threshold.
-  tags: ["screenshot-allow-blank"],
 } satisfies Meta<typeof Rule>;
 
 export default meta;

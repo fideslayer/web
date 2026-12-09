@@ -6,8 +6,6 @@ const meta = {
   component: Masthead,
   parameters: { colorScheme: "light" },
   args: { brand: "FidesLayer", label: "Sign in" },
-  // A masthead is one thin row of small type, so it stays under the ink threshold.
-  tags: ["screenshot-allow-blank"],
 } satisfies Meta<typeof Masthead>;
 
 export default meta;

@@ -1,4 +1,11 @@
 .swiss-auth-layout {
+  /* shortcut: no font-family token in design-system, move the stack there when one exists */
+  font-family:
+    "Inter Variable",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
   background: var(--fl-color-paper);
   box-sizing: border-box;
   color: var(--fl-color-ink);

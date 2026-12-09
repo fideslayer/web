@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import "@fontsource-variable/inter";
 import "./swiss-auth-layout.css";
 
 export function SwissAuthLayout({
