@@ -46,8 +46,41 @@ if ! docker info >/dev/null 2>&1; then
 fi
 
 root=$(cd "$(dirname "$0")/.." && pwd)
-cache="${XDG_CACHE_HOME:-$HOME/.cache}/fideslayer-web/screenshots-$(printf '%s' "$root" | cksum | cut -d' ' -f1)"
-mkdir -p "$cache/node_modules" "$cache/design-system-node_modules" "$cache/pnpm-store"
+base="${XDG_CACHE_HOME:-$HOME/.cache}/fideslayer-web"
+# The pnpm store is shared by every checkout, so a fresh install copies packages instead of downloading them.
+store="$base/pnpm-store"
+# Container node_modules are about 3 GB per checkout. Concurrent runs of one checkout share them.
+cache="$base/screenshots-$(printf '%s' "$root" | cksum | cut -d' ' -f1)"
+
+# True when a file in <dir>/.holders is named after a live process, or a live process names
+# <dir> in its arguments. The second case covers the docker run of a wrapper without holders.
+held() {
+  for holder in "$1"/.holders/*; do
+    if [ -e "$holder" ] && kill -0 "${holder##*/}" 2>/dev/null; then return 0; fi
+  done
+  case $(ps -e -o args=) in *"$1/"*) return 0 ;; esac
+  return 1
+}
+
+# Runs killed with SIGKILL, or checkouts that no longer exist, leave a folder behind.
+# Delete the ones older than 60 minutes that no live run holds.
+for old in "$base"/screenshots-*; do
+  if [ -d "$old" ] && [ "$old" != "$cache" ] && [ -n "$(find "$old" -maxdepth 0 -mmin +60)" ] && ! held "$old"; then
+    rm -rf "$old"
+  fi
+done
+
+mkdir -p "$cache/node_modules" "$cache/design-system-node_modules" "$cache/.holders" "$store"
+touch "$cache/.holders/$$"
+# The last run of this checkout to exit deletes the folder, on success, failure or signal.
+# ponytail: check-then-delete can race a sibling that starts in the same instant; add a lock if it shows up.
+cleanup() {
+  rm -f "$cache/.holders/$$"
+  held "$cache" || rm -rf "$cache"
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
 # Create the mount points as this user. Docker would otherwise create them as root on Linux.
 mkdir -p "$root/node_modules" "$root/design-system/node_modules"
 
@@ -66,7 +99,7 @@ gitcommon=$(git -C "$root" rev-parse --path-format=absolute --git-common-dir)
 
 # The repo is mounted at its host path, so relative submodule git paths resolve the same.
 # Container node_modules shadow the host copies, so host Mac or Linux binaries never run in the container.
-exec docker run --rm --init --ipc=host --platform linux/amd64 \
+docker run --rm --init --ipc=host --platform linux/amd64 \
   --user "$(id -u):$(id -g)" \
   -e PINNED_BROWSER=1 -e PINNED_ROOT="$root" \
   -e SCREENSHOT_ROUTE_OUTPUTS -e SCREENSHOT_STORY_IMPORT_PATHS -e SCREENSHOT_STORYBOOK_NARROW \
@@ -78,7 +111,7 @@ exec docker run --rm --init --ipc=host --platform linux/amd64 \
   -v "$gitcommon:$gitcommon:ro" \
   -v "$cache/node_modules:$root/node_modules" \
   -v "$cache/design-system-node_modules:$root/design-system/node_modules" \
-  -v "$cache/pnpm-store:/pnpm-store" \
+  -v "$store:/pnpm-store" \
   -w "$root" \
   "$PLAYWRIGHT_IMAGE" \
   sh "$root/scripts/in-pinned-browser.sh" "$@"
