@@ -12,6 +12,7 @@ import {
 import { SystemSettingsResourceState } from "../settings/SystemSettingsResourceState";
 import { systemSettingsResourceState } from "../settings/system-settings-resource-state";
 
+import { readEnforcementOffParams } from "./enforcement-off-params";
 import "./enforcement-off-page.css";
 import "./enforcement-off-verdict.css";
 
@@ -21,9 +22,7 @@ export function EnforcementOffPage() {
     useParams<Record<string, string>>() ?? {};
   const systemId = decodeURIComponent(encodedSystemId ?? "");
   const searchParameters = useSearchParams();
-  const repository = searchParameters?.get("repository")?.trim() ?? "";
-  const pr = searchParameters?.get("pr")?.trim() ?? "";
-  const sha = searchParameters?.get("sha")?.trim() ?? "";
+  const { repository, pr, sha } = readEnforcementOffParams(searchParameters);
   const systemQuery = useSystemQuery(systemId);
   const system = systemQuery.data;
   const [copyState, setCopyState] = useState<CopyState>("idle");
