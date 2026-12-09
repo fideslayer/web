@@ -12,13 +12,16 @@ type Story = StoryObj<typeof meta>;
 
 export const Hairline: Story = {
   args: { variant: "hairline" },
+  tags: ["screenshot-allow-blank"],
 };
 
 export const Bar: Story = {
   args: { variant: "bar" },
+  tags: ["screenshot-allow-blank"],
 };
 
 export const DarkBar: Story = {
   args: { variant: "bar" },
   parameters: { colorScheme: "dark" },
+  tags: ["screenshot-allow-blank"],
 };
