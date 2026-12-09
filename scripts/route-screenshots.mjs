@@ -220,7 +220,7 @@ async function main() {
   const runtime = await startMockServer();
   const port = await getFreePort();
   const baseUrl = `http://127.0.0.1:${port}`;
-  const server = startNext(port, api.port, runtime.port);
+  let server;
   let browser;
   const cleanup = async () => {
     try {
@@ -245,6 +245,8 @@ async function main() {
     Math.max(1, runDeadline - Date.now()),
   );
   try {
+    // Inside the try so a build failure or timeout still closes the mock servers.
+    server = startNext(port, api.port, runtime.port);
     await waitForServer(baseUrl, server);
     browser = await chromium.launch({
       args: ["--disable-gpu", "--force-color-profile=srgb"],

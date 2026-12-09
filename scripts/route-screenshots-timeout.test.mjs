@@ -18,11 +18,15 @@ test("the run limit comes from the env var, with a default", () => {
   assert.equal(timeoutSeconds({ ROUTE_SCREENSHOTS_TIMEOUT_SECONDS: "90" }), 90);
   assert.throws(
     () => timeoutSeconds({ ROUTE_SCREENSHOTS_TIMEOUT_SECONDS: "0" }),
-    /positive integer/,
+    /integer from 1/,
   );
   assert.throws(
     () => timeoutSeconds({ ROUTE_SCREENSHOTS_TIMEOUT_SECONDS: "soon" }),
-    /positive integer/,
+    /integer from 1/,
+  );
+  assert.throws(
+    () => timeoutSeconds({ ROUTE_SCREENSHOTS_TIMEOUT_SECONDS: "3000000" }),
+    /integer from 1/,
   );
 });
 
@@ -42,4 +46,12 @@ test("route-screenshots ends the run on timeout, build included", () => {
   // The build runs in spawnSync, which blocks the watchdog timer.
   assert.match(source, /killSignal: "SIGKILL"/);
   assert.match(source, /build\.error\?\.code === "ETIMEDOUT"/);
+});
+
+test("a failed build still closes the mock servers", () => {
+  // startNext runs inside the try, so the finally block cleans up when the build throws.
+  assert.match(
+    source,
+    /try \{\s*\/\/ Inside the try[^\n]*\n\s*server = startNext\(/,
+  );
 });

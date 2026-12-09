@@ -6,9 +6,10 @@ export function timeoutSeconds(env) {
   const value = env.ROUTE_SCREENSHOTS_TIMEOUT_SECONDS;
   if (value === undefined || value === "") return defaultSeconds;
   const seconds = Number(value);
-  if (!Number.isInteger(seconds) || seconds <= 0)
+  // setTimeout clamps delays above 2^31-1 ms to 1 ms, which would fail the run at once.
+  if (!Number.isInteger(seconds) || seconds <= 0 || seconds > 2_000_000)
     throw new Error(
-      `ROUTE_SCREENSHOTS_TIMEOUT_SECONDS must be a positive integer, got "${value}"`,
+      `ROUTE_SCREENSHOTS_TIMEOUT_SECONDS must be an integer from 1 to 2000000, got "${value}"`,
     );
   return seconds;
 }
