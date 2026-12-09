@@ -42,7 +42,8 @@ function hasStoredAuth0Session() {
     return Object.keys(localStorage).some((key) =>
       key.startsWith("@@auth0spajs@@::"),
     );
-  } catch {
+  } catch (error) {
+    console.warn("fideslayer: could not read the Auth0 session key", error);
     return true;
   }
 }
