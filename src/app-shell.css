@@ -30,16 +30,16 @@ main {
   gap: var(--fl-layout-space-2);
 }
 
-/* fideslayer/assets: the Small mark, in the text color. The regular mark's thin stroke fades at this size. */
+/* fideslayer/assets: the Small mark, 24 px as in the Figma Masthead, in the text color. */
 .brand-icon {
   background-color: currentColor;
   display: block;
-  height: var(--fl-component-control-icon-sm);
+  height: var(--fl-component-control-icon-xl);
   -webkit-mask: url("../assets/logos/fideslayer-mark-small-currentcolor.svg")
     center / contain no-repeat;
   mask: url("../assets/logos/fideslayer-mark-small-currentcolor.svg") center /
     contain no-repeat;
-  width: var(--fl-component-control-icon-sm);
+  width: var(--fl-component-control-icon-xl);
 }
 
 @media (max-width: 47.5rem) {
