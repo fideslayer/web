@@ -88,10 +88,13 @@ test.each(
       frozen = false;
       render();
     }
-    await vi.waitFor(() =>
-      expect(receipts.mock.calls.map(([event]) => event)).toContain(
-        commit ? "dom_received" : "receipt_missing",
-      ),
+    await vi.waitFor(
+      () =>
+        expect(receipts.mock.calls.map(([event]) => event)).toContain(
+          commit ? "dom_received" : "receipt_missing",
+        ),
+      // The 300 ms receipt timer can start late while the hook's other steps load the host.
+      { timeout: 5000 },
     );
     expect(
       receipts.mock.calls.filter(([event]) => event === "dom_received"),
