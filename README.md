@@ -58,7 +58,7 @@ Build or serve the web app with these public variables (the existing `VITE_` nam
 
 - `VITE_AUTH0_DOMAIN=fideslayer.us.auth0.com` (production; local dev uses `fideslayer-dev.us.auth0.com`)
 - `VITE_AUTH0_CLIENT_ID=<Auth0 SPA application client ID>`
-- `VITE_AUTH0_AUDIENCE=https://registry.fideslayer.com` (production; local dev uses `https://registry.dev.fideslayer.com`; the canonical FidesLayer Registry API Auth0 audience)
+- `VITE_AUTH0_AUDIENCE=https://registry.fideslayer.com` (the production Registry API Auth0 audience; local dev uses `https://registry.dev.fideslayer.com`)
 - `VITE_AGENT_MCP_AUDIENCE=https://mcp.fideslayer.com` (or
   `http://127.0.0.1:8080/mcp` for local Compose)
 - `VITE_AGENT_RUNTIME_URL=/api/copilotkit` (or the deployed runtime URL)
@@ -136,8 +136,9 @@ The Auth0 tenant must use New Universal Login with Identifier First and have a P
 - `https://<staging-web-origin>`
 - `https://<production-web-origin>`
 
-It also needs the FidesLayer Registry API resource-server audience,
-`https://registry.fideslayer.com`, which must match both
+It also needs the FidesLayer Registry API resource-server audience of that
+tenant (`https://registry.dev.fideslayer.com` in dev,
+`https://registry.fideslayer.com` in production), which must match both
 `VITE_AUTH0_AUDIENCE` and Auth Service `AUTH0_AUDIENCE`. The identifier comes
 from the `api_audience` output of the canonical OpenTofu module in
 [`fideslayer/infrastructure`](https://github.com/fideslayer/infrastructure/tree/main/infra/auth0).
