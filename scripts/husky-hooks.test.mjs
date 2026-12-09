@@ -55,11 +55,14 @@ test("pre-push validates the complete ESLint configuration", () => {
   assert.match(prePush, /pnpm lint/);
 });
 
-test("pre-push reports browser interaction coverage", () => {
-  const prePush = hook("pre-push");
+test("browser interaction coverage runs in the nightly workflow, not the hook", () => {
+  const nightly = readFileSync(
+    resolve(webRoot, ".github/workflows/nightly-checks.yml"),
+    "utf8",
+  );
 
-  assert.match(prePush, /Running browser interaction coverage/);
-  assert.match(prePush, /pnpm test:browser:coverage/);
+  assert.match(nightly, /pnpm test:browser:coverage/);
+  assert.doesNotMatch(hook("pre-push"), /test:browser:coverage/);
 });
 
 test("pre-push rejects modified and untracked route and component screenshots", () => {
@@ -83,7 +86,7 @@ test("screenshot guard executes against modified, staged, and untracked PNGs", (
     execFileSync("git", args, { cwd: directory, env: environment });
   const guard = hook("pre-push")
     .split("dirty_screenshots=")[1]
-    .split("printf '%s\\n' 'Running Vitest suite")[0];
+    .split("# Gzip budgets")[0];
   try {
     git("init", "--quiet");
     assert.equal(
@@ -188,4 +191,12 @@ test("concurrent pinned containers install under one lock", () => {
 
   assert.match(wrapper, /flock 9/);
   assert.match(wrapper, /flock -u 9/);
+});
+
+test("pre-push lints changed CSS with stylelint and no longer runs lint-staged", () => {
+  const prePush = hook("pre-push");
+
+  assert.match(prePush, /start_check stylelint stylelint_changed/);
+  assert.match(prePush, /xargs pnpm exec stylelint/);
+  assert.doesNotMatch(prePush, /exec lint-staged/);
 });

@@ -77,25 +77,19 @@ check_format() {
     printf '%s\n' "$format_files" | xargs pnpm exec prettier --check
   fi
 }
+# ESLint and Prettier run in lint_changed and check_format; this is the CSS part of the old lint-staged check.
+stylelint_changed() {
+  changed_css=$(git diff --name-only --diff-filter=ACMR "$base"...HEAD -- "*.css") || return
+  if [ -n "$changed_css" ]; then
+    printf "%s\n" "$changed_css" | xargs pnpm exec stylelint
+  fi
+}
 lint_changed() {
   changed_js=$(git diff --name-only --diff-filter=ACMR "$base"...HEAD -- '*.js' '*.jsx' '*.mjs' '*.ts' '*.tsx') || return
   if [ -n "$changed_js" ]; then
     printf '%s\n' "$changed_js" | xargs pnpm exec eslint --cache --cache-location node_modules/.cache/eslint/
   fi
 }
-# Vitest runs the related tests of the diff. A full run covers every test.
-# A hook or tooling change also runs the tests that exercise that tooling.
-run_vitest() {
-  if [ "$PRE_PUSH_FULL" = 1 ]; then
-    pnpm test
-  else
-    VITE_DEV_AUTH_BYPASS=true pnpm exec vitest run --changed="$base" --passWithNoTests || return
-    if [ -n "$PRE_PUSH_TEST_FILES" ]; then
-      VITE_DEV_AUTH_BYPASS=true pnpm exec vitest run $PRE_PUSH_TEST_FILES
-    fi
-  fi
-}
-
 printf '%s\n' 'Running accessibility lint...'
 start_check lint-a11y pnpm lint:a11y --cache --cache-location node_modules/.cache/eslint-a11y/
 printf '%s\n' 'Running complete ESLint validation...'
@@ -114,29 +108,10 @@ printf '%s\n' 'Running i18n catalog validation...'
 start_check i18n pnpm validate:i18n
 # Checks that may read tsconfig.json or next-env.d.ts, which next build rewrites. Waited on below.
 config_readers=$check_pids
-# Everything below runs at once: the read-only checks, lint-staged, the production
-# build, browser coverage and both screenshot chains. Each writes only its own output
-# (own dist dir, own screenshot folders, own containers and servers). finish_checks joins them.
-start_check component-policy pnpm screenshots:components:coverage
-start_check lint-staged pnpm exec lint-staged --diff="$base...HEAD"
-printf '%s\n' 'Running browser interaction coverage...'
-if [ "$PRE_PUSH_FULL" = 1 ]; then
-  start_check browser-coverage pnpm test:browser:coverage
-else
-  start_check browser-coverage pnpm test:browser:coverage --changed="$base" --passWithNoTests
-fi
-printf '%s\n' 'Running WCAG browser audit and route screenshots...'
-if [ -n "$SCREENSHOT_ROUTE_OUTPUTS" ]; then
-  start_check wcag-audit pnpm audit:wcag --capture
-else
-  printf '%s\n' 'No route changed: WCAG audit and route screenshots skipped.'
-fi
-printf '%s\n' 'Generating component screenshots in an isolated temporary output...'
-if [ -n "$SCREENSHOT_STORY_IMPORT_PATHS" ]; then
-  start_check component-screenshots node scripts/component-screenshots.mjs --validate
-else
-  printf '%s\n' 'No story changed: component capture skipped.'
-fi
+# The hook runs only build, typecheck and static checks. Tests, browser coverage, the WCAG audit
+# and screenshots run nightly on the nixos runner (.github/workflows/nightly-checks.yml).
+# The checks below run at once and finish_checks joins them.
+start_check stylelint stylelint_changed
 if [ "$PRE_PUSH_BUILD" = 1 ]; then
   # next build rewrites tsconfig.json and next-env.d.ts under its own distDir, so it
   # starts only after the checks that read those files have exited.
@@ -145,24 +120,17 @@ if [ "$PRE_PUSH_BUILD" = 1 ]; then
 fi
 finish_checks
 
+# Next rewrites these generated files on every build; the pushed commit keeps the committed copies.
+if [ -z "$generated_dirty" ]; then
+  git checkout -q -- next-env.d.ts tsconfig.json
+fi
+
 printf '%s\n' 'Checking generated screenshots are committed...'
 dirty_screenshots=$(git status --porcelain --untracked-files=all -- ':(glob)src/**/screenshots/*.png' ':(glob)app/**/screenshots/*.png')
 if [ -n "$dirty_screenshots" ]; then
   printf '%s\n' 'Generated screenshot files changed or are untracked. Stage and commit them before pushing:' >&2
   printf '%s\n' "$dirty_screenshots" >&2
   exit 1
-fi
-
-# Vitest runs alone: its timing tests fail when they compete for CPU.
-printf '%s\n' 'Running Vitest suite...'
-step vitest run_vitest
-
-printf '%s\n' 'Running Next.js compatibility foundation test...'
-step next-foundation pnpm test:next-foundation
-
-# Next rewrites these generated files on every build; the pushed commit keeps the committed copies.
-if [ -z "$generated_dirty" ]; then
-  git checkout -q -- next-env.d.ts tsconfig.json
 fi
 
 # Gzip budgets (first-load JS, CSS, routes) of the production build above. Runs only with PRE_PUSH_BUILD=1.
