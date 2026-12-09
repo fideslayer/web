@@ -55,11 +55,14 @@ test("pre-push validates the complete ESLint configuration", () => {
   assert.match(prePush, /pnpm lint/);
 });
 
-test("pre-push reports browser interaction coverage", () => {
-  const prePush = hook("pre-push");
+test("browser interaction coverage runs in the nightly workflow, not the hook", () => {
+  const nightly = readFileSync(
+    resolve(webRoot, ".github/workflows/nightly-checks.yml"),
+    "utf8",
+  );
 
-  assert.match(prePush, /Running browser interaction coverage/);
-  assert.match(prePush, /pnpm test:browser:coverage/);
+  assert.match(nightly, /pnpm test:browser:coverage/);
+  assert.doesNotMatch(hook("pre-push"), /test:browser:coverage/);
 });
 
 test("pre-push rejects modified and untracked route and component screenshots", () => {
@@ -83,7 +86,7 @@ test("screenshot guard executes against modified, staged, and untracked PNGs", (
     execFileSync("git", args, { cwd: directory, env: environment });
   const guard = hook("pre-push")
     .split("dirty_screenshots=")[1]
-    .split("printf '%s\\n' 'Running Vitest suite")[0];
+    .split("# Gzip budgets")[0];
   try {
     git("init", "--quiet");
     assert.equal(
