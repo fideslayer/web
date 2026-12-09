@@ -86,7 +86,9 @@ step() {
   shift
   step_started=$(date +%s)
   printf '%s' "$step_started" >"$running_dir/$name"
-  if "$@"; then status=0; else status=$?; fi
+  # Run in the background and wait: a shell runs the TERM trap only while it waits.
+  "$@" &
+  if wait $!; then status=0; else status=$?; fi
   rm -f "$running_dir/$name"
   seconds=$(( $(date +%s) - step_started ))
   printf '%s %s\n' "$seconds" "$name" >>"$timing_log"

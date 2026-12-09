@@ -77,16 +77,14 @@ function readRunning(directory) {
   }));
 }
 
+// Lines of output, or null when docker fails or times out: a failed sample is not an idle one.
 function docker(args) {
   try {
-    return execFileSync("docker", args, {
-      encoding: "utf8",
-      timeout: 20000,
-    })
+    return execFileSync("docker", args, { encoding: "utf8", timeout: 20000 })
       .split("\n")
       .filter(Boolean);
   } catch {
-    return [];
+    return null;
   }
 }
 
@@ -95,11 +93,25 @@ function main() {
   const budget = Number(
     process.env.PRE_PUSH_BUDGET_SECONDS ?? defaultBudgetSeconds,
   );
+  if (!Number.isFinite(budget) || budget <= 0) {
+    console.error(
+      "pre-push watchdog: PRE_PUSH_BUDGET_SECONDS must be a positive number",
+    );
+    return;
+  }
   const startedAt = Date.now();
-  const before = new Set(docker(["ps", "-q"]));
+  const timers = [];
+  let stopped = false;
   const stop = (text) => {
+    if (stopped) return;
+    stopped = true;
     console.error(text);
-    process.kill(Number(hookPid), "SIGTERM");
+    for (const timer of timers) clearTimeout(timer);
+    try {
+      process.kill(Number(hookPid), "SIGTERM");
+    } catch {
+      // The hook already ended.
+    }
   };
   const report = (atCeiling) =>
     watchdogReport({
@@ -110,34 +122,48 @@ function main() {
       cores: availableParallelism(),
       atCeiling,
     });
-  setTimeout(() => {
-    const result = report(false);
-    console.error(result.text);
-    if (result.fail) stop(result.text);
-  }, budget * 1000);
-  setTimeout(() => stop(report(true).text), budget * ceilingFactor * 1000);
-  // ponytail: one idle check over every container the hook started; per-step CPU if it misfires.
+  timers.push(
+    setTimeout(() => {
+      const result = report(false);
+      if (result.fail) stop(result.text);
+      else console.error(result.text);
+    }, budget * 1000),
+    setTimeout(() => stop(report(true).text), budget * ceilingFactor * 1000),
+  );
+  // ponytail: one idle check over the containers that mount this checkout; per-step CPU if it misfires.
   const samples = [];
-  setInterval(() => {
-    const ids = docker(["ps", "-q"]).filter((id) => !before.has(id));
-    if (ids.length === 0) return samples.splice(0);
-    const cpu = docker([
+  const sampler = setInterval(() => {
+    try {
+      process.kill(Number(hookPid), 0);
+    } catch {
+      // The hook ended: nothing left to watch.
+      clearInterval(sampler);
+      for (const timer of timers) clearTimeout(timer);
+      return;
+    }
+    const ids = docker(["ps", "-q", "--filter", `volume=${process.cwd()}`]);
+    if (ids === null) return;
+    if (ids.length === 0) {
+      samples.length = 0;
+      return;
+    }
+    const stats = docker([
       "stats",
       "--no-stream",
       "--format",
       "{{.CPUPerc}}",
       ...ids,
-    ]).reduce((sum, value) => sum + (parseFloat(value) || 0), 0);
-    samples.push(cpu);
+    ]);
+    if (stats === null) return;
+    samples.push(
+      stats.reduce((sum, value) => sum + (Number.parseFloat(value) || 0), 0),
+    );
     if (isHung(samples)) {
+      clearInterval(sampler);
+      const now = Math.floor(Date.now() / 1000);
+      const ran = Math.floor((Date.now() - startedAt) / 1000);
       stop(
-        "pre-push hung: the containers it started used no CPU for " +
-          hungSeconds +
-          "s; still runs: " +
-          runningTable(readRunning(directory), Math.floor(Date.now() / 1000)) +
-          " (after " +
-          Math.floor((Date.now() - startedAt) / 1000) +
-          "s)",
+        `pre-push hung: the containers of this checkout used no CPU for ${hungSeconds}s (run time ${ran}s); still runs: ${runningTable(readRunning(directory), now)}`,
       );
     }
   }, sampleSeconds * 1000);
