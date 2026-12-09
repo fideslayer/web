@@ -4,16 +4,14 @@
 // named after a step and holds the epoch second the step began.
 //   - At the budget: names the running steps and stops the hook, unless the host is loaded.
 //   - At the hard ceiling (3x budget): stops the hook even on a loaded host.
-//   - A container the hook started that uses no CPU for 5 minutes: stops the hook as hung.
-import { execFileSync } from "node:child_process";
-import { readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync, realpathSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { availableParallelism, loadavg } from "node:os";
 import { defaultBudgetSeconds } from "./pre-push-budget.mjs";
 
 export const ceilingFactor = 3;
-export const hungSeconds = 300;
-const sampleSeconds = 30;
+const aliveSeconds = 30;
 
 function runningTable(running, now) {
   return (
@@ -62,30 +60,11 @@ export function watchdogReport({
   };
 }
 
-// cpuSamples: one total CPU percent per sample of the containers the hook started, oldest
-// first. Hung means a full window of samples, all idle. No container gives no samples.
-export function isHung(cpuSamples, { sampleEvery = sampleSeconds } = {}) {
-  const needed = Math.ceil(hungSeconds / sampleEvery);
-  const window = cpuSamples.slice(-needed);
-  return window.length === needed && window.every((cpu) => cpu < 1);
-}
-
 function readRunning(directory) {
   return readdirSync(directory).map((name) => ({
     name,
     started: Number(readFileSync(join(directory, name), "utf8")),
   }));
-}
-
-// Lines of output, or null when docker fails or times out: a failed sample is not an idle one.
-function docker(args) {
-  try {
-    return execFileSync("docker", args, { encoding: "utf8", timeout: 20000 })
-      .split("\n")
-      .filter(Boolean);
-  } catch {
-    return null;
-  }
 }
 
 function main() {
@@ -99,7 +78,6 @@ function main() {
     );
     return;
   }
-  const startedAt = Date.now();
   const timers = [];
   let stopped = false;
   const stop = (text) => {
@@ -130,43 +108,15 @@ function main() {
     }, budget * 1000),
     setTimeout(() => stop(report(true).text), budget * ceilingFactor * 1000),
   );
-  // ponytail: one idle check over the containers that mount this checkout; per-step CPU if it misfires.
-  const samples = [];
-  const sampler = setInterval(() => {
+  // The hook ended: nothing left to watch.
+  const alive = setInterval(() => {
     try {
       process.kill(Number(hookPid), 0);
     } catch {
-      // The hook ended: nothing left to watch.
-      clearInterval(sampler);
+      clearInterval(alive);
       for (const timer of timers) clearTimeout(timer);
-      return;
     }
-    const ids = docker(["ps", "-q", "--filter", `volume=${process.cwd()}`]);
-    if (ids === null) return;
-    if (ids.length === 0) {
-      samples.length = 0;
-      return;
-    }
-    const stats = docker([
-      "stats",
-      "--no-stream",
-      "--format",
-      "{{.CPUPerc}}",
-      ...ids,
-    ]);
-    if (stats === null) return;
-    samples.push(
-      stats.reduce((sum, value) => sum + (Number.parseFloat(value) || 0), 0),
-    );
-    if (isHung(samples)) {
-      clearInterval(sampler);
-      const now = Math.floor(Date.now() / 1000);
-      const ran = Math.floor((Date.now() - startedAt) / 1000);
-      stop(
-        `pre-push hung: the containers of this checkout used no CPU for ${hungSeconds}s (run time ${ran}s); still runs: ${runningTable(readRunning(directory), now)}`,
-      );
-    }
-  }, sampleSeconds * 1000);
+  }, aliveSeconds * 1000);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) main();
+if (realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) main();
