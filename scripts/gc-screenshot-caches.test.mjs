@@ -9,9 +9,10 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { afterEach, beforeEach, test } from "vitest";
 
-const script = new URL("./gc-screenshot-caches.sh", import.meta.url).pathname;
+const script = fileURLToPath(new URL("./gc-screenshot-caches.sh", import.meta.url));
 const hasFlock = (() => {
   try {
     execFileSync("flock", ["--version"], { stdio: "ignore" });

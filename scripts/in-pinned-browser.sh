@@ -49,13 +49,15 @@ root=$(cd "$(dirname "$0")/.." && pwd)
 cache_base="${XDG_CACHE_HOME:-$HOME/.cache}/fideslayer-web"
 cache="$cache_base/screenshots-$(printf '%s' "$root" | cksum | cut -d' ' -f1)"
 # node_modules stay per checkout. The pnpm store is shared, because pnpm stores are safe for concurrent use.
-mkdir -p "$cache/node_modules" "$cache/design-system-node_modules" "$cache_base/pnpm-store"
+mkdir -p "$cache"
 # Hold a shared lock for the whole run, so cleanup in other checkouts skips this cache.
 # The lock file descriptor is inherited by the exec'd docker process.
 if command -v flock >/dev/null 2>&1; then
   exec 9>"$cache/.lock"
   flock -s 9
 fi
+# Create the dirs after the lock: cleanup may have removed this cache while the lock was awaited.
+mkdir -p "$cache/node_modules" "$cache/design-system-node_modules" "$cache_base/pnpm-store"
 printf '%s\n' "$root" > "$cache/.root"
 # Every checkout makes its own cache, so remove caches of deleted checkouts.
 sh "$root/scripts/gc-screenshot-caches.sh" "$cache_base" "$cache"
