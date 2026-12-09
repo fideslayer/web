@@ -179,6 +179,8 @@ test("pre-push builds with its own tsconfig and restores it after the run", () =
     prePush,
     /git checkout -q -- next-env\.d\.ts tsconfig\.json tsconfig\.next\.json/,
   );
+  // The restore runs in the exit trap, so a failed or killed run restores too.
+  assert.match(prePush, /trap '.*restore_generated.*' EXIT/);
 });
 
 test("the pinned browser container receives the pre-push screenshot filters", () => {
