@@ -6,7 +6,7 @@ import { ErrorBoundary } from "../app/error-boundary";
 import { queryClient } from "../app/queryClient";
 import { store } from "../app/store";
 import { I18nProvider } from "../i18n";
-import { initializeBrowserTelemetry } from "../observability";
+import { initializeBrowserTelemetry, whenPageIsIdle } from "../observability";
 import { initializeProductAnalytics } from "../product-analytics";
 import { initializeThemeMode } from "../theme";
 
@@ -18,7 +18,10 @@ const LazyFidesThemeProvider = lazy(async () => {
 export function ClientProviders({ children }: { children: ReactNode }) {
   useEffect(() => {
     initializeBrowserTelemetry();
-    initializeProductAnalytics();
+    // Wrapped: requestIdleCallback would pass a deadline object as the config argument.
+    whenPageIsIdle(() => {
+      initializeProductAnalytics();
+    });
     initializeThemeMode();
   }, []);
 
