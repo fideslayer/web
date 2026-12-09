@@ -77,6 +77,13 @@ check_format() {
     printf '%s\n' "$format_files" | xargs pnpm exec prettier --check
   fi
 }
+# ESLint and Prettier run in lint_changed and check_format; this is the CSS part of the old lint-staged check.
+stylelint_changed() {
+  changed_css=$(git diff --name-only --diff-filter=ACMR "$base"...HEAD -- "*.css") || return
+  if [ -n "$changed_css" ]; then
+    printf "%s\n" "$changed_css" | xargs pnpm exec stylelint
+  fi
+}
 lint_changed() {
   changed_js=$(git diff --name-only --diff-filter=ACMR "$base"...HEAD -- '*.js' '*.jsx' '*.mjs' '*.ts' '*.tsx') || return
   if [ -n "$changed_js" ]; then
@@ -114,11 +121,11 @@ printf '%s\n' 'Running i18n catalog validation...'
 start_check i18n pnpm validate:i18n
 # Checks that may read tsconfig.json or next-env.d.ts, which next build rewrites. Waited on below.
 config_readers=$check_pids
-# Everything below runs at once: the read-only checks, lint-staged, the production
+# Everything below runs at once: the read-only checks, changed-CSS stylelint, the production
 # build, browser coverage and both screenshot chains. Each writes only its own output
 # (own dist dir, own screenshot folders, own containers and servers). finish_checks joins them.
 start_check component-policy pnpm screenshots:components:coverage
-start_check lint-staged pnpm exec lint-staged --diff="$base...HEAD"
+start_check stylelint stylelint_changed
 printf '%s\n' 'Running browser interaction coverage...'
 if [ "$PRE_PUSH_FULL" = 1 ]; then
   start_check browser-coverage pnpm test:browser:coverage
