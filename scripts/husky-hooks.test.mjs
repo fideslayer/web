@@ -29,6 +29,7 @@ test("pre-commit gives staged source files fast local lint feedback", () => {
   assert.deepEqual(knip.entry, [
     "lint-staged.pre-commit.config.mjs",
     "scripts/pre-push-budget.mjs",
+    "scripts/pre-push-watchdog.mjs",
     "scripts/pre-push-scope.mjs",
     "src/agent/thread-reload-fixture.tsx",
   ]);
@@ -169,6 +170,29 @@ test("pre-push runs the budget guard last with the wall-clock elapsed time", () 
       .endsWith('node scripts/pre-push-budget.mjs "$timing_log" "$elapsed"'),
     "budget guard must be the last command",
   );
+});
+
+test("pre-push builds with its own tsconfig and restores it after the run", () => {
+  const prePush = hook("pre-push");
+
+  assert.match(prePush, /export NEXT_TSCONFIG_PATH=tsconfig\.next\.json/);
+  assert.match(
+    prePush,
+    /git checkout -q -- next-env\.d\.ts tsconfig\.json tsconfig\.next\.json/,
+  );
+  // The restore runs in the exit trap, so a failed or killed run restores too.
+  assert.match(prePush, /trap '.*restore_generated.*' EXIT/);
+});
+
+test("pre-push starts the budget watchdog and marks every running step", () => {
+  const prePush = hook("pre-push");
+
+  assert.match(
+    prePush,
+    /node scripts\/pre-push-watchdog\.mjs "\$running_dir" "\$\$" &/,
+  );
+  assert.match(prePush, /trap 'exit 143' TERM/);
+  assert.equal((prePush.match(/>"\$running_dir\/\$name"/g) ?? []).length, 2);
 });
 
 test("the pinned browser container receives the pre-push screenshot filters", () => {
