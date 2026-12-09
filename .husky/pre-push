@@ -37,7 +37,17 @@ restore_generated() {
     git checkout -q -- next-env.d.ts tsconfig.json tsconfig.next.json
   fi
 }
-trap 'status=$?; if [ "$status" -ne 0 ]; then sort -rn "$timing_log" >&2; fi; restore_generated; rm -rf "$check_logs" "$timing_log"' EXIT
+# Marks each running step (name -> start second) so the watchdog can name the slow ones.
+running_dir=$(mktemp -d)
+# Stops a process and everything it started.
+kill_tree() {
+  for child in $(pgrep -P "$1" 2>/dev/null); do kill_tree "$child"; done
+  kill "$1" 2>/dev/null || true
+}
+# The watchdog sends TERM at the budget; the exit trap then stops every running step.
+trap 'exit 143' TERM
+trap 'status=$?; trap - TERM; if [ "$status" -ne 0 ]; then sort -rn "$timing_log" >&2; fi; restore_generated; for child in $(pgrep -P $$ 2>/dev/null); do kill_tree "$child"; done; rm -rf "$check_logs" "$timing_log" "$running_dir"' EXIT
+node scripts/pre-push-watchdog.mjs "$running_dir" "$$" &
 check_pids=""
 check_names=""
 start_check() {
@@ -45,7 +55,9 @@ start_check() {
   shift
   (
     started=$(date +%s)
+    printf '%s' "$started" >"$running_dir/$name"
     if "$@" >"$check_logs/$name.log" 2>&1; then status=0; else status=$?; fi
+    rm -f "$running_dir/$name"
     echo "$status" >"$check_logs/$name.status"
     printf '%s %s\n' "$(( $(date +%s) - started ))" "$name" >>"$timing_log"
   ) &
@@ -73,7 +85,9 @@ step() {
   name=$1
   shift
   step_started=$(date +%s)
+  printf '%s' "$step_started" >"$running_dir/$name"
   if "$@"; then status=0; else status=$?; fi
+  rm -f "$running_dir/$name"
   seconds=$(( $(date +%s) - step_started ))
   printf '%s %s\n' "$seconds" "$name" >>"$timing_log"
   printf '%s\n' "$name took ${seconds}s"
