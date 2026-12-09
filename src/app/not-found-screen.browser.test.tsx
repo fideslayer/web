@@ -16,14 +16,20 @@ afterEach(() => {
   root = undefined;
 });
 
-test("explains the unknown route and links back to the workspace home", async () => {
+test("shows the 404, explains the unknown route and links to systems and runs", async () => {
   renderNotFoundScreen();
 
   const heading = page.getByRole("heading", { name: "Page not found" });
   await expect.element(heading).toBeInTheDocument();
 
-  const homeLink = page.getByRole("link", { name: "Back to home" });
-  await expect.element(homeLink).toHaveAttribute("href", "/");
+  await expect.element(page.getByText("404")).toBeVisible();
+
+  const systemsLink = page.getByRole("link", { name: "Your systems" });
+  await expect.element(systemsLink).toHaveAttribute("href", "/");
+
+  const runsLink = page.getByRole("link", { name: "All runs" });
+  await expect.element(runsLink).toBeInTheDocument();
+  await expect.element(runsLink).toHaveAttribute("href", "/");
 });
 
 function renderNotFoundScreen() {
