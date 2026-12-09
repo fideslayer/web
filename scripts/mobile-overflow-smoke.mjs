@@ -351,24 +351,22 @@ try {
         : path === "/api/v1/flows"
           ? [flow, historyFlow]
           : path === "/api/v1/reports"
-            ? []
-            : path === "/api/v1/workspaces/development/reports"
-              ? [workspaceReport]
-              : path === "/api/v1/workspaces/development/reports/report-long"
-                ? workspaceReport
-                : path === "/api/v1/reports/report-long/versions"
-                  ? []
-                  : path === "/api/v1/token-attribute-profile"
-                    ? tokenAttributeProfile
-                    : path === "/api/v1/runs"
-                      ? [run, ...historyRuns]
-                      : path === "/api/v1/validations"
-                        ? []
-                        : path === "/api/v1/settings/environments"
-                          ? { environments: flow.environments }
-                          : path === `/api/v1/runs/${run.id}/evidence`
-                            ? evidence
-                            : {};
+            ? [workspaceReport]
+            : path === "/api/v1/workspaces/development/reports/report-long"
+              ? workspaceReport
+              : path === "/api/v1/reports/report-long/versions"
+                ? []
+                : path === "/api/v1/token-attribute-profile"
+                  ? tokenAttributeProfile
+                  : path === "/api/v1/runs"
+                    ? [run, ...historyRuns]
+                    : path === "/api/v1/validations"
+                      ? []
+                      : path === "/api/v1/settings/environments"
+                        ? { environments: flow.environments }
+                        : path === `/api/v1/runs/${run.id}/evidence`
+                          ? evidence
+                          : {};
     await route.fulfill({
       status: 200,
       contentType: "application/json",
