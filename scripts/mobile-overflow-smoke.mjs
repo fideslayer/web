@@ -352,7 +352,7 @@ try {
           ? [flow, historyFlow]
           : path === "/api/v1/reports"
             ? [workspaceReport]
-            : path === "/api/v1/workspaces/development/reports/report-long"
+            : path === "/api/v1/reports/report-long"
               ? workspaceReport
               : path === "/api/v1/reports/report-long/versions"
                 ? []
