@@ -55,3 +55,12 @@ test("a failed build still closes the mock servers", () => {
     /try \{\s*\/\/ Inside the try[^\n]*\n\s*server = startNext\(/,
   );
 });
+
+test("the pinned browser container receives the timeout setting", () => {
+  const wrapper = readFileSync(
+    join(root, "scripts/in-pinned-browser.sh"),
+    "utf8",
+  );
+
+  assert.match(wrapper, /-e ROUTE_SCREENSHOTS_TIMEOUT_SECONDS /);
+});
