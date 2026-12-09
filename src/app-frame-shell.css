@@ -10,7 +10,7 @@
   display: grid;
 }
 
-.fl-hide-card .auth-screen {
+.fl-hide-card .auth-screen-server {
   display: none;
 }
 

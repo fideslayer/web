@@ -7,8 +7,12 @@ export const SESSION_HINT_SCRIPT = `(function () {
     for (var i = 0; i < k.length; i++) if (k[i].indexOf("@@auth0spajs@@::") === 0) h = true;
     var l = localStorage.getItem("fideslayer:web:language") || navigator.language || "en";
     if (!/^en/i.test(l)) h = true;
-    if (h) document.documentElement.classList.add("fl-hide-card");
+    if (h) {
+      document.documentElement.classList.add("fl-hide-card");
+      console.warn("fideslayer: sign-in card hidden by session hint");
+    }
   } catch (e) {
     document.documentElement.classList.add("fl-hide-card");
+    console.warn("fideslayer: session hint failed, sign-in card hidden", e);
   }
 })();`;

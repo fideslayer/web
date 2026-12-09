@@ -32,6 +32,7 @@ export function AppFrameShell() {
         </span>
       </nav>
       <AuthScreenFrame
+        className="auth-screen-server"
         eyebrow={TRANSLATIONS.en["wf.auth.secureAccess"]}
         title={TRANSLATIONS.en["app.auth.signIn.title"]}
         detail={TRANSLATIONS.en["app.auth.signIn.detail"]}

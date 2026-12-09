@@ -4,17 +4,22 @@ import { useTranslation } from "../i18n";
 // Hook-free markup, so the server HTML can render it without an I18nProvider.
 export function AuthScreenFrame({
   children,
+  className,
   detail,
   eyebrow,
   title,
 }: {
   children?: ReactNode;
+  className?: string;
   detail: string;
   eyebrow: string;
   title: string;
 }) {
   return (
-    <main className="auth-screen" aria-labelledby="auth-screen-title">
+    <main
+      className={className ? `auth-screen ${className}` : "auth-screen"}
+      aria-labelledby="auth-screen-title"
+    >
       <section className="auth-card">
         <p className="eyebrow">{eyebrow}</p>
         <h1 id="auth-screen-title">{title}</h1>

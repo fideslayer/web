@@ -8,7 +8,7 @@ describe("AppFrameShell server markup", () => {
   const html = renderToStaticMarkup(createElement(AppFrameShell));
 
   it("renders the English sign-in card in the server HTML", () => {
-    expect(html).toContain('class="auth-screen"');
+    expect(html).toContain('class="auth-screen auth-screen-server"');
     expect(html).toContain("Sign in to FidesLayer");
     expect(html).toContain(TRANSLATIONS.en["app.auth.signIn.detail"]);
   });
