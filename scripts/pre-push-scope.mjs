@@ -11,7 +11,8 @@ import { routes } from "./route-screenshot-manifest.mjs";
 const webRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 // Full set: these files can change the result of every check.
-// Submodules (design-system, assets) are shared code and tooling.
+// design-system holds tokens and styles that every page uses. A moved assets pointer is
+// expanded to the files it changed (see assetPointerFiles); only an unexpanded pointer is full.
 const fullRunPatterns = [
   /^package\.json$/,
   /^pnpm-lock\.yaml$/,
@@ -19,7 +20,8 @@ const fullRunPatterns = [
   /^eslint[^/]*\.(js|mjs|cjs)$/,
   /^vitest[^/]*\.ts$/,
   /^playwright[^/]*\.(ts|js|mjs|cjs)$/,
-  /^(design-system|assets)(\/|$)/,
+  /^design-system(\/|$)/,
+  /^assets$/,
 ];
 
 // The production build and the screenshot route set; not lint or unit tests.
@@ -178,6 +180,9 @@ export function scopeFor({
   });
   const storyHits = storyFiles.filter((story) => touches(closureOf(story)));
 
+  const assetsHit =
+    changed.some((file) => file.startsWith("assets/")) &&
+    (routeHits.length > 0 || storyHits.length > 0);
   const nextConfig = changed.some((file) => nextConfigPattern.test(file));
   // The preview imports shared styles and providers that every story renders with.
   const previewClosure = isFile(".storybook/preview.ts")
@@ -199,7 +204,7 @@ export function scopeFor({
   }
   return {
     full: false,
-    build: needsBuild(changed),
+    build: needsBuild(changed) || assetsHit,
     allRoutes: false,
     allStories: storybook,
     testFiles: tooling ? [...toolingTestFiles] : [],
@@ -212,6 +217,40 @@ function gitLines(args) {
   return execFileSync("git", args, { cwd: webRoot, encoding: "utf8" })
     .split("\n")
     .filter(Boolean);
+}
+
+// The files an assets pointer bump adds or edits, as "assets/<file>" paths. An asset that
+// was deleted or renamed can leave a broken import that no closure shows, so the bump
+// stays as the bare "assets" pointer and runs the full set, as does a failed lookup.
+export function assetPointerFiles(statusLines) {
+  const files = [];
+  for (const line of statusLines) {
+    const [status, file] = line.split("\t");
+    if (!/^[AM]$/.test(status) || !file) return null;
+    files.push(`assets/${file}`);
+  }
+  return files;
+}
+
+function expandAssetPointer(changed, base) {
+  if (!changed.includes("assets")) return changed;
+  try {
+    const sha = (rev) =>
+      gitLines(["ls-tree", rev, "assets"])[0].split(/\s+/)[2];
+    const status = execFileSync(
+      "git",
+      ["-C", "assets", "diff", "--name-status", sha(base), sha("HEAD")],
+      { cwd: webRoot, encoding: "utf8" },
+    )
+      .split("\n")
+      .filter(Boolean);
+    const files = assetPointerFiles(status);
+    return files
+      ? [...changed.filter((file) => file !== "assets"), ...files]
+      : changed;
+  } catch {
+    return changed;
+  }
 }
 
 export function shellAssignments(scope) {
@@ -234,7 +273,10 @@ function main() {
     process.exitCode = 2;
     return;
   }
-  const changed = gitLines(["diff", "--name-only", `${base}...HEAD`]);
+  const changed = expandAssetPointer(
+    gitLines(["diff", "--name-only", `${base}...HEAD`]),
+    base,
+  );
   const isFile = (path) => {
     const full = join(webRoot, path);
     return existsSync(full) && statSync(full).isFile();

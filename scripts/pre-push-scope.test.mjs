@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  assetPointerFiles,
   legacyAliases,
   isFullRun,
   makeClosure,
@@ -119,7 +120,7 @@ test("dependencies, type and lint config, test config and submodules run the ful
     "vitest.browser.config.ts",
     "playwright.config.ts",
     "design-system/src/index.ts",
-    "assets/logo.svg",
+    "assets",
   ]) {
     assert.equal(isFullRun([file]), true, file);
     const result = scope([file]);
@@ -129,6 +130,43 @@ test("dependencies, type and lint config, test config and submodules run the ful
     assert.deepEqual(result.routeOutputs, routeOutputs, file);
     assert.deepEqual(result.storyFiles, storyFiles, file);
   }
+});
+
+test("assets files that no route or story imports select no screenshots and no build", () => {
+  const result = scope(["assets/icons/unused.svg"]);
+  assert.equal(result.full, false);
+  assert.equal(result.build, false);
+  assert.deepEqual(result.routeOutputs, []);
+  assert.deepEqual(result.storyFiles, []);
+});
+
+test("an assets file that a story imports selects that story and the build", () => {
+  const withAsset = {
+    ...files,
+    "assets/logos/mark.svg": "",
+    "src/components/Dash/Dash.tsx": 'import "../../../assets/logos/mark.svg";',
+  };
+  const exists = (path) => path in withAsset;
+  const result = scopeFor({
+    changed: ["assets/logos/mark.svg"],
+    routeOutputs,
+    storyFiles,
+    closureOf: makeClosure((file) => withAsset[file], exists),
+    isFile: exists,
+  });
+  assert.equal(result.full, false);
+  assert.equal(result.build, true);
+  assert.deepEqual(result.routeOutputs, ["app/dash/screenshots/default.png"]);
+  assert.deepEqual(result.storyFiles, ["src/components/Dash/Dash.stories.tsx"]);
+});
+
+test("assetPointerFiles lists added and edited files and rejects deletes and renames", () => {
+  assert.deepEqual(assetPointerFiles(["A\ta.svg", "M\tdir/b.svg"]), [
+    "assets/a.svg",
+    "assets/dir/b.svg",
+  ]);
+  assert.equal(assetPointerFiles(["D\ta.svg"]), null);
+  assert.equal(assetPointerFiles(["R100\ta.svg\tb.svg"]), null);
 });
 
 test("the hook and its scripts run their own tests plus one representative route and story", () => {
