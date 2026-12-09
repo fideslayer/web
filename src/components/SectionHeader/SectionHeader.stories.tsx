@@ -5,6 +5,8 @@ const meta = {
   title: "Components/SectionHeader",
   component: SectionHeader,
   parameters: { colorScheme: "light" },
+  // A section header is one thin rule and a short label, so it stays under the ink threshold.
+  tags: ["screenshot-allow-blank"],
   args: { label: "Session" },
 } satisfies Meta<typeof SectionHeader>;
 
