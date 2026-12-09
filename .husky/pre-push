@@ -10,7 +10,7 @@ export VITE_AGENT_MCP_AUDIENCE="${VITE_AGENT_MCP_AUDIENCE:-storybook-mcp-audienc
 # Every step appends "<seconds> <name>" to this log. The budget guard reads it last.
 hook_started=$(date +%s)
 # Next rewrites next-env.d.ts and tsconfig.json on builds. Only files that were clean before the run are restored.
-generated_dirty=$(git status --porcelain -- next-env.d.ts tsconfig.json)
+generated_dirty=$(git status --porcelain -- next-env.d.ts tsconfig.json tsconfig.next.json)
 timing_log=$(mktemp)
 
 # The base is the branch this change lands on. A stacked branch sets PRE_PUSH_BASE
@@ -20,6 +20,7 @@ base=${PRE_PUSH_BASE:-$(git merge-base HEAD origin/develop 2>/dev/null || printf
 # Picks the slow steps from the diff: full run for shared tooling, otherwise only
 # the routes, stories and build that the diff touches.
 eval "$(node scripts/pre-push-scope.mjs "$base")"
+export NEXT_TSCONFIG_PATH=tsconfig.next.json
 export SCREENSHOT_ROUTE_OUTPUTS SCREENSHOT_STORY_IMPORT_PATHS SCREENSHOT_STORYBOOK_NARROW
 if [ "$PRE_PUSH_FULL" = 1 ]; then
   printf '%s\n' 'Shared tooling changed: running the full check set.'
@@ -29,7 +30,14 @@ fi
 # finishes and any failure fails the hook.
 check_logs=$(mktemp -d)
 # On failure, print the step times so the slow step is visible.
-trap 'status=$?; if [ "$status" -ne 0 ]; then sort -rn "$timing_log" >&2; fi; rm -rf "$check_logs" "$timing_log"' EXIT
+# Next rewrites next-env.d.ts, tsconfig.json and tsconfig.next.json on builds; the pushed commit keeps
+# the committed copies. The exit trap restores them, so a failed or killed run leaves them clean too.
+restore_generated() {
+  if [ -z "$generated_dirty" ]; then
+    git checkout -q -- next-env.d.ts tsconfig.json tsconfig.next.json
+  fi
+}
+trap 'status=$?; if [ "$status" -ne 0 ]; then sort -rn "$timing_log" >&2; fi; restore_generated; rm -rf "$check_logs" "$timing_log"' EXIT
 check_pids=""
 check_names=""
 start_check() {
