@@ -46,6 +46,20 @@ describe("SESSION_HINT_SCRIPT", () => {
     expect(run({ language: "he" })).toHaveBeenCalledWith("fl-hide-card");
   });
 
+  it("keeps the failure for the OTel span when the hint throws", () => {
+    const add = vi.fn();
+    const win: Record<string, unknown> = {};
+    vi.spyOn(console, "warn").mockImplementation(vi.fn());
+    vi.stubGlobal("window", win);
+    vi.stubGlobal("localStorage", null);
+    vi.stubGlobal("document", { documentElement: { classList: { add } } });
+    vi.stubGlobal("location", { pathname: "/" });
+    vi.stubGlobal("navigator", { language: "en-US" });
+    new Function(SESSION_HINT_SCRIPT)();
+    expect(add).toHaveBeenCalledWith("fl-hide-card");
+    expect(win.__flHintError).toBeInstanceOf(TypeError);
+  });
+
   it("hides the card outside the / route", () => {
     expect(run({ pathname: "/auth/callback" })).toHaveBeenCalledWith(
       "fl-hide-card",

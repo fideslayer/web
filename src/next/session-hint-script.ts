@@ -13,6 +13,7 @@ export const SESSION_HINT_SCRIPT = `(function () {
     }
   } catch (e) {
     document.documentElement.classList.add("fl-hide-card");
+    window.__flHintError = e;
     console.warn("fideslayer: session hint failed, sign-in card hidden", e);
   }
 })();`;

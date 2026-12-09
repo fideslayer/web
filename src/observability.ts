@@ -1,9 +1,14 @@
+import { SpanStatusCode, trace } from "@opentelemetry/api";
 import { bestEffort } from "./agent/browser-telemetry";
 import { clientEnv as clientEnvironment, viteMode } from "./env";
 
 const endpoint = clientEnvironment.VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT;
 
-type RuntimeConfigWindow = Window & { __API_BASE_URL__?: string };
+type RuntimeConfigWindow = Window & {
+  __API_BASE_URL__?: string;
+  /** Set by the inline session hint script, which runs before this SDK starts. */
+  __flHintError?: unknown;
+};
 
 function traceEndpoint(value: string): string {
   return new URL(value, globalThis.location.origin).toString();
@@ -84,6 +89,18 @@ async function startBrowserTracing(otlpEndpoint: string): Promise<void> {
     provider.register({
       contextManager: new ZoneContextManager(),
     });
+
+    // The inline hint script runs before the SDK, so it parks its failure on window.
+    const hintWindow = globalThis as unknown as RuntimeConfigWindow;
+    if (hintWindow.__flHintError !== undefined) {
+      const span = trace
+        .getTracer("fideslayer-web")
+        .startSpan("sign-in card session hint");
+      span.recordException(hintWindow.__flHintError as Error);
+      span.setStatus({ code: SpanStatusCode.ERROR });
+      span.end();
+      delete hintWindow.__flHintError;
+    }
 
     const propagationOrigins = tracePropagationOrigins(
       globalThis.location.origin,
