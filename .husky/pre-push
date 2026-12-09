@@ -120,6 +120,11 @@ if [ "$PRE_PUSH_BUILD" = 1 ]; then
 fi
 finish_checks
 
+# Next rewrites these generated files on every build; the pushed commit keeps the committed copies.
+if [ -z "$generated_dirty" ]; then
+  git checkout -q -- next-env.d.ts tsconfig.json
+fi
+
 printf '%s\n' 'Checking generated screenshots are committed...'
 dirty_screenshots=$(git status --porcelain --untracked-files=all -- ':(glob)src/**/screenshots/*.png' ':(glob)app/**/screenshots/*.png')
 if [ -n "$dirty_screenshots" ]; then
