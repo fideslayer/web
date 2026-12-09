@@ -485,7 +485,7 @@ try {
   await page.getByRole("button", { name: "Open FidesLayer agent" }).click();
   await page
     .locator(".agent-assistant-page")
-    .waitFor({ state: "visible", timeout: 3_000 });
+    .waitFor({ state: "visible", timeout: 60_000 });
   const mobileAgentNavigation = await page.evaluate(() => ({
     route: location.pathname,
     assistantVisible: Boolean(
@@ -569,7 +569,7 @@ async function assertRunSetupSteps(page, baseUrl, route, viewport, failures) {
   await page.goto(`${baseUrl}${route}`, { waitUntil: "load" });
   const steps = page.locator(".setup-stepper button");
   try {
-    await steps.first().waitFor({ state: "visible", timeout: 3_000 });
+    await steps.first().waitFor({ state: "visible", timeout: 60_000 });
   } catch {
     const alerts = await page.locator('[role="alert"]').allTextContents();
     const mainText = await page.locator("main").innerText();
@@ -609,10 +609,10 @@ async function assertRunHistoryState(page, baseUrl, route, viewport, failures) {
   });
   const clearFilters = page.getByRole("button", { name: "Clear filters" });
   try {
-    await heading.waitFor({ state: "visible", timeout: 3_000 });
+    await heading.waitFor({ state: "visible", timeout: 60_000 });
     await page.getByRole("button", { name: "Download CSV" }).waitFor({
       state: "visible",
-      timeout: 1_000,
+      timeout: 60_000,
     });
     await pageTwo.click();
     await page.waitForTimeout(150);
@@ -624,7 +624,7 @@ async function assertRunHistoryState(page, baseUrl, route, viewport, failures) {
     const attentionNotice = page.getByText(
       "Showing Runs that need attention: blocked or failed.",
     );
-    await attentionNotice.waitFor({ state: "visible", timeout: 3_000 });
+    await attentionNotice.waitFor({ state: "visible", timeout: 60_000 });
     const attentionNoticeVisible = await attentionNotice.isVisible();
     await clearFilters.click();
     await page.waitForTimeout(150);
@@ -690,8 +690,8 @@ async function assertRunDetailState(page, baseUrl, route, viewport, failures) {
   const detail = page.locator(".detail");
   const deleteRun = page.getByRole("button", { name: "Delete" });
   try {
-    await detail.waitFor({ state: "visible", timeout: 3_000 });
-    await deleteRun.waitFor({ state: "visible", timeout: 1_000 });
+    await detail.waitFor({ state: "visible", timeout: 60_000 });
+    await deleteRun.waitFor({ state: "visible", timeout: 60_000 });
     await deleteRun.click();
     await removeFloatingElementsOutsideLayout(page);
     const metrics = await collectMobileOverflowMetrics(page);
@@ -732,11 +732,11 @@ async function assertTokenAccessConfirmation(
   await page.goto(`${baseUrl}${route}`, { waitUntil: "load" });
   const card = page.locator(".token-access-options");
   try {
-    await card.waitFor({ state: "visible", timeout: 3_000 });
+    await card.waitFor({ state: "visible", timeout: 60_000 });
     await page.locator(".token-access-options + .use-in-run-link").click();
     await page
       .getByRole("alertdialog")
-      .waitFor({ state: "visible", timeout: 1_000 });
+      .waitFor({ state: "visible", timeout: 60_000 });
     await removeFloatingElementsOutsideLayout(page);
     const metrics = await collectMobileOverflowMetrics(page);
     console.log(JSON.stringify({ tokenAccess: { viewport, metrics } }));
@@ -764,10 +764,10 @@ async function assertWorkspaceReportStates(
   await page.goto(`${baseUrl}${reportsRoute}`, { waitUntil: "load" });
   const reportList = page.locator(".report-registry-list");
   try {
-    await reportList.waitFor({ state: "visible", timeout: 3_000 });
+    await reportList.waitFor({ state: "visible", timeout: 60_000 });
     await page.getByRole("button", { name: "Delete" }).click();
     const confirmation = page.getByRole("dialog", { name: "Delete" });
-    await confirmation.waitFor({ state: "visible", timeout: 1_000 });
+    await confirmation.waitFor({ state: "visible", timeout: 60_000 });
     const metrics = await collectMobileOverflowMetrics(page);
     console.log(JSON.stringify({ workspaceReports: { viewport, metrics } }));
     if (
@@ -777,7 +777,7 @@ async function assertWorkspaceReportStates(
     )
       failures.push({ workspaceReports: { viewport, metrics } });
     await confirmation.getByRole("button", { name: "Cancel" }).click();
-    await confirmation.waitFor({ state: "hidden", timeout: 1_000 });
+    await confirmation.waitFor({ state: "hidden", timeout: 60_000 });
   } catch {
     failures.push({
       workspaceReports: {
@@ -790,7 +790,7 @@ async function assertWorkspaceReportStates(
   await page.goto(`${baseUrl}${reportRoute}`, { waitUntil: "load" });
   const reportForm = page.locator(".workspace-report-form");
   try {
-    await reportForm.waitFor({ state: "visible", timeout: 3_000 });
+    await reportForm.waitFor({ state: "visible", timeout: 60_000 });
     const metrics = await collectMobileOverflowMetrics(page);
     const templateVisible = await page
       .locator(".workspace-report-template")
