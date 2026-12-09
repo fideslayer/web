@@ -1,0 +1,105 @@
+name: Nightly checks
+
+# The pre-push hook runs only build, typecheck and static checks. The slow
+# tests run here, on the self-hosted nixos runner, once a night on develop.
+# A failure opens or updates one issue; GITHUB_TOKEN is the only credential.
+
+on:
+  schedule:
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: nightly-checks
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: ${{ matrix.name }}
+    runs-on: [self-hosted, nixos]
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: unit-tests
+            run: pnpm test && pnpm test:next-foundation
+          - name: browser-coverage
+            run: pnpm test:browser:coverage
+          - name: wcag-audit
+            run: pnpm audit:wcag --capture
+          - name: component-policy
+            run: pnpm screenshots:components:coverage
+          - name: component-screenshots
+            run: node scripts/component-screenshots.mjs --validate
+    env:
+      VITE_AUTH0_DOMAIN: storybook.example.test
+      VITE_AUTH0_CLIENT_ID: storybook-client
+      VITE_AUTH0_AUDIENCE: storybook-audience
+      VITE_AGENT_MCP_AUDIENCE: storybook-mcp-audience
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: develop
+
+      # design-system and assets are private repositories: the same read tokens as the image builds.
+      - name: Read pinned submodule revisions
+        id: pins
+        run: |
+          echo "design=$(git rev-parse HEAD:design-system)" >> "$GITHUB_OUTPUT"
+          echo "assets=$(git rev-parse HEAD:assets)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: fideslayer/design-system
+          ref: ${{ steps.pins.outputs.design }}
+          path: design-system
+          token: ${{ secrets.DESIGN_SYSTEM_READ_TOKEN }}
+          persist-credentials: false
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: fideslayer/assets
+          ref: ${{ steps.pins.outputs.assets }}
+          path: assets
+          token: ${{ secrets.ASSETS_READ_TOKEN }}
+          persist-credentials: false
+
+      - run: corepack enable && pnpm install --frozen-lockfile
+
+      - name: ${{ matrix.name }}
+        run: ${{ matrix.run }}
+
+      - name: Fail if generated screenshots differ from the commit
+        if: matrix.name == 'wcag-audit' || matrix.name == 'component-screenshots'
+        run: |
+          dirty=$(git status --porcelain --untracked-files=all -- ':(glob)src/**/screenshots/*.png' ':(glob)app/**/screenshots/*.png')
+          if [ -n "$dirty" ]; then
+            printf '%s\n' "Generated screenshots differ from develop:" "$dirty" >&2
+            exit 1
+          fi
+
+  report:
+    name: Report failures
+    needs: check
+    if: always() && needs.check.result == 'failure'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open or update the nightly failure issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Nightly checks failing on develop"
+          body="Nightly checks failed: $RUN_URL"
+          number=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body"
+          fi
