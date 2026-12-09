@@ -8,7 +8,7 @@ import {
   auth0RedirectUri,
 } from "./authConfig";
 import { AuthScreen } from "./AuthScreen";
-import { inboxProviders } from "./inbox-providers";
+import { SignInFormFields } from "./SignInFormFields";
 import { sendMagicLink } from "./magic-link";
 
 type LoginWithRedirect = (options?: RedirectLoginOptions) => Promise<void>;
@@ -76,70 +76,21 @@ export function UniversalEmailSignIn({
       title={t("app.auth.signIn.title")}
       detail={t("app.auth.signIn.detail")}
     >
-      <form
-        ref={formRef}
+      <SignInFormFields
+        t={t}
+        email={email}
+        onEmailChange={setEmail}
         onSubmit={(event) => {
           void handleSubmit(event);
         }}
-      >
-        <div className="auth-field">
-          <label htmlFor="universal-email">
-            {t("app.auth.passwordless.emailLabel")}
-          </label>
-          <input
-            id="universal-email"
-            name="email"
-            required
-            type="email"
-            autoComplete="email"
-            value={email}
-            onChange={(event) => {
-              setEmail(event.target.value);
-            }}
-            aria-describedby="universal-email-hint"
-          />
-          <p className="auth-hint" id="universal-email-hint">
-            {t("app.auth.passwordless.emailHint")}
-          </p>
-        </div>
-        <button className="auth-submit" type="submit" disabled={isSubmitting}>
-          {t("app.auth.passwordless.sendCode")}
-        </button>
-        <button
-          className="auth-submit"
-          type="button"
-          disabled={isSubmitting}
-          onClick={() => {
-            void handleMagicLink();
-          }}
-        >
-          {t("app.auth.magicLink.send")}
-        </button>
-        {status ? (
-          <p className="auth-status" role="status" aria-live="polite">
-            {status}
-          </p>
-        ) : null}
-        {linkSent ? (
-          <>
-            <p className="auth-hint">{t("app.auth.magicLink.openInbox")}</p>
-            <ul className="auth-inbox-links">
-              {inboxProviders.map((provider) => (
-                <li key={provider.name}>
-                  <a
-                    className="auth-inbox-link"
-                    href={provider.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {provider.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </>
-        ) : null}
-      </form>
+        onMagicLink={() => {
+          void handleMagicLink();
+        }}
+        isSubmitting={isSubmitting}
+        status={status}
+        linkSent={linkSent}
+        formRef={formRef}
+      />
     </AuthScreen>
   );
 }
