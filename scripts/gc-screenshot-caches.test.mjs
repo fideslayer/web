@@ -43,6 +43,15 @@ function cache(name, root, { age = false } = {}) {
     ]);
   return dir;
 }
+const lockHeld = (file) => {
+  if (!existsSync(file)) return false;
+  try {
+    execFileSync("flock", ["-n", "-x", file, "true"], { stdio: "ignore" });
+    return false;
+  } catch {
+    return true;
+  }
+};
 const gc = (current, env = process.env) =>
   execFileSync("sh", [script, tmp, current], { env: { ...env } });
 
@@ -76,7 +85,8 @@ test.skipIf(!hasFlock)(
     const locked = cache("locked", join(tmp, "gone"));
     const holder = spawn("flock", ["-s", join(locked, ".lock"), "sleep", "30"]);
     try {
-      for (let i = 0; i < 50 && !existsSync(join(locked, ".lock")); i++) {
+      // flock creates the file before it takes the lock: wait until the lock is really held.
+      for (let i = 0; i < 50 && !lockHeld(join(locked, ".lock")); i++) {
         await new Promise((r) => setTimeout(r, 100));
       }
       gc(current);
