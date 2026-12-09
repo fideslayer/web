@@ -54,12 +54,11 @@ runtime contract.
 
 ## Auth0 configuration
 
-Build or serve the web app with these public variables (the existing `VITE_` names are retained):
+Build or serve the web app with these public variables (the existing `VITE_` names are retained). Local development uses the dev tenant and dev audience from `.env.example`. Deployed builds use each environment's values; production values are shown:
 
-- `VITE_AUTH0_DOMAIN=fideslayer.us.auth0.com`
+- `VITE_AUTH0_DOMAIN=fideslayer.us.auth0.com` (production; local dev uses `fideslayer-dev.us.auth0.com`)
 - `VITE_AUTH0_CLIENT_ID=<Auth0 SPA application client ID>`
-- `VITE_AUTH0_AUDIENCE=https://registry.fideslayer.com` (the canonical FidesLayer
-  Registry API Auth0 audience)
+- `VITE_AUTH0_AUDIENCE=https://registry.fideslayer.com` (production; local dev uses `https://registry.dev.fideslayer.com`; the canonical FidesLayer Registry API Auth0 audience)
 - `VITE_AGENT_MCP_AUDIENCE=https://mcp.fideslayer.com` (or
   `http://127.0.0.1:8080/mcp` for local Compose)
 - `VITE_AGENT_RUNTIME_URL=/api/copilotkit` (or the deployed runtime URL)
@@ -67,8 +66,7 @@ Build or serve the web app with these public variables (the existing `VITE_` nam
 
 The agent availability probe uses the same CopilotKit v2 single-route contract as execution: it sends an authenticated `POST` with `{ "method": "info" }` to `VITE_AGENT_RUNTIME_URL`. Do not expose or probe a separate `/info` path when the runtime is configured for single-route envelopes.
 
-The browser requests `https://registry.fideslayer.com` access tokens from Auth0
-and sends them in the bearer authorization header on `/api/v1/*` calls. The
+The browser requests access tokens for the configured `VITE_AUTH0_AUDIENCE` (`https://registry.fideslayer.com` in production) from Auth0 and sends them in the bearer authorization header on `/api/v1/*` calls. The
 standalone Auth Service validates the token, derives the trusted subject, and
 owns or invokes the ABAC Policy Engine; Registry supplies resource/context
 attributes and enforces the decision. The audience is an OAuth resource-server
