@@ -35,6 +35,17 @@ export function AuthenticatedRoute({
   }
   return <AuthenticatedRouteWithAuth0>{children}</AuthenticatedRouteWithAuth0>;
 }
+// Same check as the session hint script: Auth0 SPA keeps its cache in localStorage.
+// On storage errors, assume a session so the loading screen stays as before.
+function hasStoredAuth0Session() {
+  try {
+    return Object.keys(localStorage).some((key) =>
+      key.startsWith("@@auth0spajs@@::"),
+    );
+  } catch {
+    return true;
+  }
+}
 function AuthenticatedRouteWithAuth0({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
   const {
@@ -103,6 +114,14 @@ function AuthenticatedRouteWithAuth0({ children }: { children: ReactNode }) {
   }, [clearSession, deleteAccount, logout]);
   if (isLoading) {
     if (isAuthCallback) return <AuthCallbackStatus />;
+    // Signed-out visitors keep the sign-in card mounted, so the server card does not swap or shift.
+    if (!hasStoredAuth0Session())
+      return (
+        <UniversalEmailSignIn
+          loginWithRedirect={loginWithRedirect}
+          returnTo={signInReturnTo}
+        />
+      );
     return <AuthLoadingScreen />;
   }
   if (error)
