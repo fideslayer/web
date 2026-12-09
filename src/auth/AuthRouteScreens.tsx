@@ -28,7 +28,7 @@ export function AuthLoadingScreen() {
           {t("app.auth.checkingSession.detail")}
         </p>
       </div>
-      <div aria-busy="true" className="swiss-auth-column" role="status">
+      <div className="swiss-auth-column" role="status">
         <div className="swiss-auth-progress-status">
           <HourglassIcon />
           <span className="swiss-auth-label">
