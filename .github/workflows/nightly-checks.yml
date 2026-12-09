@@ -87,7 +87,7 @@ jobs:
     name: Report failures
     needs: check
     if: always() && needs.check.result == 'failure'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, nixos]
     steps:
       - name: Open or update the nightly failure issue
         env:
