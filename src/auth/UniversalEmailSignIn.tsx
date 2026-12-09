@@ -1,6 +1,8 @@
 import type { FormEvent } from "react";
 import { useRef, useState } from "react";
 import type { RedirectLoginOptions } from "@auth0/auth0-react";
+import { SpanStatusCode, trace } from "@opentelemetry/api";
+import { bestEffort } from "../agent/browser-telemetry";
 import { useTranslation } from "../i18n";
 import {
   auth0AuthorizationScope,
@@ -39,6 +41,15 @@ export function UniversalEmailSignIn({
       setStatus(t("app.auth.magicLink.sent"));
       setLinkSent(true);
     } catch (error) {
+      console.error("Magic link send failed", error);
+      bestEffort(() => {
+        const span = trace
+          .getTracer("fideslayer-web")
+          .startSpan("auth.magic_link.failed");
+        span.recordException(error instanceof Error ? error : String(error));
+        span.setStatus({ code: SpanStatusCode.ERROR });
+        span.end();
+      });
       setStatus(
         error instanceof Error ? error.message : t("app.auth.error.title"),
       );
@@ -64,6 +75,15 @@ export function UniversalEmailSignIn({
         },
       });
     } catch (error) {
+      console.error("Auth0 login redirect failed", error);
+      bestEffort(() => {
+        const span = trace
+          .getTracer("fideslayer-web")
+          .startSpan("auth.login.failed");
+        span.recordException(error instanceof Error ? error : String(error));
+        span.setStatus({ code: SpanStatusCode.ERROR });
+        span.end();
+      });
       setStatus(
         error instanceof Error ? error.message : t("app.auth.error.title"),
       );

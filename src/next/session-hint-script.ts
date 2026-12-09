@@ -9,7 +9,6 @@ export const SESSION_HINT_SCRIPT = `(function () {
     if (!/^en/i.test(l)) h = true;
     if (h) {
       document.documentElement.classList.add("fl-hide-card");
-      console.warn("fideslayer: sign-in card hidden by session hint");
     }
   } catch (e) {
     document.documentElement.classList.add("fl-hide-card");
