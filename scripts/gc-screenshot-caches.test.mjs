@@ -100,3 +100,10 @@ test.skipIf(!hasFlock)("keeps an old cache when find fails", () => {
     rmSync(bin, { recursive: true, force: true });
   }
 });
+
+test("keeps a cache whose checkout parent is missing (unmounted volume)", () => {
+  const current = cache("current", null);
+  const unmounted = cache("unmounted", join(tmp, "no-such-volume", "checkout"));
+  gc(current);
+  assert.ok(existsSync(unmounted), "a root under a missing parent must keep the cache");
+});

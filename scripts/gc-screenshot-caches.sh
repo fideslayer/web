@@ -16,6 +16,10 @@ for dir in "$base"/screenshots-*; do
   if [ -f "$dir/.root" ]; then
     root=$(cat "$dir/.root" 2>/dev/null) || continue
     [ -n "$root" ] && [ ! -e "$root" ] || continue
+    # Gone only when its parent is there and readable: an unmounted volume or an
+    # unreadable path (EACCES) also fails -e, and must keep the cache.
+    parent=$(dirname "$root")
+    [ -d "$parent" ] && [ -r "$parent" ] && [ -x "$parent" ] || continue
   else
     [ "$have_flock" = 1 ] || continue
     # shortcut: directory mtimes only move when entries are added, so a long-lived cache
