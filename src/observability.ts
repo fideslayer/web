@@ -31,7 +31,7 @@ function configuredApiBaseUrl(): string {
  * Runs work after the page load event and an idle slot, so tracing code never blocks first paint.
  * @param start The work to run once the page is idle.
  */
-function whenPageIsIdle(start: () => void): void {
+export function whenPageIsIdle(start: () => void): void {
   const scheduleIdle = (): void => {
     if ("requestIdleCallback" in globalThis) requestIdleCallback(start);
     else setTimeout(start, 0);
