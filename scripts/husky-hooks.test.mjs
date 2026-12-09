@@ -171,6 +171,18 @@ test("pre-push runs the budget guard last with the wall-clock elapsed time", () 
   );
 });
 
+test("pre-push builds with its own tsconfig and restores it after the run", () => {
+  const prePush = hook("pre-push");
+
+  assert.match(prePush, /export NEXT_TSCONFIG_PATH=tsconfig\.next\.json/);
+  assert.match(
+    prePush,
+    /git checkout -q -- next-env\.d\.ts tsconfig\.json tsconfig\.next\.json/,
+  );
+  // The restore runs in the exit trap, so a failed or killed run restores too.
+  assert.match(prePush, /trap '.*restore_generated.*' EXIT/);
+});
+
 test("the pinned browser container receives the pre-push screenshot filters", () => {
   const wrapper = readFileSync(
     resolve(webRoot, "scripts/in-pinned-browser.sh"),

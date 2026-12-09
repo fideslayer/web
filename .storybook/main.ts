@@ -14,6 +14,8 @@ const config: StorybookConfig = {
   async viteFinal(config) {
     return {
       ...config,
+      // staticDirs already copies public/; Vite's own publicDir copy races it (EEXIST on mkdir).
+      publicDir: false,
       plugins: [...(config.plugins ?? []), react()],
       resolve: {
         ...config.resolve,
