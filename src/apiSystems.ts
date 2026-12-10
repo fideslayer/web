@@ -17,7 +17,18 @@ export type TokenAttributeProfile = {
   updated_at: string | null;
 };
 
+/** Reason that makes one pull request commit not applicable. */
+export type NotApplicableView = {
+  pr_number: number;
+  head_sha: string;
+  reason: string;
+};
+
 export const systemApi = {
+  getNotApplicable: (systemId: string, pr: string, sha: string) =>
+    requestApi<NotApplicableView>(
+      `/systems/${encodeURIComponent(systemId)}/pr-validations/not-applicable?pr_number=${encodeURIComponent(pr)}&sha=${encodeURIComponent(sha)}`,
+    ),
   getSystem: (systemId: string) =>
     requestApi<SystemRecord>(`/systems/${encodeURIComponent(systemId)}`),
   updateSystem: (systemId: string, name: string) =>
