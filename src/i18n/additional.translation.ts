@@ -1,5 +1,4 @@
 // cspell:disable
-
 import { FLOW_TRANSLATIONS } from "./additional/flow.translation";
 import { FLOW_RESOURCE_STATE_TRANSLATIONS } from "./additional/flow-resource-state.translation";
 import { FLOW_REPORT_RECOVERY_TRANSLATIONS } from "./additional/flow-report-recovery.translation";
@@ -20,6 +19,7 @@ import { RUN_DETAIL_NAVIGATION_TRANSLATIONS } from "./additional/run-detail-navi
 import { RUNS_TRANSLATIONS } from "./additional/runs.translation";
 import { SETTINGS_TRANSLATIONS } from "./additional/settings.translation";
 import { SYSTEM_TRANSLATIONS } from "./additional/system.translation";
+import { RUN_VERDICT_TRANSLATIONS } from "./additional/system-run-verdict.translation";
 import { SYSTEMS_OVERVIEW_TRANSLATIONS } from "./additional/systems-overview.translation";
 import { TOKEN_ACCESS_TRANSLATIONS } from "./additional/token-access.translation";
 import { TOKEN_ACCESS_REVIEW_TRANSLATIONS } from "./additional/token-access-review.translation";
@@ -43,6 +43,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...SETTINGS_TRANSLATIONS.en,
     ...HOME_TRANSLATIONS.en,
     ...SYSTEM_TRANSLATIONS.en,
+    ...RUN_VERDICT_TRANSLATIONS.en,
     ...NEW_RUN_TRANSLATIONS.en,
     ...ENVIRONMENTS_TRANSLATIONS.en,
     ...ENV_TRANSLATIONS.en,
@@ -71,6 +72,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...SETTINGS_TRANSLATIONS.es,
     ...HOME_TRANSLATIONS.es,
     ...SYSTEM_TRANSLATIONS.es,
+    ...RUN_VERDICT_TRANSLATIONS.es,
     ...NEW_RUN_TRANSLATIONS.es,
     ...ENVIRONMENTS_TRANSLATIONS.es,
     ...ENV_TRANSLATIONS.es,
@@ -99,6 +101,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...SETTINGS_TRANSLATIONS.hi,
     ...HOME_TRANSLATIONS.hi,
     ...SYSTEM_TRANSLATIONS.hi,
+    ...RUN_VERDICT_TRANSLATIONS.hi,
     ...NEW_RUN_TRANSLATIONS.hi,
     ...ENVIRONMENTS_TRANSLATIONS.hi,
     ...ENV_TRANSLATIONS.hi,
@@ -127,6 +130,7 @@ export const ADDITIONAL_TRANSLATIONS = {
     ...SETTINGS_TRANSLATIONS.he,
     ...HOME_TRANSLATIONS.he,
     ...SYSTEM_TRANSLATIONS.he,
+    ...RUN_VERDICT_TRANSLATIONS.he,
     ...NEW_RUN_TRANSLATIONS.he,
     ...ENVIRONMENTS_TRANSLATIONS.he,
     ...ENV_TRANSLATIONS.he,

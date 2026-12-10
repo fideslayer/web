@@ -9,6 +9,7 @@ import type { RunsTranslationKey } from "./additional/runs.translation";
 import type { SettingsTranslationKey } from "./additional/settings.translation";
 import type { HomeTranslationKey } from "./additional/home.translation";
 import type { SystemTranslationKey } from "./additional/system.translation";
+import type { RunVerdictTranslationKey } from "./additional/system-run-verdict.translation";
 import type { NewRunTranslationKey } from "./additional/new-run.translation";
 import type { EnvironmentsTranslationKey } from "./additional/environments.translation";
 import type { EnvTranslationKey } from "./additional/env.translation";
@@ -37,6 +38,7 @@ export type AdditionalTranslationKey =
   | SettingsTranslationKey
   | HomeTranslationKey
   | SystemTranslationKey
+  | RunVerdictTranslationKey
   | NewRunTranslationKey
   | EnvironmentsTranslationKey
   | EnvTranslationKey
