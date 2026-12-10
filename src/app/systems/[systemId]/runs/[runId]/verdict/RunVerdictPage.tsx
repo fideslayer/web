@@ -18,6 +18,7 @@ import {
   RUN_VERDICT_WORD,
   verdictLinks,
   runningFacts,
+  runningSteps,
   resolveRunVerdictState,
   type RunVerdictState,
 } from "./run-verdict-state";
@@ -119,7 +120,7 @@ export function RunVerdictPage() {
           {...runningFacts(evidence, new Date())}
           logLines={liveLogLines(evidence, 8)}
           runId={runId}
-          steps={evidence.run_progress}
+          steps={runningSteps(evidence)}
         />
       ) : null}
       {bugVideo ? (

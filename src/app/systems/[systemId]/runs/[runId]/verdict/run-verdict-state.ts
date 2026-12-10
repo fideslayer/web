@@ -3,6 +3,10 @@ import type {
   Evidence,
   Run,
 } from "../../../../../../apiTypes";
+import {
+  reportStepRows,
+  type RunReportStep,
+} from "../../../../../../components/RunVerdictReport/RunVerdictReport";
 
 export type RunVerdictState =
   "no-run" | "not-run-yet" | "running" | "go" | "no-go" | "pending-review";
@@ -106,6 +110,13 @@ export function runningFacts(evidence: Evidence, now: Date) {
     traceStatus: evidence.trace?.trace_status ?? null,
     consoleErrors: errors,
   };
+}
+
+/** Steps for the running view: the agent's reported steps, else the progress phases. */
+export function runningSteps(evidence: Evidence): RunReportStep[] {
+  return evidence.run.steps?.length
+    ? reportStepRows(evidence.run)
+    : evidence.run_progress;
 }
 
 /** Hrefs for the verdict page links. The not-applicable link needs the pull request query. */

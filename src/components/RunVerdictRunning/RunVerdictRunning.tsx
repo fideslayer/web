@@ -93,6 +93,7 @@ export function RunVerdictRunning({
             >
               <span className="run-verdict-label">{step.label}</span>
               <span className="run-verdict-body">{step.detail}</span>
+              {step.durationLabel && <span>{step.durationLabel}</span>}
             </li>
           ))}
         </ol>

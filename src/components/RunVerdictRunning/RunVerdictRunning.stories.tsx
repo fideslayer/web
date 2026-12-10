@@ -15,11 +15,17 @@ const meta = {
     traceStatus: "recording",
     consoleErrors: 0,
     steps: [
-      { label: "Login", detail: "done in 58s", state: "complete" },
+      {
+        label: "Login",
+        detail: "done in 58s",
+        state: "complete",
+        durationLabel: "0:58",
+      },
       {
         label: "Systems list",
         detail: "running, step 2 of 5",
         state: "active",
+        durationLabel: "0:14",
       },
       { label: "Sign out", detail: "pending", state: "pending" },
     ],
@@ -42,8 +48,18 @@ export const Hebrew: Story = {
   args: {
     latestStep: { label: "רשימת המערכות", detail: "לחיצה" },
     steps: [
-      { label: "כניסה", detail: "הושלמה תוך 58 שניות", state: "complete" },
-      { label: "רשימת המערכות", detail: "פועל, שלב 2 מתוך 5", state: "active" },
+      {
+        label: "כניסה",
+        detail: "הושלמה תוך 58 שניות",
+        state: "complete",
+        durationLabel: "0:58",
+      },
+      {
+        label: "רשימת המערכות",
+        detail: "פועל, שלב 2 מתוך 5",
+        state: "active",
+        durationLabel: "0:14",
+      },
     ],
   },
   parameters: { locale: "he" },
