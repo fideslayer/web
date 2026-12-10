@@ -1,0 +1,12 @@
+.rule {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.rule-hairline {
+  background: var(--fl-color-rule);
+  height: var(--fl-stroke-width-default);
+}
+.rule-bar {
+  background: var(--fl-color-ink);
+  height: var(--fl-layout-space-1);
+}
