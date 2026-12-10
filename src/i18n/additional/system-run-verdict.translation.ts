@@ -6,7 +6,7 @@ export const RUN_VERDICT_TRANSLATIONS = {
     "ui.runVerdict.subtitleRun": "Run {runId}",
     "ui.runVerdict.confidence": "confidence",
     "ui.runVerdict.pendingReviewBody":
-      "The run passed review but a person must record the decision.",
+      "The run finished and is waiting for a review decision.",
     "ui.runVerdict.noRunBody": "No run exists for this link.",
     "ui.runVerdict.notRunYetBody": "The run is ready and has not started.",
     "ui.runVerdict.progressLabel": "Run progress",
@@ -21,7 +21,7 @@ export const RUN_VERDICT_TRANSLATIONS = {
     "ui.runVerdict.subtitleRun": "रन {runId}",
     "ui.runVerdict.confidence": "भरोसा",
     "ui.runVerdict.pendingReviewBody":
-      "रन समीक्षा पास कर चुका है, लेकिन निर्णय एक व्यक्ति को दर्ज करना होगा।",
+      "रन पूरा हो गया है और समीक्षा के निर्णय की प्रतीक्षा कर रहा है।",
     "ui.runVerdict.noRunBody": "इस लिंक के लिए कोई रन नहीं है।",
     "ui.runVerdict.notRunYetBody": "रन तैयार है और अभी शुरू नहीं हुआ है।",
     "ui.runVerdict.progressLabel": "रन की प्रगति",
@@ -36,7 +36,7 @@ export const RUN_VERDICT_TRANSLATIONS = {
     "ui.runVerdict.subtitleRun": "Ejecución {runId}",
     "ui.runVerdict.confidence": "confianza",
     "ui.runVerdict.pendingReviewBody":
-      "La ejecución pasó la revisión, pero una persona debe registrar la decisión.",
+      "La ejecución terminó y espera una decisión de revisión.",
     "ui.runVerdict.noRunBody": "No existe una ejecución para este enlace.",
     "ui.runVerdict.notRunYetBody":
       "La ejecución está lista y aún no ha empezado.",
@@ -52,7 +52,7 @@ export const RUN_VERDICT_TRANSLATIONS = {
     "ui.runVerdict.subtitleRun": "הרצה {runId}",
     "ui.runVerdict.confidence": "ביטחון",
     "ui.runVerdict.pendingReviewBody":
-      "ההרצה עברה בדיקה, אך יש לתעד את ההחלטה באופן ידני.",
+      "ההרצה הסתיימה וממתינה להחלטת הבדיקה.",
     "ui.runVerdict.noRunBody": "אין הרצה לקישור הזה.",
     "ui.runVerdict.notRunYetBody": "ההרצה מוכנה ועוד לא התחילה.",
     "ui.runVerdict.progressLabel": "התקדמות ההרצה",

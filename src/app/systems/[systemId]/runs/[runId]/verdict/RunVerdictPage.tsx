@@ -31,7 +31,7 @@ export function RunVerdictPage() {
   const isLoading = evidenceQuery.isPending && !evidenceQuery.isError;
   const state: RunVerdictState | null = isLoading
     ? null
-    : evidenceQuery.isError
+    : evidenceQuery.isError && !evidence
       ? "no-run"
       : resolveRunVerdictState(run);
   const word = state ? RUN_VERDICT_WORD[state] : "";
@@ -58,7 +58,11 @@ export function RunVerdictPage() {
   }
 
   return (
-    <section className="run-verdict-page" aria-labelledby="run-verdict-title">
+    <section
+      className="run-verdict-page"
+      aria-labelledby="run-verdict-title"
+      aria-busy={isLoading}
+    >
       <EnforcementOffMasthead
         copyState={copyState}
         onCopy={() => void copyAgentPrompt()}
