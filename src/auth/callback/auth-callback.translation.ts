@@ -8,6 +8,10 @@ export const AUTH_CALLBACK_TRANSLATIONS = {
     "app.auth.callback.step.openWorkspace": "Opening your workspace",
     "app.auth.callback.step.verifyIdentity": "Confirming your identity",
     "app.auth.callback.title": "Finishing your sign-in",
+    "app.auth.checkingSession.progress": "Sign-in progress",
+    "app.auth.checkingSession.session": "Session",
+    "app.auth.checkingSession.signIn": "Sign in",
+    "app.brand.name": "FidesLayer",
     "app.auth.magicLink.openInbox": "Open your inbox",
     "app.auth.magicLink.send": "Email me a sign-in link",
     "app.auth.magicLink.sent":
@@ -23,6 +27,10 @@ export const AUTH_CALLBACK_TRANSLATIONS = {
     "app.auth.callback.step.openWorkspace": "Abriendo tu espacio de trabajo",
     "app.auth.callback.step.verifyIdentity": "Confirmando tu identidad",
     "app.auth.callback.title": "Finalizando tu inicio de sesión",
+    "app.auth.checkingSession.progress": "Progreso de inicio de sesión",
+    "app.auth.checkingSession.session": "Sesión",
+    "app.auth.checkingSession.signIn": "Iniciar sesión",
+    "app.brand.name": "FidesLayer",
     "app.auth.magicLink.openInbox": "Abre tu bandeja de entrada",
     "app.auth.magicLink.send": "Enviarme un enlace de inicio de sesión",
     "app.auth.magicLink.sent":
@@ -37,6 +45,10 @@ export const AUTH_CALLBACK_TRANSLATIONS = {
     "app.auth.callback.step.openWorkspace": "פותח את סביבת העבודה שלך",
     "app.auth.callback.step.verifyIdentity": "מאמת את הזהות שלך",
     "app.auth.callback.title": "מסיים את הכניסה שלך",
+    "app.auth.checkingSession.progress": "התקדמות הכניסה",
+    "app.auth.checkingSession.session": "הפעלה",
+    "app.auth.checkingSession.signIn": "כניסה",
+    "app.brand.name": "FidesLayer",
     "app.auth.magicLink.openInbox": "פתיחת תיבת הדואר",
     "app.auth.magicLink.send": "שליחת קישור כניסה באימייל",
     "app.auth.magicLink.sent":
@@ -52,6 +64,10 @@ export const AUTH_CALLBACK_TRANSLATIONS = {
     "app.auth.callback.step.openWorkspace": "आपका कार्यस्थान खोला जा रहा है",
     "app.auth.callback.step.verifyIdentity": "आपकी पहचान की पुष्टि हो रही है",
     "app.auth.callback.title": "आपका साइन-इन पूरा हो रहा है",
+    "app.auth.checkingSession.progress": "साइन-इन प्रगति",
+    "app.auth.checkingSession.session": "सत्र",
+    "app.auth.checkingSession.signIn": "साइन इन",
+    "app.brand.name": "FidesLayer",
     "app.auth.magicLink.openInbox": "अपना इनबॉक्स खोलें",
     "app.auth.magicLink.send": "मुझे साइन-इन लिंक ईमेल करें",
     "app.auth.magicLink.sent":

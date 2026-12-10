@@ -31,7 +31,7 @@ Before pushing, run the repository's complete delivery gate:
 .husky/pre-push
 ```
 
-The hook runs the browser accessibility audit, dead-code analysis, affected-source formatting check, component and route screenshot validation, TypeScript/i18n validation, responsive linting, tests, and the production build. For UI changes, inspect the generated screenshots and include the applicable visual evidence in the pull request.
+The hook runs lint, dead-code analysis, the affected-source formatting check, TypeScript/i18n validation, responsive linting, the production build, and the bundle budget. Tests, browser coverage, the WCAG audit, and component and route screenshot validation run nightly on the self-hosted runner (`.github/workflows/nightly-checks.yml`); run them locally with the `pnpm` scripts when you change UI. For UI changes, inspect the generated screenshots and include the applicable visual evidence in the pull request.
 
 ## Navigation, layout, and screenshot baselines
 
