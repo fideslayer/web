@@ -49,7 +49,9 @@ fi
 
 root=$(cd "$(dirname "$0")/.." && pwd)
 base="${XDG_CACHE_HOME:-$HOME/.cache}/fideslayer-web"
-cache="$base/pinned-$(printf '%s' "$root" | cksum | cut -d' ' -f1)"
+# Key by lockfile contents, not checkout path: every clone or worktree with the same lockfiles shares one folder.
+key=$(cat "$root/pnpm-lock.yaml" "$root/design-system/pnpm-lock.yaml" | cksum | cut -d' ' -f1)
+cache="$base/pinned-$key"
 # One pnpm dir for every checkout and worktree, mounted once at /pnpm: the content-addressed store and each root's
 # virtual store (.pnpm) share a mount, so a new worktree hardlinks packages from the store, not downloads or copies them.
 # node_modules per root then holds only symlinks into that root's virtual store.
