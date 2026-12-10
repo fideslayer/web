@@ -38,7 +38,7 @@
   padding: var(--fl-layout-space-3) var(--fl-layout-space-6);
 }
 .swiss-auth-action:focus-visible {
-  outline: 0.125rem solid var(--fl-color-focus-ring);
+  outline: var(--fl-stroke-width-focus) solid var(--fl-color-focus-ring);
   outline-offset: 0.125rem;
 }
 .swiss-auth-action-label {
