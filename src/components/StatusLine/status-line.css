@@ -8,6 +8,9 @@
 .status-line-error {
   color: var(--fl-color-status-danger-border-strong);
 }
+:root[data-theme="dark"] .status-line-error {
+  color: var(--fl-color-status-danger-text);
+}
 .status-line-icon {
   -webkit-mask: url("/icons/circle-xmark.svg") center / contain no-repeat;
   mask: url("/icons/circle-xmark.svg") center / contain no-repeat;
