@@ -1,0 +1,35 @@
+import { describe, expect, it } from "vitest";
+import { formatStepDuration, reportStepRows } from "./RunVerdictReport";
+
+describe("formatStepDuration", () => {
+  it("formats milliseconds as m:ss and keeps a missing duration empty", () => {
+    expect(formatStepDuration(12_000)).toBe("0:12");
+    expect(formatStepDuration(98_400)).toBe("1:38");
+    expect(formatStepDuration(null)).toBeNull();
+  });
+});
+
+describe("reportStepRows", () => {
+  it("maps agent step results to rows with durations", () => {
+    const rows = reportStepRows({
+      steps: [
+        { key: "Login", status: "passed", duration_ms: 58_000, evidence: [] },
+        {
+          key: "Assert",
+          status: "failed",
+          note: "banner visible",
+          evidence: [],
+        },
+      ],
+    });
+    expect(rows).toEqual([
+      { label: "Login", detail: "", state: "complete", durationLabel: "0:58" },
+      {
+        label: "Assert",
+        detail: "banner visible",
+        state: "blocked",
+        durationLabel: null,
+      },
+    ]);
+  });
+});

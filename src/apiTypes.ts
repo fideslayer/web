@@ -1,5 +1,6 @@
 import type { components as managerComponents } from "./generated/runtime-agent-manager";
 import type { components as registryComponents } from "./generated/registry";
+import type { components as registryRunSteps } from "./generated/registry-run-steps";
 import type {
   AdapterStatusSnapshot,
   ParallelismReview,
@@ -129,8 +130,11 @@ export type ArtifactReference = Omit<
 
 export type RegistryRun = registryComponents["schemas"]["Run"];
 
+export type RunStepResult = registryRunSteps["schemas"]["RunStepResult"];
+
 type NormalizedRunFields = {
   agent_result: number | null;
+  steps?: RunStepResult[] | null;
   agent_summary: string | null;
   archived_at: string | null;
   blocked_bucket: string | null;

@@ -1,3 +1,4 @@
+import type { Run, RunStepResult } from "../../apiTypes";
 import { fill, useRunVerdictCopy } from "../RunVerdict/run-verdict-copy";
 import "../RunVerdict/RunVerdict.css";
 
@@ -5,6 +6,8 @@ export type RunReportStep = {
   label: string;
   detail: string;
   state: "complete" | "active" | "pending" | "blocked";
+  /** Step duration as "m:ss", or null when the agent reported none. */
+  durationLabel?: string | null;
 };
 
 export type RunVerdictReportProperties = {
@@ -17,6 +20,30 @@ export type RunVerdictReportProperties = {
   agentSummary: string | null;
   steps: RunReportStep[];
 };
+
+const STEP_STATE: Record<RunStepResult["status"], RunReportStep["state"]> = {
+  passed: "complete",
+  failed: "blocked",
+  skipped: "pending",
+};
+
+/** Formats a step duration as "m:ss". Null when the agent reported no duration. */
+export function formatStepDuration(durationMs: number | null | undefined) {
+  if (durationMs == null) return null;
+  const totalSeconds = Math.round(durationMs / 1000);
+  const minutes = Math.floor(totalSeconds / 60);
+  return `${minutes}:${String(totalSeconds % 60).padStart(2, "0")}`;
+}
+
+/** Maps the verification steps a local agent reported onto report rows. */
+export function reportStepRows(run: Pick<Run, "steps">): RunReportStep[] {
+  return (run.steps ?? []).map((step) => ({
+    label: step.key,
+    detail: step.note ?? "",
+    state: STEP_STATE[step.status],
+    durationLabel: formatStepDuration(step.duration_ms),
+  }));
+}
 
 /** Run report for one Run: facts, progress steps and the agent summary. */
 export function RunVerdictReport({
@@ -79,6 +106,7 @@ export function RunVerdictReport({
             >
               <span className="run-verdict-label">{step.label}</span>
               <span className="run-verdict-body">{step.detail}</span>
+              {step.durationLabel && <span>{step.durationLabel}</span>}
             </li>
           ))}
         </ol>
