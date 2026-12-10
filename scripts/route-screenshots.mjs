@@ -346,9 +346,23 @@ async function main() {
           throw new Error(
             `Broken images on ${route.path}: ${brokenImages.join(", ")}`,
           );
-        const bodyText = await page.locator("body").innerText();
+        // Under the hook's own build load the body can read blank for a moment: give it time to refill.
+        const bodyRefilled = await page
+          .waitForFunction(
+            () => document.body.innerText.trim().length > 0,
+            undefined,
+            { timeout: 10_000 },
+          )
+          .then(
+            () => true,
+            () => false,
+          );
+        const bodyText = bodyRefilled
+          ? await page.locator("body").innerText()
+          : "body stayed empty";
         if (
           browserErrors.length > 0 ||
+          !bodyRefilled ||
           bodyText.trim().length === 0 ||
           bodyText.includes("Failed to fetch") ||
           bodyText.includes("Cannot read properties") ||

@@ -29,6 +29,7 @@ test("pre-commit gives staged source files fast local lint feedback", () => {
   assert.deepEqual(knip.entry, [
     "lint-staged.pre-commit.config.mjs",
     "scripts/pre-push-budget.mjs",
+    "scripts/pre-push-watchdog.mjs",
     "scripts/pre-push-scope.mjs",
     "src/agent/thread-reload-fixture.tsx",
   ]);
@@ -55,11 +56,14 @@ test("pre-push validates the complete ESLint configuration", () => {
   assert.match(prePush, /pnpm lint/);
 });
 
-test("pre-push reports browser interaction coverage", () => {
-  const prePush = hook("pre-push");
+test("browser interaction coverage runs in the nightly workflow, not the hook", () => {
+  const nightly = readFileSync(
+    resolve(webRoot, ".github/workflows/nightly-checks.yml"),
+    "utf8",
+  );
 
-  assert.match(prePush, /Running browser interaction coverage/);
-  assert.match(prePush, /pnpm test:browser:coverage/);
+  assert.match(nightly, /pnpm test:browser:coverage/);
+  assert.doesNotMatch(hook("pre-push"), /test:browser:coverage/);
 });
 
 test("pre-push rejects modified and untracked route and component screenshots", () => {
@@ -83,7 +87,7 @@ test("screenshot guard executes against modified, staged, and untracked PNGs", (
     execFileSync("git", args, { cwd: directory, env: environment });
   const guard = hook("pre-push")
     .split("dirty_screenshots=")[1]
-    .split("printf '%s\\n' 'Running Vitest suite")[0];
+    .split("# Gzip budgets")[0];
   try {
     git("init", "--quiet");
     assert.equal(
@@ -168,6 +172,29 @@ test("pre-push runs the budget guard last with the wall-clock elapsed time", () 
   );
 });
 
+test("pre-push builds with its own tsconfig and restores it after the run", () => {
+  const prePush = hook("pre-push");
+
+  assert.match(prePush, /export NEXT_TSCONFIG_PATH=tsconfig\.next\.json/);
+  assert.match(
+    prePush,
+    /git checkout -q -- next-env\.d\.ts tsconfig\.json tsconfig\.next\.json/,
+  );
+  // The restore runs in the exit trap, so a failed or killed run restores too.
+  assert.match(prePush, /trap '.*restore_generated.*' EXIT/);
+});
+
+test("pre-push starts the budget watchdog and marks every running step", () => {
+  const prePush = hook("pre-push");
+
+  assert.match(
+    prePush,
+    /node scripts\/pre-push-watchdog\.mjs "\$running_dir" "\$\$" &/,
+  );
+  assert.match(prePush, /trap 'exit 143' TERM/);
+  assert.equal((prePush.match(/>"\$running_dir\/\$name"/g) ?? []).length, 2);
+});
+
 test("the pinned browser container receives the pre-push screenshot filters", () => {
   const wrapper = readFileSync(
     resolve(webRoot, "scripts/in-pinned-browser.sh"),
@@ -188,4 +215,12 @@ test("concurrent pinned containers install under one lock", () => {
 
   assert.match(wrapper, /flock 9/);
   assert.match(wrapper, /flock -u 9/);
+});
+
+test("pre-push lints changed CSS with stylelint and no longer runs lint-staged", () => {
+  const prePush = hook("pre-push");
+
+  assert.match(prePush, /start_check stylelint stylelint_changed/);
+  assert.match(prePush, /xargs pnpm exec stylelint/);
+  assert.doesNotMatch(prePush, /exec lint-staged/);
 });
