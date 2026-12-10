@@ -12,7 +12,7 @@ export interface ProductAnalyticsConfig {
 }
 
 let started = false;
-let pendingSubject: string | undefined;
+let pendingIdentity: { subject: string; email?: string } | undefined;
 
 /** Drops URL query strings and fragments, so OAuth codes never leave the browser. */
 export function withoutUrlQueries(
@@ -79,16 +79,23 @@ export function initializeProductAnalytics(
         : event,
   });
   started = true;
-  if (pendingSubject) {
-    posthog.identify(pendingSubject);
-    pendingSubject = undefined;
+  if (pendingIdentity) {
+    identify(pendingIdentity.subject, pendingIdentity.email);
+    pendingIdentity = undefined;
   }
 }
 
-/** Sends only the Auth0 subject as the distinct ID, never email or name. */
-export function identifyProductAnalyticsUser(subject: string): void {
-  if (started) posthog.identify(subject);
-  else pendingSubject = subject;
+function identify(subject: string, email: string | undefined): void {
+  posthog.identify(subject, email ? { email } : undefined);
+}
+
+/** Uses the Auth0 subject as the distinct ID and the email as a person property, so PostHog shows who the person is. */
+export function identifyProductAnalyticsUser(
+  subject: string,
+  email?: string,
+): void {
+  if (started) identify(subject, email);
+  else pendingIdentity = { subject, email };
 }
 
 /** Starts recording once the callback URL no longer carries OAuth params. */
