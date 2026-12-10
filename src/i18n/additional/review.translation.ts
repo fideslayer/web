@@ -4,6 +4,7 @@ export const REVIEW_TRANSLATIONS = {
   en: {
     "ui.review.title": "Human review",
     "ui.review.marked": "Marked",
+    "ui.review.viaAgent": "via agent",
     "ui.review.at": "at",
     "ui.review.note": "Review note (optional)",
     "ui.review.accept": "Accept",
@@ -15,6 +16,7 @@ export const REVIEW_TRANSLATIONS = {
   hi: {
     "ui.review.title": "मानव समीक्षा",
     "ui.review.marked": "चिन्हित",
+    "ui.review.viaAgent": "एजेंट के ज़रिए",
     "ui.review.at": "पर",
     "ui.review.note": "समीक्षा नोट (वैकल्पिक)",
     "ui.review.accept": "स्वीकार करना",
@@ -26,6 +28,7 @@ export const REVIEW_TRANSLATIONS = {
   es: {
     "ui.review.title": "Revisión humana",
     "ui.review.marked": "Marcado",
+    "ui.review.viaAgent": "vía agente",
     "ui.review.at": "a las",
     "ui.review.note": "Nota de revisión (opcional)",
     "ui.review.accept": "Aceptar",
@@ -37,6 +40,7 @@ export const REVIEW_TRANSLATIONS = {
   he: {
     "ui.review.title": "סקירה אנושית",
     "ui.review.marked": "סומן",
+    "ui.review.viaAgent": "דרך סוכן",
     "ui.review.at": "בשעה",
     "ui.review.note": "הערת סקירה (אופציונלי)",
     "ui.review.accept": "אישור",
