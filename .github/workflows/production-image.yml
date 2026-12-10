@@ -19,7 +19,7 @@ permissions:
 
 concurrency:
   group: production-image
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 env:
   REGISTRY: us-east4-docker.pkg.dev/fideslayer-production/fideslayer
