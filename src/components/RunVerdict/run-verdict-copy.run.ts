@@ -9,6 +9,7 @@ export type RunCopy = {
     promptLabel: string;
   };
   runReport: {
+    agentScore: string;
     confidence: string;
     duration: string;
     steps: string;
@@ -38,6 +39,7 @@ export const COPY_RUN: Record<Locale, RunCopy> = {
       promptLabel: "Prompt",
     },
     runReport: {
+      agentScore: "agent score",
       confidence: "confidence",
       duration: "duration",
       steps: "Run steps",
@@ -65,6 +67,7 @@ export const COPY_RUN: Record<Locale, RunCopy> = {
       promptLabel: "प्रॉम्प्ट",
     },
     runReport: {
+      agentScore: "एजेंट स्कोर",
       confidence: "भरोसा",
       duration: "अवधि",
       steps: "रन के चरण",
@@ -92,6 +95,7 @@ export const COPY_RUN: Record<Locale, RunCopy> = {
       promptLabel: "Prompt",
     },
     runReport: {
+      agentScore: "puntuación del agente",
       confidence: "confianza",
       duration: "duración",
       steps: "Pasos de la ejecución",
@@ -119,6 +123,7 @@ export const COPY_RUN: Record<Locale, RunCopy> = {
       promptLabel: "פרומפט",
     },
     runReport: {
+      agentScore: "ציון הסוכן",
       confidence: "ביטחון",
       duration: "משך",
       steps: "שלבי ההרצה",

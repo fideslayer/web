@@ -52,6 +52,7 @@ export default function RunReportPage() {
             evidence.run.created_at,
             evidence.run.finished_at,
           )}
+          agentScore={evidence.run.agent_result ?? null}
           runId={runId}
           steps={evidence.run_progress}
         />

@@ -12,6 +12,8 @@ export type RunVerdictReportProperties = {
   /** Agent confidence from 0 to 1, or null when the agent did not report one. */
   confidence: number | null;
   durationLabel: string | null;
+  /** Agent score from 0 to 1, or null when the agent did not report one. */
+  agentScore: number | null;
   agentSummary: string | null;
   steps: RunReportStep[];
 };
@@ -21,6 +23,7 @@ export function RunVerdictReport({
   runId,
   confidence,
   durationLabel,
+  agentScore,
   agentSummary,
   steps,
 }: RunVerdictReportProperties) {
@@ -55,6 +58,16 @@ export function RunVerdictReport({
                 {copy.runReport.duration}
               </dt>
               <dd className="run-verdict-figure-value">{durationLabel}</dd>
+            </div>
+          )}
+          {agentScore !== null && (
+            <div>
+              <dt className="run-verdict-label run-verdict-muted">
+                {copy.runReport.agentScore}
+              </dt>
+              <dd className="run-verdict-figure-value">
+                {agentScore.toFixed(2)}
+              </dd>
             </div>
           )}
         </dl>

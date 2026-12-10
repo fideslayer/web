@@ -8,6 +8,7 @@ const meta = {
     runId: "run_8f3a21",
     confidence: 0.96,
     durationLabel: "3m 00s",
+    agentScore: 0.93,
     agentSummary:
       "Four of five steps passed. The intro banner stayed visible after sign-out.",
     steps: [
