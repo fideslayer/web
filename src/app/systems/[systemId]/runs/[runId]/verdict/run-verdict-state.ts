@@ -1,4 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
+import { useTranslation } from "../../../../../../i18n";
+import {
+  runVerdictText,
+  type RunVerdictTranslationKey,
+} from "../../../../../../i18n/additional/system-run-verdict.translation";
 import { useSearchParams } from "next/navigation";
 import { requestApi } from "../../../../../../apiClient";
 import type {
@@ -103,4 +108,13 @@ export function verdictTone(state: RunVerdictState | null) {
   return state === "go" || state === "no-go" || state === "running"
     ? state
     : "neutral";
+}
+
+/** Returns the verdict translator for the signed-in user's locale. */
+export function useRunVerdictText() {
+  const { locale } = useTranslation();
+  return (
+    key: RunVerdictTranslationKey,
+    variables?: Record<string, string | number>,
+  ) => runVerdictText(locale, key, variables);
 }

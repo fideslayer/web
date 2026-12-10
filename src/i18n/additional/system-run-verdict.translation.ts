@@ -64,3 +64,23 @@ export const RUN_VERDICT_TRANSLATIONS = {
 };
 
 export type RunVerdictTranslationKey = keyof typeof RUN_VERDICT_TRANSLATIONS.en;
+
+export type RunVerdictLocale = keyof typeof RUN_VERDICT_TRANSLATIONS;
+
+/**
+ * Reads one verdict string for a locale and fills {name} placeholders. Only the verdict
+ * page reads these strings, so they stay out of the shared translation dictionary.
+ * @param locale
+ * @param key
+ * @param variables
+ */
+export function runVerdictText(
+  locale: RunVerdictLocale,
+  key: RunVerdictTranslationKey,
+  variables: Record<string, string | number> = {},
+): string {
+  const template: string = RUN_VERDICT_TRANSLATIONS[locale][key];
+  return template.replace(/\{([a-zA-Z0-9_]+)\}/g, (match, name: string) =>
+    String(variables[name] ?? match),
+  );
+}

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useState } from "react";
-import { useTranslation } from "../../../../../../i18n";
 import { APP_PATHS } from "../../../../../paths";
 import { useRunEvidenceQuery } from "../../../../../queries/runDetails";
 import {
@@ -15,12 +14,13 @@ import {
   resolveRunVerdictState,
   type RunVerdictState,
   useGateVerdictQuery,
+  useRunVerdictText,
   verdictTone,
 } from "./run-verdict-state";
 import "./run-verdict-page.css";
 import "./run-verdict-blocks.css";
 export function RunVerdictPage() {
-  const { t } = useTranslation();
+  const t = useRunVerdictText();
   const parameters = useParams<Record<string, string>>() ?? {};
   const systemId = decodeURIComponent(parameters.systemId ?? "");
   const runId = decodeURIComponent(parameters.runId ?? "");
