@@ -1,4 +1,8 @@
-import { MantineProvider, createTheme } from "@mantine/core";
+import {
+  MantineProvider,
+  createTheme,
+  type CSSVariablesResolver,
+} from "@mantine/core";
 import { useEffect, type ReactNode } from "react";
 import { useThemeMode, type ThemeMode } from "../theme";
 
@@ -27,6 +31,13 @@ const fidesTheme = createTheme({
   },
 });
 
+// Mantine default light dimmed color (#868e96) is 3.12:1 on the page background; the muted token passes AA.
+const cssVariablesResolver: CSSVariablesResolver = () => ({
+  variables: {},
+  light: { "--mantine-color-dimmed": "var(--fl-color-text-muted)" },
+  dark: {},
+});
+
 export function FidesThemeProvider({
   children,
   forcedColorScheme,
@@ -45,6 +56,7 @@ export function FidesThemeProvider({
   return (
     <MantineProvider
       theme={fidesTheme}
+      cssVariablesResolver={cssVariablesResolver}
       forceColorScheme={forcedColorScheme ?? theme}
     >
       {children}
