@@ -5,6 +5,7 @@ import { SessionExpiredScreen } from "./SessionExpiredScreen";
 const meta = {
   title: "Auth/Session Expired",
   component: SessionExpiredScreen,
+  parameters: { colorScheme: "light", layout: "fullscreen" },
   args: {
     onSignIn: () => undefined,
     onDifferentAccount: () => undefined,
@@ -14,7 +15,11 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
+export const Light: Story = {};
+
+export const Dark: Story = {
+  parameters: { colorScheme: "dark" },
+};
 
 export const Hebrew: Story = {
   render: (args) => (
@@ -22,4 +27,18 @@ export const Hebrew: Story = {
       <SessionExpiredScreen {...args} />
     </I18nProvider>
   ),
+};
+
+// Why state expanded, from the Figma node 242:1362 (light) and 242:1407 (dark).
+export const WhyExpanded: Story = {
+  play: async ({ canvasElement }) => {
+    canvasElement
+      .querySelector<HTMLButtonElement>(".session-expired-disclosure")
+      ?.click();
+  },
+};
+
+export const WhyExpandedDark: Story = {
+  ...WhyExpanded,
+  parameters: { colorScheme: "dark" },
 };

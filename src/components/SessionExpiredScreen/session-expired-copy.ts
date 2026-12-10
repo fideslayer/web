@@ -2,6 +2,7 @@ import type { Locale } from "../../i18n/translation";
 
 // Copy for the session-expired screen. It lives in the lazy-loaded screen module,
 // so these strings stay out of the shared bundle.
+// ponytail: idle_days stays generic: the design placeholder has no value yet.
 export const SESSION_EXPIRED_COPY: Record<
   Locale,
   {
@@ -11,7 +12,7 @@ export const SESSION_EXPIRED_COPY: Record<
     masthead: string;
     section: string;
     title: string;
-    whyDetail: string;
+    whyParagraphs: string[];
     whyTrigger: string;
   }
 > = {
@@ -23,8 +24,11 @@ export const SESSION_EXPIRED_COPY: Record<
     masthead: "Sign in",
     section: "Signed out",
     title: "You were signed out",
-    whyDetail:
-      "Sessions end after a period without activity, or when your sign-in is no longer valid.",
+    whyParagraphs: [
+      "A FidesLayer session can approve releases and see test evidence. A short session limits the damage if a device is lost or shared.",
+      "FidesLayer signs you out after a period without activity, and after 30 days in total.",
+      "Signing in again takes one email link or code.",
+    ],
     whyTrigger: "Why do sessions expire?",
   },
   es: {
@@ -35,8 +39,11 @@ export const SESSION_EXPIRED_COPY: Record<
     masthead: "Iniciar sesión",
     section: "Sesión cerrada",
     title: "Se cerró tu sesión",
-    whyDetail:
-      "Las sesiones terminan tras un periodo sin actividad o cuando el inicio de sesión ya no es válido.",
+    whyParagraphs: [
+      "Una sesión de FidesLayer puede aprobar lanzamientos y ver las pruebas. Una sesión corta limita el daño si un dispositivo se pierde o se comparte.",
+      "FidesLayer cierra la sesión tras un periodo sin actividad, y tras 30 días en total.",
+      "Volver a iniciar sesión requiere un solo enlace o código por correo.",
+    ],
     whyTrigger: "¿Por qué caducan las sesiones?",
   },
   hi: {
@@ -47,8 +54,11 @@ export const SESSION_EXPIRED_COPY: Record<
     masthead: "साइन इन",
     section: "सत्र समाप्त",
     title: "आपको साइन आउट कर दिया गया है",
-    whyDetail:
-      "निष्क्रियता की अवधि के बाद, या जब आपका साइन-इन मान्य नहीं रहता, तब सत्र समाप्त हो जाते हैं।",
+    whyParagraphs: [
+      "FidesLayer सत्र से रिलीज़ को मंज़ूरी दी जा सकती है और परीक्षण के प्रमाण देखे जा सकते हैं। छोटा सत्र तब नुकसान सीमित करता है जब कोई डिवाइस खो जाए या साझा हो।",
+      "निष्क्रियता की एक अवधि के बाद, और कुल 30 दिनों के बाद, FidesLayer आपको साइन आउट कर देता है।",
+      "फिर से साइन इन करने में एक ईमेल लिंक या कोड लगता है।",
+    ],
     whyTrigger: "सत्र क्यों समाप्त होते हैं?",
   },
   he: {
@@ -59,8 +69,11 @@ export const SESSION_EXPIRED_COPY: Record<
     masthead: "כניסה",
     section: "מנותק",
     title: "הכניסה לחשבון הסתיימה",
-    whyDetail:
-      "הפעלות מסתיימות לאחר תקופה ללא פעילות, או כאשר הכניסה כבר אינה תקפה.",
+    whyParagraphs: [
+      "הפעלה של FidesLayer יכולה לאשר שחרורים ולראות ראיות בדיקה. הפעלה קצרה מגבילה את הנזק אם מכשיר אובד או משותף.",
+      "FidesLayer מנתק את הכניסה לאחר תקופה ללא פעילות, ואחרי 30 יום בסך הכול.",
+      "כניסה מחדש דורשת קישור או קוד אחד במייל.",
+    ],
     whyTrigger: "למה הפעלות פגות?",
   },
 };

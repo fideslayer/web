@@ -59,7 +59,7 @@ test("explains the sign-out and offers a different account", async () => {
 
   await page.getByRole("button", { name: "Why do sessions expire?" }).click();
   await expect
-    .element(page.getByText("Sessions end after a period without activity"))
+    .element(page.getByText("Signing in again takes one email link or code."))
     .toBeVisible();
   await page.getByRole("button", { name: "Use a different account" }).click();
 
