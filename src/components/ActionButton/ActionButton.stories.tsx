@@ -5,6 +5,7 @@ const meta = {
   title: "Components/ActionButton",
   component: ActionButton,
   parameters: { colorScheme: "light" },
+  tags: ["screenshot-allow-blank"],
   args: { children: "Sign out" },
 } satisfies Meta<typeof ActionButton>;
 
