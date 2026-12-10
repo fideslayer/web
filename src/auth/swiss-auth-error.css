@@ -48,3 +48,6 @@
   line-height: 1.3;
   text-transform: uppercase;
 }
+.swiss-auth-action .swiss-auth-icon-arrow {
+  color: inherit;
+}
