@@ -12,6 +12,13 @@ export const AUTH_CALLBACK_TRANSLATIONS = {
     "app.auth.magicLink.send": "Email me a sign-in link",
     "app.auth.magicLink.sent":
       "Check your email. Open the sign-in link in this browser to continue.",
+    "app.auth.signedOut.title": "You were signed out",
+    "app.auth.signedOut.detail":
+      "For your security, FidesLayer signs you out after a period without activity. Your runs and approvals are safe.",
+    "app.auth.signedOut.why.trigger": "Why do sessions expire?",
+    "app.auth.signedOut.why.detail":
+      "Sessions end after a period without activity, or when your sign-in is no longer valid.",
+    "app.auth.signedOut.differentAccount": "Use a different account",
   },
   es: {
     "app.auth.callback.detail":
@@ -27,6 +34,13 @@ export const AUTH_CALLBACK_TRANSLATIONS = {
     "app.auth.magicLink.send": "Enviarme un enlace de inicio de sesión",
     "app.auth.magicLink.sent":
       "Revisa tu correo. Abre el enlace de inicio de sesión en este navegador para continuar.",
+    "app.auth.signedOut.title": "Se cerró tu sesión",
+    "app.auth.signedOut.detail":
+      "Por tu seguridad, FidesLayer cierra la sesión tras un periodo sin actividad. Tus ejecuciones y aprobaciones están a salvo.",
+    "app.auth.signedOut.why.trigger": "¿Por qué caducan las sesiones?",
+    "app.auth.signedOut.why.detail":
+      "Las sesiones terminan tras un periodo sin actividad o cuando el inicio de sesión ya no es válido.",
+    "app.auth.signedOut.differentAccount": "Usar otra cuenta",
   },
   he: {
     "app.auth.callback.detail":
@@ -41,6 +55,13 @@ export const AUTH_CALLBACK_TRANSLATIONS = {
     "app.auth.magicLink.send": "שליחת קישור כניסה באימייל",
     "app.auth.magicLink.sent":
       "יש לבדוק את האימייל. יש לפתוח את קישור הכניסה בדפדפן הזה כדי להמשיך.",
+    "app.auth.signedOut.title": "הכניסה לחשבון הסתיימה",
+    "app.auth.signedOut.detail":
+      "לשם אבטחה, FidesLayer מנתק את הכניסה לאחר תקופה ללא פעילות. ההרצות והאישורים שלך שמורים.",
+    "app.auth.signedOut.why.trigger": "למה הפעלות פגות?",
+    "app.auth.signedOut.why.detail":
+      "הפעלות מסתיימות לאחר תקופה ללא פעילות, או כאשר הכניסה כבר אינה תקפה.",
+    "app.auth.signedOut.differentAccount": "שימוש בחשבון אחר",
   },
   hi: {
     "app.auth.callback.detail":
@@ -56,6 +77,13 @@ export const AUTH_CALLBACK_TRANSLATIONS = {
     "app.auth.magicLink.send": "मुझे साइन-इन लिंक ईमेल करें",
     "app.auth.magicLink.sent":
       "अपना ईमेल देखें। जारी रखने के लिए साइन-इन लिंक इसी ब्राउज़र में खोलें।",
+    "app.auth.signedOut.title": "आपको साइन आउट कर दिया गया है",
+    "app.auth.signedOut.detail":
+      "सुरक्षा के लिए, निष्क्रियता की एक अवधि के बाद FidesLayer आपको साइन आउट कर देता है। आपके रन और अनुमोदन सुरक्षित हैं।",
+    "app.auth.signedOut.why.trigger": "सत्र क्यों समाप्त होते हैं?",
+    "app.auth.signedOut.why.detail":
+      "निष्क्रियता की अवधि के बाद, या जब आपका साइन-इन मान्य नहीं रहता, तब सत्र समाप्त हो जाते हैं।",
+    "app.auth.signedOut.differentAccount": "किसी दूसरे खाते का उपयोग करें",
   },
 } as const;
 

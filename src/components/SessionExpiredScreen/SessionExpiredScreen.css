@@ -1,0 +1,34 @@
+.session-expired-disclosure,
+.session-expired-link {
+  background: none;
+  border: 0;
+  color: var(--fl-color-text-default);
+  cursor: pointer;
+  font-size: var(--fl-typography-font-size-label);
+  font-weight: var(--fl-typography-font-weight-bold);
+  letter-spacing: 0.06em;
+  padding: 0;
+  text-transform: uppercase;
+}
+.session-expired-disclosure {
+  align-items: center;
+  display: flex;
+  gap: var(--fl-layout-space-2);
+}
+.session-expired-disclosure::before {
+  content: "\203A";
+  font-size: var(--fl-typography-font-size-heading-sm);
+  line-height: 1;
+  transition: transform 0.15s ease;
+}
+.session-expired-disclosure[aria-expanded="true"]::before {
+  transform: rotate(90deg);
+}
+.session-expired-link {
+  text-decoration: underline;
+}
+@media (prefers-reduced-motion: reduce) {
+  .session-expired-disclosure::before {
+    transition: none;
+  }
+}

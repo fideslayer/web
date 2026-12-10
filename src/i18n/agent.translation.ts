@@ -32,9 +32,6 @@ export const AGENT_TRANSLATIONS = {
       "The assistant is temporarily unavailable. Your workspace remains available.",
     "agent.recovery.unavailable.title": "Assistant unavailable",
     "agent.sessionExpired.action": "Sign in again",
-    "agent.sessionExpired.detail":
-      "Your session has expired. Sign in again to continue using the assistant.",
-    "agent.sessionExpired.title": "Your session expired",
     "agent.suggestions.aria": "Suggested agent questions",
     "agent.suggestions.prompt": "Try asking",
   },
@@ -69,9 +66,6 @@ export const AGENT_TRANSLATIONS = {
       "सहायक अस्थायी रूप से अनुपलब्ध है। आपका कार्यस्थान उपलब्ध है।",
     "agent.recovery.unavailable.title": "सहायक अनुपलब्ध है",
     "agent.sessionExpired.action": "फिर से साइन इन करें",
-    "agent.sessionExpired.detail":
-      "आपका सत्र समाप्त हो गया है। सहायक का उपयोग जारी रखने के लिए फिर से साइन इन करें।",
-    "agent.sessionExpired.title": "आपका सत्र समाप्त हो गया है",
     "agent.suggestions.aria": "सुझाए गए एजेंट प्रश्न",
     "agent.suggestions.prompt": "पूछने का प्रयास करें",
   },
@@ -105,9 +99,6 @@ export const AGENT_TRANSLATIONS = {
       "El asistente no está disponible temporalmente. Tu espacio de trabajo sigue disponible.",
     "agent.recovery.unavailable.title": "Asistente no disponible",
     "agent.sessionExpired.action": "Inicia sesión de nuevo",
-    "agent.sessionExpired.detail":
-      "Tu sesión expiró. Inicia sesión de nuevo para seguir usando el asistente.",
-    "agent.sessionExpired.title": "Tu sesión expiró",
     "agent.suggestions.aria": "Preguntas sugeridas para el agente",
     "agent.suggestions.prompt": "Prueba a preguntar",
   },
@@ -140,9 +131,6 @@ export const AGENT_TRANSLATIONS = {
       "הסוכן אינו זמין זמנית. סביבת העבודה שלך נשארת זמינה.",
     "agent.recovery.unavailable.title": "הסוכן אינו זמין",
     "agent.sessionExpired.action": "כניסה מחדש",
-    "agent.sessionExpired.detail":
-      "תוקף ההפעלה פג. יש להיכנס מחדש כדי להמשיך להשתמש בסוכן.",
-    "agent.sessionExpired.title": "תוקף ההפעלה פג",
     "agent.suggestions.aria": "שאלות מוצעות לסוכן",
     "agent.suggestions.prompt": "אפשר לשאול",
   },

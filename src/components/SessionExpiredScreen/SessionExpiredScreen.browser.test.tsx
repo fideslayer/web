@@ -5,12 +5,13 @@ import { page } from "vitest/browser";
 import { I18nProvider } from "../../i18n";
 import { SessionExpiredScreen } from "./SessionExpiredScreen";
 
-const title = "Your session expired";
+const title = "You were signed out";
 const signInAgain = "Sign in again";
 
 let root: ReturnType<typeof createRoot> | undefined;
 let container: HTMLDivElement | undefined;
 let signInCalls = 0;
+let differentAccountCalls = 0;
 
 afterEach(() => {
   root?.unmount();
@@ -18,9 +19,10 @@ afterEach(() => {
   root = undefined;
   container = undefined;
   signInCalls = 0;
+  differentAccountCalls = 0;
 });
 
-test("continues sign-in through the expired-session recovery action", async () => {
+function renderScreen() {
   container = document.createElement("div");
   document.body.append(container);
 
@@ -29,6 +31,9 @@ test("continues sign-in through the expired-session recovery action", async () =
     <MantineProvider>
       <I18nProvider initialLocale="en">
         <SessionExpiredScreen
+          onDifferentAccount={() => {
+            differentAccountCalls += 1;
+          }}
           onSignIn={() => {
             signInCalls += 1;
           }}
@@ -36,6 +41,10 @@ test("continues sign-in through the expired-session recovery action", async () =
       </I18nProvider>
     </MantineProvider>,
   );
+}
+
+test("continues sign-in through the expired-session recovery action", async () => {
+  renderScreen();
 
   await expect
     .element(page.getByRole("heading", { name: title }))
@@ -43,4 +52,16 @@ test("continues sign-in through the expired-session recovery action", async () =
   await page.getByRole("button", { name: signInAgain }).click();
 
   expect(signInCalls).toBe(1);
+});
+
+test("explains the sign-out and offers a different account", async () => {
+  renderScreen();
+
+  await page.getByRole("button", { name: "Why do sessions expire?" }).click();
+  await expect
+    .element(page.getByText("Sessions end after a period without activity"))
+    .toBeVisible();
+  await page.getByRole("button", { name: "Use a different account" }).click();
+
+  expect(differentAccountCalls).toBe(1);
 });
