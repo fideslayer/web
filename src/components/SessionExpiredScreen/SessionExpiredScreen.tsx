@@ -38,11 +38,7 @@ export function SessionExpiredScreen({
         </div>
       }
       labelledBy="session-expired-title"
-      masthead={
-        // Product name is a non-translatable brand identifier.
-        // eslint-disable-next-line i18next/no-literal-string
-        <Masthead brand="FidesLayer" label={copy.masthead} />
-      }
+      masthead={<Masthead brand="FidesLayer" label={copy.masthead} />}
       sectionHeader={<SectionHeader label={copy.section} />}
     >
       <div className="swiss-auth-column">
