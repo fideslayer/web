@@ -10,6 +10,7 @@ export type LiveCopy = {
     trace: string;
     consoleLog: string;
     consoleErrors: string;
+    toolCallsTokens: string;
   };
 };
 
@@ -27,6 +28,7 @@ export const COPY_LIVE: Record<Locale, LiveCopy> = {
       trace: "Trace recording",
       consoleLog: "Console log",
       consoleErrors: "{count} errors",
+      toolCallsTokens: "Tool calls · tokens",
     },
   },
   hi: {
@@ -42,6 +44,7 @@ export const COPY_LIVE: Record<Locale, LiveCopy> = {
       trace: "ट्रेस रिकॉर्डिंग",
       consoleLog: "कंसोल लॉग",
       consoleErrors: "{count} त्रुटियाँ",
+      toolCallsTokens: "टूल कॉल · टोकन",
     },
   },
   es: {
@@ -57,6 +60,7 @@ export const COPY_LIVE: Record<Locale, LiveCopy> = {
       trace: "Grabación de traza",
       consoleLog: "Registro de consola",
       consoleErrors: "{count} errores",
+      toolCallsTokens: "Llamadas a herramientas · tokens",
     },
   },
   he: {
@@ -72,6 +76,7 @@ export const COPY_LIVE: Record<Locale, LiveCopy> = {
       trace: "הקלטת מעקב",
       consoleLog: "יומן קונסולה",
       consoleErrors: "{count} שגיאות",
+      toolCallsTokens: "קריאות לכלים · טוקנים",
     },
   },
 };

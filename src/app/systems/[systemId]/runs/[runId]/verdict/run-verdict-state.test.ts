@@ -127,6 +127,7 @@ describe("runningFacts", () => {
       result: null,
       traceStatus: "recording",
       consoleErrors: 1,
+      usage: null,
     });
   });
 });

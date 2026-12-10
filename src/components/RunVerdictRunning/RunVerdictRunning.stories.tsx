@@ -36,6 +36,7 @@ const meta = {
       "09:15:02 systems list step 1/5 ok",
       "09:15:40 open Systems list (running)",
     ],
+    usage: { tool_calls: 37, tokens: 48200 },
   },
 } satisfies Meta<typeof RunVerdictRunning>;
 
@@ -64,3 +65,5 @@ export const Hebrew: Story = {
   },
   parameters: { locale: "he" },
 };
+
+export const WithoutUsage: Story = { args: { usage: null } };

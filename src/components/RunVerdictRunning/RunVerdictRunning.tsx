@@ -1,3 +1,4 @@
+import type { RunUsage } from "../../apiTypes";
 import { fill, useRunVerdictCopy } from "../RunVerdict/run-verdict-copy";
 import type { RunReportStep } from "../RunVerdictReport/RunVerdictReport";
 import "../RunVerdict/RunVerdict.css";
@@ -15,7 +16,22 @@ export type RunVerdictRunningProperties = {
   consoleErrors: number;
   steps: RunReportStep[];
   logLines: string[];
+  usage?: RunUsage | null;
 };
+
+/** Shows the usage row only when the agent reported a counter. */
+function usageLabel(usage: RunUsage | null): string | null {
+  if (!usage || (usage.tool_calls == null && usage.tokens == null)) return null;
+  const tokens = usage.tokens == null ? "-" : compactTokens(usage.tokens);
+  return `${usage.tool_calls ?? "-"} · ${tokens}`;
+}
+
+/** 48200 reads as "48.2k"; counts under 1000 stay exact. */
+function compactTokens(value: number): string {
+  return value < 1000
+    ? String(value)
+    : `${(value / 1000).toFixed(1).replace(/\.0$/, "")}k`;
+}
 
 /** Deep running view: live run facts, progress steps and the newest log lines. */
 export function RunVerdictRunning({
@@ -30,6 +46,7 @@ export function RunVerdictRunning({
   consoleErrors,
   steps,
   logLines,
+  usage = null,
 }: RunVerdictRunningProperties) {
   const copy = useRunVerdictCopy();
   const startedTime = startedAt
@@ -57,6 +74,7 @@ export function RunVerdictRunning({
       copy.facts.consoleLog,
       fill(copy.facts.consoleErrors, { count: consoleErrors }),
     ],
+    [copy.facts.toolCallsTokens, usageLabel(usage)],
   ];
 
   return (

@@ -109,6 +109,7 @@ export function runningFacts(evidence: Evidence, now: Date) {
     result: run.review_decision ?? null,
     traceStatus: evidence.trace?.trace_status ?? null,
     consoleErrors: errors,
+    usage: run.usage ?? null,
   };
 }
 
