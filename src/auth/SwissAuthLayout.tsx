@@ -4,11 +4,13 @@ import "./swiss-auth-layout.css";
 
 export function SwissAuthLayout({
   children,
+  footer,
   labelledBy,
   masthead,
   sectionHeader,
 }: {
   children: ReactNode;
+  footer?: ReactNode;
   labelledBy: string;
   masthead: ReactNode;
   sectionHeader: ReactNode;
@@ -18,6 +20,7 @@ export function SwissAuthLayout({
       {masthead}
       {sectionHeader}
       <div className="swiss-auth-layout-body">{children}</div>
+      {footer}
     </main>
   );
 }
