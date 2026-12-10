@@ -1,6 +1,6 @@
 // cspell:disable
 
-export const RUN_VERDICT_TRANSLATIONS = {
+const RUN_VERDICT_TRANSLATIONS = {
   en: {
     "ui.runVerdict.verdictLabel": "Verdict",
     "ui.runVerdict.subtitleRun": "Run {runId}",
