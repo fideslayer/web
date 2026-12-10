@@ -2,13 +2,16 @@
 
 import dynamic from "next/dynamic";
 
-const RunVerdictRoute = dynamic(
-  async () => import("../../../../../../src/next/RunVerdictRoute"),
+const RunVerdictPage = dynamic(
+  async () =>
+    import("../../../../../../src/app/systems/[systemId]/runs/[runId]/verdict/RunVerdictPage").then(
+      (module) => module.RunVerdictPage,
+    ),
   {
     ssr: false,
   },
 );
 
 export default function RunVerdictClient() {
-  return <RunVerdictRoute />;
+  return <RunVerdictPage />;
 }
