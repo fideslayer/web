@@ -93,6 +93,7 @@ export function normalizeRun(run: RunResponse): Run {
     finished_at: run.finished_at ?? null,
     report: run.report ?? null,
     report_answers: run.report_answers ?? null,
+    steps: run.steps ?? null,
     review_decision: run.review_decision ?? null,
     review_note: run.review_note ?? null,
     reviewed_at: run.reviewed_at ?? null,

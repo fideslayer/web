@@ -29,7 +29,8 @@ const STEP_STATE: Record<RunStepResult["status"], RunReportStep["state"]> = {
 
 /** Formats a step duration as "m:ss". Null when the agent reported no duration. */
 export function formatStepDuration(durationMs: number | null | undefined) {
-  if (durationMs == null) return null;
+  if (durationMs == null || !Number.isFinite(durationMs) || durationMs < 0)
+    return null;
   const totalSeconds = Math.round(durationMs / 1000);
   const minutes = Math.floor(totalSeconds / 60);
   return `${minutes}:${String(totalSeconds % 60).padStart(2, "0")}`;
@@ -40,7 +41,7 @@ export function reportStepRows(run: Pick<Run, "steps">): RunReportStep[] {
   return (run.steps ?? []).map((step) => ({
     label: step.key,
     detail: step.note ?? "",
-    state: STEP_STATE[step.status],
+    state: STEP_STATE[step.status] ?? "pending",
     durationLabel: formatStepDuration(step.duration_ms),
   }));
 }
@@ -106,7 +107,14 @@ export function RunVerdictReport({
             >
               <span className="run-verdict-label">{step.label}</span>
               <span className="run-verdict-body">{step.detail}</span>
-              {step.durationLabel && <span>{step.durationLabel}</span>}
+              {step.durationLabel && (
+                <time
+                  className="run-verdict-duration"
+                  aria-label={`${copy.runReport.duration} ${step.durationLabel}`}
+                >
+                  {step.durationLabel}
+                </time>
+              )}
             </li>
           ))}
         </ol>
