@@ -22,6 +22,7 @@ export function SessionExpiredRoute({
     <Suspense fallback={<AuthLoadingScreen />}>
       <LazySessionExpiredScreen
         onDifferentAccount={onDifferentAccount}
+        returnTo={returnTo}
         onSignIn={() => {
           void loginWithRedirect({ appState: { returnTo } });
         }}

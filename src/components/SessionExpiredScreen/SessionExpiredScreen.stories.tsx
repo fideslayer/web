@@ -9,6 +9,7 @@ const meta = {
   args: {
     onSignIn: () => undefined,
     onDifferentAccount: () => undefined,
+    returnTo: "/runs/example",
   },
 } satisfies Meta<typeof SessionExpiredScreen>;
 

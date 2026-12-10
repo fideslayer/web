@@ -37,6 +37,7 @@ function renderScreen() {
           onSignIn={() => {
             signInCalls += 1;
           }}
+          returnTo="/runs/example"
         />
       </I18nProvider>
     </MantineProvider>,

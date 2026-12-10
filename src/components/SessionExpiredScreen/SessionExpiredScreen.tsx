@@ -9,9 +9,11 @@ import "./SessionExpiredScreen.css";
 export function SessionExpiredScreen({
   onSignIn,
   onDifferentAccount,
+  returnTo,
 }: {
   onSignIn: () => void;
   onDifferentAccount: () => void;
+  returnTo: string;
 }) {
   const { locale } = useTranslation();
   const copy = SESSION_EXPIRED_COPY[locale];
@@ -46,6 +48,10 @@ export function SessionExpiredScreen({
           {copy.title}
         </h1>
         <p className="swiss-auth-body-text">{copy.detail}</p>
+        <p className="session-expired-return">
+          <span className="swiss-auth-label">{copy.afterSignIn}</span>
+          <span className="session-expired-return-path">{returnTo}</span>
+        </p>
       </div>
       <div className="swiss-auth-column">
         <button

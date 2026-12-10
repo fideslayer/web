@@ -7,6 +7,7 @@ export const SESSION_EXPIRED_COPY: Record<
   Locale,
   {
     action: string;
+    afterSignIn: string;
     detail: string;
     differentAccount: string;
     masthead: string;
@@ -17,6 +18,7 @@ export const SESSION_EXPIRED_COPY: Record<
   }
 > = {
   en: {
+    afterSignIn: "After sign-in",
     action: "Sign in again",
     detail:
       "For your security, FidesLayer signs you out after a period without activity. Your runs and approvals are safe.",
@@ -32,6 +34,7 @@ export const SESSION_EXPIRED_COPY: Record<
     whyTrigger: "Why do sessions expire?",
   },
   es: {
+    afterSignIn: "Después de iniciar sesión",
     action: "Inicia sesión de nuevo",
     detail:
       "Por tu seguridad, FidesLayer cierra la sesión tras un periodo sin actividad. Tus ejecuciones y aprobaciones están a salvo.",
@@ -47,6 +50,7 @@ export const SESSION_EXPIRED_COPY: Record<
     whyTrigger: "¿Por qué caducan las sesiones?",
   },
   hi: {
+    afterSignIn: "साइन इन के बाद",
     action: "फिर से साइन इन करें",
     detail:
       "सुरक्षा के लिए, निष्क्रियता की एक अवधि के बाद FidesLayer आपको साइन आउट कर देता है। आपके रन और अनुमोदन सुरक्षित हैं।",
@@ -62,6 +66,7 @@ export const SESSION_EXPIRED_COPY: Record<
     whyTrigger: "सत्र क्यों समाप्त होते हैं?",
   },
   he: {
+    afterSignIn: "אחרי הכניסה",
     action: "כניסה מחדש",
     detail:
       "לשם אבטחה, FidesLayer מנתק את הכניסה לאחר תקופה ללא פעילות. ההרצות והאישורים שלך שמורים.",
