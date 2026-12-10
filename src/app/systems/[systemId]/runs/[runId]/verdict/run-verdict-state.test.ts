@@ -9,15 +9,12 @@ import {
   formatDuration,
   liveLogLines,
   resolveRunVerdictState,
+  runningFacts,
+  verdictLinks,
 } from "./run-verdict-state";
 
 function run(overrides: Partial<Run>): Run {
-  return {
-    id: "run_1",
-    status: "done",
-    review_decision: null,
-    ...overrides,
-  } as Run;
+  return { id: "r", status: "done", ...overrides } as Run;
 }
 
 function artifact(overrides: Partial<ArtifactReference>): ArtifactReference {
@@ -98,19 +95,52 @@ describe("liveLogLines", () => {
 });
 
 describe("formatDuration", () => {
+  const start = "2026-12-10T09:00:00Z";
   it("formats minutes and zero-padded seconds", () => {
-    expect(formatDuration("2026-12-10T09:00:00Z", "2026-12-10T09:03:00Z")).toBe(
-      "3m 00s",
-    );
-    expect(formatDuration("2026-12-10T09:00:00Z", "2026-12-10T09:01:05Z")).toBe(
-      "1m 05s",
-    );
+    expect(formatDuration(start, "2026-12-10T09:03:00Z")).toBe("3m 00s");
+    expect(formatDuration(start, "2026-12-10T09:01:05Z")).toBe("1m 05s");
   });
+  it("returns null without an end or with reversed times", () => {
+    expect(formatDuration(start, null)).toBeNull();
+    expect(formatDuration("2026-12-10T09:03:00Z", start)).toBeNull();
+  });
+});
 
-  it("returns null when the run has no end or the times are reversed", () => {
-    expect(formatDuration("2026-12-10T09:00:00Z", null)).toBeNull();
-    expect(
-      formatDuration("2026-12-10T09:03:00Z", "2026-12-10T09:00:00Z"),
-    ).toBeNull();
+describe("runningFacts", () => {
+  it("maps the run and its evidence to live facts", () => {
+    const evidence = {
+      run: {
+        created_at: "2026-12-10T09:14:02Z",
+        execution_target: "local_agent",
+        environment: { key: "staging" },
+      },
+      run_timeline: [{ label: "Open Systems list", detail: "click" }],
+      logs: ["09:14:03 agent connected", "09:15:40 error: banner visible"],
+      trace: { trace_status: "recording" },
+    } as unknown as Evidence;
+    expect(runningFacts(evidence, new Date("2026-12-10T09:15:14Z"))).toEqual({
+      executionTarget: "local_agent",
+      environmentKey: "staging",
+      startedAt: "2026-12-10T09:14:02Z",
+      elapsedLabel: "1m 12s",
+      latestStep: { label: "Open Systems list", detail: "click" },
+      result: null,
+      traceStatus: "recording",
+      consoleErrors: 1,
+    });
+  });
+});
+
+describe("verdictLinks", () => {
+  it("links to the report and to the not-applicable page with the PR query", () => {
+    const query = { repository: "acme/web", pr: "7", sha: "a".repeat(40) };
+    expect(verdictLinks("sys-1", "run-1", query)).toEqual({
+      report: "/systems/sys-1/runs/run-1/report",
+      notApplicable: `/systems/sys-1/not-applicable?repository=acme/web&pr=7&sha=${"a".repeat(40)}`,
+    });
+  });
+  it("omits the not-applicable link without a pull request", () => {
+    const none = { repository: "", pr: "", sha: "" };
+    expect(verdictLinks("s", "r", none).notApplicable).toBeNull();
   });
 });

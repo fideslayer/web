@@ -90,3 +90,36 @@ export function formatDuration(
   if (!Number.isFinite(seconds) || seconds < 0) return null;
   return `${Math.floor(seconds / 60)}m ${String(seconds % 60).padStart(2, "0")}s`;
 }
+
+/** Live facts for the deep running view. Elapsed time is measured to `now`. */
+export function runningFacts(evidence: Evidence, now: Date) {
+  const { run } = evidence;
+  const last = evidence.run_timeline[evidence.run_timeline.length - 1];
+  const errors = evidence.logs.filter((line) => /error/i.test(line)).length;
+  return {
+    executionTarget: run.execution_target ?? null,
+    environmentKey: run.environment?.key ?? null,
+    startedAt: run.created_at,
+    elapsedLabel: formatDuration(run.created_at, now.toISOString()),
+    latestStep: last ? { label: last.label, detail: last.detail ?? "" } : null,
+    result: run.review_decision ?? null,
+    traceStatus: evidence.trace?.trace_status ?? null,
+    consoleErrors: errors,
+  };
+}
+
+/** Hrefs for the verdict page links. The not-applicable link needs the pull request query. */
+export function verdictLinks(
+  systemId: string,
+  runId: string,
+  { repository, pr, sha }: { repository: string; pr: string; sha: string },
+) {
+  const base = `/systems/${encodeURIComponent(systemId)}`;
+  return {
+    report: `${base}/runs/${encodeURIComponent(runId)}/report`,
+    notApplicable:
+      repository && pr && sha
+        ? `${base}/not-applicable?repository=${repository}&pr=${pr}&sha=${sha}`
+        : null,
+  };
+}

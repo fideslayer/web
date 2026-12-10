@@ -1,7 +1,7 @@
 import { fill, useRunVerdictCopy } from "../RunVerdict/run-verdict-copy";
 import "../RunVerdict/RunVerdict.css";
 
-type RunReportStep = {
+export type RunReportStep = {
   label: string;
   detail: string;
   state: "complete" | "active" | "pending" | "blocked";

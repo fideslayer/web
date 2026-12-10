@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import {
   fill,
@@ -11,13 +11,17 @@ import {
   EnforcementOffMasthead,
   type CopyState,
 } from "../../../enforcement-off/EnforcementOffMasthead";
+import { readEnforcementOffParams } from "../../../enforcement-off/enforcement-off-params";
 import {
   findBugVideoUrl,
   liveLogLines,
   RUN_VERDICT_WORD,
+  verdictLinks,
+  runningFacts,
   resolveRunVerdictState,
   type RunVerdictState,
 } from "./run-verdict-state";
+import { RunVerdictRunning } from "../../../../../../components/RunVerdictRunning/RunVerdictRunning";
 import "./run-verdict-page.css";
 import "./run-verdict-blocks.css";
 
@@ -44,8 +48,12 @@ export function RunVerdictPage() {
       : "neutral";
   const bugVideo =
     state === "no-go" ? findBugVideoUrl(evidence?.artifact_manifest) : null;
-  const logLines = state === "running" ? liveLogLines(evidence) : [];
   const runHref = APP_PATHS.systemRun(systemId, runId);
+  const links = verdictLinks(
+    systemId,
+    runId,
+    readEnforcementOffParams(useSearchParams()),
+  );
 
   async function copyAgentPrompt() {
     const prompt = fill(copy.runVerdict.promptText, {
@@ -109,28 +117,13 @@ export function RunVerdictPage() {
       ) : null}
 
       {state === "running" && evidence ? (
-        <ol
-          className="run-verdict-progress"
-          aria-label={copy.runVerdict.progressLabel}
-        >
-          {evidence.run_progress.map((item) => (
-            <li
-              className={`run-verdict-step run-verdict-step-${item.state}`}
-              key={item.phase}
-            >
-              {item.label}
-            </li>
-          ))}
-        </ol>
+        <RunVerdictRunning
+          {...runningFacts(evidence, new Date())}
+          logLines={liveLogLines(evidence, 8)}
+          runId={runId}
+          steps={evidence.run_progress}
+        />
       ) : null}
-      {logLines.length > 0 && (
-        <pre
-          className="run-verdict-log"
-          aria-label={copy.runVerdict.liveLogLabel}
-        >
-          {logLines.join("\n")}
-        </pre>
-      )}
       {bugVideo ? (
         <figure className="run-verdict-video">
           <video controls preload="metadata" src={bugVideo} />
@@ -143,6 +136,15 @@ export function RunVerdictPage() {
       <Link className="run-verdict-action" href={runHref}>
         {copy.runVerdict.openRun}
       </Link>
+      <nav aria-label={copy.links.label}>
+        <Link href={links.report}>{copy.links.report}</Link>
+        {links.notApplicable && (
+          <>
+            {" · "}
+            <Link href={links.notApplicable}>{copy.links.notApplicable}</Link>
+          </>
+        )}
+      </nav>
     </section>
   );
 }
