@@ -1,0 +1,42 @@
+import { useTranslation } from "../../i18n";
+import { MCP_AUTHORIZATION_COPY } from "./mcp-authorization-copy";
+import { APP_PATHS } from "../../app/paths";
+import { McpAuthorizationFrame } from "./McpAuthorizationFrame";
+
+/** The page shown when the approval token is missing or invalid (C4). */
+export function McpInvalidRequest() {
+  const { locale } = useTranslation();
+  const copy = MCP_AUTHORIZATION_COPY[locale];
+  return (
+    <McpAuthorizationFrame>
+      <p className="mcp-authorization-status" role="alert">
+        {copy.invalidStatus}
+      </p>
+      <h1>{copy.invalidTitle}</h1>
+      <p className="mcp-authorization-body">{copy.invalidDescription}</p>
+    </McpAuthorizationFrame>
+  );
+}
+
+/** C5: an agent gets access to one workspace, so the person creates one first. */
+export function McpNoWorkspace({ userId }: { userId?: string }) {
+  const { locale } = useTranslation();
+  const copy = MCP_AUTHORIZATION_COPY[locale];
+  return (
+    <McpAuthorizationFrame>
+      <p className="mcp-authorization-status mcp-authorization-status-warning">
+        {copy.noWorkspaceStatus}
+      </p>
+      <h1>{copy.noWorkspaceTitle}</h1>
+      <p className="mcp-authorization-body">{copy.noWorkspaceDescription}</p>
+      {userId ? (
+        <a
+          className="mcp-authorization-action"
+          href={APP_PATHS.newWorkspace(userId)}
+        >
+          {copy.noWorkspaceAction}
+        </a>
+      ) : null}
+    </McpAuthorizationFrame>
+  );
+}
