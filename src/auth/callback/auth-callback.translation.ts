@@ -1,5 +1,10 @@
 export const AUTH_CALLBACK_TRANSLATIONS = {
   en: {
+    "app.auth.error.body":
+      "We could not verify your sign-in. Sign out, then try again.",
+    "app.auth.error.section": "Error",
+    "app.auth.error.status":
+      "The sign-in did not complete at the identity provider.",
     "app.auth.callback.detail":
       "We’re securely confirming your session and will take you to your workspace automatically.",
     "app.auth.callback.privacy":
@@ -18,6 +23,11 @@ export const AUTH_CALLBACK_TRANSLATIONS = {
       "Check your email. Open the sign-in link in this browser to continue.",
   },
   es: {
+    "app.auth.error.body":
+      "No pudimos verificar tu inicio de sesión. Cierra la sesión y vuelve a intentarlo.",
+    "app.auth.error.section": "Error",
+    "app.auth.error.status":
+      "El inicio de sesión no se completó en el proveedor de identidad.",
     "app.auth.callback.detail":
       "Estamos confirmando tu sesión de forma segura y te llevaremos a tu espacio de trabajo automáticamente.",
     "app.auth.callback.privacy":
@@ -37,6 +47,10 @@ export const AUTH_CALLBACK_TRANSLATIONS = {
       "Revisa tu correo. Abre el enlace de inicio de sesión en este navegador para continuar.",
   },
   he: {
+    "app.auth.error.body":
+      "לא הצלחנו לאמת את הכניסה שלך. יש להתנתק ולנסות שוב.",
+    "app.auth.error.section": "שגיאה",
+    "app.auth.error.status": "הכניסה לא הושלמה אצל ספק הזהות.",
     "app.auth.callback.detail":
       "אנחנו מאמתים את ההפעלה שלך באופן מאובטח ונעביר אותך לסביבת העבודה באופן אוטומטי.",
     "app.auth.callback.privacy":
@@ -55,6 +69,10 @@ export const AUTH_CALLBACK_TRANSLATIONS = {
       "יש לבדוק את האימייל. יש לפתוח את קישור הכניסה בדפדפן הזה כדי להמשיך.",
   },
   hi: {
+    "app.auth.error.body":
+      "हम आपके साइन-इन की पुष्टि नहीं कर सके। साइन आउट करें और फिर से प्रयास करें।",
+    "app.auth.error.section": "त्रुटि",
+    "app.auth.error.status": "पहचान प्रदाता पर साइन-इन पूरा नहीं हुआ।",
     "app.auth.callback.detail":
       "हम आपके सत्र की सुरक्षित रूप से पुष्टि कर रहे हैं और आपको अपने-आप आपके कार्यस्थान पर ले जाएंगे।",
     "app.auth.callback.privacy":

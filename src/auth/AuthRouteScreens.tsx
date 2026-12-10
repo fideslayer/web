@@ -1,9 +1,9 @@
 import { Masthead } from "../components/Masthead";
 import { Rule } from "../components/Rule";
 import { SectionHeader } from "../components/SectionHeader";
-import { AuthScreen } from "./AuthScreen";
-import { SwissAuthLayout } from "./SwissAuthLayout";
 import { useTranslation } from "../i18n";
+import { SwissAuthLayout } from "./SwissAuthLayout";
+import "./swiss-auth-error.css";
 
 export function AuthLoadingScreen() {
   const { t } = useTranslation();
@@ -56,19 +56,52 @@ function HourglassIcon() {
   );
 }
 
+// ponytail: raw error messages can carry provider codes, so the screen shows one fixed safe sentence.
+// Drop the detail prop from callers when AuthenticatedRoute.tsx is next edited.
 export function AuthErrorScreen({
-  detail,
   onSignOut,
 }: {
-  detail: string;
+  detail?: string;
   onSignOut: () => void;
 }) {
   const { t } = useTranslation();
   return (
-    <AuthScreen title={t("app.auth.error.title")} detail={detail}>
-      <button onClick={onSignOut} type="button">
-        {t("app.auth.signOut")}
-      </button>
-    </AuthScreen>
+    <SwissAuthLayout
+      labelledBy="auth-error-title"
+      masthead={
+        <Masthead
+          brand={t("app.brand.name")}
+          label={t("app.auth.checkingSession.signIn")}
+        />
+      }
+      sectionHeader={<SectionHeader label={t("app.auth.error.section")} />}
+    >
+      <div className="swiss-auth-column">
+        <h1 className="swiss-auth-title" id="auth-error-title">
+          {t("app.auth.error.title")}
+        </h1>
+        <p className="swiss-auth-body-text">{t("app.auth.error.body")}</p>
+      </div>
+      <div className="swiss-auth-column">
+        <div className="swiss-auth-status" role="alert">
+          <span
+            aria-hidden="true"
+            className="swiss-auth-icon swiss-auth-icon-xmark"
+          />
+          <span className="swiss-auth-status-text">
+            {t("app.auth.error.status")}
+          </span>
+        </div>
+        <button className="swiss-auth-action" onClick={onSignOut} type="button">
+          <span className="swiss-auth-action-label">
+            {t("app.auth.signOut")}
+          </span>
+          <span
+            aria-hidden="true"
+            className="swiss-auth-icon swiss-auth-icon-arrow"
+          />
+        </button>
+      </div>
+    </SwissAuthLayout>
   );
 }

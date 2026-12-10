@@ -1,0 +1,50 @@
+.swiss-auth-status {
+  align-items: center;
+  display: flex;
+  gap: var(--fl-layout-space-2);
+}
+.swiss-auth-icon-xmark,
+.swiss-auth-icon-arrow {
+  background: currentColor;
+}
+.swiss-auth-icon-xmark {
+  color: var(--fl-color-status-danger-text);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M12 24C15.1826 24 18.2348 22.7357 20.4853 20.4853C22.7357 18.2348 24 15.1826 24 12C24 8.8174 22.7357 5.76516 20.4853 3.51472C18.2348 1.26428 15.1826 0 12 0C8.8174 0 5.76516 1.26428 3.51472 3.51472C1.26428 5.76516 0 8.8174 0 12C0 15.1826 1.26428 18.2348 3.51472 20.4853C5.76516 22.7357 8.8174 24 12 24ZM7.82812 7.82812C8.26875 7.3875 8.98125 7.3875 9.41719 7.82812L11.9953 10.4062L14.5734 7.82812C15.0141 7.3875 15.7266 7.3875 16.1625 7.82812C16.5984 8.26875 16.6031 8.98125 16.1625 9.41719L13.5844 11.9953L16.1625 14.5734C16.6031 15.0141 16.6031 15.7266 16.1625 16.1625C15.7219 16.5984 15.0094 16.6031 14.5734 16.1625L11.9953 13.5844L9.41719 16.1625C8.97656 16.6031 8.26406 16.6031 7.82812 16.1625C7.39219 15.7219 7.3875 15.0094 7.82812 14.5734L10.4062 11.9953L7.82812 9.41719C7.3875 8.97656 7.3875 8.26406 7.82812 7.82812Z%22/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M12 24C15.1826 24 18.2348 22.7357 20.4853 20.4853C22.7357 18.2348 24 15.1826 24 12C24 8.8174 22.7357 5.76516 20.4853 3.51472C18.2348 1.26428 15.1826 0 12 0C8.8174 0 5.76516 1.26428 3.51472 3.51472C1.26428 5.76516 0 8.8174 0 12C0 15.1826 1.26428 18.2348 3.51472 20.4853C5.76516 22.7357 8.8174 24 12 24ZM7.82812 7.82812C8.26875 7.3875 8.98125 7.3875 9.41719 7.82812L11.9953 10.4062L14.5734 7.82812C15.0141 7.3875 15.7266 7.3875 16.1625 7.82812C16.5984 8.26875 16.6031 8.98125 16.1625 9.41719L13.5844 11.9953L16.1625 14.5734C16.6031 15.0141 16.6031 15.7266 16.1625 16.1625C15.7219 16.5984 15.0094 16.6031 14.5734 16.1625L11.9953 13.5844L9.41719 16.1625C8.97656 16.6031 8.26406 16.6031 7.82812 16.1625C7.39219 15.7219 7.3875 15.0094 7.82812 14.5734L10.4062 11.9953L7.82812 9.41719C7.3875 8.97656 7.3875 8.26406 7.82812 7.82812Z%22/%3E%3C/svg%3E");
+}
+.swiss-auth-icon-arrow {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M23.5594 13.0594C24.1453 12.4734 24.1453 11.5219 23.5594 10.9359L16.0594 3.43594C15.4734 2.85 14.5219 2.85 13.9359 3.43594C13.35 4.02188 13.35 4.97344 13.9359 5.55938L18.8766 10.5H1.5C0.670312 10.5 0 11.1703 0 12C0 12.8297 0.670312 13.5 1.5 13.5H18.8766L13.9359 18.4406C13.35 19.0266 13.35 19.9781 13.9359 20.5641C14.5219 21.15 15.4734 21.15 16.0594 20.5641L23.5594 13.0641V13.0594Z%22/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M23.5594 13.0594C24.1453 12.4734 24.1453 11.5219 23.5594 10.9359L16.0594 3.43594C15.4734 2.85 14.5219 2.85 13.9359 3.43594C13.35 4.02188 13.35 4.97344 13.9359 5.55938L18.8766 10.5H1.5C0.670312 10.5 0 11.1703 0 12C0 12.8297 0.670312 13.5 1.5 13.5H18.8766L13.9359 18.4406C13.35 19.0266 13.35 19.9781 13.9359 20.5641C14.5219 21.15 15.4734 21.15 16.0594 20.5641L23.5594 13.0641V13.0594Z%22/%3E%3C/svg%3E");
+}
+.swiss-auth-status-text {
+  color: var(--fl-color-status-danger-text);
+  font-size: var(--fl-typography-font-size-body-sm);
+  font-weight: var(--fl-typography-font-weight-medium);
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+.swiss-auth-action {
+  align-items: center;
+  align-self: flex-start;
+  background: var(--fl-color-ink);
+  border: 0;
+  border-radius: 0;
+  color: var(--fl-color-paper);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  gap: var(--fl-layout-space-3);
+  padding: var(--fl-layout-space-3) var(--fl-layout-space-6);
+}
+.swiss-auth-action:focus-visible {
+  outline: 0.125rem solid var(--fl-color-focus-ring);
+  outline-offset: 0.125rem;
+}
+.swiss-auth-action-label {
+  font-size: var(--fl-typography-font-size-body-sm);
+  font-weight: var(--fl-typography-font-weight-medium);
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
