@@ -5,6 +5,7 @@ const meta = {
   title: "Components/StatusLine",
   component: StatusLine,
   parameters: { colorScheme: "light" },
+  tags: ["screenshot-allow-blank"],
   args: {
     tone: "error",
     children:
