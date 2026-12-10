@@ -67,7 +67,7 @@
 }
 
 .enforcement-off-figure {
-  border-top: 0.0625rem solid var(--enforcement-off-amber);
+  border-top: var(--fl-stroke-width-default) solid var(--enforcement-off-amber);
   color: var(--enforcement-off-amber);
 }
 
