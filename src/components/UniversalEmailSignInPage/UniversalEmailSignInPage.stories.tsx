@@ -11,58 +11,32 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const neverResolves = () => new Promise<void>(() => {});
-const rejects = () => Promise.reject(new Error("Send failed."));
-
-// Fills the controlled email input the way a user would, so React sees the change.
-function fillEmail(canvasElement: HTMLElement) {
-  const input = canvasElement.querySelector("input");
-  if (!input) return null;
-  const setValue = Object.getOwnPropertyDescriptor(
-    HTMLInputElement.prototype,
-    "value",
-  )?.set;
-  setValue?.call(input, "dev@acme.dev");
-  input.dispatchEvent(new Event("input", { bubbles: true }));
-  return input;
-}
-
-function clickButton(canvasElement: HTMLElement, name: string) {
-  const button = Array.from(canvasElement.querySelectorAll("button")).find(
-    (candidate) => candidate.textContent?.trim().startsWith(name),
-  );
-  button?.click();
-}
+const loginWithRedirect = () => Promise.resolve();
+const acme = "dev@acme.dev";
+// A known mail domain shows the green "Open inbox" button.
+const gmail = "dev@gmail.com";
 
 export const Idle: Story = {
-  args: { loginWithRedirect: () => Promise.resolve() },
+  args: { loginWithRedirect },
 };
 
 export const Active: Story = {
-  args: { loginWithRedirect: () => Promise.resolve() },
+  args: { loginWithRedirect, initialEmail: acme },
   play: ({ canvasElement }) => {
-    fillEmail(canvasElement)?.focus();
+    canvasElement.querySelector("input")?.focus();
   },
 };
 
 export const Sending: Story = {
-  args: { loginWithRedirect: neverResolves },
-  play: ({ canvasElement }) => {
-    fillEmail(canvasElement);
-    clickButton(canvasElement, "Email me a link");
-  },
+  args: { loginWithRedirect, initialEmail: acme, initialPhase: "sending" },
 };
 
 export const LinkSent: Story = {
-  args: { loginWithRedirect: () => Promise.resolve(), initialLinkSent: true },
+  args: { loginWithRedirect, initialEmail: gmail, initialLinkSent: true },
 };
 
 export const SendError: Story = {
-  args: { loginWithRedirect: rejects },
-  play: ({ canvasElement }) => {
-    fillEmail(canvasElement);
-    clickButton(canvasElement, "Email me a link");
-  },
+  args: { loginWithRedirect, initialEmail: acme, initialPhase: "error" },
 };
 
 export const IdleDark: Story = {
@@ -101,6 +75,15 @@ export const IdleHebrew: Story = {
 
 export const LinkSentHebrew: Story = {
   ...LinkSent,
+  render: (args) => (
+    <I18nProvider initialLocale="he">
+      <UniversalEmailSignIn {...args} />
+    </I18nProvider>
+  ),
+};
+
+export const SendErrorHebrew: Story = {
+  ...SendError,
   render: (args) => (
     <I18nProvider initialLocale="he">
       <UniversalEmailSignIn {...args} />

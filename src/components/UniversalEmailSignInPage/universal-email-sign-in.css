@@ -18,8 +18,8 @@
   padding: 0 var(--fl-layout-space-4);
   width: 100%;
 }
-/* Active field: heavy ink border, same as the Figma Active state. */
-.ue-input:focus-visible {
+/* Active field: heavy ink border, same as the Figma Active state; also the keyboard focus ring. */
+.ue-input:focus {
   border-width: var(--fl-stroke-width-heavy);
   border-color: var(--fl-color-ink);
   outline: none;

@@ -1,4 +1,6 @@
 import type { FormEvent, RefObject } from "react";
+import type { EmailSignInCopy } from "../../auth/email-sign-in-copy";
+import { fillEmail } from "../../auth/email-sign-in-copy";
 import { useTranslation } from "../../i18n";
 import "./universal-email-sign-in.css";
 import "./universal-email-status.css";
@@ -11,6 +13,7 @@ export function EmailEntryContent({
   address,
   codeBusy,
   codeError,
+  copy,
   email,
   formRef,
   onEmailChange,
@@ -21,6 +24,7 @@ export function EmailEntryContent({
   address: string;
   codeBusy: boolean;
   codeError: string | null;
+  copy: EmailSignInCopy;
   email: string;
   formRef: RefObject<HTMLFormElement>;
   onEmailChange: (value: string) => void;
@@ -32,9 +36,9 @@ export function EmailEntryContent({
   const sending = phase === "sending";
   const failed = phase === "error";
   const statusText = sending
-    ? t("app.auth.magicLink.sending", { email: address })
+    ? fillEmail(copy.sending, address)
     : failed
-      ? t("app.auth.magicLink.sendError")
+      ? copy.sendError
       : codeError;
 
   return (
@@ -44,9 +48,7 @@ export function EmailEntryContent({
           {t("app.auth.signIn.title")}
         </h1>
         <p className="swiss-auth-body-text">
-          {sending
-            ? t("app.auth.magicLink.sendingDetail")
-            : t("app.auth.passwordless.detail")}
+          {sending ? copy.sendingDetail : copy.detail}
         </p>
       </div>
       <form
@@ -86,11 +88,7 @@ export function EmailEntryContent({
             disabled={sending || codeBusy}
             onClick={onSendLink}
           >
-            {sending
-              ? t("app.auth.magicLink.sendingButton")
-              : failed
-                ? t("app.auth.magicLink.sendAgain")
-                : t("app.auth.magicLink.send")}
+            {sending ? copy.sendingButton : failed ? copy.sendAgain : copy.send}
             <ArrowIcon />
           </button>
           <button
@@ -98,7 +96,7 @@ export function EmailEntryContent({
             type="submit"
             disabled={sending || codeBusy}
           >
-            {t("app.auth.passwordless.code")}
+            {copy.code}
           </button>
         </div>
         <div className="ue-status" role="status" aria-live="polite">

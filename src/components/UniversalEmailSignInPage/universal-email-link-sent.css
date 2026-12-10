@@ -1,6 +1,11 @@
 .ue-success {
   color: var(--fl-color-status-success-text);
 }
+.ue-button-go {
+  background: var(--fl-color-go);
+  color: var(--fl-color-paper);
+  text-decoration: none;
+}
 .ue-inbox {
   display: flex;
   flex-direction: column;
