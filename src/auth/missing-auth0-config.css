@@ -7,6 +7,11 @@
   margin: 0;
   text-transform: uppercase;
 }
+.missing-auth0-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
 .missing-auth0-list-item {
   display: flex;
   flex-direction: column;

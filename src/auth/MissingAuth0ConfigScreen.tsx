@@ -28,17 +28,19 @@ export function MissingAuth0ConfigScreen({ missing }: { missing: string[] }) {
         <p className="missing-auth0-heading">
           {t("app.auth.config.missingSettings")}
         </p>
-        {missing.map((name) => (
-          <div className="missing-auth0-list-item" key={name}>
-            <Rule />
-            <div className="missing-auth0-row">
-              <span className="missing-auth0-name">{name}</span>
-              <span className="missing-auth0-status">
-                {t("app.auth.config.missingStatus")}
-              </span>
-            </div>
-          </div>
-        ))}
+        <ul className="missing-auth0-list">
+          {missing.map((name) => (
+            <li className="missing-auth0-list-item" key={name}>
+              <Rule />
+              <div className="missing-auth0-row">
+                <span className="missing-auth0-name">{name}</span>
+                <span className="missing-auth0-status">
+                  {t("app.auth.config.missingStatus")}
+                </span>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </SwissAuthLayout>
   );
