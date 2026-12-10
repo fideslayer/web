@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { SwissAuthLayout } from "../../auth/SwissAuthLayout";
 import { useTranslation } from "../../i18n";
-import { FidesButton } from "../FidesButton/FidesButton";
 import { Masthead } from "../Masthead";
 import { SectionHeader } from "../SectionHeader";
 import { SESSION_EXPIRED_COPY } from "./session-expired-copy";
@@ -22,9 +21,13 @@ export function SessionExpiredScreen({
     <SwissAuthLayout
       footer={
         <div className="session-expired-actions">
-          <FidesButton size="md" type="button" onClick={onSignIn}>
+          <button
+            className="session-expired-action"
+            onClick={onSignIn}
+            type="button"
+          >
             {copy.action}
-          </FidesButton>
+          </button>
           <button
             className="session-expired-link"
             onClick={onDifferentAccount}
