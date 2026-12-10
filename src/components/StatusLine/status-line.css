@@ -1,0 +1,26 @@
+.status-line {
+  align-items: flex-start;
+  display: flex;
+  gap: var(--fl-layout-space-2);
+  margin: 0;
+  max-width: 22.5rem; /* shortcut: no 360px token in design-system, use it when one exists */
+}
+.status-line-error {
+  color: var(--fl-color-status-danger-border-strong);
+}
+.status-line-icon {
+  -webkit-mask: url("/icons/circle-xmark.svg") center / contain no-repeat;
+  mask: url("/icons/circle-xmark.svg") center / contain no-repeat;
+  background-color: currentColor;
+  display: inline-block;
+  flex: none;
+  height: var(--fl-component-control-icon-xl);
+  width: var(--fl-component-control-icon-xl);
+}
+.status-line-label {
+  font-size: var(--fl-typography-font-size-body-sm);
+  font-weight: var(--fl-typography-font-weight-medium);
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
