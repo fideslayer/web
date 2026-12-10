@@ -34,9 +34,10 @@ function Themed({ light, dark }: { light: string; dark: string }) {
 export function NotFoundScreen() {
   const { t } = useTranslation();
   // The 404 may render outside the store (tests); the system is unknown on a fresh load.
+  const reduxState: RootState | undefined =
+    useContext(ReactReduxContext)?.store.getState();
   const selectedSystemId =
-    (useContext(ReactReduxContext)?.store.getState() as RootState | undefined)
-      ?.systemNavigation.selectedSystemId ?? null;
+    reduxState?.systemNavigation.selectedSystemId ?? null;
 
   return (
     <main className="not-found-screen" aria-labelledby="not-found-title">
