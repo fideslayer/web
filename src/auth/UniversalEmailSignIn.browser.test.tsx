@@ -45,7 +45,9 @@ test("the email field takes keyboard focus and Enter starts the code flow", asyn
 
   const field = page.getByLabelText("Email address");
   await field.fill("dev@acme.dev");
-  const input = field.element() as HTMLInputElement;
+  const input = field.element();
+  if (!(input instanceof HTMLInputElement))
+    throw new Error("expected the email input");
   // Keyboard focus lands on the field; the heavy focus ring is checked in the story screenshots.
   expect(document.activeElement).toBe(input);
 

@@ -13,7 +13,7 @@
   color: var(--fl-color-ink);
   font: inherit;
   font-size: var(--fl-typography-font-size-heading-sm);
-  height: 3rem;
+  height: var(--fl-component-control-height-xl);
   max-width: 37.5rem;
   padding: 0 var(--fl-layout-space-4);
   width: 100%;

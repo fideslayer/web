@@ -30,7 +30,8 @@ export const inboxProviders = [
 
 export function detectInboxProvider(email: string) {
   const domain = email.split("@").at(-1)?.toLowerCase() ?? "";
-  return inboxProviders.find((provider) =>
-    (provider.domains as readonly string[]).includes(domain),
-  );
+  return inboxProviders.find((provider) => {
+    const domains: readonly string[] = provider.domains;
+    return domains.includes(domain);
+  });
 }

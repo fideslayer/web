@@ -9,14 +9,14 @@ import {
 export function startEmailCodeLogin(
   loginWithRedirect: (options?: RedirectLoginOptions) => Promise<void>,
   returnTo: string,
-  address: string,
+  email: string,
 ) {
   return loginWithRedirect({
     appState: { returnTo },
     authorizationParams: {
       audience: auth0Config?.audience,
       connection: "email",
-      login_hint: address,
+      login_hint: email.trim(),
       redirect_uri: auth0RedirectUri,
       scope: auth0AuthorizationScope,
     },
