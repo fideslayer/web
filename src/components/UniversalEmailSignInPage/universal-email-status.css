@@ -5,7 +5,8 @@
   color: var(--fl-color-status-danger-text);
 }
 .ue-spin {
-  animation: ue-spin 1s linear infinite;
+  animation: ue-spin var(--fl-motion-duration-slower)
+    var(--fl-motion-easing-linear) infinite;
 }
 @keyframes ue-spin {
   to {
