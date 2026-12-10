@@ -12,10 +12,27 @@ export const AUTH_CALLBACK_TRANSLATIONS = {
     "app.auth.checkingSession.session": "Session",
     "app.auth.checkingSession.signIn": "Sign in",
     "app.brand.name": "FidesLayer",
-    "app.auth.magicLink.openInbox": "Open your inbox",
-    "app.auth.magicLink.send": "Email me a sign-in link",
-    "app.auth.magicLink.sent":
-      "Check your email. Open the sign-in link in this browser to continue.",
+    "app.auth.signIn.section": "Sign in",
+    "app.auth.passwordless.detail":
+      "We email you a link or a code. No password.",
+    "app.auth.passwordless.code": "Email me a code",
+    "app.auth.magicLink.send": "Email me a link",
+    "app.auth.magicLink.sending": "Sending link to {email}",
+    "app.auth.magicLink.sendingButton": "Sending...",
+    "app.auth.magicLink.sendingDetail":
+      "We send a sign-in link to your email. No password.",
+    "app.auth.magicLink.sentTo": "Link sent to {email}",
+    "app.auth.magicLink.checkInboxStep": "Check inbox",
+    "app.auth.magicLink.checkInboxTitle": "Check your email",
+    "app.auth.magicLink.checkInboxDetail":
+      "We sent a sign-in link to {email}. It may take a few seconds to arrive.",
+    "app.auth.magicLink.spam": "Check your spam folder too.",
+    "app.auth.magicLink.openInbox": "Open inbox",
+    "app.auth.magicLink.differentEmail": "Use a different email",
+    "app.auth.magicLink.sendError":
+      "We could not send the link. Check the address and try again.",
+    "app.auth.magicLink.sendAgain": "Send sign-in link",
+    "app.auth.magicLink.codeError": "We could not send the code. Try again.",
   },
   es: {
     "app.auth.callback.detail":
@@ -31,10 +48,28 @@ export const AUTH_CALLBACK_TRANSLATIONS = {
     "app.auth.checkingSession.session": "Sesión",
     "app.auth.checkingSession.signIn": "Iniciar sesión",
     "app.brand.name": "FidesLayer",
-    "app.auth.magicLink.openInbox": "Abre tu bandeja de entrada",
-    "app.auth.magicLink.send": "Enviarme un enlace de inicio de sesión",
-    "app.auth.magicLink.sent":
-      "Revisa tu correo. Abre el enlace de inicio de sesión en este navegador para continuar.",
+    "app.auth.signIn.section": "Iniciar sesión",
+    "app.auth.passwordless.detail":
+      "Te enviamos un enlace o un código por correo. Sin contraseña.",
+    "app.auth.passwordless.code": "Enviarme un código",
+    "app.auth.magicLink.send": "Enviarme un enlace",
+    "app.auth.magicLink.sending": "Enviando enlace a {email}",
+    "app.auth.magicLink.sendingButton": "Enviando...",
+    "app.auth.magicLink.sendingDetail":
+      "Enviamos un enlace de inicio de sesión a tu correo. Sin contraseña.",
+    "app.auth.magicLink.sentTo": "Enlace enviado a {email}",
+    "app.auth.magicLink.checkInboxStep": "Revisar bandeja",
+    "app.auth.magicLink.checkInboxTitle": "Revisa tu correo",
+    "app.auth.magicLink.checkInboxDetail":
+      "Enviamos un enlace de inicio de sesión a {email}. Puede tardar unos segundos en llegar.",
+    "app.auth.magicLink.spam": "Revisa también la carpeta de spam.",
+    "app.auth.magicLink.openInbox": "Abrir bandeja",
+    "app.auth.magicLink.differentEmail": "Usar otro correo",
+    "app.auth.magicLink.sendError":
+      "No pudimos enviar el enlace. Revisa la dirección e inténtalo de nuevo.",
+    "app.auth.magicLink.sendAgain": "Enviar enlace de inicio de sesión",
+    "app.auth.magicLink.codeError":
+      "No pudimos enviar el código. Inténtalo de nuevo.",
   },
   he: {
     "app.auth.callback.detail":
@@ -49,10 +84,27 @@ export const AUTH_CALLBACK_TRANSLATIONS = {
     "app.auth.checkingSession.session": "הפעלה",
     "app.auth.checkingSession.signIn": "כניסה",
     "app.brand.name": "FidesLayer",
+    "app.auth.signIn.section": "כניסה",
+    "app.auth.passwordless.detail":
+      "אנחנו שולחים לך קישור או קוד באימייל. ללא סיסמה.",
+    "app.auth.passwordless.code": "שליחת קוד באימייל",
+    "app.auth.magicLink.send": "שליחת קישור באימייל",
+    "app.auth.magicLink.sending": "שולח קישור אל {email}",
+    "app.auth.magicLink.sendingButton": "שולח...",
+    "app.auth.magicLink.sendingDetail":
+      "אנחנו שולחים קישור כניסה לאימייל שלך. ללא סיסמה.",
+    "app.auth.magicLink.sentTo": "הקישור נשלח אל {email}",
+    "app.auth.magicLink.checkInboxStep": "בדיקת תיבת הדואר",
+    "app.auth.magicLink.checkInboxTitle": "יש לבדוק את האימייל",
+    "app.auth.magicLink.checkInboxDetail":
+      "שלחנו קישור כניסה אל {email}. ייתכן שייקח כמה שניות עד שיגיע.",
+    "app.auth.magicLink.spam": "יש לבדוק גם בתיקיית הספאם.",
     "app.auth.magicLink.openInbox": "פתיחת תיבת הדואר",
-    "app.auth.magicLink.send": "שליחת קישור כניסה באימייל",
-    "app.auth.magicLink.sent":
-      "יש לבדוק את האימייל. יש לפתוח את קישור הכניסה בדפדפן הזה כדי להמשיך.",
+    "app.auth.magicLink.differentEmail": "שימוש בכתובת אחרת",
+    "app.auth.magicLink.sendError":
+      "לא הצלחנו לשלוח את הקישור. יש לבדוק את הכתובת ולנסות שוב.",
+    "app.auth.magicLink.sendAgain": "שליחת קישור כניסה",
+    "app.auth.magicLink.codeError": "לא הצלחנו לשלוח את הקוד. יש לנסות שוב.",
   },
   hi: {
     "app.auth.callback.detail":
@@ -68,10 +120,27 @@ export const AUTH_CALLBACK_TRANSLATIONS = {
     "app.auth.checkingSession.session": "सत्र",
     "app.auth.checkingSession.signIn": "साइन इन",
     "app.brand.name": "FidesLayer",
-    "app.auth.magicLink.openInbox": "अपना इनबॉक्स खोलें",
-    "app.auth.magicLink.send": "मुझे साइन-इन लिंक ईमेल करें",
-    "app.auth.magicLink.sent":
-      "अपना ईमेल देखें। जारी रखने के लिए साइन-इन लिंक इसी ब्राउज़र में खोलें।",
+    "app.auth.signIn.section": "साइन इन",
+    "app.auth.passwordless.detail":
+      "हम आपको ईमेल से एक लिंक या कोड भेजते हैं। कोई पासवर्ड नहीं।",
+    "app.auth.passwordless.code": "मुझे कोड ईमेल करें",
+    "app.auth.magicLink.send": "मुझे लिंक ईमेल करें",
+    "app.auth.magicLink.sending": "{email} को लिंक भेजा जा रहा है",
+    "app.auth.magicLink.sendingButton": "भेजा जा रहा है...",
+    "app.auth.magicLink.sendingDetail":
+      "हम आपके ईमेल पर साइन-इन लिंक भेज रहे हैं। कोई पासवर्ड नहीं।",
+    "app.auth.magicLink.sentTo": "{email} को लिंक भेजा गया",
+    "app.auth.magicLink.checkInboxStep": "इनबॉक्स जाँचें",
+    "app.auth.magicLink.checkInboxTitle": "अपना ईमेल जाँचें",
+    "app.auth.magicLink.checkInboxDetail":
+      "हमने {email} पर साइन-इन लिंक भेजा है। इसे पहुँचने में कुछ सेकंड लग सकते हैं।",
+    "app.auth.magicLink.spam": "अपना स्पैम फ़ोल्डर भी जाँचें।",
+    "app.auth.magicLink.openInbox": "इनबॉक्स खोलें",
+    "app.auth.magicLink.differentEmail": "किसी और ईमेल का उपयोग करें",
+    "app.auth.magicLink.sendError":
+      "हम लिंक नहीं भेज सके। पता जाँचें और फिर से प्रयास करें।",
+    "app.auth.magicLink.sendAgain": "साइन-इन लिंक भेजें",
+    "app.auth.magicLink.codeError": "हम कोड नहीं भेज सके। फिर से प्रयास करें।",
   },
 } as const;
 

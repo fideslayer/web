@@ -1,15 +1,16 @@
 import type { FormEvent } from "react";
 import { useRef, useState } from "react";
 import type { RedirectLoginOptions } from "@auth0/auth0-react";
+import { Masthead } from "../components/Masthead";
+import { SectionHeader } from "../components/SectionHeader";
+import "../components/UniversalEmailSignInPage/universal-email-step.css";
+import { EmailEntryContent } from "../components/UniversalEmailSignInPage/EmailEntryContent";
+import type { EmailEntryPhase } from "../components/UniversalEmailSignInPage/EmailEntryContent";
+import { LinkSentContent } from "../components/UniversalEmailSignInPage/LinkSentContent";
 import { useTranslation } from "../i18n";
-import {
-  auth0AuthorizationScope,
-  auth0Config,
-  auth0RedirectUri,
-} from "./authConfig";
-import { AuthScreen } from "./AuthScreen";
-import { inboxProviders } from "./inbox-providers";
+import { startEmailCodeLogin } from "./email-code-login";
 import { sendMagicLink } from "./magic-link";
+import { SwissAuthLayout } from "./SwissAuthLayout";
 
 type LoginWithRedirect = (options?: RedirectLoginOptions) => Promise<void>;
 
@@ -24,122 +25,101 @@ export function UniversalEmailSignIn({
 }) {
   const { t } = useTranslation();
   const [email, setEmail] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [status, setStatus] = useState<string | null>(null);
-  const [linkSent, setLinkSent] = useState(initialLinkSent);
+  const [phase, setPhase] = useState<EmailEntryPhase | "sent">(
+    initialLinkSent ? "sent" : "idle",
+  );
+  const [codeBusy, setCodeBusy] = useState(false);
+  const [codeError, setCodeError] = useState<string | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
+  const address = email.trim();
 
-  const handleMagicLink = async () => {
+  // sendMagicLink navigates through loginWithRedirect; "sent" is the state after it resolves.
+  const handleSendLink = async () => {
     if (!formRef.current?.reportValidity()) return;
-    setIsSubmitting(true);
-    setStatus(null);
-    setLinkSent(false);
+    setPhase("sending");
     try {
-      await sendMagicLink(email.trim(), returnTo, loginWithRedirect);
-      setStatus(t("app.auth.magicLink.sent"));
-      setLinkSent(true);
-    } catch (error) {
-      setStatus(
-        error instanceof Error ? error.message : t("app.auth.error.title"),
-      );
-    } finally {
-      setIsSubmitting(false);
+      await sendMagicLink(address, returnTo, loginWithRedirect);
+      setPhase("sent");
+    } catch {
+      setPhase("error");
     }
   };
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  const handleSendCode = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setIsSubmitting(true);
-    setStatus(null);
-    setLinkSent(false);
+    setCodeBusy(true);
+    setCodeError(null);
     try {
-      await loginWithRedirect({
-        appState: { returnTo },
-        authorizationParams: {
-          audience: auth0Config?.audience,
-          connection: "email",
-          login_hint: email.trim(),
-          redirect_uri: auth0RedirectUri,
-          scope: auth0AuthorizationScope,
-        },
-      });
-    } catch (error) {
-      setStatus(
-        error instanceof Error ? error.message : t("app.auth.error.title"),
-      );
-      setIsSubmitting(false);
+      await startEmailCodeLogin(loginWithRedirect, returnTo, address);
+    } catch {
+      setCodeError(t("app.auth.magicLink.codeError"));
+      setCodeBusy(false);
     }
   };
+
+  const masthead = (
+    <Masthead
+      brand={t("app.brand.name")}
+      label={t("app.auth.signIn.section")}
+    />
+  );
+
+  if (phase === "sent") {
+    return (
+      <SwissAuthLayout
+        labelledBy="universal-email-sent-title"
+        masthead={masthead}
+        sectionHeader={
+          <StepHeader
+            step="2 / 2"
+            label={t("app.auth.magicLink.checkInboxStep")}
+          />
+        }
+      >
+        <LinkSentContent
+          email={address}
+          onUseDifferentEmail={() => {
+            setPhase("idle");
+          }}
+        />
+      </SwissAuthLayout>
+    );
+  }
 
   return (
-    <AuthScreen
-      title={t("app.auth.signIn.title")}
-      detail={t("app.auth.signIn.detail")}
+    <SwissAuthLayout
+      labelledBy="universal-email-title"
+      masthead={masthead}
+      sectionHeader={
+        <StepHeader step="1 / 2" label={t("app.auth.signIn.section")} />
+      }
     >
-      <form
-        ref={formRef}
-        onSubmit={(event) => {
-          void handleSubmit(event);
+      <EmailEntryContent
+        address={address}
+        codeBusy={codeBusy}
+        codeError={codeError}
+        email={email}
+        formRef={formRef}
+        onEmailChange={setEmail}
+        onSendCode={(event) => {
+          void handleSendCode(event);
         }}
-      >
-        <div className="auth-field">
-          <label htmlFor="universal-email">
-            {t("app.auth.passwordless.emailLabel")}
-          </label>
-          <input
-            id="universal-email"
-            name="email"
-            required
-            type="email"
-            autoComplete="email"
-            value={email}
-            onChange={(event) => {
-              setEmail(event.target.value);
-            }}
-            aria-describedby="universal-email-hint"
-          />
-          <p className="auth-hint" id="universal-email-hint">
-            {t("app.auth.passwordless.emailHint")}
-          </p>
-        </div>
-        <button className="auth-submit" type="submit" disabled={isSubmitting}>
-          {t("app.auth.passwordless.sendCode")}
-        </button>
-        <button
-          className="auth-submit"
-          type="button"
-          disabled={isSubmitting}
-          onClick={() => {
-            void handleMagicLink();
-          }}
-        >
-          {t("app.auth.magicLink.send")}
-        </button>
-        {status ? (
-          <p className="auth-status" role="status" aria-live="polite">
-            {status}
-          </p>
-        ) : null}
-        {linkSent ? (
-          <>
-            <p className="auth-hint">{t("app.auth.magicLink.openInbox")}</p>
-            <ul className="auth-inbox-links">
-              {inboxProviders.map((provider) => (
-                <li key={provider.name}>
-                  <a
-                    className="auth-inbox-link"
-                    href={provider.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {provider.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </>
-        ) : null}
-      </form>
-    </AuthScreen>
+        onSendLink={() => {
+          void handleSendLink();
+        }}
+        phase={phase}
+      />
+    </SwissAuthLayout>
+  );
+}
+
+function StepHeader({ step, label }: { step: string; label: string }) {
+  return (
+    <div className="ue-step">
+      <span className="swiss-auth-label">{step}</span>
+      <div className="ue-step-rule">
+        <SectionHeader label={label} />
+      </div>
+    </div>
   );
 }
