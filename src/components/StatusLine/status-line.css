@@ -3,7 +3,7 @@
   display: flex;
   gap: var(--fl-layout-space-2);
   margin: 0;
-  max-width: 22.5rem; /* shortcut: no 360px token in design-system, use it when one exists */
+  max-width: 24rem; /* shortcut: no 384px token in design-system, use it when one exists */
 }
 .status-line-error {
   color: var(--fl-color-status-danger-border-strong);
