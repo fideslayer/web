@@ -49,6 +49,9 @@ export function SessionExpiredScreen({
           {/* eslint-disable-next-line i18next/no-literal-string */}
           <span className="session-expired-brand-name">FidesLayer</span>
         </span>
+        <span className="session-expired-masthead-label">
+          {t("app.auth.signedOut.masthead")}
+        </span>
       </header>
       <hr className="session-expired-heavy-rule" />
       <div className="session-expired-section">

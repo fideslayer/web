@@ -36,6 +36,14 @@
   margin: 0;
   width: 100%;
 }
+.session-expired-masthead-label {
+  flex: 1;
+  font-size: var(--fl-typography-font-size-label);
+  font-weight: var(--fl-typography-font-weight-medium);
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+}
 .session-expired-section {
   gap: var(--fl-layout-space-4);
 }
