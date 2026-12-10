@@ -6,6 +6,7 @@ import "../src/theme.css";
 import "../src/styles.css";
 import "../src/app-error-boundary.css";
 import "../src/app-not-found.css";
+import "../src/app-not-found-art.css";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { SESSION_HINT_SCRIPT } from "../src/next/session-hint-script";
