@@ -1,6 +1,6 @@
 {
   "name": "web",
-  "version": "0.2.11",
+  "version": "0.2.13",
   "private": true,
   "packageManager": "pnpm@10.6.3",
   "type": "module",
@@ -46,6 +46,7 @@
     "@dnd-kit/core": "^6.3.1",
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
+    "@fontsource-variable/inter": "^5.3.1",
     "@mantine/core": "^8.3.18",
     "@mantine/notifications": "8.3.18",
     "@opentelemetry/api": "^1.9.1",
