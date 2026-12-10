@@ -16,7 +16,11 @@ export function MissingAuth0ConfigScreen({ missing }: { missing: string[] }) {
           label={t("app.auth.checkingSession.signIn")}
         />
       }
-      sectionHeader={<SectionHeader label={t("app.auth.config.section")} />}
+      sectionHeader={
+        <div className="missing-auth0-section">
+          <SectionHeader label={t("app.auth.config.section")} />
+        </div>
+      }
     >
       <div className="swiss-auth-column">
         <h1 className="swiss-auth-title" id="auth-config-title">
