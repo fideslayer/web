@@ -16,7 +16,8 @@ export function budgetReport({ steps, elapsed, budget, load, cores }) {
   const fail = over && !overloaded;
   let text = `pre-push took ${elapsed}s, budget ${budget}s`;
   if (over && overloaded) {
-    text = `pre-push warning: took ${elapsed}s, budget ${budget}s; load ${load} on ${cores} cores; slowest: ${slowest}`;
+    // Stable line: the code and pr-handling programs read it to hand off to the pre-push program.
+    text = `pre-push over budget: ${elapsed}s (load exempt); budget ${budget}s; load ${load} on ${cores} cores; slowest: ${slowest}`;
   } else if (over) {
     text = `${text}; slowest: ${slowest}`;
   }

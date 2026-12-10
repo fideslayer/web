@@ -5,8 +5,8 @@ name: Production image
 # infrastructure repository's GCP production workflow deploys a digest.
 
 # GitHub Actions only builds and publishes images here; it does not run
-# tests or lints. Those run locally in the pre-push hook before code
-# reaches GitHub.
+# tests or lints. Those run on pull requests in checks.yml (nixos runner),
+# and the pre-push hook runs the app build.
 
 on:
   push:
@@ -19,7 +19,7 @@ permissions:
 
 concurrency:
   group: production-image
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 env:
   REGISTRY: us-east4-docker.pkg.dev/fideslayer-production/fideslayer
@@ -28,7 +28,7 @@ env:
 jobs:
   push:
     name: Build and push production image
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, nixos]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
