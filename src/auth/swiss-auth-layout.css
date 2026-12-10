@@ -67,3 +67,9 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+.swiss-auth-footer {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fl-layout-space-4);
+}
