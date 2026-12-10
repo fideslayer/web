@@ -19,6 +19,7 @@ export const AUTH_CALLBACK_TRANSLATIONS = {
     "app.auth.signedOut.why.detail":
       "Sessions end after a period without activity, or when your sign-in is no longer valid.",
     "app.auth.signedOut.differentAccount": "Use a different account",
+    "app.auth.signedOut.section": "Signed out",
   },
   es: {
     "app.auth.callback.detail":
@@ -41,6 +42,7 @@ export const AUTH_CALLBACK_TRANSLATIONS = {
     "app.auth.signedOut.why.detail":
       "Las sesiones terminan tras un periodo sin actividad o cuando el inicio de sesión ya no es válido.",
     "app.auth.signedOut.differentAccount": "Usar otra cuenta",
+    "app.auth.signedOut.section": "Sesión cerrada",
   },
   he: {
     "app.auth.callback.detail":
@@ -62,6 +64,7 @@ export const AUTH_CALLBACK_TRANSLATIONS = {
     "app.auth.signedOut.why.detail":
       "הפעלות מסתיימות לאחר תקופה ללא פעילות, או כאשר הכניסה כבר אינה תקפה.",
     "app.auth.signedOut.differentAccount": "שימוש בחשבון אחר",
+    "app.auth.signedOut.section": "מנותק",
   },
   hi: {
     "app.auth.callback.detail":
@@ -84,6 +87,7 @@ export const AUTH_CALLBACK_TRANSLATIONS = {
     "app.auth.signedOut.why.detail":
       "निष्क्रियता की अवधि के बाद, या जब आपका साइन-इन मान्य नहीं रहता, तब सत्र समाप्त हो जाते हैं।",
     "app.auth.signedOut.differentAccount": "किसी दूसरे खाते का उपयोग करें",
+    "app.auth.signedOut.section": "सत्र समाप्त",
   },
 } as const;
 
