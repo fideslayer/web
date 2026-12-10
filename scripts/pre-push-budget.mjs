@@ -12,14 +12,12 @@ export function budgetReport({ steps, elapsed, budget, load, cores }) {
   const table = sorted.map((step) => `${step.name} ${step.seconds}s`);
   const over = elapsed > budget;
   const overloaded = load > cores;
-  const slowest = table.slice(0, 5).join(", ");
+  const slowest = table.slice(0, 3).join(", ");
   const fail = over && !overloaded;
-  let text = `pre-push took ${elapsed}s, budget ${budget}s`;
+  let text = `pre-push took ${elapsed}s, budget ${budget}s; slowest: ${slowest}`;
   if (over && overloaded) {
     // Stable line: the code and pr-handling programs read it to hand off to the pre-push program.
     text = `pre-push over budget: ${elapsed}s (load exempt); budget ${budget}s; load ${load} on ${cores} cores; slowest: ${slowest}`;
-  } else if (over) {
-    text = `${text}; slowest: ${slowest}`;
   }
   return { over, overloaded, fail, text, table };
 }
@@ -55,7 +53,6 @@ function main() {
     load: loadavg()[1],
     cores: availableParallelism(),
   });
-  for (const line of report.table) console.log(line);
   console.log(report.text);
   if (report.over) {
     console.error(report.text);

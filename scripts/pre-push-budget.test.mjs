@@ -50,7 +50,17 @@ test("an in-budget run passes under any load", () => {
   });
   assert.equal(report.over, false);
   assert.equal(report.fail, false);
-  assert.equal(report.text, "pre-push took 600s, budget 600s");
+  assert.equal(
+    report.text,
+    "pre-push took 600s, budget 600s; slowest: lint 120s, vitest 80s, knip 30s",
+  );
+});
+
+test("a lowered budget fails one second over the limit and passes at it", () => {
+  const run = (elapsed) =>
+    budgetReport({ steps, elapsed, budget: 100, load: 3, cores: 12 });
+  assert.equal(run(101).fail, true);
+  assert.equal(run(100).fail, false);
 });
 
 test("load equal to the core count still fails an over-budget run", () => {

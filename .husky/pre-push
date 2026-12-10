@@ -54,8 +54,10 @@ step() {
   # Run in the background and wait: a shell runs the TERM trap only while it waits.
   "$@" &
   if wait $!; then status=0; else status=$?; fi
+  step_seconds=$(( $(date +%s) - step_started ))
   rm -f "$running_dir/$name"
-  printf '%s %s\n' "$(( $(date +%s) - step_started ))" "$name" >>"$timing_log"
+  printf '%s %s\n' "$step_seconds" "$name" >>"$timing_log"
+  printf '%s ended after %ss\n' "$name" "$step_seconds"
   return "$status"
 }
 if [ "$PRE_PUSH_BUILD" = 1 ]; then
