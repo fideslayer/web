@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useState } from "react";
-import { useTranslation } from "../../../../../../i18n";
+import {
+  fill,
+  useRunVerdictCopy,
+} from "../../../../../../components/RunVerdict/run-verdict-copy";
 import { APP_PATHS } from "../../../../../paths";
 import { useRunEvidenceQuery } from "../../../../../queries/runDetails";
 import {
@@ -19,7 +22,7 @@ import "./run-verdict-page.css";
 import "./run-verdict-blocks.css";
 
 export function RunVerdictPage() {
-  const { t } = useTranslation();
+  const copy = useRunVerdictCopy();
   const parameters = useParams<Record<string, string>>() ?? {};
   const systemId = decodeURIComponent(parameters.systemId ?? "");
   const runId = decodeURIComponent(parameters.runId ?? "");
@@ -45,7 +48,7 @@ export function RunVerdictPage() {
   const runHref = APP_PATHS.systemRun(systemId, runId);
 
   async function copyAgentPrompt() {
-    const prompt = t("ui.runVerdict.promptText", {
+    const prompt = fill(copy.runVerdict.promptText, {
       runId,
       runUrl: `${globalThis.location.origin}${runHref}`,
     });
@@ -67,7 +70,7 @@ export function RunVerdictPage() {
       <div className="run-verdict-section-header">
         <span aria-hidden="true" className="run-verdict-rule-thin" />
         <span className="run-verdict-label run-verdict-muted">
-          {t("ui.runVerdict.verdictLabel")}
+          {copy.runVerdict.verdictLabel}
         </span>
       </div>
 
@@ -78,7 +81,7 @@ export function RunVerdictPage() {
         {word}
       </h1>
       <p className="run-verdict-subtitle">
-        {t("ui.runVerdict.subtitleRun", { runId })}
+        {fill(copy.runVerdict.subtitleRun, { runId })}
       </p>
 
       {run?.confidence != null && (
@@ -87,21 +90,19 @@ export function RunVerdictPage() {
             {Math.round(run.confidence * 100)}%
           </span>
           <span className="run-verdict-muted">
-            {t("ui.runVerdict.confidence")}
+            {copy.runVerdict.confidence}
           </span>
         </div>
       )}
 
       {state === "pending-review" && (
-        <p className="run-verdict-body">
-          {t("ui.runVerdict.pendingReviewBody")}
-        </p>
+        <p className="run-verdict-body">{copy.runVerdict.pendingReviewBody}</p>
       )}
       {state === "no-run" && (
-        <p className="run-verdict-body">{t("ui.runVerdict.noRunBody")}</p>
+        <p className="run-verdict-body">{copy.runVerdict.noRunBody}</p>
       )}
       {state === "not-run-yet" && (
-        <p className="run-verdict-body">{t("ui.runVerdict.notRunYetBody")}</p>
+        <p className="run-verdict-body">{copy.runVerdict.notRunYetBody}</p>
       )}
       {run?.review_note && (state === "go" || state === "no-go") ? (
         <p className="run-verdict-body">{run.review_note}</p>
@@ -110,7 +111,7 @@ export function RunVerdictPage() {
       {state === "running" && evidence ? (
         <ol
           className="run-verdict-progress"
-          aria-label={t("ui.runVerdict.progressLabel")}
+          aria-label={copy.runVerdict.progressLabel}
         >
           {evidence.run_progress.map((item) => (
             <li
@@ -125,7 +126,7 @@ export function RunVerdictPage() {
       {logLines.length > 0 && (
         <pre
           className="run-verdict-log"
-          aria-label={t("ui.runVerdict.liveLogLabel")}
+          aria-label={copy.runVerdict.liveLogLabel}
         >
           {logLines.join("\n")}
         </pre>
@@ -134,13 +135,13 @@ export function RunVerdictPage() {
         <figure className="run-verdict-video">
           <video controls preload="metadata" src={bugVideo} />
           <figcaption className="run-verdict-muted">
-            {t("ui.runVerdict.bugVideoCaption")}
+            {copy.runVerdict.bugVideoCaption}
           </figcaption>
         </figure>
       ) : null}
 
       <Link className="run-verdict-action" href={runHref}>
-        {t("ui.runVerdict.openRun")}
+        {copy.runVerdict.openRun}
       </Link>
     </section>
   );

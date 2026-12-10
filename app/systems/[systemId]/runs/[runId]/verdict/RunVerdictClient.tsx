@@ -1,17 +1,18 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import { lazy, Suspense } from "react";
 
-const RunVerdictPage = dynamic(
-  async () =>
-    import("../../../../../../src/app/systems/[systemId]/runs/[runId]/verdict/RunVerdictPage").then(
-      (module) => module.RunVerdictPage,
-    ),
-  {
-    ssr: false,
-  },
-);
+// The verdict page and its copy load only when this route renders.
+const RunVerdictPage = lazy(async () => {
+  const module =
+    await import("../../../../../../src/app/systems/[systemId]/runs/[runId]/verdict/RunVerdictPage");
+  return { default: module.RunVerdictPage };
+});
 
 export default function RunVerdictClient() {
-  return <RunVerdictPage />;
+  return (
+    <Suspense fallback={null}>
+      <RunVerdictPage />
+    </Suspense>
+  );
 }
