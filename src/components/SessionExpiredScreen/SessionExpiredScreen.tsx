@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "../../i18n";
 import { FidesButton } from "../FidesButton/FidesButton";
+import { SESSION_EXPIRED_COPY } from "./session-expired-copy";
 import "./SessionExpiredScreen.css";
 import "./SessionExpiredScreen.parts.css";
 
@@ -21,7 +22,8 @@ export function SessionExpiredScreen({
   onSignIn: () => void;
   onDifferentAccount: () => void;
 }) {
-  const { t } = useTranslation();
+  const { locale } = useTranslation();
+  const copy = SESSION_EXPIRED_COPY[locale];
   const [whyOpen, setWhyOpen] = useState(false);
 
   return (
@@ -49,23 +51,17 @@ export function SessionExpiredScreen({
           {/* eslint-disable-next-line i18next/no-literal-string */}
           <span className="session-expired-brand-name">FidesLayer</span>
         </span>
-        <span className="session-expired-masthead-label">
-          {t("app.auth.signedOut.masthead")}
-        </span>
+        <span className="session-expired-masthead-label">{copy.masthead}</span>
       </header>
       <hr className="session-expired-heavy-rule" />
       <div className="session-expired-section">
         <hr className="session-expired-rule" />
-        <span className="session-expired-label">
-          {t("app.auth.signedOut.section")}
-        </span>
+        <span className="session-expired-label">{copy.section}</span>
       </div>
       <div className="session-expired-body">
         <div className="session-expired-text">
-          <h1 id="session-expired-title">{t("app.auth.signedOut.title")}</h1>
-          <p className="session-expired-detail">
-            {t("app.auth.signedOut.detail")}
-          </p>
+          <h1 id="session-expired-title">{copy.title}</h1>
+          <p className="session-expired-detail">{copy.detail}</p>
         </div>
         <div className="session-expired-why">
           <button
@@ -77,25 +73,25 @@ export function SessionExpiredScreen({
             }}
             type="button"
           >
-            {t("app.auth.signedOut.why.trigger")}
+            {copy.whyTrigger}
           </button>
           {whyOpen ? (
             <p className="session-expired-detail" id="session-expired-why">
-              {t("app.auth.signedOut.why.detail")}
+              {copy.whyDetail}
             </p>
           ) : null}
         </div>
       </div>
       <div className="session-expired-actions">
         <FidesButton size="md" type="button" onClick={onSignIn}>
-          {t("agent.sessionExpired.action")}
+          {copy.action}
         </FidesButton>
         <button
           className="session-expired-link"
           onClick={onDifferentAccount}
           type="button"
         >
-          {t("app.auth.signedOut.differentAccount")}
+          {copy.differentAccount}
         </button>
       </div>
     </main>

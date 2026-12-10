@@ -12,7 +12,7 @@ import { setRegistryAccessTokenProvider } from "../generated/registry-client";
 import { useTranslation } from "../i18n";
 import { AuthErrorScreen, AuthLoadingScreen } from "./AuthRouteScreens";
 import { AuthenticatedSessionProviders } from "./AuthenticatedSessionProviders";
-import { SessionExpiredScreen } from "../components/SessionExpiredScreen/SessionExpiredScreen";
+import { SessionExpiredRoute } from "./SessionExpiredRoute";
 import { UniversalEmailSignIn } from "./UniversalEmailSignIn";
 import { setDiagnosticAccessTokenProvider } from "./auth0-diagnostic-attribution";
 import { auth0Config, devAuthBypassEnabled } from "./authConfig";
@@ -121,11 +121,10 @@ function AuthenticatedRouteWithAuth0({ children }: { children: ReactNode }) {
   }
   if (requiresSignIn) {
     return (
-      <SessionExpiredScreen
+      <SessionExpiredRoute
+        loginWithRedirect={loginWithRedirect}
         onDifferentAccount={handleAuthReset}
-        onSignIn={() => {
-          void loginWithRedirect({ appState: { returnTo: signInReturnTo } });
-        }}
+        returnTo={signInReturnTo}
       />
     );
   }
