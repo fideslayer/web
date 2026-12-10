@@ -5,8 +5,8 @@ name: Production image
 # infrastructure repository's GCP production workflow deploys a digest.
 
 # GitHub Actions only builds and publishes images here; it does not run
-# tests or lints. Those run locally in the pre-push hook before code
-# reaches GitHub.
+# tests or lints. Those run on pull requests in checks.yml (nixos runner),
+# and the pre-push hook runs the app build.
 
 on:
   push:
