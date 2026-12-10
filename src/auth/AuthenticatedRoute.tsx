@@ -51,8 +51,9 @@ function AuthenticatedRouteWithAuth0({ children }: { children: ReactNode }) {
   const deleteAccount = useDeleteAccountMutation();
   const dispatch = useAppDispatch();
   useEffect(() => {
-    if (isAuthenticated && user?.sub) identifyProductAnalyticsUser(user.sub);
-  }, [isAuthenticated, user?.sub]);
+    if (isAuthenticated && user?.sub)
+      identifyProductAnalyticsUser(user.sub, user.email);
+  }, [isAuthenticated, user?.sub, user?.email]);
   const reconnectRequestId = useAppSelector(selectAgentReconnectRequestId);
   const requiresSignIn = useAppSelector(selectAuthRequiresSignIn);
   const isAuthCallback = isAuthCallbackPath();
