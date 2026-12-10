@@ -254,6 +254,8 @@ async function main() {
   // Storybook 10.5 emits the static story index for screenshot inventory in test builds.
   // A narrowed capture builds only the stories its diff touches (see .storybook/main.ts).
   const narrowed = process.env.SCREENSHOT_STORYBOOK_NARROW === "1";
+  // A killed run can leave the previous build output behind, and Storybook then fails with EEXIST.
+  rmSync(staticRoot, { recursive: true, force: true });
   run("pnpm", ["exec", "storybook", "build", "--test"], {
     env: {
       ...process.env,

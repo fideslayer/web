@@ -7,8 +7,8 @@ name: Production image
 # job fails if the deploy fails.
 
 # GitHub Actions only builds and publishes images here; it does not run
-# tests or lints. Those run locally in the pre-push hook before code
-# reaches GitHub.
+# tests or lints. Those run on pull requests in checks.yml (nixos runner),
+# and the pre-push hook runs the app build.
 
 on:
   push:
@@ -21,7 +21,7 @@ permissions:
 
 concurrency:
   group: production-image
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 env:
   REGISTRY: us-east4-docker.pkg.dev/fideslayer-production/fideslayer
@@ -32,7 +32,7 @@ jobs:
     name: Build and push production image
     # A manual run or re-run from another ref must not move `main` or deploy.
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, nixos]
     # Covers a queued wait for the production deploy.
     timeout-minutes: 90
     steps:
