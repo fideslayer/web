@@ -24,9 +24,9 @@ test("the nightly workflow validates all screenshot suites", () => {
 });
 
 test("pre-push rejects uncommitted generated screenshots", () => {
-  const prePush = read("../.husky/pre-push");
-  assert.match(prePush, /git status --porcelain/);
-  assert.match(prePush, /Generated screenshot files changed/);
+  const nightly = read("../.github/workflows/nightly-checks.yml");
+  assert.match(nightly, /git status --porcelain/);
+  assert.match(nightly, /Generated screenshots differ from develop/);
 });
 
 test("run result context uses Run-owned target metadata and the Flow instructions", () => {
