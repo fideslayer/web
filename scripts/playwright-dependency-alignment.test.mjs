@@ -35,4 +35,10 @@ test("pinned browser container shares one pnpm store across checkouts", async ()
   assert.match(script, /store="\$base\/pnpm"/);
   assert.match(script, /-v "\$store:\/pnpm"/);
   assert.doesNotMatch(script, /\$cache\/pnpm-store/);
+  assert.match(
+    script,
+    /--store-dir \/pnpm\/store --config\.virtual-store-dir="\/pnpm\/vstore-\$PINNED_KEY"/,
+  );
+  assert.match(script, /-e PINNED_KEY=/);
+  assert.match(script, /\[ ! -d "\/pnpm\/vstore-\$PINNED_KEY" \]/);
 });
