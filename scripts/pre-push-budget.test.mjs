@@ -36,7 +36,7 @@ test("an over-budget run with load above the core count warns and passes", () =>
   assert.equal(report.overloaded, true);
   assert.equal(
     report.text,
-    "pre-push warning: took 917s, budget 600s; load 45.6 on 12 cores; slowest: lint 120s, vitest 80s, knip 30s",
+    "pre-push over budget: 917s (load exempt); budget 600s; load 45.6 on 12 cores; slowest: lint 120s, vitest 80s, knip 30s",
   );
 });
 
