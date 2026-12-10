@@ -55,10 +55,12 @@ jobs:
           fi
 
       - name: Read pinned design-system revision
+        if: steps.head.outputs.head == 'true'
         id: design-system
         run: echo "sha=$(git rev-parse HEAD:design-system)" >> "$GITHUB_OUTPUT"
 
       - name: Check out design-system
+        if: steps.head.outputs.head == 'true'
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: fideslayer/design-system
@@ -68,11 +70,13 @@ jobs:
           persist-credentials: false
 
       - name: Read pinned assets revision
+        if: steps.head.outputs.head == 'true'
         id: assets
         run: echo "sha=$(git rev-parse HEAD:assets)" >> "$GITHUB_OUTPUT"
 
       # fideslayer/assets is the single source of truth for brand media.
       - name: Check out assets
+        if: steps.head.outputs.head == 'true'
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: fideslayer/assets
@@ -82,15 +86,19 @@ jobs:
           persist-credentials: false
 
       - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+        if: steps.head.outputs.head == 'true'
         with:
           workload_identity_provider: projects/255157723255/locations/global/workloadIdentityPools/github/providers/github
 
       - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3
+        if: steps.head.outputs.head == 'true'
 
       - name: Configure Docker for the production registry
+        if: steps.head.outputs.head == 'true'
         run: gcloud auth configure-docker us-east4-docker.pkg.dev --quiet
 
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
+        if: steps.head.outputs.head == 'true'
 
       - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
         if: steps.head.outputs.head == 'true'
@@ -134,24 +142,30 @@ jobs:
             echo "::notice::INFRA_DISPATCH_TOKEN is not set. Skipping the production deploy dispatch."
             exit 0
           fi
-          since="$(date -u -d '-10 seconds' +%Y-%m-%dT%H:%M:%SZ)"
+          # Run ids only grow, so the first run above the newest id before the
+          # dispatch is ours, with no clock in the match. Another service can
+          # dispatch in the same seconds; any such run resolves every `main` tag
+          # at plan time, so it deploys this image too.
+          list() {
+            gh run list --workflow gcp-production.yml --repo "$INFRA" --event workflow_dispatch --branch main \
+              -L 50 --json databaseId "$@"
+          }
+          before="$(list --jq '[.[].databaseId] | max // 0')"
           gh workflow run gcp-production.yml --repo "$INFRA" --ref main -f apply=true
-          newest_after() {
+          first_after() {
             for _ in $(seq 30); do
-              id="$(gh run list --workflow gcp-production.yml --repo "$INFRA" --event workflow_dispatch --branch main \
-                --json databaseId,createdAt --jq "[.[] | select(.createdAt > \"$1\")][0].databaseId // empty")"
+              id="$(list --jq "[.[].databaseId | select(. > $1)] | min // empty")"
               if [ -n "$id" ]; then echo "$id"; return; fi
               sleep 10
             done
-            echo "::error::No gcp-production run found after $1" >&2
+            echo "::error::$2" >&2
             return 1
           }
-          id="$(newest_after "$since")"
+          id="$(first_after "$before" "The dispatched gcp-production run did not appear within 5 minutes.")"
           until gh run watch "$id" --repo "$INFRA" --exit-status; do
             if [ "$(gh run view "$id" --repo "$INFRA" --json conclusion --jq .conclusion)" != cancelled ]; then
               exit 1
             fi
             echo "Run $id was cancelled; waiting for the newer run that replaced it."
-            created="$(gh run view "$id" --repo "$INFRA" --json createdAt --jq .createdAt)"
-            id="$(newest_after "$created")"
+            id="$(first_after "$id" "gcp-production run $id was cancelled and no newer run started within 5 minutes.")"
           done
