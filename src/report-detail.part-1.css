@@ -1,6 +1,6 @@
 .fideslayer-hint {
   color: var(--fl-color-status-initializing-text);
-  font-size: 0.8125rem;
+  font-size: var(--fl-typography-font-size-body-sm);
   margin: var(--fl-layout-space-4) 0;
 }
 .failure-card .report {
@@ -10,7 +10,7 @@
 }
 .report {
   background: var(--fl-color-bg-subtle);
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: var(--fl-layout-radius-md);
   padding: var(--fl-layout-space-3-5);
   line-height: 1.5;
@@ -26,16 +26,16 @@
   gap: var(--fl-layout-space-2);
 }
 .quick-links a {
-  border: 0.0625rem solid var(--fl-color-bg-inset);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-bg-inset);
   border-radius: 62.4375rem;
   color: var(--fl-color-link-default);
-  font-size: 0.8125rem;
+  font-size: var(--fl-typography-font-size-body-sm);
   padding: var(--fl-layout-space-2) var(--fl-layout-space-3);
   text-decoration: none;
 }
 .quick-links .pending-link {
   color: var(--fl-color-text-muted);
-  font-size: 0.8125rem;
+  font-size: var(--fl-typography-font-size-body-sm);
   padding: var(--fl-layout-space-2) 0;
 }
 .quick-links a:hover {
@@ -43,7 +43,7 @@
 }
 .capture-state {
   border-radius: var(--fl-layout-radius-md);
-  font-size: 0.8125rem;
+  font-size: var(--fl-typography-font-size-body-sm);
   margin: 0 0 var(--fl-layout-space-2);
   max-width: 47.5rem;
   padding: var(--fl-layout-space-2-5) var(--fl-layout-space-3);
@@ -67,7 +67,7 @@
 .capture-item {
   align-items: center;
   background: var(--fl-color-bg-subtle);
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: var(--fl-layout-radius-md);
   display: flex;
   gap: var(--fl-layout-space-3);

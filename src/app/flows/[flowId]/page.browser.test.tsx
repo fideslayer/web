@@ -12,6 +12,10 @@ import { FlowDiagram } from "./FlowDiagram";
 import { FlowPage } from "./page";
 
 vi.mock("../../../api", { spy: true });
+vi.mock("../../hooks", () => ({ useAppSelector: () => false }));
+vi.mock("../../../auth/workspace-context", () => ({
+  useWorkspaceContext: () => ({ selectedWorkspaceId: "workspace-fixture" }),
+}));
 
 let root: ReturnType<typeof createRoot> | undefined;
 let container: HTMLDivElement | undefined;

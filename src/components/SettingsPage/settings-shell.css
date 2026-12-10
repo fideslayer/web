@@ -6,7 +6,7 @@
 }
 .settings-card {
   background: var(--fl-color-bg-subtle);
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: var(--fl-layout-radius-lg);
   display: grid;
   gap: var(--fl-layout-space-1-125);
@@ -14,7 +14,7 @@
   padding: var(--fl-layout-space-5);
 }
 .settings-card h3 {
-  font-size: 1.125rem;
+  font-size: var(--fl-typography-font-size-heading-sm);
   margin: 0 0 var(--fl-layout-space-1-5);
 }
 .settings-card .theme-switcher {
@@ -28,7 +28,7 @@
 }
 .settings-toggle-card {
   align-items: center;
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: 0.875rem;
   display: flex;
   gap: var(--fl-layout-space-3-5);

@@ -14,13 +14,13 @@ const storybookQueryClient = new QueryClient({
 
 const preview: Preview = {
   decorators: [
-    (Story) =>
+    (Story, context) =>
       createElement(
         I18nProvider,
         null,
         createElement(
           FidesThemeProvider,
-          { forcedColorScheme: "dark" },
+          { forcedColorScheme: context.parameters.colorScheme ?? "dark" },
           createElement(
             QueryClientProvider,
             { client: storybookQueryClient },

@@ -30,4 +30,15 @@ describe("Report editor return navigation", () => {
     expect(history).toContain("ui.workspaceReports.versionHistoryEmpty");
     expect(history).toContain("ui.workspaceReports.versionHistoryLoadFailed");
   });
+
+  it("reads and updates the report through the canonical System Report endpoint, not a workspace-scoped path", async () => {
+    const page = await readFile(new URL("./page.tsx", import.meta.url), "utf8");
+
+    expect(page).toContain("useWorkspaceReportQuery(reportId)");
+    expect(page).toContain("useUpdateWorkspaceReportMutation()");
+    expect(page).not.toContain(
+      "useWorkspaceReportQuery(workspaceId, reportId)",
+    );
+    expect(page).not.toContain("useUpdateWorkspaceReportMutation(workspaceId)");
+  });
 });

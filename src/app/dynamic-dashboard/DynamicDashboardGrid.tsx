@@ -1,14 +1,20 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { SpatialPluginGrid, type PluginDefinition } from "spatial-plugin-grid";
+import {
+  AgentWorkspace,
+  type GroupedPluginDefinition,
+} from "spatial-plugin-grid";
 import "spatial-plugin-grid/styles.css";
 import { useTranslation } from "../../i18n";
 import "./dynamic-dashboard-grid.css";
 
-import { ClockBlock } from "./ClockBlock";
+import { createClockPlugin } from "./plugins/clock/create-clock-plugin";
+import { createFourActionsPlugin } from "./plugins/four-actions/create-four-actions-plugin";
+import { createWorkspaceSystemsPlugin } from "./plugins/workspace-systems/create-workspace-systems-plugin";
 import { useDashboardViewport } from "./use-dashboard-viewport";
 import type { DashboardBlock } from "./dashboard-state";
+import { DashboardAgentScrollGuard } from "./dashboard-agent-scroll-guard";
 
 export function DynamicDashboardGrid({
   children,
@@ -19,15 +25,13 @@ export function DynamicDashboardGrid({
 }) {
   const { t, locale } = useTranslation();
   const viewport = useDashboardViewport();
-  const plugins: PluginDefinition[] = blocks.map((block) => ({
-    id: block.id,
-    title: t("app.dashboard.clockAt", {
-      timeZone: block.timeZone ?? t("app.dashboard.localTime"),
-    }),
-    home: block.home,
-    allowedSizes: ["1x1"],
-    render: (): ReactNode => <ClockBlock timeZone={block.timeZone} />,
-  }));
+  const plugins: GroupedPluginDefinition[] = blocks.map((block) =>
+    block.type === "clock"
+      ? createClockPlugin(block, t)
+      : block.type === "four-actions"
+        ? createFourActionsPlugin(block)
+        : createWorkspaceSystemsPlugin(block, t),
+  );
   return (
     <section
       ref={viewport}
@@ -35,7 +39,7 @@ export function DynamicDashboardGrid({
       aria-label={t("app.layout.dynamicDashboard")}
       tabIndex={0}
     >
-      <SpatialPluginGrid
+      <AgentWorkspace
         className="dynamic-dashboard-grid"
         dir={locale === "he" ? "rtl" : "ltr"}
         preset={{
@@ -47,10 +51,17 @@ export function DynamicDashboardGrid({
         plugins={plugins}
         // The agent owns its transcript and anchored input. The composer slot is
         // outside the legacy faded log, so it never nests or dims the real chat.
+        // The guard stops downward gestures inside the real transcript from
+        // reaching the stage's own collapse check, which otherwise watches the
+        // hidden, empty legacy log instead of the SDK's actual scroll bottom.
         mainStage={{
           title: t("app.layout.dynamicDashboard"),
           transcript: [],
-          composer: children,
+          composer: (context): ReactNode => (
+            <DashboardAgentScrollGuard context={context}>
+              {children}
+            </DashboardAgentScrollGuard>
+          ),
         }}
       />
     </section>

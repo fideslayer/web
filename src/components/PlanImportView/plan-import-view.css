@@ -1,6 +1,7 @@
 .plan-import-summary {
   padding: var(--mantine-spacing-md);
-  border: 0.0625rem solid var(--mantine-color-default-border);
+  border: var(--fl-stroke-width-default) solid
+    var(--mantine-color-default-border);
   border-radius: var(--mantine-radius-lg);
   background: color-mix(
     in srgb,
@@ -64,4 +65,21 @@
   .plan-import-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* Yellow text on yellow tint fails AA in light mode; the status token passes in both themes. */
+.mantine-Alert-root.plan-import-warning-alert,
+.mantine-Alert-root.plan-import-warning-alert .mantine-Alert-title,
+.mantine-Badge-root.plan-import-too-long,
+.mantine-Badge-root.plan-import-warning-count {
+  color: var(--fl-color-status-warning-text);
+}
+
+.plan-import-warnings {
+  margin: 0;
+  padding-inline-start: var(--mantine-spacing-lg);
+}
+
+.plan-import-warnings > li + li {
+  margin-block-start: var(--mantine-spacing-xs);
 }

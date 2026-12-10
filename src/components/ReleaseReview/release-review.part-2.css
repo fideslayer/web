@@ -27,7 +27,7 @@
 .synthesis-list,
 .evidence-requirements-matrix {
   background: rgba(15, 23, 42, 0.45);
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: var(--fl-layout-radius-lg);
   padding: var(--fl-layout-space-0-85);
 }
@@ -36,7 +36,8 @@
   padding-left: var(--fl-layout-space-1-2);
 }
 .evidence-requirement-row {
-  border-top: 0.0625rem solid var(--fl-color-border-default);
+  border-top: var(--fl-stroke-width-default) solid
+    var(--fl-color-border-default);
   display: grid;
   gap: var(--fl-layout-space-0-35);
   grid-template-columns: minmax(0, 1fr) auto auto;
@@ -57,7 +58,8 @@
   margin-bottom: var(--fl-layout-space-3);
 }
 .coverage-row {
-  border-top: 0.0625rem solid var(--fl-color-border-default);
+  border-top: var(--fl-stroke-width-default) solid
+    var(--fl-color-border-default);
   color: inherit;
   padding: var(--fl-layout-space-0-9) 0;
   text-decoration: none;
@@ -71,7 +73,7 @@
 .coverage-status {
   border-radius: 62.4375rem;
   font-size: 0.78rem;
-  font-weight: 800;
+  font-weight: var(--fl-typography-font-weight-heavy);
   padding: var(--fl-layout-space-0-35) var(--fl-layout-space-0-65);
   text-align: center;
 }
@@ -85,7 +87,7 @@
 }
 .question-card {
   background: rgba(245, 158, 11, 0.1);
-  border: 0.0625rem solid rgba(245, 158, 11, 0.45);
+  border: var(--fl-stroke-width-default) solid rgba(245, 158, 11, 0.45);
   border-radius: 1.125rem;
   margin-top: var(--fl-layout-space-3);
   padding: var(--fl-layout-space-4);

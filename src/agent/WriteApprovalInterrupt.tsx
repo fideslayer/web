@@ -9,7 +9,11 @@ import { WriteApproval } from "../components/WriteApproval/WriteApproval";
 import { WriteApprovalRecovery } from "../components/WriteApproval/WriteApprovalRecovery";
 import { writeApprovalSchema } from "./write-approval";
 
-export function WriteApprovalInterrupt() {
+export function WriteApprovalInterrupt({
+  inline = false,
+}: {
+  inline?: boolean;
+}) {
   const { agent } = useAgent();
   const { copilotkit } = useCopilotKit();
   const [failed, setFailed] = useState(false);
@@ -26,7 +30,8 @@ export function WriteApprovalInterrupt() {
     });
     return () => subscription.unsubscribe();
   }, [agent]);
-  useInterrupt({
+  const approval = useInterrupt({
+    renderInChat: !inline,
     render: ({ interrupts, resolve, cancel }) => (
       <Stack gap="sm">
         {interrupts.map((interrupt) => {
@@ -79,5 +84,7 @@ export function WriteApprovalInterrupt() {
       pending={restoring}
       onReconnect={() => void restore()}
     />
+  ) : inline ? (
+    <>{approval}</>
   ) : null;
 }

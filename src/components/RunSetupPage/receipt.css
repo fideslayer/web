@@ -6,19 +6,20 @@
 }
 .receipt-header {
   align-items: start;
-  border-bottom: 0.0625rem solid var(--fl-color-border-default);
+  border-bottom: var(--fl-stroke-width-default) solid
+    var(--fl-color-border-default);
   display: flex;
   gap: var(--fl-layout-space-3);
   justify-content: space-between;
   padding-bottom: var(--fl-layout-space-3);
 }
 .receipt-header h2 {
-  font-size: 1.25rem;
+  font-size: var(--fl-typography-font-size-heading-md);
 }
 .receipt-state {
   border-radius: 62.4375rem;
-  font-size: 0.6875rem;
-  font-weight: 800;
+  font-size: var(--fl-typography-font-size-label);
+  font-weight: var(--fl-typography-font-weight-heavy);
   padding: var(--fl-layout-space-0-3125) var(--fl-layout-space-0-5625);
   text-transform: uppercase;
 }
@@ -64,29 +65,30 @@
 }
 .receipt-checklist .missing button {
   color: var(--fl-color-status-warning-text);
-  font-weight: 700;
+  font-weight: var(--fl-typography-font-weight-bold);
 }
 .preview-grid.compact {
   grid-template-columns: 7.25rem minmax(0, 1fr);
 }
 .receipt-section {
-  border-top: 0.0625rem solid var(--fl-color-border-default);
+  border-top: var(--fl-stroke-width-default) solid
+    var(--fl-color-border-default);
   padding-top: var(--fl-layout-space-3);
 }
 .start-run-button {
-  font-size: 0.875rem;
-  font-weight: 800;
+  font-size: var(--fl-typography-font-size-body-md);
+  font-weight: var(--fl-typography-font-weight-heavy);
   width: 100%;
 }
 .receipt-footnote {
   color: var(--fl-color-text-muted);
-  font-size: 0.75rem;
-  line-height: 1.45;
+  font-size: var(--fl-typography-font-size-body-xs);
+  line-height: var(--fl-typography-line-height-default);
   margin: calc(-1 * var(--fl-layout-space-1-5)) 0 0;
 }
 .run-phases {
   background: var(--fl-color-bg-default);
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: 0.75rem;
   padding: var(--fl-layout-space-3);
 }

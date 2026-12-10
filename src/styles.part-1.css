@@ -3,11 +3,11 @@
 @import "./components/ReportTemplateEditor/report-template-editor.css";
 
 h1 {
-  font-size: 1.25rem;
+  font-size: var(--fl-typography-font-size-heading-md);
   margin: 0 0 var(--fl-layout-space-1);
 }
 h2 {
-  font-size: 0.8125rem;
+  font-size: var(--fl-typography-font-size-body-sm);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--fl-color-text-muted);
@@ -23,8 +23,8 @@ h2 {
   align-items: center;
   border-radius: var(--fl-layout-radius-md);
   display: flex;
-  font-size: 0.8125rem;
-  font-weight: 600;
+  font-size: var(--fl-typography-font-size-body-sm);
+  font-weight: var(--fl-typography-font-weight-semibold);
   justify-content: center;
   margin: 0 0 var(--fl-layout-space-2-5);
   padding: var(--fl-layout-space-2-5) var(--fl-layout-space-3);
@@ -36,7 +36,7 @@ h2 {
 }
 .settings-link {
   background: transparent;
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   color: var(--fl-color-text-default);
 }
 .new-flow-link:hover,
@@ -49,16 +49,16 @@ h2 {
   border-color: var(--fl-color-bg-inset);
 }
 .tag {
-  font-size: 0.75rem;
+  font-size: var(--fl-typography-font-size-body-xs);
   color: var(--fl-color-text-muted);
   margin: 0 0 var(--fl-layout-space-4);
 }
 .active-system-pill,
 .system-required-note {
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: 0.625rem;
   color: var(--fl-color-text-muted);
-  font-size: 0.75rem;
+  font-size: var(--fl-typography-font-size-body-xs);
   margin: 0 0 var(--fl-layout-space-3);
   padding: var(--fl-layout-space-2-5);
 }
@@ -79,7 +79,7 @@ h2 {
 .system-card-link,
 .empty-state-card {
   background: var(--fl-color-bg-subtle);
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: 0.875rem;
   color: inherit;
   display: flex;

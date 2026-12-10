@@ -2,9 +2,6 @@
 
 export const HOME_TRANSLATIONS = {
   en: {
-    "app.dashboard.clock": "Clock",
-    "app.dashboard.clockAt": "Clock · {timeZone}",
-    "app.dashboard.localTime": "Local time",
     "app.layout.dynamicDashboard": "Dynamic dashboard",
     "ui.home.selectedSystem": "Selected System",
     "ui.home.selectedSystemDescription":
@@ -20,9 +17,6 @@ export const HOME_TRANSLATIONS = {
     "ui.home.retry": "Try again",
   },
   hi: {
-    "app.dashboard.clock": "घड़ी",
-    "app.dashboard.clockAt": "घड़ी · {timeZone}",
-    "app.dashboard.localTime": "स्थानीय समय",
     "app.layout.dynamicDashboard": "डायनेमिक डैशबोर्ड",
     "ui.home.selectedSystem": "चयनित सिस्टम",
     "ui.home.selectedSystemDescription":
@@ -38,9 +32,6 @@ export const HOME_TRANSLATIONS = {
     "ui.home.retry": "फिर कोशिश करें",
   },
   es: {
-    "app.dashboard.clock": "Reloj",
-    "app.dashboard.clockAt": "Reloj · {timeZone}",
-    "app.dashboard.localTime": "Hora local",
     "app.layout.dynamicDashboard": "Panel dinámico",
     "ui.home.selectedSystem": "Sistema seleccionado",
     "ui.home.selectedSystemDescription":
@@ -57,9 +48,6 @@ export const HOME_TRANSLATIONS = {
     "ui.home.retry": "Intentar de nuevo",
   },
   he: {
-    "app.dashboard.clock": "שעון",
-    "app.dashboard.clockAt": "שעון · {timeZone}",
-    "app.dashboard.localTime": "זמן מקומי",
     "app.layout.dynamicDashboard": "לוח בקרה דינמי",
     "ui.home.selectedSystem": "מערכת נבחרת",
     "ui.home.selectedSystemDescription":

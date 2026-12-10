@@ -3,8 +3,8 @@
   gap: var(--fl-layout-space-2);
 }
 .auth-field label {
-  font-size: 0.8125rem;
-  font-weight: 700;
+  font-size: var(--fl-typography-font-size-body-sm);
+  font-weight: var(--fl-typography-font-weight-bold);
 }
 .auth-field input {
   min-height: 2.875rem;
@@ -21,16 +21,16 @@
   cursor: not-allowed;
 }
 .auth-field input[name="code"] {
-  font-size: 1.5rem;
+  font-size: var(--fl-typography-font-size-heading-lg);
   font-variant-numeric: tabular-nums;
-  font-weight: 700;
+  font-weight: var(--fl-typography-font-weight-bold);
   letter-spacing: 0.42em;
   padding-inline-start: 1rem;
 }
 .auth-hint {
   color: var(--fl-color-text-muted);
-  font-size: 0.75rem;
-  line-height: 1.45;
+  font-size: var(--fl-typography-font-size-body-xs);
+  line-height: var(--fl-typography-line-height-default);
   margin: calc(-1 * var(--fl-layout-space-0-5)) 0 var(--fl-layout-space-1);
 }
 .auth-submit {
@@ -51,7 +51,7 @@
 .auth-link-button {
   background: transparent;
   color: var(--fl-color-link-default);
-  font-size: 0.75rem;
+  font-size: var(--fl-typography-font-size-body-xs);
   padding: var(--fl-layout-space-1) 0;
 }
 .auth-link-button:hover {
@@ -60,11 +60,11 @@
 }
 .auth-status {
   background: var(--fl-color-bg-inset);
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: var(--fl-layout-radius-md);
   color: var(--fl-color-status-neutral-text);
-  font-size: 0.75rem;
-  line-height: 1.45;
+  font-size: var(--fl-typography-font-size-body-xs);
+  line-height: var(--fl-typography-line-height-default);
   margin: var(--fl-layout-space-1) 0 0;
   padding: var(--fl-layout-space-2-5) var(--fl-layout-space-3);
 }

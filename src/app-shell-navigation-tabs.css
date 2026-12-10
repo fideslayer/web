@@ -13,7 +13,8 @@
 .primary-nav {
   align-items: stretch;
   background: var(--fl-color-bg-default);
-  border-bottom: 0.0625rem solid var(--fl-color-border-default);
+  border-bottom: var(--fl-stroke-width-default) solid
+    var(--fl-color-border-default);
   display: flex;
   gap: 0;
   grid-area: tabs;
@@ -24,12 +25,12 @@
 }
 .primary-nav-tab {
   align-items: center;
-  border-bottom: 0.1875rem solid transparent;
+  border-bottom: var(--fl-stroke-width-strong) solid transparent;
   color: var(--fl-color-text-muted);
   display: inline-flex;
   flex: 0 0 auto;
-  font-size: 0.8125rem;
-  font-weight: 600;
+  font-size: var(--fl-typography-font-size-body-sm);
+  font-weight: var(--fl-typography-font-weight-semibold);
   padding: var(--fl-layout-space-2-5) var(--fl-layout-space-3)
     var(--fl-layout-space-2);
   text-decoration: none;

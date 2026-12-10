@@ -1,5 +1,7 @@
 @import "./dashboard-agent.css";
-@import "./dashboard-clock.css";
+@import "./dashboard-agent-compact.css";
+@import "./plugins/clock/dashboard-clock.css";
+@import "./plugins/four-actions/four-actions.css";
 
 .dynamic-dashboard-grid.spg-root {
   --spg-canvas: var(--fl-color-bg-default);
@@ -50,10 +52,10 @@
 }
 
 .dynamic-dashboard-grid .spg-grid {
-  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) minmax(20rem, 1.5fr);
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) minmax(20rem, 1.5fr) !important;
 }
 
-.dynamic-dashboard-grid .spg-stage[data-expanded="true"] {
-  grid-row: 2 / 4;
-  height: 100%;
+.dynamic-dashboard-grid .spg-stage[data-state="expanded"] {
+  grid-row: 2 / 4 !important;
+  height: 100% !important;
 }

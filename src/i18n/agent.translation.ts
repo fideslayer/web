@@ -4,6 +4,8 @@ import { WRITE_APPROVAL_TRANSLATIONS } from "./write-approval.translation";
 export const AGENT_TRANSLATIONS = {
   en: {
     ...WRITE_APPROVAL_TRANSLATIONS.en,
+    "agent.composer.send": "Send message",
+    "agent.composer.stop": "Stop response",
     "agent.newThread.label": "New thread",
     "agent.newThread.hint":
       "Start a separate conversation after the current response finishes.",
@@ -38,6 +40,8 @@ export const AGENT_TRANSLATIONS = {
   },
   hi: {
     ...WRITE_APPROVAL_TRANSLATIONS.hi,
+    "agent.composer.send": "संदेश भेजें",
+    "agent.composer.stop": "जवाब रोकें",
     "agent.newThread.label": "नई बातचीत",
     "agent.newThread.hint":
       "मौजूदा जवाब पूरा होने के बाद अलग बातचीत शुरू करें।",
@@ -73,6 +77,8 @@ export const AGENT_TRANSLATIONS = {
   },
   es: {
     ...WRITE_APPROVAL_TRANSLATIONS.es,
+    "agent.composer.send": "Enviar mensaje",
+    "agent.composer.stop": "Detener respuesta",
     "agent.newThread.label": "Nueva conversación",
     "agent.newThread.hint":
       "Inicia otra conversación cuando termine la respuesta actual.",
@@ -107,6 +113,8 @@ export const AGENT_TRANSLATIONS = {
   },
   he: {
     ...WRITE_APPROVAL_TRANSLATIONS.he,
+    "agent.composer.send": "שליחת הודעה",
+    "agent.composer.stop": "עצירת התשובה",
     "agent.newThread.label": "שיחה חדשה",
     "agent.newThread.hint": "אפשר להתחיל שיחה נפרדת לאחר סיום התשובה הנוכחית.",
     "agent.productResults.aria": "תוצאות פעולות הסוכן",
@@ -139,5 +147,4 @@ export const AGENT_TRANSLATIONS = {
     "agent.suggestions.prompt": "אפשר לשאול",
   },
 } as const;
-
 export type AgentTranslationKey = keyof typeof AGENT_TRANSLATIONS.en;

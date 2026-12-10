@@ -5,15 +5,15 @@
 
 .success {
   color: var(--fl-color-status-success-text);
-  font-weight: 700;
+  font-weight: var(--fl-typography-font-weight-bold);
 }
 
 .settings-error {
   background: rgba(248, 113, 113, 0.14);
-  border: 0.0625rem solid rgba(248, 113, 113, 0.45);
+  border: var(--fl-stroke-width-default) solid rgba(248, 113, 113, 0.45);
   border-radius: 0.625rem;
   color: var(--fl-color-status-danger-text);
-  font-weight: 700;
+  font-weight: var(--fl-typography-font-weight-bold);
   margin: 0;
   padding: var(--fl-layout-space-2-5) var(--fl-layout-space-3);
 }
@@ -24,12 +24,13 @@
 
 .danger-button {
   background: var(--fl-color-status-danger-text);
-  border: 0.0625rem solid var(--fl-color-status-danger-text);
+  border: var(--fl-stroke-width-default) solid
+    var(--fl-color-status-danger-text);
   color: white;
 }
 
 .delete-account-confirmation {
-  border: 0.0625rem solid rgba(248, 113, 113, 0.45);
+  border: var(--fl-stroke-width-default) solid rgba(248, 113, 113, 0.45);
   border-radius: 0.75rem;
   display: grid;
   gap: var(--fl-layout-space-2-5);
@@ -52,15 +53,17 @@
     position: static;
   }
 
-  .environment-settings-shell {
+  /* shortcut: parts are separate CSS chunks with unstable link order; doubled class wins regardless, upgrade: merge the parts into one module. */
+  .environment-settings-shell.environment-settings-shell {
     padding-bottom: 0;
   }
 }
 
 @media (max-width: 40rem) {
+  /* shortcut: parts are separate CSS chunks with unstable link order; doubled class wins regardless, upgrade: merge the parts into one module. */
   .environment-card-heading,
   .environment-row-header,
-  .environment-save-bar {
+  .environment-save-bar.environment-save-bar {
     align-items: stretch;
     flex-direction: column;
   }

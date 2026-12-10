@@ -18,11 +18,11 @@ import { reportEditorResourceState } from "./report-editor-resource-state";
 
 export function EditReportPage() {
   const { reportId = "" } = useParams<Record<string, string>>() ?? {};
-  const { workspaceId, workspaceName } = useWorkspaceReportScope();
-  const reportQuery = useWorkspaceReportQuery(workspaceId, reportId);
+  const { workspaceName } = useWorkspaceReportScope();
+  const reportQuery = useWorkspaceReportQuery(reportId);
   const reportVersionsQuery = useReportVersionsQuery(reportId);
-  const updateReport = useUpdateWorkspaceReportMutation(workspaceId);
-  const createReportVersion = useCreateReportVersionMutation(workspaceId);
+  const updateReport = useUpdateWorkspaceReportMutation();
+  const createReportVersion = useCreateReportVersionMutation();
   const { t } = useTranslation();
   const router = useRouter();
   const searchParameters = new URLSearchParams(useSearchParams()?.toString());

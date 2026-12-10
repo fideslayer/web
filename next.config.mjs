@@ -11,6 +11,8 @@ const clientEnvironmentNames = [
   "VITE_DEV_AUTH_BYPASS",
   "VITE_OTEL_COLLECTOR_ORIGIN",
   "VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT",
+  "VITE_POSTHOG_HOST",
+  "VITE_POSTHOG_KEY",
   "VITE_SCREENSHOT_MODE",
 ];
 
@@ -30,11 +32,15 @@ const otlpOrigin =
   process.env.OTEL_COLLECTOR_ORIGIN ??
   process.env.VITE_OTEL_COLLECTOR_ORIGIN ??
   "http://otel-collector:4318";
-const runtimeAgentManagerOrigin =
-  process.env.RUNTIME_AGENT_MANAGER_ORIGIN ?? "http://manager:5790";
 
 /** @type {import("next").NextConfig} */
 const nextConfig = {
+  // The pre-push hook builds the production app next to the screenshot build; each needs its own output dir.
+  ...(process.env.NEXT_DIST_DIR ? { distDir: process.env.NEXT_DIST_DIR } : {}),
+  // The hook builds with its own tsconfig: next build rewrites it while Storybook reads tsconfig.json.
+  ...(process.env.NEXT_TSCONFIG_PATH
+    ? { typescript: { tsconfigPath: process.env.NEXT_TSCONFIG_PATH } }
+    : {}),
   async rewrites() {
     return [
       {
@@ -54,10 +60,6 @@ const nextConfig = {
         destination: "/api/oauth-authorization-server",
       },
       {
-        source: "/runtime-agent-manager/:path*",
-        destination: `${runtimeAgentManagerOrigin}/:path*`,
-      },
-      {
         source: "/api/copilotkit/:path*",
         destination: `${agentRuntimeOrigin}/api/copilotkit/:path*`,
       },
@@ -73,6 +75,20 @@ const nextConfig = {
         source: "/v1/traces/:path*",
         destination: `${otlpOrigin}/v1/traces/:path*`,
       },
+      // Same-origin PostHog proxy: ad blockers drop direct posthog.com calls.
+      // Order matters: the static and array asset paths must match before /ingest.
+      {
+        source: "/ingest/static/:path*",
+        destination: "https://eu-assets.i.posthog.com/static/:path*",
+      },
+      {
+        source: "/ingest/array/:path*",
+        destination: "https://eu-assets.i.posthog.com/array/:path*",
+      },
+      {
+        source: "/ingest/:path*",
+        destination: "https://eu.i.posthog.com/:path*",
+      },
     ];
   },
   env: publicClientEnvironment,
@@ -82,7 +98,11 @@ const nextConfig = {
   },
   pageExtensions: ["next.tsx", "next.ts", "next.jsx", "next.js"],
   output: "standalone",
+  // Nested linked worktrees must emit the same standalone layout as a normal clone.
+  outputFileTracingRoot: import.meta.dirname,
   reactStrictMode: true,
+  // PostHog's ingest proxy requires trailing slashes to reach upstream unchanged.
+  skipTrailingSlashRedirect: true,
 };
 
 export default nextConfig;

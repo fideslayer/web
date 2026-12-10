@@ -5,7 +5,7 @@
 }
 .decision-metric {
   background: var(--fl-color-bg-default);
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: 0.75rem;
   padding: var(--fl-layout-space-3);
   position: relative;
@@ -13,7 +13,7 @@
 .decision-metric span {
   color: var(--fl-color-text-muted);
   display: block;
-  font-size: 0.75rem;
+  font-size: var(--fl-typography-font-size-body-xs);
 }
 .decision-metric strong {
   display: block;
@@ -26,7 +26,8 @@
 }
 .trust-bar {
   background: var(--fl-color-bg-inset);
-  border-right: 0.0625rem solid var(--fl-color-border-default);
+  border-right: var(--fl-stroke-width-default) solid
+    var(--fl-color-border-default);
   bottom: 0;
   left: 0;
   position: absolute;
@@ -43,7 +44,8 @@
   display: block;
   left: 0;
   position: absolute;
-  transition: height 220ms ease;
+  transition: height var(--fl-motion-duration-default)
+    var(--fl-motion-easing-default);
   width: 100%;
 }
 .required-evidence-metric strong {
@@ -51,7 +53,7 @@
 }
 .required-evidence-progress {
   background: var(--fl-color-bg-inset);
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: 62.4375rem;
   height: 0.5rem;
   overflow: hidden;
@@ -61,7 +63,8 @@
   border-radius: inherit;
   display: block;
   height: 100%;
-  transition: width 220ms ease;
+  transition: width var(--fl-motion-duration-default)
+    var(--fl-motion-easing-default);
 }
 .required-evidence-progress.warning span {
   background: var(--fl-color-status-warning-border);
@@ -75,8 +78,9 @@
   min-height: 1.6875rem;
 }
 .confidence-loading span {
-  animation: confidence-spin 0.8s linear infinite;
-  border: 0.1875rem solid var(--fl-color-border-default);
+  animation: confidence-spin var(--fl-motion-duration-long)
+    var(--fl-motion-easing-linear) infinite;
+  border: var(--fl-stroke-width-strong) solid var(--fl-color-border-default);
   border-top-color: var(--fl-color-link-default);
   border-radius: 62.4375rem;
   display: inline-block;

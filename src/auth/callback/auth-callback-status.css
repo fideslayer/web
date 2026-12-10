@@ -1,5 +1,8 @@
+@import "./auth-callback-status-motion.css";
+
 .auth-callback-status {
-  border-top: 0.0625rem solid var(--fl-color-border-default);
+  border-top: var(--fl-stroke-width-default) solid
+    var(--fl-color-border-default);
   margin-top: var(--fl-layout-space-7);
   padding-top: var(--fl-layout-space-6);
 }
@@ -10,8 +13,9 @@
   margin-bottom: var(--fl-layout-space-1-375);
 }
 .auth-callback-spinner {
-  animation: auth-callback-spin 900ms linear infinite;
-  border: 0.1875rem solid
+  animation: auth-callback-spin var(--fl-motion-duration-slow)
+    var(--fl-motion-easing-linear) infinite;
+  border: var(--fl-stroke-width-strong) solid
     color-mix(in srgb, var(--fl-color-action-primary-default) 18%, transparent);
   border-radius: 50%;
   border-top-color: var(--fl-color-action-primary-default);
@@ -27,7 +31,8 @@
   width: 100%;
 }
 .auth-callback-progress-value {
-  animation: auth-callback-progress 1.8s ease-in-out infinite;
+  animation: auth-callback-progress var(--fl-motion-duration-slower)
+    var(--fl-motion-easing-emphasized) infinite;
   /* prettier-ignore */
   background: linear-gradient(90deg, var(--fl-color-action-primary-default), var(--fl-color-action-primary-hover));
   border-radius: inherit;
@@ -46,12 +51,12 @@
   align-items: center;
   color: var(--fl-color-text-muted);
   display: flex;
-  font-size: 0.875rem;
+  font-size: var(--fl-typography-font-size-body-md);
   gap: var(--fl-layout-space-3);
 }
 .auth-callback-step-indicator {
   background: var(--fl-color-border-default);
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: 50%;
   display: block;
   flex: 0 0 auto;
@@ -60,7 +65,7 @@
 }
 .auth-callback-steps li.is-complete {
   color: var(--fl-color-text-default);
-  font-weight: 600;
+  font-weight: var(--fl-typography-font-weight-semibold);
 }
 .auth-callback-steps li.is-complete .auth-callback-step-indicator {
   background: var(--fl-color-action-primary-default);
@@ -70,30 +75,7 @@
 }
 .auth-callback-privacy {
   color: var(--fl-color-text-muted);
-  font-size: 0.75rem;
+  font-size: var(--fl-typography-font-size-body-xs);
   line-height: 1.5;
   margin: var(--fl-layout-space-6) 0 0;
-}
-@keyframes auth-callback-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-@keyframes auth-callback-progress {
-  0%,
-  100% {
-    transform: translateX(-40%);
-  }
-  50% {
-    transform: translateX(140%);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .auth-callback-spinner,
-  .auth-callback-progress-value {
-    animation: none;
-  }
-  .auth-callback-progress-value {
-    transform: none;
-  }
 }

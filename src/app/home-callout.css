@@ -9,7 +9,7 @@
     ),
     var(--fl-color-bg-subtle)
   );
-  border: 0.0625rem solid
+  border: var(--fl-stroke-width-default) solid
     color-mix(
       in srgb,
       var(--fl-color-action-primary-default) 45%,
@@ -24,7 +24,7 @@
 }
 
 .onboarding-home-callout h2 {
-  font-size: 1.25rem;
+  font-size: var(--fl-typography-font-size-heading-md);
   margin: 0;
 }
 

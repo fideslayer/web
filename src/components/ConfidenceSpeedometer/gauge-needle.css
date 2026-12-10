@@ -13,7 +13,7 @@
 
 .confidence-gauge-hub {
   background: var(--fl-color-bg-inset);
-  border: 0.4375rem solid var(--fl-color-text-default);
+  border: var(--fl-stroke-width-heavy) solid var(--fl-color-text-default);
   border-radius: 62.4375rem;
   bottom: 5rem;
   box-shadow: 0 0.875rem 1.875rem rgba(0, 0, 0, 0.42);
@@ -34,14 +34,14 @@
 
 .confidence-gauge-score strong {
   display: block;
-  font-size: 3.5rem;
+  font-size: var(--fl-typography-font-size-display-lg);
   letter-spacing: -0.07em;
   line-height: 0.9;
 }
 
 .confidence-gauge-score span {
   color: var(--fl-color-status-success-text);
-  font-size: 0.75rem;
+  font-size: var(--fl-typography-font-size-body-xs);
   font-weight: 900;
   letter-spacing: 0.08em;
   text-transform: uppercase;

@@ -266,8 +266,8 @@ test("workspace import section headings render translated labels", () => {
 
   assert.match(
     view,
-    /title=\{t\("ui\.workspaceImport\.systems"\)\}/,
-    "system import heading should be translated before rendering",
+    /title=\{system\.name\}/,
+    "System groups must display the Registry-owned System name",
   );
   assert.match(
     view,

@@ -1,6 +1,6 @@
 .grouped-run-progress {
   background: var(--fl-color-bg-subtle);
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: var(--fl-layout-radius-xl);
   box-shadow: var(--fl-color-text-default);
   display: grid;
@@ -30,7 +30,7 @@
 .progress-metrics div,
 .progress-run-list li {
   background: rgba(15, 23, 42, 0.45);
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: var(--fl-layout-radius-lg);
 }
 .progress-metrics div {
@@ -42,7 +42,7 @@
 }
 .progress-metrics strong {
   display: block;
-  font-size: 1.5rem;
+  font-size: var(--fl-typography-font-size-heading-lg);
   margin-top: var(--fl-layout-space-1);
 }
 .progress-run-list {
@@ -63,10 +63,10 @@
   align-items: center;
   border-radius: 62.4375rem;
   display: inline-flex;
-  font-weight: 800;
-  height: 2rem;
+  font-weight: var(--fl-typography-font-weight-heavy);
+  height: var(--fl-component-control-icon-md);
   justify-content: center;
-  width: 2rem;
+  width: var(--fl-component-control-icon-md);
 }
 .progress-run-list li > span svg {
   display: block;

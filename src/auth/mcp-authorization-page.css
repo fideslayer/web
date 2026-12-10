@@ -10,7 +10,7 @@
 
 .mcp-authorization-card {
   background: var(--fl-color-bg-subtle);
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: var(--fl-layout-radius-lg);
   max-width: 42rem;
   padding: var(--fl-layout-space-8);
@@ -22,7 +22,8 @@
 }
 
 .mcp-authorization-scope-group {
-  border-top: 0.0625rem solid var(--fl-color-border-default);
+  border-top: var(--fl-stroke-width-default) solid
+    var(--fl-color-border-default);
   margin-top: var(--fl-layout-space-6);
   padding-top: var(--fl-layout-space-5);
 }

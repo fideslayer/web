@@ -3,7 +3,7 @@
 }
 .question-card {
   background: rgba(245, 158, 11, 0.1);
-  border: 0.0625rem solid rgba(245, 158, 11, 0.45);
+  border: var(--fl-stroke-width-default) solid rgba(245, 158, 11, 0.45);
   border-radius: 1.125rem;
   margin-top: var(--fl-layout-space-3);
   padding: var(--fl-layout-space-4);

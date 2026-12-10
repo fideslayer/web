@@ -1,6 +1,9 @@
 import { expect, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import { createRuntimeFixture, renderAgent } from "./new-thread-test-fixture";
+import {
+  createRuntimeFixture,
+  renderAgent,
+} from "./new-thread.browser-test-fixture";
 
 const newThread = () =>
   page.getByRole("button", { name: "New thread", exact: true });

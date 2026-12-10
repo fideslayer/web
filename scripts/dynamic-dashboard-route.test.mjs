@@ -29,7 +29,7 @@ test("dynamic dashboard is an independent Next client route, not the System page
   );
   assert.match(
     read("src/components/ProfileMenu/ProfileMenu.tsx"),
-    /href={APP_PATHS.dynamicDashboard}/,
+    /agentRuntimeAvailable \? \(\s*<Menu\.Item component={Link} href={APP_PATHS\.dynamicDashboard}>/,
   );
 });
 
@@ -51,7 +51,11 @@ test("empty agent workspace evidence covers default, mobile, expanded and pinned
   const subscription = read("src/app/dynamic-dashboard/AgentDashboardGrid.tsx");
   assert.match(subscription, /UseAgentUpdate.OnStateChanged/);
   assert.match(subscription, /readDashboard\(agent.state\)/);
-  assert.match(grid, /composer: children/);
+  assert.match(grid, /composer: \(context\): ReactNode/);
+  assert.match(
+    grid,
+    /<DashboardAgentScrollGuard context={context}>\s*{children}/,
+  );
   const page = read("src/app/dynamic-dashboard/DynamicDashboardPage.tsx");
   assert.match(page, /<UserFacingAgent \/>/);
   assert.match(page, /agentReconnectRequested/);

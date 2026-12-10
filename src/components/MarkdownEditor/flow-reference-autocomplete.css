@@ -1,5 +1,6 @@
 .markdown-editor-flow-references {
-  border-top: 0.0625rem solid var(--fl-color-border-default);
+  border-top: var(--fl-stroke-width-default) solid
+    var(--fl-color-border-default);
   display: flex;
   flex-wrap: wrap;
   gap: var(--fl-layout-space-1-5);
@@ -8,11 +9,11 @@
 
 .markdown-editor-flow-reference {
   background: var(--fl-color-bg-subtle);
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: var(--fl-layout-radius-sm);
   color: var(--fl-color-text-default);
   cursor: pointer;
-  min-height: 2rem;
+  min-height: var(--fl-component-control-height-md);
   padding: var(--fl-layout-space-1) var(--fl-layout-space-2);
 }
 

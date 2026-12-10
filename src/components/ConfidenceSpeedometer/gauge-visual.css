@@ -46,7 +46,7 @@
 .confidence-gauge-tick {
   stroke: rgba(230, 232, 238, 0.55);
   stroke-linecap: round;
-  stroke-width: 0.1875rem;
+  stroke-width: var(--fl-stroke-width-strong);
 }
 
 .confidence-gauge-tick.major {
@@ -56,6 +56,6 @@
 
 .confidence-gauge text {
   fill: var(--fl-color-text-muted);
-  font-size: 0.8125rem;
-  font-weight: 800;
+  font-size: var(--fl-typography-font-size-body-sm);
+  font-weight: var(--fl-typography-font-weight-heavy);
 }

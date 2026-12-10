@@ -1,21 +1,22 @@
 .receipt-section {
-  border-top: 0.0625rem solid var(--fl-color-border-default);
+  border-top: var(--fl-stroke-width-default) solid
+    var(--fl-color-border-default);
   padding-top: var(--fl-layout-space-3);
 }
 .start-run-button {
-  font-size: 0.875rem;
-  font-weight: 800;
+  font-size: var(--fl-typography-font-size-body-md);
+  font-weight: var(--fl-typography-font-weight-heavy);
   width: 100%;
 }
 .receipt-footnote {
   color: var(--fl-color-text-muted);
-  font-size: 0.75rem;
-  line-height: 1.45;
+  font-size: var(--fl-typography-font-size-body-xs);
+  line-height: var(--fl-typography-line-height-default);
   margin: calc(-1 * var(--fl-layout-space-1-5)) 0 0;
 }
 .run-phases {
   background: var(--fl-color-bg-default);
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: 0.75rem;
   padding: var(--fl-layout-space-3);
 }
@@ -38,6 +39,7 @@
   }
   .setup-stepper li {
     border-right: 0;
-    border-bottom: 0.0625rem solid var(--fl-color-border-default);
+    border-bottom: var(--fl-stroke-width-default) solid
+      var(--fl-color-border-default);
   }
 }

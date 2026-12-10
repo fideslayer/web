@@ -1,23 +1,27 @@
+import { createdReportPath } from "./created-report-path";
 import { useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Alert, Button, Group, Paper, Stack, Title } from "@mantine/core";
+import {
+  Alert,
+  Button,
+  Group,
+  Paper,
+  Select,
+  Stack,
+  Title,
+} from "@mantine/core";
 import { useCreateWorkspaceReportMutation } from "../../queries/workspaceReports";
+import { useSystemsQuery } from "../../queries/workspaceData";
 import { WorkspaceReportForm } from "../../../components/WorkspaceReportForm/WorkspaceReportForm";
 import { useTranslation } from "../../../i18n";
 import { APP_PATHS } from "../../paths";
 import { namedWorkspaceSystemFlowCreationPath } from "../../flow-navigation";
-import {
-  namedWorkspaceSystemReportPath,
-  systemReportCreationContext,
-  systemReportPath,
-  workspaceSystemReportPath,
-} from "../../system-report-navigation";
+import { systemReportCreationContext } from "../../system-report-navigation";
 import { useWorkspaceReportScope } from "../workspace-report-scope";
 
-export function NewReportPage() {
+export function NewReportPage({ routeSystemId }: { routeSystemId?: string }) {
   const { workspaceId, workspaceName } = useWorkspaceReportScope();
-  const createReport = useCreateWorkspaceReportMutation(workspaceId);
   const { t } = useTranslation();
   const searchParameters = new URLSearchParams(useSearchParams()?.toString());
   const [createdReport, setCreatedReport] = useState<{
@@ -27,6 +31,11 @@ export function NewReportPage() {
   const creationContext = systemReportCreationContext(
     searchParameters.get("returnTo"),
   );
+  const [selectedSystemId, setSelectedSystemId] = useState("");
+  const systemId =
+    creationContext?.systemId ?? routeSystemId ?? selectedSystemId;
+  const systemsQuery = useSystemsQuery();
+  const createReport = useCreateWorkspaceReportMutation(systemId);
   const systemFlowPath =
     creationContext &&
     createdReport &&
@@ -54,32 +63,12 @@ export function NewReportPage() {
   const runSetupPath = workspaceId
     ? `/workspaces/${encodeURIComponent(workspaceId)}/runs/new`
     : APP_PATHS.workspaceNewRun(workspaceName);
-  const reportPath =
-    creationContext &&
-    workspaceId &&
-    creationContext.returnPath.startsWith("/workspaces/")
-      ? workspaceSystemReportPath(
-          workspaceId,
-          creationContext.systemId,
-          createdReport?.id ?? "",
-          creationContext.returnPath,
-        )
-      : creationContext &&
-          workspaceName &&
-          creationContext.returnPath.startsWith(
-            `/${encodeURIComponent(workspaceName)}/systems/`,
-          )
-        ? namedWorkspaceSystemReportPath(
-            workspaceName,
-            creationContext.systemId,
-            createdReport?.id ?? "",
-            creationContext.returnPath,
-          )
-        : systemReportPath(
-            workspaceName,
-            createdReport?.id ?? "",
-            creationContext?.returnPath,
-          );
+  const reportPath = createdReportPath(
+    workspaceId,
+    workspaceName,
+    creationContext,
+    createdReport,
+  );
 
   if (createdReport)
     return (
@@ -133,12 +122,28 @@ export function NewReportPage() {
         </Button>
       ) : null}
       <Paper withBorder p="md">
-        <WorkspaceReportForm
-          onSave={async (report) => {
-            const created = await createReport.mutateAsync(report);
-            setCreatedReport(created);
-          }}
-        />
+        {creationContext || routeSystemId ? null : (
+          <Stack gap="xs" mb="md">
+            <Select
+              label={t("ui.workspaceReports.form.system")}
+              data={(systemsQuery.data ?? []).map((system) => ({
+                value: system.id,
+                label: system.name,
+              }))}
+              onChange={(value) => setSelectedSystemId(value ?? "")}
+              placeholder={t("ui.workspaceReports.form.systemPlaceholder")}
+              value={selectedSystemId}
+            />
+          </Stack>
+        )}
+        {systemId ? (
+          <WorkspaceReportForm
+            onSave={async (report) => {
+              const created = await createReport.mutateAsync(report);
+              setCreatedReport(created);
+            }}
+          />
+        ) : null}
       </Paper>
     </section>
   );

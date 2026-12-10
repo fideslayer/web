@@ -3,7 +3,7 @@
 }
 .archived-note {
   color: var(--fl-color-text-muted);
-  font-size: 0.8125rem;
+  font-size: var(--fl-typography-font-size-body-sm);
   margin: var(--fl-layout-space-3) 0;
 }
 @media (max-width: 47.5rem) {
@@ -12,7 +12,8 @@
   }
 
   aside {
-    border-bottom: 0.0625rem solid var(--fl-color-border-default);
+    border-bottom: var(--fl-stroke-width-default) solid
+      var(--fl-color-border-default);
     border-right: 0;
   }
 

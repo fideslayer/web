@@ -1,5 +1,6 @@
 vi.mock("./browser-telemetry", { spy: true });
 import { expect, test, vi } from "vitest";
+import { I18nProvider } from "../i18n";
 import {
   CopilotKit,
   CopilotChat,
@@ -49,23 +50,29 @@ test.each(
     );
     const render = () =>
       root.render(
-        <CopilotKit
-          agents__unsafe_dev_only={{ default: agent }}
-          showDevConsole={false}
-        >
-          <div className={surface}>
-            <CopilotChat
-              className={String(frozen)}
-              agentId="default"
-              chatView={View}
-              attachments={{ enabled: false }}
-            />
-          </div>
-        </CopilotKit>,
+        <I18nProvider initialLocale="en">
+          <CopilotKit
+            agents__unsafe_dev_only={{ default: agent }}
+            showDevConsole={false}
+          >
+            <div className={surface}>
+              <CopilotChat
+                className={String(frozen)}
+                agentId="default"
+                chatView={View}
+                attachments={{ enabled: false }}
+              />
+            </div>
+          </CopilotKit>
+        </I18nProvider>,
       );
     render();
+    // The run's DOM baseline is fingerprinted at first content. Wait until the old message has
+    // finished rendering, or a late first paint reads as a new SDK commit (dom_received).
     await vi.waitFor(() =>
-      expect(container.querySelector("[data-message-id]")).not.toBeNull(),
+      expect(
+        container.querySelector("[data-message-id]")?.textContent,
+      ).toContain("previous response"),
     );
     observe(agent, { emit: receipts, receiptMs: 300 });
     const running = agent.runAgent({ runId });
@@ -85,10 +92,13 @@ test.each(
       frozen = false;
       render();
     }
-    await vi.waitFor(() =>
-      expect(receipts.mock.calls.map(([event]) => event)).toContain(
-        commit ? "dom_received" : "receipt_missing",
-      ),
+    await vi.waitFor(
+      () =>
+        expect(receipts.mock.calls.map(([event]) => event)).toContain(
+          commit ? "dom_received" : "receipt_missing",
+        ),
+      // The 300 ms receipt timer can start late while the hook's other steps load the host.
+      { timeout: 5000 },
     );
     expect(
       receipts.mock.calls.filter(([event]) => event === "dom_received"),

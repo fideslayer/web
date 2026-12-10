@@ -1,7 +1,7 @@
 .confidence-context-card,
 .confidence-speedometer-callout {
   background: var(--fl-color-bg-default);
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: 0.875rem;
   padding: var(--fl-layout-space-3-5);
 }
@@ -27,7 +27,7 @@
 .confidence-signal-list li {
   align-items: center;
   background: var(--fl-color-bg-default);
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: 0.625rem;
   display: flex;
   gap: var(--fl-layout-space-3);
@@ -41,21 +41,21 @@
 }
 
 .confidence-signal-list strong {
-  font-size: 0.8125rem;
+  font-size: var(--fl-typography-font-size-body-sm);
 }
 
 .confidence-signal-list span {
   color: var(--fl-color-text-muted);
-  font-size: 0.75rem;
+  font-size: var(--fl-typography-font-size-body-xs);
   margin-top: var(--fl-layout-space-0-5);
 }
 
 .confidence-signal-list em {
   background: var(--fl-color-bg-inset);
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: 62.4375rem;
   color: var(--fl-color-link-default);
-  font-size: 0.6875rem;
+  font-size: var(--fl-typography-font-size-label);
   font-style: normal;
   font-weight: 850;
   padding: var(--fl-layout-space-1) var(--fl-layout-space-2);

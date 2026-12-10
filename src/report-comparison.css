@@ -2,7 +2,7 @@
 .comparison-summary,
 .comparison-changes li {
   background: var(--fl-color-bg-subtle);
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: var(--fl-layout-radius-md);
   padding: var(--fl-layout-space-2-5) var(--fl-layout-space-3);
 }
@@ -23,7 +23,7 @@
 .comparison-changes span,
 .comparison-link-group {
   color: var(--fl-color-text-muted);
-  font-size: 0.75rem;
+  font-size: var(--fl-typography-font-size-body-xs);
 }
 .comparison-grid {
   display: grid;

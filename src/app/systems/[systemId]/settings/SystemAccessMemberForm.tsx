@@ -24,27 +24,36 @@ export function SystemAccessMemberForm({
   const { t } = useTranslation();
 
   return (
-    <Group align="end" wrap="wrap">
-      <TextInput
-        aria-describedby="system-access-description"
-        label={t("ui.system.accessUserIdLabel")}
-        onChange={(event) => onUserIdChange(event.currentTarget.value)}
-        placeholder={t("ui.system.accessUserIdPlaceholder")}
-        value={userId}
-      />
-      <Select
-        data={roleOptions}
-        label={t("ui.system.accessRoleLabel")}
-        onChange={onRoleChange}
-        value={role}
-      />
-      <Button
-        disabled={!userId.trim() || isSaving}
-        loading={isSaving}
-        onClick={onAdd}
-      >
-        {t("ui.system.accessAdd")}
-      </Button>
-    </Group>
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        onAdd();
+      }}
+    >
+      <Group align="end" wrap="wrap">
+        <TextInput
+          aria-describedby="system-access-description"
+          label={t("ui.system.accessUserIdLabel")}
+          onChange={(event) => {
+            onUserIdChange(event.currentTarget.value);
+          }}
+          placeholder={t("ui.system.accessUserIdPlaceholder")}
+          value={userId}
+        />
+        <Select
+          data={roleOptions}
+          label={t("ui.system.accessRoleLabel")}
+          onChange={onRoleChange}
+          value={role}
+        />
+        <Button
+          disabled={!userId.trim() || isSaving}
+          loading={isSaving}
+          type="submit"
+        >
+          {t("ui.system.accessAdd")}
+        </Button>
+      </Group>
+    </form>
   );
 }

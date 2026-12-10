@@ -4,14 +4,15 @@
 .merge-notes li,
 .diagnostic-refs li {
   background: var(--fl-color-bg-subtle);
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: var(--fl-layout-radius-md);
   padding: var(--fl-layout-space-2-5) var(--fl-layout-space-3);
 }
 .agent-report-review-summary {
   align-items: center;
   background: var(--fl-color-bg-subtle);
-  border: 0.0625rem solid var(--fl-color-status-success-border);
+  border: var(--fl-stroke-width-default) solid
+    var(--fl-color-status-success-border);
   border-radius: var(--fl-layout-radius-md);
   display: flex;
   flex-wrap: wrap;
@@ -23,7 +24,7 @@
 .agent-report-review-summary span,
 .agent-report-review-summary small {
   color: var(--fl-color-text-muted);
-  font-size: 0.75rem;
+  font-size: var(--fl-typography-font-size-body-xs);
 }
 .parallel-review {
   display: grid;
@@ -80,5 +81,5 @@
 .merge-notes li,
 .diagnostic-refs li {
   color: var(--fl-color-text-muted);
-  font-size: 0.75rem;
+  font-size: var(--fl-typography-font-size-body-xs);
 }

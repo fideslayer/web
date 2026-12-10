@@ -1,13 +1,14 @@
 .setup-wizard-panel {
   background: var(--fl-color-bg-subtle);
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   display: grid;
   gap: var(--fl-layout-space-4);
   min-width: 0;
   padding: var(--fl-layout-space-1-125);
 }
 .wizard-header {
-  border-bottom: 0.0625rem solid var(--fl-color-border-default);
+  border-bottom: var(--fl-stroke-width-default) solid
+    var(--fl-color-border-default);
   display: grid;
   gap: var(--fl-layout-space-1-5);
   padding-bottom: var(--fl-layout-space-3-5);
@@ -17,11 +18,12 @@
   margin: 0;
 }
 .setup-flow .setup-card h2 {
-  font-size: 1.25rem;
+  font-size: var(--fl-typography-font-size-heading-md);
   letter-spacing: -0.02em;
 }
 .wizard-controls {
-  border-top: 0.0625rem solid var(--fl-color-border-default);
+  border-top: var(--fl-stroke-width-default) solid
+    var(--fl-color-border-default);
   display: flex;
   gap: var(--fl-layout-space-2-5);
   justify-content: space-between;
@@ -37,14 +39,14 @@
 }
 .environment-select-field select {
   background: var(--fl-color-bg-subtle);
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: 0.625rem;
   color: var(--fl-color-text-default);
   padding: var(--fl-layout-space-2-5) var(--fl-layout-space-3);
 }
 .selected-environment-preview {
   background: var(--fl-color-bg-default);
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: 0.75rem;
   display: grid;
   gap: var(--fl-layout-space-1-5);
@@ -61,14 +63,14 @@
 .flow-bundle-summary {
   align-items: center;
   background: var(--fl-color-bg-default);
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: 0.75rem;
   display: flex;
   gap: var(--fl-layout-space-2-5);
   padding: var(--fl-layout-space-3);
 }
 .flow-bundle-summary strong {
-  font-size: 1.75rem;
+  font-size: var(--fl-typography-font-size-display-sm);
 }
 .flow-bundle-list {
   display: grid;
@@ -77,7 +79,7 @@
 .flow-bundle-row {
   align-items: start;
   background: var(--fl-color-bg-default);
-  border: 0.0625rem solid var(--fl-color-border-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: 0.75rem;
   padding: var(--fl-layout-space-2-5);
 }

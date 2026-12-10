@@ -3,7 +3,7 @@ import { page } from "vitest/browser";
 import {
   createRuntimeFixture,
   renderAgent,
-} from "../../components/UserFacingAgent/new-thread-test-fixture";
+} from "../../components/UserFacingAgent/new-thread.browser-test-fixture";
 
 test("real SDK can send a multiline draft at the 700px screenshot viewport", async () => {
   await page.viewport(1000, 700);
@@ -44,6 +44,46 @@ test("real SDK can send a multiline draft at the 700px screenshot viewport", asy
   expect(runtime.requests[0]?.messages.at(-1)?.content).toBe(draft.trim());
   runtime.finish();
   await expect.element(composer).toHaveValue("");
+});
+
+test("compact dashboard keeps a readable SDK transcript and reachable send action", async () => {
+  await page.viewport(390, 844);
+  const runtime = createRuntimeFixture();
+  const agent = renderAgent("dynamic-dashboard");
+  const composer = page.getByTestId("copilot-chat-textarea");
+  const send = page.getByTestId("copilot-send-button");
+  await expect.element(composer).toBeVisible();
+  agent.setMessages([
+    {
+      id: "compact-history",
+      role: "assistant",
+      content: "A readable transcript remains available in the compact stage.",
+    },
+  ]);
+  await expect
+    .element(
+      page.getByText(
+        "A readable transcript remains available in the compact stage.",
+        { exact: true },
+      ),
+    )
+    .toBeVisible();
+  const transcript = page.getByTestId("copilot-scroll-content").element();
+  await vi.waitFor(() =>
+    expect(transcript.clientHeight).toBeGreaterThanOrEqual(80),
+  );
+  await composer.fill("Can you continue this work?");
+  const bounds = send.element().getBoundingClientRect();
+  expect(bounds.height).toBeGreaterThan(0);
+  expect(bounds.bottom).toBeLessThanOrEqual(844);
+  const hit = document.elementFromPoint(
+    bounds.x + bounds.width / 2,
+    bounds.y + bounds.height / 2,
+  );
+  expect(send.element().contains(hit)).toBe(true);
+  await send.click();
+  await vi.waitFor(() => expect(runtime.requests).toHaveLength(1));
+  runtime.finish();
 });
 
 test("real SDK agent keeps its thread, draft and anchored composer through stage controls and resize", async () => {

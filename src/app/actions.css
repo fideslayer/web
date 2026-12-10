@@ -14,7 +14,7 @@
   align-items: start;
   color: var(--fl-color-text-muted);
   display: flex;
-  font-size: 0.8125rem;
+  font-size: var(--fl-typography-font-size-body-sm);
   gap: var(--fl-layout-space-2-5);
   line-height: 1.5;
   margin: 0;

@@ -1,5 +1,6 @@
 vi.mock("./browser-telemetry", { spy: true });
 import { expect, test, vi } from "vitest";
+import { I18nProvider } from "../i18n";
 import { CopilotKit, CopilotChat } from "@copilotkit/react-core/v2";
 import { ProductSurface } from "./browser-product-surface-test-fixture";
 import { AgentChatView } from "./AgentChatView";
@@ -48,14 +49,16 @@ test.each(["user-facing-agent-chat", "agent-assistant-chat"])(
       return new Response(null, { status: 404 });
     });
     root.render(
-      <CopilotKit
-        runtimeUrl="/test-assistant-runtime"
-        threadId={threadId}
-        showDevConsole={false}
-      >
-        <AgentBrowserObservability />
-        <ProductSurface surface={surface} />
-      </CopilotKit>,
+      <I18nProvider initialLocale="en">
+        <CopilotKit
+          runtimeUrl="/test-assistant-runtime"
+          threadId={threadId}
+          showDevConsole={false}
+        >
+          <AgentBrowserObservability />
+          <ProductSurface surface={surface} />
+        </CopilotKit>
+      </I18nProvider>,
     );
     await vi.waitFor(() =>
       expect(container.querySelector("textarea")).not.toBeNull(),
@@ -105,17 +108,19 @@ test("disabled telemetry leaves CopilotChat usable without subscriptions", async
   clientEnv.VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT = undefined;
   const agent = makeAgent();
   root.render(
-    <CopilotKit
-      agents__unsafe_dev_only={{ default: agent }}
-      showDevConsole={false}
-    >
-      <AgentBrowserObservability />
-      <CopilotChat
-        chatView={AgentChatView}
-        agentId="default"
-        attachments={{ enabled: false }}
-      />
-    </CopilotKit>,
+    <I18nProvider initialLocale="en">
+      <CopilotKit
+        agents__unsafe_dev_only={{ default: agent }}
+        showDevConsole={false}
+      >
+        <AgentBrowserObservability />
+        <CopilotChat
+          chatView={AgentChatView}
+          agentId="default"
+          attachments={{ enabled: false }}
+        />
+      </CopilotKit>
+    </I18nProvider>,
   );
   await vi.waitFor(() =>
     expect(container.querySelector("textarea")).not.toBeNull(),

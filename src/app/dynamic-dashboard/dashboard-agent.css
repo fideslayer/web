@@ -1,17 +1,8 @@
-/* Suggestions are optional navigation, not conversation history. Compact mode
-   prioritizes the real input; expansion reveals suggestions without remounting. */
+/* Compact mode prioritizes conversation over optional suggestions. */
 .dynamic-dashboard-grid
-  .spg-stage[data-expanded="false"]
+  .spg-stage[data-state="collapsed"]
   .user-facing-agent-suggestions {
   display: none;
-}
-
-.dynamic-dashboard-grid
-  .user-facing-agent-chat
-  [data-testid="copilot-input-overlay"] {
-  position: relative !important;
-  flex-shrink: 0;
-  z-index: 1;
 }
 
 /* The agent owns scrolling and log semantics, not the empty preset log. */
@@ -29,11 +20,24 @@
   box-shadow: none;
 }
 
+.dynamic-dashboard-grid .dashboard-agent-scroll-guard {
+  display: flex;
+}
+
+.dynamic-dashboard-grid .user-facing-agent-identity {
+  display: none;
+}
+
+.dynamic-dashboard-grid .user-facing-agent-header-actions {
+  flex: 1;
+}
+
 .dynamic-dashboard-grid .user-facing-agent {
   height: 100%;
   width: 100%;
 }
 
+.dynamic-dashboard-grid .dashboard-agent-scroll-guard,
 .dynamic-dashboard-grid .agent-screenshot-fixture {
   flex: 1;
   min-height: 0;
@@ -69,6 +73,28 @@
 
 /* SDK autosizing sets an inline viewport-derived maximum; bound it to this
    embedded surface so a draft cannot push the send action outside the stage. */
-.dynamic-dashboard-grid .user-facing-agent-chat textarea {
+.dynamic-dashboard-grid
+  .user-facing-agent-chat
+  [data-testid="copilot-chat-input"]
+  textarea {
   max-height: 4rem !important;
+}
+
+/* In the compact stage, retain a side-by-side send action for multiline drafts. */
+.dynamic-dashboard-grid
+  .user-facing-agent-chat
+  [data-testid="copilot-chat-input"]
+  > div[data-layout="expanded"]
+  > div:nth-child(2) {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+}
+
+.dynamic-dashboard-grid
+  .user-facing-agent-chat
+  [data-testid="copilot-chat-input"]
+  > div[data-layout="expanded"]
+  > div:nth-child(3) {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
 }
