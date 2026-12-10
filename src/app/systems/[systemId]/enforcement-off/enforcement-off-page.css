@@ -59,7 +59,7 @@
 
 .enforcement-off-page a:focus-visible,
 .enforcement-off-page button:focus-visible {
-  outline: 0.125rem solid var(--fl-color-focus-ring);
+  outline: var(--fl-stroke-width-focus) solid var(--fl-color-focus-ring);
   outline-offset: 0.25rem;
 }
 
