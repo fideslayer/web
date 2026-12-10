@@ -51,8 +51,7 @@ export const RUN_VERDICT_TRANSLATIONS = {
     "ui.runVerdict.verdictLabel": "פסיקה",
     "ui.runVerdict.subtitleRun": "הרצה {runId}",
     "ui.runVerdict.confidence": "ביטחון",
-    "ui.runVerdict.pendingReviewBody":
-      "ההרצה הסתיימה וממתינה להחלטת הבדיקה.",
+    "ui.runVerdict.pendingReviewBody": "ההרצה הסתיימה וממתינה להחלטת הבדיקה.",
     "ui.runVerdict.noRunBody": "אין הרצה לקישור הזה.",
     "ui.runVerdict.notRunYetBody": "ההרצה מוכנה ועוד לא התחילה.",
     "ui.runVerdict.progressLabel": "התקדמות ההרצה",
