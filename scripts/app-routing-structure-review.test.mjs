@@ -4,28 +4,29 @@ import assert from "node:assert/strict";
 import { statSync } from "node:fs";
 import { join } from "node:path";
 
-test("pre-push validates all screenshot suites", () => {
-  const prePush = read("../.husky/pre-push");
+test("the nightly workflow validates all screenshot suites", () => {
+  const nightly = read("../.github/workflows/nightly-checks.yml");
   assert.match(
-    prePush,
+    nightly,
     /node scripts\/component-screenshots\.mjs --validate/,
-    "pre-push should validate component screenshots",
+    "nightly should validate component screenshots",
   );
   assert.match(
-    prePush,
+    nightly,
     /pnpm audit:wcag --capture/,
-    "pre-push should regenerate deterministic route screenshots in the audit run",
+    "nightly should regenerate deterministic route screenshots in the audit run",
   );
   assert.match(
-    prePush,
+    nightly,
     /git status --porcelain/,
-    "pre-push should reject generated screenshots that differ from HEAD",
+    "nightly should reject generated screenshots that differ from HEAD",
   );
-  assert.match(
-    prePush,
-    /Generated screenshot files changed/,
-    "pre-push should explain how to resolve uncommitted screenshot updates",
-  );
+});
+
+test("pre-push rejects uncommitted generated screenshots", () => {
+  const prePush = read("../.husky/pre-push");
+  assert.match(prePush, /git status --porcelain/);
+  assert.match(prePush, /Generated screenshot files changed/);
 });
 
 test("run result context uses Run-owned target metadata and the Flow instructions", () => {
