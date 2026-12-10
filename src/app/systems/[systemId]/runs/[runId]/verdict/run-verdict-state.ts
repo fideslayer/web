@@ -77,3 +77,16 @@ export function liveLogLines(
 ): string[] {
   return evidence?.logs.slice(-limit) ?? [];
 }
+
+/** Formats the time from a start to an end instant as "3m 00s". Null when the end is missing or invalid. */
+export function formatDuration(
+  startedAt: string,
+  endedAt: string | null | undefined,
+): string | null {
+  if (!endedAt) return null;
+  const seconds = Math.round(
+    (Date.parse(endedAt) - Date.parse(startedAt)) / 1000,
+  );
+  if (!Number.isFinite(seconds) || seconds < 0) return null;
+  return `${Math.floor(seconds / 60)}m ${String(seconds % 60).padStart(2, "0")}s`;
+}

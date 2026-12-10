@@ -6,6 +6,7 @@ import type {
 } from "../../../../../../apiTypes";
 import {
   findBugVideoUrl,
+  formatDuration,
   liveLogLines,
   resolveRunVerdictState,
 } from "./run-verdict-state";
@@ -93,5 +94,23 @@ describe("liveLogLines", () => {
     const evidence = { logs: ["a", "b", "c"] } as Evidence;
     expect(liveLogLines(evidence, 2)).toEqual(["b", "c"]);
     expect(liveLogLines(null)).toEqual([]);
+  });
+});
+
+describe("formatDuration", () => {
+  it("formats minutes and zero-padded seconds", () => {
+    expect(formatDuration("2026-12-10T09:00:00Z", "2026-12-10T09:03:00Z")).toBe(
+      "3m 00s",
+    );
+    expect(formatDuration("2026-12-10T09:00:00Z", "2026-12-10T09:01:05Z")).toBe(
+      "1m 05s",
+    );
+  });
+
+  it("returns null when the run has no end or the times are reversed", () => {
+    expect(formatDuration("2026-12-10T09:00:00Z", null)).toBeNull();
+    expect(
+      formatDuration("2026-12-10T09:03:00Z", "2026-12-10T09:00:00Z"),
+    ).toBeNull();
   });
 });
