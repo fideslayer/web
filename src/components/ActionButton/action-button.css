@@ -1,0 +1,39 @@
+/* Two classes: Mantine's own button rules are unlayered and have the same specificity. */
+.mantine-Button-root.action-button {
+  align-items: center;
+  background: var(--fl-color-ink);
+  border: 0;
+  border-radius: 0;
+  color: var(--fl-color-paper);
+  cursor: pointer;
+  display: inline-flex;
+  font-family: inherit;
+  font-size: var(--fl-typography-font-size-body-sm);
+  font-weight: var(--fl-typography-font-weight-medium);
+  height: auto;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  padding: var(--fl-layout-space-3) var(--fl-layout-space-6);
+  text-transform: uppercase;
+  width: 11.1875rem; /* shortcut: no 179px token in design-system, use it when one exists */
+}
+.mantine-Button-root.action-button .mantine-Button-inner {
+  gap: var(--fl-layout-space-3);
+}
+.mantine-Button-root.action-button:hover {
+  background: var(--fl-color-muted);
+}
+.mantine-Button-root.action-button:focus-visible {
+  outline: var(--fl-stroke-width-focus) solid var(--fl-color-focus-ring);
+  outline-offset: var(--fl-stroke-width-focus);
+}
+/* Path into public/, not an import: an import makes Next inline the svg into the JS bundle. */
+.action-button-icon {
+  -webkit-mask: url("/icons/arrow-right.svg") center / 100% 100% no-repeat;
+  mask: url("/icons/arrow-right.svg") center / 100% 100% no-repeat;
+  display: inline-block;
+  flex: none;
+  background-color: currentColor;
+  height: var(--fl-component-control-icon-xl);
+  width: var(--fl-component-control-icon-xl);
+}
