@@ -4,7 +4,8 @@ name: Production image
 # pushes it to the production registry as `main` and `<commit sha>`. The
 # infrastructure repository's GCP production workflow resolves the `main` tag
 # to a digest. The last step dispatches that workflow and waits for it: the
-# job fails if the deploy fails.
+# job fails if the deploy fails. The dispatch is skipped while the secret
+# INFRA_DISPATCH_TOKEN is empty.
 
 # GitHub Actions only builds and publishes images here; it does not run
 # tests or lints. Those run on pull requests in checks.yml (nixos runner),
@@ -129,6 +130,10 @@ jobs:
           INFRA: fideslayer/infrastructure
         run: |
           set -euo pipefail
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::notice::INFRA_DISPATCH_TOKEN is not set. Skipping the production deploy dispatch."
+            exit 0
+          fi
           since="$(date -u -d '-10 seconds' +%Y-%m-%dT%H:%M:%SZ)"
           gh workflow run gcp-production.yml --repo "$INFRA" --ref main -f apply=true
           newest_after() {
