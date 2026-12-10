@@ -39,7 +39,8 @@
     "check:lines": "linecheck .",
     "prepare": "husky",
     "generate:registry-auth-client": "node scripts/generate-registry-auth-client.mjs",
-    "generate:registry-run-steps-client": "node scripts/generate-registry-run-steps-client.mjs"
+    "generate:registry-run-steps-client": "node scripts/generate-registry-run-steps-client.mjs",
+    "generate:registry-run-usage-client": "node scripts/generate-registry-run-usage-client.mjs"
   },
   "dependencies": {
     "@auth0/auth0-react": "^2.3.0",
