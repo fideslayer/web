@@ -43,23 +43,28 @@ describe("resolveRunVerdictState", () => {
     expect(resolveRunVerdictState(run({ status: "running" }))).toBe("running");
   });
 
-  it("maps failed, stopped and blocked runs to NO-GO", () => {
-    for (const status of ["failed", "stopped", "blocked"] as const) {
-      expect(resolveRunVerdictState(run({ status }))).toBe("no-go");
+  it("shows a finished Run as PENDING until the gate names it", () => {
+    for (const status of ["done", "failed", "stopped", "blocked"] as const) {
+      expect(
+        resolveRunVerdictState(run({ status, review_decision: "pass" })),
+      ).toBe("pending-review");
     }
   });
 
-  it("maps a done run by its review decision", () => {
-    expect(resolveRunVerdictState(run({ review_decision: "pass" }))).toBe("go");
-    expect(resolveRunVerdictState(run({ review_decision: "exception" }))).toBe(
-      "go",
-    );
-    expect(resolveRunVerdictState(run({ review_decision: "block" }))).toBe(
-      "no-go",
-    );
-    expect(resolveRunVerdictState(run({ review_decision: null }))).toBe(
+  it("takes GO and NO-GO from the registry gate verdict for this Run", () => {
+    const gate = (status: string, run_id = "run_1") => ({ status, run_id });
+    expect(resolveRunVerdictState(run({}), gate("approved"))).toBe("go");
+    expect(resolveRunVerdictState(run({}), gate("failed"))).toBe("no-go");
+    expect(resolveRunVerdictState(run({}), gate("rejected"))).toBe("no-go");
+    expect(resolveRunVerdictState(run({}), gate("pending"))).toBe(
       "pending-review",
     );
+  });
+
+  it("ignores a gate verdict that names another Run", () => {
+    expect(
+      resolveRunVerdictState(run({}), { status: "approved", run_id: "run_2" }),
+    ).toBe("pending-review");
   });
 });
 

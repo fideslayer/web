@@ -14,16 +14,18 @@ import {
   RUN_VERDICT_WORD,
   resolveRunVerdictState,
   type RunVerdictState,
+  useGateVerdictQuery,
+  verdictTone,
 } from "./run-verdict-state";
 import "./run-verdict-page.css";
 import "./run-verdict-blocks.css";
-
 export function RunVerdictPage() {
   const { t } = useTranslation();
   const parameters = useParams<Record<string, string>>() ?? {};
   const systemId = decodeURIComponent(parameters.systemId ?? "");
   const runId = decodeURIComponent(parameters.runId ?? "");
   const evidenceQuery = useRunEvidenceQuery(runId);
+  const gateQuery = useGateVerdictQuery(systemId);
   const [copyState, setCopyState] = useState<CopyState>("idle");
 
   const evidence = evidenceQuery.data;
@@ -33,12 +35,9 @@ export function RunVerdictPage() {
     ? null
     : evidenceQuery.isError && !evidence
       ? "no-run"
-      : resolveRunVerdictState(run);
+      : resolveRunVerdictState(run, gateQuery.data ?? null);
   const word = state ? RUN_VERDICT_WORD[state] : "";
-  const tone =
-    state === "go" || state === "no-go" || state === "running"
-      ? state
-      : "neutral";
+  const tone = verdictTone(state);
   const bugVideo =
     state === "no-go" ? findBugVideoUrl(evidence?.artifact_manifest) : null;
   const logLines = state === "running" ? liveLogLines(evidence) : [];
