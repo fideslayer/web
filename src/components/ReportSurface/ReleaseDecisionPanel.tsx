@@ -6,6 +6,8 @@ import {
   type ReviewDecision,
 } from "./reportResult";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
+import { ActorName } from "../ActorName/ActorName";
+import type { ActorVia } from "../ActorName/actorName";
 import { MarkdownEditor } from "../MarkdownEditor/MarkdownEditor";
 
 const DECISIONS = ["pass", "block", "exception"] as const;
@@ -16,6 +18,7 @@ interface ReleaseDecisionPanelProps {
   note: string;
   reviewedAt: string | null;
   reviewNote: string | null;
+  reviewer?: { name: string | null; via: ActorVia | null };
   setNote: (note: string) => void;
   onDecide: (decision: ReviewDecision) => void;
 }
@@ -26,6 +29,7 @@ export function ReleaseDecisionPanel({
   note,
   reviewedAt,
   reviewNote,
+  reviewer,
   setNote,
   onDecide,
 }: ReleaseDecisionPanelProps) {
@@ -35,7 +39,8 @@ export function ReleaseDecisionPanel({
       <p className="review-recorded">
         {t("ui.review.marked")}: {decision}
         {reviewNote ? ` — ${reviewNote}` : ""}
-        {reviewedAt ? ` ${t("ui.review.at")} ${reviewedAt}` : ""}
+        {reviewedAt ? ` ${t("ui.review.at")} ${reviewedAt}` : ""}{" "}
+        <ActorName name={reviewer?.name} via={reviewer?.via} />
       </p>
     );
 
