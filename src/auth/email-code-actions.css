@@ -1,0 +1,52 @@
+.email-code-note {
+  color: var(--fl-color-muted);
+  font-size: var(--fl-typography-font-size-body-md);
+  line-height: 1.4;
+  margin: 0;
+  max-width: 37.5rem;
+}
+.email-code-link {
+  background: none;
+  border: 0;
+  color: var(--fl-color-ink);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: var(--fl-typography-font-size-body-sm);
+  font-weight: var(--fl-typography-font-weight-medium);
+  letter-spacing: 0.06em;
+  padding: 0;
+  text-decoration: underline;
+  text-transform: uppercase;
+}
+.email-code-link:disabled {
+  color: var(--fl-color-muted);
+  cursor: default;
+}
+.email-code-link:focus-visible,
+.email-code-primary:focus-visible {
+  outline: var(--fl-stroke-width-focus) solid var(--fl-color-focus-ring);
+  outline-offset: var(--fl-layout-space-0-5);
+}
+.email-code-primary {
+  align-items: center;
+  background: var(--fl-color-ink);
+  border: 0;
+  color: var(--fl-color-paper);
+  cursor: pointer;
+  display: inline-flex;
+  font-family: inherit;
+  font-size: var(--fl-typography-font-size-body-sm);
+  font-weight: var(--fl-typography-font-weight-medium);
+  gap: var(--fl-layout-space-3);
+  letter-spacing: 0.06em;
+  padding: var(--fl-layout-space-3) var(--fl-layout-space-6);
+  text-transform: uppercase;
+}
+.email-code-primary:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+.email-code-arrow {
+  height: 1.5rem;
+  width: 1.5rem;
+}
