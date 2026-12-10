@@ -1,5 +1,11 @@
 export const AUTH_CALLBACK_TRANSLATIONS = {
   en: {
+    "app.auth.config.detail":
+      "Set the missing settings before serving the protected product UI.",
+    "app.auth.config.missingSettings": "Missing settings",
+    "app.auth.config.missingStatus": "missing",
+    "app.auth.config.section": "Config",
+    "app.auth.config.title": "Auth0 configuration required",
     "app.auth.callback.detail":
       "We’re securely confirming your session and will take you to your workspace automatically.",
     "app.auth.callback.privacy":
@@ -18,6 +24,12 @@ export const AUTH_CALLBACK_TRANSLATIONS = {
       "Check your email. Open the sign-in link in this browser to continue.",
   },
   es: {
+    "app.auth.config.detail":
+      "Configura los ajustes que faltan antes de servir la interfaz protegida del producto.",
+    "app.auth.config.missingSettings": "Ajustes que faltan",
+    "app.auth.config.missingStatus": "falta",
+    "app.auth.config.section": "Configuración",
+    "app.auth.config.title": "Se requiere configuración de Auth0",
     "app.auth.callback.detail":
       "Estamos confirmando tu sesión de forma segura y te llevaremos a tu espacio de trabajo automáticamente.",
     "app.auth.callback.privacy":
@@ -37,6 +49,12 @@ export const AUTH_CALLBACK_TRANSLATIONS = {
       "Revisa tu correo. Abre el enlace de inicio de sesión en este navegador para continuar.",
   },
   he: {
+    "app.auth.config.detail":
+      "יש להגדיר את ההגדרות החסרות לפני הצגת ממשק המוצר המוגן.",
+    "app.auth.config.missingSettings": "הגדרות חסרות",
+    "app.auth.config.missingStatus": "חסר",
+    "app.auth.config.section": "הגדרות",
+    "app.auth.config.title": "נדרשת הגדרת Auth0",
     "app.auth.callback.detail":
       "אנחנו מאמתים את ההפעלה שלך באופן מאובטח ונעביר אותך לסביבת העבודה באופן אוטומטי.",
     "app.auth.callback.privacy":
@@ -55,6 +73,12 @@ export const AUTH_CALLBACK_TRANSLATIONS = {
       "יש לבדוק את האימייל. יש לפתוח את קישור הכניסה בדפדפן הזה כדי להמשיך.",
   },
   hi: {
+    "app.auth.config.detail":
+      "संरक्षित उत्पाद यूआई परोसने से पहले लापता सेटिंग्स सेट करें।",
+    "app.auth.config.missingSettings": "लापता सेटिंग्स",
+    "app.auth.config.missingStatus": "लापता",
+    "app.auth.config.section": "कॉन्फ़िगरेशन",
+    "app.auth.config.title": "Auth0 कॉन्फ़िगरेशन आवश्यक है",
     "app.auth.callback.detail":
       "हम आपके सत्र की सुरक्षित रूप से पुष्टि कर रहे हैं और आपको अपने-आप आपके कार्यस्थान पर ले जाएंगे।",
     "app.auth.callback.privacy":
