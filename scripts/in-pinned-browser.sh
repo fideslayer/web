@@ -27,8 +27,8 @@ if [ "${PINNED_BROWSER:-}" = 1 ]; then
   exec 9>node_modules/.pinned-install.lock
   flock 9
   stamp="node_modules/.pinned-install-$(cat pnpm-lock.yaml design-system/pnpm-lock.yaml | cksum | cut -d' ' -f1)"
-  # The packages live in the shared vstore, so a pruned /pnpm makes the stamp stale: install again.
-  if [ ! -f "$stamp" ] || [ ! -d "/pnpm/vstore-$PINNED_KEY" ]; then
+  # The packages live in the shared vstores, so a pruned /pnpm or a missing vstore makes the stamp stale: install again.
+  if [ ! -f "$stamp" ] || [ ! -d "/pnpm/vstore-$PINNED_KEY" ] || [ ! -d "/pnpm/vstore-$PINNED_KEY-design-system" ]; then
     pnpm install --frozen-lockfile --ignore-scripts --store-dir /pnpm/store --config.virtual-store-dir="/pnpm/vstore-$PINNED_KEY"
     (cd design-system && pnpm install --frozen-lockfile --ignore-scripts --store-dir /pnpm/store --config.virtual-store-dir="/pnpm/vstore-$PINNED_KEY-design-system")
     rm -f node_modules/.pinned-install-[0-9]*
