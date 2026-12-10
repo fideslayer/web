@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 import { useTranslation } from "../../../../i18n";
 
 import "./enforcement-off-masthead.css";
@@ -7,11 +9,13 @@ export type CopyState = "idle" | "copied" | "failed";
 type EnforcementOffMastheadProperties = {
   copyState: CopyState;
   onCopy: () => void;
+  promptPreview?: ReactNode;
 };
 
 export function EnforcementOffMasthead({
   copyState,
   onCopy,
+  promptPreview,
 }: EnforcementOffMastheadProperties) {
   const { t } = useTranslation();
 
@@ -29,7 +33,7 @@ export function EnforcementOffMasthead({
       <span className="enforcement-off-label enforcement-off-muted">
         {t("ui.enforcementOff.mastheadLabel")}
       </span>
-      <div className="enforcement-off-copy-group">
+      <div className="enforcement-off-copy-group copy-prompt-wrap">
         <button className="enforcement-off-copy" onClick={onCopy} type="button">
           <span
             aria-hidden="true"
@@ -46,6 +50,7 @@ export function EnforcementOffMasthead({
               ? t("ui.enforcementOff.copyFailed")
               : ""}
         </span>
+        {promptPreview}
       </div>
     </header>
   );

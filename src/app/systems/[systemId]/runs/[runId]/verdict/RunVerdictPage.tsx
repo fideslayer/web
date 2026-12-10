@@ -22,6 +22,7 @@ import {
   type RunVerdictState,
 } from "./run-verdict-state";
 import { RunVerdictRunning } from "../../../../../../components/RunVerdictRunning/RunVerdictRunning";
+import { CopyPromptPopover } from "../../../../../../components/CopyPromptPopover/CopyPromptPopover";
 import "./run-verdict-page.css";
 import "./run-verdict-blocks.css";
 
@@ -49,17 +50,11 @@ export function RunVerdictPage() {
   const bugVideo =
     state === "no-go" ? findBugVideoUrl(evidence?.artifact_manifest) : null;
   const runHref = APP_PATHS.systemRun(systemId, runId);
-  const links = verdictLinks(
-    systemId,
-    runId,
-    readEnforcementOffParams(useSearchParams()),
-  );
-
+  const query = readEnforcementOffParams(useSearchParams());
+  const links = verdictLinks(systemId, runId, query);
+  const runUrl = globalThis.location.origin + runHref;
+  const prompt = fill(copy.runVerdict.promptText, { runId, runUrl });
   async function copyAgentPrompt() {
-    const prompt = fill(copy.runVerdict.promptText, {
-      runId,
-      runUrl: `${globalThis.location.origin}${runHref}`,
-    });
     try {
       await navigator.clipboard.writeText(prompt);
       setCopyState("copied");
@@ -73,6 +68,9 @@ export function RunVerdictPage() {
       <EnforcementOffMasthead
         copyState={copyState}
         onCopy={() => void copyAgentPrompt()}
+        promptPreview={
+          <CopyPromptPopover prompt={prompt} query={query} runId={runId} />
+        }
       />
       <div className="run-verdict-rule-heavy" />
       <div className="run-verdict-section-header">
