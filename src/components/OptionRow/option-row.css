@@ -14,9 +14,11 @@
   background: var(--fl-color-paper);
   border: var(--fl-stroke-width-default) solid var(--fl-color-ink);
 }
+/* Mantine paints the checked border in its primary blue; Figma 374:323 keeps it ink. */
 .option-row .mantine-Checkbox-input:checked,
 .option-row-indicator[data-checked] {
   background: var(--fl-color-ink);
+  border-color: var(--fl-color-ink);
 }
 .option-row .mantine-Checkbox-body {
   align-items: center;
