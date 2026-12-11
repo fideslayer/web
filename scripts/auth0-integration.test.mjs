@@ -53,7 +53,8 @@ test("app shell uses provider-hosted passwordless email login", async () => {
   const authenticatedApp = await source("src/auth/AuthenticatedRoute.tsx");
   const authRedirect = await source("src/auth/auth-redirect.ts");
   const authScreen = await source("src/auth/AuthScreen.tsx");
-  const universalSignIn = await source("src/auth/UniversalEmailSignIn.tsx");
+  // The Auth0 email login call lives in the code-login module the lazy sign-in view uses.
+  const universalSignIn = await source("src/auth/email-code-login.ts");
 
   assert.doesNotMatch(app, /skipRedirectCallback/);
   assert.match(app, /onRedirectCallback = restoreAuthRedirectPath/);
