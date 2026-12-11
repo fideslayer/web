@@ -1,0 +1,25 @@
+/* Two classes: Mantine's own pill rules are unlayered and have the same specificity.
+   MultiSelect reuses these rules for its pills. */
+.mantine-Pill-root.chip {
+  align-items: center;
+  background: none;
+  border: var(--fl-stroke-width-default) solid var(--fl-color-ink);
+  border-radius: 0; /* shortcut: needs radius.none token from design-system PR, swap after pin bump */
+  color: var(--fl-color-ink);
+  display: inline-flex;
+  font-size: var(--fl-typography-font-size-body-md);
+  gap: var(--fl-layout-space-1);
+  height: auto;
+  line-height: 1.4;
+  padding: var(--fl-layout-space-1) var(--fl-layout-space-2);
+}
+.mantine-Pill-root.chip .mantine-Pill-remove {
+  color: var(--fl-color-ink);
+  height: var(--fl-component-control-icon-md);
+  min-height: 0;
+  min-width: 0;
+  width: var(--fl-component-control-icon-md);
+}
+.mantine-Pill-root.chip .mantine-Pill-remove:focus-visible {
+  outline: var(--fl-stroke-width-focus) solid var(--fl-color-focus-ring);
+}

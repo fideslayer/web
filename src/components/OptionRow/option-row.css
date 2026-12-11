@@ -1,0 +1,29 @@
+/* Swiss checkbox: square, ink when on, paper check. MultiSelect reuses it for its options. */
+.option-row,
+.option-row-indicator {
+  --checkbox-color: var(--fl-color-ink);
+  --checkbox-icon-color: var(--fl-color-paper);
+  --checkbox-radius: 0; /* shortcut: needs radius.none token from design-system PR, swap after pin bump */
+  --checkbox-size: var(--fl-layout-space-6);
+}
+.option-row {
+  padding: var(--fl-layout-space-2) var(--fl-layout-space-4);
+}
+.option-row .mantine-Checkbox-input,
+.option-row-indicator {
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-ink);
+}
+.option-row .mantine-Checkbox-input:checked,
+.option-row-indicator[data-checked] {
+  background: var(--fl-color-ink);
+}
+.option-row .mantine-Checkbox-body {
+  align-items: center;
+}
+.option-row .mantine-Checkbox-label {
+  color: var(--fl-color-ink);
+  font-size: var(--fl-typography-font-size-heading-sm);
+  line-height: 1.4;
+  padding-inline-start: var(--fl-layout-space-3);
+}
