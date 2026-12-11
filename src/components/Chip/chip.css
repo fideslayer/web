@@ -13,8 +13,11 @@
   line-height: 1.4;
   padding: var(--fl-layout-space-1) var(--fl-layout-space-2);
 }
+/* flex: none and a full-size icon: without them the x shrank to nothing (Figma 374:319). */
 .mantine-Pill-root.chip .mantine-Pill-remove {
+  --cb-icon-size: 100%;
   color: var(--fl-color-ink);
+  flex: none;
   height: var(--fl-component-control-icon-md);
   min-height: 0;
   min-width: 0;
