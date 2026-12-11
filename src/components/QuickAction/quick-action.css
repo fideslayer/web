@@ -19,8 +19,7 @@
   border-color: var(--fl-color-ink);
 }
 .quick-action:active {
-  /* shortcut: needs color.amber token from design-system PR, swap after pin bump */
-  border-color: var(--fl-color-status-warning-text);
+  border-color: var(--fl-color-amber);
 }
 .quick-action:focus-visible {
   outline: var(--fl-stroke-width-focus) solid var(--fl-color-focus-ring);

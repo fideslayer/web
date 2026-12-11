@@ -13,19 +13,13 @@
   --big-figure-tone: var(--fl-color-go);
 }
 .big-figure-nogo {
-  /* shortcut: needs color.nogo token from design-system PR, swap after pin bump */
-  --big-figure-tone: var(--fl-color-status-danger-border-strong);
+  --big-figure-tone: var(--fl-color-nogo);
 }
 .big-figure-amber {
-  /* shortcut: needs color.amber token from design-system PR, swap after pin bump */
-  --big-figure-tone: var(--fl-color-status-warning-text);
+  --big-figure-tone: var(--fl-color-amber);
 }
 .big-figure-neutral {
   --big-figure-tone: var(--fl-color-ink);
-}
-/* Same dark swap as StatusLine: the strong border is too dim on the dark page. */
-:root[data-theme="dark"] .big-figure-nogo {
-  --big-figure-tone: var(--fl-color-status-danger-text);
 }
 .big-figure-rule {
   background: var(--big-figure-tone);
