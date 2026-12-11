@@ -66,10 +66,14 @@
   grid-auto-flow: column;
 }
 .video-player-chapter {
-  border-inline-start: var(--fl-stroke-width-focus) solid currentColor;
   font-size: var(--fl-typography-font-size-body-md);
   line-height: 1.4;
-  padding-inline-start: var(--fl-layout-space-1);
+}
+.video-player-chapter::after {
+  border-inline-start: var(--fl-stroke-width-focus) solid;
+  content: "";
+  display: block;
+  height: var(--fl-layout-space-3);
 }
 .video-player-track {
   appearance: none;
