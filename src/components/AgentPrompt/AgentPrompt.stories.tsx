@@ -23,6 +23,8 @@ const meta = {
     (Story) => (
       <div
         style={{
+          // flex-start: a stretched button draws its focus ring around the whole column.
+          alignItems: "flex-start",
           display: "flex",
           justifyContent: "flex-end",
           minHeight: "34rem",
