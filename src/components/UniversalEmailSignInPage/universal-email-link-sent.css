@@ -1,5 +1,14 @@
-.ue-success {
-  color: var(--fl-color-status-success-text);
+.ue-success,
+.ue-success .swiss-auth-icon,
+.ue-success .swiss-auth-label {
+  color: var(--fl-color-go);
+}
+.ue-link-sent-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fl-layout-space-4);
+  margin-top: auto;
 }
 .ue-button-go {
   background: var(--fl-color-go);
