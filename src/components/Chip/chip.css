@@ -13,14 +13,26 @@
   line-height: 1.4;
   padding: var(--fl-layout-space-1) var(--fl-layout-space-2);
 }
-/* flex: none and a full-size icon: without them the x shrank to nothing (Figma 374:319). */
+/* flex: none: without it the x shrank to nothing (Figma 374:319). */
 .mantine-Pill-root.chip .mantine-Pill-remove {
-  --cb-icon-size: 100%;
   color: var(--fl-color-ink);
   flex: none;
   height: var(--fl-component-control-icon-md);
   min-height: 0;
   min-width: 0;
+  width: var(--fl-component-control-icon-md);
+}
+/* Font Awesome xmark (Figma 26:47) as a mask, so it takes the ink token. MultiSelect pills share it. */
+.mantine-Pill-root.chip .mantine-Pill-remove svg {
+  display: none;
+}
+.mantine-Pill-root.chip .mantine-Pill-remove::before {
+  -webkit-mask: url("/icons/xmark.svg") center / contain no-repeat;
+  mask: url("/icons/xmark.svg") center / contain no-repeat;
+  background-color: currentColor;
+  content: "";
+  flex: none;
+  height: var(--fl-component-control-icon-md);
   width: var(--fl-component-control-icon-md);
 }
 .mantine-Pill-root.chip .mantine-Pill-remove:focus-visible {
