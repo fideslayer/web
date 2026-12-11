@@ -69,3 +69,32 @@ repeat that sequence rather than bypassing the screenshot check.
 
 Use isolated Playwright for browser verification. Do not use a personal browser
 profile for repository QA.
+
+## Screenshot-policy markers
+
+`scripts/component-screenshot-policy.mjs` requires component screenshots for
+changed components. A file that has a marker line is exempt from that requirement.
+The script only checks that the marker text appears in the diff. It does not
+check the rest of the change.
+
+Add the marker as a line in the file, in this form:
+
+```ts
+// screenshot-policy: <marker>
+```
+
+The script reads added and removed lines from `git diff --unified=0`. The
+marker counts on either kind of line. Markers apply only to `.css`, `.ts`,
+`.tsx`, `.js` and `.jsx` files.
+
+| Marker | Exempts |
+| --- | --- |
+| `nonvisual-prompt-extraction` | The file that has the marker. |
+| `nonvisual-query-rewire` | The file that has the marker. |
+| `nonvisual-navigation-rewire` | The file that has the marker. |
+
+- The exemption covers the whole file, not only the marked line. Other
+  changes in that file need no component screenshot.
+- The script does not define the three markers beyond their names. The
+  marker is the only check. Use a marker only when the change has no visual
+  effect.
