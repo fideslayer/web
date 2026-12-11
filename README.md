@@ -118,13 +118,17 @@ If any required Vite Auth0 value is missing, the app renders an Auth0 configurat
 
 ## Passwordless email flow
 
-1. `/auth/email` collects only the email address.
-2. The app calls Auth0 with `connection=email`, `login_hint`, and the exact `/auth/callback` redirect URI.
-3. Auth0 Universal Login sends and verifies the OTP. FidesLayer does not render, store, or submit the code.
-4. `@auth0/auth0-react` completes Authorization Code + PKCE and restores a validated internal return path.
-5. Protected routes wait for an access token, and long-lived runtime tokens refresh.
+In-app 6-digit code entry on the Auth0 custom domain (`auth.fideslayer.com`, `auth.staging.fideslayer.com`). Owner decision 2026-12-10: "Yes, custom domain + in-app OTP (Recommended)".
+Prerequisites: the custom domain is verified and the SPA has `cross_origin_auth` enabled (infra#418).
 
-`/auth/verify` belonged to the retired embedded `auth0-js` flow. It must not initiate authentication; stale links or tabs should return to `/auth/email`. Do not restore embedded cross-origin login, `skipRedirectCallback`, or the implicit grant to handle legacy tabs.
+1. `/auth/email` collects only the email address.
+2. The app calls `POST /passwordless/start` with `send: code` on the custom domain.
+3. The user types the 6-digit code in the app. The app calls `/co/authenticate` with `credential_type` `passwordless/otp` and gets a `login_ticket`.
+4. The app navigates to `/authorize?login_ticket=...` on the custom domain. Auth0 redirects to `/auth/callback` with an authorization code.
+5. `@auth0/auth0-react` completes Authorization Code + PKCE through the existing callback and restores a validated internal return path. Never use the implicit grant. Never use `skipRedirectCallback`.
+6. Protected routes wait for an access token, and long-lived runtime tokens refresh.
+   Universal Login remains the path for magic link sign-in.
+   `/auth/verify` belonged to the retired embedded `auth0-js` flow. It must not initiate authentication; stale links or tabs should return to `/auth/email`. Do not restore embedded cross-origin login, `skipRedirectCallback`, or the implicit grant to handle legacy tabs.
 
 Universal Login visual customization is tracked in [issue #45](https://github.com/fideslayer/web/issues/45). Branding must preserve the provider-hosted OTP boundary.
 
