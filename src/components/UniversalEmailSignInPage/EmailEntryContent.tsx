@@ -14,6 +14,7 @@ export function EmailEntryContent({
   codeBusy,
   codeError,
   copy,
+  differentEmail,
   email,
   formRef,
   onEmailChange,
@@ -25,6 +26,7 @@ export function EmailEntryContent({
   codeBusy: boolean;
   codeError: string | null;
   copy: EmailSignInCopy;
+  differentEmail: boolean;
   email: string;
   formRef: RefObject<HTMLFormElement>;
   onEmailChange: (value: string) => void;
@@ -48,7 +50,11 @@ export function EmailEntryContent({
           {t("app.auth.signIn.title")}
         </h1>
         <p className="swiss-auth-body-text">
-          {sending ? copy.sendingDetail : copy.detail}
+          {sending
+            ? copy.sendingDetail
+            : differentEmail
+              ? t("app.auth.passwordless.emailHint")
+              : copy.detail}
         </p>
       </div>
       <form
@@ -67,6 +73,9 @@ export function EmailEntryContent({
             required
             type="email"
             autoComplete="email"
+            // Back from the code entry: the field takes focus so the options show at once.
+            autoFocus={differentEmail}
+            placeholder={differentEmail ? copy.emailPlaceholder : undefined}
             value={email}
             aria-invalid={failed}
             aria-describedby="universal-email-hint"

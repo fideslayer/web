@@ -44,6 +44,20 @@ export const LinkSent: Story = {
   args: { loginWithRedirect, initialEmail: gmail, initialLinkSent: true },
 };
 
+// Back from the code entry with "Use a different email" (Figma D5 214:3134).
+export const DifferentEmail: Story = {
+  args: { loginWithRedirect, initialDifferentEmail: true },
+};
+
+export const DifferentEmailHebrew: Story = {
+  ...DifferentEmail,
+  render: (args) => (
+    <I18nProvider initialLocale="he">
+      <UniversalEmailSignIn {...args} />
+    </I18nProvider>
+  ),
+};
+
 export const SendError: Story = {
   args: { loginWithRedirect, initialEmail: acme, initialPhase: "error" },
 };

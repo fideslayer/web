@@ -78,7 +78,16 @@ test("Email me a code sends the code and opens the code entry", async () => {
   expect(sendMock).toHaveBeenCalledWith("dev@acme.dev");
 
   await page.getByRole("button", { name: "Use a different email" }).click();
-  await expect.element(page.getByLabelText("Email address")).toBeVisible();
+  // Figma D5 214:3134: an empty, focused field with the options shown.
+  const field = page.getByLabelText("Email address");
+  await expect.element(field).toHaveValue("");
+  await expect.element(field).toHaveFocus();
+  await expect
+    .element(field)
+    .toHaveAttribute("placeholder", "name@company.com");
+  await expect
+    .element(page.getByRole("button", { name: "Email me a code" }))
+    .toBeVisible();
 });
 
 test("a failed code send stays on the email step and says so", async () => {

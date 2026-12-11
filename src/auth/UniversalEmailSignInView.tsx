@@ -21,12 +21,14 @@ export default function UniversalEmailSignInView({
   initialEmail,
   initialPhase,
   initialLinkSent,
+  initialDifferentEmail,
 }: {
   loginWithRedirect: LoginWithRedirect;
   returnTo: string;
   initialEmail: string;
   initialPhase: EmailEntryPhase;
   initialLinkSent: boolean;
+  initialDifferentEmail: boolean;
 }) {
   const { t, locale } = useTranslation();
   const copy = EMAIL_SIGN_IN_COPY[locale];
@@ -38,6 +40,8 @@ export default function UniversalEmailSignInView({
   const [codeError, setCodeError] = useState<string | null>(null);
   // Set after the code is sent: the page then shows the in-app code entry (Figma D5).
   const [codeEmail, setCodeEmail] = useState<string | null>(null);
+  // "Use a different email" from the code entry: an empty, focused field (Figma D5 214:3134).
+  const [differentEmail, setDifferentEmail] = useState(initialDifferentEmail);
   const formRef = useRef<HTMLFormElement>(null);
   const address = email.trim();
 
@@ -76,6 +80,8 @@ export default function UniversalEmailSignInView({
           loginWithRedirect={loginWithRedirect}
           onUseDifferentEmail={() => {
             setCodeEmail(null);
+            setEmail("");
+            setDifferentEmail(true);
           }}
           returnTo={returnTo}
         />
@@ -121,6 +127,7 @@ export default function UniversalEmailSignInView({
         codeBusy={codeBusy}
         codeError={codeError}
         copy={copy}
+        differentEmail={differentEmail}
         email={email}
         formRef={formRef}
         onEmailChange={setEmail}
