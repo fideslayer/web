@@ -7,7 +7,8 @@ export function PhaseStrip({
   phases,
 }: {
   label: string;
-  phases: Pick<RunProgressItem, "label" | "phase" | "state">[];
+  // phase is a key only: the page adds a "complete" phase the registry does not have.
+  phases: { label: string; phase: string; state: RunProgressItem["state"] }[];
 }) {
   return (
     <ol aria-label={label} className="phase-strip">

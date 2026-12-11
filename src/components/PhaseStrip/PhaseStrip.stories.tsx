@@ -11,6 +11,7 @@ const phases = [
     state: "pending",
   },
   { phase: "report_ready", label: "Report ready", state: "pending" },
+  { phase: "complete", label: "Complete", state: "pending" },
 ] as const;
 
 const meta = {
@@ -32,6 +33,11 @@ type Story = StoryObj<typeof meta>;
 
 export const RunningChecks: Story = {};
 
+// Figma 83:242: the run reached a terminal status, so every phase is done.
+export const Complete: Story = {
+  args: { phases: phases.map((item) => ({ ...item, state: "complete" })) },
+};
+
 export const Dark: Story = {
   parameters: { colorScheme: "dark" },
 };
@@ -45,6 +51,7 @@ export const Hebrew: Story = {
       { phase: "running_checks", label: "הרצת בדיקות", state: "active" },
       { phase: "collecting_evidence", label: "איסוף ראיות", state: "pending" },
       { phase: "report_ready", label: "הדוח מוכן", state: "pending" },
+      { phase: "complete", label: "הושלמה", state: "pending" },
     ],
   },
   parameters: { locale: "he" },

@@ -17,6 +17,7 @@ import {
   useGateVerdictQuery,
   useRunVerdictText,
   verdictTone,
+  withCompletePhase,
 } from "./run-verdict-state";
 import "./run-verdict-page.css";
 import "./run-verdict-blocks.css";
@@ -114,7 +115,11 @@ export function RunVerdictPage() {
       {state === "running" && evidence ? (
         <PhaseStrip
           label={t("ui.runVerdict.progressLabel")}
-          phases={evidence.run_progress}
+          phases={withCompletePhase(
+            evidence.run_progress,
+            run?.status,
+            t("ui.runVerdict.phaseComplete"),
+          )}
         />
       ) : null}
       {logLines.length > 0 && (

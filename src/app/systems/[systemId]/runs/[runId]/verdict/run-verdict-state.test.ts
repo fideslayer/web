@@ -8,6 +8,7 @@ import {
   findBugVideoUrl,
   liveLogLines,
   resolveRunVerdictState,
+  withCompletePhase,
 } from "./run-verdict-state";
 
 function run(overrides: Partial<Run>): Run {
@@ -98,5 +99,36 @@ describe("liveLogLines", () => {
     const evidence = { logs: ["a", "b", "c"] } as Evidence;
     expect(liveLogLines(evidence, 2)).toEqual(["b", "c"]);
     expect(liveLogLines(null)).toEqual([]);
+  });
+});
+
+describe("withCompletePhase", () => {
+  const progress = [
+    {
+      phase: "report_ready",
+      label: "Report ready",
+      state: "complete",
+      detail: "",
+    },
+  ] as const;
+
+  it("adds a pending Complete phase while the run is not terminal", () => {
+    const phases = withCompletePhase([...progress], "running", "Complete");
+    expect(phases.at(-1)).toEqual({
+      phase: "complete",
+      label: "Complete",
+      state: "pending",
+    });
+  });
+
+  it("marks Complete done once the run status is terminal", () => {
+    for (const status of ["done", "stopped", "failed"]) {
+      expect(
+        withCompletePhase([...progress], status, "Complete").at(-1)?.state,
+      ).toBe("complete");
+    }
+    expect(
+      withCompletePhase([...progress], undefined, "Complete"),
+    ).toHaveLength(2);
   });
 });
