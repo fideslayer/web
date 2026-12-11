@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { MemoryRouter } from "react-router-dom";
 import { TextLink } from "./TextLink";
 
 const meta = {
@@ -7,6 +8,14 @@ const meta = {
   parameters: { colorScheme: "light" },
   tags: ["screenshot-allow-blank"],
   args: { href: "/settings", children: "System settings" },
+  // Storybook aliases next/link to the react-router shim, which needs a router.
+  decorators: [
+    (Story) => (
+      <MemoryRouter>
+        <Story />
+      </MemoryRouter>
+    ),
+  ],
 } satisfies Meta<typeof TextLink>;
 
 export default meta;
