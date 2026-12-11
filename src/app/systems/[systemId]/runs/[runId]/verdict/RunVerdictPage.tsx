@@ -3,6 +3,7 @@ import { useParams } from "next/navigation";
 import { useState } from "react";
 import { APP_PATHS } from "../../../../../paths";
 import { useRunEvidenceQuery } from "../../../../../queries/runDetails";
+import { PhaseStrip } from "../../../../../../components/PhaseStrip/PhaseStrip";
 import {
   EnforcementOffMasthead,
   type CopyState,
@@ -111,19 +112,10 @@ export function RunVerdictPage() {
       ) : null}
 
       {state === "running" && evidence ? (
-        <ol
-          className="run-verdict-progress"
-          aria-label={t("ui.runVerdict.progressLabel")}
-        >
-          {evidence.run_progress.map((item) => (
-            <li
-              className={`run-verdict-step run-verdict-step-${item.state}`}
-              key={item.phase}
-            >
-              {item.label}
-            </li>
-          ))}
-        </ol>
+        <PhaseStrip
+          label={t("ui.runVerdict.progressLabel")}
+          phases={evidence.run_progress}
+        />
       ) : null}
       {logLines.length > 0 && (
         <pre
