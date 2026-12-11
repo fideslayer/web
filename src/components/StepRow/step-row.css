@@ -1,0 +1,54 @@
+.step-row {
+  align-items: center;
+  border-bottom: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  display: flex;
+  gap: var(--fl-layout-space-4);
+  padding: var(--fl-layout-space-3) 0;
+}
+.step-row-pass {
+  --step-row-tone: var(--fl-color-go);
+  --step-row-text: var(--fl-color-ink);
+  --step-row-icon: url("/icons/circle-check.svg");
+}
+.step-row-fail {
+  /* shortcut: needs color.nogo token from design-system PR, swap after pin bump */
+  --step-row-tone: var(--fl-color-status-danger-border-strong);
+  --step-row-text: var(--step-row-tone);
+  --step-row-icon: url("/icons/circle-xmark.svg");
+}
+:root[data-theme="dark"] .step-row-fail {
+  --step-row-tone: var(--fl-color-status-danger-text);
+}
+.step-row-pending {
+  --step-row-tone: var(--fl-color-muted);
+  --step-row-text: var(--fl-color-muted);
+  --step-row-icon: url("/icons/hourglass-half.svg");
+}
+.step-row-label {
+  color: var(--step-row-text);
+  font-size: var(--fl-typography-font-size-body-sm);
+  font-weight: var(--fl-typography-font-weight-medium);
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.step-row-number {
+  color: var(--step-row-tone);
+}
+.step-row-name {
+  color: var(--step-row-text);
+  flex: 1 1 0;
+  font-size: var(--fl-typography-font-size-heading-sm);
+  line-height: 1.4;
+  min-width: 0;
+}
+/* Mask from public/, so the icon takes the state token in both themes. */
+.step-row-icon {
+  -webkit-mask: var(--step-row-icon) center / contain no-repeat;
+  mask: var(--step-row-icon) center / contain no-repeat;
+  background-color: var(--step-row-tone);
+  flex: none;
+  height: var(--fl-component-control-icon-xl);
+  width: var(--fl-component-control-icon-xl);
+}
