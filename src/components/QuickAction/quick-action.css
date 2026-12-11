@@ -2,7 +2,7 @@
   align-items: flex-start;
   background: var(--fl-color-paper);
   border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
-  border-radius: 0; /* shortcut: needs radius.none token from design-system PR, swap after pin bump */
+  border-radius: var(--fl-layout-radius-none);
   box-sizing: border-box;
   color: var(--fl-color-ink);
   cursor: pointer;
@@ -39,8 +39,7 @@
   mask: url("/enforcement-off/icon-copy.svg") center / contain no-repeat;
 }
 .quick-action-title {
-  /* shortcut: needs the 40px title type token from design-system PR, swap after pin bump */
-  font-size: var(--fl-typography-font-size-display-md);
+  font-size: var(--fl-typography-font-size-title);
   font-weight: var(--fl-typography-font-weight-bold);
   letter-spacing: -0.02em;
   line-height: 1.1;

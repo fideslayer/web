@@ -32,15 +32,13 @@
   height: var(--fl-stroke-width-default);
 }
 .big-figure-value {
-  /* shortcut: needs the 88px figure type token from design-system PR, swap after pin bump */
-  font-size: var(--fl-typography-font-size-display-lg);
+  font-size: var(--fl-typography-font-size-figure);
   font-weight: var(--fl-typography-font-weight-bold);
   letter-spacing: -0.03em;
   line-height: 1;
 }
 .big-figure-small .big-figure-value {
-  /* shortcut: needs the 40px title type token from design-system PR, swap after pin bump */
-  font-size: var(--fl-typography-font-size-display-md);
+  font-size: var(--fl-typography-font-size-title);
   letter-spacing: -0.02em;
   line-height: 1.1;
 }
