@@ -28,8 +28,8 @@ export function EmailEntryContent({
   email: string;
   formRef: RefObject<HTMLFormElement>;
   onEmailChange: (value: string) => void;
-  onSendCode: (event: FormEvent<HTMLFormElement>) => void;
-  onSendLink: () => void;
+  onSendCode: () => void;
+  onSendLink: (event: FormEvent<HTMLFormElement>) => void;
   phase: EmailEntryPhase;
 }) {
   const { t } = useTranslation();
@@ -54,7 +54,7 @@ export function EmailEntryContent({
       <form
         ref={formRef}
         className="swiss-auth-column ue-form"
-        onSubmit={onSendCode}
+        onSubmit={onSendLink}
       >
         <div className="ue-field">
           <label className="swiss-auth-label" htmlFor="universal-email">
@@ -84,17 +84,17 @@ export function EmailEntryContent({
         >
           <button
             className="ue-button ue-button-ink"
-            type="button"
+            type="submit"
             disabled={sending || codeBusy}
-            onClick={onSendLink}
           >
             {sending ? copy.sendingButton : failed ? copy.sendAgain : copy.send}
             <ArrowIcon />
           </button>
           <button
             className="ue-text-link"
-            type="submit"
+            type="button"
             disabled={sending || codeBusy}
+            onClick={onSendCode}
           >
             {copy.code}
           </button>

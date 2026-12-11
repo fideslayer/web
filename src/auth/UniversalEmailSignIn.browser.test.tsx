@@ -3,12 +3,21 @@ import { createRoot } from "react-dom/client";
 import { afterEach, expect, test, vi } from "vitest";
 import { page } from "vitest/browser";
 import { I18nProvider } from "../i18n";
+import { EmailCodeError, sendEmailCode } from "./email-code";
 import { UniversalEmailSignIn } from "./UniversalEmailSignIn";
+
+vi.mock("./email-code", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("./email-code")>()),
+  sendEmailCode: vi.fn(async () => undefined),
+}));
+
+const sendMock = vi.mocked(sendEmailCode);
 
 let root: ReturnType<typeof createRoot> | undefined;
 let container: HTMLDivElement | undefined;
 
 afterEach(() => {
+  sendMock.mockClear();
   root?.unmount();
   container?.remove();
   root = undefined;
@@ -39,9 +48,8 @@ test("a failed link send shows the send error and keeps the address", async () =
     .toHaveValue("dev@acme.dev");
 });
 
-test("the email field takes keyboard focus and Enter starts the code flow", async () => {
-  const loginWithRedirect = vi.fn(() => Promise.resolve());
-  mount(<UniversalEmailSignIn loginWithRedirect={loginWithRedirect} />);
+test("the email field takes keyboard focus and Enter sends the link", async () => {
+  mount(<UniversalEmailSignIn loginWithRedirect={() => Promise.resolve()} />);
 
   const field = page.getByLabelText("Email address");
   await field.fill("dev@acme.dev");
@@ -53,16 +61,37 @@ test("the email field takes keyboard focus and Enter starts the code flow", asyn
 
   input.form?.requestSubmit();
 
-  await vi.waitFor(() => {
-    expect(loginWithRedirect).toHaveBeenCalledWith(
-      expect.objectContaining({
-        authorizationParams: expect.objectContaining({
-          connection: "email",
-          login_hint: "dev@acme.dev",
-        }),
-      }),
-    );
-  });
+  // Enter runs the primary action, the magic link; the mock never opens a URL, so it ends in the link error.
+  await expect
+    .element(page.getByRole("status").getByText("We could not send the link"))
+    .toBeVisible();
+  expect(sendMock).not.toHaveBeenCalled();
+});
+
+test("Email me a code sends the code and opens the code entry", async () => {
+  mount(<UniversalEmailSignIn loginWithRedirect={() => Promise.resolve()} />);
+
+  await page.getByLabelText("Email address").fill(" dev@acme.dev ");
+  await page.getByRole("button", { name: "Email me a code" }).click();
+
+  await expect.element(page.getByRole("group")).toBeVisible();
+  expect(sendMock).toHaveBeenCalledWith("dev@acme.dev");
+
+  await page.getByRole("button", { name: "Use a different email" }).click();
+  await expect.element(page.getByLabelText("Email address")).toBeVisible();
+});
+
+test("a failed code send stays on the email step and says so", async () => {
+  sendMock.mockRejectedValueOnce(new EmailCodeError("error"));
+  mount(<UniversalEmailSignIn loginWithRedirect={() => Promise.resolve()} />);
+
+  await page.getByLabelText("Email address").fill("dev@acme.dev");
+  await page.getByRole("button", { name: "Email me a code" }).click();
+
+  await expect
+    .element(page.getByRole("status").getByText("We could not send the code"))
+    .toBeVisible();
+  expect(page.getByRole("group").query()).toBeNull();
 });
 
 test("the link sent state offers the detected inbox and a way back", async () => {
