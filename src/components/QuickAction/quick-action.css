@@ -1,0 +1,52 @@
+.quick-action {
+  align-items: flex-start;
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0; /* shortcut: needs radius.none token from design-system PR, swap after pin bump */
+  box-sizing: border-box;
+  color: var(--fl-color-ink);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  font-family: inherit;
+  gap: var(--fl-layout-space-4);
+  justify-content: space-between;
+  padding: var(--fl-layout-space-24);
+  text-align: start;
+  width: 100%;
+}
+.quick-action:hover {
+  border-color: var(--fl-color-ink);
+}
+.quick-action:active {
+  /* shortcut: needs color.amber token from design-system PR, swap after pin bump */
+  border-color: var(--fl-color-status-warning-text);
+}
+.quick-action:focus-visible {
+  outline: var(--fl-stroke-width-focus) solid var(--fl-color-focus-ring);
+  outline-offset: var(--fl-stroke-width-focus);
+}
+/* Mask from public/, so the icon takes the ink token in both themes. */
+.quick-action-icon {
+  background-color: currentColor;
+  display: inline-block;
+  flex: none;
+  height: var(--fl-layout-space-20);
+  width: var(--fl-layout-space-20);
+}
+.quick-action-icon-copy {
+  -webkit-mask: url("/enforcement-off/icon-copy.svg") center / contain no-repeat;
+  mask: url("/enforcement-off/icon-copy.svg") center / contain no-repeat;
+}
+.quick-action-title {
+  /* shortcut: needs the 40px title type token from design-system PR, swap after pin bump */
+  font-size: var(--fl-typography-font-size-display-md);
+  font-weight: var(--fl-typography-font-weight-bold);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.quick-action-subtitle {
+  color: var(--fl-color-muted);
+  font-size: var(--fl-typography-font-size-heading-sm);
+  line-height: 1.4;
+}
