@@ -36,7 +36,6 @@ export function ReleaseReviewPage() {
           title={t("ui.releaseReview.loadFailed")}
         >
           <Stack align="flex-start" gap="xs">
-            <Text>{t("ui.releaseReview.loadFailedDescription")}</Text>
             <Button
               loading={
                 flowsQuery.isFetching ||
