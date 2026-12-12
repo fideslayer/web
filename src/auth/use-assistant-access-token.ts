@@ -1,6 +1,5 @@
 import type { GetTokenSilentlyOptions } from "@auth0/auth0-react";
 import { assistantAuthorizationScope } from "./authConfig";
-import { auth0TokenFailureDiagnostic } from "./auth0-token-diagnostics";
 import {
   useRefreshingAccessToken,
   type TokenRetry,
@@ -15,8 +14,8 @@ type GetAccessToken = (options?: GetTokenSilentlyOptions) => Promise<string>;
 const retryableFailure =
   /^(?:interaction_required|invalid_grant|login_required|network_error|timeout)$/u;
 
-export const assistantTokenRetry: TokenRetry = (error) =>
-  retryableFailure.test(auth0TokenFailureDiagnostic(error).error ?? "");
+export const assistantTokenRetry: TokenRetry = (failure) =>
+  retryableFailure.test(failure ?? "");
 
 export function useAssistantAccessToken(
   enabled: boolean,

@@ -10,7 +10,6 @@ const agentTokenFailures = new Set<string>([
   "network_error",
   "timeout",
   "unauthorized_client",
-  "unknown",
 ] satisfies AgentTokenFailure[]);
 
 export function agentTokenFailureFromError(error: Error): AgentTokenFailure {

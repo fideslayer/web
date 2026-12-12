@@ -17,7 +17,7 @@ type TokenResult =
   | { error: Error; token: null; diagnostic: Auth0TokenFailureDiagnostic }
   | { error: null; token: string };
 
-export type TokenRetry = (error: Error) => boolean;
+export type TokenRetry = (failure: string | undefined) => boolean;
 
 interface TokenState {
   error: Error | null;
@@ -57,7 +57,7 @@ export function useRefreshingAccessToken(
         );
         // A failed retry keeps the first error, so consumers do not re-run.
         if (!isRetry) setState(result);
-        if (retry?.(result.error)) {
+        if (retry?.(result.diagnostic.error)) {
           refreshTimer = setTimeout(() => {
             void refreshToken(true);
           }, retryIntervalMs);
