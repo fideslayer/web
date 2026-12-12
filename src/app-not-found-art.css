@@ -1,0 +1,28 @@
+.not-found-mark img {
+  display: block;
+  height: var(--fl-layout-space-6);
+  width: var(--fl-layout-space-6);
+}
+.not-found-illustration img {
+  display: block;
+  height: 25rem;
+  width: 25rem;
+}
+:root .not-found-light {
+  display: none;
+}
+:root[data-theme="light"] .not-found-light {
+  display: block;
+}
+:root[data-theme="light"] .not-found-dark {
+  display: none;
+}
+.not-found-illustration {
+  margin-block-start: -3.4375rem;
+  margin-inline-end: 2.9375rem;
+}
+@media (max-width: 64rem) {
+  .not-found-illustration {
+    display: none;
+  }
+}

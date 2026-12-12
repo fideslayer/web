@@ -94,16 +94,12 @@ test("transport errors are visible and do not claim generation succeeded", async
   });
 });
 
-test("unavailable runtime leaves a visible disabled control with recovery guidance", async () => {
+test("unavailable runtime hides the Mermaid action", async () => {
   runtime.available = false;
   const fixture = renderFlowMermaid();
   await expect
     .element(page.getByRole("button", { name: "Generate Mermaid" }))
-    .toBeDisabled();
-  await expect
-    .element(
-      page.getByText("Connect the assistant to generate and save a diagram."),
-    )
-    .toBeVisible();
+    .not.toBeInTheDocument();
+  expect(fixture.container.textContent).toBe("");
   expect(fixture.requests).toHaveLength(0);
 });

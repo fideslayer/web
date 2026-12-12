@@ -25,6 +25,7 @@ import {
   TraceStatusSection,
 } from "../RunDetailSections";
 import { ReportSurface, type ReviewDecision } from "../ReportSurface";
+import { ActorName } from "../ActorName/ActorName";
 import { ArchiveRunButton } from "./ArchiveRunButton";
 import { useRunRetry } from "./useRunRetry";
 import { RunProgressCard } from "./RunProgressCard";
@@ -78,6 +79,7 @@ export function RunDetail({
     <div className="detail">
       <header>
         <span className={`status big ${run.status}`}>{runStatusLabel[run.status]}</span>
+        <ActorName name={evidence.started_display_name} via={evidence.started_via} />
         {run.confidence != null && (
           <span className="confidence">
             <HelpLabel help={t("ui.report.confidence")}>{t("ui.report.confidence")}</HelpLabel>{" "}
