@@ -1,4 +1,4 @@
-import type { FormEvent, RefObject } from "react";
+import { useState, type FormEvent, type RefObject } from "react";
 import type { EmailSignInCopy } from "../../auth/email-sign-in-copy";
 import { fillEmail } from "../../auth/email-sign-in-copy";
 import { useTranslation } from "../../i18n";
@@ -33,6 +33,9 @@ export function EmailEntryContent({
   phase: EmailEntryPhase;
 }) {
   const { t } = useTranslation();
+  // Safari and iOS do not focus a button on click, so :focus-within alone would
+  // hide the options before the click lands. Keep them once the field was focused.
+  const [fieldTouched, setFieldTouched] = useState(false);
   const sending = phase === "sending";
   const failed = phase === "error";
   const statusText = sending
@@ -70,6 +73,9 @@ export function EmailEntryContent({
             value={email}
             aria-invalid={failed}
             aria-describedby="universal-email-hint"
+            onFocus={() => {
+              setFieldTouched(true);
+            }}
             onChange={(event) => {
               onEmailChange(event.target.value);
             }}
@@ -80,7 +86,7 @@ export function EmailEntryContent({
         </div>
         <div
           className="ue-options"
-          data-visible={phase === "idle" ? "false" : "true"}
+          data-visible={phase === "idle" && !fieldTouched ? "false" : "true"}
         >
           <button
             className="ue-button ue-button-ink"
