@@ -10,6 +10,10 @@ const clientUrl = new URL(
   "../src/agent/agentRuntimeClient.ts",
   import.meta.url,
 );
+const copilotRuntimeUrl = new URL(
+  "../src/agent/CopilotRuntime.tsx",
+  import.meta.url,
+);
 const mobileSmokeUrl = new URL("mobile-overflow-smoke.mjs", import.meta.url);
 const nextConfigUrl = new URL("../next.config.mjs", import.meta.url);
 const sidebarUrl = new URL(
@@ -60,16 +64,18 @@ test("the availability probe reaches the CopilotKit base path without a redirect
 
 test("the browser forwards the MCP bearer token to runtime discovery and execution", async () => {
   // This is a fixed repository-local source file, not user-controlled input.
-  const [source, client] = await Promise.all([
+  const [source, client, copilotRuntime] = await Promise.all([
     // eslint-disable-next-line security/detect-non-literal-fs-filename
     readFile(providerUrl, "utf8"),
     // eslint-disable-next-line security/detect-non-literal-fs-filename
     readFile(clientUrl, "utf8"),
+    // eslint-disable-next-line security/detect-non-literal-fs-filename
+    readFile(copilotRuntimeUrl, "utf8"),
   ]);
 
   assert.ok(client.includes("Authorization:"));
   assert.ok(source.includes("available && !screenshotMode && token"));
-  assert.ok(source.includes("headers={agentRuntimeHeaders(token)}"));
+  assert.ok(copilotRuntime.includes("headers={agentRuntimeHeaders(token)}"));
 });
 
 test("screenshot mode renders the deterministic agent sidebar fixture immediately", async () => {
@@ -79,9 +85,8 @@ test("screenshot mode renders the deterministic agent sidebar fixture immediatel
 
   assert.match(
     source,
-    /const showAgent = agentRuntimeAvailable \|\| screenshotMode;/,
+    /if \(!agentRuntimeAvailable && !screenshotMode\) return <>\{children\}<\/>;/,
   );
-  assert.match(source, /if \(!showAgent && !showRecoveryPanel\)/);
 });
 
 test("the app shell uses the full-width grid when the agent runtime is unavailable", async () => {
@@ -90,10 +95,7 @@ test("the app shell uses the full-width grid when the agent runtime is unavailab
   const source = await readFile(appLayoutUrl, "utf8");
 
   assert.match(source, /useAppSelector\(selectAgentRuntimeAvailable\)/);
-  assert.match(
-    source,
-    /routeOwnsAgent \|\| \(!agentRuntimeAvailable && !tokenError\)/,
-  );
+  assert.match(source, /routeOwnsAgent \|\| !agentRuntimeAvailable/);
   assert.match(source, /isFullWidthLayout \? "layout--full-width"/);
 });
 
@@ -167,4 +169,16 @@ test("a failed agent token request remains visible and offers reconnection", asy
   assert.match(authSessionReset, /clearAuth0TokenFailureSuppression\(\)/);
   assert.match(provider, /tokenError: Error \| null/);
   assert.match(provider, /agentTokenAcquisitionFailed/);
+});
+
+test("the provider probes again on a timer while the runtime is unavailable", async () => {
+  // This is a fixed repository-local source file, not user-controlled input.
+  // eslint-disable-next-line security/detect-non-literal-fs-filename
+  const source = await readFile(providerUrl, "utf8");
+
+  assert.match(source, /status !== "unavailable"/);
+  assert.match(source, /globalThis\.setInterval\(/);
+  assert.match(source, /setProbeTick\(/);
+  assert.doesNotMatch(source, /agentReconnectRequested/);
+  assert.match(source, /globalThis\.clearInterval\(timer\)/);
 });

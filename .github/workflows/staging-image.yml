@@ -17,9 +17,12 @@ permissions:
   contents: read
   id-token: write
 
+# A running build finishes; GitHub keeps only the newest waiting run, so the
+# develop head still ships. Cancelling in progress starved the slow
+# self-hosted runner: each merge cancelled the build before it pushed.
 concurrency:
   group: staging-image
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 env:
   REGISTRY: us-east4-docker.pkg.dev/fideslayer-staging/fideslayer
@@ -28,7 +31,7 @@ env:
 jobs:
   push:
     name: Build and push staging image
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, nixos]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 

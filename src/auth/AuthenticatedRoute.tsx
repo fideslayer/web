@@ -12,6 +12,7 @@ import { setRegistryAccessTokenProvider } from "../generated/registry-client";
 import { useTranslation } from "../i18n";
 import { AuthErrorScreen, AuthLoadingScreen } from "./AuthRouteScreens";
 import { AuthenticatedSessionProviders } from "./AuthenticatedSessionProviders";
+import { SessionExpiredRoute } from "./SessionExpiredRoute";
 import { UniversalEmailSignIn } from "./UniversalEmailSignIn";
 import { setDiagnosticAccessTokenProvider } from "./auth0-diagnostic-attribution";
 import { auth0Config, devAuthBypassEnabled } from "./authConfig";
@@ -50,8 +51,9 @@ function AuthenticatedRouteWithAuth0({ children }: { children: ReactNode }) {
   const deleteAccount = useDeleteAccountMutation();
   const dispatch = useAppDispatch();
   useEffect(() => {
-    if (isAuthenticated && user?.sub) identifyProductAnalyticsUser(user.sub);
-  }, [isAuthenticated, user?.sub]);
+    if (isAuthenticated && user?.sub)
+      identifyProductAnalyticsUser(user.sub, user.email);
+  }, [isAuthenticated, user?.sub, user?.email]);
   const reconnectRequestId = useAppSelector(selectAgentReconnectRequestId);
   const requiresSignIn = useAppSelector(selectAuthRequiresSignIn);
   const isAuthCallback = isAuthCallbackPath();
@@ -109,10 +111,19 @@ function AuthenticatedRouteWithAuth0({ children }: { children: ReactNode }) {
     return (
       <AuthErrorScreen detail={error.message} onSignOut={handleAuthReset} />
     );
-  if (!isAuthenticated || requiresSignIn) {
+  if (!isAuthenticated) {
     return (
       <UniversalEmailSignIn
         loginWithRedirect={loginWithRedirect}
+        returnTo={signInReturnTo}
+      />
+    );
+  }
+  if (requiresSignIn) {
+    return (
+      <SessionExpiredRoute
+        loginWithRedirect={loginWithRedirect}
+        onDifferentAccount={handleAuthReset}
         returnTo={signInReturnTo}
       />
     );
