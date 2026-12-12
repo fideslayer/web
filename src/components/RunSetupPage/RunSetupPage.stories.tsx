@@ -94,7 +94,6 @@ export const FlowchartContract: Story = {
 };
 
 export const HelpNearRightEdge: Story = {
-export const FlowsHelpOpen: Story = {
   args: {
     existingFlows: flows,
     existingReports: reports,
@@ -114,6 +113,17 @@ export const FlowsHelpOpen: Story = {
         Select the saved Flow missions that this Validation should run against
         the selected Environment.
       </HelpTooltip>
+    </div>
+  ),
+};
+
+export const FlowsHelpOpen: Story = {
+  args: {
+    existingFlows: flows,
+    existingReports: reports,
+    initialState: initialRunSetup,
+    onStarted: () => undefined,
+  },
   // Focus the trigger on mount: :focus-within opens the popover, so the capture shows it open.
   render: () => (
     <div ref={(node) => node?.querySelector("button")?.focus()}>
