@@ -7,6 +7,12 @@ describe("formatStepDuration", () => {
     expect(formatStepDuration(98_400)).toBe("1:38");
     expect(formatStepDuration(null)).toBeNull();
   });
+
+  it("rejects negative and non-finite durations", () => {
+    for (const value of [-1, Number.NaN, Infinity, -Infinity]) {
+      expect(formatStepDuration(value)).toBeNull();
+    }
+  });
 });
 
 describe("reportStepRows", () => {
@@ -31,5 +37,12 @@ describe("reportStepRows", () => {
         durationLabel: null,
       },
     ]);
+  });
+
+  it("falls back to pending for an unknown step status", () => {
+    const rows = reportStepRows({
+      steps: [{ key: "New", status: "mystery", evidence: [] } as never],
+    });
+    expect(rows[0].state).toBe("pending");
   });
 });
