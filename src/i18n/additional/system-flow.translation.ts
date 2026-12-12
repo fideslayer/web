@@ -10,6 +10,7 @@ export const SYSTEM_FLOW_TRANSLATIONS = {
     "ui.system.flowsSearchPlaceholder": "Search by name or instructions",
     "ui.system.flowsSearchEmpty": "No Flows match this search.",
     "ui.system.flowsClearSearch": "Clear search",
+    "ui.system.flowsResultCount": "Showing {filtered} of {total} Flows",
     "ui.system.flowsStartRunFailed": "Run could not be started",
     "ui.system.flowsStartRunRetry": "Try again",
     "ui.system.flowReportRules": "Report rules ({count})",
@@ -32,6 +33,8 @@ export const SYSTEM_FLOW_TRANSLATIONS = {
     "ui.system.flowsSearchPlaceholder": "नाम या निर्देशों से खोजें",
     "ui.system.flowsSearchEmpty": "इस खोज से कोई प्रवाह मेल नहीं खाता।",
     "ui.system.flowsClearSearch": "खोज साफ़ करें",
+    "ui.system.flowsResultCount":
+      "{total} में से {filtered} प्रवाह दिखाई जा रहे हैं",
     "ui.system.flowsStartRunFailed": "रन शुरू नहीं हो सका",
     "ui.system.flowsStartRunRetry": "फिर कोशिश करें",
     "ui.system.flowReportRules": "रिपोर्ट नियम ({count})",
@@ -55,6 +58,7 @@ export const SYSTEM_FLOW_TRANSLATIONS = {
     "ui.system.flowsSearchEmpty":
       "No hay flujos que coincidan con esta búsqueda.",
     "ui.system.flowsClearSearch": "Borrar búsqueda",
+    "ui.system.flowsResultCount": "Mostrando {filtered} de {total} flujos",
     "ui.system.flowsStartRunFailed": "No se pudo iniciar la ejecución",
     "ui.system.flowsStartRunRetry": "Intentar de nuevo",
     "ui.system.flowReportRules": "Reglas de informes ({count})",
@@ -77,6 +81,7 @@ export const SYSTEM_FLOW_TRANSLATIONS = {
     "ui.system.flowsSearchPlaceholder": "חיפוש לפי שם או הוראות",
     "ui.system.flowsSearchEmpty": "אין זרימות התואמות לחיפוש הזה.",
     "ui.system.flowsClearSearch": "ניקוי החיפוש",
+    "ui.system.flowsResultCount": "מוצגים {filtered} מתוך {total} זרימות",
     "ui.system.flowsStartRunFailed": "לא ניתן היה להתחיל את ההרצה",
     "ui.system.flowsStartRunRetry": "ניסיון חוזר",
     "ui.system.flowReportRules": "כללי דוחות ({count})",
