@@ -1,0 +1,29 @@
+/* A popover centred on a trigger near the screen edge runs past a narrow
+   viewport. Pin it to the viewport as a bottom sheet instead, so it stays
+   inside the screen whatever the trigger position. */
+@media (max-width: 47.5rem) {
+  /* The trigger's z-index creates a stacking context that would trap the sheet. */
+  .setup-help {
+    z-index: auto;
+  }
+  .setup-help-popover {
+    bottom: var(--fl-layout-space-4, 1rem);
+    left: var(--fl-layout-space-4, 1rem);
+    max-height: calc(100dvh - 2 * var(--fl-layout-space-4, 1rem));
+    max-width: none;
+    min-width: 0;
+    overflow-y: auto;
+    position: fixed;
+    right: var(--fl-layout-space-4, 1rem);
+    top: auto;
+    transform: none;
+  }
+  .setup-help:hover .setup-help-popover,
+  .setup-help:focus-within .setup-help-popover {
+    transform: none;
+  }
+  .setup-help-popover::before,
+  .setup-help-popover::after {
+    display: none;
+  }
+}
