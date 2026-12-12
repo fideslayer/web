@@ -40,11 +40,7 @@ export function TokenAccessPage() {
   }
 
   const save = async (requestedCapabilities: string[]) => {
-    try {
-      await updateProfile.mutateAsync(requestedCapabilities);
-    } catch {
-      // Mutation state renders the accessible error.
-    }
+    await updateProfile.mutateAsync(requestedCapabilities);
   };
 
   return (
