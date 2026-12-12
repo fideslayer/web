@@ -51,6 +51,7 @@ describe("presentWorkspaceImportPlan", () => {
       planId: "plan-1",
       valid: false,
       blockers: registryPlan.blockers,
+      warnings: [],
       systems: [
         { name: "Storefront", status: "existing" },
         { name: "Back office", status: "add" },
@@ -91,5 +92,24 @@ describe("presentWorkspaceImportPlan", () => {
       ],
       summary: { additions: 4, blockers: 1, updates: 1, unchanged: 1 },
     });
+  });
+  it("passes Flow budget warnings through to the plan", () => {
+    const warning = {
+      code: "flow_instructions_budget",
+      system: "Storefront",
+      flow: "Checkout",
+      rows: 25,
+      limit: 20,
+      message: "Keep this Flow to one behavior.",
+    };
+    const plan = presentWorkspaceImportPlan({
+      ...registryPlan,
+      warnings: [warning],
+    });
+    expect(plan.warnings).toEqual([warning]);
+    expect(plan.summary.blockers).toBe(1);
+  });
+  it("treats warnings missing from an older Registry plan as none", () => {
+    expect(presentWorkspaceImportPlan(registryPlan).warnings).toEqual([]);
   });
 });

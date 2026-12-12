@@ -13,7 +13,11 @@ export default async function authServiceWorkspacesProxy(
 ) {
   try {
     await proxyAuthServiceWorkspaces(request, response);
-  } catch {
+  } catch (error) {
+    console.error(
+      "auth service workspaces proxy failed",
+      error instanceof Error ? error.message : error,
+    );
     if (!response.headersSent) {
       response.status(502).json({ error: "auth_service_unavailable" });
     }

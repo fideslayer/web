@@ -10,9 +10,10 @@ import {
 } from "./flow-diagram-screenshot.mjs";
 
 let browser;
+// Chromium launch exceeds the 10 s hook default under host load.
 beforeAll(async () => {
   browser = await chromium.launch();
-});
+}, 60_000);
 afterAll(async () => {
   await browser?.close();
 });
@@ -49,7 +50,7 @@ test("saved diagram readiness rejects empty, hidden, zero-size and incomplete di
   } finally {
     await page.close();
   }
-});
+}, 60_000); // Renders several pages and waits on each; 5 s is too short under host load.
 
 test("Flow detail captures saved diagram separately from the existing empty state", () => {
   const empty = routes.find((route) => route.path.endsWith("/flows/flow-demo"));

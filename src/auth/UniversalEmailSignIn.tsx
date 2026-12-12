@@ -1,5 +1,5 @@
 import type { FormEvent } from "react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { RedirectLoginOptions } from "@auth0/auth0-react";
 import { useTranslation } from "../i18n";
 import {
@@ -8,25 +8,50 @@ import {
   auth0RedirectUri,
 } from "./authConfig";
 import { AuthScreen } from "./AuthScreen";
+import { inboxProviders } from "./inbox-providers";
+import { sendMagicLink } from "./magic-link";
 
 type LoginWithRedirect = (options?: RedirectLoginOptions) => Promise<void>;
 
 export function UniversalEmailSignIn({
   loginWithRedirect,
   returnTo = "/",
+  initialLinkSent = false,
 }: {
   loginWithRedirect: LoginWithRedirect;
   returnTo?: string;
+  initialLinkSent?: boolean;
 }) {
   const { t } = useTranslation();
   const [email, setEmail] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
+  const [linkSent, setLinkSent] = useState(initialLinkSent);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  const handleMagicLink = async () => {
+    if (!formRef.current?.reportValidity()) return;
+    setIsSubmitting(true);
+    setStatus(null);
+    setLinkSent(false);
+    try {
+      await sendMagicLink(email.trim(), returnTo, loginWithRedirect);
+      setStatus(t("app.auth.magicLink.sent"));
+      setLinkSent(true);
+    } catch (error) {
+      setStatus(
+        error instanceof Error ? error.message : t("app.auth.error.title"),
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setIsSubmitting(true);
     setStatus(null);
+    setLinkSent(false);
     try {
       await loginWithRedirect({
         appState: { returnTo },
@@ -52,6 +77,7 @@ export function UniversalEmailSignIn({
       detail={t("app.auth.signIn.detail")}
     >
       <form
+        ref={formRef}
         onSubmit={(event) => {
           void handleSubmit(event);
         }}
@@ -79,10 +105,39 @@ export function UniversalEmailSignIn({
         <button className="auth-submit" type="submit" disabled={isSubmitting}>
           {t("app.auth.passwordless.sendCode")}
         </button>
+        <button
+          className="auth-submit"
+          type="button"
+          disabled={isSubmitting}
+          onClick={() => {
+            void handleMagicLink();
+          }}
+        >
+          {t("app.auth.magicLink.send")}
+        </button>
         {status ? (
           <p className="auth-status" role="status" aria-live="polite">
             {status}
           </p>
+        ) : null}
+        {linkSent ? (
+          <>
+            <p className="auth-hint">{t("app.auth.magicLink.openInbox")}</p>
+            <ul className="auth-inbox-links">
+              {inboxProviders.map((provider) => (
+                <li key={provider.name}>
+                  <a
+                    className="auth-inbox-link"
+                    href={provider.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {provider.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
         ) : null}
       </form>
     </AuthScreen>

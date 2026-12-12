@@ -55,6 +55,7 @@ export function CallbackFixture() {
       cacheLocation="localstorage"
       authorizationParams={{ audience, scope }}
       useRefreshTokens
+      useMrrt
     >
       <SecondaryCallbackRecovery
         clientId={clientId}

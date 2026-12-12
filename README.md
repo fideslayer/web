@@ -54,12 +54,11 @@ runtime contract.
 
 ## Auth0 configuration
 
-Build or serve the web app with these public variables (the existing `VITE_` names are retained):
+Build or serve the web app with these public variables (the existing `VITE_` names are retained). Local development uses the dev tenant and dev audience from `.env.example`. Deployed builds use each environment's values; production values are shown:
 
-- `VITE_AUTH0_DOMAIN=fideslayer.us.auth0.com`
+- `VITE_AUTH0_DOMAIN=fideslayer.us.auth0.com` (production; local dev uses `fideslayer-dev.us.auth0.com`)
 - `VITE_AUTH0_CLIENT_ID=<Auth0 SPA application client ID>`
-- `VITE_AUTH0_AUDIENCE=https://registry.fideslayer.com` (the canonical FidesLayer
-  Registry API Auth0 audience)
+- `VITE_AUTH0_AUDIENCE=https://registry.fideslayer.com` (the production Registry API Auth0 audience; local dev uses `https://registry.dev.fideslayer.com`)
 - `VITE_AGENT_MCP_AUDIENCE=https://mcp.fideslayer.com` (or
   `http://127.0.0.1:8080/mcp` for local Compose)
 - `VITE_AGENT_RUNTIME_URL=/api/copilotkit` (or the deployed runtime URL)
@@ -67,8 +66,7 @@ Build or serve the web app with these public variables (the existing `VITE_` nam
 
 The agent availability probe uses the same CopilotKit v2 single-route contract as execution: it sends an authenticated `POST` with `{ "method": "info" }` to `VITE_AGENT_RUNTIME_URL`. Do not expose or probe a separate `/info` path when the runtime is configured for single-route envelopes.
 
-The browser requests `https://registry.fideslayer.com` access tokens from Auth0
-and sends them in the bearer authorization header on `/api/v1/*` calls. The
+The browser requests access tokens for the configured `VITE_AUTH0_AUDIENCE` (`https://registry.fideslayer.com` in production) from Auth0 and sends them in the bearer authorization header on `/api/v1/*` calls. The
 standalone Auth Service validates the token, derives the trusted subject, and
 owns or invokes the ABAC Policy Engine; Registry supplies resource/context
 attributes and enforces the decision. The audience is an OAuth resource-server
@@ -138,8 +136,9 @@ The Auth0 tenant must use New Universal Login with Identifier First and have a P
 - `https://<staging-web-origin>`
 - `https://<production-web-origin>`
 
-It also needs the FidesLayer Registry API resource-server audience,
-`https://registry.fideslayer.com`, which must match both
+It also needs the FidesLayer Registry API resource-server audience of that
+tenant (`https://registry.dev.fideslayer.com` in dev,
+`https://registry.fideslayer.com` in production), which must match both
 `VITE_AUTH0_AUDIENCE` and Auth Service `AUTH0_AUDIENCE`. The identifier comes
 from the `api_audience` output of the canonical OpenTofu module in
 [`fideslayer/infrastructure`](https://github.com/fideslayer/infrastructure/tree/main/infra/auth0).
@@ -155,8 +154,11 @@ additional baselines.
 
 Run `pnpm screenshots:routes` to capture deterministic fixtures in isolated
 Playwright Chromium (fixed time, locale, timezone, and a 50-pixel unchanged
-threshold). The runner builds and serves Next standalone with isolated mock API
-origins. Request interception keeps reused builds pointed at the current mocks.
+threshold). Every screenshot command runs in the Playwright image pinned in
+`scripts/in-pinned-browser.sh`, so PNGs match across macOS and Linux.
+Docker must be running; the commands fail with a clear message if it is not.
+The runner builds and serves Next standalone with isolated mock API origins.
+Request interception keeps reused builds pointed at the current mocks.
 Blank pages and application error screens fail generation. Review real
 rendered content, commit generated PNGs, and rerun generation to verify stability.
 The pre-push hook rejects modified, staged, or untracked screenshot PNGs in both

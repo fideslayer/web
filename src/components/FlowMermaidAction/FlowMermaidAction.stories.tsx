@@ -24,7 +24,6 @@ const meta = {
 } satisfies Meta<typeof FlowMermaidAction>;
 export default meta;
 type Story = StoryObj<typeof meta>;
-export const Unavailable: Story = {};
 export const Approval: Story = {
   render: () => <SessionFixture mode="approval" />,
 };

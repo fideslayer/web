@@ -58,17 +58,23 @@ test("the App Router serves a recoverable not-found page under the .next.tsx con
   );
   assert.match(
     notFoundScreen,
-    /app\.notFound\.backHome/,
-    "the screen should use the typed i18n system for the recovery action",
+    /app\.notFound\.systems/,
+    "the screen should link to the systems list",
   );
   assert.match(
     notFoundScreen,
-    /href="\/"/,
-    "the recovery action should return to the workspace home",
+    /app\.notFound\.runs/,
+    "the screen should link to runs",
   );
   assert.match(
     layout,
     /app-not-found\.css/,
     "the root layout should load the not-found screen styles",
+  );
+  const pagesApp = await readSource("pages/_app.next.tsx");
+  assert.match(
+    pagesApp,
+    /app-not-found\.css/,
+    "the pages router app should load the not-found screen styles",
   );
 });

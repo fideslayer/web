@@ -142,35 +142,6 @@ has succeeded and lists it; a settled error or missing record clears the stored 
 authorization: the runtime validates it, adds it to that request's system prompt
 only, and never persists it.
 
-## Temporary systems picker
-
-The independently validated `dashboardPresentation` checkpoint sibling projects
-`{ version: 1, id, type: "systems-picker", workspaceId }` into the library's generic
-layout takeover. It does not become a persistent dashboard block. The root agent
-opens it through its runtime presentation tool; `fideslayer.current_workspace`
-provides an untrusted workspace hint, not authorization.
-
-The host fills cells 11–14 and 21–24 with authorized system actions, 31 with
-Previous, and 34 with Next. Chat stays mounted in 32–33. Opening, pagination,
-selection and Escape preserve the draft/thread and restore the underlying
-plugins' expansion and pin state. Selection sends no synthetic message: only the
-next agent request receives the changed selected-system context. The context bar
-provides Change, Clear and Return to dashboard.
-
-The authenticated runtime's thread presentation GET, POST `/show` and POST
-`/dismiss` own durable visibility. Dismiss requires an instance-matched receipt;
-local optimistic hiding rolls back on failure without overwriting newer snapshots.
-Scope and operation fences reject late reads or responses after workspace/thread
-changes. Manual Change is unavailable while a run is active; selecting or closing
-an already-open picker is allowed. Runtime deployment must apply migration
-`20260923160000_dashboard_presentation_dismissals.sql` after deploying this Web.
-
-`SystemsPicker*.browser.test.tsx` exercises real SDK transport with fixture HTTP,
-including next-request context, pagination, draft identity, pinned geometry,
-Escape and late-response fences. `?dashboardFixture=systems-picker` adds separate
-desktop/mobile **visual fixture** route captures only in screenshot mode. Neither
-is evidence of live model behavior, authentication or database persistence.
-
 ## Evidence boundaries
 
 `SelectedSystemContext.browser.test.tsx` and `SelectedSystemRaces.browser.test.tsx`
