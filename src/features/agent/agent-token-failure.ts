@@ -1,12 +1,7 @@
-import type {
-  AgentConnectionStatus,
-  AgentTokenFailure,
-} from "./agent-types";
+import type { AgentConnectionStatus, AgentTokenFailure } from "./agent-types";
 
-const statusByTokenFailure = new Map<
-  AgentTokenFailure,
-  AgentConnectionStatus
->([
+// Failures not listed (unauthorized_client, unknown) are unavailable.
+const statusByTokenFailure = new Map<AgentTokenFailure, AgentConnectionStatus>([
   ["access_denied", "consent-required"],
   ["consent_required", "consent-required"],
   ["interaction_required", "session-expired"],
@@ -14,8 +9,6 @@ const statusByTokenFailure = new Map<
   ["login_required", "session-expired"],
   ["network_error", "network-error"],
   ["timeout", "network-error"],
-  ["unauthorized_client", "unavailable"],
-  ["unknown", "unavailable"],
 ]);
 
 export function statusForTokenFailure(
