@@ -1,7 +1,6 @@
 import { useState } from "react";
 import type { Flow } from "../../api";
 import {
-  useArchiveRunMutation,
   useReviewRunMutation,
   useRunEvidenceQuery,
 } from "../../app/queries/runDetails";
@@ -26,10 +25,13 @@ import {
   TraceStatusSection,
 } from "../RunDetailSections";
 import { ReportSurface, type ReviewDecision } from "../ReportSurface";
+import { ActorName } from "../ActorName/ActorName";
+import { ArchiveRunButton } from "./ArchiveRunButton";
 import { useRunRetry } from "./useRunRetry";
 import { RunProgressCard } from "./RunProgressCard";
 import { RunDetailResourceState } from "./RunDetailResourceState";
 import { useTranslation } from "../../i18n";
+
 export function RunDetail({
   flow,
   runId,
@@ -44,7 +46,6 @@ export function RunDetail({
   const { t } = useTranslation();
   const evidenceQuery = useRunEvidenceQuery(runId);
   const reviewRun = useReviewRunMutation();
-  const archiveRun = useArchiveRunMutation();
   const [devMode] = useState(() => readDevModePreference());
   const [note, setNote] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -73,19 +74,11 @@ export function RunDetail({
     }
   };
 
-  const setArchived = async (archive: boolean) => {
-    try {
-      await archiveRun.mutateAsync({ archive, runId: run.id });
-      await onChanged();
-    } catch (e) {
-      setError(String(e));
-    }
-  };
-
   return (
     <div className="detail">
       <header>
         <span className={`status big ${run.status}`}>{runStatusLabel[run.status]}</span>
+        <ActorName name={evidence.started_display_name} via={evidence.started_via} />
         {run.confidence != null && (
           <span className="confidence">
             <HelpLabel help={t("ui.report.confidence")}>{t("ui.report.confidence")}</HelpLabel>{" "}
@@ -103,9 +96,12 @@ export function RunDetail({
         <ExecutionActions run={run} onChanged={onChanged} onError={setError} />
         <StopRunButton run={run} onChanged={onChanged} />
         <DeleteRunButton run={run} onDeleted={onDeleted} />
-        <button className="secondary" onClick={() => setArchived(!run.archived_at)}>
-          {run.archived_at ? t("ui.report.rerun") : t("ui.report.manualActions")}
-        </button>
+        <ArchiveRunButton
+          archived={Boolean(run.archived_at)}
+          onChanged={onChanged}
+          onError={(error) => setError(String(error))}
+          runId={run.id}
+        />
         <HelpTooltip label={t("ui.report.manualActions")}>{t("ui.report.manualActions")}</HelpTooltip>
       </header>
       {run.archived_at && <p className="archived-note">{t("ui.report.runTiming")} {run.archived_at}</p>}

@@ -9,7 +9,7 @@ const flow = (id: string, reportIds: string[]): Flow => ({
   id,
   name: id,
   report_ids: reportIds,
-  skill: "Validate checkout",
+  instructions: "Validate checkout",
   system_id: "payments",
 });
 

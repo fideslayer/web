@@ -4,12 +4,16 @@ import {
   useContext,
   useEffect,
   useMemo,
-  useState,
 } from "react";
 import type { ReactNode } from "react";
 import { useWorkspaceContext } from "../auth/workspace-context";
 import type { SystemCreateDraft } from "../components/SettingsPage/SystemCreateModal";
+import {
+  selectSystem,
+  systemSelectionCleared,
+} from "../features/system-navigation/system-navigation-slice";
 import { useThemeMode } from "../theme";
+import { useAppDispatch } from "./hooks";
 import { useCreateSystemMutation } from "./queries/workspaceData";
 import type { AppState } from "./stateTypes";
 import { useWorkspaceTransfer } from "./workspaceTransfer";
@@ -18,11 +22,11 @@ const AppStateContext = createContext<AppState | null>(null);
 
 export function AppStateProvider({ children }: { children: ReactNode }) {
   const { selectedWorkspaceId } = useWorkspaceContext();
+  const dispatch = useAppDispatch();
   const createSystemMutation = useCreateSystemMutation();
-  const [selectedSystemId, setSelectedSystemId] = useState<string | null>(null);
   useEffect(() => {
-    setSelectedSystemId(null);
-  }, [selectedWorkspaceId]);
+    dispatch(systemSelectionCleared());
+  }, [dispatch, selectedWorkspaceId]);
   const { theme, setTheme } = useThemeMode();
 
   const createSystem = useCallback(
@@ -34,10 +38,10 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
         name: draft.systemName.trim(),
         workspaceId: selectedWorkspaceId,
       });
-      setSelectedSystemId(system.systemId);
+      dispatch(selectSystem(system.systemId));
       return system;
     },
-    [createSystemMutation, selectedWorkspaceId],
+    [createSystemMutation, dispatch, selectedWorkspaceId],
   );
 
   const { decideWorkspaceImport, exportWorkspace, planWorkspaceImport } =
@@ -51,8 +55,6 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       decideWorkspaceImport,
       exportWorkspace,
       planWorkspaceImport,
-      selectedSystemId,
-      setSelectedSystemId,
       setTheme,
       theme,
     }),
@@ -61,7 +63,6 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       decideWorkspaceImport,
       exportWorkspace,
       planWorkspaceImport,
-      selectedSystemId,
       setTheme,
       theme,
     ],

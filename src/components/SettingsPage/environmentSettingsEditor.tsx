@@ -6,7 +6,7 @@ import { SystemCard } from "./SystemCard";
 import { systemGroups } from "./environmentSystemGroups";
 import type { SystemRecord } from "../../systems";
 
-interface EnvironmentEditorProps {
+export interface EnvironmentEditorProps {
   environments: EnvironmentPromptDraft[];
   error: string | null;
   loading: boolean;

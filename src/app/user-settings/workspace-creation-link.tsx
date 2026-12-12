@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import type { AuthSessionContextValue } from "../../auth/auth-session-context";
 import { APP_PATHS } from "../paths";
 import { useTranslation } from "../../i18n";
@@ -19,7 +19,7 @@ export function WorkspaceCreationLink({
       </div>
       <Link
         className="use-in-run-link"
-        to={APP_PATHS.newWorkspace(authSession.userId)}
+        href={APP_PATHS.newWorkspace(authSession.userId)}
       >
         {t("ui.settings.createWorkspace")}
       </Link>

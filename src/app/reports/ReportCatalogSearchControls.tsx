@@ -1,22 +1,28 @@
-import { Button, Paper, Stack, Text, TextInput } from "@mantine/core";
+import { Button, Group, Paper, Stack, Text, TextInput } from "@mantine/core";
 import { useTranslation } from "../../i18n";
+import { reportCatalogSearchFeedback } from "../reportCatalogSearchFeedback";
 
 type ReportCatalogSearchControlsProps = {
-  hasMatches: boolean;
-  hasReports: boolean;
+  filteredCount: number;
   onQueryChange: (query: string) => void;
   query: string;
+  totalCount: number;
 };
 
 export function ReportCatalogSearchControls({
-  hasMatches,
-  hasReports,
+  filteredCount,
   onQueryChange,
   query,
+  totalCount,
 }: ReportCatalogSearchControlsProps) {
   const { t } = useTranslation();
+  const feedback = reportCatalogSearchFeedback({
+    filteredCount,
+    query,
+    totalCount,
+  });
 
-  if (!hasReports) return null;
+  if (!feedback.showControls) return null;
 
   return (
     <>
@@ -27,7 +33,20 @@ export function ReportCatalogSearchControls({
         placeholder={t("ui.workspaceReports.searchPlaceholder")}
         value={query}
       />
-      {!hasMatches ? (
+      <Group aria-live="polite" gap="xs" role="status">
+        <Text size="sm">
+          {t("ui.workspaceReports.resultCount", {
+            filtered: String(filteredCount),
+            total: String(totalCount),
+          })}
+        </Text>
+        {feedback.showClearSearchAction ? (
+          <Button onClick={() => onQueryChange("")} size="xs" variant="subtle">
+            {t("ui.workspaceReports.clearSearch")}
+          </Button>
+        ) : null}
+      </Group>
+      {!feedback.hasMatches ? (
         <Paper className="empty" withBorder p="xl" role="status">
           <Stack align="flex-start">
             <Text>{t("ui.workspaceReports.searchEmpty")}</Text>

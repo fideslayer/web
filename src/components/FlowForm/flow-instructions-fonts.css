@@ -1,0 +1,31 @@
+@font-face {
+  font-family: "Flow Sans";
+  src: url("/flow-fonts/sans.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Flow Hebrew";
+  src: url("/flow-fonts/hebrew.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Flow Devanagari";
+  src: url("/flow-fonts/devanagari.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Flow Emoji";
+  src: url("/flow-fonts/emoji.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: block;
+}

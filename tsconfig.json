@@ -20,6 +20,7 @@
     ]
   },
   "include": [
+    "app",
     "next-env.d.ts",
     "pages",
     "scripts/breadcrumbs.spec.ts",

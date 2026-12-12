@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   systemFlowPath,
   systemRunDetailPath,
+  systemRunHistoryPath,
   systemRunHistoryReturnPath,
   systemRunsPath,
 } from "./runNavigation";
@@ -25,6 +26,24 @@ describe("System Run navigation", () => {
   it("preserves the workspace when returning to System Runs", () => {
     expect(systemRunsPath("acme & co", "payments/api")).toBe(
       "/workspace/acme%20%26%20co/systems/payments%2Fapi/runs",
+    );
+  });
+
+  it("keeps UUID Workspace context across System Run navigation", () => {
+    const workspaceId = "workspace/north";
+    const systemId = "payments/api";
+
+    expect(systemRunsPath(undefined, systemId, workspaceId)).toBe(
+      "/workspaces/workspace%2Fnorth/systems/payments%2Fapi/runs",
+    );
+    expect(systemRunHistoryPath(undefined, systemId, workspaceId)).toBe(
+      "/workspaces/workspace%2Fnorth/systems/payments%2Fapi/runs/history",
+    );
+    expect(
+      systemRunDetailPath(undefined, systemId, "run?1", undefined, workspaceId),
+    ).toBe("/workspaces/workspace%2Fnorth/systems/payments%2Fapi/runs/run%3F1");
+    expect(systemFlowPath(undefined, "flow?1", workspaceId, systemId)).toBe(
+      "/workspaces/workspace%2Fnorth/systems/payments%2Fapi/flows/flow%3F1",
     );
   });
 
@@ -57,5 +76,14 @@ describe("System Run navigation", () => {
         "/systems/payments/runs",
       ),
     ).toBe("/systems/payments/runs");
+  });
+
+  it("accepts UUID Workspace Run history as a return location", () => {
+    const historyPath =
+      "/workspaces/workspace%2Fnorth/systems/payments/runs/history?page=2";
+
+    expect(
+      systemRunHistoryReturnPath(historyPath, "/systems/payments/runs"),
+    ).toBe(historyPath);
   });
 });

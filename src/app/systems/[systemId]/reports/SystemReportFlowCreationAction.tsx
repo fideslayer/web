@@ -1,5 +1,5 @@
 import { Button, Text } from "@mantine/core";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { useTranslation } from "../../../../i18n";
 
 type SystemReportFlowCreationActionProps = {
@@ -15,7 +15,7 @@ export function SystemReportFlowCreationAction({
     return <Text c="dimmed">{t("ui.system.flowsWorkspaceRequired")}</Text>;
 
   return (
-    <Button component={Link} to={newFlowPath}>
+    <Button component={Link} href={newFlowPath}>
       {t("ui.system.reportsCreateFlow")}
     </Button>
   );

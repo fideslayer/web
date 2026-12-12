@@ -1,6 +1,9 @@
-import { Link, useParams } from "react-router-dom";
+import Link from "next/link";
+import { useParams } from "next/navigation";
 import { Alert, Button, Group, Loader, Stack, Text } from "@mantine/core";
-import { APP_PATHS } from "../../paths";
+// .use-in-run-link is defined here; the checklist below is the only
+// consumer on this page tree that isn't already under settings-page.css.
+import "../../../components/SettingsPage/settings-page.part-3.css";
 import { useTranslation } from "../../../i18n";
 import { useSystemQuery } from "../../queries/workspaceData";
 import { SystemAccessReadinessCard } from "./SystemAccessReadinessCard";
@@ -10,38 +13,32 @@ import { SystemNextStepCard } from "./SystemNextStepCard";
 import { SystemRunHistoryCard } from "./SystemRunHistoryCard";
 import { SystemReportReadinessCard } from "./SystemReportReadinessCard";
 import { SystemRunReadinessCard } from "./SystemRunReadinessCard";
+import { systemDashboardPaths } from "./system-dashboard-paths";
 
 export function SystemPage() {
-  const { systemId = "", workspaceName } = useParams();
+  const {
+    systemId = "",
+    workspaceId,
+    workspaceName,
+  } = useParams<Record<string, string>>() ?? {};
   const { t } = useTranslation();
   const decodedSystemId = decodeURIComponent(systemId);
   const systemQuery = useSystemQuery(decodedSystemId);
-  const environmentsPath = workspaceName
-    ? APP_PATHS.workspaceSystemEnvironments(workspaceName, decodedSystemId)
-    : APP_PATHS.systemEnvironments(decodedSystemId);
-  const flowsPath = workspaceName
-    ? APP_PATHS.workspaceSystemFlows(workspaceName, decodedSystemId)
-    : APP_PATHS.systemFlows(decodedSystemId);
-  const flowPath = (flowId: string) =>
-    workspaceName
-      ? APP_PATHS.workspaceFlow(workspaceName, flowId)
-      : APP_PATHS.flow(flowId);
-  const reportsPath = workspaceName
-    ? APP_PATHS.workspaceSystemReports(workspaceName, decodedSystemId)
-    : APP_PATHS.systemReports(decodedSystemId);
-  const runsPath = workspaceName
-    ? APP_PATHS.workspaceSystemRuns(workspaceName, decodedSystemId)
-    : APP_PATHS.systemRuns(decodedSystemId);
-  const runPath = (runId: string) =>
-    workspaceName
-      ? APP_PATHS.workspaceSystemRun(workspaceName, decodedSystemId, runId)
-      : APP_PATHS.systemRun(decodedSystemId, runId);
-  const runHistoryPath = workspaceName
-    ? APP_PATHS.workspaceSystemRunHistory(workspaceName, decodedSystemId)
-    : APP_PATHS.systemRunHistory(decodedSystemId);
-  const settingsPath = workspaceName
-    ? APP_PATHS.workspaceSystemSettings(workspaceName, decodedSystemId)
-    : APP_PATHS.systemSettings(decodedSystemId);
+  // screenshot-policy: nonvisual-navigation-rewire (preserve UUID workspace scope)
+  const {
+    environmentsPath,
+    flowPath,
+    flowsPath,
+    reportsPath,
+    runHistoryPath,
+    runPath,
+    runsPath,
+    settingsPath,
+  } = systemDashboardPaths({
+    systemId: decodedSystemId,
+    workspaceId,
+    workspaceName,
+  });
 
   return (
     <section className="system-page" aria-labelledby="system-page-title">
@@ -82,7 +79,7 @@ export function SystemPage() {
             <Link
               className="use-in-run-link"
               // screenshot-policy: nonvisual-navigation-rewire
-              to={settingsPath}
+              href={settingsPath}
             >
               {t("ui.system.edit")}
             </Link>
@@ -111,6 +108,7 @@ export function SystemPage() {
           />
           <SystemReportReadinessCard
             systemId={decodedSystemId}
+            workspaceId={workspaceId}
             workspaceName={workspaceName}
           />
           <SystemRunReadinessCard
@@ -121,6 +119,7 @@ export function SystemPage() {
           />
           <SystemRunHistoryCard
             systemId={decodedSystemId}
+            workspaceId={workspaceId}
             workspaceName={workspaceName}
           />
         </>

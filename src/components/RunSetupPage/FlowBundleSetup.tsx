@@ -10,6 +10,7 @@ interface Props {
 }
 
 export function FlowBundleSetup({ flows, state, onChange }: Props) {
+  // screenshot-policy: nonvisual-query-rewire
   const { t } = useTranslation();
   const selected = new Set(state.selectedExistingFlowIds);
   const toggle = (flowId: string) => {
@@ -55,7 +56,7 @@ export function FlowBundleSetup({ flows, state, onChange }: Props) {
               />
               <span>
                 <strong>{flow.name}</strong>
-                <small>{flow.skill}</small>
+                <small>{flow.instructions}</small>
               </span>
             </label>
           ))}

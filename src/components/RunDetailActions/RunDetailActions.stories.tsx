@@ -1,11 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { runs } from "../../stories/sampleData";
 import { ExecutionActions } from "./ExecutionActions";
-import {
-  DeleteRunButton,
-  HumanReview,
-  StopRunButton,
-} from "./RunDetailActions";
+import { DeleteRunButton } from "./DeleteRunButton";
+import { HumanReview, StopRunButton, StopRunFailure } from "./RunDetailActions";
 
 const meta = {
   title: "Components/RunDetailActions",
@@ -28,6 +25,18 @@ export const DeleteRun: Story = {
   render: () => (
     <DeleteRunButton
       run={{ ...runs[0], id: "run-delete", status: "ready" }}
+      onDeleted={() => undefined}
+    />
+  ),
+};
+
+export const DeleteRunConfirmation: Story = {
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Delete run" }));
+  },
+  render: () => (
+    <DeleteRunButton
+      run={{ ...runs[0], id: "run-delete-confirmation", status: "ready" }}
       onDeleted={() => undefined}
     />
   ),
@@ -66,4 +75,26 @@ export const StopRunButtonInitializing: Story = {
 
 export const StopRunButtonRunning: Story = {
   render: () => <StopRunButton run={runs[0]} onChanged={() => undefined} />,
+};
+
+export const StopRunButtonStopping: Story = {
+  loaders: [
+    () => {
+      globalThis.fetch = () => new Promise<Response>(() => {});
+      return {};
+    },
+  ],
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByText("Stop run", { selector: "button" }));
+  },
+  render: () => <StopRunButton run={runs[0]} onChanged={() => undefined} />,
+};
+
+export const StopRunButtonFailed: Story = {
+  render: () => (
+    <>
+      <StopRunButton run={runs[0]} onChanged={() => undefined} />
+      <StopRunFailure error="Error: offline" />
+    </>
+  ),
 };

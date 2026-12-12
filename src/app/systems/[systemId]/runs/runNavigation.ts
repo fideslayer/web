@@ -1,17 +1,25 @@
 import { APP_PATHS } from "../../../paths";
+import { workspaceIdSystemPath } from "../../../workspace-id-system-path";
 
 const systemRunHistoryPathPattern =
-  /^\/(?:workspace\/[^/?#]+\/)?systems\/[^/?#]+\/runs\/history(?:\?[^#]*)?$/;
+  /^\/(?:workspaces?\/[^/?#]+\/)?systems\/[^/?#]+\/runs\/history(?:\?[^#]*)?$/;
 
 export function systemRunDetailPath(
   workspaceName: string | undefined,
   systemId: string,
   runId: string,
   returnTo?: string,
+  workspaceId?: string,
 ) {
-  const runPath = workspaceName
-    ? APP_PATHS.workspaceSystemRun(workspaceName, systemId, runId)
-    : APP_PATHS.systemRun(systemId, runId);
+  const runPath = workspaceId
+    ? workspaceIdSystemPath(
+        workspaceId,
+        systemId,
+        `runs/${encodeURIComponent(runId)}`,
+      )
+    : workspaceName
+      ? APP_PATHS.workspaceSystemRun(workspaceName, systemId, runId)
+      : APP_PATHS.systemRun(systemId, runId);
 
   return returnTo
     ? `${runPath}?returnTo=${encodeURIComponent(returnTo)}`
@@ -21,10 +29,25 @@ export function systemRunDetailPath(
 export function systemRunsPath(
   workspaceName: string | undefined,
   systemId: string,
+  workspaceId?: string,
 ) {
-  return workspaceName
-    ? APP_PATHS.workspaceSystemRuns(workspaceName, systemId)
-    : APP_PATHS.systemRuns(systemId);
+  return workspaceId
+    ? workspaceIdSystemPath(workspaceId, systemId, "runs")
+    : workspaceName
+      ? APP_PATHS.workspaceSystemRuns(workspaceName, systemId)
+      : APP_PATHS.systemRuns(systemId);
+}
+
+export function systemRunHistoryPath(
+  workspaceName: string | undefined,
+  systemId: string,
+  workspaceId?: string,
+) {
+  return workspaceId
+    ? workspaceIdSystemPath(workspaceId, systemId, "runs/history")
+    : workspaceName
+      ? APP_PATHS.workspaceSystemRunHistory(workspaceName, systemId)
+      : APP_PATHS.systemRunHistory(systemId);
 }
 
 export function systemRunHistoryReturnPath(
@@ -39,8 +62,16 @@ export function systemRunHistoryReturnPath(
 export function systemFlowPath(
   workspaceName: string | undefined,
   flowId: string,
+  workspaceId?: string,
+  systemId?: string | null,
 ) {
-  return workspaceName
-    ? APP_PATHS.workspaceFlow(workspaceName, flowId)
-    : APP_PATHS.flow(flowId);
+  return workspaceId && systemId
+    ? workspaceIdSystemPath(
+        workspaceId,
+        systemId,
+        `flows/${encodeURIComponent(flowId)}`,
+      )
+    : workspaceName
+      ? APP_PATHS.workspaceFlow(workspaceName, flowId)
+      : APP_PATHS.flow(flowId);
 }

@@ -1,4 +1,4 @@
-import type { Flow, WorkspaceReport } from "../../../api";
+import type { Flow, SystemReport } from "../../../api";
 
 type SelectableFlow = Pick<Flow, "id" | "report_ids" | "system_id">;
 
@@ -14,9 +14,10 @@ export function runSetupSelectionFromSearchParameters<
 >(
   searchParameters: URLSearchParams,
   flows: readonly FlowRecord[],
-  reports: readonly Pick<WorkspaceReport, "id">[],
+  reports: readonly Pick<SystemReport, "id">[],
+  routeSystemId?: string,
 ): RunSetupSelection<FlowRecord> {
-  const requestedSystemId = searchParameters.get("system");
+  const requestedSystemId = routeSystemId ?? searchParameters.get("system");
   const availableFlows = requestedSystemId
     ? flows.filter((flow) => flow.system_id === requestedSystemId)
     : [...flows];

@@ -1,5 +1,5 @@
 import { Button, Group, Loader, Stack, Text } from "@mantine/core";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { useTranslation } from "../../../i18n";
 import { useEnvironmentPromptsQuery } from "../../queries/systems";
 
@@ -29,7 +29,7 @@ export function SystemEnvironmentReadinessCard({
         {environmentsQuery.isPending ? (
           <Group aria-live="polite" gap="xs">
             <Loader size="sm" />
-            <Text c="var(--text)">
+            <Text c="var(--fl-color-text-default)">
               {t("ui.system.environmentsReadinessLoading")}
             </Text>
           </Group>
@@ -57,7 +57,7 @@ export function SystemEnvironmentReadinessCard({
           </Text>
         ) : null}
       </div>
-      <Link className="use-in-run-link" to={environmentsPath}>
+      <Link className="use-in-run-link" href={environmentsPath}>
         {t("ui.system.environmentsReview")}
       </Link>
     </div>

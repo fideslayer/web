@@ -2,38 +2,35 @@ import { readFile } from "node:fs/promises";
 import { describe, expect, it } from "vitest";
 
 describe("SystemRunsPage resource states", () => {
-  it("keeps coverage actions unavailable until the persisted flows and Runs load", async () => {
+  it("keeps coverage actions unavailable until the persisted resources load", async () => {
     const page = await readFile(new URL("page.tsx", import.meta.url), "utf8");
 
-    expect(page).toContain("flowsQuery.isPending || runsQuery.isPending");
-    expect(page).toContain("<Loader");
-    expect(page).toContain("!isLoading && !isError ? (");
+    expect(page).toContain("systemRunsResourceState({");
+    expect(page).toContain("unavailableSystemRunsResources({");
+    expect(page).toContain("<SystemRunsResourceState");
+    expect(page).toContain('resourceState !== "ready"');
   });
 
-  it("retries both persisted resources after a recoverable load failure", async () => {
+  it("retries only unavailable persisted resources after a recoverable failure", async () => {
     const page = await readFile(new URL("page.tsx", import.meta.url), "utf8");
 
-    expect(page).toContain('role="alert"');
-    expect(page).toContain(
-      "Promise.all([flowsQuery.refetch(), runsQuery.refetch()])",
-    );
-    expect(page).toContain('t("ui.system.runsRetry")');
+    expect(page).toContain("unavailableResources.map((resource) =>");
+    expect(page).toContain('resource === "flows"');
+    expect(page).toContain('resourceState !== "ready"');
   });
 
-  it("preserves the workspace URL after starting a Run", async () => {
+  it("preserves named and UUID Workspace URLs after starting a Run", async () => {
     const page = await readFile(new URL("page.tsx", import.meta.url), "utf8");
 
-    expect(page).toContain(
-      "systemRunDetailPath(workspaceName, decodedSystemId, run.id)",
-    );
+    expect(page).toContain("routeWorkspaceId");
+    expect(page).toContain("systemRunDetailPath(");
   });
 
-  it("preserves the workspace URL when opening a Flow from coverage", async () => {
+  it("preserves named and UUID Workspace URLs when opening a Flow from coverage", async () => {
     const page = await readFile(new URL("page.tsx", import.meta.url), "utf8");
 
-    expect(page).toContain(
-      "flowPath={(flowId) => systemFlowPath(workspaceName, flowId)}",
-    );
+    expect(page).toContain("flowPath={(flowId) =>");
+    expect(page).toContain("routeWorkspaceId,");
   });
 
   it("keeps Flow creation recoverable when the System Run route has no Workspace", async () => {
@@ -47,7 +44,7 @@ describe("SystemRunsPage resource states", () => {
       "<SystemRunFlowCreationAction newFlowPath={newFlowPath} />",
     );
     expect(flowCreationAction).toContain("ui.system.flowsWorkspaceRequired");
-    expect(flowCreationAction).toContain("component={Link} to={newFlowPath}");
+    expect(flowCreationAction).toContain("component={Link} href={newFlowPath}");
   });
 
   it("guides an empty System Run dashboard to Flow creation in its workspace", async () => {
@@ -58,10 +55,15 @@ describe("SystemRunsPage resource states", () => {
     );
 
     expect(page).toContain("workspaceIdForRoute");
-    expect(page).toContain(
-      "APP_PATHS.newSystemFlow(workspaceId, decodedSystemId)",
-    );
+    expect(page).toContain("newSystemFlowPath(");
     expect(page).toContain("emptyAction=");
     expect(flowCreationAction).toContain('t("ui.flow.new")');
+  });
+
+  it("keeps an explicit UUID Workspace route when creating the first Flow", async () => {
+    const page = await readFile(new URL("page.tsx", import.meta.url), "utf8");
+
+    expect(page).toContain("routeWorkspaceId ??");
+    expect(page).toContain("workspaceIdForRoute({");
   });
 });

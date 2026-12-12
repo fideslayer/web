@@ -1,148 +1,61 @@
-// cspell:disable
+import { FLOW_MERMAID_TRANSLATIONS } from "./flow-mermaid.translation";
+import { FLOW_COMMON_TRANSLATIONS } from "./flow-common.translation";
 
 export const FLOW_TRANSLATIONS = {
   en: {
-    "ui.flow.new": "New flow",
-    "ui.flow.systemId": "System ID",
-    "ui.flow.nameOptional": "Name (optional)",
-    "ui.flow.skill": "Skill",
-    "ui.flow.reports": "Reports to check",
-    "ui.flow.reportsHelp":
-      "Reports are checks the agent performs during a flow.",
-    "ui.flow.reportsPlaceholder": "Select reports",
-    "ui.flow.reportsEmpty": "No reports exist for this System.",
-    "ui.flow.mermaidSource": "Mermaid source",
-    "ui.flow.mermaidHelp":
-      "Use a flowchart or graph. Links, directives, and HTML are not supported.",
-    "ui.flow.diagramPreview": "Diagram preview",
-    "ui.flow.diagramRendering": "Rendering diagram…",
-    "ui.flow.diagramLabel": "Flowchart diagram",
-    "ui.flow.skillPlaceholder":
-      "Reusable Flow instruction. Type / to reference another Flow.",
-    "ui.flow.creating": "Creating…",
-    "ui.flow.create": "Create flow",
-    "ui.flow.created": "Flow created",
-    "ui.flow.loading": "Loading flow…",
-    "ui.flow.notFound": "Flow not found",
-    "ui.flow.name": "Name",
-    "ui.flow.open": "Open flow",
-    "ui.flow.save": "Save flow",
-    "ui.flow.saved": "Flow changes saved.",
-    "ui.flow.backToFlows": "Back to Flows",
-    "ui.flow.createVersion": "Create version",
-    "ui.flow.versionCreated": "Flow version created",
-    "ui.system.flowsDescription":
-      "Create reusable validation instructions for this System, then run them against an Environment.",
-    "ui.system.flowsEmptyTitle": "Create the first Flow",
-    "ui.system.flowsWorkspaceRequired":
-      "Select an available Workspace before creating a Flow.",
+    ...FLOW_COMMON_TRANSLATIONS.en,
+    ...FLOW_MERMAID_TRANSLATIONS.en,
+    "ui.flow.budgetCounting": "Measuring visible lines…",
+    "ui.flow.budgetUnavailable":
+      "The Flow preview is unavailable. Retry without discarding your draft.",
+    "ui.flow.budgetHelp":
+      "Keep one behavior and one outcome in each Flow; reuse other Flows with / references.",
+    "ui.flow.budgetPreview": "Small-screen source preview (360px screen)",
+    "ui.flow.budgetCount": "{count} / 20 visible lines, including blank lines",
+    "ui.flow.budgetError":
+      "Instructions exceed 20 visible lines in the small-screen preview. Split this into one behavior and one outcome; reference reusable Flows with /. Your draft has been kept.",
   },
   hi: {
-    "ui.flow.new": "नया प्रवाह",
-    "ui.flow.systemId": "सिस्टम आईडी",
-    "ui.flow.nameOptional": "नाम: (वैकल्पिक)",
-    "ui.flow.skill": "कौशल",
-    "ui.flow.reports": "जांचने के लिए रिपोर्ट",
-    "ui.flow.reportsHelp":
-      "रिपोर्ट वे जांच हैं जो एजेंट फ्लो के दौरान करता है।",
-    "ui.flow.reportsPlaceholder": "रिपोर्ट चुनें",
-    "ui.flow.reportsEmpty": "इस सिस्टम के लिए कोई रिपोर्ट मौजूद नहीं है।",
-    "ui.flow.mermaidSource": "Mermaid स्रोत",
-    "ui.flow.mermaidHelp":
-      "Flowchart या graph का उपयोग करें। लिंक, निर्देश और HTML समर्थित नहीं हैं।",
-    "ui.flow.diagramPreview": "Diagram preview",
-    "ui.flow.diagramRendering": "Rendering diagram…",
-    "ui.flow.diagramLabel": "Flowchart diagram",
-    "ui.flow.skillPlaceholder":
-      "Reusable Flow instruction. Type / to reference another Flow.",
-    "ui.flow.creating": "बनाया जा रहा है...",
-    "ui.flow.create": "प्रवाह बनाएँ",
-    "ui.flow.created": "प्रवाह बनाया गया",
-    "ui.flow.loading": "फ़्लो लोड हो रहा है…",
-    "ui.flow.notFound": "फ़्लो नहीं मिला",
-    "ui.flow.name": "नाम",
-    "ui.flow.open": "प्रवाह खोलें",
-    "ui.flow.save": "फ़्लो सहेजें",
-    "ui.flow.saved": "फ़्लो परिवर्तन सहेजे गए।",
-    "ui.flow.backToFlows": "फ़्लो पर वापस जाएँ",
-    "ui.flow.createVersion": "संस्करण बनाएँ",
-    "ui.flow.versionCreated": "फ़्लो संस्करण बनाया गया",
-    "ui.system.flowsDescription":
-      "इस सिस्टम के लिए दोबारा इस्तेमाल किए जा सकने वाले सत्यापन निर्देश बनाएं, फिर उन्हें किसी एनवायरनमेंट में चलाएं।",
-    "ui.system.flowsEmptyTitle": "पहला फ्लो बनाएं",
-    "ui.system.flowsWorkspaceRequired":
-      "फ़्लो बनाने से पहले उपलब्ध वर्कस्पेस चुनें।",
+    ...FLOW_COMMON_TRANSLATIONS.hi,
+    ...FLOW_MERMAID_TRANSLATIONS.hi,
+    "ui.flow.budgetCounting": "दिखाई देने वाली पंक्तियाँ गिनी जा रही हैं…",
+    "ui.flow.budgetUnavailable":
+      "फ़्लो का पूर्वावलोकन उपलब्ध नहीं है। मसौदा हटाए बिना फिर कोशिश करें।",
+    "ui.flow.budgetHelp":
+      "हर फ़्लो में एक व्यवहार और एक परिणाम रखें; अन्य फ़्लो को / से संदर्भित करें।",
+    "ui.flow.budgetPreview": "छोटी स्क्रीन पर स्रोत पूर्वावलोकन (360px)",
+    "ui.flow.budgetCount":
+      "{count} / 20 दिखाई देने वाली पंक्तियाँ, खाली पंक्तियों सहित",
+    "ui.flow.budgetError":
+      "छोटी स्क्रीन के पूर्वावलोकन में निर्देश 20 पंक्तियों से अधिक हैं। इन्हें एक व्यवहार और एक परिणाम में बाँटें; दोबारा उपयोग योग्य फ़्लो को / से संदर्भित करें। आपका मसौदा सुरक्षित है।",
   },
   es: {
-    "ui.flow.new": "Nuevo flujo",
-    "ui.flow.systemId": "ID del sistema",
-    "ui.flow.nameOptional": "Nombre (opcional)",
-    "ui.flow.skill": "Habilidad",
-    "ui.flow.reports": "Informes que comprobar",
-    "ui.flow.reportsHelp":
-      "Los informes son comprobaciones que el agente realiza durante un flujo.",
-    "ui.flow.reportsPlaceholder": "Selecciona informes",
-    "ui.flow.reportsEmpty": "No existen informes para este Sistema.",
-    "ui.flow.mermaidSource": "Código fuente de Mermaid",
-    "ui.flow.mermaidHelp":
-      "Usa un flowchart o graph. Los enlaces, directivas y HTML no son compatibles.",
-    "ui.flow.diagramPreview": "Diagram preview",
-    "ui.flow.diagramRendering": "Rendering diagram…",
-    "ui.flow.diagramLabel": "Flowchart diagram",
-    "ui.flow.skillPlaceholder":
-      "Instrucción reutilizable. Escribe / para referenciar otro flujo.",
-    "ui.flow.creating": "Creando…",
-    "ui.flow.create": "Crear flujo",
-    "ui.flow.created": "Flujo creado",
-    "ui.flow.loading": "Cargando flujo…",
-    "ui.flow.notFound": "Flujo no encontrado",
-    "ui.flow.name": "Nombre",
-    "ui.flow.open": "Abrir flujo",
-    "ui.flow.save": "Guardar flujo",
-    "ui.flow.saved": "Se guardaron los cambios del flujo.",
-    "ui.flow.backToFlows": "Volver a flujos",
-    "ui.flow.createVersion": "Crear versión",
-    "ui.flow.versionCreated": "Versión del flujo creada",
-    "ui.system.flowsDescription":
-      "Crea instrucciones de validación reutilizables para este Sistema y ejecútalas en un entorno.",
-    "ui.system.flowsEmptyTitle": "Crea el primer flujo",
-    "ui.system.flowsWorkspaceRequired":
-      "Selecciona un espacio de trabajo disponible antes de crear un flujo.",
+    ...FLOW_COMMON_TRANSLATIONS.es,
+    ...FLOW_MERMAID_TRANSLATIONS.es,
+    "ui.flow.budgetCounting": "Midiendo líneas visibles…",
+    "ui.flow.budgetUnavailable":
+      "La vista previa no está disponible. Vuelve a intentarlo sin descartar el borrador.",
+    "ui.flow.budgetHelp":
+      "Incluye un comportamiento y un resultado por flujo; reutiliza otros flujos con referencias /.",
+    "ui.flow.budgetPreview":
+      "Vista previa del texto en pantalla pequeña (360px)",
+    "ui.flow.budgetCount":
+      "{count} / 20 líneas visibles, incluidas las líneas vacías",
+    "ui.flow.budgetError":
+      "Las instrucciones superan las 20 líneas visibles en la vista previa. Divide el flujo en un comportamiento y un resultado; usa / para referenciar flujos reutilizables. Se ha conservado tu borrador.",
   },
   he: {
-    "ui.flow.new": "זרימה חדשה",
-    "ui.flow.systemId": "מזהה מערכת",
-    "ui.flow.nameOptional": "שם (אופציונלי)",
-    "ui.flow.skill": "מיומנות",
-    "ui.flow.reports": "דוחות לבדיקה",
-    "ui.flow.reportsHelp": "דוחות הם בדיקות שהסוכן מבצע במהלך Flow.",
-    "ui.flow.reportsPlaceholder": "בחירת דוחות",
-    "ui.flow.reportsEmpty": "אין דוחות עבור מערכת זו.",
-    "ui.flow.mermaidSource": "מקור Mermaid",
-    "ui.flow.mermaidHelp":
-      "השתמשו ב-flowchart או graph. קישורים, הנחיות ו-HTML אינם נתמכים.",
-    "ui.flow.diagramPreview": "Diagram preview",
-    "ui.flow.diagramRendering": "Rendering diagram…",
-    "ui.flow.diagramLabel": "Flowchart diagram",
-    "ui.flow.skillPlaceholder":
-      "הנחיית Flow חוזרת. הקלידו / כדי להפנות ל-Flow אחר.",
-    "ui.flow.creating": "יוצר…",
-    "ui.flow.create": "יצירת זרימה",
-    "ui.flow.created": "הזרימה נוצרה",
-    "ui.flow.loading": "טוען זרימה…",
-    "ui.flow.notFound": "הזרימה לא נמצאה",
-    "ui.flow.name": "שם",
-    "ui.flow.open": "פתיחת זרימה",
-    "ui.flow.save": "שמור זרימה",
-    "ui.flow.saved": "שינויי הזרימה נשמרו.",
-    "ui.flow.backToFlows": "חזרה לזרימות",
-    "ui.flow.createVersion": "יצירת גרסה",
-    "ui.flow.versionCreated": "גרסת הזרימה נוצרה",
-    "ui.system.flowsDescription":
-      "יצרו הנחיות אימות לשימוש חוזר עבור מערכת זו, ואז הריצו אותן מול סביבה.",
-    "ui.system.flowsEmptyTitle": "יצירת ה-Flow הראשון",
-    "ui.system.flowsWorkspaceRequired":
-      "בחרו סביבת עבודה זמינה לפני יצירת Flow.",
+    ...FLOW_COMMON_TRANSLATIONS.he,
+    ...FLOW_MERMAID_TRANSLATIONS.he,
+    "ui.flow.budgetCounting": "מודדים שורות גלויות…",
+    "ui.flow.budgetUnavailable":
+      "תצוגת ה־Flow אינה זמינה. נסו שוב בלי למחוק את הטיוטה.",
+    "ui.flow.budgetHelp":
+      "בכל Flow התנהגות אחת ותוצאה אחת; אפשר להשתמש ב־Flows אחרים באמצעות הפניות /.",
+    "ui.flow.budgetPreview": "תצוגת מקור למסך קטן (360px)",
+    "ui.flow.budgetCount": "{count} / 20 שורות גלויות, כולל שורות ריקות",
+    "ui.flow.budgetError":
+      "ההוראות חורגות מ־20 שורות גלויות בתצוגה למסך קטן. פצלו להתנהגות אחת ותוצאה אחת, והפנו ל־Flows חוזרים באמצעות /. הטיוטה נשמרה.",
   },
 } as const;
 

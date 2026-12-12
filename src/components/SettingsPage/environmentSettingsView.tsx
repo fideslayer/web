@@ -3,6 +3,7 @@ import { useTranslation } from "../../i18n";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 
 interface EnvironmentSaveBarProps {
+  managementOnly?: boolean;
   loading: boolean;
   saved: boolean;
   saving: boolean;
@@ -10,6 +11,7 @@ interface EnvironmentSaveBarProps {
   onSave: () => void;
 }
 export function EnvironmentSaveBar({
+  managementOnly = false,
   loading,
   saved,
   saving,
@@ -27,7 +29,9 @@ export function EnvironmentSaveBar({
             {saved ? t("ui.env.saved") : t("ui.env.reviewBeforeSave")}
           </HelpLabel>
         </strong>
-        <p className="muted">{t("ui.env.saveDescription")}</p>
+        {!managementOnly ? (
+          <p className="muted">{t("ui.env.saveDescription")}</p>
+        ) : null}
       </div>
       <div className="settings-actions">
         <HelpLabel help={t("ui.env.resetDefaults")}>

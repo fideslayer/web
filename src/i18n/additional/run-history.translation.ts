@@ -11,12 +11,15 @@ export const RUN_HISTORY_TRANSLATIONS = {
     "ui.system.filterEnvironment": "Environment",
     "ui.system.filterReviewDecision": "Human review",
     "ui.system.noEnvironment": "No environment selected",
+    "ui.system.runHistoryCopyLink": "Copy link",
+    "ui.system.runHistoryLinkCopied": "Link copied to clipboard.",
+    "ui.system.runHistoryLinkCopyUnavailable":
+      "Copying isn't available in this browser. Copy the address bar URL instead.",
     "ui.system.runHistoryExport": "Download CSV",
     "ui.system.runHistoryLoading": "Loading Run history…",
     "ui.system.runHistoryInvalidDateRange":
       "The end date must be the same as or later than the start date.",
-    "ui.system.runHistoryLoadFailed":
-      "Run history could not be loaded. Try again.",
+    "ui.system.runHistoryLoadFailed": "Run history could not be loaded",
     "ui.system.runHistoryEmpty":
       "No Runs have been recorded for this System yet.",
     "ui.system.runHistoryAttentionOnly":
@@ -40,12 +43,15 @@ export const RUN_HISTORY_TRANSLATIONS = {
     "ui.system.filterEnvironment": "परिवेश",
     "ui.system.filterReviewDecision": "मानव समीक्षा",
     "ui.system.noEnvironment": "कोई परिवेश चयनित नहीं है",
+    "ui.system.runHistoryCopyLink": "लिंक कॉपी करें",
+    "ui.system.runHistoryLinkCopied": "लिंक क्लिपबोर्ड पर कॉपी हो गया।",
+    "ui.system.runHistoryLinkCopyUnavailable":
+      "इस ब्राउज़र में कॉपी करना उपलब्ध नहीं है। इसके बजाय एड्रेस बार URL कॉपी करें।",
     "ui.system.runHistoryExport": "CSV डाउनलोड करें",
     "ui.system.runHistoryLoading": "रन इतिहास लोड हो रहा है…",
     "ui.system.runHistoryInvalidDateRange":
       "समाप्ति तिथि आरंभ तिथि के समान या उसके बाद होनी चाहिए।",
-    "ui.system.runHistoryLoadFailed":
-      "रन इतिहास लोड नहीं हो सका। फिर से कोशिश करें।",
+    "ui.system.runHistoryLoadFailed": "रन इतिहास लोड नहीं हो सका",
     "ui.system.runHistoryEmpty":
       "इस सिस्टम के लिए अभी तक कोई रन रिकॉर्ड नहीं किया गया है।",
     "ui.system.runHistoryAttentionOnly":
@@ -70,12 +76,16 @@ export const RUN_HISTORY_TRANSLATIONS = {
     "ui.system.filterEnvironment": "Entorno",
     "ui.system.filterReviewDecision": "Revisión humana",
     "ui.system.noEnvironment": "No se ha seleccionado ningún entorno",
+    "ui.system.runHistoryCopyLink": "Copiar enlace",
+    "ui.system.runHistoryLinkCopied": "Enlace copiado al portapapeles.",
+    "ui.system.runHistoryLinkCopyUnavailable":
+      "Copiar no está disponible en este navegador. Copia la URL de la barra de direcciones en su lugar.",
     "ui.system.runHistoryExport": "Descargar CSV",
     "ui.system.runHistoryLoading": "Cargando el historial de ejecuciones…",
     "ui.system.runHistoryInvalidDateRange":
       "La fecha de finalización debe ser igual o posterior a la fecha de inicio.",
     "ui.system.runHistoryLoadFailed":
-      "No se pudo cargar el historial de ejecuciones. Inténtalo de nuevo.",
+      "No se pudo cargar el historial de ejecuciones",
     "ui.system.runHistoryEmpty":
       "Todavía no se han registrado ejecuciones para este sistema.",
     "ui.system.runHistoryAttentionOnly":
@@ -100,12 +110,15 @@ export const RUN_HISTORY_TRANSLATIONS = {
     "ui.system.filterEnvironment": "סביבה",
     "ui.system.filterReviewDecision": "סקירה אנושית",
     "ui.system.noEnvironment": "לא נבחרה סביבה",
+    "ui.system.runHistoryCopyLink": "העתקת קישור",
+    "ui.system.runHistoryLinkCopied": "הקישור הועתק ללוח.",
+    "ui.system.runHistoryLinkCopyUnavailable":
+      "העתקה אינה זמינה בדפדפן זה. יש להעתיק את כתובת ה-URL משורת הכתובת במקום זאת.",
     "ui.system.runHistoryExport": "הורדת CSV",
     "ui.system.runHistoryLoading": "היסטוריית ההרצות נטענת…",
     "ui.system.runHistoryInvalidDateRange":
       "תאריך הסיום חייב להיות זהה לתאריך ההתחלה או מאוחר ממנו.",
-    "ui.system.runHistoryLoadFailed":
-      "לא ניתן לטעון את היסטוריית ההרצות. נסו שוב.",
+    "ui.system.runHistoryLoadFailed": "לא ניתן היה לטעון את היסטוריית ההרצות",
     "ui.system.runHistoryEmpty": "עדיין לא תועדה אף הרצה עבור המערכת הזו.",
     "ui.system.runHistoryAttentionOnly":
       "מוצגות הרצות הדורשות תשומת לב: חסומות או שנכשלו.",

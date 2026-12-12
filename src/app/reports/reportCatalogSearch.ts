@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { WorkspaceReport } from "../../apiTypes";
+import type { SystemReport } from "../../apiTypes";
 
 const reportCatalogSearchSchema = z.object({
   query: z.string().max(200).optional(),
@@ -24,10 +24,7 @@ export function serializeReportCatalogSearch(query: string) {
   return searchParameters;
 }
 
-export function filterWorkspaceReports(
-  reports: WorkspaceReport[],
-  query: string,
-) {
+export function filterWorkspaceReports(reports: SystemReport[], query: string) {
   const normalizedQuery = query.trim().toLocaleLowerCase();
 
   if (!normalizedQuery) return reports;

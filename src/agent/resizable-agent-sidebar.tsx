@@ -1,15 +1,9 @@
-import { MobileAgentLauncher } from "../components/UserFacingAgent/MobileAgentLauncher";
+import { MobileAgentLayout } from "../components/UserFacingAgent/MobileAgentLauncher";
 import { lazy, Suspense, useSyncExternalStore, type ReactNode } from "react";
 import { AgentSidebarLayout } from "./agent-sidebar-layout";
-import { AgentRuntimeRecoveryPanel } from "./agent-runtime-recovery-panel";
-import { useAppDispatch, useAppSelector } from "../app/hooks";
+import { useAppSelector } from "../app/hooks";
 import { screenshotMode } from "../env";
-import { agentReconnectRequested } from "../features/agent/agent-slice";
-import {
-  selectAgentNeedsAttention,
-  selectAgentRuntimeAvailable,
-  selectAgentStatus,
-} from "../features/agent/agent-selectors";
+import { selectAgentRuntimeAvailable } from "../features/agent/agent-selectors";
 const LazyUserFacingAgent = lazy(async () => {
   const module = await import("../components/UserFacingAgent");
   return { default: module.UserFacingAgent };
@@ -29,28 +23,11 @@ export function ResizableAgentSidebar({
   hasPrimaryNavigation = false,
   onOpenAssistant,
 }: ResizableAgentSidebarProps) {
-  const dispatch = useAppDispatch();
   const agentRuntimeAvailable = useAppSelector(selectAgentRuntimeAvailable);
-  const tokenError = useAppSelector(selectAgentNeedsAttention);
-  const agentStatus = useAppSelector(selectAgentStatus);
   const isMobile = useIsMobileViewport();
 
-  const showAgent = agentRuntimeAvailable || screenshotMode;
-  const showRecoveryPanel = tokenError || agentStatus === "connecting";
-
-  if (!showAgent && !showRecoveryPanel) return <>{children}</>;
-  if (!showAgent) {
-    return (
-      <AgentRuntimeRecoveryPanel
-        isMobile={isMobile}
-        hasPrimaryNavigation={hasPrimaryNavigation}
-        onReconnect={() => dispatch(agentReconnectRequested())}
-        status={agentStatus}
-      >
-        {children}
-      </AgentRuntimeRecoveryPanel>
-    );
-  }
+  // Every agent surface hides until the runtime probe passes.
+  if (!agentRuntimeAvailable && !screenshotMode) return <>{children}</>;
 
   const handleLayoutChange = (layout: Record<string, number>) => {
     if ((layout["agent-sidebar"] ?? 0) >= MAX_WIDTH_PERCENTAGE) {
@@ -60,12 +37,7 @@ export function ResizableAgentSidebar({
 
   if (isMobile) {
     return (
-      <>
-        <aside className="agent-sidebar">
-          <MobileAgentLauncher onOpen={onOpenAssistant} />
-        </aside>
-        {children}
-      </>
+      <MobileAgentLayout onOpen={onOpenAssistant}>{children}</MobileAgentLayout>
     );
   }
 
@@ -90,11 +62,13 @@ export function ResizableAgentSidebar({
 function useIsMobileViewport() {
   return useSyncExternalStore(
     (notify) => {
-      const media = window.matchMedia("(max-width: 760px)");
+      const media = window.matchMedia(
+        "(max-width: 760px), (max-height: 30rem)",
+      );
       media.addEventListener("change", notify);
       return () => media.removeEventListener("change", notify);
     },
-    () => window.matchMedia("(max-width: 760px)").matches,
+    () => window.matchMedia("(max-width: 760px), (max-height: 30rem)").matches,
     () => false,
   );
 }
