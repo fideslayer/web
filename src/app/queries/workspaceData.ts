@@ -41,6 +41,25 @@ export function useRenameSystemMutation() {
   });
 }
 
+export function useSetPrGateEnforcementMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      systemId,
+      name,
+      enforcement,
+    }: {
+      systemId: string;
+      name: string;
+      enforcement: boolean;
+    }) => api.setPrGateEnforcement(systemId, name, enforcement),
+    onSuccess: (system) => {
+      queryClient.setQueryData(["system", system.id], system);
+      return queryClient.invalidateQueries({ queryKey: ["systems"] });
+    },
+  });
+}
+
 export function useDeleteSystemMutation() {
   const queryClient = useQueryClient();
   const { t } = useTranslation();

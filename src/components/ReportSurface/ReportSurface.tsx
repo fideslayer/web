@@ -115,6 +115,10 @@ export function ReportSurface({
         note={note}
         reviewedAt={evidence.run.reviewed_at ? timing.reviewed : null}
         reviewNote={evidence.run.review_note}
+        reviewer={{
+          name: evidence.reviewed_display_name ?? null,
+          via: evidence.reviewed_via ?? null,
+        }}
         setNote={setNote}
         onDecide={onDecide}
       />

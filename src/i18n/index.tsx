@@ -20,6 +20,7 @@ import {
   type TranslationKey,
 } from "./locales";
 import { persistLocale, readLocale } from "./locale-storage";
+import { reportLoadFailure } from "./locale-telemetry";
 
 export type { Locale, TranslationKey } from "./locales";
 export { translate } from "./locales";
@@ -50,6 +51,8 @@ export function I18nProvider({
   );
   const [pendingLocale, setPendingLocale] = useState<Locale | null>(null);
   const requestedLocale = useRef<Locale | null>(null);
+  // True while English stands in for a locale whose chunk failed. That choice is not saved.
+  const usingFallback = useRef(false);
 
   // Loads the initial locale when it was not cached. setLocale loads before it switches.
   useEffect(() => {
@@ -61,21 +64,14 @@ export function I18nProvider({
       },
       (error: unknown) => {
         if (cancelled) return;
-        if (locale === "en") {
-          reportLoadFailure(locale, error);
-          return;
-        }
-        // Falls back to English when the chunk for the stored locale fails.
-        void loadMessages("en").then(
-          (fallback) => {
-            if (cancelled) return;
-            setLocaleState("en");
-            setMessages(fallback);
-          },
-          (fallbackError: unknown) => {
-            if (!cancelled) reportLoadFailure("en", fallbackError);
-          },
-        );
+        reportLoadFailure(locale, error);
+        // Bundled English is the fallback, so the saved locale is kept for a later retry.
+        void loadMessages("en").then((fallback) => {
+          if (cancelled) return;
+          usingFallback.current = true;
+          setLocaleState("en");
+          setMessages(fallback);
+        });
       },
     );
     return () => {
@@ -90,6 +86,7 @@ export function I18nProvider({
     void loadMessages(nextLocale).then(
       (loaded) => {
         if (requestedLocale.current !== nextLocale) return;
+        usingFallback.current = false;
         setLocaleState(nextLocale);
         setMessages(loaded);
         setPendingLocale(null);
@@ -105,7 +102,7 @@ export function I18nProvider({
   useEffect(() => {
     if (!messages) return;
     setActiveLocale(locale);
-    persistLocale(locale);
+    if (!usingFallback.current) persistLocale(locale);
     document.documentElement.lang = locale;
     document.documentElement.dir = localeDirection(locale);
   }, [locale, messages]);
@@ -130,8 +127,4 @@ export function useTranslation() {
   if (!value)
     throw new Error("useTranslation must be used inside I18nProvider");
   return value;
-}
-
-function reportLoadFailure(locale: Locale, error: unknown) {
-  console.error(`Failed to load the ${locale} translations.`, error);
 }

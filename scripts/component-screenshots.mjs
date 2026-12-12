@@ -13,10 +13,12 @@ import { createServer } from "node:http";
 import { dirname, extname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
+import { availableParallelism } from "node:os";
 import { chromium } from "playwright";
 import pixelmatch from "pixelmatch";
 import { PNG } from "pngjs";
 import { withScreenshotCleanup } from "./screenshot-cleanup.mjs";
+import { isBlankCapture, mustHaveContent } from "./screenshot-content.mjs";
 import { runInPinnedBrowser } from "./pinned-browser.mjs";
 import {
   assertPluginStories,
@@ -33,6 +35,25 @@ const repoRoot = resolve(webRoot, "../..");
 const staticRoot = join(webRoot, "storybook-static");
 
 const checkMode = process.argv.includes("--check");
+// Stories run in a small pool: each worker has its own browser context in the same browser.
+const captureWorkers = Math.max(
+  1,
+  Math.min(4, Math.floor(availableParallelism() / 3)),
+);
+async function runPool(items, size, task) {
+  let next = 0;
+  await Promise.all(
+    Array.from({ length: Math.min(size, items.length) }, async () => {
+      while (next < items.length) {
+        const item = items[next];
+        next += 1;
+        await task(item);
+      }
+    }),
+  );
+}
+// --validate builds Storybook once, captures, then checks every story has a screenshot.
+const validateMode = process.argv.includes("--validate");
 const maxUnchangedScreenshotPixels = 50;
 
 const contentTypes = new Map([
@@ -49,6 +70,7 @@ function run(command, args, options = {}) {
   console.log(`== ${command} ${args.join(" ")} ==`);
   const result = spawnSync(command, args, {
     cwd: options.cwd ?? webRoot,
+    env: options.env ?? process.env,
     stdio: "inherit",
     shell: false,
   });
@@ -109,17 +131,17 @@ function startStaticServer() {
 async function launchChromium() {
   const launchOptions = {
     args: ["--disable-gpu", "--force-color-profile=srgb"],
-    timeout: 30_000,
+    // Launch can exceed 30 s on a host under load; a longer wait keeps the run from failing.
+    timeout: 120_000,
   };
   try {
     return await chromium.launch(launchOptions);
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    if (message.includes("Executable doesn't exist")) {
-      run("pnpm", ["exec", "playwright", "install", "chromium"]);
-      return chromium.launch(launchOptions);
-    }
-    return chromium.launch({ ...launchOptions, channel: "chrome" });
+    // The pinned image ships the bundled Chromium; no system Chrome channel is used.
+    if (!message.includes("Executable doesn't exist")) throw error;
+    run("pnpm", ["exec", "playwright", "install", "chromium"]);
+    return chromium.launch(launchOptions);
   }
 }
 
@@ -214,9 +236,34 @@ function validateExistingScreenshots(stories) {
   console.log(`validated ${expectedPaths.length} component screenshots`);
 }
 
+// Waits until the page shows content: a lazy component can still be on its spinner.
+async function waitForContent(page, storyId) {
+  const deadline = Date.now() + 60_000;
+  while (Date.now() < deadline) {
+    const capture = await page.screenshot({
+      animations: "disabled",
+      caret: "hide",
+    });
+    if (!isBlankCapture(capture)) return;
+    await page.waitForTimeout(500);
+  }
+  throw new Error(`Story ${storyId} stayed blank: its content never rendered`);
+}
+
 async function main() {
   // Storybook 10.5 emits the static story index for screenshot inventory in test builds.
-  run("pnpm", ["exec", "storybook", "build", "--test"]);
+  // A narrowed capture builds only the stories its diff touches (see .storybook/main.ts).
+  const narrowed = process.env.SCREENSHOT_STORYBOOK_NARROW === "1";
+  // A killed run can leave the previous build output behind, and Storybook then fails with EEXIST.
+  rmSync(staticRoot, { recursive: true, force: true });
+  run("pnpm", ["exec", "storybook", "build", "--test"], {
+    env: {
+      ...process.env,
+      STORYBOOK_STORY_FILES: narrowed
+        ? (process.env.SCREENSHOT_STORY_IMPORT_PATHS ?? "")
+        : "",
+    },
+  });
 
   const indexPath = join(staticRoot, "index.json");
   const storybookIndex = JSON.parse(readFileSync(indexPath, "utf8"));
@@ -230,13 +277,26 @@ async function main() {
     );
   }
   validateUniqueScreenshotPaths(stories);
-  assertPluginStories(
-    webRoot,
-    readdirSync(join(webRoot, dashboardPluginsRoot), { withFileTypes: true })
-      .filter((entry) => entry.isDirectory())
-      .map((entry) => entry.name),
-    stories,
-  );
+  // A narrowed index holds only the touched stories, so the plugin coverage check runs on full builds only.
+  if (process.env.SCREENSHOT_STORYBOOK_NARROW !== "1")
+    assertPluginStories(
+      webRoot,
+      readdirSync(join(webRoot, dashboardPluginsRoot), { withFileTypes: true })
+        .filter((entry) => entry.isDirectory())
+        .map((entry) => entry.name),
+      stories,
+    );
+
+  // The pre-push hook sets this to the stories its diff touches. Unset captures every story.
+  const selectedImportPaths =
+    process.env.SCREENSHOT_STORY_IMPORT_PATHS === undefined
+      ? null
+      : new Set(
+          process.env.SCREENSHOT_STORY_IMPORT_PATHS.split(",").filter(Boolean),
+        );
+  const storiesToCapture = selectedImportPaths
+    ? stories.filter((story) => selectedImportPaths.has(story.importPath))
+    : stories;
 
   if (checkMode) {
     validateExistingScreenshots(stories);
@@ -250,7 +310,7 @@ async function main() {
   await withScreenshotCleanup(async () => {
     browser = await launchChromium();
 
-    for (const story of stories) {
+    await runPool(storiesToCapture, captureWorkers, async (story) => {
       const screenshotPath = expectedScreenshotPath(story);
       mkdirSync(dirname(screenshotPath), { recursive: true });
       const context = await browser.newContext({
@@ -260,6 +320,18 @@ async function main() {
         reducedMotion: "reduce",
         timezoneId: "UTC",
         viewport: { width: 1000, height: 700 },
+      });
+      // Storybook announces each finished render on its channel. The hook records it before the page loads.
+      await context.addInitScript(() => {
+        window.__storyRendered = false;
+        const attach = setInterval(() => {
+          const channel = window.__STORYBOOK_ADDONS_CHANNEL__;
+          if (!channel) return;
+          clearInterval(attach);
+          channel.on("storyRendered", () => {
+            window.__storyRendered = true;
+          });
+        }, 10);
       });
       await withScreenshotCleanup(async () => {
         const page = await context.newPage();
@@ -275,7 +347,18 @@ async function main() {
           content:
             "*, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important; }",
         });
+        // The render is done when Storybook says so, or when it reports an error.
+        await page.waitForFunction(
+          () =>
+            window.__storyRendered === true ||
+            document.querySelector(".sb-errordisplay") !== null,
+          undefined,
+          { timeout: 60_000 },
+        );
+        // storyRendered can fire while a lazy component still shows its Suspense fallback.
+        await page.waitForLoadState("networkidle", { timeout: 60_000 });
         await page.waitForTimeout(1_500);
+        if (mustHaveContent(story)) await waitForContent(page, story.id);
         const storyError = page.locator(".sb-errordisplay");
         if (await storyError.isVisible()) {
           throw new Error(
@@ -285,7 +368,7 @@ async function main() {
         await writeStableScreenshot(page, screenshotPath);
         assertPng(screenshotPath);
       }, [() => context.close()]);
-    }
+    });
   }, [
     async () => {
       if (browser) await browser.close();
@@ -297,7 +380,9 @@ async function main() {
     () => rmSync(staticRoot, { recursive: true, force: true }),
   ]);
 
-  console.log(`generated ${stories.length} component screenshots`);
+  console.log(`generated ${storiesToCapture.length} component screenshots`);
+  // A narrowed build holds only the touched stories; unchanged stories keep their committed PNGs.
+  if (validateMode) validateExistingScreenshots(storiesToCapture);
 }
 
 main().catch((error) => {
