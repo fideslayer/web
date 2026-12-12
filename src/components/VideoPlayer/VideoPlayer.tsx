@@ -9,10 +9,14 @@ function formatTime(seconds: number) {
 // Swiss "Video player" molecule (Figma 53:462): poster with a play mark, chapter ticks, progress.
 export function VideoPlayer({
   chapters,
+  pauseLabel = "Pause",
+  playLabel = "Play",
   src,
   title,
 }: {
   chapters: string[];
+  pauseLabel?: string;
+  playLabel?: string;
   src: string;
   title: string;
 }) {
@@ -42,6 +46,7 @@ export function VideoPlayer({
         src={src}
       />
       <button
+        aria-label={`${playing ? pauseLabel : playLabel} ${title}`}
         aria-pressed={playing}
         className="video-player-control"
         onClick={togglePlayback}

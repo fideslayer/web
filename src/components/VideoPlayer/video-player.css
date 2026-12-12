@@ -29,8 +29,9 @@
   position: absolute;
   text-align: start;
 }
+/* The frame is ink in both themes, so the ring must be the paper color. */
 .video-player-control:focus-visible {
-  outline: var(--fl-stroke-width-focus) solid var(--fl-color-focus-ring);
+  outline: var(--fl-stroke-width-focus) solid var(--fl-color-paper);
   outline-offset: calc(var(--fl-stroke-width-focus) * -1);
 }
 /* Mask from public/, so the play mark takes the paper token in both themes. */
