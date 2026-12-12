@@ -91,12 +91,13 @@ export function SystemFlowsPage() {
 
       {!flowsQuery.isPending && !flowsQuery.isError ? (
         <FlowCatalogSearchControls
+          filteredCount={filteredFlows.length}
           hasFlows={flows.length > 0}
-          hasMatches={filteredFlows.length > 0}
           onQueryChange={(nextQuery) =>
             replaceSearchParameters(serializeFlowCatalogSearch(nextQuery))
           }
           query={query}
+          totalCount={flows.length}
         />
       ) : null}
       {!flowsQuery.isPending && !flowsQuery.isError && filteredFlows.length > 0
