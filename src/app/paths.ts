@@ -1,7 +1,10 @@
+import { SYSTEM_PATHS, SYSTEM_ROUTE_PATTERNS } from "./system-paths";
+
 const ROUTE_PATTERNS = {
   home: "",
   newSystem: ":workspaceName/systems/new",
   systemCreationDone: ":workspaceName/systems/new/done",
+  ...SYSTEM_ROUTE_PATTERNS,
   newSystemFlow: "workspaces/:workspaceId/systems/:systemId/flow/new",
   newWorkspaceFlow: "workspace/:workspaceName/systems/:systemId/flow/new",
   newSystemFlowWithReport: "workspaces/:workspaceId/systems/:systemId/flow/new",
@@ -76,6 +79,7 @@ export const APP_PATHS = {
     `/${encodeURIComponent(workspaceName)}/systems/new/done?systemId=${encodeURIComponent(systemId)}${
       alreadyExisted ? "&alreadyExisted=true" : ""
     }`,
+  ...SYSTEM_PATHS,
   newSystemFlow: (workspaceId: string, systemId: string) =>
     `/workspaces/${encodeURIComponent(workspaceId)}/systems/${encodeURIComponent(systemId)}/flow/new`,
   newWorkspaceFlow: (workspaceName: string, systemId: string) =>
