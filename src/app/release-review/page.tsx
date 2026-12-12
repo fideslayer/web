@@ -10,11 +10,8 @@ export function ReleaseReviewPage() {
   const flowsQuery = useFlowsQuery();
   const runsQuery = useRunsQuery();
   const validationsQuery = useValidationsQuery();
-  const resourceState = releaseReviewResourceState([
-    flowsQuery,
-    runsQuery,
-    validationsQuery,
-  ]);
+  const queries = [flowsQuery, runsQuery, validationsQuery];
+  const resourceState = releaseReviewResourceState(queries);
 
   if (resourceState === "loading") {
     return (
@@ -37,21 +34,13 @@ export function ReleaseReviewPage() {
         >
           <Stack align="flex-start" gap="xs">
             <Button
-              loading={
-                flowsQuery.isFetching ||
-                runsQuery.isFetching ||
-                validationsQuery.isFetching
-              }
+              loading={queries.some((query) => query.isFetching)}
               onClick={() => {
-                void Promise.all([
-                  flowsQuery.refetch(),
-                  runsQuery.refetch(),
-                  validationsQuery.refetch(),
-                ]);
+                void Promise.all(queries.map((query) => query.refetch()));
               }}
               variant="light"
             >
-              {t("ui.releaseReview.retry")}
+              {t("ui.workspaceReports.retry")}
             </Button>
           </Stack>
         </Alert>
