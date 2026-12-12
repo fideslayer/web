@@ -1,10 +1,6 @@
 import { Anchor, Stack } from "@mantine/core";
-import {
-  Link,
-  useNavigate,
-  useParams,
-  useSearchParams,
-} from "react-router-dom";
+import Link from "next/link";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { RunDetail } from "../../../components/RunDetail";
 import { useTranslation } from "../../../i18n";
 import { APP_PATHS } from "../../paths";
@@ -18,9 +14,10 @@ import { unavailableRunDetailNavigationResources } from "./run-detail-navigation
 import { RunDetailNavigationRecovery } from "./RunDetailNavigationRecovery";
 
 export function RunDetailPage() {
-  const navigate = useNavigate();
-  const { runId, systemId, workspaceId, workspaceName } = useParams();
-  const [searchParameters] = useSearchParams();
+  const router = useRouter();
+  const { runId, systemId, workspaceId, workspaceName } =
+    useParams<Record<string, string>>() ?? {};
+  const searchParameters = new URLSearchParams(useSearchParams()?.toString());
   const { t } = useTranslation();
   const flowsQuery = useFlowsQuery();
   const runsQuery = useRunsQuery();
@@ -51,7 +48,7 @@ export function RunDetailPage() {
     <>
       <Stack gap="xs">
         {systemId ? (
-          <Anchor component={Link} to={returnPath} w="fit-content">
+          <Anchor component={Link} href={returnPath} w="fit-content">
             {returnsToHistory
               ? t("ui.system.runHistory")
               : t("ui.system.backToRuns")}
@@ -82,7 +79,7 @@ export function RunDetailPage() {
         flow={flow}
         runId={runId}
         onChanged={refreshRun}
-        onDeleted={() => navigate(returnPath)}
+        onDeleted={() => router.push(returnPath)}
       />
     </>
   );

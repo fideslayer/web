@@ -26,7 +26,7 @@ test("systems derive their persisted environment data from TanStack Query", () =
   );
   assert.match(
     newFlow,
-    /useParams\(\)/,
+    /useParams<Record<string, string>>\(\)/,
     "scoped Flow creation should read its System from the URL",
   );
   assert.doesNotMatch(
@@ -78,9 +78,6 @@ test("System rename persists the System record without rewriting environments", 
   assert.match(state, /renameSystem\.mutate/);
   assert.doesNotMatch(actions, /renameSystem/);
   assert.match(card, /onBlur=\{\(\) => onSystemRename\(group\.systemId/);
-  assert.match(environmentPage, /workspaceIdForRoute\(/);
-  assert.match(
-    environmentPage,
-    /APP_PATHS\.newSystemFlow\(workspaceId, systemId\)/,
-  );
+  assert.match(environmentPage, /managementOnly/);
+  assert.doesNotMatch(environmentPage, /newSystemFlowPath/);
 });

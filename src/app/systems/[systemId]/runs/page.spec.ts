@@ -44,7 +44,7 @@ describe("SystemRunsPage resource states", () => {
       "<SystemRunFlowCreationAction newFlowPath={newFlowPath} />",
     );
     expect(flowCreationAction).toContain("ui.system.flowsWorkspaceRequired");
-    expect(flowCreationAction).toContain("component={Link} to={newFlowPath}");
+    expect(flowCreationAction).toContain("component={Link} href={newFlowPath}");
   });
 
   it("guides an empty System Run dashboard to Flow creation in its workspace", async () => {
@@ -55,10 +55,15 @@ describe("SystemRunsPage resource states", () => {
     );
 
     expect(page).toContain("workspaceIdForRoute");
-    expect(page).toContain(
-      "APP_PATHS.newSystemFlow(workspaceId, decodedSystemId)",
-    );
+    expect(page).toContain("newSystemFlowPath(");
     expect(page).toContain("emptyAction=");
     expect(flowCreationAction).toContain('t("ui.flow.new")');
+  });
+
+  it("keeps an explicit UUID Workspace route when creating the first Flow", async () => {
+    const page = await readFile(new URL("page.tsx", import.meta.url), "utf8");
+
+    expect(page).toContain("routeWorkspaceId ??");
+    expect(page).toContain("workspaceIdForRoute({");
   });
 });

@@ -1,5 +1,11 @@
 import { Anchor, Stack, Text, Title } from "@mantine/core";
-import { Link, useParams, useSearchParams } from "react-router-dom";
+import Link from "next/link";
+import {
+  useParams,
+  useSearchParams,
+  usePathname,
+  useRouter,
+} from "next/navigation";
 import { useMemo } from "react";
 import { useTranslation } from "../../../../../i18n";
 import { useFlowsQuery, useRunsQuery } from "../../../../queries/flowsAndRuns";
@@ -25,9 +31,19 @@ export function SystemRunHistoryPage() {
     systemId = "",
     workspaceId: routeWorkspaceId,
     workspaceName,
-  } = useParams();
+  } = useParams<Record<string, string>>() ?? {};
   const returnTo = useRunHistoryReturnTo();
-  const [searchParameters, setSearchParameters] = useSearchParams();
+  const searchParameters = new URLSearchParams(useSearchParams()?.toString());
+  const queryPathname = usePathname();
+  const queryRouter = useRouter();
+  const replaceSearchParameters = (
+    parameters: URLSearchParams | Record<string, string>,
+  ) => {
+    const query = new URLSearchParams(parameters).toString();
+    queryRouter.replace(`${queryPathname}${query ? `?${query}` : ""}`, {
+      scroll: false,
+    });
+  };
   const decodedSystemId = decodeURIComponent(systemId);
   const { t } = useTranslation();
 
@@ -81,7 +97,7 @@ export function SystemRunHistoryPage() {
           {t("ui.system.runHistory")}
         </Title>
         <Text className="muted">{t("ui.system.runHistoryDescription")}</Text>
-        <Anchor component={Link} to={runsPath} w="fit-content">
+        <Anchor component={Link} href={runsPath} w="fit-content">
           {t("ui.system.backToRuns")}
         </Anchor>
       </Stack>
@@ -107,17 +123,15 @@ export function SystemRunHistoryPage() {
           filters={filters}
           flows={flows}
           newFlowPath={newFlowPath}
-          onClearFilters={() => setSearchParameters({}, { replace: true })}
+          onClearFilters={() => replaceSearchParameters({})}
           onFiltersChange={(update) =>
-            setSearchParameters(
+            replaceSearchParameters(
               serializeSystemRunHistoryFilters({ ...update(filters), page: 1 }),
-              { replace: true },
             )
           }
           onPageChange={(nextPage) =>
-            setSearchParameters(
+            replaceSearchParameters(
               serializeSystemRunHistoryFilters({ ...filters, page: nextPage }),
-              { replace: true },
             )
           }
           page={page}

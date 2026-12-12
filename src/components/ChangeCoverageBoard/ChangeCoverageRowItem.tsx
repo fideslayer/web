@@ -7,7 +7,7 @@ import {
   Stack,
   Text,
 } from "@mantine/core";
-import { Link } from "react-router-dom";
+import Link from "next/link"; // screenshot-policy: nonvisual-navigation-rewire — native Next navigation; rendered content unchanged.
 
 import { APP_PATHS } from "../../app/paths";
 import { useTranslation } from "../../i18n";
@@ -35,7 +35,7 @@ export function ChangeCoverageRowItem({
         <SimpleGrid cols={{ base: 1, md: 3 }} spacing="md" verticalSpacing="sm">
           <Stack gap={4}>
             <Badge
-              c="var(--text)"
+              c="var(--fl-color-text-default)"
               color={coverageStateColor(row.state)}
               size="sm"
               variant="light"
@@ -47,11 +47,11 @@ export function ChangeCoverageRowItem({
               component={Link}
               fw={600}
               // screenshot-policy: nonvisual-navigation-rewire
-              to={flowPath?.(row.flow.id) ?? APP_PATHS.flow(row.flow.id)}
+              href={flowPath?.(row.flow.id) ?? APP_PATHS.flow(row.flow.id)}
             >
               {row.flow.name}
             </Text>
-            <Text c="var(--text)" size="sm">
+            <Text c="var(--fl-color-text-default)" size="sm">
               {t(row.reason.key, row.reason.variables)}
             </Text>
           </Stack>
@@ -83,7 +83,7 @@ export function ChangeCoverageRowItem({
 function CoverageDetail({ label, value }: { label: string; value: string }) {
   return (
     <Group align="flex-start" gap="xs" wrap="nowrap">
-      <Text component="dt" c="var(--text)" size="sm" w={96}>
+      <Text component="dt" c="var(--fl-color-text-default)" size="sm" w={96}>
         {label}
       </Text>
       <Text component="dd" m={0} size="sm" style={{ overflowWrap: "anywhere" }}>

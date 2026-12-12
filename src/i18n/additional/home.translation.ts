@@ -2,6 +2,7 @@
 
 export const HOME_TRANSLATIONS = {
   en: {
+    "app.layout.dynamicDashboard": "Dynamic dashboard",
     "ui.home.selectedSystem": "Selected System",
     "ui.home.selectedSystemDescription":
       "System owns Flows and Environments. Runs below are only the runs for this selected System.",
@@ -16,6 +17,7 @@ export const HOME_TRANSLATIONS = {
     "ui.home.retry": "Try again",
   },
   hi: {
+    "app.layout.dynamicDashboard": "डायनेमिक डैशबोर्ड",
     "ui.home.selectedSystem": "चयनित सिस्टम",
     "ui.home.selectedSystemDescription":
       "सिस्टम प्रवाह और वातावरण का स्वामी है। नीचे दिए गए रन केवल इस चयनित सिस्टम के लिए रन हैं।",
@@ -30,6 +32,7 @@ export const HOME_TRANSLATIONS = {
     "ui.home.retry": "फिर कोशिश करें",
   },
   es: {
+    "app.layout.dynamicDashboard": "Panel dinámico",
     "ui.home.selectedSystem": "Sistema seleccionado",
     "ui.home.selectedSystemDescription":
       "El sistema contiene los flujos y entornos. Las ejecuciones mostradas pertenecen solo a este sistema.",
@@ -45,6 +48,7 @@ export const HOME_TRANSLATIONS = {
     "ui.home.retry": "Intentar de nuevo",
   },
   he: {
+    "app.layout.dynamicDashboard": "לוח בקרה דינמי",
     "ui.home.selectedSystem": "מערכת נבחרת",
     "ui.home.selectedSystemDescription":
       "המערכת מכילה את הזרימות והסביבות. ההרצות המוצגות שייכות רק למערכת שנבחרה.",

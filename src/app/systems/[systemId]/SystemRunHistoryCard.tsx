@@ -1,5 +1,5 @@
 import { Button, Group, Loader, Stack, Text } from "@mantine/core";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { APP_PATHS } from "../../paths";
 import { useTranslation } from "../../../i18n";
 import { useFlowsQuery, useRunsQuery } from "../../queries/flowsAndRuns";
@@ -72,7 +72,7 @@ export function SystemRunHistoryCard({
       <Link
         className="use-in-run-link"
         // screenshot-policy: nonvisual-navigation-rewire (preserve UUID workspace scope)
-        to={historyPath}
+        href={historyPath}
       >
         {t("ui.system.runHistory")}
       </Link>

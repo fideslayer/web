@@ -15,3 +15,10 @@ export const Preview: Story = {
       "flowchart LR\n  start[Start] --> review[Review] --> complete[Complete]",
   },
 };
+
+export const TopDownSource: Story = {
+  args: {
+    source:
+      "flowchart TD\n  checkout[Open checkout] --> payment[Submit payment] --> confirmation[Order confirmed]",
+  },
+};

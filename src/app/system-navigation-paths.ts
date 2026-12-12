@@ -3,8 +3,22 @@ import { APP_PATHS } from "./paths";
 export function systemNavigationPaths(
   activeSystemId: string | null,
   workspaceName: string | null,
+  workspaceId?: string,
 ) {
   if (!activeSystemId) return null;
+
+  if (workspaceId) {
+    const base = `/workspaces/${encodeURIComponent(workspaceId)}/systems/${encodeURIComponent(activeSystemId)}`;
+    return {
+      overviewPath: base,
+      settingsPath: `${base}/settings`,
+      environmentsPath: `${base}/environments`,
+      flowsPath: `${base}/flows`,
+      reportsPath: `${base}/reports`,
+      runsPath: `${base}/runs`,
+      historyPath: `${base}/runs/history`,
+    };
+  }
 
   if (workspaceName) {
     return {

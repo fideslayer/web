@@ -2,7 +2,8 @@ import { Alert, Button, Group, Select, Text, TextInput } from "@mantine/core";
 import { Badge, Paper, Stack, Title } from "@mantine/core";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { workspaceUrlSegment } from "../../../../auth/workspace-url";
 import { useWorkspaceContext } from "../../../../auth/workspace-context";
 import { useTranslation } from "../../../../i18n";
@@ -20,7 +21,7 @@ export function NewSystemPage() {
     workspaces,
   } = useWorkspaceContext();
   const { t } = useTranslation();
-  const navigate = useNavigate();
+  const router = useRouter();
   const [draft, setDraft] = useState({ systemName: "" });
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -36,7 +37,7 @@ export function NewSystemPage() {
       );
       if (!selectedWorkspace)
         throw new Error("Selected Workspace is unavailable");
-      void navigate(
+      void router.push(
         APP_PATHS.systemCreationDone(
           workspaceUrlSegment(selectedWorkspace.name),
           result.systemId,
@@ -56,8 +57,8 @@ export function NewSystemPage() {
       <Stack className="new-system-page__intro" gap="xs">
         <Group gap="xs">
           <Badge
-            bg="var(--control-bg)"
-            c="var(--text)"
+            bg="var(--fl-color-bg-inset)"
+            c="var(--fl-color-text-default)"
             leftSection={<Sparkles aria-hidden="true" size={12} />}
             variant="light"
           >
@@ -122,7 +123,7 @@ export function NewSystemPage() {
               </Alert>
             ) : null}
             <Group className="new-system-page__actions" justify="space-between">
-              <Button component={Link} to={APP_PATHS.home} variant="subtle">
+              <Button component={Link} href={APP_PATHS.home} variant="subtle">
                 {t("wf.settings.cancel")}
               </Button>
               <Button

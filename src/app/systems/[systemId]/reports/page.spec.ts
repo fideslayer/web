@@ -32,7 +32,7 @@ describe("System Report catalog creation", () => {
       "latestReportVersion(versionsQuery.data ?? [])",
     );
     expect(page).toContain("const flowsQuery = useFlowsQuery()");
-    expect(page).toContain("`${location.pathname}${location.search}`");
+    expect(page).toContain("`${pathname}${search}`");
     expect(action).toContain("systemReportCreationPath(");
     expect(action).toContain(
       "APP_PATHS.workspaceSystemNewReport(workspaceName, systemId)",

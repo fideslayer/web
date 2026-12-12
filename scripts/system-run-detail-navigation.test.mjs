@@ -19,7 +19,7 @@ test("System-scoped Run details preserve a safe return destination", () => {
   );
   assert.match(
     page,
-    /<Anchor component=\{Link\} to=\{returnPath\}/,
+    /<Anchor component=\{Link\} href=\{returnPath\}/,
     "System Run details should expose a client-side return link",
   );
   assert.match(
@@ -29,12 +29,12 @@ test("System-scoped Run details preserve a safe return destination", () => {
   );
   assert.match(
     page,
-    /navigate\(returnPath\)/,
+    /router\.push\(returnPath\)/,
     "deleting a scoped Run should preserve its validated return destination",
   );
 
   const screenshots = readFileSync(
-    `${root}scripts/route-screenshots.mjs`,
+    `${root}scripts/route-screenshot-manifest.mjs`,
     "utf8",
   );
   assert.match(

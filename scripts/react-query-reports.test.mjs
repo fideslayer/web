@@ -6,7 +6,7 @@ import { resolve } from "node:path";
 const source = (path) =>
   readFileSync(resolve(import.meta.dirname, "..", "src", path), "utf8");
 
-test("workspace reports use a scoped TanStack Query cache and mutation hooks", () => {
+test("System Reports use a shared TanStack Query cache and owning-System mutation hooks", () => {
   const hooks = source("app/queries/workspaceReports.ts");
 
   assert.match(
@@ -16,18 +16,23 @@ test("workspace reports use a scoped TanStack Query cache and mutation hooks", (
   );
   assert.match(
     hooks,
-    /workspaceReports:/,
-    "report keys should be scoped to the workspace",
+    /reports: \["reports"\]/,
+    "report query keys should match the canonical Registry report cache key",
   );
   assert.match(
     hooks,
-    /api\.listWorkspaceReports/,
-    "report query should use the API client",
+    /api\.getReport/,
+    "report detail query should use the canonical API client method",
   );
   assert.match(
     hooks,
-    /useCreateWorkspaceReportMutation/,
-    "report creation should be a mutation hook",
+    /useCreateWorkspaceReportMutation\(systemId: string\)/,
+    "report creation should require an explicit owning systemId",
+  );
+  assert.match(
+    hooks,
+    /api\.createReport\(\{ \.\.\.report, system_id: systemId \}\)/,
+    "report creation should attach the caller's chosen owning System, not a fabricated one",
   );
   assert.match(
     hooks,
@@ -43,6 +48,11 @@ test("workspace reports use a scoped TanStack Query cache and mutation hooks", (
     hooks,
     /invalidateQueries/,
     "report mutations should invalidate the report cache",
+  );
+  assert.doesNotMatch(
+    hooks,
+    /api\.listWorkspaceReports|api\.createWorkspaceReport|api\.updateWorkspaceReport|api\.deleteWorkspaceReport/,
+    "hooks must not call the retired workspace-scoped report endpoints",
   );
 });
 

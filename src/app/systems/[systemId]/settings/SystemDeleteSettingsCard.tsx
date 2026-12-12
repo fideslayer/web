@@ -1,3 +1,4 @@
+import { useRouter } from "next/navigation";
 import {
   Alert,
   Button,
@@ -25,6 +26,7 @@ export function SystemDeleteSettingsCard({
   system,
   workspaceName,
 }: SystemDeleteSettingsCardProperties) {
+  const router = useRouter();
   const { t } = useTranslation();
   const dispatch = useAppDispatch();
   const deleteSystem = useDeleteSystemMutation();
@@ -47,7 +49,7 @@ export function SystemDeleteSettingsCard({
       await deleteSystem.mutateAsync(system.id);
       dispatch(selectSystem(null));
       closeConfirmation();
-      window.location.replace(
+      router.replace(
         workspaceName
           ? `/${encodeURIComponent(workspaceName)}`
           : APP_PATHS.home,

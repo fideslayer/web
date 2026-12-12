@@ -1,7 +1,8 @@
-import { useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { RunSetupPage } from "../../../components/RunSetupPage";
 import { useFlowsQuery, useReportsQuery } from "../../queries/flowsAndRuns";
 import { useTranslation } from "../../../i18n";
+import { systemFlowReturnPath } from "../../flow-navigation";
 
 import { runCreationHandoffPath } from "./run-creation-handoff";
 import { runSetupSelectionFromSearchParameters } from "./runSetupSelection";
@@ -10,6 +11,7 @@ import {
   unavailableRunSetupResources,
 } from "./run-setup-resource-state";
 import { RunSetupResourceState } from "./RunSetupResourceState";
+import { FlowCatalogReturnLink } from "./FlowCatalogReturnLink";
 
 export function NewRunPage() {
   const flowsQuery = useFlowsQuery();
@@ -25,9 +27,14 @@ export function NewRunPage() {
     reports: reportsQuery,
   });
   const { t } = useTranslation();
-  const navigate = useNavigate();
-  const { systemId: routeSystemId, workspaceName } = useParams();
-  const [searchParameters] = useSearchParams();
+  const router = useRouter();
+  const { systemId: routeSystemId, workspaceName } =
+    useParams<Record<string, string>>() ?? {};
+  const searchParameters = new URLSearchParams(useSearchParams()?.toString());
+  const flowCatalogReturnPath = systemFlowReturnPath(
+    searchParameters.get("returnTo"),
+    "",
+  );
   const selection = runSetupSelectionFromSearchParameters(
     searchParameters,
     flows,
@@ -41,6 +48,9 @@ export function NewRunPage() {
         <p className="eyebrow">{t("ui.newRun.eyebrow")}</p>
         <h2>{t("ui.newRun.title")}</h2>
         <p className="muted">{t("ui.newRun.description")}</p>
+        {flowCatalogReturnPath ? (
+          <FlowCatalogReturnLink href={flowCatalogReturnPath} />
+        ) : null}
       </div>
       {resourceState !== "ready" ? (
         <RunSetupResourceState
@@ -65,7 +75,7 @@ export function NewRunPage() {
           initialFlowIds={selection.flowIds}
           initialReportIds={selection.reportIds}
           onStarted={(runs) => {
-            void navigate(
+            void router.push(
               runCreationHandoffPath(runs, {
                 systemId: selection.systemId,
                 workspaceName,

@@ -300,7 +300,7 @@ const evidence = {
 
 const server = spawn(
   "pnpm",
-  ["dev", "--host", "127.0.0.1", "--port", String(port)],
+  ["dev", "--hostname", "127.0.0.1", "--port", String(port)],
   {
     cwd: appRoot,
     detached: true,
@@ -761,8 +761,8 @@ async function assertWorkspaceReportStates(
   try {
     await reportList.waitFor({ state: "visible", timeout: 3_000 });
     await page.getByRole("button", { name: "Delete" }).click();
-    await page.getByRole("alert").waitFor({ state: "visible", timeout: 1_000 });
-    await removeFloatingElementsOutsideLayout(page);
+    const confirmation = page.getByRole("dialog", { name: "Delete" });
+    await confirmation.waitFor({ state: "visible", timeout: 1_000 });
     const metrics = await collectMobileOverflowMetrics(page);
     console.log(JSON.stringify({ workspaceReports: { viewport, metrics } }));
     if (
@@ -771,7 +771,8 @@ async function assertWorkspaceReportStates(
       metrics.overflowing.length
     )
       failures.push({ workspaceReports: { viewport, metrics } });
-    await page.getByRole("button", { name: "Cancel" }).click();
+    await confirmation.getByRole("button", { name: "Cancel" }).click();
+    await confirmation.waitFor({ state: "hidden", timeout: 1_000 });
   } catch {
     failures.push({
       workspaceReports: {
@@ -831,7 +832,7 @@ function killServerGroup(signal) {
 }
 
 async function waitForServer() {
-  const deadline = Date.now() + 30_000;
+  const deadline = Date.now() + 60_000;
   while (Date.now() < deadline) {
     try {
       const response = await fetch(baseUrl);
@@ -839,5 +840,5 @@ async function waitForServer() {
     } catch {}
     await new Promise((resolve) => setTimeout(resolve, 250));
   }
-  throw new Error(`Vite server did not start. Logs:\n${logs.join("")}`);
+  throw new Error(`Next dev server did not start. Logs:\n${logs.join("")}`);
 }

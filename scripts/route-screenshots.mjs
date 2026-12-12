@@ -1,476 +1,121 @@
 #!/usr/bin/env node
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  writeFileSync,
+  cpSync,
+} from "node:fs";
 import { createServer } from "node:http";
-import { spawn } from "node:child_process";
-import { dirname, join, resolve } from "node:path";
+import { spawn, spawnSync } from "node:child_process";
+import { availableParallelism } from "node:os";
+import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import pixelmatch from "pixelmatch";
 import { PNG } from "pngjs";
 import AxeBuilder from "@axe-core/playwright";
+import {
+  outputPathFor,
+  routes,
+  uniqueRoutePaths,
+  viewportSizes,
+  viewportSuffix,
+} from "./route-screenshot-manifest.mjs";
+import { startMockServer } from "./next-navigation-fixtures.mjs";
+import { fetchFixtureRoute } from "./route-fixture-fetch.mjs";
+
+import { verifyDynamicDashboard } from "./dynamic-dashboard-screenshot.mjs";
+import { waitForFlowDiagram } from "./flow-diagram-screenshot.mjs";
+import { runInPinnedBrowser } from "./pinned-browser.mjs";
+import {
+  timeoutMessage,
+  timeoutSeconds,
+} from "./route-screenshots-timeout.mjs";
+
+runInPinnedBrowser(import.meta.url);
 
 const scriptPath = fileURLToPath(import.meta.url);
 const webRoot = resolve(dirname(scriptPath), "..");
 const runA11y = process.argv.includes("--a11y");
+const skipBuild = process.argv.includes("--skip-build");
+const captureAfterAudit = process.argv.includes("--capture");
 const maxUnchangedScreenshotPixels = 50;
+const runSeconds = timeoutSeconds(process.env);
+const runDeadline = Date.now() + runSeconds * 1000;
+// Routes being visited now, named in the timeout message.
+const activeRoutes = new Set();
+
+// The pre-push hook sets this to the outputs its diff touches. Unset runs every route.
+const selectedRouteOutputs =
+  process.env.SCREENSHOT_ROUTE_OUTPUTS === undefined
+    ? null
+    : new Set(process.env.SCREENSHOT_ROUTE_OUTPUTS.split(",").filter(Boolean));
+// Routes are split across this many pages; each page gets its own context.
+const routeWorkers = Math.max(
+  1,
+  Math.min(3, Math.floor(availableParallelism() / 4)),
+);
+const selectedRoutes = selectedRouteOutputs
+  ? routes.filter((route) => selectedRouteOutputs.has(route.output))
+  : routes;
 
 // `src/theme.ts` defaults to the dark theme and only switches to light when the
 // user asks for it, so the dark theme is what most users actually see. Screenshot
 // baselines stay on the single light theme; the accessibility audit covers both.
 const auditedColorSchemes = runA11y ? ["dark", "light"] : ["light"];
 
-const routes = [
-  {
-    path: "/oauth/mcp/authorize?client_id=storybook-client&redirect_uri=http%3A%2F%2Flocalhost%3A6274%2Foauth%2Fcallback&response_type=code&scope=openid%20fideslayer%3Aread%20fideslayer%3Awrite&state=storybook-state&code_challenge=storybook-challenge&code_challenge_method=S256",
-    output: "src/auth/screenshots/mcp-permission-page.png",
-  },
-  { path: "/", output: "src/app/screenshots/home.png" },
-  {
-    path: "/development",
-    output: "src/app/[workspaceName]/screenshots/home.png",
-  },
-
-  {
-    path: "/workspaces/development/systems/demo-system/flow/new",
-    output:
-      "src/app/workspaces/[workspaceId]/systems/[systemId]/flow/new/screenshots/default.png",
-  },
-  {
-    path: "/development/systems/new",
-    output: "src/app/[workspaceName]/systems/new/screenshots/default.png",
-  },
-  {
-    path: "/development/systems/new/done?systemId=demo-system",
-    output: "src/app/[workspaceName]/systems/new/done/screenshots/default.png",
-  },
-  {
-    path: "/development/systems/new/done?systemId=demo-system&alreadyExisted=true",
-    output:
-      "src/app/[workspaceName]/systems/new/done/screenshots/already-exists.png",
-  },
-  {
-    path: "/development/flows/flow-demo?returnTo=%2Fworkspace%2Fdevelopment%2Fsystems%2Fdemo-system%2Fflows%3Fquery%3Dcheckout",
-    output: "src/app/flows/[flowId]/screenshots/workspace-scoped.png",
-  },
-  {
-    path: "/systems/demo-system",
-    output: "src/app/systems/[systemId]/screenshots/default.png",
-  },
-  {
-    path: "/systems/demo-system",
-    output: "src/app/systems/[systemId]/screenshots/run-status-summary.png",
-    scrollToHeading: "Runs",
-  },
-  {
-    path: "/development/reports",
-    output: "src/app/reports/screenshots/workspace-scoped.png",
-  },
-  {
-    path: "/development/reports/report-checkout?returnTo=%2Fworkspace%2Fdevelopment%2Fsystems%2Fdemo-system%2Freports%3Fquery%3Dcheckout",
-    output: "src/app/reports/[reportId]/screenshots/system-return.png",
-  },
-  {
-    path: "/runs/run-demo",
-    output: "src/app/runs/[runId]/screenshots/default.png",
-  },
-  {
-    path: "/workspace/development/systems/demo-system/runs/run-demo",
-    output: "src/app/runs/[runId]/screenshots/system-scoped.png",
-  },
-  { path: "/settings", output: "src/app/settings/screenshots/default.png" },
-  {
-    path: "/user-settings",
-    output: "src/app/user-settings/screenshots/default.png",
-  },
-  {
-    path: "/user-settings/token-access",
-    output: "src/app/user-settings/token-access/screenshots/default.png",
-  },
-  {
-    path: "/auth0%7Cowner/workspace/new",
-    output: "src/app/[userId]/workspace/new/screenshots/default.png",
-  },
-  {
-    path: "/systems/demo-system/environments",
-    output: "src/app/environments/screenshots/default.png",
-  },
-  {
-    path: "/systems/demo-system/settings",
-    output: "src/app/systems/[systemId]/settings/screenshots/default.png",
-  },
-  {
-    path: "/systems/demo-system/flows",
-    output: "src/app/systems/[systemId]/flows/screenshots/default.png",
-  },
-  {
-    path: "/systems/empty-system/flows",
-    output: "src/app/systems/[systemId]/flows/screenshots/empty.png",
-  },
-  {
-    path: "/systems/demo-system/reports",
-    output: "src/app/systems/[systemId]/reports/screenshots/default.png",
-  },
-  {
-    path: "/systems/demo-system/runs",
-    output: "src/app/systems/[systemId]/runs/screenshots/default.png",
-  },
-  {
-    path: "/systems/empty-system/runs",
-    output: "src/app/systems/[systemId]/runs/screenshots/empty.png",
-  },
-  {
-    path: "/systems/demo-system/runs/history",
-    output: "src/app/systems/[systemId]/runs/history/screenshots/default.png",
-  },
-  {
-    path: "/systems/demo-system/runs/history?attention=1",
-    output: "src/app/systems/[systemId]/runs/history/screenshots/attention.png",
-  },
-  {
-    path: "/workspace/development/systems/empty-system/runs/history",
-    output: "src/app/systems/[systemId]/runs/history/screenshots/empty.png",
-  },
-  {
-    path: "/release-review",
-    output: "src/app/release-review/screenshots/default.png",
-  },
-  { path: "/assistant", output: "src/app/assistant/screenshots/default.png" },
-];
-
-const fixtures = {
-  flows: [
-    {
-      id: "flow-demo",
-      system_id: "demo-system",
-      report_ids: ["report-demo"],
-      name: "Checkout smoke flow",
-      instructions: "Verify the checkout experience is ready for release.",
-      site_url: "https://example.test",
-      goal: "Verify the checkout experience is ready for release.",
-      auth_hint: "Use the demo account.",
-      success_hint: "The confirmation page is visible.",
-      environments: {
-        staging: {
-          initial_prompt:
-            "Open the checkout page and complete a test purchase.",
-          site_url: "https://staging.example.test",
-          system_name: "demo-system",
-        },
-      },
-      created_at: "2026-01-01T10:00:00Z",
-    },
-  ],
-  runs: [
-    {
-      id: "run-demo",
-      flow_id: "flow-demo",
-      status: "done",
-      confidence: 0.92,
-      agent_result: 0.92,
-      agent_summary: "Checkout completed successfully.",
-      report: "The checkout flow passed and the confirmation page was visible.",
-      report_answers: null,
-      blocked_bucket: null,
-      review_decision: "pass",
-      review_note: "Ready for release.",
-      created_at: "2026-01-01T10:05:00Z",
-      finished_at: "2026-01-01T10:06:00Z",
-      reviewed_at: "2026-01-01T10:07:00Z",
-      archived_at: null,
-      environment_key: "staging",
-    },
-    ...Array.from({ length: 10 }, (_, index) => ({
-      id: `run-history-${index + 1}`,
-      flow_id: "flow-demo",
-      status: index === 8 ? "failed" : index === 9 ? "running" : "done",
-      confidence: 0.92,
-      agent_result: 0.92,
-      agent_summary: "Checkout completed successfully.",
-      report: "The checkout flow passed and the confirmation page was visible.",
-      report_answers: null,
-      blocked_bucket: null,
-      review_decision: "pass",
-      review_note: "Ready for release.",
-      created_at: `2026-01-${String(index + 2).padStart(2, "0")}T10:05:00Z`,
-      finished_at: `2026-01-${String(index + 2).padStart(2, "0")}T10:06:00Z`,
-      reviewed_at: `2026-01-${String(index + 2).padStart(2, "0")}T10:07:00Z`,
-      archived_at: null,
-      environment_key: "staging",
-    })),
-  ],
-  validations: [
-    {
-      id: "validation-demo",
-      change_context: { summary: "Checkout release candidate" },
-      environment_key: "staging",
-      flow_ids: ["flow-demo"],
-      run_ids: ["run-demo"],
-      status: "ready",
-      synthesis: {
-        summary: "The release candidate is ready.",
-        run_report_count: 1,
-        flow_count: 1,
-        conclusions: ["Checkout passed."],
-        blockers: [],
-        gaps: [],
-        open_questions: [],
-      },
-      created_at: "2026-01-01T10:05:00Z",
-      updated_at: "2026-01-01T10:07:00Z",
-    },
-  ],
-  workspaceReports: [
-    {
-      id: "report-checkout",
-      workspace_id: "development",
-      name: "Checkout validation",
-      description: "Collect evidence for the payment confirmation journey.",
-      template: { checkout: { question: "Did checkout complete?" } },
-      created_at: "2026-01-01T10:00:00Z",
-      updated_at: "2026-01-01T10:00:00Z",
-    },
-    {
-      id: "report-accessibility",
-      workspace_id: "development",
-      name: "Accessibility review",
-      description: "Review keyboard and screen-reader evidence.",
-      template: {
-        accessibility: { question: "Are critical flows accessible?" },
-      },
-      created_at: "2026-01-01T10:00:00Z",
-      updated_at: "2026-01-01T10:00:00Z",
-    },
-  ],
-  reportVersions: [
-    {
-      created_at: "2026-01-04T10:00:00Z",
-      data: {},
-      entity_id: "report-demo",
-      entity_type: "report",
-      id: "report-demo-version-3",
-      version: 3,
-    },
-    {
-      created_at: "2026-01-03T10:00:00Z",
-      data: {},
-      entity_id: "report-checkout",
-      entity_type: "report",
-      id: "report-checkout-version-2",
-      version: 2,
-    },
-    {
-      created_at: "2026-01-02T10:00:00Z",
-      data: {},
-      entity_id: "report-checkout",
-      entity_type: "report",
-      id: "report-checkout-version-1",
-      version: 1,
-    },
-  ],
-  reports: [
-    {
-      id: "report-demo",
-      system_id: "demo-system",
-      name: "Checkout release report",
-      description: "Summarize checkout validation evidence.",
-      template: { checkout: { question: "Did checkout complete?" } },
-      created_at: "2026-01-01T10:00:00Z",
-      updated_at: "2026-01-01T10:00:00Z",
-    },
-  ],
-  workspaces: [{ id: "development", name: "Development" }],
-  workspaceMemberships: [
-    { user_id: "auth0|owner", role: "owner" },
-    { user_id: "auth0|member", role: "member" },
-  ],
-  systems: [
-    {
-      id: "demo-system",
-      name: "Demo Storefront",
-      workspace_id: "development",
-    },
-  ],
-  environmentSettings: {
-    environments: {
-      staging: {
-        prompt: "Open the checkout page and complete a test purchase.",
-        system_id: "demo-system",
-      },
-    },
-  },
-  tokenAttributeProfile: {
-    requested_capabilities: ["read"],
-    effective_capabilities: ["read"],
-    can_request_write: true,
-    updated_at: "2026-01-01T10:00:00Z",
-  },
+const screenshotEnv = {
+  VITE_DEV_AUTH_BYPASS: "true",
+  VITE_SCREENSHOT_MODE: "true",
+  VITE_AUTH0_DOMAIN: "screenshots.example.test",
+  VITE_AUTH0_CLIENT_ID: "screenshots-client",
+  VITE_AUTH0_AUDIENCE: "screenshots-audience",
 };
 
-async function startMockServer() {
-  const server = createServer((request, response) => {
-    const url = new URL(request.url ?? "/", "http://127.0.0.1");
-    const path = url.pathname.replace("/api/v1", "");
-    let body = {};
-    if (
-      url.pathname.endsWith("/info") &&
-      url.pathname.includes("/api/copilotkit")
-    )
-      body = {
-        agents: {
-          default: { description: "Screenshot agent", capabilities: {} },
-        },
-        version: "screenshots",
-        mode: "sse",
-      };
-    else if (path === "/flows") body = fixtures.flows;
-    else if (path === "/reports") body = fixtures.reports;
-    else if (path === "/runs") body = fixtures.runs;
-    else if (path === "/workspaces") body = fixtures.workspaces;
-    else if (path.match(/^\/workspaces\/[^/]+\/memberships$/))
-      body = fixtures.workspaceMemberships;
-    else if (path.match(/^\/reports\/[^/]+\/versions$/))
-      body = fixtures.reportVersions.filter(
-        (version) => version.entity_id === path.split("/")[2],
-      );
-    else if (path.match(/^\/workspaces\/[^/]+\/reports\/[^/]+$/))
-      body =
-        fixtures.workspaceReports.find(
-          (report) => report.id === path.split("/").at(-1),
-        ) ?? {};
-    else if (path.match(/^\/workspaces\/[^/]+\/reports$/))
-      body = fixtures.workspaceReports;
-    else if (path === "/validations") body = fixtures.validations;
-    else if (path === "/systems") body = fixtures.systems;
-    else if (path === "/settings/environments")
-      body = fixtures.environmentSettings;
-    else if (path === "/token-attribute-profile")
-      body = fixtures.tokenAttributeProfile;
-    else if (path.match(/^\/systems\/[^/]+\/members$/)) body = [];
-    else if (path === "/runs/run-demo/evidence") body = evidenceFixture();
-    else if (url.pathname.startsWith("/api/copilotkit"))
-      body = { threadId: "screenshots" };
-    response.writeHead(200, { "content-type": "application/json" });
-    response.end(JSON.stringify(body));
-  });
-  await new Promise((resolveListen, rejectListen) => {
-    server.once("error", rejectListen);
-    server.listen(0, "127.0.0.1", () => {
-      server.removeListener("error", rejectListen);
-      resolveListen();
-    });
-  });
-  const address = server.address();
-  if (address === null || typeof address === "string")
-    throw new Error("Mock server did not expose a port");
-  return { server, port: address.port };
-}
-
-function evidenceFixture() {
-  return {
-    run: fixtures.runs[0],
-    logs: [],
-    artifacts: [],
-    artifact_summary: [],
-    artifact_manifest: [],
-    artifact_status: "ready",
-    run_timeline: [],
-    run_progress: [],
-    trace: {
-      trace_status: "unavailable",
-      trace_status_reason: null,
-      remote_trace_export_status: "unavailable",
-      remote_trace_export_status_reason: null,
-      trace_correlation_status: "degraded",
-      trace_correlation_status_reason: null,
-      trace_id: null,
-      traceparent: null,
-      harness_job_id: null,
-    },
-    comparison: {
-      verdict: "unchanged",
-      current_run_id: "run-demo",
-      baseline_run_id: null,
-      comparison_key: {
-        flow_id: "flow-demo",
-        flow_version: "current",
-        environment_key: "staging",
-      },
-      baseline_selection: {
-        strategy: "none",
-        selected_completed_at: null,
-        reason: null,
-      },
-      baseline_run: null,
-      current_run: {
-        run_id: "run-demo",
-        status: "done",
-        agent_result: 0.92,
-        environment_key: "staging",
-        completed_at: "2026-01-01T10:06:00Z",
-      },
-      meaningful_changes: [],
-      evidence_links: [],
-      recommended_action: "no_action",
-      comparison_status: "complete",
-      reason: null,
-    },
-    parallelism: {
-      agent_policy: {
-        requested_agent_count: 1,
-        effective_agent_count: 1,
-        roles: [],
-        parallelism_status: "single_agent",
-        degraded_reason: null,
-      },
-      agent_outcomes: [],
-      merge_notes: [],
-      parallelism_status: "single_agent",
-    },
-    parent_review: {
-      verdict: "pass",
-      recommended_action: "no_action",
-      summary: "Ready for release.",
-      agent_outcomes: [],
-      merge_notes: [],
-    },
-    adapter_status: {
-      adapter_status: "not_applicable",
-      namespace: null,
-      job_name: null,
-      job_status: "not_applicable",
-      pod_status_summary: null,
-      artifact_status: "not_applicable",
-      last_transition_at: null,
-      reason: null,
-      message: null,
-      diagnostic_refs: [],
-    },
-    langsmith: null,
-    manager: { current: null, last_result: null },
+function startNext(port, apiPort, runtimePort) {
+  // Next's rewrites() destinations are resolved from process.env when the
+  // config is evaluated at build time, not at server start. The mock origins
+  // must be present during the build itself or the standalone server bakes in
+  // (and proxies to) the next.config.mjs fallback hosts instead of the mocks.
+  // page.route interception below is the actual safety net for --skip-build,
+  // where a prior build's baked-in ports can no longer match this run's mocks.
+  const buildEnv = {
+    ...process.env,
+    ...screenshotEnv,
+    AGENT_RUNTIME_ORIGIN: `http://127.0.0.1:${runtimePort}`,
+    API_ORIGIN: `http://127.0.0.1:${apiPort}`,
   };
-}
-
-function startVite(vitePort, apiPort, runtimePort) {
-  const child = spawn(
-    "pnpm",
-    ["exec", "vite", "--host", "127.0.0.1", "--port", String(vitePort)],
-    {
-      cwd: webRoot,
-      detached: process.platform !== "win32",
-      env: {
-        ...process.env,
-        VITE_DEV_AUTH_BYPASS: "true",
-        VITE_SCREENSHOT_MODE: "true",
-        VITE_AUTH0_DOMAIN: "screenshots.example.test",
-        VITE_AUTH0_CLIENT_ID: "screenshots-client",
-        VITE_AUTH0_AUDIENCE: "screenshots-audience",
-        VITE_AGENT_RUNTIME_ORIGIN: `http://127.0.0.1:${runtimePort}`,
-        VITE_API_ORIGIN: `http://127.0.0.1:${apiPort}`,
-      },
-      stdio: "inherit",
-    },
+  const build = skipBuild
+    ? { status: 0 }
+    : spawnSync("pnpm", ["build:next"], {
+        cwd: webRoot,
+        env: buildEnv,
+        stdio: "inherit",
+        // spawnSync blocks the event loop, so the watchdog in main cannot fire during the build.
+        timeout: Math.max(1, runDeadline - Date.now()),
+        killSignal: "SIGKILL",
+      });
+  if (build.error?.code === "ETIMEDOUT")
+    throw new Error(timeoutMessage(runSeconds, activeRoutes));
+  if (build.status !== 0) throw new Error("Next production build must succeed");
+  cpSync(
+    join(webRoot, ".next/static"),
+    join(webRoot, ".next/standalone/.next/static"),
+    { recursive: true },
   );
-  return child;
+  cpSync(join(webRoot, "public"), join(webRoot, ".next/standalone/public"), {
+    recursive: true,
+  });
+  return spawn("node", [join(webRoot, ".next/standalone/server.js")], {
+    detached: process.platform !== "win32",
+    stdio: "inherit",
+    env: {
+      ...buildEnv,
+      PORT: String(port),
+      HOSTNAME: "127.0.0.1",
+    },
+  });
 }
 
 async function getFreePort() {
@@ -486,17 +131,19 @@ async function getFreePort() {
   return address.port;
 }
 
-async function waitForServer(baseUrl) {
-  for (let attempt = 0; attempt < 60; attempt += 1) {
+async function waitForServer(baseUrl, server) {
+  for (let attempt = 0; attempt < 120; attempt += 1) {
     try {
       const response = await fetch(baseUrl);
       if (response.ok) return;
     } catch {
-      // Vite is still starting.
+      // Next is still starting.
     }
+    if (server.exitCode !== null)
+      throw new Error("Next server exited during startup");
     await new Promise((resolveWait) => setTimeout(resolveWait, 500));
   }
-  throw new Error("Vite did not become ready on port 5173");
+  throw new Error("Next did not become ready");
 }
 
 async function stopProcess(child) {
@@ -571,17 +218,44 @@ async function waitForVisualStability(page, outputPath, options) {
 async function main() {
   const api = await startMockServer();
   const runtime = await startMockServer();
-  const vitePort = await getFreePort();
-  const baseUrl = `http://127.0.0.1:${vitePort}`;
-  const server = startVite(vitePort, api.port, runtime.port);
+  const port = await getFreePort();
+  const baseUrl = `http://127.0.0.1:${port}`;
+  let server;
   let browser;
+  const cleanup = async () => {
+    try {
+      await browser?.close();
+    } catch {
+      /* cleanup must continue after browser teardown errors */
+    }
+    await stopProcess(server);
+    await closeServer(api.server);
+    await closeServer(runtime.server);
+  };
+  // A hang inside the browser or server never rejects, so a timer ends the run.
+  const watchdog = setTimeout(
+    async () => {
+      console.error(timeoutMessage(runSeconds, activeRoutes));
+      await Promise.race([
+        cleanup(),
+        new Promise((resolveWait) => setTimeout(resolveWait, 10_000)),
+      ]);
+      process.exit(1);
+    },
+    Math.max(1, runDeadline - Date.now()),
+  );
   try {
-    await waitForServer(baseUrl);
+    // Inside the try so a build failure or timeout still closes the mock servers.
+    server = startNext(port, api.port, runtime.port);
+    await waitForServer(baseUrl, server);
     browser = await chromium.launch({
       args: ["--disable-gpu", "--force-color-profile=srgb"],
-      timeout: 30_000,
+      // A host under load can take longer than 30 s to start Chromium.
+      timeout: 120_000,
     });
-    for (const colorScheme of auditedColorSchemes) {
+    // Themes use isolated contexts, so the a11y audit checks them concurrently.
+    // The audit and the capture share this server. The parameter shadows runA11y per pass.
+    const visitRoutes = async (colorScheme, runA11y, routeList) => {
       const context = await browser.newContext({
         colorScheme,
         deviceScaleFactor: 1,
@@ -591,6 +265,19 @@ async function main() {
         viewport: { width: 1440, height: 1000 },
       });
       const page = await context.newPage();
+      // The standalone build's rewrites() destinations are fixed at build time
+      // (see startNext). This interception is the actual routing guarantee at
+      // runtime, including for --skip-build reruns against a stale build.
+      await page.route("**/api/**", async (route) => {
+        const url = new URL(route.request().url());
+        const targetPort = url.pathname.startsWith("/api/copilotkit")
+          ? runtime.port
+          : api.port;
+        const response = await fetchFixtureRoute(route, targetPort);
+        await route.fulfill({ response });
+      });
+      const browserErrors = [];
+      page.on("pageerror", (error) => browserErrors.push(error.message));
       await page.clock.setFixedTime(new Date("2026-01-01T10:00:00.000Z"));
       await page.addInitScript(() => {
         localStorage.setItem(
@@ -609,13 +296,17 @@ async function main() {
           }),
         );
       });
-      // The Vite proxy forwards to the deterministic local mock servers above.
-
-      for (const route of routes) {
-        const outputPath = join(webRoot, route.output);
+      for (const route of routeList) {
+        browserErrors.length = 0;
+        const routeLabel = `${route.path} (${colorScheme}${runA11y ? ", audit" : ", capture"})`;
+        activeRoutes.add(routeLabel);
+        const outputPath = join(webRoot, outputPathFor(route));
         if (!runA11y) {
+          await page.setViewportSize(viewportSizes[viewportSuffix(route)]);
           mkdirSync(dirname(outputPath), { recursive: true });
-          console.log(`capturing ${route.path} -> ${route.output}`);
+          console.log(
+            `capturing ${route.path} -> ${relative(webRoot, outputPath)}`,
+          );
         }
         await page.goto(`${baseUrl}${route.path}`, {
           waitUntil: "networkidle",
@@ -630,16 +321,116 @@ async function main() {
           content: "cpk-web-inspector { display: none !important; }",
         });
         // Let initial React effects and their mocked API reads settle before capture.
-        await page.waitForTimeout(1_500);
-        const bodyText = await page.locator("body").innerText();
-        if (
-          bodyText.includes("Failed to fetch") ||
-          bodyText.includes("Cannot read properties")
-        ) {
-          throw new Error(
-            `route ${route.path} rendered an error: ${bodyText.slice(0, 300)}`,
+        if (route.flowDiagram) {
+          await waitForFlowDiagram(page, route.flowDiagram);
+        } else {
+          // Route pages have no render event: wait for the network to go idle, then settle.
+          await page.waitForLoadState("networkidle", { timeout: 60_000 });
+          // Client-rendered pages fetch after the first network idle: wait for text, then settle.
+          await page.waitForFunction(
+            () => document.body.innerText.trim().length > 0,
+            undefined,
+            { timeout: 60_000 },
+          );
+          await page.waitForTimeout(500);
+        }
+        if (new URL(route.path, baseUrl).pathname.endsWith("/flow/new")) {
+          await page
+            .getByRole("button", { name: "Create flow", exact: true })
+            .waitFor();
+        }
+        if (new URL(route.path, baseUrl).pathname.endsWith("/environments")) {
+          const management = page.locator(".environment-management-only");
+          await management.waitFor();
+          await management
+            .getByRole("textbox", { name: "Environment name", exact: true })
+            .first()
+            .waitFor();
+          const unrelatedContent = page.locator(
+            ".system-run-model, .environment-summary-grid, .environment-run-impact, .system-card",
+          );
+          if (await unrelatedContent.count()) {
+            throw new Error(
+              `route ${route.path} contains non-management content`,
+            );
+          }
+          await management
+            .getByRole("button", { name: "Add environment", exact: true })
+            .waitFor();
+          await page.locator(".environment-save-bar").waitFor();
+        }
+        if (route.path.startsWith("/dynamic-dashboard")) {
+          await verifyDynamicDashboard(
+            page,
+            route.path.includes("dashboardFixture=clock"),
           );
         }
+        if (route.spatialExpanded) {
+          await page
+            .locator(".spg-stage")
+            .getByRole("button", { name: "Expand ↗", exact: true })
+            .click();
+        }
+        if (route.spatialPinned) {
+          await page.locator(".spg-stage-lock").click();
+        }
+        const brokenImages = await page
+          .locator("img")
+          .evaluateAll((images) =>
+            images
+              .filter((image) => !image.complete || image.naturalWidth === 0)
+              .map((image) => image.getAttribute("src")),
+          );
+        if (brokenImages.length)
+          throw new Error(
+            `Broken images on ${route.path}: ${brokenImages.join(", ")}`,
+          );
+        // Under the hook's own build load the body can read blank for a moment: give it time to refill.
+        const bodyRefilled = await page
+          .waitForFunction(
+            () => document.body.innerText.trim().length > 0,
+            undefined,
+            { timeout: 10_000 },
+          )
+          .then(
+            () => true,
+            () => false,
+          );
+        const bodyText = bodyRefilled
+          ? await page.locator("body").innerText()
+          : "body stayed empty";
+        if (
+          browserErrors.length > 0 ||
+          !bodyRefilled ||
+          bodyText.trim().length === 0 ||
+          bodyText.includes("Failed to fetch") ||
+          bodyText.includes("Cannot read properties") ||
+          /unexpected application error|404 not found/i.test(bodyText)
+        ) {
+          throw new Error(
+            `route ${route.path} rendered an error: ${browserErrors.join("; ")} ${bodyText.slice(0, 300)}`,
+          );
+        }
+        if (
+          new URL(route.path, baseUrl).pathname.endsWith("/flows/flow-demo")
+        ) {
+          await page
+            .getByRole("heading", { name: "Checkout smoke flow", exact: true })
+            .waitFor();
+        }
+        if (route.path.startsWith("/workspace/development/systems/")) {
+          const expected = new URL(route.path, baseUrl);
+          const actual = new URL(page.url());
+          if (
+            actual.pathname !== expected.pathname ||
+            actual.search !== expected.search
+          ) {
+            throw new Error(`route ${route.path} redirected to ${page.url()}`);
+          }
+        }
+        console.log(
+          `verified ${route.path}: ${JSON.stringify(await page.getByRole("heading").allTextContents())}`,
+        );
         if (runA11y) {
           const accessibilityResults = await new AxeBuilder({ page })
             .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
@@ -714,30 +505,69 @@ async function main() {
               .getByRole("heading", { name: route.scrollToHeading })
               .scrollIntoViewIfNeeded();
           }
-          await waitForVisualStability(page, outputPath, { fullPage: true });
+          if (route.spatialGrid) {
+            await page
+              .locator(".dynamic-dashboard-grid")
+              .evaluate((element) => {
+                element.scrollIntoView({ block: "start" });
+              });
+          }
+          // A mobile dashboard is a panned viewport, not a full-document image.
+          // Chromium full-page capture changes its horizontal scroll offset.
+          const mobileDashboard =
+            route.path.startsWith("/dynamic-dashboard") &&
+            viewportSuffix(route) === "mobile";
+          await waitForVisualStability(page, outputPath, {
+            fullPage: !mobileDashboard,
+          });
+          if (mobileDashboard)
+            await verifyDynamicDashboard(
+              page,
+              route.path.includes("dashboardFixture=clock"),
+            );
           const header = readFileSync(outputPath)
             .subarray(0, 8)
             .toString("hex");
           if (header !== "89504e470d0a1a0a")
             throw new Error(`${route.output} is not a PNG`);
         }
+        activeRoutes.delete(routeLabel);
       }
       await context.close();
+    };
+    // Each shard is a page of its own; shards run concurrently in one browser and one server.
+    const shardsOf = (list) =>
+      Array.from({ length: routeWorkers }, (_, shard) =>
+        list.filter((_, index) => index % routeWorkers === shard),
+      ).filter((shard) => shard.length > 0);
+    if (runA11y) {
+      const audited = selectedRoutes.filter(
+        (route, index) =>
+          selectedRoutes.findIndex((other) => other.path === route.path) ===
+          index,
+      );
+      await Promise.all(
+        auditedColorSchemes.flatMap((scheme) =>
+          shardsOf(audited).map((shard) => visitRoutes(scheme, true, shard)),
+        ),
+      );
+    }
+    // --capture adds the screenshot pass to the audit, in the same run and server.
+    if (!runA11y || captureAfterAudit) {
+      await Promise.all(
+        shardsOf(selectedRoutes).map((shard) =>
+          visitRoutes("light", false, shard),
+        ),
+      );
     }
   } finally {
-    try {
-      await browser?.close();
-    } catch {
-      /* cleanup must continue after browser teardown errors */
-    }
-    await stopProcess(server);
-    await closeServer(api.server);
-    await closeServer(runtime.server);
+    clearTimeout(watchdog);
+    await cleanup();
   }
   console.log(
     runA11y
-      ? `validated ${routes.length} routes with axe in the ${auditedColorSchemes.join(" and ")} themes`
-      : `generated ${routes.length} route screenshots`,
+      ? `validated ${uniqueRoutePaths.length} routes with axe in the ${auditedColorSchemes.join(" and ")} themes`
+      : `generated ${selectedRoutes.length} route screenshots`,
   );
 }
 

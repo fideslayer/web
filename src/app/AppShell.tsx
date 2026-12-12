@@ -1,13 +1,10 @@
 import { useCallback, type ReactNode } from "react";
-import { Link, useLocation, useMatch } from "react-router-dom";
-import placeholderIconUrl from "../assets/logos/fideslayer-placeholder.svg";
+import Link from "next/link";
+import { usePathname, useParams, useRouter } from "next/navigation";
 import { ResizableAgentSidebar } from "../agent/resizable-agent-sidebar";
 import { useWorkspaceContext } from "../auth/workspace-context";
 import { workspaceUrlSegment } from "../auth/workspace-url";
-import {
-  selectAgentNeedsAttention,
-  selectAgentRuntimeAvailable,
-} from "../features/agent/agent-selectors";
+import { selectAgentRuntimeAvailable } from "../features/agent/agent-selectors";
 import { selectSystem } from "../features/system-navigation/system-navigation-slice";
 import { useTranslation } from "../i18n";
 import { NavbarBreadcrumbs } from "./NavbarBreadcrumbs";
@@ -16,8 +13,13 @@ import { useAppDispatch, useAppSelector } from "./hooks";
 import { APP_PATHS } from "./paths";
 import { useAppState } from "./state";
 import { SystemNavigation } from "./SystemNavigation";
+
+// fideslayer/assets is the single source of truth for brand media.
+const brandIconUrl = new URL(
+  "../../assets/logos/fideslayer-placeholder.svg",
+  import.meta.url,
+).href;
 import { systemNavigationPaths } from "./system-navigation-paths";
-import { workspaceSystemRouteMatch } from "./system-route-match";
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { decideWorkspaceImport, exportWorkspace, planWorkspaceImport } =
@@ -36,40 +38,40 @@ export function AppShell({ children }: { children: ReactNode }) {
     setSelectedWorkspaceId,
     workspaces,
   } = useWorkspaceContext();
-  const location = useLocation();
-  const systemPathMatch = useMatch("/systems/:systemId");
-  const systemNestedMatch = useMatch("/systems/:systemId/*");
-  const workspaceSystemMatch = workspaceSystemRouteMatch(location.pathname);
-  const scopedFlowMatch = useMatch(
-    "/workspaces/:workspaceId/systems/:systemId/flow/new",
-  );
-  const isNewSystemPage = Boolean(useMatch("/:workspaceName/systems/new"));
-  const activeSystemId = isNewSystemPage
-    ? null
-    : (workspaceSystemMatch?.params.systemId ??
-      scopedFlowMatch?.params.systemId ??
-      systemNestedMatch?.params.systemId ??
-      systemPathMatch?.params.systemId ??
-      selectedSystemId);
+  const pathname = usePathname() ?? "/";
+  const params = useParams<Record<string, string>>() ?? {};
+  const router = useRouter();
+  const isNewSystemPage =
+    pathname.endsWith("/systems/new") || pathname.endsWith("/systems/new/done");
+  const isDynamicDashboard = pathname === APP_PATHS.dynamicDashboard;
+  const activeSystemId =
+    isNewSystemPage || isDynamicDashboard
+      ? null
+      : (params.systemId ?? selectedSystemId);
   const selectedWorkspace = workspaces.find(
     ({ id }) => id === selectedWorkspaceId,
   );
   const workspaceName =
-    workspaceSystemMatch?.params.workspaceName ??
-    (selectedWorkspace ? workspaceUrlSegment(selectedWorkspace.name) : null);
-  const isAssistantPage = Boolean(useMatch(APP_PATHS.assistant));
+    params.workspaceName ??
+    (!params.systemId && selectedWorkspace
+      ? workspaceUrlSegment(selectedWorkspace.name)
+      : null);
+  const routeOwnsAgent = pathname === APP_PATHS.assistant || isDynamicDashboard;
   const agentRuntimeAvailable = useAppSelector(selectAgentRuntimeAvailable);
-  const tokenError = useAppSelector(selectAgentNeedsAttention);
-  const isFullWidthLayout =
-    isAssistantPage || (!agentRuntimeAvailable && !tokenError);
+  const isFullWidthLayout = routeOwnsAgent || !agentRuntimeAvailable;
   const { t } = useTranslation();
-  const systemNavigation = systemNavigationPaths(activeSystemId, workspaceName);
+  const systemNavigation = systemNavigationPaths(
+    activeSystemId,
+    workspaceName,
+    params.workspaceId,
+  );
 
   return (
     <div className={`layout ${isFullWidthLayout ? "layout--full-width" : ""}`}>
+      <link rel="icon" type="image/svg+xml" href={brandIconUrl} />
       <nav className="top-navbar">
         <Link
-          to={APP_PATHS.home}
+          href={APP_PATHS.home}
           className="brand-link"
           onClick={() => {
             setSelectedSystemId(null);
@@ -77,7 +79,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         >
           <span className="brand-lockup">
             <img
-              src={placeholderIconUrl}
+              src={brandIconUrl}
               alt=""
               className="brand-icon"
               aria-hidden="true"
@@ -87,7 +89,13 @@ export function AppShell({ children }: { children: ReactNode }) {
             <span className="brand-name">FidesLayer</span>
           </span>
         </Link>
-        <NavbarBreadcrumbs activeSystemId={activeSystemId} />
+        {isDynamicDashboard ? (
+          <span className="navbar-breadcrumbs" aria-current="page">
+            {t("app.layout.dynamicDashboard")}
+          </span>
+        ) : (
+          <NavbarBreadcrumbs activeSystemId={activeSystemId} />
+        )}
         <NavbarControls
           activeSystemId={activeSystemId}
           decideWorkspaceImport={decideWorkspaceImport}
@@ -119,11 +127,11 @@ export function AppShell({ children }: { children: ReactNode }) {
           systemRunsLabel={t("app.layout.systemRuns")}
         />
       ) : null}
-      {!isAssistantPage ? (
+      {!routeOwnsAgent ? (
         <ResizableAgentSidebar
           hasPrimaryNavigation={systemNavigation !== null}
           onOpenAssistant={() => {
-            globalThis.location.assign(APP_PATHS.assistant);
+            router.push(APP_PATHS.assistant);
           }}
         >
           <main>{children}</main>

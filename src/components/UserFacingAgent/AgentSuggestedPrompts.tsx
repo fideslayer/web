@@ -1,10 +1,14 @@
 import { Button } from "@mantine/core";
 import { useTranslation } from "../../i18n";
+import { activeSystemsPrompt } from "./suggested-prompts/active-systems";
+import { evidenceNeedingAttentionPrompt } from "./suggested-prompts/evidence-needing-attention";
+import { latestRunReviewPrompt } from "./suggested-prompts/latest-run-review";
 
+// screenshot-policy: nonvisual-prompt-extraction — source-only extraction; rendered strings unchanged.
 const SUGGESTED_PROMPTS = [
-  "Where are my active Systems?",
-  "Show me the latest Run review",
-  "What Evidence needs attention?",
+  activeSystemsPrompt,
+  latestRunReviewPrompt,
+  evidenceNeedingAttentionPrompt,
 ];
 
 function sendAgentPrompt(prompt: string) {

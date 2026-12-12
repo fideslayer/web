@@ -1,3 +1,4 @@
+import { MemoryRouter } from "react-router-dom";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { WorkspaceContextProvider } from "../../auth/workspace-context";
 import { EnvironmentSettings } from "./EnvironmentSettings";
@@ -9,6 +10,11 @@ const meta = {
   title: "Components/SettingsPage",
   component: SettingsPage,
   decorators: [
+    (Story) => (
+      <MemoryRouter>
+        <Story />
+      </MemoryRouter>
+    ),
     // screenshot-policy: nonvisual-query-rewire
     (Story) => (
       <WorkspaceContextProvider

@@ -25,9 +25,9 @@ test("System Settings deletes only after an exact name confirmation", () => {
   assert.match(card, /dispatch\(selectSystem\(null\)\);/);
   assert.match(
     card,
-    /window\.location\.replace\([\s\S]*workspaceName[\s\S]*APP_PATHS\.home/,
+    /router\.replace\([\s\S]*workspaceName[\s\S]*APP_PATHS\.home/,
   );
-  assert.doesNotMatch(card, /void navigate\(/);
+  assert.doesNotMatch(card, /void router\.push\(/);
 });
 
 test("Cancel discards a previously typed System-name confirmation", () => {
@@ -45,7 +45,7 @@ test("Cancel discards a previously typed System-name confirmation", () => {
 
 test("workspace System Settings uses the active scoped route and returns home after deletion", () => {
   const paths = read("../src/app/paths.ts");
-  const router = read("../src/app/systems/[systemId]/router.tsx");
+  const systemSettingsRoute = read("../src/next/SystemSettingsRoute.tsx");
   const card = read(
     "../src/app/systems/[systemId]/settings/SystemDeleteSettingsCard.tsx",
   );
@@ -54,6 +54,6 @@ test("workspace System Settings uses the active scoped route and returns home af
     paths,
     /workspaceSystemSettings:\s*"workspace\/:workspaceName\/systems\/:systemId\/settings"/,
   );
-  assert.match(router, /path: "settings", element: <SystemSettingsPage \/>/);
+  assert.match(systemSettingsRoute, /<SystemSettingsPage\s*\/>/);
   assert.match(card, /\? `\/\$\{encodeURIComponent\(workspaceName\)\}`/);
 });

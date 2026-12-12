@@ -1,6 +1,7 @@
-import { useSearchParams } from "react-router-dom";
+import { useCatalogSearchParameters } from "../../../use-catalog-search-parameters";
 import type { Flow, SystemReport } from "../../../../apiTypes";
 import {
+  activeUnusedReportsFilterFromSearchParameters,
   filterSystemReports,
   filterUnusedSystemReports,
   reportCatalogSearchFromSearchParameters,
@@ -19,9 +20,15 @@ export function useSystemReportCatalogFilters({
   reports,
   usageFilterAvailable,
 }: UseSystemReportCatalogFiltersInput) {
-  const [searchParameters, setSearchParameters] = useSearchParams();
+  const { searchParameters, replaceSearchParameters } =
+    useCatalogSearchParameters();
   const query = reportCatalogSearchFromSearchParameters(searchParameters);
-  const unusedOnly = unusedReportsFilterFromSearchParameters(searchParameters);
+  const requestedUnusedOnly =
+    unusedReportsFilterFromSearchParameters(searchParameters);
+  const unusedOnly = activeUnusedReportsFilterFromSearchParameters(
+    searchParameters,
+    usageFilterAvailable,
+  );
   const searchFilteredReports = filterSystemReports(reports, query);
   const filteredReports =
     unusedOnly && usageFilterAvailable
@@ -29,15 +36,25 @@ export function useSystemReportCatalogFilters({
       : searchFilteredReports;
 
   const setQuery = (nextQuery: string) => {
-    setSearchParameters(serializeReportCatalogSearch(nextQuery, unusedOnly), {
-      replace: true,
-    });
+    replaceSearchParameters(
+      serializeReportCatalogSearch(nextQuery, requestedUnusedOnly),
+    );
   };
   const setUnusedOnly = (nextUnusedOnly: boolean) => {
-    setSearchParameters(serializeReportCatalogSearch(query, nextUnusedOnly), {
-      replace: true,
-    });
+    replaceSearchParameters(
+      serializeReportCatalogSearch(query, nextUnusedOnly),
+    );
+  };
+  const clearFilters = () => {
+    replaceSearchParameters({});
   };
 
-  return { filteredReports, query, setQuery, setUnusedOnly, unusedOnly };
+  return {
+    clearFilters,
+    filteredReports,
+    query,
+    setQuery,
+    setUnusedOnly,
+    unusedOnly,
+  };
 }

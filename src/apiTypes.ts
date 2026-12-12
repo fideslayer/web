@@ -88,18 +88,12 @@ export type StartValidationRunsResponse = Omit<
   runs: Run[];
   validation: Validation;
 };
-export interface WorkspaceReport {
-  id: string;
-  workspace_id: string;
-  name: string;
-  description: string | null;
-  template: Record<string, unknown>;
-  created_at: string;
-  updated_at: string;
-}
-
 /** A reusable validation template owned and authorized by one System. */
 export type SystemReport = RegistryReport;
+export type CreateReportRequest =
+  registryComponents["schemas"]["CreateReportRequest"];
+export type UpdateReportRequest =
+  registryComponents["schemas"]["UpdateReportRequest"];
 
 type RegistryFlow = registryComponents["schemas"]["Flow"];
 
@@ -194,6 +188,13 @@ export interface Evidence {
     current: ManagerContainerSnapshot | null;
     last_result: ManagerReport | null;
   };
+  /** Who started and reviewed the run. Absent or null for runs recorded before actors were stored. */
+  started_by?: string | null;
+  started_via?: "person" | "agent" | null;
+  started_display_name?: string | null;
+  reviewed_by?: string | null;
+  reviewed_via?: "person" | "agent" | null;
+  reviewed_display_name?: string | null;
 }
 
 type RegistryEvidenceArtifactSummary =

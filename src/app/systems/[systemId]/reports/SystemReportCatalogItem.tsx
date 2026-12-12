@@ -1,5 +1,5 @@
 import { Button, Group, Paper, Stack, Text } from "@mantine/core";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 
 import type { Flow, SystemReport } from "../../../../apiTypes";
 import { useTranslation } from "../../../../i18n";
@@ -64,7 +64,7 @@ export function SystemReportCatalogItem({
               workspaceName={workspaceName}
             />
             {flowPath ? (
-              <Button component={Link} size="compact-sm" to={flowPath}>
+              <Button component={Link} size="compact-sm" href={flowPath}>
                 {t("ui.system.reportsUseInFlow")}
               </Button>
             ) : null}

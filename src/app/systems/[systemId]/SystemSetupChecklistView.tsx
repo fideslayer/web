@@ -1,6 +1,6 @@
 import { List } from "@mantine/core";
 import { Check, Circle } from "lucide-react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { useTranslation } from "../../../i18n";
 import type { SystemNextStep } from "./systemNextStep";
 import { systemNextStepDetails } from "./systemNextStepDetails";
@@ -57,7 +57,7 @@ export function SystemSetupChecklistView({
             <Link
               aria-current={item.isCurrent ? "step" : undefined}
               className="use-in-run-link"
-              to={details.path}
+              href={details.path}
             >
               {t(details.labelKey)}
               {item.isComplete

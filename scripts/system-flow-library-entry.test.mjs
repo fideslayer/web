@@ -24,25 +24,30 @@ test("a System page leads to its Flow library", () => {
 });
 
 test("the System Flow library lists persisted flows and offers scoped creation", () => {
-  const router = source("app/systems/[systemId]/router.tsx");
+  const systemFlowsRoute = source("next/SystemFlowsRoute.tsx");
   const flowPage = source("app/systems/[systemId]/flows/page.tsx");
   const flowActions = source(
     "app/systems/[systemId]/flows/FlowCatalogRunActions.tsx",
   );
+  const flowNavigation = source("app/flow-navigation.ts");
   const routeWorkspace = source("app/route-workspace.ts");
   const workspaceSynchronizer = source("app/WorkspaceUrlSynchronizer.tsx");
 
   assert.match(
-    router,
-    /path: "flows"[\s\S]*element: <SystemFlowsPage \/>/,
-    "the System router should resolve the dedicated Flow library",
+    systemFlowsRoute,
+    /<SystemFlowsPage\s*\/>/,
+    "the System Flow-library route should resolve the dedicated Flow library",
   );
   assert.match(flowPage, /useFlowsQuery\(\)/);
   assert.match(flowPage, /flow\.system_id === systemId/);
   assert.match(
     flowPage,
-    /APP_PATHS\.newSystemFlow\(workspaceId, systemId\)/,
-    "New flow must keep the resolved route Workspace and System ownership in the URL",
+    /newSystemFlowPath\(workspaceName, workspaceId, systemId\)/,
+    "New flow must preserve a named route Workspace and System ownership in the URL",
+  );
+  assert.match(
+    flowNavigation,
+    /APP_PATHS\.newWorkspaceFlow\(workspaceName, systemId\)/,
   );
   assert.match(flowPage, /workspaceIdForRoute\(/);
   assert.match(
@@ -57,7 +62,7 @@ test("the System Flow library lists persisted flows and offers scoped creation",
   );
   assert.match(
     workspaceSynchronizer,
-    /location\.pathname\.startsWith\("\/systems\/"\)/,
+    /pathname\.startsWith\("\/systems\/"\)/,
     "System pages must not be redirected to the workspace home before their Flow links can be used",
   );
 });

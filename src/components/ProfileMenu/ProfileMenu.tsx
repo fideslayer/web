@@ -1,7 +1,10 @@
 import { Menu } from "@mantine/core";
 import { Check, Globe2, LogOut, Settings, UserRound } from "lucide-react";
-import { Link, useMatch } from "react-router-dom";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useAuthSession } from "../../auth/auth-session-context";
+import { useAppSelector } from "../../app/hooks";
+import { selectAgentRuntimeAvailable } from "../../features/agent/agent-selectors";
 import { APP_PATHS } from "../../app/paths";
 import { type Locale, type TranslationKey, useTranslation } from "../../i18n";
 
@@ -19,8 +22,10 @@ export interface ProfileMenuProperties {
 export function ProfileMenu({ defaultOpened = false }: ProfileMenuProperties) {
   const { locale, setLocale, t } = useTranslation();
   const authSession = useAuthSession();
-  const isSettingsPage = Boolean(useMatch(APP_PATHS.settings));
-  const isUserSettingsPage = Boolean(useMatch(APP_PATHS.userSettings));
+  const agentRuntimeAvailable = useAppSelector(selectAgentRuntimeAvailable);
+  const pathname = usePathname();
+  const isSettingsPage = pathname === APP_PATHS.settings;
+  const isUserSettingsPage = pathname === APP_PATHS.userSettings;
 
   return (
     <div className="profile-menu">
@@ -47,7 +52,7 @@ export function ProfileMenu({ defaultOpened = false }: ProfileMenuProperties) {
           <Menu.Item
             component={Link}
             leftSection={<Settings aria-hidden="true" size={16} />}
-            to={APP_PATHS.settings}
+            href={APP_PATHS.settings}
             className={isSettingsPage ? "active" : undefined}
           >
             {t("app.layout.workspaceSettings")}
@@ -55,11 +60,16 @@ export function ProfileMenu({ defaultOpened = false }: ProfileMenuProperties) {
           <Menu.Item
             component={Link}
             leftSection={<UserRound aria-hidden="true" size={16} />}
-            to={APP_PATHS.userSettings}
+            href={APP_PATHS.userSettings}
             className={isUserSettingsPage ? "active" : undefined}
           >
             {t("app.settings.userSettings")}
           </Menu.Item>
+          {agentRuntimeAvailable ? (
+            <Menu.Item component={Link} href={APP_PATHS.dynamicDashboard}>
+              {t("app.layout.dynamicDashboard")}
+            </Menu.Item>
+          ) : null}
           <Menu.Sub position="left-start">
             <Menu.Sub.Target>
               <Menu.Sub.Item

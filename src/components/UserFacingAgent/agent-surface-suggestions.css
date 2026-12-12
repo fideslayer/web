@@ -2,18 +2,23 @@
 
 .user-facing-agent-suggestions {
   align-items: flex-start;
-  background: color-mix(in srgb, var(--panel) 76%, var(--surface));
-  border-bottom: 1px solid color-mix(in srgb, var(--border) 82%, transparent);
+  background: color-mix(
+    in srgb,
+    var(--fl-color-bg-subtle) 76%,
+    var(--fl-color-bg-subtle)
+  );
+  border-bottom: var(--fl-stroke-width-default) solid
+    color-mix(in srgb, var(--fl-color-border-default) 82%, transparent);
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 12px;
+  gap: var(--fl-layout-space-2);
+  padding: var(--fl-layout-space-3);
 }
 
 .user-facing-agent-suggestions p {
-  color: var(--muted);
-  font-size: 10px;
-  font-weight: 700;
+  color: var(--fl-color-text-muted);
+  font-size: var(--fl-typography-font-size-caption);
+  font-weight: var(--fl-typography-font-weight-bold);
   letter-spacing: 0.08em;
   margin: 0;
   text-transform: uppercase;
@@ -22,21 +27,33 @@
 .user-facing-agent-suggestion-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--fl-layout-space-1-5);
 }
 
 .user-facing-agent-suggestion {
-  background: color-mix(in srgb, var(--primary) 7%, var(--surface));
-  border-color: color-mix(in srgb, var(--primary) 25%, var(--border));
-  color: var(--text);
-  font-size: 11px;
-  font-weight: 500;
-  min-height: 28px;
-  padding-inline: 9px;
+  background: color-mix(
+    in srgb,
+    var(--fl-color-action-primary-default) 7%,
+    var(--fl-color-bg-subtle)
+  );
+  border-color: color-mix(
+    in srgb,
+    var(--fl-color-action-primary-default) 25%,
+    var(--fl-color-border-default)
+  );
+  color: var(--fl-color-text-default);
+  font-size: var(--fl-typography-font-size-label);
+  font-weight: var(--fl-typography-font-weight-medium);
+  min-height: var(--fl-component-control-height-sm);
+  padding-inline: var(--fl-layout-space-0-5625);
 }
 
 .user-facing-agent-suggestion:hover,
 .user-facing-agent-suggestion:focus-visible {
-  background: color-mix(in srgb, var(--primary) 16%, var(--surface));
-  border-color: var(--primary);
+  background: color-mix(
+    in srgb,
+    var(--fl-color-action-primary-default) 16%,
+    var(--fl-color-bg-subtle)
+  );
+  border-color: var(--fl-color-action-primary-default);
 }

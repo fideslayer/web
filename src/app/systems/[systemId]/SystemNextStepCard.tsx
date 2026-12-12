@@ -1,5 +1,5 @@
 import { Button, Text } from "@mantine/core";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { useTranslation } from "../../../i18n";
 import { useEnvironmentPromptsQuery } from "../../queries/systems";
 import {
@@ -109,7 +109,7 @@ export function SystemNextStepCard({
     <div className="settings-card settings-link-card">
       <div>
         <h3>{t("ui.system.nextStepTitle")}</h3>
-        <Text c="var(--text)" size="sm">
+        <Text c="var(--fl-color-text-default)" size="sm">
           {t("ui.system.setupProgress", {
             completed: String(progress.completedSteps),
             total: String(progress.totalSteps),
@@ -125,7 +125,7 @@ export function SystemNextStepCard({
           runsPath={runsPath}
         />
       </div>
-      <Button component={Link} to={nextStepDetails.path}>
+      <Button component={Link} href={nextStepDetails.path}>
         {t(nextStepDetails.actionKey)}
       </Button>
     </div>
