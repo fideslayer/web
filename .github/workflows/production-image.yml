@@ -2,11 +2,14 @@ name: Production image
 
 # main is the production branch: each merge builds this service's image and
 # pushes it to the production registry as `main` and `<commit sha>`. The
-# infrastructure repository's GCP production workflow deploys a digest.
+# infrastructure repository's GCP production workflow resolves the `main` tag
+# to a digest. The last step dispatches that workflow and waits for it: the
+# job fails if the deploy fails. The dispatch is skipped while the secret
+# INFRA_DISPATCH_TOKEN is empty.
 
 # GitHub Actions only builds and publishes images here; it does not run
-# tests or lints. Those run locally in the pre-push hook before code
-# reaches GitHub.
+# tests or lints. Those run on pull requests in checks.yml (nixos runner),
+# and the pre-push hook runs the app build.
 
 on:
   push:
@@ -19,7 +22,7 @@ permissions:
 
 concurrency:
   group: production-image
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 env:
   REGISTRY: us-east4-docker.pkg.dev/fideslayer-production/fideslayer
@@ -28,15 +31,36 @@ env:
 jobs:
   push:
     name: Build and push production image
-    runs-on: ubuntu-latest
+    # A manual run or re-run from another ref must not move `main` or deploy.
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, nixos]
+    # Covers a queued wait for the production deploy.
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
+      # A re-run of an old run must not move `main` back: production would roll back.
+      - name: Check this commit is still main's head
+        id: head
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          head="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          if [ "$head" = "$GITHUB_SHA" ]; then
+            echo "head=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::$GITHUB_SHA is not main's head ($head). Skipping the build, the main tag and the deploy."
+            echo "head=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Read pinned design-system revision
+        if: steps.head.outputs.head == 'true'
         id: design-system
         run: echo "sha=$(git rev-parse HEAD:design-system)" >> "$GITHUB_OUTPUT"
 
       - name: Check out design-system
+        if: steps.head.outputs.head == 'true'
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: fideslayer/design-system
@@ -45,18 +69,39 @@ jobs:
           token: ${{ secrets.DESIGN_SYSTEM_READ_TOKEN }}
           persist-credentials: false
 
+      - name: Read pinned assets revision
+        if: steps.head.outputs.head == 'true'
+        id: assets
+        run: echo "sha=$(git rev-parse HEAD:assets)" >> "$GITHUB_OUTPUT"
+
+      # fideslayer/assets is the single source of truth for brand media.
+      - name: Check out assets
+        if: steps.head.outputs.head == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: fideslayer/assets
+          ref: ${{ steps.assets.outputs.sha }}
+          path: assets
+          token: ${{ secrets.ASSETS_READ_TOKEN }}
+          persist-credentials: false
+
       - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+        if: steps.head.outputs.head == 'true'
         with:
           workload_identity_provider: projects/255157723255/locations/global/workloadIdentityPools/github/providers/github
 
       - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3
+        if: steps.head.outputs.head == 'true'
 
       - name: Configure Docker for the production registry
+        if: steps.head.outputs.head == 'true'
         run: gcloud auth configure-docker us-east4-docker.pkg.dev --quiet
 
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
+        if: steps.head.outputs.head == 'true'
 
       - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
+        if: steps.head.outputs.head == 'true'
         with:
           context: .
           push: true
@@ -77,5 +122,50 @@ jobs:
             # No public trace collector in production; empty disables browser tracing.
             VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=
             # PostHog project key is a public client token, safe in browser code.
-            VITE_POSTHOG_HOST=https://eu.i.posthog.com
+            VITE_POSTHOG_HOST=/ingest
             VITE_POSTHOG_KEY=phc_tQM2z8gdSNuaxorudnoXvmh9sp3ML8Gw78MTQg6aGNEj
+
+      # Production deploys the `main` tag. GITHUB_TOKEN cannot start a workflow
+      # in another repository, so this token (Actions write on infrastructure
+      # only) does. The workflow runs on infrastructure's main branch.
+      # The job waits for the dispatched run and fails with it. gcp-production
+      # keeps one pending run, so a newer dispatch can cancel ours: that counts
+      # as success only if the newer run then succeeds.
+      - name: Deploy production and wait for it
+        if: steps.head.outputs.head == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.INFRA_DISPATCH_TOKEN }}
+          INFRA: fideslayer/infrastructure
+        run: |
+          set -euo pipefail
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::notice::INFRA_DISPATCH_TOKEN is not set. Skipping the production deploy dispatch."
+            exit 0
+          fi
+          # Run ids only grow, so the first run above the newest id before the
+          # dispatch is ours, with no clock in the match. Another service can
+          # dispatch in the same seconds; any such run resolves every `main` tag
+          # at plan time, so it deploys this image too.
+          list() {
+            gh run list --workflow gcp-production.yml --repo "$INFRA" --event workflow_dispatch --branch main \
+              -L 50 --json databaseId "$@"
+          }
+          before="$(list --jq '[.[].databaseId] | max // 0')"
+          gh workflow run gcp-production.yml --repo "$INFRA" --ref main -f apply=true
+          first_after() {
+            for _ in $(seq 30); do
+              id="$(list --jq "[.[].databaseId | select(. > $1)] | min // empty")"
+              if [ -n "$id" ]; then echo "$id"; return; fi
+              sleep 10
+            done
+            echo "::error::$2" >&2
+            return 1
+          }
+          id="$(first_after "$before" "The dispatched gcp-production run did not appear within 5 minutes.")"
+          until gh run watch "$id" --repo "$INFRA" --exit-status; do
+            if [ "$(gh run view "$id" --repo "$INFRA" --json conclusion --jq .conclusion)" != cancelled ]; then
+              exit 1
+            fi
+            echo "Run $id was cancelled; waiting for the newer run that replaced it."
+            id="$(first_after "$id" "gcp-production run $id was cancelled and no newer run started within 5 minutes.")"
+          done

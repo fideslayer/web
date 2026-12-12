@@ -30,7 +30,7 @@ describe("product analytics", () => {
     expect(posthog.init).not.toHaveBeenCalled();
   });
 
-  it("starts with masked capture and session replay, and identifies by Auth0 subject only", async () => {
+  it("starts with masked capture and session replay, and identifies by Auth0 subject", async () => {
     const analytics = await loadAnalytics();
 
     analytics.initializeProductAnalytics({
@@ -42,7 +42,8 @@ describe("product analytics", () => {
     expect(posthog.init).toHaveBeenCalledWith(
       "phc_test",
       expect.objectContaining({
-        api_host: "https://eu.i.posthog.com",
+        api_host: "/ingest",
+        ui_host: "https://eu.posthog.com",
         person_profiles: "identified_only",
         mask_all_text: true,
         mask_all_element_attributes: true,
@@ -52,7 +53,22 @@ describe("product analytics", () => {
 
     analytics.identifyProductAnalyticsUser("auth0|user-123");
 
-    expect(posthog.identify).toHaveBeenCalledWith("auth0|user-123");
+    expect(posthog.identify).toHaveBeenCalledWith("auth0|user-123", undefined);
+  });
+
+  it("sends the email as a person property with the Auth0 subject", async () => {
+    const analytics = await loadAnalytics();
+
+    analytics.initializeProductAnalytics({
+      apiKey: "phc_test",
+      apiHost: undefined,
+      ...production,
+    });
+    analytics.identifyProductAnalyticsUser("auth0|user-123", "ada@example.com");
+
+    expect(posthog.identify).toHaveBeenCalledWith("auth0|user-123", {
+      email: "ada@example.com",
+    });
   });
 
   it("applies an identify call made before init once init runs", async () => {
@@ -68,7 +84,25 @@ describe("product analytics", () => {
     });
 
     expect(posthog.identify).toHaveBeenCalledTimes(1);
-    expect(posthog.identify).toHaveBeenCalledWith("auth0|early");
+    expect(posthog.identify).toHaveBeenCalledWith("auth0|early", undefined);
+  });
+
+  it("applies a pending identify with its email once init runs", async () => {
+    const analytics = await loadAnalytics();
+
+    analytics.identifyProductAnalyticsUser("auth0|early", "ada@example.com");
+    expect(posthog.identify).not.toHaveBeenCalled();
+
+    analytics.initializeProductAnalytics({
+      apiKey: "phc_test",
+      apiHost: undefined,
+      ...production,
+    });
+
+    expect(posthog.identify).toHaveBeenCalledTimes(1);
+    expect(posthog.identify).toHaveBeenCalledWith("auth0|early", {
+      email: "ada@example.com",
+    });
   });
 
   it("initializes PostHog only once", async () => {

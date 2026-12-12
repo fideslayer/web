@@ -18,6 +18,7 @@ import {
   type TranslationKey,
 } from "./locales";
 import { persistLocale, readLocale } from "./locale-storage";
+import { reportLoadFailure } from "./locale-telemetry";
 
 export type { Locale, TranslationKey } from "./locales";
 
@@ -25,7 +26,6 @@ type TranslationVariables = Record<string, string>;
 
 type I18nContextValue = {
   locale: Locale;
-  pendingLocale: Locale | null;
   setLocale: (locale: Locale) => void;
   t: (key: TranslationKey, variables?: TranslationVariables) => string;
 };
@@ -45,8 +45,9 @@ export function I18nProvider({
   const [messages, setMessages] = useState<Messages | undefined>(() =>
     getLoadedMessages(locale),
   );
-  const [pendingLocale, setPendingLocale] = useState<Locale | null>(null);
   const requestedLocale = useRef<Locale | null>(null);
+  // True while English stands in for a locale whose chunk failed. That choice is not saved.
+  const usingFallback = useRef(false);
 
   // Loads the initial locale when it was not cached. setLocale loads before it switches.
   useEffect(() => {
@@ -58,21 +59,14 @@ export function I18nProvider({
       },
       (error: unknown) => {
         if (cancelled) return;
-        if (locale === "en") {
-          reportLoadFailure(locale, error);
-          return;
-        }
-        // Falls back to English when the chunk for the stored locale fails.
-        void loadMessages("en").then(
-          (fallback) => {
-            if (cancelled) return;
-            setLocaleState("en");
-            setMessages(fallback);
-          },
-          (fallbackError: unknown) => {
-            if (!cancelled) reportLoadFailure("en", fallbackError);
-          },
-        );
+        reportLoadFailure(locale, error);
+        // Bundled English is the fallback, so the saved locale is kept for a later retry.
+        void loadMessages("en").then((fallback) => {
+          if (cancelled) return;
+          usingFallback.current = true;
+          setLocaleState("en");
+          setMessages(fallback);
+        });
       },
     );
     return () => {
@@ -83,17 +77,15 @@ export function I18nProvider({
   // Keeps the old language on screen until the next locale chunk arrives.
   const setLocale = useCallback((nextLocale: Locale) => {
     requestedLocale.current = nextLocale;
-    setPendingLocale(nextLocale);
     void loadMessages(nextLocale).then(
       (loaded) => {
         if (requestedLocale.current !== nextLocale) return;
+        usingFallback.current = false;
         setLocaleState(nextLocale);
         setMessages(loaded);
-        setPendingLocale(null);
       },
       (error: unknown) => {
         if (requestedLocale.current !== nextLocale) return;
-        setPendingLocale(null);
         reportLoadFailure(nextLocale, error);
       },
     );
@@ -101,7 +93,7 @@ export function I18nProvider({
 
   useEffect(() => {
     if (!messages) return;
-    persistLocale(locale);
+    if (!usingFallback.current) persistLocale(locale);
     document.documentElement.lang = locale;
     document.documentElement.dir = localeDirection(locale);
   }, [locale, messages]);
@@ -113,8 +105,8 @@ export function I18nProvider({
   );
 
   const value = useMemo(
-    () => ({ locale, pendingLocale, setLocale, t }),
-    [locale, pendingLocale, setLocale, t],
+    () => ({ locale, setLocale, t }),
+    [locale, setLocale, t],
   );
 
   if (!messages) return null;
@@ -133,8 +125,4 @@ function formatTranslation(template: string, variables: TranslationVariables) {
     /\{([a-zA-Z0-9_]+)\}/g,
     (match, name: string) => variables[name] ?? match,
   );
-}
-
-function reportLoadFailure(locale: Locale, error: unknown) {
-  console.error(`Failed to load the ${locale} translations.`, error);
 }
