@@ -1,3 +1,4 @@
+import Link from "next/link"; // screenshot-policy: nonvisual-navigation-rewire — native Next navigation; rendered content unchanged.
 import type { Flow, Run } from "../../api";
 import { useTranslation } from "../../i18n";
 import { runStatusLabel } from "../../runStatus";
@@ -47,7 +48,7 @@ export function RunList({
         </p>
       )}
       {visibleRuns.map((run) => (
-        <a
+        <Link
           key={run.id}
           href={runPath(run.id)}
           className={`run-item ${selected === run.id ? "active" : ""} ${run.archived_at ? "archived" : ""}`}
@@ -81,7 +82,7 @@ export function RunList({
           {run.archived_at && (
             <span className="archive-badge">{t("ui.runs.archived")}</span>
           )}
-        </a>
+        </Link>
       ))}
       {flows.length > 0 && (
         <div className="rerun">

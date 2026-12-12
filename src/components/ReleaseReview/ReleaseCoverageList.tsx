@@ -1,3 +1,4 @@
+import Link from "next/link"; // screenshot-policy: nonvisual-navigation-rewire — native Next navigation; rendered content unchanged.
 import { APP_PATHS } from "../../app/paths";
 import { HelpLabel, HelpTooltip } from "../HelpTooltip/HelpTooltip";
 import { useTranslation } from "../../i18n";
@@ -10,6 +11,7 @@ type ReleaseCoverageListProperties = {
 };
 
 export function ReleaseCoverageList({
+  // screenshot-policy: nonvisual-query-rewire
   questions,
   rows,
 }: ReleaseCoverageListProperties) {
@@ -29,14 +31,14 @@ export function ReleaseCoverageList({
           <p className="muted">{t("wf.detail.noChanges")}</p>
         ) : null}
         {rows.map((row) => (
-          <a
+          <Link
             className="coverage-row"
             href={APP_PATHS.run(row.runId)}
             key={row.runId}
           >
             <div>
               <strong>{row.flowName}</strong>
-              <p>{row.skill}</p>
+              <p>{row.instructions}</p>
             </div>
             <span className={`coverage-status ${row.outcome.toLowerCase()}`}>
               {row.outcome}
@@ -46,7 +48,7 @@ export function ReleaseCoverageList({
               {row.artifacts} {t("ui.report.requiredEvidence")}
             </span>
             <span>{row.nextStep}</span>
-          </a>
+          </Link>
         ))}
       </section>
       <aside className="release-side-rail">

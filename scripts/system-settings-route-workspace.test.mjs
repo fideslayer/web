@@ -17,15 +17,15 @@ test("System Settings creates Flows in the workspace named by its route", () => 
   );
   assert.match(
     page,
-    /const \{ systemId: encodedSystemId, workspaceName \} = useParams\(\)/,
+    /systemId: encodedSystemId,[\s\S]*workspaceName,[\s\S]*workspaceId: routeWorkspaceId,[\s\S]*useParams<Record<string, string>>/,
   );
   assert.match(
     page,
-    /const workspaceId = workspaceIdForRoute\(\{[\s\S]*workspaceName,[\s\S]*workspaces,/,
+    /const workspaceId =\s*routeWorkspaceId \?\?\s*workspaceIdForRoute\(\{[\s\S]*workspaceName,[\s\S]*workspaces,/,
   );
   assert.match(
     page,
-    /workspaceId\s*\? APP_PATHS\.newSystemFlow\(workspaceId, systemId\)/,
+    /newSystemFlowPath\(workspaceName, workspaceId, systemId\)/,
   );
   assert.doesNotMatch(page, /newSystemFlow\(selectedWorkspaceId, systemId\)/);
 });

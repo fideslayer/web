@@ -5,17 +5,48 @@ describe("Flow editor navigation", () => {
   it("returns to the parent System Flow catalog after saving", async () => {
     const page = await readFile(new URL("./page.tsx", import.meta.url), "utf8");
 
-    expect(page).toContain("await updateFlowMutation.mutateAsync");
-    expect(page).toContain("void navigate(returnPath)");
+    const actions = await readFile(
+      new URL("./use-flow-editor-actions.ts", import.meta.url),
+      "utf8",
+    );
+    expect(page).toContain("useFlowEditorActions");
+    expect(actions).toContain("await updateFlowMutation.mutateAsync");
+    expect(actions).toContain("onSaved()");
+    expect(page).toContain("void router.push(returnPath)");
     expect(page).toContain("useFlowEditorReturnPath");
   });
 
   it("provides an accessible return action before editing", async () => {
     const page = await readFile(new URL("./page.tsx", import.meta.url), "utf8");
 
-    expect(page).toContain("to={returnPath}");
+    expect(page).toContain("href={returnPath}");
     expect(page).toContain('t("ui.flow.backToFlows")');
     expect(page).toContain('variant="subtle"');
+  });
+
+  it("recovers an unavailable Flow instead of exposing a raw query error", async () => {
+    const page = await readFile(new URL("./page.tsx", import.meta.url), "utf8");
+    const resourceState = await readFile(
+      new URL("./FlowResourceState.tsx", import.meta.url),
+      "utf8",
+    );
+
+    expect(page).toContain("flowQuery.isError");
+    expect(page).toContain("<FlowResourceState");
+    expect(page).toContain("void flowQuery.refetch()");
+    expect(resourceState).toContain('title={t("ui.flow.loadFailed")}');
+    expect(resourceState).toContain('t("ui.flow.retry")');
+    expect(page).not.toContain("String(flowQuery.error");
+  });
+
+  it("distinguishes a missing Flow from a recoverable load failure", async () => {
+    const resourceState = await readFile(
+      new URL("./FlowResourceState.tsx", import.meta.url),
+      "utf8",
+    );
+
+    expect(resourceState).toContain('title={t("ui.flow.notFound")}');
+    expect(resourceState).toContain('t("ui.flow.notFoundDescription")');
   });
 
   it("returns to a valid System Flow catalog location when one was supplied", async () => {

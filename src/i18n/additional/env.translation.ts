@@ -19,6 +19,7 @@ export const ENV_TRANSLATIONS = {
     "ui.env.newSystem": "New system",
     "ui.env.addSystem": "Add new system",
     "ui.env.loading": "Loading shared systems…",
+
     "ui.env.runImpact": "Run impact",
     "ui.env.whatChanges": "What this changes",
     "ui.env.currentPreview": "Current preview",
@@ -53,6 +54,7 @@ export const ENV_TRANSLATIONS = {
     "ui.env.newSystem": "नई व्यवस्था",
     "ui.env.addSystem": "नया सिस्टम जोड़ें",
     "ui.env.loading": "साझा सिस्टम लोड हो रहा है...",
+
     "ui.env.runImpact": "प्रभाव चलाएँ",
     "ui.env.whatChanges": "इससे क्या परिवर्तन होता है",
     "ui.env.currentPreview": "वर्तमान पूर्वावलोकन",
@@ -90,6 +92,7 @@ export const ENV_TRANSLATIONS = {
     "ui.env.newSystem": "Nuevo sistema",
     "ui.env.addSystem": "Añadir sistema",
     "ui.env.loading": "Cargando sistemas compartidos…",
+
     "ui.env.runImpact": "Impacto de la ejecución",
     "ui.env.whatChanges": "Qué cambia",
     "ui.env.currentPreview": "Vista previa actual",
@@ -125,6 +128,7 @@ export const ENV_TRANSLATIONS = {
     "ui.env.newSystem": "מערכת חדשה",
     "ui.env.addSystem": "הוספת מערכת",
     "ui.env.loading": "טוען מערכות משותפות…",
+
     "ui.env.runImpact": "השפעת ההרצה",
     "ui.env.whatChanges": "מה משתנה",
     "ui.env.currentPreview": "תצוגה מקדימה נוכחית",

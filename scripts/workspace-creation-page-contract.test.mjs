@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "vitest";
 
@@ -9,8 +9,7 @@ const readRoot = (path) => readFileSync(join(root, path), "utf8");
 
 test("workspace creation has a dedicated user-scoped route", () => {
   const paths = read("app/paths.ts");
-  const router = read("app/router.tsx");
-  const userRouter = read("app/[userId]/router.tsx");
+  const newWorkspaceRoute = read("next/NewWorkspaceRoute.tsx");
   const workspaceCreationLink = read(
     "app/user-settings/workspace-creation-link.tsx",
   );
@@ -18,7 +17,7 @@ test("workspace creation has a dedicated user-scoped route", () => {
     "components/SettingsPage/WorkspaceLifecycleSection.tsx",
   );
   const page = read("app/[userId]/workspace/new/page.tsx");
-  const routeScreenshots = readRoot("scripts/route-screenshots.mjs");
+  const routeScreenshots = readRoot("scripts/route-screenshot-manifest.mjs");
   const workspaceUrlSynchronizer = read("app/WorkspaceUrlSynchronizer.tsx");
 
   assert.match(
@@ -26,20 +25,15 @@ test("workspace creation has a dedicated user-scoped route", () => {
     /newWorkspace: \(userId: string\).*\/\$\{encodeURIComponent\(userId\)\}\/workspace\/new/s,
     "the path helper should produce /<userid>/workspace/new",
   );
-  assert.match(
-    router,
-    /\.\.\.userRoutes/,
-    "the root router should compose user-owned routes",
+  assert.doesNotThrow(
+    () =>
+      statSync(join(root, "app/[workspaceName]/workspace/new/page.next.tsx")),
+    "the Next App Router should expose the workspace creation route",
   );
   assert.match(
-    userRouter,
-    /path: ":userId"/,
-    "the user route module should own the user URL prefix",
-  );
-  assert.match(
-    userRouter,
-    /path: "workspace\/new"/,
-    "the user route module should expose the workspace creation suffix",
+    newWorkspaceRoute,
+    /<NewWorkspacePage\s*\/>/,
+    "the workspace creation route should resolve the dedicated page",
   );
   assert.match(
     workspaceCreationLink,
@@ -68,7 +62,7 @@ test("workspace creation has a dedicated user-scoped route", () => {
   );
   assert.match(
     workspaceUrlSynchronizer,
-    /workspace\\\/new\$\/.test\(location\.pathname\)/,
+    /workspace\\\/new\$\/.test\(pathname\)/,
     "workspace URL synchronization should leave the user-scoped creation route intact",
   );
 });

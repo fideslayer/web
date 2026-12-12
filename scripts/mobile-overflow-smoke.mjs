@@ -4,6 +4,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import playwright from "playwright";
+import {
+  collectHeaderMetrics,
+  collectMobileOverflowMetrics,
+  removeFloatingElementsOutsideLayout,
+} from "./mobile-overflow-metrics.mjs";
 
 const { chromium } = playwright;
 const repoRoot = fileURLToPath(new URL("../../..", import.meta.url));
@@ -35,9 +40,13 @@ const agentDesktopScreenshot = join(
 );
 const longToken =
   "super-long-unbroken-mobile-overflow-regression-token-".repeat(10);
+const mobileViewports = [
+  { label: "portrait", width: 390, height: 844 },
+  { label: "landscape", width: 844, height: 390 },
+];
 const headerViewports = [
   { label: "phone", width: 320, height: 720 },
-  { label: "mobile", width: 390, height: 844 },
+  ...mobileViewports,
   { label: "tablet", width: 768, height: 1024 },
   { label: "desktop", width: 1280, height: 800 },
 ];
@@ -61,6 +70,29 @@ const flow = {
   agent_roles: ["visual", "runtime"],
   created_at: "2026-01-01T00:00:00.000Z",
 };
+const workspaceReport = {
+  id: "report-long",
+  workspace_id: "development",
+  name: `Release decision report ${longToken}`,
+  description: `A detailed report description ${longToken}`,
+  template: {
+    blocks: [
+      {
+        id: "summary",
+        type: "markdown",
+        value: `Release summary ${longToken}`,
+      },
+    ],
+  },
+  created_at: "2026-01-01T00:00:00.000Z",
+  updated_at: "2026-01-01T00:00:00.000Z",
+};
+const tokenAttributeProfile = {
+  requested_capabilities: ["read", "write"],
+  effective_capabilities: ["read", "write"],
+  can_request_write: true,
+  updated_at: "2026-01-01T00:00:00.000Z",
+};
 const run = {
   id: "run-long",
   flow_id: flow.id,
@@ -80,13 +112,37 @@ const run = {
   trigger: "manual",
   environment_key: `preview-${longToken}`,
 };
+const historyFlow = {
+  ...flow,
+  id: "flow-history",
+  system_id: "checkout",
+  name: "Checkout history flow",
+  environments: {
+    checkout: {
+      initial_prompt: `Verify checkout ${longToken}`,
+      runtime: "kubernetes",
+      system_name: "checkout",
+    },
+  },
+};
+const historyRuns = Array.from({ length: 11 }, (_, index) => ({
+  ...run,
+  id: `history-run-${String(index + 1).padStart(2, "0")}-${longToken}`,
+  flow_id: historyFlow.id,
+  status: index === 10 ? "failed" : "done",
+  review_decision: index === 10 ? "block" : null,
+  created_at: `2026-01-${String(index + 1).padStart(2, "0")}T00:00:00.000Z`,
+  environment_key: "checkout",
+}));
 const evidence = {
   run,
   logs: [`log ${longToken}`],
   artifacts: [
     {
+      content_type: "image/png",
       kind: "screenshot",
-      label: `Screenshot ${longToken}`,
+      name: `screenshot-${longToken}.png`,
+      path: `/tmp/runs/${run.id}/screenshot.png`,
       url: `https://example.com/${longToken}.png`,
     },
   ],
@@ -104,11 +160,12 @@ const evidence = {
   artifact_status: "ready",
   run_timeline: [
     {
-      phase: "report_ready",
-      status: "complete",
+      event_type: "report_ready",
       label: `Ready ${longToken}`,
+      occurred_at: "2026-01-01T00:05:00.000Z",
+      source: "server",
+      artifact_url: null,
       detail: longToken,
-      timestamp: "2026-01-01T00:05:00.000Z",
     },
   ],
   run_progress: [
@@ -133,18 +190,109 @@ const evidence = {
     run_id: run.id,
     trace_url: `https://trace.example.com/${longToken}`,
   },
-  comparison: { status: "not_applicable", summary: longToken, changes: [] },
-  parallelism: {
-    status: "pass",
-    summary: longToken,
-    agent_count: 2,
-    outcomes: [],
+  comparison: {
+    verdict: "improved",
+    current_run_id: run.id,
+    baseline_run_id: "run-baseline",
+    comparison_key: {
+      flow_id: flow.id,
+      flow_version: "release_readiness",
+      environment_key: run.environment_key,
+    },
+    baseline_selection: {
+      strategy: "latest_completed_prior_same_comparison_key",
+      selected_completed_at: "2025-12-31T00:05:00.000Z",
+      reason: null,
+    },
+    baseline_run: {
+      run_id: "run-baseline",
+      status: "failed",
+      agent_result: 0.2,
+      environment_key: run.environment_key,
+      completed_at: "2025-12-31T00:05:00.000Z",
+    },
+    current_run: {
+      run_id: run.id,
+      status: run.status,
+      agent_result: run.agent_result,
+      environment_key: run.environment_key,
+      completed_at: run.finished_at,
+    },
+    meaningful_changes: [
+      {
+        change_type: "status",
+        label: `Run status ${longToken}`,
+        baseline: "failed",
+        current: "done",
+      },
+    ],
+    evidence_links: [
+      {
+        label: `Evidence ${longToken}`,
+        current_url: `/api/v1/runs/${run.id}/evidence`,
+        baseline_url: "/api/v1/runs/run-baseline/evidence",
+      },
+    ],
+    recommended_action: "no_action",
+    comparison_status: "complete",
+    reason: null,
   },
-  parent_review: { status: "pass", summary: longToken, blockers: [] },
+  parallelism: {
+    agent_policy: {
+      requested_agent_count: 2,
+      effective_agent_count: 2,
+      roles: [
+        {
+          agent_run_id: `${run.id}-primary`,
+          role: "primary_path",
+          mission: `Verify ${longToken}`,
+        },
+      ],
+      parallelism_status: "complete",
+      degraded_reason: null,
+    },
+    agent_outcomes: [
+      {
+        agent_run_id: `${run.id}-primary`,
+        role: "primary_path",
+        status: "done",
+        verdict: "passed",
+        summary: `Passed ${longToken}`,
+        evidence_refs: [],
+        degraded_reason: null,
+      },
+    ],
+    merge_notes: [],
+    parallelism_status: "complete",
+  },
+  parent_review: {
+    verdict: "pass",
+    recommended_action: "no_action",
+    summary: `Review ${longToken}`,
+    agent_outcomes: [
+      {
+        agent_run_id: `${run.id}-primary`,
+        role: "primary_path",
+        status: "done",
+        verdict: "passed",
+        summary: `Passed ${longToken}`,
+        evidence_refs: [],
+        degraded_reason: null,
+      },
+    ],
+    merge_notes: [],
+  },
   adapter_status: {
-    job_status: "not_applicable",
-    message: longToken,
-    details: null,
+    adapter_status: "available",
+    namespace: `preview-${longToken}`,
+    job_name: `fideslayer-run-${run.id}`,
+    job_status: "complete",
+    pod_status_summary: "1 pod completed",
+    artifact_status: "available",
+    last_transition_at: run.finished_at,
+    reason: null,
+    message: `Evidence uploaded ${longToken}`,
+    diagnostic_refs: [],
   },
   langsmith: null,
   manager: { current: null, last_result: null },
@@ -152,7 +300,7 @@ const evidence = {
 
 const server = spawn(
   "pnpm",
-  ["dev", "--host", "127.0.0.1", "--port", String(port)],
+  ["dev", "--hostname", "127.0.0.1", "--port", String(port)],
   {
     cwd: appRoot,
     detached: true,
@@ -201,16 +349,26 @@ try {
       path === "/api/v1/systems"
         ? []
         : path === "/api/v1/flows"
-          ? [flow]
-          : path === "/api/v1/runs"
-            ? [run]
-            : path === "/api/v1/validations"
-              ? []
-              : path === "/api/v1/settings/environments"
-                ? { environments: flow.environments }
-                : path === `/api/v1/runs/${run.id}/evidence`
-                  ? evidence
-                  : {};
+          ? [flow, historyFlow]
+          : path === "/api/v1/reports"
+            ? []
+            : path === "/api/v1/workspaces/development/reports"
+              ? [workspaceReport]
+              : path === "/api/v1/workspaces/development/reports/report-long"
+                ? workspaceReport
+                : path === "/api/v1/reports/report-long/versions"
+                  ? []
+                  : path === "/api/v1/token-attribute-profile"
+                    ? tokenAttributeProfile
+                    : path === "/api/v1/runs"
+                      ? [run, ...historyRuns]
+                      : path === "/api/v1/validations"
+                        ? []
+                        : path === "/api/v1/settings/environments"
+                          ? { environments: flow.environments }
+                          : path === `/api/v1/runs/${run.id}/evidence`
+                            ? evidence
+                            : {};
     await route.fulfill({
       status: 200,
       contentType: "application/json",
@@ -219,142 +377,110 @@ try {
   });
 
   const shellRoute = "/systems/checkout";
+  const runSetupRoute = "/runs/new";
+  const workspaceReportsRoute = "/development/reports";
+  const workspaceReportRoute = "/development/reports/report-long";
+  const tokenAccessRoute = "/user-settings/token-access";
+  const runDetailRoute = `/runs/${run.id}`;
+  const runHistoryRoute = "/systems/checkout/runs/history";
   const routes = [
     shellRoute,
     "/",
     "/workspaces/development/systems/checkout/flow/new",
-    `/runs/${run.id}`,
+    runSetupRoute,
+    workspaceReportsRoute,
+    workspaceReportRoute,
+    runDetailRoute,
+    runHistoryRoute,
     "/settings",
     "/user-settings",
+    tokenAccessRoute,
     "/systems/demo-system/environments",
     "/release-review",
   ];
   const failures = [];
-  for (const route of routes) {
-    await page.goto(`${baseUrl}${route}`, { waitUntil: "load" });
-    await page.waitForTimeout(700);
-    await page.evaluate(() => {
-      document.querySelectorAll("*").forEach((element) => {
-        if (window.getComputedStyle(element).position === "fixed")
-          element.remove();
-      });
-    });
-    const metrics = await page.evaluate(() => {
-      const overflowing = Array.from(document.querySelectorAll("*"))
-        .map((element) => {
-          const style = window.getComputedStyle(element);
-          if (
-            style.display === "none" ||
-            style.visibility === "hidden" ||
-            Number(style.opacity) === 0
-          )
-            return null;
-          const rect = element.getBoundingClientRect();
-          let current = element.parentElement;
-          let insideHorizontalScroll = false;
-          while (current) {
-            const overflowX = window.getComputedStyle(current).overflowX;
-            if (overflowX === "auto" || overflowX === "scroll") {
-              insideHorizontalScroll = true;
-              break;
-            }
-            current = current.parentElement;
-          }
-          return {
-            tag: element.tagName.toLowerCase(),
-            className:
-              typeof element.className === "string" ? element.className : "",
-            text: (element.textContent || "").trim().slice(0, 96),
-            left: Math.round(rect.left),
-            right: Math.round(rect.right),
-            width: Math.round(rect.width),
-            insideHorizontalScroll,
-          };
-        })
-        .filter(
-          (item) =>
-            item &&
-            !item.insideHorizontalScroll &&
-            (item.right > window.innerWidth + 1 || item.left < -1),
-        )
-        .slice(0, 8);
-      return {
-        route: location.pathname,
-        innerWidth: window.innerWidth,
-        innerHeight: window.innerHeight,
-        docScrollWidth: document.documentElement.scrollWidth,
-        bodyScrollWidth: document.body.scrollWidth,
-        agentSidebarBottom: Math.round(
-          document.querySelector(".agent-sidebar")?.getBoundingClientRect()
-            .bottom ?? 0,
-        ),
-        agentChatInputBottom: Math.round(
-          document
-            .querySelector(
-              '.user-facing-agent-chat [data-testid="copilot-chat-input"]',
-            )
-            ?.getBoundingClientRect().bottom ?? 0,
-        ),
-        agentChatBottom: Math.round(
-          document
-            .querySelector(".user-facing-agent-chat")
-            ?.getBoundingClientRect().bottom ?? 0,
-        ),
-        agentAddButtonVisible: Boolean(
-          document
-            .querySelector(
-              '.user-facing-agent-chat [data-testid="copilot-add-menu-button"]',
-            )
-            ?.getBoundingClientRect().width,
-        ),
-        suggestedPromptCount: document.querySelectorAll(
-          ".user-facing-agent-suggestion",
-        ).length,
-        mobileAgentLauncherVisible: Boolean(
-          document
-            .querySelector(".mobile-agent-launcher")
-            ?.getBoundingClientRect().width,
-        ),
-        theme: document.documentElement.dataset.theme,
-        overflowing,
-      };
-    });
-    const screenshotName =
-      route === shellRoute
-        ? "shell.png"
-        : `${route.replaceAll("/", "_") || "home"}.png`;
-    const screenshotPath = join(screenshotDir, screenshotName);
-    await page.screenshot({ path: screenshotPath, fullPage: true });
-    if (route === shellRoute) {
-      const agentLocator = page.locator(".agent-sidebar");
-      const agentBounds =
-        (await agentLocator.count()) > 0
-          ? await agentLocator.boundingBox()
-          : null;
-      if (agentBounds)
-        await page.screenshot({ path: agentScreenshot, clip: agentBounds });
+  for (const viewport of mobileViewports) {
+    await page.setViewportSize(viewport);
+    for (const route of routes) {
+      await page.goto(`${baseUrl}${route}`, { waitUntil: "load" });
+      await page.waitForTimeout(700);
+      if (route === shellRoute) {
+        await page
+          .getByRole("button", { name: "Open FidesLayer agent" })
+          .waitFor({ state: "visible", timeout: 10_000 });
+      }
+      await removeFloatingElementsOutsideLayout(page);
+      const metrics = await collectMobileOverflowMetrics(page);
+      const screenshotName =
+        route === shellRoute
+          ? `shell-${viewport.label}.png`
+          : `${viewport.label}-${route.replaceAll("/", "_") || "home"}.png`;
+      const screenshotPath = join(screenshotDir, screenshotName);
+      await page.screenshot({ path: screenshotPath, fullPage: true });
+      if (route === shellRoute && viewport.label === "portrait") {
+        const agentLocator = page.locator(".agent-sidebar");
+        const agentBounds =
+          (await agentLocator.count()) > 0
+            ? await agentLocator.boundingBox()
+            : null;
+        if (agentBounds)
+          await page.screenshot({ path: agentScreenshot, clip: agentBounds });
+      }
+      console.log(JSON.stringify(metrics));
+      if (
+        metrics.docScrollWidth > metrics.innerWidth + 1 ||
+        metrics.bodyScrollWidth > metrics.innerWidth + 1 ||
+        metrics.agentSidebarBottom > metrics.innerHeight + 1 ||
+        (route === shellRoute && !metrics.mobileAgentLauncherVisible) ||
+        metrics.agentAddButtonVisible ||
+        (metrics.agentSidebarBottom > 0 &&
+          !metrics.mobileAgentLauncherVisible &&
+          metrics.suggestedPromptCount < 3) ||
+        (metrics.agentChatInputBottom > 0 &&
+          metrics.agentChatInputBottom < metrics.agentChatBottom - 100) ||
+        metrics.theme !== screenshotTheme ||
+        metrics.overflowing.length
+      ) {
+        failures.push(metrics);
+      }
     }
-    console.log(JSON.stringify(metrics));
-    if (
-      metrics.docScrollWidth > metrics.innerWidth + 1 ||
-      metrics.bodyScrollWidth > metrics.innerWidth + 1 ||
-      metrics.agentSidebarBottom > metrics.innerHeight + 1 ||
-      (route === shellRoute && !metrics.mobileAgentLauncherVisible) ||
-      metrics.agentAddButtonVisible ||
-      (metrics.agentSidebarBottom > 0 &&
-        !metrics.mobileAgentLauncherVisible &&
-        metrics.suggestedPromptCount < 3) ||
-      (metrics.agentChatInputBottom > 0 &&
-        metrics.agentChatInputBottom < metrics.agentChatBottom - 100) ||
-      metrics.theme !== screenshotTheme ||
-      metrics.overflowing.length
-    ) {
-      failures.push(metrics);
-    }
+    await assertRunSetupSteps(page, baseUrl, runSetupRoute, viewport, failures);
+    await assertWorkspaceReportStates(
+      page,
+      baseUrl,
+      workspaceReportsRoute,
+      workspaceReportRoute,
+      viewport,
+      failures,
+    );
+    await assertTokenAccessConfirmation(
+      page,
+      baseUrl,
+      tokenAccessRoute,
+      viewport,
+      failures,
+    );
+    await assertRunDetailState(
+      page,
+      baseUrl,
+      runDetailRoute,
+      viewport,
+      failures,
+    );
+    await assertRunHistoryState(
+      page,
+      baseUrl,
+      runHistoryRoute,
+      viewport,
+      failures,
+    );
   }
+  await page.setViewportSize(mobileViewports[0]);
   await page.goto(`${baseUrl}${shellRoute}`, { waitUntil: "load" });
   await page.getByRole("button", { name: "Open FidesLayer agent" }).click();
-  await page.waitForTimeout(300);
+  await page
+    .locator(".agent-assistant-page")
+    .waitFor({ state: "visible", timeout: 3_000 });
   const mobileAgentNavigation = await page.evaluate(() => ({
     route: location.pathname,
     assistantVisible: Boolean(
@@ -375,34 +501,11 @@ try {
   for (const viewport of headerViewports) {
     await page.setViewportSize(viewport);
     await page.goto(`${baseUrl}${shellRoute}`, { waitUntil: "load" });
+    await page
+      .locator(".top-navbar")
+      .waitFor({ state: "visible", timeout: 10_000 });
     await page.waitForTimeout(700);
-    const headerMetrics = await page.evaluate(() => {
-      const navbar = document.querySelector(".top-navbar");
-      const style = navbar ? window.getComputedStyle(navbar) : null;
-      const controls = Array.from(
-        document.querySelectorAll(
-          ".top-navbar a, .top-navbar button, .top-navbar input",
-        ),
-      ).map((element) => {
-        const rect = element.getBoundingClientRect();
-        return {
-          label:
-            element.getAttribute("aria-label") ||
-            element.textContent?.trim() ||
-            element.tagName.toLowerCase(),
-          left: Math.round(rect.left),
-          right: Math.round(rect.right),
-          top: Math.round(rect.top),
-          bottom: Math.round(rect.bottom),
-        };
-      });
-      return {
-        display: style?.display ?? null,
-        docScrollWidth: document.documentElement.scrollWidth,
-        bodyScrollWidth: document.body.scrollWidth,
-        controls,
-      };
-    });
+    const headerMetrics = await collectHeaderMetrics(page);
     const navbarBounds = await page.locator(".top-navbar").boundingBox();
     if (navbarBounds) {
       await page.screenshot({
@@ -433,12 +536,7 @@ try {
     (await agentDesktopLocator.count()) > 0
       ? await agentDesktopLocator.boundingBox()
       : null;
-  await page.evaluate(() => {
-    document.querySelectorAll("*").forEach((element) => {
-      if (window.getComputedStyle(element).position === "fixed")
-        element.remove();
-    });
-  });
+  await removeFloatingElementsOutsideLayout(page);
   if (agentDesktopBounds)
     await page.screenshot({
       path: agentDesktopScreenshot,
@@ -462,6 +560,257 @@ try {
   process.exit(process.exitCode ?? 0);
 }
 
+async function assertRunSetupSteps(page, baseUrl, route, viewport, failures) {
+  await page.goto(`${baseUrl}${route}`, { waitUntil: "load" });
+  const steps = page.locator(".setup-stepper button");
+  try {
+    await steps.first().waitFor({ state: "visible", timeout: 3_000 });
+  } catch {
+    const alerts = await page.locator('[role="alert"]').allTextContents();
+    const mainText = await page.locator("main").innerText();
+    failures.push({
+      runSetup: { viewport, error: "stepper missing", alerts, mainText },
+    });
+    return;
+  }
+  const stepCount = await steps.count();
+  for (let index = 0; index < stepCount; index += 1) {
+    await steps.nth(index).click();
+    await page.waitForTimeout(150);
+    await removeFloatingElementsOutsideLayout(page);
+    const metrics = await collectMobileOverflowMetrics(page);
+    const activeStep = await steps.nth(index).getAttribute("aria-current");
+    console.log(JSON.stringify({ runSetup: { viewport, index, metrics } }));
+    if (
+      activeStep !== "step" ||
+      metrics.docScrollWidth > metrics.innerWidth + 1 ||
+      metrics.bodyScrollWidth > metrics.innerWidth + 1 ||
+      metrics.overflowing.length
+    )
+      failures.push({ runSetup: { viewport, index, metrics } });
+  }
+}
+
+async function assertRunHistoryState(page, baseUrl, route, viewport, failures) {
+  await page.goto(`${baseUrl}${route}`, { waitUntil: "load" });
+  const heading = page.getByRole("heading", { name: "Run history" });
+  const pageTwo = page
+    .locator('[aria-label="Run history pages"]')
+    .locator("button, a")
+    .filter({ hasText: "2" })
+    .first();
+  const attentionOnly = page.getByRole("checkbox", {
+    name: "Show only Runs needing attention",
+  });
+  const clearFilters = page.getByRole("button", { name: "Clear filters" });
+  try {
+    await heading.waitFor({ state: "visible", timeout: 3_000 });
+    await page.getByRole("button", { name: "Download CSV" }).waitFor({
+      state: "visible",
+      timeout: 1_000,
+    });
+    await pageTwo.click();
+    await page.waitForTimeout(150);
+    const onPageTwo = new URL(page.url()).searchParams.get("page") === "2";
+    await attentionOnly.click();
+    await page.waitForURL((url) => url.searchParams.get("attention") === "1");
+    const attentionFilterApplied =
+      new URL(page.url()).searchParams.get("attention") === "1";
+    const attentionNotice = page.getByText(
+      "Showing Runs that need attention: blocked or failed.",
+    );
+    await attentionNotice.waitFor({ state: "visible", timeout: 3_000 });
+    const attentionNoticeVisible = await attentionNotice.isVisible();
+    await clearFilters.click();
+    await page.waitForTimeout(150);
+    await removeFloatingElementsOutsideLayout(page);
+    const metrics = await collectMobileOverflowMetrics(page);
+    const filtersReset = new URL(page.url()).search === "";
+    const resultsText = await page
+      .locator('[aria-live="polite"]')
+      .allTextContents();
+    console.log(
+      JSON.stringify({
+        runHistory: {
+          viewport,
+          metrics,
+          onPageTwo,
+          attentionFilterApplied,
+          attentionNoticeVisible,
+          filtersReset,
+          resultsText,
+        },
+      }),
+    );
+    if (
+      !onPageTwo ||
+      !attentionFilterApplied ||
+      !attentionNoticeVisible ||
+      !filtersReset ||
+      metrics.docScrollWidth > metrics.innerWidth + 1 ||
+      metrics.bodyScrollWidth > metrics.innerWidth + 1 ||
+      metrics.overflowing.length
+    ) {
+      failures.push({
+        runHistory: {
+          viewport,
+          metrics,
+          onPageTwo,
+          attentionFilterApplied,
+          attentionNoticeVisible,
+          filtersReset,
+          resultsText,
+        },
+      });
+    }
+  } catch (error) {
+    const alerts = await page.locator('[role="alert"]').allTextContents();
+    const mainText = await page.locator("main").innerText();
+    failures.push({
+      runHistory: {
+        viewport,
+        error: error instanceof Error ? error.message : String(error),
+        alerts,
+        mainText,
+      },
+    });
+  }
+}
+
+async function assertRunDetailState(page, baseUrl, route, viewport, failures) {
+  await page.addInitScript(() => {
+    window.confirm = () => false;
+  });
+  await page.goto(`${baseUrl}${route}`, { waitUntil: "load" });
+  const detail = page.locator(".detail");
+  const deleteRun = page.getByRole("button", { name: "Delete" });
+  try {
+    await detail.waitFor({ state: "visible", timeout: 3_000 });
+    await deleteRun.waitFor({ state: "visible", timeout: 1_000 });
+    await deleteRun.click();
+    await removeFloatingElementsOutsideLayout(page);
+    const metrics = await collectMobileOverflowMetrics(page);
+    const evidenceLoaded =
+      (await page.getByText(`Summary ${longToken}`).count()) > 0;
+    console.log(
+      JSON.stringify({ runDetail: { viewport, metrics, evidenceLoaded } }),
+    );
+    if (
+      !evidenceLoaded ||
+      metrics.docScrollWidth > metrics.innerWidth + 1 ||
+      metrics.bodyScrollWidth > metrics.innerWidth + 1 ||
+      metrics.overflowing.length
+    )
+      failures.push({ runDetail: { viewport, metrics, evidenceLoaded } });
+  } catch (error) {
+    const alerts = await page.locator('[role="alert"]').allTextContents();
+    const mainText = await page.locator("body").innerText();
+    failures.push({
+      runDetail: {
+        viewport,
+        error: error instanceof Error ? error.message : String(error),
+        alerts,
+        mainText,
+        route: await page.evaluate(() => location.pathname),
+      },
+    });
+  }
+}
+
+async function assertTokenAccessConfirmation(
+  page,
+  baseUrl,
+  route,
+  viewport,
+  failures,
+) {
+  await page.goto(`${baseUrl}${route}`, { waitUntil: "load" });
+  const card = page.locator(".token-access-options");
+  try {
+    await card.waitFor({ state: "visible", timeout: 3_000 });
+    await page.locator(".token-access-options + .use-in-run-link").click();
+    await page
+      .getByRole("alertdialog")
+      .waitFor({ state: "visible", timeout: 1_000 });
+    await removeFloatingElementsOutsideLayout(page);
+    const metrics = await collectMobileOverflowMetrics(page);
+    console.log(JSON.stringify({ tokenAccess: { viewport, metrics } }));
+    if (
+      metrics.docScrollWidth > metrics.innerWidth + 1 ||
+      metrics.bodyScrollWidth > metrics.innerWidth + 1 ||
+      metrics.overflowing.length
+    )
+      failures.push({ tokenAccess: { viewport, metrics } });
+  } catch {
+    failures.push({
+      tokenAccess: { viewport, error: "capability confirmation missing" },
+    });
+  }
+}
+
+async function assertWorkspaceReportStates(
+  page,
+  baseUrl,
+  reportsRoute,
+  reportRoute,
+  viewport,
+  failures,
+) {
+  await page.goto(`${baseUrl}${reportsRoute}`, { waitUntil: "load" });
+  const reportList = page.locator(".report-registry-list");
+  try {
+    await reportList.waitFor({ state: "visible", timeout: 3_000 });
+    await page.getByRole("button", { name: "Delete" }).click();
+    const confirmation = page.getByRole("dialog", { name: "Delete" });
+    await confirmation.waitFor({ state: "visible", timeout: 1_000 });
+    const metrics = await collectMobileOverflowMetrics(page);
+    console.log(JSON.stringify({ workspaceReports: { viewport, metrics } }));
+    if (
+      metrics.docScrollWidth > metrics.innerWidth + 1 ||
+      metrics.bodyScrollWidth > metrics.innerWidth + 1 ||
+      metrics.overflowing.length
+    )
+      failures.push({ workspaceReports: { viewport, metrics } });
+    await confirmation.getByRole("button", { name: "Cancel" }).click();
+    await confirmation.waitFor({ state: "hidden", timeout: 1_000 });
+  } catch {
+    failures.push({
+      workspaceReports: {
+        viewport,
+        error: "catalogue or delete confirmation missing",
+      },
+    });
+  }
+
+  await page.goto(`${baseUrl}${reportRoute}`, { waitUntil: "load" });
+  const reportForm = page.locator(".workspace-report-form");
+  try {
+    await reportForm.waitFor({ state: "visible", timeout: 3_000 });
+    const metrics = await collectMobileOverflowMetrics(page);
+    const templateVisible = await page
+      .locator(".workspace-report-template")
+      .isVisible();
+    console.log(
+      JSON.stringify({
+        workspaceReportEditor: { viewport, metrics, templateVisible },
+      }),
+    );
+    if (
+      !templateVisible ||
+      metrics.docScrollWidth > metrics.innerWidth + 1 ||
+      metrics.bodyScrollWidth > metrics.innerWidth + 1 ||
+      metrics.overflowing.length
+    )
+      failures.push({
+        workspaceReportEditor: { viewport, metrics, templateVisible },
+      });
+  } catch {
+    failures.push({
+      workspaceReportEditor: { viewport, error: "editor form missing" },
+    });
+  }
+}
+
 async function stopServer() {
   if (server.exitCode !== null || server.signalCode !== null) return;
   const exited = new Promise((resolve) => server.once("exit", resolve));
@@ -483,7 +832,7 @@ function killServerGroup(signal) {
 }
 
 async function waitForServer() {
-  const deadline = Date.now() + 30_000;
+  const deadline = Date.now() + 60_000;
   while (Date.now() < deadline) {
     try {
       const response = await fetch(baseUrl);
@@ -491,5 +840,5 @@ async function waitForServer() {
     } catch {}
     await new Promise((resolve) => setTimeout(resolve, 250));
   }
-  throw new Error(`Vite server did not start. Logs:\n${logs.join("")}`);
+  throw new Error(`Next dev server did not start. Logs:\n${logs.join("")}`);
 }

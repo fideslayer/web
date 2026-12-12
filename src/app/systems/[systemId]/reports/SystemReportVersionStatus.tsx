@@ -1,4 +1,4 @@
-import { Button, Stack, Text } from "@mantine/core";
+import { Alert, Button, Stack, Text } from "@mantine/core";
 
 import { useReportVersionsQuery } from "../../../queries/workspaceReports";
 import { useTranslation } from "../../../../i18n";
@@ -25,19 +25,25 @@ export function SystemReportVersionStatus({
 
   if (versionsQuery.isError)
     return (
-      <Stack align="flex-start" gap={4}>
-        <Text c="dimmed" size="sm">
-          {t("ui.workspaceReports.versionHistoryLoadFailed")}
-        </Text>
-        <Button
-          loading={versionsQuery.isFetching}
-          onClick={() => void versionsQuery.refetch()}
-          size="compact-sm"
-          variant="light"
-        >
-          {t("ui.workspaceReports.retry")}
-        </Button>
-      </Stack>
+      <Alert
+        color="red"
+        role="alert"
+        title={t("ui.workspaceReports.versionHistoryLoadFailed")}
+      >
+        <Stack align="flex-start" gap="xs">
+          <Text size="sm">
+            {t("ui.workspaceReports.versionHistoryLoadFailedDescription")}
+          </Text>
+          <Button
+            loading={versionsQuery.isFetching}
+            onClick={() => void versionsQuery.refetch()}
+            size="compact-sm"
+            variant="light"
+          >
+            {t("ui.workspaceReports.retry")}
+          </Button>
+        </Stack>
+      </Alert>
     );
 
   const latestVersion = latestReportVersion(versionsQuery.data ?? []);

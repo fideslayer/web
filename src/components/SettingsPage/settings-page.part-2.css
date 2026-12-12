@@ -1,9 +1,8 @@
-
 .summary-label,
 .environment-number {
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 800;
+  color: var(--fl-color-text-muted);
+  font-size: var(--fl-typography-font-size-body-xs);
+  font-weight: var(--fl-typography-font-weight-heavy);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -11,8 +10,8 @@
 .environment-management-layout {
   align-items: start;
   display: grid;
-  gap: 16px;
-  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: var(--fl-layout-space-4);
+  grid-template-columns: minmax(0, 1fr) 20rem;
   min-width: 0;
 }
 
@@ -30,7 +29,7 @@
 .environment-save-bar {
   align-items: center;
   display: flex;
-  gap: 12px;
+  gap: var(--fl-layout-space-3);
   justify-content: space-between;
   min-width: 0;
 }
@@ -55,20 +54,32 @@
   width: 100%;
 }
 
-.environment-access-policy { border: 1px dashed var(--border); border-radius: 14px; display: grid; gap: 10px; margin: 0; padding: 12px; }
-.environment-access-policy legend { font-weight: 800; padding: 0 6px; }
-.environment-access-policy p { margin: 0; }
+.environment-access-policy {
+  border: var(--fl-stroke-width-default) dashed var(--fl-color-border-default);
+  border-radius: 0.875rem;
+  display: grid;
+  gap: var(--fl-layout-space-2-5);
+  margin: 0;
+  padding: var(--fl-layout-space-3);
+}
+.environment-access-policy legend {
+  font-weight: var(--fl-typography-font-weight-heavy);
+  padding: 0 var(--fl-layout-space-1-5);
+}
+.environment-access-policy p {
+  margin: 0;
+}
 
 .environment-settings .environment-map-editor {
   display: grid;
-  gap: 12px;
+  gap: var(--fl-layout-space-3);
 }
 
 .environment-run-impact {
   display: grid;
-  gap: 14px;
+  gap: var(--fl-layout-space-3-5);
   position: sticky;
-  top: 20px;
+  top: 1.25rem;
 }
 
 .environment-run-impact h3,
@@ -77,11 +88,11 @@
 }
 
 .environment-run-impact ol {
-  color: var(--muted);
+  color: var(--fl-color-text-muted);
   display: grid;
-  gap: 10px;
+  gap: var(--fl-layout-space-2-5);
   margin: 0;
-  padding-left: 20px;
+  padding-left: var(--fl-layout-space-5);
 }
 
 .selected-environment-receipt p {

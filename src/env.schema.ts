@@ -1,3 +1,4 @@
+// shortcut: zod stays in the shell because Auth0 config validates env at startup; build-time validation would change the missing-config screen.
 import { z } from "zod";
 
 const optionalText = z.string().trim().min(1).optional();
@@ -25,6 +26,8 @@ const publicEnvSchema = z.object({
   VITE_DEV_AUTH_BYPASS: z.enum(["true", "false"]).optional(),
   VITE_OTEL_COLLECTOR_ORIGIN: optionalHttpUrl,
   VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: optionalRelativeOrHttpUrl,
+  VITE_POSTHOG_HOST: optionalRelativeOrHttpUrl,
+  VITE_POSTHOG_KEY: optionalText,
   VITE_SCREENSHOT_MODE: z.enum(["true", "false"]).optional(),
 });
 
@@ -53,12 +56,24 @@ const clientEnvSchema = z.preprocess(
 
 type ClientEnv = z.infer<typeof publicEnvSchema>;
 
+/** Build args often arrive as "" when unset, so blank values count as unset. */
+function withoutBlankValues(
+  raw: Record<string, string | undefined>,
+): Record<string, string | undefined> {
+  return Object.fromEntries(
+    Object.entries(raw).map(([key, value]) => [
+      key,
+      typeof value === "string" && value.trim() === "" ? undefined : value,
+    ]),
+  );
+}
+
 export function parseClientEnv(raw: Record<string, string | undefined>) {
-  return clientEnvSchema.safeParse(raw);
+  return clientEnvSchema.safeParse(withoutBlankValues(raw));
 }
 
 export function normalizeClientEnv(
   raw: Record<string, string | undefined>,
 ): ClientEnv {
-  return publicEnvSchema.parse(raw);
+  return publicEnvSchema.parse(withoutBlankValues(raw));
 }

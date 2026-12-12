@@ -1,6 +1,7 @@
 import { Alert, Button, Stack } from "@mantine/core";
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useTranslation } from "../../../i18n";
 import { runSetupPathForFlow } from "../../run-setup-flow-path";
 import { useStartRunMutation } from "../../queries/flowsAndRuns";
@@ -18,7 +19,7 @@ export function FlowRunAction({
   workspaceName,
 }: FlowRunActionProps) {
   const { t } = useTranslation();
-  const navigate = useNavigate();
+  const router = useRouter();
   const startRunMutation = useStartRunMutation();
   const runSetupPath = runSetupPathForFlow(workspaceName, flowId);
   const [startRunError, setStartRunError] = useState<string | null>(null);
@@ -27,7 +28,7 @@ export function FlowRunAction({
     setStartRunError(null);
     try {
       const run = await startRunMutation.mutateAsync({ flowId });
-      void navigate(systemRunDetailPath(workspaceName, systemId, run.id));
+      void router.push(systemRunDetailPath(workspaceName, systemId, run.id));
     } catch (error_) {
       setStartRunError(
         error_ instanceof Error ? error_.message : String(error_),
@@ -39,7 +40,7 @@ export function FlowRunAction({
     <Stack align="flex-start" gap="xs">
       <Button
         component={Link}
-        to={runSetupPath}
+        href={runSetupPath}
         type="button"
         variant="outline"
       >
@@ -53,8 +54,17 @@ export function FlowRunAction({
         {t("ui.coverage.start")}
       </Button>
       {startRunError ? (
-        <Alert color="red" role="alert" title={t("ui.coverage.startFailed")}>
-          {startRunError}
+        <Alert color="red" role="alert" title={t("ui.flow.runStartFailed")}>
+          <Stack align="flex-start" gap="xs">
+            <span>{startRunError}</span>
+            <Button
+              loading={startRunMutation.isPending}
+              onClick={() => void startRun()}
+              variant="light"
+            >
+              {t("ui.flow.runStartRetry")}
+            </Button>
+          </Stack>
         </Alert>
       ) : null}
     </Stack>

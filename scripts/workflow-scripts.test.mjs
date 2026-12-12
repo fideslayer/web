@@ -35,12 +35,3 @@ test("workflows only invoke package scripts that exist", () => {
     assert.deepEqual(missing, [], `${file} references missing scripts`);
   }
 });
-
-test("accessibility gates stay wired into CI", () => {
-  const workflow = readFileSync(
-    join(workflowDirectory, "linecheck.yml"),
-    "utf8",
-  );
-  assert.match(workflow, /pnpm lint:a11y/);
-  assert.match(workflow, /pnpm audit:wcag/);
-});

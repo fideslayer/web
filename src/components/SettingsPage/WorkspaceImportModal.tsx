@@ -23,7 +23,8 @@ export function WorkspaceImportModal({
       plan={plan}
       targetWorkspaceName={targetWorkspaceName}
       onApprove={async () => {
-        await decideWorkspaceImport(plan.planId, "approve");
+        // screenshot-policy: nonvisual-query-rewire — forward Registry results; PlanImportView owns the reviewed success UI.
+        return decideWorkspaceImport(plan.planId, "approve");
       }}
       onDeny={async () => {
         await decideWorkspaceImport(plan.planId, "deny");

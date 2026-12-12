@@ -1,5 +1,5 @@
 import { Button, Group, Paper, Stack, Text } from "@mantine/core";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 
 import type { Flow, SystemReport } from "../../../../apiTypes";
 import { useTranslation } from "../../../../i18n";
@@ -16,6 +16,8 @@ type SystemReportCatalogItemProperties = {
   onRetryFlowUsage: () => void;
   report: SystemReport;
   returnTo: string;
+  systemId: string;
+  workspaceId: string | null;
   workspaceName: string | undefined;
 };
 
@@ -27,6 +29,8 @@ export function SystemReportCatalogItem({
   onRetryFlowUsage,
   report,
   returnTo,
+  systemId,
+  workspaceId,
   workspaceName,
 }: SystemReportCatalogItemProperties) {
   const { t } = useTranslation();
@@ -55,10 +59,12 @@ export function SystemReportCatalogItem({
               label={t("ui.workspaceReports.edit")}
               reportId={report.id}
               returnTo={returnTo}
+              systemId={systemId}
+              workspaceId={workspaceId}
               workspaceName={workspaceName}
             />
             {flowPath ? (
-              <Button component={Link} size="compact-sm" to={flowPath}>
+              <Button component={Link} size="compact-sm" href={flowPath}>
                 {t("ui.system.reportsUseInFlow")}
               </Button>
             ) : null}

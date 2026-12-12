@@ -1,0 +1,61 @@
+@import "./dashboard-agent.css";
+@import "./dashboard-agent-compact.css";
+@import "./plugins/clock/dashboard-clock.css";
+@import "./plugins/four-actions/four-actions.css";
+
+.dynamic-dashboard-grid.spg-root {
+  --spg-canvas: var(--fl-color-bg-default);
+  --spg-foreground: var(--fl-color-text-default);
+  --spg-muted: var(--fl-color-text-muted);
+  --spg-border: var(--fl-color-border-default);
+  --spg-surface: var(--fl-color-bg-subtle);
+  --spg-surface-hover: var(--fl-color-bg-subtle);
+  --spg-surface-raised: var(--fl-color-bg-subtle);
+  --spg-control: var(--fl-color-bg-default);
+  --spg-focus: var(--fl-color-action-primary-default);
+  --spg-accent: var(--fl-color-action-primary-default);
+  --spg-accent-hover: var(--fl-color-action-primary-hover);
+  --spg-on-accent: var(--fl-color-text-on-primary);
+  --spg-shadow: transparent;
+  --spg-highlight: var(--fl-color-border-default);
+
+  position: relative;
+  inset: auto;
+  height: calc(100dvh - 9rem);
+  min-height: 32rem;
+  width: 100%;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Keep physical cells stable, including in RTL. The package owns stage
+   geometry (32–33, expanding over 22–23), occlusion and pin behavior. */
+.dashboard-viewport {
+  direction: ltr;
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.dynamic-dashboard-grid.spg-root {
+  min-width: 48rem;
+}
+
+/* Two physical center cells form one viewport-wide assistant on phones;
+   side columns remain reachable by native horizontal scrolling. */
+@media (max-width: 48rem) {
+  .dynamic-dashboard-grid.spg-root {
+    min-width: 0;
+    height: calc(100dvh - 10rem);
+    width: calc(200% + var(--spg-gap));
+  }
+}
+
+.dynamic-dashboard-grid .spg-grid {
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) minmax(20rem, 1.5fr) !important;
+}
+
+.dynamic-dashboard-grid .spg-stage[data-state="expanded"] {
+  grid-row: 2 / 4 !important;
+  height: 100% !important;
+}

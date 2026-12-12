@@ -1,5 +1,5 @@
 import { Button } from "@mantine/core";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { useTranslation } from "../../../../i18n";
 import { APP_PATHS } from "../../../paths";
 import { systemReportCreationPath } from "../../../system-report-navigation";
@@ -23,7 +23,7 @@ export function SystemReportCreationAction({
   );
 
   return (
-    <Button component={Link} to={reportCreationPath}>
+    <Button component={Link} href={reportCreationPath}>
       {t("ui.workspaceReports.create")}
     </Button>
   );

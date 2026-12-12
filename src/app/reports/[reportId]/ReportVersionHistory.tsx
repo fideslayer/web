@@ -53,7 +53,9 @@ export function ReportVersionHistory({
             title={t("ui.workspaceReports.versionHistoryLoadFailed")}
           >
             <Stack align="flex-start" gap="xs">
-              <Text>{String(error)}</Text>
+              <Text>
+                {t("ui.workspaceReports.versionHistoryLoadFailedDescription")}
+              </Text>
               <Button onClick={onRetry} variant="light">
                 {t("ui.workspaceReports.retry")}
               </Button>

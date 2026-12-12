@@ -48,6 +48,17 @@ export function selectedEnvironmentKey(state: EnvironmentPromptState): string {
   return selectedEnvironment(state)?.name.trim() || state.selectedEnvironment;
 }
 
+// screenshot-policy: nonvisual-query-rewire (request normalization only)
+export function selectedEnvironmentReference(
+  state: EnvironmentPromptState,
+  fallbackSystemId?: string | null,
+) {
+  const environment = selectedEnvironment(state);
+  const key = environment?.name.trim() || environment?.id;
+  const system_id = environment?.systemId?.trim() || fallbackSystemId?.trim();
+  return key && system_id ? { key, system_id } : null;
+}
+
 export function updateEnvironment(
   state: EnvironmentPromptState,
   id: string,

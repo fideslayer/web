@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { TokenAttributeProfile } from "../../../api";
 import { useTranslation } from "../../../i18n";
+import { CapabilityProfileConfirmation } from "./capability-profile-confirmation";
 
 const READ_CAPABILITY = "read";
 const WRITE_CAPABILITY = "write";
@@ -25,6 +26,15 @@ export function CapabilityProfileCard({
     profile.requested_capabilities,
   );
   const [confirming, setConfirming] = useState(false);
+  const reviewButtonReference = useRef<HTMLButtonElement>(null);
+
+  const closeConfirmation = () => {
+    setConfirming(false);
+    globalThis.requestAnimationFrame(() =>
+      reviewButtonReference.current?.focus(),
+    );
+  };
+
   const toggle = (capability: string) => {
     setRequestedCapabilities((current) =>
       current.includes(capability)
@@ -33,8 +43,12 @@ export function CapabilityProfileCard({
     );
   };
   const save = async () => {
-    await onSave(requestedCapabilities);
-    setConfirming(false);
+    try {
+      await onSave(requestedCapabilities);
+      closeConfirmation();
+    } catch {
+      // The parent mutation state renders the accessible error and leaves retry in context.
+    }
   };
 
   return (
@@ -91,45 +105,19 @@ export function CapabilityProfileCard({
       {!confirming ? (
         <button
           className="use-in-run-link"
+          ref={reviewButtonReference}
           type="button"
           onClick={() => setConfirming(true)}
         >
           {t("ui.tokenAccess.review")}
         </button>
       ) : (
-        <div
-          className="token-access-confirmation"
-          role="alertdialog"
-          aria-labelledby="token-access-confirmation-title"
-          aria-describedby="token-access-confirmation-description"
-        >
-          <h4 id="token-access-confirmation-title">
-            {t("ui.tokenAccess.confirmTitle")}
-          </h4>
-          <p id="token-access-confirmation-description">
-            {t("ui.tokenAccess.confirmDescription")}
-          </p>
-          <div className="settings-actions">
-            <button
-              className="secondary-button"
-              disabled={isPending}
-              type="button"
-              onClick={() => setConfirming(false)}
-            >
-              {t("ui.tokenAccess.cancel")}
-            </button>
-            <button
-              className="use-in-run-link"
-              disabled={isPending}
-              type="button"
-              onClick={() => void save()}
-            >
-              {isPending
-                ? t("ui.tokenAccess.saving")
-                : t("ui.tokenAccess.confirm")}
-            </button>
-          </div>
-        </div>
+        <CapabilityProfileConfirmation
+          isPending={isPending}
+          onCancel={closeConfirmation}
+          onConfirm={() => void save()}
+          requestedCapabilities={requestedCapabilities}
+        />
       )}
     </div>
   );

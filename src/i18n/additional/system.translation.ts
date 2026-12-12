@@ -1,6 +1,8 @@
 // cspell:disable
 
 import { SYSTEM_ENVIRONMENT_READINESS_TRANSLATIONS } from "./system-environment-readiness.translation";
+import { SYSTEM_ENFORCEMENT_TRANSLATIONS } from "./system-enforcement.translation";
+import { SYSTEM_ENFORCEMENT_OFF_TRANSLATIONS } from "./system-enforcement-off.translation";
 import { SYSTEM_REPORTS_TRANSLATIONS } from "./system-reports.translation";
 import { SYSTEM_FLOW_READINESS_TRANSLATIONS } from "./system-flow-readiness.translation";
 import { SYSTEM_REPORT_READINESS_TRANSLATIONS } from "./system-report-readiness.translation";
@@ -18,6 +20,8 @@ export const SYSTEM_TRANSLATIONS = {
     "ui.system.pageDescription":
       "Manage this System's Flows and Environments from one System page.",
     ...SYSTEM_SETTINGS_TRANSLATIONS.en,
+    ...SYSTEM_ENFORCEMENT_TRANSLATIONS.en,
+    ...SYSTEM_ENFORCEMENT_OFF_TRANSLATIONS.en,
     "ui.system.configuration": "System configuration",
     "ui.system.configurationDescription":
       "Update the System and its Environments.",
@@ -49,6 +53,8 @@ export const SYSTEM_TRANSLATIONS = {
     "ui.system.pageDescription":
       "इस सिस्टम के प्रवाह और वातावरण को एक सिस्टम पेज से प्रबंधित करें।",
     ...SYSTEM_SETTINGS_TRANSLATIONS.hi,
+    ...SYSTEM_ENFORCEMENT_TRANSLATIONS.hi,
+    ...SYSTEM_ENFORCEMENT_OFF_TRANSLATIONS.hi,
     "ui.system.configuration": "प्रणाली विन्यास",
     "ui.system.configurationDescription":
       "सिस्टम और उसके परिवेश को अपडेट करें।",
@@ -80,6 +86,8 @@ export const SYSTEM_TRANSLATIONS = {
     "ui.system.pageDescription":
       "Gestiona los flujos y entornos de este sistema desde una sola página.",
     ...SYSTEM_SETTINGS_TRANSLATIONS.es,
+    ...SYSTEM_ENFORCEMENT_TRANSLATIONS.es,
+    ...SYSTEM_ENFORCEMENT_OFF_TRANSLATIONS.es,
     "ui.system.configuration": "Configuración del sistema",
     "ui.system.configurationDescription":
       "Actualiza el sistema y sus entornos.",
@@ -110,6 +118,8 @@ export const SYSTEM_TRANSLATIONS = {
     "ui.system.pageEyebrow": "מערכת",
     "ui.system.pageDescription": "ניהול הזרימות והסביבות של מערכת זו מדף אחד.",
     ...SYSTEM_SETTINGS_TRANSLATIONS.he,
+    ...SYSTEM_ENFORCEMENT_TRANSLATIONS.he,
+    ...SYSTEM_ENFORCEMENT_OFF_TRANSLATIONS.he,
     "ui.system.configuration": "הגדרות מערכת",
     "ui.system.configurationDescription": "עדכון המערכת והסביבות שלה.",
     "ui.system.edit": "עריכת מערכות וסביבות",

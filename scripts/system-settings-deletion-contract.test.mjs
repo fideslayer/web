@@ -5,7 +5,9 @@ import { test } from "vitest";
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 
 test("System Settings deletes only after an exact name confirmation", () => {
-  const page = read("../src/app/systems/[systemId]/settings/page.tsx");
+  const card = read(
+    "../src/app/systems/[systemId]/settings/SystemDeleteSettingsCard.tsx",
+  );
   const queries = read("../src/app/queries/workspaceData.ts");
 
   assert.match(
@@ -15,39 +17,43 @@ test("System Settings deletes only after an exact name confirmation", () => {
   assert.match(queries, /system_id: systemId/);
   assert.match(queries, /useDeleteSystemMutation/);
   assert.match(
-    page,
+    card,
     /confirmationName === system\.name && !deleteSystem\.isPending/,
   );
-  assert.match(page, /disabled=\{!canConfirmDeletion\}/);
-  assert.match(page, /await deleteSystem\.mutateAsync\(system\.id\)/);
-  assert.match(page, /setSelectedSystemId\(null\);/);
+  assert.match(card, /disabled=\{!canConfirmDeletion\}/);
+  assert.match(card, /await deleteSystem\.mutateAsync\(system\.id\)/);
+  assert.match(card, /dispatch\(selectSystem\(null\)\);/);
   assert.match(
-    page,
-    /window\.location\.replace\([\s\S]*workspaceName[\s\S]*APP_PATHS\.home/,
+    card,
+    /router\.replace\([\s\S]*workspaceName[\s\S]*APP_PATHS\.home/,
   );
-  assert.doesNotMatch(page, /void navigate\(/);
+  assert.doesNotMatch(card, /void router\.push\(/);
 });
 
 test("Cancel discards a previously typed System-name confirmation", () => {
-  const page = read("../src/app/systems/[systemId]/settings/page.tsx");
+  const card = read(
+    "../src/app/systems/[systemId]/settings/SystemDeleteSettingsCard.tsx",
+  );
 
   assert.match(
-    page,
+    card,
     /function closeConfirmation\(\)[\s\S]*setConfirmationOpen\(false\)[\s\S]*setConfirmationName\(""\)[\s\S]*setError\(null\)/,
   );
-  assert.match(page, /onClose=\{closeConfirmation\}/);
-  assert.match(page, /onClick=\{closeConfirmation\}/);
+  assert.match(card, /onClose=\{closeConfirmation\}/);
+  assert.match(card, /onClick=\{closeConfirmation\}/);
 });
 
 test("workspace System Settings uses the active scoped route and returns home after deletion", () => {
   const paths = read("../src/app/paths.ts");
-  const router = read("../src/app/systems/[systemId]/router.tsx");
-  const page = read("../src/app/systems/[systemId]/settings/page.tsx");
+  const systemSettingsRoute = read("../src/next/SystemSettingsRoute.tsx");
+  const card = read(
+    "../src/app/systems/[systemId]/settings/SystemDeleteSettingsCard.tsx",
+  );
 
   assert.match(
     paths,
     /workspaceSystemSettings:\s*"workspace\/:workspaceName\/systems\/:systemId\/settings"/,
   );
-  assert.match(router, /path: "settings", element: <SystemSettingsPage \/>/);
-  assert.match(page, /\? `\/\$\{encodeURIComponent\(workspaceName\)\}`/);
+  assert.match(systemSettingsRoute, /<SystemSettingsPage\s*\/>/);
+  assert.match(card, /\? `\/\$\{encodeURIComponent\(workspaceName\)\}`/);
 });

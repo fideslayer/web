@@ -11,6 +11,7 @@ import type {
   StartValidationRunsResponsePayload,
   ValidationResponse,
 } from "./apiRunNormalization";
+import type { components as registryComponents } from "./generated/registry";
 import type {
   Run,
   StartValidationRunsRequest,
@@ -18,19 +19,20 @@ import type {
   Validation,
 } from "./apiTypes";
 
+type EnvironmentRef = registryComponents["schemas"]["EnvironmentRef"];
+
 export const runApi = {
   deleteAccount: () => requestApi<void>("/account", { method: "DELETE" }),
   listRuns: async () =>
     (await requestApi<RunResponse[]>("/runs")).map(normalizeRun),
   getRun: async (runId: string) =>
     normalizeRun(await requestApi<RunResponse>(`/runs/${runId}`)),
-  createRun: async (flowId: string, environmentKey?: string | null) =>
+  createRun: async (flowId: string, environment?: EnvironmentRef | null) =>
     normalizeRun(
-      await requestApi<RunResponse>("/runs", {
+      await requestApi<RunResponse>(`/flows/${flowId}/runs`, {
         method: "POST",
         body: JSON.stringify({
-          flow_id: flowId,
-          environment_key: environmentKey ?? null,
+          environment: environment ?? null,
         }),
       }),
     ),
@@ -90,14 +92,14 @@ export const runApi = {
     normalizeEvidence(
       await requestApi<EvidenceResponse>(`/runs/${runId}/evidence`),
     ),
-  startRun: async (flowId: string, environmentKey?: string | null) =>
+  startRun: async (flowId: string, environment?: EnvironmentRef | null) =>
     normalizeRun(
       await requestApi<RunResponse>(
-        `/runs/${flowId}/start`,
-        environmentKey
+        `/flows/${flowId}/runs`,
+        environment
           ? {
               method: "POST",
-              body: JSON.stringify({ environment_key: environmentKey }),
+              body: JSON.stringify({ environment }),
             }
           : { method: "POST" },
       ),
