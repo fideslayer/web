@@ -5,4 +5,5 @@ export interface SystemRecord {
   name: string;
   workspace_id?: string;
   approval_scope?: SystemApprovalScope;
+  pr_gate_enforcement?: boolean;
 }

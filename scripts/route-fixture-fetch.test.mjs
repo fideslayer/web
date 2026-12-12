@@ -62,45 +62,72 @@ async function probe({
   }
 }
 
-test("the original handler fails on a reset while its fixture server stays alive", async () => {
-  const result = await probe({ resets: 1, legacy: true });
-  assert.match(result.failure.message, /ECONNRESET/);
-  assert.equal(result.attempts, 1);
-  assert.equal(result.listening, true);
-});
+// Each probe launches Chromium; 30 s still timed out under the pre-push hook load.
+const PROBE_TIMEOUT_MS = 60_000;
 
-test("one reset of a GET recovers to the actual runs fixture", async () => {
-  const result = await probe({ resets: 1 });
-  assert.equal(result.failure, undefined);
-  assert.equal(result.attempts, 2);
-  assert.equal(result.result.status, 200);
-  assert.equal(JSON.parse(result.result.body)[0].id, "run-demo");
-});
+test(
+  "the original handler fails on a reset while its fixture server stays alive",
+  async () => {
+    const result = await probe({ resets: 1, legacy: true });
+    assert.match(result.failure.message, /ECONNRESET/);
+    assert.equal(result.attempts, 1);
+    assert.equal(result.listening, true);
+  },
+  PROBE_TIMEOUT_MS,
+);
 
-test("persistent resets still reject after exactly two GET attempts", async () => {
-  const result = await probe({ resets: 10 });
-  assert.match(result.failure.message, /ECONNRESET/);
-  assert.equal(result.attempts, 2);
-  assert.equal(result.result, undefined);
-});
+test(
+  "one reset of a GET recovers to the actual runs fixture",
+  async () => {
+    const result = await probe({ resets: 1 });
+    assert.equal(result.failure, undefined);
+    assert.equal(result.attempts, 2);
+    assert.equal(result.result.status, 200);
+    assert.equal(JSON.parse(result.result.body)[0].id, "run-demo");
+  },
+  PROBE_TIMEOUT_MS,
+);
 
-test("POST resets are not retried", async () => {
-  const result = await probe({ resets: 1, method: "POST" });
-  assert.match(result.failure.message, /ECONNRESET/);
-  assert.equal(result.attempts, 1);
-});
+test(
+  "persistent resets still reject after exactly two GET attempts",
+  async () => {
+    const result = await probe({ resets: 10 });
+    assert.match(result.failure.message, /ECONNRESET/);
+    assert.equal(result.attempts, 2);
+    assert.equal(result.result, undefined);
+  },
+  PROBE_TIMEOUT_MS,
+);
 
-test("a stopped fixture server still fails with ECONNREFUSED", async () => {
-  const result = await probe({ stopped: true });
-  assert.match(result.failure.message, /ECONNREFUSED/);
-  assert.equal(result.attempts, 0);
-  assert.equal(result.result, undefined);
-  assert.equal(result.listening, false);
-});
+test(
+  "POST resets are not retried",
+  async () => {
+    const result = await probe({ resets: 1, method: "POST" });
+    assert.match(result.failure.message, /ECONNRESET/);
+    assert.equal(result.attempts, 1);
+  },
+  PROBE_TIMEOUT_MS,
+);
 
-test("HTTP failures are passed through unchanged, not retried or fabricated", async () => {
-  const result = await probe({ status: 503 });
-  assert.equal(result.attempts, 1);
-  assert.equal(result.result.status, 503);
-  assert.equal(result.result.body, "fixture failure");
-});
+test(
+  "a stopped fixture server still fails with ECONNREFUSED",
+  async () => {
+    const result = await probe({ stopped: true });
+    assert.match(result.failure.message, /ECONNREFUSED/);
+    assert.equal(result.attempts, 0);
+    assert.equal(result.result, undefined);
+    assert.equal(result.listening, false);
+  },
+  PROBE_TIMEOUT_MS,
+);
+
+test(
+  "HTTP failures are passed through unchanged, not retried or fabricated",
+  async () => {
+    const result = await probe({ status: 503 });
+    assert.equal(result.attempts, 1);
+    assert.equal(result.result.status, 503);
+    assert.equal(result.result.body, "fixture failure");
+  },
+  PROBE_TIMEOUT_MS,
+);

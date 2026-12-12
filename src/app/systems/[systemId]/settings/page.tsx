@@ -11,6 +11,7 @@ import { useSystemQuery } from "../../../queries/workspaceData";
 import { SystemAccessSettingsCard } from "./SystemAccessSettingsCard";
 import { SystemApprovalSettingsCard } from "./SystemApprovalSettingsCard";
 import { SystemDeleteSettingsCard } from "./SystemDeleteSettingsCard";
+import { SystemEnforcementSettingsCard } from "./SystemEnforcementSettingsCard";
 import { SystemIdentitySettingsCard } from "./SystemIdentitySettingsCard";
 import { SystemSettingsResourceState } from "./SystemSettingsResourceState";
 import { systemSettingsResourceState } from "./system-settings-resource-state";
@@ -68,6 +69,7 @@ export function SystemSettingsPage() {
       <SystemRunModelMap />
       <SystemIdentitySettingsCard isLoading={false} system={system} />
       <SystemApprovalSettingsCard system={system} />
+      <SystemEnforcementSettingsCard system={system} />
       <SystemAccessSettingsCard systemId={system.id} />
       <EnvironmentSettings
         flowCreationPath={

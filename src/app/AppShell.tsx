@@ -4,10 +4,7 @@ import { usePathname, useParams, useRouter } from "next/navigation";
 import { ResizableAgentSidebar } from "../agent/resizable-agent-sidebar";
 import { useWorkspaceContext } from "../auth/workspace-context";
 import { workspaceUrlSegment } from "../auth/workspace-url";
-import {
-  selectAgentNeedsAttention,
-  selectAgentRuntimeAvailable,
-} from "../features/agent/agent-selectors";
+import { selectAgentRuntimeAvailable } from "../features/agent/agent-selectors";
 import { selectSystem } from "../features/system-navigation/system-navigation-slice";
 import { useTranslation } from "../i18n";
 import { NavbarBreadcrumbs } from "./NavbarBreadcrumbs";
@@ -16,6 +13,12 @@ import { useAppDispatch, useAppSelector } from "./hooks";
 import { APP_PATHS } from "./paths";
 import { useAppState } from "./state";
 import { SystemNavigation } from "./SystemNavigation";
+
+// fideslayer/assets is the single source of truth for brand media.
+const brandIconUrl = new URL(
+  "../../assets/logos/fideslayer-placeholder.svg",
+  import.meta.url,
+).href;
 import { systemNavigationPaths } from "./system-navigation-paths";
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -55,9 +58,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       : null);
   const routeOwnsAgent = pathname === APP_PATHS.assistant || isDynamicDashboard;
   const agentRuntimeAvailable = useAppSelector(selectAgentRuntimeAvailable);
-  const tokenError = useAppSelector(selectAgentNeedsAttention);
-  const isFullWidthLayout =
-    routeOwnsAgent || (!agentRuntimeAvailable && !tokenError);
+  const isFullWidthLayout = routeOwnsAgent || !agentRuntimeAvailable;
   const { t } = useTranslation();
   const systemNavigation = systemNavigationPaths(
     activeSystemId,
@@ -67,6 +68,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className={`layout ${isFullWidthLayout ? "layout--full-width" : ""}`}>
+      <link rel="icon" type="image/svg+xml" href={brandIconUrl} />
       <nav className="top-navbar">
         <Link
           href={APP_PATHS.home}
@@ -77,7 +79,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         >
           <span className="brand-lockup">
             <img
-              src="/fideslayer-placeholder.svg"
+              src={brandIconUrl}
               alt=""
               className="brand-icon"
               aria-hidden="true"
