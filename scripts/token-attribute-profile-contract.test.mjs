@@ -17,6 +17,10 @@ test("token access is a self-service user settings route backed by the Registry 
     "src/app/user-settings/token-access/capability-profile-card.tsx",
     "utf8",
   );
+  const confirmation = readFileSync(
+    "src/app/user-settings/token-access/capability-profile-confirmation.tsx",
+    "utf8",
+  );
   const query = readFileSync(
     "src/app/queries/token-attribute-profile.ts",
     "utf8",
@@ -37,7 +41,8 @@ test("token access is a self-service user settings route backed by the Registry 
   assert.match(userSettings, /APP_PATHS\.tokenAccess/);
   assert.match(query, /useQuery[\s\S]*getTokenAttributeProfile/);
   assert.match(query, /useMutation[\s\S]*updateTokenAttributeProfile/);
-  assert.match(controls, /role="alertdialog"/);
+  assert.match(controls, /CapabilityProfileConfirmation/);
+  assert.match(confirmation, /role="alertdialog"/);
   assert.match(controls, /role="alert"/);
   assert.match(controls, /can_request_write/);
   assert.match(page, /effective_capabilities/);
