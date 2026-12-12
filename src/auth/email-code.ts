@@ -59,7 +59,7 @@ function mapErrorState(
   if (/expired/i.test(`${error} ${body.error_description ?? ""}`)) {
     return "expired";
   }
-  if (error === "invalid_grant") return "wrong";
+  if (error === "invalid_grant" || error === "access_denied") return "wrong";
   return "error";
 }
 
