@@ -30,7 +30,6 @@
   "ui.flow.mermaidReconnect": "חיבור מחדש לסוכן",
   "ui.flow.mermaidReview": "יש לבדוק את תוצאת הסוכן וכל אישור כתיבה ממתין. התצוגה מציגה את התרשים השמור.",
   "ui.flow.mermaidSource": "מקור Mermaid",
-  "ui.flow.mermaidUnavailable": "יש לחבר את הסוכן כדי ליצור ולשמור תרשים.",
   "ui.flow.name": "שם",
   "ui.flow.nameOptional": "שם (אופציונלי)",
   "ui.flow.new": "זרימה חדשה",

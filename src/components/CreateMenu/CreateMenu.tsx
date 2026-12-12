@@ -7,7 +7,7 @@ import type {
   RegistryWorkspaceImportPlan,
   WorkspaceImportPlan,
 } from "../../workspaceImportPlan";
-import { PlanImportView } from "../PlanImportView/PlanImportView";
+import { PlanImportViewOnDemand as PlanImportView } from "../PlanImportView/PlanImportViewOnDemand";
 import { exportWorkspaceFile } from "./workspaceTransferActions";
 import { WorkspaceImportPlanner } from "./WorkspaceImportPlanner";
 

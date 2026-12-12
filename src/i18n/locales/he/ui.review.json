@@ -10,5 +10,6 @@
   "ui.review.note": "הערת סקירה (אופציונלי)",
   "ui.review.stopRun": "עצירת הרצה",
   "ui.review.stopStartup": "עצירת אתחול",
-  "ui.review.title": "סקירה אנושית"
+  "ui.review.title": "סקירה אנושית",
+  "ui.review.viaAgent": "דרך סוכן"
 }

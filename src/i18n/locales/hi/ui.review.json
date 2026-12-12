@@ -10,5 +10,6 @@
   "ui.review.note": "समीक्षा नोट (वैकल्पिक)",
   "ui.review.stopRun": "रन रोकें",
   "ui.review.stopStartup": "स्टार्टअप रोकें",
-  "ui.review.title": "मानव समीक्षा"
+  "ui.review.title": "मानव समीक्षा",
+  "ui.review.viaAgent": "एजेंट के ज़रिए"
 }

@@ -1,0 +1,23 @@
+{
+  "ui.enforcementOff.brand": "FidesLayer",
+  "ui.enforcementOff.copied": "एजेंट प्रॉम्प्ट कॉपी हो गया।",
+  "ui.enforcementOff.copyFailed": "एजेंट प्रॉम्प्ट कॉपी नहीं हो सका।",
+  "ui.enforcementOff.copyPrompt": "एजेंट प्रॉम्प्ट कॉपी करें",
+  "ui.enforcementOff.enforcementCaption": "सिस्टम एन्फोर्समेंट",
+  "ui.enforcementOff.enforcementValue": "बंद",
+  "ui.enforcementOff.flowsRunCaption": "फ़्लो चले",
+  "ui.enforcementOff.mastheadLabel": "PR गेट निर्णय",
+  "ui.enforcementOff.promptTarget": "{repository}#{pr}",
+  "ui.enforcementOff.promptTargetUnknown": "यह पुल रिक्वेस्ट",
+  "ui.enforcementOff.promptText": "FidesLayer PR गेट एन्फोर्समेंट सिस्टम {name} के लिए बंद है। सिस्टम सेटिंग्स ({settingsUrl}) में इसे चालू करें ताकि पुल रिक्वेस्ट {target} की जाँच हो।",
+  "ui.enforcementOff.settingsLink": "सिस्टम सेटिंग्स में एन्फोर्समेंट चालू करें",
+  "ui.enforcementOff.subtitleHead": "हेड {sha}",
+  "ui.enforcementOff.subtitlePr": "PR #{pr}",
+  "ui.enforcementOff.subtitleSystem": "सिस्टम {name}",
+  "ui.enforcementOff.turnOnButton": "एन्फोर्समेंट चालू करें",
+  "ui.enforcementOff.verdictLabel": "निर्णय",
+  "ui.enforcementOff.verdictState": "बंद",
+  "ui.enforcementOff.verdictTitle": "एन्फोर्समेंट",
+  "ui.enforcementOff.warningBody": "वैलिडेशन चेक सफल दिखा रहा है, पर इस पुल रिक्वेस्ट की कोई जाँच नहीं हुई।",
+  "ui.enforcementOff.warningTitle": "एन्फोर्समेंट बंद है। इस कमिट की जाँच नहीं हुई।"
+}

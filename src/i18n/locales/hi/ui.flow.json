@@ -30,7 +30,6 @@
   "ui.flow.mermaidReconnect": "सहायक से दोबारा कनेक्ट करें",
   "ui.flow.mermaidReview": "सहायक का परिणाम और लंबित लेखन स्वीकृति देखें। पूर्वावलोकन सहेजा गया आरेख दिखाता है।",
   "ui.flow.mermaidSource": "Mermaid स्रोत",
-  "ui.flow.mermaidUnavailable": "आरेख बनाने और सहेजने के लिए सहायक से कनेक्ट करें।",
   "ui.flow.name": "नाम",
   "ui.flow.nameOptional": "नाम (वैकल्पिक)",
   "ui.flow.new": "नया फ़्लो",

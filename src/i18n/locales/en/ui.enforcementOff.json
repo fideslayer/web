@@ -1,0 +1,23 @@
+{
+  "ui.enforcementOff.brand": "FidesLayer",
+  "ui.enforcementOff.copied": "Agent prompt copied.",
+  "ui.enforcementOff.copyFailed": "The agent prompt could not be copied.",
+  "ui.enforcementOff.copyPrompt": "Copy agent prompt",
+  "ui.enforcementOff.enforcementCaption": "System enforcement",
+  "ui.enforcementOff.enforcementValue": "Off",
+  "ui.enforcementOff.flowsRunCaption": "flows run",
+  "ui.enforcementOff.mastheadLabel": "PR gate verdict",
+  "ui.enforcementOff.promptTarget": "{repository}#{pr}",
+  "ui.enforcementOff.promptTargetUnknown": "the pull request",
+  "ui.enforcementOff.promptText": "FidesLayer PR gate enforcement is off for System {name}. Turn it on in System settings ({settingsUrl}) so pull request {target} is validated.",
+  "ui.enforcementOff.settingsLink": "Turn enforcement on in System settings",
+  "ui.enforcementOff.subtitleHead": "head {sha}",
+  "ui.enforcementOff.subtitlePr": "PR #{pr}",
+  "ui.enforcementOff.subtitleSystem": "System {name}",
+  "ui.enforcementOff.turnOnButton": "Turn enforcement on",
+  "ui.enforcementOff.verdictLabel": "Verdict",
+  "ui.enforcementOff.verdictState": "Off",
+  "ui.enforcementOff.verdictTitle": "Enforcement",
+  "ui.enforcementOff.warningBody": "The validation check shows success, but nothing tested this pull request.",
+  "ui.enforcementOff.warningTitle": "Enforcement is off. Nothing checked this commit."
+}

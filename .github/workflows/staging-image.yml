@@ -17,9 +17,12 @@ permissions:
   contents: read
   id-token: write
 
+# A running build finishes; GitHub keeps only the newest waiting run, so the
+# develop head still ships. Cancelling in progress starved the slow
+# self-hosted runner: each merge cancelled the build before it pushed.
 concurrency:
   group: staging-image
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 env:
   REGISTRY: us-east4-docker.pkg.dev/fideslayer-staging/fideslayer
@@ -28,7 +31,7 @@ env:
 jobs:
   push:
     name: Build and push staging image
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, nixos]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
@@ -43,6 +46,20 @@ jobs:
           ref: ${{ steps.design-system.outputs.sha }}
           path: design-system
           token: ${{ secrets.DESIGN_SYSTEM_READ_TOKEN }}
+          persist-credentials: false
+
+      - name: Read pinned assets revision
+        id: assets
+        run: echo "sha=$(git rev-parse HEAD:assets)" >> "$GITHUB_OUTPUT"
+
+      # fideslayer/assets is the single source of truth for brand media.
+      - name: Check out assets
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: fideslayer/assets
+          ref: ${{ steps.assets.outputs.sha }}
+          path: assets
+          token: ${{ secrets.ASSETS_READ_TOKEN }}
           persist-credentials: false
 
       - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
@@ -74,3 +91,6 @@ jobs:
             AGENT_RUNTIME_ORIGIN=${{ vars.STAGING_AGENT_RUNTIME_ORIGIN }}
             # No public trace collector in staging; empty disables browser tracing.
             VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=
+            # PostHog project key is a public client token, safe in browser code.
+            VITE_POSTHOG_HOST=/ingest
+            VITE_POSTHOG_KEY=phc_tQM2z8gdSNuaxorudnoXvmh9sp3ML8Gw78MTQg6aGNEj

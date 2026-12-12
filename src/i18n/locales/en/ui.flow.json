@@ -30,7 +30,6 @@
   "ui.flow.mermaidReconnect": "Reconnect assistant",
   "ui.flow.mermaidReview": "Review the assistant result and any pending write approval. The preview displays the saved diagram.",
   "ui.flow.mermaidSource": "Mermaid source",
-  "ui.flow.mermaidUnavailable": "Connect the assistant to generate and save a diagram.",
   "ui.flow.name": "Name",
   "ui.flow.nameOptional": "Name (optional)",
   "ui.flow.new": "New flow",

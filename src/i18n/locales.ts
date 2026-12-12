@@ -1,7 +1,6 @@
-// Single source of truth for locale metadata. Each locale loads as its own chunk.
-// Type-only: the en catalog is not bundled by this import.
-import type enMessages from "./locales/en";
+import en from "./locales/en";
 
+// Single source of truth for locale metadata. Each locale loads as its own chunk.
 export const LOCALES = [
   { code: "en", nativeName: "English", dir: "ltr" },
   { code: "es", nativeName: "Español", dir: "ltr" },
@@ -10,17 +9,21 @@ export const LOCALES = [
 ] as const;
 
 export type Locale = (typeof LOCALES)[number]["code"];
-export type TranslationKey = keyof typeof enMessages;
+// Type-only key union, derived from the en catalog, which is bundled in this module.
+export type TranslationKey = keyof typeof en;
 export type Messages = Record<TranslationKey, string>;
 
+// en is bundled and seeded in the cache, so the English fallback never needs a network chunk.
+// Each other locale loads as its own chunk. The `satisfies Messages` loaders make tsc fail
+// when a locale misses a key.
 const LOADERS: Record<Locale, () => Promise<Messages>> = {
-  en: () => import("./locales/en").then((m) => m.default satisfies Messages),
+  en: () => Promise.resolve(en satisfies Messages),
   es: () => import("./locales/es").then((m) => m.default satisfies Messages),
   he: () => import("./locales/he").then((m) => m.default satisfies Messages),
   hi: () => import("./locales/hi").then((m) => m.default satisfies Messages),
 };
 
-const cache = new Map<Locale, Messages>();
+const cache = new Map<Locale, Messages>([["en", en satisfies Messages]]);
 
 export function isLocale(value: string | null | undefined): value is Locale {
   return LOCALES.some((entry) => entry.code === value);
@@ -66,4 +69,20 @@ export function translate(
 ) {
   const messages = getLoadedMessages(activeLocale) ?? getLoadedMessages("en");
   return formatTranslation(messages?.[key] ?? key, variables);
+}
+
+// Test seam: swaps one locale's loader and drops its cached catalog, because test-setup.ts
+// preloads every locale. Returns a function that restores the previous state.
+export function replaceLocaleLoaderForTests(
+  locale: Locale,
+  loader: () => Promise<Messages>,
+): () => void {
+  const original = LOADERS[locale];
+  const cached = cache.get(locale);
+  LOADERS[locale] = loader;
+  cache.delete(locale);
+  return () => {
+    LOADERS[locale] = original;
+    if (cached) cache.set(locale, cached);
+  };
 }

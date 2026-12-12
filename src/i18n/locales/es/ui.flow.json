@@ -30,7 +30,6 @@
   "ui.flow.mermaidReconnect": "Reconectar asistente",
   "ui.flow.mermaidReview": "Revisa el resultado del asistente y cualquier aprobación pendiente. La vista previa muestra el diagrama guardado.",
   "ui.flow.mermaidSource": "Código fuente de Mermaid",
-  "ui.flow.mermaidUnavailable": "Conecta el asistente para generar y guardar un diagrama.",
   "ui.flow.name": "Nombre",
   "ui.flow.nameOptional": "Nombre (opcional)",
   "ui.flow.new": "Nuevo flujo",

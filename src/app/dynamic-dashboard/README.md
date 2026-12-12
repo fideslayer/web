@@ -70,7 +70,7 @@ agent and draft. Compact mode hides optional suggested prompts, not the agent.
 ## Plugin folder blueprint
 
 Each dashboard plugin owns a folder under `plugins/` with its implementation,
-translations, tests, stylesheet, and grid-definition factory. The following is a
+tests, stylesheet, and grid-definition factory. The following is a
 reusable template, not a literal directory listing: replace `plugin-name`,
 `PluginComponent`, and `state-name` with the plugin's name, component name, and
 meaningful story state name. This folder convention does not add runtime support

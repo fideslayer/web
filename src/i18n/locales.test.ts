@@ -8,6 +8,8 @@ import he from "./locales/he";
 import hi from "./locales/hi";
 import { setActiveLocale, translate } from "./locales";
 
+// Enforces that every catalog in locales/ has non-empty values, and that each non-English
+// catalog has en.json's keys and the same {placeholders} as en for each key.
 const reference: Record<string, string> = en;
 const catalogs: Record<string, Record<string, string>> = { es, he, hi };
 const PLACEHOLDER = /\{([a-zA-Z0-9_]+)\}/g;

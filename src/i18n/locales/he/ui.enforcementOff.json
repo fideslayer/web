@@ -1,0 +1,23 @@
+{
+  "ui.enforcementOff.brand": "FidesLayer",
+  "ui.enforcementOff.copied": "ההנחיה לסוכן הועתקה.",
+  "ui.enforcementOff.copyFailed": "לא ניתן להעתיק את ההנחיה לסוכן.",
+  "ui.enforcementOff.copyPrompt": "העתק הנחיה לסוכן",
+  "ui.enforcementOff.enforcementCaption": "אכיפה במערכת",
+  "ui.enforcementOff.enforcementValue": "כבויה",
+  "ui.enforcementOff.flowsRunCaption": "זרימות שרצו",
+  "ui.enforcementOff.mastheadLabel": "פסק דין שער PR",
+  "ui.enforcementOff.promptTarget": "{repository}#{pr}",
+  "ui.enforcementOff.promptTargetUnknown": "בקשת המשיכה",
+  "ui.enforcementOff.promptText": "האכיפה של שער ה-PR ב-FidesLayer כבויה עבור המערכת {name}. הפעל אותה בהגדרות המערכת ({settingsUrl}) כדי שבקשת המשיכה {target} תיבדק.",
+  "ui.enforcementOff.settingsLink": "הפעל אכיפה בהגדרות המערכת",
+  "ui.enforcementOff.subtitleHead": "head {sha}",
+  "ui.enforcementOff.subtitlePr": "PR #{pr}",
+  "ui.enforcementOff.subtitleSystem": "מערכת {name}",
+  "ui.enforcementOff.turnOnButton": "הפעל אכיפה",
+  "ui.enforcementOff.verdictLabel": "פסק דין",
+  "ui.enforcementOff.verdictState": "כבויה",
+  "ui.enforcementOff.verdictTitle": "אכיפה",
+  "ui.enforcementOff.warningBody": "בדיקת האימות מציגה הצלחה, אבל שום דבר לא נבדק בבקשת המשיכה הזו.",
+  "ui.enforcementOff.warningTitle": "האכיפה כבויה. לא נבדק דבר בקומיט הזה."
+}

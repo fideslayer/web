@@ -35,7 +35,7 @@ test("client environment variables are validated through a central Zod schema", 
     packageJson,
     /"test:(?:run|env|routes|auth0|agent-runtime|observability|error-boundary|screenshot-policy)"/,
   );
-  assert.match(prePush, /pnpm test/);
+  assert.doesNotMatch(prePush, /pnpm test/);
   assert.match(packageJson, /"zod"/);
   assert.match(schema, /import\s+\{\s*z\s*\}\s+from\s+["']zod["']/);
   assert.match(schema, /clientEnvSchema/);

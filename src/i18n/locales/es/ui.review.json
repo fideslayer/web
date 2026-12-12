@@ -10,5 +10,6 @@
   "ui.review.note": "Nota de revisión (opcional)",
   "ui.review.stopRun": "Detener ejecución",
   "ui.review.stopStartup": "Detener inicio",
-  "ui.review.title": "Revisión humana"
+  "ui.review.title": "Revisión humana",
+  "ui.review.viaAgent": "vía agente"
 }

@@ -8,6 +8,7 @@ import appLayout from "./app.layout.json";
 import appSettings from "./app.settings.json";
 import onboarding from "./onboarding.json";
 import uiCoverage from "./ui.coverage.json";
+import uiEnforcementOff from "./ui.enforcementOff.json";
 import uiEnv from "./ui.env.json";
 import uiFlow from "./ui.flow.json";
 import uiHome from "./ui.home.json";
@@ -41,6 +42,7 @@ const messages = {
   ...appSettings,
   ...onboarding,
   ...uiCoverage,
+  ...uiEnforcementOff,
   ...uiEnv,
   ...uiFlow,
   ...uiHome,

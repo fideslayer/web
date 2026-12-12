@@ -1,0 +1,23 @@
+{
+  "ui.enforcementOff.brand": "FidesLayer",
+  "ui.enforcementOff.copied": "Prompt del agente copiado.",
+  "ui.enforcementOff.copyFailed": "No se pudo copiar el prompt del agente.",
+  "ui.enforcementOff.copyPrompt": "Copiar prompt del agente",
+  "ui.enforcementOff.enforcementCaption": "Aplicación del sistema",
+  "ui.enforcementOff.enforcementValue": "Inactiva",
+  "ui.enforcementOff.flowsRunCaption": "flujos ejecutados",
+  "ui.enforcementOff.mastheadLabel": "Veredicto de la puerta PR",
+  "ui.enforcementOff.promptTarget": "{repository}#{pr}",
+  "ui.enforcementOff.promptTargetUnknown": "la pull request",
+  "ui.enforcementOff.promptText": "La aplicación de la puerta de PR de FidesLayer está desactivada para el sistema {name}. Actívela en la configuración del sistema ({settingsUrl}) para que la pull request {target} se valide.",
+  "ui.enforcementOff.settingsLink": "Activar la aplicación en la configuración del sistema",
+  "ui.enforcementOff.subtitleHead": "head {sha}",
+  "ui.enforcementOff.subtitlePr": "PR #{pr}",
+  "ui.enforcementOff.subtitleSystem": "Sistema {name}",
+  "ui.enforcementOff.turnOnButton": "Activar aplicación",
+  "ui.enforcementOff.verdictLabel": "Veredicto",
+  "ui.enforcementOff.verdictState": "Inactiva",
+  "ui.enforcementOff.verdictTitle": "Aplicación",
+  "ui.enforcementOff.warningBody": "La comprobación de validación muestra éxito, pero nada probó esta pull request.",
+  "ui.enforcementOff.warningTitle": "La aplicación está desactivada. Nada se verificó en este commit."
+}
