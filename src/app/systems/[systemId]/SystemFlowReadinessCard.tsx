@@ -1,5 +1,5 @@
 import { Button, Group, Loader, Stack, Text } from "@mantine/core";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { useTranslation } from "../../../i18n";
 import { useFlowsQuery } from "../../queries/flowsAndRuns";
 import { latestSystemFlow } from "./systemLatestFlow";
@@ -55,14 +55,14 @@ export function SystemFlowReadinessCard({
                 : t("ui.system.flowsReadinessNone")}
             </Text>
             {latestFlow ? (
-              <Link className="use-in-run-link" to={flowPath(latestFlow.id)}>
+              <Link className="use-in-run-link" href={flowPath(latestFlow.id)}>
                 {t("ui.system.latestFlow", { name: latestFlow.name })}
               </Link>
             ) : null}
           </Stack>
         ) : null}
       </div>
-      <Link className="use-in-run-link" to={flowsPath}>
+      <Link className="use-in-run-link" href={flowsPath}>
         {t("ui.system.flowsReview")}
       </Link>
     </div>

@@ -31,4 +31,41 @@ Before pushing, run the repository's complete delivery gate:
 .husky/pre-push
 ```
 
-The hook runs the browser accessibility audit, dead-code analysis, affected-source formatting check, component and route screenshot validation, TypeScript/i18n validation, responsive linting, tests, and the production build. For UI changes, inspect the generated screenshots and include the applicable visual evidence in the pull request.
+The hook runs lint, dead-code analysis, the affected-source formatting check, TypeScript/i18n validation, responsive linting, the production build, and the bundle budget. Tests, browser coverage, the WCAG audit, and component and route screenshot validation run nightly on the self-hosted runner (`.github/workflows/nightly-checks.yml`); run them locally with the `pnpm` scripts when you change UI. For UI changes, inspect the generated screenshots and include the applicable visual evidence in the pull request.
+
+## Navigation, layout, and screenshot baselines
+
+Before moving or removing navigation markup, inspect the layout contract that
+the original element provided. Preserve intentional flex growth, auto margins,
+grid areas, sticky positioning, and responsive wrapping. Verify desktop and
+mobile behavior separately.
+
+For routed UI changes, use the deterministic route suite as the baseline
+source:
+
+```sh
+pnpm screenshots:routes
+```
+
+Screenshot, WCAG audit, component-screenshot, and browser test commands run
+inside the pinned Playwright image in `scripts/in-pinned-browser.sh`. Host fonts
+and OS rendering do not affect the output, so macOS and Linux produce the same
+PNGs. These commands need Docker. If Docker is missing, they stop with an error
+and do not skip the check. The image is linux/amd64. On Apple Silicon, Docker
+runs it under emulation, so these commands are slower there. Linux arm64 hosts
+need qemu binfmt for amd64; the script stops with the install step if it is missing.
+
+To confirm baselines on macOS, run this from the repo root. It must print nothing:
+
+```sh
+pnpm screenshots:components:validate && pnpm screenshots:routes && git status --porcelain -- 'src/**/screenshots/*.png' 'app/**/screenshots/*.png'
+```
+
+After a rebase or binary screenshot conflict, regenerate the route screenshots,
+stage every changed `src/**/screenshots/*.png` baseline, amend the feature
+commit, and run the route suite again. The second run must leave no screenshot
+diff before the full pre-push gate runs. If pre-push regenerates a baseline,
+repeat that sequence rather than bypassing the screenshot check.
+
+Use isolated Playwright for browser verification. Do not use a personal browser
+profile for repository QA.

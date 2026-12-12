@@ -1,6 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Provider } from "react-redux";
 import { MemoryRouter } from "react-router-dom";
+import { store } from "../../app/store";
 import { AuthSessionProvider } from "../../auth/auth-session-context";
+import {
+  agentRuntimeAvailable,
+  agentRuntimeUnavailable,
+} from "../../features/agent/agent-slice";
 import { ProfileMenu } from "./ProfileMenu";
 
 const meta = {
@@ -8,23 +14,25 @@ const meta = {
   component: ProfileMenu,
   decorators: [
     (Story) => (
-      <MemoryRouter>
-        <AuthSessionProvider
-          email="ofek@example.com"
-          onDeleteAccount={async () => {}}
-          onSignOut={() => {}}
-        >
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "flex-end",
-              minHeight: 220,
-            }}
+      <Provider store={store}>
+        <MemoryRouter>
+          <AuthSessionProvider
+            email="ofek@example.com"
+            onDeleteAccount={async () => {}}
+            onSignOut={() => {}}
           >
-            <Story />
-          </div>
-        </AuthSessionProvider>
-      </MemoryRouter>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "flex-end",
+                minHeight: 220,
+              }}
+            >
+              <Story />
+            </div>
+          </AuthSessionProvider>
+        </MemoryRouter>
+      </Provider>
     ),
   ],
 } satisfies Meta<typeof ProfileMenu>;
@@ -32,5 +40,26 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Open: Story = { args: { defaultOpened: true } };
-export const Collapsed: Story = { args: { defaultOpened: false } };
+// The store is shared, so each story sets the agent state it shows.
+const withAgent =
+  (available: boolean): NonNullable<Story["decorators"]> =>
+  (Story) => {
+    store.dispatch(
+      available ? agentRuntimeAvailable() : agentRuntimeUnavailable(),
+    );
+    return <Story />;
+  };
+
+export const Open: Story = {
+  args: { defaultOpened: true },
+  decorators: withAgent(true),
+};
+export const Collapsed: Story = {
+  args: { defaultOpened: false },
+  decorators: withAgent(true),
+};
+/** The agent runtime is down, so the dynamic dashboard item is hidden. */
+export const OpenAgentUnavailable: Story = {
+  args: { defaultOpened: true },
+  decorators: withAgent(false),
+};

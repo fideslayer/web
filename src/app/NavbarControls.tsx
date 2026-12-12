@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { useRouter } from "next/navigation";
 import { workspaceUrlSegment } from "../auth/workspace-url";
 import { useTranslation } from "../i18n";
 import { CreateMenu } from "../components/CreateMenu/CreateMenu";
@@ -7,6 +7,7 @@ import { WorkspaceSwitcher } from "../components/WorkspaceSwitcher/WorkspaceSwit
 import type { RegistryWorkspaceImportPlan } from "../workspaceImportPlan";
 import { APP_PATHS } from "./paths";
 import { runSetupPathForSystem } from "./runs/new/run-setup-system-path";
+import { systemReportCreationPathForSystem } from "./system-report-navigation";
 
 interface NavbarControlsProps {
   activeSystemId: string | null;
@@ -36,7 +37,7 @@ export function NavbarControls({
   setSelectedWorkspaceId,
   workspaces,
 }: NavbarControlsProps) {
-  const navigate = useNavigate();
+  const router = useRouter();
   const { t } = useTranslation();
   const selectedWorkspace = workspaces.find(
     ({ id }) => id === selectedWorkspaceId,
@@ -46,6 +47,18 @@ export function NavbarControls({
       ? runSetupPathForSystem(selectedWorkspace.name, activeSystemId)
       : APP_PATHS.workspaceNewRun(selectedWorkspace.name)
     : APP_PATHS.home;
+  const newReportPath = activeSystemId
+    ? systemReportCreationPathForSystem(
+        selectedWorkspace
+          ? workspaceUrlSegment(selectedWorkspace.name)
+          : undefined,
+        activeSystemId,
+      )
+    : selectedWorkspaceId
+      ? APP_PATHS.workspaceNewReport(
+          workspaces.find(({ id }) => id === selectedWorkspaceId)?.name ?? "",
+        )
+      : APP_PATHS.home;
 
   return (
     <>
@@ -61,7 +74,7 @@ export function NavbarControls({
 
             setSelectedWorkspaceId(workspaceId);
             setSelectedSystemId(null);
-            void navigate(`/${workspaceUrlSegment(workspace.name)}`);
+            void router.push(`/${workspaceUrlSegment(workspace.name)}`);
           }}
         />
       </div>
@@ -75,18 +88,14 @@ export function NavbarControls({
           }
           newFlowPath={
             activeSystemId && selectedWorkspaceId
-              ? APP_PATHS.newSystemFlow(selectedWorkspaceId, activeSystemId)
+              ? APP_PATHS.newWorkspaceFlow(
+                  workspaceUrlSegment(selectedWorkspace?.name ?? ""),
+                  activeSystemId,
+                )
               : undefined
           }
           newRunPath={newRunPath}
-          newReportPath={
-            selectedWorkspaceId
-              ? APP_PATHS.workspaceNewReport(
-                  workspaces.find(({ id }) => id === selectedWorkspaceId)
-                    ?.name ?? "",
-                )
-              : APP_PATHS.home
-          }
+          newReportPath={newReportPath}
           newSystemPath={
             selectedWorkspaceId
               ? APP_PATHS.newSystem(

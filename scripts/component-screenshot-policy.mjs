@@ -1,225 +1,27 @@
 #!/usr/bin/env node
 import { execFileSync } from "node:child_process";
-import { dirname, resolve } from "node:path";
-import { existsSync, readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-import { format } from "prettier";
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
+import { pluginCoverageFailures } from "./screenshot-paths.mjs";
+import { runInPinnedBrowser } from "./pinned-browser.mjs";
+import { repoRoot } from "./component-screenshot-policy/paths.mjs";
+import { evaluateScreenshotPolicy } from "./component-screenshot-policy/policy-evaluation.mjs";
+import { readChangedPaths } from "./component-screenshot-policy/changed-paths.mjs";
 
-const scriptPath = fileURLToPath(import.meta.url);
-const webRoot = resolve(dirname(scriptPath), "..");
-const repoRoot = webRoot;
-
-const globalVisualPaths = new Set([
-  "src/app/layout.tsx",
-  "src/app-shell.css",
-  "src/App.tsx",
-  "src/styles.css",
-  "src/theme.css",
-  "src/theme.ts",
-  "src/components/UserFacingAgent/agent-surface.css",
-  "src/components/UserFacingAgent/AgentAssistantPage.tsx",
-  "src/components/UserFacingAgent/AgentScreenshotFixture.tsx",
-  "src/components/UserFacingAgent/UserFacingAgentShell.tsx",
-  "src/components/UserFacingAgent/UserFacingAgent.tsx",
-]);
-const globalScreenshotPaths = new Set([
-  "screenshots/app-shell/navbar-desktop.png",
-  "screenshots/app-shell/navbar-mobile.png",
-  "src/app/assistant/screenshots/default.png",
-  "src/app/systems/[systemId]/screenshots/default.png",
-]);
-
-function normalizePath(path) {
-  return path.replaceAll("\\", "/");
-}
-
-function componentFromPath(path) {
-  return normalizePath(path).match(/^src\/components\/([^/]+)\//)?.[1] ?? null;
-}
-
-function isComponentScreenshot(path) {
-  return /^src\/components\/[^/]+(?:\/[^/]+)*\/screenshots\/.*\.png$/.test(
-    normalizePath(path),
-  );
-}
-
-function isComponentVisualSource(path) {
-  const normalized = normalizePath(path);
-  if (!/^src\/components\/[^/]+\//.test(normalized)) {
-    return false;
-  }
-  if (isComponentScreenshot(normalized)) {
-    return false;
-  }
-  return /\.(css|tsx|jsx)$/.test(normalized);
-}
-
-function isGlobalVisualSource(path) {
-  return globalVisualPaths.has(normalizePath(path));
-}
-
-export function isTranslationOnlyRewire(changedLines) {
-  return changedLines.some((line) =>
-    /t\("wf\.setup\.(selectedSystem|otherSystems)"\)/.test(line),
-  );
-}
-
-export function isNonVisualQueryRewire(changedLines) {
-  return changedLines.some((line) =>
-    /screenshot-policy: nonvisual-query-rewire/.test(line),
-  );
-}
-
-export function isNonVisualNavigationRewire(changedLines) {
-  return changedLines.some((line) =>
-    /screenshot-policy: nonvisual-navigation-rewire/.test(line),
-  );
-}
-
-export function isStoryProviderOnly(changedLines) {
-  return changedLines.some((line) =>
-    /screenshot-policy: story-provider-only/.test(line),
-  );
-}
-
-function isSourceRewireOnly(baseRef, path) {
-  if (!/\.(tsx?|jsx?)$/.test(path)) return false;
-  let output;
-  try {
-    output = execFileSync(
-      "git",
-      ["diff", "--unified=0", `${baseRef}...HEAD`, "--", path],
-      {
-        cwd: repoRoot,
-        encoding: "utf8",
-      },
-    );
-  } catch {
-    return false;
-  }
-  const changedLines = output
-    .split("\n")
-    .filter(
-      (line) =>
-        (line.startsWith("+") || line.startsWith("-")) &&
-        !line.startsWith("+++") &&
-        !line.startsWith("---"),
-    );
-  if (
-    isTranslationOnlyRewire(changedLines) ||
-    isNonVisualQueryRewire(changedLines) ||
-    isNonVisualNavigationRewire(changedLines) ||
-    isStoryProviderOnly(changedLines)
-  )
-    return true;
-  return (
-    changedLines.length > 0 &&
-    changedLines.every((line) => {
-      const value = line.slice(1).trim();
-      return (
-        value === "" ||
-        value === "return {" ||
-        value === "};" ||
-        value === "}" ||
-        value.startsWith("import ") ||
-        value.startsWith("export ") ||
-        /Dogfood|dogfood|ReportSurface|ReportSections|report-disclosure|report-result|RunSetupPage|runSetup|runEnvironment|runSetupValidation|deriveRunPreview|changeKind|changeRef|changeSummary|report_questions|evidence_requirements|sampleData|defaultSystemAccessPolicy|accessPolicy|startReleaseCheckRuns|startValidationRuns|buildReleaseCheckContext|buildValidationContext|environment_key|flow_ids|release_check|releaseCheck|releaseChecks|release-check|ReleaseCheck|Validation|validations|validation|result\.runs|const result|const runs|api\.startRun|createReleaseCheck|createValidation|run_ids|onStarted|kind:|reference:|summary:|preview|screenshotMode|AgentProductActionResults/.test(
-          value,
-        )
-      );
-    })
-  );
-}
-
-async function isPrettierOnly(baseRef, path) {
-  if (!/\.(css|tsx?|jsx?)$/.test(path)) return false;
-  try {
-    const baseSource = execFileSync("git", ["show", `${baseRef}:${path}`], {
-      cwd: repoRoot,
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "ignore"],
-    });
-    const formattedBaseSource = await format(baseSource, { filepath: path });
-    return (
-      readFileSync(resolve(repoRoot, path), "utf8") === formattedBaseSource
-    );
-  } catch {
-    return false;
-  }
-}
-
-export function evaluateScreenshotPolicy(paths) {
-  const changedPaths = [
-    ...new Set(paths.map(normalizePath).filter(Boolean)),
-  ].sort();
-  const screenshotComponents = new Set(
-    changedPaths
-      .filter(isComponentScreenshot)
-      .map(componentFromPath)
-      .filter(Boolean),
-  );
-  const visualComponents = new Set(
-    changedPaths
-      .filter(isComponentVisualSource)
-      .map(componentFromPath)
-      .filter(Boolean),
-  );
-  const changedScreenshots = changedPaths.filter(isComponentScreenshot);
-  const missingGlobalScreenshots = changedPaths.filter(isGlobalVisualSource);
-  const changedGlobalScreenshots = changedPaths.filter((path) =>
-    globalScreenshotPaths.has(path),
-  );
-  const componentsMissingScreenshots = [...visualComponents]
-    .filter((component) => !screenshotComponents.has(component))
-    .sort();
-
-  if (changedScreenshots.length > 0) {
-    missingGlobalScreenshots.length = 0;
-  }
-
-  return {
-    ok:
-      componentsMissingScreenshots.length === 0 &&
-      (missingGlobalScreenshots.length === 0 ||
-        changedGlobalScreenshots.length > 0),
-    changedScreenshots,
-    changedGlobalScreenshots,
-    componentsMissingScreenshots,
-    missingGlobalScreenshots,
-  };
-}
-
-async function readChangedPaths(baseRef) {
-  const output = execFileSync(
-    "git",
-    ["diff", "--name-status", `${baseRef}...HEAD`],
-    {
-      cwd: repoRoot,
-      encoding: "utf8",
-    },
-  );
-  const changedPaths = output
-    .split("\n")
-    .filter(Boolean)
-    .map((line) => {
-      const [status, ...paths] = line.split("\t");
-      const path = paths.at(-1);
-      return { status, path: normalizePath(path ?? "") };
-    })
-    .filter(
-      ({ status, path }) =>
-        status !== "D" && existsSync(resolve(repoRoot, path)),
-    );
-  return (
-    await Promise.all(
-      changedPaths.map(async ({ path }) => {
-        if (isSourceRewireOnly(baseRef, path)) return null;
-        if (await isPrettierOnly(baseRef, path)) return null;
-        return path;
-      }),
-    )
-  ).filter(Boolean);
-}
+export { isTypeOnlyRewire } from "./component-screenshot-policy/type-only-rewire.mjs";
+export {
+  isNonVisualNavigationRewire,
+  isNonVisualPromptExtraction,
+  isNonVisualQueryRewire,
+  isStoryProviderOnly,
+  isTranslationOnlyRewire,
+} from "./component-screenshot-policy/rewire-markers.mjs";
+export { isTypographyTokenMigrationOnly } from "./component-screenshot-policy/typography-token-migration.mjs";
+export { isStrokeTokenMigrationOnly } from "./component-screenshot-policy/stroke-token-migration.mjs";
+export { isControlTokenMigrationOnly } from "./component-screenshot-policy/control-token-migration.mjs";
+export { isElevationTokenMigrationOnly } from "./component-screenshot-policy/elevation-token-migration.mjs";
+export { isMotionTokenMigrationOnly } from "./component-screenshot-policy/motion-token-migration.mjs";
+export { evaluateScreenshotPolicy } from "./component-screenshot-policy/policy-evaluation.mjs";
 
 function parseBaseRef(args) {
   const baseIndex = args.indexOf("--base");
@@ -252,6 +54,16 @@ function printFailure(result) {
 }
 
 async function main() {
+  const trackedPaths = execFileSync("git", ["ls-files", "-z"], {
+    cwd: repoRoot,
+    encoding: "utf8",
+  })
+    .split("\0")
+    .filter((path) => path && existsSync(resolve(repoRoot, path)));
+  const coverageFailures = pluginCoverageFailures(trackedPaths);
+  if (coverageFailures.length > 0) {
+    throw new Error(coverageFailures.join("\n"));
+  }
   const baseRef = parseBaseRef(process.argv.slice(2));
   const result = evaluateScreenshotPolicy(await readChangedPaths(baseRef));
   if (!result.ok) {
@@ -265,6 +77,7 @@ async function main() {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
+  runInPinnedBrowser(import.meta.url);
   main().catch((error) => {
     console.error(error);
     process.exitCode = 1;

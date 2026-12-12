@@ -14,6 +14,7 @@ export function systemRunHistoryData(runs: Run[], flows: Flow[]) {
 export function filterSystemRuns(
   runs: Run[],
   {
+    attentionOnly,
     createdAfter,
     createdBefore,
     environmentKey,
@@ -32,6 +33,10 @@ export function filterSystemRuns(
   );
 
   return runs
+    .filter(
+      (run) =>
+        !attentionOnly || run.status === "blocked" || run.status === "failed",
+    )
     .filter(
       (run) => !createdAfter || run.created_at.slice(0, 10) >= createdAfter,
     )

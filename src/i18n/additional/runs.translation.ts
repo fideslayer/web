@@ -1,6 +1,6 @@
-// cspell:disable
-
 import { RUN_HISTORY_TRANSLATIONS } from "./run-history.translation";
+import { RUN_DELETE_CONFIRMATION_TRANSLATIONS } from "./run-delete-confirmation.translation";
+import { SYSTEM_RUN_HISTORY_RESOURCE_STATE_TRANSLATIONS } from "./system-run-history-resource-state.translation";
 import { SYSTEM_RUNS_RESOURCE_STATE_TRANSLATIONS } from "./system-runs-resource-state.translation";
 
 export const RUNS_TRANSLATIONS = {
@@ -14,8 +14,7 @@ export const RUNS_TRANSLATIONS = {
     "ui.runs.flows": "Flows",
     "ui.runs.viewFlow": "View Flow: {name}",
     "ui.runs.delete": "Delete run",
-    "ui.runs.deleteConfirm":
-      "Soft-delete this run? Its execution record and artifacts will be retained.",
+    ...RUN_DELETE_CONFIRMATION_TRANSLATIONS.en,
     "ui.runs.executeLocal": "Run with my local agent",
     "ui.runs.executeRemote": "Run remotely",
     "ui.system.runsEyebrow": "System activity",
@@ -36,6 +35,7 @@ export const RUNS_TRANSLATIONS = {
     "ui.system.newestFirst": "Newest first",
     "ui.system.oldestFirst": "Oldest first",
     "ui.system.noRuns": "No Runs match these filters.",
+    ...SYSTEM_RUN_HISTORY_RESOURCE_STATE_TRANSLATIONS.en,
     ...RUN_HISTORY_TRANSLATIONS.en,
   },
   hi: {
@@ -48,8 +48,7 @@ export const RUNS_TRANSLATIONS = {
     "ui.runs.flows": "प्रवाह",
     "ui.runs.viewFlow": "फ़्लो देखें: {name}",
     "ui.runs.delete": "रन हटाएं",
-    "ui.runs.deleteConfirm":
-      "क्या इस रन को सॉफ्ट-डिलीट करें? इसका निष्पादन रिकॉर्ड और आर्टिफैक्ट सुरक्षित रहेंगे।",
+    ...RUN_DELETE_CONFIRMATION_TRANSLATIONS.hi,
     "ui.runs.executeLocal": "मेरे स्थानीय एजेंट के साथ चलाएं",
     "ui.runs.executeRemote": "दूरस्थ रूप से चलाएं",
     "ui.system.runsEyebrow": "सिस्टम गतिविधि",
@@ -70,6 +69,7 @@ export const RUNS_TRANSLATIONS = {
     "ui.system.newestFirst": "नवीनतम पहले",
     "ui.system.oldestFirst": "सबसे पुराना पहले",
     "ui.system.noRuns": "इन फ़िल्टरों से कोई रन मेल नहीं खाता।",
+    ...SYSTEM_RUN_HISTORY_RESOURCE_STATE_TRANSLATIONS.hi,
     ...RUN_HISTORY_TRANSLATIONS.hi,
   },
   es: {
@@ -82,8 +82,7 @@ export const RUNS_TRANSLATIONS = {
     "ui.runs.flows": "Flujos",
     "ui.runs.viewFlow": "Ver flujo: {name}",
     "ui.runs.delete": "Eliminar ejecución",
-    "ui.runs.deleteConfirm":
-      "¿Eliminar temporalmente esta ejecución? Se conservarán su registro y artefactos.",
+    ...RUN_DELETE_CONFIRMATION_TRANSLATIONS.es,
     "ui.runs.executeLocal": "Ejecutar con mi agente local",
     "ui.runs.executeRemote": "Ejecutar de forma remota",
     "ui.system.runsEyebrow": "Actividad del sistema",
@@ -104,6 +103,7 @@ export const RUNS_TRANSLATIONS = {
     "ui.system.newestFirst": "Más reciente primero",
     "ui.system.oldestFirst": "Más antiguo primero",
     "ui.system.noRuns": "Ninguna ejecución coincide con estos filtros.",
+    ...SYSTEM_RUN_HISTORY_RESOURCE_STATE_TRANSLATIONS.es,
     ...RUN_HISTORY_TRANSLATIONS.es,
   },
   he: {
@@ -116,8 +116,7 @@ export const RUNS_TRANSLATIONS = {
     "ui.runs.flows": "זרימות",
     "ui.runs.viewFlow": "הצגת זרימה: {name}",
     "ui.runs.delete": "מחיקת הרצה",
-    "ui.runs.deleteConfirm":
-      "למחוק את ההרצה באופן רך? רשומת ההרצה והארטיפקטים שלה יישמרו.",
+    ...RUN_DELETE_CONFIRMATION_TRANSLATIONS.he,
     "ui.runs.executeLocal": "הפעל עם הסוכן המקומי שלי",
     "ui.runs.executeRemote": "הפעלה מרחוק",
     "ui.system.runsEyebrow": "פעילות מערכת",
@@ -138,8 +137,8 @@ export const RUNS_TRANSLATIONS = {
     "ui.system.newestFirst": "החדש ביותר ראשון",
     "ui.system.oldestFirst": "הישן ביותר ראשון",
     "ui.system.noRuns": "אין הרצות התואמות את המסננים האלה.",
+    ...SYSTEM_RUN_HISTORY_RESOURCE_STATE_TRANSLATIONS.he,
     ...RUN_HISTORY_TRANSLATIONS.he,
   },
 } as const;
-
 export type RunsTranslationKey = keyof typeof RUNS_TRANSLATIONS.en;

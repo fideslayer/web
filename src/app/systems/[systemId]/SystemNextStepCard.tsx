@@ -1,5 +1,5 @@
-import { Alert, Button, Group, Loader, Stack, Text } from "@mantine/core";
-import { Link } from "react-router-dom";
+import { Button, Text } from "@mantine/core";
+import Link from "next/link";
 import { useTranslation } from "../../../i18n";
 import { useEnvironmentPromptsQuery } from "../../queries/systems";
 import {
@@ -10,6 +10,12 @@ import {
 import { systemNextStepDetails } from "./systemNextStepDetails";
 import { systemNextStep } from "./systemNextStep";
 import { systemSetupProgress } from "./systemSetupProgress";
+import { SystemSetupChecklistView } from "./SystemSetupChecklistView";
+import {
+  systemNextStepResourceState,
+  unavailableSystemNextStepResources,
+} from "./system-next-step-resource-state";
+import { SystemNextStepResourceState } from "./SystemNextStepResourceState";
 
 type SystemNextStepCardProperties = {
   environmentsPath: string;
@@ -46,63 +52,43 @@ export function SystemNextStepCard({
   const runCount = (runsQuery.data ?? []).filter((run) =>
     flowIds.has(run.flow_id),
   ).length;
-  const isLoading =
-    environmentsQuery.isPending ||
-    flowsQuery.isPending ||
-    reportsQuery.isPending ||
-    runsQuery.isPending;
-  const isUnavailable =
-    environmentsQuery.isError ||
-    flowsQuery.isError ||
-    reportsQuery.isError ||
-    runsQuery.isError;
+  const resourceState = systemNextStepResourceState({
+    environments: environmentsQuery,
+    flows: flowsQuery,
+    reports: reportsQuery,
+    runs: runsQuery,
+  });
+  const unavailableResources = unavailableSystemNextStepResources({
+    environments: environmentsQuery,
+    flows: flowsQuery,
+    reports: reportsQuery,
+    runs: runsQuery,
+  });
 
-  if (isUnavailable) {
+  if (resourceState !== "ready")
     return (
-      <div className="settings-card">
-        <h3>{t("ui.system.nextStepTitle")}</h3>
-        <Alert
-          color="red"
-          role="alert"
-          title={t("ui.system.nextStepUnavailable")}
-        >
-          <Stack align="flex-start" gap="xs">
-            <Text>{t("ui.system.nextStepUnavailableDescription")}</Text>
-            <Button
-              loading={
-                environmentsQuery.isFetching ||
-                flowsQuery.isFetching ||
-                reportsQuery.isFetching ||
-                runsQuery.isFetching
-              }
-              onClick={() => {
-                void Promise.all([
-                  environmentsQuery.refetch(),
-                  flowsQuery.refetch(),
-                  reportsQuery.refetch(),
-                  runsQuery.refetch(),
-                ]);
-              }}
-              variant="light"
-            >
-              {t("ui.system.retry")}
-            </Button>
-          </Stack>
-        </Alert>
-      </div>
+      <SystemNextStepResourceState
+        isRetrying={
+          environmentsQuery.isFetching ||
+          flowsQuery.isFetching ||
+          reportsQuery.isFetching ||
+          runsQuery.isFetching
+        }
+        onRetry={() => {
+          void Promise.all(
+            unavailableResources.map((resource) => {
+              if (resource === "environments")
+                return environmentsQuery.refetch();
+              if (resource === "flows") return flowsQuery.refetch();
+              if (resource === "reports") return reportsQuery.refetch();
+              return runsQuery.refetch();
+            }),
+          );
+        }}
+        state={resourceState}
+        unavailableResources={unavailableResources}
+      />
     );
-  }
-
-  if (isLoading) {
-    return (
-      <div className="settings-card">
-        <Group aria-live="polite" gap="xs">
-          <Loader size="sm" />
-          <Text c="var(--text)">{t("ui.system.nextStepLoading")}</Text>
-        </Group>
-      </div>
-    );
-  }
 
   const nextStep = systemNextStep({
     environmentCount,
@@ -123,15 +109,23 @@ export function SystemNextStepCard({
     <div className="settings-card settings-link-card">
       <div>
         <h3>{t("ui.system.nextStepTitle")}</h3>
-        <Text c="var(--text)" size="sm">
+        <Text c="var(--fl-color-text-default)" size="sm">
           {t("ui.system.setupProgress", {
             completed: String(progress.completedSteps),
             total: String(progress.totalSteps),
           })}
         </Text>
         <p className="muted">{t(nextStepDetails.descriptionKey)}</p>
+        <SystemSetupChecklistView
+          environmentsPath={environmentsPath}
+          flowsPath={flowsPath}
+          nextStep={nextStep}
+          reportsPath={reportsPath}
+          runHistoryPath={runHistoryPath}
+          runsPath={runsPath}
+        />
       </div>
-      <Button component={Link} to={nextStepDetails.path}>
+      <Button component={Link} href={nextStepDetails.path}>
         {t(nextStepDetails.actionKey)}
       </Button>
     </div>

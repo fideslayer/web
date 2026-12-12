@@ -1,48 +1,69 @@
 #!/usr/bin/env sh
 set -eu
-
+# Build only. Tests, lint and screenshots run in GitHub Actions on the nixos
+# runner (.github/workflows/checks.yml). Owner order 2026-12-09.
 # Screenshot and build tooling require public Auth0 identifiers even in deterministic fixtures.
 export VITE_AUTH0_DOMAIN="${VITE_AUTH0_DOMAIN:-storybook.example.test}"
 export VITE_AUTH0_CLIENT_ID="${VITE_AUTH0_CLIENT_ID:-storybook-client}"
 export VITE_AUTH0_AUDIENCE="${VITE_AUTH0_AUDIENCE:-storybook-audience}"
 export VITE_AGENT_MCP_AUDIENCE="${VITE_AGENT_MCP_AUDIENCE:-storybook-mcp-audience}"
-
-printf '%s\n' 'Running accessibility lint...'
-pnpm lint:a11y
-
-printf '%s\n' 'Running Knip dead-code analysis...'
-pnpm knip
-
-printf '%s\n' 'Running Prettier check for changed source files...'
-format_files=$(git diff --name-only --diff-filter=ACMR origin/main...HEAD -- '*.css' '*.js' '*.jsx' '*.mjs' '*.ts' '*.tsx' '*.json' '*.yaml' '*.yml')
-if [ -n "$format_files" ]; then
-  printf '%s\n' "$format_files" | xargs pnpm exec prettier --check
+hook_started=$(date +%s)
+# Next rewrites next-env.d.ts and tsconfig.json on builds. Only files that were clean before the run are restored.
+generated_dirty=$(git status --porcelain -- next-env.d.ts tsconfig.json tsconfig.next.json)
+timing_log=$(mktemp)
+# Every step appends "<seconds> <name>" to this log. The budget guard runs on exit,
+# so the elapsed time and the slowest steps print even when a step fails.
+# Next rewrites these generated files on every build; the pushed commit keeps the committed copies.
+# The exit trap restores them, so a failed or killed build leaves them clean too.
+restore_generated() {
+  if [ -z "$generated_dirty" ]; then
+    git checkout -q -- next-env.d.ts tsconfig.json tsconfig.next.json
+  fi
+}
+finish() {
+  status=$1
+  elapsed=$(( $(date +%s) - hook_started ))
+  node scripts/pre-push-budget.mjs "$timing_log" "$elapsed" || [ "$status" -ne 0 ] || status=1
+  rm -f "$timing_log"
+  exit "$status"
+}
+# Marks the running step (name -> start second) so the watchdog can name it.
+running_dir=$(mktemp -d)
+# Stops a process and everything it started.
+kill_tree() {
+  for child in $(pgrep -P "$1" 2>/dev/null); do kill_tree "$child"; done
+  kill "$1" 2>/dev/null || true
+}
+# The watchdog sends TERM at the budget; the exit trap then stops the running step.
+trap 'exit 143' TERM
+trap 'status=$?; trap - TERM; for job in $(jobs -p); do kill_tree "$job"; done; restore_generated; rm -rf "$running_dir"; finish "$status"' EXIT
+node scripts/pre-push-watchdog.mjs "$running_dir" "$$" &
+# The base is the branch this change lands on. A stacked branch sets PRE_PUSH_BASE
+# to its parent. Without it, the merge base with origin/develop is used.
+base=${PRE_PUSH_BASE:-$(git merge-base HEAD origin/develop 2>/dev/null || printf '%s' origin/develop)}
+# Docs-only and CSS-only diffs skip the build: the scope script decides.
+eval "$(node scripts/pre-push-scope.mjs "$base")"
+export NEXT_DIST_DIR=node_modules/.cache/next-prod
+export NEXT_TSCONFIG_PATH=tsconfig.next.json
+# Runs one step and records its time. A failing step stops the hook.
+step() {
+  name=$1
+  shift
+  step_started=$(date +%s)
+  printf '%s' "$step_started" >"$running_dir/$name"
+  # Run in the background and wait: a shell runs the TERM trap only while it waits.
+  "$@" &
+  if wait $!; then status=0; else status=$?; fi
+  rm -f "$running_dir/$name"
+  printf '%s %s\n' "$(( $(date +%s) - step_started ))" "$name" >>"$timing_log"
+  return "$status"
+}
+if [ "$PRE_PUSH_BUILD" = 1 ]; then
+  printf '%s\n' 'Building the app (build:next; CI static job runs tsc -b)...'
+  # build:next type-checks through next build, so the hook skips tsc -b. CI static job runs it.
+  step build pnpm build:next
+  printf '%s\n' 'Checking gzip bundle budgets...'
+  step bundle-budget node scripts/check-next-bundle-size.mjs
+else
+  printf '%s\n' 'No app code changed: build skipped.'
 fi
-
-printf '%s\n' 'Running WCAG browser audit...'
-pnpm audit:wcag
-
-printf '%s\n' 'Generating component screenshots in an isolated temporary output...'
-pnpm screenshots:components:validate
-
-printf '%s\n' 'Generating deterministic route screenshots...'
-pnpm screenshots:routes
-
-printf '%s\n' 'Checking generated screenshots are committed...'
-if ! git diff --quiet HEAD -- ':(glob)src/**/screenshots/*.png'; then
-  printf '%s\n' 'Generated screenshot files changed. Stage and commit them before pushing:' >&2
-  git diff --name-only HEAD -- ':(glob)src/**/screenshots/*.png' >&2
-  exit 1
-fi
-
-printf '%s\n' 'Running i18n catalog validation...'
-pnpm validate:i18n
-
-printf '%s\n' 'Running responsive CSS lint and lint-staged...'
-pnpm exec lint-staged --diff=origin/main...HEAD
-
-printf '%s\n' 'Running Vitest suite...'
-pnpm test
-
-printf '%s\n' 'Running production build...'
-pnpm build

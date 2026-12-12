@@ -1,20 +1,22 @@
-import { Navigate, useParams, useSearchParams } from "react-router-dom";
+import { useEffect } from "react";
+import { useParams, useSearchParams, useRouter } from "next/navigation";
 import { SystemCreationSuccess } from "../SystemCreationSuccess";
 import { APP_PATHS } from "../../../../paths";
 
 export function SystemCreationDonePage() {
-  const { workspaceName } = useParams();
-  const [searchParameters] = useSearchParams();
+  const { workspaceName } = useParams<Record<string, string>>() ?? {};
+  const searchParameters = new URLSearchParams(useSearchParams()?.toString());
+  const router = useRouter();
   const systemId = searchParameters.get("systemId");
   const alreadyExisted = searchParameters.get("alreadyExisted") === "true";
 
-  if (!systemId)
-    return (
-      <Navigate
-        replace
-        to={workspaceName ? APP_PATHS.newSystem(workspaceName) : APP_PATHS.home}
-      />
-    );
+  useEffect(() => {
+    if (!systemId)
+      router.replace(
+        workspaceName ? APP_PATHS.newSystem(workspaceName) : APP_PATHS.home,
+      );
+  }, [systemId, workspaceName, router]);
+  if (!systemId) return null;
 
   return (
     <SystemCreationSuccess

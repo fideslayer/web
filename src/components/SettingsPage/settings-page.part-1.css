@@ -1,25 +1,25 @@
 .settings-page {
   display: grid;
-  gap: 18px;
-  max-width: 1100px;
+  gap: var(--fl-layout-space-1-125);
+  max-width: 68.75rem;
   min-width: 0;
 }
 .settings-card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 16px;
+  background: var(--fl-color-bg-subtle);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
+  border-radius: var(--fl-layout-radius-lg);
   display: grid;
-  gap: 18px;
+  gap: var(--fl-layout-space-1-125);
   min-width: 0;
-  padding: 20px;
+  padding: var(--fl-layout-space-5);
 }
 .settings-card h3 {
-  font-size: 18px;
-  margin: 0 0 6px;
+  font-size: var(--fl-typography-font-size-heading-sm);
+  margin: 0 0 var(--fl-layout-space-1-5);
 }
 .settings-card .theme-switcher {
   margin: 0;
-  max-width: 360px;
+  max-width: 22.5rem;
 }
 .settings-link-card {
   align-items: center;
@@ -28,37 +28,37 @@
 }
 .settings-toggle-card {
   align-items: center;
-  border: 1px solid var(--border);
-  border-radius: 14px;
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
+  border-radius: 0.875rem;
   display: flex;
-  gap: 14px;
+  gap: var(--fl-layout-space-3-5);
   justify-content: space-between;
-  padding: 14px;
+  padding: var(--fl-layout-space-3-5);
 }
 .settings-toggle-card span {
   display: grid;
-  gap: 4px;
+  gap: var(--fl-layout-space-1);
 }
 
 .settings-toggle-card small {
-  color: var(--muted);
+  color: var(--fl-color-text-muted);
 }
 
 .settings-toggle-card input {
-  height: 22px;
-  width: 42px;
+  height: 1.375rem;
+  width: 2.625rem;
 }
 
 .environment-settings-shell {
   display: grid;
-  gap: 16px;
+  gap: var(--fl-layout-space-4);
   min-width: 0;
-  padding-bottom: 112px;
+  padding-bottom: var(--fl-layout-space-7);
 }
 
 .environment-summary-grid {
   display: grid;
-  gap: 12px;
+  gap: var(--fl-layout-space-3);
   grid-template-columns: repeat(4, minmax(0, 1fr));
   min-width: 0;
 }
@@ -66,19 +66,23 @@
 .environment-summary-grid article,
 .environment-run-impact,
 .environment-save-bar {
-  background: linear-gradient(180deg, rgba(96, 165, 250, 0.08), rgba(15, 23, 42, 0));
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 16px;
+  background: linear-gradient(
+    180deg,
+    rgba(96, 165, 250, 0.08),
+    rgba(15, 23, 42, 0)
+  );
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
+  border-radius: var(--fl-layout-radius-lg);
+  padding: var(--fl-layout-space-4);
 }
 
 .environment-summary-grid article {
   display: grid;
-  gap: 6px;
+  gap: var(--fl-layout-space-1-5);
   min-width: 0;
 }
 
 .environment-summary-grid strong {
-  font-size: 28px;
+  font-size: var(--fl-typography-font-size-display-sm);
   letter-spacing: -0.04em;
 }

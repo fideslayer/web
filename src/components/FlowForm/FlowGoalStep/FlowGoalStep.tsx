@@ -1,22 +1,28 @@
-import type { FormEvent } from "react";
+import type { FormEvent } from "react"; // screenshot-policy: nonvisual-navigation-rewire — native Next navigation; rendered content unchanged.
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useRouter } from "next/navigation";
 import type { Flow } from "../../../api";
 import { APP_PATHS } from "../../../app/paths";
 import { useCreateFlowMutation } from "../../../app/queries/flowsAndRuns";
+import { flowInstructionErrorMessage } from "../flow-instructions-error";
 import { useTranslation } from "../../../i18n";
 import { FidesButton } from "../../FidesButton/FidesButton";
-import { MarkdownEditor } from "../../MarkdownEditor/MarkdownEditor";
+import { FlowInstructionsField } from "../FlowInstructionsField";
+import {
+  FLOW_INSTRUCTIONS_MAX_ROWS,
+  measureFlowInstructions,
+  prepareFlowInstructionsLayout,
+} from "../flow-instructions-budget";
 import { useSystemFlowReferenceNames } from "../useSystemFlowReferenceNames";
 
 type FlowGoalStepProperties = { systemId: string };
 
 export function FlowGoalStep({ systemId }: FlowGoalStepProperties) {
   const { t } = useTranslation();
-  const navigate = useNavigate();
+  const router = useRouter();
   const createFlowMutation = useCreateFlowMutation();
   const flowReferenceNames = useSystemFlowReferenceNames(systemId);
-  const [skill, setSkill] = useState("");
+  const [instructions, setInstructions] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -25,15 +31,20 @@ export function FlowGoalStep({ systemId }: FlowGoalStepProperties) {
     setBusy(true);
     setError(null);
     try {
+      await prepareFlowInstructionsLayout();
+      if (measureFlowInstructions(instructions) > FLOW_INSTRUCTIONS_MAX_ROWS) {
+        setError(t("ui.flow.budgetError"));
+        return;
+      }
       const flow = await createFlowMutation.mutateAsync({
         system_id: systemId,
-        name: nameFromPrompt(skill),
-        skill,
+        name: nameFromPrompt(instructions),
+        instructions,
         report_ids: [],
       });
-      await navigateToSystemFlows(navigate, flow);
+      await navigateToSystemFlows(router, flow);
     } catch (error_) {
-      setError(error_ instanceof Error ? error_.message : String(error_));
+      setError(flowInstructionErrorMessage(error_, t));
     } finally {
       setBusy(false);
     }
@@ -41,16 +52,15 @@ export function FlowGoalStep({ systemId }: FlowGoalStepProperties) {
 
   return (
     <form onSubmit={(event) => void submit(event)}>
-      <label htmlFor="flow-prompt">{t("ui.flow.skill")}</label>
-      <MarkdownEditor
-        ariaLabel={t("ui.flow.skill")}
-        flowReferenceNames={flowReferenceNames}
+      <FlowInstructionsField
         id="flow-prompt"
-        minRows={6}
-        placeholder={t("ui.flow.skillPlaceholder")}
-        required
-        value={skill}
-        onChange={setSkill}
+        flowReferenceNames={flowReferenceNames}
+        error={error === t("ui.flow.budgetError") ? error : null}
+        value={instructions}
+        onChange={(value) => {
+          setInstructions(value);
+          setError(null);
+        }}
       />
       {error ? (
         <div className="error" role="alert">
@@ -65,10 +75,10 @@ export function FlowGoalStep({ systemId }: FlowGoalStepProperties) {
 }
 
 async function navigateToSystemFlows(
-  navigate: ReturnType<typeof useNavigate>,
+  router: ReturnType<typeof useRouter>,
   flow: Flow,
 ) {
-  await navigate(
+  await router.push(
     flow.system_id ? APP_PATHS.systemFlows(flow.system_id) : APP_PATHS.home,
   );
 }

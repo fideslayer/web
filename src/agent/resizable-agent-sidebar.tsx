@@ -1,64 +1,33 @@
-import { MobileAgentLauncher } from "../components/UserFacingAgent/MobileAgentLauncher";
-import {
-  lazy,
-  Suspense,
-  useSyncExternalStore,
-  type CSSProperties,
-  type ReactNode,
-} from "react";
-import { Group, Panel, Separator } from "react-resizable-panels";
-import { AgentRuntimeRecoveryPanel } from "./agent-runtime-recovery-panel";
-import { useAppDispatch, useAppSelector } from "../app/hooks";
-import { agentReconnectRequested } from "../features/agent/agent-slice";
-import {
-  selectAgentNeedsAttention,
-  selectAgentRuntimeAvailable,
-  selectAgentStatus,
-} from "../features/agent/agent-selectors";
+import { MobileAgentLayout } from "../components/UserFacingAgent/MobileAgentLauncher";
+import { lazy, Suspense, useSyncExternalStore, type ReactNode } from "react";
+import { AgentSidebarLayout } from "./agent-sidebar-layout";
+import { useAppSelector } from "../app/hooks";
+import { screenshotMode } from "../env";
+import { selectAgentRuntimeAvailable } from "../features/agent/agent-selectors";
 const LazyUserFacingAgent = lazy(async () => {
   const module = await import("../components/UserFacingAgent");
   return { default: module.UserFacingAgent };
 });
 
-const MIN_WIDTH = 280;
 const MAX_WIDTH = "75%";
 const MAX_WIDTH_PERCENTAGE = 75;
-const MOBILE_MEDIA_QUERY = "(max-width: 760px)";
-
-const panelStyle: CSSProperties = {
-  minHeight: 0,
-  minWidth: 0,
-};
 
 type ResizableAgentSidebarProps = {
   children: ReactNode;
+  hasPrimaryNavigation?: boolean;
   onOpenAssistant: () => void;
 };
 
 export function ResizableAgentSidebar({
   children,
+  hasPrimaryNavigation = false,
   onOpenAssistant,
 }: ResizableAgentSidebarProps) {
-  const dispatch = useAppDispatch();
   const agentRuntimeAvailable = useAppSelector(selectAgentRuntimeAvailable);
-  const tokenError = useAppSelector(selectAgentNeedsAttention);
-  const agentStatus = useAppSelector(selectAgentStatus);
   const isMobile = useIsMobileViewport();
 
-  const showRecoveryPanel = tokenError || agentStatus === "connecting";
-
-  if (!agentRuntimeAvailable && !showRecoveryPanel) return <>{children}</>;
-  if (!agentRuntimeAvailable) {
-    return (
-      <AgentRuntimeRecoveryPanel
-        isMobile={isMobile}
-        onReconnect={() => dispatch(agentReconnectRequested())}
-        status={agentStatus}
-      >
-        {children}
-      </AgentRuntimeRecoveryPanel>
-    );
-  }
+  // Every agent surface hides until the runtime probe passes.
+  if (!agentRuntimeAvailable && !screenshotMode) return <>{children}</>;
 
   const handleLayoutChange = (layout: Record<string, number>) => {
     if ((layout["agent-sidebar"] ?? 0) >= MAX_WIDTH_PERCENTAGE) {
@@ -68,70 +37,38 @@ export function ResizableAgentSidebar({
 
   if (isMobile) {
     return (
-      <>
-        <aside className="agent-sidebar">
-          <MobileAgentLauncher onOpen={onOpenAssistant} />
-        </aside>
-        {children}
-      </>
+      <MobileAgentLayout onOpen={onOpenAssistant}>{children}</MobileAgentLayout>
     );
   }
 
   return (
-    <Group
-      className="agent-sidebar-group"
+    <AgentSidebarLayout
+      agent={
+        <Suspense fallback={null}>
+          <LazyUserFacingAgent />
+        </Suspense>
+      }
+      defaultSize={320}
+      hasPrimaryNavigation={hasPrimaryNavigation}
+      isMobile={isMobile}
+      maxSize={MAX_WIDTH}
       onLayoutChange={handleLayoutChange}
-      orientation="horizontal"
-      style={groupStyle(isMobile)}
     >
-      <Panel
-        defaultSize={320}
-        id="agent-sidebar"
-        maxSize={MAX_WIDTH}
-        minSize={MIN_WIDTH}
-        style={panelStyle}
-      >
-        <aside className="agent-sidebar">
-          <Suspense fallback={null}>
-            <LazyUserFacingAgent />
-          </Suspense>
-        </aside>
-      </Panel>
-      <Separator
-        className="agent-sidebar-resize-handle"
-        id="agent-sidebar-resize-handle"
-        style={{
-          background: "var(--border)",
-          cursor: "col-resize",
-          minWidth: 14,
-          touchAction: "none",
-        }}
-      />
-      <Panel id="agent-content" style={panelStyle}>
-        {children}
-      </Panel>
-    </Group>
+      {children}
+    </AgentSidebarLayout>
   );
 }
 
 function useIsMobileViewport() {
   return useSyncExternalStore(
     (notify) => {
-      const media = window.matchMedia(MOBILE_MEDIA_QUERY);
+      const media = window.matchMedia(
+        "(max-width: 760px), (max-height: 30rem)",
+      );
       media.addEventListener("change", notify);
       return () => media.removeEventListener("change", notify);
     },
-    () => window.matchMedia(MOBILE_MEDIA_QUERY).matches,
+    () => window.matchMedia("(max-width: 760px), (max-height: 30rem)").matches,
     () => false,
   );
-}
-
-function groupStyle(isMobile: boolean): CSSProperties {
-  return {
-    gridColumn: "1 / -1",
-    gridRow: isMobile ? "2 / 4" : "2 / 3",
-    minHeight: 0,
-    minWidth: 0,
-    width: "100%",
-  };
 }

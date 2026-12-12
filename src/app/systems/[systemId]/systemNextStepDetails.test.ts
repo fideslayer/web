@@ -14,6 +14,7 @@ describe("systemNextStepDetails", () => {
     ).toEqual({
       actionKey: "ui.system.reportsReview",
       descriptionKey: "ui.system.nextStepReportDescription",
+      labelKey: "ui.system.setupChecklistReport",
       path: "/systems/storefront/reports",
     });
   });

@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { runApi } from "../../apiRuns";
-import type { Flow, WorkspaceReport } from "../../api";
+import type { Flow, SystemReport } from "../../api";
 import { PreRunPreview } from "./PreRunPreview";
 import { SetupStepper, WizardControls } from "./RunSetupControls";
 import { RunSetupStep } from "./RunSetupStep";
 import {
-  selectedEnvironmentKey,
+  selectedEnvironmentReference,
   systemName,
   systemNames,
 } from "./runEnvironment";
@@ -72,11 +72,15 @@ export function RunSetupPage({
     try {
       const validation = validateRunSetup(state);
       if (validation) throw new Error(validation);
-      // screenshot-policy: nonvisual-navigation-rewire
+      // screenshot-policy: nonvisual-navigation-rewire (Registry contract only)
       const runs = await Promise.all(
-        state.selectedExistingFlowIds.map((flowId) =>
-          runApi.createRun(flowId, selectedEnvironmentKey(state)),
-        ),
+        state.selectedExistingFlowIds.map((flowId) => {
+          const flow = existingFlows.find(({ id }) => id === flowId);
+          return runApi.createRun(
+            flowId,
+            selectedEnvironmentReference(state, flow?.system_id),
+          );
+        }),
       );
       await onStarted(runs);
       setState(createInitialRunSetup());

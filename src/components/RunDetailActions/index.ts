@@ -1,2 +1,3 @@
 export { ExecutionActions } from "./ExecutionActions";
-export { DeleteRunButton, StopRunButton } from "./RunDetailActions";
+export { DeleteRunButton } from "./DeleteRunButton";
+export { StopRunButton } from "./RunDetailActions";

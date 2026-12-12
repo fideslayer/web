@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
-import type { WorkspaceReport } from "../../apiTypes";
+import type { SystemReport } from "../../apiTypes";
 import {
   filterWorkspaceReports,
   reportCatalogSearchFromSearchParameters,
   serializeReportCatalogSearch,
 } from "./reportCatalogSearch";
 
-const reports: WorkspaceReport[] = [
+const reports: SystemReport[] = [
   {
     created_at: "2026-08-25T09:00:00Z",
     description: "Covers checkout evidence and customer payment confirmation.",
@@ -14,7 +14,7 @@ const reports: WorkspaceReport[] = [
     name: "Checkout validation",
     template: {},
     updated_at: "2026-08-25T09:00:00Z",
-    workspace_id: "workspace-a",
+    system_id: "system-a",
   },
   {
     created_at: "2026-08-25T09:00:00Z",
@@ -23,7 +23,7 @@ const reports: WorkspaceReport[] = [
     name: "Accessibility review",
     template: {},
     updated_at: "2026-08-25T09:00:00Z",
-    workspace_id: "workspace-a",
+    system_id: "system-a",
   },
 ];
 

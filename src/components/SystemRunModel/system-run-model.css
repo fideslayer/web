@@ -1,25 +1,25 @@
 .system-run-model {
-  border: 1px solid var(--border);
-  border-radius: 24px;
-  background: var(--surface);
-  padding: 1.25rem;
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
+  border-radius: var(--fl-layout-radius-xl);
+  background: var(--fl-color-bg-subtle);
+  padding: var(--fl-layout-space-5);
   display: grid;
-  gap: 1rem;
+  gap: var(--fl-layout-space-4);
 }
 
 .system-run-model-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(11.25rem, 1fr));
+  gap: var(--fl-layout-space-3);
 }
 
 .system-run-model-node {
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 0.9rem;
-  background: var(--background);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
+  border-radius: var(--fl-layout-radius-lg);
+  padding: var(--fl-layout-space-0-9);
+  background: var(--fl-color-bg-default);
   display: grid;
-  gap: 0.4rem;
+  gap: var(--fl-layout-space-0-4);
 }
 
 .system-run-model-node code,
@@ -30,6 +30,6 @@
 
 .system-run-model-rule {
   margin: 0;
-  color: var(--muted);
-  line-height: 1.6;
+  color: var(--fl-color-text-muted);
+  line-height: var(--fl-typography-line-height-relaxed);
 }

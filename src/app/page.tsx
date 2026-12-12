@@ -1,12 +1,14 @@
-import { Link, useNavigate, useParams } from "react-router-dom";
+import Link from "next/link";
+import { useParams, useRouter } from "next/navigation";
 import { ChangeCoverageBoard } from "../components/ChangeCoverageBoard";
-import type { Flow, Run } from "../api";
-import type { SystemReport } from "../apiTypes";
-import type { EnvironmentPromptDraft } from "../components/RunSetupPage/runEnvironment";
-import type { SystemRecord } from "../systems";
 import { SystemOverviewDashboard } from "../components/SystemOverviewDashboard";
-import type { SystemOverviewCard } from "../components/SystemOverviewDashboard";
 import { APP_PATHS } from "./paths";
+import { systemCardsForEnvironments } from "./home-system-cards";
+import {
+  HomeDashboardResourceState,
+  homeDashboardResourceState,
+} from "./HomeResourceState";
+import { HomeSelectedSystemRecovery } from "./HomeSelectedSystemRecovery";
 import {
   useFlowsQuery,
   useReportsQuery,
@@ -14,22 +16,36 @@ import {
   useStartRunMutation,
 } from "./queries/flowsAndRuns";
 import { useSystemsQuery } from "./queries/systems";
-import { useAppState } from "./state";
+import { useAppDispatch, useAppSelector } from "./hooks";
+import {
+  selectSystem,
+  systemSelectionCleared,
+} from "../features/system-navigation/system-navigation-slice";
 import { useTranslation } from "../i18n";
 import "./onboarding.css";
 
 export function HomePage() {
   const { t } = useTranslation();
-  const { systemId } = useParams();
-  const navigate = useNavigate();
+  const { systemId } = useParams<Record<string, string>>() ?? {};
+  const router = useRouter();
   const flowsQuery = useFlowsQuery();
   const reportsQuery = useReportsQuery();
   const runsQuery = useRunsQuery();
   const startRunMutation = useStartRunMutation();
-  const { selectedSystemId, setSelectedSystemId } = useAppState();
+  const dispatch = useAppDispatch();
+  const selectedSystemId = useAppSelector(
+    (state) => state.systemNavigation.selectedSystemId,
+  );
   const systemsQuery = useSystemsQuery();
   const flows = flowsQuery.data ?? [];
   const runs = runsQuery.data ?? [];
+  const homeQueries = [
+    systemsQuery,
+    systemsQuery.environmentsQuery,
+    flowsQuery,
+    reportsQuery,
+    runsQuery,
+  ];
 
   const activeSystemId = systemId ?? selectedSystemId;
   const activeSystem = systemsQuery.systems.find(
@@ -48,6 +64,26 @@ export function HomePage() {
   const systemFlowIds = new Set(systemFlows.map((flow) => flow.id));
   const systemRuns = runs.filter((run) => systemFlowIds.has(run.flow_id));
 
+  if (homeDashboardResourceState(homeQueries) !== "ready")
+    return (
+      <HomeDashboardResourceState
+        queries={homeQueries}
+        showSystemsIntro={
+          systemsQuery.isSuccess && systemsQuery.systems.length === 0
+        }
+      />
+    );
+
+  if (activeSystemId && !activeSystem)
+    return (
+      <HomeSelectedSystemRecovery
+        onReturnToSystems={() => {
+          dispatch(systemSelectionCleared());
+          void router.push(APP_PATHS.home);
+        }}
+      />
+    );
+
   if (!activeSystemId) {
     return (
       <>
@@ -60,7 +96,7 @@ export function HomePage() {
             </div>
             <Link
               className="onboarding-choice-action onboarding-choice-action-primary"
-              to={APP_PATHS.onboarding}
+              href={APP_PATHS.onboarding}
             >
               {t("app.layout.getStarted")}
             </Link>
@@ -68,7 +104,7 @@ export function HomePage() {
         ) : null}
         <SystemOverviewDashboard
           cards={systemCards}
-          onSelectSystem={setSelectedSystemId}
+          onSelectSystem={(systemId) => dispatch(selectSystem(systemId))}
         />
       </>
     );
@@ -86,58 +122,12 @@ export function HomePage() {
       <ChangeCoverageBoard
         flows={systemFlows}
         runs={systemRuns}
-        onOpenRun={(runId) => navigate(APP_PATHS.run(runId))}
+        onOpenRun={(runId) => router.push(APP_PATHS.run(runId))}
         onStartRun={async (flowId) => {
           const run = await startRunMutation.mutateAsync({ flowId });
-          navigate(APP_PATHS.run(run.id));
+          router.push(APP_PATHS.run(run.id));
         }}
       />
     </section>
   );
-}
-
-function systemCardsForEnvironments(
-  systems: SystemRecord[],
-  environments: EnvironmentPromptDraft[],
-  flows: Flow[],
-  reports: SystemReport[],
-  runs: Run[],
-) {
-  const counts = new Map<string, SystemOverviewCard>();
-  for (const system of systems) {
-    counts.set(system.id, {
-      environmentCount: 0,
-      flowCount: 0,
-      id: system.id,
-      name: system.name,
-      reportCount: 0,
-      runCount: 0,
-    });
-  }
-  for (const environment of environments) {
-    const systemId = environment.systemId?.trim();
-    if (!systemId) continue;
-    const current = counts.get(systemId);
-    if (current) current.environmentCount += 1;
-  }
-  for (const flow of flows) {
-    const systemId = flow.system_id?.trim();
-    if (!systemId) continue;
-    const current = counts.get(systemId);
-    if (current) current.flowCount += 1;
-  }
-  for (const report of reports) {
-    const systemId = report.system_id?.trim();
-    if (!systemId) continue;
-    const current = counts.get(systemId);
-    if (current) current.reportCount += 1;
-  }
-  for (const run of runs) {
-    const flow = flows.find(({ id }) => id === run.flow_id);
-    const systemId = flow?.system_id?.trim();
-    if (!systemId) continue;
-    const current = counts.get(systemId);
-    if (current) current.runCount += 1;
-  }
-  return [...counts.values()].sort((a, b) => a.name.localeCompare(b.name));
 }

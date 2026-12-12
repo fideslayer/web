@@ -1,5 +1,5 @@
 import { Button, Group, Loader, Stack, Text } from "@mantine/core";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { useTranslation } from "../../../i18n";
 import { useSystemMembersQuery } from "../../queries/systemMembers";
 import { systemAccessRoleSummary } from "./systemAccessRoleSummary";
@@ -60,7 +60,7 @@ export function SystemAccessReadinessCard({
           </Stack>
         ) : null}
       </div>
-      <Link className="use-in-run-link" to={settingsPath}>
+      <Link className="use-in-run-link" href={settingsPath}>
         {t("ui.system.accessReview")}
       </Link>
     </div>

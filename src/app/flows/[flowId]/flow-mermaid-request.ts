@@ -1,0 +1,3 @@
+export function flowMermaidRequest(flowId: string, workspaceId: string) {
+  return `Generate and persist a Mermaid diagram for the existing Flow with ID ${JSON.stringify(flowId)} in workspace ${JSON.stringify(workspaceId)}. Read its current persisted instructions and follow the generate-flow-mermaid skill. Update only mermaid_flowchart through the authorized Registry tool and verify by reading back that exact Flow. Preserve its identity, name, instructions, System, and report associations. Do not create, delete, replace, or run any Flow, and do not start a Run. Preserve the normal write approval process.`;
+}

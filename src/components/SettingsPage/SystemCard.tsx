@@ -1,3 +1,4 @@
+import Link from "next/link"; // screenshot-policy: nonvisual-navigation-rewire — native Next navigation; rendered content unchanged.
 import { Button, TextInput } from "@mantine/core";
 import { useEffect, useState } from "react";
 import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
@@ -67,7 +68,7 @@ export function SystemCard({
           >
             {t("wf.settings.addEnvironment")}
           </Button>
-          <a
+          <Link
             className="use-in-run-link"
             href={
               selectedWorkspace
@@ -79,7 +80,7 @@ export function SystemCard({
             }
           >
             {t("wf.setup.manageSystems")}
-          </a>
+          </Link>
         </div>
       </div>
       <TextInput

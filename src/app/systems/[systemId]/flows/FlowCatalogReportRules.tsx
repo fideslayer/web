@@ -1,5 +1,5 @@
 import { Anchor, Button, Group, Stack, Text } from "@mantine/core";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import type { SystemReport } from "../../../../apiTypes";
 import { useTranslation } from "../../../../i18n";
 import { systemReportPath } from "../../../system-report-navigation";
@@ -64,7 +64,7 @@ export function FlowCatalogReportRules({
             component={Link}
             key={report.id}
             size="sm"
-            to={systemReportPath(workspaceName, report.id, returnTo)}
+            href={systemReportPath(workspaceName, report.id, returnTo)}
           >
             {report.name}
           </Anchor>

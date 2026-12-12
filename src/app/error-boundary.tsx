@@ -5,6 +5,7 @@ import {
   type FallbackProps,
 } from "react-error-boundary";
 import type { ErrorInfo, ReactNode } from "react";
+import { viteMode } from "../env";
 
 interface ErrorBoundaryProperties {
   children: ReactNode;
@@ -12,7 +13,7 @@ interface ErrorBoundaryProperties {
 }
 
 function ErrorFallback({ error, resetErrorBoundary }: FallbackProps) {
-  const isDevelopment = import.meta.env.DEV;
+  const isDevelopment = viteMode === "development";
   const message =
     getErrorMessage(error) ?? "An unexpected error interrupted the workspace.";
 

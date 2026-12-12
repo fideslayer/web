@@ -1,9 +1,10 @@
-import { Link } from "react-router-dom";
+import Link from "next/link"; // screenshot-policy: nonvisual-navigation-rewire — native Next navigation; rendered content unchanged.
 import { useWorkspaceContext } from "../../auth/workspace-context";
 import { workspaceUrlSegment } from "../../auth/workspace-url";
 import { APP_PATHS } from "../../app/paths";
 import { useTranslation } from "../../i18n";
 import { SystemOverviewCard } from "./SystemOverviewCard";
+import { systemDashboardPath } from "./systemDashboardPath";
 import { systemSetupAction } from "./systemSetupAction";
 import { SystemOverviewSummary } from "./SystemOverviewSummary";
 import type { SystemOverviewCard as SystemOverviewCardData } from "./systemOverviewTypes";
@@ -41,7 +42,7 @@ export function SystemOverviewDashboard({
           <h2 id="workspace-home-title">{t("ui.systemsOverview.title")}</h2>
           <p className="muted">{t("ui.systemsOverview.description")}</p>
         </div>
-        <Link className="new-flow-link" to={newSystemPath}>
+        <Link className="new-flow-link" href={newSystemPath}>
           {t("ui.systemsOverview.create")}
         </Link>
       </div>
@@ -87,11 +88,8 @@ export function SystemOverviewDashboard({
                     ? APP_PATHS.workspaceSystemSettings(workspaceName, card.id)
                     : APP_PATHS.systemSettings(card.id)
                 }
-                systemPath={
-                  workspaceName
-                    ? APP_PATHS.workspaceSystemRuns(workspaceName, card.id)
-                    : APP_PATHS.systemRuns(card.id)
-                }
+                // screenshot-policy: nonvisual-navigation-rewire
+                systemPath={systemDashboardPath(workspaceName, card.id)}
                 onSelectSystem={onSelectSystem}
               />
             );

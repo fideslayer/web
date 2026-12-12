@@ -1,19 +1,18 @@
-
 .selected-environment-receipt a,
 .use-in-run-link {
-  color: var(--primary);
-  font-weight: 800;
+  color: var(--fl-color-action-primary-default);
+  font-weight: var(--fl-typography-font-weight-heavy);
   overflow-wrap: anywhere;
 }
 
 .use-in-run-link {
   align-items: center;
-  background: var(--primary);
-  border-radius: 12px;
-  color: var(--on-primary);
+  background: var(--fl-color-action-primary-default);
+  border-radius: 0.75rem;
+  color: var(--fl-color-text-on-primary);
   display: inline-flex;
   justify-content: center;
-  padding: 12px 14px;
+  padding: var(--fl-layout-space-3) var(--fl-layout-space-3-5);
   text-decoration: none;
 }
 
@@ -22,7 +21,7 @@
 }
 
 .environment-save-bar p {
-  margin: 4px 0 0;
+  margin: var(--fl-layout-space-1) 0 0;
 }
 
 .environment-modal-backdrop {
@@ -31,33 +30,33 @@
   display: flex;
   inset: 0;
   justify-content: center;
-  padding: 20px;
+  padding: var(--fl-layout-space-5);
   position: fixed;
   z-index: 20;
 }
 
 .environment-create-modal {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  box-shadow: 0 24px 80px rgba(2, 6, 23, 0.45);
+  background: var(--fl-color-bg-subtle);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
+  border-radius: 1.25rem;
+  box-shadow: var(--fl-elevation-modal);
   display: grid;
-  gap: 16px;
-  max-width: 560px;
-  padding: 22px;
-  width: min(560px, 100%);
+  gap: var(--fl-layout-space-4);
+  max-width: 35rem;
+  padding: var(--fl-layout-space-1-375);
+  width: min(35rem, 100%);
 }
 
 .environment-create-modal label {
   display: grid;
-  gap: 6px;
+  gap: var(--fl-layout-space-1-5);
 }
 
 .environment-modal-heading,
 .environment-modal-actions {
   align-items: center;
   display: flex;
-  gap: 12px;
+  gap: var(--fl-layout-space-3);
   justify-content: space-between;
 }
 
@@ -75,12 +74,12 @@
 .settings-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--fl-layout-space-2);
 }
 
 .secondary-button,
 .ghost-danger-button {
   background: transparent;
-  border: 1px solid var(--border);
-  color: var(--text);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
+  color: var(--fl-color-text-default);
 }

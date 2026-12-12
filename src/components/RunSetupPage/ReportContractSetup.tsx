@@ -1,10 +1,11 @@
-import type { WorkspaceReport } from "../../api";
+// screenshot-policy: nonvisual-query-rewire (Registry report type only)
+import type { SystemReport } from "../../api";
 import { useTranslation } from "../../i18n";
 import type { RunSetupState } from "./runSetup";
 import { HelpLabel } from "./SetupHelp";
 
 interface Props {
-  reports: WorkspaceReport[];
+  reports: SystemReport[];
   state: RunSetupState;
   onChange: (patch: Partial<RunSetupState>) => void;
 }

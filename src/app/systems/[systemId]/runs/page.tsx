@@ -1,22 +1,35 @@
-import { Link, useNavigate, useParams } from "react-router-dom";
-import { Alert, Button, Group, Loader, Stack, Text } from "@mantine/core";
+import Link from "next/link";
+import { useParams, useRouter } from "next/navigation";
 import { ChangeCoverageBoard } from "../../../../components/ChangeCoverageBoard";
 import { useWorkspaceContext } from "../../../../auth/workspace-context";
 import { useTranslation } from "../../../../i18n";
-import { APP_PATHS } from "../../../paths";
+import { newSystemFlowPath } from "../../../flow-navigation";
 import { workspaceIdForRoute } from "../../../route-workspace";
 import {
   useFlowsQuery,
   useRunsQuery,
   useStartRunMutation,
 } from "../../../queries/flowsAndRuns";
-import { systemFlowPath, systemRunDetailPath } from "./runNavigation";
+import {
+  systemFlowPath,
+  systemRunDetailPath,
+  systemRunHistoryPath,
+} from "./runNavigation";
 import { SystemRunFlowCreationAction } from "./SystemRunFlowCreationAction";
+import {
+  systemRunsResourceState,
+  unavailableSystemRunsResources,
+} from "./system-runs-resource-state";
+import { SystemRunsResourceState } from "./SystemRunsResourceState";
 
 export function SystemRunsPage() {
-  const { systemId = "", workspaceName } = useParams();
+  const {
+    systemId = "",
+    workspaceId: routeWorkspaceId,
+    workspaceName,
+  } = useParams<Record<string, string>>() ?? {};
   const decodedSystemId = decodeURIComponent(systemId);
-  const navigate = useNavigate();
+  const router = useRouter();
   const { t } = useTranslation();
   const { selectedWorkspaceId, workspaces } = useWorkspaceContext();
   const flowsQuery = useFlowsQuery();
@@ -27,19 +40,32 @@ export function SystemRunsPage() {
   );
   const flowIds = new Set(flows.map((flow) => flow.id));
   const runs = (runsQuery.data ?? []).filter((run) => flowIds.has(run.flow_id));
-  const isLoading = flowsQuery.isPending || runsQuery.isPending;
-  const isError = flowsQuery.isError || runsQuery.isError;
-  const workspaceId = workspaceIdForRoute({
-    selectedWorkspaceId,
-    workspaceName,
-    workspaces,
+  const resourceState = systemRunsResourceState({
+    flows: flowsQuery,
+    runs: runsQuery,
   });
-  const newFlowPath = workspaceId
-    ? APP_PATHS.newSystemFlow(workspaceId, decodedSystemId)
-    : null;
-  const historyPath = workspaceName
-    ? APP_PATHS.workspaceSystemRunHistory(workspaceName, decodedSystemId)
-    : APP_PATHS.systemRunHistory(decodedSystemId);
+  const unavailableResources = unavailableSystemRunsResources({
+    flows: flowsQuery,
+    runs: runsQuery,
+  });
+  // screenshot-policy: nonvisual-navigation-rewire
+  const workspaceId =
+    routeWorkspaceId ??
+    workspaceIdForRoute({
+      selectedWorkspaceId,
+      workspaceName,
+      workspaces,
+    });
+  const newFlowPath = newSystemFlowPath(
+    workspaceName,
+    workspaceId,
+    decodedSystemId,
+  );
+  const historyPath = systemRunHistoryPath(
+    workspaceName,
+    decodedSystemId,
+    routeWorkspaceId,
+  );
 
   return (
     <section className="system-home" aria-labelledby="system-runs-title">
@@ -47,53 +73,65 @@ export function SystemRunsPage() {
         <p className="eyebrow">{t("ui.system.runsEyebrow")}</p>
         <h2 id="system-runs-title">{t("ui.system.runsTitle")}</h2>
         <p className="muted">{t("ui.system.runsDescription")}</p>
-        <Link className="new-flow-link" to={historyPath}>
+        <Link className="new-flow-link" href={historyPath}>
           {t("ui.system.runHistory")}
         </Link>
       </div>
-      {isLoading ? (
-        <Group aria-live="polite" gap="xs">
-          <Loader size="sm" />
-          <Text c="dimmed">{t("ui.system.runsLoading")}</Text>
-        </Group>
-      ) : null}
-      {isError ? (
-        <Alert color="red" role="alert" title={t("ui.system.runsLoadFailed")}>
-          <Stack align="flex-start" gap="xs">
-            <Text>{t("ui.system.runsLoadFailedDescription")}</Text>
-            <Button
-              loading={flowsQuery.isFetching || runsQuery.isFetching}
-              onClick={() => {
-                void Promise.all([flowsQuery.refetch(), runsQuery.refetch()]);
-              }}
-              variant="light"
-            >
-              {t("ui.system.runsRetry")}
-            </Button>
-          </Stack>
-        </Alert>
-      ) : null}
-      {!isLoading && !isError ? (
+      {resourceState !== "ready" ? (
+        <SystemRunsResourceState
+          isRetrying={flowsQuery.isFetching || runsQuery.isFetching}
+          onRetry={() => {
+            void Promise.all(
+              unavailableResources.map((resource) =>
+                resource === "flows"
+                  ? flowsQuery.refetch()
+                  : runsQuery.refetch(),
+              ),
+            );
+          }}
+          state={resourceState}
+          unavailableResources={unavailableResources}
+        />
+      ) : (
         <ChangeCoverageBoard
           flows={flows}
-          flowPath={(flowId) => systemFlowPath(workspaceName, flowId)}
+          flowPath={(flowId) =>
+            systemFlowPath(
+              workspaceName,
+              flowId,
+              routeWorkspaceId,
+              decodedSystemId,
+            )
+          }
           runs={runs}
           emptyAction={
             <SystemRunFlowCreationAction newFlowPath={newFlowPath} />
           }
           onOpenRun={(runId) => {
-            void navigate(
-              systemRunDetailPath(workspaceName, decodedSystemId, runId),
+            void router.push(
+              systemRunDetailPath(
+                workspaceName,
+                decodedSystemId,
+                runId,
+                undefined,
+                routeWorkspaceId,
+              ),
             );
           }}
           onStartRun={async (flowId) => {
             const run = await startRunMutation.mutateAsync({ flowId });
-            void navigate(
-              systemRunDetailPath(workspaceName, decodedSystemId, run.id),
+            void router.push(
+              systemRunDetailPath(
+                workspaceName,
+                decodedSystemId,
+                run.id,
+                undefined,
+                routeWorkspaceId,
+              ),
             );
           }}
         />
-      ) : null}
+      )}
     </section>
   );
 }
