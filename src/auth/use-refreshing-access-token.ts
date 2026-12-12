@@ -16,6 +16,11 @@ type TokenResult =
   | { error: Error; token: null; diagnostic: Auth0TokenFailureDiagnostic }
   | { error: null; token: string };
 
+export interface TokenRetry {
+  delayMs: number;
+  when: (error: Error) => boolean;
+}
+
 interface TokenState {
   error: Error | null;
   token: string | null;
@@ -27,6 +32,7 @@ export function useRefreshingAccessToken(
   audience: string | undefined,
   scope?: string,
   userId?: string,
+  retry?: TokenRetry,
 ): TokenState {
   const [state, setState] = useState<TokenState>({ error: null, token: null });
 
@@ -38,7 +44,7 @@ export function useRefreshingAccessToken(
     const clearToken = (): void => {
       setState({ error: null, token: null });
     };
-    const refreshToken = async (): Promise<void> => {
+    const refreshToken = async (isRetry = false): Promise<void> => {
       const result = await requestAccessToken(
         getAccessTokenSilently,
         audience,
@@ -51,7 +57,13 @@ export function useRefreshingAccessToken(
           "assistant",
           sessionGeneration,
         );
-        setState(result);
+        // A failed retry keeps the first error, so consumers do not re-run.
+        if (!isRetry) setState(result);
+        if (retry?.when(result.error)) {
+          refreshTimer = setTimeout(() => {
+            void refreshToken(true);
+          }, retry.delayMs);
+        }
         return;
       }
       clearAuth0TokenFailureSuppression();
@@ -68,7 +80,7 @@ export function useRefreshingAccessToken(
       cancelled = true;
       if (refreshTimer) clearTimeout(refreshTimer);
     };
-  }, [audience, enabled, getAccessTokenSilently, scope, userId]);
+  }, [audience, enabled, getAccessTokenSilently, retry, scope, userId]);
 
   return state;
 }
