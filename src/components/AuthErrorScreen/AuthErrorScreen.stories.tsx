@@ -6,7 +6,6 @@ const meta = {
   component: AuthErrorScreen,
   parameters: { colorScheme: "light", layout: "fullscreen" },
   args: {
-    code: "access_denied",
     detail: "The login was cancelled at the identity provider.",
     onSignOut: () => undefined,
   },

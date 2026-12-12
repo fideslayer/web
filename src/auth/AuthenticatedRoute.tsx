@@ -1,4 +1,4 @@
-import { OAuthError, useAuth0 } from "@auth0/auth0-react";
+import { useAuth0 } from "@auth0/auth0-react";
 import { useCallback, useEffect, type ReactNode } from "react";
 import { useAppDispatch, useAppSelector } from "../app/hooks";
 import { queryClient } from "../app/queryClient";
@@ -109,11 +109,7 @@ function AuthenticatedRouteWithAuth0({ children }: { children: ReactNode }) {
   }
   if (error)
     return (
-      <AuthErrorScreen
-        code={error instanceof OAuthError ? error.error : undefined}
-        detail={error.message}
-        onSignOut={handleAuthReset}
-      />
+      <AuthErrorScreen detail={error.message} onSignOut={handleAuthReset} />
     );
   if (!isAuthenticated) {
     return (

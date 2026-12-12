@@ -24,7 +24,6 @@ function renderErrorScreen(onSignOut: () => void) {
     <MantineProvider>
       <I18nProvider initialLocale="en">
         <AuthErrorScreen
-          code="access_denied"
           detail="The login was cancelled at the identity provider."
           onSignOut={onSignOut}
         />
@@ -33,7 +32,7 @@ function renderErrorScreen(onSignOut: () => void) {
   );
 }
 
-test("renders the error page with an alert status and the error code", async () => {
+test("renders the error page with an alert status and no provider code", async () => {
   renderErrorScreen(() => undefined);
 
   await expect
@@ -41,11 +40,11 @@ test("renders the error page with an alert status and the error code", async () 
       page.getByRole("heading", { level: 1, name: "Authentication failed" }),
     )
     .toBeVisible();
+  const alert = page.getByRole("alert");
   await expect
-    .element(page.getByRole("alert"))
-    .toHaveTextContent(
-      "access_denied · The login was cancelled at the identity provider.",
-    );
+    .element(alert)
+    .toHaveTextContent("The login was cancelled at the identity provider.");
+  await expect.element(alert).not.toHaveTextContent("access_denied");
 });
 
 test("sign out button calls the sign-out handler", async () => {

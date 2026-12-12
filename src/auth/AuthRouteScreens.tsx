@@ -43,12 +43,11 @@ export function AuthLoadingScreen() {
   );
 }
 
+// Shows only the detail text: provider error codes stay out of the status line.
 export function AuthErrorScreen({
-  code,
   detail,
   onSignOut,
 }: {
-  code?: string;
   detail: string;
   onSignOut: () => void;
 }) {
@@ -70,9 +69,7 @@ export function AuthErrorScreen({
         </h1>
         <p className="swiss-auth-body-text">{t("app.auth.error.body")}</p>
       </div>
-      <StatusLine tone="error">
-        {code ? `${code} · ${detail}` : detail}
-      </StatusLine>
+      <StatusLine tone="error">{detail}</StatusLine>
       <ActionButton onClick={onSignOut}>{t("app.auth.signOut")}</ActionButton>
     </SwissAuthLayout>
   );
