@@ -35,6 +35,12 @@ const otlpOrigin =
 
 /** @type {import("next").NextConfig} */
 const nextConfig = {
+  // The pre-push hook builds the production app next to the screenshot build; each needs its own output dir.
+  ...(process.env.NEXT_DIST_DIR ? { distDir: process.env.NEXT_DIST_DIR } : {}),
+  // The hook builds with its own tsconfig: next build rewrites it while Storybook reads tsconfig.json.
+  ...(process.env.NEXT_TSCONFIG_PATH
+    ? { typescript: { tsconfigPath: process.env.NEXT_TSCONFIG_PATH } }
+    : {}),
   async rewrites() {
     return [
       {
