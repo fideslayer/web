@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { WorkspaceContextProvider } from "../../auth/workspace-context";
 import { RunSetupPage } from "./RunSetupPage";
 import { initialRunSetup } from "./runSetup";
+import { HelpLabel } from "./SetupHelp";
 
 const meta = {
   title: "Components/RunSetupPage",
@@ -89,4 +90,21 @@ export const FlowchartContract: Story = {
     },
     onStarted: () => undefined,
   },
+};
+
+export const FlowsHelpOpen: Story = {
+  args: {
+    existingFlows: flows,
+    existingReports: reports,
+    initialState: initialRunSetup,
+    onStarted: () => undefined,
+  },
+  // Focus the trigger on mount: :focus-within opens the popover, so the capture shows it open.
+  render: () => (
+    <div ref={(node) => node?.querySelector("button")?.focus()}>
+      <HelpLabel help="Select the saved Flow missions that this Validation should run against the selected Environment.">
+        Connect Flows
+      </HelpLabel>
+    </div>
+  ),
 };
