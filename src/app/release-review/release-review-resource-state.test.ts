@@ -21,6 +21,15 @@ describe("releaseReviewResourceState", () => {
     ).toBe("error");
   });
 
+  it("keeps showing loaded data when a background refetch fails", () => {
+    expect(
+      releaseReviewResourceState([
+        { data: [], isError: true, isPending: false },
+        { data: [], isError: false, isPending: false },
+      ]),
+    ).toBe("ready");
+  });
+
   it("renders the review only when every resource is ready", () => {
     expect(
       releaseReviewResourceState([
