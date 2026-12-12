@@ -8,6 +8,7 @@ import {
 } from "node:fs";
 import { createServer } from "node:http";
 import { spawn, spawnSync } from "node:child_process";
+import { availableParallelism } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
@@ -27,6 +28,10 @@ import { fetchFixtureRoute } from "./route-fixture-fetch.mjs";
 import { verifyDynamicDashboard } from "./dynamic-dashboard-screenshot.mjs";
 import { waitForFlowDiagram } from "./flow-diagram-screenshot.mjs";
 import { runInPinnedBrowser } from "./pinned-browser.mjs";
+import {
+  timeoutMessage,
+  timeoutSeconds,
+} from "./route-screenshots-timeout.mjs";
 
 runInPinnedBrowser(import.meta.url);
 
@@ -34,7 +39,26 @@ const scriptPath = fileURLToPath(import.meta.url);
 const webRoot = resolve(dirname(scriptPath), "..");
 const runA11y = process.argv.includes("--a11y");
 const skipBuild = process.argv.includes("--skip-build");
+const captureAfterAudit = process.argv.includes("--capture");
 const maxUnchangedScreenshotPixels = 50;
+const runSeconds = timeoutSeconds(process.env);
+const runDeadline = Date.now() + runSeconds * 1000;
+// Routes being visited now, named in the timeout message.
+const activeRoutes = new Set();
+
+// The pre-push hook sets this to the outputs its diff touches. Unset runs every route.
+const selectedRouteOutputs =
+  process.env.SCREENSHOT_ROUTE_OUTPUTS === undefined
+    ? null
+    : new Set(process.env.SCREENSHOT_ROUTE_OUTPUTS.split(",").filter(Boolean));
+// Routes are split across this many pages; each page gets its own context.
+const routeWorkers = Math.max(
+  1,
+  Math.min(3, Math.floor(availableParallelism() / 4)),
+);
+const selectedRoutes = selectedRouteOutputs
+  ? routes.filter((route) => selectedRouteOutputs.has(route.output))
+  : routes;
 
 // `src/theme.ts` defaults to the dark theme and only switches to light when the
 // user asks for it, so the dark theme is what most users actually see. Screenshot
@@ -68,7 +92,12 @@ function startNext(port, apiPort, runtimePort) {
         cwd: webRoot,
         env: buildEnv,
         stdio: "inherit",
+        // spawnSync blocks the event loop, so the watchdog in main cannot fire during the build.
+        timeout: Math.max(1, runDeadline - Date.now()),
+        killSignal: "SIGKILL",
       });
+  if (build.error?.code === "ETIMEDOUT")
+    throw new Error(timeoutMessage(runSeconds, activeRoutes));
   if (build.status !== 0) throw new Error("Next production build must succeed");
   cpSync(
     join(webRoot, ".next/static"),
@@ -191,15 +220,42 @@ async function main() {
   const runtime = await startMockServer();
   const port = await getFreePort();
   const baseUrl = `http://127.0.0.1:${port}`;
-  const server = startNext(port, api.port, runtime.port);
+  let server;
   let browser;
+  const cleanup = async () => {
+    try {
+      await browser?.close();
+    } catch {
+      /* cleanup must continue after browser teardown errors */
+    }
+    await stopProcess(server);
+    await closeServer(api.server);
+    await closeServer(runtime.server);
+  };
+  // A hang inside the browser or server never rejects, so a timer ends the run.
+  const watchdog = setTimeout(
+    async () => {
+      console.error(timeoutMessage(runSeconds, activeRoutes));
+      await Promise.race([
+        cleanup(),
+        new Promise((resolveWait) => setTimeout(resolveWait, 10_000)),
+      ]);
+      process.exit(1);
+    },
+    Math.max(1, runDeadline - Date.now()),
+  );
   try {
+    // Inside the try so a build failure or timeout still closes the mock servers.
+    server = startNext(port, api.port, runtime.port);
     await waitForServer(baseUrl, server);
     browser = await chromium.launch({
       args: ["--disable-gpu", "--force-color-profile=srgb"],
-      timeout: 30_000,
+      // A host under load can take longer than 30 s to start Chromium.
+      timeout: 120_000,
     });
-    for (const colorScheme of auditedColorSchemes) {
+    // Themes use isolated contexts, so the a11y audit checks them concurrently.
+    // The audit and the capture share this server. The parameter shadows runA11y per pass.
+    const visitRoutes = async (colorScheme, runA11y, routeList) => {
       const context = await browser.newContext({
         colorScheme,
         deviceScaleFactor: 1,
@@ -240,15 +296,10 @@ async function main() {
           }),
         );
       });
-      const routesToVisit = runA11y
-        ? routes.filter(
-            (route, index) =>
-              routes.findIndex((other) => other.path === route.path) === index,
-          )
-        : routes;
-
-      for (const route of routesToVisit) {
+      for (const route of routeList) {
         browserErrors.length = 0;
+        const routeLabel = `${route.path} (${colorScheme}${runA11y ? ", audit" : ", capture"})`;
+        activeRoutes.add(routeLabel);
         const outputPath = join(webRoot, outputPathFor(route));
         if (!runA11y) {
           await page.setViewportSize(viewportSizes[viewportSuffix(route)]);
@@ -273,7 +324,15 @@ async function main() {
         if (route.flowDiagram) {
           await waitForFlowDiagram(page, route.flowDiagram);
         } else {
-          await page.waitForTimeout(1_500);
+          // Route pages have no render event: wait for the network to go idle, then settle.
+          await page.waitForLoadState("networkidle", { timeout: 60_000 });
+          // Client-rendered pages fetch after the first network idle: wait for text, then settle.
+          await page.waitForFunction(
+            () => document.body.innerText.trim().length > 0,
+            undefined,
+            { timeout: 60_000 },
+          );
+          await page.waitForTimeout(500);
         }
         if (new URL(route.path, baseUrl).pathname.endsWith("/flow/new")) {
           await page
@@ -326,9 +385,23 @@ async function main() {
           throw new Error(
             `Broken images on ${route.path}: ${brokenImages.join(", ")}`,
           );
-        const bodyText = await page.locator("body").innerText();
+        // Under the hook's own build load the body can read blank for a moment: give it time to refill.
+        const bodyRefilled = await page
+          .waitForFunction(
+            () => document.body.innerText.trim().length > 0,
+            undefined,
+            { timeout: 10_000 },
+          )
+          .then(
+            () => true,
+            () => false,
+          );
+        const bodyText = bodyRefilled
+          ? await page.locator("body").innerText()
+          : "body stayed empty";
         if (
           browserErrors.length > 0 ||
+          !bodyRefilled ||
           bodyText.trim().length === 0 ||
           bodyText.includes("Failed to fetch") ||
           bodyText.includes("Cannot read properties") ||
@@ -458,23 +531,43 @@ async function main() {
           if (header !== "89504e470d0a1a0a")
             throw new Error(`${route.output} is not a PNG`);
         }
+        activeRoutes.delete(routeLabel);
       }
       await context.close();
+    };
+    // Each shard is a page of its own; shards run concurrently in one browser and one server.
+    const shardsOf = (list) =>
+      Array.from({ length: routeWorkers }, (_, shard) =>
+        list.filter((_, index) => index % routeWorkers === shard),
+      ).filter((shard) => shard.length > 0);
+    if (runA11y) {
+      const audited = selectedRoutes.filter(
+        (route, index) =>
+          selectedRoutes.findIndex((other) => other.path === route.path) ===
+          index,
+      );
+      await Promise.all(
+        auditedColorSchemes.flatMap((scheme) =>
+          shardsOf(audited).map((shard) => visitRoutes(scheme, true, shard)),
+        ),
+      );
+    }
+    // --capture adds the screenshot pass to the audit, in the same run and server.
+    if (!runA11y || captureAfterAudit) {
+      await Promise.all(
+        shardsOf(selectedRoutes).map((shard) =>
+          visitRoutes("light", false, shard),
+        ),
+      );
     }
   } finally {
-    try {
-      await browser?.close();
-    } catch {
-      /* cleanup must continue after browser teardown errors */
-    }
-    await stopProcess(server);
-    await closeServer(api.server);
-    await closeServer(runtime.server);
+    clearTimeout(watchdog);
+    await cleanup();
   }
   console.log(
     runA11y
       ? `validated ${uniqueRoutePaths.length} routes with axe in the ${auditedColorSchemes.join(" and ")} themes`
-      : `generated ${routes.length} route screenshots`,
+      : `generated ${selectedRoutes.length} route screenshots`,
   );
 }
 

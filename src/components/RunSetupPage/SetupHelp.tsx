@@ -1,4 +1,5 @@
 import "./setup-help.css";
+import "./setup-help-narrow.css";
 import { useId } from "react";
 import { CircleHelp } from "lucide-react";
 

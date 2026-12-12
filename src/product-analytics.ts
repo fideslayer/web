@@ -12,7 +12,7 @@ export interface ProductAnalyticsConfig {
 }
 
 let started = false;
-let pendingSubject: string | undefined;
+let pendingIdentity: { subject: string; email?: string } | undefined;
 
 /** Drops URL query strings and fragments, so OAuth codes never leave the browser. */
 export function withoutUrlQueries(
@@ -26,6 +26,13 @@ export function withoutUrlQueries(
         : value,
     ]),
   );
+}
+
+/** Person properties (`$set`, `$set_once`) carry URLs too, so they get the same scrub. */
+function withoutPersonUrlQueries(
+  properties: Record<string, unknown> | undefined,
+): Record<string, unknown> | undefined {
+  return properties ? withoutUrlQueries(properties) : properties;
 }
 
 /** True on Auth0 callback URLs, where the query holds OAuth `code` and `state`. */
@@ -63,20 +70,32 @@ export function initializeProductAnalytics(
     session_recording: { maskAllInputs: true, maskTextSelector: "*" },
     before_send: (event) =>
       event
-        ? { ...event, properties: withoutUrlQueries(event.properties) }
+        ? {
+            ...event,
+            properties: withoutUrlQueries(event.properties),
+            $set: withoutPersonUrlQueries(event.$set),
+            $set_once: withoutPersonUrlQueries(event.$set_once),
+          }
         : event,
   });
   started = true;
-  if (pendingSubject) {
-    posthog.identify(pendingSubject);
-    pendingSubject = undefined;
+  if (pendingIdentity) {
+    identify(pendingIdentity.subject, pendingIdentity.email);
+    pendingIdentity = undefined;
   }
 }
 
-/** Sends only the Auth0 subject as the distinct ID, never email or name. */
-export function identifyProductAnalyticsUser(subject: string): void {
-  if (started) posthog.identify(subject);
-  else pendingSubject = subject;
+function identify(subject: string, email: string | undefined): void {
+  posthog.identify(subject, email ? { email } : undefined);
+}
+
+/** Uses the Auth0 subject as the distinct ID and the email as a person property, so PostHog shows who the person is. */
+export function identifyProductAnalyticsUser(
+  subject: string,
+  email?: string,
+): void {
+  if (started) identify(subject, email);
+  else pendingIdentity = { subject, email };
 }
 
 /** Starts recording once the callback URL no longer carries OAuth params. */

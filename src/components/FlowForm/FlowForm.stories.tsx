@@ -42,7 +42,12 @@ export const ReportsUnavailable: Story = {
 
 function CreatedFlowForm(props: ComponentProps<typeof FlowForm>) {
   useEffect(() => {
-    notifications.show({ color: "teal", message: "Flow created" });
+    // The screenshot must not depend on when the toast auto-closes.
+    notifications.show({
+      color: "teal",
+      message: "Flow created",
+      autoClose: false,
+    });
   }, []);
 
   return (
