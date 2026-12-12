@@ -94,14 +94,15 @@ async function requestAccessToken(
     const token = await getAccessToken(accessTokenOptions(audience, scope));
     return { error: null, token };
   } catch (error) {
+    const diagnostic = auth0TokenFailureDiagnostic(error);
     return {
       error:
         error instanceof Error
           ? error
           : Object.assign(new Error("Access token acquisition failed"), {
-              error: auth0TokenFailureDiagnostic(error).error,
+              error: diagnostic.error,
             }),
-      diagnostic: auth0TokenFailureDiagnostic(error),
+      diagnostic,
       token: null,
     };
   }
