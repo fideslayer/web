@@ -28,6 +28,10 @@ import { fetchFixtureRoute } from "./route-fixture-fetch.mjs";
 import { verifyDynamicDashboard } from "./dynamic-dashboard-screenshot.mjs";
 import { waitForFlowDiagram } from "./flow-diagram-screenshot.mjs";
 import { runInPinnedBrowser } from "./pinned-browser.mjs";
+import {
+  timeoutMessage,
+  timeoutSeconds,
+} from "./route-screenshots-timeout.mjs";
 
 runInPinnedBrowser(import.meta.url);
 
@@ -37,6 +41,10 @@ const runA11y = process.argv.includes("--a11y");
 const skipBuild = process.argv.includes("--skip-build");
 const captureAfterAudit = process.argv.includes("--capture");
 const maxUnchangedScreenshotPixels = 50;
+const runSeconds = timeoutSeconds(process.env);
+const runDeadline = Date.now() + runSeconds * 1000;
+// Routes being visited now, named in the timeout message.
+const activeRoutes = new Set();
 
 // The pre-push hook sets this to the outputs its diff touches. Unset runs every route.
 const selectedRouteOutputs =
@@ -84,7 +92,12 @@ function startNext(port, apiPort, runtimePort) {
         cwd: webRoot,
         env: buildEnv,
         stdio: "inherit",
+        // spawnSync blocks the event loop, so the watchdog in main cannot fire during the build.
+        timeout: Math.max(1, runDeadline - Date.now()),
+        killSignal: "SIGKILL",
       });
+  if (build.error?.code === "ETIMEDOUT")
+    throw new Error(timeoutMessage(runSeconds, activeRoutes));
   if (build.status !== 0) throw new Error("Next production build must succeed");
   cpSync(
     join(webRoot, ".next/static"),
@@ -207,9 +220,33 @@ async function main() {
   const runtime = await startMockServer();
   const port = await getFreePort();
   const baseUrl = `http://127.0.0.1:${port}`;
-  const server = startNext(port, api.port, runtime.port);
+  let server;
   let browser;
+  const cleanup = async () => {
+    try {
+      await browser?.close();
+    } catch {
+      /* cleanup must continue after browser teardown errors */
+    }
+    await stopProcess(server);
+    await closeServer(api.server);
+    await closeServer(runtime.server);
+  };
+  // A hang inside the browser or server never rejects, so a timer ends the run.
+  const watchdog = setTimeout(
+    async () => {
+      console.error(timeoutMessage(runSeconds, activeRoutes));
+      await Promise.race([
+        cleanup(),
+        new Promise((resolveWait) => setTimeout(resolveWait, 10_000)),
+      ]);
+      process.exit(1);
+    },
+    Math.max(1, runDeadline - Date.now()),
+  );
   try {
+    // Inside the try so a build failure or timeout still closes the mock servers.
+    server = startNext(port, api.port, runtime.port);
     await waitForServer(baseUrl, server);
     browser = await chromium.launch({
       args: ["--disable-gpu", "--force-color-profile=srgb"],
@@ -261,6 +298,8 @@ async function main() {
       });
       for (const route of routeList) {
         browserErrors.length = 0;
+        const routeLabel = `${route.path} (${colorScheme}${runA11y ? ", audit" : ", capture"})`;
+        activeRoutes.add(routeLabel);
         const outputPath = join(webRoot, outputPathFor(route));
         if (!runA11y) {
           await page.setViewportSize(viewportSizes[viewportSuffix(route)]);
@@ -346,9 +385,23 @@ async function main() {
           throw new Error(
             `Broken images on ${route.path}: ${brokenImages.join(", ")}`,
           );
-        const bodyText = await page.locator("body").innerText();
+        // Under the hook's own build load the body can read blank for a moment: give it time to refill.
+        const bodyRefilled = await page
+          .waitForFunction(
+            () => document.body.innerText.trim().length > 0,
+            undefined,
+            { timeout: 10_000 },
+          )
+          .then(
+            () => true,
+            () => false,
+          );
+        const bodyText = bodyRefilled
+          ? await page.locator("body").innerText()
+          : "body stayed empty";
         if (
           browserErrors.length > 0 ||
+          !bodyRefilled ||
           bodyText.trim().length === 0 ||
           bodyText.includes("Failed to fetch") ||
           bodyText.includes("Cannot read properties") ||
@@ -478,6 +531,7 @@ async function main() {
           if (header !== "89504e470d0a1a0a")
             throw new Error(`${route.output} is not a PNG`);
         }
+        activeRoutes.delete(routeLabel);
       }
       await context.close();
     };
@@ -507,14 +561,8 @@ async function main() {
       );
     }
   } finally {
-    try {
-      await browser?.close();
-    } catch {
-      /* cleanup must continue after browser teardown errors */
-    }
-    await stopProcess(server);
-    await closeServer(api.server);
-    await closeServer(runtime.server);
+    clearTimeout(watchdog);
+    await cleanup();
   }
   console.log(
     runA11y
