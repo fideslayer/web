@@ -1,0 +1,86 @@
+/* Figma variables (B5 · ENFORCEMENT OFF). Light is the default; dark overrides. */
+.enforcement-off-page {
+  --enforcement-off-paper: #ffffff;
+  --enforcement-off-ink: #111111;
+  --enforcement-off-muted: #5c5c5c;
+  --enforcement-off-amber: #b45309;
+}
+
+:root[data-theme="dark"] .enforcement-off-page {
+  --enforcement-off-paper: #111111;
+  --enforcement-off-ink: #f5f5f5;
+  --enforcement-off-muted: #a3a3a3;
+  --enforcement-off-amber: #fbbf24;
+}
+
+.enforcement-off-page {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--fl-layout-space-6);
+  min-height: 100%;
+  padding: var(--fl-layout-space-8) var(--fl-layout-space-16);
+  background: var(--enforcement-off-paper);
+  color: var(--enforcement-off-ink);
+}
+
+.enforcement-off-section-header {
+  display: flex;
+  align-items: center;
+  gap: var(--fl-layout-space-4);
+}
+
+.enforcement-off-rule-thin {
+  flex: 1;
+  height: 0.0625rem;
+  background: var(--enforcement-off-ink);
+}
+
+.enforcement-off-verdict {
+  display: flex;
+  flex-direction: column;
+  color: var(--enforcement-off-amber);
+}
+
+.enforcement-off-action {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fl-layout-space-3);
+  padding: var(--fl-layout-space-3) var(--fl-layout-space-6);
+  background: var(--enforcement-off-ink);
+  color: var(--enforcement-off-paper);
+  text-decoration: none;
+}
+
+.enforcement-off-action .enforcement-off-icon {
+  background-color: var(--enforcement-off-paper);
+}
+
+.enforcement-off-page a:focus-visible,
+.enforcement-off-page button:focus-visible {
+  outline: var(--fl-stroke-width-focus) solid var(--fl-color-focus-ring);
+  outline-offset: 0.25rem;
+}
+
+@media (max-width: 68.75rem) {
+  .enforcement-off-figures {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 45rem) {
+  .enforcement-off-page {
+    padding: var(--fl-layout-space-4) var(--fl-layout-space-6);
+  }
+
+  .enforcement-off-masthead {
+    grid-template-columns: 1fr;
+    gap: var(--fl-layout-space-3);
+  }
+
+  .enforcement-off-brand,
+  .enforcement-off-copy-group {
+    justify-self: start;
+  }
+}

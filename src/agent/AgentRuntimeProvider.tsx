@@ -1,8 +1,6 @@
-import { AgentBrowserObservability } from "./AgentBrowserObservability";
-import { AgentThreadSelection } from "./AgentThreadSelection";
+import { useEffect, useState, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import { useAuthSession } from "../auth/auth-session-context";
-import { CopilotKit } from "@copilotkit/react-core/v2";
-import { useEffect, type ReactNode } from "react";
 import { useAppDispatch, useAppSelector } from "../app/hooks";
 import { agentTokenFailureFromError } from "../features/agent/agent-token-diagnostic";
 import {
@@ -15,10 +13,20 @@ import {
 import {
   selectAgentReconnectRequestId,
   selectAgentRuntimeAvailable,
+  selectAgentStatus,
 } from "../features/agent/agent-selectors";
 import { screenshotMode } from "../env";
+import { SpanStatusCode, trace } from "@opentelemetry/api";
+import { bestEffort } from "./browser-telemetry";
+import { probeAgentRuntime } from "./agentRuntimeClient";
 import { agentRuntimeUrl } from "./agentRuntime";
-import { agentRuntimeHeaders, probeAgentRuntime } from "./agentRuntimeClient";
+import type { CopilotRuntime as CopilotRuntimeComponent } from "./CopilotRuntime";
+
+// Load the runtime chunk before `available` turns true. Consumers render agent UI on `available`.
+const loadCopilotRuntime = async () =>
+  (await import("./CopilotRuntime")).CopilotRuntime;
+
+const AGENT_REPROBE_INTERVAL_MS = 60_000;
 
 export function AgentRuntimeProvider({
   children,
@@ -32,7 +40,12 @@ export function AgentRuntimeProvider({
   const dispatch = useAppDispatch();
   const userId = useAuthSession()?.userId;
   const available = useAppSelector(selectAgentRuntimeAvailable);
+  const status = useAppSelector(selectAgentStatus);
   const reconnectRequestId = useAppSelector(selectAgentReconnectRequestId);
+  const [probeTick, setProbeTick] = useState(0);
+  const [CopilotRuntime, setCopilotRuntime] = useState<
+    typeof CopilotRuntimeComponent | null
+  >(null);
 
   useEffect(() => {
     let isActive = true;
@@ -66,11 +79,31 @@ export function AgentRuntimeProvider({
       signal: controller.signal,
       token,
     })
-      .then((isAvailable) => {
+      .then(async (isAvailable) => {
         if (!isActive) return;
+        if (isAvailable) {
+          const Loaded = await loadCopilotRuntime();
+          if (!isActive) return;
+          // Commit the runtime first: the store update below renders synchronously.
+          flushSync(() => setCopilotRuntime(() => Loaded));
+        }
         dispatch(
           isAvailable ? agentRuntimeAvailable() : agentRuntimeUnavailable(),
         );
+      })
+      .catch((error: unknown) => {
+        console.error("Agent runtime failed to load", error);
+        bestEffort(() => {
+          const span = trace
+            .getTracer("fideslayer-agent-runtime")
+            .startSpan("agent.runtime.load_failed", {
+              attributes: { "agent.runtime.module": "./CopilotRuntime" },
+            });
+          span.recordException(error instanceof Error ? error : String(error));
+          span.setStatus({ code: SpanStatusCode.ERROR });
+          span.end();
+        });
+        if (isActive) dispatch(agentRuntimeUnavailable());
       })
       .finally(() => {
         globalThis.clearTimeout(timeout);
@@ -80,26 +113,36 @@ export function AgentRuntimeProvider({
       isActive = false;
       controller.abort();
       globalThis.clearTimeout(timeout);
+      // A remount must not render agent UI on an `available` left true by the last mount.
+      dispatch(agentConnectionStarted());
     };
-  }, [dispatch, reconnectRequestId, token, tokenError]);
+  }, [dispatch, probeTick, reconnectRequestId, token, tokenError]);
+
+  // The agent is hidden while the runtime is down, so no Reconnect button is
+  // visible: probe again on a timer so the agent appears once the runtime is
+  // up. A local tick, not the global reconnect counter, which starts an Auth0
+  // redirect.
+  useEffect(() => {
+    if (status !== "unavailable" || screenshotMode) return;
+    const timer = globalThis.setInterval(() => {
+      setProbeTick((tick) => tick + 1);
+    }, AGENT_REPROBE_INTERVAL_MS);
+    return () => {
+      globalThis.clearInterval(timer);
+    };
+  }, [status]);
 
   const connected = available && !screenshotMode && token;
-  return connected ? (
-    <CopilotKit
-      key={userId}
-      enableInspector={false}
-      showDevConsole={false}
-      headers={agentRuntimeHeaders(token)}
+  return connected && CopilotRuntime ? (
+    <CopilotRuntime
       onError={() => {
         dispatch(agentRuntimeUnavailable());
       }}
-      runtimeUrl={agentRuntimeUrl}
+      token={token}
+      userId={userId}
     >
-      <AgentThreadSelection userId={userId}>
-        <AgentBrowserObservability />
-        {children}
-      </AgentThreadSelection>
-    </CopilotKit>
+      {children}
+    </CopilotRuntime>
   ) : (
     children
   );
