@@ -58,7 +58,7 @@ export function WorkspaceReportForm({
           await onSave({
             name: name.trim(),
             description: description.trim() || null,
-            template: reportBlocksToTemplate(blocks) ?? { blocks: [] },
+            template: reportBlocksToTemplate(blocks, t) ?? { blocks: [] },
           });
         } catch (error_) {
           setError(error_ instanceof Error ? error_.message : String(error_));
