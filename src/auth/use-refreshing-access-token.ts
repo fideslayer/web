@@ -10,16 +10,14 @@ import {
 } from "./auth0-token-diagnostics";
 
 const refreshIntervalMs = 10 * 60 * 1000;
+const retryIntervalMs = 60_000;
 
 type GetAccessToken = (options?: GetTokenSilentlyOptions) => Promise<string>;
 type TokenResult =
   | { error: Error; token: null; diagnostic: Auth0TokenFailureDiagnostic }
   | { error: null; token: string };
 
-export interface TokenRetry {
-  delayMs: number;
-  when: (error: Error) => boolean;
-}
+export type TokenRetry = (error: Error) => boolean;
 
 interface TokenState {
   error: Error | null;
@@ -59,10 +57,10 @@ export function useRefreshingAccessToken(
         );
         // A failed retry keeps the first error, so consumers do not re-run.
         if (!isRetry) setState(result);
-        if (retry?.when(result.error)) {
+        if (retry?.(result.error)) {
           refreshTimer = setTimeout(() => {
             void refreshToken(true);
-          }, retry.delayMs);
+          }, retryIntervalMs);
         }
         return;
       }
