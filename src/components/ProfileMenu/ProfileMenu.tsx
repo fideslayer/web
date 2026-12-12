@@ -3,6 +3,8 @@ import { Check, Globe2, LogOut, Settings, UserRound } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuthSession } from "../../auth/auth-session-context";
+import { useAppSelector } from "../../app/hooks";
+import { selectAgentRuntimeAvailable } from "../../features/agent/agent-selectors";
 import { APP_PATHS } from "../../app/paths";
 import { useTranslation } from "../../i18n";
 import { loadMessages } from "../../i18n/locales";
@@ -20,6 +22,7 @@ export function ProfileMenu({ defaultOpened = false }: ProfileMenuProperties) {
     (option) => option.code === locale,
   );
   const authSession = useAuthSession();
+  const agentRuntimeAvailable = useAppSelector(selectAgentRuntimeAvailable);
   const pathname = usePathname();
   const isSettingsPage = pathname === APP_PATHS.settings;
   const isUserSettingsPage = pathname === APP_PATHS.userSettings;
@@ -62,9 +65,11 @@ export function ProfileMenu({ defaultOpened = false }: ProfileMenuProperties) {
           >
             {t("app.settings.userSettings")}
           </Menu.Item>
-          <Menu.Item component={Link} href={APP_PATHS.dynamicDashboard}>
-            {t("app.layout.dynamicDashboard")}
-          </Menu.Item>
+          {agentRuntimeAvailable ? (
+            <Menu.Item component={Link} href={APP_PATHS.dynamicDashboard}>
+              {t("app.layout.dynamicDashboard")}
+            </Menu.Item>
+          ) : null}
           <Menu.Sub position="left-start">
             <Menu.Sub.Target>
               <Menu.Sub.Item

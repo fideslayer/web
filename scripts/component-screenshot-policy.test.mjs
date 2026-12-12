@@ -184,7 +184,7 @@ test("text swapped for translation calls does not require a screenshot", () => {
   );
   assert.equal(
     isTranslationOnlyRewire([
-      '+import { useTranslation } from "react-i18next";',
+      '+import { useTranslation } from "../../i18n";',
       '-  <p className="k">Workspace copilot</p>',
       '+  <p className="k">{t("agent.shell.kicker")}</p>',
     ]),
@@ -195,7 +195,7 @@ test("text swapped for translation calls does not require a screenshot", () => {
 test("hook-only or import-only edits are not translation text swaps", () => {
   assert.equal(
     isTranslationOnlyRewire([
-      '+import { useTranslation } from "react-i18next";',
+      '+import { useTranslation } from "../../i18n";',
       "+  const { t } = useTranslation();",
     ]),
     false,
@@ -225,6 +225,55 @@ test("translation rewires that change structure or styling still require a scree
       '+  className="launcher-open launcher-active"',
     ]),
     false,
+  );
+});
+
+test("prop, style, cx and text changes are visual even beside a translation call", () => {
+  assert.equal(
+    isTranslationOnlyRewire([
+      '-  <Button size="xs">Save</Button>',
+      '+  <Button size="xl">{t("agent.button.save")}</Button>',
+    ]),
+    false,
+  );
+  assert.equal(
+    isTranslationOnlyRewire([
+      '-  <p style={{ color: "red" }}>Save</p>',
+      '+  <p style={{ color: "blue" }}>{t("agent.button.save")}</p>',
+    ]),
+    false,
+  );
+  assert.equal(
+    isTranslationOnlyRewire([
+      '-  <p className={cx("a", "b")}>Save</p>',
+      '+  <p className={cx("a", "c")}>{t("agent.button.save")}</p>',
+    ]),
+    false,
+  );
+  assert.equal(
+    isTranslationOnlyRewire(["-  <p>Save</p>", "+  <p>Delete everything</p>"]),
+    false,
+  );
+  assert.equal(
+    isTranslationOnlyRewire(['-  content: "Save";', '+  content: "Delete";']),
+    false,
+  );
+  assert.equal(
+    isTranslationOnlyRewire([
+      '-  <p>{t("agent.button.save")}</p>',
+      '+  <p>{t("agent.button.delete")}</p>',
+    ]),
+    false,
+  );
+});
+
+test("a removed literal replaced by a translation call is translation-only", () => {
+  assert.equal(
+    isTranslationOnlyRewire([
+      "-  <p>Save</p>",
+      '+  <p>{t("agent.button.save")}</p>',
+    ]),
+    true,
   );
 });
 

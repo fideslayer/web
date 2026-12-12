@@ -70,7 +70,7 @@ agent and draft. Compact mode hides optional suggested prompts, not the agent.
 ## Plugin folder blueprint
 
 Each dashboard plugin owns a folder under `plugins/` with its implementation,
-translations, tests, stylesheet, and grid-definition factory. The following is a
+tests, stylesheet, and grid-definition factory. The following is a
 reusable template, not a literal directory listing: replace `plugin-name`,
 `PluginComponent`, and `state-name` with the plugin's name, component name, and
 meaningful story state name. This folder convention does not add runtime support
@@ -109,14 +109,8 @@ with the story. The checker rejects plugins without indexed stories or any story
 without its PNG, coverage requires committed stories and screenshots for every
 plugin, and the pre-push guard rejects modified, staged, or untracked plugin PNGs.
 
-Plugin UI copy (labels, accessibility text, and fallback labels) lives in the
-flat per-locale JSON files under `src/i18n/locales/` (`en.json`, `es.json`,
-`he.json`, `hi.json`). Each locale loads as its own chunk. `src/i18n/locales.test.ts`
-enforces identical keys, non-empty values, and matching placeholders in every
-locale. The `satisfies Messages` loaders in `src/i18n/locales.ts` make tsc fail
-when a locale misses a key. Components keep using the shared typed
-`useTranslation` provider for interpolation and RTL behavior. Do not duplicate
-plugin copy in shared catalogs. Dashboard shell and navigation copy stays shared.
+Plugin UI copy uses the shared translation provider. Dashboard shell and
+navigation copy stays shared.
 
 The systems plugin exposes the grid's supported `1x2` vertical expansion where
 its home permits it. Compact cells retain native scrolling; expansion is grid UI
