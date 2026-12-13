@@ -48,9 +48,14 @@ export function I18nProvider({
   useEffect(() => {
     if (ready) return;
     let active = true;
-    void loadTranslations(locale).then(() => {
-      if (active) setReady(true);
-    });
+    // Also on failure: t() falls back to English, so the app still renders.
+    void loadTranslations(locale)
+      .catch((error: unknown) => {
+        console.error("Failed to load translations", error);
+      })
+      .then(() => {
+        if (active) setReady(true);
+      });
     return () => {
       active = false;
     };
