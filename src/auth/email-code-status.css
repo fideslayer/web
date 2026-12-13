@@ -1,0 +1,54 @@
+.email-code-status {
+  align-items: center;
+  display: flex;
+  font-size: var(--fl-typography-font-size-body-sm);
+  font-weight: var(--fl-typography-font-weight-medium);
+  gap: var(--fl-layout-space-2);
+  letter-spacing: 0.06em;
+  margin: 0;
+  text-transform: uppercase;
+}
+.email-code-status-success {
+  color: var(--fl-color-go);
+}
+.email-code-status-error {
+  color: var(--fl-color-status-danger-border-strong);
+}
+.email-code-status-warning {
+  color: var(--fl-color-status-warning-text);
+}
+.email-code-status-pending {
+  color: var(--fl-color-muted);
+}
+.email-code-status-icon {
+  flex: none;
+  height: 1.5rem;
+  width: 1.5rem;
+}
+.email-code-status-mask {
+  background-color: currentColor;
+  display: inline-block;
+}
+.email-code-status-circle-xmark {
+  -webkit-mask: url("/icons/circle-xmark.svg") center / contain no-repeat;
+  mask: url("/icons/circle-xmark.svg") center / contain no-repeat;
+}
+.email-code-status-triangle-exclamation {
+  -webkit-mask: url("/icons/triangle-exclamation.svg") center / contain
+    no-repeat;
+  mask: url("/icons/triangle-exclamation.svg") center / contain no-repeat;
+}
+.email-code-spin {
+  animation: email-code-spin var(--fl-motion-duration-long)
+    var(--fl-motion-easing-linear) infinite;
+}
+@keyframes email-code-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .email-code-spin {
+    animation: none;
+  }
+}

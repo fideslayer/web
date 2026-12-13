@@ -17,8 +17,10 @@
     var(--fl-layout-space-12);
 }
 .swiss-auth-layout-body {
+  align-content: space-between;
   align-items: start;
   display: grid;
+  flex: 1 0 auto;
   gap: var(--fl-layout-space-12);
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -49,7 +51,10 @@
   gap: var(--fl-layout-space-2);
 }
 .swiss-auth-icon {
-  color: var(--fl-color-ink);
+  -webkit-mask: url("/icons/hourglass.svg") center / contain no-repeat;
+  mask: url("/icons/hourglass.svg") center / contain no-repeat;
+  background-color: var(--fl-color-ink);
+  display: inline-block;
   flex: none;
   height: var(--fl-component-control-icon-xl);
   width: var(--fl-component-control-icon-xl);
@@ -63,7 +68,16 @@
   text-transform: uppercase;
 }
 @media (max-width: 47.9375rem) {
+  /* A 64 px side gutter leaves the 40 px title no room at 375 px. */
+  .swiss-auth-layout {
+    padding-inline: var(--fl-layout-space-4);
+  }
   .swiss-auth-layout-body {
+    align-content: start;
     grid-template-columns: minmax(0, 1fr);
   }
+}
+/* The error and checking screens draw the rule in ink, as in Figma. */
+.swiss-auth-layout .rule-hairline {
+  background: var(--fl-color-ink);
 }
