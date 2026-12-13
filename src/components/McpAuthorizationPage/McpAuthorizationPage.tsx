@@ -4,6 +4,7 @@ import { MCP_AUTHORIZATION_COPY } from "./mcp-authorization-copy";
 import { McpAuthorizationFrame } from "./McpAuthorizationFrame";
 import { McpInvalidRequest, McpNoWorkspace } from "./McpAuthorizationStates";
 import {
+  describeRedirectTarget,
   gatewayOrigin,
   sendDecision,
   type AccessPreset,
@@ -37,10 +38,18 @@ export function McpAuthorizationPage({
   if (workspaces === "pending") return <McpWorkspacesLoading />;
   if (workspaces === "error") return <McpWorkspacesError onRetry={onRetry} />;
 
+  const client = request.clientName;
+  const title = client
+    ? copy.allowTitleNamed.replace("{client}", client)
+    : copy.allowTitle;
+  const footerNote = client
+    ? copy.footerNoteNamed.replace("{client}", client)
+    : copy.footerNote;
+
   return (
     <McpAuthorizationFrame>
       <p className="mcp-authorization-eyebrow">{copy.limitedRecommended}</p>
-      <h1 id="mcp-authorization-title">{copy.allowTitle}</h1>
+      <h1 id="mcp-authorization-title">{title}</h1>
       <div className="mcp-authorization-columns">
         <section className="mcp-authorization-column">
           <h2 className="mcp-authorization-section-label">
@@ -89,7 +98,7 @@ export function McpAuthorizationPage({
         </section>
       </div>
       <footer className="mcp-authorization-footer">
-        <p className="mcp-authorization-note">{copy.footerNote}</p>
+        <p className="mcp-authorization-note">{footerNote}</p>
         <button
           className="mcp-authorization-deny"
           onClick={() => sendDecision(request, "deny", preset)}
@@ -108,15 +117,6 @@ export function McpAuthorizationPage({
       </footer>
     </McpAuthorizationFrame>
   );
-}
-
-function describeRedirectTarget(redirectUri: string | null) {
-  if (!redirectUri) return "";
-  try {
-    return new URL(redirectUri).host || redirectUri;
-  } catch {
-    return redirectUri;
-  }
 }
 
 function McpWorkspacesLoading() {

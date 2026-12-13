@@ -4,6 +4,8 @@ import { clientEnv } from "../env";
 export type AuthorizationRequest = {
   approval: string;
   redirectUri: string | null;
+  /** The requesting app's name, when the gateway sends it. Shown in place of the generic "this app". */
+  clientName: string | null;
 };
 
 export type AccessPreset = "limited" | "same_as_you";
@@ -12,7 +14,8 @@ export function readAuthorizationRequest(): AuthorizationRequest | null {
   const parameters = new URLSearchParams(globalThis.location.search);
   const approval = parameters.get("approval");
   if (!approval) return null;
-  return { approval, redirectUri: parameters.get("redirect_uri") };
+  const clientName = parameters.get("client_name")?.trim().slice(0, 80) || null;
+  return { approval, redirectUri: parameters.get("redirect_uri"), clientName };
 }
 
 /** The gateway origin. The approval page sends decisions only there. */
@@ -40,4 +43,14 @@ export function sendDecision(
   if (decision === "approve") url.searchParams.set("preset", preset);
   globalThis.location.assign(url.toString());
   return true;
+}
+
+/** The host the access goes to, for the approval screen. Falls back to the raw value. */
+export function describeRedirectTarget(redirectUri: string | null) {
+  if (!redirectUri) return "";
+  try {
+    return new URL(redirectUri).host || redirectUri;
+  } catch {
+    return redirectUri;
+  }
 }

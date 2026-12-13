@@ -4,6 +4,7 @@ import { McpAuthorizationPage } from "./McpAuthorizationPage";
 const request = {
   approval: "approval-token",
   redirectUri: "http://localhost:51234/callback",
+  clientName: null,
 };
 
 const meta = {

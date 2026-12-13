@@ -17,6 +17,7 @@ vi.mock("./mcp-authorization-request", async (importOriginal) => ({
 const request = {
   approval: "approval-token",
   redirectUri: "http://localhost:51234/callback",
+  clientName: null,
 };
 
 let container: HTMLDivElement;

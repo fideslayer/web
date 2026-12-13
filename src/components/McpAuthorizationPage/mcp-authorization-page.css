@@ -28,3 +28,10 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+
+.mcp-authorization-preset:focus-visible,
+.mcp-authorization-deny:focus-visible,
+.mcp-authorization-allow:focus-visible {
+  outline: var(--fl-stroke-width-focus) solid var(--fl-color-focus-ring);
+  outline-offset: 0.25rem;
+}
