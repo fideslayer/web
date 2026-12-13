@@ -43,6 +43,7 @@ test("pre-commit gives staged source files fast local lint feedback", () => {
     "scripts/pre-push-watchdog.mjs",
     "scripts/pre-push-scope.mjs",
     "src/agent/thread-reload-fixture.tsx",
+    "vitest.i18n-failure.config.ts",
   ]);
   assert.match(preCommit, /linecheck on staged source files/);
   assert.match(
