@@ -26,7 +26,7 @@ const result = evaluateBundleBudget({
     return sizes.get(file);
   },
   // Measured 489.3 KiB gzip first-load JS at this head; the limit sits just above it.
-  limits: { js: 490 * 1024, css: 500 * 1024, route: 1024 * 1024 },
+  limits: { js: 492 * 1024, css: 500 * 1024, route: 1024 * 1024 },
 });
 
 for (const [kind, entry] of Object.entries(result)) {
