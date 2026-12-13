@@ -1,0 +1,80 @@
+.mcp-authorization-section-label {
+  align-items: center;
+  display: flex;
+  gap: var(--fl-layout-space-3);
+}
+
+.mcp-authorization-section-rule {
+  background: var(--fl-color-border-default);
+  flex: 1 1 auto;
+  height: var(--fl-stroke-width-default);
+}
+
+.mcp-authorization-who,
+.mcp-authorization-block,
+.mcp-authorization-options,
+.mcp-authorization-workspaces {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fl-layout-space-3);
+}
+
+.mcp-authorization-who {
+  gap: var(--fl-layout-space-6);
+}
+
+.mcp-authorization-block > .mcp-authorization-label {
+  margin: 0;
+}
+
+.mcp-authorization-options {
+  gap: var(--fl-layout-space-4);
+}
+
+.mcp-authorization-preset-head {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.mcp-authorization-check {
+  align-items: center;
+  border: var(--fl-stroke-width-default) solid var(--fl-color-text-default);
+  display: inline-flex;
+  height: 1.25rem;
+  justify-content: center;
+  width: 1.25rem;
+}
+
+.mcp-authorization-risk {
+  align-items: center;
+  display: flex;
+  gap: var(--fl-layout-space-2);
+}
+
+.mcp-authorization-link:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.mcp-authorization-link:focus-visible,
+.mcp-authorization-allow:focus-visible,
+.mcp-authorization-deny:focus-visible,
+.mcp-authorization-preset:focus-visible {
+  outline: var(--fl-stroke-width-focus) solid var(--fl-color-focus-ring);
+  outline-offset: 0.25rem;
+}
+
+.mcp-authorization-allow {
+  align-items: center;
+  display: inline-flex;
+  gap: var(--fl-layout-space-2);
+}
+
+.mcp-authorization-who .mcp-authorization-note {
+  font-size: 0.875rem;
+}
+
+.mcp-authorization-who .mcp-authorization-fact {
+  font-size: 1.25rem;
+}

@@ -1,0 +1,57 @@
+import type { McpAuthorizationCopy } from "./mcp-authorization-copy.en";
+
+export const he: McpAuthorizationCopy = {
+  brand: "FidesLayer",
+  noWorkspaceStatus: "אין סביבת עבודה",
+  noWorkspaceTitle: "יש ליצור קודם סביבת עבודה",
+  noWorkspaceDescription:
+    "סוכן מקבל גישה לסביבת עבודה אחת. עדיין אין לכם סביבת עבודה. יש ליצור אחת, ואז לחבר את הסוכן מחדש.",
+  noWorkspaceAction: "יצירת סביבת עבודה",
+  workspacesLoading: "בודק את סביבות העבודה שלכם…",
+  workspacesError: "לא הצלחנו לבדוק את סביבות העבודה שלכם. נסו שוב.",
+  workspacesRetry: "נסו שוב",
+  approveLabel: "אישור גישת סוכן",
+  limitedRecommended: "מומלץ: גישה מוגבלת",
+  allowTitle: "לאשר לאפליקציה זו להשתמש ב-FidesLayer?",
+  allowTitleNamed: "לאשר ל-{client} להשתמש ב-FidesLayer?",
+  sectionWho: "מי ואיפה",
+  sectionWhat: "מה הוא יכול לעשות",
+  appLabel: "אפליקציה",
+  appUnnamed: "אפליקציה זו",
+  appNameNote: "השם ניתן על ידי האפליקציה. FidesLayer לא יכול לבדוק אותו.",
+  accessGoesTo: "הגישה מועברת אל",
+  accessThisComputer: "המחשב הזה · {target}",
+  accessGoesToNote: "רק אפליקציה הפועלת במחשב זה מקבלת את הגישה.",
+  signedInAs: "מחובר/ת בתור",
+  notYouSignOut: "לא אתם? התנתקו",
+  workspacesLabel: "סביבות עבודה",
+  systemsLabel: "{workspace} · מערכות",
+  allSystems: "כל המערכות",
+  removeWorkspace: "הסרה",
+  addWorkspace: "+ הוספת סביבת עבודה",
+  addWorkspaceUnavailable: "הוספת סביבת עבודה עדיין לא נתמכת.",
+  presetLimited: "מוגבלת",
+  presetLimitedLines: [
+    "רואה Flows, Runs ודוחות.",
+    "מתחילה ומסיימת הרצות בדיקה.",
+    "סביבת staging ותצוגה מקדימה בלבד.",
+  ],
+  presetSameAsYou: "זהה לכם",
+  presetSameAsYouLines: ["כל מה שאתם יכולים לעשות.", "עוקב אחר הגישה שלכם."],
+  sameAsYouRisk: "כולל ייצור ואישורים",
+  customize: "התאמה אישית לפי סביבת עבודה ומערכת",
+  customizeUnavailable: "גישה לפי סביבת עבודה עדיין לא נתמכת.",
+  itCannot: "הוא לא יכול",
+  itCannotBody:
+    "לעשות יותר ממה שאתם יכולים. אם הגישה שלכם מצטמצמת, גם הגישה שלו תצטמצם.",
+  footerNote:
+    "לאחר אישור, תחזרו לאפליקציה. אפשר להסיר את הגישה בכל עת ב-Settings → Connected agents.",
+  footerNoteNamed:
+    "לאחר אישור, תחזרו ל-{client}. אפשר להסיר את הגישה בכל עת ב-Settings → Connected agents.",
+  deny: "דחייה",
+  allow: "אישור",
+  invalidStatus: "הבקשה אינה תקינה",
+  invalidTitle: "לא ניתן לאשר בקשה זו",
+  invalidDescription:
+    "האפליקציה שלחה בקשה ש-FidesLayer אינו מקבל, ולכן לא שותף דבר. התחברו מחדש מתוך האפליקציה.",
+};

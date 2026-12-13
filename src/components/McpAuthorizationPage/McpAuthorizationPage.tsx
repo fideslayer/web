@@ -1,37 +1,52 @@
 import { useState } from "react";
+import type {
+  AccessPreset,
+  AuthorizationRequest,
+} from "../../auth/mcp-authorization-request";
 import { useTranslation } from "../../i18n";
 import { MCP_AUTHORIZATION_COPY } from "./mcp-authorization-copy";
 import { McpAuthorizationFrame } from "./McpAuthorizationFrame";
+import { McpAuthorizationFooter } from "./McpAuthorizationFooter";
+import { McpAuthorizationOptions } from "./McpAuthorizationOptions";
+import { McpAuthorizationSectionRule } from "./McpAuthorizationSectionRule";
+import { McpAuthorizationWho } from "./McpAuthorizationWho";
 import { McpInvalidRequest, McpNoWorkspace } from "./McpAuthorizationStates";
-import {
-  describeRedirectTarget,
-  gatewayOrigin,
-  sendDecision,
-  type AccessPreset,
-  type AuthorizationRequest,
-} from "../../auth/mcp-authorization-request";
 import "./mcp-authorization-page.css";
 import "./mcp-authorization-controls.css";
+import "./mcp-authorization-layout.css";
 
 export type WorkspaceStatus = "pending" | "error" | "none" | "ready";
+
+export type WorkspaceScope = {
+  id: string;
+  name: string;
+  /** The names of the systems in this workspace. */
+  systems: string[];
+};
 
 type McpAuthorizationPageProps = {
   request: AuthorizationRequest | null;
   workspaces: WorkspaceStatus;
+  workspaceScopes?: WorkspaceScope[];
+  email?: string;
   userId?: string;
   onRetry?: () => void;
+  onSignOut?: () => void;
 };
 
 export function McpAuthorizationPage({
-  request,
-  workspaces,
-  userId,
+  email,
   onRetry,
+  onSignOut,
+  request,
+  userId,
+  workspaceScopes = [],
+  workspaces,
 }: McpAuthorizationPageProps) {
   const { locale } = useTranslation();
   const copy = MCP_AUTHORIZATION_COPY[locale];
-  // Limited is the default: the person opts in to Same as you.
-  const [preset, setPreset] = useState<AccessPreset>("limited");
+  // Same as you is the approved default. The person can pick Limited.
+  const [preset, setPreset] = useState<AccessPreset>("same_as_you");
 
   if (!request) return <McpInvalidRequest />;
   if (workspaces === "none") return <McpNoWorkspace userId={userId} />;
@@ -42,79 +57,41 @@ export function McpAuthorizationPage({
   const title = client
     ? copy.allowTitleNamed.replace("{client}", client)
     : copy.allowTitle;
-  const footerNote = client
-    ? copy.footerNoteNamed.replace("{client}", client)
-    : copy.footerNote;
 
   return (
     <McpAuthorizationFrame>
       <p className="mcp-authorization-eyebrow">{copy.limitedRecommended}</p>
       <h1 id="mcp-authorization-title">{title}</h1>
       <div className="mcp-authorization-columns">
-        <section className="mcp-authorization-column">
-          <h2 className="mcp-authorization-section-label">
-            {copy.accessGoesTo}
-          </h2>
-          <p className="mcp-authorization-fact">
-            {describeRedirectTarget(request.redirectUri)}
-          </p>
-          <p className="mcp-authorization-note">{copy.accessGoesToNote}</p>
+        <section
+          aria-labelledby="mcp-authorization-who"
+          className="mcp-authorization-column"
+        >
+          <McpAuthorizationSectionRule
+            id="mcp-authorization-who"
+            label={copy.sectionWho}
+            number="01"
+          />
+          <McpAuthorizationWho
+            email={email}
+            onSignOut={onSignOut}
+            request={request}
+            scopes={workspaceScopes}
+          />
         </section>
-        <section className="mcp-authorization-column">
-          <h2 className="mcp-authorization-section-label">
-            {copy.presetsLabel}
-          </h2>
-          <button
-            aria-pressed={preset === "limited"}
-            className="mcp-authorization-preset"
-            onClick={() => setPreset("limited")}
-            type="button"
-          >
-            <span className="mcp-authorization-preset-title">
-              {copy.presetLimited}
-            </span>
-            <span className="mcp-authorization-note">
-              {copy.presetLimitedDescription}
-            </span>
-          </button>
-          <button
-            aria-pressed={preset === "same_as_you"}
-            className="mcp-authorization-preset"
-            onClick={() => setPreset("same_as_you")}
-            type="button"
-          >
-            <span className="mcp-authorization-preset-title">
-              {copy.presetSameAsYou}
-            </span>
-            <span className="mcp-authorization-note">
-              {copy.presetSameAsYouDescription}
-            </span>
-            {preset === "same_as_you" ? (
-              <span className="mcp-authorization-risk">
-                {copy.sameAsYouRisk}
-              </span>
-            ) : null}
-          </button>
+        <section
+          aria-labelledby="mcp-authorization-what"
+          className="mcp-authorization-column"
+        >
+          <McpAuthorizationSectionRule
+            id="mcp-authorization-what"
+            label={copy.sectionWhat}
+            number="02"
+          />
+          <McpAuthorizationOptions onPresetChange={setPreset} preset={preset} />
         </section>
       </div>
-      <footer className="mcp-authorization-footer">
-        <p className="mcp-authorization-note">{footerNote}</p>
-        <button
-          className="mcp-authorization-deny"
-          onClick={() => sendDecision(request, "deny", preset)}
-          type="button"
-        >
-          {copy.deny}
-        </button>
-        <button
-          className="mcp-authorization-allow"
-          disabled={gatewayOrigin() === null}
-          onClick={() => sendDecision(request, "approve", preset)}
-          type="button"
-        >
-          {copy.allow}
-        </button>
-      </footer>
+      <McpAuthorizationFooter preset={preset} request={request} />
     </McpAuthorizationFrame>
   );
 }

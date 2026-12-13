@@ -50,6 +50,8 @@ test("keeps the sign-in options after the email field loses focus", async () => 
   await input.click();
   expect(options?.getAttribute("data-visible")).toBe("true");
 
-  (document.activeElement as HTMLElement | null)?.blur();
+  if (document.activeElement instanceof HTMLElement) {
+    document.activeElement.blur();
+  }
   expect(options?.getAttribute("data-visible")).toBe("true");
 });
