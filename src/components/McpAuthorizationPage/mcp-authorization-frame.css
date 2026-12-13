@@ -1,0 +1,80 @@
+.mcp-authorization-page {
+  background: var(--fl-color-bg-default);
+  color: var(--fl-color-text-default);
+  display: flex;
+  flex-direction: column;
+  gap: var(--fl-layout-space-4);
+  min-height: 100vh;
+  padding: var(--fl-layout-space-6) var(--fl-layout-space-4);
+}
+
+.mcp-authorization-masthead {
+  align-items: center;
+  display: flex;
+  font-size: var(--fl-typography-font-size-label);
+  font-weight: var(--fl-typography-font-weight-bold);
+  gap: var(--fl-layout-space-4);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.mcp-authorization-label,
+.mcp-authorization-eyebrow,
+.mcp-authorization-section-label,
+.mcp-authorization-status,
+.mcp-authorization-risk {
+  font-size: var(--fl-typography-font-size-label);
+  font-weight: var(--fl-typography-font-weight-bold);
+  letter-spacing: 0.1em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.mcp-authorization-label,
+.mcp-authorization-eyebrow {
+  color: var(--fl-color-text-muted);
+}
+
+.mcp-authorization-masthead .mcp-authorization-label {
+  margin-inline-start: auto;
+}
+
+.mcp-authorization-rule {
+  background: var(--fl-color-text-default);
+  height: var(--fl-stroke-width-heavy);
+}
+
+.mcp-authorization-page h1 {
+  font-size: var(--fl-typography-font-size-display-md);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.mcp-authorization-status {
+  color: var(--fl-color-status-danger-text);
+}
+
+.mcp-authorization-body,
+.mcp-authorization-note {
+  color: var(--fl-color-text-muted);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.mcp-authorization-body {
+  font-size: 1.125rem;
+  max-width: 36rem;
+}
+
+.mcp-authorization-status-warning {
+  color: var(--fl-color-status-warning-text);
+}
+
+.mcp-authorization-action {
+  color: var(--fl-color-text-default);
+  font-size: var(--fl-typography-font-size-label);
+  font-weight: var(--fl-typography-font-weight-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}

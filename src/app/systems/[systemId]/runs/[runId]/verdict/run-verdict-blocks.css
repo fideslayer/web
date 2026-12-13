@@ -6,7 +6,7 @@
   font-size: 0.875rem;
   line-height: 1.6;
   white-space: pre-wrap;
-  border: 0.0625rem solid currentColor;
+  border: var(--fl-stroke-width-default) solid currentColor;
 }
 
 .run-verdict-video {
@@ -23,12 +23,12 @@
   align-self: flex-start;
   padding: var(--fl-layout-space-3) var(--fl-layout-space-6);
   background: currentColor;
-  color: var(--fl-color-surface-default, Canvas);
+  color: var(--fl-color-bg-default, Canvas);
   text-decoration: none;
 }
 
 .run-verdict-page a:focus-visible {
-  outline: 0.125rem solid var(--fl-color-focus-ring);
+  outline: var(--fl-stroke-width-focus) solid var(--fl-color-focus-ring);
   outline-offset: 0.25rem;
 }
 

@@ -7,7 +7,10 @@ const root = new URL("..", import.meta.url).pathname;
 const source = (path) => readFileSync(join(root, "src", path), "utf8");
 
 test("System runs expose a scoped dashboard and filterable history route", () => {
-  const paths = source("app/paths.ts");
+  const paths = [
+    source("app/paths.ts"),
+    source("app/workspace-system-paths.ts"),
+  ].join("\n");
   const systemDashboardPaths = source(
     "app/systems/[systemId]/system-dashboard-paths.ts",
   );

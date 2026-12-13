@@ -1,21 +1,23 @@
-import {
-  Alert,
-  Button,
-  Group,
-  Stack,
-  TextInput,
-  Tooltip,
-} from "@mantine/core";
+import { Alert, Button, Group, Stack, TextInput, Tooltip } from "@mantine/core";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { APP_PATHS } from "../../app/paths";
 import { useArchiveWorkspaceMutation } from "../../app/queries/workspaces/useArchiveWorkspaceMutation";
 import { useUpdateWorkspaceMutation } from "../../app/queries/workspaces/useUpdateWorkspaceMutation";
 import { useWorkspaceContext } from "../../auth/workspace-context";
+import { workspaceUrlSegment } from "../../auth/workspace-url";
 import { useTranslation, type TranslationKey } from "../../i18n";
 
 export function WorkspaceLifecycleSection() {
   const { t } = useTranslation();
-  const { selectedWorkspaceId, setSelectedWorkspaceId, workspaces } =
-    useWorkspaceContext();
+  const { selectedWorkspaceId, workspaces } = useWorkspaceContext();
+  const router = useRouter();
+  // The URL names the workspace, so every change goes through the URL.
+  const openSettings = (workspaceName: string) => {
+    const slug = workspaceUrlSegment(workspaceName);
+    // An empty slug would build "//settings", an off-site link.
+    router.push(slug ? APP_PATHS.settings(slug) : APP_PATHS.home);
+  };
   const updateWorkspace = useUpdateWorkspaceMutation();
   const archiveWorkspace = useArchiveWorkspaceMutation();
   const workspace = workspaces.find(({ id }) => id === selectedWorkspaceId);
@@ -50,7 +52,7 @@ export function WorkspaceLifecycleSection() {
                 key={item.id}
                 aria-pressed={item.id === selectedWorkspaceId}
                 variant={item.id === selectedWorkspaceId ? "filled" : "light"}
-                onClick={() => setSelectedWorkspaceId(item.id)}
+                onClick={() => openSettings(item.name)}
               >
                 {item.name}
               </Button>
@@ -79,10 +81,11 @@ export function WorkspaceLifecycleSection() {
                   loading={isSaving}
                   onClick={() =>
                     void run(async () => {
-                      await updateWorkspace.mutateAsync({
+                      const renamed = await updateWorkspace.mutateAsync({
                         workspaceId: workspace.id,
                         name: name.trim(),
                       });
+                      openSettings(renamed.name);
                     }, "ui.settings.renameError")
                   }
                 >
@@ -101,6 +104,10 @@ export function WorkspaceLifecycleSection() {
                       onClick={() =>
                         void run(async () => {
                           await archiveWorkspace.mutateAsync(workspace.id);
+                          const next = workspaces.find(
+                            ({ id }) => id !== workspace.id,
+                          );
+                          if (next) openSettings(next.name);
                         }, "ui.settings.archiveError")
                       }
                     >
