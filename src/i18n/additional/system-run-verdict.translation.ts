@@ -15,6 +15,15 @@ const RUN_VERDICT_TRANSLATIONS = {
     "ui.runVerdict.openRun": "Open run",
     "ui.runVerdict.promptText":
       "Open the FidesLayer run {runId} and check its verdict: {runUrl}",
+    "ui.notApplicable.missing": "No not-applicable record passes this commit.",
+    "ui.notApplicable.openPullRequest": "Open pull request",
+    "ui.notApplicable.promptText":
+      "Open pull request {repository} #{pr} and check the not-applicable reason at {url}.",
+    "ui.notApplicable.reasonLabel": "Reason",
+    "ui.notApplicable.showFull": "Show full reason",
+    "ui.notApplicable.showLess": "Show less",
+    "ui.notApplicable.subtitle": "{repository} · PR #{pr} · head {sha}",
+    "ui.notApplicable.verdictWord": "Not applicable",
     "ui.runVerdict.headSha": "head {sha}",
     "ui.runVerdict.checkRed": "check red",
     "ui.runVerdict.noRunPromptTarget": "{repository}#{pr}",
@@ -45,6 +54,15 @@ const RUN_VERDICT_TRANSLATIONS = {
     "ui.runVerdict.openRun": "रन खोलें",
     "ui.runVerdict.promptText":
       "FidesLayer रन {runId} खोलें और उसका निर्णय जांचें: {runUrl}",
+    "ui.notApplicable.missing": "इस कमिट के लिए कोई लागू-नहीं रिकॉर्ड नहीं है।",
+    "ui.notApplicable.openPullRequest": "पुल रिक्वेस्ट खोलें",
+    "ui.notApplicable.promptText":
+      "Pull request {repository} #{pr} खोलें और लागू-नहीं कारण यहां देखें: {url}",
+    "ui.notApplicable.reasonLabel": "कारण",
+    "ui.notApplicable.showFull": "पूरा कारण दिखाएं",
+    "ui.notApplicable.showLess": "कम दिखाएं",
+    "ui.notApplicable.subtitle": "{repository} · PR #{pr} · head {sha}",
+    "ui.notApplicable.verdictWord": "लागू नहीं",
     "ui.runVerdict.headSha": "head {sha}",
     "ui.runVerdict.checkRed": "check लाल",
     "ui.runVerdict.noRunPromptTarget": "{repository}#{pr}",
@@ -75,6 +93,16 @@ const RUN_VERDICT_TRANSLATIONS = {
     "ui.runVerdict.openRun": "Abrir ejecución",
     "ui.runVerdict.promptText":
       "Abre la ejecución {runId} de FidesLayer y revisa su veredicto: {runUrl}",
+    "ui.notApplicable.missing":
+      "Ningún registro de no aplicable cubre este commit.",
+    "ui.notApplicable.openPullRequest": "Abrir pull request",
+    "ui.notApplicable.promptText":
+      "Abre el pull request {repository} #{pr} y revisa el motivo de no aplicable en {url}.",
+    "ui.notApplicable.reasonLabel": "Motivo",
+    "ui.notApplicable.showFull": "Mostrar motivo completo",
+    "ui.notApplicable.showLess": "Mostrar menos",
+    "ui.notApplicable.subtitle": "{repository} · PR #{pr} · head {sha}",
+    "ui.notApplicable.verdictWord": "No aplica",
     "ui.runVerdict.headSha": "head {sha}",
     "ui.runVerdict.checkRed": "check en rojo",
     "ui.runVerdict.noRunPromptTarget": "{repository}#{pr}",
@@ -104,6 +132,15 @@ const RUN_VERDICT_TRANSLATIONS = {
     "ui.runVerdict.openRun": "פתיחת הרצה",
     "ui.runVerdict.promptText":
       "פתחו את ההרצה {runId} ב-FidesLayer ובדקו את הפסיקה: {runUrl}",
+    "ui.notApplicable.missing": "אין רשומת לא רלוונטי שמכסה את הקומיט הזה.",
+    "ui.notApplicable.openPullRequest": "פתיחת Pull Request",
+    "ui.notApplicable.promptText":
+      "פתיחת ה-Pull Request {repository} #{pr} ובדיקת הסיבה בכתובת: {url}",
+    "ui.notApplicable.reasonLabel": "סיבה",
+    "ui.notApplicable.showFull": "הצגת הסיבה המלאה",
+    "ui.notApplicable.showLess": "הצגה מקוצרת",
+    "ui.notApplicable.subtitle": "{repository} · PR #{pr} · ראש {sha}",
+    "ui.notApplicable.verdictWord": "לא רלוונטי",
     "ui.runVerdict.headSha": "head {sha}",
     "ui.runVerdict.checkRed": "check אדום",
     "ui.runVerdict.noRunPromptTarget": "{repository}#{pr}",
