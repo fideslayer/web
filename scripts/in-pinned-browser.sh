@@ -22,7 +22,7 @@ if [ "${PINNED_BROWSER:-}" = 1 ]; then
   cd "$PINNED_ROOT"
   # Install into container-only node_modules. Host installs are never reused.
   # The cached node_modules keeps a stamp keyed by both lockfiles, so an unchanged lockfile skips the install.
-  # Containers of one root share this cache: the lock lets one install at a time, and the rest find the stamp.
+  # Containers of one key (lockfiles and depth) share this cache: the lock lets one install at a time, and the rest find the stamp.
   # Different roots install into the shared /pnpm/store at once; pnpm stores tolerate that.
   exec 9>node_modules/.pinned-install.lock
   flock 9
@@ -32,7 +32,6 @@ if [ "${PINNED_BROWSER:-}" = 1 ]; then
   if [ ! -f "$stamp" ] || [ ! -d design-system/node_modules/.pnpm ]; then
     pnpm install --frozen-lockfile --ignore-scripts --store-dir /pnpm/store --config.virtual-store-dir="/pnpm/$PINNED_KEY/node_modules/.pnpm"
     (cd design-system && pnpm install --frozen-lockfile --ignore-scripts --store-dir /pnpm/store --config.virtual-store-dir="/pnpm/$PINNED_KEY/design-system/node_modules/.pnpm")
-    rm -f node_modules/.pinned-install-[0-9]*
     touch "$stamp"
   fi
   flock -u 9
@@ -50,14 +49,18 @@ fi
 
 root=$(cd "$(dirname "$0")/.." && pwd)
 base="${XDG_CACHE_HOME:-$HOME/.cache}/fideslayer-web"
-# Key by lockfile contents, not checkout path: every clone or worktree with the same lockfiles shares one folder.
-key="pinned-$(cat "$root/pnpm-lock.yaml" "$root/design-system/pnpm-lock.yaml" | cksum | cut -d' ' -f1)"
+# Key by lockfile contents and root depth, not checkout path: clones and worktrees at one depth with the same lockfiles
+# share one folder. pnpm's relative symlinks depend on depth, so each depth gets its own folder.
+lock=$(cat "$root/pnpm-lock.yaml" "$root/design-system/pnpm-lock.yaml")
+depth=$(printf '%s' "$root" | tr -cd / | wc -c | tr -d ' ')
+key="pinned-$(printf '%s\n' "$lock" | cksum | cut -d' ' -f1)-$depth"
 # One pnpm dir for every checkout and worktree, mounted once at /pnpm: the content-addressed store and each root's
 # node_modules share a mount, so a new worktree hardlinks packages from the store, not downloads or copies them.
-# Each root's node_modules is also mounted at the root, and the virtual store stays inside it at /pnpm/<key>.
-# ponytail: pnpm's relative root symlinks resolve from /pnpm/<key> only when the root is 2+ levels deep (/a/b).
+# Each key's node_modules is mounted at the root, and the virtual store stays inside it at /pnpm/<key>.
 store="$base/pnpm"
 mkdir -p "$store/$key/node_modules" "$store/$key/design-system/node_modules"
+# shortcut: age is the folder mtime, which does not move when a running checkout reads it; a last-used stamp would be exact.
+find "$store" -maxdepth 1 -name 'pinned-*' ! -name "$key" -mtime +14 -exec rm -rf {} +
 # Create the mount points as this user. Docker would otherwise create them as root on Linux.
 mkdir -p "$root/node_modules" "$root/design-system/node_modules"
 
