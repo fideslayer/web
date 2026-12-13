@@ -11,6 +11,8 @@ import {
 
 const refreshIntervalMs = 10 * 60 * 1000;
 const retryIntervalMs = 60_000;
+// Doubles the wait per failed retry, then stops: 60 s, 120 s, ... about 31 min total.
+const maxTokenRetries = 5;
 
 type GetAccessToken = (options?: GetTokenSilentlyOptions) => Promise<string>;
 type TokenResult =
@@ -38,6 +40,7 @@ export function useRefreshingAccessToken(
     const sessionGeneration = diagnosticSessionGeneration();
     let cancelled = false;
     let refreshTimer: ReturnType<typeof setTimeout> | undefined;
+    let retries = 0;
 
     const clearToken = (): void => {
       setState({ error: null, token: null });
@@ -57,13 +60,16 @@ export function useRefreshingAccessToken(
         );
         // A failed retry keeps the first error, so consumers do not re-run.
         if (!isRetry) setState(result);
-        if (retry?.(result.diagnostic.error)) {
+        if (retries < maxTokenRetries && retry?.(result.diagnostic.error)) {
+          const delay = retryIntervalMs * 2 ** retries;
+          retries += 1;
           refreshTimer = setTimeout(() => {
             void refreshToken(true);
-          }, retryIntervalMs);
+          }, delay);
         }
         return;
       }
+      retries = 0;
       clearAuth0TokenFailureSuppression();
       setState(result);
       refreshTimer = setTimeout(() => {

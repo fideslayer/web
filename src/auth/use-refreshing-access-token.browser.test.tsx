@@ -68,8 +68,31 @@ test("retries a network-error token request every 60 s until it succeeds", async
   await act(() => vi.advanceTimersByTimeAsync(60_000));
   expect(getToken.mock.calls.length).toBeGreaterThan(first);
   expect(observed.token).toBeNull();
-  await act(() => vi.advanceTimersByTimeAsync(60_000));
+  // The second retry waits 120 s, because each failed retry doubles the wait.
+  await act(() => vi.advanceTimersByTimeAsync(120_000));
   expect(observed).toEqual({ error: null, token: "token" });
+});
+
+test("stops retrying a network-error token request after the cap", async () => {
+  const getToken = vi.fn<() => Promise<string>>().mockRejectedValue(network);
+  await mount(getToken);
+  await act(() => vi.advanceTimersByTimeAsync(3_600_000));
+  const calls = getToken.mock.calls.length;
+  await act(() => vi.advanceTimersByTimeAsync(3_600_000));
+  expect(getToken.mock.calls.length).toBe(calls);
+});
+
+test("retries a failure that carries only a code", async () => {
+  const timeout = Object.assign(new Error("Timeout"), { code: "timeout" });
+  const getToken = vi
+    .fn<() => Promise<string>>()
+    .mockRejectedValueOnce(timeout)
+    .mockRejectedValueOnce(timeout)
+    .mockResolvedValue("token");
+  await mount(getToken);
+  const first = getToken.mock.calls.length;
+  await act(() => vi.advanceTimersByTimeAsync(60_000));
+  expect(getToken.mock.calls.length).toBeGreaterThan(first);
 });
 
 test("does not retry a consent-required failure", async () => {
