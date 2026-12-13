@@ -20,6 +20,9 @@ export const TRANSLATIONS_LOCALES_HE = {
   "app.auth.checkingSession.title": "בודק את ההפעלה שלך",
   "app.auth.config.detail":
     "יש להגדיר את {missing} לפני הצגת ממשק המוצר המוגן.",
+  "app.auth.config.missingSettings": "הגדרות חסרות",
+  "app.auth.config.missingStatus": "חסר",
+  "app.auth.config.section": "תצורה",
   "app.auth.config.title": "נדרשת הגדרת Auth0",
   "app.auth.error.title": "האימות נכשל",
   "app.auth.signIn.action": "המשך עם Auth0",

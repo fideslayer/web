@@ -8,6 +8,9 @@ name: checks
 on:
   pull_request:
     branches: [develop]
+    paths-ignore:
+      - ".github/workflows/nightly-*.yml"
+      - "**/*.md"
 
 permissions:
   contents: read
