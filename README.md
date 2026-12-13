@@ -1,6 +1,6 @@
 # Web app
 
-The FidesLayer web app uses Auth0 New Universal Login with Authorization Code + PKCE before rendering protected product routes. Authentication remains passwordless email OTP: FidesLayer collects the email address, while Auth0 hosts OTP entry and verification.
+The FidesLayer web app uses Auth0 New Universal Login with Authorization Code + PKCE before rendering protected product routes. Authentication remains passwordless email OTP: FidesLayer collects the email address and the code, while Auth0 sends and verifies the code.
 
 ## Next.js runtime and incremental migration
 
@@ -118,15 +118,11 @@ If any required Vite Auth0 value is missing, the app renders an Auth0 configurat
 
 ## Passwordless email flow
 
-1. `/auth/email` collects only the email address.
-2. The app calls Auth0 with `connection=email`, `login_hint`, and the exact `/auth/callback` redirect URI.
-3. Auth0 Universal Login sends and verifies the OTP. FidesLayer does not render, store, or submit the code.
-4. `@auth0/auth0-react` completes Authorization Code + PKCE and restores a validated internal return path.
-5. Protected routes wait for an access token, and long-lived runtime tokens refresh.
+Signed-out users enter their email, then a 6-digit code that Auth0 emails to them. The code is entered in the app. Sign-in runs on the Auth0 custom domain; the request steps live beside the code in `src/auth/email-code.ts`.
 
-`/auth/verify` belonged to the retired embedded `auth0-js` flow. It must not initiate authentication; stale links or tabs should return to `/auth/email`. Do not restore embedded cross-origin login, `skipRedirectCallback`, or the implicit grant to handle legacy tabs.
+Magic-link sign-in stays on Universal Login. `/auth/verify` belonged to the retired embedded flow. It must not start authentication; stale links or tabs should return to `/auth/email`. Do not restore embedded cross-origin login, `skipRedirectCallback`, or the implicit grant.
 
-Universal Login visual customization is tracked in [issue #45](https://github.com/fideslayer/web/issues/45). Branding must preserve the provider-hosted OTP boundary.
+Universal Login visual customization is tracked in [issue #45](https://github.com/fideslayer/web/issues/45).
 
 ## Tenant setup required
 
