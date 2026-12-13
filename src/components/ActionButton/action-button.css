@@ -20,12 +20,16 @@
 .mantine-Button-root.action-button .mantine-Button-inner {
   gap: var(--fl-layout-space-3);
 }
-.mantine-Button-root.action-button:hover {
+.mantine-Button-root.action-button:hover:not(:disabled) {
   background: var(--fl-color-muted);
 }
 .mantine-Button-root.action-button:focus-visible {
   outline: var(--fl-stroke-width-focus) solid var(--fl-color-focus-ring);
   outline-offset: var(--fl-stroke-width-focus);
+}
+.mantine-Button-root.action-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
 }
 /* Path into public/, not an import: an import makes Next inline the svg into the JS bundle. */
 .action-button-icon {

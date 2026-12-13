@@ -27,3 +27,7 @@ pnpm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .worktrees/
+
+# Vitest browser failure captures
+__screenshots__/
+.vitest-attachments/
