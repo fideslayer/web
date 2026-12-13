@@ -1,39 +1,4 @@
-/* Only the parts the Swiss layout does not cover: the disclosure and the actions row. */
-.session-expired-disclosure {
-  align-items: center;
-  background: none;
-  border: 0;
-  color: var(--fl-color-ink);
-  cursor: pointer;
-  display: flex;
-  font-size: var(--fl-typography-font-size-body-sm);
-  font-weight: var(--fl-typography-font-weight-medium);
-  gap: var(--fl-layout-space-2);
-  letter-spacing: 0.06em;
-  line-height: 1.3;
-  padding: 0;
-  text-align: left;
-  text-transform: uppercase;
-}
-/* The chevron is a monochrome mask, so it takes the ink token in both themes. */
-.session-expired-chevron {
-  background-color: var(--fl-color-ink);
-  flex: none;
-  height: var(--fl-component-control-icon-xl);
-  mask: url("/brand/icon-chevron-right.svg") center / contain no-repeat;
-  transition: transform var(--fl-motion-duration-fast)
-    var(--fl-motion-easing-default);
-  width: var(--fl-component-control-icon-xl);
-}
-.session-expired-disclosure[aria-expanded="true"] .session-expired-chevron {
-  transform: rotate(90deg);
-}
-.session-expired-why {
-  display: flex;
-  flex-direction: column;
-  gap: var(--fl-layout-space-3);
-  padding-inline-start: var(--fl-layout-space-8);
-}
+/* Only the parts the Swiss layout does not cover: the actions row. */
 .session-expired-return {
   align-items: baseline;
   display: flex;
@@ -88,13 +53,7 @@
   text-transform: uppercase;
 }
 .session-expired-action:focus-visible,
-.session-expired-disclosure:focus-visible,
 .session-expired-link:focus-visible {
   outline: var(--fl-stroke-width-strong) solid var(--fl-color-link-default);
   outline-offset: 0.125rem;
-}
-@media (prefers-reduced-motion: reduce) {
-  .session-expired-chevron {
-    transition: none;
-  }
 }
