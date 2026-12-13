@@ -16,6 +16,8 @@ export function checkWiringRunsAndSystems() {
     "app/workspaces/[workspaceId]/systems/[systemId]/runs/new/page.next.tsx",
   );
   assert.match(workspaceIdSystemNewRunPage, /NewRunClient/);
+  const systemNewRunPage = read("app/systems/[systemId]/runs/new/page.next.tsx");
+  assert.match(systemNewRunPage, /NewRunClient/);
 
   const systemFlowPage = read(
     "app/workspaces/[workspaceId]/systems/[systemId]/flow/page.next.tsx",
