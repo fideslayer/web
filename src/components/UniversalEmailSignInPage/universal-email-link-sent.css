@@ -1,0 +1,35 @@
+.ue-success,
+.ue-success .swiss-auth-icon,
+.ue-success .swiss-auth-label {
+  color: var(--fl-color-go);
+}
+.ue-link-sent-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fl-layout-space-4);
+  margin-top: auto;
+}
+.ue-button-go {
+  background: var(--fl-color-go);
+  color: var(--fl-color-paper);
+  text-decoration: none;
+}
+.ue-inbox {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fl-layout-space-2);
+}
+.ue-inbox-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fl-layout-space-4);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ue-inbox-link {
+  color: var(--fl-color-ink);
+  font-size: var(--fl-typography-font-size-body-sm);
+  text-decoration: underline;
+}
