@@ -48,3 +48,36 @@ export const Hebrew: Story = {
   },
   parameters: { locale: "he" },
 };
+
+// Captures run at 1000 px, so the 1440 frame is scaled to fit; its own viewport stays 1440 px.
+export const Desktop1440: Story = {
+  parameters: { layout: "fullscreen" },
+  render: () => (
+    <div style={{ width: 1000, height: 625, overflow: "hidden" }}>
+      <iframe
+        title="Not applicable at 1440 by 900 px"
+        src="/iframe.html?id=components-notapplicableverdict--long-reason-collapsed&viewMode=story"
+        width={1440}
+        height={900}
+        style={{
+          border: 0,
+          transform: "scale(0.6944)",
+          transformOrigin: "0 0",
+        }}
+      />
+    </div>
+  ),
+};
+
+export const Mobile390: Story = {
+  parameters: { layout: "fullscreen" },
+  render: () => (
+    <iframe
+      title="Not applicable at 390 px wide"
+      src="/iframe.html?id=components-notapplicableverdict--long-reason-collapsed&viewMode=story"
+      width={390}
+      height={844}
+      style={{ border: 0 }}
+    />
+  ),
+};

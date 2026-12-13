@@ -1,4 +1,9 @@
 /* Not-applicable reason styles. Shared verdict styles come from the run verdict page CSS. Colors come from tokens. */
+/* The shared verdict word has a 6rem floor that clips "APPLICABLE" at 390 px. */
+.run-verdict-word-not-applicable {
+  font-size: clamp(2.5rem, 13.9vw, 12.5rem);
+}
+
 .run-verdict-component {
   display: flex;
   flex-direction: column;

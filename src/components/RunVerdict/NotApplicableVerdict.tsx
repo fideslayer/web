@@ -45,7 +45,7 @@ export function NotApplicableVerdict({
       aria-labelledby="not-applicable-title"
     >
       <h1
-        className="run-verdict-word run-verdict-word-go"
+        className="run-verdict-word run-verdict-word-go run-verdict-word-not-applicable"
         id="not-applicable-title"
       >
         {t("ui.notApplicable.verdictWord")}
