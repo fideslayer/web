@@ -1,4 +1,7 @@
+import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { test } from "node:test";
+import { read } from "./read.mjs";
 import { checkFilePresenceCore } from "./file-presence-core.mjs";
 import { checkFilePresenceTokenAndSystems } from "./file-presence-token-and-systems.mjs";
 import { checkFilePresenceFlowsAndCreation } from "./file-presence-flows-and-creation.mjs";
@@ -21,4 +24,17 @@ test("Next.js route migration preserves the legacy fallback", () => {
   checkWiringSystemPages();
   checkWiringSettingsAndAuth();
   checkWiringReviewAndLayout();
+});
+
+test("bare /settings renders 404 and workspace settings live under the slug", () => {
+  assert.match(read("app/settings/page.next.tsx"), /notFound\(\)/);
+  assert.equal(
+    existsSync(
+      new URL(
+        "../../app/[workspaceName]/settings/page.next.tsx",
+        import.meta.url,
+      ),
+    ),
+    true,
+  );
 });

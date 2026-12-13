@@ -181,10 +181,12 @@ export function checkWiringRunsAndSystems() {
 
   assert.match(flowRoute, /<FlowPage\s*\/>/);
 
-  const settingsPage = read("app/settings/page.next.tsx");
+  const settingsPage = read("app/[workspaceName]/settings/page.next.tsx");
   assert.match(settingsPage, /SettingsClient/);
 
-  const settingsClient = read("app/settings/SettingsClient.tsx");
+  const settingsClient = read(
+    "app/[workspaceName]/settings/SettingsClient.tsx",
+  );
   assert.match(settingsClient, /"use client"/);
   assert.match(settingsClient, /dynamic/);
   assert.match(settingsClient, /ssr:\s*false/);

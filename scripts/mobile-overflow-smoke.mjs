@@ -390,7 +390,7 @@ try {
     workspaceReportRoute,
     runDetailRoute,
     runHistoryRoute,
-    "/settings",
+    "/development/settings",
     "/user-settings",
     tokenAccessRoute,
     "/systems/demo-system/environments",
