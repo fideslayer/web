@@ -18,6 +18,9 @@ export const TRANSLATIONS_LOCALES_HE = {
   ...AGENT_TRANSLATIONS_LOCALES.he,
   "app.auth.checkingSession.detail": "מכין גישה מאובטחת ל־FidesLayer.",
   "app.auth.checkingSession.title": "בודק את ההפעלה שלך",
+  "app.auth.config.missingSettings": "הגדרות חסרות",
+  "app.auth.config.missingStatus": "לא מוגדר",
+  "app.auth.config.section": "הגדרות",
   "app.auth.config.detail":
     "יש להגדיר את {missing} לפני הצגת ממשק המוצר המוגן.",
   "app.auth.config.title": "נדרשת הגדרת Auth0",
