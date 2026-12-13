@@ -1,6 +1,6 @@
-import { useState } from "react";
 import { SwissAuthLayout } from "../../auth/SwissAuthLayout";
 import { useTranslation } from "../../i18n";
+import { Disclosure } from "../Disclosure/Disclosure";
 import { Masthead } from "../Masthead";
 import { SectionHeader } from "../SectionHeader";
 import { SESSION_EXPIRED_COPY } from "./session-expired-copy";
@@ -17,7 +17,6 @@ export function SessionExpiredScreen({
 }) {
   const { locale } = useTranslation();
   const copy = SESSION_EXPIRED_COPY[locale];
-  const [whyOpen, setWhyOpen] = useState(false);
 
   return (
     <SwissAuthLayout
@@ -54,27 +53,13 @@ export function SessionExpiredScreen({
         </p>
       </div>
       <div className="swiss-auth-column">
-        <button
-          aria-controls="session-expired-why"
-          aria-expanded={whyOpen}
-          className="session-expired-disclosure"
-          onClick={() => {
-            setWhyOpen((open) => !open);
-          }}
-          type="button"
-        >
-          <span aria-hidden="true" className="session-expired-chevron" />
-          {copy.whyTrigger}
-        </button>
-        {whyOpen ? (
-          <div className="session-expired-why" id="session-expired-why">
-            {copy.whyParagraphs.map((paragraph) => (
-              <p className="swiss-auth-body-text" key={paragraph}>
-                {paragraph}
-              </p>
-            ))}
-          </div>
-        ) : null}
+        <Disclosure title={copy.whyTrigger}>
+          {copy.whyParagraphs.map((paragraph) => (
+            <p className="swiss-auth-body-text" key={paragraph}>
+              {paragraph}
+            </p>
+          ))}
+        </Disclosure>
       </div>
     </SwissAuthLayout>
   );
