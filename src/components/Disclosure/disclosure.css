@@ -1,0 +1,60 @@
+/* Moved from SessionExpiredScreen.css, the first use of this component. */
+.disclosure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fl-layout-space-4);
+}
+.disclosure-trigger {
+  align-items: center;
+  align-self: flex-start;
+  background: none;
+  border: 0;
+  color: var(--fl-color-ink);
+  cursor: pointer;
+  display: flex;
+  font-family: inherit;
+  font-size: var(--fl-typography-font-size-body-sm);
+  font-weight: var(--fl-typography-font-weight-medium);
+  gap: var(--fl-layout-space-2);
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  padding: 0;
+  text-align: start;
+  text-transform: uppercase;
+}
+.disclosure-trigger:focus-visible {
+  outline: var(--fl-stroke-width-strong) solid var(--fl-color-link-default);
+  outline-offset: 0.125rem;
+}
+/* The chevron is a monochrome mask, so it takes the ink token in both themes. */
+.disclosure-chevron {
+  background-color: var(--fl-color-ink);
+  flex: none;
+  height: var(--fl-component-control-icon-xl);
+  mask: url("/brand/icon-chevron-right.svg") center / contain no-repeat;
+  transition: transform var(--fl-motion-duration-fast) ease;
+  width: var(--fl-component-control-icon-xl);
+}
+[dir="rtl"] .disclosure-chevron {
+  transform: scaleX(-1);
+}
+.disclosure-trigger[aria-expanded="true"] .disclosure-chevron {
+  transform: rotate(90deg);
+}
+.disclosure-body {
+  color: var(--fl-color-muted);
+  display: flex;
+  flex-direction: column;
+  font-size: var(--fl-typography-font-size-heading-sm);
+  gap: var(--fl-layout-space-3);
+  line-height: 1.4;
+  padding-inline-start: var(--fl-layout-space-8);
+}
+.disclosure-body > p {
+  margin: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .disclosure-chevron {
+    transition: none;
+  }
+}

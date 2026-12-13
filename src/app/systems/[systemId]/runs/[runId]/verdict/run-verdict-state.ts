@@ -10,6 +10,7 @@ import type {
   ArtifactReference,
   Evidence,
   Run,
+  RunProgressItem,
 } from "../../../../../../apiTypes";
 
 export type RunVerdictState =
@@ -47,6 +48,27 @@ export function resolveRunVerdictState(
     if (gate.status === "failed" || gate.status === "rejected") return "no-go";
   }
   return "pending-review";
+}
+
+const TERMINAL_RUN_STATUSES = new Set<string>(["done", "stopped", "failed"]);
+
+/**
+ * Adds the Figma "Complete" phase (83:242) after the registry's five phases. The registry has no
+ * such phase, so it is done exactly when the Run status is terminal.
+ * @param progress
+ * @param status
+ * @param label
+ */
+export function withCompletePhase(
+  progress: readonly RunProgressItem[],
+  status: string | undefined,
+  label: string,
+) {
+  const done = status !== undefined && TERMINAL_RUN_STATUSES.has(status);
+  return [
+    ...progress,
+    { phase: "complete", label, state: done ? "complete" : "pending" } as const,
+  ];
 }
 
 /**

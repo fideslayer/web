@@ -118,11 +118,7 @@ If any required Vite Auth0 value is missing, the app renders an Auth0 configurat
 
 ## Passwordless email flow
 
-Signed-out users enter their email, then a 6-digit code that Auth0 emails to them. The code is entered in the app. Sign-in runs on the Auth0 custom domain; the request steps live beside the code in `src/auth/email-code.ts`.
-
-Magic-link sign-in stays on Universal Login. `/auth/verify` belonged to the retired embedded flow. It must not start authentication; stale links or tabs should return to `/auth/email`. Do not restore embedded cross-origin login, `skipRedirectCallback`, or the implicit grant.
-
-Universal Login visual customization is tracked in [issue #45](https://github.com/fideslayer/web/issues/45).
+Signed-out users sign in with an emailed link or a 6-digit code. No password is needed.
 
 ## Tenant setup required
 
