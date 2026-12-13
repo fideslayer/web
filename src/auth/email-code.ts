@@ -6,6 +6,10 @@ import {
   auth0RedirectUri,
 } from "./authConfig";
 
+// Sign-in flow: send the code (passwordless/start, send: code), the user types it,
+// /co/authenticate returns a login_ticket, then /authorize?login_ticket runs on the
+// custom domain and /auth/callback finishes PKCE. Needs the custom domain and
+// cross_origin_auth (infra#418). Never the implicit grant or skipRedirectCallback.
 type LoginWithRedirect = (options?: RedirectLoginOptions) => Promise<void>;
 
 export const EMAIL_CODE_LENGTH = 6;
@@ -55,7 +59,7 @@ function mapErrorState(
   if (/expired/i.test(`${error} ${body.error_description ?? ""}`)) {
     return "expired";
   }
-  if (error === "invalid_grant") return "wrong";
+  if (error === "invalid_grant" || error === "access_denied") return "wrong";
   return "error";
 }
 

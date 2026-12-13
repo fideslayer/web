@@ -90,6 +90,7 @@ test.each([
     { error: "invalid_grant", error_description: "Code expired" },
     "expired",
   ],
+  ["access_denied", 403, { error: "access_denied" }, "wrong"],
   ["too_many_attempts", 403, { error: "too_many_attempts" }, "tooMany"],
   ["HTTP 429", 429, {}, "tooMany"],
   ["unknown provider error", 500, { error: "server_error" }, "error"],
