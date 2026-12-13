@@ -21,6 +21,9 @@ export const TRANSLATIONS_LOCALES_HI = {
   "app.auth.checkingSession.title": "आपके सत्र की जाँच हो रही है",
   "app.auth.config.detail":
     "संरक्षित उत्पाद यूआई परोसने से पहले {missing} सेट करें।",
+  "app.auth.config.missingSettings": "छूटी हुई सेटिंग्स",
+  "app.auth.config.missingStatus": "गायब",
+  "app.auth.config.section": "कॉन्फ़िगरेशन",
   "app.auth.config.title": "Auth0 कॉन्फ़िगरेशन आवश्यक है",
   "app.auth.error.title": "प्रमाणीकरण विफल होना",
   "app.auth.passwordless.codeHint":
