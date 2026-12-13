@@ -41,7 +41,7 @@
 }
 .session-expired-return-path {
   color: var(--fl-color-ink);
-  font-size: var(--fl-typography-font-size-body);
+  font-size: var(--fl-typography-font-size-body-md);
 }
 /* Arrow from the Figma design. The mask keeps it on the ink token. */
 .session-expired-action::after {
