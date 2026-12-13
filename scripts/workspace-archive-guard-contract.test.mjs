@@ -10,7 +10,10 @@ test("the only Workspace cannot be archived from settings", () => {
   const lifecycle = read(
     "components/SettingsPage/WorkspaceLifecycleSection.tsx",
   );
-  const translations = read("i18n/additional/settings.translation.ts");
+  const translations = [
+    read("i18n/additional/settings.translation.ts"),
+    read("i18n/additional/settings.translation.locales.ts"),
+  ].join("\n");
 
   assert.match(
     lifecycle,
