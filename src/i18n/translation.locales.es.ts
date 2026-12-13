@@ -18,6 +18,9 @@ export const TRANSLATIONS_LOCALES_ES = {
   ...AGENT_TRANSLATIONS_LOCALES.es,
   "app.auth.checkingSession.detail": "Preparando acceso seguro a FidesLayer.",
   "app.auth.checkingSession.title": "Verificando tu sesión",
+  "app.auth.config.missingSettings": "Ajustes que faltan",
+  "app.auth.config.missingStatus": "Sin definir",
+  "app.auth.config.section": "Configuración",
   "app.auth.config.detail":
     "Configura {missing} antes de servir la interfaz protegida del producto.",
   "app.auth.config.title": "Se requiere configuración de Auth0",
