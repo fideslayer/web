@@ -16,6 +16,13 @@ export function assertFile(path) {
   );
 }
 
+export function assertTopFile(path) {
+  assert.doesNotThrow(
+    () => statSync(join(root, path)),
+    `${path} should exist`,
+  );
+}
+
 export function assertDirectory(path) {
   assert.equal(
     statSync(join(sourceDirectory, path)).isDirectory(),

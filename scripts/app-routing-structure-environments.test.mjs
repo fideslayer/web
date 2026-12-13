@@ -8,7 +8,6 @@ test("environments are managed under their System, not as a global workspace pag
   const paths = read("app/paths.ts");
   const settingsPage = read("components/SettingsPage/SettingsPage.tsx");
   const environmentsPage = read("app/environments/page.tsx");
-  const systemPage = read("app/systems/[systemId]/page.tsx");
   const systemDashboardPaths = read(
     "app/systems/[systemId]/system-dashboard-paths.ts",
   );

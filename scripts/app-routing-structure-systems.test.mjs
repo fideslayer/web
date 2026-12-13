@@ -1,7 +1,12 @@
 import { test } from "vitest";
-import { assertFile, read, root } from "./app-routing-structure-helpers.mjs";
+import {
+  assertFile,
+  assertTopFile,
+  read,
+  root,
+} from "./app-routing-structure-helpers.mjs";
 import assert from "node:assert/strict";
-import { readFileSync, statSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 test("systems are managed as first-class cards with child environments", () => {
@@ -166,11 +171,6 @@ test("all manual System creation starts on the dedicated Systems new page", () =
     join(root, "scripts/route-screenshot-manifest.mjs"),
     "utf8",
   );
-  const assertTopFile = (path) =>
-    assert.doesNotThrow(
-      () => statSync(join(root, path)),
-      `${path} should exist`,
-    );
   const surface = `${paths}\n${layout}\n${onboarding}\n${dashboard}\n${page}`;
 
   assert.match(
