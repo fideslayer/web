@@ -48,12 +48,15 @@ test("system member management uses the global Auth0 session", async () => {
   );
 });
 
-test("app shell uses provider-hosted passwordless email login", async () => {
+test("app shell uses in-app passwordless email login", async () => {
   const app = await source("src/auth/AuthenticatedRoot.tsx");
   const authenticatedApp = await source("src/auth/AuthenticatedRoute.tsx");
   const authRedirect = await source("src/auth/auth-redirect.ts");
   const authScreen = await source("src/auth/AuthScreen.tsx");
-  const universalSignIn = await source("src/auth/UniversalEmailSignIn.tsx");
+  // The lazy sign-in view opens the in-app code entry; email-code.ts makes the Auth0 calls.
+  const universalSignIn = await source("src/auth/UniversalEmailSignInView.tsx");
+  const emailCode = await source("src/auth/email-code.ts");
+  const codeEntry = await source("src/auth/EmailCodeEntryOnDemand.ts");
 
   assert.doesNotMatch(app, /skipRedirectCallback/);
   assert.match(app, /onRedirectCallback = restoreAuthRedirectPath/);
@@ -63,9 +66,10 @@ test("app shell uses provider-hosted passwordless email login", async () => {
   assert.match(authenticatedApp, /isAuthenticated/);
   assert.match(authenticatedApp, /setAccessTokenProvider/);
   assert.match(authenticatedApp, /loginWithRedirect/);
-  assert.match(universalSignIn, /connection:\s*["']email["']/);
-  assert.match(universalSignIn, /login_hint:\s*email\.trim\(\)/);
-  assert.match(universalSignIn, /redirect_uri:\s*auth0RedirectUri/);
+  assert.match(universalSignIn, /LazyEmailCodeEntry/);
+  assert.match(codeEntry, /import\(["']\.\/EmailCodeEntry["']\)/);
+  assert.match(emailCode, /connection:\s*["']email["']/);
+  assert.match(emailCode, /redirect_uri:\s*auth0RedirectUri/);
   assert.doesNotMatch(authenticatedApp, /auth0-js/);
   assert.doesNotMatch(authenticatedApp, /PasswordlessSignIn/);
   assert.match(authScreen, /useTranslation/);

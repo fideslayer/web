@@ -1,0 +1,20 @@
+.ue-status {
+  min-height: 1.5rem;
+}
+.ue-danger {
+  color: var(--fl-color-status-danger-text);
+}
+.ue-spin {
+  animation: ue-spin var(--fl-motion-duration-slower)
+    var(--fl-motion-easing-linear) infinite;
+}
+@keyframes ue-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ue-spin {
+    animation: none;
+  }
+}

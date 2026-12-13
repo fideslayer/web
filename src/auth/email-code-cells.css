@@ -1,0 +1,29 @@
+.email-code-cells {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fl-layout-space-2);
+}
+.email-code-cell {
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  box-sizing: border-box;
+  color: var(--fl-color-ink);
+  font-family: inherit;
+  font-size: var(--fl-typography-font-size-heading-lg);
+  font-weight: var(--fl-typography-font-weight-medium);
+  height: 4rem;
+  padding: 0;
+  text-align: center;
+  width: 3.5rem;
+}
+.email-code-cell:focus-visible {
+  outline: var(--fl-stroke-width-focus) solid var(--fl-color-focus-ring);
+  outline-offset: var(--fl-layout-space-0-5);
+}
+.email-code-cell:disabled {
+  color: var(--fl-color-muted);
+}
+.email-code-cell-error {
+  color: var(--fl-color-status-danger-border-strong);
+}

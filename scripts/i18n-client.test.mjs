@@ -126,8 +126,18 @@ ${languageToggleStory}`;
   );
   assert.match(
     translations,
-    /en:\s*{[\s\S]*\.\.\.ENGLISH_TRANSLATIONS,[\s\S]*es:\s*{[\s\S]*hi:\s*{[\s\S]*he:\s*{/m,
-    "translation bundles should include English, Spanish, Hebrew, and Hindi dictionaries",
+    /en:\s*{[\s\S]*\.\.\.ENGLISH_TRANSLATIONS,/m,
+    "the entry bundle should include the English dictionary",
+  );
+  assert.match(
+    read("i18n/translation.locales.ts"),
+    /TRANSLATIONS_LOCALES = {\s*es: [\s\S]*hi: [\s\S]*he: /,
+    "non-English dictionaries should live in the on-demand locale bundle",
+  );
+  assert.match(
+    i18n,
+    /import\("\.\/translation\.locales"\)/,
+    "non-English dictionaries should load on demand",
   );
   assert.match(
     localStorageKeys,
