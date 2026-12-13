@@ -27,10 +27,13 @@ if [ "${PINNED_BROWSER:-}" = 1 ]; then
   exec 9>node_modules/.pinned-install.lock
   flock 9
   stamp="node_modules/.pinned-install-$(cat pnpm-lock.yaml design-system/pnpm-lock.yaml | cksum | cut -d' ' -f1)"
-  # The packages live in the shared vstores, so a pruned /pnpm or a missing vstore makes the stamp stale: install again.
-  if [ ! -f "$stamp" ] || [ ! -d "/pnpm/vstore-$PINNED_KEY" ] || [ ! -d "/pnpm/vstore-$PINNED_KEY-design-system" ]; then
-    pnpm install --frozen-lockfile --ignore-scripts --store-dir /pnpm/store --config.virtual-store-dir="/pnpm/vstore-$PINNED_KEY"
-    (cd design-system && pnpm install --frozen-lockfile --ignore-scripts --store-dir /pnpm/store --config.virtual-store-dir="/pnpm/vstore-$PINNED_KEY-design-system")
+  # The virtual store stays under node_modules: Storybook resolves root devDependencies by walking up from its own files.
+  # A missing .pnpm makes the stamp stale: install again.
+  if [ ! -f "$stamp" ] || [ ! -d node_modules/.pnpm ] || [ ! -d design-system/node_modules/.pnpm ]; then
+    # A node_modules from an earlier layout keeps its old virtual-store path in .modules.yaml, so clear it first.
+    find node_modules design-system/node_modules -mindepth 1 -maxdepth 1 ! -name .pinned-install.lock -exec rm -rf {} +
+    pnpm install --frozen-lockfile --ignore-scripts --store-dir /pnpm/store
+    (cd design-system && pnpm install --frozen-lockfile --ignore-scripts --store-dir /pnpm/store)
     rm -f node_modules/.pinned-install-[0-9]*
     touch "$stamp"
   fi
@@ -50,9 +53,8 @@ fi
 root=$(cd "$(dirname "$0")/.." && pwd)
 base="${XDG_CACHE_HOME:-$HOME/.cache}/fideslayer-web"
 cache="$base/pinned-$(printf '%s' "$root" | cksum | cut -d' ' -f1)"
-# One pnpm dir for every checkout and worktree, mounted once at /pnpm: the content-addressed store and each root's
-# virtual store (.pnpm) share a mount, so a new worktree hardlinks packages from the store, not downloads or copies them.
-# node_modules per root then holds only symlinks into that root's virtual store.
+# One content-addressed pnpm store for every checkout and worktree, mounted at /pnpm: a new worktree hardlinks
+# packages from it, not downloads them. Each root's virtual store stays under its own node_modules.
 store="$base/pnpm"
 mkdir -p "$cache/node_modules" "$cache/design-system-node_modules" "$store"
 # Create the mount points as this user. Docker would otherwise create them as root on Linux.
@@ -75,7 +77,7 @@ gitcommon=$(git -C "$root" rev-parse --path-format=absolute --git-common-dir)
 # Container node_modules shadow the host copies, so host Mac or Linux binaries never run in the container.
 exec docker run --rm --init --ipc=host --platform linux/amd64 \
   --user "$(id -u):$(id -g)" \
-  -e PINNED_BROWSER=1 -e PINNED_ROOT="$root" -e PINNED_KEY="${cache##*-}" \
+  -e PINNED_BROWSER=1 -e PINNED_ROOT="$root" \
   -e SCREENSHOT_ROUTE_OUTPUTS -e SCREENSHOT_STORY_IMPORT_PATHS -e SCREENSHOT_STORYBOOK_NARROW \
   -e ROUTE_SCREENSHOTS_TIMEOUT_SECONDS \
   -e VITE_AUTH0_DOMAIN=storybook.example.test \
