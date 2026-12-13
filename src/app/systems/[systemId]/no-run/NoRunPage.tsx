@@ -73,10 +73,12 @@ export function NoRunPage() {
           onClick={() => void copyAgentPrompt()}
           type="button"
         >
-          <h2 className="no-run-card-title">
+          <span className="no-run-card-title">
             {t("ui.runVerdict.noRunCopyTitle")}
-          </h2>
-          <p className="no-run-card-body">{t("ui.runVerdict.noRunCopyBody")}</p>
+          </span>
+          <span className="no-run-card-body">
+            {t("ui.runVerdict.noRunCopyBody")}
+          </span>
         </button>
         <Link className="no-run-card" href={flowsPath}>
           <h2 className="no-run-card-title">
