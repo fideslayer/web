@@ -11,6 +11,9 @@ export const AUTH_CALLBACK_TRANSLATIONS = {
     "app.auth.checkingSession.progress": "Sign-in progress",
     "app.auth.checkingSession.session": "Session",
     "app.auth.checkingSession.signIn": "Sign in",
+    "app.auth.error.body":
+      "We could not verify your sign-in. Sign out, then try again.",
+    "app.auth.error.section": "Error",
     "app.brand.name": "FidesLayer",
     "app.auth.magicLink.openInbox": "Open your inbox",
     "app.auth.magicLink.send": "Email me a sign-in link",

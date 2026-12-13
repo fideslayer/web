@@ -12,6 +12,9 @@ export const AUTH_CALLBACK_TRANSLATIONS_LOCALES = {
     "app.auth.checkingSession.progress": "Progreso de inicio de sesión",
     "app.auth.checkingSession.session": "Sesión",
     "app.auth.checkingSession.signIn": "Iniciar sesión",
+    "app.auth.error.body":
+      "No pudimos verificar tu inicio de sesión. Cierra la sesión y vuelve a intentarlo.",
+    "app.auth.error.section": "Error",
     "app.brand.name": "FidesLayer",
     "app.auth.magicLink.openInbox": "Abre tu bandeja de entrada",
     "app.auth.magicLink.send": "Enviarme un enlace de inicio de sesión",
@@ -30,6 +33,9 @@ export const AUTH_CALLBACK_TRANSLATIONS_LOCALES = {
     "app.auth.checkingSession.progress": "התקדמות הכניסה",
     "app.auth.checkingSession.session": "הפעלה",
     "app.auth.checkingSession.signIn": "כניסה",
+    "app.auth.error.body":
+      "לא הצלחנו לאמת את הכניסה שלך. יש להתנתק ולנסות שוב.",
+    "app.auth.error.section": "שגיאה",
     "app.brand.name": "FidesLayer",
     "app.auth.magicLink.openInbox": "פתיחת תיבת הדואר",
     "app.auth.magicLink.send": "שליחת קישור כניסה באימייל",
@@ -49,6 +55,9 @@ export const AUTH_CALLBACK_TRANSLATIONS_LOCALES = {
     "app.auth.checkingSession.progress": "साइन-इन प्रगति",
     "app.auth.checkingSession.session": "सत्र",
     "app.auth.checkingSession.signIn": "साइन इन",
+    "app.auth.error.body":
+      "हम आपके साइन-इन की पुष्टि नहीं कर सके। साइन आउट करें, फिर से प्रयास करें।",
+    "app.auth.error.section": "त्रुटि",
     "app.brand.name": "FidesLayer",
     "app.auth.magicLink.openInbox": "अपना इनबॉक्स खोलें",
     "app.auth.magicLink.send": "मुझे साइन-इन लिंक ईमेल करें",
