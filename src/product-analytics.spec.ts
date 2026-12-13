@@ -105,6 +105,20 @@ describe("product analytics", () => {
     });
   });
 
+  it("drops a pending identify when the user signs out before init", async () => {
+    const analytics = await loadAnalytics();
+
+    analytics.identifyProductAnalyticsUser("auth0|early", "ada@example.com");
+    analytics.resetProductAnalytics();
+    analytics.initializeProductAnalytics({
+      apiKey: "phc_test",
+      apiHost: undefined,
+      ...production,
+    });
+
+    expect(posthog.identify).not.toHaveBeenCalled();
+  });
+
   it("initializes PostHog only once", async () => {
     const analytics = await loadAnalytics();
     const config = { apiKey: "phc_test", apiHost: undefined, ...production };

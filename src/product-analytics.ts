@@ -106,5 +106,6 @@ export function resumeProductAnalyticsRecording(): void {
 }
 
 export function resetProductAnalytics(): void {
+  pendingIdentity = undefined;
   if (started) posthog.reset();
 }
