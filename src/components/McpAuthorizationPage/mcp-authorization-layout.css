@@ -52,6 +52,10 @@
   gap: var(--fl-layout-space-2);
 }
 
+.mcp-authorization-link {
+  align-self: flex-start;
+}
+
 .mcp-authorization-link:disabled {
   cursor: not-allowed;
   opacity: 0.6;
