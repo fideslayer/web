@@ -1,0 +1,57 @@
+.agent-prompt {
+  display: inline-flex;
+  position: relative;
+}
+.agent-prompt-button {
+  align-items: center;
+  background: none;
+  border: 0;
+  color: var(--fl-color-ink);
+  cursor: pointer;
+  display: inline-flex;
+  font-family: inherit;
+  font-size: var(--fl-typography-font-size-body-sm);
+  font-weight: var(--fl-typography-font-weight-medium);
+  gap: var(--fl-layout-space-2);
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  padding: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.agent-prompt-copied {
+  color: var(--fl-color-go);
+}
+.agent-prompt-failed {
+  /* shortcut: needs color.nogo token from design-system PR, swap after pin bump */
+  color: var(--fl-color-status-danger-border-strong);
+}
+:root[data-theme="dark"] .agent-prompt-failed {
+  color: var(--fl-color-status-danger-text);
+}
+.agent-prompt-button:focus-visible {
+  outline: var(--fl-stroke-width-focus) solid var(--fl-color-focus-ring);
+  outline-offset: var(--fl-stroke-width-focus);
+}
+/* Mask from public/, so the icon follows the label color. */
+.agent-prompt-icon {
+  -webkit-mask: url("/enforcement-off/icon-copy.svg") center / contain no-repeat;
+  mask: url("/enforcement-off/icon-copy.svg") center / contain no-repeat;
+  background-color: currentColor;
+  flex: none;
+  height: var(--fl-component-control-icon-md);
+  width: var(--fl-component-control-icon-md);
+}
+.agent-prompt-preview {
+  display: none;
+  inset-inline-end: 0;
+  position: absolute;
+  top: calc(100% + var(--fl-layout-space-12));
+  /* shortcut: no 427px (grid column 3) token in design-system, use it when one exists */
+  width: min(26.6875rem, 90vw);
+  z-index: 1;
+}
+.agent-prompt:hover .agent-prompt-preview,
+.agent-prompt:focus-within .agent-prompt-preview {
+  display: block;
+}
