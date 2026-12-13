@@ -30,12 +30,11 @@ test("keeps the sign-in options after the email field loses focus", async () => 
           codeBusy={false}
           codeError={null}
           copy={EMAIL_SIGN_IN_COPY.en}
+          differentEmail={false}
           email=""
           formRef={{ current: null }}
           onEmailChange={() => undefined}
-          onSendCode={(event) => {
-            event.preventDefault();
-          }}
+          onSendCode={() => undefined}
           onSendLink={() => undefined}
           phase="idle"
         />
