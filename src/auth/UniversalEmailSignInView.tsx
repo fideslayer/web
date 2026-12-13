@@ -9,6 +9,12 @@ import { LinkSentScreen } from "../components/UniversalEmailSignInPage/LinkSentC
 import { useTranslation } from "../i18n";
 import { LazyEmailCodeEntry } from "./EmailCodeEntryOnDemand";
 import { EMAIL_SIGN_IN_COPY } from "./email-sign-in-copy";
+import {
+  auth0AuthorizationScope,
+  auth0Config,
+  auth0RedirectUri,
+  isDefaultAuth0Domain,
+} from "./authConfig";
 import { sendMagicLink } from "./magic-link";
 import { SwissAuthLayout } from "./SwissAuthLayout";
 
@@ -62,6 +68,19 @@ export default function UniversalEmailSignInView({
     setCodeBusy(true);
     setCodeError(null);
     try {
+      if (auth0Config && isDefaultAuth0Domain(auth0Config.domain)) {
+        await loginWithRedirect({
+          appState: { returnTo },
+          authorizationParams: {
+            audience: auth0Config.audience,
+            connection: "email",
+            login_hint: address,
+            redirect_uri: auth0RedirectUri,
+            scope: auth0AuthorizationScope,
+          },
+        });
+        return;
+      }
       const { sendEmailCode } = await import("./email-code");
       await sendEmailCode(address);
       setCodeEmail(address);

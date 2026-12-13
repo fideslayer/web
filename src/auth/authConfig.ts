@@ -27,6 +27,11 @@ export const auth0Config: Auth0RuntimeConfig | null =
       }
     : null;
 
+// Embedded OTP needs a custom domain and cross_origin_auth (infra#418); *.auth0.com refuses it.
+export function isDefaultAuth0Domain(domain: string) {
+  return domain.endsWith(".auth0.com");
+}
+
 export function missingAuth0ConfigKeys() {
   return missingClientEnvKeys().filter((key) => key.startsWith("VITE_AUTH0_"));
 }
