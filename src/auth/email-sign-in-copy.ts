@@ -21,6 +21,7 @@ export type EmailSignInCopy = {
   openInbox: string;
   otherInboxes: string;
   differentEmail: string;
+  emailPlaceholder: string;
 };
 
 export const EMAIL_SIGN_IN_COPY: Record<Locale, EmailSignInCopy> = {
@@ -44,6 +45,7 @@ export const EMAIL_SIGN_IN_COPY: Record<Locale, EmailSignInCopy> = {
     openInbox: "Open inbox",
     otherInboxes: "Other inboxes",
     differentEmail: "Use a different email",
+    emailPlaceholder: "name@company.com",
   },
   es: {
     section: "Iniciar sesión",
@@ -67,6 +69,7 @@ export const EMAIL_SIGN_IN_COPY: Record<Locale, EmailSignInCopy> = {
     openInbox: "Abrir bandeja",
     otherInboxes: "Otras bandejas",
     differentEmail: "Usar otro correo",
+    emailPlaceholder: "name@company.com",
   },
   he: {
     section: "כניסה",
@@ -88,6 +91,7 @@ export const EMAIL_SIGN_IN_COPY: Record<Locale, EmailSignInCopy> = {
     openInbox: "פתיחת תיבת הדואר",
     otherInboxes: "תיבות דואר אחרות",
     differentEmail: "שימוש בכתובת אחרת",
+    emailPlaceholder: "name@company.com",
   },
   hi: {
     section: "साइन इन",
@@ -110,6 +114,7 @@ export const EMAIL_SIGN_IN_COPY: Record<Locale, EmailSignInCopy> = {
     openInbox: "इनबॉक्स खोलें",
     otherInboxes: "अन्य इनबॉक्स",
     differentEmail: "किसी और ईमेल का उपयोग करें",
+    emailPlaceholder: "name@company.com",
   },
 };
 

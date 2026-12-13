@@ -18,6 +18,7 @@ export function UniversalEmailSignIn({
   initialEmail = "",
   initialPhase = "idle",
   initialLinkSent = false,
+  initialDifferentEmail = false,
 }: {
   loginWithRedirect: LoginWithRedirect;
   returnTo?: string;
@@ -25,6 +26,7 @@ export function UniversalEmailSignIn({
   initialEmail?: string;
   initialPhase?: EmailEntryPhase;
   initialLinkSent?: boolean;
+  initialDifferentEmail?: boolean;
 }) {
   const { t } = useTranslation();
   return (
@@ -55,6 +57,7 @@ export function UniversalEmailSignIn({
         initialEmail={initialEmail}
         initialPhase={initialPhase}
         initialLinkSent={initialLinkSent}
+        initialDifferentEmail={initialDifferentEmail}
       />
     </Suspense>
   );

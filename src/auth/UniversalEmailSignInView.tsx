@@ -1,14 +1,13 @@
 import type { FormEvent } from "react";
-import { useRef, useState } from "react";
+import { Suspense, useRef, useState } from "react";
 import type { RedirectLoginOptions } from "@auth0/auth0-react";
 import { Masthead } from "../components/Masthead";
 import { SectionHeader } from "../components/SectionHeader";
 import { EmailEntryContent } from "../components/UniversalEmailSignInPage/EmailEntryContent";
 import type { EmailEntryPhase } from "../components/UniversalEmailSignInPage/EmailEntryContent";
 import { LinkSentContent } from "../components/UniversalEmailSignInPage/LinkSentContent";
-import "../components/UniversalEmailSignInPage/universal-email-step.css";
 import { useTranslation } from "../i18n";
-import { startEmailCodeLogin } from "./email-code-login";
+import { LazyEmailCodeEntry } from "./EmailCodeEntryOnDemand";
 import { EMAIL_SIGN_IN_COPY } from "./email-sign-in-copy";
 import { sendMagicLink } from "./magic-link";
 import { SwissAuthLayout } from "./SwissAuthLayout";
@@ -22,12 +21,14 @@ export default function UniversalEmailSignInView({
   initialEmail,
   initialPhase,
   initialLinkSent,
+  initialDifferentEmail,
 }: {
   loginWithRedirect: LoginWithRedirect;
   returnTo: string;
   initialEmail: string;
   initialPhase: EmailEntryPhase;
   initialLinkSent: boolean;
+  initialDifferentEmail: boolean;
 }) {
   const { t, locale } = useTranslation();
   const copy = EMAIL_SIGN_IN_COPY[locale];
@@ -37,12 +38,16 @@ export default function UniversalEmailSignInView({
   );
   const [codeBusy, setCodeBusy] = useState(false);
   const [codeError, setCodeError] = useState<string | null>(null);
+  // Set after the code is sent: the page then shows the in-app code entry (Figma D5).
+  const [codeEmail, setCodeEmail] = useState<string | null>(null);
+  // "Use a different email" from the code entry: an empty, focused field (Figma D5 214:3134).
+  const [differentEmail, setDifferentEmail] = useState(initialDifferentEmail);
   const formRef = useRef<HTMLFormElement>(null);
   const address = email.trim();
 
-  // sendMagicLink navigates through loginWithRedirect; "sent" is the state after it resolves.
-  const handleSendLink = async () => {
-    if (!formRef.current?.reportValidity()) return;
+  // Email me a link is the primary action (Figma D3), so Enter sends the link.
+  const handleSendLink = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
     setPhase("sending");
     try {
       await sendMagicLink(address, returnTo, loginWithRedirect);
@@ -52,17 +57,37 @@ export default function UniversalEmailSignInView({
     }
   };
 
-  const handleSendCode = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  const handleSendCode = async () => {
+    if (!formRef.current?.reportValidity()) return;
     setCodeBusy(true);
     setCodeError(null);
     try {
-      await startEmailCodeLogin(loginWithRedirect, returnTo, address);
+      const { sendEmailCode } = await import("./email-code");
+      await sendEmailCode(address);
+      setCodeEmail(address);
     } catch {
       setCodeError(copy.codeError);
+    } finally {
       setCodeBusy(false);
     }
   };
+
+  if (codeEmail) {
+    return (
+      <Suspense fallback={null}>
+        <LazyEmailCodeEntry
+          email={codeEmail}
+          loginWithRedirect={loginWithRedirect}
+          onUseDifferentEmail={() => {
+            setCodeEmail(null);
+            setEmail("");
+            setDifferentEmail(true);
+          }}
+          returnTo={returnTo}
+        />
+      </Suspense>
+    );
+  }
 
   const masthead = (
     <Masthead
@@ -77,12 +102,7 @@ export default function UniversalEmailSignInView({
         labelledBy="universal-email-sent-title"
         masthead={masthead}
         sectionHeader={
-          <div className="ue-step">
-            <span className="swiss-auth-label">2 / 2</span>
-            <div className="ue-step-rule">
-              <SectionHeader label={copy.checkInboxStep} />
-            </div>
-          </div>
+          <SectionHeader label={copy.checkInboxStep} number="2 / 2" />
         }
       >
         <LinkSentContent
@@ -100,28 +120,22 @@ export default function UniversalEmailSignInView({
     <SwissAuthLayout
       labelledBy="universal-email-title"
       masthead={masthead}
-      sectionHeader={
-        <div className="ue-step">
-          <span className="swiss-auth-label">1 / 2</span>
-          <div className="ue-step-rule">
-            <SectionHeader label={copy.section} />
-          </div>
-        </div>
-      }
+      sectionHeader={<SectionHeader label={copy.section} number="1 / 2" />}
     >
       <EmailEntryContent
         address={address}
         codeBusy={codeBusy}
         codeError={codeError}
         copy={copy}
+        differentEmail={differentEmail}
         email={email}
         formRef={formRef}
         onEmailChange={setEmail}
-        onSendCode={(event) => {
-          void handleSendCode(event);
+        onSendCode={() => {
+          void handleSendCode();
         }}
-        onSendLink={() => {
-          void handleSendLink();
+        onSendLink={(event) => {
+          void handleSendLink(event);
         }}
         phase={phase}
       />

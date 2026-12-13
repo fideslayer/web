@@ -14,6 +14,7 @@ export function EmailEntryContent({
   codeBusy,
   codeError,
   copy,
+  differentEmail,
   email,
   formRef,
   onEmailChange,
@@ -25,11 +26,12 @@ export function EmailEntryContent({
   codeBusy: boolean;
   codeError: string | null;
   copy: EmailSignInCopy;
+  differentEmail: boolean;
   email: string;
   formRef: RefObject<HTMLFormElement>;
   onEmailChange: (value: string) => void;
-  onSendCode: (event: FormEvent<HTMLFormElement>) => void;
-  onSendLink: () => void;
+  onSendCode: () => void;
+  onSendLink: (event: FormEvent<HTMLFormElement>) => void;
   phase: EmailEntryPhase;
 }) {
   const { t } = useTranslation();
@@ -51,13 +53,17 @@ export function EmailEntryContent({
           {t("app.auth.signIn.title")}
         </h1>
         <p className="swiss-auth-body-text">
-          {sending ? copy.sendingDetail : copy.detail}
+          {sending
+            ? copy.sendingDetail
+            : differentEmail
+              ? t("app.auth.passwordless.emailHint")
+              : copy.detail}
         </p>
       </div>
       <form
         ref={formRef}
         className="swiss-auth-column ue-form"
-        onSubmit={onSendCode}
+        onSubmit={onSendLink}
       >
         <div className="ue-field">
           <label className="swiss-auth-label" htmlFor="universal-email">
@@ -70,6 +76,9 @@ export function EmailEntryContent({
             required
             type="email"
             autoComplete="email"
+            // Back from the code entry: the field takes focus so the options show at once.
+            autoFocus={differentEmail}
+            placeholder={differentEmail ? copy.emailPlaceholder : undefined}
             value={email}
             aria-invalid={failed}
             aria-describedby="universal-email-hint"
@@ -90,17 +99,17 @@ export function EmailEntryContent({
         >
           <button
             className="ue-button ue-button-ink"
-            type="button"
+            type="submit"
             disabled={sending || codeBusy}
-            onClick={onSendLink}
           >
             {sending ? copy.sendingButton : failed ? copy.sendAgain : copy.send}
             <ArrowIcon />
           </button>
           <button
             className="ue-text-link"
-            type="submit"
+            type="button"
             disabled={sending || codeBusy}
+            onClick={onSendCode}
           >
             {copy.code}
           </button>
