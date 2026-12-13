@@ -10,8 +10,10 @@ import {
 import type { ReactNode } from "react";
 import { LOCAL_STORAGE_KEYS } from "../localStorageKeys";
 import { TRANSLATIONS, type Locale, type TranslationKey } from "./translation";
+import { LOADED_TRANSLATIONS, registerTranslations } from "./registry";
 
 export type { Locale, TranslationKey } from "./translation";
+export { registerTranslations } from "./registry";
 
 type TranslationVariables = Record<string, string>;
 
@@ -39,6 +41,21 @@ export function I18nProvider({
   const [locale, setLocaleState] = useState<Locale>(
     () => initialLocale ?? readLocale(),
   );
+  // Renders nothing until the first locale's dictionary is loaded, so no English flashes.
+  const [ready, setReady] = useState(
+    () => LOADED_TRANSLATIONS[locale] !== undefined,
+  );
+
+  useEffect(() => {
+    if (ready) return;
+    let active = true;
+    void loadTranslations(locale).then(() => {
+      if (active) setReady(true);
+    });
+    return () => {
+      active = false;
+    };
+  }, [locale, ready]);
 
   useEffect(() => {
     persistLocale(locale);
@@ -49,12 +66,15 @@ export function I18nProvider({
   }, [locale]);
 
   const setLocale = useCallback((nextLocale: Locale) => {
-    setLocaleState(nextLocale);
+    void loadTranslations(nextLocale).then(() => {
+      setLocaleState(nextLocale);
+    });
   }, []);
 
   const t = useCallback(
     (key: TranslationKey, variables: TranslationVariables = {}) => {
-      return formatTranslation(TRANSLATIONS[locale][key], variables);
+      const dictionary = LOADED_TRANSLATIONS[locale] ?? TRANSLATIONS.en;
+      return formatTranslation(dictionary[key], variables);
     },
     [locale],
   );
@@ -64,6 +84,7 @@ export function I18nProvider({
     [locale, setLocale, t],
   );
 
+  if (!ready) return null;
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }
 
@@ -74,8 +95,16 @@ export function useTranslation() {
   return value;
 }
 
+// Non-English catalogs load in their own chunk. English stays in the entry bundle.
+async function loadTranslations(locale: Locale): Promise<void> {
+  if (LOADED_TRANSLATIONS[locale]) return;
+  return import("./translation.locales").then(({ TRANSLATIONS_LOCALES }) => {
+    registerTranslations(TRANSLATIONS_LOCALES);
+  });
+}
+
 function formatTranslation(template: string, variables: TranslationVariables) {
-  return template.replace(
+  return template.replaceAll(
     /\{([a-zA-Z0-9_]+)\}/g,
     (match, name: string) => variables[name] ?? match,
   );
@@ -84,10 +113,10 @@ function formatTranslation(template: string, variables: TranslationVariables) {
 function readLocale(): Locale {
   if (!isBrowser()) return "en";
 
-  const stored = window.localStorage.getItem(LOCAL_STORAGE_KEYS.language);
+  const stored = globalThis.localStorage.getItem(LOCAL_STORAGE_KEYS.language);
   if (isLocale(stored)) return stored;
 
-  const preferred = window.navigator.language.toLowerCase();
+  const preferred = globalThis.navigator.language.toLowerCase();
   if (preferred.startsWith("he")) return "he";
   if (preferred.startsWith("hi")) return "hi";
   return preferred.startsWith("es") ? "es" : "en";
@@ -95,12 +124,12 @@ function readLocale(): Locale {
 
 function persistLocale(locale: Locale) {
   if (!isBrowser()) return;
-  window.localStorage.setItem(LOCAL_STORAGE_KEYS.language, locale);
+  globalThis.localStorage.setItem(LOCAL_STORAGE_KEYS.language, locale);
 }
 
 function isBrowser() {
   return (
-    typeof window !== "undefined" && typeof window.localStorage !== "undefined"
+    globalThis.window !== undefined && globalThis.localStorage !== undefined
   );
 }
 
