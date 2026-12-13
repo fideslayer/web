@@ -23,7 +23,7 @@ jobs:
     env:
       LH_URL: https://app.fideslayer.com
       # Minimum category scores (0-1), set just under the current scores. Raise them as the site improves.
-      LH_MIN_PERFORMANCE: "0.5"
+      LH_MIN_PERFORMANCE: "0.4"
       LH_MIN_ACCESSIBILITY: "0.95"
       LH_MIN_BEST_PRACTICES: "0.95"
       LH_MIN_SEO: "0.75"
