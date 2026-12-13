@@ -1,4 +1,5 @@
 import { APP_PATHS } from "../../../paths";
+import { runSetupPathForSystem } from "../../../runs/new/run-setup-system-path";
 import { workspaceIdSystemPath } from "../../../workspace-id-system-path";
 
 const systemRunHistoryPathPattern =
@@ -47,7 +48,7 @@ export function systemNewRunPath(
     ? workspaceIdSystemPath(workspaceId, systemId, "runs/new")
     : workspaceName
       ? `${APP_PATHS.workspaceSystemRuns(workspaceName, systemId)}/new`
-      : `${APP_PATHS.systemRuns(systemId)}/new`;
+      : runSetupPathForSystem(undefined, systemId);
 }
 
 export function systemRunHistoryPath(

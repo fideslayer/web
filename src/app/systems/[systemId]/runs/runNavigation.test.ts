@@ -24,6 +24,12 @@ describe("System Run navigation", () => {
     );
   });
 
+  it("links Configure run to the real run setup route without a workspace", () => {
+    expect(systemNewRunPath(undefined, "system-1")).toBe(
+      "/runs/new?system=system-1",
+    );
+  });
+
   it("preserves the workspace when returning to System Runs", () => {
     expect(systemRunsPath("acme & co", "payments/api")).toBe(
       "/workspace/acme%20%26%20co/systems/payments%2Fapi/runs",
