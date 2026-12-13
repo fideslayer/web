@@ -37,12 +37,12 @@ test("pinned browser container shares one pnpm store across checkouts", async ()
   assert.doesNotMatch(script, /\$cache\/pnpm-store/);
   assert.match(
     script,
-    /--store-dir \/pnpm\/store --config\.virtual-store-dir="\/pnpm\/vstore-\$PINNED_KEY"/,
+    /-v "\$store\/\$key\/node_modules:\$root\/node_modules"/,
   );
-  assert.match(script, /-e PINNED_KEY=/);
-  assert.match(script, /\[ ! -d "\/pnpm\/vstore-\$PINNED_KEY" \]/);
+  // The virtual store must sit inside the root's node_modules, or Storybook cannot resolve its framework.
   assert.match(
     script,
-    /\[ ! -d "\/pnpm\/vstore-\$PINNED_KEY-design-system" \]/,
+    /--store-dir \/pnpm\/store --config\.virtual-store-dir="\/pnpm\/\$PINNED_KEY\/node_modules\/\.pnpm"/,
   );
+  assert.match(script, /-e PINNED_KEY="\$key"/);
 });
