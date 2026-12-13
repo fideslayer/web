@@ -6,7 +6,7 @@
   gap: var(--fl-layout-space-6);
   min-height: 100%;
   padding: var(--fl-layout-space-8) var(--fl-layout-space-16);
-  background: var(--fl-color-surface-default, Canvas);
+  background: var(--fl-color-bg-default, Canvas);
   color: var(--fl-color-text-default, CanvasText);
 }
 
@@ -57,7 +57,7 @@
 }
 
 .run-verdict-word-running {
-  color: var(--fl-color-status-running-text);
+  color: var(--fl-color-status-initializing-text);
 }
 
 .run-verdict-subtitle {
