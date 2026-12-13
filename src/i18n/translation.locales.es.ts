@@ -23,6 +23,9 @@ export const TRANSLATIONS_LOCALES_ES = {
   "app.auth.config.section": "Configuración",
   "app.auth.config.detail":
     "Configura {missing} antes de servir la interfaz protegida del producto.",
+  "app.auth.config.missingSettings": "Ajustes faltantes",
+  "app.auth.config.missingStatus": "Falta",
+  "app.auth.config.section": "Configuración",
   "app.auth.config.title": "Se requiere configuración de Auth0",
   "app.auth.error.title": "Falló la autenticación",
   "app.auth.signIn.action": "Continuar con Auth0",
