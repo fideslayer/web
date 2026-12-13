@@ -13,7 +13,6 @@ import { TRANSLATIONS, type Locale, type TranslationKey } from "./translation";
 import { LOADED_TRANSLATIONS, registerTranslations } from "./registry";
 
 export type { Locale, TranslationKey } from "./translation";
-export { registerTranslations } from "./registry";
 
 type TranslationVariables = Record<string, string>;
 
