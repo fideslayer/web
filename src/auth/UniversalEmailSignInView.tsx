@@ -5,7 +5,7 @@ import { Masthead } from "../components/Masthead";
 import { SectionHeader } from "../components/SectionHeader";
 import { EmailEntryContent } from "../components/UniversalEmailSignInPage/EmailEntryContent";
 import type { EmailEntryPhase } from "../components/UniversalEmailSignInPage/EmailEntryContent";
-import { LinkSentContent } from "../components/UniversalEmailSignInPage/LinkSentContent";
+import { LinkSentScreen } from "../components/UniversalEmailSignInPage/LinkSentContent";
 import { useTranslation } from "../i18n";
 import { LazyEmailCodeEntry } from "./EmailCodeEntryOnDemand";
 import { EMAIL_SIGN_IN_COPY } from "./email-sign-in-copy";
@@ -96,23 +96,24 @@ export default function UniversalEmailSignInView({
     />
   );
 
+  // The ue-section wrapper draws the step rule in ink, as in Figma D3.
+  const step = (label: string, number: string) => (
+    <div className="ue-section">
+      <SectionHeader label={label} number={number} />
+    </div>
+  );
+
   if (phase === "sent") {
     return (
-      <SwissAuthLayout
-        labelledBy="universal-email-sent-title"
+      <LinkSentScreen
+        copy={copy}
+        email={address}
         masthead={masthead}
-        sectionHeader={
-          <SectionHeader label={copy.checkInboxStep} number="2 / 2" />
-        }
-      >
-        <LinkSentContent
-          copy={copy}
-          email={address}
-          onUseDifferentEmail={() => {
-            setPhase("idle");
-          }}
-        />
-      </SwissAuthLayout>
+        onUseDifferentEmail={() => {
+          setPhase("idle");
+        }}
+        sectionHeader={step(copy.checkInboxStep, "2 / 2")}
+      />
     );
   }
 
@@ -120,7 +121,7 @@ export default function UniversalEmailSignInView({
     <SwissAuthLayout
       labelledBy="universal-email-title"
       masthead={masthead}
-      sectionHeader={<SectionHeader label={copy.section} number="1 / 2" />}
+      sectionHeader={step(copy.section, "1 / 2")}
     >
       <EmailEntryContent
         address={address}

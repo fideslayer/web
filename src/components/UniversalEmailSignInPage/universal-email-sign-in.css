@@ -47,6 +47,7 @@
 .ue-button {
   align-items: center;
   border: 0;
+  border-radius: 0;
   cursor: pointer;
   display: inline-flex;
   font: inherit;
@@ -86,4 +87,8 @@
   .ue-input {
     max-width: none;
   }
+}
+/* Figma D3 draws the step rule in ink, not the default rule gray. */
+.ue-section .rule-hairline {
+  background: var(--fl-color-ink);
 }
