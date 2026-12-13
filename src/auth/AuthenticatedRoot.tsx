@@ -1,8 +1,7 @@
 import { Auth0Provider, type AppState } from "@auth0/auth0-react";
 import type { ReactNode } from "react";
-import { useTranslation } from "../i18n";
 import { SecondaryCallbackRecovery } from "./SecondaryCallbackRecovery";
-import { AuthScreen } from "./AuthScreen";
+import { MissingAuth0ConfigScreen } from "./MissingAuth0ConfigScreen";
 import { restoreAuthRedirectPath } from "./auth-redirect";
 import { restoreMagicLinkTransaction } from "./magic-link";
 import {
@@ -24,7 +23,7 @@ export function AuthenticatedRoot({
   if (devAuthBypassEnabled) return <>{children}</>;
 
   if (!auth0Config || !authorizationParams) {
-    return <MissingAuth0Config />;
+    return <MissingAuth0ConfigScreen missing={missingAuth0ConfigKeys()} />;
   }
   // Before Auth0Provider mounts, so the SDK finds the transaction for a magic-link callback.
   restoreMagicLinkTransaction(auth0Config.clientId);
@@ -50,16 +49,5 @@ export function AuthenticatedRoot({
         {children}
       </SecondaryCallbackRecovery>
     </Auth0Provider>
-  );
-}
-
-function MissingAuth0Config() {
-  const { t } = useTranslation();
-  const missing = missingAuth0ConfigKeys().join(", ");
-  return (
-    <AuthScreen
-      title={t("app.auth.config.title")}
-      detail={t("app.auth.config.detail", { missing })}
-    />
   );
 }
