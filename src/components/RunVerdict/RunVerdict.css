@@ -17,11 +17,8 @@
   max-width: 54rem;
 }
 
+/* Not clamped: a one-sentence reason has no toggle, so clamping would hide it. */
 .run-verdict-reason-title {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
   margin: 0;
   font-size: 2.5rem;
   font-weight: 700;
