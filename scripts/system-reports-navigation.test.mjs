@@ -7,7 +7,10 @@ const root = new URL("..", import.meta.url).pathname;
 const source = (path) => readFileSync(join(root, "src", path), "utf8");
 
 test("a System page links to its scoped Reports page", () => {
-  const paths = source("app/paths.ts");
+  const paths = [
+    source("app/paths.ts"),
+    source("app/workspace-system-paths.ts"),
+  ].join("\n");
   const systemPage = source("app/systems/[systemId]/page.tsx");
   const systemReportReadinessCard = source(
     "app/systems/[systemId]/SystemReportReadinessCard.tsx",
