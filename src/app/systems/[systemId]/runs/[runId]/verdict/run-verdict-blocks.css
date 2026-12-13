@@ -1,34 +1,4 @@
-/* Progress, live log, bug video and action styles for the run verdict page. */
-.run-verdict-progress {
-  display: flex;
-  gap: var(--fl-layout-space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.run-verdict-step {
-  flex: 1;
-  padding-top: var(--fl-layout-space-2);
-  border-top: 0.25rem solid currentColor;
-  font-size: 0.8125rem;
-  text-transform: uppercase;
-  letter-spacing: 0.0488rem;
-}
-
-.run-verdict-step-complete {
-  color: var(--fl-color-status-success-text);
-}
-
-.run-verdict-step-active {
-  color: var(--fl-color-status-initializing-text);
-}
-
-.run-verdict-step-pending,
-.run-verdict-step-blocked {
-  color: var(--fl-color-text-muted, GrayText);
-}
-
+/* Live log, bug video and action styles for the run verdict page. */
 .run-verdict-log {
   margin: 0;
   padding: var(--fl-layout-space-4);
@@ -65,9 +35,5 @@
 @media (max-width: 45rem) {
   .run-verdict-page {
     padding: var(--fl-layout-space-4) var(--fl-layout-space-6);
-  }
-
-  .run-verdict-progress {
-    flex-direction: column;
   }
 }
