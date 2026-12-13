@@ -17,6 +17,9 @@ permissions:
   contents: read
   id-token: write
 
+# A running build finishes; GitHub keeps only the newest waiting run, so the
+# develop head still ships. Cancelling in progress starved the slow
+# self-hosted runner: each merge cancelled the build before it pushed.
 concurrency:
   group: staging-image
   cancel-in-progress: false
