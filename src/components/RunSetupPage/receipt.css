@@ -86,16 +86,3 @@
   line-height: var(--fl-typography-line-height-default);
   margin: calc(-1 * var(--fl-layout-space-1-5)) 0 0;
 }
-.run-phases {
-  background: var(--fl-color-bg-default);
-  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
-  border-radius: 0.75rem;
-  padding: var(--fl-layout-space-3);
-}
-.run-phases ol {
-  color: var(--fl-color-text-muted);
-  display: grid;
-  gap: var(--fl-layout-space-1-5);
-  margin: var(--fl-layout-space-2) 0 0;
-  padding-left: var(--fl-layout-space-5);
-}
