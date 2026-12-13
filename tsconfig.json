@@ -27,6 +27,7 @@
     "src",
     "vitest.config.ts",
     "vitest.browser.config.ts",
+    "vitest.i18n-failure.config.ts",
     ".next/types/**/*.ts"
   ],
   "exclude": ["node_modules"]
