@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatActorName } from "./actorName";
+import { formatActorName } from "./formatActorName";
 
 describe("formatActorName", () => {
   it("shows only the person name when a person acted", () => {
