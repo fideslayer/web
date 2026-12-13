@@ -16,7 +16,6 @@ export const WORKSPACE_REPORT_TRANSLATIONS = {
     "ui.workspaceReports.create": "Create report",
     "ui.workspaceReports.edit": "Edit report",
     "ui.workspaceReports.loading": "Loading report…",
-
     "ui.workspaceReports.noDescription": "No description",
     "ui.workspaceReports.delete": "Delete",
     "ui.workspaceReports.createVersion": "Create version",
@@ -46,7 +45,6 @@ export const WORKSPACE_REPORT_TRANSLATIONS = {
     "ui.workspaceReports.create": "रिपोर्ट बनाएं",
     "ui.workspaceReports.edit": "रिपोर्ट संपादित करें",
     "ui.workspaceReports.loading": "रिपोर्ट लोड हो रही है...",
-
     "ui.workspaceReports.noDescription": "कोई विवरण नहीं",
     "ui.workspaceReports.delete": "मिटाना",
     "ui.workspaceReports.createVersion": "संस्करण बनाएँ",

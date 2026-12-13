@@ -18,8 +18,6 @@ export const WORKSPACE_REPORT_FEEDBACK_TRANSLATIONS = {
     "ui.workspaceReports.retry": "Try again",
     "ui.workspaceReports.search": "Search reports",
     "ui.workspaceReports.searchPlaceholder": "Search by name or description",
-    "ui.workspaceReports.searchEmpty": "No reports match this search.",
-    "ui.workspaceReports.clearSearch": "Clear search",
     "ui.workspaceReports.created": "Report created",
     "ui.workspaceReports.createdDescription":
       "“{name}” is ready to review or use in a Run.",
@@ -45,8 +43,6 @@ export const WORKSPACE_REPORT_FEEDBACK_TRANSLATIONS = {
     "ui.workspaceReports.retry": "फिर से कोशिश करें",
     "ui.workspaceReports.search": "रिपोर्ट खोजें",
     "ui.workspaceReports.searchPlaceholder": "नाम या विवरण से खोजें",
-    "ui.workspaceReports.searchEmpty": "इस खोज से कोई रिपोर्ट मेल नहीं खाती।",
-    "ui.workspaceReports.clearSearch": "खोज साफ़ करें",
     "ui.workspaceReports.created": "रिपोर्ट बन गई",
     "ui.workspaceReports.createdDescription":
       "“{name}” समीक्षा करने या रन में उपयोग के लिए तैयार है।",
@@ -73,9 +69,6 @@ export const WORKSPACE_REPORT_FEEDBACK_TRANSLATIONS = {
     "ui.workspaceReports.retry": "Intentarlo de nuevo",
     "ui.workspaceReports.search": "Buscar informes",
     "ui.workspaceReports.searchPlaceholder": "Buscar por nombre o descripción",
-    "ui.workspaceReports.searchEmpty":
-      "No hay informes que coincidan con esta búsqueda.",
-    "ui.workspaceReports.clearSearch": "Borrar búsqueda",
     "ui.workspaceReports.created": "Informe creado",
     "ui.workspaceReports.createdDescription":
       "“{name}” está listo para revisarlo o usarlo en una ejecución.",
@@ -102,8 +95,6 @@ export const WORKSPACE_REPORT_FEEDBACK_TRANSLATIONS = {
     "ui.workspaceReports.retry": "ניסיון חוזר",
     "ui.workspaceReports.search": "חיפוש דוחות",
     "ui.workspaceReports.searchPlaceholder": "חיפוש לפי שם או תיאור",
-    "ui.workspaceReports.searchEmpty": "אין דוחות התואמים לחיפוש הזה.",
-    "ui.workspaceReports.clearSearch": "ניקוי החיפוש",
     "ui.workspaceReports.created": "הדוח נוצר",
     "ui.workspaceReports.createdDescription":
       "״{name}״ מוכן לעיון או לשימוש בהרצה.",
