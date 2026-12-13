@@ -1,5 +1,5 @@
 import { useTranslation } from "../../i18n";
-import { type ActorVia, formatActorName } from "./actorName";
+import { type ActorVia, formatActorName } from "./formatActorName";
 
 interface ActorNameProps {
   name: string | null | undefined;
