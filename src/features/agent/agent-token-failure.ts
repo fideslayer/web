@@ -1,6 +1,12 @@
-import type { AgentConnectionStatus, AgentTokenFailure } from "./agent-types";
+import type {
+  AgentConnectionStatus,
+  AgentTokenFailure,
+} from "./agent-types";
 
-const statusByTokenFailure = new Map<AgentTokenFailure, AgentConnectionStatus>([
+const statusByTokenFailure = new Map<
+  AgentTokenFailure,
+  AgentConnectionStatus
+>([
   ["access_denied", "consent-required"],
   ["consent_required", "consent-required"],
   ["interaction_required", "session-expired"],

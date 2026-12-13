@@ -10,17 +10,17 @@ import {
 
 describe("auth runtime reducer", () => {
   it("tracks token acquisition transitions", () => {
-    const loading = authRuntimeReducer(
-      undefined,
-      authTokenAcquisitionStarted(),
-    );
+    const loading = authRuntimeReducer(undefined, authTokenAcquisitionStarted());
     expect(loading).toEqual({
       requiresSignIn: false,
       tokenError: null,
       tokenStatus: "loading",
     });
 
-    const ready = authRuntimeReducer(loading, authTokenAcquisitionSucceeded());
+    const ready = authRuntimeReducer(
+      loading,
+      authTokenAcquisitionSucceeded(),
+    );
     expect(ready).toEqual({
       requiresSignIn: false,
       tokenError: null,
@@ -39,7 +39,10 @@ describe("auth runtime reducer", () => {
       tokenStatus: "error",
     });
 
-    const signInRequired = authRuntimeReducer(failed, authSignInRequired());
+    const signInRequired = authRuntimeReducer(
+      failed,
+      authSignInRequired(),
+    );
     expect(signInRequired).toEqual({
       requiresSignIn: true,
       tokenError: null,
