@@ -15,8 +15,17 @@ import { useAppState } from "./state";
 import { SystemNavigation } from "./SystemNavigation";
 
 // fideslayer/assets is the single source of truth for brand media.
-const brandIconUrl = new URL(
-  "../../assets/logos/fideslayer-placeholder.svg",
+// The header mark comes from app-shell.css; these are the favicons.
+const faviconUrl = new URL(
+  "../../assets/icons/fideslayer-favicon.svg",
+  import.meta.url,
+).href;
+const faviconIcoUrl = new URL(
+  "../../assets/icons/fideslayer-favicon.ico",
+  import.meta.url,
+).href;
+const appleTouchIconUrl = new URL(
+  "../../assets/icons/fideslayer-apple-touch-icon-180x180.png",
   import.meta.url,
 ).href;
 import { systemNavigationPaths } from "./system-navigation-paths";
@@ -68,7 +77,9 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className={`layout ${isFullWidthLayout ? "layout--full-width" : ""}`}>
-      <link rel="icon" type="image/svg+xml" href={brandIconUrl} />
+      <link rel="icon" href={faviconIcoUrl} sizes="32x32" />
+      <link rel="icon" type="image/svg+xml" href={faviconUrl} />
+      <link rel="apple-touch-icon" href={appleTouchIconUrl} />
       <nav className="top-navbar">
         <Link
           href={APP_PATHS.home}
@@ -78,12 +89,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           }}
         >
           <span className="brand-lockup">
-            <img
-              src={brandIconUrl}
-              alt=""
-              className="brand-icon"
-              aria-hidden="true"
-            />
+            <span className="brand-icon" aria-hidden="true" />
             {/* Product name is a non-translatable brand identifier. */}
             {/* eslint-disable-next-line i18next/no-literal-string */}
             <span className="brand-name">FidesLayer</span>
