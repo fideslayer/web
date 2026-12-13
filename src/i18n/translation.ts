@@ -35,8 +35,14 @@ export type Locale = "en" | "es" | "he" | "hi";
 const ENGLISH_TRANSLATIONS = {
   "app.auth.checkingSession.detail": "Preparing secure access to FidesLayer.",
   "app.auth.checkingSession.title": "Checking your session",
+  "app.auth.config.missingSettings": "Missing settings",
+  "app.auth.config.missingStatus": "Not set",
+  "app.auth.config.section": "Configuration",
   "app.auth.config.detail":
     "Set {missing} before serving the protected product UI.",
+  "app.auth.config.missingSettings": "Missing settings",
+  "app.auth.config.missingStatus": "Missing",
+  "app.auth.config.section": "Config",
   "app.auth.config.title": "Auth0 configuration required",
   "app.auth.error.title": "Authentication failed",
   "app.auth.passwordless.codeHint":
