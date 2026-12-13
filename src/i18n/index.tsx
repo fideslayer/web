@@ -70,9 +70,13 @@ export function I18nProvider({
   }, [locale]);
 
   const setLocale = useCallback((nextLocale: Locale) => {
-    void loadTranslations(nextLocale).then(() => {
-      setLocaleState(nextLocale);
-    });
+    void loadTranslations(nextLocale)
+      .then(() => {
+        setLocaleState(nextLocale);
+      })
+      .catch((error: unknown) => {
+        console.error("Failed to load translations", error);
+      });
   }, []);
 
   const t = useCallback(
