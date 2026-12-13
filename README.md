@@ -1,6 +1,6 @@
 # Web app
 
-The FidesLayer web app uses Auth0 New Universal Login with Authorization Code + PKCE before rendering protected product routes. Authentication remains passwordless email OTP: FidesLayer collects the email address, while Auth0 hosts OTP entry and verification.
+The FidesLayer web app uses Auth0 New Universal Login with Authorization Code + PKCE before rendering protected product routes. Authentication remains passwordless email OTP: FidesLayer collects the email address and the code, while Auth0 sends and verifies the code.
 
 ## Next.js runtime and incremental migration
 
@@ -54,12 +54,11 @@ runtime contract.
 
 ## Auth0 configuration
 
-Build or serve the web app with these public variables (the existing `VITE_` names are retained):
+Build or serve the web app with these public variables (the existing `VITE_` names are retained). Local development uses the dev tenant and dev audience from `.env.example`. Deployed builds use each environment's values; production values are shown:
 
-- `VITE_AUTH0_DOMAIN=fideslayer.us.auth0.com`
+- `VITE_AUTH0_DOMAIN=fideslayer.us.auth0.com` (production; local dev uses `fideslayer-dev.us.auth0.com`)
 - `VITE_AUTH0_CLIENT_ID=<Auth0 SPA application client ID>`
-- `VITE_AUTH0_AUDIENCE=https://registry.fideslayer.com` (the canonical FidesLayer
-  Registry API Auth0 audience)
+- `VITE_AUTH0_AUDIENCE=https://registry.fideslayer.com` (the production Registry API Auth0 audience; local dev uses `https://registry.dev.fideslayer.com`)
 - `VITE_AGENT_MCP_AUDIENCE=https://mcp.fideslayer.com` (or
   `http://127.0.0.1:8080/mcp` for local Compose)
 - `VITE_AGENT_RUNTIME_URL=/api/copilotkit` (or the deployed runtime URL)
@@ -67,8 +66,7 @@ Build or serve the web app with these public variables (the existing `VITE_` nam
 
 The agent availability probe uses the same CopilotKit v2 single-route contract as execution: it sends an authenticated `POST` with `{ "method": "info" }` to `VITE_AGENT_RUNTIME_URL`. Do not expose or probe a separate `/info` path when the runtime is configured for single-route envelopes.
 
-The browser requests `https://registry.fideslayer.com` access tokens from Auth0
-and sends them in the bearer authorization header on `/api/v1/*` calls. The
+The browser requests access tokens for the configured `VITE_AUTH0_AUDIENCE` (`https://registry.fideslayer.com` in production) from Auth0 and sends them in the bearer authorization header on `/api/v1/*` calls. The
 standalone Auth Service validates the token, derives the trusted subject, and
 owns or invokes the ABAC Policy Engine; Registry supplies resource/context
 attributes and enforces the decision. The audience is an OAuth resource-server
@@ -120,15 +118,11 @@ If any required Vite Auth0 value is missing, the app renders an Auth0 configurat
 
 ## Passwordless email flow
 
-1. `/auth/email` collects only the email address.
-2. The app calls Auth0 with `connection=email`, `login_hint`, and the exact `/auth/callback` redirect URI.
-3. Auth0 Universal Login sends and verifies the OTP. FidesLayer does not render, store, or submit the code.
-4. `@auth0/auth0-react` completes Authorization Code + PKCE and restores a validated internal return path.
-5. Protected routes wait for an access token, and long-lived runtime tokens refresh.
+Signed-out users enter their email, then a 6-digit code that Auth0 emails to them. The code is entered in the app. Sign-in runs on the Auth0 custom domain; the request steps live beside the code in `src/auth/email-code.ts`.
 
-`/auth/verify` belonged to the retired embedded `auth0-js` flow. It must not initiate authentication; stale links or tabs should return to `/auth/email`. Do not restore embedded cross-origin login, `skipRedirectCallback`, or the implicit grant to handle legacy tabs.
+Magic-link sign-in stays on Universal Login. `/auth/verify` belonged to the retired embedded flow. It must not start authentication; stale links or tabs should return to `/auth/email`. Do not restore embedded cross-origin login, `skipRedirectCallback`, or the implicit grant.
 
-Universal Login visual customization is tracked in [issue #45](https://github.com/fideslayer/web/issues/45). Branding must preserve the provider-hosted OTP boundary.
+Universal Login visual customization is tracked in [issue #45](https://github.com/fideslayer/web/issues/45).
 
 ## Tenant setup required
 
@@ -138,8 +132,9 @@ The Auth0 tenant must use New Universal Login with Identifier First and have a P
 - `https://<staging-web-origin>`
 - `https://<production-web-origin>`
 
-It also needs the FidesLayer Registry API resource-server audience,
-`https://registry.fideslayer.com`, which must match both
+It also needs the FidesLayer Registry API resource-server audience of that
+tenant (`https://registry.dev.fideslayer.com` in dev,
+`https://registry.fideslayer.com` in production), which must match both
 `VITE_AUTH0_AUDIENCE` and Auth Service `AUTH0_AUDIENCE`. The identifier comes
 from the `api_audience` output of the canonical OpenTofu module in
 [`fideslayer/infrastructure`](https://github.com/fideslayer/infrastructure/tree/main/infra/auth0).

@@ -7,6 +7,7 @@
 @import "./app-shell-agent-runtime.css";
 @import "./app-shell-responsive-header.css";
 @import "./app-shell-navigation-tabs.css";
+@import "./app-frame-shell.css";
 
 /* Keep the persistent agent inside the viewport grid row. */
 .layout {
@@ -29,10 +30,16 @@ main {
   gap: var(--fl-layout-space-2);
 }
 
+/* fideslayer/assets: the Small mark, 24 px as in the Figma Masthead, in the text color. */
 .brand-icon {
+  background-color: currentColor;
   display: block;
-  height: var(--fl-component-control-icon-sm);
-  width: var(--fl-component-control-icon-sm);
+  height: var(--fl-component-control-icon-xl);
+  -webkit-mask: url("../assets/logos/fideslayer-mark-small-currentcolor.svg")
+    center / contain no-repeat;
+  mask: url("../assets/logos/fideslayer-mark-small-currentcolor.svg") center /
+    contain no-repeat;
+  width: var(--fl-component-control-icon-xl);
 }
 
 @media (max-width: 47.5rem) {

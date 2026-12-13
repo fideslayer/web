@@ -7,6 +7,7 @@ export function normalizeEnvironmentSettings(
   settings: EnvironmentSettingsResponse,
 ): EnvironmentSettings {
   return {
+    notices: settings.notices ?? [],
     environments: (settings.environments ?? []).map((environment) => ({
       key: environment.reference.key,
       prompt: environment.prompt,

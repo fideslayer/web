@@ -17,13 +17,33 @@ export type TokenAttributeProfile = {
   updated_at: string | null;
 };
 
+/** Reason that makes one pull request commit not applicable. */
+export type NotApplicableView = {
+  pr_number: number;
+  head_sha: string;
+  reason: string;
+};
+
 export const systemApi = {
+  getNotApplicable: (systemId: string, pr: string, sha: string) =>
+    requestApi<NotApplicableView>(
+      `/systems/${encodeURIComponent(systemId)}/pr-validations/not-applicable?pr_number=${encodeURIComponent(pr)}&sha=${encodeURIComponent(sha)}`,
+    ),
   getSystem: (systemId: string) =>
     requestApi<SystemRecord>(`/systems/${encodeURIComponent(systemId)}`),
   updateSystem: (systemId: string, name: string) =>
     requestApi<SystemRecord>(`/systems/${encodeURIComponent(systemId)}`, {
       method: "PUT",
       body: JSON.stringify({ name }),
+    }),
+  setPrGateEnforcement: (
+    systemId: string,
+    name: string,
+    enforcement: boolean,
+  ) =>
+    requestApi<SystemRecord>(`/systems/${encodeURIComponent(systemId)}`, {
+      method: "PUT",
+      body: JSON.stringify({ name, pr_gate_enforcement: enforcement }),
     }),
   getTokenAttributeProfile: () =>
     requestApi<TokenAttributeProfile>("/token-attribute-profile"),
@@ -32,16 +52,24 @@ export const systemApi = {
       method: "PUT",
       body: JSON.stringify({ requested_capabilities }),
     }),
-  getEnvironmentSettings: async () =>
+  getEnvironmentSettings: async (workspaceId: string) =>
     normalizeEnvironmentSettings(
-      await requestApi<EnvironmentSettingsResponse>("/settings/environments"),
+      await requestApi<EnvironmentSettingsResponse>(
+        `/settings/environments?workspace_id=${encodeURIComponent(workspaceId)}`,
+      ),
     ),
-  updateEnvironmentSettings: async (settings: EnvironmentSettings) =>
+  updateEnvironmentSettings: async (
+    workspaceId: string,
+    settings: EnvironmentSettings,
+  ) =>
     normalizeEnvironmentSettings(
-      await requestApi<EnvironmentSettingsResponse>("/settings/environments", {
-        method: "PUT",
-        body: JSON.stringify(serializeEnvironmentSettings(settings)),
-      }),
+      await requestApi<EnvironmentSettingsResponse>(
+        `/settings/environments?workspace_id=${encodeURIComponent(workspaceId)}`,
+        {
+          method: "PUT",
+          body: JSON.stringify(serializeEnvironmentSettings(settings)),
+        },
+      ),
     ),
   listSystemMembers: (systemId: string) =>
     requestApi<SystemMember[]>(

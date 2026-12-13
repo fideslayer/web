@@ -1,0 +1,33 @@
+/* Server-rendered first paint (src/next/AppFrameShell.tsx): sign-in card by default; fl-hide-card (set by session-hint-script) swaps it for the static skeleton. */
+.app-frame-skeleton {
+  align-content: start;
+  display: none;
+  gap: var(--fl-layout-space-3);
+  padding: var(--fl-layout-space-6);
+}
+
+.fl-hide-card .app-frame-skeleton {
+  display: grid;
+}
+
+.fl-hide-card .auth-screen-server {
+  display: none;
+}
+
+.app-frame-skeleton > span {
+  background: var(--fl-color-bg-inset);
+  border-radius: var(--fl-layout-radius-md);
+  height: var(--fl-layout-space-4);
+}
+
+.app-frame-skeleton > span:nth-child(1) {
+  width: 40%;
+}
+
+.app-frame-skeleton > span:nth-child(2) {
+  width: 70%;
+}
+
+.app-frame-skeleton > span:nth-child(3) {
+  width: 55%;
+}

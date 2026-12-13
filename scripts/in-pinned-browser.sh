@@ -21,8 +21,21 @@ if [ "${PINNED_BROWSER:-}" = 1 ]; then
   export PATH
   cd "$PINNED_ROOT"
   # Install into container-only node_modules. Host installs are never reused.
-  pnpm install --frozen-lockfile --ignore-scripts --store-dir /pnpm-store
-  (cd design-system && pnpm install --frozen-lockfile --ignore-scripts --store-dir /pnpm-store)
+  # The cached node_modules keeps a stamp keyed by both lockfiles, so an unchanged lockfile skips the install.
+  # Containers of one root share this cache: the lock lets one install at a time, and the rest find the stamp.
+  # Different roots install into the shared /pnpm/store at once; pnpm stores tolerate that.
+  exec 9>node_modules/.pinned-install.lock
+  flock 9
+  stamp="node_modules/.pinned-install-$(cat pnpm-lock.yaml design-system/pnpm-lock.yaml | cksum | cut -d' ' -f1)"
+  # Each virtual store sits inside its own node_modules, the default pnpm layout. Packages walk up from it to the
+  # root node_modules, so Storybook finds its framework, and a pruned /pnpm/$PINNED_KEY drops the stamp with it.
+  if [ ! -f "$stamp" ] || [ ! -d design-system/node_modules/.pnpm ]; then
+    pnpm install --frozen-lockfile --ignore-scripts --store-dir /pnpm/store --config.virtual-store-dir="/pnpm/$PINNED_KEY/node_modules/.pnpm"
+    (cd design-system && pnpm install --frozen-lockfile --ignore-scripts --store-dir /pnpm/store --config.virtual-store-dir="/pnpm/$PINNED_KEY/design-system/node_modules/.pnpm")
+    rm -f node_modules/.pinned-install-[0-9]*
+    touch "$stamp"
+  fi
+  flock -u 9
   exec "$@"
 fi
 
@@ -36,8 +49,14 @@ if ! docker info >/dev/null 2>&1; then
 fi
 
 root=$(cd "$(dirname "$0")/.." && pwd)
-cache="${XDG_CACHE_HOME:-$HOME/.cache}/fideslayer-web/screenshots-$(printf '%s' "$root" | cksum | cut -d' ' -f1)"
-mkdir -p "$cache/node_modules" "$cache/design-system-node_modules" "$cache/pnpm-store"
+base="${XDG_CACHE_HOME:-$HOME/.cache}/fideslayer-web"
+key=$(printf '%s' "$root" | cksum | cut -d' ' -f1)
+# One pnpm dir for every checkout and worktree, mounted once at /pnpm: the content-addressed store and each root's
+# node_modules share a mount, so a new worktree hardlinks packages from the store, not downloads or copies them.
+# Each root's node_modules is also mounted at the root, and the virtual store stays inside it at /pnpm/<key>.
+# ponytail: pnpm's relative root symlinks resolve from /pnpm/<key> only when the root is 2+ levels deep (/a/b).
+store="$base/pnpm"
+mkdir -p "$store/$key/node_modules" "$store/$key/design-system/node_modules"
 # Create the mount points as this user. Docker would otherwise create them as root on Linux.
 mkdir -p "$root/node_modules" "$root/design-system/node_modules"
 
@@ -58,16 +77,18 @@ gitcommon=$(git -C "$root" rev-parse --path-format=absolute --git-common-dir)
 # Container node_modules shadow the host copies, so host Mac or Linux binaries never run in the container.
 exec docker run --rm --init --ipc=host --platform linux/amd64 \
   --user "$(id -u):$(id -g)" \
-  -e PINNED_BROWSER=1 -e PINNED_ROOT="$root" \
+  -e PINNED_BROWSER=1 -e PINNED_ROOT="$root" -e PINNED_KEY="$key" \
+  -e SCREENSHOT_ROUTE_OUTPUTS -e SCREENSHOT_STORY_IMPORT_PATHS -e SCREENSHOT_STORYBOOK_NARROW \
+  -e ROUTE_SCREENSHOTS_TIMEOUT_SECONDS \
   -e VITE_AUTH0_DOMAIN=storybook.example.test \
   -e VITE_AUTH0_CLIENT_ID=storybook-client \
   -e VITE_AUTH0_AUDIENCE=storybook-audience \
   -e VITE_AGENT_MCP_AUDIENCE=storybook-mcp-audience \
   -v "$root:$root" \
   -v "$gitcommon:$gitcommon:ro" \
-  -v "$cache/node_modules:$root/node_modules" \
-  -v "$cache/design-system-node_modules:$root/design-system/node_modules" \
-  -v "$cache/pnpm-store:/pnpm-store" \
+  -v "$store:/pnpm" \
+  -v "$store/$key/node_modules:$root/node_modules" \
+  -v "$store/$key/design-system/node_modules:$root/design-system/node_modules" \
   -w "$root" \
   "$PLAYWRIGHT_IMAGE" \
   sh "$root/scripts/in-pinned-browser.sh" "$@"

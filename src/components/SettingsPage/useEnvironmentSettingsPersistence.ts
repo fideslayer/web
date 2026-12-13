@@ -18,11 +18,14 @@ export function useEnvironmentSettingsPersistence(
     setError(null);
     setSaving(true);
     try {
-      const savedEnvironments = await mutation.mutateAsync(environments);
+      const { environments: savedEnvironments, notices } =
+        await mutation.mutateAsync(environments);
       setState({
         selectedEnvironment: savedEnvironments[0]?.id ?? "",
         environments: savedEnvironments,
       });
+      // A non-owner save keeps the System lists and reports the shared list as not saved.
+      setError(notices.length ? notices.join(" ") : null);
       setSaved(true);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : String(cause));

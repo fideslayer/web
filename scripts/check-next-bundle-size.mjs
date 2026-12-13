@@ -6,26 +6,27 @@ import { gzipSync } from "node:zlib";
 import { evaluateBundleBudget } from "./next-bundle-size.mjs";
 
 const webRoot = fileURLToPath(new URL("..", import.meta.url));
+// The pre-push hook builds into node_modules/.cache/next-prod; a local build uses .next.
+const distDir = process.env.NEXT_DIST_DIR ?? ".next";
 const readJson = (path) =>
   JSON.parse(readFileSync(join(webRoot, path), "utf8"));
 const sizes = new Map();
 const result = evaluateBundleBudget({
-  appBuildManifest: readJson(".next/app-build-manifest.json"),
-  reactLoadableManifest: readJson(".next/react-loadable-manifest.json"),
-  cssFiles: readdirSync(join(webRoot, ".next/static/css"))
+  appBuildManifest: readJson(`${distDir}/app-build-manifest.json`),
+  reactLoadableManifest: readJson(`${distDir}/react-loadable-manifest.json`),
+  cssFiles: readdirSync(join(webRoot, distDir, "static/css"))
     .filter((file) => file.endsWith(".css"))
     .map((file) => `static/css/${file}`),
   sizeOf: (file) => {
     if (!sizes.has(file))
       sizes.set(
         file,
-        gzipSync(readFileSync(join(webRoot, ".next", file))).length,
+        gzipSync(readFileSync(join(webRoot, distDir, file))).length,
       );
     return sizes.get(file);
   },
-  // Retain the previous gzip entry/CSS budgets; include the larger Next
-  // framework+shell+lazy-chunk combination under a separate explicit budget.
-  limits: { js: 700 * 1024, css: 500 * 1024, route: 1024 * 1024 },
+  // Measured 490.1 KiB gzip first-load JS at this head; the limit sits just above it.
+  limits: { js: 494 * 1024, css: 500 * 1024, route: 1024 * 1024 },
 });
 
 for (const [kind, entry] of Object.entries(result)) {

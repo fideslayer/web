@@ -1,0 +1,50 @@
+/* Not-applicable reason styles. Shared verdict styles come from the run verdict page CSS. Colors come from tokens. */
+/* The shared verdict word has a 6rem floor that clips "APPLICABLE" at 390 px. */
+.run-verdict-word-not-applicable {
+  font-size: clamp(2.5rem, 13.9vw, 12.5rem);
+}
+
+.run-verdict-component {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fl-layout-space-6);
+}
+
+.run-verdict-reason {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fl-layout-space-2);
+  max-width: 54rem;
+}
+
+/* Not clamped: a one-sentence reason has no toggle, so clamping would hide it. */
+.run-verdict-reason-title {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.run-verdict-reason-body {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+
+.run-verdict-reason-body.is-clamped {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  overflow: hidden;
+}
+
+.run-verdict-link {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}

@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Info, Settings2, Sparkles } from "lucide-react";
 import { workspaceUrlSegment } from "../auth/workspace-url";
 import { useWorkspaceContext } from "../auth/workspace-context";
+import { selectAgentRuntimeAvailable } from "../features/agent/agent-selectors";
+import { useAppSelector } from "./hooks";
 import { useTranslation } from "../i18n";
 import { APP_PATHS } from "./paths";
 import "./onboarding.css";
@@ -15,6 +17,7 @@ export function OnboardingPage() {
     ? APP_PATHS.newSystem(workspaceUrlSegment(selectedWorkspace.name))
     : APP_PATHS.home;
   const { t } = useTranslation();
+  const agentRuntimeAvailable = useAppSelector(selectAgentRuntimeAvailable);
 
   return (
     <section className="onboarding-page" aria-labelledby="onboarding-title">
@@ -32,24 +35,26 @@ export function OnboardingPage() {
       </div>
 
       <div className="onboarding-options" aria-label={t("onboarding.options")}>
-        <article className="onboarding-choice onboarding-choice-guided">
-          <div className="onboarding-choice-icon" aria-hidden="true">
-            <Sparkles size={24} strokeWidth={2} />
-          </div>
-          <div className="onboarding-choice-content">
-            <p className="onboarding-choice-label">
-              {t("onboarding.guided.label")}
-            </p>
-            <h2>{t("onboarding.guided.title")}</h2>
-            <p>{t("onboarding.guided.description")}</p>
-            <Link
-              className="onboarding-choice-action onboarding-choice-action-primary"
-              href={`${APP_PATHS.assistant}?onboarding=1`}
-            >
-              {t("onboarding.guided.action")}
-            </Link>
-          </div>
-        </article>
+        {agentRuntimeAvailable ? (
+          <article className="onboarding-choice onboarding-choice-guided">
+            <div className="onboarding-choice-icon" aria-hidden="true">
+              <Sparkles size={24} strokeWidth={2} />
+            </div>
+            <div className="onboarding-choice-content">
+              <p className="onboarding-choice-label">
+                {t("onboarding.guided.label")}
+              </p>
+              <h2>{t("onboarding.guided.title")}</h2>
+              <p>{t("onboarding.guided.description")}</p>
+              <Link
+                className="onboarding-choice-action onboarding-choice-action-primary"
+                href={`${APP_PATHS.assistant}?onboarding=1`}
+              >
+                {t("onboarding.guided.action")}
+              </Link>
+            </div>
+          </article>
+        ) : null}
 
         <article className="onboarding-choice onboarding-choice-manual">
           <div className="onboarding-choice-icon" aria-hidden="true">

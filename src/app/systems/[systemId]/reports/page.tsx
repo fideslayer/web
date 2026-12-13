@@ -62,6 +62,7 @@ export function SystemReportsPage() {
     workspaceId,
     decodedSystemId,
   );
+  const reportsReady = !reportsQuery.isPending && !reportsQuery.isError;
 
   return (
     <section className="reports-page" aria-labelledby="system-reports-title">
@@ -73,6 +74,8 @@ export function SystemReportsPage() {
         <Text>{t("ui.system.reportsDescription")}</Text>
         <SystemReportCreationAction
           returnPath={`${pathname}${search}`}
+          systemId={decodedSystemId}
+          workspaceId={routeWorkspaceId ?? null}
           workspaceName={workspaceName}
         />
         <SystemReportFlowCreationAction newFlowPath={newFlowPath} />
@@ -97,7 +100,7 @@ export function SystemReportsPage() {
           </Stack>
         </Alert>
       ) : null}
-      {!reportsQuery.isPending && !reportsQuery.isError ? (
+      {reportsReady ? (
         <ReportCatalogSearchControls
           filteredCount={filteredReports.length}
           onClearFilters={clearFilters}
@@ -109,9 +112,7 @@ export function SystemReportsPage() {
           usageFilterAvailable={usageFilterAvailable}
         />
       ) : null}
-      {!reportsQuery.isPending &&
-      !reportsQuery.isError &&
-      filteredReports.length ? (
+      {reportsReady && filteredReports.length ? (
         <ul className="report-registry-list">
           {filteredReports.map((report) => (
             <SystemReportCatalogItem
@@ -133,12 +134,12 @@ export function SystemReportsPage() {
             />
           ))}
         </ul>
-      ) : !reportsQuery.isPending &&
-        !reportsQuery.isError &&
-        reports.length === 0 ? (
+      ) : reportsReady && reports.length === 0 ? (
         <SystemReportEmptyState
           newFlowPath={newFlowPath}
           returnPath={`${pathname}${search}`}
+          systemId={decodedSystemId}
+          workspaceId={routeWorkspaceId ?? null}
           workspaceName={workspaceName}
         />
       ) : null}

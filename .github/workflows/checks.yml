@@ -1,0 +1,161 @@
+# Pull-request checks on the nixos runner. The pre-push hook runs only the build
+# (owner order 2026-12-09). These static checks and scoped unit tests run here
+# instead. The slow suites (browser coverage, WCAG, screenshots, full tests) stay
+# in nightly-checks.yml. Same scripts and scope rules as the hook used.
+
+name: checks
+
+on:
+  pull_request:
+    branches: [develop]
+    paths-ignore:
+      - ".github/workflows/nightly-*.yml"
+      - "**/*.md"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  VITE_AUTH0_DOMAIN: storybook.example.test
+  VITE_AUTH0_CLIENT_ID: storybook-client
+  VITE_AUTH0_AUDIENCE: storybook-audience
+  VITE_AGENT_MCP_AUDIENCE: storybook-mcp-audience
+
+jobs:
+  static:
+    name: Lint, knip, format, i18n, typecheck
+    runs-on: [self-hosted, nixos]
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # design-system and assets are private repositories: the same read tokens as nightly-checks.yml.
+      - name: Read pinned submodule revisions
+        id: pins
+        run: |
+          echo "design=$(git rev-parse HEAD:design-system)" >> "$GITHUB_OUTPUT"
+          echo "assets=$(git rev-parse HEAD:assets)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: fideslayer/design-system
+          ref: ${{ steps.pins.outputs.design }}
+          path: design-system
+          token: ${{ secrets.DESIGN_SYSTEM_READ_TOKEN }}
+          persist-credentials: false
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: fideslayer/assets
+          ref: ${{ steps.pins.outputs.assets }}
+          path: assets
+          token: ${{ secrets.ASSETS_READ_TOKEN }}
+          persist-credentials: false
+
+      - name: Pick the base of the change
+        run: |
+          base=$(git merge-base HEAD "origin/${{ github.base_ref }}")
+          echo "BASE=$base" >> "$GITHUB_ENV"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Accessibility lint
+        run: pnpm lint:a11y --cache --cache-location node_modules/.cache/eslint-a11y/
+
+      - name: ESLint (full run for shared tooling, otherwise changed files)
+        # Full eslint run exhausts the default ~1.5 GB heap on this change set (OOM).
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
+        run: |
+          eval "$(node scripts/pre-push-scope.mjs "$BASE")"
+          if [ "$PRE_PUSH_FULL" = 1 ]; then
+            pnpm lint --cache --cache-location node_modules/.cache/eslint/
+          else
+            changed=$(git diff --name-only --diff-filter=ACMR "$BASE"...HEAD -- '*.js' '*.jsx' '*.mjs' '*.ts' '*.tsx')
+            if [ -n "$changed" ]; then
+              printf '%s\n' "$changed" | xargs pnpm exec eslint --cache --cache-location node_modules/.cache/eslint/
+            fi
+          fi
+
+      - name: Knip dead-code analysis
+        run: pnpm knip
+
+      - name: Prettier check for changed files
+        run: |
+          changed=$(git diff --name-only --diff-filter=ACMR "$BASE"...HEAD -- '*.css' '*.js' '*.jsx' '*.mjs' '*.ts' '*.tsx')
+          if [ -n "$changed" ]; then
+            printf '%s\n' "$changed" | xargs pnpm exec prettier --check
+          fi
+
+      - name: Stylelint for changed CSS
+        run: |
+          changed=$(git diff --name-only --diff-filter=ACMR "$BASE"...HEAD -- '*.css')
+          if [ -n "$changed" ]; then
+            printf '%s\n' "$changed" | xargs pnpm exec stylelint
+          fi
+
+      - name: i18n catalog validation
+        run: pnpm validate:i18n
+
+      - name: Typecheck (tsc -b)
+        run: pnpm exec tsc -b
+
+  unit:
+    name: Vitest (scoped)
+    runs-on: [self-hosted, nixos]
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Read pinned submodule revisions
+        id: pins
+        run: |
+          echo "design=$(git rev-parse HEAD:design-system)" >> "$GITHUB_OUTPUT"
+          echo "assets=$(git rev-parse HEAD:assets)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: fideslayer/design-system
+          ref: ${{ steps.pins.outputs.design }}
+          path: design-system
+          token: ${{ secrets.DESIGN_SYSTEM_READ_TOKEN }}
+          persist-credentials: false
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: fideslayer/assets
+          ref: ${{ steps.pins.outputs.assets }}
+          path: assets
+          token: ${{ secrets.ASSETS_READ_TOKEN }}
+          persist-credentials: false
+
+      - name: Pick the base of the change
+        run: |
+          base=$(git merge-base HEAD "origin/${{ github.base_ref }}")
+          echo "BASE=$base" >> "$GITHUB_ENV"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Vitest (full run for shared tooling, otherwise related tests)
+        run: |
+          eval "$(node scripts/pre-push-scope.mjs "$BASE")"
+          if [ "$PRE_PUSH_FULL" = 1 ]; then
+            pnpm test
+          else
+            VITE_DEV_AUTH_BYPASS=true pnpm exec vitest run --changed="$BASE" --passWithNoTests
+            if [ -n "$PRE_PUSH_TEST_FILES" ]; then
+              VITE_DEV_AUTH_BYPASS=true pnpm exec vitest run $PRE_PUSH_TEST_FILES
+            fi
+          fi

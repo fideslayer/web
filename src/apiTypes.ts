@@ -22,8 +22,12 @@ export interface FlowEnvironment {
 }
 export interface EnvironmentSettings {
   environments: FlowEnvironment[];
+  notices?: string[];
 }
-export type EnvironmentSettingsResponse = RegistryEnvironmentSettings;
+/** A save answers with the saved list and plain-language notices for parts it did not save. */
+export type EnvironmentSettingsResponse = RegistryEnvironmentSettings & {
+  notices?: string[];
+};
 type RegistryEvidenceRequirementRow =
   registryComponents["schemas"]["EvidenceRequirementRow"];
 type RegistryReport = registryComponents["schemas"]["Report"];
@@ -184,6 +188,13 @@ export interface Evidence {
     current: ManagerContainerSnapshot | null;
     last_result: ManagerReport | null;
   };
+  /** Who started and reviewed the run. Absent or null for runs recorded before actors were stored. */
+  started_by?: string | null;
+  started_via?: "person" | "agent" | null;
+  started_display_name?: string | null;
+  reviewed_by?: string | null;
+  reviewed_via?: "person" | "agent" | null;
+  reviewed_display_name?: string | null;
 }
 
 type RegistryEvidenceArtifactSummary =

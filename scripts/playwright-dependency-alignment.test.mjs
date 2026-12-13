@@ -28,3 +28,21 @@ test("screenshot container image matches the Playwright version", async () => {
     new RegExp(`playwright:v${version.replaceAll(".", "\\.")}-noble@sha256:`),
   );
 });
+
+test("pinned browser container shares one pnpm store across checkouts", async () => {
+  const script = await readFile(containerScriptUrl, "utf8");
+
+  assert.match(script, /store="\$base\/pnpm"/);
+  assert.match(script, /-v "\$store:\/pnpm"/);
+  assert.doesNotMatch(script, /\$cache\/pnpm-store/);
+  assert.match(
+    script,
+    /-v "\$store\/\$key\/node_modules:\$root\/node_modules"/,
+  );
+  // The virtual store must sit inside the root's node_modules, or Storybook cannot resolve its framework.
+  assert.match(
+    script,
+    /--store-dir \/pnpm\/store --config\.virtual-store-dir="\/pnpm\/\$PINNED_KEY\/node_modules\/\.pnpm"/,
+  );
+  assert.match(script, /-e PINNED_KEY="\$key"/);
+});

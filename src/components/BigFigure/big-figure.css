@@ -1,0 +1,43 @@
+.big-figure {
+  color: var(--big-figure-tone);
+  display: flex;
+  flex-direction: column;
+  gap: var(--fl-layout-space-2);
+  margin: 0;
+  padding-top: var(--fl-layout-space-2);
+}
+.big-figure-small {
+  gap: var(--fl-layout-space-1);
+}
+.big-figure-go {
+  --big-figure-tone: var(--fl-color-go);
+}
+.big-figure-nogo {
+  --big-figure-tone: var(--fl-color-nogo);
+}
+.big-figure-amber {
+  --big-figure-tone: var(--fl-color-amber);
+}
+.big-figure-neutral {
+  --big-figure-tone: var(--fl-color-ink);
+}
+.big-figure-rule {
+  background: var(--big-figure-tone);
+  height: var(--fl-stroke-width-default);
+}
+.big-figure-value {
+  font-size: var(--fl-typography-font-size-figure);
+  font-weight: var(--fl-typography-font-weight-bold);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.big-figure-small .big-figure-value {
+  font-size: var(--fl-typography-font-size-title);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.big-figure-caption {
+  color: var(--fl-color-muted);
+  font-size: var(--fl-typography-font-size-body-md);
+  line-height: 1.4;
+}

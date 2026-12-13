@@ -1,6 +1,7 @@
-import type { FormEvent } from "react";
-import { useRef, useState } from "react";
+import { lazy, Suspense } from "react";
 import type { RedirectLoginOptions } from "@auth0/auth0-react";
+import { SpanStatusCode, trace } from "@opentelemetry/api";
+import { bestEffort } from "../agent/browser-telemetry";
 import { useTranslation } from "../i18n";
 import {
   auth0AuthorizationScope,
@@ -8,19 +9,35 @@ import {
   auth0RedirectUri,
 } from "./authConfig";
 import { AuthScreen } from "./AuthScreen";
-import { inboxProviders } from "./inbox-providers";
+import { SignInFormFields } from "./SignInFormFields";
 import { sendMagicLink } from "./magic-link";
+import { Masthead } from "../components/Masthead";
+import { SectionHeader } from "../components/SectionHeader";
+import type { EmailEntryPhase } from "../components/UniversalEmailSignInPage/EmailEntryContent";
+import { useTranslation } from "../i18n";
+import { SwissAuthLayout } from "./SwissAuthLayout";
 
 type LoginWithRedirect = (options?: RedirectLoginOptions) => Promise<void>;
+
+const UniversalEmailSignInView = lazy(
+  () => import("./UniversalEmailSignInView"),
+);
 
 export function UniversalEmailSignIn({
   loginWithRedirect,
   returnTo = "/",
+  initialEmail = "",
+  initialPhase = "idle",
   initialLinkSent = false,
+  initialDifferentEmail = false,
 }: {
   loginWithRedirect: LoginWithRedirect;
   returnTo?: string;
+  // Starting states for stories and tests; the page itself starts idle.
+  initialEmail?: string;
+  initialPhase?: EmailEntryPhase;
   initialLinkSent?: boolean;
+  initialDifferentEmail?: boolean;
 }) {
   const { t } = useTranslation();
   const [email, setEmail] = useState("");
@@ -39,6 +56,15 @@ export function UniversalEmailSignIn({
       setStatus(t("app.auth.magicLink.sent"));
       setLinkSent(true);
     } catch (error) {
+      console.error("Magic link send failed", error);
+      bestEffort(() => {
+        const span = trace
+          .getTracer("fideslayer-web")
+          .startSpan("auth.magic_link.failed");
+        span.recordException(error instanceof Error ? error : String(error));
+        span.setStatus({ code: SpanStatusCode.ERROR });
+        span.end();
+      });
       setStatus(
         error instanceof Error ? error.message : t("app.auth.error.title"),
       );
@@ -64,6 +90,15 @@ export function UniversalEmailSignIn({
         },
       });
     } catch (error) {
+      console.error("Auth0 login redirect failed", error);
+      bestEffort(() => {
+        const span = trace
+          .getTracer("fideslayer-web")
+          .startSpan("auth.login.failed");
+        span.recordException(error instanceof Error ? error : String(error));
+        span.setStatus({ code: SpanStatusCode.ERROR });
+        span.end();
+      });
       setStatus(
         error instanceof Error ? error.message : t("app.auth.error.title"),
       );
@@ -76,70 +111,52 @@ export function UniversalEmailSignIn({
       title={t("app.auth.signIn.title")}
       detail={t("app.auth.signIn.detail")}
     >
-      <form
-        ref={formRef}
+      <SignInFormFields
+        t={t}
+        email={email}
+        onEmailChange={setEmail}
         onSubmit={(event) => {
           void handleSubmit(event);
         }}
-      >
-        <div className="auth-field">
-          <label htmlFor="universal-email">
-            {t("app.auth.passwordless.emailLabel")}
-          </label>
-          <input
-            id="universal-email"
-            name="email"
-            required
-            type="email"
-            autoComplete="email"
-            value={email}
-            onChange={(event) => {
-              setEmail(event.target.value);
-            }}
-            aria-describedby="universal-email-hint"
-          />
-          <p className="auth-hint" id="universal-email-hint">
-            {t("app.auth.passwordless.emailHint")}
-          </p>
-        </div>
-        <button className="auth-submit" type="submit" disabled={isSubmitting}>
-          {t("app.auth.passwordless.sendCode")}
-        </button>
-        <button
-          className="auth-submit"
-          type="button"
-          disabled={isSubmitting}
-          onClick={() => {
-            void handleMagicLink();
-          }}
-        >
-          {t("app.auth.magicLink.send")}
-        </button>
-        {status ? (
-          <p className="auth-status" role="status" aria-live="polite">
-            {status}
-          </p>
-        ) : null}
-        {linkSent ? (
-          <>
-            <p className="auth-hint">{t("app.auth.magicLink.openInbox")}</p>
-            <ul className="auth-inbox-links">
-              {inboxProviders.map((provider) => (
-                <li key={provider.name}>
-                  <a
-                    className="auth-inbox-link"
-                    href={provider.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {provider.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </>
-        ) : null}
-      </form>
+        onMagicLink={() => {
+          void handleMagicLink();
+        }}
+        isSubmitting={isSubmitting}
+        status={status}
+        linkSent={linkSent}
+        formRef={formRef}
+      />
     </AuthScreen>
+  return (
+    <Suspense
+      fallback={
+        // Same Swiss shell as the loaded view, so the page does not shift when it arrives.
+        <SwissAuthLayout
+          labelledBy="universal-email-title"
+          masthead={
+            <Masthead
+              brand={t("app.brand.name")}
+              label={t("app.auth.checkingSession.signIn")}
+            />
+          }
+          sectionHeader={
+            <SectionHeader label={t("app.auth.checkingSession.signIn")} />
+          }
+        >
+          <h1 className="swiss-auth-title" id="universal-email-title">
+            {t("app.auth.signIn.title")}
+          </h1>
+        </SwissAuthLayout>
+      }
+    >
+      <UniversalEmailSignInView
+        loginWithRedirect={loginWithRedirect}
+        returnTo={returnTo}
+        initialEmail={initialEmail}
+        initialPhase={initialPhase}
+        initialLinkSent={initialLinkSent}
+        initialDifferentEmail={initialDifferentEmail}
+      />
+    </Suspense>
   );
 }
