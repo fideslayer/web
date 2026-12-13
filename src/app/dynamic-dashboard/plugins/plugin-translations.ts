@@ -1,4 +1,3 @@
-import type { Locale } from "../../../i18n/translation";
 import {
   CLOCK_TRANSLATIONS,
   type ClockTranslationKey,
@@ -17,16 +16,4 @@ export const PLUGIN_TRANSLATIONS = {
     ...CLOCK_TRANSLATIONS.en,
     ...WORKSPACE_SYSTEMS_TRANSLATIONS.en,
   },
-  es: {
-    ...CLOCK_TRANSLATIONS.es,
-    ...WORKSPACE_SYSTEMS_TRANSLATIONS.es,
-  },
-  he: {
-    ...CLOCK_TRANSLATIONS.he,
-    ...WORKSPACE_SYSTEMS_TRANSLATIONS.he,
-  },
-  hi: {
-    ...CLOCK_TRANSLATIONS.hi,
-    ...WORKSPACE_SYSTEMS_TRANSLATIONS.hi,
-  },
-} as const satisfies Record<Locale, Record<PluginTranslationKey, string>>;
+} as const satisfies Record<"en", Record<PluginTranslationKey, string>>;
