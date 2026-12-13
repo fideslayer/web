@@ -21,7 +21,8 @@
   flex: none;
   height: var(--fl-component-control-icon-xl);
   mask: url("/brand/icon-chevron-right.svg") center / contain no-repeat;
-  transition: transform 0.15s ease;
+  transition: transform var(--fl-motion-duration-fast)
+    var(--fl-motion-easing-default);
   width: var(--fl-component-control-icon-xl);
 }
 .session-expired-disclosure[aria-expanded="true"] .session-expired-chevron {
