@@ -1,0 +1,29 @@
+.access-cell {
+  align-items: center;
+  display: flex;
+  flex: none;
+  justify-content: center;
+  padding: var(--fl-layout-space-2) var(--fl-layout-space-1);
+  width: var(--fl-layout-space-24);
+}
+/* Same square ink checkbox as OptionRow. */
+.access-cell-box {
+  --checkbox-color: var(--fl-color-ink);
+  --checkbox-icon-color: var(--fl-color-paper);
+  --checkbox-radius: 0; /* shortcut: needs radius.none token from design-system PR, swap after pin bump */
+  --checkbox-size: var(--fl-layout-space-6);
+}
+.access-cell-box .mantine-Checkbox-input {
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-ink);
+}
+.access-cell-box .mantine-Checkbox-input:checked {
+  background: var(--fl-color-ink);
+}
+/* The dash is drawn by CSS, so the cell has no visible text to translate. */
+.access-cell-unavailable::before {
+  color: var(--fl-color-muted);
+  content: "\2014";
+  font-size: var(--fl-typography-font-size-heading-sm);
+  line-height: 1.4;
+}
