@@ -77,7 +77,12 @@ export function EmailCodeEntryView({
           label={t("app.auth.checkingSession.signIn")}
         />
       }
-      sectionHeader={<SectionHeader label={copy.step} number="2 / 2" />}
+      sectionHeader={
+        // The wrapper draws the step rule in ink, as in Figma D5.
+        <div className="email-code-section">
+          <SectionHeader label={copy.step} number="2 / 2" />
+        </div>
+      }
     >
       <div className="swiss-auth-column">
         <h1 className="swiss-auth-title" id="email-code-title">
