@@ -7,7 +7,7 @@ import {
 } from "./reportResult";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 import { ActorName } from "../ActorName/ActorName";
-import type { ActorVia } from "../ActorName/actorName";
+import type { ActorVia } from "../ActorName/formatActorName";
 import { MarkdownEditor } from "../MarkdownEditor/MarkdownEditor";
 
 const DECISIONS = ["pass", "block", "exception"] as const;
