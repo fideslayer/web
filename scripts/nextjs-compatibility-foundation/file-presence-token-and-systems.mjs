@@ -18,7 +18,10 @@ export function checkFilePresenceTokenAndSystems() {
   );
   assert.equal(
     existsSync(
-      new URL("../../app/settings/SettingsClient.tsx", import.meta.url),
+      new URL(
+        "../../app/[workspaceName]/settings/SettingsClient.tsx",
+        import.meta.url,
+      ),
     ),
     true,
   );

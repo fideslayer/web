@@ -1,9 +1,17 @@
-/* Server-rendered loading frame (src/next/AppFrameShell.tsx): static placeholder bars, no motion. */
+/* Server-rendered first paint (src/next/AppFrameShell.tsx): sign-in card by default; fl-hide-card (set by session-hint-script) swaps it for the static skeleton. */
 .app-frame-skeleton {
   align-content: start;
-  display: grid;
+  display: none;
   gap: var(--fl-layout-space-3);
   padding: var(--fl-layout-space-6);
+}
+
+.fl-hide-card .app-frame-skeleton {
+  display: grid;
+}
+
+.fl-hide-card .auth-screen-server {
+  display: none;
 }
 
 .app-frame-skeleton > span {

@@ -1,10 +1,15 @@
 import { SYSTEM_PATHS, SYSTEM_ROUTE_PATTERNS } from "./system-paths";
+import {
+  WORKSPACE_SYSTEM_PATHS,
+  WORKSPACE_SYSTEM_ROUTE_PATTERNS,
+} from "./workspace-system-paths";
 
 const ROUTE_PATTERNS = {
   home: "",
   newSystem: ":workspaceName/systems/new",
   systemCreationDone: ":workspaceName/systems/new/done",
   ...SYSTEM_ROUTE_PATTERNS,
+  ...WORKSPACE_SYSTEM_ROUTE_PATTERNS,
   newSystemFlow: "workspaces/:workspaceId/systems/:systemId/flow/new",
   newWorkspaceFlow: "workspace/:workspaceName/systems/:systemId/flow/new",
   newSystemFlowWithReport: "workspaces/:workspaceId/systems/:systemId/flow/new",
@@ -18,7 +23,7 @@ const ROUTE_PATTERNS = {
   workspaceReports: ":workspaceName/reports",
   workspaceNewReport: ":workspaceName/reports/new",
   workspaceReport: ":workspaceName/reports/:reportId",
-  settings: "settings",
+  settings: ":workspaceName/settings",
   userSettings: "user-settings",
   newWorkspace: ":userId/workspace/new",
   tokenAccess: "user-settings/token-access",
@@ -27,17 +32,6 @@ const ROUTE_PATTERNS = {
   assistant: "assistant",
   dynamicDashboard: "dynamic-dashboard",
   onboarding: "onboarding",
-  workspaceSystem: "workspace/:workspaceName/systems/:systemId",
-  workspaceSystemFlows: "workspace/:workspaceName/systems/:systemId/flows",
-  workspaceSystemReports: "workspace/:workspaceName/systems/:systemId/reports",
-  workspaceSystemEnvironments:
-    "workspace/:workspaceName/systems/:systemId/environments",
-  workspaceSystemSettings:
-    "workspace/:workspaceName/systems/:systemId/settings",
-  workspaceSystemRuns: "workspace/:workspaceName/systems/:systemId/runs",
-  workspaceSystemRunHistory:
-    "workspace/:workspaceName/systems/:systemId/runs/history",
-  workspaceSystemRun: "workspace/:workspaceName/systems/:systemId/runs/:runId",
   system: "systems/:systemId",
   systemFlows: "systems/:systemId/flows",
   systemReports: "systems/:systemId/reports",
@@ -80,6 +74,7 @@ export const APP_PATHS = {
       alreadyExisted ? "&alreadyExisted=true" : ""
     }`,
   ...SYSTEM_PATHS,
+  ...WORKSPACE_SYSTEM_PATHS,
   newSystemFlow: (workspaceId: string, systemId: string) =>
     `/workspaces/${encodeURIComponent(workspaceId)}/systems/${encodeURIComponent(systemId)}/flow/new`,
   newWorkspaceFlow: (workspaceName: string, systemId: string) =>
@@ -105,7 +100,7 @@ export const APP_PATHS = {
     `/${encodeURIComponent(workspaceName)}/reports/new`,
   workspaceReport: (workspaceName: string, reportId: string) =>
     `/${encodeURIComponent(workspaceName)}/reports/${encodeURIComponent(reportId)}`,
-  settings: "/settings",
+  settings: (slug: string) => `/${encodeURIComponent(slug)}/settings`,
   userSettings: "/user-settings",
   newWorkspace: (userId: string) =>
     `/${encodeURIComponent(userId)}/workspace/new`,
@@ -115,26 +110,6 @@ export const APP_PATHS = {
   assistant: "/assistant",
   dynamicDashboard: "/dynamic-dashboard",
   onboarding: "/onboarding",
-  workspaceSystem: (workspaceName: string, systemId: string) =>
-    `/workspace/${encodeURIComponent(workspaceName)}/systems/${encodeURIComponent(systemId)}`,
-  workspaceSystemFlows: (workspaceName: string, systemId: string) =>
-    `/workspace/${encodeURIComponent(workspaceName)}/systems/${encodeURIComponent(systemId)}/flows`,
-  workspaceSystemReports: (workspaceName: string, systemId: string) =>
-    `/workspace/${encodeURIComponent(workspaceName)}/systems/${encodeURIComponent(systemId)}/reports`,
-  workspaceSystemEnvironments: (workspaceName: string, systemId: string) =>
-    `/workspace/${encodeURIComponent(workspaceName)}/systems/${encodeURIComponent(systemId)}/environments`,
-  workspaceSystemSettings: (workspaceName: string, systemId: string) =>
-    `/workspace/${encodeURIComponent(workspaceName)}/systems/${encodeURIComponent(systemId)}/settings`,
-  workspaceSystemRuns: (workspaceName: string, systemId: string) =>
-    `/workspace/${encodeURIComponent(workspaceName)}/systems/${encodeURIComponent(systemId)}/runs`,
-  workspaceSystemRunHistory: (workspaceName: string, systemId: string) =>
-    `/workspace/${encodeURIComponent(workspaceName)}/systems/${encodeURIComponent(systemId)}/runs/history`,
-  workspaceSystemRun: (
-    workspaceName: string,
-    systemId: string,
-    runId: string,
-  ) =>
-    `/workspace/${encodeURIComponent(workspaceName)}/systems/${encodeURIComponent(systemId)}/runs/${encodeURIComponent(runId)}`,
   system: (systemId: string) => `/systems/${encodeURIComponent(systemId)}`,
   systemFlows: (systemId: string) =>
     `/systems/${encodeURIComponent(systemId)}/flows`,

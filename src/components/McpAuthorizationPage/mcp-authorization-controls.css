@@ -1,0 +1,96 @@
+.mcp-authorization-preset {
+  background: var(--fl-color-bg-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  font: inherit;
+  gap: var(--fl-layout-space-2);
+  padding: var(--fl-layout-space-6);
+  text-align: start;
+}
+
+.mcp-authorization-preset[aria-pressed="true"] {
+  border-color: var(--fl-color-text-default);
+  border-width: var(--fl-stroke-width-heavy);
+}
+
+.mcp-authorization-preset:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.mcp-authorization-preset-title {
+  font-size: 1.5rem;
+  font-weight: var(--fl-typography-font-weight-bold);
+}
+
+.mcp-authorization-risk {
+  color: var(--fl-color-status-warning-text);
+}
+
+.mcp-authorization-warning {
+  color: var(--fl-color-status-danger-text);
+  margin: 0;
+}
+
+.mcp-authorization-footer {
+  align-items: center;
+  border-top: var(--fl-stroke-width-default) solid
+    var(--fl-color-border-default);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fl-layout-space-6);
+  margin-top: auto;
+  padding-top: var(--fl-layout-space-6);
+}
+
+.mcp-authorization-footer .mcp-authorization-note {
+  flex: 1 1 16rem;
+  font-size: 0.875rem;
+}
+
+.mcp-authorization-deny,
+.mcp-authorization-allow {
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--fl-typography-font-size-label);
+  font-weight: var(--fl-typography-font-weight-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.mcp-authorization-deny {
+  background: none;
+  border: 0;
+  color: var(--fl-color-text-default);
+  padding: 0;
+  text-decoration: underline;
+}
+
+.mcp-authorization-allow {
+  background: var(--fl-color-text-default);
+  border: 0;
+  color: var(--fl-color-bg-default);
+  padding: var(--fl-layout-space-3) var(--fl-layout-space-6);
+}
+
+.mcp-authorization-allow:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.mcp-authorization-link {
+  background: none;
+  border: 0;
+  color: var(--fl-color-text-default);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--fl-typography-font-size-label);
+  font-weight: var(--fl-typography-font-weight-bold);
+  letter-spacing: 0.1em;
+  padding: 0;
+  text-decoration: underline;
+  text-transform: uppercase;
+}

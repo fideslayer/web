@@ -1,0 +1,37 @@
+.mcp-authorization-columns {
+  display: grid;
+  gap: var(--fl-layout-space-8);
+  grid-template-columns: 1fr;
+}
+
+.mcp-authorization-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fl-layout-space-3);
+}
+
+.mcp-authorization-section-label {
+  color: var(--fl-color-text-default);
+}
+
+.mcp-authorization-fact {
+  font-size: 1.125rem;
+  margin: 0;
+}
+
+@media (min-width: 60rem) {
+  .mcp-authorization-page {
+    padding: var(--fl-layout-space-8) var(--fl-layout-space-16, 4rem);
+  }
+
+  .mcp-authorization-columns {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.mcp-authorization-preset:focus-visible,
+.mcp-authorization-deny:focus-visible,
+.mcp-authorization-allow:focus-visible {
+  outline: var(--fl-stroke-width-focus) solid var(--fl-color-focus-ring);
+  outline-offset: 0.25rem;
+}

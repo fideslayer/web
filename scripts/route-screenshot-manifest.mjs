@@ -101,7 +101,10 @@ export const routes = [
     output:
       "app/workspace/[workspaceName]/systems/[systemId]/runs/[runId]/screenshots/system-scoped.png",
   },
-  { path: "/settings", output: "app/settings/screenshots/default.png" },
+  {
+    path: "/development/settings",
+    output: "app/[workspaceName]/settings/screenshots/default.png",
+  },
   {
     path: "/workspace/development/systems/demo-system/settings",
     output:

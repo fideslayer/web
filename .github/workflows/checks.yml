@@ -8,6 +8,9 @@ name: checks
 on:
   pull_request:
     branches: [develop]
+    paths-ignore:
+      - ".github/workflows/nightly-*.yml"
+      - "**/*.md"
 
 permissions:
   contents: read
@@ -68,6 +71,9 @@ jobs:
         run: pnpm lint:a11y --cache --cache-location node_modules/.cache/eslint-a11y/
 
       - name: ESLint (full run for shared tooling, otherwise changed files)
+        # Full eslint run exhausts the default ~1.5 GB heap on this change set (OOM).
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
         run: |
           eval "$(node scripts/pre-push-scope.mjs "$BASE")"
           if [ "$PRE_PUSH_FULL" = 1 ]; then

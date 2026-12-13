@@ -1,5 +1,7 @@
 import { useAuth0 } from "@auth0/auth0-react";
 import { useCallback, useEffect, type ReactNode } from "react";
+import { SpanStatusCode, trace } from "@opentelemetry/api";
+import { bestEffort } from "../agent/browser-telemetry";
 import { useAppDispatch, useAppSelector } from "../app/hooks";
 import { queryClient } from "../app/queryClient";
 import { useDeleteAccountMutation } from "../app/queries/account";
@@ -35,6 +37,27 @@ export function AuthenticatedRoute({
     return <DevelopmentAuthBypass>{children}</DevelopmentAuthBypass>;
   }
   return <AuthenticatedRouteWithAuth0>{children}</AuthenticatedRouteWithAuth0>;
+}
+// Same check as the session hint script: Auth0 SPA keeps its cache in localStorage.
+// On storage errors, assume a session so the loading screen stays as before.
+function hasStoredAuth0Session() {
+  try {
+    return Object.keys(localStorage).some((key) =>
+      key.startsWith("@@auth0spajs@@::"),
+    );
+  } catch (error) {
+    console.warn("fideslayer: could not read the Auth0 session key", error);
+    // Renders before the OTel SDK starts; recording is a no-op until then.
+    bestEffort(() => {
+      const span = trace
+        .getTracer("fideslayer-web")
+        .startSpan("auth.session_key.read_failed");
+      span.recordException(error instanceof Error ? error : String(error));
+      span.setStatus({ code: SpanStatusCode.ERROR });
+      span.end();
+    });
+    return true;
+  }
 }
 function AuthenticatedRouteWithAuth0({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
@@ -105,6 +128,14 @@ function AuthenticatedRouteWithAuth0({ children }: { children: ReactNode }) {
   }, [clearSession, deleteAccount, logout]);
   if (isLoading) {
     if (isAuthCallback) return <AuthCallbackStatus />;
+    // Signed-out visitors keep the sign-in card mounted, so the server card does not swap or shift.
+    if (!hasStoredAuth0Session())
+      return (
+        <UniversalEmailSignIn
+          loginWithRedirect={loginWithRedirect}
+          returnTo={signInReturnTo}
+        />
+      );
     return <AuthLoadingScreen />;
   }
   if (error)
