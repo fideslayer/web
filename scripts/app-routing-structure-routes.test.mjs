@@ -2,6 +2,7 @@ import { test } from "vitest";
 import {
   assertDirectory,
   assertFile,
+  assertTopFile,
   read,
   root,
   sourceDirectory,
@@ -18,11 +19,6 @@ test("Next App Router owns route modules under the selected System scope", () =>
   assertFile("app/runs/[runId]/page.tsx");
   assertFile("app/settings/page.tsx");
   assertFile("app/environments/page.tsx");
-  const assertTopFile = (path) =>
-    assert.doesNotThrow(
-      () => statSync(join(root, path)),
-      `${path} should exist`,
-    );
   assertTopFile(
     "app/workspace/[workspaceName]/systems/[systemId]/environments/page.next.tsx",
   );
@@ -57,9 +53,9 @@ test("product runtime surfaces avoid mock and dogfood framing", () => {
     join(sourceDirectory, "components"),
     join(sourceDirectory, "stories"),
   ];
-  const checkedFiles = roots.flatMap((root) =>
-    readdirSync(root, { recursive: true })
-      .map((entry) => join(root, String(entry)))
+  const checkedFiles = roots.flatMap((directory) =>
+    readdirSync(directory, { recursive: true })
+      .map((entry) => join(directory, String(entry)))
       .filter((entry) => statSync(entry).isFile())
       .filter((entry) => /\.(ts|tsx|css)$/.test(entry)),
   );
