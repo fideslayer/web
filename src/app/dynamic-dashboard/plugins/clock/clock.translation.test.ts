@@ -1,17 +1,21 @@
 import { expect, test } from "vitest";
 import { HOME_TRANSLATIONS } from "../../../../i18n/additional/home.translation";
 import { TRANSLATIONS } from "../../../../i18n/translation";
-
+import { TRANSLATIONS_LOCALES } from "../../../../i18n/translation.locales";
 import { CLOCK_TRANSLATIONS } from "./clock.translation";
+import { CLOCK_TRANSLATIONS_LOCALES } from "./clock.translation.locales";
+
+const catalogs = { en: CLOCK_TRANSLATIONS.en, ...CLOCK_TRANSLATIONS_LOCALES };
+const dictionaries = { ...TRANSLATIONS, ...TRANSLATIONS_LOCALES };
 
 test("composes every plugin locale with identical keys", () => {
-  expect(Object.keys(CLOCK_TRANSLATIONS).sort()).toEqual(
-    Object.keys(TRANSLATIONS).sort(),
+  expect(Object.keys(catalogs).sort()).toEqual(
+    Object.keys(dictionaries).sort(),
   );
   for (const locale of ["en", "es", "he", "hi"] as const) {
-    const catalog = CLOCK_TRANSLATIONS[locale];
+    const catalog = catalogs[locale];
     expect(Object.keys(catalog).sort()).toEqual([...clockKeys].sort());
-    expect(TRANSLATIONS[locale]).toMatchObject(catalog);
+    expect(dictionaries[locale]).toMatchObject(catalog);
   }
 });
 
@@ -37,13 +41,13 @@ test.each([
 ] as const)(
   "preserves the %s clock translations",
   (locale, clock, localTime) => {
-    expect(TRANSLATIONS[locale]["app.dashboard.clock"]).toBe(clock);
-    expect(TRANSLATIONS[locale]["app.dashboard.clockAt"]).toBe(
+    expect(dictionaries[locale]["app.dashboard.clock"]).toBe(clock);
+    expect(dictionaries[locale]["app.dashboard.clockAt"]).toBe(
       `${clock} · {timeZone}`,
     );
-    expect(TRANSLATIONS[locale]["app.dashboard.clockDateTime"]).toBe(
+    expect(dictionaries[locale]["app.dashboard.clockDateTime"]).toBe(
       "{date}, {time} · {timeZone}",
     );
-    expect(TRANSLATIONS[locale]["app.dashboard.localTime"]).toBe(localTime);
+    expect(dictionaries[locale]["app.dashboard.localTime"]).toBe(localTime);
   },
 );

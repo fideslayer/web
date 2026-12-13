@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createElement } from "react";
 import { FidesThemeProvider } from "../src/ui/FidesThemeProvider";
 import { I18nProvider } from "../src/i18n";
+import "../src/i18n/register-all-translations";
 import "@mantine/core/styles.css";
 import "../design-system/build/css/themes.css";
 import "../src/theme.css";
