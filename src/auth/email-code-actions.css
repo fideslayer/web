@@ -34,3 +34,6 @@
   gap: var(--fl-layout-space-4);
   margin-top: auto;
 }
+.email-code-section .rule-hairline {
+  background: var(--fl-color-ink);
+}
