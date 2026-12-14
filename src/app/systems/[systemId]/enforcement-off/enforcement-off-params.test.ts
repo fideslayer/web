@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { readEnforcementOffParams } from "./enforcement-off-params";
+import {
+  isGatePagePath,
+  readEnforcementOffParams,
+} from "./enforcement-off-params";
 
 function search(values: Record<string, string>) {
   return { get: (name: string) => values[name] ?? null };
@@ -40,5 +43,25 @@ describe("readEnforcementOffParams", () => {
       pr: "",
       sha: "",
     });
+  });
+});
+
+describe("isGatePagePath", () => {
+  it.each([
+    "/systems/sys_1/runs/run_1/verdict",
+    "/systems/sys_1/enforcement-off",
+    "/systems/sys_1/no-run/",
+    "/acme/systems/sys_1/not-applicable",
+  ])("renders %s without the app shell", (pathname) => {
+    expect(isGatePagePath(pathname)).toBe(true);
+  });
+
+  it.each([
+    "/systems/sys_1",
+    "/systems/sys_1/runs/run_1",
+    "/systems/sys_1/runs/run_1/verdict/extra",
+    "/systems/new",
+  ])("keeps the app shell on %s", (pathname) => {
+    expect(isGatePagePath(pathname)).toBe(false);
   });
 });
