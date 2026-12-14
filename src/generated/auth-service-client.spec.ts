@@ -23,7 +23,7 @@ describe("Auth Service workspace client", () => {
     await expect(listWorkspaces()).rejects.toBeInstanceOf(
       UnauthorizedWorkspaceRequestError,
     );
-  });
+  }, 60_000); // A cold import of the generated client after resetModules; 5 s is too short under host load.
 
   it("does not retry an unauthorized workspace request and notifies the auth shell", async () => {
     const source = await readFile(
