@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
+import { AppIconLinks } from "./AppIconLinks";
 import { AppShell } from "./AppShell";
 import { AppStateProvider } from "./state";
 import { isGatePagePath } from "./systems/[systemId]/enforcement-off/enforcement-off-params";
@@ -11,7 +12,10 @@ export function AuthenticatedLayout({ children }: { children: ReactNode }) {
     <AppStateProvider>
       <WorkspaceUrlSynchronizer />
       {isGatePagePath(pathname) ? (
-        <main>{children}</main>
+        <>
+          <AppIconLinks />
+          <main>{children}</main>
+        </>
       ) : (
         <AppShell>{children}</AppShell>
       )}
