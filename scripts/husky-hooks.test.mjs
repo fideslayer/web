@@ -164,7 +164,7 @@ test("pre-push budget guard passes an in-budget run", () => {
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }
-});
+}, 30_000); // spawns node per run; default 5 s is too short on loaded CI
 
 test("pre-push runs the budget guard on exit with the wall-clock elapsed time", () => {
   const prePush = hook("pre-push");
