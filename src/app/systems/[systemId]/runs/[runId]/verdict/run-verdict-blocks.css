@@ -22,7 +22,7 @@
 .run-verdict-action {
   align-self: flex-start;
   padding: var(--fl-layout-space-3) var(--fl-layout-space-6);
-  background: currentColor;
+  background: var(--fl-color-text-default, CanvasText);
   color: var(--fl-color-bg-default, Canvas);
   text-decoration: none;
 }
