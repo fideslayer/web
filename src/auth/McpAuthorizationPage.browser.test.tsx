@@ -1,3 +1,4 @@
+import { MantineProvider } from "@mantine/core";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
@@ -73,19 +74,18 @@ test("shows a retry control when the workspace list fails", () => {
   expect(button(".mcp-authorization-allow")).toBeNull();
 });
 
-test("defaults to Limited and sends the chosen preset with approve", () => {
+test("defaults to Same as you and sends the chosen preset with approve", () => {
   render({ request, workspaces: "ready" });
-  const limited = button(".mcp-authorization-preset");
-  const sameAsYou = container.querySelectorAll<HTMLButtonElement>(
+  const [limited, sameAsYou] = container.querySelectorAll<HTMLButtonElement>(
     ".mcp-authorization-preset",
-  )[1];
+  );
 
-  expect(limited?.getAttribute("aria-pressed")).toBe("true");
-  act(() => sameAsYou?.click());
   expect(sameAsYou?.getAttribute("aria-pressed")).toBe("true");
+  act(() => limited?.click());
+  expect(limited?.getAttribute("aria-pressed")).toBe("true");
   act(() => button(".mcp-authorization-allow")?.click());
 
-  expect(sendDecision).toHaveBeenCalledWith(request, "approve", "same_as_you");
+  expect(sendDecision).toHaveBeenCalledWith(request, "approve", "limited");
 });
 
 test("deny sends the decision without approval", () => {
@@ -93,5 +93,27 @@ test("deny sends the decision without approval", () => {
 
   act(() => button(".mcp-authorization-deny")?.click());
 
-  expect(sendDecision).toHaveBeenCalledWith(request, "deny", "limited");
+  expect(sendDecision).toHaveBeenCalledWith(request, "deny", "same_as_you");
+});
+
+test("shows the signed-in email and the workspace systems", () => {
+  act(() => {
+    root.render(
+      <I18nProvider>
+        <MantineProvider>
+          <McpAuthorizationPage
+            email="dana@acme.dev"
+            request={request}
+            workspaceScopes={[
+              { id: "ws-1", name: "Acme", systems: ["Mobile API", "Web app"] },
+            ]}
+            workspaces="ready"
+          />
+        </MantineProvider>
+      </I18nProvider>,
+    );
+  });
+
+  expect(container.textContent).toContain("dana@acme.dev");
+  expect(container.textContent).toContain("ACME · SYSTEMS");
 });
