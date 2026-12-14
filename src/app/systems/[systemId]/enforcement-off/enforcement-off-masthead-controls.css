@@ -1,3 +1,4 @@
+/* Coupling: .navbar-*, .workspace-switcher, .profile-* and Mantine [data-position] below are NavbarControls/Mantine internals. */
 /* Header controls reused from NavbarControls, restyled to Figma "Header actions" (451:419). */
 .enforcement-off-masthead .navbar-utilities {
   flex: 0 1 auto;

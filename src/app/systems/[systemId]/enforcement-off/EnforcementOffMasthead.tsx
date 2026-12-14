@@ -33,7 +33,11 @@ export function EnforcementOffMasthead({
 
   return (
     <header className="enforcement-off-masthead">
-      <Link className="enforcement-off-brand" href={APP_PATHS.home}>
+      <Link
+        aria-label={t("ui.enforcementOff.brand")}
+        className="enforcement-off-brand"
+        href={APP_PATHS.home}
+      >
         <span
           aria-hidden="true"
           className="enforcement-off-icon enforcement-off-icon-logo"
@@ -62,7 +66,12 @@ export function EnforcementOffMasthead({
               ? t("ui.enforcementOff.copyFailed")
               : ""}
         </span>
-        <button className="enforcement-off-copy" onClick={onCopy} type="button">
+        <button
+          aria-label={t("ui.enforcementOff.copyPrompt")}
+          className="enforcement-off-copy"
+          onClick={onCopy}
+          type="button"
+        >
           <span
             aria-hidden="true"
             className="enforcement-off-icon enforcement-off-icon-copy"

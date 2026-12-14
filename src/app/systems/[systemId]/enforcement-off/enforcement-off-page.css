@@ -73,14 +73,4 @@
   .enforcement-off-page {
     padding: var(--fl-layout-space-4) var(--fl-layout-space-6);
   }
-
-  .enforcement-off-masthead {
-    grid-template-columns: 1fr;
-    gap: var(--fl-layout-space-3);
-  }
-
-  .enforcement-off-brand,
-  .enforcement-off-copy-group {
-    justify-self: start;
-  }
 }
