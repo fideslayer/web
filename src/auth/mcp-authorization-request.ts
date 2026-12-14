@@ -1,93 +1,56 @@
 import { clientEnv } from "../env";
 
-export const REQUIRED_SCOPES = ["fideslayer:read"] as const;
-export const OPTIONAL_SCOPES = ["fideslayer:write"] as const;
-export const PASSTHROUGH_SCOPES = new Set([
-  "openid",
-  "profile",
-  "email",
-  "offline_access",
-]);
-export type SupportedScope = "fideslayer:read" | "fideslayer:write";
-const SUPPORTED_SCOPES = new Set<string>([
-  "fideslayer:read",
-  "fideslayer:write",
-]);
-
-export function isSupportedScope(scope: string): scope is SupportedScope {
-  return SUPPORTED_SCOPES.has(scope);
-}
-
+/** The approval token the gateway sent. The gateway checks it; this page only passes it back. */
 export type AuthorizationRequest = {
-  clientId: string;
-  redirectUri: string;
-  requestedScopes: string[];
-  state: string | null;
+  approval: string;
+  redirectUri: string | null;
+  /** The requesting app's name, when the gateway sends it. Shown in place of the generic "this app". */
+  clientName: string | null;
 };
+
+export type AccessPreset = "limited" | "same_as_you";
 
 export function readAuthorizationRequest(): AuthorizationRequest | null {
   const parameters = new URLSearchParams(globalThis.location.search);
-  const clientId = parameters.get("client_id");
-  const redirectUri = parameters.get("redirect_uri");
-  if (!clientId || !redirectUri) return null;
-  const requestedScopes = [
-    ...new Set((parameters.get("scope") ?? "").split(/\s+/).filter(Boolean)),
-  ];
-  return {
-    clientId,
-    redirectUri,
-    requestedScopes,
-    state: parameters.get("state"),
-  };
+  const approval = parameters.get("approval");
+  if (!approval) return null;
+  const clientName = parameters.get("client_name")?.trim().slice(0, 80) || null;
+  return { approval, redirectUri: parameters.get("redirect_uri"), clientName };
 }
 
-export function redirectWithError(
-  request: AuthorizationRequest,
-  error: string,
-) {
-  const redirect = new URL(request.redirectUri);
-  redirect.searchParams.set("error", error);
-  if (request.state) redirect.searchParams.set("state", request.state);
-  globalThis.location.assign(redirect.toString());
-}
-
-export function authorizeWithAuth0(
-  request: AuthorizationRequest,
-  writeGranted: boolean,
-) {
-  const auth0Domain = clientEnv.VITE_AUTH0_DOMAIN;
+/** The gateway origin. The approval page sends decisions only there. */
+export function gatewayOrigin(): string | null {
   const audience = clientEnv.VITE_AGENT_MCP_AUDIENCE;
-  if (!auth0Domain || !audience) {
-    redirectWithError(request, "server_error");
-    return;
+  if (!audience) return null;
+  try {
+    return new URL(audience).origin;
+  } catch {
+    return null;
   }
-  const auth0 = new URL(`https://${auth0Domain}/authorize`);
-  auth0.searchParams.set("client_id", request.clientId);
-  auth0.searchParams.set("redirect_uri", request.redirectUri);
-  auth0.searchParams.set("response_type", "code");
-  auth0.searchParams.set(
-    "scope",
-    selectedScopes(request, writeGranted).join(" "),
-  );
-  auth0.searchParams.set("audience", audience);
-  auth0.searchParams.set("prompt", "consent");
-  if (request.state) auth0.searchParams.set("state", request.state);
-  const parameters = new URLSearchParams(globalThis.location.search);
-  for (const name of ["code_challenge", "code_challenge_method", "resource"]) {
-    const value = parameters.get(name);
-    if (value) auth0.searchParams.set(name, value);
-  }
-  globalThis.location.assign(auth0.toString());
 }
 
-function selectedScopes(request: AuthorizationRequest, writeGranted: boolean) {
-  return [
-    ...new Set([
-      ...request.requestedScopes.filter((scope) =>
-        PASSTHROUGH_SCOPES.has(scope),
-      ),
-      ...REQUIRED_SCOPES,
-      ...(writeGranted ? OPTIONAL_SCOPES : []),
-    ]),
-  ];
+/** Sends the decision to the gateway. The gateway continues to Auth0 only on approve. */
+export function sendDecision(
+  request: AuthorizationRequest,
+  decision: "approve" | "deny",
+  preset: AccessPreset,
+): boolean {
+  const origin = gatewayOrigin();
+  if (!origin) return false;
+  const url = new URL("/oauth/approve", origin);
+  url.searchParams.set("approval", request.approval);
+  url.searchParams.set("decision", decision);
+  if (decision === "approve") url.searchParams.set("preset", preset);
+  globalThis.location.assign(url.toString());
+  return true;
+}
+
+/** The host the access goes to, for the approval screen. Falls back to the raw value. */
+export function describeRedirectTarget(redirectUri: string | null) {
+  if (!redirectUri) return "";
+  try {
+    return new URL(redirectUri).host || redirectUri;
+  } catch {
+    return redirectUri;
+  }
 }

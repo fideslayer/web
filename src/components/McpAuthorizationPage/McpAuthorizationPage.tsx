@@ -1,0 +1,126 @@
+import { useState } from "react";
+import type {
+  AccessPreset,
+  AuthorizationRequest,
+} from "../../auth/mcp-authorization-request";
+import { useTranslation } from "../../i18n";
+import { MCP_AUTHORIZATION_COPY } from "./mcp-authorization-copy";
+import { McpAuthorizationFrame } from "./McpAuthorizationFrame";
+import { McpAuthorizationFooter } from "./McpAuthorizationFooter";
+import { McpAuthorizationOptions } from "./McpAuthorizationOptions";
+import { McpAuthorizationSectionRule } from "./McpAuthorizationSectionRule";
+import { McpAuthorizationWho } from "./McpAuthorizationWho";
+import { McpInvalidRequest, McpNoWorkspace } from "./McpAuthorizationStates";
+import "./mcp-authorization-page.css";
+import "./mcp-authorization-controls.css";
+import "./mcp-authorization-layout.css";
+
+export type WorkspaceStatus = "pending" | "error" | "none" | "ready";
+
+export type WorkspaceScope = {
+  id: string;
+  name: string;
+  /** The names of the systems in this workspace. */
+  systems: string[];
+};
+
+type McpAuthorizationPageProps = {
+  request: AuthorizationRequest | null;
+  workspaces: WorkspaceStatus;
+  workspaceScopes?: WorkspaceScope[];
+  email?: string;
+  userId?: string;
+  onRetry?: () => void;
+  onSignOut?: () => void;
+};
+
+export function McpAuthorizationPage({
+  email,
+  onRetry,
+  onSignOut,
+  request,
+  userId,
+  workspaceScopes = [],
+  workspaces,
+}: McpAuthorizationPageProps) {
+  const { locale } = useTranslation();
+  const copy = MCP_AUTHORIZATION_COPY[locale];
+  // Same as you is the approved default. The person can pick Limited.
+  const [preset, setPreset] = useState<AccessPreset>("same_as_you");
+
+  if (!request) return <McpInvalidRequest />;
+  if (workspaces === "none") return <McpNoWorkspace userId={userId} />;
+  if (workspaces === "pending") return <McpWorkspacesLoading />;
+  if (workspaces === "error") return <McpWorkspacesError onRetry={onRetry} />;
+
+  const client = request.clientName;
+  const title = client
+    ? copy.allowTitleNamed.replace("{client}", client)
+    : copy.allowTitle;
+
+  return (
+    <McpAuthorizationFrame>
+      <p className="mcp-authorization-eyebrow">{copy.limitedRecommended}</p>
+      <h1 id="mcp-authorization-title">{title}</h1>
+      <div className="mcp-authorization-columns">
+        <section
+          aria-labelledby="mcp-authorization-who"
+          className="mcp-authorization-column"
+        >
+          <McpAuthorizationSectionRule
+            id="mcp-authorization-who"
+            label={copy.sectionWho}
+            number="01"
+          />
+          <McpAuthorizationWho
+            email={email}
+            onSignOut={onSignOut}
+            request={request}
+            scopes={workspaceScopes}
+          />
+        </section>
+        <section
+          aria-labelledby="mcp-authorization-what"
+          className="mcp-authorization-column"
+        >
+          <McpAuthorizationSectionRule
+            id="mcp-authorization-what"
+            label={copy.sectionWhat}
+            number="02"
+          />
+          <McpAuthorizationOptions onPresetChange={setPreset} preset={preset} />
+        </section>
+      </div>
+      <McpAuthorizationFooter preset={preset} request={request} />
+    </McpAuthorizationFrame>
+  );
+}
+
+function McpWorkspacesLoading() {
+  const { locale } = useTranslation();
+  const copy = MCP_AUTHORIZATION_COPY[locale];
+  return (
+    <McpAuthorizationFrame>
+      <p className="mcp-authorization-body">{copy.workspacesLoading}</p>
+    </McpAuthorizationFrame>
+  );
+}
+
+function McpWorkspacesError({ onRetry }: { onRetry?: () => void }) {
+  const { locale } = useTranslation();
+  const copy = MCP_AUTHORIZATION_COPY[locale];
+  return (
+    <McpAuthorizationFrame>
+      <p className="mcp-authorization-status" role="alert">
+        {copy.workspacesError}
+      </p>
+      <button
+        className="mcp-authorization-link"
+        onClick={onRetry}
+        type="button"
+      >
+        {copy.workspacesRetry}
+      </button>
+    </McpAuthorizationFrame>
+  );
+}

@@ -28,7 +28,9 @@ export default function ApplicationLayout({
   return (
     <ClientProviders>
       {pathname === "/oauth/mcp/authorize" ? (
-        children
+        <AuthenticatedRoot>
+          <AuthenticatedRoute>{children}</AuthenticatedRoute>
+        </AuthenticatedRoot>
       ) : (
         <AuthenticatedRoot onRedirectCallback={onRedirectCallback}>
           <AuthenticatedRoute allowDevAuthBypass>

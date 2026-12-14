@@ -34,7 +34,7 @@ export const Hebrew: Story = {
 export const WhyExpanded: Story = {
   play: async ({ canvasElement }) => {
     canvasElement
-      .querySelector<HTMLButtonElement>(".session-expired-disclosure")
+      .querySelector<HTMLButtonElement>(".disclosure-trigger")
       ?.click();
   },
 };
