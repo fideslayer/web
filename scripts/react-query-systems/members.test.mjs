@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { test } from "vitest";
 
 const source = (path) =>
-  readFileSync(resolve(import.meta.dirname, "..", "src", path), "utf8");
+  readFileSync(resolve(import.meta.dirname, "..", "..", "src", path), "utf8");
 
 test("System member access uses keyed TanStack queries and mutations", () => {
   const hooks = source("app/queries/systemMembers.ts");
