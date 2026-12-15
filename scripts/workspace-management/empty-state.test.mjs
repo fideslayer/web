@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "vitest";
 
-const root = new URL("..", import.meta.url).pathname;
+const root = new URL("../..", import.meta.url).pathname;
 const read = (path) => readFileSync(join(root, "src", path), "utf8");
 
 test("an authenticated user with a successfully empty Workspace query is sent to creation", () => {
