@@ -16,6 +16,7 @@ const RUN_VERDICT_TRANSLATIONS = {
     "ui.runVerdict.liveLogLabel": "Live log",
     "ui.runVerdict.bugVideoCaption": "Bug video recorded by the agent",
     "ui.runVerdict.openRun": "Open run",
+    "ui.runVerdict.seeRunReport": "See the run report",
     "ui.runVerdict.promptText":
       "Open the FidesLayer run {runId} and check its verdict: {runUrl}",
     "ui.notApplicable.missing": "No not-applicable record passes this commit.",

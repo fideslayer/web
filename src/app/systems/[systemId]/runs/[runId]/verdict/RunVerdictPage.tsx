@@ -45,6 +45,8 @@ export function RunVerdictPage() {
     state === "no-go" ? findBugVideoUrl(evidence?.artifact_manifest) : null;
   const logLines = state === "running" ? liveLogLines(evidence) : [];
   const runHref = APP_PATHS.systemRun(systemId, runId);
+  const search = useSearchParams()?.toString() ?? "";
+  const reportHref = `${APP_PATHS.systemRunReport(systemId, runId)}${search ? `?${search}` : ""}`;
   const { subtitle, body, action } = verdictLines(
     { state, runId, runHref, ...readEnforcementOffParams(useSearchParams()) },
     gateText,
@@ -126,12 +128,22 @@ export function RunVerdictPage() {
           </figcaption>
         </figure>
       ) : null}
-      <Link
-        className={`run-verdict-action run-verdict-action-${tone} run-verdict-action-${action.icon}`}
-        href={action.href}
-      >
-        {action.label}
-      </Link>
+      <div className="run-verdict-actions">
+        <Link
+          className={`run-verdict-action run-verdict-action-${tone} run-verdict-action-${action.icon}`}
+          href={action.href}
+        >
+          {action.label}
+        </Link>
+        {state === "go" || state === "no-go" ? (
+          <Link
+            className={`run-verdict-action run-verdict-action-${tone}`}
+            href={reportHref}
+          >
+            {t("ui.runVerdict.seeRunReport")}
+          </Link>
+        ) : null}
+      </div>
     </section>
   );
 }

@@ -1,0 +1,47 @@
+/* Flows list and the footer actions of the run report. */
+.run-report-flows ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--fl-stroke-width-default) solid currentColor;
+}
+
+.run-report-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: var(--fl-layout-space-4);
+  padding: var(--fl-layout-space-3) 0;
+  border-bottom: var(--fl-stroke-width-default) solid currentColor;
+  color: inherit;
+  text-decoration: none;
+}
+
+.run-report-flow-failed {
+  color: var(--fl-color-nogo);
+}
+
+.run-report-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fl-layout-space-3);
+  margin-top: auto;
+}
+
+.run-report-action {
+  padding: var(--fl-layout-space-3) var(--fl-layout-space-6);
+  background: var(--fl-color-ink);
+  color: var(--fl-color-paper);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.0488rem;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.run-report-action-go {
+  background: var(--fl-color-go);
+}
+
+.run-report-action-no-go {
+  background: var(--fl-color-nogo);
+}

@@ -26,7 +26,11 @@ export const RUN_VERDICT_WORD: Record<RunVerdictState, string> = {
 };
 
 /** The registry gate verdict for one commit, read from GET /api/v1/systems/{id}/pr-validations?sha=. */
-export type GateVerdict = { status: string; run_id: string };
+export type GateVerdict = {
+  status: string;
+  run_id: string;
+  pull_request?: { url: string } | null;
+};
 
 /**
  * Maps one Run to the verdict word. Run lifecycle words come from the Run. A finished Run
