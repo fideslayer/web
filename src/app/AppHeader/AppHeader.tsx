@@ -11,7 +11,7 @@ import { useAppState } from "../state";
 import "./AppHeader.css";
 import "./AppHeader-controls.css";
 
-type CopyState = "idle" | "copied" | "failed";
+export type CopyState = "idle" | "copied" | "failed";
 
 type AppHeaderProperties = {
   activeSystemId?: string | null;

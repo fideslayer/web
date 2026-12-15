@@ -1,4 +1,4 @@
-/* Swiss verdict page for a Run. Masthead styles come from enforcement-off-masthead.css. */
+/* Swiss verdict page for a Run. Masthead styles come from src/app/AppHeader/AppHeader.css. */
 .run-verdict-page {
   box-sizing: border-box;
   display: flex;
