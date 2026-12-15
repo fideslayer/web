@@ -5,10 +5,7 @@ import { useParams, useSearchParams } from "next/navigation";
 import { useTranslation } from "../../../../i18n";
 import { APP_PATHS } from "../../../paths";
 import { useSystemQuery } from "../../../queries/workspaceData";
-import {
-  EnforcementOffMasthead,
-  type CopyState,
-} from "./EnforcementOffMasthead";
+import { AppHeader, type CopyState } from "../../../AppHeader/AppHeader";
 import { SystemSettingsResourceState } from "../settings/SystemSettingsResourceState";
 import { systemSettingsResourceState } from "../settings/system-settings-resource-state";
 
@@ -76,10 +73,7 @@ export function EnforcementOffPage() {
       className="enforcement-off-page"
       aria-labelledby="enforcement-off-title"
     >
-      <EnforcementOffMasthead
-        copyState={copyState}
-        onCopy={() => void copyAgentPrompt()}
-      />
+      <AppHeader copyState={copyState} onCopy={() => void copyAgentPrompt()} />
 
       <div className="enforcement-off-rule-heavy" />
 

@@ -3,10 +3,7 @@ import { useParams, useSearchParams } from "next/navigation";
 import { useState } from "react";
 
 import { APP_PATHS } from "../../../paths";
-import {
-  EnforcementOffMasthead,
-  type CopyState,
-} from "../enforcement-off/EnforcementOffMasthead";
+import { AppHeader, type CopyState } from "../../../AppHeader/AppHeader";
 import { readEnforcementOffParams } from "../enforcement-off/enforcement-off-params";
 import {
   RUN_VERDICT_WORD,
@@ -50,10 +47,7 @@ export function NoRunPage() {
 
   return (
     <section className="run-verdict-page" aria-labelledby="no-run-title">
-      <EnforcementOffMasthead
-        copyState={copyState}
-        onCopy={() => void copyAgentPrompt()}
-      />
+      <AppHeader copyState={copyState} onCopy={() => void copyAgentPrompt()} />
       <div className="run-verdict-rule-heavy" />
       <div className="run-verdict-section-header">
         <span aria-hidden="true" className="run-verdict-rule-thin" />
