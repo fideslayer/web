@@ -8,8 +8,7 @@ import { selectAgentRuntimeAvailable } from "../features/agent/agent-selectors";
 import { selectSystem } from "../features/system-navigation/system-navigation-slice";
 import { useTranslation } from "../i18n";
 import { AppIconLinks } from "./AppIconLinks";
-import { NavbarBreadcrumbs } from "./NavbarBreadcrumbs";
-import { NavbarControls } from "./NavbarControls";
+import { AppHeader } from "./AppHeader/AppHeader";
 import { useAppDispatch, useAppSelector } from "./hooks";
 import { APP_PATHS } from "./paths";
 import { useAppState } from "./state";
@@ -65,40 +64,9 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className={`layout ${isFullWidthLayout ? "layout--full-width" : ""}`}>
       <AppIconLinks />
-      <nav className="top-navbar">
-        <Link
-          href={APP_PATHS.home}
-          className="brand-link"
-          onClick={() => {
-            setSelectedSystemId(null);
-          }}
-        >
-          <span className="brand-lockup">
-            <span className="brand-icon" aria-hidden="true" />
-            {/* Product name is a non-translatable brand identifier. */}
-            {/* eslint-disable-next-line i18next/no-literal-string */}
-            <span className="brand-name">FidesLayer</span>
-          </span>
-        </Link>
-        {isDynamicDashboard ? (
-          <span className="navbar-breadcrumbs" aria-current="page">
-            {t("app.layout.dynamicDashboard")}
-          </span>
-        ) : (
-          <NavbarBreadcrumbs activeSystemId={activeSystemId} />
-        )}
-        <NavbarControls
-          activeSystemId={activeSystemId}
-          decideWorkspaceImport={decideWorkspaceImport}
-          exportWorkspace={exportWorkspace}
-          planWorkspaceImport={planWorkspaceImport}
-          isLoading={workspacesLoading}
-          selectedWorkspaceId={selectedWorkspaceId}
-          setSelectedSystemId={setSelectedSystemId}
-          setSelectedWorkspaceId={setSelectedWorkspaceId}
-          workspaces={workspaces}
-        />
-      </nav>
+      <div className="top-navbar">
+        <AppHeader activeSystemId={activeSystemId} />
+      </div>
       {systemNavigation ? (
         <SystemNavigation
           environmentsLabel={t("ui.system.environments")}

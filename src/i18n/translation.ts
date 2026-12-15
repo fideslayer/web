@@ -70,6 +70,8 @@ const ENGLISH_TRANSLATIONS = {
   "app.layout.newFlow": "+ New flow",
   "app.layout.create": "Create",
   "app.layout.createMenuAria": "Create menu",
+  "app.layout.createIn": "Create in {name}",
+  "app.layout.accountSettings": "Account settings",
   "app.layout.createSystem": "Create system",
   "app.layout.createFlow": "Create flow",
   "app.layout.createReport": "Create report",
