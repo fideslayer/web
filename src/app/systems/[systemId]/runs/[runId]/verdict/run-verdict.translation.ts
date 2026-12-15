@@ -1,6 +1,6 @@
 // cspell:disable
 
-import { RUN_VERDICT_TRANSLATIONS_LOCALES } from "./system-run-verdict.translation.locales";
+import { RUN_VERDICT_TRANSLATIONS_LOCALES } from "./run-verdict.translation.locales";
 
 const RUN_VERDICT_TRANSLATIONS = {
   en: {
