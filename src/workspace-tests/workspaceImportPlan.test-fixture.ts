@@ -1,4 +1,4 @@
-import type { RegistryWorkspaceImportPlan } from "./workspaceImportPlan";
+import type { RegistryWorkspaceImportPlan } from "../workspaceImportPlan";
 
 export const registryPlan: RegistryWorkspaceImportPlan = {
   plan_id: "plan-1",

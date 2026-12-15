@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { presentWorkspaceImportPlan } from "./workspaceImportPlan";
+import { presentWorkspaceImportPlan } from "../workspaceImportPlan";
 import { registryPlan } from "./workspaceImportPlan.test-fixture";
 
 describe("presentWorkspaceImportPlan", () => {
