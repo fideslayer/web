@@ -3,7 +3,7 @@ import { useTranslation } from "../../../../../../i18n";
 import {
   runVerdictText,
   type RunVerdictTranslationKey,
-} from "../../../../../../i18n/additional/system-run-verdict.translation";
+} from "./run-verdict.translation";
 import { useSearchParams } from "next/navigation";
 import { requestApi } from "../../../../../../apiClient";
 import type {
