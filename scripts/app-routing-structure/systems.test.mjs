@@ -108,17 +108,17 @@ test("system UI models flows and environments as sibling resources", () => {
   );
   assert.match(
     surface,
-    /selectedSystemName|selectedEnvironment/,
+    /selectedSystemId|selectedEnvironment/,
     "UI should keep execution context explicit",
   );
   assert.match(
     surface,
-    /selectedSystemName/,
+    /selectedSystemId/,
     "run setup should keep the selected System explicit",
   );
   assert.match(
     surface,
-    /Flow belongs to a System|selectedSystemName/,
+    /Flow belongs to a System|selectedSystemId/,
     "run setup should keep Flows reusable within their System",
   );
   assert.doesNotMatch(

@@ -9,6 +9,11 @@ export const ENVIRONMENTS_TRANSLATIONS_LOCALES = {
     "ui.environments.systemMissingTitle": "सिस्टम उपलब्ध नहीं है",
     "ui.environments.systemMissingDescription":
       "यह सिस्टम अब उपलब्ध नहीं है, इसलिए इसके परिवेश प्रबंधित नहीं किए जा सकते।",
+    "ui.env.sharedList": "साझा सूची",
+    "ui.env.systemList": "इस सिस्टम की सूची",
+    "ui.env.usingShared":
+      "साझा सूची उपयोग हो रही है। इस सिस्टम की अपनी सूची बनाने के लिए एक वातावरण जोड़ें।",
+    "ui.env.selected": "चयनित",
   },
   es: {
     "ui.environments.eyebrow": "Sistemas",
@@ -18,6 +23,11 @@ export const ENVIRONMENTS_TRANSLATIONS_LOCALES = {
     "ui.environments.systemMissingTitle": "El sistema no está disponible",
     "ui.environments.systemMissingDescription":
       "Este sistema ya no está disponible, por lo que sus entornos no se pueden gestionar.",
+    "ui.env.sharedList": "Lista compartida",
+    "ui.env.systemList": "Lista de este sistema",
+    "ui.env.usingShared":
+      "Se usa la lista compartida. Añade un entorno para dar a este sistema su propia lista.",
+    "ui.env.selected": "Seleccionado",
   },
   he: {
     "ui.environments.eyebrow": "מערכות",
@@ -26,5 +36,10 @@ export const ENVIRONMENTS_TRANSLATIONS_LOCALES = {
     "ui.environments.systemMissingTitle": "המערכת אינה זמינה",
     "ui.environments.systemMissingDescription":
       "המערכת הזו אינה זמינה עוד, ולכן לא ניתן לנהל את הסביבות שלה.",
+    "ui.env.sharedList": "רשימה משותפת",
+    "ui.env.systemList": "הרשימה של מערכת זו",
+    "ui.env.usingShared":
+      "בשימוש הרשימה המשותפת. הוסף סביבה כדי לתת למערכת זו רשימה משלה.",
+    "ui.env.selected": "נבחר",
   },
 };

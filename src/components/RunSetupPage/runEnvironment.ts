@@ -1,62 +1,44 @@
 export interface EnvironmentPromptDraft {
   id: string;
+  /** Owning System. Absent for an entry in the shared default list. */
   systemId?: string;
-  systemName?: string;
   name: string;
   prompt: string;
 }
 
 export interface EnvironmentPromptState {
   selectedEnvironment: string;
-  selectedSystemName?: string;
   environments: EnvironmentPromptDraft[];
 }
 
-export function systemName(
-  environment?: EnvironmentPromptDraft | null,
-): string {
-  return environment?.systemName?.trim() || "Primary website";
-}
-
-export function systemNames(state: EnvironmentPromptState): string[] {
-  return [...new Set(state.environments.map(systemName))];
-}
-
-export function selectedSystemName(state: EnvironmentPromptState): string {
-  const selected = state.environments.find(
-    (environment) => environment.id === state.selectedEnvironment,
-  );
-  return (
-    state.selectedSystemName?.trim() ||
-    systemName(selected) ||
-    systemNames(state)[0] ||
-    ""
-  );
-}
-
+/** A System uses its own list when it has one, else the shared list. */
 export function environmentsForSystem(
-  state: EnvironmentPromptState,
-  system?: string,
+  environments: EnvironmentPromptDraft[],
+  systemId?: string | null,
 ): EnvironmentPromptDraft[] {
-  const selectedSystem = system ?? selectedSystemName(state);
-  return state.environments.filter(
-    (environment) => systemName(environment) === selectedSystem,
-  );
+  const own = systemId
+    ? environments.filter((environment) => environment.systemId === systemId)
+    : [];
+  return own.length > 0
+    ? own
+    : environments.filter((environment) => !environment.systemId);
 }
 
-export function selectedEnvironmentKey(state: EnvironmentPromptState): string {
-  return selectedEnvironment(state)?.name.trim() || state.selectedEnvironment;
-}
-
+/** The Run's System picks its own list, else the shared list; the selected key wins when it resolves. */
 // screenshot-policy: nonvisual-query-rewire (request normalization only)
 export function selectedEnvironmentReference(
   state: EnvironmentPromptState,
-  fallbackSystemId?: string | null,
+  systemId?: string | null,
 ) {
-  const environment = selectedEnvironment(state);
-  const key = environment?.name.trim() || environment?.id;
-  const system_id = environment?.systemId?.trim() || fallbackSystemId?.trim();
-  return key && system_id ? { key, system_id } : null;
+  const system_id = systemId?.trim();
+  if (!system_id) return null;
+  const choices = environmentsForSystem(state.environments, system_id);
+  const chosen =
+    choices.find(
+      (environment) => environment.id === state.selectedEnvironment,
+    ) ?? choices[0];
+  const key = chosen?.name.trim();
+  return key ? { key, system_id } : null;
 }
 
 export function updateEnvironment(
@@ -76,45 +58,29 @@ export function removeEnvironment<T extends EnvironmentPromptState>(
   const environments = state.environments.filter(
     (environment) => environment.id !== id,
   );
-  const selected = environments[0];
   return {
     ...state,
     environments,
-    selectedEnvironment: selected?.id ?? "",
-    selectedSystemName: systemName(selected),
+    selectedEnvironment: environments[0]?.id ?? "",
   };
+}
+
+export function selectedEnvironmentKey(state: EnvironmentPromptState): string {
+  return selectedEnvironment(state)?.name.trim() || state.selectedEnvironment;
 }
 
 export function selectedEnvironment(
   state: EnvironmentPromptState,
 ): EnvironmentPromptDraft | undefined {
-  const exact = state.environments.find(
-    (environment) => environment.id === state.selectedEnvironment,
-  );
-  if (exact) return exact;
-  return environmentsForSystem(state)[0] ?? state.environments[0];
-}
-
-export function environmentMap(state: EnvironmentPromptState) {
-  return Object.fromEntries(
-    state.environments
-      .map(
-        (environment) =>
-          [
-            environment.name.trim(),
-            {
-              prompt: environment.prompt.trim(),
-              system_id: environment.systemId?.trim() || undefined,
-            },
-          ] as const,
-      )
-      .filter(([name, environment]) => name && environment.prompt),
+  return (
+    state.environments.find(
+      (environment) => environment.id === state.selectedEnvironment,
+    ) ?? state.environments[0]
   );
 }
 
 export function environmentPreview(state: EnvironmentPromptState) {
   const environment = selectedEnvironment(state);
-  if (!environment) return "Missing system environment";
-  const name = environment.name.trim() || "Unnamed environment";
-  return `${systemName(environment)} · ${name}`;
+  if (!environment) return "Missing environment prompt";
+  return environment.name.trim() || "Unnamed environment";
 }

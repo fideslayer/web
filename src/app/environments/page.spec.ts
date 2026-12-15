@@ -2,11 +2,11 @@ import { readFile } from "node:fs/promises";
 import { describe, expect, it } from "vitest";
 
 describe("EnvironmentsPage management scope", () => {
-  it("shows only system-scoped environment management", async () => {
+  it("shows the shared list without a System and that System's list with one", async () => {
     const page = await readFile(new URL("./page.tsx", import.meta.url), "utf8");
 
     expect(page).toContain("systemId={systemId}");
-    expect(page).toContain("systemName={system.name}");
+    expect(page).toContain("<EnvironmentSettings managementOnly />");
     expect(page).not.toContain("SystemRunModelMap");
     expect(page).not.toContain("flowCreationPath");
   });

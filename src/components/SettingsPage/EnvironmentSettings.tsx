@@ -11,31 +11,24 @@ import { environmentSettingsResourceState } from "./environment-settings-resourc
 import { useEnvironmentSettingsState } from "./useEnvironmentSettingsState";
 import type { EnvironmentSettingsProps } from "./useEnvironmentSettingsState";
 
+/** Edits the shared list when `systemId` is absent, else that System's own list. */
 export function EnvironmentSettings({
   flowCreationPath,
   managementOnly = false,
   systemId,
-  systemName,
   ...props
 }: EnvironmentSettingsProps & {
   flowCreationPath?: string;
   managementOnly?: boolean;
-  systemId?: string;
-  systemName?: string;
 } = {}) {
-  const Editor = managementOnly
-    ? EnvironmentManagementEditor
-    : EnvironmentEditor;
-  const settings = useEnvironmentSettingsState(props);
+  const settings = useEnvironmentSettingsState({ ...props, systemId });
   const resourceState = environmentSettingsResourceState(
     settings.loading,
     settings.resourceUnavailable,
   );
-  const scopedEnvironments = systemId
-    ? settings.state.environments.filter(
-        (environment) => environment.systemId === systemId,
-      )
-    : settings.state.environments;
+  const scopedEnvironments = settings.state.environments.filter(
+    (environment) => (environment.systemId ?? undefined) === systemId,
+  );
   const selected =
     scopedEnvironments.find(
       (environment) => environment.id === settings.selected?.id,
@@ -79,21 +72,33 @@ export function EnvironmentSettings({
             : "environment-management-layout"
         }
       >
-        <Editor
-          environments={scopedEnvironments}
-          error={error}
-          loading={loading}
-          selectedId={selected?.id}
-          systemId={systemId}
-          systemName={systemName}
-          systems={settings.systems}
-          onCreateEnvironment={settings.openCreateModal}
-
-          onRemove={settings.remove}
-          onSelect={settings.select}
-          onSystemRename={settings.renameSystem}
-          onUpdate={settings.update}
-        />
+        {managementOnly ? (
+          <EnvironmentManagementEditor
+            environments={scopedEnvironments}
+            error={error}
+            loading={loading}
+            selectedId={selected?.id}
+            systemId={systemId}
+            onCreateEnvironment={settings.openCreateModal}
+            onRemove={settings.remove}
+            onSelect={settings.select}
+            onUpdate={settings.update}
+          />
+        ) : (
+          <EnvironmentEditor
+            environments={scopedEnvironments}
+            error={error}
+            loading={loading}
+            selectedId={selected?.id}
+            systemId={systemId}
+            systems={settings.systems}
+            onCreateEnvironment={settings.openCreateModal}
+            onRemove={settings.remove}
+            onSelect={settings.select}
+            onSystemRename={settings.renameSystem}
+            onUpdate={settings.update}
+          />
+        )}
         {!managementOnly ? (
           <EnvironmentRunImpact
             flowCreationPath={flowCreationPath}
@@ -105,7 +110,6 @@ export function EnvironmentSettings({
         <EnvironmentCreateModal
           createDraft={createDraft}
           createError={createError}
-          fixedSystemName={createDraft.systemName}
           onClose={settings.closeCreateModal}
           onCreate={settings.createEnvironment}
           onDraftChange={settings.setCreateDraft}

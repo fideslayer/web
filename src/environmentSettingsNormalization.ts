@@ -1,42 +1,27 @@
 import type {
   EnvironmentSettings,
   EnvironmentSettingsResponse,
-  FlowEnvironment,
 } from "./apiTypes";
 
 export function normalizeEnvironmentSettings(
   settings: EnvironmentSettingsResponse,
 ): EnvironmentSettings {
-  if (!Array.isArray(settings.environments)) {
-    return { environments: settings.environments ?? {} };
-  }
-
-  const environments: Record<string, FlowEnvironment> = {};
-  for (const environment of settings.environments) {
-    const key = environment.reference.key;
-    if (environments[key]) {
-      throw new Error(`Registry returned duplicate Environment key: ${key}`);
-    }
-    environments[key] = {
+  return {
+    notices: settings.notices ?? [],
+    environments: (settings.environments ?? []).map((environment) => ({
+      key: environment.reference.key,
       prompt: environment.prompt,
-      system_id: environment.reference.system_id,
-    };
-  }
-  return { environments };
+      // shortcut: Registry types system_id as string; shared entries arrive null, drop the cast after the Registry shared-list contract lands.
+      system_id: (environment.reference.system_id as string | null) ?? null,
+    })),
+  };
 }
 
 export function serializeEnvironmentSettings(settings: EnvironmentSettings) {
   return {
-    environments: Object.entries(settings.environments).map(
-      ([key, environment]) => {
-        if (!environment.system_id) {
-          throw new Error(`Environment ${key} has no owning System id`);
-        }
-        return {
-          prompt: environment.prompt,
-          reference: { key, system_id: environment.system_id },
-        };
-      },
-    ),
+    environments: settings.environments.map((environment) => ({
+      prompt: environment.prompt,
+      reference: { key: environment.key, system_id: environment.system_id },
+    })),
   };
 }

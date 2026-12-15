@@ -1,27 +1,34 @@
-import {
-  environmentsForSystem,
-  selectedSystemName,
-  systemNames,
-} from "./runEnvironment";
+import { environmentsForSystem } from "./runEnvironment";
 import type { RunSetupState } from "./runSetup";
 import { HelpLabel } from "./SetupHelp";
 import { Badge, NavLink, Paper, Stack, Text } from "@mantine/core";
 import { useTranslation } from "../../i18n";
+import type { SystemRecord } from "../../systems";
 
 interface Props {
   state: RunSetupState;
+  systems: SystemRecord[];
   onChange: (patch: Partial<RunSetupState>) => void;
 }
 
-export function IntegratedEnvironmentSetup({ state, onChange }: Props) {
+export function IntegratedEnvironmentSetup({
+  state,
+  systems,
+  onChange,
+}: Props) {
   const { t } = useTranslation();
-  const systems = systemNames(state);
-  const selectedSystem = selectedSystemName(state);
+  const selectedSystem = systems.find(
+    (system) => system.id === state.selectedSystemId,
+  );
 
-  const chooseSystem = (system: string) => {
-    const firstEnvironment = environmentsForSystem(state, system)[0];
+  // The run uses the System's own list when it has one, else the shared list.
+  const chooseSystem = (systemId: string) => {
+    const firstEnvironment = environmentsForSystem(
+      state.environments,
+      systemId,
+    )[0];
     onChange({
-      selectedSystemName: system,
+      selectedSystemId: systemId,
       selectedEnvironment: firstEnvironment?.id ?? "",
     });
   };
@@ -48,7 +55,7 @@ export function IntegratedEnvironmentSetup({ state, onChange }: Props) {
             active
             aria-current="true"
             color="fidesBlue"
-            label={selectedSystem}
+            label={selectedSystem?.name ?? ""}
             rightSection={
               <Badge color="fidesBlue" size="sm" variant="light">
                 Selected
@@ -57,19 +64,19 @@ export function IntegratedEnvironmentSetup({ state, onChange }: Props) {
             variant="light"
           />
         </Paper>
-        {systems.some((system) => system !== selectedSystem) && (
+        {systems.some((system) => system.id !== state.selectedSystemId) && (
           <Text c="dimmed" fw={700} mt="xs" size="xs" tt="uppercase">
             {t("wf.setup.otherSystems")}
           </Text>
         )}
         {systems
-          .filter((system) => system !== selectedSystem)
+          .filter((system) => system.id !== state.selectedSystemId)
           .map((system) => (
-            <Paper key={system} p="xs" radius="md" withBorder>
+            <Paper key={system.id} p="xs" radius="md" withBorder>
               <NavLink
                 className="system-choice"
-                label={system}
-                onClick={() => chooseSystem(system)}
+                label={system.name}
+                onClick={() => chooseSystem(system.id)}
                 variant="subtle"
               />
             </Paper>

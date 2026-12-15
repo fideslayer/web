@@ -1,6 +1,7 @@
 // screenshot-policy: nonvisual-query-rewire (Registry report type only)
 import type { Flow, SystemReport } from "../../api";
 import { useTranslation } from "../../i18n";
+import type { SystemRecord } from "../../systems";
 import { ChangeContextSetup } from "./ChangeContextSetup";
 import { FlowBundleSetup } from "./FlowBundleSetup";
 import { IntegratedEnvironmentSetup } from "./IntegratedEnvironmentSetup";
@@ -13,15 +14,29 @@ interface Props {
   reports: SystemReport[];
   state: RunSetupState;
   step: SetupStepKey;
+  systems: SystemRecord[];
   onChange: (patch: Partial<RunSetupState>) => void;
 }
 
-export function RunSetupStep({ flows, reports, state, step, onChange }: Props) {
+export function RunSetupStep({
+  flows,
+  reports,
+  state,
+  step,
+  systems,
+  onChange,
+}: Props) {
   switch (step) {
     case "change":
       return <ChangeContextSetup state={state} onChange={onChange} />;
     case "environment":
-      return <IntegratedEnvironmentSetup state={state} onChange={onChange} />;
+      return (
+        <IntegratedEnvironmentSetup
+          state={state}
+          systems={systems}
+          onChange={onChange}
+        />
+      );
     case "flows":
       return (
         <FlowBundleSetup flows={flows} state={state} onChange={onChange} />

@@ -52,7 +52,7 @@ test("System IDs are stable routing, membership, and environment boundaries", ()
   assert.match(systemApi, /getSystem: \(systemId: string\)/);
   assert.match(systemApi, /updateSystem: \(systemId: string, name: string\)/);
   assert.match(systemApi, /`\/systems\/\$\{encodeURIComponent\(systemId\)\}`/);
-  assert.match(environmentTypes, /system_id\?: string \| null/);
+  assert.match(environmentTypes, /system_id: string \| null/);
   assert.doesNotMatch(environmentTypes, /system_name\?:/);
   assert.match(environmentDrafts, /systemId\?: string/);
   assert.match(groups, /environment\.systemId/);

@@ -11,10 +11,10 @@ export interface EnvironmentEditorProps {
   error: string | null;
   loading: boolean;
   selectedId: string | undefined;
+  /** Undefined edits the shared list; a System id edits that System's own list. */
   systemId?: string;
-  systemName?: string;
   systems: SystemRecord[];
-  onCreateEnvironment: (systemId: string, systemName: string) => void;
+  onCreateEnvironment: (systemId?: string) => void;
 
   onRemove: (id: string) => void;
   onSelect: (id: string) => void;
@@ -27,10 +27,8 @@ export function EnvironmentEditor({
   loading,
   selectedId,
   systemId,
-  systemName,
   systems,
   onCreateEnvironment,
-
   onRemove,
   onSelect,
   onSystemRename,
@@ -76,8 +74,8 @@ export function EnvironmentEditor({
             onUpdate={onUpdate}
           />
         ))}
-        {systemId && systemName && environments.length === 0 ? (
-          <Button onClick={() => onCreateEnvironment(systemId, systemName)}>
+        {environments.length === 0 ? (
+          <Button onClick={() => onCreateEnvironment(systemId)}>
             {t("wf.settings.addEnvironment")}
           </Button>
         ) : null}

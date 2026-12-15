@@ -18,7 +18,7 @@ interface SystemCardProps {
     environments: { environment: EnvironmentPromptDraft; index: number }[];
   };
   selectedId: string | undefined;
-  onCreateEnvironment: (systemId: string, systemName: string) => void;
+  onCreateEnvironment: (systemId?: string) => void;
   onRemove: (id: string) => void;
   onSelect: (id: string) => void;
   onSystemRename: (systemId: string, nextName: string) => void;
@@ -51,7 +51,9 @@ export function SystemCard({
               {t("wf.setup.system")}
             </HelpLabel>
           </span>
-          <strong>{group.systemName}</strong>
+          <strong>
+            {group.systemId ? group.systemName : t("ui.env.sharedList")}
+          </strong>
           <span className="muted">
             {group.environments.length} {t("ui.env.environments")}
           </span>
@@ -62,35 +64,39 @@ export function SystemCard({
           </HelpLabel>
           <Button
             variant="default"
-            onClick={() =>
-              onCreateEnvironment(group.systemId, group.systemName)
-            }
+            onClick={() => onCreateEnvironment(group.systemId || undefined)}
           >
             {t("wf.settings.addEnvironment")}
           </Button>
-          <Link
-            className="use-in-run-link"
-            href={
-              selectedWorkspace
-                ? APP_PATHS.workspaceSystem(
-                    workspaceUrlSegment(selectedWorkspace.name),
-                    group.systemId,
-                  )
-                : APP_PATHS.system(group.systemId)
-            }
-          >
-            {t("wf.setup.manageSystems")}
-          </Link>
+          {group.systemId ? (
+            <Link
+              className="use-in-run-link"
+              href={
+                selectedWorkspace
+                  ? APP_PATHS.workspaceSystem(
+                      workspaceUrlSegment(selectedWorkspace.name),
+                      group.systemId,
+                    )
+                  : APP_PATHS.system(group.systemId)
+              }
+            >
+              {t("wf.setup.manageSystems")}
+            </Link>
+          ) : null}
         </div>
       </div>
-      <TextInput
-        label={t("wf.settings.systemName")}
-        aria-label={`${group.systemName} system display name`}
-        value={name}
-        onChange={(event) => setName(event.target.value)}
-        onBlur={() => onSystemRename(group.systemId, name)}
-      />
-      <SystemMembersManager systemId={group.systemId} />
+      {group.systemId ? (
+        <>
+          <TextInput
+            label={t("wf.settings.systemName")}
+            aria-label={`${group.systemName} system display name`}
+            value={name}
+            onChange={(event) => setName(event.target.value)}
+            onBlur={() => onSystemRename(group.systemId, name)}
+          />
+          <SystemMembersManager systemId={group.systemId} />
+        </>
+      ) : null}
       <div className="system-environment-list">
         {group.environments.map(({ environment, index }) => (
           <EnvironmentRow

@@ -33,14 +33,7 @@ export function EnvironmentRunImpact({
       </ol>
       <div className="selected-environment-receipt">
         <span className="summary-label">{t("ui.env.currentPreview")}</span>
-        <strong>
-          {selected?.systemName?.trim() || t("ui.env.noSystemSelected")}
-        </strong>
-        {selected?.name.trim() ? (
-          <span>
-            {selected.name.trim()} {t("ui.env.environment")}
-          </span>
-        ) : null}
+        <strong>{selected?.name.trim() || t("ui.env.none")}</strong>
         <p>{selected?.prompt.trim() || t("ui.env.addPrompt")}</p>
       </div>
       {flowCreationPath ? (

@@ -6,18 +6,12 @@ import { useSystemQuery } from "../queries/workspaceData";
 import { EnvironmentSystemResourceState } from "./EnvironmentSystemResourceState";
 import { environmentSystemResourceState } from "./environment-system-resource-state";
 
+/** Without a System, this page edits the shared list; with one, that System's own list. */
 export function EnvironmentsPage() {
   const { t } = useTranslation();
   const { systemId: encodedSystemId = "" } =
     useParams<Record<string, string>>() ?? {};
   const systemId = decodeURIComponent(encodedSystemId);
-  const systemQuery = useSystemQuery(systemId);
-  const system = systemQuery.data;
-  const resourceState = environmentSystemResourceState({
-    hasSystem: Boolean(system),
-    isError: systemQuery.isError,
-    isPending: systemQuery.isPending,
-  });
   return (
     <section className="settings-page" aria-labelledby="environments-title">
       <div className="page-header">
@@ -25,19 +19,31 @@ export function EnvironmentsPage() {
         <h2 id="environments-title">{t("ui.environments.title")}</h2>
         <p className="muted">{t("ui.environments.description")}</p>
       </div>
-      {resourceState !== "ready" || !system ? (
-        <EnvironmentSystemResourceState
-          isRetrying={systemQuery.isFetching}
-          onRetry={() => void systemQuery.refetch()}
-          state={resourceState === "ready" ? "missing" : resourceState}
-        />
+      {systemId ? (
+        <SystemEnvironments systemId={systemId} />
       ) : (
-        <EnvironmentSettings
-          managementOnly
-          systemId={systemId}
-          systemName={system.name}
-        />
+        <EnvironmentSettings managementOnly />
       )}
     </section>
   );
+}
+
+function SystemEnvironments({ systemId }: { systemId: string }) {
+  const systemQuery = useSystemQuery(systemId);
+  const system = systemQuery.data;
+  const resourceState = environmentSystemResourceState({
+    hasSystem: Boolean(system),
+    isError: systemQuery.isError,
+    isPending: systemQuery.isPending,
+  });
+  if (resourceState !== "ready" || !system) {
+    return (
+      <EnvironmentSystemResourceState
+        isRetrying={systemQuery.isFetching}
+        onRetry={() => void systemQuery.refetch()}
+        state={resourceState === "ready" ? "missing" : resourceState}
+      />
+    );
+  }
+  return <EnvironmentSettings managementOnly systemId={systemId} />;
 }

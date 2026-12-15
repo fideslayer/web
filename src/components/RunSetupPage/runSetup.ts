@@ -1,10 +1,6 @@
 import type { EnvironmentPromptDraft } from "./runEnvironment";
 import type { ReportTemplateBlock } from "../ReportTemplateEditor/reportTemplate";
-import {
-  environmentPreview,
-  selectedEnvironment,
-  systemName,
-} from "./runEnvironment";
+import { environmentPreview, selectedEnvironment } from "./runEnvironment";
 import { defaultEnvironmentPrompts } from "./environmentPreferences";
 
 type ChangeKind =
@@ -14,7 +10,7 @@ export interface RunSetupState {
   changeKind: ChangeKind;
   changeRef: string;
   changeSummary: string;
-  selectedSystemName: string;
+  selectedSystemId: string;
   selectedEnvironment: string;
   environments: EnvironmentPromptDraft[];
   privateEnvironment: boolean;
@@ -40,7 +36,7 @@ export const initialRunSetup: RunSetupState = {
   changeKind: "manual_check",
   changeRef: "",
   changeSummary: "",
-  selectedSystemName: "Product web app",
+  selectedSystemId: "",
   selectedEnvironment: "staging",
   environments: defaultEnvironmentPrompts,
   privateEnvironment: false,
@@ -57,7 +53,6 @@ export function createInitialRunSetup(): RunSetupState {
   const firstEnvironment = environments[0];
   return {
     ...initialRunSetup,
-    selectedSystemName: systemName(firstEnvironment),
     selectedEnvironment: firstEnvironment?.id ?? "",
     environments,
   };

@@ -15,7 +15,7 @@ test("flow setup chooses a System and resolves its default environment internall
   const surface = `${integratedSetup}\n${runEnvironment}`;
   assert.match(
     surface,
-    /selectedSystemName/,
+    /selectedSystemId/,
     "flow setup should track the selected System separately from the run environment",
   );
   assert.match(
@@ -65,7 +65,7 @@ test("flow setup chooses a System and resolves its default environment internall
   );
   assert.match(
     page,
-    /systemNames\(state\)\.length > 1/,
+    /systems\.length > 1/,
     "the System step should only appear when multiple Systems exist",
   );
   assert.doesNotMatch(

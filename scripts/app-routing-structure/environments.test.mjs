@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-test("environments are managed under their System, not as a global workspace page", () => {
+test("environments are managed as a shared list or under their System", () => {
   const paths = read("app/paths.ts");
   const settingsPage = read("components/SettingsPage/SettingsPage.tsx");
   const environmentsPage = read("app/environments/page.tsx");
@@ -37,7 +37,7 @@ test("environments are managed under their System, not as a global workspace pag
   );
   assert.match(
     environmentsPage,
-    /systemName=/,
+    /systemId=\{systemId\}/,
     "environments page should pass the System scope into the editor",
   );
   assert.match(
@@ -225,7 +225,7 @@ test("system environments persist reusable target prompts without execution plac
   const surface = `${apiTypes}\n${runEnvironment}\n${environmentRow}\n${createModal}`;
   assert.match(
     apiTypes,
-    /RegistryDeploymentEnvironment/,
+    /RegistryEnvironmentSettings/,
     "environment settings API should derive its reusable prompt contract from Registry",
   );
   assert.match(

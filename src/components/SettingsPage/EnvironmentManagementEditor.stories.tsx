@@ -19,12 +19,9 @@ const meta = {
     loading: false,
     selectedId: "staging",
     systemId: "storefront",
-    systemName: "Storefront",
-    systems: [],
     onCreateEnvironment: () => undefined,
     onRemove: () => undefined,
     onSelect: () => undefined,
-    onSystemRename: () => undefined,
     onUpdate: () => undefined,
   },
   render: (args) => (
