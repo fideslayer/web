@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useParams, useSearchParams } from "next/navigation";
 import { useState } from "react";
 
-import { systemApi } from "../../../../src/apiSystems";
+import { systemApi } from "../../../../src/api-modules/systems";
 import {
   AppHeader,
   type CopyState,

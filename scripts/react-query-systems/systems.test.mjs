@@ -42,7 +42,7 @@ test("systems derive their persisted environment data from TanStack Query", () =
 });
 
 test("System IDs are stable routing, membership, and environment boundaries", () => {
-  const systemApi = source("apiSystems.ts");
+  const systemApi = source("api-modules/systems.ts");
   const environmentTypes = source("apiTypes.ts");
   const environmentDrafts = source("components/RunSetupPage/runEnvironment.ts");
   const groups = source("components/SettingsPage/environmentSystemGroups.ts");
