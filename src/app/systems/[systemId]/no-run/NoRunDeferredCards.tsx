@@ -3,8 +3,7 @@ import { useRunVerdictText } from "../runs/[runId]/verdict/run-verdict-state";
 
 // Hidden until the new design covers these cards (fideslayer/web#975).
 // Set to true to show Run manually and FidesLayer setup again.
-// eslint-disable-next-line @typescript-eslint/no-inferrable-types -- boolean keeps the hidden branch type-checked
-const NO_RUN_DEFERRED_CARDS_ENABLED: boolean = false;
+const NO_RUN_DEFERRED_CARDS_ENABLED = false;
 
 type NoRunDeferredCardsProperties = { flowsPath: string; settingsPath: string };
 
