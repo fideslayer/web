@@ -10,7 +10,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto;
   gap: var(--fl-layout-space-4);
-  padding: var(--fl-layout-space-3) 0;
+  padding: var(--fl-layout-space-2) 0;
   border-bottom: var(--fl-stroke-width-default) solid currentColor;
   color: inherit;
   text-decoration: none;
