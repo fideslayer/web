@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { test } from "vitest";
 
 const source = (path) =>
-  readFileSync(resolve(import.meta.dirname, "..", "src", path), "utf8");
+  readFileSync(resolve(import.meta.dirname, "..", "..", "src", path), "utf8");
 
 test("new run setup sources selectable flows from TanStack Query", () => {
   const page = source("app/runs/new/page.tsx");
