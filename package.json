@@ -66,7 +66,7 @@
     "@tiptap/starter-kit": "^3.30.1",
     "lucide-react": "^0.542.0",
     "mermaid": "11.16.1",
-    "next": "15.5.25",
+    "next": "15.5.29",
     "openapi-fetch": "^0.17.0",
     "posthog-js": "1.453.2",
     "react": "^18.3.1",
