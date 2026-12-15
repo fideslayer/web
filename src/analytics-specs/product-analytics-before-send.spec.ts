@@ -11,7 +11,7 @@ const production = { mode: "production", screenshotMode: false };
 /** Reloads the module so each test starts with no started or pending state. */
 async function loadAnalytics() {
   vi.resetModules();
-  return import("./product-analytics");
+  return import("../product-analytics");
 }
 
 /** Runs the before_send hook that the last init call registered. */
