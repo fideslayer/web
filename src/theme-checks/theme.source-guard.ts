@@ -75,7 +75,7 @@ export function assertNoRawSharedElevation(file: string, source: string) {
 }
 
 function assertNoRawSharedLayoutRegressions() {
-  const root = fileURLToPath(new URL("..", import.meta.url));
+  const root = fileURLToPath(new URL("../..", import.meta.url));
   const diff = execFileSync(
     "git",
     ["diff", "--unified=0", "origin/main...HEAD", "--", "src", "*.css"],
@@ -111,7 +111,7 @@ export function assertDirectSemanticTokenUse(
     "git",
     ["ls-files", "--cached", "--others", "--exclude-standard"],
     {
-      cwd: fileURLToPath(new URL("..", import.meta.url)),
+      cwd: fileURLToPath(new URL("../..", import.meta.url)),
       encoding: "utf8",
     },
   )
@@ -127,7 +127,10 @@ export function assertDirectSemanticTokenUse(
   );
   let references = 0;
   for (const file of files) {
-    const source = readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
+    const source = readFileSync(
+      new URL(`../../${file}`, import.meta.url),
+      "utf8",
+    );
     const tokens = source.matchAll(/(--[\w-]+)["']?\s*:|var\(\s*(--[\w-]+)/g);
     for (const [, declaration, reference] of tokens) {
       const token = declaration ?? reference;

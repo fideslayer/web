@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 const MINIMUM_CONTRAST = 4.5;
 const themeCss = readFileSync(
-  fileURLToPath(new URL("./theme.css", import.meta.url)),
+  fileURLToPath(new URL("../theme.css", import.meta.url)),
   "utf8",
 );
 
@@ -71,7 +71,7 @@ function contrastRatio(foreground: string, background: string) {
 
 const themes = ["dark", "light"].map((name) => {
   const css = readFileSync(
-    new URL(`../design-system/build/css/${name}.css`, import.meta.url),
+    new URL(`../../design-system/build/css/${name}.css`, import.meta.url),
     "utf8",
   );
   return {
@@ -136,7 +136,7 @@ it.each([
   "pages/_app.next.tsx",
 ])("loads shared CSS before Web theme state at %s", (entrypoint) => {
   const source = readFileSync(
-    new URL(`../${entrypoint}`, import.meta.url),
+    new URL(`../../${entrypoint}`, import.meta.url),
     "utf8",
   );
   const sharedImport = source.indexOf('design-system/build/css/themes.css"');
