@@ -53,6 +53,8 @@ export const TRANSLATIONS_LOCALES_HE = {
   "app.layout.newFlow": "+ זרימה חדשה",
   "app.layout.create": "יצירה",
   "app.layout.createMenuAria": "תפריט יצירה",
+  "app.layout.createIn": "יצירה ב־{name}",
+  "app.layout.accountSettings": "הגדרות חשבון",
   "app.layout.createSystem": "יצירת מערכת",
   "app.layout.createFlow": "יצירת זרימה",
   "app.layout.createReport": "יצירת דוח",

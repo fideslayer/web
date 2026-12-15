@@ -54,6 +54,8 @@ export const TRANSLATIONS_LOCALES_HI = {
   "app.layout.newFlow": "+ नया प्रवाह",
   "app.layout.create": "बनाएं",
   "app.layout.createMenuAria": "मेनू बनाएं",
+  "app.layout.createIn": "{name} में बनाएं",
+  "app.layout.accountSettings": "खाता सेटिंग्स",
   "app.layout.createSystem": "सिस्टम बनाएं",
   "app.layout.createFlow": "प्रवाह बनाएँ",
   "app.layout.createReport": "रिपोर्ट बनाएं",
