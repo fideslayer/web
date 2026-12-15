@@ -16,9 +16,9 @@ async function loadAnalytics() {
 
 /** Runs the before_send hook that the last init call registered. */
 function sendThroughHook(event: Record<string, unknown>): CaptureResult {
-  const hook = vi.mocked(posthog.init).mock.calls[0][1]?.before_send;
+  const hook: unknown = vi.mocked(posthog.init).mock.calls[0][1]?.before_send;
   if (typeof hook !== "function") throw new Error("before_send not registered");
-  return hook(event as unknown as CaptureResult) as CaptureResult;
+  return hook(event);
 }
 
 describe("product analytics before_send", () => {
