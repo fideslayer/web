@@ -43,13 +43,16 @@ test("keeps the sign-in options after the email field loses focus", async () => 
   );
 
   const input = page.getByRole("textbox");
-  const options = container.querySelector(".ue-options");
+  // createRoot renders async: query the options only once the field shows.
   await expect.element(input).toBeVisible();
-  expect(options?.getAttribute("data-visible")).toBe("false");
+  const visible = () =>
+    container?.querySelector<HTMLElement>(".ue-options")?.dataset.visible;
+  expect(visible()).toBe("false");
 
   await input.click();
-  expect(options?.getAttribute("data-visible")).toBe("true");
+  await expect.poll(visible).toBe("true");
 
-  (document.activeElement as HTMLElement | null)?.blur();
-  expect(options?.getAttribute("data-visible")).toBe("true");
+  const active = document.activeElement;
+  if (active instanceof HTMLElement) active.blur();
+  await expect.poll(visible).toBe("true");
 });

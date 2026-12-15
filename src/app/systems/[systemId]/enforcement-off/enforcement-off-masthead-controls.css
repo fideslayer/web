@@ -1,3 +1,4 @@
+/* Coupling: .navbar-*, .workspace-switcher, .profile-* and Mantine [data-position] below are NavbarControls/Mantine internals. */
 /* Header controls reused from NavbarControls, restyled to Figma "Header actions" (451:419). */
 .enforcement-off-masthead .navbar-utilities {
   flex: 0 1 auto;
@@ -28,7 +29,7 @@
 /* The workspace name reads as text with the Select chevron, like "acme ▾". */
 .enforcement-off-masthead .workspace-switcher input {
   field-sizing: content;
-  min-width: 2rem;
+  min-width: var(--fl-component-control-height-md);
   padding-inline-end: 1.75rem;
   font-size: 0.8125rem;
   font-weight: 500;

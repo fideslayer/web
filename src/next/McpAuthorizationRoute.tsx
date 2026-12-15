@@ -1,9 +1,14 @@
 import { lazy, Suspense, useMemo } from "react";
+import { useQueries } from "@tanstack/react-query";
+import { workspaceApi } from "../apiWorkspace";
 import { useWorkspacesQuery } from "../app/queries/workspaces/useWorkspacesQuery";
 import { AuthLoadingScreen } from "../auth/AuthRouteScreens";
 import { useAuthSession } from "../auth/auth-session-context";
 import { readAuthorizationRequest } from "../auth/mcp-authorization-request";
-import type { WorkspaceStatus } from "../components/McpAuthorizationPage/McpAuthorizationPage";
+import type {
+  WorkspaceScope,
+  WorkspaceStatus,
+} from "../components/McpAuthorizationPage/McpAuthorizationPage";
 import { ClientProviders } from "./ClientProviders";
 
 // Loaded on demand, so the approval screen and its copy stay out of the shared bundle.
@@ -21,11 +26,23 @@ export default function McpAuthorizationRoute() {
   );
 }
 
-/** Signed-in person only: loads their workspaces, then shows the approval page. */
+/** Signed-in person only: loads their workspaces and each workspace's systems, then shows the approval page. */
 function McpAuthorizationGate() {
   const request = useMemo(readAuthorizationRequest, []);
   const session = useAuthSession();
   const workspaces = useWorkspacesQuery();
+  const list = workspaces.data ?? [];
+  const systems = useQueries({
+    queries: list.map((workspace) => ({
+      queryKey: ["mcp-authorization-systems", workspace.id],
+      queryFn: () => workspaceApi.listSystems(workspace.id),
+    })),
+  });
+  const scopes: WorkspaceScope[] = list.map((workspace, index) => ({
+    id: workspace.id,
+    name: workspace.name,
+    systems: (systems[index]?.data ?? []).map((system) => system.name),
+  }));
   const status: WorkspaceStatus = workspaces.isError
     ? "error"
     : !workspaces.data
@@ -36,9 +53,12 @@ function McpAuthorizationGate() {
   return (
     <Suspense fallback={<AuthLoadingScreen />}>
       <LazyMcpAuthorizationPage
+        email={session?.email}
         onRetry={() => void workspaces.refetch()}
+        onSignOut={session?.onSignOut}
         request={request}
         userId={session?.userId}
+        workspaceScopes={scopes}
         workspaces={status}
       />
     </Suspense>

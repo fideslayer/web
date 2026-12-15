@@ -21,7 +21,7 @@
 
 @media (min-width: 60rem) {
   .mcp-authorization-page {
-    padding: var(--fl-layout-space-8) var(--fl-layout-space-16, 4rem);
+    padding: var(--fl-layout-space-8) var(--fl-layout-space-16);
   }
 
   .mcp-authorization-columns {
