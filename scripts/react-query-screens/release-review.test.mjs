@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { test } from "vitest";
 
 const source = (path) =>
-  readFileSync(resolve(import.meta.dirname, "..", "src", path), "utf8");
+  readFileSync(resolve(import.meta.dirname, "..", "..", "src", path), "utf8");
 
 test("release review composes cached flow, run, and validation data", () => {
   const page = source("app/release-review/page.tsx");
