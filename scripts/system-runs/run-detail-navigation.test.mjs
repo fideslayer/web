@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "vitest";
 
-const root = new URL("..", import.meta.url).pathname;
+const root = new URL("../..", import.meta.url).pathname;
 
 test("System-scoped Run details preserve a safe return destination", () => {
   const page = readFileSync(`${root}src/app/runs/[runId]/page.tsx`, "utf8");
