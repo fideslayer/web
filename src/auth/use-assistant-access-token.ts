@@ -1,4 +1,4 @@
-import type { AuthTokenOptions } from "./auth-session-types";
+import type { AuthTokenOptions } from "./session/auth-session-types";
 import { assistantAuthorizationScope } from "./authConfig";
 import { useRefreshingAccessToken } from "./use-refreshing-access-token";
 

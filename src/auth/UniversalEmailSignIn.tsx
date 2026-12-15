@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import type { AuthLoginOptions } from "./auth-session-types";
+import type { AuthLoginOptions } from "./session/auth-session-types";
 import { Masthead } from "../components/Masthead";
 import { SectionHeader } from "../components/SectionHeader";
 import type { EmailEntryPhase } from "../components/UniversalEmailSignInPage/EmailEntryContent";

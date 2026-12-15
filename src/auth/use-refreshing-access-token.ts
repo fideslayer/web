@@ -1,4 +1,4 @@
-import type { AuthTokenOptions } from "./auth-session-types";
+import type { AuthTokenOptions } from "./session/auth-session-types";
 import { useEffect, useState } from "react";
 import { diagnosticSessionGeneration } from "./auth0-diagnostic-attribution";
 import { accessTokenOptions } from "./access-token-options/access-token-options";

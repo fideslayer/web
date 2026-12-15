@@ -1,4 +1,4 @@
-import type { AuthAppState } from "./auth-session-types";
+import type { AuthAppState } from "./session/auth-session-types";
 
 export function restoreAuthRedirectPath(appState?: AuthAppState): void {
   const returnTo = appState?.returnTo;

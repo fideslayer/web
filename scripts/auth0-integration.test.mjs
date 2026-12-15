@@ -79,7 +79,7 @@ test("Auth0 owns the persisted browser session and token refresh", async () => {
   // Auth0Provider props live in auth0-session.tsx, which AuthenticatedRoot mounts.
   const app = [
     await source("src/auth/AuthenticatedRoot.tsx"),
-    await source("src/auth/auth0-session.tsx"),
+    await source("src/auth/session/auth0-session.tsx"),
   ].join("\n");
   const authenticatedRoute = await source("src/auth/AuthenticatedRoute.tsx");
   const authenticatedSessionProviders = await source(

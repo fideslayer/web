@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseClientEnv } from "../env.schema";
+import { parseClientEnv } from "../../env.schema";
 import {
   DEFAULT_OIDC_SCOPE,
   missingOidcConfigKeys,

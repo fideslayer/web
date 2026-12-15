@@ -3,8 +3,8 @@ import { z } from "zod";
 import { accessTokenOptions } from "./access-token-options/access-token-options";
 import { markAssistantDenied } from "./assistant-bootstrap";
 import { restoreAuthRedirectPath } from "./auth-redirect";
-import type { AuthAppState } from "./auth-session-types";
-import { useAuthSession } from "./auth-session";
+import type { AuthAppState } from "./session/auth-session-types";
+import { useAuthSession } from "./session/auth-session";
 
 const transactionSchema = z.object({
   state: z.string().min(1),

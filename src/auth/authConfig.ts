@@ -3,7 +3,7 @@ import {
   parseOidcConfig,
   resolveAuthProviderKind,
   type OidcRuntimeConfig,
-} from "./auth-provider-config";
+} from "./session/auth-provider-config";
 
 export type Auth0RuntimeConfig = {
   audience: string;

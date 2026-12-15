@@ -1,4 +1,4 @@
-import type { AuthLoginOptions } from "./auth-session-types";
+import type { AuthLoginOptions } from "./session/auth-session-types";
 import { useEffect, useRef, useState } from "react";
 import {
   assistantDenialError,

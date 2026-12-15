@@ -1,4 +1,4 @@
-import type { AuthLoginOptions } from "./auth-session-types";
+import type { AuthLoginOptions } from "./session/auth-session-types";
 import { lazy, Suspense } from "react";
 import { AuthLoadingScreen } from "./AuthRouteScreens";
 

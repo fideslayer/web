@@ -1,4 +1,4 @@
-import type { AuthLoginOptions } from "./auth-session-types";
+import type { AuthLoginOptions } from "./session/auth-session-types";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 vi.mock("./authConfig", () => ({

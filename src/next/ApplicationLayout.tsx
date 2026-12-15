@@ -1,6 +1,6 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, type ReactNode } from "react";
-import type { AuthAppState } from "../auth/auth-session-types";
+import type { AuthAppState } from "../auth/session/auth-session-types";
 import { AuthenticatedRoot } from "../auth/AuthenticatedRoot";
 import { AuthenticatedRoute } from "../auth/AuthenticatedRoute";
 import { AuthenticatedLayout } from "../app/AuthenticatedLayout";

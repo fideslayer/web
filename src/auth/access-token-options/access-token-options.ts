@@ -1,4 +1,4 @@
-import type { AuthTokenOptions } from "../auth-session-types";
+import type { AuthTokenOptions } from "../session/auth-session-types";
 
 export function accessTokenOptions(
   audience: string | undefined,

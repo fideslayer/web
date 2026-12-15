@@ -1,4 +1,4 @@
-import type { AuthLoginOptions } from "./auth-session-types";
+import type { AuthLoginOptions } from "./session/auth-session-types";
 import { useEffect, useState } from "react";
 import {
   EMAIL_CODE_COOLDOWN_SECONDS,
