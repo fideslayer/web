@@ -287,7 +287,7 @@ async function main() {
       stories,
     );
 
-  // The pre-push hook sets this to the stories its diff touches. Unset captures every story.
+  // The caller sets this to the stories its diff touches. Unset captures every story.
   const selectedImportPaths =
     process.env.SCREENSHOT_STORY_IMPORT_PATHS === undefined
       ? null

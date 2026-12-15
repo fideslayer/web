@@ -59,8 +59,8 @@ OTP flow, callback, authenticated navigation, and one protected API request.
 
 ## GitHub Actions
 
-GitHub Actions builds and publishes images. Lints and the build run locally in the
-husky pre-push hook. Tests, the WCAG audit, and screenshot validation run in
+GitHub Actions builds and publishes images. Lints, the build and scoped tests run in
+`.github/workflows/checks.yml` on pull requests. The full tests, the WCAG audit, and screenshot validation run in
 `.github/workflows/nightly-checks.yml` on the self-hosted nixos runner.
 
 `.github/workflows/staging-image.yml` builds the image on every merge to
