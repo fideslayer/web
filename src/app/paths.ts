@@ -1,4 +1,7 @@
-import { SYSTEM_PATHS, SYSTEM_ROUTE_PATTERNS } from "./system-paths";
+import {
+  SYSTEM_PATHS,
+  SYSTEM_ROUTE_PATTERNS,
+} from "./system-routing/system-paths";
 import {
   WORKSPACE_SYSTEM_PATHS,
   WORKSPACE_SYSTEM_ROUTE_PATTERNS,
