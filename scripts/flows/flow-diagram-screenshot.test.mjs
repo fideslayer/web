@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { afterAll, beforeAll, test } from "vitest";
 import { chromium } from "playwright";
 import { readFileSync } from "node:fs";
-import { routes, outputPathFor } from "./route-screenshot-manifest.mjs";
+import { routes, outputPathFor } from "../route-screenshot-manifest.mjs";
 import {
   savedDiagramFlow,
   waitForFlowDiagram,
@@ -63,11 +63,11 @@ test("Flow detail captures saved diagram separately from the existing empty stat
   for (const label of diagramNodeLabels)
     assert.ok(savedDiagramFlow.mermaid_flowchart.includes(label));
   const runner = readFileSync(
-    new URL("./route-screenshots.mjs", import.meta.url),
+    new URL("../route-screenshots.mjs", import.meta.url),
     "utf8",
   );
   const fixtures = readFileSync(
-    new URL("./next-navigation-fixtures.mjs", import.meta.url),
+    new URL("../next-navigation-fixtures.mjs", import.meta.url),
     "utf8",
   );
   assert.ok(fixtures.includes("body = savedDiagramFlow"));
