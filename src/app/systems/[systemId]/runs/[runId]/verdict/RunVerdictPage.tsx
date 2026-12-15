@@ -1,10 +1,13 @@
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { APP_PATHS } from "../../../../../paths";
 import { useRunEvidenceQuery } from "../../../../../queries/runDetails";
+import { ActorName } from "../../../../../../components/ActorName/ActorName";
 import { PhaseStrip } from "../../../../../../components/PhaseStrip/PhaseStrip";
 import { AppHeader, type CopyState } from "../../../../../AppHeader/AppHeader";
+import { useTranslation } from "../../../../../../i18n";
+import { readEnforcementOffParams } from "../../../enforcement-off/enforcement-off-params";
 import {
   findBugVideoUrl,
   liveLogLines,
@@ -16,10 +19,12 @@ import {
   verdictTone,
   withCompletePhase,
 } from "./run-verdict-state";
+import { verdictLines } from "./verdict-lines";
 import "./run-verdict-page.css";
 import "./run-verdict-blocks.css";
 export function RunVerdictPage() {
   const t = useRunVerdictText();
+  const { t: gateText } = useTranslation();
   const parameters = useParams<Record<string, string>>() ?? {};
   const systemId = decodeURIComponent(parameters.systemId ?? "");
   const runId = decodeURIComponent(parameters.runId ?? "");
@@ -35,12 +40,16 @@ export function RunVerdictPage() {
     : evidenceQuery.isError && !evidence
       ? "no-run"
       : resolveRunVerdictState(run, gateQuery.data ?? null);
-  const word = state ? RUN_VERDICT_WORD[state] : "";
   const tone = verdictTone(state);
   const bugVideo =
     state === "no-go" ? findBugVideoUrl(evidence?.artifact_manifest) : null;
   const logLines = state === "running" ? liveLogLines(evidence) : [];
   const runHref = APP_PATHS.systemRun(systemId, runId);
+  const { subtitle, body, action } = verdictLines(
+    { state, runId, runHref, ...readEnforcementOffParams(useSearchParams()) },
+    gateText,
+    t,
+  );
 
   async function copyAgentPrompt() {
     const prompt = t("ui.runVerdict.promptText", {
@@ -65,47 +74,32 @@ export function RunVerdictPage() {
       <div className="run-verdict-rule-heavy" />
       <div className="run-verdict-section-header">
         <span aria-hidden="true" className="run-verdict-rule-thin" />
-        <span className="run-verdict-label run-verdict-muted">
+        <span className="run-verdict-label">
           {t("ui.runVerdict.verdictLabel")}
         </span>
       </div>
-
       <h1
         className={`run-verdict-word run-verdict-word-${tone}`}
         id="run-verdict-title"
       >
-        {word}
+        {state ? RUN_VERDICT_WORD[state] : ""}
       </h1>
-      <p className="run-verdict-subtitle">
-        {t("ui.runVerdict.subtitleRun", { runId })}
-      </p>
-
-      {run?.confidence != null && (
+      <p className="run-verdict-subtitle">{subtitle}</p>
+      {state === "go" && evidence?.reviewed_display_name ? (
         <div className="run-verdict-figure">
-          <span className="run-verdict-figure-value">
-            {Math.round(run.confidence * 100)}%
-          </span>
+          <ActorName
+            name={evidence.reviewed_display_name}
+            via={evidence.reviewed_via}
+          />
           <span className="run-verdict-muted">
-            {t("ui.runVerdict.confidence")}
+            {gateText("ui.enforcementOff.approvedBy")}
           </span>
         </div>
-      )}
-
-      {state === "pending-review" && (
-        <p className="run-verdict-body">
-          {t("ui.runVerdict.pendingReviewBody")}
-        </p>
-      )}
-      {state === "no-run" && (
-        <p className="run-verdict-body">{t("ui.runVerdict.noRunBody")}</p>
-      )}
-      {state === "not-run-yet" && (
-        <p className="run-verdict-body">{t("ui.runVerdict.notRunYetBody")}</p>
-      )}
+      ) : null}
+      {body ? <p className="run-verdict-body">{body}</p> : null}
       {run?.review_note && (state === "go" || state === "no-go") ? (
         <p className="run-verdict-body">{run.review_note}</p>
       ) : null}
-
       {state === "running" && evidence ? (
         <PhaseStrip
           label={t("ui.runVerdict.progressLabel")}
@@ -132,9 +126,11 @@ export function RunVerdictPage() {
           </figcaption>
         </figure>
       ) : null}
-
-      <Link className="run-verdict-action" href={runHref}>
-        {t("ui.runVerdict.openRun")}
+      <Link
+        className={`run-verdict-action run-verdict-action-${tone} run-verdict-action-${action.icon}`}
+        href={action.href}
+      >
+        {action.label}
       </Link>
     </section>
   );
