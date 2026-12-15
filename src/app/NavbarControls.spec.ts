@@ -12,4 +12,15 @@ describe("NavbarControls System handoffs", () => {
     expect(controls).toContain("systemReportCreationPathForSystem(");
     expect(controls).toContain("activeSystemId,");
   });
+
+  it("keeps the three header triggers: workspace, create and account", async () => {
+    const controls = await readFile(
+      new URL("./NavbarControls.tsx", import.meta.url),
+      "utf8",
+    );
+
+    expect(controls).toContain("<WorkspaceSwitcher");
+    expect(controls).toContain("<CreateMenu");
+    expect(controls).toContain("<ProfileMenu");
+  });
 });
