@@ -6,13 +6,13 @@ export type AuthAppState = {
   [key: string]: unknown;
 };
 
-export type AuthUser = {
+type AuthUser = {
   sub?: string;
   email?: string;
   name?: string;
 };
 
-export type AuthAuthorizationParams = {
+type AuthAuthorizationParams = {
   audience?: string;
   connection?: string;
   redirect_uri?: string;
@@ -31,7 +31,7 @@ export type AuthTokenOptions = {
   authorizationParams?: { audience?: string; scope?: string };
 };
 
-export type AuthSessionError = Error & { error?: string; state?: string };
+type AuthSessionError = Error & { error?: string; state?: string };
 
 export type AuthSession = {
   error: AuthSessionError | undefined;

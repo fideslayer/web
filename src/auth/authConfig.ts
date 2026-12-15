@@ -37,7 +37,7 @@ export function isDefaultAuth0Domain(domain: string) {
   return domain.endsWith(".auth0.com");
 }
 
-export function missingAuth0ConfigKeys() {
+function missingAuth0ConfigKeys() {
   return missingClientEnvKeys().filter((key) => key.startsWith("VITE_AUTH0_"));
 }
 
