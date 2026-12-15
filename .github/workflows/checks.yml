@@ -67,6 +67,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Folder size (foldercheck)
+        uses: tupe12334/foldercheck@fbd118ab5b5f1956046f8a5a607c5e60eedc05b9 # v0.1.1
+
       - name: Accessibility lint
         run: pnpm lint:a11y --cache --cache-location node_modules/.cache/eslint-a11y/
 
