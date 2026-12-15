@@ -16,10 +16,10 @@ import { NEW_RUN_TRANSLATIONS_LOCALES } from "./additional/new-run.translation.l
 import { ENVIRONMENTS_TRANSLATIONS_LOCALES } from "./additional/environments.translation.locales";
 import { ENV_TRANSLATIONS_LOCALES } from "./additional/env.translation.locales";
 import { ENVIRONMENT_SETTINGS_RESOURCE_STATE_TRANSLATIONS_LOCALES } from "./additional/environment-settings-resource-state.translation.locales";
-import { COVERAGE_TRANSLATIONS_LOCALES } from "./additional/coverage.translation.locales";
-import { REVIEW_TRANSLATIONS_LOCALES } from "./additional/review.translation.locales";
+import { COVERAGE_TRANSLATIONS_LOCALES } from "./additional/review-coverage/coverage.translation.locales";
+import { REVIEW_TRANSLATIONS_LOCALES } from "./additional/review-coverage/review.translation.locales";
 import { REPORT_TRANSLATIONS_LOCALES } from "./additional/report.translation.locales";
-import { MODEL_TRANSLATIONS_LOCALES } from "./additional/model.translation.locales";
+import { MODEL_TRANSLATIONS_LOCALES } from "./additional/review-coverage/model.translation.locales";
 import { TOKEN_ACCESS_TRANSLATIONS_LOCALES } from "./additional/token-access.translation.locales";
 import { TOKEN_ACCESS_REVIEW_TRANSLATIONS_LOCALES } from "./additional/token-access-review.translation.locales";
 import { REPORT_VERSION_HISTORY_TRANSLATIONS_LOCALES } from "./additional/report-version-history.translation.locales";
