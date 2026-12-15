@@ -32,7 +32,8 @@ export function useEnvironmentPromptsQuery() {
 export function useSystemsQuery() {
   const systemsQuery = usePersistedSystemsQuery();
   const environmentsQuery = useEnvironmentPromptsQuery();
-  const systems = systemsQuery.data ?? [];
+  // Stable while loading: callers list it as an effect dependency.
+  const systems = useMemo(() => systemsQuery.data ?? [], [systemsQuery.data]);
   // Keep the draft input stable: the settings editor synchronizes it in an effect.
   const environments = useMemo(() => {
     const namesById = new Map(

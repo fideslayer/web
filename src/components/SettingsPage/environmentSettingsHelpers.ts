@@ -12,8 +12,11 @@ export function validateEnvironmentPromptDrafts(
       errors.push(`Environment name is required for row ${index + 1}.`);
     if (name && !prompt) errors.push(`Initial prompt is required for ${name}.`);
     if (!name) return;
-    if (seen.has(name)) errors.push(`Environment name ${name} is duplicated.`);
-    seen.add(name);
+    // The same key may exist in a System list and in the shared list.
+    const scoped = `${environment.systemId ?? ""}/${name}`;
+    if (seen.has(scoped))
+      errors.push(`Environment name ${name} is duplicated.`);
+    seen.add(scoped);
   });
   return errors;
 }
