@@ -12,7 +12,6 @@ async function source(path) {
 test("client environment variables are validated through a central Zod schema", async () => {
   const [
     packageJson,
-    prePush,
     env,
     schema,
     authConfig,
@@ -21,7 +20,6 @@ test("client environment variables are validated through a central Zod schema", 
     agentPage,
   ] = await Promise.all([
     source("package.json"),
-    source(".husky/pre-push"),
     source("src/env.ts"),
     source("src/env.schema.ts"),
     source("src/auth/authConfig.ts"),
@@ -35,7 +33,6 @@ test("client environment variables are validated through a central Zod schema", 
     packageJson,
     /"test:(?:run|env|routes|auth0|agent-runtime|observability|error-boundary|screenshot-policy)"/,
   );
-  assert.doesNotMatch(prePush, /pnpm test/);
   assert.match(packageJson, /"zod"/);
   assert.match(schema, /import\s+\{\s*z\s*\}\s+from\s+["']zod["']/);
   assert.match(schema, /clientEnvSchema/);

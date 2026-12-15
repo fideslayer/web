@@ -46,7 +46,7 @@ const runDeadline = Date.now() + runSeconds * 1000;
 // Routes being visited now, named in the timeout message.
 const activeRoutes = new Set();
 
-// The pre-push hook sets this to the outputs its diff touches. Unset runs every route.
+// The caller sets this to the outputs its diff touches. Unset runs every route.
 const selectedRouteOutputs =
   process.env.SCREENSHOT_ROUTE_OUTPUTS === undefined
     ? null

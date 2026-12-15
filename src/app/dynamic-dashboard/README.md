@@ -109,7 +109,7 @@ component without changing its production behavior.
 Run `pnpm screenshots:components:validate` and commit the resulting PNGs together
 with the story. The checker rejects plugins without indexed stories or any story
 without its PNG, coverage requires committed stories and screenshots for every
-plugin, and the pre-push guard rejects modified, staged, or untracked plugin PNGs.
+plugin, and the nightly screenshot guard rejects modified, staged, or untracked plugin PNGs.
 
 Each plugin owns all of its UI copy in `plugin-name.translation.ts` (replace the
 template name), including labels, accessibility text, and fallback labels.

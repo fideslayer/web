@@ -153,7 +153,7 @@ The runner builds and serves Next standalone with isolated mock API origins.
 Request interception keeps reused builds pointed at the current mocks.
 Blank pages and application error screens fail generation. Review real
 rendered content, commit generated PNGs, and rerun generation to verify stability.
-The pre-push hook rejects modified, staged, or untracked screenshot PNGs in both
+The nightly checks reject modified, staged, or untracked screenshot PNGs in both
 `app` and `src`.
 
 Reusable Storybook component screenshots stay under `src/components`, with their

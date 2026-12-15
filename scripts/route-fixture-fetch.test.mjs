@@ -62,7 +62,7 @@ async function probe({
   }
 }
 
-// Each probe launches Chromium; 30 s still timed out under the pre-push hook load.
+// Each probe launches Chromium; 30 s still timed out under CI load.
 const PROBE_TIMEOUT_MS = 60_000;
 
 test(
