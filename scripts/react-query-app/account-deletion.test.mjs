@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { test } from "vitest";
 
 const source = (path) =>
-  readFileSync(resolve(import.meta.dirname, "..", "src", path), "utf8");
+  readFileSync(resolve(import.meta.dirname, "..", "..", "src", path), "utf8");
 
 test("account deletion uses a TanStack Query mutation before ending the Auth0 session", () => {
   const mutation = source("app/queries/account.ts");

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "vitest";
 
-const sourceRoot = new URL("../src/", import.meta.url);
+const sourceRoot = new URL("../../src/", import.meta.url);
 
 async function readSource(path) {
   return readFile(new URL(path, sourceRoot), "utf8");
