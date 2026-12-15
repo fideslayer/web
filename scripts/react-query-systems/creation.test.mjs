@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { test } from "vitest";
 
 const source = (path) =>
-  readFileSync(resolve(import.meta.dirname, "..", "src", path), "utf8");
+  readFileSync(resolve(import.meta.dirname, "..", "..", "src", path), "utf8");
 
 test("System creation uses a TanStack mutation and refreshes the systems cache", () => {
   const queries = source("app/queries/workspaceData.ts");
