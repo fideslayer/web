@@ -1,10 +1,10 @@
 import type { SystemsOverviewTranslationKey } from "./additional/systems-overview.translation";
 import type { FlowTranslationKey } from "./additional/flow.translation";
 import type { FlowResourceStateTranslationKey } from "./additional/flow-creation-state/flow-resource-state.translation";
-import type { FlowReportRecoveryTranslationKey } from "./additional/flow-report-recovery.translation";
+import type { FlowReportRecoveryTranslationKey } from "./additional/run-flow-state/flow-report-recovery.translation";
 import type { FlowCreationTranslationKey } from "./additional/flow-creation-state/flow-creation.translation";
 import type { FlowCreationSystemResourceStateTranslationKey } from "./additional/flow-creation-state/flow-creation-system-resource-state.translation";
-import type { FlowRunTranslationKey } from "./additional/flow-run.translation";
+import type { FlowRunTranslationKey } from "./additional/run-flow-state/flow-run.translation";
 import type { RunsTranslationKey } from "./additional/runs.translation";
 import type { SettingsTranslationKey } from "./additional/settings.translation";
 import type { HomeTranslationKey } from "./additional/home.translation";
@@ -21,7 +21,7 @@ import type { TokenAccessTranslationKey } from "./additional/token-access.transl
 import type { TokenAccessReviewTranslationKey } from "./additional/token-access-review.translation";
 import type { ReportVersionHistoryTranslationKey } from "./additional/report-version-history.translation";
 import type { RunHistoryTranslationKey } from "./additional/run-history.translation";
-import type { RunDetailNavigationTranslationKey } from "./additional/run-detail-navigation.translation";
+import type { RunDetailNavigationTranslationKey } from "./additional/run-flow-state/run-detail-navigation.translation";
 import type { WorkspaceImportTranslationKey } from "./workspace-import.translation";
 import type { NotFoundTranslationKey } from "../app/not-found.translation";
 

@@ -4,10 +4,10 @@ import { NOT_FOUND_TRANSLATIONS_LOCALES } from "../app/not-found.translation.loc
 import { SYSTEMS_OVERVIEW_TRANSLATIONS_LOCALES } from "./additional/systems-overview.translation.locales";
 import { FLOW_TRANSLATIONS_LOCALES } from "./additional/flow.translation.locales";
 import { FLOW_RESOURCE_STATE_TRANSLATIONS_LOCALES } from "./additional/flow-creation-state/flow-resource-state.translation.locales";
-import { FLOW_REPORT_RECOVERY_TRANSLATIONS_LOCALES } from "./additional/flow-report-recovery.translation.locales";
+import { FLOW_REPORT_RECOVERY_TRANSLATIONS_LOCALES } from "./additional/run-flow-state/flow-report-recovery.translation.locales";
 import { FLOW_CREATION_TRANSLATIONS_LOCALES } from "./additional/flow-creation-state/flow-creation.translation.locales";
 import { FLOW_CREATION_SYSTEM_RESOURCE_STATE_TRANSLATIONS_LOCALES } from "./additional/flow-creation-state/flow-creation-system-resource-state.translation.locales";
-import { FLOW_RUN_TRANSLATIONS_LOCALES } from "./additional/flow-run.translation.locales";
+import { FLOW_RUN_TRANSLATIONS_LOCALES } from "./additional/run-flow-state/flow-run.translation.locales";
 import { RUNS_TRANSLATIONS_LOCALES } from "./additional/runs.translation.locales";
 import { SETTINGS_TRANSLATIONS_LOCALES } from "./additional/settings.translation.locales";
 import { HOME_TRANSLATIONS_LOCALES } from "./additional/home.translation.locales";
@@ -25,7 +25,7 @@ import { TOKEN_ACCESS_REVIEW_TRANSLATIONS_LOCALES } from "./additional/token-acc
 import { REPORT_VERSION_HISTORY_TRANSLATIONS_LOCALES } from "./additional/report-version-history.translation.locales";
 import { WORKSPACE_IMPORT_TRANSLATIONS_LOCALES } from "./workspace-import.translation.locales";
 import { RUN_HISTORY_TRANSLATIONS_LOCALES } from "./additional/run-history.translation.locales";
-import { RUN_DETAIL_NAVIGATION_TRANSLATIONS_LOCALES } from "./additional/run-detail-navigation.translation.locales";
+import { RUN_DETAIL_NAVIGATION_TRANSLATIONS_LOCALES } from "./additional/run-flow-state/run-detail-navigation.translation.locales";
 
 export const ADDITIONAL_TRANSLATIONS_LOCALES = {
   es: {
