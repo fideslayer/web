@@ -1,4 +1,4 @@
 # Ratchet: this is the largest folder today (scripts/). Lower it as folders shrink, down to 7.
 rules:
   - pattern: "**/*"
-    error: 68
+    error: 61
