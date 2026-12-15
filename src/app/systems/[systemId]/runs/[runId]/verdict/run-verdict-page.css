@@ -35,7 +35,7 @@
 
 .run-verdict-rule-thin {
   flex: 1;
-  height: 0.0625rem;
+  height: var(--fl-stroke-width-default);
   background: currentColor;
 }
 
@@ -75,7 +75,7 @@
   gap: var(--fl-layout-space-2);
   width: calc((100% - 2 * var(--fl-layout-space-4)) / 3);
   padding-top: var(--fl-layout-space-2);
-  border-top: 0.0625rem solid currentColor;
+  border-top: var(--fl-stroke-width-default) solid currentColor;
   font-size: 0.875rem;
   line-height: 1.4;
 }
