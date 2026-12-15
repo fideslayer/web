@@ -8,8 +8,8 @@ name: Production image
 # INFRA_DISPATCH_TOKEN is empty.
 
 # GitHub Actions only builds and publishes images here; it does not run
-# tests or lints. Those run on pull requests in checks.yml (nixos runner),
-# and the pre-push hook runs the app build.
+# tests, lints or the app build. Those run on pull requests in checks.yml
+# (nixos runner).
 
 on:
   push:

@@ -6,9 +6,9 @@ import { useState } from "react";
 
 import { systemApi } from "../../../../src/apiSystems";
 import {
-  EnforcementOffMasthead,
+  AppHeader,
   type CopyState,
-} from "../../../../src/app/systems/[systemId]/enforcement-off/EnforcementOffMasthead";
+} from "../../../../src/app/AppHeader/AppHeader";
 import { readEnforcementOffParams } from "../../../../src/app/systems/[systemId]/enforcement-off/enforcement-off-params";
 import { useRunVerdictText } from "../../../../src/app/systems/[systemId]/runs/[runId]/verdict/run-verdict-state";
 import { NotApplicableVerdict } from "../../../../src/components/RunVerdict/NotApplicableVerdict";
@@ -42,10 +42,7 @@ export default function NotApplicableClient() {
 
   return (
     <section className="run-verdict-component run-verdict-page">
-      <EnforcementOffMasthead
-        copyState={copyState}
-        onCopy={() => void copyAgentPrompt()}
-      />
+      <AppHeader copyState={copyState} onCopy={() => void copyAgentPrompt()} />
       <div className="run-verdict-rule-heavy" />
       {query.data ? (
         <NotApplicableVerdict

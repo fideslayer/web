@@ -39,8 +39,6 @@ test("pre-commit gives staged source files fast local lint feedback", () => {
 
   assert.deepEqual(knip.entry, [
     "lint-staged.pre-commit.config.mjs",
-    "scripts/pre-push-budget.mjs",
-    "scripts/pre-push-watchdog.mjs",
     "scripts/pre-push-scope.mjs",
     "src/agent/thread-reload-fixture.tsx",
     "vitest.i18n-failure.config.ts",
@@ -67,17 +65,16 @@ test("checks workflow validates the complete ESLint configuration", () => {
   assert.match(workflow, /pnpm lint --cache/);
 });
 
-test("browser interaction coverage runs in the nightly workflow, not the hook", () => {
+test("browser interaction coverage runs in the nightly workflow", () => {
   const nightly = readFileSync(
     resolve(webRoot, ".github/workflows/nightly-checks.yml"),
     "utf8",
   );
 
   assert.match(nightly, /pnpm test:browser:coverage/);
-  assert.doesNotMatch(hook("pre-push"), /test:browser:coverage/);
 });
 
-test("pre-push rejects modified and untracked route and component screenshots", () => {
+test("nightly rejects modified and untracked route and component screenshots", () => {
   const guardText = nightly();
   assert.match(guardText, /git status --porcelain/);
   assert.match(guardText, /:\(glob\)src\/\*\*\/screenshots\/\*\.png/);
@@ -146,59 +143,7 @@ test("screenshot guard executes against modified, staged, and untracked PNGs", (
   }
 }, 180_000); // shared nixos runner at load ~100
 
-test("pre-push budget guard passes an in-budget run", () => {
-  // The over-budget verdict depends on host load, so pre-push-budget.test.mjs covers it.
-  const directory = mkdtempSync(join(tmpdir(), "pre-push-budget-"));
-  const log = join(directory, "steps.log");
-  writeFileSync(log, "120 lint\n80 vitest\n30 knip\n");
-  const guard = resolve(webRoot, "scripts", "pre-push-budget.mjs");
-  const run = (elapsed, budget) =>
-    spawnSync(process.execPath, [guard, log, String(elapsed)], {
-      encoding: "utf8",
-      env: { ...process.env, PRE_PUSH_BUDGET_SECONDS: String(budget) },
-    });
-  try {
-    const inside = run(600, 600);
-    assert.equal(inside.status, 0);
-    assert.match(inside.stdout, /pre-push took 600s, budget 600s/);
-  } finally {
-    rmSync(directory, { recursive: true, force: true });
-  }
-});
-
-test("pre-push runs the budget guard on exit with the wall-clock elapsed time", () => {
-  const prePush = hook("pre-push");
-
-  assert.match(prePush, /scripts\/pre-push-budget\.mjs/);
-  assert.match(prePush, /hook_started=\$\(date \+%s\)/);
-  assert.match(prePush, /trap .*finish .*EXIT/);
-  assert.doesNotMatch(prePush, /\bno-verify\b/);
-});
-
-test("pre-push builds with its own tsconfig and restores it after the run", () => {
-  const prePush = hook("pre-push");
-
-  assert.match(prePush, /export NEXT_TSCONFIG_PATH=tsconfig\.next\.json/);
-  assert.match(
-    prePush,
-    /git checkout -q -- next-env\.d\.ts tsconfig\.json tsconfig\.next\.json/,
-  );
-  // The restore runs in the exit trap, so a failed or killed run restores too.
-  assert.match(prePush, /trap '.*restore_generated.*' EXIT/);
-});
-
-test("pre-push starts the budget watchdog and marks every running step", () => {
-  const prePush = hook("pre-push");
-
-  assert.match(
-    prePush,
-    /node scripts\/pre-push-watchdog\.mjs "\$running_dir" "\$\$" &/,
-  );
-  assert.match(prePush, /trap 'exit 143' TERM/);
-  assert.equal((prePush.match(/>"\$running_dir\/\$name"/g) ?? []).length, 1);
-});
-
-test("the pinned browser container receives the pre-push screenshot filters", () => {
+test("the pinned browser container receives the screenshot filters", () => {
   const wrapper = readFileSync(
     resolve(webRoot, "scripts/in-pinned-browser.sh"),
     "utf8",
@@ -220,10 +165,7 @@ test("concurrent pinned containers install under one lock", () => {
   assert.match(wrapper, /flock -u 9/);
 });
 
-test("pre-push no longer runs lint-staged; changed CSS stylelint runs in checks.yml", () => {
-  const prePush = hook("pre-push");
-
-  assert.doesNotMatch(prePush, /exec lint-staged/);
+test("changed CSS stylelint runs in checks.yml", () => {
   assert.match(checks(), /Stylelint for changed CSS/);
   assert.match(checks(), /pnpm exec stylelint/);
 });

@@ -6,7 +6,7 @@ import { gzipSync } from "node:zlib";
 import { evaluateBundleBudget } from "./next-bundle-size.mjs";
 
 const webRoot = fileURLToPath(new URL("..", import.meta.url));
-// The pre-push hook builds into node_modules/.cache/next-prod; a local build uses .next.
+// The checks workflow builds into node_modules/.cache/next-prod; a local build uses .next.
 const distDir = process.env.NEXT_DIST_DIR ?? ".next";
 const readJson = (path) =>
   JSON.parse(readFileSync(join(webRoot, path), "utf8"));

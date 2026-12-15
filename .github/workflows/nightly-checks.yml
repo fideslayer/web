@@ -1,6 +1,6 @@
 name: Nightly checks
 
-# The pre-push hook runs only build, typecheck and static checks. The slow
+# The build, typecheck and static checks run in checks.yml. The slow
 # tests run here, on the self-hosted nixos runner, once a night on develop.
 # A failure opens or updates one issue; GITHUB_TOKEN is the only credential.
 

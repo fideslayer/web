@@ -7,27 +7,13 @@ import { workspaceUrlSegment } from "../auth/workspace-url";
 import { selectAgentRuntimeAvailable } from "../features/agent/agent-selectors";
 import { selectSystem } from "../features/system-navigation/system-navigation-slice";
 import { useTranslation } from "../i18n";
-import { NavbarBreadcrumbs } from "./NavbarBreadcrumbs";
-import { NavbarControls } from "./NavbarControls";
+import { AppIconLinks } from "./AppIconLinks";
+import { AppHeader } from "./AppHeader/AppHeader";
 import { useAppDispatch, useAppSelector } from "./hooks";
 import { APP_PATHS } from "./paths";
 import { useAppState } from "./state";
 import { SystemNavigation } from "./SystemNavigation";
 
-// fideslayer/assets is the single source of truth for brand media.
-// The header mark comes from app-shell.css; these are the favicons.
-const faviconUrl = new URL(
-  "../../assets/icons/fideslayer-favicon.svg",
-  import.meta.url,
-).href;
-const faviconIcoUrl = new URL(
-  "../../assets/icons/fideslayer-favicon.ico",
-  import.meta.url,
-).href;
-const appleTouchIconUrl = new URL(
-  "../../assets/icons/fideslayer-apple-touch-icon-180x180.png",
-  import.meta.url,
-).href;
 import { systemNavigationPaths } from "./system-navigation-paths";
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -77,43 +63,10 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className={`layout ${isFullWidthLayout ? "layout--full-width" : ""}`}>
-      <link rel="icon" href={faviconIcoUrl} sizes="32x32" />
-      <link rel="icon" type="image/svg+xml" href={faviconUrl} />
-      <link rel="apple-touch-icon" href={appleTouchIconUrl} />
-      <nav className="top-navbar">
-        <Link
-          href={APP_PATHS.home}
-          className="brand-link"
-          onClick={() => {
-            setSelectedSystemId(null);
-          }}
-        >
-          <span className="brand-lockup">
-            <span className="brand-icon" aria-hidden="true" />
-            {/* Product name is a non-translatable brand identifier. */}
-            {/* eslint-disable-next-line i18next/no-literal-string */}
-            <span className="brand-name">FidesLayer</span>
-          </span>
-        </Link>
-        {isDynamicDashboard ? (
-          <span className="navbar-breadcrumbs" aria-current="page">
-            {t("app.layout.dynamicDashboard")}
-          </span>
-        ) : (
-          <NavbarBreadcrumbs activeSystemId={activeSystemId} />
-        )}
-        <NavbarControls
-          activeSystemId={activeSystemId}
-          decideWorkspaceImport={decideWorkspaceImport}
-          exportWorkspace={exportWorkspace}
-          planWorkspaceImport={planWorkspaceImport}
-          isLoading={workspacesLoading}
-          selectedWorkspaceId={selectedWorkspaceId}
-          setSelectedSystemId={setSelectedSystemId}
-          setSelectedWorkspaceId={setSelectedWorkspaceId}
-          workspaces={workspaces}
-        />
-      </nav>
+      <AppIconLinks />
+      <div className="top-navbar">
+        <AppHeader activeSystemId={activeSystemId} />
+      </div>
       {systemNavigation ? (
         <SystemNavigation
           environmentsLabel={t("ui.system.environments")}

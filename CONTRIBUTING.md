@@ -25,13 +25,7 @@ pnpm build
 pnpm test
 ```
 
-Before pushing, run the repository's complete delivery gate:
-
-```sh
-.husky/pre-push
-```
-
-The hook runs lint, dead-code analysis, the affected-source formatting check, TypeScript/i18n validation, responsive linting, the production build, and the bundle budget. Tests, browser coverage, the WCAG audit, and component and route screenshot validation run nightly on the self-hosted runner (`.github/workflows/nightly-checks.yml`); run them locally with the `pnpm` scripts when you change UI. For UI changes, inspect the generated screenshots and include the applicable visual evidence in the pull request.
+There is no pre-push hook. The `checks` workflow (`.github/workflows/checks.yml`) runs lint, dead-code analysis, the affected-source formatting check, TypeScript/i18n validation, responsive linting, scoped unit tests, the production build, and the bundle budget on every pull request. Tests, browser coverage, the WCAG audit, and component and route screenshot validation run nightly on the self-hosted runner (`.github/workflows/nightly-checks.yml`); run them locally with the `pnpm` scripts when you change UI. For UI changes, inspect the generated screenshots and include the applicable visual evidence in the pull request.
 
 ## Navigation, layout, and screenshot baselines
 
@@ -64,7 +58,7 @@ pnpm screenshots:components:validate && pnpm screenshots:routes && git status --
 After a rebase or binary screenshot conflict, regenerate the route screenshots,
 stage every changed `src/**/screenshots/*.png` baseline, amend the feature
 commit, and run the route suite again. The second run must leave no screenshot
-diff before the full pre-push gate runs. If pre-push regenerates a baseline,
+diff before you push. If a regeneration changes a baseline,
 repeat that sequence rather than bypassing the screenshot check.
 
 Use isolated Playwright for browser verification. Do not use a personal browser

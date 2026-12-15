@@ -22,7 +22,7 @@ const sidebarUrl = new URL(
 );
 const appLayoutUrl = new URL("../src/app/AppShell.tsx", import.meta.url);
 const appShellLayoutCssUrl = new URL(
-  "../src/app-shell-layout.css",
+  "../src/unimported-styles/app-shell-layout.css",
   import.meta.url,
 );
 const appStateUrl = new URL("../src/app/state.tsx", import.meta.url);

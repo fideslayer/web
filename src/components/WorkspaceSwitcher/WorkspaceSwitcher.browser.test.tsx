@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { MantineProvider } from "@mantine/core";
 import { afterEach, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { I18nProvider } from "../../i18n";
 import { WorkspaceSwitcher } from "./WorkspaceSwitcher";
 
 const workspaces = [
@@ -36,26 +37,27 @@ afterEach(() => {
   container = undefined;
 });
 
-test("selects another workspace through its labeled selector", async () => {
+test("selects another workspace through its labeled menu", async () => {
   container = document.createElement("div");
   document.body.append(container);
 
   root = createRoot(container);
   root.render(
     <MantineProvider>
-      <InteractiveWorkspaceSwitcher />
+      <I18nProvider initialLocale="en">
+        <InteractiveWorkspaceSwitcher />
+      </I18nProvider>
     </MantineProvider>,
   );
 
-  const workspace = page.getByRole("textbox", { name: "Workspace" });
-  await expect.element(workspace).toHaveValue("Ofek's private workspace");
+  const trigger = page.getByRole("button", { name: "Workspace" });
+  await expect.element(trigger).toHaveTextContent("Ofek's private workspace");
 
-  await userEvent.click(workspace);
-  await userEvent.keyboard("{ArrowDown}");
+  await trigger.click();
 
-  const releaseTeam = page.getByRole("option", { name: "Release team" });
+  const releaseTeam = page.getByRole("menuitem", { name: "Release team" });
   await expect.element(releaseTeam).toBeVisible();
   await releaseTeam.click();
 
-  await expect.element(workspace).toHaveValue("Release team");
+  await expect.element(trigger).toHaveTextContent("Release team");
 });

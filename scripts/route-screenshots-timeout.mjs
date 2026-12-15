@@ -1,5 +1,5 @@
 // Hard per-run limit for route-screenshots.mjs. A hung browser or build must fail the run,
-// not hold a pre-push hook for hours.
+// not hold a CI job for hours.
 const defaultSeconds = 1200;
 
 export function timeoutSeconds(env) {

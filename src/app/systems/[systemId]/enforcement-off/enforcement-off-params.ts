@@ -22,3 +22,11 @@ export function readEnforcementOffParams(
     sha: HEAD_SHA_PATTERN.test(sha) ? sha : "",
   };
 }
+
+// The PR gate pages draw their own Figma header, so they render without the app shell chrome.
+const GATE_PAGE_PATH =
+  /\/systems\/[^/]+\/(?:enforcement-off|no-run|not-applicable|runs\/[^/]+\/verdict)\/?$/;
+
+export function isGatePagePath(pathname: string): boolean {
+  return GATE_PAGE_PATH.test(pathname);
+}

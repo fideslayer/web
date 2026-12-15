@@ -1,13 +1,13 @@
-/* Swiss verdict page for a Run. Masthead styles come from enforcement-off-masthead.css. */
+/* Swiss verdict page for a Run. Masthead styles come from src/app/AppHeader/AppHeader.css. */
 .run-verdict-page {
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   gap: var(--fl-layout-space-6);
-  min-height: 100%;
+  min-height: 100dvh;
   padding: var(--fl-layout-space-8) var(--fl-layout-space-16);
-  background: var(--fl-color-bg-default, Canvas);
-  color: var(--fl-color-text-default, CanvasText);
+  background: var(--fl-color-paper);
+  color: var(--fl-color-ink);
 }
 
 .run-verdict-label {
@@ -19,7 +19,7 @@
 }
 
 .run-verdict-muted {
-  color: var(--fl-color-text-muted, GrayText);
+  color: var(--fl-color-muted);
 }
 
 .run-verdict-rule-heavy {
@@ -35,13 +35,13 @@
 
 .run-verdict-rule-thin {
   flex: 1;
-  height: 0.0625rem;
+  height: var(--fl-stroke-width-default);
   background: currentColor;
 }
 
 .run-verdict-word {
   margin: 0;
-  font-size: clamp(6rem, 13.9vw, 12.5rem);
+  font-size: clamp(6rem, 20.8vw, 18.75rem);
   font-weight: 700;
   line-height: 0.85;
   letter-spacing: -0.05em;
@@ -49,11 +49,11 @@
 }
 
 .run-verdict-word-go {
-  color: var(--fl-color-status-success-text);
+  color: var(--fl-color-go);
 }
 
 .run-verdict-word-no-go {
-  color: var(--fl-color-status-danger-text);
+  color: var(--fl-color-nogo);
 }
 
 .run-verdict-word-running {
@@ -65,18 +65,26 @@
   font-size: 1.5rem;
   font-weight: 500;
   line-height: 1.3;
+  letter-spacing: -0.01em;
 }
 
+/* Figma Actor figure (291:291): rule, name, caption; one third of the figures row. */
 .run-verdict-figure {
   display: flex;
-  align-items: baseline;
-  gap: var(--fl-layout-space-3);
+  flex-direction: column;
+  gap: var(--fl-layout-space-2);
+  width: calc((100% - 2 * var(--fl-layout-space-4)) / 3);
+  padding-top: var(--fl-layout-space-2);
+  border-top: var(--fl-stroke-width-default) solid currentColor;
+  font-size: 0.875rem;
+  line-height: 1.4;
 }
 
-.run-verdict-figure-value {
-  font-size: 2.5rem;
+.run-verdict-figure .actor-name {
+  font-size: 5.5rem;
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1;
+  letter-spacing: -0.03em;
 }
 
 .run-verdict-body {

@@ -1,0 +1,64 @@
+import { describe, expect, it } from "vitest";
+import { verdictLines } from "./verdict-lines";
+
+// Echo translators: the key plus its variables, so each test reads which strings were picked.
+const echo = (key: string, variables: Record<string, string | number> = {}) =>
+  Object.keys(variables).length ? `${key}${JSON.stringify(variables)}` : key;
+
+const link = {
+  runId: "run_1",
+  runHref: "/systems/sys_1/runs/run_1",
+  repository: "fideslayer/web",
+  pr: "718",
+  sha: "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+};
+
+describe("verdictLines", () => {
+  it("shows the PR and the short head on GO, and links back to the pull request", () => {
+    expect(verdictLines({ ...link, state: "go" }, echo, echo)).toEqual({
+      subtitle:
+        'ui.enforcementOff.subtitlePr{"pr":"718"} · ui.runVerdict.headSha{"sha":"a1b2c3d"}',
+      body: "",
+      action: {
+        href: "https://github.com/fideslayer/web/pull/718",
+        label: "ui.enforcementOff.backToPr",
+        icon: "back",
+      },
+    });
+  });
+
+  it("adds do not merge on NO-GO and sends the action to the run", () => {
+    const lines = verdictLines({ ...link, state: "no-go" }, echo, echo);
+    expect(lines.subtitle).toBe(
+      'ui.enforcementOff.subtitlePr{"pr":"718"} · ui.enforcementOff.doNotMerge · ui.runVerdict.headSha{"sha":"a1b2c3d"}',
+    );
+    expect(lines.action).toEqual({
+      href: link.runHref,
+      label: "ui.enforcementOff.seeWhatFailed",
+      icon: "forward",
+    });
+  });
+
+  it("falls back to the run line and the run link without PR params", () => {
+    const lines = verdictLines(
+      { ...link, repository: "", pr: "", sha: "", state: "go" },
+      echo,
+      echo,
+    );
+    expect(lines.subtitle).toBe('ui.runVerdict.subtitleRun{"runId":"run_1"}');
+    expect(lines.action).toEqual({
+      href: link.runHref,
+      label: "ui.runVerdict.openRun",
+      icon: "none",
+    });
+  });
+
+  it("names the state body for pending review only when one exists", () => {
+    expect(
+      verdictLines({ ...link, state: "pending-review" }, echo, echo).body,
+    ).toBe("ui.runVerdict.pendingReviewBody");
+    expect(verdictLines({ ...link, state: "running" }, echo, echo).body).toBe(
+      "",
+    );
+  });
+});
