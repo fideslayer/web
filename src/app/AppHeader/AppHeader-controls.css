@@ -12,7 +12,7 @@
 
 .app-header .workspace-switcher,
 .app-header .navbar-actions button,
-.enforcement-off-copy,
+.app-header-copy,
 .app-header-assistant {
   display: inline-flex;
   align-items: center;
