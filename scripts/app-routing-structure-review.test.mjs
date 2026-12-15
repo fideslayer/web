@@ -23,7 +23,7 @@ test("the nightly workflow validates all screenshot suites", () => {
   );
 });
 
-test("pre-push rejects uncommitted generated screenshots", () => {
+test("nightly rejects uncommitted generated screenshots", () => {
   const nightly = read("../.github/workflows/nightly-checks.yml");
   assert.match(nightly, /git status --porcelain/);
   assert.match(nightly, /Generated screenshots differ from develop/);

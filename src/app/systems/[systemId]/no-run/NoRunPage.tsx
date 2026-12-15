@@ -1,18 +1,15 @@
-import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
 import { useState } from "react";
 
 import { APP_PATHS } from "../../../paths";
-import {
-  EnforcementOffMasthead,
-  type CopyState,
-} from "../enforcement-off/EnforcementOffMasthead";
+import { AppHeader, type CopyState } from "../../../AppHeader/AppHeader";
 import { readEnforcementOffParams } from "../enforcement-off/enforcement-off-params";
 import {
   RUN_VERDICT_WORD,
   useRunVerdictText,
 } from "../runs/[runId]/verdict/run-verdict-state";
 import "../runs/[runId]/verdict/run-verdict-page.css";
+import { NoRunDeferredCards } from "./NoRunDeferredCards";
 import "./no-run-page.css";
 
 export function NoRunPage() {
@@ -50,10 +47,7 @@ export function NoRunPage() {
 
   return (
     <section className="run-verdict-page" aria-labelledby="no-run-title">
-      <EnforcementOffMasthead
-        copyState={copyState}
-        onCopy={() => void copyAgentPrompt()}
-      />
+      <AppHeader copyState={copyState} onCopy={() => void copyAgentPrompt()} />
       <div className="run-verdict-rule-heavy" />
       <div className="run-verdict-section-header">
         <span aria-hidden="true" className="run-verdict-rule-thin" />
@@ -80,22 +74,7 @@ export function NoRunPage() {
             {t("ui.runVerdict.noRunCopyBody")}
           </span>
         </button>
-        <Link className="no-run-card" href={flowsPath}>
-          <h2 className="no-run-card-title">
-            {t("ui.runVerdict.noRunManualTitle")}
-          </h2>
-          <p className="no-run-card-body">
-            {t("ui.runVerdict.noRunManualBody")}
-          </p>
-        </Link>
-        <Link className="no-run-card" href={settingsPath}>
-          <h2 className="no-run-card-title">
-            {t("ui.runVerdict.noRunSetupTitle")}
-          </h2>
-          <p className="no-run-card-body">
-            {t("ui.runVerdict.noRunSetupBody")}
-          </p>
-        </Link>
+        <NoRunDeferredCards flowsPath={flowsPath} settingsPath={settingsPath} />
       </div>
     </section>
   );

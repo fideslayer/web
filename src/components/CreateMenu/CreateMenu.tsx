@@ -8,10 +8,10 @@ import type {
   WorkspaceImportPlan,
 } from "../../workspaceImportPlan";
 import { PlanImportViewOnDemand as PlanImportView } from "../PlanImportView/PlanImportViewOnDemand";
+import { menuPanelClassNames } from "../MenuPanel/menuPanelClassNames";
 import { exportWorkspaceFile } from "./workspaceTransferActions";
 import { WorkspaceImportPlanner } from "./WorkspaceImportPlanner";
 
-type CreateMenuIconName = "system" | "flow" | "report" | "run";
 type PlanImport = (document: unknown) => Promise<RegistryWorkspaceImportPlan>;
 export interface CreateMenuProperties {
   defaultOpened?: boolean;
@@ -26,15 +26,6 @@ export interface CreateMenuProperties {
   exportWorkspace: () => unknown;
   planWorkspaceImport: PlanImport;
   targetWorkspaceName: string;
-}
-
-function CreateMenuIcon({ name }: { name: CreateMenuIconName }) {
-  let Icon = Play;
-  if (name === "system") Icon = Box;
-  if (name === "flow") Icon = GitBranch;
-  if (name === "report") Icon = FileText;
-
-  return <Icon aria-hidden="true" size={16} />;
 }
 
 export function CreateMenu({
@@ -62,9 +53,9 @@ export function CreateMenu({
           setMenuOpened(opened);
           if (opened) setTransferError(null);
         }}
+        classNames={menuPanelClassNames}
+        offset={10}
         position="bottom-end"
-        shadow="md"
-        width={220}
       >
         <Menu.Target>
           <Button
@@ -77,34 +68,37 @@ export function CreateMenu({
           </Button>
         </Menu.Target>
         <Menu.Dropdown aria-label={t("app.layout.createMenuAria")}>
+          <Menu.Label>
+            {t("app.layout.createIn", { name: targetWorkspaceName })}
+          </Menu.Label>
           <Menu.Item
             component={Link}
-            leftSection={<CreateMenuIcon name="system" />}
+            leftSection={<Box aria-hidden="true" size={16} />}
             href={newSystemPath}
           >
-            {t("app.layout.createSystem")}
+            {t("wf.setup.system")}
           </Menu.Item>
           <Menu.Item
             component={Link}
             disabled={!newFlowPath}
-            leftSection={<CreateMenuIcon name="flow" />}
+            leftSection={<GitBranch aria-hidden="true" size={16} />}
             href={newFlowPath ?? "#"}
           >
-            {t("app.layout.createFlow")}
+            {t("ui.system.filterFlow")}
           </Menu.Item>
           <Menu.Item
             component={Link}
-            leftSection={<CreateMenuIcon name="report" />}
+            leftSection={<FileText aria-hidden="true" size={16} />}
             href={newReportPath}
           >
-            {t("app.layout.createReport")}
+            {t("wf.setup.report")}
           </Menu.Item>
           <Menu.Item
             component={Link}
-            leftSection={<CreateMenuIcon name="run" />}
+            leftSection={<Play aria-hidden="true" size={16} />}
             href={newRunPath}
           >
-            {t("app.layout.createRun")}
+            {t("agent.productResults.run")}
           </Menu.Item>
           <Menu.Divider />
           <Menu.Label>{`${t("app.layout.workspaceTransfer")} · Registry`}</Menu.Label>

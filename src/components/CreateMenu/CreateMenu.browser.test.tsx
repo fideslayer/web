@@ -77,18 +77,18 @@ test("opens the create menu and exposes System-aware creation routes", async () 
     .element(page.getByRole("menu", { name: "Create" }))
     .toBeVisible();
   await expect
-    .element(page.getByRole("menuitem", { name: "Create System" }))
+    .element(page.getByRole("menuitem", { name: "System" }))
     .toHaveAttribute("href", "/workspaces/release/systems/new");
   await expect
-    .element(page.getByRole("menuitem", { name: "Create Flow" }))
+    .element(page.getByRole("menuitem", { name: "Flow" }))
     .toHaveAttribute("href", "/workspaces/release/systems/checkout/flow/new");
   await expect
-    .element(page.getByRole("menuitem", { name: "Create Report" }))
+    .element(page.getByRole("menuitem", { name: "Report" }))
     .toHaveAttribute(
       "href",
       "/release/reports/new?returnTo=%2Fworkspace%2Frelease%2Fsystems%2Fcheckout%2Freports",
     );
   await expect
-    .element(page.getByRole("menuitem", { name: "Create Run" }))
+    .element(page.getByRole("menuitem", { name: "Run" }))
     .toHaveAttribute("href", "/workspaces/release/runs/new");
 });

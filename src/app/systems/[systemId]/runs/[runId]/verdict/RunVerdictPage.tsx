@@ -5,11 +5,8 @@ import { APP_PATHS } from "../../../../../paths";
 import { useRunEvidenceQuery } from "../../../../../queries/runDetails";
 import { ActorName } from "../../../../../../components/ActorName/ActorName";
 import { PhaseStrip } from "../../../../../../components/PhaseStrip/PhaseStrip";
+import { AppHeader, type CopyState } from "../../../../../AppHeader/AppHeader";
 import { useTranslation } from "../../../../../../i18n";
-import {
-  EnforcementOffMasthead,
-  type CopyState,
-} from "../../../enforcement-off/EnforcementOffMasthead";
 import { readEnforcementOffParams } from "../../../enforcement-off/enforcement-off-params";
 import {
   findBugVideoUrl,
@@ -73,10 +70,7 @@ export function RunVerdictPage() {
       aria-labelledby="run-verdict-title"
       aria-busy={isLoading}
     >
-      <EnforcementOffMasthead
-        copyState={copyState}
-        onCopy={() => void copyAgentPrompt()}
-      />
+      <AppHeader copyState={copyState} onCopy={() => void copyAgentPrompt()} />
       <div className="run-verdict-rule-heavy" />
       <div className="run-verdict-section-header">
         <span aria-hidden="true" className="run-verdict-rule-thin" />

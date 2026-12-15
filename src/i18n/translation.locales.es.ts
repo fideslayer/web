@@ -53,6 +53,8 @@ export const TRANSLATIONS_LOCALES_ES = {
   "app.layout.newFlow": "+ Nuevo flujo",
   "app.layout.create": "Crear",
   "app.layout.createMenuAria": "Menú de creación",
+  "app.layout.createIn": "Crear en {name}",
+  "app.layout.accountSettings": "Ajustes de la cuenta",
   "app.layout.createSystem": "Crear sistema",
   "app.layout.createFlow": "Crear flujo",
   "app.layout.createReport": "Crear informe",
