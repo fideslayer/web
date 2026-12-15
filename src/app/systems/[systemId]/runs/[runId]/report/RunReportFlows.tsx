@@ -2,6 +2,7 @@ import Link from "next/link";
 import { APP_PATHS } from "../../../../../paths";
 import type { FlowReport } from "../../../../../../apiTypes";
 import { useRunReportText } from "./run-report.translation";
+import { withSearch } from "./report-links";
 import "./run-report-flows.css";
 
 export type RunReportFlowsProps = {
@@ -11,6 +12,8 @@ export type RunReportFlowsProps = {
   failed: boolean;
   failedCount: number;
   passedCount: number;
+  /** Query string of the page, kept on each flow link. */
+  search: string;
 };
 
 /** The flows list. Each row dives into one flow. A NO-GO list counts the failed flows. */
@@ -21,6 +24,7 @@ export function RunReportFlows({
   failed,
   failedCount,
   passedCount,
+  search,
 }: RunReportFlowsProps) {
   const t = useRunReportText();
   return (
@@ -37,7 +41,10 @@ export function RunReportFlows({
             <li key={flow.flow_id}>
               <Link
                 className={`run-report-flow${isFailed ? " run-report-flow-failed" : ""}`}
-                href={APP_PATHS.systemRunFlow(systemId, runId, flow.flow_id)}
+                href={withSearch(
+                  APP_PATHS.systemRunFlow(systemId, runId, flow.flow_id),
+                  search,
+                )}
               >
                 <span>{flow.flow_name}</span>
                 <span>

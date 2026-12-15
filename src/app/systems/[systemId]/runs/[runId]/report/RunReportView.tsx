@@ -11,6 +11,8 @@ import {
 import { useTranslation } from "../../../../../../i18n";
 import type { RunReport } from "./run-report-query";
 import { RunReportFlows } from "./RunReportFlows";
+import { withSearch } from "./report-links";
+import { RunReportEvidence } from "./RunReportEvidence";
 import { useRunReportText } from "./run-report.translation";
 import "./run-report-page.css";
 import "./run-report-flows.css";
@@ -45,7 +47,10 @@ export function RunReportView(props: RunReportViewProps) {
   const tone = verdictTone(state);
   const flows = report?.flows ?? [];
   const passed = flows.filter((flow) => flow.verdict === "passed").length;
-  const verdictHref = `${APP_PATHS.systemRunVerdict(systemId, runId)}${search ? `?${search}` : ""}`;
+  const verdictHref = withSearch(
+    APP_PATHS.systemRunVerdict(systemId, runId),
+    search,
+  );
 
   return (
     <section
@@ -86,31 +91,7 @@ export function RunReportView(props: RunReportViewProps) {
               : t("ui.runReport.empty")}
           </div>
         </section>
-        <aside className="run-report-evidence">
-          <h2 className="run-report-label">
-            {t("ui.runReport.evidenceLabel")}
-          </h2>
-          {manifest.length > 0 ? (
-            <ul>
-              {manifest.map((artifact) => (
-                <li key={artifact.artifact_id}>
-                  <a
-                    href={artifact.url ?? undefined}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {artifact.label}
-                    <span className="run-report-sr-only">
-                      {` (${t("ui.runReport.opensNewTab")})`}
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="run-report-muted">{t("ui.runReport.noEvidence")}</p>
-          )}
-        </aside>
+        <RunReportEvidence manifest={manifest} />
       </div>
       <RunReportFlows
         systemId={systemId}
@@ -119,6 +100,7 @@ export function RunReportView(props: RunReportViewProps) {
         failed={state === "no-go"}
         failedCount={report?.failedFlowIds.length ?? 0}
         passedCount={passed}
+        search={search}
       />
       <nav className="run-report-actions">
         {prUrl ? (
@@ -134,7 +116,10 @@ export function RunReportView(props: RunReportViewProps) {
         </Link>
         <Link
           className="run-report-action"
-          href={APP_PATHS.systemRunMetadata(systemId, runId)}
+          href={withSearch(
+            APP_PATHS.systemRunMetadata(systemId, runId),
+            search,
+          )}
         >
           {t("ui.runReport.forNerds")}
         </Link>

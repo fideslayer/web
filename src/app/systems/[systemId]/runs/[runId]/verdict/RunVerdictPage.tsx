@@ -8,6 +8,7 @@ import { PhaseStrip } from "../../../../../../components/PhaseStrip/PhaseStrip";
 import { AppHeader, type CopyState } from "../../../../../AppHeader/AppHeader";
 import { useTranslation } from "../../../../../../i18n";
 import { readEnforcementOffParams } from "../../../enforcement-off/enforcement-off-params";
+import { withSearch } from "../report/report-links";
 import {
   findBugVideoUrl,
   liveLogLines,
@@ -46,7 +47,7 @@ export function RunVerdictPage() {
   const logLines = state === "running" ? liveLogLines(evidence) : [];
   const runHref = APP_PATHS.systemRun(systemId, runId);
   const search = useSearchParams()?.toString() ?? "";
-  const reportHref = `${APP_PATHS.systemRunReport(systemId, runId)}${search ? `?${search}` : ""}`;
+  const reportPath = APP_PATHS.systemRunReport(systemId, runId);
   const { subtitle, body, action } = verdictLines(
     { state, runId, runHref, ...readEnforcementOffParams(useSearchParams()) },
     gateText,
@@ -137,8 +138,8 @@ export function RunVerdictPage() {
         </Link>
         {state === "go" || state === "no-go" ? (
           <Link
-            className={`run-verdict-action run-verdict-action-${tone}`}
-            href={reportHref}
+            className={`run-verdict-action run-verdict-action-${tone} run-verdict-action-forward`}
+            href={withSearch(reportPath, search)}
           >
             {t("ui.runVerdict.seeRunReport")}
           </Link>
