@@ -7,9 +7,9 @@ import { FLOW_CREATION_TRANSLATIONS } from "./additional/flow-creation-state/flo
 import { FLOW_CREATION_SYSTEM_RESOURCE_STATE_TRANSLATIONS } from "./additional/flow-creation-state/flow-creation-system-resource-state.translation";
 import { FLOW_RUN_TRANSLATIONS } from "./additional/run-flow-state/flow-run.translation";
 import { COVERAGE_TRANSLATIONS } from "./additional/review-coverage/coverage.translation";
-import { ENVIRONMENTS_TRANSLATIONS } from "./additional/environments.translation";
-import { ENV_TRANSLATIONS } from "./additional/env.translation";
-import { ENVIRONMENT_SETTINGS_RESOURCE_STATE_TRANSLATIONS } from "./additional/environment-settings-resource-state.translation";
+import { ENVIRONMENTS_TRANSLATIONS } from "./additional/environments-state/environments.translation";
+import { ENV_TRANSLATIONS } from "./additional/environments-state/env.translation";
+import { ENVIRONMENT_SETTINGS_RESOURCE_STATE_TRANSLATIONS } from "./additional/environments-state/environment-settings-resource-state.translation";
 import { HOME_TRANSLATIONS } from "./additional/home.translation";
 import { MODEL_TRANSLATIONS } from "./additional/review-coverage/model.translation";
 import { NEW_RUN_TRANSLATIONS } from "./additional/new-run.translation";
