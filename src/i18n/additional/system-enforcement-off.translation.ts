@@ -3,7 +3,7 @@
 export const SYSTEM_ENFORCEMENT_OFF_TRANSLATIONS = {
   en: {
     "ui.enforcementOff.brand": "FidesLayer",
-    "ui.enforcementOff.mastheadLabel": "PR gate verdict",
+    "ui.enforcementOff.assistant": "Assistant",
     "ui.enforcementOff.copyPrompt": "Copy agent prompt",
     "ui.enforcementOff.copied": "Agent prompt copied.",
     "ui.enforcementOff.copyFailed": "The agent prompt could not be copied.",

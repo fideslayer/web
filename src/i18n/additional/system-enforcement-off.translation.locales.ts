@@ -3,7 +3,7 @@
 export const SYSTEM_ENFORCEMENT_OFF_TRANSLATIONS_LOCALES = {
   es: {
     "ui.enforcementOff.brand": "FidesLayer",
-    "ui.enforcementOff.mastheadLabel": "Veredicto de la puerta PR",
+    "ui.enforcementOff.assistant": "Asistente",
     "ui.enforcementOff.copyPrompt": "Copiar prompt del agente",
     "ui.enforcementOff.copied": "Prompt del agente copiado.",
     "ui.enforcementOff.copyFailed": "No se pudo copiar el prompt del agente.",
@@ -30,7 +30,7 @@ export const SYSTEM_ENFORCEMENT_OFF_TRANSLATIONS_LOCALES = {
   },
   hi: {
     "ui.enforcementOff.brand": "FidesLayer",
-    "ui.enforcementOff.mastheadLabel": "PR गेट निर्णय",
+    "ui.enforcementOff.assistant": "सहायक",
     "ui.enforcementOff.copyPrompt": "एजेंट प्रॉम्प्ट कॉपी करें",
     "ui.enforcementOff.copied": "एजेंट प्रॉम्प्ट कॉपी हो गया।",
     "ui.enforcementOff.copyFailed": "एजेंट प्रॉम्प्ट कॉपी नहीं हो सका।",
@@ -57,7 +57,7 @@ export const SYSTEM_ENFORCEMENT_OFF_TRANSLATIONS_LOCALES = {
   },
   he: {
     "ui.enforcementOff.brand": "FidesLayer",
-    "ui.enforcementOff.mastheadLabel": "פסק דין שער PR",
+    "ui.enforcementOff.assistant": "עוזר",
     "ui.enforcementOff.copyPrompt": "העתק הנחיה לסוכן",
     "ui.enforcementOff.copied": "ההנחיה לסוכן הועתקה.",
     "ui.enforcementOff.copyFailed": "לא ניתן להעתיק את ההנחיה לסוכן.",
