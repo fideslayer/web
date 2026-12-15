@@ -3,14 +3,14 @@ import {
   normalizeRun,
   normalizeStartValidationRunsResponse,
   normalizeValidation,
-} from "./apiRunNormalization";
+} from "./api-modules/run-normalization";
 import { requestApi } from "./apiClient";
 import type {
   EvidenceResponse,
   RunResponse,
   StartValidationRunsResponsePayload,
   ValidationResponse,
-} from "./apiRunNormalization";
+} from "./api-modules/run-normalization";
 import type { components as registryComponents } from "./generated/registry";
 import type {
   Run,

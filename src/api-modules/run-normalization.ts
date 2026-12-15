@@ -7,7 +7,7 @@ import type {
   Run,
   StartValidationRunsResponse,
   Validation,
-} from "./apiTypes";
+} from "../apiTypes";
 
 type ArtifactReferenceResponse = Omit<
   ArtifactReference,

@@ -3,7 +3,7 @@ import { readFileSync, statSync } from "node:fs";
 import { test } from "vitest";
 
 test("token access is a self-service user settings route backed by the Registry profile contract", () => {
-  const api = readFileSync("src/apiSystems.ts", "utf8");
+  const api = readFileSync("src/api-modules/systems.ts", "utf8");
   const paths = readFileSync("src/app/paths.ts", "utf8");
   const userSettings = readFileSync(
     "src/components/SettingsPage/UserSettingsPage.tsx",
