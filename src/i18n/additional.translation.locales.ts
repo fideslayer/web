@@ -13,9 +13,9 @@ import { SETTINGS_TRANSLATIONS_LOCALES } from "./additional/settings.translation
 import { HOME_TRANSLATIONS_LOCALES } from "./additional/home.translation.locales";
 import { SYSTEM_TRANSLATIONS_LOCALES } from "./additional/system.translation.locales";
 import { NEW_RUN_TRANSLATIONS_LOCALES } from "./additional/new-run.translation.locales";
-import { ENVIRONMENTS_TRANSLATIONS_LOCALES } from "./additional/environments.translation.locales";
-import { ENV_TRANSLATIONS_LOCALES } from "./additional/env.translation.locales";
-import { ENVIRONMENT_SETTINGS_RESOURCE_STATE_TRANSLATIONS_LOCALES } from "./additional/environment-settings-resource-state.translation.locales";
+import { ENVIRONMENTS_TRANSLATIONS_LOCALES } from "./additional/environments-state/environments.translation.locales";
+import { ENV_TRANSLATIONS_LOCALES } from "./additional/environments-state/env.translation.locales";
+import { ENVIRONMENT_SETTINGS_RESOURCE_STATE_TRANSLATIONS_LOCALES } from "./additional/environments-state/environment-settings-resource-state.translation.locales";
 import { COVERAGE_TRANSLATIONS_LOCALES } from "./additional/review-coverage/coverage.translation.locales";
 import { REVIEW_TRANSLATIONS_LOCALES } from "./additional/review-coverage/review.translation.locales";
 import { REPORT_TRANSLATIONS_LOCALES } from "./additional/report.translation.locales";
