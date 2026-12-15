@@ -6,7 +6,7 @@ import {
   read,
   root,
   sourceDirectory,
-} from "./app-routing-structure-helpers.mjs";
+} from "./helpers.mjs";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";

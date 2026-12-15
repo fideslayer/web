@@ -1,5 +1,5 @@
 import { test } from "vitest";
-import { assertFile, read, root } from "./app-routing-structure-helpers.mjs";
+import { assertFile, read, root } from "./helpers.mjs";
 import assert from "node:assert/strict";
 import { statSync } from "node:fs";
 import { join } from "node:path";
