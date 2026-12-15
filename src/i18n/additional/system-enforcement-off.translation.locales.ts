@@ -27,6 +27,10 @@ export const SYSTEM_ENFORCEMENT_OFF_TRANSLATIONS_LOCALES = {
       "La aplicación de la puerta de PR de FidesLayer está desactivada para el sistema {name}. Actívela en la configuración del sistema ({settingsUrl}) para que la pull request {target} se valide.",
     "ui.enforcementOff.promptTarget": "{repository}#{pr}",
     "ui.enforcementOff.promptTargetUnknown": "la pull request",
+    "ui.enforcementOff.doNotMerge": "no fusionar",
+    "ui.enforcementOff.backToPr": "Volver a la pull request para fusionar",
+    "ui.enforcementOff.seeWhatFailed": "Ver qué falló",
+    "ui.enforcementOff.approvedBy": "aprobado por",
   },
   hi: {
     "ui.enforcementOff.brand": "FidesLayer",
@@ -54,6 +58,10 @@ export const SYSTEM_ENFORCEMENT_OFF_TRANSLATIONS_LOCALES = {
       "FidesLayer PR गेट एन्फोर्समेंट सिस्टम {name} के लिए बंद है। सिस्टम सेटिंग्स ({settingsUrl}) में इसे चालू करें ताकि पुल रिक्वेस्ट {target} की जाँच हो।",
     "ui.enforcementOff.promptTarget": "{repository}#{pr}",
     "ui.enforcementOff.promptTargetUnknown": "यह पुल रिक्वेस्ट",
+    "ui.enforcementOff.doNotMerge": "merge न करें",
+    "ui.enforcementOff.backToPr": "merge करने के लिए पुल रिक्वेस्ट पर लौटें",
+    "ui.enforcementOff.seeWhatFailed": "देखें क्या विफल हुआ",
+    "ui.enforcementOff.approvedBy": "द्वारा स्वीकृत",
   },
   he: {
     "ui.enforcementOff.brand": "FidesLayer",
@@ -79,5 +87,9 @@ export const SYSTEM_ENFORCEMENT_OFF_TRANSLATIONS_LOCALES = {
       "האכיפה של שער ה-PR ב-FidesLayer כבויה עבור המערכת {name}. הפעל אותה בהגדרות המערכת ({settingsUrl}) כדי שבקשת המשיכה {target} תיבדק.",
     "ui.enforcementOff.promptTarget": "{repository}#{pr}",
     "ui.enforcementOff.promptTargetUnknown": "בקשת המשיכה",
+    "ui.enforcementOff.doNotMerge": "לא למזג",
+    "ui.enforcementOff.backToPr": "חזרה לבקשת המשיכה כדי למזג",
+    "ui.enforcementOff.seeWhatFailed": "מה נכשל",
+    "ui.enforcementOff.approvedBy": "אושר על ידי",
   },
 };
