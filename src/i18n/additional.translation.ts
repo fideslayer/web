@@ -1,10 +1,10 @@
 // cspell:disable
 import { NOT_FOUND_TRANSLATIONS } from "../app/not-found.translation";
 import { FLOW_TRANSLATIONS } from "./additional/flow.translation";
-import { FLOW_RESOURCE_STATE_TRANSLATIONS } from "./additional/flow-resource-state.translation";
+import { FLOW_RESOURCE_STATE_TRANSLATIONS } from "./additional/flow-creation-state/flow-resource-state.translation";
 import { FLOW_REPORT_RECOVERY_TRANSLATIONS } from "./additional/flow-report-recovery.translation";
-import { FLOW_CREATION_TRANSLATIONS } from "./additional/flow-creation.translation";
-import { FLOW_CREATION_SYSTEM_RESOURCE_STATE_TRANSLATIONS } from "./additional/flow-creation-system-resource-state.translation";
+import { FLOW_CREATION_TRANSLATIONS } from "./additional/flow-creation-state/flow-creation.translation";
+import { FLOW_CREATION_SYSTEM_RESOURCE_STATE_TRANSLATIONS } from "./additional/flow-creation-state/flow-creation-system-resource-state.translation";
 import { FLOW_RUN_TRANSLATIONS } from "./additional/flow-run.translation";
 import { COVERAGE_TRANSLATIONS } from "./additional/coverage.translation";
 import { ENVIRONMENTS_TRANSLATIONS } from "./additional/environments.translation";
