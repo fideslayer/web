@@ -23,7 +23,12 @@ const publicEnvSchema = z.object({
   VITE_AUTH0_CLIENT_ID: optionalText,
   VITE_AUTH0_DOMAIN: optionalText,
   VITE_AUTH0_EMAIL_CONNECTION: optionalText,
+  VITE_AUTH_PROVIDER: z.enum(["auth0", "oidc"]).optional(),
   VITE_DEV_AUTH_BYPASS: z.enum(["true", "false"]).optional(),
+  VITE_OIDC_AUDIENCE: optionalText,
+  VITE_OIDC_AUTHORITY: optionalHttpUrl,
+  VITE_OIDC_CLIENT_ID: optionalText,
+  VITE_OIDC_SCOPE: optionalText,
   VITE_OTEL_COLLECTOR_ORIGIN: optionalHttpUrl,
   VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: optionalRelativeOrHttpUrl,
   VITE_POSTHOG_HOST: optionalRelativeOrHttpUrl,
@@ -33,22 +38,37 @@ const publicEnvSchema = z.object({
 
 const requiredText = z.string().trim().min(1);
 
+// The mode key lets one discriminated union pick the required provider settings.
 const clientEnvSchema = z.preprocess(
   (raw) => {
     if (!raw || typeof raw !== "object") return raw;
 
     const env = raw as Record<string, unknown>;
-    return {
-      ...env,
-      VITE_DEV_AUTH_BYPASS: env.VITE_DEV_AUTH_BYPASS ?? "false",
-    };
+    const bypass = env.VITE_DEV_AUTH_BYPASS ?? "false";
+    const mode =
+      bypass === "true"
+        ? "bypass"
+        : env.VITE_AUTH_PROVIDER === "oidc"
+          ? "oidc"
+          : "auth0";
+    return { ...env, VITE_DEV_AUTH_BYPASS: bypass, AUTH_MODE: mode };
   },
-  z.discriminatedUnion("VITE_DEV_AUTH_BYPASS", [
-    publicEnvSchema.extend({ VITE_DEV_AUTH_BYPASS: z.literal("true") }),
+  z.discriminatedUnion("AUTH_MODE", [
     publicEnvSchema.extend({
+      AUTH_MODE: z.literal("bypass"),
+      VITE_DEV_AUTH_BYPASS: z.literal("true"),
+    }),
+    publicEnvSchema.extend({
+      AUTH_MODE: z.literal("auth0"),
       VITE_AUTH0_AUDIENCE: requiredText,
       VITE_AUTH0_CLIENT_ID: requiredText,
       VITE_AUTH0_DOMAIN: requiredText,
+      VITE_DEV_AUTH_BYPASS: z.literal("false"),
+    }),
+    publicEnvSchema.extend({
+      AUTH_MODE: z.literal("oidc"),
+      VITE_OIDC_AUTHORITY: requiredText,
+      VITE_OIDC_CLIENT_ID: requiredText,
       VITE_DEV_AUTH_BYPASS: z.literal("false"),
     }),
   ]),

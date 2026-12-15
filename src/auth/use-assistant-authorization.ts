@@ -1,4 +1,4 @@
-import type { RedirectLoginOptions } from "@auth0/auth0-react";
+import type { AuthLoginOptions } from "./auth-session-types";
 import { useEffect, useRef, useState } from "react";
 import {
   assistantDenialError,
@@ -10,6 +10,7 @@ import {
   auth0AuthorizationScope,
   auth0Config,
   auth0RedirectUri,
+  authProviderKind,
 } from "./authConfig";
 
 type Authorization = {
@@ -18,7 +19,7 @@ type Authorization = {
   userId: string | undefined;
   reconnectRequestId: number;
   returnTo: string;
-  loginWithRedirect: (options?: RedirectLoginOptions) => Promise<void>;
+  loginWithRedirect: (options?: AuthLoginOptions) => Promise<void>;
 };
 
 export function useAssistantAuthorization(options: Authorization) {
@@ -34,7 +35,10 @@ export function useAssistantAuthorization(options: Authorization) {
   const redirectPending = useRef(false);
   const [redirectError, setRedirectError] = useState<Error | null>(null);
   useEffect(() => {
-    if (!enabled || redirectPending.current) return;
+    // Assistant consent is an Auth0 second audience. OIDC uses one token for both.
+    if (!enabled || redirectPending.current || authProviderKind !== "auth0") {
+      return;
+    }
     const manual = reconnectRequestId > handledReconnect.current;
     if (
       !claimAssistantBootstrap(

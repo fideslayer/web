@@ -1,4 +1,4 @@
-import type { RedirectLoginOptions } from "@auth0/auth0-react";
+import type { AuthLoginOptions } from "./auth-session-types";
 import { z } from "zod";
 import {
   auth0AuthorizationScope,
@@ -7,7 +7,7 @@ import {
 } from "./authConfig";
 import { isAuthCallbackPath } from "./callback/auth-callback-path";
 
-type LoginWithRedirect = (options?: RedirectLoginOptions) => Promise<void>;
+type LoginWithRedirect = (options?: AuthLoginOptions) => Promise<void>;
 
 const SAVED_TX_KEY = "fideslayer.magicLink.transaction";
 const AUTHORIZE_PARAM_KEYS = [

@@ -26,6 +26,7 @@ export const TRANSLATIONS_LOCALES_ES = {
   "app.auth.config.title": "Se requiere configuración de Auth0",
   "app.auth.error.title": "Falló la autenticación",
   "app.auth.signIn.action": "Continuar con Auth0",
+  "app.auth.signIn.oidcAction": "Inicia sesión con tu proveedor de identidad",
   "app.auth.signIn.detail":
     "Usa tu cuenta de Auth0 para acceder a flujos, ejecuciones, evidencia y ajustes del workspace.",
   "app.auth.signIn.title": "Inicia sesión en FidesLayer",

@@ -1,4 +1,3 @@
-import { useAuth0 } from "@auth0/auth0-react";
 import { useCallback, useEffect, type ReactNode } from "react";
 import { useAppDispatch, useAppSelector } from "../app/hooks";
 import { queryClient } from "../app/queryClient";
@@ -16,6 +15,7 @@ import { SessionExpiredRoute } from "./SessionExpiredRoute";
 import { UniversalEmailSignIn } from "./UniversalEmailSignIn";
 import { setDiagnosticAccessTokenProvider } from "./auth0-diagnostic-attribution";
 import { auth0Config, devAuthBypassEnabled } from "./authConfig";
+import { useAuthSession } from "./auth-session";
 import { identifyProductAnalyticsUser } from "../product-analytics";
 import { DevelopmentAuthBypass } from "./DevelopmentAuthBypass";
 import { AuthCallbackStatus } from "./callback/AuthCallbackStatus";
@@ -40,14 +40,14 @@ function AuthenticatedRouteWithAuth0({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
   const {
     error,
-    getAccessTokenSilently,
+    getAccessToken: getAccessTokenSilently,
     getIdTokenClaims,
     isAuthenticated,
     isLoading,
-    loginWithRedirect,
+    login: loginWithRedirect,
     logout,
     user,
-  } = useAuth0();
+  } = useAuthSession();
   const deleteAccount = useDeleteAccountMutation();
   const dispatch = useAppDispatch();
   useEffect(() => {
@@ -88,7 +88,7 @@ function AuthenticatedRouteWithAuth0({ children }: { children: ReactNode }) {
   const clearSession = useAuthSessionReset();
   const handleAuthReset = useCallback(() => {
     clearSession();
-    void logout({ logoutParams: { returnTo: globalThis.location.origin } });
+    void logout({ returnTo: globalThis.location.origin });
   }, [clearSession, logout]);
   const handleWorkspaceUnauthorized = useCallback(() => {
     setDiagnosticAccessTokenProvider(null);
@@ -101,7 +101,7 @@ function AuthenticatedRouteWithAuth0({ children }: { children: ReactNode }) {
   const handleDeleteAccount = useCallback(async () => {
     await deleteAccount.mutateAsync();
     clearSession();
-    await logout({ logoutParams: { returnTo: globalThis.location.origin } });
+    await logout({ returnTo: globalThis.location.origin });
   }, [clearSession, deleteAccount, logout]);
   if (isLoading) {
     if (isAuthCallback) return <AuthCallbackStatus />;
