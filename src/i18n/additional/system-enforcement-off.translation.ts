@@ -26,5 +26,9 @@ export const SYSTEM_ENFORCEMENT_OFF_TRANSLATIONS = {
       "FidesLayer PR gate enforcement is off for System {name}. Turn it on in System settings ({settingsUrl}) so pull request {target} is validated.",
     "ui.enforcementOff.promptTarget": "{repository}#{pr}",
     "ui.enforcementOff.promptTargetUnknown": "the pull request",
+    "ui.enforcementOff.doNotMerge": "do not merge",
+    "ui.enforcementOff.backToPr": "Back to the pull request to merge",
+    "ui.enforcementOff.seeWhatFailed": "See what failed",
+    "ui.enforcementOff.approvedBy": "approved by",
   },
 };
