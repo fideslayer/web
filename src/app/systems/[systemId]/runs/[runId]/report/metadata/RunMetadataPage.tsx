@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import { APP_PATHS } from "../../../../../../paths";
 import { useRunEvidenceQuery } from "../../../../../../queries/runDetails";
 import { AppHeader } from "../../../../../../AppHeader/AppHeader";
 import { useTranslation } from "../../../../../../../i18n";
 import { metadataColumns, type RunMetadataRow } from "./run-metadata-columns";
+import { withSearch } from "./metadata-links";
 import {
   runMetadataText,
   type RunMetadataTranslationKey,
@@ -19,8 +20,13 @@ export function RunMetadataPage() {
   const runId = decodeURIComponent(parameters.runId ?? "");
   const evidenceQuery = useRunEvidenceQuery(runId);
   const columns = metadataColumns(evidenceQuery.data);
-  // TODO(#953): use APP_PATHS.systemRunReport
-  const reportHref = `${APP_PATHS.systemRun(systemId, runId)}/report`;
+  // TODO(#953): after web#999 merges, use the shared helper in report/report-links.ts
+  // The report reads its gate from ?sha=, so keep the query string.
+  const search = useSearchParams()?.toString() ?? "";
+  const reportHref = withSearch(
+    `${APP_PATHS.systemRun(systemId, runId)}/report`,
+    search,
+  );
   const sections: {
     titleKey: RunMetadataTranslationKey;
     rows: RunMetadataRow[];
