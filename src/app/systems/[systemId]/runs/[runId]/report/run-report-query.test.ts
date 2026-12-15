@@ -28,7 +28,7 @@ function suite(
   return {
     id: "suite_1",
     change_context: {},
-    environment: sampleEvidence.run.environment ?? null,
+    environment: { key: "prod", system_id: "payments" },
     flow_ids: flows.map((item) => item.flow_id),
     run_ids: runIds,
     status: "failed",
@@ -102,6 +102,33 @@ describe("toRunReport", () => {
     });
     expect(report.failedFlowIds).toEqual(["flow_solo"]);
     expect(report.summary).toBe(sampleEvidence.run.agent_summary ?? "");
+  });
+
+  it("falls back to the run evidence when the holding suite has no synthesis", () => {
+    const evidence = evidenceWithSteps([{ key: "login", status: "passed" }]);
+    const report = toRunReport(
+      [{ ...suite(["run_solo"], [], []), synthesis: null }],
+      "run_solo",
+      evidence,
+    );
+
+    expect(report.flows).toHaveLength(1);
+    expect(report.flows[0]).toMatchObject({
+      flow_id: "flow_solo",
+      verdict: "passed",
+    });
+  });
+
+  it("falls back to the run evidence when the holding suite has no flows", () => {
+    const evidence = evidenceWithSteps([{ key: "login", status: "passed" }]);
+    const report = toRunReport(
+      [suite(["run_solo"], [], [])],
+      "run_solo",
+      evidence,
+    );
+
+    expect(report.flows).toHaveLength(1);
+    expect(report.flows[0]).toMatchObject({ flow_id: "flow_solo" });
   });
 
   it("returns an empty report when no suite and no evidence exist", () => {

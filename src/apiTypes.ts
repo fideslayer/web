@@ -166,9 +166,8 @@ export type RunSuite = {
   run_ids: string[];
   status: "pending" | "running" | "blocked" | "failed" | "ready";
   change_context: Record<string, unknown>;
-  /** EnvironmentRef from Registry; the report does not read it. */
-  environment: unknown;
-  synthesis: RunSuiteSynthesis | null;
+  environment: { key: string; system_id: string | null };
+  synthesis?: RunSuiteSynthesis | null;
   created_at: string;
   updated_at: string;
 };

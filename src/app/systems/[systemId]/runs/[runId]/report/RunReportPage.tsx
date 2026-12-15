@@ -16,13 +16,15 @@ export function RunReportPage() {
   const reportQuery = useRunReportQuery(runId);
   const gateQuery = useGateVerdictQuery(systemId);
   const evidence = evidenceQuery.data;
+  // A disabled gate query (no full SHA in the URL) is pending but not loading.
+  const loading = reportQuery.isPending || gateQuery.isLoading;
 
   return (
     <RunReportView
       systemId={systemId}
       runId={runId}
       state={
-        reportQuery.isPending
+        loading || reportQuery.isError
           ? null
           : resolveRunVerdictState(evidence?.run, gateQuery.data ?? null)
       }
@@ -30,8 +32,13 @@ export function RunReportPage() {
       manifest={(evidence?.artifact_manifest ?? []).filter(
         (artifact) => artifact.url != null,
       )}
-      prUrl={gateQuery.data?.pull_request?.url ?? null}
+      prUrl={
+        gateQuery.data?.run_id === runId
+          ? (gateQuery.data.pull_request?.url ?? null)
+          : null
+      }
       search={search}
+      isError={reportQuery.isError}
     />
   );
 }

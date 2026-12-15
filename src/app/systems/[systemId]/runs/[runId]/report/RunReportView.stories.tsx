@@ -10,6 +10,7 @@ const meta = {
     runId: "run_1",
     manifest: [],
     search: "",
+    isError: false,
   },
 } satisfies Meta<typeof RunReportView>;
 

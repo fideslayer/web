@@ -70,6 +70,15 @@
   list-style: none;
 }
 
+.run-report-sr-only {
+  position: absolute;
+  width: 0.0625rem;
+  height: 0.0625rem;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 .run-report-page a:focus-visible {
   outline: var(--fl-stroke-width-focus) solid var(--fl-color-focus-ring);
   outline-offset: 0.25rem;

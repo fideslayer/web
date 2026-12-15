@@ -29,6 +29,7 @@ export type RunReportViewProps = {
   prUrl: string | null;
   /** Query string of the page, kept on the back-to-verdict link. */
   search: string;
+  isError: boolean;
 };
 
 /**
@@ -37,7 +38,8 @@ export type RunReportViewProps = {
  * @returns the run report page body
  */
 export function RunReportView(props: RunReportViewProps) {
-  const { systemId, runId, state, report, manifest, prUrl, search } = props;
+  const { systemId, runId, state, report, manifest, prUrl, search, isError } =
+    props;
   const { t: gateText } = useTranslation();
   const t = useRunReportText();
   const tone = verdictTone(state);
@@ -46,7 +48,11 @@ export function RunReportView(props: RunReportViewProps) {
   const verdictHref = `${APP_PATHS.systemRunVerdict(systemId, runId)}${search ? `?${search}` : ""}`;
 
   return (
-    <section className="run-report-page" aria-labelledby="run-report-title">
+    <section
+      className="run-report-page"
+      aria-labelledby="run-report-title"
+      aria-busy={!state && !isError}
+    >
       <AppHeader />
       <div className="run-report-rule-heavy" />
       <header className="run-report-head">
@@ -54,11 +60,20 @@ export function RunReportView(props: RunReportViewProps) {
           className={`run-report-word run-report-word-${tone}`}
           id="run-report-title"
         >
-          {state ? RUN_VERDICT_WORD[state] : ""}
+          {state
+            ? RUN_VERDICT_WORD[state]
+            : isError
+              ? ""
+              : t("ui.runReport.loading")}
         </h1>
         {report ? (
           <p className="run-report-counts">
             {t("ui.runReport.flowsPassedOf", { passed, total: flows.length })}
+          </p>
+        ) : null}
+        {isError ? (
+          <p role="alert" className="run-report-counts">
+            {t("ui.runReport.loadError")}
           </p>
         ) : null}
       </header>
@@ -85,6 +100,9 @@ export function RunReportView(props: RunReportViewProps) {
                     rel="noreferrer"
                   >
                     {artifact.label}
+                    <span className="run-report-sr-only">
+                      {` (${t("ui.runReport.opensNewTab")})`}
+                    </span>
                   </a>
                 </li>
               ))}

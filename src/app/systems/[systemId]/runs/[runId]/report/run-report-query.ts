@@ -26,11 +26,13 @@ export function toRunReport(
   evidence: Evidence | null | undefined,
 ): RunReport {
   const suite = suites.find((candidate) => candidate.run_ids.includes(runId));
-  if (suite) {
+  const synthesis = suite?.synthesis;
+  // A suite without synthesis or flows has no report yet: fall through to the Run evidence.
+  if (synthesis?.flows?.length) {
     return {
-      flows: suite.synthesis?.flows ?? [],
-      failedFlowIds: suite.synthesis?.failed_flow_ids ?? [],
-      summary: suite.synthesis?.summary ?? "",
+      flows: synthesis.flows,
+      failedFlowIds: synthesis.failed_flow_ids ?? [],
+      summary: synthesis.summary,
     };
   }
   if (!evidence) return { flows: [], failedFlowIds: [], summary: "" };
@@ -71,6 +73,6 @@ export function useRunReportQuery(runId: string) {
   return {
     data,
     isPending: evidenceQuery.isPending || suitesQuery.isPending,
-    isError: evidenceQuery.isError,
+    isError: evidenceQuery.isError || suitesQuery.isError,
   };
 }

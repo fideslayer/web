@@ -46,6 +46,7 @@ function renderView(props: Partial<RunReportViewProps>) {
         manifest={[]}
         prUrl={null}
         search=""
+        isError={false}
         {...props}
       />
     </I18nProvider>,
