@@ -1,7 +1,7 @@
 import type { Evidence } from "../../../../../../../api";
 
 // The generated registry client has no usage, steps, evidence strength or reviewer kind yet.
-export type RunMetadataLabelKey =
+type RunMetadataLabelKey =
   | "ui.runMetadata.row.runId"
   | "ui.runMetadata.row.status"
   | "ui.runMetadata.row.flow"
