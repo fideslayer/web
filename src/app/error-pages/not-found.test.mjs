@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "vitest";
 
-const sourceRoot = new URL("../../", import.meta.url);
+const sourceRoot = new URL("../../../", import.meta.url);
 
 async function readSource(path) {
   // Paths are fixed repository-local fixtures.
@@ -13,7 +13,9 @@ test("the App Router serves a recoverable not-found page under the .next.tsx con
   const notFoundPage = await readSource("app/not-found.next.tsx");
   const notFoundClient = await readSource("app/NotFoundClient.tsx");
   const notFoundRoute = await readSource("src/next/NotFoundRoute.tsx");
-  const notFoundScreen = await readSource("src/app/not-found-screen.tsx");
+  const notFoundScreen = await readSource(
+    "src/app/error-pages/not-found-screen.tsx",
+  );
   const layout = await readSource("app/layout.next.tsx");
 
   assert.match(

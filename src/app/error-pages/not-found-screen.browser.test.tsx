@@ -2,7 +2,7 @@ import { MantineProvider } from "@mantine/core";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, test } from "vitest";
 import { page } from "vitest/browser";
-import { I18nProvider } from "../i18n";
+import { I18nProvider } from "../../i18n";
 
 import { NotFoundScreen } from "./not-found-screen";
 

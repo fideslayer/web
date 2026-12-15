@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "vitest";
 
-const sourceRoot = new URL("../", import.meta.url);
+const sourceRoot = new URL("../../", import.meta.url);
 
 async function readSource(path) {
   // Paths are fixed repository-local fixtures.
@@ -11,7 +11,7 @@ async function readSource(path) {
 
 test("the root app is protected by a recoverable error boundary", async () => {
   const clientProviders = await readSource("next/ClientProviders.tsx");
-  const boundary = await readSource("app/error-boundary.tsx");
+  const boundary = await readSource("app/error-pages/error-boundary.tsx");
 
   assert.match(
     clientProviders,

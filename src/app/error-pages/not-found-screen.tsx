@@ -1,8 +1,8 @@
 import { useContext } from "react";
 import { ReactReduxContext } from "react-redux";
-import { useTranslation } from "../i18n";
-import { APP_PATHS } from "./paths";
-import type { RootState } from "./store";
+import { useTranslation } from "../../i18n";
+import { APP_PATHS } from "../paths";
+import type { RootState } from "../store";
 
 // fideslayer/assets is the single source of truth for brand media.
 const markLight = new URL(
