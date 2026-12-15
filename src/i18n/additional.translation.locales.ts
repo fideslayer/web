@@ -3,10 +3,10 @@
 import { NOT_FOUND_TRANSLATIONS_LOCALES } from "../app/not-found.translation.locales";
 import { SYSTEMS_OVERVIEW_TRANSLATIONS_LOCALES } from "./additional/systems-overview.translation.locales";
 import { FLOW_TRANSLATIONS_LOCALES } from "./additional/flow.translation.locales";
-import { FLOW_RESOURCE_STATE_TRANSLATIONS_LOCALES } from "./additional/flow-resource-state.translation.locales";
+import { FLOW_RESOURCE_STATE_TRANSLATIONS_LOCALES } from "./additional/flow-creation-state/flow-resource-state.translation.locales";
 import { FLOW_REPORT_RECOVERY_TRANSLATIONS_LOCALES } from "./additional/flow-report-recovery.translation.locales";
-import { FLOW_CREATION_TRANSLATIONS_LOCALES } from "./additional/flow-creation.translation.locales";
-import { FLOW_CREATION_SYSTEM_RESOURCE_STATE_TRANSLATIONS_LOCALES } from "./additional/flow-creation-system-resource-state.translation.locales";
+import { FLOW_CREATION_TRANSLATIONS_LOCALES } from "./additional/flow-creation-state/flow-creation.translation.locales";
+import { FLOW_CREATION_SYSTEM_RESOURCE_STATE_TRANSLATIONS_LOCALES } from "./additional/flow-creation-state/flow-creation-system-resource-state.translation.locales";
 import { FLOW_RUN_TRANSLATIONS_LOCALES } from "./additional/flow-run.translation.locales";
 import { RUNS_TRANSLATIONS_LOCALES } from "./additional/runs.translation.locales";
 import { SETTINGS_TRANSLATIONS_LOCALES } from "./additional/settings.translation.locales";
