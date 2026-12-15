@@ -1,0 +1,83 @@
+import type { Evidence } from "../../../../../../../api";
+
+// The generated registry client has no usage, steps, evidence strength or reviewer kind yet.
+export type RunMetadataLabelKey =
+  | "ui.runMetadata.row.runId"
+  | "ui.runMetadata.row.status"
+  | "ui.runMetadata.row.flow"
+  | "ui.runMetadata.row.environment"
+  | "ui.runMetadata.row.executionTarget"
+  | "ui.runMetadata.row.trigger"
+  | "ui.runMetadata.row.createdBy"
+  | "ui.runMetadata.row.created"
+  | "ui.runMetadata.row.finished"
+  | "ui.runMetadata.row.artifacts"
+  | "ui.runMetadata.row.video"
+  | "ui.runMetadata.row.logLines"
+  | "ui.runMetadata.row.agentResult"
+  | "ui.runMetadata.row.reviewedBy"
+  | "ui.runMetadata.row.reviewDecision"
+  | "ui.runMetadata.row.reviewedAt";
+
+export interface RunMetadataRow {
+  labelKey: RunMetadataLabelKey;
+  value: string;
+}
+
+export interface RunMetadataColumns {
+  run: RunMetadataRow[];
+  timingAndCost: RunMetadataRow[];
+  evidenceAndReview: RunMetadataRow[];
+}
+
+type RawValue = string | number | null | undefined;
+
+// Rows exist only for values the API returned. Proposed rows are not listed here.
+function rows(entries: [RunMetadataLabelKey, RawValue][]): RunMetadataRow[] {
+  return entries.flatMap(([labelKey, value]) => {
+    const text = value?.toString() ?? "";
+    return text === "" ? [] : [{ labelKey, value: text }];
+  });
+}
+
+export function metadataColumns(
+  evidence: Evidence | undefined,
+): RunMetadataColumns {
+  const run = evidence?.run;
+  const manifest = evidence?.artifact_manifest ?? [];
+  const kindCounts = new Map<string, number>();
+  for (const artifact of manifest) {
+    kindCounts.set(artifact.kind, (kindCounts.get(artifact.kind) ?? 0) + 1);
+  }
+  const artifactsByKind = [...kindCounts]
+    .map(([kind, count]) => `${kind} ${count.toString()}`)
+    .join(", ");
+  const videoCount = manifest.filter((artifact) =>
+    artifact.content_type?.startsWith("video/"),
+  ).length;
+
+  return {
+    run: rows([
+      ["ui.runMetadata.row.runId", run?.id],
+      ["ui.runMetadata.row.status", run?.status],
+      ["ui.runMetadata.row.flow", run?.flow_id],
+      ["ui.runMetadata.row.environment", run?.environment?.key],
+      ["ui.runMetadata.row.executionTarget", run?.execution_target],
+      ["ui.runMetadata.row.trigger", run?.trigger],
+      ["ui.runMetadata.row.createdBy", evidence?.started_display_name],
+    ]),
+    timingAndCost: rows([
+      ["ui.runMetadata.row.created", run?.created_at],
+      ["ui.runMetadata.row.finished", run?.finished_at],
+    ]),
+    evidenceAndReview: rows([
+      ["ui.runMetadata.row.artifacts", artifactsByKind],
+      ["ui.runMetadata.row.video", videoCount || null],
+      ["ui.runMetadata.row.logLines", evidence?.logs.length || null],
+      ["ui.runMetadata.row.agentResult", run?.agent_result],
+      ["ui.runMetadata.row.reviewedBy", evidence?.reviewed_display_name],
+      ["ui.runMetadata.row.reviewDecision", run?.review_decision],
+      ["ui.runMetadata.row.reviewedAt", run?.reviewed_at],
+    ]),
+  };
+}
