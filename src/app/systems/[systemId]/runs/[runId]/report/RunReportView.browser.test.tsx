@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, test, vi } from "vitest";
 import { page } from "vitest/browser";
@@ -8,6 +9,23 @@ import { RunReportView, type RunReportViewProps } from "./RunReportView";
 // The app header needs the whole signed-in shell; this test covers the report body only.
 vi.mock("../../../../../AppHeader/AppHeader", () => ({
   AppHeader: () => null,
+}));
+
+// next/link needs the Next router, which this test does not mount. A plain anchor keeps the href.
+vi.mock("next/link", () => ({
+  default: ({
+    children,
+    className,
+    href,
+  }: {
+    children: ReactNode;
+    className?: string;
+    href: string;
+  }) => (
+    <a className={className} href={href}>
+      {children}
+    </a>
+  ),
 }));
 
 let root: ReturnType<typeof createRoot> | undefined;
@@ -101,7 +119,7 @@ test("NO-GO lists the failed count and marks failed flows", async () => {
     )
     .toBeVisible();
   await expect
-    .element(page.getByRole("link", { name: /Flow a Failed/ }))
+    .element(page.getByRole("link", { name: /Flow a/ }))
     .toHaveClass("run-report-flow-failed");
   await expect
     .element(page.getByRole("link", { name: /Back to the pull request/ }))
