@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { test } from "vitest";
 
 const source = (path) =>
-  readFileSync(resolve(import.meta.dirname, "..", "src", path), "utf8");
+  readFileSync(resolve(import.meta.dirname, "..", "..", "src", path), "utf8");
 
 test("new flow navigation trusts the create-flow query mutation cache update", () => {
   const goalStep = source("components/FlowForm/FlowGoalStep/FlowGoalStep.tsx");
