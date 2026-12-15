@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-export const root = new URL("..", import.meta.url).pathname;
+export const root = new URL("../..", import.meta.url).pathname;
 export const sourceDirectory = join(root, "src");
 export function read(path) {
   // Paths are test-controlled literals resolved under src.
@@ -17,10 +17,7 @@ export function assertFile(path) {
 }
 
 export function assertTopFile(path) {
-  assert.doesNotThrow(
-    () => statSync(join(root, path)),
-    `${path} should exist`,
-  );
+  assert.doesNotThrow(() => statSync(join(root, path)), `${path} should exist`);
 }
 
 export function assertDirectory(path) {
