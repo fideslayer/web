@@ -4,10 +4,7 @@ import { useState } from "react";
 import { APP_PATHS } from "../../../../../paths";
 import { useRunEvidenceQuery } from "../../../../../queries/runDetails";
 import { PhaseStrip } from "../../../../../../components/PhaseStrip/PhaseStrip";
-import {
-  EnforcementOffMasthead,
-  type CopyState,
-} from "../../../enforcement-off/EnforcementOffMasthead";
+import { AppHeader, type CopyState } from "../../../../../AppHeader/AppHeader";
 import {
   findBugVideoUrl,
   liveLogLines,
@@ -64,10 +61,7 @@ export function RunVerdictPage() {
       aria-labelledby="run-verdict-title"
       aria-busy={isLoading}
     >
-      <EnforcementOffMasthead
-        copyState={copyState}
-        onCopy={() => void copyAgentPrompt()}
-      />
+      <AppHeader copyState={copyState} onCopy={() => void copyAgentPrompt()} />
       <div className="run-verdict-rule-heavy" />
       <div className="run-verdict-section-header">
         <span aria-hidden="true" className="run-verdict-rule-thin" />
