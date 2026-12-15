@@ -14,7 +14,7 @@ const production = { mode: "production", screenshotMode: false };
 /** Reloads the module so each test starts with no started state. */
 async function loadAnalytics() {
   vi.resetModules();
-  return import("./product-analytics");
+  return import("../product-analytics");
 }
 
 /** Simulates the browser URL query string for the next module load. */
