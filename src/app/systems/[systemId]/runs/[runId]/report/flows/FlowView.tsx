@@ -4,11 +4,9 @@ import { APP_PATHS } from "../../../../../../paths";
 import { AppHeader } from "../../../../../../AppHeader/AppHeader";
 import type { FlowReport } from "../../../../../../../apiTypes";
 import { withSearch } from "./report-links";
-import {
-  type FlowPageModel,
-  flowTimeMs,
-  toSecondsText,
-} from "./flow-page-model";
+import { formatDurationMs } from "../../../../../../../components/ReportSurface/runTiming";
+import { type FlowPageModel, flowTimeMs } from "./flow-page-model";
+import { FlowEvidence } from "./FlowEvidence";
 import { FlowSteps } from "./FlowSteps";
 import { useFlowPageText } from "./flow-page.translation";
 import "../run-report-page.css";
@@ -19,11 +17,6 @@ import "./flow-page.css";
 /** Seam: a later change underlines hoverable phrases in the agent text. Plain text for now. */
 function renderAgentText(text: string): ReactNode {
   return text;
-}
-
-/** Evidence strings become links only for web URLs, so no javascript: link reaches the page. */
-function isWebUrl(value: string): boolean {
-  return /^https?:\/\//.test(value);
 }
 
 export type FlowViewProps = {
@@ -49,7 +42,7 @@ export function FlowView({
   search,
 }: FlowViewProps) {
   const t = useFlowPageText();
-  const { flow, index, total, evidenceStep, next } = model;
+  const { flow, index, total, evidenceStep, evidenceStepNumber, next } = model;
   const failed = result === "failed";
   const time = flowTimeMs(model);
   const evidence = evidenceStep?.evidence ?? [];
@@ -81,13 +74,20 @@ export function FlowView({
           {failed ? t("ui.flowPage.failed") : t("ui.flowPage.passed")}
         </h1>
         <p className="run-report-counts">
-          {t("ui.flowPage.stepsPassed", {
-            passed: flow.steps_passed,
-            total: flow.steps_total,
-          })}
-          {typeof time === "number"
-            ? ` · ${t("ui.flowPage.seconds", { seconds: toSecondsText(time) })}`
-            : null}
+          {[
+            t("ui.flowPage.stepsPassed", {
+              passed: flow.steps_passed,
+              total: flow.steps_total,
+            }),
+            failed && evidenceStepNumber > 0
+              ? t("ui.flowPage.failedAtStep", {
+                  step: String(evidenceStepNumber).padStart(2, "0"),
+                })
+              : null,
+            typeof time === "number" ? formatDurationMs(time) : null,
+          ]
+            .filter(Boolean)
+            .join(" · ")}
         </p>
       </header>
       <div className="flow-page-main">
@@ -100,34 +100,11 @@ export function FlowView({
           </div>
           <FlowSteps steps={flow.steps} />
         </section>
-        <section
-          className="run-report-evidence flow-page-evidence"
-          aria-labelledby="flow-page-evidence-title"
-        >
-          <h2 className="run-report-label" id="flow-page-evidence-title">
-            {t("ui.flowPage.evidenceLabel")}
-          </h2>
-          {evidence.length > 0 ? (
-            <ul>
-              {evidence.map((item) => (
-                <li key={item}>
-                  {isWebUrl(item) ? (
-                    <a href={item} target="_blank" rel="noreferrer">
-                      {item}
-                      <span className="run-report-sr-only">
-                        {` (${t("ui.flowPage.opensNewTab")})`}
-                      </span>
-                    </a>
-                  ) : (
-                    <span>{item}</span>
-                  )}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="run-report-muted">{t("ui.flowPage.noEvidence")}</p>
-          )}
-        </section>
+        <FlowEvidence
+          stepNumber={evidenceStepNumber}
+          failed={failed}
+          evidence={evidence}
+        />
       </div>
       <nav
         className="run-report-actions flow-page-actions"

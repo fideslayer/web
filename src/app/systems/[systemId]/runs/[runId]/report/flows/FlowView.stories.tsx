@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { MemoryRouter } from "react-router-dom";
 import type { FlowReport } from "../../../../../../../apiTypes";
 import { flowPageModel, type FlowPageModel } from "./flow-page-model";
 import { FlowView } from "./FlowView";
@@ -67,6 +68,13 @@ function modelFor(flowId: string): FlowPageModel {
 const meta = {
   title: "Components/FlowView",
   component: FlowView,
+  decorators: [
+    (Story) => (
+      <MemoryRouter>
+        <Story />
+      </MemoryRouter>
+    ),
+  ],
   args: {
     systemId: "payments",
     runId: "run_1",
