@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { useAssistantAuthorization } from "./use-assistant-authorization";
 
-vi.mock("./authConfig", () => ({
+vi.mock("../authConfig", () => ({
   auth0Config: { agentMcpAudience: "https://mcp.example.test" },
   auth0RedirectUri: "https://app.example.test/auth/callback",
   auth0AuthorizationScope: "openid profile email offline_access",
