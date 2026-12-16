@@ -1,7 +1,10 @@
 import { Select } from "@mantine/core";
-import type { SystemMember, SystemMemberRole } from "../../systemAccessTypes";
-import { useTranslation } from "../../i18n";
-import { HelpLabel } from "../HelpTooltip/HelpTooltip";
+import type {
+  SystemMember,
+  SystemMemberRole,
+} from "../../../systemAccessTypes";
+import { useTranslation } from "../../../i18n";
+import { HelpLabel } from "../../HelpTooltip/HelpTooltip";
 
 const ROLE_OPTIONS: SystemMemberRole[] = ["owner", "manager", "viewer"];
 

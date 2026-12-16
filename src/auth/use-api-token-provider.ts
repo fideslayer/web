@@ -21,7 +21,7 @@ import {
 import {
   setDiagnosticIdentity,
   setDiagnosticAccessTokenProvider,
-} from "./auth0-diagnostic-attribution";
+} from "./diagnostics/auth0-diagnostic-attribution";
 import { auth0Config } from "./authConfig";
 import { accessTokenOptions } from "./access-token-options/access-token-options";
 

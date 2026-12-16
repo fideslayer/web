@@ -15,7 +15,7 @@ import { MODEL_TRANSLATIONS } from "./additional/review-coverage/model.translati
 import { NEW_RUN_TRANSLATIONS } from "./additional/new-run.translation";
 import { REPORT_TRANSLATIONS } from "./additional/report.translation";
 import { REVIEW_TRANSLATIONS } from "./additional/review-coverage/review.translation";
-import { RUN_HISTORY_TRANSLATIONS } from "./additional/run-history.translation";
+import { RUN_HISTORY_TRANSLATIONS } from "./additional/run-history/run-history.translation";
 import { RUN_DETAIL_NAVIGATION_TRANSLATIONS } from "./additional/run-flow-state/run-detail-navigation.translation";
 import { RUNS_TRANSLATIONS } from "./additional/runs.translation";
 import { SETTINGS_TRANSLATIONS } from "./additional/settings.translation";

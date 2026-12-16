@@ -2,8 +2,8 @@ import { Auth0Provider, InMemoryCache, useAuth0 } from "@auth0/auth0-react";
 import { createRoot } from "react-dom/client";
 import { Provider } from "react-redux";
 import { afterEach, expect, test, vi } from "vitest";
-import { store } from "../app/store";
-import { useApiTokenProvider } from "./use-api-token-provider";
+import { store } from "../../app/store";
+import { useApiTokenProvider } from "../use-api-token-provider";
 import {
   attributeClientAuthEvent,
   setDiagnosticAccessTokenProvider,

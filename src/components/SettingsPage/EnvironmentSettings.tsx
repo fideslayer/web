@@ -4,10 +4,10 @@ import { EnvironmentEditor } from "./environmentSettingsEditor";
 import { EnvironmentSummary } from "./environmentSettingsSummary";
 import { EnvironmentRunImpact } from "./environmentRunImpact";
 import { EnvironmentCreateModal } from "./EnvironmentCreateModal";
-import { EnvironmentSettingsResourceState } from "./EnvironmentSettingsResourceState";
+import { EnvironmentSettingsResourceState } from "./resource-state/EnvironmentSettingsResourceState";
 
 import "./system-settings.css";
-import { environmentSettingsResourceState } from "./environment-settings-resource-state";
+import { environmentSettingsResourceState } from "./resource-state/environment-settings-resource-state";
 import { useEnvironmentSettingsState } from "./useEnvironmentSettingsState";
 import type { EnvironmentSettingsProps } from "./useEnvironmentSettingsState";
 

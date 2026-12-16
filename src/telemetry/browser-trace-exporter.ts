@@ -1,5 +1,5 @@
 import { OTLPTraceExporter } from "@opentelemetry/exporter-trace-otlp-http";
-import { browserEvents, opaqueId } from "./agent/browser-telemetry";
+import { browserEvents, opaqueId } from "../agent/browser-telemetry";
 
 type ExportSpans = Parameters<OTLPTraceExporter["export"]>[0];
 

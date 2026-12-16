@@ -7,7 +7,7 @@ import {
   timeoutSeconds,
 } from "./route-screenshots-timeout.mjs";
 
-const root = new URL("..", import.meta.url).pathname;
+const root = new URL("../..", import.meta.url).pathname;
 const source = readFileSync(
   join(root, "scripts/route-screenshots.mjs"),
   "utf8",

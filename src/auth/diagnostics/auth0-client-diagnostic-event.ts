@@ -1,4 +1,4 @@
-import type { components } from "../generated/registry-client-auth";
+import type { components } from "../../generated/registry-client-auth";
 
 export type TokenFailureDiagnostic = {
   code?: string;
