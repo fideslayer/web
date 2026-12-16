@@ -1,6 +1,6 @@
-import { requestApi } from "./apiClient";
-import type { RegistryWorkspaceImportPlan } from "./workspaceImportPlan";
-import type { SystemRecord } from "./systems";
+import { requestApi } from "../apiClient";
+import type { RegistryWorkspaceImportPlan } from "../workspaceImportPlan";
+import type { SystemRecord } from "../systems";
 
 export const workspaceApi = {
   exportWorkspace: (workspaceId: string) =>
