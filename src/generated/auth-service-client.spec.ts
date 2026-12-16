@@ -67,8 +67,8 @@ describe("Auth Service workspace client", () => {
       "utf8",
     );
 
-    expect(source).toContain("baseUrl: `${authServiceBaseUrl}/auth`");
-    expect(source).not.toContain("baseUrl: `${authServiceBaseUrl}/api`");
+    expect(source).toContain("baseUrl: `${authServiceOrigin}/auth`");
+    expect(source).not.toContain("baseUrl: `${authServiceOrigin}/api`");
     expect(nextConfig).toContain('source: "/auth/v1/workspaces"');
     expect(nextConfig).toContain(
       'destination: "/api/internal/auth/workspaces"',

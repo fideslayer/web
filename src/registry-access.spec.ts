@@ -16,14 +16,15 @@ function tokenResponse(workspaceId: string, audience: string) {
 
 describe("registry access", () => {
   it("caches the scoped token per workspace and refetches after a workspace switch", async () => {
-    const fetchMock = vi.fn(async (input: string) =>
-      tokenResponse(
-        input.includes("/ws-a/") ? "ws-a" : "ws-b",
-        input.includes("/ws-a/")
+    const fetchMock = vi.fn(async (input: Request | string) => {
+      const url = typeof input === "string" ? input : input.url;
+      return tokenResponse(
+        url.includes("/ws-a/") ? "ws-a" : "ws-b",
+        url.includes("/ws-a/")
           ? "https://a.registry.example"
           : "https://b.registry.example",
-      ),
-    );
+      );
+    });
     vi.stubGlobal("fetch", fetchMock);
     const access = await import("./registry-access");
     access.setRegistryUserTokenProvider(async () => "user-token");

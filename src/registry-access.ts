@@ -1,14 +1,7 @@
-import { z } from "zod";
+import { issueRegistryToken } from "./generated/auth-service-client";
 
 // Scoped registry access for the active workspace. The token audience is the registry URL to call,
 // so the web never stores a registry URL of its own (auth-service workspace record is the source).
-// shortcut: hand-written token call until auth-service#259 annotates the registry-token path; then use the generated client.
-const registryTokenResponse = z.object({
-  access_token: z.string().min(1),
-  audience: z.string().url(),
-  expires_in: z.number().positive(),
-  workspace_id: z.string().min(1),
-});
 
 type UserTokenProvider = () => Promise<string | null>;
 export type RegistryAccess = { baseUrl: string; token: string };
@@ -59,19 +52,7 @@ export async function getRegistryAccess(): Promise<RegistryAccess> {
 async function mintRegistryToken(workspaceId: string): Promise<CachedAccess> {
   const userToken = await userTokenProvider?.();
   if (!userToken) throw new Error("Sign in to use this workspace.");
-  const authServiceBaseUrl =
-    (globalThis as { __AUTH_SERVICE_BASE_URL__?: string })
-      .__AUTH_SERVICE_BASE_URL__ ?? "";
-  const response = await fetch(
-    `${authServiceBaseUrl}/auth/v1/workspaces/${encodeURIComponent(workspaceId)}/registry-token`,
-    { method: "POST", headers: { authorization: `Bearer ${userToken}` } },
-  );
-  if (!response.ok) {
-    throw new Error(
-      `Unable to get registry access: HTTP ${String(response.status)}`,
-    );
-  }
-  const body = registryTokenResponse.parse(await response.json());
+  const body = await issueRegistryToken(workspaceId, userToken);
   if (body.workspace_id !== workspaceId) {
     throw new Error("Registry access was issued for another workspace.");
   }

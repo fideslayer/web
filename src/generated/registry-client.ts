@@ -10,6 +10,8 @@ type AccessTokenProvider = () => Promise<string | null>;
 // Absolute origin: openapi-fetch cannot build relative requests outside the browser.
 export const registryClient = createClient<paths>({
   baseUrl: globalThis.location?.origin ?? "http://localhost",
+  // Resolve fetch per call, so a replaced global fetch (tests, polyfills) is honored.
+  fetch: (request) => globalThis.fetch(request),
 });
 
 // Each request goes to the active workspace registry with its scoped token.
