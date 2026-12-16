@@ -23,7 +23,7 @@ import type { ReportVersionHistoryTranslationKey } from "./additional/report-ver
 import type { RunHistoryTranslationKey } from "./additional/run-history/run-history.translation";
 import type { RunDetailNavigationTranslationKey } from "./additional/run-flow-state/run-detail-navigation.translation";
 import type { WorkspaceImportTranslationKey } from "./workspace-import.translation";
-import type { NotFoundTranslationKey } from "../app/not-found.translation";
+import type { NotFoundTranslationKey } from "./additional/not-found/not-found.translation";
 
 export type AdditionalTranslationKey =
   | SystemsOverviewTranslationKey

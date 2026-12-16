@@ -1,5 +1,5 @@
 // cspell:disable
-import { NOT_FOUND_TRANSLATIONS } from "../app/not-found.translation";
+import { NOT_FOUND_TRANSLATIONS } from "./additional/not-found/not-found.translation";
 import { FLOW_TRANSLATIONS } from "./additional/flow-core/flow.translation";
 import { FLOW_RESOURCE_STATE_TRANSLATIONS } from "./additional/flow-creation-state/flow-resource-state.translation";
 import { FLOW_REPORT_RECOVERY_TRANSLATIONS } from "./additional/run-flow-state/flow-report-recovery.translation";
