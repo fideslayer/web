@@ -30,6 +30,10 @@ const RUN_REPORT_EN = {
   "ui.runReport.evidenceVideoAt": "Video at {time}",
   "ui.runReport.evidenceClip": "Video clip {start} to {end}",
   "ui.runReport.evidenceLines": "Log lines {start} to {end}",
+  "ui.runReport.evidenceStepLabel": "Step",
+  "ui.runReport.evidenceScreenshot": "Screenshot",
+  "ui.runReport.evidenceVideo": "Video clip",
+  "ui.runReport.evidenceLog": "Log",
 };
 
 export type RunReportTranslationKey = keyof typeof RUN_REPORT_EN;

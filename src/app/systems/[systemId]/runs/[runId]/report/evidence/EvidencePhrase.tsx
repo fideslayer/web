@@ -6,7 +6,7 @@ import type {
 } from "../../../../../../../apiTypes";
 import { useRunReportText } from "../i18n/run-report.translation";
 import { describeEvidence } from "./segments/evidence-describe";
-import { EvidenceDialog } from "./EvidenceDialog";
+import { EvidenceDialog } from "./dialog/EvidenceDialog";
 import "./evidence-phrase.css";
 
 export type EvidencePhraseProps = {

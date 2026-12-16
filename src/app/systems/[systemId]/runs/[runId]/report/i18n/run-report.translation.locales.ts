@@ -29,6 +29,10 @@ export const RUN_REPORT_TRANSLATIONS_LOCALES = {
     "ui.runReport.evidenceVideoAt": "Vídeo en {time}",
     "ui.runReport.evidenceClip": "Clip de vídeo de {start} a {end}",
     "ui.runReport.evidenceLines": "Líneas de registro {start} a {end}",
+    "ui.runReport.evidenceStepLabel": "Paso",
+    "ui.runReport.evidenceScreenshot": "Captura",
+    "ui.runReport.evidenceVideo": "Clip de vídeo",
+    "ui.runReport.evidenceLog": "Registro",
   },
   he: {
     "ui.runReport.title": "דוח הרצה",
@@ -57,6 +61,10 @@ export const RUN_REPORT_TRANSLATIONS_LOCALES = {
     "ui.runReport.evidenceVideoAt": "וידאו ב-{time}",
     "ui.runReport.evidenceClip": "קטע וידאו מ-{start} עד {end}",
     "ui.runReport.evidenceLines": "שורות יומן {start} עד {end}",
+    "ui.runReport.evidenceStepLabel": "שלב",
+    "ui.runReport.evidenceScreenshot": "צילום מסך",
+    "ui.runReport.evidenceVideo": "קטע וידאו",
+    "ui.runReport.evidenceLog": "יומן",
   },
   hi: {
     "ui.runReport.title": "रन रिपोर्ट",
@@ -86,5 +94,9 @@ export const RUN_REPORT_TRANSLATIONS_LOCALES = {
     "ui.runReport.evidenceVideoAt": "{time} पर वीडियो",
     "ui.runReport.evidenceClip": "वीडियो क्लिप {start} से {end}",
     "ui.runReport.evidenceLines": "लॉग पंक्तियाँ {start} से {end}",
+    "ui.runReport.evidenceStepLabel": "चरण",
+    "ui.runReport.evidenceScreenshot": "स्क्रीनशॉट",
+    "ui.runReport.evidenceVideo": "वीडियो क्लिप",
+    "ui.runReport.evidenceLog": "लॉग",
   },
 };
