@@ -1,6 +1,6 @@
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, test, vi } from "vitest";
-import { restoreAuthRedirectPath } from "./auth-redirect";
+import { restoreAuthRedirectPath } from "../auth-redirect";
 import {
   CallbackFixture,
   observed,
@@ -8,7 +8,7 @@ import {
   seedApiSession,
 } from "./secondary-callback-fixture";
 
-vi.mock("./auth-redirect", () => ({ restoreAuthRedirectPath: vi.fn() }));
+vi.mock("../auth-redirect", () => ({ restoreAuthRedirectPath: vi.fn() }));
 let root: ReturnType<typeof createRoot> | undefined;
 const originalUrl = location.href;
 const container = document.createElement("div");

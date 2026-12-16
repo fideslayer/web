@@ -1,11 +1,11 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import { restoreAuthRedirectPath } from "./auth-redirect";
+import { restoreAuthRedirectPath } from "../auth-redirect";
 import {
   assistantDenialError,
   claimAssistantBootstrap,
-} from "./assistant-bootstrap";
+} from "../assistant-bootstrap";
 import {
   CallbackFixture,
   observed,
@@ -15,7 +15,7 @@ import {
   transactionKey,
 } from "./secondary-callback-fixture";
 
-vi.mock("./auth-redirect", () => ({ restoreAuthRedirectPath: vi.fn() }));
+vi.mock("../auth-redirect", () => ({ restoreAuthRedirectPath: vi.fn() }));
 let container: HTMLDivElement;
 let root: ReturnType<typeof createRoot>;
 const originalUrl = location.href;
