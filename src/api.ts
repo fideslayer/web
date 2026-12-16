@@ -10,7 +10,7 @@ export type {
 export type { TokenAttributeProfile } from "./api-modules/systems";
 export { setAccessTokenProvider } from "./apiClient";
 
-import { runApi } from "./apiRuns";
+import { runApi } from "./api-modules/apiRuns";
 import { systemApi } from "./api-modules/systems";
 import { workflowApi } from "./apiWorkflows";
 import { workspaceApi } from "./apiWorkspace";
