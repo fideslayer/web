@@ -5,9 +5,9 @@ import {
 } from "@auth0/auth0-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { z } from "zod";
-import { accessTokenOptions } from "./access-token-options/access-token-options";
-import { markAssistantDenied } from "./assistant-bootstrap";
-import { restoreAuthRedirectPath } from "./auth-redirect";
+import { accessTokenOptions } from "../access-token-options/access-token-options";
+import { markAssistantDenied } from "../assistant-bootstrap";
+import { restoreAuthRedirectPath } from "../auth-redirect";
 
 const transactionSchema = z.object({
   state: z.string().min(1),
