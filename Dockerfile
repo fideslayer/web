@@ -1,4 +1,4 @@
-# Next.js production server. The browser receives only build-time public values;
+# Next.js production server. The browser receives only public values;
 # private service credentials stay in this server process.
 FROM node:22 AS build
 WORKDIR /src
@@ -12,8 +12,8 @@ ARG VITE_APP_VERSION=development
 ARG VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=/v1/traces
 ARG VITE_POSTHOG_HOST=/ingest
 ARG VITE_POSTHOG_KEY=
-# Next.js resolves rewrite destinations at build time, so upstream origins are
-# build arguments. Unset values keep next.config.mjs's local Compose defaults.
+# VITE_* values above are optional build-time fallbacks. At run time the container
+# environment overrides them through /config.js; on-prem builds pass none.
 ARG API_ORIGIN
 ARG AGENT_RUNTIME_ORIGIN
 ARG OTEL_COLLECTOR_ORIGIN

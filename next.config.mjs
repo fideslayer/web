@@ -56,6 +56,10 @@ const nextConfig = {
         destination: "/api/healthz",
       },
       {
+        source: "/config.js",
+        destination: "/api/config",
+      },
+      {
         source: "/.well-known/oauth-authorization-server",
         destination: "/api/oauth-authorization-server",
       },

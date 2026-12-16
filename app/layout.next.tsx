@@ -9,6 +9,7 @@ import "../src/app-not-found.css";
 import "../src/app-not-found-art.css";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import Script from "next/script";
 import { ApplicationClient } from "./ApplicationClient";
 
 export const metadata: Metadata = {
@@ -26,6 +27,7 @@ export default function RootLayout({
   return (
     <html lang="en" data-theme="dark">
       <body>
+        <Script src="/config.js" strategy="beforeInteractive" />
         <ApplicationClient>{children}</ApplicationClient>
       </body>
     </html>
