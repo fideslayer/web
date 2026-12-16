@@ -2,13 +2,13 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "vitest";
 
-const configUrl = new URL("../vitest.config.ts", import.meta.url);
+const configUrl = new URL("../../vitest.config.ts", import.meta.url);
 const browserConfigUrl = new URL(
-  "../vitest.browser.config.ts",
+  "../../vitest.browser.config.ts",
   import.meta.url,
 );
-const tsconfigUrl = new URL("../tsconfig.json", import.meta.url);
-const packageJsonUrl = new URL("../package.json", import.meta.url);
+const tsconfigUrl = new URL("../../tsconfig.json", import.meta.url);
+const packageJsonUrl = new URL("../../package.json", import.meta.url);
 
 test("Vitest only discovers the repository's canonical src and scripts suites", async () => {
   const [config, browserConfig, tsconfig] = await Promise.all([

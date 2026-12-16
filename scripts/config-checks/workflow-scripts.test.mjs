@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
-const webRoot = resolve(import.meta.dirname, "..");
+const webRoot = resolve(import.meta.dirname, "../..");
 const workflowDirectory = join(webRoot, ".github", "workflows");
 
 // `pnpm exec`, `pnpm install` and friends are pnpm's own subcommands rather
