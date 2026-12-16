@@ -9,13 +9,13 @@ import {
   verdictTone,
 } from "../verdict/run-verdict-state";
 import { useTranslation } from "../../../../../../i18n";
-import type { RunReport } from "./run-report-query";
-import { RunReportFlows } from "./RunReportFlows";
-import { withSearch } from "./report-links";
+import type { RunReport } from "./query/run-report-query";
+import { RunReportFlows } from "./flows/RunReportFlows";
+import { REPORT_SUBPAGES, withSearch } from "./flows/report-links";
 import { RunReportEvidence } from "./RunReportEvidence";
 import { useRunReportText } from "./run-report.translation";
 import "./run-report-page.css";
-import "./run-report-flows.css";
+import "./flows/run-report-flows.css";
 
 /** Seam: a later change underlines evidence phrases in the summary. Plain text for now. */
 function renderSummary(text: string): ReactNode {
@@ -114,15 +114,17 @@ export function RunReportView(props: RunReportViewProps) {
         <Link className="run-report-action" href={verdictHref}>
           {t("ui.runReport.backToVerdict")}
         </Link>
-        <Link
-          className="run-report-action"
-          href={withSearch(
-            APP_PATHS.systemRunMetadata(systemId, runId),
-            search,
-          )}
-        >
-          {t("ui.runReport.forNerds")}
-        </Link>
+        {REPORT_SUBPAGES.metadata ? (
+          <Link
+            className="run-report-action"
+            href={withSearch(
+              APP_PATHS.systemRunMetadata(systemId, runId),
+              search,
+            )}
+          >
+            {t("ui.runReport.forNerds")}
+          </Link>
+        ) : null}
       </nav>
     </section>
   );

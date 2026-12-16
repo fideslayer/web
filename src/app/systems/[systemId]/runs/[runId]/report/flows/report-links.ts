@@ -8,3 +8,6 @@
 export function withSearch(href: string, search: string): string {
   return search ? `${href}?${search}` : href;
 }
+
+// shortcut: the flow and metadata pages come from #997 and #1007; set each to true when its route lands.
+export const REPORT_SUBPAGES = { flow: false, metadata: false } as const;

@@ -4,8 +4,8 @@ import type {
   FlowReport,
   RunStepResult,
   RunSuite,
-} from "../../../../../../apiTypes";
-import { evidence as sampleEvidence } from "../../../../../../stories/sampleEvidenceData";
+} from "../../../../../../../apiTypes";
+import { evidence as sampleEvidence } from "../../../../../../../stories/sampleEvidenceData";
 import { toRunReport } from "./run-report-query";
 
 function flow(flowId: string, verdict: FlowReport["verdict"]): FlowReport {

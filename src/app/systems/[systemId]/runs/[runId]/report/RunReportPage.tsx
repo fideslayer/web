@@ -4,7 +4,7 @@ import {
   resolveRunVerdictState,
   useGateVerdictQuery,
 } from "../verdict/run-verdict-state";
-import { useRunReportQuery } from "./run-report-query";
+import { useRunReportQuery } from "./query/run-report-query";
 import { RunReportView } from "./RunReportView";
 
 export function RunReportPage() {
