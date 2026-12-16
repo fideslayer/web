@@ -1,6 +1,6 @@
 import type { GetTokenSilentlyOptions } from "@auth0/auth0-react";
 import { useEffect, useState } from "react";
-import { diagnosticSessionGeneration } from "./auth0-diagnostic-attribution";
+import { diagnosticSessionGeneration } from "./diagnostics/auth0-diagnostic-attribution";
 import { accessTokenOptions } from "./access-token-options/access-token-options";
 import {
   auth0TokenFailureDiagnostic,
