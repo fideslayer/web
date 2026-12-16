@@ -60,5 +60,13 @@ test("shows an error and sends nothing for an http URL", async () => {
   await page.getByRole("button", { name: /save/i }).click();
 
   expect(saveRegistryUrl).not.toHaveBeenCalled();
-  await expect.element(page.getByText(/https/i).first()).toBeVisible();
+  await expect
+    .element(
+      page
+        .getByText(
+          "Enter an https address, such as https://registry.example.com.",
+        )
+        .first(),
+    )
+    .toBeVisible();
 });

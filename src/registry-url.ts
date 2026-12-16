@@ -1,5 +1,5 @@
 // Registry URL typed by an owner. Empty means the hosted registry (sent as null).
-// Returns null when the input is not an https address.
+// Returns undefined when the input is not an https address (null is the hosted default).
 export function parseRegistryUrl(input: string): string | null | undefined {
   const trimmed = input.trim();
   if (!trimmed) return null;
@@ -12,5 +12,6 @@ export function parseRegistryUrl(input: string): string | null | undefined {
   // Credentials would be stored with the workspace and shown to every member, so they are refused.
   if (url.protocol !== "https:" || !url.host || url.username || url.password)
     return undefined;
-  return trimmed.replace(/\/+$/, "");
+  // The URL is the token audience: keep the origin and path only, so no query or fragment is stored.
+  return url.origin + url.pathname.replace(/\/+$/, "");
 }
