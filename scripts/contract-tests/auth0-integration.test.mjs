@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { test } from "vitest";
 
-const appRoot = fileURLToPath(new URL("..", import.meta.url));
+const appRoot = fileURLToPath(new URL("../..", import.meta.url));
 
 async function source(path) {
   // All paths are fixed repository-local fixtures.

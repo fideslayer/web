@@ -3,40 +3,40 @@ import { readFile } from "node:fs/promises";
 import { test } from "vitest";
 
 const providerUrl = new URL(
-  "../src/agent/AgentRuntimeProvider.tsx",
+  "../../src/agent/AgentRuntimeProvider.tsx",
   import.meta.url,
 );
 const clientUrl = new URL(
-  "../src/agent/agentRuntimeClient.ts",
+  "../../src/agent/agentRuntimeClient.ts",
   import.meta.url,
 );
 const copilotRuntimeUrl = new URL(
-  "../src/agent/CopilotRuntime.tsx",
+  "../../src/agent/CopilotRuntime.tsx",
   import.meta.url,
 );
-const mobileSmokeUrl = new URL("mobile-overflow-smoke.mjs", import.meta.url);
-const nextConfigUrl = new URL("../next.config.mjs", import.meta.url);
+const mobileSmokeUrl = new URL("../mobile-overflow-smoke.mjs", import.meta.url);
+const nextConfigUrl = new URL("../../next.config.mjs", import.meta.url);
 const sidebarUrl = new URL(
-  "../src/agent/resizable-agent-sidebar.tsx",
+  "../../src/agent/resizable-agent-sidebar.tsx",
   import.meta.url,
 );
-const appLayoutUrl = new URL("../src/app/AppShell.tsx", import.meta.url);
+const appLayoutUrl = new URL("../../src/app/AppShell.tsx", import.meta.url);
 const appShellLayoutCssUrl = new URL(
-  "../src/unimported-styles/app-shell-layout.css",
+  "../../src/unimported-styles/app-shell-layout.css",
   import.meta.url,
 );
-const appStateUrl = new URL("../src/app/state.tsx", import.meta.url);
-const appUrl = new URL("../src/next/ApplicationLayout.tsx", import.meta.url);
+const appStateUrl = new URL("../../src/app/state.tsx", import.meta.url);
+const appUrl = new URL("../../src/next/ApplicationLayout.tsx", import.meta.url);
 const authenticatedAppUrl = new URL(
-  "../src/auth/AuthenticatedRoute.tsx",
+  "../../src/auth/AuthenticatedRoute.tsx",
   import.meta.url,
 );
 const authenticatedSessionProvidersUrl = new URL(
-  "../src/auth/AuthenticatedSessionProviders.tsx",
+  "../../src/auth/AuthenticatedSessionProviders.tsx",
   import.meta.url,
 );
 const authSessionResetUrl = new URL(
-  "../src/auth/use-auth-session-reset.ts",
+  "../../src/auth/use-auth-session-reset.ts",
   import.meta.url,
 );
 
