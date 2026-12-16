@@ -77,10 +77,6 @@ export const TRANSLATIONS_LOCALES_HE = {
   "app.layout.workspaceSettings": "הגדרות workspace",
   "app.settings.language.description": "בחר/י את שפת הממשק המשמשת בדפדפן הזה.",
   "app.settings.language.title": "שפה",
-  "app.settings.language.english": "אנגלית",
-  "app.settings.language.hebrew": "עברית",
-  "app.settings.language.hindi": "הינדי",
-  "app.settings.language.spanish": "ספרדית",
   "app.settings.language.groupAria": "בחירת שפת הממשק",
   "app.settings.language.switcherAria": "שפת הממשק",
   "app.settings.user.description":
