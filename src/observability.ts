@@ -56,7 +56,7 @@ async function startBrowserTracing(otlpEndpoint: string): Promise<void> {
     { BatchSpanProcessor, WebTracerProvider },
   ] = await Promise.all([
     import("@opentelemetry/context-zone"),
-    import("./browser-trace-exporter"),
+    import("./telemetry/browser-trace-exporter"),
     import("@opentelemetry/instrumentation"),
     import("@opentelemetry/instrumentation-document-load"),
     import("@opentelemetry/instrumentation-fetch"),
