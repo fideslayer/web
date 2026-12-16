@@ -5,7 +5,7 @@ import {
   type FallbackProps,
 } from "react-error-boundary";
 import type { ErrorInfo, ReactNode } from "react";
-import { viteMode } from "../env";
+import { viteMode } from "../../env";
 
 interface ErrorBoundaryProperties {
   children: ReactNode;
