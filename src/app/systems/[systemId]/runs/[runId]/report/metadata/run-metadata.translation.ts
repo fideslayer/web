@@ -4,6 +4,7 @@ import type { Locale } from "../../../../../../../i18n";
 
 const RUN_METADATA_TRANSLATIONS_EN = {
   "ui.runMetadata.title": "Run metadata",
+  "ui.runMetadata.subtitle": "For nerds · rows show only what the API returns",
   "ui.runMetadata.back": "Back to the report",
   "ui.runMetadata.column.run": "Run",
   "ui.runMetadata.column.timingAndCost": "Timing and cost",
@@ -17,6 +18,7 @@ const RUN_METADATA_TRANSLATIONS_EN = {
   "ui.runMetadata.row.createdBy": "Created by",
   "ui.runMetadata.row.created": "Created",
   "ui.runMetadata.row.finished": "Finished",
+  "ui.runMetadata.row.runTime": "Run time",
   "ui.runMetadata.row.artifacts": "Artifacts",
   "ui.runMetadata.row.video": "Video",
   "ui.runMetadata.row.logLines": "Log lines",
@@ -32,6 +34,7 @@ export type RunMetadataTranslationKey =
 const RUN_METADATA_TRANSLATIONS_HE: Record<RunMetadataTranslationKey, string> =
   {
     "ui.runMetadata.title": "מטא-נתונים של הרצה",
+    "ui.runMetadata.subtitle": "למתעניינים בפרטים · מוצג רק מה שה-API מחזיר",
     "ui.runMetadata.back": "חזרה לדוח",
     "ui.runMetadata.column.run": "הרצה",
     "ui.runMetadata.column.timingAndCost": "זמנים ועלות",
@@ -45,6 +48,7 @@ const RUN_METADATA_TRANSLATIONS_HE: Record<RunMetadataTranslationKey, string> =
     "ui.runMetadata.row.createdBy": "נוצר על ידי",
     "ui.runMetadata.row.created": "נוצר",
     "ui.runMetadata.row.finished": "הסתיים",
+    "ui.runMetadata.row.runTime": "זמן הרצה",
     "ui.runMetadata.row.artifacts": "ארטיפקטים",
     "ui.runMetadata.row.video": "וידאו",
     "ui.runMetadata.row.logLines": "שורות לוג",

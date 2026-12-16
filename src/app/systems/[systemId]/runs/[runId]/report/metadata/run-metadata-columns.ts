@@ -1,4 +1,6 @@
 import type { Evidence } from "../../../../../../../api";
+import { deriveRunTiming } from "../../../../../../../components/ReportSurface/runTiming";
+import type { Locale } from "../../../../../../../i18n";
 
 // The generated registry client has no usage, steps, evidence strength or reviewer kind yet.
 type RunMetadataLabelKey =
@@ -11,6 +13,7 @@ type RunMetadataLabelKey =
   | "ui.runMetadata.row.createdBy"
   | "ui.runMetadata.row.created"
   | "ui.runMetadata.row.finished"
+  | "ui.runMetadata.row.runTime"
   | "ui.runMetadata.row.artifacts"
   | "ui.runMetadata.row.video"
   | "ui.runMetadata.row.logLines"
@@ -40,8 +43,18 @@ function rows(entries: [RunMetadataLabelKey, RawValue][]): RunMetadataRow[] {
   });
 }
 
+// Figma format: "14 Dec 22:41:07". Unparseable input stays as returned.
+function formatTime(value: string | null | undefined, locale: Locale) {
+  const date = new Date(value ?? "");
+  if (isNaN(date.getTime())) return value;
+  const tag = locale === "he" ? "he-IL" : "en-GB";
+  const day = { day: "2-digit", month: "short" } as const;
+  return `${date.toLocaleDateString(tag, day)} ${date.toLocaleTimeString(tag, { hour12: false })}`;
+}
+
 export function metadataColumns(
   evidence: Evidence | undefined,
+  locale: Locale,
 ): RunMetadataColumns {
   const run = evidence?.run;
   const manifest = evidence?.artifact_manifest ?? [];
@@ -67,8 +80,12 @@ export function metadataColumns(
       ["ui.runMetadata.row.createdBy", evidence?.started_display_name],
     ]),
     timingAndCost: rows([
-      ["ui.runMetadata.row.created", run?.created_at],
-      ["ui.runMetadata.row.finished", run?.finished_at],
+      ["ui.runMetadata.row.created", formatTime(run?.created_at, locale)],
+      ["ui.runMetadata.row.finished", formatTime(run?.finished_at, locale)],
+      [
+        "ui.runMetadata.row.runTime",
+        run?.finished_at ? deriveRunTiming(run).duration : null,
+      ],
     ]),
     evidenceAndReview: rows([
       ["ui.runMetadata.row.artifacts", artifactsByKind],
@@ -77,7 +94,7 @@ export function metadataColumns(
       ["ui.runMetadata.row.agentResult", run?.agent_result],
       ["ui.runMetadata.row.reviewedBy", evidence?.reviewed_display_name],
       ["ui.runMetadata.row.reviewDecision", run?.review_decision],
-      ["ui.runMetadata.row.reviewedAt", run?.reviewed_at],
+      ["ui.runMetadata.row.reviewedAt", formatTime(run?.reviewed_at, locale)],
     ]),
   };
 }

@@ -1,10 +1,17 @@
-/* Run metadata page (for nerds): three label and value columns. Masthead styles come from src/app/AppHeader/AppHeader.css. */
+/* Run metadata page (for nerds): three label and value columns. The page fills the shell main so the back button sits at the bottom, as in Figma. */
+main:has(.run-metadata-page) {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0;
+}
+
 .run-metadata-page {
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   gap: var(--fl-layout-space-6);
-  min-height: 100dvh;
+  flex: 1;
   padding: var(--fl-layout-space-8) var(--fl-layout-space-16);
   background: var(--fl-color-paper);
   color: var(--fl-color-ink);
@@ -16,13 +23,21 @@
 }
 
 .run-metadata-title,
-.run-metadata-column-title {
+.run-metadata-subtitle,
+.run-metadata-column-title,
+.run-metadata-label,
+.run-metadata-back {
   margin: 0;
   font-size: 0.8125rem;
   font-weight: 500;
   line-height: 1.3;
   letter-spacing: 0.0488rem;
   text-transform: uppercase;
+}
+
+.run-metadata-subtitle {
+  color: var(--fl-color-muted);
+  margin-top: calc(-1 * var(--fl-layout-space-4));
 }
 
 .run-metadata-columns {
@@ -40,12 +55,6 @@
   border-top: var(--fl-stroke-width-default) solid currentColor;
 }
 
-.run-metadata-list {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-}
-
 .run-metadata-row {
   display: flex;
   flex-direction: column;
@@ -56,12 +65,9 @@
 
 .run-metadata-label {
   color: var(--fl-color-muted);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.0488rem;
-  text-transform: uppercase;
 }
 
+.run-metadata-list,
 .run-metadata-value {
   margin: 0;
   font-size: 1rem;
@@ -75,11 +81,7 @@
   padding: var(--fl-layout-space-3) var(--fl-layout-space-6);
   background: var(--fl-color-ink);
   color: var(--fl-color-paper);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.0488rem;
   text-decoration: none;
-  text-transform: uppercase;
 }
 
 .run-metadata-back:focus-visible {

@@ -2,7 +2,6 @@ import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
 import { APP_PATHS } from "../../../../../../paths";
 import { useRunEvidenceQuery } from "../../../../../../queries/runDetails";
-import { AppHeader } from "../../../../../../AppHeader/AppHeader";
 import { useTranslation } from "../../../../../../../i18n";
 import { metadataColumns, type RunMetadataRow } from "./run-metadata-columns";
 import { withSearch } from "./metadata-links";
@@ -19,7 +18,7 @@ export function RunMetadataPage() {
   const systemId = decodeURIComponent(parameters.systemId ?? "");
   const runId = decodeURIComponent(parameters.runId ?? "");
   const evidenceQuery = useRunEvidenceQuery(runId);
-  const columns = metadataColumns(evidenceQuery.data);
+  const columns = metadataColumns(evidenceQuery.data, locale);
   // TODO(#953): after web#999 merges, use the shared helper in report/report-links.ts
   // The report reads its gate from ?sha=, so keep the query string.
   const search = useSearchParams()?.toString() ?? "";
@@ -44,11 +43,11 @@ export function RunMetadataPage() {
 
   return (
     <section className="run-metadata-page" aria-labelledby="run-metadata-title">
-      <AppHeader />
       <div className="run-metadata-rule-heavy" />
       <h1 className="run-metadata-title" id="run-metadata-title">
         {t("ui.runMetadata.title")}
       </h1>
+      <p className="run-metadata-subtitle">{t("ui.runMetadata.subtitle")}</p>
       <div className="run-metadata-columns">
         {sections.map((section) => (
           <div className="run-metadata-column" key={section.titleKey}>
