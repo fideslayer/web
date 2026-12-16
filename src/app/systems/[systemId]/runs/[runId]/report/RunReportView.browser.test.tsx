@@ -126,7 +126,7 @@ test("NO-GO lists the failed count and marks failed flows", async () => {
   await expect
     .element(
       page.getByRole("heading", {
-        name: "Flows · 2 failed · press a flow to dive in",
+        name: "Flows · 2 failed",
       }),
     )
     .toBeVisible();

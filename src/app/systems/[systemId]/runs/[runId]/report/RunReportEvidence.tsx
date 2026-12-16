@@ -1,5 +1,5 @@
 import type { ArtifactReference } from "../../../../../../apiTypes";
-import { useRunReportText } from "./run-report.translation";
+import { useRunReportText } from "./i18n/run-report.translation";
 
 /** The evidence column: links to the Run's screenshots, video and logs. */
 export function RunReportEvidence({

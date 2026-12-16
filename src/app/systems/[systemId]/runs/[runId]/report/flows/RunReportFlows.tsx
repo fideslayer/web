@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { APP_PATHS } from "../../../../../../paths";
 import type { FlowReport } from "../../../../../../../apiTypes";
-import { useRunReportText } from "../run-report.translation";
+import { useRunReportText } from "../i18n/run-report.translation";
 import { REPORT_SUBPAGES, withSearch } from "./report-links";
 import "./run-report-flows.css";
 

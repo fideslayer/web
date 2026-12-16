@@ -1,26 +1,13 @@
-import Link from "next/link";
-import type { ReactNode } from "react";
-import { APP_PATHS } from "../../../../../paths";
-import { AppHeader } from "../../../../../AppHeader/AppHeader";
 import type { ArtifactReference } from "../../../../../../apiTypes";
-import {
-  RUN_VERDICT_WORD,
-  type RunVerdictState,
-  verdictTone,
-} from "../verdict/run-verdict-state";
-import { useTranslation } from "../../../../../../i18n";
-import type { RunReport } from "./query/run-report-query";
+import { AppHeader } from "../../../../../AppHeader/AppHeader";
+import type { RunVerdictState } from "../verdict/run-verdict-state";
+import { RunReportActions } from "./chrome/RunReportActions";
+import { RunReportHeader } from "./chrome/RunReportHeader";
 import { RunReportFlows } from "./flows/RunReportFlows";
-import { REPORT_SUBPAGES, withSearch } from "./flows/report-links";
+import { useRunReportText } from "./i18n/run-report.translation";
+import type { RunReport } from "./query/run-report-query";
 import { RunReportEvidence } from "./RunReportEvidence";
-import { useRunReportText } from "./run-report.translation";
 import "./run-report-page.css";
-import "./flows/run-report-flows.css";
-
-/** Seam: a later change underlines evidence phrases in the summary. Plain text for now. */
-function renderSummary(text: string): ReactNode {
-  return text;
-}
 
 export type RunReportViewProps = {
   systemId: string;
@@ -42,53 +29,31 @@ export type RunReportViewProps = {
 export function RunReportView(props: RunReportViewProps) {
   const { systemId, runId, state, report, manifest, prUrl, search, isError } =
     props;
-  const { t: gateText } = useTranslation();
   const t = useRunReportText();
-  const tone = verdictTone(state);
   const flows = report?.flows ?? [];
   const passed = flows.filter((flow) => flow.verdict === "passed").length;
-  const verdictHref = withSearch(
-    APP_PATHS.systemRunVerdict(systemId, runId),
-    search,
-  );
+  // The header shows the verdict word, which is empty only on a load error.
+  const hasTitle = state !== null || !isError;
 
   return (
     <section
       className="run-report-page"
-      aria-labelledby="run-report-title"
+      aria-labelledby={hasTitle ? "run-report-title" : undefined}
+      aria-label={hasTitle ? undefined : t("ui.runReport.title")}
       aria-busy={!state && !isError}
     >
       <AppHeader />
       <div className="run-report-rule-heavy" />
-      <header className="run-report-head">
-        <h1
-          className={`run-report-word run-report-word-${tone}`}
-          id="run-report-title"
-        >
-          {state
-            ? RUN_VERDICT_WORD[state]
-            : isError
-              ? ""
-              : t("ui.runReport.loading")}
-        </h1>
-        {report ? (
-          <p className="run-report-counts">
-            {t("ui.runReport.flowsPassedOf", { passed, total: flows.length })}
-          </p>
-        ) : null}
-        {isError ? (
-          <p role="alert" className="run-report-counts">
-            {t("ui.runReport.loadError")}
-          </p>
-        ) : null}
-      </header>
+      <RunReportHeader
+        state={state}
+        isError={isError}
+        counts={report ? { passed, total: flows.length } : null}
+      />
       <div className="run-report-main">
         <section className="run-report-summary">
           <h2 className="run-report-label">{t("ui.runReport.summaryLabel")}</h2>
           <div className="run-report-summary-text">
-            {report?.summary
-              ? renderSummary(report.summary)
-              : t("ui.runReport.empty")}
+            {report?.summary ? report.summary : t("ui.runReport.empty")}
           </div>
         </section>
         <RunReportEvidence manifest={manifest} />
@@ -102,30 +67,13 @@ export function RunReportView(props: RunReportViewProps) {
         passedCount={passed}
         search={search}
       />
-      <nav className="run-report-actions">
-        {prUrl ? (
-          <a
-            className={`run-report-action run-report-action-${tone}`}
-            href={prUrl}
-          >
-            {gateText("ui.enforcementOff.backToPr")}
-          </a>
-        ) : null}
-        <Link className="run-report-action" href={verdictHref}>
-          {t("ui.runReport.backToVerdict")}
-        </Link>
-        {REPORT_SUBPAGES.metadata ? (
-          <Link
-            className="run-report-action"
-            href={withSearch(
-              APP_PATHS.systemRunMetadata(systemId, runId),
-              search,
-            )}
-          >
-            {t("ui.runReport.forNerds")}
-          </Link>
-        ) : null}
-      </nav>
+      <RunReportActions
+        systemId={systemId}
+        runId={runId}
+        state={state}
+        prUrl={prUrl}
+        search={search}
+      />
     </section>
   );
 }
