@@ -1,5 +1,5 @@
 import { useTranslation } from "../../i18n";
-import { WorkspaceLifecycleSection } from "./WorkspaceLifecycleSection";
+import { WorkspaceLifecycleSection } from "./workspace-lifecycle/WorkspaceLifecycleSection";
 import { WorkspaceTransferSection } from "./workspace-transfer/WorkspaceTransferSection";
 import "./settings-page.css";
 
