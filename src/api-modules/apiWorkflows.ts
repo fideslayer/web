@@ -1,12 +1,12 @@
-import { requestApi } from "./apiClient";
-import type { components as registryComponents } from "./generated/registry";
+import { requestApi } from "../apiClient";
+import type { components as registryComponents } from "../generated/registry";
 import type {
   CreateReportRequest,
   Flow,
   ImmutableVersionRecord,
   SystemReport,
   UpdateReportRequest,
-} from "./apiTypes";
+} from "../apiTypes";
 
 type FlowResponse = Omit<Flow, "report_ids"> & { report_ids?: string[] };
 type CreateFlowRequest = registryComponents["schemas"]["CreateFlowRequest"];

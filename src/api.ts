@@ -12,7 +12,7 @@ export { setAccessTokenProvider } from "./apiClient";
 
 import { runApi } from "./api-modules/apiRuns";
 import { systemApi } from "./api-modules/systems";
-import { workflowApi } from "./apiWorkflows";
+import { workflowApi } from "./api-modules/apiWorkflows";
 import { workspaceApi } from "./apiWorkspace";
 
 export const api = {
