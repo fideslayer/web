@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { OwnedAssistantFixture } from "./OwnedAssistantFixture";
+import { OwnedAssistantFixture } from "../OwnedAssistantFixture";
 
 const meta = {
   title: "Agent/OwnedAssistant",

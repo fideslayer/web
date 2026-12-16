@@ -11,7 +11,7 @@ function read(path) {
 test("System onboarding persists through Registry and explains owner-grant failures", () => {
   const state = read("app/state.tsx");
   const queries = read("app/queries/workspaceData.ts");
-  const workspaceApi = read("apiWorkspace.ts");
+  const workspaceApi = read("api-modules/apiWorkspace.ts");
   const page = read("app/[workspaceName]/systems/new/page.tsx");
   const workspaceContext = read("auth/workspace-context.tsx");
   const workspaceQuery = read("app/queries/workspaces/useWorkspacesQuery.ts");

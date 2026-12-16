@@ -1,5 +1,5 @@
-import { PlanImportView } from "../PlanImportView/PlanImportView";
-import type { WorkspaceImportPlan } from "../../workspaceImportPlan";
+import { PlanImportView } from "../../PlanImportView/PlanImportView";
+import type { WorkspaceImportPlan } from "../../../workspaceImportPlan";
 
 type WorkspaceImportModalProperties = {
   plan: WorkspaceImportPlan;

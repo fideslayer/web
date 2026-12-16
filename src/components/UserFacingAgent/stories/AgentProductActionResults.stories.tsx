@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MemoryRouter } from "react-router-dom";
-import { ProductCards, type ProductCard } from "./AgentProductActionResults";
+import { ProductCards, type ProductCard } from "../AgentProductActionResults";
 
 const cards: ProductCard[] = [
   {
