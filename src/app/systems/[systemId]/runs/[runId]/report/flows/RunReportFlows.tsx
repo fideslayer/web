@@ -5,6 +5,9 @@ import { useRunReportText } from "../run-report.translation";
 import { REPORT_SUBPAGES, withSearch } from "./report-links";
 import "./run-report-flows.css";
 
+const FLOW_CLASS = "run-report-flow";
+const FAILED_FLOW_CLASS = "run-report-flow run-report-flow-failed";
+
 export type RunReportFlowsProps = {
   systemId: string;
   runId: string;
@@ -37,7 +40,7 @@ export function RunReportFlows({
       <ol>
         {flows.map((flow) => {
           const isFailed = flow.verdict === "failed";
-          const className = `run-report-flow${isFailed ? " run-report-flow-failed" : ""}`;
+          const className = isFailed ? FAILED_FLOW_CLASS : FLOW_CLASS;
           const cells = (
             <>
               <span>{flow.flow_name}</span>

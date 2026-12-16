@@ -8,7 +8,7 @@ import { PhaseStrip } from "../../../../../../components/PhaseStrip/PhaseStrip";
 import { AppHeader, type CopyState } from "../../../../../AppHeader/AppHeader";
 import { useTranslation } from "../../../../../../i18n";
 import { readEnforcementOffParams } from "../../../enforcement-off/enforcement-off-params";
-import { withSearch } from "../report/report-links";
+import { withSearch } from "../report/flows/report-links";
 import {
   findBugVideoUrl,
   liveLogLines,

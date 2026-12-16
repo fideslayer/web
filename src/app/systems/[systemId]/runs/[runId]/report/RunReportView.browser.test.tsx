@@ -92,9 +92,7 @@ test("GO shows the green verdict, the pass count and the pull request button", a
   await expect
     .element(page.getByRole("link", { name: /Back to the pull request/ }))
     .toHaveAttribute("href", "https://github.com/fideslayer/web/pull/1");
-  await expect
-    .element(page.getByText("Flow a", { exact: true }))
-    .toBeVisible();
+  await expect.element(page.getByText("Flow a", { exact: true })).toBeVisible();
 });
 
 test("the For nerds link stays hidden while the metadata page is off", async () => {
@@ -132,9 +130,7 @@ test("NO-GO lists the failed count and marks failed flows", async () => {
       }),
     )
     .toBeVisible();
-  await expect
-    .element(page.getByText("Flow a", { exact: true }))
-    .toBeVisible();
+  await expect.element(page.getByText("Flow a", { exact: true })).toBeVisible();
   expect(
     document.querySelector(".run-report-flow-failed")?.textContent,
   ).toContain("Flow a");
