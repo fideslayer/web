@@ -94,7 +94,25 @@ describe("metadataColumns", () => {
       { labelKey: "ui.runMetadata.row.created", value: DATE_TIME },
     ]);
     expect(columns.evidenceAndReview).toEqual([
+      { labelKey: "ui.runMetadata.row.video", value: "0" },
+      { labelKey: "ui.runMetadata.row.logLines", value: "0" },
       { labelKey: "ui.runMetadata.row.agentResult", value: "0" },
+    ]);
+  });
+
+  it("formats times for he, leaves unparseable times and skips a missing run time", () => {
+    const he = metadataColumns(fullEvidence, "he").timingAndCost;
+    expect(he[0]?.value).not.toContain("Dec");
+    const odd = metadataColumns(
+      {
+        run: { created_at: "soon", finished_at: null },
+        logs: [],
+        artifact_manifest: [],
+      } as unknown as Evidence,
+      "en",
+    );
+    expect(odd.timingAndCost).toEqual([
+      { labelKey: "ui.runMetadata.row.created", value: "soon" },
     ]);
   });
 

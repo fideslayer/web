@@ -89,8 +89,8 @@ export function metadataColumns(
     ]),
     evidenceAndReview: rows([
       ["ui.runMetadata.row.artifacts", artifactsByKind],
-      ["ui.runMetadata.row.video", videoCount || null],
-      ["ui.runMetadata.row.logLines", evidence?.logs.length || null],
+      ["ui.runMetadata.row.video", evidence ? videoCount : null],
+      ["ui.runMetadata.row.logLines", evidence?.logs.length],
       ["ui.runMetadata.row.agentResult", run?.agent_result],
       ["ui.runMetadata.row.reviewedBy", evidence?.reviewed_display_name],
       ["ui.runMetadata.row.reviewDecision", run?.review_decision],

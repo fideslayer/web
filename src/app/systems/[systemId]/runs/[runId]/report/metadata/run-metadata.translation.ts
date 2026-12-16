@@ -1,11 +1,14 @@
-// cspell:disable
-
 import type { Locale } from "../../../../../../../i18n";
 
 const RUN_METADATA_TRANSLATIONS_EN = {
   "ui.runMetadata.title": "Run metadata",
-  "ui.runMetadata.subtitle": "For nerds · rows show only what the API returns",
+  "ui.runMetadata.subtitle": "Technical details of this run",
   "ui.runMetadata.back": "Back to the report",
+  "ui.runMetadata.loading": "Loading run metadata",
+  "ui.runMetadata.loadFailed": "Run metadata did not load",
+  "ui.runMetadata.loadFailedDescription":
+    "Reload the page to try again. If it keeps failing, contact support.",
+  "ui.runMetadata.empty": "This run has no metadata yet.",
   "ui.runMetadata.column.run": "Run",
   "ui.runMetadata.column.timingAndCost": "Timing and cost",
   "ui.runMetadata.column.evidenceAndReview": "Evidence and review",
@@ -31,11 +34,17 @@ const RUN_METADATA_TRANSLATIONS_EN = {
 export type RunMetadataTranslationKey =
   keyof typeof RUN_METADATA_TRANSLATIONS_EN;
 
+// cspell:disable
 const RUN_METADATA_TRANSLATIONS_HE: Record<RunMetadataTranslationKey, string> =
   {
     "ui.runMetadata.title": "מטא-נתונים של הרצה",
-    "ui.runMetadata.subtitle": "למתעניינים בפרטים · מוצג רק מה שה-API מחזיר",
+    "ui.runMetadata.subtitle": "פרטים טכניים על ההרצה",
     "ui.runMetadata.back": "חזרה לדוח",
+    "ui.runMetadata.loading": "טוען מטא-נתונים של ההרצה",
+    "ui.runMetadata.loadFailed": "טעינת המטא-נתונים של ההרצה נכשלה",
+    "ui.runMetadata.loadFailedDescription":
+      "טענו את הדף מחדש כדי לנסות שוב. אם הבעיה נמשכת, פנו לתמיכה.",
+    "ui.runMetadata.empty": "עדיין אין מטא-נתונים להרצה הזו.",
     "ui.runMetadata.column.run": "הרצה",
     "ui.runMetadata.column.timingAndCost": "זמנים ועלות",
     "ui.runMetadata.column.evidenceAndReview": "ראיות וסקירה",
@@ -57,6 +66,7 @@ const RUN_METADATA_TRANSLATIONS_HE: Record<RunMetadataTranslationKey, string> =
     "ui.runMetadata.row.reviewDecision": "החלטת סקירה",
     "ui.runMetadata.row.reviewedAt": "נסקר ב",
   };
+// cspell:enable
 
 const RUN_METADATA_TRANSLATIONS: Partial<
   Record<Locale, Record<RunMetadataTranslationKey, string>>
