@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "vitest";
 
-const root = new URL("..", import.meta.url).pathname;
+const root = new URL("../..", import.meta.url).pathname;
 const source = readFileSync(
   join(root, "scripts/route-screenshots.mjs"),
   "utf8",
@@ -49,7 +49,7 @@ test("the browser intercepts every /api request instead of trusting the build-ti
   );
   assert.match(source, /await fetchFixtureRoute\(route, targetPort\)/);
   const fixtureSource = readFileSync(
-    join(root, "scripts/route-fixture-fetch.mjs"),
+    join(root, "scripts/route-screenshot-support/route-fixture-fetch.mjs"),
     "utf8",
   );
   assert.match(
