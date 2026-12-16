@@ -1,6 +1,9 @@
 import createClient from "openapi-fetch";
 import type { paths } from "./registry";
-import { getRegistryBaseUrl } from "../registry-base-url";
+import {
+  getRegistryBaseUrl,
+  registryOriginIsHosted,
+} from "../registry-base-url";
 
 type AccessTokenProvider = () => Promise<string | null>;
 
@@ -12,15 +15,24 @@ export const registryClient = createClient<paths>({
 });
 
 // The base is per active workspace, so it is applied per request, not fixed at creation.
+// The body is buffered as text: a stream body would need duplex: "half" in new Request.
 registryClient.use({
   async onRequest({ request }) {
     const base = getRegistryBaseUrl();
     const url = new URL(request.url);
+    const hasBody = request.method !== "GET" && request.method !== "HEAD";
     const target = base
-      ? new Request(`${base}${url.pathname}${url.search}`, request)
+      ? new Request(`${base}${url.pathname}${url.search}`, {
+          method: request.method,
+          headers: request.headers,
+          body: hasBody ? await request.clone().text() : undefined,
+          redirect: request.redirect,
+          signal: request.signal,
+        })
       : request;
     const token = await accessTokenProvider?.();
-    if (token) target.headers.set("Authorization", `Bearer ${token}`);
+    if (token && registryOriginIsHosted())
+      target.headers.set("Authorization", `Bearer ${token}`);
     return target;
   },
 });

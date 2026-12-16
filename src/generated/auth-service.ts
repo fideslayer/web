@@ -256,7 +256,7 @@ export interface components {
      */
     AccountStatus: "active" | "suspended";
     AuthenticatedPrincipal: {
-      account_status: components["schemas"]["AccountStatus"];
+      account_status?: components["schemas"]["AccountStatus"];
       auth0_sub: string;
       /** @description Whether the verified bearer token can request the bounded write capability. */
       can_request_write: boolean;

@@ -1,4 +1,4 @@
-import { getRegistryBaseUrl } from "./registry-base-url";
+import { getRegistryBaseUrl, registryOriginIsHosted } from "./registry-base-url";
 
 type AccessTokenProvider = () => Promise<string | null>;
 
@@ -21,7 +21,9 @@ export async function requestApi<T>(
       ...init,
       headers: {
         "content-type": "application/json",
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...(token && registryOriginIsHosted()
+          ? { Authorization: `Bearer ${token}` }
+          : {}),
         ...init?.headers,
       },
     },

@@ -770,7 +770,6 @@
           "requested_capabilities",
           "effective_capabilities",
           "can_request_write",
-          "account_status",
           "mfa_verified"
         ],
         "properties": {

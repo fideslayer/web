@@ -22,11 +22,14 @@ function isUnauthorizedResponse(error: unknown) {
 declare global {
   interface Window {
     __AUTH_SERVICE_BASE_URL__?: string;
+    __API_BASE_URL__?: string;
   }
 }
 
 const authServiceBaseUrl =
-  (typeof window !== "undefined" && window.__AUTH_SERVICE_BASE_URL__) || "";
+  (typeof window !== "undefined" &&
+    (window.__AUTH_SERVICE_BASE_URL__ || window.__API_BASE_URL__)) ||
+  "";
 
 let accessTokenProvider: AccessTokenProvider | null = null;
 
