@@ -3,13 +3,13 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 const appShell = readFileSync(
-  new URL("../src/app/AppShell.tsx", import.meta.url),
+  new URL("../../src/app/AppShell.tsx", import.meta.url),
   "utf8",
 );
 
 const assistantPage = readFileSync(
   new URL(
-    "../src/components/UserFacingAgent/AgentAssistantPage.tsx",
+    "../../src/components/UserFacingAgent/AgentAssistantPage.tsx",
     import.meta.url,
   ),
   "utf8",
