@@ -6,8 +6,36 @@ afterEach(() => {
 });
 
 describe("Auth Service workspace client", () => {
+  it("fails closed without a valid origin and sends no request or token", async () => {
+    vi.stubGlobal("window", { location: { origin: "https://web.test" } });
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    const { AuthServiceNotConfiguredError, listWorkspaces } =
+      await import("./auth-service-client");
+
+    await expect(listWorkspaces()).rejects.toBeInstanceOf(
+      AuthServiceNotConfiguredError,
+    );
+    expect(fetchMock).not.toHaveBeenCalled();
+  }, 60_000);
+
+  it("refuses a plain-http origin outside localhost", async () => {
+    vi.stubGlobal("window", {
+      __AUTH_SERVICE_BASE_URL__: "http://auth.internal:8788",
+    });
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    const { AuthServiceNotConfiguredError, listWorkspaces } =
+      await import("./auth-service-client");
+
+    await expect(listWorkspaces()).rejects.toBeInstanceOf(
+      AuthServiceNotConfiguredError,
+    );
+    expect(fetchMock).not.toHaveBeenCalled();
+  }, 60_000);
+
   it("classifies a 401 workspace response so the app can recover authentication", async () => {
-    vi.stubGlobal("window", { __AUTH_SERVICE_BASE_URL__: "http://web.test" });
+    vi.stubGlobal("window", { __AUTH_SERVICE_BASE_URL__: "https://auth.test" });
     vi.stubGlobal(
       "fetch",
       vi.fn().mockResolvedValue(
@@ -62,7 +90,7 @@ describe("Auth Service workspace client", () => {
       "utf8",
     );
 
-    expect(source).toContain("baseUrl: authServiceOrigin,");
+    expect(source).toContain("baseUrl: authServiceOrigin ");
     expect(source).not.toContain("/auth`");
     expect(nextConfig).not.toContain("/auth/v1/workspaces");
     expect(nextConfig).not.toContain('source: "/api/:path*"');
