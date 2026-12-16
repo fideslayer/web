@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { I18nProvider } from "../../i18n";
-import { DynamicDashboardGrid } from "../../app/dynamic-dashboard/DynamicDashboardGrid";
-import { AgentScreenshotFixture } from "./AgentScreenshotFixture";
-import { AgentRuntimeUnavailable } from "./AgentRuntimeUnavailable/AgentRuntimeUnavailable";
-import { UserFacingAgentShell } from "./UserFacingAgentShell";
+import { I18nProvider } from "../../../i18n";
+import { DynamicDashboardGrid } from "../../../app/dynamic-dashboard/DynamicDashboardGrid";
+import { AgentScreenshotFixture } from "../AgentScreenshotFixture";
+import { AgentRuntimeUnavailable } from "../AgentRuntimeUnavailable/AgentRuntimeUnavailable";
+import { UserFacingAgentShell } from "../UserFacingAgentShell";
 
 const meta = {
   title: "Agent/UserFacingAgent",
