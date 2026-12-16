@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { Flow } from "../../api";
+import { isRegistryArtifact } from "../../artifact-access";
 import {
   useReviewRunMutation,
   useRunEvidenceQuery,
@@ -61,7 +62,8 @@ export function RunDetail({
   const finalReason = manager.last_result?.final_reason ?? null;
   const runtimeFailure = manager.last_result?.failure ?? null;
   const playwrightTrace = evidence.artifacts.find((artifact) => artifact.kind === "playwright-trace");
-  const playwrightTraceViewerHref = playwrightTrace?.url ? playwrightViewerHref(playwrightTrace.url) : null;
+  // The external viewer cannot send the registry token: no viewer link for recorded traces.
+  const playwrightTraceViewerHref = playwrightTrace?.url && !isRegistryArtifact(playwrightTrace.url) ? playwrightViewerHref(playwrightTrace.url) : null;
   const langsmithTraceHref = evidence.langsmith?.url && isLangSmithTraceUrl(evidence.langsmith.url) ? evidence.langsmith.url : null;
   const langsmithTracePending = Boolean(evidence.langsmith?.url && !langsmithTraceHref);
   const isKubernetesRuntime = evidence.adapter_status.job_status !== "not_applicable";
