@@ -1,4 +1,4 @@
-import type { SystemReport } from "../../../apiTypes";
+import type { SystemReport } from "../../../../apiTypes";
 
 export function latestSystemReport(
   reports: SystemReport[],
