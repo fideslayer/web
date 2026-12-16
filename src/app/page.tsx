@@ -3,12 +3,12 @@ import { useParams, useRouter } from "next/navigation";
 import { ChangeCoverageBoard } from "../components/ChangeCoverageBoard";
 import { SystemOverviewDashboard } from "../components/SystemOverviewDashboard";
 import { APP_PATHS } from "./paths";
-import { systemCardsForEnvironments } from "./home-system-cards";
+import { systemCardsForEnvironments } from "./home/home-system-cards";
 import {
   HomeDashboardResourceState,
   homeDashboardResourceState,
-} from "./HomeResourceState";
-import { HomeSelectedSystemRecovery } from "./HomeSelectedSystemRecovery";
+} from "./home/HomeResourceState";
+import { HomeSelectedSystemRecovery } from "./home/HomeSelectedSystemRecovery";
 import {
   useFlowsQuery,
   useReportsQuery,
