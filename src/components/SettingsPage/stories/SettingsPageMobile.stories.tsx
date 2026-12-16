@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { SettingsPage } from "./SettingsPage";
+import { SettingsPage } from "../SettingsPage";
 
 const meta = {
   title: "Components/SettingsPage/Mobile",
