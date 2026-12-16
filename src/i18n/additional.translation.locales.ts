@@ -24,7 +24,7 @@ import { TOKEN_ACCESS_TRANSLATIONS_LOCALES } from "./additional/token-access.tra
 import { TOKEN_ACCESS_REVIEW_TRANSLATIONS_LOCALES } from "./additional/token-access-review.translation.locales";
 import { REPORT_VERSION_HISTORY_TRANSLATIONS_LOCALES } from "./additional/report-version-history.translation.locales";
 import { WORKSPACE_IMPORT_TRANSLATIONS_LOCALES } from "./workspace-import.translation.locales";
-import { RUN_HISTORY_TRANSLATIONS_LOCALES } from "./additional/run-history.translation.locales";
+import { RUN_HISTORY_TRANSLATIONS_LOCALES } from "./additional/run-history/run-history.translation.locales";
 import { RUN_DETAIL_NAVIGATION_TRANSLATIONS_LOCALES } from "./additional/run-flow-state/run-detail-navigation.translation.locales";
 
 export const ADDITIONAL_TRANSLATIONS_LOCALES = {
