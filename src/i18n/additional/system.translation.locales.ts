@@ -1,8 +1,8 @@
 // cspell:disable
 
 import { SYSTEM_SETTINGS_TRANSLATIONS_LOCALES } from "./system-settings.translation.locales";
-import { SYSTEM_ENFORCEMENT_TRANSLATIONS_LOCALES } from "./system-enforcement.translation.locales";
-import { SYSTEM_ENFORCEMENT_OFF_TRANSLATIONS_LOCALES } from "./system-enforcement-off.translation.locales";
+import { SYSTEM_ENFORCEMENT_TRANSLATIONS_LOCALES } from "./system-enforcement/system-enforcement.translation.locales";
+import { SYSTEM_ENFORCEMENT_OFF_TRANSLATIONS_LOCALES } from "./system-enforcement/system-enforcement-off.translation.locales";
 import { SYSTEM_NAVIGATION_TRANSLATIONS_LOCALES } from "./system-navigation.translation.locales";
 import { SYSTEM_NEXT_STEP_TRANSLATIONS_LOCALES } from "./system-next-step.translation.locales";
 import { SYSTEM_ENVIRONMENT_READINESS_TRANSLATIONS_LOCALES } from "./system-environment-readiness.translation.locales";
