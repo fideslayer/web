@@ -19,10 +19,21 @@ function origin(
   return fallback;
 }
 
+/** The OTLP collector origin set at runtime, or undefined when tracing is not wired up. */
+export function collectorOrigin(environment: Environment): string | undefined {
+  return (
+    origin(
+      environment,
+      ["OTEL_COLLECTOR_ORIGIN", "VITE_OTEL_COLLECTOR_ORIGIN"],
+      "",
+    ) || undefined
+  );
+}
+
 /**
  * Upstream URL for a proxied path, read from the environment at request time.
  * Returns undefined for paths this app serves itself, and null when the path is
- * a PostHog proxy path but no PostHog key is set (the proxy is off by default).
+ * a PostHog proxy path with no key set, or /v1/traces with no collector origin (proxy off).
  */
 export function resolveProxyTarget(
   pathname: string,
@@ -39,7 +50,8 @@ export function resolveProxyTarget(
     return `${origin(environment, ["API_ORIGIN", "VITE_API_ORIGIN"], "http://api:8787")}${suffix}`;
   }
   if (under(pathname, "/v1/traces")) {
-    return `${origin(environment, ["OTEL_COLLECTOR_ORIGIN", "VITE_OTEL_COLLECTOR_ORIGIN"], "http://otel-collector:4318")}${suffix}`;
+    const collector = collectorOrigin(environment);
+    return collector ? `${collector}${suffix}` : null;
   }
   if (under(pathname, "/ingest")) {
     const key =

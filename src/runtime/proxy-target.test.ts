@@ -48,6 +48,10 @@ describe("resolveProxyTarget", () => {
     ).toBe("http://otel:4318/v1/traces");
   });
 
+  it("returns null for OTLP traces when no collector origin is set", () => {
+    expect(resolveProxyTarget("/v1/traces", "", {})).toBeNull();
+  });
+
   it("leaves paths served by this app to Next.js", () => {
     for (const pathname of [
       "/api/healthz",
