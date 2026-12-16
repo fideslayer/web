@@ -1,12 +1,12 @@
 import { Alert, Button, Group, Stack, TextInput, Tooltip } from "@mantine/core";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { APP_PATHS } from "../../app/paths";
-import { useArchiveWorkspaceMutation } from "../../app/queries/workspaces/useArchiveWorkspaceMutation";
-import { useUpdateWorkspaceMutation } from "../../app/queries/workspaces/useUpdateWorkspaceMutation";
-import { useWorkspaceContext } from "../../auth/workspace-context";
-import { workspaceUrlSegment } from "../../auth/workspace-url";
-import { useTranslation, type TranslationKey } from "../../i18n";
+import { APP_PATHS } from "../../../app/paths";
+import { useArchiveWorkspaceMutation } from "../../../app/queries/workspaces/useArchiveWorkspaceMutation";
+import { useUpdateWorkspaceMutation } from "../../../app/queries/workspaces/useUpdateWorkspaceMutation";
+import { useWorkspaceContext } from "../../../auth/workspace-context";
+import { workspaceUrlSegment } from "../../../auth/workspace-url";
+import { useTranslation, type TranslationKey } from "../../../i18n";
 
 export function WorkspaceLifecycleSection() {
   const { t } = useTranslation();
