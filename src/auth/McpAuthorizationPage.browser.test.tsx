@@ -39,6 +39,7 @@ afterEach(() => {
 
 function render(props: {
   request: typeof request | null;
+  requestExpired?: boolean;
   workspaces: WorkspaceStatus;
 }) {
   act(() => {
@@ -74,6 +75,18 @@ test("shows the request expired page with a way back to FidesLayer", () => {
     "This request expired",
   );
   expect(container.querySelector("a")?.getAttribute("href")).toBe("/");
+});
+
+test("shows the expired page for the gateway marker and keeps the invalid page without it", () => {
+  render({ request: null, requestExpired: true, workspaces: "ready" });
+  expect(container.querySelector("h1")?.textContent).toBe(
+    "This request expired",
+  );
+
+  render({ request: null, workspaces: "ready" });
+  expect(container.querySelector("h1")?.textContent).toBe(
+    "This request cannot be approved",
+  );
 });
 
 test("shows the no-workspace page instead of the approval", () => {
