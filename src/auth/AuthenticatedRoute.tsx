@@ -14,7 +14,7 @@ import { AuthErrorScreen, AuthLoadingScreen } from "./AuthRouteScreens";
 import { AuthenticatedSessionProviders } from "./AuthenticatedSessionProviders";
 import { SessionExpiredRoute } from "./SessionExpiredRoute";
 import { UniversalEmailSignIn } from "./UniversalEmailSignIn";
-import { setDiagnosticAccessTokenProvider } from "./auth0-diagnostic-attribution";
+import { setDiagnosticAccessTokenProvider } from "./diagnostics/auth0-diagnostic-attribution";
 import { auth0Config, devAuthBypassEnabled } from "./authConfig";
 import { identifyProductAnalyticsUser } from "../product-analytics";
 import { DevelopmentAuthBypass } from "./DevelopmentAuthBypass";

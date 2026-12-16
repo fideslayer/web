@@ -7,7 +7,7 @@ import { authRuntimeReset } from "../features/auth/auth-slice";
 import { setAuthServiceAccessTokenProvider } from "../generated/auth-service-client";
 import { setRegistryAccessTokenProvider } from "../generated/registry-client";
 import { resetProductAnalytics } from "../product-analytics";
-import { setDiagnosticAccessTokenProvider } from "./auth0-diagnostic-attribution";
+import { setDiagnosticAccessTokenProvider } from "./diagnostics/auth0-diagnostic-attribution";
 import { clearAuth0TokenFailureSuppression } from "./auth0-token-diagnostics";
 
 /**
