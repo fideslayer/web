@@ -1,4 +1,5 @@
 import { auth0Config } from "./authConfig";
+import { currentRegistryAccess } from "../registry-access";
 import { attributeClientAuthEvent } from "./auth0-diagnostic-attribution";
 import {
   clientAuthEvent,
@@ -7,7 +8,7 @@ import {
 } from "./auth0-client-diagnostic-event";
 
 export type Auth0TokenFailureDiagnostic = TokenFailureDiagnostic;
-const diagnosticEndpoint = "/api/v1/client-auth/diagnostics";
+const diagnosticPath = "/api/v1/client-auth/diagnostics";
 const suppressedFailureKeys = new Set<string>();
 
 export function clearAuth0TokenFailureSuppression(): void {
@@ -56,11 +57,17 @@ export async function reportAuth0TokenFailure(
   console.error("Auth0 token acquisition failed", event);
   if (tokenPurpose === "assistant")
     attributeClientAuthEvent(event, sessionGeneration);
+  // Sent to the active workspace registry; skipped when no registry access is cached yet.
+  const access = currentRegistryAccess();
+  if (!access) return;
   try {
-    await fetch(diagnosticEndpoint, {
+    await fetch(`${access.baseUrl}${diagnosticPath}`, {
       body: JSON.stringify(event),
       credentials: "omit",
-      headers: { "content-type": "application/json" },
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${access.token}`,
+      },
       keepalive: true,
       method: "POST",
     });

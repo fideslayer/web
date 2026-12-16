@@ -1,4 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+vi.mock("../registry-access", () => ({
+  currentRegistryAccess: () => ({
+    baseUrl: "https://registry.test",
+    token: "scoped-token",
+  }),
+}));
 import {
   auth0TokenFailureDiagnostic,
   clearAuth0TokenFailureSuppression,
@@ -44,13 +50,19 @@ describe("Auth0 token failure diagnostics", () => {
 
     await reportAuth0TokenFailure(diagnostic, "api");
 
-    expect(fetchMock).toHaveBeenCalledWith("/api/v1/client-auth/diagnostics", {
-      body: expect.stringContaining('"failure":"access_denied"'),
-      credentials: "omit",
-      headers: { "content-type": "application/json" },
-      keepalive: true,
-      method: "POST",
-    });
+    expect(fetchMock).toHaveBeenCalledWith(
+      "https://registry.test/api/v1/client-auth/diagnostics",
+      {
+        body: expect.stringContaining('"failure":"access_denied"'),
+        credentials: "omit",
+        headers: {
+          "content-type": "application/json",
+          Authorization: "Bearer scoped-token",
+        },
+        keepalive: true,
+        method: "POST",
+      },
+    );
   });
 
   it("reports consent failures once until token acquisition recovers", async () => {

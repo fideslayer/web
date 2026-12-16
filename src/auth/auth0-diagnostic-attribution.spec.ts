@@ -1,4 +1,10 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
+vi.mock("../registry-access", () => ({
+  currentRegistryAccess: () => ({
+    baseUrl: "https://registry.test",
+    token: "scoped-token",
+  }),
+}));
 import {
   attributeClientAuthEvent,
   setDiagnosticIdentity,
@@ -30,13 +36,13 @@ test("attributes the same event after ordinary API authentication is ready", asy
   setDiagnosticAccessTokenProvider(() => Promise.resolve("test-api-token"));
   await vi.waitFor(() =>
     expect(fetchMock).toHaveBeenCalledExactlyOnceWith(
-      "/api/v1/client-auth/diagnostics/attributed",
+      "https://registry.test/api/v1/client-auth/diagnostics/attributed",
       {
         body: JSON.stringify(event),
         credentials: "omit",
         headers: {
           "content-type": "application/json",
-          Authorization: "Bearer test-api-token",
+          Authorization: "Bearer scoped-token",
         },
         keepalive: true,
         method: "POST",

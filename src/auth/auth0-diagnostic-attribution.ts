@@ -1,5 +1,7 @@
 import type { ClientAuthEvent } from "./auth0-client-diagnostic-event";
 
+import { currentRegistryAccess } from "../registry-access";
+
 type TokenProvider = () => Promise<string>;
 let tokenProvider: TokenProvider | null = null;
 let identity: string | undefined;
@@ -61,12 +63,14 @@ async function sendAttribution(
       sessionGeneration !== generation
     )
       return;
-    await fetch("/api/v1/client-auth/diagnostics/attributed", {
+    const access = currentRegistryAccess();
+    if (!access) return;
+    await fetch(`${access.baseUrl}/api/v1/client-auth/diagnostics/attributed`, {
       body: JSON.stringify(event),
       credentials: "omit",
       headers: {
         "content-type": "application/json",
-        Authorization: `Bearer ${token}`,
+        Authorization: `Bearer ${access.token}`,
       },
       keepalive: true,
       method: "POST",

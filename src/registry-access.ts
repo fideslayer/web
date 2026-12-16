@@ -25,6 +25,14 @@ export function setRegistryUserTokenProvider(
   pending = null;
 }
 
+// Returns the cached access without minting one. Best-effort diagnostics use this, so they never acquire tokens.
+export function currentRegistryAccess(): RegistryAccess | null {
+  if (!cached || cached.expiresAtMs - REFRESH_MARGIN_MS <= Date.now()) {
+    return null;
+  }
+  return cached;
+}
+
 // Switching workspace drops the cached token, so the next call mints one for the new workspace.
 export function setActiveRegistryWorkspace(workspaceId: string | null): void {
   if (workspaceId === activeWorkspaceId) return;
