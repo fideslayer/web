@@ -4,6 +4,7 @@ import {
   assistantDenialError,
   claimAssistantBootstrap,
 } from "./assistant-bootstrap";
+import { userFacingAgentEnabled } from "../agent/agentRuntime";
 import { clearAuth0TokenFailureSuppression } from "./auth0-token-diagnostics";
 import {
   assistantAuthorizationScope,
@@ -34,7 +35,7 @@ export function useAssistantAuthorization(options: Authorization) {
   const redirectPending = useRef(false);
   const [redirectError, setRedirectError] = useState<Error | null>(null);
   useEffect(() => {
-    if (!enabled || redirectPending.current) return;
+    if (!userFacingAgentEnabled || !enabled || redirectPending.current) return;
     const manual = reconnectRequestId > handledReconnect.current;
     if (
       !claimAssistantBootstrap(
