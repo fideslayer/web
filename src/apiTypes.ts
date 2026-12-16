@@ -7,7 +7,7 @@ import type {
   RunComparison,
   RunTimelineEvent,
   TraceReviewStatus,
-} from "./evidenceTypes";
+} from "./run-types/evidenceTypes";
 type RegistryEnvironmentSettings =
   registryComponents["schemas"]["EnvironmentSettings"];
 

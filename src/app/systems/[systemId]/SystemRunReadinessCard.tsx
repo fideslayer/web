@@ -1,7 +1,7 @@
 import { Button, Group, Loader, Stack, Text } from "@mantine/core";
 import Link from "next/link";
 import { useTranslation } from "../../../i18n";
-import { runStatusLabel } from "../../../runStatus";
+import { runStatusLabel } from "../../../run-types/runStatus";
 import { useFlowsQuery, useRunsQuery } from "../../queries/flowsAndRuns";
 import { latestSystemRun } from "./systemLatestRun";
 import { systemRunStatusSummary } from "./systemRunStatusSummary";
