@@ -235,12 +235,12 @@ test("all manual System creation starts on the dedicated Systems new page", () =
   );
 });
 test("system access management edits persisted members through the API", () => {
-  assertFile("components/SettingsPage/SystemMembersManager.tsx");
+  assertFile("components/SettingsPage/system-members/SystemMembersManager.tsx");
   const api = read("api-modules/systems.ts");
   const apiClient = read("apiClient.ts");
   const systemCard = read("components/SettingsPage/SystemCard.tsx");
   const membersManager = read(
-    "components/SettingsPage/SystemMembersManager.tsx",
+    "components/SettingsPage/system-members/SystemMembersManager.tsx",
   );
   const memberQueries = read("app/queries/systemMembers.ts");
   const surface = `${api}\n${apiClient}\n${systemCard}\n${membersManager}\n${memberQueries}`;

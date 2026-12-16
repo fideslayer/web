@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 import { EnvironmentRow } from "./EnvironmentRow";
-import { SystemMembersManager } from "./SystemMembersManager";
+import { SystemMembersManager } from "./system-members/SystemMembersManager";
 import { APP_PATHS } from "../../app/paths";
 import { useWorkspaceContext } from "../../auth/workspace-context";
 import { workspaceUrlSegment } from "../../auth/workspace-url";
