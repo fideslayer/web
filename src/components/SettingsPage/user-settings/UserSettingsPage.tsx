@@ -1,14 +1,14 @@
 import { useState } from "react"; // screenshot-policy: nonvisual-navigation-rewire — native Next navigation; rendered content unchanged.
 import Link from "next/link";
-import type { ThemeMode } from "../../theme";
-import { APP_PATHS } from "../../app/paths";
-import { useTranslation } from "../../i18n";
-import { useAuthSession } from "../../auth/auth-session-context";
-import { LanguageToggle } from "../LanguageToggle/LanguageToggle";
-import { ThemeToggle } from "../ThemeToggle";
+import type { ThemeMode } from "../../../theme";
+import { APP_PATHS } from "../../../app/paths";
+import { useTranslation } from "../../../i18n";
+import { useAuthSession } from "../../../auth/auth-session-context";
+import { LanguageToggle } from "../../LanguageToggle/LanguageToggle";
+import { ThemeToggle } from "../../ThemeToggle";
 import { DevModePreference } from "./DevModePreference";
-import { WorkspaceCreationLink } from "../../app/user-settings/workspace-creation-link";
-import "./settings-page.css";
+import { WorkspaceCreationLink } from "../../../app/user-settings/workspace-creation-link";
+import "../settings-page.css";
 
 export function UserSettingsPage({
   initialDevMode,
