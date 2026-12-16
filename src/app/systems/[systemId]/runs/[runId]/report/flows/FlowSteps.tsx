@@ -26,13 +26,15 @@ export function FlowSteps({ steps }: FlowStepsProps) {
     <section className="flow-page-steps">
       <h2 className="run-report-label">{t("ui.flowPage.stepsLabel")}</h2>
       <ol>
-        {steps.map((step) => (
+        {steps.map((step, index) => (
           <li
             key={step.key}
             className={`flow-page-step flow-page-step-${step.status}`}
           >
+            <span className="flow-page-step-number">
+              {String(index + 1).padStart(2, "0")}
+            </span>
             <span>{step.key}</span>
-            <span>{t(STEP_LABEL[step.status])}</span>
             <span>
               {typeof step.duration_ms === "number"
                 ? t("ui.flowPage.seconds", {
@@ -40,6 +42,7 @@ export function FlowSteps({ steps }: FlowStepsProps) {
                   })
                 : null}
             </span>
+            <span>{t(STEP_LABEL[step.status])}</span>
           </li>
         ))}
       </ol>

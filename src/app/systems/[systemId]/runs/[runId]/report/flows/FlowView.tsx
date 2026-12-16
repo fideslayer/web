@@ -12,6 +12,7 @@ import {
 import { FlowSteps } from "./FlowSteps";
 import { useFlowPageText } from "./flow-page.translation";
 import "../run-report-page.css";
+import "../chrome/run-report-actions.css";
 import "./run-report-flows.css";
 import "./flow-page.css";
 
@@ -99,8 +100,13 @@ export function FlowView({
           </div>
           <FlowSteps steps={flow.steps} />
         </section>
-        <aside className="run-report-evidence flow-page-evidence">
-          <h2 className="run-report-label">{t("ui.flowPage.evidenceLabel")}</h2>
+        <section
+          className="run-report-evidence flow-page-evidence"
+          aria-labelledby="flow-page-evidence-title"
+        >
+          <h2 className="run-report-label" id="flow-page-evidence-title">
+            {t("ui.flowPage.evidenceLabel")}
+          </h2>
           {evidence.length > 0 ? (
             <ul>
               {evidence.map((item) => (
@@ -121,7 +127,7 @@ export function FlowView({
           ) : (
             <p className="run-report-muted">{t("ui.flowPage.noEvidence")}</p>
           )}
-        </aside>
+        </section>
       </div>
       <nav
         className="run-report-actions flow-page-actions"
@@ -131,7 +137,10 @@ export function FlowView({
           {t("ui.flowPage.backToReport")}
         </Link>
         {next && nextHref ? (
-          <Link className="run-report-action" href={nextHref}>
+          <Link
+            className={`run-report-action run-report-action-${failed ? "no-go" : "go"}`}
+            href={nextHref}
+          >
             {t(failed ? "ui.flowPage.nextFailing" : "ui.flowPage.next", {
               name: next.flow_name,
             })}
