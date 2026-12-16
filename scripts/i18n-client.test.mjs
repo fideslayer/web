@@ -134,11 +134,15 @@ ${languageToggleStory}`;
     /TRANSLATIONS_LOCALES = {\s*es: [\s\S]*hi: [\s\S]*he: /,
     "non-English dictionaries should live in the on-demand locale bundle",
   );
-  assert.match(
-    i18n,
-    /import\("\.\/translation\.locales"\)/,
-    "non-English dictionaries should load on demand",
-  );
+  for (const locale of ["es", "he", "hi"]) {
+    assert.match(
+      i18n,
+      new RegExp(
+        `${locale}: \\(\\) => import\\("\\./locales/${locale}\\.generated"\\)`,
+      ),
+      `${locale} dictionary should load in its own generated module`,
+    );
+  }
   assert.match(
     localStorageKeys,
     /language: "fideslayer:web:language"/,

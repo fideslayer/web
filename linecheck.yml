@@ -21,5 +21,7 @@ exclude:
   - "dist/**"
   - "storybook-static/**"
   - "src/generated/**"
+  # Generated locale dictionaries are one literal each. scripts/generate-locale-modules.mjs owns them.
+  - "src/i18n/locales/*.generated.ts"
   - "node_modules/**"
   - "pnpm-lock.yaml"
