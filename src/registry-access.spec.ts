@@ -1,4 +1,9 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+beforeEach(() => {
+  // The sign-in service origin must be configured, or the client fails closed.
+  vi.stubGlobal("window", { __AUTH_SERVICE_BASE_URL__: "https://auth.test" });
+});
 
 afterEach(() => {
   vi.resetModules();

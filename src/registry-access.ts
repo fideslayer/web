@@ -26,11 +26,22 @@ export function setRegistryUserTokenProvider(
 }
 
 // Returns the cached access without minting one. Best-effort diagnostics use this, so they never acquire tokens.
-export function currentRegistryAccess(): RegistryAccess | null {
+export function currentRegistryAccess():
+  (RegistryAccess & { workspaceId: string }) | null {
   if (!cached || cached.expiresAtMs - REFRESH_MARGIN_MS <= Date.now()) {
     return null;
   }
   return cached;
+}
+
+export function activeRegistryWorkspaceId(): string | null {
+  return activeWorkspaceId;
+}
+
+// Runs once each time a token is minted, so queued diagnostics can flush.
+const mintListeners = new Set<() => void>();
+export function onRegistryAccessMinted(listener: () => void): void {
+  mintListeners.add(listener);
 }
 
 // Switching workspace drops the cached token, so the next call mints one for the new workspace.
@@ -70,6 +81,9 @@ async function mintRegistryToken(workspaceId: string): Promise<CachedAccess> {
     token: body.access_token,
     workspaceId,
   };
-  if (activeWorkspaceId === workspaceId) cached = access;
+  if (activeWorkspaceId === workspaceId) {
+    cached = access;
+    for (const listener of mintListeners) listener();
+  }
   return access;
 }
