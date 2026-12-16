@@ -7,6 +7,7 @@ afterEach(() => {
 
 describe("registry client", () => {
   it("sends each request to the active workspace registry with its scoped token", async () => {
+    vi.stubGlobal("window", { __AUTH_SERVICE_BASE_URL__: "https://auth.test" });
     const fetchMock = vi.fn(async (input: Request | string) => {
       const url = typeof input === "string" ? input : input.url;
       if (url.includes("/registry-token")) {
