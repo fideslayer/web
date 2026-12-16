@@ -65,7 +65,7 @@ export function useRunReportQuery(runId: string) {
     enabled: Boolean(runId),
   });
   const evidence = evidenceQuery.data;
-  // Wait for the suites so the page never shows the one-flow fallback and then the suite report.
+  // Wait for the suites so the page never shows the one-flow fallback and then the suite report. A failed suites request is not an error: the report falls back to the Run evidence.
   const data =
     evidence && !suitesQuery.isPending
       ? toRunReport(suitesQuery.data ?? [], runId, evidence)
@@ -73,6 +73,6 @@ export function useRunReportQuery(runId: string) {
   return {
     data,
     isPending: evidenceQuery.isPending || suitesQuery.isPending,
-    isError: evidenceQuery.isError || suitesQuery.isError,
+    isError: evidenceQuery.isError,
   };
 }

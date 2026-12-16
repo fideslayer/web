@@ -1,7 +1,7 @@
 import type { ArtifactReference } from "../../../../../../apiTypes";
 import { useRunReportText } from "./i18n/run-report.translation";
 
-/** The evidence column: links to the Run's screenshots, video and logs. */
+/** The evidence column: links to the Run's screenshots, video and logs. A section, not an aside: the app shell styles every aside as its sidebar. */
 export function RunReportEvidence({
   manifest,
 }: {
@@ -9,7 +9,7 @@ export function RunReportEvidence({
 }) {
   const t = useRunReportText();
   return (
-    <aside className="run-report-evidence">
+    <section className="run-report-evidence">
       <h2 className="run-report-label">{t("ui.runReport.evidenceLabel")}</h2>
       {manifest.length > 0 ? (
         <ul>
@@ -31,6 +31,6 @@ export function RunReportEvidence({
       ) : (
         <p className="run-report-muted">{t("ui.runReport.noEvidence")}</p>
       )}
-    </aside>
+    </section>
   );
 }

@@ -1,4 +1,4 @@
-/* Swiss run report page: verdict, agent summary, evidence and flows. One template for GO and NO-GO. */
+/* Swiss run report page: verdict, agent summary, evidence and flows. One template for GO and NO-GO. The AppHeader flexes in rows, so it is pinned here. */
 .run-report-page {
   box-sizing: border-box;
   display: flex;
@@ -13,6 +13,10 @@
 .run-report-rule-heavy {
   height: 0.25rem;
   background: currentColor;
+}
+
+.run-report-page > .app-header {
+  flex: 0 0 auto;
 }
 
 .run-report-label {
