@@ -8,9 +8,9 @@ import { SYSTEM_NEXT_STEP_TRANSLATIONS_LOCALES } from "./system-next-step.transl
 import { SYSTEM_ENVIRONMENT_READINESS_TRANSLATIONS_LOCALES } from "./system-environment-readiness.translation.locales";
 import { SYSTEM_RESOURCE_STATE_TRANSLATIONS_LOCALES } from "./system-resource-state.translation.locales";
 import { SYSTEM_REPORTS_TRANSLATIONS_LOCALES } from "./system-reports.translation.locales";
-import { SYSTEM_REPORT_READINESS_TRANSLATIONS_LOCALES } from "./system-report-readiness.translation.locales";
+import { SYSTEM_REPORT_READINESS_TRANSLATIONS_LOCALES } from "./readiness/system-report-readiness.translation.locales";
 import { SYSTEM_RUN_HISTORY_READINESS_TRANSLATIONS_LOCALES } from "./system-run-history-readiness.translation.locales";
-import { SYSTEM_RUN_READINESS_TRANSLATIONS_LOCALES } from "./system-run-readiness.translation.locales";
+import { SYSTEM_RUN_READINESS_TRANSLATIONS_LOCALES } from "./readiness/system-run-readiness.translation.locales";
 import { SYSTEM_FLOW_READINESS_TRANSLATIONS_LOCALES } from "./system-flow-readiness.translation.locales";
 import { SYSTEM_FLOW_TRANSLATIONS_LOCALES } from "./system-flow.translation.locales";
 
