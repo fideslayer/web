@@ -1,15 +1,18 @@
 import { useState } from "react";
-import type { SystemMember, SystemMemberRole } from "../../systemAccessTypes";
+import type {
+  SystemMember,
+  SystemMemberRole,
+} from "../../../systemAccessTypes";
 import {
   useRemoveSystemMemberMutation,
   useSystemMembersQuery,
   useUpsertSystemMemberMutation,
-} from "../../app/queries/systemMembers";
-import { useTranslation } from "../../i18n";
-import { HelpLabel } from "../HelpTooltip/HelpTooltip";
+} from "../../../app/queries/systemMembers";
+import { useTranslation } from "../../../i18n";
+import { HelpLabel } from "../../HelpTooltip/HelpTooltip";
 import { SystemMembersReady } from "./SystemMembersReady";
-import { SystemMembersResourceState } from "./SystemMembersResourceState";
-import { systemMembersResourceState } from "./system-members-resource-state";
+import { SystemMembersResourceState } from "../SystemMembersResourceState";
+import { systemMembersResourceState } from "../system-members-resource-state";
 
 interface SystemMembersManagerProps {
   systemId: string;

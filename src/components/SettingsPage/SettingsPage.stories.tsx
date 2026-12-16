@@ -4,7 +4,7 @@ import { WorkspaceContextProvider } from "../../auth/workspace-context";
 import { EnvironmentSettings } from "./EnvironmentSettings";
 import { EnvironmentSettingsResourceState } from "./EnvironmentSettingsResourceState";
 import { SettingsPage } from "./SettingsPage";
-import { SystemMembersManager } from "./SystemMembersManager";
+import { SystemMembersManager } from "./system-members/SystemMembersManager";
 
 const meta = {
   title: "Components/SettingsPage",

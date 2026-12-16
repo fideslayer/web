@@ -38,7 +38,7 @@ test("API client obtains bearer tokens from the Auth0 token provider", async () 
 
 test("system member management uses the global Auth0 session", async () => {
   const manager = await source(
-    "src/components/SettingsPage/SystemMembersManager.tsx",
+    "src/components/SettingsPage/system-members/SystemMembersManager.tsx",
   );
 
   assert.doesNotMatch(manager, /authToken/);
