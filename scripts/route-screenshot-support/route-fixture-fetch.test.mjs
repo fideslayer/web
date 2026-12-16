@@ -1,8 +1,19 @@
 import assert from "node:assert/strict";
-import { test } from "vitest";
+import { afterAll, beforeAll, test } from "vitest";
 import { chromium } from "playwright";
 import { startMockServer } from "../next-navigation-fixtures.mjs";
 import { fetchFixtureRoute } from "./route-fixture-fetch.mjs";
+
+let browser;
+
+// One Chromium serves every probe; launching it per probe made the first probe pay the cold start under load.
+beforeAll(async () => {
+  browser = await chromium.launch();
+}, 120_000);
+
+afterAll(async () => {
+  await browser?.close();
+});
 
 async function probe({
   resets = 0,
@@ -27,11 +38,11 @@ async function probe({
     }
   });
   if (stopped) await new Promise((resolve) => api.server.close(resolve));
-  const browser = await chromium.launch();
+  const context = await browser.newContext();
   let failure;
   let result;
   try {
-    const page = await browser.newPage();
+    const page = await context.newPage();
     await page.route("http://fixture.test/**", async (route) => {
       try {
         const response = legacy
@@ -57,12 +68,12 @@ async function probe({
     await page.unrouteAll({ behavior: "wait" });
     return { attempts, failure, result, listening: api.server.listening };
   } finally {
-    await browser.close();
+    await context.close();
     await new Promise((resolve) => api.server.close(resolve));
   }
 }
 
-// Each probe launches Chromium; 30 s still timed out under CI load.
+// A probe still runs a mock server and page round trip; 30 s timed out under CI load.
 const PROBE_TIMEOUT_MS = 60_000;
 
 test(

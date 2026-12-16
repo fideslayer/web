@@ -1,4 +1,4 @@
-import { test, expect } from "vitest";
+import { afterAll, beforeAll, test, expect } from "vitest";
 import { chromium } from "playwright";
 import { expect as playwrightExpect } from "@playwright/test";
 import { createServer } from "vite";
@@ -11,35 +11,44 @@ const browserExpect = playwrightExpect.configure({ timeout: 60_000 });
 
 // This entry imports the actual runtime/auth providers and production chat.
 const fixture = "/src/agent/thread-reload-fixture.tsx";
+let server;
+
+// The first request compiles the Vite graph; that cold compile runs once here, not inside each timed test.
+beforeAll(async () => {
+  server = await createServer({
+    configFile: false,
+    resolve: { alias: legacyNextAliases },
+    plugins: [
+      react(),
+      {
+        name: "thread-reload-document",
+        configureServer(vite) {
+          vite.middlewares.use("/thread-reload", async (_request, response) => {
+            response.setHeader("Content-Type", "text/html");
+            response.end(
+              await vite.transformIndexHtml(
+                "/thread-reload",
+                `<html><body><div id="root"></div><script type="module" src="${fixture}"></script></body></html>`,
+              ),
+            );
+          });
+        },
+      },
+    ],
+    server: { host: "127.0.0.1", port: 0 },
+  });
+  await server.listen();
+  await server.warmupRequest(fixture);
+  // Compile runs in this hook, so it needs its own limit: loaded hosts need more than the 10 s hook default.
+}, 120_000);
+
+afterAll(async () => {
+  await server?.close();
+});
+
 test.each(["sidebar", "page"])(
   "%s: real reload restores native approval thread, grants and user-scoped selection",
   async (surface) => {
-    const server = await createServer({
-      configFile: false,
-      resolve: { alias: legacyNextAliases },
-      plugins: [
-        react(),
-        {
-          name: "thread-reload-document",
-          configureServer(vite) {
-            vite.middlewares.use(
-              "/thread-reload",
-              async (_request, response) => {
-                response.setHeader("Content-Type", "text/html");
-                response.end(
-                  await vite.transformIndexHtml(
-                    "/thread-reload",
-                    `<html><body><div id="root"></div><script type="module" src="${fixture}"></script></body></html>`,
-                  ),
-                );
-              },
-            );
-          },
-        },
-      ],
-      server: { host: "127.0.0.1", port: 0 },
-    });
-    await server.listen();
     let browser;
     let page;
     let runtime;
@@ -54,15 +63,12 @@ test.each(["sidebar", "page"])(
       );
     const key = "fideslayer:agent-thread:reload-user-a";
     try {
-      // Compile the entry before launching Chromium so the timed goto does not wait on Vite.
-      await server.warmupRequest(fixture);
       browser = await chromium.launch();
       page = await browser.newPage({
         viewport: { width: 500, height: 1000 },
       });
       page.on("pageerror", (error) => errors.push(error.message));
       runtime = await mockThreadRuntime(page);
-      // First load compiles the Vite graph; the 30 s default is too short under host load.
       await page.goto(
         `${server.resolvedUrls.local[0]}thread-reload?surface=${surface}`,
         { timeout: 60_000 },
@@ -150,9 +156,8 @@ test.each(["sidebar", "page"])(
       throw error;
     } finally {
       await browser?.close();
-      await server.close();
     }
   },
-  // Warm-up runs inside the test; loaded hosts need more than 120 s in total.
+  // Each test now only drives the browser; the cold Vite compile lives in beforeAll.
   180_000,
 );
