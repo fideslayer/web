@@ -171,11 +171,25 @@ export type RunSuite = {
   created_at: string;
   updated_at: string;
 };
+// Agent summary spans from registry PR #514 (openapi.json). Hand-written: the generated client is stale.
+export type SummaryEvidenceRef =
+  | { kind: "step"; step_key: string }
+  | { kind: "artifact"; artifact_id: string }
+  | { kind: "video"; artifact_id: string; start_ms: number; end_ms: number }
+  | { kind: "log"; artifact_id: string; start_line: number; end_line: number };
+export type AgentSummarySpan = {
+  text: string;
+  flow_id?: string | null;
+  /** Absent or empty for plain text (registry#514 makes it optional). */
+  evidence?: SummaryEvidenceRef[];
+};
 export type RegistryRun = registryComponents["schemas"]["Run"];
 
 type NormalizedRunFields = {
   agent_result: number | null;
   agent_summary: string | null;
+  /** The summary split into evidence-backed phrases. Absent when the agent sent plain text. */
+  agent_summary_spans?: AgentSummarySpan[] | null;
   archived_at: string | null;
   blocked_bucket: string | null;
   confidence: number | null;

@@ -21,6 +21,15 @@ const RUN_REPORT_EN = {
   "ui.runReport.backToVerdict": "Back to verdict",
   "ui.runReport.forNerds": "For nerds",
   "ui.runReport.empty": "No report yet.",
+  "ui.runReport.evidenceKicker": "Evidence for this sentence",
+  "ui.runReport.evidenceClose": "Close",
+  "ui.runReport.evidenceOpenStep": "Open step in the report",
+  "ui.runReport.evidenceOpenFlow": "Open the flow: {name}",
+  "ui.runReport.evidenceStep": "Step {key}",
+  "ui.runReport.evidenceArtifact": "Artifact",
+  "ui.runReport.evidenceVideoAt": "Video at {time}",
+  "ui.runReport.evidenceClip": "Video clip {start} to {end}",
+  "ui.runReport.evidenceLines": "Log lines {start} to {end}",
 };
 
 export type RunReportTranslationKey = keyof typeof RUN_REPORT_EN;
