@@ -14,6 +14,7 @@ ARG VITE_POSTHOG_HOST=/ingest
 ARG VITE_POSTHOG_KEY=
 # VITE_* values above are optional build-time fallbacks. At run time the container
 # environment overrides them through /config.js; on-prem builds pass none.
+# API_ORIGIN, AGENT_RUNTIME_ORIGIN and OTEL_COLLECTOR_ORIGIN are read at run time too.
 ARG API_ORIGIN
 ARG AGENT_RUNTIME_ORIGIN
 ARG OTEL_COLLECTOR_ORIGIN

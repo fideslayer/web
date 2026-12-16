@@ -22,17 +22,6 @@ const publicClientEnvironment = Object.fromEntries(
     process.env[name] ?? process.env[`NEXT_PUBLIC_${name}`],
   ]),
 );
-const apiOrigin =
-  process.env.API_ORIGIN ?? process.env.VITE_API_ORIGIN ?? "http://api:8787";
-const agentRuntimeOrigin =
-  process.env.AGENT_RUNTIME_ORIGIN ??
-  process.env.VITE_AGENT_RUNTIME_ORIGIN ??
-  "http://user-facing-agent-runtime:8787";
-const otlpOrigin =
-  process.env.OTEL_COLLECTOR_ORIGIN ??
-  process.env.VITE_OTEL_COLLECTOR_ORIGIN ??
-  "http://otel-collector:4318";
-
 /** @type {import("next").NextConfig} */
 const nextConfig = {
   // The checks workflow builds the production app next to the screenshot build; each needs its own output dir.
@@ -41,6 +30,7 @@ const nextConfig = {
   ...(process.env.NEXT_TSCONFIG_PATH
     ? { typescript: { tsconfigPath: process.env.NEXT_TSCONFIG_PATH } }
     : {}),
+  // Upstream proxying (API, agent runtime, OTLP, PostHog) lives in middleware.next.ts so origins resolve at runtime.
   async rewrites() {
     return [
       {
@@ -62,36 +52,6 @@ const nextConfig = {
       {
         source: "/.well-known/oauth-authorization-server",
         destination: "/api/oauth-authorization-server",
-      },
-      {
-        source: "/api/copilotkit/:path*",
-        destination: `${agentRuntimeOrigin}/api/copilotkit/:path*`,
-      },
-      {
-        source: "/api/:path*",
-        destination: `${apiOrigin}/api/:path*`,
-      },
-      {
-        source: "/artifacts/:path*",
-        destination: `${apiOrigin}/artifacts/:path*`,
-      },
-      {
-        source: "/v1/traces/:path*",
-        destination: `${otlpOrigin}/v1/traces/:path*`,
-      },
-      // Same-origin PostHog proxy: ad blockers drop direct posthog.com calls.
-      // Order matters: the static and array asset paths must match before /ingest.
-      {
-        source: "/ingest/static/:path*",
-        destination: "https://eu-assets.i.posthog.com/static/:path*",
-      },
-      {
-        source: "/ingest/array/:path*",
-        destination: "https://eu-assets.i.posthog.com/array/:path*",
-      },
-      {
-        source: "/ingest/:path*",
-        destination: "https://eu.i.posthog.com/:path*",
       },
     ];
   },
