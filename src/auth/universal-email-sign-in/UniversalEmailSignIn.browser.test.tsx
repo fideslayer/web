@@ -2,12 +2,12 @@ import type { ReactElement } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, test, vi } from "vitest";
 import { page } from "vitest/browser";
-import { I18nProvider } from "../i18n";
-import { EmailCodeError, sendEmailCode } from "./email-code";
+import { I18nProvider } from "../../i18n";
+import { EmailCodeError, sendEmailCode } from "../email-code";
 import { UniversalEmailSignIn } from "./UniversalEmailSignIn";
 
-vi.mock("./email-code", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("./email-code")>()),
+vi.mock("../email-code", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../email-code")>()),
   sendEmailCode: vi.fn(async () => undefined),
 }));
 
