@@ -21,8 +21,8 @@ import { DevelopmentAuthBypass } from "./DevelopmentAuthBypass";
 import { AuthCallbackStatus } from "./callback/AuthCallbackStatus";
 import { isAuthCallbackPath } from "./callback/auth-callback-path";
 import { useApiTokenProvider } from "./use-api-token-provider";
-import { useAssistantAccessToken } from "./use-assistant-access-token";
-import { useAssistantAuthorization } from "./use-assistant-authorization";
+import { useAssistantAccessToken } from "./assistant-auth/use-assistant-access-token";
+import { useAssistantAuthorization } from "./assistant-auth/use-assistant-authorization";
 import { useAuthSessionReset } from "./use-auth-session-reset";
 export function AuthenticatedRoute({
   children,

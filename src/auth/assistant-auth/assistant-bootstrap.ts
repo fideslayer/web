@@ -1,4 +1,4 @@
-import { auth0TokenFailureDiagnostic } from "./auth0-token-diagnostics";
+import { auth0TokenFailureDiagnostic } from "../auth0-token-diagnostics";
 
 const storageKey = "fideslayer.assistant.authorization-attempt";
 

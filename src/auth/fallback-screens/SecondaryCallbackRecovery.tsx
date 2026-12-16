@@ -6,7 +6,7 @@ import {
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { z } from "zod";
 import { accessTokenOptions } from "../access-token-options/access-token-options";
-import { markAssistantDenied } from "../assistant-bootstrap";
+import { markAssistantDenied } from "../assistant-auth/assistant-bootstrap";
 import { restoreAuthRedirectPath } from "../auth-redirect";
 
 const transactionSchema = z.object({

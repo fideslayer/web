@@ -4,14 +4,14 @@ import {
   assistantDenialError,
   claimAssistantBootstrap,
 } from "./assistant-bootstrap";
-import { userFacingAgentEnabled } from "../agent/agentRuntime";
-import { clearAuth0TokenFailureSuppression } from "./auth0-token-diagnostics";
+import { userFacingAgentEnabled } from "../../agent/agentRuntime";
+import { clearAuth0TokenFailureSuppression } from "../auth0-token-diagnostics";
 import {
   assistantAuthorizationScope,
   auth0AuthorizationScope,
   auth0Config,
   auth0RedirectUri,
-} from "./authConfig";
+} from "../authConfig";
 
 type Authorization = {
   enabled: boolean;
