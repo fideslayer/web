@@ -1,10 +1,11 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 vi.mock("../registry-access", () => ({
-  currentRegistryAccess: () => ({
+  currentRegistryAccess: vi.fn(() => ({
     baseUrl: "https://registry.test",
     token: "scoped-token",
-  }),
+  })),
 }));
+import { currentRegistryAccess } from "../registry-access";
 import {
   attributeClientAuthEvent,
   setDiagnosticIdentity,
@@ -89,5 +90,15 @@ test("drops a late acquisition failure originating in a previous identity genera
   setDiagnosticAccessTokenProvider(async () => "token-b");
   attributeClientAuthEvent(event, oldGeneration);
   await Promise.resolve();
+  expect(fetchMock).not.toHaveBeenCalled();
+});
+
+test("sends nothing when no registry access is cached yet", async () => {
+  vi.mocked(currentRegistryAccess).mockReturnValueOnce(null);
+  const fetchMock = vi.fn();
+  vi.stubGlobal("fetch", fetchMock);
+
+  await attributeClientAuthEvent(event);
+
   expect(fetchMock).not.toHaveBeenCalled();
 });
