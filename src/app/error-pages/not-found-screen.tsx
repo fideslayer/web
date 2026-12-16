@@ -6,19 +6,19 @@ import type { RootState } from "../store";
 
 // fideslayer/assets is the single source of truth for brand media.
 const markLight = new URL(
-  "../../assets/logos/fideslayer-mark-small.svg",
+  "../../../assets/logos/fideslayer-mark-small.svg",
   import.meta.url,
 ).href;
 const markDark = new URL(
-  "../../assets/logos/fideslayer-mark-small-reversed.svg",
+  "../../../assets/logos/fideslayer-mark-small-reversed.svg",
   import.meta.url,
 ).href;
 const honeycombLight = new URL(
-  "../../assets/illustrations/fideslayer-broken-honeycomb.svg",
+  "../../../assets/illustrations/fideslayer-broken-honeycomb.svg",
   import.meta.url,
 ).href;
 const honeycombDark = new URL(
-  "../../assets/illustrations/fideslayer-broken-honeycomb-reversed.svg",
+  "../../../assets/illustrations/fideslayer-broken-honeycomb-reversed.svg",
   import.meta.url,
 ).href;
 
