@@ -22,16 +22,9 @@
 }
 
 @media (max-width: 47.5rem) {
+  /* The navbar holds only AppHeader, so no grid: empty grid rows added their gaps as blank space. */
   .top-navbar {
     align-items: center;
-    display: grid;
-    gap: var(--fl-layout-space-2);
-    grid-template-areas:
-      "brand actions"
-      "utilities utilities"
-      "breadcrumbs breadcrumbs"
-      "primary primary";
-    grid-template-columns: minmax(0, 1fr) auto;
     padding: var(--fl-layout-space-1-5) var(--fl-layout-space-3);
   }
 
