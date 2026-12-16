@@ -6,9 +6,27 @@ import { getRegistryAccess } from "./registry-access";
 const ARTIFACT_PREFIX = "/artifacts/";
 
 // Only recorded artifact paths reach the registry. Other URLs, such as external traces, pass through.
+// Dot segments are refused so a crafted path cannot reach other registry routes with the token.
 export function isRegistryArtifact(url: string): boolean {
-  return url.startsWith(ARTIFACT_PREFIX);
+  if (!url.startsWith(ARTIFACT_PREFIX)) return false;
+  const path = url.split(/[?#]/)[0] ?? "";
+  return !path.split("/").some((segment) => {
+    const decoded = safeDecode(segment);
+    return decoded === "." || decoded === "..";
+  });
 }
+
+function safeDecode(segment: string): string {
+  try {
+    return decodeURIComponent(segment);
+  } catch {
+    return segment;
+  }
+}
+
+// Only media that browsers render inline keeps its type. Anything else (HTML, SVG) would run
+// script in the app origin, so it becomes a download.
+const INLINE_TYPES = /^(image\/(png|jpeg|gif|webp)|video\/(mp4|webm))$/;
 
 export async function fetchArtifactObjectUrl(url: string): Promise<string> {
   if (!isRegistryArtifact(url)) return url;
@@ -20,7 +38,13 @@ export async function fetchArtifactObjectUrl(url: string): Promise<string> {
   if (!response.ok) {
     throw new Error(`Artifact unavailable: HTTP ${String(response.status)}`);
   }
-  return URL.createObjectURL(await response.blob());
+  const contentType =
+    (response.headers.get("Content-Type") ?? "").split(";")[0] ?? "";
+  const blob = await response.blob();
+  const typed = INLINE_TYPES.test(contentType)
+    ? blob
+    : new Blob([blob], { type: "application/octet-stream" });
+  return URL.createObjectURL(typed);
 }
 
 // Blob URL for an inline artifact. Returns null while loading or on failure.
@@ -48,15 +72,20 @@ export function useArtifactSource(url: string | null): string | null {
   return source;
 }
 
-// Opens an artifact in a new tab. A blob URL cannot be a plain href, so the click fetches it first.
+// Opens an artifact in a new tab. The tab opens inside the click, because browsers block a popup
+// opened after an await. Its location is set once the blob is ready.
 export function openArtifact(url: string): void {
-  void fetchArtifactObjectUrl(url)
+  const tab = window.open("about:blank", "_blank");
+  if (tab) tab.opener = null;
+  fetchArtifactObjectUrl(url)
     .then((resolved) => {
-      window.open(resolved, "_blank", "noopener,noreferrer");
+      if (tab) tab.location.href = resolved;
       if (resolved !== url) {
         // Give the new tab time to load the blob before it is released.
         setTimeout(() => URL.revokeObjectURL(resolved), 60_000);
       }
     })
-    .catch(() => undefined);
+    .catch(() => {
+      tab?.close();
+    });
 }

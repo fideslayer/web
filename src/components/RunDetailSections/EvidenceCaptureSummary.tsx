@@ -1,5 +1,5 @@
-import { openArtifact } from "../../artifact-access";
 import type { Evidence } from "../../api";
+import { ArtifactLink } from "../ArtifactLink/ArtifactLink";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 import { useTranslation } from "../../i18n";
 
@@ -45,17 +45,13 @@ export function EvidenceCaptureSummary({
               {item.reason && <small>{item.reason}</small>}
             </span>
             {item.url ? (
-              <a
-                href={artifactHref(item.url)}
+              <ArtifactLink
+                url={artifactHref(item.url)}
                 target="_blank"
                 rel="noreferrer"
-                onClick={(event) => {
-                  event.preventDefault();
-                  openArtifact(artifactHref(item.url ?? ""));
-                }}
               >
                 {t("wf.setup.continue")}
-              </a>
+              </ArtifactLink>
             ) : (
               <em>
                 {item.status === "ready"

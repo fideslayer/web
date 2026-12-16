@@ -1,4 +1,4 @@
-import { openArtifact } from "../../artifact-access";
+import { ArtifactLink } from "../ArtifactLink/ArtifactLink";
 import { useTranslation } from "../../i18n"; // screenshot-policy: nonvisual-query-rewire
 import type { ReportAnswerEntry } from "./reportAnswers";
 import { EvidenceGapCallout } from "./EvidenceGapCallout";
@@ -50,9 +50,9 @@ export function ReportAnswers({
                 </HelpTooltip>
                 {entry.evidence.map((reference) =>
                   reference.url ? (
-                    <a href={reference.url} key={reference.key}>
+                    <ArtifactLink url={reference.url} key={reference.key}>
                       {reference.label}
-                    </a>
+                    </ArtifactLink>
                   ) : (
                     <span key={reference.key}>{reference.label}</span>
                   ),
@@ -92,15 +92,9 @@ export function EvidenceBundleChecklist({
               </span>
               {item.reason ? <small>{item.reason}</small> : null}
               {item.url ? (
-                <a
-                  href={item.url}
-                  onClick={(event) => {
-                    event.preventDefault();
-                    openArtifact(item.url ?? "");
-                  }}
-                >
+                <ArtifactLink url={item.url}>
                   {t("ui.report.openArtifact")}
-                </a>
+                </ArtifactLink>
               ) : null}
             </li>
           ))}

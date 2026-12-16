@@ -1,4 +1,4 @@
-import { openArtifact } from "../../artifact-access";
+import { ArtifactLink } from "../ArtifactLink/ArtifactLink";
 import type { Evidence } from "../../api";
 import { useTranslation } from "../../i18n";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
@@ -56,17 +56,13 @@ export function RunTimeline({
             <span>{event.source.replaceAll("_", " ")}</span>
             {event.detail && <small>{event.detail}</small>}
             {event.artifact_url && (
-              <a
-                href={event.artifact_url}
+              <ArtifactLink
+                url={event.artifact_url}
                 target="_blank"
                 rel="noreferrer"
-                onClick={(event_) => {
-                  event_.preventDefault();
-                  openArtifact(event.artifact_url ?? "");
-                }}
               >
                 {t("ui.report.openArtifact")}
-              </a>
+              </ArtifactLink>
             )}
           </li>
         ))}

@@ -51,6 +51,31 @@ describe("artifact access", () => {
     expect(access.isRegistryArtifact(url)).toBe(false);
   });
 
+  it("refuses dot-segment paths and downloads non-inline types", async () => {
+    mockRegistry();
+    const access = await import("./artifact-access");
+
+    expect(access.isRegistryArtifact("/artifacts/../api/keys")).toBe(false);
+    expect(access.isRegistryArtifact("/artifacts/%2e%2e/api/keys")).toBe(false);
+
+    const types: string[] = [];
+    vi.spyOn(URL, "createObjectURL").mockImplementation((blob) => {
+      types.push((blob as Blob).type);
+      return "blob:x";
+    });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        async () =>
+          new Response("<script>x</script>", {
+            headers: { "Content-Type": "text/html" },
+          }),
+      ),
+    );
+    await access.fetchArtifactObjectUrl("/artifacts/run/page.html");
+    expect(types).toEqual(["application/octet-stream"]);
+  });
+
   it("rejects when the registry does not return the artifact", async () => {
     mockRegistry();
     vi.stubGlobal(
