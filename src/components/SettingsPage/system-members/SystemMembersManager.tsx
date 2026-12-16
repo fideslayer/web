@@ -11,8 +11,8 @@ import {
 import { useTranslation } from "../../../i18n";
 import { HelpLabel } from "../../HelpTooltip/HelpTooltip";
 import { SystemMembersReady } from "./SystemMembersReady";
-import { SystemMembersResourceState } from "../SystemMembersResourceState";
-import { systemMembersResourceState } from "../system-members-resource-state";
+import { SystemMembersResourceState } from "../resource-state/SystemMembersResourceState";
+import { systemMembersResourceState } from "../resource-state/system-members-resource-state";
 
 interface SystemMembersManagerProps {
   systemId: string;
