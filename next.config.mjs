@@ -22,8 +22,6 @@ const publicClientEnvironment = Object.fromEntries(
     process.env[name] ?? process.env[`NEXT_PUBLIC_${name}`],
   ]),
 );
-const apiOrigin =
-  process.env.API_ORIGIN ?? process.env.VITE_API_ORIGIN ?? "http://api:8787";
 const agentRuntimeOrigin =
   process.env.AGENT_RUNTIME_ORIGIN ??
   process.env.VITE_AGENT_RUNTIME_ORIGIN ??
@@ -58,10 +56,6 @@ const nextConfig = {
       {
         source: "/api/copilotkit/:path*",
         destination: `${agentRuntimeOrigin}/api/copilotkit/:path*`,
-      },
-      {
-        source: "/artifacts/:path*",
-        destination: `${apiOrigin}/artifacts/:path*`,
       },
       {
         source: "/v1/traces/:path*",

@@ -1,3 +1,4 @@
+import { openArtifact } from "../../artifact-access";
 import { useTranslation } from "../../i18n"; // screenshot-policy: nonvisual-query-rewire
 import type { ReportAnswerEntry } from "./reportAnswers";
 import { EvidenceGapCallout } from "./EvidenceGapCallout";
@@ -91,7 +92,15 @@ export function EvidenceBundleChecklist({
               </span>
               {item.reason ? <small>{item.reason}</small> : null}
               {item.url ? (
-                <a href={item.url}>{t("ui.report.openArtifact")}</a>
+                <a
+                  href={item.url}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    openArtifact(item.url ?? "");
+                  }}
+                >
+                  {t("ui.report.openArtifact")}
+                </a>
               ) : null}
             </li>
           ))}
