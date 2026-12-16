@@ -1,4 +1,4 @@
-import type { Run } from "./apiTypes";
+import type { Run } from "../apiTypes";
 
 export interface RunTimelineEvent {
   event_type: string;

@@ -1,4 +1,4 @@
-import type { Run } from "./api";
+import type { Run } from "../api";
 
 export const runStatusLabel: Record<Run["status"], string> = {
   ready: "Ready to run",
