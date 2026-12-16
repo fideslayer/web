@@ -30,12 +30,13 @@ const authServiceBaseUrl =
 
 let accessTokenProvider: AccessTokenProvider | null = null;
 
+// The browser calls auth-service directly. Empty means the page origin (local dev only).
 // Absolute origin: openapi-fetch cannot build relative requests outside the browser.
 const authServiceOrigin =
   authServiceBaseUrl ||
   (typeof window === "undefined" ? "http://localhost" : window.location.origin);
 const authServiceClient = createClient<paths>({
-  baseUrl: `${authServiceOrigin}/auth`,
+  baseUrl: authServiceOrigin,
   // Resolve fetch per call, so a replaced global fetch (tests, polyfills) is honored.
   fetch: (request) => globalThis.fetch(request),
 });

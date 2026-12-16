@@ -52,31 +52,19 @@ describe("Auth Service workspace client", () => {
     expect(authenticatedAppSource).toContain("returnTo={signInReturnTo}");
   });
 
-  it("uses the public workspace proxy instead of the Registry API proxy", async () => {
+  it("calls auth-service directly, with no Next proxy for registry or auth data", async () => {
     const source = await readFile(
       new URL("auth-service-client.ts", import.meta.url),
       "utf8",
     );
-
     const nextConfig = await readFile(
       new URL("../../next.config.mjs", import.meta.url),
       "utf8",
     );
-    const workspaceProxy = await readFile(
-      new URL("../server/auth-service-workspaces-proxy.ts", import.meta.url),
-      "utf8",
-    );
 
-    expect(source).toContain("baseUrl: `${authServiceOrigin}/auth`");
-    expect(source).not.toContain("baseUrl: `${authServiceOrigin}/api`");
-    expect(nextConfig).toContain('source: "/auth/v1/workspaces"');
-    expect(nextConfig).toContain(
-      'destination: "/api/internal/auth/workspaces"',
-    );
-    expect(workspaceProxy).toContain("AUTH_SERVICE_API_KEY");
-    expect(workspaceProxy).toContain('headers["x-auth-service-key"] = apiKey');
-    expect(workspaceProxy).toContain(
-      "authorization = request.headers.authorization",
-    );
+    expect(source).toContain("baseUrl: authServiceOrigin,");
+    expect(source).not.toContain("/auth`");
+    expect(nextConfig).not.toContain("/auth/v1/workspaces");
+    expect(nextConfig).not.toContain('source: "/api/:path*"');
   });
 });
