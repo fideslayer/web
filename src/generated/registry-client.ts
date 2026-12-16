@@ -3,7 +3,7 @@ import type { paths } from "./registry";
 import {
   getRegistryBaseUrl,
   registryOriginIsHosted,
-} from "../registry-base-url";
+} from "../registry/base-url";
 
 type AccessTokenProvider = () => Promise<string | null>;
 

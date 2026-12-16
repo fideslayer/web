@@ -16,7 +16,7 @@ describe("registry client", () => {
     vi.stubGlobal("fetch", fetchMock);
     vi.stubGlobal("location", { origin: "http://web.test" });
     const { registryClient } = await import("./registry-client");
-    const { setRegistryBaseUrl } = await import("../registry-base-url");
+    const { setRegistryBaseUrl } = await import("../registry/base-url");
 
     setRegistryBaseUrl("https://registry.customer.example");
     await registryClient.GET("/api/v1/systems");
@@ -37,7 +37,7 @@ describe("registry client", () => {
     vi.stubGlobal("fetch", fetchMock);
     vi.stubGlobal("location", { origin: "http://web.test" });
     const { registryClient } = await import("./registry-client");
-    const { setRegistryBaseUrl } = await import("../registry-base-url");
+    const { setRegistryBaseUrl } = await import("../registry/base-url");
 
     setRegistryBaseUrl("https://registry.customer.example");
     await registryClient.POST("/api/v1/systems", {
@@ -63,10 +63,9 @@ describe("registry client", () => {
     );
     vi.stubGlobal("fetch", fetchMock);
     vi.stubGlobal("location", { origin: "http://web.test" });
-    const { registryClient, setRegistryAccessTokenProvider } = await import(
-      "./registry-client"
-    );
-    const { setRegistryBaseUrl } = await import("../registry-base-url");
+    const { registryClient, setRegistryAccessTokenProvider } =
+      await import("./registry-client");
+    const { setRegistryBaseUrl } = await import("../registry/base-url");
 
     setRegistryBaseUrl("http://web.test");
     setRegistryAccessTokenProvider(async () => "auth0-token");
@@ -85,10 +84,9 @@ describe("registry client", () => {
     );
     vi.stubGlobal("fetch", fetchMock);
     vi.stubGlobal("location", { origin: "http://web.test" });
-    const { registryClient, setRegistryAccessTokenProvider } = await import(
-      "./registry-client"
-    );
-    const { setRegistryBaseUrl } = await import("../registry-base-url");
+    const { registryClient, setRegistryAccessTokenProvider } =
+      await import("./registry-client");
+    const { setRegistryBaseUrl } = await import("../registry/base-url");
 
     setRegistryBaseUrl("https://registry.customer.example");
     setRegistryAccessTokenProvider(async () => "auth0-token");

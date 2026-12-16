@@ -1,4 +1,7 @@
-import { getRegistryBaseUrl, registryOriginIsHosted } from "./registry-base-url";
+import {
+  getRegistryBaseUrl,
+  registryOriginIsHosted,
+} from "./registry/base-url";
 
 type AccessTokenProvider = () => Promise<string | null>;
 
