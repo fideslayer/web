@@ -1,5 +1,5 @@
 import { expect, onTestFinished, test, vi } from "vitest";
-import { createBrowserRun } from "./browser-run-receipt";
+import { createBrowserRun } from "../browser-run-receipt";
 
 test.each(
   ["user-facing-agent-chat", "agent-assistant-chat"].flatMap((surface) =>
