@@ -3,7 +3,7 @@ import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "vitest";
 
-const root = new URL("..", import.meta.url).pathname;
+const root = new URL("../..", import.meta.url).pathname;
 const read = (path) => readFileSync(join(root, "src", path), "utf8");
 const assertTopFile = (path) =>
   assert.doesNotThrow(() => statSync(join(root, path)), `${path} should exist`);
