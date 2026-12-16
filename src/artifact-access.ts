@@ -6,22 +6,12 @@ import { getRegistryAccess } from "./registry-access";
 const ARTIFACT_PREFIX = "/artifacts/";
 
 // Only recorded artifact paths reach the registry. Other URLs, such as external traces, pass through.
-// Dot segments are refused so a crafted path cannot reach other registry routes with the token.
+// The path is parsed the way fetch parses it, so backslashes, tabs and encoded dots cannot escape /artifacts/.
 export function isRegistryArtifact(url: string): boolean {
   if (!url.startsWith(ARTIFACT_PREFIX)) return false;
-  const path = url.split(/[?#]/)[0] ?? "";
-  return !path.split("/").some((segment) => {
-    const decoded = safeDecode(segment);
-    return decoded === "." || decoded === "..";
-  });
-}
-
-function safeDecode(segment: string): string {
-  try {
-    return decodeURIComponent(segment);
-  } catch {
-    return segment;
-  }
+  return new URL(url, "https://registry.invalid").pathname.startsWith(
+    ARTIFACT_PREFIX,
+  );
 }
 
 // Only media that browsers render inline keeps its type. Anything else (HTML, SVG) would run

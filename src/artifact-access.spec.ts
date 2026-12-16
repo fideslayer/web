@@ -57,6 +57,9 @@ describe("artifact access", () => {
 
     expect(access.isRegistryArtifact("/artifacts/../api/keys")).toBe(false);
     expect(access.isRegistryArtifact("/artifacts/%2e%2e/api/keys")).toBe(false);
+    expect(access.isRegistryArtifact("/artifacts/..\\api/keys")).toBe(false);
+    expect(access.isRegistryArtifact("/artifacts/.\t./api/keys")).toBe(false);
+    expect(access.isRegistryArtifact("/artifacts/run/a.png")).toBe(true);
 
     const types: string[] = [];
     vi.spyOn(URL, "createObjectURL").mockImplementation((blob) => {
