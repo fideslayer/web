@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { LOCAL_STORAGE_KEYS } from "../../localStorageKeys";
-import { useTranslation } from "../../i18n";
-import { HelpLabel } from "../HelpTooltip/HelpTooltip";
+import { LOCAL_STORAGE_KEYS } from "../../../localStorageKeys";
+import { useTranslation } from "../../../i18n";
+import { HelpLabel } from "../../HelpTooltip/HelpTooltip";
 
 function readDevModePreference(fallback = false) {
   if (typeof window === "undefined") return fallback;
