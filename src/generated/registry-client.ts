@@ -1,26 +1,27 @@
 import createClient from "openapi-fetch";
 import type { paths } from "./registry";
-import { getRegistryBaseUrl } from "../registry-base-url";
+import {
+  getRegistryAccess,
+  setRegistryUserTokenProvider,
+} from "../registry-access";
 
 type AccessTokenProvider = () => Promise<string | null>;
-
-let accessTokenProvider: AccessTokenProvider | null = null;
 
 // Absolute origin: openapi-fetch cannot build relative requests outside the browser.
 export const registryClient = createClient<paths>({
   baseUrl: globalThis.location?.origin ?? "http://localhost",
 });
 
-// The base is per active workspace, so it is applied per request, not fixed at creation.
+// Each request goes to the active workspace registry with its scoped token.
 registryClient.use({
   async onRequest({ request }) {
-    const base = getRegistryBaseUrl();
+    const { baseUrl, token } = await getRegistryAccess();
     const url = new URL(request.url);
-    const target = base
-      ? new Request(`${base}${url.pathname}${url.search}`, request)
-      : request;
-    const token = await accessTokenProvider?.();
-    if (token) target.headers.set("Authorization", `Bearer ${token}`);
+    const target = new Request(
+      `${baseUrl}${url.pathname}${url.search}`,
+      request,
+    );
+    target.headers.set("Authorization", `Bearer ${token}`);
     return target;
   },
 });
@@ -28,5 +29,5 @@ registryClient.use({
 export function setRegistryAccessTokenProvider(
   provider: AccessTokenProvider | null,
 ) {
-  accessTokenProvider = provider;
+  setRegistryUserTokenProvider(provider);
 }

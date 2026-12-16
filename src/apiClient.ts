@@ -1,31 +1,30 @@
-import { getRegistryBaseUrl } from "./registry-base-url";
+import {
+  getRegistryAccess,
+  setRegistryUserTokenProvider,
+} from "./registry-access";
 
 type AccessTokenProvider = () => Promise<string | null>;
 
 const apiPathPrefix = "/api/v1";
 
-let accessTokenProvider: AccessTokenProvider | null = null;
-
+// The user's sign-in token. It only mints registry tokens; registry calls never send it.
 export function setAccessTokenProvider(provider: AccessTokenProvider | null) {
-  accessTokenProvider = provider;
+  setRegistryUserTokenProvider(provider);
 }
 
 export async function requestApi<T>(
   path: string,
   init?: RequestInit,
 ): Promise<T> {
-  const token = await accessTokenProvider?.();
-  const response = await fetch(
-    `${getRegistryBaseUrl()}${apiPathPrefix}${path}`,
-    {
-      ...init,
-      headers: {
-        "content-type": "application/json",
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        ...init?.headers,
-      },
+  const { baseUrl, token } = await getRegistryAccess();
+  const response = await fetch(`${baseUrl}${apiPathPrefix}${path}`, {
+    ...init,
+    headers: {
+      "content-type": "application/json",
+      Authorization: `Bearer ${token}`,
+      ...init?.headers,
     },
-  );
+  });
   if (!response.ok) {
     throw new Error(
       parseApiErrorMessage(await response.text(), response.status),

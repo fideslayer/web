@@ -1,10 +1,35 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { setAccessTokenProvider } from "./apiClient";
+import { beforeEach } from "vitest";
+import {
+  getRegistryAccess,
+  setActiveRegistryWorkspace,
+} from "./registry-access";
+
+// Warm the scoped-token cache so each test counts only its registry calls.
+beforeEach(async () => {
+  setAccessTokenProvider(async () => "user-token");
+  setActiveRegistryWorkspace("ws-test");
+  vi.stubGlobal(
+    "fetch",
+    vi.fn<typeof fetch>().mockResolvedValue(
+      Response.json({
+        access_token: "scoped-token",
+        audience: "http://registry.test",
+        expires_in: 600,
+        workspace_id: "ws-test",
+      }),
+    ),
+  );
+  await getRegistryAccess();
+  vi.unstubAllGlobals();
+});
 import { workflowApi } from "./apiWorkflows";
 
 describe("System Report CRUD API", () => {
   afterEach(() => {
     setAccessTokenProvider(null);
+    setActiveRegistryWorkspace(null);
     vi.unstubAllGlobals();
   });
 
@@ -31,7 +56,7 @@ describe("System Report CRUD API", () => {
     });
 
     expect(fetchMock).toHaveBeenCalledWith(
-      "/api/v1/reports",
+      "http://registry.test/api/v1/reports",
       expect.objectContaining({
         method: "POST",
         body: JSON.stringify({
@@ -64,7 +89,7 @@ describe("System Report CRUD API", () => {
     await expect(workflowApi.getReport("report-1")).resolves.toEqual(report);
     expect(fetchMock).toHaveBeenNthCalledWith(
       1,
-      "/api/v1/reports/report-1",
+      "http://registry.test/api/v1/reports/report-1",
       expect.not.objectContaining({ method: "POST" }),
     );
 
@@ -75,7 +100,7 @@ describe("System Report CRUD API", () => {
     });
     expect(fetchMock).toHaveBeenNthCalledWith(
       2,
-      "/api/v1/reports/report-1",
+      "http://registry.test/api/v1/reports/report-1",
       expect.objectContaining({ method: "PUT" }),
     );
   });
@@ -99,7 +124,7 @@ describe("System Report CRUD API", () => {
     await workflowApi.deleteReport("report-1");
 
     expect(fetchMock).toHaveBeenCalledWith(
-      "/api/v1/reports/report-1",
+      "http://registry.test/api/v1/reports/report-1",
       expect.objectContaining({ method: "DELETE" }),
     );
   });
