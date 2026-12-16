@@ -56,7 +56,7 @@
 
 /* Figma Header Type=App: brand | workspace, then copy prompt, +, assistant, account. */
 .app-header {
-  flex: 1 1 auto;
+  flex: 0 0 auto;
   min-width: 0;
   display: flex;
   align-items: center;
@@ -95,4 +95,10 @@ main:has(.app-header) {
   .app-header-divider {
     display: none;
   }
+}
+
+/* Only the app shell's top bar is a row: there the header fills the width. Gate pages stack the
+   header in a column, where growing would push the verdict down the page. */
+.top-navbar > .app-header {
+  flex: 1 1 auto;
 }
