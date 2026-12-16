@@ -1,7 +1,7 @@
 import { HttpAgent } from "@ag-ui/client";
 import { beforeEach, vi } from "vitest";
-import { subscribeBrowserObservability } from "./browser-observability";
-import type { BrowserEmitter } from "./browser-telemetry";
+import { subscribeBrowserObservability } from "../browser-observability";
+import type { BrowserEmitter } from "../browser-telemetry";
 
 export const threadId = "10000000-0000-4000-8000-000000000001";
 export const emit = vi.fn<BrowserEmitter>();

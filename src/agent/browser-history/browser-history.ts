@@ -1,4 +1,8 @@
-import { bestEffort, opaqueId, type BrowserEmitter } from "./browser-telemetry";
+import {
+  bestEffort,
+  opaqueId,
+  type BrowserEmitter,
+} from "../browser-telemetry";
 
 const key = "fideslayer.agent.observed-count.v1";
 

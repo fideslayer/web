@@ -1,7 +1,7 @@
 import { HttpAgent } from "@ag-ui/client";
 import { expect, test, vi } from "vitest";
-import { subscribeBrowserObservability } from "./browser-observability";
-import type { BrowserEmitter } from "./browser-telemetry";
+import { subscribeBrowserObservability } from "../browser-observability";
+import type { BrowserEmitter } from "../browser-telemetry";
 
 test("a live SDK thread change reports replacement without requiring a snapshot", async () => {
   sessionStorage.clear();

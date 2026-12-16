@@ -1,6 +1,6 @@
 import { HttpAgent } from "@ag-ui/client";
 import { expect, test, vi } from "vitest";
-import { subscribeBrowserObservability } from "./browser-observability";
+import { subscribeBrowserObservability } from "../browser-observability";
 import {
   threadId,
   emit,
