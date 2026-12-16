@@ -95,6 +95,10 @@ const ENGLISH_TRANSLATIONS = {
   "app.settings.language.description":
     "Choose the interface language used across this browser.",
   "app.settings.language.title": "Language",
+  "app.settings.language.english": "English",
+  "app.settings.language.hebrew": "Hebrew",
+  "app.settings.language.hindi": "Hindi",
+  "app.settings.language.spanish": "Spanish",
   "app.settings.language.groupAria": "Choose interface language",
   "app.settings.language.switcherAria": "Interface language",
   "app.settings.user.description":

@@ -78,6 +78,10 @@ export const TRANSLATIONS_LOCALES_ES = {
   "app.settings.language.description":
     "Elige el idioma de la interfaz usado en este navegador.",
   "app.settings.language.title": "Idioma",
+  "app.settings.language.english": "Inglés",
+  "app.settings.language.hebrew": "Hebreo",
+  "app.settings.language.hindi": "Hindi",
+  "app.settings.language.spanish": "Español",
   "app.settings.language.groupAria": "Elegir idioma de la interfaz",
   "app.settings.language.switcherAria": "Idioma de la interfaz",
   "app.settings.user.description":
