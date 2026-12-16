@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { setAccessTokenProvider } from "./apiClient";
+import { setAccessTokenProvider } from "../apiClient";
 import { workflowApi } from "./apiWorkflows";
 
 describe("workflow version API", () => {
