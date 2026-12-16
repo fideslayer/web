@@ -7,6 +7,7 @@ import {
   McpAuthorizationPage,
   type WorkspaceStatus,
 } from "../components/McpAuthorizationPage/McpAuthorizationPage";
+import { McpRequestExpired } from "../components/McpAuthorizationPage/McpAuthorizationStates";
 import { sendDecision } from "./mcp-authorization-request";
 
 vi.mock("./mcp-authorization-request", async (importOriginal) => ({
@@ -58,6 +59,21 @@ test("shows the invalid request page without an approval token", () => {
 
   expect(button(".mcp-authorization-allow")).toBeNull();
   expect(container.querySelector("h1")).not.toBeNull();
+});
+
+test("shows the request expired page with a way back to FidesLayer", () => {
+  act(() => {
+    root.render(
+      <I18nProvider>
+        <McpRequestExpired />
+      </I18nProvider>,
+    );
+  });
+
+  expect(container.querySelector("h1")?.textContent).toBe(
+    "This request expired",
+  );
+  expect(container.querySelector("a")?.getAttribute("href")).toBe("/");
 });
 
 test("shows the no-workspace page instead of the approval", () => {

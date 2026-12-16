@@ -54,4 +54,9 @@ export const he: McpAuthorizationCopy = {
   invalidTitle: "לא ניתן לאשר בקשה זו",
   invalidDescription:
     "האפליקציה שלחה בקשה ש-FidesLayer אינו מקבל, ולכן לא שותף דבר. התחברו מחדש מתוך האפליקציה.",
+  expiredStatus: "הקישור פג תוקף",
+  expiredTitle: "בקשה זו פגה",
+  expiredDescription:
+    "לא שותף דבר. התחילו מחדש מתוך האפליקציה: ב-Claude Code, הריצו /mcp.",
+  expiredAction: "פתיחת FidesLayer",
 };
