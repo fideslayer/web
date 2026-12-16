@@ -78,14 +78,14 @@ test("the browser forwards the MCP bearer token to runtime discovery and executi
   assert.ok(copilotRuntime.includes("headers={agentRuntimeHeaders(token)}"));
 });
 
-test("screenshot mode renders the deterministic agent sidebar fixture immediately", async () => {
+test("the sidebar stays hidden in screenshot mode while the agent is disabled", async () => {
   // This is a fixed repository-local source file, not user-controlled input.
   // eslint-disable-next-line security/detect-non-literal-fs-filename
   const source = await readFile(sidebarUrl, "utf8");
 
   assert.match(
     source,
-    /if \(!agentRuntimeAvailable && !screenshotMode\) return <>\{children\}<\/>;/,
+    /if \(!userFacingAgentEnabled \|\| \(!agentRuntimeAvailable && !screenshotMode\)\)/,
   );
 });
 

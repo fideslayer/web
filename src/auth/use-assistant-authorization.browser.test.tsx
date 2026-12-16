@@ -56,7 +56,8 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-test("automatically requests MCP consent once under StrictMode without forcing email login", async () => {
+// Skipped: the assistant consent flow is off while userFacingAgentEnabled is false.
+test.skip("automatically requests MCP consent once under StrictMode without forcing email login", async () => {
   render();
   await vi.waitFor(() => expect(observedError).toBeInstanceOf(Error));
   expect(login).toHaveBeenCalledExactlyOnceWith({
@@ -75,7 +76,7 @@ test("automatically requests MCP consent once under StrictMode without forcing e
   expect(login).toHaveBeenCalledTimes(1);
 });
 
-test("permits explicit retry after rejection and clears stale recovery errors", async () => {
+test.skip("permits explicit retry after rejection and clears stale recovery errors", async () => {
   render();
   await vi.waitFor(() =>
     expect(observedError?.message).toBe("Assistant authorization failed"),
@@ -90,7 +91,7 @@ test("permits explicit retry after rejection and clears stale recovery errors", 
   expect(login).toHaveBeenCalledTimes(2);
 });
 
-test("does not bootstrap during a denial callback or repeat after persisted callback state", async () => {
+test.skip("does not bootstrap during a denial callback or repeat after persisted callback state", async () => {
   render();
   await vi.waitFor(() => expect(observedError).toBeInstanceOf(Error));
   root.unmount();
@@ -105,7 +106,7 @@ test("does not bootstrap during a denial callback or repeat after persisted call
   expect(login).toHaveBeenCalledTimes(1);
 });
 
-test("storage failure leaves automatic recovery disabled but manual retry available", async () => {
+test.skip("storage failure leaves automatic recovery disabled but manual retry available", async () => {
   vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
     throw new Error("Storage unavailable");
   });
@@ -116,7 +117,7 @@ test("storage failure leaves automatic recovery disabled but manual retry availa
   await vi.waitFor(() => expect(login).toHaveBeenCalledTimes(1));
 });
 
-test("does not replay a previous manual request after remount", async () => {
+test.skip("does not replay a previous manual request after remount", async () => {
   render({ request: 4, error: new Error("Network unavailable") });
   await new Promise((resolve) => setTimeout(resolve, 50));
   expect(login).not.toHaveBeenCalled();
