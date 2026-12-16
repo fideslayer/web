@@ -2,7 +2,7 @@ import { MemoryRouter } from "react-router-dom";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { WorkspaceContextProvider } from "../../auth/workspace-context";
 import { EnvironmentSettings } from "./EnvironmentSettings";
-import { EnvironmentSettingsResourceState } from "./EnvironmentSettingsResourceState";
+import { EnvironmentSettingsResourceState } from "./resource-state/EnvironmentSettingsResourceState";
 import { SettingsPage } from "./SettingsPage";
 import { SystemMembersManager } from "./system-members/SystemMembersManager";
 
