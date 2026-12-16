@@ -40,12 +40,9 @@ function renderEditor(empty = false) {
           loading={false}
           selectedId="staging"
           systemId="system-one"
-          systemName="Storefront"
-          systems={[]}
           onCreateEnvironment={onCreateEnvironment}
           onRemove={onRemove}
           onSelect={vi.fn()}
-          onSystemRename={vi.fn()}
           onUpdate={onUpdate}
         />
       </I18nProvider>
@@ -79,8 +76,5 @@ test("can create the first environment within the route system", async () => {
   await page
     .getByRole("button", { name: "Add environment", exact: true })
     .click();
-  expect(actions.onCreateEnvironment).toHaveBeenCalledWith(
-    "system-one",
-    "Storefront",
-  );
+  expect(actions.onCreateEnvironment).toHaveBeenCalledWith("system-one");
 });

@@ -7,12 +7,12 @@ export type {
   RunProgressItem,
   Validation,
 } from "./apiTypes";
-export type { TokenAttributeProfile } from "./apiSystems";
+export type { TokenAttributeProfile } from "./api-modules/systems";
 export { setAccessTokenProvider } from "./apiClient";
 
-import { runApi } from "./apiRuns";
-import { systemApi } from "./apiSystems";
-import { workflowApi } from "./apiWorkflows";
+import { runApi } from "./api-modules/apiRuns";
+import { systemApi } from "./api-modules/systems";
+import { workflowApi } from "./api-modules/apiWorkflows";
 import { workspaceApi } from "./apiWorkspace";
 
 export const api = {

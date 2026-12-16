@@ -12,8 +12,8 @@ export function EnvironmentSummary({
 }) {
   const { t } = useTranslation();
   const systemCount = new Set(
-    environments.map(
-      (environment) => environment.systemName?.trim() || "Primary website",
+    environments.flatMap((environment) =>
+      environment.systemId ? [environment.systemId] : [],
     ),
   ).size;
   return (
@@ -38,7 +38,9 @@ export function EnvironmentSummary({
       />
       <SummaryItem
         label={t("ui.env.selectedPreview")}
-        value={selected?.systemName?.trim() || t("ui.env.none")}
+        value={
+          selected?.systemId ? t("ui.env.systemList") : t("ui.env.sharedList")
+        }
         note={
           selected?.name.trim()
             ? `${selected.name.trim()} ${t("ui.env.environment")}`

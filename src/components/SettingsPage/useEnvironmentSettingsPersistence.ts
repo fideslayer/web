@@ -10,6 +10,7 @@ export function useEnvironmentSettingsPersistence(
   setState: (state: EnvironmentSettingsState) => void,
   setSaved: (saved: boolean) => void,
   setError: (error: string | null) => void,
+  systemId?: string,
 ) {
   const mutation = useWriteEnvironmentPromptsMutation();
   const [saving, setSaving] = useState(false);
@@ -17,11 +18,14 @@ export function useEnvironmentSettingsPersistence(
     setError(null);
     setSaving(true);
     try {
-      const savedEnvironments = await mutation.mutateAsync(environments);
+      const { environments: savedEnvironments, notices } =
+        await mutation.mutateAsync(environments);
       setState({
         selectedEnvironment: savedEnvironments[0]?.id ?? "",
         environments: savedEnvironments,
       });
+      // A non-owner save keeps the System lists and reports the shared list as not saved.
+      setError(notices.length ? notices.join(" ") : null);
       setSaved(true);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : String(cause));
@@ -37,5 +41,14 @@ export function useEnvironmentSettingsPersistence(
       );
     await persist(state.environments);
   };
-  return { reset: () => persist(defaultEnvironmentPrompts), save, saving };
+  // Reset replaces only the list being edited; the other list stays as saved.
+  const reset = () => {
+    const others = state.environments.filter(
+      (environment) => environment.systemId !== systemId,
+    );
+    return persist(
+      systemId ? others : [...others, ...defaultEnvironmentPrompts],
+    );
+  };
+  return { reset, save, saving };
 }

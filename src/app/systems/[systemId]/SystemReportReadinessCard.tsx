@@ -7,7 +7,7 @@ import {
   systemReportPath,
   workspaceSystemReportPath,
 } from "../../system-report-navigation";
-import { workspaceIdSystemPath } from "../../workspace-id-system-path";
+import { workspaceIdSystemPath } from "../../workspace-routing/workspace-id-system-path";
 import { latestSystemReport } from "./systemLatestReport";
 
 type SystemReportReadinessCardProperties = {

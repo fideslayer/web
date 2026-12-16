@@ -1,5 +1,6 @@
 import { UserFacingAgent } from "../../components/UserFacingAgent/UserFacingAgent";
 import { AgentRuntimeUnavailable } from "../../components/UserFacingAgent/AgentRuntimeUnavailable/AgentRuntimeUnavailable";
+import { userFacingAgentEnabled } from "../../agent/agentRuntime";
 import { screenshotMode } from "../../env";
 import {
   selectAgentRuntimeAvailable,
@@ -16,6 +17,7 @@ export function DynamicDashboardPage() {
   const available = useAppSelector(selectAgentRuntimeAvailable);
   const status = useAppSelector(selectAgentStatus);
   if (screenshotMode) return <DashboardScreenshotFixture />;
+  if (!userFacingAgentEnabled) return <DynamicDashboardGrid />;
   if (available)
     return (
       <AgentDashboardGrid>

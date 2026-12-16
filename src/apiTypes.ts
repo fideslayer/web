@@ -8,26 +8,26 @@ import type {
   RunTimelineEvent,
   TraceReviewStatus,
 } from "./evidenceTypes";
-type RegistryDeploymentEnvironment =
-  registryComponents["schemas"]["DeploymentEnvironment"];
 type RegistryEnvironmentSettings =
   registryComponents["schemas"]["EnvironmentSettings"];
 
 /**
- * UI settings are indexed by Environment key; the API adapter preserves the
- * owning System identifier from Registry's canonical Environment reference.
+ * One deployment Environment. `system_id` null marks an entry in the shared
+ * default list; a System's own entries carry that System's id.
  */
-export type FlowEnvironment = Omit<
-  RegistryDeploymentEnvironment,
-  "reference" | "system_name"
-> & {
-  system_id?: string | null;
+export interface FlowEnvironment {
+  key: string;
+  prompt: string;
+  system_id: string | null;
+}
+export interface EnvironmentSettings {
+  environments: FlowEnvironment[];
+  notices?: string[];
+}
+/** A save answers with the saved list and plain-language notices for parts it did not save. */
+export type EnvironmentSettingsResponse = RegistryEnvironmentSettings & {
+  notices?: string[];
 };
-export type EnvironmentSettings = {
-  environments: Record<string, FlowEnvironment>;
-};
-export type EnvironmentSettingsResponse =
-  RegistryEnvironmentSettings | EnvironmentSettings;
 type RegistryEvidenceRequirementRow =
   registryComponents["schemas"]["EvidenceRequirementRow"];
 type RegistryReport = registryComponents["schemas"]["Report"];
@@ -127,6 +127,50 @@ export type ArtifactReference = Omit<
   url: string | null;
 };
 
+// Run Suite contract from registry develop (openapi.json). Hand-written until the web client
+// regenerates: the committed registry.ts still has the removed validation schemas, which
+// regeneration would break (see the PR body).
+export type RunStepResult = {
+  key: string;
+  status: "passed" | "failed" | "skipped";
+  duration_ms?: number | null;
+  evidence?: string[];
+  note?: string | null;
+};
+export type FlowReport = {
+  flow_id: string;
+  flow_name: string;
+  run_id: string;
+  verdict: "passed" | "failed";
+  steps_passed: number;
+  steps_total: number;
+  steps: RunStepResult[];
+  failed_step_key?: string | null;
+  time_to_failure_ms?: number | null;
+  agent_text?: string | null;
+};
+export type RunSuiteSynthesis = {
+  summary: string;
+  run_report_count: number;
+  flow_count: number;
+  conclusions: string[];
+  blockers: string[];
+  gaps: string[];
+  open_questions: string[];
+  flows?: FlowReport[];
+  failed_flow_ids?: string[];
+};
+export type RunSuite = {
+  id: string;
+  flow_ids: string[];
+  run_ids: string[];
+  status: "pending" | "running" | "blocked" | "failed" | "ready";
+  change_context: Record<string, unknown>;
+  environment: { key: string; system_id: string | null };
+  synthesis?: RunSuiteSynthesis | null;
+  created_at: string;
+  updated_at: string;
+};
 export type RegistryRun = registryComponents["schemas"]["Run"];
 
 type NormalizedRunFields = {
@@ -144,6 +188,8 @@ type NormalizedRunFields = {
   review_decision: "pass" | "block" | "exception" | null;
   review_note: string | null;
   reviewed_at: string | null;
+  /** Steps the local agent reported; set once. Absent on Runs recorded before steps existed. */
+  steps?: RunStepResult[] | null;
 };
 
 /**

@@ -3,26 +3,34 @@ import { useTranslation } from "../../i18n";
 import { EnvironmentRow } from "./EnvironmentRow";
 import type { EnvironmentEditorProps } from "./environmentSettingsEditor";
 
+type ManagementEditorProps = Omit<
+  EnvironmentEditorProps,
+  "systems" | "onSystemRename"
+>;
+
 export function EnvironmentManagementEditor({
   environments,
   error,
   loading,
   selectedId,
   systemId,
-  systemName,
   onCreateEnvironment,
   onRemove,
   onSelect,
   onUpdate,
-}: EnvironmentEditorProps) {
+}: ManagementEditorProps) {
   const { t } = useTranslation();
   return (
     <section className="settings-card environment-settings">
-      {systemId && systemName ? (
-        <Button onClick={() => onCreateEnvironment(systemId, systemName)}>
-          {t("wf.settings.addEnvironment")}
-        </Button>
+      <p className="eyebrow">
+        {systemId ? t("ui.env.systemList") : t("ui.env.sharedList")}
+      </p>
+      {systemId && environments.length === 0 ? (
+        <p className="muted">{t("ui.env.usingShared")}</p>
       ) : null}
+      <Button onClick={() => onCreateEnvironment(systemId)}>
+        {t("wf.settings.addEnvironment")}
+      </Button>
       {loading ? <p className="muted">{t("ui.env.loading")}</p> : null}
       {error ? (
         <p className="settings-error" role="alert">

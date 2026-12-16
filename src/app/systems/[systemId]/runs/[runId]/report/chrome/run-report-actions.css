@@ -1,0 +1,26 @@
+/* Footer action bar of the run report. */
+.run-report-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fl-layout-space-3);
+  margin-top: auto;
+}
+
+.run-report-action {
+  padding: var(--fl-layout-space-3) var(--fl-layout-space-6);
+  background: var(--fl-color-ink);
+  color: var(--fl-color-paper);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.0488rem;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.run-report-action-go {
+  background: var(--fl-color-go);
+}
+
+.run-report-action-no-go {
+  background: var(--fl-color-nogo);
+}

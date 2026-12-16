@@ -8,7 +8,7 @@ const source = (path) => readFileSync(join(root, "src", path), "utf8");
 const file = (path) => statSync(join(root, "src", path));
 
 test("System Reports have typed CRUD client methods scoped by owning System, and selected ids in validation starts", () => {
-  const api = source("apiWorkflows.ts");
+  const api = source("api-modules/apiWorkflows.ts");
   const types = source("apiTypes.ts");
 
   assert.match(

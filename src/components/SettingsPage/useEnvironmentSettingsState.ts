@@ -14,6 +14,8 @@ export interface EnvironmentSettingsProps {
   initialEnvironments?: EnvironmentPromptDraft[];
   initialError?: string | null;
   loadOnMount?: boolean;
+  /** Undefined edits the shared list; a System id edits that System's own list. */
+  systemId?: string;
 }
 
 export function useEnvironmentSettingsState({
@@ -21,6 +23,7 @@ export function useEnvironmentSettingsState({
   initialEnvironments,
   initialError = null,
   loadOnMount = true,
+  systemId,
 }: EnvironmentSettingsProps = {}) {
   const systemsQuery = useSystemsQuery();
   const renameSystem = useRenameSystemMutation();
@@ -34,6 +37,7 @@ export function useEnvironmentSettingsState({
     initialCreateModalOpen,
   );
   const [createDraft, setCreateDraft] = useState(emptyEnvironmentDraft);
+  const [createSystemId, setCreateSystemId] = useState<string | undefined>();
   const [createError, setCreateError] = useState<string | null>(null);
   const actions = useEnvironmentSettingsDraftActions({
     setError,
@@ -69,18 +73,18 @@ export function useEnvironmentSettingsState({
     setState,
     setSaved,
     setError,
+    systemId,
   );
   const createEnvironment = () => {
-    const { name, prompt, systemId, systemName } = createDraft;
-    if (![systemId, systemName, name, prompt].every((value) => value.trim())) {
+    const { name, prompt } = createDraft;
+    if (![name, prompt].every((value) => value.trim())) {
       return setCreateError(
-        "Environment name and target prompt are required before adding an environment.",
+        "Environment key and prompt are required before adding an environment.",
       );
     }
     if (
       actions.addEnvironment(
-        systemId.trim(),
-        systemName.trim(),
+        createSystemId,
         name.trim(),
         prompt.trim(),
         setCreateError,
@@ -114,8 +118,9 @@ export function useEnvironmentSettingsState({
     renameSystem: (systemId: string, name: string) => {
       if (name.trim()) renameSystem.mutate({ systemId, name: name.trim() });
     },
-    openCreateModal: (systemId: string, systemName: string) => {
-      setCreateDraft({ ...emptyEnvironmentDraft, systemId, systemName });
+    openCreateModal: (targetSystemId?: string) => {
+      setCreateSystemId(targetSystemId);
+      setCreateDraft(emptyEnvironmentDraft);
       setCreateError(null);
       setCreateModalOpen(true);
     },

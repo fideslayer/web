@@ -74,7 +74,6 @@ export function SystemSettingsPage() {
           newSystemFlowPath(workspaceName, workspaceId, systemId) ?? undefined
         }
         systemId={systemId}
-        systemName={system.name}
       />
       <SystemDeleteSettingsCard system={system} workspaceName={workspaceName} />
     </section>

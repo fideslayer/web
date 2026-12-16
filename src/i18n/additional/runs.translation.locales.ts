@@ -1,7 +1,7 @@
 import { RUN_DELETE_CONFIRMATION_TRANSLATIONS_LOCALES } from "./run-delete-confirmation.translation.locales";
 import { SYSTEM_RUNS_RESOURCE_STATE_TRANSLATIONS_LOCALES } from "./system-runs-resource-state.translation.locales";
-import { SYSTEM_RUN_HISTORY_RESOURCE_STATE_TRANSLATIONS_LOCALES } from "./system-run-history-resource-state.translation.locales";
-import { RUN_HISTORY_TRANSLATIONS_LOCALES } from "./run-history.translation.locales";
+import { SYSTEM_RUN_HISTORY_RESOURCE_STATE_TRANSLATIONS_LOCALES } from "./run-history/system-run-history-resource-state.translation.locales";
+import { RUN_HISTORY_TRANSLATIONS_LOCALES } from "./run-history/run-history.translation.locales";
 
 export const RUNS_TRANSLATIONS_LOCALES = {
   hi: {

@@ -20,7 +20,7 @@ export function DynamicDashboardGrid({
   children,
   blocks = [],
 }: {
-  children: ReactNode;
+  children?: ReactNode;
   blocks?: readonly DashboardBlock[];
 }) {
   const { t, locale } = useTranslation();

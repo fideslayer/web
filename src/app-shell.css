@@ -1,13 +1,13 @@
-@import "./app-shell.part-1.css";
-@import "./app-shell.part-2.css";
-@import "./app-shell.part-3.css";
-@import "./app-shell.part-4.css";
-@import "./app-shell.part-5.css";
-@import "./app-shell-auth-inbox.css";
-@import "./app-shell-agent-runtime.css";
-@import "./app-shell-responsive-header.css";
-@import "./app-shell-navigation-tabs.css";
-@import "./app-frame-shell.css";
+@import "./app-shell/app-shell.part-1.css";
+@import "./app-shell/app-shell.part-2.css";
+@import "./app-shell/app-shell.part-3.css";
+@import "./app-shell/app-shell.part-4.css";
+@import "./app-shell/app-shell.part-5.css";
+@import "./app-chrome/app-shell-auth-inbox.css";
+@import "./app-chrome/app-shell-agent-runtime.css";
+@import "./app-chrome/app-shell-responsive-header.css";
+@import "./app-chrome/app-shell-navigation-tabs.css";
+@import "./app-chrome/app-frame-shell.css";
 
 /* Keep the persistent agent inside the viewport grid row. */
 .layout {

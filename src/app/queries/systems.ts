@@ -6,7 +6,6 @@ import {
   environmentSettingsToDrafts,
   normalizeEnvironmentPrompts,
 } from "../../components/RunSetupPage/environmentPreferences";
-import { environmentMap } from "../../components/RunSetupPage/runEnvironment";
 import type { EnvironmentPromptDraft } from "../../components/RunSetupPage/runEnvironment";
 import { useSystemsQuery as usePersistedSystemsQuery } from "./workspaceData";
 
@@ -33,7 +32,8 @@ export function useEnvironmentPromptsQuery() {
 export function useSystemsQuery() {
   const systemsQuery = usePersistedSystemsQuery();
   const environmentsQuery = useEnvironmentPromptsQuery();
-  const systems = systemsQuery.data ?? [];
+  // Stable while loading: callers list it as an effect dependency.
+  const systems = useMemo(() => systemsQuery.data ?? [], [systemsQuery.data]);
   // Keep the draft input stable: the settings editor synchronizes it in an effect.
   const environments = useMemo(() => {
     const namesById = new Map(
@@ -61,16 +61,19 @@ export function useWriteEnvironmentPromptsMutation() {
     mutationFn: async (environments: EnvironmentPromptDraft[]) => {
       if (!selectedWorkspaceId) throw new Error("No workspace is selected.");
       const normalized = normalizeEnvironmentPrompts(environments);
-      return environmentSettingsToDrafts(
-        await api.updateEnvironmentSettings(selectedWorkspaceId, {
-          environments: environmentMap({
-            environments: normalized,
-            selectedEnvironment: normalized[0]?.id ?? "",
-          }),
-        }),
-      );
+      const saved = await api.updateEnvironmentSettings(selectedWorkspaceId, {
+        environments: normalized.map((environment) => ({
+          key: environment.name,
+          prompt: environment.prompt,
+          system_id: environment.systemId ?? null,
+        })),
+      });
+      return {
+        environments: environmentSettingsToDrafts(saved),
+        notices: saved.notices ?? [],
+      };
     },
-    onSuccess: (environments) =>
+    onSuccess: ({ environments }) =>
       queryClient.setQueryData(
         queryKeys.environments(selectedWorkspaceId),
         environments,

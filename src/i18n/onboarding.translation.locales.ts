@@ -7,6 +7,7 @@ export const ONBOARDING_TRANSLATIONS_LOCALES = {
     "onboarding.title": "आप फ़िड्सलेयर कैसे स्थापित करना चाहते हैं?",
     "onboarding.description":
       "एजेंट के साथ निर्देशित बातचीत चुनें या अपना पहला सिस्टम स्वयं कॉन्फ़िगर करें। आप किसी भी समय पथ बदल सकते हैं.",
+    "onboarding.descriptionManual": "अपना पहला सिस्टम स्वयं कॉन्फ़िगर करें।",
     "onboarding.options": "सेटअप विकल्प",
     "onboarding.guided.title": "एजेंट के साथ जाओ",
     "onboarding.guided.label": "01 · मार्गदर्शन किया गया",
@@ -30,6 +31,8 @@ export const ONBOARDING_TRANSLATIONS_LOCALES = {
     "onboarding.title": "¿Cómo quieres configurar FidesLayer?",
     "onboarding.description":
       "Elige una conversación guiada con el agente o configura tu primer sistema por tu cuenta. Puedes cambiar de ruta en cualquier momento.",
+    "onboarding.descriptionManual":
+      "Configura tu primer sistema por tu cuenta.",
     "onboarding.options": "Opciones de configuración",
     "onboarding.guided.title": "Ir con el agente",
     "onboarding.guided.label": "01 · Guiado",
@@ -53,6 +56,7 @@ export const ONBOARDING_TRANSLATIONS_LOCALES = {
     "onboarding.title": "איך תרצה/י להגדיר את FidesLayer?",
     "onboarding.description":
       "אפשר לבחור שיחה מודרכת עם הסוכן או להגדיר את המערכת הראשונה באופן ידני. ניתן להחליף מסלול בכל שלב.",
+    "onboarding.descriptionManual": "אפשר להגדיר את המערכת הראשונה באופן ידני.",
     "onboarding.options": "אפשרויות הגדרה",
     "onboarding.guided.title": "להתקדם עם הסוכן",
     "onboarding.guided.label": "01 · מודרך",

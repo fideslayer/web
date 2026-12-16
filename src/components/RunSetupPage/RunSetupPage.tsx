@@ -1,21 +1,20 @@
 import { useEffect, useMemo, useState } from "react";
-import { runApi } from "../../apiRuns";
+import { runApi } from "../../api-modules/apiRuns";
 import type { Flow, SystemReport } from "../../api";
 import { PreRunPreview } from "./PreRunPreview";
 import { SetupStepper, WizardControls } from "./RunSetupControls";
 import { RunSetupStep } from "./RunSetupStep";
-import {
-  selectedEnvironmentReference,
-  systemName,
-  systemNames,
-} from "./runEnvironment";
+import { selectedEnvironmentReference } from "./runEnvironment";
 import {
   createInitialRunSetup,
   deriveRunPreview,
   validateRunSetup,
 } from "./runSetup";
 import type { RunSetupState } from "./runSetup";
-import { useEnvironmentPromptsQuery } from "../../app/queries/systems";
+import {
+  useEnvironmentPromptsQuery,
+  useSystemsQuery,
+} from "../../app/queries/systems";
 import { clampStep, setupReadiness, setupSteps } from "./runSetupSteps";
 import "./run-setup.css";
 import { useTranslation } from "../../i18n";
@@ -38,7 +37,8 @@ export function RunSetupPage({
     selectedExistingFlowIds: initialFlowIds,
     selectedReportIds: initialReportIds,
   }));
-  const includeSystemStep = systemNames(state).length > 1;
+  const systems = useSystemsQuery().systems;
+  const includeSystemStep = systems.length > 1;
   const [activeStep, setActiveStep] = useState(() =>
     clampStep(activeStepIndex, includeSystemStep ? 5 : 4),
   );
@@ -58,11 +58,11 @@ export function RunSetupPage({
     const environments = environmentPromptsQuery.data;
     setState((current) => ({
       ...current,
-      selectedSystemName: systemName(environments[0]),
+      selectedSystemId: current.selectedSystemId || systems[0]?.id || "",
       selectedEnvironment: environments[0]?.id ?? "",
       environments,
     }));
-  }, [environmentPromptsQuery.data, initialState]);
+  }, [environmentPromptsQuery.data, initialState, systems]);
 
   const update = (patch: Partial<RunSetupState>) =>
     setState((current) => ({ ...current, ...patch }));
@@ -78,7 +78,10 @@ export function RunSetupPage({
           const flow = existingFlows.find(({ id }) => id === flowId);
           return runApi.createRun(
             flowId,
-            selectedEnvironmentReference(state, flow?.system_id),
+            selectedEnvironmentReference(
+              state,
+              flow?.system_id || state.selectedSystemId,
+            ),
           );
         }),
       );
@@ -116,6 +119,7 @@ export function RunSetupPage({
             reports={existingReports}
             state={state}
             step={step.key}
+            systems={systems}
             onChange={update}
           />
         </div>

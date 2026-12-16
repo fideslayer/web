@@ -1,6 +1,6 @@
 // Deterministic API fixtures, not authenticated/live service evidence.
 import { createServer } from "node:http";
-import { savedDiagramFlow } from "./flow-diagram-screenshot.mjs";
+import { savedDiagramFlow } from "./flows/flow-diagram-screenshot.mjs";
 
 const fixtures = {
   flows: [
@@ -156,12 +156,12 @@ const fixtures = {
     },
   ],
   environmentSettings: {
-    environments: {
-      staging: {
+    environments: [
+      {
         prompt: "Open the checkout page and complete a test purchase.",
-        system_id: "demo-system",
+        reference: { key: "staging", system_id: "demo-system" },
       },
-    },
+    ],
   },
   tokenAttributeProfile: {
     requested_capabilities: ["read"],

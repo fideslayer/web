@@ -1,7 +1,7 @@
 import { Auth0Provider, type AppState } from "@auth0/auth0-react";
 import type { ReactNode } from "react";
-import { SecondaryCallbackRecovery } from "./SecondaryCallbackRecovery";
-import { MissingAuth0ConfigScreen } from "./MissingAuth0ConfigScreen";
+import { SecondaryCallbackRecovery } from "./fallback-screens/SecondaryCallbackRecovery";
+import { MissingAuth0ConfigScreen } from "./fallback-screens/MissingAuth0ConfigScreen";
 import { restoreAuthRedirectPath } from "./auth-redirect";
 import { restoreMagicLinkTransaction } from "./magic-link";
 import {

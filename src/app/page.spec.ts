@@ -23,7 +23,7 @@ describe("HomePage dashboard resource recovery", () => {
 
   it("recovers every failed summary resource through the existing query contracts", async () => {
     const resourceState = await readFile(
-      new URL("./HomeResourceState.tsx", import.meta.url),
+      new URL("./home/HomeResourceState.tsx", import.meta.url),
       "utf8",
     );
 

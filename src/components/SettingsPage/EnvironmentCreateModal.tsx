@@ -13,33 +13,23 @@ import { MarkdownEditor } from "../MarkdownEditor/MarkdownEditor";
 
 interface EnvironmentCreateModalProps {
   createDraft: {
-    systemId: string;
-    systemName: string;
     name: string;
     prompt: string;
   };
   createError: string | null;
-  fixedSystemName?: string;
   onClose: () => void;
   onCreate: () => void;
-  onDraftChange: (draft: {
-    systemId: string;
-    systemName: string;
-    name: string;
-    prompt: string;
-  }) => void;
+  onDraftChange: (draft: { name: string; prompt: string }) => void;
 }
 
 export function EnvironmentCreateModal({
   createDraft,
   createError,
-  fixedSystemName,
   onClose,
   onCreate,
   onDraftChange,
 }: EnvironmentCreateModalProps) {
   const { t } = useTranslation();
-  const systemName = fixedSystemName ?? createDraft.systemName;
   return (
     <Modal
       centered
@@ -56,23 +46,8 @@ export function EnvironmentCreateModal({
             {createError}
           </Alert>
         ) : null}
-        {!fixedSystemName ? (
-          <TextInput
-            autoFocus
-            label={t("wf.settings.systemName")}
-            placeholder={t("wf.settings.marketingWebsite")}
-            value={createDraft.systemName}
-            onChange={(event) =>
-              onDraftChange({ ...createDraft, systemName: event.target.value })
-            }
-          />
-        ) : (
-          <Text size="sm">
-            {t("wf.setup.system")}: {systemName}
-          </Text>
-        )}
         <TextInput
-          autoFocus={Boolean(fixedSystemName)}
+          autoFocus
           label={t("wf.settings.environmentName")}
           placeholder={t("wf.settings.environmentName")}
           value={createDraft.name}

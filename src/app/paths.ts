@@ -1,4 +1,7 @@
-import { SYSTEM_PATHS, SYSTEM_ROUTE_PATTERNS } from "./system-paths";
+import {
+  SYSTEM_PATHS,
+  SYSTEM_ROUTE_PATTERNS,
+} from "./system-routing/system-paths";
 import {
   WORKSPACE_SYSTEM_PATHS,
   WORKSPACE_SYSTEM_ROUTE_PATTERNS,
@@ -40,6 +43,10 @@ const ROUTE_PATTERNS = {
   systemRuns: "systems/:systemId/runs",
   systemRunHistory: "systems/:systemId/runs/history",
   systemRun: "systems/:systemId/runs/:runId",
+  systemRunVerdict: "systems/:systemId/runs/:runId/verdict",
+  systemRunReport: "systems/:systemId/runs/:runId/report",
+  systemRunFlow: "systems/:systemId/runs/:runId/report/flows/:flowId",
+  systemRunMetadata: "systems/:systemId/runs/:runId/report/metadata",
   run: "runs/:runId",
 } as const;
 
@@ -125,5 +132,13 @@ export const APP_PATHS = {
     `/systems/${encodeURIComponent(systemId)}/runs/history`,
   systemRun: (systemId: string, runId: string) =>
     `/systems/${encodeURIComponent(systemId)}/runs/${encodeURIComponent(runId)}`,
+  systemRunVerdict: (systemId: string, runId: string) =>
+    `/systems/${encodeURIComponent(systemId)}/runs/${encodeURIComponent(runId)}/verdict`,
+  systemRunReport: (systemId: string, runId: string) =>
+    `/systems/${encodeURIComponent(systemId)}/runs/${encodeURIComponent(runId)}/report`,
+  systemRunFlow: (systemId: string, runId: string, flowId: string) =>
+    `/systems/${encodeURIComponent(systemId)}/runs/${encodeURIComponent(runId)}/report/flows/${encodeURIComponent(flowId)}`,
+  systemRunMetadata: (systemId: string, runId: string) =>
+    `/systems/${encodeURIComponent(systemId)}/runs/${encodeURIComponent(runId)}/report/metadata`,
   run: (runId: string) => `/runs/${encodeURIComponent(runId)}`,
 } as const satisfies Record<PageRoute, AppPath | PathBuilder>;
