@@ -14,7 +14,7 @@ describe("registry client", () => {
       }),
     );
     vi.stubGlobal("fetch", fetchMock);
-    vi.stubGlobal("window", { location: { origin: "http://web.test" } });
+    vi.stubGlobal("location", { origin: "http://web.test" });
     const { registryClient } = await import("./registry-client");
     const { setRegistryBaseUrl } = await import("../registry-base-url");
 

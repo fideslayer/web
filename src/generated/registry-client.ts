@@ -8,8 +8,7 @@ let accessTokenProvider: AccessTokenProvider | null = null;
 
 // Absolute origin: openapi-fetch cannot build relative requests outside the browser.
 export const registryClient = createClient<paths>({
-  baseUrl:
-    typeof window === "undefined" ? "http://localhost" : window.location.origin,
+  baseUrl: globalThis.location?.origin ?? "http://localhost",
 });
 
 // The base is per active workspace, so it is applied per request, not fixed at creation.
