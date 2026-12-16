@@ -3,7 +3,7 @@ import { clientEnv as clientEnvironment, viteMode } from "./env";
 
 const endpoint = clientEnvironment.VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT;
 
-type RuntimeConfigWindow = Window & { __API_BASE_URL__?: string };
+type RuntimeConfigWindow = Window & { __AUTH_SERVICE_BASE_URL__?: string };
 
 function traceEndpoint(value: string): string {
   return new URL(value, globalThis.location.origin).toString();
@@ -23,8 +23,11 @@ export function tracePropagationOrigins(
   return [...new Set([browserOrigin, apiOrigin])];
 }
 
-function configuredApiBaseUrl(): string {
-  return (globalThis as unknown as RuntimeConfigWindow).__API_BASE_URL__ ?? "";
+function configuredAuthServiceBaseUrl(): string {
+  return (
+    (globalThis as unknown as RuntimeConfigWindow).__AUTH_SERVICE_BASE_URL__ ??
+    ""
+  );
 }
 
 /**
@@ -87,7 +90,7 @@ async function startBrowserTracing(otlpEndpoint: string): Promise<void> {
 
     const propagationOrigins = tracePropagationOrigins(
       globalThis.location.origin,
-      configuredApiBaseUrl(),
+      configuredAuthServiceBaseUrl(),
     );
 
     registerInstrumentations({

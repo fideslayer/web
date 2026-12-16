@@ -1,9 +1,7 @@
+import { getRegistryBaseUrl } from "./registry-base-url";
+
 type AccessTokenProvider = () => Promise<string | null>;
 
-const apiBaseUrl =
-  (typeof window !== "undefined" &&
-    (window as Window & { __API_BASE_URL__?: string }).__API_BASE_URL__) ||
-  "";
 const apiPathPrefix = "/api/v1";
 
 let accessTokenProvider: AccessTokenProvider | null = null;
@@ -17,14 +15,17 @@ export async function requestApi<T>(
   init?: RequestInit,
 ): Promise<T> {
   const token = await accessTokenProvider?.();
-  const response = await fetch(`${apiBaseUrl}${apiPathPrefix}${path}`, {
-    ...init,
-    headers: {
-      "content-type": "application/json",
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      ...init?.headers,
+  const response = await fetch(
+    `${getRegistryBaseUrl()}${apiPathPrefix}${path}`,
+    {
+      ...init,
+      headers: {
+        "content-type": "application/json",
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...init?.headers,
+      },
     },
-  });
+  );
   if (!response.ok) {
     throw new Error(
       parseApiErrorMessage(await response.text(), response.status),
