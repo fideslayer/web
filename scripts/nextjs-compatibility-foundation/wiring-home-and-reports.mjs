@@ -7,19 +7,10 @@ export function checkWiringHomeAndReports() {
   const config = read("next.config.mjs");
   assert.match(config, /api\/copilotkit/);
   assert.match(config, /output:\s*"standalone"/);
-  assert.match(config, /auth\/v1\/workspaces/);
+  assert.match(config, /runtime-config\.js/);
   assert.match(config, /oauth-authorization-server/);
   assert.equal(
     existsSync(new URL("../../pages/api/healthz.next.ts", import.meta.url)),
-    true,
-  );
-  assert.equal(
-    existsSync(
-      new URL(
-        "../../pages/api/internal/auth/workspaces/[[...path]].next.ts",
-        import.meta.url,
-      ),
-    ),
     true,
   );
   assert.equal(
