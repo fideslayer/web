@@ -29,29 +29,15 @@
   }
 
   .top-navbar > .brand-link {
-    grid-area: brand;
     min-width: 0;
   }
 
-  .navbar-actions {
-    grid-area: actions;
-  }
-
   .navbar-utilities {
-    grid-area: utilities;
     min-width: 0;
   }
 
   .workspace-switcher {
     width: 100%;
-  }
-
-  .navbar-breadcrumbs {
-    grid-area: breadcrumbs;
-  }
-
-  .primary-nav {
-    grid-area: primary;
   }
 }
 

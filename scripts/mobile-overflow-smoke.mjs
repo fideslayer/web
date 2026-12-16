@@ -476,9 +476,10 @@ try {
   await page.setViewportSize(mobileViewports[0]);
   await page.goto(`${baseUrl}${shellRoute}`, { waitUntil: "load" });
   await page.getByRole("button", { name: "Open FidesLayer agent" }).click();
+  // The dev server compiles /assistant on first open, which takes longer than 3 s on a cold cache.
   await page
     .locator(".agent-assistant-page")
-    .waitFor({ state: "visible", timeout: 3_000 });
+    .waitFor({ state: "visible", timeout: 60_000 });
   const mobileAgentNavigation = await page.evaluate(() => ({
     route: location.pathname,
     assistantVisible: Boolean(
@@ -511,7 +512,8 @@ try {
         path: join(screenshotDir, `navbar-${viewport.label}.png`),
       });
     }
-    const expectedDisplay = viewport.width <= 760 ? "grid" : "flex";
+    // The navbar holds only AppHeader, so it is a flex row at every width.
+    const expectedDisplay = "flex";
     const controlsOverflow = headerMetrics.controls.some(
       ({ left, right }) => left < -1 || right > viewport.width + 1,
     );
@@ -562,7 +564,7 @@ async function assertRunSetupSteps(page, baseUrl, route, viewport, failures) {
   await page.goto(`${baseUrl}${route}`, { waitUntil: "load" });
   const steps = page.locator(".setup-stepper button");
   try {
-    await steps.first().waitFor({ state: "visible", timeout: 3_000 });
+    await steps.first().waitFor({ state: "visible", timeout: 60_000 });
   } catch {
     const alerts = await page.locator('[role="alert"]').allTextContents();
     const mainText = await page.locator("main").innerText();
@@ -602,7 +604,7 @@ async function assertRunHistoryState(page, baseUrl, route, viewport, failures) {
   });
   const clearFilters = page.getByRole("button", { name: "Clear filters" });
   try {
-    await heading.waitFor({ state: "visible", timeout: 3_000 });
+    await heading.waitFor({ state: "visible", timeout: 60_000 });
     await page.getByRole("button", { name: "Download CSV" }).waitFor({
       state: "visible",
       timeout: 1_000,
@@ -617,7 +619,7 @@ async function assertRunHistoryState(page, baseUrl, route, viewport, failures) {
     const attentionNotice = page.getByText(
       "Showing Runs that need attention: blocked or failed.",
     );
-    await attentionNotice.waitFor({ state: "visible", timeout: 3_000 });
+    await attentionNotice.waitFor({ state: "visible", timeout: 60_000 });
     const attentionNoticeVisible = await attentionNotice.isVisible();
     await clearFilters.click();
     await page.waitForTimeout(150);
@@ -683,7 +685,7 @@ async function assertRunDetailState(page, baseUrl, route, viewport, failures) {
   const detail = page.locator(".detail");
   const deleteRun = page.getByRole("button", { name: "Delete" });
   try {
-    await detail.waitFor({ state: "visible", timeout: 3_000 });
+    await detail.waitFor({ state: "visible", timeout: 60_000 });
     await deleteRun.waitFor({ state: "visible", timeout: 1_000 });
     await deleteRun.click();
     await removeFloatingElementsOutsideLayout(page);
@@ -725,7 +727,7 @@ async function assertTokenAccessConfirmation(
   await page.goto(`${baseUrl}${route}`, { waitUntil: "load" });
   const card = page.locator(".token-access-options");
   try {
-    await card.waitFor({ state: "visible", timeout: 3_000 });
+    await card.waitFor({ state: "visible", timeout: 60_000 });
     await page.locator(".token-access-options + .use-in-run-link").click();
     await page
       .getByRole("alertdialog")
@@ -757,7 +759,7 @@ async function assertWorkspaceReportStates(
   await page.goto(`${baseUrl}${reportsRoute}`, { waitUntil: "load" });
   const reportList = page.locator(".report-registry-list");
   try {
-    await reportList.waitFor({ state: "visible", timeout: 3_000 });
+    await reportList.waitFor({ state: "visible", timeout: 60_000 });
     await page.getByRole("button", { name: "Delete" }).click();
     const confirmation = page.getByRole("dialog", { name: "Delete" });
     await confirmation.waitFor({ state: "visible", timeout: 1_000 });
@@ -783,7 +785,7 @@ async function assertWorkspaceReportStates(
   await page.goto(`${baseUrl}${reportRoute}`, { waitUntil: "load" });
   const reportForm = page.locator(".workspace-report-form");
   try {
-    await reportForm.waitFor({ state: "visible", timeout: 3_000 });
+    await reportForm.waitFor({ state: "visible", timeout: 60_000 });
     const metrics = await collectMobileOverflowMetrics(page);
     const templateVisible = await page
       .locator(".workspace-report-template")
