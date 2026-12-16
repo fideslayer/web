@@ -1,6 +1,6 @@
-import { bestEffort } from "./browser-telemetry";
+import { bestEffort } from "../browser-telemetry";
 import { assistantElements, createDomBaseline } from "./browser-dom-baseline";
-import type { BrowserDomScope } from "./browser-dom-scope";
+import type { BrowserDomScope } from "../browser-dom-scope";
 
 /** Observe only registered roots owned by the concrete SDK agent rendering this chat. */
 export function watchAssistantReceipt(
