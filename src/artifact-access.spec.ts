@@ -79,6 +79,27 @@ describe("artifact access", () => {
     expect(types).toEqual(["application/octet-stream"]);
   });
 
+  it("keeps plain-text logs inline", async () => {
+    mockRegistry();
+    const types: string[] = [];
+    vi.spyOn(URL, "createObjectURL").mockImplementation((blob) => {
+      types.push((blob as Blob).type);
+      return "blob:log";
+    });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        async () =>
+          new Response("log line", {
+            headers: { "Content-Type": "text/plain" },
+          }),
+      ),
+    );
+    const access = await import("./artifact-access");
+    await access.fetchArtifactObjectUrl("/artifacts/run/agent.log");
+    expect(types).toEqual(["text/plain"]);
+  });
+
   it("rejects when the registry does not return the artifact", async () => {
     mockRegistry();
     vi.stubGlobal(

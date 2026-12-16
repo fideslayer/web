@@ -14,9 +14,10 @@ export function isRegistryArtifact(url: string): boolean {
   );
 }
 
-// Only media that browsers render inline keeps its type. Anything else (HTML, SVG) would run
+// Only media and plain text, which browsers render inline, keep their type. Anything else (HTML, SVG) would run
 // script in the app origin, so it becomes a download.
-const INLINE_TYPES = /^(image\/(png|jpeg|gif|webp)|video\/(mp4|webm))$/;
+const INLINE_TYPES =
+  /^(image\/(png|jpeg|gif|webp)|video\/(mp4|webm)|text\/plain)$/;
 
 export async function fetchArtifactObjectUrl(url: string): Promise<string> {
   if (!isRegistryArtifact(url)) return url;
