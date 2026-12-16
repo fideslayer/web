@@ -3,7 +3,7 @@ import Link from "next/link";
 import { APP_PATHS } from "../../paths";
 import { useTranslation } from "../../../i18n";
 import { useFlowsQuery, useRunsQuery } from "../../queries/flowsAndRuns";
-import { workspaceIdSystemPath } from "../../workspace-id-system-path";
+import { workspaceIdSystemPath } from "../../workspace-routing/workspace-id-system-path";
 import { systemRunHistoryCount } from "./systemRunHistoryReadiness";
 
 type SystemRunHistoryCardProps = {
