@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { setAccessTokenProvider } from "./apiClient";
-import { workflowApi } from "./api-modules/apiWorkflows";
+import { setAccessTokenProvider } from "../apiClient";
+import { workflowApi } from "./apiWorkflows";
 
 describe("System Report CRUD API", () => {
   afterEach(() => {
