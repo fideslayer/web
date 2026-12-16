@@ -16,5 +16,8 @@ describe("parseRegistryUrl", () => {
     expect(parseRegistryUrl("http://registry.example.com")).toBeUndefined();
     expect(parseRegistryUrl("javascript:alert(1)")).toBeUndefined();
     expect(parseRegistryUrl("not a url")).toBeUndefined();
+    expect(
+      parseRegistryUrl("https://user:token@registry.example.com"),
+    ).toBeUndefined();
   });
 });

@@ -9,6 +9,8 @@ export function parseRegistryUrl(input: string): string | null | undefined {
   } catch {
     return undefined;
   }
-  if (url.protocol !== "https:" || !url.host) return undefined;
+  // Credentials would be stored with the workspace and shown to every member, so they are refused.
+  if (url.protocol !== "https:" || !url.host || url.username || url.password)
+    return undefined;
   return trimmed.replace(/\/+$/, "");
 }
