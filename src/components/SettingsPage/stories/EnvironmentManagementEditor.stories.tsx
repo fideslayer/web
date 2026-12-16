@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { EnvironmentManagementEditor } from "./EnvironmentManagementEditor";
-import { EnvironmentSaveBar } from "./environmentSettingsView";
-import "./settings-page.css";
-import "./system-settings.css";
+import { EnvironmentManagementEditor } from "../EnvironmentManagementEditor";
+import { EnvironmentSaveBar } from "../environmentSettingsView";
+import "../settings-page.css";
+import "../system-settings.css";
 
 const meta = {
   title: "Components/SettingsPage/EnvironmentManagementEditor",

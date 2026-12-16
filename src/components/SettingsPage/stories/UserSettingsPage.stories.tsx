@@ -1,8 +1,8 @@
 import { MemoryRouter } from "react-router-dom";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { AuthSessionProvider } from "../../auth/auth-session-context";
-import { WorkspaceCreationLink } from "../../app/user-settings/workspace-creation-link";
-import { UserSettingsPage } from "./UserSettingsPage";
+import { AuthSessionProvider } from "../../../auth/auth-session-context";
+import { WorkspaceCreationLink } from "../../../app/user-settings/workspace-creation-link";
+import { UserSettingsPage } from "../UserSettingsPage";
 
 const meta = {
   title: "Components/UserSettingsPage",
