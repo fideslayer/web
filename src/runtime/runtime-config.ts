@@ -1,4 +1,5 @@
 import { clientEnvNames } from "../env.schema";
+import { collectorOrigin } from "./proxy-target";
 
 /**
  * On-prem installs set these without the build-tool prefix (AUTH_PROVIDER=oidc,
@@ -26,6 +27,13 @@ export function readRuntimeClientConfig(
     const prefixed = environment[`VITE_${name}`];
     const chosen = prefixed?.trim() ? prefixed : environment[name];
     if (chosen?.trim()) config[`VITE_${name}`] = chosen;
+  }
+  // A blank overrides the build-time endpoint: with no collector the browser must not export traces.
+  if (
+    !collectorOrigin(environment) &&
+    !config.VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT
+  ) {
+    config.VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT = "";
   }
   return config;
 }
