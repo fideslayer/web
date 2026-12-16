@@ -1,5 +1,5 @@
 import { Alert, Button, Group, Loader, Stack, Text } from "@mantine/core";
-import { useTranslation } from "../i18n";
+import { useTranslation } from "../../i18n";
 import { homeResourceState } from "./home-resource-state";
 
 export type HomeQueryState = {
