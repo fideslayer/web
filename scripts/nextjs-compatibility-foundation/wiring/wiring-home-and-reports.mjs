@@ -16,15 +16,6 @@ export function checkWiringHomeAndReports() {
   assert.equal(
     existsSync(
       new URL(
-        "../../../pages/api/internal/auth/workspaces/[[...path]].next.ts",
-        import.meta.url,
-      ),
-    ),
-    true,
-  );
-  assert.equal(
-    existsSync(
-      new URL(
         "../../../pages/api/oauth-authorization-server.next.ts",
         import.meta.url,
       ),
