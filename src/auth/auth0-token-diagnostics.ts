@@ -1,6 +1,6 @@
 import { auth0Config } from "./authConfig";
-import { currentRegistryAccess } from "../registry-access";
 import { attributeClientAuthEvent } from "./auth0-diagnostic-attribution";
+import { sendRegistryDiagnostic } from "./registry-diagnostic-outbox";
 import {
   clientAuthEvent,
   type TokenFailureDiagnostic,
@@ -57,23 +57,8 @@ export async function reportAuth0TokenFailure(
   console.error("Auth0 token acquisition failed", event);
   if (tokenPurpose === "assistant")
     attributeClientAuthEvent(event, sessionGeneration);
-  // Sent to the active workspace registry; skipped when no registry access is cached yet.
-  const access = currentRegistryAccess();
-  if (!access) return;
-  try {
-    await fetch(`${access.baseUrl}${diagnosticPath}`, {
-      body: JSON.stringify(event),
-      credentials: "omit",
-      headers: {
-        "content-type": "application/json",
-        Authorization: `Bearer ${access.token}`,
-      },
-      keepalive: true,
-      method: "POST",
-    });
-  } catch {
-    // Diagnostics must never affect recovery or recursively acquire failed tokens.
-  }
+  // Sent to the active workspace registry. Without a cached token, it waits in the outbox.
+  sendRegistryDiagnostic(diagnosticPath, event);
 }
 
 function property(error: unknown, key: string): unknown {

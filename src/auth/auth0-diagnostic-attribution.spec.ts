@@ -1,9 +1,14 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
+// The scoped token's subject is the signed-in user, "user-a".
+const registryToken = "h." + btoa(JSON.stringify({ sub: "user-a" })) + ".s";
 vi.mock("../registry-access", () => ({
+  activeRegistryWorkspaceId: () => "ws-a",
   currentRegistryAccess: vi.fn(() => ({
     baseUrl: "https://registry.test",
-    token: "scoped-token",
+    token: "h." + btoa(JSON.stringify({ sub: "user-a" })) + ".s",
+    workspaceId: "ws-a",
   })),
+  onRegistryAccessMinted: () => undefined,
 }));
 import { currentRegistryAccess } from "../registry-access";
 import {
@@ -43,7 +48,7 @@ test("attributes the same event after ordinary API authentication is ready", asy
         credentials: "omit",
         headers: {
           "content-type": "application/json",
-          Authorization: "Bearer scoped-token",
+          Authorization: "Bearer " + registryToken,
         },
         keepalive: true,
         method: "POST",
@@ -52,34 +57,29 @@ test("attributes the same event after ordinary API authentication is ready", asy
   );
 });
 
-test("drops attribution if the authenticated session changes during token acquisition", async () => {
+test("drops a queued attribution when the signed-in identity changes", async () => {
   const fetchMock = vi.fn();
   vi.stubGlobal("fetch", fetchMock);
-  let resolveToken: (value: string) => void = () => undefined;
-  setDiagnosticAccessTokenProvider(
-    () =>
-      new Promise((resolve) => {
-        resolveToken = resolve;
-      }),
-  );
   attributeClientAuthEvent(event);
-  setDiagnosticAccessTokenProvider(null);
-  resolveToken("old-user-token");
+  setDiagnosticIdentity("user-b");
+  setDiagnosticAccessTokenProvider(async () => "token-b");
   await Promise.resolve();
+  // The scoped token belongs to user-a, so it is never sent for user-b.
   expect(fetchMock).not.toHaveBeenCalled();
 });
 
-test("does not retry or recursively report API acquisition failures", async () => {
-  const fetchMock = vi.fn();
+test("never acquires an Auth0 token for attribution", async () => {
+  const fetchMock = vi
+    .fn()
+    .mockResolvedValue(new Response(null, { status: 204 }));
   const provider = vi
     .fn()
     .mockRejectedValue(new Error("private provider message"));
   vi.stubGlobal("fetch", fetchMock);
   setDiagnosticAccessTokenProvider(provider);
   attributeClientAuthEvent(event);
-  await Promise.resolve();
-  expect(provider).toHaveBeenCalledTimes(1);
-  expect(fetchMock).not.toHaveBeenCalled();
+  await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+  expect(provider).not.toHaveBeenCalled();
 });
 
 test("drops a late acquisition failure originating in a previous identity generation", async () => {
@@ -93,12 +93,33 @@ test("drops a late acquisition failure originating in a previous identity genera
   expect(fetchMock).not.toHaveBeenCalled();
 });
 
-test("sends nothing when no registry access is cached yet", async () => {
-  vi.mocked(currentRegistryAccess).mockReturnValueOnce(null);
+test("keeps the attribution in the outbox when no registry access is cached yet", async () => {
+  // Attribution checks the cache, then the outbox checks it again before it posts.
+  vi.mocked(currentRegistryAccess)
+    .mockReturnValueOnce(null)
+    .mockReturnValueOnce(null);
   const fetchMock = vi.fn();
   vi.stubGlobal("fetch", fetchMock);
+  setDiagnosticAccessTokenProvider(async () => "token-a");
 
-  await attributeClientAuthEvent(event);
+  attributeClientAuthEvent(event);
+  await Promise.resolve();
+
+  expect(fetchMock).not.toHaveBeenCalled();
+});
+
+test("never sends a registry token whose subject is another user", async () => {
+  vi.mocked(currentRegistryAccess).mockReturnValueOnce({
+    baseUrl: "https://registry.test",
+    token: "h." + btoa(JSON.stringify({ sub: "user-b" })) + ".s",
+    workspaceId: "ws-a",
+  });
+  const fetchMock = vi.fn();
+  vi.stubGlobal("fetch", fetchMock);
+  setDiagnosticAccessTokenProvider(async () => "auth0-token");
+
+  attributeClientAuthEvent(event);
+  await Promise.resolve();
 
   expect(fetchMock).not.toHaveBeenCalled();
 });
