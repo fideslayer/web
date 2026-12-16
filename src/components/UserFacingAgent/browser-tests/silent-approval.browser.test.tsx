@@ -3,7 +3,7 @@ import { page } from "vitest/browser";
 import {
   createRuntimeFixture,
   renderAgent,
-} from "./new-thread.browser-test-fixture";
+} from "../new-thread.browser-test-fixture";
 
 test.each(["sidebar", "page"])(
   "%s: empty model text with native interrupt shows actionable approval in the production consumer",
