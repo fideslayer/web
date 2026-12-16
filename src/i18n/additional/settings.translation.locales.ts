@@ -33,6 +33,17 @@ export const SETTINGS_TRANSLATIONS_LOCALES = {
     "ui.settings.workspaceName": "कार्यस्थान का नाम",
     "ui.settings.saveWorkspaceName": "कार्यस्थान का नाम सहेजें",
     "ui.settings.renameError": "हम कार्यस्थान का नाम अपडेट नहीं कर सके।",
+    "ui.settings.registryTitle": "रजिस्ट्री",
+    "ui.settings.registryDescription":
+      "यह कार्यस्थान जिस रजिस्ट्री को पढ़ता और लिखता है। इसे केवल कार्यस्थान के मालिक बदल सकते हैं।",
+    "ui.settings.registryUrlLabel": "रजिस्ट्री URL",
+    "ui.settings.registryUrlPlaceholder": "https://registry.example.com",
+    "ui.settings.registryUrlHosted":
+      "खाली छोड़ने पर FidesLayer की होस्ट की गई रजिस्ट्री उपयोग होती है।",
+    "ui.settings.registryUrlInvalid":
+      "एक https पता लिखें, जैसे https://registry.example.com।",
+    "ui.settings.registryUrlError": "हम रजिस्ट्री URL अपडेट नहीं कर सके।",
+    "ui.settings.saveRegistryUrl": "रजिस्ट्री URL सहेजें",
     "ui.settings.noWorkspaceSelected": "नाम बदलने से पहले एक कार्यस्थान चुनें",
   },
   es: {
@@ -67,6 +78,18 @@ export const SETTINGS_TRANSLATIONS_LOCALES = {
     "ui.settings.workspaceName": "Nombre del workspace",
     "ui.settings.saveWorkspaceName": "Guardar nombre del workspace",
     "ui.settings.renameError": "No pudimos actualizar el nombre del workspace.",
+    "ui.settings.registryTitle": "Registry",
+    "ui.settings.registryDescription":
+      "El registry que usa este workspace. Solo los propietarios del workspace pueden cambiarlo.",
+    "ui.settings.registryUrlLabel": "URL del registry",
+    "ui.settings.registryUrlPlaceholder": "https://registry.example.com",
+    "ui.settings.registryUrlHosted":
+      "Vacío usa el registry alojado de FidesLayer.",
+    "ui.settings.registryUrlInvalid":
+      "Escribe una dirección https, por ejemplo https://registry.example.com.",
+    "ui.settings.registryUrlError":
+      "No pudimos actualizar la URL del registry.",
+    "ui.settings.saveRegistryUrl": "Guardar URL del registry",
     "ui.settings.noWorkspaceSelected":
       "Selecciona un workspace antes de cambiar su nombre",
   },
@@ -102,6 +125,17 @@ export const SETTINGS_TRANSLATIONS_LOCALES = {
     "ui.settings.workspaceName": "שם סביבת העבודה",
     "ui.settings.saveWorkspaceName": "שמירת שם סביבת העבודה",
     "ui.settings.renameError": "לא הצלחנו לעדכן את שם סביבת העבודה.",
+    "ui.settings.registryTitle": "רישום",
+    "ui.settings.registryDescription":
+      "הרישום שסביבת העבודה הזו קוראת ממנו וכותבת אליו. רק בעלי סביבת העבודה יכולים לשנות אותו.",
+    "ui.settings.registryUrlLabel": "כתובת הרישום",
+    "ui.settings.registryUrlPlaceholder": "https://registry.example.com",
+    "ui.settings.registryUrlHosted":
+      "שדה ריק משתמש ברישום המתארח של FidesLayer.",
+    "ui.settings.registryUrlInvalid":
+      "הזינו כתובת https, למשל https://registry.example.com.",
+    "ui.settings.registryUrlError": "לא הצלחנו לעדכן את כתובת הרישום.",
+    "ui.settings.saveRegistryUrl": "שמירת כתובת הרישום",
     "ui.settings.noWorkspaceSelected": "יש לבחור סביבת עבודה לפני שינוי השם",
   },
 };
