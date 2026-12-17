@@ -4,12 +4,12 @@ import { useEffect } from "react";
 import { z } from "zod";
 import { Alert, Button, Text } from "@mantine/core";
 import { ConversationWriteGrantsView } from "./ConversationWriteGrantsView";
-import { useTranslation } from "../../i18n";
-import { agentRuntimeUrl } from "../../agent/agentRuntime";
+import { useTranslation } from "../../../i18n";
+import { agentRuntimeUrl } from "../../../agent/agentRuntime";
 import {
   fetchWriteGrants,
   writeGrantsSchema,
-} from "../../agent/write-approval";
+} from "../../../agent/write-approval";
 
 export function ConversationWriteGrants() {
   const { agent } = useAgent();

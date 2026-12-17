@@ -1,5 +1,5 @@
 import { Alert, Button, Group, Stack, Text } from "@mantine/core";
-import { useTranslation } from "../../i18n";
+import { useTranslation } from "../../../i18n";
 
 export function ConversationWriteGrantsView({
   tools,
