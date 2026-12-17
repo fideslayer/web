@@ -36,7 +36,7 @@ export const toolingTestFiles = [
   "scripts/husky-hooks.test.mjs",
   "scripts/pre-push-scope.test.mjs",
   "scripts/route-screenshot-manifest.test.mjs",
-  "scripts/route-screenshots-mock-routing.test.mjs",
+  "scripts/route-screenshot-support/route-screenshots-mock-routing.test.mjs",
   "scripts/component-screenshot-policy.test.mjs",
   "scripts/app-routing-structure.test.mjs",
 ];

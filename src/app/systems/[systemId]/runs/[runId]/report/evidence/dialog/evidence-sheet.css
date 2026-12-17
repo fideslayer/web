@@ -1,0 +1,30 @@
+/* Evidence bottom sheet on narrow screens (Figma M4): full width, heavy rule on top, stacked content. */
+.evidence-sheet-inner {
+  inset-inline: 0;
+}
+
+.evidence-frame.evidence-sheet {
+  height: auto;
+  max-height: 90dvh;
+  max-width: 100%;
+  border-top-width: var(--fl-stroke-width-heavy);
+}
+
+@media (max-width: 45rem) {
+  .evidence-dialog-main {
+    flex-direction: column;
+    gap: var(--fl-layout-space-3);
+  }
+  .evidence-dialog-shot {
+    flex-basis: auto;
+    max-width: 100%;
+    width: 100%;
+  }
+  .evidence-dialog-actions {
+    flex-direction: column;
+    gap: var(--fl-layout-space-3);
+  }
+  .evidence-dialog-actions > * {
+    text-align: center;
+  }
+}

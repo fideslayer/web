@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useWorkspaceContext } from "../../auth/workspace-context";
+import { userFacingAgentEnabled } from "../../agent/agentRuntime";
 import { selectSystem } from "../../features/system-navigation/system-navigation-slice";
 import { useTranslation } from "../../i18n";
 import { useAppDispatch } from "../hooks";
@@ -93,16 +94,18 @@ export function AppHeader({
           </button>
         </div>
       ) : null}
-      <Link
-        aria-label={t("ui.enforcementOff.assistant")}
-        className="app-header-assistant"
-        href={APP_PATHS.assistant}
-      >
-        <span
-          aria-hidden="true"
-          className="enforcement-off-icon enforcement-off-icon-wand"
-        />
-      </Link>
+      {userFacingAgentEnabled ? (
+        <Link
+          aria-label={t("ui.enforcementOff.assistant")}
+          className="app-header-assistant"
+          href={APP_PATHS.assistant}
+        >
+          <span
+            aria-hidden="true"
+            className="enforcement-off-icon enforcement-off-icon-wand"
+          />
+        </Link>
+      ) : null}
     </header>
   );
 }

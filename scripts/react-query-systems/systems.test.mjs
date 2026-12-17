@@ -64,10 +64,10 @@ test("System IDs are stable routing, membership, and environment boundaries", ()
 test("System rename persists the System record without rewriting environments", () => {
   const hooks = source("app/queries/workspaceData.ts");
   const state = source(
-    "components/SettingsPage/useEnvironmentSettingsState.ts",
+    "components/SettingsPage/environment-draft-state/useEnvironmentSettingsState.ts",
   );
   const actions = source(
-    "components/SettingsPage/environmentSettingsDraftActions.ts",
+    "components/SettingsPage/environment-draft-state/environmentSettingsDraftActions.ts",
   );
   const card = source("components/SettingsPage/SystemCard.tsx");
   const environmentPage = source("app/environments/page.tsx");

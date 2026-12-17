@@ -1,6 +1,6 @@
 import { lazy, Suspense, useMemo } from "react";
 import { useQueries } from "@tanstack/react-query";
-import { workspaceApi } from "../apiWorkspace";
+import { workspaceApi } from "../api-modules/apiWorkspace";
 import { useWorkspacesQuery } from "../app/queries/workspaces/useWorkspacesQuery";
 import { AuthLoadingScreen } from "../auth/AuthRouteScreens";
 import { useAuthSession } from "../auth/auth-session-context";

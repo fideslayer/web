@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 import { Auth0SessionProvider } from "./session/auth0-session";
 import type { AuthAppState } from "./session/auth-session-types";
 import { OidcSessionProvider } from "./session/oidc-session";
-import { SecondaryCallbackRecovery } from "./SecondaryCallbackRecovery";
-import { MissingAuth0ConfigScreen } from "./MissingAuth0ConfigScreen";
+import { SecondaryCallbackRecovery } from "./fallback-screens/SecondaryCallbackRecovery";
+import { MissingAuth0ConfigScreen } from "./fallback-screens/MissingAuth0ConfigScreen";
 import { restoreAuthRedirectPath } from "./auth-redirect";
 import { restoreMagicLinkTransaction } from "./magic-link";
 import {

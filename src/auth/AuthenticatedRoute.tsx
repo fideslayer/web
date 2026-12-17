@@ -12,8 +12,8 @@ import { useTranslation } from "../i18n";
 import { AuthErrorScreen, AuthLoadingScreen } from "./AuthRouteScreens";
 import { AuthenticatedSessionProviders } from "./AuthenticatedSessionProviders";
 import { SessionExpiredRoute } from "./SessionExpiredRoute";
-import { UniversalEmailSignIn } from "./UniversalEmailSignIn";
-import { setDiagnosticAccessTokenProvider } from "./auth0-diagnostic-attribution";
+import { UniversalEmailSignIn } from "./universal-email-sign-in/UniversalEmailSignIn";
+import { setDiagnosticAccessTokenProvider } from "./diagnostics/auth0-diagnostic-attribution";
 import { auth0Config, devAuthBypassEnabled } from "./authConfig";
 import { useAuthSession } from "./session/auth-session";
 import { identifyProductAnalyticsUser } from "../product-analytics";
@@ -21,8 +21,8 @@ import { DevelopmentAuthBypass } from "./DevelopmentAuthBypass";
 import { AuthCallbackStatus } from "./callback/AuthCallbackStatus";
 import { isAuthCallbackPath } from "./callback/auth-callback-path";
 import { useApiTokenProvider } from "./use-api-token-provider";
-import { useAssistantAccessToken } from "./use-assistant-access-token";
-import { useAssistantAuthorization } from "./use-assistant-authorization";
+import { useAssistantAccessToken } from "./assistant-auth/use-assistant-access-token";
+import { useAssistantAuthorization } from "./assistant-auth/use-assistant-authorization";
 import { useAuthSessionReset } from "./use-auth-session-reset";
 export function AuthenticatedRoute({
   children,

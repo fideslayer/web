@@ -1,6 +1,6 @@
 import { Button, Group } from "@mantine/core";
 import { useState } from "react";
-import { runApi } from "../../apiRuns";
+import { runApi } from "../../api-modules/apiRuns";
 import type { Run } from "../../api";
 import { useTranslation } from "../../i18n";
 
