@@ -4,7 +4,7 @@ import {
   ACCEPTED_AREA,
   EMAIL_AREA,
   NOT_APPLICABLE_AREA,
-} from "../stories/flowProposalData";
+} from "../stories/coverage-fixtures/flowProposalData";
 
 it("maps the area decision to one view", () => {
   expect(proposalView(EMAIL_AREA)).toBe("proposal");
