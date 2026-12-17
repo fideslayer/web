@@ -9,7 +9,7 @@ import {
   viewportSizes,
 } from "./route-screenshot-manifest.mjs";
 
-const webRoot = resolve(import.meta.dirname, "..");
+const webRoot = resolve(import.meta.dirname, "../..");
 
 test("every route screenshot is colocated beside a real App Router page.next.tsx", () => {
   for (const route of routes) {

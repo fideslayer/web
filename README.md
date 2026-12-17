@@ -137,7 +137,7 @@ from the `api_audience` output of the canonical OpenTofu module in
 
 Route screenshot baselines live beside the actual App Router `page.next.tsx` in
 `app/<route>/screenshots/<state>.<viewport>.png`. The URL/output inventory is
-`scripts/route-screenshot-manifest.mjs`; dynamic folders retain parameter names,
+`scripts/route-manifest/route-screenshot-manifest.mjs`; dynamic folders retain parameter names,
 never fixture IDs. System captures use `/workspace/development/systems/...` and
 belong to `app/workspace/[workspaceName]/systems/[systemId]`. Overview, settings,
 and environments include desktop and mobile defaults. Distinct workspace detail

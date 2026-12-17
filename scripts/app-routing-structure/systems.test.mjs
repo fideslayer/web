@@ -145,7 +145,7 @@ test("all manual System creation starts on the dedicated Systems new page", () =
   );
   const state = read("app/state.tsx");
   const routeScreenshots = readFileSync(
-    join(root, "scripts/route-screenshot-manifest.mjs"),
+    join(root, "scripts/route-manifest/route-screenshot-manifest.mjs"),
     "utf8",
   );
   const surface = `${paths}\n${layout}\n${onboarding}\n${dashboard}\n${page}`;

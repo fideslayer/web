@@ -21,7 +21,7 @@ import {
   uniqueRoutePaths,
   viewportSizes,
   viewportSuffix,
-} from "./route-screenshot-manifest.mjs";
+} from "./route-manifest/route-screenshot-manifest.mjs";
 import { startMockServer } from "./next-navigation/next-navigation-fixtures.mjs";
 import { fetchFixtureRoute } from "./route-screenshot-support/route-fixture-fetch.mjs";
 
