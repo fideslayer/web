@@ -1,4 +1,4 @@
-import type { SystemNextStep } from "./systemNextStep";
+import type { SystemNextStep } from "../systemNextStep";
 
 const SETUP_STEPS: readonly SystemNextStep[] = [
   "environment",
