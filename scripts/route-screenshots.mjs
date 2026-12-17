@@ -25,7 +25,7 @@ import {
 import { startMockServer } from "./next-navigation-fixtures.mjs";
 import { fetchFixtureRoute } from "./route-screenshot-support/route-fixture-fetch.mjs";
 
-import { verifyDynamicDashboard } from "./dynamic-dashboard-screenshot.mjs";
+import { verifyDynamicDashboard } from "./screenshot-tooling/dynamic-dashboard-screenshot.mjs";
 import { waitForFlowDiagram } from "./flows/flow-diagram-screenshot.mjs";
 import { runInPinnedBrowser } from "./pinned-browser.mjs";
 import {

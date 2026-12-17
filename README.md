@@ -157,7 +157,7 @@ The nightly checks reject modified, staged, or untracked screenshot PNGs in both
 `app` and `src`.
 
 Reusable Storybook component screenshots stay under `src/components`, with their
-separate collision map in `scripts/screenshot-paths.mjs`. The component generator
+separate collision map in `scripts/screenshot-tooling/screenshot-paths.mjs`. The component generator
 rejects stories outside that owner tree, preventing legacy route Storybook output.
 Existing `src/agent` screenshots and `screenshots/app-shell` navbar crops are
 component/shell evidence, not full route baselines. Mobile overflow smoke captures
