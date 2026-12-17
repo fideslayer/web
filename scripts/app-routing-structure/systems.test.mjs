@@ -11,8 +11,12 @@ test("systems are managed as first-class cards with child environments", () => {
   const environmentSettingsView = read(
     "components/SettingsPage/environmentSettingsView.tsx",
   );
-  const environmentRow = read("components/SettingsPage/EnvironmentRow.tsx");
-  const systemCard = read("components/SettingsPage/SystemCard.tsx");
+  const environmentRow = read(
+    "components/SettingsPage/environment-list/EnvironmentRow.tsx",
+  );
+  const systemCard = read(
+    "components/SettingsPage/environment-list/SystemCard.tsx",
+  );
   const newSystemPage = read("app/[workspaceName]/systems/new/page.tsx");
   const surface = `${environmentSettings}\n${environmentSettingsView}\n${systemCard}\n${newSystemPage}`;
   assert.match(
@@ -238,7 +242,9 @@ test("system access management edits persisted members through the API", () => {
   assertFile("components/SettingsPage/system-members/SystemMembersManager.tsx");
   const api = read("api-modules/systems.ts");
   const apiClient = read("apiClient.ts");
-  const systemCard = read("components/SettingsPage/SystemCard.tsx");
+  const systemCard = read(
+    "components/SettingsPage/environment-list/SystemCard.tsx",
+  );
   const membersManager = read(
     "components/SettingsPage/system-members/SystemMembersManager.tsx",
   );
