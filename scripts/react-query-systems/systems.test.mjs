@@ -45,8 +45,12 @@ test("System IDs are stable routing, membership, and environment boundaries", ()
   const systemApi = source("api-modules/systems.ts");
   const environmentTypes = source("apiTypes.ts");
   const environmentDrafts = source("components/RunSetupPage/runEnvironment.ts");
-  const groups = source("components/SettingsPage/environmentSystemGroups.ts");
-  const card = source("components/SettingsPage/SystemCard.tsx");
+  const groups = source(
+    "components/SettingsPage/environment-list/environmentSystemGroups.ts",
+  );
+  const card = source(
+    "components/SettingsPage/environment-list/SystemCard.tsx",
+  );
   const environmentPage = source("app/environments/page.tsx");
 
   assert.match(systemApi, /getSystem: \(systemId: string\)/);
@@ -69,7 +73,9 @@ test("System rename persists the System record without rewriting environments", 
   const actions = source(
     "components/SettingsPage/environment-draft-state/environmentSettingsDraftActions.ts",
   );
-  const card = source("components/SettingsPage/SystemCard.tsx");
+  const card = source(
+    "components/SettingsPage/environment-list/SystemCard.tsx",
+  );
   const environmentPage = source("app/environments/page.tsx");
 
   assert.match(hooks, /useRenameSystemMutation/);

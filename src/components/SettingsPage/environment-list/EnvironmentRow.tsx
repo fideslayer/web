@@ -1,7 +1,7 @@
 import { Button, Card, Group, Stack, Text, TextInput } from "@mantine/core";
-import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
-import { useTranslation } from "../../i18n";
-import { MarkdownEditor } from "../MarkdownEditor/MarkdownEditor";
+import type { EnvironmentPromptDraft } from "../../RunSetupPage/runEnvironment";
+import { useTranslation } from "../../../i18n";
+import { MarkdownEditor } from "../../MarkdownEditor/MarkdownEditor";
 
 interface EnvironmentRowProps {
   environment: EnvironmentPromptDraft;

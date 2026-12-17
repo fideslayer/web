@@ -57,4 +57,9 @@ export const hi: McpAuthorizationCopy = {
   invalidTitle: "यह अनुरोध स्वीकृत नहीं किया जा सकता",
   invalidDescription:
     "ऐप ने ऐसा अनुरोध भेजा जिसे FidesLayer स्वीकार नहीं करता, इसलिए कुछ भी साझा नहीं हुआ। ऐप से फिर से कनेक्ट करें।",
+  expiredStatus: "लिंक की समय-सीमा समाप्त",
+  expiredTitle: "इस अनुरोध की समय-सीमा समाप्त हो गई",
+  expiredDescription:
+    "कुछ भी साझा नहीं हुआ। ऐप से फिर शुरू करें: Claude Code में /mcp चलाएँ।",
+  expiredAction: "FidesLayer खोलें",
 };

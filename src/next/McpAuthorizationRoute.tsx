@@ -4,7 +4,10 @@ import { workspaceApi } from "../api-modules/apiWorkspace";
 import { useWorkspacesQuery } from "../app/queries/workspaces/useWorkspacesQuery";
 import { AuthLoadingScreen } from "../auth/AuthRouteScreens";
 import { useAuthSession } from "../auth/auth-session-context";
-import { readAuthorizationRequest } from "../auth/mcp-authorization-request";
+import {
+  readAuthorizationRequest,
+  readRequestExpired,
+} from "../auth/mcp-authorization-request";
 import type {
   WorkspaceScope,
   WorkspaceStatus,
@@ -29,6 +32,7 @@ export default function McpAuthorizationRoute() {
 /** Signed-in person only: loads their workspaces and each workspace's systems, then shows the approval page. */
 function McpAuthorizationGate() {
   const request = useMemo(readAuthorizationRequest, []);
+  const expired = useMemo(readRequestExpired, []);
   const session = useAuthSession();
   const workspaces = useWorkspacesQuery();
   const list = workspaces.data ?? [];
@@ -57,6 +61,7 @@ function McpAuthorizationGate() {
         onRetry={() => void workspaces.refetch()}
         onSignOut={session?.onSignOut}
         request={request}
+        requestExpired={expired}
         userId={session?.userId}
         workspaceScopes={scopes}
         workspaces={status}

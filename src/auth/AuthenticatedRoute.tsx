@@ -1,4 +1,4 @@
-import { useCallback, useEffect, type ReactNode } from "react";
+import { useCallback, type ReactNode } from "react";
 import { useAppDispatch, useAppSelector } from "../app/hooks";
 import { queryClient } from "../app/queryClient";
 import { useDeleteAccountMutation } from "../app/queries/account";
@@ -9,6 +9,7 @@ import { authSignInRequired } from "../features/auth/auth-slice";
 import { setAuthServiceAccessTokenProvider } from "../generated/auth-service-client";
 import { setRegistryAccessTokenProvider } from "../generated/registry-client";
 import { useTranslation } from "../i18n";
+import { useSignInSession } from "./sign-in-state/use-sign-in-session";
 import { AuthErrorScreen, AuthLoadingScreen } from "./AuthRouteScreens";
 import { AuthenticatedSessionProviders } from "./AuthenticatedSessionProviders";
 import { SessionExpiredRoute } from "./SessionExpiredRoute";
@@ -16,7 +17,6 @@ import { UniversalEmailSignIn } from "./universal-email-sign-in/UniversalEmailSi
 import { setDiagnosticAccessTokenProvider } from "./diagnostics/auth0-diagnostic-attribution";
 import { auth0Config, devAuthBypassEnabled } from "./authConfig";
 import { useAuthSession } from "./session/auth-session";
-import { identifyProductAnalyticsUser } from "../product-analytics";
 import { DevelopmentAuthBypass } from "./DevelopmentAuthBypass";
 import { AuthCallbackStatus } from "./callback/AuthCallbackStatus";
 import { isAuthCallbackPath } from "./callback/auth-callback-path";
@@ -50,10 +50,7 @@ function AuthenticatedRouteWithAuth0({ children }: { children: ReactNode }) {
   } = useAuthSession();
   const deleteAccount = useDeleteAccountMutation();
   const dispatch = useAppDispatch();
-  useEffect(() => {
-    if (isAuthenticated && user?.sub)
-      identifyProductAnalyticsUser(user.sub, user.email);
-  }, [isAuthenticated, user?.sub, user?.email]);
+  useSignInSession(isAuthenticated, user);
   const reconnectRequestId = useAppSelector(selectAgentReconnectRequestId);
   const requiresSignIn = useAppSelector(selectAuthRequiresSignIn);
   const isAuthCallback = isAuthCallbackPath();

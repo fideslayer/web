@@ -9,7 +9,7 @@ name: Production image
 
 # GitHub Actions only builds and publishes images here; it does not run
 # tests, lints or the app build. Those run on pull requests in checks.yml
-# (nixos runner).
+# (GitHub-hosted runner).
 
 on:
   push:
@@ -33,7 +33,7 @@ jobs:
     name: Build and push production image
     # A manual run or re-run from another ref must not move `main` or deploy.
     if: github.ref == 'refs/heads/main'
-    runs-on: [self-hosted, nixos]
+    runs-on: ubuntu-latest
     # Covers a queued wait for the production deploy.
     timeout-minutes: 90
     steps:
