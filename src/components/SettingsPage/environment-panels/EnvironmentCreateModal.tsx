@@ -8,8 +8,8 @@ import {
   TextInput,
   Title,
 } from "@mantine/core";
-import { useTranslation } from "../../i18n";
-import { MarkdownEditor } from "../MarkdownEditor/MarkdownEditor";
+import { useTranslation } from "../../../i18n";
+import { MarkdownEditor } from "../../MarkdownEditor/MarkdownEditor";
 
 interface EnvironmentCreateModalProps {
   createDraft: {
