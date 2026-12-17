@@ -135,7 +135,7 @@ test("the hook and its scripts run their own tests plus one representative route
   for (const file of [
     ".husky/pre-push",
     "scripts/pre-push-budget.mjs",
-    "scripts/pre-push-scope.mjs",
+    "scripts/pre-push/pre-push-scope.mjs",
     "scripts/route-screenshots.mjs",
     "scripts/component-screenshots.mjs",
     "scripts/pinned-browser/in-pinned-browser.sh",
@@ -152,8 +152,11 @@ test("the hook and its scripts run their own tests plus one representative route
 });
 
 test("a unit test file under scripts/ is not a tooling change", () => {
-  assert.equal(touchesTooling(["scripts/husky-hooks.test.mjs"]), false);
-  const result = scope(["scripts/husky-hooks.test.mjs"]);
+  assert.equal(
+    touchesTooling(["scripts/pre-push/husky-hooks.test.mjs"]),
+    false,
+  );
+  const result = scope(["scripts/pre-push/husky-hooks.test.mjs"]);
   assert.equal(result.full, false);
   assert.deepEqual(result.testFiles, []);
   assert.deepEqual(result.routeOutputs, []);
@@ -200,7 +203,7 @@ test("a Storybook alias maps the package to its project file", () => {
   );
   assert.equal(legacyAliases["next/link"], "src/legacy/next-link.tsx");
   const aliasFile = readFileSync(
-    join(dirname(fileURLToPath(import.meta.url)), "legacy-next-aliases.ts"),
+    join(dirname(fileURLToPath(import.meta.url)), "../legacy-next-aliases.ts"),
     "utf8",
   );
   for (const target of Object.values(legacyAliases)) {
@@ -226,7 +229,7 @@ test("shell assignments quote paths safely and carry the test list", () => {
     full: false,
     build: true,
     allStories: false,
-    testFiles: ["scripts/husky-hooks.test.mjs"],
+    testFiles: ["scripts/pre-push/husky-hooks.test.mjs"],
     routeOutputs: ["app/[a]/screenshots/x.png"],
     storyFiles: ["src/a'b.stories.tsx"],
   });
@@ -234,7 +237,7 @@ test("shell assignments quote paths safely and carry the test list", () => {
   assert.match(text, /^PRE_PUSH_BUILD=1$/m);
   assert.match(
     text,
-    /^PRE_PUSH_TEST_FILES='scripts\/husky-hooks\.test\.mjs'$/m,
+    /^PRE_PUSH_TEST_FILES='scripts\/pre-push\/husky-hooks\.test\.mjs'$/m,
   );
   assert.match(
     text,

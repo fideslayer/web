@@ -12,7 +12,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { test } from "vitest";
 
-const webRoot = resolve(import.meta.dirname, "..");
+const webRoot = resolve(import.meta.dirname, "../..");
 
 function nightly() {
   return readFileSync(
@@ -39,7 +39,7 @@ test("pre-commit gives staged source files fast local lint feedback", () => {
 
   assert.deepEqual(knip.entry, [
     "lint-staged.pre-commit.config.mjs",
-    "scripts/pre-push-scope.mjs",
+    "scripts/pre-push/pre-push-scope.mjs",
     "src/agent/thread-reload-fixture.tsx",
     "vitest.i18n-failure.config.ts",
   ]);
