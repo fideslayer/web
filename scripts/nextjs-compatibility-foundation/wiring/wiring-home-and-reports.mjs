@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
-import { read } from "./read.mjs";
+import { read } from "../read.mjs";
 
 /** Route wiring: health check, home, reports and new report. */
 export function checkWiringHomeAndReports() {
@@ -10,13 +10,13 @@ export function checkWiringHomeAndReports() {
   assert.match(config, /auth\/v1\/workspaces/);
   assert.match(config, /oauth-authorization-server/);
   assert.equal(
-    existsSync(new URL("../../pages/api/healthz.next.ts", import.meta.url)),
+    existsSync(new URL("../../../pages/api/healthz.next.ts", import.meta.url)),
     true,
   );
   assert.equal(
     existsSync(
       new URL(
-        "../../pages/api/internal/auth/workspaces/[[...path]].next.ts",
+        "../../../pages/api/internal/auth/workspaces/[[...path]].next.ts",
         import.meta.url,
       ),
     ),
@@ -25,7 +25,7 @@ export function checkWiringHomeAndReports() {
   assert.equal(
     existsSync(
       new URL(
-        "../../pages/api/oauth-authorization-server.next.ts",
+        "../../../pages/api/oauth-authorization-server.next.ts",
         import.meta.url,
       ),
     ),

@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
-import { read } from "./read.mjs";
+import { read } from "../read.mjs";
 
 /** Route files: system reports, then package.json and config values. */
 export function checkFilePresenceReportsAndConfig() {
   assert.equal(
     existsSync(
       new URL(
-        "../../app/workspace/[workspaceName]/systems/[systemId]/reports/page.next.tsx",
+        "../../../app/workspace/[workspaceName]/systems/[systemId]/reports/page.next.tsx",
         import.meta.url,
       ),
     ),
@@ -16,7 +16,7 @@ export function checkFilePresenceReportsAndConfig() {
   assert.equal(
     existsSync(
       new URL(
-        "../../pages/systems/[systemId]/runs/history.next.tsx",
+        "../../../pages/systems/[systemId]/runs/history.next.tsx",
         import.meta.url,
       ),
     ),
@@ -25,7 +25,7 @@ export function checkFilePresenceReportsAndConfig() {
   assert.equal(
     existsSync(
       new URL(
-        "../../pages/workspace/[workspaceName]/systems/[systemId]/runs/history.next.tsx",
+        "../../../pages/workspace/[workspaceName]/systems/[systemId]/runs/history.next.tsx",
         import.meta.url,
       ),
     ),
@@ -34,7 +34,7 @@ export function checkFilePresenceReportsAndConfig() {
   assert.equal(
     existsSync(
       new URL(
-        "../../app/systems/[systemId]/runs/history/page.next.tsx",
+        "../../../app/systems/[systemId]/runs/history/page.next.tsx",
         import.meta.url,
       ),
     ),
@@ -43,7 +43,7 @@ export function checkFilePresenceReportsAndConfig() {
   assert.equal(
     existsSync(
       new URL(
-        "../../app/systems/[systemId]/settings/page.next.tsx",
+        "../../../app/systems/[systemId]/settings/page.next.tsx",
         import.meta.url,
       ),
     ),
@@ -52,7 +52,7 @@ export function checkFilePresenceReportsAndConfig() {
   assert.equal(
     existsSync(
       new URL(
-        "../../app/systems/[systemId]/settings/SystemSettingsClient.tsx",
+        "../../../app/systems/[systemId]/settings/SystemSettingsClient.tsx",
         import.meta.url,
       ),
     ),
@@ -61,7 +61,7 @@ export function checkFilePresenceReportsAndConfig() {
   assert.equal(
     existsSync(
       new URL(
-        "../../pages/systems/[systemId]/environments.next.tsx",
+        "../../../pages/systems/[systemId]/environments.next.tsx",
         import.meta.url,
       ),
     ),
@@ -70,7 +70,7 @@ export function checkFilePresenceReportsAndConfig() {
   assert.equal(
     existsSync(
       new URL(
-        "../../app/workspace/[workspaceName]/systems/[systemId]/runs/history/page.next.tsx",
+        "../../../app/workspace/[workspaceName]/systems/[systemId]/runs/history/page.next.tsx",
         import.meta.url,
       ),
     ),
@@ -79,7 +79,7 @@ export function checkFilePresenceReportsAndConfig() {
   assert.equal(
     existsSync(
       new URL(
-        "../../app/systems/[systemId]/runs/history/SystemRunHistoryClient.tsx",
+        "../../../app/systems/[systemId]/runs/history/SystemRunHistoryClient.tsx",
         import.meta.url,
       ),
     ),
@@ -88,7 +88,7 @@ export function checkFilePresenceReportsAndConfig() {
   assert.equal(
     existsSync(
       new URL(
-        "../../app/systems/[systemId]/environments/page.next.tsx",
+        "../../../app/systems/[systemId]/environments/page.next.tsx",
         import.meta.url,
       ),
     ),
@@ -97,7 +97,7 @@ export function checkFilePresenceReportsAndConfig() {
   assert.equal(
     existsSync(
       new URL(
-        "../../app/systems/[systemId]/environments/SystemEnvironmentsClient.tsx",
+        "../../../app/systems/[systemId]/environments/SystemEnvironmentsClient.tsx",
         import.meta.url,
       ),
     ),
@@ -106,7 +106,7 @@ export function checkFilePresenceReportsAndConfig() {
   assert.equal(
     existsSync(
       new URL(
-        "../../pages/workspace/[workspaceName]/systems/[systemId]/settings.next.tsx",
+        "../../../pages/workspace/[workspaceName]/systems/[systemId]/settings.next.tsx",
         import.meta.url,
       ),
     ),
@@ -115,7 +115,7 @@ export function checkFilePresenceReportsAndConfig() {
   assert.equal(
     existsSync(
       new URL(
-        "../../app/workspace/[workspaceName]/systems/[systemId]/settings/page.next.tsx",
+        "../../../app/workspace/[workspaceName]/systems/[systemId]/settings/page.next.tsx",
         import.meta.url,
       ),
     ),
@@ -124,7 +124,7 @@ export function checkFilePresenceReportsAndConfig() {
   assert.equal(
     existsSync(
       new URL(
-        "../../app/[workspaceName]/systems/[systemId]/settings/page.next.tsx",
+        "../../../app/[workspaceName]/systems/[systemId]/settings/page.next.tsx",
         import.meta.url,
       ),
     ),
@@ -133,7 +133,7 @@ export function checkFilePresenceReportsAndConfig() {
   assert.equal(
     existsSync(
       new URL(
-        "../../pages/workspace/[workspaceName]/systems/[systemId]/environments.next.tsx",
+        "../../../pages/workspace/[workspaceName]/systems/[systemId]/environments.next.tsx",
         import.meta.url,
       ),
     ),
@@ -142,7 +142,7 @@ export function checkFilePresenceReportsAndConfig() {
   assert.equal(
     existsSync(
       new URL(
-        "../../app/workspace/[workspaceName]/systems/[systemId]/environments/page.next.tsx",
+        "../../../app/workspace/[workspaceName]/systems/[systemId]/environments/page.next.tsx",
         import.meta.url,
       ),
     ),
@@ -150,14 +150,17 @@ export function checkFilePresenceReportsAndConfig() {
   );
   assert.equal(
     existsSync(
-      new URL("../../pages/[userId]/workspace/new.next.tsx", import.meta.url),
+      new URL(
+        "../../../pages/[userId]/workspace/new.next.tsx",
+        import.meta.url,
+      ),
     ),
     false,
   );
   assert.equal(
     existsSync(
       new URL(
-        "../../app/[workspaceName]/workspace/new/page.next.tsx",
+        "../../../app/[workspaceName]/workspace/new/page.next.tsx",
         import.meta.url,
       ),
     ),
@@ -166,7 +169,7 @@ export function checkFilePresenceReportsAndConfig() {
   assert.equal(
     existsSync(
       new URL(
-        "../../app/[workspaceName]/workspace/new/NewWorkspaceClient.tsx",
+        "../../../app/[workspaceName]/workspace/new/NewWorkspaceClient.tsx",
         import.meta.url,
       ),
     ),
@@ -175,7 +178,7 @@ export function checkFilePresenceReportsAndConfig() {
   assert.equal(
     existsSync(
       new URL(
-        "../../pages/user-settings/token-access.next.tsx",
+        "../../../pages/user-settings/token-access.next.tsx",
         import.meta.url,
       ),
     ),
