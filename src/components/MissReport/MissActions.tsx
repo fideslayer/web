@@ -3,7 +3,7 @@ import {
   MISS_ACTION_KINDS,
   type MissAction,
   type MissActionKind,
-} from "../../missTypes";
+} from "../../coverage/miss-types";
 import {
   useMissReportText,
   type MissReportTextKey,

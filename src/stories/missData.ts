@@ -1,4 +1,4 @@
-import type { MissReport } from "../missTypes";
+import type { MissReport } from "../coverage/miss-types";
 
 // The late miss on auth-service#263: Gmail auto-links addresses in the invite email.
 export const MISS_263: MissReport = {

@@ -1,4 +1,7 @@
-import { rerunnableRuns, type MissReport as Report } from "../../missTypes";
+import {
+  rerunnableRuns,
+  type MissReport as Report,
+} from "../../coverage/miss-types";
 import {
   useMissText,
   type MissTextKey,
@@ -84,7 +87,7 @@ export function MissReport({
           </tbody>
         </table>
       </div>
-      <aside className="miss-panel">
+      <div className="miss-panel">
         <MissActions
           actions={report.actions}
           onApply={onApply}
@@ -98,7 +101,7 @@ export function MissReport({
         >
           {t("ui.missReport.rerun", { count: rerun.length })}
         </button>
-      </aside>
+      </div>
     </section>
   );
 }
