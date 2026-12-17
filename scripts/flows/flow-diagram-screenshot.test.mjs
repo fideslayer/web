@@ -67,7 +67,7 @@ test("Flow detail captures saved diagram separately from the existing empty stat
     "utf8",
   );
   const fixtures = readFileSync(
-    new URL("../next-navigation-fixtures.mjs", import.meta.url),
+    new URL("../next-navigation/next-navigation-fixtures.mjs", import.meta.url),
     "utf8",
   );
   assert.ok(fixtures.includes("body = savedDiagramFlow"));
