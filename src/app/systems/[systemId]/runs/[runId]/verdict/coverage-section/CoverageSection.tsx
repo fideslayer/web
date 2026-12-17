@@ -2,6 +2,7 @@ import { useParams, useSearchParams } from "next/navigation";
 import { AppHeader } from "../../../../../../AppHeader/AppHeader";
 import { useRunEvidenceQuery } from "../../../../../../queries/runDetails";
 import { CoverageVerdict } from "../../../../../../../components/CoverageVerdict/CoverageVerdict";
+import { ProposalList } from "./ProposalList";
 import { useRunVerdictText } from "../run-verdict-state";
 import { RunVerdictPage } from "../RunVerdictPage";
 import {
@@ -39,6 +40,7 @@ export function CoverageSection() {
         reviewer={readReviewer(evidence)}
         subtitle={t("ui.runVerdict.headSha", { sha: sha.slice(0, 7) })}
       />
+      <ProposalList plan={evidence?.run.plan} runId={runId} />
     </>
   );
 }
