@@ -26,7 +26,8 @@ describe("registry client", () => {
     vi.stubGlobal("location", { origin: "http://web.test" });
     const { registryClient, setRegistryAccessTokenProvider } =
       await import("./registry-client");
-    const { setActiveRegistryWorkspace } = await import("../registry-access");
+    const { setActiveRegistryWorkspace } =
+      await import("../registry/registry-access");
 
     setRegistryAccessTokenProvider(async () => "user-token");
     setActiveRegistryWorkspace("ws-1");
@@ -59,7 +60,8 @@ describe("registry client", () => {
     vi.stubGlobal("location", { origin: "http://web.test" });
     const { registryClient, setRegistryAccessTokenProvider } =
       await import("./registry-client");
-    const { setActiveRegistryWorkspace } = await import("../registry-access");
+    const { setActiveRegistryWorkspace } =
+      await import("../registry/registry-access");
 
     setRegistryAccessTokenProvider(async () => "user-token");
     setActiveRegistryWorkspace("ws-1");

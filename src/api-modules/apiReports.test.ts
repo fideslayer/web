@@ -4,7 +4,7 @@ import { workflowApi } from "./apiWorkflows";
 import {
   getRegistryAccess,
   setActiveRegistryWorkspace,
-} from "../registry-access";
+} from "../registry/registry-access";
 
 // Warm the scoped-token cache so each test counts only its registry calls.
 beforeEach(async () => {

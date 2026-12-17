@@ -10,7 +10,7 @@ import type { ReactNode } from "react";
 import { useWorkspacesQuery } from "../app/queries/workspaces/useWorkspacesQuery";
 import { UnauthorizedWorkspaceRequestError } from "../generated/auth-service-client";
 import type { components } from "../generated/auth-service";
-import { setActiveRegistryWorkspace } from "../registry-access";
+import { setActiveRegistryWorkspace } from "../registry/registry-access";
 
 type Workspace = components["schemas"]["Workspace"];
 

@@ -1,7 +1,7 @@
 import {
   getRegistryAccess,
   setRegistryUserTokenProvider,
-} from "./registry-access";
+} from "./registry/registry-access";
 
 type AccessTokenProvider = () => Promise<string | null>;
 
