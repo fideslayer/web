@@ -1,4 +1,4 @@
-import type { RedirectLoginOptions } from "@auth0/auth0-react";
+import type { AuthLoginOptions } from "./session/auth-session-types";
 import { useEffect, useState } from "react";
 import {
   EMAIL_CODE_COOLDOWN_SECONDS,
@@ -10,7 +10,7 @@ import {
 import type { EmailCodeStatus } from "./EmailCodeStatusLine";
 import { EmailCodeEntryView } from "./EmailCodeEntryView";
 
-type LoginWithRedirect = (options?: RedirectLoginOptions) => Promise<void>;
+type LoginWithRedirect = (options?: AuthLoginOptions) => Promise<void>;
 
 // The sign-in page renders this after it sends the code.
 export function EmailCodeEntry({
