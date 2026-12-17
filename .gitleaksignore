@@ -1,0 +1,12 @@
+# Public client identifiers (PostHog project key, Auth0 SPA client id) and a fake JWT in a test.
+d1f09ed2d9c7761217e96f541026f475a78115e1:.github/workflows/staging-image.yml:generic-api-key:96
+d1f09ed2d9c7761217e96f541026f475a78115e1:.github/workflows/production-image.yml:generic-api-key:126
+967182ba62a5ef95e476358ba192ec6536f0fcfd:.github/workflows/staging-image.yml:generic-api-key:79
+967182ba62a5ef95e476358ba192ec6536f0fcfd:.github/workflows/production-image.yml:generic-api-key:81
+c64afffceccd4757651406c20db73627932a1a92:.github/workflows/staging-image.yml:generic-api-key:79
+c64afffceccd4757651406c20db73627932a1a92:.github/workflows/production-image.yml:generic-api-key:81
+ee63ca3d02038f3f65343f0f6703dc8b4f89038b:.github/workflows/staging-image.yml:generic-api-key:79
+ee63ca3d02038f3f65343f0f6703dc8b4f89038b:.github/workflows/production-image.yml:generic-api-key:81
+3f3fe2173c690526587f7c627b5ab494a1bf61f9:.github/workflows/production-image.yml:generic-api-key:71
+66ac63c572387ef4456c4296ca1b6b6bf6549553:.github/workflows/production-image.yml:generic-api-key:71
+f470e929a6a9f6db9cd7b3671a835cb0d5b6e471:src/auth/auth0-token-diagnostics.spec.ts:generic-api-key:14
