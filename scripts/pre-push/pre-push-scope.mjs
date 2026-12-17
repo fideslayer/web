@@ -6,9 +6,9 @@ import { readFileSync, statSync, existsSync } from "node:fs";
 import { dirname, join, posix, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
-import { routes } from "./route-screenshot-manifest.mjs";
+import { routes } from "../route-screenshot-manifest.mjs";
 
-const webRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const webRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 
 // Full set: these files can change the result of every check.
 // Submodules (design-system, assets) are shared code and tooling.
@@ -33,8 +33,8 @@ const toolingPatterns = [/^\.husky\//, /^scripts\/(?!.*\.test\.)/];
 
 // Tests that exercise the hook and the capture scripts.
 export const toolingTestFiles = [
-  "scripts/husky-hooks.test.mjs",
-  "scripts/pre-push-scope.test.mjs",
+  "scripts/pre-push/husky-hooks.test.mjs",
+  "scripts/pre-push/pre-push-scope.test.mjs",
   "scripts/route-screenshot-manifest.test.mjs",
   "scripts/route-screenshot-support/route-screenshots-mock-routing.test.mjs",
   "scripts/component-screenshot-policy.test.mjs",
