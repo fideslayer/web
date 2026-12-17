@@ -5,7 +5,7 @@ import {
   type UseMutationResult,
   type UseQueryResult,
 } from "@tanstack/react-query";
-import { api } from "../../api";
+import { api } from "../../../api";
 
 const tokenAttributeProfileQueryKey = ["token-attribute-profile"] as const;
 

@@ -1,5 +1,5 @@
 import { useMutation, type UseMutationResult } from "@tanstack/react-query";
-import { api } from "../../api";
+import { api } from "../../../api";
 
 /**
  * Deletes the authenticated principal's product and identity records.

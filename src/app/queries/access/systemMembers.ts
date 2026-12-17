@@ -1,6 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { api } from "../../api";
-import type { SystemMember, SystemMemberRole } from "../../systemAccessTypes";
+import { api } from "../../../api";
+import type {
+  SystemMember,
+  SystemMemberRole,
+} from "../../../systemAccessTypes";
 
 const systemMemberQueryKey = (systemId: string) =>
   ["system-members", systemId] as const;
