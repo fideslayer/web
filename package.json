@@ -107,7 +107,7 @@
     "stylelint": "^17.14.1",
     "tsx": "^4.23.11",
     "typescript": "^5.7.2",
-    "vite": "^6.0.5",
+    "vite": "^6.4.6",
     "vitest": "^4.1.10"
   },
   "lint-staged": {
