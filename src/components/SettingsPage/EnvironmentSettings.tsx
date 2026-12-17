@@ -1,9 +1,9 @@
 import { EnvironmentSaveBar } from "./environmentSettingsView";
 import { EnvironmentManagementEditor } from "./EnvironmentManagementEditor";
 import { EnvironmentEditor } from "./environmentSettingsEditor";
-import { EnvironmentSummary } from "./environmentSettingsSummary";
-import { EnvironmentRunImpact } from "./environmentRunImpact";
-import { EnvironmentCreateModal } from "./EnvironmentCreateModal";
+import { EnvironmentSummary } from "./environment-panels/environmentSettingsSummary";
+import { EnvironmentRunImpact } from "./environment-panels/environmentRunImpact";
+import { EnvironmentCreateModal } from "./environment-panels/EnvironmentCreateModal";
 import { EnvironmentSettingsResourceState } from "./resource-state/EnvironmentSettingsResourceState";
 
 import "./system-settings.css";
