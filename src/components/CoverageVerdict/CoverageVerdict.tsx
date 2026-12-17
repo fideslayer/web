@@ -38,20 +38,14 @@ export function CoverageVerdict({ items, subtitle }: CoverageVerdictProps) {
             })
           : t("ui.coverage.reasonGo", { total: summary.total });
   return (
-    <section className="coverage-verdict" aria-labelledby="coverage-word">
-      <div className="coverage-main">
-        <p className="coverage-kicker">{subtitle}</p>
-        <h1
-          className={`coverage-word coverage-word-${summary.state}`}
-          id="coverage-word"
-        >
+    <section className="vcov-verdict" aria-labelledby="vcov-word">
+      <div className="vcov-main">
+        <p className="vcov-kicker">{subtitle}</p>
+        <h1 className={`vcov-word vcov-word-${summary.state}`} id="vcov-word">
           {summary.state === "go" ? "GO" : "NO-GO"}
         </h1>
-        <p className="coverage-reason">{reason}</p>
-        <table
-          className="coverage-table"
-          aria-label={t("ui.coverage.tableLabel")}
-        >
+        <p className="vcov-reason">{reason}</p>
+        <table className="vcov-table" aria-label={t("ui.coverage.tableLabel")}>
           <thead>
             <tr>
               <th scope="col">{t("ui.coverage.changes")}</th>
@@ -63,9 +57,7 @@ export function CoverageVerdict({ items, subtitle }: CoverageVerdictProps) {
             {items.map((item) => (
               <tr
                 key={item.area_id}
-                className={
-                  item.status === "checked" ? undefined : "coverage-gap"
-                }
+                className={item.status === "checked" ? undefined : "vcov-gap"}
               >
                 <td>
                   {item.title}
@@ -79,9 +71,7 @@ export function CoverageVerdict({ items, subtitle }: CoverageVerdictProps) {
                   )}
                 </td>
                 <td>
-                  <span
-                    className={`coverage-status coverage-status-${item.status}`}
-                  >
+                  <span className={`vcov-status vcov-status-${item.status}`}>
                     {t(STATUS_KEY[item.status])}
                   </span>
                 </td>
@@ -89,7 +79,7 @@ export function CoverageVerdict({ items, subtitle }: CoverageVerdictProps) {
             ))}
           </tbody>
         </table>
-        <p className="coverage-rule">{t("ui.coverage.rule")}</p>
+        <p className="vcov-rule">{t("ui.coverage.rule")}</p>
       </div>
     </section>
   );

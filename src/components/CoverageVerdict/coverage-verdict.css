@@ -1,11 +1,11 @@
 /* Swiss coverage verdict (owner-approved mockup, gist 55528963). Fits 1440 x 900. */
-.coverage-verdict {
+.vcov-verdict {
   background: var(--fl-color-paper);
   box-sizing: border-box;
   color: var(--fl-color-ink);
   padding: var(--fl-layout-space-8) var(--fl-layout-space-16);
 }
-.coverage-kicker {
+.vcov-kicker {
   color: var(--fl-color-muted);
   font-size: 0.8125rem;
   font-weight: 500;
@@ -13,30 +13,30 @@
   margin: 0;
   text-transform: uppercase;
 }
-.coverage-word {
+.vcov-word {
   font-size: 3.5rem;
   letter-spacing: -0.03em;
   line-height: 1;
   margin: var(--fl-layout-space-2) 0;
 }
-.coverage-word-go {
+.vcov-word-go {
   color: var(--fl-color-go);
 }
-.coverage-word-no-go {
+.vcov-word-no-go {
   color: var(--fl-color-nogo);
 }
-.coverage-reason {
+.vcov-reason {
   border-bottom: 0.25rem solid currentColor;
   font-size: 1.25rem;
   line-height: 1.4;
   margin: 0 0 var(--fl-layout-space-6);
   padding-bottom: var(--fl-layout-space-6);
 }
-.coverage-table {
+.vcov-table {
   border-collapse: collapse;
   width: 100%;
 }
-.coverage-table th {
+.vcov-table th {
   color: var(--fl-color-muted);
   font-size: 0.8125rem;
   font-weight: 500;
@@ -45,20 +45,20 @@
   text-align: start;
   text-transform: uppercase;
 }
-.coverage-table td {
+.vcov-table td {
   border-top: var(--fl-stroke-width-default) solid currentColor;
   line-height: 1.4;
   padding: var(--fl-layout-space-3) var(--fl-layout-space-3)
     var(--fl-layout-space-3) 0;
   vertical-align: top;
 }
-.coverage-table small {
+.vcov-table small {
   color: var(--fl-color-muted);
   display: block;
   font-size: 0.8125rem;
   overflow-wrap: anywhere;
 }
-.coverage-status {
+.vcov-status {
   border: var(--fl-stroke-width-default) solid currentColor;
   display: inline-block;
   font-size: 0.75rem;
@@ -68,11 +68,11 @@
   text-transform: uppercase;
   white-space: nowrap;
 }
-.coverage-status-not_checked,
-.coverage-status-failed {
+.vcov-status-not_checked,
+.vcov-status-failed {
   color: var(--fl-color-nogo);
 }
-.coverage-rule {
+.vcov-rule {
   border-top: var(--fl-stroke-width-default) solid var(--fl-color-rule);
   color: var(--fl-color-muted);
   font-size: 0.875rem;
@@ -80,7 +80,7 @@
   padding-top: var(--fl-layout-space-3);
 }
 @media (max-width: 45rem) {
-  .coverage-verdict {
+  .vcov-verdict {
     padding: var(--fl-layout-space-4) var(--fl-layout-space-6);
   }
 }
