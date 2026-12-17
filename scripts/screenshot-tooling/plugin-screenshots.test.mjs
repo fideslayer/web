@@ -10,7 +10,7 @@ import {
   storyScreenshotPath,
 } from "./screenshot-paths.mjs";
 
-const webRoot = resolve(import.meta.dirname, "..");
+const webRoot = resolve(import.meta.dirname, "../..");
 const clock = `${dashboardPluginsRoot}/clock`;
 const story = {
   id: "clock--utc",
