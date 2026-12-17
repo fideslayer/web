@@ -228,7 +228,7 @@ jobs:
             export NEXT_DIST_DIR=node_modules/.cache/next-prod
             export NEXT_TSCONFIG_PATH=tsconfig.next.json
             pnpm build:next
-            node scripts/check-next-bundle-size.mjs
+            node scripts/bundle-size/check-next-bundle-size.mjs
           else
             echo "No app code changed: build skipped."
           fi

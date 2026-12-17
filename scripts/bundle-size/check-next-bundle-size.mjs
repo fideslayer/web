@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 import { evaluateBundleBudget } from "./next-bundle-size.mjs";
 
-const webRoot = fileURLToPath(new URL("..", import.meta.url));
+const webRoot = fileURLToPath(new URL("../..", import.meta.url));
 // The checks workflow builds into node_modules/.cache/next-prod; a local build uses .next.
 const distDir = process.env.NEXT_DIST_DIR ?? ".next";
 const readJson = (path) =>

@@ -11,7 +11,7 @@
     "build": "tsc -b && next build",
     "build:next": "next build",
     "start:next": "next start",
-    "check:chunks": "pnpm build && node scripts/check-next-bundle-size.mjs",
+    "check:chunks": "pnpm build && node scripts/bundle-size/check-next-bundle-size.mjs",
     "generate:manager-client": "openapi-typescript http://127.0.0.1:5790/api-docs/openapi.json -o src/generated/runtime-agent-manager.ts",
     "generate:registry-client": "node scripts/generate-registry-client.mjs",
     "preview": "next start",
