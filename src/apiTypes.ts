@@ -211,7 +211,10 @@ type NormalizedRunFields = {
  * environment key derived once at the API boundary.
  */
 export type Run = Omit<RegistryRun, keyof NormalizedRunFields | "environment"> &
-  NormalizedRunFields;
+  NormalizedRunFields & {
+    /** Set by the registry trust epic; text-only evidence is "weaker". */
+    evidence_strength?: "strong" | "standard" | "weaker" | null;
+  };
 
 export type ManagerContainerSnapshot =
   managerComponents["schemas"]["ContainerStateSnapshot"];
@@ -255,6 +258,10 @@ export interface Evidence {
   reviewed_by?: string | null;
   reviewed_via?: "person" | "agent" | null;
   reviewed_display_name?: string | null;
+  /** Real reviewer kind, derived from the channel; set by the registry trust epic. */
+  reviewer_kind?: "agent" | "human" | null;
+  on_behalf_of_name?: string | null;
+  self_approved?: boolean | null;
 }
 
 type RegistryEvidenceArtifactSummary =
