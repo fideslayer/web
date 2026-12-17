@@ -9,7 +9,7 @@ import {
   chooseSignInState,
   readLastSignIn,
   type LastSignIn,
-} from "../last-sign-in";
+} from "../sign-in-state/last-sign-in";
 
 type LoginWithRedirect = (options?: RedirectLoginOptions) => Promise<void>;
 

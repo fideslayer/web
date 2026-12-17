@@ -1,4 +1,4 @@
-import type { Locale } from "../i18n";
+import type { Locale } from "../../i18n";
 
 // Figma D7 copy: state A (first visit) and state B (welcome back). Like the other sign-in
 // copy, it lives beside the lazy sign-in view, not in the shared translation table.

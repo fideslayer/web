@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { identifyProductAnalyticsUser } from "../product-analytics";
+import { identifyProductAnalyticsUser } from "../../product-analytics";
 import { recordSuccessfulSignIn } from "./last-sign-in";
 
 // Runs after Auth0 settles. A signed-in user is identified, and the sign-in is saved

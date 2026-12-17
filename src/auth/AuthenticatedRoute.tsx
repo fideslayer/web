@@ -10,7 +10,7 @@ import { authSignInRequired } from "../features/auth/auth-slice";
 import { setAuthServiceAccessTokenProvider } from "../generated/auth-service-client";
 import { setRegistryAccessTokenProvider } from "../generated/registry-client";
 import { useTranslation } from "../i18n";
-import { useSignInSession } from "./use-sign-in-session";
+import { useSignInSession } from "./sign-in-state/use-sign-in-session";
 import { AuthErrorScreen, AuthLoadingScreen } from "./AuthRouteScreens";
 import { AuthenticatedSessionProviders } from "./AuthenticatedSessionProviders";
 import { SessionExpiredRoute } from "./SessionExpiredRoute";

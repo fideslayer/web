@@ -12,7 +12,7 @@ import { EMAIL_SIGN_IN_COPY } from "./email-sign-in-copy";
 import { sendMagicLink } from "./magic-link";
 import { useSendEmailCode } from "./use-send-email-code";
 import { SwissAuthLayout } from "./SwissAuthLayout";
-import type { SignInState } from "./last-sign-in";
+import type { SignInState } from "./sign-in-state/last-sign-in";
 
 type LoginWithRedirect = (options?: RedirectLoginOptions) => Promise<void>;
 
