@@ -4,7 +4,7 @@ import type {
   ManagerRuntimeArtifact,
 } from "../apiTypes";
 import { adapterStatus } from "./evidence-fixtures/adapterData";
-import { artifactManifest } from "./artifactManifestData";
+import { artifactManifest } from "./run-evidence/artifactManifestData";
 import { readyArtifactSummary } from "./evidence-fixtures/artifactSummaries";
 import { comparison } from "./evidence-fixtures/comparisonData";
 import { parallelism, parentReview } from "./evidence-fixtures/parallelData";

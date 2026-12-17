@@ -1,4 +1,4 @@
-import type { ArtifactReference, ManagerRuntimeArtifact } from "../apiTypes";
+import type { ArtifactReference, ManagerRuntimeArtifact } from "../../apiTypes";
 
 export function artifactManifest(
   artifacts: ManagerRuntimeArtifact[],
