@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
-import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
-import { useSystemsQuery } from "../../app/queries/systems";
-import { useRenameSystemMutation } from "../../app/queries/workspaceData";
+import type { EnvironmentPromptDraft } from "../../RunSetupPage/runEnvironment";
+import { useSystemsQuery } from "../../../app/queries/systems";
+import { useRenameSystemMutation } from "../../../app/queries/workspaceData";
 import {
   emptyEnvironmentDraft,
   useEnvironmentSettingsDraftActions,
