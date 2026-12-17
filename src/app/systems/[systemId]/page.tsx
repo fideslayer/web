@@ -6,7 +6,6 @@ import { Alert, Button, Group, Loader, Stack, Text } from "@mantine/core";
 import "../../../components/SettingsPage/settings-page.part-3.css";
 import { useMissText } from "../../../components/MissReportForm/miss-form.translation";
 import { useTranslation } from "../../../i18n";
-import { APP_PATHS } from "../../paths";
 import { useSystemQuery } from "../../queries/workspaceData";
 import { SystemAccessReadinessCard } from "./SystemAccessReadinessCard";
 import { SystemEnvironmentReadinessCard } from "./SystemEnvironmentReadinessCard";
@@ -36,6 +35,7 @@ export function SystemPage() {
     runHistoryPath,
     runPath,
     runsPath,
+    missNewPath,
     settingsPath,
   } = systemDashboardPaths({
     systemId: decodedSystemId,
@@ -92,10 +92,7 @@ export function SystemPage() {
               <h3>{missText("ui.miss.formTitle")}</h3>
               <p className="muted">{missText("ui.miss.formIntro")}</p>
             </div>
-            <Link
-              className="use-in-run-link"
-              href={APP_PATHS.systemMissNew(decodedSystemId)}
-            >
+            <Link className="use-in-run-link" href={missNewPath}>
               {missText("ui.miss.submit")}
             </Link>
           </div>
