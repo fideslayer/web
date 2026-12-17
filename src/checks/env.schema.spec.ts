@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { normalizeClientEnv, parseClientEnv } from "./env.schema";
+import { normalizeClientEnv, parseClientEnv } from "../env.schema";
 
 describe("blank client env values", () => {
   it("treats a blank optional traces endpoint as unset without throwing", () => {
