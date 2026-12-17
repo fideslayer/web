@@ -162,3 +162,7 @@ rejects stories outside that owner tree, preventing legacy route Storybook outpu
 Existing `src/agent` screenshots and `screenshots/app-shell` navbar crops are
 component/shell evidence, not full route baselines. Mobile overflow smoke captures
 remain temporary diagnostic artifacts.
+
+## License
+
+The web app is source-available under the [Functional Source License, Version 1.1, ALv2 Future License](LICENSE.md) (FSL-1.1-ALv2). You may use it for any purpose except a competing use. Each version becomes available under the Apache License, Version 2.0, two years after its release.
