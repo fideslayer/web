@@ -22,7 +22,7 @@ import {
   viewportSizes,
   viewportSuffix,
 } from "./route-screenshot-manifest.mjs";
-import { startMockServer } from "./next-navigation-fixtures.mjs";
+import { startMockServer } from "./next-navigation/next-navigation-fixtures.mjs";
 import { fetchFixtureRoute } from "./route-screenshot-support/route-fixture-fetch.mjs";
 
 import { verifyDynamicDashboard } from "./screenshot-tooling/dynamic-dashboard-screenshot.mjs";

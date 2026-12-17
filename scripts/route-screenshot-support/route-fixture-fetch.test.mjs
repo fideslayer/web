@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "vitest";
 import { chromium } from "playwright";
-import { startMockServer } from "../next-navigation-fixtures.mjs";
+import { startMockServer } from "../next-navigation/next-navigation-fixtures.mjs";
 import { fetchFixtureRoute } from "./route-fixture-fetch.mjs";
 
 async function probe({
