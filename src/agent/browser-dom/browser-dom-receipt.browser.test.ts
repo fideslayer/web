@@ -1,6 +1,6 @@
 import { expect, onTestFinished, test, vi } from "vitest";
 import { watchAssistantReceipt } from "./browser-dom-receipt";
-import { createBrowserRun } from "../browser-run-receipt";
+import { createBrowserRun } from "../browser-run/browser-run-receipt";
 
 function message(id: string) {
   const element = document.createElement("div");
