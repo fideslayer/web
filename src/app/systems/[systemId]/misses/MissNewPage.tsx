@@ -2,13 +2,14 @@ import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { MissReportForm } from "../../../../components/MissReportForm/MissReportForm";
 import { AppHeader } from "../../../AppHeader/AppHeader";
 import { APP_PATHS } from "../../../paths";
+import { workspaceIdSystemPath } from "../../../workspace-routing/workspace-id-system-path";
 import { useCreateMiss } from "./miss-queries";
 
 /** Report a miss found late. The query may carry the verdict it was opened from (pr, sha, repository). */
 export function MissNewPage() {
-  const systemId = decodeURIComponent(
-    useParams<Record<string, string>>()?.systemId ?? "",
-  );
+  const parameters = useParams<Record<string, string>>();
+  const systemId = decodeURIComponent(parameters?.systemId ?? "");
+  const workspaceId = parameters?.workspaceId;
   const router = useRouter();
   const search = useSearchParams();
   const create = useCreateMiss(systemId);
@@ -28,7 +29,15 @@ export function MissNewPage() {
         onSubmit={(input) =>
           create.mutate(input, {
             onSuccess: (report) =>
-              router.push(APP_PATHS.systemMiss(systemId, report.id)),
+              router.push(
+                workspaceId
+                  ? workspaceIdSystemPath(
+                      workspaceId,
+                      systemId,
+                      "misses/" + encodeURIComponent(report.id),
+                    )
+                  : APP_PATHS.systemMiss(systemId, report.id),
+              ),
           })
         }
       />
