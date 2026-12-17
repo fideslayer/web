@@ -12,7 +12,10 @@ describe("SystemRunHistoryPage controls", () => {
       resetButton,
       resultControls,
     ] = await Promise.all([
-      readFile(new URL("./share-export/runHistoryExport.ts", import.meta.url), "utf8"),
+      readFile(
+        new URL("./share-export/runHistoryExport.ts", import.meta.url),
+        "utf8",
+      ),
       readFile(new URL("./page.tsx", import.meta.url), "utf8"),
       readFile(
         new URL("./SystemRunHistoryContent.tsx", import.meta.url),
