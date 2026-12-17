@@ -15,7 +15,7 @@ import {
 import { useThemeMode } from "../theme";
 import { useAppDispatch } from "./hooks";
 import { useCreateSystemMutation } from "./queries/workspaceData";
-import type { AppState } from "./stateTypes";
+import type { AppState } from "./state-types/stateTypes";
 import { useWorkspaceTransfer } from "./workspaceTransfer";
 
 const AppStateContext = createContext<AppState | null>(null);

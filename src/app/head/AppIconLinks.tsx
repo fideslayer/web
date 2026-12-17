@@ -1,15 +1,15 @@
 // fideslayer/assets is the single source of truth for brand media.
 // The header mark comes from app-shell.css; these are the favicons.
 const faviconUrl = new URL(
-  "../../assets/icons/fideslayer-favicon.svg",
+  "../../../assets/icons/fideslayer-favicon.svg",
   import.meta.url,
 ).href;
 const faviconIcoUrl = new URL(
-  "../../assets/icons/fideslayer-favicon.ico",
+  "../../../assets/icons/fideslayer-favicon.ico",
   import.meta.url,
 ).href;
 const appleTouchIconUrl = new URL(
-  "../../assets/icons/fideslayer-apple-touch-icon-180x180.png",
+  "../../../assets/icons/fideslayer-apple-touch-icon-180x180.png",
   import.meta.url,
 ).href;
 

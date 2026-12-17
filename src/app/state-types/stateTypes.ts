@@ -1,6 +1,6 @@
-import type { SystemCreateDraft } from "../components/SettingsPage/SystemCreateModal";
-import type { RegistryWorkspaceImportPlan } from "../workspaceImportPlan";
-import type { SystemCreateResult } from "./queries/workspaceData";
+import type { SystemCreateDraft } from "../../components/SettingsPage/SystemCreateModal";
+import type { RegistryWorkspaceImportPlan } from "../../workspaceImportPlan";
+import type { SystemCreateResult } from "../queries/workspaceData";
 
 export type AppState = {
   createSystem: (draft: SystemCreateDraft) => Promise<SystemCreateResult>;
