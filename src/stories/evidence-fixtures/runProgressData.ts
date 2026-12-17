@@ -1,4 +1,4 @@
-import type { RunProgressItem } from "../apiTypes";
+import type { RunProgressItem } from "../../apiTypes";
 
 export const readyRunProgress: RunProgressItem[] = [
   progress(

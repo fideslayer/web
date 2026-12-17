@@ -1,4 +1,4 @@
-import type { Evidence } from "../apiTypes";
+import type { Evidence } from "../../apiTypes";
 
 export const traceArtifact: Evidence["artifacts"][number] = {
   content_type: "application/x-ndjson",
