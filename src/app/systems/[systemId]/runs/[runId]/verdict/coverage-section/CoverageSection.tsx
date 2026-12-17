@@ -3,6 +3,8 @@ import { AppHeader } from "../../../../../../AppHeader/AppHeader";
 import { useRunEvidenceQuery } from "../../../../../../queries/runDetails";
 import { CoverageVerdict } from "../../../../../../../components/CoverageVerdict/CoverageVerdict";
 import { ProposalList } from "./ProposalList";
+import { ReportMissLink } from "../../../../../../../components/ReportMissLink/ReportMissLink";
+import { APP_PATHS } from "../../../../../../paths";
 import { useRunVerdictText } from "../run-verdict-state";
 import { RunVerdictPage } from "../RunVerdictPage";
 import {
@@ -41,6 +43,9 @@ export function CoverageSection() {
         subtitle={t("ui.runVerdict.headSha", { sha: sha.slice(0, 7) })}
       />
       <ProposalList plan={evidence?.run.plan} runId={runId} />
+      <ReportMissLink
+        href={APP_PATHS.systemMissNew(systemId) + "?sha=" + sha}
+      />
     </>
   );
 }

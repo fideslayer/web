@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { AUTH_SERVICE_263 } from "../../../../../../../stories/coverageData";
@@ -16,6 +17,11 @@ vi.mock("../../../../../../AppHeader/AppHeader", () => ({
 }));
 vi.mock("../../../../../../queries/runDetails", () => ({
   useRunEvidenceQuery: () => ({ data: undefined }),
+}));
+vi.mock("next/link", () => ({
+  default: ({ href, children }: { href: string; children: ReactNode }) => (
+    <a href={href}>{children}</a>
+  ),
 }));
 vi.mock("../RunVerdictPage", () => ({
   RunVerdictPage: () => <p data-mock="older-verdict-page" />,
@@ -47,6 +53,8 @@ describe("CoverageSection", () => {
     expect(html).toContain("NO-GO");
     expect(html).toContain("2 of 4 changed areas were never checked.");
     expect(html).toContain("Start 2 missing runs");
+    expect(html).toContain("Report a miss found late");
+    expect(html).toContain("/systems/s1/misses/new?sha=");
     expect(html).not.toContain("older-verdict-page");
   });
 });
