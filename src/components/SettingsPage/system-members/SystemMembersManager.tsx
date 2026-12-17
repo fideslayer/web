@@ -7,7 +7,7 @@ import {
   useRemoveSystemMemberMutation,
   useSystemMembersQuery,
   useUpsertSystemMemberMutation,
-} from "../../../app/queries/systemMembers";
+} from "../../../app/queries/access/systemMembers";
 import { useTranslation } from "../../../i18n";
 import { HelpLabel } from "../../HelpTooltip/HelpTooltip";
 import { SystemMembersReady } from "./SystemMembersReady";
