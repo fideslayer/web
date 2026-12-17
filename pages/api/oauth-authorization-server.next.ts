@@ -1,5 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from "next";
-import { buildAuthorizationServerMetadata } from "../../src/auth/oauth-authorization-server-metadata";
+import { buildAuthorizationServerMetadata } from "../../src/auth/oauth-metadata/oauth-authorization-server-metadata";
 
 export default async function authorizationServerMetadata(
   request: NextApiRequest,
