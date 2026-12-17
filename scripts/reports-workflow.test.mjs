@@ -66,7 +66,7 @@ test("System Reports have typed CRUD client methods scoped by owning System, and
 
 test("report routes use the workspace named in the address instead of a fabricated workspace", () => {
   const state = source("app/state.tsx");
-  const stateTypes = source("app/stateTypes.ts");
+  const stateTypes = source("app/state-types/stateTypes.ts");
   const newRun = source("app/runs/new/page.tsx");
   const reportScope = source("app/reports/workspace-report-scope.ts");
   const assertTopFile = (path) =>

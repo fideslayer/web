@@ -19,7 +19,7 @@ export function checkWiringSystemPages() {
   assert.match(systemClient, /ssr:\s*false/);
   assert.match(systemClient, /SystemRoute/);
 
-  const systemRoute = read("src/next/SystemRoute.tsx");
+  const systemRoute = read("src/next/system-routes/SystemRoute.tsx");
 
   assert.match(systemRoute, /<SystemPage\s*\/>/);
 
@@ -69,7 +69,9 @@ export function checkWiringSystemPages() {
   assert.match(systemRunDetailClient, /ssr:\s*false/);
   assert.match(systemRunDetailClient, /SystemRunDetailRoute/);
 
-  const systemRunDetailRoute = read("src/next/SystemRunDetailRoute.tsx");
+  const systemRunDetailRoute = read(
+    "src/next/run-routes/SystemRunDetailRoute.tsx",
+  );
 
   assert.match(systemRunDetailRoute, /<RunDetailPage\s*\/>/);
 
@@ -98,7 +100,7 @@ export function checkWiringSystemPages() {
   assert.match(systemFlowsClient, /ssr:\s*false/);
   assert.match(systemFlowsClient, /SystemFlowsRoute/);
 
-  const systemFlowsRoute = read("src/next/SystemFlowsRoute.tsx");
+  const systemFlowsRoute = read("src/next/flow-routes/SystemFlowsRoute.tsx");
 
   assert.match(systemFlowsRoute, /<SystemFlowsPage\s*\/>/);
 
@@ -183,7 +185,9 @@ export function checkWiringSystemPages() {
   assert.match(systemRunHistoryClient, /ssr:\s*false/);
   assert.match(systemRunHistoryClient, /SystemRunHistoryRoute/);
 
-  const systemRunHistoryRoute = read("src/next/SystemRunHistoryRoute.tsx");
+  const systemRunHistoryRoute = read(
+    "src/next/run-routes/SystemRunHistoryRoute.tsx",
+  );
 
   assert.match(systemRunHistoryRoute, /<SystemRunHistoryPage\s*\/>/);
 
