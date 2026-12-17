@@ -1,15 +1,15 @@
-import { ActionButton } from "../components/ActionButton/ActionButton";
-import { Masthead } from "../components/Masthead";
-import { SectionHeader } from "../components/SectionHeader";
-import { useTranslation } from "../i18n";
-import { fill, useEmailCodeCopy } from "./email-code.translation";
+import { ActionButton } from "../../components/ActionButton/ActionButton";
+import { Masthead } from "../../components/Masthead";
+import { SectionHeader } from "../../components/SectionHeader";
+import { useTranslation } from "../../i18n";
+import { fill, useEmailCodeCopy } from "../email-code.translation";
 import { EmailCodeCells } from "./EmailCodeCells";
 import {
   EmailCodeStatusLine,
   type EmailCodeStatus,
 } from "./EmailCodeStatusLine";
-import { SwissAuthLayout } from "./SwissAuthLayout";
-import "./email-code/email-code-actions.css";
+import { SwissAuthLayout } from "../SwissAuthLayout";
+import "../email-code/email-code-actions.css";
 
 // Presentational only: the container owns state, timers and the Auth0 calls.
 export function EmailCodeEntryView({

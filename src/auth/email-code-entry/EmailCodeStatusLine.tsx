@@ -2,8 +2,8 @@ import {
   fill,
   type EmailCodeCopy,
   useEmailCodeCopy,
-} from "./email-code.translation";
-import "./email-code/email-code-status.css";
+} from "../email-code.translation";
+import "../email-code/email-code-status.css";
 export type EmailCodeStatus =
   "idle" | "sent" | "verifying" | "wrong" | "expired" | "tooMany" | "error";
 
