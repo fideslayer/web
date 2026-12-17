@@ -8,7 +8,7 @@ import { setAuthServiceAccessTokenProvider } from "../generated/auth-service-cli
 import { setRegistryAccessTokenProvider } from "../generated/registry-client";
 import { resetProductAnalytics } from "../product-analytics";
 import { setDiagnosticAccessTokenProvider } from "./diagnostics/auth0-diagnostic-attribution";
-import { clearAuth0TokenFailureSuppression } from "./auth0-token-diagnostics";
+import { clearAuth0TokenFailureSuppression } from "./diagnostics/auth0-token-diagnostics";
 
 /**
  * Clears the agent, auth, token, query cache and analytics state of a session.

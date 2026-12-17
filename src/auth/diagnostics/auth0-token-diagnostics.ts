@@ -1,10 +1,10 @@
-import { auth0Config } from "./authConfig";
-import { attributeClientAuthEvent } from "./diagnostics/auth0-diagnostic-attribution";
+import { auth0Config } from "../authConfig";
+import { attributeClientAuthEvent } from "./auth0-diagnostic-attribution";
 import {
   clientAuthEvent,
   type TokenFailureDiagnostic,
   type TokenPurpose,
-} from "./diagnostics/auth0-client-diagnostic-event";
+} from "./auth0-client-diagnostic-event";
 
 export type Auth0TokenFailureDiagnostic = TokenFailureDiagnostic;
 const diagnosticEndpoint = "/api/v1/client-auth/diagnostics";
