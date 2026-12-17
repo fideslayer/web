@@ -1,11 +1,11 @@
-import type { Evidence } from "../apiTypes";
-import { adapterStatus } from "./evidence-fixtures/adapterData";
-import { comparison } from "./evidence-fixtures/comparisonData";
-import { parallelism, parentReview } from "./evidence-fixtures/parallelData";
-import { runTimeline, traceStatus } from "./evidence-fixtures/traceData";
+import type { Evidence } from "../../apiTypes";
+import { adapterStatus } from "../evidence-fixtures/adapterData";
+import { comparison } from "../evidence-fixtures/comparisonData";
+import { parallelism, parentReview } from "../evidence-fixtures/parallelData";
+import { runTimeline, traceStatus } from "../evidence-fixtures/traceData";
 import { artifactManifest } from "./artifactManifestData";
-import { artifacts, containerSnapshot, runs } from "./sampleData";
-import { runningRunProgress } from "./evidence-fixtures/runProgressData";
+import { artifacts, containerSnapshot, runs } from "../sampleData";
+import { runningRunProgress } from "../evidence-fixtures/runProgressData";
 
 const runningArtifacts = artifacts.filter(
   (artifact) => artifact.kind === "trace" || artifact.kind === "log",
