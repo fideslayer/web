@@ -16,7 +16,7 @@ export type OidcEnv = {
   VITE_OIDC_SCOPE?: string;
 };
 
-export const DEFAULT_OIDC_SCOPE = "openid profile email";
+export const DEFAULT_OIDC_SCOPE = "openid profile email offline_access";
 
 // Auth0 stays the default. Only the exact value "oidc" selects the generic provider.
 export function resolveAuthProviderKind(

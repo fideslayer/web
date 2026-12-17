@@ -33,8 +33,14 @@ export async function buildAuthorizationServerMetadata({
   env: AuthorizationServerEnv;
   fetchImpl?: FetchImpl;
 }): Promise<AuthorizationServerMetadata | null> {
-  if (env.VITE_AUTH_PROVIDER === "oidc") {
-    return buildOidcMetadata(issuer, env.VITE_OIDC_AUTHORITY, fetchImpl);
+  // Runtime names first: on-prem deploys set them at container start, without build-time VITE_*.
+  const provider = env.AUTH_PROVIDER ?? env.VITE_AUTH_PROVIDER;
+  if (provider === "oidc") {
+    return buildOidcMetadata(
+      issuer,
+      env.OIDC_AUTHORITY ?? env.VITE_OIDC_AUTHORITY,
+      fetchImpl,
+    );
   }
   return buildAuth0Metadata(issuer, env);
 }
