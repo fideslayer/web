@@ -3,6 +3,9 @@ import { AppHeader } from "../../../../../../AppHeader/AppHeader";
 import { useRunEvidenceQuery } from "../../../../../../queries/runDetails";
 import { CoverageVerdict } from "../../../../../../../components/CoverageVerdict/CoverageVerdict";
 import { ProposalList } from "./ProposalList";
+import Link from "next/link";
+import { useMissText } from "../../../../../../../components/MissReportForm/miss-form.translation";
+import { APP_PATHS } from "../../../../../../paths";
 import { useRunVerdictText } from "../run-verdict-state";
 import { RunVerdictPage } from "../RunVerdictPage";
 import {
@@ -21,6 +24,7 @@ export function CoverageSection() {
   const systemId = decodeURIComponent(parameters.systemId ?? "");
   const runId = decodeURIComponent(parameters.runId ?? "");
   const t = useRunVerdictText();
+  const missText = useMissText();
   const sha = useSearchParams()?.get("sha") ?? "";
   const gate = useCoverageQuery(systemId, sha);
   const evidence = useRunEvidenceQuery(runId).data;
@@ -41,6 +45,12 @@ export function CoverageSection() {
         subtitle={t("ui.runVerdict.headSha", { sha: sha.slice(0, 7) })}
       />
       <ProposalList plan={evidence?.run.plan} runId={runId} />
+      <Link
+        className="vcov-miss-link"
+        href={APP_PATHS.systemMissNew(systemId) + "?sha=" + sha}
+      >
+        {missText("ui.miss.formTitle")}
+      </Link>
     </>
   );
 }
