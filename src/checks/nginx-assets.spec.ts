@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 describe("Next.js static assets", () => {
   it("uses the Next.js server instead of SPA asset fallback", async () => {
     const dockerfile = await readFile(
-      new URL("../Dockerfile", import.meta.url),
+      new URL("../../Dockerfile", import.meta.url),
       "utf8",
     );
 

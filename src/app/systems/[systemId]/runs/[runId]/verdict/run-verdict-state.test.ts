@@ -8,7 +8,7 @@ import {
   withCompletePhase,
 } from "./run-verdict-state";
 
-// Typed fixtures from the story data: no casts (src/typescript-casts.spec.ts).
+// Typed fixtures from the story data: no casts (src/checks/typescript-casts.spec.ts).
 function run(overrides: Partial<Run>): Run {
   return {
     ...sampleEvidence.run,

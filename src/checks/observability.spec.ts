@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { tracePropagationOrigins } from "./observability";
+import { tracePropagationOrigins } from "../observability";
 
 describe("tracePropagationOrigins", () => {
   it("allows W3C trace context for the configured cross-origin API", () => {
