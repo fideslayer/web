@@ -67,7 +67,9 @@ test("environment management uses Mantine primitives rather than hand-rolled con
       "components/SettingsPage/environment-panels/EnvironmentCreateModal.tsx",
     ),
     read("components/SettingsPage/environment-list/EnvironmentRow.tsx"),
-    read("components/SettingsPage/environmentSettingsView.tsx"),
+    read(
+      "components/SettingsPage/environment-editor/environmentSettingsView.tsx",
+    ),
     read("components/SettingsPage/environment-list/SystemCard.tsx"),
   ].join("\n");
   assert.match(
@@ -92,10 +94,10 @@ test("environment management page explains impact and keeps save actions clear",
     "components/SettingsPage/EnvironmentSettings.tsx",
   );
   const environmentSettingsView = read(
-    "components/SettingsPage/environmentSettingsView.tsx",
+    "components/SettingsPage/environment-editor/environmentSettingsView.tsx",
   );
   const environmentEditor = read(
-    "components/SettingsPage/environmentSettingsEditor.tsx",
+    "components/SettingsPage/environment-editor/environmentSettingsEditor.tsx",
   );
   const environmentRunImpact = read(
     "components/SettingsPage/environment-panels/environmentRunImpact.tsx",
@@ -194,7 +196,7 @@ test("add environment uses a modal instead of inserting a blank row inline", () 
     "components/SettingsPage/environment-panels/EnvironmentCreateModal.tsx",
   );
   const environmentSettingsView = read(
-    "components/SettingsPage/environmentSettingsView.tsx",
+    "components/SettingsPage/environment-editor/environmentSettingsView.tsx",
   );
   const systemCard = read(
     "components/SettingsPage/environment-list/SystemCard.tsx",
@@ -260,7 +262,7 @@ test("environment management does not let users choose runtime infrastructure", 
     "components/SettingsPage/environment-panels/EnvironmentCreateModal.tsx",
   );
   const environmentSettingsView = read(
-    "components/SettingsPage/environmentSettingsView.tsx",
+    "components/SettingsPage/environment-editor/environmentSettingsView.tsx",
   );
   const integratedSetup = read(
     "components/RunSetupPage/IntegratedEnvironmentSetup.tsx",
