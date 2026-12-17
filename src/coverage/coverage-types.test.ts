@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { summarizeCoverage } from "./coverageTypes";
-import { AUTH_SERVICE_263 } from "./stories/coverageData";
+import { summarizeCoverage } from "./coverage-types";
+import { AUTH_SERVICE_263 } from "../stories/coverageData";
 
 describe("summarizeCoverage", () => {
   it("is No-Go when an area was never checked", () => {

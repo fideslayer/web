@@ -1,4 +1,4 @@
-import type { CoverageItem } from "../coverageTypes";
+import type { CoverageItem } from "../coverage/coverage-types";
 
 const base: Pick<
   CoverageItem,

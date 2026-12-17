@@ -2,7 +2,7 @@ import {
   summarizeCoverage,
   type CoverageItem,
   type CoverageStatus,
-} from "../../coverageTypes";
+} from "../../coverage/coverage-types";
 import { useCoverageText, type CoverageTextKey } from "./coverage.translation";
 import "./coverage-verdict.css";
 
