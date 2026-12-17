@@ -3,21 +3,21 @@ import {
   normalizeRun,
   normalizeStartValidationRunsResponse,
   normalizeValidation,
-} from "./api-modules/run-normalization";
-import { requestApi } from "./apiClient";
+} from "./run-normalization";
+import { requestApi } from "../apiClient";
 import type {
   EvidenceResponse,
   RunResponse,
   StartValidationRunsResponsePayload,
   ValidationResponse,
-} from "./api-modules/run-normalization";
-import type { components as registryComponents } from "./generated/registry";
+} from "./run-normalization";
+import type { components as registryComponents } from "../generated/registry";
 import type {
   Run,
   StartValidationRunsRequest,
   StartValidationRunsResponse,
   Validation,
-} from "./apiTypes";
+} from "../apiTypes";
 
 type EnvironmentRef = registryComponents["schemas"]["EnvironmentRef"];
 

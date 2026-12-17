@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { test } from "vitest";
 import { fileURLToPath } from "node:url";
 
-const appRoot = fileURLToPath(new URL("..", import.meta.url));
+const appRoot = fileURLToPath(new URL("../..", import.meta.url));
 
 async function source(path) {
   return readFile(new URL(path, `file://${appRoot}/`), "utf8");

@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "vitest";
 
-const root = new URL("..", import.meta.url).pathname;
+const root = new URL("../..", import.meta.url).pathname;
 const read = (path) => {
   // Paths are fixed repository-local fixtures.
   // eslint-disable-next-line security/detect-non-literal-fs-filename

@@ -1,6 +1,6 @@
-@import "./app-shell.css";
-@import "./report-detail/report-detail.css";
-@import "./components/ReportTemplateEditor/report-template-editor.css";
+@import "../app-shell.css";
+@import "../report-detail/report-detail.css";
+@import "../components/ReportTemplateEditor/report-template-editor.css";
 
 h1 {
   font-size: var(--fl-typography-font-size-heading-md);

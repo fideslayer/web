@@ -127,6 +127,50 @@ export type ArtifactReference = Omit<
   url: string | null;
 };
 
+// Run Suite contract from registry develop (openapi.json). Hand-written until the web client
+// regenerates: the committed registry.ts still has the removed validation schemas, which
+// regeneration would break (see the PR body).
+export type RunStepResult = {
+  key: string;
+  status: "passed" | "failed" | "skipped";
+  duration_ms?: number | null;
+  evidence?: string[];
+  note?: string | null;
+};
+export type FlowReport = {
+  flow_id: string;
+  flow_name: string;
+  run_id: string;
+  verdict: "passed" | "failed";
+  steps_passed: number;
+  steps_total: number;
+  steps: RunStepResult[];
+  failed_step_key?: string | null;
+  time_to_failure_ms?: number | null;
+  agent_text?: string | null;
+};
+export type RunSuiteSynthesis = {
+  summary: string;
+  run_report_count: number;
+  flow_count: number;
+  conclusions: string[];
+  blockers: string[];
+  gaps: string[];
+  open_questions: string[];
+  flows?: FlowReport[];
+  failed_flow_ids?: string[];
+};
+export type RunSuite = {
+  id: string;
+  flow_ids: string[];
+  run_ids: string[];
+  status: "pending" | "running" | "blocked" | "failed" | "ready";
+  change_context: Record<string, unknown>;
+  environment: { key: string; system_id: string | null };
+  synthesis?: RunSuiteSynthesis | null;
+  created_at: string;
+  updated_at: string;
+};
 export type RegistryRun = registryComponents["schemas"]["Run"];
 
 type NormalizedRunFields = {
@@ -144,6 +188,8 @@ type NormalizedRunFields = {
   review_decision: "pass" | "block" | "exception" | null;
   review_note: string | null;
   reviewed_at: string | null;
+  /** Steps the local agent reported; set once. Absent on Runs recorded before steps existed. */
+  steps?: RunStepResult[] | null;
 };
 
 /**

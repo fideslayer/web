@@ -1,15 +1,15 @@
 import { lazy, Suspense } from "react";
 import type { RedirectLoginOptions } from "@auth0/auth0-react";
-import { Masthead } from "../components/Masthead";
-import { SectionHeader } from "../components/SectionHeader";
-import type { EmailEntryPhase } from "../components/UniversalEmailSignInPage/EmailEntryContent";
-import { useTranslation } from "../i18n";
-import { SwissAuthLayout } from "./SwissAuthLayout";
+import { Masthead } from "../../components/Masthead";
+import { SectionHeader } from "../../components/SectionHeader";
+import type { EmailEntryPhase } from "../../components/UniversalEmailSignInPage/EmailEntryContent";
+import { useTranslation } from "../../i18n";
+import { SwissAuthLayout } from "../SwissAuthLayout";
 
 type LoginWithRedirect = (options?: RedirectLoginOptions) => Promise<void>;
 
 const UniversalEmailSignInView = lazy(
-  () => import("./UniversalEmailSignInView"),
+  () => import("../UniversalEmailSignInView"),
 );
 
 export function UniversalEmailSignIn({

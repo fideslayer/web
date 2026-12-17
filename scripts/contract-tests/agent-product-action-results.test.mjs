@@ -3,19 +3,19 @@ import { readFile } from "node:fs/promises";
 import { test } from "vitest";
 
 const productCardsUrl = new URL(
-  "../src/components/UserFacingAgent/AgentProductActionResults.tsx",
+  "../../src/components/UserFacingAgent/AgentProductActionResults.tsx",
   import.meta.url,
 );
 const productModelUrl = new URL(
-  "../src/components/UserFacingAgent/agent-product-action-result-model.ts",
+  "../../src/components/UserFacingAgent/agent-product-action-result-model.ts",
   import.meta.url,
 );
 const sidebarUrl = new URL(
-  "../src/components/UserFacingAgent/UserFacingAgentConversation.tsx",
+  "../../src/components/UserFacingAgent/UserFacingAgentConversation.tsx",
   import.meta.url,
 );
 const assistantPageUrl = new URL(
-  "../src/components/UserFacingAgent/AgentAssistantPage.tsx",
+  "../../src/components/UserFacingAgent/AgentAssistantPage.tsx",
   import.meta.url,
 );
 
