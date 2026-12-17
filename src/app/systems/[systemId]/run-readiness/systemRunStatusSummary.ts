@@ -1,4 +1,4 @@
-import type { Flow, Run } from "../../../api";
+import type { Flow, Run } from "../../../../api";
 
 export type SystemRunStatusSummary = {
   activeCount: number;

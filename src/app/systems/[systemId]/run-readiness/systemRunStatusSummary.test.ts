@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Flow, Run } from "../../../api";
+import type { Flow, Run } from "../../../../api";
 import { systemRunStatusSummary } from "./systemRunStatusSummary";
 
 const flows: Flow[] = [
