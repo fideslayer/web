@@ -1,7 +1,7 @@
 import { context } from "@opentelemetry/api";
 import { createBrowserRun } from "./browser-run-receipt";
-import type { BrowserDomScope } from "./browser-dom-scope";
-import type { BrowserEmitter } from "./browser-telemetry";
+import type { BrowserDomScope } from "../browser-dom-scope";
+import type { BrowserEmitter } from "../browser-telemetry";
 
 type Identity = { runId: string; threadId: string };
 /** Request IDs route callbacks; each server start owns immutable receipt state. */

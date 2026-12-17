@@ -1,13 +1,13 @@
 import { context, type Context } from "@opentelemetry/api";
-import { createDomBaseline } from "./browser-dom/browser-dom-baseline";
-import type { BrowserDomScope } from "./browser-dom-scope";
-import { watchAssistantReceipt } from "./browser-dom/browser-dom-receipt";
+import { createDomBaseline } from "../browser-dom/browser-dom-baseline";
+import type { BrowserDomScope } from "../browser-dom-scope";
+import { watchAssistantReceipt } from "../browser-dom/browser-dom-receipt";
 import {
   bestEffort,
   opaqueId,
   type BrowserEmitter,
   type BrowserEvent,
-} from "./browser-telemetry";
+} from "../browser-telemetry";
 
 /** Keep each asynchronous stream's context, counters, and DOM receipt independent. */
 export function createBrowserRun(
