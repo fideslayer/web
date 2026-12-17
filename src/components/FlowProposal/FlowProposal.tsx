@@ -3,7 +3,7 @@ import {
   proposalView,
   type FlowDraft,
   type ProposalArea,
-} from "../../flowProposalTypes";
+} from "../../coverage/flow-proposal-types";
 import { NotApplicableForm } from "./NotApplicableForm";
 import { useFlowProposalText } from "./flow-proposal.translation";
 import "./flow-proposal.css";

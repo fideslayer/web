@@ -1,4 +1,4 @@
-import type { FlowDraft, ProposalArea } from "../flowProposalTypes";
+import type { FlowDraft, ProposalArea } from "../coverage/flow-proposal-types";
 
 // Uncovered areas of auth-service#263 at head 995876f.
 export const EMAIL_AREA: ProposalArea = {

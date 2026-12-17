@@ -1,10 +1,10 @@
 import { expect, it } from "vitest";
-import { proposalView } from "./flowProposalTypes";
+import { proposalView } from "./flow-proposal-types";
 import {
   ACCEPTED_AREA,
   EMAIL_AREA,
   NOT_APPLICABLE_AREA,
-} from "./stories/flowProposalData";
+} from "../stories/flowProposalData";
 
 it("maps the area decision to one view", () => {
   expect(proposalView(EMAIL_AREA)).toBe("proposal");
