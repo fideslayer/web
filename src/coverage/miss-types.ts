@@ -74,7 +74,7 @@ export const MISS_ACTION_KINDS: MissActionKind[] = [
 ];
 
 /** Kinds the registry only stores; nothing enforces them yet (registry#572). Remove a kind here when it is enforced. */
-export const UNENFORCED_ACTION_KINDS: MissActionKind[] = [
+const UNENFORCED_ACTION_KINDS: MissActionKind[] = [
   "evidence_rule",
   "plan_rule",
   "reviewer_rule",
