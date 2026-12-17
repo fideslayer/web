@@ -1,4 +1,4 @@
-import type { AuthLoginOptions } from "./session/auth-session-types";
+import type { RedirectLoginOptions } from "@auth0/auth0-react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 vi.mock("./authConfig", () => ({
@@ -17,7 +17,7 @@ const AUTHORIZE_URL =
 
 // Mimics the SDK: it hands the authorize URL to openUrl instead of navigating.
 function fakeLoginWithRedirect() {
-  return vi.fn(async (options?: AuthLoginOptions) => {
+  return vi.fn(async (options?: RedirectLoginOptions) => {
     await options?.openUrl?.(AUTHORIZE_URL);
   });
 }

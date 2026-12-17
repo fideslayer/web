@@ -1,4 +1,4 @@
-import type { AuthLoginOptions } from "./session/auth-session-types";
+import type { RedirectLoginOptions } from "@auth0/auth0-react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 vi.mock("./authConfig", () => ({
@@ -24,7 +24,7 @@ function createStorage() {
 
 // Mimics the SDK: it saves its transaction, then hands the authorize URL to openUrl.
 function fakeLoginWithRedirect() {
-  return vi.fn(async (options?: AuthLoginOptions) => {
+  return vi.fn(async (options?: RedirectLoginOptions) => {
     sessionStorage.setItem(SDK_TX_KEY, SAVED_TX);
     await options?.openUrl?.(AUTHORIZE_URL);
   });

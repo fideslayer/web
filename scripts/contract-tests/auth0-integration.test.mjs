@@ -76,11 +76,7 @@ test("app shell uses in-app passwordless email login", async () => {
 });
 
 test("Auth0 owns the persisted browser session and token refresh", async () => {
-  // Auth0Provider props live in auth0-session.tsx, which AuthenticatedRoot mounts.
-  const app = [
-    await source("src/auth/AuthenticatedRoot.tsx"),
-    await source("src/auth/session/auth0-session.tsx"),
-  ].join("\n");
+  const app = await source("src/auth/AuthenticatedRoot.tsx");
   const authenticatedRoute = await source("src/auth/AuthenticatedRoute.tsx");
   const authenticatedSessionProviders = await source(
     "src/auth/AuthenticatedSessionProviders.tsx",

@@ -1,9 +1,4 @@
 import { clientEnv, missingClientEnvKeys } from "../env";
-import {
-  parseOidcConfig,
-  resolveAuthProviderKind,
-  type OidcRuntimeConfig,
-} from "./session/auth-provider-config";
 
 export type Auth0RuntimeConfig = {
   audience: string;
@@ -37,24 +32,8 @@ export function isDefaultAuth0Domain(domain: string) {
   return domain.endsWith(".auth0.com");
 }
 
-function missingAuth0ConfigKeys() {
+export function missingAuth0ConfigKeys() {
   return missingClientEnvKeys().filter((key) => key.startsWith("VITE_AUTH0_"));
-}
-
-// Build-time switch. Auth0 is the default and keeps its existing behavior.
-export const authProviderKind = resolveAuthProviderKind(
-  clientEnv.VITE_AUTH_PROVIDER,
-);
-
-export const oidcConfig: OidcRuntimeConfig | null =
-  authProviderKind === "oidc" ? parseOidcConfig(clientEnv) : null;
-
-export const oidcRedirectUri = `${globalThis.location?.origin ?? ""}/auth/callback`;
-
-export function missingAuthConfigKeys() {
-  return authProviderKind === "oidc"
-    ? missingClientEnvKeys().filter((key) => key.startsWith("VITE_OIDC_"))
-    : missingAuth0ConfigKeys();
 }
 
 export const authorizationParams = auth0Config

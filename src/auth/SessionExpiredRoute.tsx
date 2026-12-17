@@ -1,4 +1,4 @@
-import type { AuthLoginOptions } from "./session/auth-session-types";
+import type { RedirectLoginOptions } from "@auth0/auth0-react";
 import { lazy, Suspense } from "react";
 import { AuthLoadingScreen } from "./AuthRouteScreens";
 
@@ -14,7 +14,7 @@ export function SessionExpiredRoute({
   onDifferentAccount,
   returnTo,
 }: {
-  loginWithRedirect: (options?: AuthLoginOptions) => Promise<void>;
+  loginWithRedirect: (options?: RedirectLoginOptions) => Promise<void>;
   onDifferentAccount: () => void;
   returnTo: string;
 }) {

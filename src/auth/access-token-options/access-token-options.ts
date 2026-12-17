@@ -1,9 +1,9 @@
-import type { AuthTokenOptions } from "../session/auth-session-types";
+import type { GetTokenSilentlyOptions } from "@auth0/auth0-react";
 
 export function accessTokenOptions(
   audience: string | undefined,
   scope?: string,
-): AuthTokenOptions | undefined {
+): GetTokenSilentlyOptions | undefined {
   if (!audience) return undefined;
 
   return {

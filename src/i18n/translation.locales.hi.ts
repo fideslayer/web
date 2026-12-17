@@ -42,7 +42,6 @@ export const TRANSLATIONS_LOCALES_HI = {
   "app.auth.passwordless.verifyDetail":
     "जारी रखने के लिए हमारे द्वारा भेजा गया छह अंकों का कोड दर्ज करें।",
   "app.auth.passwordless.verifyTitle": "अपने ईमेल की जाँच करें",
-  "app.auth.signIn.oidcAction": "अपने आइडेंटिटी प्रदाता से साइन इन करें",
   "app.auth.signIn.action": "Auth0 के साथ जारी रखें",
   "app.auth.signIn.detail":
     "संरक्षित प्रवाह, रन, साक्ष्य और कार्यक्षेत्र सेटिंग्स तक पहुंचने के लिए अपने Auth0 खाते का उपयोग करें।",

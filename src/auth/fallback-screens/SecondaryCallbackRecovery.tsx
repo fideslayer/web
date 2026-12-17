@@ -1,10 +1,13 @@
+import {
+  AuthenticationError,
+  useAuth0,
+  type AppState,
+} from "@auth0/auth0-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { z } from "zod";
 import { accessTokenOptions } from "../access-token-options/access-token-options";
 import { markAssistantDenied } from "../assistant-auth/assistant-bootstrap";
 import { restoreAuthRedirectPath } from "../auth-redirect";
-import type { AuthAppState } from "../session/auth-session-types";
-import { useAuthSession } from "../session/auth-session";
 
 const transactionSchema = z.object({
   state: z.string().min(1),
@@ -50,19 +53,18 @@ export function SecondaryCallbackRecovery({
   clientId: string;
   assistantAudience: string;
   apiAudience: string;
-  onRedirectCallback?: (appState?: AuthAppState) => void;
+  onRedirectCallback?: (appState?: AppState) => void;
 }) {
   const [transaction] = useState(() =>
     readSecondaryTransaction(clientId, assistantAudience),
   );
-  // Only mounted under Auth0 (see AuthenticatedRoot). Its SDK error shape is the Auth0 one.
-  const { error, getAccessToken, getIdTokenClaims } = useAuthSession();
+  const { error, getAccessTokenSilently, getIdTokenClaims } = useAuth0();
   const attempted = useRef(false);
   useEffect(() => {
     if (
       attempted.current ||
       !transaction ||
-      !error ||
+      !(error instanceof AuthenticationError) ||
       error.error !== "access_denied" ||
       error.state !== transaction.state
     )
@@ -70,7 +72,7 @@ export function SecondaryCallbackRecovery({
     attempted.current = true;
     // Only restore ordinary access after the SDK can obtain the API token.
     // Primary login errors and malformed/absent transactions stay fail-closed.
-    void getAccessToken(accessTokenOptions(apiAudience))
+    void getAccessTokenSilently(accessTokenOptions(apiAudience))
       .then(async (token) => {
         if (!token) return;
         const claims = await getIdTokenClaims();
@@ -83,7 +85,7 @@ export function SecondaryCallbackRecovery({
     apiAudience,
     assistantAudience,
     error,
-    getAccessToken,
+    getAccessTokenSilently,
     getIdTokenClaims,
     transaction,
     onRedirectCallback,
