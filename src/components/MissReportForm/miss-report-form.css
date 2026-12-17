@@ -1,0 +1,76 @@
+/* Swiss form: thick top rule, labels in small caps, square fields. */
+.miss-form {
+  background: var(--fl-color-paper);
+  border-top: 0.25rem solid var(--fl-color-ink);
+  box-sizing: border-box;
+  color: var(--fl-color-ink);
+  display: flex;
+  flex-direction: column;
+  gap: var(--fl-layout-space-4);
+  max-width: 36rem;
+  padding: var(--fl-layout-space-6);
+  width: 100%;
+}
+.miss-form-title {
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin: 0;
+}
+.miss-form-intro {
+  color: var(--fl-color-muted);
+  margin: 0;
+}
+.miss-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fl-layout-space-2);
+}
+.miss-form-field span {
+  color: var(--fl-color-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.miss-form-field select,
+.miss-form-field textarea,
+.miss-form-field input {
+  background: transparent;
+  border: var(--fl-stroke-width-default) solid var(--fl-color-ink);
+  color: inherit;
+  font: inherit;
+  padding: var(--fl-layout-space-3);
+}
+.miss-form-error {
+  color: var(--fl-color-nogo);
+  font-weight: 700;
+  margin: 0;
+}
+.miss-form-actions {
+  display: flex;
+  gap: var(--fl-layout-space-3);
+}
+.miss-form-actions button {
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: var(--fl-layout-space-3) var(--fl-layout-space-4);
+  text-transform: uppercase;
+}
+.miss-form-primary {
+  background: var(--fl-color-ink);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-ink);
+  color: var(--fl-color-paper);
+}
+.miss-form-secondary {
+  background: transparent;
+  border: var(--fl-stroke-width-default) solid var(--fl-color-ink);
+  color: var(--fl-color-ink);
+}
+.miss-form :focus-visible {
+  outline: var(--fl-stroke-width-focus) solid var(--fl-color-focus-ring);
+  outline-offset: 0.25rem;
+}
