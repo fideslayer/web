@@ -1,7 +1,9 @@
 name: Production image
 
 # main is the production branch: each merge builds this service's image and
-# pushes it to the production registry as `main` and `<commit sha>`. The
+# pushes it to the production registry and to GHCR (ghcr.io/fideslayer/web,
+# for on-prem installs) as `main` and `<commit sha>`. A `v*` git tag adds
+# that version tag to the GHCR image of the tagged commit. The
 # infrastructure repository's GCP production workflow resolves the `main` tag
 # to a digest. The last step dispatches that workflow and waits for it: the
 # job fails if the deploy fails. The dispatch is skipped while the secret
@@ -19,11 +21,10 @@ on:
 
 permissions:
   contents: read
-  id-token: write
-  packages: write
 
+# Tag runs get their own group, so main runs and tag runs never cancel each other.
 concurrency:
-  group: production-image
+  group: ${{ startsWith(github.ref, 'refs/tags/') && format('production-image-tag-{0}', github.ref_name) || 'production-image' }}
   cancel-in-progress: false
 
 env:
@@ -37,6 +38,10 @@ jobs:
     # A manual run or re-run from another ref must not move `main` or deploy.
     if: github.ref == 'refs/heads/main'
     runs-on: [self-hosted, nixos]
+    permissions:
+      contents: read
+      id-token: write
+      packages: write
     # Covers a queued wait for the production deploy.
     timeout-minutes: 90
     steps:
@@ -117,6 +122,8 @@ jobs:
           tags: |
             ${{ env.REGISTRY }}/${{ env.IMAGE }}:main
             ${{ env.REGISTRY }}/${{ env.IMAGE }}:${{ github.sha }}
+            # Unverified: the first push creates the GHCR package, which needs
+            # the org to allow members to create packages.
             ${{ env.GHCR_REGISTRY }}/${{ env.IMAGE }}:main
             ${{ env.GHCR_REGISTRY }}/${{ env.IMAGE }}:${{ github.sha }}
           # Next.js resolves proxy targets at build time; public browser
@@ -135,6 +142,11 @@ jobs:
             # PostHog project key is a public client token, safe in browser code.
             VITE_POSTHOG_HOST=/ingest
             VITE_POSTHOG_KEY=phc_tQM2z8gdSNuaxorudnoXvmh9sp3ML8Gw78MTQg6aGNEj
+
+      # The self-hosted runner keeps its Docker config between jobs.
+      - name: Log out of GitHub Container Registry
+        if: always() && steps.head.outputs.head == 'true'
+        run: docker logout ghcr.io
 
       # Production deploys the `main` tag. GITHUB_TOKEN cannot start a workflow
       # in another repository, so this token (Actions write on infrastructure
@@ -189,6 +201,8 @@ jobs:
     name: Tag the GHCR image with the release version
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
+    permissions:
+      packages: write
     steps:
       - name: Log in to GitHub Container Registry
         run: echo "$GH_TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
@@ -202,4 +216,8 @@ jobs:
           VERSION: ${{ github.ref_name }}
         run: |
           set -euo pipefail
+          if ! docker buildx imagetools inspect "$GHCR_REGISTRY/$IMAGE:$GITHUB_SHA" > /dev/null 2>&1; then
+            echo "::error::No GHCR image $GHCR_REGISTRY/$IMAGE:$GITHUB_SHA. Only main commits built after GHCR publishing started have one. Tag such a commit instead."
+            exit 1
+          fi
           docker buildx imagetools create --tag "$GHCR_REGISTRY/$IMAGE:$VERSION" "$GHCR_REGISTRY/$IMAGE:$GITHUB_SHA"
