@@ -1,4 +1,4 @@
-import { SystemFlowsPage } from "../app/systems/[systemId]/flows/page";
+import { SystemFlowsPage } from "../../app/systems/[systemId]/flows/page";
 
 export default function SystemFlowsRoute() {
   return <SystemFlowsPage />;
