@@ -3,7 +3,7 @@ import {
   type EmailCodeCopy,
   useEmailCodeCopy,
 } from "../email-code.translation";
-import "./email-code/email-code-status.css";
+import "../email-code/email-code-status.css";
 export type EmailCodeStatus =
   "idle" | "sent" | "verifying" | "wrong" | "expired" | "tooMany" | "error";
 

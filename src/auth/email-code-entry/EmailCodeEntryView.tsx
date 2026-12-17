@@ -9,7 +9,7 @@ import {
   type EmailCodeStatus,
 } from "./EmailCodeStatusLine";
 import { SwissAuthLayout } from "../SwissAuthLayout";
-import "./email-code/email-code-actions.css";
+import "../email-code/email-code-actions.css";
 
 // Presentational only: the container owns state, timers and the Auth0 calls.
 export function EmailCodeEntryView({
