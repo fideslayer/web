@@ -66,9 +66,9 @@ test("environment management uses Mantine primitives rather than hand-rolled con
     read(
       "components/SettingsPage/environment-panels/EnvironmentCreateModal.tsx",
     ),
-    read("components/SettingsPage/EnvironmentRow.tsx"),
+    read("components/SettingsPage/environment-list/EnvironmentRow.tsx"),
     read("components/SettingsPage/environmentSettingsView.tsx"),
-    read("components/SettingsPage/SystemCard.tsx"),
+    read("components/SettingsPage/environment-list/SystemCard.tsx"),
   ].join("\n");
   assert.match(
     surface,
@@ -103,7 +103,9 @@ test("environment management page explains impact and keeps save actions clear",
   const environmentSummary = read(
     "components/SettingsPage/environment-panels/environmentSettingsSummary.tsx",
   );
-  const systemCard = read("components/SettingsPage/SystemCard.tsx");
+  const systemCard = read(
+    "components/SettingsPage/environment-list/SystemCard.tsx",
+  );
   const environmentSurface = `${environmentSettings}\n${environmentSettingsView}\n${environmentEditor}\n${environmentRunImpact}\n${environmentSummary}\n${systemCard}`;
   assert.match(
     environmentSurface,
@@ -194,7 +196,9 @@ test("add environment uses a modal instead of inserting a blank row inline", () 
   const environmentSettingsView = read(
     "components/SettingsPage/environmentSettingsView.tsx",
   );
-  const systemCard = read("components/SettingsPage/SystemCard.tsx");
+  const systemCard = read(
+    "components/SettingsPage/environment-list/SystemCard.tsx",
+  );
   const environmentSurface = `${environmentSettings}\n${environmentCreateModal}\n${environmentSettingsView}\n${systemCard}`;
   assert.match(
     environmentSurface,
@@ -220,7 +224,9 @@ test("add environment uses a modal instead of inserting a blank row inline", () 
 test("system environments persist reusable target prompts without execution placement", () => {
   const apiTypes = read("apiTypes.ts");
   const runEnvironment = read("components/RunSetupPage/runEnvironment.ts");
-  const environmentRow = read("components/SettingsPage/EnvironmentRow.tsx");
+  const environmentRow = read(
+    "components/SettingsPage/environment-list/EnvironmentRow.tsx",
+  );
   const createModal = read(
     "components/SettingsPage/environment-panels/EnvironmentCreateModal.tsx",
   );

@@ -1,14 +1,14 @@
 import Link from "next/link"; // screenshot-policy: nonvisual-navigation-rewire — native Next navigation; rendered content unchanged.
 import { Button, TextInput } from "@mantine/core";
 import { useEffect, useState } from "react";
-import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
-import { HelpLabel } from "../HelpTooltip/HelpTooltip";
+import type { EnvironmentPromptDraft } from "../../RunSetupPage/runEnvironment";
+import { HelpLabel } from "../../HelpTooltip/HelpTooltip";
 import { EnvironmentRow } from "./EnvironmentRow";
-import { SystemMembersManager } from "./system-members/SystemMembersManager";
-import { APP_PATHS } from "../../app/paths";
-import { useWorkspaceContext } from "../../auth/workspace-context";
-import { workspaceUrlSegment } from "../../auth/workspace-url";
-import { useTranslation } from "../../i18n";
+import { SystemMembersManager } from "../system-members/SystemMembersManager";
+import { APP_PATHS } from "../../../app/paths";
+import { useWorkspaceContext } from "../../../auth/workspace-context";
+import { workspaceUrlSegment } from "../../../auth/workspace-url";
+import { useTranslation } from "../../../i18n";
 
 interface SystemCardProps {
   environments: EnvironmentPromptDraft[];
