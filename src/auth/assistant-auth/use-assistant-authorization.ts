@@ -42,8 +42,9 @@ export function useAssistantAuthorization(options: Authorization) {
       !enabled ||
       redirectPending.current ||
       authProviderKind !== "auth0"
-    )
+    ) {
       return;
+    }
     const manual = reconnectRequestId > handledReconnect.current;
     if (
       !claimAssistantBootstrap(
