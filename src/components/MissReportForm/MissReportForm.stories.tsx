@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { userEvent, within } from "storybook/test";
 import { I18nProvider } from "../../i18n";
 import { MissReportForm } from "./MissReportForm";
 
@@ -41,4 +42,29 @@ export const Hebrew: Story = {
       </I18nProvider>
     ),
   ],
+};
+
+// Submit with nothing written: the error shows as text and the field keeps the focus ring.
+export const EmptySubmitError: Story = {
+  play: async ({ canvasElement }) => {
+    await userEvent.click(
+      within(canvasElement).getByRole("button", { name: "Review the miss" }),
+    );
+  },
+};
+
+// Tab to the Review the miss button, as a keyboard user does, so its focus ring shows.
+const tabToSubmit = async () => {
+  for (let i = 0; i < 4; i += 1) await userEvent.tab();
+};
+
+export const FocusedSubmit: Story = {
+  ...PrefilledFromVerdict,
+  play: tabToSubmit,
+};
+
+export const FocusedSubmitDark: Story = {
+  ...PrefilledFromVerdict,
+  parameters: { colorScheme: "dark" },
+  play: tabToSubmit,
 };
