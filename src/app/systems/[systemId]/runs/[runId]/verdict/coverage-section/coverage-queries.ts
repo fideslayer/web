@@ -44,7 +44,7 @@ export function useStartMissingRuns(systemId: string, sha: string) {
     mutationFn: () =>
       requestApi<{ started: { flow_id: string; run_id: string }[] }>(
         systemPath(systemId) +
-          "/pr-validation/missing-runs?sha=" +
+          "/pr-validations/missing-runs?sha=" +
           encodeURIComponent(sha),
         { method: "POST" },
       ),
