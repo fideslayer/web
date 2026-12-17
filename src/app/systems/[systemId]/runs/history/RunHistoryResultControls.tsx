@@ -3,8 +3,8 @@ import { Download, Link2 } from "lucide-react";
 import { useState } from "react";
 import type { Flow, Run } from "../../../../../api";
 import { useTranslation } from "../../../../../i18n";
-import { downloadRunHistoryCsv } from "./runHistoryExport";
-import { copyRunHistoryUrl } from "./runHistoryShare";
+import { downloadRunHistoryCsv } from "./share-export/runHistoryExport";
+import { copyRunHistoryUrl } from "./share-export/runHistoryShare";
 
 type RunHistoryResultControlsProps = {
   flows: Flow[];

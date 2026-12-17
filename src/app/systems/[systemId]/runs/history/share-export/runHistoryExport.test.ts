@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { Flow, Run } from "../../../../../api";
+import type { Flow, Run } from "../../../../../../api";
 import { buildRunHistoryCsv, downloadRunHistoryCsv } from "./runHistoryExport";
 
 const originalDocument = globalThis.document;
