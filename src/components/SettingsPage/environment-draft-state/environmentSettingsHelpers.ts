@@ -1,4 +1,4 @@
-import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
+import type { EnvironmentPromptDraft } from "../../RunSetupPage/runEnvironment";
 
 export function validateEnvironmentPromptDrafts(
   environments: EnvironmentPromptDraft[],

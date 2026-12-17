@@ -2,8 +2,8 @@ import type { Dispatch, SetStateAction } from "react";
 import {
   removeEnvironment,
   updateEnvironment,
-} from "../RunSetupPage/runEnvironment";
-import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
+} from "../../RunSetupPage/runEnvironment";
+import type { EnvironmentPromptDraft } from "../../RunSetupPage/runEnvironment";
 import { uniqueEnvironmentId } from "./environmentSettingsHelpers";
 
 export const emptyEnvironmentDraft = {

@@ -8,8 +8,8 @@ import { EnvironmentSettingsResourceState } from "./resource-state/EnvironmentSe
 
 import "./system-settings.css";
 import { environmentSettingsResourceState } from "./resource-state/environment-settings-resource-state";
-import { useEnvironmentSettingsState } from "./useEnvironmentSettingsState";
-import type { EnvironmentSettingsProps } from "./useEnvironmentSettingsState";
+import { useEnvironmentSettingsState } from "./environment-draft-state/useEnvironmentSettingsState";
+import type { EnvironmentSettingsProps } from "./environment-draft-state/useEnvironmentSettingsState";
 
 /** Edits the shared list when `systemId` is absent, else that System's own list. */
 export function EnvironmentSettings({
