@@ -1,4 +1,4 @@
-import { useCatalogSearchParameters } from "../../../use-catalog-search-parameters";
+import { useCatalogSearchParameters } from "../../../catalog-search/use-catalog-search-parameters";
 import type { Flow, SystemReport } from "../../../../apiTypes";
 import {
   activeUnusedReportsFilterFromSearchParameters,

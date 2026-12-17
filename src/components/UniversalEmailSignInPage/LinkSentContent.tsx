@@ -1,7 +1,7 @@
 import {
   detectInboxProvider,
   inboxProviders,
-} from "../../auth/inbox-providers";
+} from "../../auth/email-links/inbox-providers";
 import type { ReactNode } from "react";
 import { SwissAuthLayout } from "../../auth/SwissAuthLayout";
 import type { EmailSignInCopy } from "../../auth/email-sign-in-copy";

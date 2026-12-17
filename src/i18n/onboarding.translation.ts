@@ -7,6 +7,7 @@ export const ONBOARDING_TRANSLATIONS = {
     "onboarding.title": "How do you want to set up FidesLayer?",
     "onboarding.description":
       "Choose a guided conversation with the agent or configure your first System yourself. You can switch paths at any time.",
+    "onboarding.descriptionManual": "Configure your first System yourself.",
     "onboarding.options": "Setup options",
     "onboarding.guided.title": "Go with the agent",
     "onboarding.guided.label": "01 · Guided",

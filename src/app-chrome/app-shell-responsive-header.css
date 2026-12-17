@@ -1,0 +1,48 @@
+.navbar-utilities {
+  flex: 0 1 12rem;
+  min-width: 9rem;
+}
+
+.navbar-actions {
+  align-items: center;
+  display: flex;
+  flex: 0 0 auto;
+  gap: var(--fl-layout-space-2);
+}
+
+.navbar-actions .profile-menu {
+  margin-inline-start: 0;
+}
+
+@media (max-width: 95rem) {
+  .primary-nav {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}
+
+@media (max-width: 47.5rem) {
+  /* The navbar holds only AppHeader, so no grid: empty grid rows added their gaps as blank space. */
+  .top-navbar {
+    align-items: center;
+    padding: var(--fl-layout-space-1-5) var(--fl-layout-space-3);
+  }
+
+  .top-navbar > .brand-link {
+    min-width: 0;
+  }
+
+  .navbar-utilities {
+    min-width: 0;
+  }
+
+  .workspace-switcher {
+    width: 100%;
+  }
+}
+
+@media (max-width: 25rem) {
+  .profile-trigger > span:last-child {
+    display: none;
+  }
+}

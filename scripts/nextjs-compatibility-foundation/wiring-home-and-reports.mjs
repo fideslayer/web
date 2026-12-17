@@ -39,7 +39,7 @@ export function checkWiringHomeAndReports() {
   );
   assert.match(environmentModule, /typeof process === "undefined"/);
 
-  const errorBoundary = read("src/app/error-boundary.tsx");
+  const errorBoundary = read("src/app/error-pages/error-boundary.tsx");
   assert.doesNotMatch(errorBoundary, /import\.meta\.env/);
 
   const fallbackPage = read("pages/[...path].next.tsx");

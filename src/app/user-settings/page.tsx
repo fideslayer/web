@@ -1,4 +1,4 @@
-import { UserSettingsPage } from "../../components/SettingsPage/UserSettingsPage";
+import { UserSettingsPage } from "../../components/SettingsPage/user-settings/UserSettingsPage";
 import { useAppState } from "../state";
 
 export function UserSettingsPageRoute() {

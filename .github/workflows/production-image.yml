@@ -11,7 +11,7 @@ name: Production image
 
 # GitHub Actions only builds and publishes images here; it does not run
 # tests, lints or the app build. Those run on pull requests in checks.yml
-# (nixos runner).
+# (GitHub-hosted runner).
 
 on:
   push:
@@ -37,7 +37,7 @@ jobs:
     name: Build and push production image
     # A manual run or re-run from another ref must not move `main` or deploy.
     if: github.ref == 'refs/heads/main'
-    runs-on: [self-hosted, nixos]
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       id-token: write
@@ -143,7 +143,7 @@ jobs:
             VITE_POSTHOG_HOST=/ingest
             VITE_POSTHOG_KEY=phc_tQM2z8gdSNuaxorudnoXvmh9sp3ML8Gw78MTQg6aGNEj
 
-      # The self-hosted runner keeps its Docker config between jobs.
+      # Do not leave the GHCR credentials in the runner's Docker config.
       - name: Log out of GitHub Container Registry
         if: always() && steps.head.outputs.head == 'true'
         run: docker logout ghcr.io

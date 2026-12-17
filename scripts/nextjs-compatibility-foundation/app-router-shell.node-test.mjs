@@ -2,6 +2,11 @@ import assert from "node:assert/strict";
 import { read } from "./read.mjs";
 import { test } from "node:test";
 
+const routeDir = (name) =>
+  ["SystemReportsRoute", "SystemRunsRoute"].includes(name)
+    ? "system-routes/"
+    : "";
+
 test("App Router owns one persistent protected shell and every page transition", () => {
   const layout = read("app/layout.next.tsx");
   assert.match(layout, /<ApplicationClient>\{children\}<\/ApplicationClient>/);
@@ -49,7 +54,7 @@ test("App Router owns one persistent protected shell and every page transition",
     "UserSettingsRoute",
   ]) {
     assert.doesNotMatch(
-      read(`src/next/${name}.tsx`),
+      read(`src/next/${routeDir(name)}${name}.tsx`),
       /BrowserRouter|react-router-dom|<Routes>|<AuthenticatedLayout>/,
     );
   }

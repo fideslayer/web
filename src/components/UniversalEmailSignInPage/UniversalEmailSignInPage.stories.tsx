@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { UniversalEmailSignIn } from "../../auth/UniversalEmailSignIn";
+import { UniversalEmailSignIn } from "../../auth/universal-email-sign-in/UniversalEmailSignIn";
 import { I18nProvider } from "../../i18n";
 
 const meta = {

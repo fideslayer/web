@@ -1,7 +1,7 @@
 import { context, type Context } from "@opentelemetry/api";
-import { createDomBaseline } from "./browser-dom-baseline";
+import { createDomBaseline } from "./browser-dom/browser-dom-baseline";
 import type { BrowserDomScope } from "./browser-dom-scope";
-import { watchAssistantReceipt } from "./browser-dom-receipt";
+import { watchAssistantReceipt } from "./browser-dom/browser-dom-receipt";
 import {
   bestEffort,
   opaqueId,
