@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { requestApi } from "../../../../../../../apiClient";
 import type {
+  AgentSummarySpan,
   Evidence,
   FlowReport,
   RunSuite,
@@ -11,6 +12,10 @@ export type RunReport = {
   flows: FlowReport[];
   failedFlowIds: string[];
   summary: string;
+  /** Evidence phrases of the Run the page shows. */
+  summarySpans?: AgentSummarySpan[];
+  /** Log lines of the Run, for the phrase dialog. */
+  logs?: string[];
 };
 
 /**
@@ -27,12 +32,17 @@ export function toRunReport(
 ): RunReport {
   const suite = suites.find((candidate) => candidate.run_ids.includes(runId));
   const synthesis = suite?.synthesis;
+  // The spans and logs come from the Run the page shows, with or without a suite.
+  const summarySpans = evidence?.run.agent_summary_spans ?? [];
+  const logs = evidence?.logs ?? [];
   // A suite without synthesis or flows has no report yet: fall through to the Run evidence.
   if (synthesis?.flows?.length) {
     return {
       flows: synthesis.flows,
       failedFlowIds: synthesis.failed_flow_ids ?? [],
       summary: synthesis.summary,
+      summarySpans,
+      logs,
     };
   }
   if (!evidence) return { flows: [], failedFlowIds: [], summary: "" };
@@ -53,6 +63,8 @@ export function toRunReport(
     flows: [flow],
     failedFlowIds: failed ? [flow.flow_id] : [],
     summary: run.agent_summary ?? "",
+    summarySpans,
+    logs,
   };
 }
 
