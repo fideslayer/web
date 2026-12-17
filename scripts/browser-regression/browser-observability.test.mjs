@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "vitest";
 
-const root = new URL("..", import.meta.url);
+const root = new URL("../..", import.meta.url);
 const read = (path) => {
   // All paths are fixed repository-local fixtures.
   // eslint-disable-next-line security/detect-non-literal-fs-filename
