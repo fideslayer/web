@@ -6,7 +6,7 @@ import {
   EmailCodeError,
   sendEmailCode,
   verifyEmailCode,
-} from "./email-code";
+} from "../email-code";
 import type { EmailCodeStatus } from "./EmailCodeStatusLine";
 import { EmailCodeEntryView } from "./EmailCodeEntryView";
 
