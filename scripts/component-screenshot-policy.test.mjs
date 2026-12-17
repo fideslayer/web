@@ -50,7 +50,7 @@ test("component browser interaction tests do not require screenshot updates", ()
 
 test("component state hooks do not require visual screenshot updates", () => {
   const result = evaluateScreenshotPolicy([
-    "src/components/SettingsPage/useEnvironmentSettingsState.ts",
+    "src/components/SettingsPage/environment-draft-state/useEnvironmentSettingsState.ts",
   ]);
 
   assert.equal(result.ok, true);

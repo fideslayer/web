@@ -1,5 +1,5 @@
 import { useAuth0 } from "@auth0/auth0-react";
-import { useCallback, useEffect, type ReactNode } from "react";
+import { useCallback, type ReactNode } from "react";
 import { useAppDispatch, useAppSelector } from "../app/hooks";
 import { queryClient } from "../app/queryClient";
 import { useDeleteAccountMutation } from "../app/queries/account";
@@ -10,19 +10,19 @@ import { authSignInRequired } from "../features/auth/auth-slice";
 import { setAuthServiceAccessTokenProvider } from "../generated/auth-service-client";
 import { setRegistryAccessTokenProvider } from "../generated/registry-client";
 import { useTranslation } from "../i18n";
+import { useSignInSession } from "./sign-in-state/use-sign-in-session";
 import { AuthErrorScreen, AuthLoadingScreen } from "./AuthRouteScreens";
 import { AuthenticatedSessionProviders } from "./AuthenticatedSessionProviders";
 import { SessionExpiredRoute } from "./SessionExpiredRoute";
 import { UniversalEmailSignIn } from "./universal-email-sign-in/UniversalEmailSignIn";
 import { setDiagnosticAccessTokenProvider } from "./diagnostics/auth0-diagnostic-attribution";
 import { auth0Config, devAuthBypassEnabled } from "./authConfig";
-import { identifyProductAnalyticsUser } from "../product-analytics";
 import { DevelopmentAuthBypass } from "./DevelopmentAuthBypass";
 import { AuthCallbackStatus } from "./callback/AuthCallbackStatus";
 import { isAuthCallbackPath } from "./callback/auth-callback-path";
 import { useApiTokenProvider } from "./use-api-token-provider";
-import { useAssistantAccessToken } from "./use-assistant-access-token";
-import { useAssistantAuthorization } from "./use-assistant-authorization";
+import { useAssistantAccessToken } from "./assistant-auth/use-assistant-access-token";
+import { useAssistantAuthorization } from "./assistant-auth/use-assistant-authorization";
 import { useAuthSessionReset } from "./use-auth-session-reset";
 export function AuthenticatedRoute({
   children,
@@ -50,10 +50,7 @@ function AuthenticatedRouteWithAuth0({ children }: { children: ReactNode }) {
   } = useAuth0();
   const deleteAccount = useDeleteAccountMutation();
   const dispatch = useAppDispatch();
-  useEffect(() => {
-    if (isAuthenticated && user?.sub)
-      identifyProductAnalyticsUser(user.sub, user.email);
-  }, [isAuthenticated, user?.sub, user?.email]);
+  useSignInSession(isAuthenticated, user);
   const reconnectRequestId = useAppSelector(selectAgentReconnectRequestId);
   const requiresSignIn = useAppSelector(selectAuthRequiresSignIn);
   const isAuthCallback = isAuthCallbackPath();

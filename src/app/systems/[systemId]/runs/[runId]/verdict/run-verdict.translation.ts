@@ -19,6 +19,10 @@ const RUN_VERDICT_TRANSLATIONS = {
     "ui.runVerdict.seeRunReport": "See the run report",
     "ui.runVerdict.promptText":
       "Open the FidesLayer run {runId} and check its verdict: {runUrl}",
+    "ui.runVerdict.previewGoal":
+      "Your AI agent opens run {runId} and reports its verdict.",
+    "ui.runVerdict.previewPrompt": "Prompt",
+    "ui.runVerdict.previewHint": "Click to copy",
     "ui.notApplicable.missing": "No not-applicable record passes this commit.",
     "ui.notApplicable.openPullRequest": "Open pull request",
     "ui.notApplicable.promptText":

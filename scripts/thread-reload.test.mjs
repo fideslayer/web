@@ -46,7 +46,8 @@ afterAll(async () => {
   await server?.close();
 });
 
-test.each(["sidebar", "page"])(
+// Skipped: the user-facing agent is disabled (userFacingAgentEnabled = false), so no agent renders to reload.
+test.skip.each(["sidebar", "page"])(
   "%s: real reload restores native approval thread, grants and user-scoped selection",
   async (surface) => {
     let browser;

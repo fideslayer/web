@@ -16,4 +16,16 @@ describe("tracePropagationOrigins", () => {
       "http://localhost:5173",
     ]);
   });
+
+  it("never sends trace context to a workspace registry origin", () => {
+    const origins = tracePropagationOrigins(
+      "https://app.example.test",
+      "https://auth.example.test/api",
+    );
+    expect(origins).toEqual([
+      "https://app.example.test",
+      "https://auth.example.test",
+    ]);
+    expect(origins).not.toContain("https://registry.customer.test");
+  });
 });

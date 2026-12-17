@@ -1,10 +1,15 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useState } from "react";
 import type { RedirectLoginOptions } from "@auth0/auth0-react";
 import { Masthead } from "../../components/Masthead";
 import { SectionHeader } from "../../components/SectionHeader";
 import type { EmailEntryPhase } from "../../components/UniversalEmailSignInPage/EmailEntryContent";
 import { useTranslation } from "../../i18n";
 import { SwissAuthLayout } from "../SwissAuthLayout";
+import {
+  chooseSignInState,
+  readLastSignIn,
+  type LastSignIn,
+} from "../sign-in-state/last-sign-in";
 
 type LoginWithRedirect = (options?: RedirectLoginOptions) => Promise<void>;
 
@@ -19,6 +24,7 @@ export function UniversalEmailSignIn({
   initialPhase = "idle",
   initialLinkSent = false,
   initialDifferentEmail = false,
+  lastSignIn: lastSignInOverride,
 }: {
   loginWithRedirect: LoginWithRedirect;
   returnTo?: string;
@@ -27,8 +33,15 @@ export function UniversalEmailSignIn({
   initialPhase?: EmailEntryPhase;
   initialLinkSent?: boolean;
   initialDifferentEmail?: boolean;
+  // Overrides the stored last sign-in for stories; null shows the first-visit state.
+  lastSignIn?: LastSignIn | null;
 }) {
   const { t } = useTranslation();
+  const [signInState] = useState(() =>
+    chooseSignInState(
+      lastSignInOverride === undefined ? readLastSignIn() : lastSignInOverride,
+    ),
+  );
   return (
     <Suspense
       fallback={
@@ -58,6 +71,7 @@ export function UniversalEmailSignIn({
         initialPhase={initialPhase}
         initialLinkSent={initialLinkSent}
         initialDifferentEmail={initialDifferentEmail}
+        signInState={signInState}
       />
     </Suspense>
   );

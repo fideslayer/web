@@ -3,11 +3,11 @@ import { readFile } from "node:fs/promises";
 import { test } from "vitest";
 
 const productCardsUrl = new URL(
-  "../../src/components/UserFacingAgent/AgentProductActionResults.tsx",
+  "../../src/components/UserFacingAgent/product-action-results/AgentProductActionResults.tsx",
   import.meta.url,
 );
 const productModelUrl = new URL(
-  "../../src/components/UserFacingAgent/agent-product-action-result-model.ts",
+  "../../src/components/UserFacingAgent/product-action-results/agent-product-action-result-model.ts",
   import.meta.url,
 );
 const sidebarUrl = new URL(

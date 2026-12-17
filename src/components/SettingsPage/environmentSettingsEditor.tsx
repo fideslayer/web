@@ -2,8 +2,8 @@ import { Button } from "@mantine/core";
 import { useTranslation } from "../../i18n";
 import type { EnvironmentPromptDraft } from "../RunSetupPage/runEnvironment";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
-import { SystemCard } from "./SystemCard";
-import { systemGroups } from "./environmentSystemGroups";
+import { SystemCard } from "./environment-list/SystemCard";
+import { systemGroups } from "./environment-list/environmentSystemGroups";
 import type { SystemRecord } from "../../systems";
 
 export interface EnvironmentEditorProps {

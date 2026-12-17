@@ -1,11 +1,9 @@
 import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
-import { useState } from "react";
 import { APP_PATHS } from "../../../../../paths";
 import { useRunEvidenceQuery } from "../../../../../queries/runDetails";
 import { ActorName } from "../../../../../../components/ActorName/ActorName";
 import { PhaseStrip } from "../../../../../../components/PhaseStrip/PhaseStrip";
-import { AppHeader, type CopyState } from "../../../../../AppHeader/AppHeader";
 import { useTranslation } from "../../../../../../i18n";
 import { readEnforcementOffParams } from "../../../enforcement-off/enforcement-off-params";
 import { withSearch } from "../report/flows/report-links";
@@ -21,6 +19,7 @@ import {
   withCompletePhase,
 } from "./run-verdict-state";
 import { verdictLines } from "./verdict-lines";
+import { VerdictHeader } from "./header/VerdictHeader";
 import "./run-verdict-page.css";
 import "./run-verdict-blocks.css";
 export function RunVerdictPage() {
@@ -31,7 +30,6 @@ export function RunVerdictPage() {
   const runId = decodeURIComponent(parameters.runId ?? "");
   const evidenceQuery = useRunEvidenceQuery(runId);
   const gateQuery = useGateVerdictQuery(systemId);
-  const [copyState, setCopyState] = useState<CopyState>("idle");
 
   const evidence = evidenceQuery.data;
   const run = evidence?.run;
@@ -54,26 +52,13 @@ export function RunVerdictPage() {
     t,
   );
 
-  async function copyAgentPrompt() {
-    const prompt = t("ui.runVerdict.promptText", {
-      runId,
-      runUrl: `${globalThis.location.origin}${runHref}`,
-    });
-    try {
-      await navigator.clipboard.writeText(prompt);
-      setCopyState("copied");
-    } catch {
-      setCopyState("failed");
-    }
-  }
-
   return (
     <section
       className="run-verdict-page"
       aria-labelledby="run-verdict-title"
       aria-busy={isLoading}
     >
-      <AppHeader copyState={copyState} onCopy={() => void copyAgentPrompt()} />
+      <VerdictHeader runHref={runHref} runId={runId} target={subtitle} />
       <div className="run-verdict-rule-heavy" />
       <div className="run-verdict-section-header">
         <span aria-hidden="true" className="run-verdict-rule-thin" />
