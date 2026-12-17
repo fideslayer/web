@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { userEvent } from "storybook/test";
 import { AUTH_SERVICE_263 } from "../../stories/coverageData";
 import { I18nProvider } from "../../i18n";
 import { CoverageVerdict } from "./CoverageVerdict";
@@ -59,6 +60,18 @@ export const GoAllChecked: Story = {
 export const GoDark: Story = {
   ...GoAllChecked,
   parameters: { colorScheme: "dark" },
+};
+
+// Tab once, as a keyboard user does, so the focus ring on "Start missing runs" shows.
+const focusStart = async () => {
+  await userEvent.tab();
+};
+
+export const FocusedStartButton: Story = { play: focusStart };
+
+export const FocusedStartButtonDark: Story = {
+  parameters: { colorScheme: "dark" },
+  play: focusStart,
 };
 
 export const FailedArea: Story = {
