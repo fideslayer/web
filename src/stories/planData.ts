@@ -1,4 +1,4 @@
-import type { RunPlan } from "../planTypes";
+import type { RunPlan } from "../coverage/plan-types";
 
 // Plan for auth-service#263 at head 995876f: two areas have a flow, two do not.
 export const PLAN_263: RunPlan = {

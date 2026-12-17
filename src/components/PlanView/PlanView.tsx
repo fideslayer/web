@@ -1,4 +1,4 @@
-import type { PlanArea, RunPlan } from "../../planTypes";
+import type { PlanArea, RunPlan } from "../../coverage/plan-types";
 import { usePlanText, type PlanTextKey } from "./plan.translation";
 import "./plan-view.css";
 
