@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { format } from "prettier";
 import { repoRoot } from "./paths.mjs";
-import { isTypeOnlyRewire } from "./type-only-rewire.mjs";
+import { isTypeOnlyRewire } from "./rewire/type-only-rewire.mjs";
 
 export async function isPrettierOnly(baseRef, path) {
   if (!/\.(css|tsx?|jsx?)$/.test(path)) return false;
