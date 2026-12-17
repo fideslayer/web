@@ -12,7 +12,7 @@ test("environments are managed as a shared list or under their System", () => {
     "app/systems/[systemId]/system-dashboard-paths.ts",
   );
   const routeScreenshots = readFileSync(
-    join(root, "scripts/route-screenshot-manifest.mjs"),
+    join(root, "scripts/route-manifest/route-screenshot-manifest.mjs"),
     "utf8",
   );
   assert.match(
