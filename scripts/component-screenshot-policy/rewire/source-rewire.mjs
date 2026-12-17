@@ -1,11 +1,11 @@
 import { execFileSync } from "node:child_process";
-import { repoRoot } from "./paths.mjs";
-import { isCssRelocationOnly } from "./css-relocation.mjs";
-import { isTypographyTokenMigrationOnly } from "./typography-token-migration.mjs";
-import { isStrokeTokenMigrationOnly } from "./stroke-token-migration.mjs";
-import { isControlTokenMigrationOnly } from "./control-token-migration.mjs";
-import { isElevationTokenMigrationOnly } from "./elevation-token-migration.mjs";
-import { isMotionTokenMigrationOnly } from "./motion-token-migration.mjs";
+import { repoRoot } from "../paths.mjs";
+import { isCssRelocationOnly } from "../css-relocation.mjs";
+import { isTypographyTokenMigrationOnly } from "../token-migrations/typography-token-migration.mjs";
+import { isStrokeTokenMigrationOnly } from "../token-migrations/stroke-token-migration.mjs";
+import { isControlTokenMigrationOnly } from "../token-migrations/control-token-migration.mjs";
+import { isElevationTokenMigrationOnly } from "../token-migrations/elevation-token-migration.mjs";
+import { isMotionTokenMigrationOnly } from "../token-migrations/motion-token-migration.mjs";
 import {
   isNonVisualNavigationRewire,
   isNonVisualPromptExtraction,
