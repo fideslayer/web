@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { read } from "./read.mjs";
+import { read } from "../read.mjs";
 
 /** Route wiring: run creation, system flows and new system. */
 export function checkWiringRunsAndSystems() {

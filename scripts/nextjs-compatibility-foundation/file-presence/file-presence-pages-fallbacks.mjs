@@ -6,7 +6,7 @@ export function checkFilePresencePagesFallbacks() {
   assert.equal(
     existsSync(
       new URL(
-        "../../app/workspace/[workspaceName]/systems/new/done/page.next.tsx",
+        "../../../app/workspace/[workspaceName]/systems/new/done/page.next.tsx",
         import.meta.url,
       ),
     ),
@@ -15,32 +15,7 @@ export function checkFilePresencePagesFallbacks() {
   assert.equal(
     existsSync(
       new URL(
-        "../../app/workspace/[workspaceName]/systems/[systemId]/page.next.tsx",
-        import.meta.url,
-      ),
-    ),
-    true,
-  );
-  assert.equal(
-    existsSync(new URL("../../pages/flows/[flowId].next.tsx", import.meta.url)),
-    false,
-  );
-  assert.equal(
-    existsSync(
-      new URL("../../pages/[userId]/flows/[flowId].next.tsx", import.meta.url),
-    ),
-    false,
-  );
-  assert.equal(
-    existsSync(
-      new URL("../../app/flows/[flowId]/page.next.tsx", import.meta.url),
-    ),
-    true,
-  );
-  assert.equal(
-    existsSync(
-      new URL(
-        "../../app/[workspaceName]/flows/[flowId]/page.next.tsx",
+        "../../../app/workspace/[workspaceName]/systems/[systemId]/page.next.tsx",
         import.meta.url,
       ),
     ),
@@ -48,20 +23,14 @@ export function checkFilePresencePagesFallbacks() {
   );
   assert.equal(
     existsSync(
-      new URL("../../app/systems/[systemId]/page.next.tsx", import.meta.url),
-    ),
-    true,
-  );
-  assert.equal(
-    existsSync(
-      new URL("../../pages/systems/[systemId]/runs.next.tsx", import.meta.url),
+      new URL("../../../pages/flows/[flowId].next.tsx", import.meta.url),
     ),
     false,
   );
   assert.equal(
     existsSync(
       new URL(
-        "../../pages/workspace/[workspaceName]/systems/[systemId]/runs.next.tsx",
+        "../../../pages/[userId]/flows/[flowId].next.tsx",
         import.meta.url,
       ),
     ),
@@ -69,8 +38,14 @@ export function checkFilePresencePagesFallbacks() {
   );
   assert.equal(
     existsSync(
+      new URL("../../../app/flows/[flowId]/page.next.tsx", import.meta.url),
+    ),
+    true,
+  );
+  assert.equal(
+    existsSync(
       new URL(
-        "../../app/systems/[systemId]/runs/page.next.tsx",
+        "../../../app/[workspaceName]/flows/[flowId]/page.next.tsx",
         import.meta.url,
       ),
     ),
@@ -78,17 +53,14 @@ export function checkFilePresencePagesFallbacks() {
   );
   assert.equal(
     existsSync(
-      new URL(
-        "../../app/workspace/[workspaceName]/systems/[systemId]/runs/page.next.tsx",
-        import.meta.url,
-      ),
+      new URL("../../../app/systems/[systemId]/page.next.tsx", import.meta.url),
     ),
     true,
   );
   assert.equal(
     existsSync(
       new URL(
-        "../../pages/systems/[systemId]/runs/[runId].next.tsx",
+        "../../../pages/systems/[systemId]/runs.next.tsx",
         import.meta.url,
       ),
     ),
@@ -97,16 +69,7 @@ export function checkFilePresencePagesFallbacks() {
   assert.equal(
     existsSync(
       new URL(
-        "../../app/systems/[systemId]/runs/[runId]/page.next.tsx",
-        import.meta.url,
-      ),
-    ),
-    true,
-  );
-  assert.equal(
-    existsSync(
-      new URL(
-        "../../pages/workspace/[workspaceName]/systems/[systemId]/runs/[runId].next.tsx",
+        "../../../pages/workspace/[workspaceName]/systems/[systemId]/runs.next.tsx",
         import.meta.url,
       ),
     ),
@@ -115,31 +78,7 @@ export function checkFilePresencePagesFallbacks() {
   assert.equal(
     existsSync(
       new URL(
-        "../../app/workspace/[workspaceName]/systems/[systemId]/runs/[runId]/page.next.tsx",
-        import.meta.url,
-      ),
-    ),
-    true,
-  );
-  assert.equal(
-    existsSync(
-      new URL("../../pages/systems/[systemId]/flows.next.tsx", import.meta.url),
-    ),
-    false,
-  );
-  assert.equal(
-    existsSync(
-      new URL(
-        "../../pages/workspace/[workspaceName]/systems/[systemId]/flows.next.tsx",
-        import.meta.url,
-      ),
-    ),
-    false,
-  );
-  assert.equal(
-    existsSync(
-      new URL(
-        "../../app/systems/[systemId]/flows/page.next.tsx",
+        "../../../app/systems/[systemId]/runs/page.next.tsx",
         import.meta.url,
       ),
     ),
@@ -148,7 +87,7 @@ export function checkFilePresencePagesFallbacks() {
   assert.equal(
     existsSync(
       new URL(
-        "../../app/workspace/[workspaceName]/systems/[systemId]/flows/page.next.tsx",
+        "../../../app/workspace/[workspaceName]/systems/[systemId]/runs/page.next.tsx",
         import.meta.url,
       ),
     ),
@@ -157,16 +96,7 @@ export function checkFilePresencePagesFallbacks() {
   assert.equal(
     existsSync(
       new URL(
-        "../../app/[workspaceName]/systems/[systemId]/flows/page.next.tsx",
-        import.meta.url,
-      ),
-    ),
-    true,
-  );
-  assert.equal(
-    existsSync(
-      new URL(
-        "../../pages/systems/[systemId]/reports.next.tsx",
+        "../../../pages/systems/[systemId]/runs/[runId].next.tsx",
         import.meta.url,
       ),
     ),
@@ -175,7 +105,7 @@ export function checkFilePresencePagesFallbacks() {
   assert.equal(
     existsSync(
       new URL(
-        "../../app/systems/[systemId]/reports/page.next.tsx",
+        "../../../app/systems/[systemId]/runs/[runId]/page.next.tsx",
         import.meta.url,
       ),
     ),
@@ -184,7 +114,16 @@ export function checkFilePresencePagesFallbacks() {
   assert.equal(
     existsSync(
       new URL(
-        "../../app/systems/[systemId]/reports/SystemReportsClient.tsx",
+        "../../../pages/workspace/[workspaceName]/systems/[systemId]/runs/[runId].next.tsx",
+        import.meta.url,
+      ),
+    ),
+    false,
+  );
+  assert.equal(
+    existsSync(
+      new URL(
+        "../../../app/workspace/[workspaceName]/systems/[systemId]/runs/[runId]/page.next.tsx",
         import.meta.url,
       ),
     ),
@@ -193,7 +132,79 @@ export function checkFilePresencePagesFallbacks() {
   assert.equal(
     existsSync(
       new URL(
-        "../../pages/workspace/[workspaceName]/systems/[systemId]/reports.next.tsx",
+        "../../../pages/systems/[systemId]/flows.next.tsx",
+        import.meta.url,
+      ),
+    ),
+    false,
+  );
+  assert.equal(
+    existsSync(
+      new URL(
+        "../../../pages/workspace/[workspaceName]/systems/[systemId]/flows.next.tsx",
+        import.meta.url,
+      ),
+    ),
+    false,
+  );
+  assert.equal(
+    existsSync(
+      new URL(
+        "../../../app/systems/[systemId]/flows/page.next.tsx",
+        import.meta.url,
+      ),
+    ),
+    true,
+  );
+  assert.equal(
+    existsSync(
+      new URL(
+        "../../../app/workspace/[workspaceName]/systems/[systemId]/flows/page.next.tsx",
+        import.meta.url,
+      ),
+    ),
+    true,
+  );
+  assert.equal(
+    existsSync(
+      new URL(
+        "../../../app/[workspaceName]/systems/[systemId]/flows/page.next.tsx",
+        import.meta.url,
+      ),
+    ),
+    true,
+  );
+  assert.equal(
+    existsSync(
+      new URL(
+        "../../../pages/systems/[systemId]/reports.next.tsx",
+        import.meta.url,
+      ),
+    ),
+    false,
+  );
+  assert.equal(
+    existsSync(
+      new URL(
+        "../../../app/systems/[systemId]/reports/page.next.tsx",
+        import.meta.url,
+      ),
+    ),
+    true,
+  );
+  assert.equal(
+    existsSync(
+      new URL(
+        "../../../app/systems/[systemId]/reports/SystemReportsClient.tsx",
+        import.meta.url,
+      ),
+    ),
+    true,
+  );
+  assert.equal(
+    existsSync(
+      new URL(
+        "../../../pages/workspace/[workspaceName]/systems/[systemId]/reports.next.tsx",
         import.meta.url,
       ),
     ),
