@@ -52,6 +52,9 @@ describe("isGatePagePath", () => {
     "/systems/sys_1/enforcement-off",
     "/systems/sys_1/no-run/",
     "/acme/systems/sys_1/not-applicable",
+    "/systems/sys_1/runs/run_1/report",
+    "/systems/sys_1/runs/run_1/report/flows/flow_1",
+    "/systems/sys_1/runs/run_1/report/metadata",
   ])("renders %s without the app shell", (pathname) => {
     expect(isGatePagePath(pathname)).toBe(true);
   });

@@ -3,7 +3,11 @@ import { clientEnv as clientEnvironment, viteMode } from "./env";
 
 const endpoint = clientEnvironment.VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT;
 
-type RuntimeConfigWindow = Window & { __API_BASE_URL__?: string };
+// __API_BASE_URL__ is the name older deploy scripts still write; it is read only as a fallback.
+type RuntimeConfigWindow = Window & {
+  __AUTH_SERVICE_BASE_URL__?: string;
+  __API_BASE_URL__?: string;
+};
 
 function traceEndpoint(value: string): string {
   return new URL(value, globalThis.location.origin).toString();
@@ -23,8 +27,9 @@ export function tracePropagationOrigins(
   return [...new Set([browserOrigin, apiOrigin])];
 }
 
-function configuredApiBaseUrl(): string {
-  return (globalThis as unknown as RuntimeConfigWindow).__API_BASE_URL__ ?? "";
+function configuredAuthServiceBaseUrl(): string {
+  const config = globalThis as unknown as RuntimeConfigWindow;
+  return config.__AUTH_SERVICE_BASE_URL__ ?? config.__API_BASE_URL__ ?? "";
 }
 
 /**
@@ -56,7 +61,7 @@ async function startBrowserTracing(otlpEndpoint: string): Promise<void> {
     { BatchSpanProcessor, WebTracerProvider },
   ] = await Promise.all([
     import("@opentelemetry/context-zone"),
-    import("./browser-trace-exporter"),
+    import("./telemetry/browser-trace-exporter"),
     import("@opentelemetry/instrumentation"),
     import("@opentelemetry/instrumentation-document-load"),
     import("@opentelemetry/instrumentation-fetch"),
@@ -87,7 +92,7 @@ async function startBrowserTracing(otlpEndpoint: string): Promise<void> {
 
     const propagationOrigins = tracePropagationOrigins(
       globalThis.location.origin,
-      configuredApiBaseUrl(),
+      configuredAuthServiceBaseUrl(),
     );
 
     registerInstrumentations({

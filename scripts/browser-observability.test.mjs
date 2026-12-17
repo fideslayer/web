@@ -53,7 +53,7 @@ test("supported SDK observer is under CopilotKit and export is redacted", async 
   const [copilotRuntime, observer, exporter] = await Promise.all([
     read("src/agent/CopilotRuntime.tsx"),
     read("src/agent/AgentBrowserObservability.tsx"),
-    read("src/browser-trace-exporter.ts"),
+    read("src/telemetry/browser-trace-exporter.ts"),
   ]);
   assert.match(
     copilotRuntime,

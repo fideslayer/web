@@ -8,7 +8,7 @@ const read = (path) => readFileSync(join(root, "src", path), "utf8");
 
 test("the only Workspace cannot be archived from settings", () => {
   const lifecycle = read(
-    "components/SettingsPage/WorkspaceLifecycleSection.tsx",
+    "components/SettingsPage/workspace-lifecycle/WorkspaceLifecycleSection.tsx",
   );
   const translations = [
     read("i18n/additional/settings.translation.ts"),

@@ -10,5 +10,5 @@
 @import "./agent-surface-prose.css";
 @import "./agent-surface-page.css";
 @import "./agent-surface-fixture.css";
-@import "./agent-product-action-results.css";
+@import "./product-action-results/agent-product-action-results.css";
 @import "./agent-surface-responsive.css";

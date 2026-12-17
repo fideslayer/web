@@ -3,7 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslation } from "../../../i18n";
-import { runSetupPathForFlow } from "../../run-setup-flow-path";
+import { runSetupPathForFlow } from "../../run-setup/run-setup-flow-path";
 import { useStartRunMutation } from "../../queries/flowsAndRuns";
 import { systemRunDetailPath } from "../../systems/[systemId]/runs/runNavigation";
 

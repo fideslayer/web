@@ -105,7 +105,9 @@ test("client exposes English, Spanish, Hebrew, and Hindi i18n preferences withou
   const translations = read("i18n/translation.ts");
   const localStorageKeys = read("localStorageKeys.ts");
   const layout = read("app/AppShell.tsx");
-  const userSettings = read("components/SettingsPage/UserSettingsPage.tsx");
+  const userSettings = read(
+    "components/SettingsPage/user-settings/UserSettingsPage.tsx",
+  );
   const languageToggle = read("components/LanguageToggle/LanguageToggle.tsx");
   const languageToggleStory = read(
     "components/LanguageToggle/LanguageToggle.stories.tsx",
