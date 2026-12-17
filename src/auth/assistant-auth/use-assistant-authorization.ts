@@ -5,7 +5,7 @@ import {
   claimAssistantBootstrap,
 } from "./assistant-bootstrap";
 import { userFacingAgentEnabled } from "../../agent/agentRuntime";
-import { clearAuth0TokenFailureSuppression } from "../auth0-token-diagnostics";
+import { clearAuth0TokenFailureSuppression } from "../diagnostics/auth0-token-diagnostics";
 import {
   assistantAuthorizationScope,
   auth0AuthorizationScope,

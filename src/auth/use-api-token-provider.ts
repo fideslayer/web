@@ -17,7 +17,7 @@ import {
   auth0TokenFailureDiagnostic,
   clearAuth0TokenFailureSuppression,
   reportAuth0TokenFailure,
-} from "./auth0-token-diagnostics";
+} from "./diagnostics/auth0-token-diagnostics";
 import {
   setDiagnosticIdentity,
   setDiagnosticAccessTokenProvider,
