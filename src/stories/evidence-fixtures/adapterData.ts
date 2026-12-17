@@ -1,4 +1,4 @@
-import type { Evidence } from "../apiTypes";
+import type { Evidence } from "../../apiTypes";
 
 export const adapterStatus: Evidence["adapter_status"] = {
   adapter_status: "available",

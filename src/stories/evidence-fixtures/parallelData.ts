@@ -1,4 +1,4 @@
-import type { Evidence } from "../apiTypes";
+import type { Evidence } from "../../apiTypes";
 
 export const parallelism: Evidence["parallelism"] = {
   agent_policy: {

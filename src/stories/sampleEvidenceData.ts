@@ -3,13 +3,17 @@ import type {
   ManagerContainerSnapshot,
   ManagerRuntimeArtifact,
 } from "../apiTypes";
-import { adapterStatus } from "./adapterData";
+import { adapterStatus } from "./evidence-fixtures/adapterData";
 import { artifactManifest } from "./artifactManifestData";
-import { readyArtifactSummary } from "./artifactSummaries";
-import { comparison } from "./comparisonData";
-import { parallelism, parentReview } from "./parallelData";
-import { readyRunProgress } from "./runProgressData";
-import { runTimeline, traceArtifact, traceStatus } from "./traceData";
+import { readyArtifactSummary } from "./evidence-fixtures/artifactSummaries";
+import { comparison } from "./evidence-fixtures/comparisonData";
+import { parallelism, parentReview } from "./evidence-fixtures/parallelData";
+import { readyRunProgress } from "./evidence-fixtures/runProgressData";
+import {
+  runTimeline,
+  traceArtifact,
+  traceStatus,
+} from "./evidence-fixtures/traceData";
 import { flows, runs } from "./sampleFlowData";
 
 export const artifacts: ManagerRuntimeArtifact[] = [

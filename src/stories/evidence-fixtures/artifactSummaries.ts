@@ -1,4 +1,4 @@
-import type { EvidenceArtifactSummary } from "../apiTypes";
+import type { EvidenceArtifactSummary } from "../../apiTypes";
 
 export const readyArtifactSummary: EvidenceArtifactSummary[] = [
   {
