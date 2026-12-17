@@ -34,7 +34,6 @@ export function EmailEntryContent({
   differentEmail: boolean;
   email: string;
   formRef: RefObject<HTMLFormElement>;
-  // The field still holds the last-used email, so the LAST USED tag shows.
   lastUsed: boolean;
   onEmailChange: (value: string) => void;
   onSendCode: () => void;
@@ -48,10 +47,13 @@ export function EmailEntryContent({
   const [fieldTouched, setFieldTouched] = useState(false);
   const sending = phase === "sending";
   const failed = phase === "error";
-  // Figma D7 state copy. The "different email" path keeps the plain sign-in copy.
+  // Figma D7 copy; the different-email path keeps the plain copy.
   const stateCopy = differentEmail
     ? null
     : SIGN_IN_STATE_COPY[locale][signInState.kind];
+  const placeholder = differentEmail
+    ? copy.emailPlaceholder
+    : SIGN_IN_STATE_COPY[locale].placeholder;
   const title = stateCopy?.title ?? t("app.auth.signIn.title");
   const subtitle = sending
     ? copy.sendingDetail
@@ -96,7 +98,7 @@ export function EmailEntryContent({
             autoComplete="email"
             // Back from the code entry: the field takes focus so the options show at once.
             autoFocus={differentEmail}
-            placeholder={differentEmail ? copy.emailPlaceholder : undefined}
+            placeholder={placeholder}
             value={email}
             aria-invalid={failed}
             aria-describedby="universal-email-hint"

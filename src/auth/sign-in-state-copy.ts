@@ -6,6 +6,8 @@ type SignInStateText = { title: string; detail: string; hint: string };
 
 export type SignInStateCopy = {
   lastUsed: string;
+  // Shown in the empty email field.
+  placeholder: string;
   "first-visit": SignInStateText;
   "welcome-back": SignInStateText;
 };
@@ -13,6 +15,7 @@ export type SignInStateCopy = {
 export const SIGN_IN_STATE_COPY: Record<Locale, SignInStateCopy> = {
   en: {
     lastUsed: "Last used",
+    placeholder: "you@company.com",
     "first-visit": {
       title: "Welcome to FidesLayer",
       detail:
@@ -27,6 +30,7 @@ export const SIGN_IN_STATE_COPY: Record<Locale, SignInStateCopy> = {
   },
   es: {
     lastUsed: "Último uso",
+    placeholder: "you@company.com",
     "first-visit": {
       title: "Bienvenido a FidesLayer",
       detail:
@@ -41,6 +45,7 @@ export const SIGN_IN_STATE_COPY: Record<Locale, SignInStateCopy> = {
   },
   he: {
     lastUsed: "בשימוש לאחרונה",
+    placeholder: "you@company.com",
     "first-visit": {
       title: "ברוכים הבאים ל־FidesLayer",
       detail:
@@ -55,6 +60,7 @@ export const SIGN_IN_STATE_COPY: Record<Locale, SignInStateCopy> = {
   },
   hi: {
     lastUsed: "पिछली बार इस्तेमाल किया",
+    placeholder: "you@company.com",
     "first-visit": {
       title: "FidesLayer में स्वागत है",
       detail: "यहाँ नए हैं? अपना ईमेल डालें। पहली बार हम आपका खाता बनाते हैं।",
