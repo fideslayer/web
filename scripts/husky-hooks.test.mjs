@@ -145,7 +145,7 @@ test("screenshot guard executes against modified, staged, and untracked PNGs", (
 
 test("the pinned browser container receives the screenshot filters", () => {
   const wrapper = readFileSync(
-    resolve(webRoot, "scripts/in-pinned-browser.sh"),
+    resolve(webRoot, "scripts/pinned-browser/in-pinned-browser.sh"),
     "utf8",
   );
 
@@ -157,7 +157,7 @@ test("the pinned browser container receives the screenshot filters", () => {
 
 test("concurrent pinned containers install under one lock", () => {
   const wrapper = readFileSync(
-    resolve(webRoot, "scripts/in-pinned-browser.sh"),
+    resolve(webRoot, "scripts/pinned-browser/in-pinned-browser.sh"),
     "utf8",
   );
 

@@ -2,7 +2,7 @@
 # Runs screenshot and browser checks inside one pinned Playwright image so every OS produces
 # the same pixels. Host fonts, GPU and Chromium builds no longer matter.
 #
-# Host:      sh scripts/in-pinned-browser.sh <command> [args...]
+# Host:      sh scripts/pinned-browser/in-pinned-browser.sh <command> [args...]
 # Container: PINNED_BROWSER=1 is set; the arguments run directly.
 set -eu
 
@@ -48,7 +48,7 @@ if ! docker info >/dev/null 2>&1; then
   exit 1
 fi
 
-root=$(cd "$(dirname "$0")/.." && pwd)
+root=$(cd "$(dirname "$0")/../.." && pwd)
 base="${XDG_CACHE_HOME:-$HOME/.cache}/fideslayer-web"
 key=$(printf '%s' "$root" | cksum | cut -d' ' -f1)
 # One pnpm dir for every checkout and worktree, mounted once at /pnpm: the content-addressed store and each root's
@@ -91,4 +91,4 @@ exec docker run --rm --init --ipc=host --platform linux/amd64 \
   -v "$store/$key/design-system/node_modules:$root/design-system/node_modules" \
   -w "$root" \
   "$PLAYWRIGHT_IMAGE" \
-  sh "$root/scripts/in-pinned-browser.sh" "$@"
+  sh "$root/scripts/pinned-browser/in-pinned-browser.sh" "$@"

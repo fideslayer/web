@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "vitest";
 
-const packageUrl = new URL("../package.json", import.meta.url);
-const prettierIgnoreUrl = new URL("../.prettierignore", import.meta.url);
+const packageUrl = new URL("../../package.json", import.meta.url);
+const prettierIgnoreUrl = new URL("../../.prettierignore", import.meta.url);
 const containerScriptUrl = new URL("./in-pinned-browser.sh", import.meta.url);
 
 test("Playwright packages use the same version", async () => {

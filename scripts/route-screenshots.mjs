@@ -27,7 +27,7 @@ import { fetchFixtureRoute } from "./route-screenshot-support/route-fixture-fetc
 
 import { verifyDynamicDashboard } from "./screenshot-tooling/dynamic-dashboard-screenshot.mjs";
 import { waitForFlowDiagram } from "./flows/flow-diagram-screenshot.mjs";
-import { runInPinnedBrowser } from "./pinned-browser.mjs";
+import { runInPinnedBrowser } from "./pinned-browser/pinned-browser.mjs";
 import {
   timeoutMessage,
   timeoutSeconds,
