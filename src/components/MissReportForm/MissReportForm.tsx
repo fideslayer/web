@@ -1,5 +1,9 @@
 import { useState, type FormEvent } from "react";
-import { CHANGE_KINDS, parsePrNumber, type MissInput } from "../../missTypes";
+import {
+  CHANGE_KINDS,
+  parsePrNumber,
+  type MissInput,
+} from "../../coverage/miss-types";
 import { useMissText, type MissTextKey } from "./miss-form.translation";
 import "./miss-report-form.css";
 

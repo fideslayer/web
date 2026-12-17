@@ -1,4 +1,4 @@
-import type { ChangeKind } from "./coverageTypes";
+import type { ChangeKind } from "./coverage-types";
 
 // Registry draft contract: POST /systems/{id}/miss-reviews. Shapes are snake_case JSON.
 export const CHANGE_KINDS: ChangeKind[] = [

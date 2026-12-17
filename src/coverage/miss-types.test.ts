@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parsePrNumber } from "./missTypes";
+import { parsePrNumber } from "./miss-types";
 
 describe("parsePrNumber", () => {
   it("accepts empty, plain and hash-prefixed numbers", () => {
