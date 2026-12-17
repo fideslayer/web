@@ -3,7 +3,7 @@ import { readFileSync, statSync } from "node:fs";
 import { test } from "vitest";
 import { join } from "node:path";
 
-const root = new URL("..", import.meta.url).pathname;
+const root = new URL("../..", import.meta.url).pathname;
 const sourceDirectory = join(root, "src");
 
 function read(path) {

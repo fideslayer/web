@@ -4,7 +4,7 @@ import { test } from "vitest";
 
 test("standalone production image includes public assets beside Next static chunks", () => {
   const dockerfile = readFileSync(
-    new URL("../Dockerfile", import.meta.url),
+    new URL("../../Dockerfile", import.meta.url),
     "utf8",
   );
   const runtime = dockerfile.slice(dockerfile.lastIndexOf("FROM "));
@@ -16,7 +16,7 @@ test("standalone production image includes public assets beside Next static chun
   assert.ok(
     existsSync(
       new URL(
-        "../assets/logos/fideslayer-mark-small-currentcolor.svg",
+        "../../assets/logos/fideslayer-mark-small-currentcolor.svg",
         import.meta.url,
       ),
     ),
