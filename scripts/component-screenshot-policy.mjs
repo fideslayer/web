@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { pluginCoverageFailures } from "./screenshot-tooling/screenshot-paths.mjs";
-import { runInPinnedBrowser } from "./pinned-browser.mjs";
+import { runInPinnedBrowser } from "./pinned-browser/pinned-browser.mjs";
 import { repoRoot } from "./component-screenshot-policy/paths.mjs";
 import { evaluateScreenshotPolicy } from "./component-screenshot-policy/policy-evaluation.mjs";
 import { readChangedPaths } from "./component-screenshot-policy/changed-paths.mjs";

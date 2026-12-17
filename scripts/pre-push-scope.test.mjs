@@ -138,7 +138,7 @@ test("the hook and its scripts run their own tests plus one representative route
     "scripts/pre-push-scope.mjs",
     "scripts/route-screenshots.mjs",
     "scripts/component-screenshots.mjs",
-    "scripts/in-pinned-browser.sh",
+    "scripts/pinned-browser/in-pinned-browser.sh",
   ]) {
     assert.equal(touchesTooling([file]), true, file);
     assert.equal(isFullRun([file]), false, file);

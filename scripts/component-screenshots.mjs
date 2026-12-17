@@ -22,7 +22,7 @@ import {
   isBlankCapture,
   mustHaveContent,
 } from "./screenshot-support/screenshot-content.mjs";
-import { runInPinnedBrowser } from "./pinned-browser.mjs";
+import { runInPinnedBrowser } from "./pinned-browser/pinned-browser.mjs";
 import {
   assertPluginStories,
   dashboardPluginsRoot,
