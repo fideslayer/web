@@ -25,3 +25,57 @@ export function parsePrNumber(value: string): number | null | "invalid" {
   if (text === "") return null;
   return /^[1-9]\d*$/.test(text) ? Number(text) : "invalid";
 }
+
+type MissCause =
+  | "no_flow"
+  | "plan_skipped_area"
+  | "weak_evidence"
+  | "reviewer_passed_without_evidence"
+  | "check_blind";
+
+export type MissActionKind =
+  "add_flow" | "evidence_rule" | "plan_rule" | "reviewer_rule";
+
+export type MissAction = {
+  id: string;
+  kind: MissActionKind;
+  title: string;
+  detail: string;
+  state: "offered" | "applied";
+};
+
+export type MissAffectedRun = {
+  run_id: string;
+  pr_number: number | null;
+  head_sha: string | null;
+  verdict: string;
+  cause: MissCause;
+};
+
+export type MissReport = {
+  id: string;
+  system_id: string;
+  area_kind: ChangeKind;
+  description: string;
+  pr_number: number | null;
+  head_sha: string | null;
+  created_at: string;
+  since: string | null;
+  cause: MissCause;
+  affected_runs: MissAffectedRun[];
+  actions: MissAction[];
+};
+
+export const MISS_ACTION_KINDS: MissActionKind[] = [
+  "add_flow",
+  "evidence_rule",
+  "plan_rule",
+  "reviewer_rule",
+];
+
+/** A re-run only makes sense for runs that said Go on a pull request. */
+export function rerunnableRuns(report: MissReport): MissAffectedRun[] {
+  return report.affected_runs.filter(
+    (run) => run.verdict === "go" && run.pr_number !== null,
+  );
+}

@@ -1,0 +1,88 @@
+/* Swiss miss report. Fits 1440 x 900: facts and runs left, actions right. */
+.miss-page {
+  background: var(--fl-color-paper);
+  box-sizing: border-box;
+  color: var(--fl-color-ink);
+  display: grid;
+  gap: var(--fl-layout-space-12);
+  grid-template-columns: minmax(0, 1fr) 26rem;
+  padding: var(--fl-layout-space-8) var(--fl-layout-space-16);
+}
+.miss-kicker {
+  color: var(--fl-color-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  margin: 0;
+  text-transform: uppercase;
+}
+.miss-title {
+  border-bottom: 0.25rem solid currentColor;
+  font-size: 2.5rem;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin: var(--fl-layout-space-2) 0 var(--fl-layout-space-6);
+  padding-bottom: var(--fl-layout-space-6);
+}
+.miss-facts {
+  display: grid;
+  gap: var(--fl-layout-space-6);
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0 0 var(--fl-layout-space-8);
+}
+.miss-facts dd {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin: var(--fl-layout-space-2) 0 0;
+}
+.miss-table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.miss-table th {
+  color: var(--fl-color-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  padding-bottom: var(--fl-layout-space-2);
+  text-align: start;
+  text-transform: uppercase;
+}
+.miss-table td {
+  border-top: var(--fl-stroke-width-default) solid currentColor;
+  padding: var(--fl-layout-space-3) var(--fl-layout-space-3)
+    var(--fl-layout-space-3) 0;
+  vertical-align: top;
+}
+.miss-table small,
+.miss-actions small {
+  color: var(--fl-color-muted);
+  display: block;
+}
+.miss-status {
+  border: var(--fl-stroke-width-default) solid currentColor;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.125rem var(--fl-layout-space-2);
+}
+.miss-box {
+  border-top: 0.25rem solid currentColor;
+  margin-bottom: var(--fl-layout-space-6);
+  padding-top: var(--fl-layout-space-3);
+}
+.miss-actions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.miss-actions li {
+  border-bottom: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  display: flex;
+  flex-direction: column;
+  gap: var(--fl-layout-space-2);
+  padding: var(--fl-layout-space-3) 0;
+}
+.miss-actions .miss-status {
+  align-self: flex-start;
+}
