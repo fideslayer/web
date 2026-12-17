@@ -1,7 +1,7 @@
 // cspell:disable
 
 import { NOT_FOUND_TRANSLATIONS_LOCALES } from "./additional/not-found/not-found.translation.locales";
-import { SYSTEMS_OVERVIEW_TRANSLATIONS_LOCALES } from "./additional/systems-overview.translation.locales";
+import { SYSTEMS_OVERVIEW_TRANSLATIONS_LOCALES } from "./additional/systems-overview/systems-overview.translation.locales";
 import { FLOW_TRANSLATIONS_LOCALES } from "./additional/flow-core/flow.translation.locales";
 import { FLOW_RESOURCE_STATE_TRANSLATIONS_LOCALES } from "./additional/flow-creation-state/flow-resource-state.translation.locales";
 import { FLOW_REPORT_RECOVERY_TRANSLATIONS_LOCALES } from "./additional/run-flow-state/flow-report-recovery.translation.locales";
