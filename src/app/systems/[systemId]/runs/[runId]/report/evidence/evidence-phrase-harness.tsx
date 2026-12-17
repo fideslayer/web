@@ -17,7 +17,7 @@ export function unmountHarness() {
   container = undefined;
 }
 
-export const span: AgentSummarySpan = {
+const span: AgentSummarySpan = {
   text: "Intro banner hidden",
   flow_id: "onboarding",
   evidence: [
