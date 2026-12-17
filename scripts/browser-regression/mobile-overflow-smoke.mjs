@@ -11,8 +11,8 @@ import {
 } from "./mobile-overflow-metrics.mjs";
 
 const { chromium } = playwright;
-const repoRoot = fileURLToPath(new URL("../../..", import.meta.url));
-const appRoot = fileURLToPath(new URL("..", import.meta.url));
+const repoRoot = fileURLToPath(new URL("../../../..", import.meta.url));
+const appRoot = fileURLToPath(new URL("../..", import.meta.url));
 const port = 5187;
 const baseUrl = `http://127.0.0.1:${port}`;
 const screenshotTheme =

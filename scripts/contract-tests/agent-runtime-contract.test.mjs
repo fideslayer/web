@@ -14,7 +14,10 @@ const copilotRuntimeUrl = new URL(
   "../../src/agent/CopilotRuntime.tsx",
   import.meta.url,
 );
-const mobileSmokeUrl = new URL("../mobile-overflow-smoke.mjs", import.meta.url);
+const mobileSmokeUrl = new URL(
+  "../browser-regression/mobile-overflow-smoke.mjs",
+  import.meta.url,
+);
 const nextConfigUrl = new URL("../../next.config.mjs", import.meta.url);
 const sidebarUrl = new URL(
   "../../src/agent/resizable-agent-sidebar.tsx",

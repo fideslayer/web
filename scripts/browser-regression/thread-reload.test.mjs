@@ -3,7 +3,7 @@ import { chromium } from "playwright";
 import { expect as playwrightExpect } from "@playwright/test";
 import { createServer } from "vite";
 import react from "@vitejs/plugin-react";
-import { legacyNextAliases } from "./legacy-next-aliases";
+import { legacyNextAliases } from "../legacy-next-aliases";
 import { mockThreadRuntime } from "./thread-reload-runtime.mjs";
 
 // Under host load the default 5 s expect timeout is too short for real browser state.
