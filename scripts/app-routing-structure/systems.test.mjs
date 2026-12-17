@@ -9,7 +9,7 @@ test("systems are managed as first-class cards with child environments", () => {
     "components/SettingsPage/EnvironmentSettings.tsx",
   );
   const environmentSettingsView = read(
-    "components/SettingsPage/environmentSettingsView.tsx",
+    "components/SettingsPage/environment-editor/environmentSettingsView.tsx",
   );
   const environmentRow = read(
     "components/SettingsPage/environment-list/EnvironmentRow.tsx",
@@ -79,7 +79,7 @@ test("system UI models flows and environments as sibling resources", () => {
   const environmentsPage = read("app/environments/page.tsx");
   const modelMap = read("components/SystemRunModel/SystemRunModelMap.tsx");
   const environmentSettingsView = read(
-    "components/SettingsPage/environmentSettingsView.tsx",
+    "components/SettingsPage/environment-editor/environmentSettingsView.tsx",
   );
   const integratedSetup = read(
     "components/RunSetupPage/IntegratedEnvironmentSetup.tsx",

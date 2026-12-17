@@ -1,6 +1,6 @@
 import { Button } from "@mantine/core";
-import { useTranslation } from "../../i18n";
-import { EnvironmentRow } from "./environment-list/EnvironmentRow";
+import { useTranslation } from "../../../i18n";
+import { EnvironmentRow } from "../environment-list/EnvironmentRow";
 import type { EnvironmentEditorProps } from "./environmentSettingsEditor";
 
 type ManagementEditorProps = Omit<

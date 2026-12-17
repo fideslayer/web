@@ -1,6 +1,6 @@
 import { Button } from "@mantine/core";
-import { useTranslation } from "../../i18n";
-import { HelpLabel } from "../HelpTooltip/HelpTooltip";
+import { useTranslation } from "../../../i18n";
+import { HelpLabel } from "../../HelpTooltip/HelpTooltip";
 
 interface EnvironmentSaveBarProps {
   managementOnly?: boolean;
