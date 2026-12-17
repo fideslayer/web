@@ -28,6 +28,18 @@ export const Proposal: Story = {};
 
 export const ProposalDark: Story = { parameters: { colorScheme: "dark" } };
 
+// Tab once, as a keyboard user does, so the focus ring on "Add flow" shows.
+const focusAdd = async () => {
+  await userEvent.tab();
+};
+
+export const FocusedAddFlow: Story = { play: focusAdd };
+
+export const FocusedAddFlowDark: Story = {
+  parameters: { colorScheme: "dark" },
+  play: focusAdd,
+};
+
 export const Accepting: Story = { args: { status: "accepting" } };
 
 export const Accepted: Story = { args: { area: ACCEPTED_AREA } };
