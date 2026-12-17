@@ -31,7 +31,9 @@ export function checkWiringSettingsAndAuth() {
   );
   assert.match(workspaceIdSystemSettingsPage, /SystemSettingsClient/);
 
-  const systemSettingsRoute = read("src/next/SystemSettingsRoute.tsx");
+  const systemSettingsRoute = read(
+    "src/next/system-routes/SystemSettingsRoute.tsx",
+  );
 
   assert.match(systemSettingsRoute, /<SystemSettingsPage\s*\/>/);
 
@@ -71,7 +73,9 @@ export function checkWiringSettingsAndAuth() {
   );
   assert.match(workspaceIdSystemEnvironmentsPage, /SystemEnvironmentsClient/);
 
-  const systemEnvironmentsRoute = read("src/next/SystemEnvironmentsRoute.tsx");
+  const systemEnvironmentsRoute = read(
+    "src/next/system-routes/SystemEnvironmentsRoute.tsx",
+  );
 
   assert.match(systemEnvironmentsRoute, /<EnvironmentsPage\s*\/>/);
 
@@ -84,7 +88,9 @@ export function checkWiringSettingsAndAuth() {
   assert.match(userSettingsClient, /ssr:\s*false/);
   assert.match(userSettingsClient, /UserSettingsRoute/);
 
-  const userSettingsRoute = read("src/next/UserSettingsRoute.tsx");
+  const userSettingsRoute = read(
+    "src/next/account-routes/UserSettingsRoute.tsx",
+  );
 
   assert.match(userSettingsRoute, /<UserSettingsPageRoute\s*\/>/);
 
@@ -99,7 +105,7 @@ export function checkWiringSettingsAndAuth() {
   assert.match(tokenAccessClient, /ssr:\s*false/);
   assert.match(tokenAccessClient, /TokenAccessRoute/);
 
-  const tokenAccessRoute = read("src/next/TokenAccessRoute.tsx");
+  const tokenAccessRoute = read("src/next/account-routes/TokenAccessRoute.tsx");
 
   assert.match(tokenAccessRoute, /<TokenAccessPage\s*\/>/);
 
@@ -115,7 +121,9 @@ export function checkWiringSettingsAndAuth() {
   assert.match(newWorkspaceClient, /ssr:\s*false/);
   assert.match(newWorkspaceClient, /NewWorkspaceRoute/);
 
-  const newWorkspaceRoute = read("src/next/NewWorkspaceRoute.tsx");
+  const newWorkspaceRoute = read(
+    "src/next/workspace-routes/NewWorkspaceRoute.tsx",
+  );
 
   assert.match(newWorkspaceRoute, /<NewWorkspacePage\s*\/>/);
 
@@ -140,7 +148,9 @@ export function checkWiringSettingsAndAuth() {
   assert.match(clientProviders, /<I18nProvider>/);
   assert.match(clientProviders, /<Notifications\s*\/>/);
 
-  const authCallbackRoute = read("src/next/AuthCallbackRoute.tsx");
+  const authCallbackRoute = read(
+    "src/next/account-routes/AuthCallbackRoute.tsx",
+  );
 
   const callbackPage = read("app/callback/page.next.tsx");
   const callbackClient = read("app/callback/CallbackClient.tsx");
@@ -178,7 +188,7 @@ export function checkWiringSettingsAndAuth() {
   assert.match(onboardingClient, /ssr:\s*false/);
   assert.match(onboardingClient, /OnboardingRoute/);
 
-  const onboardingRoute = read("src/next/OnboardingRoute.tsx");
+  const onboardingRoute = read("src/next/entry-routes/OnboardingRoute.tsx");
 
   assert.match(onboardingRoute, /<OnboardingPage\s*\/>/);
 

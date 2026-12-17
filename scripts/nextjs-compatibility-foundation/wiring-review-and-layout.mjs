@@ -8,7 +8,9 @@ export function checkWiringReviewAndLayout() {
   );
   assert.match(releaseReviewClient, /ReleaseReviewRoute/);
 
-  const releaseReviewRoute = read("src/next/ReleaseReviewRoute.tsx");
+  const releaseReviewRoute = read(
+    "src/next/report-routes/ReleaseReviewRoute.tsx",
+  );
 
   assert.match(releaseReviewRoute, /<ReleaseReviewPage\s*\/>/);
 
@@ -20,7 +22,7 @@ export function checkWiringReviewAndLayout() {
   assert.match(confidenceSpeedometerPage, /ConfidenceSpeedometerRoute/);
 
   const confidenceSpeedometerRoute = read(
-    "src/next/ConfidenceSpeedometerRoute.tsx",
+    "src/next/report-routes/ConfidenceSpeedometerRoute.tsx",
   );
 
   assert.match(confidenceSpeedometerRoute, /<ConfidenceSpeedometerPage\s*\/>/);

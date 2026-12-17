@@ -16,7 +16,7 @@ test("dynamic dashboard is an independent Next client route, not the System page
     /ssr: false/,
   );
   assert.match(
-    read("src/next/DynamicDashboardRoute.tsx"),
+    read("src/next/entry-routes/DynamicDashboardRoute.tsx"),
     /dynamic-dashboard\/DynamicDashboardPage/,
   );
   assert.doesNotMatch(

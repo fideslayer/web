@@ -16,7 +16,9 @@ export function checkWiringRunsAndSystems() {
     "app/workspaces/[workspaceId]/systems/[systemId]/runs/new/page.next.tsx",
   );
   assert.match(workspaceIdSystemNewRunPage, /NewRunClient/);
-  const systemNewRunPage = read("app/systems/[systemId]/runs/new/page.next.tsx");
+  const systemNewRunPage = read(
+    "app/systems/[systemId]/runs/new/page.next.tsx",
+  );
   assert.match(systemNewRunPage, /NewRunClient/);
 
   const systemFlowPage = read(
@@ -31,7 +33,7 @@ export function checkWiringRunsAndSystems() {
   assert.match(systemFlowClient, /ssr:\s*false/);
   assert.match(systemFlowClient, /SystemFlowRoute/);
 
-  const systemFlowRoute = read("src/next/SystemFlowRoute.tsx");
+  const systemFlowRoute = read("src/next/flow-routes/SystemFlowRoute.tsx");
 
   assert.match(systemFlowRoute, /<SystemFlowPage\s*\/>/);
 
@@ -45,7 +47,9 @@ export function checkWiringRunsAndSystems() {
   );
   assert.match(namedWorkspaceSystemFlowPage, /WorkspaceSystemFlowClient/);
 
-  const directSystemFlowPage = read("app/systems/[systemId]/flow/page.next.tsx");
+  const directSystemFlowPage = read(
+    "app/systems/[systemId]/flow/page.next.tsx",
+  );
   assert.match(directSystemFlowPage, /WorkspaceSystemFlowClient/);
 
   const workspaceNewSystemFlowPage = read(
@@ -75,7 +79,9 @@ export function checkWiringRunsAndSystems() {
   );
   assert.match(systemNewFlowPage, /WorkspaceNewSystemFlowClient/);
 
-  const newSystemFlowRoute = read("src/next/NewSystemFlowRoute.tsx");
+  const newSystemFlowRoute = read(
+    "src/next/workspace-routes/NewSystemFlowRoute.tsx",
+  );
 
   assert.match(newSystemFlowRoute, /<NewSystemFlowPage\s*\/>/);
 
@@ -91,7 +97,7 @@ export function checkWiringRunsAndSystems() {
   assert.match(workspaceNewSystemClient, /ssr:\s*false/);
   assert.match(workspaceNewSystemClient, /NewSystemRoute/);
 
-  const newSystemRoute = read("src/next/NewSystemRoute.tsx");
+  const newSystemRoute = read("src/next/workspace-routes/NewSystemRoute.tsx");
 
   assert.match(newSystemRoute, /<NewSystemPage\s*\/>/);
 
@@ -124,7 +130,9 @@ export function checkWiringRunsAndSystems() {
   assert.match(workspaceSystemCreationDoneClient, /ssr:\s*false/);
   assert.match(workspaceSystemCreationDoneClient, /SystemCreationDoneRoute/);
 
-  const systemCreationDoneRoute = read("src/next/SystemCreationDoneRoute.tsx");
+  const systemCreationDoneRoute = read(
+    "src/next/system-routes/SystemCreationDoneRoute.tsx",
+  );
 
   assert.match(systemCreationDoneRoute, /<SystemCreationDonePage\s*\/>/);
 
@@ -161,7 +169,7 @@ export function checkWiringRunsAndSystems() {
   assert.match(runDetailClient, /ssr:\s*false/);
   assert.match(runDetailClient, /RunDetailRoute/);
 
-  const runDetailRoute = read("src/next/RunDetailRoute.tsx");
+  const runDetailRoute = read("src/next/run-routes/RunDetailRoute.tsx");
 
   assert.match(runDetailRoute, /<RunDetailPage\s*\/>/);
 
@@ -177,7 +185,7 @@ export function checkWiringRunsAndSystems() {
   assert.match(flowDetailClient, /ssr:\s*false/);
   assert.match(flowDetailClient, /FlowRoute/);
 
-  const flowRoute = read("src/next/FlowRoute.tsx");
+  const flowRoute = read("src/next/flow-routes/FlowRoute.tsx");
 
   assert.match(flowRoute, /<FlowPage\s*\/>/);
 
@@ -192,7 +200,7 @@ export function checkWiringRunsAndSystems() {
   assert.match(settingsClient, /ssr:\s*false/);
   assert.match(settingsClient, /SettingsRoute/);
 
-  const settingsRoute = read("src/next/SettingsRoute.tsx");
+  const settingsRoute = read("src/next/account-routes/SettingsRoute.tsx");
 
   assert.match(settingsRoute, /<SettingsPageRoute\s*\/>/);
 

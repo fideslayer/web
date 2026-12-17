@@ -58,7 +58,7 @@ export function checkWiringHomeAndReports() {
   const workspaceHomePage = read("app/[workspaceName]/page.next.tsx");
   assert.match(workspaceHomePage, /HomeClient/);
 
-  const homeRoute = read("src/next/HomeRoute.tsx");
+  const homeRoute = read("src/next/entry-routes/HomeRoute.tsx");
 
   assert.match(homeRoute, /<HomePage/);
 
@@ -83,7 +83,7 @@ export function checkWiringHomeAndReports() {
   assert.match(reportsClient, /ssr:\s*false/);
   assert.match(reportsClient, /ReportsRoute/);
 
-  const reportsRoute = read("src/next/ReportsRoute.tsx");
+  const reportsRoute = read("src/next/report-routes/ReportsRoute.tsx");
 
   assert.match(reportsRoute, /<ReportsPage\s*\/>/);
 
@@ -119,7 +119,7 @@ export function checkWiringHomeAndReports() {
   assert.match(newReportClient, /ssr:\s*false/);
   assert.match(newReportClient, /NewReportRoute/);
 
-  const newReportRoute = read("src/next/NewReportRoute.tsx");
+  const newReportRoute = read("src/next/workspace-routes/NewReportRoute.tsx");
 
   assert.match(
     newReportRoute,
@@ -165,7 +165,9 @@ export function checkWiringHomeAndReports() {
   assert.match(reportDetailClient, /ssr:\s*false/);
   assert.match(reportDetailClient, /ReportDetailRoute/);
 
-  const reportDetailRoute = read("src/next/ReportDetailRoute.tsx");
+  const reportDetailRoute = read(
+    "src/next/report-routes/ReportDetailRoute.tsx",
+  );
 
   assert.match(reportDetailRoute, /<EditReportPage\s*\/>/);
 

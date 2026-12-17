@@ -9,7 +9,7 @@ const readRoot = (path) => readFileSync(join(root, path), "utf8");
 
 test("workspace creation has a dedicated user-scoped route", () => {
   const paths = read("app/paths.ts");
-  const newWorkspaceRoute = read("next/NewWorkspaceRoute.tsx");
+  const newWorkspaceRoute = read("next/workspace-routes/NewWorkspaceRoute.tsx");
   const workspaceCreationLink = read(
     "app/user-settings/workspace-creation-link.tsx",
   );
