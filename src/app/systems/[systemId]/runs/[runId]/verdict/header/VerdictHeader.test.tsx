@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { I18nProvider } from "../../../../../../i18n";
+import { I18nProvider } from "../../../../../../../i18n";
 import { VerdictHeader } from "./VerdictHeader";
 
-vi.mock("../../../../../AppHeader/AppHeader", () => ({
+vi.mock("../../../../../../AppHeader/AppHeader", () => ({
   AppHeader: ({ promptPreview }: { promptPreview: ReactNode }) => (
     <header>{promptPreview}</header>
   ),

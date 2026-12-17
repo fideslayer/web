@@ -19,7 +19,7 @@ import {
   withCompletePhase,
 } from "./run-verdict-state";
 import { verdictLines } from "./verdict-lines";
-import { VerdictHeader } from "./VerdictHeader";
+import { VerdictHeader } from "./header/VerdictHeader";
 import "./run-verdict-page.css";
 import "./run-verdict-blocks.css";
 export function RunVerdictPage() {

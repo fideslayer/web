@@ -1,7 +1,10 @@
 import { useState } from "react";
-import { PromptPreview } from "../../../../../../components/PromptPreview/PromptPreview";
-import { AppHeader, type CopyState } from "../../../../../AppHeader/AppHeader";
-import { useRunVerdictText } from "./run-verdict-state";
+import { PromptPreview } from "../../../../../../../components/PromptPreview/PromptPreview";
+import {
+  AppHeader,
+  type CopyState,
+} from "../../../../../../AppHeader/AppHeader";
+import { useRunVerdictText } from "../run-verdict-state";
 
 // The verdict page header: Copy agent prompt button, and its hover preview (Figma A5, 95:1129).
 export function VerdictHeader({

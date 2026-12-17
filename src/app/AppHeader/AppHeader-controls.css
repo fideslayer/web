@@ -55,6 +55,21 @@
 .app-header-copy-group:focus-within .app-header-copy-preview {
   display: block;
 }
+.app-header-copy-group[data-preview-dismissed] .app-header-copy-preview {
+  display: none;
+}
+/* Hover bridge: the popover hangs 76px+ below the button, so keep the pointer inside the group while it travels there (WCAG 1.4.13 hoverable). */
+.app-header-copy-group:has(.app-header-copy-preview):is(
+    :hover,
+    :focus-within
+  ):not([data-preview-dismissed])::after {
+  content: "";
+  height: 6rem;
+  inset-inline-end: 0;
+  position: absolute;
+  top: 3rem;
+  width: min(26.6875rem, 90vw);
+}
 
 .app-header-copy-status {
   font-size: 0.8125rem;

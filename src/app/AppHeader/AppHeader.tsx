@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { useId, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { useParams } from "next/navigation";
 import { useWorkspaceContext } from "../../auth/workspace-context";
 import { userFacingAgentEnabled } from "../../agent/agentRuntime";
@@ -9,11 +9,12 @@ import { useAppDispatch } from "../hooks";
 import { NavbarControls } from "../NavbarControls";
 import { APP_PATHS } from "../paths";
 import { useAppState } from "../state";
+import { CopyPromptGroup, type CopyState } from "./CopyPromptGroup";
 
 import "./AppHeader.css";
 import "./AppHeader-controls.css";
 
-export type CopyState = "idle" | "copied" | "failed";
+export type { CopyState } from "./CopyPromptGroup";
 
 type AppHeaderProperties = {
   activeSystemId?: string | null;
@@ -32,7 +33,6 @@ export function AppHeader({
   promptPreview,
 }: AppHeaderProperties) {
   const { t } = useTranslation();
-  const previewId = useId();
   const { decideWorkspaceImport, exportWorkspace, planWorkspaceImport } =
     useAppState();
   const dispatch = useAppDispatch();
@@ -75,39 +75,11 @@ export function AppHeader({
         workspaces={workspaces}
       />
       {onCopy ? (
-        <div className="app-header-copy-group">
-          <span aria-live="polite" className="app-header-copy-status">
-            {copyState === "copied"
-              ? t("ui.enforcementOff.copied")
-              : copyState === "failed"
-                ? t("ui.enforcementOff.copyFailed")
-                : ""}
-          </span>
-          <button
-            aria-describedby={promptPreview ? previewId : undefined}
-            aria-label={t("ui.enforcementOff.copyPrompt")}
-            className="app-header-copy"
-            onClick={onCopy}
-            type="button"
-          >
-            <span
-              aria-hidden="true"
-              className="enforcement-off-icon enforcement-off-icon-copy"
-            />
-            <span className="enforcement-off-label">
-              {t("ui.enforcementOff.copyPrompt")}
-            </span>
-          </button>
-          {promptPreview ? (
-            <div
-              className="app-header-copy-preview"
-              id={previewId}
-              role="tooltip"
-            >
-              {promptPreview}
-            </div>
-          ) : null}
-        </div>
+        <CopyPromptGroup
+          copyState={copyState}
+          onCopy={onCopy}
+          promptPreview={promptPreview}
+        />
       ) : null}
       {userFacingAgentEnabled ? (
         <Link
