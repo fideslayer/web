@@ -6,7 +6,7 @@ import {
   EMAIL_AREA,
   EMAIL_DRAFT,
   NOT_APPLICABLE_AREA,
-} from "../../stories/flowProposalData";
+} from "../../stories/coverage-fixtures/flowProposalData";
 import { FlowProposal } from "./FlowProposal";
 
 const meta = {
