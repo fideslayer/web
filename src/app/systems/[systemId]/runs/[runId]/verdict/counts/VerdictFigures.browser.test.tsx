@@ -21,10 +21,12 @@ const steps: SquareResult[] = Array.from({ length: 27 }, (_, index) =>
   failedSteps.has(index) ? "fail" : "pass",
 );
 
-function renderFigures(counts: {
-  flows: SquareResult[];
-  steps: SquareResult[];
-}) {
+function renderFigures(
+  counts: {
+    flows: SquareResult[];
+    steps: SquareResult[];
+  } | null,
+) {
   container = document.createElement("div");
   document.body.append(container);
   root = createRoot(container);
@@ -45,6 +47,12 @@ test("shows the failed flow and step counts", async () => {
   await expect.element(page.getByText("flows failed")).toBeVisible();
   await expect.element(page.getByText("4/27")).toBeVisible();
   await expect.element(page.getByText("steps failed")).toBeVisible();
+});
+
+test("shows no flow count while the counts are null", async () => {
+  renderFigures(null);
+
+  await expect.element(page.getByText("flows failed")).not.toBeInTheDocument();
 });
 
 test("shows zero failed when every flow and step passed", async () => {

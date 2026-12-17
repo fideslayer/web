@@ -73,6 +73,17 @@ describe("verdictLines", () => {
     );
   });
 
+  it("ends the NO-GO subtitle with zero failed of the flows", () => {
+    const lines = verdictLines(
+      { ...link, state: "no-go", flowCounts: { failed: 0, total: 5 } },
+      echo,
+      echo,
+    );
+    expect(lines.subtitle).toBe(
+      'ui.enforcementOff.subtitlePr{"pr":"718"} · ui.enforcementOff.doNotMerge · ui.runVerdict.headSha{"sha":"a1b2c3d"} · ui.runVerdict.flowsFailedLine{"failed":"0","total":"5"}',
+    );
+  });
+
   it("ignores the flow count on GO", () => {
     expect(
       verdictLines(

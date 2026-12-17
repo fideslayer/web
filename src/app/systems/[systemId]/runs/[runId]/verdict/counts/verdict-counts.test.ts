@@ -64,6 +64,15 @@ describe("verdictCounts", () => {
     expect(verdictCounts(FIVE_FLOWS)?.steps[21]).toBe("skipped");
   });
 
+  it("keeps a NO-GO report with zero failed flows", () => {
+    const counts = verdictCounts(
+      report([flow("a", "passed", ["passed"]), flow("b", "passed", ["passed"])]),
+    );
+    expect(counts).not.toBeNull();
+    expect(counts?.flows).toEqual(["pass", "pass"]);
+    expect(countFailed(counts?.flows ?? [])).toBe(0);
+  });
+
   it("returns null for one flow or for no report", () => {
     expect(verdictCounts(report([FIVE_FLOWS.flows[0]]))).toBeNull();
     expect(verdictCounts(undefined)).toBeNull();

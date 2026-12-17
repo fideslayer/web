@@ -8,7 +8,7 @@ import { useTranslation } from "../../../../../../i18n";
 import { readEnforcementOffParams } from "../../../enforcement-off/enforcement-off-params";
 import { withSearch } from "../report/flows/report-links";
 import { useRunReportQuery } from "../report/query/run-report-query";
-import { countFailed, verdictCounts } from "./counts/verdict-counts";
+import { flowCounts, verdictCounts } from "./counts/verdict-counts";
 import { VerdictFigures } from "./counts/VerdictFigures";
 import {
   findBugVideoUrl,
@@ -56,10 +56,7 @@ export function RunVerdictPage() {
       state,
       runId,
       runHref,
-      flowCounts: counts && {
-        failed: countFailed(counts.flows),
-        total: counts.flows.length,
-      },
+      flowCounts: counts && flowCounts(counts),
       ...readEnforcementOffParams(useSearchParams()),
     },
     gateText,
@@ -87,7 +84,9 @@ export function RunVerdictPage() {
         {state ? RUN_VERDICT_WORD[state] : ""}
       </h1>
       <p className="run-verdict-subtitle">{subtitle}</p>
-      {counts ? <VerdictFigures counts={counts} /> : null}
+      {counts || (state === "no-go" && reportQuery.isPending) ? (
+        <VerdictFigures counts={counts} />
+      ) : null}
       {state === "go" && evidence?.reviewed_display_name ? (
         <div className="run-verdict-figure">
           <ActorName

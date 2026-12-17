@@ -11,9 +11,17 @@ function figureTone(results: readonly SquareResult[]): BigFigureTone {
   return countFailed(results) > 0 ? "nogo" : "neutral";
 }
 
-/** The flows and steps figures on the NO-GO verdict page. */
-export function VerdictFigures({ counts }: { counts: VerdictCounts }) {
+/** The flows and steps figures on the NO-GO verdict page. Null reserves their height. */
+export function VerdictFigures({ counts }: { counts: VerdictCounts | null }) {
   const t = useRunVerdictText();
+  if (!counts) {
+    return (
+      <div
+        aria-hidden="true"
+        className="verdict-figures verdict-figures-pending"
+      />
+    );
+  }
   return (
     <div className="verdict-figures">
       <FigureStrip

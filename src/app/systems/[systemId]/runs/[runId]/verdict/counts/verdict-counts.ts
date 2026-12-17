@@ -9,6 +9,8 @@ const STEP_RESULT = {
   skipped: "skipped",
 } as const;
 
+const FLOW_RESULT = { passed: "pass", failed: "fail" } as const;
+
 /**
  * One result per flow and per step of the Run report, in report order.
  * Null when the report has fewer than two flows (one flow needs no figures).
@@ -18,9 +20,7 @@ export function verdictCounts(
 ): VerdictCounts | null {
   if (!report || report.flows.length < 2) return null;
   return {
-    flows: report.flows.map((flow): SquareResult =>
-      flow.verdict === "failed" ? "fail" : "pass",
-    ),
+    flows: report.flows.map((flow): SquareResult => FLOW_RESULT[flow.verdict]),
     steps: report.flows.flatMap((flow) =>
       flow.steps.map((step) => STEP_RESULT[step.status]),
     ),
@@ -29,3 +29,8 @@ export function verdictCounts(
 
 export const countFailed = (results: readonly SquareResult[]) =>
   results.filter((result) => result === "fail").length;
+
+export const flowCounts = (counts: VerdictCounts) => ({
+  failed: countFailed(counts.flows),
+  total: counts.flows.length,
+});
