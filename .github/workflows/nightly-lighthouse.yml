@@ -21,7 +21,7 @@ concurrency:
 jobs:
   lighthouse:
     name: Lighthouse
-    runs-on: [self-hosted, nixos]
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
       LH_URL: https://app.fideslayer.com
@@ -62,7 +62,7 @@ jobs:
       issues: write
     needs: lighthouse
     if: always() && needs.lighthouse.result == 'failure'
-    runs-on: [self-hosted, nixos]
+    runs-on: ubuntu-latest
     steps:
       - name: Open or update the Lighthouse failure issue
         env:
