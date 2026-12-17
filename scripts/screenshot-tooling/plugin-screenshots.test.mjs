@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { resolve } from "node:path";
 import { test } from "vitest";
-import { evaluateScreenshotPolicy } from "./component-screenshot-policy.mjs";
+import { evaluateScreenshotPolicy } from "../component-screenshot-policy.mjs";
 import {
   assertPluginStories,
   dashboardPluginsRoot,
@@ -10,7 +10,7 @@ import {
   storyScreenshotPath,
 } from "./screenshot-paths.mjs";
 
-const webRoot = resolve(import.meta.dirname, "..");
+const webRoot = resolve(import.meta.dirname, "../..");
 const clock = `${dashboardPluginsRoot}/clock`;
 const story = {
   id: "clock--utc",

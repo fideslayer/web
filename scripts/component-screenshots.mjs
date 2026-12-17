@@ -28,7 +28,7 @@ import {
   dashboardPluginsRoot,
   storyScreenshotPath,
   screenshotPathCollisions,
-} from "./screenshot-paths.mjs";
+} from "./screenshot-tooling/screenshot-paths.mjs";
 
 runInPinnedBrowser(import.meta.url);
 
