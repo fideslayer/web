@@ -5,7 +5,7 @@ import {
   useRunEvidenceQuery,
 } from "../../app/queries/runDetails";
 import { LOCAL_STORAGE_KEYS } from "../../localStorageKeys";
-import { runStatusLabel } from "../../runStatus";
+import { runStatusLabel } from "../../run-types/runStatus";
 import { HelpLabel, HelpTooltip } from "../HelpTooltip/HelpTooltip";
 import { DeleteRunButton, ExecutionActions, StopRunButton } from "../RunDetailActions";
 import { isLangSmithTraceUrl, playwrightViewerHref, RunArtifacts } from "../RunDetailArtifacts";

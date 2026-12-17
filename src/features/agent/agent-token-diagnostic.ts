@@ -1,4 +1,4 @@
-import { auth0TokenFailureDiagnostic } from "../../auth/auth0-token-diagnostics";
+import { auth0TokenFailureDiagnostic } from "../../auth/diagnostics/auth0-token-diagnostics";
 import type { AgentTokenFailure } from "./agent-types";
 
 const agentTokenFailureByCode = new Map<string, AgentTokenFailure>([

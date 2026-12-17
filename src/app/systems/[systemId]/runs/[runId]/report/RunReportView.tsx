@@ -6,6 +6,7 @@ import { RunReportHeader } from "./chrome/RunReportHeader";
 import { RunReportFlows } from "./flows/RunReportFlows";
 import { useRunReportText } from "./i18n/run-report.translation";
 import type { RunReport } from "./query/run-report-query";
+import { SummaryText } from "./evidence/SummaryText";
 import { RunReportEvidence } from "./RunReportEvidence";
 import "./run-report-page.css";
 
@@ -53,7 +54,20 @@ export function RunReportView(props: RunReportViewProps) {
         <section className="run-report-summary">
           <h2 className="run-report-label">{t("ui.runReport.summaryLabel")}</h2>
           <div className="run-report-summary-text">
-            {report?.summary ? report.summary : t("ui.runReport.empty")}
+            {report?.summary ? (
+              <SummaryText
+                failedFlowIds={report.failedFlowIds}
+                flows={flows}
+                logs={report.logs ?? []}
+                manifest={manifest}
+                runId={runId}
+                spans={report.summarySpans}
+                summary={report.summary}
+                systemId={systemId}
+              />
+            ) : (
+              t("ui.runReport.empty")
+            )}
           </div>
         </section>
         <RunReportEvidence manifest={manifest} />

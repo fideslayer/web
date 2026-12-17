@@ -7,7 +7,7 @@ afterEach(() => {
 
 describe("Auth Service workspace client", () => {
   it("classifies a 401 workspace response so the app can recover authentication", async () => {
-    vi.stubGlobal("window", { __API_BASE_URL__: "http://web.test" });
+    vi.stubGlobal("window", { __AUTH_SERVICE_BASE_URL__: "http://web.test" });
     vi.stubGlobal(
       "fetch",
       vi.fn().mockResolvedValue(
@@ -67,8 +67,8 @@ describe("Auth Service workspace client", () => {
       "utf8",
     );
 
-    expect(source).toContain("baseUrl: `${apiBaseUrl}/auth`");
-    expect(source).not.toContain("baseUrl: `${apiBaseUrl}/api`");
+    expect(source).toContain("baseUrl: `${authServiceBaseUrl}/auth`");
+    expect(source).not.toContain("baseUrl: `${authServiceBaseUrl}/api`");
     expect(nextConfig).toContain('source: "/auth/v1/workspaces"');
     expect(nextConfig).toContain(
       'destination: "/api/internal/auth/workspaces"',

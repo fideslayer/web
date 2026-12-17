@@ -44,7 +44,7 @@ export function checkWiringSystemPages() {
   assert.match(systemRunsClient, /ssr:\s*false/);
   assert.match(systemRunsClient, /SystemRunsRoute/);
 
-  const systemRunsRoute = read("src/next/SystemRunsRoute.tsx");
+  const systemRunsRoute = read("src/next/system-routes/SystemRunsRoute.tsx");
 
   assert.match(systemRunsRoute, /<SystemRunsPage\s*\/>/);
 
@@ -154,7 +154,9 @@ export function checkWiringSystemPages() {
   );
   assert.match(namedWorkspaceSystemNewReportPage, /NewReportClient/);
 
-  const systemReportsRoute = read("src/next/SystemReportsRoute.tsx");
+  const systemReportsRoute = read(
+    "src/next/system-routes/SystemReportsRoute.tsx",
+  );
 
   assert.match(systemReportsRoute, /<SystemReportsPage\s*\/>/);
 

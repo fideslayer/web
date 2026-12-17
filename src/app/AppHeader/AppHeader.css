@@ -62,6 +62,7 @@
   align-items: center;
   gap: var(--fl-layout-space-4);
   color: var(--fl-color-ink);
+  position: relative;
 }
 
 .app-header-brand,

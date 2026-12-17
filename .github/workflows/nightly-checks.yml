@@ -1,7 +1,7 @@
 name: Nightly checks
 
 # The build, typecheck and static checks run in checks.yml. The slow
-# tests run here, on the self-hosted nixos runner, once a night on develop.
+# tests run here, on a GitHub-hosted runner, once a night on develop.
 # A failure opens or updates one issue; GITHUB_TOKEN is the only credential.
 
 on:
@@ -19,7 +19,7 @@ concurrency:
 jobs:
   check:
     name: ${{ matrix.name }}
-    runs-on: [self-hosted, nixos]
+    runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
       fail-fast: false
@@ -69,6 +69,13 @@ jobs:
           token: ${{ secrets.ASSETS_READ_TOKEN }}
           persist-credentials: false
 
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+
+      # pnpm version comes from packageManager in package.json.
+      - run: corepack enable
+
       - run: pnpm install --frozen-lockfile
 
       - name: ${{ matrix.name }}
@@ -89,7 +96,7 @@ jobs:
       issues: write
     needs: check
     if: always() && needs.check.result == 'failure'
-    runs-on: [self-hosted, nixos]
+    runs-on: ubuntu-latest
     steps:
       - name: Open or update the nightly failure issue
         env:
