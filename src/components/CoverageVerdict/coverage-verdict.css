@@ -3,6 +3,9 @@
   background: var(--fl-color-paper);
   box-sizing: border-box;
   color: var(--fl-color-ink);
+  display: grid;
+  gap: var(--fl-layout-space-12);
+  grid-template-columns: minmax(0, 1fr) 22.5rem;
   padding: var(--fl-layout-space-8) var(--fl-layout-space-16);
 }
 .vcov-kicker {
@@ -81,6 +84,7 @@
 }
 @media (max-width: 45rem) {
   .vcov-verdict {
+    grid-template-columns: minmax(0, 1fr);
     padding: var(--fl-layout-space-4) var(--fl-layout-space-6);
   }
 }
