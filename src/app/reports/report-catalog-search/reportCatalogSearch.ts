@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { SystemReport } from "../../apiTypes";
+import type { SystemReport } from "../../../apiTypes";
 
 const reportCatalogSearchSchema = z.object({
   query: z.string().max(200).optional(),
