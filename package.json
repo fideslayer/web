@@ -2,6 +2,7 @@
   "name": "web",
   "version": "0.2.15",
   "private": true,
+  "license": "FSL-1.1-ALv2",
   "packageManager": "pnpm@10.6.3",
   "type": "module",
   "scripts": {
