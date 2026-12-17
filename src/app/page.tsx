@@ -1,14 +1,15 @@
+import { userFacingAgentEnabled } from "../agent/agentRuntime";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { ChangeCoverageBoard } from "../components/ChangeCoverageBoard";
 import { SystemOverviewDashboard } from "../components/SystemOverviewDashboard";
 import { APP_PATHS } from "./paths";
-import { systemCardsForEnvironments } from "./home-system-cards";
+import { systemCardsForEnvironments } from "./home/home-system-cards";
 import {
   HomeDashboardResourceState,
   homeDashboardResourceState,
-} from "./HomeResourceState";
-import { HomeSelectedSystemRecovery } from "./HomeSelectedSystemRecovery";
+} from "./home/HomeResourceState";
+import { HomeSelectedSystemRecovery } from "./home/HomeSelectedSystemRecovery";
 import {
   useFlowsQuery,
   useReportsQuery,
@@ -92,7 +93,13 @@ export function HomePage() {
             <div>
               <p className="eyebrow">{t("onboarding.eyebrow")}</p>
               <h2>{t("onboarding.title")}</h2>
-              <p>{t("onboarding.description")}</p>
+              <p>
+                {t(
+                  userFacingAgentEnabled
+                    ? "onboarding.description"
+                    : "onboarding.descriptionManual",
+                )}
+              </p>
             </div>
             <Link
               className="onboarding-choice-action onboarding-choice-action-primary"

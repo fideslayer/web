@@ -17,8 +17,11 @@ import { availableParallelism } from "node:os";
 import { chromium } from "playwright";
 import pixelmatch from "pixelmatch";
 import { PNG } from "pngjs";
-import { withScreenshotCleanup } from "./screenshot-cleanup.mjs";
-import { isBlankCapture, mustHaveContent } from "./screenshot-content.mjs";
+import { withScreenshotCleanup } from "./screenshot-support/screenshot-cleanup.mjs";
+import {
+  isBlankCapture,
+  mustHaveContent,
+} from "./screenshot-support/screenshot-content.mjs";
 import { runInPinnedBrowser } from "./pinned-browser.mjs";
 import {
   assertPluginStories,

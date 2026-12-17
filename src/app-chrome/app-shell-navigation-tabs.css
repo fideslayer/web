@@ -53,10 +53,4 @@
       "main";
     grid-template-rows: auto auto auto minmax(0, 1fr);
   }
-  .top-navbar {
-    grid-template-areas:
-      "brand actions"
-      "utilities utilities"
-      "breadcrumbs breadcrumbs";
-  }
 }

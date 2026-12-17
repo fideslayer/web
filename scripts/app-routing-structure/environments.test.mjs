@@ -63,7 +63,9 @@ test("environments are managed as a shared list or under their System", () => {
 });
 test("environment management uses Mantine primitives rather than hand-rolled controls", () => {
   const surface = [
-    read("components/SettingsPage/EnvironmentCreateModal.tsx"),
+    read(
+      "components/SettingsPage/environment-panels/EnvironmentCreateModal.tsx",
+    ),
     read("components/SettingsPage/EnvironmentRow.tsx"),
     read("components/SettingsPage/environmentSettingsView.tsx"),
     read("components/SettingsPage/SystemCard.tsx"),
@@ -96,10 +98,10 @@ test("environment management page explains impact and keeps save actions clear",
     "components/SettingsPage/environmentSettingsEditor.tsx",
   );
   const environmentRunImpact = read(
-    "components/SettingsPage/environmentRunImpact.tsx",
+    "components/SettingsPage/environment-panels/environmentRunImpact.tsx",
   );
   const environmentSummary = read(
-    "components/SettingsPage/environmentSettingsSummary.tsx",
+    "components/SettingsPage/environment-panels/environmentSettingsSummary.tsx",
   );
   const systemCard = read("components/SettingsPage/SystemCard.tsx");
   const environmentSurface = `${environmentSettings}\n${environmentSettingsView}\n${environmentEditor}\n${environmentRunImpact}\n${environmentSummary}\n${systemCard}`;
@@ -187,7 +189,7 @@ test("add environment uses a modal instead of inserting a blank row inline", () 
     "components/SettingsPage/EnvironmentSettings.tsx",
   );
   const environmentCreateModal = read(
-    "components/SettingsPage/EnvironmentCreateModal.tsx",
+    "components/SettingsPage/environment-panels/EnvironmentCreateModal.tsx",
   );
   const environmentSettingsView = read(
     "components/SettingsPage/environmentSettingsView.tsx",
@@ -220,7 +222,7 @@ test("system environments persist reusable target prompts without execution plac
   const runEnvironment = read("components/RunSetupPage/runEnvironment.ts");
   const environmentRow = read("components/SettingsPage/EnvironmentRow.tsx");
   const createModal = read(
-    "components/SettingsPage/EnvironmentCreateModal.tsx",
+    "components/SettingsPage/environment-panels/EnvironmentCreateModal.tsx",
   );
   const surface = `${apiTypes}\n${runEnvironment}\n${environmentRow}\n${createModal}`;
   assert.match(
@@ -249,7 +251,7 @@ test("environment management does not let users choose runtime infrastructure", 
     "components/SettingsPage/EnvironmentSettings.tsx",
   );
   const environmentCreateModal = read(
-    "components/SettingsPage/EnvironmentCreateModal.tsx",
+    "components/SettingsPage/environment-panels/EnvironmentCreateModal.tsx",
   );
   const environmentSettingsView = read(
     "components/SettingsPage/environmentSettingsView.tsx",

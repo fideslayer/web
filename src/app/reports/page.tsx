@@ -1,4 +1,4 @@
-import { useCatalogSearchParameters } from "../use-catalog-search-parameters";
+import { useCatalogSearchParameters } from "../catalog-search/use-catalog-search-parameters";
 import { useState } from "react";
 import Link from "next/link";
 import {

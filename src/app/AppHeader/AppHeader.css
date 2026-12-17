@@ -56,12 +56,13 @@
 
 /* Figma Header Type=App: brand | workspace, then copy prompt, +, assistant, account. */
 .app-header {
-  flex: 1 1 auto;
+  flex: 0 0 auto;
   min-width: 0;
   display: flex;
   align-items: center;
   gap: var(--fl-layout-space-4);
   color: var(--fl-color-ink);
+  position: relative;
 }
 
 .app-header-brand,
@@ -81,18 +82,4 @@
   width: 0.0625rem;
   height: 1rem;
   background: var(--fl-color-rule);
-}
-
-/* Gate pages fill the window: no app shell padding around them (Figma frames are 1440x900). */
-main:has(.app-header) {
-  padding: 0;
-}
-
-/* Phones: the icons carry brand and copy prompt; both keep an aria-label. */
-@media (max-width: 45rem) {
-  .app-header-brand .enforcement-off-label,
-  .app-header-copy .enforcement-off-label,
-  .app-header-divider {
-    display: none;
-  }
 }

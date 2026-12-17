@@ -14,7 +14,7 @@ test("workspace creation has a dedicated user-scoped route", () => {
     "app/user-settings/workspace-creation-link.tsx",
   );
   const workspaceSettings = read(
-    "components/SettingsPage/WorkspaceLifecycleSection.tsx",
+    "components/SettingsPage/workspace-lifecycle/WorkspaceLifecycleSection.tsx",
   );
   const page = read("app/[userId]/workspace/new/page.tsx");
   const routeScreenshots = readRoot("scripts/route-screenshot-manifest.mjs");

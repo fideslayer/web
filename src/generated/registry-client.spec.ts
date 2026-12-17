@@ -32,7 +32,8 @@ describe("registry client", () => {
     setActiveRegistryWorkspace("ws-1");
     await registryClient.GET("/api/v1/systems");
 
-    const request = fetchMock.mock.calls[1]?.[0] as Request;
+    const request = fetchMock.mock.calls[1]?.[0];
+    if (!(request instanceof Request)) throw new Error("expected a Request");
     expect(request.url).toBe(
       "https://registry.customer.example/api/v1/systems",
     );

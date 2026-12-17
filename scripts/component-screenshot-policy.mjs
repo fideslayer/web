@@ -31,7 +31,7 @@ function parseBaseRef(args) {
   if (process.env.GITHUB_BASE_REF) {
     return `origin/${process.env.GITHUB_BASE_REF}`;
   }
-  return process.env.SCREENSHOT_POLICY_BASE_REF ?? "origin/main";
+  return process.env.SCREENSHOT_POLICY_BASE_REF ?? "origin/develop";
 }
 
 function printFailure(result) {
