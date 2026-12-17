@@ -66,7 +66,10 @@ describe("verdictCounts", () => {
 
   it("keeps a NO-GO report with zero failed flows", () => {
     const counts = verdictCounts(
-      report([flow("a", "passed", ["passed"]), flow("b", "passed", ["passed"])]),
+      report([
+        flow("a", "passed", ["passed"]),
+        flow("b", "passed", ["passed"]),
+      ]),
     );
     expect(counts).not.toBeNull();
     expect(counts?.flows).toEqual(["pass", "pass"]);
