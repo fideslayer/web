@@ -5,13 +5,13 @@ import { SectionHeader } from "../../components/SectionHeader";
 import type { EmailEntryPhase } from "../../components/UniversalEmailSignInPage/EmailEntryContent";
 import { useTranslation } from "../../i18n";
 import { authProviderKind } from "../authConfig";
-import { OidcSignInPrompt } from "../OidcSignInPrompt";
 import { SwissAuthLayout } from "../SwissAuthLayout";
 import {
   chooseSignInState,
   readLastSignIn,
   type LastSignIn,
 } from "../sign-in-state/last-sign-in";
+import { OidcSignInPrompt } from "./OidcSignInPrompt";
 
 type LoginWithRedirect = (options?: AuthLoginOptions) => Promise<void>;
 

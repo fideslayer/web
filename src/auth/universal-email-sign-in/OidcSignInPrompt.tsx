@@ -1,8 +1,8 @@
-import type { AuthLoginOptions } from "./session/auth-session-types";
-import { Masthead } from "../components/Masthead";
-import { SectionHeader } from "../components/SectionHeader";
-import { useTranslation } from "../i18n";
-import { SwissAuthLayout } from "./SwissAuthLayout";
+import type { AuthLoginOptions } from "../session/auth-session-types";
+import { Masthead } from "../../components/Masthead";
+import { SectionHeader } from "../../components/SectionHeader";
+import { useTranslation } from "../../i18n";
+import { SwissAuthLayout } from "../SwissAuthLayout";
 
 // OIDC mode has no email-code or magic-link step. The user signs in at the identity provider.
 export function OidcSignInPrompt({
