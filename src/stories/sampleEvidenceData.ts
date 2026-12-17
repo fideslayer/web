@@ -9,7 +9,11 @@ import { readyArtifactSummary } from "./evidence-fixtures/artifactSummaries";
 import { comparison } from "./evidence-fixtures/comparisonData";
 import { parallelism, parentReview } from "./evidence-fixtures/parallelData";
 import { readyRunProgress } from "./evidence-fixtures/runProgressData";
-import { runTimeline, traceArtifact, traceStatus } from "./evidence-fixtures/traceData";
+import {
+  runTimeline,
+  traceArtifact,
+  traceStatus,
+} from "./evidence-fixtures/traceData";
 import { flows, runs } from "./sampleFlowData";
 
 export const artifacts: ManagerRuntimeArtifact[] = [
