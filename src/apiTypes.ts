@@ -1,3 +1,4 @@
+import type { RunPlan } from "./coverage/plan-types";
 import type { components as managerComponents } from "./generated/runtime-agent-manager";
 import type { components as registryComponents } from "./generated/registry";
 import type {
@@ -214,6 +215,8 @@ export type Run = Omit<RegistryRun, keyof NormalizedRunFields | "environment"> &
   NormalizedRunFields & {
     /** Set by the registry trust epic; text-only evidence is "weaker". */
     evidence_strength?: "strong" | "standard" | "weaker" | null;
+    /** The saved plan; null until the agent saves one (PLANNING). */
+    plan?: RunPlan | null;
   };
 
 export type ManagerContainerSnapshot =
