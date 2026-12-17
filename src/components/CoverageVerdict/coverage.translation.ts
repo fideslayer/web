@@ -20,6 +20,24 @@ const COVERAGE_EN = {
   "ui.coverage.reasonNoPlan": "No changed areas are planned for this PR.",
   "ui.coverage.rule":
     "Go only when every changed area has a passing check with evidence. A missing check is a No-Go, not a pass.",
+  "ui.coverage.whoSaidPass": "Who said pass",
+  "ui.coverage.reviewerAgent": "Agent, on {owner}'s standing approval",
+  "ui.coverage.reviewerAgentAlone": "Agent",
+  "ui.coverage.reviewerHuman": "{name}",
+  "ui.coverage.reviewerNone": "Nobody has reviewed this run.",
+  "ui.coverage.selfApproved": "The agent reviewed its own run.",
+  "ui.coverage.evidence": "Evidence",
+  "ui.coverage.evidenceCount": "{files} files, {notes} text notes.",
+  "ui.coverage.strength": "Strength: {strength}",
+  "ui.coverage.strengthStrong": "strong",
+  "ui.coverage.strengthStandard": "standard",
+  "ui.coverage.strengthWeaker": "weaker",
+  "ui.coverage.toReachGo": "To reach Go",
+  "ui.coverage.runFlow": "Run “{flow}”",
+  "ui.coverage.addFlow": "Add a flow for “{area}”",
+  "ui.coverage.nothingLeft": "Nothing left to run.",
+  "ui.coverage.startOne": "Start 1 missing run",
+  "ui.coverage.startMany": "Start {count} missing runs",
 };
 
 const COVERAGE_TRANSLATIONS: Record<string, Record<string, string>> = {

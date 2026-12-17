@@ -3,6 +3,7 @@ import {
   type CoverageItem,
   type CoverageStatus,
 } from "../../coverage/coverage-types";
+import { CoveragePanel, type CoveragePanelProps } from "./CoveragePanel";
 import { useCoverageText, type CoverageTextKey } from "./coverage.translation";
 import "./coverage-verdict.css";
 
@@ -13,14 +14,18 @@ const STATUS_KEY: Record<CoverageStatus, CoverageTextKey> = {
   not_applicable: "ui.coverage.statusNotApplicable",
 };
 
-export type CoverageVerdictProps = {
+export type CoverageVerdictProps = Omit<CoveragePanelProps, "open"> & {
   items: CoverageItem[];
   /** "owner/repo · PR #263 · head 995876f" */
   subtitle: string;
 };
 
 /** The verdict opens on this table: every changed area, what checked it, and its status. */
-export function CoverageVerdict({ items, subtitle }: CoverageVerdictProps) {
+export function CoverageVerdict({
+  items,
+  subtitle,
+  ...panel
+}: CoverageVerdictProps) {
   const t = useCoverageText();
   const summary = summarizeCoverage(items);
   const reason =
@@ -81,6 +86,7 @@ export function CoverageVerdict({ items, subtitle }: CoverageVerdictProps) {
         </table>
         <p className="vcov-rule">{t("ui.coverage.rule")}</p>
       </div>
+      <CoveragePanel {...panel} open={summary.open} />
     </section>
   );
 }
