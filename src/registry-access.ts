@@ -37,15 +37,15 @@ export async function getRegistryAccess(): Promise<RegistryAccess> {
   const workspaceId = activeWorkspaceId;
   if (!workspaceId)
     throw new Error("Select a workspace before using its registry.");
-  if (
-    cached?.workspaceId === workspaceId &&
-    cached.expiresAtMs - REFRESH_MARGIN_MS > Date.now()
-  ) {
+  if (cached?.workspaceId === workspaceId && cached.expiresAtMs > Date.now()) {
     return cached;
   }
-  pending ??= mintRegistryToken(workspaceId).finally(() => {
-    pending = null;
-  });
+  const mint: Promise<CachedAccess> = mintRegistryToken(workspaceId).finally(
+    () => {
+      if (pending === mint) pending = null;
+    },
+  );
+  pending ??= mint;
   return pending;
 }
 
@@ -57,8 +57,12 @@ async function mintRegistryToken(workspaceId: string): Promise<CachedAccess> {
     throw new Error("Registry access was issued for another workspace.");
   }
   const access: CachedAccess = {
-    baseUrl: body.audience,
-    expiresAtMs: Date.now() + body.expires_in * 1000,
+    baseUrl: body.audience.replace(/\/+$/, ""),
+    // Refresh early, but never let the margin swallow a short-lived token (half its life at most).
+    expiresAtMs:
+      Date.now() +
+      body.expires_in * 1000 -
+      Math.min(REFRESH_MARGIN_MS, body.expires_in * 500),
     token: body.access_token,
     workspaceId,
   };
