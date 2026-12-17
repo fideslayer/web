@@ -1,4 +1,4 @@
-import type { Flow } from "../../../api";
+import type { Flow } from "../../../../api";
 
 export function latestSystemFlow(
   flows: Flow[],

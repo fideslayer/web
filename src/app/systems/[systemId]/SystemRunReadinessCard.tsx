@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useTranslation } from "../../../i18n";
 import { runStatusLabel } from "../../../run-types/runStatus";
 import { useFlowsQuery, useRunsQuery } from "../../queries/flowsAndRuns";
-import { latestSystemRun } from "./systemLatestRun";
+import { latestSystemRun } from "./latest/systemLatestRun";
 import { systemRunStatusSummary } from "./systemRunStatusSummary";
 
 type SystemRunReadinessCardProps = {
