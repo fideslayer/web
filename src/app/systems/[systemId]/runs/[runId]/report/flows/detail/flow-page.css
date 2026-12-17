@@ -1,0 +1,96 @@
+/* One flow of the run report: breadcrumb, verdict, steps, evidence and footer actions. */
+.flow-page-actions {
+  gap: var(--fl-layout-space-3);
+}
+
+.flow-page-crumb {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.0488rem;
+  text-transform: uppercase;
+}
+
+.flow-page-crumb a {
+  color: inherit;
+}
+
+.flow-page-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+  gap: var(--fl-layout-space-8);
+}
+
+.flow-page-text {
+  font-size: 1.5rem;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  margin-bottom: var(--fl-layout-space-6);
+}
+
+.flow-page-main .run-report-label,
+.flow-page-steps .run-report-label {
+  display: flex;
+  align-items: center;
+  gap: var(--fl-layout-space-4);
+}
+
+.flow-page-main .run-report-label::before,
+.flow-page-steps .run-report-label::before {
+  content: "";
+  flex: 1 1 auto;
+  height: var(--fl-stroke-width-default);
+  background: currentColor;
+}
+
+.flow-page-steps ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--fl-stroke-width-default) solid currentColor;
+}
+
+.flow-page-evidence {
+  padding: 0;
+  background: none;
+  border: 0;
+}
+
+.flow-page-evidence ul {
+  margin: 0;
+  list-style: none;
+}
+
+.flow-page-evidence ul,
+.flow-page-evidence p {
+  padding: var(--fl-layout-space-4);
+  border: var(--fl-stroke-width-default) solid currentColor;
+  overflow-wrap: anywhere;
+}
+
+.flow-page-shot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 11.5rem;
+  margin-bottom: var(--fl-layout-space-4);
+  border: var(--fl-stroke-width-default) solid currentColor;
+  font-size: 0.8125rem;
+  letter-spacing: 0.0488rem;
+  text-transform: uppercase;
+}
+
+.flow-page-shot img {
+  display: block;
+  max-width: 100%;
+}
+
+@media (max-width: 45rem) {
+  .flow-page-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .flow-page-actions {
+    flex-direction: column;
+  }
+}

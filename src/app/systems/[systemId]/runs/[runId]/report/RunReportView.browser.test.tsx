@@ -4,6 +4,7 @@ import { afterEach, expect, test, vi } from "vitest";
 import { page } from "vitest/browser";
 import { I18nProvider } from "../../../../../../i18n";
 import type { FlowReport } from "../../../../../../apiTypes";
+import { APP_PATHS } from "../../../../../paths";
 import { RunReportView, type RunReportViewProps } from "./RunReportView";
 
 // The app header needs the whole signed-in shell; this test covers the report body only.
@@ -95,7 +96,7 @@ test("GO shows the green verdict, the pass count and the pull request button", a
   await expect.element(page.getByText("Flow a", { exact: true })).toBeVisible();
 });
 
-test("the For nerds link stays hidden while the metadata page is off", async () => {
+test("the For nerds link points to the metadata page", async () => {
   renderView({
     state: "go",
     report: { flows: [], failedFlowIds: [], summary: "" },
@@ -106,7 +107,7 @@ test("the For nerds link stays hidden while the metadata page is off", async () 
     .toBeVisible();
   await expect
     .element(page.getByRole("link", { name: /For nerds/ }))
-    .not.toBeInTheDocument();
+    .toHaveAttribute("href", APP_PATHS.systemRunMetadata("payments", "run_1"));
 });
 
 test("NO-GO lists the failed count and marks failed flows", async () => {
