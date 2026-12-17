@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import { useState } from "react";
 import { afterEach, expect, test } from "vitest";
 import { page } from "vitest/browser";
-import { I18nProvider } from "../../i18n";
+import { I18nProvider } from "../../../i18n";
 import { ReportCatalogSearchControls } from "./ReportCatalogSearchControls";
 
 let container: HTMLDivElement | undefined;
