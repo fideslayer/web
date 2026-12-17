@@ -1,3 +1,4 @@
+import { useTranslation } from "../../i18n";
 import {
   rerunnableRuns,
   type MissReport as Report,
@@ -28,10 +29,11 @@ export function MissReport({
   onRerun,
 }: MissReportProps) {
   const t = useMissReportText();
+  const { locale } = useTranslation();
   const kindText = useMissText();
   const rerun = rerunnableRuns(report);
   const since = report.since
-    ? new Date(report.since).toLocaleDateString(undefined, {
+    ? new Date(report.since).toLocaleDateString(locale, {
         dateStyle: "long",
         timeZone: "UTC",
       })

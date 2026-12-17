@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { userEvent } from "storybook/test";
 import { I18nProvider } from "../../i18n";
 import { MISS_263 } from "../../stories/missData";
 import { MissReport } from "./MissReport";
@@ -21,6 +22,18 @@ type Story = StoryObj<typeof meta>;
 export const NoFlowForEmail: Story = {};
 
 export const Dark: Story = { parameters: { colorScheme: "dark" } };
+
+// Tab once, as a keyboard user does, so the focus ring on the first Apply button shows.
+const focusApply = async () => {
+  await userEvent.tab();
+};
+
+export const FocusedApply: Story = { play: focusApply };
+
+export const FocusedApplyDark: Story = {
+  parameters: { colorScheme: "dark" },
+  play: focusApply,
+};
 
 export const AllApplied: Story = {
   args: {
