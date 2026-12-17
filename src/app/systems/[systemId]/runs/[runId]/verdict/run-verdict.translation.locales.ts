@@ -14,6 +14,7 @@ export const RUN_VERDICT_TRANSLATIONS_LOCALES = {
     "ui.runVerdict.liveLogLabel": "लाइव लॉग",
     "ui.runVerdict.bugVideoCaption": "एजेंट द्वारा रिकॉर्ड किया गया बग वीडियो",
     "ui.runVerdict.openRun": "रन खोलें",
+    "ui.runVerdict.seeRunReport": "रन रिपोर्ट देखें",
     "ui.runVerdict.promptText":
       "FidesLayer रन {runId} खोलें और उसका निर्णय जांचें: {runUrl}",
     "ui.notApplicable.missing": "इस कमिट के लिए कोई लागू-नहीं रिकॉर्ड नहीं है।",
@@ -54,6 +55,7 @@ export const RUN_VERDICT_TRANSLATIONS_LOCALES = {
     "ui.runVerdict.liveLogLabel": "Registro en vivo",
     "ui.runVerdict.bugVideoCaption": "Video del error grabado por el agente",
     "ui.runVerdict.openRun": "Abrir ejecución",
+    "ui.runVerdict.seeRunReport": "Ver el informe de la ejecución",
     "ui.runVerdict.promptText":
       "Abre la ejecución {runId} de FidesLayer y revisa su veredicto: {runUrl}",
     "ui.notApplicable.missing":
@@ -94,6 +96,7 @@ export const RUN_VERDICT_TRANSLATIONS_LOCALES = {
     "ui.runVerdict.liveLogLabel": "יומן חי",
     "ui.runVerdict.bugVideoCaption": "סרטון באג שהוקלט על ידי הסוכן",
     "ui.runVerdict.openRun": "פתיחת הרצה",
+    "ui.runVerdict.seeRunReport": "צפייה בדוח ההרצה",
     "ui.runVerdict.promptText":
       "פתחו את ההרצה {runId} ב-FidesLayer ובדקו את הפסיקה: {runUrl}",
     "ui.notApplicable.missing": "אין רשומת לא רלוונטי שמכסה את הקומיט הזה.",

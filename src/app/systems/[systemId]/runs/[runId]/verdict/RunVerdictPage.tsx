@@ -8,6 +8,7 @@ import { PhaseStrip } from "../../../../../../components/PhaseStrip/PhaseStrip";
 import { AppHeader, type CopyState } from "../../../../../AppHeader/AppHeader";
 import { useTranslation } from "../../../../../../i18n";
 import { readEnforcementOffParams } from "../../../enforcement-off/enforcement-off-params";
+import { withSearch } from "../report/flows/report-links";
 import {
   findBugVideoUrl,
   liveLogLines,
@@ -45,6 +46,8 @@ export function RunVerdictPage() {
     state === "no-go" ? findBugVideoUrl(evidence?.artifact_manifest) : null;
   const logLines = state === "running" ? liveLogLines(evidence) : [];
   const runHref = APP_PATHS.systemRun(systemId, runId);
+  const search = useSearchParams()?.toString() ?? "";
+  const reportPath = APP_PATHS.systemRunReport(systemId, runId);
   const { subtitle, body, action } = verdictLines(
     { state, runId, runHref, ...readEnforcementOffParams(useSearchParams()) },
     gateText,
@@ -126,12 +129,22 @@ export function RunVerdictPage() {
           </figcaption>
         </figure>
       ) : null}
-      <Link
-        className={`run-verdict-action run-verdict-action-${tone} run-verdict-action-${action.icon}`}
-        href={action.href}
-      >
-        {action.label}
-      </Link>
+      <div className="run-verdict-actions">
+        <Link
+          className={`run-verdict-action run-verdict-action-${tone} run-verdict-action-${action.icon}`}
+          href={action.href}
+        >
+          {action.label}
+        </Link>
+        {state === "go" || state === "no-go" ? (
+          <Link
+            className={`run-verdict-action run-verdict-action-${tone} run-verdict-action-forward`}
+            href={withSearch(reportPath, search)}
+          >
+            {t("ui.runVerdict.seeRunReport")}
+          </Link>
+        ) : null}
+      </div>
     </section>
   );
 }
