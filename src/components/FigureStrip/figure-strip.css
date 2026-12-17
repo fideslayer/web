@@ -1,0 +1,30 @@
+.figure-strip {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--fl-layout-space-2);
+  min-width: 0;
+}
+.figure-strip-squares {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fl-layout-space-1-5);
+}
+.figure-strip-square {
+  background: var(--fl-color-go);
+  height: var(--fl-layout-space-6);
+  width: var(--fl-layout-space-6);
+}
+.figure-strip-small.figure-strip-squares {
+  gap: var(--fl-layout-space-0-5);
+}
+.figure-strip-small .figure-strip-square {
+  height: var(--fl-layout-space-2);
+  width: var(--fl-layout-space-2);
+}
+.figure-strip-square.figure-strip-fail {
+  background: var(--fl-color-nogo);
+}
+.figure-strip-square.figure-strip-skipped {
+  background: var(--fl-color-rule);
+}

@@ -61,4 +61,27 @@ describe("verdictLines", () => {
       "",
     );
   });
+
+  it("ends the NO-GO subtitle with the failed flow count", () => {
+    const lines = verdictLines(
+      { ...link, state: "no-go", flowCounts: { failed: 3, total: 5 } },
+      echo,
+      echo,
+    );
+    expect(lines.subtitle).toBe(
+      'ui.enforcementOff.subtitlePr{"pr":"718"} · ui.enforcementOff.doNotMerge · ui.runVerdict.headSha{"sha":"a1b2c3d"} · ui.runVerdict.flowsFailedLine{"failed":"3","total":"5"}',
+    );
+  });
+
+  it("ignores the flow count on GO", () => {
+    expect(
+      verdictLines(
+        { ...link, state: "go", flowCounts: { failed: 3, total: 5 } },
+        echo,
+        echo,
+      ).subtitle,
+    ).toBe(
+      'ui.enforcementOff.subtitlePr{"pr":"718"} · ui.runVerdict.headSha{"sha":"a1b2c3d"}',
+    );
+  });
 });

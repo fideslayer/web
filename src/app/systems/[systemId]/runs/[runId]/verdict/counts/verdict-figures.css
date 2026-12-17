@@ -1,0 +1,15 @@
+.verdict-figures {
+  display: flex;
+  gap: var(--fl-layout-space-4);
+}
+.verdict-figures .figure-strip {
+  flex: 0 1 calc((100% - 2 * var(--fl-layout-space-4)) / 3);
+}
+@media (max-width: 45rem) {
+  .verdict-figures {
+    flex-direction: column;
+  }
+  .verdict-figures .figure-strip {
+    flex: none;
+  }
+}
