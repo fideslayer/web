@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
-import type { FlowReport } from "../../../../../../../apiTypes";
-import type { RunReport } from "../query/run-report-query";
+import type { FlowReport } from "../../../../../../../../apiTypes";
+import type { RunReport } from "../../query/run-report-query";
 import { flowPageModel } from "./flow-page-model";
 
 function flow(flowId: string, verdict: FlowReport["verdict"]): FlowReport {

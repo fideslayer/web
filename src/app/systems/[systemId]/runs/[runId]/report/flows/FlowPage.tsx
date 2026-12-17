@@ -3,8 +3,8 @@ import type { ReactNode } from "react";
 import { AppHeader } from "../../../../../../AppHeader/AppHeader";
 import { useRunReportQuery } from "../query/run-report-query";
 import { FlowView } from "./FlowView";
-import { flowPageModel } from "./flow-page-model";
-import { useFlowPageText } from "./flow-page.translation";
+import { flowPageModel } from "./model/flow-page-model";
+import { useFlowPageText } from "./text/flow-page.translation";
 
 /** The page frame for the loading, error and not-found states. */
 function FlowFrame({ children }: { children: ReactNode }) {

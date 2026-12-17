@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MemoryRouter } from "react-router-dom";
 import type { FlowReport } from "../../../../../../../apiTypes";
-import { flowPageModel, type FlowPageModel } from "./flow-page-model";
+import { flowPageModel, type FlowPageModel } from "./model/flow-page-model";
 import { FlowView } from "./FlowView";
 
 const REPORT = {

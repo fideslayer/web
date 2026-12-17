@@ -1,4 +1,4 @@
-import { useFlowPageText } from "./flow-page.translation";
+import { useFlowPageText } from "../text/flow-page.translation";
 
 /** Evidence strings become links only for web URLs, so no javascript: link reaches the page. */
 function isWebUrl(value: string): boolean {

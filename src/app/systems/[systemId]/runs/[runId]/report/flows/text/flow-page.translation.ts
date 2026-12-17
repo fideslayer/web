@@ -1,6 +1,6 @@
 // cspell:disable
 
-import { type Locale, useTranslation } from "../../../../../../../i18n";
+import { type Locale, useTranslation } from "../../../../../../../../i18n";
 import { FLOW_PAGE_TRANSLATIONS_LOCALES } from "./flow-page.translation.locales";
 
 const FLOW_PAGE_TRANSLATIONS = {

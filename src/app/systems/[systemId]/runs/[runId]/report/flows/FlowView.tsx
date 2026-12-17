@@ -5,14 +5,14 @@ import { AppHeader } from "../../../../../../AppHeader/AppHeader";
 import type { FlowReport } from "../../../../../../../apiTypes";
 import { withSearch } from "./report-links";
 import { formatDurationMs } from "../../../../../../../components/ReportSurface/runTiming";
-import { type FlowPageModel, flowTimeMs } from "./flow-page-model";
-import { FlowEvidence } from "./FlowEvidence";
-import { FlowSteps } from "./FlowSteps";
-import { useFlowPageText } from "./flow-page.translation";
+import { type FlowPageModel, flowTimeMs } from "./model/flow-page-model";
+import { FlowEvidence } from "./detail/FlowEvidence";
+import { FlowSteps } from "./detail/FlowSteps";
+import { useFlowPageText } from "./text/flow-page.translation";
 import "../run-report-page.css";
 import "../chrome/run-report-actions.css";
 import "./run-report-flows.css";
-import "./flow-page.css";
+import "./detail/flow-page.css";
 
 /** Seam: a later change underlines hoverable phrases in the agent text. Plain text for now. */
 function renderAgentText(text: string): ReactNode {

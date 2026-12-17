@@ -1,13 +1,13 @@
-import type { RunStepResult } from "../../../../../../../apiTypes";
+import type { RunStepResult } from "../../../../../../../../apiTypes";
 import {
   StepRow,
   type StepRowResult,
-} from "../../../../../../../components/StepRow/StepRow";
-import { formatTime } from "../../../../../../../components/VideoPlayer/VideoPlayer";
+} from "../../../../../../../../components/StepRow/StepRow";
+import { formatTime } from "../../../../../../../../components/VideoPlayer/VideoPlayer";
 import {
   type FlowPageTranslationKey,
   useFlowPageText,
-} from "./flow-page.translation";
+} from "../text/flow-page.translation";
 
 const STEP_LABEL = {
   passed: "ui.flowPage.stepPassed",
