@@ -40,7 +40,12 @@ export function CoveragePanel({
         ? t("ui.coverage.reviewerAgent", { owner: reviewer.on_behalf_of_name })
         : t("ui.coverage.reviewerAgentAlone");
   return (
-    <aside className="vcov-panel">
+    // A div, not <aside>: the app shell styles every aside as a grid area.
+    <div
+      aria-label={t("ui.coverage.toReachGo")}
+      className="vcov-panel"
+      role="complementary"
+    >
       <section className="vcov-box">
         <h2 className="vcov-kicker">{t("ui.coverage.whoSaidPass")}</h2>
         <p>
@@ -94,6 +99,6 @@ export function CoveragePanel({
           </button>
         ) : null}
       </section>
-    </aside>
+    </div>
   );
 }
