@@ -1,1 +1,1 @@
-globalThis.__API_BASE_URL__ = "";
+globalThis.__AUTH_SERVICE_BASE_URL__ = "";
