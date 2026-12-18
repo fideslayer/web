@@ -1,6 +1,6 @@
-import type { AppState } from "@auth0/auth0-react";
+import type { AuthAppState } from "./session/auth-session-types";
 
-export function restoreAuthRedirectPath(appState?: AppState): void {
+export function restoreAuthRedirectPath(appState?: AuthAppState): void {
   const returnTo = appState?.returnTo;
   const safeReturnTo =
     returnTo?.startsWith("/") && !returnTo.startsWith("//") ? returnTo : "/";

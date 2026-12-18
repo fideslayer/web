@@ -1,8 +1,8 @@
-import type { GetTokenSilentlyOptions } from "@auth0/auth0-react";
+import type { AuthTokenOptions } from "../session/auth-session-types";
 import { assistantAuthorizationScope } from "../authConfig";
 import { useRefreshingAccessToken } from "../use-refreshing-access-token";
 
-type GetAccessToken = (options?: GetTokenSilentlyOptions) => Promise<string>;
+type GetAccessToken = (options?: AuthTokenOptions) => Promise<string>;
 
 export function useAssistantAccessToken(
   enabled: boolean,

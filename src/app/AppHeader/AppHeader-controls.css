@@ -48,19 +48,15 @@
   order: 2;
   margin-inline-start: var(--fl-layout-space-2);
 }
-
 .app-header-assistant {
   order: 3;
 }
-
 .app-header .profile-menu {
   order: 4;
 }
-
 .app-header .profile-trigger > span {
   display: none;
 }
-
 .app-header a:focus-visible,
 .app-header button:focus-visible {
   outline: var(--fl-stroke-width-focus) solid var(--fl-color-focus-ring);

@@ -1,16 +1,18 @@
-import type { NextApiRequest, NextApiResponse } from "next";
+import type { NextApiRequest } from "next";
 import { request as httpRequest } from "node:http";
+import type { IncomingMessage, ServerResponse } from "node:http";
 import { request as httpsRequest } from "node:https";
 
 const authServiceOrigin =
   process.env.AUTH_SERVICE_ORIGIN ?? "http://auth-service:8788";
 
-function upstreamWorkspacePath(
+export function upstreamPath(
+  base: "/v1/account" | "/v1/workspaces",
   path: string[] | undefined,
   query: string,
 ): string {
   const suffix = path?.map(encodeURIComponent).join("/") ?? "";
-  return `/v1/workspaces${suffix ? `/${suffix}` : ""}${query}`;
+  return `${base}${suffix ? `/${suffix}` : ""}${query}`;
 }
 
 export function upstreamRequestFor(
@@ -19,7 +21,9 @@ export function upstreamRequestFor(
   return protocol === "https:" ? httpsRequest : httpRequest;
 }
 
-function forwardedHeaders(request: NextApiRequest): Record<string, string> {
+type ProxyRequest = IncomingMessage & { query: NextApiRequest["query"] };
+
+function forwardedHeaders(request: ProxyRequest): Record<string, string> {
   const headers: Record<string, string> = {};
   const authorization = request.headers.authorization;
   const contentType = request.headers["content-type"];
@@ -32,9 +36,10 @@ function forwardedHeaders(request: NextApiRequest): Record<string, string> {
   return headers;
 }
 
-export function proxyAuthServiceWorkspaces(
-  request: NextApiRequest,
-  response: NextApiResponse,
+function proxyAuthService(
+  request: ProxyRequest,
+  response: ServerResponse,
+  base: "/v1/account" | "/v1/workspaces",
 ): Promise<void> {
   const upstream = new URL(authServiceOrigin);
   const path = Array.isArray(request.query.path)
@@ -49,7 +54,7 @@ export function proxyAuthServiceWorkspaces(
     },
   );
   const query = new URLSearchParams(queryEntries).toString();
-  const requestPath = upstreamWorkspacePath(path, query ? `?${query}` : "");
+  const requestPath = upstreamPath(base, path, query ? `?${query}` : "");
 
   return new Promise((resolve, reject) => {
     const upstreamResponse = upstreamRequestFor(upstream.protocol)(
@@ -71,4 +76,18 @@ export function proxyAuthServiceWorkspaces(
     upstreamResponse.on("error", reject);
     request.pipe(upstreamResponse);
   });
+}
+
+export function proxyAuthServiceWorkspaces(
+  request: ProxyRequest,
+  response: ServerResponse,
+): Promise<void> {
+  return proxyAuthService(request, response, "/v1/workspaces");
+}
+
+export function proxyAuthServiceAccount(
+  request: ProxyRequest,
+  response: ServerResponse,
+): Promise<void> {
+  return proxyAuthService(request, response, "/v1/account");
 }
