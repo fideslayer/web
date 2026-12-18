@@ -36,7 +36,7 @@ describe("blank client env values", () => {
       PROD: false,
       VITE_DEV_AUTH_BYPASS: "true",
       VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: "",
-    } as unknown as Record<string, string | undefined>;
+    };
 
     expect(() => normalizeClientEnv(raw)).not.toThrow();
     expect(parseClientEnv(raw).success).toBe(true);

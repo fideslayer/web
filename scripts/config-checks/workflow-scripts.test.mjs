@@ -19,7 +19,9 @@ const { scripts } = JSON.parse(
 );
 
 function referencedScripts(workflow) {
-  return [...workflow.matchAll(/\bpnpm(?: run)? ([a-z][a-z0-9:-]*)/g)]
+  // Comments such as "# pnpm version comes from ..." are prose, not commands.
+  const commands = workflow.replace(/^\s*#.*$/gm, "");
+  return [...commands.matchAll(/\bpnpm(?: run)? ([a-z][a-z0-9:-]*)/g)]
     .map(([, script]) => script)
     .filter((script) => !pnpmSubcommands.has(script));
 }

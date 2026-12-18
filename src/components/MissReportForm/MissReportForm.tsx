@@ -4,7 +4,11 @@ import {
   parsePrNumber,
   type MissInput,
 } from "../../coverage/miss-types";
-import { useMissText, type MissTextKey } from "./miss-form.translation";
+import {
+  MISS_KIND_KEYS,
+  useMissText,
+  type MissTextKey,
+} from "./miss-form.translation";
 import "./miss-report-form.css";
 
 export type MissReportFormProps = {
@@ -60,12 +64,17 @@ export function MissReportForm({
       <label className="miss-form-field">
         <span>{t("ui.miss.areaKind")}</span>
         <select
-          onChange={(event) => setKind(event.target.value as typeof kind)}
+          onChange={(event) => {
+            const next = CHANGE_KINDS.find(
+              (candidate) => candidate === event.target.value,
+            );
+            if (next) setKind(next);
+          }}
           value={kind}
         >
           {CHANGE_KINDS.map((value) => (
             <option key={value} value={value}>
-              {t(`ui.miss.kind.${value}` as MissTextKey)}
+              {t(MISS_KIND_KEYS[value])}
             </option>
           ))}
         </select>

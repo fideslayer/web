@@ -5,10 +5,7 @@ import {
   type MissAction,
   type MissActionKind,
 } from "../../coverage/miss-types";
-import {
-  useMissReportText,
-  type MissReportTextKey,
-} from "./miss-report.translation";
+import { MISS_ACTION_KEYS, useMissReportText } from "./miss-report.translation";
 
 export type MissActionsProps = {
   actions: MissAction[];
@@ -70,12 +67,17 @@ export function MissActions({ actions, onApply, onWrite }: MissActionsProps) {
         <label>
           <span className="miss-kicker">{t("ui.missReport.writeOwn")}</span>
           <select
-            onChange={(event) => setKind(event.target.value as MissActionKind)}
+            onChange={(event) => {
+              const next = MISS_ACTION_KINDS.find(
+                (candidate) => candidate === event.target.value,
+              );
+              if (next) setKind(next);
+            }}
             value={kind}
           >
             {MISS_ACTION_KINDS.map((value) => (
               <option key={value} value={value}>
-                {t(`ui.missReport.action.${value}` as MissReportTextKey)}
+                {t(MISS_ACTION_KEYS[value])}
               </option>
             ))}
           </select>

@@ -7,12 +7,8 @@ import { useAppSelector } from "../../app/hooks";
 import { selectAgentRuntimeAvailable } from "../../features/agent/agent-selectors";
 import { APP_PATHS } from "../../app/paths";
 import { menuPanelClassNames } from "../MenuPanel/menuPanelClassNames";
-import { type Locale, useTranslation } from "../../i18n";
-import { LOCALE_ENDONYMS } from "../../i18n/locale-endonyms";
-
-const languageOptions = Object.entries(LOCALE_ENDONYMS) as Array<
-  [Locale, string]
->;
+import { useTranslation } from "../../i18n";
+import { LOCALE_OPTIONS } from "../../i18n/locale-endonyms";
 
 export interface ProfileMenuProperties {
   defaultOpened?: boolean;
@@ -69,7 +65,7 @@ export function ProfileMenu({ defaultOpened = false }: ProfileMenuProperties) {
               </Menu.Sub.Item>
             </Menu.Sub.Target>
             <Menu.Sub.Dropdown>
-              {languageOptions.map(([value, name]) => {
+              {LOCALE_OPTIONS.map(([value, name]) => {
                 const selected = locale === value;
                 return (
                   <Menu.Sub.Item

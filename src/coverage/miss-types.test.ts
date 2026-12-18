@@ -34,8 +34,8 @@ describe("rerunnableRuns", () => {
 describe("isUnenforced", () => {
   it("flags the stored-only rule kinds but not add_flow", () => {
     expect(
-      ["plan_rule", "evidence_rule", "reviewer_rule"].every((k) =>
-        isUnenforced(k as never),
+      (["plan_rule", "evidence_rule", "reviewer_rule"] as const).every(
+        isUnenforced,
       ),
     ).toBe(true);
     expect(isUnenforced("add_flow")).toBe(false);
