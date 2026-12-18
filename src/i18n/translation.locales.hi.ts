@@ -79,10 +79,6 @@ export const TRANSLATIONS_LOCALES_HI = {
   "app.settings.language.description":
     "इस ब्राउज़र में उपयोग की जाने वाली इंटरफ़ेस भाषा चुनें।",
   "app.settings.language.title": "भाषा",
-  "app.settings.language.english": "अंग्रेज़ी",
-  "app.settings.language.hebrew": "यहूदी",
-  "app.settings.language.hindi": "हिन्दी",
-  "app.settings.language.spanish": "स्पैनिश",
   "app.settings.language.groupAria": "इंटरफ़ेस भाषा चुनें",
   "app.settings.language.switcherAria": "इंटरफ़ेस भाषा",
   "app.settings.user.description":

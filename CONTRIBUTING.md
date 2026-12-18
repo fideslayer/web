@@ -84,12 +84,12 @@ marker counts on either kind of line. Markers apply only to `.css`, `.ts`,
 `.tsx`, `.js` and `.jsx` files. The names and checks are in
 `scripts/component-screenshot-policy/rewire-markers.mjs`.
 
-| Marker | Use it when |
-| --- | --- |
+| Marker                        | Use it when                                                                        |
+| ----------------------------- | ---------------------------------------------------------------------------------- |
 | `nonvisual-prompt-extraction` | The change moves prompt text out of a component and changes nothing the user sees. |
-| `nonvisual-query-rewire` | The change rewires a data query and changes nothing the user sees. |
-| `nonvisual-navigation-rewire` | The change rewires navigation and changes nothing the user sees. |
-| `story-provider-only` | The change only adds a provider to a story, in a `.stories.tsx` file. |
+| `nonvisual-query-rewire`      | The change rewires a data query and changes nothing the user sees.                 |
+| `nonvisual-navigation-rewire` | The change rewires navigation and changes nothing the user sees.                   |
+| `story-provider-only`         | The change only adds a provider to a story, in a `.stories.tsx` file.              |
 
 - The exemption covers the whole file, not only the marked line. Other
   changes in that file need no component screenshot.
