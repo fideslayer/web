@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 
 const TokenAccessRoute = dynamic(
-  async () => import("../../../src/next/TokenAccessRoute"),
+  async () => import("../../../src/next/account-routes/TokenAccessRoute"),
   {
     ssr: false,
   },

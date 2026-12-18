@@ -1,7 +1,7 @@
 import { useCallback, type ReactNode } from "react";
 import { useAppDispatch, useAppSelector } from "../app/hooks";
 import { queryClient } from "../app/queryClient";
-import { useDeleteAccountMutation } from "../app/queries/account";
+import { useDeleteAccountMutation } from "../app/queries/access/account";
 import { setAccessTokenProvider } from "../api";
 import { selectAgentReconnectRequestId } from "../features/agent/agent-selectors";
 import { selectAuthRequiresSignIn } from "../features/auth/auth-selectors";

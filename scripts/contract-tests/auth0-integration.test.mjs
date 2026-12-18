@@ -67,7 +67,10 @@ test("app shell uses in-app passwordless email login", async () => {
   assert.match(authenticatedApp, /setAccessTokenProvider/);
   assert.match(authenticatedApp, /loginWithRedirect/);
   assert.match(universalSignIn, /LazyEmailCodeEntry/);
-  assert.match(codeEntry, /import\(["']\.\/EmailCodeEntry["']\)/);
+  assert.match(
+    codeEntry,
+    /import\(["']\.\/email-code-entry\/EmailCodeEntry["']\)/,
+  );
   assert.match(emailCode, /connection:\s*["']email["']/);
   assert.match(emailCode, /redirect_uri:\s*auth0RedirectUri/);
   assert.doesNotMatch(authenticatedApp, /auth0-js/);

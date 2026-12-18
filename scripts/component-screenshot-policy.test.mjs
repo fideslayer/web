@@ -15,7 +15,7 @@ import {
   isTypographyTokenMigrationOnly,
   isTranslationOnlyRewire,
 } from "./component-screenshot-policy.mjs";
-import { screenshotPathCollisions } from "./screenshot-paths.mjs";
+import { screenshotPathCollisions } from "./screenshot-tooling/screenshot-paths.mjs";
 
 const webRoot = resolve(import.meta.dirname, "..");
 

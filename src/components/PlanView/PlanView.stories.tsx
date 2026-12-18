@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { I18nProvider } from "../../i18n";
-import { PLAN_263 } from "../../stories/planData";
+import { PLAN_263 } from "../../stories/coverage-fixtures/planData";
 import { PlanView } from "./PlanView";
 
 const meta = {

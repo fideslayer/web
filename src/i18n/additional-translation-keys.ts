@@ -1,4 +1,4 @@
-import type { SystemsOverviewTranslationKey } from "./additional/systems-overview.translation";
+import type { SystemsOverviewTranslationKey } from "./additional/systems-overview/systems-overview.translation";
 import type { FlowTranslationKey } from "./additional/flow-core/flow.translation";
 import type { FlowResourceStateTranslationKey } from "./additional/flow-creation-state/flow-resource-state.translation";
 import type { FlowReportRecoveryTranslationKey } from "./additional/run-flow-state/flow-report-recovery.translation";

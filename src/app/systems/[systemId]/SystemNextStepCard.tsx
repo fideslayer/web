@@ -9,7 +9,7 @@ import {
 } from "../../queries/flowsAndRuns";
 import { systemNextStepDetails } from "./systemNextStepDetails";
 import { systemNextStep } from "./systemNextStep";
-import { systemSetupProgress } from "./systemSetupProgress";
+import { systemSetupProgress } from "./setup-checklist-and-progress/systemSetupProgress";
 import { SystemSetupChecklistView } from "./SystemSetupChecklistView";
 import {
   systemNextStepResourceState,

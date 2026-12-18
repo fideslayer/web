@@ -73,6 +73,16 @@ export const MISS_ACTION_KINDS: MissActionKind[] = [
   "reviewer_rule",
 ];
 
+/** Kinds the registry only stores; nothing enforces them yet (registry#572). Remove a kind here when it is enforced. */
+const UNENFORCED_ACTION_KINDS: MissActionKind[] = [
+  "evidence_rule",
+  "plan_rule",
+  "reviewer_rule",
+];
+
+export const isUnenforced = (kind: MissActionKind) =>
+  UNENFORCED_ACTION_KINDS.includes(kind);
+
 /** A re-run only makes sense for runs that said Go on a pull request. */
 export function rerunnableRuns(report: MissReport): MissAffectedRun[] {
   return report.affected_runs.filter(

@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { repoRoot } from "./paths.mjs";
 import { isPrettierOnly } from "./prettier-only.mjs";
-import { isSourceRewireOnly } from "./source-rewire.mjs";
+import { isSourceRewireOnly } from "./rewire/source-rewire.mjs";
 import { normalizePath } from "./visual-scope.mjs";
 
 export async function readChangedPaths(baseRef) {

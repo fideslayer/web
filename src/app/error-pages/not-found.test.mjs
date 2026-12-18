@@ -12,7 +12,9 @@ async function readSource(path) {
 test("the App Router serves a recoverable not-found page under the .next.tsx convention", async () => {
   const notFoundPage = await readSource("app/not-found.next.tsx");
   const notFoundClient = await readSource("app/NotFoundClient.tsx");
-  const notFoundRoute = await readSource("src/next/NotFoundRoute.tsx");
+  const notFoundRoute = await readSource(
+    "src/next/entry-routes/NotFoundRoute.tsx",
+  );
   const notFoundScreen = await readSource(
     "src/app/error-pages/not-found-screen.tsx",
   );
