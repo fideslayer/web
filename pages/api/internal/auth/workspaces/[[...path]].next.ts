@@ -1,5 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from "next";
-import { proxyAuthServiceWorkspaces } from "../../../../../src/server/auth-service-workspaces-proxy";
+import { proxyAuthServiceWorkspaces } from "../../../../../src/server/auth-service-proxy";
 
 export const config = {
   api: {
