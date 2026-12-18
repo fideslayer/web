@@ -45,7 +45,7 @@ jobs:
     # Covers a queued wait for the production deploy.
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # A re-run of an old run must not move `main` back: production would roll back.
       - name: Check this commit is still main's head
@@ -69,7 +69,7 @@ jobs:
 
       - name: Check out design-system
         if: steps.head.outputs.head == 'true'
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: fideslayer/design-system
           ref: ${{ steps.design-system.outputs.sha }}
@@ -85,7 +85,7 @@ jobs:
       # fideslayer/assets is the single source of truth for brand media.
       - name: Check out assets
         if: steps.head.outputs.head == 'true'
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: fideslayer/assets
           ref: ${{ steps.assets.outputs.sha }}
