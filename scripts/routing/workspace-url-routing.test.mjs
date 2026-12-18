@@ -44,7 +44,7 @@ test("the app route and shell synchronize the selected workspace with the URL", 
   );
   const workspaceContext = read("auth/workspace-context.tsx");
   const routeScreenshots = readFileSync(
-    join(root, "scripts/route-screenshot-manifest.mjs"),
+    join(root, "scripts/route-manifest/route-screenshot-manifest.mjs"),
     "utf8",
   );
 

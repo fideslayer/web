@@ -22,13 +22,13 @@ import {
   isBlankCapture,
   mustHaveContent,
 } from "./screenshot-support/screenshot-content.mjs";
-import { runInPinnedBrowser } from "./pinned-browser.mjs";
+import { runInPinnedBrowser } from "./pinned-browser/pinned-browser.mjs";
 import {
   assertPluginStories,
   dashboardPluginsRoot,
   storyScreenshotPath,
   screenshotPathCollisions,
-} from "./screenshot-paths.mjs";
+} from "./screenshot-tooling/screenshot-paths.mjs";
 
 runInPinnedBrowser(import.meta.url);
 
