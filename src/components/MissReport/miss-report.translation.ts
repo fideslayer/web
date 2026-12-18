@@ -20,6 +20,10 @@ const MISS_REPORT_EN = {
   "ui.missReport.improve": "Improve the System",
   "ui.missReport.apply": "Apply",
   "ui.missReport.applied": "Applied",
+  "ui.missReport.record": "Record rule",
+  "ui.missReport.recorded": "Recorded — not enforced yet",
+  "ui.missReport.notEnforcedNote":
+    "FidesLayer stores this rule. It does not change verdicts yet.",
   "ui.missReport.writeOwn": "Write your own",
   "ui.missReport.writeHint": "Describe the rule or flow to add.",
   "ui.missReport.addAction": "Add action",

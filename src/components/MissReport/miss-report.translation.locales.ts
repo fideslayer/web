@@ -19,6 +19,10 @@ export const MISS_REPORT_LOCALES: Record<string, Record<string, string>> = {
     "ui.missReport.improve": "Mejorar el System",
     "ui.missReport.apply": "Aplicar",
     "ui.missReport.applied": "Aplicado",
+    "ui.missReport.record": "Registrar regla",
+    "ui.missReport.recorded": "Registrada — aún no se aplica",
+    "ui.missReport.notEnforcedNote":
+      "FidesLayer guarda esta regla. Aún no cambia los veredictos.",
     "ui.missReport.writeOwn": "Escribe el tuyo",
     "ui.missReport.writeHint": "Describe la regla o el flow que añadir.",
     "ui.missReport.addAction": "Añadir acción",
@@ -52,6 +56,10 @@ export const MISS_REPORT_LOCALES: Record<string, Record<string, string>> = {
     "ui.missReport.improve": "לשפר את ה-System",
     "ui.missReport.apply": "להחיל",
     "ui.missReport.applied": "הוחל",
+    "ui.missReport.record": "לתעד כלל",
+    "ui.missReport.recorded": "תועד — עדיין לא נאכף",
+    "ui.missReport.notEnforcedNote":
+      "FidesLayer שומר את הכלל הזה. הוא עדיין לא משנה פסקי דין.",
     "ui.missReport.writeOwn": "כתבו משלכם",
     "ui.missReport.writeHint": "תארו את הכלל או ה-Flow להוספה.",
     "ui.missReport.addAction": "להוסיף פעולה",
@@ -85,6 +93,10 @@ export const MISS_REPORT_LOCALES: Record<string, Record<string, string>> = {
     "ui.missReport.improve": "System सुधारें",
     "ui.missReport.apply": "लागू करें",
     "ui.missReport.applied": "लागू किया गया",
+    "ui.missReport.record": "नियम दर्ज करें",
+    "ui.missReport.recorded": "दर्ज किया गया — अभी लागू नहीं",
+    "ui.missReport.notEnforcedNote":
+      "FidesLayer इस नियम को सहेजता है। यह अभी फ़ैसलों को नहीं बदलता।",
     "ui.missReport.writeOwn": "अपना लिखें",
     "ui.missReport.writeHint": "जोड़ने वाला नियम या flow बताएं।",
     "ui.missReport.addAction": "कार्रवाई जोड़ें",

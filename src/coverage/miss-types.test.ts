@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parsePrNumber, rerunnableRuns } from "./miss-types";
+import { isUnenforced, parsePrNumber, rerunnableRuns } from "./miss-types";
 import { MISS_263 } from "../stories/missData";
 
 describe("parsePrNumber", () => {
@@ -28,5 +28,16 @@ describe("rerunnableRuns", () => {
       "009e829e",
       "7c41d0aa",
     ]);
+  });
+});
+
+describe("isUnenforced", () => {
+  it("flags the stored-only rule kinds but not add_flow", () => {
+    expect(
+      ["plan_rule", "evidence_rule", "reviewer_rule"].every((k) =>
+        isUnenforced(k as never),
+      ),
+    ).toBe(true);
+    expect(isUnenforced("add_flow")).toBe(false);
   });
 });

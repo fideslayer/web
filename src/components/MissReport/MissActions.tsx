@@ -1,5 +1,6 @@
 import { useState } from "react";
 import {
+  isUnenforced,
   MISS_ACTION_KINDS,
   type MissAction,
   type MissActionKind,
@@ -30,15 +31,28 @@ export function MissActions({ actions, onApply, onWrite }: MissActionsProps) {
           <li key={action.id}>
             <b>{action.title}</b>
             <small>{action.detail}</small>
+            {isUnenforced(action.kind) && (
+              <small>{t("ui.missReport.notEnforcedNote")}</small>
+            )}
             {action.state === "applied" ? (
-              <span className="miss-status">{t("ui.missReport.applied")}</span>
+              <span className="miss-status">
+                {t(
+                  isUnenforced(action.kind)
+                    ? "ui.missReport.recorded"
+                    : "ui.missReport.applied",
+                )}
+              </span>
             ) : (
               <button
                 className="miss-secondary"
                 onClick={() => onApply(action.id)}
                 type="button"
               >
-                {t("ui.missReport.apply")}
+                {t(
+                  isUnenforced(action.kind)
+                    ? "ui.missReport.record"
+                    : "ui.missReport.apply",
+                )}
               </button>
             )}
           </li>
