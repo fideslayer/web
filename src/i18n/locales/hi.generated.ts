@@ -802,6 +802,7 @@ export const TRANSLATIONS_HI = {
   "onboarding.title": "आप फ़िड्सलेयर कैसे स्थापित करना चाहते हैं?",
   "onboarding.description":
     "एजेंट के साथ निर्देशित बातचीत चुनें या अपना पहला सिस्टम स्वयं कॉन्फ़िगर करें। आप किसी भी समय पथ बदल सकते हैं.",
+  "onboarding.descriptionManual": "अपना पहला सिस्टम स्वयं कॉन्फ़िगर करें।",
   "onboarding.options": "सेटअप विकल्प",
   "onboarding.guided.title": "एजेंट के साथ जाओ",
   "onboarding.guided.label": "01 · मार्गदर्शन किया गया",

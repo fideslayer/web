@@ -828,6 +828,7 @@ export const TRANSLATIONS_ES = {
   "onboarding.title": "¿Cómo quieres configurar FidesLayer?",
   "onboarding.description":
     "Elige una conversación guiada con el agente o configura tu primer sistema por tu cuenta. Puedes cambiar de ruta en cualquier momento.",
+  "onboarding.descriptionManual": "Configura tu primer sistema por tu cuenta.",
   "onboarding.options": "Opciones de configuración",
   "onboarding.guided.title": "Ir con el agente",
   "onboarding.guided.label": "01 · Guiado",

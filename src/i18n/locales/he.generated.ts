@@ -765,6 +765,7 @@ export const TRANSLATIONS_HE = {
   "onboarding.title": "איך תרצה/י להגדיר את FidesLayer?",
   "onboarding.description":
     "אפשר לבחור שיחה מודרכת עם הסוכן או להגדיר את המערכת הראשונה באופן ידני. ניתן להחליף מסלול בכל שלב.",
+  "onboarding.descriptionManual": "אפשר להגדיר את המערכת הראשונה באופן ידני.",
   "onboarding.options": "אפשרויות הגדרה",
   "onboarding.guided.title": "להתקדם עם הסוכן",
   "onboarding.guided.label": "01 · מודרך",
