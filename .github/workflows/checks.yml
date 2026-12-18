@@ -1,4 +1,4 @@
-# Pull-request checks on the nixos runner. There is no pre-push hook (owner
+# Pull-request checks on GitHub-hosted runners. There is no pre-push hook (owner
 # decision 2026-12-15): the build, static checks and scoped unit tests run here.
 # The slow suites (browser coverage, WCAG, screenshots, full tests) stay in
 # nightly-checks.yml.
@@ -28,7 +28,7 @@ env:
 jobs:
   static:
     name: Lint, knip, format, i18n, typecheck
-    runs-on: [self-hosted, nixos]
+    runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -64,6 +64,13 @@ jobs:
           base=$(git merge-base HEAD "origin/${{ github.base_ref }}")
           echo "BASE=$base" >> "$GITHUB_ENV"
 
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+
+      # pnpm version comes from packageManager in package.json.
+      - run: corepack enable
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
@@ -75,7 +82,7 @@ jobs:
         env:
           NODE_OPTIONS: --max-old-space-size=4096
         run: |
-          eval "$(node scripts/pre-push-scope.mjs "$BASE")"
+          eval "$(node scripts/pre-push/pre-push-scope.mjs "$BASE")"
           if [ "$PRE_PUSH_FULL" = 1 ]; then
             pnpm lint --cache --cache-location node_modules/.cache/eslint/
           else
@@ -110,7 +117,7 @@ jobs:
 
   unit:
     name: Vitest (scoped)
-    runs-on: [self-hosted, nixos]
+    runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -145,12 +152,22 @@ jobs:
           base=$(git merge-base HEAD "origin/${{ github.base_ref }}")
           echo "BASE=$base" >> "$GITHUB_ENV"
 
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+
+      # pnpm version comes from packageManager in package.json.
+      - run: corepack enable
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
       - name: Vitest (full run for shared tooling, otherwise related tests)
         run: |
-          eval "$(node scripts/pre-push-scope.mjs "$BASE")"
+          eval "$(node scripts/pre-push/pre-push-scope.mjs "$BASE")"
           if [ "$PRE_PUSH_FULL" = 1 ]; then
             pnpm test
           else
@@ -162,7 +179,7 @@ jobs:
 
   build:
     name: Production build and bundle budget
-    runs-on: [self-hosted, nixos]
+    runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -197,17 +214,24 @@ jobs:
           base=$(git merge-base HEAD "origin/${{ github.base_ref }}")
           echo "BASE=$base" >> "$GITHUB_ENV"
 
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+
+      # pnpm version comes from packageManager in package.json.
+      - run: corepack enable
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
       - name: Build the app and check the gzip bundle budgets
         run: |
-          eval "$(node scripts/pre-push-scope.mjs "$BASE")"
+          eval "$(node scripts/pre-push/pre-push-scope.mjs "$BASE")"
           if [ "$PRE_PUSH_BUILD" = 1 ]; then
             export NEXT_DIST_DIR=node_modules/.cache/next-prod
             export NEXT_TSCONFIG_PATH=tsconfig.next.json
             pnpm build:next
-            node scripts/check-next-bundle-size.mjs
+            node scripts/bundle-size/check-next-bundle-size.mjs
           else
             echo "No app code changed: build skipped."
           fi

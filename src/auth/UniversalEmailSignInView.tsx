@@ -9,14 +9,10 @@ import { LinkSentScreen } from "../components/UniversalEmailSignInPage/LinkSentC
 import { useTranslation } from "../i18n";
 import { LazyEmailCodeEntry } from "./EmailCodeEntryOnDemand";
 import { EMAIL_SIGN_IN_COPY } from "./email-sign-in-copy";
-import {
-  auth0AuthorizationScope,
-  auth0Config,
-  auth0RedirectUri,
-  isDefaultAuth0Domain,
-} from "./authConfig";
 import { sendMagicLink } from "./magic-link";
+import { useSendEmailCode } from "./use-send-email-code";
 import { SwissAuthLayout } from "./SwissAuthLayout";
+import type { SignInState } from "./sign-in-state/last-sign-in";
 
 type LoginWithRedirect = (options?: RedirectLoginOptions) => Promise<void>;
 
@@ -28,6 +24,7 @@ export default function UniversalEmailSignInView({
   initialPhase,
   initialLinkSent,
   initialDifferentEmail,
+  signInState,
 }: {
   loginWithRedirect: LoginWithRedirect;
   returnTo: string;
@@ -35,21 +32,30 @@ export default function UniversalEmailSignInView({
   initialPhase: EmailEntryPhase;
   initialLinkSent: boolean;
   initialDifferentEmail: boolean;
+  signInState: SignInState;
 }) {
   const { t, locale } = useTranslation();
   const copy = EMAIL_SIGN_IN_COPY[locale];
-  const [email, setEmail] = useState(initialEmail);
+  const lastEmail =
+    signInState.kind === "welcome-back" ? signInState.email : "";
+  const [email, setEmail] = useState(initialEmail || lastEmail);
   const [phase, setPhase] = useState<EmailEntryPhase | "sent">(
     initialLinkSent ? "sent" : initialPhase,
   );
-  const [codeBusy, setCodeBusy] = useState(false);
-  const [codeError, setCodeError] = useState<string | null>(null);
   // Set after the code is sent: the page then shows the in-app code entry (Figma D5).
   const [codeEmail, setCodeEmail] = useState<string | null>(null);
   // "Use a different email" from the code entry: an empty, focused field (Figma D5 214:3134).
   const [differentEmail, setDifferentEmail] = useState(initialDifferentEmail);
   const formRef = useRef<HTMLFormElement>(null);
   const address = email.trim();
+  const { codeBusy, codeError, sendCode } = useSendEmailCode({
+    address,
+    codeErrorText: copy.codeError,
+    formRef,
+    loginWithRedirect,
+    onCodeSent: setCodeEmail,
+    returnTo,
+  });
 
   // Email me a link is the primary action (Figma D3), so Enter sends the link.
   const handleSendLink = async (event: FormEvent<HTMLFormElement>) => {
@@ -60,34 +66,6 @@ export default function UniversalEmailSignInView({
       setPhase("sent");
     } catch {
       setPhase("error");
-    }
-  };
-
-  const handleSendCode = async () => {
-    if (!formRef.current?.reportValidity()) return;
-    setCodeBusy(true);
-    setCodeError(null);
-    try {
-      if (auth0Config && isDefaultAuth0Domain(auth0Config.domain)) {
-        await loginWithRedirect({
-          appState: { returnTo },
-          authorizationParams: {
-            audience: auth0Config.audience,
-            connection: "email",
-            login_hint: address,
-            redirect_uri: auth0RedirectUri,
-            scope: auth0AuthorizationScope,
-          },
-        });
-        return;
-      }
-      const { sendEmailCode } = await import("./email-code");
-      await sendEmailCode(address);
-      setCodeEmail(address);
-    } catch {
-      setCodeError(copy.codeError);
-    } finally {
-      setCodeBusy(false);
     }
   };
 
@@ -150,9 +128,11 @@ export default function UniversalEmailSignInView({
         differentEmail={differentEmail}
         email={email}
         formRef={formRef}
+        lastUsed={lastEmail !== "" && email === lastEmail}
+        signInState={signInState}
         onEmailChange={setEmail}
         onSendCode={() => {
-          void handleSendCode();
+          void sendCode();
         }}
         onSendLink={(event) => {
           void handleSendLink(event);

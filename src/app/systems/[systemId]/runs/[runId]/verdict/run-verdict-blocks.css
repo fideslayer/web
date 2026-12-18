@@ -37,6 +37,13 @@
   text-transform: uppercase;
 }
 
+.run-verdict-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fl-layout-space-3);
+  margin-top: auto;
+}
+
 .run-verdict-action-go {
   --run-verdict-action-bg: var(--fl-color-go);
 }

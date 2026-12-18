@@ -19,7 +19,7 @@ import { screenshotMode } from "../env";
 import { SpanStatusCode, trace } from "@opentelemetry/api";
 import { bestEffort } from "./browser-telemetry";
 import { probeAgentRuntime } from "./agentRuntimeClient";
-import { agentRuntimeUrl } from "./agentRuntime";
+import { agentRuntimeUrl, userFacingAgentEnabled } from "./agentRuntime";
 import type { CopilotRuntime as CopilotRuntimeComponent } from "./CopilotRuntime";
 
 // Load the runtime chunk before `available` turns true. Consumers render agent UI on `available`.
@@ -50,6 +50,7 @@ export function AgentRuntimeProvider({
   useEffect(() => {
     let isActive = true;
 
+    if (!userFacingAgentEnabled) return;
     if (screenshotMode) {
       dispatch(agentRuntimeAvailable());
       return;

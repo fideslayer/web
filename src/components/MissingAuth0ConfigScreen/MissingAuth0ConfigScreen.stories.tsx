@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { MissingAuth0ConfigScreen } from "../../auth/MissingAuth0ConfigScreen";
+import { MissingAuth0ConfigScreen } from "../../auth/fallback-screens/MissingAuth0ConfigScreen";
 
 const meta = {
   title: "Auth/MissingAuth0ConfigScreen",

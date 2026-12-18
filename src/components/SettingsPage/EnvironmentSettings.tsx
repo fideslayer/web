@@ -1,15 +1,15 @@
-import { EnvironmentSaveBar } from "./environmentSettingsView";
-import { EnvironmentManagementEditor } from "./EnvironmentManagementEditor";
-import { EnvironmentEditor } from "./environmentSettingsEditor";
-import { EnvironmentSummary } from "./environmentSettingsSummary";
-import { EnvironmentRunImpact } from "./environmentRunImpact";
-import { EnvironmentCreateModal } from "./EnvironmentCreateModal";
-import { EnvironmentSettingsResourceState } from "./EnvironmentSettingsResourceState";
+import { EnvironmentSaveBar } from "./environment-editor/environmentSettingsView";
+import { EnvironmentManagementEditor } from "./environment-editor/EnvironmentManagementEditor";
+import { EnvironmentEditor } from "./environment-editor/environmentSettingsEditor";
+import { EnvironmentSummary } from "./environment-panels/environmentSettingsSummary";
+import { EnvironmentRunImpact } from "./environment-panels/environmentRunImpact";
+import { EnvironmentCreateModal } from "./environment-panels/EnvironmentCreateModal";
+import { EnvironmentSettingsResourceState } from "./resource-state/EnvironmentSettingsResourceState";
 
 import "./system-settings.css";
-import { environmentSettingsResourceState } from "./environment-settings-resource-state";
-import { useEnvironmentSettingsState } from "./useEnvironmentSettingsState";
-import type { EnvironmentSettingsProps } from "./useEnvironmentSettingsState";
+import { environmentSettingsResourceState } from "./resource-state/environment-settings-resource-state";
+import { useEnvironmentSettingsState } from "./environment-draft-state/useEnvironmentSettingsState";
+import type { EnvironmentSettingsProps } from "./environment-draft-state/useEnvironmentSettingsState";
 
 /** Edits the shared list when `systemId` is absent, else that System's own list. */
 export function EnvironmentSettings({

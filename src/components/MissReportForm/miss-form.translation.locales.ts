@@ -1,0 +1,66 @@
+// cspell:disable
+// Missing keys fall back to English in useMissText.
+export const MISS_LOCALES: Record<string, Record<string, string>> = {
+  es: {
+    "ui.miss.formTitle": "Informar de un fallo detectado tarde",
+    "ui.miss.formIntro":
+      "Algo pasó cuando no debía. Cuéntanos qué no vieron las comprobaciones.",
+    "ui.miss.areaKind": "Área que se escapó",
+    "ui.miss.description": "Qué se escapó",
+    "ui.miss.descriptionHint":
+      "Por ejemplo: Gmail convierte las direcciones del correo de invitación en enlaces azules.",
+    "ui.miss.prNumber": "Pull request (opcional)",
+    "ui.miss.errorDescription": "Describe qué se escapó.",
+    "ui.miss.errorPr": "Introduce el número del pull request, por ejemplo 263.",
+    "ui.miss.submit": "Revisar el fallo",
+    "ui.miss.cancel": "Cancelar",
+    "ui.miss.kind.code": "Código",
+    "ui.miss.kind.dependencies": "Dependencias",
+    "ui.miss.kind.look_ui": "Aspecto e interfaz",
+    "ui.miss.kind.email": "Correo",
+    "ui.miss.kind.build_deploy": "Compilación y despliegue",
+    "ui.miss.kind.config": "Configuración",
+    "ui.miss.kind.docs": "Documentación",
+  },
+  he: {
+    "ui.miss.formTitle": "דיווח על פספוס שנמצא באיחור",
+    "ui.miss.formIntro": "משהו עבר כשלא היה אמור. ספרו לנו מה הבדיקות החמיצו.",
+    "ui.miss.areaKind": "האזור שהוחמץ",
+    "ui.miss.description": "מה הוחמץ",
+    "ui.miss.descriptionHint":
+      "לדוגמה: Gmail הופך כתובות במייל ההזמנה לקישורים כחולים.",
+    "ui.miss.prNumber": "Pull request (אופציונלי)",
+    "ui.miss.errorDescription": "תארו מה הוחמץ.",
+    "ui.miss.errorPr": "הזינו את מספר ה-pull request, למשל 263.",
+    "ui.miss.submit": "לסקור את הפספוס",
+    "ui.miss.cancel": "ביטול",
+    "ui.miss.kind.code": "קוד",
+    "ui.miss.kind.dependencies": "תלויות",
+    "ui.miss.kind.look_ui": "מראה וממשק",
+    "ui.miss.kind.email": "מייל",
+    "ui.miss.kind.build_deploy": "בנייה ופריסה",
+    "ui.miss.kind.config": "הגדרות",
+    "ui.miss.kind.docs": "תיעוד",
+  },
+  hi: {
+    "ui.miss.formTitle": "देर से मिली चूक की रिपोर्ट करें",
+    "ui.miss.formIntro":
+      "कुछ ऐसा पास हो गया जो नहीं होना चाहिए था। बताएं कि जांचों ने क्या छोड़ा।",
+    "ui.miss.areaKind": "छूटा हुआ क्षेत्र",
+    "ui.miss.description": "क्या छूटा",
+    "ui.miss.descriptionHint":
+      "उदाहरण: Gmail इनवाइट ईमेल के पतों को नीले लिंक बना देता है।",
+    "ui.miss.prNumber": "Pull request (वैकल्पिक)",
+    "ui.miss.errorDescription": "बताएं कि क्या छूटा।",
+    "ui.miss.errorPr": "Pull request नंबर लिखें, जैसे 263।",
+    "ui.miss.submit": "चूक की समीक्षा करें",
+    "ui.miss.cancel": "रद्द करें",
+    "ui.miss.kind.code": "कोड",
+    "ui.miss.kind.dependencies": "निर्भरताएं",
+    "ui.miss.kind.look_ui": "रूप और UI",
+    "ui.miss.kind.email": "ईमेल",
+    "ui.miss.kind.build_deploy": "बिल्ड और डिप्लॉय",
+    "ui.miss.kind.config": "कॉन्फ़िगरेशन",
+    "ui.miss.kind.docs": "दस्तावेज़",
+  },
+};

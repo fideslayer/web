@@ -15,7 +15,9 @@ test("a System page links to its scoped Reports page", () => {
   const systemReportReadinessCard = source(
     "app/systems/[systemId]/SystemReportReadinessCard.tsx",
   );
-  const systemReportsRoute = source("next/SystemReportsRoute.tsx");
+  const systemReportsRoute = source(
+    "next/system-routes/SystemReportsRoute.tsx",
+  );
   const reportsPagePath = "app/systems/[systemId]/reports/page.tsx";
   const routeWorkspacePath = "app/route-workspace.ts";
   const newFlowPagePath =
