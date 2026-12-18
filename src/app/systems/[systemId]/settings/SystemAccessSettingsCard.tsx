@@ -6,7 +6,7 @@ import {
   useRemoveSystemMemberMutation,
   useSystemMembersQuery,
   useUpsertSystemMemberMutation,
-} from "../../../queries/systemMembers";
+} from "../../../queries/access/systemMembers";
 import { SystemAccessFeedback } from "./SystemAccessFeedback";
 import { SystemAccessMemberForm } from "./SystemAccessMemberForm";
 import { SystemAccessMemberList } from "./SystemAccessMemberList";

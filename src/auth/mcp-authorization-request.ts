@@ -18,6 +18,14 @@ export function readAuthorizationRequest(): AuthorizationRequest | null {
   return { approval, redirectUri: parameters.get("redirect_uri"), clientName };
 }
 
+/** The gateway sends the browser back with this marker when the approval token is missing, tampered, expired or used. */
+export function readRequestExpired(): boolean {
+  return (
+    new URLSearchParams(globalThis.location.search).get("error") ===
+    "request_expired"
+  );
+}
+
 /** The gateway origin. The approval page sends decisions only there. */
 export function gatewayOrigin(): string | null {
   const audience = clientEnv.VITE_AGENT_MCP_AUDIENCE;

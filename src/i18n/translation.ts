@@ -26,7 +26,7 @@ import {
 import {
   WORKSPACE_REPORT_TRANSLATIONS,
   type WorkspaceReportTranslationKey,
-} from "./workspace-report.translation";
+} from "./workspace-report/workspace-report.translation";
 import {
   AGENT_TRANSLATIONS,
   type AgentTranslationKey,

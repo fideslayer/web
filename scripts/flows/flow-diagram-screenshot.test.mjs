@@ -2,7 +2,10 @@ import assert from "node:assert/strict";
 import { afterAll, beforeAll, test } from "vitest";
 import { chromium } from "playwright";
 import { readFileSync } from "node:fs";
-import { routes, outputPathFor } from "../route-screenshot-manifest.mjs";
+import {
+  routes,
+  outputPathFor,
+} from "../route-manifest/route-screenshot-manifest.mjs";
 import {
   savedDiagramFlow,
   waitForFlowDiagram,
@@ -67,7 +70,7 @@ test("Flow detail captures saved diagram separately from the existing empty stat
     "utf8",
   );
   const fixtures = readFileSync(
-    new URL("../next-navigation-fixtures.mjs", import.meta.url),
+    new URL("../next-navigation/next-navigation-fixtures.mjs", import.meta.url),
     "utf8",
   );
   assert.ok(fixtures.includes("body = savedDiagramFlow"));

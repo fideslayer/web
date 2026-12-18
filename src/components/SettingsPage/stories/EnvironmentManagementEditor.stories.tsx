@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { EnvironmentManagementEditor } from "../EnvironmentManagementEditor";
-import { EnvironmentSaveBar } from "../environmentSettingsView";
+import { EnvironmentManagementEditor } from "../environment-editor/EnvironmentManagementEditor";
+import { EnvironmentSaveBar } from "../environment-editor/environmentSettingsView";
 import "../settings-page.css";
 import "../system-settings.css";
 

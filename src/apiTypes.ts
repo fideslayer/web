@@ -1,3 +1,4 @@
+import type { RunPlan } from "./coverage/plan-types";
 import type { components as managerComponents } from "./generated/runtime-agent-manager";
 import type { components as registryComponents } from "./generated/registry";
 import type {
@@ -7,7 +8,7 @@ import type {
   RunComparison,
   RunTimelineEvent,
   TraceReviewStatus,
-} from "./evidenceTypes";
+} from "./run-types/evidenceTypes";
 type RegistryEnvironmentSettings =
   registryComponents["schemas"]["EnvironmentSettings"];
 
@@ -171,11 +172,25 @@ export type RunSuite = {
   created_at: string;
   updated_at: string;
 };
+// Agent summary spans from registry PR #514 (openapi.json). Hand-written: the generated client is stale.
+export type SummaryEvidenceRef =
+  | { kind: "step"; step_key: string }
+  | { kind: "artifact"; artifact_id: string }
+  | { kind: "video"; artifact_id: string; start_ms: number; end_ms: number }
+  | { kind: "log"; artifact_id: string; start_line: number; end_line: number };
+export type AgentSummarySpan = {
+  text: string;
+  flow_id?: string | null;
+  /** Absent or empty for plain text (registry#514 makes it optional). */
+  evidence?: SummaryEvidenceRef[];
+};
 export type RegistryRun = registryComponents["schemas"]["Run"];
 
 type NormalizedRunFields = {
   agent_result: number | null;
   agent_summary: string | null;
+  /** The summary split into evidence-backed phrases. Absent when the agent sent plain text. */
+  agent_summary_spans?: AgentSummarySpan[] | null;
   archived_at: string | null;
   blocked_bucket: string | null;
   confidence: number | null;
@@ -197,7 +212,12 @@ type NormalizedRunFields = {
  * environment key derived once at the API boundary.
  */
 export type Run = Omit<RegistryRun, keyof NormalizedRunFields | "environment"> &
-  NormalizedRunFields;
+  NormalizedRunFields & {
+    /** Set by the registry trust epic; text-only evidence is "weaker". */
+    evidence_strength?: "strong" | "standard" | "weaker" | null;
+    /** The saved plan; null until the agent saves one (PLANNING). */
+    plan?: RunPlan | null;
+  };
 
 export type ManagerContainerSnapshot =
   managerComponents["schemas"]["ContainerStateSnapshot"];
@@ -241,6 +261,10 @@ export interface Evidence {
   reviewed_by?: string | null;
   reviewed_via?: "person" | "agent" | null;
   reviewed_display_name?: string | null;
+  /** Real reviewer kind, derived from the channel; set by the registry trust epic. */
+  reviewer_kind?: "agent" | "human" | null;
+  on_behalf_of_name?: string | null;
+  self_approved?: boolean | null;
 }
 
 type RegistryEvidenceArtifactSummary =

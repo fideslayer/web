@@ -4,7 +4,7 @@ import { useTranslation } from "../../../i18n";
 import {
   useTokenAttributeProfileQuery,
   useUpdateTokenAttributeProfileMutation,
-} from "../../queries/token-attribute-profile";
+} from "../../queries/access/token-attribute-profile";
 import "../../../components/SettingsPage/settings-page.css";
 import { CapabilityProfileCard } from "./capability-profile-card";
 import { TokenAccessResourceState } from "./TokenAccessResourceState";

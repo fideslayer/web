@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { afterAll, beforeAll, test } from "vitest";
 import { chromium } from "playwright";
-import { startMockServer } from "../next-navigation-fixtures.mjs";
+import { startMockServer } from "../next-navigation/next-navigation-fixtures.mjs";
 import { fetchFixtureRoute } from "./route-fixture-fetch.mjs";
 
 let browser;

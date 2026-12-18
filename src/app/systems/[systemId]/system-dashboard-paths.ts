@@ -31,6 +31,8 @@ export function systemDashboardPaths({
       (workspaceName
         ? APP_PATHS.workspaceSystemFlows(workspaceName, systemId)
         : APP_PATHS.systemFlows(systemId)),
+    missNewPath:
+      workspacePath("misses/new") ?? APP_PATHS.systemMissNew(systemId),
     reportsPath:
       workspacePath("reports") ??
       (workspaceName

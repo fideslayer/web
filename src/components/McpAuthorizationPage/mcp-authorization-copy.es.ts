@@ -56,4 +56,9 @@ export const es: McpAuthorizationCopy = {
   invalidTitle: "Esta solicitud no se puede aprobar",
   invalidDescription:
     "La app envió una solicitud que FidesLayer no acepta, así que no se compartió nada. Vuelve a conectar desde la app.",
+  expiredStatus: "Enlace caducado",
+  expiredTitle: "Esta solicitud caducó",
+  expiredDescription:
+    "No se compartió nada. Empieza de nuevo desde la app: en Claude Code, ejecuta /mcp.",
+  expiredAction: "Abrir FidesLayer",
 };

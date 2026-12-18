@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MemoryRouter } from "react-router-dom";
 import { evidence, flows } from "../../stories/sampleData";
 import { partialEvidence } from "../../stories/partialEvidence";
-import { runningEvidence } from "../../stories/runningEvidence";
+import { runningEvidence } from "../../stories/run-evidence/runningEvidence";
 import { ArchiveRunButton } from "./ArchiveRunButton";
 import { RunDetail } from "./RunDetail";
 

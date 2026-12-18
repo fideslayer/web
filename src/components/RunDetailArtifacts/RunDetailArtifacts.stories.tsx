@@ -1,7 +1,7 @@
 // screenshot-policy: nonvisual-query-rewire
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { Evidence } from "../../api";
-import { artifactManifest } from "../../stories/artifactManifestData";
+import { artifactManifest } from "../../stories/run-evidence/artifactManifestData";
 import { artifacts } from "../../stories/sampleData";
 import { RunArtifacts } from "./RunDetailArtifacts";
 

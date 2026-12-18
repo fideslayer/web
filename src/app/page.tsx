@@ -1,3 +1,4 @@
+import { userFacingAgentEnabled } from "../agent/agentRuntime";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { ChangeCoverageBoard } from "../components/ChangeCoverageBoard";
@@ -92,7 +93,13 @@ export function HomePage() {
             <div>
               <p className="eyebrow">{t("onboarding.eyebrow")}</p>
               <h2>{t("onboarding.title")}</h2>
-              <p>{t("onboarding.description")}</p>
+              <p>
+                {t(
+                  userFacingAgentEnabled
+                    ? "onboarding.description"
+                    : "onboarding.descriptionManual",
+                )}
+              </p>
             </div>
             <Link
               className="onboarding-choice-action onboarding-choice-action-primary"

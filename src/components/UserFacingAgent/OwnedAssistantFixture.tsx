@@ -6,7 +6,7 @@ import {
 import { CopilotChat, CopilotKit } from "@copilotkit/react-core/v2";
 import { useState, type ComponentProps } from "react";
 import { WriteApprovalInterrupt } from "../../agent/WriteApprovalInterrupt";
-import { ConversationWriteGrantsView } from "../WriteApproval/ConversationWriteGrantsView";
+import { ConversationWriteGrantsView } from "../WriteApproval/conversation-grants/ConversationWriteGrantsView";
 import { AgentChatView } from "../../agent/AgentChatView";
 import { I18nProvider } from "../../i18n";
 import { UserFacingAgentShell } from "./UserFacingAgentShell";

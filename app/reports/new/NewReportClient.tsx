@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 
 const NewReportRoute = dynamic(
-  async () => import("../../../src/next/NewReportRoute"),
+  async () => import("../../../src/next/workspace-routes/NewReportRoute"),
   {
     ssr: false,
   },
