@@ -7,6 +7,9 @@ import { PhaseStrip } from "../../../../../../components/PhaseStrip/PhaseStrip";
 import { useTranslation } from "../../../../../../i18n";
 import { readEnforcementOffParams } from "../../../enforcement-off/enforcement-off-params";
 import { withSearch } from "../report/flows/report-links";
+import { useRunReportQuery } from "../report/query/run-report-query";
+import { flowCounts, verdictCounts } from "./counts/verdict-counts";
+import { VerdictFigures } from "./counts/VerdictFigures";
 import {
   findBugVideoUrl,
   liveLogLines,
@@ -40,6 +43,8 @@ export function RunVerdictPage() {
       ? "no-run"
       : resolveRunVerdictState(run, gateQuery.data ?? null);
   const tone = verdictTone(state);
+  const reportQuery = useRunReportQuery(runId, state === "no-go");
+  const counts = state === "no-go" ? verdictCounts(reportQuery.data) : null;
   const bugVideo =
     state === "no-go" ? findBugVideoUrl(evidence?.artifact_manifest) : null;
   const logLines = state === "running" ? liveLogLines(evidence) : [];
@@ -47,7 +52,13 @@ export function RunVerdictPage() {
   const search = useSearchParams()?.toString() ?? "";
   const reportPath = APP_PATHS.systemRunReport(systemId, runId);
   const { subtitle, body, action } = verdictLines(
-    { state, runId, runHref, ...readEnforcementOffParams(useSearchParams()) },
+    {
+      state,
+      runId,
+      runHref,
+      flowCounts: counts && flowCounts(counts),
+      ...readEnforcementOffParams(useSearchParams()),
+    },
     gateText,
     t,
   );
@@ -73,6 +84,9 @@ export function RunVerdictPage() {
         {state ? RUN_VERDICT_WORD[state] : ""}
       </h1>
       <p className="run-verdict-subtitle">{subtitle}</p>
+      {counts || (state === "no-go" && reportQuery.isPending) ? (
+        <VerdictFigures counts={counts} />
+      ) : null}
       {state === "go" && evidence?.reviewed_display_name ? (
         <div className="run-verdict-figure">
           <ActorName
