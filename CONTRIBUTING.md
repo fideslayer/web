@@ -25,7 +25,7 @@ pnpm build
 pnpm test
 ```
 
-There is no pre-push hook. The `checks` workflow (`.github/workflows/checks.yml`) runs lint, dead-code analysis, the affected-source formatting check, TypeScript/i18n validation, responsive linting, scoped unit tests, the production build, and the bundle budget on every pull request. Tests, browser coverage, the WCAG audit, and component and route screenshot validation run nightly on the self-hosted runner (`.github/workflows/nightly-checks.yml`); run them locally with the `pnpm` scripts when you change UI. For UI changes, inspect the generated screenshots and include the applicable visual evidence in the pull request.
+There is no pre-push hook. The `checks` workflow (`.github/workflows/checks.yml`) runs lint, dead-code analysis, the affected-source formatting check, TypeScript/i18n validation, Stylelint on changed CSS files, scoped unit tests, the production build, and the bundle budget on every pull request. Tests, browser coverage, the WCAG audit, and component and route screenshot validation run nightly on the self-hosted runner (`.github/workflows/nightly-checks.yml`); run them locally with the `pnpm` scripts when you change UI. For UI changes, inspect the generated screenshots and include the applicable visual evidence in the pull request.
 
 ## Navigation, layout, and screenshot baselines
 

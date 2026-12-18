@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Decides which pre-push steps a diff touches. The CLI prints shell
-// assignments for the hook to eval; the functions are exported for tests.
+// Decides which check steps a diff touches. The CLI prints shell
+// assignments for checks.yml to eval; the functions are exported for tests.
 import { execFileSync } from "node:child_process";
 import { readFileSync, statSync, existsSync } from "node:fs";
 import { dirname, join, posix, resolve } from "node:path";
@@ -28,7 +28,7 @@ const nextConfigPattern = /^next\.config\.mjs$/;
 // The full story capture; not lint or unit tests.
 const storybookPattern = /^\.storybook\//;
 
-// The hook and its scripts: their own tests, plus one representative route and story.
+// Repo hooks and tooling scripts: their own tests, plus one representative route and story.
 const toolingPatterns = [/^\.husky\//, /^scripts\/(?!.*\.test\.)/];
 
 // Tests that exercise the hook and the capture scripts.

@@ -133,8 +133,7 @@ test("dependencies, type and lint config, test config and submodules run the ful
 
 test("the hook and its scripts run their own tests plus one representative route and story", () => {
   for (const file of [
-    ".husky/pre-push",
-    "scripts/pre-push-budget.mjs",
+    ".husky/pre-commit",
     "scripts/pre-push/pre-push-scope.mjs",
     "scripts/route-screenshots.mjs",
     "scripts/component-screenshots.mjs",
