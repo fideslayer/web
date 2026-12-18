@@ -5,11 +5,9 @@
   min-width: 0;
   margin-inline-end: auto;
 }
-
 .app-header .navbar-actions {
   display: contents;
 }
-
 .app-header .workspace-switcher,
 .app-header .navbar-actions button,
 .app-header-copy,
@@ -26,7 +24,6 @@
   color: inherit;
   cursor: pointer;
 }
-
 /* The workspace name reads as text with a chevron, like "acme ▾". */
 .app-header .workspace-switcher {
   font-size: var(--fl-typography-font-size-body-sm);
@@ -34,12 +31,10 @@
   line-height: 1.3;
   letter-spacing: var(--fl-typography-letter-spacing-wide);
 }
-
 .app-header-copy-group {
   order: 1;
   gap: var(--fl-layout-space-3);
 }
-
 /* Anchored to .app-header, not the button: the popover hangs from the header's trailing edge. */
 .app-header-copy-preview {
   display: none;

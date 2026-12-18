@@ -1,8 +1,7 @@
 import { describe, expect, it } from "vitest";
-import type { Evidence } from "../../../../../../../api";
-import { metadataColumns } from "./run-metadata-columns";
+import { metadataColumns, type MetadataEvidence } from "./run-metadata-columns";
 
-const fullEvidence = {
+const fullEvidence: MetadataEvidence = {
   run: {
     id: "run_1",
     flow_id: "flow_1",
@@ -24,12 +23,12 @@ const fullEvidence = {
   ],
   started_display_name: "Ofek",
   reviewed_display_name: "Reviewer",
-} as unknown as Evidence;
+};
 
 // Day, month and time of day (with seconds); the zone depends on the machine.
-const DATE_TIME = expect.stringMatching(
+const DATE_TIME: unknown = expect.stringMatching(
   /^\d{2} Dec \d{2}:\d{2}:\d{2}$/,
-) as string;
+);
 
 describe("metadataColumns", () => {
   it("returns every row the API filled", () => {
@@ -81,7 +80,7 @@ describe("metadataColumns", () => {
         logs: [],
         artifact_manifest: [],
         started_display_name: null,
-      } as unknown as Evidence,
+      },
       "en",
     );
     expect(columns.run.map((row) => row.labelKey)).toEqual([
@@ -105,10 +104,10 @@ describe("metadataColumns", () => {
     expect(he[0]?.value).not.toContain("Dec");
     const odd = metadataColumns(
       {
-        run: { created_at: "soon", finished_at: null },
+        run: { ...fullEvidence.run, created_at: "soon", finished_at: null },
         logs: [],
         artifact_manifest: [],
-      } as unknown as Evidence,
+      },
       "en",
     );
     expect(odd.timingAndCost).toEqual([

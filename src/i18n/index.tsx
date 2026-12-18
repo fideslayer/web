@@ -103,12 +103,16 @@ export function useTranslation() {
   return value;
 }
 
-// Non-English catalogs load in their own chunk. English stays in the entry bundle.
+// Each locale loads its own generated module, so one chunk holds one language.
+const LOCALE_LOADERS = {
+  es: () => import("./locales/es.generated").then((m) => m.TRANSLATIONS_ES),
+  he: () => import("./locales/he.generated").then((m) => m.TRANSLATIONS_HE),
+  hi: () => import("./locales/hi.generated").then((m) => m.TRANSLATIONS_HI),
+};
+
 async function loadTranslations(locale: Locale): Promise<void> {
-  if (LOADED_TRANSLATIONS[locale]) return;
-  return import("./translation.locales").then(({ TRANSLATIONS_LOCALES }) => {
-    registerTranslations(TRANSLATIONS_LOCALES);
-  });
+  if (locale === "en" || LOADED_TRANSLATIONS[locale]) return;
+  registerTranslations({ [locale]: await LOCALE_LOADERS[locale]() });
 }
 
 function formatTranslation(template: string, variables: TranslationVariables) {

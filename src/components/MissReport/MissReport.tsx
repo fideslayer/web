@@ -4,14 +4,11 @@ import {
   type MissReport as Report,
 } from "../../coverage/miss-types";
 import {
+  MISS_KIND_KEYS,
   useMissText,
-  type MissTextKey,
 } from "../MissReportForm/miss-form.translation";
 import { MissActions, type MissActionsProps } from "./MissActions";
-import {
-  useMissReportText,
-  type MissReportTextKey,
-} from "./miss-report.translation";
+import { MISS_CAUSE_KEYS, useMissReportText } from "./miss-report.translation";
 import "./miss-actions.css";
 import "./miss-report.css";
 
@@ -48,9 +45,7 @@ export function MissReport({
         <dl className="miss-facts">
           <div>
             <dt className="miss-kicker">{t("ui.missReport.area")}</dt>
-            <dd>
-              {kindText(`ui.miss.kind.${report.area_kind}` as MissTextKey)}
-            </dd>
+            <dd>{kindText(MISS_KIND_KEYS[report.area_kind])}</dd>
           </div>
           <div>
             <dt className="miss-kicker">{t("ui.missReport.since")}</dt>
@@ -58,9 +53,7 @@ export function MissReport({
           </div>
           <div>
             <dt className="miss-kicker">{t("ui.missReport.cause")}</dt>
-            <dd>
-              {t(`ui.missReport.cause.${report.cause}` as MissReportTextKey)}
-            </dd>
+            <dd>{t(MISS_CAUSE_KEYS[report.cause])}</dd>
           </div>
         </dl>
         <table aria-label={t("ui.missReport.runsLabel")} className="miss-table">

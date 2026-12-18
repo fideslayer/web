@@ -10,6 +10,7 @@
     "dev:next": "next dev",
     "build": "tsc -b && next build",
     "build:next": "next build",
+    "i18n:generate": "tsx scripts/generate-locale-modules.mjs",
     "start:next": "next start",
     "check:chunks": "pnpm build && node scripts/bundle-size/check-next-bundle-size.mjs",
     "generate:manager-client": "openapi-typescript http://127.0.0.1:5790/api-docs/openapi.json -o src/generated/runtime-agent-manager.ts",
@@ -39,6 +40,7 @@
     "validate:i18n": "tsc -b --pretty false",
     "check:lines": "linecheck .",
     "prepare": "husky",
+    "postinstall": "node scripts/linecheck/install.mjs",
     "generate:registry-auth-client": "node scripts/registry-generators/generate-registry-auth-client.mjs"
   },
   "dependencies": {

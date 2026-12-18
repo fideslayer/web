@@ -109,6 +109,7 @@ test("client exposes English, Spanish, Hebrew, and Hindi i18n preferences withou
     "components/SettingsPage/user-settings/UserSettingsPage.tsx",
   );
   const languageToggle = read("components/LanguageToggle/LanguageToggle.tsx");
+  const localeEndonyms = read("i18n/locale-endonyms.ts");
   const languageToggleStory = read(
     "components/LanguageToggle/LanguageToggle.stories.tsx",
   );
@@ -136,11 +137,15 @@ ${languageToggleStory}`;
     /TRANSLATIONS_LOCALES = {\s*es: [\s\S]*hi: [\s\S]*he: /,
     "non-English dictionaries should live in the on-demand locale bundle",
   );
-  assert.match(
-    i18n,
-    /import\("\.\/translation\.locales"\)/,
-    "non-English dictionaries should load on demand",
-  );
+  for (const locale of ["es", "he", "hi"]) {
+    assert.match(
+      i18n,
+      new RegExp(
+        `${locale}: \\(\\) => import\\("\\./locales/${locale}\\.generated"\\)`,
+      ),
+      `${locale} dictionary should load in its own generated module`,
+    );
+  }
   assert.match(
     localStorageKeys,
     /language: "fideslayer:web:language"/,
@@ -163,22 +168,27 @@ ${languageToggleStory}`;
   );
   assert.match(
     languageToggle,
-    /value: "en"/,
+    /LOCALE_OPTIONS/,
+    "language toggle should list every locale option",
+  );
+  assert.match(
+    localeEndonyms,
+    /en: "/,
     "language toggle should let users choose English",
   );
   assert.match(
-    languageToggle,
-    /value: "es"/,
+    localeEndonyms,
+    /es: "/,
     "language toggle should let users choose Spanish",
   );
   assert.match(
-    languageToggle,
-    /value: "he"/,
+    localeEndonyms,
+    /he: "/,
     "language toggle should let users choose Hebrew",
   );
   assert.match(
-    languageToggle,
-    /value: "hi"/,
+    localeEndonyms,
+    /hi: "/,
     "language toggle should let users choose Hindi",
   );
   assert.match(
