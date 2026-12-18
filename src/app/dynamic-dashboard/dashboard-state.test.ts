@@ -1,6 +1,9 @@
 import { describe, expect, test } from "vitest";
 import { readDashboard } from "./dashboard-state";
 
+// The first timeZone lookup loads ICU zone data (about 13 ms idle, seconds under load); warm it at import, outside any test timeout.
+new Intl.DateTimeFormat("en", { timeZone: "UTC" });
+
 const clock = { id: "clock-1", type: "clock", home: "11" };
 const fourActions = {
   id: "four-actions-1",
