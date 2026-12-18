@@ -4,6 +4,7 @@ import {
   normalizeStartValidationRunsResponse,
   normalizeValidation,
 } from "./run-normalization";
+import { deleteAccount } from "../generated/auth-service-client";
 import { requestApi } from "../apiClient";
 import type {
   EvidenceResponse,
@@ -22,7 +23,7 @@ import type {
 type EnvironmentRef = registryComponents["schemas"]["EnvironmentRef"];
 
 export const runApi = {
-  deleteAccount: () => requestApi<void>("/account", { method: "DELETE" }),
+  deleteAccount,
   listRuns: async () =>
     (await requestApi<RunResponse[]>("/runs")).map(normalizeRun),
   getRun: async (runId: string) =>

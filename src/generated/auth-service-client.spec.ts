@@ -25,6 +25,32 @@ describe("Auth Service workspace client", () => {
     );
   }, 60_000); // A cold import of the generated client after resetModules; 5 s is too short under host load.
 
+  it("deletes the account through the Auth Service proxy, not the Registry API", async () => {
+    vi.stubGlobal("window", { __API_BASE_URL__: "http://web.test" });
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValue(new Response(null, { status: 204 }));
+    vi.stubGlobal("fetch", fetchMock);
+    const { deleteAccount } = await import("./auth-service-client");
+
+    await deleteAccount();
+
+    const request = fetchMock.mock.calls[0]?.[0];
+    expect(request).toBeInstanceOf(Request);
+    expect(request.method).toBe("DELETE");
+    expect(request.url).toBe("http://web.test/auth/v1/account");
+  }, 60_000);
+
+  it("rewrites the public account path to the internal Auth Service proxy", async () => {
+    const nextConfig = await readFile(
+      new URL("../../next.config.mjs", import.meta.url),
+      "utf8",
+    );
+
+    expect(nextConfig).toContain('source: "/auth/v1/account"');
+    expect(nextConfig).toContain('destination: "/api/internal/auth/account"');
+  });
+
   it("does not retry an unauthorized workspace request and notifies the auth shell", async () => {
     const source = await readFile(
       new URL(
@@ -63,7 +89,7 @@ describe("Auth Service workspace client", () => {
       "utf8",
     );
     const workspaceProxy = await readFile(
-      new URL("../server/auth-service-workspaces-proxy.ts", import.meta.url),
+      new URL("../server/auth-service-proxy.ts", import.meta.url),
       "utf8",
     );
 
