@@ -1,12 +1,12 @@
 import { expect, test } from "vitest";
-import type { ArtifactReference } from "../../../../../../../../apiTypes";
+import type { EvidenceArtifact } from "./evidence-describe";
 import { evidenceRows } from "./evidence-rows";
 
 const t = (key: string, variables?: Record<string, string | number>) =>
   [key, ...Object.values(variables ?? {})].join(" ");
-const manifest = [
+const manifest: EvidenceArtifact[] = [
   { artifact_id: "shot_1", label: "Screenshot at 0:33" },
-] as ArtifactReference[];
+];
 
 test("the step leads each value and no invented value appears", () => {
   const rows = evidenceRows(

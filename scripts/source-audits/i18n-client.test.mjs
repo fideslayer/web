@@ -109,6 +109,7 @@ test("client exposes English, Spanish, Hebrew, and Hindi i18n preferences withou
     "components/SettingsPage/user-settings/UserSettingsPage.tsx",
   );
   const languageToggle = read("components/LanguageToggle/LanguageToggle.tsx");
+  const localeEndonyms = read("i18n/locale-endonyms.ts");
   const languageToggleStory = read(
     "components/LanguageToggle/LanguageToggle.stories.tsx",
   );
@@ -163,22 +164,27 @@ ${languageToggleStory}`;
   );
   assert.match(
     languageToggle,
-    /value: "en"/,
+    /LOCALE_OPTIONS/,
+    "language toggle should list every locale option",
+  );
+  assert.match(
+    localeEndonyms,
+    /en: "/,
     "language toggle should let users choose English",
   );
   assert.match(
-    languageToggle,
-    /value: "es"/,
+    localeEndonyms,
+    /es: "/,
     "language toggle should let users choose Spanish",
   );
   assert.match(
-    languageToggle,
-    /value: "he"/,
+    localeEndonyms,
+    /he: "/,
     "language toggle should let users choose Hebrew",
   );
   assert.match(
-    languageToggle,
-    /value: "hi"/,
+    localeEndonyms,
+    /hi: "/,
     "language toggle should let users choose Hindi",
   );
   assert.match(

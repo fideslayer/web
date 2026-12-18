@@ -45,14 +45,15 @@ const COVERAGE_TRANSLATIONS: Record<string, Record<string, string>> = {
   ...COVERAGE_LOCALES,
 };
 
-type Locale = keyof typeof COVERAGE_TRANSLATIONS;
-
 export type CoverageTextKey = keyof typeof COVERAGE_EN;
 
 export function useCoverageText() {
   const { locale } = useTranslation();
-  const dictionary: Record<string, string> =
-    COVERAGE_TRANSLATIONS[locale as Locale] ?? COVERAGE_EN;
+  const translations: Record<
+    string,
+    Record<string, string>
+  > = COVERAGE_TRANSLATIONS;
+  const dictionary = translations[locale] ?? COVERAGE_EN;
   return (
     key: CoverageTextKey,
     variables: Record<string, string | number> = {},

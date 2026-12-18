@@ -39,6 +39,7 @@
     "validate:i18n": "tsc -b --pretty false",
     "check:lines": "linecheck .",
     "prepare": "husky",
+    "postinstall": "node scripts/linecheck/install.mjs",
     "generate:registry-auth-client": "node scripts/registry-generators/generate-registry-auth-client.mjs"
   },
   "dependencies": {

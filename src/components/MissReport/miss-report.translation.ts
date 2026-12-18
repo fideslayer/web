@@ -1,6 +1,7 @@
 // cspell:disable
 import { useTranslation } from "../../i18n";
 import { MISS_REPORT_LOCALES } from "./miss-report.translation.locales";
+import type { MissActionKind, MissReport } from "../../coverage/miss-types";
 
 const MISS_REPORT_EN = {
   "ui.missReport.kicker": "Miss found late",
@@ -46,6 +47,24 @@ const MISS_REPORT_TRANSLATIONS: Record<string, Record<string, string>> = {
 };
 
 export type MissReportTextKey = keyof typeof MISS_REPORT_EN;
+
+/** The label key of each action kind. */
+export const MISS_ACTION_KEYS: Record<MissActionKind, MissReportTextKey> = {
+  add_flow: "ui.missReport.action.add_flow",
+  evidence_rule: "ui.missReport.action.evidence_rule",
+  plan_rule: "ui.missReport.action.plan_rule",
+  reviewer_rule: "ui.missReport.action.reviewer_rule",
+};
+
+/** The label key of each cause. */
+export const MISS_CAUSE_KEYS: Record<MissReport["cause"], MissReportTextKey> = {
+  no_flow: "ui.missReport.cause.no_flow",
+  plan_skipped_area: "ui.missReport.cause.plan_skipped_area",
+  weak_evidence: "ui.missReport.cause.weak_evidence",
+  reviewer_passed_without_evidence:
+    "ui.missReport.cause.reviewer_passed_without_evidence",
+  check_blind: "ui.missReport.cause.check_blind",
+};
 
 export function useMissReportText() {
   const { locale } = useTranslation();
