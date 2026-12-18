@@ -1,10 +1,10 @@
-@import "./agent-surface-header.css";
-@import "./agent-surface-header-actions.css";
+@import "./agent-surface-header/agent-surface-header.css";
+@import "./agent-surface-header/agent-surface-header-actions.css";
 @import "./agent-surface-status-and-container.css";
 @import "./agent-surface-suggestions.css";
 @import "./agent-surface-chat.css";
 @import "./agent-surface-chat-input.css";
-@import "./agent-surface-chat-dark.css";
+@import "./agent-surface-chat-dark/agent-surface-chat-dark.css";
 @import "./agent-surface-composer.css";
 @import "./agent-surface-input.css";
 @import "./agent-surface-prose.css";

@@ -4,8 +4,8 @@ import dynamic from "next/dynamic";
 
 const RunVerdictPage = dynamic(
   async () =>
-    import("../../../../../../src/app/systems/[systemId]/runs/[runId]/verdict/RunVerdictPage").then(
-      (module) => module.RunVerdictPage,
+    import("../../../../../../src/app/systems/[systemId]/runs/[runId]/verdict/coverage-section/CoverageSection").then(
+      (module) => module.CoverageSection,
     ),
   {
     ssr: false,

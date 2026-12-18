@@ -22,7 +22,7 @@ test("token access is a self-service user settings route backed by the Registry 
     "utf8",
   );
   const query = readFileSync(
-    "src/app/queries/token-attribute-profile.ts",
+    "src/app/queries/access/token-attribute-profile.ts",
     "utf8",
   );
 

@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { repoRoot } from "./paths.mjs";
-import { strokeWidthTokens } from "./stroke-token-migration.mjs";
+import { strokeWidthTokens } from "./token-migrations/stroke-token-migration.mjs";
 
 export function isCssRelocationOnly(baseRef, path, changedLines) {
   if (!path.endsWith(".css") || changedLines.length === 0) return false;

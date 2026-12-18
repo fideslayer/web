@@ -1,7 +1,15 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { userEvent } from "storybook/test";
 import { AUTH_SERVICE_263 } from "../../stories/coverageData";
 import { I18nProvider } from "../../i18n";
 import { CoverageVerdict } from "./CoverageVerdict";
+
+const agentReviewer = {
+  reviewer_kind: "agent",
+  reviewed_display_name: null,
+  on_behalf_of_name: "Ofek",
+  self_approved: true,
+} as const;
 
 const meta = {
   title: "Components/CoverageVerdict",
@@ -10,6 +18,9 @@ const meta = {
   args: {
     items: AUTH_SERVICE_263,
     subtitle: "fideslayer/auth-service · PR #263 · head 995876f",
+    reviewer: agentReviewer,
+    evidence: { files: 0, notes: 4, strength: "standard" },
+    onStartMissing: () => undefined,
   },
 } satisfies Meta<typeof CoverageVerdict>;
 
@@ -36,6 +47,13 @@ export const NoGoHebrew: Story = {
 export const GoAllChecked: Story = {
   args: {
     items: AUTH_SERVICE_263.slice(0, 2),
+    reviewer: {
+      reviewer_kind: "human",
+      reviewed_display_name: "Dana K.",
+      on_behalf_of_name: null,
+      self_approved: false,
+    },
+    evidence: { files: 6, notes: 2, strength: "strong" },
   },
 };
 
@@ -44,11 +62,24 @@ export const GoDark: Story = {
   parameters: { colorScheme: "dark" },
 };
 
+// Tab once, as a keyboard user does, so the focus ring on "Start missing runs" shows.
+const focusStart = async () => {
+  await userEvent.tab();
+};
+
+export const FocusedStartButton: Story = { play: focusStart };
+
+export const FocusedStartButtonDark: Story = {
+  parameters: { colorScheme: "dark" },
+  play: focusStart,
+};
+
 export const FailedArea: Story = {
   args: {
     items: AUTH_SERVICE_263.map((item, index) =>
       index === 1 ? { ...item, status: "failed" as const } : item,
     ).slice(0, 2),
+    reviewer: null,
   },
 };
 

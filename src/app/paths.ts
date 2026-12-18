@@ -41,6 +41,8 @@ const ROUTE_PATTERNS = {
   systemEnvironments: "systems/:systemId/environments",
   systemSettings: "systems/:systemId/settings",
   systemRuns: "systems/:systemId/runs",
+  systemMissNew: "systems/:systemId/misses/new",
+  systemMiss: "systems/:systemId/misses/:missId",
   systemRunHistory: "systems/:systemId/runs/history",
   systemRun: "systems/:systemId/runs/:runId",
   systemRunVerdict: "systems/:systemId/runs/:runId/verdict",
@@ -128,6 +130,10 @@ export const APP_PATHS = {
     `/systems/${encodeURIComponent(systemId)}/settings`,
   systemRuns: (systemId: string) =>
     `/systems/${encodeURIComponent(systemId)}/runs`,
+  systemMissNew: (systemId: string) =>
+    `/systems/${encodeURIComponent(systemId)}/misses/new`,
+  systemMiss: (systemId: string, missId: string) =>
+    `/systems/${encodeURIComponent(systemId)}/misses/${encodeURIComponent(missId)}`,
   systemRunHistory: (systemId: string) =>
     `/systems/${encodeURIComponent(systemId)}/runs/history`,
   systemRun: (systemId: string, runId: string) =>

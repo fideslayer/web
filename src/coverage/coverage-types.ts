@@ -1,5 +1,5 @@
 // Registry contract for trustworthy verdicts (registry epic fa8c89ee). Shapes are snake_case JSON.
-type ChangeKind =
+export type ChangeKind =
   | "code"
   | "dependencies"
   | "look_ui"
@@ -8,7 +8,7 @@ type ChangeKind =
   | "config"
   | "docs";
 
-type EvidenceStrength = "strong" | "standard" | "weaker";
+export type EvidenceStrength = "strong" | "standard" | "weaker";
 export type CoverageStatus =
   "checked" | "not_checked" | "failed" | "not_applicable";
 
@@ -25,6 +25,14 @@ export type CoverageItem = {
   run_id: string | null;
   evidence_refs: string[];
   evidence_strength: EvidenceStrength | null;
+};
+
+/** Reviewer fields flattened on run responses. */
+export type Reviewer = {
+  reviewer_kind: "agent" | "human";
+  reviewed_display_name: string | null;
+  on_behalf_of_name: string | null;
+  self_approved: boolean;
 };
 
 export type CoverageSummary = {

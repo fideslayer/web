@@ -15,13 +15,13 @@ import { useDeleteWorkspaceReportMutation } from "../queries/workspaceReports";
 import { useReportsQuery } from "../queries/flowsAndRuns";
 import { useTranslation } from "../../i18n";
 import { APP_PATHS } from "../paths";
-import { ReportCatalogSearchControls } from "./ReportCatalogSearchControls";
+import { ReportCatalogSearchControls } from "./report-catalog-search/ReportCatalogSearchControls";
 import { ReportRegistryList } from "./ReportRegistryList";
 import {
   filterWorkspaceReports,
   reportCatalogSearchFromSearchParameters,
   serializeReportCatalogSearch,
-} from "./reportCatalogSearch";
+} from "./report-catalog-search/reportCatalogSearch";
 import { useWorkspaceReportScope } from "./workspace-report-scope";
 export function ReportsPage() {
   const { searchParameters, replaceSearchParameters } =
