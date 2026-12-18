@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "vitest";
-import { routes } from "../route-screenshot-manifest.mjs";
+import { routes } from "../route-manifest/route-screenshot-manifest.mjs";
 
 const read = (path) =>
   readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
@@ -16,7 +16,7 @@ test("dynamic dashboard is an independent Next client route, not the System page
     /ssr: false/,
   );
   assert.match(
-    read("src/next/DynamicDashboardRoute.tsx"),
+    read("src/next/entry-routes/DynamicDashboardRoute.tsx"),
     /dynamic-dashboard\/DynamicDashboardPage/,
   );
   assert.doesNotMatch(

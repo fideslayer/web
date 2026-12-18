@@ -1,4 +1,4 @@
 # Ratchet: the largest folder count in the repo today. Lower it as folders shrink, down to 7.
 rules:
   - pattern: "**/*"
-    error: 44
+    error: 33

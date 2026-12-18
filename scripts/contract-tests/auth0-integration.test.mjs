@@ -67,7 +67,10 @@ test("app shell uses in-app passwordless email login", async () => {
   assert.match(authenticatedApp, /setAccessTokenProvider/);
   assert.match(authenticatedApp, /loginWithRedirect/);
   assert.match(universalSignIn, /LazyEmailCodeEntry/);
-  assert.match(codeEntry, /import\(["']\.\/EmailCodeEntry["']\)/);
+  assert.match(
+    codeEntry,
+    /import\(["']\.\/email-code-entry\/EmailCodeEntry["']\)/,
+  );
   assert.match(emailCode, /connection:\s*["']email["']/);
   assert.match(emailCode, /redirect_uri:\s*auth0RedirectUri/);
   assert.doesNotMatch(authenticatedApp, /auth0-js/);
@@ -136,10 +139,10 @@ test("explicit dev preview mode can render the product without Auth0 config", as
 test("the assistant token requests both read and write scopes", async () => {
   const authenticatedRoute = await source("src/auth/AuthenticatedRoute.tsx");
   const assistantAccessToken = await source(
-    "src/auth/use-assistant-access-token.ts",
+    "src/auth/assistant-auth/use-assistant-access-token.ts",
   );
   const assistantAuthorization = await source(
-    "src/auth/use-assistant-authorization.ts",
+    "src/auth/assistant-auth/use-assistant-authorization.ts",
   );
   const config = await source("src/auth/authConfig.ts");
 

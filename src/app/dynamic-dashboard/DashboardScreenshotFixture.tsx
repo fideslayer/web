@@ -1,5 +1,6 @@
 import { useSearchParams } from "next/navigation";
 import { UserFacingAgent } from "../../components/UserFacingAgent/UserFacingAgent";
+import { userFacingAgentEnabled } from "../../agent/agentRuntime";
 import { DynamicDashboardGrid } from "./DynamicDashboardGrid";
 
 // Deterministic route evidence only. The caller gates this entire component on
@@ -21,7 +22,7 @@ export function DashboardScreenshotFixture() {
           : []
       }
     >
-      <UserFacingAgent />
+      {userFacingAgentEnabled ? <UserFacingAgent /> : null}
     </DynamicDashboardGrid>
   );
 }

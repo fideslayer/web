@@ -1,7 +1,8 @@
 import { useRef, useState } from "react";
 import "./video-player.css";
 
-function formatTime(seconds: number) {
+/** Formats seconds as a clock, for example 0:33. */
+export function formatTime(seconds: number) {
   const whole = Math.floor(seconds);
   return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`;
 }

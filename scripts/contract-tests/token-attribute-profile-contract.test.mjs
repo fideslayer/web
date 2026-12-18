@@ -6,7 +6,7 @@ test("token access is a self-service user settings route backed by the Registry 
   const api = readFileSync("src/api-modules/systems.ts", "utf8");
   const paths = readFileSync("src/app/paths.ts", "utf8");
   const userSettings = readFileSync(
-    "src/components/SettingsPage/UserSettingsPage.tsx",
+    "src/components/SettingsPage/user-settings/UserSettingsPage.tsx",
     "utf8",
   );
   const page = readFileSync(
@@ -22,7 +22,7 @@ test("token access is a self-service user settings route backed by the Registry 
     "utf8",
   );
   const query = readFileSync(
-    "src/app/queries/token-attribute-profile.ts",
+    "src/app/queries/access/token-attribute-profile.ts",
     "utf8",
   );
 

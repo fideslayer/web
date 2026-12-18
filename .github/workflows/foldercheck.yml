@@ -9,11 +9,15 @@ permissions:
 
 jobs:
   foldercheck:
-    runs-on: [self-hosted, nixos]
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - run: cargo install foldercheck --version 0.1.1 --locked
+      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: ~/.cargo/bin
+          key: foldercheck-0.1.1-${{ runner.os }}
+      - run: command -v foldercheck >/dev/null || cargo install foldercheck --version 0.1.1 --locked
       - run: foldercheck .

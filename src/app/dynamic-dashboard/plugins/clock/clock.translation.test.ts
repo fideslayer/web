@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { HOME_TRANSLATIONS } from "../../../../i18n/additional/home.translation";
+import { HOME_TRANSLATIONS } from "../../../../i18n/additional/page-copy/home.translation";
 import { TRANSLATIONS } from "../../../../i18n/translation";
 import { TRANSLATIONS_LOCALES } from "../../../../i18n/translation.locales";
 import { CLOCK_TRANSLATIONS } from "./clock.translation";

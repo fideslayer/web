@@ -4,7 +4,6 @@ import type { Locale } from "../i18n";
 // loads only with the lazy sign-in view. "{email}" is filled by fillEmail.
 export type EmailSignInCopy = {
   section: string;
-  detail: string;
   sendingDetail: string;
   code: string;
   send: string;
@@ -27,7 +26,6 @@ export type EmailSignInCopy = {
 export const EMAIL_SIGN_IN_COPY: Record<Locale, EmailSignInCopy> = {
   en: {
     section: "Sign in",
-    detail: "We email you a link or a code. No password.",
     sendingDetail: "We send a sign-in link to your email. No password.",
     code: "Email me a code",
     send: "Email me a link",
@@ -49,7 +47,6 @@ export const EMAIL_SIGN_IN_COPY: Record<Locale, EmailSignInCopy> = {
   },
   es: {
     section: "Iniciar sesión",
-    detail: "Te enviamos un enlace o un código por correo. Sin contraseña.",
     sendingDetail:
       "Enviamos un enlace de inicio de sesión a tu correo. Sin contraseña.",
     code: "Enviarme un código",
@@ -73,7 +70,6 @@ export const EMAIL_SIGN_IN_COPY: Record<Locale, EmailSignInCopy> = {
   },
   he: {
     section: "כניסה",
-    detail: "אנחנו שולחים לך קישור או קוד באימייל. ללא סיסמה.",
     sendingDetail: "אנחנו שולחים קישור כניסה לאימייל שלך. ללא סיסמה.",
     code: "שליחת קוד באימייל",
     send: "שליחת קישור באימייל",
@@ -95,7 +91,6 @@ export const EMAIL_SIGN_IN_COPY: Record<Locale, EmailSignInCopy> = {
   },
   hi: {
     section: "साइन इन",
-    detail: "हम आपको ईमेल से एक लिंक या कोड भेजते हैं। कोई पासवर्ड नहीं।",
     sendingDetail:
       "हम आपके ईमेल पर साइन-इन लिंक भेज रहे हैं। कोई पासवर्ड नहीं।",
     code: "मुझे कोड ईमेल करें",
