@@ -1,10 +1,34 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { setAccessTokenProvider } from "../apiClient";
 import { workflowApi } from "./apiWorkflows";
+import {
+  getRegistryAccess,
+  setActiveRegistryWorkspace,
+} from "../registry/registry-access";
+
+// Warm the scoped-token cache so each test counts only its registry calls.
+beforeEach(async () => {
+  setAccessTokenProvider(async () => "user-token");
+  setActiveRegistryWorkspace("ws-test");
+  vi.stubGlobal(
+    "fetch",
+    vi.fn<typeof fetch>().mockResolvedValue(
+      Response.json({
+        access_token: "scoped-token",
+        audience: "http://registry.test",
+        expires_in: 600,
+        workspace_id: "ws-test",
+      }),
+    ),
+  );
+  await getRegistryAccess();
+  vi.unstubAllGlobals();
+});
 
 describe("workflow version API", () => {
   afterEach(() => {
     setAccessTokenProvider(null);
+    setActiveRegistryWorkspace(null);
     vi.unstubAllGlobals();
   });
 
@@ -44,17 +68,17 @@ describe("workflow version API", () => {
 
     expect(fetchMock).toHaveBeenNthCalledWith(
       1,
-      "/api/v1/flows/flow%20%2F%20one/versions",
+      "http://registry.test/api/v1/flows/flow%20%2F%20one/versions",
       expect.objectContaining({ method: "POST" }),
     );
     expect(fetchMock).toHaveBeenNthCalledWith(
       2,
-      "/api/v1/reports/report%20%2F%20one/versions",
+      "http://registry.test/api/v1/reports/report%20%2F%20one/versions",
       expect.objectContaining({ method: "POST" }),
     );
     expect(fetchMock).toHaveBeenNthCalledWith(
       3,
-      "/api/v1/reports/report%20%2F%20one/versions",
+      "http://registry.test/api/v1/reports/report%20%2F%20one/versions",
       expect.not.objectContaining({ method: "POST" }),
     );
   });

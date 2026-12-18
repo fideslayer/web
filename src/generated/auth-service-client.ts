@@ -33,8 +33,14 @@ const authServiceBaseUrl =
 
 let accessTokenProvider: AccessTokenProvider | null = null;
 
+// Absolute origin: openapi-fetch cannot build relative requests outside the browser.
+const authServiceOrigin =
+  authServiceBaseUrl ||
+  (typeof window === "undefined" ? "http://localhost" : window.location.origin);
 const authServiceClient = createClient<paths>({
-  baseUrl: `${authServiceBaseUrl}/auth`,
+  baseUrl: `${authServiceOrigin}/auth`,
+  // Resolve fetch per call, so a replaced global fetch (tests, polyfills) is honored.
+  fetch: (request) => globalThis.fetch(request),
 });
 
 authServiceClient.use({
@@ -82,6 +88,29 @@ export async function updateWorkspace(workspaceId: string, name: string) {
   );
   if (error || !data) {
     throw new Error("Unable to update the workspace name.");
+  }
+  return data;
+}
+
+// The user token is sent explicitly: this call mints the scoped token, so it never uses one.
+export async function issueRegistryToken(
+  workspaceId: string,
+  userToken: string,
+) {
+  const { data, error, response } = await authServiceClient.POST(
+    "/v1/workspaces/{workspace_id}/registry-token",
+    {
+      headers: { Authorization: `Bearer ${userToken}` },
+      params: { path: { workspace_id: workspaceId } },
+    },
+  );
+  if (response.status === 403) {
+    throw new Error("You are not a member of this workspace.");
+  }
+  if (error || !data) {
+    throw new Error(
+      `Unable to get registry access: HTTP ${String(response.status)}`,
+    );
   }
   return data;
 }

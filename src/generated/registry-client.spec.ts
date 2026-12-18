@@ -6,45 +6,71 @@ afterEach(() => {
 });
 
 describe("registry client", () => {
-  it("sends each request to the active workspace registry origin", async () => {
-    const fetchMock = vi.fn().mockResolvedValue(
-      new Response("[]", {
+  it("sends each request to the active workspace registry with its scoped token", async () => {
+    const fetchMock = vi.fn(async (input: Request | string) => {
+      const url = typeof input === "string" ? input : input.url;
+      if (url.includes("/registry-token")) {
+        return Response.json({
+          access_token: "scoped-token",
+          audience: "https://registry.customer.example",
+          expires_in: 600,
+          workspace_id: "ws-1",
+        });
+      }
+      return new Response("[]", {
         headers: { "content-type": "application/json" },
         status: 200,
-      }),
-    );
+      });
+    });
     vi.stubGlobal("fetch", fetchMock);
     vi.stubGlobal("location", { origin: "http://web.test" });
-    const { registryClient } = await import("./registry-client");
-    const { setRegistryBaseUrl } = await import("../registry/base-url");
+    const { registryClient, setRegistryAccessTokenProvider } =
+      await import("./registry-client");
+    const { setActiveRegistryWorkspace } =
+      await import("../registry/registry-access");
 
-    setRegistryBaseUrl("https://registry.customer.example");
+    setRegistryAccessTokenProvider(async () => "user-token");
+    setActiveRegistryWorkspace("ws-1");
     await registryClient.GET("/api/v1/systems");
 
-    const request = fetchMock.mock.calls[0]?.[0];
+    const request = fetchMock.mock.calls[1]?.[0];
+    if (!(request instanceof Request)) throw new Error("expected a Request");
     expect(request.url).toBe(
       "https://registry.customer.example/api/v1/systems",
     );
+    expect(request.headers.get("authorization")).toBe("Bearer scoped-token");
   }, 60_000); // A cold import of the generated client after resetModules; 5 s is too short under host load.
-
-  it("builds a valid write request with a JSON body for a workspace registry", async () => {
-    const fetchMock = vi.fn().mockResolvedValue(
-      new Response("{}", {
+  it("builds a valid write request with a JSON body for the workspace registry", async () => {
+    const fetchMock = vi.fn(async (input: Request | string) => {
+      const url = typeof input === "string" ? input : input.url;
+      if (url.includes("/registry-token")) {
+        return Response.json({
+          access_token: "scoped-token",
+          audience: "https://registry.customer.example",
+          expires_in: 600,
+          workspace_id: "ws-1",
+        });
+      }
+      return new Response("{}", {
         headers: { "content-type": "application/json" },
         status: 200,
-      }),
-    );
+      });
+    });
     vi.stubGlobal("fetch", fetchMock);
     vi.stubGlobal("location", { origin: "http://web.test" });
-    const { registryClient } = await import("./registry-client");
-    const { setRegistryBaseUrl } = await import("../registry/base-url");
+    const { registryClient, setRegistryAccessTokenProvider } =
+      await import("./registry-client");
+    const { setActiveRegistryWorkspace } =
+      await import("../registry/registry-access");
 
-    setRegistryBaseUrl("https://registry.customer.example");
+    setRegistryAccessTokenProvider(async () => "user-token");
+    setActiveRegistryWorkspace("ws-1");
     await registryClient.POST("/api/v1/systems", {
       body: { name: "Lab", workspace_id: "workspace-1" },
     });
 
-    const request = fetchMock.mock.calls[0]?.[0];
+    const request = fetchMock.mock.calls[1]?.[0];
+    if (!(request instanceof Request)) throw new Error("expected a Request");
     expect(request.method).toBe("POST");
     expect(request.url).toBe(
       "https://registry.customer.example/api/v1/systems",
@@ -52,47 +78,5 @@ describe("registry client", () => {
     expect(await request.text()).toBe(
       JSON.stringify({ name: "Lab", workspace_id: "workspace-1" }),
     );
-  }, 60_000);
-
-  it("sends the Auth0 token to the hosted registry origin", async () => {
-    const fetchMock = vi.fn().mockResolvedValue(
-      new Response("[]", {
-        headers: { "content-type": "application/json" },
-        status: 200,
-      }),
-    );
-    vi.stubGlobal("fetch", fetchMock);
-    vi.stubGlobal("location", { origin: "http://web.test" });
-    const { registryClient, setRegistryAccessTokenProvider } =
-      await import("./registry-client");
-    const { setRegistryBaseUrl } = await import("../registry/base-url");
-
-    setRegistryBaseUrl("http://web.test");
-    setRegistryAccessTokenProvider(async () => "auth0-token");
-    await registryClient.GET("/api/v1/systems");
-
-    const request = fetchMock.mock.calls[0]?.[0];
-    expect(request.headers.get("Authorization")).toBe("Bearer auth0-token");
-  }, 60_000);
-
-  it("never sends the Auth0 token to another registry origin", async () => {
-    const fetchMock = vi.fn().mockResolvedValue(
-      new Response("[]", {
-        headers: { "content-type": "application/json" },
-        status: 200,
-      }),
-    );
-    vi.stubGlobal("fetch", fetchMock);
-    vi.stubGlobal("location", { origin: "http://web.test" });
-    const { registryClient, setRegistryAccessTokenProvider } =
-      await import("./registry-client");
-    const { setRegistryBaseUrl } = await import("../registry/base-url");
-
-    setRegistryBaseUrl("https://registry.customer.example");
-    setRegistryAccessTokenProvider(async () => "auth0-token");
-    await registryClient.GET("/api/v1/systems");
-
-    const request = fetchMock.mock.calls[0]?.[0];
-    expect(request.headers.get("Authorization")).toBeNull();
   }, 60_000);
 });
