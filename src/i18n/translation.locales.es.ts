@@ -4,7 +4,7 @@ import { ADDITIONAL_TRANSLATIONS_LOCALES } from "./additional.translation.locale
 import { WORKFLOW_TRANSLATIONS_LOCALES } from "./workflow.translation.locales";
 import { SETUP_DESCRIPTION_TRANSLATIONS_LOCALES } from "./setup-description.translation.locales";
 import { ONBOARDING_TRANSLATIONS_LOCALES } from "./onboarding.translation.locales";
-import { WORKSPACE_REPORT_TRANSLATIONS_LOCALES } from "./workspace-report.translation.locales";
+import { WORKSPACE_REPORT_TRANSLATIONS_LOCALES } from "./workspace-report/workspace-report.translation.locales";
 import { AGENT_TRANSLATIONS_LOCALES } from "./agent.translation.locales";
 
 export const TRANSLATIONS_LOCALES_ES = {

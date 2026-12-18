@@ -1,0 +1,28 @@
+/* Summary phrase that opens its evidence. Red only when the phrase belongs to a failed flow. */
+.evidence-phrase {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: var(--fl-stroke-width-default);
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.evidence-phrase-failed {
+  color: var(--fl-color-nogo);
+}
+
+.evidence-phrase:focus-visible {
+  outline: var(--fl-stroke-width-focus) solid var(--fl-color-focus-ring);
+  outline-offset: 0.2rem;
+}
+
+.evidence-tooltip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fl-layout-space-2);
+}

@@ -7,7 +7,7 @@ const source = (path) =>
   readFileSync(resolve(import.meta.dirname, "..", "..", "src", path), "utf8");
 
 test("account deletion uses a TanStack Query mutation before ending the Auth0 session", () => {
-  const mutation = source("app/queries/account.ts");
+  const mutation = source("app/queries/access/account.ts");
   const authenticatedApp = source("auth/AuthenticatedRoute.tsx");
 
   assert.match(mutation, /useMutation\(/);

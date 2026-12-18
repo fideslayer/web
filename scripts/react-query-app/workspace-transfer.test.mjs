@@ -8,7 +8,7 @@ const source = (path) => readFileSync(resolve(root, "src", path), "utf8");
 
 test("workspace transfer delegates export, planning, and decisions to the Registry API", () => {
   const transfer = source("app/workspaceTransfer.ts");
-  const api = source("apiWorkspace.ts");
+  const api = source("api-modules/apiWorkspace.ts");
 
   assert.match(
     api,
@@ -31,9 +31,11 @@ test("workspace transfer delegates export, planning, and decisions to the Regist
 test("workspace settings plans Handbook imports through Registry before explicit resolution", () => {
   const settings = source("components/SettingsPage/SettingsPage.tsx");
   const section = source(
-    "components/SettingsPage/WorkspaceTransferSection.tsx",
+    "components/SettingsPage/workspace-transfer/WorkspaceTransferSection.tsx",
   );
-  const modal = source("components/SettingsPage/WorkspaceImportModal.tsx");
+  const modal = source(
+    "components/SettingsPage/workspace-transfer/WorkspaceImportModal.tsx",
+  );
 
   assert.match(settings, /<WorkspaceTransferSection/);
   assert.match(
