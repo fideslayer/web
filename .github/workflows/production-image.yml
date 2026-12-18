@@ -119,11 +119,12 @@ jobs:
         with:
           context: .
           push: true
+          # Unverified: the first push creates the GHCR package, which needs
+          # the org to allow members to create packages. Comments stay outside the
+          # block below: its lines are all literal tags.
           tags: |
             ${{ env.REGISTRY }}/${{ env.IMAGE }}:main
             ${{ env.REGISTRY }}/${{ env.IMAGE }}:${{ github.sha }}
-            # Unverified: the first push creates the GHCR package, which needs
-            # the org to allow members to create packages.
             ${{ env.GHCR_REGISTRY }}/${{ env.IMAGE }}:main
             ${{ env.GHCR_REGISTRY }}/${{ env.IMAGE }}:${{ github.sha }}
           # Next.js resolves proxy targets at build time; public browser
