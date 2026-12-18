@@ -36,6 +36,9 @@ const publicEnvSchema = z.object({
   VITE_SCREENSHOT_MODE: z.enum(["true", "false"]).optional(),
 });
 
+/** Names of the public client settings; the runtime config endpoint serves exactly these. */
+export const clientEnvNames = publicEnvSchema.keyof().options;
+
 const requiredText = z.string().trim().min(1);
 
 // The mode key lets one discriminated union pick the required provider settings.
