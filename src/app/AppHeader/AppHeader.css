@@ -38,11 +38,9 @@
   letter-spacing: 0.0488rem;
   text-transform: uppercase;
 }
-
 .enforcement-off-muted {
   color: var(--enforcement-off-muted);
 }
-
 .enforcement-off-rule-heavy {
   height: 0.25rem;
   background: var(--enforcement-off-ink);
