@@ -35,7 +35,6 @@
   order: 1;
   gap: var(--fl-layout-space-3);
 }
-
 /* Anchored to .app-header, not the button: the popover hangs from the header's trailing edge. */
 .app-header-copy-preview {
   display: none;
