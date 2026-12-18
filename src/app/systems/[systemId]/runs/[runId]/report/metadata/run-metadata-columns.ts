@@ -1,4 +1,8 @@
-import type { Evidence } from "../../../../../../../api";
+import type {
+  ArtifactReference,
+  Evidence,
+  Run,
+} from "../../../../../../../apiTypes";
 import { deriveRunTiming } from "../../../../../../../components/ReportSurface/runTiming";
 import type { Locale } from "../../../../../../../i18n";
 
@@ -33,6 +37,28 @@ export interface RunMetadataColumns {
   evidenceAndReview: RunMetadataRow[];
 }
 
+/** The part of the run evidence these columns read. */
+export interface MetadataEvidence {
+  run: Pick<
+    Run,
+    | "id"
+    | "status"
+    | "flow_id"
+    | "environment"
+    | "execution_target"
+    | "trigger"
+    | "created_at"
+    | "finished_at"
+    | "agent_result"
+    | "review_decision"
+    | "reviewed_at"
+  >;
+  logs: Evidence["logs"];
+  artifact_manifest: Pick<ArtifactReference, "kind" | "content_type">[];
+  started_display_name?: Evidence["started_display_name"];
+  reviewed_display_name?: Evidence["reviewed_display_name"];
+}
+
 type RawValue = string | number | null | undefined;
 
 // Rows exist only for values the API returned. Proposed rows are not listed here.
@@ -53,7 +79,7 @@ function formatTime(value: string | null | undefined, locale: Locale) {
 }
 
 export function metadataColumns(
-  evidence: Evidence | undefined,
+  evidence: MetadataEvidence | undefined,
   locale: Locale,
 ): RunMetadataColumns {
   const run = evidence?.run;

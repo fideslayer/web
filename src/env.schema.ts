@@ -58,8 +58,8 @@ type ClientEnv = z.infer<typeof publicEnvSchema>;
 
 /** Build args often arrive as "" when unset, so blank values count as unset. */
 function withoutBlankValues(
-  raw: Record<string, string | undefined>,
-): Record<string, string | undefined> {
+  raw: Record<string, unknown>,
+): Record<string, unknown> {
   return Object.fromEntries(
     Object.entries(raw).map(([key, value]) => [
       key,
@@ -68,12 +68,10 @@ function withoutBlankValues(
   );
 }
 
-export function parseClientEnv(raw: Record<string, string | undefined>) {
+export function parseClientEnv(raw: Record<string, unknown>) {
   return clientEnvSchema.safeParse(withoutBlankValues(raw));
 }
 
-export function normalizeClientEnv(
-  raw: Record<string, string | undefined>,
-): ClientEnv {
+export function normalizeClientEnv(raw: Record<string, unknown>): ClientEnv {
   return publicEnvSchema.parse(withoutBlankValues(raw));
 }

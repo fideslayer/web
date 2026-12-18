@@ -21,6 +21,9 @@ describe("systemDashboardPaths", () => {
     expect(paths.runPath("run?1")).toBe(
       "/workspaces/workspace%2Fnorth/systems/payments%2Fapi/runs/run%3F1",
     );
+    expect(paths.missNewPath).toBe(
+      "/workspaces/workspace%2Fnorth/systems/payments%2Fapi/misses/new",
+    );
     expect(paths.settingsPath).toBe(
       "/workspaces/workspace%2Fnorth/systems/payments%2Fapi/settings",
     );

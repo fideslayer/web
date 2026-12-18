@@ -1,0 +1,77 @@
+/* Plan of a run (Figma PLANNING, run states B0). Swiss: thin rules, one signal color. */
+.plan-view {
+  background: var(--fl-color-paper);
+  box-sizing: border-box;
+  color: var(--fl-color-ink);
+  padding: var(--fl-layout-space-8) var(--fl-layout-space-16);
+}
+.plan-kicker {
+  color: var(--fl-color-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  margin: 0;
+  text-transform: uppercase;
+}
+.plan-title {
+  border-bottom: 0.25rem solid currentColor;
+  font-size: 2.5rem;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin: var(--fl-layout-space-2) 0 var(--fl-layout-space-6);
+  padding-bottom: var(--fl-layout-space-6);
+}
+.plan-table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.plan-table th {
+  color: var(--fl-color-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  padding: 0 var(--fl-layout-space-3) var(--fl-layout-space-2) 0;
+  text-align: start;
+  text-transform: uppercase;
+}
+.plan-table td {
+  border-top: var(--fl-stroke-width-default) solid currentColor;
+  line-height: 1.4;
+  padding: var(--fl-layout-space-3) var(--fl-layout-space-3)
+    var(--fl-layout-space-3) 0;
+  vertical-align: top;
+}
+.plan-table small {
+  color: var(--fl-color-muted);
+  display: block;
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+.plan-decision {
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.plan-decision-uncovered {
+  color: var(--fl-color-nogo);
+}
+.plan-empty {
+  font-size: 1.125rem;
+  margin: 0;
+}
+/* Dashed: the human review step is a future step, not shipped. */
+.plan-future {
+  border: var(--fl-stroke-width-default) dashed var(--fl-color-rule);
+  color: var(--fl-color-muted);
+  font-size: 0.875rem;
+  margin: var(--fl-layout-space-6) 0 0;
+  padding: var(--fl-layout-space-3);
+}
+@media (max-width: 45rem) {
+  .plan-view {
+    padding: var(--fl-layout-space-4) var(--fl-layout-space-6);
+  }
+  .plan-title {
+    font-size: 1.75rem;
+  }
+}

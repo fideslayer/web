@@ -1,6 +1,7 @@
 import { Button, Group, Stack, Text } from "@mantine/core";
-import type { Locale } from "../../i18n";
 import { useTranslation } from "../../i18n";
+import { LOCALE_OPTIONS } from "../../i18n/locale-endonyms";
+import type { Locale } from "../../i18n";
 import "./language-toggle.css";
 
 export function LanguageToggle({
@@ -11,12 +12,6 @@ export function LanguageToggle({
   onLocaleChange: (locale: Locale) => void;
 }) {
   const { t } = useTranslation();
-  const options: Array<{ label: string; value: Locale }> = [
-    { label: t("app.settings.language.english"), value: "en" },
-    { label: t("app.settings.language.spanish"), value: "es" },
-    { label: t("app.settings.language.hebrew"), value: "he" },
-    { label: t("app.settings.language.hindi"), value: "hi" },
-  ];
 
   return (
     <Stack
@@ -34,18 +29,20 @@ export function LanguageToggle({
         wrap="wrap"
         aria-label={t("app.settings.language.groupAria")}
       >
-        {options.map((option) => {
-          const selected = locale === option.value;
+        {LOCALE_OPTIONS.map(([code, name]) => {
+          const selected = locale === code;
           return (
             <Button
               aria-pressed={selected}
               className="language-option"
-              key={option.value}
+              dir={code === "he" ? "rtl" : "ltr"}
+              key={code}
+              lang={code}
               type="button"
               variant={selected ? "filled" : "default"}
-              onClick={() => onLocaleChange(option.value)}
+              onClick={() => onLocaleChange(code)}
             >
-              {option.label}
+              {name}
             </Button>
           );
         })}

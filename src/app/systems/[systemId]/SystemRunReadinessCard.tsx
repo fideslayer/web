@@ -4,7 +4,7 @@ import { useTranslation } from "../../../i18n";
 import { runStatusLabel } from "../../../run-types/runStatus";
 import { useFlowsQuery, useRunsQuery } from "../../queries/flowsAndRuns";
 import { latestSystemRun } from "./latest/systemLatestRun";
-import { systemRunStatusSummary } from "./systemRunStatusSummary";
+import { systemRunStatusSummary } from "./run-readiness/systemRunStatusSummary";
 
 type SystemRunReadinessCardProps = {
   runHistoryPath: string;

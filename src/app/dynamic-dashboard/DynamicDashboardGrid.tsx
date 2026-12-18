@@ -14,7 +14,7 @@ import { createFourActionsPlugin } from "./plugins/four-actions/create-four-acti
 import { createWorkspaceSystemsPlugin } from "./plugins/workspace-systems/create-workspace-systems-plugin";
 import { useDashboardViewport } from "./use-dashboard-viewport";
 import type { DashboardBlock } from "./dashboard-state";
-import { DashboardAgentScrollGuard } from "./dashboard-agent-scroll-guard";
+import { DashboardAgentScrollGuard } from "./scroll/dashboard-agent-scroll-guard";
 
 export function DynamicDashboardGrid({
   children,

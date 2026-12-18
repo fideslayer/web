@@ -4,6 +4,7 @@ import { Alert, Button, Group, Loader, Stack, Text } from "@mantine/core";
 // .use-in-run-link is defined here; the checklist below is the only
 // consumer on this page tree that isn't already under settings-page.css.
 import "../../../components/SettingsPage/settings-page.part-3.css";
+import { useMissText } from "../../../components/MissReportForm/miss-form.translation";
 import { useTranslation } from "../../../i18n";
 import { useSystemQuery } from "../../queries/workspaceData";
 import { SystemAccessReadinessCard } from "./SystemAccessReadinessCard";
@@ -22,6 +23,7 @@ export function SystemPage() {
     workspaceName,
   } = useParams<Record<string, string>>() ?? {};
   const { t } = useTranslation();
+  const missText = useMissText();
   const decodedSystemId = decodeURIComponent(systemId);
   const systemQuery = useSystemQuery(decodedSystemId);
   // screenshot-policy: nonvisual-navigation-rewire (preserve UUID workspace scope)
@@ -33,6 +35,7 @@ export function SystemPage() {
     runHistoryPath,
     runPath,
     runsPath,
+    missNewPath,
     settingsPath,
   } = systemDashboardPaths({
     systemId: decodedSystemId,
@@ -82,6 +85,15 @@ export function SystemPage() {
               href={settingsPath}
             >
               {t("ui.system.edit")}
+            </Link>
+          </div>
+          <div className="settings-card settings-link-card">
+            <div>
+              <h3>{missText("ui.miss.formTitle")}</h3>
+              <p className="muted">{missText("ui.miss.formIntro")}</p>
+            </div>
+            <Link className="use-in-run-link" href={missNewPath}>
+              {missText("ui.miss.submit")}
             </Link>
           </div>
           <SystemNextStepCard

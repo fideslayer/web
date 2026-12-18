@@ -12,7 +12,7 @@ test("environments are managed as a shared list or under their System", () => {
     "app/systems/[systemId]/system-dashboard-paths.ts",
   );
   const routeScreenshots = readFileSync(
-    join(root, "scripts/route-screenshot-manifest.mjs"),
+    join(root, "scripts/route-manifest/route-screenshot-manifest.mjs"),
     "utf8",
   );
   assert.match(
@@ -66,9 +66,11 @@ test("environment management uses Mantine primitives rather than hand-rolled con
     read(
       "components/SettingsPage/environment-panels/EnvironmentCreateModal.tsx",
     ),
-    read("components/SettingsPage/EnvironmentRow.tsx"),
-    read("components/SettingsPage/environmentSettingsView.tsx"),
-    read("components/SettingsPage/SystemCard.tsx"),
+    read("components/SettingsPage/environment-list/EnvironmentRow.tsx"),
+    read(
+      "components/SettingsPage/environment-editor/environmentSettingsView.tsx",
+    ),
+    read("components/SettingsPage/environment-list/SystemCard.tsx"),
   ].join("\n");
   assert.match(
     surface,
@@ -92,10 +94,10 @@ test("environment management page explains impact and keeps save actions clear",
     "components/SettingsPage/EnvironmentSettings.tsx",
   );
   const environmentSettingsView = read(
-    "components/SettingsPage/environmentSettingsView.tsx",
+    "components/SettingsPage/environment-editor/environmentSettingsView.tsx",
   );
   const environmentEditor = read(
-    "components/SettingsPage/environmentSettingsEditor.tsx",
+    "components/SettingsPage/environment-editor/environmentSettingsEditor.tsx",
   );
   const environmentRunImpact = read(
     "components/SettingsPage/environment-panels/environmentRunImpact.tsx",
@@ -103,7 +105,9 @@ test("environment management page explains impact and keeps save actions clear",
   const environmentSummary = read(
     "components/SettingsPage/environment-panels/environmentSettingsSummary.tsx",
   );
-  const systemCard = read("components/SettingsPage/SystemCard.tsx");
+  const systemCard = read(
+    "components/SettingsPage/environment-list/SystemCard.tsx",
+  );
   const environmentSurface = `${environmentSettings}\n${environmentSettingsView}\n${environmentEditor}\n${environmentRunImpact}\n${environmentSummary}\n${systemCard}`;
   assert.match(
     environmentSurface,
@@ -192,9 +196,11 @@ test("add environment uses a modal instead of inserting a blank row inline", () 
     "components/SettingsPage/environment-panels/EnvironmentCreateModal.tsx",
   );
   const environmentSettingsView = read(
-    "components/SettingsPage/environmentSettingsView.tsx",
+    "components/SettingsPage/environment-editor/environmentSettingsView.tsx",
   );
-  const systemCard = read("components/SettingsPage/SystemCard.tsx");
+  const systemCard = read(
+    "components/SettingsPage/environment-list/SystemCard.tsx",
+  );
   const environmentSurface = `${environmentSettings}\n${environmentCreateModal}\n${environmentSettingsView}\n${systemCard}`;
   assert.match(
     environmentSurface,
@@ -220,7 +226,9 @@ test("add environment uses a modal instead of inserting a blank row inline", () 
 test("system environments persist reusable target prompts without execution placement", () => {
   const apiTypes = read("apiTypes.ts");
   const runEnvironment = read("components/RunSetupPage/runEnvironment.ts");
-  const environmentRow = read("components/SettingsPage/EnvironmentRow.tsx");
+  const environmentRow = read(
+    "components/SettingsPage/environment-list/EnvironmentRow.tsx",
+  );
   const createModal = read(
     "components/SettingsPage/environment-panels/EnvironmentCreateModal.tsx",
   );
@@ -254,7 +262,7 @@ test("environment management does not let users choose runtime infrastructure", 
     "components/SettingsPage/environment-panels/EnvironmentCreateModal.tsx",
   );
   const environmentSettingsView = read(
-    "components/SettingsPage/environmentSettingsView.tsx",
+    "components/SettingsPage/environment-editor/environmentSettingsView.tsx",
   );
   const integratedSetup = read(
     "components/RunSetupPage/IntegratedEnvironmentSetup.tsx",

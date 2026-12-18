@@ -53,6 +53,11 @@ export const en = {
   invalidTitle: "This request cannot be approved",
   invalidDescription:
     "The app sent a request FidesLayer does not accept, so nothing was shared. Connect again from the app.",
+  expiredStatus: "Link expired",
+  expiredTitle: "This request expired",
+  expiredDescription:
+    "Nothing was shared. Start again from the app: in Claude Code, run /mcp.",
+  expiredAction: "Open FidesLayer",
 };
 
 export type McpAuthorizationCopy = typeof en;
