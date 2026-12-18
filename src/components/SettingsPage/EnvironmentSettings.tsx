@@ -1,6 +1,6 @@
-import { EnvironmentSaveBar } from "./environmentSettingsView";
-import { EnvironmentManagementEditor } from "./EnvironmentManagementEditor";
-import { EnvironmentEditor } from "./environmentSettingsEditor";
+import { EnvironmentSaveBar } from "./environment-editor/environmentSettingsView";
+import { EnvironmentManagementEditor } from "./environment-editor/EnvironmentManagementEditor";
+import { EnvironmentEditor } from "./environment-editor/environmentSettingsEditor";
 import { EnvironmentSummary } from "./environment-panels/environmentSettingsSummary";
 import { EnvironmentRunImpact } from "./environment-panels/environmentRunImpact";
 import { EnvironmentCreateModal } from "./environment-panels/EnvironmentCreateModal";

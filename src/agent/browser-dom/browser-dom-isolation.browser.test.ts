@@ -1,5 +1,5 @@
 import { expect, onTestFinished, test, vi } from "vitest";
-import { createBrowserRun } from "../browser-run-receipt";
+import { createBrowserRun } from "../browser-run/browser-run-receipt";
 
 test("concurrent run instances only acknowledge their own committed message", async () => {
   vi.useFakeTimers();

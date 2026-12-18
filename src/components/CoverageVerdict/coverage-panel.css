@@ -1,0 +1,32 @@
+/* Side panel of the coverage verdict. */
+.vcov-box {
+  border-top: 0.25rem solid currentColor;
+  margin-bottom: var(--fl-layout-space-6);
+  padding-top: var(--fl-layout-space-3);
+}
+.vcov-box p,
+.vcov-todo {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  margin: var(--fl-layout-space-2) 0 0;
+}
+.vcov-todo {
+  padding-inline-start: 1.25rem;
+}
+.vcov-button {
+  background: var(--fl-color-ink);
+  border: 0;
+  color: var(--fl-color-paper);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  margin-top: var(--fl-layout-space-3);
+  padding: var(--fl-layout-space-3) var(--fl-layout-space-4);
+  text-transform: uppercase;
+}
+.vcov-button:focus-visible {
+  outline: var(--fl-stroke-width-focus) solid var(--fl-color-focus-ring);
+  outline-offset: 0.25rem;
+}
