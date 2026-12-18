@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import type { RunPlan } from "../../../../../../../coverage/plan-types";
-import { PLAN_263 } from "../../../../../../../stories/planData";
+import { PLAN_263 } from "../../../../../../../stories/coverage-fixtures/planData";
 import { ProposalList } from "./ProposalList";
 
 vi.mock("../../../../../../../i18n", () => ({

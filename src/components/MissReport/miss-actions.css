@@ -1,0 +1,52 @@
+.miss-write {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fl-layout-space-2);
+  margin-top: var(--fl-layout-space-4);
+}
+.miss-write select,
+.miss-write textarea {
+  background: transparent;
+  border: var(--fl-stroke-width-default) solid currentColor;
+  color: inherit;
+  font: inherit;
+  padding: var(--fl-layout-space-2);
+}
+.miss-primary,
+.miss-secondary {
+  border: var(--fl-stroke-width-default) solid var(--fl-color-ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: var(--fl-layout-space-3) var(--fl-layout-space-4);
+  text-transform: uppercase;
+}
+.miss-primary {
+  background: var(--fl-color-ink);
+  color: var(--fl-color-paper);
+}
+.miss-primary:disabled {
+  background: transparent;
+  color: var(--fl-color-muted);
+  cursor: not-allowed;
+}
+.miss-secondary {
+  align-self: flex-start;
+  background: transparent;
+  color: var(--fl-color-ink);
+}
+.miss-page :focus-visible {
+  outline: var(--fl-stroke-width-focus) solid var(--fl-color-focus-ring);
+  outline-offset: 0.25rem;
+}
+@media (max-width: 45rem) {
+  .miss-page {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--fl-layout-space-4) var(--fl-layout-space-6);
+  }
+  .miss-facts {
+    grid-template-columns: 1fr;
+  }
+}

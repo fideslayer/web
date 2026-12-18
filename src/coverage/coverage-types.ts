@@ -1,5 +1,5 @@
 // Registry contract for trustworthy verdicts (registry epic fa8c89ee). Shapes are snake_case JSON.
-type ChangeKind =
+export type ChangeKind =
   | "code"
   | "dependencies"
   | "look_ui"

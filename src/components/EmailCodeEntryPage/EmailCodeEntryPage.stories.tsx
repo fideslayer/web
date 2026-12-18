@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { EmailCodeEntryView } from "../../auth/EmailCodeEntryView";
-import type { EmailCodeStatus } from "../../auth/EmailCodeStatusLine";
+import { EmailCodeEntryView } from "../../auth/email-code-entry/EmailCodeEntryView";
+import type { EmailCodeStatus } from "../../auth/email-code-entry/EmailCodeStatusLine";
 import { I18nProvider } from "../../i18n";
 
 const noop = () => undefined;

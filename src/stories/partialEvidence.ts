@@ -5,7 +5,7 @@ import {
   evidence,
   runtimeFailure,
 } from "./sampleData";
-import { partialArtifactSummary } from "./artifactSummaries";
+import { partialArtifactSummary } from "./evidence-fixtures/artifactSummaries";
 
 export const partialEvidence: Evidence = {
   ...evidence,
