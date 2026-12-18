@@ -162,6 +162,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
       - name: Vitest (full run for shared tooling, otherwise related tests)
         run: |
           eval "$(node scripts/pre-push/pre-push-scope.mjs "$BASE")"
