@@ -52,6 +52,10 @@ const nextConfig = {
         destination: "/api/internal/auth/workspaces/:path*",
       },
       {
+        source: "/auth/v1/account",
+        destination: "/api/internal/auth/account",
+      },
+      {
         source: "/healthz",
         destination: "/api/healthz",
       },

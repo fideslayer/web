@@ -96,3 +96,13 @@ export async function archiveWorkspace(workspaceId: string) {
   }
   return data;
 }
+
+export async function deleteAccount() {
+  const { error, response } = await authServiceClient.DELETE("/v1/account");
+  if (isUnauthorizedResponse(error)) {
+    throw new UnauthorizedWorkspaceRequestError();
+  }
+  if (error || !response.ok) {
+    throw new Error("Unable to delete your account.");
+  }
+}
