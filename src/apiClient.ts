@@ -21,7 +21,7 @@ export async function requestApi<T>(
     ...init,
     headers: {
       "content-type": "application/json",
-      Authorization: `Bearer ${token}`,
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...init?.headers,
     },
   });

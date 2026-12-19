@@ -18,6 +18,7 @@ export const registryClient = createClient<paths>({
 registryClient.use({
   async onRequest({ request }) {
     const { baseUrl, token } = await getRegistryAccess();
+    if (!baseUrl) return request;
     const url = new URL(request.url);
     // The body is buffered as text: a stream body would need duplex: "half" in new Request.
     const hasBody = request.method !== "GET" && request.method !== "HEAD";
@@ -28,7 +29,7 @@ registryClient.use({
       redirect: request.redirect,
       signal: request.signal,
     });
-    target.headers.set("Authorization", `Bearer ${token}`);
+    if (token) target.headers.set("Authorization", `Bearer ${token}`);
     return target;
   },
 });

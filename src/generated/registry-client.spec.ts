@@ -80,3 +80,31 @@ describe("registry client", () => {
     );
   }, 60_000);
 });
+
+describe("registry client without a user token provider", () => {
+  it("sends the request unchanged to the same-origin proxy with no Authorization header", async () => {
+    const fetchMock = vi.fn(
+      async (_input: Request | string) =>
+        new Response("[]", {
+          headers: { "content-type": "application/json" },
+          status: 200,
+        }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    vi.stubGlobal("location", { origin: "http://web.test" });
+    const { registryClient, setRegistryAccessTokenProvider } =
+      await import("./registry-client");
+    const { setActiveRegistryWorkspace } =
+      await import("../registry/registry-access");
+
+    setRegistryAccessTokenProvider(null);
+    setActiveRegistryWorkspace("development");
+    await registryClient.GET("/api/v1/systems");
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    const request = fetchMock.mock.calls[0]?.[0];
+    if (!(request instanceof Request)) throw new Error("expected a Request");
+    expect(request.url).toBe("http://web.test/api/v1/systems");
+    expect(request.headers.get("authorization")).toBeNull();
+  }, 60_000);
+});

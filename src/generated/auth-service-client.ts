@@ -46,7 +46,8 @@ const authServiceClient = createClient<paths>({
 authServiceClient.use({
   async onRequest({ request }) {
     const token = await accessTokenProvider?.();
-    if (token) request.headers.set("Authorization", `Bearer ${token}`);
+    if (token && !request.headers.has("Authorization"))
+      request.headers.set("Authorization", `Bearer ${token}`);
     return request;
   },
 });
@@ -92,7 +93,7 @@ export async function updateWorkspace(workspaceId: string, name: string) {
   return data;
 }
 
-// The user token is sent explicitly: this call mints the scoped token, so it never uses one.
+// The user token is sent explicitly, and the middleware keeps an explicit Authorization header.
 export async function issueRegistryToken(
   workspaceId: string,
   userToken: string,

@@ -4,8 +4,8 @@ import { issueRegistryToken } from "../generated/auth-service-client";
 // so the web never stores a registry URL of its own (auth-service workspace record is the source).
 
 type UserTokenProvider = () => Promise<string | null>;
-export type RegistryAccess = { baseUrl: string; token: string };
-type CachedAccess = RegistryAccess & {
+export type RegistryAccess = { baseUrl: string; token: string | null };
+type CachedAccess = { baseUrl: string; token: string } & {
   workspaceId: string;
   expiresAtMs: number;
 };
@@ -37,7 +37,11 @@ export function setActiveRegistryWorkspace(workspaceId: string | null): void {
   pending = null;
 }
 
+// Without a user token provider (development auth bypass) the same-origin registry proxy is used, unauthenticated.
+const SAME_ORIGIN_ACCESS: RegistryAccess = { baseUrl: "", token: null };
+
 export async function getRegistryAccess(): Promise<RegistryAccess> {
+  if (!userTokenProvider) return SAME_ORIGIN_ACCESS;
   const workspaceId = activeWorkspaceId;
   if (!workspaceId)
     throw new Error("Select a workspace before using its registry.");
@@ -63,8 +67,12 @@ async function mintRegistryToken(workspaceId: string): Promise<CachedAccess> {
   if (body.workspace_id !== workspaceId) {
     throw new Error("Registry access was issued for another workspace.");
   }
+  const baseUrl = registryOriginFromAudience(body.audience);
+  if (!Number.isFinite(body.expires_in) || body.expires_in <= 0) {
+    throw new Error("Registry access was issued with an invalid lifetime.");
+  }
   const access: CachedAccess = {
-    baseUrl: body.audience.replace(/\/+$/, ""),
+    baseUrl,
     // Refresh early, but never let the margin swallow a short-lived token (half its life at most).
     expiresAtMs:
       Date.now() +
@@ -75,4 +83,18 @@ async function mintRegistryToken(workspaceId: string): Promise<CachedAccess> {
   };
   if (generation === startedAt) cached = access;
   return access;
+}
+
+// The audience becomes the registry origin that receives the token, so it must be an absolute http(s) URL.
+function registryOriginFromAudience(audience: string): string {
+  let url: URL;
+  try {
+    url = new URL(audience);
+  } catch {
+    throw new Error("Registry access was issued for an invalid registry URL.");
+  }
+  if (url.protocol !== "https:" && url.protocol !== "http:") {
+    throw new Error("Registry access was issued for an invalid registry URL.");
+  }
+  return url.href.replace(/\/+$/, "");
 }
