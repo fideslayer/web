@@ -62,6 +62,32 @@ describe("registry access", () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
+  it("does not cache a token requested before the user changed", async () => {
+    let release: (() => void) | undefined;
+    const fetchMock = vi.fn(async () => {
+      await new Promise<void>((resolve) => {
+        release = resolve;
+      });
+      return tokenResponse("ws-a", "https://a.registry.example");
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const access = await import("./registry-access");
+    access.setRegistryUserTokenProvider(async () => "user-one");
+    access.setActiveRegistryWorkspace("ws-a");
+
+    const stale = access.getRegistryAccess();
+    await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+    access.setRegistryUserTokenProvider(async () => "user-two");
+    release?.();
+    await stale;
+
+    await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+    const next = access.getRegistryAccess();
+    await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+    release?.();
+    await next;
+  });
+
   it("refuses a token issued for another workspace", async () => {
     vi.stubGlobal(
       "fetch",

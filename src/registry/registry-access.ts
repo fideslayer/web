@@ -16,11 +16,14 @@ let userTokenProvider: UserTokenProvider | null = null;
 let activeWorkspaceId: string | null = null;
 let cached: CachedAccess | null = null;
 let pending: Promise<CachedAccess> | null = null;
+// Bumped when the user or the workspace changes, so a token request that started before cannot fill the cache.
+let generation = 0;
 
 export function setRegistryUserTokenProvider(
   provider: UserTokenProvider | null,
 ): void {
   userTokenProvider = provider;
+  generation += 1;
   cached = null;
   pending = null;
 }
@@ -29,6 +32,7 @@ export function setRegistryUserTokenProvider(
 export function setActiveRegistryWorkspace(workspaceId: string | null): void {
   if (workspaceId === activeWorkspaceId) return;
   activeWorkspaceId = workspaceId;
+  generation += 1;
   cached = null;
   pending = null;
 }
@@ -52,6 +56,7 @@ export async function getRegistryAccess(): Promise<RegistryAccess> {
 }
 
 async function mintRegistryToken(workspaceId: string): Promise<CachedAccess> {
+  const startedAt = generation;
   const userToken = await userTokenProvider?.();
   if (!userToken) throw new Error("Sign in to use this workspace.");
   const body = await issueRegistryToken(workspaceId, userToken);
@@ -68,6 +73,6 @@ async function mintRegistryToken(workspaceId: string): Promise<CachedAccess> {
     token: body.access_token,
     workspaceId,
   };
-  if (activeWorkspaceId === workspaceId) cached = access;
+  if (generation === startedAt) cached = access;
   return access;
 }
