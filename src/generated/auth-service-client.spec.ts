@@ -93,8 +93,8 @@ describe("Auth Service workspace client", () => {
       "utf8",
     );
 
-    expect(source).toContain("baseUrl: `${authServiceBaseUrl}/auth`");
-    expect(source).not.toContain("baseUrl: `${authServiceBaseUrl}/api`");
+    expect(source).toContain("baseUrl: `${authServiceOrigin}/auth`");
+    expect(source).not.toContain("baseUrl: `${authServiceOrigin}/api`");
     expect(nextConfig).toContain('source: "/auth/v1/workspaces"');
     expect(nextConfig).toContain(
       'destination: "/api/internal/auth/workspaces"',
@@ -105,4 +105,28 @@ describe("Auth Service workspace client", () => {
       "authorization = request.headers.authorization",
     );
   });
+});
+
+describe("Auth Service client authorization", () => {
+  it("keeps an explicit Authorization header instead of the user token provider", async () => {
+    vi.stubGlobal("window", { __AUTH_SERVICE_BASE_URL__: "http://web.test" });
+    const fetchMock = vi.fn(async (_input: Request | string) =>
+      Response.json({
+        access_token: "t",
+        audience: "https://a.registry.example",
+        expires_in: 600,
+        workspace_id: "ws-a",
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const { issueRegistryToken, setAuthServiceAccessTokenProvider } =
+      await import("./auth-service-client");
+    setAuthServiceAccessTokenProvider(async () => "provider-token");
+
+    await issueRegistryToken("ws-a", "explicit-token");
+
+    const request = fetchMock.mock.calls[0]?.[0];
+    if (!(request instanceof Request)) throw new Error("expected a Request");
+    expect(request.headers.get("authorization")).toBe("Bearer explicit-token");
+  }, 60_000);
 });

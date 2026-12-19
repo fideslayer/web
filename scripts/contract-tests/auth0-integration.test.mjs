@@ -25,11 +25,11 @@ test("Auth0 config is driven by Vite env and includes audience", async () => {
   assert.match(config, /VITE_DEV_AUTH_BYPASS/);
 });
 
-test("API client obtains bearer tokens from the Auth0 token provider", async () => {
+test("API client sends scoped registry tokens, never the Auth0 token", async () => {
   const api = await source("src/apiClient.ts");
 
   assert.match(api, /setAccessTokenProvider/);
-  assert.match(api, /accessTokenProvider\?\.\(\)/);
+  assert.match(api, /getRegistryAccess\(\)/);
   assert.doesNotMatch(
     api,
     /localStorage\.getItem\(["']fideslayer\.auth\.jwt["']\)/,
