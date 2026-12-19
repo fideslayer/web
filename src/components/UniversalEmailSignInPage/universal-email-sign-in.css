@@ -19,6 +19,10 @@
   width: 100%;
 }
 /* Active field: heavy ink border, same as the Figma Active state; also the keyboard focus ring. */
+/* Figma D7: the empty field shows a muted placeholder. */
+.ue-input::placeholder {
+  color: var(--fl-color-muted);
+}
 .ue-input:focus {
   border-width: var(--fl-stroke-width-heavy);
   border-color: var(--fl-color-ink);

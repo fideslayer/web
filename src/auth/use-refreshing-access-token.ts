@@ -1,17 +1,17 @@
-import type { GetTokenSilentlyOptions } from "@auth0/auth0-react";
+import type { AuthTokenOptions } from "./session/auth-session-types";
 import { useEffect, useState } from "react";
-import { diagnosticSessionGeneration } from "./auth0-diagnostic-attribution";
+import { diagnosticSessionGeneration } from "./diagnostics/auth0-diagnostic-attribution";
 import { accessTokenOptions } from "./access-token-options/access-token-options";
 import {
   auth0TokenFailureDiagnostic,
   type Auth0TokenFailureDiagnostic,
   clearAuth0TokenFailureSuppression,
   reportAuth0TokenFailure,
-} from "./auth0-token-diagnostics";
+} from "./diagnostics/auth0-token-diagnostics";
 
 const refreshIntervalMs = 10 * 60 * 1000;
 
-type GetAccessToken = (options?: GetTokenSilentlyOptions) => Promise<string>;
+type GetAccessToken = (options?: AuthTokenOptions) => Promise<string>;
 type TokenResult =
   | { error: Error; token: null; diagnostic: Auth0TokenFailureDiagnostic }
   | { error: null; token: string };

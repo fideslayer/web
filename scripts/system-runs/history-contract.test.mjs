@@ -14,7 +14,9 @@ test("System runs expose a scoped dashboard and filterable history route", () =>
   const systemDashboardPaths = source(
     "app/systems/[systemId]/system-dashboard-paths.ts",
   );
-  const systemRunHistoryRoute = source("next/SystemRunHistoryRoute.tsx");
+  const systemRunHistoryRoute = source(
+    "next/run-routes/SystemRunHistoryRoute.tsx",
+  );
 
   assert.match(paths, /workspaceSystemRunHistory:/);
   assert.match(paths, /systemRunHistory:/);

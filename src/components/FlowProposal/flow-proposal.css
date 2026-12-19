@@ -1,0 +1,98 @@
+/* Swiss proposal block for an uncovered area. */
+.flow-proposal {
+  background: var(--fl-color-paper);
+  border-top: 0.25rem solid currentColor;
+  box-sizing: border-box;
+  color: var(--fl-color-ink);
+  max-width: 40rem;
+  padding: var(--fl-layout-space-4) 0;
+}
+.flow-proposal p {
+  line-height: 1.4;
+  margin: var(--fl-layout-space-2) 0 0;
+}
+.flow-proposal-kicker {
+  color: var(--fl-color-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  margin: var(--fl-layout-space-4) 0 0;
+  text-transform: uppercase;
+}
+.flow-proposal-title {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  margin: var(--fl-layout-space-2) 0 0;
+}
+.flow-proposal p.flow-proposal-files {
+  color: var(--fl-color-muted);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+.flow-proposal p.flow-proposal-state {
+  border: var(--fl-stroke-width-default) solid currentColor;
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: var(--fl-layout-space-0-5) var(--fl-layout-space-2);
+  text-transform: uppercase;
+}
+.flow-proposal-evidence {
+  margin: var(--fl-layout-space-2) 0 0;
+  padding-inline-start: var(--fl-layout-space-5);
+}
+.flow-proposal p.flow-proposal-error {
+  color: var(--fl-color-nogo);
+  font-weight: 700;
+}
+.flow-proposal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fl-layout-space-3);
+  margin-top: var(--fl-layout-space-4);
+}
+.flow-proposal-primary,
+.flow-proposal-secondary {
+  border: var(--fl-stroke-width-default) solid var(--fl-color-ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: var(--fl-layout-space-3) var(--fl-layout-space-4);
+  text-transform: uppercase;
+}
+.flow-proposal-primary {
+  background: var(--fl-color-ink);
+  color: var(--fl-color-paper);
+}
+.flow-proposal-secondary {
+  background: transparent;
+  color: var(--fl-color-ink);
+}
+.flow-proposal button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.flow-proposal button:focus-visible,
+.flow-proposal textarea:focus-visible {
+  outline: var(--fl-stroke-width-focus) solid var(--fl-color-focus-ring);
+  outline-offset: 0.25rem;
+}
+.flow-proposal-form {
+  margin-top: var(--fl-layout-space-4);
+}
+.flow-proposal-form label {
+  display: block;
+  font-weight: 700;
+}
+.flow-proposal-form textarea {
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-ink);
+  box-sizing: border-box;
+  color: var(--fl-color-ink);
+  font: inherit;
+  margin-top: var(--fl-layout-space-2);
+  width: 100%;
+}

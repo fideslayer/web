@@ -97,3 +97,17 @@ test("opens the profile menu and invokes sign out through accessible controls", 
 
   expect(signOutCalls).toBe(1);
 });
+
+test("names each language in the language submenu by its endonym", async () => {
+  renderProfileMenu();
+
+  await page.getByRole("button", { name: "Profile" }).click();
+  await page.getByRole("menuitem", { name: "Language" }).click();
+
+  const hebrew = page.getByRole("menuitem", { name: "עברית", exact: true });
+  await expect.element(hebrew).toHaveAttribute("lang", "he");
+  await expect.element(hebrew).toHaveAttribute("dir", "rtl");
+  await expect
+    .element(page.getByRole("menuitem", { name: "Español", exact: true }))
+    .toHaveAttribute("lang", "es");
+});

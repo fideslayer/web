@@ -289,7 +289,7 @@ export interface components {
      */
     AccountStatus: "active" | "suspended";
     AuthenticatedPrincipal: {
-      account_status: components["schemas"]["AccountStatus"];
+      account_status?: components["schemas"]["AccountStatus"];
       auth0_sub: string;
       /** @description Whether the verified bearer token can request the bounded write capability. */
       can_request_write: boolean;
@@ -408,15 +408,6 @@ export interface components {
       status: string;
       workspace_id: string;
     };
-    RegistryTokenResponse: {
-      access_token: string;
-      /** @description Registry URL the token is valid for. Equals the `aud` claim. */
-      audience: string;
-      /** Format: int64 */
-      expires_in: number;
-      token_type: string;
-      workspace_id: string;
-    };
     ReplaceUserCapabilityProfileRequest: {
       /** @description The complete requested read/write capability set. */
       requested_capabilities: components["schemas"]["CustomAgentCapability"][];
@@ -508,6 +499,15 @@ export interface components {
       workspace_roles: {
         [key: string]: string;
       };
+    };
+    RegistryTokenResponse: {
+      access_token: string;
+      /** @description Registry URL the token is valid for. Equals the `aud` claim. */
+      audience: string;
+      /** Format: int64 */
+      expires_in: number;
+      token_type: string;
+      workspace_id: string;
     };
   };
   responses: never;

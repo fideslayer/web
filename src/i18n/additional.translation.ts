@@ -1,5 +1,5 @@
 // cspell:disable
-import { NOT_FOUND_TRANSLATIONS } from "../app/not-found.translation";
+import { NOT_FOUND_TRANSLATIONS } from "./additional/not-found/not-found.translation";
 import { FLOW_TRANSLATIONS } from "./additional/flow-core/flow.translation";
 import { FLOW_RESOURCE_STATE_TRANSLATIONS } from "./additional/flow-creation-state/flow-resource-state.translation";
 import { FLOW_REPORT_RECOVERY_TRANSLATIONS } from "./additional/run-flow-state/flow-report-recovery.translation";
@@ -10,20 +10,20 @@ import { COVERAGE_TRANSLATIONS } from "./additional/review-coverage/coverage.tra
 import { ENVIRONMENTS_TRANSLATIONS } from "./additional/environments-state/environments.translation";
 import { ENV_TRANSLATIONS } from "./additional/environments-state/env.translation";
 import { ENVIRONMENT_SETTINGS_RESOURCE_STATE_TRANSLATIONS } from "./additional/environments-state/environment-settings-resource-state.translation";
-import { HOME_TRANSLATIONS } from "./additional/home.translation";
+import { HOME_TRANSLATIONS } from "./additional/page-copy/home.translation";
 import { MODEL_TRANSLATIONS } from "./additional/review-coverage/model.translation";
-import { NEW_RUN_TRANSLATIONS } from "./additional/new-run.translation";
+import { NEW_RUN_TRANSLATIONS } from "./additional/page-copy/new-run.translation";
 import { REPORT_TRANSLATIONS } from "./additional/report.translation";
 import { REVIEW_TRANSLATIONS } from "./additional/review-coverage/review.translation";
-import { RUN_HISTORY_TRANSLATIONS } from "./additional/run-history.translation";
+import { RUN_HISTORY_TRANSLATIONS } from "./additional/run-history/run-history.translation";
 import { RUN_DETAIL_NAVIGATION_TRANSLATIONS } from "./additional/run-flow-state/run-detail-navigation.translation";
 import { RUNS_TRANSLATIONS } from "./additional/runs.translation";
 import { SETTINGS_TRANSLATIONS } from "./additional/settings.translation";
 import { SYSTEM_TRANSLATIONS } from "./additional/system.translation";
-import { SYSTEMS_OVERVIEW_TRANSLATIONS } from "./additional/systems-overview.translation";
+import { SYSTEMS_OVERVIEW_TRANSLATIONS } from "./additional/systems-overview/systems-overview.translation";
 import { TOKEN_ACCESS_TRANSLATIONS } from "./additional/token-access.translation";
 import { TOKEN_ACCESS_REVIEW_TRANSLATIONS } from "./additional/token-access-review.translation";
-import { REPORT_VERSION_HISTORY_TRANSLATIONS } from "./additional/report-version-history.translation";
+import { REPORT_VERSION_HISTORY_TRANSLATIONS } from "./additional/page-copy/report-version-history.translation";
 import { WORKSPACE_IMPORT_TRANSLATIONS } from "./workspace-import.translation";
 
 export type { AdditionalTranslationKey } from "./additional-translation-keys";

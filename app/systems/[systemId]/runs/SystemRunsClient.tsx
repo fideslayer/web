@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 
 const SystemRunsRoute = dynamic(
-  async () => import("../../../../src/next/SystemRunsRoute"),
+  async () => import("../../../../src/next/system-routes/SystemRunsRoute"),
   {
     ssr: false,
   },

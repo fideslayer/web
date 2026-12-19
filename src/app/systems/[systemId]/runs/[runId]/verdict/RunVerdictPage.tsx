@@ -1,13 +1,12 @@
 import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
-import { useState } from "react";
 import { APP_PATHS } from "../../../../../paths";
 import { useRunEvidenceQuery } from "../../../../../queries/runDetails";
 import { ActorName } from "../../../../../../components/ActorName/ActorName";
 import { PhaseStrip } from "../../../../../../components/PhaseStrip/PhaseStrip";
-import { AppHeader, type CopyState } from "../../../../../AppHeader/AppHeader";
 import { useTranslation } from "../../../../../../i18n";
 import { readEnforcementOffParams } from "../../../enforcement-off/enforcement-off-params";
+import { withSearch } from "../report/flows/report-links";
 import {
   findBugVideoUrl,
   liveLogLines,
@@ -20,6 +19,7 @@ import {
   withCompletePhase,
 } from "./run-verdict-state";
 import { verdictLines } from "./verdict-lines";
+import { VerdictHeader } from "./header/VerdictHeader";
 import "./run-verdict-page.css";
 import "./run-verdict-blocks.css";
 export function RunVerdictPage() {
@@ -30,7 +30,6 @@ export function RunVerdictPage() {
   const runId = decodeURIComponent(parameters.runId ?? "");
   const evidenceQuery = useRunEvidenceQuery(runId);
   const gateQuery = useGateVerdictQuery(systemId);
-  const [copyState, setCopyState] = useState<CopyState>("idle");
 
   const evidence = evidenceQuery.data;
   const run = evidence?.run;
@@ -45,24 +44,13 @@ export function RunVerdictPage() {
     state === "no-go" ? findBugVideoUrl(evidence?.artifact_manifest) : null;
   const logLines = state === "running" ? liveLogLines(evidence) : [];
   const runHref = APP_PATHS.systemRun(systemId, runId);
+  const search = useSearchParams()?.toString() ?? "";
+  const reportPath = APP_PATHS.systemRunReport(systemId, runId);
   const { subtitle, body, action } = verdictLines(
     { state, runId, runHref, ...readEnforcementOffParams(useSearchParams()) },
     gateText,
     t,
   );
-
-  async function copyAgentPrompt() {
-    const prompt = t("ui.runVerdict.promptText", {
-      runId,
-      runUrl: `${globalThis.location.origin}${runHref}`,
-    });
-    try {
-      await navigator.clipboard.writeText(prompt);
-      setCopyState("copied");
-    } catch {
-      setCopyState("failed");
-    }
-  }
 
   return (
     <section
@@ -70,7 +58,7 @@ export function RunVerdictPage() {
       aria-labelledby="run-verdict-title"
       aria-busy={isLoading}
     >
-      <AppHeader copyState={copyState} onCopy={() => void copyAgentPrompt()} />
+      <VerdictHeader runHref={runHref} runId={runId} target={subtitle} />
       <div className="run-verdict-rule-heavy" />
       <div className="run-verdict-section-header">
         <span aria-hidden="true" className="run-verdict-rule-thin" />
@@ -126,12 +114,22 @@ export function RunVerdictPage() {
           </figcaption>
         </figure>
       ) : null}
-      <Link
-        className={`run-verdict-action run-verdict-action-${tone} run-verdict-action-${action.icon}`}
-        href={action.href}
-      >
-        {action.label}
-      </Link>
+      <div className="run-verdict-actions">
+        <Link
+          className={`run-verdict-action run-verdict-action-${tone} run-verdict-action-${action.icon}`}
+          href={action.href}
+        >
+          {action.label}
+        </Link>
+        {state === "go" || state === "no-go" ? (
+          <Link
+            className={`run-verdict-action run-verdict-action-${tone} run-verdict-action-forward`}
+            href={withSearch(reportPath, search)}
+          >
+            {t("ui.runVerdict.seeRunReport")}
+          </Link>
+        ) : null}
+      </div>
     </section>
   );
 }

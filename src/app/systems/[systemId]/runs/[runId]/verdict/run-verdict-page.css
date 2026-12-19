@@ -41,7 +41,8 @@
 
 .run-verdict-word {
   margin: 0;
-  font-size: clamp(6rem, 20.8vw, 18.75rem);
+  /* 20.8vw keeps the longest word (PENDING) inside a 390px phone; a 6rem floor overflowed it. */
+  font-size: clamp(3rem, 20.8vw, 18.75rem);
   font-weight: 700;
   line-height: 0.85;
   letter-spacing: -0.05em;

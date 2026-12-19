@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { test } from "vitest";
 
 const source = readFileSync(
-  resolve(import.meta.dirname, "..", "..", "src", "apiRuns.ts"),
+  resolve(import.meta.dirname, "..", "..", "src", "api-modules", "apiRuns.ts"),
   "utf8",
 );
 

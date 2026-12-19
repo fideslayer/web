@@ -8,7 +8,7 @@ const source = (path) =>
 
 test("environment settings use the shared query cache and mutation", () => {
   const settings = source(
-    "components/SettingsPage/useEnvironmentSettingsState.ts",
+    "components/SettingsPage/environment-draft-state/useEnvironmentSettingsState.ts",
   );
 
   assert.match(
@@ -17,7 +17,7 @@ test("environment settings use the shared query cache and mutation", () => {
     "settings should read persisted environments through TanStack Query",
   );
   const persistence = source(
-    "components/SettingsPage/useEnvironmentSettingsPersistence.ts",
+    "components/SettingsPage/environment-draft-state/useEnvironmentSettingsPersistence.ts",
   );
   assert.match(
     persistence,

@@ -8,7 +8,12 @@ const clientEnvironmentNames = [
   "VITE_AUTH0_CLIENT_ID",
   "VITE_AUTH0_DOMAIN",
   "VITE_AUTH0_EMAIL_CONNECTION",
+  "VITE_AUTH_PROVIDER",
   "VITE_DEV_AUTH_BYPASS",
+  "VITE_OIDC_AUDIENCE",
+  "VITE_OIDC_AUTHORITY",
+  "VITE_OIDC_CLIENT_ID",
+  "VITE_OIDC_SCOPE",
   "VITE_OTEL_COLLECTOR_ORIGIN",
   "VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT",
   "VITE_POSTHOG_HOST",
@@ -37,7 +42,7 @@ const otlpOrigin =
 const nextConfig = {
   // The checks workflow builds the production app next to the screenshot build; each needs its own output dir.
   ...(process.env.NEXT_DIST_DIR ? { distDir: process.env.NEXT_DIST_DIR } : {}),
-  // The hook builds with its own tsconfig: next build rewrites it while Storybook reads tsconfig.json.
+  // The checks workflow builds with its own tsconfig: next build rewrites it while Storybook reads tsconfig.json.
   ...(process.env.NEXT_TSCONFIG_PATH
     ? { typescript: { tsconfigPath: process.env.NEXT_TSCONFIG_PATH } }
     : {}),
@@ -46,6 +51,10 @@ const nextConfig = {
       {
         source: "/runtime-config.js",
         destination: "/api/runtime-config",
+      },
+      {
+        source: "/auth/v1/account",
+        destination: "/api/internal/auth/account",
       },
       {
         source: "/healthz",
