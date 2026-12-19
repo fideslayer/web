@@ -45,6 +45,23 @@ describe("registry access", () => {
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
+  it("shares one token request between concurrent calls", async () => {
+    const fetchMock = vi.fn(async () =>
+      tokenResponse("ws-a", "https://a.registry.example"),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const access = await import("./registry-access");
+    access.setRegistryUserTokenProvider(async () => "user-token");
+    access.setActiveRegistryWorkspace("ws-a");
+
+    await Promise.all([
+      access.getRegistryAccess(),
+      access.getRegistryAccess(),
+      access.getRegistryAccess(),
+    ]);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
   it("refuses a token issued for another workspace", async () => {
     vi.stubGlobal(
       "fetch",

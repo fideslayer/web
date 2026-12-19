@@ -40,13 +40,15 @@ export async function getRegistryAccess(): Promise<RegistryAccess> {
   if (cached?.workspaceId === workspaceId && cached.expiresAtMs > Date.now()) {
     return cached;
   }
+  // Concurrent callers share one mint request.
+  if (pending) return pending;
   const mint: Promise<CachedAccess> = mintRegistryToken(workspaceId).finally(
     () => {
       if (pending === mint) pending = null;
     },
   );
-  pending ??= mint;
-  return pending;
+  pending = mint;
+  return mint;
 }
 
 async function mintRegistryToken(workspaceId: string): Promise<CachedAccess> {
