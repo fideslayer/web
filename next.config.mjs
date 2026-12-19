@@ -53,10 +53,6 @@ const nextConfig = {
         destination: "/api/runtime-config",
       },
       {
-        source: "/auth/v1/account",
-        destination: "/api/internal/auth/account",
-      },
-      {
         source: "/healthz",
         destination: "/api/healthz",
       },

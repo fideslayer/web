@@ -69,16 +69,6 @@ describe("Auth Service workspace client", () => {
     expect(request.url).toBe("https://auth.test/v1/account");
   }, 60_000);
 
-  it("rewrites the public account path to the internal Auth Service proxy", async () => {
-    const nextConfig = await readFile(
-      new URL("../../next.config.mjs", import.meta.url),
-      "utf8",
-    );
-
-    expect(nextConfig).toContain('source: "/auth/v1/account"');
-    expect(nextConfig).toContain('destination: "/api/internal/auth/account"');
-  });
-
   it("does not retry an unauthorized workspace request and notifies the auth shell", async () => {
     const source = await readFile(
       new URL(
