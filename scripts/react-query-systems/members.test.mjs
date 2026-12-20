@@ -7,8 +7,10 @@ const source = (path) =>
   readFileSync(resolve(import.meta.dirname, "..", "..", "src", path), "utf8");
 
 test("System member access uses keyed TanStack queries and mutations", () => {
-  const hooks = source("app/queries/systemMembers.ts");
-  const manager = source("components/SettingsPage/SystemMembersManager.tsx");
+  const hooks = source("app/queries/access/systemMembers.ts");
+  const manager = source(
+    "components/SettingsPage/system-members/SystemMembersManager.tsx",
+  );
 
   assert.match(hooks, /useQuery\(/, "members should load through a query");
   assert.match(hooks, /useMutation\(/, "member writes should use mutations");

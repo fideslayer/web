@@ -1,5 +1,5 @@
 import { useCallback } from "react";
-import { workspaceApi } from "../apiWorkspace";
+import { workspaceApi } from "../api-modules/apiWorkspace";
 
 interface WorkspaceTransferProperties {
   workspaceId: string | null;

@@ -10,7 +10,11 @@ import { McpAuthorizationFooter } from "./McpAuthorizationFooter";
 import { McpAuthorizationOptions } from "./McpAuthorizationOptions";
 import { McpAuthorizationSectionRule } from "./McpAuthorizationSectionRule";
 import { McpAuthorizationWho } from "./McpAuthorizationWho";
-import { McpInvalidRequest, McpNoWorkspace } from "./McpAuthorizationStates";
+import {
+  McpInvalidRequest,
+  McpNoWorkspace,
+  McpRequestExpired,
+} from "./McpAuthorizationStates";
 import "./mcp-authorization-page.css";
 import "./mcp-authorization-controls.css";
 import "./mcp-authorization-layout.css";
@@ -26,6 +30,8 @@ export type WorkspaceScope = {
 
 type McpAuthorizationPageProps = {
   request: AuthorizationRequest | null;
+  /** The gateway sent the browser back with error=request_expired. */
+  requestExpired?: boolean;
   workspaces: WorkspaceStatus;
   workspaceScopes?: WorkspaceScope[];
   email?: string;
@@ -39,6 +45,7 @@ export function McpAuthorizationPage({
   onRetry,
   onSignOut,
   request,
+  requestExpired = false,
   userId,
   workspaceScopes = [],
   workspaces,
@@ -48,6 +55,7 @@ export function McpAuthorizationPage({
   // Same as you is the approved default. The person can pick Limited.
   const [preset, setPreset] = useState<AccessPreset>("same_as_you");
 
+  if (requestExpired) return <McpRequestExpired />;
   if (!request) return <McpInvalidRequest />;
   if (workspaces === "none") return <McpNoWorkspace userId={userId} />;
   if (workspaces === "pending") return <McpWorkspacesLoading />;

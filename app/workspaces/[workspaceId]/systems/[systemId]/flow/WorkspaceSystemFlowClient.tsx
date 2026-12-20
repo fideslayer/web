@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 
 const SystemFlowRoute = dynamic(
-  async () => import("../../../../../../src/next/SystemFlowRoute"),
+  async () => import("../../../../../../src/next/flow-routes/SystemFlowRoute"),
   {
     ssr: false,
   },

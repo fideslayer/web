@@ -1,5 +1,5 @@
 import { APP_PATHS } from "../../../paths";
-import { workspaceIdSystemPath } from "../../../workspace-id-system-path";
+import { workspaceIdSystemPath } from "../../../workspace-routing/workspace-id-system-path";
 
 const systemRunHistoryPathPattern =
   /^\/(?:workspaces?\/[^/?#]+\/)?systems\/[^/?#]+\/runs\/history(?:\?[^#]*)?$/;

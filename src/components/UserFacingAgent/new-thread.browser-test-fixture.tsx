@@ -95,7 +95,7 @@ export function createRuntimeFixture(outcome?: object) {
           threadId: z.string(),
           runId: z.string(),
           messages: z.array(z.object({ id: z.string(), content: z.string() })),
-          state: z.record(z.unknown()),
+          state: z.record(z.string(), z.unknown()),
         })
         .parse(JSON.parse(z.string().parse(init.body)));
       requests.push(body);

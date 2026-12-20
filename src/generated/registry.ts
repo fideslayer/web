@@ -1138,7 +1138,8 @@ export interface components {
      * @description Evidence artifact status data used by the product API server.
      * @enum {string}
      */
-    EvidenceArtifactStatus: "ready" | "warning" | "blocked" | "missing";
+    EvidenceArtifactStatus:
+      "ready" | "warning" | "blocked" | "missing" | "not_applicable";
     /** @description Evidence artifact summary data used by the product API server. */
     EvidenceArtifactSummary: {
       /** @description Kind value for this API data type. */

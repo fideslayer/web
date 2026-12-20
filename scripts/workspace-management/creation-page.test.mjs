@@ -9,15 +9,17 @@ const readRoot = (path) => readFileSync(join(root, path), "utf8");
 
 test("workspace creation has a dedicated user-scoped route", () => {
   const paths = read("app/paths.ts");
-  const newWorkspaceRoute = read("next/NewWorkspaceRoute.tsx");
+  const newWorkspaceRoute = read("next/workspace-routes/NewWorkspaceRoute.tsx");
   const workspaceCreationLink = read(
     "app/user-settings/workspace-creation-link.tsx",
   );
   const workspaceSettings = read(
-    "components/SettingsPage/WorkspaceLifecycleSection.tsx",
+    "components/SettingsPage/workspace-lifecycle/WorkspaceLifecycleSection.tsx",
   );
   const page = read("app/[userId]/workspace/new/page.tsx");
-  const routeScreenshots = readRoot("scripts/route-screenshot-manifest.mjs");
+  const routeScreenshots = readRoot(
+    "scripts/route-manifest/route-screenshot-manifest.mjs",
+  );
   const workspaceUrlSynchronizer = read("app/WorkspaceUrlSynchronizer.tsx");
 
   assert.match(

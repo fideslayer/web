@@ -52,7 +52,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/v1/resources/owner": {
+  "/v1/github-actions/verify": {
     parameters: {
       query?: never;
       header?: never;
@@ -61,7 +61,58 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    post: operations["create_owner_relationship"];
+    post: operations["verify_github_actions"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/v1/me/custom-agent/capabilities": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Gets the authenticated user's requested Custom Agent capabilities. */
+    get: operations["get_profile"];
+    /** Replaces the authenticated user's requested Custom Agent capabilities. */
+    put: operations["replace_profile"];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/v1/registry-token/jwks.json": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Public keys that registries use to verify registry tokens. Empty when no key is configured. */
+    get: operations["registry_token_jwks"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/v1/service/workspace-actions/check": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations["check_workspace_action"];
     delete?: never;
     options?: never;
     head?: never;
@@ -78,6 +129,22 @@ export interface paths {
     get?: never;
     put?: never;
     post: operations["verify"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/v1/workspace-roles": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations["list_workspace_roles"];
     delete?: never;
     options?: never;
     head?: never;
@@ -180,68 +247,213 @@ export interface paths {
     patch: operations["update_membership"];
     trace?: never;
   };
+  "/v1/workspaces/{workspace_id}/registry-token": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations["issue_registry_token"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/v1/workspaces/{workspace_id}/registry-url": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations["set_registry_url"];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
   schemas: {
+    /**
+     * @description Account lifecycle state carried by a verified JWT.
+     * @enum {string}
+     */
+    AccountStatus: "active" | "suspended";
     AuthenticatedPrincipal: {
-      account_status?: string | null;
+      account_status?: components["schemas"]["AccountStatus"];
       auth0_sub: string;
-      clearance?: string | null;
+      /** @description Whether the verified bearer token can request the bounded write capability. */
+      can_request_write: boolean;
+      clearance?: components["schemas"]["Clearance"] | null;
+      /** @description The verified token's Auth0 `azp` client id, when it has safe characters. */
+      client_id?: string | null;
+      /** @description The OAuth client's name from the Auth0 access token, when Auth0 sends one. */
+      client_name?: string | null;
+      credential_type?: components["schemas"]["CredentialType"] | null;
       department?: string | null;
+      /** @description Effective Custom Agent capabilities derived from the requested profile and verified scopes. */
+      effective_capabilities: string[];
       email?: string | null;
       email_verified: boolean;
       mfa_verified: boolean;
+      /** @description The signed-in person's name from the Auth0 access token, when Auth0 sends one. */
+      name?: string | null;
       plan?: string | null;
+      /** @description Capabilities explicitly requested for the user's Custom Agent. */
+      requested_capabilities: string[];
       scopes: string[];
       user_id: string;
       workspace_ids: string[];
+      /** @description Workspace roles from the verified token claim, keyed by workspace id. */
+      workspace_roles: {
+        [key: string]: string;
+      };
     };
     AuthorizationDecision: {
       allow: boolean;
+      /** @description The verified token's Auth0 `azp` client id, when it has safe characters. */
+      client_id?: string | null;
+      credential_type?: components["schemas"]["CredentialType"] | null;
       policy_id: string;
       reason_code: string;
+      /** @description The verified principal's internal user id, the same value /v1/verify returns as `user_id`. */
+      user_id?: string | null;
     };
     AuthorizationRequest: {
-      action: string;
+      action: components["schemas"]["WorkspaceAction"];
       context?: components["schemas"]["RequestContext"];
       resource: components["schemas"]["ResourceAttributes"];
     };
-    CreateOwnerRelationshipRequest: {
-      resource_id: string;
-      resource_type: string;
+    /**
+     * @description Requests a workspace action decision for a subject a trusted internal caller has
+     *     already cryptographically verified (no bearer token is available to forward).
+     */
+    CheckWorkspaceActionRequest: {
+      /** @description Workspace-scoped action being authorized. */
+      action: components["schemas"]["WorkspaceAction"];
+      /** @description Subject identifier verified by the calling service, not by this request. */
+      subject_id: string;
+      /** @description Workspace the action targets. */
       workspace_id: string;
     };
+    /** @enum {string} */
+    Classification: "public" | "internal" | "confidential" | "restricted";
+    /**
+     * @description The closed hierarchy of data clearances recognized by Auth Service.
+     * @enum {string}
+     */
+    Clearance: "public" | "internal" | "confidential" | "restricted";
+    /** @description Send exactly one of `user_id` (adds the member now) or `email` (stores a pending invitation). */
+    CreateMembershipRequest: {
+      email?: string | null;
+      role: components["schemas"]["WorkspaceRole"];
+      user_id?: string | null;
+    };
+    CreateMembershipResponse:
+      | components["schemas"]["WorkspaceMembership"]
+      | components["schemas"]["InvitationResponse"];
     CreateWorkspaceRequest: {
       name: string;
     };
+    /**
+     * @description How the verified bearer token was issued. Additive: absent when unknown.
+     * @enum {string}
+     */
+    CredentialType: "session" | "api_token";
+    /**
+     * @description A capability a user may request for their Custom Agent.
+     * @enum {string}
+     */
+    CustomAgentCapability: "read" | "write";
     DefaultWorkspaceResponse: {
       created: boolean;
       workspace: components["schemas"]["Workspace"];
+    };
+    /**
+     * @description What happened to the invitation email. Returned to the caller as `email_delivery`.
+     * @enum {string}
+     */
+    EmailDelivery: "sent" | "skipped" | "failed";
+    /** @enum {string} */
+    Environment: "production" | "staging" | "preview";
+    /** @description Verified claims of a GitHub Actions OIDC ID token. */
+    GithubActionsClaims: {
+      event_name: string;
+      ref: string;
+      repository: string;
+      repository_id: string;
+      repository_owner: string;
+      repository_owner_id: string;
+      run_id: string;
+      sha: string;
+      workflow_ref: string;
     };
     HealthResponse: {
       ok: boolean;
       service: string;
     };
-    RelationshipWriteResponse: {
-      created: boolean;
+    InvitationResponse: {
+      email: string;
+      email_delivery: components["schemas"]["EmailDelivery"];
+      role: components["schemas"]["WorkspaceRole"];
+      status: string;
+      workspace_id: string;
+    };
+    ReplaceUserCapabilityProfileRequest: {
+      /** @description The complete requested read/write capability set. */
+      requested_capabilities: components["schemas"]["CustomAgentCapability"][];
     };
     RequestContext: {
       mfa_required?: boolean;
     };
     ResourceAttributes: {
-      classification?: string | null;
-      environment?: string | null;
+      classification?: components["schemas"]["Classification"] | null;
+      environment?: components["schemas"]["Environment"] | null;
       resource_id: string;
       resource_type: string;
+      /** @description The System the resource belongs to. Narrow grants need it. */
+      system_id?: string | null;
       workspace_id: string;
+    };
+    /** @description `registry_url` of `null` or an empty string clears it and restores the hosted default. */
+    SetRegistryUrlRequest: {
+      registry_url?: string | null;
+    };
+    UpdateMembershipRequest: {
+      role: components["schemas"]["WorkspaceRole"];
     };
     UpdateWorkspaceRequest: {
       name: string;
     };
-    UpsertMembershipRequest: {
-      role: components["schemas"]["WorkspaceRole"];
-      user_id: string;
+    /** @description A user's requested Custom Agent capabilities. */
+    UserCapabilityProfile: {
+      /** @description Requested capabilities, restricted to the read/write allowlist. */
+      requested_capabilities: components["schemas"]["CustomAgentCapability"][];
+      /**
+       * Format: date-time
+       * @description Timestamp of the most recent persisted profile update, when available.
+       */
+      updated_at?: string | null;
+    };
+    /** @description Self-service view of a user's bounded Custom Agent capability profile. */
+    UserCapabilityProfileResponse: {
+      /** @description Whether the verified bearer token may request write access. */
+      can_request_write: boolean;
+      /** @description Requested capabilities that are currently usable with this verified bearer token. */
+      effective_capabilities: string[];
+      /** @description Capabilities explicitly requested by the signed-in user. */
+      requested_capabilities: components["schemas"]["CustomAgentCapability"][];
+      /** @description Profile update timestamp when available from the persistence backend. */
+      updated_at?: string | null;
     };
     Workspace: {
       /** Format: date-time */
@@ -251,8 +463,25 @@ export interface components {
       created_by: string;
       id: string;
       name: string;
+      /** @description Registry this workspace uses. `None` means the hosted default registry. */
+      registry_url?: string | null;
       /** Format: date-time */
       updated_at: string;
+    };
+    /** @enum {string} */
+    WorkspaceAction:
+      | "view"
+      | "read"
+      | "edit"
+      | "write"
+      | "run"
+      | "manage_access"
+      | "delete"
+      | "approve";
+    /** @description Defines the outcome of a service-authenticated workspace action check. */
+    WorkspaceActionDecision: {
+      /** @description Whether the subject's membership grants the requested action. */
+      allow: boolean;
     };
     WorkspaceMembership: {
       role: components["schemas"]["WorkspaceRole"];
@@ -261,6 +490,25 @@ export interface components {
     };
     /** @enum {string} */
     WorkspaceRole: "owner" | "member";
+    WorkspaceRolesRequest: {
+      /** @description Auth0 subject of the user whose workspace roles are requested. */
+      user_id: string;
+    };
+    WorkspaceRolesResponse: {
+      /** @description Active workspace roles keyed by workspace id (`owner` or `member`). */
+      workspace_roles: {
+        [key: string]: string;
+      };
+    };
+    RegistryTokenResponse: {
+      access_token: string;
+      /** @description Registry URL the token is valid for. Equals the `aud` claim. */
+      audience: string;
+      /** Format: int64 */
+      expires_in: number;
+      token_type: string;
+      workspace_id: string;
+    };
   };
   responses: never;
   parameters: never;
@@ -335,7 +583,7 @@ export interface operations {
       };
     };
     responses: {
-      /** @description ABAC authorization decision */
+      /** @description ABAC and workspace authorization decision */
       200: {
         headers: {
           [name: string]: unknown;
@@ -351,6 +599,33 @@ export interface operations {
         };
         content?: never;
       };
+    };
+  };
+  verify_github_actions: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Verified GitHub Actions run claims */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["GithubActionsClaims"];
+        };
+      };
+      /** @description Missing or invalid service key or GitHub OIDC token */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
       /** @description Verification service failure */
       500: {
         headers: {
@@ -360,7 +635,34 @@ export interface operations {
       };
     };
   };
-  create_owner_relationship: {
+  get_profile: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["UserCapabilityProfileResponse"];
+        };
+      };
+      /** @description Missing or invalid credentials */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  replace_profile: {
     parameters: {
       query?: never;
       header?: never;
@@ -369,18 +671,83 @@ export interface operations {
     };
     requestBody: {
       content: {
-        "application/json": components["schemas"]["CreateOwnerRelationshipRequest"];
+        "application/json": components["schemas"]["ReplaceUserCapabilityProfileRequest"];
       };
     };
     responses: {
+      /** @description Successful response */
       200: {
         headers: {
           [name: string]: unknown;
         };
         content: {
-          "application/json": components["schemas"]["RelationshipWriteResponse"];
+          "application/json": components["schemas"]["UserCapabilityProfileResponse"];
         };
       };
+      /** @description Invalid request */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Missing or invalid credentials */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Request failed validation */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  registry_token_jwks: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Public keys that verify registry tokens (JWK set) */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  check_workspace_action: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["CheckWorkspaceActionRequest"];
+      };
+    };
+    responses: {
+      /** @description Successful response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["WorkspaceActionDecision"];
+        };
+      };
+      /** @description Missing or invalid credentials */
       401: {
         headers: {
           [name: string]: unknown;
@@ -423,6 +790,37 @@ export interface operations {
       };
     };
   };
+  list_workspace_roles: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["WorkspaceRolesRequest"];
+      };
+    };
+    responses: {
+      /** @description Active workspace roles for the user */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["WorkspaceRolesResponse"];
+        };
+      };
+      /** @description Missing or invalid service key */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
   list_workspaces: {
     parameters: {
       query?: never;
@@ -432,6 +830,7 @@ export interface operations {
     };
     requestBody?: never;
     responses: {
+      /** @description Successful response */
       200: {
         headers: {
           [name: string]: unknown;
@@ -455,6 +854,7 @@ export interface operations {
       };
     };
     responses: {
+      /** @description Successful response */
       200: {
         headers: {
           [name: string]: unknown;
@@ -474,6 +874,7 @@ export interface operations {
     };
     requestBody?: never;
     responses: {
+      /** @description Successful response */
       200: {
         headers: {
           [name: string]: unknown;
@@ -495,6 +896,7 @@ export interface operations {
     };
     requestBody?: never;
     responses: {
+      /** @description Successful response */
       200: {
         headers: {
           [name: string]: unknown;
@@ -503,12 +905,14 @@ export interface operations {
           "application/json": components["schemas"]["Workspace"];
         };
       };
+      /** @description Caller lacks access to this workspace */
       403: {
         headers: {
           [name: string]: unknown;
         };
         content?: never;
       };
+      /** @description Requested resource not found */
       404: {
         headers: {
           [name: string]: unknown;
@@ -532,6 +936,7 @@ export interface operations {
       };
     };
     responses: {
+      /** @description Successful response */
       200: {
         headers: {
           [name: string]: unknown;
@@ -553,6 +958,7 @@ export interface operations {
     };
     requestBody?: never;
     responses: {
+      /** @description Successful response */
       200: {
         headers: {
           [name: string]: unknown;
@@ -560,6 +966,13 @@ export interface operations {
         content: {
           "application/json": components["schemas"]["Workspace"];
         };
+      };
+      /** @description The caller would have no active Workspace remaining */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };
@@ -574,6 +987,7 @@ export interface operations {
     };
     requestBody?: never;
     responses: {
+      /** @description Successful response */
       200: {
         headers: {
           [name: string]: unknown;
@@ -595,17 +1009,32 @@ export interface operations {
     };
     requestBody: {
       content: {
-        "application/json": components["schemas"]["UpsertMembershipRequest"];
+        "application/json": components["schemas"]["CreateMembershipRequest"];
       };
     };
     responses: {
+      /** @description Membership added when user_id is sent, or a pending invitation when email is sent */
       200: {
         headers: {
           [name: string]: unknown;
         };
         content: {
-          "application/json": components["schemas"]["WorkspaceMembership"];
+          "application/json": components["schemas"]["CreateMembershipResponse"];
         };
+      };
+      /** @description Exactly one of user_id or email is required, and email must be valid */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Caller is not an owner of this workspace */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };
@@ -621,6 +1050,7 @@ export interface operations {
     };
     requestBody?: never;
     responses: {
+      /** @description Successful response */
       200: {
         headers: {
           [name: string]: unknown;
@@ -643,10 +1073,11 @@ export interface operations {
     };
     requestBody: {
       content: {
-        "application/json": components["schemas"]["UpsertMembershipRequest"];
+        "application/json": components["schemas"]["UpdateMembershipRequest"];
       };
     };
     responses: {
+      /** @description Successful response */
       200: {
         headers: {
           [name: string]: unknown;
@@ -654,6 +1085,89 @@ export interface operations {
         content: {
           "application/json": components["schemas"]["WorkspaceMembership"];
         };
+      };
+    };
+  };
+  issue_registry_token: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        workspace_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Registry token issued for the workspace registry */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["RegistryTokenResponse"];
+        };
+      };
+      /** @description Caller is not a member of this workspace */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Requested resource not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  set_registry_url: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        workspace_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["SetRegistryUrlRequest"];
+      };
+    };
+    responses: {
+      /** @description Successful response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Workspace"];
+        };
+      };
+      /** @description registry_url must be an absolute https URL */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Caller is not an owner of this workspace */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Requested resource not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };

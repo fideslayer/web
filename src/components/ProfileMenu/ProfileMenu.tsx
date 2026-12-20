@@ -7,14 +7,8 @@ import { useAppSelector } from "../../app/hooks";
 import { selectAgentRuntimeAvailable } from "../../features/agent/agent-selectors";
 import { APP_PATHS } from "../../app/paths";
 import { menuPanelClassNames } from "../MenuPanel/menuPanelClassNames";
-import { type Locale, type TranslationKey, useTranslation } from "../../i18n";
-
-const languageOptions: Array<{ label: TranslationKey; value: Locale }> = [
-  { label: "app.settings.language.english", value: "en" },
-  { label: "app.settings.language.spanish", value: "es" },
-  { label: "app.settings.language.hebrew", value: "he" },
-  { label: "app.settings.language.hindi", value: "hi" },
-];
+import { useTranslation } from "../../i18n";
+import { LOCALE_OPTIONS } from "../../i18n/locale-endonyms";
 
 export interface ProfileMenuProperties {
   defaultOpened?: boolean;
@@ -71,17 +65,19 @@ export function ProfileMenu({ defaultOpened = false }: ProfileMenuProperties) {
               </Menu.Sub.Item>
             </Menu.Sub.Target>
             <Menu.Sub.Dropdown>
-              {languageOptions.map(({ label, value }) => {
+              {LOCALE_OPTIONS.map(([value, name]) => {
                 const selected = locale === value;
                 return (
                   <Menu.Sub.Item
                     key={value}
+                    lang={value}
+                    dir={value === "he" ? "rtl" : "ltr"}
                     rightSection={
                       selected ? <Check aria-hidden="true" size={16} /> : null
                     }
                     onClick={() => setLocale(value)}
                   >
-                    {t(label)}
+                    {name}
                   </Menu.Sub.Item>
                 );
               })}

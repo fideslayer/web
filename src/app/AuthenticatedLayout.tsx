@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
-import { AppIconLinks } from "./AppIconLinks";
+import { AppIconLinks } from "./head/AppIconLinks";
 import { AppShell } from "./AppShell";
 import { AppStateProvider } from "./state";
 import { isGatePagePath } from "./systems/[systemId]/enforcement-off/enforcement-off-params";

@@ -33,10 +33,12 @@ test("keeps the sign-in options after the email field loses focus", async () => 
           differentEmail={false}
           email=""
           formRef={{ current: null }}
+          lastUsed={false}
           onEmailChange={() => undefined}
           onSendCode={() => undefined}
           onSendLink={() => undefined}
           phase="idle"
+          signInState={{ kind: "first-visit" }}
         />
       </I18nProvider>
     </MantineProvider>,

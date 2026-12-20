@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useTranslation } from "../../../i18n";
 import type { SystemNextStep } from "./systemNextStep";
 import { systemNextStepDetails } from "./systemNextStepDetails";
-import { systemSetupChecklist } from "./systemSetupChecklist";
+import { systemSetupChecklist } from "./setup-checklist-and-progress/systemSetupChecklist";
 
 type SystemSetupChecklistViewProperties = {
   environmentsPath: string;

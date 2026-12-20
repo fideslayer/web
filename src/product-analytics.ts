@@ -12,6 +12,9 @@ export interface ProductAnalyticsConfig {
 }
 
 let started = false;
+// PostHog starts after the page is idle, later than the sign-in page can render. Events wait here until then.
+const pendingEventLimit = 20;
+const pendingEvents: string[] = [];
 let pendingIdentity: { subject: string; email?: string } | undefined;
 
 /** Drops URL query strings and fragments, so OAuth codes never leave the browser. */
@@ -83,6 +86,7 @@ export function initializeProductAnalytics(
     identify(pendingIdentity.subject, pendingIdentity.email);
     pendingIdentity = undefined;
   }
+  for (const name of pendingEvents.splice(0)) posthog.capture(name);
 }
 
 function identify(subject: string, email: string | undefined): void {
@@ -96,6 +100,12 @@ export function identifyProductAnalyticsUser(
 ): void {
   if (started) identify(subject, email);
   else pendingIdentity = { subject, email };
+}
+
+/** Sends one named product event. Before PostHog starts it keeps a few events and sends them at start. */
+export function captureProductAnalyticsEvent(name: string): void {
+  if (started) posthog.capture(name);
+  else if (pendingEvents.length < pendingEventLimit) pendingEvents.push(name);
 }
 
 /** Starts recording once the callback URL no longer carries OAuth params. */

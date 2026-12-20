@@ -1,6 +1,6 @@
-import { RUN_HISTORY_TRANSLATIONS } from "./run-history.translation";
+import { RUN_HISTORY_TRANSLATIONS } from "./run-history/run-history.translation";
 import { RUN_DELETE_CONFIRMATION_TRANSLATIONS } from "./run-delete-confirmation.translation";
-import { SYSTEM_RUN_HISTORY_RESOURCE_STATE_TRANSLATIONS } from "./system-run-history-resource-state.translation";
+import { SYSTEM_RUN_HISTORY_RESOURCE_STATE_TRANSLATIONS } from "./run-history/system-run-history-resource-state.translation";
 import { SYSTEM_RUNS_RESOURCE_STATE_TRANSLATIONS } from "./system-runs-resource-state.translation";
 
 export const RUNS_TRANSLATIONS = {
@@ -17,6 +17,10 @@ export const RUNS_TRANSLATIONS = {
     ...RUN_DELETE_CONFIRMATION_TRANSLATIONS.en,
     "ui.runs.executeLocal": "Run with my local agent",
     "ui.runs.executeRemote": "Run remotely",
+    "ui.workspaceRuns.description":
+      "Every Run in this workspace, newest first.",
+    "ui.workspaceRuns.newRun": "New run",
+    "ui.workspaceRuns.loading": "Loading Runs…",
     "ui.system.runsEyebrow": "System activity",
     "ui.system.runsTitle": "System Runs",
     "ui.system.runsDescription":

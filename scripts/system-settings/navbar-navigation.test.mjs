@@ -9,7 +9,7 @@ function read(path) {
 }
 
 test("System navigation renders as a tab bar below the top navbar", () => {
-  const tabStyles = read("app-shell-navigation-tabs.css");
+  const tabStyles = read("app-chrome/app-shell-navigation-tabs.css");
   const layout = [
     read("app/AuthenticatedLayout.tsx"),
     read("app/AppShell.tsx"),
