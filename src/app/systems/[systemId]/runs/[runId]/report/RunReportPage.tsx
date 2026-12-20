@@ -1,9 +1,7 @@
 import { useParams, useSearchParams } from "next/navigation";
 import { useRunEvidenceQuery } from "../../../../../queries/runDetails";
-import {
-  resolveRunVerdictState,
-  useGateVerdictQuery,
-} from "../verdict/run-verdict-state";
+import { useGateVerdictState } from "../verdict/run-verdict-gate";
+import { resolveRunVerdictState } from "../verdict/run-verdict-state";
 import { useRunReportQuery } from "./query/run-report-query";
 import { RunReportView } from "./RunReportView";
 
@@ -14,10 +12,10 @@ export function RunReportPage() {
   const search = useSearchParams()?.toString() ?? "";
   const evidenceQuery = useRunEvidenceQuery(runId);
   const reportQuery = useRunReportQuery(runId);
-  const gateQuery = useGateVerdictQuery(systemId);
+  const gate = useGateVerdictState(systemId);
   const evidence = evidenceQuery.data;
-  // A disabled gate query (no full SHA in the URL) is pending but not loading.
-  const loading = reportQuery.isPending || gateQuery.isLoading;
+  // The gate is idle (no full SHA in the URL) unless it is loading.
+  const loading = reportQuery.isPending || gate.kind === "loading";
 
   return (
     <RunReportView
@@ -26,15 +24,15 @@ export function RunReportPage() {
       state={
         loading || reportQuery.isError
           ? null
-          : resolveRunVerdictState(evidence?.run, gateQuery.data ?? null)
+          : resolveRunVerdictState(evidence?.run, gate)
       }
       report={reportQuery.data}
       manifest={(evidence?.artifact_manifest ?? []).filter(
         (artifact) => artifact.url != null,
       )}
       prUrl={
-        gateQuery.data?.run_id === runId
-          ? (gateQuery.data.pull_request?.url ?? null)
+        gate.kind === "verdict" && gate.verdict.run_id === runId
+          ? (gate.verdict.pull_request?.url ?? null)
           : null
       }
       search={search}
