@@ -19,6 +19,13 @@ export function isRegistryArtifact(url: string): boolean {
 const INLINE_TYPES =
   /^(image\/(png|jpeg|gif|webp)|video\/(mp4|webm)|text\/plain)$/;
 
+// A failed artifact load shows nothing in the UI, so the reason goes to the console. The message never holds the token.
+function logArtifactFailure(error: unknown): void {
+  console.error(
+    error instanceof Error ? error.message : "Artifact unavailable",
+  );
+}
+
 export async function fetchArtifactObjectUrl(url: string): Promise<string> {
   if (!isRegistryArtifact(url)) return url;
   const { baseUrl, token } = await getRegistryAccess();
@@ -52,7 +59,8 @@ export function useArtifactSource(url: string | null): string | null {
         objectUrl = resolved === url ? null : resolved;
         setSource(resolved);
       })
-      .catch(() => {
+      .catch((error: unknown) => {
+        logArtifactFailure(error);
         if (!cancelled) setSource(null);
       });
     return () => {
@@ -76,7 +84,8 @@ export function openArtifact(url: string): void {
         setTimeout(() => URL.revokeObjectURL(resolved), 60_000);
       }
     })
-    .catch(() => {
+    .catch((error: unknown) => {
+      logArtifactFailure(error);
       tab?.close();
     });
 }
