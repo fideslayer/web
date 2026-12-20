@@ -261,6 +261,17 @@ export const TRANSLATIONS_HI = {
   "ui.settings.workspaceName": "कार्यस्थान का नाम",
   "ui.settings.saveWorkspaceName": "कार्यस्थान का नाम सहेजें",
   "ui.settings.renameError": "हम कार्यस्थान का नाम अपडेट नहीं कर सके।",
+  "ui.settings.registryTitle": "रजिस्ट्री",
+  "ui.settings.registryDescription":
+    "यह कार्यस्थान जिस रजिस्ट्री को पढ़ता और लिखता है। इसे केवल कार्यस्थान के मालिक बदल सकते हैं।",
+  "ui.settings.registryUrlLabel": "रजिस्ट्री URL",
+  "ui.settings.registryUrlPlaceholder": "https://registry.example.com",
+  "ui.settings.registryUrlHosted":
+    "खाली छोड़ने पर FidesLayer की होस्ट की गई रजिस्ट्री उपयोग होती है।",
+  "ui.settings.registryUrlInvalid":
+    "एक https पता लिखें, जैसे https://registry.example.com।",
+  "ui.settings.registryUrlError": "हम रजिस्ट्री URL अपडेट नहीं कर सके।",
+  "ui.settings.saveRegistryUrl": "रजिस्ट्री URL सहेजें",
   "ui.settings.noWorkspaceSelected": "नाम बदलने से पहले एक कार्यस्थान चुनें",
   "app.layout.dynamicDashboard": "डायनेमिक डैशबोर्ड",
   "ui.home.selectedSystem": "चयनित सिस्टम",

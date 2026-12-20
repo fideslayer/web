@@ -269,6 +269,17 @@ export const TRANSLATIONS_ES = {
   "ui.settings.workspaceName": "Nombre del workspace",
   "ui.settings.saveWorkspaceName": "Guardar nombre del workspace",
   "ui.settings.renameError": "No pudimos actualizar el nombre del workspace.",
+  "ui.settings.registryTitle": "Registry",
+  "ui.settings.registryDescription":
+    "El registry que usa este workspace. Solo los propietarios del workspace pueden cambiarlo.",
+  "ui.settings.registryUrlLabel": "URL del registry",
+  "ui.settings.registryUrlPlaceholder": "https://registry.example.com",
+  "ui.settings.registryUrlHosted":
+    "Vacío usa el registry alojado de FidesLayer.",
+  "ui.settings.registryUrlInvalid":
+    "Escribe una dirección https, por ejemplo https://registry.example.com.",
+  "ui.settings.registryUrlError": "No pudimos actualizar la URL del registry.",
+  "ui.settings.saveRegistryUrl": "Guardar URL del registry",
   "ui.settings.noWorkspaceSelected":
     "Selecciona un workspace antes de cambiar su nombre",
   "app.layout.dynamicDashboard": "Panel dinámico",

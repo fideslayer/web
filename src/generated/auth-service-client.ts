@@ -127,6 +127,26 @@ export async function issueRegistryToken(
   return data;
 }
 
+export async function setWorkspaceRegistryUrl(
+  workspaceId: string,
+  registryUrl: string | null,
+) {
+  const { data, error, response } = await authServiceClient.PUT(
+    "/v1/workspaces/{workspace_id}/registry-url",
+    {
+      body: { registry_url: registryUrl },
+      params: { path: { workspace_id: workspaceId } },
+    },
+  );
+  if (response.status === 403) {
+    throw new Error("Only workspace owners can change the registry URL.");
+  }
+  if (error || !data) {
+    throw new Error("Unable to update the registry URL.");
+  }
+  return data;
+}
+
 export async function archiveWorkspace(workspaceId: string) {
   const { data, error } = await authServiceClient.POST(
     "/v1/workspaces/{workspace_id}/archive",

@@ -251,6 +251,16 @@ export const TRANSLATIONS_HE = {
   "ui.settings.workspaceName": "שם סביבת העבודה",
   "ui.settings.saveWorkspaceName": "שמירת שם סביבת העבודה",
   "ui.settings.renameError": "לא הצלחנו לעדכן את שם סביבת העבודה.",
+  "ui.settings.registryTitle": "רישום",
+  "ui.settings.registryDescription":
+    "הרישום שסביבת העבודה הזו קוראת ממנו וכותבת אליו. רק בעלי סביבת העבודה יכולים לשנות אותו.",
+  "ui.settings.registryUrlLabel": "כתובת הרישום",
+  "ui.settings.registryUrlPlaceholder": "https://registry.example.com",
+  "ui.settings.registryUrlHosted": "שדה ריק משתמש ברישום המתארח של FidesLayer.",
+  "ui.settings.registryUrlInvalid":
+    "הזינו כתובת https, למשל https://registry.example.com.",
+  "ui.settings.registryUrlError": "לא הצלחנו לעדכן את כתובת הרישום.",
+  "ui.settings.saveRegistryUrl": "שמירת כתובת הרישום",
   "ui.settings.noWorkspaceSelected": "יש לבחור סביבת עבודה לפני שינוי השם",
   "app.layout.dynamicDashboard": "לוח בקרה דינמי",
   "ui.home.selectedSystem": "מערכת נבחרת",
