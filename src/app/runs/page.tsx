@@ -72,7 +72,13 @@ export function RunsPage() {
         </Paper>
       ) : null}
       {runsQuery.isSuccess && runs.length > 0 ? (
-        <ul className="report-registry-list">
+        <Stack
+          component="ul"
+          gap="sm"
+          m={0}
+          p={0}
+          style={{ listStyle: "none" }}
+        >
           {runs.map((run) => {
             const flow = flows.find(({ id }) => id === run.flow_id);
             const verdict = runListVerdict(run);
@@ -120,7 +126,7 @@ export function RunsPage() {
               </li>
             );
           })}
-        </ul>
+        </Stack>
       ) : null}
     </section>
   );

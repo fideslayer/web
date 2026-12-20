@@ -61,7 +61,7 @@ export function CreateMenu({
           <Button
             leftSection={<Plus aria-hidden="true" size={16} />}
             radius="xl"
-            size="sm"
+            size="compact-sm"
           >
             {t("app.layout.create")}
           </Button>

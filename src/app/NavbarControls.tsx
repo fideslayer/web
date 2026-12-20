@@ -91,7 +91,7 @@ export function NavbarControls({
                 )
               : APP_PATHS.home
           }
-          size="sm"
+          size="compact-sm"
           variant="subtle"
         >
           {t("ui.runs.title")}
