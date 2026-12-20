@@ -13,6 +13,7 @@ import { sendMagicLink } from "./magic-link";
 import { useSendEmailCode } from "./use-send-email-code";
 import { SwissAuthLayout } from "./SwissAuthLayout";
 import type { SignInState } from "./sign-in-state/last-sign-in";
+import { captureSignInEvent } from "./sign-in-state/sign-in-events";
 
 type LoginWithRedirect = (options?: RedirectLoginOptions) => Promise<void>;
 
@@ -60,6 +61,7 @@ export default function UniversalEmailSignInView({
   // Email me a link is the primary action (Figma D3), so Enter sends the link.
   const handleSendLink = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    captureSignInEvent("sign_in_started");
     setPhase("sending");
     try {
       await sendMagicLink(address, returnTo, loginWithRedirect);

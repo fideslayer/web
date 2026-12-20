@@ -1,3 +1,4 @@
+import { useArtifactSource } from "../../../../../../artifact-access";
 import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
 import { APP_PATHS } from "../../../../../paths";
@@ -122,7 +123,7 @@ export function RunVerdictPage() {
       )}
       {bugVideo ? (
         <figure className="run-verdict-video">
-          <video controls preload="metadata" src={bugVideo} />
+          <BugVideo src={bugVideo} />
           <figcaption className="run-verdict-muted">
             {t("ui.runVerdict.bugVideoCaption")}
           </figcaption>
@@ -146,4 +147,10 @@ export function RunVerdictPage() {
       </div>
     </section>
   );
+}
+
+// Videos cannot send the scoped token, so the registry artifact loads as a blob.
+function BugVideo({ src }: { src: string }) {
+  const source = useArtifactSource(src);
+  return source ? <video controls preload="metadata" src={source} /> : null;
 }

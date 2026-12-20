@@ -86,6 +86,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/v1/registry-token/jwks.json": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Public keys that registries use to verify registry tokens. Empty when no key is configured. */
+    get: operations["registry_token_jwks"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/v1/service/workspace-actions/check": {
     parameters: {
       query?: never;
@@ -228,6 +245,22 @@ export interface paths {
     options?: never;
     head?: never;
     patch: operations["update_membership"];
+    trace?: never;
+  };
+  "/v1/workspaces/{workspace_id}/registry-token": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations["issue_registry_token"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
     trace?: never;
   };
   "/v1/workspaces/{workspace_id}/registry-url": {
@@ -467,6 +500,15 @@ export interface components {
         [key: string]: string;
       };
     };
+    RegistryTokenResponse: {
+      access_token: string;
+      /** @description Registry URL the token is valid for. Equals the `aud` claim. */
+      audience: string;
+      /** Format: int64 */
+      expires_in: number;
+      token_type: string;
+      workspace_id: string;
+    };
   };
   responses: never;
   parameters: never;
@@ -658,6 +700,24 @@ export interface operations {
       };
       /** @description Request failed validation */
       422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  registry_token_jwks: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Public keys that verify registry tokens (JWK set) */
+      200: {
         headers: {
           [name: string]: unknown;
         };
@@ -1025,6 +1085,42 @@ export interface operations {
         content: {
           "application/json": components["schemas"]["WorkspaceMembership"];
         };
+      };
+    };
+  };
+  issue_registry_token: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        workspace_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Registry token issued for the workspace registry */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["RegistryTokenResponse"];
+        };
+      };
+      /** @description Caller is not a member of this workspace */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Requested resource not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };

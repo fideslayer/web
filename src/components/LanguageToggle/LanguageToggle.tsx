@@ -1,12 +1,8 @@
 import { Button, Group, Stack, Text } from "@mantine/core";
 import { useTranslation } from "../../i18n";
-import { LOCALE_ENDONYMS } from "../../i18n/locale-endonyms";
+import { LOCALE_OPTIONS } from "../../i18n/locale-endonyms";
 import type { Locale } from "../../i18n";
 import "./language-toggle.css";
-
-const LOCALE_OPTIONS = Object.entries(LOCALE_ENDONYMS) as Array<
-  [Locale, string]
->;
 
 export function LanguageToggle({
   locale,

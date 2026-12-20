@@ -2,6 +2,7 @@ import Link from "next/link";
 import { APP_PATHS } from "../../../../../../../paths";
 import type { SummaryEvidenceRef } from "../../../../../../../../apiTypes";
 import { useRunReportText } from "../../i18n/run-report.translation";
+import { useArtifactSource } from "../../../../../../../../artifact-access";
 import { evidenceRows } from "../segments/evidence-rows";
 import type { EvidenceDialogProps } from "./EvidenceDialog";
 import "../../chrome/run-report-actions.css";
@@ -23,6 +24,7 @@ export function EvidenceBody(props: EvidenceDialogProps) {
     )
     .map((ref) => manifest.find((a) => a.artifact_id === ref.artifact_id))
     .find((a) => a?.url && a.content_type?.startsWith("image/"));
+  const shotSource = useArtifactSource(shot?.url ?? null);
   const rows = evidenceRows(evidence, shot?.artifact_id, manifest, t);
   const lines = evidence.flatMap((ref) =>
     ref.kind === "log" ? logs.slice(ref.start_line - 1, ref.end_line) : [],
@@ -35,7 +37,7 @@ export function EvidenceBody(props: EvidenceDialogProps) {
           <img
             alt={shot.label}
             className="evidence-dialog-shot"
-            src={shot.url ?? undefined}
+            src={shotSource ?? undefined}
           />
         ) : null}
         {rows.length > 0 ? (

@@ -28,14 +28,15 @@ const PLAN_TRANSLATIONS: Record<string, Record<string, string>> = {
   ...PLAN_LOCALES,
 };
 
-type Locale = keyof typeof PLAN_TRANSLATIONS;
-
 export type PlanTextKey = keyof typeof PLAN_EN;
 
 export function usePlanText() {
   const { locale } = useTranslation();
-  const dictionary: Record<string, string> =
-    PLAN_TRANSLATIONS[locale as Locale] ?? PLAN_EN;
+  const translations: Record<
+    string,
+    Record<string, string>
+  > = PLAN_TRANSLATIONS;
+  const dictionary = translations[locale] ?? PLAN_EN;
   return (key: PlanTextKey, variables: Record<string, string | number> = {}) =>
     (dictionary[key] ?? PLAN_EN[key]).replace(
       /\{([a-zA-Z0-9_]+)\}/g,

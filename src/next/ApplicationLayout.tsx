@@ -1,6 +1,6 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, type ReactNode } from "react";
-import type { AppState } from "@auth0/auth0-react";
+import type { AuthAppState } from "../auth/session/auth-session-types";
 import { AuthenticatedRoot } from "../auth/AuthenticatedRoot";
 import { AuthenticatedRoute } from "../auth/AuthenticatedRoute";
 import { AuthenticatedLayout } from "../app/AuthenticatedLayout";
@@ -14,7 +14,7 @@ export default function ApplicationLayout({
   const pathname = usePathname();
   const router = useRouter();
   const onRedirectCallback = useCallback(
-    (appState?: AppState) => {
+    (appState?: AuthAppState) => {
       const returnTo = appState?.returnTo;
       router.replace(
         returnTo?.startsWith("/") && !returnTo.startsWith("//")

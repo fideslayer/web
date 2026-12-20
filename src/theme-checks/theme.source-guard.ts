@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { expect } from "vitest";
 import { LEGACY_TOKEN_REPLACEMENTS } from "./theme.test-tokens";
@@ -104,7 +104,7 @@ function assertNoRawSharedLayoutRegressions() {
   }
 }
 
-export function assertDirectSemanticTokenUse(
+export async function assertDirectSemanticTokenUse(
   themes: { properties: Map<string, string> }[],
 ) {
   const files = execFileSync(
@@ -125,12 +125,14 @@ export function assertDirectSemanticTokenUse(
   const legacy = new RegExp(
     `(?:${LEGACY_TOKEN_REPLACEMENTS.map(([legacy]) => legacy).join("|")})(?![\\w-])`,
   );
+  const sources = await Promise.all(
+    files.map(async (file) => ({
+      file,
+      source: await readFile(new URL(`../../${file}`, import.meta.url), "utf8"),
+    })),
+  );
   let references = 0;
-  for (const file of files) {
-    const source = readFileSync(
-      new URL(`../../${file}`, import.meta.url),
-      "utf8",
-    );
+  for (const { file, source } of sources) {
     const tokens = source.matchAll(/(--[\w-]+)["']?\s*:|var\(\s*(--[\w-]+)/g);
     for (const [, declaration, reference] of tokens) {
       const token = declaration ?? reference;

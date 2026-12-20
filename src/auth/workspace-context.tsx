@@ -10,7 +10,7 @@ import type { ReactNode } from "react";
 import { useWorkspacesQuery } from "../app/queries/workspaces/useWorkspacesQuery";
 import { UnauthorizedWorkspaceRequestError } from "../generated/auth-service-client";
 import type { components } from "../generated/auth-service";
-import { setRegistryBaseUrl } from "../registry/base-url";
+import { setActiveRegistryWorkspace } from "../registry/registry-access";
 
 type Workspace = components["schemas"]["Workspace"];
 
@@ -78,13 +78,10 @@ export function WorkspaceContextProvider({
     );
   }, [workspaceIds]);
 
-  const selectedRegistryUrl = workspaces.find(
-    ({ id }) => id === selectedWorkspaceId,
-  )?.registry_url;
-  // Layout effect: registry queries start in passive effects, so the base must be set first.
+  // Layout effect: registry queries start in passive effects, so the workspace must be set first.
   useLayoutEffect(() => {
-    setRegistryBaseUrl(selectedRegistryUrl);
-  }, [selectedRegistryUrl]);
+    setActiveRegistryWorkspace(selectedWorkspaceId);
+  }, [selectedWorkspaceId]);
 
   const value = useMemo<WorkspaceContextValue>(
     () => ({

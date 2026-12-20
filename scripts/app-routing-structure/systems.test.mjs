@@ -282,7 +282,7 @@ test("system access management edits persisted members through the API", () => {
   );
   assert.match(
     surface,
-    /accessTokenProvider/,
-    "members API calls should carry the current JWT",
+    /requestApi/,
+    "members API calls should go through requestApi with the scoped token",
   );
 });

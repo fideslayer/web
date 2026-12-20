@@ -11,7 +11,7 @@
   margin: var(--fl-layout-space-2) 0 0;
 }
 .vcov-todo {
-  padding-inline-start: 1.25rem;
+  padding-inline-start: var(--fl-layout-space-5);
 }
 .vcov-button {
   background: var(--fl-color-ink);

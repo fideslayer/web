@@ -1,4 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+vi.mock("../../registry/registry-access", () => ({
+  currentRegistryAccess: () => ({ baseUrl: "https://r.test", token: "t" }),
+}));
 import {
   auth0TokenFailureDiagnostic,
   clearAuth0TokenFailureSuppression,
@@ -31,10 +34,8 @@ describe("Auth0 token failure diagnostics", () => {
     expect(diagnostic).not.toHaveProperty("token");
   });
 
-  it("posts the sanitized diagnostic without an authorization header", async () => {
-    const fetchMock = vi
-      .fn()
-      .mockResolvedValue(new Response(null, { status: 202 }));
+  it("posts the sanitized diagnostic to the workspace registry", async () => {
+    const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
     const diagnostic = auth0TokenFailureDiagnostic({
       description: "access denied",
@@ -44,13 +45,17 @@ describe("Auth0 token failure diagnostics", () => {
 
     await reportAuth0TokenFailure(diagnostic, "api");
 
-    expect(fetchMock).toHaveBeenCalledWith("/api/v1/client-auth/diagnostics", {
-      body: expect.stringContaining('"failure":"access_denied"'),
-      credentials: "omit",
-      headers: { "content-type": "application/json" },
-      keepalive: true,
-      method: "POST",
-    });
+    expect(fetchMock).toHaveBeenCalledWith(
+      "https://r.test/api/v1/client-auth/diagnostics",
+      expect.objectContaining({
+        body: expect.stringContaining('"failure":"access_denied"'),
+        credentials: "omit",
+        headers: {
+          "content-type": "application/json",
+        },
+        method: "POST",
+      }),
+    );
   });
 
   it("reports consent failures once until token acquisition recovers", async () => {

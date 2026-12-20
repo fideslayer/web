@@ -1,17 +1,20 @@
-import { lazy, Suspense, useState } from "react";
-import type { RedirectLoginOptions } from "@auth0/auth0-react";
+import { lazy, Suspense, useEffect, useState } from "react";
+import type { AuthLoginOptions } from "../session/auth-session-types";
 import { Masthead } from "../../components/Masthead";
 import { SectionHeader } from "../../components/SectionHeader";
 import type { EmailEntryPhase } from "../../components/UniversalEmailSignInPage/EmailEntryContent";
 import { useTranslation } from "../../i18n";
+import { authProviderKind } from "../authConfig";
 import { SwissAuthLayout } from "../SwissAuthLayout";
 import {
   chooseSignInState,
   readLastSignIn,
   type LastSignIn,
 } from "../sign-in-state/last-sign-in";
+import { captureSignInEvent } from "../sign-in-state/sign-in-events";
+import { OidcSignInPrompt } from "./OidcSignInPrompt";
 
-type LoginWithRedirect = (options?: RedirectLoginOptions) => Promise<void>;
+type LoginWithRedirect = (options?: AuthLoginOptions) => Promise<void>;
 
 const UniversalEmailSignInView = lazy(
   () => import("../UniversalEmailSignInView"),
@@ -42,6 +45,18 @@ export function UniversalEmailSignIn({
       lastSignInOverride === undefined ? readLastSignIn() : lastSignInOverride,
     ),
   );
+  useEffect(() => {
+    captureSignInEvent("sign_in_viewed");
+  }, []);
+  // Email-code and magic-link need Auth0 endpoints. OIDC mode signs in by redirect only.
+  if (authProviderKind === "oidc") {
+    return (
+      <OidcSignInPrompt
+        loginWithRedirect={loginWithRedirect}
+        returnTo={returnTo}
+      />
+    );
+  }
   return (
     <Suspense
       fallback={

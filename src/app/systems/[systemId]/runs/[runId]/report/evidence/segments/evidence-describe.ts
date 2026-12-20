@@ -4,6 +4,9 @@ import type {
 } from "../../../../../../../../apiTypes";
 import type { RunReportTranslationKey } from "../../i18n/run-report.translation";
 
+/** The part of a manifest entry that names an artifact. */
+export type EvidenceArtifact = Pick<ArtifactReference, "artifact_id" | "label">;
+
 export type ReportTranslator = (
   key: RunReportTranslationKey,
   variables?: Record<string, string | number>,
@@ -21,7 +24,7 @@ export function formatClock(ms: number): string {
 
 /** Returns the label of an artifact from the manifest, or a generic word when it is missing. */
 export function artifactLabel(
-  manifest: readonly ArtifactReference[],
+  manifest: readonly EvidenceArtifact[],
   artifactId: string,
   t: ReportTranslator,
 ): string {
@@ -62,7 +65,7 @@ export function dialogTitle(
  */
 export function describeEvidence(
   ref: SummaryEvidenceRef,
-  manifest: readonly ArtifactReference[],
+  manifest: readonly EvidenceArtifact[],
   t: ReportTranslator,
 ): string {
   switch (ref.kind) {

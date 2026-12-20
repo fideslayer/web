@@ -1,10 +1,8 @@
-import type {
-  ArtifactReference,
-  SummaryEvidenceRef,
-} from "../../../../../../../../apiTypes";
+import type { SummaryEvidenceRef } from "../../../../../../../../apiTypes";
 import {
   artifactLabel,
   formatClock,
+  type EvidenceArtifact,
   type ReportTranslator,
 } from "./evidence-describe";
 
@@ -14,7 +12,7 @@ export type EvidenceRow = { label: string; value: string };
 function detailRow(
   ref: Exclude<SummaryEvidenceRef, { kind: "step" }>,
   shotId: string | undefined,
-  manifest: readonly ArtifactReference[],
+  manifest: readonly EvidenceArtifact[],
   t: ReportTranslator,
 ): EvidenceRow {
   switch (ref.kind) {
@@ -55,7 +53,7 @@ function detailRow(
 export function evidenceRows(
   evidence: readonly SummaryEvidenceRef[],
   shotId: string | undefined,
-  manifest: readonly ArtifactReference[],
+  manifest: readonly EvidenceArtifact[],
   t: ReportTranslator,
 ): EvidenceRow[] {
   const step = evidence.find((ref) => ref.kind === "step");

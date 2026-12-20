@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+
 const clientEnvironmentNames = [
   "VITE_AGENT_RUNTIME_ORIGIN",
   "VITE_AGENT_RUNTIME_URL",
@@ -8,7 +10,12 @@ const clientEnvironmentNames = [
   "VITE_AUTH0_CLIENT_ID",
   "VITE_AUTH0_DOMAIN",
   "VITE_AUTH0_EMAIL_CONNECTION",
+  "VITE_AUTH_PROVIDER",
   "VITE_DEV_AUTH_BYPASS",
+  "VITE_OIDC_AUDIENCE",
+  "VITE_OIDC_AUTHORITY",
+  "VITE_OIDC_CLIENT_ID",
+  "VITE_OIDC_SCOPE",
   "VITE_OTEL_COLLECTOR_ORIGIN",
   "VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT",
   "VITE_POSTHOG_HOST",
@@ -22,8 +29,10 @@ const publicClientEnvironment = Object.fromEntries(
     process.env[name] ?? process.env[`NEXT_PUBLIC_${name}`],
   ]),
 );
-const apiOrigin =
-  process.env.API_ORIGIN ?? process.env.VITE_API_ORIGIN ?? "http://api:8787";
+// The agent proxy only exists while the user-facing agent is on (src/agent/agentRuntime.ts).
+const userFacingAgentEnabled = /userFacingAgentEnabled\s*=\s*true/.test(
+  readFileSync(new URL("./src/agent/agentRuntime.ts", import.meta.url), "utf8"),
+);
 const agentRuntimeOrigin =
   process.env.AGENT_RUNTIME_ORIGIN ??
   process.env.VITE_AGENT_RUNTIME_ORIGIN ??
@@ -44,12 +53,8 @@ const nextConfig = {
   async rewrites() {
     return [
       {
-        source: "/auth/v1/workspaces",
-        destination: "/api/internal/auth/workspaces",
-      },
-      {
-        source: "/auth/v1/workspaces/:path*",
-        destination: "/api/internal/auth/workspaces/:path*",
+        source: "/runtime-config.js",
+        destination: "/api/runtime-config",
       },
       {
         source: "/healthz",
@@ -59,18 +64,14 @@ const nextConfig = {
         source: "/.well-known/oauth-authorization-server",
         destination: "/api/oauth-authorization-server",
       },
-      {
-        source: "/api/copilotkit/:path*",
-        destination: `${agentRuntimeOrigin}/api/copilotkit/:path*`,
-      },
-      {
-        source: "/api/:path*",
-        destination: `${apiOrigin}/api/:path*`,
-      },
-      {
-        source: "/artifacts/:path*",
-        destination: `${apiOrigin}/artifacts/:path*`,
-      },
+      ...(userFacingAgentEnabled
+        ? [
+            {
+              source: "/api/copilotkit/:path*",
+              destination: `${agentRuntimeOrigin}/api/copilotkit/:path*`,
+            },
+          ]
+        : []),
       {
         source: "/v1/traces/:path*",
         destination: `${otlpOrigin}/v1/traces/:path*`,

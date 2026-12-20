@@ -1,6 +1,7 @@
 // cspell:disable
 import { useTranslation } from "../../i18n";
 import { MISS_LOCALES } from "./miss-form.translation.locales";
+import type { ChangeKind } from "../../coverage/coverage-types";
 
 const MISS_EN = {
   "ui.miss.formTitle": "Report a miss found late",
@@ -30,6 +31,17 @@ const MISS_TRANSLATIONS: Record<string, Record<string, string>> = {
 };
 
 export type MissTextKey = keyof typeof MISS_EN;
+
+/** The label key of each area kind. */
+export const MISS_KIND_KEYS: Record<ChangeKind, MissTextKey> = {
+  code: "ui.miss.kind.code",
+  dependencies: "ui.miss.kind.dependencies",
+  look_ui: "ui.miss.kind.look_ui",
+  email: "ui.miss.kind.email",
+  build_deploy: "ui.miss.kind.build_deploy",
+  config: "ui.miss.kind.config",
+  docs: "ui.miss.kind.docs",
+};
 
 export function useMissText() {
   const { locale } = useTranslation();
