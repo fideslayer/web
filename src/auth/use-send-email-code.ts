@@ -6,6 +6,7 @@ import {
   auth0RedirectUri,
   isDefaultAuth0Domain,
 } from "./authConfig";
+import { captureSignInEvent } from "./sign-in-state/sign-in-events";
 
 type LoginWithRedirect = (options?: RedirectLoginOptions) => Promise<void>;
 
@@ -30,6 +31,7 @@ export function useSendEmailCode({
 
   const sendCode = async () => {
     if (!formRef.current?.reportValidity()) return;
+    captureSignInEvent("sign_in_started");
     setCodeBusy(true);
     setCodeError(null);
     try {
