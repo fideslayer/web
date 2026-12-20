@@ -1,5 +1,8 @@
-import { HttpAgent, type RunAgentInput } from "@ag-ui/client";
-import { RunAgentInputSchema } from "@ag-ui/core/schemas";
+import {
+  HttpAgent,
+  RunAgentInputSchema,
+  type RunAgentInput,
+} from "@ag-ui/client";
 import { afterEach, vi } from "vitest";
 import { mountApprovalFixture } from "./write-approval-mount-fixture";
 import type { WriteApproval } from "./write-approval";

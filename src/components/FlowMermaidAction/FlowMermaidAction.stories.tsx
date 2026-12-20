@@ -1,5 +1,4 @@
-import { HttpAgent } from "@ag-ui/client";
-import { RunAgentInputSchema } from "@ag-ui/core/schemas";
+import { HttpAgent, RunAgentInputSchema } from "@ag-ui/client";
 import { CopilotKit } from "@copilotkit/react-core/v2";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Provider } from "react-redux";

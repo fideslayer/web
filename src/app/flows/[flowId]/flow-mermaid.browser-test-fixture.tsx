@@ -1,5 +1,8 @@
-import { HttpAgent, type RunAgentInput } from "@ag-ui/client";
-import { RunAgentInputSchema } from "@ag-ui/core/schemas";
+import {
+  HttpAgent,
+  RunAgentInputSchema,
+  type RunAgentInput,
+} from "@ag-ui/client";
 import { CopilotKit } from "@copilotkit/react-core/v2";
 import { MantineProvider } from "@mantine/core";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
