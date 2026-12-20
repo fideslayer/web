@@ -98,6 +98,11 @@ export function identifyProductAnalyticsUser(
   else pendingIdentity = { subject, email };
 }
 
+/** Sends one named product event. It does nothing until PostHog starts, so tests and screenshots stay silent. */
+export function captureProductAnalyticsEvent(name: string): void {
+  if (started) posthog.capture(name);
+}
+
 /** Starts recording once the callback URL no longer carries OAuth params. */
 export function resumeProductAnalyticsRecording(): void {
   if (!started || posthog.sessionRecordingStarted()) return;

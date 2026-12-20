@@ -3,6 +3,7 @@ import { Masthead } from "../../components/Masthead";
 import { SectionHeader } from "../../components/SectionHeader";
 import { useTranslation } from "../../i18n";
 import { SwissAuthLayout } from "../SwissAuthLayout";
+import { captureSignInEvent } from "../sign-in-state/sign-in-events";
 
 // OIDC mode has no email-code or magic-link step. The user signs in at the identity provider.
 export function OidcSignInPrompt({
@@ -30,6 +31,7 @@ export function OidcSignInPrompt({
       <button
         type="button"
         onClick={() => {
+          captureSignInEvent("sign_in_started");
           void loginWithRedirect({ appState: { returnTo } });
         }}
       >
