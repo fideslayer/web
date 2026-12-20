@@ -24,7 +24,7 @@ test("a System page leads to its Flow library", () => {
 });
 
 test("the System Flow library lists persisted flows and offers scoped creation", () => {
-  const systemFlowsRoute = source("next/SystemFlowsRoute.tsx");
+  const systemFlowsRoute = source("next/flow-routes/SystemFlowsRoute.tsx");
   const flowPage = source("app/systems/[systemId]/flows/page.tsx");
   const flowActions = source(
     "app/systems/[systemId]/flows/FlowCatalogRunActions.tsx",

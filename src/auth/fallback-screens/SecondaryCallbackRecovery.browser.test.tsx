@@ -5,7 +5,7 @@ import { restoreAuthRedirectPath } from "../auth-redirect";
 import {
   assistantDenialError,
   claimAssistantBootstrap,
-} from "../assistant-bootstrap";
+} from "../assistant-auth/assistant-bootstrap";
 import {
   CallbackFixture,
   observed,

@@ -1,7 +1,7 @@
 import {
   getRegistryAccess,
   setRegistryUserTokenProvider,
-} from "./registry-access";
+} from "./registry/registry-access";
 
 type AccessTokenProvider = () => Promise<string | null>;
 
@@ -21,7 +21,7 @@ export async function requestApi<T>(
     ...init,
     headers: {
       "content-type": "application/json",
-      Authorization: `Bearer ${token}`,
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...init?.headers,
     },
   });

@@ -1,7 +1,7 @@
 import { useTranslation } from "../../i18n";
-import { RegistryUrlSection } from "./RegistryUrlSection";
-import { WorkspaceLifecycleSection } from "./WorkspaceLifecycleSection";
-import { WorkspaceTransferSection } from "./WorkspaceTransferSection";
+import { RegistryUrlSection } from "./registry-url/RegistryUrlSection";
+import { WorkspaceLifecycleSection } from "./workspace-lifecycle/WorkspaceLifecycleSection";
+import { WorkspaceTransferSection } from "./workspace-transfer/WorkspaceTransferSection";
 import "./settings-page.css";
 
 export function SettingsPage() {

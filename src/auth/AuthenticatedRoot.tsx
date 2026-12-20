@@ -1,5 +1,7 @@
-import { Auth0Provider, type AppState } from "@auth0/auth0-react";
 import type { ReactNode } from "react";
+import { Auth0SessionProvider } from "./session/auth0-session";
+import type { AuthAppState } from "./session/auth-session-types";
+import { OidcSessionProvider } from "./session/oidc-session";
 import { SecondaryCallbackRecovery } from "./fallback-screens/SecondaryCallbackRecovery";
 import { MissingAuth0ConfigScreen } from "./fallback-screens/MissingAuth0ConfigScreen";
 import { restoreAuthRedirectPath } from "./auth-redirect";
@@ -7,8 +9,11 @@ import { restoreMagicLinkTransaction } from "./magic-link";
 import {
   auth0Config,
   authorizationParams,
+  authProviderKind,
   devAuthBypassEnabled,
-  missingAuth0ConfigKeys,
+  missingAuthConfigKeys,
+  oidcConfig,
+  oidcRedirectUri,
 } from "./authConfig";
 
 export function AuthenticatedRoot({
@@ -18,27 +23,37 @@ export function AuthenticatedRoot({
   onRedirectCallback = restoreAuthRedirectPath,
 }: {
   children: ReactNode;
-  onRedirectCallback?: (appState?: AppState) => void;
+  onRedirectCallback?: (appState?: AuthAppState) => void;
 }) {
   if (devAuthBypassEnabled) return <>{children}</>;
 
+  if (authProviderKind === "oidc") {
+    if (!oidcConfig) {
+      return <MissingAuth0ConfigScreen missing={missingAuthConfigKeys()} />;
+    }
+    return (
+      <OidcSessionProvider
+        config={oidcConfig}
+        onRedirectCallback={onRedirectCallback}
+        redirectUri={oidcRedirectUri}
+      >
+        {children}
+      </OidcSessionProvider>
+    );
+  }
+
   if (!auth0Config || !authorizationParams) {
-    return <MissingAuth0ConfigScreen missing={missingAuth0ConfigKeys()} />;
+    return <MissingAuth0ConfigScreen missing={missingAuthConfigKeys()} />;
   }
   // Before Auth0Provider mounts, so the SDK finds the transaction for a magic-link callback.
   restoreMagicLinkTransaction(auth0Config.clientId);
 
   return (
-    <Auth0Provider
+    <Auth0SessionProvider
       authorizationParams={authorizationParams}
-      cacheLocation="localstorage"
       clientId={auth0Config.clientId}
       domain={auth0Config.domain}
       onRedirectCallback={onRedirectCallback}
-      useRefreshTokens
-      useMrrt
-      // screenshot-policy: nonvisual-query-rewire
-      useRefreshTokensFallback
     >
       <SecondaryCallbackRecovery
         clientId={auth0Config.clientId}
@@ -48,6 +63,6 @@ export function AuthenticatedRoot({
       >
         {children}
       </SecondaryCallbackRecovery>
-    </Auth0Provider>
+    </Auth0SessionProvider>
   );
 }

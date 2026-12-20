@@ -7,7 +7,7 @@ import { workspaceUrlSegment } from "../auth/workspace-url";
 import { selectAgentRuntimeAvailable } from "../features/agent/agent-selectors";
 import { selectSystem } from "../features/system-navigation/system-navigation-slice";
 import { useTranslation } from "../i18n";
-import { AppIconLinks } from "./AppIconLinks";
+import { AppIconLinks } from "./head/AppIconLinks";
 import { AppHeader } from "./AppHeader/AppHeader";
 import { useAppDispatch, useAppSelector } from "./hooks";
 import { APP_PATHS } from "./paths";

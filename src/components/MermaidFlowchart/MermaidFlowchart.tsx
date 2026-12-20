@@ -1,8 +1,8 @@
 import { useComputedColorScheme } from "@mantine/core";
 import { useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "../../i18n";
-import { validateFlowchartSource } from "./flowchartSource";
-import { horizontalFlowchartSource } from "./horizontalFlowchartSource";
+import { validateFlowchartSource } from "./flowchart-source/flowchartSource";
+import { horizontalFlowchartSource } from "./flowchart-source/horizontalFlowchartSource";
 import "./MermaidFlowchart.css";
 
 type MermaidFlowchartProperties = {

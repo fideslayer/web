@@ -6,4 +6,5 @@ export const LOCAL_STORAGE_KEYS = {
   environmentPrompts: "fideslayer:web:environment-prompts",
   systems: "fideslayer:web:systems",
   runDetailDevMode: "fideslayer:web:run-detail-dev-mode",
+  lastSignIn: "fideslayer:web:last-sign-in",
 } as const;

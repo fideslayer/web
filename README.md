@@ -137,7 +137,7 @@ from the `api_audience` output of the canonical OpenTofu module in
 
 Route screenshot baselines live beside the actual App Router `page.next.tsx` in
 `app/<route>/screenshots/<state>.<viewport>.png`. The URL/output inventory is
-`scripts/route-screenshot-manifest.mjs`; dynamic folders retain parameter names,
+`scripts/route-manifest/route-screenshot-manifest.mjs`; dynamic folders retain parameter names,
 never fixture IDs. System captures use `/workspace/development/systems/...` and
 belong to `app/workspace/[workspaceName]/systems/[systemId]`. Overview, settings,
 and environments include desktop and mobile defaults. Distinct workspace detail
@@ -147,7 +147,7 @@ additional baselines.
 Run `pnpm screenshots:routes` to capture deterministic fixtures in isolated
 Playwright Chromium (fixed time, locale, timezone, and a 50-pixel unchanged
 threshold). Every screenshot command runs in the Playwright image pinned in
-`scripts/in-pinned-browser.sh`, so PNGs match across macOS and Linux.
+`scripts/pinned-browser/in-pinned-browser.sh`, so PNGs match across macOS and Linux.
 Docker must be running; the commands fail with a clear message if it is not.
 The runner builds and serves Next standalone with isolated mock API origins.
 Request interception keeps reused builds pointed at the current mocks.
@@ -157,8 +157,12 @@ The nightly checks reject modified, staged, or untracked screenshot PNGs in both
 `app` and `src`.
 
 Reusable Storybook component screenshots stay under `src/components`, with their
-separate collision map in `scripts/screenshot-paths.mjs`. The component generator
+separate collision map in `scripts/screenshot-tooling/screenshot-paths.mjs`. The component generator
 rejects stories outside that owner tree, preventing legacy route Storybook output.
 Existing `src/agent` screenshots and `screenshots/app-shell` navbar crops are
 component/shell evidence, not full route baselines. Mobile overflow smoke captures
 remain temporary diagnostic artifacts.
+
+## License
+
+The web app is source-available under the [Functional Source License, Version 1.1, ALv2 Future License](LICENSE.md) (FSL-1.1-ALv2). You may use it for any purpose except a competing use. Each version becomes available under the Apache License, Version 2.0, two years after its release.

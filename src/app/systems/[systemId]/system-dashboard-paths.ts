@@ -1,6 +1,6 @@
 import { systemFlowPath, workspaceSystemFlowPath } from "../../flow-navigation";
 import { APP_PATHS } from "../../paths";
-import { workspaceIdSystemPath } from "../../workspace-id-system-path";
+import { workspaceIdSystemPath } from "../../workspace-routing/workspace-id-system-path";
 
 type SystemDashboardPathContext = {
   systemId: string;
@@ -31,6 +31,8 @@ export function systemDashboardPaths({
       (workspaceName
         ? APP_PATHS.workspaceSystemFlows(workspaceName, systemId)
         : APP_PATHS.systemFlows(systemId)),
+    missNewPath:
+      workspacePath("misses/new") ?? APP_PATHS.systemMissNew(systemId),
     reportsPath:
       workspacePath("reports") ??
       (workspaceName

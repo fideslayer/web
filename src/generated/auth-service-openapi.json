@@ -329,6 +329,9 @@
         },
         "security": [
           {
+            "service_key": []
+          },
+          {
             "bearer_auth": []
           }
         ]
@@ -427,6 +430,9 @@
           }
         },
         "security": [
+          {
+            "service_key": []
+          },
           {
             "bearer_auth": []
           }
@@ -787,6 +793,9 @@
         },
         "security": [
           {
+            "service_key": []
+          },
+          {
             "bearer_auth": []
           }
         ]
@@ -812,7 +821,6 @@
           "requested_capabilities",
           "effective_capabilities",
           "can_request_write",
-          "account_status",
           "mfa_verified"
         ],
         "properties": {
@@ -1141,36 +1149,6 @@
           }
         }
       },
-      "RegistryTokenResponse": {
-        "type": "object",
-        "required": [
-          "access_token",
-          "token_type",
-          "expires_in",
-          "audience",
-          "workspace_id"
-        ],
-        "properties": {
-          "access_token": {
-            "type": "string"
-          },
-          "audience": {
-            "type": "string",
-            "description": "Registry URL the token is valid for. Equals the `aud` claim."
-          },
-          "expires_in": {
-            "type": "integer",
-            "format": "int64",
-            "minimum": 0
-          },
-          "token_type": {
-            "type": "string"
-          },
-          "workspace_id": {
-            "type": "string"
-          }
-        }
-      },
       "ReplaceUserCapabilityProfileRequest": {
         "type": "object",
         "required": ["requested_capabilities"],
@@ -1407,6 +1385,36 @@
             "propertyNames": {
               "type": "string"
             }
+          }
+        }
+      },
+      "RegistryTokenResponse": {
+        "type": "object",
+        "required": [
+          "access_token",
+          "token_type",
+          "expires_in",
+          "audience",
+          "workspace_id"
+        ],
+        "properties": {
+          "access_token": {
+            "type": "string"
+          },
+          "audience": {
+            "type": "string",
+            "description": "Registry URL the token is valid for. Equals the `aud` claim."
+          },
+          "expires_in": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "token_type": {
+            "type": "string"
+          },
+          "workspace_id": {
+            "type": "string"
           }
         }
       }
