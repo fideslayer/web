@@ -27,7 +27,11 @@ export function useAuth0Session(): AuthSession {
       login: loginWithRedirect,
       logout: ({ returnTo } = {}) =>
         logout({ logoutParams: returnTo ? { returnTo } : {} }),
-      getAccessToken: getAccessTokenSilently,
+      getAccessToken: async (options) => {
+        const token = await getAccessTokenSilently(options);
+        if (!token) throw new Error("Auth0 returned no access token.");
+        return token;
+      },
       getIdTokenClaims,
     }),
     [
