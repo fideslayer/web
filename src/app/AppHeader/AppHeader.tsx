@@ -12,7 +12,9 @@ import { useAppState } from "../state";
 import { CopyPromptGroup, type CopyState } from "./CopyPromptGroup";
 
 import "./AppHeader.css";
+import "./AppHeader-layout.css";
 import "./AppHeader-controls.css";
+import "./AppHeader-copy-preview.css";
 
 export type { CopyState } from "./CopyPromptGroup";
 

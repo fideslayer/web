@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { I18nProvider } from "../../../../../../../i18n";
 import { VerdictHeader } from "./VerdictHeader";
 
@@ -11,8 +11,12 @@ vi.mock("../../../../../../AppHeader/AppHeader", () => ({
 }));
 
 describe("VerdictHeader", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
   it("previews the exact prompt the button copies, with the run and the PR line", () => {
-    globalThis.location = { origin: "https://app.test" } as Location;
+    vi.stubGlobal("location", { origin: "https://app.test" });
     const html = renderToStaticMarkup(
       <I18nProvider initialLocale="en">
         <VerdictHeader

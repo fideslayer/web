@@ -58,7 +58,7 @@ test("a failed build still closes the mock servers", () => {
 
 test("the pinned browser container receives the timeout setting", () => {
   const wrapper = readFileSync(
-    join(root, "scripts/in-pinned-browser.sh"),
+    join(root, "scripts/pinned-browser/in-pinned-browser.sh"),
     "utf8",
   );
 

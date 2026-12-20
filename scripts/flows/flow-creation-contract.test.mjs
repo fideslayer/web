@@ -13,7 +13,7 @@ const assertTopFile = (path) =>
   assert.doesNotThrow(() => statSync(join(root, path)), `${path} should exist`);
 
 test("System Flow library is available from the Workspace and System scoped route", () => {
-  const systemFlowRoute = read("next/SystemFlowRoute.tsx");
+  const systemFlowRoute = read("next/flow-routes/SystemFlowRoute.tsx");
   const flowPage = read(
     "app/workspaces/[workspaceId]/systems/[systemId]/flow/page.tsx",
   );

@@ -1,4 +1,5 @@
 import { useTranslation } from "../../i18n";
+import { RegistryUrlSection } from "./registry-url/RegistryUrlSection";
 import { WorkspaceLifecycleSection } from "./workspace-lifecycle/WorkspaceLifecycleSection";
 import { WorkspaceTransferSection } from "./workspace-transfer/WorkspaceTransferSection";
 import "./settings-page.css";
@@ -15,6 +16,7 @@ export function SettingsPage() {
       </div>
       <WorkspaceTransferSection />
       <WorkspaceLifecycleSection />
+      <RegistryUrlSection />
       <div className="settings-card settings-link-card">
         <div>
           <h3>{t("ui.settings.systemsTitle")}</h3>

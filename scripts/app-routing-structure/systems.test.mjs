@@ -9,7 +9,7 @@ test("systems are managed as first-class cards with child environments", () => {
     "components/SettingsPage/EnvironmentSettings.tsx",
   );
   const environmentSettingsView = read(
-    "components/SettingsPage/environmentSettingsView.tsx",
+    "components/SettingsPage/environment-editor/environmentSettingsView.tsx",
   );
   const environmentRow = read(
     "components/SettingsPage/environment-list/EnvironmentRow.tsx",
@@ -79,7 +79,7 @@ test("system UI models flows and environments as sibling resources", () => {
   const environmentsPage = read("app/environments/page.tsx");
   const modelMap = read("components/SystemRunModel/SystemRunModelMap.tsx");
   const environmentSettingsView = read(
-    "components/SettingsPage/environmentSettingsView.tsx",
+    "components/SettingsPage/environment-editor/environmentSettingsView.tsx",
   );
   const integratedSetup = read(
     "components/RunSetupPage/IntegratedEnvironmentSetup.tsx",
@@ -145,7 +145,7 @@ test("all manual System creation starts on the dedicated Systems new page", () =
   );
   const state = read("app/state.tsx");
   const routeScreenshots = readFileSync(
-    join(root, "scripts/route-screenshot-manifest.mjs"),
+    join(root, "scripts/route-manifest/route-screenshot-manifest.mjs"),
     "utf8",
   );
   const surface = `${paths}\n${layout}\n${onboarding}\n${dashboard}\n${page}`;
@@ -248,7 +248,7 @@ test("system access management edits persisted members through the API", () => {
   const membersManager = read(
     "components/SettingsPage/system-members/SystemMembersManager.tsx",
   );
-  const memberQueries = read("app/queries/systemMembers.ts");
+  const memberQueries = read("app/queries/access/systemMembers.ts");
   const surface = `${api}\n${apiClient}\n${systemCard}\n${membersManager}\n${memberQueries}`;
   assert.match(
     surface,
@@ -282,7 +282,7 @@ test("system access management edits persisted members through the API", () => {
   );
   assert.match(
     surface,
-    /accessTokenProvider/,
-    "members API calls should carry the current JWT",
+    /requestApi/,
+    "members API calls should go through requestApi with the scoped token",
   );
 });

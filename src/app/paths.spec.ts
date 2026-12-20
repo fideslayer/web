@@ -35,6 +35,7 @@ describe("APP_PATHS", () => {
     expect(APP_PATHS.workspaceReport("acme & co", "report/1")).toBe(
       "/acme%20%26%20co/reports/report%2F1",
     );
+    expect(APP_PATHS.workspaceRuns("acme & co")).toBe("/acme%20%26%20co/runs");
     expect(APP_PATHS.workspaceNewRun("acme & co")).toBe(
       "/acme%20%26%20co/runs/new",
     );

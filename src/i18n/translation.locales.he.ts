@@ -25,6 +25,7 @@ export const TRANSLATIONS_LOCALES_HE = {
   "app.auth.config.section": "תצורה",
   "app.auth.config.title": "נדרשת הגדרת Auth0",
   "app.auth.error.title": "האימות נכשל",
+  "app.auth.signIn.oidcAction": "היכנס עם ספק הזהות שלך",
   "app.auth.signIn.action": "המשך עם Auth0",
   "app.auth.signIn.detail":
     "השתמש/י בחשבון Auth0 שלך כדי לגשת לזרימות, הרצות, ראיות והגדרות workspace מוגנות.",

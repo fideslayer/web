@@ -1,5 +1,16 @@
 import type { ClientAuthEvent } from "./auth0-client-diagnostic-event";
 
+import {
+  activeRegistryWorkspaceId,
+  currentRegistryAccess,
+} from "../../registry/registry-access";
+import {
+  clearRegistryDiagnosticOutbox,
+  sendRegistryDiagnostic,
+} from "../../registry/registry-diagnostic-outbox";
+
+const attributedPath = "/api/v1/client-auth/diagnostics/attributed";
+
 type TokenProvider = () => Promise<string>;
 let tokenProvider: TokenProvider | null = null;
 let identity: string | undefined;
@@ -12,6 +23,7 @@ export function setDiagnosticIdentity(nextIdentity: string | undefined) {
     generation += 1;
     tokenProvider = null;
     pending.length = 0;
+    clearRegistryDiagnosticOutbox();
   }
   return generation;
 }
@@ -48,30 +60,40 @@ export function attributeClientAuthEvent(
   else if (pending.length < 16) pending.push(event);
 }
 
+// Attribution sends with the scoped registry token of the active workspace, and only when its
+// subject is the signed-in user. The Auth0 token from the provider is never sent to the registry.
 async function sendAttribution(
   event: ClientAuthEvent,
   provider: TokenProvider,
   sessionGeneration: number,
 ) {
+  if (provider !== tokenProvider || sessionGeneration !== generation) return;
+  const access = currentRegistryAccess();
+  if (!access) {
+    sendRegistryDiagnostic(attributedPath, event, true);
+    return;
+  }
+  if (
+    access.workspaceId !== activeRegistryWorkspaceId() ||
+    tokenSubject(access.token) !== identity
+  )
+    return;
+  sendRegistryDiagnostic(attributedPath, event, true);
+}
+
+// The subject of a JWT payload, read without verifying: it only selects the send target.
+function tokenSubject(token: string): string | undefined {
   try {
-    const token = await provider();
-    if (
-      !token ||
-      provider !== tokenProvider ||
-      sessionGeneration !== generation
-    )
-      return;
-    await fetch("/api/v1/client-auth/diagnostics/attributed", {
-      body: JSON.stringify(event),
-      credentials: "omit",
-      headers: {
-        "content-type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-      keepalive: true,
-      method: "POST",
-    });
+    const payload = token.split(".")[1];
+    if (!payload) return undefined;
+    const claims: unknown = JSON.parse(
+      atob(payload.replace(/-/g, "+").replace(/_/g, "/")),
+    );
+    if (typeof claims !== "object" || claims === null) return undefined;
+    const subject = Object.getOwnPropertyDescriptor(claims, "sub")?.value;
+    return typeof subject === "string" ? subject : undefined;
   } catch {
-    // Best effort only: no recursive diagnostic requests or auth recovery changes.
+    console.warn("Registry token subject unreadable");
+    return undefined;
   }
 }

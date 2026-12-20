@@ -7,7 +7,9 @@ export interface RunTiming {
   started: string;
 }
 
-export function deriveRunTiming(run: Run): RunTiming {
+export function deriveRunTiming(
+  run: Pick<Run, "created_at" | "finished_at" | "reviewed_at">,
+): RunTiming {
   return {
     duration: formatDuration(run.created_at, run.finished_at),
     finished: formatDateTime(run.finished_at),
