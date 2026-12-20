@@ -55,8 +55,11 @@ export function useArtifactSource(url: string | null): string | null {
     let objectUrl: string | null = null;
     fetchArtifactObjectUrl(url)
       .then((resolved) => {
-        if (cancelled) return;
         objectUrl = resolved === url ? null : resolved;
+        if (cancelled) {
+          if (objectUrl) URL.revokeObjectURL(objectUrl);
+          return;
+        }
         setSource(resolved);
       })
       .catch((error: unknown) => {
