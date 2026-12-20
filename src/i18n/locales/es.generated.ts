@@ -162,6 +162,10 @@ export const TRANSLATIONS_ES = {
     "¿Eliminar temporalmente esta ejecución? Se conservarán su registro y artefactos.",
   "ui.runs.executeLocal": "Ejecutar con mi agente local",
   "ui.runs.executeRemote": "Ejecutar de forma remota",
+  "ui.workspaceRuns.description":
+    "Todas las ejecuciones de este espacio de trabajo, las más recientes primero.",
+  "ui.workspaceRuns.newRun": "Nueva ejecución",
+  "ui.workspaceRuns.loading": "Cargando ejecuciones…",
   "ui.system.runsEyebrow": "Actividad del sistema",
   "ui.system.runsTitle": "Ejecuciones del sistema",
   "ui.system.runsDescription":

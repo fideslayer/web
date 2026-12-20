@@ -152,6 +152,9 @@ export const TRANSLATIONS_HE = {
     "למחוק את ההרצה באופן רך? רשומת ההרצה והארטיפקטים שלה יישמרו.",
   "ui.runs.executeLocal": "הפעל עם הסוכן המקומי שלי",
   "ui.runs.executeRemote": "הפעלה מרחוק",
+  "ui.workspaceRuns.description": "כל הריצות במרחב העבודה, החדשות ראשונות.",
+  "ui.workspaceRuns.newRun": "ריצה חדשה",
+  "ui.workspaceRuns.loading": "טוען ריצות…",
   "ui.system.runsEyebrow": "פעילות מערכת",
   "ui.system.runsTitle": "הרצות מערכת",
   "ui.system.runsDescription":

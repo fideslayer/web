@@ -17,6 +17,10 @@ export const RUNS_TRANSLATIONS = {
     ...RUN_DELETE_CONFIRMATION_TRANSLATIONS.en,
     "ui.runs.executeLocal": "Run with my local agent",
     "ui.runs.executeRemote": "Run remotely",
+    "ui.workspaceRuns.description":
+      "Every Run in this workspace, newest first.",
+    "ui.workspaceRuns.newRun": "New run",
+    "ui.workspaceRuns.loading": "Loading Runs…",
     "ui.system.runsEyebrow": "System activity",
     "ui.system.runsTitle": "System Runs",
     "ui.system.runsDescription":
