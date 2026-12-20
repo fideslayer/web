@@ -78,6 +78,13 @@ export const TRANSLATIONS_ES = {
   "ui.systemsOverview.emptyTitle": "Aún no hay sistemas",
   "ui.systemsOverview.emptyDescription":
     "Crea tu primer sistema para definir el límite de producto/sitio que FidesLayer debe validar.",
+  "ui.connectAgent.title": "Conecta tu agente",
+  "ui.connectAgent.description":
+    "Añade el servidor MCP de FidesLayer a tu agente y pega el prompt.",
+  "ui.connectAgent.prompt":
+    "Conéctate al servidor MCP de FidesLayer en {url}. Inicia sesión cuando se te pida. Luego enumera mis espacios de trabajo y sistemas, y dime qué encuentras.",
+  "ui.connectAgent.docs":
+    "Lee la guía de conexión (se abre en una pestaña nueva)",
   "ui.flow.new": "Nuevo flujo",
   "ui.flow.systemId": "ID del sistema",
   "ui.flow.nameOptional": "Nombre (opcional)",
