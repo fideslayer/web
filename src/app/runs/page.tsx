@@ -19,7 +19,7 @@ import { systemRunDetailPath } from "../systems/[systemId]/runs/runNavigation";
 import { runListVerdict, runListVerdictWord } from "./runListVerdict";
 
 export function RunsPage() {
-  const { t } = useTranslation();
+  const { locale, t } = useTranslation();
   const { workspaceName } = useWorkspaceReportScope();
   const flowsQuery = useFlowsQuery();
   const runsQuery = useRunsQuery();
@@ -50,7 +50,7 @@ export function RunsPage() {
         </Text>
         {newRunButton}
       </Stack>
-      {runsQuery.isPending ? (
+      {runsQuery.isPending || flowsQuery.isPending ? (
         <Group aria-live="polite" gap="xs">
           <Loader size="sm" />
           <Text c="dimmed">{t("ui.workspaceRuns.loading")}</Text>
@@ -63,7 +63,7 @@ export function RunsPage() {
           </Button>
         </Alert>
       ) : null}
-      {runsQuery.isSuccess && runs.length === 0 ? (
+      {runsQuery.isSuccess && !flowsQuery.isPending && runs.length === 0 ? (
         <Paper className="empty" withBorder p="xl">
           <Stack align="flex-start">
             <Text>{t("ui.runs.none")}</Text>
@@ -71,7 +71,7 @@ export function RunsPage() {
           </Stack>
         </Paper>
       ) : null}
-      {runsQuery.isSuccess && runs.length > 0 ? (
+      {runsQuery.isSuccess && !flowsQuery.isPending && runs.length > 0 ? (
         <Stack
           component="ul"
           gap="sm"
@@ -103,7 +103,7 @@ export function RunsPage() {
                         {flow?.name ?? run.flow_id}
                       </Anchor>
                       <Text c="var(--fl-color-text-muted)" size="sm">
-                        {new Date(run.created_at).toLocaleString()}
+                        {new Date(run.created_at).toLocaleString(locale)}
                       </Text>
                     </Stack>
                     <Text
