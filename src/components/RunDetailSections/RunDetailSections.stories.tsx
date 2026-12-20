@@ -11,6 +11,7 @@ import { LogsSection } from "./LogsSection";
 import { AdapterStatusSection } from "./AdapterStatusSection";
 import { ParallelAgentSection } from "./ParallelAgentSection";
 import { EvidenceCaptureSummary } from "./EvidenceCaptureSummary";
+import { apiOnlyArtifactSummary } from "../../stories/evidence-fixtures/artifactSummaries";
 
 const meta = {
   title: "Components/RunDetailSections",
@@ -97,6 +98,10 @@ export const KubernetesLogsVisibleInDevMode: Story = {
 
 export const EvidenceCaptureRequiredMissing: Story = {
   render: () => <EvidenceCaptureSummary summary={evidence.artifact_summary} />,
+};
+
+export const ApiOnlyReport: Story = {
+  render: () => <EvidenceCaptureSummary summary={apiOnlyArtifactSummary} />,
 };
 
 export const DuplicateFallbackChildOutcomes: Story = {

@@ -1,4 +1,5 @@
 import { Auth0Provider, InMemoryCache, useAuth0 } from "@auth0/auth0-react";
+import { useCallback } from "react";
 import { createRoot } from "react-dom/client";
 import { Provider } from "react-redux";
 import { afterEach, expect, test, vi } from "vitest";
@@ -62,10 +63,20 @@ function seed(identity: string) {
 }
 function Probe() {
   const auth = useAuth0();
+  const { getAccessTokenSilently } = auth;
+  // Keep the adapter stable like the production one, or the token effect re-runs on every render.
+  const getAccessToken = useCallback<Parameters<typeof useApiTokenProvider>[1]>(
+    async (options) => {
+      const token = await getAccessTokenSilently(options);
+      if (!token) throw new Error("Auth0 returned no access token.");
+      return token;
+    },
+    [getAccessTokenSilently],
+  );
   renderedIdentity = auth.user?.sub;
   ready = useApiTokenProvider(
     auth.isAuthenticated,
-    auth.getAccessTokenSilently,
+    getAccessToken,
     auth.user?.sub,
     auth.getIdTokenClaims,
   ).isReady;

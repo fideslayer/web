@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,6 +13,10 @@ import {
 const { chromium } = playwright;
 const repoRoot = fileURLToPath(new URL("../../../..", import.meta.url));
 const appRoot = fileURLToPath(new URL("../..", import.meta.url));
+// The agent checks only apply while the agent is on (src/agent/agentRuntime.ts).
+const agentEnabled = /userFacingAgentEnabled\s*=\s*true/.test(
+  await readFile(join(appRoot, "src", "agent", "agentRuntime.ts"), "utf8"),
+);
 const port = 5187;
 const baseUrl = `http://127.0.0.1:${port}`;
 const screenshotTheme =
@@ -324,6 +328,8 @@ try {
     deviceScaleFactor: 2,
     isMobile: true,
   });
+  // A cold dev compile of one route can take longer than the 30 s default.
+  page.setDefaultNavigationTimeout(120_000);
   await page.addInitScript((theme) => {
     localStorage.setItem("fideslayer:web:theme", theme);
     sessionStorage.setItem(
@@ -402,7 +408,7 @@ try {
     for (const route of routes) {
       await page.goto(`${baseUrl}${route}`, { waitUntil: "load" });
       await page.waitForTimeout(700);
-      if (route === shellRoute) {
+      if (route === shellRoute && agentEnabled) {
         await page
           .getByRole("button", { name: "Open FidesLayer agent" })
           .waitFor({ state: "visible", timeout: 10_000 });
@@ -429,7 +435,9 @@ try {
         metrics.docScrollWidth > metrics.innerWidth + 1 ||
         metrics.bodyScrollWidth > metrics.innerWidth + 1 ||
         metrics.agentSidebarBottom > metrics.innerHeight + 1 ||
-        (route === shellRoute && !metrics.mobileAgentLauncherVisible) ||
+        (route === shellRoute &&
+          agentEnabled &&
+          !metrics.mobileAgentLauncherVisible) ||
         metrics.agentAddButtonVisible ||
         (metrics.agentSidebarBottom > 0 &&
           !metrics.mobileAgentLauncherVisible &&
@@ -475,27 +483,30 @@ try {
   }
   await page.setViewportSize(mobileViewports[0]);
   await page.goto(`${baseUrl}${shellRoute}`, { waitUntil: "load" });
-  await page.getByRole("button", { name: "Open FidesLayer agent" }).click();
-  // The dev server compiles /assistant on first open, which takes longer than 3 s on a cold cache.
-  await page
-    .locator(".agent-assistant-page")
-    .waitFor({ state: "visible", timeout: 60_000 });
-  const mobileAgentNavigation = await page.evaluate(() => ({
-    route: location.pathname,
-    assistantVisible: Boolean(
-      document.querySelector(".agent-assistant-page")?.getBoundingClientRect()
-        .width,
-    ),
-    docScrollWidth: document.documentElement.scrollWidth,
-    innerWidth: window.innerWidth,
-  }));
-  console.log(JSON.stringify({ mobileAgentNavigation }));
-  if (
-    mobileAgentNavigation.route !== "/assistant" ||
-    !mobileAgentNavigation.assistantVisible ||
-    mobileAgentNavigation.docScrollWidth > mobileAgentNavigation.innerWidth + 1
-  ) {
-    failures.push({ mobileAgentNavigation });
+  if (agentEnabled) {
+    await page.getByRole("button", { name: "Open FidesLayer agent" }).click();
+    // The dev server compiles /assistant on first open, which takes longer than 3 s on a cold cache.
+    await page
+      .locator(".agent-assistant-page")
+      .waitFor({ state: "visible", timeout: 60_000 });
+    const mobileAgentNavigation = await page.evaluate(() => ({
+      route: location.pathname,
+      assistantVisible: Boolean(
+        document.querySelector(".agent-assistant-page")?.getBoundingClientRect()
+          .width,
+      ),
+      docScrollWidth: document.documentElement.scrollWidth,
+      innerWidth: window.innerWidth,
+    }));
+    console.log(JSON.stringify({ mobileAgentNavigation }));
+    if (
+      mobileAgentNavigation.route !== "/assistant" ||
+      !mobileAgentNavigation.assistantVisible ||
+      mobileAgentNavigation.docScrollWidth >
+        mobileAgentNavigation.innerWidth + 1
+    ) {
+      failures.push({ mobileAgentNavigation });
+    }
   }
   for (const viewport of headerViewports) {
     await page.setViewportSize(viewport);
@@ -529,7 +540,8 @@ try {
   }
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto(`${baseUrl}${shellRoute}`, { waitUntil: "load" });
-  await page.locator(".user-facing-agent").waitFor({ state: "visible" });
+  if (agentEnabled)
+    await page.locator(".user-facing-agent").waitFor({ state: "visible" });
   await page.waitForTimeout(700);
   const agentDesktopLocator = page.locator(".agent-sidebar");
   const agentDesktopBounds =

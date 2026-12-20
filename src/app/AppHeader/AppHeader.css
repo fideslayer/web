@@ -48,6 +48,7 @@
 
 /* Figma Header Type=App: brand | workspace, then copy prompt, +, assistant, account. */
 .app-header {
+  --app-header-hit-size: 1.5rem;
   flex: 0 0 auto;
   min-width: 0;
   display: flex;
@@ -60,6 +61,7 @@
 .app-header-brand,
 .app-header-copy-group {
   display: flex;
+  min-height: var(--app-header-hit-size);
   align-items: center;
   gap: var(--fl-layout-space-2);
   color: inherit;
@@ -74,4 +76,10 @@
   width: 0.0625rem;
   height: 1rem;
   background: var(--fl-color-rule);
+}
+
+/* The brand link keeps its 24 px width when the header is narrow; flex shrink took it down to 16 px at 320 px. */
+.app-header-brand {
+  flex: none;
+  min-width: var(--app-header-hit-size);
 }

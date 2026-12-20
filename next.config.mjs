@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+
 const clientEnvironmentNames = [
   "VITE_AGENT_RUNTIME_ORIGIN",
   "VITE_AGENT_RUNTIME_URL",
@@ -27,8 +29,10 @@ const publicClientEnvironment = Object.fromEntries(
     process.env[name] ?? process.env[`NEXT_PUBLIC_${name}`],
   ]),
 );
-const apiOrigin =
-  process.env.API_ORIGIN ?? process.env.VITE_API_ORIGIN ?? "http://api:8787";
+// The agent proxy only exists while the user-facing agent is on (src/agent/agentRuntime.ts).
+const userFacingAgentEnabled = /userFacingAgentEnabled\s*=\s*true/.test(
+  readFileSync(new URL("./src/agent/agentRuntime.ts", import.meta.url), "utf8"),
+);
 const agentRuntimeOrigin =
   process.env.AGENT_RUNTIME_ORIGIN ??
   process.env.VITE_AGENT_RUNTIME_ORIGIN ??
@@ -60,14 +64,14 @@ const nextConfig = {
         source: "/.well-known/oauth-authorization-server",
         destination: "/api/oauth-authorization-server",
       },
-      {
-        source: "/api/copilotkit/:path*",
-        destination: `${agentRuntimeOrigin}/api/copilotkit/:path*`,
-      },
-      {
-        source: "/artifacts/:path*",
-        destination: `${apiOrigin}/artifacts/:path*`,
-      },
+      ...(userFacingAgentEnabled
+        ? [
+            {
+              source: "/api/copilotkit/:path*",
+              destination: `${agentRuntimeOrigin}/api/copilotkit/:path*`,
+            },
+          ]
+        : []),
       {
         source: "/v1/traces/:path*",
         destination: `${otlpOrigin}/v1/traces/:path*`,
