@@ -16,7 +16,7 @@
     "src/components/RunSetupPage/SetupHelp.tsx": ["exports"],
     "src/components/RunSetupPage/runEnvironment.ts": ["exports"],
     "src/components/RunSetupPage/runSetupValidation.ts": ["files"],
-    "public/runtime-config.js": ["files"]
+    "pages/api/runtime-config.next.ts": ["files"]
   },
   "ignore": ["design-system/**"]
 }

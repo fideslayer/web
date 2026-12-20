@@ -1,4 +1,7 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+beforeEach(() => {
+  vi.stubGlobal("window", { __AUTH_SERVICE_BASE_URL__: "https://auth.test" });
+});
 
 afterEach(() => {
   vi.resetModules();

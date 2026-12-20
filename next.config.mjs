@@ -49,16 +49,8 @@ const nextConfig = {
   async rewrites() {
     return [
       {
-        source: "/auth/v1/workspaces",
-        destination: "/api/internal/auth/workspaces",
-      },
-      {
-        source: "/auth/v1/workspaces/:path*",
-        destination: "/api/internal/auth/workspaces/:path*",
-      },
-      {
-        source: "/auth/v1/account",
-        destination: "/api/internal/auth/account",
+        source: "/runtime-config.js",
+        destination: "/api/runtime-config",
       },
       {
         source: "/healthz",
@@ -71,10 +63,6 @@ const nextConfig = {
       {
         source: "/api/copilotkit/:path*",
         destination: `${agentRuntimeOrigin}/api/copilotkit/:path*`,
-      },
-      {
-        source: "/api/:path*",
-        destination: `${apiOrigin}/api/:path*`,
       },
       {
         source: "/artifacts/:path*",

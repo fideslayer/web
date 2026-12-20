@@ -25,6 +25,10 @@ export default function RootLayout({
 }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en" data-theme="dark">
+      <head>
+        {/* Runtime settings must run before the app script reads them. */}
+        <script src="/runtime-config.js" />
+      </head>
       <body>
         <ApplicationClient>{children}</ApplicationClient>
       </body>
