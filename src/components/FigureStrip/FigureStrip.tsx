@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { BigFigure, type BigFigureTone } from "../BigFigure/BigFigure";
+import { FigureLinkSquare } from "./FigureLinkSquare";
 import "./figure-strip.css";
 
 const LIT_CLASS = "";
@@ -63,20 +63,13 @@ export function FigureStrip({
           }`;
           if (!square.href) return <span className={className} key={index} />;
           return (
-            <Link
-              aria-label={square.label}
+            <FigureLinkSquare
               className={className}
               href={square.href}
               key={square.id ?? index}
-              onBlur={() => onActive?.(null)}
-              onFocus={() => onActive?.(square)}
-              onMouseEnter={() => onActive?.(square)}
-              onMouseLeave={() => onActive?.(null)}
-            >
-              <span aria-hidden="true" className="figure-strip-tooltip">
-                {square.label}
-              </span>
-            </Link>
+              onActive={onActive}
+              square={square}
+            />
           );
         })}
       </div>

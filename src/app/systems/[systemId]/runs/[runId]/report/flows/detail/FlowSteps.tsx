@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import type { RunStepResult } from "../../../../../../../../apiTypes";
 import {
   StepRow,
@@ -33,6 +34,11 @@ export type FlowStepsProps = {
  */
 export function FlowSteps({ steps }: FlowStepsProps) {
   const t = useFlowPageText();
+  // The flow page loads its data async, so this list mounts after the first paint: scroll to the linked step now.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id) document.getElementById(id)?.scrollIntoView({ block: "start" });
+  }, []);
   return (
     <section className="flow-page-steps">
       <h2 className="run-report-label">{t("ui.flowPage.stepsLabel")}</h2>

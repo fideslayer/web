@@ -1,0 +1,91 @@
+import "../../../design-system/build/css/themes.css";
+import { createRoot } from "react-dom/client";
+import { MemoryRouter } from "react-router-dom";
+import { afterEach, expect, test } from "vitest";
+import { page, userEvent } from "vitest/browser";
+import { FigureStrip, type FigureSquare } from "./FigureStrip";
+
+let root: ReturnType<typeof createRoot> | undefined;
+let container: HTMLDivElement | undefined;
+
+afterEach(() => {
+  root?.unmount();
+  container?.remove();
+  root = undefined;
+  container = undefined;
+});
+
+const link = (index: number, label: string): FigureSquare => ({
+  result: "fail",
+  id: `s${index}`,
+  group: "g",
+  kind: "step",
+  label,
+  href: `#s${index}`,
+});
+
+function renderStrip(
+  results: FigureSquare[],
+  size: "large" | "small",
+  style: Partial<CSSStyleDeclaration> = {},
+) {
+  container = document.createElement("div");
+  Object.assign(container.style, { width: "360px", ...style });
+  document.body.append(container);
+  root = createRoot(container);
+  root.render(
+    <MemoryRouter>
+      <FigureStrip
+        caption="steps failed"
+        results={results}
+        size={size}
+        value="1/1"
+      />
+    </MemoryRouter>,
+  );
+}
+
+test("a step square keeps 8px of look and offers a 24px tall hit area", async () => {
+  renderStrip(
+    Array.from({ length: 6 }, (_, index) => link(index, `step ${index}`)),
+    "small",
+  );
+
+  await expect.poll(() => document.querySelectorAll("a").length).toBe(6);
+  const step = document.querySelector("a");
+  const box = step?.getBoundingClientRect();
+  expect(box?.width).toBe(8);
+  expect(box?.height).toBe(8);
+  expect(getComputedStyle(step ?? document.body, "::before").height).toBe(
+    "24px",
+  );
+  // 7px above the square is outside its look but inside its hit area.
+  const hit = document.elementFromPoint(
+    (box?.left ?? 0) + 4,
+    (box?.top ?? 0) - 7,
+  );
+  expect(hit).toBe(step);
+});
+
+test("the tooltip stays inside the viewport at the right edge", async () => {
+  const label = "a-flow-with-a-long-name-that-needs-the-room · Failed";
+  renderStrip(
+    Array.from({ length: 6 }, (_, index) => link(index, label)),
+    "large",
+    {
+      marginLeft: `${document.documentElement.clientWidth - 120}px`,
+      width: "120px",
+    },
+  );
+
+  await userEvent.hover(page.getByRole("link").last());
+
+  const tooltip = document.querySelectorAll<HTMLElement>(
+    ".figure-strip-tooltip",
+  )[5];
+  await expect.element(tooltip).toBeVisible();
+  await expect
+    .poll(() => tooltip.getBoundingClientRect().right)
+    .toBeLessThanOrEqual(document.documentElement.clientWidth);
+  expect(tooltip.getBoundingClientRect().left).toBeGreaterThanOrEqual(0);
+});
