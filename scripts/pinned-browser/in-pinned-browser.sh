@@ -10,7 +10,7 @@ set -eu
 # playwright-dependency-alignment test checks it. Bump the digest with the tag.
 # The digest is the linux/amd64 manifest, so every host renders on amd64.
 # Apple Silicon runs it under emulation, which is slower.
-PLAYWRIGHT_IMAGE="mcr.microsoft.com/playwright:v1.62.1-noble@sha256:c091b21d9fae78c76e85cd4356431e9b018402f172a214fc7d7a5e9a7e29d8ac"
+PLAYWRIGHT_IMAGE="mcr.microsoft.com/playwright:v1.66.0-noble@sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe"
 
 if [ "${PINNED_BROWSER:-}" = 1 ]; then
   export HOME=/tmp/home COREPACK_HOME=/tmp/corepack COREPACK_ENABLE_DOWNLOAD_PROMPT=0

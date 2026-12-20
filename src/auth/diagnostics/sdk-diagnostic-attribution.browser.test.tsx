@@ -65,7 +65,7 @@ function Probe() {
   renderedIdentity = auth.user?.sub;
   ready = useApiTokenProvider(
     auth.isAuthenticated,
-    auth.getAccessTokenSilently,
+    async (options) => (await auth.getAccessTokenSilently(options)) ?? "",
     auth.user?.sub,
     auth.getIdTokenClaims,
   ).isReady;

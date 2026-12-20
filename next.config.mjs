@@ -100,6 +100,16 @@ const nextConfig = {
   reactStrictMode: true,
   // PostHog's ingest proxy requires trailing slashes to reach upstream unchanged.
   skipTrailingSlashRedirect: true,
+  webpack(config) {
+    // react-resizable-panels reads React.Activity (React 19.2+) behind a guard and falls back to
+    // keep-mounted on React 18. Next turns the missing named export into a build error, so relax it
+    // for this package only.
+    config.module.rules.push({
+      test: /node_modules[\\/]react-resizable-panels[\\/]/,
+      parser: { exportsPresence: false },
+    });
+    return config;
+  },
 };
 
 export default nextConfig;

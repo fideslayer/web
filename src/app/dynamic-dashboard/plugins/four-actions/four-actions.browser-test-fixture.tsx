@@ -1,8 +1,5 @@
-import {
-  HttpAgent,
-  RunAgentInputSchema,
-  type RunAgentInput,
-} from "@ag-ui/client";
+import { HttpAgent, type RunAgentInput } from "@ag-ui/client";
+import { RunAgentInputSchema } from "@ag-ui/core/schemas";
 import { CopilotKit } from "@copilotkit/react-core/v2";
 import { act, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
