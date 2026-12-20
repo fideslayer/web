@@ -6,7 +6,7 @@ import {
 // Diagnostics that fire before any registry token exists wait here. The next token mint sends them.
 // Bounded, in memory only, and never holds a token: each entry is the sanitized event body.
 const MAX_QUEUED = 16;
-const queued: { path: string; body: string }[] = [];
+const queued: { path: string; body: string; authenticated: boolean }[] = [];
 
 export function clearRegistryDiagnosticOutbox(): void {
   queued.length = 0;
@@ -14,11 +14,18 @@ export function clearRegistryDiagnosticOutbox(): void {
 
 let subscribed = false;
 
-export function sendRegistryDiagnostic(path: string, body: unknown): void {
+// The credential-free diagnostics path rejects any Authorization header with 400, so only the
+// separately authenticated attribution path sends the scoped token.
+export function sendRegistryDiagnostic(
+  path: string,
+  body: unknown,
+  authenticated = false,
+): void {
   const access = currentRegistryAccess();
   const serialized = JSON.stringify(body);
   if (!access) {
-    if (queued.length < MAX_QUEUED) queued.push({ path, body: serialized });
+    if (queued.length < MAX_QUEUED)
+      queued.push({ path, body: serialized, authenticated });
     else console.warn("Auth diagnostic dropped: outbox full");
     // Subscribed on first use, so the flush runs once a token is minted.
     if (!subscribed) {
@@ -27,32 +34,37 @@ export function sendRegistryDiagnostic(path: string, body: unknown): void {
     }
     return;
   }
-  void post(access, path, serialized);
+  void post(access, path, serialized, authenticated);
 }
 
 function flush(): void {
   const access = currentRegistryAccess();
   if (!access) return;
-  for (const item of queued.splice(0)) void post(access, item.path, item.body);
+  for (const item of queued.splice(0))
+    void post(access, item.path, item.body, item.authenticated);
 }
 
 async function post(
   access: { baseUrl: string; token: string },
   path: string,
   body: string,
+  authenticated: boolean,
 ): Promise<void> {
   try {
-    await fetch(`${access.baseUrl}${path}`, {
+    const response = await fetch(`${access.baseUrl}${path}`, {
       body,
       credentials: "omit",
       headers: {
         "content-type": "application/json",
-        Authorization: `Bearer ${access.token}`,
+        ...(authenticated ? { Authorization: `Bearer ${access.token}` } : {}),
       },
       keepalive: true,
       method: "POST",
     });
+    if (!response.ok)
+      console.warn("Auth diagnostic rejected", { status: response.status });
   } catch {
-    // Diagnostics must never affect recovery or recursively acquire failed tokens.
+    // Best effort: a failed report must never affect recovery or recursively report itself (status only, no error text).
+    console.warn("Auth diagnostic not sent");
   }
 }

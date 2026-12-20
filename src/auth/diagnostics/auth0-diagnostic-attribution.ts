@@ -70,7 +70,7 @@ async function sendAttribution(
   if (provider !== tokenProvider || sessionGeneration !== generation) return;
   const access = currentRegistryAccess();
   if (!access) {
-    sendRegistryDiagnostic(attributedPath, event);
+    sendRegistryDiagnostic(attributedPath, event, true);
     return;
   }
   if (
@@ -78,7 +78,7 @@ async function sendAttribution(
     tokenSubject(access.token) !== identity
   )
     return;
-  sendRegistryDiagnostic(attributedPath, event);
+  sendRegistryDiagnostic(attributedPath, event, true);
 }
 
 // The subject of a JWT payload, read without verifying: it only selects the send target.
@@ -93,6 +93,7 @@ function tokenSubject(token: string): string | undefined {
     const subject = Object.getOwnPropertyDescriptor(claims, "sub")?.value;
     return typeof subject === "string" ? subject : undefined;
   } catch {
+    console.warn("Registry token subject unreadable");
     return undefined;
   }
 }

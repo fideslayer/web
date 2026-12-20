@@ -52,7 +52,6 @@ describe("Auth0 token failure diagnostics", () => {
         credentials: "omit",
         headers: {
           "content-type": "application/json",
-          Authorization: "Bearer t",
         },
         method: "POST",
       }),
