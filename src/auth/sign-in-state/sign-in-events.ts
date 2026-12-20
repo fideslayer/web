@@ -1,6 +1,6 @@
 import { captureProductAnalyticsEvent } from "../../product-analytics";
 
-// Every sign-in event, in the order a successful sign-in sends them.
+/** Every sign-in event, in the order a successful sign-in sends them. The spec checks each one is sent. @public */
 export const SIGN_IN_EVENTS = [
   "sign_in_viewed",
   "sign_in_started",
