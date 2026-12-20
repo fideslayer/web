@@ -16,7 +16,10 @@
   align-items: center;
   gap: var(--fl-layout-space-2);
   height: auto;
-  min-height: 0;
+  /* WCAG 2.2 SC 2.5.8: a 24 px hit area; the 1rem icons and text stay centered, so the Figma look holds. */
+  min-height: var(--app-header-hit-size);
+  min-width: var(--app-header-hit-size);
+  justify-content: center;
   padding: 0;
   border: 0;
   border-radius: 0;
