@@ -49,7 +49,7 @@
 }
 .connect-agent-card {
   display: grid;
-  gap: 0.5rem;
+  gap: var(--fl-layout-space-2);
 }
 .connect-agent-card h3,
 .connect-agent-card p {
@@ -57,9 +57,9 @@
 }
 .connect-agent-fields {
   display: grid;
-  gap: 0.25rem 1rem;
+  gap: var(--fl-layout-space-1) var(--fl-layout-space-4);
   grid-template-columns: max-content minmax(0, 1fr);
-  margin: 0.25rem 0;
+  margin: var(--fl-layout-space-1) 0;
 }
 .connect-agent-fields dt {
   color: var(--fl-color-text-muted);
@@ -78,7 +78,7 @@
   align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: var(--fl-layout-space-4);
 }
 @media (max-width: 47.5rem) {
   .connect-agent-fields {
