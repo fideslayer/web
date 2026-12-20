@@ -161,6 +161,9 @@ export const TRANSLATIONS_HI = {
     "क्या इस रन को सॉफ्ट-डिलीट करें? इसका निष्पादन रिकॉर्ड और आर्टिफैक्ट सुरक्षित रहेंगे।",
   "ui.runs.executeLocal": "मेरे स्थानीय एजेंट के साथ चलाएं",
   "ui.runs.executeRemote": "दूरस्थ रूप से चलाएं",
+  "ui.workspaceRuns.description": "इस वर्कस्पेस के सभी रन, नए पहले।",
+  "ui.workspaceRuns.newRun": "नया रन",
+  "ui.workspaceRuns.loading": "रन लोड हो रहे हैं…",
   "ui.system.runsEyebrow": "सिस्टम गतिविधि",
   "ui.system.runsTitle": "सिस्टम रन",
   "ui.system.runsDescription":

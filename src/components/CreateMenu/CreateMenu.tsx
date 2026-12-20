@@ -59,12 +59,11 @@ export function CreateMenu({
       >
         <Menu.Target>
           <Button
-            aria-label={t("app.layout.create")}
-            p={8}
+            leftSection={<Plus aria-hidden="true" size={16} />}
             radius="xl"
             size="sm"
           >
-            <Plus aria-hidden="true" size={16} />
+            {t("app.layout.create")}
           </Button>
         </Menu.Target>
         <Menu.Dropdown aria-label={t("app.layout.createMenuAria")}>
