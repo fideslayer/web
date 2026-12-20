@@ -48,6 +48,7 @@
 
 /* Figma Header Type=App: brand | workspace, then copy prompt, +, assistant, account. */
 .app-header {
+  --app-header-hit-size: 1.5rem;
   flex: 0 0 auto;
   min-width: 0;
   display: flex;
@@ -60,6 +61,7 @@
 .app-header-brand,
 .app-header-copy-group {
   display: flex;
+  min-height: var(--app-header-hit-size);
   align-items: center;
   gap: var(--fl-layout-space-2);
   color: inherit;
