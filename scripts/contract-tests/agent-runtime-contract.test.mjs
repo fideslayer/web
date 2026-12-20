@@ -63,6 +63,7 @@ test("the availability probe reaches the CopilotKit base path without a redirect
   assert.doesNotMatch(mobileSmoke, /path === "\/api\/copilotkit\/info"/);
   assert.match(nextConfig, /source: "\/api\/copilotkit\/:path\*"/);
   assert.match(nextConfig, /user-facing-agent-runtime:8787/);
+  assert.match(nextConfig, /userFacingAgentEnabled\s*\?\s*\[/);
 });
 
 test("the browser forwards the MCP bearer token to runtime discovery and execution", async () => {
