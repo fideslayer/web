@@ -15,8 +15,9 @@ Web moves from the original dark, rounded, colourful look to the Swiss design: i
 ## Done
 
 - Tokens pinned (#866).
-- Atoms and molecules: `TextLink`, `FlowLine`, `StepRow`, `BigFigure`, `QuickAction`, `VideoPlayer`, `MetaRow`, `FactRow`, `IndexRow`, `Chip`, `OptionRow`, `MultiSelect`, `AccessCell`, `AccessTable`, `AgentPrompt`, `PromptPreview`, `WorkspaceScopeRow`.
-- Screens: 404, checking session, session expired, authentication failed, Auth0 configuration required, email sign-in and code entry, MCP approval, NO RUN verdict page.
+- Atoms and molecules: `TextLink` (#868), `FlowLine` and `StepRow` (#870), `BigFigure` and `QuickAction` (#869), `VideoPlayer` (#871), `MetaRow`, `FactRow` and `IndexRow` (#873), `Chip`, `OptionRow` and `MultiSelect` (#876), `AccessCell` and the access table (#877), `AgentPrompt` and `PromptPreview` (#872), `WorkspaceScopeRow` (#878), `Disclosure` (#875).
+- Screens: 404 (#805), checking session (#806), session expired (#809), authentication failed (#844), Auth0 configuration required (#832), email sign-in (#886), email code entry (#881, #882), MCP approval (#807), NO RUN verdict page (#905).
+- Theme and language toggles (#1231).
 
 ## Still on the old design
 
