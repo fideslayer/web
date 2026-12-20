@@ -4,8 +4,8 @@ import { isAuthCallbackPath } from "../callback/auth-callback-path";
 import { recordSuccessfulSignIn } from "./last-sign-in";
 import { captureSignInEvent } from "./sign-in-events";
 
-// Runs after Auth0 settles. A signed-in user is identified, and the sign-in is saved
-// on this device. Nothing is saved on form submit, only once the session exists.
+// Runs after Auth0 settles. A signed-in user is identified, a finished sign-in is counted,
+// and the sign-in is saved on this device. Nothing is saved on form submit, only once the session exists.
 export function useSignInSession(
   isAuthenticated: boolean,
   user: { sub?: string; email?: string } | undefined,
