@@ -81,8 +81,6 @@ export const TRANSLATIONS_ES = {
   "ui.connectAgent.title": "Conecta tu agente",
   "ui.connectAgent.description":
     "Añade el servidor MCP de FidesLayer a tu agente y pega el prompt.",
-  "ui.connectAgent.urlLabel": "URL del servidor MCP",
-  "ui.connectAgent.promptLabel": "Prompt del agente",
   "ui.connectAgent.prompt":
     "Conéctate al servidor MCP de FidesLayer en {url}. Inicia sesión cuando se te pida. Luego enumera mis espacios de trabajo y sistemas, y dime qué encuentras.",
   "ui.connectAgent.docs":

@@ -47,6 +47,7 @@ export function SystemOverviewDashboard({
           {t("ui.systemsOverview.create")}
         </Link>
       </div>
+      {cards.length === 0 ? <ConnectAgentCard /> : null}
       <SystemOverviewSummary cards={cards} />
       {cards.length > 0 ? (
         <div
@@ -102,7 +103,6 @@ export function SystemOverviewDashboard({
           <p className="muted">{t("ui.systemsOverview.emptyDescription")}</p>
         </div>
       )}
-      {cards.length === 0 ? <ConnectAgentCard /> : null}
     </section>
   );
 }

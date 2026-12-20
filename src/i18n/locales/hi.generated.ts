@@ -81,8 +81,6 @@ export const TRANSLATIONS_HI = {
   "ui.connectAgent.title": "अपना एजेंट कनेक्ट करें",
   "ui.connectAgent.description":
     "अपने एजेंट में FidesLayer MCP सर्वर जोड़ें, फिर प्रॉम्प्ट पेस्ट करें।",
-  "ui.connectAgent.urlLabel": "MCP सर्वर URL",
-  "ui.connectAgent.promptLabel": "एजेंट प्रॉम्प्ट",
   "ui.connectAgent.prompt":
     "{url} पर FidesLayer MCP सर्वर से कनेक्ट करें। कहा जाए तो साइन इन करें। फिर मेरे वर्कस्पेस और सिस्टम सूचीबद्ध करें और बताएं कि आपको क्या मिला।",
   "ui.connectAgent.docs": "कनेक्ट गाइड पढ़ें (नए टैब में खुलता है)",

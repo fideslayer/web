@@ -18,9 +18,6 @@ export function ConnectAgentCard() {
     >
       <h3 id="connect-agent-title">{t("ui.connectAgent.title")}</h3>
       <p className="muted">{t("ui.connectAgent.description")}</p>
-      <p className="muted">{t("ui.connectAgent.urlLabel")}</p>
-      <code>{FIDESLAYER_MCP_URL}</code>
-      <p className="muted">{t("ui.connectAgent.promptLabel")}</p>
       <code>{prompt}</code>
       <p>
         <AgentPrompt prompt={prompt} />
