@@ -18,18 +18,14 @@ export function ConnectAgentCard() {
     >
       <h3 id="connect-agent-title">{t("ui.connectAgent.title")}</h3>
       <p className="muted">{t("ui.connectAgent.description")}</p>
-      <dl className="connect-agent-fields">
-        <dt>{t("ui.connectAgent.urlLabel")}</dt>
-        <dd>
-          <code>{FIDESLAYER_MCP_URL}</code>
-        </dd>
-        <dt>{t("ui.connectAgent.promptLabel")}</dt>
-        <dd>
-          <code>{prompt}</code>
-        </dd>
-      </dl>
-      <div className="connect-agent-actions">
+      <p className="muted">{t("ui.connectAgent.urlLabel")}</p>
+      <code>{FIDESLAYER_MCP_URL}</code>
+      <p className="muted">{t("ui.connectAgent.promptLabel")}</p>
+      <code>{prompt}</code>
+      <p>
         <AgentPrompt prompt={prompt} />
+      </p>
+      <p>
         <a
           href={CONNECT_AGENT_DOCS_URL}
           rel="noopener noreferrer"
@@ -37,7 +33,7 @@ export function ConnectAgentCard() {
         >
           {t("ui.connectAgent.docs")}
         </a>
-      </div>
+      </p>
     </section>
   );
 }
