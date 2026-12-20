@@ -78,6 +78,14 @@ export const TRANSLATIONS_HI = {
   "ui.systemsOverview.emptyTitle": "अभी तक कोई सिस्टम नहीं",
   "ui.systemsOverview.emptyDescription":
     "उत्पाद/साइट सीमा को परिभाषित करने के लिए अपना पहला सिस्टम बनाएं जिसे FidesLayer द्वारा मान्य किया जाना चाहिए।",
+  "ui.connectAgent.title": "अपना एजेंट कनेक्ट करें",
+  "ui.connectAgent.description":
+    "अपने एजेंट में FidesLayer MCP सर्वर जोड़ें, फिर प्रॉम्प्ट पेस्ट करें।",
+  "ui.connectAgent.urlLabel": "MCP सर्वर URL",
+  "ui.connectAgent.promptLabel": "एजेंट प्रॉम्प्ट",
+  "ui.connectAgent.prompt":
+    "{url} पर FidesLayer MCP सर्वर से कनेक्ट करें। कहा जाए तो साइन इन करें। फिर मेरे वर्कस्पेस और सिस्टम सूचीबद्ध करें और बताएं कि आपको क्या मिला।",
+  "ui.connectAgent.docs": "कनेक्ट गाइड पढ़ें (नए टैब में खुलता है)",
   "ui.flow.new": "नया प्रवाह",
   "ui.flow.systemId": "सिस्टम आईडी",
   "ui.flow.nameOptional": "नाम: (वैकल्पिक)",

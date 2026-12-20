@@ -71,6 +71,14 @@ export const TRANSLATIONS_HE = {
   "ui.systemsOverview.emptyTitle": "אין עדיין מערכות",
   "ui.systemsOverview.emptyDescription":
     "יש ליצור את המערכת הראשונה כדי להגדיר את גבול המוצר/האתר ש־FidesLayer צריך לבדוק.",
+  "ui.connectAgent.title": "חיבור הסוכן שלך",
+  "ui.connectAgent.description":
+    "יש להוסיף את שרת ה־MCP של FidesLayer לסוכן ואז להדביק את ההנחיה.",
+  "ui.connectAgent.urlLabel": "כתובת שרת MCP",
+  "ui.connectAgent.promptLabel": "הנחיה לסוכן",
+  "ui.connectAgent.prompt":
+    "התחבר לשרת ה־MCP של FidesLayer בכתובת {url}. התחבר כשתתבקש. לאחר מכן הצג את מרחבי העבודה והמערכות שלי וספר לי מה מצאת.",
+  "ui.connectAgent.docs": "קריאת מדריך החיבור (נפתח בלשונית חדשה)",
   "ui.flow.new": "זרימה חדשה",
   "ui.flow.systemId": "מזהה מערכת",
   "ui.flow.nameOptional": "שם (אופציונלי)",

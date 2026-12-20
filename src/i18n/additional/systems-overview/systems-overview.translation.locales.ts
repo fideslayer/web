@@ -39,6 +39,14 @@ export const SYSTEMS_OVERVIEW_TRANSLATIONS_LOCALES = {
     "ui.systemsOverview.emptyTitle": "अभी तक कोई सिस्टम नहीं",
     "ui.systemsOverview.emptyDescription":
       "उत्पाद/साइट सीमा को परिभाषित करने के लिए अपना पहला सिस्टम बनाएं जिसे FidesLayer द्वारा मान्य किया जाना चाहिए।",
+    "ui.connectAgent.title": "अपना एजेंट कनेक्ट करें",
+    "ui.connectAgent.description":
+      "अपने एजेंट में FidesLayer MCP सर्वर जोड़ें, फिर प्रॉम्प्ट पेस्ट करें।",
+    "ui.connectAgent.urlLabel": "MCP सर्वर URL",
+    "ui.connectAgent.promptLabel": "एजेंट प्रॉम्प्ट",
+    "ui.connectAgent.prompt":
+      "{url} पर FidesLayer MCP सर्वर से कनेक्ट करें। कहा जाए तो साइन इन करें। फिर मेरे वर्कस्पेस और सिस्टम सूचीबद्ध करें और बताएं कि आपको क्या मिला।",
+    "ui.connectAgent.docs": "कनेक्ट गाइड पढ़ें (नए टैब में खुलता है)",
   },
   es: {
     "ui.systemsOverview.eyebrow": "Resumen de sistemas",
@@ -78,6 +86,15 @@ export const SYSTEMS_OVERVIEW_TRANSLATIONS_LOCALES = {
     "ui.systemsOverview.emptyTitle": "Aún no hay sistemas",
     "ui.systemsOverview.emptyDescription":
       "Crea tu primer sistema para definir el límite de producto/sitio que FidesLayer debe validar.",
+    "ui.connectAgent.title": "Conecta tu agente",
+    "ui.connectAgent.description":
+      "Añade el servidor MCP de FidesLayer a tu agente y pega el prompt.",
+    "ui.connectAgent.urlLabel": "URL del servidor MCP",
+    "ui.connectAgent.promptLabel": "Prompt del agente",
+    "ui.connectAgent.prompt":
+      "Conéctate al servidor MCP de FidesLayer en {url}. Inicia sesión cuando se te pida. Luego enumera mis espacios de trabajo y sistemas, y dime qué encuentras.",
+    "ui.connectAgent.docs":
+      "Lee la guía de conexión (se abre en una pestaña nueva)",
   },
   he: SYSTEMS_OVERVIEW_HEBREW_TRANSLATIONS,
 };

@@ -3,6 +3,7 @@ import { useWorkspaceContext } from "../../auth/workspace-context";
 import { workspaceUrlSegment } from "../../auth/workspace-url";
 import { APP_PATHS } from "../../app/paths";
 import { useTranslation } from "../../i18n";
+import { ConnectAgentCard } from "../ConnectAgentCard/ConnectAgentCard";
 import { SystemOverviewCard } from "./SystemOverviewCard";
 import { systemDashboardPath } from "./systemDashboardPath";
 import { systemSetupAction } from "./systemSetupAction";
@@ -101,6 +102,7 @@ export function SystemOverviewDashboard({
           <p className="muted">{t("ui.systemsOverview.emptyDescription")}</p>
         </div>
       )}
+      {cards.length === 0 ? <ConnectAgentCard /> : null}
     </section>
   );
 }

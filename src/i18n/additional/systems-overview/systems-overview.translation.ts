@@ -39,6 +39,14 @@ export const SYSTEMS_OVERVIEW_TRANSLATIONS = {
     "ui.systemsOverview.emptyTitle": "No Systems yet",
     "ui.systemsOverview.emptyDescription":
       "Create your first System to define the product/site boundary FidesLayer should validate.",
+    "ui.connectAgent.title": "Connect your agent",
+    "ui.connectAgent.description":
+      "Add the FidesLayer MCP server to your agent, then paste the prompt.",
+    "ui.connectAgent.urlLabel": "MCP server URL",
+    "ui.connectAgent.promptLabel": "Agent prompt",
+    "ui.connectAgent.prompt":
+      "Connect to the FidesLayer MCP server at {url}. Sign in when asked. Then list my workspaces and Systems, and tell me what you find.",
+    "ui.connectAgent.docs": "Read the connect guide (opens in a new tab)",
   },
 } as const;
 

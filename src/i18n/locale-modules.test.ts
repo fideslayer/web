@@ -11,12 +11,12 @@ const GENERATED = {
   hi: TRANSLATIONS_HI,
 };
 
-// Digests of the merged dictionaries on develop (851702acb): 557719bb plus the onboarding.descriptionManual, app.auth.signIn.oidcAction and ui.workspaceRuns.* keys added since.
+// Digests of the merged dictionaries on develop (851702acb): 557719bb plus the onboarding.descriptionManual, app.auth.signIn.oidcAction ui.workspaceRuns.* and ui.connectAgent.* keys added since.
 // Any changed string, added key or dropped key fails here.
 const DEVELOP_DIGESTS = {
-  es: "310454a44030c39ca50ccf39b84ea77380734985ddf0eee08cd3ef5b976b01fe",
-  he: "b80fe2bafe4e438c109633c82b0246d66ca034aa1e87f0f361ca682252923dfd",
-  hi: "4b093422777596448f717e9d990fe4cf71a50bb6e510b16324540a0de22780d7",
+  es: "0d2f524f0536be8dcbc9b4c9b457e498cc57653a69d2dd2fc21580b2336f3620",
+  he: "be7dbcbae58d03db74899d8e981f627c577f8be4c4458479f0b70e36b3f76412",
+  hi: "46d6bce67760e24a7db5347bbc3876e17a771d877afa4e201987f8fdee95a19c",
 };
 
 const digest = (dictionary: Record<string, string>): string => {
