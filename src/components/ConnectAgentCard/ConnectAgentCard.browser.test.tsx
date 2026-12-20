@@ -10,18 +10,25 @@ import {
 
 let root: ReturnType<typeof createRoot> | undefined;
 let container: HTMLDivElement | undefined;
+const originalClipboard = navigator.clipboard;
 
 afterEach(() => {
   root?.unmount();
   container?.remove();
   root = undefined;
   container = undefined;
-  vi.restoreAllMocks();
+  Object.defineProperty(navigator, "clipboard", {
+    configurable: true,
+    value: originalClipboard,
+  });
 });
 
 test("shows the MCP URL, copies the agent prompt and links to the docs", async () => {
   const writeText = vi.fn(() => Promise.resolve());
-  vi.spyOn(navigator.clipboard, "writeText").mockImplementation(writeText);
+  Object.defineProperty(navigator, "clipboard", {
+    configurable: true,
+    value: { writeText },
+  });
   container = document.createElement("div");
   document.body.append(container);
   root = createRoot(container);
