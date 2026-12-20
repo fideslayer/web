@@ -4,7 +4,7 @@ import "./status-line.css";
 export type StatusLineTone =
   "success" | "error" | "warning" | "pending" | "info";
 
-// shortcut: only the error tone has colour styles; the other tones get the base layout until a page needs them
+// shortcut: the info tone stays ink; info has no verdict colour yet, so add one only when a page needs it
 export function StatusLine({
   children,
   tone,

@@ -21,3 +21,8 @@ export const Light: Story = {};
 export const Dark: Story = {
   parameters: { colorScheme: "dark" },
 };
+
+export const Hebrew: Story = {
+  args: { children: "access_denied · הכניסה בוטלה אצל ספק הזהות." },
+  parameters: { locale: "he" },
+};
