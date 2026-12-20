@@ -12,7 +12,10 @@
 }
 .figure-strip-square {
   background: var(--fl-color-go);
+  display: block;
   height: var(--fl-layout-space-6);
+  position: relative;
+  transition: opacity 120ms;
   width: var(--fl-layout-space-6);
 }
 .figure-strip-small.figure-strip-squares {
@@ -27,4 +30,30 @@
 }
 .figure-strip-square.figure-strip-skipped {
   background: var(--fl-color-rule);
+}
+/* Hover or focus: a black ring inside the square. */
+a.figure-strip-square:hover,
+a.figure-strip-square:focus-visible {
+  box-shadow: inset 0 0 0 var(--fl-layout-space-0-5) var(--fl-color-ink);
+  outline: none;
+  z-index: 1;
+}
+.figure-strip-square.figure-strip-dim {
+  opacity: 0.3;
+}
+.figure-strip-tooltip {
+  background: var(--fl-color-ink);
+  bottom: calc(100% + var(--fl-layout-space-1));
+  color: var(--fl-color-paper);
+  display: none;
+  left: 0;
+  padding: var(--fl-layout-space-1) var(--fl-layout-space-2);
+  pointer-events: none;
+  position: absolute;
+  white-space: nowrap;
+  z-index: 2;
+}
+a.figure-strip-square:hover .figure-strip-tooltip,
+a.figure-strip-square:focus-visible .figure-strip-tooltip {
+  display: block;
 }

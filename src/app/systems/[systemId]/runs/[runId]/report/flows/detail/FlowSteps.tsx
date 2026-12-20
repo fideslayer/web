@@ -43,7 +43,7 @@ export function FlowSteps({ steps }: FlowStepsProps) {
           else if (typeof step.duration_ms === "number")
             duration = formatTime(step.duration_ms / 1000);
           return (
-            <li key={step.key}>
+            <li id={`step-${index + 1}`} key={step.key}>
               <StepRow
                 number={String(index + 1).padStart(2, "0")}
                 name={step.key}

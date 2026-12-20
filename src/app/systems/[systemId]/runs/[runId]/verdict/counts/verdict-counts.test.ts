@@ -45,13 +45,9 @@ const FIVE_FLOWS = report([
 
 describe("verdictCounts", () => {
   it("gives one result per flow in report order", () => {
-    expect(verdictCounts(FIVE_FLOWS)?.flows).toEqual([
-      "fail",
-      "fail",
-      "fail",
-      "pass",
-      "pass",
-    ]);
+    expect(verdictCounts(FIVE_FLOWS)?.flows.map((item) => item.result)).toEqual(
+      ["fail", "fail", "fail", "pass", "pass"],
+    );
   });
 
   it("gives one result per step and counts 4 failed of 27", () => {
@@ -61,7 +57,7 @@ describe("verdictCounts", () => {
   });
 
   it("maps a skipped step to skipped", () => {
-    expect(verdictCounts(FIVE_FLOWS)?.steps[21]).toBe("skipped");
+    expect(verdictCounts(FIVE_FLOWS)?.steps[21].result).toBe("skipped");
   });
 
   it("keeps a NO-GO report with zero failed flows", () => {
@@ -72,7 +68,7 @@ describe("verdictCounts", () => {
       ]),
     );
     expect(counts).not.toBeNull();
-    expect(counts?.flows).toEqual(["pass", "pass"]);
+    expect(counts?.flows.map((item) => item.result)).toEqual(["pass", "pass"]);
     expect(countFailed(counts?.flows ?? [])).toBe(0);
   });
 
