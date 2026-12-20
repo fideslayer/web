@@ -7,7 +7,7 @@ import {
   systemFlowPath,
   workspaceSystemFlowPath,
 } from "../../../flow-navigation";
-import { runSetupPathForFlow } from "../../../run-setup-flow-path";
+import { runSetupPathForFlow } from "../../../run-setup/run-setup-flow-path";
 import { useStartRunMutation } from "../../../queries/flowsAndRuns";
 import { systemRunDetailPath } from "../runs/runNavigation";
 

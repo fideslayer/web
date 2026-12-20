@@ -12,7 +12,7 @@ const source = (path) => {
 
 test("Flows persist selected System Report ids and normalize legacy responses", () => {
   const types = source("apiTypes.ts");
-  const api = source("apiWorkflows.ts");
+  const api = source("api-modules/apiWorkflows.ts");
 
   assert.match(
     types,

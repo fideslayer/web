@@ -3,7 +3,7 @@ import type { paths } from "./registry";
 import {
   getRegistryAccess,
   setRegistryUserTokenProvider,
-} from "../registry-access";
+} from "../registry/registry-access";
 
 type AccessTokenProvider = () => Promise<string | null>;
 
@@ -18,12 +18,18 @@ export const registryClient = createClient<paths>({
 registryClient.use({
   async onRequest({ request }) {
     const { baseUrl, token } = await getRegistryAccess();
+    if (!baseUrl) return request;
     const url = new URL(request.url);
-    const target = new Request(
-      `${baseUrl}${url.pathname}${url.search}`,
-      request,
-    );
-    target.headers.set("Authorization", `Bearer ${token}`);
+    // The body is buffered as text: a stream body would need duplex: "half" in new Request.
+    const hasBody = request.method !== "GET" && request.method !== "HEAD";
+    const target = new Request(`${baseUrl}${url.pathname}${url.search}`, {
+      method: request.method,
+      headers: request.headers,
+      body: hasBody ? await request.clone().text() : undefined,
+      redirect: request.redirect,
+      signal: request.signal,
+    });
+    if (token) target.headers.set("Authorization", `Bearer ${token}`);
     return target;
   },
 });

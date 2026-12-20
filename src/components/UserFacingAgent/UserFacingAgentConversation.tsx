@@ -8,7 +8,7 @@ import { useEffect, useMemo, type ComponentProps } from "react";
 import { ApprovalChatView as AgentChatView } from "../../agent/ApprovalChatView";
 import { useNewAgentThread } from "./use-new-agent-thread";
 import { useOnboardingWelcomeMessage } from "./use-onboarding-welcome-message";
-import { AgentProductActionResults } from "./AgentProductActionResults";
+import { AgentProductActionResults } from "./product-action-results/AgentProductActionResults";
 import { UserFacingAgentShell } from "./UserFacingAgentShell";
 
 type ChatViewProperties = ComponentProps<typeof CopilotChatView>;

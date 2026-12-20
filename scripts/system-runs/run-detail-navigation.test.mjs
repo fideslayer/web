@@ -34,7 +34,7 @@ test("System-scoped Run details preserve a safe return destination", () => {
   );
 
   const screenshots = readFileSync(
-    `${root}scripts/route-screenshot-manifest.mjs`,
+    `${root}scripts/route-manifest/route-screenshot-manifest.mjs`,
     "utf8",
   );
   assert.match(

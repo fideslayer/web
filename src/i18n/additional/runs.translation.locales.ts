@@ -1,7 +1,7 @@
 import { RUN_DELETE_CONFIRMATION_TRANSLATIONS_LOCALES } from "./run-delete-confirmation.translation.locales";
 import { SYSTEM_RUNS_RESOURCE_STATE_TRANSLATIONS_LOCALES } from "./system-runs-resource-state.translation.locales";
-import { SYSTEM_RUN_HISTORY_RESOURCE_STATE_TRANSLATIONS_LOCALES } from "./system-run-history-resource-state.translation.locales";
-import { RUN_HISTORY_TRANSLATIONS_LOCALES } from "./run-history.translation.locales";
+import { SYSTEM_RUN_HISTORY_RESOURCE_STATE_TRANSLATIONS_LOCALES } from "./run-history/system-run-history-resource-state.translation.locales";
+import { RUN_HISTORY_TRANSLATIONS_LOCALES } from "./run-history/run-history.translation.locales";
 
 export const RUNS_TRANSLATIONS_LOCALES = {
   hi: {
@@ -17,6 +17,9 @@ export const RUNS_TRANSLATIONS_LOCALES = {
     ...RUN_DELETE_CONFIRMATION_TRANSLATIONS_LOCALES.hi,
     "ui.runs.executeLocal": "मेरे स्थानीय एजेंट के साथ चलाएं",
     "ui.runs.executeRemote": "दूरस्थ रूप से चलाएं",
+    "ui.workspaceRuns.description": "इस वर्कस्पेस के सभी रन, नए पहले।",
+    "ui.workspaceRuns.newRun": "नया रन",
+    "ui.workspaceRuns.loading": "रन लोड हो रहे हैं…",
     "ui.system.runsEyebrow": "सिस्टम गतिविधि",
     "ui.system.runsTitle": "सिस्टम रन",
     "ui.system.runsDescription":
@@ -51,6 +54,10 @@ export const RUNS_TRANSLATIONS_LOCALES = {
     ...RUN_DELETE_CONFIRMATION_TRANSLATIONS_LOCALES.es,
     "ui.runs.executeLocal": "Ejecutar con mi agente local",
     "ui.runs.executeRemote": "Ejecutar de forma remota",
+    "ui.workspaceRuns.description":
+      "Todas las ejecuciones de este espacio de trabajo, las más recientes primero.",
+    "ui.workspaceRuns.newRun": "Nueva ejecución",
+    "ui.workspaceRuns.loading": "Cargando ejecuciones…",
     "ui.system.runsEyebrow": "Actividad del sistema",
     "ui.system.runsTitle": "Ejecuciones del sistema",
     "ui.system.runsDescription":
@@ -85,6 +92,9 @@ export const RUNS_TRANSLATIONS_LOCALES = {
     ...RUN_DELETE_CONFIRMATION_TRANSLATIONS_LOCALES.he,
     "ui.runs.executeLocal": "הפעל עם הסוכן המקומי שלי",
     "ui.runs.executeRemote": "הפעלה מרחוק",
+    "ui.workspaceRuns.description": "כל הריצות במרחב העבודה, החדשות ראשונות.",
+    "ui.workspaceRuns.newRun": "ריצה חדשה",
+    "ui.workspaceRuns.loading": "טוען ריצות…",
     "ui.system.runsEyebrow": "פעילות מערכת",
     "ui.system.runsTitle": "הרצות מערכת",
     "ui.system.runsDescription":

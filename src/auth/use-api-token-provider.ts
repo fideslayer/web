@@ -17,11 +17,11 @@ import {
   auth0TokenFailureDiagnostic,
   clearAuth0TokenFailureSuppression,
   reportAuth0TokenFailure,
-} from "./auth0-token-diagnostics";
+} from "./diagnostics/auth0-token-diagnostics";
 import {
   setDiagnosticIdentity,
   setDiagnosticAccessTokenProvider,
-} from "./auth0-diagnostic-attribution";
+} from "./diagnostics/auth0-diagnostic-attribution";
 import { auth0Config } from "./authConfig";
 import { accessTokenOptions } from "./access-token-options/access-token-options";
 

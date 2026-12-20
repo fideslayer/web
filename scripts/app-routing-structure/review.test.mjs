@@ -171,7 +171,7 @@ test("release review exposes grouped run progress before final report", () => {
 });
 test("web API client targets the explicit v1 contract", () => {
   const api = read("apiClient.ts");
-  const comparisonData = read("stories/comparisonData.ts");
+  const comparisonData = read("stories/evidence-fixtures/comparisonData.ts");
   assert.match(
     api,
     /apiPathPrefix = "\/api\/v1"/,

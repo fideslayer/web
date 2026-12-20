@@ -1,0 +1,30 @@
+/* Anchored to .app-header, not the button: the popover hangs from the header's trailing edge. */
+.app-header-copy-preview {
+  display: none;
+  inset-inline-end: 0;
+  position: absolute;
+  /* Clears the heavy rule the gate pages draw under the header. */
+  top: calc(100% + var(--fl-layout-space-12));
+  /* shortcut: no 427px (grid column 3) token in design-system, use it when one exists */
+  width: min(26.6875rem, 90vw);
+  z-index: 1;
+}
+.app-header-copy-group:hover .app-header-copy-preview,
+.app-header-copy-group:focus-within .app-header-copy-preview {
+  display: block;
+}
+.app-header-copy-group[data-preview-dismissed] .app-header-copy-preview {
+  display: none;
+}
+/* Hover bridge: the popover hangs 76px+ below the button, so keep the pointer inside the group while it travels there (WCAG 1.4.13 hoverable). */
+.app-header-copy-group:has(.app-header-copy-preview):is(
+    :hover,
+    :focus-within
+  ):not([data-preview-dismissed])::after {
+  content: "";
+  height: 6rem;
+  inset-inline-end: 0;
+  position: absolute;
+  top: 3rem;
+  width: min(26.6875rem, 90vw);
+}

@@ -53,6 +53,22 @@ describe("Auth Service workspace client", () => {
     );
   }, 60_000); // A cold import of the generated client after resetModules; 5 s is too short under host load.
 
+  it("deletes the account through the Auth Service, not the Registry API", async () => {
+    vi.stubGlobal("window", { __AUTH_SERVICE_BASE_URL__: "https://auth.test" });
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValue(new Response(null, { status: 204 }));
+    vi.stubGlobal("fetch", fetchMock);
+    const { deleteAccount } = await import("./auth-service-client");
+
+    await deleteAccount();
+
+    const request = fetchMock.mock.calls[0]?.[0];
+    expect(request).toBeInstanceOf(Request);
+    expect(request.method).toBe("DELETE");
+    expect(request.url).toBe("https://auth.test/v1/account");
+  }, 60_000);
+
   it("does not retry an unauthorized workspace request and notifies the auth shell", async () => {
     const source = await readFile(
       new URL(
@@ -95,4 +111,28 @@ describe("Auth Service workspace client", () => {
     expect(nextConfig).not.toContain("/auth/v1/workspaces");
     expect(nextConfig).not.toContain('source: "/api/:path*"');
   });
+});
+
+describe("Auth Service client authorization", () => {
+  it("keeps an explicit Authorization header instead of the user token provider", async () => {
+    vi.stubGlobal("window", { __AUTH_SERVICE_BASE_URL__: "https://auth.test" });
+    const fetchMock = vi.fn(async (_input: Request | string) =>
+      Response.json({
+        access_token: "t",
+        audience: "https://a.registry.example",
+        expires_in: 600,
+        workspace_id: "ws-a",
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const { issueRegistryToken, setAuthServiceAccessTokenProvider } =
+      await import("./auth-service-client");
+    setAuthServiceAccessTokenProvider(async () => "provider-token");
+
+    await issueRegistryToken("ws-a", "explicit-token");
+
+    const request = fetchMock.mock.calls[0]?.[0];
+    if (!(request instanceof Request)) throw new Error("expected a Request");
+    expect(request.headers.get("authorization")).toBe("Bearer explicit-token");
+  }, 60_000);
 });

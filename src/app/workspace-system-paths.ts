@@ -1,6 +1,7 @@
 import type { AppPath } from "./paths";
 
 export const WORKSPACE_SYSTEM_ROUTE_PATTERNS = {
+  workspaceRuns: ":workspaceName/runs",
   workspaceSystem: "workspace/:workspaceName/systems/:systemId",
   workspaceSystemFlows: "workspace/:workspaceName/systems/:systemId/flows",
   workspaceSystemReports: "workspace/:workspaceName/systems/:systemId/reports",
@@ -15,6 +16,8 @@ export const WORKSPACE_SYSTEM_ROUTE_PATTERNS = {
 } as const;
 
 export const WORKSPACE_SYSTEM_PATHS = {
+  workspaceRuns: (workspaceName: string): AppPath =>
+    `/${encodeURIComponent(workspaceName)}/runs`,
   workspaceSystem: (workspaceName: string, systemId: string): AppPath =>
     `/workspace/${encodeURIComponent(workspaceName)}/systems/${encodeURIComponent(systemId)}`,
   workspaceSystemFlows: (workspaceName: string, systemId: string): AppPath =>

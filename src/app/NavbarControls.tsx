@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { Button } from "@mantine/core";
 import { workspaceUrlSegment } from "../auth/workspace-url";
 import { useTranslation } from "../i18n";
 import { CreateMenu } from "../components/CreateMenu/CreateMenu";
@@ -79,6 +81,21 @@ export function NavbarControls({
         />
       </div>
       <div className="navbar-actions">
+        <Button
+          component={Link}
+          disabled={!selectedWorkspace}
+          href={
+            selectedWorkspace
+              ? APP_PATHS.workspaceRuns(
+                  workspaceUrlSegment(selectedWorkspace.name),
+                )
+              : APP_PATHS.home
+          }
+          size="compact-sm"
+          variant="subtle"
+        >
+          {t("ui.runs.title")}
+        </Button>
         <CreateMenu
           decideWorkspaceImport={decideWorkspaceImport}
           exportWorkspace={exportWorkspace}

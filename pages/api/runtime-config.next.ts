@@ -7,7 +7,7 @@ export default function runtimeConfig(
   response: NextApiResponse,
 ) {
   const authServiceOrigin = publicAuthServiceOrigin(
-    process.env.AUTH_SERVICE_PUBLIC_ORIGIN,
+    process.env.AUTH_SERVICE_PUBLIC_ORIGIN || process.env.AUTH_SERVICE_ORIGIN,
   );
   // Escape "<" so the value cannot close the script tag.
   const value = JSON.stringify(authServiceOrigin).replace(/</g, "\\u003c");

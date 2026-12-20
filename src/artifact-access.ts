@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getRegistryAccess } from "./registry-access";
+import { getRegistryAccess } from "./registry/registry-access";
 
 // Recorded artifacts live on the workspace registry at /artifacts/{path}. The route needs the scoped
 // token, and <img>, <video> and <a> cannot send headers. So artifacts load as blobs.

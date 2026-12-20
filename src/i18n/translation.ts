@@ -26,7 +26,7 @@ import {
 import {
   WORKSPACE_REPORT_TRANSLATIONS,
   type WorkspaceReportTranslationKey,
-} from "./workspace-report.translation";
+} from "./workspace-report/workspace-report.translation";
 import {
   AGENT_TRANSLATIONS,
   type AgentTranslationKey,
@@ -59,6 +59,7 @@ const ENGLISH_TRANSLATIONS = {
     "Enter the six-digit code we sent to continue.",
   "app.auth.passwordless.verifyTitle": "Check your email",
   "app.auth.signIn.action": "Continue with Auth0",
+  "app.auth.signIn.oidcAction": "Sign in with your identity provider",
   "app.auth.signIn.detail":
     "Use your Auth0 account to access protected flows, runs, evidence, and workspace settings.",
   "app.auth.signIn.title": "Sign in to FidesLayer",

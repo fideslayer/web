@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useWorkspaceContext } from "../../auth/workspace-context";
 import { api } from "../../api";
-import { workspaceApi } from "../../apiWorkspace";
+import { workspaceApi } from "../../api-modules/apiWorkspace";
 import { registryClient } from "../../generated/registry-client";
 import { isRecord } from "../../type-guards";
 

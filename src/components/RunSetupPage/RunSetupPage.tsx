@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { runApi } from "../../apiRuns";
+import { runApi } from "../../api-modules/apiRuns";
 import type { Flow, SystemReport } from "../../api";
 import { PreRunPreview } from "./PreRunPreview";
 import { SetupStepper, WizardControls } from "./RunSetupControls";
@@ -110,8 +110,8 @@ export function RunSetupPage({
           <p className="eyebrow">
             {t("wf.setup.summary")} {activeStep + 1} / {steps.length}
           </p>
-          <h2 id="setup-step-title">{step.title}</h2>
-          <p>{step.description}</p>
+          <h2 id="setup-step-title">{t(step.title)}</h2>
+          <p>{t(step.description)}</p>
         </div>
         <div className="setup-fields setup-flow">
           <RunSetupStep

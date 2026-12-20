@@ -1,14 +1,14 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 afterEach(() => {
-  vi.doUnmock("./registry-access");
+  vi.doUnmock("./registry/registry-access");
   vi.resetModules();
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
 });
 
 function mockRegistry() {
-  vi.doMock("./registry-access", () => ({
+  vi.doMock("./registry/registry-access", () => ({
     getRegistryAccess: async () => ({
       baseUrl: "https://registry.customer.example",
       token: "scoped-token",
