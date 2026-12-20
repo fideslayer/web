@@ -77,3 +77,9 @@
   height: 1rem;
   background: var(--fl-color-rule);
 }
+
+/* The brand link keeps its 24 px width when the header is narrow; flex shrink took it down to 16 px at 320 px. */
+.app-header-brand {
+  flex: none;
+  min-width: var(--app-header-hit-size);
+}
