@@ -1,9 +1,9 @@
 .confidence-loading span {
   animation: confidence-spin var(--fl-motion-duration-long)
     var(--fl-motion-easing-linear) infinite;
-  border: var(--fl-stroke-width-strong) solid var(--fl-color-border-default);
-  border-top-color: var(--fl-color-link-default);
-  border-radius: 62.4375rem;
+  border: var(--fl-stroke-width-strong) solid var(--fl-color-rule);
+  border-top-color: var(--fl-color-ink);
+  border-radius: 0;
   display: inline-block;
   height: 1.125rem;
   width: 1.125rem;
