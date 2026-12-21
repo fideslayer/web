@@ -27,20 +27,14 @@ Web moves from the original dark, rounded, colourful look to the Swiss design: i
 - Write approval card and mixed-batch warning: `WriteApproval` (#1251). Action buttons stay on the old design.
 - Markdown editor toolbar and text area: `markdown-editor.css` (#1253). Flow reference suggestions stay as in #1242.
 - Change coverage rows: `ChangeCoverageRowItem` and `change-coverage.css` (#1255). Shrunk to the rows to stay under 10 files: the empty state, run-start alert and summary chips stay on the old design.
+- Settings environment form: `EnvironmentRow`, `environment-form-surface.css`, save bar and form rules (#1257). The dead `environment-form.css` chain stays as is.
 
 ## Still on the old design
 
-Found by scanning every stylesheet on `develop` for Swiss role tokens. A file with none is not migrated.
+Scan rule: a stylesheet with `border-radius` and none of the role tokens (`--fl-color-ink`, `-paper`, `-muted`, `-rule`, `-go`, `-nogo`, `-amber`, `-running`) is not migrated. Measured on `develop`, about 100 files:
 
-- App shell and header (`src/app-chrome`, `src/app/AppHeader`, `src/styles*.css`, `src/theme.css`).
-- Onboarding (`src/app/onboarding*`).
-- System overview dashboard and dynamic dashboard.
-- Settings (`SettingsPage`, environment form).
-- Run setup (`RunSetupPage`), run detail and run progress.
-- Report surface and report detail (`ReportSurface`, `report-detail`).
-- Release review. Change coverage empty state, run-start alert and summary chips (`ChangeCoverageBoard`, `ReleaseCoverageSummary`).
-- User-facing agent surface.
-- Write approval action buttons (`WriteApprovalAction`, and the buttons in `WriteApproval`), language toggle, Mermaid flowchart.
+- SettingsPage 15, styles 13, ReportSurface 9, RunSetupPage 8, ConfidenceSpeedometer 8, UserFacingAgent 7, ReleaseReview 7, report-detail 4, app-shell 4, app 4, unimported-styles 3, SystemOverviewDashboard 2, RunDetailArtifacts 2, RunDetail 2, app-chrome 2.
+- One file each: error-screens, WorkspaceReportForm, SystemRunModel, ReportTemplateEditor, PlanImportView.
 
 ## Rules for every slice
 
