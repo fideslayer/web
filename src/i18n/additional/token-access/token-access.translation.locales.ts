@@ -88,8 +88,7 @@ export const TOKEN_ACCESS_TRANSLATIONS_LOCALES = {
     "ui.tokenAccess.readLabel": "रीड एक्सेस",
     "ui.tokenAccess.readDescription": "अपने टोकन के लिए उपलब्ध डेटा देखें।",
     "ui.tokenAccess.writeLabel": "राइट एक्सेस",
-    "ui.tokenAccess.writeDescription":
-      "अपने टोकन से बदलाव करने की अनुमति माँगें।",
+    "ui.tokenAccess.writeDescription": "अपने टोकन से बदलाव करने की अनुमति माँगें।",
     "ui.tokenAccess.writeUnavailable":
       "इस खाते के लिए राइट एक्सेस का अनुरोध नहीं किया जा सकता।",
     "ui.tokenAccess.review": "बदलाव की समीक्षा करें",
@@ -103,8 +102,7 @@ export const TOKEN_ACCESS_TRANSLATIONS_LOCALES = {
       "आपका टोकन एक्सेस अनुरोध सहेजा नहीं जा सका। कृपया फिर कोशिश करें।",
     "ui.tokenAccess.saved": "आपका टोकन एक्सेस अनुरोध सहेजा गया।",
     "ui.tokenAccess.effectiveTitle": "प्रभावी क्षमताएँ",
-    "ui.tokenAccess.effectiveDescription":
-      "ये क्षमताएँ अभी आपके टोकन पर लागू हैं।",
+    "ui.tokenAccess.effectiveDescription": "ये क्षमताएँ अभी आपके टोकन पर लागू हैं।",
     "ui.tokenAccess.none": "कोई नहीं",
     "ui.tokenAccess.updatedAt": "अंतिम अपडेट: {updatedAt}",
     "ui.tokenAccess.manage": "टोकन एक्सेस प्रबंधित करें",
