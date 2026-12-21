@@ -74,8 +74,13 @@
 .confidence-speedometer-callout {
   align-items: center;
   display: flex;
+  flex-wrap: wrap;
   gap: var(--fl-layout-space-3-5);
   justify-content: space-between;
+}
+
+.confidence-speedometer-callout button {
+  white-space: nowrap;
 }
 
 .confidence-speedometer-callout strong,
