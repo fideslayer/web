@@ -11,8 +11,7 @@ export const TRANSLATIONS_HI = {
   "app.dashboard.workspaceSystems.loading": "सिस्टम लोड हो रहे हैं…",
   "app.dashboard.workspaceSystems.error": "हम आपके सिस्टम लोड नहीं कर सके।",
   "app.dashboard.workspaceSystems.retry": "फिर से कोशिश करें",
-  "app.dashboard.workspaceSystems.empty":
-    "इस कार्यस्थान में अभी कोई सिस्टम नहीं है।",
+  "app.dashboard.workspaceSystems.empty": "इस कार्यस्थान में अभी कोई सिस्टम नहीं है।",
   "app.dashboard.workspaceSystems.select":
     "{name} को बातचीत के संदर्भ के रूप में उपयोग करें",
   "app.dashboard.workspaceSystems.selectedBadge": "चयनित",
@@ -26,8 +25,7 @@ export const TRANSLATIONS_HI = {
     "हम आपके सत्र की सुरक्षित रूप से पुष्टि कर रहे हैं और आपको अपने-आप आपके कार्यस्थान पर ले जाएंगे।",
   "app.auth.callback.privacy":
     "आपका सत्यापन कोड और साइन-इन विवरण इस पेज पर कभी नहीं दिखाए जाते।",
-  "app.auth.callback.step.establishSession":
-    "सुरक्षित सत्र स्थापित किया जा रहा है",
+  "app.auth.callback.step.establishSession": "सुरक्षित सत्र स्थापित किया जा रहा है",
   "app.auth.callback.step.openWorkspace": "आपका कार्यस्थान खोला जा रहा है",
   "app.auth.callback.step.verifyIdentity": "आपकी पहचान की पुष्टि हो रही है",
   "app.auth.callback.title": "आपका साइन-इन पूरा हो रहा है",
@@ -43,8 +41,7 @@ export const TRANSLATIONS_HI = {
   "app.auth.magicLink.sent":
     "अपना ईमेल देखें। जारी रखने के लिए साइन-इन लिंक इसी ब्राउज़र में खोलें।",
   "ui.systemsOverview.eyebrow": "सिस्टम सिंहावलोकन",
-  "ui.systemsOverview.title":
-    "प्रत्येक FidesLayer सिस्टम को एक डैशबोर्ड से प्रबंधित करें",
+  "ui.systemsOverview.title": "प्रत्येक FidesLayer सिस्टम को एक डैशबोर्ड से प्रबंधित करें",
   "ui.systemsOverview.description":
     "एक सिस्टम बनाएं, उसके स्कोप्ड फ्लो और रन खोलें, या उन वातावरणों को प्रबंधित करें जो यह तय करते हैं कि वह सिस्टम सत्यापन में सक्रिय है या नहीं।",
   "ui.systemsOverview.actions": "सिस्टम डैशबोर्ड क्रियाएँ",
@@ -115,8 +112,7 @@ export const TRANSLATIONS_HI = {
   "ui.system.flowsDescription":
     "इस सिस्टम के लिए दोबारा इस्तेमाल किए जा सकने वाले सत्यापन निर्देश बनाएं, फिर उन्हें किसी एनवायरनमेंट में चलाएं।",
   "ui.system.flowsEmptyTitle": "पहला फ्लो बनाएं",
-  "ui.system.flowsWorkspaceRequired":
-    "फ़्लो बनाने से पहले उपलब्ध वर्कस्पेस चुनें।",
+  "ui.system.flowsWorkspaceRequired": "फ़्लो बनाने से पहले उपलब्ध वर्कस्पेस चुनें।",
   "ui.flow.generateMermaid": "Mermaid बनाएँ",
   "ui.flow.generatingMermaid": "Mermaid बनाया जा रहा है…",
   "ui.flow.mermaidReview":
@@ -130,8 +126,7 @@ export const TRANSLATIONS_HI = {
   "ui.flow.budgetHelp":
     "हर फ़्लो में एक व्यवहार और एक परिणाम रखें; अन्य फ़्लो को / से संदर्भित करें।",
   "ui.flow.budgetPreview": "छोटी स्क्रीन पर स्रोत पूर्वावलोकन (360px)",
-  "ui.flow.budgetCount":
-    "{count} / 20 दिखाई देने वाली पंक्तियाँ, खाली पंक्तियों सहित",
+  "ui.flow.budgetCount": "{count} / 20 दिखाई देने वाली पंक्तियाँ, खाली पंक्तियों सहित",
   "ui.flow.budgetError":
     "छोटी स्क्रीन के पूर्वावलोकन में निर्देश 20 पंक्तियों से अधिक हैं। इन्हें एक व्यवहार और एक परिणाम में बाँटें; दोबारा उपयोग योग्य फ़्लो को / से संदर्भित करें। आपका मसौदा सुरक्षित है।",
   "ui.flow.diagramEmpty": "इस फ़्लो के लिए कोई आरेख सहेजा नहीं गया है।",
@@ -172,8 +167,7 @@ export const TRANSLATIONS_HI = {
   "ui.workspaceRuns.loading": "रन लोड हो रहे हैं…",
   "ui.system.runsEyebrow": "सिस्टम गतिविधि",
   "ui.system.runsTitle": "सिस्टम रन",
-  "ui.system.runsDescription":
-    "इस सिस्टम के रन शुरू करें, समीक्षा करें और मॉनिटर करें।",
+  "ui.system.runsDescription": "इस सिस्टम के रन शुरू करें, समीक्षा करें और मॉनिटर करें।",
   "ui.system.runsLoading": "सिस्टम रन लोड हो रहे हैं…",
   "ui.system.runsLoadFailed": "सिस्टम रन लोड नहीं हो सके",
   "ui.system.runsLoadFailedDescription":
@@ -301,8 +295,7 @@ export const TRANSLATIONS_HI = {
   "ui.system.renameSaved": "सिस्टम का नाम सहेजा गया।",
   "ui.system.renameError": "सिस्टम का नाम सहेजा नहीं जा सका। फिर कोशिश करें।",
   "ui.system.deleteTitle": "सिस्टम हटाएं",
-  "ui.system.deleteDescription":
-    "इस सिस्टम और इसके संबद्ध डेटा को स्थायी रूप से हटाएं।",
+  "ui.system.deleteDescription": "इस सिस्टम और इसके संबद्ध डेटा को स्थायी रूप से हटाएं।",
   "ui.system.deleteAction": "सिस्टम हटाएं",
   "ui.system.deleteModalTitle": "इस सिस्टम को हटाएं?",
   "ui.system.deleteModalDescription":
@@ -321,8 +314,7 @@ export const TRANSLATIONS_HI = {
   "ui.system.accessLoadError": "सिस्टम सदस्य लोड नहीं हो सके",
   "ui.system.accessLoadErrorDescription":
     "अपना कनेक्शन जांचें और फिर कोशिश करें। मौजूदा एक्सेस नहीं बदला है।",
-  "ui.system.accessEmpty":
-    "अभी तक किसी टीम सदस्य के पास इस सिस्टम का एक्सेस नहीं है।",
+  "ui.system.accessEmpty": "अभी तक किसी टीम सदस्य के पास इस सिस्टम का एक्सेस नहीं है।",
   "ui.system.accessUserIdLabel": "टीम सदस्य यूज़र आईडी",
   "ui.system.accessUserIdPlaceholder": "auth0|teammate-id",
   "ui.system.accessUserRequired": "टीम सदस्य की यूज़र आईडी दर्ज करें।",
@@ -338,15 +330,13 @@ export const TRANSLATIONS_HI = {
   "ui.system.accessMemberRemoved": "टीम सदस्य का एक्सेस हटा दिया गया।",
   "ui.system.accessSaveError":
     "टीम सदस्य की भूमिका सहेजी नहीं जा सकी। फिर कोशिश करें।",
-  "ui.system.accessRemoveError":
-    "टीम सदस्य को हटाया नहीं जा सका। फिर कोशिश करें।",
+  "ui.system.accessRemoveError": "टीम सदस्य को हटाया नहीं जा सका। फिर कोशिश करें।",
   "ui.system.enforcementTitle": "प्रवर्तन",
   "ui.system.enforcementDescription":
     "बंद होने पर, FidesLayer बिना रन के हर पुल रिक्वेस्ट चेक को मंज़ूर कर देता है।",
   "ui.system.enforcementLabel": "पुल रिक्वेस्ट चेक लागू करें",
   "ui.system.enforcementSaved": "प्रवर्तन सेटिंग सहेजी गई।",
-  "ui.system.enforcementError":
-    "प्रवर्तन सेटिंग सहेजी नहीं जा सकी। फिर कोशिश करें।",
+  "ui.system.enforcementError": "प्रवर्तन सेटिंग सहेजी नहीं जा सकी। फिर कोशिश करें।",
   "ui.enforcementOff.brand": "FidesLayer",
   "ui.enforcementOff.assistant": "सहायक",
   "ui.enforcementOff.copyPrompt": "एजेंट प्रॉम्प्ट कॉपी करें",
@@ -358,12 +348,10 @@ export const TRANSLATIONS_HI = {
   "ui.enforcementOff.subtitleSystem": "सिस्टम {name}",
   "ui.enforcementOff.subtitlePr": "PR #{pr}",
   "ui.enforcementOff.subtitleHead": "हेड {sha}",
-  "ui.enforcementOff.warningTitle":
-    "एन्फोर्समेंट बंद है। इस कमिट की जाँच नहीं हुई।",
+  "ui.enforcementOff.warningTitle": "एन्फोर्समेंट बंद है। इस कमिट की जाँच नहीं हुई।",
   "ui.enforcementOff.warningBody":
     "वैलिडेशन चेक सफल दिखा रहा है, पर इस पुल रिक्वेस्ट की कोई जाँच नहीं हुई।",
-  "ui.enforcementOff.settingsLink":
-    "सिस्टम सेटिंग्स में एन्फोर्समेंट चालू करें",
+  "ui.enforcementOff.settingsLink": "सिस्टम सेटिंग्स में एन्फोर्समेंट चालू करें",
   "ui.enforcementOff.flowsRunCaption": "फ़्लो चले",
   "ui.enforcementOff.enforcementValue": "बंद",
   "ui.enforcementOff.enforcementCaption": "सिस्टम एन्फोर्समेंट",
@@ -384,8 +372,7 @@ export const TRANSLATIONS_HI = {
     "इस सिस्टम के सत्यापन रन के लिए उपलब्ध एकीकृत परिवेशों को कॉन्फ़िगर करें।",
   "ui.system.navigation": "सिस्टम नेविगेशन",
   "ui.system.nextStepTitle": "सुझाया गया अगला चरण",
-  "ui.system.setupProgress":
-    "सेटअप प्रगति: {total} में से {completed} चरण पूरे",
+  "ui.system.setupProgress": "सेटअप प्रगति: {total} में से {completed} चरण पूरे",
   "ui.system.setupChecklist": "सिस्टम सेटअप चेकलिस्ट",
   "ui.system.setupChecklistComplete": "पूर्ण",
   "ui.system.setupChecklistEnvironment": "एक परिवेश कॉन्फ़िगर करें",
@@ -411,10 +398,8 @@ export const TRANSLATIONS_HI = {
   "ui.system.nextStepRunHistoryDescription":
     "रिकॉर्ड किए गए रन इतिहास और उसके सत्यापन साक्ष्य की समीक्षा करें।",
   "ui.system.environmentsReadinessLoading": "परिवेश तैयारी लोड हो रही है…",
-  "ui.system.environmentsReadinessUnavailable":
-    "परिवेश तैयारी अभी उपलब्ध नहीं है।",
-  "ui.system.environmentsReadinessCount":
-    "{count} परिवेश कॉन्फ़िगर किए गए हैं।",
+  "ui.system.environmentsReadinessUnavailable": "परिवेश तैयारी अभी उपलब्ध नहीं है।",
+  "ui.system.environmentsReadinessCount": "{count} परिवेश कॉन्फ़िगर किए गए हैं।",
   "ui.system.environmentsReadinessNone": "अभी कोई परिवेश कॉन्फ़िगर नहीं है।",
   "ui.system.environmentsReview": "परिवेश प्रबंधित करें",
   "ui.system.loading": "सिस्टम लोड हो रहा है…",
@@ -439,8 +424,7 @@ export const TRANSLATIONS_HI = {
     "इस सिस्टम के फ्लो के लिए उपलब्ध पुन: प्रयोज्य जांचों की समीक्षा करें।",
   "ui.system.reportsCreateFlow": "फ्लो बनाएं",
   "ui.system.reportsUseInFlow": "नए फ्लो में उपयोग करें",
-  "ui.system.reportsEmpty":
-    "इस सिस्टम के लिए अभी कोई रिपोर्ट कॉन्फ़िगर नहीं है।",
+  "ui.system.reportsEmpty": "इस सिस्टम के लिए अभी कोई रिपोर्ट कॉन्फ़िगर नहीं है।",
   "ui.system.reportsLoadFailed": "रिपोर्ट लोड नहीं हो सकीं",
   "ui.system.reportsLoadFailedDescription":
     "अपना कनेक्शन जाँचें और फिर कोशिश करें। आपकी सहेजी गई रिपोर्ट नहीं बदली हैं।",
@@ -452,8 +436,7 @@ export const TRANSLATIONS_HI = {
   "ui.system.reportsClearFilters": "फ़िल्टर साफ़ करें",
   "ui.system.reportsResultCount":
     "{total} में से {filtered} रिपोर्ट दिखाई जा रही हैं",
-  "ui.system.reportsUnusedFilter":
-    "केवल वे रिपोर्ट जो किसी फ्लो में उपयोग नहीं हुई हैं",
+  "ui.system.reportsUnusedFilter": "केवल वे रिपोर्ट जो किसी फ्लो में उपयोग नहीं हुई हैं",
   "ui.system.reportsUnusedFilterUnavailable":
     "इस फ़िल्टर के उपलब्ध होने से पहले रिपोर्ट उपयोग लोड होना चाहिए।",
   "ui.system.reportFlowUsageLoading": "फ्लो उपयोग देखा जा रहा है…",
@@ -462,16 +445,14 @@ export const TRANSLATIONS_HI = {
   "ui.system.reportFlowUsageEmpty": "अभी किसी फ्लो में उपयोग नहीं किया गया है।",
   "ui.system.reportFlowUsage": "{count} फ्लो में उपयोग किया गया",
   "ui.system.reportsReadinessLoading": "रिपोर्ट उपलब्धता लोड हो रही है…",
-  "ui.system.reportsReadinessUnavailable":
-    "रिपोर्ट उपलब्धता अभी उपलब्ध नहीं है।",
+  "ui.system.reportsReadinessUnavailable": "रिपोर्ट उपलब्धता अभी उपलब्ध नहीं है।",
   "ui.system.reportsReadinessCount": "{count} रिपोर्ट कॉन्फ़िगर की गई हैं।",
   "ui.system.reportsReadinessNone": "अभी कोई रिपोर्ट कॉन्फ़िगर नहीं की गई है।",
   "ui.system.latestReport": "नवीनतम रिपोर्ट खोलें: {name}",
   "ui.system.reportsReview": "रिपोर्ट की समीक्षा करें",
   "ui.system.runHistoryReadinessLoading": "रन इतिहास लोड हो रहा है…",
   "ui.system.runHistoryReadinessUnavailable": "रन इतिहास अभी उपलब्ध नहीं है।",
-  "ui.system.runHistoryReadinessCount":
-    "{count} दर्ज रन समीक्षा के लिए तैयार हैं।",
+  "ui.system.runHistoryReadinessCount": "{count} दर्ज रन समीक्षा के लिए तैयार हैं।",
   "ui.system.runHistoryReadinessNone":
     "समीक्षा के लिए अभी कोई दर्ज रन उपलब्ध नहीं है।",
   "ui.system.runsReadinessLoading": "रन गतिविधि लोड हो रही है…",
@@ -499,8 +480,7 @@ export const TRANSLATIONS_HI = {
   "ui.system.flowsSearchPlaceholder": "नाम या निर्देशों से खोजें",
   "ui.system.flowsSearchEmpty": "इस खोज से कोई प्रवाह मेल नहीं खाता।",
   "ui.system.flowsClearSearch": "खोज साफ़ करें",
-  "ui.system.flowsResultCount":
-    "{total} में से {filtered} प्रवाह दिखाई जा रहे हैं",
+  "ui.system.flowsResultCount": "{total} में से {filtered} प्रवाह दिखाई जा रहे हैं",
   "ui.system.flowsStartRunFailed": "रन शुरू नहीं हो सका",
   "ui.system.flowsStartRunRetry": "फिर कोशिश करें",
   "ui.system.flowReportRules": "रिपोर्ट नियम ({count})",
@@ -523,8 +503,7 @@ export const TRANSLATIONS_HI = {
   "ui.newRun.retry": "फिर कोशिश करें",
   "ui.environments.eyebrow": "प्रणाली",
   "ui.environments.title": "परिवेश",
-  "ui.environments.description":
-    "इस सिस्टम के लिए परिवेश बनाएँ और प्रबंधित करें।",
+  "ui.environments.description": "इस सिस्टम के लिए परिवेश बनाएँ और प्रबंधित करें।",
   "ui.environments.systemMissingTitle": "सिस्टम उपलब्ध नहीं है",
   "ui.environments.systemMissingDescription":
     "यह सिस्टम अब उपलब्ध नहीं है, इसलिए इसके परिवेश प्रबंधित नहीं किए जा सकते।",
@@ -590,10 +569,8 @@ export const TRANSLATIONS_HI = {
   "ui.coverage.reasonNoRun": "अभी तक कोई भी रन इस बदलाव को कवर नहीं करता है।",
   "ui.coverage.reasonRunning": "नवीनतम रन अभी भी सक्रिय है.",
   "ui.coverage.reasonAccepted": "मानव समीक्षा दर्ज की गई: {decision}।",
-  "ui.coverage.reasonStale":
-    "नवीनतम रिपोर्ट वर्तमान परिवर्तन संदर्भ से पहले की है।",
-  "ui.coverage.reasonBlocked":
-    "नवीनतम रन में भरोसेमंद रिपोर्ट साक्ष्य का अभाव है।",
+  "ui.coverage.reasonStale": "नवीनतम रिपोर्ट वर्तमान परिवर्तन संदर्भ से पहले की है।",
+  "ui.coverage.reasonBlocked": "नवीनतम रन में भरोसेमंद रिपोर्ट साक्ष्य का अभाव है।",
   "ui.coverage.reasonReady": "नवीनतम रिपोर्ट मानव समीक्षा के लिए तैयार है।",
   "ui.coverage.state.needsRun": "चलाने की जरूरत है",
   "ui.coverage.state.running": "दौड़ना",
@@ -630,8 +607,7 @@ export const TRANSLATIONS_HI = {
   "ui.report.openArtifact": "कलाकृति खोलें",
   "ui.report.recordReview": "मानव समीक्षा रिकॉर्ड करें",
   "ui.report.reviewNote": "मानव समीक्षा नोट",
-  "ui.report.requiredReviewNote":
-    "ब्लॉक या अपवाद के लिए आवश्यक; पास के लिए वैकल्पिक",
+  "ui.report.requiredReviewNote": "ब्लॉक या अपवाद के लिए आवश्यक; पास के लिए वैकल्पिक",
   "ui.report.decisionReadyEvidence": "निर्णय के लिए तैयार साक्ष्य",
   "ui.report.why": "क्यों",
   "ui.report.confidence": "आत्मविश्वास",
@@ -667,8 +643,7 @@ export const TRANSLATIONS_HI = {
   "ui.tokenAccess.readLabel": "रीड एक्सेस",
   "ui.tokenAccess.readDescription": "अपने टोकन के लिए उपलब्ध डेटा देखें।",
   "ui.tokenAccess.writeLabel": "राइट एक्सेस",
-  "ui.tokenAccess.writeDescription":
-    "अपने टोकन से बदलाव करने की अनुमति माँगें।",
+  "ui.tokenAccess.writeDescription": "अपने टोकन से बदलाव करने की अनुमति माँगें।",
   "ui.tokenAccess.writeUnavailable":
     "इस खाते के लिए राइट एक्सेस का अनुरोध नहीं किया जा सकता।",
   "ui.tokenAccess.review": "बदलाव की समीक्षा करें",
@@ -682,8 +657,7 @@ export const TRANSLATIONS_HI = {
     "आपका टोकन एक्सेस अनुरोध सहेजा नहीं जा सका। कृपया फिर कोशिश करें।",
   "ui.tokenAccess.saved": "आपका टोकन एक्सेस अनुरोध सहेजा गया।",
   "ui.tokenAccess.effectiveTitle": "प्रभावी क्षमताएँ",
-  "ui.tokenAccess.effectiveDescription":
-    "ये क्षमताएँ अभी आपके टोकन पर लागू हैं।",
+  "ui.tokenAccess.effectiveDescription": "ये क्षमताएँ अभी आपके टोकन पर लागू हैं।",
   "ui.tokenAccess.none": "कोई नहीं",
   "ui.tokenAccess.updatedAt": "अंतिम अपडेट: {updatedAt}",
   "ui.tokenAccess.manage": "टोकन एक्सेस प्रबंधित करें",
@@ -691,14 +665,12 @@ export const TRANSLATIONS_HI = {
   "ui.workspaceReports.versionHistoryLoadFailedDescription":
     "संस्करण इतिहास अभी उपलब्ध नहीं है। उसे फिर से लोड करने के लिए दोबारा कोशिश करें।",
   "ui.workspaceImport.tooLong": "बहुत लंबा",
-  "ui.workspaceImport.warningLine":
-    "{system} · {flow}: {rows}/{limit} पंक्तियाँ",
+  "ui.workspaceImport.warningLine": "{system} · {flow}: {rows}/{limit} पंक्तियाँ",
   "ui.workspaceImport.warnings": "चेतावनियाँ",
   "ui.workspaceImport.warningsDescription":
     "ये Flows फिर भी इंपोर्ट होंगे। हर Flow को बहुत विशिष्ट रखें: एक व्यवहार, एक परिणाम।",
   "ui.workspaceImport.warningsTitle": "Flow बजट चेतावनियाँ",
-  "ui.workspaceImport.applied":
-    "इंपोर्ट लागू हो गया। Flows देखने के लिए System खोलें।",
+  "ui.workspaceImport.applied": "इंपोर्ट लागू हो गया। Flows देखने के लिए System खोलें।",
   "ui.workspaceImport.invalidResult":
     "Registry ने इंपोर्ट लागू होने की पुष्टि नहीं की। दोबारा प्रयास करने से पहले रीफ़्रेश करें।",
   "ui.workspaceImport.action": "स्वीकृत करके लागू करें",
@@ -728,8 +700,7 @@ export const TRANSLATIONS_HI = {
   "ui.runDetail.contextUnavailable": "कुछ रन संदर्भ अनुपलब्ध है",
   "ui.runDetail.contextUnavailableDescription":
     "आप अभी भी इस रन के साक्ष्य की समीक्षा कर सकते हैं। इसके नेविगेशन संदर्भ को पुनर्स्थापित करने के लिए पुनः प्रयास करें।",
-  "ui.runDetail.flowsUnavailable":
-    "लिंक किए गए फ़्लो का विवरण लोड नहीं हो सका।",
+  "ui.runDetail.flowsUnavailable": "लिंक किए गए फ़्लो का विवरण लोड नहीं हो सका।",
   "ui.runDetail.runsUnavailable": "रन सूची संदर्भ लोड नहीं हो सका।",
   "ui.runDetail.retryContext": "संदर्भ पुनः आज़माएं",
   "app.notFound.title": "पेज नहीं मिला",
@@ -785,11 +756,9 @@ export const TRANSLATIONS_HI = {
   "wf.settings.defaultState": "डिफ़ॉल्ट स्थिति",
   "wf.settings.noEnvironments": "अभी तक कोई वातावरण नहीं है",
   "wf.settings.workspace": "कार्यस्थान",
-  "wf.settings.workspaceDescription":
-    "सिस्टम चुने गए कार्यस्थान में बनाया जाएगा।",
+  "wf.settings.workspaceDescription": "सिस्टम चुने गए कार्यस्थान में बनाया जाएगा।",
   "wf.settings.loadingWorkspaces": "कार्यस्थान लोड हो रहे हैं…",
-  "wf.settings.workspaceClaimRequired":
-    "आपके सत्र में अधिकृत कार्यस्थान शामिल नहीं है।",
+  "wf.settings.workspaceClaimRequired": "आपके सत्र में अधिकृत कार्यस्थान शामिल नहीं है।",
   "wf.settings.addEnvironment": "पर्यावरण जोड़ें",
   "wf.settings.newEnvironment": "नया सिस्टम वातावरण",
   "wf.settings.environmentName": "पर्यावरण का नाम",
@@ -868,8 +837,7 @@ export const TRANSLATIONS_HI = {
   "ui.workspaceReports.versionHistory": "संस्करण इतिहास",
   "ui.workspaceReports.versionHistoryDescription":
     "इस रिपोर्ट से बनाए गए अपरिवर्तनीय संस्करण।",
-  "ui.workspaceReports.versionHistoryLoading":
-    "संस्करण इतिहास लोड हो रहा है...",
+  "ui.workspaceReports.versionHistoryLoading": "संस्करण इतिहास लोड हो रहा है...",
   "ui.workspaceReports.versionHistoryLoadFailed":
     "संस्करण इतिहास लोड नहीं किया जा सका",
   "ui.workspaceReports.versionHistoryEmpty":
@@ -896,8 +864,7 @@ export const TRANSLATIONS_HI = {
   "ui.workspaceReports.setup.description":
     "रिपोर्ट पुन: प्रयोज्य हैं. इस रन सेटअप के बाहर उन्हें संपादित करें या बनाएं।",
   "ui.workspaceReports.setup.availableAria": "उपलब्ध कार्यस्थान रिपोर्ट",
-  "ui.workspaceReports.setup.defaultDescription":
-    "पुन: प्रयोज्य रिपोर्ट टेम्पलेट",
+  "ui.workspaceReports.setup.defaultDescription": "पुन: प्रयोज्य रिपोर्ट टेम्पलेट",
   "ui.workspaceReports.setup.empty":
     "अभी तक कोई कार्यस्थान रिपोर्ट मौजूद नहीं है. इस सत्यापन को शुरू करने से पहले एक रिपोर्ट बनाएं।",
   "ui.workspaceReports.form.name": "रिपोर्ट का नाम",
@@ -968,8 +935,7 @@ export const TRANSLATIONS_HI = {
   "app.auth.checkingSession.detail":
     "FidesLayer तक सुरक्षित पहुंच तैयार की जा रही है।",
   "app.auth.checkingSession.title": "आपके सत्र की जाँच हो रही है",
-  "app.auth.config.detail":
-    "संरक्षित उत्पाद यूआई परोसने से पहले {missing} सेट करें।",
+  "app.auth.config.detail": "संरक्षित उत्पाद यूआई परोसने से पहले {missing} सेट करें।",
   "app.auth.config.missingSettings": "छूटी हुई सेटिंग्स",
   "app.auth.config.missingStatus": "गायब",
   "app.auth.config.section": "कॉन्फ़िगरेशन",
@@ -980,8 +946,7 @@ export const TRANSLATIONS_HI = {
   "app.auth.passwordless.codeSentTo": "कोड भेजा गया",
   "app.auth.passwordless.codeLabel": "सत्यापन कोड",
   "app.auth.passwordless.differentEmail": "किसी भिन्न ईमेल का उपयोग करें",
-  "app.auth.passwordless.emailHint":
-    "अपने FidesLayer खाते से जुड़े ईमेल का उपयोग करें।",
+  "app.auth.passwordless.emailHint": "अपने FidesLayer खाते से जुड़े ईमेल का उपयोग करें।",
   "app.auth.passwordless.emailLabel": "मेल पता",
   "app.auth.passwordless.progress": "साइन-इन प्रगति पर है",
   "app.auth.passwordless.resend": "पुन: कोड भेजे",
@@ -1029,10 +994,6 @@ export const TRANSLATIONS_HI = {
   "app.settings.language.description":
     "इस ब्राउज़र में उपयोग की जाने वाली इंटरफ़ेस भाषा चुनें।",
   "app.settings.language.title": "भाषा",
-  "app.settings.language.english": "अंग्रेज़ी",
-  "app.settings.language.hebrew": "यहूदी",
-  "app.settings.language.hindi": "हिन्दी",
-  "app.settings.language.spanish": "स्पैनिश",
   "app.settings.language.groupAria": "इंटरफ़ेस भाषा चुनें",
   "app.settings.language.switcherAria": "इंटरफ़ेस भाषा",
   "app.settings.user.description":

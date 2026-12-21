@@ -1,15 +1,29 @@
 .status-line {
   align-items: flex-start;
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  color: var(--fl-color-ink);
   display: flex;
   gap: var(--fl-layout-space-2);
   margin: 0;
   max-width: 24rem; /* shortcut: no 384px token in design-system, use it when one exists */
+  padding: var(--fl-layout-space-2);
+}
+.status-line-success {
+  color: var(--fl-color-go);
+}
+.status-line-success .status-line-icon {
+  -webkit-mask: url("/icons/circle-check.svg") center / contain no-repeat;
+  mask: url("/icons/circle-check.svg") center / contain no-repeat;
 }
 .status-line-error {
-  color: var(--fl-color-status-danger-border-strong);
+  color: var(--fl-color-nogo);
 }
-:root[data-theme="dark"] .status-line-error {
-  color: var(--fl-color-status-danger-text);
+.status-line-warning {
+  color: var(--fl-color-amber);
+}
+.status-line-pending {
+  color: var(--fl-color-running);
 }
 .status-line-icon {
   -webkit-mask: url("/icons/circle-xmark.svg") center / contain no-repeat;
@@ -26,4 +40,8 @@
   letter-spacing: 0.06em;
   line-height: 1.3;
   text-transform: uppercase;
+}
+[dir="rtl"] .status-line-label {
+  letter-spacing: normal;
+  text-transform: none;
 }

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { ReactNode } from "react";
 import { I18nProvider } from "../../i18n";
 import { WriteApproval } from "./WriteApproval";
 import { WriteApprovalRecovery } from "./WriteApprovalRecovery";
@@ -88,7 +89,39 @@ export const Hebrew: Story = {
   ],
 };
 export const Recovery: Story = {
+  parameters: { colorScheme: "light" },
+  tags: ["screenshot-allow-blank"],
   render: () => (
     <WriteApprovalRecovery pending={false} onReconnect={() => {}} />
   ),
+};
+export const RecoveryDark: Story = {
+  parameters: { colorScheme: "dark" },
+  render: Recovery.render,
+};
+// The preview wraps stories in English; this decorator switches the text to Hebrew, right to left.
+const hebrew = (Story: () => ReactNode) => (
+  <I18nProvider initialLocale="he">
+    <div dir="rtl" style={{ width: 340 }}>
+      <Story />
+    </div>
+  </I18nProvider>
+);
+export const RecoveryHebrew: Story = {
+  parameters: { colorScheme: "light" },
+  tags: ["screenshot-allow-blank"],
+  render: Recovery.render,
+  decorators: [hebrew],
+};
+// 390 px phone width with a 16 px gutter on each side.
+const phoneFrame = (Story: () => ReactNode) => (
+  <div style={{ width: "24.375rem", padding: "1rem" }}>
+    <Story />
+  </div>
+);
+export const RecoveryPhone: Story = {
+  parameters: { colorScheme: "light" },
+  tags: ["screenshot-allow-blank"],
+  render: Recovery.render,
+  decorators: [phoneFrame],
 };
