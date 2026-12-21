@@ -24,6 +24,7 @@ Web moves from the original dark, rounded, colourful look to the Swiss design: i
 - Home callout on the workspace home: `HomeCallout` (#1244).
 - Evidence gap callout in the report surface: `EvidenceGapCallout` (#1246).
 - Confidence speedometer callout and context card: `ConfidenceSpeedometer` callout and context card (#1248).
+- Confidence speedometer dial, needle, hub and bands: `confidence-speedometer.part-3.css` (#1264). Dead `gauge-needle.css` and `bands.css` deleted.
 - Write approval card and mixed-batch warning: `WriteApproval` (#1251). Action buttons stay on the old design.
 - Markdown editor toolbar and text area: `markdown-editor.css` (#1253). Flow reference suggestions stay as in #1242.
 - Change coverage rows: `ChangeCoverageRowItem` and `change-coverage.css` (#1255). Shrunk to the rows to stay under 10 files: the empty state, run-start alert and summary chips stay on the old design.
@@ -32,9 +33,9 @@ Web moves from the original dark, rounded, colourful look to the Swiss design: i
 
 ## Still on the old design
 
-Scan rule: a `.css` file under `src/` that contains `border-radius` and none of the role tokens (`--fl-color-ink`, `-paper`, `-muted`, `-rule`, `-go`, `-nogo`, `-amber`, `-running`) is not migrated. Area: the folder under `src/components`, `src/styles` or `src/app` that holds the file; a file in another top-level folder counts under that folder's name. Dead files count too. Measured on the branch after the system members slice (#1262), 91 files. On `develop` before it, SettingsPage was 11 and the total 94:
+Scan rule: a `.css` file under `src/` that contains `border-radius` and none of the role tokens (`--fl-color-ink`, `-paper`, `-muted`, `-rule`, `-go`, `-nogo`, `-amber`, `-running`) is not migrated. Area: the folder under `src/components`, `src/styles` or `src/app` that holds the file; a file in another top-level folder counts under that folder's name. Dead files count too. Measured on the branch after the confidence dial slice (see the Done list), 88 files. Before it, on `develop` after the system members slice (#1262), 91 files, with ConfidenceSpeedometer 8:
 
-- ReportSurface 9, SettingsPage 8, RunSetupPage 8, ConfidenceSpeedometer 8, UserFacingAgent 7, ReleaseReview 7, report-views 4, report-detail 4, app-shell 4, report-chrome 3, app-pages 3, unimported-styles 3, `src/styles` (files directly in it) 3, onboarding 2, SystemOverviewDashboard 2, RunDetailArtifacts 2, RunDetail 2, app-chrome 2.
+- ReportSurface 9, SettingsPage 8, RunSetupPage 8, ConfidenceSpeedometer 5, UserFacingAgent 7, ReleaseReview 7, report-views 4, report-detail 4, app-shell 4, report-chrome 3, app-pages 3, unimported-styles 3, `src/styles` (files directly in it) 3, onboarding 2, SystemOverviewDashboard 2, RunDetailArtifacts 2, RunDetail 2, app-chrome 2.
 - One file each: `styles` (a folder under `src/components` or `src/app`), dynamic-dashboard, WorkspaceReportForm, SystemRunModel, ReportTemplateEditor, PlanImportView, MermaidFlowchart, HelpTooltip, error-screens and auth (both directly in `src/`).
 
 ## Rules for every slice
