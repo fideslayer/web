@@ -9,12 +9,13 @@ export function EvidenceCaptureSummary({
   summary: Evidence["artifact_summary"];
 }) {
   const { t } = useTranslation();
-  if (summary.length === 0) return null;
+  const applicable = summary.filter((item) => item.status !== "not_applicable");
+  if (applicable.length === 0) return null;
 
-  const missingRequiredCount = summary.filter(
+  const missingRequiredCount = applicable.filter(
     (item) => item.requirement !== "optional" && item.status === "missing",
   ).length;
-  const missingOptionalCount = summary.filter(
+  const missingOptionalCount = applicable.filter(
     (item) => item.requirement === "optional" && item.status === "missing",
   ).length;
 
@@ -37,7 +38,7 @@ export function EvidenceCaptureSummary({
           : `${t("wf.setup.ready")}${missingOptionalCount > 0 ? `; ${String(missingOptionalCount)} ${t("ui.report.evidenceDetails")} ${t("wf.setup.change")}.` : "."}`}
       </p>
       <ul className="capture-list">
-        {summary.map((item) => (
+        {applicable.map((item) => (
           <li key={item.kind} className={`capture-item ${item.status}`}>
             <span>
               <strong>{item.label}</strong>

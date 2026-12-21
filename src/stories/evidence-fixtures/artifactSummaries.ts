@@ -59,3 +59,38 @@ export function partialArtifactSummary(
     },
   ];
 }
+
+export const apiOnlyArtifactSummary: EvidenceArtifactSummary[] = [
+  {
+    kind: "trace",
+    label: "Runtime trace",
+    status: "ready",
+    requirement: "optional",
+    url: "/artifacts/run-api/full-trace.jsonl",
+    reason: null,
+  },
+  {
+    kind: "log",
+    label: "Agent log",
+    status: "ready",
+    requirement: "conditional",
+    url: "/artifacts/run-api/agent.log",
+    reason: null,
+  },
+  {
+    kind: "playwright-trace",
+    label: "Playwright trace",
+    status: "not_applicable",
+    requirement: "required",
+    url: null,
+    reason: "This flow has no browser steps.",
+  },
+  {
+    kind: "screenshot",
+    label: "Screenshots",
+    status: "not_applicable",
+    requirement: "conditional",
+    url: null,
+    reason: "This flow has no browser steps.",
+  },
+];

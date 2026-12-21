@@ -19,8 +19,7 @@ export const TRANSLATIONS_LOCALES_HI = {
   "app.auth.checkingSession.detail":
     "FidesLayer तक सुरक्षित पहुंच तैयार की जा रही है।",
   "app.auth.checkingSession.title": "आपके सत्र की जाँच हो रही है",
-  "app.auth.config.detail":
-    "संरक्षित उत्पाद यूआई परोसने से पहले {missing} सेट करें।",
+  "app.auth.config.detail": "संरक्षित उत्पाद यूआई परोसने से पहले {missing} सेट करें।",
   "app.auth.config.missingSettings": "छूटी हुई सेटिंग्स",
   "app.auth.config.missingStatus": "गायब",
   "app.auth.config.section": "कॉन्फ़िगरेशन",
@@ -31,8 +30,7 @@ export const TRANSLATIONS_LOCALES_HI = {
   "app.auth.passwordless.codeSentTo": "कोड भेजा गया",
   "app.auth.passwordless.codeLabel": "सत्यापन कोड",
   "app.auth.passwordless.differentEmail": "किसी भिन्न ईमेल का उपयोग करें",
-  "app.auth.passwordless.emailHint":
-    "अपने FidesLayer खाते से जुड़े ईमेल का उपयोग करें।",
+  "app.auth.passwordless.emailHint": "अपने FidesLayer खाते से जुड़े ईमेल का उपयोग करें।",
   "app.auth.passwordless.emailLabel": "मेल पता",
   "app.auth.passwordless.progress": "साइन-इन प्रगति पर है",
   "app.auth.passwordless.resend": "पुन: कोड भेजे",
@@ -80,10 +78,6 @@ export const TRANSLATIONS_LOCALES_HI = {
   "app.settings.language.description":
     "इस ब्राउज़र में उपयोग की जाने वाली इंटरफ़ेस भाषा चुनें।",
   "app.settings.language.title": "भाषा",
-  "app.settings.language.english": "अंग्रेज़ी",
-  "app.settings.language.hebrew": "यहूदी",
-  "app.settings.language.hindi": "हिन्दी",
-  "app.settings.language.spanish": "स्पैनिश",
   "app.settings.language.groupAria": "इंटरफ़ेस भाषा चुनें",
   "app.settings.language.switcherAria": "इंटरफ़ेस भाषा",
   "app.settings.user.description":

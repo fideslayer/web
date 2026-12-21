@@ -9,6 +9,10 @@ export const RUN_VERDICT_TRANSLATIONS_LOCALES = {
       "रन पूरा हो गया है और समीक्षा के निर्णय की प्रतीक्षा कर रहा है।",
     "ui.runVerdict.noRunBody": "इस लिंक के लिए कोई रन नहीं है।",
     "ui.runVerdict.notRunYetBody": "रन तैयार है और अभी शुरू नहीं हुआ है।",
+    "ui.runVerdict.gateLoadingBody":
+      "इस कमिट के लिए रजिस्ट्री का निर्णय लोड हो रहा है।",
+    "ui.runVerdict.gateErrorBody":
+      "रजिस्ट्री का निर्णय लोड नहीं हो सका। पेज दोबारा लोड करें।",
     "ui.runVerdict.progressLabel": "रन की प्रगति",
     "ui.runVerdict.phaseComplete": "पूर्ण",
     "ui.runVerdict.liveLogLabel": "लाइव लॉग",
@@ -57,6 +61,10 @@ export const RUN_VERDICT_TRANSLATIONS_LOCALES = {
     "ui.runVerdict.noRunBody": "No existe una ejecución para este enlace.",
     "ui.runVerdict.notRunYetBody":
       "La ejecución está lista y aún no ha empezado.",
+    "ui.runVerdict.gateLoadingBody":
+      "Cargando el veredicto del registro para este commit.",
+    "ui.runVerdict.gateErrorBody":
+      "No se pudo cargar el veredicto del registro. Recarga la página para intentarlo de nuevo.",
     "ui.runVerdict.progressLabel": "Progreso de la ejecución",
     "ui.runVerdict.phaseComplete": "Completada",
     "ui.runVerdict.liveLogLabel": "Registro en vivo",
@@ -105,6 +113,9 @@ export const RUN_VERDICT_TRANSLATIONS_LOCALES = {
     "ui.runVerdict.pendingReviewBody": "ההרצה הסתיימה וממתינה להחלטת הבדיקה.",
     "ui.runVerdict.noRunBody": "אין הרצה לקישור הזה.",
     "ui.runVerdict.notRunYetBody": "ההרצה מוכנה ועוד לא התחילה.",
+    "ui.runVerdict.gateLoadingBody": "טוען את פסק הרישום של ה-commit הזה.",
+    "ui.runVerdict.gateErrorBody":
+      "לא ניתן לטעון את פסק הרישום. רענן את הדף כדי לנסות שוב.",
     "ui.runVerdict.progressLabel": "התקדמות ההרצה",
     "ui.runVerdict.phaseComplete": "הושלמה",
     "ui.runVerdict.liveLogLabel": "יומן חי",

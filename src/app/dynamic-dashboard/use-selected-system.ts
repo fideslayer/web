@@ -1,4 +1,3 @@
-import { useAgentContext } from "@copilotkit/react-core/v2";
 import { useEffect } from "react";
 import { useWorkspaceContext } from "../../auth/workspace-context";
 import { selectSystem } from "../../features/system-navigation/system-navigation-slice";
@@ -6,9 +5,6 @@ import type { SystemRecord } from "../../systems";
 import { useSystemsQuery } from "../queries/workspaceData";
 import { useAppDispatch, useAppSelector } from "../hooks";
 
-/** Must match SELECTED_SYSTEM_CONTEXT_DESCRIPTION in the runtime. */
-const SELECTED_SYSTEM_CONTEXT_DESCRIPTION = "fideslayer.selected_system";
-/** Must match the description in src/modules/agent/current-workspace-context.ts. */
 const noSystems: readonly SystemRecord[] = [];
 
 /**
@@ -37,14 +33,4 @@ export function useSelectedSystem() {
     if (storedId && settled && !selected) dispatch(selectSystem(null));
   }, [dispatch, selected, settled, storedId]);
   return { query, systems, selected, workspaceId: selectedWorkspaceId };
-}
-
-/** Registered above any plugin so collapsing or removing the block keeps the context. */
-export function useSelectedSystemContext() {
-  const { selected, workspaceId } = useSelectedSystem();
-  useAgentContext({
-    description: SELECTED_SYSTEM_CONTEXT_DESCRIPTION,
-    value:
-      selected && workspaceId ? { workspaceId, systemId: selected.id } : null,
-  });
 }

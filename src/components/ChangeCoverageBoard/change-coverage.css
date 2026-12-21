@@ -9,3 +9,7 @@
   margin: 0;
   padding: 0;
 }
+
+.change-coverage-row + .change-coverage-row {
+  border-block-start: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+}

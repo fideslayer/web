@@ -1,8 +1,7 @@
 .confidence-gauge-needle {
-  background: linear-gradient(180deg, #fff, var(--fl-color-link-default));
-  border-radius: 62.4375rem;
+  background: var(--fl-color-ink);
+  border-radius: 0;
   bottom: 6.625rem;
-  box-shadow: 0 0 1rem rgba(125, 179, 255, 0.55);
   height: 11.5625rem;
   left: 50%;
   position: absolute;
@@ -12,11 +11,10 @@
 }
 
 .confidence-gauge-hub {
-  background: var(--fl-color-bg-inset);
-  border: var(--fl-stroke-width-heavy) solid var(--fl-color-text-default);
-  border-radius: 62.4375rem;
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-heavy) solid var(--fl-color-ink);
+  border-radius: 0;
   bottom: 5rem;
-  box-shadow: 0 0.875rem 1.875rem rgba(0, 0, 0, 0.42);
   height: 3.625rem;
   left: 50%;
   position: absolute;
@@ -40,11 +38,9 @@
 }
 
 .confidence-gauge-score span {
-  color: var(--fl-color-status-success-text);
+  color: var(--fl-color-go);
   font-size: var(--fl-typography-font-size-body-xs);
   font-weight: 900;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .confidence-band-list {
@@ -55,15 +51,16 @@
 }
 
 .confidence-band {
-  background: var(--fl-color-bg-default);
-  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
-  border-radius: 0.625rem;
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  color: var(--fl-color-ink);
   padding: var(--fl-layout-space-2);
 }
 
+/* The active band is marked by a hairline go rule on its block start, not a fill. */
 .confidence-band.active {
-  background: var(--fl-color-status-success-bg);
-  border-color: var(--fl-color-status-success-border);
+  border-block-start: var(--fl-stroke-width-default) solid var(--fl-color-go);
 }
 
 .confidence-band strong,
@@ -73,16 +70,19 @@
 }
 
 .confidence-band.active strong {
-  color: var(--fl-color-status-success-text);
+  color: var(--fl-color-go);
 }
 
 .confidence-band span {
-  color: var(--fl-color-text-muted);
+  color: var(--fl-color-muted);
   margin-top: var(--fl-layout-space-1);
 }
 
+/* The global app-shell `aside` rule would put this column in the "aside" grid area and take its own track. */
 .confidence-speedometer-context {
+  border-inline-end: 0;
   display: grid;
   gap: var(--fl-layout-space-2-5);
+  grid-area: auto;
   padding: var(--fl-layout-space-3-5);
 }

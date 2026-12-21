@@ -1,45 +1,30 @@
 .report-result {
-  background: var(--fl-color-bg-subtle);
-  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
-  border-radius: 1rem;
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  color: var(--fl-color-ink);
   display: grid;
-  gap: 1rem;
-  margin: 0 0 1.375rem;
+  gap: var(--fl-layout-space-4);
+  margin: 0 0 var(--fl-layout-space-1-375);
   max-width: 61.25rem;
-  padding: 1.125rem;
-}
-.report-result.ready_for_decision,
-.report-result.released_or_accepted {
-  border-color: var(--fl-color-status-success-border);
-}
-.report-result.evidence_incomplete,
-.report-result.needs_investigation,
-.report-result.needs_retry {
-  border-color: var(--fl-color-status-warning-border);
-}
-.report-result.blocked_before_report,
-.report-result.blocked_release {
-  border-color: var(--fl-color-status-danger-border-strong);
+  padding: var(--fl-layout-space-1-125);
 }
 .decision-hero {
-  background: linear-gradient(
-    135deg,
-    var(--fl-color-bg-inset),
-    var(--fl-color-bg-default)
-  );
-  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
-  border-radius: 0.875rem;
+  border-block-end: var(--fl-stroke-width-default) solid var(--fl-color-rule);
   display: flex;
-  gap: 1.125rem;
+  gap: var(--fl-layout-space-1-125);
   justify-content: space-between;
-  padding: 1.125rem;
+  padding-block-end: var(--fl-layout-space-1-125);
 }
 .decision-hero h2 {
-  color: var(--fl-color-text-default);
+  color: var(--fl-color-ink);
   font-size: 1.75rem;
   letter-spacing: -0.03em;
-  margin: 0 0 0.5rem;
+  margin: 0 0 var(--fl-layout-space-2);
   text-transform: none;
+}
+[dir="rtl"] .decision-hero h2 {
+  letter-spacing: normal;
 }
 .decision-hero p {
   margin: 0;
@@ -47,25 +32,22 @@
 }
 .report-state {
   align-self: start;
-  border-radius: 62.4375rem;
-  font-size: 0.6875rem;
-  font-weight: 800;
-  padding: 0.375rem 0.625rem;
-  text-transform: uppercase;
+  color: var(--fl-color-ink);
+  font-size: var(--fl-typography-font-size-title);
+  font-weight: var(--fl-typography-font-weight-heavy);
+  line-height: 1.1;
+  text-transform: none;
 }
 .report-state.ready_for_decision,
 .report-state.released_or_accepted {
-  background: var(--fl-color-status-success-bg);
-  color: var(--fl-color-status-success-text);
+  color: var(--fl-color-go);
 }
 .report-state.evidence_incomplete,
 .report-state.needs_investigation,
 .report-state.needs_retry {
-  background: var(--fl-color-status-warning-bg);
-  color: var(--fl-color-status-warning-text);
+  color: var(--fl-color-amber);
 }
 .report-state.blocked_before_report,
 .report-state.blocked_release {
-  background: var(--fl-color-status-danger-bg);
-  color: var(--fl-color-status-danger-text);
+  color: var(--fl-color-nogo);
 }

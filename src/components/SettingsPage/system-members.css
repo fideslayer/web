@@ -1,0 +1,78 @@
+.system-members-manager {
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  color: var(--fl-color-ink);
+  display: grid;
+  gap: var(--fl-layout-space-2-5);
+  padding: var(--fl-layout-space-3);
+}
+
+.system-members-manager .muted {
+  color: var(--fl-color-muted);
+}
+
+.system-members-manager .settings-error {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  color: var(--fl-color-nogo);
+  padding: 0;
+}
+
+.system-members-heading,
+.system-member-row,
+.system-member-form {
+  align-items: end;
+  display: grid;
+  gap: var(--fl-layout-space-2-5);
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+}
+
+.system-members-heading {
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.system-member-list {
+  display: grid;
+  gap: var(--fl-layout-space-2);
+}
+
+.system-member-row {
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  color: var(--fl-color-ink);
+  padding: var(--fl-layout-space-2);
+}
+
+.system-members-manager input,
+.system-members-manager .mantine-Input-input {
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  color: var(--fl-color-ink);
+}
+
+.system-member-row > button {
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-ink);
+  border-radius: 0;
+  color: var(--fl-color-ink);
+}
+
+.system-member-form > button {
+  background: var(--fl-color-ink);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-ink);
+  border-radius: 0;
+  color: var(--fl-color-paper);
+}
+
+@media (max-width: 40rem) {
+  .system-members-heading,
+  .system-member-row,
+  .system-member-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

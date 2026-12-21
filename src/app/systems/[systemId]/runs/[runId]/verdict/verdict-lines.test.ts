@@ -95,4 +95,13 @@ describe("verdictLines", () => {
       'ui.enforcementOff.subtitlePr{"pr":"718"} · ui.runVerdict.headSha{"sha":"a1b2c3d"}',
     );
   });
+
+  it("names a loading line and an error line for the gate, never PENDING", () => {
+    expect(
+      verdictLines({ ...link, state: "gate-loading" }, echo, echo).body,
+    ).toBe("ui.runVerdict.gateLoadingBody");
+    expect(
+      verdictLines({ ...link, state: "gate-error" }, echo, echo).body,
+    ).toBe("ui.runVerdict.gateErrorBody");
+  });
 });

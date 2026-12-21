@@ -1,3 +1,16 @@
-.language-option {
+.language-options .language-option {
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  color: var(--fl-color-muted);
   flex: 1 1 7rem;
+  font-size: var(--fl-typography-font-size-body-xs);
+  font-weight: var(--fl-typography-font-weight-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.language-options .language-option[aria-pressed="true"] {
+  background: var(--fl-color-ink);
+  border-color: var(--fl-color-ink);
+  color: var(--fl-color-paper);
 }

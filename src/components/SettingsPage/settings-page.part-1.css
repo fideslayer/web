@@ -64,8 +64,7 @@
 }
 
 .environment-summary-grid article,
-.environment-run-impact,
-.environment-save-bar {
+.environment-run-impact {
   background: linear-gradient(
     180deg,
     rgba(96, 165, 250, 0.08),
@@ -73,6 +72,13 @@
   );
   border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
   border-radius: var(--fl-layout-radius-lg);
+  padding: var(--fl-layout-space-4);
+}
+
+.environment-save-bar {
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
   padding: var(--fl-layout-space-4);
 }
 

@@ -46,14 +46,19 @@ export function deriveReportResultState(evidence: Evidence): ReportResultState {
 export function deriveEvidenceReadiness(
   evidence: Evidence,
 ): EvidenceReadinessItem[] {
-  const summary = evidence.artifact_summary.map((item) => ({
-    key: item.kind,
-    label: item.label,
-    status: item.status,
-    requirement: item.requirement,
-    reason: item.reason,
-    url: item.url,
-  }));
+  const summary = evidence.artifact_summary.flatMap((item) => {
+    if (item.status === "not_applicable") return [];
+    return [
+      {
+        key: item.kind,
+        label: item.label,
+        status: item.status,
+        requirement: item.requirement,
+        reason: item.reason,
+        url: item.url,
+      },
+    ];
+  });
 
   return [
     {
@@ -132,7 +137,10 @@ function hasIncompleteEvidence(evidence: Evidence) {
     evidence.trace.trace_status === "unavailable" ||
     !evidence.run.report ||
     evidence.artifact_summary.some(
-      (item) => item.requirement !== "optional" && item.status !== "ready",
+      (item) =>
+        item.requirement !== "optional" &&
+        item.status !== "ready" &&
+        item.status !== "not_applicable",
     )
   );
 }
