@@ -86,11 +86,3 @@
   height: 0.375rem;
   width: 0.375rem;
 }
-
-.user-facing-agent-description {
-  color: var(--fl-color-muted);
-  font-size: var(--fl-typography-font-size-body-xs);
-  line-height: var(--fl-typography-line-height-default);
-  margin-top: var(--fl-layout-space-0-5625) !important;
-  padding-inline-start: 2.875rem;
-}

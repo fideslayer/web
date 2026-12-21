@@ -38,13 +38,18 @@ export const HeaderHebrew: Story = {
   decorators: [hebrew],
 };
 
-// 390 px phone width with a 16 px gutter on each side.
+// 390 px phone width with a 16 px gutter on each side. The shell renders without the 20 rem story frame.
 export const HeaderPhone: Story = {
-  decorators: [
-    (Story) => (
-      <div style={{ width: "24.375rem", padding: "1rem" }}>
-        <Story />
-      </div>
-    ),
-  ],
+  render: (args) => (
+    <div
+      style={{
+        boxSizing: "border-box",
+        maxWidth: "100%",
+        padding: "1rem",
+        width: "24.375rem",
+      }}
+    >
+      <UserFacingAgentShell {...args} />
+    </div>
+  ),
 };
