@@ -4,23 +4,23 @@
   border-radius: 0;
   color: var(--fl-color-ink);
   display: grid;
-  gap: 1rem;
-  margin: 0 0 1.375rem;
+  gap: var(--fl-layout-space-4);
+  margin: 0 0 var(--fl-layout-space-1-375);
   max-width: 61.25rem;
-  padding: 1.125rem;
+  padding: var(--fl-layout-space-1-125);
 }
 .decision-hero {
   border-block-end: var(--fl-stroke-width-default) solid var(--fl-color-rule);
   display: flex;
-  gap: 1.125rem;
+  gap: var(--fl-layout-space-1-125);
   justify-content: space-between;
-  padding-block-end: 1.125rem;
+  padding-block-end: var(--fl-layout-space-1-125);
 }
 .decision-hero h2 {
   color: var(--fl-color-ink);
   font-size: 1.75rem;
   letter-spacing: -0.03em;
-  margin: 0 0 0.5rem;
+  margin: 0 0 var(--fl-layout-space-2);
   text-transform: none;
 }
 [dir="rtl"] .decision-hero h2 {
