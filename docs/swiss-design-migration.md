@@ -28,13 +28,14 @@ Web moves from the original dark, rounded, colourful look to the Swiss design: i
 - Markdown editor toolbar and text area: `markdown-editor.css` (#1253). Flow reference suggestions stay as in #1242.
 - Change coverage rows: `ChangeCoverageRowItem` and `change-coverage.css` (#1255). Shrunk to the rows to stay under 10 files: the empty state, run-start alert and summary chips stay on the old design.
 - Settings environment form: `EnvironmentRow`, `environment-form-surface.css`, save bar and form rules (#1257). The dead `environment-form.css` chain stays as is.
+- Settings system members: the members manager, member rows, buttons and error text in `system-members.css`, and the access chip in `system-settings.part-2.css` (#TBD). The dead duplicates `access.css` and `members.css` are deleted. The `SystemMembers` stories move to `SystemMembers.stories.tsx`.
 
 ## Still on the old design
 
-Scan rule: a stylesheet with `border-radius` and none of the role tokens (`--fl-color-ink`, `-paper`, `-muted`, `-rule`, `-go`, `-nogo`, `-amber`, `-running`) is not migrated. Measured on `develop`, about 100 files:
+Scan rule: a `.css` file under `src/` that contains `border-radius` and none of the role tokens (`--fl-color-ink`, `-paper`, `-muted`, `-rule`, `-go`, `-nogo`, `-amber`, `-running`) is not migrated. Area: the folder under `src/components`, `src/styles` or `src/app` that holds the file; a file in another top-level folder counts under that folder's name. Dead files count too. Measured on the branch after the system members slice (#TBD), 91 files. On `develop` before it, SettingsPage was 11 and the total 94:
 
-- SettingsPage 15, styles 13, ReportSurface 9, RunSetupPage 8, ConfidenceSpeedometer 8, UserFacingAgent 7, ReleaseReview 7, report-detail 4, app-shell 4, app 4, unimported-styles 3, SystemOverviewDashboard 2, RunDetailArtifacts 2, RunDetail 2, app-chrome 2.
-- One file each: error-screens, WorkspaceReportForm, SystemRunModel, ReportTemplateEditor, PlanImportView.
+- ReportSurface 9, SettingsPage 8, RunSetupPage 8, ConfidenceSpeedometer 8, UserFacingAgent 7, ReleaseReview 7, report-views 4, report-detail 4, app-shell 4, report-chrome 3, app-pages 3, unimported-styles 3, `src/styles` (files directly in it) 3, onboarding 2, SystemOverviewDashboard 2, RunDetailArtifacts 2, RunDetail 2, app-chrome 2.
+- One file each: `styles` (a folder under `src/components` or `src/app`), dynamic-dashboard, WorkspaceReportForm, SystemRunModel, ReportTemplateEditor, PlanImportView, MermaidFlowchart, HelpTooltip, error-screens and auth (both directly in `src/`).
 
 ## Rules for every slice
 

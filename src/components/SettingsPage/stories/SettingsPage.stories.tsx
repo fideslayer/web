@@ -4,7 +4,6 @@ import { WorkspaceContextProvider } from "../../../auth/workspace-context";
 import { EnvironmentSettings } from "../EnvironmentSettings";
 import { EnvironmentSettingsResourceState } from "../resource-state/EnvironmentSettingsResourceState";
 import { SettingsPage } from "../SettingsPage";
-import { SystemMembersManager } from "../system-members/SystemMembersManager";
 
 const meta = {
   title: "Components/SettingsPage",
@@ -109,35 +108,4 @@ export const EnvironmentCreateModal: Story = {
       />
     </section>
   ),
-};
-
-export const SystemMembers: Story = {
-  render: () => {
-    globalThis.fetch = async () =>
-      new Response(
-        JSON.stringify([
-          {
-            system_id: "Checkout website",
-            user_id: "owner@example.com",
-            role: "owner",
-          },
-          {
-            system_id: "Checkout website",
-            user_id: "qa@example.com",
-            role: "manager",
-          },
-          {
-            system_id: "Checkout website",
-            user_id: "viewer@example.com",
-            role: "viewer",
-          },
-        ]),
-        { status: 200, headers: { "content-type": "application/json" } },
-      );
-    return (
-      <section className="settings-page" aria-label="System members preview">
-        <SystemMembersManager systemId="Checkout website" />
-      </section>
-    );
-  },
 };
