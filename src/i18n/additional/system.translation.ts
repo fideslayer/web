@@ -3,7 +3,7 @@
 import { SYSTEM_ENVIRONMENT_READINESS_TRANSLATIONS } from "./flow-environment-readiness/system-environment-readiness.translation";
 import { SYSTEM_ENFORCEMENT_TRANSLATIONS } from "./system-enforcement/system-enforcement.translation";
 import { SYSTEM_ENFORCEMENT_OFF_TRANSLATIONS } from "./system-enforcement/system-enforcement-off.translation";
-import { SYSTEM_REPORTS_TRANSLATIONS } from "./system-reports.translation";
+import { SYSTEM_REPORTS_TRANSLATIONS } from "./reports/system-reports.translation";
 import { SYSTEM_FLOW_READINESS_TRANSLATIONS } from "./flow-environment-readiness/system-flow-readiness.translation";
 import { SYSTEM_REPORT_READINESS_TRANSLATIONS } from "./readiness/system-report-readiness.translation";
 import { SYSTEM_RUN_HISTORY_READINESS_TRANSLATIONS } from "./system-run-history-readiness.translation";
