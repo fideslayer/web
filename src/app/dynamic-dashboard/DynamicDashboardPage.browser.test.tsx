@@ -16,9 +16,11 @@ vi.mock("../hooks", () => ({
   useAppDispatch: () => state.dispatch,
 }));
 // This page test has no workspace/query providers; context has its own suite.
+vi.mock("./use-selected-system-context", () => ({
+  useSelectedSystemContext: () => {},
+}));
 vi.mock("./use-selected-system", async (original) => ({
   ...(await original<object>()),
-  useSelectedSystemContext: () => {},
   useSelectedSystem: () => ({
     workspaceId: null,
     systems: [],

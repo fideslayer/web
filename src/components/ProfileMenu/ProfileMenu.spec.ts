@@ -13,5 +13,6 @@ describe("ProfileMenu language control", () => {
     expect(profileMenu).toContain("onClick={() => setLocale(value)}");
     expect(profileMenu).toContain("LOCALE_OPTIONS");
     expect(profileMenu).toContain("lang={value}");
+    expect(profileMenu).not.toContain("app.settings.language.english");
   });
 });

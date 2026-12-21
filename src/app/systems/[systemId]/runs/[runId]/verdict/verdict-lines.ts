@@ -7,6 +7,8 @@ const VERDICT_BODY: Partial<Record<RunVerdictState, RunVerdictTranslationKey>> =
     "pending-review": "ui.runVerdict.pendingReviewBody",
     "no-run": "ui.runVerdict.noRunBody",
     "not-run-yet": "ui.runVerdict.notRunYetBody",
+    "gate-loading": "ui.runVerdict.gateLoadingBody",
+    "gate-error": "ui.runVerdict.gateErrorBody",
   };
 
 type Translate<Key> = (key: Key, variables?: Record<string, string>) => string;
