@@ -56,7 +56,11 @@ export function FigureStrip({
     <div className="figure-strip">
       {/* Figma figure is 40px for both strips; size only sets the squares. */}
       <BigFigure caption={caption} size="small" tone={tone} value={value} />
-      <div className={`figure-strip-squares figure-strip-${size}`}>
+      <div
+        aria-label={caption}
+        className={`figure-strip-squares figure-strip-${size}`}
+        role="group"
+      >
         {results.map((square, index) => {
           const className = `figure-strip-square figure-strip-${square.result}${
             isLit(square, active) ? LIT_CLASS : DIM_CLASS

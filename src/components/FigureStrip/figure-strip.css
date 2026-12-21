@@ -19,9 +19,8 @@
   width: var(--fl-layout-space-6);
 }
 .figure-strip-small.figure-strip-squares {
-  /* Wrapped rows sit 24px apart, so the 24px tall hit areas of two rows never overlap. */
-  gap: calc(var(--fl-layout-space-6) - var(--fl-layout-space-2))
-    var(--fl-layout-space-0-5);
+  /* Squares sit 24px apart, centre to centre, so their 24px hit areas never overlap (WCAG 2.5.8). */
+  gap: calc(var(--fl-layout-space-6) - var(--fl-layout-space-2));
 }
 .figure-strip-small .figure-strip-square {
   height: var(--fl-layout-space-2);
@@ -37,8 +36,12 @@
 a.figure-strip-square:hover,
 a.figure-strip-square:focus-visible {
   box-shadow: inset 0 0 0 var(--fl-layout-space-0-5) var(--fl-color-ink);
-  outline: none;
   z-index: 1;
+}
+/* Keyboard focus also gets the app focus outline, so it shows on an 8px square. */
+a.figure-strip-square:focus-visible {
+  outline: var(--fl-stroke-width-focus) solid var(--fl-color-focus-ring);
+  outline-offset: var(--fl-layout-space-0-5);
 }
 .figure-strip-square.figure-strip-dim {
   opacity: 0.3;
@@ -50,11 +53,10 @@ a.figure-strip-square:focus-visible {
   overflow-wrap: anywhere;
   padding: var(--fl-layout-space-1) var(--fl-layout-space-2);
 }
-/* The 8px step squares keep their look; the link grows to a 24px tall hit area. It fills the gap to its neighbours but never overlaps them, so the width stays the 10px pitch. */
+/* The 8px step squares keep their look; the link grows to a 24px by 24px hit area, centred on the square. */
 .figure-strip-small a.figure-strip-square::before {
   content: "";
-  inset: calc((var(--fl-layout-space-2) - var(--fl-layout-space-6)) / 2)
-    calc(var(--fl-layout-space-0-5) / -2);
+  inset: calc((var(--fl-layout-space-2) - var(--fl-layout-space-6)) / 2);
   position: absolute;
 }
 @media (prefers-reduced-motion: reduce) {

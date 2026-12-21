@@ -93,7 +93,7 @@ test("the tooltip stays inside the viewport at the right edge", async () => {
   expect(tooltip.getBoundingClientRect().left).toBeGreaterThanOrEqual(0);
 });
 
-test("wrapped step rows sit far enough apart that 24px hit areas do not overlap", async () => {
+test("step squares sit 24px apart so no two 24px hit areas overlap", async () => {
   renderStrip(
     Array.from({ length: 40 }, (_, index) => link(index, `step ${index}`)),
     "small",
@@ -110,4 +110,8 @@ test("wrapped step rows sit far enough apart that 24px hit areas do not overlap"
   ].sort((a, b) => a - b);
   expect(tops.length).toBeGreaterThan(1);
   expect(tops[1] - tops[0]).toBeGreaterThanOrEqual(24);
+  const [first, second] = [...document.querySelectorAll("a")];
+  expect(
+    second.getBoundingClientRect().left - first.getBoundingClientRect().left,
+  ).toBeGreaterThanOrEqual(24);
 });
