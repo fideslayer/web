@@ -25,6 +25,16 @@
   height: var(--fl-layout-space-2);
   width: var(--fl-layout-space-2);
 }
+/* Transparent 24 px hit area, centred on the 8 px square (WCAG 2.5.8). */
+.figure-strip-small .figure-strip-square::before {
+  content: "";
+  height: 1.5rem;
+  left: 50%;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 1.5rem;
+}
 .figure-strip-square.figure-strip-fail {
   background: var(--fl-color-nogo);
 }
