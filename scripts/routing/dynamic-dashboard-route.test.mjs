@@ -57,7 +57,11 @@ test("empty agent workspace evidence covers default, mobile, expanded and pinned
     /<DashboardAgentScrollGuard context={context}>\s*{children}/,
   );
   const page = read("src/app/dynamic-dashboard/DynamicDashboardPage.tsx");
-  assert.match(page, /<UserFacingAgent \/>/);
+  assert.match(
+    page,
+    /LazyUserFacingAgent = lazy\(async \(\) => \{\s*const module =\s*await import\("\.\.\/\.\.\/components\/UserFacingAgent\/UserFacingAgent"\);/,
+  );
+  assert.match(page, /<LazyUserFacingAgent \/>/);
   assert.match(page, /agentReconnectRequested/);
   assert.doesNotMatch(page, /useSystemsQuery|NativeSelect|DynamicSystemCards/);
   const shell = read("src/app/AppShell.tsx");

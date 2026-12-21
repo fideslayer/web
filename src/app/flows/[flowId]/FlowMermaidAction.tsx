@@ -1,72 +1,24 @@
-import { useAgent } from "@copilotkit/react-core/v2";
-import { Button, Modal } from "@mantine/core";
-import { useState } from "react";
+import { lazy, Suspense } from "react";
 import { useAppSelector } from "../../hooks";
 import { selectAgentRuntimeAvailable } from "../../../features/agent/agent-selectors";
 import { useWorkspaceContext } from "../../../auth/workspace-context";
 import { screenshotMode } from "../../../env";
-import { useTranslation } from "../../../i18n";
-import { FlowMermaidSession } from "./FlowMermaidSession";
-import { useAgentFlowRefresh } from "./use-agent-flow-refresh";
+
+const ConnectedFlowMermaidAction = lazy(async () => {
+  const module = await import("./ConnectedFlowMermaidAction");
+  return { default: module.ConnectedFlowMermaidAction };
+});
 
 export function FlowMermaidAction({ flowId }: { flowId: string }) {
   const available = useAppSelector(selectAgentRuntimeAvailable);
   const { selectedWorkspaceId } = useWorkspaceContext();
   return available && !screenshotMode && selectedWorkspaceId ? (
-    <ConnectedFlowMermaidAction
-      key={`${selectedWorkspaceId}:${flowId}`}
-      flowId={flowId}
-      workspaceId={selectedWorkspaceId}
-    />
+    <Suspense fallback={null}>
+      <ConnectedFlowMermaidAction
+        key={`${selectedWorkspaceId}:${flowId}`}
+        flowId={flowId}
+        workspaceId={selectedWorkspaceId}
+      />
+    </Suspense>
   ) : null;
-}
-
-function ConnectedFlowMermaidAction({
-  flowId,
-  workspaceId,
-}: {
-  flowId: string;
-  workspaceId: string;
-}) {
-  const { t } = useTranslation();
-  const [opened, setOpened] = useState(false);
-  const [requestId, setRequestId] = useState<string>();
-  const { agent, isReady } = useAgent({ agentId: "default" });
-  useAgentFlowRefresh(flowId);
-  return (
-    <>
-      <Button
-        type="button"
-        disabled={
-          !isReady ||
-          (!requestId &&
-            (agent.isRunning || agent.pendingInterrupts.length > 0))
-        }
-        onClick={() => {
-          if (!isReady) return;
-          if (!agent.isRunning && agent.pendingInterrupts.length === 0)
-            setRequestId(crypto.randomUUID());
-          setOpened(true);
-        }}
-      >
-        {t("ui.flow.generateMermaid")}
-      </Button>
-      <Modal
-        opened={opened}
-        onClose={() => setOpened(false)}
-        title={t("ui.flow.generateMermaid")}
-        closeButtonProps={{ "aria-label": t("wf.settings.close") }}
-        size="lg"
-        keepMounted
-      >
-        {requestId ? (
-          <FlowMermaidSession
-            key={requestId}
-            flowId={flowId}
-            workspaceId={workspaceId}
-          />
-        ) : null}
-      </Modal>
-    </>
-  );
 }
