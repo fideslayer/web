@@ -27,6 +27,7 @@ Web moves from the original dark, rounded, colourful look to the Swiss design: i
 - Write approval card and mixed-batch warning: `WriteApproval` (#1251). Action buttons stay on the old design.
 - Markdown editor toolbar and text area: `markdown-editor.css` (#1253). Flow reference suggestions stay as in #1242.
 - Change coverage rows: `ChangeCoverageRowItem` and `change-coverage.css` (#1255). Shrunk to the rows to stay under 10 files: the empty state, run-start alert and summary chips stay on the old design.
+- Settings environment form: `EnvironmentRow`, `environment-form-surface.css`, save bar and form rules (#1257). The dead `environment-form.css` chain stays as is.
 
 ## Still on the old design
 
