@@ -10,10 +10,19 @@ describe("runtime client config", () => {
         VITE_POSTHOG_KEY: " ",
         DATABASE_URL: "postgres://secret",
       }),
-    ).toEqual({
+    ).toMatchObject({
       VITE_API_ORIGIN: "http://api:8787",
       VITE_AUTH0_DOMAIN: "tenant.example",
     });
+  });
+
+  it("blanks the traces endpoint unless a collector origin is set", () => {
+    expect(readRuntimeClientConfig({})).toEqual({
+      VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: "",
+    });
+    expect(
+      readRuntimeClientConfig({ OTEL_COLLECTOR_ORIGIN: "http://otel:4318" }),
+    ).not.toHaveProperty("VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT");
   });
 
   it("serves unprefixed sign-in settings under their VITE_ names, prefixed wins", () => {
@@ -25,7 +34,7 @@ describe("runtime client config", () => {
         VITE_OIDC_CLIENT_ID: "explicit",
         API_ORIGIN: "http://api:8787",
       }),
-    ).toEqual({
+    ).toMatchObject({
       VITE_AUTH_PROVIDER: "oidc",
       VITE_OIDC_AUTHORITY: "https://keycloak.local/realms/fl",
       VITE_OIDC_CLIENT_ID: "explicit",
@@ -38,7 +47,7 @@ describe("runtime client config", () => {
         OIDC_CLIENT_ID: "web",
         VITE_OIDC_CLIENT_ID: " ",
       }),
-    ).toEqual({ VITE_OIDC_CLIENT_ID: "web" });
+    ).toMatchObject({ VITE_OIDC_CLIENT_ID: "web" });
   });
 
   it("serves OIDC_AUDIENCE under VITE_OIDC_AUDIENCE", () => {

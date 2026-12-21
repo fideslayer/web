@@ -6,7 +6,12 @@ export function middleware(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   const target = resolveProxyTarget(pathname, search, process.env);
   if (target === undefined) return NextResponse.next();
-  if (target === null) return new NextResponse(null, { status: 404 });
+  // Unconfigured OTLP is accepted and dropped so browsers see no error; PostHog stays 404.
+  if (target === null) {
+    return new NextResponse(null, {
+      status: pathname.startsWith("/v1/traces") ? 204 : 404,
+    });
+  }
   return NextResponse.rewrite(new URL(target));
 }
 
