@@ -4,16 +4,16 @@
   border-radius: 0;
   color: var(--fl-color-ink);
   display: grid;
-  gap: 1rem;
-  margin: 1.125rem 0;
+  gap: var(--fl-layout-space-4);
+  margin: var(--fl-layout-space-1-125) 0;
   max-width: 61.25rem;
-  padding: 1.125rem;
+  padding: var(--fl-layout-space-1-125);
 }
 .run-progress-header {
   align-items: start;
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: var(--fl-layout-space-4);
   justify-content: space-between;
 }
 .run-progress-header .eyebrow {
@@ -25,7 +25,8 @@
   color: var(--fl-color-ink);
   font-size: var(--fl-typography-font-size-heading-lg);
   letter-spacing: normal;
-  margin: 0 0 0.375rem;
+  margin: 0 0 var(--fl-layout-space-1-5);
+  overflow-wrap: anywhere;
   text-transform: none;
 }
 .run-progress-header p {

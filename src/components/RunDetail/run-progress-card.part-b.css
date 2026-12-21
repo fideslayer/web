@@ -34,6 +34,7 @@
   color: var(--fl-color-ink);
   display: block;
   font-size: var(--fl-typography-font-size-body-md);
+  overflow-wrap: anywhere;
 }
 .run-progress-steps .active strong {
   font-weight: var(--fl-typography-font-weight-heavy);
