@@ -25,6 +25,7 @@ Web moves from the original dark, rounded, colourful look to the Swiss design: i
 - Evidence gap callout in the report surface: `EvidenceGapCallout` (#1246).
 - Confidence speedometer callout and context card: `ConfidenceSpeedometer` callout and context card (#1248).
 - Write approval card and mixed-batch warning: `WriteApproval` (#1251). Action buttons stay on the old design.
+- Markdown editor toolbar and text area: `markdown-editor.css` (#1253). Flow reference suggestions stay as in #1242.
 
 ## Still on the old design
 
@@ -38,7 +39,7 @@ Found by scanning every stylesheet on `develop` for Swiss role tokens. A file wi
 - Report surface and report detail (`ReportSurface`, `report-detail`).
 - Release review, change coverage.
 - User-facing agent surface.
-- Write approval action buttons (`WriteApprovalAction`, and the buttons in `WriteApproval`), language toggle, markdown editor toolbar and text area, Mermaid flowchart.
+- Write approval action buttons (`WriteApprovalAction`, and the buttons in `WriteApproval`), language toggle, Mermaid flowchart.
 
 ## Rules for every slice
 
