@@ -1,4 +1,11 @@
 import { normalizeClientEnv, parseClientEnv } from "./env.schema";
+import { readRuntimeClientConfig } from "./runtime/runtime-config";
+
+declare global {
+  interface Window {
+    __FL_CONFIG__?: Record<string, string>;
+  }
+}
 
 const viteEnvironment = (import.meta.env ?? {}) as Record<
   string,
@@ -34,9 +41,17 @@ const nextEnvironment: Record<string, string | undefined> =
         VITE_POSTHOG_KEY: process.env.NEXT_PUBLIC_VITE_POSTHOG_KEY,
         VITE_SCREENSHOT_MODE: process.env.NEXT_PUBLIC_VITE_SCREENSHOT_MODE,
       };
+// /config.js (browser) or the container environment (server) overrides build-time values.
+const runtimeEnvironment: Record<string, string | undefined> =
+  typeof window === "undefined"
+    ? typeof process === "undefined"
+      ? {}
+      : readRuntimeClientConfig(process.env)
+    : (window.__FL_CONFIG__ ?? {});
 const rawClientEnv: Record<string, string | undefined> = {
   ...viteEnvironment,
   ...nextEnvironment,
+  ...runtimeEnvironment,
 };
 
 /** Public client variables, normalized once rather than read throughout the app. */

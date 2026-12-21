@@ -9,7 +9,11 @@ import "../src/error-screens/app-not-found.css";
 import "../src/error-screens/app-not-found-art.css";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import Script from "next/script";
 import { ApplicationClient } from "./ApplicationClient";
+
+// Render per request: server HTML reads the container env, as /config.js does, so prerendered HTML cannot hydrate against other values.
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "FidesLayer",
@@ -30,6 +34,7 @@ export default function RootLayout({
         <script src="/runtime-config.js" />
       </head>
       <body>
+        <Script src="/config.js" strategy="beforeInteractive" />
         <ApplicationClient>{children}</ApplicationClient>
       </body>
     </html>
