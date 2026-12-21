@@ -9,13 +9,13 @@
 }
 .progress-heading {
   grid-template-columns: minmax(0, 1fr) auto;
-  margin-bottom: 0;
+  margin-block-end: 0;
 }
 .progress-meter {
   background: var(--fl-color-paper);
   border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
   border-radius: 0;
-  height: 0.7rem;
+  height: 0.7rem; /* shortcut: no meter height token in design-system, use it when one exists */
   overflow: hidden;
 }
 .progress-meter span {
@@ -41,7 +41,7 @@
 .progress-metrics strong {
   display: block;
   font-size: var(--fl-typography-font-size-heading-lg);
-  margin-top: var(--fl-layout-space-1);
+  margin-block-start: var(--fl-layout-space-1);
 }
 .progress-run-list {
   display: grid;
@@ -83,7 +83,8 @@
   color: var(--fl-color-nogo);
 }
 .progress-run-list p {
-  margin: var(--fl-layout-space-0-2) 0 0;
+  margin: 0;
+  margin-block-start: var(--fl-layout-space-0-2);
 }
 @media (max-width: 56.25rem) {
   .progress-heading,
