@@ -7,9 +7,9 @@
   padding: 0;
 }
 .auth-inbox-link {
-  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
-  border-radius: var(--fl-layout-radius-md);
-  color: var(--fl-color-link-default);
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  color: var(--fl-color-ink);
   font-size: var(--fl-typography-font-size-body-xs);
   padding: var(--fl-layout-space-2) var(--fl-layout-space-3);
   text-decoration: none;
