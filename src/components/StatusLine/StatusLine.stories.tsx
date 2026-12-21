@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ReactNode } from "react";
+import { I18nProvider } from "../../i18n";
 import { StatusLine } from "./StatusLine";
 
 const meta = {
@@ -23,9 +24,18 @@ export const Dark: Story = {
   parameters: { colorScheme: "dark" },
 };
 
+// The preview wraps stories in English; this decorator switches the text to Hebrew, right to left.
+const hebrew = (Story: () => ReactNode) => (
+  <I18nProvider initialLocale="he">
+    <div dir="rtl">
+      <Story />
+    </div>
+  </I18nProvider>
+);
+
 export const Hebrew: Story = {
   args: { children: "access_denied · הכניסה בוטלה אצל ספק הזהות." },
-  parameters: { locale: "he" },
+  decorators: [hebrew],
 };
 
 export const Success: Story = {
@@ -45,6 +55,5 @@ export const Phone: Story = {
 
 export const PhoneHebrew: Story = {
   args: { children: "access_denied · הכניסה בוטלה אצל ספק הזהות." },
-  decorators: [phoneFrame],
-  parameters: { locale: "he" },
+  decorators: [(Story) => hebrew(() => phoneFrame(Story))],
 };
