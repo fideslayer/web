@@ -24,7 +24,7 @@ import { SYSTEMS_OVERVIEW_TRANSLATIONS } from "./additional/systems-overview/sys
 import { TOKEN_ACCESS_TRANSLATIONS } from "./additional/token-access.translation";
 import { TOKEN_ACCESS_REVIEW_TRANSLATIONS } from "./additional/token-access-review.translation";
 import { REPORT_VERSION_HISTORY_TRANSLATIONS } from "./additional/page-copy/report-version-history.translation";
-import { WORKSPACE_IMPORT_TRANSLATIONS } from "./workspace-import.translation";
+import { WORKSPACE_IMPORT_TRANSLATIONS } from "./workspace-import/workspace-import.translation";
 
 export type { AdditionalTranslationKey } from "./additional-translation-keys";
 
