@@ -12,6 +12,9 @@ import type { ReactNode } from "react";
 import Script from "next/script";
 import { ApplicationClient } from "./ApplicationClient";
 
+// Render per request: server HTML reads the container env, as /config.js does, so prerendered HTML cannot hydrate against other values.
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "FidesLayer",
 };

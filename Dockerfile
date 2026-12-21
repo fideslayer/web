@@ -18,8 +18,9 @@ ARG VITE_APP_VERSION=development
 ARG VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=/v1/traces
 ARG VITE_POSTHOG_HOST=/ingest
 ARG VITE_POSTHOG_KEY=
-# VITE_* values above are optional build-time fallbacks. At run time the container
-# environment overrides them through /config.js; on-prem builds pass none.
+# VITE_* values above are optional build-time fallbacks; on-prem builds pass none.
+# The image takes public values at run time through /config.js.
+# Rewrite origins stay build-time until the next stack PR.
 ARG API_ORIGIN
 ARG AGENT_RUNTIME_ORIGIN
 ARG OTEL_COLLECTOR_ORIGIN

@@ -36,8 +36,10 @@ const publicEnvSchema = z.object({
   VITE_SCREENSHOT_MODE: z.enum(["true", "false"]).optional(),
 });
 
-/** Names of the public client settings; the runtime config endpoint serves exactly these. */
-export const clientEnvNames = publicEnvSchema.keyof().options;
+/** Runtime allowlist for /config.js. Auth bypass and screenshot mode stay build-time only. */
+export const clientEnvNames = publicEnvSchema
+  .omit({ VITE_DEV_AUTH_BYPASS: true, VITE_SCREENSHOT_MODE: true })
+  .keyof().options;
 
 const requiredText = z.string().trim().min(1);
 
