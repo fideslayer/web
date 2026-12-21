@@ -6,7 +6,24 @@
   display: none;
 }
 
-/* Two classes: Mantine's own Alert and Button rules are unlayered and have the same specificity. */
+/* Two classes: Mantine's own Paper, Text and Alert rules are unlayered and have the same specificity. */
+.mantine-Paper-root.write-approval-card {
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  color: var(--fl-color-ink);
+}
+.mantine-Text-root.write-approval-status {
+  color: var(--fl-color-muted);
+}
+/* The mixed-batch warning is text only: no tinted fill, verdict colours stay out of it. */
+.mantine-Alert-root.write-approval-mixed {
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  color: var(--fl-color-ink);
+}
+
 .mantine-Alert-root.write-approval-recovery {
   background: var(--fl-color-paper);
   border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
