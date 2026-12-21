@@ -1,5 +1,5 @@
 import { RUN_DELETE_CONFIRMATION_TRANSLATIONS_LOCALES } from "./run-delete-confirmation.translation.locales";
-import { SYSTEM_RUNS_RESOURCE_STATE_TRANSLATIONS_LOCALES } from "./system-runs-resource-state.translation.locales";
+import { SYSTEM_RUNS_RESOURCE_STATE_TRANSLATIONS_LOCALES } from "./resource-state/system-runs-resource-state.translation.locales";
 import { SYSTEM_RUN_HISTORY_RESOURCE_STATE_TRANSLATIONS_LOCALES } from "./run-history/system-run-history-resource-state.translation.locales";
 import { RUN_HISTORY_TRANSLATIONS_LOCALES } from "./run-history/run-history.translation.locales";
 
@@ -22,8 +22,7 @@ export const RUNS_TRANSLATIONS_LOCALES = {
     "ui.workspaceRuns.loading": "रन लोड हो रहे हैं…",
     "ui.system.runsEyebrow": "सिस्टम गतिविधि",
     "ui.system.runsTitle": "सिस्टम रन",
-    "ui.system.runsDescription":
-      "इस सिस्टम के रन शुरू करें, समीक्षा करें और मॉनिटर करें।",
+    "ui.system.runsDescription": "इस सिस्टम के रन शुरू करें, समीक्षा करें और मॉनिटर करें।",
     ...SYSTEM_RUNS_RESOURCE_STATE_TRANSLATIONS_LOCALES.hi,
     "ui.system.runHistory": "रन इतिहास",
     "ui.system.runHistoryDescription":

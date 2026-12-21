@@ -6,7 +6,7 @@ import { SYSTEM_ENFORCEMENT_OFF_TRANSLATIONS_LOCALES } from "./system-enforcemen
 import { SYSTEM_NAVIGATION_TRANSLATIONS_LOCALES } from "./system-navigation.translation.locales";
 import { SYSTEM_NEXT_STEP_TRANSLATIONS_LOCALES } from "./system-next-step.translation.locales";
 import { SYSTEM_ENVIRONMENT_READINESS_TRANSLATIONS_LOCALES } from "./flow-environment-readiness/system-environment-readiness.translation.locales";
-import { SYSTEM_RESOURCE_STATE_TRANSLATIONS_LOCALES } from "./system-resource-state.translation.locales";
+import { SYSTEM_RESOURCE_STATE_TRANSLATIONS_LOCALES } from "./resource-state/system-resource-state.translation.locales";
 import { SYSTEM_REPORTS_TRANSLATIONS_LOCALES } from "./system-reports.translation.locales";
 import { SYSTEM_REPORT_READINESS_TRANSLATIONS_LOCALES } from "./readiness/system-report-readiness.translation.locales";
 import { SYSTEM_RUN_HISTORY_READINESS_TRANSLATIONS_LOCALES } from "./system-run-history-readiness.translation.locales";
@@ -23,8 +23,7 @@ export const SYSTEM_TRANSLATIONS_LOCALES = {
     ...SYSTEM_ENFORCEMENT_TRANSLATIONS_LOCALES.hi,
     ...SYSTEM_ENFORCEMENT_OFF_TRANSLATIONS_LOCALES.hi,
     "ui.system.configuration": "प्रणाली विन्यास",
-    "ui.system.configurationDescription":
-      "सिस्टम और उसके परिवेश को अपडेट करें।",
+    "ui.system.configurationDescription": "सिस्टम और उसके परिवेश को अपडेट करें।",
     "ui.system.edit": "सिस्टम और परिवेश संपादित करें",
     ...SYSTEM_NAVIGATION_TRANSLATIONS_LOCALES.hi,
     ...SYSTEM_NEXT_STEP_TRANSLATIONS_LOCALES.hi,
