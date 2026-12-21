@@ -19,7 +19,7 @@ Web moves from the original dark, rounded, colourful look to the Swiss design: i
 - Screens: 404 (#805), checking session (#806), session expired (#809), authentication failed (#844), Auth0 configuration required (#832), email sign-in (#886), email code entry (#881, #882), MCP approval (#807), NO RUN verdict page (#905).
 - Theme and language toggles (#1231).
 - Status line: `StatusLine` (#1235).
-- Write approval recovery alert: `WriteApprovalRecovery` (this PR, number added after opening).
+- Write approval recovery alert: `WriteApprovalRecovery` (#1238).
 
 ## Still on the old design
 
