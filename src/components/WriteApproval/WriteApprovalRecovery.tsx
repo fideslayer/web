@@ -1,4 +1,5 @@
 import { Alert, Button, Stack, Text } from "@mantine/core";
+import "./write-approval.css";
 import { useTranslation } from "../../i18n";
 
 export function WriteApprovalRecovery({
@@ -10,10 +11,16 @@ export function WriteApprovalRecovery({
 }) {
   const { t } = useTranslation();
   return (
-    <Alert color="red" role="alert">
+    <Alert className="write-approval-recovery" role="alert">
       <Stack gap="xs">
-        <Text>{t("agent.approval.error")}</Text>
-        <Button loading={pending} onClick={onReconnect}>
+        <Text className="write-approval-error">
+          {t("agent.approval.error")}
+        </Text>
+        <Button
+          className="write-approval-restore"
+          loading={pending}
+          onClick={onReconnect}
+        >
           {t("agent.approval.restore")}
         </Button>
       </Stack>
