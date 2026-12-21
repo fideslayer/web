@@ -6,6 +6,8 @@ import { ActorName } from "../../../../../../components/ActorName/ActorName";
 import { PhaseStrip } from "../../../../../../components/PhaseStrip/PhaseStrip";
 import { useTranslation } from "../../../../../../i18n";
 import type { EnforcementOffParams } from "../../../enforcement-off/enforcement-off-params";
+import { flowCounts, type VerdictCounts } from "./counts/verdict-counts";
+import { VerdictFigures } from "./counts/VerdictFigures";
 import {
   findBugVideoUrl,
   liveLogLines,
@@ -30,9 +32,13 @@ export type RunVerdictViewProps = {
   enforcement: EnforcementOffParams;
   /** The page header. Gets the subtitle line, which only the view computes. */
   header: (subtitle: string) => ReactNode;
+  /** The NO-GO flow and step figures, from the page's report query. Null when none. */
+  counts?: VerdictCounts | null;
+  /** True while the NO-GO report loads, so the figures keep their height. */
+  figuresPending?: boolean;
 };
 
-// The verdict page body. It renders the state it is given and reads no route or query.
+// The verdict page body. It renders the state and counts it is given and reads no route or query.
 export function RunVerdictView({
   state,
   evidence,
@@ -41,6 +47,8 @@ export function RunVerdictView({
   reportHref,
   enforcement,
   header,
+  counts = null,
+  figuresPending = false,
 }: RunVerdictViewProps) {
   const t = useRunVerdictText();
   const { t: gateText } = useTranslation();
@@ -50,7 +58,13 @@ export function RunVerdictView({
     state === "no-go" ? findBugVideoUrl(evidence?.artifact_manifest) : null;
   const logLines = state === "running" ? liveLogLines(evidence) : [];
   const { subtitle, body, action } = verdictLines(
-    { state, runId, runHref, ...enforcement },
+    {
+      state,
+      runId,
+      runHref,
+      flowCounts: counts && flowCounts(counts),
+      ...enforcement,
+    },
     gateText,
     t,
   );
@@ -76,6 +90,7 @@ export function RunVerdictView({
         {state ? RUN_VERDICT_WORD[state] : ""}
       </h1>
       <p className="run-verdict-subtitle">{subtitle}</p>
+      {counts || figuresPending ? <VerdictFigures counts={counts} /> : null}
       {state === "go" && evidence?.reviewed_display_name ? (
         <div className="run-verdict-figure">
           <ActorName
