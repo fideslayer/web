@@ -20,12 +20,15 @@ type VerdictLinesInput = {
   repository: string;
   pr: string;
   sha: string;
+  /** Failed and total flows. The figure shows on NO-GO only. */
+  flowCounts?: { failed: number; total: number } | null;
 };
 
 /**
  * Builds the verdict page text: the PR line under the verdict word, the state body and the
  * page action, from the gate link's ?repository=&pr=&sha= (Figma 35:2739 GO, 35:2740 NO-GO).
  * Without a PR number the line names the Run; without a repository the action opens the Run.
+ * On NO-GO with flowCounts, the "x of y flows failed" segment ends the subtitle.
  * @param input the verdict state, the Run and the gate link params
  * @param gateText the shared translator
  * @param verdictText the verdict page translator
@@ -36,7 +39,14 @@ export function verdictLines(
   gateText: Translate<TranslationKey>,
   verdictText: Translate<RunVerdictTranslationKey>,
 ) {
-  const { state, runId, runHref, repository, pr, sha } = input;
+  const { state, runId, runHref, repository, pr, sha, flowCounts } = input;
+  const flowsFailed =
+    state === "no-go" && flowCounts
+      ? verdictText("ui.runVerdict.flowsFailedLine", {
+          failed: String(flowCounts.failed),
+          total: String(flowCounts.total),
+        })
+      : "";
   const subtitle = pr
     ? [
         gateText("ui.enforcementOff.subtitlePr", { pr }),
@@ -44,10 +54,13 @@ export function verdictLines(
         sha
           ? verdictText("ui.runVerdict.headSha", { sha: sha.slice(0, 7) })
           : "",
+        flowsFailed,
       ]
         .filter(Boolean)
         .join(" · ")
-    : verdictText("ui.runVerdict.subtitleRun", { runId });
+    : [verdictText("ui.runVerdict.subtitleRun", { runId }), flowsFailed]
+        .filter(Boolean)
+        .join(" · ");
   const action =
     state === "go" && repository && pr
       ? {
