@@ -7,6 +7,19 @@ type AccessTokenProvider = () => Promise<string | null>;
 
 const apiPathPrefix = "/api/v1";
 
+// A registry call that answered with an HTTP error. Keeps the status and the raw body.
+export class ApiError extends Error {
+  readonly status: number;
+  readonly body: string;
+
+  constructor(message: string, status: number, body: string) {
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
+    this.body = body;
+  }
+}
+
 // The user's sign-in token. It only mints registry tokens; registry calls never send it.
 export function setAccessTokenProvider(provider: AccessTokenProvider | null) {
   setRegistryUserTokenProvider(provider);
@@ -26,8 +39,11 @@ export async function requestApi<T>(
     },
   });
   if (!response.ok) {
-    throw new Error(
-      parseApiErrorMessage(await response.text(), response.status),
+    const body = await response.text();
+    throw new ApiError(
+      parseApiErrorMessage(body, response.status),
+      response.status,
+      body,
     );
   }
   if (response.status === 204) return undefined as T;

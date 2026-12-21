@@ -20,6 +20,7 @@ Web moves from the original dark, rounded, colourful look to the Swiss design: i
 - Theme and language toggles (#1231).
 - Status line: `StatusLine` (#1235).
 - Write approval recovery alert: `WriteApprovalRecovery` (#1238).
+- Flow reference suggestions in the markdown editor: `flow-reference-autocomplete.css` (#1242).
 
 ## Still on the old design
 
@@ -33,7 +34,7 @@ Found by scanning every stylesheet on `develop` for Swiss role tokens. A file wi
 - Report surface and report detail (`ReportSurface`, `report-detail`).
 - Release review, change coverage, confidence speedometer.
 - User-facing agent surface.
-- Write approval card and action buttons (`WriteApproval`, `WriteApprovalAction`), language toggle, markdown editor, Mermaid flowchart.
+- Write approval card and action buttons (`WriteApproval`, `WriteApprovalAction`), language toggle, markdown editor toolbar and text area, Mermaid flowchart.
 
 ## Rules for every slice
 
