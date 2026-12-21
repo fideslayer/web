@@ -1,37 +1,39 @@
 .ghost-danger-button {
-  color: var(--fl-color-status-danger-text);
+  color: var(--fl-color-nogo);
   padding: var(--fl-layout-space-2) var(--fl-layout-space-2-5);
 }
 
 .success {
-  color: var(--fl-color-status-success-text);
+  color: var(--fl-color-go);
   font-weight: var(--fl-typography-font-weight-bold);
 }
 
 .settings-error {
-  background: rgba(248, 113, 113, 0.14);
-  border: var(--fl-stroke-width-default) solid rgba(248, 113, 113, 0.45);
-  border-radius: 0.625rem;
-  color: var(--fl-color-status-danger-text);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  color: var(--fl-color-nogo);
   font-weight: var(--fl-typography-font-weight-bold);
   margin: 0;
-  padding: var(--fl-layout-space-2-5) var(--fl-layout-space-3);
+  padding: 0;
 }
 
 .settings-danger-card {
-  border-color: rgba(248, 113, 113, 0.45);
+  background: var(--fl-color-paper);
+  border-color: var(--fl-color-rule);
+  border-radius: 0;
 }
 
 .danger-button {
-  background: var(--fl-color-status-danger-text);
-  border: var(--fl-stroke-width-default) solid
-    var(--fl-color-status-danger-text);
-  color: white;
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-nogo);
+  border-radius: 0;
+  color: var(--fl-color-nogo);
 }
 
 .delete-account-confirmation {
-  border: var(--fl-stroke-width-default) solid rgba(248, 113, 113, 0.45);
-  border-radius: 0.75rem;
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
   display: grid;
   gap: var(--fl-layout-space-2-5);
   padding: var(--fl-layout-space-3-5);
