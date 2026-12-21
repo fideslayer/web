@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import "../settings-page.css";
 
 const meta = {
-  title: "Components/SettingsDangerZone",
+  title: "Components/SettingsPage/DangerZone",
 } satisfies Meta;
 
 export default meta;

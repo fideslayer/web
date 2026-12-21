@@ -1,4 +1,6 @@
 .ghost-danger-button {
+  background: transparent;
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
   color: var(--fl-color-nogo);
   padding: var(--fl-layout-space-2) var(--fl-layout-space-2-5);
 }
