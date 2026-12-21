@@ -1,5 +1,7 @@
+import "@mantine/core/styles.css";
 import "../../../../../../../../design-system/build/css/themes.css";
 import { createRoot } from "react-dom/client";
+import { MantineProvider } from "@mantine/core";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
@@ -28,16 +30,18 @@ function renderFigures(counts: VerdictCounts | null) {
   document.body.append(container);
   root = createRoot(container);
   root.render(
-    <I18nProvider initialLocale="en">
-      <MemoryRouter initialEntries={["/systems/sys-1/runs/run-1/verdict"]}>
-        <Routes>
-          <Route
-            element={<VerdictFigures counts={counts} />}
-            path="/systems/:systemId/runs/:runId/verdict"
-          />
-        </Routes>
-      </MemoryRouter>
-    </I18nProvider>,
+    <MantineProvider>
+      <I18nProvider initialLocale="en">
+        <MemoryRouter initialEntries={["/systems/sys-1/runs/run-1/verdict"]}>
+          <Routes>
+            <Route
+              element={<VerdictFigures counts={counts} />}
+              path="/systems/:systemId/runs/:runId/verdict"
+            />
+          </Routes>
+        </MemoryRouter>
+      </I18nProvider>
+    </MantineProvider>,
   );
 }
 

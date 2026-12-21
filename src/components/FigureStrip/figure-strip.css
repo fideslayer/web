@@ -43,21 +43,10 @@ a.figure-strip-square:focus-visible {
 }
 .figure-strip-tooltip {
   background: var(--fl-color-ink);
-  bottom: calc(100% + var(--fl-layout-space-1));
   color: var(--fl-color-paper);
-  display: none;
-  padding: var(--fl-layout-space-1) var(--fl-layout-space-2);
-  pointer-events: none;
-  position: absolute;
-  inset-inline-start: 0;
   max-width: min(20rem, calc(100vw - 2 * var(--fl-layout-space-4)));
   overflow-wrap: anywhere;
-  width: max-content;
-  z-index: 2;
-}
-a.figure-strip-square:hover .figure-strip-tooltip,
-a.figure-strip-square:focus-visible .figure-strip-tooltip {
-  display: block;
+  padding: var(--fl-layout-space-1) var(--fl-layout-space-2);
 }
 /* The 8px step squares keep their look; the link grows to a 24px tall hit area. It fills the gap to its neighbours but never overlaps them, so the width stays the 10px pitch. */
 .figure-strip-small a.figure-strip-square::before {

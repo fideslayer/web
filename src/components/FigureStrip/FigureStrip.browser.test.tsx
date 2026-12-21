@@ -1,4 +1,6 @@
+import "@mantine/core/styles.css";
 import "../../../design-system/build/css/themes.css";
+import { MantineProvider } from "@mantine/core";
 import { createRoot } from "react-dom/client";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, expect, test } from "vitest";
@@ -34,14 +36,16 @@ function renderStrip(
   document.body.append(container);
   root = createRoot(container);
   root.render(
-    <MemoryRouter>
-      <FigureStrip
-        caption="steps failed"
-        results={results}
-        size={size}
-        value="1/1"
-      />
-    </MemoryRouter>,
+    <MantineProvider>
+      <MemoryRouter>
+        <FigureStrip
+          caption="steps failed"
+          results={results}
+          size={size}
+          value="1/1"
+        />
+      </MemoryRouter>
+    </MantineProvider>,
   );
 }
 
@@ -80,10 +84,9 @@ test("the tooltip stays inside the viewport at the right edge", async () => {
 
   await userEvent.hover(page.getByRole("link").last());
 
-  const tooltip = document.querySelectorAll<HTMLElement>(
-    ".figure-strip-tooltip",
-  )[5];
-  await expect.element(tooltip).toBeVisible();
+  await expect.element(page.getByRole("tooltip")).toBeVisible();
+  const tooltip = document.querySelector<HTMLElement>(".figure-strip-tooltip");
+  if (!tooltip) throw new Error("no tooltip");
   await expect
     .poll(() => tooltip.getBoundingClientRect().right)
     .toBeLessThanOrEqual(document.documentElement.clientWidth);
