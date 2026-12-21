@@ -8,13 +8,13 @@ import { PhaseStrip } from "../../../../../../components/PhaseStrip/PhaseStrip";
 import { useTranslation } from "../../../../../../i18n";
 import { readEnforcementOffParams } from "../../../enforcement-off/enforcement-off-params";
 import { withSearch } from "../report/flows/report-links";
+import { useGateVerdictState } from "./run-verdict-gate";
 import {
   findBugVideoUrl,
   liveLogLines,
   RUN_VERDICT_WORD,
   resolveRunVerdictState,
   type RunVerdictState,
-  useGateVerdictQuery,
   useRunVerdictText,
   verdictTone,
   withCompletePhase,
@@ -30,7 +30,7 @@ export function RunVerdictPage() {
   const systemId = decodeURIComponent(parameters.systemId ?? "");
   const runId = decodeURIComponent(parameters.runId ?? "");
   const evidenceQuery = useRunEvidenceQuery(runId);
-  const gateQuery = useGateVerdictQuery(systemId);
+  const gate = useGateVerdictState(systemId);
 
   const evidence = evidenceQuery.data;
   const run = evidence?.run;
@@ -39,7 +39,7 @@ export function RunVerdictPage() {
     ? null
     : evidenceQuery.isError && !evidence
       ? "no-run"
-      : resolveRunVerdictState(run, gateQuery.data ?? null);
+      : resolveRunVerdictState(run, gate);
   const tone = verdictTone(state);
   const bugVideo =
     state === "no-go" ? findBugVideoUrl(evidence?.artifact_manifest) : null;

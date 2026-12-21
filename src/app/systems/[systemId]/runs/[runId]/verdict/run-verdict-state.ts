@@ -1,11 +1,9 @@
-import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "../../../../../../i18n";
 import {
   runVerdictText,
   type RunVerdictTranslationKey,
 } from "./run-verdict.translation";
-import { useSearchParams } from "next/navigation";
-import { requestApi } from "../../../../../../apiClient";
+import type { GateState, GateVerdict } from "./run-verdict-gate";
 import type {
   ArtifactReference,
   Evidence,
@@ -25,32 +23,38 @@ export const RUN_VERDICT_WORD: Record<RunVerdictState, string> = {
   "pending-review": "PENDING",
 };
 
-/** The registry gate verdict for one commit, read from GET /api/v1/systems/{id}/pr-validations?sha=. */
-export type GateVerdict = {
-  status: string;
-  run_id: string;
-  pull_request?: { url: string } | null;
-};
-
 /**
  * Maps one Run to the verdict word. Run lifecycle words come from the Run. A finished Run
- * shows GO or NO-GO only when the registry gate verdict for this commit names this Run.
- * Anything else stays PENDING: the browser never recomputes the gate.
+ * shows the registry gate verdict when it names this Run for the ?sha= commit. Otherwise,
+ * including while the gate loads or fails, it shows the Run's own review: pass is GO, block
+ * is NO-GO, none is PENDING. The browser never recomputes the gate.
  * @param run
  * @param gate
  */
 export function resolveRunVerdictState(
   run: Run | null | undefined,
-  gate?: GateVerdict | null,
+  gate: GateState = { kind: "idle" },
 ): RunVerdictState {
   if (!run) return "no-run";
   if (run.status === "ready") return "not-run-yet";
   if (run.status === "initializing" || run.status === "running")
     return "running";
-  if (gate && gate.run_id === run.id) {
-    if (gate.status === "approved") return "go";
-    if (gate.status === "failed" || gate.status === "rejected") return "no-go";
-  }
+  if (gate.kind === "verdict") return gateVerdictState(gate.verdict, run.id);
+  return reviewVerdictState(run.review_decision);
+}
+
+// The gate names this Run, or it says nothing about this Run yet.
+function gateVerdictState(gate: GateVerdict, runId: string): RunVerdictState {
+  if (gate.run_id !== runId) return "pending-review";
+  if (gate.status === "approved") return "go";
+  if (gate.status === "failed" || gate.status === "rejected") return "no-go";
+  return "pending-review";
+}
+
+// The Run's own review decision. The registry records "pass" or "block"; no decision is PENDING.
+function reviewVerdictState(decision: Run["review_decision"]): RunVerdictState {
+  if (decision === "pass") return "go";
+  if (decision === "block") return "no-go";
   return "pending-review";
 }
 
@@ -101,29 +105,6 @@ export function liveLogLines(
   limit = 5,
 ): string[] {
   return evidence?.logs.slice(-limit) ?? [];
-}
-
-/**
- * Reads the registry gate verdict for the commit named by ?sha=. Without a full SHA there is
- * no gate verdict to show, so the query stays off.
- * @param systemId
- */
-export function useGateVerdictQuery(systemId: string) {
-  const commitSha = useSearchParams()?.get("sha") ?? "";
-  return useQuery({
-    queryKey: ["pr-validation", systemId, commitSha],
-    queryFn: () =>
-      requestApi<GateVerdict>(
-        "/systems/" +
-          encodeURIComponent(systemId) +
-          "/pr-validations?sha=" +
-          encodeURIComponent(commitSha),
-      ),
-    enabled: Boolean(systemId) && /^[0-9a-f]{40}$/.test(commitSha),
-    retry: false,
-    refetchInterval: (query) =>
-      query.state.data?.status === "pending" ? 10000 : false,
-  });
 }
 
 /**
