@@ -20,8 +20,8 @@ import { COVERAGE_TRANSLATIONS_LOCALES } from "./additional/review-coverage/cove
 import { REVIEW_TRANSLATIONS_LOCALES } from "./additional/review-coverage/review.translation.locales";
 import { REPORT_TRANSLATIONS_LOCALES } from "./additional/report.translation.locales";
 import { MODEL_TRANSLATIONS_LOCALES } from "./additional/review-coverage/model.translation.locales";
-import { TOKEN_ACCESS_TRANSLATIONS_LOCALES } from "./additional/token-access.translation.locales";
-import { TOKEN_ACCESS_REVIEW_TRANSLATIONS_LOCALES } from "./additional/token-access-review.translation.locales";
+import { TOKEN_ACCESS_TRANSLATIONS_LOCALES } from "./additional/token-access/token-access.translation.locales";
+import { TOKEN_ACCESS_REVIEW_TRANSLATIONS_LOCALES } from "./additional/token-access/token-access-review.translation.locales";
 import { REPORT_VERSION_HISTORY_TRANSLATIONS_LOCALES } from "./additional/page-copy/report-version-history.translation.locales";
 import { WORKSPACE_IMPORT_TRANSLATIONS_LOCALES } from "./workspace-import/workspace-import.translation.locales";
 import { RUN_HISTORY_TRANSLATIONS_LOCALES } from "./additional/run-history/run-history.translation.locales";
