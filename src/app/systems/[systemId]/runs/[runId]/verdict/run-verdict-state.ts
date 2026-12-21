@@ -12,14 +12,7 @@ import type {
 } from "../../../../../../apiTypes";
 
 export type RunVerdictState =
-  | "no-run"
-  | "not-run-yet"
-  | "running"
-  | "go"
-  | "no-go"
-  | "pending-review"
-  | "gate-loading"
-  | "gate-error";
+  "no-run" | "not-run-yet" | "running" | "go" | "no-go" | "pending-review";
 
 export const RUN_VERDICT_WORD: Record<RunVerdictState, string> = {
   "no-run": "NO RUN",
@@ -28,16 +21,13 @@ export const RUN_VERDICT_WORD: Record<RunVerdictState, string> = {
   go: "GO",
   "no-go": "NO-GO",
   "pending-review": "PENDING",
-  // Loading and error show a line in the body, not a verdict word.
-  "gate-loading": "",
-  "gate-error": "",
 };
 
 /**
  * Maps one Run to the verdict word. Run lifecycle words come from the Run. A finished Run
- * with no ?sha= shows the Run's own review: pass is GO, block is NO-GO, none is PENDING.
- * With ?sha= the registry gate is the source: while it loads or fails the page says so, and
- * a 404 no_run falls back to the Run's own review. The browser never recomputes the gate.
+ * shows the registry gate verdict when it names this Run for the ?sha= commit. Otherwise,
+ * including while the gate loads or fails, it shows the Run's own review: pass is GO, block
+ * is NO-GO, none is PENDING. The browser never recomputes the gate.
  * @param run
  * @param gate
  */
@@ -49,8 +39,6 @@ export function resolveRunVerdictState(
   if (run.status === "ready") return "not-run-yet";
   if (run.status === "initializing" || run.status === "running")
     return "running";
-  if (gate.kind === "loading") return "gate-loading";
-  if (gate.kind === "error") return "gate-error";
   if (gate.kind === "verdict") return gateVerdictState(gate.verdict, run.id);
   return reviewVerdictState(run.review_decision);
 }
