@@ -1,8 +1,5 @@
-import {
-  HttpAgent,
-  RunAgentInputSchema,
-  type RunAgentInput,
-} from "@ag-ui/client";
+import { HttpAgent, type RunAgentInput } from "@ag-ui/client";
+import { RunAgentInputSchema } from "@ag-ui/core/schemas";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, vi } from "vitest";
 import { subscribeBrowserObservability } from "./browser-observability";
