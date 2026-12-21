@@ -12,8 +12,8 @@ let setLocaleRef: { current?: (locale: "es") => void } = {};
 
 beforeEach(async () => {
   vi.resetModules();
-  vi.doMock("./translation.locales", () => ({
-    get TRANSLATIONS_LOCALES(): never {
+  vi.doMock("./locales/es.generated", () => ({
+    get TRANSLATIONS_ES(): never {
       throw new Error("translation chunk failed to load");
     },
   }));

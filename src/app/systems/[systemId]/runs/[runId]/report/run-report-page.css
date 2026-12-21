@@ -1,0 +1,100 @@
+/* Swiss run report page: verdict, agent summary, evidence and flows. One template for GO and NO-GO. The AppHeader flexes in rows, so it is pinned here. */
+.run-report-page {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--fl-layout-space-4);
+  min-height: 100dvh;
+  padding: var(--fl-layout-space-4) var(--fl-layout-space-16);
+  background: var(--fl-color-paper);
+  color: var(--fl-color-ink);
+}
+
+.run-report-rule-heavy {
+  height: 0.25rem;
+  background: currentColor;
+}
+
+.run-report-page > .app-header {
+  flex: 0 0 auto;
+}
+
+.run-report-label {
+  margin: 0 0 var(--fl-layout-space-2);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.0488rem;
+  text-transform: uppercase;
+}
+
+.run-report-muted {
+  margin: 0;
+  color: var(--fl-color-muted);
+}
+
+.run-report-word {
+  margin: 0;
+  font-size: clamp(4rem, 7vw, 6rem);
+  font-weight: 700;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
+.run-report-word-go {
+  color: var(--fl-color-go);
+}
+
+.run-report-word-no-go {
+  color: var(--fl-color-nogo);
+}
+
+.run-report-counts {
+  margin: var(--fl-layout-space-1) 0 0;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.run-report-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+  gap: var(--fl-layout-space-6);
+  min-height: 0;
+}
+
+.run-report-summary-text {
+  font-size: 1.25rem;
+  line-height: 1.4;
+  white-space: pre-wrap;
+}
+
+.run-report-evidence ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.run-report-sr-only {
+  position: absolute;
+  width: 0.0625rem;
+  height: 0.0625rem;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.run-report-page a:focus-visible {
+  outline: var(--fl-stroke-width-focus) solid var(--fl-color-focus-ring);
+  outline-offset: 0.25rem;
+}
+
+@media (max-width: 45rem) {
+  .run-report-page {
+    padding: var(--fl-layout-space-4) var(--fl-layout-space-6);
+  }
+
+  .run-report-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

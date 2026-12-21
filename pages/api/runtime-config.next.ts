@@ -1,0 +1,19 @@
+import type { NextApiRequest, NextApiResponse } from "next";
+import { publicAuthServiceOrigin } from "../../src/auth-service-origin";
+import { sendRuntimeScript } from "../../src/runtime/runtime-config";
+
+// Public browser settings. Only the auth-service origin is exposed; no customer registry data passes here.
+export default function runtimeConfig(
+  _: NextApiRequest,
+  response: NextApiResponse,
+) {
+  const authServiceOrigin = publicAuthServiceOrigin(
+    process.env.AUTH_SERVICE_PUBLIC_ORIGIN || process.env.AUTH_SERVICE_ORIGIN,
+  );
+  // Escape "<" so the value cannot close the script tag.
+  const value = JSON.stringify(authServiceOrigin).replace(/</g, "\\u003c");
+  sendRuntimeScript(
+    response,
+    `globalThis.__AUTH_SERVICE_BASE_URL__ = ${value};\n`,
+  );
+}

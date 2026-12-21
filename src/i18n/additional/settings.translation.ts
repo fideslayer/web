@@ -35,6 +35,17 @@ export const SETTINGS_TRANSLATIONS = {
     "ui.settings.renameError": "We could not update the workspace name.",
     "ui.settings.noWorkspaceSelected":
       "Select a workspace before changing its name",
+    "ui.settings.registryTitle": "Registry",
+    "ui.settings.registryDescription":
+      "The registry this workspace reads and writes. Only workspace owners can change it.",
+    "ui.settings.registryUrlLabel": "Registry URL",
+    "ui.settings.registryUrlPlaceholder": "https://registry.example.com",
+    "ui.settings.registryUrlHosted":
+      "Empty uses the FidesLayer hosted registry.",
+    "ui.settings.registryUrlInvalid":
+      "Enter an https address, such as https://registry.example.com.",
+    "ui.settings.registryUrlError": "We could not update the registry URL.",
+    "ui.settings.saveRegistryUrl": "Save registry URL",
   },
 } as const;
 

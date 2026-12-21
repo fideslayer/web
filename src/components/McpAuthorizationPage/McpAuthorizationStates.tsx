@@ -3,6 +3,24 @@ import { MCP_AUTHORIZATION_COPY } from "./mcp-authorization-copy";
 import { APP_PATHS } from "../../app/paths";
 import { McpAuthorizationFrame } from "./McpAuthorizationFrame";
 
+/** C3: the approval link outlived its time limit. Nothing was shared. */
+export function McpRequestExpired() {
+  const { locale } = useTranslation();
+  const copy = MCP_AUTHORIZATION_COPY[locale];
+  return (
+    <McpAuthorizationFrame>
+      <p className="mcp-authorization-status" role="alert">
+        {copy.expiredStatus}
+      </p>
+      <h1>{copy.expiredTitle}</h1>
+      <p className="mcp-authorization-body">{copy.expiredDescription}</p>
+      <a className="mcp-authorization-action" href={APP_PATHS.home}>
+        {copy.expiredAction}
+      </a>
+    </McpAuthorizationFrame>
+  );
+}
+
 /** The page shown when the approval token is missing or invalid (C4). */
 export function McpInvalidRequest() {
   const { locale } = useTranslation();

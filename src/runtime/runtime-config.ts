@@ -1,3 +1,4 @@
+import type { NextApiResponse } from "next";
 import { clientEnvNames } from "../env.schema";
 
 /**
@@ -28,6 +29,16 @@ export function readRuntimeClientConfig(
     if (chosen?.trim()) config[`VITE_${name}`] = chosen;
   }
   return config;
+}
+
+/** Sends a runtime script with the same headers for every runtime endpoint. */
+export function sendRuntimeScript(
+  response: NextApiResponse,
+  script: string,
+): void {
+  response.setHeader("Cache-Control", "no-store");
+  response.setHeader("Content-Type", "text/javascript; charset=utf-8");
+  response.status(200).send(script);
 }
 
 /** JavaScript served as /config.js; the browser reads it as window.__FL_CONFIG__. */

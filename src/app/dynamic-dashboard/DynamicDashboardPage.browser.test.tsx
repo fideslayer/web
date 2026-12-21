@@ -16,9 +16,11 @@ vi.mock("../hooks", () => ({
   useAppDispatch: () => state.dispatch,
 }));
 // This page test has no workspace/query providers; context has its own suite.
+vi.mock("./use-selected-system-context", () => ({
+  useSelectedSystemContext: () => {},
+}));
 vi.mock("./use-selected-system", async (original) => ({
   ...(await original<object>()),
-  useSelectedSystemContext: () => {},
   useSelectedSystem: () => ({
     workspaceId: null,
     systems: [],
@@ -57,27 +59,18 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-test("unavailable runtime exposes the shared reconnect flow without a System prerequisite", async () => {
-  renderPage();
-  await expect
-    .element(
-      page.getByRole("button", { name: "Reconnect assistant", exact: true }),
-    )
-    .toBeVisible();
-  await page
-    .getByRole("button", { name: "Reconnect assistant", exact: true })
-    .click();
-  expect(state.dispatch).toHaveBeenCalledWith({
-    type: "agent/agentReconnectRequested",
-  });
-  expect(document.querySelectorAll("select, .spg-plugin")).toHaveLength(0);
-});
-
-test("available runtime mounts exactly one existing agent", async () => {
+// The user-facing agent is disabled by flag, so the dashboard shows no agent pane
+// and no unavailable panel, even when the runtime reports available.
+test("dashboard renders without the agent pane while the agent is disabled", async () => {
   state.available = true;
   renderPage();
-  await expect.element(page.getByTestId("runtime-agent")).toBeInTheDocument();
+  await expect
+    .element(page.getByLabelText("Dynamic dashboard", { exact: true }))
+    .toBeInTheDocument();
   expect(
     document.querySelectorAll('[data-testid="runtime-agent"]'),
-  ).toHaveLength(1);
+  ).toHaveLength(0);
+  expect(
+    document.querySelectorAll('button[aria-label="Reconnect assistant"]'),
+  ).toHaveLength(0);
 });

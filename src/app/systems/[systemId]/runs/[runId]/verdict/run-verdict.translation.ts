@@ -11,13 +11,22 @@ const RUN_VERDICT_TRANSLATIONS = {
       "The run finished and is waiting for a review decision.",
     "ui.runVerdict.noRunBody": "No run exists for this link.",
     "ui.runVerdict.notRunYetBody": "The run is ready and has not started.",
+    "ui.runVerdict.gateLoadingBody":
+      "Loading the registry verdict for this commit.",
+    "ui.runVerdict.gateErrorBody":
+      "The registry verdict could not be loaded. Reload the page to try again.",
     "ui.runVerdict.progressLabel": "Run progress",
     "ui.runVerdict.phaseComplete": "Complete",
     "ui.runVerdict.liveLogLabel": "Live log",
     "ui.runVerdict.bugVideoCaption": "Bug video recorded by the agent",
     "ui.runVerdict.openRun": "Open run",
+    "ui.runVerdict.seeRunReport": "See the run report",
     "ui.runVerdict.promptText":
       "Open the FidesLayer run {runId} and check its verdict: {runUrl}",
+    "ui.runVerdict.previewGoal":
+      "Your AI agent opens run {runId} and reports its verdict.",
+    "ui.runVerdict.previewPrompt": "Prompt",
+    "ui.runVerdict.previewHint": "Click to copy",
     "ui.notApplicable.missing": "No not-applicable record passes this commit.",
     "ui.notApplicable.openPullRequest": "Open pull request",
     "ui.notApplicable.promptText":

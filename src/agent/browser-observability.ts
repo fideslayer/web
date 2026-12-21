@@ -1,6 +1,6 @@
 import type { useAgent } from "@copilotkit/react-core/v2";
-import { createHistoryObservers } from "./browser-history";
-import { createBrowserRuns } from "./browser-run-set";
+import { createHistoryObservers } from "./browser-history/browser-history";
+import { createBrowserRuns } from "./browser-run/browser-run-set";
 import { browserDomScope } from "./browser-dom-scope";
 import {
   bestEffort,

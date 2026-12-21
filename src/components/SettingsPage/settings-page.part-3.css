@@ -20,6 +20,20 @@
   position: static;
 }
 
+.environment-save-bar .mantine-Button-root:not([data-variant="default"]) {
+  background: var(--fl-color-ink);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-ink);
+  border-radius: 0;
+  color: var(--fl-color-paper);
+}
+
+.environment-save-bar .mantine-Button-root[data-variant="default"] {
+  background: transparent;
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  color: var(--fl-color-ink);
+}
+
 .environment-save-bar p {
   margin: var(--fl-layout-space-1) 0 0;
 }

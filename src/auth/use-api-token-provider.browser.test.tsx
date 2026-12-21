@@ -6,7 +6,7 @@ import { useApiTokenProvider } from "./use-api-token-provider";
 import {
   attributeClientAuthEvent,
   setDiagnosticAccessTokenProvider,
-} from "./auth0-diagnostic-attribution";
+} from "./diagnostics/auth0-diagnostic-attribution";
 
 const event = {
   auth0Domain: "callback.example.test",

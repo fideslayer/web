@@ -48,7 +48,9 @@ test("workspace System Settings uses the active scoped route and returns home af
     read("../../src/app/paths.ts"),
     read("../../src/app/workspace-system-paths.ts"),
   ].join("\n");
-  const systemSettingsRoute = read("../../src/next/SystemSettingsRoute.tsx");
+  const systemSettingsRoute = read(
+    "../../src/next/system-routes/SystemSettingsRoute.tsx",
+  );
   const card = read(
     "../../src/app/systems/[systemId]/settings/SystemDeleteSettingsCard.tsx",
   );

@@ -9,13 +9,22 @@ export const RUN_VERDICT_TRANSLATIONS_LOCALES = {
       "रन पूरा हो गया है और समीक्षा के निर्णय की प्रतीक्षा कर रहा है।",
     "ui.runVerdict.noRunBody": "इस लिंक के लिए कोई रन नहीं है।",
     "ui.runVerdict.notRunYetBody": "रन तैयार है और अभी शुरू नहीं हुआ है।",
+    "ui.runVerdict.gateLoadingBody":
+      "इस कमिट के लिए रजिस्ट्री का निर्णय लोड हो रहा है।",
+    "ui.runVerdict.gateErrorBody":
+      "रजिस्ट्री का निर्णय लोड नहीं हो सका। पेज दोबारा लोड करें।",
     "ui.runVerdict.progressLabel": "रन की प्रगति",
     "ui.runVerdict.phaseComplete": "पूर्ण",
     "ui.runVerdict.liveLogLabel": "लाइव लॉग",
     "ui.runVerdict.bugVideoCaption": "एजेंट द्वारा रिकॉर्ड किया गया बग वीडियो",
     "ui.runVerdict.openRun": "रन खोलें",
+    "ui.runVerdict.seeRunReport": "रन रिपोर्ट देखें",
     "ui.runVerdict.promptText":
       "FidesLayer रन {runId} खोलें और उसका निर्णय जांचें: {runUrl}",
+    "ui.runVerdict.previewGoal":
+      "आपका AI एजेंट रन {runId} खोलता है और उसका निर्णय बताता है।",
+    "ui.runVerdict.previewPrompt": "प्रॉम्प्ट",
+    "ui.runVerdict.previewHint": "कॉपी करने के लिए क्लिक करें",
     "ui.notApplicable.missing": "इस कमिट के लिए कोई लागू-नहीं रिकॉर्ड नहीं है।",
     "ui.notApplicable.openPullRequest": "पुल रिक्वेस्ट खोलें",
     "ui.notApplicable.promptText":
@@ -49,13 +58,22 @@ export const RUN_VERDICT_TRANSLATIONS_LOCALES = {
     "ui.runVerdict.noRunBody": "No existe una ejecución para este enlace.",
     "ui.runVerdict.notRunYetBody":
       "La ejecución está lista y aún no ha empezado.",
+    "ui.runVerdict.gateLoadingBody":
+      "Cargando el veredicto del registro para este commit.",
+    "ui.runVerdict.gateErrorBody":
+      "No se pudo cargar el veredicto del registro. Recarga la página para intentarlo de nuevo.",
     "ui.runVerdict.progressLabel": "Progreso de la ejecución",
     "ui.runVerdict.phaseComplete": "Completada",
     "ui.runVerdict.liveLogLabel": "Registro en vivo",
     "ui.runVerdict.bugVideoCaption": "Video del error grabado por el agente",
     "ui.runVerdict.openRun": "Abrir ejecución",
+    "ui.runVerdict.seeRunReport": "Ver el informe de la ejecución",
     "ui.runVerdict.promptText":
       "Abre la ejecución {runId} de FidesLayer y revisa su veredicto: {runUrl}",
+    "ui.runVerdict.previewGoal":
+      "Tu agente de IA abre la ejecución {runId} e informa de su veredicto.",
+    "ui.runVerdict.previewPrompt": "Prompt",
+    "ui.runVerdict.previewHint": "Haz clic para copiar",
     "ui.notApplicable.missing":
       "Ningún registro de no aplicable cubre este commit.",
     "ui.notApplicable.openPullRequest": "Abrir pull request",
@@ -89,13 +107,21 @@ export const RUN_VERDICT_TRANSLATIONS_LOCALES = {
     "ui.runVerdict.pendingReviewBody": "ההרצה הסתיימה וממתינה להחלטת הבדיקה.",
     "ui.runVerdict.noRunBody": "אין הרצה לקישור הזה.",
     "ui.runVerdict.notRunYetBody": "ההרצה מוכנה ועוד לא התחילה.",
+    "ui.runVerdict.gateLoadingBody": "טוען את פסק הרישום של ה-commit הזה.",
+    "ui.runVerdict.gateErrorBody":
+      "לא ניתן לטעון את פסק הרישום. רענן את הדף כדי לנסות שוב.",
     "ui.runVerdict.progressLabel": "התקדמות ההרצה",
     "ui.runVerdict.phaseComplete": "הושלמה",
     "ui.runVerdict.liveLogLabel": "יומן חי",
     "ui.runVerdict.bugVideoCaption": "סרטון באג שהוקלט על ידי הסוכן",
     "ui.runVerdict.openRun": "פתיחת הרצה",
+    "ui.runVerdict.seeRunReport": "צפייה בדוח ההרצה",
     "ui.runVerdict.promptText":
       "פתחו את ההרצה {runId} ב-FidesLayer ובדקו את הפסיקה: {runUrl}",
+    "ui.runVerdict.previewGoal":
+      "סוכן ה-AI שלך פותח את ההרצה {runId} ומדווח על הפסיקה שלה.",
+    "ui.runVerdict.previewPrompt": "הנחיה",
+    "ui.runVerdict.previewHint": "לחצו כדי להעתיק",
     "ui.notApplicable.missing": "אין רשומת לא רלוונטי שמכסה את הקומיט הזה.",
     "ui.notApplicable.openPullRequest": "פתיחת Pull Request",
     "ui.notApplicable.promptText":

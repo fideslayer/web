@@ -1,4 +1,5 @@
 import type { ArtifactReference } from "../../apiTypes";
+import { isRegistryArtifact } from "../../artifact-access";
 import type { RuntimeArtifact } from "./RunDetailArtifacts";
 
 export interface ReviewArtifactCard {
@@ -50,10 +51,15 @@ function traceCard({
   return {
     actions: playwrightTrace?.url
       ? [
-          {
-            href: playwrightViewerHref(playwrightTrace.url),
-            label: "Open trace viewer",
-          },
+          // The external trace viewer cannot send the registry token, so recorded traces skip it.
+          ...(isRegistryArtifact(playwrightTrace.url)
+            ? []
+            : [
+                {
+                  href: playwrightViewerHref(playwrightTrace.url),
+                  label: "Open trace viewer",
+                },
+              ]),
           { href: artifactHref(playwrightTrace.url), label: "Download zip" },
         ]
       : [],

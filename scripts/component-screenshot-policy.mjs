@@ -2,25 +2,25 @@
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
-import { pluginCoverageFailures } from "./screenshot-paths.mjs";
-import { runInPinnedBrowser } from "./pinned-browser.mjs";
+import { pluginCoverageFailures } from "./screenshot-tooling/screenshot-paths.mjs";
+import { runInPinnedBrowser } from "./pinned-browser/pinned-browser.mjs";
 import { repoRoot } from "./component-screenshot-policy/paths.mjs";
 import { evaluateScreenshotPolicy } from "./component-screenshot-policy/policy-evaluation.mjs";
 import { readChangedPaths } from "./component-screenshot-policy/changed-paths.mjs";
 
-export { isTypeOnlyRewire } from "./component-screenshot-policy/type-only-rewire.mjs";
+export { isTypeOnlyRewire } from "./component-screenshot-policy/rewire/type-only-rewire.mjs";
 export {
   isNonVisualNavigationRewire,
   isNonVisualPromptExtraction,
   isNonVisualQueryRewire,
   isStoryProviderOnly,
   isTranslationOnlyRewire,
-} from "./component-screenshot-policy/rewire-markers.mjs";
-export { isTypographyTokenMigrationOnly } from "./component-screenshot-policy/typography-token-migration.mjs";
-export { isStrokeTokenMigrationOnly } from "./component-screenshot-policy/stroke-token-migration.mjs";
-export { isControlTokenMigrationOnly } from "./component-screenshot-policy/control-token-migration.mjs";
-export { isElevationTokenMigrationOnly } from "./component-screenshot-policy/elevation-token-migration.mjs";
-export { isMotionTokenMigrationOnly } from "./component-screenshot-policy/motion-token-migration.mjs";
+} from "./component-screenshot-policy/rewire/rewire-markers.mjs";
+export { isTypographyTokenMigrationOnly } from "./component-screenshot-policy/token-migrations/typography-token-migration.mjs";
+export { isStrokeTokenMigrationOnly } from "./component-screenshot-policy/token-migrations/stroke-token-migration.mjs";
+export { isControlTokenMigrationOnly } from "./component-screenshot-policy/token-migrations/control-token-migration.mjs";
+export { isElevationTokenMigrationOnly } from "./component-screenshot-policy/token-migrations/elevation-token-migration.mjs";
+export { isMotionTokenMigrationOnly } from "./component-screenshot-policy/token-migrations/motion-token-migration.mjs";
 export { evaluateScreenshotPolicy } from "./component-screenshot-policy/policy-evaluation.mjs";
 
 function parseBaseRef(args) {
@@ -31,7 +31,7 @@ function parseBaseRef(args) {
   if (process.env.GITHUB_BASE_REF) {
     return `origin/${process.env.GITHUB_BASE_REF}`;
   }
-  return process.env.SCREENSHOT_POLICY_BASE_REF ?? "origin/main";
+  return process.env.SCREENSHOT_POLICY_BASE_REF ?? "origin/develop";
 }
 
 function printFailure(result) {

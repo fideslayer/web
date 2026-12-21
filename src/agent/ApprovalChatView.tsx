@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 
-import { ConversationWriteGrants } from "../components/WriteApproval/ConversationWriteGrants";
+import { ConversationWriteGrants } from "../components/WriteApproval/conversation-grants/ConversationWriteGrants";
 import { AgentChatView } from "./AgentChatView";
 import { WriteApprovalInterrupt } from "./WriteApprovalInterrupt";
 

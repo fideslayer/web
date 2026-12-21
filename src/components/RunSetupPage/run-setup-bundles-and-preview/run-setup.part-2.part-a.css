@@ -1,0 +1,75 @@
+.environment-select-field select {
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  color: var(--fl-color-ink);
+  padding: 0.625rem 0.75rem;
+}
+.selected-environment-preview {
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  color: var(--fl-color-ink);
+  display: grid;
+  gap: 0.375rem;
+  margin-bottom: 0.75rem;
+  padding: 0.75rem;
+}
+.system-choice-list .mantine-Paper-root {
+  background: var(--fl-color-paper);
+  border-color: var(--fl-color-rule);
+  border-radius: 0;
+  color: var(--fl-color-ink);
+}
+.settings-hint {
+  margin: 0 0 0.75rem;
+}
+.flow-bundle-card {
+  display: grid;
+  gap: 0.75rem;
+}
+.flow-bundle-summary {
+  align-items: center;
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  color: var(--fl-color-ink);
+  display: flex;
+  gap: 0.625rem;
+  padding: 0.75rem;
+}
+.flow-bundle-summary strong {
+  font-size: 1.75rem;
+}
+.flow-bundle-list {
+  display: grid;
+  gap: 0.5rem;
+}
+.flow-bundle-row {
+  align-items: start;
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  color: var(--fl-color-ink);
+  padding: 0.625rem;
+}
+.flow-bundle-row span {
+  display: grid;
+  gap: 0.25rem;
+}
+.flow-bundle-row small {
+  color: var(--fl-color-muted);
+}
+.receipt-rail {
+  position: sticky;
+  top: 1.125rem;
+}
+.run-receipt {
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--fl-color-ink);
+  gap: 0.875rem;
+  padding: 1.125rem;
+}
