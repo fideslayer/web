@@ -19,7 +19,9 @@
   width: var(--fl-layout-space-6);
 }
 .figure-strip-small.figure-strip-squares {
-  gap: var(--fl-layout-space-0-5);
+  /* Wrapped rows sit 24px apart, so the 24px tall hit areas of two rows never overlap. */
+  gap: calc(var(--fl-layout-space-6) - var(--fl-layout-space-2))
+    var(--fl-layout-space-0-5);
 }
 .figure-strip-small .figure-strip-square {
   height: var(--fl-layout-space-2);

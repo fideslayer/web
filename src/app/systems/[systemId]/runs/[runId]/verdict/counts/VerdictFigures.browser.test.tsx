@@ -24,7 +24,7 @@ afterEach(() => {
   container = undefined;
 });
 
-function renderFigures(counts: VerdictCounts | null) {
+function renderFigures(counts: VerdictCounts | null, search = "") {
   container = document.createElement("div");
   container.style.width = "360px";
   document.body.append(container);
@@ -32,7 +32,9 @@ function renderFigures(counts: VerdictCounts | null) {
   root.render(
     <MantineProvider>
       <I18nProvider initialLocale="en">
-        <MemoryRouter initialEntries={["/systems/sys-1/runs/run-1/verdict"]}>
+        <MemoryRouter
+          initialEntries={[`/systems/sys-1/runs/run-1/verdict${search}`]}
+        >
           <Routes>
             <Route
               element={<VerdictFigures counts={counts} />}
@@ -56,11 +58,6 @@ test("shows the failed flow and step counts", async () => {
   await expect.element(page.getByText("flows failed")).toBeVisible();
   await expect.element(page.getByText("4/27")).toBeVisible();
   await expect.element(page.getByText("steps failed")).toBeVisible();
-});
-
-test("shows one square per flow at 24px and one per step at 8px", async () => {
-  renderFigures(makeCounts(FAILED_FLOWS, FAILED_STEPS));
-
   await expect
     .poll(() => document.querySelectorAll("a.figure-strip-square").length)
     .toBe(32);
@@ -81,6 +78,16 @@ test("links each square to the run report at its flow or step", async () => {
   const step = document.querySelector("a[aria-label*='step-10']");
   expect(step?.getAttribute("href")).toBe(
     "/systems/sys-1/runs/run-1/report/flows/b#step-2",
+  );
+});
+
+test("keeps the page query string before the step hash", async () => {
+  renderFigures(makeCounts(FAILED_FLOWS, FAILED_STEPS), "?pr=1128&sha=abc");
+
+  await expect.poll(() => squares("flow-b").length).toBeGreaterThan(0);
+  const step = document.querySelector("a[aria-label*='step-10']");
+  expect(step?.getAttribute("href")).toBe(
+    "/systems/sys-1/runs/run-1/report/flows/b?pr=1128&sha=abc#step-2",
   );
 });
 
@@ -126,12 +133,7 @@ test("wraps 24 flows and keeps the strip inside its column", async () => {
   const strip = document.querySelector(".figure-strip-squares");
   expect(strip).not.toBeNull();
   expect(strip?.scrollWidth).toBeLessThanOrEqual(strip?.clientWidth ?? 0);
-  const tops = new Set(
-    [...document.querySelectorAll("a.figure-strip-square")].map(
-      (square) => square.getBoundingClientRect().top,
-    ),
-  );
-  expect(tops.size).toBeGreaterThan(1);
+  expect(strip?.clientHeight).toBeGreaterThan(24);
 });
 
 test("shows no flow count while the counts are null", async () => {

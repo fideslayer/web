@@ -36,8 +36,13 @@ export function FlowSteps({ steps }: FlowStepsProps) {
   const t = useFlowPageText();
   // The flow page loads its data async, so this list mounts after the first paint: scroll to the linked step now.
   useEffect(() => {
-    const id = window.location.hash.slice(1);
-    if (id) document.getElementById(id)?.scrollIntoView({ block: "start" });
+    const scrollToHash = () => {
+      const id = window.location.hash.slice(1);
+      if (id) document.getElementById(id)?.scrollIntoView({ block: "start" });
+    };
+    scrollToHash();
+    window.addEventListener("hashchange", scrollToHash);
+    return () => window.removeEventListener("hashchange", scrollToHash);
   }, []);
   return (
     <section className="flow-page-steps">

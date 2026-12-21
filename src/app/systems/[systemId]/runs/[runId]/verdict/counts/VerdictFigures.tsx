@@ -65,10 +65,8 @@ export function VerdictFigures({ counts }: { counts: VerdictCounts | null }) {
       label: isStep
         ? `${String(item.stepNumber).padStart(2, "0")} ${item.stepKey} · ${result} · ${flowLabel}`
         : `${flowLabel} · ${result}`,
-      href: withSearch(
-        isStep ? `${flowHref}#step-${item.stepNumber}` : flowHref,
-        search,
-      ),
+      // The query string goes before the hash: after a "#" it would be part of the hash.
+      href: `${withSearch(flowHref, search)}${isStep ? `#step-${item.stepNumber}` : ""}`,
     };
   }
   return (
