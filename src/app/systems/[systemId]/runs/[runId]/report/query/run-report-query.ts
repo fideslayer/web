@@ -69,12 +69,12 @@ export function toRunReport(
 }
 
 /** Reads the Run report: the Run Suite list plus the Run evidence. */
-export function useRunReportQuery(runId: string) {
+export function useRunReportQuery(runId: string, enabled = true) {
   const evidenceQuery = useRunEvidenceQuery(runId);
   const suitesQuery = useQuery({
     queryKey: ["run-suites"],
     queryFn: () => requestApi<RunSuite[]>("/run-suites"),
-    enabled: Boolean(runId),
+    enabled: enabled && Boolean(runId),
   });
   const evidence = evidenceQuery.data;
   // Wait for the suites so the page never shows the one-flow fallback and then the suite report. A failed suites request is not an error: the report falls back to the Run evidence.
