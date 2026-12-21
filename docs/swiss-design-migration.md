@@ -23,6 +23,7 @@ Web moves from the original dark, rounded, colourful look to the Swiss design: i
 - Flow reference suggestions in the markdown editor: `flow-reference-autocomplete.css` (#1242).
 - Home callout on the workspace home: `HomeCallout` (#1244).
 - Evidence gap callout in the report surface: `EvidenceGapCallout` (#1246).
+- Confidence speedometer callout and context card: `ConfidenceSpeedometer` callout and context card (#1248).
 
 ## Still on the old design
 
@@ -34,7 +35,7 @@ Found by scanning every stylesheet on `develop` for Swiss role tokens. A file wi
 - Settings (`SettingsPage`, environment form).
 - Run setup (`RunSetupPage`), run detail and run progress.
 - Report surface and report detail (`ReportSurface`, `report-detail`).
-- Release review, change coverage, confidence speedometer.
+- Release review, change coverage.
 - User-facing agent surface.
 - Write approval card and action buttons (`WriteApproval`, `WriteApprovalAction`), language toggle, markdown editor toolbar and text area, Mermaid flowchart.
 
