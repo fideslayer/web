@@ -1,4 +1,4 @@
-import { APP_PATHS } from "./paths";
+import { APP_PATHS } from "../paths";
 
 export function systemNavigationPaths(
   activeSystemId: string | null,

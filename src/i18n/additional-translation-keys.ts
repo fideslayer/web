@@ -17,12 +17,12 @@ import type { CoverageTranslationKey } from "./additional/review-coverage/covera
 import type { ReviewTranslationKey } from "./additional/review-coverage/review.translation";
 import type { ReportTranslationKey } from "./additional/report.translation";
 import type { ModelTranslationKey } from "./additional/review-coverage/model.translation";
-import type { TokenAccessTranslationKey } from "./additional/token-access.translation";
-import type { TokenAccessReviewTranslationKey } from "./additional/token-access-review.translation";
+import type { TokenAccessTranslationKey } from "./additional/token-access/token-access.translation";
+import type { TokenAccessReviewTranslationKey } from "./additional/token-access/token-access-review.translation";
 import type { ReportVersionHistoryTranslationKey } from "./additional/page-copy/report-version-history.translation";
 import type { RunHistoryTranslationKey } from "./additional/run-history/run-history.translation";
 import type { RunDetailNavigationTranslationKey } from "./additional/run-flow-state/run-detail-navigation.translation";
-import type { WorkspaceImportTranslationKey } from "./workspace-import.translation";
+import type { WorkspaceImportTranslationKey } from "./workspace-import/workspace-import.translation";
 import type { NotFoundTranslationKey } from "./additional/not-found/not-found.translation";
 
 export type AdditionalTranslationKey =
