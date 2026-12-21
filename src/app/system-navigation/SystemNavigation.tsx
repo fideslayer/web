@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { currentSystemNavigationPath } from "./system-routing/system-navigation-state";
+import { currentSystemNavigationPath } from "../system-routing/system-navigation-state";
 
 type SystemNavigationProps = {
   environmentsLabel: string;

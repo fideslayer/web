@@ -1,4 +1,4 @@
-import type { AppPath } from "./paths";
+import type { AppPath } from "../paths";
 
 export const WORKSPACE_SYSTEM_ROUTE_PATTERNS = {
   workspaceRuns: ":workspaceName/runs",
