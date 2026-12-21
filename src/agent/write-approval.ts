@@ -8,7 +8,7 @@ export const writeApprovalSchema = z.object({
       .array(
         z.object({
           name: z.string().min(1),
-          args: z.record(z.unknown()),
+          args: z.record(z.string(), z.unknown()),
           description: z.string().optional(),
         }),
       )

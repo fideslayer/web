@@ -41,8 +41,14 @@ const ROUTE_PATTERNS = {
   systemEnvironments: "systems/:systemId/environments",
   systemSettings: "systems/:systemId/settings",
   systemRuns: "systems/:systemId/runs",
+  systemMissNew: "systems/:systemId/misses/new",
+  systemMiss: "systems/:systemId/misses/:missId",
   systemRunHistory: "systems/:systemId/runs/history",
   systemRun: "systems/:systemId/runs/:runId",
+  systemRunVerdict: "systems/:systemId/runs/:runId/verdict",
+  systemRunReport: "systems/:systemId/runs/:runId/report",
+  systemRunFlow: "systems/:systemId/runs/:runId/report/flows/:flowId",
+  systemRunMetadata: "systems/:systemId/runs/:runId/report/metadata",
   run: "runs/:runId",
 } as const;
 
@@ -124,9 +130,21 @@ export const APP_PATHS = {
     `/systems/${encodeURIComponent(systemId)}/settings`,
   systemRuns: (systemId: string) =>
     `/systems/${encodeURIComponent(systemId)}/runs`,
+  systemMissNew: (systemId: string) =>
+    `/systems/${encodeURIComponent(systemId)}/misses/new`,
+  systemMiss: (systemId: string, missId: string) =>
+    `/systems/${encodeURIComponent(systemId)}/misses/${encodeURIComponent(missId)}`,
   systemRunHistory: (systemId: string) =>
     `/systems/${encodeURIComponent(systemId)}/runs/history`,
   systemRun: (systemId: string, runId: string) =>
     `/systems/${encodeURIComponent(systemId)}/runs/${encodeURIComponent(runId)}`,
+  systemRunVerdict: (systemId: string, runId: string) =>
+    `/systems/${encodeURIComponent(systemId)}/runs/${encodeURIComponent(runId)}/verdict`,
+  systemRunReport: (systemId: string, runId: string) =>
+    `/systems/${encodeURIComponent(systemId)}/runs/${encodeURIComponent(runId)}/report`,
+  systemRunFlow: (systemId: string, runId: string, flowId: string) =>
+    `/systems/${encodeURIComponent(systemId)}/runs/${encodeURIComponent(runId)}/report/flows/${encodeURIComponent(flowId)}`,
+  systemRunMetadata: (systemId: string, runId: string) =>
+    `/systems/${encodeURIComponent(systemId)}/runs/${encodeURIComponent(runId)}/report/metadata`,
   run: (runId: string) => `/runs/${encodeURIComponent(runId)}`,
 } as const satisfies Record<PageRoute, AppPath | PathBuilder>;

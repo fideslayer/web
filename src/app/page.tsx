@@ -1,14 +1,16 @@
+import { userFacingAgentEnabled } from "../agent/agentRuntime";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { ChangeCoverageBoard } from "../components/ChangeCoverageBoard";
+import { HomeCallout } from "../components/HomeCallout/HomeCallout";
 import { SystemOverviewDashboard } from "../components/SystemOverviewDashboard";
 import { APP_PATHS } from "./paths";
-import { systemCardsForEnvironments } from "./home-system-cards";
+import { systemCardsForEnvironments } from "./home/home-system-cards";
 import {
   HomeDashboardResourceState,
   homeDashboardResourceState,
-} from "./HomeResourceState";
-import { HomeSelectedSystemRecovery } from "./HomeSelectedSystemRecovery";
+} from "./home/HomeResourceState";
+import { HomeSelectedSystemRecovery } from "./home/HomeSelectedSystemRecovery";
 import {
   useFlowsQuery,
   useReportsQuery,
@@ -88,19 +90,23 @@ export function HomePage() {
     return (
       <>
         {systemCards.length === 0 ? (
-          <div className="onboarding-home-callout">
-            <div>
-              <p className="eyebrow">{t("onboarding.eyebrow")}</p>
-              <h2>{t("onboarding.title")}</h2>
-              <p>{t("onboarding.description")}</p>
-            </div>
-            <Link
-              className="onboarding-choice-action onboarding-choice-action-primary"
-              href={APP_PATHS.onboarding}
-            >
-              {t("app.layout.getStarted")}
-            </Link>
-          </div>
+          <HomeCallout
+            eyebrow={t("onboarding.eyebrow")}
+            title={t("onboarding.title")}
+            description={t(
+              userFacingAgentEnabled
+                ? "onboarding.description"
+                : "onboarding.descriptionManual",
+            )}
+            action={
+              <Link
+                className="onboarding-choice-action onboarding-choice-action-primary"
+                href={APP_PATHS.onboarding}
+              >
+                {t("app.layout.getStarted")}
+              </Link>
+            }
+          />
         ) : null}
         <SystemOverviewDashboard
           cards={systemCards}

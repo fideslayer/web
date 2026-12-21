@@ -63,7 +63,7 @@ OTP flow, callback, authenticated navigation, and one protected API request.
 
 GitHub Actions builds and publishes images. Lints, the build and scoped tests run in
 `.github/workflows/checks.yml` on pull requests. The full tests, the WCAG audit, and screenshot validation run in
-`.github/workflows/nightly-checks.yml` on the self-hosted nixos runner.
+`.github/workflows/nightly-checks.yml` on a GitHub-hosted runner.
 
 `.github/workflows/staging-image.yml` builds the image on every merge to
 `develop` and pushes it to the staging registry. The workflow file is the source

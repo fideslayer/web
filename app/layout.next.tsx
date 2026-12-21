@@ -4,13 +4,16 @@ import "@mantine/notifications/styles.css";
 import "../src/components/UserFacingAgent/agent-surface.css";
 import "../src/theme.css";
 import "../src/styles.css";
-import "../src/app-error-boundary.css";
-import "../src/app-not-found.css";
-import "../src/app-not-found-art.css";
+import "../src/error-screens/app-error-boundary.css";
+import "../src/error-screens/app-not-found.css";
+import "../src/error-screens/app-not-found-art.css";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import Script from "next/script";
 import { ApplicationClient } from "./ApplicationClient";
+
+// Render per request: server HTML reads the container env, as /config.js does, so prerendered HTML cannot hydrate against other values.
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "FidesLayer",
@@ -26,6 +29,10 @@ export default function RootLayout({
 }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en" data-theme="dark">
+      <head>
+        {/* Runtime settings must run before the app script reads them. */}
+        <script src="/runtime-config.js" />
+      </head>
       <body>
         <Script src="/config.js" strategy="beforeInteractive" />
         <ApplicationClient>{children}</ApplicationClient>

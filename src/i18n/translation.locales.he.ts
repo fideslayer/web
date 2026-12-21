@@ -4,7 +4,7 @@ import { ADDITIONAL_TRANSLATIONS_LOCALES } from "./additional.translation.locale
 import { WORKFLOW_TRANSLATIONS_LOCALES } from "./workflow.translation.locales";
 import { SETUP_DESCRIPTION_TRANSLATIONS_LOCALES } from "./setup-description.translation.locales";
 import { ONBOARDING_TRANSLATIONS_LOCALES } from "./onboarding.translation.locales";
-import { WORKSPACE_REPORT_TRANSLATIONS_LOCALES } from "./workspace-report.translation.locales";
+import { WORKSPACE_REPORT_TRANSLATIONS_LOCALES } from "./workspace-report/workspace-report.translation.locales";
 import { AGENT_TRANSLATIONS_LOCALES } from "./agent.translation.locales";
 
 export const TRANSLATIONS_LOCALES_HE = {
@@ -25,6 +25,7 @@ export const TRANSLATIONS_LOCALES_HE = {
   "app.auth.config.section": "תצורה",
   "app.auth.config.title": "נדרשת הגדרת Auth0",
   "app.auth.error.title": "האימות נכשל",
+  "app.auth.signIn.oidcAction": "היכנס עם ספק הזהות שלך",
   "app.auth.signIn.action": "המשך עם Auth0",
   "app.auth.signIn.detail":
     "השתמש/י בחשבון Auth0 שלך כדי לגשת לזרימות, הרצות, ראיות והגדרות workspace מוגנות.",
@@ -77,10 +78,6 @@ export const TRANSLATIONS_LOCALES_HE = {
   "app.layout.workspaceSettings": "הגדרות workspace",
   "app.settings.language.description": "בחר/י את שפת הממשק המשמשת בדפדפן הזה.",
   "app.settings.language.title": "שפה",
-  "app.settings.language.english": "אנגלית",
-  "app.settings.language.hebrew": "עברית",
-  "app.settings.language.hindi": "הינדי",
-  "app.settings.language.spanish": "ספרדית",
   "app.settings.language.groupAria": "בחירת שפת הממשק",
   "app.settings.language.switcherAria": "שפת הממשק",
   "app.settings.user.description":

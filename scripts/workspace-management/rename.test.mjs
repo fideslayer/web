@@ -20,7 +20,7 @@ test("workspace settings manage the persisted Workspace lifecycle", () => {
   );
   const settings = read("components/SettingsPage/SettingsPage.tsx");
   const lifecycle = read(
-    "components/SettingsPage/WorkspaceLifecycleSection.tsx",
+    "components/SettingsPage/workspace-lifecycle/WorkspaceLifecycleSection.tsx",
   );
   const creationPage = read("app/[userId]/workspace/new/page.tsx");
 

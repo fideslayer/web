@@ -5,3 +5,51 @@
   [data-testid="copilot-input-overlay"] {
   display: none;
 }
+
+/* Two classes: Mantine's own Paper, Text and Alert rules are unlayered and have the same specificity. */
+.mantine-Paper-root.write-approval-card {
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  color: var(--fl-color-ink);
+}
+.mantine-Text-root.write-approval-status {
+  color: var(--fl-color-muted);
+}
+/* The mixed-batch warning is text only: no tinted fill, verdict colours stay out of it. */
+.mantine-Alert-root.write-approval-mixed {
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  color: var(--fl-color-ink);
+}
+
+.mantine-Alert-root.write-approval-recovery {
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  color: var(--fl-color-ink);
+}
+/* Verdict colour is text only: the error is the one nogo state here. */
+.mantine-Text-root.write-approval-error {
+  color: var(--fl-color-nogo);
+  font-weight: var(--fl-typography-font-weight-medium);
+}
+.mantine-Button-root.write-approval-restore {
+  background: transparent;
+  border: var(--fl-stroke-width-default) solid var(--fl-color-ink);
+  border-radius: 0;
+  color: var(--fl-color-ink);
+  font-weight: var(--fl-typography-font-weight-medium);
+}
+.mantine-Button-root.write-approval-restore:hover:not(:disabled) {
+  background: var(--fl-color-rule);
+}
+.mantine-Button-root.write-approval-restore:focus-visible {
+  outline: var(--fl-stroke-width-focus) solid var(--fl-color-focus-ring);
+  outline-offset: var(--fl-stroke-width-focus);
+}
+.mantine-Button-root.write-approval-restore:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}

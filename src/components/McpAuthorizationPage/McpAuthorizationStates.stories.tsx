@@ -1,6 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { I18nProvider } from "../../i18n";
-import { McpInvalidRequest, McpNoWorkspace } from "./McpAuthorizationStates";
+import {
+  McpInvalidRequest,
+  McpNoWorkspace,
+  McpRequestExpired,
+} from "./McpAuthorizationStates";
 
 const meta = {
   title: "Auth/McpAuthorizationStates",
@@ -25,4 +29,8 @@ export const InvalidRequestHebrew: Story = {
 
 export const NoWorkspace: Story = {
   render: () => <McpNoWorkspace userId="user-dana" />,
+};
+
+export const RequestExpired: Story = {
+  render: () => <McpRequestExpired />,
 };

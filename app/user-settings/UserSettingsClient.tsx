@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 
 const UserSettingsRoute = dynamic(
-  async () => import("../../src/next/UserSettingsRoute"),
+  async () => import("../../src/next/account-routes/UserSettingsRoute"),
   {
     ssr: false,
   },

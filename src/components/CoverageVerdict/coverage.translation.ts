@@ -1,0 +1,65 @@
+// cspell:disable
+import { useTranslation } from "../../i18n";
+import { COVERAGE_LOCALES } from "./coverage.translation.locales";
+
+const COVERAGE_EN = {
+  "ui.coverage.tableLabel": "Changed areas and what checked them",
+  "ui.coverage.changes": "What this PR changes",
+  "ui.coverage.checkedBy": "What checked it",
+  "ui.coverage.status": "Status",
+  "ui.coverage.nothing": "Nothing",
+  "ui.coverage.statusChecked": "Checked",
+  "ui.coverage.statusNotChecked": "Not checked",
+  "ui.coverage.statusFailed": "Failed",
+  "ui.coverage.statusNotApplicable": "Not applicable",
+  "ui.coverage.reasonGo": "All {total} changed areas have a passing check.",
+  "ui.coverage.reasonNotChecked":
+    "{count} of {total} changed areas were never checked.",
+  "ui.coverage.reasonFailed":
+    "{count} of {total} changed areas failed their check.",
+  "ui.coverage.reasonNoPlan": "No changed areas are planned for this PR.",
+  "ui.coverage.rule":
+    "Go only when every changed area has a passing check with evidence. A missing check is a No-Go, not a pass.",
+  "ui.coverage.whoSaidPass": "Who said pass",
+  "ui.coverage.reviewerAgent": "Agent, on {owner}'s standing approval",
+  "ui.coverage.reviewerAgentAlone": "Agent",
+  "ui.coverage.reviewerHuman": "{name}",
+  "ui.coverage.reviewerNone": "Nobody has reviewed this run.",
+  "ui.coverage.selfApproved": "The agent reviewed its own run.",
+  "ui.coverage.evidence": "Evidence",
+  "ui.coverage.evidenceCount": "{files} files, {notes} text notes.",
+  "ui.coverage.strength": "Strength: {strength}",
+  "ui.coverage.strengthStrong": "strong",
+  "ui.coverage.strengthStandard": "standard",
+  "ui.coverage.strengthWeaker": "weaker",
+  "ui.coverage.toReachGo": "To reach Go",
+  "ui.coverage.runFlow": "Run “{flow}”",
+  "ui.coverage.addFlow": "Add a flow for “{area}”",
+  "ui.coverage.nothingLeft": "Nothing left to run.",
+  "ui.coverage.startOne": "Start 1 missing run",
+  "ui.coverage.startMany": "Start {count} missing runs",
+};
+
+const COVERAGE_TRANSLATIONS: Record<string, Record<string, string>> = {
+  en: COVERAGE_EN,
+  ...COVERAGE_LOCALES,
+};
+
+export type CoverageTextKey = keyof typeof COVERAGE_EN;
+
+export function useCoverageText() {
+  const { locale } = useTranslation();
+  const translations: Record<
+    string,
+    Record<string, string>
+  > = COVERAGE_TRANSLATIONS;
+  const dictionary = translations[locale] ?? COVERAGE_EN;
+  return (
+    key: CoverageTextKey,
+    variables: Record<string, string | number> = {},
+  ) =>
+    (dictionary[key] ?? COVERAGE_EN[key]).replace(
+      /\{([a-zA-Z0-9_]+)\}/g,
+      (match, name: string) => String(variables[name] ?? match),
+    );
+}

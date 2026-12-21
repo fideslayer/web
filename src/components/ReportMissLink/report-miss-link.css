@@ -1,0 +1,10 @@
+.report-miss-link {
+  color: var(--fl-color-ink);
+  display: inline-block;
+  font-size: 0.875rem;
+  margin: 0 var(--fl-layout-space-16) var(--fl-layout-space-8);
+}
+.report-miss-link:focus-visible {
+  outline: var(--fl-stroke-width-focus) solid var(--fl-color-focus-ring);
+  outline-offset: 0.25rem;
+}

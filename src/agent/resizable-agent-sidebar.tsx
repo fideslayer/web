@@ -4,6 +4,7 @@ import { AgentSidebarLayout } from "./agent-sidebar-layout";
 import { useAppSelector } from "../app/hooks";
 import { screenshotMode } from "../env";
 import { selectAgentRuntimeAvailable } from "../features/agent/agent-selectors";
+import { userFacingAgentEnabled } from "./agentRuntime";
 const LazyUserFacingAgent = lazy(async () => {
   const module = await import("../components/UserFacingAgent");
   return { default: module.UserFacingAgent };
@@ -27,7 +28,8 @@ export function ResizableAgentSidebar({
   const isMobile = useIsMobileViewport();
 
   // Every agent surface hides until the runtime probe passes.
-  if (!agentRuntimeAvailable && !screenshotMode) return <>{children}</>;
+  if (!userFacingAgentEnabled || (!agentRuntimeAvailable && !screenshotMode))
+    return <>{children}</>;
 
   const handleLayoutChange = (layout: Record<string, number>) => {
     if ((layout["agent-sidebar"] ?? 0) >= MAX_WIDTH_PERCENTAGE) {

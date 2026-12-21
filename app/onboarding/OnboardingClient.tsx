@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 
 const OnboardingRoute = dynamic(
-  async () => import("../../src/next/OnboardingRoute"),
+  async () => import("../../src/next/entry-routes/OnboardingRoute"),
   {
     ssr: false,
   },

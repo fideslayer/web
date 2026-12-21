@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 
 const NoRunRoute = dynamic(
-  async () => import("../../../../src/next/NoRunRoute"),
+  async () => import("../../../../src/next/run-routes/NoRunRoute"),
   {
     ssr: false,
   },

@@ -31,15 +31,20 @@ export function ChangeCoverageRowItem({
   const { t } = useTranslation();
   return (
     <li className="change-coverage-row">
-      <Paper p="md" radius="md" withBorder>
+      <Paper
+        bg="var(--fl-color-paper)"
+        c="var(--fl-color-ink)"
+        p="md"
+        radius={0}
+      >
         <SimpleGrid cols={{ base: 1, md: 3 }} spacing="md" verticalSpacing="sm">
           <Stack gap={4}>
             <Badge
-              c="var(--fl-color-text-default)"
-              color={coverageStateColor(row.state)}
+              c={coverageStateColor(row.state)}
+              px={0}
               size="sm"
-              variant="light"
-              w="fit-content"
+              tt="none"
+              variant="transparent"
             >
               {coverageStateLabel(row.state, t)}
             </Badge>
@@ -51,7 +56,7 @@ export function ChangeCoverageRowItem({
             >
               {row.flow.name}
             </Text>
-            <Text c="var(--fl-color-text-default)" size="sm">
+            <Text c="var(--fl-color-muted)" size="sm">
               {t(row.reason.key, row.reason.variables)}
             </Text>
           </Stack>
@@ -83,7 +88,7 @@ export function ChangeCoverageRowItem({
 function CoverageDetail({ label, value }: { label: string; value: string }) {
   return (
     <Group align="flex-start" gap="xs" wrap="nowrap">
-      <Text component="dt" c="var(--fl-color-text-default)" size="sm" w={96}>
+      <Text component="dt" c="var(--fl-color-muted)" size="sm" w={96}>
         {label}
       </Text>
       <Text component="dd" m={0} size="sm" style={{ overflowWrap: "anywhere" }}>
@@ -94,12 +99,12 @@ function CoverageDetail({ label, value }: { label: string; value: string }) {
 }
 function coverageStateColor(state: ChangeCoverageRow["state"]) {
   return {
-    needs_run: "gray",
-    running: "blue",
-    ready_for_decision: "green",
-    blocked: "yellow",
-    stale: "yellow",
-    accepted: "green",
+    needs_run: "var(--fl-color-ink)",
+    running: "var(--fl-color-running)",
+    ready_for_decision: "var(--fl-color-go)",
+    blocked: "var(--fl-color-nogo)",
+    stale: "var(--fl-color-amber)",
+    accepted: "var(--fl-color-go)",
   }[state];
 }
 function coverageStateLabel(

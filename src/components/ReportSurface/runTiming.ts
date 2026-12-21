@@ -7,7 +7,9 @@ export interface RunTiming {
   started: string;
 }
 
-export function deriveRunTiming(run: Run): RunTiming {
+export function deriveRunTiming(
+  run: Pick<Run, "created_at" | "finished_at" | "reviewed_at">,
+): RunTiming {
   return {
     duration: formatDuration(run.created_at, run.finished_at),
     finished: formatDateTime(run.finished_at),
@@ -34,7 +36,12 @@ function formatDuration(startedAt: string, finishedAt: string | null) {
   if (!isFinite(started) || !isFinite(finished) || finished < started)
     return "Pending";
 
-  const totalSeconds = Math.max(0, Math.round((finished - started) / 1000));
+  return formatDurationMs(finished - started);
+}
+
+/** Formats milliseconds as 12s, 1m 12s or 1h 05m. */
+export function formatDurationMs(ms: number) {
+  const totalSeconds = Math.max(0, Math.round(ms / 1000));
   const minutes = Math.floor(totalSeconds / 60);
   const seconds = totalSeconds % 60;
   if (minutes === 0) return `${String(seconds)}s`;

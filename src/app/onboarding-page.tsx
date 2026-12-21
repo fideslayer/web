@@ -1,3 +1,4 @@
+import { userFacingAgentEnabled } from "../agent/agentRuntime";
 import Link from "next/link";
 import { Info, Settings2, Sparkles } from "lucide-react";
 import { workspaceUrlSegment } from "../auth/workspace-url";
@@ -26,7 +27,11 @@ export function OnboardingPage() {
           <p className="eyebrow">{t("onboarding.eyebrow")}</p>
           <h1 id="onboarding-title">{t("onboarding.title")}</h1>
           <p className="onboarding-description">
-            {t("onboarding.description")}
+            {t(
+              userFacingAgentEnabled
+                ? "onboarding.description"
+                : "onboarding.descriptionManual",
+            )}
           </p>
         </div>
         <Link className="onboarding-back-link" href={APP_PATHS.home}>

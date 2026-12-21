@@ -1,0 +1,58 @@
+# Swiss design migration
+
+Web moves from the original dark, rounded, colourful look to the Swiss design: ink on paper, square corners, hairline rules, one accent colour per verdict. This file records the migration. Token names and values stay in `design-system/tokens/`; component behaviour stays in code.
+
+## What changes
+
+| Area   | Old design                                 | Swiss design                                                                                                                       |
+| ------ | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Colour | Provisional `web` palette, dark by default | Roles `ink`, `paper`, `muted`, `rule`, `go`, `nogo`, `amber`, `running` (owner-approved 2026-12-09); light and dark both supported |
+| Shape  | Rounded cards, shadows                     | Square corners, hairline `rule` borders, no shadow                                                                                 |
+| Type   | Mixed sizes and weights                    | The Swiss type scale from generated typography tokens, one body and one code family                                                |
+| Status | Coloured pills                             | Verdict words (GO, NO-GO, NO RUN) in big type, status colour only on the verdict                                                   |
+| Layout | Cards in a grid                            | Rows and rules: `MetaRow`, `FactRow`, `IndexRow`, `StepRow`, `FlowLine`                                                            |
+
+## Done
+
+- Tokens pinned (#866).
+- Atoms and molecules: `TextLink` (#868), `FlowLine` and `StepRow` (#870), `BigFigure` and `QuickAction` (#869), `VideoPlayer` (#871), `MetaRow`, `FactRow` and `IndexRow` (#873), `Chip`, `OptionRow` and `MultiSelect` (#876), `AccessCell` and the access table (#877), `AgentPrompt` and `PromptPreview` (#872), `WorkspaceScopeRow` (#878), `Disclosure` (#875).
+- Screens: 404 (#805), checking session (#806), session expired (#809), authentication failed (#844), Auth0 configuration required (#832), email sign-in (#886), email code entry (#881, #882), MCP approval (#807), NO RUN verdict page (#905).
+- Theme and language toggles (#1231).
+- Status line: `StatusLine` (#1235).
+- Write approval recovery alert: `WriteApprovalRecovery` (#1238).
+- Flow reference suggestions in the markdown editor: `flow-reference-autocomplete.css` (#1242).
+- Home callout on the workspace home: `HomeCallout` (#1244).
+- Evidence gap callout in the report surface: `EvidenceGapCallout` (#1246).
+- Confidence speedometer callout and context card: `ConfidenceSpeedometer` callout and context card (#1248).
+- Confidence speedometer dial, needle, hub and bands: `confidence-speedometer.part-3.css` (#1264). Dead `gauge-needle.css` and `bands.css` deleted.
+- Write approval card and mixed-batch warning: `WriteApproval` (#1251). Action buttons stay on the old design.
+- Markdown editor toolbar and text area: `markdown-editor.css` (#1253). Flow reference suggestions stay as in #1242.
+- Change coverage rows: `ChangeCoverageRowItem` and `change-coverage.css` (#1255). Shrunk to the rows to stay under 10 files: the empty state, run-start alert and summary chips stay on the old design.
+- Settings environment form: `EnvironmentRow`, `environment-form-surface.css`, save bar and form rules (#1257). The dead `environment-form.css` chain stays as is.
+- Settings system members: the members manager, member rows, buttons and error text in `system-members.css`, and the access chip in `system-settings.part-2.css` (#1262). The dead duplicates `access.css` and `members.css` are deleted. The `SystemMembers` stories move to `SystemMembers.stories.tsx`.
+- Run setup wizard, stepper and environment picker: the stepper, receipt checklist, wizard panel, wizard buttons, environment select and preview, flow bundle rows and run receipt in `run-setup.part-1.part-a.css`, `run-setup.part-1.part-b.css` and `run-setup.part-2.part-a.css`, plus the picker's Paper radius in `IntegratedEnvironmentSetup.tsx` (#1266). The dead `wizard.css` and `system-environment-picker.css` are deleted. A done step keeps the check glyph: there is no `Done` translation key yet.
+
+## Still on the old design
+
+Scan rule: a `.css` file under `src/` that contains `border-radius` and none of the role tokens (`--fl-color-ink`, `-paper`, `-muted`, `-rule`, `-go`, `-nogo`, `-amber`, `-running`) is not migrated. Area: the folder under `src/components`, `src/styles` or `src/app` that holds the file; a file in another top-level folder counts under that folder's name. Dead files count too. Measured on the branch after the run setup slice (#1266, see the Done list), 83 files. Before it, on `develop` after the confidence dial slice (#1264), 88 files:
+
+- ReportSurface 9, SettingsPage 8, RunSetupPage 3, ConfidenceSpeedometer 5, UserFacingAgent 7, ReleaseReview 7, report-views 4, report-detail 4, app-shell 4, report-chrome 3, app-pages 3, unimported-styles 3, `src/styles` (files directly in it) 3, onboarding 2, SystemOverviewDashboard 2, RunDetailArtifacts 2, RunDetail 2, app-chrome 2.
+- One file each: `styles` (a folder under `src/components` or `src/app`), dynamic-dashboard, WorkspaceReportForm, SystemRunModel, ReportTemplateEditor, PlanImportView, MermaidFlowchart, HelpTooltip, error-screens and auth (both directly in `src/`).
+
+## Rules for every slice
+
+1. One slice is one screen or one component family. It stays under 10 files.
+2. Use generated `--fl-*` tokens only. No raw colours, no aliases (see `design-system/MIGRATIONS.md`).
+3. Reuse a Swiss molecule when one exists. A repeated element becomes a component.
+4. Cover light, dark and Hebrew (RTL) in screenshots. Attach the evidence to the PR.
+5. Remove the old rules in the same PR. No old and new styles side by side.
+
+## Delivery to production
+
+Each slice ships alone:
+
+1. PR into `develop`, merged by the rein `pr-handling` and `pr-merge` programs.
+2. The `develop` push builds the staging image. Check that the staging revision changed.
+3. A `release/promote-<date>-web-<sha>` PR from `develop` to `main` carries the same tree. The `Production image` workflow deploys it.
+4. Verify production by reading the CSS chunks served at `app.fideslayer.com`.
+5. Tick the slice in this file in the next PR.

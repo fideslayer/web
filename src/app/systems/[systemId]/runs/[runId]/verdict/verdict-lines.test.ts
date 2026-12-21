@@ -61,4 +61,13 @@ describe("verdictLines", () => {
       "",
     );
   });
+
+  it("names a loading line and an error line for the gate, never PENDING", () => {
+    expect(
+      verdictLines({ ...link, state: "gate-loading" }, echo, echo).body,
+    ).toBe("ui.runVerdict.gateLoadingBody");
+    expect(
+      verdictLines({ ...link, state: "gate-error" }, echo, echo).body,
+    ).toBe("ui.runVerdict.gateErrorBody");
+  });
 });

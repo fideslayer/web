@@ -1,3 +1,5 @@
+@import "./system-members.css";
+
 .system-access-chips {
   display: flex;
   flex-wrap: wrap;
@@ -5,48 +7,13 @@
 }
 
 .access-chip {
-  background: rgba(59, 130, 246, 0.14);
-  border: var(--fl-stroke-width-default) solid rgba(96, 165, 250, 0.35);
-  border-radius: 62.4375rem;
-  color: var(--fl-color-text-default);
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  color: var(--fl-color-ink);
   font-size: var(--fl-typography-font-size-body-xs);
   font-weight: var(--fl-typography-font-weight-heavy);
   padding: var(--fl-layout-space-1-5) var(--fl-layout-space-2-5);
-}
-
-.system-members-manager {
-  background: rgba(14, 165, 233, 0.08);
-  border: var(--fl-stroke-width-default) solid rgba(56, 189, 248, 0.28);
-  border-radius: 0.875rem;
-  display: grid;
-  gap: var(--fl-layout-space-2-5);
-  padding: var(--fl-layout-space-3);
-}
-
-.system-members-heading,
-.system-member-row,
-.system-member-form {
-  align-items: end;
-  display: grid;
-  gap: var(--fl-layout-space-2-5);
-  grid-template-columns: minmax(0, 1fr) auto auto;
-}
-
-.system-members-heading {
-  align-items: start;
-  grid-template-columns: minmax(0, 1fr) auto;
-}
-
-.system-member-list {
-  display: grid;
-  gap: var(--fl-layout-space-2);
-}
-
-.system-member-row {
-  background: rgba(15, 23, 42, 0.18);
-  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
-  border-radius: 0.75rem;
-  padding: var(--fl-layout-space-2);
 }
 
 @media (max-width: 40rem) {
@@ -65,11 +32,5 @@
   .system-card-header .secondary-button {
     white-space: normal;
     width: 100%;
-  }
-
-  .system-members-heading,
-  .system-member-row,
-  .system-member-form {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
