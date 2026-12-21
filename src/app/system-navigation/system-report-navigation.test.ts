@@ -7,7 +7,7 @@ import {
   systemReportPath,
   systemReportReturnPath,
   workspaceSystemReportPath,
-} from "./system-report-navigation";
+} from "../system-report-navigation";
 
 describe("systemReportPath", () => {
   it("keeps report editing inside the current workspace route", () => {
