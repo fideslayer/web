@@ -42,7 +42,7 @@ The exporter carries the `fideslayer-web` service name, build version, and
 Vite mode. It is disabled if the endpoint is unset, and its own OTLP requests
 are excluded from browser instrumentation to prevent telemetry loops.
 
-Public client settings (every `VITE_*` name above) can also be set as container environment variables. The server publishes them at `/config.js`, and they override build-time values, so one image serves any environment. The sign-in settings also accept unprefixed names: `AUTH_PROVIDER`, `OIDC_AUTHORITY`, `OIDC_CLIENT_ID`, `OIDC_AUDIENCE`, `OIDC_SCOPE`.
+Public client settings (every `VITE_*` name above) can also be set as container environment variables. The server publishes them at `/config.js`, and they override build-time values, so one image serves any environment.
 
 Auth0 values are Vite build arguments because they are bundled into browser
 assets. They are public SPA configuration, not server credentials. The client ID
@@ -52,6 +52,8 @@ must be the IaC-managed browser SPA; never publish the Management API/M2M client
 - `VITE_AUTH0_CLIENT_ID`
 - `VITE_AUTH0_AUDIENCE` — the Registry API audience
   `https://registry.fideslayer.com` from Infrastructure OpenTofu.
+
+For Keycloak, set `VITE_OIDC_SCOPE` to include `offline_access`, or the app renews sign-in through a hidden iframe.
 
 Every deployed origin must be represented on that same SPA client with an exact
 `/auth/callback` URL, logout URL, and web origin. Restart or rebuild the web
