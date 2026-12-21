@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useId } from "react";
 import "../settings-page.css";
 
 const meta = {
@@ -44,6 +45,7 @@ const hebrewDangerCopy: DangerCopy = {
 // The account danger zone sits below the 700 px story frame of the user settings page,
 // so the screenshots render it here in the same markup as UserSettingsPage.
 function DangerZonePreview({ copy }: { copy: DangerCopy }) {
+  const titleId = useId();
   return (
     <section className="settings-page" aria-label={copy.title} dir={copy.dir}>
       <div className="settings-card settings-danger-card">
@@ -57,9 +59,9 @@ function DangerZonePreview({ copy }: { copy: DangerCopy }) {
         <div
           className="delete-account-confirmation"
           role="alertdialog"
-          aria-labelledby="danger-zone-title"
+          aria-labelledby={titleId}
         >
-          <h4 id="danger-zone-title">{copy.confirmTitle}</h4>
+          <h4 id={titleId}>{copy.confirmTitle}</h4>
           <p>{copy.confirmBody}</p>
           <div className="settings-actions">
             <button className="secondary-button" type="button">
