@@ -19,6 +19,7 @@ Web moves from the original dark, rounded, colourful look to the Swiss design: i
 - Screens: 404 (#805), checking session (#806), session expired (#809), authentication failed (#844), Auth0 configuration required (#832), email sign-in (#886), email code entry (#881, #882), MCP approval (#807), NO RUN verdict page (#905).
 - Theme and language toggles (#1231).
 - Status line: `StatusLine` (#1235).
+- Write approval recovery alert: `WriteApprovalRecovery` (#1238).
 
 ## Still on the old design
 
@@ -32,7 +33,7 @@ Found by scanning every stylesheet on `develop` for Swiss role tokens. A file wi
 - Report surface and report detail (`ReportSurface`, `report-detail`).
 - Release review, change coverage, confidence speedometer.
 - User-facing agent surface.
-- Write approval, language toggle, markdown editor, Mermaid flowchart.
+- Write approval card and action buttons (`WriteApproval`, `WriteApprovalAction`), language toggle, markdown editor, Mermaid flowchart.
 
 ## Rules for every slice
 
