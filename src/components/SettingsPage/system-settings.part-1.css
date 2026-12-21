@@ -63,3 +63,25 @@
 .system-access-summary {
   gap: var(--fl-layout-space-2);
 }
+
+.system-environment-list {
+  display: grid;
+  gap: var(--fl-layout-space-3);
+}
+
+.system-metadata-field {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.environment-row-header strong {
+  display: block;
+  font-size: var(--fl-typography-font-size-heading-sm);
+  margin-top: var(--fl-layout-space-1);
+}
+
+.environment-settings label {
+  display: grid;
+  gap: var(--fl-layout-space-1-5);
+  grid-template-columns: minmax(0, 1fr);
+}

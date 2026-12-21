@@ -70,24 +70,7 @@
   padding: 0;
 }
 
-.system-environment-list {
-  display: grid;
-  gap: var(--fl-layout-space-3);
-}
-
-.system-metadata-field {
-  max-width: 100%;
-  min-width: 0;
-}
-
-.environment-row-header strong {
-  display: block;
-  font-size: var(--fl-typography-font-size-heading-sm);
-  margin-top: var(--fl-layout-space-1);
-}
-
-.environment-settings label {
-  display: grid;
-  gap: var(--fl-layout-space-1-5);
-  grid-template-columns: minmax(0, 1fr);
+.environment-save-bar .mantine-Button-root[data-variant="default"]:disabled {
+  color: var(--fl-color-muted);
+  border-color: var(--fl-color-muted);
 }
