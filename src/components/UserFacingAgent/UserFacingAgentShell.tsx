@@ -39,6 +39,7 @@ export function UserFacingAgentShell({
           <Badge
             className="user-facing-agent-status"
             color="green"
+            radius={0}
             size="sm"
             variant="light"
           >
