@@ -4,13 +4,13 @@ Web moves from the original dark, rounded, colourful look to the Swiss design: i
 
 ## What changes
 
-| Area | Old design | Swiss design |
-| --- | --- | --- |
+| Area   | Old design                                 | Swiss design                                                                                                                       |
+| ------ | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
 | Colour | Provisional `web` palette, dark by default | Roles `ink`, `paper`, `muted`, `rule`, `go`, `nogo`, `amber`, `running` (owner-approved 2026-12-09); light and dark both supported |
-| Shape | Rounded cards, shadows | Square corners, hairline `rule` borders, no shadow |
-| Type | Mixed sizes and weights | The Swiss type scale from generated typography tokens, one body and one code family |
-| Status | Coloured pills | Verdict words (GO, NO-GO, NO RUN) in big type, status colour only on the verdict |
-| Layout | Cards in a grid | Rows and rules: `MetaRow`, `FactRow`, `IndexRow`, `StepRow`, `FlowLine` |
+| Shape  | Rounded cards, shadows                     | Square corners, hairline `rule` borders, no shadow                                                                                 |
+| Type   | Mixed sizes and weights                    | The Swiss type scale from generated typography tokens, one body and one code family                                                |
+| Status | Coloured pills                             | Verdict words (GO, NO-GO, NO RUN) in big type, status colour only on the verdict                                                   |
+| Layout | Cards in a grid                            | Rows and rules: `MetaRow`, `FactRow`, `IndexRow`, `StepRow`, `FlowLine`                                                            |
 
 ## Done
 
@@ -18,6 +18,7 @@ Web moves from the original dark, rounded, colourful look to the Swiss design: i
 - Atoms and molecules: `TextLink` (#868), `FlowLine` and `StepRow` (#870), `BigFigure` and `QuickAction` (#869), `VideoPlayer` (#871), `MetaRow`, `FactRow` and `IndexRow` (#873), `Chip`, `OptionRow` and `MultiSelect` (#876), `AccessCell` and the access table (#877), `AgentPrompt` and `PromptPreview` (#872), `WorkspaceScopeRow` (#878), `Disclosure` (#875).
 - Screens: 404 (#805), checking session (#806), session expired (#809), authentication failed (#844), Auth0 configuration required (#832), email sign-in (#886), email code entry (#881, #882), MCP approval (#807), NO RUN verdict page (#905).
 - Theme and language toggles (#1231).
+- Status line: `StatusLine` (#1235).
 
 ## Still on the old design
 
