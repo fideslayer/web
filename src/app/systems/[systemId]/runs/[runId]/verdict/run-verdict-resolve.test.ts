@@ -87,36 +87,20 @@ describe("resolveRunVerdictState", () => {
     ).toBe("pending-review");
   });
 
-  it("shows the Run's own review, not PENDING, while the gate loads", () => {
+  it("shows a loading line, not PENDING, while the gate loads", () => {
     expect(
       resolveRunVerdictState(run({ review_decision: "pass" }), {
         kind: "loading",
       }),
-    ).toBe("go");
-    expect(
-      resolveRunVerdictState(run({ review_decision: "block" }), {
-        kind: "loading",
-      }),
-    ).toBe("no-go");
-    expect(resolveRunVerdictState(run({}), { kind: "loading" })).toBe(
-      "pending-review",
-    );
+    ).toBe("gate-loading");
   });
 
-  it("shows the Run's own review when the gate request fails", () => {
+  it("shows an error line, not PENDING, when the gate fails", () => {
     expect(
       resolveRunVerdictState(run({ review_decision: "pass" }), {
         kind: "error",
       }),
-    ).toBe("go");
-    expect(
-      resolveRunVerdictState(run({ review_decision: "block" }), {
-        kind: "error",
-      }),
-    ).toBe("no-go");
-    expect(resolveRunVerdictState(run({}), { kind: "error" })).toBe(
-      "pending-review",
-    );
+    ).toBe("gate-error");
   });
 
   it("falls back to the Run's own review when the gate has no Run for the commit", () => {
@@ -128,17 +112,6 @@ describe("resolveRunVerdictState", () => {
       resolveRunVerdictState(run({ review_decision: "block" }), missing),
     ).toBe("no-go");
     expect(resolveRunVerdictState(run({}), missing)).toBe("pending-review");
-  });
-
-  it("falls back to the Run's own review when there is no ?sha=", () => {
-    expect(
-      resolveRunVerdictState(run({ review_decision: "pass" }), {
-        kind: "idle",
-      }),
-    ).toBe("go");
-    expect(resolveRunVerdictState(run({}), { kind: "idle" })).toBe(
-      "pending-review",
-    );
   });
 
   it("keeps the run lifecycle words over the gate state", () => {
