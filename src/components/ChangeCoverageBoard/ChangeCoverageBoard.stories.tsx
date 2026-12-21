@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Button } from "@mantine/core";
+import type { ReactNode } from "react";
 import { Link, MemoryRouter } from "react-router-dom";
+import { I18nProvider } from "../../i18n";
 import { flows, runs } from "../../stories/sampleData";
 import type { Flow, Run } from "../../api";
 import "../ReleaseReview/coverage.css";
@@ -102,6 +104,16 @@ export const RunStartFailure: Story = {
   },
 };
 
-export const ReleaseReviewStyleIsolation: Story = {
+// Hebrew, right to left. The screenshot viewport is fixed, so the phone breakpoint is not captured here.
+const hebrew = (Story: () => ReactNode) => (
+  <I18nProvider initialLocale="he">
+    <div dir="rtl">
+      <Story />
+    </div>
+  </I18nProvider>
+);
+
+export const Hebrew: Story = {
   args: MixedCoverage.args,
+  decorators: [hebrew],
 };
