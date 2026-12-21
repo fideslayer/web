@@ -58,9 +58,7 @@ export function WriteApproval({
     <Paper
       ref={card}
       data-write-approval
-      c="var(--fl-color-text-default)"
-      bg="var(--fl-color-bg-subtle)"
-      withBorder
+      className="write-approval-card"
       p="sm"
       role="region"
       aria-label={t("agent.approval.title")}
@@ -76,11 +74,11 @@ export function WriteApproval({
             onChoose={(decision) => choose(index, decision)}
           />
         ))}
-        <Text size="sm" role="status">
+        <Text size="sm" role="status" className="write-approval-status">
           {t(pending ? "agent.approval.pending" : "agent.approval.reviewAll")}
         </Text>
         {mixed && (
-          <Alert color="orange" role="alert">
+          <Alert className="write-approval-mixed" role="alert">
             <Stack gap="xs">
               <Text>{t("agent.approval.batchCompatibility")}</Text>
               <Group gap="xs">
