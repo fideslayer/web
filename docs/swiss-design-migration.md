@@ -21,6 +21,7 @@ Web moves from the original dark, rounded, colourful look to the Swiss design: i
 - Status line: `StatusLine` (#1235).
 - Write approval recovery alert: `WriteApprovalRecovery` (#1238).
 - Flow reference suggestions in the markdown editor: `flow-reference-autocomplete.css` (#1242).
+- Home callout on the workspace home: `HomeCallout` (#1244).
 
 ## Still on the old design
 
