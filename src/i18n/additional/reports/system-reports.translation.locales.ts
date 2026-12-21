@@ -8,8 +8,7 @@ export const SYSTEM_REPORTS_TRANSLATIONS_LOCALES = {
       "इस सिस्टम के फ्लो के लिए उपलब्ध पुन: प्रयोज्य जांचों की समीक्षा करें।",
     "ui.system.reportsCreateFlow": "फ्लो बनाएं",
     "ui.system.reportsUseInFlow": "नए फ्लो में उपयोग करें",
-    "ui.system.reportsEmpty":
-      "इस सिस्टम के लिए अभी कोई रिपोर्ट कॉन्फ़िगर नहीं है।",
+    "ui.system.reportsEmpty": "इस सिस्टम के लिए अभी कोई रिपोर्ट कॉन्फ़िगर नहीं है।",
     "ui.system.reportsLoadFailed": "रिपोर्ट लोड नहीं हो सकीं",
     "ui.system.reportsLoadFailedDescription":
       "अपना कनेक्शन जाँचें और फिर कोशिश करें। आपकी सहेजी गई रिपोर्ट नहीं बदली हैं।",
@@ -28,8 +27,7 @@ export const SYSTEM_REPORTS_TRANSLATIONS_LOCALES = {
     "ui.system.reportFlowUsageLoading": "फ्लो उपयोग देखा जा रहा है…",
     "ui.system.reportFlowUsageUnavailable": "फ्लो उपयोग अभी उपलब्ध नहीं है।",
     "ui.system.reportFlowUsageRetry": "फिर कोशिश करें",
-    "ui.system.reportFlowUsageEmpty":
-      "अभी किसी फ्लो में उपयोग नहीं किया गया है।",
+    "ui.system.reportFlowUsageEmpty": "अभी किसी फ्लो में उपयोग नहीं किया गया है।",
     "ui.system.reportFlowUsage": "{count} फ्लो में उपयोग किया गया",
   },
   es: {

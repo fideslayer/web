@@ -13,7 +13,7 @@ import { ENVIRONMENT_SETTINGS_RESOURCE_STATE_TRANSLATIONS } from "./additional/e
 import { HOME_TRANSLATIONS } from "./additional/page-copy/home.translation";
 import { MODEL_TRANSLATIONS } from "./additional/review-coverage/model.translation";
 import { NEW_RUN_TRANSLATIONS } from "./additional/page-copy/new-run.translation";
-import { REPORT_TRANSLATIONS } from "./additional/report.translation";
+import { REPORT_TRANSLATIONS } from "./additional/reports/report.translation";
 import { REVIEW_TRANSLATIONS } from "./additional/review-coverage/review.translation";
 import { RUN_HISTORY_TRANSLATIONS } from "./additional/run-history/run-history.translation";
 import { RUN_DETAIL_NAVIGATION_TRANSLATIONS } from "./additional/run-flow-state/run-detail-navigation.translation";

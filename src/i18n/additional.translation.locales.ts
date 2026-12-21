@@ -18,7 +18,7 @@ import { ENV_TRANSLATIONS_LOCALES } from "./additional/environments-state/env.tr
 import { ENVIRONMENT_SETTINGS_RESOURCE_STATE_TRANSLATIONS_LOCALES } from "./additional/environments-state/environment-settings-resource-state.translation.locales";
 import { COVERAGE_TRANSLATIONS_LOCALES } from "./additional/review-coverage/coverage.translation.locales";
 import { REVIEW_TRANSLATIONS_LOCALES } from "./additional/review-coverage/review.translation.locales";
-import { REPORT_TRANSLATIONS_LOCALES } from "./additional/report.translation.locales";
+import { REPORT_TRANSLATIONS_LOCALES } from "./additional/reports/report.translation.locales";
 import { MODEL_TRANSLATIONS_LOCALES } from "./additional/review-coverage/model.translation.locales";
 import { TOKEN_ACCESS_TRANSLATIONS_LOCALES } from "./additional/token-access/token-access.translation.locales";
 import { TOKEN_ACCESS_REVIEW_TRANSLATIONS_LOCALES } from "./additional/token-access/token-access-review.translation.locales";
