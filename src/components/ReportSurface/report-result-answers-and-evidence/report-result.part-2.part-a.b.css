@@ -25,27 +25,19 @@
 }
 .evidence-gap-callout {
   align-items: center;
-  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
-  border-radius: 0.75rem;
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  color: var(--fl-color-ink);
   display: flex;
-  gap: 0.5rem;
+  gap: var(--fl-layout-space-2);
   justify-content: space-between;
   margin: 0 0 0.75rem;
-  padding: 0.625rem 0.75rem;
-}
-.evidence-gap-callout.ready {
-  background: var(--fl-color-status-success-bg);
-  border-color: var(--fl-color-status-success-border);
-  color: var(--fl-color-status-success-text);
-}
-.evidence-gap-callout.needs-evidence {
-  background: var(--fl-color-status-warning-bg);
-  border-color: var(--fl-color-status-warning-border);
-  color: var(--fl-color-status-warning-text);
+  padding: var(--fl-layout-space-2);
 }
 .evidence-gap-callout strong {
   font-size: 1.125rem;
-  margin-right: 0.5rem;
+  margin-inline-end: 0.5rem;
 }
 .evidence-gap-callout span {
   font-weight: 800;

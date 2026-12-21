@@ -22,7 +22,7 @@ export function EvidenceGapCallout({ items }: { items: ReadinessEntry[] }) {
         </strong>
         <span>{primaryGap.label}</span>
       </div>
-      <details style={{ color: "inherit" }}>
+      <details>
         <summary>{t("ui.report.why")}</summary>
         <p>{gapCopy(primaryGap, t)}</p>
         {gaps.length > 1 ? (
