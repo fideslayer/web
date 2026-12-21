@@ -22,6 +22,7 @@
   "include": [
     "app",
     "next-env.d.ts",
+    "middleware.next.ts",
     "pages",
     "scripts/breadcrumbs.spec.ts",
     "src",

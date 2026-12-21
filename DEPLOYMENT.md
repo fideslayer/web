@@ -68,5 +68,4 @@ GitHub Actions builds and publishes images. Lints, the build and scoped tests ru
 `.github/workflows/staging-image.yml` builds the image on every merge to
 `develop` and pushes it to the staging registry. The workflow file is the source
 of truth for image tags, build arguments, and the repository variables it reads.
-Because the proxy origins are build arguments, each environment gets its own
-image build; environment composition is owned by `infrastructure`.
+Proxy origins (`API_ORIGIN`, `AGENT_RUNTIME_ORIGIN`, `OTEL_COLLECTOR_ORIGIN`) are read from the container environment at request time, so one image serves every environment; environment composition is owned by `infrastructure`. The `/ingest` PostHog proxy answers 404 unless `VITE_POSTHOG_KEY` is set.
