@@ -1,63 +1,53 @@
+/* Steps are numbered text rows separated by hairline rules. Status shows only as the state word above. */
 .run-progress-steps li {
-  background: var(--fl-color-bg-subtle);
-  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
-  border-radius: 0.75rem;
+  align-items: start;
+  border-block-start: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  color: var(--fl-color-ink);
+  counter-increment: run-step;
   display: grid;
-  gap: 0.5rem;
-  grid-template-columns: 1.75rem 1fr;
-  min-height: 7.375rem;
-  padding: 0.75rem;
+  gap: var(--fl-layout-space-3);
+  grid-template-columns: auto auto minmax(0, 1fr);
+  padding: var(--fl-layout-space-0-85) 0;
+}
+.run-progress-steps li:first-child {
+  border-block-start: 0;
+}
+.run-progress-steps li::before {
+  color: var(--fl-color-muted);
+  content: counter(run-step, decimal-leading-zero);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--fl-typography-font-weight-heavy);
 }
 .run-progress-steps li > span {
   align-items: center;
-  background: var(--fl-color-bg-inset);
-  border-radius: 62.4375rem;
+  color: var(--fl-color-ink);
   display: inline-flex;
-  font-weight: 800;
-  height: var(--fl-component-control-icon-sm);
+  height: var(--fl-component-control-icon-md);
   justify-content: center;
-  width: var(--fl-component-control-icon-sm);
+  width: var(--fl-component-control-icon-md);
 }
 .run-progress-steps li > span svg {
   display: block;
 }
 .run-progress-steps strong {
+  color: var(--fl-color-ink);
   display: block;
-  font-size: 0.8125rem;
+  font-size: var(--fl-typography-font-size-body-md);
+  overflow-wrap: anywhere;
+}
+.run-progress-steps .active strong {
+  font-weight: var(--fl-typography-font-weight-heavy);
 }
 .run-progress-steps small,
 .run-progress-steps em {
-  color: var(--fl-color-text-muted);
+  color: var(--fl-color-muted);
   display: block;
-  font-size: 0.75rem;
+  font-size: var(--fl-typography-font-size-body-xs);
   font-style: normal;
-  margin-top: 0.25rem;
+  margin-block-start: var(--fl-layout-space-0-2);
   overflow-wrap: anywhere;
 }
 .run-progress-steps em {
-  color: var(--fl-color-link-default);
-}
-.run-progress-steps .complete > span {
-  background: var(--fl-color-status-success-bg);
-  color: var(--fl-color-status-success-text);
-}
-.run-progress-steps .active {
-  border-color: var(--fl-color-action-primary-default);
-  box-shadow: 0 0 0 0.0625rem var(--fl-color-action-primary-default);
-}
-.run-progress-steps .active > span {
-  background: var(--fl-color-status-running-bg);
-  color: var(--fl-color-link-default);
-}
-.run-progress-steps .blocked {
-  border-color: var(--fl-color-status-danger-border);
-}
-.run-progress-steps .blocked > span {
-  background: var(--fl-color-status-danger-bg);
-  color: var(--fl-color-status-danger-text);
-}
-@media (max-width: 60rem) {
-  .run-progress-steps {
-    grid-template-columns: 1fr;
-  }
+  color: var(--fl-color-ink);
 }
