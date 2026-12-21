@@ -23,8 +23,7 @@ export const SYSTEM_TRANSLATIONS_LOCALES = {
     ...SYSTEM_ENFORCEMENT_TRANSLATIONS_LOCALES.hi,
     ...SYSTEM_ENFORCEMENT_OFF_TRANSLATIONS_LOCALES.hi,
     "ui.system.configuration": "प्रणाली विन्यास",
-    "ui.system.configurationDescription":
-      "सिस्टम और उसके परिवेश को अपडेट करें।",
+    "ui.system.configurationDescription": "सिस्टम और उसके परिवेश को अपडेट करें।",
     "ui.system.edit": "सिस्टम और परिवेश संपादित करें",
     ...SYSTEM_NAVIGATION_TRANSLATIONS_LOCALES.hi,
     ...SYSTEM_NEXT_STEP_TRANSLATIONS_LOCALES.hi,

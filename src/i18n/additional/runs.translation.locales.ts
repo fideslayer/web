@@ -22,8 +22,7 @@ export const RUNS_TRANSLATIONS_LOCALES = {
     "ui.workspaceRuns.loading": "रन लोड हो रहे हैं…",
     "ui.system.runsEyebrow": "सिस्टम गतिविधि",
     "ui.system.runsTitle": "सिस्टम रन",
-    "ui.system.runsDescription":
-      "इस सिस्टम के रन शुरू करें, समीक्षा करें और मॉनिटर करें।",
+    "ui.system.runsDescription": "इस सिस्टम के रन शुरू करें, समीक्षा करें और मॉनिटर करें।",
     ...SYSTEM_RUNS_RESOURCE_STATE_TRANSLATIONS_LOCALES.hi,
     "ui.system.runHistory": "रन इतिहास",
     "ui.system.runHistoryDescription":
