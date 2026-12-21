@@ -53,6 +53,8 @@ must be the IaC-managed browser SPA; never publish the Management API/M2M client
 - `VITE_AUTH0_AUDIENCE` — the Registry API audience
   `https://registry.fideslayer.com` from Infrastructure OpenTofu.
 
+For Keycloak, set `VITE_OIDC_SCOPE` to include `offline_access`, or the app renews sign-in through a hidden iframe.
+
 Every deployed origin must be represented on that same SPA client with an exact
 `/auth/callback` URL, logout URL, and web origin. Restart or rebuild the web
 artifact after changing these build-time values; hot reload does not replace the

@@ -1,6 +1,19 @@
 import type { NextApiResponse } from "next";
 import { clientEnvNames } from "../env.schema";
 
+/**
+ * On-prem installs set these without the build-tool prefix (AUTH_PROVIDER=oidc,
+ * OIDC_AUTHORITY=...). They are served to the browser under the VITE_ names the app reads.
+ * Only the sign-in settings get aliases: API_ORIGIN means the server-side proxy target.
+ */
+const unprefixedNames = [
+  "AUTH_PROVIDER",
+  "OIDC_AUTHORITY",
+  "OIDC_CLIENT_ID",
+  "OIDC_AUDIENCE",
+  "OIDC_SCOPE",
+];
+
 /** Public client settings read from a process environment at request time, not build time. */
 export function readRuntimeClientConfig(
   environment: Record<string, string | undefined>,
@@ -9,6 +22,11 @@ export function readRuntimeClientConfig(
   for (const name of clientEnvNames) {
     const value = environment[name] ?? environment[`NEXT_PUBLIC_${name}`];
     if (value?.trim()) config[name] = value;
+  }
+  for (const name of unprefixedNames) {
+    const prefixed = environment[`VITE_${name}`];
+    const chosen = prefixed?.trim() ? prefixed : environment[name];
+    if (chosen?.trim()) config[`VITE_${name}`] = chosen;
   }
   return config;
 }

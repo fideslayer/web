@@ -16,6 +16,47 @@ describe("runtime client config", () => {
     });
   });
 
+  it("serves unprefixed sign-in settings under their VITE_ names, prefixed wins", () => {
+    expect(
+      readRuntimeClientConfig({
+        AUTH_PROVIDER: "oidc",
+        OIDC_AUTHORITY: "https://keycloak.local/realms/fl",
+        OIDC_CLIENT_ID: "web",
+        VITE_OIDC_CLIENT_ID: "explicit",
+        API_ORIGIN: "http://api:8787",
+      }),
+    ).toEqual({
+      VITE_AUTH_PROVIDER: "oidc",
+      VITE_OIDC_AUTHORITY: "https://keycloak.local/realms/fl",
+      VITE_OIDC_CLIENT_ID: "explicit",
+    });
+  });
+
+  it("falls back to the unprefixed value when the prefixed one is blank", () => {
+    expect(
+      readRuntimeClientConfig({
+        OIDC_CLIENT_ID: "web",
+        VITE_OIDC_CLIENT_ID: " ",
+      }),
+    ).toEqual({ VITE_OIDC_CLIENT_ID: "web" });
+  });
+
+  it("serves OIDC_AUDIENCE under VITE_OIDC_AUDIENCE", () => {
+    expect(
+      readRuntimeClientConfig({
+        OIDC_AUDIENCE: "https://registry.fideslayer.com",
+      }),
+    ).toEqual({ VITE_OIDC_AUDIENCE: "https://registry.fideslayer.com" });
+  });
+
+  it("serves OIDC_SCOPE under VITE_OIDC_SCOPE", () => {
+    expect(
+      readRuntimeClientConfig({
+        OIDC_SCOPE: "openid profile email offline_access",
+      }),
+    ).toEqual({ VITE_OIDC_SCOPE: "openid profile email offline_access" });
+  });
+
   it("escapes values that could close the script element", () => {
     const script = runtimeConfigScript({ VITE_APP_VERSION: "</script>" });
     expect(script).not.toContain("</script>");
