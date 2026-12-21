@@ -104,10 +104,6 @@ export const RunStartFailure: Story = {
   },
 };
 
-export const ReleaseReviewStyleIsolation: Story = {
-  args: MixedCoverage.args,
-};
-
 // Hebrew, right to left. The screenshot viewport is fixed, so the phone breakpoint is not captured here.
 const hebrew = (Story: () => ReactNode) => (
   <I18nProvider initialLocale="he">
