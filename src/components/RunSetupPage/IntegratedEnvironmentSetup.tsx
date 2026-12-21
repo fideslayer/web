@@ -1,7 +1,7 @@
 import { environmentsForSystem } from "./runEnvironment";
 import type { RunSetupState } from "./runSetup";
 import { HelpLabel } from "./SetupHelp";
-import { Badge, NavLink, Paper, Stack, Text } from "@mantine/core";
+import { NavLink, Paper, Stack, Text } from "@mantine/core";
 import { useTranslation } from "../../i18n";
 import type { SystemRecord } from "../../systems";
 
@@ -45,23 +45,17 @@ export function IntegratedEnvironmentSetup({
         <Text c="dimmed" fw={700} size="xs" tt="uppercase">
           {t("wf.setup.selectedSystem")}
         </Text>
-        <Paper
-          className="selected-system-summary"
-          p="xs"
-          radius="md"
-          withBorder
-        >
+        <Paper className="selected-system-summary" p="xs" radius={0} withBorder>
           <NavLink
             active
             aria-current="true"
-            color="fidesBlue"
             label={selectedSystem?.name ?? ""}
             rightSection={
-              <Badge color="fidesBlue" size="sm" variant="light">
+              <Text component="span" fw={700} size="xs">
                 Selected
-              </Badge>
+              </Text>
             }
-            variant="light"
+            variant="subtle"
           />
         </Paper>
         {systems.some((system) => system.id !== state.selectedSystemId) && (
@@ -72,7 +66,7 @@ export function IntegratedEnvironmentSetup({
         {systems
           .filter((system) => system.id !== state.selectedSystemId)
           .map((system) => (
-            <Paper key={system.id} p="xs" radius="md" withBorder>
+            <Paper key={system.id} p="xs" radius={0} withBorder>
               <NavLink
                 className="system-choice"
                 label={system.name}
