@@ -6,7 +6,7 @@ import type { FigureSquare } from "./FigureStrip";
 const EDGE_GUTTER_PX = 8;
 
 /** Returns how far the tooltip must move so that it stays inside the viewport. */
-export function tooltipShift(
+function tooltipShift(
   rect: Pick<DOMRect, "left" | "right">,
   viewportWidth: number,
 ) {
