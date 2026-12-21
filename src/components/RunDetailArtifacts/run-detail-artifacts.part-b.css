@@ -45,6 +45,12 @@
 .evidence-shots {
   margin-bottom: 0.75rem;
 }
+/* Beats the shared .shots img rule, which keeps a rounded radius in another folder. */
+.shots.evidence-shots img {
+  background: var(--fl-color-paper);
+  border-color: var(--fl-color-rule);
+  border-radius: 0;
+}
 .files {
   display: grid;
   gap: 0.375rem;
