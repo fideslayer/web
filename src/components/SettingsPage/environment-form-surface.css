@@ -22,6 +22,13 @@
   color: var(--fl-color-paper);
 }
 
+.environment-settings .mantine-Button-root:not([data-variant]):disabled,
+.environment-save-bar
+  .mantine-Button-root:not([data-variant="default"]):disabled {
+  background: var(--fl-color-muted);
+  border-color: var(--fl-color-muted);
+}
+
 .environment-settings .mantine-Button-root[data-variant="subtle"] {
   border-radius: 0;
   color: var(--fl-color-nogo);
@@ -29,6 +36,7 @@
 
 .environment-settings .mantine-Button-root[data-variant="subtle"]:disabled {
   background: transparent;
+  color: var(--fl-color-muted);
 }
 
 .environment-settings .mantine-Card-root {
@@ -48,10 +56,8 @@
   border-color: var(--fl-color-ink);
 }
 
-.environment-settings input,
-.environment-settings textarea {
+.environment-settings .mantine-Input-input {
   background: var(--fl-color-paper);
-  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
   border-radius: 0;
   color: var(--fl-color-ink);
 }
