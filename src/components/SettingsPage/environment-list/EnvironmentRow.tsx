@@ -27,7 +27,8 @@ export function EnvironmentRow({
   return (
     <Card
       withBorder
-      shadow={isSelected ? "sm" : undefined}
+      radius={0}
+      className={isSelected ? "environment-row-selected" : undefined}
       onFocus={() => onSelect(environment.id)}
     >
       <Stack gap="sm">

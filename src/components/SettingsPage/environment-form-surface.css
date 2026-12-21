@@ -1,0 +1,87 @@
+.environment-settings {
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--fl-color-ink);
+}
+
+.environment-settings .eyebrow {
+  color: var(--fl-color-muted);
+}
+
+[dir="rtl"] .environment-settings .eyebrow {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.environment-settings .mantine-Button-root:not([data-variant]) {
+  background: var(--fl-color-ink);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-ink);
+  border-radius: 0;
+  color: var(--fl-color-paper);
+}
+
+.environment-settings .mantine-Button-root[data-variant="subtle"] {
+  border-radius: 0;
+  color: var(--fl-color-nogo);
+}
+
+.environment-settings .mantine-Button-root[data-variant="subtle"]:disabled {
+  background: transparent;
+}
+
+.environment-settings .mantine-Card-root {
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--fl-color-ink);
+}
+
+.environment-settings .mantine-Card-root label,
+.environment-settings .mantine-Card-root .mantine-InputWrapper-label {
+  color: var(--fl-color-ink);
+}
+
+.environment-settings .mantine-Card-root.environment-row-selected {
+  border-color: var(--fl-color-ink);
+}
+
+.environment-settings input,
+.environment-settings textarea {
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  color: var(--fl-color-ink);
+}
+
+.environment-settings .settings-error {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  color: var(--fl-color-nogo);
+  padding: 0;
+}
+
+.system-environment-list {
+  display: grid;
+  gap: var(--fl-layout-space-3);
+}
+
+.system-metadata-field {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.environment-row-header strong {
+  display: block;
+  font-size: var(--fl-typography-font-size-heading-sm);
+  margin-top: var(--fl-layout-space-1);
+}
+
+.environment-settings label {
+  display: grid;
+  gap: var(--fl-layout-space-1-5);
+  grid-template-columns: minmax(0, 1fr);
+}

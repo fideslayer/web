@@ -30,17 +30,10 @@ Web moves from the original dark, rounded, colourful look to the Swiss design: i
 
 ## Still on the old design
 
-Found by scanning every stylesheet on `develop` for Swiss role tokens. A file with none is not migrated.
+Scan rule: a stylesheet with `border-radius` and none of the role tokens (`--fl-color-ink`, `-paper`, `-muted`, `-rule`, `-go`, `-nogo`, `-amber`, `-running`) is not migrated. Measured on `develop`, about 100 files:
 
-- App shell and header (`src/app-chrome`, `src/app/AppHeader`, `src/styles*.css`, `src/theme.css`).
-- Onboarding (`src/app/onboarding*`).
-- System overview dashboard and dynamic dashboard.
-- Settings (`SettingsPage`, environment form).
-- Run setup (`RunSetupPage`), run detail and run progress.
-- Report surface and report detail (`ReportSurface`, `report-detail`).
-- Release review. Change coverage empty state, run-start alert and summary chips (`ChangeCoverageBoard`, `ReleaseCoverageSummary`).
-- User-facing agent surface.
-- Write approval action buttons (`WriteApprovalAction`, and the buttons in `WriteApproval`), language toggle, Mermaid flowchart.
+- SettingsPage 15, styles 13, ReportSurface 9, RunSetupPage 8, ConfidenceSpeedometer 8, UserFacingAgent 7, ReleaseReview 7, report-detail 4, app-shell 4, app 4, unimported-styles 3, SystemOverviewDashboard 2, RunDetailArtifacts 2, RunDetail 2, app-chrome 2.
+- One file each: error-screens, WorkspaceReportForm, SystemRunModel, ReportTemplateEditor, PlanImportView.
 
 ## Rules for every slice
 
