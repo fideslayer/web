@@ -82,8 +82,7 @@
   justify-content: space-between;
 }
 
-.confidence-speedometer-card-head span,
-.confidence-context-card h3 {
+.confidence-speedometer-card-head span {
   color: var(--fl-color-text-muted);
   font-size: var(--fl-typography-font-size-body-xs);
   font-weight: 850;
