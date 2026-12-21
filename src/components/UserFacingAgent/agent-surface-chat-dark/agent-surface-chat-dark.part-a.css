@@ -33,24 +33,18 @@
   right: 0 !important;
 }
 
+/* Square ink send button with paper text. The ink token flips in dark mode. */
 .user-facing-agent-chat [data-testid="copilot-send-button"] {
-  background: var(--fl-color-action-primary-default) !important;
+  background: var(--fl-color-ink) !important;
   border: 0 !important;
-  border-radius: 0.625rem !important;
-  box-shadow: 0 0.3125rem 0.75rem
-    color-mix(in srgb, var(--fl-color-action-primary-default) 24%, transparent);
-  color: var(--fl-color-text-on-primary) !important;
-  transition:
-    background-color var(--fl-motion-duration-fast)
-      var(--fl-motion-easing-default),
-    box-shadow var(--fl-motion-duration-fast) var(--fl-motion-easing-default),
-    transform var(--fl-motion-duration-fast) var(--fl-motion-easing-default);
+  border-radius: 0 !important;
+  box-shadow: none;
+  color: var(--fl-color-paper) !important;
+  transition: opacity var(--fl-motion-duration-fast)
+    var(--fl-motion-easing-default);
 }
 
 .user-facing-agent-chat
   [data-testid="copilot-send-button"]:hover:not(:disabled) {
-  background: var(--fl-color-action-primary-hover) !important;
-  box-shadow: 0 0.4375rem 1rem
-    color-mix(in srgb, var(--fl-color-action-primary-default) 30%, transparent);
-  transform: translateY(-1px);
+  opacity: 0.8;
 }
