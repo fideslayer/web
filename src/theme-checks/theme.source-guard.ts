@@ -78,7 +78,7 @@ function assertNoRawSharedLayoutRegressions() {
   const root = fileURLToPath(new URL("../..", import.meta.url));
   const diff = execFileSync(
     "git",
-    ["diff", "--unified=0", "origin/main...HEAD", "--", "src", "*.css"],
+    ["diff", "--unified=0", "origin/develop...HEAD", "--", "src", "*.css"],
     { cwd: root, encoding: "utf8" },
   );
   let file = "unknown";
