@@ -44,7 +44,7 @@ const hebrewDangerCopy: DangerCopy = {
 
 // The account danger zone sits below the 700 px story frame of the user settings page,
 // so the screenshots render it here in the same markup as UserSettingsPage.
-// shortcut: markup copied from UserSettingsPage, drifts if that markup changes; upgrade: render the real page with mocked state.
+// shortcut: markup copied from UserSettingsPage, drifts if that markup changes; upgrade: render the real page with fixed state.
 function DangerZonePreview({ copy }: { copy: DangerCopy }) {
   const titleId = useId();
   return (
