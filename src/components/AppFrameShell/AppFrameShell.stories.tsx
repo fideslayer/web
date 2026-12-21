@@ -18,7 +18,7 @@ export const Dark: Story = {
   parameters: { colorScheme: "dark" },
 };
 
-// The preview wraps stories in English; this decorator switches the text to Hebrew, right to left.
+// The preview wraps stories in English; this decorator switches to right to left. The shell has no translated text, so only the layout changes.
 const hebrew = (Story: () => ReactNode) => (
   <I18nProvider initialLocale="he">
     <div dir="rtl">
