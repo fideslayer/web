@@ -11,6 +11,10 @@ const RUN_VERDICT_TRANSLATIONS = {
       "The run finished and is waiting for a review decision.",
     "ui.runVerdict.noRunBody": "No run exists for this link.",
     "ui.runVerdict.notRunYetBody": "The run is ready and has not started.",
+    "ui.runVerdict.gateLoadingBody":
+      "Loading the registry verdict for this commit.",
+    "ui.runVerdict.gateErrorBody":
+      "The registry verdict could not be loaded. Reload the page to try again.",
     "ui.runVerdict.progressLabel": "Run progress",
     "ui.runVerdict.phaseComplete": "Complete",
     "ui.runVerdict.liveLogLabel": "Live log",
