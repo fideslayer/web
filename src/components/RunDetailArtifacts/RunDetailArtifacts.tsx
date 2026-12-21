@@ -104,7 +104,8 @@ function ArtifactCards({ cards }: { cards: ReviewArtifactCard[] }) {
           <div>
             <strong>{card.label}</strong>
             <span>
-              {card.requirement} · {card.status}
+              {card.requirement} ·{" "}
+              <b className="artifact-verdict">{card.status}</b>
             </span>
             {card.reason ? <small>{card.reason}</small> : null}
           </div>
