@@ -1,6 +1,6 @@
 // cspell:disable
 
-import { SYSTEM_ACCESS_TRANSLATIONS_LOCALES } from "./system-access.translation.locales";
+import { SYSTEM_ACCESS_TRANSLATIONS_LOCALES } from "../system-access.translation.locales";
 
 export const SYSTEM_SETTINGS_TRANSLATIONS_LOCALES = {
   hi: {
