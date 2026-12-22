@@ -1,8 +1,8 @@
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, test } from "vitest";
 import { page } from "vitest/browser";
-import { I18nProvider } from "../../i18n";
-import { DynamicDashboardGrid } from "./DynamicDashboardGrid";
+import { I18nProvider } from "../../../i18n";
+import { DynamicDashboardGrid } from "../DynamicDashboardGrid";
 
 const draftLabel = "Draft";
 let container: HTMLDivElement | undefined;

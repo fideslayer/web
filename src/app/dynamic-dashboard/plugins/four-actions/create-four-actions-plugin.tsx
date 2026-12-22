@@ -1,6 +1,6 @@
 import { lazy, Suspense, type ReactNode } from "react";
 import type { GroupedPluginDefinition } from "spatial-plugin-grid";
-import type { FourActionsDashboardBlock } from "../../dashboard-state";
+import type { FourActionsDashboardBlock } from "../../state/dashboard-state";
 import { FourActionsBlock } from "./FourActionsBlock";
 
 const LazyFourActions = lazy(async () => {
