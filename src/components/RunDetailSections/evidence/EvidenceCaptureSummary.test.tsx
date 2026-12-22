@@ -1,10 +1,10 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { I18nProvider } from "../../i18n";
+import { I18nProvider } from "../../../i18n";
 import {
   apiOnlyArtifactSummary,
   partialArtifactSummary,
-} from "../../stories/evidence-fixtures/artifactSummaries";
+} from "../../../stories/evidence-fixtures/artifactSummaries";
 import { EvidenceCaptureSummary } from "./EvidenceCaptureSummary";
 
 function render(

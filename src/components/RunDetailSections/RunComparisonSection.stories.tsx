@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { I18nProvider } from "../../i18n";
 import { evidence } from "../../stories/sampleData";
 import { RunComparisonSection } from "./RunComparisonSection";
-import { RunTimeline } from "./RunTraceSections";
+import { RunTimeline } from "./trace/RunTraceSections";
 
 const meta = {
   title: "Components/RunDetailSections/RunComparisonSection",

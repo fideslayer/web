@@ -1,7 +1,7 @@
-import { ArtifactLink } from "../ArtifactLink/ArtifactLink";
-import type { Evidence } from "../../api";
-import { useTranslation } from "../../i18n";
-import { HelpLabel } from "../HelpTooltip/HelpTooltip";
+import { ArtifactLink } from "../../ArtifactLink/ArtifactLink";
+import type { Evidence } from "../../../api";
+import { useTranslation } from "../../../i18n";
+import { HelpLabel } from "../../HelpTooltip/HelpTooltip";
 
 export function TraceStatusSection({ trace }: { trace: Evidence["trace"] }) {
   const { t } = useTranslation();
