@@ -20,7 +20,7 @@ import {
   setupReadiness,
   setupSteps,
 } from "./setup-steps/runSetupSteps";
-import "./run-setup.css";
+import "./styles/run-setup.css";
 import { useTranslation } from "../../i18n";
 import type { RunSetupPageProps } from "./runSetupTypes";
 
