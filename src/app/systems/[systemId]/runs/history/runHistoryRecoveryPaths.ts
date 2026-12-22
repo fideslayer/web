@@ -1,5 +1,5 @@
 import { newSystemFlowPath } from "../../../../flow-navigation";
-import { workspaceIdForRoute } from "../../../../route-workspace";
+import { workspaceIdForRoute } from "../../../../workspace-routing/route-workspace";
 
 type RunHistoryRecoveryPathInput = {
   selectedWorkspaceId: string | null;
