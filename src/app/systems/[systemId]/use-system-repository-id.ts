@@ -1,5 +1,7 @@
+import { isSpanContextValid, SpanStatusCode, trace } from "@opentelemetry/api";
 import { useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "next/navigation";
+import { bestEffort } from "../../../agent/browser-telemetry";
 import { systemApi, type GithubRepository } from "../../../api-modules/systems";
 import { ApiError } from "../../../apiClient";
 import { readEnforcementOffParams } from "./enforcement-off/enforcement-off-params";
@@ -12,6 +14,25 @@ export function repositoryIdOf(
   const wanted = repository.toLowerCase();
   return repositories.find((item) => item.repository.toLowerCase() === wanted)
     ?.repository_id;
+}
+
+/** Records a failed list as an error span and warns. The warning still runs when telemetry throws. */
+function reportListFailure(error: unknown) {
+  const status = error instanceof ApiError ? error.status : null;
+  let ids: { trace_id?: string; span_id?: string } = {};
+  bestEffort(() => {
+    const span = trace
+      .getTracer("fideslayer-web")
+      .startSpan("system.repositories.list_failed");
+    if (status !== null) span.setAttribute("http.response.status_code", status);
+    span.recordException(error instanceof Error ? error : String(error));
+    span.setStatus({ code: SpanStatusCode.ERROR });
+    const context = span.spanContext();
+    if (isSpanContextValid(context))
+      ids = { trace_id: context.traceId, span_id: context.spanId };
+    span.end();
+  });
+  console.warn("System repository list failed", { status, ...ids });
 }
 
 /**
@@ -29,9 +50,7 @@ export function useRepositoryId(systemId: string) {
       systemApi
         .listGithubRepositories(systemId)
         .catch((error: unknown): GithubRepository[] => {
-          console.warn("System repository list failed", {
-            status: error instanceof ApiError ? error.status : null,
-          });
+          reportListFailure(error);
           if (error instanceof ApiError && error.status === 404) return [];
           throw error;
         }),

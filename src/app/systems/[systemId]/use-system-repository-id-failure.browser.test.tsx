@@ -1,3 +1,5 @@
+import { trace } from "@opentelemetry/api";
+import { WebTracerProvider } from "@opentelemetry/sdk-trace-web";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
@@ -56,6 +58,7 @@ beforeEach(() => {
   vi.stubGlobal("fetch", fetchMock);
 });
 afterEach(() => {
+  trace.disable();
   root.unmount();
   container.remove();
   vi.unstubAllGlobals();
@@ -92,6 +95,26 @@ test("sends the verdict request without repository_id when every list try fails"
   await vi.waitFor(() => expect(state).toBe("verdict"));
   expect(requestedUrls("/github-repositories")).toHaveLength(3);
   expect(requestedUrls("/pr-validations")).toEqual([verdictUrl]);
+  expect(console.warn).toHaveBeenLastCalledWith(
+    "System repository list failed",
+    { status: 500 },
+  );
+});
+
+test("warns with the trace and span ids when a tracer provider is registered", async () => {
+  trace.setGlobalTracerProvider(new WebTracerProvider());
+  search = `repository=acme/web&sha=${sha}`;
+  listReply = async () => json(500, { error: "down" });
+  mount();
+  await vi.waitFor(() => expect(state).toBe("verdict"));
+  expect(console.warn).toHaveBeenLastCalledWith(
+    "System repository list failed",
+    {
+      status: 500,
+      trace_id: expect.stringMatching(/^[0-9a-f]{32}$/),
+      span_id: expect.stringMatching(/^[0-9a-f]{16}$/),
+    },
+  );
 });
 
 test("shows the gate error when every list try fails and the verdict finds no run", async () => {
