@@ -1,7 +1,7 @@
 const globalVisualPaths = new Set([
   "app/layout.next.tsx",
   "src/next/ApplicationLayout.tsx",
-  "src/app-shell.css",
+  "src/app-shell-styles/app-shell.css",
   "src/styles.css",
   "src/theme.css",
   "src/theme-mode/theme.ts",
