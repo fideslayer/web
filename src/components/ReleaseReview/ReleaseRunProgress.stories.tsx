@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { I18nProvider } from "../../i18n";
 import { validations } from "../../stories/sampleData";
 import { ReleaseRunProgress } from "./ReleaseRunProgress";
-import "./release-review.css";
+import "./styles/release-review.css";
 
 const meta = {
   title: "Components/ReleaseRunProgress",
