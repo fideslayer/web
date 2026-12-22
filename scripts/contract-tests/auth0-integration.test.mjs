@@ -133,7 +133,7 @@ test("explicit dev preview mode can render the product without Auth0 config", as
   const authenticatedRoute = await source("src/auth/AuthenticatedRoute.tsx");
   const applicationLayout = await source("src/next/ApplicationLayout.tsx");
   const config = await source("src/auth/authConfig.ts");
-  const environmentTypes = await source("src/vite-env.d.ts");
+  const environmentTypes = await source("src/types/vite-env.d.ts");
 
   assert.match(config, /VITE_DEV_AUTH_BYPASS/);
   assert.match(config, /devAuthBypassEnabled/);

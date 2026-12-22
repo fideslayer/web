@@ -20,7 +20,7 @@ function assertFile(path) {
 test("profile menu in the upper right owns settings navigation", () => {
   const layout = read("app/AppShell.tsx");
   const navbarControls = read("app/navbar-controls/NavbarControls.tsx");
-  const shellStyles = read("app-shell.css");
+  const shellStyles = read("app-shell-styles/app-shell.css");
   const shellLayoutStyles = read("app-shell/app-shell.part-1.css");
   const profileMenuStyles = read("app-shell/app-shell.part-2.css");
   const styles = read("styles.css");
