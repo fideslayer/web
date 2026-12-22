@@ -152,7 +152,9 @@ test("environment management page explains impact and keeps save actions clear",
 });
 test("environment prompts do not carry access policies", () => {
   const apiTypes = read("apiTypes.ts");
-  const preferences = read("components/RunSetupPage/environmentPreferences.ts");
+  const preferences = read(
+    "components/RunSetupPage/environment-preferences/environmentPreferences.ts",
+  );
   const runEnvironment = read("components/RunSetupPage/runEnvironment.ts");
   const receipt = read("components/RunSetupPage/receipt/RunReceiptDetails.tsx");
   const surface = `${apiTypes}
@@ -164,11 +166,11 @@ ${receipt}`;
 });
 test("environment run setup link uses defined theme tokens", () => {
   const settingsStyles = [
-    "components/SettingsPage/settings-page.css",
-    "components/SettingsPage/settings-page.part-1.css",
-    "components/SettingsPage/settings-page.part-2.css",
-    "components/SettingsPage/settings-page.part-3.css",
-    "components/SettingsPage/settings-page.part-4.css",
+    "components/SettingsPage/settings-page-styles/settings-page.css",
+    "components/SettingsPage/settings-page-styles/settings-page.part-1.css",
+    "components/SettingsPage/settings-page-styles/settings-page.part-2.css",
+    "components/SettingsPage/settings-page-styles/settings-page.part-3.css",
+    "components/SettingsPage/settings-page-styles/settings-page.part-4.css",
   ]
     .map(read)
     .join("\n");

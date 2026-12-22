@@ -1,5 +1,5 @@
 // fideslayer/assets is the single source of truth for brand media.
-// The header mark comes from app-shell.css; these are the favicons.
+// The header mark comes from app-shell-styles/app-shell.css; these are the favicons.
 const faviconUrl = new URL(
   "../../../assets/icons/fideslayer-favicon.svg",
   import.meta.url,

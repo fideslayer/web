@@ -48,7 +48,7 @@ test("systems are managed as first-class cards with child environments", () => {
 
 test("System-scoped breadcrumb factory builds the workspace and System hierarchy", () => {
   const breadcrumbSpec = read("../scripts/breadcrumbs.spec.ts");
-  const breadcrumbs = read("app/breadcrumbs.ts");
+  const breadcrumbs = read("app/navbar-controls/breadcrumbs.ts");
   assertFile("../scripts/breadcrumbs.spec.ts");
   assert.match(
     breadcrumbs,
@@ -135,7 +135,7 @@ test("all manual System creation starts on the dedicated Systems new page", () =
   assertFile("app/[workspaceName]/systems/new/page.tsx");
   const paths = read("app/paths.ts");
   const layout = read("app/AppShell.tsx");
-  const onboarding = read("app/onboarding-page.tsx");
+  const onboarding = read("app/onboarding/onboarding-page.tsx");
   const dashboard = read(
     "components/SystemOverviewDashboard/SystemOverviewDashboard.tsx",
   );
@@ -241,7 +241,7 @@ test("all manual System creation starts on the dedicated Systems new page", () =
 test("system access management edits persisted members through the API", () => {
   assertFile("components/SettingsPage/system-members/SystemMembersManager.tsx");
   const api = read("api-modules/systems.ts");
-  const apiClient = read("apiClient.ts");
+  const apiClient = read("api-client/apiClient.ts");
   const systemCard = read(
     "components/SettingsPage/environment-list/SystemCard.tsx",
   );

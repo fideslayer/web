@@ -2,7 +2,7 @@ import { useState } from "react";
 import type {
   SystemMember,
   SystemMemberRole,
-} from "../../../systemAccessTypes";
+} from "../../../system-access/systemAccessTypes";
 import {
   useRemoveSystemMemberMutation,
   useSystemMembersQuery,

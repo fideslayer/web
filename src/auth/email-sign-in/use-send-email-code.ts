@@ -5,7 +5,7 @@ import {
   auth0Config,
   auth0RedirectUri,
   isDefaultAuth0Domain,
-} from "../authConfig";
+} from "../config/authConfig";
 import { captureSignInEvent } from "../sign-in-state/sign-in-events";
 
 type LoginWithRedirect = (options?: RedirectLoginOptions) => Promise<void>;

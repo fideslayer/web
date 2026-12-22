@@ -1,5 +1,5 @@
 import { Button, Group, Select, TextInput } from "@mantine/core";
-import type { SystemMemberRole } from "../../../../systemAccessTypes";
+import type { SystemMemberRole } from "../../../../system-access/systemAccessTypes";
 import { useTranslation } from "../../../../i18n";
 
 type SystemAccessMemberFormProperties = {

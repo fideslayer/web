@@ -22,3 +22,26 @@ export const TopDownSource: Story = {
       "flowchart TD\n  checkout[Open checkout] --> payment[Submit payment] --> confirmation[Order confirmed]",
   },
 };
+
+export const Light: Story = {
+  args: {
+    source:
+      "flowchart LR\n  start[Start] --> review[Review] --> complete[Complete]",
+  },
+  parameters: { colorScheme: "light" },
+};
+
+export const Hebrew: Story = {
+  args: {
+    source:
+      "flowchart LR\n  start[Start] --> review[Review] --> complete[Complete]",
+  },
+  parameters: { colorScheme: "light" },
+  decorators: [
+    (Story) => (
+      <div dir="rtl">
+        <Story />
+      </div>
+    ),
+  ],
+};

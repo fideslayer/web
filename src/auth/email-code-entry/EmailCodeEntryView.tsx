@@ -8,7 +8,7 @@ import {
   EmailCodeStatusLine,
   type EmailCodeStatus,
 } from "./EmailCodeStatusLine";
-import { SwissAuthLayout } from "../SwissAuthLayout";
+import { SwissAuthLayout } from "../swiss-layout/SwissAuthLayout";
 import "../email-code/email-code-actions.css";
 
 // Presentational only: the container owns state, timers and the Auth0 calls.

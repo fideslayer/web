@@ -7,7 +7,7 @@ import {
   titlePlaceholder,
   type ReportTemplateBlock,
 } from "./reportTemplate";
-import { isOneOf } from "../../type-guards";
+import { isOneOf } from "../../guards/type-guards";
 import { useTranslation } from "../../i18n";
 import { MarkdownEditor } from "../MarkdownEditor/MarkdownEditor";
 

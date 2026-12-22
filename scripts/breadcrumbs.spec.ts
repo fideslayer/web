@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "vitest";
-import { createNavbarBreadcrumbs } from "../src/app/breadcrumbs";
+import { createNavbarBreadcrumbs } from "../src/app/navbar-controls/breadcrumbs";
 
 const paths = {
   home: "/",

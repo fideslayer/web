@@ -2,15 +2,15 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Alert, Button, Group, Loader, Stack, Text } from "@mantine/core";
 // .use-in-run-link is defined here; the checklist below is the only
-// consumer on this page tree that isn't already under settings-page.css.
-import "../../../components/SettingsPage/settings-page.part-3.css";
+// consumer on this page tree that isn't already under settings-page-styles/settings-page.css.
+import "../../../components/SettingsPage/settings-page-styles/settings-page.part-3.css";
 import { useMissText } from "../../../components/MissReportForm/miss-form.translation";
 import { useTranslation } from "../../../i18n";
 import { useSystemQuery } from "../../queries/workspaceData";
 import { SystemAccessReadinessCard } from "./readiness-cards/SystemAccessReadinessCard";
 import { SystemEnvironmentReadinessCard } from "./readiness-cards/SystemEnvironmentReadinessCard";
 import { SystemFlowReadinessCard } from "./readiness-cards/SystemFlowReadinessCard";
-import { SystemNextStepCard } from "./SystemNextStepCard";
+import { SystemNextStepCard } from "./next-step/SystemNextStepCard";
 import { SystemRunHistoryCard } from "./SystemRunHistoryCard";
 import { SystemReportReadinessCard } from "./readiness-cards/SystemReportReadinessCard";
 import { SystemRunReadinessCard } from "./readiness-cards/SystemRunReadinessCard";

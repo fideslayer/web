@@ -23,7 +23,7 @@ test("a System page links to its scoped Reports page", () => {
   const newFlowPagePath =
     "app/workspaces/[workspaceId]/systems/[systemId]/flow/new/page.tsx";
   const flowFormPath = "components/FlowForm/FlowForm.tsx";
-  const flowNavigationPath = "app/flow-navigation.ts";
+  const flowNavigationPath = "app/navigation-paths/flow-navigation.ts";
 
   assert.match(
     paths,
@@ -115,7 +115,7 @@ test("a System page links to its scoped Reports page", () => {
     "Flow creation should pass the validated Report to the form",
   );
   assert.match(
-    source("components/FlowForm/use-flow-report-selection.ts"),
+    source("components/FlowForm/hooks/use-flow-report-selection.ts"),
     /reports\?\.some\(\(report\) => report\.id === selectedReportId\)/,
     "the form should only preselect a Report that belongs to the chosen System",
   );

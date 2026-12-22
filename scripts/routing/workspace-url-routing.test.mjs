@@ -9,7 +9,7 @@ const assertTopFile = (path) =>
   assert.doesNotThrow(() => statSync(join(root, path)), `${path} should exist`);
 
 test("workspace names have stable kebab-case URL segments", () => {
-  const workspaceUrl = read("auth/workspace-url.ts");
+  const workspaceUrl = read("auth/workspace/workspace-url.ts");
 
   assert.match(
     workspaceUrl,
@@ -30,12 +30,14 @@ test("workspace names have stable kebab-case URL segments", () => {
 
 test("the app route and shell synchronize the selected workspace with the URL", () => {
   const layout = [
-    read("app/AuthenticatedLayout.tsx"),
+    read("app/authenticated-shell/AuthenticatedLayout.tsx"),
     read("app/AppShell.tsx"),
   ].join("\n");
-  const workspaceUrlSynchronizer = read("app/WorkspaceUrlSynchronizer.tsx");
+  const workspaceUrlSynchronizer = read(
+    "app/authenticated-shell/WorkspaceUrlSynchronizer.tsx",
+  );
   const navbarControls = read("app/navbar-controls/NavbarControls.tsx");
-  const onboardingPage = read("app/onboarding-page.tsx");
+  const onboardingPage = read("app/onboarding/onboarding-page.tsx");
   const systemOverviewDashboard = read(
     "components/SystemOverviewDashboard/SystemOverviewDashboard.tsx",
   );

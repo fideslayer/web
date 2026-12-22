@@ -11,7 +11,7 @@ function read(path) {
 test("System navigation renders as a tab bar below the top navbar", () => {
   const tabStyles = read("app-chrome/app-shell-navigation-tabs.css");
   const layout = [
-    read("app/AuthenticatedLayout.tsx"),
+    read("app/authenticated-shell/AuthenticatedLayout.tsx"),
     read("app/AppShell.tsx"),
   ].join("\n");
   const navigation = read("app/system-navigation/SystemNavigation.tsx");
@@ -50,7 +50,7 @@ test("System navigation renders as a tab bar below the top navbar", () => {
 test("active System navigation includes scoped Configuration", () => {
   const paths = read("app/system-navigation/system-navigation-paths.ts");
   const layout = [
-    read("app/AuthenticatedLayout.tsx"),
+    read("app/authenticated-shell/AuthenticatedLayout.tsx"),
     read("app/AppShell.tsx"),
   ].join("\n");
 

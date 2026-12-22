@@ -4,9 +4,9 @@ import { fillEmail } from "../../auth/email-sign-in/email-sign-in-copy";
 import type { SignInState } from "../../auth/sign-in-state/last-sign-in";
 import { SIGN_IN_STATE_COPY } from "../../auth/sign-in-state/sign-in-state-copy";
 import { useTranslation } from "../../i18n";
-import "./universal-email-sign-in.css";
-import "./universal-email-status.css";
-import "./universal-email-last-used.css";
+import "./styles/universal-email-sign-in.css";
+import "./styles/universal-email-status.css";
+import "./styles/universal-email-last-used.css";
 import { ArrowIcon, SpinnerIcon, XIcon } from "./email-sign-in-icons";
 
 export type EmailEntryPhase = "idle" | "sending" | "error";

@@ -12,7 +12,7 @@ async function source(path) {
 }
 
 test("Auth0 config is driven by Vite env and includes audience", async () => {
-  const config = await source("src/auth/authConfig.ts");
+  const config = await source("src/auth/config/authConfig.ts");
 
   assert.match(config, /VITE_AUTH0_DOMAIN/);
   assert.match(config, /VITE_AUTH0_CLIENT_ID/);
@@ -26,7 +26,7 @@ test("Auth0 config is driven by Vite env and includes audience", async () => {
 });
 
 test("API client sends scoped registry tokens, never the Auth0 token", async () => {
-  const api = await source("src/apiClient.ts");
+  const api = await source("src/api-client/apiClient.ts");
 
   assert.match(api, /setAccessTokenProvider/);
   assert.match(api, /getRegistryAccess\(\)/);
@@ -49,12 +49,16 @@ test("system member management uses the global Auth0 session", async () => {
 });
 
 test("app shell uses in-app passwordless email login", async () => {
-  const app = await source("src/auth/AuthenticatedRoot.tsx");
-  const authenticatedApp = await source("src/auth/AuthenticatedRoute.tsx");
+  const app = await source("src/auth/route-guards/AuthenticatedRoot.tsx");
+  const authenticatedApp = await source(
+    "src/auth/route-guards/AuthenticatedRoute.tsx",
+  );
   const authRedirect = await source("src/auth/auth-redirect.ts");
-  const authScreen = await source("src/auth/AuthScreen.tsx");
+  const authScreen = await source("src/auth/screens/AuthScreen.tsx");
   // The lazy sign-in view opens the in-app code entry; email-code.ts makes the Auth0 calls.
-  const universalSignIn = await source("src/auth/UniversalEmailSignInView.tsx");
+  const universalSignIn = await source(
+    "src/auth/universal-email-sign-in/UniversalEmailSignInView.tsx",
+  );
   const emailCode = await source("src/auth/email-code.ts");
   const codeEntry = await source(
     "src/auth/email-sign-in/EmailCodeEntryOnDemand.ts",
@@ -83,12 +87,14 @@ test("app shell uses in-app passwordless email login", async () => {
 test("Auth0 owns the persisted browser session and token refresh", async () => {
   // Auth0Provider props live in auth0-session.tsx, which AuthenticatedRoot mounts.
   const app = [
-    await source("src/auth/AuthenticatedRoot.tsx"),
+    await source("src/auth/route-guards/AuthenticatedRoot.tsx"),
     await source("src/auth/session/auth0-session.tsx"),
   ].join("\n");
-  const authenticatedRoute = await source("src/auth/AuthenticatedRoute.tsx");
+  const authenticatedRoute = await source(
+    "src/auth/route-guards/AuthenticatedRoute.tsx",
+  );
   const authenticatedSessionProviders = await source(
-    "src/auth/AuthenticatedSessionProviders.tsx",
+    "src/auth/route-guards/AuthenticatedSessionProviders.tsx",
   );
   const authenticatedApp = `${authenticatedRoute}\n${authenticatedSessionProviders}`;
   const applicationLayout = await source("src/next/ApplicationLayout.tsx");
@@ -130,10 +136,12 @@ test("Auth0 owns the persisted browser session and token refresh", async () => {
 });
 
 test("explicit dev preview mode can render the product without Auth0 config", async () => {
-  const authenticatedRoute = await source("src/auth/AuthenticatedRoute.tsx");
+  const authenticatedRoute = await source(
+    "src/auth/route-guards/AuthenticatedRoute.tsx",
+  );
   const applicationLayout = await source("src/next/ApplicationLayout.tsx");
-  const config = await source("src/auth/authConfig.ts");
-  const environmentTypes = await source("src/vite-env.d.ts");
+  const config = await source("src/auth/config/authConfig.ts");
+  const environmentTypes = await source("src/types/vite-env.d.ts");
 
   assert.match(config, /VITE_DEV_AUTH_BYPASS/);
   assert.match(config, /devAuthBypassEnabled/);
@@ -143,14 +151,16 @@ test("explicit dev preview mode can render the product without Auth0 config", as
 });
 
 test("the assistant token requests both read and write scopes", async () => {
-  const authenticatedRoute = await source("src/auth/AuthenticatedRoute.tsx");
+  const authenticatedRoute = await source(
+    "src/auth/route-guards/AuthenticatedRoute.tsx",
+  );
   const assistantAccessToken = await source(
     "src/auth/assistant-auth/use-assistant-access-token.ts",
   );
   const assistantAuthorization = await source(
     "src/auth/assistant-auth/use-assistant-authorization.ts",
   );
-  const config = await source("src/auth/authConfig.ts");
+  const config = await source("src/auth/config/authConfig.ts");
 
   assert.match(
     config,

@@ -12,11 +12,11 @@ import {
   selectSystem,
   systemSelectionCleared,
 } from "../features/system-navigation/system-navigation-slice";
-import { useThemeMode } from "../theme";
+import { useThemeMode } from "../theme-mode/theme";
 import { useAppDispatch } from "./hooks";
 import { useCreateSystemMutation } from "./queries/workspaceData";
 import type { AppState } from "./state-types/stateTypes";
-import { useWorkspaceTransfer } from "./workspaceTransfer";
+import { useWorkspaceTransfer } from "./workspace-transfer/workspaceTransfer";
 
 const AppStateContext = createContext<AppState | null>(null);
 

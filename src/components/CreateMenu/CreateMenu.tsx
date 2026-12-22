@@ -6,7 +6,7 @@ import { useTranslation } from "../../i18n";
 import type {
   RegistryWorkspaceImportPlan,
   WorkspaceImportPlan,
-} from "../../workspaceImportPlan";
+} from "../../workspace-import/workspaceImportPlan";
 import { PlanImportViewOnDemand as PlanImportView } from "../PlanImportView/PlanImportViewOnDemand";
 import { menuPanelClassNames } from "../MenuPanel/menuPanelClassNames";
 import { exportWorkspaceFile } from "./workspaceTransferActions";

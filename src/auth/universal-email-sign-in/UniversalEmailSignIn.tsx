@@ -4,8 +4,8 @@ import { Masthead } from "../../components/Masthead";
 import { SectionHeader } from "../../components/SectionHeader";
 import type { EmailEntryPhase } from "../../components/UniversalEmailSignInPage/EmailEntryContent";
 import { useTranslation } from "../../i18n";
-import { authProviderKind } from "../authConfig";
-import { SwissAuthLayout } from "../SwissAuthLayout";
+import { authProviderKind } from "../config/authConfig";
+import { SwissAuthLayout } from "../swiss-layout/SwissAuthLayout";
 import {
   chooseSignInState,
   readLastSignIn,
@@ -17,7 +17,7 @@ import { OidcSignInPrompt } from "./OidcSignInPrompt";
 type LoginWithRedirect = (options?: AuthLoginOptions) => Promise<void>;
 
 const UniversalEmailSignInView = lazy(
-  () => import("../UniversalEmailSignInView"),
+  () => import("./UniversalEmailSignInView"),
 );
 
 export function UniversalEmailSignIn({
