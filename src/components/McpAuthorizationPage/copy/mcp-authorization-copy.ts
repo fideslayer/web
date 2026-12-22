@@ -1,4 +1,4 @@
-import type { Locale } from "../../i18n/translation";
+import type { Locale } from "../../../i18n/translation";
 import type { McpAuthorizationCopy } from "./mcp-authorization-copy.en";
 import { en } from "./mcp-authorization-copy.en";
 import { es } from "./mcp-authorization-copy.es";
