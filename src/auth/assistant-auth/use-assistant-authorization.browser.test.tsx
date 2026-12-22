@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { userFacingAgentEnabled } from "../../agent/agentRuntime";
 import { useAssistantAuthorization } from "./use-assistant-authorization";
 
-vi.mock("../authConfig", () => ({
+vi.mock("../config/authConfig", () => ({
   auth0Config: { agentMcpAudience: "https://mcp.example.test" },
   auth0RedirectUri: "https://app.example.test/auth/callback",
   auth0AuthorizationScope: "openid profile email offline_access",

@@ -3,7 +3,7 @@ import { useTranslation } from "../../../../i18n";
 import type {
   SystemRunsResource,
   SystemRunsResourceState as ResourceState,
-} from "./system-runs-resource-state";
+} from "./resource-state/system-runs-resource-state";
 
 type SystemRunsResourceStateProperties = {
   isRetrying: boolean;

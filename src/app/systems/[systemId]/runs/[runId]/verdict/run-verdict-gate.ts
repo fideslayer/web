@@ -2,7 +2,7 @@ import { withRepositoryId } from "../../../../../../api-modules/systems";
 import { useRepositoryId } from "../../../use-system-repository-id";
 import { useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "next/navigation";
-import { ApiError, requestApi } from "../../../../../../apiClient";
+import { ApiError, requestApi } from "../../../../../../api-client/apiClient";
 
 /** The registry gate verdict for one commit, read from GET /api/v1/systems/{id}/pr-validations?sha=. */
 export type GateVerdict = {

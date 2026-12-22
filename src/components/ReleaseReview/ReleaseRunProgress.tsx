@@ -1,7 +1,7 @@
 import type { Validation, Run } from "../../api";
 import { AlertCircle, CheckCircle2, LoaderCircle } from "lucide-react";
 import { useTranslation } from "../../i18n";
-import "./release-run-progress.css";
+import "./styles/release-run-progress.css";
 
 interface Props {
   validation: Validation | null;

@@ -10,7 +10,7 @@ import { useWorkspaceContext } from "../../../../../../../auth/workspace-context
 import { FlowForm } from "../../../../../../../components/FlowForm/FlowForm";
 import { useSystemsQuery } from "../../../../../../queries/systems";
 import { useTranslation } from "../../../../../../../i18n";
-import { selectedReportIdFromSearch } from "./flowCreationSearch";
+import { selectedReportIdFromSearch } from "./search/flowCreationSearch";
 import { flowCreationReturnPath } from "./flowCreationNavigation";
 import { FlowCreationSystemResourceState } from "./FlowCreationSystemResourceState";
 import { flowCreationSystemResourceState } from "./flow-creation-system-resource-state";

@@ -3,7 +3,7 @@ import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { WorkspaceReportForm } from "../../../components/WorkspaceReportForm/WorkspaceReportForm";
 import { useTranslation } from "../../../i18n";
 import { APP_PATHS } from "../../paths";
-import { systemReportReturnPath } from "../../system-report-navigation";
+import { systemReportReturnPath } from "../../navigation-paths/system-report-navigation";
 import {
   useCreateReportVersionMutation,
   useReportVersionsQuery,
@@ -11,10 +11,10 @@ import {
   useWorkspaceReportQuery,
 } from "../../queries/workspaceReports";
 import { useWorkspaceReportScope } from "../workspace-report-scope";
-import { ReportEditorResourceState } from "./ReportEditorResourceState";
+import { ReportEditorResourceState } from "./resource-state/ReportEditorResourceState";
 import { ReportVersionActions } from "./ReportVersionActions";
 import { ReportVersionHistory } from "./ReportVersionHistory";
-import { reportEditorResourceState } from "./report-editor-resource-state";
+import { reportEditorResourceState } from "./resource-state/report-editor-resource-state";
 
 export function EditReportPage() {
   const { reportId = "" } = useParams<Record<string, string>>() ?? {};

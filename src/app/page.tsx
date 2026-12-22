@@ -24,7 +24,7 @@ import {
   systemSelectionCleared,
 } from "../features/system-navigation/system-navigation-slice";
 import { useTranslation } from "../i18n";
-import "./onboarding.css";
+import "./onboarding/onboarding.css";
 
 export function HomePage() {
   const { t } = useTranslation();

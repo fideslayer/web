@@ -8,9 +8,12 @@ import {
   useState,
 } from "react";
 import type { ReactNode } from "react";
-import { LOCAL_STORAGE_KEYS } from "../localStorageKeys";
+import { LOCAL_STORAGE_KEYS } from "../local-storage/localStorageKeys";
 import { TRANSLATIONS, type Locale, type TranslationKey } from "./translation";
-import { LOADED_TRANSLATIONS, registerTranslations } from "./registry";
+import {
+  LOADED_TRANSLATIONS,
+  registerTranslations,
+} from "./registration/registry";
 
 export type { Locale, TranslationKey } from "./translation";
 

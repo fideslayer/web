@@ -2,7 +2,7 @@ import { Select } from "@mantine/core";
 import type {
   SystemMember,
   SystemMemberRole,
-} from "../../../systemAccessTypes";
+} from "../../../system-access/systemAccessTypes";
 import { useTranslation } from "../../../i18n";
 import { HelpLabel } from "../../HelpTooltip/HelpTooltip";
 

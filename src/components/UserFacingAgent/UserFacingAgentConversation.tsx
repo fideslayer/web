@@ -5,9 +5,9 @@ import {
   useAgent,
 } from "@copilotkit/react-core/v2";
 import { useEffect, useMemo, type ComponentProps } from "react";
-import { ApprovalChatView as AgentChatView } from "../../agent/ApprovalChatView";
-import { useNewAgentThread } from "./use-new-agent-thread";
-import { useOnboardingWelcomeMessage } from "./use-onboarding-welcome-message";
+import { ApprovalChatView as AgentChatView } from "../../agent/chat-views/ApprovalChatView";
+import { useNewAgentThread } from "./hooks/use-new-agent-thread";
+import { useOnboardingWelcomeMessage } from "./hooks/use-onboarding-welcome-message";
 import { AgentProductActionResults } from "./product-action-results/AgentProductActionResults";
 import { UserFacingAgentShell } from "./UserFacingAgentShell";
 

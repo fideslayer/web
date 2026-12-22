@@ -6,7 +6,7 @@ const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 
 test("System Settings deletes only after an exact name confirmation", () => {
   const card = read(
-    "../../src/app/systems/[systemId]/settings/SystemDeleteSettingsCard.tsx",
+    "../../src/app/systems/[systemId]/settings/cards/SystemDeleteSettingsCard.tsx",
   );
   const queries = read("../../src/app/queries/workspaceData.ts");
 
@@ -32,7 +32,7 @@ test("System Settings deletes only after an exact name confirmation", () => {
 
 test("Cancel discards a previously typed System-name confirmation", () => {
   const card = read(
-    "../../src/app/systems/[systemId]/settings/SystemDeleteSettingsCard.tsx",
+    "../../src/app/systems/[systemId]/settings/cards/SystemDeleteSettingsCard.tsx",
   );
 
   assert.match(
@@ -52,7 +52,7 @@ test("workspace System Settings uses the active scoped route and returns home af
     "../../src/next/system-routes/SystemSettingsRoute.tsx",
   );
   const card = read(
-    "../../src/app/systems/[systemId]/settings/SystemDeleteSettingsCard.tsx",
+    "../../src/app/systems/[systemId]/settings/cards/SystemDeleteSettingsCard.tsx",
   );
 
   assert.match(

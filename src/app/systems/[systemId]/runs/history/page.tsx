@@ -9,22 +9,22 @@ import {
 import { useMemo } from "react";
 import { useTranslation } from "../../../../../i18n";
 import { useFlowsQuery, useRunsQuery } from "../../../../queries/flowsAndRuns";
-import { filterSystemRuns, systemRunHistoryData } from "./runHistory";
+import { filterSystemRuns, systemRunHistoryData } from "./core/runHistory";
 import {
   parseSystemRunHistoryFilters,
   serializeSystemRunHistoryFilters,
-} from "./historyFilterState";
+} from "./filters/historyFilterState";
 import { systemRunsPath } from "../runNavigation";
-import { runHistoryPaginationState } from "./runHistoryPaginationState";
+import { runHistoryPaginationState } from "./pagination/runHistoryPaginationState";
 import { systemFlowsForRunHistory } from "./systemFlowsForRunHistory";
-import { useRunHistoryReturnTo } from "./use-run-history-return-to";
-import { useNewSystemFlowPathForRunHistory } from "./use-new-system-flow-path-for-run-history";
+import { useRunHistoryReturnTo } from "./hooks/use-run-history-return-to";
+import { useNewSystemFlowPathForRunHistory } from "./hooks/use-new-system-flow-path-for-run-history";
 import { SystemRunHistoryContent } from "./SystemRunHistoryContent";
-import { SystemRunHistoryResourceState } from "./SystemRunHistoryResourceState";
+import { SystemRunHistoryResourceState } from "./resource-state/SystemRunHistoryResourceState";
 import {
   systemRunHistoryResourceState,
   unavailableSystemRunHistoryResources,
-} from "./system-run-history-resource-state";
+} from "./resource-state/system-run-history-resource-state";
 
 export function SystemRunHistoryPage() {
   const {

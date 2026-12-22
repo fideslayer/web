@@ -2,12 +2,12 @@ import { lazy, Suspense, useMemo } from "react";
 import { useQueries } from "@tanstack/react-query";
 import { workspaceApi } from "../api-modules/apiWorkspace";
 import { useWorkspacesQuery } from "../app/queries/workspaces/useWorkspacesQuery";
-import { AuthLoadingScreen } from "../auth/AuthRouteScreens";
-import { useAuthSession } from "../auth/auth-session-context";
+import { AuthLoadingScreen } from "../auth/route-guards/AuthRouteScreens";
+import { useAuthSession } from "../auth/session/auth-session-context";
 import {
   readAuthorizationRequest,
   readRequestExpired,
-} from "../auth/mcp-authorization-request";
+} from "../auth/mcp-authorization/mcp-authorization-request";
 import type {
   WorkspaceScope,
   WorkspaceStatus,

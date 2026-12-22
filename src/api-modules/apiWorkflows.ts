@@ -1,4 +1,4 @@
-import { requestApi } from "../apiClient";
+import { requestApi } from "../api-client/apiClient";
 import type { components as registryComponents } from "../generated/registry";
 import type {
   CreateReportRequest,

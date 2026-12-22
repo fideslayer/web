@@ -1,9 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { runApi } from "../../api-modules/apiRuns";
 import type { Flow, SystemReport } from "../../api";
-import { PreRunPreview } from "./PreRunPreview";
-import { SetupStepper, WizardControls } from "./RunSetupControls";
-import { RunSetupStep } from "./RunSetupStep";
+import { PreRunPreview } from "./receipt/PreRunPreview";
+import {
+  SetupStepper,
+  WizardControls,
+} from "./wizard-controls/RunSetupControls";
+import { RunSetupStep } from "./setup-steps/RunSetupStep";
 import { selectedEnvironmentReference } from "./runEnvironment";
 import {
   createInitialRunSetup,
@@ -15,10 +18,14 @@ import {
   useEnvironmentPromptsQuery,
   useSystemsQuery,
 } from "../../app/queries/systems";
-import { clampStep, setupReadiness, setupSteps } from "./runSetupSteps";
-import "./run-setup.css";
+import {
+  clampStep,
+  setupReadiness,
+  setupSteps,
+} from "./setup-steps/runSetupSteps";
+import "./styles/run-setup.css";
 import { useTranslation } from "../../i18n";
-import type { RunSetupPageProps } from "./runSetupTypes";
+import type { RunSetupPageProps } from "./types/runSetupTypes";
 
 export function RunSetupPage({
   activeStepIndex = 0,

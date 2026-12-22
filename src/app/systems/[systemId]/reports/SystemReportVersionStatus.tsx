@@ -4,7 +4,7 @@ import { useReportVersionsQuery } from "../../../queries/workspaceReports";
 import { useTranslation } from "../../../../i18n";
 import { formatReportVersionTimestamp } from "../../../reports/[reportId]/report-version-history";
 
-import { latestReportVersion } from "./reportVersionStatus";
+import { latestReportVersion } from "./version-status/reportVersionStatus";
 
 type SystemReportVersionStatusProps = {
   reportId: string;

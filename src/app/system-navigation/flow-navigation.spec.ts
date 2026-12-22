@@ -6,7 +6,7 @@ import {
   systemFlowPath,
   systemFlowReturnPath,
   workspaceSystemFlowPath,
-} from "../flow-navigation";
+} from "../navigation-paths/flow-navigation";
 
 describe("System Flow navigation", () => {
   it("opens a Workspace-scoped Flow with an encoded catalog return location", () => {
