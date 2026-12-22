@@ -9,11 +9,11 @@ import { workspaceIdForRoute } from "../../../workspace-routing/route-workspace"
 import { useSystemQuery } from "../../../queries/workspaceData";
 
 import { SystemAccessSettingsCard } from "./SystemAccessSettingsCard";
-import { SystemDeleteSettingsCard } from "./SystemDeleteSettingsCard";
-import { SystemEnforcementSettingsCard } from "./SystemEnforcementSettingsCard";
-import { SystemIdentitySettingsCard } from "./SystemIdentitySettingsCard";
-import { SystemSettingsResourceState } from "./SystemSettingsResourceState";
-import { systemSettingsResourceState } from "./system-settings-resource-state";
+import { SystemDeleteSettingsCard } from "./cards/SystemDeleteSettingsCard";
+import { SystemEnforcementSettingsCard } from "./enforcement/SystemEnforcementSettingsCard";
+import { SystemIdentitySettingsCard } from "./cards/SystemIdentitySettingsCard";
+import { SystemSettingsResourceState } from "./resource-state/SystemSettingsResourceState";
+import { systemSettingsResourceState } from "./resource-state/system-settings-resource-state";
 
 export function SystemSettingsPage() {
   const { t } = useTranslation();

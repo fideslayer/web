@@ -1,4 +1,4 @@
-import { MobileAgentLayout } from "../../components/UserFacingAgent/MobileAgentLauncher";
+import { MobileAgentLayout } from "../../components/UserFacingAgent/mobile-launcher/MobileAgentLauncher";
 import { lazy, Suspense, useSyncExternalStore, type ReactNode } from "react";
 import { AgentSidebarLayout } from "./agent-sidebar-layout";
 import { useAppSelector } from "../../app/hooks";
