@@ -74,6 +74,7 @@ button.danger {
 }
 .link-button {
   background: none;
+  outline: none;
   color: var(--fl-color-ink);
   display: inline;
   font-size: inherit;

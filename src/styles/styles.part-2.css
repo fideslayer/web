@@ -35,7 +35,8 @@ button {
   outline-offset: calc(var(--fl-stroke-width-default) * -1);
 }
 button:focus-visible {
-  outline-color: var(--fl-color-ink);
+  outline: var(--fl-stroke-width-focus) solid var(--fl-color-focus-ring);
+  outline-offset: var(--fl-layout-space-0-5);
 }
 button:disabled {
   opacity: 0.5;
