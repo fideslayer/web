@@ -1,7 +1,7 @@
 import type { Flow, Run, Validation } from "../../api";
 import { useTranslation } from "../../i18n";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
-import { ReleaseCoverageList } from "./ReleaseCoverageList";
+import { ReleaseCoverageList } from "./coverage/ReleaseCoverageList";
 import { ReleaseRunProgress } from "./ReleaseRunProgress";
 import { ReleaseSynthesisCard } from "./ReleaseSynthesisCard";
 import {
