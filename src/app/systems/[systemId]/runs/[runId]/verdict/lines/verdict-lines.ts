@@ -1,6 +1,6 @@
-import type { TranslationKey } from "../../../../../../i18n";
-import type { RunVerdictTranslationKey } from "./run-verdict.translation";
-import type { RunVerdictState } from "./run-verdict-state";
+import type { TranslationKey } from "../../../../../../../i18n";
+import type { RunVerdictTranslationKey } from "../translations/run-verdict.translation";
+import type { RunVerdictState } from "../run-verdict-state";
 
 const VERDICT_BODY: Partial<Record<RunVerdictState, RunVerdictTranslationKey>> =
   {
