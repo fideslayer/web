@@ -1,8 +1,8 @@
 import { Button, Group, Loader, Stack, Text } from "@mantine/core";
 import Link from "next/link";
-import { useTranslation } from "../../../i18n";
-import { useFlowsQuery } from "../../queries/flowsAndRuns";
-import { latestSystemFlow } from "./latest/systemLatestFlow";
+import { useTranslation } from "../../../../i18n";
+import { useFlowsQuery } from "../../../queries/flowsAndRuns";
+import { latestSystemFlow } from "../latest/systemLatestFlow";
 
 type SystemFlowReadinessCardProperties = {
   flowPath: (flowId: string) => string;

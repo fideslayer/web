@@ -7,13 +7,13 @@ import "../../../components/SettingsPage/settings-page.part-3.css";
 import { useMissText } from "../../../components/MissReportForm/miss-form.translation";
 import { useTranslation } from "../../../i18n";
 import { useSystemQuery } from "../../queries/workspaceData";
-import { SystemAccessReadinessCard } from "./SystemAccessReadinessCard";
-import { SystemEnvironmentReadinessCard } from "./SystemEnvironmentReadinessCard";
-import { SystemFlowReadinessCard } from "./SystemFlowReadinessCard";
+import { SystemAccessReadinessCard } from "./readiness-cards/SystemAccessReadinessCard";
+import { SystemEnvironmentReadinessCard } from "./readiness-cards/SystemEnvironmentReadinessCard";
+import { SystemFlowReadinessCard } from "./readiness-cards/SystemFlowReadinessCard";
 import { SystemNextStepCard } from "./SystemNextStepCard";
 import { SystemRunHistoryCard } from "./SystemRunHistoryCard";
-import { SystemReportReadinessCard } from "./SystemReportReadinessCard";
-import { SystemRunReadinessCard } from "./SystemRunReadinessCard";
+import { SystemReportReadinessCard } from "./readiness-cards/SystemReportReadinessCard";
+import { SystemRunReadinessCard } from "./readiness-cards/SystemRunReadinessCard";
 import { systemDashboardPaths } from "./system-dashboard-paths";
 
 export function SystemPage() {

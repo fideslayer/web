@@ -1,5 +1,5 @@
-import { useTranslation } from "../i18n";
-import type { Locale } from "../i18n/translation";
+import { useTranslation } from "../../i18n";
+import type { Locale } from "../../i18n/translation";
 
 export type EmailCodeCopy = typeof EN;
 
@@ -77,8 +77,7 @@ const HI: EmailCodeCopy = {
   sentAgain: "{email} पर नया कोड भेजा गया।",
   wrong: "यह कोड मान्य नहीं है। जांचें और फिर से प्रयास करें।",
   expired: "यह कोड समाप्त हो गया है। नया कोड भेजें।",
-  tooMany:
-    "बहुत अधिक प्रयास। कुछ मिनट प्रतीक्षा करें या कोई दूसरा ईमेल उपयोग करें।",
+  tooMany: "बहुत अधिक प्रयास। कुछ मिनट प्रतीक्षा करें या कोई दूसरा ईमेल उपयोग करें।",
   genericError: "हम आपका कोड जांच नहीं सके। फिर से प्रयास करें।",
   resend: "पुन: कोड भेजे",
   resendIn: "{seconds} सेकंड में पुन: भेजें",

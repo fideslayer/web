@@ -13,7 +13,7 @@ describe("SystemPage resource states", () => {
   it("summarizes Flow readiness with recoverable loading, failure, and empty states", async () => {
     const page = await readFile(new URL("page.tsx", import.meta.url), "utf8");
     const readinessCard = await readFile(
-      new URL("SystemFlowReadinessCard.tsx", import.meta.url),
+      new URL("readiness-cards/SystemFlowReadinessCard.tsx", import.meta.url),
       "utf8",
     );
 
@@ -39,7 +39,10 @@ describe("SystemPage resource states", () => {
   it("summarizes configured environments with recoverable readiness states", async () => {
     const page = await readFile(new URL("./page.tsx", import.meta.url), "utf8");
     const readinessCard = await readFile(
-      new URL("SystemEnvironmentReadinessCard.tsx", import.meta.url),
+      new URL(
+        "readiness-cards/SystemEnvironmentReadinessCard.tsx",
+        import.meta.url,
+      ),
       "utf8",
     );
 
@@ -83,7 +86,10 @@ describe("SystemPage resource states", () => {
   it("summarizes persisted Report availability on the System overview", async () => {
     const page = await readFile(new URL("./page.tsx", import.meta.url), "utf8");
     const readinessCard = await readFile(
-      new URL("./SystemReportReadinessCard.tsx", import.meta.url),
+      new URL(
+        "./readiness-cards/SystemReportReadinessCard.tsx",
+        import.meta.url,
+      ),
       "utf8",
     );
 
@@ -131,7 +137,7 @@ describe("SystemPage resource states", () => {
   it("summarizes persisted Run activity on the System overview", async () => {
     const page = await readFile(new URL("./page.tsx", import.meta.url), "utf8");
     const readinessCard = await readFile(
-      new URL("./SystemRunReadinessCard.tsx", import.meta.url),
+      new URL("./readiness-cards/SystemRunReadinessCard.tsx", import.meta.url),
       "utf8",
     );
 

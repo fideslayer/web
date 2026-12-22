@@ -1,7 +1,7 @@
 import { Button, Group, Loader, Stack, Text } from "@mantine/core";
 import Link from "next/link";
-import { useTranslation } from "../../../i18n";
-import { useEnvironmentPromptsQuery } from "../../queries/systems";
+import { useTranslation } from "../../../../i18n";
+import { useEnvironmentPromptsQuery } from "../../../queries/systems";
 
 type SystemEnvironmentReadinessCardProperties = {
   environmentsPath: string;
