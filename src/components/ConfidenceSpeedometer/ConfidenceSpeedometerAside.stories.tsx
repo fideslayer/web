@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ReactNode } from "react";
-import "./confidence-speedometer.css";
+import "./confidence-speedometer-styles/confidence-speedometer.css";
 import { I18nProvider, useTranslation } from "../../i18n";
 
 // The full page is taller than the 700 px capture frame, so its context column sits below the fold.
