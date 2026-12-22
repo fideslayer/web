@@ -9,7 +9,7 @@ import {
 } from "../../features/agent/agent-selectors";
 import { agentReconnectRequested } from "../../features/agent/agent-slice";
 import { AgentRuntimeUnavailable } from "./AgentRuntimeUnavailable/AgentRuntimeUnavailable";
-import { AgentAssistantScreenshotPage } from "./AgentAssistantScreenshotPage";
+import { AgentAssistantScreenshotPage } from "./screenshot-page/AgentAssistantScreenshotPage";
 import { UserFacingAgentConversation } from "./UserFacingAgentConversation";
 import "./styles/agent-surface.css";
 

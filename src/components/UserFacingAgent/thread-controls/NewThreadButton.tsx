@@ -1,6 +1,6 @@
 import { Button } from "@mantine/core";
 import { MessageSquarePlus } from "lucide-react";
-import { useTranslation } from "../../i18n";
+import { useTranslation } from "../../../i18n";
 
 export function NewThreadButton({
   onClick,

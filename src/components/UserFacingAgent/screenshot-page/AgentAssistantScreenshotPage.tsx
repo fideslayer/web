@@ -1,5 +1,5 @@
-import { AgentScreenshotFixture } from "./AgentScreenshotFixture";
-import { UserFacingAgentShell } from "./UserFacingAgentShell";
+import { AgentScreenshotFixture } from "../AgentScreenshotFixture";
+import { UserFacingAgentShell } from "../UserFacingAgentShell";
 
 export function AgentAssistantScreenshotPage() {
   return (
