@@ -1,14 +1,14 @@
 // screenshot-policy: nonvisual-query-rewire
-import { isOneOf } from "../../type-guards";
-import { useTranslation } from "../../i18n";
+import { isOneOf } from "../../../type-guards";
+import { useTranslation } from "../../../i18n";
 import {
   requiresReleaseDecisionNote,
   type ReviewDecision,
-} from "./reportResult";
-import { HelpLabel } from "../HelpTooltip/HelpTooltip";
-import { ActorName } from "../ActorName/ActorName";
-import type { ActorVia } from "../ActorName/formatActorName";
-import { MarkdownEditor } from "../MarkdownEditor/MarkdownEditor";
+} from "../reportResult";
+import { HelpLabel } from "../../HelpTooltip/HelpTooltip";
+import { ActorName } from "../../ActorName/ActorName";
+import type { ActorVia } from "../../ActorName/formatActorName";
+import { MarkdownEditor } from "../../MarkdownEditor/MarkdownEditor";
 
 const DECISIONS = ["pass", "block", "exception"] as const;
 
