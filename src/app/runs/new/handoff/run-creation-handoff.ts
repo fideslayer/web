@@ -1,6 +1,6 @@
-import type { Run } from "../../../api";
-import { APP_PATHS } from "../../paths";
-import { systemRunDetailPath } from "../../systems/[systemId]/runs/runNavigation";
+import type { Run } from "../../../../api";
+import { APP_PATHS } from "../../../paths";
+import { systemRunDetailPath } from "../../../systems/[systemId]/runs/runNavigation";
 
 type RunCreationHandoffContext = {
   systemId: string | undefined;

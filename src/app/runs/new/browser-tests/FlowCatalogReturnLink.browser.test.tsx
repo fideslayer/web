@@ -3,8 +3,8 @@ import { createRoot } from "react-dom/client";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, expect, test } from "vitest";
 import { page } from "vitest/browser";
-import { I18nProvider } from "../../../i18n";
-import { FlowCatalogReturnLink } from "./FlowCatalogReturnLink";
+import { I18nProvider } from "../../../../i18n";
+import { FlowCatalogReturnLink } from "../FlowCatalogReturnLink";
 
 let container: HTMLDivElement | undefined;
 let root: ReturnType<typeof createRoot> | undefined;
