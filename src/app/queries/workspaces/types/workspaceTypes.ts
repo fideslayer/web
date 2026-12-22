@@ -1,4 +1,4 @@
-import type { components } from "../../../generated/auth-service";
+import type { components } from "../../../../generated/auth-service";
 
 export type Workspace = components["schemas"]["Workspace"];
 type WorkspaceCache = Workspace[] | undefined;
