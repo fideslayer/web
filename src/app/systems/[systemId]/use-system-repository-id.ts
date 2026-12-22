@@ -1,7 +1,6 @@
 import { isSpanContextValid, SpanStatusCode, trace } from "@opentelemetry/api";
 import { useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "next/navigation";
-import { useEffect } from "react";
 import { bestEffort } from "../../../agent/browser-telemetry";
 import { systemApi, type GithubRepository } from "../../../api-modules/systems";
 import { ApiError } from "../../../apiClient";
@@ -52,6 +51,11 @@ export function useRepositoryId(systemId: string) {
     queryFn: () =>
       systemApi
         .listGithubRepositories(systemId)
+        .then((repositories) => {
+          if (!repositoryIdOf(repositories, repository))
+            captureProductAnalyticsEvent("system_repository_not_linked");
+          return repositories;
+        })
         .catch((error: unknown): GithubRepository[] => {
           reportListFailure(error);
           if (error instanceof ApiError && error.status === 404) return [];
@@ -61,10 +65,6 @@ export function useRepositoryId(systemId: string) {
     // The list stays for the page visit. A failed refetch keeps the last good data.
     staleTime: Infinity,
   });
-  useEffect(() => {
-    if (list.data && repository && !repositoryIdOf(list.data, repository))
-      captureProductAnalyticsEvent("system_repository_not_linked");
-  }, [list.data, repository]);
   return {
     repositoryId: list.data ? repositoryIdOf(list.data, repository) : undefined,
     resolving: enabled && !list.data && !list.isError,
