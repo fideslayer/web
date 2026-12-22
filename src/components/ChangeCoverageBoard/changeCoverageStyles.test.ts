@@ -7,7 +7,7 @@ describe("ChangeCoverageBoard composition", () => {
       readFile(new URL("./ChangeCoverageBoard.tsx", import.meta.url), "utf8"),
       readFile(new URL("./ChangeCoverageRowItem.tsx", import.meta.url), "utf8"),
       readFile(
-        new URL("./ReleaseCoverageSummary.tsx", import.meta.url),
+        new URL("./summary/ReleaseCoverageSummary.tsx", import.meta.url),
         "utf8",
       ),
       readFile(new URL("./change-coverage.css", import.meta.url), "utf8"),
