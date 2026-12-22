@@ -1,12 +1,12 @@
 import { Button, Group, Paper, Stack, Text } from "@mantine/core";
 import Link from "next/link";
 
-import type { Flow, SystemReport } from "../../../../apiTypes";
-import { useTranslation } from "../../../../i18n";
+import type { Flow, SystemReport } from "../../../../../apiTypes";
+import { useTranslation } from "../../../../../i18n";
 
-import { SystemReportEditLink } from "./SystemReportEditLink";
-import { SystemReportFlowUsage } from "./SystemReportFlowUsage";
-import { SystemReportVersionStatus } from "./SystemReportVersionStatus";
+import { SystemReportEditLink } from "../SystemReportEditLink";
+import { SystemReportFlowUsage } from "../SystemReportFlowUsage";
+import { SystemReportVersionStatus } from "../SystemReportVersionStatus";
 
 type SystemReportCatalogItemProperties = {
   flows: Flow[];

@@ -83,7 +83,7 @@ test("a System page links to its scoped Reports page", () => {
     "a workspace-scoped System route must not use a stale selected Workspace",
   );
   const reportCatalogItem = source(
-    "app/systems/[systemId]/reports/SystemReportCatalogItem.tsx",
+    "app/systems/[systemId]/reports/catalog/SystemReportCatalogItem.tsx",
   );
   assert.match(
     reportCatalogItem,

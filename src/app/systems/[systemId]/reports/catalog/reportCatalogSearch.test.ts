@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { SystemReport } from "../../../../apiTypes";
+import type { SystemReport } from "../../../../../apiTypes";
 import {
   activeUnusedReportsFilterFromSearchParameters,
   filterUnusedSystemReports,
