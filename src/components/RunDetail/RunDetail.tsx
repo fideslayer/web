@@ -90,7 +90,7 @@ export function RunDetail({
         )}
         {typeof run.agent_result === "number" && (
           <span className="decision agent-score">
-            <HelpLabel help={t("ui.runs.agent")}>{t("ui.runs.agent")}</HelpLabel>
+            <HelpLabel help={t("ui.runs.agentLabel")}>{t("ui.runs.agentLabel")}</HelpLabel>
             : {run.agent_result.toFixed(2)}
           </span>
         )}

@@ -39,7 +39,7 @@ export function ParallelAgentSection({ evidence }: { evidence: Evidence }) {
         <span>{parentReview.summary}</span>
         <small>
           {parallelism.agent_policy.effective_agent_count} /{" "}
-          {parallelism.agent_policy.requested_agent_count} {t("ui.runs.agent")}
+          {parallelism.agent_policy.requested_agent_count} {t("ui.runs.agents")}
         </small>
       </div>
       <ul className="agent-outcomes">

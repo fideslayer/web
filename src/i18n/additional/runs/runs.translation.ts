@@ -10,6 +10,8 @@ export const RUNS_TRANSLATIONS = {
     "ui.runs.none": "No runs yet.",
     "ui.runs.noActive": "No active runs.",
     "ui.runs.agent": "agent {score}",
+    "ui.runs.agentLabel": "agent",
+    "ui.runs.agents": "agents",
     "ui.runs.archived": "archived",
     "ui.runs.flows": "Flows",
     "ui.runs.viewFlow": "View Flow: {name}",
