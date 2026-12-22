@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
-import { TRANSLATIONS } from "../../../../i18n/translation";
-import { TRANSLATIONS_LOCALES } from "../../../../i18n/translation.locales";
+import { TRANSLATIONS } from "../../../../../i18n/translation";
+import { TRANSLATIONS_LOCALES } from "../../../../../i18n/translation.locales";
 import { WORKSPACE_SYSTEMS_TRANSLATIONS } from "./workspace-systems.translation";
 import { WORKSPACE_SYSTEMS_TRANSLATIONS_LOCALES } from "./workspace-systems.translation.locales";
 
