@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ReactNode } from "react";
-import { I18nProvider } from "../../../i18n";
-import "../report-result.css";
-import type { ReadinessEntry } from "../ReportSections";
-import { EvidenceGapCallout } from "./EvidenceGapCallout";
+import { I18nProvider } from "../../i18n";
+import "./report-result.css";
+import type { ReadinessEntry } from "./ReportSections";
+import { EvidenceGapCallout } from "./decision-panels/EvidenceGapCallout";
 
 const items: ReadinessEntry[] = [
   {
