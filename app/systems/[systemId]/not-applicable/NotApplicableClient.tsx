@@ -11,8 +11,8 @@ import {
   type CopyState,
 } from "../../../../src/app/AppHeader/AppHeader";
 import { readEnforcementOffParams } from "../../../../src/app/systems/[systemId]/enforcement-off/enforcement-off-params";
-import { RepositoryListNotice } from "../../../../src/app/systems/[systemId]/repository-list-notice";
-import { useRepositoryId } from "../../../../src/app/systems/[systemId]/use-system-repository-id";
+import { RepositoryListNotice } from "../../../../src/app/systems/[systemId]/repository-list-notice/repository-list-notice";
+import { useRepositoryId } from "../../../../src/app/systems/[systemId]/repository-id/use-system-repository-id";
 import { useRunVerdictText } from "../../../../src/app/systems/[systemId]/runs/[runId]/verdict/run-verdict-state";
 import { NotApplicableVerdict } from "../../../../src/components/RunVerdict/NotApplicableVerdict";
 

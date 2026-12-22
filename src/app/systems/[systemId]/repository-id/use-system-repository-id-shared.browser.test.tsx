@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import { captureProductAnalyticsEvent } from "../../../product-analytics/product-analytics";
+import { captureProductAnalyticsEvent } from "../../../../product-analytics/product-analytics";
 import { useRepositoryId } from "./use-system-repository-id";
 
 let search = "";
@@ -13,11 +13,13 @@ const fetchMock = vi.fn();
 vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(search),
 }));
-vi.mock("../../../product-analytics/product-analytics", () => ({
+vi.mock("../../../../product-analytics/product-analytics", () => ({
   captureProductAnalyticsEvent: vi.fn(),
 }));
-vi.mock("../../../registry/registry-access", async (importActual) => ({
-  ...(await importActual<typeof import("../../../registry/registry-access")>()),
+vi.mock("../../../../registry/registry-access", async (importActual) => ({
+  ...(await importActual<
+    typeof import("../../../../registry/registry-access")
+  >()),
   getRegistryAccess: () =>
     Promise.resolve({ baseUrl: "https://registry.test", token: null }),
 }));

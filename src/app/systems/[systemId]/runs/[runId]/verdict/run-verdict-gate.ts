@@ -1,5 +1,5 @@
 import { withRepositoryId } from "../../../../../../api-modules/systems";
-import { useRepositoryId } from "../../../use-system-repository-id";
+import { useRepositoryId } from "../../../repository-id/use-system-repository-id";
 import { useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "next/navigation";
 import { ApiError, requestApi } from "../../../../../../api-client/apiClient";

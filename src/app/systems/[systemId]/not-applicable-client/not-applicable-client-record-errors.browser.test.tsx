@@ -1,17 +1,19 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, test, vi } from "vitest";
-import { I18nProvider } from "../../../i18n";
-import NotApplicableClient from "../../../../app/systems/[systemId]/not-applicable/NotApplicableClient";
+import { I18nProvider } from "../../../../i18n";
+import NotApplicableClient from "../../../../../app/systems/[systemId]/not-applicable/NotApplicableClient";
 
 vi.mock("next/navigation", () => ({
   useParams: () => ({ systemId: "sys-1" }),
   useSearchParams: () =>
     new URLSearchParams(`repository=acme/web&pr=12&sha=${"a".repeat(40)}`),
 }));
-vi.mock("../../AppHeader/AppHeader", () => ({ AppHeader: () => null }));
-vi.mock("../../../registry/registry-access", async (importActual) => ({
-  ...(await importActual<typeof import("../../../registry/registry-access")>()),
+vi.mock("../../../AppHeader/AppHeader", () => ({ AppHeader: () => null }));
+vi.mock("../../../../registry/registry-access", async (importActual) => ({
+  ...(await importActual<
+    typeof import("../../../../registry/registry-access")
+  >()),
   getRegistryAccess: () =>
     Promise.resolve({ baseUrl: "https://registry.test", token: null }),
 }));

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { withRepositoryId } from "../../../api-modules/systems";
+import { withRepositoryId } from "../../../../api-modules/systems";
 import { repositoryIdOf } from "./use-system-repository-id";
 
 const linked = [

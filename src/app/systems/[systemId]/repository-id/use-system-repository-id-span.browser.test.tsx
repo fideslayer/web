@@ -11,11 +11,13 @@ let search = "";
 vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(search),
 }));
-vi.mock("../../../product-analytics/product-analytics", () => ({
+vi.mock("../../../../product-analytics/product-analytics", () => ({
   captureProductAnalyticsEvent: vi.fn(),
 }));
-vi.mock("../../../registry/registry-access", async (importActual) => ({
-  ...(await importActual<typeof import("../../../registry/registry-access")>()),
+vi.mock("../../../../registry/registry-access", async (importActual) => ({
+  ...(await importActual<
+    typeof import("../../../../registry/registry-access")
+  >()),
   getRegistryAccess: () =>
     Promise.resolve({ baseUrl: "https://registry.test", token: null }),
 }));

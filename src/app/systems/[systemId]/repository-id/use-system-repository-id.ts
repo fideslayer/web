@@ -1,15 +1,18 @@
 import { isSpanContextValid, SpanStatusCode, trace } from "@opentelemetry/api";
 import { useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "next/navigation";
-import { bestEffort } from "../../../agent/browser-telemetry";
-import { systemApi, type GithubRepository } from "../../../api-modules/systems";
-import { ApiError } from "../../../api-client/apiClient";
-import { captureProductAnalyticsEvent } from "../../../product-analytics/product-analytics";
+import { bestEffort } from "../../../../agent/browser-telemetry";
+import {
+  systemApi,
+  type GithubRepository,
+} from "../../../../api-modules/systems";
+import { ApiError } from "../../../../api-client/apiClient";
+import { captureProductAnalyticsEvent } from "../../../../product-analytics/product-analytics";
 import {
   REPOSITORY_LIST_FAILED_SPAN,
   REPOSITORY_LIST_TEMPLATE,
-} from "../../../telemetry/repository-list-span";
-import { readEnforcementOffParams } from "./enforcement-off/enforcement-off-params";
+} from "../../../../telemetry/repository-list-span";
+import { readEnforcementOffParams } from "../enforcement-off/enforcement-off-params";
 
 type TraceIds = { trace_id: string; span_id: string };
 

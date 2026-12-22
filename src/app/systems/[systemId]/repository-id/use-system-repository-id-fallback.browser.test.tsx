@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import { useGateVerdictState } from "./runs/[runId]/verdict/run-verdict-gate";
+import { useGateVerdictState } from "../runs/[runId]/verdict/run-verdict-gate";
 
 const sha = "a".repeat(40);
 const verdictUrl = `https://registry.test/api/v1/systems/sys-1/pr-validations?sha=${sha}`;
@@ -13,8 +13,10 @@ const fetchMock = vi.fn();
 vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(search),
 }));
-vi.mock("../../../registry/registry-access", async (importActual) => ({
-  ...(await importActual<typeof import("../../../registry/registry-access")>()),
+vi.mock("../../../../registry/registry-access", async (importActual) => ({
+  ...(await importActual<
+    typeof import("../../../../registry/registry-access")
+  >()),
   getRegistryAccess: () =>
     Promise.resolve({ baseUrl: "https://registry.test", token: null }),
 }));

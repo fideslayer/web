@@ -12,7 +12,7 @@ import {
 } from "./run-verdict-state";
 import { VerdictHeader } from "./header/VerdictHeader";
 import { RunVerdictView } from "./RunVerdictView";
-import { RepositoryListNotice } from "../../../repository-list-notice";
+import { RepositoryListNotice } from "../../../repository-list-notice/repository-list-notice";
 
 export function RunVerdictPage() {
   const parameters = useParams<Record<string, string>>() ?? {};

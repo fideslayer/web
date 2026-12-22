@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from "vitest";
-import { bestEffort } from "./browser-telemetry";
+import { bestEffort } from "../browser-telemetry";
 
 afterEach(() => vi.restoreAllMocks());
 

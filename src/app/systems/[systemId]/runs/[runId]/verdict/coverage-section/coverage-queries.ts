@@ -6,7 +6,7 @@ import type {
   Reviewer,
 } from "../../../../../../../coverage/coverage-types";
 import { withRepositoryId } from "../../../../../../../api-modules/systems";
-import { useRepositoryId } from "../../../../use-system-repository-id";
+import { useRepositoryId } from "../../../../repository-id/use-system-repository-id";
 
 /** The registry gate verdict for a commit, with the coverage list added by the trustworthy-verdict epic. */
 export type CoverageGate = {
@@ -19,7 +19,7 @@ const systemPath = (systemId: string) =>
   "/systems/" + encodeURIComponent(systemId);
 
 /** The repository list has not loaded yet, so no POST can carry its repository_id. */
-export class RepositoryIdUnavailableError extends Error {
+class RepositoryIdUnavailableError extends Error {
   override name = "RepositoryIdUnavailableError";
 }
 
