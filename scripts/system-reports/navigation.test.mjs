@@ -13,7 +13,7 @@ test("a System page links to its scoped Reports page", () => {
   ].join("\n");
   const systemPage = source("app/systems/[systemId]/page.tsx");
   const systemReportReadinessCard = source(
-    "app/systems/[systemId]/SystemReportReadinessCard.tsx",
+    "app/systems/[systemId]/readiness-cards/SystemReportReadinessCard.tsx",
   );
   const systemReportsRoute = source(
     "next/system-routes/SystemReportsRoute.tsx",

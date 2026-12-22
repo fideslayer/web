@@ -1,14 +1,14 @@
 import { Button, Group, Loader, Stack, Text } from "@mantine/core";
 import Link from "next/link";
-import { useTranslation } from "../../../i18n";
-import { APP_PATHS } from "../../paths";
-import { useSystemReportsQuery } from "../../queries/flowsAndRuns";
+import { useTranslation } from "../../../../i18n";
+import { APP_PATHS } from "../../../paths";
+import { useSystemReportsQuery } from "../../../queries/flowsAndRuns";
 import {
   systemReportPath,
   workspaceSystemReportPath,
-} from "../../system-report-navigation";
-import { workspaceIdSystemPath } from "../../workspace-routing/workspace-id-system-path";
-import { latestSystemReport } from "./latest/systemLatestReport";
+} from "../../../system-report-navigation";
+import { workspaceIdSystemPath } from "../../../workspace-routing/workspace-id-system-path";
+import { latestSystemReport } from "../latest/systemLatestReport";
 
 type SystemReportReadinessCardProperties = {
   systemId: string;
