@@ -27,7 +27,9 @@ export function checkWiringReviewAndLayout() {
 
   assert.match(confidenceSpeedometerRoute, /<ConfidenceSpeedometerPage\s*\/>/);
 
-  const authenticatedLayout = read("src/app/AuthenticatedLayout.tsx");
+  const authenticatedLayout = read(
+    "src/app/authenticated-shell/AuthenticatedLayout.tsx",
+  );
   assert.match(authenticatedLayout, /export function AuthenticatedLayout/);
   assert.match(authenticatedLayout, /children: ReactNode/);
   assert.match(authenticatedLayout, /<AppShell>/);

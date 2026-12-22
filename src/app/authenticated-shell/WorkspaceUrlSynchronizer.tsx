@@ -5,10 +5,10 @@ import {
   usePathname,
   useSearchParams,
 } from "next/navigation";
-import { useAuthSession } from "../auth/auth-session-context";
-import { useWorkspaceContext } from "../auth/workspace-context";
-import { workspaceUrlSegment } from "../auth/workspace-url";
-import { APP_PATHS } from "./paths";
+import { useAuthSession } from "../../auth/auth-session-context";
+import { useWorkspaceContext } from "../../auth/workspace-context";
+import { workspaceUrlSegment } from "../../auth/workspace-url";
+import { APP_PATHS } from "../paths";
 
 export function isWorkspaceSelectionPath(pathname: string) {
   return pathname === APP_PATHS.home;
