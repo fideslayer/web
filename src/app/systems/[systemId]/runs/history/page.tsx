@@ -20,11 +20,11 @@ import { systemFlowsForRunHistory } from "./systemFlowsForRunHistory";
 import { useRunHistoryReturnTo } from "./use-run-history-return-to";
 import { useNewSystemFlowPathForRunHistory } from "./use-new-system-flow-path-for-run-history";
 import { SystemRunHistoryContent } from "./SystemRunHistoryContent";
-import { SystemRunHistoryResourceState } from "./SystemRunHistoryResourceState";
+import { SystemRunHistoryResourceState } from "./resource-state/SystemRunHistoryResourceState";
 import {
   systemRunHistoryResourceState,
   unavailableSystemRunHistoryResources,
-} from "./system-run-history-resource-state";
+} from "./resource-state/system-run-history-resource-state";
 
 export function SystemRunHistoryPage() {
   const {

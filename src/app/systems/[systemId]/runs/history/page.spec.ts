@@ -69,7 +69,10 @@ describe("SystemRunHistoryPage controls", () => {
     const [page, resourceState] = await Promise.all([
       readFile(new URL("./page.tsx", import.meta.url), "utf8"),
       readFile(
-        new URL("./SystemRunHistoryResourceState.tsx", import.meta.url),
+        new URL(
+          "./resource-state/SystemRunHistoryResourceState.tsx",
+          import.meta.url,
+        ),
         "utf8",
       ),
     ]);
