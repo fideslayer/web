@@ -1,14 +1,14 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import type { RunPlan } from "../../../../../../../coverage/plan-types";
-import { PLAN_263 } from "../../../../../../../stories/coverage-fixtures/planData";
+import type { RunPlan } from "../../../../../../../../coverage/plan-types";
+import { PLAN_263 } from "../../../../../../../../stories/coverage-fixtures/planData";
 import { ProposalList } from "./ProposalList";
 
-vi.mock("../../../../../../../i18n", () => ({
+vi.mock("../../../../../../../../i18n", () => ({
   useTranslation: () => ({ locale: "en" }),
 }));
-vi.mock("./proposal-queries", async (importActual) => ({
-  ...(await importActual<typeof import("./proposal-queries")>()),
+vi.mock("../proposal-queries", async (importActual) => ({
+  ...(await importActual<typeof import("../proposal-queries")>()),
   useFlowDraft: () => ({
     data: {
       name: "Email renders in Gmail",
