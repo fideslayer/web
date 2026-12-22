@@ -1,4 +1,3 @@
-import type { NextApiRequest, NextApiResponse } from "next";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import runtimeConfig from "../../pages/api/runtime-config.next";
 
@@ -8,7 +7,8 @@ function render(): string {
     setHeader: vi.fn(),
     status: () => ({ send: (text: string) => void (body = text) }),
   };
-  runtimeConfig({} as NextApiRequest, response as unknown as NextApiResponse);
+  // Reflect.apply passes the mocks without a type assertion; the handler ignores the request.
+  Reflect.apply(runtimeConfig, undefined, [{}, response]);
   return body;
 }
 
