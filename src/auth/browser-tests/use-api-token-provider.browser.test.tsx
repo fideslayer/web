@@ -1,12 +1,12 @@
 import { createRoot } from "react-dom/client";
 import { Provider } from "react-redux";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import { store } from "../app/store";
-import { useApiTokenProvider } from "./use-api-token-provider";
+import { store } from "../../app/store";
+import { useApiTokenProvider } from "../use-api-token-provider";
 import {
   attributeClientAuthEvent,
   setDiagnosticAccessTokenProvider,
-} from "./diagnostics/auth0-diagnostic-attribution";
+} from "../diagnostics/auth0-diagnostic-attribution";
 
 const event = {
   auth0Domain: "callback.example.test",
