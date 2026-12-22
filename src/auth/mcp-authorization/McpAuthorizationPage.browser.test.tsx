@@ -2,12 +2,12 @@ import { MantineProvider } from "@mantine/core";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import { I18nProvider } from "../i18n";
+import { I18nProvider } from "../../i18n";
 import {
   McpAuthorizationPage,
   type WorkspaceStatus,
-} from "../components/McpAuthorizationPage/McpAuthorizationPage";
-import { McpRequestExpired } from "../components/McpAuthorizationPage/McpAuthorizationStates";
+} from "../../components/McpAuthorizationPage/McpAuthorizationPage";
+import { McpRequestExpired } from "../../components/McpAuthorizationPage/McpAuthorizationStates";
 import { sendDecision } from "./mcp-authorization-request";
 
 vi.mock("./mcp-authorization-request", async (importOriginal) => ({
