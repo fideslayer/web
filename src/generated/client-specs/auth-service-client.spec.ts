@@ -11,7 +11,7 @@ describe("Auth Service workspace client", () => {
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
     const { AuthServiceNotConfiguredError, listWorkspaces } =
-      await import("./auth-service-client");
+      await import("../auth-service-client");
 
     await expect(listWorkspaces()).rejects.toBeInstanceOf(
       AuthServiceNotConfiguredError,
@@ -26,7 +26,7 @@ describe("Auth Service workspace client", () => {
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
     const { AuthServiceNotConfiguredError, listWorkspaces } =
-      await import("./auth-service-client");
+      await import("../auth-service-client");
 
     await expect(listWorkspaces()).rejects.toBeInstanceOf(
       AuthServiceNotConfiguredError,
@@ -46,7 +46,7 @@ describe("Auth Service workspace client", () => {
       ),
     );
     const { UnauthorizedWorkspaceRequestError, listWorkspaces } =
-      await import("./auth-service-client");
+      await import("../auth-service-client");
 
     await expect(listWorkspaces()).rejects.toBeInstanceOf(
       UnauthorizedWorkspaceRequestError,
@@ -59,7 +59,7 @@ describe("Auth Service workspace client", () => {
       .fn()
       .mockResolvedValue(new Response(null, { status: 204 }));
     vi.stubGlobal("fetch", fetchMock);
-    const { deleteAccount } = await import("./auth-service-client");
+    const { deleteAccount } = await import("../auth-service-client");
 
     await deleteAccount();
 
@@ -72,17 +72,17 @@ describe("Auth Service workspace client", () => {
   it("does not retry an unauthorized workspace request and notifies the auth shell", async () => {
     const source = await readFile(
       new URL(
-        "../app/queries/workspaces/useWorkspacesQuery.ts",
+        "../../app/queries/workspaces/useWorkspacesQuery.ts",
         import.meta.url,
       ),
       "utf8",
     );
     const contextSource = await readFile(
-      new URL("../auth/workspace-context.tsx", import.meta.url),
+      new URL("../../auth/workspace-context.tsx", import.meta.url),
       "utf8",
     );
     const authenticatedAppSource = await readFile(
-      new URL("../auth/AuthenticatedRoute.tsx", import.meta.url),
+      new URL("../../auth/AuthenticatedRoute.tsx", import.meta.url),
       "utf8",
     );
 
@@ -98,11 +98,11 @@ describe("Auth Service workspace client", () => {
 
   it("calls auth-service directly, with no Next proxy for registry or auth data", async () => {
     const source = await readFile(
-      new URL("auth-service-client.ts", import.meta.url),
+      new URL("../auth-service-client.ts", import.meta.url),
       "utf8",
     );
     const nextConfig = await readFile(
-      new URL("../../next.config.mjs", import.meta.url),
+      new URL("../../../next.config.mjs", import.meta.url),
       "utf8",
     );
 
@@ -126,7 +126,7 @@ describe("Auth Service client authorization", () => {
     );
     vi.stubGlobal("fetch", fetchMock);
     const { issueRegistryToken, setAuthServiceAccessTokenProvider } =
-      await import("./auth-service-client");
+      await import("../auth-service-client");
     setAuthServiceAccessTokenProvider(async () => "provider-token");
 
     await issueRegistryToken("ws-a", "explicit-token");

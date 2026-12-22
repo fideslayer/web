@@ -48,11 +48,9 @@ export const WORKFLOW_TRANSLATIONS_LOCALES_HI = {
   "wf.settings.defaultState": "डिफ़ॉल्ट स्थिति",
   "wf.settings.noEnvironments": "अभी तक कोई वातावरण नहीं है",
   "wf.settings.workspace": "कार्यस्थान",
-  "wf.settings.workspaceDescription":
-    "सिस्टम चुने गए कार्यस्थान में बनाया जाएगा।",
+  "wf.settings.workspaceDescription": "सिस्टम चुने गए कार्यस्थान में बनाया जाएगा।",
   "wf.settings.loadingWorkspaces": "कार्यस्थान लोड हो रहे हैं…",
-  "wf.settings.workspaceClaimRequired":
-    "आपके सत्र में अधिकृत कार्यस्थान शामिल नहीं है।",
+  "wf.settings.workspaceClaimRequired": "आपके सत्र में अधिकृत कार्यस्थान शामिल नहीं है।",
   "wf.settings.addEnvironment": "पर्यावरण जोड़ें",
   "wf.settings.newEnvironment": "नया सिस्टम वातावरण",
   "wf.settings.environmentName": "पर्यावरण का नाम",

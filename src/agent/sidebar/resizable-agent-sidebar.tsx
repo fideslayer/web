@@ -1,12 +1,12 @@
-import { MobileAgentLayout } from "../components/UserFacingAgent/MobileAgentLauncher";
+import { MobileAgentLayout } from "../../components/UserFacingAgent/MobileAgentLauncher";
 import { lazy, Suspense, useSyncExternalStore, type ReactNode } from "react";
 import { AgentSidebarLayout } from "./agent-sidebar-layout";
-import { useAppSelector } from "../app/hooks";
-import { screenshotMode } from "../env";
-import { selectAgentRuntimeAvailable } from "../features/agent/agent-selectors";
-import { userFacingAgentEnabled } from "./agentRuntime";
+import { useAppSelector } from "../../app/hooks";
+import { screenshotMode } from "../../env";
+import { selectAgentRuntimeAvailable } from "../../features/agent/agent-selectors";
+import { userFacingAgentEnabled } from "../agentRuntime";
 const LazyUserFacingAgent = lazy(async () => {
-  const module = await import("../components/UserFacingAgent");
+  const module = await import("../../components/UserFacingAgent");
   return { default: module.UserFacingAgent };
 });
 

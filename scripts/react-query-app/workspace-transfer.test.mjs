@@ -7,7 +7,7 @@ const root = resolve(import.meta.dirname, "../..");
 const source = (path) => readFileSync(resolve(root, "src", path), "utf8");
 
 test("workspace transfer delegates export, planning, and decisions to the Registry API", () => {
-  const transfer = source("app/workspaceTransfer.ts");
+  const transfer = source("app/workspace-transfer/workspaceTransfer.ts");
   const api = source("api-modules/apiWorkspace.ts");
 
   assert.match(

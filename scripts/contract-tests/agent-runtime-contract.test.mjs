@@ -7,7 +7,7 @@ const providerUrl = new URL(
   import.meta.url,
 );
 const clientUrl = new URL(
-  "../../src/agent/agentRuntimeClient.ts",
+  "../../src/agent/runtime-client/agentRuntimeClient.ts",
   import.meta.url,
 );
 const copilotRuntimeUrl = new URL(
@@ -20,7 +20,7 @@ const mobileSmokeUrl = new URL(
 );
 const nextConfigUrl = new URL("../../next.config.mjs", import.meta.url);
 const sidebarUrl = new URL(
-  "../../src/agent/resizable-agent-sidebar.tsx",
+  "../../src/agent/sidebar/resizable-agent-sidebar.tsx",
   import.meta.url,
 );
 const appLayoutUrl = new URL("../../src/app/AppShell.tsx", import.meta.url);

@@ -8,7 +8,7 @@ import { LanguageToggle } from "../../LanguageToggle/LanguageToggle";
 import { ThemeToggle } from "../../ThemeToggle";
 import { DevModePreference } from "./DevModePreference";
 import { WorkspaceCreationLink } from "../../../app/user-settings/workspace-creation-link";
-import "../settings-page.css";
+import "../settings-page-styles/settings-page.css";
 
 export function UserSettingsPage({
   initialDevMode,
