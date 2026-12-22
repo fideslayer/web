@@ -13,6 +13,7 @@ export function PlanImportWarnings({
     <Alert
       className="plan-import-warning-alert"
       color="yellow"
+      radius={0}
       icon={<AlertTriangle aria-hidden="true" size={18} />}
       title={t("ui.workspaceImport.warningsTitle")}
     >

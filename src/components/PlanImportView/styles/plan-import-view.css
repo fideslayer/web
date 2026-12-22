@@ -1,13 +1,9 @@
 .plan-import-summary {
   padding: var(--mantine-spacing-md);
-  border: var(--fl-stroke-width-default) solid
-    var(--mantine-color-default-border);
-  border-radius: var(--mantine-radius-lg);
-  background: color-mix(
-    in srgb,
-    var(--mantine-color-body) 82%,
-    var(--mantine-color-blue-light)
-  );
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  background: var(--fl-color-paper);
+  color: var(--fl-color-ink);
 }
 
 .plan-import-summary__item {
@@ -46,7 +42,8 @@
   align-items: center;
   justify-content: space-between;
   min-width: 0;
-  background: var(--mantine-color-body);
+  background: var(--fl-color-paper);
+  color: var(--fl-color-ink);
 }
 
 .plan-import-entry > div {
@@ -67,12 +64,12 @@
   }
 }
 
-/* Yellow text on yellow tint fails AA in light mode; the status token passes in both themes. */
+/* Amber is the warning text colour: it passes AA on paper in light and dark themes. */
 .mantine-Alert-root.plan-import-warning-alert,
 .mantine-Alert-root.plan-import-warning-alert .mantine-Alert-title,
 .mantine-Badge-root.plan-import-too-long,
 .mantine-Badge-root.plan-import-warning-count {
-  color: var(--fl-color-status-warning-text);
+  color: var(--fl-color-amber);
 }
 
 .plan-import-warnings {

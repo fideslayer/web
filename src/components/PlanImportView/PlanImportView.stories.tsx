@@ -1,4 +1,6 @@
+import type { ReactNode } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { I18nProvider } from "../../i18n";
 import type { WorkspaceImportPlan } from "../../workspaceImportPlan";
 import { PlanImportView } from "./PlanImportView";
 
@@ -79,6 +81,7 @@ export const FlowBudgetWarnings: Story = {
 };
 
 export const ReadyToApply: Story = {
+  parameters: { colorScheme: "light" },
   args: {
     ...ChangesWithConflict.args,
     plan: {
@@ -87,4 +90,19 @@ export const ReadyToApply: Story = {
       summary: { ...plan.summary, blockers: 0 },
     },
   },
+};
+
+// The preview wraps stories in English; this decorator switches the text to Hebrew, right to left.
+const hebrew = (Story: () => ReactNode) => (
+  <I18nProvider initialLocale="he">
+    <div dir="rtl">
+      <Story />
+    </div>
+  </I18nProvider>
+);
+
+export const ReadyToApplyHebrew: Story = {
+  args: ReadyToApply.args,
+  parameters: { colorScheme: "light" },
+  decorators: [hebrew],
 };
