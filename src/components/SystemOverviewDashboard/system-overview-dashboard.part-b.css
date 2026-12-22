@@ -1,14 +1,57 @@
 .systems-overview-stats strong {
   font-size: 1.75rem;
-  letter-spacing: -0.04em;
+  letter-spacing: normal;
+}
+.systems-overview-hero .new-flow-link,
+.system-overview-card-actions .new-flow-link {
+  background: var(--fl-color-ink);
+  border-radius: 0;
+  color: var(--fl-color-paper);
+}
+.systems-overview-hero .new-flow-link:hover,
+.systems-overview-hero .new-flow-link.active,
+.system-overview-card-actions .new-flow-link:hover,
+.system-overview-card-actions .new-flow-link.active {
+  background: var(--fl-color-ink);
+  text-decoration: underline;
+}
+.system-overview-card-actions .settings-link {
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  color: var(--fl-color-ink);
+}
+.system-overview-card-actions .settings-link:hover,
+.system-overview-card-actions .settings-link.active {
+  background: var(--fl-color-paper);
+  border-color: var(--fl-color-ink);
+}
+.system-card-link.system-overview-card {
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  color: var(--fl-color-ink);
 }
 .system-overview-card:focus-within {
-  border-color: var(--fl-color-action-primary-default);
+  border-color: var(--fl-color-ink);
 }
 .system-overview-card-heading {
   align-items: center;
   display: flex;
   justify-content: space-between;
+}
+.system-overview-card-heading .status {
+  background: transparent;
+  border-radius: 0;
+  letter-spacing: normal;
+  padding: 0;
+  text-transform: none;
+}
+.system-overview-card-heading .status.done {
+  color: var(--fl-color-go);
+}
+.system-overview-card-heading .status.stopped {
+  color: var(--fl-color-amber);
 }
 .system-overview-metrics {
   display: grid;
@@ -17,17 +60,18 @@
   margin: 0.25rem 0 0.5rem;
 }
 .system-overview-metrics div {
-  background: rgba(148, 163, 184, 0.08);
-  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
-  border-radius: 0.75rem;
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
   padding: 0.625rem;
 }
 .system-overview-metrics dt {
-  color: var(--fl-color-text-muted);
+  color: var(--fl-color-muted);
   font-size: 0.75rem;
   font-weight: 700;
 }
 .system-overview-metrics dd {
+  color: var(--fl-color-ink);
   font-size: 1.25rem;
   font-weight: 800;
   margin: 0.125rem 0 0;
