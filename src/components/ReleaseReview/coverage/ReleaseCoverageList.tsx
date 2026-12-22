@@ -1,9 +1,9 @@
 import Link from "next/link"; // screenshot-policy: nonvisual-navigation-rewire — native Next navigation; rendered content unchanged.
-import { APP_PATHS } from "../../app/paths";
-import { HelpLabel, HelpTooltip } from "../HelpTooltip/HelpTooltip";
-import { useTranslation } from "../../i18n";
-import type { CoverageRow, ReleaseQuestion } from "./release-review-data";
-import { ReleaseEvidenceBundle } from "./ReleaseReviewSummary";
+import { APP_PATHS } from "../../../app/paths";
+import { HelpLabel, HelpTooltip } from "../../HelpTooltip/HelpTooltip";
+import { useTranslation } from "../../../i18n";
+import type { CoverageRow, ReleaseQuestion } from "../release-review-data";
+import { ReleaseEvidenceBundle } from "../ReleaseReviewSummary";
 
 type ReleaseCoverageListProperties = {
   questions: ReleaseQuestion[];

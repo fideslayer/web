@@ -1,10 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Provider } from "react-redux";
+import type { ReactNode } from "react";
 import { MemoryRouter } from "react-router-dom";
 import { store } from "../../app/store";
 import { AuthSessionProvider } from "../../auth/auth-session-context";
 import { WorkspaceContextProvider } from "../../auth/workspace-context";
+import { I18nProvider } from "../../i18n";
 import {
   agentRuntimeAvailable,
   agentRuntimeUnavailable,
@@ -50,14 +52,12 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 // The store is shared, so each story sets the agent state it shows.
-const withAgent =
-  (available: boolean): NonNullable<Story["decorators"]> =>
-  (Story) => {
-    store.dispatch(
-      available ? agentRuntimeAvailable() : agentRuntimeUnavailable(),
-    );
-    return <Story />;
-  };
+const withAgent = (available: boolean) => (Story: () => ReactNode) => {
+  store.dispatch(
+    available ? agentRuntimeAvailable() : agentRuntimeUnavailable(),
+  );
+  return <Story />;
+};
 
 export const Open: Story = {
   args: { defaultOpened: true },
@@ -66,6 +66,26 @@ export const Open: Story = {
 export const Collapsed: Story = {
   args: { defaultOpened: false },
   decorators: withAgent(true),
+};
+
+// The preview wraps stories in English; this decorator switches to Hebrew and right to left.
+const hebrew = (Story: () => ReactNode) => (
+  <I18nProvider initialLocale="he">
+    <div dir="rtl">
+      <Story />
+    </div>
+  </I18nProvider>
+);
+
+export const CollapsedLight: Story = {
+  args: { defaultOpened: false },
+  decorators: withAgent(true),
+  parameters: { colorScheme: "light" },
+};
+export const CollapsedHebrew: Story = {
+  args: { defaultOpened: false },
+  decorators: [hebrew, withAgent(true)],
+  parameters: { colorScheme: "light" },
 };
 /** The agent runtime is down, so the dynamic dashboard item is hidden. */
 export const OpenAgentUnavailable: Story = {

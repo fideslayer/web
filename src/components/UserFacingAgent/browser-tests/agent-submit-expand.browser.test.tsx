@@ -3,8 +3,8 @@ import { page, userEvent } from "vitest/browser";
 import {
   createRuntimeFixture,
   renderAgent,
-} from "./new-thread.browser-test-fixture";
-import { activeSystemsPrompt } from "./suggested-prompts/active-systems";
+} from "../new-thread.browser-test-fixture";
+import { activeSystemsPrompt } from "../suggested-prompts/active-systems";
 
 const newThread = () =>
   page.getByRole("button", { name: "New thread", exact: true });

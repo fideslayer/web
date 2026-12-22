@@ -37,10 +37,7 @@ export const hi: McpAuthorizationCopy = {
     "केवल staging और preview।",
   ],
   presetSameAsYou: "आपके समान",
-  presetSameAsYouLines: [
-    "वह सब जो आप कर सकते हैं।",
-    "आपकी एक्सेस का पालन करता है।",
-  ],
+  presetSameAsYouLines: ["वह सब जो आप कर सकते हैं।", "आपकी एक्सेस का पालन करता है।"],
   sameAsYouRisk: "प्रोडक्शन और अनुमोदन शामिल हैं",
   customize: "वर्कस्पेस और सिस्टम के अनुसार अनुकूलित करें",
   customizeUnavailable: "वर्कस्पेस के अनुसार एक्सेस अभी समर्थित नहीं है।",
