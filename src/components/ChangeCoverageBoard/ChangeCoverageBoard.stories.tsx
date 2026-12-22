@@ -5,7 +5,7 @@ import { Link, MemoryRouter } from "react-router-dom";
 import { I18nProvider } from "../../i18n";
 import { flows, runs } from "../../stories/sampleData";
 import type { Flow, Run } from "../../api";
-import "../ReleaseReview/coverage.css";
+import "../ReleaseReview/coverage/coverage.css";
 import { ChangeCoverageBoard } from "./ChangeCoverageBoard";
 
 const meta = {
