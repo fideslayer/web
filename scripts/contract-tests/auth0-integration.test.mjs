@@ -12,7 +12,7 @@ async function source(path) {
 }
 
 test("Auth0 config is driven by Vite env and includes audience", async () => {
-  const config = await source("src/auth/authConfig.ts");
+  const config = await source("src/auth/config/authConfig.ts");
 
   assert.match(config, /VITE_AUTH0_DOMAIN/);
   assert.match(config, /VITE_AUTH0_CLIENT_ID/);
@@ -140,7 +140,7 @@ test("explicit dev preview mode can render the product without Auth0 config", as
     "src/auth/route-guards/AuthenticatedRoute.tsx",
   );
   const applicationLayout = await source("src/next/ApplicationLayout.tsx");
-  const config = await source("src/auth/authConfig.ts");
+  const config = await source("src/auth/config/authConfig.ts");
   const environmentTypes = await source("src/types/vite-env.d.ts");
 
   assert.match(config, /VITE_DEV_AUTH_BYPASS/);
@@ -160,7 +160,7 @@ test("the assistant token requests both read and write scopes", async () => {
   const assistantAuthorization = await source(
     "src/auth/assistant-auth/use-assistant-authorization.ts",
   );
-  const config = await source("src/auth/authConfig.ts");
+  const config = await source("src/auth/config/authConfig.ts");
 
   assert.match(
     config,

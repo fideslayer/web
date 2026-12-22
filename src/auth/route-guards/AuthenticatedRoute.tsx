@@ -15,7 +15,7 @@ import { AuthenticatedSessionProviders } from "./AuthenticatedSessionProviders";
 import { SessionExpiredRoute } from "./SessionExpiredRoute";
 import { UniversalEmailSignIn } from "../universal-email-sign-in/UniversalEmailSignIn";
 import { setDiagnosticAccessTokenProvider } from "../diagnostics/auth0-diagnostic-attribution";
-import { auth0Config, devAuthBypassEnabled } from "../authConfig";
+import { auth0Config, devAuthBypassEnabled } from "../config/authConfig";
 import { useAuthSession } from "../session/auth-session";
 import { DevelopmentAuthBypass } from "./DevelopmentAuthBypass";
 import { AuthCallbackStatus } from "../callback/AuthCallbackStatus";

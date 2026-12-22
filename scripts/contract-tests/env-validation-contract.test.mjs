@@ -22,7 +22,7 @@ test("client environment variables are validated through a central Zod schema", 
     source("package.json"),
     source("src/env.ts"),
     source("src/env.schema.ts"),
-    source("src/auth/authConfig.ts"),
+    source("src/auth/config/authConfig.ts"),
     source("src/observability/observability.ts"),
     source("src/agent/agentRuntime.ts"),
     source("src/components/UserFacingAgent/AgentAssistantPage.tsx"),
@@ -44,7 +44,7 @@ test("client environment variables are validated through a central Zod schema", 
   assert.match(schema, /discriminatedUnion/);
   assert.doesNotMatch(schema, /superRefine|context\.addIssue/);
   assert.match(env, /normalizeClientEnv/);
-  assert.match(authConfig, /from\s+["']\.\.\/env["']/);
+  assert.match(authConfig, /from\s+["']\.\.\/\.\.\/env["']/);
   assert.match(observability, /from\s+["']\.\.\/env["']/);
   assert.match(agentRuntime, /from\s+["']\.\.\/env["']/);
   assert.match(agentPage, /from\s+["']\.\.\/\.\.\/env["']/);

@@ -1,11 +1,11 @@
-import type { AuthLoginOptions } from "./session/auth-session-types";
+import type { AuthLoginOptions } from "../session/auth-session-types";
 import { z } from "zod";
 import {
   auth0AuthorizationScope,
   auth0Config,
   auth0RedirectUri,
-} from "./authConfig";
-import { isAuthCallbackPath } from "./callback/auth-callback-path";
+} from "../config/authConfig";
+import { isAuthCallbackPath } from "../callback/auth-callback-path";
 
 type LoginWithRedirect = (options?: AuthLoginOptions) => Promise<void>;
 
