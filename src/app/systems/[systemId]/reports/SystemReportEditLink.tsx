@@ -3,7 +3,7 @@ import Link from "next/link";
 import {
   systemReportPath,
   workspaceSystemReportPath,
-} from "../../../system-report-navigation";
+} from "../../../navigation-paths/system-report-navigation";
 
 type SystemReportEditLinkProps = {
   label: string;

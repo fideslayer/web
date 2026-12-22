@@ -4,7 +4,7 @@ import { EnvironmentSettings } from "../../../../components/SettingsPage/Environ
 import "../../../../components/SettingsPage/settings-page.css";
 import { SystemRunModelMap } from "../../../../components/SystemRunModel/SystemRunModelMap";
 import { useTranslation } from "../../../../i18n";
-import { newSystemFlowPath } from "../../../flow-navigation";
+import { newSystemFlowPath } from "../../../navigation-paths/flow-navigation";
 import { workspaceIdForRoute } from "../../../workspace-routing/route-workspace";
 import { useSystemQuery } from "../../../queries/workspaceData";
 

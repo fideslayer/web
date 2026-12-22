@@ -1,5 +1,5 @@
 import { useParams, useSearchParams } from "next/navigation";
-import { flowEditorReturnPath } from "../../flow-navigation";
+import { flowEditorReturnPath } from "../../navigation-paths/flow-navigation";
 
 export function useFlowEditorReturnPath(
   workspaceName: string | undefined,
