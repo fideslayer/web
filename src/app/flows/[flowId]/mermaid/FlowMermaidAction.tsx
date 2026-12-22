@@ -1,8 +1,8 @@
 import { lazy, Suspense } from "react";
-import { useAppSelector } from "../../hooks";
-import { selectAgentRuntimeAvailable } from "../../../features/agent/agent-selectors";
-import { useWorkspaceContext } from "../../../auth/workspace-context";
-import { screenshotMode } from "../../../env";
+import { useAppSelector } from "../../../hooks";
+import { selectAgentRuntimeAvailable } from "../../../../features/agent/agent-selectors";
+import { useWorkspaceContext } from "../../../../auth/workspace-context";
+import { screenshotMode } from "../../../../env";
 
 const ConnectedFlowMermaidAction = lazy(async () => {
   const module = await import("./ConnectedFlowMermaidAction");

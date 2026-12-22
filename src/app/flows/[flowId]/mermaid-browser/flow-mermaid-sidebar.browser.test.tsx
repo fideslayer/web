@@ -2,8 +2,8 @@ import { expect, test, vi } from "vitest";
 import { page } from "vitest/browser";
 import { renderFlowMermaid } from "./flow-mermaid.browser-test-fixture";
 
-vi.mock("../../hooks", () => ({ useAppSelector: () => true }));
-vi.mock("../../../auth/workspace-context", () => ({
+vi.mock("../../../hooks", () => ({ useAppSelector: () => true }));
+vi.mock("../../../../auth/workspace-context", () => ({
   useWorkspaceContext: () => ({ selectedWorkspaceId: "workspace-target" }),
 }));
 

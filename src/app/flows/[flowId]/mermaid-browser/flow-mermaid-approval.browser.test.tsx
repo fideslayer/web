@@ -3,8 +3,8 @@ import { page } from "vitest/browser";
 import { renderFlowMermaid } from "./flow-mermaid.browser-test-fixture";
 
 const runtime = vi.hoisted(() => ({ available: true }));
-vi.mock("../../hooks", () => ({ useAppSelector: () => runtime.available }));
-vi.mock("../../../auth/workspace-context", () => ({
+vi.mock("../../../hooks", () => ({ useAppSelector: () => runtime.available }));
+vi.mock("../../../../auth/workspace-context", () => ({
   useWorkspaceContext: () => ({ selectedWorkspaceId: "workspace-target" }),
 }));
 

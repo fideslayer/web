@@ -8,7 +8,7 @@ import {
   useFlowQuery,
   useSystemReportsQuery,
 } from "../../queries/flowsAndRuns";
-import { FlowMermaidAction } from "./FlowMermaidAction";
+import { FlowMermaidAction } from "./mermaid/FlowMermaidAction";
 import { FlowDiagram } from "./FlowDiagram";
 import { FlowEditorFields } from "./FlowEditorFields";
 import { useFlowEditorActions } from "./use-flow-editor-actions";
