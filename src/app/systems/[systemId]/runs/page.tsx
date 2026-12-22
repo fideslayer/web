@@ -4,7 +4,7 @@ import { ChangeCoverageBoard } from "../../../../components/ChangeCoverageBoard"
 import { useWorkspaceContext } from "../../../../auth/workspace-context";
 import { useTranslation } from "../../../../i18n";
 import { newSystemFlowPath } from "../../../flow-navigation";
-import { workspaceIdForRoute } from "../../../route-workspace";
+import { workspaceIdForRoute } from "../../../workspace-routing/route-workspace";
 import {
   useFlowsQuery,
   useRunsQuery,
