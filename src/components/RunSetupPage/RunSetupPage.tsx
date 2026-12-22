@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { runApi } from "../../api-modules/apiRuns";
 import type { Flow, SystemReport } from "../../api";
-import { PreRunPreview } from "./PreRunPreview";
+import { PreRunPreview } from "./receipt/PreRunPreview";
 import { SetupStepper, WizardControls } from "./RunSetupControls";
 import { RunSetupStep } from "./setup-steps/RunSetupStep";
 import { selectedEnvironmentReference } from "./runEnvironment";

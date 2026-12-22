@@ -1,5 +1,8 @@
-import type { SetupReadiness, SetupStepKey } from "./setup-steps/runSetupSteps";
-import { useTranslation } from "../../i18n";
+import type {
+  SetupReadiness,
+  SetupStepKey,
+} from "../setup-steps/runSetupSteps";
+import { useTranslation } from "../../../i18n";
 
 export function ReceiptChecklist({
   onJump,
