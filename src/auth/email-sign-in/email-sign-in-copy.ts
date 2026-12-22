@@ -1,4 +1,4 @@
-import type { Locale } from "../i18n";
+import type { Locale } from "../../i18n";
 
 // Copy for the email sign-in screens. Lives outside the shared translation table so it
 // loads only with the lazy sign-in view. "{email}" is filled by fillEmail.
