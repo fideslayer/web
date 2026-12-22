@@ -24,10 +24,39 @@ export type NotApplicableView = {
   reason: string;
 };
 
+/** A GitHub repository that a System links. The registry numbers it with repository_id. */
+export type GithubRepository = {
+  system_id: string;
+  repository_id: number;
+  repository: string;
+};
+
+/** Adds the registry repository_id query parameter when the page knows it. */
+export function withRepositoryId(
+  path: string,
+  repositoryId: number | undefined,
+) {
+  return repositoryId === undefined
+    ? path
+    : `${path}&repository_id=${repositoryId}`;
+}
+
 export const systemApi = {
-  getNotApplicable: (systemId: string, pr: string, sha: string) =>
+  listGithubRepositories: (systemId: string) =>
+    requestApi<GithubRepository[]>(
+      `/systems/${encodeURIComponent(systemId)}/github-repositories`,
+    ),
+  getNotApplicable: (
+    systemId: string,
+    pr: string,
+    sha: string,
+    repositoryId?: number,
+  ) =>
     requestApi<NotApplicableView>(
-      `/systems/${encodeURIComponent(systemId)}/pr-validations/not-applicable?pr_number=${encodeURIComponent(pr)}&sha=${encodeURIComponent(sha)}`,
+      withRepositoryId(
+        `/systems/${encodeURIComponent(systemId)}/pr-validations/not-applicable?pr_number=${encodeURIComponent(pr)}&sha=${encodeURIComponent(sha)}`,
+        repositoryId,
+      ),
     ),
   getSystem: (systemId: string) =>
     requestApi<SystemRecord>(`/systems/${encodeURIComponent(systemId)}`),

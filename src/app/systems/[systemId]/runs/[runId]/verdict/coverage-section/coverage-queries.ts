@@ -5,6 +5,8 @@ import type {
   CoverageItem,
   Reviewer,
 } from "../../../../../../../coverage/coverage-types";
+import { withRepositoryId } from "../../../../../../../api-modules/systems";
+import { useRepositoryId } from "../../../../use-system-repository-id";
 
 /** The registry gate verdict for a commit, with the coverage list added by the trustworthy-verdict epic. */
 export type CoverageGate = {
@@ -22,13 +24,19 @@ const systemPath = (systemId: string) =>
  * @param sha
  */
 export function useCoverageQuery(systemId: string, sha: string) {
+  const { repositoryId, resolving } = useRepositoryId(systemId);
   return useQuery({
-    queryKey: ["pr-validation", systemId, sha],
+    queryKey: ["pr-validation", systemId, sha, repositoryId],
     queryFn: () =>
       requestApi<CoverageGate>(
-        systemPath(systemId) + "/pr-validations?sha=" + encodeURIComponent(sha),
+        withRepositoryId(
+          systemPath(systemId) +
+            "/pr-validations?sha=" +
+            encodeURIComponent(sha),
+          repositoryId,
+        ),
       ),
-    enabled: Boolean(systemId) && /^[0-9a-f]{40}$/.test(sha),
+    enabled: Boolean(systemId) && /^[0-9a-f]{40}$/.test(sha) && !resolving,
     retry: false,
   });
 }
@@ -40,12 +48,16 @@ export function useCoverageQuery(systemId: string, sha: string) {
  */
 export function useStartMissingRuns(systemId: string, sha: string) {
   const client = useQueryClient();
+  const { repositoryId } = useRepositoryId(systemId);
   return useMutation({
     mutationFn: () =>
       requestApi<{ started: { flow_id: string; run_id: string }[] }>(
-        systemPath(systemId) +
-          "/pr-validations/missing-runs?sha=" +
-          encodeURIComponent(sha),
+        withRepositoryId(
+          systemPath(systemId) +
+            "/pr-validations/missing-runs?sha=" +
+            encodeURIComponent(sha),
+          repositoryId,
+        ),
         { method: "POST" },
       ),
     onSuccess: () =>
