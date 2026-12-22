@@ -3,8 +3,7 @@
 export const SYSTEM_NEXT_STEP_TRANSLATIONS_LOCALES = {
   hi: {
     "ui.system.nextStepTitle": "सुझाया गया अगला चरण",
-    "ui.system.setupProgress":
-      "सेटअप प्रगति: {total} में से {completed} चरण पूरे",
+    "ui.system.setupProgress": "सेटअप प्रगति: {total} में से {completed} चरण पूरे",
     "ui.system.setupChecklist": "सिस्टम सेटअप चेकलिस्ट",
     "ui.system.setupChecklistComplete": "पूर्ण",
     "ui.system.setupChecklistEnvironment": "एक परिवेश कॉन्फ़िगर करें",
