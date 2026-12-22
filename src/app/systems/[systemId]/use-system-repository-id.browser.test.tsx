@@ -98,17 +98,26 @@ test("sends the verdict request without repository_id when the list answers 404"
   await vi.waitFor(() => expect(state).toBe("verdict"));
   expect(requestedUrls("/github-repositories")).toHaveLength(1);
   expect(requestedUrls("/pr-validations")).toEqual([verdictUrl]);
-  expect(captureProductAnalyticsEvent).toHaveBeenCalledWith(
+  expect(captureProductAnalyticsEvent).toHaveBeenCalledExactlyOnceWith(
     "system_repository_list_failed",
-  );
-  expect(captureProductAnalyticsEvent).not.toHaveBeenCalledWith(
-    "system_repository_not_linked",
   );
   expect(warn).toHaveBeenCalledExactlyOnceWith(
     "System repository list failed",
     {
       status: 404,
     },
+  );
+});
+
+test("sends the verdict request without repository_id when the list answers 403", async () => {
+  search = `repository=acme/web&sha=${sha}`;
+  listReply = Promise.resolve(json(403, { error: "forbidden" }));
+  mount();
+  await vi.waitFor(() => expect(state).toBe("verdict"));
+  expect(requestedUrls("/github-repositories")).toHaveLength(1);
+  expect(requestedUrls("/pr-validations")).toEqual([verdictUrl]);
+  expect(captureProductAnalyticsEvent).toHaveBeenCalledExactlyOnceWith(
+    "system_repository_list_failed",
   );
 });
 

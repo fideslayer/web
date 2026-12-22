@@ -33,7 +33,7 @@ test("shows the registry error, not the missing text, when the list and the reco
   root.render(
     <QueryClientProvider
       client={
-        new QueryClient({ defaultOptions: { queries: { retry: false } } })
+        new QueryClient({ defaultOptions: { queries: { retryDelay: 0 } } })
       }
     >
       <I18nProvider initialLocale="en">

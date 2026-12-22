@@ -17,7 +17,13 @@ export function repositoryIdOf(
     ?.repository_id;
 }
 
-/** Records a failed list as an error span and warns. The warning still runs when telemetry throws. */
+/** A network error, or a status that a new try may fix: 408, 429 and 5xx. */
+function isTransient(error: unknown) {
+  if (!(error instanceof ApiError)) return true;
+  return error.status === 408 || error.status === 429 || error.status >= 500;
+}
+
+/** Records a failed list in its own error span, then warns. The warning still runs when telemetry throws. */
 function reportListFailure(error: unknown) {
   const status = error instanceof ApiError ? error.status : null;
   let ids: { trace_id?: string; span_id?: string } = {};
@@ -40,7 +46,8 @@ function reportListFailure(error: unknown) {
 /**
  * Resolves the repository in ?repository= to its registry repository_id. "resolving" is true
  * while the System's repository list loads, so callers wait before they send a request.
- * A list that fails after its retries gives no id, and "failed" is true. A 404 (no list route) is an empty list.
+ * A transient failure is retried twice. A list that still fails gives no id and "failed" is true;
+ * that failure is reported once, after the last try. A 404 (no list route) is an empty list, with no retry.
  * @param systemId
  */
 export function useRepositoryId(systemId: string) {
@@ -57,10 +64,18 @@ export function useRepositoryId(systemId: string) {
           return repositories;
         })
         .catch((error: unknown): GithubRepository[] => {
-          reportListFailure(error);
-          if (error instanceof ApiError && error.status === 404) return [];
+          if (error instanceof ApiError && error.status === 404) {
+            reportListFailure(error);
+            return [];
+          }
           throw error;
         }),
+    // Reporting here, not in queryFn, keeps one event per failed list, not one per try.
+    retry: (failures, error) => {
+      if (failures < 2 && isTransient(error)) return true;
+      reportListFailure(error);
+      return false;
+    },
     enabled,
     // The list stays for the page visit. A failed refetch keeps the last good data.
     staleTime: Infinity,

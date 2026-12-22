@@ -72,7 +72,7 @@ afterEach(() => {
 
 function mount() {
   const client = new QueryClient({
-    defaultOptions: { queries: { retry: 2, retryDelay: 0 } },
+    defaultOptions: { queries: { retryDelay: 0 } },
   });
   root.render(
     <QueryClientProvider client={client}>
@@ -83,7 +83,7 @@ function mount() {
 
 test("retries a failed list and sends repository_id when the retry answers", async () => {
   search = `repository=acme/web&sha=${sha}`;
-  const answers = [json(500, { error: "down" }), json(200, linked)];
+  const answers = [json(503, { error: "down" }), json(200, linked)];
   listReply = async () => answers.shift() ?? json(200, []);
   mount();
   await vi.waitFor(() => expect(state).toBe("verdict"));
@@ -100,12 +100,11 @@ test("sends the verdict request without repository_id when every list try fails"
   await vi.waitFor(() => expect(state).toBe("verdict"));
   expect(requestedUrls("/github-repositories")).toHaveLength(3);
   expect(requestedUrls("/pr-validations")).toEqual([verdictUrl]);
-  expect(console.warn).toHaveBeenLastCalledWith(
+  expect(console.warn).toHaveBeenCalledExactlyOnceWith(
     "System repository list failed",
     { status: 500 },
   );
-  expect(captureProductAnalyticsEvent).toHaveBeenCalledTimes(3);
-  expect(captureProductAnalyticsEvent).toHaveBeenCalledWith(
+  expect(captureProductAnalyticsEvent).toHaveBeenCalledExactlyOnceWith(
     "system_repository_list_failed",
   );
 });
@@ -131,7 +130,7 @@ test("shows the gate error when every list try fails and the verdict finds no ru
   fetchMock.mockImplementation(async (url: string) =>
     url.includes("/github-repositories")
       ? json(500, { error: "down" })
-      : json(404, { reason: "no_run" }),
+      : json(400, { reason: "no_run" }),
   );
   mount();
   await vi.waitFor(() => expect(state).toBe("error"));
