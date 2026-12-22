@@ -7,8 +7,8 @@ import { SwissAuthLayout } from "../../auth/SwissAuthLayout";
 import type { EmailSignInCopy } from "../../auth/email-sign-in/email-sign-in-copy";
 import { fillEmail } from "../../auth/email-sign-in/email-sign-in-copy";
 import { ArrowIcon, CheckIcon } from "./email-sign-in-icons";
-import "./universal-email-sign-in.css";
-import "./universal-email-link-sent.css";
+import "./styles/universal-email-sign-in.css";
+import "./styles/universal-email-link-sent.css";
 
 // Body of the "2 / 2 Check inbox" screen. The parent wraps it in SwissAuthLayout.
 function LinkSentContent({
