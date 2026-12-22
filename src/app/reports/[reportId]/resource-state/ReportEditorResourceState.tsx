@@ -1,5 +1,5 @@
 import { Alert, Button, Group, Loader, Stack, Text } from "@mantine/core";
-import { useTranslation } from "../../../i18n";
+import { useTranslation } from "../../../../i18n";
 import type { ReportEditorResourceState as ResourceState } from "./report-editor-resource-state";
 
 type ReportEditorResourceStateProperties = {
