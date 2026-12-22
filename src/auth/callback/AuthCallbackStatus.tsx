@@ -1,6 +1,6 @@
 import "./auth-callback-status.css";
 import { useTranslation } from "../../i18n";
-import { AuthScreen } from "../AuthScreen";
+import { AuthScreen } from "../screens/AuthScreen";
 
 const CALLBACK_STEPS = [
   "app.auth.callback.step.verifyIdentity",
