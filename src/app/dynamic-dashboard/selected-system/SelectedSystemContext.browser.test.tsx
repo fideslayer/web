@@ -1,7 +1,7 @@
 import { act } from "react";
 import { expect, test, vi } from "vitest";
 import { page } from "vitest/browser";
-import { store } from "../store";
+import { store } from "../../store";
 import {
   setup,
   setWorkspace,
@@ -101,7 +101,7 @@ test("unknown, deleted or inaccessible IDs are cleared and never sent", async ()
   const { runtime, selection, send } = setup();
   await expect.element(page.getByTestId("copilot-chat-textarea")).toBeVisible();
   const { selectSystem } =
-    await import("../../features/system-navigation/system-navigation-slice");
+    await import("../../../features/system-navigation/system-navigation-slice");
   act(() => {
     store.dispatch(selectSystem("deleted-or-forged"));
   });

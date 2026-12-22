@@ -1,15 +1,15 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button } from "@mantine/core";
-import { workspaceUrlSegment } from "../auth/workspace-url";
-import { useTranslation } from "../i18n";
-import { CreateMenu } from "../components/CreateMenu/CreateMenu";
-import { ProfileMenu } from "../components/ProfileMenu/ProfileMenu";
-import { WorkspaceSwitcher } from "../components/WorkspaceSwitcher/WorkspaceSwitcher";
-import type { RegistryWorkspaceImportPlan } from "../workspaceImportPlan";
-import { APP_PATHS } from "./paths";
-import { runSetupPathForSystem } from "./runs/new/run-setup-system-path";
-import { systemReportCreationPathForSystem } from "./system-report-navigation";
+import { workspaceUrlSegment } from "../../auth/workspace-url";
+import { useTranslation } from "../../i18n";
+import { CreateMenu } from "../../components/CreateMenu/CreateMenu";
+import { ProfileMenu } from "../../components/ProfileMenu/ProfileMenu";
+import { WorkspaceSwitcher } from "../../components/WorkspaceSwitcher/WorkspaceSwitcher";
+import type { RegistryWorkspaceImportPlan } from "../../workspaceImportPlan";
+import { APP_PATHS } from "../paths";
+import { runSetupPathForSystem } from "../runs/new/run-setup-system-path";
+import { systemReportCreationPathForSystem } from "../system-report-navigation";
 
 interface NavbarControlsProps {
   activeSystemId: string | null;

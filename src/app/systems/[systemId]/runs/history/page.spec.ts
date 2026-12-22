@@ -21,12 +21,18 @@ describe("SystemRunHistoryPage controls", () => {
         new URL("./SystemRunHistoryContent.tsx", import.meta.url),
         "utf8",
       ),
-      readFile(new URL("./RunHistoryFilters.tsx", import.meta.url), "utf8"),
+      readFile(
+        new URL("./filters/RunHistoryFilters.tsx", import.meta.url),
+        "utf8",
+      ),
       readFile(
         new URL("./pagination/HistoryPager.tsx", import.meta.url),
         "utf8",
       ),
-      readFile(new URL("./RunHistoryResetButton.tsx", import.meta.url), "utf8"),
+      readFile(
+        new URL("./filters/RunHistoryResetButton.tsx", import.meta.url),
+        "utf8",
+      ),
       readFile(
         new URL("./pagination/RunHistoryResultControls.tsx", import.meta.url),
         "utf8",

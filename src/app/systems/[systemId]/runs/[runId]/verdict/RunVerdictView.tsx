@@ -1,4 +1,4 @@
-import { useArtifactSource } from "../../../../../../artifact-access";
+import { useArtifactSource } from "../../../../../../artifact-access/artifact-access";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Evidence } from "../../../../../../apiTypes";

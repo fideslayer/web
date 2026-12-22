@@ -1,5 +1,5 @@
 import { Button, Group } from "@mantine/core";
-import { useTranslation } from "../../../../../i18n";
+import { useTranslation } from "../../../../../../i18n";
 
 type RunHistoryResetButtonProps = {
   disabled: boolean;

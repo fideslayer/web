@@ -34,7 +34,7 @@ test("the app route and shell synchronize the selected workspace with the URL", 
     read("app/AppShell.tsx"),
   ].join("\n");
   const workspaceUrlSynchronizer = read("app/WorkspaceUrlSynchronizer.tsx");
-  const navbarControls = read("app/NavbarControls.tsx");
+  const navbarControls = read("app/navbar-controls/NavbarControls.tsx");
   const onboardingPage = read("app/onboarding-page.tsx");
   const systemOverviewDashboard = read(
     "components/SystemOverviewDashboard/SystemOverviewDashboard.tsx",

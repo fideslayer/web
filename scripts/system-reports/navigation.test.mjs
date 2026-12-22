@@ -19,7 +19,7 @@ test("a System page links to its scoped Reports page", () => {
     "next/system-routes/SystemReportsRoute.tsx",
   );
   const reportsPagePath = "app/systems/[systemId]/reports/page.tsx";
-  const routeWorkspacePath = "app/route-workspace.ts";
+  const routeWorkspacePath = "app/workspace-routing/route-workspace.ts";
   const newFlowPagePath =
     "app/workspaces/[workspaceId]/systems/[systemId]/flow/new/page.tsx";
   const flowFormPath = "components/FlowForm/FlowForm.tsx";

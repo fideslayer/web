@@ -1,8 +1,8 @@
 import { act } from "react";
 import { expect, test, vi } from "vitest";
 import { page } from "vitest/browser";
-import { store } from "../store";
-import { selectSystem } from "../../features/system-navigation/system-navigation-slice";
+import { store } from "../../store";
+import { selectSystem } from "../../../features/system-navigation/system-navigation-slice";
 import {
   setup,
   setWorkspace,

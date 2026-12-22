@@ -12,7 +12,7 @@ import {
 } from "@mantine/core";
 import { useWorkspaceContext } from "../../../../auth/workspace-context";
 import { newSystemFlowPath } from "../../../flow-navigation";
-import { workspaceIdForRoute } from "../../../route-workspace";
+import { workspaceIdForRoute } from "../../../workspace-routing/route-workspace";
 import {
   useFlowsQuery,
   useSystemReportsQuery,

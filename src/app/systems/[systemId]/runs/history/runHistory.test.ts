@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Flow, Run } from "../../../../../api";
 import { filterSystemRuns } from "./runHistory";
-import { DEFAULT_SYSTEM_RUN_HISTORY_FILTERS } from "./historyFilterState";
+import { DEFAULT_SYSTEM_RUN_HISTORY_FILTERS } from "./filters/historyFilterState";
 
 function makeRun({
   created_at,
