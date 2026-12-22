@@ -11,8 +11,8 @@ import {
 } from "./reportResult";
 import { deriveReportAnswerEntries } from "./reportAnswers";
 import { deriveRunTiming } from "./runTiming";
-import { DecisionMetrics } from "./DecisionMetrics";
-import { ReleaseDecisionPanel } from "./ReleaseDecisionPanel"; // screenshot-policy: nonvisual-query-rewire
+import { DecisionMetrics } from "./decision-panels/DecisionMetrics";
+import { ReleaseDecisionPanel } from "./decision-panels/ReleaseDecisionPanel"; // screenshot-policy: nonvisual-query-rewire
 import { EvidenceBundleChecklist, ReportAnswers } from "./ReportSections";
 import { ReportDetails } from "./ReportDetails";
 import { HelpLabel, HelpTooltip } from "../HelpTooltip/HelpTooltip";

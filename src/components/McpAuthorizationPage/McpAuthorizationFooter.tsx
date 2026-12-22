@@ -4,7 +4,7 @@ import {
   sendDecision,
   type AccessPreset,
   type AuthorizationRequest,
-} from "../../auth/mcp-authorization-request";
+} from "../../auth/mcp-authorization/mcp-authorization-request";
 import { useTranslation } from "../../i18n";
 import { MCP_AUTHORIZATION_COPY } from "./mcp-authorization-copy";
 

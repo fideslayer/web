@@ -7,10 +7,10 @@ import { EmailEntryContent } from "../components/UniversalEmailSignInPage/EmailE
 import type { EmailEntryPhase } from "../components/UniversalEmailSignInPage/EmailEntryContent";
 import { LinkSentScreen } from "../components/UniversalEmailSignInPage/LinkSentContent";
 import { useTranslation } from "../i18n";
-import { LazyEmailCodeEntry } from "./EmailCodeEntryOnDemand";
-import { EMAIL_SIGN_IN_COPY } from "./email-sign-in-copy";
+import { LazyEmailCodeEntry } from "./email-sign-in/EmailCodeEntryOnDemand";
+import { EMAIL_SIGN_IN_COPY } from "./email-sign-in/email-sign-in-copy";
 import { sendMagicLink } from "./magic-link";
-import { useSendEmailCode } from "./use-send-email-code";
+import { useSendEmailCode } from "./email-sign-in/use-send-email-code";
 import { SwissAuthLayout } from "./SwissAuthLayout";
 import type { SignInState } from "./sign-in-state/last-sign-in";
 import { captureSignInEvent } from "./sign-in-state/sign-in-events";

@@ -16,12 +16,12 @@ import {
   useFlowsQuery,
   useSystemReportsQuery,
 } from "../../../queries/flowsAndRuns";
-import { ReportCatalogSearchControls } from "./ReportCatalogSearchControls";
-import { SystemReportCatalogItem } from "./SystemReportCatalogItem";
+import { ReportCatalogSearchControls } from "./catalog/ReportCatalogSearchControls";
+import { SystemReportCatalogItem } from "./catalog/SystemReportCatalogItem";
 import { SystemReportCreationAction } from "./SystemReportCreationAction";
 import { SystemReportEmptyState } from "./SystemReportEmptyState";
 import { SystemReportFlowCreationAction } from "./SystemReportFlowCreationAction";
-import { useSystemReportCatalogFilters } from "./useSystemReportCatalogFilters";
+import { useSystemReportCatalogFilters } from "./catalog/useSystemReportCatalogFilters";
 
 export function SystemReportsPage() {
   const { t } = useTranslation();

@@ -6,10 +6,10 @@ import { join } from "node:path";
 
 test("flow setup chooses a System and resolves its default environment internally", () => {
   const integratedSetup = read(
-    "components/RunSetupPage/IntegratedEnvironmentSetup.tsx",
+    "components/RunSetupPage/setup-steps/IntegratedEnvironmentSetup.tsx",
   );
   const runEnvironment = read("components/RunSetupPage/runEnvironment.ts");
-  const steps = read("components/RunSetupPage/runSetupSteps.tsx");
+  const steps = read("components/RunSetupPage/setup-steps/runSetupSteps.tsx");
   const page = read("components/RunSetupPage/RunSetupPage.tsx");
   const receipt = read("components/RunSetupPage/PreRunPreview.tsx");
   const surface = `${integratedSetup}\n${runEnvironment}`;
@@ -81,7 +81,7 @@ test("flow setup chooses a System and resolves its default environment internall
 });
 test("run setup creates ready Runs from selected saved Flows", () => {
   const setup = read("components/RunSetupPage/RunSetupPage.tsx");
-  const steps = read("components/RunSetupPage/runSetupSteps.tsx");
+  const steps = read("components/RunSetupPage/setup-steps/runSetupSteps.tsx");
   const receipt = read("components/RunSetupPage/PreRunPreview.tsx");
   assert.match(
     setup,
@@ -229,7 +229,7 @@ test("Report creation leads directly into a preselected Run", () => {
 
 test("validation setup keeps Flow auth configuration out of the System step", () => {
   const systemSetup = read(
-    "components/RunSetupPage/IntegratedEnvironmentSetup.tsx",
+    "components/RunSetupPage/setup-steps/IntegratedEnvironmentSetup.tsx",
   );
   const runEnvironment = read("components/RunSetupPage/runEnvironment.ts");
   const environmentPreview = runEnvironment.slice(

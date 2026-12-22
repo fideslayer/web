@@ -1,6 +1,6 @@
-import type { SetupReadiness } from "./runSetupSteps";
+import type { SetupReadiness } from "./setup-steps/runSetupSteps";
 import type { RunPreview } from "./runSetup";
-import { HelpLabel, SetupHelp } from "./SetupHelp";
+import { HelpLabel, SetupHelp } from "./setup-steps/SetupHelp";
 import { RunReceiptDetails } from "./RunReceiptDetails";
 import { ReceiptChecklist, RunPhases } from "./RunReceiptSections";
 import { useTranslation } from "../../i18n";
