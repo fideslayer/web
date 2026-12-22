@@ -5,15 +5,15 @@ import { createRoot } from "react-dom/client";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, expect, test, vi } from "vitest";
 import { page } from "vitest/browser";
-import { api } from "../../../api";
-import type { Flow } from "../../../apiTypes";
-import { I18nProvider } from "../../../i18n";
-import { FlowDiagram } from "./FlowDiagram";
-import { FlowPage } from "./page";
+import { api } from "../../../../api";
+import type { Flow } from "../../../../apiTypes";
+import { I18nProvider } from "../../../../i18n";
+import { FlowDiagram } from "../FlowDiagram";
+import { FlowPage } from "../page";
 
-vi.mock("../../../api", { spy: true });
-vi.mock("../../hooks", () => ({ useAppSelector: () => false }));
-vi.mock("../../../auth/workspace-context", () => ({
+vi.mock("../../../../api", { spy: true });
+vi.mock("../../../hooks", () => ({ useAppSelector: () => false }));
+vi.mock("../../../../auth/workspace-context", () => ({
   useWorkspaceContext: () => ({ selectedWorkspaceId: "workspace-fixture" }),
 }));
 

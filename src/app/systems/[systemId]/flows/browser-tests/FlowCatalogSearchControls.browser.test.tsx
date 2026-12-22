@@ -3,8 +3,8 @@ import { createRoot } from "react-dom/client";
 import { useState } from "react";
 import { afterEach, expect, test } from "vitest";
 import { page } from "vitest/browser";
-import { I18nProvider } from "../../../../i18n";
-import { FlowCatalogSearchControls } from "./FlowCatalogSearchControls";
+import { I18nProvider } from "../../../../../i18n";
+import { FlowCatalogSearchControls } from "../FlowCatalogSearchControls";
 
 let container: HTMLDivElement | undefined;
 let root: ReturnType<typeof createRoot> | undefined;

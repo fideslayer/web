@@ -5,9 +5,9 @@ import { MemoryRouter } from "react-router-dom";
 import { afterEach, expect, test, vi } from "vitest";
 import { page } from "vitest/browser";
 
-import { I18nProvider } from "../../../i18n";
+import { I18nProvider } from "../../../../i18n";
 
-import { FlowRunAction } from "./FlowRunAction";
+import { FlowRunAction } from "../FlowRunAction";
 
 let container: HTMLDivElement | undefined;
 let queryClient: QueryClient | undefined;

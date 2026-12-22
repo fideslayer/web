@@ -4,9 +4,9 @@ import { createRoot } from "react-dom/client";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, expect, test, vi } from "vitest";
 import { page } from "vitest/browser";
-import { I18nProvider } from "../../../../i18n";
-import { runs } from "../../../../stories/sampleData";
-import { FlowCatalogRunActions } from "./FlowCatalogRunActions";
+import { I18nProvider } from "../../../../../i18n";
+import { runs } from "../../../../../stories/sampleData";
+import { FlowCatalogRunActions } from "../FlowCatalogRunActions";
 
 let container: HTMLDivElement | undefined;
 let queryClient: QueryClient | undefined;

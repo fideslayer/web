@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { publicAuthServiceOrigin } from "./auth-service-origin";
+import { publicAuthServiceOrigin } from "../auth-service/auth-service-origin";
 
 describe("publicAuthServiceOrigin", () => {
   it("accepts an https origin and drops any path", () => {

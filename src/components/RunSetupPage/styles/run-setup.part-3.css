@@ -1,6 +1,5 @@
 .receipt-section {
-  border-top: var(--fl-stroke-width-default) solid
-    var(--fl-color-border-default);
+  border-top: var(--fl-stroke-width-default) solid var(--fl-color-rule);
   padding-top: var(--fl-layout-space-3);
 }
 .start-run-button {
@@ -9,19 +8,19 @@
   width: 100%;
 }
 .receipt-footnote {
-  color: var(--fl-color-text-muted);
+  color: var(--fl-color-muted);
   font-size: var(--fl-typography-font-size-body-xs);
   line-height: var(--fl-typography-line-height-default);
   margin: calc(-1 * var(--fl-layout-space-1-5)) 0 0;
 }
 .run-phases {
-  background: var(--fl-color-bg-default);
-  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
-  border-radius: 0.75rem;
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
   padding: var(--fl-layout-space-3);
 }
 .run-phases ol {
-  color: var(--fl-color-text-muted);
+  color: var(--fl-color-muted);
   display: grid;
   gap: var(--fl-layout-space-1-5);
   margin: var(--fl-layout-space-2) 0 0;
@@ -39,7 +38,6 @@
   }
   .setup-stepper li {
     border-right: 0;
-    border-bottom: var(--fl-stroke-width-default) solid
-      var(--fl-color-border-default);
+    border-bottom: var(--fl-stroke-width-default) solid var(--fl-color-rule);
   }
 }
