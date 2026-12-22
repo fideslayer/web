@@ -1,5 +1,5 @@
-import type { Evidence } from "../../api"; // screenshot-policy: nonvisual-query-rewire
-import { isRecord } from "../../type-guards";
+import type { Evidence } from "../../../api"; // screenshot-policy: nonvisual-query-rewire
+import { isRecord } from "../../../type-guards";
 import {
   buildEvidenceLabelIndex,
   humanizeReportKey,
