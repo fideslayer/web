@@ -1,5 +1,5 @@
-import { HelpLabel } from "../HelpTooltip/HelpTooltip";
-import { useTranslation } from "../../i18n";
+import { HelpLabel } from "../../HelpTooltip/HelpTooltip";
+import { useTranslation } from "../../../i18n";
 
 export function LogsSection({
   devMode = false,

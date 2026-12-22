@@ -1,7 +1,7 @@
-import type { Evidence } from "../../api";
-import { useTranslation } from "../../i18n";
-import type { TranslationKey } from "../../i18n";
-import { HelpLabel } from "../HelpTooltip/HelpTooltip";
+import type { Evidence } from "../../../api";
+import { useTranslation } from "../../../i18n";
+import type { TranslationKey } from "../../../i18n";
+import { HelpLabel } from "../../HelpTooltip/HelpTooltip";
 
 const statusLabel: Record<
   Evidence["adapter_status"]["adapter_status"],

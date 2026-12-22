@@ -7,9 +7,9 @@ import {
   LangSmithSection,
   RunLinks,
 } from "./RunDetailSections";
-import { LogsSection } from "./LogsSection";
-import { AdapterStatusSection } from "./AdapterStatusSection";
-import { EvidenceCaptureSummary } from "./EvidenceCaptureSummary";
+import { LogsSection } from "./logs/LogsSection";
+import { AdapterStatusSection } from "./adapter-status/AdapterStatusSection";
+import { EvidenceCaptureSummary } from "./evidence/EvidenceCaptureSummary";
 import { apiOnlyArtifactSummary } from "../../stories/evidence-fixtures/artifactSummaries";
 
 const meta = {

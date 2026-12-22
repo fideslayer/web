@@ -1,7 +1,7 @@
-import type { Evidence } from "../../api";
-import { ArtifactLink } from "../ArtifactLink/ArtifactLink";
-import { HelpLabel } from "../HelpTooltip/HelpTooltip";
-import { useTranslation } from "../../i18n";
+import type { Evidence } from "../../../api";
+import { ArtifactLink } from "../../ArtifactLink/ArtifactLink";
+import { HelpLabel } from "../../HelpTooltip/HelpTooltip";
+import { useTranslation } from "../../../i18n";
 
 export function EvidenceCaptureSummary({
   summary,

@@ -3,7 +3,7 @@ import { useTranslation } from "../../i18n";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 import { deriveReportAnswerEntries, deriveReportAnswerEntriesFromAnswers, deriveReportAnswerReviewSummary } from "../ReportSurface/reportAnswers";
 import { ReportAnswers } from "../ReportSurface/ReportSections";
-import { AgentReportReviewSummary } from "./AgentReportReviewSummary";
+import { AgentReportReviewSummary } from "./agent-report/AgentReportReviewSummary";
 import "../ReportSurface/report-result.css";
 
 export function RunLinks({
