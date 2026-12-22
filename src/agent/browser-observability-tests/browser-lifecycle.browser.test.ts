@@ -1,4 +1,4 @@
-vi.mock("./browser-telemetry", { spy: true });
+vi.mock("../browser-telemetry", { spy: true });
 import { expect, test, vi } from "vitest";
 import {
   container,

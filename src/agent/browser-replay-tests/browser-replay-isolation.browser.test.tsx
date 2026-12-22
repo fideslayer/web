@@ -1,7 +1,7 @@
-vi.mock("./browser-telemetry", { spy: true });
+vi.mock("../browser-telemetry", { spy: true });
 import { expect, test, vi } from "vitest";
 import { CopilotKit } from "@copilotkit/react-core/v2";
-import { ProductSurface } from "./browser-product-surface-test-fixture";
+import { ProductSurface } from "../browser-observability-tests/browser-product-surface-test-fixture";
 import {
   root,
   container,
@@ -15,7 +15,7 @@ import {
   messageId,
   secret,
   receipts,
-} from "./browser-observability-test-fixture";
+} from "../browser-observability-tests/browser-observability-test-fixture";
 const serverA = "40000000-0000-4000-8000-000000000004";
 function textRun(id: string, message: string) {
   send({ type: "RUN_STARTED", threadId, runId: id });

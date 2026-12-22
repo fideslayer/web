@@ -5,9 +5,9 @@ import {
 } from "@ag-ui/client";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, vi } from "vitest";
-import { subscribeBrowserObservability } from "./browser-observability";
-import { emitBrowserReceipt } from "./browser-telemetry";
-import { clientEnv } from "../env";
+import { subscribeBrowserObservability } from "../browser-observability";
+import { emitBrowserReceipt } from "../browser-telemetry";
+import { clientEnv } from "../../env";
 
 export const threadId = "10000000-0000-4000-8000-000000000001";
 export const runId = "20000000-0000-4000-8000-000000000002";

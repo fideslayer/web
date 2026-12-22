@@ -1,12 +1,12 @@
-vi.mock("./browser-telemetry", { spy: true });
+vi.mock("../browser-telemetry", { spy: true });
 import { expect, test, vi } from "vitest";
-import { I18nProvider } from "../i18n";
+import { I18nProvider } from "../../i18n";
 import {
   CopilotKit,
   CopilotChat,
   CopilotChatView,
 } from "@copilotkit/react-core/v2";
-import { AgentChatView } from "./AgentChatView";
+import { AgentChatView } from "../AgentChatView";
 import type { ComponentProps } from "react";
 import {
   root,
@@ -21,7 +21,7 @@ import {
   messageId,
   secret,
   receipts,
-} from "./browser-observability-test-fixture";
+} from "../browser-observability-tests/browser-observability-test-fixture";
 
 const serverA = "40000000-0000-4000-8000-000000000004";
 const serverB = "50000000-0000-4000-8000-000000000005";
