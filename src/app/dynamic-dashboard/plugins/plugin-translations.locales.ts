@@ -1,4 +1,4 @@
-import { CLOCK_TRANSLATIONS_LOCALES } from "./clock/clock.translation.locales";
+import { CLOCK_TRANSLATIONS_LOCALES } from "./clock/i18n/clock.translation.locales";
 import { WORKSPACE_SYSTEMS_TRANSLATIONS_LOCALES } from "./workspace-systems/workspace-systems.translation.locales";
 
 export const PLUGIN_TRANSLATIONS_LOCALES = {
