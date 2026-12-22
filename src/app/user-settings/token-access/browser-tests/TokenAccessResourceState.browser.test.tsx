@@ -2,9 +2,9 @@ import { MantineProvider } from "@mantine/core";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, test, vi } from "vitest";
 import { page } from "vitest/browser";
-import { I18nProvider } from "../../../i18n";
+import { I18nProvider } from "../../../../i18n";
 
-import { TokenAccessResourceState } from "./TokenAccessResourceState";
+import { TokenAccessResourceState } from "../TokenAccessResourceState";
 
 let container: HTMLDivElement | undefined;
 let root: ReturnType<typeof createRoot> | undefined;
