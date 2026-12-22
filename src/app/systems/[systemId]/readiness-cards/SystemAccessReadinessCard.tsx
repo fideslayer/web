@@ -1,7 +1,7 @@
 import { Button, Group, Loader, Stack, Text } from "@mantine/core";
 import Link from "next/link";
-import { useTranslation } from "../../../i18n";
-import { useSystemMembersQuery } from "../../queries/access/systemMembers";
+import { useTranslation } from "../../../../i18n";
+import { useSystemMembersQuery } from "../../../queries/access/systemMembers";
 
 type SystemAccessReadinessCardProperties = {
   settingsPath: string;
