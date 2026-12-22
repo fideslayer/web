@@ -1,4 +1,4 @@
-import type { SystemOverviewCard } from "./systemOverviewTypes";
+import type { SystemOverviewCard } from "../systemOverviewTypes";
 
 export type SystemSetupAction =
   "environment" | "flow" | "report" | "run" | null;

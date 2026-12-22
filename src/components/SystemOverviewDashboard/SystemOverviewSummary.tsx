@@ -1,5 +1,5 @@
 import { useTranslation } from "../../i18n";
-import { systemSetupAction } from "./systemSetupAction";
+import { systemSetupAction } from "./setup-action/systemSetupAction";
 import type { SystemOverviewCard } from "./systemOverviewTypes";
 
 interface SystemOverviewSummaryProps {
