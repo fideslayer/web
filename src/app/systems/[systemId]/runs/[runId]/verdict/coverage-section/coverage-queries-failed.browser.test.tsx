@@ -1,11 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import {
-  RepositoryIdUnavailableError,
-  useCoverageQuery,
-  useStartMissingRuns,
-} from "./coverage-queries";
+import { useCoverageQuery, useStartMissingRuns } from "./coverage-queries";
 
 const sha = "a".repeat(40);
 let search = "";
@@ -84,16 +80,21 @@ function mount() {
   );
 }
 
-test("sends no coverage request when the repository list failed, and the query is in error", async () => {
+test("sends the coverage request without repository_id when the repository list failed", async () => {
   mount();
-  await vi.waitFor(() => expect(query?.isError).toBe(true));
-  expect(query?.error).toBeInstanceOf(RepositoryIdUnavailableError);
-  expect(requestedUrls("/pr-validations")).toEqual([]);
+  await vi.waitFor(() =>
+    expect(requestedUrls("/pr-validations")).toHaveLength(1),
+  );
+  expect(requestedUrls("/pr-validations")[0]).not.toContain("repository_id");
 });
 
-test("rejects a start-missing-runs request when the repository list failed, and sends no POST", async () => {
+test("posts missing-runs without repository_id when the repository list failed", async () => {
   mount();
-  await vi.waitFor(() => expect(query?.isError).toBe(true));
-  await expect(startRun()).rejects.toBeInstanceOf(RepositoryIdUnavailableError);
-  expect(requestedUrls("/missing-runs")).toEqual([]);
+  await vi.waitFor(() =>
+    expect(requestedUrls("/github-repositories")).toHaveLength(3),
+  );
+  await startRun();
+  const posts = requestedUrls("/missing-runs");
+  expect(posts).toHaveLength(1);
+  expect(posts[0]).not.toContain("repository_id");
 });

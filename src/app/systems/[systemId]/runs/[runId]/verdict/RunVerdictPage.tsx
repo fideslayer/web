@@ -12,6 +12,7 @@ import {
 } from "./run-verdict-state";
 import { VerdictHeader } from "./header/VerdictHeader";
 import { RunVerdictView } from "./RunVerdictView";
+import { RepositoryListNotice } from "../../../repository-list-notice";
 
 export function RunVerdictPage() {
   const parameters = useParams<Record<string, string>>() ?? {};
@@ -37,18 +38,21 @@ export function RunVerdictPage() {
   );
 
   return (
-    <RunVerdictView
-      state={state}
-      evidence={evidence}
-      runId={runId}
-      runHref={runHref}
-      reportHref={reportHref}
-      enforcement={readEnforcementOffParams(params)}
-      counts={counts}
-      figuresPending={state === "no-go" && reportQuery.isPending}
-      header={(subtitle) => (
-        <VerdictHeader runHref={runHref} runId={runId} target={subtitle} />
-      )}
-    />
+    <>
+      <RepositoryListNotice systemId={systemId} />
+      <RunVerdictView
+        state={state}
+        evidence={evidence}
+        runId={runId}
+        runHref={runHref}
+        reportHref={reportHref}
+        enforcement={readEnforcementOffParams(params)}
+        counts={counts}
+        figuresPending={state === "no-go" && reportQuery.isPending}
+        header={(subtitle) => (
+          <VerdictHeader runHref={runHref} runId={runId} target={subtitle} />
+        )}
+      />
+    </>
   );
 }

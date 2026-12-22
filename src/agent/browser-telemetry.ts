@@ -1,5 +1,6 @@
 import {
   context,
+  isSpanContextValid,
   trace,
   type Attributes,
   type Context,
@@ -59,9 +60,14 @@ export function bestEffort(work: () => void): void {
   try {
     work();
   } catch (error) {
-    /* Telemetry is intentionally lossy. Only the error name is logged, once. */
+    /* Telemetry is intentionally lossy. Only the error name and the active trace ids are logged, once. */
+    const spanContext = trace.getActiveSpan()?.spanContext();
+    const live =
+      spanContext && isSpanContextValid(spanContext) ? spanContext : null;
     console.warn("Browser telemetry dropped an event", {
       name: error instanceof Error ? error.name : "unknown",
+      trace_id: live?.traceId ?? null,
+      span_id: live?.spanId ?? null,
     });
   }
 }

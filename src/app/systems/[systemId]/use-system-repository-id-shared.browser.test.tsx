@@ -54,7 +54,7 @@ beforeEach(() => {
   failedNow = false;
   lateFailed = false;
   vi.clearAllMocks();
-  vi.spyOn(console, "warn").mockImplementation(() => undefined);
+  vi.spyOn(console, "error").mockImplementation(() => undefined);
   fetchMock
     .mockReset()
     .mockImplementation(async () => json(listStatus, { error: "down" }));
@@ -76,9 +76,9 @@ test("a 404 from the list is a failure: it is not retried, and it is reported on
   );
   await vi.waitFor(() => expect(failedNow).toBe(true));
   expect(requestedLists()).toHaveLength(1);
-  expect(console.warn).toHaveBeenCalledExactlyOnceWith(
+  expect(console.error).toHaveBeenCalledExactlyOnceWith(
     "System repository list failed",
-    { status: 404, cause: "http" },
+    expect.objectContaining({ status: 404, cause: "http" }),
   );
   expect(captureProductAnalyticsEvent).toHaveBeenCalledExactlyOnceWith(
     "system_repository_list_failed",
@@ -94,7 +94,7 @@ test("a later mount shares the failed list: it neither fetches nor reports again
   );
   await vi.waitFor(() => expect(failedNow).toBe(true));
   const lists = requestedLists().length;
-  const warnings = vi.mocked(console.warn).mock.calls.length;
+  const warnings = vi.mocked(console.error).mock.calls.length;
   const events = vi.mocked(captureProductAnalyticsEvent).mock.calls.length;
   root.render(
     <QueryClientProvider client={client}>
@@ -105,6 +105,6 @@ test("a later mount shares the failed list: it neither fetches nor reports again
   await vi.waitFor(() => expect(lateFailed).toBe(true));
   await new Promise((resolve) => setTimeout(resolve, 50));
   expect(requestedLists()).toHaveLength(lists);
-  expect(vi.mocked(console.warn).mock.calls).toHaveLength(warnings);
+  expect(vi.mocked(console.error).mock.calls).toHaveLength(warnings);
   expect(captureProductAnalyticsEvent).toHaveBeenCalledTimes(events);
 });

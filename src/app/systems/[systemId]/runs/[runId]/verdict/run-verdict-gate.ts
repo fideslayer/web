@@ -30,8 +30,8 @@ export type GateState =
 export function useGateVerdictState(systemId: string): GateState {
   const commitSha = useSearchParams()?.get("sha") ?? "";
   const hasFullSha = /^[0-9a-f]{40}$/.test(commitSha);
-  const { repositoryId, resolving, failed } = useRepositoryId(systemId);
-  const enabled = Boolean(systemId) && hasFullSha && !resolving && !failed;
+  const { repositoryId, resolving } = useRepositoryId(systemId);
+  const enabled = Boolean(systemId) && hasFullSha && !resolving;
   const gateQuery = useQuery({
     queryKey: ["pr-validation", systemId, commitSha, repositoryId],
     queryFn: () =>
@@ -49,9 +49,6 @@ export function useGateVerdictState(systemId: string): GateState {
     refetchInterval: (query) =>
       query.state.data?.status === "pending" ? 10000 : false,
   });
-  // A verdict read without the repository_id may belong to another repository.
-  // So a failed list is an error, even when the gate answered.
-  if (failed && hasFullSha) return { kind: "error" };
   if (resolving && hasFullSha) return { kind: "loading" };
   return gateStateOf(enabled, gateQuery);
 }

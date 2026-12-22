@@ -1,37 +1,42 @@
 import { bestEffort } from "../agent/browser-telemetry";
+import {
+  currentRegistryAccess,
+  onRegistryAccessMinted,
+} from "../registry/registry-access";
 import { clientEnv as clientEnvironment, viteMode } from "../env";
 
 const endpoint = clientEnvironment.VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT;
 
-// __API_BASE_URL__ is the name older deploy scripts still write; it is read only as a fallback.
-declare global {
-  // The page loader writes these runtime config values onto the global object.
-  var __AUTH_SERVICE_BASE_URL__: string | undefined;
-  var __API_BASE_URL__: string | undefined;
-}
+// Origins that receive W3C trace context. The instrumentations read this array on each request,
+// so origins added later reach them too. The auth service is never listed.
+const traceOrigins: string[] = [];
 
 function traceEndpoint(value: string): string {
   return new URL(value, globalThis.location.origin).toString();
 }
 
 /**
- * Returns trusted API origins that may receive browser W3C trace context.
+ * Returns the origins that may receive browser W3C trace context: the page and the registry.
  * @param browserOrigin The browser origin that initiated the request.
- * @param apiBaseUrl The configured API base URL.
+ * @param registryBaseUrl The registry base URL, or "" for the same origin.
  * @returns The unique origins allowed for trace propagation.
  */
 export function tracePropagationOrigins(
   browserOrigin: string,
-  apiBaseUrl: string,
+  registryBaseUrl: string,
 ): string[] {
-  const apiOrigin = new URL(apiBaseUrl || "/", browserOrigin).origin;
-  return [...new Set([browserOrigin, apiOrigin])];
+  const registryOrigin = new URL(registryBaseUrl || "/", browserOrigin).origin;
+  return [...new Set([browserOrigin, registryOrigin])];
 }
 
-function configuredAuthServiceBaseUrl(): string {
-  return (
-    globalThis.__AUTH_SERVICE_BASE_URL__ ?? globalThis.__API_BASE_URL__ ?? ""
-  );
+/** Adds the origins of the registry in use. The registry is per workspace, so this runs per token. */
+function allowCurrentRegistry(): void {
+  const registryBaseUrl = currentRegistryAccess()?.baseUrl ?? "";
+  for (const origin of tracePropagationOrigins(
+    globalThis.location.origin,
+    registryBaseUrl,
+  ))
+    if (!traceOrigins.includes(origin)) traceOrigins.push(origin);
 }
 
 /**
@@ -92,21 +97,20 @@ async function startBrowserTracing(otlpEndpoint: string): Promise<void> {
       contextManager: new ZoneContextManager(),
     });
 
-    const propagationOrigins = tracePropagationOrigins(
-      globalThis.location.origin,
-      configuredAuthServiceBaseUrl(),
-    );
+    // A token minted before this point is read now; later mints add their registry.
+    allowCurrentRegistry();
+    onRegistryAccessMinted(allowCurrentRegistry);
 
     registerInstrumentations({
       instrumentations: [
         new DocumentLoadInstrumentation(),
         new FetchInstrumentation({
           ignoreUrls: ["/v1/traces"],
-          propagateTraceHeaderCorsUrls: propagationOrigins,
+          propagateTraceHeaderCorsUrls: traceOrigins,
         }),
         new XMLHttpRequestInstrumentation({
           ignoreUrls: ["/v1/traces"],
-          propagateTraceHeaderCorsUrls: propagationOrigins,
+          propagateTraceHeaderCorsUrls: traceOrigins,
         }),
       ],
     });

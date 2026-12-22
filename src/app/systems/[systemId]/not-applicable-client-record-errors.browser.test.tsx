@@ -96,22 +96,22 @@ test("shows the registry error when the record request gets no response", async 
   expect(container.textContent).not.toContain("No not-applicable record");
 });
 
-test("sends no record request when the list failed, and shows the registry error", async () => {
-  const record = vi.fn(async () =>
-    json(200, {
-      pr_number: 12,
-      head_sha: "b".repeat(40),
-      reason: "Only the record reason.",
-    }),
-  );
-  answer(async () => json(500, { error: "down" }), record);
+test("after a failed list, sends the record request without repository_id and shows the registry error", async () => {
+  vi.spyOn(console, "warn").mockImplementation(() => undefined);
+  const fetchMock = vi.fn(async () => json(500, { error: "down" }));
+  vi.stubGlobal("fetch", fetchMock);
   const container = renderPage();
   await vi.waitFor(() =>
     expect(container.textContent).toContain("could not be loaded"),
   );
-  await new Promise((resolve) => setTimeout(resolve, 50));
-  expect(record).not.toHaveBeenCalled();
-  expect(container.textContent).not.toContain("Only the record reason");
+  expect(container.textContent).toContain("could not load the repositories");
+  const recordUrls = fetchMock.mock.calls
+    .map(([url]) => String(url))
+    .filter((url) => !url.includes("/github-repositories"));
+  expect(recordUrls.length).toBeGreaterThan(0);
+  for (const url of recordUrls) {
+    expect(url).not.toContain("repository_id");
+  }
 });
 
 test("keeps the missing text when the record request returns 404", async () => {

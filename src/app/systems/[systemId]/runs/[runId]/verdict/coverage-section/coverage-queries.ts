@@ -18,7 +18,7 @@ export type CoverageGate = {
 const systemPath = (systemId: string) =>
   "/systems/" + encodeURIComponent(systemId);
 
-/** The repository list failed or has not loaded, so no request can carry its repository_id. */
+/** The repository list has not loaded yet, so no POST can carry its repository_id. */
 export class RepositoryIdUnavailableError extends Error {
   override name = "RepositoryIdUnavailableError";
 }
@@ -29,12 +29,10 @@ export class RepositoryIdUnavailableError extends Error {
  * @param sha
  */
 export function useCoverageQuery(systemId: string, sha: string) {
-  const { repositoryId, resolving, failed } = useRepositoryId(systemId);
+  const { repositoryId, resolving } = useRepositoryId(systemId);
   return useQuery({
     queryKey: ["pr-validation", systemId, sha, repositoryId],
     queryFn: () => {
-      // A failed list is an error state here: no request goes out without repository_id.
-      if (failed) throw new RepositoryIdUnavailableError();
       return requestApi<CoverageGate>(
         withRepositoryId(
           systemPath(systemId) +
@@ -56,11 +54,11 @@ export function useCoverageQuery(systemId: string, sha: string) {
  */
 export function useStartMissingRuns(systemId: string, sha: string) {
   const client = useQueryClient();
-  const { repositoryId, resolving, failed } = useRepositoryId(systemId);
+  const { repositoryId, resolving } = useRepositoryId(systemId);
   return useMutation({
     mutationFn: () => {
-      // No POST while the list resolves or after it failed: a run never starts without repository_id.
-      if (resolving || failed) throw new RepositoryIdUnavailableError();
+      // No POST while the list resolves. After a failed list the POST goes out without repository_id.
+      if (resolving) throw new RepositoryIdUnavailableError();
       return requestApi<{ started: { flow_id: string; run_id: string }[] }>(
         withRepositoryId(
           systemPath(systemId) +

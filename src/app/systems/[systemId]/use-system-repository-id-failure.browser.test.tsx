@@ -52,7 +52,7 @@ beforeEach(() => {
   root = createRoot(container);
   state = undefined;
   vi.clearAllMocks();
-  vi.spyOn(console, "warn").mockImplementation(() => undefined);
+  vi.spyOn(console, "error").mockImplementation(() => undefined);
   fetchMock
     .mockReset()
     .mockImplementation(async (url: string) =>
@@ -93,30 +93,34 @@ test("retries a failed list and sends repository_id when the retry answers", asy
   ]);
 });
 
-test("shows the gate error, and sends no verdict request, when every list try fails", async () => {
+test("sends the verdict without repository_id when every list try fails", async () => {
   search = `repository=acme/web&sha=${sha}`;
   listReply = async () => json(500, { error: "down" });
   mount();
-  await vi.waitFor(() => expect(state).toBe("error"));
-  await new Promise((resolve) => setTimeout(resolve, 50));
-  expect(requestedUrls("/pr-validations")).toEqual([]);
+  await vi.waitFor(() => expect(state).toBe("verdict"));
   expect(requestedUrls("/github-repositories")).toHaveLength(3);
-  expect(console.warn).toHaveBeenCalledExactlyOnceWith(
+  expect(requestedUrls("/pr-validations")).toEqual([verdictUrl]);
+  expect(console.error).toHaveBeenCalledExactlyOnceWith(
     "System repository list failed",
-    { status: 500, cause: "http" },
+    {
+      status: 500,
+      cause: "http",
+      trace_id: expect.stringMatching(/^[0-9a-f]{32}$/),
+      span_id: expect.stringMatching(/^[0-9a-f]{16}$/),
+    },
   );
   expect(captureProductAnalyticsEvent).toHaveBeenCalledExactlyOnceWith(
     "system_repository_list_failed",
   );
 });
 
-test("warns with the trace and span ids when a tracer provider is registered", async () => {
+test("logs the span's own trace and span ids when a tracer provider is registered", async () => {
   trace.setGlobalTracerProvider(new WebTracerProvider());
   search = `repository=acme/web&sha=${sha}`;
   listReply = async () => json(500, { error: "down" });
   mount();
-  await vi.waitFor(() => expect(state).toBe("error"));
-  expect(console.warn).toHaveBeenLastCalledWith(
+  await vi.waitFor(() => expect(state).toBe("verdict"));
+  expect(console.error).toHaveBeenLastCalledWith(
     "System repository list failed",
     {
       status: 500,
@@ -127,17 +131,16 @@ test("warns with the trace and span ids when a tracer provider is registered", a
   );
 });
 
-test("shows the gate error when every list try fails and the verdict finds no run", async () => {
+test("reports missing, not error, when the list fails and the registry has no run", async () => {
   search = `repository=acme/web&sha=${sha}`;
   fetchMock.mockImplementation(async (url: string) =>
     url.includes("/github-repositories")
       ? json(500, { error: "down" })
-      : json(400, { reason: "no_run" }),
+      : json(404, { reason: "no_run" }),
   );
   mount();
-  await vi.waitFor(() => expect(state).toBe("error"));
-  const listed = requestedUrls("/github-repositories").length;
+  await vi.waitFor(() => expect(state).toBe("missing"));
   await new Promise((resolve) => setTimeout(resolve, 50));
-  expect(listed).toBe(3);
-  expect(requestedUrls("/github-repositories")).toHaveLength(listed);
+  expect(requestedUrls("/github-repositories")).toHaveLength(3);
+  expect(requestedUrls("/pr-validations")).toEqual([verdictUrl]);
 });

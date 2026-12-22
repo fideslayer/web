@@ -33,7 +33,7 @@ beforeEach(() => {
   document.body.append(container);
   root = createRoot(container);
   search = "repository=acme/web";
-  vi.spyOn(console, "warn").mockImplementation(() => undefined);
+  vi.spyOn(console, "error").mockImplementation(() => undefined);
   trace.setGlobalTracerProvider(
     new WebTracerProvider({
       spanProcessors: [
@@ -72,7 +72,7 @@ test("tags the list failure span with the method and route template", async () =
     vi.fn(async () => new Response("{}", { status: 500 })),
   );
   mount();
-  await vi.waitFor(() => expect(console.warn).toHaveBeenCalled());
+  await vi.waitFor(() => expect(console.error).toHaveBeenCalled());
   const span = ended.find(
     (item) => item.name === "system.repositories.list_failed",
   );
@@ -83,7 +83,7 @@ test("tags the list failure span with the method and route template", async () =
   });
 });
 
-test("warns with cause network when the list gets no response", async () => {
+test("logs with cause network when the list gets no response", async () => {
   vi.stubGlobal(
     "fetch",
     vi.fn(async () => {
@@ -91,8 +91,8 @@ test("warns with cause network when the list gets no response", async () => {
     }),
   );
   mount();
-  await vi.waitFor(() => expect(console.warn).toHaveBeenCalled());
-  expect(console.warn).toHaveBeenCalledWith(
+  await vi.waitFor(() => expect(console.error).toHaveBeenCalled());
+  expect(console.error).toHaveBeenCalledWith(
     "System repository list failed",
     expect.objectContaining({ status: null, cause: "network" }),
   );

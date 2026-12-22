@@ -1,11 +1,15 @@
 import { OTLPTraceExporter } from "@opentelemetry/exporter-trace-otlp-http";
 import { browserEvents, opaqueId } from "../agent/browser-telemetry";
+import {
+  REPOSITORY_LIST_FAILED_SPAN,
+  REPOSITORY_LIST_TEMPLATE,
+} from "./repository-list-span";
 
 type ExportSpans = Parameters<OTLPTraceExporter["export"]>[0];
 type ExportSpan = ExportSpans[number];
 
 /** App spans whose name, route template, method and exception type may leave the browser. */
-const knownAppSpans: readonly string[] = ["system.repositories.list_failed"];
+const knownAppSpans: readonly string[] = [REPOSITORY_LIST_FAILED_SPAN];
 const allowedMethods: readonly string[] = [
   "GET",
   "HEAD",
@@ -14,9 +18,7 @@ const allowedMethods: readonly string[] = [
   "PATCH",
   "DELETE",
 ];
-const allowedTemplates: readonly string[] = [
-  "/systems/{system_id}/github-repositories",
-];
+const allowedTemplates: readonly string[] = [REPOSITORY_LIST_TEMPLATE];
 
 function allowed(list: readonly string[], value: unknown): string | undefined {
   return list.find((item) => item === value);
