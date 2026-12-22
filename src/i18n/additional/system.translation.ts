@@ -12,7 +12,7 @@ import { SYSTEM_FLOW_TRANSLATIONS } from "./system-flow.translation";
 import { SYSTEM_NAVIGATION_TRANSLATIONS } from "./system-navigation.translation";
 import { SYSTEM_NEXT_STEP_TRANSLATIONS } from "./system-next-step.translation";
 import { SYSTEM_RESOURCE_STATE_TRANSLATIONS } from "./resource-state/system-resource-state.translation";
-import { SYSTEM_SETTINGS_TRANSLATIONS } from "./system-settings.translation";
+import { SYSTEM_SETTINGS_TRANSLATIONS } from "./settings/system-settings.translation";
 
 export const SYSTEM_TRANSLATIONS = {
   en: {

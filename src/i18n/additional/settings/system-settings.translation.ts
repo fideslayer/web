@@ -1,6 +1,6 @@
 // cspell:disable
 
-import { SYSTEM_ACCESS_TRANSLATIONS } from "./system-access.translation";
+import { SYSTEM_ACCESS_TRANSLATIONS } from "../system-access.translation";
 
 export const SYSTEM_SETTINGS_TRANSLATIONS = {
   en: {
