@@ -4,7 +4,7 @@ import { Masthead } from "../../components/Masthead";
 import { SectionHeader } from "../../components/SectionHeader";
 import type { EmailEntryPhase } from "../../components/UniversalEmailSignInPage/EmailEntryContent";
 import { useTranslation } from "../../i18n";
-import { authProviderKind } from "../authConfig";
+import { authProviderKind } from "../config/authConfig";
 import { SwissAuthLayout } from "../swiss-layout/SwissAuthLayout";
 import {
   chooseSignInState,
