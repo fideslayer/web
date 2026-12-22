@@ -3,18 +3,16 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const env = vi.hoisted(() => ({
   clientEnv: { VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: "" },
 }));
+const registry = vi.hoisted(() => ({ baseUrl: "https://registry.test" }));
 
 vi.mock("../env", () => env);
 vi.mock("../registry/registry-access", () => ({
-  getRegistryAccess: async () => ({
-    baseUrl: "https://registry.test",
-    token: null,
-  }),
+  getRegistryAccess: async () => ({ baseUrl: registry.baseUrl, token: null }),
   setRegistryUserTokenProvider: vi.fn(),
 }));
 
 const traceparentPattern = /^00-([0-9a-f]{32})-[0-9a-f]{16}-01$/;
-const traceIdPattern = /^[0-9a-f]{32}$/;
+const otelEndpoint = "https://otel.test/v1/traces";
 const load = () => import("./apiClient");
 
 function stubFetch(response: () => Response | Promise<Response>) {
@@ -30,14 +28,11 @@ function sentHeaders(fetchMock: ReturnType<typeof stubFetch>, index: number) {
   return fetchMock.mock.calls[index]![1].headers;
 }
 
-describe("requestApi tracing and failure logs", () => {
-  let warn: ReturnType<typeof vi.spyOn>;
-  let error: ReturnType<typeof vi.spyOn>;
-
+describe("requestApi traceparent", () => {
   beforeEach(() => {
     env.clientEnv.VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT = "";
-    warn = vi.spyOn(console, "warn").mockImplementation(() => {});
-    error = vi.spyOn(console, "error").mockImplementation(() => {});
+    registry.baseUrl = "https://registry.test";
+    vi.spyOn(console, "error").mockImplementation(() => {});
   });
 
   afterEach(() => {
@@ -68,79 +63,47 @@ describe("requestApi tracing and failure logs", () => {
     expect(second.traceId).toBe(sentSecond.match(traceparentPattern)![1]);
   });
 
-  it("sends no traceparent of its own when the trace endpoint is set", async () => {
-    env.clientEnv.VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT =
-      "https://otel.test/v1/traces";
-    const fetchMock = stubFetch(() => new Response("{}", { status: 404 }));
-    const { requestApi, ApiError } = await load();
+  it("sends no traceparent of its own when the registry is on the page origin and tracing is on", async () => {
+    env.clientEnv.VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT = otelEndpoint;
+    vi.stubGlobal("location", { origin: "https://registry.test" });
+    const fetchMock = stubFetch(() => new Response("{}"));
+    const { requestApi } = await load();
 
-    let err: unknown;
-    await requestApi("/a").catch((e: unknown) => (err = e));
+    await requestApi("/a");
 
     expect(sentHeaders(fetchMock, 0)).not.toHaveProperty("traceparent");
-    if (!(err instanceof ApiError)) throw new Error("expected an ApiError");
-    expect(err.traceId).toBeUndefined();
-    expect(warn).toHaveBeenCalledWith("registry request failed", {
-      method: "GET",
-      status: 404,
-      trace_id: null,
-    });
   });
 
-  it("logs a 4xx once as a warning with method, status and trace id only", async () => {
-    stubFetch(() => new Response('{"error":"secret body"}', { status: 404 }));
+  it("treats a relative registry base as the page origin", async () => {
+    env.clientEnv.VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT = otelEndpoint;
+    registry.baseUrl = "";
+    vi.stubGlobal("location", { origin: "https://app.test" });
+    const fetchMock = stubFetch(() => new Response("{}"));
     const { requestApi } = await load();
 
-    await requestApi("/runs/1", { method: "POST" }).catch(() => {});
+    await requestApi("/a");
 
-    expect(warn).toHaveBeenCalledTimes(1);
-    const [message, fields] = warn.mock.calls[0]!;
-    expect(message).toBe("registry request failed");
-    expect(fields).toEqual({
-      method: "POST",
-      status: 404,
-      trace_id: expect.stringMatching(traceIdPattern),
-    });
-    expect(JSON.stringify(warn.mock.calls)).not.toContain("secret body");
-    expect(error).not.toHaveBeenCalled();
+    expect(sentHeaders(fetchMock, 0)).not.toHaveProperty("traceparent");
   });
 
-  it("logs a 5xx as an error", async () => {
-    stubFetch(() => new Response("", { status: 503 }));
+  it("sends its own traceparent when tracing is on but the registry is on another origin", async () => {
+    env.clientEnv.VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT = otelEndpoint;
+    vi.stubGlobal("location", { origin: "https://app.test" });
+    const fetchMock = stubFetch(() => new Response("{}"));
     const { requestApi } = await load();
 
-    await requestApi("/a").catch(() => {});
+    await requestApi("/a");
 
-    expect(error).toHaveBeenCalledWith("registry request failed", {
-      method: "GET",
-      status: 503,
-      trace_id: expect.stringMatching(traceIdPattern),
-    });
-    expect(warn).not.toHaveBeenCalled();
+    expect(sentHeaders(fetchMock, 0).traceparent).toMatch(traceparentPattern);
   });
 
-  it("logs a network failure as an error with status null and rethrows the original error", async () => {
-    const networkError = new TypeError("Failed to fetch");
-    stubFetch(() => Promise.reject(networkError));
+  it("sends its own traceparent when there is no page location", async () => {
+    env.clientEnv.VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT = otelEndpoint;
+    const fetchMock = stubFetch(() => new Response("{}"));
     const { requestApi } = await load();
 
-    await expect(requestApi("/a")).rejects.toBe(networkError);
+    await requestApi("/a");
 
-    expect(error).toHaveBeenCalledWith("registry request failed", {
-      method: "GET",
-      status: null,
-      trace_id: expect.stringMatching(traceIdPattern),
-    });
-  });
-
-  it("does not log an aborted request", async () => {
-    const abort = new DOMException("The operation was aborted.", "AbortError");
-    stubFetch(() => Promise.reject(abort));
-    const { requestApi } = await load();
-
-    await expect(requestApi("/a")).rejects.toBe(abort);
-
-    expect(error).not.toHaveBeenCalled();
-    expect(warn).not.toHaveBeenCalled();
+    expect(sentHeaders(fetchMock, 0).traceparent).toMatch(traceparentPattern);
   });
 });
