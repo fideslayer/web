@@ -42,7 +42,7 @@ function selectFirstSystem() {
 }
 
 describe.each([390, 1000])(
-  "compact selector at %ipx picks up the selected accent in light and dark",
+  "compact selector at %ipx picks up the selected ring in light and dark",
   (width) => {
     test.each(["light", "dark"] as const)("%s scheme", async (scheme) => {
       await page.viewport(width, 700);
