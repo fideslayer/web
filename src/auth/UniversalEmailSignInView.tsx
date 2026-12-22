@@ -11,7 +11,7 @@ import { LazyEmailCodeEntry } from "./email-sign-in/EmailCodeEntryOnDemand";
 import { EMAIL_SIGN_IN_COPY } from "./email-sign-in/email-sign-in-copy";
 import { sendMagicLink } from "./magic-link";
 import { useSendEmailCode } from "./email-sign-in/use-send-email-code";
-import { SwissAuthLayout } from "./SwissAuthLayout";
+import { SwissAuthLayout } from "./swiss-layout/SwissAuthLayout";
 import type { SignInState } from "./sign-in-state/last-sign-in";
 import { captureSignInEvent } from "./sign-in-state/sign-in-events";
 

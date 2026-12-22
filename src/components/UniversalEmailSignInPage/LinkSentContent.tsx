@@ -3,7 +3,7 @@ import {
   inboxProviders,
 } from "../../auth/email-links/inbox-providers";
 import type { ReactNode } from "react";
-import { SwissAuthLayout } from "../../auth/SwissAuthLayout";
+import { SwissAuthLayout } from "../../auth/swiss-layout/SwissAuthLayout";
 import type { EmailSignInCopy } from "../../auth/email-sign-in/email-sign-in-copy";
 import { fillEmail } from "../../auth/email-sign-in/email-sign-in-copy";
 import { ArrowIcon, CheckIcon } from "./email-sign-in-icons";

@@ -5,7 +5,7 @@ import { SectionHeader } from "../../components/SectionHeader";
 import type { EmailEntryPhase } from "../../components/UniversalEmailSignInPage/EmailEntryContent";
 import { useTranslation } from "../../i18n";
 import { authProviderKind } from "../authConfig";
-import { SwissAuthLayout } from "../SwissAuthLayout";
+import { SwissAuthLayout } from "../swiss-layout/SwissAuthLayout";
 import {
   chooseSignInState,
   readLastSignIn,
