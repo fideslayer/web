@@ -10,7 +10,7 @@ afterEach(() => {
 });
 
 it("opens the tab inside the click, then points it at the blob", async () => {
-  const tab = { close: vi.fn(), location: { href: "" }, opener: {} as unknown };
+  const tab = { close: vi.fn(), location: { href: "" }, opener: {} };
   const open = vi.fn(() => tab);
   vi.stubGlobal("window", { open });
   vi.stubGlobal(
@@ -31,7 +31,7 @@ it("opens the tab inside the click, then points it at the blob", async () => {
 });
 
 it("closes the tab when the artifact cannot be loaded", async () => {
-  const tab = { close: vi.fn(), location: { href: "" }, opener: {} as unknown };
+  const tab = { close: vi.fn(), location: { href: "" }, opener: {} };
   vi.stubGlobal("window", { open: vi.fn(() => tab) });
   vi.stubGlobal(
     "fetch",
