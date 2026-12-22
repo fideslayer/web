@@ -1,7 +1,7 @@
 import type {
   EnvironmentSettings,
   EnvironmentSettingsResponse,
-} from "./apiTypes";
+} from "../apiTypes";
 
 export function normalizeEnvironmentSettings(
   settings: EnvironmentSettingsResponse,

@@ -1,5 +1,5 @@
-import { bestEffort } from "./agent/browser-telemetry";
-import { clientEnv as clientEnvironment, viteMode } from "./env";
+import { bestEffort } from "../agent/browser-telemetry";
+import { clientEnv as clientEnvironment, viteMode } from "../env";
 
 const endpoint = clientEnvironment.VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT;
 
@@ -61,7 +61,7 @@ async function startBrowserTracing(otlpEndpoint: string): Promise<void> {
     { BatchSpanProcessor, WebTracerProvider },
   ] = await Promise.all([
     import("@opentelemetry/context-zone"),
-    import("./telemetry/browser-trace-exporter"),
+    import("../telemetry/browser-trace-exporter"),
     import("@opentelemetry/instrumentation"),
     import("@opentelemetry/instrumentation-document-load"),
     import("@opentelemetry/instrumentation-fetch"),
