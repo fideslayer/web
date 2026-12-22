@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { I18nProvider } from "../../i18n";
 import { ReportTemplateEditor } from "./ReportTemplateEditor";
 import { createReportBlock, type ReportTemplateBlock } from "./reportTemplate";
 
@@ -34,12 +35,28 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+// The preview wraps stories in English; this decorator switches the text to Hebrew, right to left.
+const hebrew = (Story: () => ReactNode) => (
+  <I18nProvider initialLocale="he">
+    <div dir="rtl">
+      <Story />
+    </div>
+  </I18nProvider>
+);
+
 export const Default: Story = {
   args: {
     blocks: defaultBlocks,
     onChange: (blocks) => blocks.length,
   },
   render: () => <ReportTemplateEditorStory />,
+};
+
+export const Hebrew: Story = {
+  parameters: { colorScheme: "light" },
+  args: Default.args,
+  render: () => <ReportTemplateEditorStory />,
+  decorators: [hebrew],
 };
 
 function ReportTemplateEditorStory() {
