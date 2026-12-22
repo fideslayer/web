@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { Stack } from "@mantine/core";
 import { WriteApproval } from "../components/WriteApproval/WriteApproval";
 import { WriteApprovalRecovery } from "../components/WriteApproval/WriteApprovalRecovery";
-import { writeApprovalSchema } from "./write-approval";
+import { writeApprovalSchema } from "./write-approval/write-approval";
 
 export function WriteApprovalInterrupt({
   inline = false,

@@ -3,8 +3,8 @@ import { CopilotChat, CopilotKit } from "@copilotkit/react-core/v2";
 import { MantineProvider } from "@mantine/core";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createRoot } from "react-dom/client";
-import { I18nProvider } from "../i18n";
-import { ApprovalChatView } from "./ApprovalChatView";
+import { I18nProvider } from "../../i18n";
+import { ApprovalChatView } from "../ApprovalChatView";
 
 export function mountApprovalFixture(agent: HttpAgent) {
   const container = document.createElement("div");

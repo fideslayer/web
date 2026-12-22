@@ -1,18 +1,18 @@
 // cspell:disable
 
-import { SYSTEM_SETTINGS_TRANSLATIONS_LOCALES } from "./system-settings.translation.locales";
+import { SYSTEM_SETTINGS_TRANSLATIONS_LOCALES } from "./settings/system-settings.translation.locales";
 import { SYSTEM_ENFORCEMENT_TRANSLATIONS_LOCALES } from "./system-enforcement/system-enforcement.translation.locales";
 import { SYSTEM_ENFORCEMENT_OFF_TRANSLATIONS_LOCALES } from "./system-enforcement/system-enforcement-off.translation.locales";
 import { SYSTEM_NAVIGATION_TRANSLATIONS_LOCALES } from "./system-navigation.translation.locales";
-import { SYSTEM_NEXT_STEP_TRANSLATIONS_LOCALES } from "./system-next-step.translation.locales";
+import { SYSTEM_NEXT_STEP_TRANSLATIONS_LOCALES } from "./system-flow/system-next-step.translation.locales";
 import { SYSTEM_ENVIRONMENT_READINESS_TRANSLATIONS_LOCALES } from "./flow-environment-readiness/system-environment-readiness.translation.locales";
 import { SYSTEM_RESOURCE_STATE_TRANSLATIONS_LOCALES } from "./resource-state/system-resource-state.translation.locales";
-import { SYSTEM_REPORTS_TRANSLATIONS_LOCALES } from "./system-reports.translation.locales";
+import { SYSTEM_REPORTS_TRANSLATIONS_LOCALES } from "./reports/system-reports.translation.locales";
 import { SYSTEM_REPORT_READINESS_TRANSLATIONS_LOCALES } from "./readiness/system-report-readiness.translation.locales";
 import { SYSTEM_RUN_HISTORY_READINESS_TRANSLATIONS_LOCALES } from "./system-run-history-readiness.translation.locales";
 import { SYSTEM_RUN_READINESS_TRANSLATIONS_LOCALES } from "./readiness/system-run-readiness.translation.locales";
 import { SYSTEM_FLOW_READINESS_TRANSLATIONS_LOCALES } from "./flow-environment-readiness/system-flow-readiness.translation.locales";
-import { SYSTEM_FLOW_TRANSLATIONS_LOCALES } from "./system-flow.translation.locales";
+import { SYSTEM_FLOW_TRANSLATIONS_LOCALES } from "./system-flow/system-flow.translation.locales";
 
 export const SYSTEM_TRANSLATIONS_LOCALES = {
   hi: {

@@ -5,8 +5,8 @@ import type { FlowReportRecoveryTranslationKey } from "./additional/run-flow-sta
 import type { FlowCreationTranslationKey } from "./additional/flow-creation-state/flow-creation.translation";
 import type { FlowCreationSystemResourceStateTranslationKey } from "./additional/flow-creation-state/flow-creation-system-resource-state.translation";
 import type { FlowRunTranslationKey } from "./additional/run-flow-state/flow-run.translation";
-import type { RunsTranslationKey } from "./additional/runs.translation";
-import type { SettingsTranslationKey } from "./additional/settings.translation";
+import type { RunsTranslationKey } from "./additional/runs/runs.translation";
+import type { SettingsTranslationKey } from "./additional/settings/settings.translation";
 import type { HomeTranslationKey } from "./additional/page-copy/home.translation";
 import type { SystemTranslationKey } from "./additional/system.translation";
 import type { NewRunTranslationKey } from "./additional/page-copy/new-run.translation";
@@ -15,7 +15,7 @@ import type { EnvTranslationKey } from "./additional/environments-state/env.tran
 import type { EnvironmentSettingsResourceStateTranslationKey } from "./additional/environments-state/environment-settings-resource-state.translation";
 import type { CoverageTranslationKey } from "./additional/review-coverage/coverage.translation";
 import type { ReviewTranslationKey } from "./additional/review-coverage/review.translation";
-import type { ReportTranslationKey } from "./additional/report.translation";
+import type { ReportTranslationKey } from "./additional/reports/report.translation";
 import type { ModelTranslationKey } from "./additional/review-coverage/model.translation";
 import type { TokenAccessTranslationKey } from "./additional/token-access/token-access.translation";
 import type { TokenAccessReviewTranslationKey } from "./additional/token-access/token-access-review.translation";

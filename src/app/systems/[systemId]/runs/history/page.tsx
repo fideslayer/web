@@ -15,7 +15,7 @@ import {
   serializeSystemRunHistoryFilters,
 } from "./historyFilterState";
 import { systemRunsPath } from "../runNavigation";
-import { runHistoryPaginationState } from "./runHistoryPaginationState";
+import { runHistoryPaginationState } from "./pagination/runHistoryPaginationState";
 import { systemFlowsForRunHistory } from "./systemFlowsForRunHistory";
 import { useRunHistoryReturnTo } from "./use-run-history-return-to";
 import { useNewSystemFlowPathForRunHistory } from "./use-new-system-flow-path-for-run-history";

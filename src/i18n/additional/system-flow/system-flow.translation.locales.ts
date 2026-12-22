@@ -5,14 +5,12 @@ export const SYSTEM_FLOW_TRANSLATIONS_LOCALES = {
     "ui.system.flowsLoadFailedDescription":
       "अपना कनेक्शन जाँचें और फिर कोशिश करें। आपके सहेजे गए प्रवाह नहीं बदले हैं।",
     "ui.system.flowsRetry": "फिर कोशिश करें",
-    "ui.system.flowsEmpty":
-      "इस सिस्टम के लिए अभी कोई प्रवाह कॉन्फ़िगर नहीं है।",
+    "ui.system.flowsEmpty": "इस सिस्टम के लिए अभी कोई प्रवाह कॉन्फ़िगर नहीं है।",
     "ui.system.flowsSearch": "प्रवाह खोजें",
     "ui.system.flowsSearchPlaceholder": "नाम या निर्देशों से खोजें",
     "ui.system.flowsSearchEmpty": "इस खोज से कोई प्रवाह मेल नहीं खाता।",
     "ui.system.flowsClearSearch": "खोज साफ़ करें",
-    "ui.system.flowsResultCount":
-      "{total} में से {filtered} प्रवाह दिखाई जा रहे हैं",
+    "ui.system.flowsResultCount": "{total} में से {filtered} प्रवाह दिखाई जा रहे हैं",
     "ui.system.flowsStartRunFailed": "रन शुरू नहीं हो सका",
     "ui.system.flowsStartRunRetry": "फिर कोशिश करें",
     "ui.system.flowReportRules": "रिपोर्ट नियम ({count})",
