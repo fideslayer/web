@@ -5,8 +5,8 @@ import {
   auth0Config,
   auth0RedirectUri,
   isDefaultAuth0Domain,
-} from "./authConfig";
-import { captureSignInEvent } from "./sign-in-state/sign-in-events";
+} from "../authConfig";
+import { captureSignInEvent } from "../sign-in-state/sign-in-events";
 
 type LoginWithRedirect = (options?: RedirectLoginOptions) => Promise<void>;
 
@@ -48,7 +48,7 @@ export function useSendEmailCode({
         });
         return;
       }
-      const { sendEmailCode } = await import("./email-code");
+      const { sendEmailCode } = await import("../email-code");
       await sendEmailCode(address);
       onCodeSent(address);
     } catch {

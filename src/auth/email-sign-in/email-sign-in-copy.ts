@@ -1,4 +1,4 @@
-import type { Locale } from "../i18n";
+import type { Locale } from "../../i18n";
 
 // Copy for the email sign-in screens. Lives outside the shared translation table so it
 // loads only with the lazy sign-in view. "{email}" is filled by fillEmail.
@@ -91,8 +91,7 @@ export const EMAIL_SIGN_IN_COPY: Record<Locale, EmailSignInCopy> = {
   },
   hi: {
     section: "साइन इन",
-    sendingDetail:
-      "हम आपके ईमेल पर साइन-इन लिंक भेज रहे हैं। कोई पासवर्ड नहीं।",
+    sendingDetail: "हम आपके ईमेल पर साइन-इन लिंक भेज रहे हैं। कोई पासवर्ड नहीं।",
     code: "मुझे कोड ईमेल करें",
     send: "मुझे लिंक ईमेल करें",
     sendingButton: "भेजा जा रहा है...",
