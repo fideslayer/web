@@ -31,6 +31,13 @@ button {
   cursor: pointer;
   background: var(--fl-color-paper);
   color: var(--fl-color-ink);
+}
+/* Only the bordered buttons get a rule frame. Text-only buttons (class-styled links, triggers, Mantine buttons) keep none. */
+button:not([class]),
+button.secondary,
+button.pass,
+button.exception,
+button.danger {
   outline: var(--fl-stroke-width-default) solid var(--fl-color-rule);
   outline-offset: calc(var(--fl-stroke-width-default) * -1);
 }
