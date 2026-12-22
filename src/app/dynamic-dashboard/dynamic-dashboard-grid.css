@@ -1,5 +1,5 @@
-@import "./dashboard-agent.css";
-@import "./dashboard-agent-compact.css";
+@import "./agent-styles/dashboard-agent.css";
+@import "./agent-styles/dashboard-agent-compact.css";
 @import "./plugins/clock/dashboard-clock.css";
 @import "./plugins/four-actions/four-actions.css";
 
