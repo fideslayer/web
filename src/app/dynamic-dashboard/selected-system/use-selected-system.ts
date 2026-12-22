@@ -1,9 +1,9 @@
 import { useEffect } from "react";
-import { useWorkspaceContext } from "../../auth/workspace-context";
-import { selectSystem } from "../../features/system-navigation/system-navigation-slice";
-import type { SystemRecord } from "../../systems";
-import { useSystemsQuery } from "../queries/workspaceData";
-import { useAppDispatch, useAppSelector } from "../hooks";
+import { useWorkspaceContext } from "../../../auth/workspace-context";
+import { selectSystem } from "../../../features/system-navigation/system-navigation-slice";
+import type { SystemRecord } from "../../../systems";
+import { useSystemsQuery } from "../../queries/workspaceData";
+import { useAppDispatch, useAppSelector } from "../../hooks";
 
 const noSystems: readonly SystemRecord[] = [];
 
