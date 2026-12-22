@@ -6,7 +6,7 @@ import { useTranslation } from "../../i18n";
 import { CreateMenu } from "../../components/CreateMenu/CreateMenu";
 import { ProfileMenu } from "../../components/ProfileMenu/ProfileMenu";
 import { WorkspaceSwitcher } from "../../components/WorkspaceSwitcher/WorkspaceSwitcher";
-import type { RegistryWorkspaceImportPlan } from "../../workspaceImportPlan";
+import type { RegistryWorkspaceImportPlan } from "../../workspace-import/workspaceImportPlan";
 import { APP_PATHS } from "../paths";
 import { runSetupPathForSystem } from "../runs/new/run-setup-system-path";
 import { systemReportCreationPathForSystem } from "../navigation-paths/system-report-navigation";

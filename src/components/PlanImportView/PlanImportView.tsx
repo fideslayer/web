@@ -2,7 +2,7 @@ import { Alert, Button, Group, Modal, Stack, Text } from "@mantine/core";
 import { AlertTriangle, ShieldCheck } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "../../i18n";
-import type { WorkspaceImportPlan } from "../../workspaceImportPlan";
+import type { WorkspaceImportPlan } from "../../workspace-import/workspaceImportPlan";
 import { PlanImportApplied } from "./sections/PlanImportApplied";
 import { importedSystems } from "./importResult";
 import { PlanImportSection } from "./PlanImportSection";

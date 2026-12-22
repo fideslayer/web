@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { I18nProvider } from "../../i18n";
-import type { WorkspaceImportPlan } from "../../workspaceImportPlan";
+import type { WorkspaceImportPlan } from "../../workspace-import/workspaceImportPlan";
 import { PlanImportView } from "./PlanImportView";
 
 const plan: WorkspaceImportPlan = {
