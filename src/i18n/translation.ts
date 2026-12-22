@@ -18,7 +18,7 @@ import {
 import {
   SETUP_DESCRIPTION_TRANSLATIONS,
   type SetupDescriptionTranslationKey,
-} from "./setup-description.translation";
+} from "./setup-description-translations/setup-description.translation";
 import {
   ONBOARDING_TRANSLATIONS,
   type OnboardingTranslationKey,
