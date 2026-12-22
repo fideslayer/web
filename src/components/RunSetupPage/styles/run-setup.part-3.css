@@ -1,6 +1,5 @@
 .receipt-section {
-  border-top: var(--fl-stroke-width-default) solid
-    var(--fl-color-border-default);
+  border-top: var(--fl-stroke-width-default) solid var(--fl-color-rule);
   padding-top: var(--fl-layout-space-3);
 }
 .start-run-button {
@@ -15,9 +14,9 @@
   margin: calc(-1 * var(--fl-layout-space-1-5)) 0 0;
 }
 .run-phases {
-  background: var(--fl-color-bg-default);
-  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
-  border-radius: 0.75rem;
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
   padding: var(--fl-layout-space-3);
 }
 .run-phases ol {
@@ -39,7 +38,6 @@
   }
   .setup-stepper li {
     border-right: 0;
-    border-bottom: var(--fl-stroke-width-default) solid
-      var(--fl-color-border-default);
+    border-bottom: var(--fl-stroke-width-default) solid var(--fl-color-rule);
   }
 }
