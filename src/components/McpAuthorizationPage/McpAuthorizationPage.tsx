@@ -7,9 +7,9 @@ import { useTranslation } from "../../i18n";
 import { MCP_AUTHORIZATION_COPY } from "./copy/mcp-authorization-copy";
 import { McpAuthorizationFrame } from "./McpAuthorizationFrame";
 import { McpAuthorizationFooter } from "./McpAuthorizationFooter";
-import { McpAuthorizationOptions } from "./McpAuthorizationOptions";
+import { McpAuthorizationOptions } from "./sections/McpAuthorizationOptions";
 import { McpAuthorizationSectionRule } from "./McpAuthorizationSectionRule";
-import { McpAuthorizationWho } from "./McpAuthorizationWho";
+import { McpAuthorizationWho } from "./sections/McpAuthorizationWho";
 import {
   McpInvalidRequest,
   McpNoWorkspace,

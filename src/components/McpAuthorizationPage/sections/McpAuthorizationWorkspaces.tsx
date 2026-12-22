@@ -1,7 +1,7 @@
-import { useTranslation } from "../../i18n";
-import { WorkspaceScopeRow } from "../WorkspaceScopeRow/WorkspaceScopeRow";
-import { MCP_AUTHORIZATION_COPY } from "./copy/mcp-authorization-copy";
-import type { WorkspaceScope } from "./McpAuthorizationPage";
+import { useTranslation } from "../../../i18n";
+import { WorkspaceScopeRow } from "../../WorkspaceScopeRow/WorkspaceScopeRow";
+import { MCP_AUTHORIZATION_COPY } from "../copy/mcp-authorization-copy";
+import type { WorkspaceScope } from "../McpAuthorizationPage";
 
 // One systems picker per workspace. The picks stay on this page: the gateway takes no per-workspace grant yet.
 export function McpAuthorizationWorkspaces({
