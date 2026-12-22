@@ -3,7 +3,7 @@
   "entry": [
     "lint-staged.pre-commit.config.mjs",
     "scripts/pre-push/pre-push-scope.mjs",
-    "src/agent/thread-reload-fixture.tsx",
+    "src/agent/thread-reload/thread-reload-fixture.tsx",
     "vitest.i18n-failure.config.ts"
   ],
   "ignoreBinaries": ["linecheck"],

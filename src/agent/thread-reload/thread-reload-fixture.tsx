@@ -4,14 +4,14 @@ import { Provider } from "react-redux";
 import { MantineProvider } from "@mantine/core";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter } from "react-router-dom";
-import { AuthSessionProvider } from "../auth/session/auth-session-context";
-import { store } from "../app/store";
-import { I18nProvider } from "../i18n";
-import { AgentRuntimeProvider } from "./AgentRuntimeProvider";
-import { UserFacingAgent } from "../components/UserFacingAgent/UserFacingAgent";
-import { AgentAssistantPage } from "../components/UserFacingAgent/AgentAssistantPage";
-import { useAppSelector } from "../app/hooks";
-import { selectAgentRuntimeAvailable } from "../features/agent/agent-selectors";
+import { AuthSessionProvider } from "../../auth/session/auth-session-context";
+import { store } from "../../app/store";
+import { I18nProvider } from "../../i18n";
+import { AgentRuntimeProvider } from "../AgentRuntimeProvider";
+import { UserFacingAgent } from "../../components/UserFacingAgent/UserFacingAgent";
+import { AgentAssistantPage } from "../../components/UserFacingAgent/AgentAssistantPage";
+import { useAppSelector } from "../../app/hooks";
+import { selectAgentRuntimeAvailable } from "../../features/agent/agent-selectors";
 import "@mantine/core/styles.css";
 
 function ConnectedConversation() {
