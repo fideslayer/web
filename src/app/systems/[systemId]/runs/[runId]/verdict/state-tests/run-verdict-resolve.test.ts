@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import type { Run } from "../../../../../../apiTypes";
-import { evidence as sampleEvidence } from "../../../../../../stories/sampleEvidenceData";
-import type { GateState } from "./run-verdict-gate";
-import { resolveRunVerdictState } from "./run-verdict-state";
+import type { Run } from "../../../../../../../apiTypes";
+import { evidence as sampleEvidence } from "../../../../../../../stories/sampleEvidenceData";
+import type { GateState } from "../run-verdict-gate";
+import { resolveRunVerdictState } from "../run-verdict-state";
 
 // Typed fixtures from the story data: no casts (src/typescript-casts.spec.ts).
 function run(overrides: Partial<Run>): Run {

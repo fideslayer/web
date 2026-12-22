@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import type { ArtifactReference } from "../../../../../../apiTypes";
-import { evidence as sampleEvidence } from "../../../../../../stories/sampleEvidenceData";
+import type { ArtifactReference } from "../../../../../../../apiTypes";
+import { evidence as sampleEvidence } from "../../../../../../../stories/sampleEvidenceData";
 import {
   findBugVideoUrl,
   liveLogLines,
   withCompletePhase,
-} from "./run-verdict-state";
+} from "../run-verdict-state";
 
 function artifact(overrides: Partial<ArtifactReference>): ArtifactReference {
   const [base] = sampleEvidence.artifact_manifest;

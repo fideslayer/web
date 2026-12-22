@@ -2,7 +2,7 @@ import { useTranslation } from "../../../../../../i18n";
 import {
   runVerdictText,
   type RunVerdictTranslationKey,
-} from "./run-verdict.translation";
+} from "./translations/run-verdict.translation";
 import type { GateState, GateVerdict } from "./run-verdict-gate";
 import type {
   ArtifactReference,
