@@ -1,4 +1,4 @@
-import { clientEnv } from "../env";
+import { clientEnv } from "../../env";
 
 /** The approval token the gateway sent. The gateway checks it; this page only passes it back. */
 export type AuthorizationRequest = {
