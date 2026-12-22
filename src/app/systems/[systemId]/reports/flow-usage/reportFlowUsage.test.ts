@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { Flow } from "../../../../apiTypes";
+import type { Flow } from "../../../../../apiTypes";
 
 import { flowsUsingReport } from "./reportFlowUsage";
 

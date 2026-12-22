@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { ImmutableVersionRecord } from "../../../../apiTypes";
+import type { ImmutableVersionRecord } from "../../../../../apiTypes";
 
 import { latestReportVersion } from "./reportVersionStatus";
 
