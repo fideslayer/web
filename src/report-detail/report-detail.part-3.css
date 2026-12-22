@@ -21,7 +21,7 @@
   padding: var(--fl-layout-space-2-5) var(--fl-layout-space-3);
 }
 .agent-report-review-summary strong {
-  color: var(--fl-color-go);
+  color: var(--fl-color-ink);
 }
 .agent-report-review-summary span,
 .agent-report-review-summary small {
