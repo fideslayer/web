@@ -2,7 +2,7 @@ import Link from "next/link";
 import { APP_PATHS } from "../../../../../../../paths";
 import type { SummaryEvidenceRef } from "../../../../../../../../apiTypes";
 import { useRunReportText } from "../../i18n/run-report.translation";
-import { useArtifactSource } from "../../../../../../../../artifact-access";
+import { useArtifactSource } from "../../../../../../../../artifact-access/artifact-access";
 import { evidenceRows } from "../segments/evidence-rows";
 import type { EvidenceDialogProps } from "./EvidenceDialog";
 import "../../chrome/run-report-actions.css";

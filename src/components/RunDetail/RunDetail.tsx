@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { Flow } from "../../api";
-import { isRegistryArtifact } from "../../artifact-access";
+import { isRegistryArtifact } from "../../artifact-access/artifact-access";
 import {
   useReviewRunMutation,
   useRunEvidenceQuery,
