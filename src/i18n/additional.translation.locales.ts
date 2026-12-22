@@ -8,7 +8,7 @@ import { FLOW_REPORT_RECOVERY_TRANSLATIONS_LOCALES } from "./additional/run-flow
 import { FLOW_CREATION_TRANSLATIONS_LOCALES } from "./additional/flow-creation-state/flow-creation.translation.locales";
 import { FLOW_CREATION_SYSTEM_RESOURCE_STATE_TRANSLATIONS_LOCALES } from "./additional/flow-creation-state/flow-creation-system-resource-state.translation.locales";
 import { FLOW_RUN_TRANSLATIONS_LOCALES } from "./additional/run-flow-state/flow-run.translation.locales";
-import { RUNS_TRANSLATIONS_LOCALES } from "./additional/runs.translation.locales";
+import { RUNS_TRANSLATIONS_LOCALES } from "./additional/runs/runs.translation.locales";
 import { SETTINGS_TRANSLATIONS_LOCALES } from "./additional/settings.translation.locales";
 import { HOME_TRANSLATIONS_LOCALES } from "./additional/page-copy/home.translation.locales";
 import { SYSTEM_TRANSLATIONS_LOCALES } from "./additional/system.translation.locales";
