@@ -17,7 +17,7 @@ import { REPORT_TRANSLATIONS } from "./additional/reports/report.translation";
 import { REVIEW_TRANSLATIONS } from "./additional/review-coverage/review.translation";
 import { RUN_HISTORY_TRANSLATIONS } from "./additional/run-history/run-history.translation";
 import { RUN_DETAIL_NAVIGATION_TRANSLATIONS } from "./additional/run-flow-state/run-detail-navigation.translation";
-import { RUNS_TRANSLATIONS } from "./additional/runs.translation";
+import { RUNS_TRANSLATIONS } from "./additional/runs/runs.translation";
 import { SETTINGS_TRANSLATIONS } from "./additional/settings.translation";
 import { SYSTEM_TRANSLATIONS } from "./additional/system.translation";
 import { SYSTEMS_OVERVIEW_TRANSLATIONS } from "./additional/systems-overview/systems-overview.translation";

@@ -5,7 +5,7 @@ import type { FlowReportRecoveryTranslationKey } from "./additional/run-flow-sta
 import type { FlowCreationTranslationKey } from "./additional/flow-creation-state/flow-creation.translation";
 import type { FlowCreationSystemResourceStateTranslationKey } from "./additional/flow-creation-state/flow-creation-system-resource-state.translation";
 import type { FlowRunTranslationKey } from "./additional/run-flow-state/flow-run.translation";
-import type { RunsTranslationKey } from "./additional/runs.translation";
+import type { RunsTranslationKey } from "./additional/runs/runs.translation";
 import type { SettingsTranslationKey } from "./additional/settings.translation";
 import type { HomeTranslationKey } from "./additional/page-copy/home.translation";
 import type { SystemTranslationKey } from "./additional/system.translation";
