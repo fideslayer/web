@@ -1,9 +1,11 @@
 import { isSpanContextValid, SpanStatusCode, trace } from "@opentelemetry/api";
 import { useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "next/navigation";
+import { useEffect } from "react";
 import { bestEffort } from "../../../agent/browser-telemetry";
 import { systemApi, type GithubRepository } from "../../../api-modules/systems";
 import { ApiError } from "../../../apiClient";
+import { captureProductAnalyticsEvent } from "../../../product-analytics";
 import { readEnforcementOffParams } from "./enforcement-off/enforcement-off-params";
 
 /** The registry repository_id of the repository named in ?repository=, or undefined. */
@@ -33,6 +35,7 @@ function reportListFailure(error: unknown) {
     span.end();
   });
   console.warn("System repository list failed", { status, ...ids });
+  captureProductAnalyticsEvent("system_repository_list_failed");
 }
 
 /**
@@ -58,6 +61,10 @@ export function useRepositoryId(systemId: string) {
     // The list stays for the page visit. A failed refetch keeps the last good data.
     staleTime: Infinity,
   });
+  useEffect(() => {
+    if (list.data && repository && !repositoryIdOf(list.data, repository))
+      captureProductAnalyticsEvent("system_repository_not_linked");
+  }, [list.data, repository]);
   return {
     repositoryId: list.data ? repositoryIdOf(list.data, repository) : undefined,
     resolving: enabled && !list.data && !list.isError,

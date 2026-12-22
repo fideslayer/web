@@ -3,6 +3,7 @@ import { WebTracerProvider } from "@opentelemetry/sdk-trace-web";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { captureProductAnalyticsEvent } from "../../../product-analytics";
 import { useGateVerdictState } from "./runs/[runId]/verdict/run-verdict-gate";
 
 const sha = "a".repeat(40);
@@ -17,6 +18,9 @@ const fetchMock = vi.fn();
 
 vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(search),
+}));
+vi.mock("../../../product-analytics", () => ({
+  captureProductAnalyticsEvent: vi.fn(),
 }));
 vi.mock("../../../registry/registry-access", async (importActual) => ({
   ...(await importActual<typeof import("../../../registry/registry-access")>()),
@@ -47,6 +51,7 @@ beforeEach(() => {
   document.body.append(container);
   root = createRoot(container);
   state = undefined;
+  vi.clearAllMocks();
   vi.spyOn(console, "warn").mockImplementation(() => undefined);
   fetchMock
     .mockReset()
@@ -98,6 +103,10 @@ test("sends the verdict request without repository_id when every list try fails"
   expect(console.warn).toHaveBeenLastCalledWith(
     "System repository list failed",
     { status: 500 },
+  );
+  expect(captureProductAnalyticsEvent).toHaveBeenCalledTimes(3);
+  expect(captureProductAnalyticsEvent).toHaveBeenCalledWith(
+    "system_repository_list_failed",
   );
 });
 
