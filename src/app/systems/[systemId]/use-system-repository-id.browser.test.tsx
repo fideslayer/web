@@ -55,6 +55,7 @@ afterEach(() => {
   root.unmount();
   container.remove();
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
 function mount() {
@@ -75,29 +76,36 @@ test("waits for the list, then sends repository_id with the verdict request", as
   expect(state).toBe("loading");
   answerList(
     json(200, [
-      { system_id: "sys-1", repository_id: 7, repository: "acme/web" },
+      { system_id: "sys-1", repository_id: "123456", repository: "acme/web" },
     ]),
   );
   await vi.waitFor(() => expect(state).toBe("verdict"));
   expect(requestedUrls("/pr-validations")).toEqual([
-    `${verdictUrl}&repository_id=7`,
+    `${verdictUrl}&repository_id=123456`,
   ]);
 });
 
 test("sends the verdict request without repository_id when the list answers 404", async () => {
   search = `repository=acme/web&sha=${sha}`;
+  const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
   listReply = Promise.resolve(json(404, { error: "not found" }));
   mount();
   await vi.waitFor(() => expect(state).toBe("verdict"));
   expect(requestedUrls("/github-repositories")).toHaveLength(1);
   expect(requestedUrls("/pr-validations")).toEqual([verdictUrl]);
+  expect(warn).toHaveBeenCalledExactlyOnceWith(
+    "System repository list failed",
+    {
+      status: 404,
+    },
+  );
 });
 
 test("sends the verdict request without repository_id when the name is not linked", async () => {
   search = `repository=acme/web&sha=${sha}`;
   listReply = Promise.resolve(
     json(200, [
-      { system_id: "sys-1", repository_id: 3, repository: "acme/api" },
+      { system_id: "sys-1", repository_id: "654321", repository: "acme/api" },
     ]),
   );
   mount();

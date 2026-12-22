@@ -1,13 +1,14 @@
 import { useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "next/navigation";
 import { systemApi, type GithubRepository } from "../../../api-modules/systems";
+import { ApiError } from "../../../apiClient";
 import { readEnforcementOffParams } from "./enforcement-off/enforcement-off-params";
 
 /** The registry repository_id of the repository named in ?repository=, or undefined. */
 export function repositoryIdOf(
   repositories: GithubRepository[],
   repository: string,
-): number | undefined {
+): string | undefined {
   const wanted = repository.toLowerCase();
   return repositories.find((item) => item.repository.toLowerCase() === wanted)
     ?.repository_id;
@@ -27,7 +28,12 @@ export function useRepositoryId(systemId: string) {
     queryFn: () =>
       systemApi
         .listGithubRepositories(systemId)
-        .catch((): GithubRepository[] => []),
+        .catch((error: unknown): GithubRepository[] => {
+          console.warn("System repository list failed", {
+            status: error instanceof ApiError ? error.status : null,
+          });
+          return [];
+        }),
     enabled,
     // A failed background refetch would replace a good list with an empty one.
     staleTime: Infinity,
