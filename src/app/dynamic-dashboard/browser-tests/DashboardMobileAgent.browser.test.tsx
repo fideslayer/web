@@ -4,7 +4,7 @@ import { pluginHomes } from "spatial-plugin-grid";
 import {
   createRuntimeFixture,
   renderAgent,
-} from "../../components/UserFacingAgent/new-thread.browser-test-fixture";
+} from "../../../components/UserFacingAgent/new-thread.browser-test-fixture";
 
 function assertInsideViewport() {
   const stage = document.querySelector(".spg-stage")?.getBoundingClientRect();
