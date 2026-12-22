@@ -1,7 +1,12 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { captureProductAnalyticsEvent } from "../../../product-analytics";
 import { useGateVerdictState } from "./runs/[runId]/verdict/run-verdict-gate";
+
+vi.mock("../../../product-analytics", () => ({
+  captureProductAnalyticsEvent: vi.fn(),
+}));
 
 const sha = "a".repeat(40);
 const verdictUrl = `https://registry.test/api/v1/systems/sys-1/pr-validations?sha=${sha}`;
@@ -42,6 +47,7 @@ beforeEach(() => {
   document.body.append(container);
   root = createRoot(container);
   state = undefined;
+  vi.mocked(captureProductAnalyticsEvent).mockClear();
   fetchMock
     .mockReset()
     .mockImplementation(async (url: string) =>
@@ -99,6 +105,9 @@ test("sends the verdict request without repository_id when the list answers 404"
       status: 404,
     },
   );
+  expect(captureProductAnalyticsEvent).toHaveBeenCalledWith(
+    "system_repository_list_failed",
+  );
 });
 
 test("sends the verdict request without repository_id when the name is not linked", async () => {
@@ -111,6 +120,9 @@ test("sends the verdict request without repository_id when the name is not linke
   mount();
   await vi.waitFor(() => expect(state).toBe("verdict"));
   expect(requestedUrls("/pr-validations")).toEqual([verdictUrl]);
+  expect(captureProductAnalyticsEvent).toHaveBeenCalledWith(
+    "system_repository_not_linked",
+  );
 });
 
 test("requests no list and sends no repository_id when the URL has no repository", async () => {
