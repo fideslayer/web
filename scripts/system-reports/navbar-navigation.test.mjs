@@ -9,7 +9,7 @@ function read(path) {
 }
 
 function navigationPaths() {
-  return read("app/system-navigation-paths.ts");
+  return read("app/system-navigation/system-navigation-paths.ts");
 }
 
 test("active System navigation includes scoped Reports", () => {

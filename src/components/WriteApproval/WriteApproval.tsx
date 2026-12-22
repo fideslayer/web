@@ -6,7 +6,7 @@ import { useTranslation } from "../../i18n";
 import type {
   WriteApproval as Approval,
   WriteDecision,
-} from "../../agent/write-approval";
+} from "../../agent/write-approval/write-approval";
 
 export function WriteApproval({
   approval,

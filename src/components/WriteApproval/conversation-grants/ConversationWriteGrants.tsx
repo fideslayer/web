@@ -9,7 +9,7 @@ import { agentRuntimeUrl } from "../../../agent/agentRuntime";
 import {
   fetchWriteGrants,
   writeGrantsSchema,
-} from "../../../agent/write-approval";
+} from "../../../agent/write-approval/write-approval";
 
 export function ConversationWriteGrants() {
   const { agent } = useAgent();

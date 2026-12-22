@@ -5,8 +5,8 @@ import { Provider } from "react-redux";
 import { useState } from "react";
 import { WorkspaceContextProvider } from "../../auth/workspace-context";
 import { store } from "../../app/store";
-import { FlowMermaidAction } from "../../app/flows/[flowId]/FlowMermaidAction";
-import { FlowMermaidSession } from "../../app/flows/[flowId]/FlowMermaidSession";
+import { FlowMermaidAction } from "../../app/flows/[flowId]/mermaid/FlowMermaidAction";
+import { FlowMermaidSession } from "../../app/flows/[flowId]/mermaid/FlowMermaidSession";
 
 const meta = {
   title: "Flows/MermaidGeneration",

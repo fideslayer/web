@@ -12,9 +12,9 @@ import { AppHeader } from "./AppHeader/AppHeader";
 import { useAppDispatch, useAppSelector } from "./hooks";
 import { APP_PATHS } from "./paths";
 import { useAppState } from "./state";
-import { SystemNavigation } from "./SystemNavigation";
+import { SystemNavigation } from "./system-navigation/SystemNavigation";
 
-import { systemNavigationPaths } from "./system-navigation-paths";
+import { systemNavigationPaths } from "./system-navigation/system-navigation-paths";
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { decideWorkspaceImport, exportWorkspace, planWorkspaceImport } =

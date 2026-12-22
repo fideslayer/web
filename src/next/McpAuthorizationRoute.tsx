@@ -7,7 +7,7 @@ import { useAuthSession } from "../auth/auth-session-context";
 import {
   readAuthorizationRequest,
   readRequestExpired,
-} from "../auth/mcp-authorization-request";
+} from "../auth/mcp-authorization/mcp-authorization-request";
 import type {
   WorkspaceScope,
   WorkspaceStatus,

@@ -9,7 +9,7 @@ const source = (path) => readFileSync(join(root, "src", path), "utf8");
 test("a System page links to its scoped Reports page", () => {
   const paths = [
     source("app/paths.ts"),
-    source("app/workspace-system-paths.ts"),
+    source("app/system-navigation/workspace-system-paths.ts"),
   ].join("\n");
   const systemPage = source("app/systems/[systemId]/page.tsx");
   const systemReportReadinessCard = source(
@@ -83,7 +83,7 @@ test("a System page links to its scoped Reports page", () => {
     "a workspace-scoped System route must not use a stale selected Workspace",
   );
   const reportCatalogItem = source(
-    "app/systems/[systemId]/reports/SystemReportCatalogItem.tsx",
+    "app/systems/[systemId]/reports/catalog/SystemReportCatalogItem.tsx",
   );
   assert.match(
     reportCatalogItem,

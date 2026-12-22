@@ -58,7 +58,7 @@ test("App Router owns one persistent protected shell and every page transition",
       /BrowserRouter|react-router-dom|<Routes>|<AuthenticatedLayout>/,
     );
   }
-  const navigation = read("src/app/SystemNavigation.tsx");
+  const navigation = read("src/app/system-navigation/SystemNavigation.tsx");
   assert.match(navigation, /next\/link/);
   assert.match(navigation, /usePathname/);
   assert.equal((navigation.match(/aria-current=/g) ?? []).length, 7);
