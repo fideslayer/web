@@ -93,3 +93,18 @@ test("sends the verdict request without repository_id when every list try fails"
   expect(requestedUrls("/github-repositories")).toHaveLength(3);
   expect(requestedUrls("/pr-validations")).toEqual([verdictUrl]);
 });
+
+test("shows the gate error when every list try fails and the verdict finds no run", async () => {
+  search = `repository=acme/web&sha=${sha}`;
+  fetchMock.mockImplementation(async (url: string) =>
+    url.includes("/github-repositories")
+      ? json(500, { error: "down" })
+      : json(404, { reason: "no_run" }),
+  );
+  mount();
+  await vi.waitFor(() => expect(state).toBe("error"));
+  const listed = requestedUrls("/github-repositories").length;
+  await new Promise((resolve) => setTimeout(resolve, 50));
+  expect(listed).toBe(3);
+  expect(requestedUrls("/github-repositories")).toHaveLength(listed);
+});

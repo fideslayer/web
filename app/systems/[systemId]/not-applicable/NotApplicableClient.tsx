@@ -20,13 +20,18 @@ export default function NotApplicableClient() {
   const systemId = decodeURIComponent(params.systemId ?? "");
   const { repository, pr, sha } = readEnforcementOffParams(useSearchParams());
   const ready = Boolean(repository && pr && sha);
-  const { repositoryId, resolving } = useRepositoryId(systemId);
+  const { repositoryId, resolving, failed } = useRepositoryId(systemId);
   const [copyState, setCopyState] = useState<CopyState>("idle");
   const query = useQuery({
     queryKey: ["not-applicable", systemId, repository, pr, sha, repositoryId],
     queryFn: () => systemApi.getNotApplicable(systemId, pr, sha, repositoryId),
     enabled: Boolean(systemId) && ready && !resolving,
   });
+  // A failed list may hide the record under the linked repository, so say the registry failed.
+  const missingKey =
+    failed && query.isError
+      ? "ui.runVerdict.gateErrorBody"
+      : "ui.notApplicable.missing";
 
   async function copyAgentPrompt() {
     const prompt = t("ui.notApplicable.promptText", {
@@ -56,7 +61,7 @@ export default function NotApplicableClient() {
         />
       ) : (
         <p className="run-verdict-subtitle">
-          {query.isError || !ready ? t("ui.notApplicable.missing") : ""}
+          {query.isError || !ready ? t(missingKey) : ""}
         </p>
       )}
     </section>

@@ -30,7 +30,7 @@ export type GateState =
 export function useGateVerdictState(systemId: string): GateState {
   const commitSha = useSearchParams()?.get("sha") ?? "";
   const hasFullSha = /^[0-9a-f]{40}$/.test(commitSha);
-  const { repositoryId, resolving } = useRepositoryId(systemId);
+  const { repositoryId, resolving, failed } = useRepositoryId(systemId);
   const enabled = Boolean(systemId) && hasFullSha && !resolving;
   const gateQuery = useQuery({
     queryKey: ["pr-validation", systemId, commitSha, repositoryId],
@@ -50,7 +50,11 @@ export function useGateVerdictState(systemId: string): GateState {
       query.state.data?.status === "pending" ? 10000 : false,
   });
   if (resolving && hasFullSha) return { kind: "loading" };
-  return gateStateOf(enabled, gateQuery);
+  const state = gateStateOf(enabled, gateQuery);
+  // Without the list, a "missing" answer may hide a verdict for the linked repository.
+  if (failed && (state.kind === "error" || state.kind === "missing"))
+    return { kind: "error" };
+  return state;
 }
 
 /**
