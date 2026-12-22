@@ -1,4 +1,7 @@
-import { systemFlowPath, workspaceSystemFlowPath } from "../../flow-navigation";
+import {
+  systemFlowPath,
+  workspaceSystemFlowPath,
+} from "../../navigation-paths/flow-navigation";
 import { APP_PATHS } from "../../paths";
 import { workspaceIdSystemPath } from "../../workspace-routing/workspace-id-system-path";
 

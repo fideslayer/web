@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import type { Flow } from "../../../../apiTypes";
 import { useTranslation } from "../../../../i18n";
-import { systemFlowPath } from "../../../flow-navigation";
+import { systemFlowPath } from "../../../navigation-paths/flow-navigation";
 
 import { flowsUsingReport } from "./reportFlowUsage";
 

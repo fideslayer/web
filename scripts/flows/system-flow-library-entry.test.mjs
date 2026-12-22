@@ -29,7 +29,7 @@ test("the System Flow library lists persisted flows and offers scoped creation",
   const flowActions = source(
     "app/systems/[systemId]/flows/FlowCatalogRunActions.tsx",
   );
-  const flowNavigation = source("app/flow-navigation.ts");
+  const flowNavigation = source("app/navigation-paths/flow-navigation.ts");
   const routeWorkspace = source("app/workspace-routing/route-workspace.ts");
   const workspaceSynchronizer = source("app/WorkspaceUrlSynchronizer.tsx");
 

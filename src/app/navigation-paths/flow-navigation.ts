@@ -1,4 +1,4 @@
-import { APP_PATHS } from "./paths";
+import { APP_PATHS } from "../paths";
 
 const systemFlowsPathPattern =
   /^\/(?:(?:workspace|workspaces)\/[^/?#]+\/|[^/?#]+\/)?systems\/[^/?#]+\/flows(?:\?[^#]*)?$/;

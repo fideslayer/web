@@ -23,7 +23,7 @@ test("a System page links to its scoped Reports page", () => {
   const newFlowPagePath =
     "app/workspaces/[workspaceId]/systems/[systemId]/flow/new/page.tsx";
   const flowFormPath = "components/FlowForm/FlowForm.tsx";
-  const flowNavigationPath = "app/flow-navigation.ts";
+  const flowNavigationPath = "app/navigation-paths/flow-navigation.ts";
 
   assert.match(
     paths,
