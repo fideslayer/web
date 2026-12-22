@@ -1,6 +1,6 @@
 import { Button, Paper, Stack, Text } from "@mantine/core";
 import Link from "next/link";
-import { useTranslation } from "../../../../../i18n";
+import { useTranslation } from "../../../../../../i18n";
 
 type RunHistoryEmptyStateProps = {
   hasFlows: boolean;

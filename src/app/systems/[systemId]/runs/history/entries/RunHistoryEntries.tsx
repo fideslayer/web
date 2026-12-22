@@ -1,9 +1,9 @@
 import { Anchor, Paper, Stack, Text, Title } from "@mantine/core";
 import Link from "next/link";
-import type { Flow, Run } from "../../../../../api";
-import { useTranslation } from "../../../../../i18n";
-import { runStatusLabel } from "../../../../../run-types/runStatus";
-import { systemRunDetailPath } from "../runNavigation";
+import type { Flow, Run } from "../../../../../../api";
+import { useTranslation } from "../../../../../../i18n";
+import { runStatusLabel } from "../../../../../../run-types/runStatus";
+import { systemRunDetailPath } from "../../runNavigation";
 
 type RunHistoryEntriesProps = {
   flows: Flow[];
