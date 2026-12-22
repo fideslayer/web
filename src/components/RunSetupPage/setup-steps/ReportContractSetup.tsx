@@ -1,7 +1,7 @@
 // screenshot-policy: nonvisual-query-rewire (Registry report type only)
-import type { SystemReport } from "../../api";
-import { useTranslation } from "../../i18n";
-import type { RunSetupState } from "./runSetup";
+import type { SystemReport } from "../../../api";
+import { useTranslation } from "../../../i18n";
+import type { RunSetupState } from "../runSetup";
 import { HelpLabel } from "./SetupHelp";
 
 interface Props {

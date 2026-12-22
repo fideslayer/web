@@ -1,9 +1,9 @@
-import { environmentsForSystem } from "./runEnvironment";
-import type { RunSetupState } from "./runSetup";
+import { environmentsForSystem } from "../runEnvironment";
+import type { RunSetupState } from "../runSetup";
 import { HelpLabel } from "./SetupHelp";
 import { NavLink, Paper, Stack, Text } from "@mantine/core";
-import { useTranslation } from "../../i18n";
-import type { SystemRecord } from "../../systems";
+import { useTranslation } from "../../../i18n";
+import type { SystemRecord } from "../../../systems";
 
 interface Props {
   state: RunSetupState;

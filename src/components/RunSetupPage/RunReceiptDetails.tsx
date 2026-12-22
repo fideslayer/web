@@ -1,5 +1,5 @@
 import type { RunPreview } from "./runSetup";
-import { HelpLabel } from "./SetupHelp";
+import { HelpLabel } from "./setup-steps/SetupHelp";
 import { useTranslation } from "../../i18n";
 
 interface Props {

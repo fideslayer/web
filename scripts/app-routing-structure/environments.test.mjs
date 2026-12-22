@@ -265,7 +265,7 @@ test("environment management does not let users choose runtime infrastructure", 
     "components/SettingsPage/environment-editor/environmentSettingsView.tsx",
   );
   const integratedSetup = read(
-    "components/RunSetupPage/IntegratedEnvironmentSetup.tsx",
+    "components/RunSetupPage/setup-steps/IntegratedEnvironmentSetup.tsx",
   );
   const environmentSurface = `${environmentSettings}\n${environmentCreateModal}\n${environmentSettingsView}\n${integratedSetup}`;
   assert.doesNotMatch(

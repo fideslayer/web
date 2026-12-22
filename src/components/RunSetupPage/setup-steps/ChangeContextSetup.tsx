@@ -1,9 +1,9 @@
-import { isOneOf } from "../../type-guards"; // screenshot-policy: nonvisual-query-rewire
-import type { RunSetupState } from "./runSetup";
+import { isOneOf } from "../../../type-guards"; // screenshot-policy: nonvisual-query-rewire
+import type { RunSetupState } from "../runSetup";
 import { Select } from "@mantine/core";
 import { HelpLabel } from "./SetupHelp";
-import { useTranslation } from "../../i18n";
-import { MarkdownEditor } from "../MarkdownEditor/MarkdownEditor";
+import { useTranslation } from "../../../i18n";
+import { MarkdownEditor } from "../../MarkdownEditor/MarkdownEditor";
 
 const CHANGE_KINDS = [
   "manual_check",

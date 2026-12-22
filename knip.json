@@ -11,9 +11,9 @@
     "src/generated/**": ["exports", "types"],
     "src/apiTypes.ts": ["types"],
     "src/components/ReportTemplateEditor/reportTemplate.ts": ["exports"],
-    "src/components/RunSetupPage/ChangeContextSetup.tsx": ["files"],
-    "src/components/RunSetupPage/FlowBundleSetup.tsx": ["files"],
-    "src/components/RunSetupPage/SetupHelp.tsx": ["exports"],
+    "src/components/RunSetupPage/setup-steps/ChangeContextSetup.tsx": ["files"],
+    "src/components/RunSetupPage/setup-steps/FlowBundleSetup.tsx": ["files"],
+    "src/components/RunSetupPage/setup-steps/SetupHelp.tsx": ["exports"],
     "src/components/RunSetupPage/runEnvironment.ts": ["exports"],
     "src/components/RunSetupPage/runSetupValidation.ts": ["files"],
     "pages/api/runtime-config.next.ts": ["files"]
