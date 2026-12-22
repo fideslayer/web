@@ -3,7 +3,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { StrictMode, Suspense, lazy, useEffect, type ReactNode } from "react";
 import { Provider } from "react-redux";
 import { ErrorBoundary } from "../app/error-pages/error-boundary";
-import { queryClient } from "../app/queryClient";
+import { queryClient } from "../app/queries/queryClient";
 import { store } from "../app/store";
 import { I18nProvider } from "../i18n";
 import { initializeBrowserTelemetry, whenPageIsIdle } from "../observability";

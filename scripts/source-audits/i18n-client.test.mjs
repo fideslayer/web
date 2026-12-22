@@ -217,7 +217,7 @@ test("agent, onboarding, and run setup labels use translated copy", () => {
   const agentPrompts = read(
     "components/UserFacingAgent/AgentSuggestedPrompts.tsx",
   );
-  const onboarding = read("app/onboarding-page.tsx");
+  const onboarding = read("app/onboarding/onboarding-page.tsx");
   const runSetup = read(
     "components/RunSetupPage/setup-steps/IntegratedEnvironmentSetup.tsx",
   );

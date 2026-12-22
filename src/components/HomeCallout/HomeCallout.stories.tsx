@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ReactNode } from "react";
-import "../../app/onboarding.css";
+import "../../app/onboarding/onboarding.css";
 import { HomeCallout } from "./HomeCallout";
 
 const meta = {

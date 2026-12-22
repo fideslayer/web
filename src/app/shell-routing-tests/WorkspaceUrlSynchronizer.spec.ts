@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isWorkspaceSelectionPath } from "./WorkspaceUrlSynchronizer";
+import { isWorkspaceSelectionPath } from "../authenticated-shell/WorkspaceUrlSynchronizer";
 
 describe("WorkspaceUrlSynchronizer", () => {
   it("keeps the root workspace chooser addressable", () => {

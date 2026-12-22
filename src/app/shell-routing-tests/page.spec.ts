@@ -3,7 +3,10 @@ import { describe, expect, it } from "vitest";
 
 describe("HomePage dashboard resource recovery", () => {
   it("waits for every summary resource before rendering dashboard content", async () => {
-    const page = await readFile(new URL("./page.tsx", import.meta.url), "utf8");
+    const page = await readFile(
+      new URL("../page.tsx", import.meta.url),
+      "utf8",
+    );
 
     expect(page).toContain("const homeQueries = [");
     expect(page).toContain("systemsQuery.environmentsQuery,");
@@ -14,7 +17,10 @@ describe("HomePage dashboard resource recovery", () => {
   });
 
   it("shows the systems intro only after systems settle as empty", async () => {
-    const page = await readFile(new URL("./page.tsx", import.meta.url), "utf8");
+    const page = await readFile(
+      new URL("../page.tsx", import.meta.url),
+      "utf8",
+    );
 
     expect(page).toContain(
       "systemsQuery.isSuccess && systemsQuery.systems.length === 0",
@@ -23,7 +29,7 @@ describe("HomePage dashboard resource recovery", () => {
 
   it("recovers every failed summary resource through the existing query contracts", async () => {
     const resourceState = await readFile(
-      new URL("./home/HomeResourceState.tsx", import.meta.url),
+      new URL("../home/HomeResourceState.tsx", import.meta.url),
       "utf8",
     );
 

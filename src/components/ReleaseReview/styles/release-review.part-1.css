@@ -8,10 +8,10 @@
 .flow-coverage-card,
 .agent-synthesis-card,
 .release-side-rail > section {
-  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
-  border-radius: var(--fl-layout-radius-xl);
-  background: var(--fl-color-bg-subtle);
-  box-shadow: var(--fl-color-text-default);
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  color: var(--fl-color-ink);
 }
 .release-hero {
   align-items: center;
@@ -25,7 +25,7 @@
   padding: var(--fl-layout-space-4) var(--fl-layout-space-5);
 }
 .release-check-card span {
-  color: var(--fl-color-text-muted);
+  color: var(--fl-color-muted);
 }
 .release-hero h1,
 .decision-card h2,
@@ -34,25 +34,22 @@
   margin: 0;
 }
 .release-verdict {
-  border-radius: 62.4375rem;
+  border-radius: 0;
+  color: var(--fl-color-ink);
   font-weight: var(--fl-typography-font-weight-heavy);
-  letter-spacing: 0.08em;
   padding: var(--fl-layout-space-3) var(--fl-layout-space-4);
 }
 .release-verdict.report-ready,
 .coverage-status.pass {
-  background: #dcf6e5;
-  color: #166534;
+  color: var(--fl-color-go);
 }
 .release-verdict.blockers-found,
 .coverage-status.blocked {
-  background: rgba(239, 68, 68, 0.16);
-  color: #fecaca;
+  color: var(--fl-color-nogo);
 }
 .release-verdict.needs-review,
 .coverage-status.review {
-  background: #fef3c7;
-  color: #92400e;
+  color: var(--fl-color-amber);
 }
 .release-grid {
   display: grid;
@@ -62,20 +59,22 @@
 }
 .decision-card,
 .release-summary-card {
-  background: rgba(255, 255, 255, 0.03);
-  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
-  border-radius: 1.25rem;
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  color: var(--fl-color-ink);
   padding: var(--fl-layout-space-4);
 }
 .confidence-bar {
-  background: rgba(148, 163, 184, 0.2);
-  border-radius: 62.4375rem;
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
   height: 0.75rem;
   margin: var(--fl-layout-space-4) 0;
   overflow: hidden;
 }
 .confidence-bar span {
-  background: linear-gradient(90deg, #34d399, #60a5fa);
+  background: var(--fl-color-ink);
   display: block;
   height: 100%;
 }

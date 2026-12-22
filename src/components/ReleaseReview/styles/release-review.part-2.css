@@ -1,12 +1,13 @@
 .release-summary-card div {
-  background: rgba(15, 23, 42, 0.45);
-  border-radius: var(--fl-layout-radius-lg);
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
   padding: var(--fl-layout-space-0-9);
 }
 .release-summary-card span,
 .coverage-row p,
 .evidence-bundle-card p {
-  color: var(--fl-color-text-muted);
+  color: var(--fl-color-muted);
 }
 .release-summary-card strong {
   display: block;
@@ -26,25 +27,21 @@
 }
 .synthesis-list,
 .evidence-requirements-matrix {
-  background: rgba(15, 23, 42, 0.45);
-  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
-  border-radius: var(--fl-layout-radius-lg);
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
   padding: var(--fl-layout-space-0-85);
 }
 .synthesis-list ul {
   margin: var(--fl-layout-space-2) 0 0;
-  padding-left: var(--fl-layout-space-1-2);
+  padding-inline-start: var(--fl-layout-space-1-2);
 }
 .evidence-requirement-row {
-  border-top: var(--fl-stroke-width-default) solid
-    var(--fl-color-border-default);
+  border-top: var(--fl-stroke-width-default) solid var(--fl-color-rule);
   display: grid;
   gap: var(--fl-layout-space-0-35);
   grid-template-columns: minmax(0, 1fr) auto auto;
   padding: var(--fl-layout-space-0-55) 0;
-}
-.evidence-requirement-row.missing {
-  color: #fde68a;
 }
 .section-heading-row,
 .coverage-row {
@@ -54,12 +51,11 @@
   grid-template-columns: minmax(15rem, 1fr) 6.875rem 7.5rem 6.875rem 8.125rem;
 }
 .section-heading-row {
-  color: var(--fl-color-text-muted);
+  color: var(--fl-color-muted);
   margin-bottom: var(--fl-layout-space-3);
 }
 .coverage-row {
-  border-top: var(--fl-stroke-width-default) solid
-    var(--fl-color-border-default);
+  border-top: var(--fl-stroke-width-default) solid var(--fl-color-rule);
   color: inherit;
   padding: var(--fl-layout-space-0-9) 0;
   text-decoration: none;
@@ -71,7 +67,8 @@
   margin: var(--fl-layout-space-1) 0 0;
 }
 .coverage-status {
-  border-radius: 62.4375rem;
+  border-radius: 0;
+  color: var(--fl-color-ink);
   font-size: 0.78rem;
   font-weight: var(--fl-typography-font-weight-heavy);
   padding: var(--fl-layout-space-0-35) var(--fl-layout-space-0-65);
@@ -86,9 +83,10 @@
   padding: var(--fl-layout-space-4);
 }
 .question-card {
-  background: rgba(245, 158, 11, 0.1);
-  border: var(--fl-stroke-width-default) solid rgba(245, 158, 11, 0.45);
-  border-radius: 1.125rem;
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  color: var(--fl-color-ink);
   margin-top: var(--fl-layout-space-3);
   padding: var(--fl-layout-space-4);
 }

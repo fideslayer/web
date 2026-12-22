@@ -1,11 +1,11 @@
 import {
   CLOCK_TRANSLATIONS,
   type ClockTranslationKey,
-} from "./clock/clock.translation";
+} from "./clock/i18n/clock.translation";
 import {
   WORKSPACE_SYSTEMS_TRANSLATIONS,
   type WorkspaceSystemsTranslationKey,
-} from "./workspace-systems/workspace-systems.translation";
+} from "./workspace-systems/i18n/workspace-systems.translation";
 
 export type PluginTranslationKey =
   ClockTranslationKey | WorkspaceSystemsTranslationKey;

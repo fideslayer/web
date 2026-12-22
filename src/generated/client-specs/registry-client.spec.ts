@@ -29,9 +29,9 @@ describe("registry client", () => {
     vi.stubGlobal("fetch", fetchMock);
     vi.stubGlobal("location", { origin: "http://web.test" });
     const { registryClient, setRegistryAccessTokenProvider } =
-      await import("./registry-client");
+      await import("../registry-client");
     const { setActiveRegistryWorkspace } =
-      await import("../registry/registry-access");
+      await import("../../registry/registry-access");
 
     setRegistryAccessTokenProvider(async () => "user-token");
     setActiveRegistryWorkspace("ws-1");
@@ -63,9 +63,9 @@ describe("registry client", () => {
     vi.stubGlobal("fetch", fetchMock);
     vi.stubGlobal("location", { origin: "http://web.test" });
     const { registryClient, setRegistryAccessTokenProvider } =
-      await import("./registry-client");
+      await import("../registry-client");
     const { setActiveRegistryWorkspace } =
-      await import("../registry/registry-access");
+      await import("../../registry/registry-access");
 
     setRegistryAccessTokenProvider(async () => "user-token");
     setActiveRegistryWorkspace("ws-1");
@@ -97,9 +97,9 @@ describe("registry client without a user token provider", () => {
     vi.stubGlobal("fetch", fetchMock);
     vi.stubGlobal("location", { origin: "http://web.test" });
     const { registryClient, setRegistryAccessTokenProvider } =
-      await import("./registry-client");
+      await import("../registry-client");
     const { setActiveRegistryWorkspace } =
-      await import("../registry/registry-access");
+      await import("../../registry/registry-access");
 
     setRegistryAccessTokenProvider(null);
     setActiveRegistryWorkspace("development");

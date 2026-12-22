@@ -6,7 +6,7 @@ import { useSystemReportsQuery } from "../../../queries/flowsAndRuns";
 import {
   systemReportPath,
   workspaceSystemReportPath,
-} from "../../../system-report-navigation";
+} from "../../../navigation-paths/system-report-navigation";
 import { workspaceIdSystemPath } from "../../../workspace-routing/workspace-id-system-path";
 import { latestSystemReport } from "../latest/systemLatestReport";
 
