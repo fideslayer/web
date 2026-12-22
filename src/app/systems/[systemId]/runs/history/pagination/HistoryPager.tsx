@@ -1,5 +1,5 @@
 import { Pagination } from "@mantine/core";
-import { useTranslation } from "../../../../../i18n";
+import { useTranslation } from "../../../../../../i18n";
 
 type HistoryPagerProps = {
   onPageChange: (page: number) => void;
