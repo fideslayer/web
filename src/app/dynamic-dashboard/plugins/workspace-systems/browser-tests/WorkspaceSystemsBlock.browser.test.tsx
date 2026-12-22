@@ -3,12 +3,12 @@ import { createRoot } from "react-dom/client";
 import { act } from "react";
 import { userEvent } from "vitest/browser";
 import { afterEach, expect, test, vi } from "vitest";
-import { I18nProvider } from "../../../../i18n";
-import type { Locale } from "../../../../i18n/translation";
+import { I18nProvider } from "../../../../../i18n";
+import type { Locale } from "../../../../../i18n/translation";
 import {
   WorkspaceSystemsBlock,
   type WorkspaceSystemsBlockProps,
-} from "./WorkspaceSystemsBlock";
+} from "../WorkspaceSystemsBlock";
 
 let root: ReturnType<typeof createRoot> | undefined;
 let container: HTMLDivElement | undefined;
