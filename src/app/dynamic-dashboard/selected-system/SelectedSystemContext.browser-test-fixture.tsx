@@ -2,13 +2,13 @@ import { afterEach, expect, vi } from "vitest";
 import { page } from "vitest/browser";
 import { z } from "zod";
 import { useQueryClient } from "@tanstack/react-query";
-import { useWorkspaceContext } from "../../auth/workspace-context";
+import { useWorkspaceContext } from "../../../auth/workspace-context";
 import {
   createRuntimeFixture,
   renderAgent,
-} from "../../components/UserFacingAgent/new-thread.browser-test-fixture";
-import { store } from "../store";
-import { systemSelectionCleared } from "../../features/system-navigation/system-navigation-slice";
+} from "../../../components/UserFacingAgent/new-thread.browser-test-fixture";
+import { store } from "../../store";
+import { systemSelectionCleared } from "../../../features/system-navigation/system-navigation-slice";
 
 type Body = { context?: { description: string; value: string }[] };
 const systems: Record<string, { id: string; name: string }[]> = {
