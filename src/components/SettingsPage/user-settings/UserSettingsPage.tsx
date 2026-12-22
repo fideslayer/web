@@ -1,6 +1,6 @@
 import { useState } from "react"; // screenshot-policy: nonvisual-navigation-rewire — native Next navigation; rendered content unchanged.
 import Link from "next/link";
-import type { ThemeMode } from "../../../theme";
+import type { ThemeMode } from "../../../theme-mode/theme";
 import { APP_PATHS } from "../../../app/paths";
 import { useTranslation } from "../../../i18n";
 import { useAuthSession } from "../../../auth/auth-session-context";

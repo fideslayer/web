@@ -4,7 +4,7 @@ import {
   type CSSVariablesResolver,
 } from "@mantine/core";
 import { useEffect, type ReactNode } from "react";
-import { useThemeMode, type ThemeMode } from "../theme";
+import { useThemeMode, type ThemeMode } from "../theme-mode/theme";
 
 const fidesBlue = [
   "#eef3ff",

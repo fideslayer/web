@@ -4,7 +4,7 @@ const globalVisualPaths = new Set([
   "src/app-shell.css",
   "src/styles.css",
   "src/theme.css",
-  "src/theme.ts",
+  "src/theme-mode/theme.ts",
   "src/components/UserFacingAgent/styles/agent-surface.css",
   "src/components/UserFacingAgent/AgentAssistantPage.tsx",
   "src/components/UserFacingAgent/AgentScreenshotFixture.tsx",

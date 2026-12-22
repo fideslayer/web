@@ -11,7 +11,7 @@ import {
   whenPageIsIdle,
 } from "../observability/observability";
 import { initializeProductAnalytics } from "../product-analytics/product-analytics";
-import { initializeThemeMode } from "../theme";
+import { initializeThemeMode } from "../theme-mode/theme";
 
 const LazyFidesThemeProvider = lazy(async () => {
   const { FidesThemeProvider } = await import("../ui/FidesThemeProvider");
