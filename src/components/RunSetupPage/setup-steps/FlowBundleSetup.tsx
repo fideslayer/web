@@ -1,7 +1,7 @@
-import type { Flow } from "../../api";
-import type { RunSetupState } from "./runSetup";
+import type { Flow } from "../../../api";
+import type { RunSetupState } from "../runSetup";
 import { HelpLabel } from "./SetupHelp";
-import { useTranslation } from "../../i18n";
+import { useTranslation } from "../../../i18n";
 
 interface Props {
   flows: Flow[];
