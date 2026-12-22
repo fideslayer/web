@@ -2,8 +2,8 @@ import { createRoot } from "react-dom/client";
 import { afterEach, expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { pluginHomes } from "spatial-plugin-grid";
-import { I18nProvider } from "../../i18n";
-import { DynamicDashboardGrid } from "./DynamicDashboardGrid";
+import { I18nProvider } from "../../../i18n";
+import { DynamicDashboardGrid } from "../DynamicDashboardGrid";
 
 let container: HTMLDivElement | undefined;
 let root: ReturnType<typeof createRoot> | undefined;

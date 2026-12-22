@@ -3,7 +3,7 @@ import { page } from "vitest/browser";
 import {
   createRuntimeFixture,
   renderAgent,
-} from "../../components/UserFacingAgent/new-thread.browser-test-fixture";
+} from "../../../components/UserFacingAgent/new-thread.browser-test-fixture";
 
 // Protocol integration, not a live backend E2E: bytes pass through real HttpAgent
 // STATE_SNAPSHOT handling and the production CopilotKit subscription.
