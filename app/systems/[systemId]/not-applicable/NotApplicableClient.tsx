@@ -26,7 +26,7 @@ export default function NotApplicableClient() {
   const query = useQuery({
     queryKey: ["not-applicable", systemId, repository, pr, sha, repositoryId],
     queryFn: () => systemApi.getNotApplicable(systemId, pr, sha, repositoryId),
-    enabled: Boolean(systemId) && ready && !resolving,
+    enabled: Boolean(systemId) && ready && !resolving && !failed,
   });
   // Only a 404 means no record. Any other error, or a failed list (it may hide the
   // record under the linked repository), shows the registry error.

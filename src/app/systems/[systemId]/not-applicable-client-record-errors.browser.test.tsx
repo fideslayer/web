@@ -96,20 +96,21 @@ test("shows the registry error when the record request gets no response", async 
   expect(container.textContent).not.toContain("No not-applicable record");
 });
 
-test("shows no record when the list failed, even if the record answered", async () => {
-  answer(
-    async () => json(500, { error: "down" }),
-    async () =>
-      json(200, {
-        pr_number: 12,
-        head_sha: "b".repeat(40),
-        reason: "Only the record reason.",
-      }),
+test("sends no record request when the list failed, and shows the registry error", async () => {
+  const record = vi.fn(async () =>
+    json(200, {
+      pr_number: 12,
+      head_sha: "b".repeat(40),
+      reason: "Only the record reason.",
+    }),
   );
+  answer(async () => json(500, { error: "down" }), record);
   const container = renderPage();
   await vi.waitFor(() =>
     expect(container.textContent).toContain("could not be loaded"),
   );
+  await new Promise((resolve) => setTimeout(resolve, 50));
+  expect(record).not.toHaveBeenCalled();
   expect(container.textContent).not.toContain("Only the record reason");
 });
 

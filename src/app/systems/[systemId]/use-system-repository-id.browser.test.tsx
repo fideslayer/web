@@ -90,14 +90,13 @@ test("waits for the list, then sends repository_id with the verdict request", as
   ]);
 });
 
-test("shows the gate error when the list answers 403, and sends no repository_id", async () => {
+test("shows the gate error, and sends no verdict request, when the list answers 403", async () => {
   search = `repository=acme/web&sha=${sha}`;
   listReply = Promise.resolve(json(403, { error: "forbidden" }));
   mount();
-  await vi.waitFor(() =>
-    expect(requestedUrls("/pr-validations")).toEqual([verdictUrl]),
-  );
   await vi.waitFor(() => expect(state).toBe("error"));
+  await new Promise((resolve) => setTimeout(resolve, 50));
+  expect(requestedUrls("/pr-validations")).toEqual([]);
   expect(requestedUrls("/github-repositories")).toHaveLength(1);
   expect(captureProductAnalyticsEvent).toHaveBeenCalledExactlyOnceWith(
     "system_repository_list_failed",

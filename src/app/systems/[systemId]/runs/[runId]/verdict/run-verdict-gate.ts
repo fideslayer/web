@@ -31,7 +31,7 @@ export function useGateVerdictState(systemId: string): GateState {
   const commitSha = useSearchParams()?.get("sha") ?? "";
   const hasFullSha = /^[0-9a-f]{40}$/.test(commitSha);
   const { repositoryId, resolving, failed } = useRepositoryId(systemId);
-  const enabled = Boolean(systemId) && hasFullSha && !resolving;
+  const enabled = Boolean(systemId) && hasFullSha && !resolving && !failed;
   const gateQuery = useQuery({
     queryKey: ["pr-validation", systemId, commitSha, repositoryId],
     queryFn: () =>

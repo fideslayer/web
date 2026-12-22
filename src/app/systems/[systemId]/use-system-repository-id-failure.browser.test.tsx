@@ -93,14 +93,13 @@ test("retries a failed list and sends repository_id when the retry answers", asy
   ]);
 });
 
-test("shows the gate error, and sends the verdict request without repository_id, when every list try fails", async () => {
+test("shows the gate error, and sends no verdict request, when every list try fails", async () => {
   search = `repository=acme/web&sha=${sha}`;
   listReply = async () => json(500, { error: "down" });
   mount();
-  await vi.waitFor(() =>
-    expect(requestedUrls("/pr-validations")).toEqual([verdictUrl]),
-  );
   await vi.waitFor(() => expect(state).toBe("error"));
+  await new Promise((resolve) => setTimeout(resolve, 50));
+  expect(requestedUrls("/pr-validations")).toEqual([]);
   expect(requestedUrls("/github-repositories")).toHaveLength(3);
   expect(console.warn).toHaveBeenCalledExactlyOnceWith(
     "System repository list failed",
