@@ -1,5 +1,5 @@
 import { requestApi } from "../apiClient";
-import type { RegistryWorkspaceImportPlan } from "../workspaceImportPlan";
+import type { RegistryWorkspaceImportPlan } from "../workspace-import/workspaceImportPlan";
 import type { SystemRecord } from "../systems";
 
 export const workspaceApi = {

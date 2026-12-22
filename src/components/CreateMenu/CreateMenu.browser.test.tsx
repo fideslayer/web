@@ -4,7 +4,7 @@ import { MemoryRouter } from "react-router-dom";
 import { afterEach, expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { I18nProvider } from "../../i18n";
-import type { RegistryWorkspaceImportPlan } from "../../workspaceImportPlan";
+import type { RegistryWorkspaceImportPlan } from "../../workspace-import/workspaceImportPlan";
 import { CreateMenu } from "./CreateMenu";
 
 let root: ReturnType<typeof createRoot> | undefined;
