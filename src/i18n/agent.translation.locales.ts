@@ -1,6 +1,6 @@
 // cspell:disable
 
-import { WRITE_APPROVAL_TRANSLATIONS_LOCALES } from "./write-approval.translation.locales";
+import { WRITE_APPROVAL_TRANSLATIONS_LOCALES } from "./write-approval/write-approval.translation.locales";
 
 export const AGENT_TRANSLATIONS_LOCALES = {
   hi: {
@@ -8,15 +8,13 @@ export const AGENT_TRANSLATIONS_LOCALES = {
     "agent.composer.send": "संदेश भेजें",
     "agent.composer.stop": "जवाब रोकें",
     "agent.newThread.label": "नई बातचीत",
-    "agent.newThread.hint":
-      "मौजूदा जवाब पूरा होने के बाद अलग बातचीत शुरू करें।",
+    "agent.newThread.hint": "मौजूदा जवाब पूरा होने के बाद अलग बातचीत शुरू करें।",
     "agent.productResults.aria": "एजेंट कार्रवाई परिणाम",
     "agent.productResults.heading": "कार्यस्थान में खोलें",
     "agent.productResults.system": "सिस्टम",
     "agent.productResults.run": "रन",
     "agent.productResults.evidence": "साक्ष्य",
-    "agent.recovery.connecting.action":
-      "सहायक से फिर से कनेक्ट किया जा रहा है…",
+    "agent.recovery.connecting.action": "सहायक से फिर से कनेक्ट किया जा रहा है…",
     "agent.recovery.connecting.detail":
       "FidesLayer सहायक कनेक्शन की जांच कर रहा है। आपका कार्यस्थान उपलब्ध है।",
     "agent.recovery.connecting.title": "सहायक से फिर से कनेक्ट हो रहा है",
