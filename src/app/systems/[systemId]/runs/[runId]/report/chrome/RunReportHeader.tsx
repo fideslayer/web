@@ -1,6 +1,7 @@
 import {
   RUN_VERDICT_WORD,
   type RunVerdictState,
+  useRunVerdictText,
   verdictTone,
 } from "../../verdict/run-verdict-state";
 import { useRunReportText } from "../i18n/run-report.translation";
@@ -23,6 +24,7 @@ export function RunReportHeader({
   counts,
 }: RunReportHeaderProps) {
   const t = useRunReportText();
+  const verdictText = useRunVerdictText();
   const tone = verdictTone(state);
   return (
     <header className="run-report-head">
@@ -42,6 +44,11 @@ export function RunReportHeader({
             passed: counts.passed,
             total: counts.total,
           })}
+        </p>
+      ) : null}
+      {state === "gate-error" ? (
+        <p role="alert" className="run-report-counts">
+          {verdictText("ui.runVerdict.gateErrorBody")}
         </p>
       ) : null}
       {isError ? (

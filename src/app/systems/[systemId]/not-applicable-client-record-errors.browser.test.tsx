@@ -98,7 +98,7 @@ test("shows the registry error when the record request gets no response", async 
 
 test("after a failed list, sends the record request without repository_id and shows the registry error", async () => {
   vi.spyOn(console, "warn").mockImplementation(() => undefined);
-  const fetchMock = vi.fn(async () => json(500, { error: "down" }));
+  const fetchMock = vi.fn(async (_url: string) => json(500, { error: "down" }));
   vi.stubGlobal("fetch", fetchMock);
   const container = renderPage();
   await vi.waitFor(() =>
