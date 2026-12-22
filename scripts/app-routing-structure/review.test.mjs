@@ -57,7 +57,9 @@ test("release review summarizes a run set for the human decision owner", () => {
   const synthesisCard = read(
     "components/ReleaseReview/ReleaseSynthesisCard.tsx",
   );
-  const coverageList = read("components/ReleaseReview/ReleaseCoverageList.tsx");
+  const coverageList = read(
+    "components/ReleaseReview/coverage/ReleaseCoverageList.tsx",
+  );
   const reviewSummary = read(
     "components/ReleaseReview/ReleaseReviewSummary.tsx",
   );

@@ -154,7 +154,7 @@ test("environment prompts do not carry access policies", () => {
   const apiTypes = read("apiTypes.ts");
   const preferences = read("components/RunSetupPage/environmentPreferences.ts");
   const runEnvironment = read("components/RunSetupPage/runEnvironment.ts");
-  const receipt = read("components/RunSetupPage/RunReceiptDetails.tsx");
+  const receipt = read("components/RunSetupPage/receipt/RunReceiptDetails.tsx");
   const surface = `${apiTypes}
 ${preferences}
 ${runEnvironment}

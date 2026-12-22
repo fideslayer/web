@@ -15,9 +15,9 @@ import {
   McpNoWorkspace,
   McpRequestExpired,
 } from "./McpAuthorizationStates";
-import "./mcp-authorization-page.css";
-import "./mcp-authorization-controls.css";
-import "./mcp-authorization-layout.css";
+import "./styles/mcp-authorization-page.css";
+import "./styles/mcp-authorization-controls.css";
+import "./styles/mcp-authorization-layout.css";
 
 export type WorkspaceStatus = "pending" | "error" | "none" | "ready";
 
