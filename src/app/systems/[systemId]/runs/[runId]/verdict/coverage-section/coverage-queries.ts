@@ -18,24 +18,32 @@ export type CoverageGate = {
 const systemPath = (systemId: string) =>
   "/systems/" + encodeURIComponent(systemId);
 
+/** The repository list failed or has not loaded, so no request can carry its repository_id. */
+export class RepositoryIdUnavailableError extends Error {
+  override name = "RepositoryIdUnavailableError";
+}
+
 /**
  * Reads the coverage list for one commit. It stays empty until the registry serves `coverage`.
  * @param systemId
  * @param sha
  */
 export function useCoverageQuery(systemId: string, sha: string) {
-  const { repositoryId, resolving } = useRepositoryId(systemId);
+  const { repositoryId, resolving, failed } = useRepositoryId(systemId);
   return useQuery({
     queryKey: ["pr-validation", systemId, sha, repositoryId],
-    queryFn: () =>
-      requestApi<CoverageGate>(
+    queryFn: () => {
+      // A failed list is an error state here: no request goes out without repository_id.
+      if (failed) throw new RepositoryIdUnavailableError();
+      return requestApi<CoverageGate>(
         withRepositoryId(
           systemPath(systemId) +
             "/pr-validations?sha=" +
             encodeURIComponent(sha),
           repositoryId,
         ),
-      ),
+      );
+    },
     enabled: Boolean(systemId) && /^[0-9a-f]{40}$/.test(sha) && !resolving,
     retry: false,
   });
@@ -48,10 +56,12 @@ export function useCoverageQuery(systemId: string, sha: string) {
  */
 export function useStartMissingRuns(systemId: string, sha: string) {
   const client = useQueryClient();
-  const { repositoryId } = useRepositoryId(systemId);
+  const { repositoryId, resolving, failed } = useRepositoryId(systemId);
   return useMutation({
-    mutationFn: () =>
-      requestApi<{ started: { flow_id: string; run_id: string }[] }>(
+    mutationFn: () => {
+      // No POST while the list resolves or after it failed: a run never starts without repository_id.
+      if (resolving || failed) throw new RepositoryIdUnavailableError();
+      return requestApi<{ started: { flow_id: string; run_id: string }[] }>(
         withRepositoryId(
           systemPath(systemId) +
             "/pr-validations/missing-runs?sha=" +
@@ -59,7 +69,8 @@ export function useStartMissingRuns(systemId: string, sha: string) {
           repositoryId,
         ),
         { method: "POST" },
-      ),
+      );
+    },
     onSuccess: () =>
       client.invalidateQueries({ queryKey: ["pr-validation", systemId, sha] }),
   });

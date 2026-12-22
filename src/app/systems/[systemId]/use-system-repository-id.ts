@@ -53,7 +53,7 @@ function reportListFailure(error: unknown) {
  * Resolves the repository in ?repository= to its registry repository_id. "resolving" is true
  * while the System's repository list loads, so callers wait before they send a request.
  * A transient failure is retried twice. A list that still fails gives no id and "failed" is true;
- * that failure is reported once, after the last try. A 404 (no list route) is an empty list, with no retry.
+ * that failure is reported once, after the last try. A 404 is a failure too, with no retry.
  * @param systemId
  */
 export function useRepositoryId(systemId: string) {
@@ -62,20 +62,11 @@ export function useRepositoryId(systemId: string) {
   const list = useQuery({
     queryKey: ["system-github-repositories", systemId, repository],
     queryFn: () =>
-      systemApi
-        .listGithubRepositories(systemId)
-        .then((repositories) => {
-          if (!repositoryIdOf(repositories, repository))
-            captureProductAnalyticsEvent("system_repository_not_linked");
-          return repositories;
-        })
-        .catch((error: unknown): GithubRepository[] => {
-          if (error instanceof ApiError && error.status === 404) {
-            reportListFailure(error);
-            return [];
-          }
-          throw error;
-        }),
+      systemApi.listGithubRepositories(systemId).then((repositories) => {
+        if (!repositoryIdOf(repositories, repository))
+          captureProductAnalyticsEvent("system_repository_not_linked");
+        return repositories;
+      }),
     // Reporting here, not in queryFn, keeps one event per failed list, not one per try.
     retry: (failures, error) => {
       if (failures < 2 && isTransient(error)) return true;
@@ -84,6 +75,8 @@ export function useRepositoryId(systemId: string) {
     },
     enabled,
     // The list stays for the page visit. A failed refetch keeps the last good data.
+    // A failed list is shared: a later mount neither fetches nor reports it again.
+    retryOnMount: false,
     staleTime: Infinity,
   });
   return {

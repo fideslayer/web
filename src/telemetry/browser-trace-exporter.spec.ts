@@ -23,6 +23,7 @@ function spans(name: string, attributes: Record<string, string | number>) {
   });
   const span = provider.getTracer("test").startSpan(name, { attributes });
   span.addEvent(secret, { "exception.message": secret });
+  span.recordException(new TypeError(secret));
   span.setStatus({ code: SpanStatusCode.ERROR, message: secret });
   span.end();
   return redactBrowserSpans(captured);
@@ -74,6 +75,31 @@ test("replacement receipts export only validated prior UUID and count metadata",
     spans("agent.browser.history_replaced", {
       previousThreadId: secret,
       previous_count: -1,
+    })[0].attributes,
+  ).toEqual({});
+});
+
+test("the list-failure span keeps its name, route template and exception type only", () => {
+  const result = spans("system.repositories.list_failed", {
+    "http.request.method": "GET",
+    "url.template": "/systems/{system_id}/github-repositories",
+    "http.response.status_code": 500,
+    "url.full": secret,
+  });
+  expect(result[0].name).toBe("system.repositories.list_failed");
+  expect(result[0].attributes).toEqual({
+    "http.request.method": "GET",
+    "url.template": "/systems/{system_id}/github-repositories",
+    "http.response.status_code": 500,
+  });
+  expect(
+    result[0].events.map((event) => [event.name, event.attributes]),
+  ).toEqual([["exception", { "exception.type": "TypeError" }]]);
+  expect(JSON.stringify(result)).not.toContain(secret);
+  expect(
+    spans("system.repositories.list_failed", {
+      "http.request.method": "PROPFIND",
+      "url.template": `/systems/{system_id}/github-repositories?token=${secret}`,
     })[0].attributes,
   ).toEqual({});
 });

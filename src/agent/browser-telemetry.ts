@@ -58,8 +58,11 @@ export function opaqueId(value: unknown): string | undefined {
 export function bestEffort(work: () => void): void {
   try {
     work();
-  } catch {
-    /* Telemetry is intentionally lossy. */
+  } catch (error) {
+    /* Telemetry is intentionally lossy. Only the error name is logged, once. */
+    console.warn("Browser telemetry dropped an event", {
+      name: error instanceof Error ? error.name : "unknown",
+    });
   }
 }
 

@@ -2,6 +2,41 @@ import { OTLPTraceExporter } from "@opentelemetry/exporter-trace-otlp-http";
 import { browserEvents, opaqueId } from "../agent/browser-telemetry";
 
 type ExportSpans = Parameters<OTLPTraceExporter["export"]>[0];
+type ExportSpan = ExportSpans[number];
+
+/** App spans whose name, route template, method and exception type may leave the browser. */
+const knownAppSpans: readonly string[] = ["system.repositories.list_failed"];
+const allowedMethods: readonly string[] = [
+  "GET",
+  "HEAD",
+  "POST",
+  "PUT",
+  "PATCH",
+  "DELETE",
+];
+const allowedTemplates: readonly string[] = [
+  "/systems/{system_id}/github-repositories",
+];
+
+function allowed(list: readonly string[], value: unknown): string | undefined {
+  return list.find((item) => item === value);
+}
+
+/** Keeps the exception type of each exception event. The message and the stack stay out. */
+function exceptionTypesOnly(
+  events: ExportSpan["events"],
+): ExportSpan["events"] {
+  return events
+    .filter((event) => event.name === "exception")
+    .map((event) => {
+      const type = event.attributes?.["exception.type"];
+      return {
+        name: event.name,
+        time: event.time,
+        attributes: typeof type === "string" ? { "exception.type": type } : {},
+      };
+    });
+}
 
 /** Last export boundary: auto-instrumentation can capture URLs and exception text. */
 export function redactBrowserSpans(spans: ExportSpans): ExportSpans {
@@ -9,6 +44,7 @@ export function redactBrowserSpans(spans: ExportSpans): ExportSpans {
     const agentEvent = browserEvents.some(
       (event) => span.name === `agent.browser.${event}`,
     );
+    const knownApp = knownAppSpans.includes(span.name);
     const attributes: Record<string, string | number> = {};
     if (agentEvent) {
       for (const key of ["runId", "threadId", "previousThreadId"]) {
@@ -37,6 +73,18 @@ export function redactBrowserSpans(spans: ExportSpans): ExportSpans {
         status <= 599
       )
         attributes["http.response.status_code"] = status;
+      if (knownApp) {
+        const method = allowed(
+          allowedMethods,
+          span.attributes["http.request.method"],
+        );
+        if (method) attributes["http.request.method"] = method;
+        const template = allowed(
+          allowedTemplates,
+          span.attributes["url.template"],
+        );
+        if (template) attributes["url.template"] = template;
+      }
     }
     return {
       kind: span.kind,
@@ -51,9 +99,9 @@ export function redactBrowserSpans(spans: ExportSpans): ExportSpans {
       droppedAttributesCount: span.droppedAttributesCount,
       droppedEventsCount: span.droppedEventsCount,
       droppedLinksCount: span.droppedLinksCount,
-      name: agentEvent ? span.name : "browser.request",
+      name: agentEvent || knownApp ? span.name : "browser.request",
       attributes,
-      events: [],
+      events: knownApp ? exceptionTypesOnly(span.events) : [],
       links: [],
       status: { code: span.status.code },
     };

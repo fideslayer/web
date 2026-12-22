@@ -90,26 +90,6 @@ test("waits for the list, then sends repository_id with the verdict request", as
   ]);
 });
 
-test("sends the verdict request without repository_id when the list answers 404", async () => {
-  search = `repository=acme/web&sha=${sha}`;
-  const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
-  listReply = Promise.resolve(json(404, { error: "not found" }));
-  mount();
-  await vi.waitFor(() => expect(state).toBe("verdict"));
-  expect(requestedUrls("/github-repositories")).toHaveLength(1);
-  expect(requestedUrls("/pr-validations")).toEqual([verdictUrl]);
-  expect(captureProductAnalyticsEvent).toHaveBeenCalledExactlyOnceWith(
-    "system_repository_list_failed",
-  );
-  expect(warn).toHaveBeenCalledExactlyOnceWith(
-    "System repository list failed",
-    {
-      status: 404,
-      cause: "http",
-    },
-  );
-});
-
 test("shows the gate error when the list answers 403, and sends no repository_id", async () => {
   search = `repository=acme/web&sha=${sha}`;
   listReply = Promise.resolve(json(403, { error: "forbidden" }));
