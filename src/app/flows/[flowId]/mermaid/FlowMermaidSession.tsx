@@ -1,7 +1,7 @@
 import { useAgent, useCopilotKit } from "@copilotkit/react-core/v2";
 import { Alert, Button, Stack, Text } from "@mantine/core";
 import { useEffect, useRef, useState } from "react";
-import { WriteApprovalInterrupt } from "../../../../agent/WriteApprovalInterrupt";
+import { WriteApprovalInterrupt } from "../../../../agent/approval-interrupt/WriteApprovalInterrupt";
 import { useTranslation } from "../../../../i18n";
 import { flowMermaidRequest } from "./flow-mermaid-request";
 

@@ -18,7 +18,7 @@ import {
 import { screenshotMode } from "../env";
 import { SpanStatusCode, trace } from "@opentelemetry/api";
 import { bestEffort } from "./browser-telemetry";
-import { probeAgentRuntime } from "./agentRuntimeClient";
+import { probeAgentRuntime } from "./runtime-client/agentRuntimeClient";
 import { agentRuntimeUrl, userFacingAgentEnabled } from "./agentRuntime";
 import type { CopilotRuntime as CopilotRuntimeComponent } from "./CopilotRuntime";
 
