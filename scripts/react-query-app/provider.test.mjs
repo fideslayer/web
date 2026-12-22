@@ -10,7 +10,7 @@ async function readSource(path) {
 
 test("the root mounts one shared TanStack Query client around the application", async () => {
   const clientProviders = await readSource("next/ClientProviders.tsx");
-  const queryClient = await readSource("app/queryClient.ts");
+  const queryClient = await readSource("app/queries/queryClient.ts");
 
   assert.match(
     clientProviders,

@@ -1,13 +1,13 @@
-import { userFacingAgentEnabled } from "../agent/agentRuntime";
+import { userFacingAgentEnabled } from "../../agent/agentRuntime";
 import Link from "next/link";
 import { Info, Settings2, Sparkles } from "lucide-react";
-import { workspaceUrlSegment } from "../auth/workspace-url";
-import { useWorkspaceContext } from "../auth/workspace-context";
-import { selectAgentRuntimeAvailable } from "../features/agent/agent-selectors";
-import { useAppSelector } from "./hooks";
-import { useTranslation } from "../i18n";
-import { APP_PATHS } from "./paths";
-import "./onboarding/onboarding.css";
+import { workspaceUrlSegment } from "../../auth/workspace-url";
+import { useWorkspaceContext } from "../../auth/workspace-context";
+import { selectAgentRuntimeAvailable } from "../../features/agent/agent-selectors";
+import { useAppSelector } from "../hooks";
+import { useTranslation } from "../../i18n";
+import { APP_PATHS } from "../paths";
+import "./onboarding.css";
 
 export function OnboardingPage() {
   const { selectedWorkspaceId, workspaces } = useWorkspaceContext();
