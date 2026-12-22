@@ -1,6 +1,6 @@
 import { expect, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import { renderAgent } from "../../components/UserFacingAgent/new-thread.browser-test-fixture";
+import { renderAgent } from "../../../components/UserFacingAgent/new-thread.browser-test-fixture";
 
 export async function scrollFixture(width = 1000, height = 700) {
   await page.viewport(width, height);
