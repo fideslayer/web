@@ -26,12 +26,18 @@ function isTransient(error: unknown) {
 /** Records a failed list in its own error span, then warns. The warning still runs when telemetry throws. */
 function reportListFailure(error: unknown) {
   const status = error instanceof ApiError ? error.status : null;
+  const cause = status === null ? "network" : "http";
   let ids: { trace_id?: string; span_id?: string } = {};
   bestEffort(() => {
     const span = trace
       .getTracer("fideslayer-web")
       .startSpan("system.repositories.list_failed");
     if (status !== null) span.setAttribute("http.response.status_code", status);
+    span.setAttribute("http.request.method", "GET");
+    span.setAttribute(
+      "url.template",
+      "/systems/{system_id}/github-repositories",
+    );
     span.recordException(error instanceof Error ? error : String(error));
     span.setStatus({ code: SpanStatusCode.ERROR });
     const context = span.spanContext();
@@ -39,7 +45,7 @@ function reportListFailure(error: unknown) {
       ids = { trace_id: context.traceId, span_id: context.spanId };
     span.end();
   });
-  console.warn("System repository list failed", { status, ...ids });
+  console.warn("System repository list failed", { status, cause, ...ids });
   captureProductAnalyticsEvent("system_repository_list_failed");
 }
 

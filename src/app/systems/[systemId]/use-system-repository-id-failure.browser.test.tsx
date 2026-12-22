@@ -93,16 +93,18 @@ test("retries a failed list and sends repository_id when the retry answers", asy
   ]);
 });
 
-test("sends the verdict request without repository_id when every list try fails", async () => {
+test("shows the gate error, and sends the verdict request without repository_id, when every list try fails", async () => {
   search = `repository=acme/web&sha=${sha}`;
   listReply = async () => json(500, { error: "down" });
   mount();
-  await vi.waitFor(() => expect(state).toBe("verdict"));
+  await vi.waitFor(() =>
+    expect(requestedUrls("/pr-validations")).toEqual([verdictUrl]),
+  );
+  await vi.waitFor(() => expect(state).toBe("error"));
   expect(requestedUrls("/github-repositories")).toHaveLength(3);
-  expect(requestedUrls("/pr-validations")).toEqual([verdictUrl]);
   expect(console.warn).toHaveBeenCalledExactlyOnceWith(
     "System repository list failed",
-    { status: 500 },
+    { status: 500, cause: "http" },
   );
   expect(captureProductAnalyticsEvent).toHaveBeenCalledExactlyOnceWith(
     "system_repository_list_failed",
@@ -114,11 +116,12 @@ test("warns with the trace and span ids when a tracer provider is registered", a
   search = `repository=acme/web&sha=${sha}`;
   listReply = async () => json(500, { error: "down" });
   mount();
-  await vi.waitFor(() => expect(state).toBe("verdict"));
+  await vi.waitFor(() => expect(state).toBe("error"));
   expect(console.warn).toHaveBeenLastCalledWith(
     "System repository list failed",
     {
       status: 500,
+      cause: "http",
       trace_id: expect.stringMatching(/^[0-9a-f]{32}$/),
       span_id: expect.stringMatching(/^[0-9a-f]{16}$/),
     },

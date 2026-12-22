@@ -105,17 +105,20 @@ test("sends the verdict request without repository_id when the list answers 404"
     "System repository list failed",
     {
       status: 404,
+      cause: "http",
     },
   );
 });
 
-test("sends the verdict request without repository_id when the list answers 403", async () => {
+test("shows the gate error when the list answers 403, and sends no repository_id", async () => {
   search = `repository=acme/web&sha=${sha}`;
   listReply = Promise.resolve(json(403, { error: "forbidden" }));
   mount();
-  await vi.waitFor(() => expect(state).toBe("verdict"));
+  await vi.waitFor(() =>
+    expect(requestedUrls("/pr-validations")).toEqual([verdictUrl]),
+  );
+  await vi.waitFor(() => expect(state).toBe("error"));
   expect(requestedUrls("/github-repositories")).toHaveLength(1);
-  expect(requestedUrls("/pr-validations")).toEqual([verdictUrl]);
   expect(captureProductAnalyticsEvent).toHaveBeenCalledExactlyOnceWith(
     "system_repository_list_failed",
   );

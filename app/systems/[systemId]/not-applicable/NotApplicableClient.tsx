@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useParams, useSearchParams } from "next/navigation";
 import { useState } from "react";
 
+import { ApiError } from "../../../../src/api-client/apiClient";
 import { systemApi } from "../../../../src/api-modules/systems";
 import {
   AppHeader,
@@ -27,9 +28,12 @@ export default function NotApplicableClient() {
     queryFn: () => systemApi.getNotApplicable(systemId, pr, sha, repositoryId),
     enabled: Boolean(systemId) && ready && !resolving,
   });
-  // A failed list may hide the record under the linked repository, so say the registry failed.
+  // Only a 404 means no record. Any other error, or a failed list (it may hide the
+  // record under the linked repository), shows the registry error.
+  const notFound =
+    query.error instanceof ApiError && query.error.status === 404;
   const missingKey =
-    failed && query.isError
+    failed || (query.isError && !notFound)
       ? "ui.runVerdict.gateErrorBody"
       : "ui.notApplicable.missing";
 
@@ -51,7 +55,7 @@ export default function NotApplicableClient() {
     <section className="run-verdict-component run-verdict-page">
       <AppHeader copyState={copyState} onCopy={() => void copyAgentPrompt()} />
       <div className="run-verdict-rule-heavy" />
-      {query.data ? (
+      {query.data && !failed ? (
         <NotApplicableVerdict
           pr={pr}
           pullRequestUrl={`https://github.com/${repository}/pull/${pr}`}
@@ -61,7 +65,7 @@ export default function NotApplicableClient() {
         />
       ) : (
         <p className="run-verdict-subtitle">
-          {query.isError || !ready ? t(missingKey) : ""}
+          {failed || query.isError || !ready ? t(missingKey) : ""}
         </p>
       )}
     </section>

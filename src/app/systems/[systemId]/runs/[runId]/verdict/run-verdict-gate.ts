@@ -49,12 +49,11 @@ export function useGateVerdictState(systemId: string): GateState {
     refetchInterval: (query) =>
       query.state.data?.status === "pending" ? 10000 : false,
   });
+  // A verdict read without the repository_id may belong to another repository.
+  // So a failed list is an error, even when the gate answered.
+  if (failed && hasFullSha) return { kind: "error" };
   if (resolving && hasFullSha) return { kind: "loading" };
-  const state = gateStateOf(enabled, gateQuery);
-  // Without the list, a "missing" answer may hide a verdict for the linked repository.
-  if (failed && (state.kind === "error" || state.kind === "missing"))
-    return { kind: "error" };
-  return state;
+  return gateStateOf(enabled, gateQuery);
 }
 
 /**
