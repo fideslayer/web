@@ -224,7 +224,9 @@ test("agent, onboarding, and run setup labels use translated copy", () => {
   const agentTranslations = read(
     "i18n/agent-translations/agent.translation.ts",
   );
-  const onboardingTranslations = read("i18n/onboarding.translation.ts");
+  const onboardingTranslations = read(
+    "i18n/onboarding-translations/onboarding.translation.ts",
+  );
   const workflowTranslations = read("i18n/workflow.translation.ts");
 
   assert.match(

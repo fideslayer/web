@@ -22,7 +22,7 @@ import {
 import {
   ONBOARDING_TRANSLATIONS,
   type OnboardingTranslationKey,
-} from "./onboarding.translation";
+} from "./onboarding-translations/onboarding.translation";
 import {
   WORKSPACE_REPORT_TRANSLATIONS,
   type WorkspaceReportTranslationKey,

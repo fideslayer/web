@@ -3,7 +3,7 @@ import { AUTH_CALLBACK_TRANSLATIONS_LOCALES } from "../../auth/callback/auth-cal
 import { ADDITIONAL_TRANSLATIONS_LOCALES } from "../additional-bundles/additional.translation.locales";
 import { WORKFLOW_TRANSLATIONS_LOCALES } from "../workflow.translation.locales";
 import { SETUP_DESCRIPTION_TRANSLATIONS_LOCALES } from "../setup-description.translation.locales";
-import { ONBOARDING_TRANSLATIONS_LOCALES } from "../onboarding.translation.locales";
+import { ONBOARDING_TRANSLATIONS_LOCALES } from "../onboarding-translations/onboarding.translation.locales";
 import { WORKSPACE_REPORT_TRANSLATIONS_LOCALES } from "../workspace-report/workspace-report.translation.locales";
 import { AGENT_TRANSLATIONS_LOCALES } from "../agent-translations/agent.translation.locales";
 
