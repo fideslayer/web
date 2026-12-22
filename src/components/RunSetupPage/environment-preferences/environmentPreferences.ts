@@ -1,5 +1,5 @@
-import type { EnvironmentSettings } from "../../api";
-import type { EnvironmentPromptDraft } from "./runEnvironment";
+import type { EnvironmentSettings } from "../../../api";
+import type { EnvironmentPromptDraft } from "../runEnvironment";
 
 export const defaultEnvironmentPrompts: EnvironmentPromptDraft[] = [
   {
