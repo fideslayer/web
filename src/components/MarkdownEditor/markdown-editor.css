@@ -1,4 +1,4 @@
-@import "./flow-reference-autocomplete.css";
+@import "./flow-reference/flow-reference-autocomplete.css";
 .markdown-editor {
   background: var(--fl-color-paper);
   border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
