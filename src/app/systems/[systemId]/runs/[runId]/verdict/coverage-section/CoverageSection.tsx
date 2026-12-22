@@ -2,6 +2,7 @@ import { useParams, useSearchParams } from "next/navigation";
 import { AppHeader } from "../../../../../../AppHeader/AppHeader";
 import { useRunEvidenceQuery } from "../../../../../../queries/runDetails";
 import { CoverageVerdict } from "../../../../../../../components/CoverageVerdict/CoverageVerdict";
+import { useTranslation } from "../../../../../../../i18n";
 import { ProposalList } from "./proposal-list/ProposalList";
 import { ReportMissLink } from "../../../../../../../components/ReportMissLink/ReportMissLink";
 import { APP_PATHS } from "../../../../../../paths";
@@ -27,6 +28,7 @@ export function CoverageSection() {
   const gate = useCoverageQuery(systemId, sha);
   const evidence = useRunEvidenceQuery(runId).data;
   const start = useStartMissingRuns(systemId, sha);
+  const { t: tCoverage } = useTranslation();
   const items = gate.data?.coverage;
   if (!items || items.length === 0) return <RunVerdictPage />;
   return (
@@ -42,6 +44,9 @@ export function CoverageSection() {
         reviewer={readReviewer(evidence)}
         subtitle={t("ui.runVerdict.headSha", { sha: sha.slice(0, 7) })}
       />
+      {start.isError ? (
+        <p role="alert">{tCoverage("ui.coverage.startFailed")}</p>
+      ) : null}
       <ProposalList plan={evidence?.run.plan} runId={runId} />
       <ReportMissLink
         href={APP_PATHS.systemMissNew(systemId) + "?sha=" + sha}

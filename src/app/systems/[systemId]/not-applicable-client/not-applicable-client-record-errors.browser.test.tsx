@@ -106,7 +106,9 @@ test("after a failed list, sends the record request without repository_id and sh
   await vi.waitFor(() =>
     expect(container.textContent).toContain("could not be loaded"),
   );
-  expect(container.textContent).toContain("could not load the repositories");
+  expect(container.textContent).toContain(
+    "The repository list could not be loaded.",
+  );
   const recordUrls = fetchMock.mock.calls
     .map(([url]) => String(url))
     .filter((url) => !url.includes("/github-repositories"));

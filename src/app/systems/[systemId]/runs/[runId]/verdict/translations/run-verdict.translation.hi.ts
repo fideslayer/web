@@ -13,7 +13,7 @@ export const RUN_VERDICT_TRANSLATIONS_HI = {
   "ui.runVerdict.gateErrorBody":
     "रजिस्ट्री का निर्णय लोड नहीं हो सका। पेज दोबारा लोड करें।",
   "ui.runVerdict.repositoryListFailed":
-    "FidesLayer इस सिस्टम की रिपॉज़िटरी सूची लोड नहीं कर सका। पेज दोबारा लोड करें। अगर इस सिस्टम से एक से ज़्यादा रिपॉज़िटरी जुड़ी हैं और निर्णय अब भी विफल है, तो सिस्टम सेटिंग्स में रिपॉज़िटरी लिंक जाँचें।",
+    "रिपॉज़िटरी सूची लोड नहीं हो सकी। फिर से कोशिश करने के लिए पेज दोबारा लोड करें।",
   "ui.runVerdict.progressLabel": "रन की प्रगति",
   "ui.runVerdict.phaseComplete": "पूर्ण",
   "ui.runVerdict.liveLogLabel": "लाइव लॉग",

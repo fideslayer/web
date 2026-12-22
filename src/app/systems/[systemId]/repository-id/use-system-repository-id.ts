@@ -14,7 +14,7 @@ import {
 } from "../../../../telemetry/repository-list-span";
 import { readEnforcementOffParams } from "../enforcement-off/enforcement-off-params";
 
-type TraceIds = { trace_id: string; span_id: string };
+type TraceIds = { trace_id: string | null; span_id: string | null };
 
 /** The registry repository_id of the repository named in ?repository=, or undefined. */
 export function repositoryIdOf(
@@ -32,20 +32,11 @@ function isTransient(error: unknown) {
   return error.status === 408 || error.status === 429 || error.status >= 500;
 }
 
-/** Lowercase hex from random bytes: a W3C trace id is 16 bytes, a span id 8. */
-function randomHex(bytes: number): string {
-  const buffer = new Uint8Array(bytes);
-  crypto.getRandomValues(buffer);
-  return Array.from(buffer, (byte) => byte.toString(16).padStart(2, "0")).join(
-    "",
-  );
-}
-
 /** Records a failed list in its own error span, then logs it once with its trace ids. */
 function reportListFailure(error: unknown) {
   const status = error instanceof ApiError ? error.status : null;
   const cause = status === null ? "network" : "http";
-  let ids: TraceIds | null = null;
+  let ids: TraceIds = { trace_id: null, span_id: null };
   bestEffort(() => {
     const span = trace
       .getTracer("fideslayer-web")
@@ -60,15 +51,11 @@ function reportListFailure(error: unknown) {
       ids = { trace_id: context.traceId, span_id: context.spanId };
     span.end();
   });
-  // The span's ids when it is valid; otherwise random W3C ids, used only for this report.
-  const traceIds: TraceIds = ids ?? {
-    trace_id: randomHex(16),
-    span_id: randomHex(8),
-  };
+  // Null ids: no valid span, so tracing is off for this failure.
   console.error("System repository list failed", {
     status,
     cause,
-    ...traceIds,
+    ...ids,
   });
   captureProductAnalyticsEvent("system_repository_list_failed");
 }

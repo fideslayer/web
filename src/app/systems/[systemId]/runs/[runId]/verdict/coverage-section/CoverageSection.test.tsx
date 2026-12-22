@@ -5,12 +5,13 @@ import { AUTH_SERVICE_263 } from "../../../../../../../stories/coverageData";
 import { CoverageSection } from "./CoverageSection";
 
 let gate: { data?: { coverage?: unknown[] | null } } = {};
+let start = { isPending: false, isError: false, mutate: () => undefined };
 vi.mock("next/navigation", () => ({
   useParams: () => ({ systemId: "s1", runId: "r1" }),
   useSearchParams: () => new URLSearchParams("sha=" + "a".repeat(40)),
 }));
 vi.mock("../../../../../../../i18n", () => ({
-  useTranslation: () => ({ locale: "en" }),
+  useTranslation: () => ({ locale: "en", t: (key: string) => key }),
 }));
 vi.mock("../../../../../../AppHeader/AppHeader", () => ({
   AppHeader: () => <header data-mock="app-header" />,
@@ -29,12 +30,21 @@ vi.mock("../RunVerdictPage", () => ({
 vi.mock("./coverage-queries", async (importActual) => ({
   ...(await importActual<typeof import("./coverage-queries")>()),
   useCoverageQuery: () => gate,
-  useStartMissingRuns: () => ({ isPending: false, mutate: () => undefined }),
+  useStartMissingRuns: () => start,
 }));
 
 describe("CoverageSection", () => {
   beforeEach(() => {
     gate = {};
+    start = { isPending: false, isError: false, mutate: () => undefined };
+  });
+
+  it("alerts when starting the missing runs failed", () => {
+    gate = { data: { coverage: AUTH_SERVICE_263 } };
+    start = { isPending: false, isError: true, mutate: () => undefined };
+    expect(renderToStaticMarkup(<CoverageSection />)).toContain(
+      '<p role="alert">ui.coverage.startFailed</p>',
+    );
   });
 
   it("keeps the older verdict page when the registry serves no coverage", () => {

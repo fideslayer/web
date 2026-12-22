@@ -51,7 +51,9 @@ function mountNotice(status: number) {
 test("shows the notice with what failed and the next step when the list fails", async () => {
   const { container, root } = mountNotice(500);
   await vi.waitFor(() =>
-    expect(container.textContent).toContain("could not load the repositories"),
+    expect(container.textContent).toContain(
+      "The repository list could not be loaded.",
+    ),
   );
   expect(container.querySelector('[role="status"]')).not.toBeNull();
   root.unmount();

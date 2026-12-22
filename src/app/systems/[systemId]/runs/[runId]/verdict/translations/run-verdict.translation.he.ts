@@ -11,7 +11,7 @@ export const RUN_VERDICT_TRANSLATIONS_HE = {
   "ui.runVerdict.gateErrorBody":
     "לא ניתן לטעון את פסק הרישום. רענן את הדף כדי לנסות שוב.",
   "ui.runVerdict.repositoryListFailed":
-    "FidesLayer לא הצליח לטעון את רשימת המאגרים של מערכת זו. טענו מחדש את העמוד. אם למערכת מקושרים יותר ממאגר אחד והפסק עדיין נכשל, בדקו את קישורי המאגרים בהגדרות המערכת.",
+    "לא ניתן לטעון את רשימת המאגרים. טענו מחדש את העמוד כדי לנסות שוב.",
   "ui.runVerdict.progressLabel": "התקדמות ההרצה",
   "ui.runVerdict.phaseComplete": "הושלמה",
   "ui.runVerdict.liveLogLabel": "יומן חי",

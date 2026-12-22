@@ -1,5 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { requestApi } from "../../../../../../../api-client/apiClient";
+import {
+  ApiError,
+  requestApi,
+} from "../../../../../../../api-client/apiClient";
 import type { Evidence } from "../../../../../../../apiTypes";
 import type {
   CoverageItem,
@@ -71,6 +74,10 @@ export function useStartMissingRuns(systemId: string, sha: string) {
     },
     onSuccess: () =>
       client.invalidateQueries({ queryKey: ["pr-validation", systemId, sha] }),
+    onError: (error) =>
+      console.error("Start missing runs failed", {
+        status: error instanceof ApiError ? error.status : null,
+      }),
   });
 }
 

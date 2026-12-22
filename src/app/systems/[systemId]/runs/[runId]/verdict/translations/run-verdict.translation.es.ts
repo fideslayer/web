@@ -14,7 +14,7 @@ export const RUN_VERDICT_TRANSLATIONS_ES = {
   "ui.runVerdict.gateErrorBody":
     "No se pudo cargar el veredicto del registro. Recarga la página para intentarlo de nuevo.",
   "ui.runVerdict.repositoryListFailed":
-    "FidesLayer no pudo cargar los repositorios de este Sistema. Recarga la página. Si este Sistema enlaza más de un repositorio y el veredicto sigue fallando, revisa sus enlaces de repositorio en la configuración del Sistema.",
+    "No se pudo cargar la lista de repositorios. Recarga la página para intentarlo de nuevo.",
   "ui.runVerdict.progressLabel": "Progreso de la ejecución",
   "ui.runVerdict.phaseComplete": "Completada",
   "ui.runVerdict.liveLogLabel": "Registro en vivo",

@@ -98,3 +98,20 @@ test("posts missing-runs without repository_id when the repository list failed",
   expect(posts).toHaveLength(1);
   expect(posts[0]).not.toContain("repository_id");
 });
+
+test("logs the status when starting missing runs fails", async () => {
+  vi.spyOn(console, "error").mockImplementation(() => undefined);
+  fetchMock.mockImplementation(async (url: string) =>
+    url.includes("/github-repositories") || url.includes("/missing-runs")
+      ? json(500, { error: "down" })
+      : json(200, { started: [] }),
+  );
+  mount();
+  await vi.waitFor(() =>
+    expect(requestedUrls("/github-repositories")).toHaveLength(3),
+  );
+  await expect(startRun()).rejects.toThrow();
+  expect(console.error).toHaveBeenCalledWith("Start missing runs failed", {
+    status: 500,
+  });
+});

@@ -107,8 +107,8 @@ test("sends the verdict without repository_id when every list try fails", async 
     {
       status: 500,
       cause: "http",
-      trace_id: expect.stringMatching(/^[0-9a-f]{32}$/),
-      span_id: expect.stringMatching(/^[0-9a-f]{16}$/),
+      trace_id: null,
+      span_id: null,
     },
   );
   expect(captureProductAnalyticsEvent).toHaveBeenCalledExactlyOnceWith(
