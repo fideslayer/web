@@ -1,7 +1,7 @@
 .workspace-report-form {
-  background: var(--fl-color-bg-inset);
-  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
-  border-radius: var(--fl-layout-radius-lg);
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
   display: grid;
   gap: var(--fl-layout-space-6);
   max-width: 47.5rem;
@@ -14,18 +14,18 @@
 }
 .workspace-report-form > label > span,
 .workspace-report-template-heading {
-  color: var(--fl-color-text-default);
+  color: var(--fl-color-ink);
   font-size: var(--fl-typography-font-size-body-md);
   font-weight: 650;
 }
 
 .workspace-report-form input,
 .workspace-report-form textarea {
-  background: var(--fl-color-bg-subtle);
-  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
-  border-radius: 0.5625rem;
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
   box-sizing: border-box;
-  color: var(--fl-color-text-default);
+  color: var(--fl-color-ink);
   font: inherit;
   min-height: 2.625rem;
   padding: var(--fl-layout-space-2-5) var(--fl-layout-space-3);
@@ -39,14 +39,12 @@
 }
 .workspace-report-form input:focus,
 .workspace-report-form textarea:focus {
-  border-color: var(--fl-color-action-primary-default);
-  outline: var(--fl-stroke-width-strong) solid
-    color-mix(in srgb, var(--fl-color-action-primary-default) 22%, transparent);
+  border-color: var(--fl-color-ink);
+  outline: var(--fl-stroke-width-strong) solid var(--fl-color-ink);
 }
 
 .workspace-report-template {
-  border-top: var(--fl-stroke-width-default) solid
-    var(--fl-color-border-default);
+  border-top: var(--fl-stroke-width-default) solid var(--fl-color-rule);
   display: grid;
   gap: var(--fl-layout-space-3);
   padding-top: var(--fl-layout-space-1-375);
@@ -56,6 +54,7 @@
   margin: 0;
 }
 .workspace-report-template .muted {
+  color: var(--fl-color-muted);
   line-height: 1.5;
   margin: calc(-1 * var(--fl-layout-space-1)) 0 var(--fl-layout-space-1);
 }
@@ -66,7 +65,6 @@
 
 @media (max-width: 40rem) {
   .workspace-report-form {
-    border-radius: 0.75rem;
     padding: var(--fl-layout-space-1-125);
   }
   .workspace-report-form-submit {
