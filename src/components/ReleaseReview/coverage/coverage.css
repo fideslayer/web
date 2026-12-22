@@ -19,7 +19,7 @@
 }
 .synthesis-list ul {
   margin: var(--fl-layout-space-2) 0 0;
-  padding-left: var(--fl-layout-space-1-2);
+  padding-inline-start: var(--fl-layout-space-1-2);
 }
 .evidence-requirement-row {
   border-top: var(--fl-stroke-width-default) solid var(--fl-color-rule);
