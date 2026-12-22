@@ -8,7 +8,7 @@ import { deriveCoverageRows } from "./changeCoverage";
 import { ChangeCoverageRowItem } from "./ChangeCoverageRowItem";
 import "./change-coverage.css";
 import { ReleaseCoverageSummary } from "./ReleaseCoverageSummary";
-import { startCoverageRun } from "./runStartAction";
+import { startCoverageRun } from "./run-start/runStartAction";
 
 export function ChangeCoverageBoard({
   flows,
