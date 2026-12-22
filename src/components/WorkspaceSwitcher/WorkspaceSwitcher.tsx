@@ -2,7 +2,7 @@ import { Menu } from "@mantine/core";
 import { Check, ChevronDown, Plus, Settings } from "lucide-react";
 import Link from "next/link";
 import { APP_PATHS } from "../../app/paths";
-import { useAuthSession } from "../../auth/auth-session-context";
+import { useAuthSession } from "../../auth/session/auth-session-context";
 import { workspaceUrlSegment } from "../../auth/workspace-url";
 import { useTranslation } from "../../i18n";
 import { menuPanelClassNames } from "../MenuPanel/menuPanelClassNames";

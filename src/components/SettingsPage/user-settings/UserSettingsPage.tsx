@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { ThemeMode } from "../../../theme-mode/theme";
 import { APP_PATHS } from "../../../app/paths";
 import { useTranslation } from "../../../i18n";
-import { useAuthSession } from "../../../auth/auth-session-context";
+import { useAuthSession } from "../../../auth/session/auth-session-context";
 import { LanguageToggle } from "../../LanguageToggle/LanguageToggle";
 import { ThemeToggle } from "../../ThemeToggle";
 import { DevModePreference } from "./DevModePreference";
