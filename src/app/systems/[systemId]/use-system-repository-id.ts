@@ -3,8 +3,8 @@ import { useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "next/navigation";
 import { bestEffort } from "../../../agent/browser-telemetry";
 import { systemApi, type GithubRepository } from "../../../api-modules/systems";
-import { ApiError } from "../../../apiClient";
-import { captureProductAnalyticsEvent } from "../../../product-analytics";
+import { ApiError } from "../../../api-client/apiClient";
+import { captureProductAnalyticsEvent } from "../../../product-analytics/product-analytics";
 import { readEnforcementOffParams } from "./enforcement-off/enforcement-off-params";
 
 /** The registry repository_id of the repository named in ?repository=, or undefined. */

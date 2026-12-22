@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import { captureProductAnalyticsEvent } from "../../../product-analytics";
+import { captureProductAnalyticsEvent } from "../../../product-analytics/product-analytics";
 import { useGateVerdictState } from "./runs/[runId]/verdict/run-verdict-gate";
 
 const sha = "a".repeat(40);
@@ -14,7 +14,7 @@ const fetchMock = vi.fn();
 vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(search),
 }));
-vi.mock("../../../product-analytics", () => ({
+vi.mock("../../../product-analytics/product-analytics", () => ({
   captureProductAnalyticsEvent: vi.fn(),
 }));
 vi.mock("../../../registry/registry-access", async (importActual) => ({
