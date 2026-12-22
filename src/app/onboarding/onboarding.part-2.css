@@ -73,6 +73,11 @@
   text-decoration: none;
 }
 
+.onboarding-choice-action:focus-visible {
+  outline: var(--fl-stroke-width-focus) solid var(--fl-color-focus-ring);
+  outline-offset: var(--fl-stroke-width-focus);
+}
+
 /* Square ink button with paper text. */
 .onboarding-choice-action-primary {
   background: var(--fl-color-ink);
