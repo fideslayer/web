@@ -2,8 +2,8 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Alert, Button, Group, Loader, Stack, Text } from "@mantine/core";
 // .use-in-run-link is defined here; the checklist below is the only
-// consumer on this page tree that isn't already under settings-page.css.
-import "../../../components/SettingsPage/settings-page.part-3.css";
+// consumer on this page tree that isn't already under settings-page-styles/settings-page.css.
+import "../../../components/SettingsPage/settings-page-styles/settings-page.part-3.css";
 import { useMissText } from "../../../components/MissReportForm/miss-form.translation";
 import { useTranslation } from "../../../i18n";
 import { useSystemQuery } from "../../queries/workspaceData";

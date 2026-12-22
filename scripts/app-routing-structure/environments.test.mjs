@@ -164,11 +164,11 @@ ${receipt}`;
 });
 test("environment run setup link uses defined theme tokens", () => {
   const settingsStyles = [
-    "components/SettingsPage/settings-page.css",
-    "components/SettingsPage/settings-page.part-1.css",
-    "components/SettingsPage/settings-page.part-2.css",
-    "components/SettingsPage/settings-page.part-3.css",
-    "components/SettingsPage/settings-page.part-4.css",
+    "components/SettingsPage/settings-page-styles/settings-page.css",
+    "components/SettingsPage/settings-page-styles/settings-page.part-1.css",
+    "components/SettingsPage/settings-page-styles/settings-page.part-2.css",
+    "components/SettingsPage/settings-page-styles/settings-page.part-3.css",
+    "components/SettingsPage/settings-page-styles/settings-page.part-4.css",
   ]
     .map(read)
     .join("\n");
