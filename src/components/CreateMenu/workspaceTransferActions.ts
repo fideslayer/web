@@ -1,5 +1,5 @@
 import type { Dispatch, SetStateAction } from "react";
-import { downloadWorkspaceTransferFile } from "../../workspaceTransfer";
+import { downloadWorkspaceTransferFile } from "../../workspace-transfer-files/workspaceTransfer";
 import {
   presentWorkspaceImportPlan,
   type RegistryWorkspaceImportPlan,
