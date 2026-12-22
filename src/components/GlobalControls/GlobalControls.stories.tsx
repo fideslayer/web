@@ -15,9 +15,9 @@ function GlobalControls({ labels }: { labels: string[] }) {
     <div
       style={{
         display: "grid",
-        gap: "1rem",
+        gap: "var(--fl-layout-space-4)",
         maxWidth: "24rem",
-        padding: "1rem",
+        padding: "var(--fl-layout-space-4)",
       }}
     >
       <a className="new-flow-link" href="#new">
