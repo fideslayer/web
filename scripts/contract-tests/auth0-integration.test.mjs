@@ -56,7 +56,9 @@ test("app shell uses in-app passwordless email login", async () => {
   // The lazy sign-in view opens the in-app code entry; email-code.ts makes the Auth0 calls.
   const universalSignIn = await source("src/auth/UniversalEmailSignInView.tsx");
   const emailCode = await source("src/auth/email-code.ts");
-  const codeEntry = await source("src/auth/email-sign-in/EmailCodeEntryOnDemand.ts");
+  const codeEntry = await source(
+    "src/auth/email-sign-in/EmailCodeEntryOnDemand.ts",
+  );
 
   assert.doesNotMatch(app, /skipRedirectCallback/);
   assert.match(app, /onRedirectCallback = restoreAuthRedirectPath/);
@@ -69,7 +71,7 @@ test("app shell uses in-app passwordless email login", async () => {
   assert.match(universalSignIn, /LazyEmailCodeEntry/);
   assert.match(
     codeEntry,
-    /import\(["']\.\/email-code-entry\/EmailCodeEntry["']\)/,
+    /import\(["']\.\.\/email-code-entry\/EmailCodeEntry["']\)/,
   );
   assert.match(emailCode, /connection:\s*["']email["']/);
   assert.match(emailCode, /redirect_uri:\s*auth0RedirectUri/);

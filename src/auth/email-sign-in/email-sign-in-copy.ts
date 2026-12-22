@@ -91,8 +91,7 @@ export const EMAIL_SIGN_IN_COPY: Record<Locale, EmailSignInCopy> = {
   },
   hi: {
     section: "साइन इन",
-    sendingDetail:
-      "हम आपके ईमेल पर साइन-इन लिंक भेज रहे हैं। कोई पासवर्ड नहीं।",
+    sendingDetail: "हम आपके ईमेल पर साइन-इन लिंक भेज रहे हैं। कोई पासवर्ड नहीं।",
     code: "मुझे कोड ईमेल करें",
     send: "मुझे लिंक ईमेल करें",
     sendingButton: "भेजा जा रहा है...",
