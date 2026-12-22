@@ -48,7 +48,7 @@ test("systems are managed as first-class cards with child environments", () => {
 
 test("System-scoped breadcrumb factory builds the workspace and System hierarchy", () => {
   const breadcrumbSpec = read("../scripts/breadcrumbs.spec.ts");
-  const breadcrumbs = read("app/breadcrumbs.ts");
+  const breadcrumbs = read("app/navbar-controls/breadcrumbs.ts");
   assertFile("../scripts/breadcrumbs.spec.ts");
   assert.match(
     breadcrumbs,
