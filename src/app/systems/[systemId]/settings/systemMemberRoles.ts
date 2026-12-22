@@ -1,4 +1,4 @@
-import type { SystemMemberRole } from "../../../../systemAccessTypes";
+import type { SystemMemberRole } from "../../../../system-access/systemAccessTypes";
 
 export const SYSTEM_MEMBER_ROLES: SystemMemberRole[] = [
   "owner",

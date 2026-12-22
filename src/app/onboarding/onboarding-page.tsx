@@ -1,7 +1,7 @@
 import { userFacingAgentEnabled } from "../../agent/agentRuntime";
 import Link from "next/link";
 import { Info, Settings2, Sparkles } from "lucide-react";
-import { workspaceUrlSegment } from "../../auth/workspace-url";
+import { workspaceUrlSegment } from "../../auth/workspace/workspace-url";
 import { useWorkspaceContext } from "../../auth/workspace-context";
 import { selectAgentRuntimeAvailable } from "../../features/agent/agent-selectors";
 import { useAppSelector } from "../hooks";

@@ -4,7 +4,7 @@ import { Provider } from "react-redux";
 import { MantineProvider } from "@mantine/core";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter } from "react-router-dom";
-import { AuthSessionProvider } from "../auth/auth-session-context";
+import { AuthSessionProvider } from "../auth/session/auth-session-context";
 import { store } from "../app/store";
 import { I18nProvider } from "../i18n";
 import { AgentRuntimeProvider } from "./AgentRuntimeProvider";

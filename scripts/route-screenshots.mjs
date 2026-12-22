@@ -60,7 +60,7 @@ const selectedRoutes = selectedRouteOutputs
   ? routes.filter((route) => selectedRouteOutputs.has(route.output))
   : routes;
 
-// `src/theme.ts` defaults to the dark theme and only switches to light when the
+// `src/theme-mode/theme.ts` defaults to the dark theme and only switches to light when the
 // user asks for it, so the dark theme is what most users actually see. Screenshot
 // baselines stay on the single light theme; the accessibility audit covers both.
 const auditedColorSchemes = runA11y ? ["dark", "light"] : ["light"];

@@ -1,4 +1,4 @@
-import { workspaceUrlSegment } from "../../../../../../../auth/workspace-url";
+import { workspaceUrlSegment } from "../../../../../../../auth/workspace/workspace-url";
 import { APP_PATHS } from "../../../../../../../app/paths";
 
 type WorkspaceReference = {

@@ -1,7 +1,7 @@
 import { Alert, Stack, Text } from "@mantine/core";
 import { AlertTriangle } from "lucide-react";
 import { useTranslation } from "../../i18n";
-import type { WorkspaceImportPlan } from "../../workspaceImportPlan";
+import type { WorkspaceImportPlan } from "../../workspace-import/workspaceImportPlan";
 
 export function PlanImportWarnings({
   warnings,
