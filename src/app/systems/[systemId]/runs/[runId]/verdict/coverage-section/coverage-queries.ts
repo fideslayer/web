@@ -30,6 +30,8 @@ export function useCoverageQuery(systemId: string, sha: string) {
       ),
     enabled: Boolean(systemId) && /^[0-9a-f]{40}$/.test(sha),
     retry: false,
+    refetchInterval: (query) =>
+      query.state.data?.status === "pending" ? 10000 : false,
   });
 }
 

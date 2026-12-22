@@ -29,6 +29,14 @@ export function CoverageSection() {
   const start = useStartMissingRuns(systemId, sha);
   const items = gate.data?.coverage;
   if (!items || items.length === 0) return <RunVerdictPage />;
+  // A pending gate is not a verdict. PENDING means the run ended and waits for review.
+  const status = evidence?.run.status;
+  const unfinished =
+    gate.data?.status !== "pending"
+      ? undefined
+      : status === "initializing" || status === "running"
+        ? "running"
+        : "pending";
   return (
     <>
       <AppHeader />
@@ -41,6 +49,7 @@ export function CoverageSection() {
         onStartMissing={start.isPending ? undefined : () => start.mutate()}
         reviewer={readReviewer(evidence)}
         subtitle={t("ui.runVerdict.headSha", { sha: sha.slice(0, 7) })}
+        unfinished={unfinished}
       />
       <ProposalList plan={evidence?.run.plan} runId={runId} />
       <ReportMissLink

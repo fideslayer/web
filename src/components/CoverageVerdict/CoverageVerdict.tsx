@@ -18,12 +18,15 @@ export type CoverageVerdictProps = Omit<CoveragePanelProps, "open"> & {
   items: CoverageItem[];
   /** "owner/repo · PR #263 · head 995876f" */
   subtitle: string;
+  /** Set while the gate is pending; it replaces GO and NO-GO. */
+  unfinished?: "running" | "pending";
 };
 
 /** The verdict opens on this table: every changed area, what checked it, and its status. */
 export function CoverageVerdict({
   items,
   subtitle,
+  unfinished,
   ...panel
 }: CoverageVerdictProps) {
   const t = useCoverageText();
@@ -32,10 +35,15 @@ export function CoverageVerdict({
     items.length === 0
       ? t("ui.coverage.reasonNoPlan")
       : summary.notChecked > 0
-        ? t("ui.coverage.reasonNotChecked", {
-            count: summary.notChecked,
-            total: summary.total,
-          })
+        ? t(
+            unfinished
+              ? "ui.coverage.reasonNotCheckedYet"
+              : "ui.coverage.reasonNotChecked",
+            {
+              count: summary.notChecked,
+              total: summary.total,
+            },
+          )
         : summary.failed > 0
           ? t("ui.coverage.reasonFailed", {
               count: summary.failed,
@@ -46,8 +54,12 @@ export function CoverageVerdict({
     <section className="vcov-verdict" aria-labelledby="vcov-word">
       <div className="vcov-main">
         <p className="vcov-kicker">{subtitle}</p>
-        <h1 className={`vcov-word vcov-word-${summary.state}`} id="vcov-word">
-          {summary.state === "go" ? "GO" : "NO-GO"}
+        <h1
+          className={`vcov-word vcov-word-${unfinished ?? summary.state}`}
+          id="vcov-word"
+        >
+          {unfinished?.toUpperCase() ??
+            (summary.state === "go" ? "GO" : "NO-GO")}
         </h1>
         <p className="vcov-reason">{reason}</p>
         <table className="vcov-table" aria-label={t("ui.coverage.tableLabel")}>

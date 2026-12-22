@@ -29,6 +29,10 @@ type Story = StoryObj<typeof meta>;
 
 export const NoGoTwoAreasUnchecked: Story = {};
 
+export const Running: Story = {
+  args: { unfinished: "running", reviewer: null },
+};
+
 export const NoGoDark: Story = { parameters: { colorScheme: "dark" } };
 
 // The preview wraps stories in English; this decorator switches the text to Hebrew, right to left.

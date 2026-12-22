@@ -15,6 +15,8 @@ const COVERAGE_EN = {
   "ui.coverage.reasonGo": "All {total} changed areas have a passing check.",
   "ui.coverage.reasonNotChecked":
     "{count} of {total} changed areas were never checked.",
+  "ui.coverage.reasonNotCheckedYet":
+    "{count} of {total} changed areas are not checked yet.",
   "ui.coverage.reasonFailed":
     "{count} of {total} changed areas failed their check.",
   "ui.coverage.reasonNoPlan": "No changed areas are planned for this PR.",
