@@ -5,9 +5,9 @@ import {
 } from "@copilotkit/react-core/v2";
 import { useEffect, useRef, useState } from "react";
 import { Stack } from "@mantine/core";
-import { WriteApproval } from "../components/WriteApproval/WriteApproval";
-import { WriteApprovalRecovery } from "../components/WriteApproval/WriteApprovalRecovery";
-import { writeApprovalSchema } from "./write-approval/write-approval";
+import { WriteApproval } from "../../components/WriteApproval/WriteApproval";
+import { WriteApprovalRecovery } from "../../components/WriteApproval/WriteApprovalRecovery";
+import { writeApprovalSchema } from "../write-approval/write-approval";
 
 export function WriteApprovalInterrupt({
   inline = false,
