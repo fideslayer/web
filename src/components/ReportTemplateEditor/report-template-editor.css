@@ -59,10 +59,3 @@
   font-weight: 700;
   padding: 0.1875rem 0.5rem;
 }
-.report-block-preview li {
-  margin-bottom: 0.375rem;
-}
-.flow-report-template {
-  display: grid;
-  gap: 0.5rem;
-}
