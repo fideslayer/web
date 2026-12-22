@@ -10,7 +10,7 @@ import { useSystemQuery } from "../../queries/workspaceData";
 import { SystemAccessReadinessCard } from "./readiness-cards/SystemAccessReadinessCard";
 import { SystemEnvironmentReadinessCard } from "./readiness-cards/SystemEnvironmentReadinessCard";
 import { SystemFlowReadinessCard } from "./readiness-cards/SystemFlowReadinessCard";
-import { SystemNextStepCard } from "./SystemNextStepCard";
+import { SystemNextStepCard } from "./next-step/SystemNextStepCard";
 import { SystemRunHistoryCard } from "./SystemRunHistoryCard";
 import { SystemReportReadinessCard } from "./readiness-cards/SystemReportReadinessCard";
 import { SystemRunReadinessCard } from "./readiness-cards/SystemRunReadinessCard";

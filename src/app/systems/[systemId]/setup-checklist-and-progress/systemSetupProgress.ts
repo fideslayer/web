@@ -1,4 +1,4 @@
-import type { SystemNextStep } from "../systemNextStep";
+import type { SystemNextStep } from "../next-step/systemNextStep";
 
 const TOTAL_SYSTEM_SETUP_STEPS = 4;
 
