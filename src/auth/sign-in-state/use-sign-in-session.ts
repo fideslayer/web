@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { identifyProductAnalyticsUser } from "../../product-analytics";
+import { identifyProductAnalyticsUser } from "../../product-analytics/product-analytics";
 import { isAuthCallbackPath } from "../callback/auth-callback-path";
 import { recordSuccessfulSignIn } from "./last-sign-in";
 import { captureSignInEvent } from "./sign-in-events";

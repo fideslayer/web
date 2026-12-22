@@ -10,7 +10,7 @@ import {
   initializeBrowserTelemetry,
   whenPageIsIdle,
 } from "../observability/observability";
-import { initializeProductAnalytics } from "../product-analytics";
+import { initializeProductAnalytics } from "../product-analytics/product-analytics";
 import { initializeThemeMode } from "../theme";
 
 const LazyFidesThemeProvider = lazy(async () => {

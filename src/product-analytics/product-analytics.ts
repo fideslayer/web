@@ -1,5 +1,5 @@
 import posthog from "posthog-js";
-import { clientEnv, screenshotMode, viteMode } from "./env";
+import { clientEnv, screenshotMode, viteMode } from "../env";
 
 // Same-origin path rewritten by next.config.mjs, so ad blockers do not drop events.
 const defaultIngestHost = "/ingest";
