@@ -1,10 +1,10 @@
-import { HelpLabel } from "../HelpTooltip/HelpTooltip";
-import { useTranslation } from "../../i18n";
+import { HelpLabel } from "../../HelpTooltip/HelpTooltip";
+import { useTranslation } from "../../../i18n";
 import {
   artifactCount,
   type CoverageRow,
   reportReason,
-} from "./release-review-data";
+} from "../release-review-data";
 
 type ReleaseReviewSummaryProperties = {
   blockers: number;

@@ -1,6 +1,6 @@
-import type { ValidationSynthesis } from "../../apiTypes";
-import { HelpLabel } from "../HelpTooltip/HelpTooltip";
-import { useTranslation } from "../../i18n";
+import type { ValidationSynthesis } from "../../../apiTypes";
+import { HelpLabel } from "../../HelpTooltip/HelpTooltip";
+import { useTranslation } from "../../../i18n";
 
 type EvidenceMatrix = NonNullable<ValidationSynthesis["evidence_matrix"]>;
 
