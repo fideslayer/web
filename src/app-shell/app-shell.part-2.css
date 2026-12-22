@@ -3,68 +3,12 @@
   margin-inline-start: auto;
   position: relative;
 }
-.create-menu {
-  flex: 0 0 auto;
-  position: relative;
-}
-.create-trigger {
-  align-items: center;
-  background: var(--fl-color-action-primary-default);
-  border: var(--fl-stroke-width-default) solid
-    var(--fl-color-action-primary-default);
-  border-radius: 62.4375rem;
-  color: var(--fl-color-text-on-primary);
-  cursor: pointer;
-  display: flex;
-  font-size: var(--fl-typography-font-size-body-sm);
-  font-weight: var(--fl-typography-font-weight-heavy);
-  list-style: none;
-  padding: var(--fl-layout-space-2) var(--fl-layout-space-0-8125);
-}
-.create-trigger::-webkit-details-marker {
-  display: none;
-}
-.create-trigger::before {
-  content: "+";
-  font-size: 1.0625rem;
-  line-height: 0;
-  margin-inline-end: 0.375rem;
-}
-.create-menu-panel {
-  background: var(--fl-color-bg-subtle);
-  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
-  border-radius: 0.75rem;
-  box-shadow: var(--fl-elevation-dropdown);
-  display: grid;
-  gap: var(--fl-layout-space-0-5);
-  min-width: 11.875rem;
-  padding: var(--fl-layout-space-2);
-  position: absolute;
-  inset-inline-end: 0;
-  top: calc(100% + 0.5rem);
-  z-index: 20;
-}
-.create-menu-panel a,
-.create-menu-panel button {
-  background: transparent;
-  border-radius: var(--fl-layout-radius-md);
-  color: var(--fl-color-text-default);
-  font-size: var(--fl-typography-font-size-body-sm);
-  padding: var(--fl-layout-space-2-5) var(--fl-layout-space-3);
-  text-align: start;
-  text-decoration: none;
-  width: 100%;
-}
-.create-menu-panel a:hover,
-.create-menu-panel button:hover {
-  background: var(--fl-color-bg-subtle);
-}
 .profile-trigger {
   align-items: center;
-  background: var(--fl-color-bg-subtle);
-  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
-  border-radius: 62.4375rem;
-  color: var(--fl-color-text-default);
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  color: var(--fl-color-ink);
   cursor: pointer;
   display: flex;
   font-size: var(--fl-typography-font-size-body-sm);
@@ -78,14 +22,11 @@
 }
 .profile-avatar {
   align-items: center;
-  background: var(--fl-color-action-primary-default);
-  border-radius: 50%;
-  color: var(--fl-color-text-on-primary);
+  background: var(--fl-color-ink);
+  border-radius: 0;
+  color: var(--fl-color-paper);
   display: inline-flex;
   height: 1.5rem;
   justify-content: center;
   width: 1.5rem;
-}
-.profile-menu:not([open]) .profile-menu-panel {
-  display: none;
 }
