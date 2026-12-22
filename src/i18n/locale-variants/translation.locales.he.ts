@@ -1,7 +1,7 @@
 import { PLUGIN_TRANSLATIONS_LOCALES } from "../../app/dynamic-dashboard/plugins/plugin-translations.locales";
 import { AUTH_CALLBACK_TRANSLATIONS_LOCALES } from "../../auth/callback/auth-callback.translation.locales";
 import { ADDITIONAL_TRANSLATIONS_LOCALES } from "../additional-bundles/additional.translation.locales";
-import { WORKFLOW_TRANSLATIONS_LOCALES } from "../workflow.translation.locales";
+import { WORKFLOW_TRANSLATIONS_LOCALES } from "../workflow-translations/workflow.translation.locales";
 import { SETUP_DESCRIPTION_TRANSLATIONS_LOCALES } from "../setup-description-translations/setup-description.translation.locales";
 import { ONBOARDING_TRANSLATIONS_LOCALES } from "../onboarding-translations/onboarding.translation.locales";
 import { WORKSPACE_REPORT_TRANSLATIONS_LOCALES } from "../workspace-report/workspace-report.translation.locales";

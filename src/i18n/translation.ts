@@ -14,7 +14,7 @@ import {
 import {
   WORKFLOW_TRANSLATIONS,
   type WorkflowTranslationKey,
-} from "./workflow.translation";
+} from "./workflow-translations/workflow.translation";
 import {
   SETUP_DESCRIPTION_TRANSLATIONS,
   type SetupDescriptionTranslationKey,
