@@ -48,10 +48,14 @@
   min-width: 0;
 }
 
-/* A hairline ink ring on the selector's own root, independent of Mantine's internal
-   border-color chain on the native select, so the selected state always renders. */
-.workspace-systems-selector--selected {
+/* The Mantine input keeps the theme radius; the square field needs a square ring. */
+.workspace-systems-selector .mantine-NativeSelect-input {
   border-radius: 0;
+}
+
+/* A hairline ink ring on the native field itself: the wrapper has no border, and the
+   field's own background would cover a ring drawn on the wrapper. */
+.workspace-systems-selector--selected .mantine-NativeSelect-input {
   outline: var(--fl-stroke-width-default) solid var(--fl-color-ink);
   outline-offset: calc(-1 * var(--fl-stroke-width-default));
 }

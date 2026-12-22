@@ -40,3 +40,19 @@
   border-color: var(--fl-color-ink);
   transform: translateY(-0.125rem);
 }
+
+.onboarding-note {
+  align-items: start;
+  color: var(--fl-color-muted);
+  display: flex;
+  font-size: var(--fl-typography-font-size-body-sm);
+  gap: var(--fl-layout-space-2-5);
+  line-height: 1.5;
+  margin: 0;
+  max-width: 45rem;
+}
+
+.onboarding-note span {
+  color: var(--fl-color-ink);
+  flex: 0 0 auto;
+}

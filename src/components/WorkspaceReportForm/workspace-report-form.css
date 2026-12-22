@@ -65,7 +65,6 @@
 
 @media (max-width: 40rem) {
   .workspace-report-form {
-    border-radius: 0;
     padding: var(--fl-layout-space-1-125);
   }
   .workspace-report-form-submit {

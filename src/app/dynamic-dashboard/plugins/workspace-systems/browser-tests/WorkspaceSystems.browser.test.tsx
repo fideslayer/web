@@ -51,9 +51,11 @@ describe.each([390, 1000])(
         ".workspace-systems-selector",
       );
       if (!wrapper) throw new Error("Missing system selector wrapper");
-      expect(getComputedStyle(wrapper).outlineStyle).toBe("none");
+      const field = wrapper.querySelector("select");
+      if (!field) throw new Error("Missing system selector field");
+      expect(getComputedStyle(field).outlineStyle).toBe("none");
       selectFirstSystem();
-      expect(getComputedStyle(wrapper).outlineStyle).toBe("solid");
+      expect(getComputedStyle(field).outlineStyle).toBe("solid");
     });
   },
 );

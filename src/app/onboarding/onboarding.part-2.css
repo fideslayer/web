@@ -38,6 +38,11 @@
   margin: 0;
 }
 
+/* Hebrew has no tight tracking. */
+.onboarding-choice h2:dir(rtl) {
+  letter-spacing: normal;
+}
+
 .onboarding-choice-content > p:not(.onboarding-choice-label) {
   color: var(--fl-color-muted);
   line-height: var(--fl-typography-line-height-relaxed);
@@ -75,18 +80,9 @@
   color: var(--fl-color-paper);
 }
 
-.onboarding-note {
-  align-items: start;
-  color: var(--fl-color-muted);
-  display: flex;
-  font-size: var(--fl-typography-font-size-body-sm);
-  gap: var(--fl-layout-space-2-5);
-  line-height: 1.5;
-  margin: 0;
-  max-width: 45rem;
-}
-
-.onboarding-note span {
+/* Hover inverts the ink button: paper fill, ink text, as in the home callout. */
+.onboarding-choice-action-primary:hover,
+.onboarding-choice-action-primary:focus-visible {
+  background: var(--fl-color-paper);
   color: var(--fl-color-ink);
-  flex: 0 0 auto;
 }
