@@ -10,12 +10,12 @@ import {
 } from "@mantine/core";
 import { useState } from "react";
 
-import type { SystemRecord } from "../../../../systems";
-import { useTranslation } from "../../../../i18n";
-import { selectSystem } from "../../../../features/system-navigation/system-navigation-slice";
-import { useAppDispatch } from "../../../hooks";
-import { APP_PATHS } from "../../../paths";
-import { useDeleteSystemMutation } from "../../../queries/workspaceData";
+import type { SystemRecord } from "../../../../../systems";
+import { useTranslation } from "../../../../../i18n";
+import { selectSystem } from "../../../../../features/system-navigation/system-navigation-slice";
+import { useAppDispatch } from "../../../../hooks";
+import { APP_PATHS } from "../../../../paths";
+import { useDeleteSystemMutation } from "../../../../queries/workspaceData";
 
 type SystemDeleteSettingsCardProperties = {
   system: SystemRecord;

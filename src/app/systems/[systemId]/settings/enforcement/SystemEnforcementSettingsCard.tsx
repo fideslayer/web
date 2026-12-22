@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { useTranslation } from "../../../../i18n";
-import { useSetPrGateEnforcementMutation } from "../../../queries/workspaceData";
-import type { SystemRecord } from "../../../../systems";
+import { useTranslation } from "../../../../../i18n";
+import { useSetPrGateEnforcementMutation } from "../../../../queries/workspaceData";
+import type { SystemRecord } from "../../../../../systems";
 import { SystemEnforcementForm } from "./SystemEnforcementForm";
 
 type SystemEnforcementSettingsCardProps = {
