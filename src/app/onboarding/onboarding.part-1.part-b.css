@@ -1,5 +1,5 @@
 .onboarding-description {
-  color: var(--fl-color-text-muted);
+  color: var(--fl-color-muted);
   font-size: 1.0625rem;
   line-height: 1.6;
   margin: 1rem 0 0;
@@ -7,7 +7,7 @@
 }
 
 .onboarding-back-link {
-  color: var(--fl-color-text-muted);
+  color: var(--fl-color-muted);
   flex: 0 0 auto;
   font-size: 0.8125rem;
   font-weight: 700;
@@ -20,10 +20,11 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+/* Paper card with a hairline rule: no fill, gradient or shadow. */
 .onboarding-choice {
-  background: var(--fl-color-bg-subtle);
-  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
-  border-radius: 1.25rem;
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
   display: grid;
   gap: 1.25rem;
   grid-template-columns: auto minmax(0, 1fr);
@@ -31,25 +32,11 @@
   padding: 1.5rem;
   transition:
     border-color var(--fl-motion-duration-fast) var(--fl-motion-easing-default),
-    transform var(--fl-motion-duration-fast) var(--fl-motion-easing-default),
-    box-shadow var(--fl-motion-duration-fast) var(--fl-motion-easing-default);
+    transform var(--fl-motion-duration-fast) var(--fl-motion-easing-default);
 }
 
 .onboarding-choice:hover,
 .onboarding-choice:focus-within {
-  border-color: var(--fl-color-action-primary-default);
-  box-shadow: var(--fl-elevation-raised);
+  border-color: var(--fl-color-ink);
   transform: translateY(-0.125rem);
-}
-
-.onboarding-choice-guided {
-  background: linear-gradient(
-    145deg,
-    var(--fl-color-bg-subtle),
-    color-mix(
-      in srgb,
-      var(--fl-color-action-primary-default) 12%,
-      var(--fl-color-bg-subtle)
-    )
-  );
 }
