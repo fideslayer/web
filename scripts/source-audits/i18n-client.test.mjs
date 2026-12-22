@@ -221,7 +221,9 @@ test("agent, onboarding, and run setup labels use translated copy", () => {
   const runSetup = read(
     "components/RunSetupPage/setup-steps/IntegratedEnvironmentSetup.tsx",
   );
-  const agentTranslations = read("i18n/agent.translation.ts");
+  const agentTranslations = read(
+    "i18n/agent-translations/agent.translation.ts",
+  );
   const onboardingTranslations = read("i18n/onboarding.translation.ts");
   const workflowTranslations = read("i18n/workflow.translation.ts");
 

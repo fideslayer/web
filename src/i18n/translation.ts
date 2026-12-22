@@ -30,7 +30,7 @@ import {
 import {
   AGENT_TRANSLATIONS,
   type AgentTranslationKey,
-} from "./agent.translation";
+} from "./agent-translations/agent.translation";
 export type Locale = "en" | "es" | "he" | "hi";
 const ENGLISH_TRANSLATIONS = {
   "app.auth.checkingSession.detail": "Preparing secure access to FidesLayer.",
