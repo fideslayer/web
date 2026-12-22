@@ -29,10 +29,10 @@
   gap: 0.25rem;
   padding: 0.625rem 0.75rem;
 }
-.report-answer-list span,
-.report-answer-list small,
-.evidence-checklist span,
-.evidence-checklist small {
+.report-answer-list li > span,
+.report-answer-list li > small,
+.evidence-checklist li > span,
+.evidence-checklist li > small {
   color: var(--fl-color-muted);
   font-size: 0.75rem;
 }
@@ -42,7 +42,7 @@
   gap: 0.625rem;
   justify-content: space-between;
 }
-.report-answer-headline span {
+.report-answer-headline > span {
   background: var(--fl-color-paper);
   border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
   border-radius: 0;

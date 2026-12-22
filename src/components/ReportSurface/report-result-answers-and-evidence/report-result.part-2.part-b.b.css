@@ -14,6 +14,9 @@
   padding: 0.25rem 0.5rem;
   text-decoration: none;
 }
+.report-answer-evidence a {
+  text-decoration: underline;
+}
 .evidence-checklist li.ready > span {
   color: var(--fl-color-go);
 }

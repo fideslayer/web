@@ -27,6 +27,9 @@
   line-height: 1.1;
   margin: 0 0 var(--fl-layout-space-2-5);
 }
+.error-boundary-card h1:dir(rtl) {
+  letter-spacing: normal;
+}
 .error-boundary-copy {
   color: var(--fl-color-muted);
   line-height: 1.55;
