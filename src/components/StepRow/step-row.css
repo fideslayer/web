@@ -22,7 +22,7 @@
 .step-row-pending {
   --step-row-tone: var(--fl-color-muted);
   --step-row-text: var(--fl-color-muted);
-  --step-row-icon: url("/icons/hourglass-half.svg");
+  --step-row-icon: url("/icons/status/hourglass-half.svg");
 }
 .step-row-label {
   color: var(--step-row-text);
