@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { Run } from "../../../../../api";
-import { DEFAULT_SYSTEM_RUN_HISTORY_FILTERS } from "./filters/historyFilterState";
+import type { Run } from "../../../../../../api";
+import { DEFAULT_SYSTEM_RUN_HISTORY_FILTERS } from "../filters/historyFilterState";
 import { filterSystemRuns } from "./runHistory";
 
 function attentionRun(id: string, status: Run["status"]): Run {

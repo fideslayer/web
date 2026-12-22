@@ -1,5 +1,5 @@
-import { useWorkspaceContext } from "../../../../../auth/workspace-context";
-import { newSystemFlowPathForRunHistory } from "./runHistoryRecoveryPaths";
+import { useWorkspaceContext } from "../../../../../../auth/workspace-context";
+import { newSystemFlowPathForRunHistory } from "../runHistoryRecoveryPaths";
 
 export function useNewSystemFlowPathForRunHistory(
   systemId: string,
