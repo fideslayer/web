@@ -12,7 +12,7 @@ import {
   validationTitle,
 } from "./release-review-data";
 import { ReleaseReviewSummary } from "./ReleaseReviewSummary";
-import "./release-review.css";
+import "./styles/release-review.css";
 
 type ReleaseReviewProperties = {
   flows: Flow[];
