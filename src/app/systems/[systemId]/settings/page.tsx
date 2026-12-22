@@ -1,7 +1,7 @@
 import { useParams } from "next/navigation";
 import { useWorkspaceContext } from "../../../../auth/workspace-context";
 import { EnvironmentSettings } from "../../../../components/SettingsPage/EnvironmentSettings";
-import "../../../../components/SettingsPage/settings-page.css";
+import "../../../../components/SettingsPage/settings-page-styles/settings-page.css";
 import { SystemRunModelMap } from "../../../../components/SystemRunModel/SystemRunModelMap";
 import { useTranslation } from "../../../../i18n";
 import { newSystemFlowPath } from "../../../navigation-paths/flow-navigation";

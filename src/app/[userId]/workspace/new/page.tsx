@@ -6,7 +6,7 @@ import { useCreateWorkspaceMutation } from "../../../queries/workspaces/useCreat
 import { useWorkspaceContext } from "../../../../auth/workspace-context";
 import { workspaceUrlSegment } from "../../../../auth/workspace-url";
 import { useTranslation } from "../../../../i18n";
-import "../../../../components/SettingsPage/settings-page.css";
+import "../../../../components/SettingsPage/settings-page-styles/settings-page.css";
 
 export function NewWorkspacePage() {
   const { t } = useTranslation();

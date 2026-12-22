@@ -1,11 +1,11 @@
 import { Badge, Group, Text } from "@mantine/core";
 
-import { useTranslation } from "../../i18n";
+import { useTranslation } from "../../../i18n";
 import {
   coverageCounts,
   type ChangeCoverageRow,
   type CoverageState,
-} from "./changeCoverage";
+} from "../changeCoverage";
 
 export function ReleaseCoverageSummary({
   rows,
