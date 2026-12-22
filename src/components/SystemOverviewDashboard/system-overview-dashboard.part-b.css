@@ -12,17 +12,15 @@
 .systems-overview-hero .new-flow-link.active,
 .system-overview-card-actions .new-flow-link:hover,
 .system-overview-card-actions .new-flow-link.active {
-  background: var(--fl-color-muted);
+  background: var(--fl-color-ink);
+  text-decoration: underline;
 }
-.systems-overview-hero .settings-link,
 .system-overview-card-actions .settings-link {
   background: var(--fl-color-paper);
   border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
   border-radius: 0;
   color: var(--fl-color-ink);
 }
-.systems-overview-hero .settings-link:hover,
-.systems-overview-hero .settings-link.active,
 .system-overview-card-actions .settings-link:hover,
 .system-overview-card-actions .settings-link.active {
   background: var(--fl-color-paper);
