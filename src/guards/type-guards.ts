@@ -6,5 +6,5 @@ export function isOneOf<const Value extends string>(
   value: string,
   values: readonly Value[],
 ): value is Value {
-  return values.includes(value as Value);
+  return values.some((candidate) => candidate === value);
 }

@@ -46,14 +46,15 @@ export async function requestApi<T>(
       body,
     );
   }
-  if (response.status === 204) return undefined as T;
-  return (await response.json()) as T;
+  if (response.status === 204) return undefined!;
+  const body: T = await response.json();
+  return body;
 }
 
 function parseApiErrorMessage(body: string, status: number) {
   if (!body) return `API request failed: HTTP ${status}`;
   try {
-    const parsed = JSON.parse(body) as { error?: unknown };
+    const parsed: { error?: unknown } = JSON.parse(body);
     if (typeof parsed.error === "string" && parsed.error.trim()) {
       return parsed.error.replace(/^bad request: /, "");
     }

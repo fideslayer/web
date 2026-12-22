@@ -4,10 +4,11 @@ import { clientEnv as clientEnvironment, viteMode } from "../env";
 const endpoint = clientEnvironment.VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT;
 
 // __API_BASE_URL__ is the name older deploy scripts still write; it is read only as a fallback.
-type RuntimeConfigWindow = Window & {
-  __AUTH_SERVICE_BASE_URL__?: string;
-  __API_BASE_URL__?: string;
-};
+declare global {
+  // The page loader writes these runtime config values onto the global object.
+  var __AUTH_SERVICE_BASE_URL__: string | undefined;
+  var __API_BASE_URL__: string | undefined;
+}
 
 function traceEndpoint(value: string): string {
   return new URL(value, globalThis.location.origin).toString();
@@ -28,8 +29,9 @@ export function tracePropagationOrigins(
 }
 
 function configuredAuthServiceBaseUrl(): string {
-  const config = globalThis as unknown as RuntimeConfigWindow;
-  return config.__AUTH_SERVICE_BASE_URL__ ?? config.__API_BASE_URL__ ?? "";
+  return (
+    globalThis.__AUTH_SERVICE_BASE_URL__ ?? globalThis.__API_BASE_URL__ ?? ""
+  );
 }
 
 /**

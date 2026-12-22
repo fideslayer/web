@@ -3,7 +3,7 @@ import { LOCAL_STORAGE_KEYS } from "../local-storage/localStorageKeys";
 
 export type ThemeMode = "light" | "dark";
 
-const THEME_MODES = new Set<ThemeMode>(["light", "dark"]);
+const THEME_MODES = new Set<string>(["light", "dark"]);
 
 export function useThemeMode() {
   const [theme, setThemeState] = useState<ThemeMode>(readThemeMode);
@@ -52,5 +52,5 @@ function isBrowser() {
 }
 
 function isThemeMode(value: string | null): value is ThemeMode {
-  return value !== null && THEME_MODES.has(value as ThemeMode);
+  return value !== null && THEME_MODES.has(value);
 }
