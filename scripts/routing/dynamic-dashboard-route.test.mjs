@@ -24,7 +24,7 @@ test("dynamic dashboard is an independent Next client route, not the System page
     /DynamicDashboard|SpatialPluginGrid/,
   );
   assert.match(
-    read("src/app/WorkspaceUrlSynchronizer.tsx"),
+    read("src/app/authenticated-shell/WorkspaceUrlSynchronizer.tsx"),
     /pathname === APP_PATHS.dynamicDashboard/,
   );
   assert.match(
