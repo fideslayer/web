@@ -1,4 +1,4 @@
-import { APP_PATHS } from "../../app/paths";
+import { APP_PATHS } from "../../../app/paths";
 
 export function systemDashboardPath(
   workspaceName: string | null,
