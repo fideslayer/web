@@ -1,9 +1,9 @@
 import { CopilotChatView, useAgent } from "@copilotkit/react-core/v2";
 import { useLayoutEffect, useRef, type ComponentProps } from "react";
-import { useTranslation } from "../i18n";
-import { clientEnv } from "../env";
-import { registerBrowserSurface } from "./browser-dom-scope";
-import { bestEffort } from "./browser-telemetry";
+import { useTranslation } from "../../i18n";
+import { clientEnv } from "../../env";
+import { registerBrowserSurface } from "../browser-dom-scope";
+import { bestEffort } from "../browser-telemetry";
 
 /** Runs inside CopilotChat's configuration, resolving the same concrete SDK agent. */
 export const AgentChatView = Object.assign(
