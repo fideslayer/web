@@ -3,9 +3,9 @@ import { createRoot } from "react-dom/client";
 import { useState } from "react";
 import { afterEach, expect, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import { I18nProvider } from "../../i18n";
+import { I18nProvider } from "../../../i18n";
 import { ReleaseDecisionPanel } from "./ReleaseDecisionPanel";
-import type { ReviewDecision } from "./reportResult";
+import type { ReviewDecision } from "../reportResult";
 
 let root: ReturnType<typeof createRoot> | undefined;
 let container: HTMLDivElement | undefined;
