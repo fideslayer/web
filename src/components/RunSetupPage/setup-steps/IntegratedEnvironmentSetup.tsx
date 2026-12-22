@@ -3,7 +3,7 @@ import type { RunSetupState } from "../runSetup";
 import { HelpLabel } from "./SetupHelp";
 import { NavLink, Paper, Stack, Text } from "@mantine/core";
 import { useTranslation } from "../../../i18n";
-import type { SystemRecord } from "../../../systems";
+import type { SystemRecord } from "../../../system-records/systems";
 
 interface Props {
   state: RunSetupState;
