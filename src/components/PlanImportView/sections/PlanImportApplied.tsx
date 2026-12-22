@@ -1,7 +1,7 @@
 import { Button, Modal, Stack, Text } from "@mantine/core";
 import Link from "next/link";
-import { useTranslation } from "../../i18n";
-import type { importedSystems } from "./importResult";
+import { useTranslation } from "../../../i18n";
+import type { importedSystems } from "../importResult";
 
 export function PlanImportApplied({
   onResolved,

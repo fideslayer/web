@@ -1,6 +1,6 @@
 import { Badge, SimpleGrid, Text } from "@mantine/core";
-import { useTranslation } from "../../i18n";
-import type { WorkspaceImportPlan } from "../../workspaceImportPlan";
+import { useTranslation } from "../../../i18n";
+import type { WorkspaceImportPlan } from "../../../workspaceImportPlan";
 
 export function PlanImportSummary({ plan }: { plan: WorkspaceImportPlan }) {
   const { t } = useTranslation();
