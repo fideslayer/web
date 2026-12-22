@@ -1,6 +1,6 @@
-vi.mock("./browser-telemetry", { spy: true });
+vi.mock("../browser-telemetry", { spy: true });
 import { expect, test, vi } from "vitest";
-import { browserDomScope } from "./browser-dom-scope";
+import { browserDomScope } from "../browser-dom-scope";
 import {
   makeAgent,
   observe,
@@ -12,7 +12,7 @@ import {
   runId,
   secret,
   receipts,
-} from "./browser-observability-test-fixture";
+} from "../browser-observability-tests/browser-observability-test-fixture";
 
 test("one actual SDK replay request caps pending server receipts and disposal releases every listener", async () => {
   const agent = makeAgent();

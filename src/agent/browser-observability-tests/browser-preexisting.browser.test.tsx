@@ -1,13 +1,13 @@
-vi.mock("./browser-telemetry", { spy: true });
+vi.mock("../browser-telemetry", { spy: true });
 import { expect, test, vi } from "vitest";
-import { I18nProvider } from "../i18n";
+import { I18nProvider } from "../../i18n";
 import {
   CopilotKit,
   CopilotChat,
   CopilotChatView,
 } from "@copilotkit/react-core/v2";
 import type { ComponentProps } from "react";
-import { AgentChatView } from "./AgentChatView";
+import { AgentChatView } from "../AgentChatView";
 import {
   root,
   container,
