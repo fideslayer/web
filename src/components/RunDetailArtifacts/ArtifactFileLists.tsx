@@ -1,5 +1,5 @@
 import type { Evidence } from "../../api";
-import { useArtifactSource } from "../../artifact-access";
+import { useArtifactSource } from "../../artifact-access/artifact-access";
 import { useTranslation } from "../../i18n";
 import { ArtifactLink } from "../ArtifactLink/ArtifactLink";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
