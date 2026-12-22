@@ -1,19 +1,19 @@
 import type { FormEvent } from "react";
 import { Suspense, useRef, useState } from "react";
 import type { RedirectLoginOptions } from "@auth0/auth0-react";
-import { Masthead } from "../components/Masthead";
-import { SectionHeader } from "../components/SectionHeader";
-import { EmailEntryContent } from "../components/UniversalEmailSignInPage/EmailEntryContent";
-import type { EmailEntryPhase } from "../components/UniversalEmailSignInPage/EmailEntryContent";
-import { LinkSentScreen } from "../components/UniversalEmailSignInPage/LinkSentContent";
-import { useTranslation } from "../i18n";
-import { LazyEmailCodeEntry } from "./email-sign-in/EmailCodeEntryOnDemand";
-import { EMAIL_SIGN_IN_COPY } from "./email-sign-in/email-sign-in-copy";
-import { sendMagicLink } from "./magic-link";
-import { useSendEmailCode } from "./email-sign-in/use-send-email-code";
-import { SwissAuthLayout } from "./swiss-layout/SwissAuthLayout";
-import type { SignInState } from "./sign-in-state/last-sign-in";
-import { captureSignInEvent } from "./sign-in-state/sign-in-events";
+import { Masthead } from "../../components/Masthead";
+import { SectionHeader } from "../../components/SectionHeader";
+import { EmailEntryContent } from "../../components/UniversalEmailSignInPage/EmailEntryContent";
+import type { EmailEntryPhase } from "../../components/UniversalEmailSignInPage/EmailEntryContent";
+import { LinkSentScreen } from "../../components/UniversalEmailSignInPage/LinkSentContent";
+import { useTranslation } from "../../i18n";
+import { LazyEmailCodeEntry } from "../email-sign-in/EmailCodeEntryOnDemand";
+import { EMAIL_SIGN_IN_COPY } from "../email-sign-in/email-sign-in-copy";
+import { sendMagicLink } from "../magic-link";
+import { useSendEmailCode } from "../email-sign-in/use-send-email-code";
+import { SwissAuthLayout } from "../swiss-layout/SwissAuthLayout";
+import type { SignInState } from "../sign-in-state/last-sign-in";
+import { captureSignInEvent } from "../sign-in-state/sign-in-events";
 
 type LoginWithRedirect = (options?: RedirectLoginOptions) => Promise<void>;
 
