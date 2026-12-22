@@ -1,4 +1,4 @@
-import type { Run } from "../../api";
+import type { Run } from "../../../api";
 
 export interface RunTiming {
   duration: string;

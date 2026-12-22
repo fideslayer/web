@@ -1,7 +1,7 @@
-import { useTranslation } from "../../i18n";
-import { HelpLabel } from "../HelpTooltip/HelpTooltip";
-import type { reportContext } from "./reportResult";
-import type { deriveRunTiming } from "./runTiming";
+import { useTranslation } from "../../../i18n";
+import { HelpLabel } from "../../HelpTooltip/HelpTooltip";
+import type { reportContext } from "../reportResult";
+import type { deriveRunTiming } from "../timing/runTiming";
 
 type ReportDetailsProperties = {
   context: ReturnType<typeof reportContext>;

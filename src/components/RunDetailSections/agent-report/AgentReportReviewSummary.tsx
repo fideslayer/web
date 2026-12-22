@@ -1,4 +1,4 @@
-import type { ReportAnswerReviewSummary } from "../../ReportSurface/reportAnswers";
+import type { ReportAnswerReviewSummary } from "../../ReportSurface/answers/reportAnswers";
 import { useTranslation } from "../../../i18n";
 
 export function AgentReportReviewSummary({

@@ -3,7 +3,7 @@ import type {
   Evidence,
   Run,
 } from "../../../../../../../apiTypes";
-import { deriveRunTiming } from "../../../../../../../components/ReportSurface/runTiming";
+import { deriveRunTiming } from "../../../../../../../components/ReportSurface/timing/runTiming";
 import type { Locale } from "../../../../../../../i18n";
 
 // The generated registry client has no usage, steps, evidence strength or reviewer kind yet.

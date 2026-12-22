@@ -3,10 +3,10 @@ import { createRoot } from "react-dom/client";
 import { useState } from "react";
 import { afterEach, expect, test, vi } from "vitest";
 import { page } from "vitest/browser";
-import { I18nProvider } from "../../i18n";
-import { flows } from "../../stories/sampleData";
-import { partialEvidence } from "../../stories/partialEvidence";
-import { ReportSurface } from "./ReportSurface";
+import { I18nProvider } from "../../../i18n";
+import { flows } from "../../../stories/sampleData";
+import { partialEvidence } from "../../../stories/partialEvidence";
+import { ReportSurface } from "../ReportSurface";
 
 let container: HTMLDivElement | undefined;
 let root: ReturnType<typeof createRoot> | undefined;

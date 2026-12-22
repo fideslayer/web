@@ -1,5 +1,5 @@
 // screenshot-policy: nonvisual-query-rewire
-import type { Evidence } from "../../api";
+import type { Evidence } from "../../../api";
 
 export interface ReportEvidenceReference {
   key: string;

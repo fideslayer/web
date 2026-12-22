@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vitest";
-import type { Evidence } from "../../api";
-import { evidence } from "../../stories/sampleData";
+import type { Evidence } from "../../../api";
+import { evidence } from "../../../stories/sampleData";
 import {
   apiOnlyArtifactSummary,
   partialArtifactSummary,
-} from "../../stories/evidence-fixtures/artifactSummaries";
+} from "../../../stories/evidence-fixtures/artifactSummaries";
 import {
   deriveEvidenceReadiness,
   deriveReportResultState,
-} from "./reportResult";
+} from "../reportResult";
 
 function withSummary(artifact_summary: Evidence["artifact_summary"]): Evidence {
   return { ...evidence, artifact_summary };

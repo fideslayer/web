@@ -1,8 +1,8 @@
-import { ArtifactLink } from "../ArtifactLink/ArtifactLink";
-import { useTranslation } from "../../i18n"; // screenshot-policy: nonvisual-query-rewire
-import type { ReportAnswerEntry } from "./reportAnswers";
-import { EvidenceGapCallout } from "./decision-panels/EvidenceGapCallout";
-import { HelpLabel, HelpTooltip } from "../HelpTooltip/HelpTooltip";
+import { ArtifactLink } from "../../ArtifactLink/ArtifactLink";
+import { useTranslation } from "../../../i18n"; // screenshot-policy: nonvisual-query-rewire
+import type { ReportAnswerEntry } from "../answers/reportAnswers";
+import { EvidenceGapCallout } from "../decision-panels/EvidenceGapCallout";
+import { HelpLabel, HelpTooltip } from "../../HelpTooltip/HelpTooltip";
 
 export interface ReadinessEntry {
   key: string;
