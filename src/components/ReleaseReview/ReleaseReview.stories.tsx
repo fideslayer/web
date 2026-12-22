@@ -26,7 +26,7 @@ const reportReadyArgs = {
   validations,
   runs: runs.map((run) =>
     run.id === "run-running"
-      ? { ...run, status: "done", confidence: 0.82 }
+      ? { ...run, status: "done" as const, confidence: 0.82 }
       : run,
   ),
 };
