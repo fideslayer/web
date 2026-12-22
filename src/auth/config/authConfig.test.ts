@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { isDefaultAuth0Domain } from "./authConfig";
+import { isDefaultAuth0Domain } from "../authConfig";
 
 test.each([
   ["fideslayer.us.auth0.com", true],
