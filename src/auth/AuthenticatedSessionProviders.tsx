@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, type ReactNode } from "react";
 import { AuthLoadingScreen } from "./AuthRouteScreens";
-import { AuthSessionProvider } from "./auth-session-context";
+import { AuthSessionProvider } from "./session/auth-session-context";
 import { WorkspaceContextProvider } from "./workspace-context";
 import { resumeProductAnalyticsRecording } from "../product-analytics/product-analytics";
 

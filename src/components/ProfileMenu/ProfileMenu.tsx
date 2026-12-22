@@ -2,7 +2,7 @@ import { Menu } from "@mantine/core";
 import { Check, Globe2, LogOut, UserRound } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useAuthSession } from "../../auth/auth-session-context";
+import { useAuthSession } from "../../auth/session/auth-session-context";
 import { useAppSelector } from "../../app/hooks";
 import { selectAgentRuntimeAvailable } from "../../features/agent/agent-selectors";
 import { APP_PATHS } from "../../app/paths";
