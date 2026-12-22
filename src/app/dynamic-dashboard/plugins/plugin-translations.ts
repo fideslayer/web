@@ -1,7 +1,7 @@
 import {
   CLOCK_TRANSLATIONS,
   type ClockTranslationKey,
-} from "./clock/clock.translation";
+} from "./clock/i18n/clock.translation";
 import {
   WORKSPACE_SYSTEMS_TRANSLATIONS,
   type WorkspaceSystemsTranslationKey,
