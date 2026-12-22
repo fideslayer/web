@@ -2,9 +2,9 @@ import { MantineProvider } from "@mantine/core";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, test, vi } from "vitest";
 import { page } from "vitest/browser";
-import { I18nProvider } from "../../i18n";
-import { AgentSuggestedPrompts } from "./AgentSuggestedPrompts";
-import { activeSystemsPrompt } from "./suggested-prompts/active-systems";
+import { I18nProvider } from "../../../i18n";
+import { AgentSuggestedPrompts } from "../AgentSuggestedPrompts";
+import { activeSystemsPrompt } from "../suggested-prompts/active-systems";
 
 let root: ReturnType<typeof createRoot> | undefined;
 let container: HTMLDivElement | undefined;

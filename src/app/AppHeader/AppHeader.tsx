@@ -6,7 +6,7 @@ import { userFacingAgentEnabled } from "../../agent/agentRuntime";
 import { selectSystem } from "../../features/system-navigation/system-navigation-slice";
 import { useTranslation } from "../../i18n";
 import { useAppDispatch } from "../hooks";
-import { NavbarControls } from "../NavbarControls";
+import { NavbarControls } from "../navbar-controls/NavbarControls";
 import { APP_PATHS } from "../paths";
 import { useAppState } from "../state";
 import { CopyPromptGroup, type CopyState } from "./CopyPromptGroup";

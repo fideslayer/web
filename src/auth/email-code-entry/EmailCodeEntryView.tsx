@@ -2,7 +2,7 @@ import { ActionButton } from "../../components/ActionButton/ActionButton";
 import { Masthead } from "../../components/Masthead";
 import { SectionHeader } from "../../components/SectionHeader";
 import { useTranslation } from "../../i18n";
-import { fill, useEmailCodeCopy } from "../email-code.translation";
+import { fill, useEmailCodeCopy } from "./email-code.translation";
 import { EmailCodeCells } from "./EmailCodeCells";
 import {
   EmailCodeStatusLine,

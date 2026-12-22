@@ -1,10 +1,10 @@
 import { expect, test } from "vitest";
 import { page } from "vitest/browser";
-import { renderAgent } from "./new-thread.browser-test-fixture";
+import { renderAgent } from "../new-thread.browser-test-fixture";
 import "@mantine/core/styles.css";
-import "../../../design-system/build/css/themes.css";
-import "../../theme.css";
-import "../../styles.css";
+import "../../../../design-system/build/css/themes.css";
+import "../../../theme.css";
+import "../../../styles.css";
 
 for (const theme of ["dark", "light"]) {
   for (const surface of ["sidebar", "page", "dynamic-dashboard"]) {

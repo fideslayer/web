@@ -1,7 +1,7 @@
 import type { ClipboardEvent, KeyboardEvent } from "react";
 import { useRef } from "react";
 import { EMAIL_CODE_LENGTH } from "../email-code";
-import { fill, useEmailCodeCopy } from "../email-code.translation";
+import { fill, useEmailCodeCopy } from "./email-code.translation";
 import "../email-code/email-code-cells.css";
 
 // Six single-digit cells. Typing, paste, Backspace and arrows all work on the code string.
