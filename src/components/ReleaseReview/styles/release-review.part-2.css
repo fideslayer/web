@@ -43,9 +43,6 @@
   grid-template-columns: minmax(0, 1fr) auto auto;
   padding: var(--fl-layout-space-0-55) 0;
 }
-.evidence-requirement-row.missing {
-  color: var(--fl-color-amber);
-}
 .section-heading-row,
 .coverage-row {
   align-items: center;
