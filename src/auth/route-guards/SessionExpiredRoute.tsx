@@ -1,11 +1,11 @@
-import type { AuthLoginOptions } from "./session/auth-session-types";
+import type { AuthLoginOptions } from "../session/auth-session-types";
 import { lazy, Suspense } from "react";
 import { AuthLoadingScreen } from "./AuthRouteScreens";
 
 // Loaded on demand, so the screen and its copy stay out of the shared bundle.
 const LazySessionExpiredScreen = lazy(async () => {
   const module =
-    await import("../components/SessionExpiredScreen/SessionExpiredScreen");
+    await import("../../components/SessionExpiredScreen/SessionExpiredScreen");
   return { default: module.SessionExpiredScreen };
 });
 

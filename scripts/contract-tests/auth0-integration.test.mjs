@@ -49,8 +49,10 @@ test("system member management uses the global Auth0 session", async () => {
 });
 
 test("app shell uses in-app passwordless email login", async () => {
-  const app = await source("src/auth/AuthenticatedRoot.tsx");
-  const authenticatedApp = await source("src/auth/AuthenticatedRoute.tsx");
+  const app = await source("src/auth/route-guards/AuthenticatedRoot.tsx");
+  const authenticatedApp = await source(
+    "src/auth/route-guards/AuthenticatedRoute.tsx",
+  );
   const authRedirect = await source("src/auth/auth-redirect.ts");
   const authScreen = await source("src/auth/screens/AuthScreen.tsx");
   // The lazy sign-in view opens the in-app code entry; email-code.ts makes the Auth0 calls.
@@ -85,12 +87,14 @@ test("app shell uses in-app passwordless email login", async () => {
 test("Auth0 owns the persisted browser session and token refresh", async () => {
   // Auth0Provider props live in auth0-session.tsx, which AuthenticatedRoot mounts.
   const app = [
-    await source("src/auth/AuthenticatedRoot.tsx"),
+    await source("src/auth/route-guards/AuthenticatedRoot.tsx"),
     await source("src/auth/session/auth0-session.tsx"),
   ].join("\n");
-  const authenticatedRoute = await source("src/auth/AuthenticatedRoute.tsx");
+  const authenticatedRoute = await source(
+    "src/auth/route-guards/AuthenticatedRoute.tsx",
+  );
   const authenticatedSessionProviders = await source(
-    "src/auth/AuthenticatedSessionProviders.tsx",
+    "src/auth/route-guards/AuthenticatedSessionProviders.tsx",
   );
   const authenticatedApp = `${authenticatedRoute}\n${authenticatedSessionProviders}`;
   const applicationLayout = await source("src/next/ApplicationLayout.tsx");
@@ -132,7 +136,9 @@ test("Auth0 owns the persisted browser session and token refresh", async () => {
 });
 
 test("explicit dev preview mode can render the product without Auth0 config", async () => {
-  const authenticatedRoute = await source("src/auth/AuthenticatedRoute.tsx");
+  const authenticatedRoute = await source(
+    "src/auth/route-guards/AuthenticatedRoute.tsx",
+  );
   const applicationLayout = await source("src/next/ApplicationLayout.tsx");
   const config = await source("src/auth/authConfig.ts");
   const environmentTypes = await source("src/types/vite-env.d.ts");
@@ -145,7 +151,9 @@ test("explicit dev preview mode can render the product without Auth0 config", as
 });
 
 test("the assistant token requests both read and write scopes", async () => {
-  const authenticatedRoute = await source("src/auth/AuthenticatedRoute.tsx");
+  const authenticatedRoute = await source(
+    "src/auth/route-guards/AuthenticatedRoute.tsx",
+  );
   const assistantAccessToken = await source(
     "src/auth/assistant-auth/use-assistant-access-token.ts",
   );
