@@ -1,6 +1,6 @@
 import { WORKSPACE_REPORT_FEEDBACK_TRANSLATIONS_LOCALES } from "./workspace-report-feedback.translation.locales";
 import { WORKSPACE_REPORT_VERSION_TRANSLATIONS_LOCALES } from "./workspace-report-version.translation.locales";
-import { REPORT_FORM_TRANSLATIONS_LOCALES } from "../report-form.translation.locales";
+import { REPORT_FORM_TRANSLATIONS_LOCALES } from "../report-form/report-form.translation.locales";
 
 export const WORKSPACE_REPORT_TRANSLATIONS_LOCALES = {
   hi: {
@@ -26,8 +26,7 @@ export const WORKSPACE_REPORT_TRANSLATIONS_LOCALES = {
     "ui.workspaceReports.setup.description":
       "रिपोर्ट पुन: प्रयोज्य हैं. इस रन सेटअप के बाहर उन्हें संपादित करें या बनाएं।",
     "ui.workspaceReports.setup.availableAria": "उपलब्ध कार्यस्थान रिपोर्ट",
-    "ui.workspaceReports.setup.defaultDescription":
-      "पुन: प्रयोज्य रिपोर्ट टेम्पलेट",
+    "ui.workspaceReports.setup.defaultDescription": "पुन: प्रयोज्य रिपोर्ट टेम्पलेट",
     "ui.workspaceReports.setup.empty":
       "अभी तक कोई कार्यस्थान रिपोर्ट मौजूद नहीं है. इस सत्यापन को शुरू करने से पहले एक रिपोर्ट बनाएं।",
     ...REPORT_FORM_TRANSLATIONS_LOCALES.hi,
