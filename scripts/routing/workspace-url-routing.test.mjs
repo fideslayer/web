@@ -9,7 +9,7 @@ const assertTopFile = (path) =>
   assert.doesNotThrow(() => statSync(join(root, path)), `${path} should exist`);
 
 test("workspace names have stable kebab-case URL segments", () => {
-  const workspaceUrl = read("auth/workspace-url.ts");
+  const workspaceUrl = read("auth/workspace/workspace-url.ts");
 
   assert.match(
     workspaceUrl,
