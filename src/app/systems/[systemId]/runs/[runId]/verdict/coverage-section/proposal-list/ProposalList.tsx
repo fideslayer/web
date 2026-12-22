@@ -1,14 +1,14 @@
-import { FlowProposal } from "../../../../../../../components/FlowProposal/FlowProposal";
-import { PlanView } from "../../../../../../../components/PlanView/PlanView";
+import { FlowProposal } from "../../../../../../../../components/FlowProposal/FlowProposal";
+import { PlanView } from "../../../../../../../../components/PlanView/PlanView";
 import type {
   PlanArea,
   RunPlan,
-} from "../../../../../../../coverage/plan-types";
+} from "../../../../../../../../coverage/plan-types";
 import {
   toProposalArea,
   useFlowDraft,
   useProposalActions,
-} from "./proposal-queries";
+} from "../proposal-queries";
 
 function Proposal({ area, runId }: { area: PlanArea; runId: string }) {
   const draft = useFlowDraft(area);
