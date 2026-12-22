@@ -1,21 +1,21 @@
 import { Button, Text } from "@mantine/core";
 import Link from "next/link";
-import { useTranslation } from "../../../i18n";
-import { useEnvironmentPromptsQuery } from "../../queries/systems";
+import { useTranslation } from "../../../../i18n";
+import { useEnvironmentPromptsQuery } from "../../../queries/systems";
 import {
   useFlowsQuery,
   useRunsQuery,
   useSystemReportsQuery,
-} from "../../queries/flowsAndRuns";
+} from "../../../queries/flowsAndRuns";
 import { systemNextStepDetails } from "./systemNextStepDetails";
 import { systemNextStep } from "./systemNextStep";
-import { systemSetupProgress } from "./setup-checklist-and-progress/systemSetupProgress";
-import { SystemSetupChecklistView } from "./SystemSetupChecklistView";
+import { systemSetupProgress } from "../setup-checklist-and-progress/systemSetupProgress";
+import { SystemSetupChecklistView } from "../SystemSetupChecklistView";
 import {
   systemNextStepResourceState,
   unavailableSystemNextStepResources,
-} from "./system-next-step-resource-state";
-import { SystemNextStepResourceState } from "./SystemNextStepResourceState";
+} from "../next-step-resource/system-next-step-resource-state";
+import { SystemNextStepResourceState } from "../next-step-resource/SystemNextStepResourceState";
 
 type SystemNextStepCardProperties = {
   environmentsPath: string;

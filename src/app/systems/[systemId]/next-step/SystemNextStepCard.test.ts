@@ -8,7 +8,10 @@ describe("SystemNextStepCard", () => {
       "utf8",
     );
     const resourceState = await readFile(
-      new URL("./SystemNextStepResourceState.tsx", import.meta.url),
+      new URL(
+        "../next-step-resource/SystemNextStepResourceState.tsx",
+        import.meta.url,
+      ),
       "utf8",
     );
 
@@ -34,7 +37,7 @@ describe("SystemNextStepCard", () => {
       "utf8",
     );
     const checklist = await readFile(
-      new URL("./SystemSetupChecklistView.tsx", import.meta.url),
+      new URL("../SystemSetupChecklistView.tsx", import.meta.url),
       "utf8",
     );
 

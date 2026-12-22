@@ -101,7 +101,7 @@ describe("SystemPage resource states", () => {
   it("guides the System owner to the next unmet validation prerequisite", async () => {
     const page = await readFile(new URL("./page.tsx", import.meta.url), "utf8");
     const nextStepCard = await readFile(
-      new URL("./SystemNextStepCard.tsx", import.meta.url),
+      new URL("./next-step/SystemNextStepCard.tsx", import.meta.url),
       "utf8",
     );
 
