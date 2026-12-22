@@ -11,7 +11,7 @@ import { agentReconnectRequested } from "../../features/agent/agent-slice";
 import { AgentRuntimeUnavailable } from "./AgentRuntimeUnavailable/AgentRuntimeUnavailable";
 import { AgentAssistantScreenshotPage } from "./AgentAssistantScreenshotPage";
 import { UserFacingAgentConversation } from "./UserFacingAgentConversation";
-import "./agent-surface.css";
+import "./styles/agent-surface.css";
 
 export function AgentAssistantPage() {
   const dispatch = useAppDispatch();
