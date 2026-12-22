@@ -93,7 +93,10 @@ describe("SystemRunHistoryPage controls", () => {
         new URL("./SystemRunHistoryContent.tsx", import.meta.url),
         "utf8",
       ),
-      readFile(new URL("./RunHistoryEmptyState.tsx", import.meta.url), "utf8"),
+      readFile(
+        new URL("./entries/RunHistoryEmptyState.tsx", import.meta.url),
+        "utf8",
+      ),
       readFile(
         new URL("./runHistoryRecoveryPaths.ts", import.meta.url),
         "utf8",

@@ -41,6 +41,7 @@ export function PlanImportSummary({ plan }: { plan: WorkspaceImportPlan }) {
               item.color === "yellow" ? "plan-import-warning-count" : undefined
             }
             color={item.color}
+            radius={0}
             size="lg"
             variant="light"
           >

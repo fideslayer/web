@@ -56,7 +56,7 @@ export function PlanImportSection({
     <section className="plan-import-section">
       <div className="plan-import-section__heading">
         <h3>{title}</h3>
-        <Badge color="gray" variant="light">
+        <Badge color="gray" radius={0} variant="light">
           {entries.length}
         </Badge>
       </div>
@@ -73,7 +73,7 @@ export function PlanImportSection({
                 className="plan-import-entry"
                 key={`${entryName(entry)}-${index}`}
                 p="sm"
-                radius="md"
+                radius={0}
                 withBorder
               >
                 <div>
@@ -101,12 +101,13 @@ export function PlanImportSection({
                     <Badge
                       className="plan-import-too-long"
                       color="yellow"
+                      radius={0}
                       variant="light"
                     >
                       {t("ui.workspaceImport.tooLong")}
                     </Badge>
                   ) : null}
-                  <Badge color={presentation.color} variant="light">
+                  <Badge color={presentation.color} radius={0} variant="light">
                     {t(presentation.label)}
                   </Badge>
                 </Group>

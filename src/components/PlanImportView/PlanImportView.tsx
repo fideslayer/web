@@ -88,14 +88,19 @@ export function PlanImportView({
         {hasBlockers ? (
           <Alert
             color="red"
+            radius={0}
             icon={<AlertTriangle aria-hidden="true" size={18} />}
           >
             {t("ui.workspaceImport.blockerDescription")}
           </Alert>
         ) : null}
-        {error ? <Alert color="red">{error}</Alert> : null}
+        {error ? (
+          <Alert color="red" radius={0}>
+            {error}
+          </Alert>
+        ) : null}
         {plan.blockers?.map((blocker, index) => (
-          <Alert color="red" key={`${blocker.code}-${index}`}>
+          <Alert color="red" radius={0} key={`${blocker.code}-${index}`}>
             {blocker.message}
           </Alert>
         ))}
