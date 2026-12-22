@@ -103,7 +103,7 @@ test("client exposes English, Spanish, Hebrew, and Hindi i18n preferences withou
   const clientProviders = read("next/ClientProviders.tsx");
   const i18n = read("i18n/index.tsx");
   const translations = read("i18n/translation.ts");
-  const localStorageKeys = read("localStorageKeys.ts");
+  const localStorageKeys = read("local-storage/localStorageKeys.ts");
   const layout = read("app/AppShell.tsx");
   const userSettings = read(
     "components/SettingsPage/user-settings/UserSettingsPage.tsx",

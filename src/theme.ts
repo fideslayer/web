@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { LOCAL_STORAGE_KEYS } from "./localStorageKeys";
+import { LOCAL_STORAGE_KEYS } from "./local-storage/localStorageKeys";
 
 export type ThemeMode = "light" | "dark";
 
