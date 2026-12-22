@@ -10,7 +10,7 @@ import {
 import {
   ADDITIONAL_TRANSLATIONS,
   type AdditionalTranslationKey,
-} from "./additional.translation";
+} from "./additional-bundles/additional.translation";
 import {
   WORKFLOW_TRANSLATIONS,
   type WorkflowTranslationKey,
