@@ -1,4 +1,4 @@
-import type { Run } from "../../../../../api";
+import type { Run } from "../../../../../../api";
 import { z } from "zod";
 
 export const RUN_STATUSES = [
