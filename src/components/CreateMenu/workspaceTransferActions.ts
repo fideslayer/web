@@ -4,7 +4,7 @@ import {
   presentWorkspaceImportPlan,
   type RegistryWorkspaceImportPlan,
   type WorkspaceImportPlan,
-} from "../../workspaceImportPlan";
+} from "../../workspace-import/workspaceImportPlan";
 
 export const messageFor = (error: unknown): string =>
   error instanceof Error ? error.message : String(error);

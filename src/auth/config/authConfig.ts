@@ -1,9 +1,9 @@
-import { clientEnv, missingClientEnvKeys } from "../env";
+import { clientEnv, missingClientEnvKeys } from "../../env";
 import {
   parseOidcConfig,
   resolveAuthProviderKind,
   type OidcRuntimeConfig,
-} from "./session/auth-provider-config";
+} from "../session/auth-provider-config";
 
 export type Auth0RuntimeConfig = {
   audience: string;

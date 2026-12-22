@@ -6,7 +6,7 @@ import "../../../../design-system/build/css/themes.css";
 import "../../../styles.css";
 import "../../../theme.css";
 import { I18nProvider } from "../../../i18n";
-import type { WorkspaceImportPlan } from "../../../workspaceImportPlan";
+import type { WorkspaceImportPlan } from "../../../workspace-import/workspaceImportPlan";
 import { FidesThemeProvider } from "../../../ui/FidesThemeProvider";
 import { PlanImportView } from "../PlanImportView";
 

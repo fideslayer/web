@@ -1,4 +1,4 @@
-import type { ThemeMode } from "../../theme";
+import type { ThemeMode } from "../../theme-mode/theme";
 import { useTranslation } from "../../i18n";
 import "./theme-toggle.css";
 

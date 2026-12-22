@@ -1,7 +1,7 @@
 import { Badge, Group, Paper, Stack, Text } from "@mantine/core";
 import type { TranslationKey } from "../../i18n";
 import { useTranslation } from "../../i18n";
-import type { WorkspaceImportPlan } from "../../workspaceImportPlan";
+import type { WorkspaceImportPlan } from "../../workspace-import/workspaceImportPlan";
 
 type PlanEntry =
   | WorkspaceImportPlan["systems"][number]

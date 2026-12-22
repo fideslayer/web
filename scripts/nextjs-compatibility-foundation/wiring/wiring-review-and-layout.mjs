@@ -34,8 +34,12 @@ export function checkWiringReviewAndLayout() {
   assert.match(authenticatedLayout, /children: ReactNode/);
   assert.match(authenticatedLayout, /<AppShell>/);
 
-  const authenticatedRoute = read("src/auth/AuthenticatedRoute.tsx");
-  const developmentAuthBypass = read("src/auth/DevelopmentAuthBypass.tsx");
+  const authenticatedRoute = read(
+    "src/auth/route-guards/AuthenticatedRoute.tsx",
+  );
+  const developmentAuthBypass = read(
+    "src/auth/route-guards/DevelopmentAuthBypass.tsx",
+  );
   assert.match(authenticatedRoute, /export function AuthenticatedRoute/);
   assert.match(
     authenticatedRoute,

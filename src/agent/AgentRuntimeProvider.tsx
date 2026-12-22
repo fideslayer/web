@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
-import { useAuthSession } from "../auth/auth-session-context";
+import { useAuthSession } from "../auth/session/auth-session-context";
 import { useAppDispatch, useAppSelector } from "../app/hooks";
 import { agentTokenFailureFromError } from "../features/agent/agent-token-diagnostic";
 import {
