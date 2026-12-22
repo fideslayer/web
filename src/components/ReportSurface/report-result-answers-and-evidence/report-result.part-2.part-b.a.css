@@ -1,7 +1,7 @@
 .evidence-gap-callout details {
   color: var(--fl-color-muted);
   font-size: 0.75rem;
-  text-align: right;
+  text-align: end;
 }
 .evidence-gap-callout summary {
   cursor: pointer;
