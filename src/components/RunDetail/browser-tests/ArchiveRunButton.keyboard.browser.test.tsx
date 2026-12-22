@@ -3,8 +3,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import { I18nProvider } from "../../i18n";
-import { ArchiveRunButton } from "./ArchiveRunButton";
+import { I18nProvider } from "../../../i18n";
+import { ArchiveRunButton } from "../ArchiveRunButton";
 
 let root: ReturnType<typeof createRoot> | undefined;
 let container: HTMLDivElement | undefined;
