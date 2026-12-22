@@ -5,27 +5,27 @@
 }
 .report-answer-evidence a,
 .report-answer-evidence span {
-  background: var(--fl-color-bg-inset);
-  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
-  border-radius: 62.4375rem;
-  color: var(--fl-color-link-default);
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  color: var(--fl-color-ink);
   font-size: 0.75rem;
   font-weight: 700;
   padding: 0.25rem 0.5rem;
   text-decoration: none;
 }
-.evidence-checklist li.ready {
-  border-color: var(--fl-color-status-success-border);
+.evidence-checklist li.ready > span {
+  color: var(--fl-color-go);
 }
-.evidence-checklist li.warning {
-  border-color: var(--fl-color-status-warning-border);
+.evidence-checklist li.warning > span {
+  color: var(--fl-color-amber);
 }
-.evidence-checklist li.blocked,
-.evidence-checklist li.missing {
-  border-color: var(--fl-color-status-danger-border-strong);
+.evidence-checklist li.blocked > span,
+.evidence-checklist li.missing > span {
+  color: var(--fl-color-nogo);
 }
 .evidence-checklist a {
-  color: var(--fl-color-link-default);
+  color: var(--fl-color-ink);
   font-size: 0.8125rem;
 }
 .release-decision-panel textarea {
@@ -49,6 +49,6 @@
     flex-direction: column;
   }
   .evidence-gap-callout details {
-    text-align: left;
+    text-align: start;
   }
 }

@@ -60,14 +60,27 @@ Web moves from the original dark, rounded, colourful look to the Swiss design: i
 - Global button scoping (PR #1472): the 1px rule outline no longer applies to every `button`. It applies to unclassed buttons (`button:not([class])`) and to the bordered `secondary`, `pass`, `exception` and `danger` buttons. Text-only buttons (class-styled links and triggers, Mantine buttons, icon buttons, `run-item`) show no frame. Focus keeps an ink focus ring. Computed `outline-style` is checked on each sample in `ButtonScope`, `Disclosure` and `ProfileMenu`, before and after. Bounding boxes are unchanged.
 - Onboarding choices, workspace systems selector and workspace report form (PR #1475): `onboarding.part-1.part-b.css`, `onboarding.part-2.css`, `workspace-systems.css` and `workspace-report-form.css`. Choice cards are paper with a 1px `rule` border and no radius or shadow. The primary action is a square ink button with paper text, as in the home callout. Hover moves the border to ink, not to the accent. The guided and manual card gradients are gone. The selected workspace system keeps a hairline ink ring (`outline`) instead of an inset accent shadow. `OnboardingPage` gets light, dark and Hebrew stories in `src/components/OnboardingPage`, because the screenshot tooling only accepts stories under `src/components` and the dashboard plugins. `WorkspaceReportForm` gets light and Hebrew stories. Shrunk to these four files to stay within 10 changed files.
 
-## Still on the old design
+## Status
 
-Scan rule: a live `.css` file under `src/` that contains `border-radius` and no role token (`--fl-color-ink`, `--fl-color-paper`, `--fl-color-muted`, `--fl-color-rule`, `--fl-color-go`, `--fl-color-nogo`, `--fl-color-amber`, `--fl-color-running`) is not migrated. A file is live when code imports its path by an exact path (such as `"./styles/run-setup.css"` in `RunSetupPage.tsx`; a plain basename substring match is not enough), or when a live stylesheet imports it, transitively. Area: the folder under `src/components`, `src/styles` or `src/app` that holds the file; a file in another top-level folder counts under that folder's name. Dead files do not count: they are removed, not migrated. The dead-file removal PRs deleted 41 unreferenced stylesheets (#1288, the second slice and the third slice). Eight more dead stylesheets remain and are not yet deleted: `src/app/actions.css`, `src/app/layout.css`, `src/app/responsive.css`, and `responsive.css` in `src/components/ConfidenceSpeedometer`, `ReleaseReview`, `ReportSurface`, `RunSetupPage` and `SettingsPage`. No file imports them. They are removed in a later PR. `src/app/shell-styles/actions.css` and `src/app/shell-styles/layout.css` are also dead (no importer). They repeat onboarding action, note and description rules with legacy tokens. They are removed in a dead-file PR, not in the look PR (#1475), because deleting them would take that PR past its 10-file cap. Measured after the onboarding and workspace slice (PR #1475), 4 files; the same scan on `origin/develop` (0e4ff2d4d, after #1472) gives 8 before it. Current per-area counts:
+Status: complete on 2026-12-22. No live or dead stylesheet under `src/` has `border-radius` or `--fl-layout-radius-*` without a Swiss role token. The scan rule is: a `.css` file under `src/` that contains `border-radius` or `--fl-layout-radius-*` and no role token (`--fl-color-ink`, `--fl-color-paper`, `--fl-color-muted`, `--fl-color-rule`, `--fl-color-go`, `--fl-color-nogo`, `--fl-color-amber`, `--fl-color-running`). The command below prints nothing when the migration is complete:
 
-- UserFacingAgent 1.
-- One file each: error-screens (`src/error-screens`), MermaidFlowchart, ReportSurface.
-- onboarding 0, dynamic-dashboard 0 and WorkspaceReportForm 0 after PR #1475.
-- SettingsPage has no live file that matches the rule: its live stylesheets all carry role tokens.
+```sh
+for f in $(find src -name '*.css'); do
+  r=$(grep -c -E 'border-radius|--fl-layout-radius-' "$f")
+  t=$(grep -c -E 'fl-color-(ink|paper|rule|muted|go|nogo|amber|running)' "$f")
+  [ "$r" -gt 0 ] && [ "$t" -eq 0 ] && echo "$f"
+done
+```
+
+The rule passes a file that has any role token, even if it still sets a rounded corner. That gap is tracked below.
+
+## Known gaps outside the migration
+
+- Partly migrated stylesheets: live files that have a role token and still set a non-zero `border-radius`. Issue #1479 lists them. Check with `grep -rn 'border-radius:' src --include='*.css' | grep -v 'border-radius: 0;'`.
+- Dead stylesheets without a radius, not yet deleted: `src/app/responsive.css`, `src/app/shell-styles/actions.css`, `src/app/shell-styles/layout.css`, `src/components/ConfidenceSpeedometer/responsive.css`, `src/components/ReleaseReview/responsive.css`, `src/components/ReportSurface/responsive.css` and `src/components/SettingsPage/responsive.css`.
+- 390 px clips that develop already has, not fixed here: #1273 (release check card), #1430 (ConfidenceSpeedometer Aside Phone and RunSetupPage HelpNearRightEdge stories) and #1476 (dashboard grid root and HomeCallout phone button).
+- Route screenshot suite: #1284 (waits for `.user-facing-agent` while the agent is disabled).
+- Component screenshot script: #1259 (EvidenceDialog story path is outside the allowed roots).
 
 ## Rules for every slice
 
