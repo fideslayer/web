@@ -1,6 +1,6 @@
 import { WORKSPACE_REPORT_FEEDBACK_TRANSLATIONS_LOCALES } from "./workspace-report-feedback.translation.locales";
 import { WORKSPACE_REPORT_VERSION_TRANSLATIONS_LOCALES } from "./workspace-report-version.translation.locales";
-import { REPORT_FORM_TRANSLATIONS_LOCALES } from "../report-form.translation.locales";
+import { REPORT_FORM_TRANSLATIONS_LOCALES } from "../report-form/report-form.translation.locales";
 
 export const WORKSPACE_REPORT_TRANSLATIONS_LOCALES = {
   hi: {
