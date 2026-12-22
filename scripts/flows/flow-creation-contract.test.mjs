@@ -41,7 +41,7 @@ test("System Flow library is available from the Workspace and System scoped rout
 test("Flow creation is only available from a Workspace and System scoped route", () => {
   const paths = read("app/paths.ts");
   const layout = [
-    read("app/AuthenticatedLayout.tsx"),
+    read("app/authenticated-shell/AuthenticatedLayout.tsx"),
     read("app/AppShell.tsx"),
   ].join("\n");
   const navbarControls = read("app/navbar-controls/NavbarControls.tsx");

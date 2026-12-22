@@ -2,14 +2,14 @@ import { readFile } from "node:fs/promises";
 import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { AuthenticatedLayout } from "../AuthenticatedLayout";
+import { AuthenticatedLayout } from "../authenticated-shell/AuthenticatedLayout";
 
 let pathname = "/";
 vi.mock("next/navigation", () => ({ usePathname: () => pathname }));
 vi.mock("../state", () => ({
   AppStateProvider: ({ children }: { children: ReactNode }) => children,
 }));
-vi.mock("../WorkspaceUrlSynchronizer", () => ({
+vi.mock("../authenticated-shell/WorkspaceUrlSynchronizer", () => ({
   WorkspaceUrlSynchronizer: () => null,
 }));
 vi.mock("../AppShell", () => ({
