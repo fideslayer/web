@@ -7,8 +7,8 @@ import {
   Text,
   TextInput,
 } from "@mantine/core";
-import { useTranslation } from "../../../../i18n";
-import { reportCatalogSearchFeedback } from "../../../catalog-search/reportCatalogSearchFeedback";
+import { useTranslation } from "../../../../../i18n";
+import { reportCatalogSearchFeedback } from "../../../../catalog-search/reportCatalogSearchFeedback";
 
 type ReportCatalogSearchControlsProps = {
   filteredCount: number;
