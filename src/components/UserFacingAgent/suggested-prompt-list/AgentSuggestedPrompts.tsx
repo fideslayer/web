@@ -1,8 +1,8 @@
 import { Button } from "@mantine/core";
-import { useTranslation } from "../../i18n";
-import { activeSystemsPrompt } from "./suggested-prompts/active-systems";
-import { evidenceNeedingAttentionPrompt } from "./suggested-prompts/evidence-needing-attention";
-import { latestRunReviewPrompt } from "./suggested-prompts/latest-run-review";
+import { useTranslation } from "../../../i18n";
+import { activeSystemsPrompt } from "../suggested-prompts/active-systems";
+import { evidenceNeedingAttentionPrompt } from "../suggested-prompts/evidence-needing-attention";
+import { latestRunReviewPrompt } from "../suggested-prompts/latest-run-review";
 
 // screenshot-policy: nonvisual-prompt-extraction — source-only extraction; rendered strings unchanged.
 const SUGGESTED_PROMPTS = [

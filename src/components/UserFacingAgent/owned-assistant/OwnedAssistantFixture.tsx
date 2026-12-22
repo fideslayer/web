@@ -1,15 +1,15 @@
-import { DynamicDashboardGrid } from "../../app/dynamic-dashboard/DynamicDashboardGrid";
+import { DynamicDashboardGrid } from "../../../app/dynamic-dashboard/DynamicDashboardGrid";
 import {
   fixtureMessages,
   ScreenshotAgent,
 } from "./owned-assistant-screenshot-fixture";
 import { CopilotChat, CopilotKit } from "@copilotkit/react-core/v2";
 import { useState, type ComponentProps } from "react";
-import { WriteApprovalInterrupt } from "../../agent/approval-interrupt/WriteApprovalInterrupt";
-import { ConversationWriteGrantsView } from "../WriteApproval/conversation-grants/ConversationWriteGrantsView";
-import { AgentChatView } from "../../agent/AgentChatView";
-import { I18nProvider } from "../../i18n";
-import { UserFacingAgentShell } from "./UserFacingAgentShell";
+import { WriteApprovalInterrupt } from "../../../agent/approval-interrupt/WriteApprovalInterrupt";
+import { ConversationWriteGrantsView } from "../../WriteApproval/conversation-grants/ConversationWriteGrantsView";
+import { AgentChatView } from "../../../agent/AgentChatView";
+import { I18nProvider } from "../../../i18n";
+import { UserFacingAgentShell } from "../UserFacingAgentShell";
 import "@copilotkit/react-core/v2/styles.css";
 
 const WriteApprovalFixtureView = Object.assign(
