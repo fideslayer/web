@@ -2,7 +2,7 @@ import { requestApi } from "../apiClient";
 import {
   normalizeEnvironmentSettings,
   serializeEnvironmentSettings,
-} from "../environmentSettingsNormalization";
+} from "../environment-settings/environmentSettingsNormalization";
 import type {
   EnvironmentSettings,
   EnvironmentSettingsResponse,
