@@ -1,6 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import runtimeConfig from "../pages/api/runtime-config.next";
+import runtimeConfig from "../../pages/api/runtime-config.next";
 
 function render(): string {
   let body = "";
