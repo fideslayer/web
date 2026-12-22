@@ -154,7 +154,7 @@ test("environment prompts do not carry access policies", () => {
   const apiTypes = read("apiTypes.ts");
   const preferences = read("components/RunSetupPage/environmentPreferences.ts");
   const runEnvironment = read("components/RunSetupPage/runEnvironment.ts");
-  const receipt = read("components/RunSetupPage/RunReceiptDetails.tsx");
+  const receipt = read("components/RunSetupPage/receipt/RunReceiptDetails.tsx");
   const surface = `${apiTypes}
 ${preferences}
 ${runEnvironment}
@@ -265,7 +265,7 @@ test("environment management does not let users choose runtime infrastructure", 
     "components/SettingsPage/environment-editor/environmentSettingsView.tsx",
   );
   const integratedSetup = read(
-    "components/RunSetupPage/IntegratedEnvironmentSetup.tsx",
+    "components/RunSetupPage/setup-steps/IntegratedEnvironmentSetup.tsx",
   );
   const environmentSurface = `${environmentSettings}\n${environmentCreateModal}\n${environmentSettingsView}\n${integratedSetup}`;
   assert.doesNotMatch(

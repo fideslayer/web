@@ -14,7 +14,7 @@ test("System navigation renders as a tab bar below the top navbar", () => {
     read("app/AuthenticatedLayout.tsx"),
     read("app/AppShell.tsx"),
   ].join("\n");
-  const navigation = read("app/SystemNavigation.tsx");
+  const navigation = read("app/system-navigation/SystemNavigation.tsx");
 
   assert.match(
     tabStyles,
@@ -48,7 +48,7 @@ test("System navigation renders as a tab bar below the top navbar", () => {
 });
 
 test("active System navigation includes scoped Configuration", () => {
-  const paths = read("app/system-navigation-paths.ts");
+  const paths = read("app/system-navigation/system-navigation-paths.ts");
   const layout = [
     read("app/AuthenticatedLayout.tsx"),
     read("app/AppShell.tsx"),
@@ -67,7 +67,7 @@ test("active System navigation includes scoped Configuration", () => {
 });
 
 test("System navigation exposes exactly one current page for the active route", () => {
-  const navigation = read("app/SystemNavigation.tsx");
+  const navigation = read("app/system-navigation/SystemNavigation.tsx");
 
   assert.match(
     navigation,

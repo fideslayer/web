@@ -1,0 +1,90 @@
+/* stylelint-disable unit-disallowed-list */
+
+.agent-sidebar {
+  background: linear-gradient(
+    180deg,
+    color-mix(
+      in srgb,
+      var(--fl-color-bg-subtle) 92%,
+      var(--fl-color-action-primary-default) 8%
+    ),
+    var(--fl-color-bg-subtle)
+  );
+  min-height: 0;
+  overflow: hidden;
+  padding: var(--fl-layout-space-1-125);
+}
+
+.agent-story-frame {
+  background: var(--fl-color-paper);
+  min-height: 43.75rem;
+  padding: var(--fl-layout-space-1-125);
+  width: 20rem;
+}
+
+.agent-screenshot-fixture {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fl-layout-space-3-5);
+  height: 100%;
+  min-height: 26.25rem;
+  padding: var(--fl-layout-space-4);
+}
+
+.agent-screenshot-messages {
+  display: grid;
+  gap: var(--fl-layout-space-3);
+  margin-top: auto;
+}
+
+/* Messages are rows separated by hairline rules. Text labels name the speaker. */
+.agent-screenshot-message {
+  background: var(--fl-color-paper);
+  border-block-start: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  color: var(--fl-color-ink);
+  font-size: var(--fl-typography-font-size-body-sm);
+  line-height: var(--fl-typography-line-height-default);
+  max-width: 92%;
+  padding: var(--fl-layout-space-2-5) 0;
+}
+
+.agent-screenshot-message-user {
+  border-block-start-color: var(--fl-color-ink);
+  border-block-start-width: var(--fl-stroke-width-strong);
+  justify-self: end;
+}
+
+.agent-screenshot-message-agent {
+  justify-self: start;
+}
+
+.agent-screenshot-label {
+  color: var(--fl-color-muted);
+  display: block;
+  font-size: var(--fl-typography-font-size-caption);
+  font-weight: var(--fl-typography-font-weight-semibold);
+}
+
+.agent-screenshot-composer {
+  align-items: center;
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  color: var(--fl-color-muted);
+  display: flex;
+  font-size: var(--fl-typography-font-size-body-xs);
+  gap: var(--fl-layout-space-2);
+  justify-content: space-between;
+  padding: var(--fl-layout-space-2) var(--fl-layout-space-2-5);
+}
+
+/* Square ink send button with paper text. The ink token flips in dark mode. */
+.agent-screenshot-composer button {
+  background: var(--fl-color-ink);
+  border: 0;
+  border-radius: 0;
+  color: var(--fl-color-paper);
+  font-size: var(--fl-typography-font-size-body-lg);
+  height: var(--fl-component-control-icon-sm);
+  width: var(--fl-component-control-icon-sm);
+}

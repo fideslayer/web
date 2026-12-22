@@ -11,7 +11,7 @@ export default defineConfig({
     // Pages in parallel files compete for focus, animation frames and CPU, which made focus and scroll tests flaky.
     fileParallelism: false,
     include: ["src/**/*.browser.{test,spec}.{ts,tsx}"],
-    setupFiles: ["src/i18n/register-all-translations.ts"],
+    setupFiles: ["src/i18n/registration/register-all-translations.ts"],
     coverage: {
       provider: "v8",
       reportsDirectory: "coverage/browser",

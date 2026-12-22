@@ -1,12 +1,12 @@
 import type { Flow, Run } from "../../../../../api";
-import type { SystemRunHistoryFilters } from "./historyFilterState";
+import type { SystemRunHistoryFilters } from "./filters/historyFilterState";
 import { AttentionRunHistoryNotice } from "./AttentionRunHistoryNotice";
-import { HistoryPager } from "./HistoryPager";
-import { paginateRunHistory } from "./runHistoryPagination";
+import { HistoryPager } from "./pagination/HistoryPager";
+import { paginateRunHistory } from "./pagination/runHistoryPagination";
 import { RunHistoryEmptyState } from "./RunHistoryEmptyState";
 import { RunHistoryEntries } from "./RunHistoryEntries";
-import { RunHistoryFilters } from "./RunHistoryFilters";
-import { RunHistoryResultControls } from "./RunHistoryResultControls";
+import { RunHistoryFilters } from "./filters/RunHistoryFilters";
+import { RunHistoryResultControls } from "./pagination/RunHistoryResultControls";
 
 type SystemRunHistoryContentProperties = {
   environmentKeys: string[];

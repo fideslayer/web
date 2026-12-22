@@ -19,7 +19,7 @@ function assertFile(path) {
 
 test("profile menu in the upper right owns settings navigation", () => {
   const layout = read("app/AppShell.tsx");
-  const navbarControls = read("app/NavbarControls.tsx");
+  const navbarControls = read("app/navbar-controls/NavbarControls.tsx");
   const shellStyles = read("app-shell.css");
   const shellLayoutStyles = read("app-shell/app-shell.part-1.css");
   const profileMenuStyles = read("app-shell/app-shell.part-2.css");
@@ -219,7 +219,7 @@ test("agent, onboarding, and run setup labels use translated copy", () => {
   );
   const onboarding = read("app/onboarding-page.tsx");
   const runSetup = read(
-    "components/RunSetupPage/IntegratedEnvironmentSetup.tsx",
+    "components/RunSetupPage/setup-steps/IntegratedEnvironmentSetup.tsx",
   );
   const agentTranslations = read("i18n/agent.translation.ts");
   const onboardingTranslations = read("i18n/onboarding.translation.ts");

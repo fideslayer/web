@@ -9,21 +9,21 @@ const source = (path) => readFileSync(join(root, "src", path), "utf8");
 test("a System page links to its scoped Reports page", () => {
   const paths = [
     source("app/paths.ts"),
-    source("app/workspace-system-paths.ts"),
+    source("app/system-navigation/workspace-system-paths.ts"),
   ].join("\n");
   const systemPage = source("app/systems/[systemId]/page.tsx");
   const systemReportReadinessCard = source(
-    "app/systems/[systemId]/SystemReportReadinessCard.tsx",
+    "app/systems/[systemId]/readiness-cards/SystemReportReadinessCard.tsx",
   );
   const systemReportsRoute = source(
     "next/system-routes/SystemReportsRoute.tsx",
   );
   const reportsPagePath = "app/systems/[systemId]/reports/page.tsx";
-  const routeWorkspacePath = "app/route-workspace.ts";
+  const routeWorkspacePath = "app/workspace-routing/route-workspace.ts";
   const newFlowPagePath =
     "app/workspaces/[workspaceId]/systems/[systemId]/flow/new/page.tsx";
   const flowFormPath = "components/FlowForm/FlowForm.tsx";
-  const flowNavigationPath = "app/flow-navigation.ts";
+  const flowNavigationPath = "app/navigation-paths/flow-navigation.ts";
 
   assert.match(
     paths,
@@ -83,7 +83,7 @@ test("a System page links to its scoped Reports page", () => {
     "a workspace-scoped System route must not use a stale selected Workspace",
   );
   const reportCatalogItem = source(
-    "app/systems/[systemId]/reports/SystemReportCatalogItem.tsx",
+    "app/systems/[systemId]/reports/catalog/SystemReportCatalogItem.tsx",
   );
   assert.match(
     reportCatalogItem,

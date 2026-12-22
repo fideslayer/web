@@ -2,9 +2,9 @@ import { useState } from "react";
 import {
   describeRedirectTarget,
   type AuthorizationRequest,
-} from "../../auth/mcp-authorization-request";
+} from "../../auth/mcp-authorization/mcp-authorization-request";
 import { useTranslation } from "../../i18n";
-import { MCP_AUTHORIZATION_COPY } from "./mcp-authorization-copy";
+import { MCP_AUTHORIZATION_COPY } from "./copy/mcp-authorization-copy";
 import { McpAuthorizationWorkspaces } from "./McpAuthorizationWorkspaces";
 import type { WorkspaceScope } from "./McpAuthorizationPage";
 

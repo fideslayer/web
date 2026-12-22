@@ -2,7 +2,7 @@ import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { RunSetupPage } from "../../../components/RunSetupPage";
 import { useFlowsQuery, useReportsQuery } from "../../queries/flowsAndRuns";
 import { useTranslation } from "../../../i18n";
-import { systemFlowReturnPath } from "../../flow-navigation";
+import { systemFlowReturnPath } from "../../navigation-paths/flow-navigation";
 
 import { runCreationHandoffPath } from "./run-creation-handoff";
 import { runSetupSelectionFromSearchParameters } from "./runSetupSelection";

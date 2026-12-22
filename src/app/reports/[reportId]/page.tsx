@@ -3,7 +3,7 @@ import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { WorkspaceReportForm } from "../../../components/WorkspaceReportForm/WorkspaceReportForm";
 import { useTranslation } from "../../../i18n";
 import { APP_PATHS } from "../../paths";
-import { systemReportReturnPath } from "../../system-report-navigation";
+import { systemReportReturnPath } from "../../navigation-paths/system-report-navigation";
 import {
   useCreateReportVersionMutation,
   useReportVersionsQuery,

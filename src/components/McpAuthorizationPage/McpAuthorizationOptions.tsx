@@ -1,7 +1,7 @@
 import { Check, TriangleAlert } from "lucide-react";
-import type { AccessPreset } from "../../auth/mcp-authorization-request";
+import type { AccessPreset } from "../../auth/mcp-authorization/mcp-authorization-request";
 import { useTranslation } from "../../i18n";
-import { MCP_AUTHORIZATION_COPY } from "./mcp-authorization-copy";
+import { MCP_AUTHORIZATION_COPY } from "./copy/mcp-authorization-copy";
 
 // The two access options. Each card is a toggle button with a visible check and a text risk note.
 export function McpAuthorizationOptions({
