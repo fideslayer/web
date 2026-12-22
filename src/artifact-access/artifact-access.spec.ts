@@ -63,7 +63,7 @@ describe("artifact access", () => {
 
     const types: string[] = [];
     vi.spyOn(URL, "createObjectURL").mockImplementation((blob) => {
-      types.push((blob as Blob).type);
+      if (blob instanceof Blob) types.push(blob.type);
       return "blob:x";
     });
     vi.stubGlobal(
@@ -83,7 +83,7 @@ describe("artifact access", () => {
     mockRegistry();
     const types: string[] = [];
     vi.spyOn(URL, "createObjectURL").mockImplementation((blob) => {
-      types.push((blob as Blob).type);
+      if (blob instanceof Blob) types.push(blob.type);
       return "blob:log";
     });
     vi.stubGlobal(
