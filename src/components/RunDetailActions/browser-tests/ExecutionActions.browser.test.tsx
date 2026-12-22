@@ -2,10 +2,10 @@ import { MantineProvider } from "@mantine/core";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, test, vi } from "vitest";
 import { page } from "vitest/browser";
-import type { Run } from "../../api";
-import { I18nProvider } from "../../i18n";
-import { runs } from "../../stories/sampleData";
-import { ExecutionActions } from "./ExecutionActions";
+import type { Run } from "../../../api";
+import { I18nProvider } from "../../../i18n";
+import { runs } from "../../../stories/sampleData";
+import { ExecutionActions } from "../ExecutionActions";
 
 let root: ReturnType<typeof createRoot> | undefined;
 let container: HTMLDivElement | undefined;
