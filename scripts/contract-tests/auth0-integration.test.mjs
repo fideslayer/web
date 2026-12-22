@@ -26,7 +26,7 @@ test("Auth0 config is driven by Vite env and includes audience", async () => {
 });
 
 test("API client sends scoped registry tokens, never the Auth0 token", async () => {
-  const api = await source("src/apiClient.ts");
+  const api = await source("src/api-client/apiClient.ts");
 
   assert.match(api, /setAccessTokenProvider/);
   assert.match(api, /getRegistryAccess\(\)/);
