@@ -9,7 +9,7 @@ import { WorkspaceSwitcher } from "../../components/WorkspaceSwitcher/WorkspaceS
 import type { RegistryWorkspaceImportPlan } from "../../workspaceImportPlan";
 import { APP_PATHS } from "../paths";
 import { runSetupPathForSystem } from "../runs/new/run-setup-system-path";
-import { systemReportCreationPathForSystem } from "../system-report-navigation";
+import { systemReportCreationPathForSystem } from "../navigation-paths/system-report-navigation";
 
 interface NavbarControlsProps {
   activeSystemId: string | null;

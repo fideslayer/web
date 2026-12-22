@@ -10,7 +10,7 @@ import {
 import { useParams, usePathname, useSearchParams } from "next/navigation";
 import { useWorkspaceContext } from "../../../../auth/workspace-context";
 import { useTranslation } from "../../../../i18n";
-import { newSystemFlowPath } from "../../../flow-navigation";
+import { newSystemFlowPath } from "../../../navigation-paths/flow-navigation";
 import { workspaceIdForRoute } from "../../../workspace-routing/route-workspace";
 import {
   useFlowsQuery,

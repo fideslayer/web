@@ -1,7 +1,7 @@
 import { useCallback } from "react";
 import { setAccessTokenProvider } from "../api";
 import { useAppDispatch } from "../app/hooks";
-import { queryClient } from "../app/queryClient";
+import { queryClient } from "../app/queries/queryClient";
 import { agentDisconnected } from "../features/agent/agent-slice";
 import { authRuntimeReset } from "../features/auth/auth-slice";
 import { setAuthServiceAccessTokenProvider } from "../generated/auth-service-client";

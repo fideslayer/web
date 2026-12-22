@@ -1,4 +1,4 @@
-import { APP_PATHS } from "./paths";
+import { APP_PATHS } from "../paths";
 
 const systemReportsPathPattern =
   /^\/(?:(?:workspace|workspaces)\/[^/?#]+\/|[^/?#]+\/)?systems\/([^/?#]+)\/reports(?:\?[^#]*)?$/;

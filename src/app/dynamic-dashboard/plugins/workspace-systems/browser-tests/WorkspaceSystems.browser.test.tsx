@@ -1,12 +1,12 @@
 import "@mantine/core/styles.css";
-import "../../../../../design-system/build/css/themes.css";
-import "../../../../styles.css";
+import "../../../../../../design-system/build/css/themes.css";
+import "../../../../../styles.css";
 import { MantineProvider } from "@mantine/core";
 import { createRoot } from "react-dom/client";
 import { act } from "react";
 import { page } from "vitest/browser";
 import { afterEach, describe, expect, test } from "vitest";
-import { GridFixture } from "./WorkspaceSystemsGrid.stories";
+import { GridFixture } from "../WorkspaceSystemsGrid.stories";
 
 let root: ReturnType<typeof createRoot> | undefined;
 let container: HTMLDivElement | undefined;

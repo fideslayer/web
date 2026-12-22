@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { APP_PATHS, type AppPath } from "./paths";
+import { APP_PATHS, type AppPath } from "../paths";
 
 describe("APP_PATHS", () => {
   it("encodes route parameters and query values", () => {

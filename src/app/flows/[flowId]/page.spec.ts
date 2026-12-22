@@ -52,7 +52,7 @@ describe("Flow editor navigation", () => {
   it("returns to a valid System Flow catalog location when one was supplied", async () => {
     const page = await readFile(new URL("./page.tsx", import.meta.url), "utf8");
     const navigation = await readFile(
-      new URL("../../flow-navigation.ts", import.meta.url),
+      new URL("../../navigation-paths/flow-navigation.ts", import.meta.url),
       "utf8",
     );
 
