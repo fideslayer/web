@@ -7,7 +7,7 @@ import {
   useCreateFlowMutation,
   useSystemReportsQuery,
 } from "../../app/queries/flowsAndRuns";
-import { flowInstructionErrorMessage } from "./flow-instructions-error";
+import { flowInstructionErrorMessage } from "./instructions-budget/flow-instructions-error";
 import { useTranslation } from "../../i18n";
 import type { SystemRecord } from "../../systems";
 import { FidesButton } from "../FidesButton/FidesButton";
@@ -17,9 +17,9 @@ import {
   FLOW_INSTRUCTIONS_MAX_ROWS,
   measureFlowInstructions,
   prepareFlowInstructionsLayout,
-} from "./flow-instructions-budget";
-import { useFlowReportSelection } from "./use-flow-report-selection";
-import { useSystemFlowReferenceNames } from "./useSystemFlowReferenceNames";
+} from "./instructions-budget/flow-instructions-budget";
+import { useFlowReportSelection } from "./hooks/use-flow-report-selection";
+import { useSystemFlowReferenceNames } from "./hooks/useSystemFlowReferenceNames";
 
 type FlowFormProperties = {
   onCreated: (flow: Flow) => Promise<void> | void;

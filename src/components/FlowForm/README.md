@@ -29,7 +29,7 @@ limit; extremely large inputs are rejected before browser startup.
 
 ## Proof
 
-`flow-instructions-budget.browser.test.ts` finds adjacent 20/21 wrapped-line
+`instructions-budget/flow-instructions-budget.browser.test.ts` finds adjacent 20/21 wrapped-line
 boundaries with actual layout for paragraphs, long unbroken words, emoji, Hebrew,
 Devanagari and references. The create/edit submission browser tests use a 360px
 viewport and the production components, compare textarea and preview font family,

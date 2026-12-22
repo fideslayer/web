@@ -1,4 +1,4 @@
-import { useFlowsQuery } from "../../app/queries/flowsAndRuns";
+import { useFlowsQuery } from "../../../app/queries/flowsAndRuns";
 
 export function useSystemFlowReferenceNames(systemId: string): string[] {
   const flowsQuery = useFlowsQuery();

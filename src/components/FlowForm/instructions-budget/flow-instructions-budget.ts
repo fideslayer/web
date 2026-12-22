@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import "./flow-instructions-fonts.css";
+import "../flow-instructions-fonts.css";
 
 /** Wait for the exact bundled reference fonts before measuring or accepting input. */
 export async function prepareFlowInstructionsLayout(): Promise<void> {

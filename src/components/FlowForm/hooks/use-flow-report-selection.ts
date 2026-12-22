@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { SystemReport } from "../../apiTypes";
+import type { SystemReport } from "../../../apiTypes";
 
 /** Keeps report selection scoped to the selected System during Flow creation. */
 export function useFlowReportSelection(

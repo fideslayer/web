@@ -13,7 +13,7 @@ import {
   flowInstructionsPreviewText,
   measureFlowInstructions,
   prepareFlowInstructionsLayout,
-} from "./flow-instructions-budget";
+} from "./instructions-budget/flow-instructions-budget";
 
 type FlowInstructionsFieldProps = {
   id?: string;
