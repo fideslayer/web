@@ -17,7 +17,7 @@ import { OidcSignInPrompt } from "./OidcSignInPrompt";
 type LoginWithRedirect = (options?: AuthLoginOptions) => Promise<void>;
 
 const UniversalEmailSignInView = lazy(
-  () => import("../UniversalEmailSignInView"),
+  () => import("./UniversalEmailSignInView"),
 );
 
 export function UniversalEmailSignIn({
