@@ -1,10 +1,10 @@
-import { ActionButton } from "../components/ActionButton/ActionButton";
-import { Masthead } from "../components/Masthead";
-import { Rule } from "../components/Rule";
-import { SectionHeader } from "../components/SectionHeader";
-import { StatusLine } from "../components/StatusLine/StatusLine";
-import { SwissAuthLayout } from "./swiss-layout/SwissAuthLayout";
-import { useTranslation } from "../i18n";
+import { ActionButton } from "../../components/ActionButton/ActionButton";
+import { Masthead } from "../../components/Masthead";
+import { Rule } from "../../components/Rule";
+import { SectionHeader } from "../../components/SectionHeader";
+import { StatusLine } from "../../components/StatusLine/StatusLine";
+import { SwissAuthLayout } from "../swiss-layout/SwissAuthLayout";
+import { useTranslation } from "../../i18n";
 
 export function AuthLoadingScreen() {
   const { t } = useTranslation();
