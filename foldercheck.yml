@@ -1,4 +1,10 @@
-# Ratchet: the largest folder count in the repo today. Lower it as folders shrink, down to 7.
 rules:
-  - pattern: "**/*"
+  # Repo root: tooling configs must live here, so keep today's count as a ratchet.
+  - pattern: "*"
     error: 24
+  # Every other folder: the target limit.
+  - pattern: "**/*"
+    error: 7
+exclude:
+  # Generated screenshot snapshots; their paths come from scripts/screenshot-tooling/screenshot-paths.mjs.
+  - "**/screenshots/**"
