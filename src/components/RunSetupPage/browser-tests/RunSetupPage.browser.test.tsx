@@ -5,10 +5,10 @@ import { MemoryRouter } from "react-router-dom";
 import { afterEach, expect, test, vi } from "vitest";
 import { page } from "vitest/browser";
 
-import { WorkspaceContextProvider } from "../../auth/workspace-context";
-import { I18nProvider } from "../../i18n";
+import { WorkspaceContextProvider } from "../../../auth/workspace-context";
+import { I18nProvider } from "../../../i18n";
 
-import { RunSetupPage } from "./RunSetupPage";
+import { RunSetupPage } from "../RunSetupPage";
 
 let container: HTMLDivElement | undefined;
 let queryClient: QueryClient | undefined;

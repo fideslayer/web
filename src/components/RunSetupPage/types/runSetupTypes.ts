@@ -1,6 +1,6 @@
 // screenshot-policy: nonvisual-query-rewire (Registry report type only)
-import type { Flow, Run, SystemReport } from "../../api";
-import type { RunSetupState } from "./runSetup";
+import type { Flow, Run, SystemReport } from "../../../api";
+import type { RunSetupState } from "../runSetup";
 
 export interface RunSetupPageProps {
   activeStepIndex?: number;

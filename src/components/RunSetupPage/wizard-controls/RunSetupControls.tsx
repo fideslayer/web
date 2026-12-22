@@ -1,5 +1,5 @@
-import { useTranslation } from "../../i18n";
-import type { SetupStep } from "./setup-steps/runSetupSteps";
+import { useTranslation } from "../../../i18n";
+import type { SetupStep } from "../setup-steps/runSetupSteps";
 
 export function SetupStepper({
   activeStep,
