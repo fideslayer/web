@@ -1,5 +1,5 @@
 // cspell:disable
-import { WRITE_APPROVAL_TRANSLATIONS } from "./write-approval/write-approval.translation";
+import { WRITE_APPROVAL_TRANSLATIONS } from "../write-approval/write-approval.translation";
 
 export const AGENT_TRANSLATIONS = {
   en: {
