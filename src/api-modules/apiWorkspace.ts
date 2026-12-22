@@ -1,4 +1,4 @@
-import { requestApi } from "../apiClient";
+import { requestApi } from "../api-client/apiClient";
 import type { RegistryWorkspaceImportPlan } from "../workspace-import/workspaceImportPlan";
 import type { SystemRecord } from "../system-records/systems";
 
