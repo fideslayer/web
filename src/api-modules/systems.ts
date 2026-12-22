@@ -7,7 +7,7 @@ import type {
   EnvironmentSettings,
   EnvironmentSettingsResponse,
 } from "../apiTypes";
-import type { SystemRecord } from "../systems";
+import type { SystemRecord } from "../system-records/systems";
 import type {
   SystemMember,
   SystemMemberRole,

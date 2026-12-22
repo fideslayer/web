@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useWorkspaceContext } from "../../../auth/workspace-context";
 import { selectSystem } from "../../../features/system-navigation/system-navigation-slice";
-import type { SystemRecord } from "../../../systems";
+import type { SystemRecord } from "../../../system-records/systems";
 import { useSystemsQuery } from "../../queries/workspaceData";
 import { useAppDispatch, useAppSelector } from "../../hooks";
 
