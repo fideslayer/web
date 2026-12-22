@@ -20,9 +20,6 @@
   max-width: 47.5rem;
   padding: var(--fl-layout-space-2-5) var(--fl-layout-space-3);
 }
-.agent-report-review-summary strong {
-  color: var(--fl-color-ink);
-}
 .agent-report-review-summary span,
 .agent-report-review-summary small {
   color: var(--fl-color-muted);
