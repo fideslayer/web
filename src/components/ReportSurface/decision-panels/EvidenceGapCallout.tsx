@@ -1,4 +1,4 @@
-import type { ReadinessEntry } from "../ReportSections";
+import type { ReadinessEntry } from "../sections/ReportSections";
 import { useTranslation } from "../../../i18n";
 
 export function EvidenceGapCallout({ items }: { items: ReadinessEntry[] }) {

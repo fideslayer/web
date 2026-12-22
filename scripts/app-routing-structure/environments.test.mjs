@@ -152,7 +152,9 @@ test("environment management page explains impact and keeps save actions clear",
 });
 test("environment prompts do not carry access policies", () => {
   const apiTypes = read("apiTypes.ts");
-  const preferences = read("components/RunSetupPage/environmentPreferences.ts");
+  const preferences = read(
+    "components/RunSetupPage/environment-preferences/environmentPreferences.ts",
+  );
   const runEnvironment = read("components/RunSetupPage/runEnvironment.ts");
   const receipt = read("components/RunSetupPage/receipt/RunReceiptDetails.tsx");
   const surface = `${apiTypes}
