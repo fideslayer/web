@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button } from "@mantine/core";
-import { workspaceUrlSegment } from "../../auth/workspace-url";
+import { workspaceUrlSegment } from "../../auth/workspace/workspace-url";
 import { useTranslation } from "../../i18n";
 import { CreateMenu } from "../../components/CreateMenu/CreateMenu";
 import { ProfileMenu } from "../../components/ProfileMenu/ProfileMenu";
