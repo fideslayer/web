@@ -3,7 +3,7 @@ import { afterEach, expect, test } from "vitest";
 import "../../design-system/build/css/themes.css";
 import "../theme.css";
 import { initializeThemeMode } from "../theme";
-import { LOCAL_STORAGE_KEYS } from "../localStorageKeys";
+import { LOCAL_STORAGE_KEYS } from "../local-storage/localStorageKeys";
 
 const originalTheme = document.documentElement.dataset.theme;
 const originalPreference = localStorage.getItem(LOCAL_STORAGE_KEYS.theme);
