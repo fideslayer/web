@@ -1,5 +1,5 @@
 import { afterEach, expect, test, vi } from "vitest";
-import { fetchWriteGrants } from "./write-approval/write-approval";
+import { fetchWriteGrants } from "../write-approval/write-approval";
 
 afterEach(() => vi.unstubAllGlobals());
 

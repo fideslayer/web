@@ -1,6 +1,6 @@
 // cspell:disable
 
-import { WRITE_APPROVAL_TRANSLATIONS_LOCALES } from "./write-approval/write-approval.translation.locales";
+import { WRITE_APPROVAL_TRANSLATIONS_LOCALES } from "../write-approval/write-approval.translation.locales";
 
 export const AGENT_TRANSLATIONS_LOCALES = {
   hi: {
