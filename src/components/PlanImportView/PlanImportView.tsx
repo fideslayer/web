@@ -3,12 +3,12 @@ import { AlertTriangle, ShieldCheck } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "../../i18n";
 import type { WorkspaceImportPlan } from "../../workspaceImportPlan";
-import { PlanImportApplied } from "./PlanImportApplied";
+import { PlanImportApplied } from "./sections/PlanImportApplied";
 import { importedSystems } from "./importResult";
 import { PlanImportSection } from "./PlanImportSection";
-import { PlanImportSummary } from "./PlanImportSummary";
+import { PlanImportSummary } from "./sections/PlanImportSummary";
 import { PlanImportWarnings } from "./PlanImportWarnings";
-import "./plan-import-view.css";
+import "./styles/plan-import-view.css";
 
 interface PlanImportViewProperties {
   opened: boolean;
