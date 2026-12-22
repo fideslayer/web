@@ -7,7 +7,7 @@ import { selectAgentRuntimeAvailable } from "../features/agent/agent-selectors";
 import { useAppSelector } from "./hooks";
 import { useTranslation } from "../i18n";
 import { APP_PATHS } from "./paths";
-import "./onboarding.css";
+import "./onboarding/onboarding.css";
 
 export function OnboardingPage() {
   const { selectedWorkspaceId, workspaces } = useWorkspaceContext();
