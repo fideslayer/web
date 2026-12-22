@@ -2,8 +2,8 @@ import { MantineProvider } from "@mantine/core";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, test, vi } from "vitest";
 import { page } from "vitest/browser";
-import { I18nProvider } from "../../../../i18n";
-import { SystemRunsResourceState } from "./SystemRunsResourceState";
+import { I18nProvider } from "../../../../../i18n";
+import { SystemRunsResourceState } from "../SystemRunsResourceState";
 
 let container: HTMLDivElement | undefined;
 let root: ReturnType<typeof createRoot> | undefined;
