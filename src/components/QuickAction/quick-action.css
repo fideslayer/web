@@ -2,7 +2,7 @@
   align-items: flex-start;
   background: var(--fl-color-paper);
   border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
-  border-radius: var(--fl-layout-radius-none);
+  border-radius: 0;
   box-sizing: border-box;
   color: var(--fl-color-ink);
   cursor: pointer;

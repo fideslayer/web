@@ -61,26 +61,28 @@ Web moves from the original dark, rounded, colourful look to the Swiss design: i
 - Onboarding choices, workspace systems selector and workspace report form (PR #1475): `onboarding.part-1.part-b.css`, `onboarding.part-2.css`, `workspace-systems.css` and `workspace-report-form.css`. Choice cards are paper with a 1px `rule` border and no radius or shadow. The primary action is a square ink button with paper text, as in the home callout. Hover moves the border to ink, not to the accent. The guided and manual card gradients are gone. The selected workspace system keeps a hairline ink ring (`outline`) instead of an inset accent shadow. `OnboardingPage` gets light, dark and Hebrew stories in `src/components/OnboardingPage`, because the screenshot tooling only accepts stories under `src/components` and the dashboard plugins. `WorkspaceReportForm` gets light and Hebrew stories. Shrunk to these four files to stay within 10 changed files.
 
 - Last live slice (PR #1480): the report answer chips and checklist rows in `report-result.part-2.part-b.a.css` and `report-result.part-2.part-b.b.css`, the agent product result cards in `agent-product-action-results.css`, the Mermaid wrapper in `MermaidFlowchart.css` and the error boundary screen in `app-error-boundary.css`. Surfaces are paper with a 1px `rule` border and no radius. Status is text colour only. `ErrorBoundaryScreen` and `ReportAnswersAndEvidence` are new stories; `AgentProductActionResults` and `MermaidFlowchart` gain Light and Hebrew stories. The scan rule finds no file (see Status).
+- Live radius sweep (PR #TBD, fixes #1479): the six stylesheets named in #1479 and `quick-action.css` (imported only by the `QuickAction` stories). Every non-zero `border-radius` and `--fl-layout-radius-*` use in these files becomes `0`. Tinted fills and the modal shadow go, borders move to `rule`, and legacy tokens go in the rules touched. Surfaces are paper with a 1px `rule` border. The confidence signal badges lose their pill fill: status is text colour only (`go` for good, `ink` for neutral). `.environment-create-modal` has no caller in `src` that renders it, so its rule changes without a screenshot. The disclosure summary keeps its uppercase until #1270. The Settings and report stories are regenerated; light, dark and Hebrew where a story exists. Bounding boxes are identical on `origin/develop` and on this branch for all 70 stories in the affected folders. The 390 px clips are the same before and after.
 
 ## Status
 
-Status: complete on 2026-12-22. No live or dead stylesheet under `src/` has `border-radius` or `--fl-layout-radius-*` without a Swiss role token. The scan rule is: a `.css` file under `src/` that contains `border-radius` or `--fl-layout-radius-*` and no role token (`--fl-color-ink`, `--fl-color-paper`, `--fl-color-muted`, `--fl-color-rule`, `--fl-color-go`, `--fl-color-nogo`, `--fl-color-amber`, `--fl-color-running`). The command below prints nothing when the migration is complete:
+Status: CSS complete on 2026-12-23. The first command below prints nothing: no live or dead stylesheet under `src/` has a non-zero `border-radius` or a `--fl-layout-radius-*` use. The second command lists the Mantine `radius` props and the theme default radius that remain (see Known gaps). The migration is complete only when both commands print nothing. Run both from the repo root:
 
 ```sh
-for f in $(find src -name '*.css'); do
-  r=$(grep -c -E 'border-radius|--fl-layout-radius-' "$f")
-  t=$(grep -c -E 'fl-color-(ink|paper|rule|muted|go|nogo|amber|running)' "$f")
-  [ "$r" -gt 0 ] && [ "$t" -eq 0 ] && echo "$f"
-done
+grep -rnE 'border(-(top|bottom|start|end|inline|block)(-(left|right|start|end))?)?-radius|--fl-layout-radius-' src --include='*.css' \
+  | grep -vE 'border(-(top|bottom|start|end|inline|block)(-(left|right|start|end))?)?-radius:[[:space:]]*0[[:space:]]*(!important[[:space:]]*)?(;|/\*|$)'
 ```
 
-The rule passes a file that has any role token, even if it still sets a rounded corner. That gap is tracked below.
+```sh
+grep -rnE '[Rr]adius[[:space:]]*[=:]' src --include='*.tsx' --include='*.ts' --exclude='*.stories.tsx' | grep -vE '[Rr]adius(=\{0\}|[[:space:]]*:[[:space:]]*0[[:space:]]*[,}]?)'
+```
+
+The first command passes a stylesheet only when every radius is zero. A stylesheet with a role token and a rounded corner fails it (the gap in #1479).
 
 ## Known gaps outside the migration
 
-- Partly migrated stylesheets: live files that have a role token and still set a non-zero `border-radius`. Issue #1479 lists them. Check with `grep -rn 'border-radius:' src --include='*.css' | grep -v 'border-radius: 0;'`.
+- Mantine radius: the `radius` props in non-story `.tsx` files (`ChangeCoverageBoard`, `RunHistoryEntries`, `CreateMenu`, `AgentSuggestedPrompts`, the new system pages and `FidesButton`'s default `md`) and the theme `defaultRadius: "md"` in `src/ui/FidesThemeProvider.tsx` keep rounded corners. The second command above lists them. Issue #1482 tracks them.
 - Dead stylesheets without a radius, not yet deleted: `src/app/responsive.css`, `src/app/shell-styles/actions.css`, `src/app/shell-styles/layout.css`, `src/components/ConfidenceSpeedometer/responsive.css`, `src/components/ReleaseReview/responsive.css`, `src/components/ReportSurface/responsive.css` and `src/components/SettingsPage/responsive.css`.
-- 390 px clips that develop already has, not fixed here: #1273 (release check card), #1430 (ConfidenceSpeedometer Aside Phone and RunSetupPage HelpNearRightEdge stories) and #1476 (dashboard grid root and HomeCallout phone button).
+- 390 px clips that develop already has, not fixed here: #1273 (release check card), #1430 (ConfidenceSpeedometer Aside Phone and RunSetupPage HelpNearRightEdge stories) and #1476 (dashboard grid root and HomeCallout phone button). Also on develop, measured before the radius sweep and unchanged by it: the `EvidenceGapCallout` Phone, `SettingsPage` EnvironmentCreateModal and MobileEnvironmentSettings stories (406 px right edge), tracked in #1482.
 - Route screenshot suite: #1284 (waits for `.user-facing-agent` while the agent is disabled).
 - Component screenshot script: #1259 (EvidenceDialog story path is outside the allowed roots).
 
