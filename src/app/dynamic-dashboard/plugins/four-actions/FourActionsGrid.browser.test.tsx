@@ -1,7 +1,7 @@
 import { expect, test, vi } from "vitest";
 import { I18nProvider } from "../../../../i18n";
 import { DynamicDashboardGrid } from "../../DynamicDashboardGrid";
-import type { FourActionsDashboardBlock } from "../../dashboard-state";
+import type { FourActionsDashboardBlock } from "../../state/dashboard-state";
 import { labels, renderFourActions } from "./four-actions.browser-test-fixture";
 
 test("mounts titleless and edge to edge in the dashboard grid", async () => {
