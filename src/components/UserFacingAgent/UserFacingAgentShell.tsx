@@ -5,7 +5,7 @@ import { NewThreadButton } from "./NewThreadButton";
 import { Sparkles } from "lucide-react";
 import type { ReactNode } from "react";
 import { AgentSuggestedPrompts } from "./AgentSuggestedPrompts";
-import "./agent-surface.css";
+import "./styles/agent-surface.css";
 
 export function UserFacingAgentShell({
   children,
