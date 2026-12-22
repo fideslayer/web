@@ -1,4 +1,4 @@
-import { TRANSLATIONS, type Dictionary, type Locale } from "./translation";
+import { TRANSLATIONS, type Dictionary, type Locale } from "../translation";
 
 // English loads with the entry bundle. Other dictionaries join it when their chunk loads.
 export const LOADED_TRANSLATIONS: Partial<Record<Locale, Dictionary>> = {

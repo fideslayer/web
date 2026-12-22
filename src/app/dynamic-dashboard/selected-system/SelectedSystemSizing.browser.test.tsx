@@ -1,5 +1,5 @@
 import "@mantine/core/styles.css";
-import "../../styles.css";
+import "../../../styles.css";
 import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { setup } from "./SelectedSystemContext.browser-test-fixture";
