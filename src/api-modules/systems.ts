@@ -8,7 +8,10 @@ import type {
   EnvironmentSettingsResponse,
 } from "../apiTypes";
 import type { SystemRecord } from "../systems";
-import type { SystemMember, SystemMemberRole } from "../systemAccessTypes";
+import type {
+  SystemMember,
+  SystemMemberRole,
+} from "../system-access/systemAccessTypes";
 
 export type TokenAttributeProfile = {
   requested_capabilities: string[];
