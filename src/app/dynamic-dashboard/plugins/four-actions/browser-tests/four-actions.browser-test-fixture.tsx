@@ -7,7 +7,7 @@ import { CopilotKit } from "@copilotkit/react-core/v2";
 import { act, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, vi } from "vitest";
-import { FourActions } from "./FourActions";
+import { FourActions } from "../FourActions";
 
 export const labels = ["Plan", "Build", "Review", "Ship"] as const;
 const standalone = (
