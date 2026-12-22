@@ -10,7 +10,7 @@ function read(path) {
 
 test("System Configuration lets a user rename a persisted System safely", () => {
   const page = read(
-    "src/app/systems/[systemId]/settings/SystemIdentitySettingsCard.tsx",
+    "src/app/systems/[systemId]/settings/cards/SystemIdentitySettingsCard.tsx",
   );
 
   assert.match(page, /useRenameSystemMutation\(\)/);

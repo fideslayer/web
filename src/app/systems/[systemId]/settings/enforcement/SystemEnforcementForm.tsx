@@ -1,5 +1,5 @@
 import { Alert, Stack, Switch } from "@mantine/core";
-import { useTranslation } from "../../../../i18n";
+import { useTranslation } from "../../../../../i18n";
 
 type SystemEnforcementFormProps = {
   enforced: boolean;

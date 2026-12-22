@@ -1,6 +1,6 @@
 import { Alert, Button, Group, Loader, Stack, Text } from "@mantine/core";
 
-import { useTranslation } from "../../../../i18n";
+import { useTranslation } from "../../../../../i18n";
 import type { SystemSettingsResourceState as ResourceState } from "./system-settings-resource-state";
 
 type SystemSettingsResourceStateProperties = {

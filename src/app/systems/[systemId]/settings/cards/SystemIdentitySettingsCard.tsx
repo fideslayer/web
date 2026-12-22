@@ -1,8 +1,8 @@
 import { Alert, Button, Group, Stack, TextInput } from "@mantine/core";
 import { useEffect, useState } from "react";
-import { useTranslation } from "../../../../i18n";
-import { useRenameSystemMutation } from "../../../queries/workspaceData";
-import type { SystemRecord } from "../../../../systems";
+import { useTranslation } from "../../../../../i18n";
+import { useRenameSystemMutation } from "../../../../queries/workspaceData";
+import type { SystemRecord } from "../../../../../systems";
 
 type SystemIdentitySettingsCardProps = {
   isLoading: boolean;
