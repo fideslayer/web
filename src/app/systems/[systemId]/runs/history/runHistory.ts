@@ -1,5 +1,5 @@
 import type { Flow, Run } from "../../../../../api";
-import type { SystemRunHistoryFilters } from "./historyFilterState";
+import type { SystemRunHistoryFilters } from "./filters/historyFilterState";
 
 export function systemRunHistoryData(runs: Run[], flows: Flow[]) {
   const flowIds = new Set(flows.map((flow) => flow.id));
