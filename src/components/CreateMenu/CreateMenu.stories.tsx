@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MemoryRouter } from "react-router-dom";
 import { CreateMenu } from "./CreateMenu";
-import type { WorkspaceTransferFile } from "../../workspaceTransfer";
+import type { WorkspaceTransferFile } from "../../workspace-transfer-files/workspaceTransfer";
 import type { RegistryWorkspaceImportPlan } from "../../workspaceImportPlan";
 
 const meta = {
