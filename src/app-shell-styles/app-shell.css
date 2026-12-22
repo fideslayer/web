@@ -37,8 +37,8 @@ main {
   height: var(--fl-component-control-icon-xl);
   -webkit-mask: url("../../assets/logos/fideslayer-mark-small-currentcolor.svg")
     center / contain no-repeat;
-  mask: url("../../assets/logos/fideslayer-mark-small-currentcolor.svg") center /
-    contain no-repeat;
+  mask: url("../../assets/logos/fideslayer-mark-small-currentcolor.svg")
+    center / contain no-repeat;
   width: var(--fl-component-control-icon-xl);
 }
 
