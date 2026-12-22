@@ -52,7 +52,7 @@ test("app shell uses in-app passwordless email login", async () => {
   const app = await source("src/auth/AuthenticatedRoot.tsx");
   const authenticatedApp = await source("src/auth/AuthenticatedRoute.tsx");
   const authRedirect = await source("src/auth/auth-redirect.ts");
-  const authScreen = await source("src/auth/AuthScreen.tsx");
+  const authScreen = await source("src/auth/screens/AuthScreen.tsx");
   // The lazy sign-in view opens the in-app code entry; email-code.ts makes the Auth0 calls.
   const universalSignIn = await source("src/auth/UniversalEmailSignInView.tsx");
   const emailCode = await source("src/auth/email-code.ts");
