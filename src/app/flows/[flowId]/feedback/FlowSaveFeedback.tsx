@@ -1,5 +1,5 @@
 import { Alert, Text } from "@mantine/core";
-import { useTranslation } from "../../../i18n";
+import { useTranslation } from "../../../../i18n";
 
 type FlowSaveFeedbackProps = {
   error: string | null;

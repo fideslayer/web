@@ -57,7 +57,7 @@ describe("Flow editor navigation", () => {
     );
 
     const returnPath = await readFile(
-      new URL("./use-flow-editor-return-path.ts", import.meta.url),
+      new URL("./hooks/use-flow-editor-return-path.ts", import.meta.url),
       "utf8",
     );
 
@@ -68,7 +68,7 @@ describe("Flow editor navigation", () => {
 
   it("announces version creation without moving focus", async () => {
     const feedback = await readFile(
-      new URL("./FlowSaveFeedback.tsx", import.meta.url),
+      new URL("./feedback/FlowSaveFeedback.tsx", import.meta.url),
       "utf8",
     );
 
