@@ -80,10 +80,6 @@ main {
   padding: var(--fl-layout-space-0-4375) var(--fl-layout-space-2-5);
 }
 
-.top-navbar .create-trigger {
-  padding: var(--fl-layout-space-1-5) var(--fl-layout-space-2-5);
-}
-
 .top-navbar .profile-trigger {
   padding: var(--fl-layout-space-0-3125) var(--fl-layout-space-2);
 }
