@@ -1,4 +1,4 @@
-import type { ImmutableVersionRecord } from "../../../../apiTypes";
+import type { ImmutableVersionRecord } from "../../../../../apiTypes";
 
 export function latestReportVersion(
   versions: ImmutableVersionRecord[],

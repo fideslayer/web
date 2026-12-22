@@ -3,8 +3,8 @@ import { createRoot } from "react-dom/client";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, expect, test } from "vitest";
 import { page } from "vitest/browser";
-import { I18nProvider } from "../../../../i18n";
-import { SystemReportCreationAction } from "./SystemReportCreationAction";
+import { I18nProvider } from "../../../../../i18n";
+import { SystemReportCreationAction } from "../SystemReportCreationAction";
 
 let container: HTMLDivElement | undefined;
 let root: ReturnType<typeof createRoot> | undefined;
