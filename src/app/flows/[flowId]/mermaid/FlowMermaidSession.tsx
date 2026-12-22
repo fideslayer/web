@@ -1,8 +1,8 @@
 import { useAgent, useCopilotKit } from "@copilotkit/react-core/v2";
 import { Alert, Button, Stack, Text } from "@mantine/core";
 import { useEffect, useRef, useState } from "react";
-import { WriteApprovalInterrupt } from "../../../agent/WriteApprovalInterrupt";
-import { useTranslation } from "../../../i18n";
+import { WriteApprovalInterrupt } from "../../../../agent/WriteApprovalInterrupt";
+import { useTranslation } from "../../../../i18n";
 import { flowMermaidRequest } from "./flow-mermaid-request";
 
 /** The existing product runtime and approval UI own generation and authorized writes. */

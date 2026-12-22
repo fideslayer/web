@@ -1,9 +1,9 @@
 import { useAgent } from "@copilotkit/react-core/v2";
 import { Button, Modal } from "@mantine/core";
 import { useState } from "react";
-import { useTranslation } from "../../../i18n";
+import { useTranslation } from "../../../../i18n";
 import { FlowMermaidSession } from "./FlowMermaidSession";
-import { useAgentFlowRefresh } from "./use-agent-flow-refresh";
+import { useAgentFlowRefresh } from "../use-agent-flow-refresh";
 
 export function ConnectedFlowMermaidAction({
   flowId,

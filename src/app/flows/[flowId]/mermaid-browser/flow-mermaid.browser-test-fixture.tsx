@@ -9,11 +9,11 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createRoot } from "react-dom/client";
 import { afterEach, vi } from "vitest";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
-import { api } from "../../../api";
-import type { Flow } from "../../../apiTypes";
-import { I18nProvider } from "../../../i18n";
-import { FlowPage } from "./page";
-import { UserFacingAgent } from "../../../components/UserFacingAgent/UserFacingAgent";
+import { api } from "../../../../api";
+import type { Flow } from "../../../../apiTypes";
+import { I18nProvider } from "../../../../i18n";
+import { FlowPage } from "../page";
+import { UserFacingAgent } from "../../../../components/UserFacingAgent/UserFacingAgent";
 class RestorableAgent extends HttpAgent {
   connect(input: RunAgentInput) {
     return this.run(input);
