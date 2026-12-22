@@ -7,7 +7,7 @@ const providerUrl = new URL(
   import.meta.url,
 );
 const clientUrl = new URL(
-  "../../src/agent/agentRuntimeClient.ts",
+  "../../src/agent/runtime-client/agentRuntimeClient.ts",
   import.meta.url,
 );
 const copilotRuntimeUrl = new URL(
