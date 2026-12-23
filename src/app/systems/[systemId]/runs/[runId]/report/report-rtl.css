@@ -4,6 +4,7 @@
   letter-spacing: 0;
 }
 
+.run-metadata-title:dir(rtl),
 .run-metadata-subtitle:dir(rtl),
 .run-metadata-column-title:dir(rtl),
 .run-metadata-label:dir(rtl),
