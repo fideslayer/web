@@ -57,7 +57,6 @@
   color: var(--fl-color-text-muted);
   font-size: var(--fl-typography-font-size-body-xs);
   font-weight: var(--fl-typography-font-weight-heavy);
-  text-transform: uppercase;
 }
 
 .system-access-summary {
