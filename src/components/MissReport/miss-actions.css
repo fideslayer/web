@@ -45,3 +45,7 @@
   outline: var(--fl-stroke-width-focus) solid var(--fl-color-focus-ring);
   outline-offset: 0.25rem;
 }
+.miss-kicker:dir(rtl),
+.miss-table th:dir(rtl) {
+  letter-spacing: 0;
+}
