@@ -50,7 +50,6 @@ export function ChangeCoverageBoard({
         aria-labelledby="change-coverage-empty-title"
         className="change-coverage-empty"
         p="lg"
-        radius="md"
         withBorder
       >
         <Stack gap="xs">

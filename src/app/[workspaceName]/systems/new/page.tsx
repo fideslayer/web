@@ -73,7 +73,7 @@ export function NewSystemPage() {
         </Text>
       </Stack>
 
-      <Paper className="new-system-page__card" p="xl" radius="lg" withBorder>
+      <Paper className="new-system-page__card" p="xl" withBorder>
         <form onSubmit={(event) => void submit(event)}>
           <Stack gap="lg">
             {error ? (
