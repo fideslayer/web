@@ -2,10 +2,35 @@ import assert from "node:assert/strict";
 import { read } from "./read.mjs";
 import { test } from "node:test";
 
-const routeDir = (name) =>
-  ["SystemReportsRoute", "SystemRunsRoute"].includes(name)
-    ? "system-routes/"
-    : "";
+// Route files live in folders under src/next; map each to its folder.
+const routeDirs = {
+  AuthCallbackRoute: "account-routes/",
+  SettingsRoute: "account-routes/",
+  TokenAccessRoute: "account-routes/",
+  UserSettingsRoute: "account-routes/",
+  HomeRoute: "entry-routes/",
+  OnboardingRoute: "entry-routes/",
+  FlowRoute: "flow-routes/",
+  SystemFlowRoute: "flow-routes/",
+  SystemFlowsRoute: "flow-routes/",
+  ReleaseReviewRoute: "report-routes/",
+  ReportDetailRoute: "report-routes/",
+  ReportsRoute: "report-routes/",
+  RunDetailRoute: "run-routes/",
+  SystemRunDetailRoute: "run-routes/",
+  SystemRunHistoryRoute: "run-routes/",
+  NewReportRoute: "workspace-routes/",
+  NewSystemFlowRoute: "workspace-routes/",
+  NewSystemRoute: "workspace-routes/",
+  NewWorkspaceRoute: "workspace-routes/",
+  SystemCreationDoneRoute: "system-routes/",
+  SystemEnvironmentsRoute: "system-routes/",
+  SystemReportsRoute: "system-routes/",
+  SystemRoute: "system-routes/",
+  SystemRunsRoute: "system-routes/",
+  SystemSettingsRoute: "system-routes/",
+};
+const routeDir = (name) => routeDirs[name] ?? "";
 
 test("App Router owns one persistent protected shell and every page transition", () => {
   const layout = read("app/layout.next.tsx");

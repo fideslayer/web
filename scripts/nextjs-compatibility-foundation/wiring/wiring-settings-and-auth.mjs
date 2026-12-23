@@ -139,7 +139,13 @@ export function checkWiringSettingsAndAuth() {
 
   const mcpAuthorizationRoute = read("src/next/McpAuthorizationRoute.tsx");
 
-  assert.match(mcpAuthorizationRoute, /<McpAuthorizationPage\s*\/>/);
+  // The page is lazy-loaded so its copy stays out of the shared bundle.
+  assert.match(mcpAuthorizationRoute, /lazy\(/);
+  assert.match(
+    mcpAuthorizationRoute,
+    /import\("..\/components\/McpAuthorizationPage\/McpAuthorizationPage"\)/,
+  );
+  assert.match(mcpAuthorizationRoute, /<LazyMcpAuthorizationPage\b/);
 
   const clientProviders = read("src/next/ClientProviders.tsx");
   assert.match(clientProviders, /initializeBrowserTelemetry/);

@@ -16,6 +16,9 @@ if [ "${PINNED_BROWSER:-}" = 1 ]; then
   export HOME=/tmp/home COREPACK_HOME=/tmp/corepack COREPACK_ENABLE_DOWNLOAD_PROMPT=0
   export NEXT_TELEMETRY_DISABLED=1
   mkdir -p "$HOME" "$COREPACK_HOME" /tmp/bin
+  # The Playwright image ships Node without corepack, and /usr/local is not writable here, so install it under /tmp.
+  npm install --prefix /tmp/corepack-tool --no-audit --no-fund corepack@latest
+  PATH="/tmp/corepack-tool/node_modules/.bin:$PATH"
   corepack enable --install-directory /tmp/bin
   PATH="/tmp/bin:$PATH"
   export PATH
