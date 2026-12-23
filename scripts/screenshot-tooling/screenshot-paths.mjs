@@ -7,7 +7,7 @@ export function storyScreenshotPath(webRoot, story) {
     throw new Error(`Story ${story.id} is missing importPath`);
   }
   const sourcePath = resolve(webRoot, story.importPath);
-  const allowedRoots = ["src/components", dashboardPluginsRoot];
+  const allowedRoots = ["src/components", "src/app"];
   if (
     !allowedRoots.some((root) =>
       sourcePath.startsWith(`${resolve(webRoot, root)}/`),
