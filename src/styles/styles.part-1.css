@@ -13,6 +13,9 @@ h2 {
   color: var(--fl-color-muted);
   margin: var(--fl-layout-space-5) 0 var(--fl-layout-space-2);
 }
+h2:dir(rtl) {
+  letter-spacing: 0;
+}
 .brand-link {
   color: inherit;
   display: block;
