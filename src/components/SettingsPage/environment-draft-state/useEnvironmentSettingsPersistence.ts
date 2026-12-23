@@ -3,6 +3,7 @@ import type { EnvironmentPromptDraft } from "../../RunSetupPage/runEnvironment";
 import { defaultEnvironmentPrompts } from "../../RunSetupPage/environment-preferences/environmentPreferences";
 import { useWriteEnvironmentPromptsMutation } from "../../../app/queries/systems";
 import { validateEnvironmentPromptDrafts } from "./environmentSettingsHelpers";
+import { reportEnvironmentSaveNotices } from "./environmentNoticeTelemetry";
 import type { EnvironmentSettingsState } from "./environmentSettingsDraftActions";
 
 export function useEnvironmentSettingsPersistence(
@@ -26,6 +27,7 @@ export function useEnvironmentSettingsPersistence(
       });
       // A non-owner save keeps the System lists and reports the shared list as not saved.
       setError(notices.length ? notices.join(" ") : null);
+      reportEnvironmentSaveNotices(notices.length);
       setSaved(true);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : String(cause));
