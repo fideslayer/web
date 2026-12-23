@@ -30,7 +30,7 @@
   outline: none;
 }
 .ue-input[aria-invalid="true"] {
-  border-color: var(--fl-color-status-danger-border-strong);
+  border-color: var(--fl-color-nogo);
 }
 .ue-hint {
   color: var(--fl-color-muted);
