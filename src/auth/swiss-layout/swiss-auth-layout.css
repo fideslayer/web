@@ -67,6 +67,10 @@
   line-height: 1.3;
   text-transform: uppercase;
 }
+/* Hebrew has no capitals: spacing between its letters breaks joining. */
+.swiss-auth-label:dir(rtl) {
+  letter-spacing: 0;
+}
 @media (max-width: 47.9375rem) {
   /* A 64 px side gutter leaves the 40 px title no room at 375 px. */
   .swiss-auth-layout {
