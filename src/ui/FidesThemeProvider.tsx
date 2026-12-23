@@ -42,7 +42,7 @@ const fidesTheme = createTheme({
 // Mantine default light dimmed color (#868e96) is 3.12:1 on the page background; the muted token passes AA.
 const cssVariablesResolver: CSSVariablesResolver = () => ({
   variables: {},
-  light: { "--mantine-color-dimmed": "var(--fl-color-text-muted)" },
+  light: { "--mantine-color-dimmed": "var(--fl-color-muted)" },
   dark: {},
 });
 
