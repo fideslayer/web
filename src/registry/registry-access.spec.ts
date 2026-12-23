@@ -91,34 +91,6 @@ describe("registry access", () => {
     await next;
   });
 
-  it("waits for the workspace instead of failing an early request", async () => {
-    const fetchMock = vi.fn(async () =>
-      tokenResponse("ws-a", "https://a.registry.example"),
-    );
-    vi.stubGlobal("fetch", fetchMock);
-    const access = await import("./registry-access");
-    access.setRegistryUserTokenProvider(async () => "user-token");
-
-    const early = access.getRegistryAccess();
-    access.setActiveRegistryWorkspace("ws-a");
-
-    expect(await early).toMatchObject({ token: "token-ws-a" });
-  });
-
-  it("fails a waiting call and later calls when no workspace can arrive", async () => {
-    const access = await import("./registry-access");
-    access.setRegistryUserTokenProvider(async () => "user-token");
-
-    const waiting = expect(access.getRegistryAccess()).rejects.toThrow(
-      "Select a workspace",
-    );
-    access.setRegistryWorkspaceUnavailable(true);
-    await waiting;
-    await expect(access.getRegistryAccess()).rejects.toThrow(
-      "Select a workspace",
-    );
-  });
-
   it("refuses a token issued for another workspace", async () => {
     vi.stubGlobal(
       "fetch",
