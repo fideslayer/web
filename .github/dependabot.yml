@@ -10,11 +10,19 @@ updates:
       - dependency-name: "@copilotkit/*"
       - dependency-name: "@ag-ui/*"
       - dependency-name: "react-resizable-panels"
+    # OpenTelemetry packages must move together: @opentelemetry/api 1.10 is
+    # outside the peer range of the SDK 2.x packages. Grouping them keeps a
+    # lone bump from failing the peer range (see issue 1222).
     groups:
       npm-minor-and-patch:
+        exclude-patterns:
+          - "@opentelemetry/*"
         update-types:
           - minor
           - patch
+      npm-opentelemetry:
+        patterns:
+          - "@opentelemetry/*"
   - package-ecosystem: docker
     directory: "/"
     schedule:
