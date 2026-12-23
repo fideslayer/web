@@ -1,0 +1,6 @@
+.flow-proposal-kicker:dir(rtl),
+.flow-proposal p.flow-proposal-state:dir(rtl),
+.flow-proposal-primary:dir(rtl),
+.flow-proposal-secondary:dir(rtl) {
+  letter-spacing: 0;
+}
