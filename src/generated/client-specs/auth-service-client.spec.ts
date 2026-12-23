@@ -82,7 +82,10 @@ describe("Auth Service workspace client", () => {
       "utf8",
     );
     const authenticatedAppSource = await readFile(
-      new URL("../../auth/AuthenticatedRoute.tsx", import.meta.url),
+      new URL(
+        "../../auth/route-guards/AuthenticatedRoute.tsx",
+        import.meta.url,
+      ),
       "utf8",
     );
 

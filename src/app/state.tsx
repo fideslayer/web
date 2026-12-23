@@ -12,7 +12,7 @@ import {
   selectSystem,
   systemSelectionCleared,
 } from "../features/system-navigation/system-navigation-slice";
-import { useThemeMode } from "../theme";
+import { useThemeMode } from "../theme-mode/theme";
 import { useAppDispatch } from "./hooks";
 import { useCreateSystemMutation } from "./queries/workspaceData";
 import type { AppState } from "./state-types/stateTypes";

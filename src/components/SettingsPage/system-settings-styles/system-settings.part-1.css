@@ -1,7 +1,7 @@
 .system-card {
-  background: rgba(15, 23, 42, 0.18);
-  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
-  border-radius: 1.125rem;
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
   display: grid;
   gap: var(--fl-layout-space-3);
   padding: var(--fl-layout-space-3);
@@ -36,9 +36,9 @@
 .environment-prompt-preview,
 .selected-environment-receipt,
 .system-access-summary {
-  background: rgba(148, 163, 184, 0.08);
-  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
-  border-radius: 0.75rem;
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
   display: grid;
   gap: var(--fl-layout-space-1-5);
   grid-template-columns: minmax(0, 1fr);

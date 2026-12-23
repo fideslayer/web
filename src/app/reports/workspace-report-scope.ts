@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { useParams } from "next/navigation";
 import { useWorkspaceContext } from "../../auth/workspace-context";
-import { workspaceUrlSegment } from "../../auth/workspace-url";
+import { workspaceUrlSegment } from "../../auth/workspace/workspace-url";
 
 type Workspace = {
   id: string;

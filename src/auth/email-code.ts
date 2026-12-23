@@ -4,7 +4,7 @@ import {
   auth0AuthorizationScope,
   auth0Config,
   auth0RedirectUri,
-} from "./authConfig";
+} from "./config/authConfig";
 
 // Sign-in flow: send the code (passwordless/start, send: code), the user types it,
 // /co/authenticate returns a login_ticket, then /authorize?login_ticket runs on the

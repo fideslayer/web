@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { AuthSessionContextValue } from "../../auth/auth-session-context";
+import type { AuthSessionContextValue } from "../../auth/session/auth-session-context";
 import { APP_PATHS } from "../paths";
 import { useTranslation } from "../../i18n";
 

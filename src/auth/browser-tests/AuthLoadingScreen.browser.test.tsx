@@ -2,7 +2,7 @@ import { createRoot } from "react-dom/client";
 import { afterEach, expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { I18nProvider } from "../../i18n";
-import { AuthLoadingScreen } from "../AuthRouteScreens";
+import { AuthLoadingScreen } from "../route-guards/AuthRouteScreens";
 
 let root: ReturnType<typeof createRoot> | undefined;
 let container: HTMLDivElement | undefined;

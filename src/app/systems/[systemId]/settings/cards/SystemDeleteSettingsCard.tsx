@@ -10,7 +10,7 @@ import {
 } from "@mantine/core";
 import { useState } from "react";
 
-import type { SystemRecord } from "../../../../../systems";
+import type { SystemRecord } from "../../../../../system-records/systems";
 import { useTranslation } from "../../../../../i18n";
 import { selectSystem } from "../../../../../features/system-navigation/system-navigation-slice";
 import { useAppDispatch } from "../../../../hooks";

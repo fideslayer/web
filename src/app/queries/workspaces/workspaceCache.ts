@@ -1,6 +1,9 @@
 import type { QueryClient } from "@tanstack/react-query";
 import { workspaceQueryKey } from "./workspaceQueryKey";
-import type { Workspace, WorkspaceMutationContext } from "./workspaceTypes";
+import type {
+  Workspace,
+  WorkspaceMutationContext,
+} from "./types/workspaceTypes";
 
 export async function updateWorkspaceCache(
   queryClient: QueryClient,

@@ -1,4 +1,11 @@
-# Ratchet: the largest folder count in the repo today. Lower it as folders shrink, down to 7.
 rules:
-  - pattern: "**/*"
+  # Repo-root files, listed by name. A root file not listed here falls into the **/* bucket,
+  # so add a name only when the root truly needs that file.
+  - pattern: "{CHANGELOG.md,CONTRIBUTING.md,DEPLOYMENT.md,Dockerfile,LICENSE.md,README.md,TODO.md,eslint.a11y.config.js,eslint.config.js,eslint.strict.config.js,foldercheck.yml,knip.json,linecheck.yml,lint-staged.pre-commit.config.mjs,next-env.d.ts,next.config.mjs,package.json,pnpm-lock.yaml,tsconfig.json,tsconfig.next.json,vitest.browser.config.ts,vitest.config.ts,vitest.i18n-failure.config.ts,.env.example}"
     error: 24
+  # Every other folder, including the root's unlisted files: the target limit.
+  - pattern: "**/*"
+    error: 7
+exclude:
+  # Generated screenshot snapshots; their paths come from scripts/screenshot-tooling/screenshot-paths.mjs.
+  - "**/screenshots/**"

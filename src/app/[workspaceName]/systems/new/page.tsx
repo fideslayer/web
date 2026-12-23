@@ -4,7 +4,7 @@ import { ArrowRight, Sparkles } from "lucide-react";
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { workspaceUrlSegment } from "../../../../auth/workspace-url";
+import { workspaceUrlSegment } from "../../../../auth/workspace/workspace-url";
 import { useWorkspaceContext } from "../../../../auth/workspace-context";
 import { useTranslation } from "../../../../i18n";
 import { APP_PATHS } from "../../../paths";

@@ -19,7 +19,7 @@ import { SystemRunFlowCreationAction } from "./SystemRunFlowCreationAction";
 import {
   systemRunsResourceState,
   unavailableSystemRunsResources,
-} from "./system-runs-resource-state";
+} from "./resource-state/system-runs-resource-state";
 import { SystemRunsResourceState } from "./SystemRunsResourceState";
 
 export function SystemRunsPage() {

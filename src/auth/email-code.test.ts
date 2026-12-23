@@ -1,7 +1,7 @@
 import type { AuthLoginOptions } from "./session/auth-session-types";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
-vi.mock("./authConfig", () => ({
+vi.mock("./config/authConfig", () => ({
   auth0AuthorizationScope: "openid profile email offline_access",
   auth0Config: {
     audience: "api",

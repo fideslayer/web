@@ -5,7 +5,7 @@ import {
   useReviewRunMutation,
   useRunEvidenceQuery,
 } from "../../app/queries/runDetails";
-import { LOCAL_STORAGE_KEYS } from "../../localStorageKeys";
+import { LOCAL_STORAGE_KEYS } from "../../local-storage/localStorageKeys";
 import { runStatusLabel } from "../../run-types/runStatus";
 import { HelpLabel, HelpTooltip } from "../HelpTooltip/HelpTooltip";
 import { DeleteRunButton, ExecutionActions, StopRunButton } from "../RunDetailActions";
