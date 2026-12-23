@@ -105,8 +105,9 @@ export const HelpNearRightEdge: Story = {
       style={{
         display: "flex",
         justifyContent: "flex-end",
+        maxWidth: 390,
         padding: 24,
-        width: 390,
+        width: "100%",
       }}
     >
       <HelpTooltip label="Connect Flows" opened>
