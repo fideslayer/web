@@ -10,10 +10,10 @@
   color: var(--fl-color-go);
 }
 .email-code-status-error {
-  color: var(--fl-color-status-danger-border-strong);
+  color: var(--fl-color-nogo);
 }
 .email-code-status-warning {
-  color: var(--fl-color-status-warning-text);
+  color: var(--fl-color-amber);
 }
 .email-code-status-pending {
   color: var(--fl-color-muted);

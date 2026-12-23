@@ -29,7 +29,7 @@ export function SystemEnvironmentReadinessCard({
         {environmentsQuery.isPending ? (
           <Group aria-live="polite" gap="xs">
             <Loader size="sm" />
-            <Text c="var(--fl-color-text-default)">
+            <Text c="var(--fl-color-ink)">
               {t("ui.system.environmentsReadinessLoading")}
             </Text>
           </Group>

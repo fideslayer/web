@@ -62,7 +62,7 @@
 }
 
 .run-verdict-word-running {
-  color: var(--fl-color-status-initializing-text);
+  color: var(--fl-color-running);
 }
 
 .run-verdict-subtitle {

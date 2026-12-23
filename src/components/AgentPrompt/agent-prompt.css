@@ -27,10 +27,10 @@
 }
 .agent-prompt-failed {
   /* shortcut: needs color.nogo token from design-system PR, swap after pin bump */
-  color: var(--fl-color-status-danger-border-strong);
+  color: var(--fl-color-nogo);
 }
 :root[data-theme="dark"] .agent-prompt-failed {
-  color: var(--fl-color-status-danger-text);
+  color: var(--fl-color-nogo);
 }
 .agent-prompt-button:focus-visible {
   outline: var(--fl-stroke-width-focus) solid var(--fl-color-focus-ring);
