@@ -51,5 +51,5 @@
   padding: var(--fl-layout-space-2) var(--fl-layout-space-4);
 }
 .multi-select-options .multi-select-option[data-combobox-selected] {
-  background: var(--fl-color-bg-hover);
+  background: var(--fl-color-rule);
 }

@@ -5,7 +5,7 @@
 }
 
 .mcp-authorization-section-rule {
-  background: var(--fl-color-border-default);
+  background: var(--fl-color-rule);
   flex: 1 1 auto;
   height: var(--fl-stroke-width-default);
 }
@@ -39,7 +39,7 @@
 
 .mcp-authorization-check {
   align-items: center;
-  border: var(--fl-stroke-width-default) solid var(--fl-color-text-default);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-ink);
   display: inline-flex;
   height: 1.25rem;
   justify-content: center;
