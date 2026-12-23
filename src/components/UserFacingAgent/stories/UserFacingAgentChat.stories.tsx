@@ -89,6 +89,7 @@ const copilotChrome = (messages: typeof chromeMessages, dir?: "rtl") => (
         url: "http://localhost/agent",
       }),
     }}
+    enableInspector={false}
     showDevConsole={false}
   >
     <div className="agent-story-frame" dir={dir}>
@@ -114,7 +115,7 @@ export const CopilotChromeHebrew: Story = {
   ),
 };
 
-// Markdown reply with a fenced block, inline code and an image: the Streamdown rules in agent-surface.css.
+// Markdown reply with inline code and an image: the Streamdown rules in agent-surface.css. The fenced block is kept for a CopilotKit build that renders code-block; 1.66.2 renders it inline.
 const markdownMessages = [
   { id: "user-1", role: "user" as const, content: "Show me a sample." },
   {
