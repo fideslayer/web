@@ -1,3 +1,9 @@
+/* Hebrew has no capitals: letter-spacing 0 keeps its letters joined. */
+.run-report-label:dir(rtl),
+.run-report-word:dir(rtl) {
+  letter-spacing: 0;
+}
+
 .run-metadata-subtitle:dir(rtl),
 .run-metadata-column-title:dir(rtl),
 .run-metadata-label:dir(rtl),

@@ -11,7 +11,7 @@ import {
   type RunMetadataTranslationKey,
 } from "./run-metadata.translation";
 import "./run-metadata-page.css";
-import "./run-metadata-page-rtl.css";
+import "../report-rtl.css";
 
 export function RunMetadataPage() {
   const { locale } = useTranslation();

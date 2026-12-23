@@ -9,7 +9,7 @@ import type { RunReport } from "./query/run-report-query";
 import { SummaryText } from "./evidence/SummaryText";
 import { RunReportEvidence } from "./RunReportEvidence";
 import "./run-report-page.css";
-import "./run-report-page-rtl.css";
+import "./report-rtl.css";
 
 export type RunReportViewProps = {
   systemId: string;
