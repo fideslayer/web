@@ -12,7 +12,12 @@
   color: var(--fl-color-paper);
   font-size: 0.8125rem;
   font-weight: 500;
+  letter-spacing: 0.0488rem;
   text-decoration: none;
+  text-transform: uppercase;
+}
+.run-report-action:dir(rtl) {
+  letter-spacing: 0;
 }
 
 .run-report-action-go {

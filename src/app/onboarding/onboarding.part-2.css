@@ -25,9 +25,6 @@
   margin: var(--fl-layout-space-0-5) 0 var(--fl-layout-space-3-5);
   text-transform: uppercase;
 }
-.onboarding-choice-label:dir(rtl) {
-  letter-spacing: 0;
-}
 
 /* Hebrew has no case and must not get tracking. */
 .onboarding-choice-label:dir(rtl) {

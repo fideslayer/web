@@ -61,7 +61,12 @@
   font-size: 0.8125rem;
   font-weight: 500;
   line-height: 1.3;
+  letter-spacing: 0.05rem;
+  text-transform: uppercase;
   text-decoration: underline;
+}
+.enforcement-off-link:dir(rtl) {
+  letter-spacing: 0;
 }
 
 .enforcement-off-figures {
