@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 import { test } from "vitest";
+import { readUserFacingAgentEnabled } from "../screenshot-tooling/agent-runtime-flag.mjs";
 
 const providerUrl = new URL(
   "../../src/agent/AgentRuntimeProvider.tsx",
@@ -12,6 +16,10 @@ const clientUrl = new URL(
 );
 const copilotRuntimeUrl = new URL(
   "../../src/agent/CopilotRuntime.tsx",
+  import.meta.url,
+);
+const agentRuntimeUrl = new URL(
+  "../../src/agent/agentRuntime.ts",
   import.meta.url,
 );
 const mobileSmokeUrl = new URL(
@@ -185,4 +193,44 @@ test("the provider probes again on a timer while the runtime is unavailable", as
   assert.match(source, /setProbeTick\(/);
   assert.doesNotMatch(source, /agentReconnectRequested/);
   assert.match(source, /globalThis\.clearInterval\(timer\)/);
+});
+
+test("the agent flag helper reads the declaration in agentRuntime.ts", async () => {
+  // This is a fixed repository-local source file, not user-controlled input.
+  // eslint-disable-next-line security/detect-non-literal-fs-filename
+  const source = await readFile(agentRuntimeUrl, "utf8");
+
+  assert.match(
+    source,
+    /export const userFacingAgentEnabled\s*(?::\s*boolean\s*)?=\s*(true|false)\b/,
+  );
+  assert.equal(readUserFacingAgentEnabled(), false);
+});
+
+test("the agent flag helper fails loudly when the declaration is renamed or reformatted", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "agent-flag-"));
+  try {
+    const cases = [
+      ["export const userFacingAgentEnabled: boolean = true;", true],
+      ["export const userFacingAgentEnabled = true", true],
+      ["export const userFacingAgentEnabled=false;", false],
+      ["const userFacingAgentEnabled = true;", null],
+      ["export const agentFlag = true;", null],
+    ];
+    for (const [index, [text, expected]] of cases.entries()) {
+      const file = join(dir, `flag-${index}.ts`);
+      await writeFile(file, `${text}\n`);
+      const url = pathToFileURL(file);
+      if (expected === null) {
+        assert.throws(
+          () => readUserFacingAgentEnabled(url),
+          /declaration not found/,
+        );
+      } else {
+        assert.equal(readUserFacingAgentEnabled(url), expected);
+      }
+    }
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
 });

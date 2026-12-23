@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -9,14 +9,13 @@ import {
   collectMobileOverflowMetrics,
   removeFloatingElementsOutsideLayout,
 } from "./mobile-overflow-metrics.mjs";
+import { readUserFacingAgentEnabled } from "../screenshot-tooling/agent-runtime-flag.mjs";
 
 const { chromium } = playwright;
 const repoRoot = fileURLToPath(new URL("../../../..", import.meta.url));
 const appRoot = fileURLToPath(new URL("../..", import.meta.url));
 // The agent checks only apply while the agent is on (src/agent/agentRuntime.ts).
-const agentEnabled = /userFacingAgentEnabled\s*=\s*true/.test(
-  await readFile(join(appRoot, "src", "agent", "agentRuntime.ts"), "utf8"),
-);
+const agentEnabled = readUserFacingAgentEnabled();
 const port = 5187;
 const baseUrl = `http://127.0.0.1:${port}`;
 const screenshotTheme =
