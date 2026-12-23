@@ -6,7 +6,7 @@ import {
 import { CoveragePanel, type CoveragePanelProps } from "./CoveragePanel";
 import { useCoverageText, type CoverageTextKey } from "./coverage.translation";
 import "./coverage-verdict.css";
-import "./coverage-verdict-word.css";
+import "./word-state/coverage-verdict-word.css";
 
 const STATUS_KEY: Record<CoverageStatus, CoverageTextKey> = {
   checked: "ui.coverage.statusChecked",

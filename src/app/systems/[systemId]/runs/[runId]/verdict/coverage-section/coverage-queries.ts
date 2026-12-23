@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { requestApi } from "../../../../../../../api-client/apiClient";
 import type { Evidence } from "../../../../../../../apiTypes";
-import type { CoverageGateStatus } from "./coverage-gate-state";
+import type { CoverageGateStatus } from "./gate-status/coverage-gate-state";
 import type {
   CoverageItem,
   Reviewer,

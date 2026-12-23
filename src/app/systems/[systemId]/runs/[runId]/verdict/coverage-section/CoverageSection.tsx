@@ -20,7 +20,7 @@ import {
   gateStatusKind,
   unfinishedWordOf,
   type UnfinishedWord,
-} from "./coverage-gate-state";
+} from "./gate-status/coverage-gate-state";
 
 /**
  * The verdict route. It opens on the coverage table when the registry returns a coverage
