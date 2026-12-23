@@ -42,4 +42,18 @@ describe("routeTemplateFor", () => {
       "/artifacts/:id",
     );
   });
+
+  it("replaces UUIDs whose first character is a letter", () => {
+    expect(
+      routeTemplateFor(
+        "https://registry.example/api/v1/systems/a1b2c3d4-e5f6-4789-8abc-def012345678/reports",
+      ),
+    ).toBe("/api/v1/systems/:id/reports");
+  });
+
+  it("replaces lowercase identifiers that contain digits", () => {
+    expect(routeTemplateFor("/api/v1/teams/acme2/members")).toBe(
+      "/api/v1/teams/:id/members",
+    );
+  });
 });
