@@ -1,11 +1,22 @@
 import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { ApiError } from "../../../../../../../api-client/apiClient";
 import { AUTH_SERVICE_263 } from "../../../../../../../stories/coverageData";
 import { CoverageSection } from "./CoverageSection";
 
 let gate: { data?: { coverage?: unknown[] | null } } = {};
-let start = { isPending: false, isError: false, mutate: () => undefined };
+type Start = {
+  isPending: boolean;
+  isError: boolean;
+  error?: unknown;
+  mutate: () => undefined;
+};
+let start: Start = {
+  isPending: false,
+  isError: false,
+  mutate: () => undefined,
+};
 vi.mock("next/navigation", () => ({
   useParams: () => ({ systemId: "s1", runId: "r1" }),
   useSearchParams: () => new URLSearchParams("sha=" + "a".repeat(40)),
@@ -24,6 +35,12 @@ vi.mock("next/link", () => ({
     <a href={href}>{children}</a>
   ),
 }));
+vi.mock("../../../../repository-list-notice/repository-list-notice", () => ({
+  RepositoryListNotice: () => <p data-mock="repository-list-notice" />,
+  FailureNotice: (props: { textKey: string; failure: { kind: string } }) => (
+    <p role="alert">{`${props.textKey}:${props.failure.kind}`}</p>
+  ),
+}));
 vi.mock("../RunVerdictPage", () => ({
   RunVerdictPage: () => <p data-mock="older-verdict-page" />,
 }));
@@ -39,11 +56,17 @@ describe("CoverageSection", () => {
     start = { isPending: false, isError: false, mutate: () => undefined };
   });
 
-  it("alerts when starting the missing runs failed", () => {
+  it.each([
+    [new TypeError("Failed to fetch"), "network"],
+    [new ApiError("bad flow", 400, ""), "refused"],
+    [new ApiError("no", 401, ""), "access"],
+    [new ApiError("down", 503, ""), "server"],
+    [new TypeError("x is not a function"), "other"],
+  ])("alerts with the cause when the start failed: %s", (error, kind) => {
     gate = { data: { coverage: AUTH_SERVICE_263 } };
-    start = { isPending: false, isError: true, mutate: () => undefined };
+    start = { isPending: false, isError: true, error, mutate: () => undefined };
     expect(renderToStaticMarkup(<CoverageSection />)).toContain(
-      '<p role="alert">ui.coverage.startFailed</p>',
+      `ui.runVerdict.startFailed:${kind}`,
     );
   });
 

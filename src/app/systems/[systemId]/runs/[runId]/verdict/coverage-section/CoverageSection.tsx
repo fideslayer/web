@@ -2,7 +2,11 @@ import { useParams, useSearchParams } from "next/navigation";
 import { AppHeader } from "../../../../../../AppHeader/AppHeader";
 import { useRunEvidenceQuery } from "../../../../../../queries/runDetails";
 import { CoverageVerdict } from "../../../../../../../components/CoverageVerdict/CoverageVerdict";
-import { useTranslation } from "../../../../../../../i18n";
+import { toRegistryFailure } from "../../../../repository-id/registry-failure";
+import {
+  FailureNotice,
+  RepositoryListNotice,
+} from "../../../../repository-list-notice/repository-list-notice";
 import { ProposalList } from "./proposal-list/ProposalList";
 import { ReportMissLink } from "../../../../../../../components/ReportMissLink/ReportMissLink";
 import { APP_PATHS } from "../../../../../../paths";
@@ -28,12 +32,12 @@ export function CoverageSection() {
   const gate = useCoverageQuery(systemId, sha);
   const evidence = useRunEvidenceQuery(runId).data;
   const start = useStartMissingRuns(systemId, sha);
-  const { t: tCoverage } = useTranslation();
   const items = gate.data?.coverage;
   if (!items || items.length === 0) return <RunVerdictPage />;
   return (
     <>
       <AppHeader />
+      <RepositoryListNotice systemId={systemId} />
       <CoverageVerdict
         evidence={{
           ...evidenceCounts(evidence),
@@ -45,7 +49,10 @@ export function CoverageSection() {
         subtitle={t("ui.runVerdict.headSha", { sha: sha.slice(0, 7) })}
       />
       {start.isError ? (
-        <p role="alert">{tCoverage("ui.coverage.startFailed")}</p>
+        <FailureNotice
+          textKey="ui.runVerdict.startFailed"
+          failure={toRegistryFailure(start.error)}
+        />
       ) : null}
       <ProposalList plan={evidence?.run.plan} runId={runId} />
       <ReportMissLink

@@ -4,7 +4,6 @@ import { useQuery } from "@tanstack/react-query";
 import { useParams, useSearchParams } from "next/navigation";
 import { useState } from "react";
 
-import { ApiError } from "../../../../src/api-client/apiClient";
 import { systemApi } from "../../../../src/api-modules/systems";
 import {
   AppHeader,
@@ -29,15 +28,6 @@ export default function NotApplicableClient() {
     queryFn: () => systemApi.getNotApplicable(systemId, pr, sha, repositoryId),
     enabled: Boolean(systemId) && ready && !resolving,
   });
-  // Only a 404 means no record. Any other error shows the registry error. After a failed
-  // list the request goes out without repository_id; the registry refuses it for many repositories.
-  const notFound =
-    query.error instanceof ApiError && query.error.status === 404;
-  const missingKey =
-    query.isError && !notFound
-      ? "ui.runVerdict.gateErrorBody"
-      : "ui.notApplicable.missing";
-
   async function copyAgentPrompt() {
     const prompt = t("ui.notApplicable.promptText", {
       repository,
@@ -67,7 +57,7 @@ export default function NotApplicableClient() {
         />
       ) : (
         <p className="run-verdict-subtitle">
-          {query.isError || !ready ? t(missingKey) : ""}
+          {query.isError || !ready ? t("ui.notApplicable.missing") : ""}
         </p>
       )}
     </section>

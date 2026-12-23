@@ -1,20 +1,16 @@
-import { isSpanContextValid, SpanStatusCode, trace } from "@opentelemetry/api";
 import { useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "next/navigation";
-import { bestEffort } from "../../../../agent/browser-telemetry";
 import {
   systemApi,
   type GithubRepository,
 } from "../../../../api-modules/systems";
-import { ApiError } from "../../../../api-client/apiClient";
-import { captureProductAnalyticsEvent } from "../../../../product-analytics/product-analytics";
-import {
-  REPOSITORY_LIST_FAILED_SPAN,
-  REPOSITORY_LIST_TEMPLATE,
-} from "../../../../telemetry/repository-list-span";
 import { readEnforcementOffParams } from "../enforcement-off/enforcement-off-params";
-
-type TraceIds = { trace_id: string | null; span_id: string | null };
+import {
+  callRegistry,
+  reportFailure,
+  toRegistryFailure,
+  RegistryFailure,
+} from "./registry-failure";
 
 /** The registry repository_id of the repository named in ?repository=, or undefined. */
 export function repositoryIdOf(
@@ -26,47 +22,39 @@ export function repositoryIdOf(
     ?.repository_id;
 }
 
-/** A network error, or a status that a new try may fix: 408, 429 and 5xx. */
-function isTransient(error: unknown) {
-  if (!(error instanceof ApiError)) return true;
-  return error.status === 408 || error.status === 429 || error.status >= 500;
+/** Any error with no HTTP status, or a status that a new try may fix: 408, 429 and 5xx. */
+function isTransient({ status }: RegistryFailure) {
+  return status === null || status === 408 || status === 429 || status >= 500;
 }
 
-/** Records a failed list in its own error span, then logs it once with its trace ids. */
-function reportListFailure(error: unknown) {
-  const status = error instanceof ApiError ? error.status : null;
-  const cause = status === null ? "network" : "http";
-  let ids: TraceIds = { trace_id: null, span_id: null };
-  bestEffort(() => {
-    const span = trace
-      .getTracer("fideslayer-web")
-      .startSpan(REPOSITORY_LIST_FAILED_SPAN);
-    if (status !== null) span.setAttribute("http.response.status_code", status);
-    span.setAttribute("http.request.method", "GET");
-    span.setAttribute("url.template", REPOSITORY_LIST_TEMPLATE);
-    span.recordException(error instanceof Error ? error : String(error));
-    span.setStatus({ code: SpanStatusCode.ERROR });
-    const context = span.spanContext();
-    if (isSpanContextValid(context))
-      ids = { trace_id: context.traceId, span_id: context.spanId };
-    span.end();
-  });
-  // Null ids: no valid span, so tracing is off for this failure.
-  console.error("System repository list failed", {
-    status,
-    cause,
-    ...ids,
-  });
-  captureProductAnalyticsEvent("system_repository_list_failed");
+/** Reads the list. A name that the System does not link is reported here, once per list. */
+async function resolveRepository(systemId: string, repository: string) {
+  const repositories = await callRegistry(() =>
+    systemApi.listGithubRepositories(systemId),
+  );
+  const repositoryId = repositoryIdOf(repositories, repository);
+  const unlinked = repositoryId
+    ? null
+    : reportFailure(
+        "repositoryNotLinked",
+        new RegistryFailure(
+          "not_linked",
+          null,
+          "RepositoryNotLinked",
+          "The System does not link this repository.",
+        ),
+      );
+  return { repositoryId, unlinked };
 }
 
 /**
  * Resolves the repository in ?repository= to its registry repository_id. "resolving" is true
  * while the System's repository list loads, so callers wait before they send a request.
- * A transient failure is retried twice. A list that still fails gives no id and "failed" is true;
- * that failure is reported once, after the last try. A 404 is a failure too, with no retry.
- * A caller then sends its request without repository_id: the registry refuses it when the
- * System links more than one repository.
+ * A transient failure is retried twice. A list that still fails gives no id and a "failure";
+ * each failed fetch is reported once, after its last try. A 404 is a failure too, with no retry.
+ * A name that the System does not link gives no id and "unlinked". In both cases a caller
+ * sends its request without repository_id: the registry may refuse it when the commit or
+ * System is ambiguous.
  * @param systemId
  */
 export function useRepositoryId(systemId: string) {
@@ -74,16 +62,11 @@ export function useRepositoryId(systemId: string) {
   const enabled = Boolean(systemId) && Boolean(repository);
   const list = useQuery({
     queryKey: ["system-github-repositories", systemId, repository],
-    queryFn: () =>
-      systemApi.listGithubRepositories(systemId).then((repositories) => {
-        if (!repositoryIdOf(repositories, repository))
-          captureProductAnalyticsEvent("system_repository_not_linked");
-        return repositories;
-      }),
-    // Reporting here, not in queryFn, keeps one event per failed list, not one per try.
+    queryFn: () => resolveRepository(systemId, repository),
     retry: (failures, error) => {
-      if (failures < 2 && isTransient(error)) return true;
-      reportListFailure(error);
+      const failure = toRegistryFailure(error);
+      if (failures < 2 && isTransient(failure)) return true;
+      reportFailure("repositoryList", failure);
       return false;
     },
     enabled,
@@ -93,8 +76,10 @@ export function useRepositoryId(systemId: string) {
     staleTime: Infinity,
   });
   return {
-    repositoryId: list.data ? repositoryIdOf(list.data, repository) : undefined,
+    repository,
+    repositoryId: list.data?.repositoryId,
     resolving: enabled && !list.data && !list.isError,
-    failed: list.isError,
+    failure: list.isError ? toRegistryFailure(list.error) : null,
+    unlinked: list.data?.unlinked ?? null,
   };
 }

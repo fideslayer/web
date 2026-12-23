@@ -1,9 +1,11 @@
-import { trace } from "@opentelemetry/api";
-import { WebTracerProvider } from "@opentelemetry/sdk-trace-web";
+import { SpanStatusCode, trace } from "@opentelemetry/api";
+import {
+  type ReadableSpan,
+  WebTracerProvider,
+} from "@opentelemetry/sdk-trace-web";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import { captureProductAnalyticsEvent } from "../../../../product-analytics/product-analytics";
 import { useGateVerdictState } from "../runs/[runId]/verdict/run-verdict-gate";
 
 const sha = "a".repeat(40);
@@ -18,9 +20,6 @@ const fetchMock = vi.fn();
 
 vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(search),
-}));
-vi.mock("../../../../product-analytics/product-analytics", () => ({
-  captureProductAnalyticsEvent: vi.fn(),
 }));
 vi.mock("../../../../registry/registry-access", async (importActual) => ({
   ...(await importActual<
@@ -95,54 +94,57 @@ test("retries a failed list and sends repository_id when the retry answers", asy
   ]);
 });
 
-test("sends the verdict without repository_id when every list try fails", async () => {
+const line = {
+  kind: "server",
+  status: 500,
+  error: "ApiError",
+  reason: "down",
+};
+
+test("sends no repository_id, records an error span and logs its trace ids", async () => {
+  const ended: ReadableSpan[] = [];
+  trace.setGlobalTracerProvider(
+    new WebTracerProvider({
+      spanProcessors: [
+        {
+          onStart: () => undefined,
+          onEnd: (span) => ended.push(span),
+          forceFlush: () => Promise.resolve(),
+          shutdown: () => Promise.resolve(),
+        },
+      ],
+    }),
+  );
   search = `repository=acme/web&sha=${sha}`;
   listReply = async () => json(500, { error: "down" });
   mount();
   await vi.waitFor(() => expect(state).toBe("verdict"));
   expect(requestedUrls("/github-repositories")).toHaveLength(3);
   expect(requestedUrls("/pr-validations")).toEqual([verdictUrl]);
-  expect(console.error).toHaveBeenCalledExactlyOnceWith(
-    "System repository list failed",
-    {
-      status: 500,
-      cause: "http",
-      trace_id: null,
-      span_id: null,
-    },
-  );
-  expect(captureProductAnalyticsEvent).toHaveBeenCalledExactlyOnceWith(
-    "system_repository_list_failed",
-  );
+  const [span] = ended;
+  expect(span.status.code).toBe(SpanStatusCode.ERROR);
+  expect(span.attributes).toEqual({
+    "http.request.method": "GET",
+    "url.template": "/systems/{system_id}/github-repositories",
+    "http.response.status_code": 500,
+  });
+  expect(console.error).toHaveBeenLastCalledWith(span.name, {
+    ...line,
+    trace_id: span.spanContext().traceId,
+    span_id: span.spanContext().spanId,
+  });
 });
 
-test("logs the span's own trace and span ids when a tracer provider is registered", async () => {
-  trace.setGlobalTracerProvider(new WebTracerProvider());
+test.each([
+  [new TypeError("Failed to fetch"), "network"],
+  [new TypeError("x is not a function"), "other"],
+])("logs the cause of a failure with no status: %s", async (error, kind) => {
   search = `repository=acme/web&sha=${sha}`;
-  listReply = async () => json(500, { error: "down" });
+  listReply = () => Promise.reject(error);
   mount();
   await vi.waitFor(() => expect(state).toBe("verdict"));
   expect(console.error).toHaveBeenLastCalledWith(
-    "System repository list failed",
-    {
-      status: 500,
-      cause: "http",
-      trace_id: expect.stringMatching(/^[0-9a-f]{32}$/),
-      span_id: expect.stringMatching(/^[0-9a-f]{16}$/),
-    },
+    "system.repositories.list_failed",
+    expect.objectContaining({ status: null, kind }),
   );
-});
-
-test("reports missing, not error, when the list fails and the registry has no run", async () => {
-  search = `repository=acme/web&sha=${sha}`;
-  fetchMock.mockImplementation(async (url: string) =>
-    url.includes("/github-repositories")
-      ? json(500, { error: "down" })
-      : json(404, { reason: "no_run" }),
-  );
-  mount();
-  await vi.waitFor(() => expect(state).toBe("missing"));
-  await new Promise((resolve) => setTimeout(resolve, 50));
-  expect(requestedUrls("/github-repositories")).toHaveLength(3);
-  expect(requestedUrls("/pr-validations")).toEqual([verdictUrl]);
 });

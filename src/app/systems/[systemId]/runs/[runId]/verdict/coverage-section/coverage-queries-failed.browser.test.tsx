@@ -12,9 +12,6 @@ const fetchMock = vi.fn();
 vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(search),
 }));
-vi.mock("../../../../../../../product-analytics/product-analytics", () => ({
-  captureProductAnalyticsEvent: vi.fn(),
-}));
 vi.mock(
   "../../../../../../../registry/registry-access",
   async (importActual) => ({
@@ -111,7 +108,8 @@ test("logs the status when starting missing runs fails", async () => {
     expect(requestedUrls("/github-repositories")).toHaveLength(3),
   );
   await expect(startRun()).rejects.toThrow();
-  expect(console.error).toHaveBeenCalledWith("Start missing runs failed", {
-    status: 500,
-  });
+  expect(console.error).toHaveBeenCalledWith(
+    "system.pr_validations.start_missing_runs_failed",
+    expect.objectContaining({ kind: "server", status: 500 }),
+  );
 });

@@ -3,6 +3,7 @@ import { useRunEvidenceQuery } from "../../../../../queries/runDetails";
 import { useGateVerdictState } from "../verdict/run-verdict-gate";
 import { resolveRunVerdictState } from "../verdict/run-verdict-state";
 import { useRunReportQuery } from "./query/run-report-query";
+import { RepositoryListNotice } from "../../../repository-list-notice/repository-list-notice";
 import { RunReportView } from "./RunReportView";
 
 export function RunReportPage() {
@@ -18,25 +19,28 @@ export function RunReportPage() {
   const loading = reportQuery.isPending || gate.kind === "loading";
 
   return (
-    <RunReportView
-      systemId={systemId}
-      runId={runId}
-      state={
-        loading || reportQuery.isError
-          ? null
-          : resolveRunVerdictState(evidence?.run, gate)
-      }
-      report={reportQuery.data}
-      manifest={(evidence?.artifact_manifest ?? []).filter(
-        (artifact) => artifact.url != null,
-      )}
-      prUrl={
-        gate.kind === "verdict" && gate.verdict.run_id === runId
-          ? (gate.verdict.pull_request?.url ?? null)
-          : null
-      }
-      search={search}
-      isError={reportQuery.isError}
-    />
+    <>
+      <RepositoryListNotice systemId={systemId} />
+      <RunReportView
+        systemId={systemId}
+        runId={runId}
+        state={
+          loading || reportQuery.isError
+            ? null
+            : resolveRunVerdictState(evidence?.run, gate)
+        }
+        report={reportQuery.data}
+        manifest={(evidence?.artifact_manifest ?? []).filter(
+          (artifact) => artifact.url != null,
+        )}
+        prUrl={
+          gate.kind === "verdict" && gate.verdict.run_id === runId
+            ? (gate.verdict.pull_request?.url ?? null)
+            : null
+        }
+        search={search}
+        isError={reportQuery.isError}
+      />
+    </>
   );
 }

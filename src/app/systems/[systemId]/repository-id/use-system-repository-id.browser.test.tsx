@@ -1,7 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import { captureProductAnalyticsEvent } from "../../../../product-analytics/product-analytics";
 import { useGateVerdictState } from "../runs/[runId]/verdict/run-verdict-gate";
 
 const sha = "a".repeat(40);
@@ -13,9 +12,6 @@ const fetchMock = vi.fn();
 
 vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(search),
-}));
-vi.mock("../../../../product-analytics/product-analytics", () => ({
-  captureProductAnalyticsEvent: vi.fn(),
 }));
 vi.mock("../../../../registry/registry-access", async (importActual) => ({
   ...(await importActual<
@@ -49,6 +45,8 @@ beforeEach(() => {
   root = createRoot(container);
   state = undefined;
   vi.clearAllMocks();
+  vi.spyOn(console, "error").mockImplementation(() => undefined);
+  vi.spyOn(console, "warn").mockImplementation(() => undefined);
   fetchMock
     .mockReset()
     .mockImplementation(async (url: string) =>
@@ -101,8 +99,9 @@ test("sends the verdict request without repository_id when the list answers 403"
   );
   expect(requestedUrls("/pr-validations")).toEqual([verdictUrl]);
   expect(requestedUrls("/github-repositories")).toHaveLength(1);
-  expect(captureProductAnalyticsEvent).toHaveBeenCalledExactlyOnceWith(
-    "system_repository_list_failed",
+  expect(console.error).toHaveBeenCalledExactlyOnceWith(
+    "system.repositories.list_failed",
+    expect.anything(),
   );
 });
 
@@ -116,8 +115,9 @@ test("sends the verdict request without repository_id when the name is not linke
   mount();
   await vi.waitFor(() => expect(state).toBe("verdict"));
   expect(requestedUrls("/pr-validations")).toEqual([verdictUrl]);
-  expect(captureProductAnalyticsEvent).toHaveBeenCalledExactlyOnceWith(
-    "system_repository_not_linked",
+  expect(console.warn).toHaveBeenCalledExactlyOnceWith(
+    "system.repositories.not_linked",
+    expect.anything(),
   );
 });
 

@@ -1,8 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import {
-  ApiError,
-  requestApi,
-} from "../../../../../../../api-client/apiClient";
+import { requestApi } from "../../../../../../../api-client/apiClient";
 import type { Evidence } from "../../../../../../../apiTypes";
 import type {
   CoverageItem,
@@ -10,6 +7,10 @@ import type {
 } from "../../../../../../../coverage/coverage-types";
 import { withRepositoryId } from "../../../../../../../api-modules/systems";
 import { useRepositoryId } from "../../../../repository-id/use-system-repository-id";
+import {
+  callRegistry,
+  reportFailure,
+} from "../../../../repository-id/registry-failure";
 
 /** The registry gate verdict for a commit, with the coverage list added by the trustworthy-verdict epic. */
 export type CoverageGate = {
@@ -20,11 +21,6 @@ export type CoverageGate = {
 
 const systemPath = (systemId: string) =>
   "/systems/" + encodeURIComponent(systemId);
-
-/** The repository list has not loaded yet, so no POST can carry its repository_id. */
-class RepositoryIdUnavailableError extends Error {
-  override name = "RepositoryIdUnavailableError";
-}
 
 /**
  * Reads the coverage list for one commit. It stays empty until the registry serves `coverage`.
@@ -57,27 +53,25 @@ export function useCoverageQuery(systemId: string, sha: string) {
  */
 export function useStartMissingRuns(systemId: string, sha: string) {
   const client = useQueryClient();
-  const { repositoryId, resolving } = useRepositoryId(systemId);
+  // The button shows only with coverage, and coverage loads only after the repository list.
+  const { repositoryId } = useRepositoryId(systemId);
   return useMutation({
-    mutationFn: () => {
-      // No POST while the list resolves. After a failed list the POST goes out without repository_id.
-      if (resolving) throw new RepositoryIdUnavailableError();
-      return requestApi<{ started: { flow_id: string; run_id: string }[] }>(
-        withRepositoryId(
-          systemPath(systemId) +
-            "/pr-validations/missing-runs?sha=" +
-            encodeURIComponent(sha),
-          repositoryId,
+    mutationFn: () =>
+      callRegistry(() =>
+        requestApi<{ started: { flow_id: string; run_id: string }[] }>(
+          withRepositoryId(
+            systemPath(systemId) +
+              "/pr-validations/missing-runs?sha=" +
+              encodeURIComponent(sha),
+            repositoryId,
+          ),
+          { method: "POST" },
         ),
-        { method: "POST" },
-      );
-    },
+      ).catch((error: unknown) => {
+        throw reportFailure("startMissingRuns", error);
+      }),
     onSuccess: () =>
       client.invalidateQueries({ queryKey: ["pr-validation", systemId, sha] }),
-    onError: (error) =>
-      console.error("Start missing runs failed", {
-        status: error instanceof ApiError ? error.status : null,
-      }),
   });
 }
 

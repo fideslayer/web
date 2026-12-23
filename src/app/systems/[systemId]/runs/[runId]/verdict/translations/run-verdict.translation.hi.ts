@@ -13,7 +13,21 @@ export const RUN_VERDICT_TRANSLATIONS_HI = {
   "ui.runVerdict.gateErrorBody":
     "रजिस्ट्री का निर्णय लोड नहीं हो सका। पेज दोबारा लोड करें।",
   "ui.runVerdict.repositoryListFailed":
-    "रिपॉज़िटरी सूची लोड नहीं हो सकी। फिर से कोशिश करने के लिए पेज दोबारा लोड करें।",
+    "🙈 माफ़ करें, हम रिपॉज़िटरी सूची नहीं पढ़ सके: {cause} यह पेज अपने अनुरोधों में रिपॉज़िटरी id नहीं जोड़ सकता। फिर कोशिश करने के लिए पेज रीलोड करें।",
+  "ui.runVerdict.repositoryNotLinked":
+    "🧩 {repository} इस System से जुड़ी नहीं है, इसलिए यह पेज अपने अनुरोधों में रिपॉज़िटरी id नहीं जोड़ सकता। इसे System से जोड़ें, फिर पेज रीलोड करें।",
+  "ui.runVerdict.startFailed":
+    "🙈 माफ़ करें, हम पुष्टि नहीं कर सके कि रन शुरू हुए: {cause} फिर कोशिश करने के लिए बटन दबाएं।",
+  "ui.runVerdict.runLoadFailed":
+    "🙈 माफ़ करें, हम यह रन लोड नहीं कर सके: {cause} फिर कोशिश करने के लिए पेज रीलोड करें।",
+  "ui.runVerdict.cause.network": "हम सर्वर तक नहीं पहुंच सके। अपना कनेक्शन जांचें।",
+  "ui.runVerdict.cause.access":
+    "हम इस वर्कस्पेस की रजिस्ट्री तक पहुंच नहीं पा सके ({reason})।",
+  "ui.runVerdict.cause.server": "हमारे सर्वर में त्रुटि हुई।",
+  "ui.runVerdict.cause.refused": "रजिस्ट्री ने अनुरोध अस्वीकार किया ({reason})।",
+  "ui.runVerdict.cause.not_linked": "System इस रिपॉज़िटरी से जुड़ा नहीं है।",
+  "ui.runVerdict.cause.other": "हमारी ओर से कुछ गड़बड़ हुई ({reason})।",
+  "ui.runVerdict.traceCode": "ट्रेस कोड: {code}",
   "ui.runVerdict.progressLabel": "रन की प्रगति",
   "ui.runVerdict.phaseComplete": "पूर्ण",
   "ui.runVerdict.liveLogLabel": "लाइव लॉग",
