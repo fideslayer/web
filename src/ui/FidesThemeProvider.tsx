@@ -23,6 +23,12 @@ const fidesTheme = createTheme({
   primaryColor: "fidesBlue",
   colors: { fidesBlue },
   defaultRadius: 0,
+  // Mantine CSS gives these a pill radius that defaultRadius does not reach.
+  components: {
+    Badge: { defaultProps: { radius: 0 } },
+    Pill: { defaultProps: { radius: 0 } },
+    Switch: { defaultProps: { radius: 0 } },
+  },
   fontFamily:
     'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
   headings: {
