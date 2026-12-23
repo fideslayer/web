@@ -10,7 +10,7 @@ import {
   setDiagnosticAccessTokenProvider,
 } from "./auth0-diagnostic-attribution";
 
-vi.mock("./config/authConfig", () => ({
+vi.mock("../config/authConfig", () => ({
   auth0Config: { audience: "api-regression" },
 }));
 const clientId = "diagnostic-regression";
