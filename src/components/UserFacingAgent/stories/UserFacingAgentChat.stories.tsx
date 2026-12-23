@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ReactNode } from "react";
+import { HttpAgent } from "@ag-ui/client";
+import { CopilotChatView, CopilotKit } from "@copilotkit/react-core/v2";
 import { I18nProvider } from "../../../i18n";
 import { AgentScreenshotFixture } from "../AgentScreenshotFixture";
 import { UserFacingAgentShell } from "../UserFacingAgentShell";
@@ -51,5 +53,63 @@ export const ChatPhone: Story = {
     >
       <UserFacingAgentShell {...args} />
     </div>
+  ),
+};
+
+// CopilotKit's own chat chrome, with fixed messages and no runtime. Its radii are squared in agent-surface.css.
+const chromeMessages = [
+  {
+    id: "user-1",
+    role: "user" as const,
+    content: "Where are my active Systems?",
+  },
+  {
+    id: "agent-1",
+    role: "assistant" as const,
+    content:
+      "I can help you find `Systems`, Flows, Runs and Evidence.\n\n```ts\nconst count = 1;\n```\n\n| Name | Status |\n| --- | --- |\n| Ozen | Ready |",
+  },
+];
+
+const chromeMessagesHe = [
+  { id: "user-1", role: "user" as const, content: "איפה המערכות הפעילות שלי?" },
+  {
+    id: "agent-1",
+    role: "assistant" as const,
+    content:
+      "אני יכול לעזור למצוא מערכות, זרימות, ריצות וראיות.\n\n```ts\nconst count = 1;\n```\n\n| שם | סטטוס |\n| --- | --- |\n| Ozen | מוכן |",
+  },
+];
+
+const copilotChrome = (messages: typeof chromeMessages, dir?: "rtl") => (
+  <CopilotKit
+    agents__unsafe_dev_only={{
+      default: new HttpAgent({
+        agentId: "default",
+        url: "http://localhost/agent",
+      }),
+    }}
+    showDevConsole={false}
+  >
+    <div className="agent-story-frame" dir={dir}>
+      <CopilotChatView messages={messages} />
+    </div>
+  </CopilotKit>
+);
+
+export const CopilotChromeLight: Story = {
+  render: () => copilotChrome(chromeMessages),
+};
+
+export const CopilotChromeDark: Story = {
+  parameters: { colorScheme: "dark" },
+  render: () => copilotChrome(chromeMessages),
+};
+
+export const CopilotChromeHebrew: Story = {
+  render: () => (
+    <I18nProvider initialLocale="he">
+      {copilotChrome(chromeMessagesHe, "rtl")}
+    </I18nProvider>
   ),
 };
