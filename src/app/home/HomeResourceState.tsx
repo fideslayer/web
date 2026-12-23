@@ -1,26 +1,26 @@
-import { Alert, Button, Group, Loader, Stack, Text } from "@mantine/core";
+import type { ReactNode } from "react";
+import { Group, Loader, Text } from "@mantine/core";
 import { useTranslation } from "../../i18n";
-import { homeResourceState } from "./home-resource-state";
-
-export type HomeQueryState = {
-  isError: boolean;
-  isFetching: boolean;
-  isPending: boolean;
-  refetch: () => Promise<unknown>;
-};
+import { HomeLoadError } from "./HomeLoadError";
+import { homeResourceState, type HomeQueryState } from "./home-resource-state";
 
 type HomeResourceStateProps = {
   isError: boolean;
   isFetching: boolean;
   isPending: boolean;
   onRetry: () => void;
+  error?: unknown;
+  // Shell (systems) failures keep the whole-overview copy; a section passes its own.
+  section?: "overview" | "section";
 };
 
 export function HomeResourceState({
+  error,
   isError,
   isFetching,
   isPending,
   onRetry,
+  section = "overview",
 }: HomeResourceStateProps) {
   const { t } = useTranslation();
   const state = homeResourceState({ isError, isPending });
@@ -36,15 +36,58 @@ export function HomeResourceState({
   }
 
   return (
-    <Alert color="red" role="alert" title={t("ui.home.loadFailed")}>
-      <Stack align="flex-start" gap="xs">
-        <Text>{t("ui.home.loadFailedDescription")}</Text>
-        <Button loading={isFetching} onClick={onRetry} variant="light">
-          {t("ui.home.retry")}
-        </Button>
-      </Stack>
-    </Alert>
+    <HomeLoadError
+      error={error}
+      isFetching={isFetching}
+      onRetry={onRetry}
+      section={section}
+    />
   );
+}
+
+// Pending sections show the loading line; failed sections show their own alert.
+// Loaded sections render nothing here.
+export function HomeSectionStatus({
+  sections,
+}: {
+  sections: Array<[string, HomeQueryState]>;
+}) {
+  const pending = sections.some(([, query]) => query.isPending);
+  return (
+    <>
+      {pending ? (
+        <HomeResourceState
+          isError={false}
+          isFetching={false}
+          isPending
+          onRetry={() => undefined}
+        />
+      ) : null}
+      {sections
+        .filter(([, query]) => query.isError)
+        .map(([name, query]) => (
+          <HomeLoadError
+            error={query.error}
+            isFetching={query.isFetching}
+            key={name}
+            onRetry={() => void query.refetch()}
+            section="section"
+          />
+        ))}
+    </>
+  );
+}
+
+// Renders children only once every section has loaded; otherwise shows the section state.
+export function HomeSectionGate({
+  children,
+  sections,
+}: {
+  children: ReactNode;
+  sections: Array<[string, HomeQueryState]>;
+}) {
+  if (sections.every(([, query]) => query.isSuccess)) return <>{children}</>;
+  return <HomeSectionStatus sections={sections} />;
 }
 
 export function homeDashboardResourceState(queries: HomeQueryState[]) {
@@ -60,6 +103,7 @@ type HomeDashboardResourceStateProps = {
   showSystemsIntro: boolean;
 };
 
+// Renders only the shell: the systems query. Sections report their own failures.
 export function HomeDashboardResourceState({
   queries,
   showSystemsIntro,
@@ -68,6 +112,8 @@ export function HomeDashboardResourceState({
   const state = homeDashboardResourceState(queries);
 
   if (state === "ready") return null;
+
+  const shellError = queries.find((query) => query.isError);
 
   return (
     <section
@@ -82,6 +128,7 @@ export function HomeDashboardResourceState({
         </div>
       ) : null}
       <HomeResourceState
+        error={shellError?.error}
         isError={state === "error"}
         isFetching={queries.some((query) => query.isFetching)}
         isPending={state === "loading"}

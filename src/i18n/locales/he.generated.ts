@@ -277,6 +277,13 @@ export const TRANSLATIONS_HE = {
   "ui.home.loadFailedDescription":
     "יש לבדוק את החיבור ולנסות שוב. המערכות, הזרימות, הדוחות וההרצות השמורים לא השתנו.",
   "ui.home.retry": "ניסיון חוזר",
+  "ui.home.sessionExpired": "פג תוקף ההתחברות שלך",
+  "ui.home.sessionExpiredDescription":
+    "התחבר שוב כדי לטעון את סקירת המערכות שלך. המערכות, הזרימות, הדוחות וההרצות השמורים שלך לא השתנו.",
+  "ui.home.signInAgain": "התחבר שוב",
+  "ui.home.sectionLoadFailed": "חלק זה בסקירה לא נטען",
+  "ui.home.sectionLoadFailedDescription":
+    "בדוק את החיבור ונסה שוב. שאר הסקירה עדיין מוצג.",
   "ui.system.pageEyebrow": "מערכת",
   "ui.system.pageDescription": "ניהול הזרימות והסביבות של מערכת זו מדף אחד.",
   "ui.system.settingsEyebrow": "הגדרות מערכת",

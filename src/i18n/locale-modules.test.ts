@@ -13,10 +13,11 @@ const GENERATED = {
 
 // Digests of the merged dictionaries on develop (851702acb): 557719bb plus the onboarding.descriptionManual, app.auth.signIn.oidcAction ui.workspaceRuns.* and ui.connectAgent.* keys added since, plus the ui.settings.registry* keys, minus the four app.settings.language.{english,hebrew,hindi,spanish} keys removed by web#1065, plus ui.runs.agentLabel and ui.runs.agents (web#1319).
 // Any changed string, added key or dropped key fails here.
+// Updated for web#1198: ui.home.sessionExpired*, ui.home.signInAgain and ui.home.sectionLoadFailed* added to es, he and hi.
 const DEVELOP_DIGESTS = {
-  es: "19933187e108e65202d993177e05515a6b5ae7fd8e46042f587a29f1b8c0a04b",
-  he: "48c59a86e2023e2df27e7ea222560b4ff776c83d6b4a2dced11dadd5823a6d3d",
-  hi: "7dec3f4dd8da4bb133f3914e1a625fbe38e0eae966cb36a6b58583bf5886767b",
+  es: "b2a2fa889e22c11c946d78490ddf1342957188f779706ea6da5f89ac5f5fc4be",
+  he: "a69f2d70bec33c388bffc5ac901bda482ec37e9464a85d0cba23c4e420ed36f4",
+  hi: "c036d60878f69b45e3e7451df0be602d2648dad076920da25deda69c47a83558",
 };
 
 const digest = (dictionary: Record<string, string>): string => {

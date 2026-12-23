@@ -15,6 +15,14 @@ export const HOME_TRANSLATIONS = {
     "ui.home.loadFailedDescription":
       "Check your connection and try again. Your saved Systems, Flows, Reports, and Runs have not changed.",
     "ui.home.retry": "Try again",
+    "ui.home.sessionExpired": "Your session has expired",
+    "ui.home.sessionExpiredDescription":
+      "Sign in again to load your System overview. Your saved Systems, Flows, Reports, and Runs have not changed.",
+    "ui.home.signInAgain": "Sign in again",
+    "ui.home.sectionLoadFailed":
+      "This part of your overview could not be loaded",
+    "ui.home.sectionLoadFailedDescription":
+      "Check your connection and try again. The rest of your overview is still shown.",
   },
 } as const;
 

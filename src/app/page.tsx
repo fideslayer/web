@@ -1,16 +1,21 @@
 import { userFacingAgentEnabled } from "../agent/agentRuntime";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { ChangeCoverageBoard } from "../components/ChangeCoverageBoard";
 import { HomeCallout } from "../components/HomeCallout/HomeCallout";
 import { SystemOverviewDashboard } from "../components/SystemOverviewDashboard";
 import { APP_PATHS } from "./paths";
 import { systemCardsForEnvironments } from "./home/home-system-cards";
 import {
   HomeDashboardResourceState,
+  HomeSectionStatus,
   homeDashboardResourceState,
 } from "./home/HomeResourceState";
+import {
+  unknownHomeSections,
+  type HomeQueryState,
+} from "./home/home-resource-state";
 import { HomeSelectedSystemRecovery } from "./home/HomeSelectedSystemRecovery";
+import { HomeSelectedSystemView } from "./home/HomeSelectedSystemView";
 import {
   useFlowsQuery,
   useReportsQuery,
@@ -24,6 +29,7 @@ import {
   systemSelectionCleared,
 } from "../features/system-navigation/system-navigation-slice";
 import { useTranslation } from "../i18n";
+import type { OverviewCountSource } from "../components/SystemOverviewDashboard/systemOverviewTypes";
 import "./onboarding/onboarding.css";
 
 export function HomePage() {
@@ -41,12 +47,12 @@ export function HomePage() {
   const systemsQuery = useSystemsQuery();
   const flows = flowsQuery.data ?? [];
   const runs = runsQuery.data ?? [];
-  const homeQueries = [
-    systemsQuery,
-    systemsQuery.environmentsQuery,
-    flowsQuery,
-    reportsQuery,
-    runsQuery,
+  // Only systems blocks the page; each other query shows its own section state.
+  const sectionQueries: Array<[OverviewCountSource, HomeQueryState]> = [
+    ["environments", systemsQuery.environmentsQuery],
+    ["flows", flowsQuery],
+    ["reports", reportsQuery],
+    ["runs", runsQuery],
   ];
 
   const activeSystemId = systemId ?? selectedSystemId;
@@ -66,10 +72,10 @@ export function HomePage() {
   const systemFlowIds = new Set(systemFlows.map((flow) => flow.id));
   const systemRuns = runs.filter((run) => systemFlowIds.has(run.flow_id));
 
-  if (homeDashboardResourceState(homeQueries) !== "ready")
+  if (homeDashboardResourceState([systemsQuery]) !== "ready")
     return (
       <HomeDashboardResourceState
-        queries={homeQueries}
+        queries={[systemsQuery]}
         showSystemsIntro={
           systemsQuery.isSuccess && systemsQuery.systems.length === 0
         }
@@ -89,6 +95,7 @@ export function HomePage() {
   if (!activeSystemId) {
     return (
       <>
+        <HomeSectionStatus sections={sectionQueries} />
         {systemCards.length === 0 ? (
           <HomeCallout
             eyebrow={t("onboarding.eyebrow")}
@@ -111,29 +118,26 @@ export function HomePage() {
         <SystemOverviewDashboard
           cards={systemCards}
           onSelectSystem={(systemId) => dispatch(selectSystem(systemId))}
+          unknownCounts={unknownHomeSections(sectionQueries)}
         />
       </>
     );
   }
 
   return (
-    <section className="system-home" aria-labelledby="system-home-title">
-      <div className="page-header">
-        <p className="eyebrow">{t("ui.home.selectedSystem")}</p>
-        <h2 id="system-home-title">
-          {activeSystem?.name ?? t("ui.home.selectedSystem")}
-        </h2>
-        <p className="muted">{t("ui.home.selectedSystemDescription")}</p>
-      </div>
-      <ChangeCoverageBoard
-        flows={systemFlows}
-        runs={systemRuns}
-        onOpenRun={(runId) => router.push(APP_PATHS.run(runId))}
-        onStartRun={async (flowId) => {
+    <HomeSelectedSystemView
+      board={{
+        flows: systemFlows,
+        runs: systemRuns,
+        onOpenRun: (runId) => router.push(APP_PATHS.run(runId)),
+        onStartRun: async (flowId) => {
           const run = await startRunMutation.mutateAsync({ flowId });
           router.push(APP_PATHS.run(run.id));
-        }}
-      />
-    </section>
+        },
+      }}
+      flowsQuery={flowsQuery}
+      runsQuery={runsQuery}
+      systemName={activeSystem?.name}
+    />
   );
 }

@@ -298,6 +298,13 @@ export const TRANSLATIONS_ES = {
   "ui.home.loadFailedDescription":
     "Comprueba tu conexión e inténtalo de nuevo. Tus sistemas, flujos, informes y ejecuciones guardados no han cambiado.",
   "ui.home.retry": "Intentar de nuevo",
+  "ui.home.sessionExpired": "Tu sesión ha caducado",
+  "ui.home.sessionExpiredDescription":
+    "Vuelve a iniciar sesión para cargar tu resumen de sistemas. Tus sistemas, flujos, informes y ejecuciones guardados no han cambiado.",
+  "ui.home.signInAgain": "Inicia sesión de nuevo",
+  "ui.home.sectionLoadFailed": "No se pudo cargar esta parte del resumen",
+  "ui.home.sectionLoadFailedDescription":
+    "Comprueba tu conexión e inténtalo de nuevo. El resto del resumen sigue visible.",
   "ui.system.pageEyebrow": "Sistema",
   "ui.system.pageDescription":
     "Gestiona los flujos y entornos de este sistema desde una sola página.",
