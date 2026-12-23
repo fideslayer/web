@@ -113,3 +113,18 @@ export const CopilotChromeHebrew: Story = {
     </I18nProvider>
   ),
 };
+
+// Markdown reply with a fenced block, inline code and an image: the Streamdown rules in agent-surface.css.
+const markdownMessages = [
+  { id: "user-1", role: "user" as const, content: "Show me a sample." },
+  {
+    id: "agent-1",
+    role: "assistant" as const,
+    content:
+      "Use `Systems` for the list.\n\n```ts\nconst count = 1;\n```\n\n![Logo](/brand/logo-mark-small.svg)",
+  },
+];
+
+export const CopilotChromeMarkdown: Story = {
+  render: () => copilotChrome(markdownMessages),
+};
