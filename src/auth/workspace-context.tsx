@@ -79,11 +79,11 @@ export function WorkspaceContextProvider({
     );
   }, [workspaceIds]);
 
-  // The list query retries without end, so one failure already means that no workspace is coming soon.
+  // A list that is still retrying can succeed, so only an empty or a final failed list ends the wait.
   const workspacesUnavailable =
     !fallbackWorkspaces &&
     workspaceIds.length === 0 &&
-    (workspacesQuery.isSuccess || workspacesQuery.failureCount > 0);
+    (workspacesQuery.isSuccess || workspacesQuery.isError);
   useLayoutEffect(() => {
     setRegistryWorkspaceUnavailable(workspacesUnavailable);
   }, [workspacesUnavailable]);
