@@ -4,6 +4,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  vi.useRealTimers();
   vi.resetModules();
   vi.unstubAllGlobals();
 });
@@ -105,17 +106,30 @@ describe("registry access", () => {
     expect(await early).toMatchObject({ token: "token-ws-a" });
   });
 
-  it("still fails when no workspace is ever selected", async () => {
+  it("reports a timeout when the workspace list never loads", async () => {
     vi.useFakeTimers();
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     const access = await import("./registry-access");
     access.setRegistryUserTokenProvider(async () => "user-token");
 
-    const refused = expect(access.getRegistryAccess()).rejects.toThrow(
-      "Select a workspace",
-    );
+    const refused = expect(access.getRegistryAccess()).rejects.toMatchObject({
+      kind: "workspaceWaitTimeout",
+    });
     await vi.advanceTimersByTimeAsync(10_000);
     await refused;
-    vi.useRealTimers();
+    expect(warn).toHaveBeenCalledOnce();
+  });
+
+  it("fails at once when no workspace can arrive", async () => {
+    const access = await import("./registry-access");
+    const wait = await import("./registry-workspace-wait");
+    access.setRegistryUserTokenProvider(async () => "user-token");
+
+    const waiting = expect(access.getRegistryAccess()).rejects.toMatchObject({
+      kind: "noWorkspace",
+    });
+    wait.setRegistryWorkspaceUnavailable(true);
+    await waiting;
   });
 
   it("refuses a token issued for another workspace", async () => {
