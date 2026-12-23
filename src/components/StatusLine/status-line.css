@@ -41,9 +41,6 @@
   line-height: 1.3;
   text-transform: uppercase;
 }
-.status-line-label:dir(rtl) {
-  letter-spacing: 0;
-}
 [dir="rtl"] .status-line-label {
   letter-spacing: normal;
   text-transform: none;
