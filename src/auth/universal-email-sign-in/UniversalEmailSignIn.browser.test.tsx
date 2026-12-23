@@ -4,6 +4,7 @@ import { afterEach, expect, test, vi } from "vitest";
 import { page } from "vitest/browser";
 import { I18nProvider } from "../../i18n";
 import { EmailCodeError, sendEmailCode } from "../email-code";
+import { sendMagicLink } from "../magic-link/magic-link";
 import { UniversalEmailSignIn } from "./UniversalEmailSignIn";
 
 vi.mock("../email-code", async (importOriginal) => ({
@@ -11,13 +12,23 @@ vi.mock("../email-code", async (importOriginal) => ({
   sendEmailCode: vi.fn(async () => undefined),
 }));
 
+// Same failure as the real sender when Auth0 is not configured in tests.
+vi.mock("../magic-link/magic-link", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../magic-link/magic-link")>()),
+  sendMagicLink: vi.fn(async () => {
+    throw new Error("Auth0 is not configured.");
+  }),
+}));
+
 const sendMock = vi.mocked(sendEmailCode);
+const sendLinkMock = vi.mocked(sendMagicLink);
 
 let root: ReturnType<typeof createRoot> | undefined;
 let container: HTMLDivElement | undefined;
 
 afterEach(() => {
   sendMock.mockClear();
+  sendLinkMock.mockClear();
   root?.unmount();
   container?.remove();
   root = undefined;
@@ -46,6 +57,15 @@ test("a failed link send shows the send error and keeps the address", async () =
   await expect
     .element(page.getByLabelText("Email address"))
     .toHaveValue("dev@acme.dev");
+});
+
+test("the email link button checks the address before it sends", async () => {
+  mount(<UniversalEmailSignIn loginWithRedirect={() => Promise.resolve()} />);
+
+  await page.getByLabelText("Email address").fill("abc");
+  await page.getByRole("button", { name: "Email me a link" }).click();
+
+  expect(sendLinkMock).not.toHaveBeenCalled();
 });
 
 test("the email field takes keyboard focus and Enter sends the code", async () => {

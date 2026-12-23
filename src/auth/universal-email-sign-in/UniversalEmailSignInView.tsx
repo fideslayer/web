@@ -59,6 +59,8 @@ export default function UniversalEmailSignInView({
 
   // "Email me a link" is the secondary action; the code is the main one (issue #1194).
   const handleSendLink = async () => {
+    // The link button is not a submit button, so run the form's own checks here.
+    if (!formRef.current?.reportValidity()) return;
     captureSignInEvent("sign_in_started");
     setPhase("sending");
     try {
