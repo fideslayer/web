@@ -1,11 +1,11 @@
 @media (max-width: 47.5rem) {
   .onboarding-page {
-    padding-top: 0.5rem;
+    padding-top: var(--fl-layout-space-2);
   }
 
   .onboarding-header {
     display: grid;
-    gap: 0.75rem;
+    gap: var(--fl-layout-space-3);
   }
 
   .onboarding-back-link {
