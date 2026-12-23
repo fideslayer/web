@@ -47,7 +47,6 @@ export function AgentSuggestedPrompts() {
             className="user-facing-agent-suggestion"
             key={prompt}
             onClick={() => sendAgentPrompt(prompt)}
-            radius="xl"
             size="compact-xs"
             type="button"
             variant="default"
