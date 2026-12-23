@@ -57,6 +57,29 @@ artifact after changing these build-time values; hot reload does not replace the
 startup environment. Release verification must complete the hosted Auth0 email
 OTP flow, callback, authenticated navigation, and one protected API request.
 
+## Auth-service origin (runtime)
+
+The browser calls auth-service directly. `GET /runtime-config.js` hands it the
+auth-service origin, read from the container's runtime environment when the
+server handles the request. Unlike the Auth0 values above, this is not a build
+argument, so one image serves every environment.
+
+- Set `AUTH_SERVICE_PUBLIC_ORIGIN` to the public `https` origin of
+  auth-service, for example `https://auth.example.com`. If it is unset, the
+  server falls back to `AUTH_SERVICE_ORIGIN`.
+- Plain `http` is accepted only for `localhost` or `127.0.0.1` outside
+  production.
+- If the value is unset, empty, not `https`, or only an internal `http`
+  address, the origin is empty and the web client fails closed. It sends no
+  request and no bearer token, and throws a configuration error. Sign-in and
+  registry token minting then fail.
+
+Rollout order: set `AUTH_SERVICE_PUBLIC_ORIGIN` on the web service before, or
+together with, the image that contains the direct browser calls, then restart
+the service. Changing it needs a restart, not a rebuild. Verify after the
+restart that `GET /runtime-config.js` sets `__AUTH_SERVICE_BASE_URL__` to the
+expected `https` origin and not to an empty string.
+
 ## GitHub Actions
 
 GitHub Actions builds and publishes images. Lints, the build and scoped tests run in

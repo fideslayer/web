@@ -3,6 +3,7 @@ import { afterEach, expect, it, vi } from "vitest";
 let access: { baseUrl: string; token: string } | null = null;
 let onMinted: (() => void) | undefined;
 vi.mock("./registry-access", () => ({
+  activeRegistryWorkspaceId: () => null,
   currentRegistryAccess: () => access,
   onRegistryAccessMinted: (listener: () => void) => {
     onMinted = listener;

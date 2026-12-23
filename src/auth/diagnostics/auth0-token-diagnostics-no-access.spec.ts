@@ -1,7 +1,9 @@
 import { afterEach, expect, it, vi } from "vitest";
 vi.mock("../../registry/registry-access", () => ({
+  activeRegistryWorkspaceId: () => null,
   currentRegistryAccess: vi.fn(() => null),
   onRegistryAccessMinted: () => undefined,
+  registryUserEpoch: () => 0,
 }));
 import { currentRegistryAccess } from "../../registry/registry-access";
 import {
