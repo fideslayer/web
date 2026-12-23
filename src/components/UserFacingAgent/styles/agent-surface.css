@@ -17,5 +17,5 @@
    classes. Its calc(var(--radius) - 2px) clamps to 0 at computed value.
    Hard-coded CopilotKit radii are not changed here. Flag-off on production. */
 :root [data-copilotkit] {
-  --radius: 0;
+  --radius: 0rem;
 }
