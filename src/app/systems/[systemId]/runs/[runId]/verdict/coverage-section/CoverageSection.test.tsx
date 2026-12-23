@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { AUTH_SERVICE_263 } from "../../../../../../../stories/coverageData";
-import { ApiError } from "../../../../../../../apiClient";
+import { ApiError } from "../../../../../../../api-client/apiClient";
 import { CoverageSection } from "./CoverageSection";
 
 let gate: {

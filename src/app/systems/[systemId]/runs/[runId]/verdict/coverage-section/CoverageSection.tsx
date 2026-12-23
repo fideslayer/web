@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import { AppHeader } from "../../../../../../AppHeader/AppHeader";
-import { ApiError } from "../../../../../../../apiClient";
+import { ApiError } from "../../../../../../../api-client/apiClient";
 import { useRunEvidenceQuery } from "../../../../../../queries/runDetails";
 import { CoverageVerdict } from "../../../../../../../components/CoverageVerdict/CoverageVerdict";
 import { useCoverageText } from "../../../../../../../components/CoverageVerdict/coverage.translation";
