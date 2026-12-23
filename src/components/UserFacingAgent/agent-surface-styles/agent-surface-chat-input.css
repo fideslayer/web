@@ -6,18 +6,18 @@
 }
 
 .user-facing-agent-chat .copilotKitInput {
-  background: var(--fl-color-bg-inset) !important;
-  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
+  background: var(--fl-color-paper) !important;
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
   box-shadow: none;
-  color: var(--fl-color-text-default);
+  color: var(--fl-color-ink);
 }
 
 .user-facing-agent-chat textarea {
-  color: var(--fl-color-text-default);
+  color: var(--fl-color-ink);
 }
 
 .user-facing-agent-chat textarea::placeholder {
-  color: var(--fl-color-text-muted);
+  color: var(--fl-color-muted);
 }
 
 .user-facing-agent-chat [data-testid="copilot-add-menu-button"] {
@@ -27,6 +27,6 @@
 :root[data-theme="dark"]
   .user-facing-agent-chat
   [data-testid="copilot-send-button"] {
-  background: var(--fl-color-text-default);
-  color: var(--fl-color-bg-default);
+  background: var(--fl-color-ink);
+  color: var(--fl-color-paper);
 }
