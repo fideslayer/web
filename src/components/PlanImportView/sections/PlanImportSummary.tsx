@@ -1,6 +1,6 @@
 import { Badge, SimpleGrid, Text } from "@mantine/core";
 import { useTranslation } from "../../../i18n";
-import type { WorkspaceImportPlan } from "../../../workspaceImportPlan";
+import type { WorkspaceImportPlan } from "../../../workspace-import/workspaceImportPlan";
 
 export function PlanImportSummary({ plan }: { plan: WorkspaceImportPlan }) {
   const { t } = useTranslation();
@@ -41,6 +41,7 @@ export function PlanImportSummary({ plan }: { plan: WorkspaceImportPlan }) {
               item.color === "yellow" ? "plan-import-warning-count" : undefined
             }
             color={item.color}
+            radius={0}
             size="lg"
             variant="light"
           >

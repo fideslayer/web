@@ -7,7 +7,7 @@ import { EnvironmentRow } from "./EnvironmentRow";
 import { SystemMembersManager } from "../system-members/SystemMembersManager";
 import { APP_PATHS } from "../../../app/paths";
 import { useWorkspaceContext } from "../../../auth/workspace-context";
-import { workspaceUrlSegment } from "../../../auth/workspace-url";
+import { workspaceUrlSegment } from "../../../auth/workspace/workspace-url";
 import { useTranslation } from "../../../i18n";
 
 interface SystemCardProps {

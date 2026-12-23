@@ -9,7 +9,7 @@ import {
 } from "../../app/queries/flowsAndRuns";
 import { flowInstructionErrorMessage } from "./instructions-budget/flow-instructions-error";
 import { useTranslation } from "../../i18n";
-import type { SystemRecord } from "../../systems";
+import type { SystemRecord } from "../../system-records/systems";
 import { FidesButton } from "../FidesButton/FidesButton";
 import { FlowReportSelector } from "../FlowReportSelector/FlowReportSelector";
 import { FlowInstructionsField } from "./FlowInstructionsField";

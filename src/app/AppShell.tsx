@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname, useParams, useRouter } from "next/navigation";
 import { ResizableAgentSidebar } from "../agent/sidebar/resizable-agent-sidebar";
 import { useWorkspaceContext } from "../auth/workspace-context";
-import { workspaceUrlSegment } from "../auth/workspace-url";
+import { workspaceUrlSegment } from "../auth/workspace/workspace-url";
 import { selectAgentRuntimeAvailable } from "../features/agent/agent-selectors";
 import { selectSystem } from "../features/system-navigation/system-navigation-slice";
 import { useTranslation } from "../i18n";

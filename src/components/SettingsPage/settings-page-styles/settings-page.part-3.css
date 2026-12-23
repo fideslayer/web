@@ -7,9 +7,9 @@
 
 .use-in-run-link {
   align-items: center;
-  background: var(--fl-color-action-primary-default);
-  border-radius: 0.75rem;
-  color: var(--fl-color-text-on-primary);
+  background: var(--fl-color-ink);
+  border-radius: 0;
+  color: var(--fl-color-paper);
   display: inline-flex;
   justify-content: center;
   padding: var(--fl-layout-space-3) var(--fl-layout-space-3-5);
@@ -50,10 +50,9 @@
 }
 
 .environment-create-modal {
-  background: var(--fl-color-bg-subtle);
-  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
-  border-radius: 1.25rem;
-  box-shadow: var(--fl-elevation-modal);
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
   display: grid;
   gap: var(--fl-layout-space-4);
   max-width: 35rem;

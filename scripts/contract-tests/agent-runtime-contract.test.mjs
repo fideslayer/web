@@ -31,11 +31,11 @@ const appShellLayoutCssUrl = new URL(
 const appStateUrl = new URL("../../src/app/state.tsx", import.meta.url);
 const appUrl = new URL("../../src/next/ApplicationLayout.tsx", import.meta.url);
 const authenticatedAppUrl = new URL(
-  "../../src/auth/AuthenticatedRoute.tsx",
+  "../../src/auth/route-guards/AuthenticatedRoute.tsx",
   import.meta.url,
 );
 const authenticatedSessionProvidersUrl = new URL(
-  "../../src/auth/AuthenticatedSessionProviders.tsx",
+  "../../src/auth/route-guards/AuthenticatedSessionProviders.tsx",
   import.meta.url,
 );
 const authSessionResetUrl = new URL(

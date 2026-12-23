@@ -5,7 +5,7 @@ import type { Flow, SystemReport } from "../../../../../apiTypes";
 import { useTranslation } from "../../../../../i18n";
 
 import { SystemReportEditLink } from "../SystemReportEditLink";
-import { SystemReportFlowUsage } from "../SystemReportFlowUsage";
+import { SystemReportFlowUsage } from "../flow-usage/SystemReportFlowUsage";
 import { SystemReportVersionStatus } from "../SystemReportVersionStatus";
 
 type SystemReportCatalogItemProperties = {

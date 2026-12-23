@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { AuthErrorScreen } from "../../auth/AuthRouteScreens";
+import { AuthErrorScreen } from "../../auth/route-guards/AuthRouteScreens";
 
 const meta = {
   title: "Auth/AuthErrorScreen",

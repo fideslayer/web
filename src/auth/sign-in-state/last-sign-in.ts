@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { LOCAL_STORAGE_KEYS } from "../../localStorageKeys";
+import { LOCAL_STORAGE_KEYS } from "../../local-storage/localStorageKeys";
 
 export type SignInMethod = "email" | "github" | "google";
 

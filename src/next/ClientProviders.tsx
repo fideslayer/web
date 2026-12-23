@@ -6,9 +6,12 @@ import { ErrorBoundary } from "../app/error-pages/error-boundary";
 import { queryClient } from "../app/queries/queryClient";
 import { store } from "../app/store";
 import { I18nProvider } from "../i18n";
-import { initializeBrowserTelemetry, whenPageIsIdle } from "../observability";
-import { initializeProductAnalytics } from "../product-analytics";
-import { initializeThemeMode } from "../theme";
+import {
+  initializeBrowserTelemetry,
+  whenPageIsIdle,
+} from "../observability/observability";
+import { initializeProductAnalytics } from "../product-analytics/product-analytics";
+import { initializeThemeMode } from "../theme-mode/theme";
 
 const LazyFidesThemeProvider = lazy(async () => {
   const { FidesThemeProvider } = await import("../ui/FidesThemeProvider");

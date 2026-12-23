@@ -1,6 +1,6 @@
 import { z } from "zod";
 import type { Flow, SystemReport } from "../../../../../apiTypes";
-import { flowsUsingReport } from "../reportFlowUsage";
+import { flowsUsingReport } from "../flow-usage/reportFlowUsage";
 
 const reportCatalogSearchSchema = z.object({
   query: z.string().max(200).optional(),

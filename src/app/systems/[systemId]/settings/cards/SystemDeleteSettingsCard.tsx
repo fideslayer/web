@@ -1,0 +1,112 @@
+import { useRouter } from "next/navigation";
+import {
+  Alert,
+  Button,
+  Group,
+  Modal,
+  Stack,
+  Text,
+  TextInput,
+} from "@mantine/core";
+import { useState } from "react";
+
+import type { SystemRecord } from "../../../../../system-records/systems";
+import { useTranslation } from "../../../../../i18n";
+import { selectSystem } from "../../../../../features/system-navigation/system-navigation-slice";
+import { useAppDispatch } from "../../../../hooks";
+import { APP_PATHS } from "../../../../paths";
+import { useDeleteSystemMutation } from "../../../../queries/workspaceData";
+
+type SystemDeleteSettingsCardProperties = {
+  system: SystemRecord;
+  workspaceName: string | undefined;
+};
+
+export function SystemDeleteSettingsCard({
+  system,
+  workspaceName,
+}: SystemDeleteSettingsCardProperties) {
+  const router = useRouter();
+  const { t } = useTranslation();
+  const dispatch = useAppDispatch();
+  const deleteSystem = useDeleteSystemMutation();
+  const [confirmationOpen, setConfirmationOpen] = useState(false);
+  const [confirmationName, setConfirmationName] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const canConfirmDeletion =
+    confirmationName === system.name && !deleteSystem.isPending;
+
+  function closeConfirmation() {
+    setConfirmationOpen(false);
+    setConfirmationName("");
+    setError(null);
+  }
+
+  async function confirmDeletion() {
+    if (!canConfirmDeletion) return;
+    setError(null);
+    try {
+      await deleteSystem.mutateAsync(system.id);
+      dispatch(selectSystem(null));
+      closeConfirmation();
+      router.replace(
+        workspaceName
+          ? `/${encodeURIComponent(workspaceName)}`
+          : APP_PATHS.home,
+      );
+    } catch (cause) {
+      setError(
+        cause instanceof Error ? cause.message : t("ui.system.deleteError"),
+      );
+    }
+  }
+
+  return (
+    <>
+      <div className="settings-card settings-danger-card">
+        <Stack gap="sm">
+          <div>
+            <h3>{t("ui.system.deleteTitle")}</h3>
+            <p className="muted">{t("ui.system.deleteDescription")}</p>
+          </div>
+          <Group justify="flex-end">
+            <Button color="red" onClick={() => setConfirmationOpen(true)}>
+              {t("ui.system.deleteAction")}
+            </Button>
+          </Group>
+        </Stack>
+      </div>
+      <Modal
+        centered
+        onClose={closeConfirmation}
+        opened={confirmationOpen}
+        title={t("ui.system.deleteModalTitle")}
+      >
+        <Stack gap="md">
+          <Text>{t("ui.system.deleteModalDescription")}</Text>
+          <Text fw={700}>{system.name}</Text>
+          <TextInput
+            autoFocus
+            label={t("ui.system.deleteConfirmationLabel")}
+            onChange={(event) => setConfirmationName(event.currentTarget.value)}
+            value={confirmationName}
+          />
+          {error ? <Alert color="red">{error}</Alert> : null}
+          <Group justify="flex-end">
+            <Button onClick={closeConfirmation} variant="default">
+              {t("wf.settings.cancel")}
+            </Button>
+            <Button
+              color="red"
+              disabled={!canConfirmDeletion}
+              loading={deleteSystem.isPending}
+              onClick={() => void confirmDeletion()}
+            >
+              {t("ui.system.deleteAction")}
+            </Button>
+          </Group>
+        </Stack>
+      </Modal>
+    </>
+  );
+}

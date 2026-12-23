@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 vi.hoisted(() =>
   vi.stubGlobal("window", { __AUTH_SERVICE_BASE_URL__: "https://auth.test" }),
 );
-import { setAccessTokenProvider } from "../apiClient";
+import { setAccessTokenProvider } from "../api-client/apiClient";
 import { workflowApi } from "./apiWorkflows";
 import {
   getRegistryAccess,

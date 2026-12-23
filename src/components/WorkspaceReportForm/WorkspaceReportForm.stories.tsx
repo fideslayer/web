@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { I18nProvider } from "../../i18n";
 import { WorkspaceReportForm } from "./WorkspaceReportForm";
 
 const meta = {
@@ -10,6 +11,24 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Create: Story = { args: { onSave: async () => {} } };
+
+export const CreateLight: Story = {
+  args: { onSave: async () => {} },
+  parameters: { colorScheme: "light" },
+};
+
+export const CreateHebrew: Story = {
+  args: { onSave: async () => {} },
+  decorators: [
+    (Story) => (
+      <I18nProvider initialLocale="he">
+        <div dir="rtl">
+          <Story />
+        </div>
+      </I18nProvider>
+    ),
+  ],
+};
 
 export const SystemReportWithoutTemplate: Story = {
   args: {

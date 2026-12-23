@@ -3,8 +3,8 @@ import { MantineProvider } from "@mantine/core";
 import { afterEach, expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { I18nProvider } from "../../i18n";
-import { LOCAL_STORAGE_KEYS } from "../../localStorageKeys";
-import { useThemeMode } from "../../theme";
+import { LOCAL_STORAGE_KEYS } from "../../local-storage/localStorageKeys";
+import { useThemeMode } from "../../theme-mode/theme";
 import { ThemeToggle } from "./ThemeToggle";
 
 function InteractiveThemeToggle() {

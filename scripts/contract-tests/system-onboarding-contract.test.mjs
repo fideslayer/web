@@ -15,7 +15,9 @@ test("System onboarding persists through Registry and explains owner-grant failu
   const page = read("app/[workspaceName]/systems/new/page.tsx");
   const workspaceContext = read("auth/workspace-context.tsx");
   const workspaceQuery = read("app/queries/workspaces/useWorkspacesQuery.ts");
-  const translations = read("i18n/workflow.translation.ts");
+  const translations = read(
+    "i18n/workflow-translations/workflow.translation.ts",
+  );
   const generatedRegistry = read("generated/registry.ts");
   const generatedAuthService = read("generated/auth-service.ts");
 

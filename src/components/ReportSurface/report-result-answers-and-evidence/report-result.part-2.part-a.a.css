@@ -26,8 +26,8 @@
   margin: 0;
 }
 .report-disclosure {
-  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
-  border-radius: 0.625rem;
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
   padding: 0.625rem 0.75rem;
 }
 .report-disclosure summary {

@@ -4,7 +4,7 @@ import { APP_PATHS } from "../../../../../../paths";
 import { AppHeader } from "../../../../../../AppHeader/AppHeader";
 import type { FlowReport } from "../../../../../../../apiTypes";
 import { withSearch } from "./report-links";
-import { formatDurationMs } from "../../../../../../../components/ReportSurface/runTiming";
+import { formatDurationMs } from "../../../../../../../components/ReportSurface/timing/runTiming";
 import { type FlowPageModel, flowTimeMs } from "./model/flow-page-model";
 import { FlowEvidence } from "./detail/FlowEvidence";
 import { FlowSteps } from "./detail/FlowSteps";
