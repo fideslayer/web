@@ -1,9 +1,10 @@
 import { spawn } from "node:child_process";
-import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import playwright from "playwright";
+import { userFacingAgentEnabled as agentEnabled } from "../agent-runtime-flag/agent-runtime-flag.mjs";
 import {
   collectHeaderMetrics,
   collectMobileOverflowMetrics,
@@ -13,10 +14,6 @@ import {
 const { chromium } = playwright;
 const repoRoot = fileURLToPath(new URL("../../../..", import.meta.url));
 const appRoot = fileURLToPath(new URL("../..", import.meta.url));
-// The agent checks only apply while the agent is on (src/agent/agentRuntime.ts).
-const agentEnabled = /userFacingAgentEnabled\s*=\s*true/.test(
-  await readFile(join(appRoot, "src", "agent", "agentRuntime.ts"), "utf8"),
-);
 const port = 5187;
 const baseUrl = `http://127.0.0.1:${port}`;
 const screenshotTheme =
