@@ -86,3 +86,13 @@
 .miss-actions .miss-status {
   align-self: flex-start;
 }
+/* Last in the file: it must override the desktop grid above. */
+@media (max-width: 45rem) {
+  .miss-page {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--fl-layout-space-4) var(--fl-layout-space-6);
+  }
+  .miss-facts {
+    grid-template-columns: 1fr;
+  }
+}

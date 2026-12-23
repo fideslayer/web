@@ -36,6 +36,7 @@ export const Dark: Story = {
 };
 
 export const Light: Story = {
+  parameters: { colorScheme: "light" },
   args: {
     theme: "light",
   },

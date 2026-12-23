@@ -14,7 +14,6 @@ const storySurface = (children: ReactNode) => (
     style={{
       background: "var(--fl-color-bg-subtle)",
       border: "1px solid var(--fl-color-border-default)",
-      borderRadius: 16,
       color: "var(--fl-color-text-default)",
       padding: 24,
     }}

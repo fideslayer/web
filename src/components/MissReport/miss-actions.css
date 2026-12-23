@@ -41,12 +41,3 @@
   outline: var(--fl-stroke-width-focus) solid var(--fl-color-focus-ring);
   outline-offset: 0.25rem;
 }
-@media (max-width: 45rem) {
-  .miss-page {
-    grid-template-columns: minmax(0, 1fr);
-    padding: var(--fl-layout-space-4) var(--fl-layout-space-6);
-  }
-  .miss-facts {
-    grid-template-columns: 1fr;
-  }
-}
