@@ -11,20 +11,21 @@ import {
 } from "../../../../src/app/AppHeader/AppHeader";
 import { readEnforcementOffParams } from "../../../../src/app/systems/[systemId]/enforcement-off/enforcement-off-params";
 import { useRunVerdictText } from "../../../../src/app/systems/[systemId]/runs/[runId]/verdict/run-verdict-state";
+import { useSystemRepositoryId } from "../../../../src/app/systems/[systemId]/repository-id/use-system-repository-id";
 import { NotApplicableVerdict } from "../../../../src/components/RunVerdict/NotApplicableVerdict";
 
 export default function NotApplicableClient() {
   const t = useRunVerdictText();
   const params = useParams<Record<string, string>>() ?? {};
   const systemId = decodeURIComponent(params.systemId ?? "");
-  const { repository, pr, sha, repositoryId } =
-    readEnforcementOffParams(useSearchParams());
+  const { repository, pr, sha } = readEnforcementOffParams(useSearchParams());
   const ready = Boolean(repository && pr && sha);
+  const { repositoryId, isResolving } = useSystemRepositoryId(systemId);
   const [copyState, setCopyState] = useState<CopyState>("idle");
   const query = useQuery({
     queryKey: ["not-applicable", systemId, repository, pr, sha, repositoryId],
     queryFn: () => systemApi.getNotApplicable(systemId, pr, sha, repositoryId),
-    enabled: Boolean(systemId) && ready,
+    enabled: Boolean(systemId) && ready && !isResolving,
   });
 
   async function copyAgentPrompt() {

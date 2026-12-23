@@ -1,14 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useSearchParams } from "next/navigation";
 import { requestApi } from "../../../../../../../api-client/apiClient";
-import { withRepositoryId } from "../../../../../../../api-modules/systems";
-import { reportStartFailure } from "../../../../../../../telemetry/start-runs-failure";
-import { readEnforcementOffParams } from "../../../../enforcement-off/enforcement-off-params";
 import type { Evidence } from "../../../../../../../apiTypes";
 import type {
   CoverageItem,
   Reviewer,
 } from "../../../../../../../coverage/coverage-types";
+import { withRepositoryId } from "../../../../../../../api-modules/systems";
+import { useSystemRepositoryId } from "../../../../repository-id/use-system-repository-id";
 
 /** The registry gate verdict for a commit, with the coverage list added by the trustworthy-verdict epic. */
 export type CoverageGate = {
@@ -26,7 +24,7 @@ const systemPath = (systemId: string) =>
  * @param sha
  */
 export function useCoverageQuery(systemId: string, sha: string) {
-  const { repositoryId } = readEnforcementOffParams(useSearchParams());
+  const { repositoryId, isResolving } = useSystemRepositoryId(systemId);
   return useQuery({
     queryKey: ["pr-validation", systemId, sha, repositoryId],
     queryFn: () =>
@@ -38,7 +36,7 @@ export function useCoverageQuery(systemId: string, sha: string) {
           repositoryId,
         ),
       ),
-    enabled: Boolean(systemId) && /^[0-9a-f]{40}$/.test(sha),
+    enabled: Boolean(systemId) && /^[0-9a-f]{40}$/.test(sha) && !isResolving,
     retry: false,
   });
 }
@@ -50,7 +48,7 @@ export function useCoverageQuery(systemId: string, sha: string) {
  */
 export function useStartMissingRuns(systemId: string, sha: string) {
   const client = useQueryClient();
-  const { repositoryId } = readEnforcementOffParams(useSearchParams());
+  const { repositoryId } = useSystemRepositoryId(systemId);
   return useMutation({
     mutationFn: () =>
       requestApi<{ started: { flow_id: string; run_id: string }[] }>(
@@ -61,9 +59,7 @@ export function useStartMissingRuns(systemId: string, sha: string) {
           repositoryId,
         ),
         { method: "POST" },
-      ).catch((error: unknown) => {
-        throw reportStartFailure(error);
-      }),
+      ),
     onSuccess: () =>
       client.invalidateQueries({ queryKey: ["pr-validation", systemId, sha] }),
   });

@@ -15,9 +15,6 @@ const RUN_VERDICT_TRANSLATIONS = {
       "Loading the registry verdict for this commit.",
     "ui.runVerdict.gateErrorBody":
       "The registry verdict could not be loaded. Reload the page to try again.",
-    "ui.runVerdict.startFailed":
-      "🙈 Oops, we could not confirm that the runs started. Reason: “{reason}”. Press the button to try again.",
-    "ui.runVerdict.traceCode": "Trace code: {code}",
     "ui.runVerdict.progressLabel": "Run progress",
     "ui.runVerdict.phaseComplete": "Complete",
     "ui.runVerdict.liveLogLabel": "Live log",

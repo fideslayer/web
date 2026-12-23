@@ -27,10 +27,11 @@ export type NotApplicableView = {
   reason: string;
 };
 
-/** Adds the registry repository_id query parameter when the page URL has it. */
-export function withRepositoryId(path: string, repositoryId?: string) {
-  return repositoryId ? `${path}&repository_id=${repositoryId}` : path;
-}
+/** Adds the repository_id query value to a path that already has a `?`. */
+export const withRepositoryId = (path: string, repositoryId?: string) =>
+  repositoryId
+    ? `${path}&repository_id=${encodeURIComponent(repositoryId)}`
+    : path;
 
 export const systemApi = {
   getNotApplicable: (

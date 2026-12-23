@@ -1,6 +1,5 @@
 import { OTLPTraceExporter } from "@opentelemetry/exporter-trace-otlp-http";
 import { browserEvents, opaqueId } from "../agent/browser-telemetry";
-import { START_RUNS_FAILED_SPAN } from "./start-runs-failure";
 
 type ExportSpans = Parameters<OTLPTraceExporter["export"]>[0];
 
@@ -52,10 +51,7 @@ export function redactBrowserSpans(spans: ExportSpans): ExportSpans {
       droppedAttributesCount: span.droppedAttributesCount,
       droppedEventsCount: span.droppedEventsCount,
       droppedLinksCount: span.droppedLinksCount,
-      name:
-        agentEvent || span.name === START_RUNS_FAILED_SPAN
-          ? span.name
-          : "browser.request",
+      name: agentEvent ? span.name : "browser.request",
       attributes,
       events: [],
       links: [],

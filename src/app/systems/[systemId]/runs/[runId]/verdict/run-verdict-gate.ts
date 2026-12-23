@@ -1,8 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "next/navigation";
-import { withRepositoryId } from "../../../../../../api-modules/systems";
-import { readEnforcementOffParams } from "../../../enforcement-off/enforcement-off-params";
 import { ApiError, requestApi } from "../../../../../../api-client/apiClient";
+import { withRepositoryId } from "../../../../../../api-modules/systems";
+import { useSystemRepositoryId } from "../../../repository-id/use-system-repository-id";
 
 /** The registry gate verdict for one commit, read from GET /api/v1/systems/{id}/pr-validations?sha=. */
 export type GateVerdict = {
@@ -28,10 +28,9 @@ export type GateState =
  * @param systemId
  */
 export function useGateVerdictState(systemId: string): GateState {
-  const search = useSearchParams();
-  const commitSha = search?.get("sha") ?? "";
-  const { repositoryId } = readEnforcementOffParams(search);
+  const commitSha = useSearchParams()?.get("sha") ?? "";
   const enabled = Boolean(systemId) && /^[0-9a-f]{40}$/.test(commitSha);
+  const { repositoryId, isResolving } = useSystemRepositoryId(systemId);
   const gateQuery = useQuery({
     queryKey: ["pr-validation", systemId, commitSha, repositoryId],
     queryFn: () =>
@@ -44,7 +43,7 @@ export function useGateVerdictState(systemId: string): GateState {
           repositoryId,
         ),
       ),
-    enabled,
+    enabled: enabled && !isResolving,
     retry: false,
     refetchInterval: (query) =>
       query.state.data?.status === "pending" ? 10000 : false,
