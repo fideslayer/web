@@ -52,9 +52,6 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
-.user-facing-agent-kicker:dir(rtl) {
-  letter-spacing: 0;
-}
 
 [dir="rtl"] .user-facing-agent-kicker {
   letter-spacing: normal;
