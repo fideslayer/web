@@ -3,7 +3,10 @@ import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import NotApplicableClient from "../../../../../app/systems/[systemId]/not-applicable/NotApplicableClient";
 import { I18nProvider } from "../../../../i18n";
-import { useCoverageQuery, useStartMissingRuns } from "../runs/[runId]/verdict/coverage-section/coverage-queries";
+import {
+  useCoverageQuery,
+  useStartMissingRuns,
+} from "../runs/[runId]/verdict/coverage-section/coverage-queries";
 import { useGateVerdictState } from "../runs/[runId]/verdict/run-verdict-gate";
 
 const sha = "a".repeat(40);
@@ -19,16 +22,13 @@ vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(search),
 }));
 vi.mock("../../../AppHeader/AppHeader", () => ({ AppHeader: () => null }));
-vi.mock(
-  "../../../../registry/registry-access",
-  async (importActual) => ({
-    ...(await importActual<
-      typeof import("../../../../registry/registry-access")
-    >()),
-    getRegistryAccess: () =>
-      Promise.resolve({ baseUrl: "https://registry.test", token: null }),
-  }),
-);
+vi.mock("../../../../registry/registry-access", async (importActual) => ({
+  ...(await importActual<
+    typeof import("../../../../registry/registry-access")
+  >()),
+  getRegistryAccess: () =>
+    Promise.resolve({ baseUrl: "https://registry.test", token: null }),
+}));
 
 function Probe() {
   useGateVerdictState("sys-1");
