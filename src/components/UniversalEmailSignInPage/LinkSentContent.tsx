@@ -1,3 +1,4 @@
+import { VisuallyHidden } from "@mantine/core";
 import { detectInboxProvider } from "../../auth/email-links/inbox-providers";
 import type { ReactNode } from "react";
 import { SwissAuthLayout } from "../../auth/swiss-layout/SwissAuthLayout";
@@ -8,21 +9,24 @@ import "./styles/universal-email-sign-in.css";
 import "./styles/universal-email-link-sent.css";
 import "./styles/universal-email-link-sent-track.css";
 
-// Sent, waiting for the click (current), signed in.
+// Sent, click the link (current), signed in.
 function LinkSentTrack({ copy }: { copy: EmailSignInCopy }) {
   return (
     <ol className="ue-track">
       <li className="ue-track-step ue-track-done">
         <span className="ue-track-dot" aria-hidden="true" />
         <span className="swiss-auth-label">{copy.stepSent}</span>
+        <VisuallyHidden component="span">{copy.stepDone}</VisuallyHidden>
       </li>
       <li className="ue-track-step ue-track-current" aria-current="step">
         <span className="ue-track-dot" aria-hidden="true" />
-        <span className="swiss-auth-label">{copy.stepWaiting}</span>
+        <span className="swiss-auth-label">{copy.stepClick}</span>
+        <VisuallyHidden component="span">{copy.stepNotDone}</VisuallyHidden>
       </li>
       <li className="ue-track-step">
         <span className="ue-track-dot" aria-hidden="true" />
         <span className="swiss-auth-label">{copy.stepSignedIn}</span>
+        <VisuallyHidden component="span">{copy.stepNotDone}</VisuallyHidden>
       </li>
     </ol>
   );
@@ -56,20 +60,22 @@ export function LinkSentScreen({
         <p className="swiss-auth-body-text">
           {fillEmail(copy.checkInboxDetail, email)}
         </p>
-        <p className="ue-visually-hidden" role="status">
+        <VisuallyHidden component="p" role="status">
           {fillEmail(copy.sentTo, email)}
-        </p>
+        </VisuallyHidden>
         <LinkSentTrack copy={copy} />
-        {/* An unknown mail domain opens the default mail app. */}
-        <a
-          className="ue-button ue-button-go"
-          href={detected?.url ?? "mailto:"}
-          target={detected ? "_blank" : undefined}
-          rel={detected ? "noopener noreferrer" : undefined}
-        >
-          {copy.openInbox}
-          <ArrowIcon />
-        </a>
+        {/* An unknown mail domain has no inbox URL, so it gets no button. */}
+        {detected && (
+          <a
+            className="ue-button ue-button-go"
+            href={detected.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {copy.openInbox}
+            <ArrowIcon />
+          </a>
+        )}
         <button
           className="ue-text-link"
           type="button"

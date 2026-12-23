@@ -16,8 +16,10 @@ export type EmailSignInCopy = {
   checkInboxStep: string;
   checkInboxTitle: string;
   stepSent: string;
-  stepWaiting: string;
+  stepClick: string;
   stepSignedIn: string;
+  stepDone: string;
+  stepNotDone: string;
   checkInboxDetail: string;
   spam: string;
   openInbox: string;
@@ -40,10 +42,12 @@ export const EMAIL_SIGN_IN_COPY: Record<Locale, EmailSignInCopy> = {
     checkInboxStep: "Check inbox",
     checkInboxTitle: "Almost signed in",
     stepSent: "Link sent",
-    stepWaiting: "Waiting for your click",
+    stepClick: "Click the link in your email",
     stepSignedIn: "Signed in",
+    stepDone: "Done",
+    stepNotDone: "Not done yet",
     checkInboxDetail: "Click the link we sent to {email}",
-    spam: "Check your spam folder too.",
+    spam: "It may take a few seconds to arrive. Check your spam folder too.",
     openInbox: "Open inbox",
     differentEmail: "Use a different email",
     emailPlaceholder: "name@company.com",
@@ -64,10 +68,12 @@ export const EMAIL_SIGN_IN_COPY: Record<Locale, EmailSignInCopy> = {
     checkInboxStep: "Revisar bandeja",
     checkInboxTitle: "Ya casi estás dentro",
     stepSent: "Enlace enviado",
-    stepWaiting: "Esperando tu clic",
+    stepClick: "Haz clic en el enlace del correo",
     stepSignedIn: "Sesión iniciada",
+    stepDone: "Completado",
+    stepNotDone: "Pendiente",
     checkInboxDetail: "Haz clic en el enlace que enviamos a {email}",
-    spam: "Revisa también la carpeta de spam.",
+    spam: "Puede tardar unos segundos en llegar. Revisa también la carpeta de spam.",
     openInbox: "Abrir bandeja",
     differentEmail: "Usar otro correo",
     emailPlaceholder: "name@company.com",
@@ -86,10 +92,12 @@ export const EMAIL_SIGN_IN_COPY: Record<Locale, EmailSignInCopy> = {
     checkInboxStep: "בדיקת תיבת הדואר",
     checkInboxTitle: "כמעט בפנים",
     stepSent: "הקישור נשלח",
-    stepWaiting: "ממתינים ללחיצה",
+    stepClick: "יש ללחוץ על הקישור באימייל",
     stepSignedIn: "מחוברים",
+    stepDone: "הושלם",
+    stepNotDone: "טרם הושלם",
     checkInboxDetail: "יש ללחוץ על הקישור ששלחנו אל {email}",
-    spam: "יש לבדוק גם בתיקיית הספאם.",
+    spam: "ייתכן שייקח כמה שניות עד שיגיע. יש לבדוק גם בתיקיית הספאם.",
     openInbox: "פתיחת תיבת הדואר",
     differentEmail: "שימוש בכתובת אחרת",
     emailPlaceholder: "name@company.com",
@@ -108,10 +116,12 @@ export const EMAIL_SIGN_IN_COPY: Record<Locale, EmailSignInCopy> = {
     checkInboxStep: "इनबॉक्स जाँचें",
     checkInboxTitle: "साइन इन लगभग पूरा",
     stepSent: "लिंक भेजा गया",
-    stepWaiting: "आपके क्लिक का इंतज़ार",
+    stepClick: "अपने ईमेल में लिंक पर क्लिक करें",
     stepSignedIn: "साइन इन पूरा",
+    stepDone: "पूरा हुआ",
+    stepNotDone: "अभी बाकी",
     checkInboxDetail: "{email} पर भेजे गए लिंक पर क्लिक करें",
-    spam: "अपना स्पैम फ़ोल्डर भी जाँचें।",
+    spam: "इसे पहुँचने में कुछ सेकंड लग सकते हैं। अपना स्पैम फ़ोल्डर भी जाँचें।",
     openInbox: "इनबॉक्स खोलें",
     differentEmail: "किसी और ईमेल का उपयोग करें",
     emailPlaceholder: "name@company.com",

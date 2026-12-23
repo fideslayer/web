@@ -1,4 +1,4 @@
-import type { ReactElement } from "react";
+import { MantineProvider } from "@mantine/core";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, test, vi } from "vitest";
 import { page } from "vitest/browser";
@@ -24,15 +24,26 @@ afterEach(() => {
   container = undefined;
 });
 
-function mount(element: ReactElement) {
+function mount(
+  props: Partial<Parameters<typeof UniversalEmailSignIn>[0]> = {},
+) {
   container = document.createElement("div");
   document.body.append(container);
   root = createRoot(container);
-  root.render(<I18nProvider initialLocale="en">{element}</I18nProvider>);
+  root.render(
+    <MantineProvider>
+      <I18nProvider initialLocale="en">
+        <UniversalEmailSignIn
+          loginWithRedirect={() => Promise.resolve()}
+          {...props}
+        />
+      </I18nProvider>
+    </MantineProvider>,
+  );
 }
 
 test("a failed link send shows the send error and keeps the address", async () => {
-  mount(<UniversalEmailSignIn loginWithRedirect={() => Promise.resolve()} />);
+  mount();
 
   await page.getByLabelText("Email address").fill("dev@acme.dev");
   await page.getByRole("button", { name: "Email me a link" }).click();
@@ -49,7 +60,7 @@ test("a failed link send shows the send error and keeps the address", async () =
 });
 
 test("the email field takes keyboard focus and Enter sends the link", async () => {
-  mount(<UniversalEmailSignIn loginWithRedirect={() => Promise.resolve()} />);
+  mount();
 
   const field = page.getByLabelText("Email address");
   await field.fill("dev@acme.dev");
@@ -69,7 +80,7 @@ test("the email field takes keyboard focus and Enter sends the link", async () =
 });
 
 test("Email me a code sends the code and opens the code entry", async () => {
-  mount(<UniversalEmailSignIn loginWithRedirect={() => Promise.resolve()} />);
+  mount();
 
   await page.getByLabelText("Email address").fill(" dev@acme.dev ");
   await page.getByRole("button", { name: "Email me a code" }).click();
@@ -92,7 +103,7 @@ test("Email me a code sends the code and opens the code entry", async () => {
 
 test("a failed code send stays on the email step and says so", async () => {
   sendMock.mockRejectedValueOnce(new EmailCodeError("error"));
-  mount(<UniversalEmailSignIn loginWithRedirect={() => Promise.resolve()} />);
+  mount();
 
   await page.getByLabelText("Email address").fill("dev@acme.dev");
   await page.getByRole("button", { name: "Email me a code" }).click();
@@ -104,22 +115,36 @@ test("a failed code send stays on the email step and says so", async () => {
 });
 
 test("the link sent state offers the detected inbox and a way back", async () => {
-  mount(
-    <UniversalEmailSignIn
-      initialEmail="dev@gmail.com"
-      initialLinkSent
-      loginWithRedirect={() => Promise.resolve()}
-    />,
-  );
+  mount({ initialEmail: "dev@gmail.com", initialLinkSent: true });
 
   await expect
     .element(page.getByRole("heading", { level: 1, name: "Almost signed in" }))
     .toBeVisible();
-  await expect.element(page.getByText("Waiting for your click")).toBeVisible();
+  await expect
+    .element(page.getByRole("status"))
+    .toHaveTextContent("Link sent to dev@gmail.com");
+  const steps = page.getByRole("listitem");
+  await expect.element(steps.nth(0)).toHaveTextContent("Link sentDone");
+  await expect
+    .element(steps.nth(1))
+    .toHaveTextContent("Click the link in your emailNot done yet");
+  await expect.element(steps.nth(1)).toHaveAttribute("aria-current", "step");
+  await expect.element(steps.nth(2)).toHaveTextContent("Signed inNot done yet");
   await expect
     .element(page.getByRole("link", { name: "Open inbox" }))
     .toHaveAttribute("href", "https://mail.google.com/mail/u/0/#inbox");
   await expect
     .element(page.getByRole("button", { name: "Use a different email" }))
     .toBeVisible();
+});
+
+test("an unknown mail domain gets no inbox button and can go back", async () => {
+  mount({ initialEmail: "dev@acme.dev", initialLinkSent: true });
+  const back = page.getByRole("button", { name: "Use a different email" });
+  await expect.element(back).toBeVisible();
+  expect(page.getByRole("link", { name: "Open inbox" }).query()).toBeNull();
+  await back.click();
+  await expect
+    .element(page.getByLabelText("Email address"))
+    .toHaveValue("dev@acme.dev");
 });

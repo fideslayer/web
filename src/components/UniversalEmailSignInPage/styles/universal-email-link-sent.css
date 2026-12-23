@@ -17,15 +17,6 @@
   justify-content: center;
   text-decoration: none;
 }
-.ue-visually-hidden {
-  clip-path: inset(50%);
-  height: var(--fl-stroke-width-default);
-  margin: 0;
-  overflow: hidden;
-  position: absolute;
-  white-space: nowrap;
-  width: var(--fl-stroke-width-default);
-}
 @media (max-width: 47.9375rem) {
   .ue-link-sent .ue-button-go {
     align-self: stretch;
