@@ -19,7 +19,6 @@ export type EmailSignInCopy = {
   stepClick: string;
   stepSignedIn: string;
   stepDone: string;
-  stepNotDone: string;
   checkInboxDetail: string;
   spam: string;
   openInbox: string;
@@ -45,7 +44,6 @@ export const EMAIL_SIGN_IN_COPY: Record<Locale, EmailSignInCopy> = {
     stepClick: "Click the link in your email",
     stepSignedIn: "Signed in",
     stepDone: "Done",
-    stepNotDone: "Not done yet",
     checkInboxDetail: "Click the link we sent to {email}",
     spam: "It may take a few seconds to arrive. Check your spam folder too.",
     openInbox: "Open inbox",
@@ -71,7 +69,6 @@ export const EMAIL_SIGN_IN_COPY: Record<Locale, EmailSignInCopy> = {
     stepClick: "Haz clic en el enlace del correo",
     stepSignedIn: "Sesión iniciada",
     stepDone: "Completado",
-    stepNotDone: "Pendiente",
     checkInboxDetail: "Haz clic en el enlace que enviamos a {email}",
     spam: "Puede tardar unos segundos en llegar. Revisa también la carpeta de spam.",
     openInbox: "Abrir bandeja",
@@ -95,7 +92,6 @@ export const EMAIL_SIGN_IN_COPY: Record<Locale, EmailSignInCopy> = {
     stepClick: "יש ללחוץ על הקישור באימייל",
     stepSignedIn: "מחוברים",
     stepDone: "הושלם",
-    stepNotDone: "טרם הושלם",
     checkInboxDetail: "יש ללחוץ על הקישור ששלחנו אל {email}",
     spam: "ייתכן שייקח כמה שניות עד שיגיע. יש לבדוק גם בתיקיית הספאם.",
     openInbox: "פתיחת תיבת הדואר",
@@ -119,7 +115,6 @@ export const EMAIL_SIGN_IN_COPY: Record<Locale, EmailSignInCopy> = {
     stepClick: "अपने ईमेल में लिंक पर क्लिक करें",
     stepSignedIn: "साइन इन पूरा",
     stepDone: "पूरा हुआ",
-    stepNotDone: "अभी बाकी",
     checkInboxDetail: "{email} पर भेजे गए लिंक पर क्लिक करें",
     spam: "इसे पहुँचने में कुछ सेकंड लग सकते हैं। अपना स्पैम फ़ोल्डर भी जाँचें।",
     openInbox: "इनबॉक्स खोलें",

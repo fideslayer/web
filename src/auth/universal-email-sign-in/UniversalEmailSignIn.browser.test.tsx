@@ -127,9 +127,9 @@ test("the link sent state offers the detected inbox and a way back", async () =>
   await expect.element(steps.nth(0)).toHaveTextContent("Link sentDone");
   await expect
     .element(steps.nth(1))
-    .toHaveTextContent("Click the link in your emailNot done yet");
+    .toHaveTextContent("Click the link in your email");
   await expect.element(steps.nth(1)).toHaveAttribute("aria-current", "step");
-  await expect.element(steps.nth(2)).toHaveTextContent("Signed inNot done yet");
+  await expect.element(steps.nth(2)).toHaveTextContent("Signed in");
   await expect
     .element(page.getByRole("link", { name: "Open inbox" }))
     .toHaveAttribute("href", "https://mail.google.com/mail/u/0/#inbox");
@@ -138,11 +138,11 @@ test("the link sent state offers the detected inbox and a way back", async () =>
     .toBeVisible();
 });
 
-test("an unknown mail domain gets no inbox button and can go back", async () => {
+test("an unknown mail domain opens the mail app and can go back", async () => {
   mount({ initialEmail: "dev@acme.dev", initialLinkSent: true });
   const back = page.getByRole("button", { name: "Use a different email" });
-  await expect.element(back).toBeVisible();
-  expect(page.getByRole("link", { name: "Open inbox" }).query()).toBeNull();
+  const inbox = page.getByRole("link", { name: "Open inbox" });
+  await expect.element(inbox).toHaveAttribute("href", "mailto:");
   await back.click();
   await expect
     .element(page.getByLabelText("Email address"))
