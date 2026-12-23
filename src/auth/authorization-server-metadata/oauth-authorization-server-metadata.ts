@@ -45,7 +45,6 @@ function buildAuth0Metadata(
 ): AuthorizationServerMetadata {
   const domain = env.MCP_AUTH0_DOMAIN ?? env.VITE_AUTH0_DOMAIN ?? "";
   return {
-    authorization_endpoint: `${issuer}/oauth/mcp/authorize`,
     code_challenge_methods_supported: ["S256"],
     grant_types_supported: ["authorization_code"],
     issuer,
@@ -81,9 +80,9 @@ async function buildOidcMetadata(
     return null;
   }
 
+  // No authorization_endpoint: the web origin does not advertise the MCP approval page (#936).
+  // MCP clients get the gateway's own metadata from the gateway origin.
   return {
-    // The MCP authorize page stays in this app. The IdP has no equivalent page for it.
-    authorization_endpoint: `${issuer}/oauth/mcp/authorize`,
     code_challenge_methods_supported: ["S256"],
     grant_types_supported: ["authorization_code"],
     issuer,
