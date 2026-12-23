@@ -55,21 +55,25 @@ export function useEnvironmentSettingsDraftActions({
     setCreateError: (value: string) => void,
     snapshot: EnvironmentSettingsState,
   ) => {
-    if (
-      snapshot.environments.some(
+    const isDuplicate = (environments: EnvironmentPromptDraft[]) =>
+      environments.some(
         (environment) =>
           environment.systemId === systemId && environment.name.trim() === name,
-      )
-    ) {
+      );
+    if (isDuplicate(snapshot.environments)) {
       setCreateError(`Environment name ${name} already exists.`);
       return false;
     }
-    const id = uniqueEnvironmentId(snapshot.environments, name);
-    mutate((current) => ({
-      ...current,
-      selectedEnvironment: id,
-      environments: [...current.environments, { id, systemId, name, prompt }],
-    }));
+    // The updater re-checks the latest queued state, so a stale snapshot cannot add a duplicate.
+    mutate((current) => {
+      if (isDuplicate(current.environments)) return current;
+      const id = uniqueEnvironmentId(current.environments, name);
+      return {
+        ...current,
+        selectedEnvironment: id,
+        environments: [...current.environments, { id, systemId, name, prompt }],
+      };
+    });
     return true;
   };
   return { addEnvironment, remove, select, update };

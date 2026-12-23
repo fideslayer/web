@@ -86,4 +86,36 @@ describe("addEnvironment", () => {
     );
     expect(setState).not.toHaveBeenCalled();
   });
+
+  it("does not add a duplicate when the queued state already has the name", () => {
+    const { actions, setCreateError, setState } = setup();
+
+    const added = actions.addEnvironment(
+      undefined,
+      "Production",
+      "run production",
+      setCreateError,
+      snapshot,
+    );
+    const updater = setState.mock.calls[0][0] as (
+      current: EnvironmentSettingsState,
+    ) => EnvironmentSettingsState;
+    const queued: EnvironmentSettingsState = {
+      selectedEnvironment: "production",
+      environments: [
+        ...snapshot.environments,
+        {
+          id: "production",
+          name: "Production",
+          prompt: "earlier",
+          systemId: undefined,
+        },
+      ],
+    };
+    const next = updater(queued);
+
+    expect(added).toBe(true);
+    expect(next).toBe(queued);
+    expect(next.environments).toHaveLength(2);
+  });
 });
