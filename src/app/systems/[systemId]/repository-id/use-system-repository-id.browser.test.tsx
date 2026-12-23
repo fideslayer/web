@@ -83,6 +83,16 @@ function mount(client = new QueryClient()) {
 }
 
 const gateUrl = `${base}/pr-validations?sha=${sha}`;
+const notApplicableUrl = `${base}/pr-validations/not-applicable?pr_number=7&sha=${sha}`;
+
+async function expectGateAndNotApplicableOnce() {
+  await vi.waitFor(() =>
+    expect(registry()).toEqual(
+      expect.arrayContaining([gateUrl, notApplicableUrl]),
+    ),
+  );
+  expect(registry()).toHaveLength(2);
+}
 
 test("(a) sends the linked repository_id on every registry call", async () => {
   search = `repository=ACME/Web&pr=7&sha=${sha}`;
@@ -109,29 +119,32 @@ test("(b) sends no repository_id when the URL repository is not linked", async (
   mount();
   await vi.waitFor(() => expect(urls()).toContain(gateUrl));
   expect(lists()).toHaveLength(1);
-  expect(urls().some((url) => url.includes("repository_id"))).toBe(false);
+  await expectGateAndNotApplicableOnce();
 });
 
 test("(c) never requests the list when the URL has no repository", async () => {
   search = `pr=7&sha=${sha}`;
   mount();
-  await vi.waitFor(() => expect(urls()).toContain(gateUrl));
+  await vi.waitFor(() => expect(registry()).toContain(gateUrl));
   expect(lists()).toEqual([]);
-  expect(urls().some((url) => url.includes("repository_id"))).toBe(false);
+  expect(registry()).toEqual([gateUrl]);
 });
 
-test("(d) a failed list sends no repository_id and is asked again on the next mount", async () => {
-  listAnswer = () => new Response("boom", { status: 500 });
-  search = `repository=acme/web&pr=7&sha=${sha}`;
-  const client = new QueryClient();
-  mount(client);
-  await vi.waitFor(() => expect(urls()).toContain(gateUrl));
-  expect(lists()).toHaveLength(1);
-  expect(urls().some((url) => url.includes("repository_id"))).toBe(false);
+test.each([404, 500])(
+  "(d) a list that answers %i sends no repository_id and is asked again",
+  async (status) => {
+    listAnswer = () => new Response("boom", { status });
+    search = `repository=acme/web&pr=7&sha=${sha}`;
+    const client = new QueryClient();
+    mount(client);
+    await vi.waitFor(() => expect(urls()).toContain(gateUrl));
+    expect(lists()).toHaveLength(1);
+    await expectGateAndNotApplicableOnce();
 
-  root.unmount();
-  root = createRoot(container);
-  listAnswer = () => Response.json(linked);
-  mount(client);
-  await vi.waitFor(() => expect(lists()).toHaveLength(2));
-});
+    root.unmount();
+    root = createRoot(container);
+    listAnswer = () => Response.json(linked);
+    mount(client);
+    await vi.waitFor(() => expect(lists()).toHaveLength(2));
+  },
+);
