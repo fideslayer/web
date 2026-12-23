@@ -17,6 +17,8 @@ export const COVERAGE_LOCALES: Record<string, Record<string, string>> = {
       "{count} de {total} áreas cambiadas nunca se comprobaron.",
     "ui.coverage.reasonNotCheckedYet":
       "{count} de {total} áreas cambiadas aún no se han comprobado.",
+    "ui.coverage.wordRunning": "EN CURSO",
+    "ui.coverage.wordPending": "PENDIENTE",
     "ui.coverage.reasonFailed":
       "{count} de {total} áreas cambiadas fallaron su comprobación.",
     "ui.coverage.reasonNoPlan":
@@ -58,6 +60,8 @@ export const COVERAGE_LOCALES: Record<string, Record<string, string>> = {
       "{count} מתוך {total} אזורים ששונו לא נבדקו אף פעם.",
     "ui.coverage.reasonNotCheckedYet":
       "{count} מתוך {total} אזורים ששונו עדיין לא נבדקו.",
+    "ui.coverage.wordRunning": "רץ",
+    "ui.coverage.wordPending": "ממתין",
     "ui.coverage.reasonFailed":
       "{count} מתוך {total} אזורים ששונו נכשלו בבדיקה.",
     "ui.coverage.reasonNoPlan": "אין אזורים מתוכננים ל-PR הזה.",
@@ -97,6 +101,8 @@ export const COVERAGE_LOCALES: Record<string, Record<string, string>> = {
       "{total} में से {count} बदले गए क्षेत्र कभी नहीं जांचे गए।",
     "ui.coverage.reasonNotCheckedYet":
       "{total} में से {count} बदले गए क्षेत्रों की जाँच अभी नहीं हुई है।",
+    "ui.coverage.wordRunning": "चल रहा है",
+    "ui.coverage.wordPending": "लंबित",
     "ui.coverage.reasonFailed":
       "{total} में से {count} बदले गए क्षेत्रों की जांच विफल रही।",
     "ui.coverage.reasonNoPlan": "इस PR के लिए कोई बदला हुआ क्षेत्र योजना में नहीं है।",

@@ -40,6 +40,13 @@ const COVERAGE_EN = {
   "ui.coverage.nothingLeft": "Nothing left to run.",
   "ui.coverage.startOne": "Start 1 missing run",
   "ui.coverage.startMany": "Start {count} missing runs",
+  "ui.coverage.wordRunning": "RUNNING",
+  "ui.coverage.wordPending": "PENDING",
+  "ui.coverage.loading": "Loading the verdict for this commit.",
+  "ui.coverage.errorTitle": "The verdict could not be loaded",
+  "ui.coverage.errorBody":
+    "This is not something you did. Reload the page to try again.",
+  "ui.coverage.traceCode": "Trace code {code}",
 };
 
 const COVERAGE_TRANSLATIONS: Record<string, Record<string, string>> = {

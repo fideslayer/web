@@ -58,8 +58,15 @@ export function CoverageVerdict({
           className={`vcov-word vcov-word-${unfinished ?? summary.state}`}
           id="vcov-word"
         >
-          {unfinished?.toUpperCase() ??
-            (summary.state === "go" ? "GO" : "NO-GO")}
+          {unfinished
+            ? t(
+                unfinished === "running"
+                  ? "ui.coverage.wordRunning"
+                  : "ui.coverage.wordPending",
+              )
+            : summary.state === "go"
+              ? "GO"
+              : "NO-GO"}
         </h1>
         <p className="vcov-reason">{reason}</p>
         <table className="vcov-table" aria-label={t("ui.coverage.tableLabel")}>

@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { evidenceCounts, readReviewer } from "./coverage-queries";
+import {
+  evidenceCounts,
+  gateStatusKind,
+  readReviewer,
+  unfinishedWordOf,
+} from "./coverage-queries";
 
 describe("readReviewer", () => {
   it("returns null when nobody reviewed", () => {
@@ -33,5 +38,29 @@ describe("evidenceCounts", () => {
         run: { steps: [{ note: "a" }, {}, { note: "b" }] },
       }),
     ).toEqual({ files: 2, notes: 2 });
+  });
+});
+
+describe("gateStatusKind", () => {
+  it("sorts the gate statuses", () => {
+    expect(gateStatusKind(undefined)).toBe("loading");
+    expect(gateStatusKind("pending")).toBe("pending");
+    expect(gateStatusKind("approved")).toBe("settled");
+    expect(gateStatusKind("failed")).toBe("settled");
+    expect(gateStatusKind("rejected")).toBe("settled");
+    expect(gateStatusKind("something-new")).toBe("unknown");
+  });
+});
+
+describe("unfinishedWordOf", () => {
+  it("shows RUNNING while the run works and PENDING once it waits", () => {
+    expect(unfinishedWordOf("initializing")).toBe("running");
+    expect(unfinishedWordOf("running")).toBe("running");
+    expect(unfinishedWordOf("ready")).toBe("pending");
+    expect(unfinishedWordOf("done")).toBe("pending");
+  });
+  it("returns null for a run status it does not know", () => {
+    expect(unfinishedWordOf("mystery")).toBeNull();
+    expect(unfinishedWordOf(undefined)).toBeNull();
   });
 });
