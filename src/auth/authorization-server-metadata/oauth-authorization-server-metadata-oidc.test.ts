@@ -51,6 +51,46 @@ describe("authorization server metadata in oidc mode", () => {
     expect(JSON.stringify(metadata)).not.toContain("ignored.example.com");
   });
 
+  it("fetches discovery from OIDC_AUTHORITY_INTERNAL_URL and keeps the public issuer", async () => {
+    const fetchImpl = discoveryFetch(discoveryDocument);
+
+    const metadata = await buildAuthorizationServerMetadata({
+      issuer,
+      env: {
+        VITE_AUTH_PROVIDER: "oidc",
+        VITE_OIDC_AUTHORITY: "https://keycloak.example.com/realms/fides",
+        OIDC_AUTHORITY_INTERNAL_URL: "http://keycloak:8080/auth/realms/fides/",
+      },
+      fetchImpl,
+    });
+
+    expect(fetchImpl).toHaveBeenCalledWith(
+      "http://keycloak:8080/auth/realms/fides/.well-known/openid-configuration",
+      expect.anything(),
+    );
+    expect(metadata?.issuer).toBe(issuer);
+    expect(metadata?.token_endpoint).toBe(discoveryDocument.token_endpoint);
+  });
+
+  it("uses VITE_OIDC_AUTHORITY when the internal URL is blank", async () => {
+    const fetchImpl = discoveryFetch(discoveryDocument);
+
+    await buildAuthorizationServerMetadata({
+      issuer,
+      env: {
+        VITE_AUTH_PROVIDER: "oidc",
+        VITE_OIDC_AUTHORITY: "https://keycloak.example.com/realms/fides",
+        OIDC_AUTHORITY_INTERNAL_URL: "",
+      },
+      fetchImpl,
+    });
+
+    expect(fetchImpl).toHaveBeenCalledWith(
+      "https://keycloak.example.com/realms/fides/.well-known/openid-configuration",
+      expect.anything(),
+    );
+  });
+
   it("omits registration_endpoint when the IdP does not publish one", async () => {
     const { registration_endpoint: _omitted, ...withoutRegistration } =
       discoveryDocument;

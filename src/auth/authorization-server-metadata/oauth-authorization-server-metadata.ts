@@ -34,7 +34,13 @@ export async function buildAuthorizationServerMetadata({
   fetchImpl?: FetchImpl;
 }): Promise<AuthorizationServerMetadata | null> {
   if (env.VITE_AUTH_PROVIDER === "oidc") {
-    return buildOidcMetadata(issuer, env.VITE_OIDC_AUTHORITY, fetchImpl);
+    // Discovery is server-to-server. An internal address, when set, is used only for that fetch.
+    // The public authority still goes to the browser and to the issuer comparison.
+    return buildOidcMetadata(
+      issuer,
+      env.OIDC_AUTHORITY_INTERNAL_URL || env.VITE_OIDC_AUTHORITY,
+      fetchImpl,
+    );
   }
   return buildAuth0Metadata(issuer, env);
 }
