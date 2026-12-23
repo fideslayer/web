@@ -16,6 +16,9 @@
   margin: 0;
   text-transform: uppercase;
 }
+.vcov-kicker:dir(rtl) {
+  letter-spacing: 0;
+}
 .vcov-word {
   font-size: 3.5rem;
   letter-spacing: -0.03em;
@@ -58,6 +61,9 @@
   text-align: start;
   text-transform: uppercase;
 }
+.vcov-table th:dir(rtl) {
+  letter-spacing: 0;
+}
 .vcov-table td {
   border-top: var(--fl-stroke-width-default) solid currentColor;
   line-height: 1.4;
@@ -80,6 +86,9 @@
   padding: var(--fl-layout-space-0-5) var(--fl-layout-space-2);
   text-transform: uppercase;
   white-space: nowrap;
+}
+.vcov-status:dir(rtl) {
+  letter-spacing: 0;
 }
 .vcov-status-not_checked,
 .vcov-status-failed {

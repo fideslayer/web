@@ -11,7 +11,7 @@ import { mockThreadRuntime } from "./thread-reload-runtime.mjs";
 const browserExpect = playwrightExpect.configure({ timeout: 60_000 });
 
 // This entry imports the actual runtime/auth providers and production chat.
-const fixture = "/src/agent/thread-reload-fixture.tsx";
+const fixture = "/src/agent/thread-reload/thread-reload-fixture.tsx";
 let server;
 
 // The first request compiles the Vite graph; that cold compile runs once here, not inside each timed test.

@@ -34,6 +34,9 @@
   padding: var(--fl-layout-space-3) var(--fl-layout-space-6);
   text-transform: uppercase;
 }
+.session-expired-action:dir(rtl) {
+  letter-spacing: 0;
+}
 .session-expired-actions {
   align-items: center;
   display: flex;
@@ -51,6 +54,9 @@
   padding: 0;
   text-decoration: underline;
   text-transform: uppercase;
+}
+.session-expired-link:dir(rtl) {
+  letter-spacing: 0;
 }
 .session-expired-action:focus-visible,
 .session-expired-link:focus-visible {

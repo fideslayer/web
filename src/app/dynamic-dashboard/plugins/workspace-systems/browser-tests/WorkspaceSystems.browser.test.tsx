@@ -42,7 +42,7 @@ function selectFirstSystem() {
 }
 
 describe.each([390, 1000])(
-  "compact selector at %ipx picks up the selected accent in light and dark",
+  "compact selector at %ipx picks up the selected ring in light and dark",
   (width) => {
     test.each(["light", "dark"] as const)("%s scheme", async (scheme) => {
       await page.viewport(width, 700);
@@ -51,9 +51,11 @@ describe.each([390, 1000])(
         ".workspace-systems-selector",
       );
       if (!wrapper) throw new Error("Missing system selector wrapper");
-      expect(getComputedStyle(wrapper).boxShadow).toBe("none");
+      const field = wrapper.querySelector("select");
+      if (!field) throw new Error("Missing system selector field");
+      expect(getComputedStyle(field).outlineStyle).toBe("none");
       selectFirstSystem();
-      expect(getComputedStyle(wrapper).boxShadow).not.toBe("none");
+      expect(getComputedStyle(field).outlineStyle).toBe("solid");
     });
   },
 );

@@ -7,9 +7,9 @@ import { useTranslation } from "../../i18n";
 import { MCP_AUTHORIZATION_COPY } from "./copy/mcp-authorization-copy";
 import { McpAuthorizationFrame } from "./McpAuthorizationFrame";
 import { McpAuthorizationFooter } from "./McpAuthorizationFooter";
-import { McpAuthorizationOptions } from "./McpAuthorizationOptions";
+import { McpAuthorizationOptions } from "./sections/McpAuthorizationOptions";
 import { McpAuthorizationSectionRule } from "./McpAuthorizationSectionRule";
-import { McpAuthorizationWho } from "./McpAuthorizationWho";
+import { McpAuthorizationWho } from "./sections/McpAuthorizationWho";
 import {
   McpInvalidRequest,
   McpNoWorkspace,
@@ -17,6 +17,7 @@ import {
 } from "./McpAuthorizationStates";
 import "./styles/mcp-authorization-page.css";
 import "./styles/mcp-authorization-controls.css";
+import "./styles/mcp-authorization-rtl.css";
 import "./styles/mcp-authorization-layout.css";
 
 export type WorkspaceStatus = "pending" | "error" | "none" | "ready";

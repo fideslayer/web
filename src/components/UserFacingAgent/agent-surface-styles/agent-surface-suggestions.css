@@ -23,6 +23,9 @@
   margin: 0;
   text-transform: uppercase;
 }
+.user-facing-agent-suggestions p:dir(rtl) {
+  letter-spacing: 0;
+}
 
 .user-facing-agent-suggestion-list {
   display: flex;

@@ -9,7 +9,7 @@ import {
   type ReviewArtifactCard,
 } from "./artifactReviewCards";
 import { artifactStatusLabel } from "./artifactStatusLabel";
-import "./run-detail-artifacts.css";
+import "./styles/run-detail-artifacts.css";
 
 export type RuntimeArtifact = Evidence["artifacts"][number];
 

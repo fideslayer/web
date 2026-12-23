@@ -49,7 +49,7 @@ test("workspace settings plans Handbook imports through Registry before explicit
 });
 
 test("mobile exports use the native share sheet before falling back to download", () => {
-  const transfer = source("workspaceTransfer.ts");
+  const transfer = source("workspace-transfer-files/workspaceTransfer.ts");
 
   assert.match(transfer, /navigator\.canShare\?\.\(shareData\)/);
   assert.match(transfer, /await navigator\.share\(shareData\)/);
@@ -60,7 +60,7 @@ test("mobile exports use the native share sheet before falling back to download"
   );
 });
 test("the web does not serialize or resolve the Registry transfer schema", () => {
-  const transfer = source("workspaceTransfer.ts");
+  const transfer = source("workspace-transfer-files/workspaceTransfer.ts");
 
   assert.match(transfer, /JSON\.stringify\(snapshot/);
   assert.match(

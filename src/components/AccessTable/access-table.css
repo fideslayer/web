@@ -13,6 +13,9 @@
   padding-bottom: var(--fl-layout-space-2);
   text-transform: uppercase;
 }
+.access-table-header:dir(rtl) {
+  letter-spacing: 0;
+}
 .access-table-row {
   align-items: center;
   border-bottom: var(--fl-stroke-width-default) solid var(--fl-color-rule);

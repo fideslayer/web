@@ -6,7 +6,7 @@ import {
   CopilotChat,
   CopilotChatView,
 } from "@copilotkit/react-core/v2";
-import { AgentChatView } from "../AgentChatView";
+import { AgentChatView } from "../chat-views/AgentChatView";
 import type { ComponentProps } from "react";
 import {
   root,

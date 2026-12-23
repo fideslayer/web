@@ -5,7 +5,7 @@ import { ApiError } from "../../../../../../../apiClient";
 import { useRunEvidenceQuery } from "../../../../../../queries/runDetails";
 import { CoverageVerdict } from "../../../../../../../components/CoverageVerdict/CoverageVerdict";
 import { useCoverageText } from "../../../../../../../components/CoverageVerdict/coverage.translation";
-import { ProposalList } from "./ProposalList";
+import { ProposalList } from "./proposal-list/ProposalList";
 import { ReportMissLink } from "../../../../../../../components/ReportMissLink/ReportMissLink";
 import { APP_PATHS } from "../../../../../../paths";
 import { useRunVerdictText } from "../run-verdict-state";

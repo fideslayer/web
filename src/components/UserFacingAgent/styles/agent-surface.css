@@ -12,3 +12,43 @@
 @import "./agent-surface-fixture.css";
 @import "../product-action-results/agent-product-action-results.css";
 @import "../agent-surface-layout/agent-surface-responsive.css";
+
+/* CopilotKit's Tailwind base reads --radius for the rounded-sm/md/lg/xl classes.
+   The hard-coded radii are squared below. The agent flag is off in production. */
+:root [data-copilotkit] {
+  --radius: 0rem;
+}
+
+/* CopilotKit's radii sit in @layer, so these unlayered rules win without !important.
+   The spinner keeps its round shape: a square ring does not read as a spinner. */
+:root [data-copilotkit] [class*="rounded"]:not(.cpk\:animate-spin) {
+  border-radius: 0;
+}
+
+:root [data-copilotkit] [data-streamdown="inline-code"],
+:root [data-copilotkit] [data-streamdown="image"],
+:root [data-copilotkit] [data-streamdown="code-block"],
+:root [data-copilotkit] [data-streamdown="mermaid-block"],
+:root
+  [data-copilotkit]
+  [data-streamdown="table-wrapper"]
+  > div:first-child:not(:last-child)
+  > div
+  > div,
+:root [data-copilotkit] [class*="prose"] :where(kbd, pre),
+:root [data-copilotkit] .prose input[type="checkbox"],
+:root [data-copilotkit] .cpk-intelligence-indicator__chrome,
+:root [data-copilotkit] ::-webkit-scrollbar-thumb {
+  border-radius: 0;
+}
+
+/* CopilotKit draws grey or black focus rings. Its buttons take the agent focus token.
+   The composer shows the ring on its input box, as the agent chat does. */
+:root [data-copilotkit] :is(button, a[href]):focus-visible {
+  outline: var(--fl-stroke-width-focus) solid var(--fl-color-focus-ring);
+  box-shadow: none;
+}
+
+:root [data-copilotkit] [data-testid="copilot-chat-input"]:focus-within {
+  outline: var(--fl-stroke-width-focus) solid var(--fl-color-focus-ring);
+}

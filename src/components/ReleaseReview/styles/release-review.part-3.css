@@ -16,6 +16,10 @@
   .coverage-row {
     grid-template-columns: 1fr;
   }
+  /* The global app-shell `aside` rule puts the rail in the "aside" area, which adds a second column to .release-review. */
+  .release-side-rail {
+    grid-area: auto;
+  }
   .release-hero {
     align-items: flex-start;
     flex-direction: column;

@@ -7,8 +7,8 @@ import { useTranslation } from "../../i18n";
 import { deriveCoverageRows } from "./changeCoverage";
 import { ChangeCoverageRowItem } from "./ChangeCoverageRowItem";
 import "./change-coverage.css";
-import { ReleaseCoverageSummary } from "./ReleaseCoverageSummary";
-import { startCoverageRun } from "./runStartAction";
+import { ReleaseCoverageSummary } from "./summary/ReleaseCoverageSummary";
+import { startCoverageRun } from "./run-start/runStartAction";
 
 export function ChangeCoverageBoard({
   flows,
@@ -50,7 +50,6 @@ export function ChangeCoverageBoard({
         aria-labelledby="change-coverage-empty-title"
         className="change-coverage-empty"
         p="lg"
-        radius="md"
         withBorder
       >
         <Stack gap="xs">

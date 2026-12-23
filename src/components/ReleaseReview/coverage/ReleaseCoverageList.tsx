@@ -3,7 +3,7 @@ import { APP_PATHS } from "../../../app/paths";
 import { HelpLabel, HelpTooltip } from "../../HelpTooltip/HelpTooltip";
 import { useTranslation } from "../../../i18n";
 import type { CoverageRow, ReleaseQuestion } from "../release-review-data";
-import { ReleaseEvidenceBundle } from "../ReleaseReviewSummary";
+import { ReleaseEvidenceBundle } from "../summary/ReleaseReviewSummary";
 
 type ReleaseCoverageListProperties = {
   questions: ReleaseQuestion[];

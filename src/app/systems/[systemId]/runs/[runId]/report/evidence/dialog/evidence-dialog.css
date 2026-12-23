@@ -15,6 +15,9 @@
   text-transform: uppercase;
   color: var(--fl-color-muted);
 }
+.evidence-dialog-kicker:dir(rtl) {
+  letter-spacing: 0;
+}
 
 .evidence-dialog-sentence {
   margin: 0;

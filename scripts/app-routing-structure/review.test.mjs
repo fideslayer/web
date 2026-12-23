@@ -55,13 +55,13 @@ test("release review summarizes a run set for the human decision owner", () => {
   const i18n = read("i18n/translation.ts");
   const releaseReview = read("components/ReleaseReview/ReleaseReview.tsx");
   const synthesisCard = read(
-    "components/ReleaseReview/ReleaseSynthesisCard.tsx",
+    "components/ReleaseReview/synthesis/ReleaseSynthesisCard.tsx",
   );
   const coverageList = read(
     "components/ReleaseReview/coverage/ReleaseCoverageList.tsx",
   );
   const reviewSummary = read(
-    "components/ReleaseReview/ReleaseReviewSummary.tsx",
+    "components/ReleaseReview/summary/ReleaseReviewSummary.tsx",
   );
   const stories = read("components/ReleaseReview/ReleaseReview.stories.tsx");
   const surface = `${releaseReview}\n${synthesisCard}\n${coverageList}\n${reviewSummary}\n${stories}`;
@@ -172,7 +172,7 @@ test("release review exposes grouped run progress before final report", () => {
   );
 });
 test("web API client targets the explicit v1 contract", () => {
-  const api = read("apiClient.ts");
+  const api = read("api-client/apiClient.ts");
   const comparisonData = read("stories/evidence-fixtures/comparisonData.ts");
   assert.match(
     api,

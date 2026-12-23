@@ -2,7 +2,7 @@ import { Button, Group, Select, Stack, Text } from "@mantine/core";
 import type {
   SystemMember,
   SystemMemberRole,
-} from "../../../../systemAccessTypes";
+} from "../../../../system-access/systemAccessTypes";
 import { useTranslation } from "../../../../i18n";
 
 type SystemAccessMemberListProperties = {

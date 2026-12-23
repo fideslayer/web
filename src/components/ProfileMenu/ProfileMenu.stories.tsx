@@ -4,7 +4,7 @@ import { Provider } from "react-redux";
 import type { ReactNode } from "react";
 import { MemoryRouter } from "react-router-dom";
 import { store } from "../../app/store";
-import { AuthSessionProvider } from "../../auth/auth-session-context";
+import { AuthSessionProvider } from "../../auth/session/auth-session-context";
 import { WorkspaceContextProvider } from "../../auth/workspace-context";
 import { I18nProvider } from "../../i18n";
 import {

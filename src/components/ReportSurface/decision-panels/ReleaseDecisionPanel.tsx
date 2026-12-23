@@ -1,5 +1,5 @@
 // screenshot-policy: nonvisual-query-rewire
-import { isOneOf } from "../../../type-guards";
+import { isOneOf } from "../../../guards/type-guards";
 import { useTranslation } from "../../../i18n";
 import {
   requiresReleaseDecisionNote,

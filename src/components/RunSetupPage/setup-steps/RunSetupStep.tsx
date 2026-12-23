@@ -1,7 +1,7 @@
 // screenshot-policy: nonvisual-query-rewire (Registry report type only)
 import type { Flow, SystemReport } from "../../../api";
 import { useTranslation } from "../../../i18n";
-import type { SystemRecord } from "../../../systems";
+import type { SystemRecord } from "../../../system-records/systems";
 import { ChangeContextSetup } from "./ChangeContextSetup";
 import { FlowBundleSetup } from "./FlowBundleSetup";
 import { IntegratedEnvironmentSetup } from "./IntegratedEnvironmentSetup";

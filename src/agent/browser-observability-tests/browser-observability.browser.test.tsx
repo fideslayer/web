@@ -3,7 +3,7 @@ import { expect, test, vi } from "vitest";
 import { I18nProvider } from "../../i18n";
 import { CopilotKit, CopilotChat } from "@copilotkit/react-core/v2";
 import { ProductSurface } from "./browser-product-surface-test-fixture";
-import { AgentChatView } from "../AgentChatView";
+import { AgentChatView } from "../chat-views/AgentChatView";
 import { AgentBrowserObservability } from "../AgentBrowserObservability";
 import { clientEnv } from "../../env";
 import {
