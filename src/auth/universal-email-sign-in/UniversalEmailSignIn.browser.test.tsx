@@ -48,7 +48,7 @@ test("a failed link send shows the send error and keeps the address", async () =
     .toHaveValue("dev@acme.dev");
 });
 
-test("the email field takes keyboard focus and Enter sends the link", async () => {
+test("the email field takes keyboard focus and Enter sends the code", async () => {
   mount(<UniversalEmailSignIn loginWithRedirect={() => Promise.resolve()} />);
 
   const field = page.getByLabelText("Email address");
@@ -61,11 +61,9 @@ test("the email field takes keyboard focus and Enter sends the link", async () =
 
   input.form?.requestSubmit();
 
-  // Enter runs the primary action, the magic link; the mock never opens a URL, so it ends in the link error.
-  await expect
-    .element(page.getByRole("status").getByText("We could not send the link"))
-    .toBeVisible();
-  expect(sendMock).not.toHaveBeenCalled();
+  // Enter runs the primary action, the code (issue #1194); the code entry then opens.
+  await expect.element(page.getByRole("group")).toBeVisible();
+  expect(sendMock).toHaveBeenCalledWith("dev@acme.dev");
 });
 
 test("Email me a code sends the code and opens the code entry", async () => {
