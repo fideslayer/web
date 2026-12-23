@@ -113,8 +113,9 @@ test("the link sent state offers the detected inbox and a way back", async () =>
   );
 
   await expect
-    .element(page.getByRole("heading", { level: 1, name: "Check your email" }))
+    .element(page.getByRole("heading", { level: 1, name: "Almost signed in" }))
     .toBeVisible();
+  await expect.element(page.getByText("Waiting for your click")).toBeVisible();
   await expect
     .element(page.getByRole("link", { name: "Open inbox" }))
     .toHaveAttribute("href", "https://mail.google.com/mail/u/0/#inbox");

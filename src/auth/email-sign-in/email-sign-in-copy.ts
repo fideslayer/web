@@ -15,10 +15,12 @@ export type EmailSignInCopy = {
   sentTo: string;
   checkInboxStep: string;
   checkInboxTitle: string;
+  stepSent: string;
+  stepWaiting: string;
+  stepSignedIn: string;
   checkInboxDetail: string;
   spam: string;
   openInbox: string;
-  otherInboxes: string;
   differentEmail: string;
   emailPlaceholder: string;
 };
@@ -36,12 +38,13 @@ export const EMAIL_SIGN_IN_COPY: Record<Locale, EmailSignInCopy> = {
     codeError: "We could not send the code. Try again.",
     sentTo: "Link sent to {email}",
     checkInboxStep: "Check inbox",
-    checkInboxTitle: "Check your email",
-    checkInboxDetail:
-      "We sent a sign-in link to {email}. It may take a few seconds to arrive.",
+    checkInboxTitle: "Almost signed in",
+    stepSent: "Link sent",
+    stepWaiting: "Waiting for your click",
+    stepSignedIn: "Signed in",
+    checkInboxDetail: "Click the link we sent to {email}",
     spam: "Check your spam folder too.",
     openInbox: "Open inbox",
-    otherInboxes: "Other inboxes",
     differentEmail: "Use a different email",
     emailPlaceholder: "name@company.com",
   },
@@ -59,12 +62,13 @@ export const EMAIL_SIGN_IN_COPY: Record<Locale, EmailSignInCopy> = {
     codeError: "No pudimos enviar el código. Inténtalo de nuevo.",
     sentTo: "Enlace enviado a {email}",
     checkInboxStep: "Revisar bandeja",
-    checkInboxTitle: "Revisa tu correo",
-    checkInboxDetail:
-      "Enviamos un enlace de inicio de sesión a {email}. Puede tardar unos segundos en llegar.",
+    checkInboxTitle: "Ya casi estás dentro",
+    stepSent: "Enlace enviado",
+    stepWaiting: "Esperando tu clic",
+    stepSignedIn: "Sesión iniciada",
+    checkInboxDetail: "Haz clic en el enlace que enviamos a {email}",
     spam: "Revisa también la carpeta de spam.",
     openInbox: "Abrir bandeja",
-    otherInboxes: "Otras bandejas",
     differentEmail: "Usar otro correo",
     emailPlaceholder: "name@company.com",
   },
@@ -80,12 +84,13 @@ export const EMAIL_SIGN_IN_COPY: Record<Locale, EmailSignInCopy> = {
     codeError: "לא הצלחנו לשלוח את הקוד. יש לנסות שוב.",
     sentTo: "הקישור נשלח אל {email}",
     checkInboxStep: "בדיקת תיבת הדואר",
-    checkInboxTitle: "יש לבדוק את האימייל",
-    checkInboxDetail:
-      "שלחנו קישור כניסה אל {email}. ייתכן שייקח כמה שניות עד שיגיע.",
+    checkInboxTitle: "כמעט בפנים",
+    stepSent: "הקישור נשלח",
+    stepWaiting: "ממתינים ללחיצה",
+    stepSignedIn: "מחוברים",
+    checkInboxDetail: "יש ללחוץ על הקישור ששלחנו אל {email}",
     spam: "יש לבדוק גם בתיקיית הספאם.",
     openInbox: "פתיחת תיבת הדואר",
-    otherInboxes: "תיבות דואר אחרות",
     differentEmail: "שימוש בכתובת אחרת",
     emailPlaceholder: "name@company.com",
   },
@@ -101,12 +106,13 @@ export const EMAIL_SIGN_IN_COPY: Record<Locale, EmailSignInCopy> = {
     codeError: "हम कोड नहीं भेज सके। फिर से प्रयास करें।",
     sentTo: "{email} को लिंक भेजा गया",
     checkInboxStep: "इनबॉक्स जाँचें",
-    checkInboxTitle: "अपना ईमेल जाँचें",
-    checkInboxDetail:
-      "हमने {email} पर साइन-इन लिंक भेजा है। इसे पहुँचने में कुछ सेकंड लग सकते हैं।",
+    checkInboxTitle: "साइन इन लगभग पूरा",
+    stepSent: "लिंक भेजा गया",
+    stepWaiting: "आपके क्लिक का इंतज़ार",
+    stepSignedIn: "साइन इन पूरा",
+    checkInboxDetail: "{email} पर भेजे गए लिंक पर क्लिक करें",
     spam: "अपना स्पैम फ़ोल्डर भी जाँचें।",
     openInbox: "इनबॉक्स खोलें",
-    otherInboxes: "अन्य इनबॉक्स",
     differentEmail: "किसी और ईमेल का उपयोग करें",
     emailPlaceholder: "name@company.com",
   },

@@ -1,0 +1,71 @@
+.ue-track {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  margin: var(--fl-layout-space-6) 0;
+  padding: 0;
+  width: 100%;
+}
+.ue-track-step {
+  align-items: center;
+  color: var(--fl-color-muted);
+  display: flex;
+  flex-direction: column;
+  gap: var(--fl-layout-space-3);
+  position: relative;
+}
+.ue-track-step .swiss-auth-label {
+  color: inherit;
+}
+/* The line into a step from the one before it; logical, so it mirrors in RTL. */
+.ue-track-step + .ue-track-step::before {
+  background: var(--fl-color-rule);
+  content: "";
+  height: var(--fl-stroke-width-strong);
+  inset-block-start: calc(
+    (var(--fl-layout-space-10) - var(--fl-stroke-width-strong)) / 2
+  );
+  inset-inline-end: 50%;
+  position: absolute;
+  width: 100%;
+}
+.ue-track-done + .ue-track-step::before {
+  background: var(--fl-color-go);
+}
+.ue-track-dot {
+  align-items: center;
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-strong) solid var(--fl-color-rule);
+  border-radius: var(--fl-layout-radius-full);
+  box-sizing: border-box;
+  display: flex;
+  height: var(--fl-layout-space-10);
+  justify-content: center;
+  position: relative;
+  width: var(--fl-layout-space-10);
+  z-index: 1;
+}
+.ue-track-done {
+  color: var(--fl-color-ink);
+}
+.ue-track-done .ue-track-dot {
+  background: var(--fl-color-go);
+  border-color: var(--fl-color-go);
+  color: var(--fl-color-paper);
+}
+.ue-track-done .ue-track-dot::after {
+  content: "✓";
+}
+.ue-track-current {
+  color: var(--fl-color-go);
+}
+.ue-track-current .ue-track-dot {
+  border-color: var(--fl-color-go);
+}
+.ue-track-current .ue-track-dot::after {
+  background: var(--fl-color-go);
+  border-radius: var(--fl-layout-radius-full);
+  content: "";
+  height: var(--fl-layout-space-3);
+  width: var(--fl-layout-space-3);
+}

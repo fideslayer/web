@@ -1,35 +1,33 @@
-.ue-success,
-.ue-success .swiss-auth-icon,
-.ue-success .swiss-auth-label {
-  color: var(--fl-color-go);
+.ue-link-sent,
+.ue-link-sent-spam {
+  grid-column: 1 / -1;
+  justify-self: center;
+  text-align: center;
 }
-.ue-link-sent-actions {
+.ue-link-sent {
   align-items: center;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--fl-layout-space-4);
-  margin-top: auto;
+  max-width: 40rem;
+  overflow-wrap: anywhere;
+  padding-top: var(--fl-layout-space-8);
+  width: 100%;
 }
 .ue-button-go {
   background: var(--fl-color-go);
   color: var(--fl-color-paper);
+  justify-content: center;
   text-decoration: none;
 }
-.ue-inbox {
-  display: flex;
-  flex-direction: column;
-  gap: var(--fl-layout-space-2);
-}
-.ue-inbox-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--fl-layout-space-4);
-  list-style: none;
+.ue-visually-hidden {
+  clip-path: inset(50%);
+  height: var(--fl-stroke-width-default);
   margin: 0;
-  padding: 0;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: var(--fl-stroke-width-default);
 }
-.ue-inbox-link {
-  color: var(--fl-color-ink);
-  font-size: var(--fl-typography-font-size-body-sm);
-  text-decoration: underline;
+@media (max-width: 47.9375rem) {
+  .ue-link-sent .ue-button-go {
+    align-self: stretch;
+  }
 }
