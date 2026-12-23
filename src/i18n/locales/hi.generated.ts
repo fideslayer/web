@@ -335,8 +335,11 @@ export const TRANSLATIONS_HI = {
   "ui.system.accessRemoveError": "टीम सदस्य को हटाया नहीं जा सका। फिर कोशिश करें।",
   "ui.system.enforcementTitle": "प्रवर्तन",
   "ui.system.enforcementDescription":
-    "बंद होने पर, FidesLayer बिना रन के हर पुल रिक्वेस्ट चेक को मंज़ूर कर देता है।",
+    "हर पुल रिक्वेस्ट को अपने हेड कमिट के लिए FidesLayer रन चाहिए। बंद होने पर, FidesLayer बिना रन के हर पुल रिक्वेस्ट चेक को मंज़ूर कर देता है।",
   "ui.system.enforcementLabel": "पुल रिक्वेस्ट चेक लागू करें",
+  "ui.system.enforcementStateOn": "वर्तमान स्थिति: चालू, हर पुल रिक्वेस्ट के लिए।",
+  "ui.system.enforcementStateOff":
+    "वर्तमान स्थिति: बंद। किसी भी पुल रिक्वेस्ट की जाँच नहीं होती।",
   "ui.system.enforcementSaved": "प्रवर्तन सेटिंग सहेजी गई।",
   "ui.system.enforcementError": "प्रवर्तन सेटिंग सहेजी नहीं जा सकी। फिर कोशिश करें।",
   "ui.enforcementOff.brand": "FidesLayer",

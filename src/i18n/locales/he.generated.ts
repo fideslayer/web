@@ -328,8 +328,11 @@ export const TRANSLATIONS_HE = {
   "ui.system.accessRemoveError": "לא ניתן היה להסיר את חבר הצוות. נסו שוב.",
   "ui.system.enforcementTitle": "אכיפה",
   "ui.system.enforcementDescription":
-    "כשהאכיפה כבויה, FidesLayer מאשר כל בדיקת pull request בלי ריצה.",
+    "כל בקשת משיכה דורשת ריצה של FidesLayer עבור ה-head commit שלה. כשהאכיפה כבויה, FidesLayer מאשר כל בדיקת pull request בלי ריצה.",
   "ui.system.enforcementLabel": "אכוף בדיקות pull request",
+  "ui.system.enforcementStateOn": "מצב נוכחי: פעילה, לכל בקשות המשיכה.",
+  "ui.system.enforcementStateOff":
+    "מצב נוכחי: כבויה. אף בקשת משיכה אינה נבדקת.",
   "ui.system.enforcementSaved": "האכיפה נשמרה.",
   "ui.system.enforcementError": "לא ניתן לשמור את האכיפה. נסו שוב.",
   "ui.enforcementOff.brand": "FidesLayer",

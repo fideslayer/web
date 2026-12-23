@@ -15,16 +15,19 @@ afterEach(() => {
   root = undefined;
 });
 
-test("shows the explanation and reports the new value when the switch is turned off", async () => {
+test("shows the scope and the current state, then reports the new value when the switch is turned off", async () => {
   const onChange = vi.fn();
   renderForm({ enforced: true, onChange });
 
   await expect
     .element(
       page.getByText(
-        "When off, FidesLayer approves every pull request check without a run.",
+        "Every pull request needs a FidesLayer run for its head commit. When off, FidesLayer approves every pull request check without a run.",
       ),
     )
+    .toBeVisible();
+  await expect
+    .element(page.getByText("Current state: on, for every pull request."))
     .toBeVisible();
   await userEvent.click(
     page.getByRole("switch", { name: "Enforce pull request checks" }),

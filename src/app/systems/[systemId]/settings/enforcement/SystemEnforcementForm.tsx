@@ -25,6 +25,11 @@ export function SystemEnforcementForm({
       </div>
       <Switch
         checked={enforced}
+        description={
+          enforced
+            ? t("ui.system.enforcementStateOn")
+            : t("ui.system.enforcementStateOff")
+        }
         disabled={isSaving}
         label={t("ui.system.enforcementLabel")}
         onChange={(event) => {
