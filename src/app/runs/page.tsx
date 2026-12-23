@@ -45,7 +45,7 @@ export function RunsPage() {
         <Title id="workspace-runs-title" order={2}>
           {t("ui.runs.title")}
         </Title>
-        <Text c="var(--fl-color-text-muted)">
+        <Text c="var(--fl-color-muted)">
           {t("ui.workspaceRuns.description")}
         </Text>
         {newRunButton}
@@ -102,7 +102,7 @@ export function RunsPage() {
                       >
                         {flow?.name ?? run.flow_id}
                       </Anchor>
-                      <Text c="var(--fl-color-text-muted)" size="sm">
+                      <Text c="var(--fl-color-muted)" size="sm">
                         {new Date(run.created_at).toLocaleString(locale)}
                       </Text>
                     </Stack>
@@ -114,7 +114,7 @@ export function RunsPage() {
                             ? "var(--fl-color-go)"
                             : verdict === "no-go"
                               ? "var(--fl-color-nogo)"
-                              : "var(--fl-color-text-muted)",
+                              : "var(--fl-color-muted)",
                       }}
                     >
                       {verdict

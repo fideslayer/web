@@ -63,7 +63,7 @@ export function ReportsPage() {
       <Stack className="page-header" gap="xs">
         <p className="eyebrow">{t("ui.workspaceReports.eyebrow")}</p>
         <Title order={2}>{t("ui.workspaceReports.title")}</Title>
-        <Text c="var(--fl-color-text-muted)">
+        <Text c="var(--fl-color-muted)">
           {t("ui.workspaceReports.description")}
         </Text>
         <Button
