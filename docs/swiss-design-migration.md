@@ -85,7 +85,6 @@ The first command passes a stylesheet only when every radius is zero. A styleshe
 
 - Uppercase: other `text-transform: uppercase` rules in `src` are not in this slice (find them with `grep -rn 'text-transform: uppercase' src --include="*.css"`). Each needs a `:lang(he)` and `:dir(rtl)` check before it changes.
 
-- Dead stylesheets without a radius, not yet deleted: `src/app/responsive.css`, `src/app/shell-styles/actions.css`, `src/app/shell-styles/layout.css`, `src/components/ConfidenceSpeedometer/responsive.css`, `src/components/ReleaseReview/responsive.css`, `src/components/ReportSurface/responsive.css` and `src/components/SettingsPage/responsive.css`.
 - 390 px clips that develop already has, not fixed here: #1273 (release check card), #1430 (ConfidenceSpeedometer Aside Phone and RunSetupPage HelpNearRightEdge stories) and #1476 (dashboard grid root and HomeCallout phone button). Also on develop, measured before the radius sweep and unchanged by it: the `EvidenceGapCallout` Phone, `SettingsPage` EnvironmentCreateModal and MobileEnvironmentSettings stories (406 px right edge), tracked in #1482.
 - Route screenshot suite: #1284 (waits for `.user-facing-agent` while the agent is disabled).
 - Component screenshot script: #1259 (EvidenceDialog story path is outside the allowed roots).
