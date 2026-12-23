@@ -2,6 +2,7 @@
 @import "./agent-styles/dashboard-agent-compact.css";
 @import "./plugins/clock/dashboard-clock.css";
 @import "./plugins/four-actions/four-actions.css";
+@import "./dynamic-dashboard-square-corners.css";
 
 .dynamic-dashboard-grid.spg-root {
   --spg-canvas: var(--fl-color-bg-default);
