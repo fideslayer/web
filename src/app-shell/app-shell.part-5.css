@@ -9,8 +9,7 @@
   }
   aside {
     border-inline-end: 0;
-    border-bottom: var(--fl-stroke-width-default) solid
-      var(--fl-color-border-default);
+    border-bottom: var(--fl-stroke-width-default) solid var(--fl-color-rule);
   }
   .top-navbar {
     align-items: flex-start;
