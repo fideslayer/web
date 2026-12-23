@@ -5,6 +5,7 @@ import { useTranslation } from "../../i18n";
 import "./styles/run-progress-card.css";
 
 type PhaseState = RunProgressItem["state"];
+type Translate = ReturnType<typeof useTranslation>["t"];
 
 export function RunProgressCard({ evidence }: { evidence: Evidence }) {
   const { t } = useTranslation();
@@ -30,6 +31,9 @@ export function RunProgressCard({ evidence }: { evidence: Evidence }) {
           <p>{activePhase?.detail ?? t("ui.report.confidenceLoading")}</p>
         </div>
         <span className={`run-progress-state ${runProgressState(phases)}`}>
+          <span className="run-progress-sr-only">
+            {`${phaseStateText(runProgressState(phases), t)}: `}
+          </span>
           {runProgressLabel(phases, t("ui.coverage.state.running"))}
         </span>
       </div>
@@ -38,7 +42,12 @@ export function RunProgressCard({ evidence }: { evidence: Evidence }) {
           <li className={phase.state} key={phase.phase}>
             <span aria-hidden="true">{phaseGlyph(phase.state)}</span>
             <div>
-              <strong>{phase.label}</strong>
+              <strong>
+                <span className="run-progress-sr-only">
+                  {`${phaseStateText(phase.state, t)}: `}
+                </span>
+                {phase.label}
+              </strong>
               <small>{phase.detail}</small>
               {phase.proof && <em>{phase.proof}</em>}
             </div>
@@ -61,6 +70,13 @@ function runProgressLabel(phases: RunProgressItem[], liveLabel: string) {
     phases.find((phase) => phase.state === "blocked") ??
     phases.at(-1);
   return activePhase?.label ?? liveLabel;
+}
+
+function phaseStateText(state: PhaseState, t: Translate) {
+  if (state === "complete") return t("ui.report.stepComplete");
+  if (state === "blocked") return t("ui.coverage.state.blocked");
+  if (state === "active") return t("ui.coverage.state.running");
+  return t("ui.report.stepPending");
 }
 
 function phaseGlyph(state: PhaseState) {

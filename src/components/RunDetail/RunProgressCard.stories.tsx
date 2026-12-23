@@ -1,7 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ReactNode } from "react";
 import { I18nProvider } from "../../i18n";
-import { runningEvidence } from "../../stories/run-evidence/runningEvidence";
+import {
+  runningEvidence,
+  runningEvidenceHebrew,
+} from "../../stories/run-evidence/runningEvidence";
 import { RunProgressCard } from "./RunProgressCard";
 
 const meta = {
@@ -30,5 +33,6 @@ const hebrew = (Story: () => ReactNode) => (
 );
 
 export const Hebrew: Story = {
+  args: { evidence: runningEvidenceHebrew },
   decorators: [hebrew],
 };

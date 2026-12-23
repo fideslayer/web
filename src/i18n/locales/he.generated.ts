@@ -616,6 +616,8 @@ export const TRANSLATIONS_HE = {
   "ui.report.headlineInvestigate": "יש לחקור את הממצאים",
   "ui.report.headlineBlocked": "נמצאו חוסמים",
   "ui.report.headlineProgress": "הדוח בתהליך",
+  "ui.report.stepComplete": "הושלם",
+  "ui.report.stepPending": "ממתין",
   "ui.model.eyebrow": "מודל הרצה של מערכת",
   "ui.model.title": "המערכת מנהלת זרימות וסביבות",
   "ui.model.description":

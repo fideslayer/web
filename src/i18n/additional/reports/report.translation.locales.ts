@@ -37,6 +37,8 @@ export const REPORT_TRANSLATIONS_LOCALES = {
     "ui.report.headlineInvestigate": "निष्कर्षों की जांच करें",
     "ui.report.headlineBlocked": "अवरोधक मिले",
     "ui.report.headlineProgress": "रिपोर्ट प्रगति पर है",
+    "ui.report.stepComplete": "पूर्ण",
+    "ui.report.stepPending": "लंबित",
   },
   es: {
     "ui.report.runReport": "Informe de ejecución",
@@ -74,6 +76,8 @@ export const REPORT_TRANSLATIONS_LOCALES = {
     "ui.report.headlineInvestigate": "Investigar hallazgos",
     "ui.report.headlineBlocked": "Se encontraron bloqueadores",
     "ui.report.headlineProgress": "Informe en progreso",
+    "ui.report.stepComplete": "Completado",
+    "ui.report.stepPending": "Pendiente",
   },
   he: {
     "ui.report.runReport": "דוח הרצה",
@@ -110,5 +114,7 @@ export const REPORT_TRANSLATIONS_LOCALES = {
     "ui.report.headlineInvestigate": "יש לחקור את הממצאים",
     "ui.report.headlineBlocked": "נמצאו חוסמים",
     "ui.report.headlineProgress": "הדוח בתהליך",
+    "ui.report.stepComplete": "הושלם",
+    "ui.report.stepPending": "ממתין",
   },
 };

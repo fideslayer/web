@@ -76,7 +76,7 @@ export const runningRunProgress: RunProgressItem[] = [
   ),
 ];
 
-function progress(
+export function progress(
   phase: RunProgressItem["phase"],
   label: string,
   detail: string,

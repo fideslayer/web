@@ -6,6 +6,7 @@ import { runTimeline, traceStatus } from "../evidence-fixtures/traceData";
 import { artifactManifest } from "./artifactManifestData";
 import { artifacts, containerSnapshot, runs } from "../sampleData";
 import { runningRunProgress } from "../evidence-fixtures/runProgressData";
+import { runningRunProgressHebrew } from "../evidence-fixtures/runProgressHebrewData";
 
 const runningArtifacts = artifacts.filter(
   (artifact) => artifact.kind === "trace" || artifact.kind === "log",
@@ -67,4 +68,9 @@ export const runningEvidence: Evidence = {
     },
     last_result: null,
   },
+};
+
+export const runningEvidenceHebrew: Evidence = {
+  ...runningEvidence,
+  run_progress: runningRunProgressHebrew,
 };
