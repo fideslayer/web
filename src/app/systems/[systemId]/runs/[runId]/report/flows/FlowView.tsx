@@ -10,6 +10,7 @@ import { FlowEvidence } from "./detail/FlowEvidence";
 import { FlowSteps } from "./detail/FlowSteps";
 import { useFlowPageText } from "./text/flow-page.translation";
 import "../run-report-page.css";
+import "../report-rtl.css";
 import "../chrome/run-report-actions.css";
 import "./run-report-flows.css";
 import "./detail/flow-page.css";
