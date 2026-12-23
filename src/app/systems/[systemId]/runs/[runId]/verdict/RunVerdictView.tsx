@@ -133,12 +133,14 @@ export function RunVerdictView({
         </figure>
       ) : null}
       <div className="run-verdict-actions">
-        <Link
-          className={`run-verdict-action run-verdict-action-${tone} run-verdict-action-${action.icon}`}
-          href={action.href}
-        >
-          {action.label}
-        </Link>
+        {action ? (
+          <Link
+            className={`run-verdict-action run-verdict-action-${tone} run-verdict-action-${action.icon}`}
+            href={action.href}
+          >
+            {action.label}
+          </Link>
+        ) : null}
         {state === "go" || state === "no-go" ? (
           <Link
             className={`run-verdict-action run-verdict-action-${tone} run-verdict-action-forward`}
