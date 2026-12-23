@@ -18,7 +18,7 @@ export const MobileEnvironmentSettings: Story = {
       src="/iframe.html?id=components-settingspage--environment-validation-error&viewMode=story"
       width={390}
       height={700}
-      style={{ border: 0 }}
+      style={{ border: 0, marginInlineStart: -16 }}
     />
   ),
 };
