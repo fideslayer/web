@@ -46,33 +46,31 @@ export function useEnvironmentSettingsDraftActions({
   const select = (id: string) =>
     setState((current) => ({ ...current, selectedEnvironment: id }));
   // systemId undefined adds to the shared list; a System id adds to that System's own list.
+  // The result is decided from `snapshot` synchronously: React may run a state updater
+  // later, so a flag set inside the updater would still be false when this returns.
   const addEnvironment = (
     systemId: string | undefined,
     name: string,
     prompt: string,
     setCreateError: (value: string) => void,
+    snapshot: EnvironmentSettingsState,
   ) => {
-    let wasAdded = false;
-    mutate((current) => {
-      if (
-        current.environments.some(
-          (environment) =>
-            environment.systemId === systemId &&
-            environment.name.trim() === name,
-        )
-      ) {
-        setCreateError(`Environment name ${name} already exists.`);
-        return current;
-      }
-      wasAdded = true;
-      const id = uniqueEnvironmentId(current.environments, name);
-      return {
-        ...current,
-        selectedEnvironment: id,
-        environments: [...current.environments, { id, systemId, name, prompt }],
-      };
-    });
-    return wasAdded;
+    if (
+      snapshot.environments.some(
+        (environment) =>
+          environment.systemId === systemId && environment.name.trim() === name,
+      )
+    ) {
+      setCreateError(`Environment name ${name} already exists.`);
+      return false;
+    }
+    const id = uniqueEnvironmentId(snapshot.environments, name);
+    mutate((current) => ({
+      ...current,
+      selectedEnvironment: id,
+      environments: [...current.environments, { id, systemId, name, prompt }],
+    }));
+    return true;
   };
   return { addEnvironment, remove, select, update };
 }
