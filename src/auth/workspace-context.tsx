@@ -12,8 +12,9 @@ import { UnauthorizedWorkspaceRequestError } from "../generated/auth-service-cli
 import type { components } from "../generated/auth-service";
 import {
   setActiveRegistryWorkspace,
-  setRegistryWorkspaceUnavailable,
+  setRegistryWorkspaceListState,
 } from "../registry/registry-access";
+import type { WorkspaceListState } from "../registry/registry-access";
 
 type Workspace = components["schemas"]["Workspace"];
 
@@ -81,16 +82,17 @@ export function WorkspaceContextProvider({
     );
   }, [workspaceIds]);
 
-  // The list retries without end. Three failures take as long as the registry query retries do.
-  const workspacesUnavailable =
-    !fallbackWorkspaces &&
-    workspaceIds.length === 0 &&
-    (workspacesQuery.isSuccess ||
-      workspacesQuery.isError ||
-      workspacesQuery.failureCount >= 3);
+  // The list retries until it loads, so a failing list reports "loading" and registry calls wait only up to their own limit.
+  // A refused list is final: the user must sign in again, so calls fail at once instead of waiting.
+  const workspaceListState: WorkspaceListState =
+    workspacesQuery.error instanceof UnauthorizedWorkspaceRequestError
+      ? "unauthorized"
+      : fallbackWorkspaces || workspacesQuery.isSuccess
+        ? "ready"
+        : "loading";
   useLayoutEffect(() => {
-    setRegistryWorkspaceUnavailable(workspacesUnavailable);
-  }, [workspacesUnavailable]);
+    setRegistryWorkspaceListState(workspaceListState);
+  }, [workspaceListState]);
 
   // Layout effect: registry queries start in passive effects, so the workspace must be set first.
   useLayoutEffect(() => {

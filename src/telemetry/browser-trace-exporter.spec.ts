@@ -36,7 +36,11 @@ test("automatic HTTP/DOM spans export no URL query, path names, exceptions, or p
     "exception.message": secret,
   });
   expect(result[0].name).toBe("browser.request");
-  expect(result[0].attributes).toEqual({ "http.response.status_code": 503 });
+  // The route template keeps no query, origin, or identifier from the URL.
+  expect(result[0].attributes).toEqual({
+    "http.response.status_code": 503,
+    "url.template": "/:id",
+  });
   expect(result[0].spanContext().traceId).toMatch(/^[0-9a-f]{32}$/);
   expect(JSON.stringify(result)).not.toContain(secret);
 });
@@ -76,4 +80,69 @@ test("replacement receipts export only validated prior UUID and count metadata",
       previous_count: -1,
     })[0].attributes,
   ).toEqual({});
+});
+
+test("automatic spans keep the method, route template, registry host, and exception text", () => {
+  const result = spans("HTTP POST", {
+    "http.request.method": "post",
+    "url.full":
+      "https://registry.example/api/v1/systems/10000000-0000-4000-8000-000000000001/reports?token=abc",
+    "server.address": "registry.example",
+  });
+  expect(result[0].name).toBe("HTTP POST");
+  expect(result[0].attributes).toEqual({
+    "http.request.method": "POST",
+    "url.template": "/api/v1/systems/:id/reports",
+    "server.address": "registry.example",
+  });
+});
+
+test("exception events keep a shortened text with URLs and bearer tokens removed", () => {
+  const provider = new WebTracerProvider({
+    spanProcessors: [
+      {
+        onStart() {},
+        onEnd(span) {
+          captured.push(span);
+        },
+        async shutdown() {},
+        async forceFlush() {},
+      },
+    ],
+  });
+  const captured: ReadableSpan[] = [];
+  const span = provider.getTracer("test").startSpan("HTTP GET");
+  span.addEvent("exception", {
+    "exception.type": "TypeError",
+    "exception.message": `Bearer ${secret} failed at https://registry.example/x?y=1 ${"z".repeat(300)}`,
+    "exception.stacktrace": secret,
+  });
+  span.end();
+  const [exported] = redactBrowserSpans(captured);
+  expect(exported.events).toHaveLength(1);
+  const attributes = exported.events[0].attributes ?? {};
+  expect(attributes["exception.type"]).toBe("TypeError");
+  const message = String(attributes["exception.message"]);
+  expect(message.startsWith("Bearer [redacted] ")).toBe(true);
+  expect(message).toContain("[url]");
+  expect(message).not.toContain("https://");
+  expect(String(attributes["exception.message"]).length).toBeLessThanOrEqual(
+    200,
+  );
+  expect(JSON.stringify(exported)).not.toContain("secret-token");
+  expect(JSON.stringify(exported)).not.toContain("exception.stacktrace");
+});
+
+test("registry access codes survive, and unknown span names are replaced", () => {
+  const result = spans("getRegistryAccess", {
+    "registry.error_code": "no-workspace",
+    "registry.token_cache": "miss",
+    "registry.workspace_id": secret,
+  });
+  expect(result[0].name).toBe("getRegistryAccess");
+  expect(result[0].attributes).toEqual({
+    "registry.error_code": "no-workspace",
+    "registry.token_cache": "miss",
+  });
+  expect(spans(`HTTP GET ${secret}`, {})[0].name).toBe("browser.request");
 });

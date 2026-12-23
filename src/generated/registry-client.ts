@@ -17,7 +17,9 @@ export const registryClient = createClient<paths>({
 // Each request goes to the active workspace registry with its scoped token.
 registryClient.use({
   async onRequest({ request }) {
-    const { baseUrl, token } = await getRegistryAccess();
+    const { baseUrl, token } = await getRegistryAccess({
+      signal: request.signal,
+    });
     if (!baseUrl) return request;
     const url = new URL(request.url);
     // The body is buffered as text: a stream body would need duplex: "half" in new Request.

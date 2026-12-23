@@ -29,7 +29,10 @@ export async function requestApi<T>(
   path: string,
   init?: RequestInit,
 ): Promise<T> {
-  const { baseUrl, token } = await getRegistryAccess();
+  // A cancelled query stops waiting for a workspace, so it does not hold the call for the full wait limit.
+  const { baseUrl, token } = await getRegistryAccess({
+    signal: init?.signal ?? undefined,
+  });
   const response = await fetch(`${baseUrl}${apiPathPrefix}${path}`, {
     ...init,
     headers: {
