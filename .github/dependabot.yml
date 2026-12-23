@@ -5,11 +5,26 @@ updates:
     schedule:
       interval: weekly
     # Remove when https://github.com/fideslayer/web/issues/1222 is unblocked.
-    # These upgrades push the route over the 1024 KiB gzip budget.
+    # These upgrades push the heaviest route (the largest route group measured by
+    # `pnpm check:chunks`) over the 1024 KiB gzip budget.
+    # The update-types lists name only version-update types, so these entries
+    # skip version updates. Security updates are not named and are not skipped by this list.
     ignore:
       - dependency-name: "@copilotkit/*"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+          - "version-update:semver-patch"
       - dependency-name: "@ag-ui/*"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+          - "version-update:semver-patch"
       - dependency-name: "react-resizable-panels"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+          - "version-update:semver-patch"
     groups:
       npm-minor-and-patch:
         update-types:
