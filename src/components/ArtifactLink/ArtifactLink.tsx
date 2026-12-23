@@ -1,5 +1,8 @@
 import type { AnchorHTMLAttributes, KeyboardEvent, MouseEvent } from "react";
-import { isRegistryArtifact, openArtifact } from "../../artifact-access";
+import {
+  isRegistryArtifact,
+  openArtifact,
+} from "../../artifact-access/artifact-access";
 
 type Props = Omit<
   AnchorHTMLAttributes<HTMLAnchorElement>,

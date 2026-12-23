@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useId } from "react";
-import "../settings-page.css";
+import "../settings-page-styles/settings-page.css";
 
 const meta = {
   title: "Components/SettingsPage/DangerZone",

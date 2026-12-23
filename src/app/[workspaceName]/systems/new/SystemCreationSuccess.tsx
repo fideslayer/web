@@ -3,10 +3,10 @@ import { Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useTranslation } from "../../../../i18n";
-import { newSystemFlowPath } from "../../../flow-navigation";
+import { newSystemFlowPath } from "../../../navigation-paths/flow-navigation";
 import { APP_PATHS } from "../../../paths";
 import { useWorkspaceContext } from "../../../../auth/workspace-context";
-import { workspaceIdForRoute } from "../../../route-workspace";
+import { workspaceIdForRoute } from "../../../workspace-routing/route-workspace";
 import "./page.css";
 
 type SystemCreationSuccessProperties = {
@@ -63,7 +63,7 @@ export function SystemCreationSuccess({
         </Text>
       </Stack>
 
-      <Paper className="new-system-page__card" p="xl" radius="lg" withBorder>
+      <Paper className="new-system-page__card" p="xl" withBorder>
         <Stack gap="md">
           <Button
             component={Link}

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ReactNode } from "react";
-import "../../app/onboarding.css";
+import "../../app/onboarding/onboarding.css";
 import { HomeCallout } from "./HomeCallout";
 
 const meta = {
@@ -59,7 +59,7 @@ export const Hebrew: Story = {
 
 // 390 px phone width with a 16 px gutter on each side.
 const phoneFrame = (Story: () => ReactNode) => (
-  <div style={{ width: "24.375rem", padding: "1rem" }}>
+  <div style={{ maxWidth: "24.375rem", padding: "1rem", width: "100%" }}>
     <Story />
   </div>
 );

@@ -94,6 +94,8 @@ export const EnvironmentCreateModal: Story = {
       className="settings-page"
       aria-label="Environment create modal preview"
     >
+      {/* The padded story layout (16 px) pushes the modal's right edge past a phone width. */}
+      <style>{`@media (max-width: 40rem) { .mantine-Modal-inner { inset-inline: 0; } }`}</style>
       <EnvironmentSettings
         initialCreateModalOpen
         loadOnMount={false}

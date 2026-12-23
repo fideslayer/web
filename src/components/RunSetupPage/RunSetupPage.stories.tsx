@@ -4,7 +4,7 @@ import { WorkspaceContextProvider } from "../../auth/workspace-context";
 import { RunSetupPage } from "./RunSetupPage";
 import { initialRunSetup } from "./runSetup";
 import { HelpTooltip } from "../HelpTooltip/HelpTooltip";
-import { HelpLabel } from "./SetupHelp";
+import { HelpLabel } from "./setup-steps/SetupHelp";
 
 const meta = {
   title: "Components/RunSetupPage",
@@ -105,8 +105,9 @@ export const HelpNearRightEdge: Story = {
       style={{
         display: "flex",
         justifyContent: "flex-end",
+        maxWidth: 390,
         padding: 24,
-        width: 390,
+        width: "100%",
       }}
     >
       <HelpTooltip label="Connect Flows" opened>

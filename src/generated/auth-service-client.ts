@@ -1,5 +1,5 @@
 import createClient from "openapi-fetch";
-import { publicAuthServiceOrigin } from "../auth-service-origin";
+import { publicAuthServiceOrigin } from "../auth-service/auth-service-origin";
 import type { paths } from "./auth-service";
 
 type AccessTokenProvider = () => Promise<string | null>;

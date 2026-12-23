@@ -1,4 +1,4 @@
-import { auth0Config } from "../authConfig";
+import { auth0Config } from "../config/authConfig";
 import { attributeClientAuthEvent } from "./auth0-diagnostic-attribution";
 import { sendRegistryDiagnostic } from "../../registry/registry-diagnostic-outbox";
 import {

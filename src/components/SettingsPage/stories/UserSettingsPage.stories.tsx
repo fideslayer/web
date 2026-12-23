@@ -1,6 +1,6 @@
 import { MemoryRouter } from "react-router-dom";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { AuthSessionProvider } from "../../../auth/auth-session-context";
+import { AuthSessionProvider } from "../../../auth/session/auth-session-context";
 import { WorkspaceCreationLink } from "../../../app/user-settings/workspace-creation-link";
 import { UserSettingsPage } from "../user-settings/UserSettingsPage";
 
@@ -36,6 +36,7 @@ export const Dark: Story = {
 };
 
 export const Light: Story = {
+  parameters: { colorScheme: "light" },
   args: {
     theme: "light",
   },

@@ -9,12 +9,15 @@ import {
   reportStatusCopy,
   type ReviewDecision,
 } from "./reportResult";
-import { deriveReportAnswerEntries } from "./reportAnswers";
-import { deriveRunTiming } from "./runTiming";
-import { DecisionMetrics } from "./DecisionMetrics";
-import { ReleaseDecisionPanel } from "./ReleaseDecisionPanel"; // screenshot-policy: nonvisual-query-rewire
-import { EvidenceBundleChecklist, ReportAnswers } from "./ReportSections";
-import { ReportDetails } from "./ReportDetails";
+import { deriveReportAnswerEntries } from "./answers/reportAnswers";
+import { deriveRunTiming } from "./timing/runTiming";
+import { DecisionMetrics } from "./decision-panels/DecisionMetrics";
+import { ReleaseDecisionPanel } from "./decision-panels/ReleaseDecisionPanel"; // screenshot-policy: nonvisual-query-rewire
+import {
+  EvidenceBundleChecklist,
+  ReportAnswers,
+} from "./sections/ReportSections";
+import { ReportDetails } from "./details/ReportDetails";
 import { HelpLabel, HelpTooltip } from "../HelpTooltip/HelpTooltip";
 import "./report-result.css";
 

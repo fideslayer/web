@@ -5,7 +5,10 @@ describe("System access readiness", () => {
   it("summarizes explicit teammate access with recoverable states", async () => {
     const page = await readFile(new URL("./page.tsx", import.meta.url), "utf8");
     const readinessCard = await readFile(
-      new URL("./SystemAccessReadinessCard.tsx", import.meta.url),
+      new URL(
+        "./readiness-cards/SystemAccessReadinessCard.tsx",
+        import.meta.url,
+      ),
       "utf8",
     );
 

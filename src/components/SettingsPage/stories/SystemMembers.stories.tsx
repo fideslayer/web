@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ReactNode } from "react";
 import { I18nProvider } from "../../../i18n";
-import "../settings-page.css";
-import "../system-settings.css";
+import "../settings-page-styles/settings-page.css";
+import "../system-settings-styles/system-settings.css";
 import { SystemMembersManager } from "../system-members/SystemMembersManager";
 
 const meta = {

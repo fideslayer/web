@@ -11,6 +11,10 @@ type CachedAccess = { baseUrl: string; token: string } & {
 };
 
 const REFRESH_MARGIN_MS = 60_000;
+// Pages ask for data while the workspace list still loads. Waiting avoids the query retry backoff.
+const WORKSPACE_WAIT_MS = 10_000;
+const workspaceWaiters = new Set<() => void>();
+let workspaceUnavailable = false;
 
 let userTokenProvider: UserTokenProvider | null = null;
 let activeWorkspaceId: string | null = null;
@@ -57,6 +61,17 @@ export function setActiveRegistryWorkspace(workspaceId: string | null): void {
   generation += 1;
   cached = null;
   pending = null;
+  if (workspaceId) endWorkspaceWait();
+}
+
+export function setRegistryWorkspaceUnavailable(unavailable: boolean): void {
+  workspaceUnavailable = unavailable;
+  if (unavailable) endWorkspaceWait();
+}
+
+function endWorkspaceWait(): void {
+  for (const resume of workspaceWaiters) resume();
+  workspaceWaiters.clear();
 }
 
 // Without a user token provider (development auth bypass) the same-origin registry proxy is used, unauthenticated.
@@ -64,6 +79,16 @@ const SAME_ORIGIN_ACCESS: RegistryAccess = { baseUrl: "", token: null };
 
 export async function getRegistryAccess(): Promise<RegistryAccess> {
   if (!userTokenProvider) return SAME_ORIGIN_ACCESS;
+  if (!activeWorkspaceId && !workspaceUnavailable) {
+    // A stalled list must not hang the call. After the limit, calls fail at once, as with no list.
+    const limit = setTimeout(
+      setRegistryWorkspaceUnavailable,
+      WORKSPACE_WAIT_MS,
+      true,
+    );
+    await new Promise<void>((resume) => workspaceWaiters.add(resume));
+    clearTimeout(limit);
+  }
   const workspaceId = activeWorkspaceId;
   if (!workspaceId)
     throw new Error("Select a workspace before using its registry.");

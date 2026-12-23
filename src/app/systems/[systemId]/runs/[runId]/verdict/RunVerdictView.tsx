@@ -1,4 +1,4 @@
-import { useArtifactSource } from "../../../../../../artifact-access";
+import { useArtifactSource } from "../../../../../../artifact-access/artifact-access";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Evidence } from "../../../../../../apiTypes";
@@ -17,9 +17,9 @@ import {
   verdictTone,
   withCompletePhase,
 } from "./run-verdict-state";
-import { verdictLines } from "./verdict-lines";
-import "./run-verdict-page.css";
-import "./run-verdict-blocks.css";
+import { verdictLines } from "./lines/verdict-lines";
+import "./styles/run-verdict-page.css";
+import "./styles/run-verdict-blocks.css";
 
 export type RunVerdictViewProps = {
   /** The verdict word's state. Null while the Run loads. */

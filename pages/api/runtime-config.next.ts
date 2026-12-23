@@ -1,5 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from "next";
-import { publicAuthServiceOrigin } from "../../src/auth-service-origin";
+import { publicAuthServiceOrigin } from "../../src/auth-service/auth-service-origin";
 
 // Public browser settings. Only the auth-service origin is exposed; no customer registry data passes here.
 export default function runtimeConfig(

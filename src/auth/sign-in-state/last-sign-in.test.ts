@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { LOCAL_STORAGE_KEYS } from "../../localStorageKeys";
+import { LOCAL_STORAGE_KEYS } from "../../local-storage/localStorageKeys";
 import {
   chooseSignInState,
   readLastSignIn,

@@ -1,10 +1,10 @@
 import { Alert, Button, Stack, Text } from "@mantine/core";
 import { Upload } from "lucide-react";
 import { useRef, useState } from "react";
-import { useWorkspaceTransfer } from "../../../app/workspaceTransfer";
+import { useWorkspaceTransfer } from "../../../app/workspace-transfer/workspaceTransfer";
 import { useWorkspaceContext } from "../../../auth/workspace-context";
 import { useTranslation } from "../../../i18n";
-import type { WorkspaceImportPlan } from "../../../workspaceImportPlan";
+import type { WorkspaceImportPlan } from "../../../workspace-import/workspaceImportPlan";
 import {
   messageFor,
   planWorkspaceImportFile,

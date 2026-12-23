@@ -6,7 +6,7 @@ import { EnvironmentRunImpact } from "./environment-panels/environmentRunImpact"
 import { EnvironmentCreateModal } from "./environment-panels/EnvironmentCreateModal";
 import { EnvironmentSettingsResourceState } from "./resource-state/EnvironmentSettingsResourceState";
 
-import "./system-settings.css";
+import "./system-settings-styles/system-settings.css";
 import { environmentSettingsResourceState } from "./resource-state/environment-settings-resource-state";
 import { useEnvironmentSettingsState } from "./environment-draft-state/useEnvironmentSettingsState";
 import type { EnvironmentSettingsProps } from "./environment-draft-state/useEnvironmentSettingsState";

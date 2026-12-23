@@ -21,12 +21,18 @@ describe("SystemRunHistoryPage controls", () => {
         new URL("./SystemRunHistoryContent.tsx", import.meta.url),
         "utf8",
       ),
-      readFile(new URL("./RunHistoryFilters.tsx", import.meta.url), "utf8"),
+      readFile(
+        new URL("./filters/RunHistoryFilters.tsx", import.meta.url),
+        "utf8",
+      ),
       readFile(
         new URL("./pagination/HistoryPager.tsx", import.meta.url),
         "utf8",
       ),
-      readFile(new URL("./RunHistoryResetButton.tsx", import.meta.url), "utf8"),
+      readFile(
+        new URL("./filters/RunHistoryResetButton.tsx", import.meta.url),
+        "utf8",
+      ),
       readFile(
         new URL("./pagination/RunHistoryResultControls.tsx", import.meta.url),
         "utf8",
@@ -63,7 +69,10 @@ describe("SystemRunHistoryPage controls", () => {
     const [page, resourceState] = await Promise.all([
       readFile(new URL("./page.tsx", import.meta.url), "utf8"),
       readFile(
-        new URL("./SystemRunHistoryResourceState.tsx", import.meta.url),
+        new URL(
+          "./resource-state/SystemRunHistoryResourceState.tsx",
+          import.meta.url,
+        ),
         "utf8",
       ),
     ]);
@@ -84,7 +93,10 @@ describe("SystemRunHistoryPage controls", () => {
         new URL("./SystemRunHistoryContent.tsx", import.meta.url),
         "utf8",
       ),
-      readFile(new URL("./RunHistoryEmptyState.tsx", import.meta.url), "utf8"),
+      readFile(
+        new URL("./entries/RunHistoryEmptyState.tsx", import.meta.url),
+        "utf8",
+      ),
       readFile(
         new URL("./runHistoryRecoveryPaths.ts", import.meta.url),
         "utf8",

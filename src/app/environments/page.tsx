@@ -1,6 +1,6 @@
 import { useParams } from "next/navigation";
 import { EnvironmentSettings } from "../../components/SettingsPage/EnvironmentSettings";
-import "../../components/SettingsPage/settings-page.css";
+import "../../components/SettingsPage/settings-page-styles/settings-page.css";
 import { useTranslation } from "../../i18n";
 import { useSystemQuery } from "../queries/workspaceData";
 import { EnvironmentSystemResourceState } from "./EnvironmentSystemResourceState";

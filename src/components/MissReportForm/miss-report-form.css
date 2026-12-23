@@ -33,6 +33,9 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+.miss-form-field span:dir(rtl) {
+  letter-spacing: 0;
+}
 .miss-form-field select,
 .miss-form-field textarea,
 .miss-form-field input {
@@ -59,6 +62,9 @@
   letter-spacing: 0.08em;
   padding: var(--fl-layout-space-3) var(--fl-layout-space-4);
   text-transform: uppercase;
+}
+.miss-form-actions button:dir(rtl) {
+  letter-spacing: 0;
 }
 .miss-form-primary {
   background: var(--fl-color-ink);

@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import type { Flow } from "../../../api";
 import { APP_PATHS } from "../../../app/paths";
 import { useCreateFlowMutation } from "../../../app/queries/flowsAndRuns";
-import { flowInstructionErrorMessage } from "../flow-instructions-error";
+import { flowInstructionErrorMessage } from "../instructions-budget/flow-instructions-error";
 import { useTranslation } from "../../../i18n";
 import { FidesButton } from "../../FidesButton/FidesButton";
 import { FlowInstructionsField } from "../FlowInstructionsField";
@@ -12,8 +12,8 @@ import {
   FLOW_INSTRUCTIONS_MAX_ROWS,
   measureFlowInstructions,
   prepareFlowInstructionsLayout,
-} from "../flow-instructions-budget";
-import { useSystemFlowReferenceNames } from "../useSystemFlowReferenceNames";
+} from "../instructions-budget/flow-instructions-budget";
+import { useSystemFlowReferenceNames } from "../hooks/useSystemFlowReferenceNames";
 
 type FlowGoalStepProperties = { systemId: string };
 

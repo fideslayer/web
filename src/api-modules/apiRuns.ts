@@ -5,7 +5,7 @@ import {
   normalizeValidation,
 } from "./run-normalization";
 import { deleteAccount } from "../generated/auth-service-client";
-import { requestApi } from "../apiClient";
+import { requestApi } from "../api-client/apiClient";
 import type {
   EvidenceResponse,
   RunResponse,
