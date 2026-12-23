@@ -16,6 +16,9 @@
   text-decoration: none;
   text-transform: uppercase;
 }
+.run-report-action:dir(rtl) {
+  letter-spacing: 0;
+}
 
 .run-report-action-go {
   background: var(--fl-color-go);
