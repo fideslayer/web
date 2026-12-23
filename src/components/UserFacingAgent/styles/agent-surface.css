@@ -12,3 +12,10 @@
 @import "./agent-surface-fixture.css";
 @import "../product-action-results/agent-product-action-results.css";
 @import "../agent-surface-layout/agent-surface-responsive.css";
+
+/* CopilotKit's Tailwind base reads --radius only for the rounded-sm/md/lg/xl
+   classes. Its calc(var(--radius) - 2px) clamps to 0 at computed value.
+   Hard-coded CopilotKit radii are not changed here. Flag-off on production. */
+:root [data-copilotkit] {
+  --radius: 0rem;
+}
