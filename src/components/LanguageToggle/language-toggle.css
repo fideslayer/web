@@ -9,6 +9,9 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
+.language-options .language-option:dir(rtl) {
+  letter-spacing: 0;
+}
 .language-options .language-option[aria-pressed="true"] {
   background: var(--fl-color-ink);
   border-color: var(--fl-color-ink);

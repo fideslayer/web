@@ -17,6 +17,7 @@ import {
 } from "./McpAuthorizationStates";
 import "./styles/mcp-authorization-page.css";
 import "./styles/mcp-authorization-controls.css";
+import "./styles/mcp-authorization-rtl.css";
 import "./styles/mcp-authorization-layout.css";
 
 export type WorkspaceStatus = "pending" | "error" | "none" | "ready";

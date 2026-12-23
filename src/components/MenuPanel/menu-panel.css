@@ -45,6 +45,9 @@
   line-height: 1.3;
   text-transform: uppercase;
 }
+.fl-menu-label:dir(rtl) {
+  letter-spacing: 0;
+}
 
 .fl-menu-row {
   box-sizing: border-box;

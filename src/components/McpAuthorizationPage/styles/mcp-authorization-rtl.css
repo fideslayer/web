@@ -1,0 +1,5 @@
+.mcp-authorization-deny:dir(rtl),
+.mcp-authorization-allow:dir(rtl),
+.mcp-authorization-link:dir(rtl) {
+  letter-spacing: 0;
+}

@@ -17,6 +17,9 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
+.mcp-authorization-masthead:dir(rtl) {
+  letter-spacing: 0;
+}
 
 .mcp-authorization-label,
 .mcp-authorization-eyebrow,
@@ -28,6 +31,13 @@
   letter-spacing: 0.1em;
   margin: 0;
   text-transform: uppercase;
+}
+.mcp-authorization-label:dir(rtl),
+.mcp-authorization-eyebrow:dir(rtl),
+.mcp-authorization-section-label:dir(rtl),
+.mcp-authorization-status:dir(rtl),
+.mcp-authorization-risk:dir(rtl) {
+  letter-spacing: 0;
 }
 
 .mcp-authorization-label,
@@ -77,4 +87,7 @@
   font-weight: var(--fl-typography-font-weight-bold);
   letter-spacing: 0.1em;
   text-transform: uppercase;
+}
+.mcp-authorization-action:dir(rtl) {
+  letter-spacing: 0;
 }

@@ -23,6 +23,10 @@
   padding: var(--fl-layout-space-3) var(--fl-layout-space-4);
   text-transform: uppercase;
 }
+.miss-primary:dir(rtl),
+.miss-secondary:dir(rtl) {
+  letter-spacing: 0;
+}
 .miss-primary {
   background: var(--fl-color-ink);
   color: var(--fl-color-paper);
