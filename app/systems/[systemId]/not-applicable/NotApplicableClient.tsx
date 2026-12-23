@@ -1,9 +1,10 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { useParams, useSearchParams } from "next/navigation";
+import { notFound, useParams, useSearchParams } from "next/navigation";
 import { useState } from "react";
 
+import { ApiError } from "../../../../src/api-client/apiClient";
 import { systemApi } from "../../../../src/api-modules/systems";
 import {
   AppHeader,
@@ -27,6 +28,12 @@ export default function NotApplicableClient() {
     queryFn: () => systemApi.getNotApplicable(systemId, pr, sha, repositoryId),
     enabled: Boolean(systemId) && ready && !isResolving,
   });
+  if (!ready) notFound();
+  const message = query.isError
+    ? query.error instanceof ApiError && query.error.status === 404
+      ? t("ui.notApplicable.missing")
+      : t("ui.runVerdict.gateErrorBody")
+    : "";
 
   async function copyAgentPrompt() {
     const prompt = t("ui.notApplicable.promptText", {
@@ -55,9 +62,7 @@ export default function NotApplicableClient() {
           sha={query.data.head_sha}
         />
       ) : (
-        <p className="run-verdict-subtitle">
-          {query.isError || !ready ? t("ui.notApplicable.missing") : ""}
-        </p>
+        <p className="run-verdict-subtitle">{message}</p>
       )}
     </section>
   );

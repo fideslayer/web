@@ -8,7 +8,6 @@ import {
   useStartMissingRuns,
 } from "../runs/[runId]/verdict/coverage-section/coverage-queries";
 import { useGateVerdictState } from "../runs/[runId]/verdict/run-verdict-gate";
-
 const sha = "a".repeat(40);
 const base = "https://registry.test/api/v1/systems/sys-1";
 const linked = [{ repository_id: "123", repository: "acme/web" }];
@@ -18,6 +17,7 @@ let startRun: () => Promise<unknown> = async () => undefined;
 const fetchMock = vi.fn();
 
 vi.mock("next/navigation", () => ({
+  notFound: () => undefined,
   useParams: () => ({ systemId: "sys-1" }),
   useSearchParams: () => new URLSearchParams(search),
 }));

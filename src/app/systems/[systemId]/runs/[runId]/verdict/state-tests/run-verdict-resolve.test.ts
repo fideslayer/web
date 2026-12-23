@@ -99,6 +99,7 @@ describe("resolveRunVerdictState", () => {
     expect(
       resolveRunVerdictState(run({ review_decision: "pass" }), {
         kind: "error",
+        error: new Error("x"),
       }),
     ).toBe("gate-error");
   });
@@ -119,7 +120,10 @@ describe("resolveRunVerdictState", () => {
       resolveRunVerdictState(run({ status: "running" }), { kind: "loading" }),
     ).toBe("running");
     expect(
-      resolveRunVerdictState(run({ status: "ready" }), { kind: "error" }),
+      resolveRunVerdictState(run({ status: "ready" }), {
+        kind: "error",
+        error: new Error("x"),
+      }),
     ).toBe("not-run-yet");
   });
 });

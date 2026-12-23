@@ -4,6 +4,9 @@ import { ApiError, requestApi } from "../../../../../../api-client/apiClient";
 import { withRepositoryId } from "../../../../../../api-modules/systems";
 import { useSystemRepositoryId } from "../../../repository-id/use-system-repository-id";
 
+// ponytail: the registry OpenAPI does not type this reason; keep this the only copy.
+const NO_RUN_REASON = "no_run";
+
 /** The registry gate verdict for one commit, read from GET /api/v1/systems/{id}/pr-validations?sha=. */
 export type GateVerdict = {
   status: string;
@@ -18,7 +21,8 @@ export type GateVerdict = {
 export type GateState =
   | { kind: "idle" }
   | { kind: "loading" }
-  | { kind: "error" }
+  /** An ApiError when the registry answered, else the failure that stopped the request. */
+  | { kind: "error"; error: Error }
   | { kind: "missing" }
   | { kind: "verdict"; verdict: GateVerdict };
 
@@ -59,12 +63,15 @@ export function useGateVerdictState(systemId: string): GateState {
  */
 export function gateStateOf(
   enabled: boolean,
-  query: { data?: GateVerdict; isError: boolean; error: unknown },
+  query: { data?: GateVerdict; isError: boolean; error: Error | null },
 ): GateState {
   if (!enabled) return { kind: "idle" };
   if (query.data) return { kind: "verdict", verdict: query.data };
-  if (query.isError)
-    return isNoRunError(query.error) ? { kind: "missing" } : { kind: "error" };
+  if (query.isError && query.error) {
+    return isNoRunError(query.error)
+      ? { kind: "missing" }
+      : { kind: "error", error: query.error };
+  }
   return { kind: "loading" };
 }
 
@@ -72,7 +79,7 @@ function isNoRunError(error: unknown) {
   return (
     error instanceof ApiError &&
     error.status === 404 &&
-    errorReason(error.body) === "no_run"
+    errorReason(error.body) === NO_RUN_REASON
   );
 }
 
