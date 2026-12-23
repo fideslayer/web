@@ -87,14 +87,13 @@
   overflow-wrap: anywhere;
 }
 
-/* Narrow screens: the figure takes the full row and the name shrinks so it cannot overflow. */
-@media (max-width: 45rem) {
+/* Narrow and mid-width screens (up to 75rem): the figure takes the full row and the name shrinks so it cannot overflow. */
+@media (max-width: 75rem) {
   .run-verdict-figure {
     width: 100%;
   }
 
   .run-verdict-figure .actor-name {
     font-size: clamp(2rem, 12vw, 5.5rem);
-    overflow-wrap: anywhere;
   }
 }
