@@ -62,6 +62,28 @@ describe("verdictLines", () => {
     });
   });
 
+  it("hides the back button on GO when only the repository is known", () => {
+    const lines = verdictLines(
+      { ...link, pr: "", sha: "", state: "go" },
+      echo,
+      echo,
+    );
+    expect(lines.action).toBeNull();
+  });
+
+  it("keeps see what failed on NO-GO without PR params", () => {
+    const lines = verdictLines(
+      { ...link, repository: "", pr: "", sha: "", state: "no-go" },
+      echo,
+      echo,
+    );
+    expect(lines.action).toEqual({
+      href: link.runHref,
+      label: "ui.enforcementOff.seeWhatFailed",
+      icon: "forward",
+    });
+  });
+
   it("names the state body for pending review only when one exists", () => {
     expect(
       verdictLines({ ...link, state: "pending-review" }, echo, echo).body,
