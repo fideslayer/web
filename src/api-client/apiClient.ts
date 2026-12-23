@@ -1,4 +1,5 @@
 import {
+  clearRegistryAccess,
   getRegistryAccess,
   setRegistryUserTokenProvider,
 } from "../registry/registry-access";
@@ -28,6 +29,7 @@ export function setAccessTokenProvider(provider: AccessTokenProvider | null) {
 export async function requestApi<T>(
   path: string,
   init?: RequestInit,
+  canRetry = true,
 ): Promise<T> {
   const { baseUrl, token } = await getRegistryAccess();
   const response = await fetch(`${baseUrl}${apiPathPrefix}${path}`, {
@@ -38,6 +40,11 @@ export async function requestApi<T>(
       ...init?.headers,
     },
   });
+  // A rejected scoped token (revoked, or the workspace membership changed) is dropped; the call retries once with a new one.
+  if (response.status === 401 && token && canRetry) {
+    clearRegistryAccess();
+    return requestApi<T>(path, init, false);
+  }
   if (!response.ok) {
     const body = await response.text();
     throw new ApiError(

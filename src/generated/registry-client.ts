@@ -1,6 +1,7 @@
 import createClient from "openapi-fetch";
 import type { paths } from "./registry";
 import {
+  clearRegistryAccess,
   getRegistryAccess,
   setRegistryUserTokenProvider,
 } from "../registry/registry-access";
@@ -10,9 +11,33 @@ type AccessTokenProvider = () => Promise<string | null>;
 // Absolute origin: openapi-fetch cannot build relative requests outside the browser.
 export const registryClient = createClient<paths>({
   baseUrl: globalThis.location?.origin ?? "http://localhost",
-  // Resolve fetch per call, so a replaced global fetch (tests, polyfills) is honored.
-  fetch: (request) => globalThis.fetch(request),
+  fetch: sendWithRetryOn401,
 });
+
+// A 401 on a scoped token means it was revoked or the membership changed: drop it and retry the request once.
+// The global fetch is resolved per call, so a replaced one (tests, polyfills) is honored.
+async function sendWithRetryOn401(request: Request): Promise<Response> {
+  const retry = request.clone();
+  const response = await globalThis.fetch(request);
+  if (response.status !== 401 || !retry.headers.has("authorization")) {
+    return response;
+  }
+  clearRegistryAccess();
+  const { baseUrl, token } = await getRegistryAccess();
+  const url = new URL(retry.url);
+  const hasBody = retry.method !== "GET" && retry.method !== "HEAD";
+  const headers = new Headers(retry.headers);
+  if (token) headers.set("Authorization", `Bearer ${token}`);
+  return globalThis.fetch(
+    new Request(`${baseUrl}${url.pathname}${url.search}`, {
+      method: retry.method,
+      headers,
+      body: hasBody ? await retry.text() : undefined,
+      redirect: retry.redirect,
+      signal: retry.signal,
+    }),
+  );
+}
 
 // Each request goes to the active workspace registry with its scoped token.
 registryClient.use({

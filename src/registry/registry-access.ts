@@ -1,4 +1,5 @@
 import { issueRegistryToken } from "../generated/auth-service-client";
+import { registryOriginFromAudience } from "./registry-origin";
 
 // Scoped registry access for the active workspace. The token audience is the registry URL to call,
 // so the web never stores a registry URL of its own (auth-service workspace record is the source).
@@ -23,13 +24,18 @@ let pending: Promise<CachedAccess> | null = null;
 // Bumped when the user or the workspace changes, so a token request that started before cannot fill the cache.
 let generation = 0;
 
+// Drops the cached token, so the next call mints one. The registry calls this after a 401 before a retry.
+export function clearRegistryAccess(): void {
+  generation += 1;
+  cached = null;
+  pending = null;
+}
+
 export function setRegistryUserTokenProvider(
   provider: UserTokenProvider | null,
 ): void {
   userTokenProvider = provider;
-  generation += 1;
-  cached = null;
-  pending = null;
+  clearRegistryAccess();
 }
 
 // Returns the cached access without minting one. Best-effort diagnostics use this, so they never acquire tokens.
@@ -58,9 +64,7 @@ export function onRegistryAccessMinted(listener: () => void): void {
 export function setActiveRegistryWorkspace(workspaceId: string | null): void {
   if (workspaceId === activeWorkspaceId) return;
   activeWorkspaceId = workspaceId;
-  generation += 1;
-  cached = null;
-  pending = null;
+  clearRegistryAccess();
   if (workspaceId) endWorkspaceWait();
 }
 
@@ -133,18 +137,4 @@ async function mintRegistryToken(workspaceId: string): Promise<CachedAccess> {
     for (const listener of mintListeners) listener();
   }
   return access;
-}
-
-// The audience becomes the registry origin that receives the token, so it must be an absolute http(s) URL.
-function registryOriginFromAudience(audience: string): string {
-  let url: URL;
-  try {
-    url = new URL(audience);
-  } catch {
-    throw new Error("Registry access was issued for an invalid registry URL.");
-  }
-  if (url.protocol !== "https:" && url.protocol !== "http:") {
-    throw new Error("Registry access was issued for an invalid registry URL.");
-  }
-  return url.href.replace(/\/+$/, "");
 }
