@@ -43,7 +43,12 @@ export async function requestApi<T>(
   // A rejected scoped token (revoked, or the workspace membership changed) is dropped; the call retries once with a new one.
   if (response.status === 401 && token && canRetry) {
     clearRegistryAccess();
-    return requestApi<T>(path, init, false);
+    // If a new token cannot be minted, the original 401 is reported below, as before.
+    const reminted = await getRegistryAccess().then(
+      () => true,
+      () => false,
+    );
+    if (reminted) return requestApi<T>(path, init, false);
   }
   if (!response.ok) {
     const body = await response.text();

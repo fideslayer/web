@@ -188,4 +188,38 @@ describe("registry client after a rejected token", () => {
     expect(mints).toBe(2);
     expect(fetchMock).toHaveBeenCalledTimes(4);
   }, 60_000);
+
+  it("returns the original 401 when a new token cannot be minted", async () => {
+    const fetchMock = vi.fn(async (input: Request | string) => {
+      const url = typeof input === "string" ? input : input.url;
+      if (url.includes("/registry-token")) {
+        return Response.json({
+          access_token: "scoped-1",
+          audience: "https://registry.customer.example",
+          expires_in: 600,
+          workspace_id: "ws-1",
+        });
+      }
+      return new Response(null, { status: 401 });
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    vi.stubGlobal("location", { origin: "http://web.test" });
+    const { registryClient, setRegistryAccessTokenProvider } =
+      await import("../registry-client");
+    const { setActiveRegistryWorkspace } =
+      await import("../../registry/registry-access");
+
+    // The user signs out before the retry: the first mint works, the second has no user token.
+    setRegistryAccessTokenProvider(
+      vi
+        .fn<() => Promise<string | null>>()
+        .mockResolvedValueOnce("user-token")
+        .mockResolvedValue(null),
+    );
+    setActiveRegistryWorkspace("ws-1");
+    const { response } = await registryClient.GET("/api/v1/systems");
+
+    expect(response.status).toBe(401);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  }, 60_000);
 });

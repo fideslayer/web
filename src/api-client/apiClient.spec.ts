@@ -43,4 +43,43 @@ describe("requestApi after a rejected token", () => {
     expect(mints).toBe(2);
     expect(fetchMock).toHaveBeenCalledTimes(4);
   });
+
+  it("reports the original 401 when a new token cannot be minted", async () => {
+    const fetchMock = vi.fn(
+      async (input: Request | string, init?: RequestInit) => {
+        const url = typeof input === "string" ? input : input.url;
+        if (url.includes("/registry-token")) {
+          return Response.json({
+            access_token: "scoped-1",
+            audience: "https://registry.customer.example",
+            expires_in: 600,
+            workspace_id: "ws-1",
+          });
+        }
+        return new Response(JSON.stringify({ error: "revoked" }), {
+          status: 401,
+        });
+      },
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const { requestApi, setAccessTokenProvider, ApiError } =
+      await import("./apiClient");
+    const { setActiveRegistryWorkspace } =
+      await import("../registry/registry-access");
+
+    // The user signs out before the retry: the first mint works, the second has no user token.
+    const provider = vi
+      .fn<() => Promise<string | null>>()
+      .mockResolvedValueOnce("user-token")
+      .mockResolvedValue(null);
+    setAccessTokenProvider(provider);
+    setActiveRegistryWorkspace("ws-1");
+
+    const error = await requestApi("/systems").catch(
+      (caught: unknown) => caught,
+    );
+    expect(error).toBeInstanceOf(ApiError);
+    expect((error as InstanceType<typeof ApiError>).status).toBe(401);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
 });

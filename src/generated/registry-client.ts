@@ -23,7 +23,14 @@ async function sendWithRetryOn401(request: Request): Promise<Response> {
     return response;
   }
   clearRegistryAccess();
-  const { baseUrl, token } = await getRegistryAccess();
+  // If a new token cannot be minted, the original 401 response is returned, as before.
+  let access: Awaited<ReturnType<typeof getRegistryAccess>>;
+  try {
+    access = await getRegistryAccess();
+  } catch {
+    return response;
+  }
+  const { baseUrl, token } = access;
   const url = new URL(retry.url);
   const hasBody = retry.method !== "GET" && retry.method !== "HEAD";
   const headers = new Headers(retry.headers);
