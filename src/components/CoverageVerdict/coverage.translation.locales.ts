@@ -105,7 +105,8 @@ export const COVERAGE_LOCALES: Record<string, Record<string, string>> = {
     "ui.coverage.wordPending": "लंबित",
     "ui.coverage.reasonFailed":
       "{total} में से {count} बदले गए क्षेत्रों की जांच विफल रही।",
-    "ui.coverage.reasonNoPlan": "इस PR के लिए कोई बदला हुआ क्षेत्र योजना में नहीं है।",
+    "ui.coverage.reasonNoPlan":
+      "इस PR के लिए कोई बदला हुआ क्षेत्र योजना में नहीं है।",
     "ui.coverage.rule":
       "Go तभी जब हर बदले गए क्षेत्र की प्रमाण सहित जांच पास हो। गायब जांच No-Go है, पास नहीं।",
     "ui.coverage.whoSaidPass": "किसने पास कहा",

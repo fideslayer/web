@@ -1,10 +1,6 @@
 import { describe, expect, it } from "vitest";
-import {
-  evidenceCounts,
-  gateStatusKind,
-  readReviewer,
-  unfinishedWordOf,
-} from "./coverage-queries";
+import { evidenceCounts, readReviewer } from "./coverage-queries";
+import { gateStatusKind, unfinishedWordOf } from "./coverage-gate-state";
 
 describe("readReviewer", () => {
   it("returns null when nobody reviewed", () => {

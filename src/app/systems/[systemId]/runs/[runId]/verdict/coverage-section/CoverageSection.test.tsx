@@ -73,27 +73,21 @@ describe("CoverageSection", () => {
 
   it.each([
     ["running", "RUNNING"],
+    ["initializing", "RUNNING"],
     ["done", "PENDING"],
-  ])("shows no verdict while the gate is pending (%s run)", (status, word) => {
-    gate = { data: { status: "pending", coverage: AUTH_SERVICE_263 } };
-    run = { status };
-    const html = renderToStaticMarkup(<CoverageSection />);
-    expect(html).toContain(`>${word}</h1>`);
-    expect(html).not.toContain(">NO-GO</h1>");
-    expect(html).toContain("2 of 4 changed areas are not checked yet.");
-  });
-
-  it.each([
     ["ready", "PENDING"],
     ["blocked", "PENDING"],
-    ["initializing", "RUNNING"],
-  ])("maps the %s run to %s while the gate is pending", (status, word) => {
-    gate = { data: { status: "pending", coverage: AUTH_SERVICE_263 } };
-    run = { status };
-    expect(renderToStaticMarkup(<CoverageSection />)).toContain(
-      `>${word}</h1>`,
-    );
-  });
+  ])(
+    "maps the run status %s to %s while the gate is pending",
+    (status, word) => {
+      gate = { data: { status: "pending", coverage: AUTH_SERVICE_263 } };
+      run = { status };
+      const html = renderToStaticMarkup(<CoverageSection />);
+      expect(html).toContain(`>${word}</h1>`);
+      expect(html).not.toContain(">NO-GO</h1>");
+      expect(html).toContain("2 of 4 changed areas are not checked yet.");
+    },
+  );
 
   it("shows neither word while the run is unknown, it shows an error", () => {
     gate = { data: { status: "pending", coverage: AUTH_SERVICE_263 } };
