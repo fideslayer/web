@@ -45,7 +45,6 @@ function buildAuth0Metadata(
 ): AuthorizationServerMetadata {
   const domain = env.MCP_AUTH0_DOMAIN ?? env.VITE_AUTH0_DOMAIN ?? "";
   return {
-    authorization_endpoint: `${issuer}/oauth/mcp/authorize`,
     code_challenge_methods_supported: ["S256"],
     grant_types_supported: ["authorization_code"],
     issuer,
@@ -82,8 +81,6 @@ async function buildOidcMetadata(
   }
 
   return {
-    // The MCP authorize page stays in this app. The IdP has no equivalent page for it.
-    authorization_endpoint: `${issuer}/oauth/mcp/authorize`,
     code_challenge_methods_supported: ["S256"],
     grant_types_supported: ["authorization_code"],
     issuer,

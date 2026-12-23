@@ -33,8 +33,8 @@ describe("authorization server metadata in auth0 mode", () => {
       fetchImpl,
     });
 
+    expect(metadata).not.toHaveProperty("authorization_endpoint");
     expect(metadata).toEqual({
-      authorization_endpoint: `${issuer}/oauth/mcp/authorize`,
       code_challenge_methods_supported: ["S256"],
       grant_types_supported: ["authorization_code"],
       issuer,

@@ -42,11 +42,11 @@ describe("authorization server metadata in oidc mode", () => {
       expect.objectContaining({ headers: { Accept: "application/json" } }),
     );
     expect(metadata).toMatchObject({
-      authorization_endpoint: `${issuer}/oauth/mcp/authorize`,
       issuer,
       token_endpoint: discoveryDocument.token_endpoint,
       registration_endpoint: discoveryDocument.registration_endpoint,
     });
+    expect(metadata).not.toHaveProperty("authorization_endpoint");
     expect(JSON.stringify(metadata)).not.toContain("auth0.com");
     expect(JSON.stringify(metadata)).not.toContain("ignored.example.com");
   });
