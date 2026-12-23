@@ -19,8 +19,7 @@ export type RunVerdictState =
   | "no-go"
   | "pending-review"
   | "gate-loading"
-  | "gate-error"
-  | "load-error";
+  | "gate-error";
 
 export const RUN_VERDICT_WORD: Record<RunVerdictState, string> = {
   "no-run": "NO RUN",
@@ -32,7 +31,6 @@ export const RUN_VERDICT_WORD: Record<RunVerdictState, string> = {
   // Loading and error show a line in the body, not a verdict word.
   "gate-loading": "",
   "gate-error": "",
-  "load-error": "",
 };
 
 /**

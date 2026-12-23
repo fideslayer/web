@@ -37,6 +37,17 @@ describe("readEnforcementOffParams", () => {
     ).toEqual({ repository: "", pr: "1", sha: "" });
   });
 
+  it.each([
+    ["123", "123"],
+    ["12a", undefined],
+    ["1".repeat(21), undefined],
+    ["", undefined],
+  ])("reads repository_id %s as %s", (value, expected) => {
+    expect(
+      readEnforcementOffParams(search({ repository_id: value })).repositoryId,
+    ).toBe(expected);
+  });
+
   it("treats a missing search object as all absent", () => {
     expect(readEnforcementOffParams(null)).toEqual({
       repository: "",

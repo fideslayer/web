@@ -1,5 +1,4 @@
 import { useParams, useSearchParams } from "next/navigation";
-import { ApiError } from "../../../../../../api-client/apiClient";
 import { APP_PATHS } from "../../../../../paths";
 import { useRunEvidenceQuery } from "../../../../../queries/runDetails";
 import { readEnforcementOffParams } from "../../../enforcement-off/enforcement-off-params";
@@ -13,10 +12,6 @@ import {
 } from "./run-verdict-state";
 import { VerdictHeader } from "./header/VerdictHeader";
 import { RunVerdictView } from "./RunVerdictView";
-import {
-  RepositoryListNotice,
-  RunLoadNotice,
-} from "../../../repository-list-notice/repository-list-notice";
 
 export function RunVerdictPage() {
   const parameters = useParams<Record<string, string>>() ?? {};
@@ -31,11 +26,7 @@ export function RunVerdictPage() {
   const state: RunVerdictState | null = isLoading
     ? null
     : evidenceQuery.isError && !evidence
-      ? // Only a 404 says that the Run does not exist.
-        evidenceQuery.error instanceof ApiError &&
-        evidenceQuery.error.status === 404
-        ? "no-run"
-        : "load-error"
+      ? "no-run"
       : resolveRunVerdictState(evidence?.run, gate);
   const reportQuery = useRunReportQuery(runId, state === "no-go");
   const counts = state === "no-go" ? verdictCounts(reportQuery.data) : null;
@@ -46,24 +37,18 @@ export function RunVerdictPage() {
   );
 
   return (
-    <>
-      <RepositoryListNotice systemId={systemId} />
-      {state === "load-error" ? (
-        <RunLoadNotice error={evidenceQuery.error} />
-      ) : null}
-      <RunVerdictView
-        state={state}
-        evidence={evidence}
-        runId={runId}
-        runHref={runHref}
-        reportHref={reportHref}
-        enforcement={readEnforcementOffParams(params)}
-        counts={counts}
-        figuresPending={state === "no-go" && reportQuery.isPending}
-        header={(subtitle) => (
-          <VerdictHeader runHref={runHref} runId={runId} target={subtitle} />
-        )}
-      />
-    </>
+    <RunVerdictView
+      state={state}
+      evidence={evidence}
+      runId={runId}
+      runHref={runHref}
+      reportHref={reportHref}
+      enforcement={readEnforcementOffParams(params)}
+      counts={counts}
+      figuresPending={state === "no-go" && reportQuery.isPending}
+      header={(subtitle) => (
+        <VerdictHeader runHref={runHref} runId={runId} target={subtitle} />
+      )}
+    />
   );
 }

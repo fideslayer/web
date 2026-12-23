@@ -1,16 +1,14 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useSearchParams } from "next/navigation";
 import { requestApi } from "../../../../../../../api-client/apiClient";
+import { withRepositoryId } from "../../../../../../../api-modules/systems";
+import { reportStartFailure } from "../../../../../../../telemetry/start-runs-failure";
+import { readEnforcementOffParams } from "../../../../enforcement-off/enforcement-off-params";
 import type { Evidence } from "../../../../../../../apiTypes";
 import type {
   CoverageItem,
   Reviewer,
 } from "../../../../../../../coverage/coverage-types";
-import { withRepositoryId } from "../../../../../../../api-modules/systems";
-import { useRepositoryId } from "../../../../repository-id/use-system-repository-id";
-import {
-  callRegistry,
-  reportFailure,
-} from "../../../../repository-id/registry-failure";
 
 /** The registry gate verdict for a commit, with the coverage list added by the trustworthy-verdict epic. */
 export type CoverageGate = {
@@ -28,20 +26,19 @@ const systemPath = (systemId: string) =>
  * @param sha
  */
 export function useCoverageQuery(systemId: string, sha: string) {
-  const { repositoryId, resolving } = useRepositoryId(systemId);
+  const { repositoryId } = readEnforcementOffParams(useSearchParams());
   return useQuery({
     queryKey: ["pr-validation", systemId, sha, repositoryId],
-    queryFn: () => {
-      return requestApi<CoverageGate>(
+    queryFn: () =>
+      requestApi<CoverageGate>(
         withRepositoryId(
           systemPath(systemId) +
             "/pr-validations?sha=" +
             encodeURIComponent(sha),
           repositoryId,
         ),
-      );
-    },
-    enabled: Boolean(systemId) && /^[0-9a-f]{40}$/.test(sha) && !resolving,
+      ),
+    enabled: Boolean(systemId) && /^[0-9a-f]{40}$/.test(sha),
     retry: false,
   });
 }
@@ -53,22 +50,19 @@ export function useCoverageQuery(systemId: string, sha: string) {
  */
 export function useStartMissingRuns(systemId: string, sha: string) {
   const client = useQueryClient();
-  // The button shows only with coverage, and coverage loads only after the repository list.
-  const { repositoryId } = useRepositoryId(systemId);
+  const { repositoryId } = readEnforcementOffParams(useSearchParams());
   return useMutation({
     mutationFn: () =>
-      callRegistry(() =>
-        requestApi<{ started: { flow_id: string; run_id: string }[] }>(
-          withRepositoryId(
-            systemPath(systemId) +
-              "/pr-validations/missing-runs?sha=" +
-              encodeURIComponent(sha),
-            repositoryId,
-          ),
-          { method: "POST" },
+      requestApi<{ started: { flow_id: string; run_id: string }[] }>(
+        withRepositoryId(
+          systemPath(systemId) +
+            "/pr-validations/missing-runs?sha=" +
+            encodeURIComponent(sha),
+          repositoryId,
         ),
+        { method: "POST" },
       ).catch((error: unknown) => {
-        throw reportFailure("startMissingRuns", error);
+        throw reportStartFailure(error);
       }),
     onSuccess: () =>
       client.invalidateQueries({ queryKey: ["pr-validation", systemId, sha] }),

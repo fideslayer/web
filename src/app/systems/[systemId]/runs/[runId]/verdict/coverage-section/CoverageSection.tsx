@@ -2,15 +2,11 @@ import { useParams, useSearchParams } from "next/navigation";
 import { AppHeader } from "../../../../../../AppHeader/AppHeader";
 import { useRunEvidenceQuery } from "../../../../../../queries/runDetails";
 import { CoverageVerdict } from "../../../../../../../components/CoverageVerdict/CoverageVerdict";
-import { toRegistryFailure } from "../../../../repository-id/registry-failure";
-import {
-  FailureNotice,
-  RepositoryListNotice,
-} from "../../../../repository-list-notice/repository-list-notice";
 import { ProposalList } from "./proposal-list/ProposalList";
 import { ReportMissLink } from "../../../../../../../components/ReportMissLink/ReportMissLink";
 import { APP_PATHS } from "../../../../../../paths";
 import { useRunVerdictText } from "../run-verdict-state";
+import { StartRunsError } from "../../../../../../../telemetry/start-runs-failure";
 import { RunVerdictPage } from "../RunVerdictPage";
 import {
   evidenceCounts,
@@ -37,7 +33,6 @@ export function CoverageSection() {
   return (
     <>
       <AppHeader />
-      <RepositoryListNotice systemId={systemId} />
       <CoverageVerdict
         evidence={{
           ...evidenceCounts(evidence),
@@ -48,11 +43,14 @@ export function CoverageSection() {
         reviewer={readReviewer(evidence)}
         subtitle={t("ui.runVerdict.headSha", { sha: sha.slice(0, 7) })}
       />
-      {start.isError ? (
-        <FailureNotice
-          textKey="ui.runVerdict.startFailed"
-          failure={toRegistryFailure(start.error)}
-        />
+      {start.error ? (
+        <p className="run-verdict-body" role="alert">
+          {t("ui.runVerdict.startFailed", { reason: start.error.message })}
+          {start.error instanceof StartRunsError && start.error.traceCode
+            ? " " +
+              t("ui.runVerdict.traceCode", { code: start.error.traceCode })
+            : null}
+        </p>
       ) : null}
       <ProposalList plan={evidence?.run.plan} runId={runId} />
       <ReportMissLink

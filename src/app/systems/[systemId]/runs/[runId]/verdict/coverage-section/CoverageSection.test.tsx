@@ -1,28 +1,15 @@
 import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { ApiError } from "../../../../../../../api-client/apiClient";
 import { AUTH_SERVICE_263 } from "../../../../../../../stories/coverageData";
+import { StartRunsError } from "../../../../../../../telemetry/start-runs-failure";
 import { CoverageSection } from "./CoverageSection";
 
+let startError: Error | null = null;
 let gate: { data?: { coverage?: unknown[] | null } } = {};
-type Start = {
-  isPending: boolean;
-  isError: boolean;
-  error?: unknown;
-  mutate: () => undefined;
-};
-let start: Start = {
-  isPending: false,
-  isError: false,
-  mutate: () => undefined,
-};
 vi.mock("next/navigation", () => ({
   useParams: () => ({ systemId: "s1", runId: "r1" }),
   useSearchParams: () => new URLSearchParams("sha=" + "a".repeat(40)),
-}));
-vi.mock("../../../../../../../i18n", () => ({
-  useTranslation: () => ({ locale: "en", t: (key: string) => key }),
 }));
 vi.mock("../../../../../../AppHeader/AppHeader", () => ({
   AppHeader: () => <header data-mock="app-header" />,
@@ -35,11 +22,8 @@ vi.mock("next/link", () => ({
     <a href={href}>{children}</a>
   ),
 }));
-vi.mock("../../../../repository-list-notice/repository-list-notice", () => ({
-  RepositoryListNotice: () => <p data-mock="repository-list-notice" />,
-  FailureNotice: (props: { textKey: string; failure: { kind: string } }) => (
-    <p role="alert">{`${props.textKey}:${props.failure.kind}`}</p>
-  ),
+vi.mock("../../../../../../../i18n", () => ({
+  useTranslation: () => ({ locale: "en", t: (key: string) => key }),
 }));
 vi.mock("../RunVerdictPage", () => ({
   RunVerdictPage: () => <p data-mock="older-verdict-page" />,
@@ -47,27 +31,17 @@ vi.mock("../RunVerdictPage", () => ({
 vi.mock("./coverage-queries", async (importActual) => ({
   ...(await importActual<typeof import("./coverage-queries")>()),
   useCoverageQuery: () => gate,
-  useStartMissingRuns: () => start,
+  useStartMissingRuns: () => ({
+    isPending: false,
+    error: startError,
+    mutate: () => undefined,
+  }),
 }));
 
 describe("CoverageSection", () => {
   beforeEach(() => {
     gate = {};
-    start = { isPending: false, isError: false, mutate: () => undefined };
-  });
-
-  it.each([
-    [new TypeError("Failed to fetch"), "network"],
-    [new ApiError("bad flow", 400, ""), "refused"],
-    [new ApiError("no", 401, ""), "access"],
-    [new ApiError("down", 503, ""), "server"],
-    [new TypeError("x is not a function"), "other"],
-  ])("alerts with the cause when the start failed: %s", (error, kind) => {
-    gate = { data: { coverage: AUTH_SERVICE_263 } };
-    start = { isPending: false, isError: true, error, mutate: () => undefined };
-    expect(renderToStaticMarkup(<CoverageSection />)).toContain(
-      `ui.runVerdict.startFailed:${kind}`,
-    );
+    startError = null;
   });
 
   it("keeps the older verdict page when the registry serves no coverage", () => {
@@ -89,5 +63,16 @@ describe("CoverageSection", () => {
     expect(html).toContain("Report a miss found late");
     expect(html).toContain("/systems/s1/misses/new?sha=");
     expect(html).not.toContain("older-verdict-page");
+  });
+
+  it.each([
+    [null, "Reason: “down”. Press the button to try again.</p>"],
+    ["abc", "try again. Trace code: abc</p>"],
+  ])("alerts when the start failed, trace code %s", (code, text) => {
+    gate = { data: { coverage: AUTH_SERVICE_263 } };
+    startError = new StartRunsError("down", code);
+    const html = renderToStaticMarkup(<CoverageSection />);
+    expect(html).toContain('role="alert"');
+    expect(html).toContain(text);
   });
 });

@@ -10,8 +10,6 @@ import {
   type CopyState,
 } from "../../../../src/app/AppHeader/AppHeader";
 import { readEnforcementOffParams } from "../../../../src/app/systems/[systemId]/enforcement-off/enforcement-off-params";
-import { RepositoryListNotice } from "../../../../src/app/systems/[systemId]/repository-list-notice/repository-list-notice";
-import { useRepositoryId } from "../../../../src/app/systems/[systemId]/repository-id/use-system-repository-id";
 import { useRunVerdictText } from "../../../../src/app/systems/[systemId]/runs/[runId]/verdict/run-verdict-state";
 import { NotApplicableVerdict } from "../../../../src/components/RunVerdict/NotApplicableVerdict";
 
@@ -19,15 +17,16 @@ export default function NotApplicableClient() {
   const t = useRunVerdictText();
   const params = useParams<Record<string, string>>() ?? {};
   const systemId = decodeURIComponent(params.systemId ?? "");
-  const { repository, pr, sha } = readEnforcementOffParams(useSearchParams());
+  const { repository, pr, sha, repositoryId } =
+    readEnforcementOffParams(useSearchParams());
   const ready = Boolean(repository && pr && sha);
-  const { repositoryId, resolving } = useRepositoryId(systemId);
   const [copyState, setCopyState] = useState<CopyState>("idle");
   const query = useQuery({
     queryKey: ["not-applicable", systemId, repository, pr, sha, repositoryId],
     queryFn: () => systemApi.getNotApplicable(systemId, pr, sha, repositoryId),
-    enabled: Boolean(systemId) && ready && !resolving,
+    enabled: Boolean(systemId) && ready,
   });
+
   async function copyAgentPrompt() {
     const prompt = t("ui.notApplicable.promptText", {
       repository,
@@ -46,7 +45,6 @@ export default function NotApplicableClient() {
     <section className="run-verdict-component run-verdict-page">
       <AppHeader copyState={copyState} onCopy={() => void copyAgentPrompt()} />
       <div className="run-verdict-rule-heavy" />
-      <RepositoryListNotice systemId={systemId} />
       {query.data ? (
         <NotApplicableVerdict
           pr={pr}

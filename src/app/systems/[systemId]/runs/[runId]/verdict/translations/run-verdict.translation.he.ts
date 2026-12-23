@@ -10,21 +10,8 @@ export const RUN_VERDICT_TRANSLATIONS_HE = {
   "ui.runVerdict.gateLoadingBody": "טוען את פסק הרישום של ה-commit הזה.",
   "ui.runVerdict.gateErrorBody":
     "לא ניתן לטעון את פסק הרישום. רענן את הדף כדי לנסות שוב.",
-  "ui.runVerdict.repositoryListFailed":
-    "🙈 אופס, לא הצלחנו לקרוא את רשימת המאגרים: {cause} הדף הזה לא יכול להוסיף מזהה מאגר לבקשות שלו. יש לטעון את הדף מחדש כדי לנסות שוב.",
-  "ui.runVerdict.repositoryNotLinked":
-    "🧩 {repository} לא מקושר ל-System הזה, ולכן הדף הזה לא יכול להוסיף מזהה מאגר לבקשות שלו. יש לקשר אותו ל-System ולטעון את הדף מחדש.",
   "ui.runVerdict.startFailed":
-    "🙈 אופס, לא הצלחנו לוודא שההרצות התחילו: {cause} יש ללחוץ על הכפתור כדי לנסות שוב.",
-  "ui.runVerdict.runLoadFailed":
-    "🙈 אופס, לא הצלחנו לטעון את ההרצה: {cause} יש לטעון את הדף מחדש כדי לנסות שוב.",
-  "ui.runVerdict.cause.network": "לא הצלחנו להגיע לשרת. יש לבדוק את החיבור.",
-  "ui.runVerdict.cause.access":
-    "לא הצלחנו לקבל גישה לרג'יסטרי של סביבת העבודה ({reason}).",
-  "ui.runVerdict.cause.server": "בשרת שלנו אירעה שגיאה.",
-  "ui.runVerdict.cause.refused": "הרג'יסטרי דחה את הבקשה ({reason}).",
-  "ui.runVerdict.cause.not_linked": "ה-System לא מקשר את המאגר הזה.",
-  "ui.runVerdict.cause.other": "משהו השתבש אצלנו ({reason}).",
+    "🙈 אופס, לא הצלחנו לוודא שההרצות התחילו. הסיבה: “{reason}”. יש ללחוץ על הכפתור כדי לנסות שוב.",
   "ui.runVerdict.traceCode": "קוד מעקב: {code}",
   "ui.runVerdict.progressLabel": "התקדמות ההרצה",
   "ui.runVerdict.phaseComplete": "הושלמה",

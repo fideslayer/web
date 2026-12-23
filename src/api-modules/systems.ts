@@ -27,28 +27,12 @@ export type NotApplicableView = {
   reason: string;
 };
 
-/** A GitHub repository that a System links. The registry gives it a string repository_id. */
-export type GithubRepository = {
-  system_id: string;
-  repository_id: string;
-  repository: string;
-};
-
-/** Adds the registry repository_id query parameter when the page knows it. */
-export function withRepositoryId(
-  path: string,
-  repositoryId: string | undefined,
-) {
-  return repositoryId === undefined
-    ? path
-    : `${path}&repository_id=${encodeURIComponent(repositoryId)}`;
+/** Adds the registry repository_id query parameter when the page URL has it. */
+export function withRepositoryId(path: string, repositoryId?: string) {
+  return repositoryId ? `${path}&repository_id=${repositoryId}` : path;
 }
 
 export const systemApi = {
-  listGithubRepositories: (systemId: string) =>
-    requestApi<GithubRepository[]>(
-      `/systems/${encodeURIComponent(systemId)}/github-repositories`,
-    ),
   getNotApplicable: (
     systemId: string,
     pr: string,

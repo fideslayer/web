@@ -15,24 +15,8 @@ const RUN_VERDICT_TRANSLATIONS = {
       "Loading the registry verdict for this commit.",
     "ui.runVerdict.gateErrorBody":
       "The registry verdict could not be loaded. Reload the page to try again.",
-    "ui.runVerdict.repositoryListFailed":
-      "🙈 Oops, we could not read the repository list: {cause} This page cannot add a repository id to its requests. Reload the page to try again.",
-    "ui.runVerdict.repositoryNotLinked":
-      "🧩 {repository} is not linked to this System, so this page cannot add a repository id to its requests. Link it to the System, then reload the page.",
     "ui.runVerdict.startFailed":
-      "🙈 Oops, we could not confirm that the runs started: {cause} Press the button to try again.",
-    "ui.runVerdict.runLoadFailed":
-      "🙈 Oops, we could not load this run: {cause} Reload the page to try again.",
-    "ui.runVerdict.cause.network":
-      "we could not reach the server. Check your connection.",
-    "ui.runVerdict.cause.access":
-      "we could not get access to the registry of this workspace ({reason}).",
-    "ui.runVerdict.cause.server": "our server hit an error.",
-    "ui.runVerdict.cause.refused":
-      "the registry refused the request ({reason}).",
-    "ui.runVerdict.cause.not_linked":
-      "the System does not link this repository.",
-    "ui.runVerdict.cause.other": "something broke on our side ({reason}).",
+      "🙈 Oops, we could not confirm that the runs started. Reason: “{reason}”. Press the button to try again.",
     "ui.runVerdict.traceCode": "Trace code: {code}",
     "ui.runVerdict.progressLabel": "Run progress",
     "ui.runVerdict.phaseComplete": "Complete",

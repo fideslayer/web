@@ -13,22 +13,8 @@ export const RUN_VERDICT_TRANSLATIONS_ES = {
     "Cargando el veredicto del registro para este commit.",
   "ui.runVerdict.gateErrorBody":
     "No se pudo cargar el veredicto del registro. Recarga la página para intentarlo de nuevo.",
-  "ui.runVerdict.repositoryListFailed":
-    "🙈 Vaya, no pudimos leer la lista de repositorios: {cause} Esta página no puede añadir un id de repositorio a sus solicitudes. Recarga la página para reintentar.",
-  "ui.runVerdict.repositoryNotLinked":
-    "🧩 {repository} no está vinculado a este System, así que esta página no puede añadir un id de repositorio a sus solicitudes. Vincúlalo al System y recarga la página.",
   "ui.runVerdict.startFailed":
-    "🙈 Vaya, no pudimos confirmar que las ejecuciones se iniciaron: {cause} Pulsa el botón para reintentar.",
-  "ui.runVerdict.runLoadFailed":
-    "🙈 Vaya, no pudimos cargar esta ejecución: {cause} Recarga la página para reintentar.",
-  "ui.runVerdict.cause.network":
-    "no pudimos conectar con el servidor. Revisa tu conexión.",
-  "ui.runVerdict.cause.access":
-    "no pudimos obtener acceso al registro de este espacio de trabajo ({reason}).",
-  "ui.runVerdict.cause.server": "nuestro servidor tuvo un error.",
-  "ui.runVerdict.cause.refused": "el registro rechazó la solicitud ({reason}).",
-  "ui.runVerdict.cause.not_linked": "el System no vincula este repositorio.",
-  "ui.runVerdict.cause.other": "algo falló de nuestro lado ({reason}).",
+    "🙈 Vaya, no pudimos confirmar que las ejecuciones se iniciaron. Motivo: “{reason}”. Pulsa el botón para reintentar.",
   "ui.runVerdict.traceCode": "Código de traza: {code}",
   "ui.runVerdict.progressLabel": "Progreso de la ejecución",
   "ui.runVerdict.phaseComplete": "Completada",
