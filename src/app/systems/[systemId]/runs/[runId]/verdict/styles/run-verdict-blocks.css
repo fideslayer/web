@@ -36,6 +36,9 @@
   text-decoration: none;
   text-transform: uppercase;
 }
+.run-verdict-action:dir(rtl) {
+  letter-spacing: 0;
+}
 
 .run-verdict-actions {
   display: flex;

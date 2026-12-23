@@ -48,6 +48,10 @@
   letter-spacing: -0.05em;
   text-transform: uppercase;
 }
+.run-verdict-label:dir(rtl),
+.run-verdict-word:dir(rtl) {
+  letter-spacing: 0;
+}
 
 .run-verdict-word-go {
   color: var(--fl-color-go);
