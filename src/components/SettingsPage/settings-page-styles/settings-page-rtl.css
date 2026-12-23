@@ -1,0 +1,4 @@
+.summary-label:dir(rtl),
+.environment-number:dir(rtl) {
+  letter-spacing: 0;
+}
