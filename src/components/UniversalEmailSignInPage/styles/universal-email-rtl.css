@@ -1,0 +1,4 @@
+.ue-button:dir(rtl),
+.ue-text-link:dir(rtl) {
+  letter-spacing: 0;
+}

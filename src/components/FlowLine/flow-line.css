@@ -49,3 +49,6 @@
   text-transform: uppercase;
   white-space: nowrap;
 }
+.flow-line-count:dir(rtl) {
+  letter-spacing: 0;
+}

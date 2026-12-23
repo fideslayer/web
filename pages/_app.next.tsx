@@ -7,6 +7,7 @@ import "../src/theme.css";
 import "../src/styles.css";
 import "../src/error-screens/app-error-boundary.css";
 import "../src/error-screens/app-not-found.css";
+import "../src/error-screens/app-not-found-rtl.css";
 import "../src/error-screens/app-not-found-art.css";
 
 export default function FidesLayerApp({ Component, pageProps }: AppProps) {

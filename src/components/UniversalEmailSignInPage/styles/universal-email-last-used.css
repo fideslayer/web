@@ -15,3 +15,6 @@
   padding: var(--fl-layout-space-1) var(--fl-layout-space-2);
   text-transform: uppercase;
 }
+.ue-last-used:dir(rtl) {
+  letter-spacing: 0;
+}

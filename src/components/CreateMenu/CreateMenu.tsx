@@ -60,7 +60,6 @@ export function CreateMenu({
         <Menu.Target>
           <Button
             leftSection={<Plus aria-hidden="true" size={16} />}
-            radius="xl"
             size="compact-sm"
           >
             {t("app.layout.create")}

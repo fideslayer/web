@@ -26,6 +26,9 @@
   padding: var(--fl-layout-space-3) var(--fl-layout-space-4);
   text-transform: uppercase;
 }
+.vcov-button:dir(rtl) {
+  letter-spacing: 0;
+}
 .vcov-button:focus-visible {
   outline: var(--fl-stroke-width-focus) solid var(--fl-color-focus-ring);
   outline-offset: 0.25rem;

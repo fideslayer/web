@@ -159,6 +159,8 @@ export const TRANSLATIONS_ES = {
   "ui.runs.none": "Aún no hay ejecuciones.",
   "ui.runs.noActive": "No hay ejecuciones activas.",
   "ui.runs.agent": "agente {score}",
+  "ui.runs.agentLabel": "agente",
+  "ui.runs.agents": "agentes",
   "ui.runs.archived": "archivada",
   "ui.runs.flows": "Flujos",
   "ui.runs.viewFlow": "Ver flujo: {name}",

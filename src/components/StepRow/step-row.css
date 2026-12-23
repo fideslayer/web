@@ -33,6 +33,9 @@
   text-transform: uppercase;
   white-space: nowrap;
 }
+.step-row-label:dir(rtl) {
+  letter-spacing: 0;
+}
 .step-row-number {
   color: var(--step-row-tone);
 }
