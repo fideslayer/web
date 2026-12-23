@@ -23,6 +23,9 @@
   text-align: start;
   text-transform: uppercase;
 }
+.disclosure-trigger:dir(rtl) {
+  letter-spacing: 0;
+}
 .disclosure-trigger:focus-visible {
   outline: var(--fl-stroke-width-strong) solid var(--fl-color-link-default);
   outline-offset: 0.125rem;
