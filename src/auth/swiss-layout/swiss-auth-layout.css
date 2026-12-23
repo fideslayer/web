@@ -68,7 +68,7 @@
   text-transform: uppercase;
 }
 /* Hebrew has no capitals: spacing between its letters breaks joining. */
-:dir(rtl) .swiss-auth-label {
+.swiss-auth-label:dir(rtl) {
   letter-spacing: 0;
 }
 @media (max-width: 47.9375rem) {
