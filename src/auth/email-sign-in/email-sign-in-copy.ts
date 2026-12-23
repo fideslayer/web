@@ -7,6 +7,8 @@ export type EmailSignInCopy = {
   sendingDetail: string;
   code: string;
   send: string;
+  codeHint: string;
+  linkHint: string;
   sendingButton: string;
   sendAgain: string;
   sending: string;
@@ -29,6 +31,8 @@ export const EMAIL_SIGN_IN_COPY: Record<Locale, EmailSignInCopy> = {
     sendingDetail: "We send a sign-in link to your email. No password.",
     code: "Email me a code",
     send: "Email me a link",
+    codeHint: "Type a 6-digit code here.",
+    linkHint: "Opens a link in your inbox.",
     sendingButton: "Sending...",
     sendAgain: "Send sign-in link",
     sending: "Sending link to {email}",
@@ -51,6 +55,8 @@ export const EMAIL_SIGN_IN_COPY: Record<Locale, EmailSignInCopy> = {
       "Enviamos un enlace de inicio de sesión a tu correo. Sin contraseña.",
     code: "Enviarme un código",
     send: "Enviarme un enlace",
+    codeHint: "Escribe aquí un código de 6 dígitos.",
+    linkHint: "Abre un enlace en tu bandeja.",
     sendingButton: "Enviando...",
     sendAgain: "Enviar enlace de inicio de sesión",
     sending: "Enviando enlace a {email}",
@@ -73,6 +79,8 @@ export const EMAIL_SIGN_IN_COPY: Record<Locale, EmailSignInCopy> = {
     sendingDetail: "אנחנו שולחים קישור כניסה לאימייל שלך. ללא סיסמה.",
     code: "שליחת קוד באימייל",
     send: "שליחת קישור באימייל",
+    codeHint: "מקלידים כאן קוד בן 6 ספרות.",
+    linkHint: "פותח קישור בתיבת הדואר שלך.",
     sendingButton: "שולח...",
     sendAgain: "שליחת קישור כניסה",
     sending: "שולח קישור אל {email}",
@@ -94,6 +102,8 @@ export const EMAIL_SIGN_IN_COPY: Record<Locale, EmailSignInCopy> = {
     sendingDetail: "हम आपके ईमेल पर साइन-इन लिंक भेज रहे हैं। कोई पासवर्ड नहीं।",
     code: "मुझे कोड ईमेल करें",
     send: "मुझे लिंक ईमेल करें",
+    codeHint: "यहाँ 6 अंकों का कोड लिखें।",
+    linkHint: "आपके इनबॉक्स में एक लिंक खोलता है।",
     sendingButton: "भेजा जा रहा है...",
     sendAgain: "साइन-इन लिंक भेजें",
     sending: "{email} को लिंक भेजा जा रहा है",

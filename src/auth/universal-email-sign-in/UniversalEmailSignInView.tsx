@@ -1,4 +1,3 @@
-import type { FormEvent } from "react";
 import { Suspense, useRef, useState } from "react";
 import type { RedirectLoginOptions } from "@auth0/auth0-react";
 import { Masthead } from "../../components/Masthead";
@@ -58,9 +57,10 @@ export default function UniversalEmailSignInView({
     returnTo,
   });
 
-  // Email me a link is the primary action (Figma D3), so Enter sends the link.
-  const handleSendLink = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  // "Email me a link" is the secondary action; the code is the main one (issue #1194).
+  const handleSendLink = async () => {
+    // The link button is not a submit button, so run the form's own checks here.
+    if (!formRef.current?.reportValidity()) return;
     captureSignInEvent("sign_in_started");
     setPhase("sending");
     try {
@@ -136,8 +136,8 @@ export default function UniversalEmailSignInView({
         onSendCode={() => {
           void sendCode();
         }}
-        onSendLink={(event) => {
-          void handleSendLink(event);
+        onSendLink={() => {
+          void handleSendLink();
         }}
         phase={phase}
       />

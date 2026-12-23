@@ -1,0 +1,11 @@
+.ue-option {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fl-layout-space-3);
+}
+.ue-option-hint {
+  color: var(--fl-color-muted);
+  font-size: var(--fl-typography-font-size-body-sm);
+  line-height: 1.4;
+  margin: 0;
+}

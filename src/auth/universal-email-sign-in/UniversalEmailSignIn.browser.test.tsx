@@ -4,6 +4,7 @@ import { afterEach, expect, test, vi } from "vitest";
 import { page } from "vitest/browser";
 import { I18nProvider } from "../../i18n";
 import { EmailCodeError, sendEmailCode } from "../email-code";
+import { sendMagicLink } from "../magic-link/magic-link";
 import { UniversalEmailSignIn } from "./UniversalEmailSignIn";
 
 vi.mock("../email-code", async (importOriginal) => ({
@@ -11,13 +12,23 @@ vi.mock("../email-code", async (importOriginal) => ({
   sendEmailCode: vi.fn(async () => undefined),
 }));
 
+// Same failure as the real sender when Auth0 is not configured in tests.
+vi.mock("../magic-link/magic-link", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../magic-link/magic-link")>()),
+  sendMagicLink: vi.fn(async () => {
+    throw new Error("Auth0 is not configured.");
+  }),
+}));
+
 const sendMock = vi.mocked(sendEmailCode);
+const sendLinkMock = vi.mocked(sendMagicLink);
 
 let root: ReturnType<typeof createRoot> | undefined;
 let container: HTMLDivElement | undefined;
 
 afterEach(() => {
   sendMock.mockClear();
+  sendLinkMock.mockClear();
   root?.unmount();
   container?.remove();
   root = undefined;
@@ -48,7 +59,16 @@ test("a failed link send shows the send error and keeps the address", async () =
     .toHaveValue("dev@acme.dev");
 });
 
-test("the email field takes keyboard focus and Enter sends the link", async () => {
+test("the email link button checks the address before it sends", async () => {
+  mount(<UniversalEmailSignIn loginWithRedirect={() => Promise.resolve()} />);
+
+  await page.getByLabelText("Email address").fill("abc");
+  await page.getByRole("button", { name: "Email me a link" }).click();
+
+  expect(sendLinkMock).not.toHaveBeenCalled();
+});
+
+test("the email field takes keyboard focus and Enter sends the code", async () => {
   mount(<UniversalEmailSignIn loginWithRedirect={() => Promise.resolve()} />);
 
   const field = page.getByLabelText("Email address");
@@ -61,11 +81,9 @@ test("the email field takes keyboard focus and Enter sends the link", async () =
 
   input.form?.requestSubmit();
 
-  // Enter runs the primary action, the magic link; the mock never opens a URL, so it ends in the link error.
-  await expect
-    .element(page.getByRole("status").getByText("We could not send the link"))
-    .toBeVisible();
-  expect(sendMock).not.toHaveBeenCalled();
+  // Enter runs the primary action, the code (issue #1194); the code entry then opens.
+  await expect.element(page.getByRole("group")).toBeVisible();
+  expect(sendMock).toHaveBeenCalledWith("dev@acme.dev");
 });
 
 test("Email me a code sends the code and opens the code entry", async () => {

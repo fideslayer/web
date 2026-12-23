@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type RefObject } from "react";
+import { useState, type RefObject } from "react";
 import type { EmailSignInCopy } from "../../auth/email-sign-in/email-sign-in-copy";
 import { fillEmail } from "../../auth/email-sign-in/email-sign-in-copy";
 import type { SignInState } from "../../auth/sign-in-state/last-sign-in";
@@ -8,6 +8,7 @@ import "./styles/universal-email-sign-in.css";
 import "./styles/universal-email-status.css";
 import "./styles/universal-email-last-used.css";
 import { ArrowIcon, SpinnerIcon, XIcon } from "./email-sign-in-icons";
+import { EmailEntryOptions } from "./EmailEntryOptions";
 
 export type EmailEntryPhase = "idle" | "sending" | "error";
 
@@ -37,7 +38,7 @@ export function EmailEntryContent({
   lastUsed: boolean;
   onEmailChange: (value: string) => void;
   onSendCode: () => void;
-  onSendLink: (event: FormEvent<HTMLFormElement>) => void;
+  onSendLink: () => void;
   phase: EmailEntryPhase;
   signInState: SignInState;
 }) {
@@ -76,7 +77,10 @@ export function EmailEntryContent({
       <form
         ref={formRef}
         className="swiss-auth-column ue-form"
-        onSubmit={onSendLink}
+        onSubmit={(event) => {
+          event.preventDefault();
+          onSendCode();
+        }}
       >
         <div className="ue-field">
           <div className="ue-label-row">
@@ -113,27 +117,14 @@ export function EmailEntryContent({
             {hint}
           </p>
         </div>
-        <div
-          className="ue-options"
-          data-visible={phase === "idle" && !fieldTouched ? "false" : "true"}
-        >
-          <button
-            className="ue-button ue-button-ink"
-            type="submit"
-            disabled={sending || codeBusy}
-          >
-            {sending ? copy.sendingButton : failed ? copy.sendAgain : copy.send}
-            <ArrowIcon />
-          </button>
-          <button
-            className="ue-text-link"
-            type="button"
-            disabled={sending || codeBusy}
-            onClick={onSendCode}
-          >
-            {copy.code}
-          </button>
-        </div>
+        <EmailEntryOptions
+          codeBusy={codeBusy}
+          copy={copy}
+          failed={failed}
+          optionsVisible={phase !== "idle" || fieldTouched}
+          sending={sending}
+          onSendLink={onSendLink}
+        />
         <div className="ue-status" role="status" aria-live="polite">
           {statusText ? (
             <p
