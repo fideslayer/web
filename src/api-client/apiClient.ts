@@ -19,15 +19,8 @@ export class ApiError extends Error {
     this.body = body;
   }
 
-  // The server's trace code from the error body. Absent when the server sent none.
-  get traceId(): string | undefined {
-    try {
-      const parsed: { trace_id?: unknown } | null = JSON.parse(this.body);
-      const id = parsed?.trace_id;
-      return typeof id === "string" && id ? id : undefined;
-    } catch {
-      return undefined;
-    }
+  get traceId() {
+    return parseApiError(this.body, this.status).traceId;
   }
 }
 
@@ -52,7 +45,7 @@ export async function requestApi<T>(
   if (!response.ok) {
     const body = await response.text();
     throw new ApiError(
-      parseApiErrorMessage(body, response.status),
+      parseApiError(body, response.status).message,
       response.status,
       body,
     );
@@ -62,15 +55,29 @@ export async function requestApi<T>(
   return body;
 }
 
-function parseApiErrorMessage(body: string, status: number) {
-  if (!body) return `API request failed: HTTP ${status}`;
+// The one reader of an error body. trace_id is optional: older registries send none.
+export function parseApiError(
+  body: string,
+  status: number,
+): { message: string; traceId: string | undefined; reason: unknown } {
+  let message = body || `API request failed: HTTP ${status}`;
+  let traceId: string | undefined;
+  let reason: unknown;
   try {
-    const parsed: { error?: unknown } = JSON.parse(body);
-    if (typeof parsed.error === "string" && parsed.error.trim()) {
-      return parsed.error.replace(/^bad request: /, "");
+    const parsed: {
+      error?: unknown;
+      trace_id?: unknown;
+      reason?: unknown;
+    } | null = JSON.parse(body);
+    if (typeof parsed?.error === "string" && parsed.error.trim()) {
+      message = parsed.error.replace(/^bad request: /, "");
     }
+    if (typeof parsed?.trace_id === "string" && parsed.trace_id) {
+      traceId = parsed.trace_id;
+    }
+    reason = parsed?.reason;
   } catch {
-    return body;
+    // Not JSON: the body stays the message.
   }
-  return body;
+  return { message, traceId, reason };
 }
