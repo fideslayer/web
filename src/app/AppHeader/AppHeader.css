@@ -38,6 +38,9 @@
   letter-spacing: 0.0488rem;
   text-transform: uppercase;
 }
+.enforcement-off-label:dir(rtl) {
+  letter-spacing: 0;
+}
 .enforcement-off-muted {
   color: var(--enforcement-off-muted);
 }
