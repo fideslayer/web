@@ -29,6 +29,7 @@ const fidesTheme = createTheme({
     Pill: { defaultProps: { radius: 0 } },
     Switch: { defaultProps: { radius: 0 } },
     Code: { styles: { root: { borderRadius: 0 } } },
+    ScrollArea: { styles: { thumb: { borderRadius: 0 } } },
   },
   fontFamily:
     'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
