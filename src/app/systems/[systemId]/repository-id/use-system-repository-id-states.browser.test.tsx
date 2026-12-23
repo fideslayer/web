@@ -26,16 +26,13 @@ vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(search),
 }));
 vi.mock("../../../AppHeader/AppHeader", () => ({ AppHeader: () => null }));
-vi.mock(
-  "../../../../registry/registry-access",
-  async (importActual) => ({
-    ...(await importActual<
-      typeof import("../../../../registry/registry-access")
-    >()),
-    getRegistryAccess: () =>
-      Promise.resolve({ baseUrl: "https://registry.test", token: null }),
-  }),
-);
+vi.mock("../../../../registry/registry-access", async (importActual) => ({
+  ...(await importActual<
+    typeof import("../../../../registry/registry-access")
+  >()),
+  getRegistryAccess: () =>
+    Promise.resolve({ baseUrl: "https://registry.test", token: null }),
+}));
 
 function Probe() {
   useGateVerdictState("sys-1");
@@ -129,13 +126,16 @@ test("(b) a failed list is asked again on remount, then sends the id", async () 
 test.each([
   [404, missing, gateError],
   [500, gateError, missing],
-])("(c) a not-applicable answer of %i shows the right line", async (status, shown, hidden) => {
-  naAnswer = () => new Response("boom", { status });
-  search = `repository=acme/web&pr=7&sha=${sha}`;
-  mount(undefined, false);
-  await vi.waitFor(() => expect(container.textContent).toContain(shown));
-  expect(container.textContent).not.toContain(hidden);
-});
+])(
+  "(c) a not-applicable answer of %i shows the right line",
+  async (status, shown, hidden) => {
+    naAnswer = () => new Response("boom", { status });
+    search = `repository=acme/web&pr=7&sha=${sha}`;
+    mount(undefined, false);
+    await vi.waitFor(() => expect(container.textContent).toContain(shown));
+    expect(container.textContent).not.toContain(hidden);
+  },
+);
 
 test("(d) an invalid link calls notFound and asks for no not-applicable record", async () => {
   search = `repository=acme/web&sha=${sha}`;
