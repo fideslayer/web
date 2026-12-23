@@ -1,6 +1,5 @@
 import { OTLPTraceExporter } from "@opentelemetry/exporter-trace-otlp-http";
 import { browserEvents, opaqueId } from "../agent/browser-telemetry";
-import { WORKSPACE_WAIT_TIMEOUT_SPAN } from "../registry/registry-workspace-wait";
 
 type ExportSpans = Parameters<OTLPTraceExporter["export"]>[0];
 
@@ -52,10 +51,7 @@ export function redactBrowserSpans(spans: ExportSpans): ExportSpans {
       droppedAttributesCount: span.droppedAttributesCount,
       droppedEventsCount: span.droppedEventsCount,
       droppedLinksCount: span.droppedLinksCount,
-      name:
-        agentEvent || span.name === WORKSPACE_WAIT_TIMEOUT_SPAN
-          ? span.name
-          : "browser.request",
+      name: agentEvent ? span.name : "browser.request",
       attributes,
       events: [],
       links: [],

@@ -77,12 +77,3 @@ test("replacement receipts export only validated prior UUID and count metadata",
     })[0].attributes,
   ).toEqual({});
 });
-
-test("the workspace wait timeout span keeps its name, without its events", () => {
-  const result = spans("registry.workspace_wait_timeout", {
-    account: secret,
-  });
-  expect(result[0].name).toBe("registry.workspace_wait_timeout");
-  expect(result[0].status.code).toBe(SpanStatusCode.ERROR);
-  expect(JSON.stringify(result)).not.toContain(secret);
-});
