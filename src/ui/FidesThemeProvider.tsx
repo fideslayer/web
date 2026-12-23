@@ -22,7 +22,7 @@ const fidesBlue = [
 const fidesTheme = createTheme({
   primaryColor: "fidesBlue",
   colors: { fidesBlue },
-  defaultRadius: "md",
+  defaultRadius: 0,
   fontFamily:
     'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
   headings: {

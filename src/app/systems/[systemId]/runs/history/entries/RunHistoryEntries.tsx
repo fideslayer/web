@@ -30,7 +30,6 @@ export function RunHistoryEntries({
       className="settings-link-card"
       key={run.id}
       p="md"
-      radius="md"
       withBorder
     >
       <Stack gap="xs">

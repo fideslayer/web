@@ -63,7 +63,7 @@ export function SystemCreationSuccess({
         </Text>
       </Stack>
 
-      <Paper className="new-system-page__card" p="xl" radius="lg" withBorder>
+      <Paper className="new-system-page__card" p="xl" withBorder>
         <Stack gap="md">
           <Button
             component={Link}
