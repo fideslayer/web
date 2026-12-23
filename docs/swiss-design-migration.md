@@ -79,7 +79,7 @@ Web moves from the original dark, rounded, colourful look to the Swiss design: i
 - Uppercase audit, slice 52 (`components/MissReport/`): the last 2 grep lines, `.miss-kicker` (on a paragraph, a term, a span and one heading) and `.miss-table th`, are kept with a `:dir(rtl)` letter-spacing 0 override. The override is at the end of `miss-actions.css`, because the `MissReport/` folder is at the 7-file limit and `miss-report.css` is at 98 of 100 lines. The narrow-screen rules in `miss-report.css` set only grid and padding, so they are unaffected. `MissReportForm/miss-report-form.css` was audited in slice 48, and it passes the same exact-selector check. The fixture shows identical English boxes and Hebrew letter-spacing `normal` on all six selectors. None removed. Every uppercase rule with a non-zero letter-spacing is now audited; see Known gaps.
 
 - 390 px story clips (#1482, PR B): `SettingsPage` EnvironmentCreateModal and MobileEnvironmentSettings stories measured 406 px at 390 px (the padded 16 px story body moves the Mantine modal's `inset-inline` and the 390 px iframe). Story-only fix: the create-modal story adds a `max-width: 40rem` rule that sets `.mantine-Modal-inner` to `inset-inline: 0`, and the mobile iframe gets `margin-inline-start: -16px` under the same `max-width: 40rem` rule. Measured on the Storybook dev server at 390x844: scrollWidth 390, widest edge 390 for both stories (was 406). Desktop at 1280x900: the modal box is unchanged (content 436 to 876 px, inner 16 to 1296 px). The product CSS is unchanged: the real modal has no story padding and fits 390 px. Screenshots: `stories/screenshots/environment-create-modal.png` and `stories/screenshots/mobile-environment-settings.png` were captured with host Playwright, because the pinned-browser pipeline could not start (`corepack: not found` in the container); the mobile screenshot shows the inner validation story's own left-column overlap, which predates this change.
-- Vendor square corners, dashboard grid (PR #1518): the 11 non-zero spatial-plugin-grid rules are overridden with `border-radius: 0` under `.dynamic-dashboard-grid.spg-root`, in `dynamic-dashboard-square-corners.css`. CopilotKit `--radius` is 0 on `[data-copilotkit]` in `agent-surface.css`; the agent flag is off, so the live site is unchanged. Proof: `WorkspaceSystemsGrid` stories in light, dark and Hebrew compute 0px on every touched selector, bounding boxes match with the override on and off, and scrollWidth is 390 at 390 px. Screenshots are host Playwright, because the pinned pipeline fails with `corepack: not found`. Known limit: CopilotKit's hard-coded radii stay (Known gaps).
+- Vendor square corners, dashboard grid (PR #1518): the non-zero spatial-plugin-grid radius rules are overridden with `border-radius: 0` under `.dynamic-dashboard-grid.spg-root`, in `dynamic-dashboard-square-corners.css`. CopilotKit `--radius` is 0 on `[data-copilotkit]` in `agent-surface.css`; the agent flag is off, so the live site is unchanged. Proof: `WorkspaceSystemsGrid` stories in light, dark and Hebrew compute 0px on every touched selector, bounding boxes match with the override on and off, and scrollWidth is 390 at 390 px. Screenshots are host Playwright, because the pinned pipeline fails with `corepack: not found`. Every `button` and `select` inside the grid is square, including CopilotKit buttons in the grid. Known limit: CopilotKit's other hard-coded radii stay (Known gaps).
 
 ## Status
 
@@ -94,13 +94,13 @@ grep -rnE 'border(-(top|bottom|start|end|inline|block)(-(left|right|start|end))?
 grep -rnE '[Rr]adius[[:space:]]*[=:]' src --include='*.tsx' --include='*.ts' --exclude='*.stories.tsx' | grep -vE '[Rr]adius(=\{0\}|[[:space:]]*:[[:space:]]*0[[:space:]]*[,}]?)'
 ```
 
-The first command passes a stylesheet only when every radius is zero.
+The first command passes a stylesheet only when every radius is zero. A stylesheet with a role token and a rounded corner fails it (the gap in #1479).
 
-Third command, run after `pnpm build` (it reads the built CSS). It prints each literal non-zero radius outside the spatial-plugin-grid selectors (those are overridden in `dynamic-dashboard-square-corners.css`). The output must match the exceptions named in Known gaps:
+Third command, run after `pnpm build` (it reads the built CSS). It sees only `px` and `rem` values, and it skips `.spg-` selectors. It prints each literal non-zero radius outside the spatial-plugin-grid selectors (those are overridden in `dynamic-dashboard-square-corners.css`). The output must match the exceptions named in Known gaps:
 
-````sh
+```sh
 for f in .next/static/css/*.css; do tr '}' '\n' < "$f"; done | sed -nE 's/^([^{]*)\{.*(border[a-z-]*radius:[.0-9]*[1-9][.0-9]*(px|rem)).*/\1 | \2/p' | grep -v '\.spg-'
-``` A stylesheet with a role token and a rounded corner fails it (the gap in #1479).
+```
 
 ## Known gaps outside the migration
 
@@ -129,4 +129,3 @@ Each slice ships alone:
 3. A `release/promote-<date>-web-<sha>` PR from `develop` to `main` carries the same tree. The `Production image` workflow deploys it.
 4. Verify production by reading the CSS chunks served at `app.fideslayer.com`.
 5. Tick the slice in this file in the next PR.
-````
