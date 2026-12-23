@@ -28,3 +28,6 @@
   text-transform: uppercase;
   white-space: nowrap;
 }
+.index-row-status:dir(rtl) {
+  letter-spacing: 0;
+}
