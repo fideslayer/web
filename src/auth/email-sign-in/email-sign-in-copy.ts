@@ -15,10 +15,14 @@ export type EmailSignInCopy = {
   sentTo: string;
   checkInboxStep: string;
   checkInboxTitle: string;
+  stepSent: string;
+  stepClick: string;
+  stepSignedIn: string;
+  stepDone: string;
   checkInboxDetail: string;
   spam: string;
   openInbox: string;
-  otherInboxes: string;
+  openInboxHint: string;
   differentEmail: string;
   emailPlaceholder: string;
 };
@@ -36,12 +40,16 @@ export const EMAIL_SIGN_IN_COPY: Record<Locale, EmailSignInCopy> = {
     codeError: "We could not send the code. Try again.",
     sentTo: "Link sent to {email}",
     checkInboxStep: "Check inbox",
-    checkInboxTitle: "Check your email",
-    checkInboxDetail:
-      "We sent a sign-in link to {email}. It may take a few seconds to arrive.",
-    spam: "Check your spam folder too.",
+    checkInboxTitle: "Almost signed in",
+    stepSent: "Link sent",
+    stepClick: "Click the link in your email",
+    stepSignedIn: "Signed in",
+    stepDone: "Done",
+    checkInboxDetail: "Click the link we sent to {email}",
+    spam: "It may take a few seconds to arrive. Check your spam folder too.",
     openInbox: "Open inbox",
-    otherInboxes: "Other inboxes",
+    openInboxHint:
+      "If nothing opens, open your mail app and look for our email.",
     differentEmail: "Use a different email",
     emailPlaceholder: "name@company.com",
   },
@@ -59,12 +67,16 @@ export const EMAIL_SIGN_IN_COPY: Record<Locale, EmailSignInCopy> = {
     codeError: "No pudimos enviar el código. Inténtalo de nuevo.",
     sentTo: "Enlace enviado a {email}",
     checkInboxStep: "Revisar bandeja",
-    checkInboxTitle: "Revisa tu correo",
-    checkInboxDetail:
-      "Enviamos un enlace de inicio de sesión a {email}. Puede tardar unos segundos en llegar.",
-    spam: "Revisa también la carpeta de spam.",
+    checkInboxTitle: "Ya casi estás dentro",
+    stepSent: "Enlace enviado",
+    stepClick: "Haz clic en el enlace del correo",
+    stepSignedIn: "Sesión iniciada",
+    stepDone: "Completado",
+    checkInboxDetail: "Haz clic en el enlace que enviamos a {email}",
+    spam: "Puede tardar unos segundos en llegar. Revisa también la carpeta de spam.",
     openInbox: "Abrir bandeja",
-    otherInboxes: "Otras bandejas",
+    openInboxHint:
+      "Si no se abre nada, abre tu aplicación de correo y busca nuestro mensaje.",
     differentEmail: "Usar otro correo",
     emailPlaceholder: "name@company.com",
   },
@@ -80,12 +92,16 @@ export const EMAIL_SIGN_IN_COPY: Record<Locale, EmailSignInCopy> = {
     codeError: "לא הצלחנו לשלוח את הקוד. יש לנסות שוב.",
     sentTo: "הקישור נשלח אל {email}",
     checkInboxStep: "בדיקת תיבת הדואר",
-    checkInboxTitle: "יש לבדוק את האימייל",
-    checkInboxDetail:
-      "שלחנו קישור כניסה אל {email}. ייתכן שייקח כמה שניות עד שיגיע.",
-    spam: "יש לבדוק גם בתיקיית הספאם.",
+    checkInboxTitle: "כמעט בפנים",
+    stepSent: "הקישור נשלח",
+    stepClick: "יש ללחוץ על הקישור באימייל",
+    stepSignedIn: "מחוברים",
+    stepDone: "הושלם",
+    checkInboxDetail: "יש ללחוץ על הקישור ששלחנו אל {email}",
+    spam: "ייתכן שייקח כמה שניות עד שיגיע. יש לבדוק גם בתיקיית הספאם.",
     openInbox: "פתיחת תיבת הדואר",
-    otherInboxes: "תיבות דואר אחרות",
+    openInboxHint:
+      "אם שום דבר לא נפתח, יש לפתוח את אפליקציית הדואר ולחפש את ההודעה שלנו.",
     differentEmail: "שימוש בכתובת אחרת",
     emailPlaceholder: "name@company.com",
   },
@@ -101,12 +117,15 @@ export const EMAIL_SIGN_IN_COPY: Record<Locale, EmailSignInCopy> = {
     codeError: "हम कोड नहीं भेज सके। फिर से प्रयास करें।",
     sentTo: "{email} को लिंक भेजा गया",
     checkInboxStep: "इनबॉक्स जाँचें",
-    checkInboxTitle: "अपना ईमेल जाँचें",
-    checkInboxDetail:
-      "हमने {email} पर साइन-इन लिंक भेजा है। इसे पहुँचने में कुछ सेकंड लग सकते हैं।",
-    spam: "अपना स्पैम फ़ोल्डर भी जाँचें।",
+    checkInboxTitle: "साइन इन लगभग पूरा",
+    stepSent: "लिंक भेजा गया",
+    stepClick: "अपने ईमेल में लिंक पर क्लिक करें",
+    stepSignedIn: "साइन इन पूरा",
+    stepDone: "पूरा हुआ",
+    checkInboxDetail: "{email} पर भेजे गए लिंक पर क्लिक करें",
+    spam: "इसे पहुँचने में कुछ सेकंड लग सकते हैं। अपना स्पैम फ़ोल्डर भी जाँचें।",
     openInbox: "इनबॉक्स खोलें",
-    otherInboxes: "अन्य इनबॉक्स",
+    openInboxHint: "अगर कुछ नहीं खुलता, तो अपना मेल ऐप खोलें और हमारा ईमेल देखें।",
     differentEmail: "किसी और ईमेल का उपयोग करें",
     emailPlaceholder: "name@company.com",
   },
