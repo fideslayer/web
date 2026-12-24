@@ -1,4 +1,5 @@
 import {
+  Anchor,
   Checkbox,
   Pagination,
   Switch,
@@ -76,6 +77,8 @@ export const fidesCssVariables: CSSVariablesResolver = () => ({
 
 /** The tick and the thumb are white by default, which vanishes on ink in the dark scheme. */
 export const fidesControlDefaults = {
+  // Links are ink like body text, so only the underline marks them.
+  Anchor: Anchor.extend({ defaultProps: { underline: "always" } }),
   Checkbox: Checkbox.extend({ defaultProps: { iconColor: tokens.paper } }),
   // The active page number is white by default, which vanishes on ink in the dark scheme.
   Pagination: Pagination.extend({

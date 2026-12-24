@@ -1,6 +1,6 @@
 import { DEFAULT_THEME, mergeMantineTheme } from "@mantine/core";
 import { describe, expect, it } from "vitest";
-import { fidesVariantColors } from "./fides-swiss-theme";
+import { fidesControlDefaults, fidesVariantColors } from "./fides-swiss-theme";
 
 const theme = mergeMantineTheme(DEFAULT_THEME, {});
 const resolve = (variant: string, color?: string) =>
@@ -32,5 +32,11 @@ describe("Swiss variant colours", () => {
 
   it("maps a numbered shade to the same role", () => {
     expect(resolve("filled", "red.9").background).toBe("var(--fl-color-nogo)");
+  });
+
+  it("underlines links at rest, since they share the text colour", () => {
+    expect(fidesControlDefaults.Anchor.defaultProps).toMatchObject({
+      underline: "always",
+    });
   });
 });
