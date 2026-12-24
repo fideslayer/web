@@ -3,14 +3,17 @@ import { browserEvents, opaqueId } from "../agent/browser-telemetry";
 
 type ExportSpans = Parameters<OTLPTraceExporter["export"]>[0];
 
+const noticeSpanName = "settings.environment_prompts.save_notice";
+
 /** Last export boundary: auto-instrumentation can capture URLs and exception text. */
 export function redactBrowserSpans(spans: ExportSpans): ExportSpans {
   return spans.map((span) => {
     const agentEvent = browserEvents.some(
       (event) => span.name === `agent.browser.${event}`,
     );
+    const noticeSpan = span.name === noticeSpanName;
     const attributes: Record<string, string | number> = {};
-    if (agentEvent) {
+    if (agentEvent || noticeSpan) {
       for (const key of ["runId", "threadId", "previousThreadId"]) {
         const value = opaqueId(span.attributes[key]);
         if (value) attributes[key] = value;
@@ -21,6 +24,7 @@ export function redactBrowserSpans(spans: ExportSpans): ExportSpans {
         "expected_count",
         "previous_count",
         "content_count",
+        "notice_count",
       ]) {
         const value = span.attributes[key];
         if (typeof value === "number" && Number.isFinite(value) && value >= 0)
@@ -51,7 +55,7 @@ export function redactBrowserSpans(spans: ExportSpans): ExportSpans {
       droppedAttributesCount: span.droppedAttributesCount,
       droppedEventsCount: span.droppedEventsCount,
       droppedLinksCount: span.droppedLinksCount,
-      name: agentEvent ? span.name : "browser.request",
+      name: agentEvent || noticeSpan ? span.name : "browser.request",
       attributes,
       events: [],
       links: [],
