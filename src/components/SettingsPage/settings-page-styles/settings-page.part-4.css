@@ -52,8 +52,8 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .environment-run-impact,
-  .environment-save-bar {
+  .environment-run-impact.environment-run-impact,
+  .environment-save-bar.environment-save-bar {
     position: static;
   }
 
@@ -65,8 +65,8 @@
 
 @media (max-width: 40rem) {
   /* shortcut: parts are separate CSS chunks with unstable link order; doubled class wins regardless, upgrade: merge the parts into one module. */
-  .environment-card-heading,
-  .environment-row-header,
+  .environment-card-heading.environment-card-heading,
+  .environment-row-header.environment-row-header,
   .environment-save-bar.environment-save-bar {
     align-items: stretch;
     flex-direction: column;
