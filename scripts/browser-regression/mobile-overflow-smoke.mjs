@@ -337,7 +337,7 @@ try {
     isMobile: true,
   });
   // A cold dev compile of one route can take longer than the 30 s default.
-  page.setDefaultNavigationTimeout(120_000);
+  page.setDefaultNavigationTimeout(600_000);
   await page.addInitScript((theme) => {
     localStorage.setItem("fideslayer:web:theme", theme);
     sessionStorage.setItem(
