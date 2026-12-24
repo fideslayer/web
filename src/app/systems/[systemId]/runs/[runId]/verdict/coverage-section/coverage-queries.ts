@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useSearchParams } from "next/navigation";
 import { requestApi } from "../../../../../../../api-client/apiClient";
-import { withRepository } from "../../../../../../../api-modules/systems";
+import { withRepositoryHint } from "../../../../../../../api-modules/systems";
 import type { Evidence } from "../../../../../../../apiTypes";
 import type {
   CoverageItem,
@@ -29,7 +29,7 @@ export function useCoverageQuery(systemId: string, sha: string) {
     queryKey: ["pr-validation", systemId, sha, repository],
     queryFn: () =>
       requestApi<CoverageGate>(
-        withRepository(
+        withRepositoryHint(
           systemPath(systemId) +
             "/pr-validations?sha=" +
             encodeURIComponent(sha),
@@ -52,7 +52,7 @@ export function useStartMissingRuns(systemId: string, sha: string) {
   return useMutation({
     mutationFn: () =>
       requestApi<{ started: { flow_id: string; run_id: string }[] }>(
-        withRepository(
+        withRepositoryHint(
           systemPath(systemId) +
             "/pr-validations/missing-runs?sha=" +
             encodeURIComponent(sha),

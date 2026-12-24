@@ -27,9 +27,14 @@ export type NotApplicableView = {
   reason: string;
 };
 
-/** Adds the `repository` query value (owner/name) to a path that already has a `?`. */
-export const withRepository = (path: string, repository: string) =>
-  repository ? `${path}&repository=${encodeURIComponent(repository)}` : path;
+/**
+ * Adds the `repository_hint` query value (owner/name) to a path that already has a `?`.
+ * Nothing is added when empty.
+ */
+export const withRepositoryHint = (path: string, repository: string) =>
+  repository
+    ? `${path}&repository_hint=${encodeURIComponent(repository)}`
+    : path;
 
 export const systemApi = {
   getNotApplicable: (
@@ -39,7 +44,7 @@ export const systemApi = {
     repository: string,
   ) =>
     requestApi<NotApplicableView>(
-      withRepository(
+      withRepositoryHint(
         `/systems/${encodeURIComponent(systemId)}/pr-validations/not-applicable?pr_number=${encodeURIComponent(pr)}&sha=${encodeURIComponent(sha)}`,
         repository,
       ),

@@ -12,7 +12,7 @@ describe("systemApi.getNotApplicable", () => {
     await systemApi.getNotApplicable("s", "1", "abc", "acme/web");
 
     expect(requestApi).toHaveBeenCalledWith(
-      "/systems/s/pr-validations/not-applicable?pr_number=1&sha=abc&repository=acme%2Fweb",
+      "/systems/s/pr-validations/not-applicable?pr_number=1&sha=abc&repository_hint=acme%2Fweb",
     );
   });
 

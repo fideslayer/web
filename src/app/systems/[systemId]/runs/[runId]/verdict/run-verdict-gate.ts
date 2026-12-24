@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "next/navigation";
 import { ApiError, requestApi } from "../../../../../../api-client/apiClient";
-import { withRepository } from "../../../../../../api-modules/systems";
+import { withRepositoryHint } from "../../../../../../api-modules/systems";
 
 /** The registry gate verdict for one commit, read from GET /api/v1/systems/{id}/pr-validations?sha=. */
 export type GateVerdict = {
@@ -35,7 +35,7 @@ export function useGateVerdictState(systemId: string): GateState {
     queryKey: ["pr-validation", systemId, commitSha, repository],
     queryFn: () =>
       requestApi<GateVerdict>(
-        withRepository(
+        withRepositoryHint(
           "/systems/" +
             encodeURIComponent(systemId) +
             "/pr-validations?sha=" +
