@@ -1,6 +1,7 @@
 import { MantineProvider } from "@mantine/core";
-import { act } from "react";
+import { act, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
+import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { I18nProvider } from "../../i18n";
 import {
@@ -37,18 +38,23 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
+/** The pages link with next/link, which tests alias to a router link. */
+function mount(page: ReactNode) {
+  act(() => {
+    root.render(
+      <MemoryRouter>
+        <I18nProvider>{page}</I18nProvider>
+      </MemoryRouter>,
+    );
+  });
+}
+
 function render(props: {
   request: typeof request | null;
   requestExpired?: boolean;
   workspaces: WorkspaceStatus;
 }) {
-  act(() => {
-    root.render(
-      <I18nProvider>
-        <McpAuthorizationPage {...props} />
-      </I18nProvider>,
-    );
-  });
+  mount(<McpAuthorizationPage {...props} />);
 }
 
 function button(selector: string) {
@@ -63,13 +69,7 @@ test("shows the invalid request page without an approval token", () => {
 });
 
 test("shows the request expired page with a way back to FidesLayer", () => {
-  act(() => {
-    root.render(
-      <I18nProvider>
-        <McpRequestExpired />
-      </I18nProvider>,
-    );
-  });
+  mount(<McpRequestExpired />);
 
   expect(container.querySelector("h1")?.textContent).toBe(
     "This request expired",
@@ -126,22 +126,18 @@ test("deny sends the decision without approval", () => {
 });
 
 test("shows the signed-in email and the workspace systems", () => {
-  act(() => {
-    root.render(
-      <I18nProvider>
-        <MantineProvider>
-          <McpAuthorizationPage
-            email="dana@acme.dev"
-            request={request}
-            workspaceScopes={[
-              { id: "ws-1", name: "Acme", systems: ["Mobile API", "Web app"] },
-            ]}
-            workspaces="ready"
-          />
-        </MantineProvider>
-      </I18nProvider>,
-    );
-  });
+  mount(
+    <MantineProvider>
+      <McpAuthorizationPage
+        email="dana@acme.dev"
+        request={request}
+        workspaceScopes={[
+          { id: "ws-1", name: "Acme", systems: ["Mobile API", "Web app"] },
+        ]}
+        workspaces="ready"
+      />
+    </MantineProvider>,
+  );
 
   expect(container.textContent).toContain("dana@acme.dev");
   expect(container.textContent).toContain("ACME · SYSTEMS");
