@@ -48,6 +48,38 @@
   "srOnly": []
  },
  {
+  "id": "failed",
+  "w": 390,
+  "scrollWidth": 390,
+  "clientWidth": 390,
+  "dir": "ltr",
+  "cardOverflow": 0,
+  "detailLines": [
+   1,
+   2,
+   2,
+   2,
+   1
+  ],
+  "srOnly": []
+ },
+ {
+  "id": "done-without-evidence",
+  "w": 390,
+  "scrollWidth": 390,
+  "clientWidth": 390,
+  "dir": "ltr",
+  "cardOverflow": 0,
+  "detailLines": [
+   1,
+   2,
+   2,
+   2,
+   2
+  ],
+  "srOnly": []
+ },
+ {
   "id": "light",
   "w": 1000,
   "scrollWidth": 1000,
@@ -96,6 +128,38 @@
   "srOnly": []
  },
  {
+  "id": "failed",
+  "w": 1000,
+  "scrollWidth": 1000,
+  "clientWidth": 1000,
+  "dir": "ltr",
+  "cardOverflow": 0,
+  "detailLines": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "srOnly": []
+ },
+ {
+  "id": "done-without-evidence",
+  "w": 1000,
+  "scrollWidth": 1000,
+  "clientWidth": 1000,
+  "dir": "ltr",
+  "cardOverflow": 0,
+  "detailLines": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "srOnly": []
+ },
+ {
   "id": "light",
   "w": 1280,
   "scrollWidth": 1280,
@@ -133,6 +197,38 @@
   "scrollWidth": 1280,
   "clientWidth": 1280,
   "dir": "rtl",
+  "cardOverflow": 0,
+  "detailLines": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "srOnly": []
+ },
+ {
+  "id": "failed",
+  "w": 1280,
+  "scrollWidth": 1280,
+  "clientWidth": 1280,
+  "dir": "ltr",
+  "cardOverflow": 0,
+  "detailLines": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "srOnly": []
+ },
+ {
+  "id": "done-without-evidence",
+  "w": 1280,
+  "scrollWidth": 1280,
+  "clientWidth": 1280,
+  "dir": "ltr",
   "cardOverflow": 0,
   "detailLines": [
    1,

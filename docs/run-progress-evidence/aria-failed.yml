@@ -1,0 +1,27 @@
+- region "Report in progress":
+  - paragraph:
+    - text: Report in progress
+    - button "Report in progress"
+  - heading "Failed" [level=2]
+  - paragraph: Run failed before a full report was captured.
+  - text: Failed
+  - list:
+    - listitem:
+      - strong: "complete: Queued"
+      - text: Run created from the selected Flow.
+      - emphasis: 2026-07-26T09:10:00Z
+    - listitem:
+      - strong: "complete: Starting agent"
+      - text: Runtime manager is preparing the agent container.
+      - emphasis: running
+    - listitem:
+      - strong: "complete: Running checks"
+      - text: Agent is executing the Flow goal against the site URL.
+      - emphasis: Opening checkout preview
+    - listitem:
+      - strong: "blocked: Collecting evidence"
+      - text: Screenshots, traces, logs, and Report answers are being gathered.
+      - emphasis: 0/1 required evidence items ready
+    - listitem:
+      - strong: Failed
+      - text: Run failed before a full report was captured.
