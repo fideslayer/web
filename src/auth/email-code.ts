@@ -5,6 +5,9 @@ import {
   auth0Config,
   auth0RedirectUri,
 } from "./config/authConfig";
+import { EmailCodeError, providerFailure } from "./email-code-error";
+
+export { EmailCodeError, type EmailCodeErrorState } from "./email-code-error";
 
 // Sign-in flow: send the code (passwordless/start, send: code), the user types it,
 // /co/authenticate returns a login_ticket, then /authorize?login_ticket runs on the
@@ -18,50 +21,11 @@ export const EMAIL_CODE_COOLDOWN_SECONDS = 30;
 const OTP_CREDENTIAL_TYPE =
   "http://auth0.com/oauth/grant-type/passwordless/otp";
 
-export type EmailCodeErrorState = "wrong" | "expired" | "tooMany" | "error";
-
-// Carries only a UI state. Provider codes and messages never leave this module.
-export class EmailCodeError extends Error {
-  readonly state: EmailCodeErrorState;
-
-  constructor(state: EmailCodeErrorState) {
-    super(state);
-    this.name = "EmailCodeError";
-    this.state = state;
-  }
-}
-
-const providerErrorSchema = z.object({
-  error: z.string().optional(),
-  error_description: z.string().optional(),
-});
 const loginTicketSchema = z.object({ login_ticket: z.string() });
-type ProviderError = z.infer<typeof providerErrorSchema>;
 
 function requireConfig() {
   if (!auth0Config) throw new EmailCodeError("error");
   return auth0Config;
-}
-
-async function readProviderError(response: Response): Promise<ProviderError> {
-  const parsed = providerErrorSchema.safeParse(
-    await response.json().catch(() => null),
-  );
-  return parsed.success ? parsed.data : {};
-}
-
-// ponytail: matches Auth0 error text; confirm real /co/authenticate bodies once infra is live.
-function mapErrorState(
-  status: number,
-  body: ProviderError,
-): EmailCodeErrorState {
-  const error = body.error ?? "";
-  if (status === 429 || error === "too_many_attempts") return "tooMany";
-  if (/expired/i.test(`${error} ${body.error_description ?? ""}`)) {
-    return "expired";
-  }
-  if (error === "invalid_grant" || error === "access_denied") return "wrong";
-  return "error";
 }
 
 export async function sendEmailCode(
@@ -82,11 +46,7 @@ export async function sendEmailCode(
       }),
     },
   );
-  if (!response.ok) {
-    throw new EmailCodeError(
-      mapErrorState(response.status, await readProviderError(response)),
-    );
-  }
+  if (!response.ok) throw await providerFailure(response);
 }
 
 // The SDK builds the authorize URL (state, nonce, PKCE) and saves its transaction
@@ -134,11 +94,7 @@ export async function verifyEmailCode({
       credential_type: OTP_CREDENTIAL_TYPE,
     }),
   });
-  if (!response.ok) {
-    throw new EmailCodeError(
-      mapErrorState(response.status, await readProviderError(response)),
-    );
-  }
+  if (!response.ok) throw await providerFailure(response);
   const ticket = loginTicketSchema.safeParse(
     await response.json().catch(() => null),
   );

@@ -7,10 +7,21 @@ import {
   sendEmailCode,
   verifyEmailCode,
 } from "../email-code";
+import { reportSignInFailure } from "../diagnostics/report-sign-in-failure";
 import type { EmailCodeStatus } from "./EmailCodeStatusLine";
 import { EmailCodeEntryView } from "./EmailCodeEntryView";
 
 type LoginWithRedirect = (options?: AuthLoginOptions) => Promise<void>;
+
+// A plain wrong or expired code is the user's mistake, not a failed sign-in.
+function isUserCodeMistake(error: unknown) {
+  if (!(error instanceof EmailCodeError)) return false;
+  return (
+    error.state === "expired" ||
+    (error.state === "wrong" &&
+      (error.statusCode === 401 || error.statusCode === 403))
+  );
+}
 
 // The sign-in page renders this after it sends the code.
 export function EmailCodeEntry({
@@ -51,6 +62,7 @@ export function EmailCodeEntry({
         loginWithRedirect,
       });
     } catch (error) {
+      if (!isUserCodeMistake(error)) void reportSignInFailure(error);
       const state = error instanceof EmailCodeError ? error.state : "error";
       // A wrong code stays visible so the user can fix it. Expired and too-many states clear it.
       if (state !== "wrong" && state !== "error") setCode("");
@@ -66,6 +78,7 @@ export function EmailCodeEntry({
       setCooldownSeconds(EMAIL_CODE_COOLDOWN_SECONDS);
       setStatus("sent");
     } catch (error) {
+      void reportSignInFailure(error);
       setStatus(error instanceof EmailCodeError ? error.state : "error");
     }
   };

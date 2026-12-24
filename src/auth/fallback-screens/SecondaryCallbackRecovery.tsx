@@ -5,6 +5,7 @@ import { markAssistantDenied } from "../assistant-auth/assistant-bootstrap";
 import { restoreAuthRedirectPath } from "../auth-redirect";
 import type { AuthAppState } from "../session/auth-session-types";
 import { useAuthSession } from "../session/auth-session";
+import { reportSignInFailure } from "../diagnostics/report-sign-in-failure";
 
 const transactionSchema = z.object({
   state: z.string().min(1),
@@ -58,6 +59,12 @@ export function SecondaryCallbackRecovery({
   // Only mounted under Auth0 (see AuthenticatedRoot). Its SDK error shape is the Auth0 one.
   const { error, getAccessToken, getIdTokenClaims } = useAuthSession();
   const attempted = useRef(false);
+  const reported = useRef(false);
+  useEffect(() => {
+    if (reported.current || !error || transaction) return;
+    reported.current = true;
+    void reportSignInFailure(error);
+  }, [error, transaction]);
   useEffect(() => {
     if (
       attempted.current ||

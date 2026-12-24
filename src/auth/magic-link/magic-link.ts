@@ -90,13 +90,12 @@ export async function sendMagicLink(
   );
   if (!response.ok) {
     const body = z
-      .object({ error_description: z.string() })
+      .object({ error: z.string().optional() })
       .safeParse(await response.json().catch(() => null));
-    throw new Error(
-      body.success
-        ? body.data.error_description
-        : `HTTP ${String(response.status)}`,
-    );
+    throw Object.assign(new Error(`HTTP ${String(response.status)}`), {
+      error: body.success ? body.data.error : undefined,
+      statusCode: response.status,
+    });
   }
 }
 
