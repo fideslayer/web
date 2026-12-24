@@ -6,6 +6,7 @@ import {
   auth0RedirectUri,
 } from "../config/authConfig";
 import { isAuthCallbackPath } from "../callback/auth-callback-path";
+import { providerFailure } from "../email-code/email-code-error";
 
 type LoginWithRedirect = (options?: AuthLoginOptions) => Promise<void>;
 
@@ -88,15 +89,7 @@ export async function sendMagicLink(
       }),
     },
   );
-  if (!response.ok) {
-    const body = z
-      .object({ error: z.string().optional() })
-      .safeParse(await response.json().catch(() => null));
-    throw Object.assign(new Error(`HTTP ${String(response.status)}`), {
-      error: body.success ? body.data.error : undefined,
-      statusCode: response.status,
-    });
-  }
+  if (!response.ok) throw await providerFailure(response);
 }
 
 // Restores the SDK's own transaction verbatim, only when the callback state matches.

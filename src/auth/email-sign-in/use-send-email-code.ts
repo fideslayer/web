@@ -7,7 +7,7 @@ import {
   isDefaultAuth0Domain,
 } from "../config/authConfig";
 import { captureSignInEvent } from "../sign-in-state/sign-in-events";
-import { reportSignInFailure } from "../diagnostics/sign-in-failure/report-sign-in-failure";
+import { reportSignInFailure } from "../diagnostics/auth0-token-diagnostics";
 
 type LoginWithRedirect = (options?: RedirectLoginOptions) => Promise<void>;
 

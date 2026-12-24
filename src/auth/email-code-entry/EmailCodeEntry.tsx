@@ -4,24 +4,15 @@ import {
   EMAIL_CODE_COOLDOWN_SECONDS,
   EMAIL_CODE_LENGTH,
   EmailCodeError,
+  isUserCodeMistake,
   sendEmailCode,
   verifyEmailCode,
 } from "../email-code";
-import { reportSignInFailure } from "../diagnostics/sign-in-failure/report-sign-in-failure";
+import { reportSignInFailure } from "../diagnostics/auth0-token-diagnostics";
 import type { EmailCodeStatus } from "./EmailCodeStatusLine";
 import { EmailCodeEntryView } from "./EmailCodeEntryView";
 
 type LoginWithRedirect = (options?: AuthLoginOptions) => Promise<void>;
-
-// A plain wrong or expired code is the user's mistake, not a failed sign-in.
-function isUserCodeMistake(error: unknown) {
-  if (!(error instanceof EmailCodeError)) return false;
-  return (
-    error.state === "expired" ||
-    (error.state === "wrong" &&
-      (error.statusCode === 401 || error.statusCode === 403))
-  );
-}
 
 // The sign-in page renders this after it sends the code.
 export function EmailCodeEntry({

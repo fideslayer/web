@@ -1,4 +1,6 @@
+import { SpanStatusCode, trace } from "@opentelemetry/api";
 import { auth0Config } from "../config/authConfig";
+import type { paths } from "../../generated/registry-client-auth";
 import { attributeClientAuthEvent } from "./auth0-diagnostic-attribution";
 import { sendRegistryDiagnostic } from "../../registry/registry-diagnostic-outbox";
 import {
@@ -8,7 +10,7 @@ import {
 } from "./auth0-client-diagnostic-event";
 
 export type Auth0TokenFailureDiagnostic = TokenFailureDiagnostic;
-const diagnosticPath = "/api/v1/client-auth/diagnostics";
+const diagnosticPath: keyof paths = "/api/v1/client-auth/diagnostics";
 const suppressedFailureKeys = new Set<string>();
 
 export function clearAuth0TokenFailureSuppression(): void {
@@ -20,15 +22,7 @@ export function clearAuth0TokenFailureSuppression(): void {
 export function auth0TokenFailureDiagnostic(
   error: unknown,
 ): Auth0TokenFailureDiagnostic {
-  const event = clientAuthEvent(
-    {
-      error: textProperty(error, "error"),
-      code: textProperty(error, "code"),
-      name: textProperty(error, "name"),
-      statusCode: numberProperty(error, "statusCode"),
-    },
-    "unknown.invalid",
-  );
+  const event = clientAuthEvent(errorProperties(error), "unknown.invalid");
   return {
     error: event.failure,
     ...(event.httpStatus == null ? {} : { statusCode: event.httpStatus }),
@@ -59,6 +53,57 @@ export async function reportAuth0TokenFailure(
     attributeClientAuthEvent(event, sessionGeneration);
   // Sent to the active workspace registry. Without a cached token, it waits in the outbox.
   sendRegistryDiagnostic(diagnosticPath, event);
+}
+
+// Sign-in failures happen before a registry token exists, and the page can navigate away, so the
+// report is posted at once, with no credentials, instead of waiting in the outbox.
+export async function reportSignInFailure(error: unknown): Promise<void> {
+  if (!auth0Config) return;
+  const found = errorProperties(error);
+  const event = {
+    ...clientAuthEvent(
+      {
+        ...found,
+        error:
+          found.error ??
+          found.code ??
+          (error instanceof TypeError ? "network_error" : undefined),
+      },
+      auth0Config.domain,
+    ),
+    correlationId: newCorrelationId(),
+  };
+  console.error("Sign-in failed", event);
+  recordSignInFailureSpan(event.failure);
+  try {
+    const response = await fetch(diagnosticPath, {
+      method: "POST",
+      credentials: "omit",
+      keepalive: true,
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(event),
+    });
+    if (!response.ok)
+      console.warn("Auth diagnostic rejected", { status: response.status });
+  } catch {
+    console.warn("Auth diagnostic not sent");
+  }
+}
+
+function recordSignInFailureSpan(failure: string): void {
+  const span = trace.getTracer("web-auth").startSpan("sign_in_failed");
+  span.recordException({ name: "SignInFailure", message: failure });
+  span.setStatus({ code: SpanStatusCode.ERROR, message: failure });
+  span.end();
+}
+
+function errorProperties(error: unknown) {
+  return {
+    error: textProperty(error, "error"),
+    code: textProperty(error, "code"),
+    name: textProperty(error, "name"),
+    statusCode: numberProperty(error, "statusCode"),
+  };
 }
 
 function property(error: unknown, key: string): unknown {
