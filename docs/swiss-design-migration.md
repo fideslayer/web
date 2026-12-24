@@ -84,7 +84,7 @@ Web moves from the original dark, rounded, colourful look to the Swiss design: i
 - CopilotKit square corners, agent surface (PR #1524): CopilotKit's hard-coded radii are overridden with unlayered `border-radius: 0` rules under `:root [data-copilotkit]`, in `agent-surface.css`. The spinner stays round. `CopilotChromeLight`, `CopilotChromeDark` and `CopilotChromeHebrew` in `UserFacingAgentChat.stories.tsx` mount CopilotKit's chat; every touched element computes to `0px`, bounding boxes are unchanged and scrollWidth is 390 at 390 px. The agent flag is off, so the live site is unchanged. Screenshots: `docs/swiss-copilotkit-corners/`.
 - CopilotKit gaps measured (PR #1527): the composer box focus ring was `3px none` and is now a 2px token ring, and on focus the `Copy` button's grey box-shadow is removed. The image and inline code were already square from #1524; this PR measures them (10px and 4px before the #1524 rules). Streamdown `code-block` is not measured: CopilotKit 1.66.2 renders fenced code inline. The promo badge is dev-only (`enableInspector={false}` in `src/agent/CopilotRuntime.tsx`).
 - Colour roles: the legacy colour tokens in the product stylesheets moved to the Swiss roles, and `src/ui/fides-swiss-theme.ts` draws Mantine controls with those roles. Not released yet. This change was swept across many files, so it does not follow the one-slice rule below.
-- Navigation actions share one component, `ButtonLink`.
+- `ButtonLink` is the shared component for navigation actions; some flow catalog links still use `Button component={Link}`.
 
 ## Status
 

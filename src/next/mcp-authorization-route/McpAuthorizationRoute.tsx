@@ -35,9 +35,10 @@ function McpAuthorizationGate() {
   const list = workspaces.data ?? [];
   const systems = useVisibleSystemsQuery();
   const scopes = mcpWorkspaceScopes(list, systems.data ?? []);
-  const status: WorkspaceStatus = workspaces.isError
+  const failed = workspaces.isError || systems.isError;
+  const status: WorkspaceStatus = failed
     ? "error"
-    : !workspaces.data
+    : !workspaces.data || systems.isPending
       ? "pending"
       : workspaces.data.length === 0
         ? "none"
@@ -46,7 +47,10 @@ function McpAuthorizationGate() {
     <Suspense fallback={<AuthLoadingScreen />}>
       <LazyMcpAuthorizationPage
         email={session?.email}
-        onRetry={() => void workspaces.refetch()}
+        onRetry={() => {
+          for (const q of [workspaces, systems])
+            if (q.isError) void q.refetch();
+        }}
         onSignOut={session?.onSignOut}
         request={request}
         requestExpired={expired}

@@ -33,24 +33,31 @@ vi.mock("../ClientProviders", () => ({
 }));
 // The page has its own tests; here only what the route hands it matters.
 vi.mock("../../components/McpAuthorizationPage/McpAuthorizationPage", () => ({
-  McpAuthorizationPage: ({ workspaceScopes }: { workspaceScopes: unknown }) => (
-    <pre>{JSON.stringify(workspaceScopes)}</pre>
+  McpAuthorizationPage: (p: { [key: string]: unknown }) => (
+    <pre title={String(p.workspaces)} onClick={p.onRetry as () => void}>
+      {JSON.stringify(p.workspaceScopes)}
+    </pre>
   ),
 }));
 
-test("asks for systems once and hands them over by workspace", async () => {
+test("retries a failed systems request and hands them over by workspace", async () => {
+  requestApi.mockRejectedValueOnce(new Error("down"));
+  const client = new QueryClient();
+  client.setDefaultOptions({ queries: { retry: false } });
   const container = document.createElement("div");
   document.body.append(container);
   const root = createRoot(container);
 
   root.render(
-    <QueryClientProvider client={new QueryClient()}>
+    <QueryClientProvider client={client}>
       <I18nProvider>
         <McpAuthorizationRoute />
       </I18nProvider>
     </QueryClientProvider>,
   );
 
+  await expect.poll(() => container.querySelector("pre")?.title).toBe("error");
+  container.querySelector("pre")?.click();
   await expect
     .poll(() => container.textContent)
     .toBe(
@@ -59,7 +66,7 @@ test("asks for systems once and hands them over by workspace", async () => {
         { id: "ws-2", name: "Globex", systems: ["Billing"] },
       ]),
     );
-  expect(requestApi.mock.calls).toEqual([["/systems"]]);
+  expect(requestApi.mock.calls).toEqual([["/systems"], ["/systems"]]);
   root.unmount();
   container.remove();
 });
