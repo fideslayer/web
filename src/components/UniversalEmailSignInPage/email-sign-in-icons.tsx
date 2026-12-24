@@ -12,14 +12,6 @@ export function ArrowIcon() {
   );
 }
 
-export function CheckIcon() {
-  return (
-    <svg {...svgProps} className="swiss-auth-icon" fill="currentColor">
-      <path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm-2.6 17.2-4.6-4.6 1.4-1.4 3.2 3.2 6.8-6.8 1.4 1.4z" />
-    </svg>
-  );
-}
-
 export function XIcon() {
   return (
     <svg {...svgProps} className="swiss-auth-icon" fill="currentColor">
