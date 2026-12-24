@@ -1,4 +1,5 @@
 import { execFileSync, spawn } from "node:child_process";
+import { existsSync, readdirSync } from "node:fs";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -302,14 +303,18 @@ const evidence = {
   manager: { current: null, last_result: null },
 };
 
-execFileSync(
-  "git",
-  ["submodule", "update", "--init", "assets", "design-system"],
-  {
+// Initialise only empty submodule folders, so a developer's own submodule checkout is not moved.
+const emptySubmodules = ["assets", "design-system"].filter(
+  (dir) =>
+    !existsSync(join(appRoot, dir)) ||
+    readdirSync(join(appRoot, dir)).length === 0,
+);
+if (emptySubmodules.length > 0) {
+  execFileSync("git", ["submodule", "update", "--init", ...emptySubmodules], {
     cwd: appRoot,
     stdio: "inherit",
-  },
-);
+  });
+}
 const server = spawn(
   "pnpm",
   ["dev", "--hostname", "127.0.0.1", "--port", String(port)],
@@ -597,7 +602,17 @@ async function assertRunSetupSteps(page, baseUrl, route, viewport, failures) {
   const stepCount = await steps.count();
   for (let index = 0; index < stepCount; index += 1) {
     await steps.nth(index).click();
-    await page.waitForTimeout(150);
+    // Wait until this step is current. Errors are ignored, so the check below still reports a failure.
+    await page
+      .waitForFunction(
+        (stepIndex) =>
+          document
+            .querySelectorAll(".setup-stepper button")
+            [stepIndex]?.getAttribute("aria-current") === "step",
+        index,
+        { timeout: 10_000 },
+      )
+      .catch(() => {});
     await removeFloatingElementsOutsideLayout(page);
     const metrics = await collectMobileOverflowMetrics(page);
     const activeStep = await steps.nth(index).getAttribute("aria-current");
@@ -640,7 +655,9 @@ async function assertRunHistoryState(page, baseUrl, route, viewport, failures) {
         () => false,
       );
     await attentionOnly.click();
-    await page.waitForURL((url) => url.searchParams.get("attention") === "1");
+    await page.waitForURL((url) => url.searchParams.get("attention") === "1", {
+      timeout: 10_000,
+    });
     const attentionFilterApplied =
       new URL(page.url()).searchParams.get("attention") === "1";
     const attentionNotice = page.getByText(
