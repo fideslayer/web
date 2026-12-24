@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { MemoryRouter } from "react-router-dom";
 import { ButtonLink } from "./ButtonLink";
 
 const meta = {
@@ -6,6 +7,13 @@ const meta = {
   component: ButtonLink,
   parameters: { colorScheme: "light" },
   args: { href: "/", children: "Review flows" },
+  decorators: [
+    (Story) => (
+      <MemoryRouter>
+        <Story />
+      </MemoryRouter>
+    ),
+  ],
 } satisfies Meta<typeof ButtonLink>;
 
 export default meta;
