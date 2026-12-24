@@ -19,6 +19,12 @@ export const COVERAGE_LOCALES: Record<string, Record<string, string>> = {
       "{count} de {total} áreas cambiadas aún no se han comprobado.",
     "ui.coverage.wordRunning": "EN CURSO",
     "ui.coverage.wordPending": "PENDIENTE",
+    "ui.coverage.loading": "Cargando el veredicto de este commit.",
+    "ui.coverage.errorTitle": "No se pudo cargar el veredicto",
+    "ui.coverage.errorBody":
+      "No es culpa tuya. Inténtalo de nuevo en un momento.",
+    "ui.coverage.traceCode": "Código de rastreo {code}",
+    "ui.coverage.retry": "Reintentar",
     "ui.coverage.reasonFailed":
       "{count} de {total} áreas cambiadas fallaron su comprobación.",
     "ui.coverage.reasonNoPlan":
@@ -62,6 +68,11 @@ export const COVERAGE_LOCALES: Record<string, Record<string, string>> = {
       "{count} מתוך {total} אזורים ששונו עדיין לא נבדקו.",
     "ui.coverage.wordRunning": "רץ",
     "ui.coverage.wordPending": "ממתין",
+    "ui.coverage.loading": "טוען את פסק הדין של ה-commit הזה.",
+    "ui.coverage.errorTitle": "לא ניתן לטעון את פסק הדין",
+    "ui.coverage.errorBody": "זו לא טעות שלך. אפשר לנסות שוב בעוד רגע.",
+    "ui.coverage.traceCode": "קוד מעקב {code}",
+    "ui.coverage.retry": "לנסות שוב",
     "ui.coverage.reasonFailed":
       "{count} מתוך {total} אזורים ששונו נכשלו בבדיקה.",
     "ui.coverage.reasonNoPlan": "אין אזורים מתוכננים ל-PR הזה.",
@@ -103,6 +114,11 @@ export const COVERAGE_LOCALES: Record<string, Record<string, string>> = {
       "{total} में से {count} बदले गए क्षेत्रों की जाँच अभी नहीं हुई है।",
     "ui.coverage.wordRunning": "चल रहा है",
     "ui.coverage.wordPending": "लंबित",
+    "ui.coverage.loading": "इस commit का निर्णय लोड हो रहा है।",
+    "ui.coverage.errorTitle": "निर्णय लोड नहीं हो सका",
+    "ui.coverage.errorBody": "यह आपकी गलती नहीं है। थोड़ी देर में फिर कोशिश करें।",
+    "ui.coverage.traceCode": "ट्रेस कोड {code}",
+    "ui.coverage.retry": "फिर कोशिश करें",
     "ui.coverage.reasonFailed":
       "{total} में से {count} बदले गए क्षेत्रों की जांच विफल रही।",
     "ui.coverage.reasonNoPlan": "इस PR के लिए कोई बदला हुआ क्षेत्र योजना में नहीं है।",

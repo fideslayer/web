@@ -7,13 +7,16 @@ import { useCoverageText } from "../../../../../../../components/CoverageVerdict
  * It logs the operation, the HTTP status and the trace code, never the response body.
  * @param operation which read failed
  * @param status the HTTP status, when the registry answered
+ * @param onRetry reads the verdict again
  */
 export function CoverageErrorState({
   operation,
   status,
+  onRetry,
 }: {
   operation: string;
   status: number | null;
+  onRetry: () => void;
 }) {
   const t = useCoverageText();
   // One code per mounted error, so the message and the log line match.
@@ -37,6 +40,9 @@ export function CoverageErrorState({
           <p className="vcov-kicker">
             {t("ui.coverage.traceCode", { code: traceCode })}
           </p>
+          <button className="vcov-button" onClick={onRetry} type="button">
+            {t("ui.coverage.retry")}
+          </button>
         </div>
       </section>
     </>

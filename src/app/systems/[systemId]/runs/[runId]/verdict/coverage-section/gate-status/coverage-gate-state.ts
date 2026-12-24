@@ -1,5 +1,15 @@
-/** The gate statuses the registry serves for a commit. */
-export type CoverageGateStatus = "pending" | "approved" | "failed" | "rejected";
+/** The gate statuses the registry serves for a commit (its `Verdict` enum, snake_case). */
+export type CoverageGateStatus =
+  "pending" | "approved" | "failed" | "rejected" | "not_covered";
+
+// Typed as a full record, so a status added to the union must be sorted here too.
+const GATE_STATUS_KIND: Record<CoverageGateStatus, "pending" | "settled"> = {
+  pending: "pending",
+  approved: "settled",
+  failed: "settled",
+  rejected: "settled",
+  not_covered: "settled",
+};
 
 /**
  * Sorts a gate status. An unknown status is "unknown", so the page shows an error
@@ -10,10 +20,11 @@ export function gateStatusKind(
   status: string | undefined,
 ): "pending" | "settled" | "unknown" | "loading" {
   if (status === undefined) return "loading";
-  if (status === "pending") return "pending";
-  if (status === "approved" || status === "failed" || status === "rejected")
-    return "settled";
-  return "unknown";
+  return isGateStatus(status) ? GATE_STATUS_KIND[status] : "unknown";
+}
+
+function isGateStatus(status: string): status is CoverageGateStatus {
+  return Object.hasOwn(GATE_STATUS_KIND, status);
 }
 
 /** The word a pending gate shows while the run is unfinished. */

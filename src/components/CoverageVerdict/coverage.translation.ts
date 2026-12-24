@@ -45,8 +45,9 @@ const COVERAGE_EN = {
   "ui.coverage.loading": "Loading the verdict for this commit.",
   "ui.coverage.errorTitle": "The verdict could not be loaded",
   "ui.coverage.errorBody":
-    "This is not something you did. Reload the page to try again.",
+    "This is not something you did. Try again in a moment.",
   "ui.coverage.traceCode": "Trace code {code}",
+  "ui.coverage.retry": "Try again",
 };
 
 const COVERAGE_TRANSLATIONS: Record<string, Record<string, string>> = {

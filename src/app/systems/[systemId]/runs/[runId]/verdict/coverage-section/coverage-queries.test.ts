@@ -47,6 +47,8 @@ describe("gateStatusKind", () => {
     expect(gateStatusKind("approved")).toBe("settled");
     expect(gateStatusKind("failed")).toBe("settled");
     expect(gateStatusKind("rejected")).toBe("settled");
+    expect(gateStatusKind("not_covered")).toBe("settled");
+    expect(gateStatusKind("toString")).toBe("unknown");
     expect(gateStatusKind("something-new")).toBe("unknown");
   });
 });

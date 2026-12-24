@@ -117,3 +117,15 @@ export const Mobile390: Story = {
     />
   ),
 };
+
+export const RunningMobile390: Story = {
+  render: () => (
+    <iframe
+      title="Running coverage verdict at 390 px wide"
+      src="/iframe.html?id=components-coverageverdict--running&viewMode=story"
+      width={390}
+      height={844}
+      style={{ border: 0 }}
+    />
+  ),
+};

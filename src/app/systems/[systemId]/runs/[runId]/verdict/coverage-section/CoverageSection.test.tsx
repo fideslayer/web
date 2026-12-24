@@ -60,10 +60,10 @@ describe("CoverageSection", () => {
     );
   });
 
-  it("opens on the coverage table when coverage is served", () => {
-    gate = { data: { coverage: AUTH_SERVICE_263 } };
+  it("shows NO-GO for a finished run with a gap (gate not_covered)", () => {
+    gate = { data: { status: "not_covered", coverage: AUTH_SERVICE_263 } };
     const html = renderToStaticMarkup(<CoverageSection />);
-    expect(html).toContain("NO-GO");
+    expect(html).toContain(">NO-GO</h1>");
     expect(html).toContain("2 of 4 changed areas were never checked.");
     expect(html).toContain("Start 2 missing runs");
     expect(html).toContain("Report a miss found late");
@@ -112,6 +112,7 @@ describe("CoverageSection", () => {
     const html = renderToStaticMarkup(<CoverageSection />);
     expect(html).toContain("The verdict could not be loaded");
     expect(html).toContain("Trace code");
+    expect(html).toContain(">Try again</button>");
     expect(html).not.toContain("PENDING");
   });
 
