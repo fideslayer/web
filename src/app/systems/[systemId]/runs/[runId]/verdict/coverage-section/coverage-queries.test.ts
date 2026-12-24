@@ -23,6 +23,18 @@ describe("readReviewer", () => {
     const reviewer = readReviewer({ reviewed_by: "x", reviewed_via: "agent" });
     expect(reviewer?.reviewer_kind).toBe("agent");
   });
+  it("names the owner of an agent when the registry sends no name", () => {
+    const evidence = {
+      reviewed_by: "auth0|a",
+      reviewed_via: "agent" as const,
+      on_behalf_of: "auth0|a",
+    };
+    const viewer = { sub: "auth0|a", name: "Dana K." };
+    expect(readReviewer(evidence, viewer)?.on_behalf_of_name).toBe("Dana K.");
+    expect(
+      readReviewer(evidence, { ...viewer, sub: "auth0|b" })?.on_behalf_of_name,
+    ).toBe("auth0|a");
+  });
 });
 
 describe("evidenceCounts", () => {

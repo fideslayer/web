@@ -21,8 +21,8 @@ const COVERAGE_EN = {
   "ui.coverage.rule":
     "Go only when every changed area has a passing check with evidence. A missing check is a No-Go, not a pass.",
   "ui.coverage.whoSaidPass": "Who said pass",
-  "ui.coverage.reviewerAgent": "Agent, on {owner}'s standing approval",
-  "ui.coverage.reviewerAgentAlone": "Agent",
+  "ui.coverage.reviewerAgent": "{owner}'s Agent",
+  "ui.coverage.reviewerAgentUnknownOwner": "Agent of an unknown owner",
   "ui.coverage.reviewerHuman": "{name}",
   "ui.coverage.reviewerNone": "Nobody has reviewed this run.",
   "ui.coverage.selfApproved": "The agent reviewed its own run.",

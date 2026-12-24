@@ -56,6 +56,7 @@ export function useStartMissingRuns(systemId: string, sha: string) {
 /**
  * Maps the flattened reviewer fields of a run to the Reviewer the panel shows.
  * @param evidence
+ * @param viewer the signed-in user, who can name themselves as the agent's owner
  */
 export function readReviewer(
   evidence:
@@ -65,19 +66,27 @@ export function readReviewer(
         | "reviewed_via"
         | "reviewed_display_name"
         | "reviewer_kind"
+        | "on_behalf_of"
         | "on_behalf_of_name"
         | "self_approved"
       >
     | null
     | undefined,
+  viewer?: { sub?: string; name?: string },
 ): Reviewer | null {
   if (!evidence?.reviewed_by && !evidence?.reviewed_display_name) return null;
+  const kind =
+    evidence.reviewer_kind ??
+    (evidence.reviewed_via === "agent" ? "agent" : "human");
+  // The registry often has no owner name, so fall back to the viewer's own name, then the id.
+  const ownerId =
+    kind === "agent" ? (evidence.on_behalf_of ?? evidence.reviewed_by) : null;
+  const viewerName = ownerId && ownerId === viewer?.sub ? viewer?.name : null;
   return {
-    reviewer_kind:
-      evidence.reviewer_kind ??
-      (evidence.reviewed_via === "agent" ? "agent" : "human"),
+    reviewer_kind: kind,
     reviewed_display_name: evidence.reviewed_display_name ?? null,
-    on_behalf_of_name: evidence.on_behalf_of_name ?? null,
+    on_behalf_of_name:
+      evidence.on_behalf_of_name || viewerName || ownerId || null,
     self_approved: evidence.self_approved ?? false,
   };
 }

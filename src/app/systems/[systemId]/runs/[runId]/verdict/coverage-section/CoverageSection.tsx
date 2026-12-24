@@ -7,6 +7,7 @@ import { ReportMissLink } from "../../../../../../../components/ReportMissLink/R
 import { APP_PATHS } from "../../../../../../paths";
 import { useRunVerdictText } from "../run-verdict-state";
 import { RunVerdictPage } from "../RunVerdictPage";
+import { useAuthSession } from "../../../../../../../auth/session/auth-session";
 import {
   evidenceCounts,
   readReviewer,
@@ -27,6 +28,7 @@ export function CoverageSection() {
   const gate = useCoverageQuery(systemId, sha);
   const evidence = useRunEvidenceQuery(runId).data;
   const start = useStartMissingRuns(systemId, sha);
+  const viewer = useAuthSession().user;
   const items = gate.data?.coverage;
   if (!items || items.length === 0) return <RunVerdictPage />;
   return (
@@ -39,7 +41,7 @@ export function CoverageSection() {
         }}
         items={items}
         onStartMissing={start.isPending ? undefined : () => start.mutate()}
-        reviewer={readReviewer(evidence)}
+        reviewer={readReviewer(evidence, viewer)}
         subtitle={t("ui.runVerdict.headSha", { sha: sha.slice(0, 7) })}
       />
       <ProposalList plan={evidence?.run.plan} runId={runId} />
