@@ -655,9 +655,12 @@ async function assertRunHistoryState(page, baseUrl, route, viewport, failures) {
         () => false,
       );
     await attentionOnly.click();
-    await page.waitForURL((url) => url.searchParams.get("attention") === "1", {
-      timeout: 10_000,
-    });
+    // Errors are ignored, so the attentionFilterApplied check below still reports a missed filter.
+    await page
+      .waitForURL((url) => url.searchParams.get("attention") === "1", {
+        timeout: 10_000,
+      })
+      .catch(() => {});
     const attentionFilterApplied =
       new URL(page.url()).searchParams.get("attention") === "1";
     const attentionNotice = page.getByText(
