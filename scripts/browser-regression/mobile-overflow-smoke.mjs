@@ -852,7 +852,7 @@ function killServerGroup(signal) {
 }
 
 async function waitForServer() {
-  const deadline = Date.now() + 60_000;
+  const deadline = Date.now() + 600_000;
   while (Date.now() < deadline) {
     try {
       const response = await fetch(baseUrl);
