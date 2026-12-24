@@ -5,7 +5,11 @@ import {
   auth0Config,
   auth0RedirectUri,
 } from "./config/authConfig";
-import { EmailCodeError, providerFailure } from "./email-code/email-code-error";
+import {
+  EmailCodeError,
+  providerFailure,
+  providerFetch,
+} from "./email-code/email-code-error";
 
 export {
   EmailCodeError,
@@ -27,7 +31,9 @@ const OTP_CREDENTIAL_TYPE =
 const loginTicketSchema = z.object({ login_ticket: z.string() });
 
 function requireConfig() {
-  if (!auth0Config) throw new EmailCodeError("error");
+  if (!auth0Config) {
+    throw new EmailCodeError("error", { reason: "config_missing" });
+  }
   return auth0Config;
 }
 
@@ -36,7 +42,8 @@ export async function sendEmailCode(
   fetchImpl: typeof fetch = fetch,
 ) {
   const config = requireConfig();
-  const response = await fetchImpl(
+  const response = await providerFetch(
+    fetchImpl,
     `https://${config.domain}/passwordless/start`,
     {
       method: "POST",
@@ -83,25 +90,33 @@ export async function verifyEmailCode({
     },
   });
   const authorizeUrl = authorizeUrls.at(0);
-  if (!authorizeUrl) throw new EmailCodeError("error");
+  if (!authorizeUrl) {
+    throw new EmailCodeError("error", { reason: "authorize_url_missing" });
+  }
 
-  const response = await fetchImpl(`https://${config.domain}/co/authenticate`, {
-    method: "POST",
-    credentials: "include",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      client_id: config.clientId,
-      username: email,
-      otp: code,
-      realm: "email",
-      credential_type: OTP_CREDENTIAL_TYPE,
-    }),
-  });
+  const response = await providerFetch(
+    fetchImpl,
+    `https://${config.domain}/co/authenticate`,
+    {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        client_id: config.clientId,
+        username: email,
+        otp: code,
+        realm: "email",
+        credential_type: OTP_CREDENTIAL_TYPE,
+      }),
+    },
+  );
   if (!response.ok) throw await providerFailure(response);
   const ticket = loginTicketSchema.safeParse(
     await response.json().catch(() => null),
   );
-  if (!ticket.success) throw new EmailCodeError("error");
+  if (!ticket.success) {
+    throw new EmailCodeError("error", { reason: "ticket_invalid" });
+  }
 
   const ticketParam = encodeURIComponent(ticket.data.login_ticket);
   globalThis.location.assign(

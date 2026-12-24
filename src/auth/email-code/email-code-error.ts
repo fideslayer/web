@@ -2,21 +2,52 @@ import { z } from "zod";
 
 export type EmailCodeErrorState = "wrong" | "expired" | "tooMany" | "error";
 
+// Why a sign-in step failed when no provider answer says so. Fixed words only, safe to log.
+type SignInFailureReason =
+  | "config_missing"
+  | "authorize_url_missing"
+  | "ticket_invalid"
+  | "network"
+  | "recovery_no_token"
+  | "recovery_no_sub";
+
 // Carries a UI state, and the provider code and HTTP status for the sign-in report. Never provider messages.
 export class EmailCodeError extends Error {
   readonly state: EmailCodeErrorState;
   readonly error?: string;
   readonly statusCode?: number;
+  readonly reason?: SignInFailureReason;
 
   constructor(
     state: EmailCodeErrorState,
-    provider?: { error?: string; statusCode: number },
+    details: {
+      error?: string;
+      statusCode?: number;
+      reason?: SignInFailureReason;
+    } = {},
   ) {
     super(state);
     this.name = "EmailCodeError";
     this.state = state;
-    this.error = provider?.error;
-    this.statusCode = provider?.statusCode;
+    this.error = details.error;
+    this.statusCode = details.statusCode;
+    this.reason = details.reason;
+  }
+}
+
+// A fetch that never reaches the server becomes a typed network failure.
+export async function providerFetch(
+  fetchImpl: typeof fetch,
+  url: string,
+  init: RequestInit,
+): Promise<Response> {
+  try {
+    return await fetchImpl(url, init);
+  } catch {
+    throw new EmailCodeError("error", {
+      error: "network_error",
+      reason: "network",
+    });
   }
 }
 

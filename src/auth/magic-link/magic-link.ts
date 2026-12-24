@@ -9,6 +9,7 @@ import { isAuthCallbackPath } from "../callback/auth-callback-path";
 import {
   EmailCodeError,
   providerFailure,
+  providerFetch,
 } from "../email-code/email-code-error";
 
 type LoginWithRedirect = (options?: AuthLoginOptions) => Promise<void>;
@@ -49,7 +50,8 @@ export async function sendMagicLink(
   loginWithRedirect: LoginWithRedirect,
   fetchImpl: typeof fetch = fetch,
 ) {
-  if (!auth0Config) throw new EmailCodeError("error");
+  if (!auth0Config)
+    throw new EmailCodeError("error", { reason: "config_missing" });
   const authorizeUrls: URL[] = [];
   await loginWithRedirect({
     appState: { returnTo },
@@ -64,7 +66,9 @@ export async function sendMagicLink(
     },
   });
   const authorizeUrl = authorizeUrls.at(0);
-  if (!authorizeUrl) throw new EmailCodeError("error");
+  if (!authorizeUrl) {
+    throw new EmailCodeError("error", { reason: "authorize_url_missing" });
+  }
 
   const authParams: Record<string, string> = {};
   for (const key of AUTHORIZE_PARAM_KEYS) {
@@ -78,7 +82,8 @@ export async function sendMagicLink(
   );
   if (transaction) localStorage.setItem(SAVED_TX_KEY, transaction);
 
-  const response = await fetchImpl(
+  const response = await providerFetch(
+    fetchImpl,
     `https://${auth0Config.domain}/passwordless/start`,
     {
       method: "POST",

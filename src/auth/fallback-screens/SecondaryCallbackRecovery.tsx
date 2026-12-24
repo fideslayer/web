@@ -5,6 +5,7 @@ import { markAssistantDenied } from "../assistant-auth/assistant-bootstrap";
 import { restoreAuthRedirectPath } from "../auth-redirect";
 import type { AuthAppState } from "../session/auth-session-types";
 import { useAuthSession } from "../session/auth-session";
+import { EmailCodeError } from "../email-code/email-code-error";
 import { reportSignInFailure } from "../diagnostics/auth0-token-diagnostics";
 
 const transactionSchema = z.object({
@@ -85,7 +86,11 @@ export function SecondaryCallbackRecovery({
       .then(async (token) => {
         const claims = token ? await getIdTokenClaims() : undefined;
         if (typeof claims?.sub !== "string" || !claims.sub) {
-          void reportSignInFailure(error);
+          void reportSignInFailure(
+            new EmailCodeError("error", {
+              reason: token ? "recovery_no_sub" : "recovery_no_token",
+            }),
+          );
           return;
         }
         markAssistantDenied(claims.sub, assistantAudience);

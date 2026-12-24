@@ -1,5 +1,6 @@
-import { SpanStatusCode, trace } from "@opentelemetry/api";
+import { isSpanContextValid, SpanStatusCode, trace } from "@opentelemetry/api";
 import { auth0Config } from "../config/authConfig";
+import { EmailCodeError } from "../email-code/email-code-error";
 import type { paths } from "../../generated/registry-client-auth";
 import { attributeClientAuthEvent } from "./auth0-diagnostic-attribution";
 import { sendRegistryDiagnostic } from "../../registry/registry-diagnostic-outbox";
@@ -58,19 +59,20 @@ export async function reportAuth0TokenFailure(
 // Sign-in failures happen before a registry token exists, and the page can navigate away, so the
 // report is posted at once, with no credentials, instead of waiting in the outbox.
 export async function reportSignInFailure(error: unknown): Promise<void> {
-  if (!auth0Config) return;
-  const found = errorProperties(error);
   const event = {
-    ...clientAuthEvent(found, auth0Config.domain),
+    ...clientAuthEvent(
+      errorProperties(error),
+      auth0Config?.domain ?? "unknown.invalid",
+    ),
     correlationId: newCorrelationId(),
   };
-  // The state and the provider code stay in the console: the registry takes the fixed values only.
+  // Fixed words only, as for tokens: never the SDK state or a raw provider code.
   console.error("Sign-in failed", {
     ...event,
-    state: textProperty(error, "state"),
-    providerCode: found.error,
+    reason: error instanceof EmailCodeError ? error.reason : undefined,
     traceId: recordSignInFailureSpan(event.failure, event.correlationId),
   });
+  if (!auth0Config) return;
   try {
     const response = await fetch(diagnosticPath, {
       method: "POST",
@@ -96,15 +98,14 @@ function recordSignInFailureSpan(failure: string, correlationId?: string) {
   span.recordException({ name: "SignInFailure", message: failure });
   span.setStatus({ code: SpanStatusCode.ERROR, message: failure });
   span.end();
-  return span.spanContext().traceId;
+  // Without a registered tracer the context is all zeros, which finds nothing.
+  const context = span.spanContext();
+  return isSpanContextValid(context) ? context.traceId : undefined;
 }
 
-// A fetch that never reached the server throws a TypeError with no code of its own.
 function errorProperties(error: unknown) {
   return {
-    error:
-      textProperty(error, "error") ??
-      (error instanceof TypeError ? "network_error" : undefined),
+    error: textProperty(error, "error"),
     code: textProperty(error, "code"),
     name: textProperty(error, "name"),
     statusCode: numberProperty(error, "statusCode"),
