@@ -73,8 +73,8 @@
   }
 
   .environment-save-bar .settings-actions,
-  .environment-save-bar button,
-  .environment-card-heading button {
+  .environment-save-bar button:not(.setup-help-trigger),
+  .environment-card-heading button:not(.setup-help-trigger) {
     width: 100%;
   }
 }
