@@ -14,8 +14,8 @@ import {
   unknownHomeSections,
   type HomeQueryState,
 } from "./home/home-resource-state";
-import { HomeSelectedSystemRecovery } from "./home/HomeSelectedSystemRecovery";
-import { HomeSelectedSystemView } from "./home/HomeSelectedSystemView";
+import { HomeSelectedSystemRecovery } from "./home/selected-system/HomeSelectedSystemRecovery";
+import { HomeSelectedSystemView } from "./home/selected-system/HomeSelectedSystemView";
 import {
   useFlowsQuery,
   useReportsQuery,

@@ -1,8 +1,8 @@
 import type { ComponentProps } from "react";
-import { ChangeCoverageBoard } from "../../components/ChangeCoverageBoard";
-import { useTranslation } from "../../i18n";
-import { HomeSectionGate } from "./HomeResourceState";
-import type { HomeQueryState } from "./home-resource-state";
+import { ChangeCoverageBoard } from "../../../components/ChangeCoverageBoard";
+import { useTranslation } from "../../../i18n";
+import { HomeSectionGate } from "../HomeResourceState";
+import type { HomeQueryState } from "../home-resource-state";
 
 // The selected System's Flows and Runs. The board waits for both and shows their failures.
 export function HomeSelectedSystemView({
