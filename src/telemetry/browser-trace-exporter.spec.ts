@@ -77,3 +77,21 @@ test("replacement receipts export only validated prior UUID and count metadata",
     })[0].attributes,
   ).toEqual({});
 });
+
+test("a sign-in failure span keeps its name, failure word and correlation id only", () => {
+  const correlationId = "10000000-0000-4000-8000-000000000001";
+  const result = spans("sign_in_failed", {
+    "auth.failure": "network_error",
+    "correlation.id": correlationId,
+    "url.full": secret,
+  });
+  expect(result[0].name).toBe("sign_in_failed");
+  expect(result[0].attributes).toEqual({
+    "auth.failure": "network_error",
+    "correlation.id": correlationId,
+  });
+  expect(JSON.stringify(result)).not.toContain(secret);
+  expect(
+    spans("sign_in_failed", { "auth.failure": secret })[0].attributes,
+  ).toEqual({});
+});

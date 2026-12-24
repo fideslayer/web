@@ -64,6 +64,14 @@ const nextConfig = {
         source: "/.well-known/oauth-authorization-server",
         destination: "/api/oauth-authorization-server",
       },
+      ...(process.env.API_ORIGIN
+        ? [
+            {
+              source: "/api/v1/client-auth/diagnostics",
+              destination: `${process.env.API_ORIGIN}/api/v1/client-auth/diagnostics`,
+            },
+          ]
+        : []),
       ...(userFacingAgentEnabled
         ? [
             {
