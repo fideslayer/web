@@ -1,11 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "next/navigation";
 import { ApiError, requestApi } from "../../../../../../api-client/apiClient";
-import { withRepositoryId } from "../../../../../../api-modules/systems";
-import { useSystemRepositoryId } from "../../../repository-id/use-system-repository-id";
-
-// ponytail: the registry OpenAPI does not type this reason; keep this the only copy.
-const NO_RUN_REASON = "no_run";
+import { withRepository } from "../../../../../../api-modules/systems";
 
 /** The registry gate verdict for one commit, read from GET /api/v1/systems/{id}/pr-validations?sha=. */
 export type GateVerdict = {
@@ -21,8 +17,7 @@ export type GateVerdict = {
 export type GateState =
   | { kind: "idle" }
   | { kind: "loading" }
-  /** An ApiError when the registry answered, else the failure that stopped the request. */
-  | { kind: "error"; error: Error }
+  | { kind: "error" }
   | { kind: "missing" }
   | { kind: "verdict"; verdict: GateVerdict };
 
@@ -32,22 +27,23 @@ export type GateState =
  * @param systemId
  */
 export function useGateVerdictState(systemId: string): GateState {
-  const commitSha = useSearchParams()?.get("sha") ?? "";
+  const searchParams = useSearchParams();
+  const commitSha = searchParams?.get("sha") ?? "";
+  const repository = searchParams?.get("repository") ?? "";
   const enabled = Boolean(systemId) && /^[0-9a-f]{40}$/.test(commitSha);
-  const { repositoryId, isResolving } = useSystemRepositoryId(systemId);
   const gateQuery = useQuery({
-    queryKey: ["pr-validation", systemId, commitSha, repositoryId],
+    queryKey: ["pr-validation", systemId, commitSha, repository],
     queryFn: () =>
       requestApi<GateVerdict>(
-        withRepositoryId(
+        withRepository(
           "/systems/" +
             encodeURIComponent(systemId) +
             "/pr-validations?sha=" +
             encodeURIComponent(commitSha),
-          repositoryId,
+          repository,
         ),
       ),
-    enabled: enabled && !isResolving,
+    enabled,
     retry: false,
     refetchInterval: (query) =>
       query.state.data?.status === "pending" ? 10000 : false,
@@ -63,15 +59,12 @@ export function useGateVerdictState(systemId: string): GateState {
  */
 export function gateStateOf(
   enabled: boolean,
-  query: { data?: GateVerdict; isError: boolean; error: Error | null },
+  query: { data?: GateVerdict; isError: boolean; error: unknown },
 ): GateState {
   if (!enabled) return { kind: "idle" };
   if (query.data) return { kind: "verdict", verdict: query.data };
-  if (query.isError && query.error) {
-    return isNoRunError(query.error)
-      ? { kind: "missing" }
-      : { kind: "error", error: query.error };
-  }
+  if (query.isError)
+    return isNoRunError(query.error) ? { kind: "missing" } : { kind: "error" };
   return { kind: "loading" };
 }
 
@@ -79,7 +72,7 @@ function isNoRunError(error: unknown) {
   return (
     error instanceof ApiError &&
     error.status === 404 &&
-    errorReason(error.body) === NO_RUN_REASON
+    errorReason(error.body) === "no_run"
   );
 }
 

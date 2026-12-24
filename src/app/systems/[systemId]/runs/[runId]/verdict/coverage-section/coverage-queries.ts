@@ -1,12 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useSearchParams } from "next/navigation";
 import { requestApi } from "../../../../../../../api-client/apiClient";
+import { withRepository } from "../../../../../../../api-modules/systems";
 import type { Evidence } from "../../../../../../../apiTypes";
 import type {
   CoverageItem,
   Reviewer,
 } from "../../../../../../../coverage/coverage-types";
-import { withRepositoryId } from "../../../../../../../api-modules/systems";
-import { useSystemRepositoryId } from "../../../../repository-id/use-system-repository-id";
 
 /** The registry gate verdict for a commit, with the coverage list added by the trustworthy-verdict epic. */
 export type CoverageGate = {
@@ -24,19 +24,19 @@ const systemPath = (systemId: string) =>
  * @param sha
  */
 export function useCoverageQuery(systemId: string, sha: string) {
-  const { repositoryId, isResolving } = useSystemRepositoryId(systemId);
+  const repository = useSearchParams()?.get("repository") ?? "";
   return useQuery({
-    queryKey: ["pr-validation", systemId, sha, repositoryId],
+    queryKey: ["pr-validation", systemId, sha, repository],
     queryFn: () =>
       requestApi<CoverageGate>(
-        withRepositoryId(
+        withRepository(
           systemPath(systemId) +
             "/pr-validations?sha=" +
             encodeURIComponent(sha),
-          repositoryId,
+          repository,
         ),
       ),
-    enabled: Boolean(systemId) && /^[0-9a-f]{40}$/.test(sha) && !isResolving,
+    enabled: Boolean(systemId) && /^[0-9a-f]{40}$/.test(sha),
     retry: false,
   });
 }
@@ -48,15 +48,15 @@ export function useCoverageQuery(systemId: string, sha: string) {
  */
 export function useStartMissingRuns(systemId: string, sha: string) {
   const client = useQueryClient();
-  const { repositoryId } = useSystemRepositoryId(systemId);
+  const repository = useSearchParams()?.get("repository") ?? "";
   return useMutation({
     mutationFn: () =>
       requestApi<{ started: { flow_id: string; run_id: string }[] }>(
-        withRepositoryId(
+        withRepository(
           systemPath(systemId) +
             "/pr-validations/missing-runs?sha=" +
             encodeURIComponent(sha),
-          repositoryId,
+          repository,
         ),
         { method: "POST" },
       ),

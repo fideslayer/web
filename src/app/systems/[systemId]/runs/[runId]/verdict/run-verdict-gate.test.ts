@@ -42,17 +42,14 @@ describe("gateStateOf", () => {
       JSON.stringify({ reason: "other" }),
     );
     const serverError = new ApiError("boom", 500, "boom");
-    const network = new Error("network");
     expect(
       gateStateOf(true, { isError: true, error: notFoundOtherReason }),
-    ).toEqual({ kind: "error", error: notFoundOtherReason });
+    ).toEqual({ kind: "error" });
     expect(gateStateOf(true, { isError: true, error: serverError })).toEqual({
       kind: "error",
-      error: serverError,
     });
-    expect(gateStateOf(true, { isError: true, error: network })).toEqual({
-      kind: "error",
-      error: network,
-    });
+    expect(
+      gateStateOf(true, { isError: true, error: new Error("network") }),
+    ).toEqual({ kind: "error" });
   });
 });
