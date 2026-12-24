@@ -11,9 +11,9 @@ import { FlowSteps } from "./detail/FlowSteps";
 import { useFlowPageText } from "./text/flow-page.translation";
 import "../run-report-page.css";
 import "../report-rtl.css";
-import "../chrome/run-report-actions.css";
 import "./run-report-flows.css";
 import "./detail/flow-page.css";
+import { ReportAction } from "../chrome/ReportAction";
 
 /** Seam: a later change underlines hoverable phrases in the agent text. Plain text for now. */
 function renderAgentText(text: string): ReactNode {
@@ -111,18 +111,15 @@ export function FlowView({
         className="run-report-actions flow-page-actions"
         aria-label={t("ui.flowPage.actionsLabel")}
       >
-        <Link className="run-report-action" href={reportHref}>
+        <ReportAction href={reportHref}>
           {t("ui.flowPage.backToReport")}
-        </Link>
+        </ReportAction>
         {next && nextHref ? (
-          <Link
-            className={`run-report-action run-report-action-${failed ? "no-go" : "go"}`}
-            href={nextHref}
-          >
+          <ReportAction tone={failed ? "no-go" : "go"} href={nextHref}>
             {t(failed ? "ui.flowPage.nextFailing" : "ui.flowPage.next", {
               name: next.flow_name,
             })}
-          </Link>
+          </ReportAction>
         ) : null}
       </nav>
     </section>
