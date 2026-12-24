@@ -630,8 +630,14 @@ async function assertRunHistoryState(page, baseUrl, route, viewport, failures) {
       timeout: 1_000,
     });
     await pageTwo.click();
-    await page.waitForTimeout(150);
-    const onPageTwo = new URL(page.url()).searchParams.get("page") === "2";
+    const onPageTwo = await page
+      .waitForURL((url) => url.searchParams.get("page") === "2", {
+        timeout: 10_000,
+      })
+      .then(
+        () => true,
+        () => false,
+      );
     await attentionOnly.click();
     await page.waitForURL((url) => url.searchParams.get("attention") === "1");
     const attentionFilterApplied =
@@ -642,7 +648,9 @@ async function assertRunHistoryState(page, baseUrl, route, viewport, failures) {
     await attentionNotice.waitFor({ state: "visible", timeout: 60_000 });
     const attentionNoticeVisible = await attentionNotice.isVisible();
     await clearFilters.click();
-    await page.waitForTimeout(150);
+    await page
+      .waitForURL((url) => url.search === "", { timeout: 10_000 })
+      .catch(() => {});
     await removeFloatingElementsOutsideLayout(page);
     const metrics = await collectMobileOverflowMetrics(page);
     const filtersReset = new URL(page.url()).search === "";
