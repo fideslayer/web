@@ -10,7 +10,7 @@ import { useTranslation } from "../../i18n";
 import { LazyEmailCodeEntry } from "../email-sign-in/EmailCodeEntryOnDemand";
 import { EMAIL_SIGN_IN_COPY } from "../email-sign-in/email-sign-in-copy";
 import { sendMagicLink } from "../magic-link/magic-link";
-import { reportSignInFailure } from "../diagnostics/report-sign-in-failure";
+import { reportSignInFailure } from "../diagnostics/sign-in-failure/report-sign-in-failure";
 import { useSendEmailCode } from "../email-sign-in/use-send-email-code";
 import { SwissAuthLayout } from "../swiss-layout/SwissAuthLayout";
 import type { SignInState } from "../sign-in-state/last-sign-in";

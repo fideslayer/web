@@ -1,8 +1,8 @@
-import { auth0Config } from "../config/authConfig";
+import { auth0Config } from "../../config/authConfig";
 import {
   clientAuthEvent,
   type TokenFailureDiagnostic,
-} from "./auth0-client-diagnostic-event";
+} from "../auth0-client-diagnostic-event";
 
 const diagnosticPath = "/api/v1/client-auth/diagnostics";
 

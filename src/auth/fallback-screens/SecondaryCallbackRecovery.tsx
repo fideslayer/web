@@ -5,7 +5,7 @@ import { markAssistantDenied } from "../assistant-auth/assistant-bootstrap";
 import { restoreAuthRedirectPath } from "../auth-redirect";
 import type { AuthAppState } from "../session/auth-session-types";
 import { useAuthSession } from "../session/auth-session";
-import { reportSignInFailure } from "../diagnostics/report-sign-in-failure";
+import { reportSignInFailure } from "../diagnostics/sign-in-failure/report-sign-in-failure";
 
 const transactionSchema = z.object({
   state: z.string().min(1),

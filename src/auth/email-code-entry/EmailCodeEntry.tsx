@@ -7,7 +7,7 @@ import {
   sendEmailCode,
   verifyEmailCode,
 } from "../email-code";
-import { reportSignInFailure } from "../diagnostics/report-sign-in-failure";
+import { reportSignInFailure } from "../diagnostics/sign-in-failure/report-sign-in-failure";
 import type { EmailCodeStatus } from "./EmailCodeStatusLine";
 import { EmailCodeEntryView } from "./EmailCodeEntryView";
 

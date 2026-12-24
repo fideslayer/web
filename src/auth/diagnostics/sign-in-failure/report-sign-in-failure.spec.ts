@@ -4,7 +4,7 @@ const config = vi.hoisted((): { current: { domain: string } | null } => ({
   current: { domain: "tenant.example" },
 }));
 
-vi.mock("../config/authConfig", () => ({
+vi.mock("../../config/authConfig", () => ({
   get auth0Config() {
     return config.current;
   },
