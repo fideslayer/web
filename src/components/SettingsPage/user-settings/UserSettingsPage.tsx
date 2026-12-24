@@ -1,5 +1,4 @@
 import { useState } from "react"; // screenshot-policy: nonvisual-navigation-rewire — native Next navigation; rendered content unchanged.
-import Link from "next/link";
 import type { ThemeMode } from "../../../theme-mode/theme";
 import { APP_PATHS } from "../../../app/paths";
 import { useTranslation } from "../../../i18n";
@@ -9,6 +8,7 @@ import { ThemeToggle } from "../../ThemeToggle";
 import { DevModePreference } from "./DevModePreference";
 import { WorkspaceCreationLink } from "../../../app/user-settings/workspace-creation-link";
 import "../settings-page-styles/settings-page.css";
+import { ButtonLink } from "../../ButtonLink/ButtonLink";
 
 export function UserSettingsPage({
   initialDevMode,
@@ -69,9 +69,9 @@ export function UserSettingsPage({
           <h3>{t("ui.tokenAccess.title")}</h3>
           <p className="muted">{t("ui.tokenAccess.description")}</p>
         </div>
-        <Link className="use-in-run-link" href={APP_PATHS.tokenAccess}>
+        <ButtonLink href={APP_PATHS.tokenAccess}>
           {t("ui.tokenAccess.manage")}
-        </Link>
+        </ButtonLink>
       </div>
       <WorkspaceCreationLink authSession={authSession} />
       <div className="settings-card">

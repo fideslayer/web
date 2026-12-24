@@ -1,4 +1,3 @@
-import Link from "next/link"; // screenshot-policy: nonvisual-navigation-rewire — native Next navigation; rendered content unchanged.
 import { Button, TextInput } from "@mantine/core";
 import { useEffect, useState } from "react";
 import type { EnvironmentPromptDraft } from "../../RunSetupPage/runEnvironment";
@@ -9,6 +8,7 @@ import { APP_PATHS } from "../../../app/paths";
 import { useWorkspaceContext } from "../../../auth/workspace-context";
 import { workspaceUrlSegment } from "../../../auth/workspace/workspace-url";
 import { useTranslation } from "../../../i18n";
+import { ButtonLink } from "../../ButtonLink/ButtonLink";
 
 interface SystemCardProps {
   environments: EnvironmentPromptDraft[];
@@ -69,8 +69,7 @@ export function SystemCard({
             {t("wf.settings.addEnvironment")}
           </Button>
           {group.systemId ? (
-            <Link
-              className="use-in-run-link"
+            <ButtonLink
               href={
                 selectedWorkspace
                   ? APP_PATHS.workspaceSystem(
@@ -81,7 +80,7 @@ export function SystemCard({
               }
             >
               {t("wf.setup.manageSystems")}
-            </Link>
+            </ButtonLink>
           ) : null}
         </div>
       </div>
