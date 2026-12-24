@@ -45,11 +45,6 @@
   margin: 0;
 }
 
-/* The global app-shell `aside` rule puts the panel in the "aside" area, which adds an extra column to .environment-management-layout. */
-.environment-run-impact {
-  grid-area: auto;
-}
-
 @media (max-width: 61.25rem) {
   /* Doubled classes: the base rules are in another CSS chunk, and the chunk order is not stable. */
   .environment-summary-grid.environment-summary-grid,
