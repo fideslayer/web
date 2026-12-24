@@ -80,14 +80,3 @@
 .mcp-authorization-status-warning {
   color: var(--fl-color-amber);
 }
-
-.mcp-authorization-action {
-  color: var(--fl-color-ink);
-  font-size: var(--fl-typography-font-size-label);
-  font-weight: var(--fl-typography-font-weight-bold);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-.mcp-authorization-action:dir(rtl) {
-  letter-spacing: 0;
-}
