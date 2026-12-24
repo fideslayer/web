@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { expect, test, vi } from "vitest";
-import { I18nProvider } from "../i18n";
+import { I18nProvider } from "../../i18n";
 import McpAuthorizationRoute from "./McpAuthorizationRoute";
 
 const { requestApi } = vi.hoisted(() => ({
@@ -12,11 +12,11 @@ const { requestApi } = vi.hoisted(() => ({
   ]),
 }));
 
-vi.mock("../api-client/apiClient", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("../api-client/apiClient")>()),
+vi.mock("../../api-client/apiClient", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../../api-client/apiClient")>()),
   requestApi,
 }));
-vi.mock("../app/queries/workspaces/useWorkspacesQuery", () => ({
+vi.mock("../../app/queries/workspaces/useWorkspacesQuery", () => ({
   useWorkspacesQuery: () => ({
     data: [
       { id: "ws-1", name: "Acme" },
@@ -25,14 +25,14 @@ vi.mock("../app/queries/workspaces/useWorkspacesQuery", () => ({
     isError: false,
   }),
 }));
-vi.mock("../auth/session/auth-session-context", () => ({
+vi.mock("../../auth/session/auth-session-context", () => ({
   useAuthSession: () => null,
 }));
-vi.mock("./ClientProviders", () => ({
+vi.mock("../ClientProviders", () => ({
   ClientProviders: ({ children }: { children: ReactNode }) => children,
 }));
 // The page has its own tests; here only what the route hands it matters.
-vi.mock("../components/McpAuthorizationPage/McpAuthorizationPage", () => ({
+vi.mock("../../components/McpAuthorizationPage/McpAuthorizationPage", () => ({
   McpAuthorizationPage: ({ workspaceScopes }: { workspaceScopes: unknown }) => (
     <pre>{JSON.stringify(workspaceScopes)}</pre>
   ),

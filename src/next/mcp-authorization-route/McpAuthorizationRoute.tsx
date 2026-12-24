@@ -1,20 +1,20 @@
 import { lazy, Suspense, useMemo } from "react";
-import { useVisibleSystemsQuery } from "../app/queries/workspaceData";
-import { useWorkspacesQuery } from "../app/queries/workspaces/useWorkspacesQuery";
-import { AuthLoadingScreen } from "../auth/route-guards/AuthRouteScreens";
-import { useAuthSession } from "../auth/session/auth-session-context";
+import { useVisibleSystemsQuery } from "../../app/queries/workspaceData";
+import { useWorkspacesQuery } from "../../app/queries/workspaces/useWorkspacesQuery";
+import { AuthLoadingScreen } from "../../auth/route-guards/AuthRouteScreens";
+import { useAuthSession } from "../../auth/session/auth-session-context";
 import {
   readAuthorizationRequest,
   readRequestExpired,
-} from "../auth/mcp-authorization/mcp-authorization-request";
-import type { WorkspaceStatus } from "../components/McpAuthorizationPage/McpAuthorizationPage";
-import { ClientProviders } from "./ClientProviders";
+} from "../../auth/mcp-authorization/mcp-authorization-request";
+import type { WorkspaceStatus } from "../../components/McpAuthorizationPage/McpAuthorizationPage";
+import { ClientProviders } from "../ClientProviders";
 import { mcpWorkspaceScopes } from "./mcp-workspace-scopes";
 
 // Loaded on demand, so the approval screen and its copy stay out of the shared bundle.
 const LazyMcpAuthorizationPage = lazy(async () => {
   const module =
-    await import("../components/McpAuthorizationPage/McpAuthorizationPage");
+    await import("../../components/McpAuthorizationPage/McpAuthorizationPage");
   return { default: module.McpAuthorizationPage };
 });
 

@@ -2,10 +2,12 @@ import assert from "node:assert/strict";
 import { read } from "./read.mjs";
 import { test } from "node:test";
 
-const routeDir = (name) =>
-  ["SystemReportsRoute", "SystemRunsRoute"].includes(name)
+const routeDir = (name) => {
+  if (name === "McpAuthorizationRoute") return "mcp-authorization-route/";
+  return ["SystemReportsRoute", "SystemRunsRoute"].includes(name)
     ? "system-routes/"
     : "";
+};
 
 test("App Router owns one persistent protected shell and every page transition", () => {
   const layout = read("app/layout.next.tsx");

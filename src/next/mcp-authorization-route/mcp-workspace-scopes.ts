@@ -1,5 +1,5 @@
-import type { WorkspaceScope } from "../components/McpAuthorizationPage/McpAuthorizationPage";
-import type { SystemRecord } from "../system-records/systems";
+import type { WorkspaceScope } from "../../components/McpAuthorizationPage/McpAuthorizationPage";
+import type { SystemRecord } from "../../system-records/systems";
 
 /** Puts each visible system under its workspace, for the approval page. */
 export function mcpWorkspaceScopes(

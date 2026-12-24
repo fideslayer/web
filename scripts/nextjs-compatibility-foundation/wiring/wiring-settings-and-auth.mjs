@@ -137,7 +137,9 @@ export function checkWiringSettingsAndAuth() {
   assert.match(mcpAuthorizationClient, /ssr:\s*false/);
   assert.match(mcpAuthorizationClient, /McpAuthorizationRoute/);
 
-  const mcpAuthorizationRoute = read("src/next/McpAuthorizationRoute.tsx");
+  const mcpAuthorizationRoute = read(
+    "src/next/mcp-authorization-route/McpAuthorizationRoute.tsx",
+  );
 
   assert.match(mcpAuthorizationRoute, /<McpAuthorizationPage\s*\/>/);
 
