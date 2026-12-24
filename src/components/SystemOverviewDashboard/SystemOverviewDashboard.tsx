@@ -1,4 +1,3 @@
-import Link from "next/link"; // screenshot-policy: nonvisual-navigation-rewire — native Next navigation; rendered content unchanged.
 import { useWorkspaceContext } from "../../auth/workspace-context";
 import { workspaceUrlSegment } from "../../auth/workspace/workspace-url";
 import { APP_PATHS } from "../../app/paths";
@@ -10,6 +9,7 @@ import { systemSetupAction } from "./setup-action/systemSetupAction";
 import { SystemOverviewSummary } from "./SystemOverviewSummary";
 import type { SystemOverviewCard as SystemOverviewCardData } from "./systemOverviewTypes";
 import "./styles/system-overview-dashboard.css";
+import { ButtonLink } from "../ButtonLink/ButtonLink";
 
 interface SystemOverviewDashboardProps {
   cards: SystemOverviewCardData[];
@@ -43,9 +43,9 @@ export function SystemOverviewDashboard({
           <h2 id="workspace-home-title">{t("ui.systemsOverview.title")}</h2>
           <p className="muted">{t("ui.systemsOverview.description")}</p>
         </div>
-        <Link className="new-flow-link" href={newSystemPath}>
+        <ButtonLink href={newSystemPath}>
           {t("ui.systemsOverview.create")}
-        </Link>
+        </ButtonLink>
       </div>
       {cards.length === 0 ? <ConnectAgentCard /> : null}
       <SystemOverviewSummary cards={cards} />

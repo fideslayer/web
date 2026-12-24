@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { ChangeCoverageBoard } from "../../../../components/ChangeCoverageBoard";
 import { useWorkspaceContext } from "../../../../auth/workspace-context";
@@ -21,6 +20,7 @@ import {
   unavailableSystemRunsResources,
 } from "./resource-state/system-runs-resource-state";
 import { SystemRunsResourceState } from "./SystemRunsResourceState";
+import { ButtonLink } from "../../../../components/ButtonLink/ButtonLink";
 
 export function SystemRunsPage() {
   const {
@@ -73,9 +73,7 @@ export function SystemRunsPage() {
         <p className="eyebrow">{t("ui.system.runsEyebrow")}</p>
         <h2 id="system-runs-title">{t("ui.system.runsTitle")}</h2>
         <p className="muted">{t("ui.system.runsDescription")}</p>
-        <Link className="new-flow-link" href={historyPath}>
-          {t("ui.system.runHistory")}
-        </Link>
+        <ButtonLink href={historyPath}>{t("ui.system.runHistory")}</ButtonLink>
       </div>
       {resourceState !== "ready" ? (
         <SystemRunsResourceState

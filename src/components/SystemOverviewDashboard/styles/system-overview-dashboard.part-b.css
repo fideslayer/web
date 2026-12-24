@@ -2,30 +2,6 @@
   font-size: 1.75rem;
   letter-spacing: normal;
 }
-.systems-overview-hero .new-flow-link,
-.system-overview-card-actions .new-flow-link {
-  background: var(--fl-color-ink);
-  border-radius: 0;
-  color: var(--fl-color-paper);
-}
-.systems-overview-hero .new-flow-link:hover,
-.systems-overview-hero .new-flow-link.active,
-.system-overview-card-actions .new-flow-link:hover,
-.system-overview-card-actions .new-flow-link.active {
-  background: var(--fl-color-ink);
-  text-decoration: underline;
-}
-.system-overview-card-actions .settings-link {
-  background: var(--fl-color-paper);
-  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
-  border-radius: 0;
-  color: var(--fl-color-ink);
-}
-.system-overview-card-actions .settings-link:hover,
-.system-overview-card-actions .settings-link.active {
-  background: var(--fl-color-paper);
-  border-color: var(--fl-color-ink);
-}
 .system-card-link.system-overview-card {
   background: var(--fl-color-paper);
   border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
@@ -84,10 +60,11 @@
 
   .systems-overview-actions,
   .systems-overview-actions button,
-  .systems-overview-actions .settings-link,
-  .system-overview-card-actions,
-  .system-overview-card-actions .new-flow-link,
-  .system-overview-card-actions .settings-link {
+  .system-overview-card-actions {
     width: 100%;
+  }
+
+  .system-overview-card-actions a {
+    flex: 1;
   }
 }

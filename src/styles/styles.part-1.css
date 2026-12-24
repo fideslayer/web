@@ -21,36 +21,6 @@ h2:dir(rtl) {
   display: block;
   text-decoration: none;
 }
-.new-flow-link,
-.settings-link {
-  align-items: center;
-  border-radius: 0;
-  display: flex;
-  font-size: var(--fl-typography-font-size-body-sm);
-  font-weight: var(--fl-typography-font-weight-semibold);
-  justify-content: center;
-  margin: 0 0 var(--fl-layout-space-2-5);
-  padding: var(--fl-layout-space-2-5) var(--fl-layout-space-3);
-  text-decoration: none;
-}
-.new-flow-link {
-  background: var(--fl-color-ink);
-  color: var(--fl-color-paper);
-}
-.settings-link {
-  background: var(--fl-color-paper);
-  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
-  color: var(--fl-color-ink);
-}
-.new-flow-link:hover,
-.new-flow-link.active {
-  background: var(--fl-color-muted);
-}
-.settings-link:hover,
-.settings-link.active {
-  background: var(--fl-color-paper);
-  border-color: var(--fl-color-ink);
-}
 .tag {
   font-size: var(--fl-typography-font-size-body-xs);
   color: var(--fl-color-muted);
