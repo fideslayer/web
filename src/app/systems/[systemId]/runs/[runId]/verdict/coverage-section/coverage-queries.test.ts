@@ -33,7 +33,7 @@ describe("readReviewer", () => {
     expect(readReviewer(evidence, viewer)?.on_behalf_of_name).toBe("Dana K.");
     expect(
       readReviewer(evidence, { ...viewer, sub: "auth0|b" })?.on_behalf_of_name,
-    ).toBe("auth0|a");
+    ).toBeNull();
   });
 });
 

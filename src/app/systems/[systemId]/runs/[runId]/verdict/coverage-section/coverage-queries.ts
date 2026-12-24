@@ -78,15 +78,14 @@ export function readReviewer(
   const kind =
     evidence.reviewer_kind ??
     (evidence.reviewed_via === "agent" ? "agent" : "human");
-  // The registry often has no owner name, so fall back to the viewer's own name, then the id.
+  // The registry often has no owner name, so fall back to the viewer's own name.
   const ownerId =
     kind === "agent" ? (evidence.on_behalf_of ?? evidence.reviewed_by) : null;
   const viewerName = ownerId && ownerId === viewer?.sub ? viewer?.name : null;
   return {
     reviewer_kind: kind,
     reviewed_display_name: evidence.reviewed_display_name ?? null,
-    on_behalf_of_name:
-      evidence.on_behalf_of_name || viewerName || ownerId || null,
+    on_behalf_of_name: evidence.on_behalf_of_name || viewerName || null,
     self_approved: evidence.self_approved ?? false,
   };
 }
