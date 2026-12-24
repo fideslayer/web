@@ -86,7 +86,7 @@ test("rejects with a typed error that holds the status and code, not the provide
 
   await expect(result).rejects.not.toThrow("bad email");
   await expect(result).rejects.toMatchObject({
-    name: "EmailCodeError",
+    name: "SignInError",
     error: "bad_request",
     statusCode: 400,
   });

@@ -7,7 +7,7 @@ import {
 } from "../config/authConfig";
 import { isAuthCallbackPath } from "../callback/auth-callback-path";
 import {
-  EmailCodeError,
+  SignInError,
   providerFailure,
   providerFetch,
 } from "../email-code/email-code-error";
@@ -51,7 +51,7 @@ export async function sendMagicLink(
   fetchImpl: typeof fetch = fetch,
 ) {
   if (!auth0Config)
-    throw new EmailCodeError("error", { reason: "config_missing" });
+    throw new SignInError("error", { reason: "config_missing" });
   const authorizeUrls: URL[] = [];
   await loginWithRedirect({
     appState: { returnTo },
@@ -67,7 +67,7 @@ export async function sendMagicLink(
   });
   const authorizeUrl = authorizeUrls.at(0);
   if (!authorizeUrl) {
-    throw new EmailCodeError("error", { reason: "authorize_url_missing" });
+    throw new SignInError("error", { reason: "authorize_url_missing" });
   }
 
   const authParams: Record<string, string> = {};

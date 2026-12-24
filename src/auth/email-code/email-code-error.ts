@@ -12,7 +12,8 @@ type SignInFailureReason =
   | "recovery_no_sub";
 
 // Carries a UI state, and the provider code and HTTP status for the sign-in report. Never provider messages.
-export class EmailCodeError extends Error {
+// Every sign-in path throws it: the email code, the magic link and the callback recovery.
+export class SignInError extends Error {
   readonly state: EmailCodeErrorState;
   readonly error?: string;
   readonly statusCode?: number;
@@ -27,7 +28,7 @@ export class EmailCodeError extends Error {
     } = {},
   ) {
     super(state);
-    this.name = "EmailCodeError";
+    this.name = "SignInError";
     this.state = state;
     this.error = details.error;
     this.statusCode = details.statusCode;
@@ -44,7 +45,7 @@ export async function providerFetch(
   try {
     return await fetchImpl(url, init);
   } catch {
-    throw new EmailCodeError("error", {
+    throw new SignInError("error", {
       error: "network_error",
       reason: "network",
     });
@@ -80,7 +81,7 @@ function mapErrorState(
 
 export async function providerFailure(response: Response) {
   const body = await readProviderError(response);
-  return new EmailCodeError(mapErrorState(response.status, body), {
+  return new SignInError(mapErrorState(response.status, body), {
     error: body.error,
     statusCode: response.status,
   });
@@ -89,10 +90,13 @@ export async function providerFailure(response: Response) {
 // A plain wrong or expired code is the user's mistake, not a failed sign-in. Apply this to a code
 // check only: on send, the same provider codes mean that sign-in is broken.
 export function isUserCodeMistake(error: unknown): boolean {
-  if (!(error instanceof EmailCodeError)) return false;
+  if (!(error instanceof SignInError)) return false;
   return (
     error.state === "expired" ||
     (error.state === "wrong" &&
       (error.statusCode === 401 || error.statusCode === 403))
   );
 }
+
+// The email code screens read its `state`.
+export { SignInError as EmailCodeError };

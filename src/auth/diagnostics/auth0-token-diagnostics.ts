@@ -1,6 +1,6 @@
 import { isSpanContextValid, SpanStatusCode, trace } from "@opentelemetry/api";
 import { auth0Config } from "../config/authConfig";
-import { EmailCodeError } from "../email-code/email-code-error";
+import { SignInError } from "../email-code/email-code-error";
 import type { paths } from "../../generated/registry-client-auth";
 import { attributeClientAuthEvent } from "./auth0-diagnostic-attribution";
 import { sendRegistryDiagnostic } from "../../registry/registry-diagnostic-outbox";
@@ -69,7 +69,7 @@ export async function reportSignInFailure(error: unknown): Promise<void> {
   // Fixed words only, as for tokens: never the SDK state or a raw provider code.
   console.error("Sign-in failed", {
     ...event,
-    reason: error instanceof EmailCodeError ? error.reason : undefined,
+    reason: error instanceof SignInError ? error.reason : undefined,
     traceId: recordSignInFailureSpan(event.failure, event.correlationId),
   });
   if (!auth0Config) return;
