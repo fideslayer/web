@@ -13,14 +13,7 @@
    2,
    1
   ],
-  "srOnly": [
-   "running: |1x1",
-   "complete: |1x1",
-   "complete: |1x1",
-   "complete: |1x1",
-   "complete: |1x1",
-   "running: |1x1"
-  ]
+  "srOnly": []
  },
  {
   "id": "dark",
@@ -36,14 +29,7 @@
    2,
    1
   ],
-  "srOnly": [
-   "running: |1x1",
-   "complete: |1x1",
-   "complete: |1x1",
-   "complete: |1x1",
-   "complete: |1x1",
-   "running: |1x1"
-  ]
+  "srOnly": []
  },
  {
   "id": "hebrew",
@@ -59,14 +45,7 @@
    2,
    2
   ],
-  "srOnly": [
-   "בהרצה: |1x1",
-   "הושלם: |1x1",
-   "הושלם: |1x1",
-   "הושלם: |1x1",
-   "הושלם: |1x1",
-   "בהרצה: |1x1"
-  ]
+  "srOnly": []
  },
  {
   "id": "light",
@@ -82,14 +61,7 @@
    1,
    1
   ],
-  "srOnly": [
-   "running: |1x1",
-   "complete: |1x1",
-   "complete: |1x1",
-   "complete: |1x1",
-   "complete: |1x1",
-   "running: |1x1"
-  ]
+  "srOnly": []
  },
  {
   "id": "dark",
@@ -105,14 +77,7 @@
    1,
    1
   ],
-  "srOnly": [
-   "running: |1x1",
-   "complete: |1x1",
-   "complete: |1x1",
-   "complete: |1x1",
-   "complete: |1x1",
-   "running: |1x1"
-  ]
+  "srOnly": []
  },
  {
   "id": "hebrew",
@@ -128,14 +93,7 @@
    1,
    1
   ],
-  "srOnly": [
-   "בהרצה: |1x1",
-   "הושלם: |1x1",
-   "הושלם: |1x1",
-   "הושלם: |1x1",
-   "הושלם: |1x1",
-   "בהרצה: |1x1"
-  ]
+  "srOnly": []
  },
  {
   "id": "light",
@@ -151,14 +109,7 @@
    1,
    1
   ],
-  "srOnly": [
-   "running: |1x1",
-   "complete: |1x1",
-   "complete: |1x1",
-   "complete: |1x1",
-   "complete: |1x1",
-   "running: |1x1"
-  ]
+  "srOnly": []
  },
  {
   "id": "dark",
@@ -174,14 +125,7 @@
    1,
    1
   ],
-  "srOnly": [
-   "running: |1x1",
-   "complete: |1x1",
-   "complete: |1x1",
-   "complete: |1x1",
-   "complete: |1x1",
-   "running: |1x1"
-  ]
+  "srOnly": []
  },
  {
   "id": "hebrew",
@@ -197,13 +141,6 @@
    1,
    1
   ],
-  "srOnly": [
-   "בהרצה: |1x1",
-   "הושלם: |1x1",
-   "הושלם: |1x1",
-   "הושלם: |1x1",
-   "הושלם: |1x1",
-   "בהרצה: |1x1"
-  ]
+  "srOnly": []
  }
 ]
