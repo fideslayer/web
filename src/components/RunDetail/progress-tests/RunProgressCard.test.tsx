@@ -70,6 +70,12 @@ describe("RunProgressCard", () => {
     expect(text(badge)).toBe("complete: Report ready");
     expect(text(html)).toContain("not completed: Collecting evidence");
     expect(text(html)).not.toContain("running:");
+    const incomplete =
+      html.match(/<li class="incomplete".*?<\/li>/s)?.[0] ?? "";
+    expect(incomplete).toContain("<svg");
+    expect(incomplete).toContain(
+      "<strong>not completed: Collecting evidence</strong>",
+    );
   });
 
   it("keeps the report step running for a run with a partial report", () => {

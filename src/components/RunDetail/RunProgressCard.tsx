@@ -1,6 +1,11 @@
 import type { Evidence, Run, RunProgressItem } from "../../api";
 import { VisuallyHidden } from "@mantine/core";
-import { AlertCircle, CheckCircle2, LoaderCircle } from "lucide-react";
+import {
+  AlertCircle,
+  CheckCircle2,
+  CircleMinus,
+  LoaderCircle,
+} from "lucide-react";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 import { useTranslation } from "../../i18n";
 import { endedEarly } from "../../run-types/runStatus";
@@ -21,12 +26,13 @@ export function RunProgressCard({ evidence }: { evidence: Evidence }) {
     (ended ? undefined : steps.find((step) => step.state === "active")) ??
     steps.at(-1);
   // The label of an early end ("Failed") is the outcome, so it needs no state word.
-  const stateText = (step: { phase: string; state: StepState }) =>
-    step.phase === "report_ready" && endedEarly(status) ? null : (
-      <VisuallyHidden component="span">
-        {`${phaseStateText(step.state, t)}: `}
-      </VisuallyHidden>
-    );
+  const stateText = (step: { phase: string; state: StepState }) => {
+    if (step.phase === "report_ready" && endedEarly(status)) return null;
+    const text = `${phaseStateText(step.state, t)}: `;
+    // No icon says "not completed" clearly, so this word is visible.
+    if (step.state === "incomplete") return text;
+    return <VisuallyHidden component="span">{text}</VisuallyHidden>;
+  };
 
   return (
     <section
@@ -94,5 +100,7 @@ function phaseGlyph(state: StepState) {
   if (state === "complete") return <CheckCircle2 size={16} strokeWidth={2.2} />;
   if (state === "blocked") return <AlertCircle size={16} strokeWidth={2.2} />;
   if (state === "active") return <LoaderCircle size={16} strokeWidth={2.2} />;
+  if (state === "incomplete")
+    return <CircleMinus size={16} strokeWidth={2.2} />;
   return "";
 }
