@@ -8,21 +8,24 @@ import { useCoverageText } from "../../../../../../../components/CoverageVerdict
  * @param operation which read failed
  * @param status the HTTP status, when the registry answered
  * @param onRetry reads the verdict again
+ * @param unknownStatus the read worked but the status is new to this page, so it asks for a reload
  */
 export function CoverageErrorState({
   operation,
   status,
   onRetry,
+  unknownStatus = false,
 }: {
   operation: string;
   status: number | null;
-  onRetry: () => void;
+  onRetry?: () => void;
+  unknownStatus?: boolean;
 }) {
   const t = useCoverageText();
   // One code per mounted error, so the message and the log line match.
   const [traceCode] = useState(newTraceCode);
   useEffect(() => {
-    console.error("[coverage] verdict read failed", {
+    console.error("[coverage] verdict not shown", {
       traceCode,
       operation,
       status,
@@ -34,14 +37,28 @@ export function CoverageErrorState({
       <section className="vcov-verdict" role="alert">
         <div className="vcov-main">
           <h1 className="vcov-word vcov-word-error">
-            {t("ui.coverage.errorTitle")}
+            {t(
+              unknownStatus
+                ? "ui.coverage.unknownTitle"
+                : "ui.coverage.errorTitle",
+            )}
           </h1>
-          <p className="vcov-reason">{t("ui.coverage.errorBody")}</p>
+          <p className="vcov-reason">
+            {t(
+              unknownStatus
+                ? "ui.coverage.unknownBody"
+                : "ui.coverage.errorBody",
+            )}
+          </p>
           <p className="vcov-kicker">
             {t("ui.coverage.traceCode", { code: traceCode })}
           </p>
-          <button className="vcov-button" onClick={onRetry} type="button">
-            {t("ui.coverage.retry")}
+          <button
+            className="vcov-button"
+            onClick={unknownStatus ? () => window.location.reload() : onRetry}
+            type="button"
+          >
+            {t(unknownStatus ? "ui.coverage.reload" : "ui.coverage.retry")}
           </button>
         </div>
       </section>
@@ -56,7 +73,9 @@ export function CoverageLoadingState() {
       <AppHeader />
       <section className="vcov-verdict" aria-busy="true">
         <div className="vcov-main">
-          <p className="vcov-reason">{t("ui.coverage.loading")}</p>
+          <p className="vcov-reason" role="status">
+            {t("ui.coverage.loading")}
+          </p>
         </div>
       </section>
     </>

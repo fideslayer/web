@@ -1,8 +1,12 @@
 // cspell:disable
 import { useTranslation } from "../../i18n";
 import { COVERAGE_LOCALES } from "./coverage.translation.locales";
+import {
+  COVERAGE_STATE_EN,
+  COVERAGE_STATE_LOCALES,
+} from "./word-state/coverage-state.translation";
 
-const COVERAGE_EN = {
+const BASE_EN = {
   "ui.coverage.tableLabel": "Changed areas and what checked them",
   "ui.coverage.changes": "What this PR changes",
   "ui.coverage.checkedBy": "What checked it",
@@ -50,9 +54,16 @@ const COVERAGE_EN = {
   "ui.coverage.retry": "Try again",
 };
 
+const COVERAGE_EN = { ...BASE_EN, ...COVERAGE_STATE_EN };
+
 const COVERAGE_TRANSLATIONS: Record<string, Record<string, string>> = {
   en: COVERAGE_EN,
-  ...COVERAGE_LOCALES,
+  ...Object.fromEntries(
+    Object.entries(COVERAGE_LOCALES).map(([locale, texts]) => [
+      locale,
+      { ...texts, ...COVERAGE_STATE_LOCALES[locale] },
+    ]),
+  ),
 };
 
 export type CoverageTextKey = keyof typeof COVERAGE_EN;

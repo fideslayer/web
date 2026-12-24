@@ -1,7 +1,6 @@
 import { useParams, useSearchParams } from "next/navigation";
 import { AppHeader } from "../../../../../../AppHeader/AppHeader";
 import { ApiError } from "../../../../../../../api-client/apiClient";
-import { useRunEvidenceQuery } from "../../../../../../queries/runDetails";
 import { CoverageVerdict } from "../../../../../../../components/CoverageVerdict/CoverageVerdict";
 import { ProposalList } from "./proposal-list/ProposalList";
 import { ReportMissLink } from "../../../../../../../components/ReportMissLink/ReportMissLink";
@@ -18,9 +17,9 @@ import {
 } from "./coverage-queries";
 import {
   gateStatusKind,
-  unfinishedWordOf,
-  type UnfinishedWord,
+  refusedStatusOf,
 } from "./gate-status/coverage-gate-state";
+import { usePendingGateWord } from "./gate-status/pending-gate-word";
 
 /**
  * The verdict route. It opens on the coverage table when the registry returns a coverage
@@ -33,11 +32,14 @@ export function CoverageSection() {
   const t = useRunVerdictText();
   const sha = useSearchParams()?.get("sha") ?? "";
   const gate = useCoverageQuery(systemId, sha);
-  const evidenceQuery = useRunEvidenceQuery(runId);
-  const evidence = evidenceQuery.data;
+  const kind = gateStatusKind(gate.data?.status);
+  const { evidence, pendingWord } = usePendingGateWord(
+    runId,
+    gate.data?.run_id,
+    kind === "pending",
+  );
   const start = useStartMissingRuns(systemId, sha);
   const retryGate = () => void gate.refetch();
-  const retryEvidence = () => void evidenceQuery.refetch();
   // A 404 no_run means the registry has no Run for this commit: the older page handles it.
   if (gate.isError && !isNoRunError(gate.error)) {
     return (
@@ -51,42 +53,35 @@ export function CoverageSection() {
   }
   const items = gate.data?.coverage;
   if (!items || items.length === 0) return <RunVerdictPage />;
-  // A pending gate is not a verdict. PENDING means the run ended and waits for review.
-  const kind = gateStatusKind(gate.data?.status);
   if (kind === "unknown") {
     return (
       <CoverageErrorState
-        onRetry={retryGate}
         operation="unknown gate status"
         status={null}
+        unknownStatus
       />
     );
   }
-  let unfinished: UnfinishedWord | undefined;
-  if (kind === "pending") {
-    if (!evidence) {
-      return evidenceQuery.isError ? (
-        <CoverageErrorState
-          key={evidenceQuery.errorUpdatedAt}
-          onRetry={retryEvidence}
-          operation="run evidence read"
-          status={statusOf(evidenceQuery.error)}
-        />
-      ) : (
-        <CoverageLoadingState />
-      );
-    }
-    const word = unfinishedWordOf(evidence.run.status);
-    if (word === null) {
+  // A pending gate is not a verdict. PENDING means no run of this commit is working.
+  if (kind === "pending" && pendingWord.kind !== "word") {
+    if (pendingWord.kind === "loading") return <CoverageLoadingState />;
+    if (pendingWord.kind === "unknown") {
       return (
         <CoverageErrorState
-          onRetry={retryEvidence}
           operation="unknown run status"
           status={null}
+          unknownStatus
         />
       );
     }
-    unfinished = word;
+    return (
+      <CoverageErrorState
+        key={pendingWord.errorUpdatedAt}
+        onRetry={pendingWord.retry}
+        operation="run evidence read"
+        status={statusOf(pendingWord.error)}
+      />
+    );
   }
   return (
     <>
@@ -99,8 +94,13 @@ export function CoverageSection() {
         items={items}
         onStartMissing={start.isPending ? undefined : () => start.mutate()}
         reviewer={readReviewer(evidence)}
+        refused={refusedStatusOf(gate.data?.status)}
         subtitle={t("ui.runVerdict.headSha", { sha: sha.slice(0, 7) })}
-        unfinished={unfinished}
+        unfinished={
+          kind === "pending" && pendingWord.kind === "word"
+            ? pendingWord.word
+            : undefined
+        }
       />
       <ProposalList plan={evidence?.run.plan} runId={runId} />
       <ReportMissLink

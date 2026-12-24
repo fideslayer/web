@@ -12,13 +12,33 @@ function isActiveEvidence(evidence: Evidence | undefined) {
   return status === "running" || status === "initializing";
 }
 
-export function useRunEvidenceQuery(runId: string) {
+/**
+ * How often to re-read a run: fast while it works, slow while a page waits for it to start.
+ * @param evidence
+ * @param waiting
+ */
+export function evidenceInterval(
+  evidence: Evidence | undefined,
+  waiting?: boolean,
+) {
+  if (isActiveEvidence(evidence)) return 2_000;
+  return waiting && evidence?.run.status === "ready" ? 10_000 : false;
+}
+
+/**
+ * @param runId
+ * @param options `waiting` also re-reads a ready run, so the page sees it start
+ */
+export function useRunEvidenceQuery(
+  runId: string,
+  options: { waiting?: boolean } = {},
+) {
   return useQuery({
     queryKey: queryKeys.evidence(runId),
     queryFn: () => api.getEvidence(runId),
     enabled: Boolean(runId),
     refetchInterval: (query) =>
-      isActiveEvidence(query.state.data) ? 2_000 : false,
+      evidenceInterval(query.state.data, options.waiting),
   });
 }
 

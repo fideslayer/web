@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { evidenceCounts, readReviewer } from "./coverage-queries";
+import { evidenceInterval } from "../../../../../../queries/runDetails";
+import type { Evidence } from "../../../../../../../apiTypes";
 import {
   gateStatusKind,
   unfinishedWordOf,
@@ -63,5 +65,15 @@ describe("unfinishedWordOf", () => {
   it("returns null for a run status it does not know", () => {
     expect(unfinishedWordOf("mystery")).toBeNull();
     expect(unfinishedWordOf(undefined)).toBeNull();
+  });
+});
+
+describe("evidenceInterval", () => {
+  const evidence = (status: string) => ({ run: { status } }) as Evidence;
+  it("re-reads a ready run only while a page waits for it", () => {
+    expect(evidenceInterval(evidence("ready"), true)).toBe(10_000);
+    expect(evidenceInterval(evidence("ready"))).toBe(false);
+    expect(evidenceInterval(evidence("running"))).toBe(2_000);
+    expect(evidenceInterval(evidence("done"), true)).toBe(false);
   });
 });

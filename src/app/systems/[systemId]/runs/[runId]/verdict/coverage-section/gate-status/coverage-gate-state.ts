@@ -27,6 +27,18 @@ function isGateStatus(status: string): status is CoverageGateStatus {
   return Object.hasOwn(GATE_STATUS_KIND, status);
 }
 
+/**
+ * The settled gate statuses that refuse the commit, so the page must not say GO.
+ * @param status the gate status from the registry, if it has loaded
+ */
+export function refusedStatusOf(status: CoverageGateStatus | undefined) {
+  return status === "failed" ||
+    status === "rejected" ||
+    status === "not_covered"
+    ? status
+    : undefined;
+}
+
 /** The word a pending gate shows while the run is unfinished. */
 export type UnfinishedWord = "running" | "pending";
 
