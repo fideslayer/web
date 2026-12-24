@@ -519,10 +519,11 @@ try {
   for (const viewport of headerViewports) {
     await page.setViewportSize(viewport);
     await page.goto(`${baseUrl}${shellRoute}`, { waitUntil: "load" });
+    // The first paint shows a skeleton navbar, and the app shell replaces it after hydration.
+    // Wait for the hydrated AppHeader inside the navbar, so the check reads the real header.
     await page
-      .locator(".top-navbar")
-      .waitFor({ state: "visible", timeout: 10_000 });
-    await page.waitForTimeout(700);
+      .locator(".top-navbar > .app-header")
+      .waitFor({ state: "visible", timeout: 60_000 });
     const headerMetrics = await collectHeaderMetrics(page);
     const navbarBounds = await page.locator(".top-navbar").boundingBox();
     if (navbarBounds) {
