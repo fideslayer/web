@@ -9,8 +9,16 @@ export function redactBrowserSpans(spans: ExportSpans): ExportSpans {
     const agentEvent = browserEvents.some(
       (event) => span.name === `agent.browser.${event}`,
     );
+    const signInFailure = span.name === "sign_in_failed";
     const attributes: Record<string, string | number> = {};
-    if (agentEvent) {
+    if (signInFailure) {
+      const failure = span.attributes["auth.failure"];
+      // A fixed word from the registry contract, never provider text.
+      if (typeof failure === "string" && /^[a-z_]{1,32}$/.test(failure))
+        attributes["auth.failure"] = failure;
+      const correlationId = opaqueId(span.attributes["correlation.id"]);
+      if (correlationId) attributes["correlation.id"] = correlationId;
+    } else if (agentEvent) {
       for (const key of ["runId", "threadId", "previousThreadId"]) {
         const value = opaqueId(span.attributes[key]);
         if (value) attributes[key] = value;
@@ -51,7 +59,7 @@ export function redactBrowserSpans(spans: ExportSpans): ExportSpans {
       droppedAttributesCount: span.droppedAttributesCount,
       droppedEventsCount: span.droppedEventsCount,
       droppedLinksCount: span.droppedLinksCount,
-      name: agentEvent ? span.name : "browser.request",
+      name: agentEvent || signInFailure ? span.name : "browser.request",
       attributes,
       events: [],
       links: [],
