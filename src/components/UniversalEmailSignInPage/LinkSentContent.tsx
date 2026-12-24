@@ -72,6 +72,7 @@ export function LinkSentScreen({
           {copy.openInbox}
           <ArrowIcon />
         </a>
+        {detected ? null : <p className="ue-hint">{copy.openInboxHint}</p>}
         <button
           className="ue-text-link"
           type="button"

@@ -69,3 +69,9 @@
   height: var(--fl-layout-space-3);
   width: var(--fl-layout-space-3);
 }
+/* Forced colours drop backgrounds, which would hide the current step's dot. */
+@media (forced-colors: active) {
+  .ue-track-current .ue-track-dot::after {
+    background: CanvasText;
+  }
+}

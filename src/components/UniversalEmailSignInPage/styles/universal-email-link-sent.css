@@ -17,6 +17,10 @@
   justify-content: center;
   text-decoration: none;
 }
+/* A large enough touch target for the text link. */
+.ue-link-sent .ue-text-link {
+  padding-block: var(--fl-layout-space-4);
+}
 @media (max-width: 47.9375rem) {
   .ue-link-sent .ue-button-go {
     align-self: stretch;
