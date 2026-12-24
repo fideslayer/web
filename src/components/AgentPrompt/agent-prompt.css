@@ -26,10 +26,6 @@
   color: var(--fl-color-go);
 }
 .agent-prompt-failed {
-  /* shortcut: needs color.nogo token from design-system PR, swap after pin bump */
-  color: var(--fl-color-nogo);
-}
-:root[data-theme="dark"] .agent-prompt-failed {
   color: var(--fl-color-nogo);
 }
 .agent-prompt-button:focus-visible {

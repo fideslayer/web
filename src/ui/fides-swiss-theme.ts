@@ -1,5 +1,6 @@
 import {
   Checkbox,
+  Pagination,
   Switch,
   defaultVariantColorsResolver,
   type CSSVariablesResolver,
@@ -34,7 +35,10 @@ export const fidesVariantColors: VariantColorsResolver = (input) => {
   const color = isPrimary ? tokens.ink : roles[name];
   if (!color) return base;
   if (input.variant === "filled") {
-    const hover = isPrimary ? tokens.accentHover : color;
+    // A role colour has no hover token: mix it toward ink.
+    const hover = isPrimary
+      ? tokens.accentHover
+      : `color-mix(in srgb, ${color} 85%, ${tokens.ink})`;
     return { ...base, background: color, hover, color: tokens.paper };
   }
   if (["light", "outline", "subtle", "transparent"].includes(input.variant)) {
@@ -42,7 +46,7 @@ export const fidesVariantColors: VariantColorsResolver = (input) => {
     return {
       ...base,
       background: "transparent",
-      hover: "transparent",
+      hover: `color-mix(in srgb, ${color} 8%, transparent)`,
       color,
       border: `var(--fl-stroke-width-default) solid ${framed ? color : "transparent"}`,
     };
@@ -72,6 +76,10 @@ export const fidesCssVariables: CSSVariablesResolver = () => ({
 /** The tick and the thumb are white by default, which vanishes on ink in the dark scheme. */
 export const fidesControlDefaults = {
   Checkbox: Checkbox.extend({ defaultProps: { iconColor: tokens.paper } }),
+  // The active page number is white by default, which vanishes on ink in the dark scheme.
+  Pagination: Pagination.extend({
+    vars: () => ({ root: { "--pagination-active-color": tokens.paper } }),
+  }),
   Switch: Switch.extend({
     defaultProps: { radius: 0 },
     styles: (_theme, props) => ({

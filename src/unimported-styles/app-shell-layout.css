@@ -58,10 +58,6 @@
   overflow-x: auto;
   scrollbar-width: thin;
 }
-.primary-nav .settings-link {
-  flex: 0 0 auto;
-  white-space: nowrap;
-}
 .navbar-context {
   color: var(--fl-color-muted);
   display: flex;

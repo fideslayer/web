@@ -51,7 +51,9 @@ export function FlowCatalogRunActions({
   return (
     <Stack align="flex-end" gap="xs">
       <Group gap="xs">
-        <ButtonLink href={flowPath}>{t("ui.flow.open")}</ButtonLink>
+        <ButtonLink size="compact-sm" href={flowPath}>
+          {t("ui.flow.open")}
+        </ButtonLink>
         <Button
           component={Link}
           size="compact-sm"

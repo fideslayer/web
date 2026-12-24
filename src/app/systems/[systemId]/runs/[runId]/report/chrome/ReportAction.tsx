@@ -5,7 +5,7 @@ import "./run-report-actions.css";
 export type ReportActionProps = {
   children: ReactNode;
   /** Colours the action with the verdict; ink when omitted. */
-  tone?: string;
+  tone?: "go" | "no-go" | "neutral" | "running";
 } & (
   | { href: string; external?: boolean; onClick?: never }
   | { href?: never; external?: never; onClick: () => void }

@@ -26,6 +26,13 @@
   display: flex;
   justify-content: space-between;
 }
+/* The link button keeps its width, so on a phone it goes under the text. */
+@media (max-width: 48rem) {
+  .settings-link-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
 .settings-toggle-card {
   align-items: center;
   border: var(--fl-stroke-width-default) solid var(--fl-color-rule);

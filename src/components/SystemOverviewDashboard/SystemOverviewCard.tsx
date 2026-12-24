@@ -77,7 +77,7 @@ export function SystemOverviewCard({
         </ButtonLink>
         <Menu position="bottom-end" shadow="md">
           <Menu.Target>
-            <ActionIcon aria-label={manageLabel} size="lg" variant="outline">
+            <ActionIcon aria-label={manageLabel} size="xl" variant="outline">
               <MoreHorizontal aria-hidden size={16} />
             </ActionIcon>
           </Menu.Target>

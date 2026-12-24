@@ -21,6 +21,15 @@ describe("Swiss variant colours", () => {
     });
   });
 
+  it("gives every variant a visible hover", () => {
+    for (const variant of ["light", "outline", "subtle", "transparent"]) {
+      expect(resolve(variant).hover).toContain("var(--fl-color-ink) 8%");
+    }
+    expect(resolve("filled", "red").hover).not.toBe(
+      resolve("filled", "red").background,
+    );
+  });
+
   it("maps a numbered shade to the same role", () => {
     expect(resolve("filled", "red.9").background).toBe("var(--fl-color-nogo)");
   });
