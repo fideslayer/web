@@ -1,10 +1,10 @@
 import { Button, Group, Loader, Stack, Text } from "@mantine/core";
-import Link from "next/link";
 import { useTranslation } from "../../../../i18n";
 import { runStatusLabel } from "../../../../run-types/runStatus";
 import { useFlowsQuery, useRunsQuery } from "../../../queries/flowsAndRuns";
 import { latestSystemRun } from "../latest/systemLatestRun";
 import { systemRunStatusSummary } from "../run-readiness/systemRunStatusSummary";
+import { ButtonLink } from "../../../../components/ButtonLink/ButtonLink";
 
 type SystemRunReadinessCardProps = {
   runHistoryPath: string;
@@ -80,12 +80,9 @@ export function SystemRunReadinessCard({
                     count: String(statusSummary.attentionCount),
                   })}
                 </Text>
-                <Link
-                  className="use-in-run-link"
-                  href={`${runHistoryPath}?attention=1`}
-                >
+                <ButtonLink href={`${runHistoryPath}?attention=1`}>
                   {t("ui.system.runsReviewAttention")}
-                </Link>
+                </ButtonLink>
               </Stack>
             ) : null}
             {statusSummary.activeCount > 0 ? (
@@ -96,18 +93,16 @@ export function SystemRunReadinessCard({
               </Text>
             ) : null}
             {latestRun ? (
-              <Link className="use-in-run-link" href={runPath(latestRun.id)}>
+              <ButtonLink href={runPath(latestRun.id)}>
                 {t("ui.system.latestRun", {
                   status: runStatusLabel[latestRun.status],
                 })}
-              </Link>
+              </ButtonLink>
             ) : null}
           </Stack>
         ) : null}
       </div>
-      <Link className="use-in-run-link" href={runsPath}>
-        {t("ui.system.runsReview")}
-      </Link>
+      <ButtonLink href={runsPath}>{t("ui.system.runsReview")}</ButtonLink>
     </div>
   );
 }

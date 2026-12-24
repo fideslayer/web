@@ -1,10 +1,10 @@
 import { List } from "@mantine/core";
 import { Check, Circle } from "lucide-react";
-import Link from "next/link";
 import { useTranslation } from "../../../i18n";
 import type { SystemNextStep } from "./next-step/systemNextStep";
 import { systemNextStepDetails } from "./next-step/systemNextStepDetails";
 import { systemSetupChecklist } from "./setup-checklist-and-progress/systemSetupChecklist";
+import { ButtonLink } from "../../../components/ButtonLink/ButtonLink";
 
 type SystemSetupChecklistViewProperties = {
   environmentsPath: string;
@@ -54,16 +54,15 @@ export function SystemSetupChecklistView({
             }
             key={item.step}
           >
-            <Link
+            <ButtonLink
               aria-current={item.isCurrent ? "step" : undefined}
-              className="use-in-run-link"
               href={details.path}
             >
               {t(details.labelKey)}
               {item.isComplete
                 ? ` — ${t("ui.system.setupChecklistComplete")}`
                 : null}
-            </Link>
+            </ButtonLink>
           </List.Item>
         );
       })}

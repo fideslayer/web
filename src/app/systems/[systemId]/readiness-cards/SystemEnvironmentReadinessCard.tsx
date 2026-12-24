@@ -1,7 +1,7 @@
 import { Button, Group, Loader, Stack, Text } from "@mantine/core";
-import Link from "next/link";
 import { useTranslation } from "../../../../i18n";
 import { useEnvironmentPromptsQuery } from "../../../queries/systems";
+import { ButtonLink } from "../../../../components/ButtonLink/ButtonLink";
 
 type SystemEnvironmentReadinessCardProperties = {
   environmentsPath: string;
@@ -57,9 +57,9 @@ export function SystemEnvironmentReadinessCard({
           </Text>
         ) : null}
       </div>
-      <Link className="use-in-run-link" href={environmentsPath}>
+      <ButtonLink href={environmentsPath}>
         {t("ui.system.environmentsReview")}
-      </Link>
+      </ButtonLink>
     </div>
   );
 }

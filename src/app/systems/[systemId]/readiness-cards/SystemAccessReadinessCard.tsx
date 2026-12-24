@@ -1,7 +1,7 @@
 import { Button, Group, Loader, Stack, Text } from "@mantine/core";
-import Link from "next/link";
 import { useTranslation } from "../../../../i18n";
 import { useSystemMembersQuery } from "../../../queries/access/systemMembers";
+import { ButtonLink } from "../../../../components/ButtonLink/ButtonLink";
 
 type SystemAccessReadinessCardProperties = {
   settingsPath: string;
@@ -47,9 +47,7 @@ export function SystemAccessReadinessCard({
           </Text>
         ) : null}
       </div>
-      <Link className="use-in-run-link" href={settingsPath}>
-        {t("ui.system.accessReview")}
-      </Link>
+      <ButtonLink href={settingsPath}>{t("ui.system.accessReview")}</ButtonLink>
     </div>
   );
 }

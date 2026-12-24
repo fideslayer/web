@@ -1,9 +1,5 @@
-import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Alert, Button, Group, Loader, Stack, Text } from "@mantine/core";
-// .use-in-run-link is defined here; the checklist below is the only
-// consumer on this page tree that isn't already under settings-page-styles/settings-page.css.
-import "../../../components/SettingsPage/settings-page-styles/settings-page.part-3.css";
 import { useMissText } from "../../../components/MissReportForm/miss-form.translation";
 import { useTranslation } from "../../../i18n";
 import { useSystemQuery } from "../../queries/workspaceData";
@@ -15,6 +11,7 @@ import { SystemRunHistoryCard } from "./SystemRunHistoryCard";
 import { SystemReportReadinessCard } from "./readiness-cards/SystemReportReadinessCard";
 import { SystemRunReadinessCard } from "./readiness-cards/SystemRunReadinessCard";
 import { systemDashboardPaths } from "./system-dashboard-paths";
+import { ButtonLink } from "../../../components/ButtonLink/ButtonLink";
 
 export function SystemPage() {
   const {
@@ -79,22 +76,21 @@ export function SystemPage() {
               <h3>{t("ui.system.configuration")}</h3>
               <p className="muted">{t("ui.system.configurationDescription")}</p>
             </div>
-            <Link
-              className="use-in-run-link"
+            <ButtonLink
               // screenshot-policy: nonvisual-navigation-rewire
               href={settingsPath}
             >
               {t("ui.system.edit")}
-            </Link>
+            </ButtonLink>
           </div>
           <div className="settings-card settings-link-card">
             <div>
               <h3>{missText("ui.miss.formTitle")}</h3>
               <p className="muted">{missText("ui.miss.formIntro")}</p>
             </div>
-            <Link className="use-in-run-link" href={missNewPath}>
+            <ButtonLink href={missNewPath}>
               {missText("ui.miss.submit")}
-            </Link>
+            </ButtonLink>
           </div>
           <SystemNextStepCard
             environmentsPath={environmentsPath}
