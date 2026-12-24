@@ -8,6 +8,7 @@ import { useAppSelector } from "../hooks";
 import { useTranslation } from "../../i18n";
 import { APP_PATHS } from "../paths";
 import "./onboarding.css";
+import { ButtonLink } from "../../components/ButtonLink/ButtonLink";
 
 export function OnboardingPage() {
   const { selectedWorkspaceId, workspaces } = useWorkspaceContext();
@@ -51,12 +52,9 @@ export function OnboardingPage() {
               </p>
               <h2>{t("onboarding.guided.title")}</h2>
               <p>{t("onboarding.guided.description")}</p>
-              <Link
-                className="onboarding-choice-action onboarding-choice-action-primary"
-                href={`${APP_PATHS.assistant}?onboarding=1`}
-              >
+              <ButtonLink href={`${APP_PATHS.assistant}?onboarding=1`}>
                 {t("onboarding.guided.action")}
-              </Link>
+              </ButtonLink>
             </div>
           </article>
         ) : null}
@@ -71,9 +69,9 @@ export function OnboardingPage() {
             </p>
             <h2>{t("onboarding.manual.title")}</h2>
             <p>{t("onboarding.manual.description")}</p>
-            <Link className="onboarding-choice-action" href={newSystemPath}>
+            <ButtonLink variant="outline" href={newSystemPath}>
               {t("onboarding.manual.action")}
-            </Link>
+            </ButtonLink>
           </div>
         </article>
       </div>

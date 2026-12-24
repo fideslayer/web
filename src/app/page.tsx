@@ -1,5 +1,4 @@
 import { userFacingAgentEnabled } from "../agent/agentRuntime";
-import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { ChangeCoverageBoard } from "../components/ChangeCoverageBoard";
 import { HomeCallout } from "../components/HomeCallout/HomeCallout";
@@ -25,6 +24,7 @@ import {
 } from "../features/system-navigation/system-navigation-slice";
 import { useTranslation } from "../i18n";
 import "./onboarding/onboarding.css";
+import { ButtonLink } from "../components/ButtonLink/ButtonLink";
 
 export function HomePage() {
   const { t } = useTranslation();
@@ -99,12 +99,9 @@ export function HomePage() {
                 : "onboarding.descriptionManual",
             )}
             action={
-              <Link
-                className="onboarding-choice-action onboarding-choice-action-primary"
-                href={APP_PATHS.onboarding}
-              >
+              <ButtonLink href={APP_PATHS.onboarding}>
                 {t("app.layout.getStarted")}
-              </Link>
+              </ButtonLink>
             }
           />
         ) : null}

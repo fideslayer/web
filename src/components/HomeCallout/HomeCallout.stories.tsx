@@ -2,6 +2,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ReactNode } from "react";
 import "../../app/onboarding/onboarding.css";
 import { HomeCallout } from "./HomeCallout";
+import { ButtonLink } from "../ButtonLink/ButtonLink";
+import { MemoryRouter } from "react-router-dom";
 
 const meta = {
   title: "Components/HomeCallout",
@@ -9,18 +11,18 @@ const meta = {
   parameters: { colorScheme: "light" },
   // A light card on paper has little ink, so it falls under the blank-capture floor; StatusLine opts out the same way.
   tags: ["screenshot-allow-blank"],
+  decorators: [
+    (Story) => (
+      <MemoryRouter>
+        <Story />
+      </MemoryRouter>
+    ),
+  ],
   args: {
     eyebrow: "First steps",
     title: "How do you want to set up FidesLayer?",
     description: "Configure your first System yourself.",
-    action: (
-      <a
-        className="onboarding-choice-action onboarding-choice-action-primary"
-        href="#"
-      >
-        Get started
-      </a>
-    ),
+    action: <ButtonLink href="#">Get started</ButtonLink>,
   },
 } satisfies Meta<typeof HomeCallout>;
 
@@ -45,14 +47,7 @@ export const Hebrew: Story = {
     eyebrow: "צעדים ראשונים",
     title: "איך תרצה/י להגדיר את FidesLayer?",
     description: "אפשר להגדיר את המערכת הראשונה באופן ידני.",
-    action: (
-      <a
-        className="onboarding-choice-action onboarding-choice-action-primary"
-        href="#"
-      >
-        מתחילים
-      </a>
-    ),
+    action: <ButtonLink href="#">מתחילים</ButtonLink>,
   },
   decorators: [hebrew],
 };

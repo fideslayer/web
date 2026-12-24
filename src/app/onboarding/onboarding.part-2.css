@@ -17,6 +17,11 @@
   min-width: 0;
 }
 
+.onboarding-choice-content > a {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
 .onboarding-choice-label {
   color: var(--fl-color-muted);
   font-size: var(--fl-typography-font-size-label);
@@ -48,46 +53,4 @@
   line-height: var(--fl-typography-line-height-relaxed);
   margin: var(--fl-layout-space-3) 0 var(--fl-layout-space-6);
   max-width: 42ch;
-}
-
-/* Square outlined action: ink text on a hairline rule. */
-.onboarding-choice-action {
-  align-items: center;
-  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
-  border-radius: 0;
-  color: var(--fl-color-ink);
-  display: inline-flex;
-  font-size: var(--fl-typography-font-size-body-md);
-  font-weight: var(--fl-typography-font-weight-heavy);
-  justify-content: center;
-  margin-top: auto;
-  min-height: var(--fl-component-control-height-xl);
-  padding: var(--fl-layout-space-2-5) var(--fl-layout-space-4);
-  text-decoration: none;
-  width: fit-content;
-}
-
-.onboarding-choice-action:hover,
-.onboarding-choice-action:focus-visible {
-  border-color: var(--fl-color-ink);
-  text-decoration: none;
-}
-
-.onboarding-choice-action:focus-visible {
-  outline: var(--fl-stroke-width-focus) solid var(--fl-color-focus-ring);
-  outline-offset: var(--fl-stroke-width-focus);
-}
-
-/* Square ink button with paper text. */
-.onboarding-choice-action-primary {
-  background: var(--fl-color-ink);
-  border-color: var(--fl-color-ink);
-  color: var(--fl-color-paper);
-}
-
-/* Hover inverts the ink button: paper fill, ink text, as in the home callout. */
-.onboarding-choice-action-primary:hover,
-.onboarding-choice-action-primary:focus-visible {
-  background: var(--fl-color-paper);
-  color: var(--fl-color-ink);
 }

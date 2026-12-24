@@ -39,27 +39,6 @@
   margin: 0.375rem 0 0;
 }
 
-/* Square ink button: overrides the shared primary button inside the callout only. */
-.onboarding-home-callout .onboarding-choice-action-primary {
-  background: var(--fl-color-ink);
-  border: var(--fl-stroke-width-default) solid var(--fl-color-ink);
-  border-radius: 0;
-  color: var(--fl-color-paper);
-  white-space: nowrap;
-}
-
-.onboarding-home-callout .onboarding-choice-action-primary:hover,
-.onboarding-home-callout .onboarding-choice-action-primary:focus-visible {
-  background: var(--fl-color-paper);
-  border-color: var(--fl-color-ink);
-  color: var(--fl-color-ink);
-}
-
-.onboarding-home-callout .onboarding-choice-action-primary:focus-visible {
-  outline: var(--fl-stroke-width-focus) solid var(--fl-color-focus-ring);
-  outline-offset: var(--fl-stroke-width-focus);
-}
-
 .onboarding-page {
   display: grid;
   gap: 2rem;
