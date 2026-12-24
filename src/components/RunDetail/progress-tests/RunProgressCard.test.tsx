@@ -1,11 +1,11 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { I18nProvider } from "../../i18n";
+import { I18nProvider } from "../../../i18n";
 import {
   runningEvidence,
   runningEvidenceHebrew,
-} from "../../stories/run-evidence/runningEvidence";
-import { RunProgressCard } from "./RunProgressCard";
+} from "../../../stories/run-evidence/runningEvidence";
+import { RunProgressCard } from "../RunProgressCard";
 
 function render(evidence: typeof runningEvidence) {
   return renderToStaticMarkup(
