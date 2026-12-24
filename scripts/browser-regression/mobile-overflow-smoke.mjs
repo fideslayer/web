@@ -1,4 +1,4 @@
-import { spawn } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -302,6 +302,14 @@ const evidence = {
   manager: { current: null, last_result: null },
 };
 
+execFileSync(
+  "git",
+  ["submodule", "update", "--init", "assets", "design-system"],
+  {
+    cwd: appRoot,
+    stdio: "inherit",
+  },
+);
 const server = spawn(
   "pnpm",
   ["dev", "--hostname", "127.0.0.1", "--port", String(port)],
