@@ -1,3 +1,4 @@
+import { Button } from "@mantine/core";
 import { useRef, useState } from "react";
 import type { TokenAttributeProfile } from "../../../api";
 import { useTranslation } from "../../../i18n";
@@ -103,14 +104,13 @@ export function CapabilityProfileCard({
         </p>
       ) : null}
       {!confirming ? (
-        <button
-          className="use-in-run-link"
+        <Button
           ref={reviewButtonReference}
           type="button"
           onClick={() => setConfirming(true)}
         >
           {t("ui.tokenAccess.review")}
-        </button>
+        </Button>
       ) : (
         <CapabilityProfileConfirmation
           isPending={isPending}

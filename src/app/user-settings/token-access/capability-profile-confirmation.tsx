@@ -1,3 +1,4 @@
+import { Button } from "@mantine/core";
 import { useEffect, useRef } from "react";
 import { useTranslation } from "../../../i18n";
 import { CapabilityRequestSummary } from "./CapabilityRequestSummary";
@@ -50,14 +51,9 @@ export function CapabilityProfileConfirmation({
         >
           {t("ui.tokenAccess.cancel")}
         </button>
-        <button
-          className="use-in-run-link"
-          disabled={isPending}
-          type="button"
-          onClick={onConfirm}
-        >
+        <Button disabled={isPending} type="button" onClick={onConfirm}>
           {isPending ? t("ui.tokenAccess.saving") : t("ui.tokenAccess.confirm")}
-        </button>
+        </Button>
       </div>
     </div>
   );

@@ -1,7 +1,7 @@
-import Link from "next/link";
 import type { AuthSessionContextValue } from "../../auth/session/auth-session-context";
 import { APP_PATHS } from "../paths";
 import { useTranslation } from "../../i18n";
+import { ButtonLink } from "../../components/ButtonLink/ButtonLink";
 
 export function WorkspaceCreationLink({
   authSession,
@@ -17,12 +17,9 @@ export function WorkspaceCreationLink({
         <h3>{t("ui.settings.createWorkspaceTitle")}</h3>
         <p className="muted">{t("ui.settings.createWorkspaceDescription")}</p>
       </div>
-      <Link
-        className="use-in-run-link"
-        href={APP_PATHS.newWorkspace(authSession.userId)}
-      >
+      <ButtonLink href={APP_PATHS.newWorkspace(authSession.userId)}>
         {t("ui.settings.createWorkspace")}
-      </Link>
+      </ButtonLink>
     </div>
   );
 }

@@ -1,21 +1,3 @@
-.selected-environment-receipt a,
-.use-in-run-link {
-  color: var(--fl-color-ink);
-  font-weight: var(--fl-typography-font-weight-heavy);
-  overflow-wrap: anywhere;
-}
-
-.use-in-run-link {
-  align-items: center;
-  background: var(--fl-color-ink);
-  border-radius: 0;
-  color: var(--fl-color-paper);
-  display: inline-flex;
-  justify-content: center;
-  padding: var(--fl-layout-space-3) var(--fl-layout-space-3-5);
-  text-decoration: none;
-}
-
 .environment-save-bar {
   position: static;
 }
