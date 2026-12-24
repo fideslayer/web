@@ -44,6 +44,11 @@ export const LinkSent: Story = {
   args: { loginWithRedirect, initialEmail: gmail, initialLinkSent: true },
 };
 
+export const LinkSentOtherDomain: Story = {
+  ...LinkSent,
+  args: { ...LinkSent.args, initialEmail: acme },
+};
+
 // Back from the code entry with "Use a different email" (Figma D5 214:3134).
 export const DifferentEmail: Story = {
   args: { loginWithRedirect, initialDifferentEmail: true },

@@ -8,7 +8,7 @@ updates:
     # These upgrades push the heaviest route (the largest route group measured by
     # `pnpm check:chunks`) over the 1024 KiB gzip budget.
     # The update-types lists name only version-update types, so these entries
-    # skip version updates. Security updates are not named and are not skipped by this list.
+    # skip version updates.
     ignore:
       - dependency-name: "@copilotkit/*"
         update-types:
@@ -25,8 +25,22 @@ updates:
           - "version-update:semver-major"
           - "version-update:semver-minor"
           - "version-update:semver-patch"
+      # Held back: @opentelemetry/api 1.10 is outside the peer range of the SDK 2.x
+      # packages. Remove this entry when the SDK accepts api 1.10 (tracked in #1222).
+      - dependency-name: "@opentelemetry/api"
+        versions: [">=1.10.0"]
     groups:
       npm-minor-and-patch:
+        exclude-patterns:
+          - "@opentelemetry/*"
+        update-types:
+          - minor
+          - patch
+      # OpenTelemetry packages move together: a lone bump of @opentelemetry/api
+      # fails the peer range of the SDK 2.x packages (see issue 1222).
+      npm-opentelemetry:
+        patterns:
+          - "@opentelemetry/*"
         update-types:
           - minor
           - patch
