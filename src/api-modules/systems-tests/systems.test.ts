@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
 
 const { requestApi } = vi.hoisted(() => ({ requestApi: vi.fn() }));
-vi.mock("../api-client/apiClient", () => ({ requestApi }));
+vi.mock("../../api-client/apiClient", () => ({ requestApi }));
 
-import { systemApi } from "./systems";
+import { systemApi } from "../systems";
 
 describe("systemApi.getNotApplicable", () => {
   it("adds the encoded repository to the URL", async () => {
