@@ -33,8 +33,12 @@ vi.mock("../ClientProviders", () => ({
 }));
 // The page has its own tests; here only what the route hands it matters.
 vi.mock("../../components/McpAuthorizationPage/McpAuthorizationPage", () => ({
-  McpAuthorizationPage: (p: { [key: string]: unknown }) => (
-    <pre title={String(p.workspaces)} onClick={p.onRetry as () => void}>
+  McpAuthorizationPage: (p: {
+    workspaces: string;
+    workspaceScopes: unknown;
+    onRetry: () => void;
+  }) => (
+    <pre title={p.workspaces} onClick={p.onRetry}>
       {JSON.stringify(p.workspaceScopes)}
     </pre>
   ),
