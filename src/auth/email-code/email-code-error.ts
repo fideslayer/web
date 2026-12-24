@@ -54,3 +54,14 @@ export async function providerFailure(response: Response) {
     statusCode: response.status,
   });
 }
+
+// A plain wrong or expired code is the user's mistake, not a failed sign-in. Apply this to a code
+// check only: on send, the same provider codes mean that sign-in is broken.
+export function isUserCodeMistake(error: unknown): boolean {
+  if (!(error instanceof EmailCodeError)) return false;
+  return (
+    error.state === "expired" ||
+    (error.state === "wrong" &&
+      (error.statusCode === 401 || error.statusCode === 403))
+  );
+}

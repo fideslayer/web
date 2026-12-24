@@ -68,7 +68,7 @@ test("sends the SDK state, nonce and PKCE challenge with the magic link request"
   expect(localStorage.getItem(SAVED_TX_KEY)).toBe(SAVED_TX);
 });
 
-test("rejects with the HTTP status and Auth0 error code, not the provider text", async () => {
+test("rejects with a typed error that holds the status and code, not the provider text", async () => {
   const { sendMagicLink } = await import("./magic-link");
   const fetchImpl = vi.fn<typeof fetch>(() =>
     Promise.resolve(
@@ -84,8 +84,9 @@ test("rejects with the HTTP status and Auth0 error code, not the provider text",
 
   const result = sendMagicLink("bad", "/", fakeLoginWithRedirect(), fetchImpl);
 
-  await expect(result).rejects.toThrow("HTTP 400");
+  await expect(result).rejects.not.toThrow("bad email");
   await expect(result).rejects.toMatchObject({
+    name: "EmailCodeError",
     error: "bad_request",
     statusCode: 400,
   });

@@ -4,13 +4,14 @@ const config = vi.hoisted((): { current: { domain: string } | null } => ({
   current: { domain: "tenant.example" },
 }));
 
-vi.mock("../config/authConfig", () => ({
+vi.mock("../../config/authConfig", () => ({
   get auth0Config() {
     return config.current;
   },
 }));
 
-const { reportSignInFailure } = await import("./report-sign-in-failure");
+const { reportSignInFailure } = await import("../auth0-token-diagnostics");
+const { providerFailure } = await import("../../email-code/email-code-error");
 
 const fetchMock = vi.fn<typeof fetch>();
 
@@ -19,8 +20,13 @@ beforeEach(() => {
   fetchMock.mockReset();
   fetchMock.mockResolvedValue(new Response(null, { status: 202 }));
   vi.stubGlobal("fetch", fetchMock);
+  vi.spyOn(console, "error").mockImplementation(() => undefined);
+  vi.spyOn(console, "warn").mockImplementation(() => undefined);
 });
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
 
 test("reports the Auth0 code and HTTP status without credentials, token purpose or messages", async () => {
   await reportSignInFailure(
@@ -37,11 +43,12 @@ test("reports the Auth0 code and HTTP status without credentials, token purpose 
   expect(init?.method).toBe("POST");
   expect(init?.credentials).toBe("omit");
   expect(init?.keepalive).toBe(true);
-  expect(init?.headers).toEqual({ "Content-Type": "application/json" });
+  expect(init?.headers).toEqual({ "content-type": "application/json" });
   expect(JSON.parse(String(init?.body))).toEqual({
     auth0Domain: "tenant.example",
     failure: "unauthorized_client",
     httpStatus: 403,
+    correlationId: expect.any(String),
   });
 });
 
@@ -54,6 +61,31 @@ test("a failed fetch is reported as network_error and never throws", async () =>
   expect(JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body))).toEqual({
     auth0Domain: "tenant.example",
     failure: "network_error",
+    correlationId: expect.any(String),
+  });
+  expect(console.warn).toHaveBeenCalledWith("Auth diagnostic not sent");
+});
+
+test("a rejected report is logged with its status", async () => {
+  fetchMock.mockResolvedValueOnce(new Response(null, { status: 404 }));
+
+  await reportSignInFailure(new Error("x"));
+
+  expect(console.warn).toHaveBeenCalledWith("Auth diagnostic rejected", {
+    status: 404,
+  });
+});
+
+test("reports the code of a provider error from send code or magic link", async () => {
+  const body = JSON.stringify({ error: "unauthorized_client" });
+
+  await reportSignInFailure(
+    await providerFailure(new Response(body, { status: 403 })),
+  );
+
+  expect(JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body))).toMatchObject({
+    failure: "unauthorized_client",
+    httpStatus: 403,
   });
 });
 

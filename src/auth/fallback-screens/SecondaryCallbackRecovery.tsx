@@ -5,7 +5,7 @@ import { markAssistantDenied } from "../assistant-auth/assistant-bootstrap";
 import { restoreAuthRedirectPath } from "../auth-redirect";
 import type { AuthAppState } from "../session/auth-session-types";
 import { useAuthSession } from "../session/auth-session";
-import { reportSignInFailure } from "../diagnostics/report-sign-in-failure";
+import { reportSignInFailure } from "../diagnostics/auth0-token-diagnostics";
 
 const transactionSchema = z.object({
   state: z.string().min(1),
@@ -61,7 +61,11 @@ export function SecondaryCallbackRecovery({
   const attempted = useRef(false);
   const reported = useRef(false);
   useEffect(() => {
-    if (reported.current || !error || transaction) return;
+    const recovers =
+      transaction &&
+      error?.error === "access_denied" &&
+      error.state === transaction.state;
+    if (reported.current || !error || recovers) return;
     reported.current = true;
     void reportSignInFailure(error);
   }, [error, transaction]);
@@ -79,13 +83,15 @@ export function SecondaryCallbackRecovery({
     // Primary login errors and malformed/absent transactions stay fail-closed.
     void getAccessToken(accessTokenOptions(apiAudience))
       .then(async (token) => {
-        if (!token) return;
-        const claims = await getIdTokenClaims();
-        if (typeof claims?.sub !== "string" || !claims.sub) return;
+        const claims = token ? await getIdTokenClaims() : undefined;
+        if (typeof claims?.sub !== "string" || !claims.sub) {
+          void reportSignInFailure(error);
+          return;
+        }
         markAssistantDenied(claims.sub, assistantAudience);
         onRedirectCallback(transaction.appState);
       })
-      .catch(() => undefined);
+      .catch((failure: unknown) => reportSignInFailure(failure));
   }, [
     apiAudience,
     assistantAudience,

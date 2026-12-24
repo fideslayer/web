@@ -6,6 +6,10 @@ import {
   auth0RedirectUri,
 } from "../config/authConfig";
 import { isAuthCallbackPath } from "../callback/auth-callback-path";
+import {
+  EmailCodeError,
+  providerFailure,
+} from "../email-code/email-code-error";
 
 type LoginWithRedirect = (options?: AuthLoginOptions) => Promise<void>;
 
@@ -45,7 +49,7 @@ export async function sendMagicLink(
   loginWithRedirect: LoginWithRedirect,
   fetchImpl: typeof fetch = fetch,
 ) {
-  if (!auth0Config) throw new Error("Auth0 is not configured.");
+  if (!auth0Config) throw new EmailCodeError("error");
   const authorizeUrls: URL[] = [];
   await loginWithRedirect({
     appState: { returnTo },
@@ -60,7 +64,7 @@ export async function sendMagicLink(
     },
   });
   const authorizeUrl = authorizeUrls.at(0);
-  if (!authorizeUrl) throw new Error("Auth0 did not build a sign-in request.");
+  if (!authorizeUrl) throw new EmailCodeError("error");
 
   const authParams: Record<string, string> = {};
   for (const key of AUTHORIZE_PARAM_KEYS) {
@@ -88,15 +92,7 @@ export async function sendMagicLink(
       }),
     },
   );
-  if (!response.ok) {
-    const body = z
-      .object({ error: z.string().optional() })
-      .safeParse(await response.json().catch(() => null));
-    throw Object.assign(new Error(`HTTP ${String(response.status)}`), {
-      error: body.success ? body.data.error : undefined,
-      statusCode: response.status,
-    });
-  }
+  if (!response.ok) throw await providerFailure(response);
 }
 
 // Restores the SDK's own transaction verbatim, only when the callback state matches.

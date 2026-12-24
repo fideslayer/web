@@ -5,9 +5,12 @@ import {
   auth0Config,
   auth0RedirectUri,
 } from "./config/authConfig";
-import { EmailCodeError, providerFailure } from "./email-code-error";
+import { EmailCodeError, providerFailure } from "./email-code/email-code-error";
 
-export { EmailCodeError, type EmailCodeErrorState } from "./email-code-error";
+export {
+  EmailCodeError,
+  isUserCodeMistake,
+} from "./email-code/email-code-error";
 
 // Sign-in flow: send the code (passwordless/start, send: code), the user types it,
 // /co/authenticate returns a login_ticket, then /authorize?login_ticket runs on the
