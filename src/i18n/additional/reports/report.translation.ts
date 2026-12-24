@@ -39,6 +39,8 @@ export const REPORT_TRANSLATIONS = {
     "ui.report.headlineProgress": "Report in progress",
     "ui.report.stepComplete": "complete",
     "ui.report.stepPending": "pending",
+    "ui.report.stepRunning": "running",
+    "ui.report.stepBlocked": "blocked",
   },
 } as const;
 

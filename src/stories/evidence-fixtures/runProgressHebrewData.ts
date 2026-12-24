@@ -5,7 +5,7 @@ import { progress } from "./runProgressData";
 export const runningRunProgressHebrew: RunProgressItem[] = [
   progress(
     "queued",
-    "ממתין לתור ההרצה",
+    "נכנסה לתור ההרצה",
     "ההרצה נוצרה מהזרימה שנבחרה, וממתינה להקצאת סביבת עבודה פנויה לפני שהסוכן יתחיל.",
     "complete",
     "2026-07-26T09:10:00Z",

@@ -618,6 +618,8 @@ export const TRANSLATIONS_HE = {
   "ui.report.headlineProgress": "הדוח בתהליך",
   "ui.report.stepComplete": "הושלם",
   "ui.report.stepPending": "ממתין",
+  "ui.report.stepRunning": "בהרצה",
+  "ui.report.stepBlocked": "חסום",
   "ui.model.eyebrow": "מודל הרצה של מערכת",
   "ui.model.title": "המערכת מנהלת זרימות וסביבות",
   "ui.model.description":

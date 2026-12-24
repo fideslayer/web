@@ -11,12 +11,12 @@ const GENERATED = {
   hi: TRANSLATIONS_HI,
 };
 
-// Digests of the merged dictionaries on develop (851702acb): 557719bb plus the onboarding.descriptionManual, app.auth.signIn.oidcAction ui.workspaceRuns.* and ui.connectAgent.* keys added since, plus the ui.settings.registry* keys, minus the four app.settings.language.{english,hebrew,hindi,spanish} keys removed by web#1065, plus ui.runs.agentLabel and ui.runs.agents (web#1319), plus ui.report.stepComplete and ui.report.stepPending (issue #1280).
+// Digests of the merged dictionaries on develop (851702acb): 557719bb plus the onboarding.descriptionManual, app.auth.signIn.oidcAction ui.workspaceRuns.* and ui.connectAgent.* keys added since, plus the ui.settings.registry* keys, minus the four app.settings.language.{english,hebrew,hindi,spanish} keys removed by web#1065, plus ui.runs.agentLabel and ui.runs.agents (web#1319), plus ui.report.stepComplete, ui.report.stepPending, ui.report.stepRunning and ui.report.stepBlocked (issue #1280).
 // Any changed string, added key or dropped key fails here.
 const DEVELOP_DIGESTS = {
-  es: "9c3be208b20c0b91e05db850f39ddbe41e1ae1f95bade276d92a64a414494563",
-  he: "3b5ac99e4220c82a96d25764569d2a4666799217d2daeb6cfaf296080ffdf3b3",
-  hi: "76b36aa22727648bca9adacac00ac2cd165460b6318e0cc1c40502de7089a175",
+  es: "448fbc1ec640dd5e2b30fef05ab854230e343d02402bc870f977b79bb74a75bb",
+  he: "1adde09520f9629122a827389a59a0320e06a26caf2afeae0f3ac42a21d468bc",
+  hi: "11a72d4fb1c4f777a6b1fe631f6a1f073bfa054f78543b5492085ad369ed4c68",
 };
 
 const digest = (dictionary: Record<string, string>): string => {

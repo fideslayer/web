@@ -51,12 +51,3 @@
 .run-progress-steps em {
   color: var(--fl-color-ink);
 }
-
-.run-progress-sr-only {
-  position: absolute;
-  width: 0.0625rem;
-  height: 0.0625rem;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
