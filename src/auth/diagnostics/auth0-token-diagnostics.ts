@@ -61,20 +61,16 @@ export async function reportSignInFailure(error: unknown): Promise<void> {
   if (!auth0Config) return;
   const found = errorProperties(error);
   const event = {
-    ...clientAuthEvent(
-      {
-        ...found,
-        error:
-          found.error ??
-          found.code ??
-          (error instanceof TypeError ? "network_error" : undefined),
-      },
-      auth0Config.domain,
-    ),
+    ...clientAuthEvent(found, auth0Config.domain),
     correlationId: newCorrelationId(),
   };
-  console.error("Sign-in failed", event);
-  recordSignInFailureSpan(event.failure);
+  // The state and the provider code stay in the console: the registry takes the fixed values only.
+  console.error("Sign-in failed", {
+    ...event,
+    state: textProperty(error, "state"),
+    providerCode: found.error,
+    traceId: recordSignInFailureSpan(event.failure, event.correlationId),
+  });
   try {
     const response = await fetch(diagnosticPath, {
       method: "POST",
@@ -90,16 +86,25 @@ export async function reportSignInFailure(error: unknown): Promise<void> {
   }
 }
 
-function recordSignInFailureSpan(failure: string): void {
-  const span = trace.getTracer("web-auth").startSpan("sign_in_failed");
+function recordSignInFailureSpan(failure: string, correlationId?: string) {
+  const span = trace.getTracer("web-auth").startSpan("sign_in_failed", {
+    attributes: {
+      "auth.failure": failure,
+      ...(correlationId ? { "correlation.id": correlationId } : {}),
+    },
+  });
   span.recordException({ name: "SignInFailure", message: failure });
   span.setStatus({ code: SpanStatusCode.ERROR, message: failure });
   span.end();
+  return span.spanContext().traceId;
 }
 
+// A fetch that never reached the server throws a TypeError with no code of its own.
 function errorProperties(error: unknown) {
   return {
-    error: textProperty(error, "error"),
+    error:
+      textProperty(error, "error") ??
+      (error instanceof TypeError ? "network_error" : undefined),
     code: textProperty(error, "code"),
     name: textProperty(error, "name"),
     statusCode: numberProperty(error, "statusCode"),
