@@ -2,6 +2,10 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ReactNode } from "react";
 import { I18nProvider } from "../../i18n";
 import {
+  doneWithoutEvidence,
+  failedEvidence,
+} from "../../stories/run-evidence/endedEvidence";
+import {
   runningEvidence,
   runningEvidenceHebrew,
 } from "../../stories/run-evidence/runningEvidence";
@@ -21,6 +25,14 @@ export const Light: Story = {};
 
 export const Dark: Story = {
   parameters: { colorScheme: "dark" },
+};
+
+export const Failed: Story = {
+  args: { evidence: failedEvidence },
+};
+
+export const DoneWithoutEvidence: Story = {
+  args: { evidence: doneWithoutEvidence },
 };
 
 // The preview wraps stories in English; this decorator switches the text to Hebrew, right to left.

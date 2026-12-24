@@ -677,6 +677,7 @@ export const TRANSLATIONS_ES = {
   "ui.report.stepPending": "Pendiente",
   "ui.report.stepRunning": "En ejecución",
   "ui.report.stepBlocked": "Bloqueado",
+  "ui.report.stepIncomplete": "No completado",
   "ui.model.eyebrow": "Modelo de ejecución del sistema",
   "ui.model.title": "El sistema posee flujos y entornos",
   "ui.model.description":

@@ -9,3 +9,8 @@ export const runStatusLabel: Record<Run["status"], string> = {
   stopped: "Stopped",
   failed: "Failed",
 };
+
+/** The run ended without a finished report. */
+export function endedEarly(status: Run["status"]) {
+  return status === "failed" || status === "blocked" || status === "stopped";
+}

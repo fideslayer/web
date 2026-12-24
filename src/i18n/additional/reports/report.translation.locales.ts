@@ -41,6 +41,7 @@ export const REPORT_TRANSLATIONS_LOCALES = {
     "ui.report.stepPending": "लंबित",
     "ui.report.stepRunning": "चल रहा है",
     "ui.report.stepBlocked": "अवरुद्ध",
+    "ui.report.stepIncomplete": "पूरा नहीं हुआ",
   },
   es: {
     "ui.report.runReport": "Informe de ejecución",
@@ -82,6 +83,7 @@ export const REPORT_TRANSLATIONS_LOCALES = {
     "ui.report.stepPending": "Pendiente",
     "ui.report.stepRunning": "En ejecución",
     "ui.report.stepBlocked": "Bloqueado",
+    "ui.report.stepIncomplete": "No completado",
   },
   he: {
     "ui.report.runReport": "דוח הרצה",
@@ -122,5 +124,6 @@ export const REPORT_TRANSLATIONS_LOCALES = {
     "ui.report.stepPending": "ממתין",
     "ui.report.stepRunning": "בהרצה",
     "ui.report.stepBlocked": "חסום",
+    "ui.report.stepIncomplete": "לא הושלם",
   },
 };

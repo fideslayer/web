@@ -628,6 +628,7 @@ export const TRANSLATIONS_HI = {
   "ui.report.stepPending": "लंबित",
   "ui.report.stepRunning": "चल रहा है",
   "ui.report.stepBlocked": "अवरुद्ध",
+  "ui.report.stepIncomplete": "पूरा नहीं हुआ",
   "ui.model.eyebrow": "सिस्टम रन मॉडल",
   "ui.model.title": "सिस्टम प्रवाह और वातावरण का स्वामी है",
   "ui.model.description":

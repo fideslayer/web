@@ -41,6 +41,7 @@ export const REPORT_TRANSLATIONS = {
     "ui.report.stepPending": "pending",
     "ui.report.stepRunning": "running",
     "ui.report.stepBlocked": "blocked",
+    "ui.report.stepIncomplete": "not completed",
   },
 } as const;
 

@@ -5,6 +5,10 @@ import { I18nProvider, type Locale } from "../../../i18n";
 import { TRANSLATIONS_HE } from "../../../i18n/locales/he.generated";
 import { registerTranslations } from "../../../i18n/registration/registry";
 import {
+  doneWithoutEvidence,
+  failedEvidence,
+} from "../../../stories/run-evidence/endedEvidence";
+import {
   runningEvidence,
   runningEvidenceHebrew,
 } from "../../../stories/run-evidence/runningEvidence";
@@ -23,34 +27,6 @@ function render(evidence: typeof runningEvidence, locale: Locale = "en") {
 }
 
 const text = (html: string) => html.replace(/<[^>]+>/g, "");
-
-const failedEvidence: typeof runningEvidence = {
-  ...runningEvidence,
-  run: { ...runningEvidence.run, status: "failed" as const },
-  run_progress: runningEvidence.run_progress.map((phase) => {
-    if (phase.phase === "collecting_evidence")
-      return { ...phase, state: "blocked" as const };
-    if (phase.phase === "report_ready")
-      return { ...phase, state: "complete" as const, label: "Failed" };
-    return phase;
-  }),
-};
-
-const doneEvidence: typeof runningEvidence = {
-  ...runningEvidence,
-  run: { ...runningEvidence.run, status: "done" as const },
-  run_progress: runningEvidence.run_progress.map((phase) => {
-    if (phase.phase === "collecting_evidence")
-      return { ...phase, state: "active" as const };
-    if (phase.phase === "report_ready")
-      return {
-        ...phase,
-        state: "complete" as const,
-        label: "Report ready",
-      };
-    return phase;
-  }),
-};
 
 describe("RunProgressCard", () => {
   it("announces each step state in text, not only in the aria-hidden glyph", () => {
@@ -74,18 +50,40 @@ describe("RunProgressCard", () => {
     expect(text(html)).toContain("blocked: Collecting evidence");
     expect(text(html)).toContain("Failed");
     expect(text(html)).not.toContain("complete: Failed");
-    expect(html).toMatch(/<li class="blocked">(?:(?!<\/li>).)*Failed/s);
-    expect(html).toContain('class="run-progress-state blocked"');
+    expect(text(html)).not.toContain("running:");
+    expect(html).toContain(
+      '<span class="run-progress-state blocked">Failed</span>',
+    );
+    expect(html).toContain("<h2>Failed</h2>");
+    const classes = [...html.matchAll(/<li class="([^"]*)"/g)].map(
+      (match) => match[1],
+    );
+    expect(classes.at(-1)).toBe("blocked");
   });
 
-  it("shows the active phase as running for a done run", () => {
-    const html = render(doneEvidence);
+  it("never says running for a finished run without evidence", () => {
+    const html = render(doneWithoutEvidence);
     const badge =
       html.match(
-        /<span class="run-progress-state active">.*?Collecting evidence/s,
+        /<span class="run-progress-state complete">.*?Report ready/s,
       )?.[0] ?? "";
-    expect(text(badge)).toBe("running: Collecting evidence");
-    expect(text(html)).not.toContain("complete: Collecting evidence");
+    expect(text(badge)).toBe("complete: Report ready");
+    expect(text(html)).toContain("not completed: Collecting evidence");
+    expect(text(html)).not.toContain("running:");
+  });
+
+  it("keeps the report step running for a run with a partial report", () => {
+    const partial: typeof runningEvidence = {
+      ...runningEvidence,
+      run_progress: runningEvidence.run_progress.map((phase) =>
+        phase.phase === "report_ready"
+          ? { ...phase, state: "complete" as const, label: "Report pending" }
+          : phase,
+      ),
+    };
+    const html = render(partial);
+    expect(text(html)).toContain("running: Report pending");
+    expect(text(html)).not.toContain("complete: Report pending");
   });
 
   it("renders the state words in Hebrew", () => {
