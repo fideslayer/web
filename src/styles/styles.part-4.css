@@ -28,6 +28,6 @@
 }
 
 /* Mantine draws the highlighted option white on the primary fill, which is light ink in the dark scheme. */
-.mantine-Combobox-option[data-combobox-selected]:not(.multi-select-option) {
+[data-combobox-option][data-combobox-selected]:not(.multi-select-option) {
   color: var(--fl-color-paper);
 }

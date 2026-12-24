@@ -22,6 +22,7 @@ const tokens = {
 const roles: Record<string, string> = {
   red: tokens.nogo,
   green: tokens.go,
+  teal: tokens.go,
   yellow: tokens.amber,
   orange: tokens.amber,
 };
