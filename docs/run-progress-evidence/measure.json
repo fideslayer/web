@@ -1,0 +1,209 @@
+[
+ {
+  "id": "light",
+  "w": 390,
+  "scrollWidth": 390,
+  "clientWidth": 390,
+  "dir": "ltr",
+  "cardOverflow": 0,
+  "detailLines": [
+   1,
+   2,
+   2,
+   2,
+   1
+  ],
+  "srOnly": [
+   "running: |1x1",
+   "complete: |1x1",
+   "complete: |1x1",
+   "complete: |1x1",
+   "complete: |1x1",
+   "running: |1x1"
+  ]
+ },
+ {
+  "id": "dark",
+  "w": 390,
+  "scrollWidth": 390,
+  "clientWidth": 390,
+  "dir": "ltr",
+  "cardOverflow": 0,
+  "detailLines": [
+   1,
+   2,
+   2,
+   2,
+   1
+  ],
+  "srOnly": [
+   "running: |1x1",
+   "complete: |1x1",
+   "complete: |1x1",
+   "complete: |1x1",
+   "complete: |1x1",
+   "running: |1x1"
+  ]
+ },
+ {
+  "id": "hebrew",
+  "w": 390,
+  "scrollWidth": 390,
+  "clientWidth": 390,
+  "dir": "rtl",
+  "cardOverflow": 0,
+  "detailLines": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "srOnly": [
+   "בהרצה: |1x1",
+   "הושלם: |1x1",
+   "הושלם: |1x1",
+   "הושלם: |1x1",
+   "הושלם: |1x1",
+   "בהרצה: |1x1"
+  ]
+ },
+ {
+  "id": "light",
+  "w": 1000,
+  "scrollWidth": 1000,
+  "clientWidth": 1000,
+  "dir": "ltr",
+  "cardOverflow": 0,
+  "detailLines": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "srOnly": [
+   "running: |1x1",
+   "complete: |1x1",
+   "complete: |1x1",
+   "complete: |1x1",
+   "complete: |1x1",
+   "running: |1x1"
+  ]
+ },
+ {
+  "id": "dark",
+  "w": 1000,
+  "scrollWidth": 1000,
+  "clientWidth": 1000,
+  "dir": "ltr",
+  "cardOverflow": 0,
+  "detailLines": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "srOnly": [
+   "running: |1x1",
+   "complete: |1x1",
+   "complete: |1x1",
+   "complete: |1x1",
+   "complete: |1x1",
+   "running: |1x1"
+  ]
+ },
+ {
+  "id": "hebrew",
+  "w": 1000,
+  "scrollWidth": 1000,
+  "clientWidth": 1000,
+  "dir": "rtl",
+  "cardOverflow": 0,
+  "detailLines": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "srOnly": [
+   "בהרצה: |1x1",
+   "הושלם: |1x1",
+   "הושלם: |1x1",
+   "הושלם: |1x1",
+   "הושלם: |1x1",
+   "בהרצה: |1x1"
+  ]
+ },
+ {
+  "id": "light",
+  "w": 1280,
+  "scrollWidth": 1280,
+  "clientWidth": 1280,
+  "dir": "ltr",
+  "cardOverflow": 0,
+  "detailLines": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "srOnly": [
+   "running: |1x1",
+   "complete: |1x1",
+   "complete: |1x1",
+   "complete: |1x1",
+   "complete: |1x1",
+   "running: |1x1"
+  ]
+ },
+ {
+  "id": "dark",
+  "w": 1280,
+  "scrollWidth": 1280,
+  "clientWidth": 1280,
+  "dir": "ltr",
+  "cardOverflow": 0,
+  "detailLines": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "srOnly": [
+   "running: |1x1",
+   "complete: |1x1",
+   "complete: |1x1",
+   "complete: |1x1",
+   "complete: |1x1",
+   "running: |1x1"
+  ]
+ },
+ {
+  "id": "hebrew",
+  "w": 1280,
+  "scrollWidth": 1280,
+  "clientWidth": 1280,
+  "dir": "rtl",
+  "cardOverflow": 0,
+  "detailLines": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "srOnly": [
+   "בהרצה: |1x1",
+   "הושלם: |1x1",
+   "הושלם: |1x1",
+   "הושלם: |1x1",
+   "הושלם: |1x1",
+   "בהרצה: |1x1"
+  ]
+ }
+]
