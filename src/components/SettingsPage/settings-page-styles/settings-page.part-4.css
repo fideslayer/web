@@ -45,7 +45,18 @@
   margin: 0;
 }
 
+/* The global app-shell `aside` rule puts the panel in the "aside" area, which adds an extra column to .environment-management-layout. */
+.environment-run-impact {
+  grid-area: auto;
+}
+
 @media (max-width: 61.25rem) {
+  /* Doubled classes: the base rules are in another CSS chunk, and the chunk order is not stable. */
+  .environment-summary-grid.environment-summary-grid,
+  .environment-management-layout.environment-management-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .environment-run-impact,
   .environment-save-bar {
     position: static;
@@ -70,15 +81,5 @@
   .environment-save-bar button,
   .environment-card-heading button {
     width: 100%;
-  }
-}
-
-@media (min-width: 61.25rem) {
-  .environment-summary-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .environment-management-layout {
-    grid-template-columns: minmax(0, 1fr) 20rem;
   }
 }

@@ -11,7 +11,7 @@
   align-items: start;
   display: grid;
   gap: var(--fl-layout-space-4);
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) 20rem;
   min-width: 0;
 }
 

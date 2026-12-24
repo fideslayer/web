@@ -32,7 +32,6 @@
 .environment-settings .mantine-Button-root[data-variant="subtle"] {
   border-radius: 0;
   color: var(--fl-color-nogo);
-  white-space: nowrap;
 }
 
 .environment-settings .mantine-Button-root[data-variant="subtle"]:disabled {

@@ -59,7 +59,7 @@
 .environment-summary-grid {
   display: grid;
   gap: var(--fl-layout-space-3);
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   min-width: 0;
 }
 
