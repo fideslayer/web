@@ -22,12 +22,16 @@ test("shows the scope and the current state, then reports the new value when the
   await expect
     .element(
       page.getByText(
-        "Every pull request needs a FidesLayer run for its head commit. When off, FidesLayer approves every pull request check without a run.",
+        "The toggle applies to each linked repository of this System that has no own setting. When off, FidesLayer approves every pull request check without a run.",
       ),
     )
     .toBeVisible();
   await expect
-    .element(page.getByText("Current state: on, for every pull request."))
+    .element(
+      page.getByText(
+        "Current state: on, for linked repositories without their own setting.",
+      ),
+    )
     .toBeVisible();
   await userEvent.click(
     page.getByRole("switch", { name: "Enforce pull request checks" }),

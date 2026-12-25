@@ -357,12 +357,12 @@ export const TRANSLATIONS_ES = {
     "No se pudo eliminar al compañero. Inténtalo de nuevo.",
   "ui.system.enforcementTitle": "Cumplimiento",
   "ui.system.enforcementDescription":
-    "Cada pull request necesita una ejecución de FidesLayer para su commit de cabeza. Si está desactivado, FidesLayer aprueba cada comprobación de pull request sin una ejecución.",
+    "El interruptor se aplica a cada repositorio vinculado de este System que no tenga ajuste propio. Si está desactivado, FidesLayer aprueba cada comprobación de pull request sin una ejecución.",
   "ui.system.enforcementLabel": "Exigir las comprobaciones de pull request",
   "ui.system.enforcementStateOn":
-    "Estado actual: activado, para todas las pull requests.",
+    "Estado actual: activado, para los repositorios vinculados sin ajuste propio.",
   "ui.system.enforcementStateOff":
-    "Estado actual: desactivado. No se comprueba ninguna pull request.",
+    "Estado actual: desactivado, para los repositorios vinculados sin ajuste propio.",
   "ui.system.enforcementSaved": "Cumplimiento guardado.",
   "ui.system.enforcementError":
     "No se pudo guardar el cumplimiento. Inténtalo de nuevo.",
