@@ -93,8 +93,15 @@ export function SecondaryCallbackRecovery({
           );
           return;
         }
-        markAssistantDenied(claims.sub, assistantAudience);
-        onRedirectCallback(transaction.appState);
+        try {
+          markAssistantDenied(claims.sub, assistantAudience);
+          onRedirectCallback(transaction.appState);
+        } catch (failure) {
+          // Sign-in worked here, so this is not a sign-in failure report.
+          console.error("Sign-in recovery could not restore the page", {
+            cause: failure instanceof Error ? failure.name : undefined,
+          });
+        }
       })
       .catch((failure: unknown) => reportSignInFailure(failure));
   }, [

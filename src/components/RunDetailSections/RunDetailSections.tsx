@@ -3,6 +3,8 @@ import { useTranslation } from "../../i18n";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 import "../ReportSurface/report-result.css";
 
+export { AgentReport, AgentVerdict } from "./agent-report/AgentReport";
+
 export function RunLinks({
   langsmithTraceHref,
   langsmithTracePending,

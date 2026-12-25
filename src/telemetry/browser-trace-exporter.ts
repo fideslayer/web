@@ -3,6 +3,11 @@ import { browserEvents, opaqueId } from "../agent/browser-telemetry";
 
 type ExportSpans = Parameters<OTLPTraceExporter["export"]>[0];
 
+const signInRequest = [
+  ["http.route", "/api/v1/client-auth/diagnostics"],
+  ["http.request.method", "POST"],
+] as const;
+
 /** Last export boundary: auto-instrumentation can capture URLs and exception text. */
 export function redactBrowserSpans(spans: ExportSpans): ExportSpans {
   return spans.map((span) => {
@@ -18,6 +23,9 @@ export function redactBrowserSpans(spans: ExportSpans): ExportSpans {
         attributes["auth.failure"] = failure;
       const correlationId = opaqueId(span.attributes["correlation.id"]);
       if (correlationId) attributes["correlation.id"] = correlationId;
+      // Exact values only: a URL or any other route never passes.
+      for (const [key, value] of signInRequest)
+        if (span.attributes[key] === value) attributes[key] = value;
     } else if (agentEvent) {
       for (const key of ["runId", "threadId", "previousThreadId"]) {
         const value = opaqueId(span.attributes[key]);
@@ -34,7 +42,8 @@ export function redactBrowserSpans(spans: ExportSpans): ExportSpans {
         if (typeof value === "number" && Number.isFinite(value) && value >= 0)
           attributes[key] = Math.min(value, Number.MAX_SAFE_INTEGER);
       }
-    } else {
+    }
+    if (!agentEvent) {
       const status =
         span.attributes["http.status_code"] ??
         span.attributes["http.response.status_code"];
