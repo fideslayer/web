@@ -25,7 +25,7 @@ describe("run setup receipt and stepper Swiss tokens", () => {
   });
 
   it("uses the Swiss rule token for the mobile stepper border", () => {
-    expect(read(receiptFiles[2])).toMatch(
+    expect(read(receiptFiles[1])).toMatch(
       /\.setup-stepper li \{[^}]*solid var\(--fl-color-rule\)/,
     );
   });
