@@ -1,12 +1,16 @@
 import { MantineProvider } from "@mantine/core";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import type { Evidence } from "../../../apiTypes";
 import { I18nProvider, type Locale } from "../../../i18n";
 import { TRANSLATIONS_HE } from "../../../i18n/locales/he.generated";
 import { registerTranslations } from "../../../i18n/registration/registry";
 import {
+  blockedEvidence,
+  doneEvidence,
   doneWithoutEvidence,
   failedEvidence,
+  stoppedEvidence,
 } from "../../../stories/run-evidence/endedEvidence";
 import {
   runningEvidence,
@@ -16,7 +20,7 @@ import { RunProgressCard } from "../RunProgressCard";
 
 registerTranslations({ he: TRANSLATIONS_HE });
 
-function render(evidence: typeof runningEvidence, locale: Locale = "en") {
+function render(evidence: Evidence, locale: Locale = "en") {
   return renderToStaticMarkup(
     <MantineProvider>
       <I18nProvider initialLocale={locale}>
@@ -28,68 +32,66 @@ function render(evidence: typeof runningEvidence, locale: Locale = "en") {
 
 const text = (html: string) => html.replace(/<[^>]+>/g, "");
 
+// What a screen reader gets (the glyphs are hidden from it), and the class that colours each part.
+function announced(html: string) {
+  const spoken = html.replace(/<span aria-hidden="true">.*?<\/span>/gs, "");
+  const badge = spoken.match(
+    /<span class="run-progress-state (\w+)">(.*?)<\/div><ol/s,
+  );
+  const steps = spoken.matchAll(
+    /<li class="(\w+)">.*?<strong>(.*?)<\/strong>/gs,
+  );
+  return {
+    heading: text(spoken.match(/<h2>(.*?)<\/h2>/)?.[1] ?? ""),
+    badge: [badge?.[1], text(badge?.[2] ?? "")],
+    steps: [...steps].map(([, className, label]) => [className, text(label)]),
+  };
+}
+
+const early = [
+  ["complete", "complete: Queued"],
+  ["complete", "complete: Starting agent"],
+  ["complete", "complete: Running checks"],
+];
+const collected = ["complete", "complete: Collecting evidence"];
+const notCollected = ["incomplete", "not completed: Collecting evidence"];
+const notCollectedBlocked = ["blocked", "blocked: Collecting evidence"];
+const reported = ["complete", "complete: Report ready"];
+const reporting = ["active", "running: Report pending"];
+const stopped = [
+  ["complete", "complete: Queued"],
+  ["blocked", "blocked: Starting agent"],
+  ["incomplete", "not completed: Running checks"],
+  notCollected,
+  ["blocked", "Stopped"],
+];
+
+it.each<[string, Evidence, string[][]]>([
+  ["running", runningEvidence, [...early, collected, reporting]],
+  ["done", doneEvidence, [...early, collected, reported]],
+  ["incomplete done", doneWithoutEvidence, [...early, notCollected, reported]],
+  [
+    "failed",
+    failedEvidence,
+    [...early, notCollectedBlocked, ["blocked", "Failed"]],
+  ],
+  ["blocked", blockedEvidence, [...early, collected, ["blocked", "Blocked"]]],
+  ["stopped", stoppedEvidence, stopped],
+])("announces the states of a %s run", (_name, evidence, steps) => {
+  const heading = evidence.run_progress.at(-1)?.label;
+  const badge = steps.at(-1);
+  expect(announced(render(evidence))).toEqual({ heading, badge, steps });
+});
+
 describe("RunProgressCard", () => {
-  it("announces each step state in text, not only in the aria-hidden glyph", () => {
-    const html = render(runningEvidence);
-    expect(html).toContain('<span aria-hidden="true">');
-    expect(text(html)).toContain("complete: Queued");
-    expect(text(html)).toContain("running: Report pending");
-  });
-
-  it("puts the state name into the text of the state badge", () => {
-    const html = render(runningEvidence);
-    const badge =
-      html.match(
-        /<span class="run-progress-state active">.*?Report pending/s,
-      )?.[0] ?? "";
-    expect(text(badge)).toBe("running: Report pending");
-  });
-
-  it("marks an ended run as blocked and shows Failed as the outcome", () => {
-    const html = render(failedEvidence);
-    expect(text(html)).toContain("blocked: Collecting evidence");
-    expect(text(html)).toContain("Failed");
-    expect(text(html)).not.toContain("complete: Failed");
-    expect(text(html)).not.toContain("running:");
-    expect(html).toContain(
-      '<span class="run-progress-state blocked">Failed</span>',
-    );
-    expect(html).toContain("<h2>Failed</h2>");
-    const classes = [...html.matchAll(/<li class="([^"]*)"/g)].map(
-      (match) => match[1],
-    );
-    expect(classes.at(-1)).toBe("blocked");
-  });
-
-  it("never says running for a finished run without evidence", () => {
-    const html = render(doneWithoutEvidence);
-    const badge =
-      html.match(
-        /<span class="run-progress-state complete">.*?Report ready/s,
-      )?.[0] ?? "";
-    expect(text(badge)).toBe("complete: Report ready");
-    expect(text(html)).toContain("not completed: Collecting evidence");
-    expect(text(html)).not.toContain("running:");
-    const incomplete =
-      html.match(/<li class="incomplete".*?<\/li>/s)?.[0] ?? "";
-    expect(incomplete).toContain("<svg");
-    expect(incomplete).toContain(
+  it("shows 'not completed' as visible text next to an icon", () => {
+    const step = render(doneWithoutEvidence).match(
+      /<li class="incomplete".*?<\/li>/s,
+    )?.[0];
+    expect(step).toContain("<svg");
+    expect(step).toContain(
       "<strong>not completed: Collecting evidence</strong>",
     );
-  });
-
-  it("keeps the report step running for a run with a partial report", () => {
-    const partial: typeof runningEvidence = {
-      ...runningEvidence,
-      run_progress: runningEvidence.run_progress.map((phase) =>
-        phase.phase === "report_ready"
-          ? { ...phase, state: "complete" as const, label: "Report pending" }
-          : phase,
-      ),
-    };
-    const html = render(partial);
-    expect(text(html)).toContain("running: Report pending");
-    expect(text(html)).not.toContain("complete: Report pending");
   });
 
   it("renders the state words in Hebrew", () => {

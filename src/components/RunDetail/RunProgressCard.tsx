@@ -1,4 +1,4 @@
-import type { Evidence, Run, RunProgressItem } from "../../api";
+import type { Evidence, RunProgressItem } from "../../api";
 import { VisuallyHidden } from "@mantine/core";
 import {
   AlertCircle,
@@ -20,11 +20,9 @@ export function RunProgressCard({ evidence }: { evidence: Evidence }) {
   const ended = status === "done" || endedEarly(status);
   const steps = evidence.run_progress.map((phase) => ({
     ...phase,
-    state: stepState(phase, status, ended),
+    state: stepState(phase.state, ended),
   }));
-  const current =
-    (ended ? undefined : steps.find((step) => step.state === "active")) ??
-    steps.at(-1);
+  const current = steps.find((step) => step.state === "active") ?? steps.at(-1);
   // The label of an early end ("Failed") is the outcome, so it needs no state word.
   const stateText = (step: { phase: string; state: StepState }) => {
     if (step.phase === "report_ready" && endedEarly(status)) return null;
@@ -73,19 +71,9 @@ export function RunProgressCard({ evidence }: { evidence: Evidence }) {
   );
 }
 
-// The registry marks the first unfinished step active and the report step complete, also for an ended run and for a partial report.
-function stepState(
-  phase: RunProgressItem,
-  status: Run["status"],
-  ended: boolean,
-): StepState {
-  if (phase.phase === "report_ready") {
-    if (endedEarly(status)) return "blocked";
-    if (!ended && phase.state === "complete") return "active";
-  }
-  if (ended && (phase.state === "active" || phase.state === "pending"))
-    return "incomplete";
-  return phase.state;
+// "pending" on an ended run means that the registry has no record of the step, so it must not read as work to come.
+function stepState(state: RunProgressItem["state"], ended: boolean): StepState {
+  return ended && state === "pending" ? "incomplete" : state;
 }
 
 function phaseStateText(state: StepState, t: Translate) {
