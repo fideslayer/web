@@ -23,5 +23,8 @@ test("the exported flag matches the checked-in agentRuntime.ts declaration", () 
     new URL("../../src/agent/agentRuntime.ts", import.meta.url),
     "utf8",
   );
+  // Fails when the declaration is renamed or reformatted, instead of
+  // reading as off on both sides.
+  assert.match(source, /userFacingAgentEnabled\s*=\s*(?:true|false)\b/);
   assert.equal(userFacingAgentEnabled, isUserFacingAgentEnabled(source));
 });
