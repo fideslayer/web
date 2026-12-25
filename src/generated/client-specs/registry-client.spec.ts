@@ -1,5 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+// The analytics SDK needs a real browser window; the mint-failure event is checked elsewhere.
+vi.mock("../../product-analytics/product-analytics", () => ({
+  captureProductAnalyticsEvent: vi.fn(),
+}));
+
 beforeEach(() => {
   vi.stubGlobal("window", { __AUTH_SERVICE_BASE_URL__: "https://auth.test" });
 });

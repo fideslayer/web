@@ -1,6 +1,7 @@
 import { auth0Config } from "../config/authConfig";
 import { attributeClientAuthEvent } from "./auth0-diagnostic-attribution";
 import { sendRegistryDiagnostic } from "../../registry/registry-diagnostic-outbox";
+import { captureProductAnalyticsEvent } from "../../product-analytics/product-analytics";
 import {
   clientAuthEvent,
   type TokenFailureDiagnostic,
@@ -38,10 +39,12 @@ export function auth0TokenFailureDiagnostic(
 // A token mint that fails after a 401 can fail for reasons other than Auth0. Log only the fixed failure class and
 // the HTTP status: the error text can carry credentials.
 export function logRegistryMintFailure(error: unknown): void {
-  console.error(
-    "Registry token mint after 401 failed",
-    auth0TokenFailureDiagnostic(error),
-  );
+  // The trace code lets a report find this log line; the analytics event is the metric a dashboard counts.
+  console.error("Registry token mint after 401 failed", {
+    trace: newCorrelationId(),
+    ...auth0TokenFailureDiagnostic(error),
+  });
+  captureProductAnalyticsEvent("registry_token_mint_failed");
 }
 
 export async function reportAuth0TokenFailure(
