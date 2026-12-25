@@ -1,6 +1,7 @@
-/** The gate statuses the registry serves for a commit (its `Verdict` enum, snake_case). */
-export type CoverageGateStatus =
-  "pending" | "approved" | "failed" | "rejected" | "not_covered";
+import type { RegistryVerdict } from "./registry-verdict";
+
+/** The gate statuses the registry serves for a commit (its generated `Verdict` enum). */
+export type CoverageGateStatus = RegistryVerdict;
 
 // Typed as a full record, so a status added to the union must be sorted here too.
 const GATE_STATUS_KIND: Record<CoverageGateStatus, "pending" | "settled"> = {

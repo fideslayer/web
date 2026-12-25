@@ -114,7 +114,7 @@ describe("CoverageSection", () => {
     };
     evidenceError = new ApiError("boom", 500, "");
     const html = renderToStaticMarkup(<CoverageSection />);
-    expect(html).toContain("The verdict could not be loaded");
+    expect(html).toContain("The registry could not answer");
     expect(html).toContain("Trace code");
     expect(html).toContain(">Try again</button>");
     expect(html).not.toContain("PENDING");
@@ -128,7 +128,7 @@ describe("CoverageSection", () => {
     };
     run = { status: "running" };
     const html = renderToStaticMarkup(<CoverageSection />);
-    expect(html).toContain("The verdict could not be loaded");
+    expect(html).toContain("The registry could not answer");
     expect(html).not.toContain("RUNNING</h1>");
     expect(html).not.toContain("NO-GO");
   });

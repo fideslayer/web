@@ -1,66 +1,87 @@
 import { useEffect, useState } from "react";
+import { trace } from "@opentelemetry/api";
 import { AppHeader } from "../../../../../../AppHeader/AppHeader";
+import { ApiError } from "../../../../../../../api-client/apiClient";
+import { causeKeys, registryTraceId } from "./coverage-error-cause";
 import { useCoverageText } from "../../../../../../../components/CoverageVerdict/coverage.translation";
 
 /**
- * Says the verdict could not be read, with a trace code the owner can find in the console.
- * It logs the operation, the HTTP status and the trace code, never the response body.
+ * Says the verdict could not be read. It names the cause, shows the trace code of the
+ * registry request (or a local code when the request never reached the registry), and logs
+ * the operation, the status and the same ids. It never logs the response body.
  * @param operation which read failed
- * @param status the HTTP status, when the registry answered
+ * @param error the error of the read, when there is one
  * @param onRetry reads the verdict again
  * @param unknownStatus the read worked but the status is new to this page, so it asks for a reload
+ * @param inline shows the error under the verdict instead of replacing the page
  */
 export function CoverageErrorState({
   operation,
-  status,
+  error,
   onRetry,
   unknownStatus = false,
+  inline = false,
 }: {
   operation: string;
-  status: number | null;
+  error?: unknown;
   onRetry?: () => void;
   unknownStatus?: boolean;
+  inline?: boolean;
 }) {
   const t = useCoverageText();
+  const status = error instanceof ApiError ? error.status : null;
+  const registryTrace =
+    error instanceof ApiError ? registryTraceId(error.body) : null;
   // One code per mounted error, so the message and the log line match.
-  const [traceCode] = useState(newTraceCode);
+  const [localCode] = useState(newTraceCode);
+  const traceCode = registryTrace ?? localCode;
+  const span = trace.getActiveSpan()?.spanContext();
+  const keys = causeKeys(error, unknownStatus);
   useEffect(() => {
     console.error("[coverage] verdict not shown", {
       traceCode,
+      trace_id: registryTrace ?? span?.traceId ?? null,
+      span_id: span?.spanId ?? null,
       operation,
       status,
     });
-  }, [traceCode, operation, status]);
+  }, [
+    traceCode,
+    registryTrace,
+    span?.traceId,
+    span?.spanId,
+    operation,
+    status,
+  ]);
+  const body = (
+    <div className={inline ? "vcov-main vcov-inline-error" : "vcov-main"}>
+      <h1 className="vcov-word vcov-word-error">{t(keys.title)}</h1>
+      <p className="vcov-reason">{t(keys.body)}</p>
+      <p className="vcov-reason">{t("ui.coverage.errorCheer")}</p>
+      <p className="vcov-kicker">
+        {t("ui.coverage.traceCode", { code: traceCode })}
+      </p>
+      <button
+        className="vcov-button"
+        onClick={unknownStatus ? () => window.location.reload() : onRetry}
+        type="button"
+      >
+        {t(unknownStatus ? "ui.coverage.reload" : "ui.coverage.retry")}
+      </button>
+    </div>
+  );
+  if (inline) {
+    return (
+      <section className="vcov-verdict" role="alert">
+        {body}
+      </section>
+    );
+  }
   return (
     <>
       <AppHeader />
       <section className="vcov-verdict" role="alert">
-        <div className="vcov-main">
-          <h1 className="vcov-word vcov-word-error">
-            {t(
-              unknownStatus
-                ? "ui.coverage.unknownTitle"
-                : "ui.coverage.errorTitle",
-            )}
-          </h1>
-          <p className="vcov-reason">
-            {t(
-              unknownStatus
-                ? "ui.coverage.unknownBody"
-                : "ui.coverage.errorBody",
-            )}
-          </p>
-          <p className="vcov-kicker">
-            {t("ui.coverage.traceCode", { code: traceCode })}
-          </p>
-          <button
-            className="vcov-button"
-            onClick={unknownStatus ? () => window.location.reload() : onRetry}
-            type="button"
-          >
-            {t(unknownStatus ? "ui.coverage.reload" : "ui.coverage.retry")}
-          </button>
-        </div>
+        {body}
       </section>
     </>
   );

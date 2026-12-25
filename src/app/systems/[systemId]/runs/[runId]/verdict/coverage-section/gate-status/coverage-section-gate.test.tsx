@@ -13,6 +13,7 @@ let gate: {
 let run: { status: string } | undefined;
 let otherRun: { status: string } | undefined;
 let evidenceError: unknown = undefined;
+let startError: unknown = undefined;
 vi.mock("next/navigation", () => ({
   useParams: () => ({ systemId: "s1", runId: "r1" }),
   useSearchParams: () => new URLSearchParams("sha=" + "a".repeat(40)),
@@ -44,7 +45,12 @@ vi.mock("../../RunVerdictPage", () => ({
 vi.mock("../coverage-queries", async (importActual) => ({
   ...(await importActual<typeof import("../coverage-queries")>()),
   useCoverageQuery: () => gate,
-  useStartMissingRuns: () => ({ isPending: false, mutate: () => undefined }),
+  useStartMissingRuns: () => ({
+    isPending: false,
+    mutate: () => undefined,
+    isError: startError !== undefined,
+    error: startError,
+  }),
 }));
 
 describe("CoverageSection gate states", () => {
@@ -53,6 +59,7 @@ describe("CoverageSection gate states", () => {
     run = undefined;
     otherRun = undefined;
     evidenceError = undefined;
+    startError = undefined;
   });
 
   it("shows neither word while the run is unknown, it shows an error", () => {
@@ -95,6 +102,14 @@ describe("CoverageSection gate states", () => {
     expect(renderToStaticMarkup(<CoverageSection />)).toContain(
       'role="status"',
     );
+  });
+
+  it("shows a failed start of missing runs under the verdict and keeps its button", () => {
+    gate = { data: { status: "not_covered", coverage: AUTH_SERVICE_263 } };
+    startError = new ApiError("start failed", 503, "{}");
+    const html = renderToStaticMarkup(<CoverageSection />);
+    expect(html).toContain("The registry could not answer");
+    expect(html).toContain("Start 2 missing runs");
   });
 
   it.each(["failed", "rejected", "not_covered"])(

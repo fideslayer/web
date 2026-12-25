@@ -1,5 +1,5 @@
 // cspell:disable
-// Texts for gate states: a refused gate and a status this page does not know.
+// Texts for gate states: a refused gate, a status this page does not know, and the read errors.
 export const COVERAGE_STATE_EN = {
   "ui.coverage.reasonGateFailed": "The gate failed for this commit.",
   "ui.coverage.reasonGateRejected":
@@ -9,6 +9,15 @@ export const COVERAGE_STATE_EN = {
   "ui.coverage.unknownBody":
     "The registry sent a status this page does not know yet. Reload the page to get the newest version.",
   "ui.coverage.reload": "Reload page",
+  "ui.coverage.errorForbiddenTitle": "You cannot see this verdict",
+  "ui.coverage.errorForbiddenBody":
+    "Ask the owner of this system for access, then try again.",
+  "ui.coverage.errorServerTitle": "The registry could not answer",
+  "ui.coverage.errorServerBody":
+    "This is a problem on our side. Try again in a moment.",
+  "ui.coverage.errorNetworkTitle": "We could not reach the registry",
+  "ui.coverage.errorNetworkBody": "Check your connection, then try again.",
+  "ui.coverage.errorCheer": "Nothing is lost.",
 };
 
 export const COVERAGE_STATE_LOCALES: Record<string, Record<string, string>> = {
@@ -22,6 +31,15 @@ export const COVERAGE_STATE_LOCALES: Record<string, Record<string, string>> = {
     "ui.coverage.unknownBody":
       "El registro envió un estado que esta página aún no conoce. Recarga la página para obtener la versión más reciente.",
     "ui.coverage.reload": "Recargar la página",
+    "ui.coverage.errorForbiddenTitle": "No puedes ver este veredicto",
+    "ui.coverage.errorForbiddenBody":
+      "Pide acceso al propietario de este sistema y vuelve a intentarlo.",
+    "ui.coverage.errorServerTitle": "El registro no pudo responder",
+    "ui.coverage.errorServerBody":
+      "El problema es de nuestro lado. Inténtalo de nuevo en un momento.",
+    "ui.coverage.errorNetworkTitle": "No pudimos conectar con el registro",
+    "ui.coverage.errorNetworkBody": "Revisa tu conexión y vuelve a intentarlo.",
+    "ui.coverage.errorCheer": "No se perdió nada.",
   },
   he: {
     "ui.coverage.reasonGateFailed": "השער נכשל עבור ה-commit הזה.",
@@ -31,6 +49,13 @@ export const COVERAGE_STATE_LOCALES: Record<string, Record<string, string>> = {
     "ui.coverage.unknownBody":
       "ה-registry שלח סטטוס שהדף הזה עדיין לא מכיר. צריך לטעון את הדף מחדש כדי לקבל את הגרסה העדכנית.",
     "ui.coverage.reload": "לטעון את הדף מחדש",
+    "ui.coverage.errorForbiddenTitle": "אין לך הרשאה לראות את פסק הדין הזה",
+    "ui.coverage.errorForbiddenBody": "בקש גישה מבעל המערכת הזו, ואז נסה שוב.",
+    "ui.coverage.errorServerTitle": "ה-registry לא הצליח לענות",
+    "ui.coverage.errorServerBody": "הבעיה אצלנו. אפשר לנסות שוב בעוד רגע.",
+    "ui.coverage.errorNetworkTitle": "לא הצלחנו להתחבר ל-registry",
+    "ui.coverage.errorNetworkBody": "בדוק את החיבור, ואז נסה שוב.",
+    "ui.coverage.errorCheer": "שום דבר לא אבד.",
   },
   hi: {
     "ui.coverage.reasonGateFailed": "इस commit के लिए गेट विफल रहा।",
@@ -41,5 +66,14 @@ export const COVERAGE_STATE_LOCALES: Record<string, Record<string, string>> = {
     "ui.coverage.unknownBody":
       "registry ने ऐसी स्थिति भेजी जिसे यह पेज अभी नहीं पहचानता। नया संस्करण पाने के लिए पेज फिर से लोड करें।",
     "ui.coverage.reload": "पेज फिर से लोड करें",
+    "ui.coverage.errorForbiddenTitle": "आप यह निर्णय नहीं देख सकते",
+    "ui.coverage.errorForbiddenBody":
+      "इस सिस्टम के मालिक से पहुँच माँगें, फिर फिर से कोशिश करें।",
+    "ui.coverage.errorServerTitle": "registry जवाब नहीं दे सका",
+    "ui.coverage.errorServerBody":
+      "यह समस्या हमारी तरफ़ से है। थोड़ी देर में फिर कोशिश करें।",
+    "ui.coverage.errorNetworkTitle": "हम registry तक नहीं पहुँच सके",
+    "ui.coverage.errorNetworkBody": "अपना कनेक्शन जाँचें, फिर फिर से कोशिश करें।",
+    "ui.coverage.errorCheer": "कुछ भी खोया नहीं है।",
   },
 };

@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import { AppHeader } from "../../../../../../AppHeader/AppHeader";
-import { ApiError } from "../../../../../../../api-client/apiClient";
 import { CoverageVerdict } from "../../../../../../../components/CoverageVerdict/CoverageVerdict";
 import { ProposalList } from "./proposal-list/ProposalList";
 import { ReportMissLink } from "../../../../../../../components/ReportMissLink/ReportMissLink";
@@ -56,7 +55,7 @@ export function CoverageSection() {
         key={gate.errorUpdatedAt}
         onRetry={retryGate}
         operation="gate read"
-        status={statusOf(gate.error)}
+        error={gate.error}
       />
     );
   }
@@ -65,24 +64,14 @@ export function CoverageSection() {
   const items = gate.data?.coverage;
   if (!items || items.length === 0) return <RunVerdictPage />;
   if (kind === "unknown") {
-    return (
-      <CoverageErrorState
-        operation="unknown gate status"
-        status={null}
-        unknownStatus
-      />
-    );
+    return <CoverageErrorState operation="unknown gate status" unknownStatus />;
   }
   // A pending gate is not a verdict. PENDING means no run of this commit is working.
   if (kind === "pending" && pendingWord.kind !== "word") {
     if (pendingWord.kind === "loading") return <CoverageLoadingState />;
     if (pendingWord.kind === "unknown") {
       return (
-        <CoverageErrorState
-          operation="unknown run status"
-          status={null}
-          unknownStatus
-        />
+        <CoverageErrorState operation="unknown run status" unknownStatus />
       );
     }
     return (
@@ -90,7 +79,7 @@ export function CoverageSection() {
         key={pendingWord.errorUpdatedAt}
         onRetry={pendingWord.retry}
         operation="run evidence read"
-        status={statusOf(pendingWord.error)}
+        error={pendingWord.error}
       />
     );
   }
@@ -113,14 +102,18 @@ export function CoverageSection() {
             : undefined
         }
       />
+      {start.isError ? (
+        <CoverageErrorState
+          inline
+          operation="start missing runs"
+          error={start.error}
+          onRetry={() => start.mutate()}
+        />
+      ) : null}
       <ProposalList plan={evidence?.run.plan} runId={runId} />
       <ReportMissLink
         href={APP_PATHS.systemMissNew(systemId) + "?sha=" + sha}
       />
     </>
   );
-}
-
-function statusOf(error: unknown): number | null {
-  return error instanceof ApiError ? error.status : null;
 }
