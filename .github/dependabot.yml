@@ -5,7 +5,8 @@ updates:
     schedule:
       interval: weekly
     # Remove when https://github.com/fideslayer/web/issues/1222 is unblocked.
-    # These upgrades push the route over the 1024 KiB gzip budget.
+    # These upgrades push the heaviest route (the largest route group measured by
+    # `pnpm check:chunks`) over the 1024 KiB gzip budget.
     ignore:
       - dependency-name: "@copilotkit/*"
       - dependency-name: "@ag-ui/*"
