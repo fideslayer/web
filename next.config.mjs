@@ -29,7 +29,6 @@ const publicClientEnvironment = Object.fromEntries(
     process.env[name] ?? process.env[`NEXT_PUBLIC_${name}`],
   ]),
 );
-// The agent proxy only exists while the user-facing agent is on (src/agent/agentRuntime.ts).
 const agentRuntimeOrigin =
   process.env.AGENT_RUNTIME_ORIGIN ??
   process.env.VITE_AGENT_RUNTIME_ORIGIN ??
@@ -61,6 +60,7 @@ const nextConfig = {
         source: "/.well-known/oauth-authorization-server",
         destination: "/api/oauth-authorization-server",
       },
+      // The agent proxy only exists while the user-facing agent is on (src/agent/agentRuntime.ts).
       ...(userFacingAgentEnabled
         ? [
             {
