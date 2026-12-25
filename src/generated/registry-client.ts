@@ -39,14 +39,20 @@ async function sendWithRetryOn401(request: Request): Promise<Response> {
     logRegistryMintFailure(error);
     return response;
   }
-  const { baseUrl, token } = access;
+  const { baseUrl, token, workspaceId } = access;
   // After a sign-out there is no token: the original 401 stands. The URL already holds the registry path, so retry
-  // only when the new access has the same registry origin.
-  if (!token || !retry.url.startsWith(`${baseUrl}/`)) return response;
+  // only with a token of the same workspace, on the same registry.
+  if (
+    !token ||
+    workspaceId !== workspaceUsed ||
+    !retry.url.startsWith(`${baseUrl}/`)
+  ) {
+    return response;
+  }
   void response.body?.cancel();
   const hasBody = retry.method !== "GET" && retry.method !== "HEAD";
   const headers = new Headers(retry.headers);
-  if (token) headers.set("Authorization", `Bearer ${token}`);
+  headers.set("Authorization", `Bearer ${token}`);
   return globalThis.fetch(
     new Request(retry.url, {
       method: retry.method,

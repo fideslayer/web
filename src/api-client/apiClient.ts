@@ -55,8 +55,10 @@ export async function requestApi<T>(
   ) {
     clearRegistryAccess();
     // If no new token can be minted (sign-out included), the original 401 is reported below, as before.
+    // The retry reads the active workspace, so it must still be the one whose token was sent.
     const reminted = await getRegistryAccess().then(
-      (access) => access.token !== null,
+      (access) =>
+        access.token !== null && activeRegistryWorkspaceId() === workspaceId,
       (error: unknown) => {
         logRegistryMintFailure(error);
         return false;
