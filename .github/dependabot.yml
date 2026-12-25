@@ -5,13 +5,28 @@ updates:
     schedule:
       interval: weekly
     # Remove when https://github.com/fideslayer/web/issues/1222 is unblocked.
-    # These upgrades push the route over the 1024 KiB gzip budget.
+    # These upgrades push the heaviest route (the largest route group measured by
+    # `pnpm check:chunks`) over the 1024 KiB gzip budget.
     ignore:
       - dependency-name: "@copilotkit/*"
       - dependency-name: "@ag-ui/*"
       - dependency-name: "react-resizable-panels"
+      # Held back: @opentelemetry/api 1.10 is outside the peer range of the SDK 2.x
+      # packages. Remove this entry when the SDK accepts api 1.10 (tracked in #1222).
+      - dependency-name: "@opentelemetry/api"
+        versions: [">=1.10.0"]
     groups:
       npm-minor-and-patch:
+        exclude-patterns:
+          - "@opentelemetry/*"
+        update-types:
+          - minor
+          - patch
+      # OpenTelemetry packages move together: a lone bump of @opentelemetry/api
+      # fails the peer range of the SDK 2.x packages (see issue 1222).
+      npm-opentelemetry:
+        patterns:
+          - "@opentelemetry/*"
         update-types:
           - minor
           - patch

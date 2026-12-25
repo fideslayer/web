@@ -149,6 +149,11 @@ test("environment management page explains impact and keeps save actions clear",
     /ui\.env\.useInRun/,
     "page should connect management back to the run setup chooser",
   );
+  assert.match(
+    environmentRunImpact,
+    /<section\s+className="environment-run-impact"/,
+    "run impact must not be an aside: the app shell gives every aside its own grid area and full height",
+  );
 });
 test("environment prompts do not carry access policies", () => {
   const apiTypes = read("apiTypes.ts");
