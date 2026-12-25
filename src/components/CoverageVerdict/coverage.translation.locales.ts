@@ -32,6 +32,7 @@ export const COVERAGE_LOCALES: Record<string, Record<string, string>> = {
     "ui.coverage.rule":
       "Go solo cuando cada área cambiada tiene una comprobación aprobada con evidencia. Una comprobación ausente es No-Go, no un pase.",
     "ui.coverage.whoSaidPass": "Quién dio el pase",
+    "ui.coverage.reviewerAgentOtherMember": "Agente de otro miembro",
     "ui.coverage.reviewerAgent": "Agente de {owner}",
     "ui.coverage.reviewerAgentUnknownOwner":
       "Agente de un propietario desconocido",
@@ -79,6 +80,7 @@ export const COVERAGE_LOCALES: Record<string, Record<string, string>> = {
     "ui.coverage.rule":
       "Go רק כשלכל אזור ששונה יש בדיקה שעברה עם ראיות. בדיקה חסרה היא No-Go, לא מעבר.",
     "ui.coverage.whoSaidPass": "מי אישר",
+    "ui.coverage.reviewerAgentOtherMember": "הסוכן של חבר אחר",
     "ui.coverage.reviewerAgent": "הסוכן של {owner}",
     "ui.coverage.reviewerAgentUnknownOwner": "סוכן של בעלים לא ידוע",
     "ui.coverage.reviewerHuman": "{name}",
@@ -125,6 +127,7 @@ export const COVERAGE_LOCALES: Record<string, Record<string, string>> = {
     "ui.coverage.rule":
       "Go तभी जब हर बदले गए क्षेत्र की प्रमाण सहित जांच पास हो। गायब जांच No-Go है, पास नहीं।",
     "ui.coverage.whoSaidPass": "किसने पास कहा",
+    "ui.coverage.reviewerAgentOtherMember": "किसी अन्य सदस्य का एजेंट",
     "ui.coverage.reviewerAgent": "{owner} का एजेंट",
     "ui.coverage.reviewerAgentUnknownOwner": "अज्ञात स्वामी का एजेंट",
     "ui.coverage.reviewerHuman": "{name}",

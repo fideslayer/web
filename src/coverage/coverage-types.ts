@@ -32,6 +32,8 @@ export type Reviewer = {
   reviewer_kind: "agent" | "human";
   reviewed_display_name: string | null;
   on_behalf_of_name: string | null;
+  /** The registry holds an owner id, even when it sends no name. */
+  owner_known: boolean;
   self_approved: boolean;
 };
 

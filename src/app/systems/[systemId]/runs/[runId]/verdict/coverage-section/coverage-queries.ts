@@ -97,6 +97,7 @@ export function readReviewer(
     reviewer_kind: kind,
     reviewed_display_name: evidence.reviewed_display_name ?? null,
     on_behalf_of_name: evidence.on_behalf_of_name || viewerName || null,
+    owner_known: Boolean(ownerId),
     self_approved: evidence.self_approved ?? false,
   };
 }

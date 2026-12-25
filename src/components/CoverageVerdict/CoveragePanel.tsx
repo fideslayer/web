@@ -38,7 +38,9 @@ export function CoveragePanel({
         })
       : reviewer.on_behalf_of_name
         ? t("ui.coverage.reviewerAgent", { owner: reviewer.on_behalf_of_name })
-        : t("ui.coverage.reviewerAgentUnknownOwner");
+        : reviewer.owner_known
+          ? t("ui.coverage.reviewerAgentOtherMember")
+          : t("ui.coverage.reviewerAgentUnknownOwner");
   return (
     // A div, not <aside>: the app shell styles every aside as a grid area.
     <div

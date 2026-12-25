@@ -29,6 +29,7 @@ const BASE_EN = {
   "ui.coverage.whoSaidPass": "Who said pass",
   "ui.coverage.reviewerAgent": "{owner}'s Agent",
   "ui.coverage.reviewerAgentUnknownOwner": "Agent of an unknown owner",
+  "ui.coverage.reviewerAgentOtherMember": "Another member's Agent",
   "ui.coverage.reviewerHuman": "{name}",
   "ui.coverage.reviewerNone": "Nobody has reviewed this run.",
   "ui.coverage.selfApproved": "The agent reviewed its own run.",

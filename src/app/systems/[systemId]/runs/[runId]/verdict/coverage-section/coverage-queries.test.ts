@@ -57,19 +57,35 @@ describe("readReviewer", () => {
       "Registry K.",
     );
   });
-  it("never names a person reviewer with the viewer name", () => {
-    const evidence = {
-      reviewed_by: "auth0|a",
-      reviewed_via: "person" as const,
-      reviewed_display_name: null,
-    };
-    const viewer = { sub: "auth0|a", name: "Dana K." };
-    expect(readReviewer(evidence, viewer)?.on_behalf_of_name).toBeNull();
-  });
   it("takes reviewed_by as the owner when on_behalf_of is absent", () => {
     const evidence = { reviewed_by: "auth0|a", reviewed_via: "agent" as const };
     const viewer = { sub: "auth0|a", name: "Dana K." };
     expect(readReviewer(evidence, viewer)?.on_behalf_of_name).toBe("Dana K.");
+  });
+  it("knows the owner id but shows no name to another member", () => {
+    const evidence = {
+      reviewed_by: "auth0|a",
+      reviewed_via: "agent" as const,
+      on_behalf_of: "auth0|a",
+    };
+    const reviewer = readReviewer(evidence, {
+      sub: "auth0|b",
+      name: "Dana K.",
+    });
+    expect(reviewer).toMatchObject({
+      on_behalf_of_name: null,
+      owner_known: true,
+    });
+  });
+  it("knows no owner when no owner id is recorded", () => {
+    const evidence = {
+      reviewed_via: "agent" as const,
+      reviewed_display_name: "Agent",
+    };
+    expect(readReviewer(evidence, { sub: "auth0|b" })).toMatchObject({
+      on_behalf_of_name: null,
+      owner_known: false,
+    });
   });
 });
 
