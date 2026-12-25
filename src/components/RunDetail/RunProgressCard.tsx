@@ -61,7 +61,8 @@ export function RunProgressCard({ evidence }: { evidence: Evidence }) {
                 {stateText(step)}
                 {step.label}
               </strong>
-              <small>{step.detail}</small>
+              {/* The detail tells of work in progress, which is wrong for a step with no record. */}
+              {step.state !== "incomplete" && <small>{step.detail}</small>}
               {step.proof && <em>{step.proof}</em>}
             </div>
           </li>

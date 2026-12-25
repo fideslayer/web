@@ -84,7 +84,7 @@ it.each<[string, Evidence, string[][]]>([
 });
 
 describe("RunProgressCard", () => {
-  it("shows 'not completed' as visible text next to an icon", () => {
+  it("shows 'not completed' as visible text, with an icon and without the detail of work in progress", () => {
     const step = render(doneWithoutEvidence).match(
       /<li class="incomplete".*?<\/li>/s,
     )?.[0];
@@ -92,6 +92,7 @@ describe("RunProgressCard", () => {
     expect(step).toContain(
       "<strong>not completed: Collecting evidence</strong>",
     );
+    expect(step).not.toContain("are being gathered");
   });
 
   it("renders the state words in Hebrew", () => {
