@@ -143,7 +143,7 @@ export function checkWiringSettingsAndAuth() {
   assert.match(mcpAuthorizationRoute, /lazy\(/);
   assert.match(
     mcpAuthorizationRoute,
-    /import\("..\/components\/McpAuthorizationPage\/McpAuthorizationPage"\)/,
+    /import\("\.\.\/components\/McpAuthorizationPage\/McpAuthorizationPage"\)/,
   );
   assert.match(mcpAuthorizationRoute, /<LazyMcpAuthorizationPage\b/);
 
