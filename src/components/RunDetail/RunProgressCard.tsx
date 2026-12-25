@@ -71,7 +71,7 @@ export function RunProgressCard({ evidence }: { evidence: Evidence }) {
   );
 }
 
-// The registry has no "Starting agent" record for a local agent. A step before a completed step is complete, also with no record.
+// The registry has no "Starting agent" record for a local agent. A later completed step proves that the agent started.
 // Any other "pending" on an ended run has no record, so it must not read as work to come.
 function endedStepState(
   { phase, state }: RunProgressItem,
@@ -80,7 +80,7 @@ function endedStepState(
   const passed = later.some(
     (next) => next.phase !== "report_ready" && next.state === "complete",
   );
-  if (passed && phase !== "report_ready") return "complete";
+  if (passed && phase === "starting_agent") return "complete";
   return state === "pending" ? "incomplete" : state;
 }
 

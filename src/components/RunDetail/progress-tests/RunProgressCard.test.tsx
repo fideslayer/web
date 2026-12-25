@@ -115,6 +115,19 @@ describe("RunProgressCard", () => {
     },
   );
 
+  it("keeps 'Running checks' blocked when the evidence of a failed run is complete", () => {
+    const states: Record<string, "blocked" | "complete"> = {
+      running_checks: "blocked",
+      collecting_evidence: "complete",
+    };
+    const run_progress = failedEvidence.run_progress.map((item) => ({
+      ...item,
+      state: states[item.phase] ?? item.state,
+    }));
+    const { steps } = announced(render({ ...failedEvidence, run_progress }));
+    expect(steps[2]).toEqual(["blocked", "blocked: Running checks"]);
+  });
+
   it("renders the state words in Hebrew", () => {
     const html = render(runningEvidenceHebrew, "he");
     expect(text(html)).toContain("הושלם: נכנסה לתור ההרצה");
