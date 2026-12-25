@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import { afterEach, expect, test, vi } from "vitest";
 import { page } from "vitest/browser";
 import { I18nProvider } from "../../i18n";
-import { EmailCodeError, sendEmailCode } from "../email-code";
+import { SignInError, sendEmailCode } from "../email-code";
 import { UniversalEmailSignIn } from "./UniversalEmailSignIn";
 
 vi.mock("../email-code", async (importOriginal) => ({
@@ -102,7 +102,7 @@ test("Email me a code sends the code and opens the code entry", async () => {
 });
 
 test("a failed code send stays on the email step and says so", async () => {
-  sendMock.mockRejectedValueOnce(new EmailCodeError("error"));
+  sendMock.mockRejectedValueOnce(new SignInError("error"));
   mount();
 
   await page.getByLabelText("Email address").fill("dev@acme.dev");

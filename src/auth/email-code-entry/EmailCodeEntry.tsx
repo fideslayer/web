@@ -3,10 +3,12 @@ import { useEffect, useState } from "react";
 import {
   EMAIL_CODE_COOLDOWN_SECONDS,
   EMAIL_CODE_LENGTH,
-  EmailCodeError,
+  SignInError,
+  isUserCodeMistake,
   sendEmailCode,
   verifyEmailCode,
 } from "../email-code";
+import { reportSignInFailure } from "../diagnostics/auth0-token-diagnostics";
 import type { EmailCodeStatus } from "./EmailCodeStatusLine";
 import { EmailCodeEntryView } from "./EmailCodeEntryView";
 
@@ -51,7 +53,8 @@ export function EmailCodeEntry({
         loginWithRedirect,
       });
     } catch (error) {
-      const state = error instanceof EmailCodeError ? error.state : "error";
+      if (!isUserCodeMistake(error)) void reportSignInFailure(error);
+      const state = error instanceof SignInError ? error.state : "error";
       // A wrong code stays visible so the user can fix it. Expired and too-many states clear it.
       if (state !== "wrong" && state !== "error") setCode("");
       setStatus(state);
@@ -66,7 +69,8 @@ export function EmailCodeEntry({
       setCooldownSeconds(EMAIL_CODE_COOLDOWN_SECONDS);
       setStatus("sent");
     } catch (error) {
-      setStatus(error instanceof EmailCodeError ? error.state : "error");
+      void reportSignInFailure(error);
+      setStatus(error instanceof SignInError ? error.state : "error");
     }
   };
 
