@@ -257,10 +257,65 @@ describe("registry client after a rejected token", () => {
 
     expect(response.status).toBe(401);
     expect(consoleError).toHaveBeenCalledWith(
-      "Auth0 token acquisition failed",
-      expect.objectContaining({ failure: expect.any(String) }),
+      "Registry token mint after 401 failed",
+      expect.objectContaining({ error: expect.any(String) }),
     );
     expect(JSON.stringify(consoleError.mock.calls)).not.toContain("user-token");
     consoleError.mockRestore();
+  }, 60_000);
+
+  it("does not retry a POST in a new workspace after a switch, and keeps the new workspace's token", async () => {
+    const registryCalls: string[] = [];
+    const {
+      setActiveRegistryWorkspace,
+      getRegistryAccess,
+      currentRegistryAccess,
+    } = await import("../../registry/registry-access");
+    const fetchMock = vi.fn(async (input: Request | string) => {
+      const url = typeof input === "string" ? input : input.url;
+      const mint = /\/workspaces\/(ws-[ab])\/registry-token/.exec(url);
+      if (mint) {
+        const workspace = mint[1];
+        return Response.json({
+          access_token: `token-${workspace}`,
+          audience: `https://registry-${workspace}.example`,
+          expires_in: 600,
+          workspace_id: workspace,
+        });
+      }
+      registryCalls.push(url);
+      if (registryCalls.length === 1) {
+        // The switch happens while the POST is in flight. Workspace B gets its own token before the 401 arrives.
+        setActiveRegistryWorkspace("ws-b");
+        await getRegistryAccess();
+        return new Response(null, { status: 401 });
+      }
+      return new Response("{}", {
+        headers: { "content-type": "application/json" },
+        status: 200,
+      });
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    vi.stubGlobal("location", { origin: "http://web.test" });
+    const { registryClient, setRegistryAccessTokenProvider } =
+      await import("../registry-client");
+
+    setRegistryAccessTokenProvider(async () => "user-token");
+    setActiveRegistryWorkspace("ws-a");
+    const { response } = await registryClient.POST("/api/v1/systems", {
+      body: { name: "Lab", workspace_id: "ws-a" },
+    });
+
+    expect(response.status).toBe(401);
+    expect(registryCalls).toEqual([
+      "https://registry-ws-a.example/api/v1/systems",
+    ]);
+    expect(currentRegistryAccess()?.token).toBe("token-ws-b");
+    const mints = fetchMock.mock.calls.filter(([input]) =>
+      (typeof input === "string" ? input : input.url).includes(
+        "/registry-token",
+      ),
+    );
+    expect(mints).toHaveLength(2);
   }, 60_000);
 });

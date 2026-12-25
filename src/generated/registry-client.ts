@@ -1,14 +1,12 @@
 import createClient from "openapi-fetch";
 import type { paths } from "./registry";
 import {
-  auth0TokenFailureDiagnostic,
-  reportAuth0TokenFailure,
-} from "../auth/diagnostics/auth0-token-diagnostics";
-import {
+  activeRegistryWorkspaceId,
   clearRegistryAccess,
   getRegistryAccess,
   setRegistryUserTokenProvider,
 } from "../registry/registry-access";
+import { logRegistryMintFailure } from "../registry/registry-mint-failure";
 
 type AccessTokenProvider = () => Promise<string | null>;
 
@@ -22,18 +20,20 @@ export const registryClient = createClient<paths>({
 // The global fetch is resolved per call, so a replaced one (tests, polyfills) is honored.
 async function sendWithRetryOn401(request: Request): Promise<Response> {
   const retry = request.clone();
+  const workspaceAtStart = activeRegistryWorkspaceId();
   const response = await globalThis.fetch(request);
   if (response.status !== 401 || !retry.headers.has("authorization")) {
     return response;
   }
+  // After a workspace switch the 401 belongs to the old registry: keep the new workspace's token and do not retry.
+  if (activeRegistryWorkspaceId() !== workspaceAtStart) return response;
   clearRegistryAccess();
   // If a new token cannot be minted, the original 401 response is returned, as before.
   let access: Awaited<ReturnType<typeof getRegistryAccess>>;
   try {
     access = await getRegistryAccess();
   } catch (error: unknown) {
-    // The original 401 is returned; the failed mint is recorded without its text (it may carry credentials).
-    void reportAuth0TokenFailure(auth0TokenFailureDiagnostic(error), "api");
+    logRegistryMintFailure(error);
     return response;
   }
   const { baseUrl, token } = access;

@@ -1,12 +1,10 @@
 import {
-  auth0TokenFailureDiagnostic,
-  reportAuth0TokenFailure,
-} from "../auth/diagnostics/auth0-token-diagnostics";
-import {
+  activeRegistryWorkspaceId,
   clearRegistryAccess,
   getRegistryAccess,
   setRegistryUserTokenProvider,
 } from "../registry/registry-access";
+import { logRegistryMintFailure } from "../registry/registry-mint-failure";
 
 type AccessTokenProvider = () => Promise<string | null>;
 
@@ -36,6 +34,7 @@ export async function requestApi<T>(
   canRetry = true,
 ): Promise<T> {
   const { baseUrl, token } = await getRegistryAccess();
+  const workspaceAtStart = activeRegistryWorkspaceId();
   const response = await fetch(`${baseUrl}${apiPathPrefix}${path}`, {
     ...init,
     headers: {
@@ -45,13 +44,19 @@ export async function requestApi<T>(
     },
   });
   // A rejected scoped token (revoked, or the workspace membership changed) is dropped; the call retries once with a new one.
-  if (response.status === 401 && token && canRetry) {
+  // After a workspace switch the 401 belongs to the old registry: no retry, and the new workspace's token stays.
+  if (
+    response.status === 401 &&
+    token &&
+    canRetry &&
+    activeRegistryWorkspaceId() === workspaceAtStart
+  ) {
     clearRegistryAccess();
     // If a new token cannot be minted, the original 401 is reported below, as before.
     const reminted = await getRegistryAccess().then(
       () => true,
       (error: unknown) => {
-        void reportAuth0TokenFailure(auth0TokenFailureDiagnostic(error), "api");
+        logRegistryMintFailure(error);
         return false;
       },
     );

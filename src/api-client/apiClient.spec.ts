@@ -82,4 +82,49 @@ describe("requestApi after a rejected token", () => {
     expect(error).toHaveProperty("status", 401);
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
+
+  it("does not retry in a new workspace after a switch, and keeps the new workspace's token", async () => {
+    const registryCalls: string[] = [];
+    const {
+      setActiveRegistryWorkspace,
+      getRegistryAccess,
+      currentRegistryAccess,
+    } = await import("../registry/registry-access");
+    const fetchMock = vi.fn(async (input: Request | string) => {
+      const url = typeof input === "string" ? input : input.url;
+      const mint = /\/workspaces\/(ws-[ab])\/registry-token/.exec(url);
+      if (mint) {
+        const workspace = mint[1];
+        return Response.json({
+          access_token: `token-${workspace}`,
+          audience: `https://registry-${workspace}.example`,
+          expires_in: 600,
+          workspace_id: workspace,
+        });
+      }
+      registryCalls.push(url);
+      if (registryCalls.length === 1) {
+        // The switch happens while the POST is in flight. Workspace B gets its own token before the 401 arrives.
+        setActiveRegistryWorkspace("ws-b");
+        await getRegistryAccess();
+        return new Response(null, { status: 401 });
+      }
+      return Response.json([]);
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const { requestApi, setAccessTokenProvider, ApiError } =
+      await import("./apiClient");
+
+    setAccessTokenProvider(async () => "user-token");
+    setActiveRegistryWorkspace("ws-a");
+    const error = await requestApi("/systems", { method: "POST" }).catch(
+      (caught: unknown) => caught,
+    );
+
+    expect(error).toBeInstanceOf(ApiError);
+    expect(error).toHaveProperty("status", 401);
+    expect(registryCalls).toHaveLength(1);
+    expect(registryCalls[0]).toContain("https://registry-ws-a.example");
+    expect(currentRegistryAccess()?.token).toBe("token-ws-b");
+  });
 });
