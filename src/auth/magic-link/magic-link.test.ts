@@ -68,19 +68,28 @@ test("sends the SDK state, nonce and PKCE challenge with the magic link request"
   expect(localStorage.getItem(SAVED_TX_KEY)).toBe(SAVED_TX);
 });
 
-test("rejects with the Auth0 error description", async () => {
+test("rejects with a typed error that holds the status and code, not the provider text", async () => {
   const { sendMagicLink } = await import("./magic-link");
   const fetchImpl = vi.fn<typeof fetch>(() =>
     Promise.resolve(
-      new Response(JSON.stringify({ error_description: "bad email" }), {
-        status: 400,
-      }),
+      new Response(
+        JSON.stringify({
+          error: "bad_request",
+          error_description: "bad email",
+        }),
+        { status: 400 },
+      ),
     ),
   );
 
-  await expect(
-    sendMagicLink("bad", "/", fakeLoginWithRedirect(), fetchImpl),
-  ).rejects.toThrow("bad email");
+  const result = sendMagicLink("bad", "/", fakeLoginWithRedirect(), fetchImpl);
+
+  await expect(result).rejects.not.toThrow("bad email");
+  await expect(result).rejects.toMatchObject({
+    name: "SignInError",
+    error: "bad_request",
+    statusCode: 400,
+  });
 });
 
 test("restores the SDK transaction when the callback state matches", async () => {

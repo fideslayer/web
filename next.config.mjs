@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { userFacingAgentEnabled } from "./scripts/agent-runtime-flag/agent-runtime-flag.mjs";
 
 const clientEnvironmentNames = [
   "VITE_AGENT_RUNTIME_ORIGIN",
@@ -28,10 +28,6 @@ const publicClientEnvironment = Object.fromEntries(
     `NEXT_PUBLIC_${name}`,
     process.env[name] ?? process.env[`NEXT_PUBLIC_${name}`],
   ]),
-);
-// The agent proxy only exists while the user-facing agent is on (src/agent/agentRuntime.ts).
-const userFacingAgentEnabled = /userFacingAgentEnabled\s*=\s*true/.test(
-  readFileSync(new URL("./src/agent/agentRuntime.ts", import.meta.url), "utf8"),
 );
 const agentRuntimeOrigin =
   process.env.AGENT_RUNTIME_ORIGIN ??
@@ -64,6 +60,15 @@ const nextConfig = {
         source: "/.well-known/oauth-authorization-server",
         destination: "/api/oauth-authorization-server",
       },
+      ...(process.env.API_ORIGIN
+        ? [
+            {
+              source: "/api/v1/client-auth/diagnostics",
+              destination: `${process.env.API_ORIGIN}/api/v1/client-auth/diagnostics`,
+            },
+          ]
+        : []),
+      // The agent proxy only exists while the user-facing agent is on (src/agent/agentRuntime.ts).
       ...(userFacingAgentEnabled
         ? [
             {

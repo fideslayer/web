@@ -148,6 +148,8 @@ export const TRANSLATIONS_HE = {
   "ui.runs.none": "אין עדיין הרצות.",
   "ui.runs.noActive": "אין הרצות פעילות.",
   "ui.runs.agent": "סוכן {score}",
+  "ui.runs.agentLabel": "סוכן",
+  "ui.runs.agents": "סוכנים",
   "ui.runs.archived": "בארכיון",
   "ui.runs.flows": "זרימות",
   "ui.runs.viewFlow": "הצגת זרימה: {name}",
