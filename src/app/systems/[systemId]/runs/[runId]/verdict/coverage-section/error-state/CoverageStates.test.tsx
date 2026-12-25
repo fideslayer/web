@@ -48,6 +48,26 @@ describe("CoverageErrorState", () => {
     expect(html).toContain("Starting the missing runs failed");
   });
 
+  it("names a run or commit the registry does not know", () => {
+    const html = renderToStaticMarkup(
+      <CoverageErrorState
+        operation="gate read"
+        error={new ApiError("no", 404, "{}")}
+      />,
+    );
+    expect(html).toContain("The registry does not know this run or commit");
+  });
+
+  it("names the status of other registry failures", () => {
+    const html = renderToStaticMarkup(
+      <CoverageErrorState
+        operation="gate read"
+        error={new ApiError("odd", 422, "{}")}
+      />,
+    );
+    expect(html).toContain("The registry answered with status 422");
+  });
+
   it("does not call a bug a network failure", () => {
     const html = renderToStaticMarkup(
       <CoverageErrorState

@@ -63,7 +63,7 @@ export function CoverageErrorState({
       ) : (
         <h1 className="vcov-word vcov-word-error">{t(keys.title)}</h1>
       )}
-      <p className="vcov-reason">{t(keys.body)}</p>
+      <p className="vcov-reason">{t(keys.body, keys.params)}</p>
       <p className="vcov-reason">{t("ui.coverage.errorCheer")}</p>
       <p className="vcov-kicker">
         {t("ui.coverage.traceCode", { code: traceCode })}

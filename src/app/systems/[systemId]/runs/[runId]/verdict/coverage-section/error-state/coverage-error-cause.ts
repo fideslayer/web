@@ -23,7 +23,11 @@ export function registryTraceId(body: string): string | null {
 export function causeKeys(
   error: unknown,
   unknownStatus: boolean,
-): { title: CoverageTextKey; body: CoverageTextKey } {
+): {
+  title: CoverageTextKey;
+  body: CoverageTextKey;
+  params?: { status: number };
+} {
   if (unknownStatus) {
     return {
       title: "ui.coverage.unknownTitle",
@@ -37,12 +41,24 @@ export function causeKeys(
         body: "ui.coverage.errorForbiddenBody",
       };
     }
+    if (error.status === 404) {
+      return {
+        title: "ui.coverage.errorNotFoundTitle",
+        body: "ui.coverage.errorNotFoundBody",
+      };
+    }
     if (error.status >= 500) {
       return {
         title: "ui.coverage.errorServerTitle",
-        body: "ui.coverage.errorServerBody",
+        body: "ui.coverage.errorStatusBody",
+        params: { status: error.status },
       };
     }
+    return {
+      title: "ui.coverage.errorTitle",
+      body: "ui.coverage.errorStatusBody",
+      params: { status: error.status },
+    };
   }
   // A fetch that never got an answer is a TypeError; any other error is not called a network failure.
   if (error instanceof TypeError) {

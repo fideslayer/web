@@ -18,7 +18,12 @@ export const COVERAGE_STATE_EN = {
   "ui.coverage.errorNetworkTitle": "We could not reach the registry",
   "ui.coverage.errorNetworkBody": "Check your connection, then try again.",
   "ui.coverage.startFailedTitle": "Starting the missing runs failed",
-  "ui.coverage.errorCheer": "Nothing is lost.",
+  "ui.coverage.errorNotFoundTitle":
+    "The registry does not know this run or commit",
+  "ui.coverage.errorNotFoundBody": "Check the link, then try again.",
+  "ui.coverage.errorStatusBody":
+    "The registry answered with status {status}. Try again in a moment.",
+  "ui.coverage.errorCheer": "Nothing is lost. We only need a second try.",
 };
 
 export const COVERAGE_STATE_LOCALES: Record<string, Record<string, string>> = {
@@ -42,7 +47,13 @@ export const COVERAGE_STATE_LOCALES: Record<string, Record<string, string>> = {
     "ui.coverage.errorNetworkBody": "Revisa tu conexión y vuelve a intentarlo.",
     "ui.coverage.startFailedTitle":
       "No se pudieron iniciar los runs que faltan",
-    "ui.coverage.errorCheer": "No se perdió nada.",
+    "ui.coverage.errorNotFoundTitle":
+      "El registro no conoce este run ni este commit",
+    "ui.coverage.errorNotFoundBody": "Revisa el enlace y vuelve a intentarlo.",
+    "ui.coverage.errorStatusBody":
+      "El registro respondió con el estado {status}. Inténtalo de nuevo en un momento.",
+    "ui.coverage.errorCheer":
+      "No se perdió nada. Solo necesitamos un segundo intento.",
   },
   he: {
     "ui.coverage.reasonGateFailed": "השער נכשל עבור ה-commit הזה.",
@@ -59,7 +70,12 @@ export const COVERAGE_STATE_LOCALES: Record<string, Record<string, string>> = {
     "ui.coverage.errorNetworkTitle": "לא הצלחנו להתחבר ל-registry",
     "ui.coverage.errorNetworkBody": "בדוק את החיבור, ואז נסה שוב.",
     "ui.coverage.startFailedTitle": "הפעלת הריצות החסרות נכשלה",
-    "ui.coverage.errorCheer": "שום דבר לא אבד.",
+    "ui.coverage.errorNotFoundTitle":
+      "ה-registry לא מכיר את הריצה או ה-commit הזה",
+    "ui.coverage.errorNotFoundBody": "בדוק את הקישור, ואז נסה שוב.",
+    "ui.coverage.errorStatusBody":
+      "ה-registry ענה עם סטטוס {status}. אפשר לנסות שוב בעוד רגע.",
+    "ui.coverage.errorCheer": "שום דבר לא אבד. אנחנו רק צריכים ניסיון שני.",
   },
   hi: {
     "ui.coverage.reasonGateFailed": "इस commit के लिए गेट विफल रहा।",
@@ -79,6 +95,10 @@ export const COVERAGE_STATE_LOCALES: Record<string, Record<string, string>> = {
     "ui.coverage.errorNetworkTitle": "हम registry तक नहीं पहुँच सके",
     "ui.coverage.errorNetworkBody": "अपना कनेक्शन जाँचें, फिर फिर से कोशिश करें।",
     "ui.coverage.startFailedTitle": "गायब रन शुरू करना विफल रहा",
-    "ui.coverage.errorCheer": "कुछ भी खोया नहीं है।",
+    "ui.coverage.errorNotFoundTitle": "registry इस run या commit को नहीं जानता",
+    "ui.coverage.errorNotFoundBody": "लिंक जाँचें, फिर फिर से कोशिश करें।",
+    "ui.coverage.errorStatusBody":
+      "registry ने स्थिति {status} के साथ जवाब दिया। थोड़ी देर में फिर कोशिश करें।",
+    "ui.coverage.errorCheer": "कुछ भी खोया नहीं है। हमें बस एक और कोशिश चाहिए।",
   },
 };
