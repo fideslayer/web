@@ -1,6 +1,12 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  queryOptions,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import { requestApi } from "../../../../../../../api-client/apiClient";
 import type { Evidence } from "../../../../../../../apiTypes";
+import type { CoverageGateStatus } from "./gate-status/coverage-gate-state";
 import type {
   CoverageItem,
   Reviewer,
@@ -8,7 +14,7 @@ import type {
 
 /** The registry gate verdict for a commit, with the coverage list added by the trustworthy-verdict epic. */
 export type CoverageGate = {
-  status: string;
+  status: CoverageGateStatus;
   run_id: string;
   coverage?: CoverageItem[] | null;
 };
@@ -22,7 +28,11 @@ const systemPath = (systemId: string) =>
  * @param sha
  */
 export function useCoverageQuery(systemId: string, sha: string) {
-  return useQuery({
+  return useQuery(coverageQueryOptions(systemId, sha));
+}
+
+export function coverageQueryOptions(systemId: string, sha: string) {
+  return queryOptions({
     queryKey: ["pr-validation", systemId, sha],
     queryFn: () =>
       requestApi<CoverageGate>(

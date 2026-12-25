@@ -29,6 +29,10 @@ type Story = StoryObj<typeof meta>;
 
 export const NoGoTwoAreasUnchecked: Story = {};
 
+export const Running: Story = {
+  args: { unfinished: "running", reviewer: null },
+};
+
 export const NoGoDark: Story = { parameters: { colorScheme: "dark" } };
 
 // The preview wraps stories in English; this decorator switches the text to Hebrew, right to left.
@@ -107,6 +111,18 @@ export const Mobile390: Story = {
     <iframe
       title="Coverage verdict at 390 px wide"
       src="/iframe.html?id=components-coverageverdict--no-go-two-areas-unchecked&viewMode=story"
+      width={390}
+      height={844}
+      style={{ border: 0 }}
+    />
+  ),
+};
+
+export const RunningMobile390: Story = {
+  render: () => (
+    <iframe
+      title="Running coverage verdict at 390 px wide"
+      src="/iframe.html?id=components-coverageverdict--running&viewMode=story"
       width={390}
       height={844}
       style={{ border: 0 }}
