@@ -3,7 +3,8 @@ $ pnpm test
 
  Test Files  246 passed | 1 skipped (247)
       Tests  923 passed | 2 skipped (925)
-   Start at  09:22:10
-   Duration  42.49s (transform 46.71s, setup 0ms, import 105.31s, tests 57.28s, environment 58ms)
+   Start at  09:27:33
+   Duration  41.15s (transform 9.99s, setup 0ms, import 68.16s, tests 38.63s, environment 31ms)
+
 $ pnpm i18n:generate && git status --short
 (no file changed)
