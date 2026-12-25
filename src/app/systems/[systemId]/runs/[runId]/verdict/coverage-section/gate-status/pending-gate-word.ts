@@ -25,6 +25,7 @@ export function usePendingGateWord(
   const other = useRunEvidenceQuery(otherId, { waiting: pending });
   return {
     evidence: own.data,
+    otherEvidence: other.data,
     pendingWord: wordOf(own, otherId ? other : null),
   };
 }

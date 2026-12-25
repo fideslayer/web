@@ -34,18 +34,20 @@ export function CoverageSection() {
   const sha = useSearchParams()?.get("sha") ?? "";
   const gate = useCoverageQuery(systemId, sha);
   const kind = gateStatusKind(gate.data?.status);
-  const { evidence, pendingWord } = usePendingGateWord(
+  const { evidence, otherEvidence, pendingWord } = usePendingGateWord(
     runId,
     gate.data?.run_id,
     kind === "pending",
   );
   const start = useStartMissingRuns(systemId, sha);
   const refetchGate = gate.refetch;
-  const evidenceStatus = evidence?.run.status;
-  // The gate is read again when this run changes status, not on a timer: the gate read is costly.
+  const runStatuses = [evidence?.run.status, otherEvidence?.run.status].join(
+    " ",
+  );
+  // The gate is read again when a run it depends on changes status, not on a timer: the gate read is costly.
   useEffect(() => {
-    if (evidenceStatus) void refetchGate();
-  }, [evidenceStatus, refetchGate]);
+    if (runStatuses.trim()) void refetchGate();
+  }, [runStatuses, refetchGate]);
   const retryGate = () => void gate.refetch();
   // A 404 no_run means the registry has no Run for this commit: the older page handles it.
   if (gate.isError && !isNoRunError(gate.error)) {
