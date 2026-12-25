@@ -8,7 +8,6 @@ const read = (path: string): string =>
 const receiptFiles = [
   "../run-setup-bundles-and-preview/run-setup.part-2.part-b.css",
   "./run-setup.part-3.css",
-  "./responsive.css",
 ];
 
 describe("run setup receipt and stepper Swiss tokens", () => {
@@ -26,7 +25,7 @@ describe("run setup receipt and stepper Swiss tokens", () => {
 
   it("uses the Swiss rule token for the mobile stepper border", () => {
     expect(read(receiptFiles[1])).toMatch(
-      /\.setup-stepper li \{[^}]*solid var\(--fl-color-rule\)/,
+      /@media \(max-width: 47\.5rem\) \{(?:(?!@media)[\s\S])*\.setup-stepper li \{[^}]*solid var\(--fl-color-rule\)/,
     );
   });
 
