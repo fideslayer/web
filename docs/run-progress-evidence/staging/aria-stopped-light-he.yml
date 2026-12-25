@@ -1,0 +1,26 @@
+- region "הדוח בתהליך":
+  - paragraph:
+    - text: הדוח בתהליך
+    - button "הדוח בתהליך"
+  - heading "Stopped" [level=2]
+  - paragraph: Run was stopped before completion.
+  - text: Stopped
+  - list:
+    - listitem:
+      - strong: "הושלם: Queued"
+      - text: Run created from the selected Flow.
+      - emphasis: 2026-12-25T05:21:05.219582735+00:00
+    - listitem:
+      - strong: "חסום: Starting agent"
+      - text: Runtime manager is preparing the agent container.
+    - listitem:
+      - strong: "הושלם: Running checks"
+      - text: Agent is executing the Flow goal against the site URL.
+      - emphasis: "trace status: unavailable"
+    - listitem:
+      - strong: "לא הושלם: Collecting evidence"
+      - text: Screenshots, traces, logs, and Report answers are being gathered.
+      - emphasis: 0/3 required evidence items ready
+    - listitem:
+      - strong: Stopped
+      - text: Run was stopped before completion.

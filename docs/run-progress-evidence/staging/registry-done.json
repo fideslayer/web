@@ -1,0 +1,40 @@
+{
+  "status": "done",
+  "run_progress": [
+    {
+      "phase": "queued",
+      "label": "Queued",
+      "detail": "Run created from the selected Flow.",
+      "state": "complete",
+      "proof": "2026-12-25T05:21:06.127419703+00:00"
+    },
+    {
+      "phase": "starting_agent",
+      "label": "Starting agent",
+      "detail": "Runtime manager is preparing the agent container.",
+      "state": "pending",
+      "proof": null
+    },
+    {
+      "phase": "running_checks",
+      "label": "Running checks",
+      "detail": "Agent is executing the Flow goal against the site URL.",
+      "state": "complete",
+      "proof": "trace status: unavailable"
+    },
+    {
+      "phase": "collecting_evidence",
+      "label": "Collecting evidence",
+      "detail": "Screenshots, traces, logs, and Report answers are being gathered.",
+      "state": "pending",
+      "proof": "0/3 required evidence items ready"
+    },
+    {
+      "phase": "report_ready",
+      "label": "Report ready",
+      "detail": "Report and confidence are ready for human Go/No-Go review.",
+      "state": "complete",
+      "proof": null
+    }
+  ]
+}

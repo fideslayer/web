@@ -1,0 +1,18 @@
+   × announces the states of a blocked run 3ms
+   × announces the states of a done run 7ms
+   × announces the states of a failed run 3ms
+   × announces the states of a incomplete done run 3ms
+   × announces the states of a running run 18ms
+   × announces the states of a stopped run 3ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/components/RunDetail/progress-tests/RunProgressCard.test.tsx > announces the states of a blocked run
+ FAIL  src/components/RunDetail/progress-tests/RunProgressCard.test.tsx > announces the states of a done run
+ FAIL  src/components/RunDetail/progress-tests/RunProgressCard.test.tsx > announces the states of a failed run
+ FAIL  src/components/RunDetail/progress-tests/RunProgressCard.test.tsx > announces the states of a incomplete done run
+ FAIL  src/components/RunDetail/progress-tests/RunProgressCard.test.tsx > announces the states of a running run
+ FAIL  src/components/RunDetail/progress-tests/RunProgressCard.test.tsx > announces the states of a stopped run
+ FAIL  src/components/RunDetail/progress-tests/RunProgressCard.test.tsx > RunProgressCard > renders the state words in Hebrew
+ FAIL  src/components/RunDetail/progress-tests/RunProgressCard.test.tsx > RunProgressCard > shows 'not completed' as visible text next to an icon
+     × renders the state words in Hebrew 6ms
+     × shows 'not completed' as visible text next to an icon 3ms
+      Tests  8 failed | 1 passed (9)

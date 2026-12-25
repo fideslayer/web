@@ -1,0 +1,650 @@
+[
+ {
+  "run": "failed",
+  "theme": "light",
+  "lang": "en",
+  "w": 390,
+  "status": "failed",
+  "registry": [
+   "queued=complete",
+   "starting_agent=blocked",
+   "running_checks=complete",
+   "collecting_evidence=pending",
+   "report_ready=blocked"
+  ],
+  "heading": "Failed",
+  "badge": "Failed",
+  "steps": [
+   "complete: Queued",
+   "blocked: Starting agent",
+   "complete: Running checks",
+   "not completed: Collecting evidence",
+   "Failed"
+  ],
+  "dir": "ltr",
+  "pageOverflow": 0,
+  "cardOverflow": 0,
+  "bg": "rgb(255, 255, 255)"
+ },
+ {
+  "run": "stopped",
+  "theme": "light",
+  "lang": "en",
+  "w": 390,
+  "status": "stopped",
+  "registry": [
+   "queued=complete",
+   "starting_agent=blocked",
+   "running_checks=complete",
+   "collecting_evidence=pending",
+   "report_ready=blocked"
+  ],
+  "heading": "Stopped",
+  "badge": "Stopped",
+  "steps": [
+   "complete: Queued",
+   "blocked: Starting agent",
+   "complete: Running checks",
+   "not completed: Collecting evidence",
+   "Stopped"
+  ],
+  "dir": "ltr",
+  "pageOverflow": 0,
+  "cardOverflow": 0,
+  "bg": "rgb(255, 255, 255)"
+ },
+ {
+  "run": "done",
+  "theme": "light",
+  "lang": "en",
+  "w": 390,
+  "status": "done",
+  "registry": [
+   "queued=complete",
+   "starting_agent=pending",
+   "running_checks=complete",
+   "collecting_evidence=pending",
+   "report_ready=complete"
+  ],
+  "heading": "Report ready",
+  "badge": "complete: Report ready",
+  "steps": [
+   "complete: Queued",
+   "not completed: Starting agent",
+   "complete: Running checks",
+   "not completed: Collecting evidence",
+   "complete: Report ready"
+  ],
+  "dir": "ltr",
+  "pageOverflow": 0,
+  "cardOverflow": 0,
+  "bg": "rgb(255, 255, 255)"
+ },
+ {
+  "run": "running",
+  "theme": "light",
+  "lang": "en",
+  "w": 390,
+  "status": "ready",
+  "registry": [
+   "queued=complete",
+   "starting_agent=active",
+   "running_checks=pending",
+   "collecting_evidence=pending",
+   "report_ready=pending"
+  ],
+  "heading": "Starting agent",
+  "badge": "running: Starting agent",
+  "steps": [
+   "complete: Queued",
+   "running: Starting agent",
+   "pending: Running checks",
+   "pending: Collecting evidence",
+   "pending: Report pending"
+  ],
+  "dir": "ltr",
+  "pageOverflow": 0,
+  "cardOverflow": 0,
+  "bg": "rgb(255, 255, 255)"
+ },
+ {
+  "run": "failed",
+  "theme": "light",
+  "lang": "en",
+  "w": 1280,
+  "status": "failed",
+  "registry": [
+   "queued=complete",
+   "starting_agent=blocked",
+   "running_checks=complete",
+   "collecting_evidence=pending",
+   "report_ready=blocked"
+  ],
+  "heading": "Failed",
+  "badge": "Failed",
+  "steps": [
+   "complete: Queued",
+   "blocked: Starting agent",
+   "complete: Running checks",
+   "not completed: Collecting evidence",
+   "Failed"
+  ],
+  "dir": "ltr",
+  "pageOverflow": 0,
+  "cardOverflow": 0,
+  "bg": "rgb(255, 255, 255)"
+ },
+ {
+  "run": "stopped",
+  "theme": "light",
+  "lang": "en",
+  "w": 1280,
+  "status": "stopped",
+  "registry": [
+   "queued=complete",
+   "starting_agent=blocked",
+   "running_checks=complete",
+   "collecting_evidence=pending",
+   "report_ready=blocked"
+  ],
+  "heading": "Stopped",
+  "badge": "Stopped",
+  "steps": [
+   "complete: Queued",
+   "blocked: Starting agent",
+   "complete: Running checks",
+   "not completed: Collecting evidence",
+   "Stopped"
+  ],
+  "dir": "ltr",
+  "pageOverflow": 0,
+  "cardOverflow": 0,
+  "bg": "rgb(255, 255, 255)"
+ },
+ {
+  "run": "done",
+  "theme": "light",
+  "lang": "en",
+  "w": 1280,
+  "status": "done",
+  "registry": [
+   "queued=complete",
+   "starting_agent=pending",
+   "running_checks=complete",
+   "collecting_evidence=pending",
+   "report_ready=complete"
+  ],
+  "heading": "Report ready",
+  "badge": "complete: Report ready",
+  "steps": [
+   "complete: Queued",
+   "not completed: Starting agent",
+   "complete: Running checks",
+   "not completed: Collecting evidence",
+   "complete: Report ready"
+  ],
+  "dir": "ltr",
+  "pageOverflow": 0,
+  "cardOverflow": 0,
+  "bg": "rgb(255, 255, 255)"
+ },
+ {
+  "run": "running",
+  "theme": "light",
+  "lang": "en",
+  "w": 1280,
+  "status": "ready",
+  "registry": [
+   "queued=complete",
+   "starting_agent=active",
+   "running_checks=pending",
+   "collecting_evidence=pending",
+   "report_ready=pending"
+  ],
+  "heading": "Starting agent",
+  "badge": "running: Starting agent",
+  "steps": [
+   "complete: Queued",
+   "running: Starting agent",
+   "pending: Running checks",
+   "pending: Collecting evidence",
+   "pending: Report pending"
+  ],
+  "dir": "ltr",
+  "pageOverflow": 0,
+  "cardOverflow": 0,
+  "bg": "rgb(255, 255, 255)"
+ },
+ {
+  "run": "failed",
+  "theme": "dark",
+  "lang": "en",
+  "w": 390,
+  "status": "failed",
+  "registry": [
+   "queued=complete",
+   "starting_agent=blocked",
+   "running_checks=complete",
+   "collecting_evidence=pending",
+   "report_ready=blocked"
+  ],
+  "heading": "Failed",
+  "badge": "Failed",
+  "steps": [
+   "complete: Queued",
+   "blocked: Starting agent",
+   "complete: Running checks",
+   "not completed: Collecting evidence",
+   "Failed"
+  ],
+  "dir": "ltr",
+  "pageOverflow": 0,
+  "cardOverflow": 0,
+  "bg": "rgb(17, 17, 17)"
+ },
+ {
+  "run": "stopped",
+  "theme": "dark",
+  "lang": "en",
+  "w": 390,
+  "status": "stopped",
+  "registry": [
+   "queued=complete",
+   "starting_agent=blocked",
+   "running_checks=complete",
+   "collecting_evidence=pending",
+   "report_ready=blocked"
+  ],
+  "heading": "Stopped",
+  "badge": "Stopped",
+  "steps": [
+   "complete: Queued",
+   "blocked: Starting agent",
+   "complete: Running checks",
+   "not completed: Collecting evidence",
+   "Stopped"
+  ],
+  "dir": "ltr",
+  "pageOverflow": 0,
+  "cardOverflow": 0,
+  "bg": "rgb(17, 17, 17)"
+ },
+ {
+  "run": "done",
+  "theme": "dark",
+  "lang": "en",
+  "w": 390,
+  "status": "done",
+  "registry": [
+   "queued=complete",
+   "starting_agent=pending",
+   "running_checks=complete",
+   "collecting_evidence=pending",
+   "report_ready=complete"
+  ],
+  "heading": "Report ready",
+  "badge": "complete: Report ready",
+  "steps": [
+   "complete: Queued",
+   "not completed: Starting agent",
+   "complete: Running checks",
+   "not completed: Collecting evidence",
+   "complete: Report ready"
+  ],
+  "dir": "ltr",
+  "pageOverflow": 0,
+  "cardOverflow": 0,
+  "bg": "rgb(17, 17, 17)"
+ },
+ {
+  "run": "running",
+  "theme": "dark",
+  "lang": "en",
+  "w": 390,
+  "status": "ready",
+  "registry": [
+   "queued=complete",
+   "starting_agent=active",
+   "running_checks=pending",
+   "collecting_evidence=pending",
+   "report_ready=pending"
+  ],
+  "heading": "Starting agent",
+  "badge": "running: Starting agent",
+  "steps": [
+   "complete: Queued",
+   "running: Starting agent",
+   "pending: Running checks",
+   "pending: Collecting evidence",
+   "pending: Report pending"
+  ],
+  "dir": "ltr",
+  "pageOverflow": 0,
+  "cardOverflow": 0,
+  "bg": "rgb(17, 17, 17)"
+ },
+ {
+  "run": "failed",
+  "theme": "dark",
+  "lang": "en",
+  "w": 1280,
+  "status": "failed",
+  "registry": [
+   "queued=complete",
+   "starting_agent=blocked",
+   "running_checks=complete",
+   "collecting_evidence=pending",
+   "report_ready=blocked"
+  ],
+  "heading": "Failed",
+  "badge": "Failed",
+  "steps": [
+   "complete: Queued",
+   "blocked: Starting agent",
+   "complete: Running checks",
+   "not completed: Collecting evidence",
+   "Failed"
+  ],
+  "dir": "ltr",
+  "pageOverflow": 0,
+  "cardOverflow": 0,
+  "bg": "rgb(17, 17, 17)"
+ },
+ {
+  "run": "stopped",
+  "theme": "dark",
+  "lang": "en",
+  "w": 1280,
+  "status": "stopped",
+  "registry": [
+   "queued=complete",
+   "starting_agent=blocked",
+   "running_checks=complete",
+   "collecting_evidence=pending",
+   "report_ready=blocked"
+  ],
+  "heading": "Stopped",
+  "badge": "Stopped",
+  "steps": [
+   "complete: Queued",
+   "blocked: Starting agent",
+   "complete: Running checks",
+   "not completed: Collecting evidence",
+   "Stopped"
+  ],
+  "dir": "ltr",
+  "pageOverflow": 0,
+  "cardOverflow": 0,
+  "bg": "rgb(17, 17, 17)"
+ },
+ {
+  "run": "done",
+  "theme": "dark",
+  "lang": "en",
+  "w": 1280,
+  "status": "done",
+  "registry": [
+   "queued=complete",
+   "starting_agent=pending",
+   "running_checks=complete",
+   "collecting_evidence=pending",
+   "report_ready=complete"
+  ],
+  "heading": "Report ready",
+  "badge": "complete: Report ready",
+  "steps": [
+   "complete: Queued",
+   "not completed: Starting agent",
+   "complete: Running checks",
+   "not completed: Collecting evidence",
+   "complete: Report ready"
+  ],
+  "dir": "ltr",
+  "pageOverflow": 0,
+  "cardOverflow": 0,
+  "bg": "rgb(17, 17, 17)"
+ },
+ {
+  "run": "running",
+  "theme": "dark",
+  "lang": "en",
+  "w": 1280,
+  "status": "ready",
+  "registry": [
+   "queued=complete",
+   "starting_agent=active",
+   "running_checks=pending",
+   "collecting_evidence=pending",
+   "report_ready=pending"
+  ],
+  "heading": "Starting agent",
+  "badge": "running: Starting agent",
+  "steps": [
+   "complete: Queued",
+   "running: Starting agent",
+   "pending: Running checks",
+   "pending: Collecting evidence",
+   "pending: Report pending"
+  ],
+  "dir": "ltr",
+  "pageOverflow": 0,
+  "cardOverflow": 0,
+  "bg": "rgb(17, 17, 17)"
+ },
+ {
+  "run": "failed",
+  "theme": "light",
+  "lang": "he",
+  "w": 390,
+  "status": "failed",
+  "registry": [
+   "queued=complete",
+   "starting_agent=blocked",
+   "running_checks=complete",
+   "collecting_evidence=pending",
+   "report_ready=blocked"
+  ],
+  "heading": "Failed",
+  "badge": "Failed",
+  "steps": [
+   "הושלם: Queued",
+   "חסום: Starting agent",
+   "הושלם: Running checks",
+   "לא הושלם: Collecting evidence",
+   "Failed"
+  ],
+  "dir": "rtl",
+  "pageOverflow": 0,
+  "cardOverflow": 0,
+  "bg": "rgb(255, 255, 255)"
+ },
+ {
+  "run": "stopped",
+  "theme": "light",
+  "lang": "he",
+  "w": 390,
+  "status": "stopped",
+  "registry": [
+   "queued=complete",
+   "starting_agent=blocked",
+   "running_checks=complete",
+   "collecting_evidence=pending",
+   "report_ready=blocked"
+  ],
+  "heading": "Stopped",
+  "badge": "Stopped",
+  "steps": [
+   "הושלם: Queued",
+   "חסום: Starting agent",
+   "הושלם: Running checks",
+   "לא הושלם: Collecting evidence",
+   "Stopped"
+  ],
+  "dir": "rtl",
+  "pageOverflow": 0,
+  "cardOverflow": 0,
+  "bg": "rgb(255, 255, 255)"
+ },
+ {
+  "run": "done",
+  "theme": "light",
+  "lang": "he",
+  "w": 390,
+  "status": "done",
+  "registry": [
+   "queued=complete",
+   "starting_agent=pending",
+   "running_checks=complete",
+   "collecting_evidence=pending",
+   "report_ready=complete"
+  ],
+  "heading": "Report ready",
+  "badge": "הושלם: Report ready",
+  "steps": [
+   "הושלם: Queued",
+   "לא הושלם: Starting agent",
+   "הושלם: Running checks",
+   "לא הושלם: Collecting evidence",
+   "הושלם: Report ready"
+  ],
+  "dir": "rtl",
+  "pageOverflow": 0,
+  "cardOverflow": 0,
+  "bg": "rgb(255, 255, 255)"
+ },
+ {
+  "run": "running",
+  "theme": "light",
+  "lang": "he",
+  "w": 390,
+  "status": "ready",
+  "registry": [
+   "queued=complete",
+   "starting_agent=active",
+   "running_checks=pending",
+   "collecting_evidence=pending",
+   "report_ready=pending"
+  ],
+  "heading": "Starting agent",
+  "badge": "בהרצה: Starting agent",
+  "steps": [
+   "הושלם: Queued",
+   "בהרצה: Starting agent",
+   "ממתין: Running checks",
+   "ממתין: Collecting evidence",
+   "ממתין: Report pending"
+  ],
+  "dir": "rtl",
+  "pageOverflow": 0,
+  "cardOverflow": 0,
+  "bg": "rgb(255, 255, 255)"
+ },
+ {
+  "run": "failed",
+  "theme": "light",
+  "lang": "he",
+  "w": 1280,
+  "status": "failed",
+  "registry": [
+   "queued=complete",
+   "starting_agent=blocked",
+   "running_checks=complete",
+   "collecting_evidence=pending",
+   "report_ready=blocked"
+  ],
+  "heading": "Failed",
+  "badge": "Failed",
+  "steps": [
+   "הושלם: Queued",
+   "חסום: Starting agent",
+   "הושלם: Running checks",
+   "לא הושלם: Collecting evidence",
+   "Failed"
+  ],
+  "dir": "rtl",
+  "pageOverflow": 0,
+  "cardOverflow": 0,
+  "bg": "rgb(255, 255, 255)"
+ },
+ {
+  "run": "stopped",
+  "theme": "light",
+  "lang": "he",
+  "w": 1280,
+  "status": "stopped",
+  "registry": [
+   "queued=complete",
+   "starting_agent=blocked",
+   "running_checks=complete",
+   "collecting_evidence=pending",
+   "report_ready=blocked"
+  ],
+  "heading": "Stopped",
+  "badge": "Stopped",
+  "steps": [
+   "הושלם: Queued",
+   "חסום: Starting agent",
+   "הושלם: Running checks",
+   "לא הושלם: Collecting evidence",
+   "Stopped"
+  ],
+  "dir": "rtl",
+  "pageOverflow": 0,
+  "cardOverflow": 0,
+  "bg": "rgb(255, 255, 255)"
+ },
+ {
+  "run": "done",
+  "theme": "light",
+  "lang": "he",
+  "w": 1280,
+  "status": "done",
+  "registry": [
+   "queued=complete",
+   "starting_agent=pending",
+   "running_checks=complete",
+   "collecting_evidence=pending",
+   "report_ready=complete"
+  ],
+  "heading": "Report ready",
+  "badge": "הושלם: Report ready",
+  "steps": [
+   "הושלם: Queued",
+   "לא הושלם: Starting agent",
+   "הושלם: Running checks",
+   "לא הושלם: Collecting evidence",
+   "הושלם: Report ready"
+  ],
+  "dir": "rtl",
+  "pageOverflow": 0,
+  "cardOverflow": 0,
+  "bg": "rgb(255, 255, 255)"
+ },
+ {
+  "run": "running",
+  "theme": "light",
+  "lang": "he",
+  "w": 1280,
+  "status": "ready",
+  "registry": [
+   "queued=complete",
+   "starting_agent=active",
+   "running_checks=pending",
+   "collecting_evidence=pending",
+   "report_ready=pending"
+  ],
+  "heading": "Starting agent",
+  "badge": "בהרצה: Starting agent",
+  "steps": [
+   "הושלם: Queued",
+   "בהרצה: Starting agent",
+   "ממתין: Running checks",
+   "ממתין: Collecting evidence",
+   "ממתין: Report pending"
+  ],
+  "dir": "rtl",
+  "pageOverflow": 0,
+  "cardOverflow": 0,
+  "bg": "rgb(255, 255, 255)"
+ }
+]
