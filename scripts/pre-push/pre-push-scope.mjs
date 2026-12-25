@@ -37,7 +37,8 @@ export const toolingTestFiles = [
   "scripts/pre-push/pre-push-scope.test.mjs",
   "scripts/route-manifest/route-screenshot-manifest.test.mjs",
   "scripts/route-screenshot-support/route-screenshots-mock-routing.test.mjs",
-  "scripts/component-screenshot-policy.test.mjs",
+  "scripts/component-screenshot-policy/component-screenshot-policy.test.mjs",
+  "scripts/config-checks/setup-script.test.mjs",
   "scripts/app-routing-structure.test.mjs",
 ];
 

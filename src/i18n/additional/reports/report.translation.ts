@@ -37,6 +37,11 @@ export const REPORT_TRANSLATIONS = {
     "ui.report.headlineInvestigate": "Investigate findings",
     "ui.report.headlineBlocked": "Blockers found",
     "ui.report.headlineProgress": "Report in progress",
+    "ui.report.stepComplete": "complete",
+    "ui.report.stepPending": "pending",
+    "ui.report.stepRunning": "running",
+    "ui.report.stepBlocked": "blocked",
+    "ui.report.stepIncomplete": "not completed",
   },
 } as const;
 

@@ -2,6 +2,27 @@
 
 The FidesLayer web app uses Auth0 New Universal Login with Authorization Code + PKCE before rendering protected product routes. Authentication remains passwordless email OTP: FidesLayer collects the email address and the code, while Auth0 sends and verifies the code.
 
+## Local setup
+
+You need Git, Node.js 24 and pnpm (`corepack enable`). Then run:
+
+```sh
+sh scripts/setup.sh
+pnpm dev
+```
+
+The script checks out the submodules, installs the dependencies from the
+lockfile and makes `.env.local` from `.env.example` when you have none. You can
+run it again at any time; it never changes an existing `.env.local`. It holds no
+secrets and starts nothing.
+
+The app answers on `http://localhost:5173`. To sign in, set
+`VITE_AUTH0_CLIENT_ID` in `.env.local` and run the
+[Auth Service](https://github.com/fideslayer/auth-service) and the
+[Registry](https://github.com/fideslayer/registry). Those repositories own their
+setup. Set `AUTH_SERVICE_PUBLIC_ORIGIN` when the Auth Service does not listen on
+`http://localhost:8788`. The Auth Service gives the browser the Registry address.
+
 ## Next.js runtime and incremental migration
 
 Next.js App Router owns all application URLs in `app/**/page.next.tsx`.

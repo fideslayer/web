@@ -624,6 +624,11 @@ export const TRANSLATIONS_HI = {
   "ui.report.headlineInvestigate": "निष्कर्षों की जांच करें",
   "ui.report.headlineBlocked": "अवरोधक मिले",
   "ui.report.headlineProgress": "रिपोर्ट प्रगति पर है",
+  "ui.report.stepComplete": "पूर्ण",
+  "ui.report.stepPending": "लंबित",
+  "ui.report.stepRunning": "चल रहा है",
+  "ui.report.stepBlocked": "अवरुद्ध",
+  "ui.report.stepIncomplete": "पूरा नहीं हुआ",
   "ui.model.eyebrow": "सिस्टम रन मॉडल",
   "ui.model.title": "सिस्टम प्रवाह और वातावरण का स्वामी है",
   "ui.model.description":
