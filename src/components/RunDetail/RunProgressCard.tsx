@@ -18,9 +18,9 @@ export function RunProgressCard({ evidence }: { evidence: Evidence }) {
   const { t } = useTranslation();
   const { status } = evidence.run;
   const ended = status === "done" || endedEarly(status);
-  const steps = evidence.run_progress.map((phase) => ({
+  const steps = evidence.run_progress.map((phase, index, phases) => ({
     ...phase,
-    state: stepState(phase.state, ended),
+    state: ended ? endedStepState(phase, phases.slice(index + 1)) : phase.state,
   }));
   const current = steps.find((step) => step.state === "active") ?? steps.at(-1);
   // The label of an early end ("Failed") is the outcome, so it needs no state word.
@@ -71,9 +71,17 @@ export function RunProgressCard({ evidence }: { evidence: Evidence }) {
   );
 }
 
-// "pending" on an ended run means that the registry has no record of the step, so it must not read as work to come.
-function stepState(state: RunProgressItem["state"], ended: boolean): StepState {
-  return ended && state === "pending" ? "incomplete" : state;
+// The registry has no "Starting agent" record for a local agent. A step before a completed step is complete, also with no record.
+// Any other "pending" on an ended run has no record, so it must not read as work to come.
+function endedStepState(
+  { phase, state }: RunProgressItem,
+  later: RunProgressItem[],
+): StepState {
+  const passed = later.some(
+    (next) => next.phase !== "report_ready" && next.state === "complete",
+  );
+  if (passed && phase !== "report_ready") return "complete";
+  return state === "pending" ? "incomplete" : state;
 }
 
 // The detail tells of work in progress, which is wrong for a step that the run did not finish. The report step tells the outcome.

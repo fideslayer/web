@@ -101,6 +101,20 @@ describe("RunProgressCard", () => {
     expect(html).toContain("Runtime failed before a complete Report");
   });
 
+  it.each<[string, Evidence, "pending" | "blocked"]>([
+    ["done", doneEvidence, "pending"],
+    ["failed", failedEvidence, "blocked"],
+  ])(
+    "reads 'Starting agent' as complete on a %s local run with later completed steps",
+    (_name, evidence, state) => {
+      const run_progress = evidence.run_progress.map((item) =>
+        item.phase === "starting_agent" ? { ...item, state } : item,
+      );
+      const { steps } = announced(render({ ...evidence, run_progress }));
+      expect(steps[1]).toEqual(["complete", "complete: Starting agent"]);
+    },
+  );
+
   it("renders the state words in Hebrew", () => {
     const html = render(runningEvidenceHebrew, "he");
     expect(text(html)).toContain("הושלם: נכנסה לתור ההרצה");
