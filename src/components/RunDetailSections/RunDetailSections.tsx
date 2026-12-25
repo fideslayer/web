@@ -1,7 +1,9 @@
-import type { Evidence, Run } from "../../api";
+import type { Evidence } from "../../api";
 import { useTranslation } from "../../i18n";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 import "../ReportSurface/report-result.css";
+
+export { AgentReport, AgentVerdict } from "./agent-report/AgentReport";
 
 export function RunLinks({
   langsmithTraceHref,
@@ -44,28 +46,6 @@ export function RunLinks({
           </a>
         )}
       </div>
-    </section>
-  );
-}
-
-export function AgentVerdict({ run }: { run: Run }) {
-  const { t } = useTranslation();
-  if (typeof run.agent_result !== "number") return null;
-
-  return (
-    <section>
-      <h2>
-        <HelpLabel help={t("ui.report.confidence")}>
-          {t("wf.detail.agentReport")}
-        </HelpLabel>
-      </h2>
-      <p>
-        {t("ui.report.confidence")}{" "}
-        <span className="decision agent-score">
-          {run.agent_result.toFixed(2)}
-        </span>
-        {run.agent_summary && <> {run.agent_summary}</>}
-      </p>
     </section>
   );
 }

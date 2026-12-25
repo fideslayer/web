@@ -10,6 +10,28 @@ import { ReportAnswers } from "../../ReportSurface/sections/ReportSections";
 import { AgentReportReviewSummary } from "./AgentReportReviewSummary";
 import "../../ReportSurface/report-result.css";
 
+export function AgentVerdict({ run }: { run: Run }) {
+  const { t } = useTranslation();
+  if (typeof run.agent_result !== "number") return null;
+
+  return (
+    <section>
+      <h2>
+        <HelpLabel help={t("ui.report.confidence")}>
+          {t("wf.detail.agentReport")}
+        </HelpLabel>
+      </h2>
+      <p>
+        {t("ui.report.confidence")}{" "}
+        <span className="decision agent-score">
+          {run.agent_result.toFixed(2)}
+        </span>
+        {run.agent_summary && <> {run.agent_summary}</>}
+      </p>
+    </section>
+  );
+}
+
 export function AgentReport({
   answers = null,
   evidence = null,
