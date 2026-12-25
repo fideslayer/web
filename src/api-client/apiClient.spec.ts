@@ -79,7 +79,7 @@ describe("requestApi after a rejected token", () => {
       (caught: unknown) => caught,
     );
     expect(error).toBeInstanceOf(ApiError);
-    expect((error as InstanceType<typeof ApiError>).status).toBe(401);
+    expect(error).toHaveProperty("status", 401);
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 });
