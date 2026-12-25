@@ -1,7 +1,7 @@
 // cspell:disable
 import { useTranslation } from "../../i18n";
 import { COVERAGE_LOCALES } from "./coverage.translation.locales";
-import { OWNER_LOCALES } from "./coverage.owner-labels.translation";
+import { OWNER_LOCALES } from "./owner-label/coverage.owner-labels.translation";
 import {
   COVERAGE_STATE_EN,
   COVERAGE_STATE_LOCALES,
