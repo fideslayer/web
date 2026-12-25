@@ -1,6 +1,6 @@
 /* stylelint-disable unit-disallowed-list */
 
-@media (max-width: 760px) {
+@media (max-width: 47.5rem) {
   .agent-sidebar {
     padding: var(--fl-layout-space-3);
   }
