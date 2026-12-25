@@ -14,10 +14,10 @@ import {
   isTypeOnlyRewire,
   isTypographyTokenMigrationOnly,
   isTranslationOnlyRewire,
-} from "./component-screenshot-policy.mjs";
-import { screenshotPathCollisions } from "./screenshot-tooling/screenshot-paths.mjs";
+} from "../component-screenshot-policy.mjs";
+import { screenshotPathCollisions } from "../screenshot-tooling/screenshot-paths.mjs";
 
-const webRoot = resolve(import.meta.dirname, "..");
+const webRoot = resolve(import.meta.dirname, "../..");
 
 test("global visual changes require at least one screenshot update", () => {
   const result = evaluateScreenshotPolicy([
