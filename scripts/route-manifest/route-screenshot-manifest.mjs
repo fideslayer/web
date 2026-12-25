@@ -5,7 +5,7 @@
 // captured a second time to avoid identical duplicate baselines.
 export const routes = [
   {
-    path: "/oauth/mcp/authorize?client_id=storybook-client&redirect_uri=http%3A%2F%2Flocalhost%3A6274%2Foauth%2Fcallback&response_type=code&scope=openid%20fideslayer%3Aread%20fideslayer%3Awrite&state=storybook-state&code_challenge=storybook-challenge&code_challenge_method=S256",
+    path: "/oauth/mcp/authorize?approval=storybook-approval&client_name=storybook-client",
     output: "app/oauth/mcp/authorize/screenshots/mcp-permission-page.png",
   },
   { path: "/", output: "app/screenshots/home.png" },

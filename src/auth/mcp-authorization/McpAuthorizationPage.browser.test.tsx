@@ -8,11 +8,11 @@ import {
   type WorkspaceStatus,
 } from "../../components/McpAuthorizationPage/McpAuthorizationPage";
 import { McpRequestExpired } from "../../components/McpAuthorizationPage/McpAuthorizationStates";
-import { sendDecision } from "./mcp-authorization-request";
+import { gatewayOrigin, sendDecision } from "./mcp-authorization-request";
 
 vi.mock("./mcp-authorization-request", async (importOriginal) => ({
   ...(await importOriginal<typeof import("./mcp-authorization-request")>()),
-  gatewayOrigin: () => "https://mcp.example",
+  gatewayOrigin: vi.fn(() => "https://mcp.example"),
   sendDecision: vi.fn(() => true),
 }));
 
@@ -123,6 +123,18 @@ test("deny sends the decision without approval", () => {
   act(() => button(".mcp-authorization-deny")?.click());
 
   expect(sendDecision).toHaveBeenCalledWith(request, "deny", "same_as_you");
+});
+
+test("deny and allow are disabled when no gateway origin is configured", () => {
+  vi.mocked(gatewayOrigin).mockReturnValue(null);
+  try {
+    render({ request, workspaces: "ready" });
+
+    expect(button(".mcp-authorization-deny")?.disabled).toBe(true);
+    expect(button(".mcp-authorization-allow")?.disabled).toBe(true);
+  } finally {
+    vi.mocked(gatewayOrigin).mockReturnValue("https://mcp.example");
+  }
 });
 
 test("shows the signed-in email and the workspace systems", () => {

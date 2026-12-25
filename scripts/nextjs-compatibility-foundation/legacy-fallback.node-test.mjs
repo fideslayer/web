@@ -26,8 +26,11 @@ test("Next.js route migration preserves the legacy fallback", () => {
   checkWiringReviewAndLayout();
 });
 
-test("bare /settings renders 404 and workspace settings live under the slug", () => {
-  assert.match(read("app/settings/page.next.tsx"), /notFound\(\)/);
+test("bare /settings redirects to the selected workspace settings under the slug", () => {
+  const settingsPage = read("app/settings/page.next.tsx");
+  assert.doesNotMatch(settingsPage, /notFound\(\)/);
+  assert.match(settingsPage, /APP_PATHS\.settings\(/);
+  assert.match(settingsPage, /router\.replace\(/);
   assert.equal(
     existsSync(
       new URL(
