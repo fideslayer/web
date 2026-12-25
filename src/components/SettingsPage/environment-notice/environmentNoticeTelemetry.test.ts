@@ -1,36 +1,54 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
-import { trace } from "@opentelemetry/api";
-import { WebTracerProvider } from "@opentelemetry/sdk-trace-web";
+import { afterEach, describe, expect, it } from "vitest";
+import { trace, type TracerProvider } from "@opentelemetry/api";
+import {
+  InMemorySpanExporter,
+  SimpleSpanProcessor,
+  WebTracerProvider,
+} from "@opentelemetry/sdk-trace-web";
 import { reportEnvironmentSaveNotices } from "./environmentNoticeTelemetry";
 
-describe("reportEnvironmentSaveNotices", () => {
-  afterEach(() => vi.restoreAllMocks());
+afterEach(() => trace.disable());
 
+describe("reportEnvironmentSaveNotices", () => {
   it("records one span with the notice count and no notice text", () => {
-    const tracer = new WebTracerProvider().getTracer("test");
-    vi.spyOn(trace, "getTracer").mockReturnValue(tracer);
-    const startSpan = vi.spyOn(tracer, "startSpan");
+    const exporter = new InMemorySpanExporter();
+    trace.setGlobalTracerProvider(
+      new WebTracerProvider({
+        spanProcessors: [new SimpleSpanProcessor(exporter)],
+      }),
+    );
 
     reportEnvironmentSaveNotices(2);
 
-    expect(startSpan).toHaveBeenCalledWith(
+    const spans = exporter.getFinishedSpans();
+    expect(spans.map((span) => span.name)).toEqual([
       "settings.environment_prompts.save_notice",
-      { attributes: { notice_count: 2 } },
-    );
+    ]);
+    expect(spans[0].attributes).toEqual({ notice_count: 2 });
   });
 
   it("records nothing when a save returns no notices", () => {
-    const getTracer = vi.spyOn(trace, "getTracer");
+    let requests = 0;
+    const counting: TracerProvider = {
+      getTracer: () => {
+        requests += 1;
+        return new WebTracerProvider().getTracer("unused");
+      },
+    };
+    trace.setGlobalTracerProvider(counting);
 
     reportEnvironmentSaveNotices(0);
 
-    expect(getTracer).not.toHaveBeenCalled();
+    expect(requests).toBe(0);
   });
 
   it("never throws when the tracer fails", () => {
-    vi.spyOn(trace, "getTracer").mockImplementation(() => {
-      throw new Error("tracer unavailable");
-    });
+    const failing: TracerProvider = {
+      getTracer: () => {
+        throw new Error("tracer unavailable");
+      },
+    };
+    trace.setGlobalTracerProvider(failing);
 
     expect(() => reportEnvironmentSaveNotices(1)).not.toThrow();
   });
