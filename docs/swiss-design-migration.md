@@ -86,7 +86,7 @@ Web moves from the original dark, rounded, colourful look to the Swiss design: i
 
 ## Status
 
-Status: complete on 2026-12-23 for radius. Both commands below print nothing: no live or dead stylesheet under `src/` has a non-zero `border-radius` or a `--fl-layout-radius-*` use, and no non-story `.tsx` or `.ts` file sets a non-zero Mantine `radius` or a non-zero theme default. These commands check radius only, and they cannot see radii that Mantine CSS fixes itself (the `Badge`, `Pill`, `Switch`, `Code` and `ScrollArea` overrides in `src/ui/FidesThemeProvider.tsx`). They do not check uppercase: the uppercase rules are listed in Known gaps. Run both from the repo root:
+Status: complete on 2026-12-23 for radius, with one intentional exception: the round dots of the link-sent progress track (`components/UniversalEmailSignInPage/styles/universal-email-link-sent-track.css`) are circles in the approved design and use `--fl-layout-radius-full`. The first command below prints only the two lines of that file. The second prints nothing. Apart from the dots, no live or dead stylesheet under `src/` has a non-zero `border-radius` or a `--fl-layout-radius-*` use, and no non-story `.tsx` or `.ts` file sets a non-zero Mantine `radius` or a non-zero theme default. These commands check radius only, and they cannot see radii that Mantine CSS fixes itself (the `Badge`, `Pill`, `Switch`, `Code` and `ScrollArea` overrides in `src/ui/FidesThemeProvider.tsx`). They do not check uppercase: the uppercase rules are listed in Known gaps. Run both from the repo root:
 
 ```sh
 grep -rnE 'border(-(top|bottom|start|end|inline|block)(-(left|right|start|end))?)?-radius|--fl-layout-radius-' src --include='*.css' \
