@@ -45,11 +45,10 @@ function buildAuth0Metadata(
 ): AuthorizationServerMetadata {
   const domain = env.MCP_AUTH0_DOMAIN ?? env.VITE_AUTH0_DOMAIN ?? "";
   return {
-    code_challenge_methods_supported: ["S256"],
-    grant_types_supported: ["authorization_code"],
+    grant_types_supported: [],
     issuer,
     registration_endpoint: `https://${domain}/oidc/register`,
-    response_types_supported: ["code"],
+    response_types_supported: [],
     scopes_supported: SCOPES_SUPPORTED,
     token_endpoint: `https://${domain}/oauth/token`,
   };
@@ -80,16 +79,14 @@ async function buildOidcMetadata(
     return null;
   }
 
-  // No authorization_endpoint: the web origin does not advertise the MCP approval page (#936).
-  // MCP clients get the gateway's own metadata from the gateway origin.
+  // No code flow here: the web origin has no authorization endpoint (#936). MCP clients use the gateway metadata.
   return {
-    code_challenge_methods_supported: ["S256"],
-    grant_types_supported: ["authorization_code"],
+    grant_types_supported: [],
     issuer,
     ...(discovery.registration_endpoint
       ? { registration_endpoint: discovery.registration_endpoint }
       : {}),
-    response_types_supported: ["code"],
+    response_types_supported: [],
     scopes_supported: SCOPES_SUPPORTED,
     token_endpoint: discovery.token_endpoint,
   };

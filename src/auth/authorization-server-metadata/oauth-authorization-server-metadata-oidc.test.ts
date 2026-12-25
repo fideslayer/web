@@ -47,6 +47,10 @@ describe("authorization server metadata in oidc mode", () => {
       registration_endpoint: discoveryDocument.registration_endpoint,
     });
     expect(metadata).not.toHaveProperty("authorization_endpoint");
+    expect(metadata).toMatchObject({
+      grant_types_supported: [],
+      response_types_supported: [],
+    });
     expect(JSON.stringify(metadata)).not.toContain("auth0.com");
     expect(JSON.stringify(metadata)).not.toContain("ignored.example.com");
   });

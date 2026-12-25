@@ -34,11 +34,10 @@ describe("authorization server metadata in auth0 mode", () => {
     });
 
     expect(metadata).toEqual({
-      code_challenge_methods_supported: ["S256"],
-      grant_types_supported: ["authorization_code"],
+      grant_types_supported: [],
       issuer,
       registration_endpoint: "https://auth.example.com/oidc/register",
-      response_types_supported: ["code"],
+      response_types_supported: [],
       scopes_supported: [
         "openid",
         "profile",
