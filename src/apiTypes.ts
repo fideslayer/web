@@ -263,6 +263,8 @@ export interface Evidence {
   reviewed_display_name?: string | null;
   /** Real reviewer kind, derived from the channel; set by the registry trust epic. */
   reviewer_kind?: "agent" | "human" | null;
+  /** User id of the person an agent reviewer acts for. */
+  on_behalf_of?: string | null;
   on_behalf_of_name?: string | null;
   self_approved?: boolean | null;
 }

@@ -12,6 +12,7 @@ import {
   CoverageLoadingState,
 } from "./error-state/CoverageStates";
 import { RunVerdictPage } from "../RunVerdictPage";
+import { useAuthSession } from "../../../../../../../auth/session/auth-session";
 import {
   evidenceCounts,
   readReviewer,
@@ -42,6 +43,7 @@ export function CoverageSection() {
     kind === "pending",
   );
   const start = useStartMissingRuns(systemId, sha);
+  const viewer = useAuthSession().user;
   const refetchGate = gate.refetch;
   const runStatuses = [evidence?.run.status, otherEvidence?.run.status].join(
     " ",
@@ -96,7 +98,7 @@ export function CoverageSection() {
         }}
         items={items}
         onStartMissing={start.isPending ? undefined : () => start.mutate()}
-        reviewer={readReviewer(evidence)}
+        reviewer={readReviewer(evidence, viewer)}
         refused={refusedStatusOf(gate.data?.status)}
         subtitle={t("ui.runVerdict.headSha", { sha: sha.slice(0, 7) })}
         unfinished={
