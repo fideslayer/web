@@ -1,8 +1,12 @@
 // cspell:disable
 import { useTranslation } from "../../i18n";
 import { COVERAGE_LOCALES } from "./coverage.translation.locales";
+import {
+  COVERAGE_STATE_EN,
+  COVERAGE_STATE_LOCALES,
+} from "./word-state/coverage-state.translation";
 
-const COVERAGE_EN = {
+const BASE_EN = {
   "ui.coverage.tableLabel": "Changed areas and what checked them",
   "ui.coverage.changes": "What this PR changes",
   "ui.coverage.checkedBy": "What checked it",
@@ -15,6 +19,8 @@ const COVERAGE_EN = {
   "ui.coverage.reasonGo": "All {total} changed areas have a passing check.",
   "ui.coverage.reasonNotChecked":
     "{count} of {total} changed areas were never checked.",
+  "ui.coverage.reasonNotCheckedYet":
+    "{count} of {total} changed areas are not checked yet.",
   "ui.coverage.reasonFailed":
     "{count} of {total} changed areas failed their check.",
   "ui.coverage.reasonNoPlan": "No changed areas are planned for this PR.",
@@ -38,11 +44,26 @@ const COVERAGE_EN = {
   "ui.coverage.nothingLeft": "Nothing left to run.",
   "ui.coverage.startOne": "Start 1 missing run",
   "ui.coverage.startMany": "Start {count} missing runs",
+  "ui.coverage.wordRunning": "RUNNING",
+  "ui.coverage.wordPending": "PENDING",
+  "ui.coverage.loading": "Loading the verdict for this commit.",
+  "ui.coverage.errorTitle": "The verdict could not be loaded",
+  "ui.coverage.errorBody":
+    "This is not something you did. Try again in a moment.",
+  "ui.coverage.traceCode": "Trace code {code}",
+  "ui.coverage.retry": "Try again",
 };
+
+const COVERAGE_EN = { ...BASE_EN, ...COVERAGE_STATE_EN };
 
 const COVERAGE_TRANSLATIONS: Record<string, Record<string, string>> = {
   en: COVERAGE_EN,
-  ...COVERAGE_LOCALES,
+  ...Object.fromEntries(
+    Object.entries(COVERAGE_LOCALES).map(([locale, texts]) => [
+      locale,
+      { ...texts, ...COVERAGE_STATE_LOCALES[locale] },
+    ]),
+  ),
 };
 
 export type CoverageTextKey = keyof typeof COVERAGE_EN;
