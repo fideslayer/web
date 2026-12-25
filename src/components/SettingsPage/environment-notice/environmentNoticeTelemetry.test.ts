@@ -7,7 +7,12 @@ import {
 } from "@opentelemetry/sdk-trace-web";
 import { reportEnvironmentSaveNotices } from "./environmentNoticeTelemetry";
 
-afterEach(() => trace.disable());
+const originalWarn = console.warn;
+
+afterEach(() => {
+  trace.disable();
+  console.warn = originalWarn;
+});
 
 describe("reportEnvironmentSaveNotices", () => {
   it("records one span with the notice count and no notice text", () => {
@@ -42,14 +47,19 @@ describe("reportEnvironmentSaveNotices", () => {
     expect(requests).toBe(0);
   });
 
-  it("never throws when the tracer fails", () => {
+  it("never throws when the tracer fails and logs the failure type", () => {
     const failing: TracerProvider = {
       getTracer: () => {
         throw new Error("tracer unavailable");
       },
     };
     trace.setGlobalTracerProvider(failing);
+    const logged: unknown[][] = [];
+    console.warn = (...args: unknown[]) => {
+      logged.push(args);
+    };
 
     expect(() => reportEnvironmentSaveNotices(1)).not.toThrow();
+    expect(logged).toEqual([["Save notice span not recorded", "Error"]]);
   });
 });

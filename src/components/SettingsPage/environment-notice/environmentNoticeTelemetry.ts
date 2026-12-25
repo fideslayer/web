@@ -1,5 +1,4 @@
 import { trace } from "@opentelemetry/api";
-import { bestEffort } from "../../../agent/browser-telemetry";
 
 /**
  * Records a span when an environment save returns notices, such as a non-owner save that kept the shared list.
@@ -8,12 +7,18 @@ import { bestEffort } from "../../../agent/browser-telemetry";
  */
 export function reportEnvironmentSaveNotices(noticeCount: number): void {
   if (noticeCount <= 0) return;
-  bestEffort(() => {
+  try {
     trace
       .getTracer("fideslayer-settings")
       .startSpan("settings.environment_prompts.save_notice", {
         attributes: { notice_count: Math.min(noticeCount, 100) },
       })
       .end();
-  });
+  } catch (error) {
+    // A save never fails on telemetry; the failure is logged with its type only.
+    console.warn(
+      "Save notice span not recorded",
+      error instanceof Error ? error.name : "unknown",
+    );
+  }
 }
