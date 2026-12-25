@@ -17,7 +17,11 @@ import {
   reportAuth0TokenFailure,
   reportSignInFailure,
 } from "./auth0-token-diagnostics";
-import { providerFailure, providerFetch } from "../sign-in-error/sign-in-error";
+import {
+  isUserCodeMistake,
+  providerFailure,
+  providerFetch,
+} from "../sign-in-error/sign-in-error";
 
 const fetchMock = vi.fn<typeof fetch>();
 
@@ -82,7 +86,14 @@ it("a failed fetch is reported as network_error and never throws", async () => {
     failure: "network_error",
     correlationId: expect.any(String),
   });
-  expect(console.warn).toHaveBeenCalledWith("Auth diagnostic not sent");
+  expect(console.warn).toHaveBeenCalledWith(
+    "Auth diagnostic not sent",
+    expect.objectContaining({ correlationId: expect.any(String) }),
+  );
+  expect(console.error).toHaveBeenCalledWith(
+    "Sign-in failed",
+    expect.objectContaining({ cause: "TypeError" }),
+  );
 });
 
 it("a rejected report is logged with its status", async () => {
@@ -90,9 +101,10 @@ it("a rejected report is logged with its status", async () => {
 
   await reportSignInFailure(new Error("x"));
 
-  expect(console.warn).toHaveBeenCalledWith("Auth diagnostic rejected", {
-    status: 404,
-  });
+  expect(console.warn).toHaveBeenCalledWith(
+    "Auth diagnostic rejected",
+    expect.objectContaining({ status: 404 }),
+  );
 });
 
 it("reports the code of a provider error from send code or magic link", async () => {
@@ -116,3 +128,20 @@ it("logs but sends nothing when Auth0 is not configured", async () => {
   expect(fetchMock).not.toHaveBeenCalled();
   expect(console.error).toHaveBeenCalled();
 });
+
+it.each([
+  [403, "invalid_grant", "Wrong email or verification code.", true],
+  [401, "access_denied", "The verification code has expired.", true],
+  [500, "server_error", "The verification code has expired.", false],
+  [403, "access_denied", "Origin is not allowed", false],
+  [403, "unauthorized_client", "Client secret expired", false],
+])(
+  "%i %s (%s) is the person's mistake: %s",
+  async (status, error, error_description, mistake) => {
+    const body = JSON.stringify({ error, error_description });
+
+    const failure = await providerFailure(new Response(body, { status }));
+
+    expect(isUserCodeMistake(failure)).toBe(mistake);
+  },
+);

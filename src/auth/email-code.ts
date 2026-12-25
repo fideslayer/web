@@ -11,8 +11,6 @@ import {
   providerFetch,
 } from "./sign-in-error/sign-in-error";
 
-export { SignInError, isUserCodeMistake } from "./sign-in-error/sign-in-error";
-
 // Sign-in flow: send the code (passwordless/start, send: code), the user types it,
 // /co/authenticate returns a login_ticket, then /authorize?login_ticket runs on the
 // custom domain and /auth/callback finishes PKCE. Needs the custom domain and

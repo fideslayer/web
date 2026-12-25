@@ -95,7 +95,7 @@ test.each([
   ["HTTP 429", 429, {}, "tooMany"],
   ["unknown provider error", 500, { error: "server_error" }, "error"],
 ])("verify maps %s to %s", async (_name, status, body, state) => {
-  const { verifyEmailCode, SignInError } = await import("./email-code");
+  const { verifyEmailCode } = await import("./email-code");
   const fetchImpl = vi.fn<typeof fetch>(() =>
     Promise.resolve(jsonResponse(body, status)),
   );
@@ -108,8 +108,7 @@ test.each([
     fetchImpl,
   });
 
-  await expect(result).rejects.toBeInstanceOf(SignInError);
-  await expect(result).rejects.toMatchObject({ state });
+  await expect(result).rejects.toMatchObject({ name: "SignInError", state });
   expect(globalThis.location.assign).not.toHaveBeenCalled();
 });
 

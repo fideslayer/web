@@ -3,9 +3,9 @@ import { createRoot } from "react-dom/client";
 import { afterEach, expect, test, vi } from "vitest";
 import { page } from "vitest/browser";
 import { I18nProvider } from "../../i18n";
-import { SignInError, sendEmailCode } from "../email-code";
+import { sendEmailCode } from "../email-code";
+import { SignInError } from "../sign-in-error/sign-in-error";
 import { UniversalEmailSignIn } from "./UniversalEmailSignIn";
-
 vi.mock("../email-code", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../email-code")>()),
   sendEmailCode: vi.fn(async () => undefined),
