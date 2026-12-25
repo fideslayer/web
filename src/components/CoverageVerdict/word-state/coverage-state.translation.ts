@@ -13,7 +13,7 @@ export const COVERAGE_STATE_EN = {
 
 export const COVERAGE_STATE_LOCALES: Record<string, Record<string, string>> = {
   es: {
-    "ui.coverage.reasonGateFailed": "La compuerta falló para este commit.",
+    "ui.coverage.reasonGateFailed": "La puerta falló para este commit.",
     "ui.coverage.reasonGateRejected":
       "Un revisor rechazó el run de este commit.",
     "ui.coverage.reasonGateNotCovered":
