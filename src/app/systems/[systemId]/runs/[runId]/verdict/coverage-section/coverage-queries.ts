@@ -97,7 +97,11 @@ export function readReviewer(
     reviewer_kind: kind,
     reviewed_display_name: evidence.reviewed_display_name ?? null,
     on_behalf_of_name: evidence.on_behalf_of_name || viewerName || null,
-    owner_known: Boolean(ownerId),
+    // Only an explicit on_behalf_of is an owner id; the owner viewing without a name is not another member.
+    owner_known:
+      kind === "agent" &&
+      Boolean(evidence.on_behalf_of) &&
+      ownerId !== viewer?.sub,
     self_approved: evidence.self_approved ?? false,
   };
 }
