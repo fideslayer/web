@@ -223,7 +223,7 @@ describe("registry client after a rejected token", () => {
     expect(fetchMock).toHaveBeenCalledTimes(2);
   }, 60_000);
 
-  it("records a failed token request without hiding it or its text", async () => {
+  it("records a failed token request without its text", async () => {
     const fetchMock = vi.fn(async (input: Request | string) => {
       const url = typeof input === "string" ? input : input.url;
       if (url.includes("/registry-token")) {
@@ -317,5 +317,47 @@ describe("registry client after a rejected token", () => {
       ),
     );
     expect(mints).toHaveLength(2);
+  }, 60_000);
+
+  it("retries on the same registry path when the audience has a path", async () => {
+    let mints = 0;
+    const fetchMock = vi.fn(async (input: Request | string) => {
+      const url = typeof input === "string" ? input : input.url;
+      if (url.includes("/registry-token")) {
+        mints += 1;
+        return Response.json({
+          access_token: `scoped-${mints}`,
+          audience: "https://registry.customer.example/base",
+          expires_in: 600,
+          workspace_id: "ws-1",
+        });
+      }
+      const authorization =
+        input instanceof Request ? input.headers.get("authorization") : null;
+      if (authorization !== "Bearer scoped-2") {
+        return new Response(null, { status: 401 });
+      }
+      return new Response("[]", {
+        headers: { "content-type": "application/json" },
+        status: 200,
+      });
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    vi.stubGlobal("location", { origin: "http://web.test" });
+    const { registryClient, setRegistryAccessTokenProvider } =
+      await import("../registry-client");
+    const { setActiveRegistryWorkspace } =
+      await import("../../registry/registry-access");
+
+    setRegistryAccessTokenProvider(async () => "user-token");
+    setActiveRegistryWorkspace("ws-1");
+    const { response } = await registryClient.GET("/api/v1/systems");
+
+    expect(response.status).toBe(200);
+    const retried = fetchMock.mock.calls[3]?.[0];
+    if (!(retried instanceof Request)) throw new Error("expected a Request");
+    expect(retried.url).toBe(
+      "https://registry.customer.example/base/api/v1/systems",
+    );
   }, 60_000);
 });

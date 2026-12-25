@@ -60,7 +60,10 @@ export async function requestApi<T>(
         return false;
       },
     );
-    if (reminted) return requestApi<T>(path, init, false);
+    if (reminted) {
+      void response.body?.cancel();
+      return requestApi<T>(path, init, false);
+    }
   }
   if (!response.ok) {
     const body = await response.text();

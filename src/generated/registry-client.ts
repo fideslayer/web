@@ -37,12 +37,14 @@ async function sendWithRetryOn401(request: Request): Promise<Response> {
     return response;
   }
   const { baseUrl, token } = access;
-  const url = new URL(retry.url);
+  // The request URL already holds the registry path. Retry only when the new access has the same registry origin.
+  if (!retry.url.startsWith(`${baseUrl}/`)) return response;
+  void response.body?.cancel();
   const hasBody = retry.method !== "GET" && retry.method !== "HEAD";
   const headers = new Headers(retry.headers);
   if (token) headers.set("Authorization", `Bearer ${token}`);
   return globalThis.fetch(
-    new Request(`${baseUrl}${url.pathname}${url.search}`, {
+    new Request(retry.url, {
       method: retry.method,
       headers,
       body: hasBody ? await retry.text() : undefined,
