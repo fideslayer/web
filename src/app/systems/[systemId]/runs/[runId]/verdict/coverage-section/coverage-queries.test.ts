@@ -84,6 +84,12 @@ describe("evidenceInterval", () => {
 
 describe("coverageQueryOptions", () => {
   // Without a commit SHA the query never runs: isPending stays true, so the page must check isLoading.
+  // The gate read is costly, so the page does not poll it on a timer.
+  it("does not poll the gate on a timer", () => {
+    expect(
+      coverageQueryOptions("s1", "a".repeat(40)).refetchInterval,
+    ).toBeUndefined();
+  });
   it("is pending but not loading when the URL has no commit SHA", () => {
     const client = new QueryClient();
     const options = coverageQueryOptions("s1", "");

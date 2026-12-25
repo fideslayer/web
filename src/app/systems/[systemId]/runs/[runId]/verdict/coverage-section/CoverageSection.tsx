@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import { AppHeader } from "../../../../../../AppHeader/AppHeader";
 import { ApiError } from "../../../../../../../api-client/apiClient";
@@ -39,6 +40,12 @@ export function CoverageSection() {
     kind === "pending",
   );
   const start = useStartMissingRuns(systemId, sha);
+  const refetchGate = gate.refetch;
+  const evidenceStatus = evidence?.run.status;
+  // The gate is read again when this run changes status, not on a timer: the gate read is costly.
+  useEffect(() => {
+    if (evidenceStatus) void refetchGate();
+  }, [evidenceStatus, refetchGate]);
   const retryGate = () => void gate.refetch();
   // A 404 no_run means the registry has no Run for this commit: the older page handles it.
   if (gate.isError && !isNoRunError(gate.error)) {

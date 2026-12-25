@@ -40,13 +40,6 @@ export function coverageQueryOptions(systemId: string, sha: string) {
       ),
     enabled: Boolean(systemId) && /^[0-9a-f]{40}$/.test(sha),
     retry: false,
-    // A failed poll stops the timer; the page shows the error instead of polling forever.
-    refetchInterval: (query) =>
-      query.state.status === "error"
-        ? false
-        : query.state.data?.status === "pending"
-          ? 10000
-          : false,
   });
 }
 
