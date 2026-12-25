@@ -6,7 +6,7 @@ import {
   getRegistryAccess,
   setRegistryUserTokenProvider,
 } from "../registry/registry-access";
-import { logRegistryMintFailure } from "../registry/registry-mint-failure";
+import { logRegistryMintFailure } from "../auth/diagnostics/auth0-token-diagnostics";
 
 type AccessTokenProvider = () => Promise<string | null>;
 
