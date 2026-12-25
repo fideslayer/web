@@ -8,17 +8,25 @@ import { SystemOverviewCard } from "./SystemOverviewCard";
 import { systemDashboardPath } from "./dashboard-path/systemDashboardPath";
 import { systemSetupAction } from "./setup-action/systemSetupAction";
 import { SystemOverviewSummary } from "./SystemOverviewSummary";
-import type { SystemOverviewCard as SystemOverviewCardData } from "./systemOverviewTypes";
+import type {
+  OverviewCountSource,
+  SystemOverviewCard as SystemOverviewCardData,
+} from "./systemOverviewTypes";
 import "./styles/system-overview-dashboard.css";
 
 interface SystemOverviewDashboardProps {
   cards: SystemOverviewCardData[];
   onSelectSystem: (systemId: string) => void;
+  // Counts whose source query has not loaded. They show as unknown, not zero.
+  unknownCounts?: ReadonlySet<OverviewCountSource>;
 }
+
+const noUnknownCounts: ReadonlySet<OverviewCountSource> = new Set();
 
 export function SystemOverviewDashboard({
   cards,
   onSelectSystem,
+  unknownCounts = noUnknownCounts,
 }: SystemOverviewDashboardProps) {
   const { selectedWorkspaceId, workspaces } = useWorkspaceContext();
   const selectedWorkspace = workspaces.find(
@@ -48,14 +56,16 @@ export function SystemOverviewDashboard({
         </Link>
       </div>
       {cards.length === 0 ? <ConnectAgentCard /> : null}
-      <SystemOverviewSummary cards={cards} />
+      <SystemOverviewSummary cards={cards} unknownCounts={unknownCounts} />
       {cards.length > 0 ? (
         <div
           className="system-card-grid"
           aria-label={t("ui.systemsOverview.list")}
         >
           {cards.map((card) => {
-            const setupAction = systemSetupAction(card);
+            // With an unknown count the setup action would be a guess, so none is offered.
+            const setupAction =
+              unknownCounts.size === 0 ? systemSetupAction(card) : null;
             const setupPath =
               setupAction === "flow"
                 ? workspaceName
@@ -93,6 +103,7 @@ export function SystemOverviewDashboard({
                 // screenshot-policy: nonvisual-navigation-rewire
                 systemPath={systemDashboardPath(workspaceName, card.id)}
                 onSelectSystem={onSelectSystem}
+                unknownCounts={unknownCounts}
               />
             );
           })}

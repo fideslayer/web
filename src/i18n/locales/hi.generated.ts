@@ -282,6 +282,13 @@ export const TRANSLATIONS_HI = {
   "ui.home.loadFailedDescription":
     "अपना कनेक्शन जाँचें और फिर कोशिश करें। आपके सहेजे गए सिस्टम, प्रवाह, रिपोर्ट और रन नहीं बदले हैं।",
   "ui.home.retry": "फिर कोशिश करें",
+  "ui.home.sessionExpired": "आपका सत्र समाप्त हो गया है",
+  "ui.home.sessionExpiredDescription":
+    "अपना सिस्टम अवलोकन लोड करने के लिए फिर से साइन इन करें। आपके सहेजे गए सिस्टम, प्रवाह, रिपोर्ट और रन नहीं बदले हैं।",
+  "ui.home.signInAgain": "फिर से साइन इन करें",
+  "ui.home.sectionLoadFailed": "अवलोकन का यह हिस्सा लोड नहीं हो सका",
+  "ui.home.sectionLoadFailedDescription":
+    "अपना कनेक्शन जाँचें और फिर कोशिश करें। अवलोकन का बाकी हिस्सा अब भी दिख रहा है।",
   "ui.system.pageEyebrow": "प्रणाली",
   "ui.system.pageDescription":
     "इस सिस्टम के प्रवाह और वातावरण को एक सिस्टम पेज से प्रबंधित करें।",
