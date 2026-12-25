@@ -1,7 +1,27 @@
 import { OTLPTraceExporter } from "@opentelemetry/exporter-trace-otlp-http";
 import { browserEvents, opaqueId } from "../agent/browser-telemetry";
+import { routeTemplateFor } from "../observability/route-template";
+import {
+  isSafeCode,
+  keptEvents,
+  type ExportEvent,
+} from "./browser-trace-sanitize";
 
 type ExportSpans = Parameters<OTLPTraceExporter["export"]>[0];
+
+// Automatic spans keep their generic names. Anything else is replaced, because names can carry URLs or labels.
+const SAFE_SPAN_NAME =
+  /^(HTTP (GET|HEAD|POST|PUT|PATCH|DELETE|OPTIONS)|documentLoad|documentFetch|resourceFetch|getRegistryAccess|registry\.workspace_wait_timeout)$/;
+const HTTP_METHODS = new Set([
+  "GET",
+  "HEAD",
+  "POST",
+  "PUT",
+  "PATCH",
+  "DELETE",
+  "OPTIONS",
+]);
+const HOSTNAME = /^[a-z0-9.-]{1,253}$/i;
 
 /** Last export boundary: auto-instrumentation can capture URLs and exception text. */
 export function redactBrowserSpans(spans: ExportSpans): ExportSpans {
@@ -10,6 +30,7 @@ export function redactBrowserSpans(spans: ExportSpans): ExportSpans {
       (event) => span.name === `agent.browser.${event}`,
     );
     const attributes: Record<string, string | number> = {};
+    let events: ExportEvent[] = [];
     if (agentEvent) {
       for (const key of ["runId", "threadId", "previousThreadId"]) {
         const value = opaqueId(span.attributes[key]);
@@ -37,7 +58,32 @@ export function redactBrowserSpans(spans: ExportSpans): ExportSpans {
         status <= 599
       )
         attributes["http.response.status_code"] = status;
+      const method =
+        span.attributes["http.request.method"] ??
+        span.attributes["http.method"];
+      if (typeof method === "string" && HTTP_METHODS.has(method.toUpperCase()))
+        attributes["http.request.method"] = method.toUpperCase();
+      // The route template keeps the shape of the path and drops identifiers, the query, and the origin.
+      const rawUrl = span.attributes["url.full"] ?? span.attributes["http.url"];
+      const template =
+        typeof rawUrl === "string" ? routeTemplateFor(rawUrl) : undefined;
+      if (template) attributes["url.template"] = template;
+      // The registry host is kept without a path, so a trace shows which origin was called.
+      const host = span.attributes["server.address"];
+      if (typeof host === "string" && HOSTNAME.test(host))
+        attributes["server.address"] = host;
+      for (const key of ["registry.error_code", "registry.token_cache"]) {
+        const value = span.attributes[key];
+        if (typeof value === "string" && isSafeCode(value))
+          attributes[key] = value;
+      }
+      events = keptEvents(span.events);
     }
+    const name = agentEvent
+      ? span.name
+      : SAFE_SPAN_NAME.test(span.name)
+        ? span.name
+        : "browser.request";
     return {
       kind: span.kind,
       spanContext: () => span.spanContext(),
@@ -51,9 +97,9 @@ export function redactBrowserSpans(spans: ExportSpans): ExportSpans {
       droppedAttributesCount: span.droppedAttributesCount,
       droppedEventsCount: span.droppedEventsCount,
       droppedLinksCount: span.droppedLinksCount,
-      name: agentEvent ? span.name : "browser.request",
+      name,
       attributes,
-      events: [],
+      events,
       links: [],
       status: { code: span.status.code },
     };

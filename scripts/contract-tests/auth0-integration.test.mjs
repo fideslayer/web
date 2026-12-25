@@ -29,7 +29,8 @@ test("API client sends scoped registry tokens, never the Auth0 token", async () 
   const api = await source("src/api-client/apiClient.ts");
 
   assert.match(api, /setAccessTokenProvider/);
-  assert.match(api, /getRegistryAccess\(\)/);
+  // The call passes the request signal, so a cancelled query stops waiting for a workspace.
+  assert.match(api, /getRegistryAccess\(\{\s*signal: init\?\.signal/);
   assert.doesNotMatch(
     api,
     /localStorage\.getItem\(["']fideslayer\.auth\.jwt["']\)/,

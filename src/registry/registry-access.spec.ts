@@ -4,6 +4,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  vi.useRealTimers();
   vi.resetModules();
   vi.unstubAllGlobals();
 });
@@ -118,7 +119,6 @@ describe("registry access", () => {
     await expect(access.getRegistryAccess()).rejects.toThrow(
       "Select a workspace",
     );
-    vi.useRealTimers();
   });
 
   it("refuses a token issued for another workspace", async () => {
