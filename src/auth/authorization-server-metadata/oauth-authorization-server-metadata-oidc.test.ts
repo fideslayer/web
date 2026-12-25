@@ -51,6 +51,7 @@ describe("authorization server metadata in oidc mode", () => {
       grant_types_supported: [],
       response_types_supported: [],
     });
+    expect(metadata).not.toHaveProperty("code_challenge_methods_supported");
     expect(JSON.stringify(metadata)).not.toContain("auth0.com");
     expect(JSON.stringify(metadata)).not.toContain("ignored.example.com");
   });
