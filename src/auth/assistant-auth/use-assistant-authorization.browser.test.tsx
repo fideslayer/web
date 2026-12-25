@@ -5,6 +5,7 @@ import { userFacingAgentEnabled } from "../../agent/agentRuntime";
 import { useAssistantAuthorization } from "./use-assistant-authorization";
 
 vi.mock("../config/authConfig", () => ({
+  authProviderKind: "auth0",
   auth0Config: { agentMcpAudience: "https://mcp.example.test" },
   auth0RedirectUri: "https://app.example.test/auth/callback",
   auth0AuthorizationScope: "openid profile email offline_access",
