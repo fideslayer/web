@@ -50,14 +50,14 @@ async function sendWithRetryOn401(request: Request): Promise<Response> {
     return response;
   }
   void response.body?.cancel();
-  const hasBody = retry.method !== "GET" && retry.method !== "HEAD";
   const headers = new Headers(retry.headers);
   headers.set("Authorization", `Bearer ${token}`);
   return globalThis.fetch(
     new Request(retry.url, {
       method: retry.method,
       headers,
-      body: hasBody ? await retry.text() : undefined,
+      // A request without a body (DELETE, for example) is retried without one.
+      body: retry.body === null ? undefined : await retry.text(),
       redirect: retry.redirect,
       signal: retry.signal,
     }),
