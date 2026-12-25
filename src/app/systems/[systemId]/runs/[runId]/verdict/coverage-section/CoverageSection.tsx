@@ -51,6 +51,8 @@ export function CoverageSection() {
       />
     );
   }
+  // isLoading, not isPending: a query without a commit SHA stays pending and never loads.
+  if (gate.isLoading) return <CoverageLoadingState />;
   const items = gate.data?.coverage;
   if (!items || items.length === 0) return <RunVerdictPage />;
   if (kind === "unknown") {

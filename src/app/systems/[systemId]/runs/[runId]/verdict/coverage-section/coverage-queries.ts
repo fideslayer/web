@@ -1,4 +1,9 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  queryOptions,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import { requestApi } from "../../../../../../../api-client/apiClient";
 import type { Evidence } from "../../../../../../../apiTypes";
 import type { CoverageGateStatus } from "./gate-status/coverage-gate-state";
@@ -23,7 +28,11 @@ const systemPath = (systemId: string) =>
  * @param sha
  */
 export function useCoverageQuery(systemId: string, sha: string) {
-  return useQuery({
+  return useQuery(coverageQueryOptions(systemId, sha));
+}
+
+export function coverageQueryOptions(systemId: string, sha: string) {
+  return queryOptions({
     queryKey: ["pr-validation", systemId, sha],
     queryFn: () =>
       requestApi<CoverageGate>(

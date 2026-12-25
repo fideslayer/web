@@ -1,7 +1,11 @@
+import { QueryClient, QueryObserver } from "@tanstack/react-query";
 import { describe, expect, it } from "vitest";
-import { evidenceCounts, readReviewer } from "./coverage-queries";
+import {
+  coverageQueryOptions,
+  evidenceCounts,
+  readReviewer,
+} from "./coverage-queries";
 import { evidenceInterval } from "../../../../../../queries/runDetails";
-import type { Evidence } from "../../../../../../../apiTypes";
 import {
   gateStatusKind,
   unfinishedWordOf,
@@ -69,11 +73,24 @@ describe("unfinishedWordOf", () => {
 });
 
 describe("evidenceInterval", () => {
-  const evidence = (status: string) => ({ run: { status } }) as Evidence;
+  const evidence = (status: string) => ({ run: { status } });
   it("re-reads a ready run only while a page waits for it", () => {
     expect(evidenceInterval(evidence("ready"), true)).toBe(10_000);
     expect(evidenceInterval(evidence("ready"))).toBe(false);
     expect(evidenceInterval(evidence("running"))).toBe(2_000);
     expect(evidenceInterval(evidence("done"), true)).toBe(false);
+  });
+});
+
+describe("coverageQueryOptions", () => {
+  // Without a commit SHA the query never runs: isPending stays true, so the page must check isLoading.
+  it("is pending but not loading when the URL has no commit SHA", () => {
+    const client = new QueryClient();
+    const options = coverageQueryOptions("s1", "");
+    const result = new QueryObserver(client, options).getOptimisticResult(
+      client.defaultQueryOptions(options),
+    );
+    expect(result.isPending).toBe(true);
+    expect(result.isLoading).toBe(false);
   });
 });

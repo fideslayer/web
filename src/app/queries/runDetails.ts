@@ -1,13 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "../../api";
-import type { Evidence } from "../../api";
 
 const queryKeys = {
   evidence: (runId: string) => ["run-evidence", runId] as const,
   runs: ["runs"] as const,
 };
 
-function isActiveEvidence(evidence: Evidence | undefined) {
+function isActiveEvidence(evidence: { run: { status: string } } | undefined) {
   const status = evidence?.run.status;
   return status === "running" || status === "initializing";
 }
@@ -18,7 +17,7 @@ function isActiveEvidence(evidence: Evidence | undefined) {
  * @param waiting
  */
 export function evidenceInterval(
-  evidence: Evidence | undefined,
+  evidence: { run: { status: string } } | undefined,
   waiting?: boolean,
 ) {
   if (isActiveEvidence(evidence)) return 2_000;

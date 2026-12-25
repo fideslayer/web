@@ -8,6 +8,7 @@ import { CoverageSection } from "./CoverageSection";
 let gate: {
   data?: { status?: string; run_id?: string; coverage?: unknown[] | null };
   isError?: boolean;
+  isLoading?: boolean;
   error?: unknown;
 } = {};
 let run: { status: string } | undefined;
@@ -58,6 +59,13 @@ describe("CoverageSection", () => {
     expect(renderToStaticMarkup(<CoverageSection />)).toContain(
       "older-verdict-page",
     );
+  });
+
+  it("shows the loading state while the gate request runs, not the older page", () => {
+    gate = { isLoading: true };
+    const html = renderToStaticMarkup(<CoverageSection />);
+    expect(html).toContain("Loading the verdict for this commit.");
+    expect(html).not.toContain("older-verdict-page");
   });
 
   it("shows NO-GO for a finished run with a gap (gate not_covered)", () => {
