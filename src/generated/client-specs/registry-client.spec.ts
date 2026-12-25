@@ -1,10 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-// The analytics SDK needs a real browser window; the mint-failure event is checked elsewhere.
-vi.mock("../../product-analytics/product-analytics", () => ({
-  captureProductAnalyticsEvent: vi.fn(),
-}));
-
 beforeEach(() => {
   vi.stubGlobal("window", { __AUTH_SERVICE_BASE_URL__: "https://auth.test" });
 });
@@ -228,7 +223,7 @@ describe("registry client after a rejected token", () => {
     expect(fetchMock).toHaveBeenCalledTimes(2);
   }, 60_000);
 
-  it("records a failed token request without its text", async () => {
+  it("keeps the original 401 and logs nothing when a new token cannot be minted", async () => {
     const fetchMock = vi.fn(async (input: Request | string) => {
       const url = typeof input === "string" ? input : input.url;
       if (url.includes("/registry-token")) {
@@ -261,11 +256,7 @@ describe("registry client after a rejected token", () => {
     const { response } = await registryClient.GET("/api/v1/systems");
 
     expect(response.status).toBe(401);
-    expect(consoleError).toHaveBeenCalledWith(
-      "Registry token mint after 401 failed",
-      expect.objectContaining({ error: expect.any(String) }),
-    );
-    expect(JSON.stringify(consoleError.mock.calls)).not.toContain("user-token");
+    expect(consoleError).not.toHaveBeenCalled();
     consoleError.mockRestore();
   }, 60_000);
 

@@ -4,7 +4,6 @@ import {
   getRegistryAccess,
   setRegistryUserTokenProvider,
 } from "../registry/registry-access";
-import { logRegistryMintFailure } from "../auth/diagnostics/auth0-token-diagnostics";
 
 type AccessTokenProvider = () => Promise<string | null>;
 
@@ -55,12 +54,10 @@ export async function requestApi<T>(
   ) {
     clearRegistryAccess();
     // If no new token can be minted (sign-out included), the original 401 is reported below, as before.
+    // A failed mint keeps the original 401: the caller's existing 401 handling applies, not the mint error.
     const reminted = await getRegistryAccess().then(
       (access) => access.token !== null,
-      (error: unknown) => {
-        logRegistryMintFailure(error);
-        return false;
-      },
+      () => false,
     );
     // The retry reads the active workspace with no await in between: it must still be the one whose token was sent.
     if (reminted && activeRegistryWorkspaceId() === workspaceId) {

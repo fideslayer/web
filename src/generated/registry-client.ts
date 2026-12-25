@@ -6,7 +6,6 @@ import {
   getRegistryAccess,
   setRegistryUserTokenProvider,
 } from "../registry/registry-access";
-import { logRegistryMintFailure } from "../auth/diagnostics/auth0-token-diagnostics";
 
 type AccessTokenProvider = () => Promise<string | null>;
 
@@ -31,12 +30,11 @@ async function sendWithRetryOn401(request: Request): Promise<Response> {
   // After a workspace switch the 401 belongs to the old registry: keep the new workspace's token and do not retry.
   if (activeRegistryWorkspaceId() !== workspaceUsed) return response;
   clearRegistryAccess();
-  // If a new token cannot be minted, the original 401 response is returned, as before.
+  // A failed mint keeps the original 401 response: the caller's existing 401 handling applies, not the mint error.
   let access: Awaited<ReturnType<typeof getRegistryAccess>>;
   try {
     access = await getRegistryAccess();
-  } catch (error: unknown) {
-    logRegistryMintFailure(error);
+  } catch {
     return response;
   }
   const { baseUrl, token, workspaceId } = access;
