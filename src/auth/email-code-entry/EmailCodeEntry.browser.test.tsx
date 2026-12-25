@@ -3,7 +3,8 @@ import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { I18nProvider } from "../../i18n";
 import { EmailCodeEntry } from "./EmailCodeEntry";
-import { EmailCodeError, verifyEmailCode } from "../email-code";
+import { verifyEmailCode } from "../email-code";
+import { SignInError } from "../sign-in-error/sign-in-error";
 
 vi.mock("../email-code", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../email-code")>()),
@@ -86,7 +87,7 @@ test("backspace in an empty cell clears the previous digit and moves focus back"
 });
 
 test("a wrong code keeps the digits and shows the text status", async () => {
-  verifyMock.mockRejectedValueOnce(new EmailCodeError("wrong"));
+  verifyMock.mockRejectedValueOnce(new SignInError("wrong"));
   cells()[0]?.focus();
   await userEvent.keyboard("000000");
 
