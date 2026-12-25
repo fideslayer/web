@@ -152,6 +152,8 @@ export const TRANSLATIONS_HI = {
   "ui.runs.none": "अभी तक कोई रन नहीं.",
   "ui.runs.noActive": "कोई सक्रिय रन नहीं.",
   "ui.runs.agent": "एजेंट {score}",
+  "ui.runs.agentLabel": "एजेंट",
+  "ui.runs.agents": "एजेंट",
   "ui.runs.archived": "संग्रहीत",
   "ui.runs.flows": "प्रवाह",
   "ui.runs.viewFlow": "फ़्लो देखें: {name}",

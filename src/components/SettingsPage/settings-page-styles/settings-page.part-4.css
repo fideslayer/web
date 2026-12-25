@@ -46,13 +46,14 @@
 }
 
 @media (max-width: 61.25rem) {
-  .environment-summary-grid,
-  .environment-management-layout {
+  /* Doubled classes: the base rules are in another CSS chunk, and the chunk order is not stable. */
+  .environment-summary-grid.environment-summary-grid,
+  .environment-management-layout.environment-management-layout {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .environment-run-impact,
-  .environment-save-bar {
+  .environment-run-impact.environment-run-impact,
+  .environment-save-bar.environment-save-bar {
     position: static;
   }
 
@@ -64,16 +65,16 @@
 
 @media (max-width: 40rem) {
   /* shortcut: parts are separate CSS chunks with unstable link order; doubled class wins regardless, upgrade: merge the parts into one module. */
-  .environment-card-heading,
-  .environment-row-header,
+  .environment-card-heading.environment-card-heading,
+  .environment-row-header.environment-row-header,
   .environment-save-bar.environment-save-bar {
     align-items: stretch;
     flex-direction: column;
   }
 
   .environment-save-bar .settings-actions,
-  .environment-save-bar button,
-  .environment-card-heading button {
+  .environment-save-bar button:not(.setup-help-trigger),
+  .environment-card-heading button:not(.setup-help-trigger) {
     width: 100%;
   }
 }
