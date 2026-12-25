@@ -61,8 +61,7 @@ export function RunProgressCard({ evidence }: { evidence: Evidence }) {
                 {stateText(step)}
                 {step.label}
               </strong>
-              {/* The detail tells of work in progress, which is wrong for a step with no record. */}
-              {step.state !== "incomplete" && <small>{step.detail}</small>}
+              {showsDetail(step) && <small>{step.detail}</small>}
               {step.proof && <em>{step.proof}</em>}
             </div>
           </li>
@@ -75,6 +74,12 @@ export function RunProgressCard({ evidence }: { evidence: Evidence }) {
 // "pending" on an ended run means that the registry has no record of the step, so it must not read as work to come.
 function stepState(state: RunProgressItem["state"], ended: boolean): StepState {
   return ended && state === "pending" ? "incomplete" : state;
+}
+
+// The detail tells of work in progress, which is wrong for a step that the run did not finish. The report step tells the outcome.
+function showsDetail(step: { phase: string; state: StepState }) {
+  if (step.phase === "report_ready") return true;
+  return step.state !== "incomplete" && step.state !== "blocked";
 }
 
 function phaseStateText(state: StepState, t: Translate) {

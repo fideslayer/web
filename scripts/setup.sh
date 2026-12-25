@@ -4,8 +4,10 @@
 set -eu
 cd "$(dirname "$0")/.."
 
+run_code="$(date -u +%s)-$$"
+
 fail() {
-  echo "setup: $1" >&2
+  echo "setup: $1 Run code: $run_code" >&2
   exit 1
 }
 
@@ -22,7 +24,8 @@ CI=true COREPACK_ENABLE_DOWNLOAD_PROMPT=0 pnpm install --frozen-lockfile ||
   fail "the dependencies could not be installed. See the pnpm error above."
 
 if [ ! -e .env.local ]; then
-  cp .env.example .env.local
+  cp .env.example .env.local ||
+    fail "we could not make .env.local from .env.example. See the cp error above, then rerun."
   echo "setup: made .env.local from .env.example"
 fi
 if [ -z "${VITE_AUTH0_CLIENT_ID:-}" ] && grep -q '^VITE_AUTH0_CLIENT_ID=replace-with-' .env.local; then

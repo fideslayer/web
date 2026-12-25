@@ -34,7 +34,7 @@ function makeFolder() {
   );
   const bin = join(dir, "bin");
   fs.mkdirSync(bin);
-  for (const tool of ["sh", "dirname", "cp", "grep"]) {
+  for (const tool of ["sh", "dirname", "date", "cp", "grep"]) {
     fs.symlinkSync(findTool(tool), join(bin, tool));
   }
   const stub = (name, exitCode = 0) =>
@@ -84,6 +84,7 @@ test("setup names each missing tool and stops", () => {
     const result = run(bin, dir);
     assert.equal(result.status, 1);
     assert.match(result.stderr, new RegExp(`${missing} is missing`));
+    assert.match(result.stderr, /Run code: \d+-\d+/);
     assert.equal(fs.existsSync(join(dir, "calls.log")), false);
   }
 });
@@ -105,4 +106,11 @@ test("setup fails when a step fails", () => {
   const gitRun = run(gitCase.bin, gitCase.dir);
   assert.equal(gitRun.status, 1);
   assert.match(gitRun.stderr, /submodules could not be checked out/);
+
+  const envCase = makeFolder();
+  tools.forEach((tool) => envCase.stub(tool));
+  fs.rmSync(join(envCase.dir, ".env.example"));
+  const envRun = run(envCase.bin, envCase.dir);
+  assert.equal(envRun.status, 1);
+  assert.match(envRun.stderr, /could not make \.env\.local/);
 });

@@ -95,6 +95,12 @@ describe("RunProgressCard", () => {
     expect(step).not.toContain("are being gathered");
   });
 
+  it("leaves out the detail of work in progress on the step where a run ended", () => {
+    const html = render(failedEvidence);
+    expect(html).not.toContain("are being gathered");
+    expect(html).toContain("Runtime failed before a complete Report");
+  });
+
   it("renders the state words in Hebrew", () => {
     const html = render(runningEvidenceHebrew, "he");
     expect(text(html)).toContain("הושלם: נכנסה לתור ההרצה");
