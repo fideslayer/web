@@ -1,0 +1,11 @@
+/* Word states of the coverage verdict: a pending gate and the error page. */
+.vcov-word-running {
+  color: var(--fl-color-running);
+}
+.vcov-word-pending {
+  color: var(--fl-color-muted);
+}
+.vcov-word-error {
+  color: var(--fl-color-nogo);
+  font-size: 2.25rem;
+}

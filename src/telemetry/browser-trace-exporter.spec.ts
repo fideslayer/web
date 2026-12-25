@@ -87,3 +87,32 @@ test("replacement receipts export only validated prior UUID and count metadata",
     })[0].attributes,
   ).toEqual({});
 });
+
+test("a sign-in failure span keeps only fixed and bounded values", () => {
+  const correlationId = "10000000-0000-4000-8000-000000000001";
+  const result = spans("sign_in_failed", {
+    "auth.failure": "network_error",
+    "correlation.id": correlationId,
+    "http.route": "/api/v1/client-auth/diagnostics",
+    "http.request.method": "POST",
+    "http.response.status_code": 403,
+    "url.full": secret,
+  });
+  expect(result[0].name).toBe("sign_in_failed");
+  expect(result[0].attributes).toEqual({
+    "auth.failure": "network_error",
+    "correlation.id": correlationId,
+    "http.route": "/api/v1/client-auth/diagnostics",
+    "http.request.method": "POST",
+    "http.response.status_code": 403,
+  });
+  expect(JSON.stringify(result)).not.toContain(secret);
+  expect(
+    spans("sign_in_failed", {
+      "auth.failure": secret,
+      "http.route": secret,
+      "http.request.method": secret,
+      "http.response.status_code": secret,
+    })[0].attributes,
+  ).toEqual({});
+});
