@@ -67,6 +67,7 @@ test("Generate Mermaid preserves the mounted sidebar conversation and never doub
   fixture.save();
   fixture.finish();
   await expect
-    .element(page.getByText("Persisted heading", { exact: true }))
+    // Mermaid 13 wraps the label; its first word is a separate tspan.
+    .element(page.getByText("Persisted", { exact: true }))
     .toBeVisible();
 });
