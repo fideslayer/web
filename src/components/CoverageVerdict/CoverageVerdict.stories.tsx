@@ -8,6 +8,8 @@ const agentReviewer = {
   reviewer_kind: "agent",
   reviewed_display_name: null,
   on_behalf_of_name: "Ofek",
+  owner_known: true,
+  owner_is_viewer: false,
   self_approved: true,
 } as const;
 
@@ -55,6 +57,8 @@ export const GoAllChecked: Story = {
       reviewer_kind: "human",
       reviewed_display_name: "Dana K.",
       on_behalf_of_name: null,
+      owner_known: false,
+      owner_is_viewer: false,
       self_approved: false,
     },
     evidence: { files: 6, notes: 2, strength: "strong" },

@@ -32,9 +32,6 @@ export const COVERAGE_LOCALES: Record<string, Record<string, string>> = {
     "ui.coverage.rule":
       "Go solo cuando cada área cambiada tiene una comprobación aprobada con evidencia. Una comprobación ausente es No-Go, no un pase.",
     "ui.coverage.whoSaidPass": "Quién dio el pase",
-    "ui.coverage.reviewerAgent":
-      "Agente, con la aprobación permanente de {owner}",
-    "ui.coverage.reviewerAgentAlone": "Agente",
     "ui.coverage.reviewerHuman": "{name}",
     "ui.coverage.reviewerNone": "Nadie ha revisado este run.",
     "ui.coverage.selfApproved": "El agente revisó su propio run.",
@@ -79,8 +76,6 @@ export const COVERAGE_LOCALES: Record<string, Record<string, string>> = {
     "ui.coverage.rule":
       "Go רק כשלכל אזור ששונה יש בדיקה שעברה עם ראיות. בדיקה חסרה היא No-Go, לא מעבר.",
     "ui.coverage.whoSaidPass": "מי אישר",
-    "ui.coverage.reviewerAgent": "סוכן, באישור הקבוע של {owner}",
-    "ui.coverage.reviewerAgentAlone": "סוכן",
     "ui.coverage.reviewerHuman": "{name}",
     "ui.coverage.reviewerNone": "איש לא סקר את הריצה.",
     "ui.coverage.selfApproved": "הסוכן סקר את הריצה של עצמו.",
@@ -125,8 +120,6 @@ export const COVERAGE_LOCALES: Record<string, Record<string, string>> = {
     "ui.coverage.rule":
       "Go तभी जब हर बदले गए क्षेत्र की प्रमाण सहित जांच पास हो। गायब जांच No-Go है, पास नहीं।",
     "ui.coverage.whoSaidPass": "किसने पास कहा",
-    "ui.coverage.reviewerAgent": "एजेंट, {owner} की स्थायी मंजूरी पर",
-    "ui.coverage.reviewerAgentAlone": "एजेंट",
     "ui.coverage.reviewerHuman": "{name}",
     "ui.coverage.reviewerNone": "इस रन की समीक्षा किसी ने नहीं की।",
     "ui.coverage.selfApproved": "एजेंट ने अपने ही रन की समीक्षा की।",
