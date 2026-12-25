@@ -1,0 +1,10 @@
+head af56397340af72d9544947924bc595bf0ecda20f
+$ pnpm test
+ Test Files  2 failed | 244 passed | 1 skipped (247)
+      Tests  2 failed | 921 passed | 2 skipped (925)
+   Start at  08:44:10
+   Duration  38.98s (transform 7.80s, setup 0ms, import 95.77s, tests 85.50s, environment 28ms)
+
+ ELIFECYCLE  Test failed. See above for more details.
+$ pnpm i18n:generate && git status --short
+(no file changed)

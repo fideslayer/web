@@ -1,0 +1,26 @@
+- region "Report in progress":
+  - paragraph:
+    - text: Report in progress
+    - button "Report in progress"
+  - heading "Starting agent" [level=2]
+  - paragraph: Runtime manager is preparing the agent container.
+  - text: "running: Starting agent"
+  - list:
+    - listitem:
+      - strong: "complete: Queued"
+      - text: Run created from the selected Flow.
+      - emphasis: 2026-12-25T05:21:04.505229359+00:00
+    - listitem:
+      - strong: "running: Starting agent"
+      - text: Runtime manager is preparing the agent container.
+    - listitem:
+      - strong: "pending: Running checks"
+      - text: Agent is executing the Flow goal against the site URL.
+      - emphasis: "trace status: unavailable"
+    - listitem:
+      - strong: "pending: Collecting evidence"
+      - text: Screenshots, traces, logs, and Report answers are being gathered.
+      - emphasis: 0/3 required evidence items ready
+    - listitem:
+      - strong: "pending: Report pending"
+      - text: Waiting for Report and confidence.
