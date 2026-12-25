@@ -5,6 +5,8 @@ import { markAssistantDenied } from "../assistant-auth/assistant-bootstrap";
 import { restoreAuthRedirectPath } from "../auth-redirect";
 import type { AuthAppState } from "../session/auth-session-types";
 import { useAuthSession } from "../session/auth-session";
+import { SignInError } from "../sign-in-error/sign-in-error";
+import { reportSignInFailure } from "../diagnostics/auth0-token-diagnostics";
 
 const transactionSchema = z.object({
   state: z.string().min(1),
@@ -58,6 +60,16 @@ export function SecondaryCallbackRecovery({
   // Only mounted under Auth0 (see AuthenticatedRoot). Its SDK error shape is the Auth0 one.
   const { error, getAccessToken, getIdTokenClaims } = useAuthSession();
   const attempted = useRef(false);
+  const reported = useRef(false);
+  useEffect(() => {
+    const recovers =
+      transaction &&
+      error?.error === "access_denied" &&
+      error.state === transaction.state;
+    if (reported.current || !error || recovers) return;
+    reported.current = true;
+    void reportSignInFailure(error);
+  }, [error, transaction]);
   useEffect(() => {
     if (
       attempted.current ||
@@ -72,13 +84,19 @@ export function SecondaryCallbackRecovery({
     // Primary login errors and malformed/absent transactions stay fail-closed.
     void getAccessToken(accessTokenOptions(apiAudience))
       .then(async (token) => {
-        if (!token) return;
-        const claims = await getIdTokenClaims();
-        if (typeof claims?.sub !== "string" || !claims.sub) return;
+        const claims = token ? await getIdTokenClaims() : undefined;
+        if (typeof claims?.sub !== "string" || !claims.sub) {
+          void reportSignInFailure(
+            new SignInError("error", {
+              reason: token ? "recovery_no_sub" : "recovery_no_token",
+            }),
+          );
+          return;
+        }
         markAssistantDenied(claims.sub, assistantAudience);
         onRedirectCallback(transaction.appState);
       })
-      .catch(() => undefined);
+      .catch((failure: unknown) => reportSignInFailure(failure));
   }, [
     apiAudience,
     assistantAudience,
