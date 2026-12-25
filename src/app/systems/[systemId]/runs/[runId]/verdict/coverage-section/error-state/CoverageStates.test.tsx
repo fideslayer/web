@@ -38,6 +38,16 @@ describe("CoverageErrorState", () => {
     expect(network).toContain("We could not reach the registry");
   });
 
+  it("says that starting the missing runs failed", () => {
+    const html = renderToStaticMarkup(
+      <CoverageErrorState
+        operation="start missing runs"
+        error={new ApiError("no access", 403, "{}")}
+      />,
+    );
+    expect(html).toContain("Starting the missing runs failed");
+  });
+
   it("does not call a bug a network failure", () => {
     const html = renderToStaticMarkup(
       <CoverageErrorState

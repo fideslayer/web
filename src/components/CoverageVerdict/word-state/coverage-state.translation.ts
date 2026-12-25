@@ -17,6 +17,7 @@ export const COVERAGE_STATE_EN = {
     "This is a problem on our side. Try again in a moment.",
   "ui.coverage.errorNetworkTitle": "We could not reach the registry",
   "ui.coverage.errorNetworkBody": "Check your connection, then try again.",
+  "ui.coverage.startFailedTitle": "Starting the missing runs failed",
   "ui.coverage.errorCheer": "Nothing is lost.",
 };
 
@@ -39,6 +40,8 @@ export const COVERAGE_STATE_LOCALES: Record<string, Record<string, string>> = {
       "El problema es de nuestro lado. Inténtalo de nuevo en un momento.",
     "ui.coverage.errorNetworkTitle": "No pudimos conectar con el registro",
     "ui.coverage.errorNetworkBody": "Revisa tu conexión y vuelve a intentarlo.",
+    "ui.coverage.startFailedTitle":
+      "No se pudieron iniciar los runs que faltan",
     "ui.coverage.errorCheer": "No se perdió nada.",
   },
   he: {
@@ -55,6 +58,7 @@ export const COVERAGE_STATE_LOCALES: Record<string, Record<string, string>> = {
     "ui.coverage.errorServerBody": "הבעיה אצלנו. אפשר לנסות שוב בעוד רגע.",
     "ui.coverage.errorNetworkTitle": "לא הצלחנו להתחבר ל-registry",
     "ui.coverage.errorNetworkBody": "בדוק את החיבור, ואז נסה שוב.",
+    "ui.coverage.startFailedTitle": "הפעלת הריצות החסרות נכשלה",
     "ui.coverage.errorCheer": "שום דבר לא אבד.",
   },
   hi: {
@@ -74,6 +78,7 @@ export const COVERAGE_STATE_LOCALES: Record<string, Record<string, string>> = {
       "यह समस्या हमारी तरफ़ से है। थोड़ी देर में फिर कोशिश करें।",
     "ui.coverage.errorNetworkTitle": "हम registry तक नहीं पहुँच सके",
     "ui.coverage.errorNetworkBody": "अपना कनेक्शन जाँचें, फिर फिर से कोशिश करें।",
+    "ui.coverage.startFailedTitle": "गायब रन शुरू करना विफल रहा",
     "ui.coverage.errorCheer": "कुछ भी खोया नहीं है।",
   },
 };

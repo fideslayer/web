@@ -37,6 +37,9 @@ export function CoverageErrorState({
   const traceCode = registryTrace ?? localCode;
   const span = trace.getActiveSpan()?.spanContext();
   const keys = causeKeys(error, unknownStatus);
+  if (operation === "start missing runs") {
+    keys.title = "ui.coverage.startFailedTitle";
+  }
   useEffect(() => {
     console.error("[coverage] verdict not shown", {
       traceCode,
@@ -55,7 +58,11 @@ export function CoverageErrorState({
   ]);
   const body = (
     <div className={inline ? "vcov-main vcov-inline-error" : "vcov-main"}>
-      <h1 className="vcov-word vcov-word-error">{t(keys.title)}</h1>
+      {inline ? (
+        <p className="vcov-word vcov-word-error">{t(keys.title)}</p>
+      ) : (
+        <h1 className="vcov-word vcov-word-error">{t(keys.title)}</h1>
+      )}
       <p className="vcov-reason">{t(keys.body)}</p>
       <p className="vcov-reason">{t("ui.coverage.errorCheer")}</p>
       <p className="vcov-kicker">

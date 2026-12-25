@@ -108,7 +108,7 @@ describe("CoverageSection gate states", () => {
     gate = { data: { status: "not_covered", coverage: AUTH_SERVICE_263 } };
     startError = new ApiError("start failed", 503, "{}");
     const html = renderToStaticMarkup(<CoverageSection />);
-    expect(html).toContain("The registry could not answer");
+    expect(html).toContain("Starting the missing runs failed");
     expect(html).toContain("Start 2 missing runs");
   });
 
