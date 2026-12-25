@@ -66,7 +66,7 @@ describe("addEnvironment", () => {
       "Production",
     ]);
     expect(next.selectedEnvironment).toBe(next.environments[1].id);
-    expect(next.environments[1].id).not.toBe("staging");
+    expect(next.environments[1].id).toBe("production");
   });
 
   it("rejects a duplicate name in the same list without changing state", () => {
