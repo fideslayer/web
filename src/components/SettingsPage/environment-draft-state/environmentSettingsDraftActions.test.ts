@@ -1,8 +1,11 @@
-import { describe, expect, it, vi } from "vitest";
+import type { Dispatch, SetStateAction } from "react";
+import { describe, expect, it } from "vitest";
 import {
   useEnvironmentSettingsDraftActions,
   type EnvironmentSettingsState,
 } from "./environmentSettingsDraftActions";
+
+type Updater = (current: EnvironmentSettingsState) => EnvironmentSettingsState;
 
 const snapshot: EnvironmentSettingsState = {
   selectedEnvironment: "staging",
@@ -17,21 +20,34 @@ const snapshot: EnvironmentSettingsState = {
 };
 
 function setup() {
-  const setError = vi.fn();
-  const setSaved = vi.fn();
-  // Mirrors React: the updater is queued and does not run before the caller returns.
-  const setState = vi.fn();
+  const errors: string[] = [];
+  const updaters: Updater[] = [];
+  // Records each updater and does not run it, as React does later: the caller returns first.
+  const setState: Dispatch<SetStateAction<EnvironmentSettingsState>> = (
+    update,
+  ) => {
+    if (typeof update === "function") updaters.push(update);
+  };
   const actions = useEnvironmentSettingsDraftActions({
-    setError,
-    setSaved,
+    setError: () => undefined,
+    setSaved: () => undefined,
     setState,
   });
-  return { actions, setCreateError: vi.fn(), setState };
+  const setCreateError = (value: string) => {
+    errors.push(value);
+  };
+  return { actions, errors, setCreateError, updaters };
+}
+
+function firstUpdater(updaters: Updater[]): Updater {
+  const [update] = updaters;
+  if (!update) throw new Error("no state update was queued");
+  return update;
 }
 
 describe("addEnvironment", () => {
   it("reports success synchronously even when the state update is deferred", () => {
-    const { actions, setCreateError, setState } = setup();
+    const { actions, errors, setCreateError, updaters } = setup();
 
     const added = actions.addEnvironment(
       undefined,
@@ -42,12 +58,12 @@ describe("addEnvironment", () => {
     );
 
     expect(added).toBe(true);
-    expect(setState).toHaveBeenCalledTimes(1);
-    expect(setCreateError).not.toHaveBeenCalled();
+    expect(updaters).toHaveLength(1);
+    expect(errors).toEqual([]);
   });
 
   it("appends the new environment with a unique id when the update runs", () => {
-    const { actions, setCreateError, setState } = setup();
+    const { actions, setCreateError, updaters } = setup();
 
     actions.addEnvironment(
       undefined,
@@ -56,10 +72,7 @@ describe("addEnvironment", () => {
       setCreateError,
       snapshot,
     );
-    const updater = setState.mock.calls[0][0] as (
-      current: EnvironmentSettingsState,
-    ) => EnvironmentSettingsState;
-    const next = updater(snapshot);
+    const next = firstUpdater(updaters)(snapshot);
 
     expect(next.environments.map((environment) => environment.name)).toEqual([
       "Staging",
@@ -70,7 +83,7 @@ describe("addEnvironment", () => {
   });
 
   it("rejects a duplicate name in the same list without changing state", () => {
-    const { actions, setCreateError, setState } = setup();
+    const { actions, errors, setCreateError, updaters } = setup();
 
     const added = actions.addEnvironment(
       undefined,
@@ -81,14 +94,12 @@ describe("addEnvironment", () => {
     );
 
     expect(added).toBe(false);
-    expect(setCreateError).toHaveBeenCalledWith(
-      "Environment name Staging already exists.",
-    );
-    expect(setState).not.toHaveBeenCalled();
+    expect(errors).toEqual(["Environment name Staging already exists."]);
+    expect(updaters).toHaveLength(0);
   });
 
   it("does not add a duplicate when the queued state already has the name", () => {
-    const { actions, setCreateError, setState } = setup();
+    const { actions, setCreateError, updaters } = setup();
 
     const added = actions.addEnvironment(
       undefined,
@@ -97,9 +108,6 @@ describe("addEnvironment", () => {
       setCreateError,
       snapshot,
     );
-    const updater = setState.mock.calls[0][0] as (
-      current: EnvironmentSettingsState,
-    ) => EnvironmentSettingsState;
     const queued: EnvironmentSettingsState = {
       selectedEnvironment: "production",
       environments: [
@@ -112,7 +120,7 @@ describe("addEnvironment", () => {
         },
       ],
     };
-    const next = updater(queued);
+    const next = firstUpdater(updaters)(queued);
 
     expect(added).toBe(true);
     expect(next).toBe(queued);
