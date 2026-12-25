@@ -79,6 +79,7 @@ export function readReviewer(
     evidence.reviewer_kind ??
     (evidence.reviewed_via === "agent" ? "agent" : "human");
   // The registry often has no owner name, so fall back to the viewer's own name.
+  // shortcut: an agent review without on_behalf_of is taken as signed by its owner, upgrade: the registry always sends on_behalf_of.
   const ownerId =
     kind === "agent" ? (evidence.on_behalf_of ?? evidence.reviewed_by) : null;
   const viewerName = ownerId && ownerId === viewer?.sub ? viewer?.name : null;

@@ -35,6 +35,32 @@ describe("readReviewer", () => {
       readReviewer(evidence, { ...viewer, sub: "auth0|b" })?.on_behalf_of_name,
     ).toBeNull();
   });
+  it("keeps the registry owner name over the viewer name", () => {
+    const evidence = {
+      reviewed_by: "auth0|a",
+      reviewed_via: "agent" as const,
+      on_behalf_of: "auth0|a",
+      on_behalf_of_name: "Registry K.",
+    };
+    const viewer = { sub: "auth0|a", name: "Dana K." };
+    expect(readReviewer(evidence, viewer)?.on_behalf_of_name).toBe(
+      "Registry K.",
+    );
+  });
+  it("never names a person reviewer with the viewer name", () => {
+    const evidence = {
+      reviewed_by: "auth0|a",
+      reviewed_via: "person" as const,
+      reviewed_display_name: null,
+    };
+    const viewer = { sub: "auth0|a", name: "Dana K." };
+    expect(readReviewer(evidence, viewer)?.on_behalf_of_name).toBeNull();
+  });
+  it("takes reviewed_by as the owner when on_behalf_of is absent", () => {
+    const evidence = { reviewed_by: "auth0|a", reviewed_via: "agent" as const };
+    const viewer = { sub: "auth0|a", name: "Dana K." };
+    expect(readReviewer(evidence, viewer)?.on_behalf_of_name).toBe("Dana K.");
+  });
 });
 
 describe("evidenceCounts", () => {
