@@ -1,6 +1,9 @@
-import { isSpanContextValid, SpanStatusCode, trace } from "@opentelemetry/api";
+import { context, trace } from "@opentelemetry/api";
 import { auth0Config } from "../config/authConfig";
-import { SignInError } from "../sign-in-error/sign-in-error";
+import {
+  recordSignInFailureSpan,
+  SignInError,
+} from "../sign-in-error/sign-in-error";
 import type { paths } from "../../generated/registry-client-auth";
 import { attributeClientAuthEvent } from "./auth0-diagnostic-attribution";
 import { sendRegistryDiagnostic } from "../../registry/registry-diagnostic-outbox";
@@ -66,41 +69,43 @@ export async function reportSignInFailure(error: unknown): Promise<void> {
     ),
     correlationId: newCorrelationId(),
   };
-  // Fixed words only, as for tokens: never the SDK state or a raw provider code.
+  const { span, traceId, spanId } = recordSignInFailureSpan(
+    event,
+    diagnosticPath,
+  );
+  const ids = { correlationId: event.correlationId, traceId };
+  // Fixed words only, as for tokens: never the SDK state, a raw provider code or an error message.
+  const signInError = error instanceof SignInError ? error : undefined;
+  const cause = signInError?.cause;
   console.error("Sign-in failed", {
     ...event,
-    reason: error instanceof SignInError ? error.reason : undefined,
-    traceId: recordSignInFailureSpan(event.failure, event.correlationId),
+    ...ids,
+    spanId,
+    reason: signInError?.reason,
+    cause: cause instanceof Error ? cause.name : undefined,
   });
   if (!auth0Config) return;
   try {
-    const response = await fetch(diagnosticPath, {
+    const request: RequestInit = {
       method: "POST",
       credentials: "omit",
       keepalive: true,
       headers: { "content-type": "application/json" },
       body: JSON.stringify(event),
-    });
+    };
+    // The span's context gives the request the traceparent of the logged trace id.
+    const response = await context.with(
+      trace.setSpan(context.active(), span),
+      () => fetch(diagnosticPath, request),
+    );
     if (!response.ok)
-      console.warn("Auth diagnostic rejected", { status: response.status });
+      console.warn("Auth diagnostic rejected", {
+        ...ids,
+        status: response.status,
+      });
   } catch {
-    console.warn("Auth diagnostic not sent");
+    console.warn("Auth diagnostic not sent", ids);
   }
-}
-
-function recordSignInFailureSpan(failure: string, correlationId?: string) {
-  const span = trace.getTracer("web-auth").startSpan("sign_in_failed", {
-    attributes: {
-      "auth.failure": failure,
-      ...(correlationId ? { "correlation.id": correlationId } : {}),
-    },
-  });
-  span.recordException({ name: "SignInFailure", message: failure });
-  span.setStatus({ code: SpanStatusCode.ERROR, message: failure });
-  span.end();
-  // Without a registered tracer the context is all zeros, which finds nothing.
-  const context = span.spanContext();
-  return isSpanContextValid(context) ? context.traceId : undefined;
 }
 
 function errorProperties(error: unknown) {

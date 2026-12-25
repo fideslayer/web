@@ -3,7 +3,8 @@ import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { I18nProvider } from "../../i18n";
 import { EmailCodeEntry } from "./EmailCodeEntry";
-import { SignInError, verifyEmailCode } from "../email-code";
+import { verifyEmailCode } from "../email-code";
+import { SignInError } from "../sign-in-error/sign-in-error";
 
 vi.mock("../email-code", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../email-code")>()),

@@ -3,11 +3,10 @@ import { useEffect, useState } from "react";
 import {
   EMAIL_CODE_COOLDOWN_SECONDS,
   EMAIL_CODE_LENGTH,
-  SignInError,
-  isUserCodeMistake,
   sendEmailCode,
   verifyEmailCode,
 } from "../email-code";
+import { SignInError, isUserCodeMistake } from "../sign-in-error/sign-in-error";
 import { reportSignInFailure } from "../diagnostics/auth0-token-diagnostics";
 import type { EmailCodeStatus } from "./EmailCodeStatusLine";
 import { EmailCodeEntryView } from "./EmailCodeEntryView";
