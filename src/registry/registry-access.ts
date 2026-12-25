@@ -5,7 +5,12 @@ import { registryOriginFromAudience } from "./registry-origin";
 // so the web never stores a registry URL of its own (auth-service workspace record is the source).
 
 type UserTokenProvider = () => Promise<string | null>;
-export type RegistryAccess = { baseUrl: string; token: string | null };
+// workspaceId is the workspace whose token is returned: a retry must not cross to another workspace.
+export type RegistryAccess = {
+  baseUrl: string;
+  token: string | null;
+  workspaceId: string | null;
+};
 type CachedAccess = { baseUrl: string; token: string } & {
   workspaceId: string;
   expiresAtMs: number;
@@ -79,7 +84,11 @@ function endWorkspaceWait(): void {
 }
 
 // Without a user token provider (development auth bypass) the same-origin registry proxy is used, unauthenticated.
-const SAME_ORIGIN_ACCESS: RegistryAccess = { baseUrl: "", token: null };
+const SAME_ORIGIN_ACCESS: RegistryAccess = {
+  baseUrl: "",
+  token: null,
+  workspaceId: null,
+};
 
 export async function getRegistryAccess(): Promise<RegistryAccess> {
   if (!userTokenProvider) return SAME_ORIGIN_ACCESS;

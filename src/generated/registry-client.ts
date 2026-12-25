@@ -18,15 +18,18 @@ export const registryClient = createClient<paths>({
 
 // A 401 on a scoped token means it was revoked or the membership changed: drop it and retry the request once.
 // The global fetch is resolved per call, so a replaced one (tests, polyfills) is honored.
+// The workspace whose token a request carries, recorded when the request is built.
+const workspaceOfRequest = new WeakMap<Request, string | null>();
+
 async function sendWithRetryOn401(request: Request): Promise<Response> {
   const retry = request.clone();
-  const workspaceAtStart = activeRegistryWorkspaceId();
+  const workspaceUsed = workspaceOfRequest.get(request) ?? null;
   const response = await globalThis.fetch(request);
   if (response.status !== 401 || !retry.headers.has("authorization")) {
     return response;
   }
   // After a workspace switch the 401 belongs to the old registry: keep the new workspace's token and do not retry.
-  if (activeRegistryWorkspaceId() !== workspaceAtStart) return response;
+  if (activeRegistryWorkspaceId() !== workspaceUsed) return response;
   clearRegistryAccess();
   // If a new token cannot be minted, the original 401 response is returned, as before.
   let access: Awaited<ReturnType<typeof getRegistryAccess>>;
@@ -37,8 +40,9 @@ async function sendWithRetryOn401(request: Request): Promise<Response> {
     return response;
   }
   const { baseUrl, token } = access;
-  // The request URL already holds the registry path. Retry only when the new access has the same registry origin.
-  if (!retry.url.startsWith(`${baseUrl}/`)) return response;
+  // After a sign-out there is no token: the original 401 stands. The URL already holds the registry path, so retry
+  // only when the new access has the same registry origin.
+  if (!token || !retry.url.startsWith(`${baseUrl}/`)) return response;
   void response.body?.cancel();
   const hasBody = retry.method !== "GET" && retry.method !== "HEAD";
   const headers = new Headers(retry.headers);
@@ -57,7 +61,7 @@ async function sendWithRetryOn401(request: Request): Promise<Response> {
 // Each request goes to the active workspace registry with its scoped token.
 registryClient.use({
   async onRequest({ request }) {
-    const { baseUrl, token } = await getRegistryAccess();
+    const { baseUrl, token, workspaceId } = await getRegistryAccess();
     if (!baseUrl) return request;
     const url = new URL(request.url);
     // The body is buffered as text: a stream body would need duplex: "half" in new Request.
@@ -70,6 +74,7 @@ registryClient.use({
       signal: request.signal,
     });
     if (token) target.headers.set("Authorization", `Bearer ${token}`);
+    workspaceOfRequest.set(target, workspaceId);
     return target;
   },
 });

@@ -33,8 +33,7 @@ export async function requestApi<T>(
   init?: RequestInit,
   canRetry = true,
 ): Promise<T> {
-  const { baseUrl, token } = await getRegistryAccess();
-  const workspaceAtStart = activeRegistryWorkspaceId();
+  const { baseUrl, token, workspaceId } = await getRegistryAccess();
   const response = await fetch(`${baseUrl}${apiPathPrefix}${path}`, {
     ...init,
     headers: {
@@ -44,17 +43,20 @@ export async function requestApi<T>(
     },
   });
   // A rejected scoped token (revoked, or the workspace membership changed) is dropped; the call retries once with a new one.
-  // After a workspace switch the 401 belongs to the old registry: no retry, and the new workspace's token stays.
+  // The retry needs the workspace whose token was sent: after a switch the 401 stands and the new workspace's token stays.
+  // Only a body that can be sent again is retried.
+  const replayable = init?.body == null || typeof init.body === "string";
   if (
     response.status === 401 &&
     token &&
     canRetry &&
-    activeRegistryWorkspaceId() === workspaceAtStart
+    replayable &&
+    activeRegistryWorkspaceId() === workspaceId
   ) {
     clearRegistryAccess();
-    // If a new token cannot be minted, the original 401 is reported below, as before.
+    // If no new token can be minted (sign-out included), the original 401 is reported below, as before.
     const reminted = await getRegistryAccess().then(
-      () => true,
+      (access) => access.token !== null,
       (error: unknown) => {
         logRegistryMintFailure(error);
         return false;
