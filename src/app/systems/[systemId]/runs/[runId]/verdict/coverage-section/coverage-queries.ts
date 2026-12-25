@@ -98,6 +98,11 @@ export function readReviewer(
     reviewed_display_name: evidence.reviewed_display_name ?? null,
     on_behalf_of_name: evidence.on_behalf_of_name || viewerName || null,
     // Only an explicit on_behalf_of is an owner id; the owner viewing without a name is not another member.
+    owner_is_viewer:
+      kind === "agent" &&
+      Boolean(evidence.on_behalf_of) &&
+      ownerId === viewer?.sub &&
+      !evidence.on_behalf_of_name,
     owner_known:
       kind === "agent" &&
       Boolean(evidence.on_behalf_of) &&

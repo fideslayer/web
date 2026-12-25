@@ -1,6 +1,7 @@
 // cspell:disable
 import { useTranslation } from "../../i18n";
 import { COVERAGE_LOCALES } from "./coverage.translation.locales";
+import { OWNER_LOCALES } from "./coverage.owner-labels.translation";
 import {
   COVERAGE_STATE_EN,
   COVERAGE_STATE_LOCALES,
@@ -30,6 +31,7 @@ const BASE_EN = {
   "ui.coverage.reviewerAgent": "{owner}'s Agent",
   "ui.coverage.reviewerAgentUnknownOwner": "Agent of an unknown owner",
   "ui.coverage.reviewerAgentOtherMember": "Another member's Agent",
+  "ui.coverage.reviewerAgentYou": "Your Agent",
   "ui.coverage.reviewerHuman": "{name}",
   "ui.coverage.reviewerNone": "Nobody has reviewed this run.",
   "ui.coverage.selfApproved": "The agent reviewed its own run.",
@@ -62,7 +64,7 @@ const COVERAGE_TRANSLATIONS: Record<string, Record<string, string>> = {
   ...Object.fromEntries(
     Object.entries(COVERAGE_LOCALES).map(([locale, texts]) => [
       locale,
-      { ...texts, ...COVERAGE_STATE_LOCALES[locale] },
+      { ...texts, ...COVERAGE_STATE_LOCALES[locale], ...OWNER_LOCALES[locale] },
     ]),
   ),
 };

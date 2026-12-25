@@ -34,6 +34,8 @@ export type Reviewer = {
   on_behalf_of_name: string | null;
   /** The registry holds an owner id, even when it sends no name. */
   owner_known: boolean;
+  /** The signed-in viewer is the owner, and the registry sent no name. */
+  owner_is_viewer: boolean;
   self_approved: boolean;
 };
 
