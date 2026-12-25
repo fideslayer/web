@@ -10,6 +10,7 @@ import {
 import { runSetupPathForFlow } from "../../../run-setup/run-setup-flow-path";
 import { useStartRunMutation } from "../../../queries/flowsAndRuns";
 import { systemRunDetailPath } from "../runs/runNavigation";
+import { ButtonLink } from "../../../../components/ButtonLink/ButtonLink";
 
 type FlowCatalogRunActionsProperties = {
   flowId: string;
@@ -50,9 +51,9 @@ export function FlowCatalogRunActions({
   return (
     <Stack align="flex-end" gap="xs">
       <Group gap="xs">
-        <Link className="use-in-run-link" href={flowPath}>
+        <ButtonLink size="compact-sm" href={flowPath}>
           {t("ui.flow.open")}
-        </Link>
+        </ButtonLink>
         <Button
           component={Link}
           size="compact-sm"

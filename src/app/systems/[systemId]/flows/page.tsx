@@ -26,6 +26,7 @@ import {
   flowCatalogSearchFromSearchParameters,
   serializeFlowCatalogSearch,
 } from "./flowCatalogSearch";
+import { ButtonLink } from "../../../../components/ButtonLink/ButtonLink";
 
 export function SystemFlowsPage() {
   const { t } = useTranslation();
@@ -64,12 +65,7 @@ export function SystemFlowsPage() {
         <h2 id="system-flows-title">{t("ui.systemsOverview.flows")}</h2>
         <p className="muted">{t("ui.system.flowsDescription")}</p>
         {newFlowPath ? (
-          <Link
-            className="onboarding-choice-action onboarding-choice-action-primary"
-            href={newFlowPath}
-          >
-            {t("ui.flow.new")}
-          </Link>
+          <ButtonLink href={newFlowPath}>{t("ui.flow.new")}</ButtonLink>
         ) : null}
       </div>
       {flowsQuery.isPending ? (

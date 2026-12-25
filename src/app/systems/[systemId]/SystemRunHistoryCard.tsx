@@ -1,10 +1,10 @@
 import { Button, Group, Loader, Stack, Text } from "@mantine/core";
-import Link from "next/link";
 import { APP_PATHS } from "../../paths";
 import { useTranslation } from "../../../i18n";
 import { useFlowsQuery, useRunsQuery } from "../../queries/flowsAndRuns";
 import { workspaceIdSystemPath } from "../../workspace-routing/workspace-id-system-path";
 import { systemRunHistoryCount } from "./run-readiness/systemRunHistoryReadiness";
+import { ButtonLink } from "../../../components/ButtonLink/ButtonLink";
 
 type SystemRunHistoryCardProps = {
   systemId: string;
@@ -69,13 +69,12 @@ export function SystemRunHistoryCard({
           </Text>
         ) : null}
       </div>
-      <Link
-        className="use-in-run-link"
+      <ButtonLink
         // screenshot-policy: nonvisual-navigation-rewire (preserve UUID workspace scope)
         href={historyPath}
       >
         {t("ui.system.runHistory")}
-      </Link>
+      </ButtonLink>
     </div>
   );
 }

@@ -5,9 +5,17 @@ import {
   McpNoWorkspace,
   McpRequestExpired,
 } from "./McpAuthorizationStates";
+import { MemoryRouter } from "react-router-dom";
 
 const meta = {
   title: "Auth/McpAuthorizationStates",
+  decorators: [
+    (Story) => (
+      <MemoryRouter>
+        <Story />
+      </MemoryRouter>
+    ),
+  ],
   component: McpInvalidRequest,
 } satisfies Meta<typeof McpInvalidRequest>;
 

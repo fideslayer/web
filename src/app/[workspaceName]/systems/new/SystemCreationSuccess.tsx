@@ -37,8 +37,8 @@ export function SystemCreationSuccess({
       <Stack className="new-system-page__intro" gap="xs">
         <Group gap="xs">
           <Badge
-            bg="var(--fl-color-status-success-bg)"
-            c="var(--fl-color-status-success-text)"
+            bg="var(--fl-color-paper)"
+            c="var(--fl-color-go)"
             leftSection={<Sparkles aria-hidden="true" size={12} />}
             variant="light"
           >

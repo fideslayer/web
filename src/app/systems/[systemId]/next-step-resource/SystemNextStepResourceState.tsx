@@ -33,9 +33,7 @@ export function SystemNextStepResourceState({
       <div className="settings-card">
         <Group aria-live="polite" gap="xs">
           <Loader size="sm" />
-          <Text c="var(--fl-color-text-default)">
-            {t("ui.system.nextStepLoading")}
-          </Text>
+          <Text c="var(--fl-color-ink)">{t("ui.system.nextStepLoading")}</Text>
         </Group>
       </div>
     );

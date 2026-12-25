@@ -34,7 +34,7 @@ export function EnvironmentRow({
       <Stack gap="sm">
         <Group justify="space-between">
           <div>
-            <Text size="xs" c="var(--fl-color-text-muted)">
+            <Text size="xs" c="var(--fl-color-muted)">
               {environmentLabel}
             </Text>
             <Text fw={600}>{environment.name.trim() || t("ui.env.none")}</Text>

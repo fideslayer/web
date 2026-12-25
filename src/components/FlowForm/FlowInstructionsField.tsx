@@ -69,7 +69,7 @@ export function FlowInstructionsField({
               "var(--fl-stroke-width-default) solid var(--mantine-color-default-border)",
           },
           description: {
-            color: "var(--fl-color-text-muted)",
+            color: "var(--fl-color-muted)",
           },
         }}
         autosize

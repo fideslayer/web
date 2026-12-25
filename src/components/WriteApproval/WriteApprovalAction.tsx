@@ -21,8 +21,8 @@ export function WriteApprovalAction({
     <Stack gap="xs">
       {action.description && <Text size="sm">{action.description}</Text>}
       <Code
-        c="var(--fl-color-text-default)"
-        bg="var(--fl-color-bg-inset)"
+        c="var(--fl-color-ink)"
+        bg="var(--fl-color-paper)"
         block
         style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}
       >

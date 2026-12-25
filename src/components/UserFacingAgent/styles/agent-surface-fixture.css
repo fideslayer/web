@@ -3,12 +3,8 @@
 .agent-sidebar {
   background: linear-gradient(
     180deg,
-    color-mix(
-      in srgb,
-      var(--fl-color-bg-subtle) 92%,
-      var(--fl-color-action-primary-default) 8%
-    ),
-    var(--fl-color-bg-subtle)
+    color-mix(in srgb, var(--fl-color-paper) 92%, var(--fl-color-ink) 8%),
+    var(--fl-color-paper)
   );
   min-height: 0;
   overflow: hidden;

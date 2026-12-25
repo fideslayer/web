@@ -39,12 +39,8 @@
   overflow-wrap: anywhere;
 }
 .missing-auth0-status {
-  /* TODO: use the color.nogo token once design-system ships it. */
-  color: var(--fl-color-status-danger-border-strong);
+  color: var(--fl-color-nogo);
   font-size: var(--fl-typography-font-size-body-sm);
   font-weight: var(--fl-typography-font-weight-medium);
   line-height: 1.3;
-}
-:root[data-theme="dark"] .missing-auth0-status {
-  color: var(--fl-color-status-danger-text);
 }

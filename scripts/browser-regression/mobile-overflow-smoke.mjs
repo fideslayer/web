@@ -777,7 +777,7 @@ async function assertTokenAccessConfirmation(
   const card = page.locator(".token-access-options");
   try {
     await card.waitFor({ state: "visible", timeout: 60_000 });
-    await page.locator(".token-access-options + .use-in-run-link").click();
+    await page.locator(".token-access-options + button").click();
     await page
       .getByRole("alertdialog")
       .waitFor({ state: "visible", timeout: 1_000 });

@@ -29,11 +29,6 @@
 .systems-overview-actions {
   justify-content: flex-end;
 }
-.systems-overview-actions .settings-link,
-.system-overview-card-actions .settings-link,
-.system-overview-card-actions .new-flow-link {
-  margin: 0;
-}
 .systems-overview-stats {
   display: grid;
   gap: 0.75rem;

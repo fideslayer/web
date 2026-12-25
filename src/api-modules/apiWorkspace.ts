@@ -21,6 +21,8 @@ export const workspaceApi = {
       `/workspaces/${encodeURIComponent(workspaceId)}/import/plans/${encodeURIComponent(planId)}/decision`,
       { body: JSON.stringify({ decision }), method: "POST" },
     ),
+  /** Every system the signed-in person may see, across workspaces. */
+  listVisibleSystems: () => requestApi<SystemRecord[]>("/systems"),
   listSystems: (workspaceId: string) =>
     requestApi<SystemRecord[]>(
       `/systems?workspace_id=${encodeURIComponent(workspaceId)}`,

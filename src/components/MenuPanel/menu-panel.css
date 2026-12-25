@@ -62,7 +62,7 @@
 
 .fl-menu-row[data-hovered],
 .fl-menu-row:hover {
-  background: var(--fl-color-bg-subtle);
+  background: color-mix(in srgb, var(--fl-color-ink) 8%, var(--fl-color-paper));
 }
 
 .fl-menu-row-section {

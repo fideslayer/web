@@ -20,6 +20,13 @@ export function useSystemsQuery() {
   });
 }
 
+export function useVisibleSystemsQuery() {
+  return useQuery({
+    queryKey: queryKeys.systems("visible"),
+    queryFn: workspaceApi.listVisibleSystems,
+  });
+}
+
 export function useSystemQuery(systemId: string) {
   return useQuery({
     queryKey: ["system", systemId],

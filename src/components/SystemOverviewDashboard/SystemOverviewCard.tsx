@@ -1,9 +1,10 @@
-import { Menu } from "@mantine/core"; // screenshot-policy: nonvisual-navigation-rewire — native Next navigation; rendered content unchanged.
+import { ActionIcon, Menu } from "@mantine/core"; // screenshot-policy: nonvisual-navigation-rewire — native Next navigation; rendered content unchanged.
 import { MoreHorizontal, Settings } from "lucide-react";
 import Link from "next/link";
 import { useTranslation } from "../../i18n";
 import { type SystemSetupAction } from "./setup-action/systemSetupAction";
 import type { SystemOverviewCard as SystemOverviewCardData } from "./systemOverviewTypes";
+import { ButtonLink } from "../ButtonLink/ButtonLink";
 
 interface SystemOverviewCardProps {
   card: SystemOverviewCardData;
@@ -60,8 +61,7 @@ export function SystemOverviewCard({
         </div>
       </dl>
       <div className="system-overview-card-actions">
-        <Link
-          className="new-flow-link"
+        <ButtonLink
           href={setupAction ? setupPath : systemPath}
           onClick={() => onSelectSystem(card.id)}
         >
@@ -74,16 +74,12 @@ export function SystemOverviewCard({
                 : setupAction === "run"
                   ? t("ui.systemsOverview.startFirstRun")
                   : t("ui.systemsOverview.openDashboard")}
-        </Link>
+        </ButtonLink>
         <Menu position="bottom-end" shadow="md">
           <Menu.Target>
-            <button
-              aria-label={manageLabel}
-              className="settings-link"
-              type="button"
-            >
+            <ActionIcon aria-label={manageLabel} size="xl" variant="outline">
               <MoreHorizontal aria-hidden size={16} />
-            </button>
+            </ActionIcon>
           </Menu.Target>
           <Menu.Dropdown>
             <Menu.Item

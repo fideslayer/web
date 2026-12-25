@@ -4,20 +4,20 @@
 @import "./plugins/four-actions/four-actions.css";
 
 .dynamic-dashboard-grid.spg-root {
-  --spg-canvas: var(--fl-color-bg-default);
-  --spg-foreground: var(--fl-color-text-default);
-  --spg-muted: var(--fl-color-text-muted);
-  --spg-border: var(--fl-color-border-default);
-  --spg-surface: var(--fl-color-bg-subtle);
-  --spg-surface-hover: var(--fl-color-bg-subtle);
-  --spg-surface-raised: var(--fl-color-bg-subtle);
-  --spg-control: var(--fl-color-bg-default);
-  --spg-focus: var(--fl-color-action-primary-default);
-  --spg-accent: var(--fl-color-action-primary-default);
-  --spg-accent-hover: var(--fl-color-action-primary-hover);
-  --spg-on-accent: var(--fl-color-text-on-primary);
+  --spg-canvas: var(--fl-color-paper);
+  --spg-foreground: var(--fl-color-ink);
+  --spg-muted: var(--fl-color-muted);
+  --spg-border: var(--fl-color-rule);
+  --spg-surface: var(--fl-color-paper);
+  --spg-surface-hover: var(--fl-color-paper);
+  --spg-surface-raised: var(--fl-color-paper);
+  --spg-control: var(--fl-color-paper);
+  --spg-focus: var(--fl-color-ink);
+  --spg-accent: var(--fl-color-ink);
+  --spg-accent-hover: var(--fl-color-accent-hover);
+  --spg-on-accent: var(--fl-color-paper);
   --spg-shadow: transparent;
-  --spg-highlight: var(--fl-color-border-default);
+  --spg-highlight: var(--fl-color-rule);
 
   position: relative;
   inset: auto;

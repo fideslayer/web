@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { APP_PATHS } from "../../../../../../paths";
 import { useTranslation } from "../../../../../../../i18n";
 import {
@@ -7,7 +6,7 @@ import {
 } from "../../verdict/run-verdict-state";
 import { REPORT_SUBPAGES, withSearch } from "../flows/report-links";
 import { useRunReportText } from "../i18n/run-report.translation";
-import "./run-report-actions.css";
+import { ReportAction } from "./ReportAction";
 
 export type RunReportActionsProps = {
   systemId: string;
@@ -39,29 +38,24 @@ export function RunReportActions({
       aria-label={t("ui.runReport.actionsLabel")}
     >
       {prUrl ? (
-        <a
-          className={`run-report-action run-report-action-${tone}`}
-          href={prUrl}
-        >
+        <ReportAction external tone={tone} href={prUrl}>
           {gateText("ui.enforcementOff.backToPr")}
-        </a>
+        </ReportAction>
       ) : null}
-      <Link
-        className="run-report-action"
+      <ReportAction
         href={withSearch(APP_PATHS.systemRunVerdict(systemId, runId), search)}
       >
         {t("ui.runReport.backToVerdict")}
-      </Link>
+      </ReportAction>
       {REPORT_SUBPAGES.metadata ? (
-        <Link
-          className="run-report-action"
+        <ReportAction
           href={withSearch(
             APP_PATHS.systemRunMetadata(systemId, runId),
             search,
           )}
         >
           {t("ui.runReport.forNerds")}
-        </Link>
+        </ReportAction>
       ) : null}
     </nav>
   );

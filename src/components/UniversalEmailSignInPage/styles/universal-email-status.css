@@ -2,7 +2,7 @@
   min-height: 1.5rem;
 }
 .ue-danger {
-  color: var(--fl-color-status-danger-text);
+  color: var(--fl-color-nogo);
 }
 .ue-spin {
   animation: ue-spin var(--fl-motion-duration-slower)

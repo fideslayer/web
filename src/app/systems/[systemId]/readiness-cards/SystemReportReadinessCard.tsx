@@ -1,5 +1,4 @@
 import { Button, Group, Loader, Stack, Text } from "@mantine/core";
-import Link from "next/link";
 import { useTranslation } from "../../../../i18n";
 import { APP_PATHS } from "../../../paths";
 import { useSystemReportsQuery } from "../../../queries/flowsAndRuns";
@@ -9,6 +8,7 @@ import {
 } from "../../../navigation-paths/system-report-navigation";
 import { workspaceIdSystemPath } from "../../../workspace-routing/workspace-id-system-path";
 import { latestSystemReport } from "../latest/systemLatestReport";
+import { ButtonLink } from "../../../../components/ButtonLink/ButtonLink";
 
 type SystemReportReadinessCardProperties = {
   systemId: string;
@@ -62,8 +62,7 @@ export function SystemReportReadinessCard({
                 : t("ui.system.reportsReadinessNone")}
             </Text>
             {latestReport ? (
-              <Link
-                className="use-in-run-link"
+              <ButtonLink
                 // screenshot-policy: nonvisual-navigation-rewire (preserve UUID workspace scope)
                 href={
                   workspaceId
@@ -81,18 +80,17 @@ export function SystemReportReadinessCard({
                 }
               >
                 {t("ui.system.latestReport", { name: latestReport.name })}
-              </Link>
+              </ButtonLink>
             ) : null}
           </Stack>
         ) : null}
       </div>
-      <Link
-        className="use-in-run-link"
+      <ButtonLink
         // screenshot-policy: nonvisual-navigation-rewire (preserve UUID workspace scope)
         href={reportsPath}
       >
         {t("ui.system.reportsReview")}
-      </Link>
+      </ButtonLink>
     </div>
   );
 }

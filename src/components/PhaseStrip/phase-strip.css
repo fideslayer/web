@@ -35,8 +35,7 @@
   background: var(--fl-color-ink);
 }
 .phase-strip-active {
-  /* shortcut: needs color.running token from design-system PR, swap after pin bump */
-  color: var(--fl-color-link-default);
+  color: var(--fl-color-running);
 }
 .phase-strip-active::after {
   background: currentColor;

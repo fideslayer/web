@@ -20,27 +20,19 @@ function GlobalControls({ labels }: { labels: string[] }) {
         padding: "var(--fl-layout-space-4)",
       }}
     >
-      <a className="new-flow-link" href="#new">
-        {labels[0]}
-      </a>
-      <a className="settings-link" href="#settings">
-        {labels[1]}
-      </a>
       <a className="system-card-link" href="#system">
-        <strong>{labels[2]}</strong>
-        <span>{labels[3]}</span>
+        <strong>{labels[0]}</strong>
+        <span>{labels[1]}</span>
       </a>
       <div className="empty-state-card">
-        <h3>{labels[4]}</h3>
-        <p>{labels[5]}</p>
+        <h3>{labels[2]}</h3>
+        <p>{labels[3]}</p>
       </div>
     </div>
   );
 }
 
 const english = [
-  "New flow",
-  "Settings",
   "Customer portal",
   "2 flows",
   "No systems yet",
@@ -48,8 +40,6 @@ const english = [
 ];
 
 const hebrew = [
-  "תהליך חדש",
-  "הגדרות",
   "פורטל לקוחות",
   "2 תהליכים",
   "אין מערכות עדיין",

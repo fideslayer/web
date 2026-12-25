@@ -3,6 +3,7 @@ import { RegistryUrlSection } from "./registry-url/RegistryUrlSection";
 import { WorkspaceLifecycleSection } from "./workspace-lifecycle/WorkspaceLifecycleSection";
 import { WorkspaceTransferSection } from "./workspace-transfer/WorkspaceTransferSection";
 import "./settings-page-styles/settings-page.css";
+import { ButtonLink } from "../ButtonLink/ButtonLink";
 
 export function SettingsPage() {
   const { t } = useTranslation();
@@ -22,9 +23,9 @@ export function SettingsPage() {
           <h3>{t("ui.settings.systemsTitle")}</h3>
           <p className="muted">{t("ui.settings.systemsDescription")}</p>
         </div>
-        <a className="use-in-run-link" href="/environments">
+        <ButtonLink href="/environments">
           {t("ui.settings.manageSystems")}
-        </a>
+        </ButtonLink>
       </div>
     </section>
   );

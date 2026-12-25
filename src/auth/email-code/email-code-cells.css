@@ -25,5 +25,5 @@
   color: var(--fl-color-muted);
 }
 .email-code-cell-error {
-  color: var(--fl-color-status-danger-border-strong);
+  color: var(--fl-color-nogo);
 }

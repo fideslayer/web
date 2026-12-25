@@ -27,11 +27,7 @@ export function SystemRow({
       leftSection={<Database size={14} aria-hidden="true" focusable={false} />}
       rightSection={
         isSelected ? (
-          <Group
-            gap={4}
-            wrap="nowrap"
-            c="var(--fl-color-action-primary-default)"
-          >
+          <Group gap={4} wrap="nowrap" c="var(--fl-color-ink)">
             <Check size={14} aria-hidden="true" focusable={false} />
             <Text size="xs" fw={600} span>
               {selectedLabel}

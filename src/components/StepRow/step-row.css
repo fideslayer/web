@@ -11,13 +11,9 @@
   --step-row-icon: url("/icons/circle-check.svg");
 }
 .step-row-fail {
-  /* shortcut: needs color.nogo token from design-system PR, swap after pin bump */
-  --step-row-tone: var(--fl-color-status-danger-border-strong);
+  --step-row-tone: var(--fl-color-nogo);
   --step-row-text: var(--step-row-tone);
   --step-row-icon: url("/icons/circle-xmark.svg");
-}
-:root[data-theme="dark"] .step-row-fail {
-  --step-row-tone: var(--fl-color-status-danger-text);
 }
 .step-row-pending {
   --step-row-tone: var(--fl-color-muted);

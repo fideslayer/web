@@ -1,8 +1,8 @@
 import { Button, Group, Loader, Stack, Text } from "@mantine/core";
-import Link from "next/link";
 import { useTranslation } from "../../../../i18n";
 import { useFlowsQuery } from "../../../queries/flowsAndRuns";
 import { latestSystemFlow } from "../latest/systemLatestFlow";
+import { ButtonLink } from "../../../../components/ButtonLink/ButtonLink";
 
 type SystemFlowReadinessCardProperties = {
   flowPath: (flowId: string) => string;
@@ -55,16 +55,14 @@ export function SystemFlowReadinessCard({
                 : t("ui.system.flowsReadinessNone")}
             </Text>
             {latestFlow ? (
-              <Link className="use-in-run-link" href={flowPath(latestFlow.id)}>
+              <ButtonLink href={flowPath(latestFlow.id)}>
                 {t("ui.system.latestFlow", { name: latestFlow.name })}
-              </Link>
+              </ButtonLink>
             ) : null}
           </Stack>
         ) : null}
       </div>
-      <Link className="use-in-run-link" href={flowsPath}>
-        {t("ui.system.flowsReview")}
-      </Link>
+      <ButtonLink href={flowsPath}>{t("ui.system.flowsReview")}</ButtonLink>
     </div>
   );
 }

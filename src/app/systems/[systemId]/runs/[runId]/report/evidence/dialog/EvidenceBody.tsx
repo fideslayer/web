@@ -1,11 +1,10 @@
-import Link from "next/link";
 import { APP_PATHS } from "../../../../../../../paths";
 import type { SummaryEvidenceRef } from "../../../../../../../../apiTypes";
 import { useRunReportText } from "../../i18n/run-report.translation";
 import { useArtifactSource } from "../../../../../../../../artifact-access/artifact-access";
 import { evidenceRows } from "../segments/evidence-rows";
 import type { EvidenceDialogProps } from "./EvidenceDialog";
-import "../../chrome/run-report-actions.css";
+import { ReportAction } from "../../chrome/ReportAction";
 
 /**
  * The content of the evidence dialog and the mobile sheet (Figma R4, R4b, M4):
@@ -55,16 +54,15 @@ export function EvidenceBody(props: EvidenceDialogProps) {
         <pre className="evidence-dialog-lines">{lines.join("\n")}</pre>
       ) : null}
       <div className="evidence-dialog-actions">
-        <button className="run-report-action" onClick={onClose} type="button">
+        <ReportAction onClick={onClose}>
           {t("ui.runReport.evidenceClose")}
-        </button>
+        </ReportAction>
         {span.flow_id ? (
-          <Link
-            className="run-report-action"
+          <ReportAction
             href={APP_PATHS.systemRunFlow(systemId, runId, span.flow_id)}
           >
             {t("ui.runReport.evidenceOpenFlow", { name: flowName ?? "" })}
-          </Link>
+          </ReportAction>
         ) : null}
       </div>
     </div>

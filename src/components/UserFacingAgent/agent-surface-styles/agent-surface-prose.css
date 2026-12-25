@@ -1,20 +1,20 @@
 /* CopilotKit's Tailwind prose owns nested text colors, not the message wrapper.
    Map its semantic variables to our theme instead of relying on a .dark class. */
 .user-facing-agent-chat .agent-chat-disclaimer {
-  color: var(--fl-color-text-muted);
+  color: var(--fl-color-muted);
 }
 
 .user-facing-agent-chat .cpk\:prose {
-  --tw-prose-body: var(--fl-color-text-default);
-  --tw-prose-headings: var(--fl-color-text-default);
-  --tw-prose-bold: var(--fl-color-text-default);
-  --tw-prose-code: var(--fl-color-text-default);
+  --tw-prose-body: var(--fl-color-ink);
+  --tw-prose-headings: var(--fl-color-ink);
+  --tw-prose-bold: var(--fl-color-ink);
+  --tw-prose-code: var(--fl-color-ink);
   --tw-prose-links: var(--fl-color-link-default);
-  --tw-prose-quotes: var(--fl-color-text-default);
-  --tw-prose-counters: var(--fl-color-text-muted);
-  --tw-prose-bullets: var(--fl-color-text-muted);
+  --tw-prose-quotes: var(--fl-color-ink);
+  --tw-prose-counters: var(--fl-color-muted);
+  --tw-prose-bullets: var(--fl-color-muted);
 
-  color: var(--fl-color-text-default);
+  color: var(--fl-color-ink);
   overflow-wrap: anywhere;
 }
 
@@ -22,7 +22,7 @@
   [data-testid="copilot-chat"]
   button:not([data-testid="copilot-send-button"]) {
   background: transparent;
-  color: var(--fl-color-text-muted);
+  color: var(--fl-color-muted);
   border: 0;
 }
 
@@ -32,7 +32,7 @@
 }
 
 .user-facing-agent-chat .cpk\:prose :is(h1, h2, h3, h4, h5, h6) {
-  color: var(--fl-color-text-default);
+  color: var(--fl-color-ink);
   text-transform: none;
   letter-spacing: normal;
 }

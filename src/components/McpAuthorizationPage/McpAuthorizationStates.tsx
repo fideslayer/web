@@ -2,6 +2,7 @@ import { useTranslation } from "../../i18n";
 import { MCP_AUTHORIZATION_COPY } from "./copy/mcp-authorization-copy";
 import { APP_PATHS } from "../../app/paths";
 import { McpAuthorizationFrame } from "./McpAuthorizationFrame";
+import { TextLink } from "../TextLink/TextLink";
 
 /** C3: the approval link outlived its time limit. Nothing was shared. */
 export function McpRequestExpired() {
@@ -14,9 +15,7 @@ export function McpRequestExpired() {
       </p>
       <h1>{copy.expiredTitle}</h1>
       <p className="mcp-authorization-body">{copy.expiredDescription}</p>
-      <a className="mcp-authorization-action" href={APP_PATHS.home}>
-        {copy.expiredAction}
-      </a>
+      <TextLink href={APP_PATHS.home}>{copy.expiredAction}</TextLink>
     </McpAuthorizationFrame>
   );
 }
@@ -48,12 +47,9 @@ export function McpNoWorkspace({ userId }: { userId?: string }) {
       <h1>{copy.noWorkspaceTitle}</h1>
       <p className="mcp-authorization-body">{copy.noWorkspaceDescription}</p>
       {userId ? (
-        <a
-          className="mcp-authorization-action"
-          href={APP_PATHS.newWorkspace(userId)}
-        >
+        <TextLink href={APP_PATHS.newWorkspace(userId)}>
           {copy.noWorkspaceAction}
-        </a>
+        </TextLink>
       ) : null}
     </McpAuthorizationFrame>
   );

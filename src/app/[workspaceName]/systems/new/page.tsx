@@ -57,8 +57,8 @@ export function NewSystemPage() {
       <Stack className="new-system-page__intro" gap="xs">
         <Group gap="xs">
           <Badge
-            bg="var(--fl-color-bg-inset)"
-            c="var(--fl-color-text-default)"
+            bg="var(--fl-color-paper)"
+            c="var(--fl-color-ink)"
             leftSection={<Sparkles aria-hidden="true" size={12} />}
             variant="light"
           >

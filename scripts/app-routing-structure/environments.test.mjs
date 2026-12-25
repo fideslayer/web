@@ -190,9 +190,9 @@ test("environment run setup link uses defined theme tokens", () => {
     "environment links should not rely on an undefined accent text token",
   );
   assert.match(
-    settingsStyles,
-    /\.use-in-run-link/,
-    "run setup CTA should have a dedicated visual treatment",
+    read("components/SettingsPage/environment-panels/environmentRunImpact.tsx"),
+    /<ButtonLink\b/,
+    "run setup CTA should use the shared button link",
   );
 });
 test("add environment uses a modal instead of inserting a blank row inline", () => {
