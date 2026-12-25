@@ -79,7 +79,7 @@ async function buildOidcMetadata(
     return null;
   }
 
-  // No code flow here: the web origin has no authorization endpoint (#936). MCP clients use the gateway metadata.
+  // Does not advertise the MCP approval page (#936). MCP clients use the gateway metadata.
   return {
     grant_types_supported: [],
     issuer,
