@@ -1,6 +1,10 @@
 import createClient from "openapi-fetch";
 import type { paths } from "./registry";
 import {
+  auth0TokenFailureDiagnostic,
+  reportAuth0TokenFailure,
+} from "../auth/diagnostics/auth0-token-diagnostics";
+import {
   clearRegistryAccess,
   getRegistryAccess,
   setRegistryUserTokenProvider,
@@ -27,7 +31,9 @@ async function sendWithRetryOn401(request: Request): Promise<Response> {
   let access: Awaited<ReturnType<typeof getRegistryAccess>>;
   try {
     access = await getRegistryAccess();
-  } catch {
+  } catch (error: unknown) {
+    // The original 401 is returned; the failed mint is recorded without its text (it may carry credentials).
+    void reportAuth0TokenFailure(auth0TokenFailureDiagnostic(error), "api");
     return response;
   }
   const { baseUrl, token } = access;

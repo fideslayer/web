@@ -222,4 +222,45 @@ describe("registry client after a rejected token", () => {
     expect(response.status).toBe(401);
     expect(fetchMock).toHaveBeenCalledTimes(2);
   }, 60_000);
+
+  it("records a failed token request without hiding it or its text", async () => {
+    const fetchMock = vi.fn(async (input: Request | string) => {
+      const url = typeof input === "string" ? input : input.url;
+      if (url.includes("/registry-token")) {
+        return Response.json({
+          access_token: "scoped-1",
+          audience: "https://registry.customer.example",
+          expires_in: 600,
+          workspace_id: "ws-1",
+        });
+      }
+      return new Response(null, { status: 401 });
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    vi.stubGlobal("location", { origin: "http://web.test" });
+    const consoleError = vi
+      .spyOn(console, "error")
+      .mockImplementation(() => undefined);
+    const { registryClient, setRegistryAccessTokenProvider } =
+      await import("../registry-client");
+    const { setActiveRegistryWorkspace } =
+      await import("../../registry/registry-access");
+
+    setRegistryAccessTokenProvider(
+      vi
+        .fn<() => Promise<string | null>>()
+        .mockResolvedValueOnce("user-token")
+        .mockResolvedValue(null),
+    );
+    setActiveRegistryWorkspace("ws-1");
+    const { response } = await registryClient.GET("/api/v1/systems");
+
+    expect(response.status).toBe(401);
+    expect(consoleError).toHaveBeenCalledWith(
+      "Auth0 token acquisition failed",
+      expect.objectContaining({ failure: expect.any(String) }),
+    );
+    expect(JSON.stringify(consoleError.mock.calls)).not.toContain("user-token");
+    consoleError.mockRestore();
+  }, 60_000);
 });

@@ -1,4 +1,8 @@
 import {
+  auth0TokenFailureDiagnostic,
+  reportAuth0TokenFailure,
+} from "../auth/diagnostics/auth0-token-diagnostics";
+import {
   clearRegistryAccess,
   getRegistryAccess,
   setRegistryUserTokenProvider,
@@ -46,7 +50,10 @@ export async function requestApi<T>(
     // If a new token cannot be minted, the original 401 is reported below, as before.
     const reminted = await getRegistryAccess().then(
       () => true,
-      () => false,
+      (error: unknown) => {
+        void reportAuth0TokenFailure(auth0TokenFailureDiagnostic(error), "api");
+        return false;
+      },
     );
     if (reminted) return requestApi<T>(path, init, false);
   }
