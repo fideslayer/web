@@ -1,5 +1,5 @@
-import { ApiError } from "../../../../../../../api-client/apiClient";
-import type { CoverageTextKey } from "../../../../../../../components/CoverageVerdict/coverage.translation";
+import { ApiError } from "../../../../../../../../api-client/apiClient";
+import type { CoverageTextKey } from "../../../../../../../../components/CoverageVerdict/coverage.translation";
 
 /** The trace id the registry puts in an error body, or null when the body has none. */
 export function registryTraceId(body: string): string | null {

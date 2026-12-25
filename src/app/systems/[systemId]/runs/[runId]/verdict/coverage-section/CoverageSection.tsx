@@ -7,7 +7,10 @@ import { ReportMissLink } from "../../../../../../../components/ReportMissLink/R
 import { APP_PATHS } from "../../../../../../paths";
 import { useRunVerdictText } from "../run-verdict-state";
 import { isNoRunError } from "../run-verdict-gate";
-import { CoverageErrorState, CoverageLoadingState } from "./CoverageStates";
+import {
+  CoverageErrorState,
+  CoverageLoadingState,
+} from "./error-state/CoverageStates";
 import { RunVerdictPage } from "../RunVerdictPage";
 import {
   evidenceCounts,

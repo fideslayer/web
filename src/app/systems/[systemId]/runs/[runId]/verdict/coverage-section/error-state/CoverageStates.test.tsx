@@ -1,12 +1,12 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { ApiError } from "../../../../../../../api-client/apiClient";
+import { ApiError } from "../../../../../../../../api-client/apiClient";
 import { CoverageErrorState } from "./CoverageStates";
 
-vi.mock("../../../../../../../i18n", () => ({
+vi.mock("../../../../../../../../i18n", () => ({
   useTranslation: () => ({ locale: "en" }),
 }));
-vi.mock("../../../../../../AppHeader/AppHeader", () => ({
+vi.mock("../../../../../../../AppHeader/AppHeader", () => ({
   AppHeader: () => <header data-mock="app-header" />,
 }));
 

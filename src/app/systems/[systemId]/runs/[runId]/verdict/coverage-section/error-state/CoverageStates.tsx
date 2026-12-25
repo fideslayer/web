@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { trace } from "@opentelemetry/api";
-import { AppHeader } from "../../../../../../AppHeader/AppHeader";
-import { ApiError } from "../../../../../../../api-client/apiClient";
+import { AppHeader } from "../../../../../../../AppHeader/AppHeader";
+import { ApiError } from "../../../../../../../../api-client/apiClient";
 import { causeKeys, registryTraceId } from "./coverage-error-cause";
-import { useCoverageText } from "../../../../../../../components/CoverageVerdict/coverage.translation";
+import { useCoverageText } from "../../../../../../../../components/CoverageVerdict/coverage.translation";
 
 /**
  * Says the verdict could not be read. It names the cause, shows the trace code of the
