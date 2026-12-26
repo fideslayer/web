@@ -114,14 +114,24 @@ async function queueThenMint(
 
 it("does not send an attributed event queued for another workspace", async () => {
   const fetchMock = stubFetch();
+  const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
   await queueThenMint("ws-a", scoped("ws-b"), true);
   expect(fetchMock).not.toHaveBeenCalled();
+  expect(warn).toHaveBeenCalledWith(
+    "Auth diagnostic dropped: queued for another workspace",
+  );
+  warn.mockRestore();
 });
 
 it("does not send an attributed event queued with no workspace selected", async () => {
   const fetchMock = stubFetch();
+  const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
   await queueThenMint(null, scoped("ws-a"), true);
   expect(fetchMock).not.toHaveBeenCalled();
+  expect(warn).toHaveBeenCalledWith(
+    "Auth diagnostic dropped: queued for another workspace",
+  );
+  warn.mockRestore();
 });
 
 it("sends an attributed event once a token for its workspace is minted", async () => {
