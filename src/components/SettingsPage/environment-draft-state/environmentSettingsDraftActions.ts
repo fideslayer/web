@@ -46,25 +46,27 @@ export function useEnvironmentSettingsDraftActions({
   const select = (id: string) =>
     setState((current) => ({ ...current, selectedEnvironment: id }));
   // systemId undefined adds to the shared list; a System id adds to that System's own list.
+  // The result is decided from `snapshot` synchronously: React may run a state updater
+  // later, so a flag set inside the updater would still be false when this returns.
   const addEnvironment = (
     systemId: string | undefined,
     name: string,
     prompt: string,
     setCreateError: (value: string) => void,
+    snapshot: EnvironmentSettingsState,
   ) => {
-    let wasAdded = false;
+    const isDuplicate = (environments: EnvironmentPromptDraft[]) =>
+      environments.some(
+        (environment) =>
+          environment.systemId === systemId && environment.name.trim() === name,
+      );
+    if (isDuplicate(snapshot.environments)) {
+      setCreateError(`Environment name ${name} already exists.`);
+      return false;
+    }
+    // The updater re-checks the latest queued state, so a stale snapshot cannot add a duplicate.
     mutate((current) => {
-      if (
-        current.environments.some(
-          (environment) =>
-            environment.systemId === systemId &&
-            environment.name.trim() === name,
-        )
-      ) {
-        setCreateError(`Environment name ${name} already exists.`);
-        return current;
-      }
-      wasAdded = true;
+      if (isDuplicate(current.environments)) return current;
       const id = uniqueEnvironmentId(current.environments, name);
       return {
         ...current,
@@ -72,7 +74,7 @@ export function useEnvironmentSettingsDraftActions({
         environments: [...current.environments, { id, systemId, name, prompt }],
       };
     });
-    return wasAdded;
+    return true;
   };
   return { addEnvironment, remove, select, update };
 }

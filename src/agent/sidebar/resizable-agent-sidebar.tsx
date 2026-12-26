@@ -65,12 +65,13 @@ function useIsMobileViewport() {
   return useSyncExternalStore(
     (notify) => {
       const media = window.matchMedia(
-        "(max-width: 760px), (max-height: 30rem)",
+        "(max-width: 47.5rem), (max-height: 30rem)",
       );
       media.addEventListener("change", notify);
       return () => media.removeEventListener("change", notify);
     },
-    () => window.matchMedia("(max-width: 760px), (max-height: 30rem)").matches,
+    () =>
+      window.matchMedia("(max-width: 47.5rem), (max-height: 30rem)").matches,
     () => false,
   );
 }
