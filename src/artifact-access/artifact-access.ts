@@ -47,10 +47,10 @@ export async function fetchArtifactObjectUrl(url: string): Promise<string> {
 
 // Blob URL for an inline artifact. `source` is null while loading and after a failure.
 export function useArtifactLoad(url: string | null) {
-  const [state, setState] = useState({
-    source: null as string | null,
-    failed: false,
-  });
+  const [state, setState] = useState<{
+    source: string | null;
+    failed: boolean;
+  }>({ source: null, failed: false });
   useEffect(() => {
     setState({ source: null, failed: false });
     if (!url) return;
