@@ -28,6 +28,7 @@ describe("registry access edge cases", () => {
     expect(await access.getRegistryAccess()).toEqual({
       baseUrl: "",
       token: null,
+      workspaceId: null,
     });
     expect(fetchMock).not.toHaveBeenCalled();
   });
