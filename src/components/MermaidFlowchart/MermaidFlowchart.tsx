@@ -40,7 +40,6 @@ export function MermaidFlowchart({
           securityLevel: "strict",
           startOnLoad: false,
           theme: colorScheme === "dark" ? "dark" : "base",
-          htmlLabels: false,
         });
         const displaySource = horizontalFlowchartSource(validation.source);
         await mermaid.parse(displaySource);
