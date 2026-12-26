@@ -34,7 +34,15 @@ export async function buildAuthorizationServerMetadata({
   fetchImpl?: FetchImpl;
 }): Promise<AuthorizationServerMetadata | null> {
   if (env.VITE_AUTH_PROVIDER === "oidc") {
-    return buildOidcMetadata(issuer, env.VITE_OIDC_AUTHORITY, fetchImpl);
+    // Discovery is server-to-server. An internal address, when set, is used only for that fetch.
+    // The public authority still goes to the browser and to the issuer comparison.
+    const internalAuthority = env.OIDC_AUTHORITY_INTERNAL_URL?.trim();
+    return buildOidcMetadata(
+      issuer,
+      internalAuthority || env.VITE_OIDC_AUTHORITY,
+      env.VITE_OIDC_AUTHORITY,
+      fetchImpl,
+    );
   }
   return buildAuth0Metadata(issuer, env);
 }
@@ -58,11 +66,18 @@ function buildAuth0Metadata(
 async function buildOidcMetadata(
   issuer: string,
   authority: string | undefined,
+  publicAuthority: string | undefined,
   fetchImpl: FetchImpl,
 ): Promise<AuthorizationServerMetadata | null> {
   if (!authority) return null;
   const trimmed = authority.replace(/\/+$/, "");
+  const publicBase = (publicAuthority ?? authority).replace(/\/+$/, "");
   const discoveryUrl = `${trimmed}/.well-known/openid-configuration`;
+  // Endpoints the IdP publishes under the internal address are advertised under the public authority.
+  const advertise = (endpoint: string) =>
+    endpoint.startsWith(`${trimmed}/`)
+      ? `${publicBase}${endpoint.slice(trimmed.length)}`
+      : endpoint;
 
   let discovery: z.infer<typeof discoverySchema>;
   try {
@@ -85,10 +100,10 @@ async function buildOidcMetadata(
     grant_types_supported: [],
     issuer,
     ...(discovery.registration_endpoint
-      ? { registration_endpoint: discovery.registration_endpoint }
+      ? { registration_endpoint: advertise(discovery.registration_endpoint) }
       : {}),
     response_types_supported: [],
     scopes_supported: SCOPES_SUPPORTED,
-    token_endpoint: discovery.token_endpoint,
+    token_endpoint: advertise(discovery.token_endpoint),
   };
 }
