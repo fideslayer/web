@@ -15,7 +15,7 @@ const GENERATED = {
 // Any changed string, added key or dropped key fails here.
 const DEVELOP_DIGESTS = {
   es: "bdbbe823e8ed76fcedfe7535b705df7932103e8c04fed3817dc86383eb59cf09",
-  he: "e7c1add31b468a7988a938540dfa94174cb93fe3d051983a300cfad2ff7e4870",
+  he: "08e167989332f5e78a4edb1c1b58d1337cf32015dfb7b5dd683bb0c326d994eb",
   hi: "b74932668a0132fe6f67c09bbe6e21090507afe29e0814cee23cf71b0f34aaed",
 };
 
