@@ -8,6 +8,8 @@ const agentReviewer = {
   reviewer_kind: "agent",
   reviewed_display_name: null,
   on_behalf_of_name: "Ofek",
+  owner_known: true,
+  owner_is_viewer: false,
   self_approved: true,
 } as const;
 
@@ -28,6 +30,10 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const NoGoTwoAreasUnchecked: Story = {};
+
+export const Running: Story = {
+  args: { unfinished: "running", reviewer: null },
+};
 
 export const NoGoDark: Story = { parameters: { colorScheme: "dark" } };
 
@@ -51,6 +57,8 @@ export const GoAllChecked: Story = {
       reviewer_kind: "human",
       reviewed_display_name: "Dana K.",
       on_behalf_of_name: null,
+      owner_known: false,
+      owner_is_viewer: false,
       self_approved: false,
     },
     evidence: { files: 6, notes: 2, strength: "strong" },
@@ -107,6 +115,18 @@ export const Mobile390: Story = {
     <iframe
       title="Coverage verdict at 390 px wide"
       src="/iframe.html?id=components-coverageverdict--no-go-two-areas-unchecked&viewMode=story"
+      width={390}
+      height={844}
+      style={{ border: 0 }}
+    />
+  ),
+};
+
+export const RunningMobile390: Story = {
+  render: () => (
+    <iframe
+      title="Running coverage verdict at 390 px wide"
+      src="/iframe.html?id=components-coverageverdict--running&viewMode=story"
       width={390}
       height={844}
       style={{ border: 0 }}

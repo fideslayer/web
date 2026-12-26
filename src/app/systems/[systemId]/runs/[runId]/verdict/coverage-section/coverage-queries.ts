@@ -1,6 +1,12 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  queryOptions,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import { requestApi } from "../../../../../../../api-client/apiClient";
 import type { Evidence } from "../../../../../../../apiTypes";
+import type { CoverageGateStatus } from "./gate-status/coverage-gate-state";
 import type {
   CoverageItem,
   Reviewer,
@@ -8,7 +14,7 @@ import type {
 
 /** The registry gate verdict for a commit, with the coverage list added by the trustworthy-verdict epic. */
 export type CoverageGate = {
-  status: string;
+  status: CoverageGateStatus;
   run_id: string;
   coverage?: CoverageItem[] | null;
 };
@@ -22,7 +28,11 @@ const systemPath = (systemId: string) =>
  * @param sha
  */
 export function useCoverageQuery(systemId: string, sha: string) {
-  return useQuery({
+  return useQuery(coverageQueryOptions(systemId, sha));
+}
+
+export function coverageQueryOptions(systemId: string, sha: string) {
+  return queryOptions({
     queryKey: ["pr-validation", systemId, sha],
     queryFn: () =>
       requestApi<CoverageGate>(
@@ -56,6 +66,7 @@ export function useStartMissingRuns(systemId: string, sha: string) {
 /**
  * Maps the flattened reviewer fields of a run to the Reviewer the panel shows.
  * @param evidence
+ * @param viewer the signed-in user, who can name themselves as the agent's owner
  */
 export function readReviewer(
   evidence:
@@ -65,19 +76,37 @@ export function readReviewer(
         | "reviewed_via"
         | "reviewed_display_name"
         | "reviewer_kind"
+        | "on_behalf_of"
         | "on_behalf_of_name"
         | "self_approved"
       >
     | null
     | undefined,
+  viewer?: { sub?: string; name?: string },
 ): Reviewer | null {
   if (!evidence?.reviewed_by && !evidence?.reviewed_display_name) return null;
+  const kind =
+    evidence.reviewer_kind ??
+    (evidence.reviewed_via === "agent" ? "agent" : "human");
+  // The registry often has no owner name, so fall back to the viewer's own name.
+  // shortcut: an agent review without on_behalf_of is taken as signed by its owner, upgrade: the registry always sends on_behalf_of.
+  const ownerId =
+    kind === "agent" ? (evidence.on_behalf_of ?? evidence.reviewed_by) : null;
+  const viewerName = ownerId && ownerId === viewer?.sub ? viewer?.name : null;
   return {
-    reviewer_kind:
-      evidence.reviewer_kind ??
-      (evidence.reviewed_via === "agent" ? "agent" : "human"),
+    reviewer_kind: kind,
     reviewed_display_name: evidence.reviewed_display_name ?? null,
-    on_behalf_of_name: evidence.on_behalf_of_name ?? null,
+    on_behalf_of_name: evidence.on_behalf_of_name || viewerName || null,
+    // Only an explicit on_behalf_of is an owner id; the owner viewing without a name is not another member.
+    owner_is_viewer:
+      kind === "agent" &&
+      Boolean(evidence.on_behalf_of) &&
+      ownerId === viewer?.sub &&
+      !evidence.on_behalf_of_name,
+    owner_known:
+      kind === "agent" &&
+      Boolean(evidence.on_behalf_of) &&
+      ownerId !== viewer?.sub,
     self_approved: evidence.self_approved ?? false,
   };
 }

@@ -1,24 +1,43 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "../../api";
-import type { Evidence } from "../../api";
 
 const queryKeys = {
   evidence: (runId: string) => ["run-evidence", runId] as const,
   runs: ["runs"] as const,
 };
 
-function isActiveEvidence(evidence: Evidence | undefined) {
+function isActiveEvidence(evidence: { run: { status: string } } | undefined) {
   const status = evidence?.run.status;
   return status === "running" || status === "initializing";
 }
 
-export function useRunEvidenceQuery(runId: string) {
+/**
+ * How often to re-read a run: fast while it works, slow while a page waits for it to start.
+ * @param evidence
+ * @param waiting
+ */
+export function evidenceInterval(
+  evidence: { run: { status: string } } | undefined,
+  waiting?: boolean,
+) {
+  if (isActiveEvidence(evidence)) return 2_000;
+  return waiting && evidence?.run.status === "ready" ? 10_000 : false;
+}
+
+/**
+ * @param runId
+ * @param options `waiting` also re-reads a ready run, so the page sees it start
+ */
+export function useRunEvidenceQuery(
+  runId: string,
+  options: { waiting?: boolean } = {},
+) {
   return useQuery({
     queryKey: queryKeys.evidence(runId),
     queryFn: () => api.getEvidence(runId),
     enabled: Boolean(runId),
     refetchInterval: (query) =>
-      isActiveEvidence(query.state.data) ? 2_000 : false,
+      evidenceInterval(query.state.data, options.waiting),
   });
 }
 
