@@ -45,9 +45,10 @@ export async function playClip({
   canvasElement: HTMLElement;
 }) {
   const video = await waitFor(() => {
-    const found = canvasElement.ownerDocument.querySelector("video[src]");
+    const found =
+      canvasElement.ownerDocument.querySelector<HTMLVideoElement>("video[src]");
     expect(found).not.toBeNull();
-    return found as HTMLVideoElement;
+    return found!;
   });
   video.muted = true;
   await video.play();
