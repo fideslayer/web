@@ -50,7 +50,8 @@ for (const source of [
     ).toBe(false);
     await page.getByRole("button", { name: "Close", exact: true }).click();
     await expect
-      .element(page.getByText("Persisted heading", { exact: true }))
+      // Mermaid 13 wraps the label; its first word is a separate tspan.
+      .element(page.getByText("Persisted", { exact: true }))
       .toBeVisible();
     await expect.element(name).toHaveValue("Unsaved draft name");
     expect(fixture.client.getQueryData(["flows", "flow-target"])).toMatchObject(
@@ -71,7 +72,8 @@ test("ordinary agent completion refreshes an already-open detail without Generat
   fixture.finish();
   await running;
   await expect
-    .element(page.getByText("Persisted heading", { exact: true }))
+    // Mermaid 13 wraps the label; its first word is a separate tspan.
+    .element(page.getByText("Persisted", { exact: true }))
     .toBeVisible();
 });
 
