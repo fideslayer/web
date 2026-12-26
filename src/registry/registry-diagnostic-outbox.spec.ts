@@ -56,31 +56,29 @@ it("sends no Authorization header on the credential-free path and warns with the
     { failure: "x" },
     true,
   );
-  await vi.waitFor(() => expect(warn).toHaveBeenCalledTimes(2));
+  await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  expect(warn).not.toHaveBeenCalled();
 
   const [plain, attributed] = fetchMock.mock.calls.map(
     (call) => new Headers(call[1]?.headers),
   );
   expect(plain?.has("Authorization")).toBe(false);
   expect(attributed?.get("Authorization")).toBe("Bearer scoped");
-  expect(warn).toHaveBeenCalledWith("Auth diagnostic rejected", {
-    status: 400,
-  });
-  expect(JSON.stringify(warn.mock.calls)).not.toContain("scoped");
   warn.mockRestore();
 });
 
-it("warns without any detail when the fetch itself fails", async () => {
-  vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("secret scoped")));
+it("does not log a failed fetch a second time", async () => {
+  const fetchMock = vi.fn().mockRejectedValue(new Error("secret scoped"));
+  vi.stubGlobal("fetch", fetchMock);
   const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
   access = { baseUrl: "https://registry.test", token: "scoped" };
   const { sendRegistryDiagnostic } =
     await import("./registry-diagnostic-outbox");
 
   sendRegistryDiagnostic("/api/v1/client-auth/diagnostics", { failure: "x" });
-  await vi.waitFor(() =>
-    expect(warn).toHaveBeenCalledWith("Auth diagnostic not sent"),
-  );
-  expect(JSON.stringify(warn.mock.calls)).not.toContain("secret");
+  await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  expect(warn).not.toHaveBeenCalled();
   warn.mockRestore();
 });

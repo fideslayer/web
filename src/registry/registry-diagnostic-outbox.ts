@@ -51,7 +51,7 @@ async function post(
   authenticated: boolean,
 ): Promise<void> {
   try {
-    const response = await fetch(`${access.baseUrl}${path}`, {
+    await fetch(`${access.baseUrl}${path}`, {
       body,
       credentials: "omit",
       headers: {
@@ -61,10 +61,7 @@ async function post(
       keepalive: true,
       method: "POST",
     });
-    if (!response.ok)
-      console.warn("Auth diagnostic rejected", { status: response.status });
   } catch {
-    // Best effort: a failed report must never affect recovery or recursively report itself (status only, no error text).
-    console.warn("Auth diagnostic not sent");
+    // Best effort: a failed report must never affect recovery. The global request log records it.
   }
 }

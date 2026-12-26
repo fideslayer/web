@@ -1,6 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "next/navigation";
-import { ApiError, requestApi } from "../../../../../../api-client/apiClient";
+import {
+  ApiError,
+  parseApiError,
+  requestApi,
+} from "../../../../../../api-client/apiClient";
 
 /** The registry gate verdict for one commit, read from GET /api/v1/systems/{id}/pr-validations?sha=. */
 export type GateVerdict = {
@@ -66,17 +70,6 @@ export function isNoRunError(error: unknown) {
   return (
     error instanceof ApiError &&
     error.status === 404 &&
-    errorReason(error.body) === "no_run"
+    parseApiError(error.body, error.status).reason === "no_run"
   );
-}
-
-function errorReason(body: string): unknown {
-  try {
-    const parsed: unknown = JSON.parse(body);
-    return typeof parsed === "object" && parsed !== null && "reason" in parsed
-      ? parsed.reason
-      : undefined;
-  } catch {
-    return undefined;
-  }
 }
