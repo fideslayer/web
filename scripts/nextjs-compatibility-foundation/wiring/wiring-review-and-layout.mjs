@@ -57,3 +57,14 @@ export function checkWiringReviewAndLayout() {
   assert.match(legacyApp, /ClientProviders/);
   assert.doesNotMatch(legacyApp, /<QueryClientProvider/);
 }
+
+/** The MCP authorization page is lazy-loaded so its copy stays out of the shared bundle. */
+export function checkLazyMcpAuthorizationRoute() {
+  const mcpAuthorizationRoute = read("src/next/McpAuthorizationRoute.tsx");
+  assert.match(mcpAuthorizationRoute, /lazy\(/);
+  assert.match(
+    mcpAuthorizationRoute,
+    /import\("\.\.\/components\/McpAuthorizationPage\/McpAuthorizationPage"\)/,
+  );
+  assert.match(mcpAuthorizationRoute, /<LazyMcpAuthorizationPage\b/);
+}
