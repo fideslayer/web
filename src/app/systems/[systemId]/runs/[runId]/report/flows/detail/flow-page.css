@@ -56,13 +56,13 @@
   border: 0;
 }
 
-.flow-page-evidence ul {
+.flow-page-evidence > ul {
   margin: 0;
   list-style: none;
 }
 
-.flow-page-evidence ul,
-.flow-page-evidence p {
+.flow-page-evidence > ul,
+.flow-page-evidence > p {
   padding: var(--fl-layout-space-4);
   border: var(--fl-stroke-width-default) solid currentColor;
   overflow-wrap: anywhere;

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { APP_PATHS } from "../../../../../../paths";
-import type { ArtifactRow } from "../../../../../../../components/RunArtifacts/artifact-rows";
+import type { ArtifactList } from "../../../../../../../components/RunArtifacts/artifact-rows";
 import { AppHeader } from "../../../../../../AppHeader/AppHeader";
 import type { FlowReport } from "../../../../../../../apiTypes";
 import { withSearch } from "./report-links";
@@ -28,7 +28,7 @@ export type FlowViewProps = {
   result: FlowReport["verdict"];
   model: FlowPageModel;
   /** Files and planned files of this flow. */
-  artifacts?: ArtifactRow[];
+  artifacts?: ArtifactList;
   /** Query string of the page (for example sha=...), kept on the report and flow links. */
   search: string;
 };

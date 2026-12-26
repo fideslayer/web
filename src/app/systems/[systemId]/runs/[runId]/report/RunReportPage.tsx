@@ -18,11 +18,14 @@ export function RunReportPage() {
   // The gate is idle (no full SHA in the URL) unless it is loading.
   const loading = reportQuery.isPending || gate.kind === "loading";
 
-  const artifacts = useRunArtifacts([
-    runId,
-    ...(reportQuery.data?.runIds ?? []),
-    ...(reportQuery.data?.flows.map((flow) => flow.run_id) ?? []),
-  ]);
+  // Only this Run: the flow pages show the files of the other Runs of its suite.
+  const artifacts = useRunArtifacts([runId], {
+    elsewhere: new Set(
+      reportQuery.data?.flows
+        .filter((flow) => flow.run_id !== runId)
+        .map((flow) => flow.flow_id),
+    ),
+  });
 
   return (
     <RunReportView

@@ -1,7 +1,7 @@
 import type { ArtifactReference } from "../../../../../../apiTypes";
 import {
   artifactRows,
-  type ArtifactRow,
+  type ArtifactList,
 } from "../../../../../../components/RunArtifacts/artifact-rows";
 import { AppHeader } from "../../../../../AppHeader/AppHeader";
 import type { RunVerdictState } from "../verdict/run-verdict-state";
@@ -23,7 +23,7 @@ export type RunReportViewProps = {
   manifest: ArtifactReference[];
   prUrl: string | null;
   /** Files and planned files of every Run of the report. Default: the manifest of this Run. */
-  artifacts?: ArtifactRow[];
+  artifacts?: ArtifactList;
   /** Query string of the page, kept on the back-to-verdict link. */
   search: string;
   isError: boolean;
@@ -78,7 +78,9 @@ export function RunReportView(props: RunReportViewProps) {
           </div>
         </section>
         <RunReportEvidence
-          rows={props.artifacts ?? artifactRows([{ runId, manifest }])}
+          {...(props.artifacts ?? {
+            rows: artifactRows([{ runId, manifest }]),
+          })}
         />
       </div>
       <RunReportFlows

@@ -29,14 +29,8 @@ export function FlowPage() {
   const report = reportQuery.data;
   const flow = report?.flows.find((candidate) => candidate.flow_id === flowId);
   const artifacts = useRunArtifacts(
-    flow
-      ? [
-          runId,
-          ...(report?.runIds ?? []),
-          ...(report?.flows.map((candidate) => candidate.run_id) ?? []),
-        ]
-      : [],
-    flow && { flowId, runId: flow.run_id },
+    flow ? [runId, flow.run_id] : [],
+    flow && { flow: { flowId, runId: flow.run_id } },
   );
   if (reportQuery.isError)
     return (

@@ -7,7 +7,9 @@ const getEvidence = vi.hoisted(() => vi.fn());
 vi.mock("../../../../../../../api", () => ({ api: { getEvidence } }));
 
 function Count({ runIds }: { runIds: string[] }) {
-  return <p>{useRunArtifacts(runIds).length}</p>;
+  const { rows, pending, failed } = useRunArtifacts(runIds);
+  const state = failed ? "failed" : pending ? "pending" : rows.length;
+  return <p>{state}</p>;
 }
 
 test("reads each run once, however many files it holds, and skips an empty id", async () => {
@@ -42,6 +44,32 @@ test("reads each run once, however many files it holds, and skips an empty id", 
   );
   await expect.poll(() => container.textContent).toBe("240");
   expect(getEvidence).toHaveBeenCalledTimes(2);
+  root.unmount();
+  container.remove();
+});
+
+test("says when a Run is still loading and when it did not load", async () => {
+  getEvidence.mockImplementation((runId: string) =>
+    runId === "slow"
+      ? new Promise(() => {})
+      : Promise.reject(new Error("HTTP 500")),
+  );
+  const container = document.createElement("div");
+  document.body.append(container);
+  const root = createRoot(container);
+  const client = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  });
+  const render = (runId: string) =>
+    root.render(
+      <QueryClientProvider client={client}>
+        <Count key={runId} runIds={[runId]} />
+      </QueryClientProvider>,
+    );
+  render("slow");
+  await expect.poll(() => container.textContent).toBe("pending");
+  render("bad");
+  await expect.poll(() => container.textContent).toBe("failed");
   root.unmount();
   container.remove();
 });

@@ -1,19 +1,22 @@
 import { useQueries } from "@tanstack/react-query";
 import {
   artifactRows,
-  type ArtifactRow,
+  type ArtifactList,
 } from "../../../../../../../components/RunArtifacts/artifact-rows";
 import { evidenceQuery } from "../../../../../../queries/runDetails";
 
 /**
- * The artifact rows of the Runs of a report: one evidence request for each Run.
+ * The artifact rows of the given Runs: one evidence request for each Run.
  * @param runIds the Runs; duplicates and empty ids are skipped
- * @param flow the flow of a flow page
+ * @param options see `artifactRows`
  */
 export function useRunArtifacts(
   runIds: readonly string[],
-  flow?: { flowId: string; runId: string },
-): ArtifactRow[] {
+  options: {
+    flow?: { flowId: string; runId: string };
+    elsewhere?: ReadonlySet<string>;
+  } = {},
+): ArtifactList {
   const ids = [...new Set(runIds.filter(Boolean))];
   const results = useQueries({ queries: ids.map(evidenceQuery) });
   const sources = results.flatMap(({ data }) =>
@@ -28,8 +31,12 @@ export function useRunArtifacts(
         ]
       : [],
   );
-  return artifactRows(sources, {
-    flow,
-    complete: sources.length === ids.length,
-  });
+  return {
+    rows: artifactRows(sources, {
+      ...options,
+      complete: sources.length === ids.length,
+    }),
+    pending: results.some((result) => result.isPending),
+    failed: results.some((result) => result.isLoadingError),
+  };
 }
