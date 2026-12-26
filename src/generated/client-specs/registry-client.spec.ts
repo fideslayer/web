@@ -223,7 +223,54 @@ describe("registry client after a rejected token", () => {
     expect(fetchMock).toHaveBeenCalledTimes(2);
   }, 60_000);
 
-  it("keeps the original 401 and logs nothing when a new token cannot be minted", async () => {
+  it("logs one fixed line and keeps the original 401 when a new token cannot be minted", async () => {
+    const fetchMock = vi.fn(async (input: Request | string) => {
+      const url = typeof input === "string" ? input : input.url;
+      if (url.includes("/registry-token")) {
+        return Response.json({
+          access_token: "scoped-1",
+          audience: "https://registry.customer.example",
+          expires_in: 600,
+          workspace_id: "ws-1",
+        });
+      }
+      return new Response(null, { status: 401 });
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    vi.stubGlobal("location", { origin: "http://web.test" });
+    const consoleError = vi
+      .spyOn(console, "error")
+      .mockImplementation(() => undefined);
+    const { registryClient, setRegistryAccessTokenProvider } =
+      await import("../registry-client");
+    const { setActiveRegistryWorkspace } =
+      await import("../../registry/registry-access");
+
+    setRegistryAccessTokenProvider(
+      vi
+        .fn<() => Promise<string | null>>()
+        .mockResolvedValueOnce("user-token")
+        .mockRejectedValue(new Error("provider secret text")),
+    );
+    setActiveRegistryWorkspace("ws-1");
+    const { response } = await registryClient.GET("/api/v1/systems");
+
+    expect(response.status).toBe(401);
+    expect(consoleError).toHaveBeenCalledTimes(1);
+    expect(consoleError).toHaveBeenCalledWith(
+      "Registry token mint after 401 failed",
+      {
+        failure: "mint",
+        status: 401,
+      },
+    );
+    expect(JSON.stringify(consoleError.mock.calls)).not.toContain(
+      "provider secret text",
+    );
+    consoleError.mockRestore();
+  }, 60_000);
+
+  it("keeps the original 401 and logs nothing after a sign-out", async () => {
     const fetchMock = vi.fn(async (input: Request | string) => {
       const url = typeof input === "string" ? input : input.url;
       if (url.includes("/registry-token")) {

@@ -2,10 +2,10 @@ import createClient from "openapi-fetch";
 import type { paths } from "./registry";
 import {
   activeRegistryWorkspaceId,
-  clearRegistryAccess,
   getRegistryAccess,
   setRegistryUserTokenProvider,
 } from "../registry/registry-access";
+import { remintRegistryAccess } from "../registry/registry-diagnostic-outbox";
 
 type AccessTokenProvider = () => Promise<string | null>;
 
@@ -29,14 +29,9 @@ async function sendWithRetryOn401(request: Request): Promise<Response> {
   }
   // After a workspace switch the 401 belongs to the old registry: keep the new workspace's token and do not retry.
   if (activeRegistryWorkspaceId() !== workspaceUsed) return response;
-  clearRegistryAccess();
-  // A failed mint keeps the original 401 response: the caller's existing 401 handling applies, not the mint error.
-  let access: Awaited<ReturnType<typeof getRegistryAccess>>;
-  try {
-    access = await getRegistryAccess();
-  } catch {
-    return response;
-  }
+  // A sign-out or a failed mint keeps the original 401 response: the caller's existing 401 handling applies.
+  const access = await remintRegistryAccess(response.status);
+  if (!access) return response;
   const { baseUrl, token, workspaceId } = access;
   // After a sign-out there is no token: the original 401 stands. The URL already holds the registry path, so retry
   // only with a token of the same workspace, on the same registry.

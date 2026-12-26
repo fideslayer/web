@@ -1,6 +1,9 @@
 import {
+  clearRegistryAccess,
   currentRegistryAccess,
+  getRegistryAccess,
   onRegistryAccessMinted,
+  type RegistryAccess,
 } from "./registry-access";
 
 // Diagnostics that fire before any registry token exists wait here. The next token mint sends them.
@@ -66,5 +69,29 @@ async function post(
   } catch {
     // Best effort: a failed report must never affect recovery or recursively report itself (status only, no error text).
     console.warn("Auth diagnostic not sent");
+  }
+}
+
+// A 401 drops the scoped token and mints a new one. A failed mint logs one fixed line with the status only:
+// never the token, the user, the URL or the provider text. A sign-out (no token) is no failure and logs nothing.
+export async function remintRegistryAccess(
+  status: number,
+): Promise<RegistryAccess | null> {
+  clearRegistryAccess();
+  try {
+    const access = await getRegistryAccess();
+    return access.token === null ? null : access;
+  } catch (error) {
+    // A sign-out makes the mint throw this message (registry-access.ts, no user token): no failure, no log.
+    if (
+      error instanceof Error &&
+      error.message === "Sign in to use this workspace."
+    )
+      return null;
+    console.error("Registry token mint after 401 failed", {
+      failure: "mint",
+      status,
+    });
+    return null;
   }
 }
