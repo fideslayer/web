@@ -65,8 +65,8 @@ server handles the request. Unlike the Auth0 values above, this is not a build
 argument, so one image serves every environment.
 
 - Set `AUTH_SERVICE_PUBLIC_ORIGIN` to the public origin of auth-service, for example
-  `https://auth.example.com`. The accepted values are defined next to the code that reads them,
-  in `pages/api/runtime-config.next.ts`.
+  `https://auth.example.com`. The accepted values are defined in
+  `src/auth-service/auth-service-origin.ts`.
 
 Rollout order: set `AUTH_SERVICE_PUBLIC_ORIGIN` on the web service before, or
 together with, the image that contains the direct browser calls, then restart
