@@ -8,6 +8,7 @@ vi.mock("../config/authConfig", () => ({
   },
 }));
 vi.mock("../../registry/registry-access", () => ({
+  activeRegistryWorkspaceId: () => null,
   currentRegistryAccess: vi.fn(() => null),
   onRegistryAccessMinted: () => undefined,
 }));
