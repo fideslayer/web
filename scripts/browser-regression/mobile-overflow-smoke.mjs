@@ -1,9 +1,11 @@
-import { spawn } from "node:child_process";
-import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { execFileSync, spawn } from "node:child_process";
+import { existsSync, readdirSync } from "node:fs";
+import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import playwright from "playwright";
+import { userFacingAgentEnabled as agentEnabled } from "../agent-runtime-flag/agent-runtime-flag.mjs";
 import {
   collectHeaderMetrics,
   collectMobileOverflowMetrics,
@@ -13,10 +15,6 @@ import {
 const { chromium } = playwright;
 const repoRoot = fileURLToPath(new URL("../../../..", import.meta.url));
 const appRoot = fileURLToPath(new URL("../..", import.meta.url));
-// The agent checks only apply while the agent is on (src/agent/agentRuntime.ts).
-const agentEnabled = /userFacingAgentEnabled\s*=\s*true/.test(
-  await readFile(join(appRoot, "src", "agent", "agentRuntime.ts"), "utf8"),
-);
 const port = 5187;
 const baseUrl = `http://127.0.0.1:${port}`;
 const screenshotTheme =
@@ -302,6 +300,18 @@ const evidence = {
   manager: { current: null, last_result: null },
 };
 
+// Initialise only empty submodule folders, so a developer's own submodule checkout is not moved.
+const emptySubmodules = ["assets", "design-system"].filter(
+  (dir) =>
+    !existsSync(join(appRoot, dir)) ||
+    readdirSync(join(appRoot, dir)).length === 0,
+);
+if (emptySubmodules.length > 0) {
+  execFileSync("git", ["submodule", "update", "--init", ...emptySubmodules], {
+    cwd: appRoot,
+    stdio: "inherit",
+  });
+}
 const server = spawn(
   "pnpm",
   ["dev", "--hostname", "127.0.0.1", "--port", String(port)],
@@ -329,7 +339,7 @@ try {
     isMobile: true,
   });
   // A cold dev compile of one route can take longer than the 30 s default.
-  page.setDefaultNavigationTimeout(120_000);
+  page.setDefaultNavigationTimeout(600_000);
   await page.addInitScript((theme) => {
     localStorage.setItem("fideslayer:web:theme", theme);
     sessionStorage.setItem(
@@ -511,10 +521,11 @@ try {
   for (const viewport of headerViewports) {
     await page.setViewportSize(viewport);
     await page.goto(`${baseUrl}${shellRoute}`, { waitUntil: "load" });
+    // The first paint shows a skeleton navbar, and the app shell replaces it after hydration.
+    // Wait for the hydrated AppHeader inside the navbar, so the check reads the real header.
     await page
-      .locator(".top-navbar")
-      .waitFor({ state: "visible", timeout: 10_000 });
-    await page.waitForTimeout(700);
+      .locator(".top-navbar > .app-header")
+      .waitFor({ state: "visible", timeout: 60_000 });
     const headerMetrics = await collectHeaderMetrics(page);
     const navbarBounds = await page.locator(".top-navbar").boundingBox();
     if (navbarBounds) {
@@ -588,7 +599,17 @@ async function assertRunSetupSteps(page, baseUrl, route, viewport, failures) {
   const stepCount = await steps.count();
   for (let index = 0; index < stepCount; index += 1) {
     await steps.nth(index).click();
-    await page.waitForTimeout(150);
+    // Wait until this step is current. Errors are ignored, so the check below still reports a failure.
+    await page
+      .waitForFunction(
+        (stepIndex) =>
+          document
+            .querySelectorAll(".setup-stepper button")
+            [stepIndex]?.getAttribute("aria-current") === "step",
+        index,
+        { timeout: 10_000 },
+      )
+      .catch(() => {});
     await removeFloatingElementsOutsideLayout(page);
     const metrics = await collectMobileOverflowMetrics(page);
     const activeStep = await steps.nth(index).getAttribute("aria-current");
@@ -622,10 +643,21 @@ async function assertRunHistoryState(page, baseUrl, route, viewport, failures) {
       timeout: 1_000,
     });
     await pageTwo.click();
-    await page.waitForTimeout(150);
-    const onPageTwo = new URL(page.url()).searchParams.get("page") === "2";
+    const onPageTwo = await page
+      .waitForURL((url) => url.searchParams.get("page") === "2", {
+        timeout: 10_000,
+      })
+      .then(
+        () => true,
+        () => false,
+      );
     await attentionOnly.click();
-    await page.waitForURL((url) => url.searchParams.get("attention") === "1");
+    // Errors are ignored, so the attentionFilterApplied check below still reports a missed filter.
+    await page
+      .waitForURL((url) => url.searchParams.get("attention") === "1", {
+        timeout: 10_000,
+      })
+      .catch(() => {});
     const attentionFilterApplied =
       new URL(page.url()).searchParams.get("attention") === "1";
     const attentionNotice = page.getByText(
@@ -634,7 +666,9 @@ async function assertRunHistoryState(page, baseUrl, route, viewport, failures) {
     await attentionNotice.waitFor({ state: "visible", timeout: 60_000 });
     const attentionNoticeVisible = await attentionNotice.isVisible();
     await clearFilters.click();
-    await page.waitForTimeout(150);
+    await page
+      .waitForURL((url) => url.search === "", { timeout: 10_000 })
+      .catch(() => {});
     await removeFloatingElementsOutsideLayout(page);
     const metrics = await collectMobileOverflowMetrics(page);
     const filtersReset = new URL(page.url()).search === "";
@@ -844,7 +878,7 @@ function killServerGroup(signal) {
 }
 
 async function waitForServer() {
-  const deadline = Date.now() + 60_000;
+  const deadline = Date.now() + 600_000;
   while (Date.now() < deadline) {
     try {
       const response = await fetch(baseUrl);

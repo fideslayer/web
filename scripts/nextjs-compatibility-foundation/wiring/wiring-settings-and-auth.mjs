@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { read } from "../read.mjs";
+import { checkLazyMcpAuthorizationRoute } from "./wiring-review-and-layout.mjs";
 
 /** Route wiring: environments, user settings, workspaces and OAuth. */
 export function checkWiringSettingsAndAuth() {
@@ -137,9 +138,7 @@ export function checkWiringSettingsAndAuth() {
   assert.match(mcpAuthorizationClient, /ssr:\s*false/);
   assert.match(mcpAuthorizationClient, /McpAuthorizationRoute/);
 
-  const mcpAuthorizationRoute = read("src/next/McpAuthorizationRoute.tsx");
-
-  assert.match(mcpAuthorizationRoute, /<McpAuthorizationPage\s*\/>/);
+  checkLazyMcpAuthorizationRoute();
 
   const clientProviders = read("src/next/ClientProviders.tsx");
   assert.match(clientProviders, /initializeBrowserTelemetry/);
