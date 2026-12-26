@@ -333,7 +333,7 @@ export const TRANSLATIONS_HE = {
   "ui.system.enforcementStateOn":
     "מצב נוכחי: פעיל, למאגרים מקושרים בלי הגדרה משלהם.",
   "ui.system.enforcementStateOff":
-    "מצב נוכחי: כבויה, למאגרים מקושרים בלי הגדרה משלהם.",
+    "מצב נוכחי: כבוי, למאגרים מקושרים בלי הגדרה משלהם.",
   "ui.system.enforcementSaved": "האכיפה נשמרה.",
   "ui.system.enforcementError": "לא ניתן לשמור את האכיפה. נסו שוב.",
   "ui.enforcementOff.brand": "FidesLayer",
