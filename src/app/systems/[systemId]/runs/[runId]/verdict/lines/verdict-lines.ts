@@ -28,6 +28,7 @@ type VerdictLinesInput = {
  * Builds the verdict page text: the PR line under the verdict word, the state body and the
  * page action, from the gate link's ?repository=&pr=&sha= (Figma 35:2739 GO, 35:2740 NO-GO).
  * Without a PR number the line names the Run; without a repository the action opens the Run.
+ * On GO without a repository or PR number there is no action (null).
  * On NO-GO with flowCounts, the "x of y flows failed" segment ends the subtitle.
  * @param input the verdict state, the Run and the gate link params
  * @param gateText the shared translator
@@ -61,6 +62,7 @@ export function verdictLines(
     : [verdictText("ui.runVerdict.subtitleRun", { runId }), flowsFailed]
         .filter(Boolean)
         .join(" · ");
+  // GO hides the back button until the pull request URL is known. The run report button stays.
   const action =
     state === "go" && repository && pr
       ? {
@@ -68,17 +70,19 @@ export function verdictLines(
           label: gateText("ui.enforcementOff.backToPr"),
           icon: "back",
         }
-      : state === "no-go"
-        ? {
-            href: runHref,
-            label: gateText("ui.enforcementOff.seeWhatFailed"),
-            icon: "forward",
-          }
-        : {
-            href: runHref,
-            label: verdictText("ui.runVerdict.openRun"),
-            icon: "none",
-          };
+      : state === "go"
+        ? null
+        : state === "no-go"
+          ? {
+              href: runHref,
+              label: gateText("ui.enforcementOff.seeWhatFailed"),
+              icon: "forward",
+            }
+          : {
+              href: runHref,
+              label: verdictText("ui.runVerdict.openRun"),
+              icon: "none",
+            };
   const bodyKey = state ? VERDICT_BODY[state] : undefined;
   return { subtitle, body: bodyKey ? verdictText(bodyKey) : "", action };
 }
