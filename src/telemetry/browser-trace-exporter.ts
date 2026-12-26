@@ -3,6 +3,7 @@ import { browserEvents, opaqueId } from "../agent/browser-telemetry";
 
 type ExportSpans = Parameters<OTLPTraceExporter["export"]>[0];
 
+const noticeSpanName = "settings.environment_prompts.save_notice";
 const signInRequest = [
   ["http.route", "/api/v1/client-auth/diagnostics"],
   ["http.request.method", "POST"],
@@ -14,6 +15,7 @@ export function redactBrowserSpans(spans: ExportSpans): ExportSpans {
     const agentEvent = browserEvents.some(
       (event) => span.name === `agent.browser.${event}`,
     );
+    const noticeSpan = span.name === noticeSpanName;
     const signInFailure = span.name === "sign_in_failed";
     const attributes: Record<string, string | number> = {};
     if (signInFailure) {
@@ -26,7 +28,7 @@ export function redactBrowserSpans(spans: ExportSpans): ExportSpans {
       // Exact values only: a URL or any other route never passes.
       for (const [key, value] of signInRequest)
         if (span.attributes[key] === value) attributes[key] = value;
-    } else if (agentEvent) {
+    } else if (agentEvent || noticeSpan) {
       for (const key of ["runId", "threadId", "previousThreadId"]) {
         const value = opaqueId(span.attributes[key]);
         if (value) attributes[key] = value;
@@ -37,6 +39,7 @@ export function redactBrowserSpans(spans: ExportSpans): ExportSpans {
         "expected_count",
         "previous_count",
         "content_count",
+        "notice_count",
       ]) {
         const value = span.attributes[key];
         if (typeof value === "number" && Number.isFinite(value) && value >= 0)
@@ -68,7 +71,10 @@ export function redactBrowserSpans(spans: ExportSpans): ExportSpans {
       droppedAttributesCount: span.droppedAttributesCount,
       droppedEventsCount: span.droppedEventsCount,
       droppedLinksCount: span.droppedLinksCount,
-      name: agentEvent || signInFailure ? span.name : "browser.request",
+      name:
+        agentEvent || noticeSpan || signInFailure
+          ? span.name
+          : "browser.request",
       attributes,
       events: [],
       links: [],
