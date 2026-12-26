@@ -2,6 +2,7 @@ import { useParams, useSearchParams } from "next/navigation";
 import type { ReactNode } from "react";
 import { AppHeader } from "../../../../../../AppHeader/AppHeader";
 import { useRunReportQuery } from "../query/run-report-query";
+import { useRunArtifacts } from "../query/use-run-artifacts";
 import { FlowView } from "./FlowView";
 import { flowPageModel } from "./model/flow-page-model";
 import { useFlowPageText } from "./text/flow-page.translation";
@@ -25,6 +26,18 @@ export function FlowPage() {
   const search = useSearchParams()?.toString() ?? "";
   const reportQuery = useRunReportQuery(runId);
   const t = useFlowPageText();
+  const report = reportQuery.data;
+  const flow = report?.flows.find((candidate) => candidate.flow_id === flowId);
+  const artifacts = useRunArtifacts(
+    flow
+      ? [
+          runId,
+          ...(report?.runIds ?? []),
+          ...(report?.flows.map((candidate) => candidate.run_id) ?? []),
+        ]
+      : [],
+    flow && { flowId, runId: flow.run_id },
+  );
   if (reportQuery.isError)
     return (
       <FlowFrame>
@@ -54,6 +67,7 @@ export function FlowPage() {
       runId={runId}
       result={model.flow.verdict}
       model={model}
+      artifacts={artifacts}
       search={search}
     />
   );

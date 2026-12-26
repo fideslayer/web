@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { APP_PATHS } from "../../../../../../paths";
+import type { ArtifactRow } from "../../../../../../../components/RunArtifacts/artifact-rows";
 import { AppHeader } from "../../../../../../AppHeader/AppHeader";
 import type { FlowReport } from "../../../../../../../apiTypes";
 import { withSearch } from "./report-links";
@@ -26,6 +27,8 @@ export type FlowViewProps = {
   /** The verdict of the flow: failed (red) or passed (green). */
   result: FlowReport["verdict"];
   model: FlowPageModel;
+  /** Files and planned files of this flow. */
+  artifacts?: ArtifactRow[];
   /** Query string of the page (for example sha=...), kept on the report and flow links. */
   search: string;
 };
@@ -40,6 +43,7 @@ export function FlowView({
   runId,
   result,
   model,
+  artifacts,
   search,
 }: FlowViewProps) {
   const t = useFlowPageText();
@@ -105,6 +109,7 @@ export function FlowView({
           stepNumber={evidenceStepNumber}
           failed={failed}
           evidence={evidence}
+          artifacts={artifacts}
         />
       </div>
       <nav

@@ -1,12 +1,30 @@
+import {
+  isRegistryArtifact,
+  useArtifactSource,
+} from "../../../../../../../../artifact-access/artifact-access";
+import { ArtifactLink } from "../../../../../../../../components/ArtifactLink/ArtifactLink";
+import type { ArtifactRow } from "../../../../../../../../components/RunArtifacts/artifact-rows";
+import { RunArtifacts } from "../../../../../../../../components/RunArtifacts/RunArtifacts";
 import { useFlowPageText } from "../text/flow-page.translation";
 
-/** Evidence strings become links only for web URLs, so no javascript: link reaches the page. */
-function isWebUrl(value: string): boolean {
-  return /^https?:\/\//.test(value);
+/** Evidence strings become links only for web URLs and recorded artifacts, so no javascript: link reaches the page. */
+function isLink(value: string): boolean {
+  return /^https?:\/\//.test(value) || isRegistryArtifact(value);
 }
 
-function isImageUrl(value: string): boolean {
-  return isWebUrl(value) && /\.(png|jpe?g|gif|webp)(\?|#|$)/i.test(value);
+function isMedia(value: string): boolean {
+  return (
+    isLink(value) && /\.(png|jpe?g|gif|webp|webm|mp4)(\?|#|$)/i.test(value)
+  );
+}
+
+function Shot({ url, label }: { url: string; label: string }) {
+  const source = useArtifactSource(url) ?? undefined;
+  return /\.(webm|mp4)(\?|#|$)/i.test(url) ? (
+    <video aria-label={label} controls playsInline src={source} />
+  ) : (
+    <img alt={label} src={source} />
+  );
 }
 
 export type FlowEvidenceProps = {
@@ -14,6 +32,8 @@ export type FlowEvidenceProps = {
   stepNumber: number;
   failed: boolean;
   evidence: string[];
+  /** Files and planned files of the flow. */
+  artifacts?: ArtifactRow[];
 };
 
 /**
@@ -25,10 +45,13 @@ export function FlowEvidence({
   stepNumber,
   failed,
   evidence,
+  artifacts = [],
 }: FlowEvidenceProps) {
   const t = useFlowPageText();
   const step = String(stepNumber).padStart(2, "0");
-  const image = evidence.find(isImageUrl);
+  const media = evidence.find(isMedia);
+  // The list below already shows the files of the flow: do not show one twice.
+  const listed = artifacts.some((row) => row.artifact?.url === media);
   const label =
     stepNumber === 0
       ? t("ui.flowPage.evidenceLabel")
@@ -46,10 +69,13 @@ export function FlowEvidence({
       <h2 className="run-report-label" id="flow-page-evidence-title">
         {label}
       </h2>
-      {stepNumber > 0 ? (
+      {stepNumber > 0 && !(media && listed) ? (
         <div className="flow-page-shot">
-          {image ? (
-            <img src={image} alt={t("ui.flowPage.screenshotStep", { step })} />
+          {media ? (
+            <Shot
+              url={media}
+              label={t("ui.flowPage.screenshotStep", { step })}
+            />
           ) : (
             t("ui.flowPage.screenshotStep", { step })
           )}
@@ -59,22 +85,23 @@ export function FlowEvidence({
         <ul>
           {evidence.map((item) => (
             <li key={item}>
-              {isWebUrl(item) ? (
-                <a href={item} target="_blank" rel="noreferrer">
+              {isLink(item) ? (
+                <ArtifactLink url={item} target="_blank" rel="noreferrer">
                   {item}
                   <span className="run-report-sr-only">
                     {` (${t("ui.flowPage.opensNewTab")})`}
                   </span>
-                </a>
+                </ArtifactLink>
               ) : (
                 <span>{item}</span>
               )}
             </li>
           ))}
         </ul>
-      ) : (
+      ) : artifacts.length === 0 ? (
         <p className="run-report-muted">{t("ui.flowPage.noEvidence")}</p>
-      )}
+      ) : null}
+      <RunArtifacts rows={artifacts} />
     </section>
   );
 }

@@ -1,0 +1,49 @@
+/* Artifact list of a run report. Swiss: thin rules, one signal color for a missing file. */
+ul.run-artifacts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.run-artifacts li {
+  border-top: var(--fl-stroke-width-default) solid currentColor;
+  overflow-wrap: anywhere;
+  padding: var(--fl-layout-space-3) 0;
+}
+.run-artifacts li p {
+  border: 0;
+  margin: 0 0 var(--fl-layout-space-2);
+  padding: 0;
+}
+.run-artifacts small {
+  color: var(--fl-color-muted);
+  display: block;
+  font-size: 0.8125rem;
+}
+.run-artifacts img,
+.run-artifacts video {
+  display: block;
+  margin-bottom: var(--fl-layout-space-2);
+  max-width: 100%;
+}
+.run-artifacts a {
+  color: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.run-artifacts-missing {
+  color: var(--fl-color-nogo);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.run-artifacts-missing:dir(rtl) {
+  letter-spacing: 0;
+}
+.run-artifacts-sr-only {
+  clip: rect(0 0 0 0);
+  height: 0.0625rem;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 0.0625rem;
+}
