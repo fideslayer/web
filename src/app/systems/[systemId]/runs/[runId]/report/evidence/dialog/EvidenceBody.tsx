@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { APP_PATHS } from "../../../../../../../paths";
 import { useRunReportText } from "../../i18n/run-report.translation";
-import { useArtifactSource } from "../../../../../../../../artifact-access/artifact-access";
+import { ArtifactMedia } from "../../../../../../../../components/ArtifactMedia/ArtifactMedia";
 import { evidenceRows } from "../segments/evidence-rows";
 import type { EvidenceDialogProps } from "./EvidenceDialog";
 import "../../chrome/run-report-actions.css";
@@ -26,7 +26,6 @@ export function EvidenceBody(props: EvidenceDialogProps) {
       ? manifest.find((a) => a.url && a.content_type?.startsWith("video/"))
       : undefined);
   const isVideo = Boolean(shot?.content_type?.startsWith("video/"));
-  const shotSource = useArtifactSource(shot?.url ?? null);
   const rows = evidenceRows(
     evidence,
     isVideo ? undefined : shot?.artifact_id,
@@ -40,20 +39,12 @@ export function EvidenceBody(props: EvidenceDialogProps) {
     <div className="evidence-dialog">
       <p className="evidence-dialog-sentence">{span.text}</p>
       <div className="evidence-dialog-main">
-        {shot && isVideo ? (
-          <video
-            aria-label={shot.label}
+        {shot?.url ? (
+          <ArtifactMedia
             className="evidence-dialog-shot"
-            controls
-            playsInline
-            src={shotSource ?? undefined}
-          />
-        ) : null}
-        {shot && !isVideo ? (
-          <img
-            alt={shot.label}
-            className="evidence-dialog-shot"
-            src={shotSource ?? undefined}
+            url={shot.url}
+            video={isVideo}
+            label={shot.label}
           />
         ) : null}
         {rows.length > 0 ? (

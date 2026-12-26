@@ -85,3 +85,31 @@ test("shows images inline, plays video, links every file and marks a missing one
   await video.play();
   await expect.poll(() => video.currentTime).toBeGreaterThan(0.2);
 });
+
+test("says when a file or the list does not load", async () => {
+  container = document.createElement("div");
+  document.body.append(container);
+  root = createRoot(container);
+  root.render(
+    <I18nProvider initialLocale="en">
+      <RunArtifacts
+        rows={artifactRows([
+          {
+            runId: "r1",
+            manifest: [file("Broken", "image/png", "data:image/png,x")],
+          },
+        ])}
+        pending
+        failed
+      />
+    </I18nProvider>,
+  );
+
+  await expect
+    .element(page.getByText("Broken: This file did not load."))
+    .toBeVisible();
+  await expect.element(page.getByText("Loading evidence files…")).toBeVisible();
+  await expect
+    .element(page.getByText(/Some evidence files did not load/))
+    .toBeVisible();
+});

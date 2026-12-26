@@ -76,6 +76,13 @@ describe("artifactRows", () => {
     expect(artifactRows(sources, { complete: false })).toEqual([]);
   });
 
+  it("does not call a file of another Run's flow missing", () => {
+    const sources = [{ runId: "r1", manifest: [], plan: plan("a", summary) }];
+    const elsewhere = new Set(["a"]);
+
+    expect(artifactRows(sources, { elsewhere })).toEqual([]);
+  });
+
   it("keeps equal titles of two flows apart", () => {
     const sources = [
       { runId: "r1", manifest: [], plan: plan("a", summary) },

@@ -19,7 +19,7 @@ export function isRegistryArtifact(url: string): boolean {
 const INLINE_TYPES =
   /^(image\/(png|jpeg|gif|webp)|video\/(mp4|webm)|text\/plain|application\/json)$/;
 
-// A failed artifact load shows nothing in the UI, so the reason goes to the console. The message never holds the token.
+// The UI says only that a load failed, so the reason goes to the console. The message never holds the token.
 function logArtifactFailure(error: unknown): void {
   console.error(
     error instanceof Error ? error.message : "Artifact unavailable",
@@ -45,11 +45,14 @@ export async function fetchArtifactObjectUrl(url: string): Promise<string> {
   return URL.createObjectURL(typed);
 }
 
-// Blob URL for an inline artifact. Returns null while loading or on failure.
-export function useArtifactSource(url: string | null): string | null {
-  const [source, setSource] = useState<string | null>(null);
+// Blob URL for an inline artifact. `source` is null while loading and after a failure.
+export function useArtifactLoad(url: string | null) {
+  const [state, setState] = useState({
+    source: null as string | null,
+    failed: false,
+  });
   useEffect(() => {
-    setSource(null);
+    setState({ source: null, failed: false });
     if (!url) return;
     let cancelled = false;
     let objectUrl: string | null = null;
@@ -60,18 +63,22 @@ export function useArtifactSource(url: string | null): string | null {
           if (objectUrl) URL.revokeObjectURL(objectUrl);
           return;
         }
-        setSource(resolved);
+        setState({ source: resolved, failed: false });
       })
       .catch((error: unknown) => {
         logArtifactFailure(error);
-        if (!cancelled) setSource(null);
+        if (!cancelled) setState({ source: null, failed: true });
       });
     return () => {
       cancelled = true;
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
   }, [url]);
-  return source;
+  return state;
+}
+
+export function useArtifactSource(url: string | null): string | null {
+  return useArtifactLoad(url).source;
 }
 
 // Opens an artifact in a new tab. The tab opens inside the click, because browsers block a popup

@@ -17,6 +17,13 @@ export type ArtifactRow = {
   artifact: ArtifactReference | null;
 };
 
+/** The rows to show, and whether more are still loading or did not load. */
+export type ArtifactList = {
+  rows: readonly ArtifactRow[];
+  pending?: boolean;
+  failed?: boolean;
+};
+
 type Planned = PlannedArtifact & { flowId: string | null; runId: string };
 type File = { runId: string; artifact: ArtifactReference; stepKey?: string };
 
@@ -78,16 +85,18 @@ function matchFile(planned: Planned, free: Set<File>): File | undefined {
  * The rows of the artifact list: planned files first (missing ones included), then the other files.
  * @param sources the Runs of the report
  * @param options `flow` keeps the planned files of one flow and the other files of its Run;
- * `complete` is false while a Run is not loaded, so nothing is called missing
+ * `complete` is false while a Run is not loaded, so nothing is called missing;
+ * `elsewhere` holds the flows that other Runs report, so their files are not missing here
  */
 export function artifactRows(
   sources: readonly ArtifactSource[],
   options: {
     flow?: { flowId: string; runId: string };
     complete?: boolean;
+    elsewhere?: ReadonlySet<string>;
   } = {},
 ): ArtifactRow[] {
-  const { flow, complete = true } = options;
+  const { flow, complete = true, elsewhere } = options;
   const free = new Set(recordedFiles(sources));
   const rows: ArtifactRow[] = [];
   // Every planned file takes its match first, so a flow page never shows the file of another flow.
@@ -96,6 +105,7 @@ export function artifactRows(
     if (file) free.delete(file);
     if (flow && planned.flowId !== flow.flowId) continue;
     if (!file && !complete) continue;
+    if (!file && elsewhere?.has(planned.flowId ?? "")) continue;
     rows.push({
       key: plannedKey(planned),
       title: planned.title,
