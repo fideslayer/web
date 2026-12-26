@@ -30,7 +30,10 @@ async function sendWithRetryOn401(request: Request): Promise<Response> {
   // After a workspace switch the 401 belongs to the old registry: keep the new workspace's token and do not retry.
   if (activeRegistryWorkspaceId() !== workspaceUsed) return response;
   // A sign-out or a failed mint keeps the original 401 response: the caller's existing 401 handling applies.
-  const access = await remintRegistryAccess(response.status);
+  const access = await remintRegistryAccess(
+    response.status,
+    await response.clone().text(),
+  );
   if (!access) return response;
   const { baseUrl, token, workspaceId } = access;
   // After a sign-out there is no token: the original 401 stands. The URL already holds the registry path, so retry

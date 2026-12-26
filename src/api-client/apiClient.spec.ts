@@ -8,7 +8,6 @@ afterEach(() => {
   vi.resetModules();
   vi.unstubAllGlobals();
 });
-
 // Mints answer with a token of their workspace. Registry calls are answered by onCall, which may switch workspace first.
 function fakeAuthAndRegistry(
   onCall: (url: string, call: number) => Response | Promise<Response>,
@@ -56,7 +55,9 @@ describe("requestApi after a rejected token", () => {
   });
 
   it("does not retry a second 401", async () => {
-    const fake = fakeAuthAndRegistry(() => new Response(null, { status: 401 }));
+    const fake = fakeAuthAndRegistry((_url, call) =>
+      call <= 5 ? new Response(null, { status: 401 }) : Response.json([]),
+    );
     const { requestApi, setAccessTokenProvider } = await import("./apiClient");
     const { setActiveRegistryWorkspace } =
       await import("../registry/registry-access");

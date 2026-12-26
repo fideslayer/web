@@ -27,10 +27,14 @@ export function setAccessTokenProvider(provider: AccessTokenProvider | null) {
   setRegistryUserTokenProvider(provider);
 }
 
-export async function requestApi<T>(
+export function requestApi<T>(path: string, init?: RequestInit): Promise<T> {
+  return requestWithRetry<T>(path, init, true);
+}
+
+async function requestWithRetry<T>(
   path: string,
-  init?: RequestInit,
-  canRetry = true,
+  init: RequestInit | undefined,
+  canRetry: boolean,
 ): Promise<T> {
   const { baseUrl, token, workspaceId } = await getRegistryAccess();
   const response = await fetch(`${baseUrl}${apiPathPrefix}${path}`, {
@@ -53,11 +57,14 @@ export async function requestApi<T>(
     activeRegistryWorkspaceId() === workspaceId
   ) {
     // A sign-out or a failed mint keeps the original 401, reported below.
-    const reminted = await remintRegistryAccess(response.status);
+    const reminted = await remintRegistryAccess(
+      response.status,
+      await response.clone().text(),
+    );
     // The retry reads the active workspace with no await in between: it must still be the one whose token was sent.
     if (reminted && activeRegistryWorkspaceId() === workspaceId) {
       void response.body?.cancel();
-      return requestApi<T>(path, init, false);
+      return requestWithRetry<T>(path, init, false);
     }
   }
   if (!response.ok) {

@@ -3,6 +3,7 @@ import {
   currentRegistryAccess,
   getRegistryAccess,
   onRegistryAccessMinted,
+  RegistrySignedOutError,
   type RegistryAccess,
 } from "./registry-access";
 
@@ -72,26 +73,39 @@ async function post(
   }
 }
 
-// A 401 drops the scoped token and mints a new one. A failed mint logs one fixed line with the status only:
-// never the token, the user, the URL or the provider text. A sign-out (no token) is no failure and logs nothing.
+// A 401 drops the scoped token and mints a new one. A failed mint logs one fixed line with the status and the
+// trace code of the 401 answer, never the token or the provider text. A sign-out is no failure.
 export async function remintRegistryAccess(
   status: number,
+  unauthorizedBody: string,
 ): Promise<RegistryAccess | null> {
   clearRegistryAccess();
   try {
     const access = await getRegistryAccess();
     return access.token === null ? null : access;
   } catch (error) {
-    // A sign-out makes the mint throw this message (registry-access.ts, no user token): no failure, no log.
-    if (
-      error instanceof Error &&
-      error.message === "Sign in to use this workspace."
-    )
-      return null;
+    if (error instanceof RegistrySignedOutError) return null;
     console.error("Registry token mint after 401 failed", {
       failure: "mint",
       status,
+      traceId: traceCodeOf(unauthorizedBody),
     });
     return null;
   }
+}
+
+function traceCodeOf(body: string): string | null {
+  try {
+    const parsed: unknown = JSON.parse(body);
+    if (
+      parsed &&
+      typeof parsed === "object" &&
+      "trace_id" in parsed &&
+      typeof parsed.trace_id === "string"
+    )
+      return parsed.trace_id;
+  } catch {
+    // A 401 answer without JSON carries no trace code.
+  }
+  return null;
 }

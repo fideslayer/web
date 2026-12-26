@@ -1,6 +1,7 @@
 import { issueRegistryToken } from "../generated/auth-service-client";
 import { registryOriginFromAudience } from "../api-client/registry-origin";
 
+export class RegistrySignedOutError extends Error {}
 // Scoped registry access for the active workspace. The token audience is the registry URL to call,
 // so the web never stores a registry URL of its own (auth-service workspace record is the source).
 
@@ -122,7 +123,7 @@ export async function getRegistryAccess(): Promise<RegistryAccess> {
 async function mintRegistryToken(workspaceId: string): Promise<CachedAccess> {
   const startedAt = generation;
   const userToken = await userTokenProvider?.();
-  if (!userToken) throw new Error("Sign in to use this workspace.");
+  if (!userToken) throw new RegistrySignedOutError();
   const body = await issueRegistryToken(workspaceId, userToken);
   if (body.workspace_id !== workspaceId) {
     throw new Error("Registry access was issued for another workspace.");
