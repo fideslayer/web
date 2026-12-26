@@ -1,12 +1,19 @@
+import { isRegistryArtifact } from "../../../../../../../../artifact-access/artifact-access";
+import { ArtifactLink } from "../../../../../../../../components/ArtifactLink/ArtifactLink";
+import { ArtifactMedia } from "../../../../../../../../components/ArtifactMedia/ArtifactMedia";
+import type { ArtifactList } from "../../../../../../../../components/RunArtifacts/artifact-rows";
+import { RunArtifacts } from "../../../../../../../../components/RunArtifacts/RunArtifacts";
 import { useFlowPageText } from "../text/flow-page.translation";
 
-/** Evidence strings become links only for web URLs, so no javascript: link reaches the page. */
-function isWebUrl(value: string): boolean {
-  return /^https?:\/\//.test(value);
+/** Evidence strings become links only for web URLs and recorded artifacts, so no javascript: link reaches the page. */
+function isLink(value: string): boolean {
+  return /^https?:\/\//.test(value) || isRegistryArtifact(value);
 }
 
-function isImageUrl(value: string): boolean {
-  return isWebUrl(value) && /\.(png|jpe?g|gif|webp)(\?|#|$)/i.test(value);
+function isMedia(value: string): boolean {
+  return (
+    isLink(value) && /\.(png|jpe?g|gif|webp|webm|mp4)(\?|#|$)/i.test(value)
+  );
 }
 
 export type FlowEvidenceProps = {
@@ -14,6 +21,8 @@ export type FlowEvidenceProps = {
   stepNumber: number;
   failed: boolean;
   evidence: string[];
+  /** Files and planned files of the flow. */
+  artifacts?: ArtifactList;
 };
 
 /**
@@ -25,10 +34,15 @@ export function FlowEvidence({
   stepNumber,
   failed,
   evidence,
+  artifacts = { rows: [] },
 }: FlowEvidenceProps) {
   const t = useFlowPageText();
   const step = String(stepNumber).padStart(2, "0");
-  const image = evidence.find(isImageUrl);
+  const media = evidence.find(isMedia);
+  // The list below already shows the files of the flow: do not show one twice.
+  const files = new Set(artifacts.rows.map((row) => row.artifact?.url));
+  const listed = files.has(media);
+  const others = evidence.filter((item) => !files.has(item));
   const label =
     stepNumber === 0
       ? t("ui.flowPage.evidenceLabel")
@@ -46,35 +60,43 @@ export function FlowEvidence({
       <h2 className="run-report-label" id="flow-page-evidence-title">
         {label}
       </h2>
-      {stepNumber > 0 ? (
+      {stepNumber > 0 && !(media && listed) ? (
         <div className="flow-page-shot">
-          {image ? (
-            <img src={image} alt={t("ui.flowPage.screenshotStep", { step })} />
+          {media ? (
+            <ArtifactMedia
+              url={media}
+              video={/\.(webm|mp4)(\?|#|$)/i.test(media)}
+              label={t("ui.flowPage.screenshotStep", { step })}
+            />
           ) : (
             t("ui.flowPage.screenshotStep", { step })
           )}
         </div>
       ) : null}
-      {evidence.length > 0 ? (
+      {others.length > 0 ? (
         <ul>
-          {evidence.map((item) => (
+          {others.map((item) => (
             <li key={item}>
-              {isWebUrl(item) ? (
-                <a href={item} target="_blank" rel="noreferrer">
+              {isLink(item) ? (
+                <ArtifactLink url={item} target="_blank" rel="noreferrer">
                   {item}
                   <span className="run-report-sr-only">
                     {` (${t("ui.flowPage.opensNewTab")})`}
                   </span>
-                </a>
+                </ArtifactLink>
               ) : (
                 <span>{item}</span>
               )}
             </li>
           ))}
         </ul>
-      ) : (
+      ) : evidence.length === 0 &&
+        artifacts.rows.length === 0 &&
+        !artifacts.pending &&
+        !artifacts.failed ? (
         <p className="run-report-muted">{t("ui.flowPage.noEvidence")}</p>
-      )}
+      ) : null}
+      <RunArtifacts {...artifacts} />
     </section>
   );
 }
