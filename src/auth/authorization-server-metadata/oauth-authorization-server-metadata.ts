@@ -44,6 +44,7 @@ function buildAuth0Metadata(
   env: AuthorizationServerEnv,
 ): AuthorizationServerMetadata {
   const domain = env.MCP_AUTH0_DOMAIN ?? env.VITE_AUTH0_DOMAIN ?? "";
+  // Does not advertise the MCP approval page (#936): MCP clients use the gateway metadata.
   return {
     grant_types_supported: [],
     issuer,
