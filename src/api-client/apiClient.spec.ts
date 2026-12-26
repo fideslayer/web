@@ -55,6 +55,20 @@ describe("requestApi after a rejected token", () => {
     expect(fake.calls).toHaveLength(2);
   });
 
+  it("does not retry a second 401", async () => {
+    const fake = fakeAuthAndRegistry(() => new Response(null, { status: 401 }));
+    const { requestApi, setAccessTokenProvider } = await import("./apiClient");
+    const { setActiveRegistryWorkspace } =
+      await import("../registry/registry-access");
+
+    setAccessTokenProvider(async () => "user-token");
+    setActiveRegistryWorkspace("ws-a");
+    await expect(requestApi("/systems")).rejects.toHaveProperty("status", 401);
+
+    expect(fake.mints()).toBe(2);
+    expect(fake.calls).toHaveLength(2);
+  });
+
   it("reports the original 401 when a new token cannot be minted", async () => {
     const fake = fakeAuthAndRegistry(() => new Response(null, { status: 401 }));
     const { requestApi, setAccessTokenProvider, ApiError } =
