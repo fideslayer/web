@@ -5,6 +5,7 @@ import type {
 } from "../../coverage/coverage-types";
 import "./coverage-panel.css";
 import { useCoverageText, type CoverageTextKey } from "./coverage.translation";
+import { reviewerLine } from "./reviewer-line";
 
 const STRENGTH_KEY: Record<EvidenceStrength, CoverageTextKey> = {
   strong: "ui.coverage.strengthStrong",
@@ -30,19 +31,7 @@ export function CoveragePanel({
 }: CoveragePanelProps) {
   const t = useCoverageText();
   const startable = open.filter((item) => item.flow_id !== null).length;
-  const reviewerLine = !reviewer
-    ? t("ui.coverage.reviewerNone")
-    : reviewer.reviewer_kind === "human"
-      ? t("ui.coverage.reviewerHuman", {
-          name: reviewer.reviewed_display_name ?? "",
-        })
-      : reviewer.on_behalf_of_name
-        ? t("ui.coverage.reviewerAgent", { owner: reviewer.on_behalf_of_name })
-        : reviewer.owner_is_viewer
-          ? t("ui.coverage.reviewerAgentYou")
-          : reviewer.owner_known
-            ? t("ui.coverage.reviewerAgentOtherMember")
-            : t("ui.coverage.reviewerAgentUnknownOwner");
+  const reviewerText = reviewerLine(reviewer, t);
   return (
     // A div, not <aside>: the app shell styles every aside as a grid area.
     <div
@@ -53,7 +42,7 @@ export function CoveragePanel({
       <section className="vcov-box">
         <h2 className="vcov-kicker">{t("ui.coverage.whoSaidPass")}</h2>
         <p>
-          <b>{reviewerLine}</b>
+          <b>{reviewerText}</b>
         </p>
         {reviewer?.self_approved ? (
           <p>{t("ui.coverage.selfApproved")}</p>

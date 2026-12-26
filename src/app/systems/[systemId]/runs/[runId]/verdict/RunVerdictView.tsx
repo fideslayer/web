@@ -1,13 +1,13 @@
-import { useArtifactSource } from "../../../../../../artifact-access/artifact-access";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Evidence } from "../../../../../../apiTypes";
-import { ActorName } from "../../../../../../components/ActorName/ActorName";
 import { PhaseStrip } from "../../../../../../components/PhaseStrip/PhaseStrip";
 import { useTranslation } from "../../../../../../i18n";
 import type { EnforcementOffParams } from "../../../enforcement-off/enforcement-off-params";
 import { flowCounts, type VerdictCounts } from "./counts/verdict-counts";
 import { VerdictFigures } from "./counts/VerdictFigures";
+import { ApprovedByFigure } from "./ApprovedByFigure";
+import { BugVideo } from "./BugVideo";
 import {
   findBugVideoUrl,
   liveLogLines,
@@ -91,17 +91,7 @@ export function RunVerdictView({
       </h1>
       <p className="run-verdict-subtitle">{subtitle}</p>
       {counts || figuresPending ? <VerdictFigures counts={counts} /> : null}
-      {state === "go" && evidence?.reviewed_display_name ? (
-        <div className="run-verdict-figure">
-          <ActorName
-            name={evidence.reviewed_display_name}
-            via={evidence.reviewed_via}
-          />
-          <span className="run-verdict-muted">
-            {gateText("ui.enforcementOff.approvedBy")}
-          </span>
-        </div>
-      ) : null}
+      {state === "go" ? <ApprovedByFigure evidence={evidence} /> : null}
       {body ? <p className="run-verdict-body">{body}</p> : null}
       {run?.review_note && (state === "go" || state === "no-go") ? (
         <p className="run-verdict-body">{run.review_note}</p>
@@ -150,10 +140,4 @@ export function RunVerdictView({
       </div>
     </section>
   );
-}
-
-// Videos cannot send the scoped token, so the registry artifact loads as a blob.
-function BugVideo({ src }: { src: string }) {
-  const source = useArtifactSource(src);
-  return source ? <video controls preload="metadata" src={source} /> : null;
 }

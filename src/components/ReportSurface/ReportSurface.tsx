@@ -19,6 +19,7 @@ import {
 } from "./sections/ReportSections";
 import { ReportDetails } from "./details/ReportDetails";
 import { HelpLabel, HelpTooltip } from "../HelpTooltip/HelpTooltip";
+import { useApproverLine } from "../CoverageVerdict/use-approver-line";
 import "./report-result.css";
 
 interface ReportSurfaceProps {
@@ -47,6 +48,7 @@ export function ReportSurface({
   const { t } = useTranslation();
   const state = deriveReportResultState(evidence);
   const context = reportContext(flow, evidence.run);
+  const approver = useApproverLine(evidence);
   const readiness = deriveEvidenceReadiness(evidence);
   const guidance = deriveRetryGuidance(evidence);
   const timing = deriveRunTiming(evidence.run);
@@ -116,10 +118,7 @@ export function ReportSurface({
         note={note}
         reviewedAt={evidence.run.reviewed_at ? timing.reviewed : null}
         reviewNote={evidence.run.review_note}
-        reviewer={{
-          name: evidence.reviewed_display_name ?? null,
-          via: evidence.reviewed_via ?? null,
-        }}
+        reviewerLine={approver}
         setNote={setNote}
         onDecide={onDecide}
       />
