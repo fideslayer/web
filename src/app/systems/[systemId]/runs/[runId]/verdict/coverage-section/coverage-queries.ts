@@ -11,6 +11,7 @@ import type {
   CoverageItem,
   Reviewer,
 } from "../../../../../../../coverage/coverage-types";
+import { firstName } from "../../../../../../../coverage/first-name";
 
 /** The registry gate verdict for a commit, with the coverage list added by the trustworthy-verdict epic. */
 export type CoverageGate = {
@@ -82,7 +83,7 @@ export function readReviewer(
       >
     | null
     | undefined,
-  viewer?: { sub?: string; name?: string },
+  viewer?: { sub?: string; name?: string; given_name?: string },
 ): Reviewer | null {
   if (!evidence?.reviewed_by && !evidence?.reviewed_display_name) return null;
   const kind =
@@ -92,21 +93,24 @@ export function readReviewer(
   // shortcut: an agent review without on_behalf_of is taken as signed by its owner, upgrade: the registry always sends on_behalf_of.
   const ownerId =
     kind === "agent" ? (evidence.on_behalf_of ?? evidence.reviewed_by) : null;
-  const viewerName = ownerId && ownerId === viewer?.sub ? viewer?.name : null;
+  const isOwnerViewer = Boolean(ownerId) && ownerId === viewer?.sub;
+  // Clean the names first: an email in the registry or the session is not a name, so it counts as no name.
+  const ownerName = firstName(evidence.on_behalf_of_name);
+  const viewerName = isOwnerViewer
+    ? (firstName(viewer?.given_name) ?? firstName(viewer?.name))
+    : null;
   return {
     reviewer_kind: kind,
-    reviewed_display_name: evidence.reviewed_display_name ?? null,
-    on_behalf_of_name: evidence.on_behalf_of_name || viewerName || null,
+    reviewed_display_name: firstName(evidence.reviewed_display_name),
+    on_behalf_of_name: ownerName || viewerName || null,
     // Only an explicit on_behalf_of is an owner id; the owner viewing without a name is not another member.
     owner_is_viewer:
       kind === "agent" &&
       Boolean(evidence.on_behalf_of) &&
-      ownerId === viewer?.sub &&
-      !evidence.on_behalf_of_name,
+      isOwnerViewer &&
+      !ownerName,
     owner_known:
-      kind === "agent" &&
-      Boolean(evidence.on_behalf_of) &&
-      ownerId !== viewer?.sub,
+      kind === "agent" && Boolean(evidence.on_behalf_of) && !isOwnerViewer,
     self_approved: evidence.self_approved ?? false,
   };
 }

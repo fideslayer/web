@@ -22,7 +22,6 @@ const fullEvidence: MetadataEvidence = {
     { kind: "video", content_type: "video/webm" },
   ],
   started_display_name: "Ofek",
-  reviewed_display_name: "Reviewer",
 };
 
 // Day, month and time of day (with seconds); the zone depends on the machine.
@@ -32,7 +31,7 @@ const DATE_TIME: unknown = expect.stringMatching(
 
 describe("metadataColumns", () => {
   it("returns every row the API filled", () => {
-    const columns = metadataColumns(fullEvidence, "en");
+    const columns = metadataColumns(fullEvidence, "en", "Ofek's Agent");
     expect(columns.run).toEqual([
       { labelKey: "ui.runMetadata.row.runId", value: "run_1" },
       { labelKey: "ui.runMetadata.row.status", value: "done" },
@@ -55,7 +54,7 @@ describe("metadataColumns", () => {
       { labelKey: "ui.runMetadata.row.video", value: "1" },
       { labelKey: "ui.runMetadata.row.logLines", value: "2" },
       { labelKey: "ui.runMetadata.row.agentResult", value: "0.8" },
-      { labelKey: "ui.runMetadata.row.reviewedBy", value: "Reviewer" },
+      { labelKey: "ui.runMetadata.row.reviewedBy", value: "Ofek's Agent" },
       { labelKey: "ui.runMetadata.row.reviewDecision", value: "pass" },
       { labelKey: "ui.runMetadata.row.reviewedAt", value: DATE_TIME },
     ]);
@@ -82,6 +81,7 @@ describe("metadataColumns", () => {
         started_display_name: null,
       },
       "en",
+      null,
     );
     expect(columns.run.map((row) => row.labelKey)).toEqual([
       "ui.runMetadata.row.runId",
@@ -100,7 +100,7 @@ describe("metadataColumns", () => {
   });
 
   it("formats times for he, leaves unparseable times and skips a missing run time", () => {
-    const he = metadataColumns(fullEvidence, "he").timingAndCost;
+    const he = metadataColumns(fullEvidence, "he", null).timingAndCost;
     expect(he[0]?.value).not.toContain("Dec");
     const odd = metadataColumns(
       {
@@ -109,6 +109,7 @@ describe("metadataColumns", () => {
         artifact_manifest: [],
       },
       "en",
+      null,
     );
     expect(odd.timingAndCost).toEqual([
       { labelKey: "ui.runMetadata.row.created", value: "soon" },
@@ -116,7 +117,7 @@ describe("metadataColumns", () => {
   });
 
   it("returns empty columns when there is no evidence", () => {
-    expect(metadataColumns(undefined, "en")).toEqual({
+    expect(metadataColumns(undefined, "en", null)).toEqual({
       run: [],
       timingAndCost: [],
       evidenceAndReview: [],

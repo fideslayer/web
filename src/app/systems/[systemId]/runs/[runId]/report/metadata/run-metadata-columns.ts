@@ -56,7 +56,6 @@ export interface MetadataEvidence {
   logs: Evidence["logs"];
   artifact_manifest: Pick<ArtifactReference, "kind" | "content_type">[];
   started_display_name?: Evidence["started_display_name"];
-  reviewed_display_name?: Evidence["reviewed_display_name"];
 }
 
 type RawValue = string | number | null | undefined;
@@ -78,9 +77,11 @@ function formatTime(value: string | null | undefined, locale: Locale) {
   return `${date.toLocaleDateString(tag, day)} ${date.toLocaleTimeString(tag, { hour12: false })}`;
 }
 
+/** @param reviewedBy the approver line, already worded for the viewer; null when nobody reviewed */
 export function metadataColumns(
   evidence: MetadataEvidence | undefined,
   locale: Locale,
+  reviewedBy: string | null,
 ): RunMetadataColumns {
   const run = evidence?.run;
   const manifest = evidence?.artifact_manifest ?? [];
@@ -118,7 +119,7 @@ export function metadataColumns(
       ["ui.runMetadata.row.video", evidence ? videoCount : null],
       ["ui.runMetadata.row.logLines", evidence?.logs.length],
       ["ui.runMetadata.row.agentResult", run?.agent_result],
-      ["ui.runMetadata.row.reviewedBy", evidence?.reviewed_display_name],
+      ["ui.runMetadata.row.reviewedBy", reviewedBy],
       ["ui.runMetadata.row.reviewDecision", run?.review_decision],
       ["ui.runMetadata.row.reviewedAt", formatTime(run?.reviewed_at, locale)],
     ]),
