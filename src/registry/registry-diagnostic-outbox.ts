@@ -1,6 +1,11 @@
+import { SpanStatusCode, trace } from "@opentelemetry/api";
 import {
+  clearRegistryAccess,
   currentRegistryAccess,
+  getRegistryAccess,
   onRegistryAccessMinted,
+  RegistrySignedOutError,
+  type RegistryAccess,
 } from "./registry-access";
 
 // Diagnostics that fire before any registry token exists wait here. The next token mint sends them.
@@ -67,4 +72,53 @@ async function post(
     // Best effort: a failed report must never affect recovery or recursively report itself (status only, no error text).
     console.warn("Auth diagnostic not sent");
   }
+}
+
+// A 401 drops the scoped token and mints a new one. A failed mint logs one fixed line with the status and the
+// trace code of the 401 answer, never the token or the provider text. A sign-out is no failure.
+export async function remintRegistryAccess(
+  status: number,
+  unauthorizedBody: string,
+): Promise<RegistryAccess | null> {
+  clearRegistryAccess();
+  const span = trace
+    .getTracer("web-registry")
+    .startSpan("registry.token.remint");
+  try {
+    const access = await getRegistryAccess();
+    return access.token === null ? null : access;
+  } catch (error) {
+    if (error instanceof RegistrySignedOutError) return null;
+    span.setStatus({
+      code: SpanStatusCode.ERROR,
+      message: "registry token mint failed",
+    });
+    const { traceId, spanId } = span.spanContext();
+    console.error("Registry token mint after 401 failed", {
+      failure: "mint",
+      status,
+      traceId,
+      spanId,
+      serverTraceId: traceCodeOf(unauthorizedBody),
+    });
+    return null;
+  } finally {
+    span.end();
+  }
+}
+
+function traceCodeOf(body: string): string | null {
+  try {
+    const parsed: unknown = JSON.parse(body);
+    if (
+      parsed &&
+      typeof parsed === "object" &&
+      "trace_id" in parsed &&
+      typeof parsed.trace_id === "string"
+    )
+      return parsed.trace_id;
+  } catch {
+    // A 401 answer without JSON carries no trace code.
+  }
+  return null;
 }
