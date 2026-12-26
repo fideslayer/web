@@ -7,7 +7,7 @@ export default function runtimeConfig(
   response: NextApiResponse,
 ) {
   // AUTH_SERVICE_PUBLIC_ORIGIN wins over AUTH_SERVICE_ORIGIN. publicAuthServiceOrigin returns "" when
-  // the value is unset, unparsable or not https (plain http only for localhost outside production).
+  // the value is unset, unparsable or not https (plain http only for localhost or 127.0.0.1 outside production).
   const authServiceOrigin = publicAuthServiceOrigin(
     process.env.AUTH_SERVICE_PUBLIC_ORIGIN || process.env.AUTH_SERVICE_ORIGIN,
   );

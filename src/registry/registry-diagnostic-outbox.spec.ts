@@ -19,10 +19,7 @@ afterEach(() => {
 });
 
 it("holds a diagnostic without a token and sends it after the next mint", async () => {
-  const fetchMock = vi
-    .fn()
-    .mockResolvedValue(new Response(null, { status: 202 }));
-  vi.stubGlobal("fetch", fetchMock);
+  const fetchMock = stubFetch();
   const { sendRegistryDiagnostic } =
     await import("./registry-diagnostic-outbox");
 
@@ -44,10 +41,7 @@ it("holds a diagnostic without a token and sends it after the next mint", async 
 });
 
 it("sends no Authorization header on the credential-free path and warns with the status when rejected", async () => {
-  const fetchMock = vi
-    .fn<typeof fetch>()
-    .mockResolvedValue(new Response(null, { status: 400 }));
-  vi.stubGlobal("fetch", fetchMock);
+  const fetchMock = stubFetch(400);
   const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
   access = { baseUrl: "https://registry.test", token: "scoped" };
   const { sendRegistryDiagnostic } =
@@ -94,10 +88,8 @@ const scoped = (workspaceId: string) => ({
   workspaceId,
 });
 
-function stubFetch() {
-  const fetchMock = vi
-    .fn()
-    .mockResolvedValue(new Response(null, { status: 202 }));
+function stubFetch(status = 202) {
+  const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status }));
   vi.stubGlobal("fetch", fetchMock);
   return fetchMock;
 }
@@ -135,6 +127,12 @@ it("does not send an attributed event queued with no workspace selected", async 
 it("sends an attributed event once a token for its workspace is minted", async () => {
   const fetchMock = stubFetch();
   await queueThenMint("ws-a", scoped("ws-a"), true);
+  expect(fetchMock).toHaveBeenCalledOnce();
+});
+
+it("still sends an unauthenticated event queued in another workspace", async () => {
+  const fetchMock = stubFetch();
+  await queueThenMint("ws-a", scoped("ws-b"), false);
   expect(fetchMock).toHaveBeenCalledOnce();
 });
 
