@@ -56,12 +56,12 @@
   border: 0;
 }
 
-.flow-page-evidence > ul {
+.flow-page-evidence > ul:not(.run-artifacts) {
   margin: 0;
   list-style: none;
 }
 
-.flow-page-evidence > ul,
+.flow-page-evidence > ul:not(.run-artifacts),
 .flow-page-evidence > p {
   padding: var(--fl-layout-space-4);
   border: var(--fl-stroke-width-default) solid currentColor;
