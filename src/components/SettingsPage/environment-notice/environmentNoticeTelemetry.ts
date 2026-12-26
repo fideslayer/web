@@ -7,13 +7,16 @@ import { trace } from "@opentelemetry/api";
  */
 export function reportEnvironmentSaveNotices(noticeCount: number): void {
   if (noticeCount <= 0) return;
+  const count = Math.min(noticeCount, 100);
   try {
     trace
       .getTracer("fideslayer-settings")
       .startSpan("settings.environment_prompts.save_notice", {
-        attributes: { notice_count: Math.min(noticeCount, 100) },
+        attributes: { notice_count: count },
       })
       .end();
+    // One fixed line beside the span: a log signal with the count, never the notice text.
+    console.info("Save notice span recorded", { notice_count: count });
   } catch (error) {
     // A save never fails on telemetry; the failure is logged with its type only.
     console.warn(

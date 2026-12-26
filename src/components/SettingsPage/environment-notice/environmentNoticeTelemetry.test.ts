@@ -8,10 +8,12 @@ import {
 import { reportEnvironmentSaveNotices } from "./environmentNoticeTelemetry";
 
 const originalWarn = console.warn;
+const originalInfo = console.info;
 
 afterEach(() => {
   trace.disable();
   console.warn = originalWarn;
+  console.info = originalInfo;
 });
 
 describe("reportEnvironmentSaveNotices", () => {
@@ -30,6 +32,20 @@ describe("reportEnvironmentSaveNotices", () => {
       "settings.environment_prompts.save_notice",
     ]);
     expect(spans[0].attributes).toEqual({ notice_count: 2 });
+  });
+
+  it("logs one fixed line with the count beside the span", () => {
+    trace.setGlobalTracerProvider(new WebTracerProvider());
+    const logged: unknown[][] = [];
+    console.info = (...args: unknown[]) => {
+      logged.push(args);
+    };
+
+    reportEnvironmentSaveNotices(3);
+
+    expect(logged).toEqual([
+      ["Save notice span recorded", { notice_count: 3 }],
+    ]);
   });
 
   it("records nothing when a save returns no notices", () => {
