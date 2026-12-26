@@ -60,7 +60,10 @@ function flush(): void {
   for (const item of queued.splice(0)) {
     // An attributed event goes only with a token for the workspace it was raised in. Identity
     // changes clear the outbox (setDiagnosticIdentity), so the signed-in user cannot change here.
-    if (item.authenticated && item.workspaceId !== access.workspaceId) continue;
+    if (item.authenticated && item.workspaceId !== access.workspaceId) {
+      console.warn("Auth diagnostic dropped: queued for another workspace");
+      continue;
+    }
     void post(access, item.path, item.body, item.authenticated);
   }
 }
@@ -73,7 +76,10 @@ async function post(
 ): Promise<void> {
   // Diagnostics go only to the registry origin from the token audience. An empty base URL would
   // make a relative request to this web app, which no longer proxies /api.
-  if (!access.baseUrl) return;
+  if (!access.baseUrl) {
+    console.warn("Auth diagnostic not sent: no registry origin");
+    return;
+  }
   try {
     const response = await fetch(`${access.baseUrl}${path}`, {
       body,
