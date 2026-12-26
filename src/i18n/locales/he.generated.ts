@@ -331,7 +331,7 @@ export const TRANSLATIONS_HE = {
     "המתג חל על כל מאגר מקושר של ה-System הזה שאין לו הגדרה משלו. כשהאכיפה כבויה, FidesLayer מאשר כל בדיקת pull request בלי ריצה.",
   "ui.system.enforcementLabel": "אכוף בדיקות pull request",
   "ui.system.enforcementStateOn":
-    "מצב נוכחי: פעילה, למאגרים מקושרים בלי הגדרה משלהם.",
+    "מצב נוכחי: פעיל, למאגרים מקושרים בלי הגדרה משלהם.",
   "ui.system.enforcementStateOff":
     "מצב נוכחי: כבויה, למאגרים מקושרים בלי הגדרה משלהם.",
   "ui.system.enforcementSaved": "האכיפה נשמרה.",
