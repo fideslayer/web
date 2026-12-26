@@ -25,6 +25,17 @@ export function evidenceInterval(
 }
 
 /**
+ * The evidence request of one run, shared so every page reads the same cache entry.
+ * @param runId
+ */
+export function evidenceQuery(runId: string) {
+  return {
+    queryKey: queryKeys.evidence(runId),
+    queryFn: () => api.getEvidence(runId),
+  };
+}
+
+/**
  * @param runId
  * @param options `waiting` also re-reads a ready run, so the page sees it start
  */
@@ -33,8 +44,7 @@ export function useRunEvidenceQuery(
   options: { waiting?: boolean } = {},
 ) {
   return useQuery({
-    queryKey: queryKeys.evidence(runId),
-    queryFn: () => api.getEvidence(runId),
+    ...evidenceQuery(runId),
     enabled: Boolean(runId),
     refetchInterval: (query) =>
       evidenceInterval(query.state.data, options.waiting),

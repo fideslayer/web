@@ -84,7 +84,7 @@
   letter-spacing: 0;
 }
 
-.flow-page-shot img {
+.flow-page-shot :is(img, video) {
   display: block;
   max-width: 100%;
 }

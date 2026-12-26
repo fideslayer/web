@@ -1,0 +1,35 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { I18nProvider } from "../../i18n";
+import { demoRows, playClip } from "../../stories/run-artifacts/demoRows";
+import { RunArtifacts } from "./RunArtifacts";
+
+const meta = {
+  title: "Components/RunArtifacts",
+  component: RunArtifacts,
+  parameters: { colorScheme: "light" },
+  args: { rows: demoRows },
+} satisfies Meta<typeof RunArtifacts>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+// The clip plays, so the capture shows the player with a frame of a running video.
+export const AllKinds: Story = { play: playClip };
+
+export const Dark: Story = {
+  ...AllKinds,
+  parameters: { colorScheme: "dark" },
+};
+
+export const Hebrew: Story = {
+  ...AllKinds,
+  decorators: [
+    (Story) => (
+      <I18nProvider initialLocale="he">
+        <div dir="rtl">
+          <Story />
+        </div>
+      </I18nProvider>
+    ),
+  ],
+};
