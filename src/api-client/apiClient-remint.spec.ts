@@ -62,7 +62,9 @@ describe("requestApi when a retry cannot mint", () => {
     expect(error).toHaveBeenCalledWith("Registry token mint after 401 failed", {
       failure: "mint",
       status: 401,
-      traceId: null,
+      traceId: expect.any(String),
+      spanId: expect.any(String),
+      serverTraceId: null,
     });
     expect(JSON.stringify(error.mock.calls)).not.toContain(
       "provider secret text",

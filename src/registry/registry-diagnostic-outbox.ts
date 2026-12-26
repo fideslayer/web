@@ -1,3 +1,4 @@
+import { SpanStatusCode, trace } from "@opentelemetry/api";
 import {
   clearRegistryAccess,
   currentRegistryAccess,
@@ -80,17 +81,29 @@ export async function remintRegistryAccess(
   unauthorizedBody: string,
 ): Promise<RegistryAccess | null> {
   clearRegistryAccess();
+  const span = trace
+    .getTracer("web-registry")
+    .startSpan("registry.token.remint");
   try {
     const access = await getRegistryAccess();
     return access.token === null ? null : access;
   } catch (error) {
     if (error instanceof RegistrySignedOutError) return null;
+    span.setStatus({
+      code: SpanStatusCode.ERROR,
+      message: "registry token mint failed",
+    });
+    const { traceId, spanId } = span.spanContext();
     console.error("Registry token mint after 401 failed", {
       failure: "mint",
       status,
-      traceId: traceCodeOf(unauthorizedBody),
+      traceId,
+      spanId,
+      serverTraceId: traceCodeOf(unauthorizedBody),
     });
     return null;
+  } finally {
+    span.end();
   }
 }
 

@@ -262,7 +262,9 @@ describe("registry client after a rejected token", () => {
       {
         failure: "mint",
         status: 401,
-        traceId: null,
+        traceId: expect.any(String),
+        spanId: expect.any(String),
+        serverTraceId: null,
       },
     );
     expect(JSON.stringify(consoleError.mock.calls)).not.toContain(
