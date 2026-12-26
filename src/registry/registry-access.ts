@@ -119,11 +119,11 @@ export async function getRegistryAccess(): Promise<RegistryAccess> {
   pending = mint;
   return mint;
 }
-
 async function mintRegistryToken(workspaceId: string): Promise<CachedAccess> {
   const startedAt = generation;
   const userToken = await userTokenProvider?.();
-  if (!userToken) throw new RegistrySignedOutError();
+  if (!userToken)
+    throw new RegistrySignedOutError("Sign in to use this workspace.");
   const body = await issueRegistryToken(workspaceId, userToken);
   if (body.workspace_id !== workspaceId) {
     throw new Error("Registry access was issued for another workspace.");

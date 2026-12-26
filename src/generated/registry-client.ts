@@ -55,6 +55,10 @@ async function sendWithRetryOn401(request: Request): Promise<Response> {
       // A request without a body (DELETE, for example) is retried without one.
       body: retry.body === null ? undefined : await retry.text(),
       redirect: retry.redirect,
+      credentials: retry.credentials,
+      mode: retry.mode,
+      cache: retry.cache,
+      keepalive: retry.keepalive,
       signal: retry.signal,
     }),
   );
