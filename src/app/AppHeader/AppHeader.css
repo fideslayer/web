@@ -12,9 +12,6 @@
 .enforcement-off-icon-logo {
   --enforcement-off-icon: url("/enforcement-off/logo-mark-small.svg");
 }
-.enforcement-off-icon-arrow {
-  --enforcement-off-icon: url("/enforcement-off/icon-arrow-right.svg");
-}
 .enforcement-off-icon-copy {
   --enforcement-off-icon: url("/enforcement-off/icon-copy.svg");
 }
@@ -41,14 +38,6 @@
 .enforcement-off-label:dir(rtl) {
   letter-spacing: 0;
 }
-.enforcement-off-muted {
-  color: var(--enforcement-off-muted);
-}
-.enforcement-off-rule-heavy {
-  height: 0.25rem;
-  background: var(--enforcement-off-ink);
-}
-
 /* Figma Header Type=App: brand | workspace, then copy prompt, +, assistant, account. */
 .app-header {
   --app-header-hit-size: 1.5rem;
