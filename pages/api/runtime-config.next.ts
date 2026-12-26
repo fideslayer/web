@@ -6,6 +6,8 @@ export default function runtimeConfig(
   _: NextApiRequest,
   response: NextApiResponse,
 ) {
+  // AUTH_SERVICE_PUBLIC_ORIGIN wins over AUTH_SERVICE_ORIGIN. An unset, non-https or internal
+  // value gives "" from publicAuthServiceOrigin, so the client fails closed.
   const authServiceOrigin = publicAuthServiceOrigin(
     process.env.AUTH_SERVICE_PUBLIC_ORIGIN || process.env.AUTH_SERVICE_ORIGIN,
   );

@@ -64,15 +64,9 @@ auth-service origin, read from the container's runtime environment when the
 server handles the request. Unlike the Auth0 values above, this is not a build
 argument, so one image serves every environment.
 
-- Set `AUTH_SERVICE_PUBLIC_ORIGIN` to the public `https` origin of
-  auth-service, for example `https://auth.example.com`. If it is unset, the
-  server falls back to `AUTH_SERVICE_ORIGIN`.
-- Plain `http` is accepted only for `localhost` or `127.0.0.1` outside
-  production.
-- If the value is unset, empty, not `https`, or only an internal `http`
-  address, the origin is empty and the web client fails closed. It sends no
-  request and no bearer token, and throws a configuration error. Sign-in and
-  registry token minting then fail.
+- Set `AUTH_SERVICE_PUBLIC_ORIGIN` to the public origin of auth-service, for example
+  `https://auth.example.com`. The accepted values are defined next to the code that reads them,
+  in `pages/api/runtime-config.next.ts`.
 
 Rollout order: set `AUTH_SERVICE_PUBLIC_ORIGIN` on the web service before, or
 together with, the image that contains the direct browser calls, then restart
