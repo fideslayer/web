@@ -112,4 +112,24 @@ describe("artifact access", () => {
       access.fetchArtifactObjectUrl("/artifacts/missing.png"),
     ).rejects.toThrow("HTTP 404");
   });
+
+  it("gives the cause and the registry trace id of a refused artifact", async () => {
+    mockRegistry();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        async () => new Response('{"trace_id":"trace-1622"}', { status: 403 }),
+      ),
+    );
+    const access = await import("./artifact-access");
+
+    const error = await access
+      .fetchArtifactObjectUrl("/artifacts/secret.png")
+      .catch((caught: unknown) => caught);
+
+    expect(access.failureOf(error)).toEqual({
+      reason: "access",
+      traceCode: "trace-1622",
+    });
+  });
 });

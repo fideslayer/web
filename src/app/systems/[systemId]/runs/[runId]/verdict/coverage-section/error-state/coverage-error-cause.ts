@@ -1,24 +1,6 @@
 import { ApiError } from "../../../../../../../../api-client/apiClient";
 import type { CoverageTextKey } from "../../../../../../../../components/CoverageVerdict/coverage.translation";
 
-/** The trace id the registry puts in an error body, or null when the body has none. */
-export function registryTraceId(body: string): string | null {
-  try {
-    const parsed: unknown = JSON.parse(body);
-    if (
-      typeof parsed === "object" &&
-      parsed !== null &&
-      "trace_id" in parsed &&
-      typeof parsed.trace_id === "string"
-    ) {
-      return parsed.trace_id;
-    }
-  } catch {
-    // Not JSON: no registry trace id.
-  }
-  return null;
-}
-
 /** The title and text that name the cause of a failed read. */
 export function causeKeys(
   error: unknown,

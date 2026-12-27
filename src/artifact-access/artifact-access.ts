@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { getRegistryAccess } from "../registry/registry-access";
+import { newTraceCode, registryTraceId } from "../registry/trace-code";
 
 // Recorded artifacts live on the workspace registry at /artifacts/{path}. The route needs the scoped
 // token, and <img>, <video> and <a> cannot send headers. So artifacts load as blobs.
@@ -19,11 +20,36 @@ export function isRegistryArtifact(url: string): boolean {
 const INLINE_TYPES =
   /^(image\/(png|jpeg|gif|webp)|video\/(mp4|webm)|text\/plain|application\/json)$/;
 
-// The UI says only that a load failed, so the reason goes to the console. The message never holds the token.
-function logArtifactFailure(error: unknown): void {
-  console.error(
-    error instanceof Error ? error.message : "Artifact unavailable",
-  );
+export type ArtifactCause =
+  "access" | "notFound" | "network" | "server" | "broken";
+
+/** Why a file did not load, and the code that ties the screen to the log. */
+export type ArtifactFailure = { reason: ArtifactCause; traceCode: string };
+
+export class ArtifactError extends Error {
+  readonly failure: ArtifactFailure;
+  constructor(message: string, failure: ArtifactFailure) {
+    super(message);
+    this.failure = failure;
+  }
+}
+
+export function causeOfStatus(status: number): ArtifactCause {
+  if (status === 401 || status === 403) return "access";
+  if (status === 404) return "notFound";
+  return "server";
+}
+
+/** The failure of a failed load. Any error that is not an ArtifactError means the bytes never arrived. */
+export function failureOf(error: unknown): ArtifactFailure {
+  return error instanceof ArtifactError
+    ? error.failure
+    : { reason: "network", traceCode: newTraceCode() };
+}
+
+// The log holds the cause and the trace code only. Never the token, a header or the response body.
+export function logArtifactFailure(failure: ArtifactFailure): void {
+  console.error("Artifact unavailable", failure);
 }
 
 export async function fetchArtifactObjectUrl(url: string): Promise<string> {
@@ -34,7 +60,14 @@ export async function fetchArtifactObjectUrl(url: string): Promise<string> {
     headers: { Authorization: `Bearer ${token}` },
   });
   if (!response.ok) {
-    throw new Error(`Artifact unavailable: HTTP ${String(response.status)}`);
+    const body = await response.text().catch(() => "");
+    throw new ArtifactError(
+      `Artifact unavailable: HTTP ${String(response.status)}`,
+      {
+        reason: causeOfStatus(response.status),
+        traceCode: registryTraceId(body) ?? newTraceCode(),
+      },
+    );
   }
   const contentType =
     (response.headers.get("Content-Type") ?? "").split(";")[0] ?? "";
@@ -49,10 +82,10 @@ export async function fetchArtifactObjectUrl(url: string): Promise<string> {
 export function useArtifactLoad(url: string | null) {
   const [state, setState] = useState<{
     source: string | null;
-    failed: boolean;
-  }>({ source: null, failed: false });
+    failed: ArtifactFailure | null;
+  }>({ source: null, failed: null });
   useEffect(() => {
-    setState({ source: null, failed: false });
+    setState({ source: null, failed: null });
     if (!url) return;
     let cancelled = false;
     let objectUrl: string | null = null;
@@ -63,11 +96,12 @@ export function useArtifactLoad(url: string | null) {
           if (objectUrl) URL.revokeObjectURL(objectUrl);
           return;
         }
-        setState({ source: resolved, failed: false });
+        setState({ source: resolved, failed: null });
       })
       .catch((error: unknown) => {
-        logArtifactFailure(error);
-        if (!cancelled) setState({ source: null, failed: true });
+        const failure = failureOf(error);
+        logArtifactFailure(failure);
+        if (!cancelled) setState({ source: null, failed: failure });
       });
     return () => {
       cancelled = true;
@@ -95,7 +129,7 @@ export function openArtifact(url: string): void {
       }
     })
     .catch((error: unknown) => {
-      logArtifactFailure(error);
+      logArtifactFailure(failureOf(error));
       tab?.close();
     });
 }

@@ -1,5 +1,6 @@
 import { ArtifactLink } from "../ArtifactLink/ArtifactLink";
 import { ArtifactMedia } from "../ArtifactMedia/ArtifactMedia";
+import { ArtifactFailureNote } from "./ArtifactFailureNote";
 import type { ArtifactList } from "./artifact-rows";
 import { useRunArtifactsText } from "./run-artifacts.translation";
 import "./run-artifacts.css";
@@ -15,7 +16,12 @@ export function RunArtifacts({ rows, pending, failed }: ArtifactList) {
   return (
     <>
       {pending ? <p role="status">{t("ui.runArtifacts.listLoading")}</p> : null}
-      {failed ? <p role="alert">{t("ui.runArtifacts.listFailed")}</p> : null}
+      {failed ? (
+        <>
+          <p role="alert">{t("ui.runArtifacts.listFailed")}</p>
+          <ArtifactFailureNote failure={failed} />
+        </>
+      ) : null}
       {rows.length > 0 ? (
         <ul className="run-artifacts">
           {rows.map(({ key, title, stepKey, artifact }) => {

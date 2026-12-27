@@ -1,5 +1,6 @@
 import type { ArtifactReference, RunStepResult } from "../../apiTypes";
 import type { PlannedArtifact, RunPlan } from "../../coverage/plan-types";
+import type { ArtifactFailure } from "../../artifact-access/artifact-access";
 
 /** What one Run recorded and planned. */
 export type ArtifactSource = {
@@ -21,7 +22,7 @@ export type ArtifactRow = {
 export type ArtifactList = {
   rows: readonly ArtifactRow[];
   pending?: boolean;
-  failed?: boolean;
+  failed?: ArtifactFailure | null;
 };
 
 type Planned = PlannedArtifact & { flowId: string | null; runId: string };

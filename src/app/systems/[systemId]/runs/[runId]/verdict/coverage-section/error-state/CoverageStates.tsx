@@ -2,7 +2,11 @@ import { useEffect, useState } from "react";
 import { trace } from "@opentelemetry/api";
 import { AppHeader } from "../../../../../../../AppHeader/AppHeader";
 import { ApiError } from "../../../../../../../../api-client/apiClient";
-import { causeKeys, registryTraceId } from "./coverage-error-cause";
+import { causeKeys } from "./coverage-error-cause";
+import {
+  newTraceCode,
+  registryTraceId,
+} from "../../../../../../../../registry/trace-code";
 import { useCoverageText } from "../../../../../../../../components/CoverageVerdict/coverage.translation";
 
 /**
@@ -108,8 +112,4 @@ export function CoverageLoadingState() {
       </section>
     </>
   );
-}
-
-function newTraceCode() {
-  return Math.random().toString(36).slice(2, 10).toUpperCase();
 }
