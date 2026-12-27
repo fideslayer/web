@@ -53,7 +53,7 @@ const summary: PlannedArtifact = {
 };
 
 describe("artifactRows", () => {
-  it("labels a planned file with its step and marks an absent one as missing", () => {
+  it("labels a planned file with its step, marks an absent one as missing, and shows an unplanned one", () => {
     const rows = artifactRows([
       {
         runId: "r1",
@@ -64,10 +64,12 @@ describe("artifactRows", () => {
           summary,
         ),
       },
+      { runId: "r2", manifest: [file("Shot")], plan: null },
     ]);
-    expect(rows.map((r) => [r.title, r.stepKey, Boolean(r.artifact)])).toEqual([
-      ["Home", "open", true],
-      ["Test summary", "save", false],
+    expect(rows.map((r) => [r.title, r.stepKey, r.artifact?.url])).toEqual([
+      ["Home", "open", "/artifacts/Home.png"],
+      ["Test summary", "save", undefined],
+      ["Shot", null, "/artifacts/Shot.png"],
     ]);
   });
 
