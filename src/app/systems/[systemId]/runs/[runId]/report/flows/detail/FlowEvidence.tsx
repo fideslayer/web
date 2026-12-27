@@ -39,6 +39,7 @@ export function FlowEvidence({
   const t = useFlowPageText();
   const step = String(stepNumber).padStart(2, "0");
   const media = evidence.find(isMedia);
+  const video = media ? /\.(webm|mp4)(\?|#|$)/i.test(media) : false;
   // The list below already shows the files of the flow: do not show one twice.
   const files = new Set(artifacts.rows.map((row) => row.artifact?.url));
   const listed = files.has(media);
@@ -65,8 +66,11 @@ export function FlowEvidence({
           {media ? (
             <ArtifactMedia
               url={media}
-              video={/\.(webm|mp4)(\?|#|$)/i.test(media)}
-              label={t("ui.flowPage.screenshotStep", { step })}
+              video={video}
+              label={t(
+                video ? "ui.flowPage.videoStep" : "ui.flowPage.screenshotStep",
+                { step },
+              )}
             />
           ) : (
             t("ui.flowPage.screenshotStep", { step })

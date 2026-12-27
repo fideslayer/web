@@ -33,3 +33,15 @@ export const Hebrew: Story = {
     ),
   ],
 };
+
+// A phone-width column of 390px: the list must wrap without clipping.
+export const Phone: Story = {
+  ...AllKinds,
+  decorators: [
+    (Story) => (
+      <div style={{ width: 390 }}>
+        <Story />
+      </div>
+    ),
+  ],
+};

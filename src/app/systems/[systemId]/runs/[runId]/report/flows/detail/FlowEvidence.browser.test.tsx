@@ -57,3 +57,21 @@ test("lists a file once, by its title, and says that it loads", async () => {
   root.unmount();
   container.remove();
 });
+
+test("labels a video as a video, not as a screenshot", async () => {
+  const url = "/artifacts/r1/run.webm";
+  const container = document.createElement("div");
+  document.body.append(container);
+  const root = createRoot(container);
+  root.render(
+    <I18nProvider initialLocale="en">
+      <FlowEvidence stepNumber={2} failed={false} evidence={[url]} />
+    </I18nProvider>,
+  );
+
+  await expect
+    .element(page.getByText("Video · Step 02: Loading file…"))
+    .toBeVisible();
+  root.unmount();
+  container.remove();
+});
