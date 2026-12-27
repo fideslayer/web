@@ -63,15 +63,19 @@ export function reportRegistryAccessFailure(
   error: unknown,
   log = true,
 ): void {
+  // A cancelled call is not a failure of registry access.
+  if (error instanceof Error && error.name === "AbortError") return;
   const code = error instanceof RegistryAccessError ? error.code : "unexpected";
   span.setAttribute("registry.error_code", code);
   span.setStatus({ code: SpanStatusCode.ERROR });
   if (!log) return;
   // Network error text can hold URLs, so only the fixed message is logged.
+  const { traceId, spanId } = span.spanContext();
   console.error(
     error instanceof RegistryAccessError
       ? `Registry access failed: ${error.message}`
       : "Registry access failed: unexpected error",
+    { trace_id: traceId, span_id: spanId },
   );
 }
 

@@ -82,7 +82,7 @@ test("replacement receipts export only validated prior UUID and count metadata",
   ).toEqual({});
 });
 
-test("automatic spans keep the method, route template, registry host, and exception text", () => {
+test("automatic spans keep the method, route template, and registry host", () => {
   const result = spans("HTTP POST", {
     "http.request.method": "post",
     "url.full":

@@ -87,7 +87,10 @@ export function WorkspaceContextProvider({
   const workspaceListState: WorkspaceListState =
     workspacesQuery.error instanceof UnauthorizedWorkspaceRequestError
       ? "unauthorized"
-      : fallbackWorkspaces || workspacesQuery.isSuccess
+      : // A loaded list is ready only after its selection, so waiting calls never wake without a workspace.
+        fallbackWorkspaces ||
+          (workspacesQuery.isSuccess &&
+            (selectedWorkspaceId || workspaceIds.length === 0))
         ? "ready"
         : "loading";
   useLayoutEffect(() => {

@@ -16,8 +16,11 @@ and `threadId` and `previousThreadId`, finite nonnegative `duration_ms`, `conten
 `expected_count`, and `previous_count` are attributes. Identifiers are trace attributes, not metric
 labels. No message content, prompt, response, error message, tool name/arguments,
 token, account identifier, email, or URL is exported. The export boundary also
-removes automatic HTTP/document span URLs, arbitrary attributes, events, links,
-and status messages; those spans retain only a finite HTTP status and generic name.
+removes automatic HTTP/document span URLs, arbitrary attributes, links, and
+status messages. Those spans keep the HTTP method and status, a route template
+(identifiers become `:id`), the registry host (`server.address`), and fixed
+registry codes. Their only events are `registry.no_workspace` with its code and
+`exception` with its type; exception messages and stacks are never exported.
 
 `initialized` is the SDK's `onRunInitialized` callback, which also fires for
 connect/history requests. `submitted` additionally requires a preceding local

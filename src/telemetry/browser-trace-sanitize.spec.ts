@@ -7,7 +7,7 @@ import { redactBrowserSpans } from "./browser-trace-exporter";
 
 const secret = "secret-token alice@example.test private response";
 
-test("exception events keep a shortened text with URLs and bearer tokens removed", () => {
+test("exception events keep the type and drop the message and stack", () => {
   const provider = new WebTracerProvider({
     spanProcessors: [
       {
@@ -32,13 +32,8 @@ test("exception events keep a shortened text with URLs and bearer tokens removed
   expect(exported.events).toHaveLength(1);
   const attributes = exported.events[0].attributes ?? {};
   expect(attributes["exception.type"]).toBe("TypeError");
-  const message = String(attributes["exception.message"]);
-  expect(message.startsWith("Bearer [redacted] ")).toBe(true);
-  expect(message).toContain("[url]");
-  expect(message).not.toContain("https://");
-  expect(String(attributes["exception.message"]).length).toBeLessThanOrEqual(
-    200,
-  );
+  expect(attributes).toEqual({ "exception.type": "TypeError" });
+  expect(JSON.stringify(exported)).not.toContain("alice@example.test");
   expect(JSON.stringify(exported)).not.toContain("secret-token");
   expect(JSON.stringify(exported)).not.toContain("exception.stacktrace");
 });
