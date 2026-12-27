@@ -13,6 +13,10 @@ export const COVERAGE_STATE_EN = {
   "ui.coverage.errorForbiddenBody":
     "Ask the owner of this system for access, then try again.",
   "ui.coverage.errorServerTitle": "The registry could not answer",
+  "ui.coverage.gateForbiddenTitle": "This System cannot be opened",
+  "ui.coverage.gateForbiddenBody":
+    "It was removed, or your account cannot open it. Go to the home page to find your other Systems and runs.",
+  "ui.coverage.gateForbiddenAction": "Go to the home page",
   "ui.coverage.errorNetworkTitle": "We could not reach the registry",
   "ui.coverage.errorNetworkBody": "Check your connection, then try again.",
   "ui.coverage.startFailedTitle": "Starting the missing runs failed",
@@ -39,6 +43,10 @@ export const COVERAGE_STATE_LOCALES: Record<string, Record<string, string>> = {
     "ui.coverage.errorForbiddenBody":
       "Pide acceso al propietario de este sistema y vuelve a intentarlo.",
     "ui.coverage.errorServerTitle": "El registro no pudo responder",
+    "ui.coverage.gateForbiddenTitle": "Este sistema no se puede abrir",
+    "ui.coverage.gateForbiddenBody":
+      "Se eliminó, o tu cuenta no puede abrirlo. Ve a la página de inicio para encontrar tus otros sistemas y ejecuciones.",
+    "ui.coverage.gateForbiddenAction": "Ir a la página de inicio",
     "ui.coverage.errorNetworkTitle": "No pudimos conectar con el registro",
     "ui.coverage.errorNetworkBody": "Revisa tu conexión y vuelve a intentarlo.",
     "ui.coverage.startFailedTitle":
@@ -62,6 +70,10 @@ export const COVERAGE_STATE_LOCALES: Record<string, Record<string, string>> = {
     "ui.coverage.errorForbiddenTitle": "אין לך הרשאה לראות את פסק הדין הזה",
     "ui.coverage.errorForbiddenBody": "בקש גישה מבעל המערכת הזו, ואז נסה שוב.",
     "ui.coverage.errorServerTitle": "ה-registry לא הצליח לענות",
+    "ui.coverage.gateForbiddenTitle": "לא ניתן לפתוח את המערכת הזו",
+    "ui.coverage.gateForbiddenBody":
+      "היא הוסרה, או שהחשבון שלך לא יכול לפתוח אותה. עבור לדף הבית כדי למצוא את המערכות וההרצות האחרות שלך.",
+    "ui.coverage.gateForbiddenAction": "מעבר לדף הבית",
     "ui.coverage.errorNetworkTitle": "לא הצלחנו להתחבר ל-registry",
     "ui.coverage.errorNetworkBody": "בדוק את החיבור, ואז נסה שוב.",
     "ui.coverage.startFailedTitle": "הפעלת הריצות החסרות נכשלה",
@@ -85,6 +97,10 @@ export const COVERAGE_STATE_LOCALES: Record<string, Record<string, string>> = {
     "ui.coverage.errorForbiddenBody":
       "इस सिस्टम के मालिक से पहुँच माँगें, फिर फिर से कोशिश करें।",
     "ui.coverage.errorServerTitle": "registry जवाब नहीं दे सका",
+    "ui.coverage.gateForbiddenTitle": "इस सिस्टम को नहीं खोला जा सकता",
+    "ui.coverage.gateForbiddenBody":
+      "यह हटा दिया गया है, या आपका खाता इसे नहीं खोल सकता। अपने दूसरे सिस्टम और रन खोजने के लिए होम पेज पर जाएं।",
+    "ui.coverage.gateForbiddenAction": "होम पेज पर जाएं",
     "ui.coverage.errorNetworkTitle": "हम registry तक नहीं पहुँच सके",
     "ui.coverage.errorNetworkBody": "अपना कनेक्शन जाँचें, फिर फिर से कोशिश करें।",
     "ui.coverage.startFailedTitle": "गायब रन शुरू करना विफल रहा",

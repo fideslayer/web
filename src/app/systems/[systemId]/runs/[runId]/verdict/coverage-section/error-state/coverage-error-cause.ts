@@ -19,6 +19,11 @@ export function registryTraceId(body: string): string | null {
   return null;
 }
 
+/** True when the registry refuses the read with 403: the System was removed, or the account cannot open it. */
+export function isForbiddenGateError(error: unknown): boolean {
+  return error instanceof ApiError && error.status === 403;
+}
+
 /** The title and text that name the cause of a failed read. */
 export function causeKeys(
   error: unknown,

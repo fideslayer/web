@@ -4,6 +4,7 @@ import { AppHeader } from "../../../../../../../AppHeader/AppHeader";
 import { ApiError } from "../../../../../../../../api-client/apiClient";
 import { causeKeys, registryTraceId } from "./coverage-error-cause";
 import { useCoverageText } from "../../../../../../../../components/CoverageVerdict/coverage.translation";
+import { APP_PATHS } from "../../../../../../../paths";
 
 /**
  * Says the verdict could not be read. It names the cause, shows the trace code of the
@@ -89,6 +90,27 @@ export function CoverageErrorState({
       <AppHeader />
       <section className="vcov-verdict" role="alert">
         {body}
+      </section>
+    </>
+  );
+}
+
+/** The registry refused the read: no retry can help, so the page links home instead. */
+export function CoverageGateForbiddenState() {
+  const t = useCoverageText();
+  return (
+    <>
+      <AppHeader />
+      <section className="vcov-verdict" role="alert">
+        <div className="vcov-main">
+          <h1 className="vcov-word vcov-word-error">
+            {t("ui.coverage.gateForbiddenTitle")}
+          </h1>
+          <p className="vcov-reason">{t("ui.coverage.gateForbiddenBody")}</p>
+          <a className="vcov-button" href={APP_PATHS.home}>
+            {t("ui.coverage.gateForbiddenAction")}
+          </a>
+        </div>
       </section>
     </>
   );
