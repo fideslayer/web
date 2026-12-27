@@ -3,18 +3,17 @@ import {
   reportRegistryAccessFailure,
   unselectedWorkspaceError,
   type WorkspaceListState,
-} from "./registry-access-error";
+} from "./access-internals/registry-access-error";
 import {
   dropRegistryTokens,
   freshRegistryAccess,
   mintRegistryAccess,
-  type CachedAccess,
-} from "./registry-token-cache";
+} from "./access-internals/registry-token-cache";
 import {
   clearWorkspaceWait,
   waitWhile,
   workspaceWaitExpired,
-} from "./workspace-wait";
+} from "./access-internals/workspace-wait";
 
 // Scoped registry access for the active workspace. The token audience is the registry URL to call,
 // so the web never stores a registry URL of its own (auth-service workspace record is the source).
@@ -22,12 +21,21 @@ import {
 export {
   currentRegistryAccess,
   onRegistryAccessMinted,
-} from "./registry-token-cache";
+} from "./access-internals/registry-token-cache";
 type UserTokenProvider = () => Promise<string | null>;
-export type RegistryAccess = { baseUrl: string; token: string | null };
+// workspaceId is the workspace whose token is returned: a retry must not cross to another workspace.
+export type RegistryAccess = {
+  baseUrl: string;
+  token: string | null;
+  workspaceId: string | null;
+};
 export type { WorkspaceListState };
 
-export type RegistryAccessOptions = { signal?: AbortSignal };
+// callerReports: the caller logs a failure itself, so it is marked on the span but not logged twice.
+export type RegistryAccessOptions = {
+  signal?: AbortSignal;
+  callerReports?: boolean;
+};
 
 const tracer = trace.getTracer("fideslayer-registry");
 
@@ -35,11 +43,16 @@ let userTokenProvider: UserTokenProvider | null = null;
 let activeWorkspaceId: string | null = null;
 let workspaceListState: WorkspaceListState = "loading";
 
+// Drops the cached token, so the next call mints one. The registry calls this after a 401 before a retry.
+export function clearRegistryAccess(): void {
+  dropRegistryTokens();
+}
+
 export function setRegistryUserTokenProvider(
   provider: UserTokenProvider | null,
 ): void {
   userTokenProvider = provider;
-  dropRegistryTokens();
+  clearRegistryAccess();
   clearWorkspaceWait();
 }
 
@@ -51,7 +64,7 @@ export function activeRegistryWorkspaceId(): string | null {
 export function setActiveRegistryWorkspace(workspaceId: string | null): void {
   if (workspaceId === activeWorkspaceId) return;
   activeWorkspaceId = workspaceId;
-  dropRegistryTokens();
+  clearRegistryAccess();
   clearWorkspaceWait();
 }
 
@@ -63,7 +76,11 @@ export function setRegistryWorkspaceListState(state: WorkspaceListState): void {
 }
 
 // Without a user token provider (development auth bypass) the same-origin registry proxy is used, unauthenticated.
-const SAME_ORIGIN_ACCESS: RegistryAccess = { baseUrl: "", token: null };
+const SAME_ORIGIN_ACCESS: RegistryAccess = {
+  baseUrl: "",
+  token: null,
+  workspaceId: null,
+};
 
 // Waits while the list is loading, for this provider, and until the shared deadline passes.
 function awaitWorkspace(
@@ -109,7 +126,7 @@ export async function getRegistryAccess(
     span.setAttribute("registry.token_cache", "miss");
     return await mintRegistryAccess(workspaceId, provider);
   } catch (error) {
-    reportRegistryAccessFailure(span, error);
+    reportRegistryAccessFailure(span, error, !options.callerReports);
     throw error;
   } finally {
     span.end();

@@ -7,6 +7,7 @@ import {
   isDefaultAuth0Domain,
 } from "../config/authConfig";
 import { captureSignInEvent } from "../sign-in-state/sign-in-events";
+import { reportSignInFailure } from "../diagnostics/auth0-token-diagnostics";
 
 type LoginWithRedirect = (options?: RedirectLoginOptions) => Promise<void>;
 
@@ -51,7 +52,8 @@ export function useSendEmailCode({
       const { sendEmailCode } = await import("../email-code");
       await sendEmailCode(address);
       onCodeSent(address);
-    } catch {
+    } catch (error) {
+      void reportSignInFailure(error);
       setCodeError(codeErrorText);
     } finally {
       setCodeBusy(false);

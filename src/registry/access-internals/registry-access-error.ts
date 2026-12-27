@@ -58,14 +58,26 @@ export function unselectedWorkspaceError(
 }
 
 /** Marks the call span as failed, and logs the fixed message or the word "unexpected", never the raw error text. */
-export function reportRegistryAccessFailure(span: Span, error: unknown): void {
+export function reportRegistryAccessFailure(
+  span: Span,
+  error: unknown,
+  log = true,
+): void {
   const code = error instanceof RegistryAccessError ? error.code : "unexpected";
   span.setAttribute("registry.error_code", code);
   span.setStatus({ code: SpanStatusCode.ERROR });
+  if (!log) return;
   // Network error text can hold URLs, so only the fixed message is logged.
   console.error(
     error instanceof RegistryAccessError
       ? `Registry access failed: ${error.message}`
       : "Registry access failed: unexpected error",
+  );
+}
+
+/** A sign-out is expected, not a failure of registry access. */
+export function isSignedOut(error: unknown): boolean {
+  return (
+    error instanceof RegistryAccessError && error.code === "sign-in-required"
   );
 }

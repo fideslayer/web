@@ -1,4 +1,5 @@
-import { issueRegistryToken } from "../generated/auth-service-client";
+import { issueRegistryToken } from "../../generated/auth-service-client";
+import { registryOriginFromAudience } from "../../api-client/registry-origin";
 import { RegistryAccessError } from "./registry-access-error";
 
 type IssuedRegistryToken = Awaited<ReturnType<typeof issueRegistryToken>>;
@@ -26,7 +27,12 @@ function parseRegistryToken(
   if (body.workspace_id !== workspaceId) {
     throw new RegistryAccessError("token-workspace-mismatch");
   }
-  const baseUrl = registryOriginFromAudience(body.audience);
+  let baseUrl: string;
+  try {
+    baseUrl = registryOriginFromAudience(body.audience);
+  } catch {
+    throw new RegistryAccessError("registry-url-invalid");
+  }
   if (!Number.isFinite(body.expires_in) || body.expires_in <= 0) {
     throw new RegistryAccessError("token-lifetime-invalid");
   }
@@ -38,20 +44,6 @@ function parseRegistryToken(
       Math.min(REFRESH_MARGIN_MS, body.expires_in * 500),
     token: body.access_token,
   };
-}
-
-// The audience becomes the registry origin that receives the token, so it must be an absolute http(s) URL.
-function registryOriginFromAudience(audience: string): string {
-  let url: URL;
-  try {
-    url = new URL(audience);
-  } catch {
-    throw new RegistryAccessError("registry-url-invalid");
-  }
-  if (url.protocol !== "https:" && url.protocol !== "http:") {
-    throw new RegistryAccessError("registry-url-invalid");
-  }
-  return url.href.replace(/\/+$/, "");
 }
 
 /**

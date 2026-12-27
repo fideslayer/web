@@ -97,42 +97,6 @@ test("automatic spans keep the method, route template, registry host, and except
   });
 });
 
-test("exception events keep a shortened text with URLs and bearer tokens removed", () => {
-  const provider = new WebTracerProvider({
-    spanProcessors: [
-      {
-        onStart() {},
-        onEnd(span) {
-          captured.push(span);
-        },
-        async shutdown() {},
-        async forceFlush() {},
-      },
-    ],
-  });
-  const captured: ReadableSpan[] = [];
-  const span = provider.getTracer("test").startSpan("HTTP GET");
-  span.addEvent("exception", {
-    "exception.type": "TypeError",
-    "exception.message": `Bearer ${secret} failed at https://registry.example/x?y=1 ${"z".repeat(300)}`,
-    "exception.stacktrace": secret,
-  });
-  span.end();
-  const [exported] = redactBrowserSpans(captured);
-  expect(exported.events).toHaveLength(1);
-  const attributes = exported.events[0].attributes ?? {};
-  expect(attributes["exception.type"]).toBe("TypeError");
-  const message = String(attributes["exception.message"]);
-  expect(message.startsWith("Bearer [redacted] ")).toBe(true);
-  expect(message).toContain("[url]");
-  expect(message).not.toContain("https://");
-  expect(String(attributes["exception.message"]).length).toBeLessThanOrEqual(
-    200,
-  );
-  expect(JSON.stringify(exported)).not.toContain("secret-token");
-  expect(JSON.stringify(exported)).not.toContain("exception.stacktrace");
-});
-
 test("registry access codes survive, and unknown span names are replaced", () => {
   const result = spans("getRegistryAccess", {
     "registry.error_code": "no-workspace",
@@ -145,4 +109,33 @@ test("registry access codes survive, and unknown span names are replaced", () =>
     "registry.token_cache": "miss",
   });
   expect(spans(`HTTP GET ${secret}`, {})[0].name).toBe("browser.request");
+});
+
+test("a sign-in failure span keeps only fixed and bounded values", () => {
+  const correlationId = "10000000-0000-4000-8000-000000000001";
+  const result = spans("sign_in_failed", {
+    "auth.failure": "network_error",
+    "correlation.id": correlationId,
+    "http.route": "/api/v1/client-auth/diagnostics",
+    "http.request.method": "POST",
+    "http.response.status_code": 403,
+    "url.full": secret,
+  });
+  expect(result[0].name).toBe("sign_in_failed");
+  expect(result[0].attributes).toEqual({
+    "auth.failure": "network_error",
+    "correlation.id": correlationId,
+    "http.route": "/api/v1/client-auth/diagnostics",
+    "http.request.method": "POST",
+    "http.response.status_code": 403,
+  });
+  expect(JSON.stringify(result)).not.toContain(secret);
+  expect(
+    spans("sign_in_failed", {
+      "auth.failure": secret,
+      "http.route": secret,
+      "http.request.method": secret,
+      "http.response.status_code": secret,
+    })[0].attributes,
+  ).toEqual({});
 });

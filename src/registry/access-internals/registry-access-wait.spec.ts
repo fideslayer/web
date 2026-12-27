@@ -21,7 +21,7 @@ function tokenResponse(workspaceId: string, audience: string) {
 describe("registry access waits", () => {
   it("shares one wait deadline between waiting calls", async () => {
     vi.useFakeTimers();
-    const access = await import("./registry-access");
+    const access = await import("../registry-access");
     access.setRegistryUserTokenProvider(async () => "user-token");
 
     const calls = [1, 2, 3].map(() =>
@@ -35,7 +35,7 @@ describe("registry access waits", () => {
 
   it("fails at once when the list loaded without a selected workspace", async () => {
     vi.useFakeTimers();
-    const access = await import("./registry-access");
+    const access = await import("../registry-access");
     access.setRegistryUserTokenProvider(async () => "user-token");
 
     const waiting = expect(access.getRegistryAccess()).rejects.toMatchObject({
@@ -51,7 +51,7 @@ describe("registry access waits", () => {
 
   it("fails at once with the sign-in code when the list is unauthorized", async () => {
     vi.useFakeTimers();
-    const access = await import("./registry-access");
+    const access = await import("../registry-access");
     access.setRegistryUserTokenProvider(async () => "user-token");
     access.setRegistryWorkspaceListState("unauthorized");
 
@@ -67,7 +67,7 @@ describe("registry access waits", () => {
       "fetch",
       vi.fn(async () => tokenResponse("ws-a", "https://a.registry.example")),
     );
-    const access = await import("./registry-access");
+    const access = await import("../registry-access");
     access.setRegistryUserTokenProvider(async () => "user-token");
     const stalled = expect(access.getRegistryAccess()).rejects.toMatchObject({
       code: "workspace-wait-timeout",
@@ -87,7 +87,7 @@ describe("registry access waits", () => {
       "fetch",
       vi.fn(async () => tokenResponse("ws-a", "https://a.registry.example")),
     );
-    const access = await import("./registry-access");
+    const access = await import("../registry-access");
     access.setRegistryUserTokenProvider(async () => "user-one");
     const stalled = expect(access.getRegistryAccess()).rejects.toThrow();
     await vi.advanceTimersByTimeAsync(10_000);
@@ -103,20 +103,20 @@ describe("registry access waits", () => {
     vi.useFakeTimers();
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
-    const access = await import("./registry-access");
+    const access = await import("../registry-access");
     access.setRegistryUserTokenProvider(async () => "user-token");
 
     const waiting = access.getRegistryAccess();
     access.setRegistryUserTokenProvider(null);
 
-    expect(await waiting).toEqual({ baseUrl: "", token: null });
+    expect(await waiting).toMatchObject({ baseUrl: "", token: null });
     expect(vi.getTimerCount()).toBe(0);
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it("stops waiting for a cancelled call and holds no timer for it", async () => {
     vi.useFakeTimers();
-    const access = await import("./registry-access");
+    const access = await import("../registry-access");
     access.setRegistryUserTokenProvider(async () => "user-token");
     const controller = new AbortController();
 
