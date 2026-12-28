@@ -1,7 +1,7 @@
 import { issueRegistryToken } from "../generated/auth-service-client";
+import * as errors from "./registry-errors";
 import { registryOriginFromAudience } from "../api-client/registry-origin";
-
-export class RegistrySignedOutError extends Error {}
+export { RegistrySignedOutError } from "./registry-errors";
 // Scoped registry access for the active workspace. The token audience is the registry URL to call,
 // so the web never stores a registry URL of its own (auth-service workspace record is the source).
 
@@ -105,7 +105,7 @@ export async function getRegistryAccess(): Promise<RegistryAccess> {
   }
   const workspaceId = activeWorkspaceId;
   if (!workspaceId)
-    throw new Error("Select a workspace before using its registry.");
+    throw new errors.NoWorkspaceError("Select a workspace first.");
   if (cached?.workspaceId === workspaceId && cached.expiresAtMs > Date.now()) {
     return cached;
   }
@@ -123,14 +123,14 @@ async function mintRegistryToken(workspaceId: string): Promise<CachedAccess> {
   const startedAt = generation;
   const userToken = await userTokenProvider?.();
   if (!userToken)
-    throw new RegistrySignedOutError("Sign in to use this workspace.");
+    throw new errors.RegistrySignedOutError("Sign in to use this workspace.");
   const body = await issueRegistryToken(workspaceId, userToken);
   if (body.workspace_id !== workspaceId) {
-    throw new Error("Registry access was issued for another workspace.");
+    throw new errors.RegistryAccessError("Access is for another workspace.");
   }
   const baseUrl = registryOriginFromAudience(body.audience);
   if (!Number.isFinite(body.expires_in) || body.expires_in <= 0) {
-    throw new Error("Registry access was issued with an invalid lifetime.");
+    throw new errors.RegistryAccessError("Access has an invalid lifetime.");
   }
   const access: CachedAccess = {
     baseUrl,
