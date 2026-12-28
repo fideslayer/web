@@ -1,8 +1,11 @@
 import { useEffect, useState } from "react";
 import { trace } from "@opentelemetry/api";
 import { AppHeader } from "../../../../../../../AppHeader/AppHeader";
-import { ApiError } from "../../../../../../../../api-client/apiClient";
-import { causeKeys, registryTraceId } from "./coverage-error-cause";
+import {
+  causeKeys,
+  verdictErrorLogFields,
+  verdictTraceCode,
+} from "./coverage-error-cause";
 import { useCoverageText } from "../../../../../../../../components/CoverageVerdict/coverage.translation";
 import { APP_PATHS } from "../../../../../../../paths";
 
@@ -30,33 +33,11 @@ export function CoverageErrorState({
   inline?: boolean;
 }) {
   const t = useCoverageText();
-  const status = error instanceof ApiError ? error.status : null;
-  const registryTrace =
-    error instanceof ApiError ? registryTraceId(error.body) : null;
-  // One code per mounted error, so the message and the log line match.
-  const [localCode] = useState(newTraceCode);
-  const traceCode = registryTrace ?? localCode;
-  const span = trace.getActiveSpan()?.spanContext();
+  const traceCode = useVerdictErrorLog(operation, error);
   const keys = causeKeys(error, unknownStatus);
   if (operation === "start missing runs") {
     keys.title = "ui.coverage.startFailedTitle";
   }
-  useEffect(() => {
-    console.error("[coverage] verdict not shown", {
-      traceCode,
-      trace_id: registryTrace ?? span?.traceId ?? null,
-      span_id: span?.spanId ?? null,
-      operation,
-      status,
-    });
-  }, [
-    traceCode,
-    registryTrace,
-    span?.traceId,
-    span?.spanId,
-    operation,
-    status,
-  ]);
   const body = (
     <div className={inline ? "vcov-main vcov-inline-error" : "vcov-main"}>
       {inline ? (
@@ -96,17 +77,21 @@ export function CoverageErrorState({
 }
 
 /** The registry refused the read: no retry can help, so the page links home instead. */
-export function CoverageGateForbiddenState() {
+export function CoverageGateForbiddenState({ error }: { error: unknown }) {
   const t = useCoverageText();
+  const traceCode = useVerdictErrorLog("gate read", error);
+  const keys = causeKeys(error, false, true);
   return (
     <>
       <AppHeader />
       <section className="vcov-verdict" role="alert">
         <div className="vcov-main">
-          <h1 className="vcov-word vcov-word-error">
-            {t("ui.coverage.gateForbiddenTitle")}
-          </h1>
-          <p className="vcov-reason">{t("ui.coverage.gateForbiddenBody")}</p>
+          <h1 className="vcov-word vcov-word-error">{t(keys.title)}</h1>
+          <p className="vcov-reason">{t(keys.body)}</p>
+          <p className="vcov-reason">{t("ui.coverage.gateForbiddenCheer")}</p>
+          <p className="vcov-kicker">
+            {t("ui.coverage.traceCode", { code: traceCode })}
+          </p>
           <a className="vcov-button" href={APP_PATHS.home}>
             {t("ui.coverage.gateForbiddenAction")}
           </a>
@@ -114,6 +99,24 @@ export function CoverageGateForbiddenState() {
       </section>
     </>
   );
+}
+
+/** Logs a failed read once per error and returns the trace code the page shows. */
+function useVerdictErrorLog(operation: string, error: unknown): string {
+  // One code per mounted error, so the message and the log line match.
+  const [localCode] = useState(newTraceCode);
+  useEffect(() => {
+    console.error(
+      "[coverage] verdict not shown",
+      verdictErrorLogFields(
+        operation,
+        error,
+        localCode,
+        trace.getActiveSpan()?.spanContext(),
+      ),
+    );
+  }, [operation, error, localCode]);
+  return verdictTraceCode(error, localCode);
 }
 
 export function CoverageLoadingState() {

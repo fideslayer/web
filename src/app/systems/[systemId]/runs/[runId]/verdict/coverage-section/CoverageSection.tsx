@@ -57,7 +57,7 @@ export function CoverageSection() {
   const retryGate = () => void gate.refetch();
   // A 403 on a removed System: a retry cannot help, so the page says so and links home.
   if (gate.isError && isForbiddenGateError(gate.error)) {
-    return <CoverageGateForbiddenState />;
+    return <CoverageGateForbiddenState error={gate.error} />;
   }
   // A 404 no_run means the registry has no Run for this commit: the older page handles it.
   if (gate.isError && !isNoRunError(gate.error)) {
