@@ -15,7 +15,7 @@ application Vite configuration have been removed. Existing page components in
 `src/app` remain shared implementation modules, not a second routing system.
 Component tests and Storybook still use isolated MemoryRouter/Next API adapters
 in `src/legacy`; migrating those harnesses is a separate incremental step.
-The non-routing `src/app/system-route-match.ts` helper also still uses React
+The non-routing `src/app/system-routing/system-route-match.ts` helper also still uses React
 Router's `matchPath`; it does not create a router or register application routes.
 Vite remains a test/Storybook build dependency, not an application server.
 
