@@ -42,6 +42,19 @@ describe("CoveragePanel self-approved line names the owner", () => {
     );
   });
 
+  it.each([
+    ["en", "Your Agent reviewed its own run."],
+    ["es", "Tu agente revisó su propio run."],
+    ["he", "הסוכן שלך סקר את הריצה של עצמו."],
+    ["hi", "आपके एजेंट ने अपने ही रन की समीक्षा की।"],
+  ] as const)(
+    "%s says Your Agent when the viewer owns it",
+    (locale, sentence) => {
+      const reviewer = { ...selfApprovedAgent(null), owner_is_viewer: true };
+      expect(renderSelfApproved(locale, reviewer)).toContain(sentence);
+    },
+  );
+
   it("falls back to the generic sentence when no owner name is sent", () => {
     expect(renderSelfApproved("en", selfApprovedAgent(null))).toContain(
       "The agent reviewed its own run.",
