@@ -1,4 +1,5 @@
 import { SpanStatusCode, trace } from "@opentelemetry/api";
+import { registryTraceId } from "../observability/trace-code";
 import {
   activeRegistryWorkspaceId,
   clearRegistryAccess,
@@ -124,26 +125,10 @@ export async function remintRegistryAccess(
       status,
       traceId,
       spanId,
-      serverTraceId: traceCodeOf(unauthorizedBody),
+      serverTraceId: registryTraceId(unauthorizedBody),
     });
     return null;
   } finally {
     span.end();
   }
-}
-
-function traceCodeOf(body: string): string | null {
-  try {
-    const parsed: unknown = JSON.parse(body);
-    if (
-      parsed &&
-      typeof parsed === "object" &&
-      "trace_id" in parsed &&
-      typeof parsed.trace_id === "string"
-    )
-      return parsed.trace_id;
-  } catch {
-    // A 401 answer without JSON carries no trace code.
-  }
-  return null;
 }
