@@ -17,6 +17,8 @@ export const COVERAGE_STATE_EN = {
   "ui.coverage.errorNetworkBody": "Check your connection, then try again.",
   "ui.coverage.startFailedTitle": "Starting the missing runs failed",
   "ui.coverage.detailsFailedTitle": "The run details could not be loaded",
+  "ui.coverage.refreshFailedTitle":
+    "The run details could not be refreshed. They may be old.",
   "ui.coverage.errorNotFoundTitle":
     "The registry does not know this run or commit",
   "ui.coverage.errorNotFoundBody": "Check the link, then try again.",
@@ -46,6 +48,8 @@ export const COVERAGE_STATE_LOCALES: Record<string, Record<string, string>> = {
       "No se pudieron iniciar los runs que faltan",
     "ui.coverage.detailsFailedTitle":
       "No se pudieron cargar los detalles del run",
+    "ui.coverage.refreshFailedTitle":
+      "No se pudieron actualizar los detalles del run. Pueden ser antiguos.",
     "ui.coverage.errorNotFoundTitle":
       "El registro no conoce este run ni este commit",
     "ui.coverage.errorNotFoundBody": "Revisa el enlace y vuelve a intentarlo.",
@@ -69,6 +73,8 @@ export const COVERAGE_STATE_LOCALES: Record<string, Record<string, string>> = {
     "ui.coverage.errorNetworkBody": "בדוק את החיבור, ואז נסה שוב.",
     "ui.coverage.startFailedTitle": "הפעלת הריצות החסרות נכשלה",
     "ui.coverage.detailsFailedTitle": "לא הצלחנו לטעון את פרטי הריצה",
+    "ui.coverage.refreshFailedTitle":
+      "לא הצלחנו לרענן את פרטי הריצה. ייתכן שהם ישנים.",
     "ui.coverage.errorNotFoundTitle":
       "ה-registry לא מכיר את הריצה או ה-commit הזה",
     "ui.coverage.errorNotFoundBody": "בדוק את הקישור, ואז נסה שוב.",
@@ -93,6 +99,8 @@ export const COVERAGE_STATE_LOCALES: Record<string, Record<string, string>> = {
     "ui.coverage.errorNetworkBody": "अपना कनेक्शन जाँचें, फिर फिर से कोशिश करें।",
     "ui.coverage.startFailedTitle": "गायब रन शुरू करना विफल रहा",
     "ui.coverage.detailsFailedTitle": "run का विवरण लोड नहीं हो सका",
+    "ui.coverage.refreshFailedTitle":
+      "run का विवरण रीफ़्रेश नहीं हो सका। यह पुराना हो सकता है।",
     "ui.coverage.errorNotFoundTitle": "registry इस run या commit को नहीं जानता",
     "ui.coverage.errorNotFoundBody": "लिंक जाँचें, फिर फिर से कोशिश करें।",
     "ui.coverage.errorStatusBody":

@@ -80,6 +80,7 @@ export type CoverageOperation =
   | "gate read"
   | "run evidence read"
   | "run details read"
+  | "run details refresh"
   | "start missing runs"
   | "unknown gate status"
   | "unknown run status";
@@ -87,12 +88,14 @@ export type CoverageOperation =
 const OPERATION_TITLE: Partial<Record<CoverageOperation, CoverageTextKey>> = {
   "start missing runs": "ui.coverage.startFailedTitle",
   "run details read": "ui.coverage.detailsFailedTitle",
+  "run details refresh": "ui.coverage.refreshFailedTitle",
 };
 
 const OPERATION_LOG: Record<CoverageOperation, string> = {
   "gate read": "[coverage] verdict not shown",
   "run evidence read": "[coverage] verdict not shown",
   "run details read": "[coverage] run details not loaded",
+  "run details refresh": "[coverage] run details not refreshed",
   "start missing runs": "[coverage] verdict not shown",
   "unknown gate status": "[coverage] verdict not shown",
   "unknown run status": "[coverage] verdict not shown",

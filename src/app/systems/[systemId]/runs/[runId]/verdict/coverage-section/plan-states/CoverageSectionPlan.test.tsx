@@ -1,4 +1,4 @@
-import { isValidElement, type ReactElement, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, expect, it, vi } from "vitest";
 import { ApiError } from "../../../../../../../../api-client/apiClient";
@@ -205,7 +205,10 @@ it("keeps the approved plan and shows the error after a failed re-read", () => {
   };
   const html = renderToStaticMarkup(<CoverageSection />);
   expect(html).toContain("Plan approved by the agent");
-  expect(html).toContain("The run details could not be loaded");
+  expect(html).toContain(
+    "The run details could not be refreshed. They may be old.",
+  );
+  expect(html).not.toContain("could not be loaded");
 });
 
 it("reads the run again when Try again is pressed", () => {
@@ -231,28 +234,6 @@ it("hides the reviewer and the evidence while the run details are not read", () 
 it("says nobody reviewed when the run has no reviewer", () => {
   const html = renderToStaticMarkup(<CoverageSection />);
   expect(html).toContain("Nobody has reviewed this run.");
-});
-
-it("gives each run details error its own key", () => {
-  let tree: ReactElement | undefined;
-  function Probe() {
-    const element = CoverageSection();
-    if (isValidElement<{ children?: ReactNode }>(element)) tree = element;
-    return null;
-  }
-  read = {
-    data: undefined,
-    isError: true,
-    error: new ApiError("boom", 500, ""),
-    errorUpdatedAt: 1234,
-    refetch,
-  };
-  renderToStaticMarkup(<Probe />);
-  const children: ReactElement[] = tree?.props.children;
-  const errorView = children.find(
-    (child) => child?.props?.operation === "run details read",
-  );
-  expect(errorView?.key).toBe("1234");
 });
 
 it("logs the error name as the cause, never the message", () => {
