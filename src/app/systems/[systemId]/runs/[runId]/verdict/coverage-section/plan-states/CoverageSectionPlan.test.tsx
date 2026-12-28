@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactElement, ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, expect, it, vi } from "vitest";
 import { ApiError } from "../../../../../../../../api-client/apiClient";
@@ -10,11 +10,12 @@ type Read = {
   data?: unknown;
   isError: boolean;
   error?: unknown;
+  errorUpdatedAt?: number;
   refetch: () => void;
 };
 
 const refetch = vi.fn();
-let gate: { data?: unknown } = {};
+let gate: { data?: unknown; refetch?: () => void } = {};
 let read: Read = { isError: false, refetch };
 // The error view that the section renders; its onRetry is the Try again button.
 let errorViewProps: { onRetry?: () => void } = {};
@@ -36,6 +37,11 @@ vi.mock("next/link", () => ({
   default: ({ href, children }: { href: string; children: ReactNode }) => (
     <a href={href}>{children}</a>
   ),
+}));
+// Effects run at once, so the log line of the error view can be read from renderToStaticMarkup.
+vi.mock("react", async (importActual) => ({
+  ...(await importActual<typeof import("react")>()),
+  useEffect: (effect: () => void) => effect(),
 }));
 vi.mock("../../RunVerdictPage", () => ({
   RunVerdictPage: () => <p data-mock="older-verdict-page" />,
@@ -84,7 +90,10 @@ const evidence = (plan: unknown) => ({
 
 beforeEach(() => {
   refetch.mockClear();
-  gate = { data: { status: "not_covered", coverage: AUTH_SERVICE_263 } };
+  gate = {
+    data: { status: "not_covered", coverage: AUTH_SERVICE_263 },
+    refetch,
+  };
   read = { data: evidence(PLAN_263), isError: false, refetch };
   errorViewProps = {};
 });
@@ -144,4 +153,58 @@ it("reads the run again when Try again is pressed", () => {
   renderToStaticMarkup(<CoverageSection />);
   errorViewProps.onRetry?.();
   expect(refetch).toHaveBeenCalledTimes(1);
+});
+
+it("hides the reviewer and the evidence while the run details are not read", () => {
+  read = { data: undefined, isError: false, refetch };
+  const html = renderToStaticMarkup(<CoverageSection />);
+  expect(html).not.toContain("Nobody has reviewed this run.");
+  expect(html).not.toContain("Who said pass");
+  expect(html).not.toContain("text notes.");
+});
+
+it("says nobody reviewed when the run has no reviewer", () => {
+  const html = renderToStaticMarkup(<CoverageSection />);
+  expect(html).toContain("Nobody has reviewed this run.");
+});
+
+it("gives each run details error its own key", () => {
+  let tree: ReactElement | undefined;
+  function Probe() {
+    tree = CoverageSection() as ReactElement;
+    return null;
+  }
+  read = {
+    data: undefined,
+    isError: true,
+    error: new ApiError("boom", 500, ""),
+    errorUpdatedAt: 1234,
+    refetch,
+  };
+  renderToStaticMarkup(<Probe />);
+  const children = tree?.props.children as ReactElement[];
+  const errorView = children.find(
+    (child) => child?.props?.operation === "run details read",
+  );
+  expect(errorView?.key).toBe("1234");
+});
+
+it("logs the error name as the cause, never the message", () => {
+  const spy = vi.spyOn(console, "error").mockImplementation(() => undefined);
+  read = {
+    data: undefined,
+    isError: true,
+    error: new TypeError("secret detail"),
+    refetch,
+  };
+  renderToStaticMarkup(<CoverageSection />);
+  expect(spy).toHaveBeenCalledWith(
+    "[coverage] run details not loaded",
+    expect.objectContaining({
+      operation: "run details read",
+      cause: "TypeError",
+    }),
+  );
+  expect(JSON.stringify(spy.mock.calls)).not.toContain("secret detail");
+  spy.mockRestore();
 });

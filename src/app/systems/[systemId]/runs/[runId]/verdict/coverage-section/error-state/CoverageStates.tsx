@@ -2,7 +2,13 @@ import { useEffect, useState } from "react";
 import { trace } from "@opentelemetry/api";
 import { AppHeader } from "../../../../../../../AppHeader/AppHeader";
 import { ApiError } from "../../../../../../../../api-client/apiClient";
-import { causeKeys, registryTraceId } from "./coverage-error-cause";
+import {
+  causeKeys,
+  operationLogText,
+  operationTitleKey,
+  registryTraceId,
+  type CoverageOperation,
+} from "./coverage-error-cause";
 import { useCoverageText } from "../../../../../../../../components/CoverageVerdict/coverage.translation";
 
 /**
@@ -22,7 +28,7 @@ export function CoverageErrorState({
   unknownStatus = false,
   inline = false,
 }: {
-  operation: string;
+  operation: CoverageOperation;
   error?: unknown;
   onRetry?: () => void;
   unknownStatus?: boolean;
@@ -30,6 +36,8 @@ export function CoverageErrorState({
 }) {
   const t = useCoverageText();
   const status = error instanceof ApiError ? error.status : null;
+  // The error name only, never the message or the body: those can carry request data.
+  const cause = error instanceof Error ? error.name : null;
   const registryTrace =
     error instanceof ApiError ? registryTraceId(error.body) : null;
   // One code per mounted error, so the message and the log line match.
@@ -37,23 +45,15 @@ export function CoverageErrorState({
   const traceCode = registryTrace ?? localCode;
   const span = trace.getActiveSpan()?.spanContext();
   const keys = causeKeys(error, unknownStatus);
-  if (operation === "start missing runs") {
-    keys.title = "ui.coverage.startFailedTitle";
-  }
-  if (operation === "run details read") {
-    keys.title = "ui.coverage.detailsFailedTitle";
-  }
+  const title = operationTitleKey(operation, keys.title);
   useEffect(() => {
-    const message =
-      operation === "run details read"
-        ? "[coverage] run details not loaded"
-        : "[coverage] verdict not shown";
-    console.error(message, {
+    console.error(operationLogText(operation), {
       traceCode,
       trace_id: registryTrace ?? span?.traceId ?? null,
       span_id: span?.spanId ?? null,
       operation,
       status,
+      cause,
     });
   }, [
     traceCode,
@@ -62,13 +62,14 @@ export function CoverageErrorState({
     span?.spanId,
     operation,
     status,
+    cause,
   ]);
   const body = (
     <div className={inline ? "vcov-main vcov-inline-error" : "vcov-main"}>
       {inline ? (
-        <p className="vcov-word vcov-word-error">{t(keys.title)}</p>
+        <p className="vcov-word vcov-word-error">{t(title)}</p>
       ) : (
-        <h1 className="vcov-word vcov-word-error">{t(keys.title)}</h1>
+        <h1 className="vcov-word vcov-word-error">{t(title)}</h1>
       )}
       <p className="vcov-reason">{t(keys.body, keys.params)}</p>
       <p className="vcov-reason">{t("ui.coverage.errorCheer")}</p>

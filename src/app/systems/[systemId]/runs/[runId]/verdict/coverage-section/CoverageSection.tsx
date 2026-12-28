@@ -92,13 +92,17 @@ export function CoverageSection() {
     <>
       <AppHeader />
       <CoverageVerdict
-        evidence={{
-          ...evidenceCounts(evidence),
-          strength: evidence?.run.evidence_strength ?? null,
-        }}
+        evidence={
+          evidence
+            ? {
+                ...evidenceCounts(evidence),
+                strength: evidence.run.evidence_strength ?? null,
+              }
+            : undefined
+        }
         items={items}
         onStartMissing={start.isPending ? undefined : () => start.mutate()}
-        reviewer={readReviewer(evidence, viewer)}
+        reviewer={evidence ? readReviewer(evidence, viewer) : undefined}
         refused={refusedStatusOf(gate.data?.status)}
         subtitle={t("ui.runVerdict.headSha", { sha: sha.slice(0, 7) })}
         unfinished={
@@ -121,6 +125,7 @@ export function CoverageSection() {
       ) : null}
       {ownRead.isError ? (
         <CoverageErrorState
+          key={ownRead.errorUpdatedAt}
           inline
           operation="run details read"
           error={ownRead.error}

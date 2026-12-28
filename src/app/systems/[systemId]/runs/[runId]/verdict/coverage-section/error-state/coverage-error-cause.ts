@@ -69,3 +69,39 @@ export function causeKeys(
   }
   return { title: "ui.coverage.errorTitle", body: "ui.coverage.errorBody" };
 }
+
+/** The read or check that failed in the verdict route. */
+export type CoverageOperation =
+  | "gate read"
+  | "run evidence read"
+  | "run details read"
+  | "start missing runs"
+  | "unknown gate status"
+  | "unknown run status";
+
+const OPERATION_TITLE: Partial<Record<CoverageOperation, CoverageTextKey>> = {
+  "start missing runs": "ui.coverage.startFailedTitle",
+  "run details read": "ui.coverage.detailsFailedTitle",
+};
+
+const OPERATION_LOG: Record<CoverageOperation, string> = {
+  "gate read": "[coverage] verdict not shown",
+  "run evidence read": "[coverage] verdict not shown",
+  "run details read": "[coverage] run details not loaded",
+  "start missing runs": "[coverage] verdict not shown",
+  "unknown gate status": "[coverage] verdict not shown",
+  "unknown run status": "[coverage] verdict not shown",
+};
+
+/** The title for an operation, or the cause title when the operation has none. */
+export function operationTitleKey(
+  operation: CoverageOperation,
+  causeTitle: CoverageTextKey,
+): CoverageTextKey {
+  return OPERATION_TITLE[operation] ?? causeTitle;
+}
+
+/** The first text of the log line for an operation. */
+export function operationLogText(operation: CoverageOperation): string {
+  return OPERATION_LOG[operation];
+}
