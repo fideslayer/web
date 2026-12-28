@@ -100,7 +100,7 @@ test("says when a file or the list does not load", async () => {
           },
         ])}
         pending
-        failed={{ reason: "network", traceCode: "TRACE1622" }}
+        failed={{ reason: "offline", traceCode: "TRACE1622" }}
       />
     </I18nProvider>,
   );

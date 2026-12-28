@@ -71,6 +71,6 @@ export const Failed: Story = {
         ],
       },
     ]),
-    failed: { reason: "network", traceCode: "TRACE1622" },
+    failed: { reason: "offline", traceCode: "TRACE1622" },
   },
 };
