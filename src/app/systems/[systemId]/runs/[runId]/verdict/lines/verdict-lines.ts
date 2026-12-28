@@ -27,7 +27,7 @@ type VerdictLinesInput = {
 /**
  * Builds the verdict page text: the PR line under the verdict word, the state body and the
  * page action, from the gate link's ?repository=&pr=&sha= (Figma 35:2739 GO, 35:2740 NO-GO).
- * Without a PR number the line names the Run; without a repository the action opens the Run.
+ * Without a PR number the line names the Run; without a repository the action opens the Run, except on GO.
  * On GO without a repository or PR number there is no action (null): the view keeps only the
  * run report link (issue web#949).
  * On NO-GO with flowCounts, the "x of y flows failed" segment ends the subtitle.

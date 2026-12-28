@@ -71,6 +71,15 @@ describe("verdictLines", () => {
     expect(lines.action).toBeNull();
   });
 
+  it("hides the back button on GO when only the PR number is known", () => {
+    const lines = verdictLines(
+      { ...link, repository: "", state: "go" },
+      echo,
+      echo,
+    );
+    expect(lines.action).toBeNull();
+  });
+
   it("keeps see what failed on NO-GO without PR params", () => {
     const lines = verdictLines(
       { ...link, repository: "", pr: "", sha: "", state: "no-go" },
