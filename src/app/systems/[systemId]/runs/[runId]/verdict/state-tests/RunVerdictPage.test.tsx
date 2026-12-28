@@ -44,6 +44,12 @@ vi.mock("../../report/query/run-report-query", () => ({
   useRunReportQuery: () => ({ data: undefined, isPending: false }),
 }));
 
+// Effects run at once, so the log line of the error view can be counted.
+vi.mock("react", async (importActual) => ({
+  ...(await importActual<typeof import("react")>()),
+  useEffect: (effect: () => void) => effect(),
+}));
+
 beforeEach(() => {
   read = { isPending: false, isError: true, refetch };
 });
@@ -71,5 +77,27 @@ describe("RunVerdictPage without run evidence", () => {
     expect(html).toContain("The run details could not be loaded");
     expect(html).toContain("Try again");
     expect(html).not.toContain("NO RUN");
+  });
+});
+
+describe("RunVerdictPage with run evidence", () => {
+  it("keeps the page and shows one refresh error when a re-read fails", () => {
+    const spy = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const run = { id: "r1", status: "done", plan: null, steps: [] };
+    read = {
+      data: { run, artifact_manifest: [] },
+      isPending: false,
+      isError: true,
+      error: new ApiError("boom", 500, "{}"),
+      refetch,
+    };
+    const html = renderToStaticMarkup(<RunVerdictPage />);
+    expect(html).toContain("PENDING");
+    expect(html).toContain(
+      "The run details could not be refreshed. They may be old.",
+    );
+    expect(html).toContain("Try again");
+    expect(spy).toHaveBeenCalledTimes(1);
+    spy.mockRestore();
   });
 });

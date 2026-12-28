@@ -37,11 +37,14 @@ export function CoverageSection() {
   const sha = useSearchParams()?.get("sha") ?? "";
   const gate = useCoverageQuery(systemId, sha);
   const kind = gateStatusKind(gate.data?.status);
-  const { evidence, otherEvidence, ownRead, pendingWord } = usePendingGateWord(
-    runId,
-    gate.data?.run_id,
-    kind === "pending",
-  );
+  const { evidence, otherEvidence, ownRead, otherRead, pendingWord } =
+    usePendingGateWord(runId, gate.data?.run_id, kind === "pending");
+  // One inline error at most. The other run's read shows only with earlier data.
+  const failedRead = ownRead.isError
+    ? ownRead
+    : otherRead.isError && otherEvidence
+      ? otherRead
+      : null;
   const start = useStartMissingRuns(systemId, sha);
   const viewer = useAuthSession().user;
   const refetchGate = gate.refetch;
@@ -123,12 +126,14 @@ export function CoverageSection() {
       {ownRead.data ? (
         <ProposalList plan={ownRead.data.run.plan} runId={runId} />
       ) : null}
-      {ownRead.isError ? (
+      {failedRead ? (
         <CoverageErrorState
           inline
-          operation={ownRead.data ? "run details refresh" : "run details read"}
-          error={ownRead.error}
-          onRetry={() => void ownRead.refetch()}
+          operation={
+            failedRead.data ? "run details refresh" : "run details read"
+          }
+          error={failedRead.error}
+          onRetry={() => void failedRead.refetch()}
         />
       ) : null}
       <ReportMissLink

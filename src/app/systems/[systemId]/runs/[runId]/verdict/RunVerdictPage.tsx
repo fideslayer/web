@@ -54,18 +54,28 @@ export function RunVerdictPage() {
   );
 
   return (
-    <RunVerdictView
-      state={state}
-      evidence={evidence}
-      runId={runId}
-      runHref={runHref}
-      reportHref={reportHref}
-      enforcement={readEnforcementOffParams(params)}
-      counts={counts}
-      figuresPending={state === "no-go" && reportQuery.isPending}
-      header={(subtitle) => (
-        <VerdictHeader runHref={runHref} runId={runId} target={subtitle} />
-      )}
-    />
+    <>
+      <RunVerdictView
+        state={state}
+        evidence={evidence}
+        runId={runId}
+        runHref={runHref}
+        reportHref={reportHref}
+        enforcement={readEnforcementOffParams(params)}
+        counts={counts}
+        figuresPending={state === "no-go" && reportQuery.isPending}
+        header={(subtitle) => (
+          <VerdictHeader runHref={runHref} runId={runId} target={subtitle} />
+        )}
+      />
+      {evidenceQuery.isError && evidence ? (
+        <CoverageErrorState
+          inline
+          operation="run details refresh"
+          error={evidenceQuery.error}
+          onRetry={() => void evidenceQuery.refetch()}
+        />
+      ) : null}
+    </>
   );
 }

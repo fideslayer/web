@@ -85,8 +85,8 @@ vi.mock("../error-state/CoverageStates", async (importActual) => {
   };
 });
 
-const evidence = (plan: unknown) => ({
-  run: { id: "run-example", status: "done", plan, steps: [] },
+const evidence = (plan: unknown, status = "done") => ({
+  run: { id: "run-example", status, plan, steps: [] },
   artifact_manifest: [],
 });
 
@@ -254,4 +254,54 @@ it("logs the error name as the cause, never the message", () => {
   );
   expect(JSON.stringify(spy.mock.calls)).not.toContain("secret detail");
   spy.mockRestore();
+});
+
+const otherRun = (status: string) => ({
+  data: { run: { id: "run-other", status, plan: null, steps: [] } },
+});
+const pendingGate = {
+  data: { status: "pending", coverage: AUTH_SERVICE_263, run_id: "run-other" },
+  refetch,
+};
+
+it("shows one inline error when the other run's re-read fails", () => {
+  gate = pendingGate;
+  otherRead = {
+    ...otherRun("running"),
+    isError: true,
+    error: new ApiError("boom", 500, ""),
+    refetch,
+  };
+  const html = renderToStaticMarkup(<CoverageSection />);
+  expect(html.match(/could not be refreshed/g)).toHaveLength(1);
+});
+
+it("shows one inline error when both runs fail to re-read", () => {
+  gate = pendingGate;
+  read = {
+    ...read,
+    isError: true,
+    error: new ApiError("boom", 500, ""),
+  };
+  otherRead = {
+    ...otherRun("running"),
+    isError: true,
+    error: new ApiError("boom", 500, ""),
+    refetch,
+  };
+  const html = renderToStaticMarkup(<CoverageSection />);
+  expect(html.match(/could not be refreshed/g)).toHaveLength(1);
+});
+
+it("shows no inline error when the other run's first read fails", () => {
+  gate = pendingGate;
+  read = { ...read, data: evidence(PLAN_263, "running") };
+  otherRead = {
+    isError: true,
+    error: new ApiError("boom", 500, ""),
+    refetch,
+  };
+  const html = renderToStaticMarkup(<CoverageSection />);
+  expect(html).not.toContain("could not be refreshed");
+  expect(html).not.toContain("could not be loaded");
 });
