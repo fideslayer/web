@@ -46,9 +46,12 @@ export function CoverageErrorState({
   const span = trace.getActiveSpan()?.spanContext();
   const keys = causeKeys(error, unknownStatus);
   const title = operationTitleKey(operation, keys.title);
-  // An operation with its own title also names the cause, unless the cause is only the general one.
+  // An operation with its own title also names the cause, unless the cause is only the general one
+  // or the access title, which would repeat the verdict title in a different operation's words.
   const showCause =
-    title !== keys.title && keys.title !== "ui.coverage.errorTitle";
+    title !== keys.title &&
+    keys.title !== "ui.coverage.errorTitle" &&
+    keys.title !== "ui.coverage.errorForbiddenTitle";
   useEffect(() => {
     console.error(operationLogText(operation), {
       traceCode,

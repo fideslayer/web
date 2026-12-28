@@ -19,6 +19,11 @@ export function registryTraceId(body: string): string | null {
   return null;
 }
 
+/** True when the read got a 404: the registry has no such run or commit. */
+export function isNotFound(error: unknown): boolean {
+  return error instanceof ApiError && error.status === 404;
+}
+
 /** The title and text that name the cause of a failed read. */
 export function causeKeys(
   error: unknown,
@@ -34,17 +39,17 @@ export function causeKeys(
       body: "ui.coverage.unknownBody",
     };
   }
+  if (isNotFound(error)) {
+    return {
+      title: "ui.coverage.errorNotFoundTitle",
+      body: "ui.coverage.errorNotFoundBody",
+    };
+  }
   if (error instanceof ApiError) {
     if (error.status === 401 || error.status === 403) {
       return {
         title: "ui.coverage.errorForbiddenTitle",
         body: "ui.coverage.errorForbiddenBody",
-      };
-    }
-    if (error.status === 404) {
-      return {
-        title: "ui.coverage.errorNotFoundTitle",
-        body: "ui.coverage.errorNotFoundBody",
       };
     }
     if (error.status >= 500) {
