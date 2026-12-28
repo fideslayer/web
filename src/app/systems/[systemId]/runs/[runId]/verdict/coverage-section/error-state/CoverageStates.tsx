@@ -94,11 +94,14 @@ export function CoverageErrorState({
   );
 }
 
-export function CoverageLoadingState() {
+/**
+ * @param inline shows only the section, under the verdict, without the app header
+ */
+export function CoverageLoadingState({ inline = false }: { inline?: boolean }) {
   const t = useCoverageText();
   return (
     <>
-      <AppHeader />
+      {inline ? null : <AppHeader />}
       <section className="vcov-verdict" aria-busy="true">
         <div className="vcov-main">
           <p className="vcov-reason" role="status">

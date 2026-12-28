@@ -41,6 +41,24 @@ export function useRunEvidenceQuery(
   });
 }
 
+/**
+ * The run itself, with its saved plan. Its key sits under the evidence key, so evidence invalidations also cover it.
+ * @param runId
+ * @param options `waiting` also re-reads a ready run, so the page sees it start
+ */
+export function useRunQuery(runId: string, options: { waiting?: boolean } = {}) {
+  return useQuery({
+    queryKey: [...queryKeys.evidence(runId), "run"],
+    queryFn: () => api.getRun(runId),
+    enabled: Boolean(runId),
+    refetchInterval: (query) =>
+      evidenceInterval(
+        query.state.data && { run: query.state.data },
+        options.waiting,
+      ),
+  });
+}
+
 function useInvalidateRunDetails() {
   const queryClient = useQueryClient();
   return (runId: string) =>

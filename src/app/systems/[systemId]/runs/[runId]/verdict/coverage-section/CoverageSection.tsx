@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import { AppHeader } from "../../../../../../AppHeader/AppHeader";
 import { CoverageVerdict } from "../../../../../../../components/CoverageVerdict/CoverageVerdict";
-import { ProposalList } from "./proposal-list/ProposalList";
+import { PlanSection } from "./plan-section/PlanSection";
 import { ReportMissLink } from "../../../../../../../components/ReportMissLink/ReportMissLink";
 import { APP_PATHS } from "../../../../../../paths";
 import { useRunVerdictText } from "../run-verdict-state";
@@ -115,7 +115,7 @@ export function CoverageSection() {
           onRetry={() => start.mutate()}
         />
       ) : null}
-      <ProposalList plan={evidence?.run.plan} runId={runId} />
+      <PlanSection runId={runId} waiting={kind === "pending"} />
       <ReportMissLink
         href={APP_PATHS.systemMissNew(systemId) + "?sha=" + sha}
       />
