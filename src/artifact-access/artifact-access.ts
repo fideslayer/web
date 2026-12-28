@@ -100,20 +100,24 @@ export function useArtifactSource(url: string | null): string | null {
 }
 
 // Opens an artifact in a new tab. The tab opens inside the click, because browsers block a popup
-// opened after an await. Its location is set once the blob is ready.
-export function openArtifact(url: string): void {
+// opened after an await. Its location is set once the blob is ready. Resolves to the failure, or null.
+export function openArtifact(url: string): Promise<ArtifactFailure | null> {
   const tab = window.open("about:blank", "_blank");
   if (tab) tab.opener = null;
-  fetchArtifactObjectUrl(url)
-    .then((resolved) => {
+  return fetchArtifactObjectUrl(url).then(
+    (resolved) => {
       if (tab) tab.location.href = resolved;
       if (resolved !== url) {
         // Give the new tab time to load the blob before it is released.
         setTimeout(() => URL.revokeObjectURL(resolved), 60_000);
       }
-    })
-    .catch((error: unknown) => {
-      logArtifactFailure(failureOf(error));
+      return null;
+    },
+    (error: unknown) => {
+      const failure = failureOf(error);
+      logArtifactFailure(failure);
       tab?.close();
-    });
+      return failure;
+    },
+  );
 }

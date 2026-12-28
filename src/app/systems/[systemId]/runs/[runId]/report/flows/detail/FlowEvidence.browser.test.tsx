@@ -5,9 +5,15 @@ import { I18nProvider } from "../../../../../../../../i18n";
 import { FlowEvidence } from "./FlowEvidence";
 
 // The token never arrives, so a recorded file stays in its loading state.
-vi.mock("../../../../../../../../registry/registry-access", () => ({
-  getRegistryAccess: () => new Promise(() => {}),
-}));
+vi.mock(
+  "../../../../../../../../registry/registry-access",
+  async (importOriginal) => ({
+    ...(await importOriginal<
+      typeof import("../../../../../../../../registry/registry-access")
+    >()),
+    getRegistryAccess: () => new Promise(() => {}),
+  }),
+);
 
 test("lists a file once, by its title, and says that it loads", async () => {
   const url = "/artifacts/r1/form.png";
