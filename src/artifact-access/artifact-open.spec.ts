@@ -23,12 +23,13 @@ it("opens the tab inside the click, then points it at the blob", async () => {
   );
   vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:shot");
 
-  openArtifact("/artifacts/run/shot.png");
+  const opened = openArtifact("/artifacts/run/shot.png");
   // The tab exists before any await, so the browser allows the popup.
   expect(open).toHaveBeenCalledTimes(1);
   expect(tab.opener).toBeNull();
 
   await vi.waitFor(() => expect(tab.location.href).toBe("blob:shot"));
+  expect(await opened).toBeNull();
 });
 
 it("closes the tab when the artifact cannot be loaded", async () => {
@@ -39,7 +40,8 @@ it("closes the tab when the artifact cannot be loaded", async () => {
     vi.fn(async () => new Response("", { status: 404 })),
   );
 
-  openArtifact("/artifacts/run/missing.png");
+  const failure = await openArtifact("/artifacts/run/missing.png");
 
-  await vi.waitFor(() => expect(tab.close).toHaveBeenCalled());
+  expect(tab.close).toHaveBeenCalled();
+  expect(failure?.reason).toBe("missing");
 });

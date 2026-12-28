@@ -38,6 +38,12 @@ describe("one failure mapper for the file read and the list read", () => {
       (m) => new m.errors.NoWorkspaceError("Select a workspace."),
       "noWorkspace",
     ],
+    [
+      "unusable access",
+      (m) => new m.errors.RegistryAccessError("Invalid lifetime."),
+      "server",
+    ],
+    ["expired", (m) => new m.client.ApiError("Expired", 401, ""), "signedOut"],
     ["refused", (m) => new m.client.ApiError("Forbidden", 403, ""), "refused"],
     ["missing", (m) => new m.client.ApiError("Not found", 404, ""), "missing"],
     ["server error", (m) => new m.client.ApiError("Boom", 500, ""), "server"],
