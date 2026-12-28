@@ -23,6 +23,7 @@
   color: var(--fl-color-paper);
 }
 
+/* Accent hover beats Mantine's own hover fill on the ink primary buttons. */
 .environment-settings
   .mantine-Button-root:not([data-variant]):hover:where(:not(:disabled)) {
   background: var(--fl-color-accent-hover);
@@ -40,6 +41,7 @@
   color: var(--fl-color-nogo);
 }
 
+/* Subtle Remove keeps no red fill on hover: the text underlines instead. */
 .environment-settings
   .mantine-Button-root[data-variant="subtle"]:hover:where(:not(:disabled)) {
   background: transparent;
@@ -64,15 +66,16 @@
   color: var(--fl-color-ink);
 }
 
+/* Selected card: a 2px inset ink ring, so the edge moves without a layout shift. */
 .environment-settings .mantine-Card-root.environment-row-selected {
   border-color: var(--fl-color-ink);
   box-shadow: inset 0 0 0 var(--fl-stroke-width-focus) var(--fl-color-ink);
 }
 
-/* Input borders follow the Swiss rule colour. An invalid input keeps Mantine's error border. */
+/* Rule colour is under 3:1 on paper (WCAG 1.4.11), so the border uses the muted token. An invalid input keeps Mantine's error border. */
 .environment-settings .mantine-Input-input:not([aria-invalid="true"]) {
   background: var(--fl-color-paper);
-  border-color: var(--fl-color-rule);
+  border-color: var(--fl-color-muted);
   border-radius: 0;
   color: var(--fl-color-ink);
 }

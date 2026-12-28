@@ -46,11 +46,11 @@ describe("environment form surface styles", () => {
     );
   });
 
-  it("draws uninvalid inputs with the Swiss rule colour and keeps the error border", async () => {
+  it("draws uninvalid inputs with the muted token and keeps the error border", async () => {
     const surface = await readStyles("./environment-form-surface.css");
 
     expect(surface).toMatch(
-      /\.mantine-Input-input:not\(\[aria-invalid="true"\]\) \{[^}]*border-color: var\(--fl-color-rule\)/s,
+      /\.mantine-Input-input:not\(\[aria-invalid="true"\]\) \{[^}]*border-color: var\(--fl-color-muted\)/s,
     );
     expect(surface).not.toMatch(
       /\.mantine-Input-input\[aria-invalid="true"\] \{[^}]*border-color/s,
