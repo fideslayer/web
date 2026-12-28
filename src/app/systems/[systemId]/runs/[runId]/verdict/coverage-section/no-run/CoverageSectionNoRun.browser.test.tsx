@@ -3,19 +3,17 @@ import { createRoot, type Root } from "react-dom/client";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, expect, test, vi } from "vitest";
 import { page } from "vitest/browser";
-import { I18nProvider } from "../../../../../../../i18n";
-import {
-  evidence as sampleEvidence,
-} from "../../../../../../../stories/sampleEvidenceData";
-import { CoverageSection } from "./CoverageSection";
+import { I18nProvider } from "../../../../../../../../i18n";
+import { evidence as sampleEvidence } from "../../../../../../../../stories/sampleEvidenceData";
+import { CoverageSection } from "../CoverageSection";
 
 // AppHeader reads app state, which this test does not mount. The header is not under test.
-vi.mock("../../../../../../AppHeader/AppHeader", () => ({
+vi.mock("../../../../../../../AppHeader/AppHeader", () => ({
   AppHeader: () => <header data-mock="app-header" />,
 }));
 
 vi.mock(
-  "../../../../../../../auth/session/auth-session",
+  "../../../../../../../../auth/session/auth-session",
   async (importOriginal) => ({
     ...(await importOriginal<object>()),
     useAuthSession: () => ({ user: { sub: "u1", name: "Tester" } }),
@@ -76,9 +74,7 @@ function mount() {
     <QueryClientProvider client={client}>
       <I18nProvider initialLocale="en">
         <MemoryRouter
-          initialEntries={[
-            "/systems/s1/runs/r1/verdict?sha=" + "a".repeat(40),
-          ]}
+          initialEntries={["/systems/s1/runs/r1/verdict?sha=" + "a".repeat(40)]}
         >
           <Routes>
             <Route
