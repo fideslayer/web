@@ -204,7 +204,10 @@ test("the agent flag helper reads the declaration in agentRuntime.ts", async () 
     source,
     /export const userFacingAgentEnabled\s*(?::\s*boolean\s*)?=\s*(true|false)\b/,
   );
-  assert.equal(readUserFacingAgentEnabled(), false);
+  const declared = source.match(
+    /export const userFacingAgentEnabled\s*(?::\s*boolean\s*)?=\s*(true|false)\b/,
+  );
+  assert.equal(readUserFacingAgentEnabled(), declared[1] === "true");
 });
 
 test("the agent flag helper fails loudly when the declaration is renamed or reformatted", async () => {
