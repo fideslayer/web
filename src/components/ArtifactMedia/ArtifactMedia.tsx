@@ -4,8 +4,8 @@ import {
   useArtifactLoad,
   type ArtifactFailure,
 } from "../../artifact-access/artifact-access";
-import { newTraceCode } from "../../registry/trace-code";
-import { ArtifactFailureNote } from "../RunArtifacts/ArtifactFailureNote";
+import { newTraceCode } from "../../observability/trace-code";
+import { ArtifactFailureNote } from "./ArtifactFailureNote";
 import { useRunArtifactsText } from "../RunArtifacts/run-artifacts.translation";
 
 type Props = {

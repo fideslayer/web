@@ -6,7 +6,7 @@ import { causeKeys } from "./coverage-error-cause";
 import {
   newTraceCode,
   registryTraceId,
-} from "../../../../../../../../registry/trace-code";
+} from "../../../../../../../../observability/trace-code";
 import { useCoverageText } from "../../../../../../../../components/CoverageVerdict/coverage.translation";
 
 /**

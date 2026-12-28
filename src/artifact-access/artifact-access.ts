@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { getRegistryAccess } from "../registry/registry-access";
-import { newTraceCode, registryTraceId } from "../registry/trace-code";
+import { newTraceCode, registryTraceId } from "../observability/trace-code";
 
 // Recorded artifacts live on the workspace registry at /artifacts/{path}. The route needs the scoped
 // token, and <img>, <video> and <a> cannot send headers. So artifacts load as blobs.
@@ -26,7 +26,7 @@ export type ArtifactCause =
 /** Why a file did not load, and the code that ties the screen to the log. */
 export type ArtifactFailure = { reason: ArtifactCause; traceCode: string };
 
-export class ArtifactError extends Error {
+class ArtifactError extends Error {
   readonly failure: ArtifactFailure;
   constructor(message: string, failure: ArtifactFailure) {
     super(message);

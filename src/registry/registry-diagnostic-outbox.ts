@@ -1,5 +1,5 @@
 import { SpanStatusCode, trace } from "@opentelemetry/api";
-import { registryTraceId } from "./trace-code";
+import { registryTraceId } from "../observability/trace-code";
 import {
   activeRegistryWorkspaceId,
   clearRegistryAccess,

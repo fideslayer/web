@@ -1,5 +1,5 @@
 import type { ArtifactFailure } from "../../artifact-access/artifact-access";
-import { useRunArtifactsText } from "./run-artifacts.translation";
+import { useRunArtifactsText } from "../RunArtifacts/run-artifacts.translation";
 
 /**
  * The cause of a failed file or list, and the trace code the log also holds.

@@ -12,7 +12,7 @@ import {
 import {
   newTraceCode,
   registryTraceId,
-} from "../../../../../../../registry/trace-code";
+} from "../../../../../../../observability/trace-code";
 import { evidenceQuery } from "../../../../../../queries/runDetails";
 
 // One code per failed request, so the screen and the log show the same value.

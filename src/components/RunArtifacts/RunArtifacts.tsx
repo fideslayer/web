@@ -1,6 +1,6 @@
 import { ArtifactLink } from "../ArtifactLink/ArtifactLink";
 import { ArtifactMedia } from "../ArtifactMedia/ArtifactMedia";
-import { ArtifactFailureNote } from "./ArtifactFailureNote";
+import { ArtifactFailureNote } from "../ArtifactMedia/ArtifactFailureNote";
 import type { ArtifactList } from "./artifact-rows";
 import { useRunArtifactsText } from "./run-artifacts.translation";
 import "./run-artifacts.css";
