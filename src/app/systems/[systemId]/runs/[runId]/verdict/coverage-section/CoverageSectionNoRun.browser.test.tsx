@@ -17,8 +17,11 @@ vi.mock("next/navigation", async (importOriginal) => ({
   ...(await importOriginal<object>()),
   useParams: () => routeParams,
   useSearchParams: () => searchParams,
-  usePathname: () => "/systems/s1/runs/r1/verdict",
-  useRouter: () => ({ push: () => {}, replace: () => {} }),
+}));
+
+// AppHeader reads app state, which this test does not mount. The header is not under test.
+vi.mock("../../../../../../AppHeader/AppHeader", () => ({
+  AppHeader: () => <header data-mock="app-header" />,
 }));
 
 vi.mock(
