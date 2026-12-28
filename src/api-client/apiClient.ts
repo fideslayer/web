@@ -1,7 +1,9 @@
 import {
+  activeRegistryWorkspaceId,
   getRegistryAccess,
   setRegistryUserTokenProvider,
 } from "../registry/registry-access";
+import { remintRegistryAccess } from "../registry/registry-diagnostic-outbox";
 
 type AccessTokenProvider = () => Promise<string | null>;
 
@@ -25,11 +27,16 @@ export function setAccessTokenProvider(provider: AccessTokenProvider | null) {
   setRegistryUserTokenProvider(provider);
 }
 
-export async function requestApi<T>(
+export function requestApi<T>(path: string, init?: RequestInit): Promise<T> {
+  return requestWithRetry<T>(path, init, true);
+}
+
+async function requestWithRetry<T>(
   path: string,
-  init?: RequestInit,
+  init: RequestInit | undefined,
+  canRetry: boolean,
 ): Promise<T> {
-  const { baseUrl, token } = await getRegistryAccess();
+  const { baseUrl, token, workspaceId } = await getRegistryAccess();
   const response = await fetch(`${baseUrl}${apiPathPrefix}${path}`, {
     ...init,
     headers: {
@@ -38,6 +45,28 @@ export async function requestApi<T>(
       ...init?.headers,
     },
   });
+  // A rejected scoped token (revoked, or the workspace membership changed) is dropped; the call retries once with a new one.
+  // The retry needs the workspace whose token was sent: after a switch the 401 stands and the new workspace's token stays.
+  // Only a body that can be sent again is retried.
+  const replayable = init?.body == null || typeof init.body === "string";
+  if (
+    response.status === 401 &&
+    token &&
+    canRetry &&
+    replayable &&
+    activeRegistryWorkspaceId() === workspaceId
+  ) {
+    // A sign-out or a failed mint keeps the original 401, reported below.
+    const reminted = await remintRegistryAccess(
+      response.status,
+      await response.clone().text(),
+    );
+    // The retry reads the active workspace with no await in between: it must still be the one whose token was sent.
+    if (reminted && activeRegistryWorkspaceId() === workspaceId) {
+      void response.body?.cancel();
+      return requestWithRetry<T>(path, init, false);
+    }
+  }
   if (!response.ok) {
     const body = await response.text();
     throw new ApiError(

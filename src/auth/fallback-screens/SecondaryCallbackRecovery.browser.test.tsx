@@ -2,6 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { restoreAuthRedirectPath } from "../auth-redirect";
+import { reportSignInFailure } from "../diagnostics/auth0-token-diagnostics";
 import {
   assistantDenialError,
   claimAssistantBootstrap,
@@ -16,6 +17,10 @@ import {
 } from "./secondary-callback-fixture";
 
 vi.mock("../auth-redirect", () => ({ restoreAuthRedirectPath: vi.fn() }));
+vi.mock("../diagnostics/auth0-token-diagnostics", async (original) => ({
+  ...(await original<object>()),
+  reportSignInFailure: vi.fn(),
+}));
 let container: HTMLDivElement;
 let root: ReturnType<typeof createRoot>;
 const originalUrl = location.href;
@@ -23,6 +28,7 @@ beforeEach(() => {
   sessionStorage.clear();
   localStorage.clear();
   vi.mocked(restoreAuthRedirectPath).mockReset();
+  vi.mocked(reportSignInFailure).mockReset();
   seedApiSession();
   sessionStorage.setItem(transactionKey, JSON.stringify(transaction));
   history.replaceState(
@@ -92,6 +98,32 @@ test.each([
   await new Promise((resolve) => setTimeout(resolve, 50));
   expect(restoreAuthRedirectPath).not.toHaveBeenCalled();
   expect(observed.isAuthenticated).toBe(false);
+});
+
+test("reports a recovery that gets no API token", async () => {
+  localStorage.clear();
+  render();
+  await vi.waitFor(() =>
+    expect(reportSignInFailure).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ error: "missing_refresh_token" }),
+    ),
+  );
+  expect(restoreAuthRedirectPath).not.toHaveBeenCalled();
+});
+
+test("a redirect error is not reported as a sign-in failure", async () => {
+  const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
+  vi.mocked(restoreAuthRedirectPath).mockImplementation(() => {
+    throw new Error("redirect");
+  });
+  render();
+  await vi.waitFor(() =>
+    expect(log).toHaveBeenCalledWith(
+      "Sign-in recovery could not restore the page",
+      { cause: "Error" },
+    ),
+  );
+  expect(reportSignInFailure).not.toHaveBeenCalled();
 });
 
 test("does not suppress primary callback token/PKCE errors", async () => {

@@ -1,11 +1,11 @@
 import { afterAll, beforeAll, test, expect } from "vitest";
 import { chromium } from "playwright";
-import { readUserFacingAgentEnabled } from "../screenshot-tooling/agent-runtime-flag.mjs";
 import { expect as playwrightExpect } from "@playwright/test";
 import { createServer } from "vite";
 import react from "@vitejs/plugin-react";
 import { legacyNextAliases } from "../legacy-next-aliases";
 import { mockThreadRuntime } from "./thread-reload-runtime.mjs";
+import { userFacingAgentEnabled as agentEnabled } from "../agent-runtime-flag/agent-runtime-flag.mjs";
 
 // Under host load the default 5 s expect timeout is too short for real browser state.
 const browserExpect = playwrightExpect.configure({ timeout: 60_000 });
@@ -48,7 +48,6 @@ afterAll(async () => {
 });
 
 // No agent renders to reload while the user-facing agent is off (src/agent/agentRuntime.ts).
-const agentEnabled = readUserFacingAgentEnabled();
 test.skipIf(!agentEnabled).each(["sidebar", "page"])(
   "%s: real reload restores native approval thread, grants and user-scoped selection",
   async (surface) => {

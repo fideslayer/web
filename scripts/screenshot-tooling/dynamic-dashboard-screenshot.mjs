@@ -1,16 +1,15 @@
-import { readUserFacingAgentEnabled } from "./agent-runtime-flag.mjs";
-
-// The agent checks only apply while the agent is on (src/agent/agentRuntime.ts).
-const agentEnabled = readUserFacingAgentEnabled();
+import { userFacingAgentEnabled as agentEnabled } from "../agent-runtime-flag/agent-runtime-flag.mjs";
 
 export async function verifyDynamicDashboard(page, clockFixture = false) {
   const dashboard = page.locator(".dynamic-dashboard-grid");
   await dashboard.waitFor();
   if (agentEnabled) await dashboard.locator(".user-facing-agent").waitFor();
   const agentMounts = agentEnabled ? 1 : 0;
-  const mountNoun = agentMounts === 1 ? "agent mount" : "agent mounts";
+  const mountMessage = agentEnabled
+    ? "Dashboard must own exactly one agent mount"
+    : "Dashboard must not own an agent mount";
   if ((await page.locator(".user-facing-agent").count()) !== agentMounts)
-    throw new Error(`Dashboard must own exactly ${agentMounts} ${mountNoun}`);
+    throw new Error(mountMessage);
   const expected = clockFixture ? 1 : 0;
   if ((await dashboard.locator(".spg-plugin").count()) !== expected)
     throw new Error("Dashboard must render only its declared fixture blocks");
@@ -48,6 +47,7 @@ export async function verifyDynamicDashboard(page, clockFixture = false) {
     });
     if (!visibleComposer) throw new Error("Agent composer is clipped");
   }
+  // Measure the mobile stage only after the agent waits above, so layout has settled.
   if (page.viewportSize().width < 768) {
     const stage = await dashboard.locator(".spg-stage").boundingBox();
     if (

@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { test } from "vitest";
-import { readUserFacingAgentEnabled } from "../screenshot-tooling/agent-runtime-flag.mjs";
+import { readUserFacingAgentEnabled } from "../agent-runtime-flag/agent-runtime-flag.mjs";
 
 const providerUrl = new URL(
   "../../src/agent/AgentRuntimeProvider.tsx",

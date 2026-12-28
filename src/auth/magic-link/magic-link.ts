@@ -6,6 +6,11 @@ import {
   auth0RedirectUri,
 } from "../config/authConfig";
 import { isAuthCallbackPath } from "../callback/auth-callback-path";
+import {
+  SignInError,
+  providerFailure,
+  providerFetch,
+} from "../sign-in-error/sign-in-error";
 
 type LoginWithRedirect = (options?: AuthLoginOptions) => Promise<void>;
 
@@ -45,7 +50,8 @@ export async function sendMagicLink(
   loginWithRedirect: LoginWithRedirect,
   fetchImpl: typeof fetch = fetch,
 ) {
-  if (!auth0Config) throw new Error("Auth0 is not configured.");
+  if (!auth0Config)
+    throw new SignInError("error", { reason: "config_missing" });
   const authorizeUrls: URL[] = [];
   await loginWithRedirect({
     appState: { returnTo },
@@ -60,7 +66,9 @@ export async function sendMagicLink(
     },
   });
   const authorizeUrl = authorizeUrls.at(0);
-  if (!authorizeUrl) throw new Error("Auth0 did not build a sign-in request.");
+  if (!authorizeUrl) {
+    throw new SignInError("error", { reason: "authorize_url_missing" });
+  }
 
   const authParams: Record<string, string> = {};
   for (const key of AUTHORIZE_PARAM_KEYS) {
@@ -74,7 +82,8 @@ export async function sendMagicLink(
   );
   if (transaction) localStorage.setItem(SAVED_TX_KEY, transaction);
 
-  const response = await fetchImpl(
+  const response = await providerFetch(
+    fetchImpl,
     `https://${auth0Config.domain}/passwordless/start`,
     {
       method: "POST",
@@ -88,16 +97,7 @@ export async function sendMagicLink(
       }),
     },
   );
-  if (!response.ok) {
-    const body = z
-      .object({ error_description: z.string() })
-      .safeParse(await response.json().catch(() => null));
-    throw new Error(
-      body.success
-        ? body.data.error_description
-        : `HTTP ${String(response.status)}`,
-    );
-  }
+  if (!response.ok) throw await providerFailure(response);
 }
 
 // Restores the SDK's own transaction verbatim, only when the callback state matches.

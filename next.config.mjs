@@ -1,4 +1,4 @@
-import { readUserFacingAgentEnabled } from "./scripts/screenshot-tooling/agent-runtime-flag.mjs";
+import { userFacingAgentEnabled } from "./scripts/agent-runtime-flag/agent-runtime-flag.mjs";
 
 const clientEnvironmentNames = [
   "VITE_AGENT_RUNTIME_ORIGIN",
@@ -29,8 +29,6 @@ const publicClientEnvironment = Object.fromEntries(
     process.env[name] ?? process.env[`NEXT_PUBLIC_${name}`],
   ]),
 );
-// The agent proxy only exists while the user-facing agent is on (src/agent/agentRuntime.ts).
-const userFacingAgentEnabled = readUserFacingAgentEnabled();
 const agentRuntimeOrigin =
   process.env.AGENT_RUNTIME_ORIGIN ??
   process.env.VITE_AGENT_RUNTIME_ORIGIN ??
@@ -62,6 +60,15 @@ const nextConfig = {
         source: "/.well-known/oauth-authorization-server",
         destination: "/api/oauth-authorization-server",
       },
+      ...(process.env.API_ORIGIN
+        ? [
+            {
+              source: "/api/v1/client-auth/diagnostics",
+              destination: `${process.env.API_ORIGIN}/api/v1/client-auth/diagnostics`,
+            },
+          ]
+        : []),
+      // The agent proxy only exists while the user-facing agent is on (src/agent/agentRuntime.ts).
       ...(userFacingAgentEnabled
         ? [
             {

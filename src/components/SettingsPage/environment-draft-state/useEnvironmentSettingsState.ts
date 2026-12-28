@@ -88,6 +88,7 @@ export function useEnvironmentSettingsState({
         name.trim(),
         prompt.trim(),
         setCreateError,
+        state,
       )
     ) {
       setCreateModalOpen(false);
