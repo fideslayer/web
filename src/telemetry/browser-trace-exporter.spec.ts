@@ -78,6 +78,18 @@ test("replacement receipts export only validated prior UUID and count metadata",
   ).toEqual({});
 });
 
+test("an artifact failure span keeps its fixed name and cause word only", () => {
+  const result = spans("artifact_failed", {
+    cause: "signedOut",
+    "url.full": secret,
+    "file.path": secret,
+  });
+  expect(result[0].name).toBe("artifact_failed");
+  expect(result[0].attributes).toEqual({ cause: "signedOut" });
+  expect(JSON.stringify(result)).not.toContain(secret);
+  expect(spans("artifact_failed", { cause: secret })[0].attributes).toEqual({});
+});
+
 test("a sign-in failure span keeps only fixed and bounded values", () => {
   const correlationId = "10000000-0000-4000-8000-000000000001";
   const result = spans("sign_in_failed", {
