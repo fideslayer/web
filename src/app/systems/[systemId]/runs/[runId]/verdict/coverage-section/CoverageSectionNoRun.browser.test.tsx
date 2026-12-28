@@ -13,9 +13,12 @@ const { routeParams, searchParams } = vi.hoisted(() => ({
   searchParams: new URLSearchParams({ sha: "a".repeat(40) }),
 }));
 
-vi.mock("next/navigation", () => ({
+vi.mock("next/navigation", async (importOriginal) => ({
+  ...(await importOriginal<object>()),
   useParams: () => routeParams,
   useSearchParams: () => searchParams,
+  usePathname: () => "/systems/s1/runs/r1/verdict",
+  useRouter: () => ({ push: () => {}, replace: () => {} }),
 }));
 
 vi.mock(
