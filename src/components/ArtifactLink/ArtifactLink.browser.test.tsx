@@ -31,4 +31,7 @@ test("shows the cause and trace code on screen when an artifact does not open", 
   await expect
     .element(page.getByText("Trace code", { exact: false }))
     .toBeVisible();
+  await expect
+    .element(page.getByText("The rest of this run is still here."))
+    .toBeVisible();
 });

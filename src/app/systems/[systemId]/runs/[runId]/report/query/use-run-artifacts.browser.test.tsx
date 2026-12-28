@@ -73,3 +73,30 @@ test("says when a Run is still loading and when it did not load", async () => {
   root.unmount();
   container.remove();
 });
+
+test("logs every failed Run, not only the first", async () => {
+  getEvidence.mockImplementation(() => Promise.reject(new Error("HTTP 500")));
+  const logged = vi.spyOn(console, "error").mockImplementation(() => {});
+  const container = document.createElement("div");
+  document.body.append(container);
+  const root = createRoot(container);
+  const client = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  });
+  root.render(
+    <QueryClientProvider client={client}>
+      <Count runIds={["bad1", "bad2"]} />
+    </QueryClientProvider>,
+  );
+  await expect.poll(() => container.textContent).toBe("failed");
+  await expect
+    .poll(
+      () =>
+        logged.mock.calls.filter(([text]) => text === "Artifact unavailable")
+          .length,
+    )
+    .toBe(2);
+  logged.mockRestore();
+  root.unmount();
+  container.remove();
+});
