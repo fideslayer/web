@@ -17,11 +17,12 @@ export function isUserFacingAgentEnabled(source) {
 // A rename or reformat of the declaration throws here, so the agent checks cannot switch off silently.
 export function readUserFacingAgentEnabled(sourceUrl = agentRuntimeSource) {
   const source = readFileSync(sourceUrl, "utf8");
-  if (!anyDeclaration.test(source))
+  const match = anyDeclaration.exec(source);
+  if (!match)
     throw new Error(
       "userFacingAgentEnabled declaration not found in src/agent/agentRuntime.ts",
     );
-  return isUserFacingAgentEnabled(source);
+  return match[1] === "true";
 }
 
 export const userFacingAgentEnabled = readUserFacingAgentEnabled();
