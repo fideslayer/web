@@ -62,7 +62,7 @@ export function gateStateOf(
   return { kind: "loading" };
 }
 
-function isNoRunError(error: unknown) {
+export function isNoRunError(error: unknown) {
   return (
     error instanceof ApiError &&
     error.status === 404 &&
