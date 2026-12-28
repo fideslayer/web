@@ -46,6 +46,9 @@ export function CoverageErrorState({
   const span = trace.getActiveSpan()?.spanContext();
   const keys = causeKeys(error, unknownStatus);
   const title = operationTitleKey(operation, keys.title);
+  // An operation with its own title also names the cause, unless the cause is only the general one.
+  const showCause =
+    title !== keys.title && keys.title !== "ui.coverage.errorTitle";
   useEffect(() => {
     console.error(operationLogText(operation), {
       traceCode,
@@ -71,6 +74,7 @@ export function CoverageErrorState({
       ) : (
         <h1 className="vcov-word vcov-word-error">{t(title)}</h1>
       )}
+      {showCause ? <p className="vcov-reason">{t(keys.title)}</p> : null}
       <p className="vcov-reason">{t(keys.body, keys.params)}</p>
       <p className="vcov-reason">{t("ui.coverage.errorCheer")}</p>
       <p className="vcov-kicker">

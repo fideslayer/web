@@ -17,6 +17,8 @@ type Read = {
 const refetch = vi.fn();
 let gate: { data?: unknown; refetch?: () => void } = {};
 let read: Read = { isError: false, refetch };
+// The read of the other run, which a pending gate can name.
+let otherRead: Read = { isError: false, refetch };
 // The error view that the section renders; its onRetry is the Try again button.
 let errorViewProps: { onRetry?: () => void } = {};
 
@@ -31,7 +33,7 @@ vi.mock("../../../../../../../AppHeader/AppHeader", () => ({
   AppHeader: () => <header data-mock="app-header" />,
 }));
 vi.mock("../../../../../../../queries/runDetails", () => ({
-  useRunEvidenceQuery: () => read,
+  useRunEvidenceQuery: (id: string) => (id === "r1" ? read : otherRead),
 }));
 vi.mock("next/link", () => ({
   default: ({ href, children }: { href: string; children: ReactNode }) => (
@@ -95,7 +97,59 @@ beforeEach(() => {
     refetch,
   };
   read = { data: evidence(PLAN_263), isError: false, refetch };
+  otherRead = { isError: false, refetch };
   errorViewProps = {};
+});
+
+it.each([
+  [
+    new ApiError("no", 404, "{}"),
+    "The registry does not know this run or commit",
+  ],
+  [new TypeError("Failed to fetch"), "We could not reach the registry"],
+])("names the cause under the run details title", (error, cause) => {
+  read = { data: undefined, isError: true, error, refetch };
+  const html = renderToStaticMarkup(<CoverageSection />);
+  expect(html).toContain("The run details could not be loaded");
+  expect(html).toContain(cause);
+});
+
+it("shows no cause line for a general run details failure", () => {
+  read = {
+    data: undefined,
+    isError: true,
+    error: new Error("bad shape"),
+    refetch,
+  };
+  const html = renderToStaticMarkup(<CoverageSection />);
+  expect(html).toContain("The run details could not be loaded");
+  expect(html).not.toContain("The verdict could not be loaded");
+});
+
+it("shows the run details error when the gate is pending and the other run runs", () => {
+  gate = {
+    data: {
+      status: "pending",
+      coverage: AUTH_SERVICE_263,
+      run_id: "run-other",
+    },
+    refetch,
+  };
+  otherRead = {
+    data: {
+      run: { id: "run-other", status: "running", plan: null, steps: [] },
+    },
+    isError: false,
+    refetch,
+  };
+  read = {
+    data: undefined,
+    isError: true,
+    error: new ApiError("boom", 500, ""),
+    refetch,
+  };
+  const html = renderToStaticMarkup(<CoverageSection />);
+  expect(html).toContain("The run details could not be loaded");
 });
 
 it("shows the approved plan once the run details are read", () => {

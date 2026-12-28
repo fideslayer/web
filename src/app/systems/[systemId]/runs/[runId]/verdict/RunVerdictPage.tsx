@@ -1,4 +1,5 @@
 import { useParams, useSearchParams } from "next/navigation";
+import { ApiError } from "../../../../../../api-client/apiClient";
 import { APP_PATHS } from "../../../../../paths";
 import { useRunEvidenceQuery } from "../../../../../queries/runDetails";
 import { readEnforcementOffParams } from "../../../enforcement-off/enforcement-off-params";
@@ -12,6 +13,7 @@ import {
 } from "./run-verdict-state";
 import { VerdictHeader } from "./header/VerdictHeader";
 import { RunVerdictView } from "./RunVerdictView";
+import { CoverageErrorState } from "./coverage-section/error-state/CoverageStates";
 
 export function RunVerdictPage() {
   const parameters = useParams<Record<string, string>>() ?? {};
@@ -23,12 +25,30 @@ export function RunVerdictPage() {
 
   const evidence = evidenceQuery.data;
   const isLoading = evidenceQuery.isPending && !evidenceQuery.isError;
+  const readFailed = evidenceQuery.isError && !evidence;
+  // Only a 404 means the registry has no such run. Other failed reads show their error.
+  const notFound =
+    readFailed &&
+    evidenceQuery.error instanceof ApiError &&
+    evidenceQuery.error.status === 404;
   const state: RunVerdictState | null = isLoading
     ? null
-    : evidenceQuery.isError && !evidence
+    : notFound
       ? "no-run"
-      : resolveRunVerdictState(evidence?.run, gate);
+      : readFailed
+        ? null
+        : resolveRunVerdictState(evidence?.run, gate);
   const reportQuery = useRunReportQuery(runId, state === "no-go");
+  if (readFailed && !notFound) {
+    return (
+      <CoverageErrorState
+        key={evidenceQuery.errorUpdatedAt}
+        operation="run details read"
+        error={evidenceQuery.error}
+        onRetry={() => void evidenceQuery.refetch()}
+      />
+    );
+  }
   const counts = state === "no-go" ? verdictCounts(reportQuery.data) : null;
   const runHref = APP_PATHS.systemRun(systemId, runId);
   const reportHref = withSearch(
