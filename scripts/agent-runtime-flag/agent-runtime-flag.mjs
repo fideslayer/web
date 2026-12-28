@@ -14,11 +14,11 @@ export function isUserFacingAgentEnabled(source) {
   return enabledDeclaration.test(source);
 }
 
-// A rename or reformat of the declaration throws here, so the agent checks cannot switch off silently.
-export class AgentFlagDeclarationError extends Error {
+class AgentFlagDeclarationError extends Error {
   code = "AGENT_FLAG_DECLARATION_NOT_FOUND";
 }
 
+// A rename or reformat of the declaration throws here, so the agent checks cannot switch off silently.
 export function readUserFacingAgentEnabled(sourceUrl = agentRuntimeSource) {
   const source = readFileSync(sourceUrl, "utf8");
   const match = anyDeclaration.exec(source);

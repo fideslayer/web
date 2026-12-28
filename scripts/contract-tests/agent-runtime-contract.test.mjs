@@ -225,10 +225,10 @@ test("the agent flag helper fails loudly when the declaration is renamed or refo
       await writeFile(file, `${text}\n`);
       const url = pathToFileURL(file);
       if (expected === null) {
-        assert.throws(
-          () => readUserFacingAgentEnabled(url),
-          /declaration not found/,
-        );
+        assert.throws(() => readUserFacingAgentEnabled(url), {
+          code: "AGENT_FLAG_DECLARATION_NOT_FOUND",
+          message: /declaration not found/,
+        });
       } else {
         assert.equal(readUserFacingAgentEnabled(url), expected);
       }
