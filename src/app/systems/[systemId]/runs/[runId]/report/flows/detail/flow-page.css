@@ -49,9 +49,9 @@
   list-style: none;
   border-top: var(--fl-stroke-width-default) solid currentColor;
 }
-
 .flow-page-evidence {
-  padding: 0;
+  padding: 0 var(--fl-layout-space-2);
+  width: 100%;
   background: none;
   border: 0;
 }

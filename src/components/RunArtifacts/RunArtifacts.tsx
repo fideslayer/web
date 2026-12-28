@@ -24,16 +24,13 @@ export function RunArtifacts({ rows, pending, failed }: ArtifactList) {
       ) : null}
       {rows.length > 0 ? (
         <ul className="run-artifacts">
-          {rows.map(({ key, title, stepKey, artifact }) => {
+          {rows.map(({ key, title, artifact }) => {
             const url = artifact?.url;
             const type = artifact?.content_type ?? "";
             return (
               <li key={key}>
                 <p>
                   <b>{title}</b>
-                  {stepKey ? (
-                    <small>{t("ui.runArtifacts.step", stepKey)}</small>
-                  ) : null}
                 </p>
                 {/* shortcut: each shown image and video loads its whole file, the registry has no Range support; load on demand when reports hold many large videos. */}
                 {url && /^(image|video)\//.test(type) ? (
