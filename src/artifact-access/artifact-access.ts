@@ -11,6 +11,7 @@ import {
 
 export type { ArtifactCause, ArtifactFailure } from "./artifact-failure";
 export {
+  ArtifactError,
   causeOf,
   causeOfStatus,
   failureOf,

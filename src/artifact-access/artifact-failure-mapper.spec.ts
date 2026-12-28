@@ -1,3 +1,5 @@
+import { trace } from "@opentelemetry/api";
+import { WebTracerProvider } from "@opentelemetry/sdk-trace-web";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 afterEach(() => {
@@ -73,5 +75,20 @@ describe("one failure mapper for the file read and the list read", () => {
       .catch((caught: unknown) => caught);
 
     expect(access.failureOf(error).reason).toBe("broken");
+  });
+});
+
+describe("the code on the screen is the trace of the recorded span", () => {
+  afterEach(() => trace.disable());
+
+  it("gives the code, the trace id and the span id of one span", async () => {
+    new WebTracerProvider().register();
+    const access = await import("./artifact-access");
+
+    const failure = access.failureOf(new TypeError("Failed to fetch"));
+
+    expect(failure.traceId).toMatch(/^[0-9a-f]{32}$/);
+    expect(failure.spanId).toMatch(/^[0-9a-f]{16}$/);
+    expect(failure.traceCode).toBe(failure.traceId?.slice(0, 12).toUpperCase());
   });
 });

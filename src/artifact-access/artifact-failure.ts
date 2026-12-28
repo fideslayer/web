@@ -4,7 +4,10 @@ import {
   RegistryAccessError,
   RegistrySignedOutError,
 } from "../registry/registry-errors";
-import { newTraceCode, registryTraceId } from "../observability/trace-code";
+import {
+  recordFailureSpan,
+  registryTraceId,
+} from "../observability/trace-code";
 
 export type ArtifactCause =
   | "signedOut"
@@ -15,8 +18,13 @@ export type ArtifactCause =
   | "offline"
   | "broken";
 
-/** Why a file did not load, and the code that ties the screen to the log. */
-export type ArtifactFailure = { reason: ArtifactCause; traceCode: string };
+/** Why a file did not load, and the code and span ids that tie the screen to the log and the trace. */
+export type ArtifactFailure = {
+  reason: ArtifactCause;
+  traceCode: string;
+  traceId: string | null;
+  spanId: string | null;
+};
 
 export class ArtifactError extends Error {
   readonly reason: ArtifactCause;
@@ -51,17 +59,30 @@ export function causeOf(error: unknown): ArtifactCause {
   return "broken";
 }
 
+// Records the failure as an artifact_failed span. The span carries the cause word only.
 export function failureOf(error: unknown): ArtifactFailure {
+  const reason = causeOf(error);
   const registryTrace =
     error instanceof ArtifactError
       ? error.registryTraceId
       : error instanceof ApiError
         ? registryTraceId(error.body)
         : null;
-  return { reason: causeOf(error), traceCode: registryTrace ?? newTraceCode() };
+  const span = recordFailureSpan("artifact_failed", reason);
+  return {
+    reason,
+    traceCode: registryTrace ?? span.traceCode,
+    traceId: span.traceId,
+    spanId: span.spanId,
+  };
 }
 
-// The log holds the cause and the trace code only. Never the token, a header or the response body.
+// The log holds the cause, the trace code and the span ids only. Never the token, a header or the response body.
 export function logArtifactFailure(failure: ArtifactFailure): void {
-  console.error("Artifact unavailable", failure);
+  console.error("Artifact unavailable", {
+    reason: failure.reason,
+    traceCode: failure.traceCode,
+    trace_id: failure.traceId,
+    span_id: failure.spanId,
+  });
 }
