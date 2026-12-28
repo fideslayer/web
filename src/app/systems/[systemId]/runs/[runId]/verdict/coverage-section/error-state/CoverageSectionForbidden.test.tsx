@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, expect, it, vi } from "vitest";
-import { ApiError } from "../../../../../../../api-client/apiClient";
-import { CoverageSection } from "./CoverageSection";
+import { ApiError } from "../../../../../../../../api-client/apiClient";
+import { CoverageSection } from "../CoverageSection";
 
 let gate: { isError: boolean; error?: unknown } = { isError: false };
 const start = {
@@ -15,20 +15,20 @@ vi.mock("next/navigation", () => ({
   useParams: () => ({ systemId: "s1", runId: "r1" }),
   useSearchParams: () => new URLSearchParams("sha=" + "a".repeat(40)),
 }));
-vi.mock("../../../../../../../i18n", () => ({
+vi.mock("../../../../../../../../i18n", () => ({
   useTranslation: () => ({ locale: "en" }),
 }));
-vi.mock("../../../../../../AppHeader/AppHeader", () => ({
+vi.mock("../../../../../../../AppHeader/AppHeader", () => ({
   AppHeader: () => <header data-mock="app-header" />,
 }));
-vi.mock("../../../../../../queries/runDetails", () => ({
+vi.mock("../../../../../../../queries/runDetails", () => ({
   useRunEvidenceQuery: () => ({ data: undefined }),
 }));
-vi.mock("../RunVerdictPage", () => ({
+vi.mock("../../RunVerdictPage", () => ({
   RunVerdictPage: () => <p data-mock="older-verdict-page" />,
 }));
-vi.mock("./coverage-queries", async (importActual) => ({
-  ...(await importActual<typeof import("./coverage-queries")>()),
+vi.mock("../coverage-queries", async (importActual) => ({
+  ...(await importActual<typeof import("../coverage-queries")>()),
   useCoverageQuery: () => gate,
   useStartMissingRuns: () => start,
 }));
