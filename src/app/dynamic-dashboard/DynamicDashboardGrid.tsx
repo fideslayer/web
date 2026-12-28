@@ -13,7 +13,7 @@ import { createClockPlugin } from "./plugins/clock/create-clock-plugin";
 import { createFourActionsPlugin } from "./plugins/four-actions/create-four-actions-plugin";
 import { createWorkspaceSystemsPlugin } from "./plugins/workspace-systems/create-workspace-systems-plugin";
 import { useDashboardViewport } from "./use-dashboard-viewport";
-import type { DashboardBlock } from "./dashboard-state";
+import type { DashboardBlock } from "./state/dashboard-state";
 import { DashboardAgentScrollGuard } from "./scroll/dashboard-agent-scroll-guard";
 
 export function DynamicDashboardGrid({

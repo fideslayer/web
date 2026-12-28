@@ -10,7 +10,10 @@ import type { ReactNode } from "react";
 import { useWorkspacesQuery } from "../app/queries/workspaces/useWorkspacesQuery";
 import { UnauthorizedWorkspaceRequestError } from "../generated/auth-service-client";
 import type { components } from "../generated/auth-service";
-import { setActiveRegistryWorkspace } from "../registry/registry-access";
+import {
+  setActiveRegistryWorkspace,
+  setRegistryWorkspaceUnavailable,
+} from "../registry/registry-access";
 
 type Workspace = components["schemas"]["Workspace"];
 
@@ -77,6 +80,17 @@ export function WorkspaceContextProvider({
         : (workspaceIds[0] ?? null),
     );
   }, [workspaceIds]);
+
+  // The list retries without end. Three failures take as long as the registry query retries do.
+  const workspacesUnavailable =
+    !fallbackWorkspaces &&
+    workspaceIds.length === 0 &&
+    (workspacesQuery.isSuccess ||
+      workspacesQuery.isError ||
+      workspacesQuery.failureCount >= 3);
+  useLayoutEffect(() => {
+    setRegistryWorkspaceUnavailable(workspacesUnavailable);
+  }, [workspacesUnavailable]);
 
   // Layout effect: registry queries start in passive effects, so the workspace must be set first.
   useLayoutEffect(() => {

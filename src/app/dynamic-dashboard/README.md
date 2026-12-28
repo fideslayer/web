@@ -156,7 +156,7 @@ The workspace-systems grid stories render the production grid and plugin with
 explicitly labeled cached fixture systems, including Hebrew RTL. Isolated states
 remain in the block stories; all generated images live in the plugin folder.
 
-`DashboardState.browser.test.tsx` streams real `STATE_SNAPSHOT` SSE bytes through
+`browser-tests/DashboardState.browser.test.tsx` streams real `STATE_SNAPSHOT` SSE bytes through
 HttpAgent and CopilotKit; its HTTP runtime is a **protocol fixture**, not a real
 Postgres/backend E2E. Clock and geometry tests run in Chromium. Parent delivery
 must separately verify the runtime tools and persisted checkpoints end to end.

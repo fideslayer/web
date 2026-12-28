@@ -10,19 +10,19 @@ import {
 import {
   ADDITIONAL_TRANSLATIONS,
   type AdditionalTranslationKey,
-} from "./additional.translation";
+} from "./additional-bundles/additional.translation";
 import {
   WORKFLOW_TRANSLATIONS,
   type WorkflowTranslationKey,
-} from "./workflow.translation";
+} from "./workflow-translations/workflow.translation";
 import {
   SETUP_DESCRIPTION_TRANSLATIONS,
   type SetupDescriptionTranslationKey,
-} from "./setup-description.translation";
+} from "./setup-description-translations/setup-description.translation";
 import {
   ONBOARDING_TRANSLATIONS,
   type OnboardingTranslationKey,
-} from "./onboarding.translation";
+} from "./onboarding-translations/onboarding.translation";
 import {
   WORKSPACE_REPORT_TRANSLATIONS,
   type WorkspaceReportTranslationKey,
@@ -30,7 +30,7 @@ import {
 import {
   AGENT_TRANSLATIONS,
   type AgentTranslationKey,
-} from "./agent.translation";
+} from "./agent-translations/agent.translation";
 export type Locale = "en" | "es" | "he" | "hi";
 const ENGLISH_TRANSLATIONS = {
   "app.auth.checkingSession.detail": "Preparing secure access to FidesLayer.",

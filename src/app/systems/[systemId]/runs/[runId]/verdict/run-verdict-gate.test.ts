@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ApiError } from "../../../../../../apiClient";
+import { ApiError } from "../../../../../../api-client/apiClient";
 import { gateStateOf } from "./run-verdict-gate";
 
 describe("gateStateOf", () => {

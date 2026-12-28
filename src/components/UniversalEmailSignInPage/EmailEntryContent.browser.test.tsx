@@ -2,7 +2,7 @@ import { MantineProvider } from "@mantine/core";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, test } from "vitest";
 import { page } from "vitest/browser";
-import { EMAIL_SIGN_IN_COPY } from "../../auth/email-sign-in-copy";
+import { EMAIL_SIGN_IN_COPY } from "../../auth/email-sign-in/email-sign-in-copy";
 import { I18nProvider } from "../../i18n";
 import { EmailEntryContent } from "./EmailEntryContent";
 

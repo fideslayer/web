@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { EnvironmentPromptDraft } from "../../RunSetupPage/runEnvironment";
-import { defaultEnvironmentPrompts } from "../../RunSetupPage/environmentPreferences";
+import { defaultEnvironmentPrompts } from "../../RunSetupPage/environment-preferences/environmentPreferences";
 import { useWriteEnvironmentPromptsMutation } from "../../../app/queries/systems";
 import { validateEnvironmentPromptDrafts } from "./environmentSettingsHelpers";
 import type { EnvironmentSettingsState } from "./environmentSettingsDraftActions";

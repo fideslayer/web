@@ -7,8 +7,7 @@
 }
 
 .app-frame-skeleton > span {
-  background: var(--fl-color-bg-inset);
-  border-radius: var(--fl-layout-radius-md);
+  background: var(--fl-color-rule);
   height: var(--fl-layout-space-4);
 }
 

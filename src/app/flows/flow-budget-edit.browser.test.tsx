@@ -10,7 +10,7 @@ import { FlowPage } from "./[flowId]/page";
 import {
   measureFlowInstructions,
   prepareFlowInstructionsLayout,
-} from "../../components/FlowForm/flow-instructions-budget";
+} from "../../components/FlowForm/instructions-budget/flow-instructions-budget";
 
 vi.mock("../../api", { spy: true });
 vi.mock("../hooks", () => ({ useAppSelector: () => false }));

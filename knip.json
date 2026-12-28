@@ -3,7 +3,7 @@
   "entry": [
     "lint-staged.pre-commit.config.mjs",
     "scripts/pre-push/pre-push-scope.mjs",
-    "src/agent/thread-reload-fixture.tsx",
+    "src/agent/thread-reload/thread-reload-fixture.tsx",
     "vitest.i18n-failure.config.ts"
   ],
   "ignoreBinaries": ["linecheck"],
@@ -11,9 +11,9 @@
     "src/generated/**": ["exports", "types"],
     "src/apiTypes.ts": ["types"],
     "src/components/ReportTemplateEditor/reportTemplate.ts": ["exports"],
-    "src/components/RunSetupPage/ChangeContextSetup.tsx": ["files"],
-    "src/components/RunSetupPage/FlowBundleSetup.tsx": ["files"],
-    "src/components/RunSetupPage/SetupHelp.tsx": ["exports"],
+    "src/components/RunSetupPage/setup-steps/ChangeContextSetup.tsx": ["files"],
+    "src/components/RunSetupPage/setup-steps/FlowBundleSetup.tsx": ["files"],
+    "src/components/RunSetupPage/setup-steps/SetupHelp.tsx": ["exports"],
     "src/components/RunSetupPage/runEnvironment.ts": ["exports"],
     "src/components/RunSetupPage/runSetupValidation.ts": ["files"],
     "pages/api/runtime-config.next.ts": ["files"]

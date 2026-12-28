@@ -1,12 +1,14 @@
 import type { NextApiRequest, NextApiResponse } from "next";
-import { publicAuthServiceOrigin } from "../../src/auth-service-origin";
 import { sendRuntimeScript } from "../../src/runtime/runtime-config";
+import { publicAuthServiceOrigin } from "../../src/auth-service/auth-service-origin";
 
 // Public browser settings. Only the auth-service origin is exposed; no customer registry data passes here.
 export default function runtimeConfig(
   _: NextApiRequest,
   response: NextApiResponse,
 ) {
+  // AUTH_SERVICE_PUBLIC_ORIGIN wins over AUTH_SERVICE_ORIGIN. publicAuthServiceOrigin returns "" when
+  // the value is unset, unparsable or not https (plain http only for localhost or 127.0.0.1 outside production).
   const authServiceOrigin = publicAuthServiceOrigin(
     process.env.AUTH_SERVICE_PUBLIC_ORIGIN || process.env.AUTH_SERVICE_ORIGIN,
   );

@@ -1,0 +1,55 @@
+import type { ReadinessEntry } from "../sections/ReportSections";
+import { useTranslation } from "../../../i18n";
+
+export function EvidenceGapCallout({ items }: { items: ReadinessEntry[] }) {
+  const { t } = useTranslation();
+  const gaps = evidenceGaps(items);
+  if (gaps.length === 0) {
+    return (
+      <div className="evidence-gap-callout ready">
+        <strong>{t("ui.report.decisionReadyEvidence")}</strong>
+      </div>
+    );
+  }
+
+  const primaryGap = gaps[0];
+
+  return (
+    <div className="evidence-gap-callout needs-evidence">
+      <div>
+        <strong>
+          {String(gaps.length)} {t("ui.report.requiredEvidence")}
+        </strong>
+        <span>{primaryGap.label}</span>
+      </div>
+      <details>
+        <summary>{t("ui.report.why")}</summary>
+        <p>{gapCopy(primaryGap, t)}</p>
+        {gaps.length > 1 ? (
+          <p>
+            {String(gaps.length - 1)} {t("ui.report.requiredEvidenceReadiness")}
+          </p>
+        ) : null}
+      </details>
+    </div>
+  );
+}
+
+function evidenceGaps(items: ReadinessEntry[]) {
+  return items.filter(
+    (item) =>
+      item.requirement !== "optional" &&
+      ["missing", "blocked", "warning"].includes(item.status),
+  );
+}
+
+function gapCopy(
+  item: ReadinessEntry,
+  t: (
+    key: "ui.report.requiredEvidence" | "ui.report.headlineIncomplete",
+  ) => string,
+) {
+  if (item.reason) return item.reason;
+  if (item.status === "warning") return t("ui.report.requiredEvidence");
+  return t("ui.report.headlineIncomplete");
+}

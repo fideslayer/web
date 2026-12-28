@@ -2,7 +2,7 @@ import { Menu } from "@mantine/core"; // screenshot-policy: nonvisual-navigation
 import { MoreHorizontal, Settings } from "lucide-react";
 import Link from "next/link";
 import { useTranslation } from "../../i18n";
-import { type SystemSetupAction } from "./systemSetupAction";
+import { type SystemSetupAction } from "./setup-action/systemSetupAction";
 import type { SystemOverviewCard as SystemOverviewCardData } from "./systemOverviewTypes";
 
 interface SystemOverviewCardProps {

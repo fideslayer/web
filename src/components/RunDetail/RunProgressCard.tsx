@@ -2,7 +2,7 @@ import type { Evidence, RunProgressItem } from "../../api";
 import { AlertCircle, CheckCircle2, LoaderCircle } from "lucide-react";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 import { useTranslation } from "../../i18n";
-import "./run-progress-card.css";
+import "./styles/run-progress-card.css";
 
 type PhaseState = RunProgressItem["state"];
 

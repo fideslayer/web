@@ -1,5 +1,5 @@
 import type { AuthTokenOptions } from "../session/auth-session-types";
-import { assistantAuthorizationScope } from "../authConfig";
+import { assistantAuthorizationScope } from "../config/authConfig";
 import { useRefreshingAccessToken } from "../use-refreshing-access-token";
 
 type GetAccessToken = (options?: AuthTokenOptions) => Promise<string>;

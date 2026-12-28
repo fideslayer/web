@@ -2,7 +2,7 @@ import { Button } from "@mantine/core";
 import Link from "next/link";
 import { useTranslation } from "../../../../i18n";
 import { APP_PATHS } from "../../../paths";
-import { systemReportCreationPath } from "../../../system-report-navigation";
+import { systemReportCreationPath } from "../../../navigation-paths/system-report-navigation";
 
 type SystemReportCreationActionProps = {
   returnPath: string;

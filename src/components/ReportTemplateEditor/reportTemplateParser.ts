@@ -1,4 +1,4 @@
-import { isRecord } from "../../type-guards"; // screenshot-policy: nonvisual-query-rewire
+import { isRecord } from "../../guards/type-guards"; // screenshot-policy: nonvisual-query-rewire
 import type {
   ReportAnswerType,
   ReportBlockType,

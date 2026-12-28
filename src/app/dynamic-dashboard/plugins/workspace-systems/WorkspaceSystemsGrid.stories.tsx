@@ -109,6 +109,10 @@ async function expandFixture({
 }
 export const CompactUnselected: Story = {};
 export const CompactSelected: Story = { play: selectFixture };
+export const CompactSelectedLight: Story = {
+  parameters: { colorScheme: "light" },
+  play: selectFixture,
+};
 export const CompactHebrew: Story = {
   args: { locale: "he" },
   play: selectFixture,

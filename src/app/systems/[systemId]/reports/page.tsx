@@ -10,18 +10,18 @@ import {
 import { useParams, usePathname, useSearchParams } from "next/navigation";
 import { useWorkspaceContext } from "../../../../auth/workspace-context";
 import { useTranslation } from "../../../../i18n";
-import { newSystemFlowPath } from "../../../flow-navigation";
-import { workspaceIdForRoute } from "../../../route-workspace";
+import { newSystemFlowPath } from "../../../navigation-paths/flow-navigation";
+import { workspaceIdForRoute } from "../../../workspace-routing/route-workspace";
 import {
   useFlowsQuery,
   useSystemReportsQuery,
 } from "../../../queries/flowsAndRuns";
-import { ReportCatalogSearchControls } from "./ReportCatalogSearchControls";
-import { SystemReportCatalogItem } from "./SystemReportCatalogItem";
+import { ReportCatalogSearchControls } from "./catalog/ReportCatalogSearchControls";
+import { SystemReportCatalogItem } from "./catalog/SystemReportCatalogItem";
 import { SystemReportCreationAction } from "./SystemReportCreationAction";
 import { SystemReportEmptyState } from "./SystemReportEmptyState";
 import { SystemReportFlowCreationAction } from "./SystemReportFlowCreationAction";
-import { useSystemReportCatalogFilters } from "./useSystemReportCatalogFilters";
+import { useSystemReportCatalogFilters } from "./catalog/useSystemReportCatalogFilters";
 
 export function SystemReportsPage() {
   const { t } = useTranslation();

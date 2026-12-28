@@ -1,6 +1,6 @@
 import { Stack } from "@mantine/core";
 import { useState } from "react";
-import type { SystemMemberRole } from "../../../../systemAccessTypes";
+import type { SystemMemberRole } from "../../../../system-access/systemAccessTypes";
 import { useTranslation } from "../../../../i18n";
 import {
   useRemoveSystemMemberMutation,

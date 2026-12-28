@@ -1,11 +1,11 @@
 .capture-item small,
 .capture-item em {
-  color: var(--fl-color-text-muted);
+  color: var(--fl-color-muted);
   font-size: var(--fl-typography-font-size-body-xs);
   font-style: normal;
 }
 .capture-item a {
-  color: var(--fl-color-link-default);
+  color: var(--fl-color-ink);
   font-size: var(--fl-typography-font-size-body-sm);
 }
 .timeline-list {
@@ -17,28 +17,29 @@
   padding: 0;
 }
 .timeline-list li {
-  background: var(--fl-color-bg-subtle);
-  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
-  border-radius: var(--fl-layout-radius-md);
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  color: var(--fl-color-ink);
   display: grid;
   gap: var(--fl-layout-space-1);
   padding: var(--fl-layout-space-2-5) var(--fl-layout-space-3);
 }
 .timeline-list span,
 .timeline-list small {
-  color: var(--fl-color-text-muted);
+  color: var(--fl-color-muted);
   font-size: var(--fl-typography-font-size-body-xs);
 }
 .timeline-list a {
-  color: var(--fl-color-link-default);
+  color: var(--fl-color-ink);
   font-size: var(--fl-typography-font-size-body-sm);
+  text-decoration: underline;
 }
 .comparison-card,
 .comparison-summary,
 .comparison-changes li {
-  background: var(--fl-color-bg-subtle);
-  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
-  border-radius: var(--fl-layout-radius-md);
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  color: var(--fl-color-ink);
   padding: var(--fl-layout-space-2-5) var(--fl-layout-space-3);
 }
 .comparison-card {
@@ -47,17 +48,17 @@
   gap: var(--fl-layout-space-2);
   margin-bottom: var(--fl-layout-space-2-5);
 }
-.comparison-card.improved {
-  border-color: var(--fl-color-status-success-border);
+.comparison-card.improved > strong {
+  color: var(--fl-color-go);
 }
-.comparison-card.regressed {
-  border-color: var(--fl-color-status-danger-border-strong);
+.comparison-card.regressed > strong {
+  color: var(--fl-color-nogo);
 }
 .comparison-card span,
 .comparison-card small,
 .comparison-changes span,
 .comparison-link-group {
-  color: var(--fl-color-text-muted);
+  color: var(--fl-color-muted);
   font-size: var(--fl-typography-font-size-body-xs);
 }
 .comparison-grid {

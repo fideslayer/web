@@ -12,7 +12,7 @@ import { FlowGoalStep } from "../../components/FlowForm/FlowGoalStep/FlowGoalSte
 import {
   measureFlowInstructions,
   prepareFlowInstructionsLayout,
-} from "../../components/FlowForm/flow-instructions-budget";
+} from "../../components/FlowForm/instructions-budget/flow-instructions-budget";
 
 vi.mock("../../api", { spy: true });
 let root: ReturnType<typeof createRoot> | undefined;

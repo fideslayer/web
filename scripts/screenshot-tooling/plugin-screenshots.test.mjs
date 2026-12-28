@@ -86,7 +86,7 @@ test("the indexed story inventory cannot omit a plugin", () => {
   );
 });
 
-test("story screenshots allow only components and dashboard plugins with stable colocated paths", () => {
+test("story screenshots allow only components and app routes with stable colocated paths", () => {
   assert.equal(
     storyScreenshotPath(webRoot, story),
     resolve(webRoot, clock, "screenshots/utc.png"),
@@ -99,10 +99,10 @@ test("story screenshots allow only components and dashboard plugins with stable 
     resolve(webRoot, "src/components/Clock/screenshots/utc.png"),
   );
   for (const importPath of [
-    "./src/app/Other.stories.tsx",
+    "./src/Other.stories.tsx",
+    "./src/app-other/Clock.stories.tsx",
     "./src/components-other/Clock.stories.tsx",
-    `./${dashboardPluginsRoot}-other/Clock.stories.tsx`,
-    `./${clock}/../../../Outside.stories.tsx`,
+    `./${clock}/../../../../Outside.stories.tsx`,
     "../src/components/Clock.stories.tsx",
   ]) {
     assert.throws(

@@ -1,0 +1,71 @@
+.user-facing-agent {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Component geometry uses pixel units for exact chat control sizing. */
+/* stylelint-disable unit-disallowed-list */
+.user-facing-agent-chat {
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.user-facing-agent-chat .copilotKitChat {
+  background: var(--fl-color-paper);
+  color: var(--fl-color-ink);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.user-facing-agent-chat [data-testid="copilot-welcome-screen"] {
+  background: var(--fl-color-paper);
+  color: var(--fl-color-ink);
+  min-height: 0;
+}
+
+.user-facing-agent-chat [data-testid="copilot-welcome-screen"] * {
+  background-color: transparent;
+}
+
+.user-facing-agent-chat [data-testid="copilot-welcome-screen"] h1 {
+  color: var(--fl-color-ink);
+}
+
+.user-facing-agent-chat
+  [data-testid="copilot-welcome-screen"]
+  > div
+  > div:last-child {
+  color: var(--fl-color-muted);
+}
+
+.user-facing-agent-chat [data-testid="copilot-welcome-screen"] > div {
+  height: 100%;
+}
+
+/* CopilotKit v2 wrappers need product surfaces to prevent white bands in dark mode. */
+.user-facing-agent-chat [data-testid="copilot-message-list"],
+.user-facing-agent-chat [data-testid="copilot-user-message"],
+.user-facing-agent-chat
+  [data-testid="copilot-input-overlay"]
+  > div:first-child {
+  background: var(--fl-color-paper) !important;
+  color: var(--fl-color-ink);
+}
+
+/* User messages get a heavy ink rule above them; agent messages get a hairline. */
+.user-facing-agent-chat [data-testid="copilot-user-message"] > div:first-child {
+  background: var(--fl-color-paper) !important;
+  border-block-start: var(--fl-stroke-width-strong) solid var(--fl-color-ink);
+  border-radius: 0 !important;
+  color: var(--fl-color-ink);
+}

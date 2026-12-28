@@ -12,7 +12,7 @@ import {
   auth0Config,
   auth0RedirectUri,
   authProviderKind,
-} from "../authConfig";
+} from "../config/authConfig";
 
 type Authorization = {
   enabled: boolean;

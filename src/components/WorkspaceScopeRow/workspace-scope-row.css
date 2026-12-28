@@ -23,6 +23,9 @@
   text-decoration: underline;
   text-transform: uppercase;
 }
+.workspace-scope-row-remove:dir(rtl) {
+  letter-spacing: 0;
+}
 .workspace-scope-row-remove:focus-visible {
   outline: var(--fl-stroke-width-focus) solid var(--fl-color-focus-ring);
   outline-offset: var(--fl-stroke-width-focus);

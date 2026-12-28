@@ -20,7 +20,9 @@ test("workspace creation has a dedicated user-scoped route", () => {
   const routeScreenshots = readRoot(
     "scripts/route-manifest/route-screenshot-manifest.mjs",
   );
-  const workspaceUrlSynchronizer = read("app/WorkspaceUrlSynchronizer.tsx");
+  const workspaceUrlSynchronizer = read(
+    "app/authenticated-shell/WorkspaceUrlSynchronizer.tsx",
+  );
 
   assert.match(
     paths,

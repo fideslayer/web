@@ -3,7 +3,7 @@ import {
   systemReportCreationContext,
   systemReportPath,
   workspaceSystemReportPath,
-} from "../../system-report-navigation";
+} from "../../navigation-paths/system-report-navigation";
 
 export function createdReportPath(
   workspaceId: string,

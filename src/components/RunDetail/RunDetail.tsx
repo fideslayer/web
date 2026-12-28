@@ -1,11 +1,11 @@
 import { useState } from "react";
 import type { Flow } from "../../api";
-import { isRegistryArtifact } from "../../artifact-access";
+import { isRegistryArtifact } from "../../artifact-access/artifact-access";
 import {
   useReviewRunMutation,
   useRunEvidenceQuery,
 } from "../../app/queries/runDetails";
-import { LOCAL_STORAGE_KEYS } from "../../localStorageKeys";
+import { LOCAL_STORAGE_KEYS } from "../../local-storage/localStorageKeys";
 import { runStatusLabel } from "../../run-types/runStatus";
 import { HelpLabel, HelpTooltip } from "../HelpTooltip/HelpTooltip";
 import { DeleteRunButton, ExecutionActions, StopRunButton } from "../RunDetailActions";
@@ -90,7 +90,7 @@ export function RunDetail({
         )}
         {typeof run.agent_result === "number" && (
           <span className="decision agent-score">
-            <HelpLabel help={t("ui.runs.agent")}>{t("ui.runs.agent")}</HelpLabel>
+            <HelpLabel help={t("ui.runs.agentLabel")}>{t("ui.runs.agentLabel")}</HelpLabel>
             : {run.agent_result.toFixed(2)}
           </span>
         )}

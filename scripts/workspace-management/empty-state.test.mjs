@@ -8,7 +8,9 @@ const read = (path) => readFileSync(join(root, "src", path), "utf8");
 
 test("an authenticated user with a successfully empty Workspace query is sent to creation", () => {
   const context = read("auth/workspace-context.tsx");
-  const synchronizer = read("app/WorkspaceUrlSynchronizer.tsx");
+  const synchronizer = read(
+    "app/authenticated-shell/WorkspaceUrlSynchronizer.tsx",
+  );
 
   assert.match(
     context,

@@ -1,5 +1,5 @@
 import { useTranslation } from "../../i18n";
-import { MCP_AUTHORIZATION_COPY } from "./mcp-authorization-copy";
+import { MCP_AUTHORIZATION_COPY } from "./copy/mcp-authorization-copy";
 import { APP_PATHS } from "../../app/paths";
 import { McpAuthorizationFrame } from "./McpAuthorizationFrame";
 

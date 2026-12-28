@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { MobileAgentLauncher } from "../MobileAgentLauncher";
+import { MobileAgentLauncher } from "../mobile-launcher/MobileAgentLauncher";
 
 const meta = {
   title: "Agent/MobileAgentLauncher",

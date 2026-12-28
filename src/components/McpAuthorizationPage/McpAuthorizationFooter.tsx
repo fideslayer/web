@@ -4,9 +4,9 @@ import {
   sendDecision,
   type AccessPreset,
   type AuthorizationRequest,
-} from "../../auth/mcp-authorization-request";
+} from "../../auth/mcp-authorization/mcp-authorization-request";
 import { useTranslation } from "../../i18n";
-import { MCP_AUTHORIZATION_COPY } from "./mcp-authorization-copy";
+import { MCP_AUTHORIZATION_COPY } from "./copy/mcp-authorization-copy";
 
 // The footer sends the decision to the gateway only. Allow and Deny are the only ways out.
 export function McpAuthorizationFooter({

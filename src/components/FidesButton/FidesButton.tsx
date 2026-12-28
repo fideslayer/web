@@ -3,10 +3,6 @@ import type { ComponentPropsWithoutRef } from "react";
 
 export type FidesButtonProps = ButtonProps & ComponentPropsWithoutRef<"button">;
 
-export function FidesButton({
-  size = "sm",
-  radius = "md",
-  ...props
-}: FidesButtonProps) {
-  return <Button size={size} radius={radius} {...props} />;
+export function FidesButton({ size = "sm", ...props }: FidesButtonProps) {
+  return <Button size={size} {...props} />;
 }

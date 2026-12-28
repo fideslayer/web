@@ -6,7 +6,7 @@ import { MemoryRouter } from "react-router-dom";
 import { afterEach, expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { store } from "../../app/store";
-import { AuthSessionProvider } from "../../auth/auth-session-context";
+import { AuthSessionProvider } from "../../auth/session/auth-session-context";
 import { WorkspaceContextProvider } from "../../auth/workspace-context";
 import {
   agentRuntimeAvailable,

@@ -8,7 +8,7 @@ export type {
   Validation,
 } from "./apiTypes";
 export type { TokenAttributeProfile } from "./api-modules/systems";
-export { setAccessTokenProvider } from "./apiClient";
+export { setAccessTokenProvider } from "./api-client/apiClient";
 
 import { runApi } from "./api-modules/apiRuns";
 import { systemApi } from "./api-modules/systems";

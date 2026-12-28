@@ -1,14 +1,17 @@
-import { requestApi } from "../apiClient";
+import { requestApi } from "../api-client/apiClient";
 import {
   normalizeEnvironmentSettings,
   serializeEnvironmentSettings,
-} from "../environmentSettingsNormalization";
+} from "../environment-settings/environmentSettingsNormalization";
 import type {
   EnvironmentSettings,
   EnvironmentSettingsResponse,
 } from "../apiTypes";
-import type { SystemRecord } from "../systems";
-import type { SystemMember, SystemMemberRole } from "../systemAccessTypes";
+import type { SystemRecord } from "../system-records/systems";
+import type {
+  SystemMember,
+  SystemMemberRole,
+} from "../system-access/systemAccessTypes";
 
 export type TokenAttributeProfile = {
   requested_capabilities: string[];

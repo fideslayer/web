@@ -5,7 +5,7 @@ import { useTranslation } from "../../i18n";
 import type {
   RegistryWorkspaceImportPlan,
   WorkspaceImportPlan,
-} from "../../workspaceImportPlan";
+} from "../../workspace-import/workspaceImportPlan";
 import {
   messageFor,
   planWorkspaceImportFile,

@@ -1,9 +1,9 @@
 import type { Flow, Run, Validation } from "../../api";
 import { useTranslation } from "../../i18n";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
-import { ReleaseCoverageList } from "./ReleaseCoverageList";
+import { ReleaseCoverageList } from "./coverage/ReleaseCoverageList";
 import { ReleaseRunProgress } from "./ReleaseRunProgress";
-import { ReleaseSynthesisCard } from "./ReleaseSynthesisCard";
+import { ReleaseSynthesisCard } from "./synthesis/ReleaseSynthesisCard";
 import {
   averageConfidence,
   questionCards,
@@ -11,8 +11,8 @@ import {
   toCoverageRow,
   validationTitle,
 } from "./release-review-data";
-import { ReleaseReviewSummary } from "./ReleaseReviewSummary";
-import "./release-review.css";
+import { ReleaseReviewSummary } from "./summary/ReleaseReviewSummary";
+import "./styles/release-review.css";
 
 type ReleaseReviewProperties = {
   flows: Flow[];

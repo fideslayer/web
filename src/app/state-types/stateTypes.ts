@@ -1,5 +1,5 @@
 import type { SystemCreateDraft } from "../../components/SettingsPage/SystemCreateModal";
-import type { RegistryWorkspaceImportPlan } from "../../workspaceImportPlan";
+import type { RegistryWorkspaceImportPlan } from "../../workspace-import/workspaceImportPlan";
 import type { SystemCreateResult } from "../queries/workspaceData";
 
 export type AppState = {

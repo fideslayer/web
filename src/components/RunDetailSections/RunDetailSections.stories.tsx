@@ -7,10 +7,9 @@ import {
   LangSmithSection,
   RunLinks,
 } from "./RunDetailSections";
-import { LogsSection } from "./LogsSection";
-import { AdapterStatusSection } from "./AdapterStatusSection";
-import { ParallelAgentSection } from "./ParallelAgentSection";
-import { EvidenceCaptureSummary } from "./EvidenceCaptureSummary";
+import { LogsSection } from "./logs/LogsSection";
+import { AdapterStatusSection } from "./adapter-status/AdapterStatusSection";
+import { EvidenceCaptureSummary } from "./evidence/EvidenceCaptureSummary";
 import { apiOnlyArtifactSummary } from "../../stories/evidence-fixtures/artifactSummaries";
 
 const meta = {
@@ -102,34 +101,4 @@ export const EvidenceCaptureRequiredMissing: Story = {
 
 export const ApiOnlyReport: Story = {
   render: () => <EvidenceCaptureSummary summary={apiOnlyArtifactSummary} />,
-};
-
-export const DuplicateFallbackChildOutcomes: Story = {
-  render: () => (
-    <ParallelAgentSection
-      evidence={{
-        ...evidence,
-        parent_review: {
-          ...evidence.parent_review,
-          agent_outcomes: [
-            evidence.parent_review.agent_outcomes[0],
-            {
-              ...evidence.parent_review.agent_outcomes[0],
-              agent_run_id: "child_agent_result_missing",
-              role: "challenge_edge",
-              summary:
-                "Challenge agent result was unavailable, so parent review used available evidence.",
-            },
-            {
-              ...evidence.parent_review.agent_outcomes[0],
-              agent_run_id: "child_agent_result_missing",
-              role: "challenge_edge",
-              summary:
-                "Second challenge agent result was unavailable during aggregation.",
-            },
-          ],
-        },
-      }}
-    />
-  ),
 };

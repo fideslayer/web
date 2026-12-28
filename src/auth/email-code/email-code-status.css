@@ -4,9 +4,7 @@
   font-size: var(--fl-typography-font-size-body-sm);
   font-weight: var(--fl-typography-font-weight-medium);
   gap: var(--fl-layout-space-2);
-  letter-spacing: 0.06em;
   margin: 0;
-  text-transform: uppercase;
 }
 .email-code-status-success {
   color: var(--fl-color-go);

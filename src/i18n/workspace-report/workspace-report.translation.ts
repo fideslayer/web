@@ -1,4 +1,4 @@
-import { REPORT_FORM_TRANSLATIONS } from "../report-form.translation";
+import { REPORT_FORM_TRANSLATIONS } from "../report-form/report-form.translation";
 // cspell:disable
 import { WORKSPACE_REPORT_FEEDBACK_TRANSLATIONS } from "./workspace-report-feedback.translation";
 import { WORKSPACE_REPORT_VERSION_TRANSLATIONS } from "./workspace-report-version.translation";

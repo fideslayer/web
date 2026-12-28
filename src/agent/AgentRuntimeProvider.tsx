@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
-import { useAuthSession } from "../auth/auth-session-context";
+import { useAuthSession } from "../auth/session/auth-session-context";
 import { useAppDispatch, useAppSelector } from "../app/hooks";
 import { agentTokenFailureFromError } from "../features/agent/agent-token-diagnostic";
 import {
@@ -18,7 +18,7 @@ import {
 import { screenshotMode } from "../env";
 import { SpanStatusCode, trace } from "@opentelemetry/api";
 import { bestEffort } from "./browser-telemetry";
-import { probeAgentRuntime } from "./agentRuntimeClient";
+import { probeAgentRuntime } from "./runtime-client/agentRuntimeClient";
 import { agentRuntimeUrl, userFacingAgentEnabled } from "./agentRuntime";
 import type { CopilotRuntime as CopilotRuntimeComponent } from "./CopilotRuntime";
 

@@ -3,7 +3,10 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 const synchronizer = readFileSync(
-  new URL("../../src/app/WorkspaceUrlSynchronizer.tsx", import.meta.url),
+  new URL(
+    "../../src/app/authenticated-shell/WorkspaceUrlSynchronizer.tsx",
+    import.meta.url,
+  ),
   "utf8",
 );
 

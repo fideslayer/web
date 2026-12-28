@@ -6,7 +6,7 @@ import {
   updateWorkspaceCache,
 } from "./workspaceCache";
 import { workspaceQueryKey } from "./workspaceQueryKey";
-import type { Workspace } from "./workspaceTypes";
+import type { Workspace } from "./types/workspaceTypes";
 
 export function useCreateWorkspaceMutation() {
   const queryClient = useQueryClient();

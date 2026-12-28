@@ -1,8 +1,8 @@
 import { useAgent, UseAgentUpdate } from "@copilotkit/react-core/v2";
 import type { ReactNode } from "react";
 import { DynamicDashboardGrid } from "./DynamicDashboardGrid";
-import { readDashboard } from "./dashboard-state";
-import { useSelectedSystemContext } from "./use-selected-system-context";
+import { readDashboard } from "./state/dashboard-state";
+import { useSelectedSystemContext } from "./selected-system/use-selected-system-context";
 
 /** The agent owns the layout; the host renders its checkpoint projection only. */
 export function AgentDashboardGrid({ children }: { children: ReactNode }) {

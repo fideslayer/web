@@ -1,7 +1,7 @@
 import { Alert, Stack, Text } from "@mantine/core";
 import { AlertTriangle } from "lucide-react";
 import { useTranslation } from "../../i18n";
-import type { WorkspaceImportPlan } from "../../workspaceImportPlan";
+import type { WorkspaceImportPlan } from "../../workspace-import/workspaceImportPlan";
 
 export function PlanImportWarnings({
   warnings,
@@ -13,6 +13,7 @@ export function PlanImportWarnings({
     <Alert
       className="plan-import-warning-alert"
       color="yellow"
+      radius={0}
       icon={<AlertTriangle aria-hidden="true" size={18} />}
       title={t("ui.workspaceImport.warningsTitle")}
     >

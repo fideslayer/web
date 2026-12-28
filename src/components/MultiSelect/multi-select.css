@@ -8,6 +8,9 @@
   margin-bottom: var(--fl-layout-space-1);
   text-transform: uppercase;
 }
+.multi-select .multi-select-label:dir(rtl) {
+  letter-spacing: 0;
+}
 .multi-select .multi-select-box {
   background: var(--fl-color-paper);
   border: var(--fl-stroke-width-default) solid var(--fl-color-ink);

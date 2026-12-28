@@ -41,11 +41,11 @@ test("System Flow library is available from the Workspace and System scoped rout
 test("Flow creation is only available from a Workspace and System scoped route", () => {
   const paths = read("app/paths.ts");
   const layout = [
-    read("app/AuthenticatedLayout.tsx"),
+    read("app/authenticated-shell/AuthenticatedLayout.tsx"),
     read("app/AppShell.tsx"),
   ].join("\n");
-  const navbarControls = read("app/NavbarControls.tsx");
-  const flowNavigation = read("app/flow-navigation.ts");
+  const navbarControls = read("app/navbar-controls/NavbarControls.tsx");
+  const flowNavigation = read("app/navigation-paths/flow-navigation.ts");
   const createMenu = read("components/CreateMenu/CreateMenu.tsx");
   const scopedPage = read(
     "app/workspaces/[workspaceId]/systems/[systemId]/flow/new/page.tsx",

@@ -22,7 +22,7 @@ import {
   setDiagnosticIdentity,
   setDiagnosticAccessTokenProvider,
 } from "./diagnostics/auth0-diagnostic-attribution";
-import { auth0Config } from "./authConfig";
+import { auth0Config } from "./config/authConfig";
 import { accessTokenOptions } from "./access-token-options/access-token-options";
 
 type GetAccessTokenSilently = (

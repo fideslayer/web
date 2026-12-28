@@ -48,3 +48,27 @@ export const LinkedProductCards: Story = {
     </MemoryRouter>
   ),
 };
+
+export const Light: Story = {
+  args: { cards },
+  parameters: { colorScheme: "light" },
+  render: (args) => (
+    <MemoryRouter>
+      <div style={{ maxWidth: 420 }}>
+        <ProductCards {...args} />
+      </div>
+    </MemoryRouter>
+  ),
+};
+
+export const Hebrew: Story = {
+  args: { cards },
+  parameters: { colorScheme: "light" },
+  render: (args) => (
+    <MemoryRouter>
+      <div dir="rtl" style={{ maxWidth: 420 }}>
+        <ProductCards {...args} />
+      </div>
+    </MemoryRouter>
+  ),
+};

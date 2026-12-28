@@ -148,6 +148,8 @@ export const TRANSLATIONS_HE = {
   "ui.runs.none": "אין עדיין הרצות.",
   "ui.runs.noActive": "אין הרצות פעילות.",
   "ui.runs.agent": "סוכן {score}",
+  "ui.runs.agentLabel": "סוכן",
+  "ui.runs.agents": "סוכנים",
   "ui.runs.archived": "בארכיון",
   "ui.runs.flows": "זרימות",
   "ui.runs.viewFlow": "הצגת זרימה: {name}",
@@ -326,8 +328,12 @@ export const TRANSLATIONS_HE = {
   "ui.system.accessRemoveError": "לא ניתן היה להסיר את חבר הצוות. נסו שוב.",
   "ui.system.enforcementTitle": "אכיפה",
   "ui.system.enforcementDescription":
-    "כשהאכיפה כבויה, FidesLayer מאשר כל בדיקת pull request בלי ריצה.",
+    "המתג חל על כל מאגר מקושר של ה-System הזה שאין לו הגדרה משלו. כשהאכיפה כבויה, FidesLayer מאשר כל בדיקת pull request בלי ריצה.",
   "ui.system.enforcementLabel": "אכוף בדיקות pull request",
+  "ui.system.enforcementStateOn":
+    "מצב נוכחי: פעיל, למאגרים מקושרים בלי הגדרה משלהם.",
+  "ui.system.enforcementStateOff":
+    "מצב נוכחי: כבוי, למאגרים מקושרים בלי הגדרה משלהם.",
   "ui.system.enforcementSaved": "האכיפה נשמרה.",
   "ui.system.enforcementError": "לא ניתן לשמור את האכיפה. נסו שוב.",
   "ui.enforcementOff.brand": "FidesLayer",

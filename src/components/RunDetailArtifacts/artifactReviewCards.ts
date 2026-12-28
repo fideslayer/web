@@ -1,5 +1,5 @@
 import type { ArtifactReference } from "../../apiTypes";
-import { isRegistryArtifact } from "../../artifact-access";
+import { isRegistryArtifact } from "../../artifact-access/artifact-access";
 import type { RuntimeArtifact } from "./RunDetailArtifacts";
 
 export interface ReviewArtifactCard {

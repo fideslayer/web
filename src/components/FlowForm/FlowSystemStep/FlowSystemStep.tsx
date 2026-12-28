@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { APP_PATHS } from "../../../app/paths";
 import { useWorkspaceContext } from "../../../auth/workspace-context";
 import { useTranslation } from "../../../i18n";
-import type { SystemRecord } from "../../../systems";
+import type { SystemRecord } from "../../../system-records/systems";
 import { FidesButton } from "../../FidesButton/FidesButton";
 
 type FlowSystemStepProperties = {

@@ -2,8 +2,8 @@ import { List } from "@mantine/core";
 import { Check, Circle } from "lucide-react";
 import Link from "next/link";
 import { useTranslation } from "../../../i18n";
-import type { SystemNextStep } from "./systemNextStep";
-import { systemNextStepDetails } from "./systemNextStepDetails";
+import type { SystemNextStep } from "./next-step/systemNextStep";
+import { systemNextStepDetails } from "./next-step/systemNextStepDetails";
 import { systemSetupChecklist } from "./setup-checklist-and-progress/systemSetupChecklist";
 
 type SystemSetupChecklistViewProperties = {

@@ -1,29 +1,30 @@
 .report-template-editor {
   display: grid;
-  gap: 10px;
+  gap: 0.625rem;
 }
 .report-block-palette {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 0.5rem;
 }
 .report-block-list {
   display: grid;
-  gap: 10px;
+  gap: 0.625rem;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 .report-block-card {
-  background: #171b22;
-  border: 1px solid #2c313c;
-  border-radius: 10px;
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  color: var(--fl-color-ink);
   display: grid;
-  gap: 8px;
-  padding: 10px;
+  gap: 0.5rem;
+  padding: 0.625rem;
 }
 .report-block-card.dragging {
-  border-color: #7db3ff;
+  border-color: var(--fl-color-ink);
   opacity: 0.8;
 }
 .report-block-header,
@@ -31,48 +32,30 @@
   align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 0.5rem;
   justify-content: space-between;
 }
 .report-block-options label {
-  color: #9aa3b2;
+  color: var(--fl-color-muted);
   display: flex;
   flex-direction: column;
-  font-size: 12px;
-  gap: 4px;
+  font-size: 0.75rem;
+  gap: 0.25rem;
 }
 .report-block-options .check-row {
   flex-direction: row;
 }
 .drag-handle {
-  background: #2c313c;
+  background: var(--fl-color-paper);
+  color: var(--fl-color-ink);
   cursor: grab;
-  padding: 5px 8px;
+  padding: 0.3125rem 0.5rem;
 }
+/* Block types are text labels, not coloured pills: no fill, no uppercase, no letter-spacing. */
 .report-block-type {
-  border-radius: 999px;
-  font-size: 11px;
+  border-radius: 0;
+  color: var(--fl-color-ink);
+  font-size: 0.6875rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  padding: 3px 8px;
-  text-transform: uppercase;
-}
-.report-block-type.section {
-  background: #26304a;
-  color: #9bb6ff;
-}
-.report-block-type.question {
-  background: #14331f;
-  color: #63d888;
-}
-.report-block-type.evidence {
-  background: #302b17;
-  color: #f0c96b;
-}
-.report-block-preview li {
-  margin-bottom: 6px;
-}
-.flow-report-template {
-  display: grid;
-  gap: 8px;
+  padding: 0.1875rem 0.5rem;
 }

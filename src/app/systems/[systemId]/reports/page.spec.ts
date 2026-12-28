@@ -15,7 +15,7 @@ describe("System Report catalog creation", () => {
     );
 
     const usage = await readFile(
-      new URL("./SystemReportFlowUsage.tsx", import.meta.url),
+      new URL("./flow-usage/SystemReportFlowUsage.tsx", import.meta.url),
       "utf8",
     );
     const versionStatus = await readFile(

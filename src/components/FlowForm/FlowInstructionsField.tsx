@@ -6,14 +6,14 @@ import {
   matchingFlowReferences,
   replaceTrailingFlowReference,
   trailingFlowReferenceQuery,
-} from "../MarkdownEditor/flow-reference-autocomplete";
+} from "../MarkdownEditor/flow-reference/flow-reference-autocomplete";
 import {
   FLOW_INSTRUCTIONS_LAYOUT,
   FLOW_INSTRUCTIONS_MAX_ROWS,
   flowInstructionsPreviewText,
   measureFlowInstructions,
   prepareFlowInstructionsLayout,
-} from "./flow-instructions-budget";
+} from "./instructions-budget/flow-instructions-budget";
 
 type FlowInstructionsFieldProps = {
   id?: string;

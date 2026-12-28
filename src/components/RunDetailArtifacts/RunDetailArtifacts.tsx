@@ -9,7 +9,7 @@ import {
   type ReviewArtifactCard,
 } from "./artifactReviewCards";
 import { artifactStatusLabel } from "./artifactStatusLabel";
-import "./run-detail-artifacts.css";
+import "./styles/run-detail-artifacts.css";
 
 export type RuntimeArtifact = Evidence["artifacts"][number];
 
@@ -104,7 +104,8 @@ function ArtifactCards({ cards }: { cards: ReviewArtifactCard[] }) {
           <div>
             <strong>{card.label}</strong>
             <span>
-              {card.requirement} · {card.status}
+              {card.requirement} ·{" "}
+              <b className="artifact-verdict">{card.status}</b>
             </span>
             {card.reason ? <small>{card.reason}</small> : null}
           </div>

@@ -12,3 +12,6 @@
   text-transform: uppercase;
   white-space: nowrap;
 }
+.section-header-label:dir(rtl) {
+  letter-spacing: 0;
+}

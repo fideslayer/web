@@ -1,0 +1,5 @@
+.not-found-brand:dir(rtl),
+.not-found-label:dir(rtl),
+.not-found-links a:dir(rtl) {
+  letter-spacing: 0;
+}

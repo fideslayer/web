@@ -13,6 +13,9 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
+.theme-switcher-label:dir(rtl) {
+  letter-spacing: 0;
+}
 .theme-options {
   background: var(--fl-color-paper);
   border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
@@ -34,6 +37,9 @@
   letter-spacing: 0.06em;
   padding: var(--fl-layout-space-1-5) var(--fl-layout-space-2);
   text-transform: uppercase;
+}
+.theme-options button:dir(rtl) {
+  letter-spacing: 0;
 }
 .theme-options button.active {
   background: var(--fl-color-ink);

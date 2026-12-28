@@ -1,5 +1,6 @@
 import { MemoryRouter } from "react-router-dom";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { I18nProvider } from "../../i18n";
 import { flows, runs } from "../../stories/sampleData";
 import { RunList } from "./RunList";
 
@@ -43,4 +44,18 @@ export const Empty: Story = {
     runs: [],
     selected: null,
   },
+};
+
+// The preview wraps stories in English; this decorator switches the labels to Hebrew, right to left.
+export const WithArchivedRunsHebrew: Story = {
+  args: WithArchivedRuns.args,
+  decorators: [
+    (Story) => (
+      <I18nProvider initialLocale="he">
+        <div dir="rtl">
+          <Story />
+        </div>
+      </I18nProvider>
+    ),
+  ],
 };

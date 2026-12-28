@@ -72,7 +72,7 @@ test("product runtime surfaces avoid mock and dogfood framing", () => {
 }, 30_000); // The 502-file scan takes 30 ms alone; 5 s is too short when load starves the worker.
 test("mobile app layout stacks sidebar above route content", () => {
   const styles = [
-    "app-shell.css",
+    "app-shell-styles/app-shell.css",
     "app-shell/app-shell.part-1.css",
     "app-shell/app-shell.part-2.css",
     "app-shell/app-shell.part-3.css",

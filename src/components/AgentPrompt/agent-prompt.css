@@ -19,6 +19,9 @@
   text-transform: uppercase;
   white-space: nowrap;
 }
+.agent-prompt-button:dir(rtl) {
+  letter-spacing: 0;
+}
 .agent-prompt-copied {
   color: var(--fl-color-go);
 }

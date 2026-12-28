@@ -4,7 +4,7 @@ import {
   type CSSVariablesResolver,
 } from "@mantine/core";
 import { useEffect, type ReactNode } from "react";
-import { useThemeMode, type ThemeMode } from "../theme";
+import { useThemeMode, type ThemeMode } from "../theme-mode/theme";
 
 const fidesBlue = [
   "#eef3ff",
@@ -22,7 +22,15 @@ const fidesBlue = [
 const fidesTheme = createTheme({
   primaryColor: "fidesBlue",
   colors: { fidesBlue },
-  defaultRadius: "md",
+  defaultRadius: 0,
+  // Mantine CSS fixes these radii itself (a pill, or --mantine-radius-sm), so defaultRadius does not reach them.
+  components: {
+    Badge: { defaultProps: { radius: 0 } },
+    Pill: { defaultProps: { radius: 0 } },
+    Switch: { defaultProps: { radius: 0 } },
+    Code: { styles: { root: { borderRadius: 0 } } },
+    ScrollArea: { styles: { thumb: { borderRadius: 0 } } },
+  },
   fontFamily:
     'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
   headings: {

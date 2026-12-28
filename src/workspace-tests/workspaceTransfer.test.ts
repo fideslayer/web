@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   downloadWorkspaceTransferFile,
   parseWorkspaceTransferFile,
-} from "../workspaceTransfer";
+} from "../workspace-transfer-files/workspaceTransfer";
 
 const originalNavigator = globalThis.navigator;
 const originalDocument = globalThis.document;

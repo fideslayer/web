@@ -1,15 +1,15 @@
 import Link from "next/link"; // screenshot-policy: nonvisual-navigation-rewire — native Next navigation; rendered content unchanged.
 import { useWorkspaceContext } from "../../auth/workspace-context";
-import { workspaceUrlSegment } from "../../auth/workspace-url";
+import { workspaceUrlSegment } from "../../auth/workspace/workspace-url";
 import { APP_PATHS } from "../../app/paths";
 import { useTranslation } from "../../i18n";
 import { ConnectAgentCard } from "../ConnectAgentCard/ConnectAgentCard";
 import { SystemOverviewCard } from "./SystemOverviewCard";
-import { systemDashboardPath } from "./systemDashboardPath";
-import { systemSetupAction } from "./systemSetupAction";
+import { systemDashboardPath } from "./dashboard-path/systemDashboardPath";
+import { systemSetupAction } from "./setup-action/systemSetupAction";
 import { SystemOverviewSummary } from "./SystemOverviewSummary";
 import type { SystemOverviewCard as SystemOverviewCardData } from "./systemOverviewTypes";
-import "./system-overview-dashboard.css";
+import "./styles/system-overview-dashboard.css";
 
 interface SystemOverviewDashboardProps {
   cards: SystemOverviewCardData[];

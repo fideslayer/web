@@ -6,7 +6,7 @@ import { useTranslation } from "../../../../i18n";
 import {
   systemFlowPath,
   workspaceSystemFlowPath,
-} from "../../../flow-navigation";
+} from "../../../navigation-paths/flow-navigation";
 import { runSetupPathForFlow } from "../../../run-setup/run-setup-flow-path";
 import { useStartRunMutation } from "../../../queries/flowsAndRuns";
 import { systemRunDetailPath } from "../runs/runNavigation";

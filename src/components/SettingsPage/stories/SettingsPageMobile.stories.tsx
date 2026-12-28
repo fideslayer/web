@@ -13,12 +13,17 @@ type Story = StoryObj<typeof meta>;
 // story in an iframe: its own viewport is 390 px and the max-width rules apply.
 export const MobileEnvironmentSettings: Story = {
   render: () => (
-    <iframe
-      title="Environment settings at 390 px"
-      src="/iframe.html?id=components-settingspage--environment-validation-error&viewMode=story"
-      width={390}
-      height={700}
-      style={{ border: 0 }}
-    />
+    <>
+      {/* The padded story body (16 px) offsets the 390 px frame on phone widths only. */}
+      <style>{`@media (max-width: 40rem) { .mobile-environment-frame { margin-inline-start: -16px; } }`}</style>
+      <iframe
+        className="mobile-environment-frame"
+        title="Environment settings at 390 px"
+        src="/iframe.html?id=components-settingspage--environment-validation-error&viewMode=story"
+        width={390}
+        height={700}
+        style={{ border: 0 }}
+      />
+    </>
   ),
 };

@@ -12,7 +12,7 @@ const read = (path) => {
 test("browser telemetry is initialized by the shared client provider", async () => {
   const [clientProviders, telemetry] = await Promise.all([
     read("src/next/ClientProviders.tsx"),
-    read("src/observability.ts"),
+    read("src/observability/observability.ts"),
   ]);
 
   assert.match(clientProviders, /initializeBrowserTelemetry\(\);/);
@@ -25,7 +25,7 @@ test("browser telemetry is initialized by the shared client provider", async () 
 });
 
 test("telemetry exports only when an OTLP endpoint is configured", async () => {
-  const telemetry = await read("src/observability.ts");
+  const telemetry = await read("src/observability/observability.ts");
 
   assert.match(telemetry, /VITE_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT/);
   assert.match(telemetry, /if \(!endpoint\)\s*return/);

@@ -16,8 +16,8 @@ import { useSystemsQuery } from "../../queries/workspaceData";
 import { WorkspaceReportForm } from "../../../components/WorkspaceReportForm/WorkspaceReportForm";
 import { useTranslation } from "../../../i18n";
 import { APP_PATHS } from "../../paths";
-import { namedWorkspaceSystemFlowCreationPath } from "../../flow-navigation";
-import { systemReportCreationContext } from "../../system-report-navigation";
+import { namedWorkspaceSystemFlowCreationPath } from "../../navigation-paths/flow-navigation";
+import { systemReportCreationContext } from "../../navigation-paths/system-report-navigation";
 import { useWorkspaceReportScope } from "../workspace-report-scope";
 
 export function NewReportPage({ routeSystemId }: { routeSystemId?: string }) {

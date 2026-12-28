@@ -1,9 +1,9 @@
 import { CopilotKit } from "@copilotkit/react-core/v2";
 import type { ReactNode } from "react";
 import { AgentBrowserObservability } from "./AgentBrowserObservability";
-import { AgentThreadSelection } from "./AgentThreadSelection";
+import { AgentThreadSelection } from "./thread-selection/AgentThreadSelection";
 import { agentRuntimeUrl } from "./agentRuntime";
-import { agentRuntimeHeaders } from "./agentRuntimeClient";
+import { agentRuntimeHeaders } from "./runtime-client/agentRuntimeClient";
 
 // Loaded only after the runtime probe succeeds. Importing CopilotKit from
 // AgentRuntimeProvider would parse its ~300 KB bundle on every page load.

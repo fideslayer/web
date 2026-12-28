@@ -22,7 +22,7 @@
 .step-row-pending {
   --step-row-tone: var(--fl-color-muted);
   --step-row-text: var(--fl-color-muted);
-  --step-row-icon: url("/icons/hourglass-half.svg");
+  --step-row-icon: url("/icons/status/hourglass-half.svg");
 }
 .step-row-label {
   color: var(--step-row-text);
@@ -32,6 +32,9 @@
   line-height: 1.3;
   text-transform: uppercase;
   white-space: nowrap;
+}
+.step-row-label:dir(rtl) {
+  letter-spacing: 0;
 }
 .step-row-number {
   color: var(--step-row-tone);

@@ -2,7 +2,7 @@ import { Alert, Stack, Text, TextInput, Title } from "@mantine/core";
 import { useEffect, useState } from "react";
 import type { SystemReport } from "../../api";
 import { useTranslation } from "../../i18n";
-import { isRecord } from "../../type-guards";
+import { isRecord } from "../../guards/type-guards";
 import { FidesButton } from "../FidesButton/FidesButton";
 import { MarkdownEditor } from "../MarkdownEditor/MarkdownEditor";
 import { ReportTemplateEditor } from "../ReportTemplateEditor/ReportTemplateEditor";

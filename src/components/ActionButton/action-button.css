@@ -17,6 +17,9 @@
   text-transform: uppercase;
   width: 11.1875rem; /* shortcut: no 179px token in design-system, use it when one exists */
 }
+.mantine-Button-root.action-button:dir(rtl) {
+  letter-spacing: 0;
+}
 .mantine-Button-root.action-button .mantine-Button-inner {
   gap: var(--fl-layout-space-3);
 }

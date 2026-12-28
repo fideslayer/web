@@ -17,7 +17,7 @@ test("the app shell exposes a server-backed Workspace switcher", () => {
     "a Workspace switcher should be available in the app shell",
   );
 
-  const shell = read("app/NavbarControls.tsx");
+  const shell = read("app/navbar-controls/NavbarControls.tsx");
   const switcher = read("components/WorkspaceSwitcher/WorkspaceSwitcher.tsx");
 
   assert.match(

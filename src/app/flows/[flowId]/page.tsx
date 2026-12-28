@@ -8,14 +8,14 @@ import {
   useFlowQuery,
   useSystemReportsQuery,
 } from "../../queries/flowsAndRuns";
-import { FlowMermaidAction } from "./FlowMermaidAction";
+import { FlowMermaidAction } from "./mermaid/FlowMermaidAction";
 import { FlowDiagram } from "./FlowDiagram";
 import { FlowEditorFields } from "./FlowEditorFields";
 import { useFlowEditorActions } from "./use-flow-editor-actions";
 import { FlowResourceState } from "./FlowResourceState";
 import { FlowRunAction } from "./FlowRunAction";
-import { FlowSaveFeedback } from "./FlowSaveFeedback";
-import { useFlowEditorReturnPath } from "./use-flow-editor-return-path";
+import { FlowSaveFeedback } from "./feedback/FlowSaveFeedback";
+import { useFlowEditorReturnPath } from "./hooks/use-flow-editor-return-path";
 export function FlowPage() {
   const { t } = useTranslation();
   const { flowId = "", workspaceName } =

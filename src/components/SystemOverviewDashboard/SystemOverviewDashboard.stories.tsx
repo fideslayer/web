@@ -1,16 +1,28 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { ReactNode } from "react";
 import { MemoryRouter } from "react-router-dom";
 import { WorkspaceContextProvider } from "../../auth/workspace-context";
+import { I18nProvider } from "../../i18n";
 import { SystemOverviewCard } from "./SystemOverviewCard";
 import { SystemOverviewDashboard } from "./SystemOverviewDashboard";
 
 const meta = {
   title: "Components/SystemOverviewDashboard",
   component: SystemOverviewDashboard,
+  parameters: { colorScheme: "light" },
 } satisfies Meta<typeof SystemOverviewDashboard>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
+
+// The preview wraps stories in English; this decorator switches the text to Hebrew, right to left.
+const hebrew = (Story: () => ReactNode) => (
+  <I18nProvider initialLocale="he">
+    <div dir="rtl">
+      <Story />
+    </div>
+  </I18nProvider>
+);
 
 export const FirstRunReady: Story = {
   args: {
@@ -42,6 +54,16 @@ export const FirstRunReady: Story = {
       </div>
     </WorkspaceContextProvider>
   ),
+};
+
+export const FirstRunReadyDark: Story = {
+  ...FirstRunReady,
+  parameters: { colorScheme: "dark" },
+};
+
+export const FirstRunReadyHebrew: Story = {
+  ...FirstRunReady,
+  decorators: [hebrew],
 };
 
 export const Overview: Story = {
@@ -96,4 +118,14 @@ export const Overview: Story = {
       </div>
     </WorkspaceContextProvider>
   ),
+};
+
+export const OverviewDark: Story = {
+  ...Overview,
+  parameters: { colorScheme: "dark" },
+};
+
+export const OverviewHebrew: Story = {
+  ...Overview,
+  decorators: [hebrew],
 };

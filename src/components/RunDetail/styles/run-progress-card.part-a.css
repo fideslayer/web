@@ -1,0 +1,59 @@
+.run-progress-card {
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  color: var(--fl-color-ink);
+  display: grid;
+  gap: var(--fl-layout-space-4);
+  margin: var(--fl-layout-space-1-125) 0;
+  max-width: 61.25rem;
+  padding: var(--fl-layout-space-1-125);
+}
+.run-progress-header {
+  align-items: start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fl-layout-space-4);
+  justify-content: space-between;
+}
+.run-progress-header .eyebrow {
+  color: var(--fl-color-muted);
+  letter-spacing: normal;
+  text-transform: none;
+}
+.run-progress-header h2 {
+  color: var(--fl-color-ink);
+  font-size: var(--fl-typography-font-size-heading-lg);
+  letter-spacing: normal;
+  margin: 0 0 var(--fl-layout-space-1-5);
+  overflow-wrap: anywhere;
+  text-transform: none;
+}
+.run-progress-header p {
+  color: var(--fl-color-muted);
+  margin: 0;
+}
+/* The state word carries the verdict colour as text only: no pill, no fill, no forced caps. */
+.run-progress-state {
+  color: var(--fl-color-ink);
+  font-size: var(--fl-typography-font-size-body-sm);
+  font-weight: var(--fl-typography-font-weight-heavy);
+  text-transform: none;
+}
+.run-progress-state.active {
+  color: var(--fl-color-running);
+}
+.run-progress-state.complete {
+  color: var(--fl-color-go);
+}
+.run-progress-state.blocked {
+  color: var(--fl-color-nogo);
+}
+.run-progress-steps {
+  counter-reset: run-step;
+  display: grid;
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}

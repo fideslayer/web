@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "next/navigation";
-import { ApiError, requestApi } from "../../../../../../apiClient";
+import { ApiError, requestApi } from "../../../../../../api-client/apiClient";
 
 /** The registry gate verdict for one commit, read from GET /api/v1/systems/{id}/pr-validations?sha=. */
 export type GateVerdict = {
@@ -62,7 +62,7 @@ export function gateStateOf(
   return { kind: "loading" };
 }
 
-function isNoRunError(error: unknown) {
+export function isNoRunError(error: unknown) {
   return (
     error instanceof ApiError &&
     error.status === 404 &&

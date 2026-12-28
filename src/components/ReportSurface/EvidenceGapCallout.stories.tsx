@@ -2,8 +2,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ReactNode } from "react";
 import { I18nProvider } from "../../i18n";
 import "./report-result.css";
-import type { ReadinessEntry } from "./ReportSections";
-import { EvidenceGapCallout } from "./EvidenceGapCallout";
+import type { ReadinessEntry } from "./sections/ReportSections";
+import { EvidenceGapCallout } from "./decision-panels/EvidenceGapCallout";
 
 const items: ReadinessEntry[] = [
   {
@@ -77,7 +77,7 @@ export const Hebrew: Story = {
 
 // 390 px phone width with a 16 px gutter on each side.
 const phoneFrame = (Story: () => ReactNode) => (
-  <div style={{ width: "24.375rem", padding: "1rem" }}>
+  <div style={{ maxWidth: "24.375rem", padding: "1rem", width: "100%" }}>
     <Story />
   </div>
 );

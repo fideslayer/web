@@ -1,7 +1,7 @@
 import type { EnvironmentPromptDraft } from "./runEnvironment";
 import type { ReportTemplateBlock } from "../ReportTemplateEditor/reportTemplate";
 import { environmentPreview, selectedEnvironment } from "./runEnvironment";
-import { defaultEnvironmentPrompts } from "./environmentPreferences";
+import { defaultEnvironmentPrompts } from "./environment-preferences/environmentPreferences";
 
 type ChangeKind =
   "pull_request" | "branch" | "release_candidate" | "manual_check";

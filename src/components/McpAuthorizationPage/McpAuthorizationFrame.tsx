@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "../../i18n";
-import { MCP_AUTHORIZATION_COPY } from "./mcp-authorization-copy";
-import "./mcp-authorization-frame.css";
+import { MCP_AUTHORIZATION_COPY } from "./copy/mcp-authorization-copy";
+import "./styles/mcp-authorization-frame.css";
 
 export function McpAuthorizationFrame({ children }: { children: ReactNode }) {
   const { locale } = useTranslation();

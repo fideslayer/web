@@ -1,6 +1,6 @@
 # Next.js production server. The browser receives only public values;
 # private service credentials stay in this server process.
-FROM node:22 AS build
+FROM node:26 AS build
 WORKDIR /src
 RUN npm install -g corepack@latest && corepack enable
 ENV CI=true
@@ -41,7 +41,7 @@ COPY package.json pnpm-lock.yaml ./
 COPY . ./
 RUN pnpm install --frozen-lockfile && pnpm build:next
 
-FROM node:22-alpine
+FROM node:26-alpine
 ARG VITE_AUTH0_DOMAIN
 ARG VITE_AUTH_PROVIDER
 ARG VITE_OIDC_AUTHORITY

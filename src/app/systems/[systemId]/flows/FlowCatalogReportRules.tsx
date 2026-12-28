@@ -2,7 +2,7 @@ import { Anchor, Button, Group, Stack, Text } from "@mantine/core";
 import Link from "next/link";
 import type { SystemReport } from "../../../../apiTypes";
 import { useTranslation } from "../../../../i18n";
-import { systemReportPath } from "../../../system-report-navigation";
+import { systemReportPath } from "../../../navigation-paths/system-report-navigation";
 
 type FlowCatalogReportRulesProperties = {
   isLoading: boolean;

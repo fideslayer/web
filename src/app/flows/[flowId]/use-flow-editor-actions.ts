@@ -9,8 +9,8 @@ import {
   FLOW_INSTRUCTIONS_MAX_ROWS,
   measureFlowInstructions,
   prepareFlowInstructionsLayout,
-} from "../../../components/FlowForm/flow-instructions-budget";
-import { flowInstructionErrorKey } from "../../../components/FlowForm/flow-instructions-error";
+} from "../../../components/FlowForm/instructions-budget/flow-instructions-budget";
+import { flowInstructionErrorKey } from "../../../components/FlowForm/instructions-budget/flow-instructions-error";
 
 type FlowEditorActions = {
   flowId: string;

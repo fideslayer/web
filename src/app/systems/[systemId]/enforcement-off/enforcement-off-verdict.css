@@ -10,6 +10,9 @@
   letter-spacing: -0.05rem;
   text-transform: uppercase;
 }
+.enforcement-off-title-kicker:dir(rtl) {
+  letter-spacing: 0;
+}
 
 .enforcement-off-title-state {
   display: block;
@@ -17,6 +20,9 @@
   line-height: 0.85;
   letter-spacing: -0.05em;
   text-transform: uppercase;
+}
+.enforcement-off-title-state:dir(rtl) {
+  letter-spacing: 0;
 }
 
 .enforcement-off-subtitle {
@@ -58,6 +64,9 @@
   letter-spacing: 0.05rem;
   text-transform: uppercase;
   text-decoration: underline;
+}
+.enforcement-off-link:dir(rtl) {
+  letter-spacing: 0;
 }
 
 .enforcement-off-figures {

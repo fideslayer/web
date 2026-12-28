@@ -22,7 +22,7 @@
 .flow-line-pending {
   --flow-line-tone: var(--fl-color-muted);
   --flow-line-name: var(--fl-color-muted);
-  --flow-line-icon: url("/icons/hourglass-half.svg");
+  --flow-line-icon: url("/icons/status/hourglass-half.svg");
 }
 /* Mask from public/, so the icon takes the state token in both themes. */
 .flow-line-icon {
@@ -48,4 +48,7 @@
   line-height: 1.3;
   text-transform: uppercase;
   white-space: nowrap;
+}
+.flow-line-count:dir(rtl) {
+  letter-spacing: 0;
 }

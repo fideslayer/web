@@ -3,7 +3,7 @@ import { useWorkspaceContext } from "../../auth/workspace-context";
 import { api } from "../../api";
 import { workspaceApi } from "../../api-modules/apiWorkspace";
 import { registryClient } from "../../generated/registry-client";
-import { isRecord } from "../../type-guards";
+import { isRecord } from "../../guards/type-guards";
 
 const queryKeys = {
   systems: (workspaceId: string) => ["systems", workspaceId] as const,

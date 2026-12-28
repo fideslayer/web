@@ -6,8 +6,8 @@ import { useTranslation } from "../../../../i18n";
 import { APP_PATHS } from "../../../paths";
 import { useSystemQuery } from "../../../queries/workspaceData";
 import { AppHeader, type CopyState } from "../../../AppHeader/AppHeader";
-import { SystemSettingsResourceState } from "../settings/SystemSettingsResourceState";
-import { systemSettingsResourceState } from "../settings/system-settings-resource-state";
+import { SystemSettingsResourceState } from "../settings/resource-state/SystemSettingsResourceState";
+import { systemSettingsResourceState } from "../settings/resource-state/system-settings-resource-state";
 
 import { readEnforcementOffParams } from "./enforcement-off-params";
 import "./enforcement-off-page.css";

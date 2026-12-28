@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { AuthLoadingScreen } from "../../auth/AuthRouteScreens";
+import { AuthLoadingScreen } from "../../auth/route-guards/AuthRouteScreens";
 
 const meta = {
   title: "Auth/AuthLoadingScreen",

@@ -3,7 +3,7 @@ import { useDispatch } from "react-redux";
 import { useTranslation } from "../../../../i18n";
 import { useWorkspaceContext } from "../../../../auth/workspace-context";
 import { selectSystem } from "../../../../features/system-navigation/system-navigation-slice";
-import { useSelectedSystem } from "../../use-selected-system";
+import { useSelectedSystem } from "../../selected-system/use-selected-system";
 import { WorkspaceSystemsBlock } from "./WorkspaceSystemsBlock";
 import "./workspace-systems.css";
 

@@ -5,7 +5,7 @@ import {
   useTokenAttributeProfileQuery,
   useUpdateTokenAttributeProfileMutation,
 } from "../../queries/access/token-attribute-profile";
-import "../../../components/SettingsPage/settings-page.css";
+import "../../../components/SettingsPage/settings-page-styles/settings-page.css";
 import { CapabilityProfileCard } from "./capability-profile-card";
 import { TokenAccessResourceState } from "./TokenAccessResourceState";
 import { tokenAccessResourceState } from "./token-access-resource-state";

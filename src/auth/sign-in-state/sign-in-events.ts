@@ -1,4 +1,4 @@
-import { captureProductAnalyticsEvent } from "../../product-analytics";
+import { captureProductAnalyticsEvent } from "../../product-analytics/product-analytics";
 
 /** Every sign-in event, in the order a successful sign-in sends them. The spec checks each one is sent. @public */
 export const SIGN_IN_EVENTS = [

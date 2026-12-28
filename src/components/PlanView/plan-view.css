@@ -13,6 +13,9 @@
   margin: 0;
   text-transform: uppercase;
 }
+.plan-kicker:dir(rtl) {
+  letter-spacing: 0;
+}
 .plan-title {
   border-bottom: 0.25rem solid currentColor;
   font-size: 2.5rem;
@@ -34,6 +37,9 @@
   text-align: start;
   text-transform: uppercase;
 }
+.plan-table th:dir(rtl) {
+  letter-spacing: 0;
+}
 .plan-table td {
   border-top: var(--fl-stroke-width-default) solid currentColor;
   line-height: 1.4;
@@ -51,6 +57,9 @@
   font-size: 0.75rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+.plan-decision:dir(rtl) {
+  letter-spacing: 0;
 }
 .plan-decision-uncovered {
   color: var(--fl-color-nogo);

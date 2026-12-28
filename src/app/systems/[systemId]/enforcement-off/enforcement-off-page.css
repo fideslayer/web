@@ -36,6 +36,19 @@
   background: var(--enforcement-off-ink);
 }
 
+.enforcement-off-rule-heavy {
+  height: 0.25rem;
+  background: var(--fl-color-ink);
+}
+
+.enforcement-off-muted {
+  color: var(--fl-color-muted);
+}
+
+.enforcement-off-icon-arrow {
+  --enforcement-off-icon: url("/enforcement-off/icon-arrow-right.svg");
+}
+
 .enforcement-off-verdict {
   display: flex;
   flex-direction: column;

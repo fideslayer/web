@@ -3,7 +3,7 @@ import { api } from "../../../api";
 import type {
   SystemMember,
   SystemMemberRole,
-} from "../../../systemAccessTypes";
+} from "../../../system-access/systemAccessTypes";
 
 const systemMemberQueryKey = (systemId: string) =>
   ["system-members", systemId] as const;

@@ -7,8 +7,8 @@ import {
   matchingFlowReferences,
   replaceTrailingFlowReference,
   trailingFlowReferenceQuery,
-} from "./flow-reference-autocomplete";
-import { normalizeMarkdown } from "./markdown-content";
+} from "./flow-reference/flow-reference-autocomplete";
+import { normalizeMarkdown } from "./markdown-content/markdown-content";
 import "./markdown-editor.css";
 import { FlowReferenceSuggestions } from "./FlowReferenceSuggestions";
 import { MarkdownEditorToolbar } from "./MarkdownEditorToolbar";

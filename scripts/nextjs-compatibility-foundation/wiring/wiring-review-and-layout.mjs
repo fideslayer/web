@@ -27,13 +27,19 @@ export function checkWiringReviewAndLayout() {
 
   assert.match(confidenceSpeedometerRoute, /<ConfidenceSpeedometerPage\s*\/>/);
 
-  const authenticatedLayout = read("src/app/AuthenticatedLayout.tsx");
+  const authenticatedLayout = read(
+    "src/app/authenticated-shell/AuthenticatedLayout.tsx",
+  );
   assert.match(authenticatedLayout, /export function AuthenticatedLayout/);
   assert.match(authenticatedLayout, /children: ReactNode/);
   assert.match(authenticatedLayout, /<AppShell>/);
 
-  const authenticatedRoute = read("src/auth/AuthenticatedRoute.tsx");
-  const developmentAuthBypass = read("src/auth/DevelopmentAuthBypass.tsx");
+  const authenticatedRoute = read(
+    "src/auth/route-guards/AuthenticatedRoute.tsx",
+  );
+  const developmentAuthBypass = read(
+    "src/auth/route-guards/DevelopmentAuthBypass.tsx",
+  );
   assert.match(authenticatedRoute, /export function AuthenticatedRoute/);
   assert.match(
     authenticatedRoute,
@@ -50,4 +56,15 @@ export function checkWiringReviewAndLayout() {
   assert.match(legacyApp, /<NotFoundScreen\s*\/>/);
   assert.match(legacyApp, /ClientProviders/);
   assert.doesNotMatch(legacyApp, /<QueryClientProvider/);
+}
+
+/** The MCP authorization page is lazy-loaded so its copy stays out of the shared bundle. */
+export function checkLazyMcpAuthorizationRoute() {
+  const mcpAuthorizationRoute = read("src/next/McpAuthorizationRoute.tsx");
+  assert.match(mcpAuthorizationRoute, /lazy\(/);
+  assert.match(
+    mcpAuthorizationRoute,
+    /import\("\.\.\/components\/McpAuthorizationPage\/McpAuthorizationPage"\)/,
+  );
+  assert.match(mcpAuthorizationRoute, /<LazyMcpAuthorizationPage\b/);
 }

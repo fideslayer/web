@@ -1,0 +1,93 @@
+.systems-overview-stats strong {
+  font-size: 1.75rem;
+  letter-spacing: normal;
+}
+.systems-overview-hero .new-flow-link,
+.system-overview-card-actions .new-flow-link {
+  background: var(--fl-color-ink);
+  border-radius: 0;
+  color: var(--fl-color-paper);
+}
+.systems-overview-hero .new-flow-link:hover,
+.systems-overview-hero .new-flow-link.active,
+.system-overview-card-actions .new-flow-link:hover,
+.system-overview-card-actions .new-flow-link.active {
+  background: var(--fl-color-ink);
+  text-decoration: underline;
+}
+.system-overview-card-actions .settings-link {
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  color: var(--fl-color-ink);
+}
+.system-overview-card-actions .settings-link:hover,
+.system-overview-card-actions .settings-link.active {
+  background: var(--fl-color-paper);
+  border-color: var(--fl-color-ink);
+}
+.system-card-link.system-overview-card {
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  color: var(--fl-color-ink);
+}
+.system-overview-card:focus-within {
+  border-color: var(--fl-color-ink);
+}
+.system-overview-card-heading {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+.system-overview-card-heading .status {
+  background: transparent;
+  border-radius: 0;
+  letter-spacing: normal;
+  padding: 0;
+  text-transform: none;
+}
+.system-overview-card-heading .status.done {
+  color: var(--fl-color-go);
+}
+.system-overview-card-heading .status.stopped {
+  color: var(--fl-color-amber);
+}
+.system-overview-metrics {
+  display: grid;
+  gap: 0.625rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0.25rem 0 0.5rem;
+}
+.system-overview-metrics div {
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  padding: 0.625rem;
+}
+.system-overview-metrics dt {
+  color: var(--fl-color-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.system-overview-metrics dd {
+  color: var(--fl-color-ink);
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin: 0.125rem 0 0;
+}
+@media (max-width: 47.5rem) {
+  .systems-overview-hero,
+  .systems-overview-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .systems-overview-actions,
+  .systems-overview-actions button,
+  .systems-overview-actions .settings-link,
+  .system-overview-card-actions,
+  .system-overview-card-actions .new-flow-link,
+  .system-overview-card-actions .settings-link {
+    width: 100%;
+  }
+}

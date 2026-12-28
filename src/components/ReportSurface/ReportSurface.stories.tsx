@@ -36,6 +36,7 @@ export const ReadyForDecision: Story = {
 };
 
 export const LightReadyForDecision: Story = {
+  parameters: { colorScheme: "light" },
   decorators: [
     (Story) => {
       document.documentElement.dataset.theme = "light";

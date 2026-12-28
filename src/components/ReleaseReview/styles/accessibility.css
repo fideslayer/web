@@ -1,0 +1,4 @@
+.release-verdict.report-ready,
+.coverage-status.pass {
+  color: var(--fl-color-go);
+}

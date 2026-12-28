@@ -1,6 +1,9 @@
 import { Button, Code, Group, Stack, Text } from "@mantine/core";
 import { useTranslation } from "../../i18n";
-import type { WriteApproval, WriteDecision } from "../../agent/write-approval";
+import type {
+  WriteApproval,
+  WriteDecision,
+} from "../../agent/write-approval/write-approval";
 
 export function WriteApprovalAction({
   action,

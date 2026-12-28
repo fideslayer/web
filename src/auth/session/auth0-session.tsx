@@ -1,7 +1,7 @@
 import { Auth0Provider, useAuth0 } from "@auth0/auth0-react";
 import { useMemo, type ReactNode } from "react";
 import type { AuthAppState, AuthSession } from "./auth-session-types";
-import type { Auth0RuntimeConfig } from "../authConfig";
+import type { Auth0RuntimeConfig } from "../config/authConfig";
 
 // Adapter: maps the Auth0 SDK onto AuthSession. The memo keeps function identities stable,
 // because token effects depend on them.

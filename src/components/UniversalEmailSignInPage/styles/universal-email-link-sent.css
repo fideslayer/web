@@ -1,0 +1,28 @@
+.ue-link-sent,
+.ue-link-sent-spam {
+  grid-column: 1 / -1;
+  justify-self: center;
+  text-align: center;
+}
+.ue-link-sent {
+  align-items: center;
+  max-width: 40rem;
+  overflow-wrap: anywhere;
+  padding-top: var(--fl-layout-space-8);
+  width: 100%;
+}
+.ue-button-go {
+  background: var(--fl-color-go);
+  color: var(--fl-color-paper);
+  justify-content: center;
+  text-decoration: none;
+}
+/* A large enough touch target for the text link. */
+.ue-link-sent .ue-text-link {
+  padding-block: var(--fl-layout-space-4);
+}
+@media (max-width: 47.9375rem) {
+  .ue-link-sent .ue-button-go {
+    align-self: stretch;
+  }
+}

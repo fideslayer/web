@@ -5,7 +5,7 @@ import { useWorkspaceContext } from "../../auth/workspace-context";
 import {
   environmentSettingsToDrafts,
   normalizeEnvironmentPrompts,
-} from "../../components/RunSetupPage/environmentPreferences";
+} from "../../components/RunSetupPage/environment-preferences/environmentPreferences";
 import type { EnvironmentPromptDraft } from "../../components/RunSetupPage/runEnvironment";
 import { useSystemsQuery as usePersistedSystemsQuery } from "./workspaceData";
 

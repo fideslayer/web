@@ -1,0 +1,94 @@
+.grouped-run-progress {
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  color: var(--fl-color-ink);
+  display: grid;
+  gap: var(--fl-layout-space-0-85);
+  padding: var(--fl-layout-space-4);
+}
+.progress-heading {
+  grid-template-columns: minmax(0, 1fr) auto;
+  margin-block-end: 0;
+}
+.progress-meter {
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  height: 0.7rem; /* shortcut: no meter height token in design-system, use it when one exists */
+  overflow: hidden;
+}
+.progress-meter span {
+  background: var(--fl-color-ink);
+  display: block;
+  height: 100%;
+}
+.progress-metrics {
+  display: grid;
+  gap: var(--fl-layout-space-3);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.progress-metrics div {
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  padding: var(--fl-layout-space-0-85);
+}
+.progress-metrics span,
+.progress-run-list p {
+  color: var(--fl-color-muted);
+}
+.progress-metrics strong {
+  display: block;
+  font-size: var(--fl-typography-font-size-heading-lg);
+  margin-block-start: var(--fl-layout-space-1);
+}
+.progress-run-list {
+  display: grid;
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.progress-run-list li {
+  align-items: center;
+  border-block-start: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  display: grid;
+  gap: var(--fl-layout-space-3);
+  grid-template-columns: auto minmax(0, 1fr);
+  padding: var(--fl-layout-space-0-85) 0;
+}
+.progress-run-list li:first-child {
+  border-block-start: 0;
+}
+.progress-run-list li > span {
+  align-items: center;
+  display: inline-flex;
+  font-weight: var(--fl-typography-font-weight-heavy);
+  height: var(--fl-component-control-icon-md);
+  justify-content: center;
+  width: var(--fl-component-control-icon-md);
+}
+.progress-run-list li > span svg {
+  display: block;
+}
+.progress-run-list .ready > span {
+  color: var(--fl-color-go);
+}
+.progress-run-list .running > span {
+  color: var(--fl-color-running);
+}
+.progress-run-list .blocked > span {
+  color: var(--fl-color-nogo);
+}
+.progress-run-list p {
+  margin: 0;
+  margin-block-start: var(--fl-layout-space-0-2);
+}
+@media (max-width: 56.25rem) {
+  .progress-heading,
+  .progress-metrics {
+    grid-template-columns: 1fr;
+  }
+}

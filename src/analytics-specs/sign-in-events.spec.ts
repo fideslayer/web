@@ -20,7 +20,7 @@ const production = {
 /** Reloads the modules so each test starts with PostHog not started. */
 async function loadSignInEvents() {
   vi.resetModules();
-  const analytics = await import("../product-analytics");
+  const analytics = await import("../product-analytics/product-analytics");
   const events = await import("../auth/sign-in-state/sign-in-events");
   return { analytics, ...events };
 }

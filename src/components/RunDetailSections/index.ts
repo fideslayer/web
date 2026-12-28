@@ -5,9 +5,9 @@ export {
   LangSmithSection,
   RunLinks,
 } from "./RunDetailSections";
-export { LogsSection } from "./LogsSection";
-export { EvidenceCaptureSummary } from "./EvidenceCaptureSummary";
-export { AdapterStatusSection } from "./AdapterStatusSection";
+export { LogsSection } from "./logs/LogsSection";
+export { EvidenceCaptureSummary } from "./evidence/EvidenceCaptureSummary";
+export { AdapterStatusSection } from "./adapter-status/AdapterStatusSection";
 export { ParallelAgentSection } from "./ParallelAgentSection";
 export { RunComparisonSection } from "./RunComparisonSection";
-export { RunTimeline, TraceStatusSection } from "./RunTraceSections";
+export { RunTimeline, TraceStatusSection } from "./trace/RunTraceSections";

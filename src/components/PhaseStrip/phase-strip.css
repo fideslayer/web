@@ -18,6 +18,9 @@
   min-width: 0;
   text-transform: uppercase;
 }
+.phase-strip-step:dir(rtl) {
+  letter-spacing: 0;
+}
 /* The bar sits on the bottom edge, so labels of one or two lines share one baseline row. */
 .phase-strip-step::after {
   background: var(--fl-color-rule);

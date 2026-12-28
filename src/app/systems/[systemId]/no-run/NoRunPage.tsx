@@ -8,7 +8,7 @@ import {
   RUN_VERDICT_WORD,
   useRunVerdictText,
 } from "../runs/[runId]/verdict/run-verdict-state";
-import "../runs/[runId]/verdict/run-verdict-page.css";
+import "../runs/[runId]/verdict/styles/run-verdict-page.css";
 import { NoRunDeferredCards } from "./NoRunDeferredCards";
 import "./no-run-page.css";
 

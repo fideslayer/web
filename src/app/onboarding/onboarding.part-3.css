@@ -1,0 +1,22 @@
+@media (max-width: 47.5rem) {
+  .onboarding-page {
+    padding-top: var(--fl-layout-space-2);
+  }
+
+  .onboarding-header {
+    display: grid;
+    gap: var(--fl-layout-space-3);
+  }
+
+  .onboarding-back-link {
+    padding-top: 0;
+  }
+
+  .onboarding-options {
+    grid-template-columns: 1fr;
+  }
+
+  .onboarding-choice {
+    min-height: 0;
+  }
+}

@@ -1,0 +1,57 @@
+.artifact-review-summary {
+  align-items: center;
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  color: var(--fl-color-ink);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: space-between;
+  margin-bottom: 0.625rem;
+  max-width: 47.5rem;
+  padding: 0.625rem 0.75rem;
+}
+.artifact-review-summary.ready strong {
+  color: var(--fl-color-go);
+}
+.artifact-review-summary.warning strong {
+  color: var(--fl-color-amber);
+}
+.artifact-review-summary.blocked strong,
+.artifact-review-summary.missing strong {
+  color: var(--fl-color-nogo);
+}
+.artifact-review-summary > span {
+  color: var(--fl-color-muted);
+  font-size: 0.75rem;
+}
+.artifact-review-grid {
+  display: grid;
+  gap: 0;
+  list-style: none;
+  margin: 0 0 0.75rem;
+  max-width: 47.5rem;
+  padding: 0;
+}
+.artifact-review-grid li {
+  border-block-start: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  color: var(--fl-color-ink);
+  display: grid;
+  gap: 0.625rem;
+  padding: 0.625rem 0;
+}
+.artifact-review-grid li:first-child {
+  border-block-start: 0;
+}
+.artifact-review-grid li.ready .artifact-verdict {
+  color: var(--fl-color-go);
+}
+.artifact-review-grid li.warning .artifact-verdict {
+  color: var(--fl-color-amber);
+}
+.artifact-review-grid li.blocked .artifact-verdict,
+.artifact-review-grid li.missing .artifact-verdict {
+  color: var(--fl-color-nogo);
+}

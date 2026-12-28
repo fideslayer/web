@@ -52,12 +52,12 @@ describe("Flow editor navigation", () => {
   it("returns to a valid System Flow catalog location when one was supplied", async () => {
     const page = await readFile(new URL("./page.tsx", import.meta.url), "utf8");
     const navigation = await readFile(
-      new URL("../../flow-navigation.ts", import.meta.url),
+      new URL("../../navigation-paths/flow-navigation.ts", import.meta.url),
       "utf8",
     );
 
     const returnPath = await readFile(
-      new URL("./use-flow-editor-return-path.ts", import.meta.url),
+      new URL("./hooks/use-flow-editor-return-path.ts", import.meta.url),
       "utf8",
     );
 
@@ -68,7 +68,7 @@ describe("Flow editor navigation", () => {
 
   it("announces version creation without moving focus", async () => {
     const feedback = await readFile(
-      new URL("./FlowSaveFeedback.tsx", import.meta.url),
+      new URL("./feedback/FlowSaveFeedback.tsx", import.meta.url),
       "utf8",
     );
 

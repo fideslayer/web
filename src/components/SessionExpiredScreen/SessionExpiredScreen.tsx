@@ -1,4 +1,4 @@
-import { SwissAuthLayout } from "../../auth/SwissAuthLayout";
+import { SwissAuthLayout } from "../../auth/swiss-layout/SwissAuthLayout";
 import { useTranslation } from "../../i18n";
 import { Disclosure } from "../Disclosure/Disclosure";
 import { Masthead } from "../Masthead";

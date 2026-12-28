@@ -3,7 +3,10 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 const sidebar = readFileSync(
-  new URL("../../src/agent/resizable-agent-sidebar.tsx", import.meta.url),
+  new URL(
+    "../../src/agent/sidebar/resizable-agent-sidebar.tsx",
+    import.meta.url,
+  ),
   "utf8",
 );
 

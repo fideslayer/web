@@ -14,7 +14,8 @@ export function EnvironmentRunImpact({
 }: EnvironmentRunImpactProperties) {
   const { t } = useTranslation();
   return (
-    <aside
+    // A section, not <aside>: the app shell styles every aside as a full-height grid area.
+    <section
       className="environment-run-impact"
       aria-labelledby="environment-impact-title"
     >
@@ -41,6 +42,6 @@ export function EnvironmentRunImpact({
           {t("ui.env.useInRun")}
         </Link>
       ) : null}
-    </aside>
+    </section>
   );
 }

@@ -2,13 +2,13 @@ import { Alert, Button, Group, Modal, Stack, Text } from "@mantine/core";
 import { AlertTriangle, ShieldCheck } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "../../i18n";
-import type { WorkspaceImportPlan } from "../../workspaceImportPlan";
-import { PlanImportApplied } from "./PlanImportApplied";
+import type { WorkspaceImportPlan } from "../../workspace-import/workspaceImportPlan";
+import { PlanImportApplied } from "./sections/PlanImportApplied";
 import { importedSystems } from "./importResult";
 import { PlanImportSection } from "./PlanImportSection";
-import { PlanImportSummary } from "./PlanImportSummary";
+import { PlanImportSummary } from "./sections/PlanImportSummary";
 import { PlanImportWarnings } from "./PlanImportWarnings";
-import "./plan-import-view.css";
+import "./styles/plan-import-view.css";
 
 interface PlanImportViewProperties {
   opened: boolean;
@@ -88,14 +88,19 @@ export function PlanImportView({
         {hasBlockers ? (
           <Alert
             color="red"
+            radius={0}
             icon={<AlertTriangle aria-hidden="true" size={18} />}
           >
             {t("ui.workspaceImport.blockerDescription")}
           </Alert>
         ) : null}
-        {error ? <Alert color="red">{error}</Alert> : null}
+        {error ? (
+          <Alert color="red" radius={0}>
+            {error}
+          </Alert>
+        ) : null}
         {plan.blockers?.map((blocker, index) => (
-          <Alert color="red" key={`${blocker.code}-${index}`}>
+          <Alert color="red" radius={0} key={`${blocker.code}-${index}`}>
             {blocker.message}
           </Alert>
         ))}

@@ -18,6 +18,9 @@
   line-height: 1.3;
   text-transform: uppercase;
 }
+.prompt-preview-label:dir(rtl) {
+  letter-spacing: 0;
+}
 .prompt-preview-goal {
   font-size: var(--fl-typography-font-size-heading-sm);
   line-height: 1.4;

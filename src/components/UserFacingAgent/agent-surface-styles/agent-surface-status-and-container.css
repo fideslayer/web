@@ -1,0 +1,5 @@
+/* stylelint-disable unit-disallowed-list */
+
+.user-facing-agent-status::after {
+  content: none;
+}

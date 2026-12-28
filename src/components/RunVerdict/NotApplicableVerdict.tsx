@@ -1,8 +1,8 @@
 import { useState } from "react";
 
 import { useRunVerdictText } from "../../app/systems/[systemId]/runs/[runId]/verdict/run-verdict-state";
-import "../../app/systems/[systemId]/runs/[runId]/verdict/run-verdict-page.css";
-import "../../app/systems/[systemId]/runs/[runId]/verdict/run-verdict-blocks.css";
+import "../../app/systems/[systemId]/runs/[runId]/verdict/styles/run-verdict-page.css";
+import "../../app/systems/[systemId]/runs/[runId]/verdict/styles/run-verdict-blocks.css";
 import "./RunVerdict.css";
 
 /** Body longer than this gets a "Show full reason" toggle. */

@@ -7,6 +7,9 @@
   text-decoration: underline;
   text-transform: uppercase;
 }
+.text-link:dir(rtl) {
+  letter-spacing: 0;
+}
 .text-link:hover {
   color: var(--fl-color-muted);
 }

@@ -7,6 +7,7 @@ import {
 import { NotApplicableForm } from "./NotApplicableForm";
 import { useFlowProposalText } from "./flow-proposal.translation";
 import "./flow-proposal.css";
+import "./flow-proposal-rtl.css";
 
 export type FlowProposalProps = {
   area: ProposalArea;

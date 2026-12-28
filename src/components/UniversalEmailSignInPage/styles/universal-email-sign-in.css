@@ -1,0 +1,99 @@
+@import "./universal-email-rtl.css";
+.ue-form {
+  align-items: stretch;
+}
+.ue-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fl-layout-space-2);
+}
+.ue-input {
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  box-sizing: border-box;
+  color: var(--fl-color-ink);
+  font: inherit;
+  font-size: var(--fl-typography-font-size-heading-sm);
+  height: var(--fl-component-control-height-xl);
+  max-width: 37.5rem;
+  padding: 0 var(--fl-layout-space-4);
+  width: 100%;
+}
+/* Active field: heavy ink border, same as the Figma Active state; also the keyboard focus ring. */
+/* Figma D7: the empty field shows a muted placeholder. */
+.ue-input::placeholder {
+  color: var(--fl-color-muted);
+}
+.ue-input:focus {
+  border-width: var(--fl-stroke-width-heavy);
+  border-color: var(--fl-color-ink);
+  outline: none;
+}
+.ue-input[aria-invalid="true"] {
+  border-color: var(--fl-color-status-danger-border-strong);
+}
+.ue-hint {
+  color: var(--fl-color-muted);
+  font-size: var(--fl-typography-font-size-body-sm);
+  line-height: 1.4;
+  margin: 0;
+}
+.ue-options {
+  align-items: center;
+  display: none;
+  flex-wrap: wrap;
+  gap: var(--fl-layout-space-6);
+}
+/* Options show once the field is active or a send has started. */
+.ue-form:focus-within .ue-options,
+.ue-options[data-visible="true"] {
+  display: flex;
+}
+.ue-button {
+  align-items: center;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-size: var(--fl-typography-font-size-body-sm);
+  font-weight: var(--fl-typography-font-weight-medium);
+  gap: var(--fl-layout-space-3);
+  letter-spacing: 0.06em;
+  padding: var(--fl-layout-space-3) var(--fl-layout-space-6);
+  text-transform: uppercase;
+}
+.ue-button:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+.ue-button-ink {
+  background: var(--fl-color-ink);
+  color: var(--fl-color-paper);
+}
+.ue-text-link {
+  background: none;
+  border: 0;
+  color: var(--fl-color-ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--fl-typography-font-size-body-sm);
+  font-weight: var(--fl-typography-font-weight-medium);
+  letter-spacing: 0.06em;
+  padding: 0;
+  text-decoration: underline;
+  text-transform: uppercase;
+}
+.ue-icon {
+  height: var(--fl-component-control-icon-xl);
+  width: var(--fl-component-control-icon-xl);
+}
+@media (max-width: 47.9375rem) {
+  .ue-input {
+    max-width: none;
+  }
+}
+/* Figma D3 draws the step rule in ink, not the default rule gray. */
+.ue-section .rule-hairline {
+  background: var(--fl-color-ink);
+}

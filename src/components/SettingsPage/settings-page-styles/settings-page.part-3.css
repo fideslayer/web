@@ -1,0 +1,97 @@
+.selected-environment-receipt a,
+.use-in-run-link {
+  color: var(--fl-color-action-primary-default);
+  font-weight: var(--fl-typography-font-weight-heavy);
+  overflow-wrap: anywhere;
+}
+
+.use-in-run-link {
+  align-items: center;
+  background: var(--fl-color-ink);
+  border-radius: 0;
+  color: var(--fl-color-paper);
+  display: inline-flex;
+  justify-content: center;
+  padding: var(--fl-layout-space-3) var(--fl-layout-space-3-5);
+  text-decoration: none;
+}
+
+.environment-save-bar {
+  position: static;
+}
+
+.environment-save-bar .mantine-Button-root:not([data-variant="default"]) {
+  background: var(--fl-color-ink);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-ink);
+  border-radius: 0;
+  color: var(--fl-color-paper);
+}
+
+.environment-save-bar .mantine-Button-root[data-variant="default"] {
+  background: transparent;
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  color: var(--fl-color-ink);
+}
+
+.environment-save-bar p {
+  margin: var(--fl-layout-space-1) 0 0;
+}
+
+.environment-modal-backdrop {
+  align-items: center;
+  background: rgba(2, 6, 23, 0.72);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: var(--fl-layout-space-5);
+  position: fixed;
+  z-index: 20;
+}
+
+.environment-create-modal {
+  background: var(--fl-color-paper);
+  border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
+  border-radius: 0;
+  display: grid;
+  gap: var(--fl-layout-space-4);
+  max-width: 35rem;
+  padding: var(--fl-layout-space-1-375);
+  width: min(35rem, 100%);
+}
+
+.environment-create-modal label {
+  display: grid;
+  gap: var(--fl-layout-space-1-5);
+}
+
+.environment-modal-heading,
+.environment-modal-actions {
+  align-items: center;
+  display: flex;
+  gap: var(--fl-layout-space-3);
+  justify-content: space-between;
+}
+
+.environment-modal-heading h3,
+.environment-modal-heading p {
+  margin: 0;
+}
+
+.environment-modal-heading .secondary-button,
+.system-card-header .secondary-button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fl-layout-space-2);
+}
+
+.secondary-button {
+  background: transparent;
+  border: var(--fl-stroke-width-default) solid var(--fl-color-border-default);
+  color: var(--fl-color-text-default);
+}

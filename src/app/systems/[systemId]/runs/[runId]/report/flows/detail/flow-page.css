@@ -79,6 +79,10 @@
   letter-spacing: 0.0488rem;
   text-transform: uppercase;
 }
+.flow-page-crumb:dir(rtl),
+.flow-page-shot:dir(rtl) {
+  letter-spacing: 0;
+}
 
 .flow-page-shot img {
   display: block;

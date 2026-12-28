@@ -1,0 +1,36 @@
+import { useEffect } from "react";
+import { useWorkspaceContext } from "../../../auth/workspace-context";
+import { selectSystem } from "../../../features/system-navigation/system-navigation-slice";
+import type { SystemRecord } from "../../../system-records/systems";
+import { useSystemsQuery } from "../../queries/workspaceData";
+import { useAppDispatch, useAppSelector } from "../../hooks";
+
+const noSystems: readonly SystemRecord[] = [];
+
+/**
+ * The stored selection is only an untrusted hint. It is honored solely while the
+ * current workspace's authorized systems query has succeeded and lists it; a
+ * stale, deleted, inaccessible or other-workspace ID resolves to null at once
+ * and is cleared from the store.
+ */
+export function useSelectedSystem() {
+  const dispatch = useAppDispatch();
+  const { selectedWorkspaceId } = useWorkspaceContext();
+  const query = useSystemsQuery();
+  const storedId = useAppSelector(
+    (state) => state.systemNavigation.selectedSystemId,
+  );
+  const systems =
+    query.isSuccess && Array.isArray(query.data)
+      ? query.data.filter(
+          ({ workspace_id }) =>
+            workspace_id === undefined || workspace_id === selectedWorkspaceId,
+        )
+      : noSystems;
+  const selected = systems.find(({ id }) => id === storedId) ?? null;
+  const settled = query.isSuccess || query.isError;
+  useEffect(() => {
+    if (storedId && settled && !selected) dispatch(selectSystem(null));
+  }, [dispatch, selected, settled, storedId]);
+  return { query, systems, selected, workspaceId: selectedWorkspaceId };
+}

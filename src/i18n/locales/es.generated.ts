@@ -159,6 +159,8 @@ export const TRANSLATIONS_ES = {
   "ui.runs.none": "Aún no hay ejecuciones.",
   "ui.runs.noActive": "No hay ejecuciones activas.",
   "ui.runs.agent": "agente {score}",
+  "ui.runs.agentLabel": "agente",
+  "ui.runs.agents": "agentes",
   "ui.runs.archived": "archivada",
   "ui.runs.flows": "Flujos",
   "ui.runs.viewFlow": "Ver flujo: {name}",
@@ -355,8 +357,12 @@ export const TRANSLATIONS_ES = {
     "No se pudo eliminar al compañero. Inténtalo de nuevo.",
   "ui.system.enforcementTitle": "Cumplimiento",
   "ui.system.enforcementDescription":
-    "Si está desactivado, FidesLayer aprueba cada comprobación de pull request sin una ejecución.",
+    "El interruptor se aplica a cada repositorio vinculado de este System que no tenga ajuste propio. Si está desactivado, FidesLayer aprueba cada comprobación de pull request sin una ejecución.",
   "ui.system.enforcementLabel": "Exigir las comprobaciones de pull request",
+  "ui.system.enforcementStateOn":
+    "Estado actual: activado, para los repositorios vinculados sin ajuste propio.",
+  "ui.system.enforcementStateOff":
+    "Estado actual: desactivado, para los repositorios vinculados sin ajuste propio.",
   "ui.system.enforcementSaved": "Cumplimiento guardado.",
   "ui.system.enforcementError":
     "No se pudo guardar el cumplimiento. Inténtalo de nuevo.",

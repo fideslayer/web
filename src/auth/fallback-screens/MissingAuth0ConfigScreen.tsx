@@ -2,7 +2,7 @@ import { Masthead } from "../../components/Masthead";
 import { Rule } from "../../components/Rule";
 import { SectionHeader } from "../../components/SectionHeader";
 import { useTranslation } from "../../i18n";
-import { SwissAuthLayout } from "../SwissAuthLayout";
+import { SwissAuthLayout } from "../swiss-layout/SwissAuthLayout";
 import "./missing-auth0-config.css";
 
 export function MissingAuth0ConfigScreen({ missing }: { missing: string[] }) {

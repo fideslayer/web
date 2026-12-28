@@ -2,7 +2,7 @@ import type { Flow, Run } from "../../api";
 import type { SystemReport } from "../../apiTypes";
 import type { EnvironmentPromptDraft } from "../../components/RunSetupPage/runEnvironment";
 import type { SystemOverviewCard } from "../../components/SystemOverviewDashboard";
-import type { SystemRecord } from "../../systems";
+import type { SystemRecord } from "../../system-records/systems";
 
 export function systemCardsForEnvironments(
   systems: SystemRecord[],

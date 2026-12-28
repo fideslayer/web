@@ -1,4 +1,4 @@
-import "./confidence-speedometer.css";
+import "./confidence-speedometer-styles/confidence-speedometer.css";
 import { useTranslation } from "../../i18n";
 
 const confidenceSignals = [

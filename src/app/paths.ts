@@ -5,7 +5,7 @@ import {
 import {
   WORKSPACE_SYSTEM_PATHS,
   WORKSPACE_SYSTEM_ROUTE_PATTERNS,
-} from "./workspace-system-paths";
+} from "./system-navigation/workspace-system-paths";
 
 const ROUTE_PATTERNS = {
   home: "",

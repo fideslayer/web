@@ -2,7 +2,7 @@ import { MantineProvider } from "@mantine/core";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, test, vi } from "vitest";
 import { page } from "vitest/browser";
-import { MobileAgentLauncher } from "../MobileAgentLauncher";
+import { MobileAgentLauncher } from "../mobile-launcher/MobileAgentLauncher";
 
 let root: ReturnType<typeof createRoot> | undefined;
 let container: HTMLDivElement | undefined;
