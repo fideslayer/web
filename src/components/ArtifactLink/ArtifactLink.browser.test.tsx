@@ -10,12 +10,12 @@ let container: HTMLDivElement | undefined;
 afterEach(() => {
   root?.unmount();
   container?.remove();
-  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
 });
 
 test("shows the cause and trace code on screen when an artifact does not open", async () => {
   // No tab opens, so the failure is the only result the user sees.
-  vi.spyOn(globalThis, "open").mockReturnValue(null);
+  vi.stubGlobal("open", () => null);
   const name = "Home";
   container = document.createElement("div");
   document.body.append(container);
