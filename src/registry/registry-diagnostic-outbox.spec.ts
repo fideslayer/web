@@ -1,4 +1,5 @@
 import { afterEach, expect, it, vi } from "vitest";
+import { registryTraceId } from "../observability/trace-code";
 
 type Access = { baseUrl: string; token: string; workspaceId?: string };
 let access: Access | null = null;
@@ -94,4 +95,16 @@ it("never posts to a relative URL when the access has no registry origin", async
   access = { baseUrl: "", token: "scoped", workspaceId: "ws-a" };
   sendRegistryDiagnostic("/api/v1/client-auth/diagnostics", {});
   expect(fetchMock).not.toHaveBeenCalled();
+});
+
+it("reads the trace id from a 401 body that is valid JSON with trace_id", () => {
+  expect(registryTraceId('{"trace_id":"abc123"}')).toBe("abc123");
+});
+
+it("reads no trace id from a 401 body that is not JSON", () => {
+  expect(registryTraceId("<html>Unauthorized</html>")).toBeNull();
+});
+
+it("reads no trace id from a 401 body that has no trace_id", () => {
+  expect(registryTraceId('{"error":"unauthorized"}')).toBeNull();
 });
