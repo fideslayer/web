@@ -96,10 +96,6 @@ export function useArtifactLoad(url: string | null) {
   return state;
 }
 
-export function useArtifactSource(url: string | null): string | null {
-  return useArtifactLoad(url).source;
-}
-
 // Opens an artifact in a new tab. The tab opens inside the click, because browsers block a popup
 // opened after an await. Its location is set once the blob is ready. Resolves to the failure, or null.
 export function openArtifact(url: string): Promise<ArtifactFailure | null> {
