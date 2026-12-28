@@ -14,10 +14,11 @@ const GENERATED = {
 // Digests of the merged dictionaries on develop (851702acb): 557719bb plus the onboarding.descriptionManual, app.auth.signIn.oidcAction ui.workspaceRuns.* and ui.connectAgent.* keys added since, plus the ui.settings.registry* keys, minus the four app.settings.language.{english,hebrew,hindi,spanish} keys removed by web#1065, plus ui.runs.agentLabel and ui.runs.agents (web#1319), plus the system enforcement scope and state copy (issue #1211).
 // Any changed string, added key or dropped key fails here.
 // Updated for web#1198: ui.home.sessionExpired*, ui.home.signInAgain and ui.home.sectionLoadFailed* added to es, he and hi.
+// Updated for web#1563: ui.home.errorCheer and ui.home.traceCode added; loadFailed and sectionLoadFailed descriptions changed.
 const DEVELOP_DIGESTS = {
-  es: "765116759ecfd0e7d5349b8a35232ff4e1d1e9e728a8d58fbe88886d06c42df2",
-  he: "ebbea5238c886af4c639ecd9c8270dadd4c92a72640a2827647a7ceb49821431",
-  hi: "014d289f1d59bab5dc5a1c4b6a16d74d89557997d7e372d44379bc9841245a19",
+  es: "259d97286645121512600959a83c2845238005491d9bed8751028469c853816d",
+  he: "4c847f8d1615159f800cc85ffea704b31a76b7a7b60421b47ba8f0c439696385",
+  hi: "c1e1465eebe88a938c3f3a562a8f59a5f885e1abd462375508917b4c947ea04b",
 };
 
 const digest = (dictionary: Record<string, string>): string => {

@@ -13,8 +13,10 @@ export const HOME_TRANSLATIONS = {
     "ui.home.loading": "Loading your System overview…",
     "ui.home.loadFailed": "Your System overview could not be loaded",
     "ui.home.loadFailedDescription":
-      "Check your connection and try again. Your saved Systems, Flows, Reports, and Runs have not changed.",
+      "We could not load your System overview. Try again. Your saved Systems, Flows, Reports, and Runs have not changed.",
     "ui.home.retry": "Try again",
+    "ui.home.errorCheer": "Nothing is lost. We only need a second try.",
+    "ui.home.traceCode": "Trace code {code}",
     "ui.home.sessionExpired": "Your session has expired",
     "ui.home.sessionExpiredDescription":
       "Sign in again to load your System overview. Your saved Systems, Flows, Reports, and Runs have not changed.",
@@ -22,7 +24,7 @@ export const HOME_TRANSLATIONS = {
     "ui.home.sectionLoadFailed":
       "This part of your overview could not be loaded",
     "ui.home.sectionLoadFailedDescription":
-      "Check your connection and try again. The rest of your overview is still shown.",
+      "We could not load this part of your overview. Try again. The rest of your overview is still shown.",
   },
 } as const;
 
