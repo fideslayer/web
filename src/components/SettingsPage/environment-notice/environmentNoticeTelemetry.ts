@@ -1,5 +1,8 @@
 import { trace } from "@opentelemetry/api";
 
+/** The span name the browser exporter keeps. Changing it changes what is exported. */
+export const noticeSpanName = "settings.environment_prompts.save_notice";
+
 /**
  * Records a span when an environment save returns notices, such as a non-owner save that kept the shared list.
  * Only the count is recorded: the notice text is plain language and is never sent.
@@ -11,7 +14,7 @@ export function reportEnvironmentSaveNotices(noticeCount: number): void {
   try {
     trace
       .getTracer("fideslayer-settings")
-      .startSpan("settings.environment_prompts.save_notice", {
+      .startSpan(noticeSpanName, {
         attributes: { notice_count: count },
       })
       .end();

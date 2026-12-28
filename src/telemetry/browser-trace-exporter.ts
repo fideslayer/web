@@ -1,9 +1,9 @@
 import { OTLPTraceExporter } from "@opentelemetry/exporter-trace-otlp-http";
 import { browserEvents, opaqueId } from "../agent/browser-telemetry";
+import { noticeSpanName } from "../components/SettingsPage/environment-notice/environmentNoticeTelemetry";
 
 type ExportSpans = Parameters<OTLPTraceExporter["export"]>[0];
 
-const noticeSpanName = "settings.environment_prompts.save_notice";
 const signInRequest = [
   ["http.route", "/api/v1/client-auth/diagnostics"],
   ["http.request.method", "POST"],
@@ -29,7 +29,11 @@ export function redactBrowserSpans(spans: ExportSpans): ExportSpans {
       for (const [key, value] of signInRequest)
         if (span.attributes[key] === value) attributes[key] = value;
     } else if (agentEvent || noticeSpan) {
-      for (const key of ["runId", "threadId", "previousThreadId"]) {
+      // The notice span carries only notice_count: its ids are never exported.
+      const idKeys = agentEvent
+        ? ["runId", "threadId", "previousThreadId"]
+        : [];
+      for (const key of idKeys) {
         const value = opaqueId(span.attributes[key]);
         if (value) attributes[key] = value;
       }

@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { trace, type TracerProvider } from "@opentelemetry/api";
 import {
   InMemorySpanExporter,
@@ -7,13 +7,9 @@ import {
 } from "@opentelemetry/sdk-trace-web";
 import { reportEnvironmentSaveNotices } from "./environmentNoticeTelemetry";
 
-const originalWarn = console.warn;
-const originalInfo = console.info;
-
 afterEach(() => {
   trace.disable();
-  console.warn = originalWarn;
-  console.info = originalInfo;
+  vi.restoreAllMocks();
 });
 
 describe("reportEnvironmentSaveNotices", () => {
@@ -36,14 +32,11 @@ describe("reportEnvironmentSaveNotices", () => {
 
   it("logs one fixed line with the count beside the span", () => {
     trace.setGlobalTracerProvider(new WebTracerProvider());
-    const logged: unknown[][] = [];
-    console.info = (...args: unknown[]) => {
-      logged.push(args);
-    };
+    const info = vi.spyOn(console, "info").mockImplementation(() => {});
 
     reportEnvironmentSaveNotices(3);
 
-    expect(logged).toEqual([
+    expect(info.mock.calls).toEqual([
       ["Save notice span recorded", { notice_count: 3 }],
     ]);
   });
@@ -70,12 +63,11 @@ describe("reportEnvironmentSaveNotices", () => {
       },
     };
     trace.setGlobalTracerProvider(failing);
-    const logged: unknown[][] = [];
-    console.warn = (...args: unknown[]) => {
-      logged.push(args);
-    };
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
 
     expect(() => reportEnvironmentSaveNotices(1)).not.toThrow();
-    expect(logged).toEqual([["Save notice span not recorded", "Error"]]);
+    expect(warn.mock.calls).toEqual([
+      ["Save notice span not recorded", "Error"],
+    ]);
   });
 });
