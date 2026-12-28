@@ -39,14 +39,18 @@ describe("verdictLines", () => {
     });
   });
 
-  it("falls back to the run line and hides the back button on GO without PR params", () => {
+  it("falls back to the run line and keeps the run report button on GO without PR params", () => {
     const lines = verdictLines(
       { ...link, repository: "", pr: "", sha: "", state: "go" },
       echo,
       echo,
     );
     expect(lines.subtitle).toBe('ui.runVerdict.subtitleRun{"runId":"run_1"}');
-    expect(lines.action).toBeNull();
+    expect(lines.action).toEqual({
+      href: link.runHref,
+      label: "ui.runVerdict.openRun",
+      icon: "none",
+    });
   });
 
   it("keeps the open run link for other states without PR params", () => {
@@ -68,7 +72,11 @@ describe("verdictLines", () => {
       echo,
       echo,
     );
-    expect(lines.action).toBeNull();
+    expect(lines.action).toEqual({
+      href: link.runHref,
+      label: "ui.runVerdict.openRun",
+      icon: "none",
+    });
   });
 
   it("keeps see what failed on NO-GO without PR params", () => {

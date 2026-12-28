@@ -70,19 +70,17 @@ export function verdictLines(
           label: gateText("ui.enforcementOff.backToPr"),
           icon: "back",
         }
-      : state === "go"
-        ? null
-        : state === "no-go"
-          ? {
-              href: runHref,
-              label: gateText("ui.enforcementOff.seeWhatFailed"),
-              icon: "forward",
-            }
-          : {
-              href: runHref,
-              label: verdictText("ui.runVerdict.openRun"),
-              icon: "none",
-            };
+      : state === "no-go"
+        ? {
+            href: runHref,
+            label: gateText("ui.enforcementOff.seeWhatFailed"),
+            icon: "forward",
+          }
+        : {
+            href: runHref,
+            label: verdictText("ui.runVerdict.openRun"),
+            icon: "none",
+          };
   const bodyKey = state ? VERDICT_BODY[state] : undefined;
   return { subtitle, body: bodyKey ? verdictText(bodyKey) : "", action };
 }
