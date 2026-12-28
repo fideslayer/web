@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { I18nProvider } from "../../i18n";
 import { demoRows, playClip } from "../../stories/run-artifacts/demoRows";
 import { RunArtifacts } from "./RunArtifacts";
+import { artifactRows } from "./artifact-rows";
 
 const meta = {
   title: "Components/RunArtifacts",
@@ -44,4 +45,32 @@ export const Phone: Story = {
       </div>
     ),
   ],
+};
+
+// A file that does not load and a list that failed: the cause line and trace code show.
+export const Failed: Story = {
+  args: {
+    rows: artifactRows([
+      {
+        runId: "r1",
+        manifest: [
+          {
+            artifact_id: "Broken",
+            cited_by: [],
+            content_type: "image/png",
+            kind: "screenshot",
+            label: "Broken",
+            object_key: null,
+            purpose: "review",
+            reason: null,
+            requirement: "optional",
+            retention_status: "retained",
+            status: "ready",
+            url: "data:image/png,x",
+          },
+        ],
+      },
+    ]),
+    failed: { reason: "network", traceCode: "TRACE1622" },
+  },
 };
