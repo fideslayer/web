@@ -1,4 +1,4 @@
-import type { ReactElement, ReactNode } from "react";
+import { isValidElement, type ReactElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, expect, it, vi } from "vitest";
 import { ApiError } from "../../../../../../../../api-client/apiClient";
@@ -171,7 +171,8 @@ it("says nobody reviewed when the run has no reviewer", () => {
 it("gives each run details error its own key", () => {
   let tree: ReactElement | undefined;
   function Probe() {
-    tree = CoverageSection() as ReactElement;
+    const element = CoverageSection();
+    if (isValidElement<{ children?: ReactNode }>(element)) tree = element;
     return null;
   }
   read = {
@@ -182,7 +183,7 @@ it("gives each run details error its own key", () => {
     refetch,
   };
   renderToStaticMarkup(<Probe />);
-  const children = tree?.props.children as ReactElement[];
+  const children: ReactElement[] = tree?.props.children;
   const errorView = children.find(
     (child) => child?.props?.operation === "run details read",
   );
