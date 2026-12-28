@@ -12,6 +12,7 @@ export function ArtifactFailureNote({ failure }: { failure: ArtifactFailure }) {
     <>
       <p>{t(`ui.runArtifacts.cause.${failure.reason}` as const)}</p>
       <p>{t("ui.runArtifacts.traceCode", failure.traceCode)}</p>
+      <p>{t("ui.runArtifacts.cheer")}</p>
     </>
   );
 }
