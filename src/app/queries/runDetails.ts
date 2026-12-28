@@ -72,7 +72,10 @@ export function runQueryOptions(
  * @param runId
  * @param options `waiting` also re-reads a ready run, so the page sees it start
  */
-export function useRunQuery(runId: string, options: { waiting?: boolean } = {}) {
+export function useRunQuery(
+  runId: string,
+  options: { waiting?: boolean } = {},
+) {
   return useQuery(runQueryOptions(runId, options));
 }
 
