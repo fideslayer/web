@@ -26,6 +26,7 @@ export function usePendingGateWord(
   return {
     evidence: own.data,
     otherEvidence: other.data,
+    ownRead: own,
     pendingWord: wordOf(own, otherId ? other : null),
   };
 }

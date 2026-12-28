@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import { AppHeader } from "../../../../../../AppHeader/AppHeader";
 import { CoverageVerdict } from "../../../../../../../components/CoverageVerdict/CoverageVerdict";
-import { PlanSection } from "./plan-section/PlanSection";
+import { ProposalList } from "./proposal-list/ProposalList";
 import { ReportMissLink } from "../../../../../../../components/ReportMissLink/ReportMissLink";
 import { APP_PATHS } from "../../../../../../paths";
 import { useRunVerdictText } from "../run-verdict-state";
@@ -37,7 +37,7 @@ export function CoverageSection() {
   const sha = useSearchParams()?.get("sha") ?? "";
   const gate = useCoverageQuery(systemId, sha);
   const kind = gateStatusKind(gate.data?.status);
-  const { evidence, otherEvidence, pendingWord } = usePendingGateWord(
+  const { evidence, otherEvidence, ownRead, pendingWord } = usePendingGateWord(
     runId,
     gate.data?.run_id,
     kind === "pending",
@@ -115,7 +115,18 @@ export function CoverageSection() {
           onRetry={() => start.mutate()}
         />
       ) : null}
-      <PlanSection runId={runId} waiting={kind === "pending"} />
+      {/* ProposalList needs the evidence: it holds the saved plan. */}
+      {ownRead.data ? (
+        <ProposalList plan={ownRead.data.run.plan} runId={runId} />
+      ) : null}
+      {ownRead.isError ? (
+        <CoverageErrorState
+          inline
+          operation="run details read"
+          error={ownRead.error}
+          onRetry={() => void ownRead.refetch()}
+        />
+      ) : null}
       <ReportMissLink
         href={APP_PATHS.systemMissNew(systemId) + "?sha=" + sha}
       />

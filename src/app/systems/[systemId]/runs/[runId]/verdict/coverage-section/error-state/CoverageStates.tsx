@@ -6,7 +6,7 @@ import { causeKeys, registryTraceId } from "./coverage-error-cause";
 import { useCoverageText } from "../../../../../../../../components/CoverageVerdict/coverage.translation";
 
 /**
- * Says the verdict could not be read. It names the cause, shows the trace code of the
+ * Says the verdict or the run details could not be read. It names the cause, shows the trace code of the
  * registry request (or a local code when the request never reached the registry), and logs
  * the operation, the status and the same ids. It never logs the response body.
  * @param operation which read failed
@@ -40,8 +40,15 @@ export function CoverageErrorState({
   if (operation === "start missing runs") {
     keys.title = "ui.coverage.startFailedTitle";
   }
+  if (operation === "run details read") {
+    keys.title = "ui.coverage.detailsFailedTitle";
+  }
   useEffect(() => {
-    console.error("[coverage] verdict not shown", {
+    const message =
+      operation === "run details read"
+        ? "[coverage] run details not loaded"
+        : "[coverage] verdict not shown";
+    console.error(message, {
       traceCode,
       trace_id: registryTrace ?? span?.traceId ?? null,
       span_id: span?.spanId ?? null,
@@ -94,14 +101,11 @@ export function CoverageErrorState({
   );
 }
 
-/**
- * @param inline shows only the section, under the verdict, without the app header
- */
-export function CoverageLoadingState({ inline = false }: { inline?: boolean }) {
+export function CoverageLoadingState() {
   const t = useCoverageText();
   return (
     <>
-      {inline ? null : <AppHeader />}
+      <AppHeader />
       <section className="vcov-verdict" aria-busy="true">
         <div className="vcov-main">
           <p className="vcov-reason" role="status">
