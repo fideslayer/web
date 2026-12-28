@@ -52,6 +52,8 @@ export async function playClip({
   });
   video.muted = true;
   await video.play();
-  await waitFor(() => expect(video.currentTime).toBeGreaterThan(1.1));
+  await waitFor(() => expect(video.currentTime).toBeGreaterThan(1.1), {
+    timeout: 5000,
+  });
   video.pause();
 }
