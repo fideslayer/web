@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createRoot, type Root } from "react-dom/client";
+import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, expect, test, vi } from "vitest";
 import { page } from "vitest/browser";
 import { I18nProvider } from "../../../../../../../i18n";
@@ -7,17 +8,6 @@ import {
   evidence as sampleEvidence,
 } from "../../../../../../../stories/sampleEvidenceData";
 import { CoverageSection } from "./CoverageSection";
-
-const { routeParams, searchParams } = vi.hoisted(() => ({
-  routeParams: { systemId: "s1", runId: "r1" },
-  searchParams: new URLSearchParams({ sha: "a".repeat(40) }),
-}));
-
-vi.mock("next/navigation", async (importOriginal) => ({
-  ...(await importOriginal<object>()),
-  useParams: () => routeParams,
-  useSearchParams: () => searchParams,
-}));
 
 // AppHeader reads app state, which this test does not mount. The header is not under test.
 vi.mock("../../../../../../AppHeader/AppHeader", () => ({
@@ -85,7 +75,18 @@ function mount() {
   root.render(
     <QueryClientProvider client={client}>
       <I18nProvider initialLocale="en">
-        <CoverageSection />
+        <MemoryRouter
+          initialEntries={[
+            "/systems/s1/runs/r1/verdict?sha=" + "a".repeat(40),
+          ]}
+        >
+          <Routes>
+            <Route
+              path="/systems/:systemId/runs/:runId/verdict"
+              element={<CoverageSection />}
+            />
+          </Routes>
+        </MemoryRouter>
       </I18nProvider>
     </QueryClientProvider>,
   );
