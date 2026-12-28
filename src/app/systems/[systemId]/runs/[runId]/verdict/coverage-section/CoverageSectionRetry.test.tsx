@@ -27,7 +27,6 @@ vi.mock("../../../../../../AppHeader/AppHeader", () => ({
 }));
 vi.mock("../../../../../../queries/runDetails", () => ({
   useRunEvidenceQuery: () => ({ data: undefined }),
-  useRunQuery: () => ({ data: undefined }),
 }));
 vi.mock("next/link", () => ({
   default: ({ href, children }: { href: string; children: ReactNode }) => (

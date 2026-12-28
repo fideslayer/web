@@ -33,7 +33,6 @@ vi.mock("../../../../../../../queries/runDetails", () => ({
       error: evidenceError,
     };
   },
-  useRunQuery: () => ({ data: undefined }),
 }));
 vi.mock("next/link", () => ({
   default: ({ href, children }: { href: string; children: ReactNode }) => (

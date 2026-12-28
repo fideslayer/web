@@ -1,9 +1,4 @@
-import {
-  queryOptions,
-  useMutation,
-  useQuery,
-  useQueryClient,
-} from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "../../api";
 
 const queryKeys = {
@@ -44,39 +39,6 @@ export function useRunEvidenceQuery(
     refetchInterval: (query) =>
       evidenceInterval(query.state.data, options.waiting),
   });
-}
-
-/**
- * The options of the run query. Its key sits under the evidence key, so evidence invalidations also cover it.
- * @param runId
- * @param options `waiting` also re-reads a ready run, so the page sees it start
- */
-export function runQueryOptions(
-  runId: string,
-  options: { waiting?: boolean } = {},
-) {
-  return queryOptions({
-    queryKey: [...queryKeys.evidence(runId), "run"],
-    queryFn: () => api.getRun(runId),
-    enabled: Boolean(runId),
-    refetchInterval: (query) =>
-      evidenceInterval(
-        query.state.data && { run: query.state.data },
-        options.waiting,
-      ),
-  });
-}
-
-/**
- * The run itself, with its saved plan.
- * @param runId
- * @param options `waiting` also re-reads a ready run, so the page sees it start
- */
-export function useRunQuery(
-  runId: string,
-  options: { waiting?: boolean } = {},
-) {
-  return useQuery(runQueryOptions(runId, options));
 }
 
 function useInvalidateRunDetails() {
