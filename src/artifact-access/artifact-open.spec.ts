@@ -45,3 +45,23 @@ it("closes the tab when the artifact cannot be loaded", async () => {
   expect(tab.close).toHaveBeenCalled();
   expect(failure?.reason).toBe("missing");
 });
+
+it("closes the tab when the loaded artifact cannot be shown in it", async () => {
+  const location = {
+    set href(_url: string) {
+      throw new Error("navigation refused");
+    },
+  };
+  const tab = { close: vi.fn(), location, opener: {} };
+  vi.stubGlobal("window", { open: vi.fn(() => tab) });
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async () => new Response("png")),
+  );
+  vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:shot");
+
+  const failure = await openArtifact("/artifacts/run/shot.png");
+
+  expect(tab.close).toHaveBeenCalled();
+  expect(failure?.reason).toBe("broken");
+});

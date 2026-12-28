@@ -99,20 +99,19 @@ export function useArtifactSource(url: string | null): string | null {
 export function openArtifact(url: string): Promise<ArtifactFailure | null> {
   const tab = window.open("about:blank", "_blank");
   if (tab) tab.opener = null;
-  return fetchArtifactObjectUrl(url).then(
-    (resolved) => {
+  return fetchArtifactObjectUrl(url)
+    .then((resolved) => {
       if (tab) tab.location.href = resolved;
       if (resolved !== url) {
         // Give the new tab time to load the blob before it is released.
         setTimeout(() => URL.revokeObjectURL(resolved), 60_000);
       }
       return null;
-    },
-    (error: unknown) => {
+    })
+    .catch((error: unknown) => {
       const failure = failureOf(error);
       logArtifactFailure(failure);
       tab?.close();
       return failure;
-    },
-  );
+    });
 }
