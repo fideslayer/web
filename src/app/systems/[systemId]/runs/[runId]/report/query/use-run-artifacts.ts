@@ -1,6 +1,9 @@
 import { useEffect, useMemo } from "react";
 import { useQueries } from "@tanstack/react-query";
-import { failureOf } from "../../../../../../../artifact-access/artifact-access";
+import {
+  failureOf,
+  logArtifactFailure,
+} from "../../../../../../../artifact-access/artifact-access";
 import {
   artifactRows,
   type ArtifactList,
@@ -33,21 +36,27 @@ export function useRunArtifacts(
         ]
       : [],
   );
-  // The error object is stable across renders, so one failure yields one code and one log line.
-  const failedError = results.find((result) => result.isLoadingError)?.error;
-  const failed = useMemo(
-    () => (failedError ? failureOf(failedError) : null),
-    [failedError],
+  // One failure for each failed Run. The key changes only when a Run starts or stops failing, so each
+  // failure is logged once, and the log holds every failed Run, not only the first.
+  const failureKey = results
+    .map((result) => (result.isLoadingError ? result.errorUpdatedAt : 0))
+    .join(",");
+  const failures = useMemo(
+    () =>
+      results.flatMap((result) =>
+        result.isLoadingError && result.error ? [failureOf(result.error)] : [],
+      ),
+    [failureKey],
   );
   useEffect(() => {
-    if (failed) console.error("Evidence list did not load", failed);
-  }, [failed]);
+    for (const failure of failures) logArtifactFailure(failure);
+  }, [failures]);
   return {
     rows: artifactRows(sources, {
       ...options,
       complete: sources.length === ids.length,
     }),
     pending: results.some((result) => result.isPending),
-    failed,
+    failed: failures[0] ?? null,
   };
 }
