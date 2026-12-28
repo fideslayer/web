@@ -1,7 +1,7 @@
 import { issueRegistryToken } from "../generated/auth-service-client";
-import * as errors from "./registry-errors";
+import * as errors from "./errors/registry-errors";
 import { registryOriginFromAudience } from "../api-client/registry-origin";
-export { RegistrySignedOutError } from "./registry-errors";
+export { RegistrySignedOutError } from "./errors/registry-errors";
 // Scoped registry access for the active workspace. The token audience is the registry URL to call,
 // so the web never stores a registry URL of its own (auth-service workspace record is the source).
 

@@ -3,7 +3,7 @@ import {
   NoWorkspaceError,
   RegistryAccessError,
   RegistrySignedOutError,
-} from "../registry/registry-errors";
+} from "../registry/errors/registry-errors";
 import {
   recordFailureSpan,
   registryTraceId,
