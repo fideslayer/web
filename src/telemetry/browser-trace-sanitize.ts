@@ -12,6 +12,9 @@ export function isSafeCode(value: unknown): value is string {
   return typeof value === "string" && SAFE_CODE.test(value);
 }
 
+// Kept on automatic HTTP spans: the HTTP method and status, a route template (identifiers become `:id`),
+// the registry host (`server.address`), and fixed registry codes. Kept events: `registry.no_workspace`
+// with its code, and `exception` with its type. Exception messages and stacks are never exported.
 /** Keeps exception events and registry diagnostics, each with only the fields listed here. */
 export function keptEvents(events: ExportEvent[]): ExportEvent[] {
   const kept: ExportEvent[] = [];

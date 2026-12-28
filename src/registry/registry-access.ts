@@ -31,10 +31,8 @@ export type RegistryAccess = {
 };
 export type { WorkspaceListState };
 
-// callerReports: the caller logs a failure itself, so it is marked on the span but not logged twice.
 export type RegistryAccessOptions = {
   signal?: AbortSignal;
-  callerReports?: boolean;
 };
 
 const tracer = trace.getTracer("fideslayer-registry");
@@ -126,7 +124,7 @@ export async function getRegistryAccess(
     span.setAttribute("registry.token_cache", "miss");
     return await mintRegistryAccess(workspaceId, provider);
   } catch (error) {
-    reportRegistryAccessFailure(span, error, !options.callerReports);
+    reportRegistryAccessFailure(span, error);
     throw error;
   } finally {
     span.end();

@@ -47,7 +47,7 @@ describe("registry access errors", () => {
 
     expect(log.mock.calls).toEqual([
       [
-        "Registry access failed: unexpected error",
+        "Registry access failed: unexpected",
         { trace_id: "trace", span_id: "span" },
       ],
     ]);

@@ -110,7 +110,7 @@ export async function remintRegistryAccess(
     .getTracer("web-registry")
     .startSpan("registry.token.remint");
   try {
-    const access = await getRegistryAccess({ callerReports: true });
+    const access = await getRegistryAccess();
     return access.token === null ? null : access;
   } catch (error) {
     if (isSignedOut(error)) return null;

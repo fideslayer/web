@@ -57,26 +57,19 @@ export function unselectedWorkspaceError(
   return new RegistryAccessError("no-workspace");
 }
 
-/** Marks the call span as failed, and logs the fixed message or the word "unexpected", never the raw error text. */
-export function reportRegistryAccessFailure(
-  span: Span,
-  error: unknown,
-  log = true,
-): void {
+/** Marks the call span as failed, and logs the fixed code or the word "unexpected", never the raw error text. */
+export function reportRegistryAccessFailure(span: Span, error: unknown): void {
   // A cancelled call is not a failure of registry access.
   if (error instanceof Error && error.name === "AbortError") return;
   const code = error instanceof RegistryAccessError ? error.code : "unexpected";
   span.setAttribute("registry.error_code", code);
   span.setStatus({ code: SpanStatusCode.ERROR });
-  if (!log) return;
-  // Network error text can hold URLs, so only the fixed message is logged.
+  // Network error text can hold URLs, so only the fixed code is logged, for every failure.
   const { traceId, spanId } = span.spanContext();
-  console.error(
-    error instanceof RegistryAccessError
-      ? `Registry access failed: ${error.message}`
-      : "Registry access failed: unexpected error",
-    { trace_id: traceId, span_id: spanId },
-  );
+  console.error(`Registry access failed: ${code}`, {
+    trace_id: traceId,
+    span_id: spanId,
+  });
 }
 
 /** A sign-out is expected, not a failure of registry access. */

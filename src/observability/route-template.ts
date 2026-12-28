@@ -17,6 +17,8 @@ export function routeTemplateFor(rawUrl: string): string | undefined {
   try {
     url = new URL(rawUrl, globalThis.location?.origin ?? "http://localhost");
   } catch {
+    // Logs the fact only: the raw URL can hold identifiers and tokens.
+    console.warn("Route template not built: URL could not be parsed");
     return undefined;
   }
   return url.pathname
