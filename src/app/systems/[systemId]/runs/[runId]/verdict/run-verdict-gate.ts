@@ -39,6 +39,8 @@ export function useGateVerdictState(systemId: string): GateState {
       ),
     enabled,
     retry: false,
+    // CoverageSection reads this key first. A no_run 404 must not re-read on mount: that unmounts the page and loops.
+    retryOnMount: (query) => !isNoRunError(query.state.error),
     refetchInterval: (query) =>
       query.state.data?.status === "pending" ? 10000 : false,
   });
