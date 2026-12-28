@@ -21,6 +21,8 @@ const EN = {
   "ui.runArtifacts.cause.broken":
     "The file arrived but cannot be shown. Use Open to view it, or run the check again.",
   "ui.runArtifacts.traceCode": "Trace code {code}",
+  "ui.runArtifacts.happy":
+    "Sorry about that. Try again in a moment, and we will fix it.",
 };
 
 const TRANSLATIONS: Record<string, typeof EN> = {
@@ -46,6 +48,8 @@ const TRANSLATIONS: Record<string, typeof EN> = {
     "ui.runArtifacts.cause.broken":
       "El archivo llegó, pero no se puede mostrar. Use Abrir para verlo o ejecute la verificación otra vez.",
     "ui.runArtifacts.traceCode": "Código de rastreo {code}",
+    "ui.runArtifacts.happy":
+      "Lo sentimos. Vuelve a intentarlo en un momento, lo arreglaremos.",
   },
   he: {
     "ui.runArtifacts.step": "שלב {step}",
@@ -67,6 +71,7 @@ const TRANSLATIONS: Record<string, typeof EN> = {
     "ui.runArtifacts.cause.broken":
       "הקובץ הגיע, אך אי אפשר להציג אותו. השתמשו ב'פתיחה' כדי לראות אותו, או הריצו את הבדיקה שוב.",
     "ui.runArtifacts.traceCode": "קוד מעקב {code}",
+    "ui.runArtifacts.happy": "מצטערים. נסו שוב בעוד רגע, ונתקן את זה.",
   },
   hi: {
     "ui.runArtifacts.step": "चरण {step}",
@@ -88,6 +93,8 @@ const TRANSLATIONS: Record<string, typeof EN> = {
     "ui.runArtifacts.cause.broken":
       'फ़ाइल आ गई, पर दिखाई नहीं जा सकती। देखने के लिए "खोलें" दबाएँ, या जाँच फिर से चलाएँ।',
     "ui.runArtifacts.traceCode": "ट्रेस कोड {code}",
+    "ui.runArtifacts.happy":
+      "क्षमा करें। थोड़ी देर बाद फिर कोशिश करें, हम इसे ठीक कर देंगे।",
   },
 };
 

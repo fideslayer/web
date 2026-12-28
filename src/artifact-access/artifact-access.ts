@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { trace } from "@opentelemetry/api";
 import { getRegistryAccess } from "../registry/registry-access";
 import { newTraceCode, registryTraceId } from "../observability/trace-code";
 
@@ -55,10 +56,24 @@ export function logArtifactFailure(failure: ArtifactFailure): void {
 export async function fetchArtifactObjectUrl(url: string): Promise<string> {
   if (!isRegistryArtifact(url)) return url;
   const { baseUrl, token } = await getRegistryAccess();
-  const response = await fetch(`${baseUrl}${url}`, {
-    credentials: "omit",
-    headers: { Authorization: `Bearer ${token}` },
-  });
+  const span = trace
+    .getTracer("fideslayer-artifact-access")
+    .startSpan("artifact.fetch");
+  let response: Response;
+  try {
+    response = await fetch(`${baseUrl}${url}`, {
+      credentials: "omit",
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    span.setAttribute("http.response.status_code", response.status);
+  } catch (error) {
+    span.recordException(
+      error instanceof Error ? error : new Error("fetch failed"),
+    );
+    throw error;
+  } finally {
+    span.end();
+  }
   if (!response.ok) {
     const body = await response.text().catch(() => "");
     throw new ArtifactError(
