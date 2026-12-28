@@ -80,26 +80,29 @@ describe("artifact access", () => {
     expect(types).toEqual(["application/octet-stream"]);
   });
 
-  it("keeps plain-text logs inline", async () => {
-    mockRegistry();
-    const types: string[] = [];
-    vi.spyOn(URL, "createObjectURL").mockImplementation((blob) => {
-      if (blob instanceof Blob) types.push(blob.type);
-      return "blob:log";
-    });
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(
-        async () =>
-          new Response("log line", {
-            headers: { "Content-Type": "text/plain" },
-          }),
-      ),
-    );
-    const access = await import("./artifact-access");
-    await access.fetchArtifactObjectUrl("/artifacts/run/agent.log");
-    expect(types).toEqual(["text/plain"]);
-  });
+  it.each(["text/plain", "application/json"])(
+    "keeps %s inline",
+    async (type) => {
+      mockRegistry();
+      const types: string[] = [];
+      vi.spyOn(URL, "createObjectURL").mockImplementation((blob) => {
+        if (blob instanceof Blob) types.push(blob.type);
+        return "blob:log";
+      });
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(
+          async () =>
+            new Response("{}", {
+              headers: { "Content-Type": type },
+            }),
+        ),
+      );
+      const access = await import("./artifact-access");
+      await access.fetchArtifactObjectUrl("/artifacts/run/agent.log");
+      expect(types).toEqual([type]);
+    },
+  );
 
   it("rejects when the registry does not return the artifact", async () => {
     mockRegistry();
@@ -128,6 +131,8 @@ describe("artifact access", () => {
       .fetchArtifactObjectUrl("/artifacts/secret.png")
       .catch((caught: unknown) => caught);
 
-    expect(access.failureOf(error).reason).toBe("refused");
+    const failure = access.failureOf(error);
+    expect(failure.reason).toBe("refused");
+    expect(failure.traceCode).toBe("trace-1622");
   });
 });
