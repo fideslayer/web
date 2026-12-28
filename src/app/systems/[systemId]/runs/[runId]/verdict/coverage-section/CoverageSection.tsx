@@ -126,9 +126,7 @@ export function CoverageSection() {
       {ownRead.isError ? (
         <CoverageErrorState
           inline
-          operation={
-            ownRead.data ? "run details refresh" : "run details read"
-          }
+          operation={ownRead.data ? "run details refresh" : "run details read"}
           error={ownRead.error}
           onRetry={() => void ownRead.refetch()}
         />
