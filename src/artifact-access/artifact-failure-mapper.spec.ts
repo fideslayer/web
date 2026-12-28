@@ -33,14 +33,10 @@ describe("one failure mapper for the file read and the list read", () => {
       (m) => new m.errors.RegistrySignedOutError("Sign in."),
       "signedOut",
     ],
-    [
-      "no workspace",
-      (m) => new m.errors.NoWorkspaceError("Select a workspace."),
-      "noWorkspace",
-    ],
+    ["no workspace", (m) => new m.errors.NoWorkspaceError(), "noWorkspace"],
     [
       "unusable access",
-      (m) => new m.errors.RegistryAccessError("Invalid lifetime."),
+      (m) => new m.errors.RegistryAccessError("with an invalid lifetime"),
       "server",
     ],
     ["expired", (m) => new m.client.ApiError("Expired", 401, ""), "signedOut"],
@@ -62,6 +58,20 @@ describe("one failure mapper for the file read and the list read", () => {
 
     expect(failure.reason).toBe(reason);
     expect(failure.traceCode).toMatch(/^[0-9A-Za-z]{1,12}$/);
+  });
+
+  it("keeps the messages that views print", async () => {
+    const errors = await import("../registry/errors/registry-errors");
+
+    expect([
+      new errors.NoWorkspaceError().message,
+      new errors.RegistryAccessError("for another workspace").message,
+      new errors.RegistryAccessError("with an invalid lifetime").message,
+    ]).toEqual([
+      "Select a workspace before using its registry.",
+      "Registry access was issued for another workspace.",
+      "Registry access was issued with an invalid lifetime.",
+    ]);
   });
 
   it("maps a body that does not read to a broken file", async () => {

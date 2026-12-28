@@ -104,8 +104,7 @@ export async function getRegistryAccess(): Promise<RegistryAccess> {
     clearTimeout(limit);
   }
   const workspaceId = activeWorkspaceId;
-  if (!workspaceId)
-    throw new errors.NoWorkspaceError("Select a workspace first.");
+  if (!workspaceId) throw new errors.NoWorkspaceError();
   if (cached?.workspaceId === workspaceId && cached.expiresAtMs > Date.now()) {
     return cached;
   }
@@ -126,11 +125,11 @@ async function mintRegistryToken(workspaceId: string): Promise<CachedAccess> {
     throw new errors.RegistrySignedOutError("Sign in to use this workspace.");
   const body = await issueRegistryToken(workspaceId, userToken);
   if (body.workspace_id !== workspaceId) {
-    throw new errors.RegistryAccessError("Access is for another workspace.");
+    throw new errors.RegistryAccessError("for another workspace");
   }
   const baseUrl = registryOriginFromAudience(body.audience);
   if (!Number.isFinite(body.expires_in) || body.expires_in <= 0) {
-    throw new errors.RegistryAccessError("Access has an invalid lifetime.");
+    throw new errors.RegistryAccessError("with an invalid lifetime");
   }
   const access: CachedAccess = {
     baseUrl,
