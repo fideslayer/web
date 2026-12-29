@@ -37,11 +37,14 @@ export function CoverageSection() {
   const sha = useSearchParams()?.get("sha") ?? "";
   const gate = useCoverageQuery(systemId, sha);
   const kind = gateStatusKind(gate.data?.status);
-  const { evidence, otherEvidence, pendingWord } = usePendingGateWord(
-    runId,
-    gate.data?.run_id,
-    kind === "pending",
-  );
+  const { evidence, otherEvidence, ownRead, otherRead, pendingWord } =
+    usePendingGateWord(runId, gate.data?.run_id, kind === "pending");
+  // One inline error at most. The other run's read shows only with earlier data.
+  const failedRead = ownRead.isError
+    ? ownRead
+    : otherRead.isError && otherEvidence
+      ? otherRead
+      : null;
   const start = useStartMissingRuns(systemId, sha);
   const viewer = useAuthSession().user;
   const refetchGate = gate.refetch;
@@ -92,13 +95,17 @@ export function CoverageSection() {
     <>
       <AppHeader />
       <CoverageVerdict
-        evidence={{
-          ...evidenceCounts(evidence),
-          strength: evidence?.run.evidence_strength ?? null,
-        }}
+        evidence={
+          evidence
+            ? {
+                ...evidenceCounts(evidence),
+                strength: evidence.run.evidence_strength ?? null,
+              }
+            : undefined
+        }
         items={items}
         onStartMissing={start.isPending ? undefined : () => start.mutate()}
-        reviewer={readReviewer(evidence, viewer)}
+        reviewer={evidence ? readReviewer(evidence, viewer) : undefined}
         refused={refusedStatusOf(gate.data?.status)}
         subtitle={t("ui.runVerdict.headSha", { sha: sha.slice(0, 7) })}
         unfinished={
@@ -115,7 +122,20 @@ export function CoverageSection() {
           onRetry={() => start.mutate()}
         />
       ) : null}
-      <ProposalList plan={evidence?.run.plan} runId={runId} />
+      {/* ProposalList needs the evidence: it holds the saved plan. */}
+      {ownRead.data ? (
+        <ProposalList plan={ownRead.data.run.plan} runId={runId} />
+      ) : null}
+      {failedRead ? (
+        <CoverageErrorState
+          inline
+          operation={
+            failedRead.data ? "run details refresh" : "run details read"
+          }
+          error={failedRead.error}
+          onRetry={() => void failedRead.refetch()}
+        />
+      ) : null}
       <ReportMissLink
         href={APP_PATHS.systemMissNew(systemId) + "?sha=" + sha}
       />

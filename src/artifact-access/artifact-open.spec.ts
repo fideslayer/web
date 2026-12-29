@@ -1,5 +1,6 @@
 import { afterEach, expect, it, vi } from "vitest";
-vi.mock("../registry/registry-access", () => ({
+vi.mock("../registry/registry-access", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../registry/registry-access")>()),
   getRegistryAccess: async () => ({ baseUrl: "https://r.example", token: "t" }),
 }));
 import { openArtifact } from "./artifact-access";

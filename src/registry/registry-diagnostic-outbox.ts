@@ -1,13 +1,14 @@
 import { SpanStatusCode, trace } from "@opentelemetry/api";
+import { registryTraceId } from "../observability/trace-code";
 import {
   activeRegistryWorkspaceId,
   clearRegistryAccess,
   currentRegistryAccess,
   getRegistryAccess,
   onRegistryAccessMinted,
-  RegistrySignedOutError,
   type RegistryAccess,
 } from "./registry-access";
+import { RegistrySignedOutError } from "./errors/registry-errors";
 
 // Diagnostics that fire before any registry token exists wait here. The next token mint sends them.
 // Bounded, in memory only, and never holds a token: each entry is the sanitized event body.
@@ -124,26 +125,10 @@ export async function remintRegistryAccess(
       status,
       traceId,
       spanId,
-      serverTraceId: traceCodeOf(unauthorizedBody),
+      serverTraceId: registryTraceId(unauthorizedBody),
     });
     return null;
   } finally {
     span.end();
   }
-}
-
-function traceCodeOf(body: string): string | null {
-  try {
-    const parsed: unknown = JSON.parse(body);
-    if (
-      parsed &&
-      typeof parsed === "object" &&
-      "trace_id" in parsed &&
-      typeof parsed.trace_id === "string"
-    )
-      return parsed.trace_id;
-  } catch {
-    // A 401 answer without JSON carries no trace code.
-  }
-  return null;
 }

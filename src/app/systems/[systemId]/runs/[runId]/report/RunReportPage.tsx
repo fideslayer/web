@@ -3,6 +3,7 @@ import { useRunEvidenceQuery } from "../../../../../queries/runDetails";
 import { useGateVerdictState } from "../verdict/run-verdict-gate";
 import { resolveRunVerdictState } from "../verdict/run-verdict-state";
 import { useRunReportQuery } from "./query/run-report-query";
+import { useRunArtifacts } from "./query/use-run-artifacts";
 import { RunReportView } from "./RunReportView";
 
 export function RunReportPage() {
@@ -17,8 +18,18 @@ export function RunReportPage() {
   // The gate is idle (no full SHA in the URL) unless it is loading.
   const loading = reportQuery.isPending || gate.kind === "loading";
 
+  // Only this Run: the flow pages show the files of the other Runs of its suite.
+  const artifacts = useRunArtifacts([runId], {
+    elsewhere: new Set(
+      reportQuery.data?.flows
+        .filter((flow) => flow.run_id !== runId)
+        .map((flow) => flow.flow_id),
+    ),
+  });
+
   return (
     <RunReportView
+      artifacts={artifacts}
       systemId={systemId}
       runId={runId}
       state={

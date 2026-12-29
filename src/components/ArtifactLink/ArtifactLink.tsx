@@ -1,8 +1,11 @@
+import { useState } from "react";
 import type { AnchorHTMLAttributes, KeyboardEvent, MouseEvent } from "react";
 import {
   isRegistryArtifact,
   openArtifact,
+  type ArtifactFailure,
 } from "../../artifact-access/artifact-access";
+import { ArtifactFailureNote } from "../ArtifactMedia/ArtifactFailureNote";
 
 type Props = Omit<
   AnchorHTMLAttributes<HTMLAnchorElement>,
@@ -12,8 +15,10 @@ type Props = Omit<
 };
 
 // Recorded artifacts never get an href: the registry needs the scoped token, which a plain link
-// cannot send. They open through openArtifact. Other URLs stay ordinary links.
+// cannot send. They open through openArtifact, and a failed open shows its cause here.
+// Other URLs stay ordinary links.
 export function ArtifactLink({ url, ...rest }: Props) {
+  const [failed, setFailed] = useState<ArtifactFailure | null>(null);
   if (!isRegistryArtifact(url)) {
     return <a href={url} {...rest} />;
   }
@@ -21,17 +26,21 @@ export function ArtifactLink({ url, ...rest }: Props) {
     event: MouseEvent<HTMLAnchorElement> | KeyboardEvent<HTMLAnchorElement>,
   ) => {
     event.preventDefault();
-    openArtifact(url);
+    setFailed(null);
+    openArtifact(url).then(setFailed);
   };
   return (
-    <a
-      role="button"
-      tabIndex={0}
-      {...rest}
-      onClick={open}
-      onKeyDown={(event) => {
-        if (event.key === "Enter" || event.key === " ") open(event);
-      }}
-    />
+    <>
+      <a
+        role="button"
+        tabIndex={0}
+        {...rest}
+        onClick={open}
+        onKeyDown={(event) => {
+          if (event.key === "Enter" || event.key === " ") open(event);
+        }}
+      />
+      {failed && <ArtifactFailureNote failure={failed} />}
+    </>
   );
 }

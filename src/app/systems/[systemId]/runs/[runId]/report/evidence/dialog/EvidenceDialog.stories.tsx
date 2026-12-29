@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MemoryRouter } from "react-router-dom";
 import type { ArtifactReference } from "../../../../../../../../apiTypes";
+import { CLIP } from "../../../../../../../../stories/run-artifacts/mediaFixtures";
+import { playClip } from "../../../../../../../../stories/run-artifacts/demoRows";
 import { EvidenceDialog } from "./EvidenceDialog";
 
 const SHOT =
@@ -81,4 +83,20 @@ export const NoGo: Story = {
 export const NoGoDark: Story = {
   ...NoGo,
   parameters: { colorScheme: "dark" },
+};
+
+export const VideoClip: Story = {
+  args: {
+    manifest: [
+      {
+        ...manifest[0],
+        artifact_id: "vid_1",
+        content_type: "video/webm",
+        kind: "video",
+        label: "Checkout recording",
+        url: CLIP,
+      },
+    ],
+  },
+  play: playClip,
 };

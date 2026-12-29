@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { APP_PATHS } from "../../../../../../../paths";
-import type { SummaryEvidenceRef } from "../../../../../../../../apiTypes";
 import { useRunReportText } from "../../i18n/run-report.translation";
-import { useArtifactSource } from "../../../../../../../../artifact-access/artifact-access";
+import { ArtifactMedia } from "../../../../../../../../components/ArtifactMedia/ArtifactMedia";
 import { evidenceRows } from "../segments/evidence-rows";
 import type { EvidenceDialogProps } from "./EvidenceDialog";
 import "../../chrome/run-report-actions.css";
@@ -17,15 +16,22 @@ export function EvidenceBody(props: EvidenceDialogProps) {
   const { onClose, span, flowName, systemId, runId, manifest, logs } = props;
   const t = useRunReportText();
   const evidence = span.evidence ?? [];
-  const shot = evidence
-    .filter(
-      (ref): ref is Extract<SummaryEvidenceRef, { kind: "artifact" }> =>
-        ref.kind === "artifact",
-    )
-    .map((ref) => manifest.find((a) => a.artifact_id === ref.artifact_id))
-    .find((a) => a?.url && a.content_type?.startsWith("image/"));
-  const shotSource = useArtifactSource(shot?.url ?? null);
-  const rows = evidenceRows(evidence, shot?.artifact_id, manifest, t);
+  // A video clip ref can name no uploaded file: then it is the video of the Run.
+  const shot =
+    evidence
+      .filter((ref) => ref.kind === "artifact" || ref.kind === "video")
+      .map((ref) => manifest.find((a) => a.artifact_id === ref.artifact_id))
+      .find((a) => a?.url && /^(image|video)\//.test(a.content_type ?? "")) ??
+    (evidence.some((ref) => ref.kind === "video")
+      ? manifest.find((a) => a.url && a.content_type?.startsWith("video/"))
+      : undefined);
+  const isVideo = Boolean(shot?.content_type?.startsWith("video/"));
+  const rows = evidenceRows(
+    evidence,
+    isVideo ? undefined : shot?.artifact_id,
+    manifest,
+    t,
+  );
   const lines = evidence.flatMap((ref) =>
     ref.kind === "log" ? logs.slice(ref.start_line - 1, ref.end_line) : [],
   );
@@ -33,11 +39,12 @@ export function EvidenceBody(props: EvidenceDialogProps) {
     <div className="evidence-dialog">
       <p className="evidence-dialog-sentence">{span.text}</p>
       <div className="evidence-dialog-main">
-        {shot ? (
-          <img
-            alt={shot.label}
+        {shot?.url ? (
+          <ArtifactMedia
             className="evidence-dialog-shot"
-            src={shotSource ?? undefined}
+            url={shot.url}
+            video={isVideo}
+            label={shot.label}
           />
         ) : null}
         {rows.length > 0 ? (

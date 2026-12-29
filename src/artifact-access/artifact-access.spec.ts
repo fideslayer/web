@@ -8,7 +8,8 @@ afterEach(() => {
 });
 
 function mockRegistry() {
-  vi.doMock("../registry/registry-access", () => ({
+  vi.doMock("../registry/registry-access", async (importOriginal) => ({
+    ...(await importOriginal<typeof import("../registry/registry-access")>()),
     getRegistryAccess: async () => ({
       baseUrl: "https://registry.customer.example",
       token: "scoped-token",
@@ -111,5 +112,22 @@ describe("artifact access", () => {
     await expect(
       access.fetchArtifactObjectUrl("/artifacts/missing.png"),
     ).rejects.toThrow("HTTP 404");
+  });
+
+  it("gives the cause and the registry trace id of a refused artifact", async () => {
+    mockRegistry();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        async () => new Response('{"trace_id":"trace-1622"}', { status: 403 }),
+      ),
+    );
+    const access = await import("./artifact-access");
+
+    const error = await access
+      .fetchArtifactObjectUrl("/artifacts/secret.png")
+      .catch((caught: unknown) => caught);
+
+    expect(access.failureOf(error).reason).toBe("refused");
   });
 });

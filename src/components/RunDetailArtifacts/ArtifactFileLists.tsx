@@ -1,6 +1,7 @@
 import type { Evidence } from "../../api";
-import { useArtifactSource } from "../../artifact-access/artifact-access";
+import { useArtifactLoad } from "../../artifact-access/artifact-access";
 import { useTranslation } from "../../i18n";
+import { ArtifactFailureNote } from "../ArtifactMedia/ArtifactFailureNote";
 import { ArtifactLink } from "../ArtifactLink/ArtifactLink";
 import { HelpLabel } from "../HelpTooltip/HelpTooltip";
 import { artifactHref, artifactKey } from "./artifactReviewCards";
@@ -34,14 +35,17 @@ function ScreenshotLink({
   index: number;
 }) {
   const href = artifact.url ? artifactHref(artifact.url) : null;
-  const source = useArtifactSource(href);
+  const { source, failed } = useArtifactLoad(href);
   if (!href) return <span>{artifact.path}</span>;
 
   return (
-    <ArtifactLink url={href} target="_blank" rel="noreferrer">
-      {source ? <img src={source} alt={artifact.name} /> : null}
-      <span>{artifact.name}</span>
-    </ArtifactLink>
+    <>
+      <ArtifactLink url={href} target="_blank" rel="noreferrer">
+        {source ? <img src={source} alt={artifact.name} /> : null}
+        <span>{artifact.name}</span>
+      </ArtifactLink>
+      {failed ? <ArtifactFailureNote failure={failed} /> : null}
+    </>
   );
 }
 

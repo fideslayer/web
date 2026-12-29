@@ -12,6 +12,7 @@ export const COVERAGE_STATE_EN = {
   "ui.coverage.errorForbiddenTitle": "You cannot see this verdict",
   "ui.coverage.errorForbiddenBody":
     "Ask the owner of this system for access, then try again.",
+  "ui.coverage.accessRefused": "The registry refused access.",
   "ui.coverage.errorServerTitle": "The registry could not answer",
   "ui.coverage.gateForbiddenTitle": "This System cannot be opened",
   "ui.coverage.gateForbiddenBody":
@@ -21,11 +22,16 @@ export const COVERAGE_STATE_EN = {
   "ui.coverage.errorNetworkTitle": "We could not reach the registry",
   "ui.coverage.errorNetworkBody": "Check your connection, then try again.",
   "ui.coverage.startFailedTitle": "Starting the missing runs failed",
+  "ui.coverage.detailsFailedTitle": "The run details could not be loaded",
+  "ui.coverage.refreshFailedTitle":
+    "The run details could not be refreshed. They may be old.",
   "ui.coverage.errorNotFoundTitle":
     "The registry does not know this run or commit",
   "ui.coverage.errorNotFoundBody": "Check the link, then try again.",
   "ui.coverage.errorStatusBody":
     "The registry answered with status {status}. Try again in a moment.",
+  "ui.coverage.answerUnreadable": "The answer could not be read.",
+  "ui.coverage.accessMissing": "The page did not get access to the registry.",
   "ui.coverage.errorCheer": "Nothing is lost. We only need a second try.",
 };
 
@@ -43,6 +49,7 @@ export const COVERAGE_STATE_LOCALES: Record<string, Record<string, string>> = {
     "ui.coverage.errorForbiddenTitle": "No puedes ver este veredicto",
     "ui.coverage.errorForbiddenBody":
       "Pide acceso al propietario de este sistema y vuelve a intentarlo.",
+    "ui.coverage.accessRefused": "El registro rechazó el acceso.",
     "ui.coverage.errorServerTitle": "El registro no pudo responder",
     "ui.coverage.gateForbiddenTitle": "Este sistema no se puede abrir",
     "ui.coverage.gateForbiddenBody":
@@ -53,11 +60,17 @@ export const COVERAGE_STATE_LOCALES: Record<string, Record<string, string>> = {
     "ui.coverage.errorNetworkBody": "Revisa tu conexión y vuelve a intentarlo.",
     "ui.coverage.startFailedTitle":
       "No se pudieron iniciar los runs que faltan",
+    "ui.coverage.detailsFailedTitle":
+      "No se pudieron cargar los detalles del run",
+    "ui.coverage.refreshFailedTitle":
+      "No se pudieron actualizar los detalles del run. Pueden ser antiguos.",
     "ui.coverage.errorNotFoundTitle":
       "El registro no conoce este run ni este commit",
     "ui.coverage.errorNotFoundBody": "Revisa el enlace y vuelve a intentarlo.",
     "ui.coverage.errorStatusBody":
       "El registro respondió con el estado {status}. Inténtalo de nuevo en un momento.",
+    "ui.coverage.answerUnreadable": "No se pudo leer la respuesta.",
+    "ui.coverage.accessMissing": "La página no obtuvo acceso al registro.",
     "ui.coverage.errorCheer":
       "No se perdió nada. Solo necesitamos un segundo intento.",
   },
@@ -71,6 +84,7 @@ export const COVERAGE_STATE_LOCALES: Record<string, Record<string, string>> = {
     "ui.coverage.reload": "לטעון את הדף מחדש",
     "ui.coverage.errorForbiddenTitle": "אין לך הרשאה לראות את פסק הדין הזה",
     "ui.coverage.errorForbiddenBody": "בקש גישה מבעל המערכת הזו, ואז נסה שוב.",
+    "ui.coverage.accessRefused": "ה-registry סירב לגישה.",
     "ui.coverage.errorServerTitle": "ה-registry לא הצליח לענות",
     "ui.coverage.gateForbiddenTitle": "לא ניתן לפתוח את המערכת הזו",
     "ui.coverage.gateForbiddenBody":
@@ -80,11 +94,16 @@ export const COVERAGE_STATE_LOCALES: Record<string, Record<string, string>> = {
     "ui.coverage.errorNetworkTitle": "לא הצלחנו להתחבר ל-registry",
     "ui.coverage.errorNetworkBody": "בדוק את החיבור, ואז נסה שוב.",
     "ui.coverage.startFailedTitle": "הפעלת הריצות החסרות נכשלה",
+    "ui.coverage.detailsFailedTitle": "לא הצלחנו לטעון את פרטי הריצה",
+    "ui.coverage.refreshFailedTitle":
+      "לא הצלחנו לרענן את פרטי הריצה. ייתכן שהם ישנים.",
     "ui.coverage.errorNotFoundTitle":
       "ה-registry לא מכיר את הריצה או ה-commit הזה",
     "ui.coverage.errorNotFoundBody": "בדוק את הקישור, ואז נסה שוב.",
     "ui.coverage.errorStatusBody":
       "ה-registry ענה עם סטטוס {status}. אפשר לנסות שוב בעוד רגע.",
+    "ui.coverage.answerUnreadable": "לא ניתן היה לקרוא את התשובה.",
+    "ui.coverage.accessMissing": "הדף לא קיבל גישה ל-registry.",
     "ui.coverage.errorCheer": "שום דבר לא אבד. אנחנו רק צריכים ניסיון שני.",
   },
   hi: {
@@ -99,6 +118,7 @@ export const COVERAGE_STATE_LOCALES: Record<string, Record<string, string>> = {
     "ui.coverage.errorForbiddenTitle": "आप यह निर्णय नहीं देख सकते",
     "ui.coverage.errorForbiddenBody":
       "इस सिस्टम के मालिक से पहुँच माँगें, फिर फिर से कोशिश करें।",
+    "ui.coverage.accessRefused": "registry ने पहुँच से इनकार किया।",
     "ui.coverage.errorServerTitle": "registry जवाब नहीं दे सका",
     "ui.coverage.gateForbiddenTitle": "इस सिस्टम को नहीं खोला जा सकता",
     "ui.coverage.gateForbiddenBody":
@@ -108,10 +128,15 @@ export const COVERAGE_STATE_LOCALES: Record<string, Record<string, string>> = {
     "ui.coverage.errorNetworkTitle": "हम registry तक नहीं पहुँच सके",
     "ui.coverage.errorNetworkBody": "अपना कनेक्शन जाँचें, फिर फिर से कोशिश करें।",
     "ui.coverage.startFailedTitle": "गायब रन शुरू करना विफल रहा",
+    "ui.coverage.detailsFailedTitle": "run का विवरण लोड नहीं हो सका",
+    "ui.coverage.refreshFailedTitle":
+      "run का विवरण रीफ़्रेश नहीं हो सका। यह पुराना हो सकता है।",
     "ui.coverage.errorNotFoundTitle": "registry इस run या commit को नहीं जानता",
     "ui.coverage.errorNotFoundBody": "लिंक जाँचें, फिर फिर से कोशिश करें।",
     "ui.coverage.errorStatusBody":
       "registry ने स्थिति {status} के साथ जवाब दिया। थोड़ी देर में फिर कोशिश करें।",
+    "ui.coverage.answerUnreadable": "जवाब पढ़ा नहीं जा सका।",
+    "ui.coverage.accessMissing": "यह पेज registry तक पहुँच नहीं पा सका।",
     "ui.coverage.errorCheer": "कुछ भी खोया नहीं है। हमें बस एक और कोशिश चाहिए।",
   },
 };

@@ -1,4 +1,3 @@
-import { useArtifactSource } from "../../../../../../artifact-access/artifact-access";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Evidence } from "../../../../../../apiTypes";
@@ -8,6 +7,7 @@ import { useTranslation } from "../../../../../../i18n";
 import type { EnforcementOffParams } from "../../../enforcement-off/enforcement-off-params";
 import { flowCounts, type VerdictCounts } from "./counts/verdict-counts";
 import { VerdictFigures } from "./counts/VerdictFigures";
+import { BugVideoFigure } from "./BugVideoFigure";
 import {
   findBugVideoUrl,
   liveLogLines,
@@ -36,6 +36,8 @@ export type RunVerdictViewProps = {
   counts?: VerdictCounts | null;
   /** True while the NO-GO report loads, so the figures keep their height. */
   figuresPending?: boolean;
+  /** An error shown right under the verdict word. */
+  notice?: ReactNode;
 };
 
 // The verdict page body. It renders the state and counts it is given and reads no route or query.
@@ -49,6 +51,7 @@ export function RunVerdictView({
   header,
   counts = null,
   figuresPending = false,
+  notice = null,
 }: RunVerdictViewProps) {
   const t = useRunVerdictText();
   const { t: gateText } = useTranslation();
@@ -89,6 +92,7 @@ export function RunVerdictView({
       >
         {state ? RUN_VERDICT_WORD[state] : ""}
       </h1>
+      {notice}
       <p className="run-verdict-subtitle">{subtitle}</p>
       {counts || figuresPending ? <VerdictFigures counts={counts} /> : null}
       {state === "go" && evidence?.reviewed_display_name ? (
@@ -124,14 +128,7 @@ export function RunVerdictView({
           {logLines.join("\n")}
         </pre>
       )}
-      {bugVideo ? (
-        <figure className="run-verdict-video">
-          <BugVideo src={bugVideo} />
-          <figcaption className="run-verdict-muted">
-            {t("ui.runVerdict.bugVideoCaption")}
-          </figcaption>
-        </figure>
-      ) : null}
+      {bugVideo ? <BugVideoFigure url={bugVideo} /> : null}
       <div className="run-verdict-actions">
         <Link
           className={`run-verdict-action run-verdict-action-${tone} run-verdict-action-${action.icon}`}
@@ -150,10 +147,4 @@ export function RunVerdictView({
       </div>
     </section>
   );
-}
-
-// Videos cannot send the scoped token, so the registry artifact loads as a blob.
-function BugVideo({ src }: { src: string }) {
-  const source = useArtifactSource(src);
-  return source ? <video controls preload="metadata" src={source} /> : null;
 }
