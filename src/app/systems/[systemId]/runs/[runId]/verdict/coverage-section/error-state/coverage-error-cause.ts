@@ -96,7 +96,7 @@ const OPERATION_LOG: Record<CoverageOperation, string> = {
   "run evidence read": "[coverage] verdict not shown",
   "run details read": "[coverage] run details not loaded",
   "run details refresh": "[coverage] run details not refreshed",
-  "start missing runs": "[coverage] verdict not shown",
+  "start missing runs": "[coverage] missing runs not started",
   "unknown gate status": "[coverage] verdict not shown",
   "unknown run status": "[coverage] verdict not shown",
 };
@@ -110,8 +110,10 @@ export function operationTitleKey(
 }
 
 /**
- * The cause line under an operation title, or null when the page shows none. A 401 or 403 gets
- * the access line; the general cause gets no line.
+ * The cause line under an operation title, or null when there is no line: the operation has no
+ * own title, or the error is an ApiError with no specific cause (for example a 429). A 401 or 403
+ * gets the access line; an unknown status gets its title; an error that is neither an ApiError
+ * nor a TypeError gets the unreadable-answer line.
  */
 export function causeLineKey(
   operation: CoverageOperation,
@@ -124,6 +126,13 @@ export function causeLineKey(
     (error.status === 401 || error.status === 403)
   ) {
     return "ui.coverage.accessRefused";
+  }
+  if (
+    !unknownStatus &&
+    !(error instanceof ApiError) &&
+    !(error instanceof TypeError)
+  ) {
+    return "ui.coverage.answerUnreadable";
   }
   const cause = causeKeys(error, unknownStatus).title;
   return cause === "ui.coverage.errorTitle" ? null : cause;

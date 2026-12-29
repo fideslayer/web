@@ -5,6 +5,11 @@ import { ApiError } from "../../../../../../../../api-client/apiClient";
 import { AUTH_SERVICE_263 } from "../../../../../../../../stories/coverageData";
 import { PLAN_263 } from "../../../../../../../../stories/coverage-fixtures/planData";
 import { CoverageSection } from "../CoverageSection";
+import {
+  causeKeys,
+  causeLineKey,
+  type CoverageOperation,
+} from "../error-state/coverage-error-cause";
 
 type Read = {
   data?: unknown;
@@ -306,3 +311,76 @@ it("shows no inline error when the other run's first read fails", () => {
   expect(html).not.toContain("could not be refreshed");
   expect(html).not.toContain("could not be loaded");
 });
+
+const OWN_TITLE_OPERATIONS: CoverageOperation[] = [
+  "run details read",
+  "run details refresh",
+  "start missing runs",
+];
+
+it.each([
+  [
+    "ApiError 401",
+    new ApiError("no", 401, "{}"),
+    false,
+    "ui.coverage.accessRefused",
+    "ui.coverage.errorForbiddenBody",
+  ],
+  [
+    "ApiError 403",
+    new ApiError("no", 403, "{}"),
+    false,
+    "ui.coverage.accessRefused",
+    "ui.coverage.errorForbiddenBody",
+  ],
+  [
+    "ApiError 404",
+    new ApiError("no", 404, "{}"),
+    false,
+    "ui.coverage.errorNotFoundTitle",
+    "ui.coverage.errorNotFoundBody",
+  ],
+  [
+    "ApiError 500",
+    new ApiError("no", 500, "{}"),
+    false,
+    "ui.coverage.errorServerTitle",
+    "ui.coverage.errorStatusBody",
+  ],
+  [
+    "ApiError 429",
+    new ApiError("no", 429, "{}"),
+    false,
+    null,
+    "ui.coverage.errorStatusBody",
+  ],
+  [
+    "TypeError",
+    new TypeError("Failed to fetch"),
+    false,
+    "ui.coverage.errorNetworkTitle",
+    "ui.coverage.errorNetworkBody",
+  ],
+  [
+    "SyntaxError",
+    new SyntaxError("Unexpected token"),
+    false,
+    "ui.coverage.answerUnreadable",
+    "ui.coverage.errorBody",
+  ],
+  [
+    "unknown status, no error",
+    undefined,
+    true,
+    "ui.coverage.unknownTitle",
+    "ui.coverage.unknownBody",
+  ],
+])(
+  "names the cause for %s under an operation title",
+  (_name, error, unknownStatus, line, body) => {
+    for (const operation of OWN_TITLE_OPERATIONS) {
+      expect(causeLineKey(operation, error, unknownStatus)).toBe(line);
+    }
+    expect(causeKeys(error, unknownStatus).body).toBe(body);
+  },
+);
