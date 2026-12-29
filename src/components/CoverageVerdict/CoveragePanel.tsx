@@ -56,7 +56,17 @@ export function CoveragePanel({
           <b>{reviewerLine}</b>
         </p>
         {reviewer?.self_approved ? (
-          <p>{t("ui.coverage.selfApproved")}</p>
+          <p>
+            {reviewer.on_behalf_of_name
+              ? t("ui.coverage.selfApprovedBy", {
+                  owner: reviewer.on_behalf_of_name,
+                })
+              : reviewer.owner_is_viewer
+                ? t("ui.coverage.selfApprovedYou")
+                : reviewer.owner_known
+                  ? t("ui.coverage.selfApprovedMember")
+                  : t("ui.coverage.selfApproved")}
+          </p>
         ) : null}
       </section>
       <section className="vcov-box">
