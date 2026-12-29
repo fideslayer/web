@@ -102,7 +102,7 @@ export function EmailCodeEntryView({
           onCodeChange={onCodeChange}
         />
         <p className="email-code-note">{fill(copy.sentTo, { email })}</p>
-        {status === "idle" ? (
+        {status === "idle" || status === "verifying" ? (
           <p className="email-code-note">{copy.spamHint}</p>
         ) : null}
       </div>

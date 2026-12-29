@@ -36,6 +36,7 @@ describe("registry access token provider reset", () => {
     expect(await access.getRegistryAccess()).toEqual({
       baseUrl: "",
       token: null,
+      workspaceId: null,
     });
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
