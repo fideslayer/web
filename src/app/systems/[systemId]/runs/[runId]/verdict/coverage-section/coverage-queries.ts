@@ -23,6 +23,7 @@ export type CoverageGate = {
 };
 
 /** The gate read was refused with 403: the System was removed, or the account cannot open it. */
+// shortcut: the registry OpenAPI does not declare this 403, upgrade: a generated type replaces the queryFn parse.
 export class GateForbidden extends ApiError {}
 
 const systemPath = (systemId: string) =>
