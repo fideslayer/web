@@ -1,7 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { SpanStatusCode, trace } from "@opentelemetry/api";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import configEndpoint from "../pages/api/config.next";
+import configEndpoint from "../../pages/api/config.next";
 
 function render() {
   const headers: Record<string, string> = {};
