@@ -70,6 +70,7 @@ export function RunVerdictPage() {
         evidenceQuery.isError && evidence ? (
           <CoverageErrorState
             inline
+            flush
             operation="run details refresh"
             error={evidenceQuery.error}
             failedAt={evidenceQuery.errorUpdatedAt}

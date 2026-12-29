@@ -21,6 +21,7 @@ import { useCoverageText } from "../../../../../../../../components/CoverageVerd
  * @param onRetry reads the verdict again
  * @param unknownStatus the read worked but the status is new to this page, so it asks for a reload
  * @param inline shows the error under the verdict instead of replacing the page
+ * @param flush no side padding, for a host that has its own (inline only)
  * @param failedAt when the read failed; a new failure logs again
  */
 export function CoverageErrorState({
@@ -29,6 +30,7 @@ export function CoverageErrorState({
   onRetry,
   unknownStatus = false,
   inline = false,
+  flush = false,
   failedAt,
 }: {
   operation: CoverageOperation;
@@ -36,6 +38,7 @@ export function CoverageErrorState({
   onRetry?: () => void;
   unknownStatus?: boolean;
   inline?: boolean;
+  flush?: boolean;
   failedAt?: number;
 }) {
   const t = useCoverageText();
@@ -94,7 +97,11 @@ export function CoverageErrorState({
   );
   if (inline) {
     return (
-      <section className="vcov-verdict" role="alert">
+      <section
+        className="vcov-verdict"
+        role="alert"
+        style={flush ? { paddingInline: 0 } : undefined}
+      >
         {body}
       </section>
     );
