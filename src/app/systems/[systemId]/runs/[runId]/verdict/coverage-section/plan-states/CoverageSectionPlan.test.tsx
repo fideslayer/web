@@ -115,11 +115,12 @@ it.each([
 });
 
 it.each([new ApiError("no", 401, "{}"), new ApiError("no", 403, "{}")])(
-  "shows the access body but not the access title under run details",
+  "names the refusal but not the access title under run details",
   (error) => {
     read = { data: undefined, isError: true, error, refetch };
     const html = renderToStaticMarkup(<CoverageSection />);
     expect(html).toContain("The run details could not be loaded");
+    expect(html).toContain("The registry refused access.");
     expect(html).toContain("Ask the owner of this system for access");
     expect(html).not.toContain("You cannot see this verdict");
   },

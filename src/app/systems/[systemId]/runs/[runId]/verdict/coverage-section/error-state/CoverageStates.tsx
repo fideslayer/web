@@ -4,6 +4,7 @@ import { AppHeader } from "../../../../../../../AppHeader/AppHeader";
 import { ApiError } from "../../../../../../../../api-client/apiClient";
 import {
   causeKeys,
+  causeLineKey,
   operationLogText,
   operationTitleKey,
   registryTraceId,
@@ -20,6 +21,7 @@ import { useCoverageText } from "../../../../../../../../components/CoverageVerd
  * @param onRetry reads the verdict again
  * @param unknownStatus the read worked but the status is new to this page, so it asks for a reload
  * @param inline shows the error under the verdict instead of replacing the page
+ * @param failedAt when the read failed; a new failure logs again
  */
 export function CoverageErrorState({
   operation,
@@ -27,12 +29,14 @@ export function CoverageErrorState({
   onRetry,
   unknownStatus = false,
   inline = false,
+  failedAt,
 }: {
   operation: CoverageOperation;
   error?: unknown;
   onRetry?: () => void;
   unknownStatus?: boolean;
   inline?: boolean;
+  failedAt?: number;
 }) {
   const t = useCoverageText();
   const status = error instanceof ApiError ? error.status : null;
@@ -46,12 +50,7 @@ export function CoverageErrorState({
   const span = trace.getActiveSpan()?.spanContext();
   const keys = causeKeys(error, unknownStatus);
   const title = operationTitleKey(operation, keys.title);
-  // An operation with its own title also names the cause, unless the cause is only the general one
-  // or the access title, which would repeat the verdict title in a different operation's words.
-  const showCause =
-    title !== keys.title &&
-    keys.title !== "ui.coverage.errorTitle" &&
-    keys.title !== "ui.coverage.errorForbiddenTitle";
+  const causeLine = causeLineKey(operation, error, unknownStatus);
   useEffect(() => {
     console.error(operationLogText(operation), {
       traceCode,
@@ -69,6 +68,7 @@ export function CoverageErrorState({
     operation,
     status,
     cause,
+    failedAt,
   ]);
   const body = (
     <div className={inline ? "vcov-main vcov-inline-error" : "vcov-main"}>
@@ -77,7 +77,7 @@ export function CoverageErrorState({
       ) : (
         <h1 className="vcov-word vcov-word-error">{t(title)}</h1>
       )}
-      {showCause ? <p className="vcov-reason">{t(keys.title)}</p> : null}
+      {causeLine ? <p className="vcov-reason">{t(causeLine)}</p> : null}
       <p className="vcov-reason">{t(keys.body, keys.params)}</p>
       <p className="vcov-reason">{t("ui.coverage.errorCheer")}</p>
       <p className="vcov-kicker">

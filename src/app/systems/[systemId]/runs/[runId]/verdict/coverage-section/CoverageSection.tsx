@@ -119,6 +119,7 @@ export function CoverageSection() {
           inline
           operation="start missing runs"
           error={start.error}
+          failedAt={start.submittedAt}
           onRetry={() => start.mutate()}
         />
       ) : null}
@@ -133,6 +134,7 @@ export function CoverageSection() {
             failedRead.data ? "run details refresh" : "run details read"
           }
           error={failedRead.error}
+          failedAt={failedRead.errorUpdatedAt}
           onRetry={() => void failedRead.refetch()}
         />
       ) : null}

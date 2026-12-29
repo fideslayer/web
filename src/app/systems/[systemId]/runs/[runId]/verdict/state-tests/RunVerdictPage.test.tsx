@@ -78,6 +78,16 @@ describe("RunVerdictPage without run evidence", () => {
     expect(html).toContain("Try again");
     expect(html).not.toContain("NO RUN");
   });
+
+  it.each([new ApiError("no", 401, "{}"), new ApiError("no", 403, "{}")])(
+    "names the refusal but not the access title on a run details read",
+    (error) => {
+      read = { isPending: false, isError: true, error, refetch };
+      const html = renderToStaticMarkup(<RunVerdictPage />);
+      expect(html).toContain("The registry refused access.");
+      expect(html).not.toContain("You cannot see this verdict");
+    },
+  );
 });
 
 describe("RunVerdictPage with run evidence", () => {

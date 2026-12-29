@@ -12,6 +12,7 @@ export const COVERAGE_STATE_EN = {
   "ui.coverage.errorForbiddenTitle": "You cannot see this verdict",
   "ui.coverage.errorForbiddenBody":
     "Ask the owner of this system for access, then try again.",
+  "ui.coverage.accessRefused": "The registry refused access.",
   "ui.coverage.errorServerTitle": "The registry could not answer",
   "ui.coverage.errorNetworkTitle": "We could not reach the registry",
   "ui.coverage.errorNetworkBody": "Check your connection, then try again.",
@@ -41,6 +42,7 @@ export const COVERAGE_STATE_LOCALES: Record<string, Record<string, string>> = {
     "ui.coverage.errorForbiddenTitle": "No puedes ver este veredicto",
     "ui.coverage.errorForbiddenBody":
       "Pide acceso al propietario de este sistema y vuelve a intentarlo.",
+    "ui.coverage.accessRefused": "El registro rechazó el acceso.",
     "ui.coverage.errorServerTitle": "El registro no pudo responder",
     "ui.coverage.errorNetworkTitle": "No pudimos conectar con el registro",
     "ui.coverage.errorNetworkBody": "Revisa tu conexión y vuelve a intentarlo.",
@@ -68,6 +70,7 @@ export const COVERAGE_STATE_LOCALES: Record<string, Record<string, string>> = {
     "ui.coverage.reload": "לטעון את הדף מחדש",
     "ui.coverage.errorForbiddenTitle": "אין לך הרשאה לראות את פסק הדין הזה",
     "ui.coverage.errorForbiddenBody": "בקש גישה מבעל המערכת הזו, ואז נסה שוב.",
+    "ui.coverage.accessRefused": "ה-registry סירב לגישה.",
     "ui.coverage.errorServerTitle": "ה-registry לא הצליח לענות",
     "ui.coverage.errorNetworkTitle": "לא הצלחנו להתחבר ל-registry",
     "ui.coverage.errorNetworkBody": "בדוק את החיבור, ואז נסה שוב.",
@@ -94,6 +97,7 @@ export const COVERAGE_STATE_LOCALES: Record<string, Record<string, string>> = {
     "ui.coverage.errorForbiddenTitle": "आप यह निर्णय नहीं देख सकते",
     "ui.coverage.errorForbiddenBody":
       "इस सिस्टम के मालिक से पहुँच माँगें, फिर फिर से कोशिश करें।",
+    "ui.coverage.accessRefused": "registry ने पहुँच से इनकार किया।",
     "ui.coverage.errorServerTitle": "registry जवाब नहीं दे सका",
     "ui.coverage.errorNetworkTitle": "हम registry तक नहीं पहुँच सके",
     "ui.coverage.errorNetworkBody": "अपना कनेक्शन जाँचें, फिर फिर से कोशिश करें।",

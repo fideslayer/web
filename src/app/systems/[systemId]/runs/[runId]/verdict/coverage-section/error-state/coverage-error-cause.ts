@@ -109,6 +109,26 @@ export function operationTitleKey(
   return OPERATION_TITLE[operation] ?? causeTitle;
 }
 
+/**
+ * The cause line under an operation title, or null when the page shows none. A 401 or 403 gets
+ * the access line; the general cause gets no line.
+ */
+export function causeLineKey(
+  operation: CoverageOperation,
+  error: unknown,
+  unknownStatus: boolean,
+): CoverageTextKey | null {
+  if (OPERATION_TITLE[operation] === undefined) return null;
+  if (
+    error instanceof ApiError &&
+    (error.status === 401 || error.status === 403)
+  ) {
+    return "ui.coverage.accessRefused";
+  }
+  const cause = causeKeys(error, unknownStatus).title;
+  return cause === "ui.coverage.errorTitle" ? null : cause;
+}
+
 /** The first text of the log line for an operation. */
 export function operationLogText(operation: CoverageOperation): string {
   return OPERATION_LOG[operation];
