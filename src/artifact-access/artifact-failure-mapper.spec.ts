@@ -21,7 +21,7 @@ function mockRegistry() {
 
 type Modules = {
   registry: typeof import("../registry/registry-access");
-  errors: typeof import("../registry/registry-errors");
+  errors: typeof import("../registry/errors/registry-errors");
   client: typeof import("../api-client/apiClient");
 };
 
@@ -48,7 +48,7 @@ describe("one failure mapper for the file read and the list read", () => {
     const access = await import("./artifact-access");
     const modules: Modules = {
       registry: await import("../registry/registry-access"),
-      errors: await import("../registry/registry-errors"),
+      errors: await import("../registry/errors/registry-errors"),
       client: await import("../api-client/apiClient"),
     };
 

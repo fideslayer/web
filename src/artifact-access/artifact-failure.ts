@@ -3,7 +3,7 @@ import {
   NoWorkspaceError,
   RegistryAccessError,
   RegistrySignedOutError,
-} from "../registry/registry-errors";
+} from "../registry/errors/registry-errors";
 import {
   recordFailureSpan,
   registryTraceId,
@@ -48,7 +48,7 @@ export function causeOfStatus(status: number): ArtifactCause {
 }
 
 // The one mapper for the file read and the list read. An error not listed here is a broken file.
-export function causeOf(error: unknown): ArtifactCause {
+function causeOf(error: unknown): ArtifactCause {
   if (error instanceof ArtifactError) return error.reason;
   if (error instanceof ApiError) return causeOfStatus(error.status);
   if (error instanceof RegistrySignedOutError) return "signedOut";

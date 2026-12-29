@@ -10,11 +10,9 @@ import {
   type ArtifactFailure,
 } from "./artifact-failure";
 
-export type { ArtifactCause, ArtifactFailure } from "./artifact-failure";
+export type { ArtifactFailure } from "./artifact-failure";
 export {
   ArtifactError,
-  causeOf,
-  causeOfStatus,
   failureOf,
   logArtifactFailure,
 } from "./artifact-failure";

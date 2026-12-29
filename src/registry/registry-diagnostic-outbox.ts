@@ -8,7 +8,7 @@ import {
   onRegistryAccessMinted,
   type RegistryAccess,
 } from "./registry-access";
-import { RegistrySignedOutError } from "./registry-errors";
+import { RegistrySignedOutError } from "./errors/registry-errors";
 
 // Diagnostics that fire before any registry token exists wait here. The next token mint sends them.
 // Bounded, in memory only, and never holds a token: each entry is the sanitized event body.

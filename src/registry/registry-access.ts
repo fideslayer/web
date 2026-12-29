@@ -1,5 +1,5 @@
 import { issueRegistryToken } from "../generated/auth-service-client";
-import * as errors from "./registry-errors";
+import * as errors from "./errors/registry-errors";
 import { registryOriginFromAudience } from "../api-client/registry-origin";
 
 // Scoped registry access for the active workspace. The token audience is the registry URL to call,
