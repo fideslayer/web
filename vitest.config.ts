@@ -1,10 +1,11 @@
 import { homedir } from "node:os";
+import react from "@vitejs/plugin-react";
 import { legacyNextAliases } from "./scripts/legacy-next-aliases";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   resolve: { alias: legacyNextAliases },
-  esbuild: { jsx: "automatic" },
+  plugins: [react()],
   test: {
     // A Nix store browser path is read-only and pins another Playwright
     // revision, so tests use the writable cache that pretest fills instead.

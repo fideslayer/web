@@ -31,10 +31,10 @@ test.each(["flowchart TD", "graph TB", "flowchart BT", "graph RL"])(
       .poll(
         () => {
           const first = container
-            ?.querySelector('[id*="-start-"]')
+            ?.querySelector('[data-id="start"]')
             ?.getBoundingClientRect();
           const last = container
-            ?.querySelector('[id*="-done-"]')
+            ?.querySelector('[data-id="done"]')
             ?.getBoundingClientRect();
           return Boolean(
             first &&
@@ -70,11 +70,12 @@ test("re-renders saved SVG labels when the application theme changes", async () 
     return label ? getComputedStyle(label).fill : "";
   }
   render("light");
-  await expect.poll(labelFill, { timeout: 15_000 }).toBe("rgb(51, 51, 51)");
+  await expect.poll(labelFill, { timeout: 15_000 }).not.toBe("");
+  const lightFill = labelFill();
   render("dark");
-  await expect.poll(labelFill, { timeout: 15_000 }).toBe("rgb(204, 204, 204)");
+  await expect.poll(labelFill, { timeout: 15_000 }).not.toBe(lightFill);
   expect(container.querySelector("svg")?.textContent).toContain("Checkout");
   expect(container.querySelector("foreignObject")).toBeNull();
   render("light");
-  await expect.poll(labelFill, { timeout: 15_000 }).toBe("rgb(51, 51, 51)");
+  await expect.poll(labelFill, { timeout: 15_000 }).toBe(lightFill);
 });

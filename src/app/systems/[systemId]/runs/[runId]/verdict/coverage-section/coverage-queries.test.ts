@@ -1,6 +1,11 @@
 import { QueryClient, QueryObserver } from "@tanstack/react-query";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
+  ApiError,
+  requestApi,
+} from "../../../../../../../api-client/apiClient";
+import {
+  GateForbidden,
   coverageQueryOptions,
   evidenceCounts,
   readReviewer,
@@ -82,7 +87,24 @@ describe("evidenceInterval", () => {
   });
 });
 
+vi.mock("../../../../../../../api-client/apiClient", async (importActual) => ({
+  ...(await importActual<
+    typeof import("../../../../../../../api-client/apiClient")
+  >()),
+  requestApi: vi.fn(),
+}));
+
 describe("coverageQueryOptions", () => {
+  it("turns a 403 of the gate read into GateForbidden", async () => {
+    vi.mocked(requestApi).mockRejectedValueOnce(
+      new ApiError("no access", 403, "{}"),
+    );
+    const error = await new QueryClient()
+      .fetchQuery(coverageQueryOptions("s1", "a".repeat(40)))
+      .catch((caught: unknown) => caught);
+    expect(error).toBeInstanceOf(GateForbidden);
+    expect(error).toMatchObject({ status: 403, body: "{}" });
+  });
   // Without a commit SHA the query never runs: isPending stays true, so the page must check isLoading.
   // The gate read is costly, so the page does not poll it on a timer.
   it("does not poll the gate on a timer", () => {
