@@ -33,3 +33,7 @@
   outline: var(--fl-stroke-width-focus) solid var(--fl-color-focus-ring);
   outline-offset: 0.25rem;
 }
+a.vcov-button {
+  display: inline-block;
+  text-decoration: none;
+}

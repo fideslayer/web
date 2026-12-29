@@ -106,3 +106,16 @@ test("resend is disabled during the cooldown", async () => {
     .element(page.getByRole("button", { name: /Resend in 30 s/ }))
     .toBeDisabled();
 });
+
+test("the spam hint stays visible while the code is verifying", async () => {
+  verifyMock.mockImplementationOnce(() => new Promise(() => undefined));
+  cells()[0]?.focus();
+  await userEvent.keyboard("482193");
+
+  await expect
+    .element(page.getByRole("status"))
+    .toHaveTextContent("Checking your code");
+  await expect
+    .element(page.getByText(/Check your spam folder too/))
+    .toBeVisible();
+});

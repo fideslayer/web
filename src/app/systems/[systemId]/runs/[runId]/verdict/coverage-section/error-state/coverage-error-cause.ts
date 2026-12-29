@@ -1,5 +1,33 @@
 import { ApiError } from "../../../../../../../../api-client/apiClient";
 import type { CoverageTextKey } from "../../../../../../../../components/CoverageVerdict/coverage.translation";
+import { GateForbidden } from "../coverage-queries";
+import { registryTraceId } from "../../../../../../../../observability/trace-code";
+
+/** The trace code shown for a failed read: the registry's, else this view's local code. */
+export function verdictTraceCode(error: unknown, localCode: string): string {
+  return (
+    (error instanceof ApiError ? registryTraceId(error.body) : null) ??
+    localCode
+  );
+}
+
+/** The fields logged when a verdict read fails. It never logs the response body. */
+export function verdictErrorLogFields(
+  operation: string,
+  error: unknown,
+  localCode: string,
+  span: { traceId: string; spanId: string } | undefined,
+) {
+  const registryTrace =
+    error instanceof ApiError ? registryTraceId(error.body) : null;
+  return {
+    traceCode: registryTrace ?? localCode,
+    trace_id: registryTrace ?? span?.traceId ?? null,
+    span_id: span?.spanId ?? null,
+    operation,
+    status: error instanceof ApiError ? error.status : null,
+  };
+}
 
 /** The title and text that name the cause of a failed read. */
 export function causeKeys(
@@ -9,11 +37,22 @@ export function causeKeys(
   title: CoverageTextKey;
   body: CoverageTextKey;
   params?: { status: number };
+  cheer?: CoverageTextKey;
+  homeLink?: boolean;
 } {
   if (unknownStatus) {
     return {
       title: "ui.coverage.unknownTitle",
       body: "ui.coverage.unknownBody",
+    };
+  }
+  // The only rule for a refused gate read: no retry can help, so the page links home.
+  if (error instanceof GateForbidden) {
+    return {
+      title: "ui.coverage.gateForbiddenTitle",
+      body: "ui.coverage.gateForbiddenBody",
+      cheer: "ui.coverage.gateForbiddenCheer",
+      homeLink: true,
     };
   }
   if (error instanceof ApiError) {

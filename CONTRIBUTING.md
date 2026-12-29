@@ -82,7 +82,7 @@ In a `.css` file, use a CSS comment: `/* screenshot-policy: <marker> */`.
 The script reads added and removed lines from `git diff --unified=0`. The
 marker counts on either kind of line. Markers apply only to `.css`, `.ts`,
 `.tsx`, `.js` and `.jsx` files. The names and checks are in
-`scripts/component-screenshot-policy/rewire-markers.mjs`.
+`scripts/component-screenshot-policy/rewire/rewire-markers.mjs`.
 
 | Marker                        | Use it when                                                                        |
 | ----------------------------- | ---------------------------------------------------------------------------------- |
