@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, expect, it, vi } from "vitest";
 import { ApiError } from "../../../../../../../../api-client/apiClient";
 import { CoverageSection } from "../CoverageSection";
+import { GateForbidden } from "../coverage-queries";
 import { verdictErrorLogFields } from "./coverage-error-cause";
 
 let gate: { isError: boolean; error?: unknown } = { isError: false };
@@ -39,7 +40,7 @@ beforeEach(() => {
 });
 
 it("says the System cannot be opened, with a home link and no retry, on a 403", () => {
-  gate = { isError: true, error: new ApiError("no access", 403, "{}") };
+  gate = { isError: true, error: new GateForbidden("no access", 403, "{}") };
   const html = renderToStaticMarkup(<CoverageSection />);
   expect(html).toContain("This System cannot be opened");
   expect(html).toContain('href="/"');
@@ -50,7 +51,7 @@ it("says the System cannot be opened, with a home link and no retry, on a 403", 
 it("shows the registry trace code, the owner step and a friendly line on a 403", () => {
   gate = {
     isError: true,
-    error: new ApiError("no access", 403, '{"trace_id":"tr-403"}'),
+    error: new GateForbidden("no access", 403, '{"trace_id":"tr-403"}'),
   };
   const html = renderToStaticMarkup(<CoverageSection />);
   expect(html).toContain("Trace code tr-403");

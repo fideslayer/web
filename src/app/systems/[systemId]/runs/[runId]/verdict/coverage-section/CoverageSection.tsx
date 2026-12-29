@@ -12,10 +12,10 @@ import {
   CoverageGateForbiddenState,
   CoverageLoadingState,
 } from "./error-state/CoverageStates";
-import { isForbiddenGateError } from "./error-state/coverage-error-cause";
 import { RunVerdictPage } from "../RunVerdictPage";
 import { useAuthSession } from "../../../../../../../auth/session/auth-session";
 import {
+  GateForbidden,
   evidenceCounts,
   readReviewer,
   useCoverageQuery,
@@ -56,7 +56,7 @@ export function CoverageSection() {
   }, [runStatuses, refetchGate]);
   const retryGate = () => void gate.refetch();
   // A 403 on a removed System: a retry cannot help, so the page says so and links home.
-  if (gate.isError && isForbiddenGateError(gate.error)) {
+  if (gate.isError && gate.error instanceof GateForbidden) {
     return <CoverageGateForbiddenState error={gate.error} />;
   }
   // A 404 no_run means the registry has no Run for this commit: the older page handles it.

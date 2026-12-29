@@ -1,5 +1,6 @@
 import { ApiError } from "../../../../../../../../api-client/apiClient";
 import type { CoverageTextKey } from "../../../../../../../../components/CoverageVerdict/coverage.translation";
+import { GateForbidden } from "../coverage-queries";
 
 /** The trace id the registry puts in an error body, or null when the body has none. */
 function registryTraceId(body: string): string | null {
@@ -17,11 +18,6 @@ function registryTraceId(body: string): string | null {
     // Not JSON: no registry trace id.
   }
   return null;
-}
-
-/** True when the registry refuses the read with 403: the System was removed, or the account cannot open it. */
-export function isForbiddenGateError(error: unknown): boolean {
-  return error instanceof ApiError && error.status === 403;
 }
 
 /** The trace code shown for a failed read: the registry's, else this view's local code. */
@@ -50,11 +46,10 @@ export function verdictErrorLogFields(
   };
 }
 
-/** The title and text that name the cause of a failed read. gateRead: the verdict gate itself. */
+/** The title and text that name the cause of a failed read. */
 export function causeKeys(
   error: unknown,
   unknownStatus: boolean,
-  gateRead = false,
 ): {
   title: CoverageTextKey;
   body: CoverageTextKey;
@@ -66,13 +61,13 @@ export function causeKeys(
       body: "ui.coverage.unknownBody",
     };
   }
+  if (error instanceof GateForbidden) {
+    return {
+      title: "ui.coverage.gateForbiddenTitle",
+      body: "ui.coverage.gateForbiddenBody",
+    };
+  }
   if (error instanceof ApiError) {
-    if (gateRead && error.status === 403) {
-      return {
-        title: "ui.coverage.gateForbiddenTitle",
-        body: "ui.coverage.gateForbiddenBody",
-      };
-    }
     if (error.status === 401 || error.status === 403) {
       return {
         title: "ui.coverage.errorForbiddenTitle",

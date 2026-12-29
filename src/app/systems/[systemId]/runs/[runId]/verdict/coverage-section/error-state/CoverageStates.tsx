@@ -80,7 +80,7 @@ export function CoverageErrorState({
 export function CoverageGateForbiddenState({ error }: { error: unknown }) {
   const t = useCoverageText();
   const traceCode = useVerdictErrorLog("gate read", error);
-  const keys = causeKeys(error, false, true);
+  const keys = causeKeys(error, false);
   return (
     <>
       <AppHeader />

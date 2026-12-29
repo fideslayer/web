@@ -4,7 +4,10 @@ import {
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
-import { requestApi } from "../../../../../../../api-client/apiClient";
+import {
+  ApiError,
+  requestApi,
+} from "../../../../../../../api-client/apiClient";
 import type { Evidence } from "../../../../../../../apiTypes";
 import type { CoverageGateStatus } from "./gate-status/coverage-gate-state";
 import type {
@@ -18,6 +21,9 @@ export type CoverageGate = {
   run_id: string;
   coverage?: CoverageItem[] | null;
 };
+
+/** The gate read was refused with 403: the System was removed, or the account cannot open it. */
+export class GateForbidden extends ApiError {}
 
 const systemPath = (systemId: string) =>
   "/systems/" + encodeURIComponent(systemId);
@@ -34,10 +40,20 @@ export function useCoverageQuery(systemId: string, sha: string) {
 export function coverageQueryOptions(systemId: string, sha: string) {
   return queryOptions({
     queryKey: ["pr-validation", systemId, sha],
-    queryFn: () =>
-      requestApi<CoverageGate>(
-        systemPath(systemId) + "/pr-validations?sha=" + encodeURIComponent(sha),
-      ),
+    queryFn: async () => {
+      try {
+        return await requestApi<CoverageGate>(
+          systemPath(systemId) +
+            "/pr-validations?sha=" +
+            encodeURIComponent(sha),
+        );
+      } catch (error) {
+        if (error instanceof ApiError && error.status === 403) {
+          throw new GateForbidden(error.message, error.status, error.body);
+        }
+        throw error;
+      }
+    },
     enabled: Boolean(systemId) && /^[0-9a-f]{40}$/.test(sha),
     retry: false,
   });
