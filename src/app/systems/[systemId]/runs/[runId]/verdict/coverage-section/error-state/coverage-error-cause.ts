@@ -114,19 +114,26 @@ export function operationTitleKey(
 }
 
 /**
- * The cause line under an operation title, or null when there is no line: the operation has no
- * own title, or the error is an ApiError with no specific cause (for example a 429). A 401 or 403
- * gets the access line; an unknown status gets its title; a SyntaxError or DOMException gets the
- * unreadable-answer line; any other error that is not a TypeError gets the access line. The first
- * text names no service, because the unreadable answer can come from the registry or from the
- * sign-in service, or the request can be interrupted.
+ * The cause line under an operation title, or null when there is no line. There is no line when
+ * the title already names the cause (an operation without its own title shows the cause title), or
+ * when the error is an ApiError with no specific cause (for example a 429). Otherwise the line
+ * names the cause, also for an operation without its own title. A 401 or 403 gets the access line;
+ * an unknown status gets its title; a SyntaxError or DOMException gets the unreadable-answer line;
+ * any other error that is not a TypeError gets the access line. The first text names no service,
+ * because the unreadable answer can come from the registry or from the sign-in service, or the
+ * request can be interrupted.
  */
 export function causeLineKey(
   operation: CoverageOperation,
   error: unknown,
   unknownStatus: boolean,
 ): CoverageTextKey | null {
-  if (OPERATION_TITLE[operation] === undefined) return null;
+  const cause = causeKeys(error, unknownStatus).title;
+  if (
+    OPERATION_TITLE[operation] === undefined &&
+    cause !== "ui.coverage.errorTitle"
+  )
+    return null;
   if (
     error instanceof ApiError &&
     (error.status === 401 || error.status === 403)
@@ -142,7 +149,6 @@ export function causeLineKey(
       ? "ui.coverage.answerUnreadable"
       : "ui.coverage.accessMissing";
   }
-  const cause = causeKeys(error, unknownStatus).title;
   return cause === "ui.coverage.errorTitle" ? null : cause;
 }
 
