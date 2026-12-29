@@ -6,7 +6,7 @@ const codes = new WeakMap<object, string>();
 const logged = new WeakSet<object>();
 
 /** The trace id the registry puts in an error body, or null when the body has none. */
-export function registryTraceId(body: string): string | null {
+function registryTraceId(body: string): string | null {
   try {
     const parsed: unknown = JSON.parse(body);
     if (
@@ -147,7 +147,7 @@ export function causeLineKey(
 }
 
 /** The first text of the log line for an operation. */
-export function operationLogText(operation: CoverageOperation): string {
+function operationLogText(operation: CoverageOperation): string {
   return OPERATION_LOG[operation];
 }
 
