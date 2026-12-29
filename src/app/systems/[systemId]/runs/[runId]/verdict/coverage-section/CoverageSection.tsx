@@ -38,12 +38,7 @@ export function CoverageSection() {
   const gate = useCoverageQuery(systemId, sha);
   const kind = gateStatusKind(gate.data?.status);
   const { evidence, otherEvidence, ownRead, otherRead, pendingWord } =
-    usePendingGateWord(
-      runId,
-      gate.data?.run_id,
-      kind === "pending",
-      Boolean(gate.data?.coverage?.length),
-    );
+    usePendingGateWord(runId, gate.data?.run_id, kind === "pending");
   // One inline error at most. The other run's read shows only with earlier data.
   const failedRead = ownRead.isError
     ? ownRead
@@ -124,7 +119,6 @@ export function CoverageSection() {
           inline
           operation="start missing runs"
           error={start.error}
-          failedAt={start.submittedAt}
           onRetry={() => start.mutate()}
         />
       ) : null}
@@ -139,7 +133,6 @@ export function CoverageSection() {
             failedRead.data ? "run details refresh" : "run details read"
           }
           error={failedRead.error}
-          failedAt={failedRead.errorUpdatedAt}
           onRetry={() => void failedRead.refetch()}
         />
       ) : null}

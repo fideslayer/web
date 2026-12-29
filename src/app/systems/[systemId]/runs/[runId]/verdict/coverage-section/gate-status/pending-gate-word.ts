@@ -1,9 +1,8 @@
-import { useEffect, useRef } from "react";
-import { ApiError } from "../../../../../../../../api-client/apiClient";
+import { useEffect } from "react";
 import { useRunEvidenceQuery } from "../../../../../../../queries/runDetails";
 import {
-  operationLogText,
-  registryTraceId,
+  logFailure,
+  newTraceCode,
   type CoverageOperation,
 } from "../error-state/coverage-error-cause";
 import { unfinishedWordOf, type UnfinishedWord } from "./coverage-gate-state";
@@ -21,21 +20,18 @@ export type PendingGateWord =
  * @param runId the run in the URL
  * @param gateRunId the run the gate names
  * @param pending whether the gate is pending; both runs are re-read only then
- * @param hasTable whether the registry returned a coverage table; without one the older page shows
  */
 export function usePendingGateWord(
   runId: string,
   gateRunId: string | undefined,
   pending: boolean,
-  hasTable: boolean,
 ) {
   const otherId = pending && gateRunId !== runId ? (gateRunId ?? "") : "";
   const own = useRunEvidenceQuery(runId, { waiting: pending });
   const other = useRunEvidenceQuery(otherId, { waiting: pending });
+  useLogFailedRead(own);
+  useLogFailedRead(other);
   const pendingWord = wordOf(own, otherId ? other : null);
-  const shown = shownReads(hasTable, pending, own, other, pendingWord);
-  useLogHiddenFailure(own, shown.own);
-  useLogHiddenFailure(other, shown.other);
   return {
     evidence: own.data,
     otherEvidence: other.data,
@@ -47,42 +43,18 @@ export function usePendingGateWord(
 
 type RunRead = ReturnType<typeof useRunEvidenceQuery>;
 
-/** Which failed reads the page shows. A failed read that is not shown is logged. */
-function shownReads(
-  hasTable: boolean,
-  pending: boolean,
-  own: RunRead,
-  other: RunRead,
-  word: PendingGateWord,
-) {
-  if (!hasTable || !pending) return { own: true, other: false };
-  if (word.kind === "error") {
-    return { own: !own.data, other: Boolean(own.data) };
-  }
-  if (word.kind === "word") {
-    return { own: own.isError, other: !own.isError && Boolean(other.data) };
-  }
-  return { own: false, other: false };
-}
-
-/** Logs a failed read once per failure, when the page does not show that failure. */
-function useLogHiddenFailure(read: RunRead, shown: boolean) {
-  const handled = useRef<number | undefined>(undefined);
+/**
+ * Logs a failed read through the error object, so a failure logs once whether or not the page
+ * shows it. A new error object logs again.
+ */
+function useLogFailedRead(read: RunRead) {
   useEffect(() => {
-    if (!read.isError || read.errorUpdatedAt === handled.current) return;
-    handled.current = read.errorUpdatedAt;
-    if (shown) return;
-    const error = read.error;
+    if (!read.isError) return;
     const operation: CoverageOperation = read.data
       ? "run details refresh"
       : "run details read";
-    console.error(operationLogText(operation), {
-      trace_id: error instanceof ApiError ? registryTraceId(error.body) : null,
-      operation,
-      status: error instanceof ApiError ? error.status : null,
-      cause: error instanceof Error ? error.name : null,
-    });
-  }, [read.isError, read.errorUpdatedAt, shown]);
+    logFailure(operation, read.error, newTraceCode());
+  }, [read.isError, read.error, read.data]);
 }
 
 function wordOf(own: RunRead, other: RunRead | null): PendingGateWord {

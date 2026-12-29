@@ -1,5 +1,9 @@
+import { trace } from "@opentelemetry/api";
 import { ApiError } from "../../../../../../../../api-client/apiClient";
 import type { CoverageTextKey } from "../../../../../../../../components/CoverageVerdict/coverage.translation";
+
+const codes = new WeakMap<object, string>();
+const logged = new WeakSet<object>();
 
 /** The trace id the registry puts in an error body, or null when the body has none. */
 export function registryTraceId(body: string): string | null {
@@ -145,4 +149,59 @@ export function causeLineKey(
 /** The first text of the log line for an operation. */
 export function operationLogText(operation: CoverageOperation): string {
   return OPERATION_LOG[operation];
+}
+
+/** A local trace code, for a failure whose error has no registry trace id. */
+export function newTraceCode(): string {
+  return Math.random().toString(36).slice(2, 10).toUpperCase();
+}
+
+/** The key of an error that can carry identity: an object. Any other value has none. */
+function identityOf(error: unknown): object | null {
+  return typeof error === "object" && error !== null ? error : null;
+}
+
+/**
+ * The trace code of an error object: the registry trace id of an ApiError, else a local code. The
+ * first call stores the code, so later calls for the same object return it. Null when the error is
+ * not an object.
+ */
+export function traceCodeOf(error: unknown): string | null {
+  const key = identityOf(error);
+  if (key === null) return null;
+  let code = codes.get(key);
+  if (code === undefined) {
+    const registry =
+      error instanceof ApiError ? registryTraceId(error.body) : null;
+    code = registry ?? newTraceCode();
+    codes.set(key, code);
+  }
+  return code;
+}
+
+/**
+ * Logs a failed read or check once per error object. The log line holds the operation, the trace
+ * code, the ids of the registry request or the active span, the status and the error name. It never
+ * holds the body or the message.
+ * @param fallbackCode the trace code when the error is not an object
+ */
+export function logFailure(
+  operation: CoverageOperation,
+  error: unknown,
+  fallbackCode: string,
+): void {
+  const key = identityOf(error);
+  if (key !== null && logged.has(key)) return;
+  const registry =
+    error instanceof ApiError ? registryTraceId(error.body) : null;
+  const span = trace.getActiveSpan()?.spanContext();
+  console.error(operationLogText(operation), {
+    traceCode: traceCodeOf(error) ?? fallbackCode,
+    trace_id: registry ?? span?.traceId ?? null,
+    span_id: span?.spanId ?? null,
+    operation,
+    status: error instanceof ApiError ? error.status : null,
+    cause: error instanceof Error ? error.name : null,
+  });
+  if (key !== null) logged.add(key);
 }

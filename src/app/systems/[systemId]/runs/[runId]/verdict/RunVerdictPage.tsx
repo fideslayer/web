@@ -73,7 +73,6 @@ export function RunVerdictPage() {
             flush
             operation="run details refresh"
             error={evidenceQuery.error}
-            failedAt={evidenceQuery.errorUpdatedAt}
             onRetry={() => void evidenceQuery.refetch()}
           />
         ) : null

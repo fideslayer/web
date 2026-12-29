@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactElement, ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, expect, it, vi } from "vitest";
 import { ApiError } from "../../../../../../../../api-client/apiClient";
@@ -22,7 +22,13 @@ type Read = {
 };
 
 const refetch = vi.fn();
-let gate: { data?: unknown; refetch?: () => void } = {};
+let gate: {
+  data?: unknown;
+  refetch?: () => void;
+  isError?: boolean;
+  error?: unknown;
+  errorUpdatedAt?: number;
+} = {};
 let read: Read = { isError: false, refetch };
 // The read of the other run, which a pending gate can name.
 let otherRead: Read = { isError: false, refetch };
@@ -47,10 +53,13 @@ vi.mock("next/link", () => ({
     <a href={href}>{children}</a>
   ),
 }));
-// Effects run at once, so the log line of the error view can be read from renderToStaticMarkup.
+// Effects are collected, not run, so renderWithEffects can run them in React's order.
+let effects: Array<() => void> = [];
 vi.mock("react", async (importActual) => ({
   ...(await importActual<typeof import("react")>()),
-  useEffect: (effect: () => void) => effect(),
+  useEffect: (effect: () => void) => {
+    effects.push(effect);
+  },
 }));
 vi.mock("../../RunVerdictPage", () => ({
   RunVerdictPage: () => <p data-mock="older-verdict-page" />,
@@ -91,6 +100,14 @@ vi.mock("../error-state/CoverageStates", async (importActual) => {
     },
   };
 });
+
+/** Renders, then runs the collected effects in reverse: React runs a child effect before its parent's. */
+function renderWithEffects(element: ReactElement): string {
+  effects = [];
+  const html = renderToStaticMarkup(element);
+  for (const effect of effects.reverse()) effect();
+  return html;
+}
 
 const evidence = (plan: unknown, status = "done") => ({
   run: { id: "run-example", status, plan, steps: [] },
@@ -253,7 +270,7 @@ it("logs the error name as the cause, never the message", () => {
     error: new TypeError("secret detail"),
     refetch,
   };
-  renderToStaticMarkup(<CoverageSection />);
+  renderWithEffects(<CoverageSection />);
   expect(spy).toHaveBeenCalledWith(
     "[coverage] run details not loaded",
     expect.objectContaining({
@@ -429,7 +446,7 @@ it("logs a hidden failed read of the other run once", () => {
     errorUpdatedAt: 1,
     refetch,
   };
-  renderToStaticMarkup(<CoverageSection />);
+  renderWithEffects(<CoverageSection />);
   const logs = coverageLogs(spy);
   expect(logs).toHaveLength(1);
   expect(logs[0][1]).toEqual(
@@ -438,7 +455,7 @@ it("logs a hidden failed read of the other run once", () => {
   spy.mockRestore();
 });
 
-it("logs a second hidden failure when the other run fails again", () => {
+it("logs a second hidden failure when the other run fails again with a new error", () => {
   const spy = vi.spyOn(console, "error").mockImplementation(() => undefined);
   gate = pendingGate;
   read = { data: evidence(PLAN_263, "running"), isError: false, refetch };
@@ -448,14 +465,18 @@ it("logs a second hidden failure when the other run fails again", () => {
     errorUpdatedAt: 1,
     refetch,
   };
-  renderToStaticMarkup(<CoverageSection />);
-  otherRead = { ...otherRead, errorUpdatedAt: 2 };
-  renderToStaticMarkup(<CoverageSection />);
+  renderWithEffects(<CoverageSection />);
+  otherRead = {
+    ...otherRead,
+    error: new ApiError("boom", 500, ""),
+    errorUpdatedAt: 2,
+  };
+  renderWithEffects(<CoverageSection />);
   expect(coverageLogs(spy)).toHaveLength(2);
   spy.mockRestore();
 });
 
-it("logs a shown failure once, from the error view only", () => {
+it("logs a shown failure once", () => {
   const spy = vi.spyOn(console, "error").mockImplementation(() => undefined);
   read = {
     data: undefined,
@@ -464,11 +485,134 @@ it("logs a shown failure once, from the error view only", () => {
     errorUpdatedAt: 1,
     refetch,
   };
-  renderToStaticMarkup(<CoverageSection />);
+  renderWithEffects(<CoverageSection />);
   const logs = coverageLogs(spy);
   expect(logs).toHaveLength(1);
   expect(logs[0][1]).toEqual(
     expect.objectContaining({ operation: "run details read" }),
+  );
+  spy.mockRestore();
+});
+
+it("logs one gate line and one details line when the gate and the details fail", () => {
+  const spy = vi.spyOn(console, "error").mockImplementation(() => undefined);
+  gate = {
+    isError: true,
+    error: new ApiError("gate", 500, ""),
+    errorUpdatedAt: 1,
+    refetch,
+  };
+  read = {
+    data: undefined,
+    isError: true,
+    error: new ApiError("boom", 500, ""),
+    errorUpdatedAt: 1,
+    refetch,
+  };
+  renderWithEffects(<CoverageSection />);
+  expect(spy).toHaveBeenCalledWith(
+    "[coverage] verdict not shown",
+    expect.objectContaining({ operation: "gate read" }),
+  );
+  expect(spy).toHaveBeenCalledWith(
+    "[coverage] run details not loaded",
+    expect.objectContaining({ operation: "run details read" }),
+  );
+  expect(coverageLogs(spy)).toHaveLength(2);
+  spy.mockRestore();
+});
+
+it("logs the details line when the gate status is unknown", () => {
+  const spy = vi.spyOn(console, "error").mockImplementation(() => undefined);
+  gate = {
+    data: { status: "new-status", coverage: AUTH_SERVICE_263 },
+    refetch,
+  };
+  read = {
+    data: undefined,
+    isError: true,
+    error: new ApiError("boom", 500, ""),
+    errorUpdatedAt: 1,
+    refetch,
+  };
+  renderWithEffects(<CoverageSection />);
+  expect(spy).toHaveBeenCalledWith(
+    "[coverage] run details not loaded",
+    expect.objectContaining({ operation: "run details read" }),
+  );
+  spy.mockRestore();
+});
+
+it("logs a failure once when the same error object renders twice", () => {
+  const spy = vi.spyOn(console, "error").mockImplementation(() => undefined);
+  const error = new ApiError("boom", 500, "");
+  read = { data: undefined, isError: true, error, errorUpdatedAt: 1, refetch };
+  renderWithEffects(<CoverageSection />);
+  renderWithEffects(<CoverageSection />);
+  expect(coverageLogs(spy)).toHaveLength(1);
+  spy.mockRestore();
+});
+
+it("logs again when a new error object fails", () => {
+  const spy = vi.spyOn(console, "error").mockImplementation(() => undefined);
+  read = {
+    data: undefined,
+    isError: true,
+    error: new ApiError("boom", 500, ""),
+    errorUpdatedAt: 1,
+    refetch,
+  };
+  renderWithEffects(<CoverageSection />);
+  read = {
+    data: undefined,
+    isError: true,
+    error: new ApiError("boom", 500, ""),
+    errorUpdatedAt: 2,
+    refetch,
+  };
+  renderWithEffects(<CoverageSection />);
+  expect(coverageLogs(spy)).toHaveLength(2);
+  spy.mockRestore();
+});
+
+it("shows the trace code that the log line holds", () => {
+  const spy = vi.spyOn(console, "error").mockImplementation(() => undefined);
+  read = {
+    data: undefined,
+    isError: true,
+    error: new TypeError("Failed to fetch"),
+    errorUpdatedAt: 1,
+    refetch,
+  };
+  const html = renderWithEffects(<CoverageSection />);
+  const code = /Trace code ([A-Z0-9]+)/.exec(html)?.[1];
+  expect(code).toMatch(/^[A-Z0-9]+$/);
+  expect(spy).toHaveBeenCalledWith(
+    "[coverage] run details not loaded",
+    expect.objectContaining({ traceCode: code }),
+  );
+  spy.mockRestore();
+});
+
+it("keeps one log line and the same code when a hidden failure is shown later", () => {
+  const spy = vi.spyOn(console, "error").mockImplementation(() => undefined);
+  const error = new ApiError("boom", 500, "");
+  gate = pendingGate;
+  read = { data: evidence(PLAN_263, "running"), isError: false, refetch };
+  otherRead = { isError: true, error, errorUpdatedAt: 1, refetch };
+  renderWithEffects(<CoverageSection />);
+  expect(coverageLogs(spy)).toHaveLength(1);
+  gate = {
+    data: { status: "not_covered", coverage: AUTH_SERVICE_263 },
+    refetch,
+  };
+  read = { data: undefined, isError: true, error, errorUpdatedAt: 1, refetch };
+  const html = renderWithEffects(<CoverageSection />);
+  expect(coverageLogs(spy)).toHaveLength(1);
+  const code = /Trace code ([A-Z0-9]+)/.exec(html)?.[1];
+  expect(spy).toHaveBeenCalledWith(
+    "[coverage] run details not loaded",
+    expect.objectContaining({ traceCode: code }),
   );
   spy.mockRestore();
 });

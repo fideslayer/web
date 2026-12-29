@@ -1,28 +1,27 @@
 import { useEffect, useState } from "react";
-import { trace } from "@opentelemetry/api";
 import { AppHeader } from "../../../../../../../AppHeader/AppHeader";
-import { ApiError } from "../../../../../../../../api-client/apiClient";
 import {
   causeKeys,
   causeLineKey,
-  operationLogText,
+  logFailure,
+  newTraceCode,
   operationTitleKey,
-  registryTraceId,
+  traceCodeOf,
   type CoverageOperation,
 } from "./coverage-error-cause";
 import { useCoverageText } from "../../../../../../../../components/CoverageVerdict/coverage.translation";
 
 /**
- * Says the verdict or the run details could not be read. It names the cause, shows the trace code of the
- * registry request (or a local code when the request never reached the registry), and logs
- * the operation, the status and the same ids. It never logs the response body.
+ * Says the verdict or the run details could not be read. It names the cause and shows the trace
+ * code of the error object: the registry trace id, or a local code when the request never reached
+ * the registry. The failure logs once per error object (see logFailure), with the same code.
+ * It never logs the response body.
  * @param operation which read failed
  * @param error the error of the read, when there is one
  * @param onRetry reads the verdict again
  * @param unknownStatus the read worked but the status is new to this page, so it asks for a reload
  * @param inline shows the error under the verdict instead of replacing the page
  * @param flush no side padding, for a host that has its own (inline only)
- * @param failedAt when the read failed; a new failure logs again
  */
 export function CoverageErrorState({
   operation,
@@ -31,7 +30,6 @@ export function CoverageErrorState({
   unknownStatus = false,
   inline = false,
   flush = false,
-  failedAt,
 }: {
   operation: CoverageOperation;
   error?: unknown;
@@ -39,40 +37,17 @@ export function CoverageErrorState({
   unknownStatus?: boolean;
   inline?: boolean;
   flush?: boolean;
-  failedAt?: number;
 }) {
   const t = useCoverageText();
-  const status = error instanceof ApiError ? error.status : null;
-  // The error name only, never the message or the body: those can carry request data.
-  const cause = error instanceof Error ? error.name : null;
-  const registryTrace =
-    error instanceof ApiError ? registryTraceId(error.body) : null;
-  // One code per mounted error, so the message and the log line match.
+  // Used only when the error is not an object: an object keeps the code it was given.
   const [localCode] = useState(newTraceCode);
-  const traceCode = registryTrace ?? localCode;
-  const span = trace.getActiveSpan()?.spanContext();
+  const traceCode = traceCodeOf(error) ?? localCode;
   const keys = causeKeys(error, unknownStatus);
   const title = operationTitleKey(operation, keys.title);
   const causeLine = causeLineKey(operation, error, unknownStatus);
   useEffect(() => {
-    console.error(operationLogText(operation), {
-      traceCode,
-      trace_id: registryTrace ?? span?.traceId ?? null,
-      span_id: span?.spanId ?? null,
-      operation,
-      status,
-      cause,
-    });
-  }, [
-    traceCode,
-    registryTrace,
-    span?.traceId,
-    span?.spanId,
-    operation,
-    status,
-    cause,
-    failedAt,
-  ]);
+    logFailure(operation, error, localCode);
+  }, [operation, error, localCode]);
   const body = (
     <div className={inline ? "vcov-main vcov-inline-error" : "vcov-main"}>
       {inline ? (
@@ -130,8 +105,4 @@ export function CoverageLoadingState() {
       </section>
     </>
   );
-}
-
-function newTraceCode() {
-  return Math.random().toString(36).slice(2, 10).toUpperCase();
 }

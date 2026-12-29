@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactElement, ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ApiError } from "../../../../../../../api-client/apiClient";
@@ -44,11 +44,22 @@ vi.mock("../../report/query/run-report-query", () => ({
   useRunReportQuery: () => ({ data: undefined, isPending: false }),
 }));
 
-// Effects run at once, so the log line of the error view can be counted.
+// Effects are collected, not run, so renderWithEffects can run them in React's order.
+let effects: Array<() => void> = [];
 vi.mock("react", async (importActual) => ({
   ...(await importActual<typeof import("react")>()),
-  useEffect: (effect: () => void) => effect(),
+  useEffect: (effect: () => void) => {
+    effects.push(effect);
+  },
 }));
+
+/** Renders, then runs the collected effects in reverse: React runs a child effect before its parent's. */
+function renderWithEffects(element: ReactElement): string {
+  effects = [];
+  const html = renderToStaticMarkup(element);
+  for (const effect of effects.reverse()) effect();
+  return html;
+}
 
 beforeEach(() => {
   read = { isPending: false, isError: true, refetch };
@@ -101,13 +112,34 @@ describe("RunVerdictPage with run evidence", () => {
       error: new ApiError("boom", 500, "{}"),
       refetch,
     };
-    const html = renderToStaticMarkup(<RunVerdictPage />);
+    const html = renderWithEffects(<RunVerdictPage />);
     expect(html).toContain("PENDING");
     expect(html).toContain(
       "The run details could not be refreshed. They may be old.",
     );
     expect(html).toContain("Try again");
     expect(spy).toHaveBeenCalledTimes(1);
+    spy.mockRestore();
+  });
+
+  it("shows the trace code that the refresh log holds", () => {
+    const spy = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const run = { id: "r1", status: "done", plan: null, steps: [] };
+    read = {
+      data: { run, artifact_manifest: [] },
+      isPending: false,
+      isError: true,
+      error: new TypeError("Failed to fetch"),
+      refetch,
+    };
+    const html = renderWithEffects(<RunVerdictPage />);
+    const code = /Trace code ([A-Z0-9]+)/.exec(html)?.[1];
+    expect(code).toMatch(/^[A-Z0-9]+$/);
+    expect(spy).toHaveBeenCalledTimes(1);
+    expect(spy).toHaveBeenCalledWith(
+      "[coverage] run details not refreshed",
+      expect.objectContaining({ traceCode: code }),
+    );
     spy.mockRestore();
   });
 });
