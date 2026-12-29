@@ -1,24 +1,7 @@
 import { ApiError } from "../../../../../../../../api-client/apiClient";
 import type { CoverageTextKey } from "../../../../../../../../components/CoverageVerdict/coverage.translation";
 import { GateForbidden } from "../coverage-queries";
-
-/** The trace id the registry puts in an error body, or null when the body has none. */
-function registryTraceId(body: string): string | null {
-  try {
-    const parsed: unknown = JSON.parse(body);
-    if (
-      typeof parsed === "object" &&
-      parsed !== null &&
-      "trace_id" in parsed &&
-      typeof parsed.trace_id === "string"
-    ) {
-      return parsed.trace_id;
-    }
-  } catch {
-    // Not JSON: no registry trace id.
-  }
-  return null;
-}
+import { registryTraceId } from "../../../../../../../../observability/trace-code";
 
 /** The trace code shown for a failed read: the registry's, else this view's local code. */
 export function verdictTraceCode(error: unknown, localCode: string): string {

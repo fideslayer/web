@@ -45,7 +45,7 @@ describe("registry access edge cases", () => {
       access.setActiveRegistryWorkspace("ws-a");
 
       await expect(access.getRegistryAccess()).rejects.toThrow(
-        "invalid lifetime",
+        "Invalid access lifetime",
       );
     },
   );

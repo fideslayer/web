@@ -62,6 +62,15 @@ export function PlanView({ plan }: { plan: RunPlan | null }) {
                   <td>
                     {area.title}
                     <small>{area.files.join(", ")}</small>
+                    {area.artifacts?.map((planned) => (
+                      <small key={JSON.stringify(planned)}>
+                        {t("ui.plan.artifact", {
+                          kind: t(`ui.plan.artifact.${planned.kind}`),
+                          title: planned.title,
+                          step: planned.step_key,
+                        })}
+                      </small>
+                    ))}
                   </td>
                   <td>
                     <b

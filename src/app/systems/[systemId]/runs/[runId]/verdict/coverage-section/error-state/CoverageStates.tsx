@@ -6,6 +6,7 @@ import {
   verdictErrorLogFields,
   verdictTraceCode,
 } from "./coverage-error-cause";
+import { newTraceCode } from "../../../../../../../../observability/trace-code";
 import { useCoverageText } from "../../../../../../../../components/CoverageVerdict/coverage.translation";
 import { APP_PATHS } from "../../../../../../../paths";
 
@@ -114,8 +115,4 @@ export function CoverageLoadingState() {
       </section>
     </>
   );
-}
-
-function newTraceCode() {
-  return Math.random().toString(36).slice(2, 10).toUpperCase();
 }

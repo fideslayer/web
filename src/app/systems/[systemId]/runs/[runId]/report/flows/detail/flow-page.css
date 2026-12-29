@@ -49,20 +49,20 @@
   list-style: none;
   border-top: var(--fl-stroke-width-default) solid currentColor;
 }
-
 .flow-page-evidence {
-  padding: 0;
+  padding: 0 var(--fl-layout-space-2);
+  width: 100%;
   background: none;
   border: 0;
 }
 
-.flow-page-evidence ul {
+.flow-page-evidence > ul:not(.run-artifacts) {
   margin: 0;
   list-style: none;
 }
 
-.flow-page-evidence ul,
-.flow-page-evidence p {
+.flow-page-evidence > ul:not(.run-artifacts),
+.flow-page-evidence > p {
   padding: var(--fl-layout-space-4);
   border: var(--fl-stroke-width-default) solid currentColor;
   overflow-wrap: anywhere;
@@ -84,7 +84,7 @@
   letter-spacing: 0;
 }
 
-.flow-page-shot img {
+.flow-page-shot :is(img, video) {
   display: block;
   max-width: 100%;
 }

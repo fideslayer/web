@@ -17,6 +17,25 @@ export const ApprovedByAgent: Story = {};
 
 export const ApprovedDark: Story = { parameters: { colorScheme: "dark" } };
 
+export const PlannedArtifacts: Story = {
+  args: {
+    plan: {
+      ...PLAN_263,
+      areas: PLAN_263.areas.map((area, index) =>
+        index === 0
+          ? {
+              ...area,
+              artifacts: [
+                { step_key: "send", kind: "screenshot", title: "Invite email" },
+                { step_key: "send", kind: "video", title: "Invite recording" },
+              ],
+            }
+          : area,
+      ),
+    },
+  },
+};
+
 // PLANNING: no run exists yet, the agent is still writing the plan.
 export const Planning: Story = { args: { plan: null } };
 
