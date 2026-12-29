@@ -36,6 +36,8 @@ export const COVERAGE_LOCALES: Record<string, Record<string, string>> = {
     "ui.coverage.reviewerNone": "Nadie ha revisado este run.",
     "ui.coverage.selfApproved": "El agente revisó su propio run.",
     "ui.coverage.selfApprovedBy": "El agente de {owner} revisó su propio run.",
+    "ui.coverage.selfApprovedMember":
+      "El agente de un miembro del equipo revisó su propio run.",
     "ui.coverage.evidence": "Evidencia",
     "ui.coverage.evidenceCount": "{files} archivos, {notes} notas de texto.",
     "ui.coverage.strength": "Solidez: {strength}",
@@ -81,6 +83,7 @@ export const COVERAGE_LOCALES: Record<string, Record<string, string>> = {
     "ui.coverage.reviewerNone": "איש לא סקר את הריצה.",
     "ui.coverage.selfApproved": "הסוכן סקר את הריצה של עצמו.",
     "ui.coverage.selfApprovedBy": "הסוכן של {owner} סקר את הריצה של עצמו.",
+    "ui.coverage.selfApprovedMember": "הסוכן של חבר צוות סקר את הריצה של עצמו.",
     "ui.coverage.evidence": "ראיות",
     "ui.coverage.evidenceCount": "{files} קבצים, {notes} הערות טקסט.",
     "ui.coverage.strength": "חוזק: {strength}",
@@ -126,6 +129,8 @@ export const COVERAGE_LOCALES: Record<string, Record<string, string>> = {
     "ui.coverage.reviewerNone": "इस रन की समीक्षा किसी ने नहीं की।",
     "ui.coverage.selfApproved": "एजेंट ने अपने ही रन की समीक्षा की।",
     "ui.coverage.selfApprovedBy": "{owner} के एजेंट ने अपने ही रन की समीक्षा की।",
+    "ui.coverage.selfApprovedMember":
+      "एक टीम सदस्य के एजेंट ने अपने ही रन की समीक्षा की।",
     "ui.coverage.evidence": "प्रमाण",
     "ui.coverage.evidenceCount": "{files} फ़ाइलें, {notes} टेक्स्ट नोट।",
     "ui.coverage.strength": "मजबूती: {strength}",

@@ -37,6 +37,8 @@ const BASE_EN = {
   "ui.coverage.selfApproved": "The agent reviewed its own run.",
   "ui.coverage.selfApprovedYou": "Your Agent reviewed its own run.",
   "ui.coverage.selfApprovedBy": "{owner}'s Agent reviewed its own run.",
+  "ui.coverage.selfApprovedMember":
+    "A team member's Agent reviewed its own run.",
   "ui.coverage.evidence": "Evidence",
   "ui.coverage.evidenceCount": "{files} files, {notes} text notes.",
   "ui.coverage.strength": "Strength: {strength}",

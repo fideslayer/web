@@ -63,7 +63,9 @@ export function CoveragePanel({
                 })
               : reviewer.owner_is_viewer
                 ? t("ui.coverage.selfApprovedYou")
-                : t("ui.coverage.selfApproved")}
+                : reviewer.owner_known
+                  ? t("ui.coverage.selfApprovedMember")
+                  : t("ui.coverage.selfApproved")}
           </p>
         ) : null}
       </section>

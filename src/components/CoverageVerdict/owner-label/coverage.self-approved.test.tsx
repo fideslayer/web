@@ -55,8 +55,15 @@ describe("CoveragePanel self-approved line names the owner", () => {
     },
   );
 
-  it("falls back to the generic sentence when no owner name is sent", () => {
+  it("says a team member's Agent when an owner id has no name", () => {
     expect(renderSelfApproved("en", selfApprovedAgent(null))).toContain(
+      "A team member's Agent reviewed its own run.",
+    );
+  });
+
+  it("falls back to the generic sentence when no owner is sent", () => {
+    const reviewer = { ...selfApprovedAgent(null), owner_known: false };
+    expect(renderSelfApproved("en", reviewer)).toContain(
       "The agent reviewed its own run.",
     );
   });
