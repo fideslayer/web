@@ -10,6 +10,7 @@ import {
   type CoverageOperation,
 } from "./coverage-error-cause";
 import { useCoverageText } from "../../../../../../../../components/CoverageVerdict/coverage.translation";
+import { APP_PATHS } from "../../../../../../../paths";
 
 /**
  * Says the verdict or the run details could not be read. It names the cause and shows the trace
@@ -57,17 +58,23 @@ export function CoverageErrorState({
       )}
       {causeLine ? <p className="vcov-reason">{t(causeLine)}</p> : null}
       <p className="vcov-reason">{t(keys.body, keys.params)}</p>
-      <p className="vcov-reason">{t("ui.coverage.errorCheer")}</p>
+      <p className="vcov-reason">{t(keys.cheer ?? "ui.coverage.errorCheer")}</p>
       <p className="vcov-kicker">
         {t("ui.coverage.traceCode", { code: traceCode })}
       </p>
-      <button
-        className="vcov-button"
-        onClick={unknownStatus ? () => window.location.reload() : onRetry}
-        type="button"
-      >
-        {t(unknownStatus ? "ui.coverage.reload" : "ui.coverage.retry")}
-      </button>
+      {keys.homeLink ? (
+        <a className="vcov-button" href={APP_PATHS.home}>
+          {t("ui.coverage.gateForbiddenAction")}
+        </a>
+      ) : (
+        <button
+          className="vcov-button"
+          onClick={unknownStatus ? () => window.location.reload() : onRetry}
+          type="button"
+        >
+          {t(unknownStatus ? "ui.coverage.reload" : "ui.coverage.retry")}
+        </button>
+      )}
     </div>
   );
   if (inline) {

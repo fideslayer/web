@@ -1,6 +1,7 @@
 import { trace } from "@opentelemetry/api";
 import { ApiError } from "../../../../../../../../api-client/apiClient";
 import type { CoverageTextKey } from "../../../../../../../../components/CoverageVerdict/coverage.translation";
+import { GateForbidden } from "../coverage-queries";
 
 const codes = new WeakMap<object, string>();
 const logged = new WeakSet<object>();
@@ -28,6 +29,24 @@ export function isNotFound(error: unknown): boolean {
   return error instanceof ApiError && error.status === 404;
 }
 
+/** The fields logged when a verdict read fails. It never logs the response body. */
+export function verdictErrorLogFields(
+  operation: string,
+  error: unknown,
+  localCode: string,
+  span: { traceId: string; spanId: string } | undefined,
+) {
+  const registryTrace =
+    error instanceof ApiError ? registryTraceId(error.body) : null;
+  return {
+    traceCode: registryTrace ?? localCode,
+    trace_id: registryTrace ?? span?.traceId ?? null,
+    span_id: span?.spanId ?? null,
+    operation,
+    status: error instanceof ApiError ? error.status : null,
+  };
+}
+
 /** The title and text that name the cause of a failed read. */
 export function causeKeys(
   error: unknown,
@@ -36,6 +55,8 @@ export function causeKeys(
   title: CoverageTextKey;
   body: CoverageTextKey;
   params?: { status: number };
+  cheer?: CoverageTextKey;
+  homeLink?: boolean;
 } {
   if (unknownStatus) {
     return {
@@ -47,6 +68,15 @@ export function causeKeys(
     return {
       title: "ui.coverage.errorNotFoundTitle",
       body: "ui.coverage.errorNotFoundBody",
+    };
+  }
+  // The only rule for a refused gate read: no retry can help, so the page links home.
+  if (error instanceof GateForbidden) {
+    return {
+      title: "ui.coverage.gateForbiddenTitle",
+      body: "ui.coverage.gateForbiddenBody",
+      cheer: "ui.coverage.gateForbiddenCheer",
+      homeLink: true,
     };
   }
   if (error instanceof ApiError) {
@@ -198,15 +228,13 @@ export function logFailure(
 ): void {
   const key = identityOf(error);
   if (key !== null && logged.has(key)) return;
-  const registry =
-    error instanceof ApiError ? registryTraceId(error.body) : null;
-  const span = trace.getActiveSpan()?.spanContext();
   console.error(operationLogText(operation), {
-    traceCode: traceCodeOf(error) ?? fallbackCode,
-    trace_id: registry ?? span?.traceId ?? null,
-    span_id: span?.spanId ?? null,
-    operation,
-    status: error instanceof ApiError ? error.status : null,
+    ...verdictErrorLogFields(
+      operation,
+      error,
+      traceCodeOf(error) ?? fallbackCode,
+      trace.getActiveSpan()?.spanContext(),
+    ),
     cause: error instanceof Error ? error.name : null,
   });
   if (key !== null) logged.add(key);

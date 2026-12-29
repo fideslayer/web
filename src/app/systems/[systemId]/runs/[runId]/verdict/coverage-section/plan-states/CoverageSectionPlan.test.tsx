@@ -7,6 +7,8 @@ import { RegistrySignedOutError } from "../../../../../../../../registry/registr
 import { AUTH_SERVICE_263 } from "../../../../../../../../stories/coverageData";
 import { PLAN_263 } from "../../../../../../../../stories/coverage-fixtures/planData";
 import { CoverageSection } from "../CoverageSection";
+import { GateForbidden } from "../coverage-queries";
+import { CoverageErrorState } from "../error-state/CoverageStates";
 import {
   causeKeys,
   causeLineKey,
@@ -365,6 +367,14 @@ it.each([
     "ui.coverage.errorForbiddenBody",
   ],
   [
+    "GateForbidden",
+    new GateForbidden("no", 403, "{}"),
+    false,
+    "ui.coverage.accessRefused",
+    null,
+    "ui.coverage.gateForbiddenBody",
+  ],
+  [
     "ApiError 404",
     new ApiError("no", 404, "{}"),
     false,
@@ -459,6 +469,23 @@ it.each([
       }
     }
     expect(causeKeys(error, unknownStatus).body).toBe(body);
+  },
+);
+
+it.each(["run evidence read", "run details read"] as const)(
+  "repeats no sentence for a 403 on the %s",
+  (operation) => {
+    const html = renderToStaticMarkup(
+      <CoverageErrorState
+        operation={operation}
+        error={new ApiError("no", 403, "{}")}
+      />,
+    );
+    const lines = [...html.matchAll(/<(h1|p)[^>]*>([^<]*)<\/\1>/g)].map(
+      (match) => match[2],
+    );
+    expect(lines.length).toBeGreaterThan(3);
+    expect(new Set(lines).size).toBe(lines.length);
   },
 );
 
