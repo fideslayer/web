@@ -46,17 +46,23 @@ export function CoverageErrorState({
         <h1 className="vcov-word vcov-word-error">{t(keys.title)}</h1>
       )}
       <p className="vcov-reason">{t(keys.body, keys.params)}</p>
-      <p className="vcov-reason">{t("ui.coverage.errorCheer")}</p>
+      <p className="vcov-reason">{t(keys.cheer ?? "ui.coverage.errorCheer")}</p>
       <p className="vcov-kicker">
         {t("ui.coverage.traceCode", { code: traceCode })}
       </p>
-      <button
-        className="vcov-button"
-        onClick={unknownStatus ? () => window.location.reload() : onRetry}
-        type="button"
-      >
-        {t(unknownStatus ? "ui.coverage.reload" : "ui.coverage.retry")}
-      </button>
+      {keys.homeLink ? (
+        <a className="vcov-button" href={APP_PATHS.home}>
+          {t("ui.coverage.gateForbiddenAction")}
+        </a>
+      ) : (
+        <button
+          className="vcov-button"
+          onClick={unknownStatus ? () => window.location.reload() : onRetry}
+          type="button"
+        >
+          {t(unknownStatus ? "ui.coverage.reload" : "ui.coverage.retry")}
+        </button>
+      )}
     </div>
   );
   if (inline) {
@@ -71,31 +77,6 @@ export function CoverageErrorState({
       <AppHeader />
       <section className="vcov-verdict" role="alert">
         {body}
-      </section>
-    </>
-  );
-}
-
-/** The registry refused the read: no retry can help, so the page links home instead. */
-export function CoverageGateForbiddenState({ error }: { error: unknown }) {
-  const t = useCoverageText();
-  const traceCode = useVerdictErrorLog("gate read", error);
-  const keys = causeKeys(error, false);
-  return (
-    <>
-      <AppHeader />
-      <section className="vcov-verdict" role="alert">
-        <div className="vcov-main">
-          <h1 className="vcov-word vcov-word-error">{t(keys.title)}</h1>
-          <p className="vcov-reason">{t(keys.body)}</p>
-          <p className="vcov-reason">{t("ui.coverage.gateForbiddenCheer")}</p>
-          <p className="vcov-kicker">
-            {t("ui.coverage.traceCode", { code: traceCode })}
-          </p>
-          <a className="vcov-button" href={APP_PATHS.home}>
-            {t("ui.coverage.gateForbiddenAction")}
-          </a>
-        </div>
       </section>
     </>
   );

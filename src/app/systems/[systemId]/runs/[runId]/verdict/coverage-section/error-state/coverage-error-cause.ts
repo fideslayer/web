@@ -54,6 +54,8 @@ export function causeKeys(
   title: CoverageTextKey;
   body: CoverageTextKey;
   params?: { status: number };
+  cheer?: CoverageTextKey;
+  homeLink?: boolean;
 } {
   if (unknownStatus) {
     return {
@@ -61,10 +63,13 @@ export function causeKeys(
       body: "ui.coverage.unknownBody",
     };
   }
+  // The only rule for a refused gate read: no retry can help, so the page links home.
   if (error instanceof GateForbidden) {
     return {
       title: "ui.coverage.gateForbiddenTitle",
       body: "ui.coverage.gateForbiddenBody",
+      cheer: "ui.coverage.gateForbiddenCheer",
+      homeLink: true,
     };
   }
   if (error instanceof ApiError) {
