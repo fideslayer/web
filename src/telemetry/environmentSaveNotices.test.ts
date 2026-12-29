@@ -5,7 +5,7 @@ import {
   SimpleSpanProcessor,
   WebTracerProvider,
 } from "@opentelemetry/sdk-trace-web";
-import { reportEnvironmentSaveNotices } from "./environmentNoticeTelemetry";
+import { reportEnvironmentSaveNotices } from "./environmentSaveNotices";
 
 afterEach(() => {
   trace.disable();
@@ -28,17 +28,6 @@ describe("reportEnvironmentSaveNotices", () => {
       "settings.environment_prompts.save_notice",
     ]);
     expect(spans[0].attributes).toEqual({ notice_count: 2 });
-  });
-
-  it("logs one fixed line with the count beside the span", () => {
-    trace.setGlobalTracerProvider(new WebTracerProvider());
-    const info = vi.spyOn(console, "info").mockImplementation(() => {});
-
-    reportEnvironmentSaveNotices(3);
-
-    expect(info.mock.calls).toEqual([
-      ["Save notice span recorded", { notice_count: 3 }],
-    ]);
   });
 
   it("records nothing when a save returns no notices", () => {

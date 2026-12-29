@@ -3,7 +3,7 @@ import type { EnvironmentPromptDraft } from "../../RunSetupPage/runEnvironment";
 import { defaultEnvironmentPrompts } from "../../RunSetupPage/environment-preferences/environmentPreferences";
 import { useWriteEnvironmentPromptsMutation } from "../../../app/queries/systems";
 import { validateEnvironmentPromptDrafts } from "./environmentSettingsHelpers";
-import { reportEnvironmentSaveNotices } from "../environment-notice/environmentNoticeTelemetry";
+import { reportEnvironmentSaveNotices } from "../../../telemetry/environmentSaveNotices";
 import type { EnvironmentSettingsState } from "./environmentSettingsDraftActions";
 
 export function useEnvironmentSettingsPersistence(

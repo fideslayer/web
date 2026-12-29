@@ -18,8 +18,6 @@ export function reportEnvironmentSaveNotices(noticeCount: number): void {
         attributes: { notice_count: count },
       })
       .end();
-    // One fixed line beside the span: a log signal with the count, never the notice text.
-    console.info("Save notice span recorded", { notice_count: count });
   } catch (error) {
     // A save never fails on telemetry; the failure is logged with its type only.
     console.warn(
