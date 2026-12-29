@@ -16,8 +16,9 @@ and `threadId` and `previousThreadId`, finite nonnegative `duration_ms`, `conten
 `expected_count`, and `previous_count` are attributes. Identifiers are trace attributes, not metric
 labels. No message content, prompt, response, error message, tool name/arguments,
 token, account identifier, email, or URL is exported. The export boundary also
-removes automatic HTTP/document span URLs, arbitrary attributes, events, links,
-and status messages; those spans retain only a finite HTTP status and generic name.
+removes automatic HTTP/document span URLs, arbitrary attributes, links, and
+status messages. The kept span fields and events are listed in the comment above
+`keptEvents` in `src/telemetry/browser-trace-sanitize.ts`.
 
 `initialized` is the SDK's `onRunInitialized` callback, which also fires for
 connect/history requests. `submitted` additionally requires a preceding local

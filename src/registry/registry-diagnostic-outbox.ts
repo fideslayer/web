@@ -5,9 +5,9 @@ import {
   currentRegistryAccess,
   getRegistryAccess,
   onRegistryAccessMinted,
-  RegistrySignedOutError,
   type RegistryAccess,
 } from "./registry-access";
+import { isSignedOut } from "./access-internals/registry-access-error";
 
 // Diagnostics that fire before any registry token exists wait here. The next token mint sends them.
 // Bounded, in memory only, and never holds a token: each entry is the sanitized event body.
@@ -113,7 +113,7 @@ export async function remintRegistryAccess(
     const access = await getRegistryAccess();
     return access.token === null ? null : access;
   } catch (error) {
-    if (error instanceof RegistrySignedOutError) return null;
+    if (isSignedOut(error)) return null;
     span.setStatus({
       code: SpanStatusCode.ERROR,
       message: "registry token mint failed",

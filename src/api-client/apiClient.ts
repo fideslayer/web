@@ -36,7 +36,10 @@ async function requestWithRetry<T>(
   init: RequestInit | undefined,
   canRetry: boolean,
 ): Promise<T> {
-  const { baseUrl, token, workspaceId } = await getRegistryAccess();
+  // A cancelled query stops waiting for a workspace, so it does not hold the call for the full wait limit.
+  const { baseUrl, token, workspaceId } = await getRegistryAccess({
+    signal: init?.signal ?? undefined,
+  });
   const response = await fetch(`${baseUrl}${apiPathPrefix}${path}`, {
     ...init,
     headers: {

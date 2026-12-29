@@ -36,7 +36,11 @@ test("automatic HTTP/DOM spans export no URL query, path names, exceptions, or p
     "exception.message": secret,
   });
   expect(result[0].name).toBe("browser.request");
-  expect(result[0].attributes).toEqual({ "http.response.status_code": 503 });
+  // The route template keeps no query, origin, or identifier from the URL.
+  expect(result[0].attributes).toEqual({
+    "http.response.status_code": 503,
+    "url.template": "/:id",
+  });
   expect(result[0].spanContext().traceId).toMatch(/^[0-9a-f]{32}$/);
   expect(JSON.stringify(result)).not.toContain(secret);
 });
@@ -76,6 +80,35 @@ test("replacement receipts export only validated prior UUID and count metadata",
       previous_count: -1,
     })[0].attributes,
   ).toEqual({});
+});
+
+test("automatic spans keep the method, route template, and registry host", () => {
+  const result = spans("HTTP POST", {
+    "http.request.method": "post",
+    "url.full":
+      "https://registry.example/api/v1/systems/10000000-0000-4000-8000-000000000001/reports?token=abc",
+    "server.address": "registry.example",
+  });
+  expect(result[0].name).toBe("HTTP POST");
+  expect(result[0].attributes).toEqual({
+    "http.request.method": "POST",
+    "url.template": "/api/v1/systems/:id/reports",
+    "server.address": "registry.example",
+  });
+});
+
+test("registry access codes survive, and unknown span names are replaced", () => {
+  const result = spans("getRegistryAccess", {
+    "registry.error_code": "no-workspace",
+    "registry.token_cache": "miss",
+    "registry.workspace_id": secret,
+  });
+  expect(result[0].name).toBe("getRegistryAccess");
+  expect(result[0].attributes).toEqual({
+    "registry.error_code": "no-workspace",
+    "registry.token_cache": "miss",
+  });
+  expect(spans(`HTTP GET ${secret}`, {})[0].name).toBe("browser.request");
 });
 
 test("a sign-in failure span keeps only fixed and bounded values", () => {
