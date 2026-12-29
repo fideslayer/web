@@ -112,8 +112,10 @@ export function operationTitleKey(
 /**
  * The cause line under an operation title, or null when there is no line: the operation has no
  * own title, or the error is an ApiError with no specific cause (for example a 429). A 401 or 403
- * gets the access line; an unknown status gets its title; an error that is neither an ApiError
- * nor a TypeError gets the unreadable-answer line.
+ * gets the access line; an unknown status gets its title; a SyntaxError or DOMException gets the
+ * unreadable-answer line; any other error that is not a TypeError gets the access line. The first
+ * text names no service, because the unreadable answer can come from the registry or from the
+ * sign-in service, or the request can be interrupted.
  */
 export function causeLineKey(
   operation: CoverageOperation,
@@ -132,7 +134,9 @@ export function causeLineKey(
     !(error instanceof ApiError) &&
     !(error instanceof TypeError)
   ) {
-    return "ui.coverage.answerUnreadable";
+    return error instanceof SyntaxError || error instanceof DOMException
+      ? "ui.coverage.answerUnreadable"
+      : "ui.coverage.accessMissing";
   }
   const cause = causeKeys(error, unknownStatus).title;
   return cause === "ui.coverage.errorTitle" ? null : cause;

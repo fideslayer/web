@@ -25,8 +25,8 @@ export const COVERAGE_STATE_EN = {
   "ui.coverage.errorNotFoundBody": "Check the link, then try again.",
   "ui.coverage.errorStatusBody":
     "The registry answered with status {status}. Try again in a moment.",
-  "ui.coverage.answerUnreadable":
-    "The answer of the registry could not be read.",
+  "ui.coverage.answerUnreadable": "The answer could not be read.",
+  "ui.coverage.accessMissing": "The page did not get access to the registry.",
   "ui.coverage.errorCheer": "Nothing is lost. We only need a second try.",
 };
 
@@ -59,8 +59,8 @@ export const COVERAGE_STATE_LOCALES: Record<string, Record<string, string>> = {
     "ui.coverage.errorNotFoundBody": "Revisa el enlace y vuelve a intentarlo.",
     "ui.coverage.errorStatusBody":
       "El registro respondió con el estado {status}. Inténtalo de nuevo en un momento.",
-    "ui.coverage.answerUnreadable":
-      "No se pudo leer la respuesta del registro.",
+    "ui.coverage.answerUnreadable": "No se pudo leer la respuesta.",
+    "ui.coverage.accessMissing": "La página no obtuvo acceso al registro.",
     "ui.coverage.errorCheer":
       "No se perdió nada. Solo necesitamos un segundo intento.",
   },
@@ -87,8 +87,8 @@ export const COVERAGE_STATE_LOCALES: Record<string, Record<string, string>> = {
     "ui.coverage.errorNotFoundBody": "בדוק את הקישור, ואז נסה שוב.",
     "ui.coverage.errorStatusBody":
       "ה-registry ענה עם סטטוס {status}. אפשר לנסות שוב בעוד רגע.",
-    "ui.coverage.answerUnreadable":
-      "לא ניתן היה לקרוא את התשובה של ה-registry.",
+    "ui.coverage.answerUnreadable": "לא ניתן היה לקרוא את התשובה.",
+    "ui.coverage.accessMissing": "הדף לא קיבל גישה ל-registry.",
     "ui.coverage.errorCheer": "שום דבר לא אבד. אנחנו רק צריכים ניסיון שני.",
   },
   hi: {
@@ -115,7 +115,8 @@ export const COVERAGE_STATE_LOCALES: Record<string, Record<string, string>> = {
     "ui.coverage.errorNotFoundBody": "लिंक जाँचें, फिर फिर से कोशिश करें।",
     "ui.coverage.errorStatusBody":
       "registry ने स्थिति {status} के साथ जवाब दिया। थोड़ी देर में फिर कोशिश करें।",
-    "ui.coverage.answerUnreadable": "registry का जवाब पढ़ा नहीं जा सका।",
+    "ui.coverage.answerUnreadable": "जवाब पढ़ा नहीं जा सका।",
+    "ui.coverage.accessMissing": "यह पेज registry तक पहुँच नहीं पा सका।",
     "ui.coverage.errorCheer": "कुछ भी खोया नहीं है। हमें बस एक और कोशिश चाहिए।",
   },
 };

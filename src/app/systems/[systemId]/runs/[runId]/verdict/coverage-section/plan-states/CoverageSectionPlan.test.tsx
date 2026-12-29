@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, expect, it, vi } from "vitest";
 import { ApiError } from "../../../../../../../../api-client/apiClient";
+import { AuthServiceNotConfiguredError } from "../../../../../../../../generated/auth-service-client";
+import { RegistrySignedOutError } from "../../../../../../../../registry/registry-access";
 import { AUTH_SERVICE_263 } from "../../../../../../../../stories/coverageData";
 import { PLAN_263 } from "../../../../../../../../stories/coverage-fixtures/planData";
 import { CoverageSection } from "../CoverageSection";
@@ -131,7 +133,7 @@ it.each([new ApiError("no", 401, "{}"), new ApiError("no", 403, "{}")])(
   },
 );
 
-it("shows no cause line for a general run details failure", () => {
+it("shows the access line for a general run details failure", () => {
   read = {
     data: undefined,
     isError: true,
@@ -140,6 +142,7 @@ it("shows no cause line for a general run details failure", () => {
   };
   const html = renderToStaticMarkup(<CoverageSection />);
   expect(html).toContain("The run details could not be loaded");
+  expect(html).toContain("The page did not get access to the registry.");
   expect(html).not.toContain("The verdict could not be loaded");
 });
 
@@ -369,6 +372,34 @@ it.each([
     "ui.coverage.errorBody",
   ],
   [
+    "DOMException",
+    new DOMException("aborted", "AbortError"),
+    false,
+    "ui.coverage.answerUnreadable",
+    "ui.coverage.errorBody",
+  ],
+  [
+    "RegistrySignedOutError",
+    new RegistrySignedOutError("Sign in"),
+    false,
+    "ui.coverage.accessMissing",
+    "ui.coverage.errorBody",
+  ],
+  [
+    "workspace not selected",
+    new Error("Select a workspace before using its registry."),
+    false,
+    "ui.coverage.accessMissing",
+    "ui.coverage.errorBody",
+  ],
+  [
+    "AuthServiceNotConfiguredError",
+    new AuthServiceNotConfiguredError(),
+    false,
+    "ui.coverage.accessMissing",
+    "ui.coverage.errorBody",
+  ],
+  [
     "unknown status, no error",
     undefined,
     true,
@@ -384,3 +415,60 @@ it.each([
     expect(causeKeys(error, unknownStatus).body).toBe(body);
   },
 );
+
+const coverageLogs = (spy: { mock: { calls: unknown[][] } }) =>
+  spy.mock.calls.filter(([text]) => String(text).startsWith("[coverage]"));
+
+it("logs a hidden failed read of the other run once", () => {
+  const spy = vi.spyOn(console, "error").mockImplementation(() => undefined);
+  gate = pendingGate;
+  read = { data: evidence(PLAN_263, "running"), isError: false, refetch };
+  otherRead = {
+    isError: true,
+    error: new ApiError("boom", 500, ""),
+    errorUpdatedAt: 1,
+    refetch,
+  };
+  renderToStaticMarkup(<CoverageSection />);
+  const logs = coverageLogs(spy);
+  expect(logs).toHaveLength(1);
+  expect(logs[0][1]).toEqual(
+    expect.objectContaining({ operation: "run details read", status: 500 }),
+  );
+  spy.mockRestore();
+});
+
+it("logs a second hidden failure when the other run fails again", () => {
+  const spy = vi.spyOn(console, "error").mockImplementation(() => undefined);
+  gate = pendingGate;
+  read = { data: evidence(PLAN_263, "running"), isError: false, refetch };
+  otherRead = {
+    isError: true,
+    error: new ApiError("boom", 500, ""),
+    errorUpdatedAt: 1,
+    refetch,
+  };
+  renderToStaticMarkup(<CoverageSection />);
+  otherRead = { ...otherRead, errorUpdatedAt: 2 };
+  renderToStaticMarkup(<CoverageSection />);
+  expect(coverageLogs(spy)).toHaveLength(2);
+  spy.mockRestore();
+});
+
+it("logs a shown failure once, from the error view only", () => {
+  const spy = vi.spyOn(console, "error").mockImplementation(() => undefined);
+  read = {
+    data: undefined,
+    isError: true,
+    error: new ApiError("boom", 500, ""),
+    errorUpdatedAt: 1,
+    refetch,
+  };
+  renderToStaticMarkup(<CoverageSection />);
+  const logs = coverageLogs(spy);
+  expect(logs).toHaveLength(1);
+  expect(logs[0][1]).toEqual(
+    expect.objectContaining({ operation: "run details read" }),
+  );
+  spy.mockRestore();
+});
