@@ -337,13 +337,23 @@ const OWN_TITLE_OPERATIONS: CoverageOperation[] = [
   "run details refresh",
   "start missing runs",
 ];
+const WITHOUT_OWN_TITLE_OPERATIONS: CoverageOperation[] = [
+  "gate read",
+  "run evidence read",
+];
+const UNKNOWN_STATUS_OPERATIONS: CoverageOperation[] = [
+  "unknown gate status",
+  "unknown run status",
+];
 
+// Each row gives the cause line for the operations with own title, then for the others.
 it.each([
   [
     "ApiError 401",
     new ApiError("no", 401, "{}"),
     false,
     "ui.coverage.accessRefused",
+    null,
     "ui.coverage.errorForbiddenBody",
   ],
   [
@@ -351,6 +361,7 @@ it.each([
     new ApiError("no", 403, "{}"),
     false,
     "ui.coverage.accessRefused",
+    null,
     "ui.coverage.errorForbiddenBody",
   ],
   [
@@ -358,6 +369,7 @@ it.each([
     new ApiError("no", 404, "{}"),
     false,
     "ui.coverage.errorNotFoundTitle",
+    null,
     "ui.coverage.errorNotFoundBody",
   ],
   [
@@ -365,12 +377,14 @@ it.each([
     new ApiError("no", 500, "{}"),
     false,
     "ui.coverage.errorServerTitle",
+    null,
     "ui.coverage.errorStatusBody",
   ],
   [
     "ApiError 429",
     new ApiError("no", 429, "{}"),
     false,
+    null,
     null,
     "ui.coverage.errorStatusBody",
   ],
@@ -379,12 +393,14 @@ it.each([
     new TypeError("Failed to fetch"),
     false,
     "ui.coverage.errorNetworkTitle",
+    null,
     "ui.coverage.errorNetworkBody",
   ],
   [
     "SyntaxError",
     new SyntaxError("Unexpected token"),
     false,
+    "ui.coverage.answerUnreadable",
     "ui.coverage.answerUnreadable",
     "ui.coverage.errorBody",
   ],
@@ -393,12 +409,14 @@ it.each([
     new DOMException("aborted", "AbortError"),
     false,
     "ui.coverage.answerUnreadable",
+    "ui.coverage.answerUnreadable",
     "ui.coverage.errorBody",
   ],
   [
     "RegistrySignedOutError",
     new RegistrySignedOutError("Sign in"),
     false,
+    "ui.coverage.accessMissing",
     "ui.coverage.accessMissing",
     "ui.coverage.errorBody",
   ],
@@ -407,12 +425,14 @@ it.each([
     new Error("Select a workspace before using its registry."),
     false,
     "ui.coverage.accessMissing",
+    "ui.coverage.accessMissing",
     "ui.coverage.errorBody",
   ],
   [
     "AuthServiceNotConfiguredError",
     new AuthServiceNotConfiguredError(),
     false,
+    "ui.coverage.accessMissing",
     "ui.coverage.accessMissing",
     "ui.coverage.errorBody",
   ],
@@ -421,13 +441,22 @@ it.each([
     undefined,
     true,
     "ui.coverage.unknownTitle",
+    null,
     "ui.coverage.unknownBody",
   ],
 ])(
-  "names the cause for %s under an operation title",
-  (_name, error, unknownStatus, line, body) => {
+  "names the cause for %s under each operation",
+  (_name, error, unknownStatus, ownLine, otherLine, body) => {
     for (const operation of OWN_TITLE_OPERATIONS) {
-      expect(causeLineKey(operation, error, unknownStatus)).toBe(line);
+      expect(causeLineKey(operation, error, unknownStatus)).toBe(ownLine);
+    }
+    for (const operation of WITHOUT_OWN_TITLE_OPERATIONS) {
+      expect(causeLineKey(operation, error, unknownStatus)).toBe(otherLine);
+    }
+    if (unknownStatus) {
+      for (const operation of UNKNOWN_STATUS_OPERATIONS) {
+        expect(causeLineKey(operation, error, unknownStatus)).toBe(otherLine);
+      }
     }
     expect(causeKeys(error, unknownStatus).body).toBe(body);
   },
