@@ -55,6 +55,30 @@ test("agent spans retain only opaque UUIDs and finite nonnegative counts and dur
   expect(JSON.stringify(result)).not.toContain(secret);
 });
 
+test("save notice spans keep their name and only the notice count", () => {
+  const result = spans("settings.environment_prompts.save_notice", {
+    notice_count: 2,
+    expected_count: 3,
+    previous_count: 4,
+    content_count: 5,
+    message_count: 6,
+    duration_ms: 7,
+    runId: "10000000-0000-4000-8000-000000000001",
+    notice: secret,
+  });
+  expect(result[0].name).toBe("settings.environment_prompts.save_notice");
+  expect(result[0].attributes).toEqual({ notice_count: 2 });
+  expect(JSON.stringify(result)).not.toContain(secret);
+});
+
+test("agent spans never export notice_count", () => {
+  const result = spans("agent.browser.completed", {
+    message_count: 2,
+    notice_count: 9,
+  });
+  expect(result[0].attributes).toEqual({ message_count: 2 });
+});
+
 test("replacement receipts export only validated prior UUID and count metadata", () => {
   const previousThreadId = "10000000-0000-4000-8000-000000000001";
   const result = spans("agent.browser.history_replaced", {

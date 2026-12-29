@@ -1,5 +1,6 @@
 import { OTLPTraceExporter } from "@opentelemetry/exporter-trace-otlp-http";
 import { browserEvents, opaqueId } from "../agent/browser-telemetry";
+import { noticeSpanName } from "./environmentSaveNotices";
 
 type ExportSpans = Parameters<OTLPTraceExporter["export"]>[0];
 
@@ -14,6 +15,7 @@ export function redactBrowserSpans(spans: ExportSpans): ExportSpans {
     const agentEvent = browserEvents.some(
       (event) => span.name === `agent.browser.${event}`,
     );
+    const noticeSpan = span.name === noticeSpanName;
     const signInFailure = span.name === "sign_in_failed";
     const attributes: Record<string, string | number> = {};
     if (signInFailure) {
@@ -26,6 +28,11 @@ export function redactBrowserSpans(spans: ExportSpans): ExportSpans {
       // Exact values only: a URL or any other route never passes.
       for (const [key, value] of signInRequest)
         if (span.attributes[key] === value) attributes[key] = value;
+    } else if (noticeSpan) {
+      // Only the count leaves the browser: no ids and no other count keys.
+      const value = span.attributes["notice_count"];
+      if (typeof value === "number" && Number.isFinite(value) && value >= 0)
+        attributes["notice_count"] = Math.min(value, Number.MAX_SAFE_INTEGER);
     } else if (agentEvent) {
       for (const key of ["runId", "threadId", "previousThreadId"]) {
         const value = opaqueId(span.attributes[key]);
@@ -68,7 +75,10 @@ export function redactBrowserSpans(spans: ExportSpans): ExportSpans {
       droppedAttributesCount: span.droppedAttributesCount,
       droppedEventsCount: span.droppedEventsCount,
       droppedLinksCount: span.droppedLinksCount,
-      name: agentEvent || signInFailure ? span.name : "browser.request",
+      name:
+        agentEvent || noticeSpan || signInFailure
+          ? span.name
+          : "browser.request",
       attributes,
       events: [],
       links: [],
