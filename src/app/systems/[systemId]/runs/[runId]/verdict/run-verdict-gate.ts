@@ -24,8 +24,12 @@ export type GateState =
  * Reads the registry gate verdict for the commit named by ?sha=. Without a full SHA the
  * query stays off and the state is "idle".
  * @param systemId
+ * @param options.keepNoRun keep a cached no_run on mount instead of re-reading it
  */
-export function useGateVerdictState(systemId: string): GateState {
+export function useGateVerdictState(
+  systemId: string,
+  { keepNoRun = false }: { keepNoRun?: boolean } = {},
+): GateState {
   const commitSha = useSearchParams()?.get("sha") ?? "";
   const enabled = Boolean(systemId) && /^[0-9a-f]{40}$/.test(commitSha);
   const gateQuery = useQuery({
@@ -39,8 +43,9 @@ export function useGateVerdictState(systemId: string): GateState {
       ),
     enabled,
     retry: false,
-    // CoverageSection reads this key first. A no_run 404 must not re-read on mount: that unmounts the page and loops.
-    retryOnMount: (query) => !isNoRunError(query.state.error),
+    // CoverageSection reads this key first. With keepNoRun, a no_run 404 must not re-read on mount: that unmounts the page and loops.
+    // Only a page whose parent already read this key sets keepNoRun.
+    retryOnMount: (query) => !(keepNoRun && isNoRunError(query.state.error)),
     refetchInterval: (query) =>
       query.state.data?.status === "pending" ? 10000 : false,
   });

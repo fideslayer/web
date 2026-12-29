@@ -1,10 +1,12 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import type { ReactElement } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, expect, test, vi } from "vitest";
 import { page } from "vitest/browser";
 import { I18nProvider } from "../../../../../../../../i18n";
 import { evidence as sampleEvidence } from "../../../../../../../../stories/sampleEvidenceData";
+import { useGateVerdictState } from "../../run-verdict-gate";
 import { CoverageSection } from "../CoverageSection";
 
 // AppHeader reads app state, which this test does not mount. The header is not under test.
@@ -27,10 +29,7 @@ let root: Root | undefined;
 let gateReads = 0;
 
 afterEach(() => {
-  root?.unmount();
-  container?.remove();
-  root = undefined;
-  container = undefined;
+  unmount();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });
@@ -63,10 +62,37 @@ test("a commit with no run, run evidence readable: older page shows and the gate
   expect(gateReads).toBeLessThanOrEqual(2);
 });
 
-function mount() {
+test("without keepNoRun, a cached no_run is read again on a new mount", async () => {
+  stubFetch({ status: 200, body: sampleEvidence });
   const client = new QueryClient({
     defaultOptions: { queries: { retry: false } },
   });
+  mount(<Probe />, client);
+  await vi.waitFor(() => expect(gateReads).toBe(1));
+  unmount();
+  mount(<Probe />, client);
+  await vi.waitFor(() => expect(gateReads).toBe(2));
+});
+
+// Reads the gate for s1 and renders nothing, so only the hook's read is under test.
+function Probe() {
+  useGateVerdictState("s1");
+  return null;
+}
+
+function unmount() {
+  root?.unmount();
+  container?.remove();
+  root = undefined;
+  container = undefined;
+}
+
+function mount(
+  element: ReactElement = <CoverageSection />,
+  client = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  }),
+) {
   container = document.createElement("div");
   document.body.append(container);
   root = createRoot(container);
@@ -79,7 +105,7 @@ function mount() {
           <Routes>
             <Route
               path="/systems/:systemId/runs/:runId/verdict"
-              element={<CoverageSection />}
+              element={element}
             />
           </Routes>
         </MemoryRouter>
