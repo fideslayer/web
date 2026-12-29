@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, expect, it, vi } from "vitest";
 import { ApiError } from "../../../../../../../../api-client/apiClient";
 import { AuthServiceNotConfiguredError } from "../../../../../../../../generated/auth-service-client";
-import { RegistrySignedOutError } from "../../../../../../../../registry/registry-access";
+import { RegistrySignedOutError } from "../../../../../../../../registry/errors/registry-errors";
 import { AUTH_SERVICE_263 } from "../../../../../../../../stories/coverageData";
 import { PLAN_263 } from "../../../../../../../../stories/coverage-fixtures/planData";
 import { newTraceCode } from "../../../../../../../../observability/trace-code";
@@ -103,13 +103,16 @@ vi.mock("../error-state/CoverageStates", async (importActual) => {
     },
   };
 });
-vi.mock("../../../../../../../../observability/trace-code", async (importActual) => {
-  const actual =
-    await importActual<
-      typeof import("../../../../../../../../observability/trace-code")
-    >();
-  return { ...actual, newTraceCode: vi.fn(actual.newTraceCode) };
-});
+vi.mock(
+  "../../../../../../../../observability/trace-code",
+  async (importActual) => {
+    const actual =
+      await importActual<
+        typeof import("../../../../../../../../observability/trace-code")
+      >();
+    return { ...actual, newTraceCode: vi.fn(actual.newTraceCode) };
+  },
+);
 
 /** Renders, then runs the collected effects in reverse: React runs a child effect before its parent's. */
 function renderWithEffects(element: ReactElement): string {
@@ -699,8 +702,9 @@ it("makes one trace code for one failed read, shown and logged", () => {
   const html = renderWithEffects(element);
   renderWithEffects(element);
   expect(newTraceCode).toHaveBeenCalledTimes(1);
-  const code = (coverageLogs(spy)[0][1] as { traceCode: string }).traceCode;
-  expect(html).toContain(code);
+  const shown = /Trace code ([A-Z0-9]+)/.exec(html)?.[1];
+  expect(shown).toBeDefined();
+  expect(coverageLogs(spy)[0][1]).toMatchObject({ traceCode: shown });
   expect(coverageLogs(spy)).toHaveLength(1);
   spy.mockRestore();
 });
