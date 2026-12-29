@@ -33,6 +33,7 @@ const BASE_EN = {
   "ui.coverage.reviewerAgentOtherMember": "Another member's Agent",
   "ui.coverage.reviewerAgentYou": "Your Agent",
   "ui.coverage.reviewerHuman": "{name}",
+  "ui.coverage.reviewerTeamMember": "A team member",
   "ui.coverage.reviewerNone": "Nobody has reviewed this run.",
   "ui.coverage.selfApproved": "The agent reviewed its own run.",
   "ui.coverage.evidence": "Evidence",

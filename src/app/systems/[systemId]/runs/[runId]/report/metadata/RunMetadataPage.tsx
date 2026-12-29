@@ -4,6 +4,7 @@ import { useParams, useSearchParams } from "next/navigation";
 import { APP_PATHS } from "../../../../../../paths";
 import { useRunEvidenceQuery } from "../../../../../../queries/runDetails";
 import { useTranslation } from "../../../../../../../i18n";
+import { useApproverLine } from "../../../../../../../components/CoverageVerdict/use-approver-line";
 import { metadataColumns, type RunMetadataRow } from "./run-metadata-columns";
 import { safeDecode, withSearch } from "./metadata-links";
 import {
@@ -20,7 +21,8 @@ export function RunMetadataPage() {
   const systemId = safeDecode(parameters.systemId ?? "");
   const runId = safeDecode(parameters.runId ?? "");
   const evidenceQuery = useRunEvidenceQuery(runId);
-  const columns = metadataColumns(evidenceQuery.data, locale);
+  const approver = useApproverLine(evidenceQuery.data);
+  const columns = metadataColumns(evidenceQuery.data, locale, approver);
   // TODO(#953): after web#999 merges, use the shared helper in report/report-links.ts
   // The report reads its gate from ?sha=, so keep the query string.
   const hasRows = Object.values(columns).some((rows) => rows.length > 0);
