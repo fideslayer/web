@@ -19,13 +19,6 @@ export function isRegistryArtifact(url: string): boolean {
 const INLINE_TYPES =
   /^(image\/(png|jpeg|gif|webp)|video\/(mp4|webm)|text\/plain)$/;
 
-// A failed artifact load shows nothing in the UI, so the reason goes to the console. The message never holds the token.
-function logArtifactFailure(error: unknown): void {
-  console.error(
-    error instanceof Error ? error.message : "Artifact unavailable",
-  );
-}
-
 export async function fetchArtifactObjectUrl(url: string): Promise<string> {
   if (!isRegistryArtifact(url)) return url;
   const { baseUrl, token } = await getRegistryAccess();
@@ -38,7 +31,11 @@ export async function fetchArtifactObjectUrl(url: string): Promise<string> {
   }
   const contentType =
     (response.headers.get("Content-Type") ?? "").split(";")[0] ?? "";
-  const blob = await response.blob();
+  // The request log covers the request itself; only an unreadable body is logged here.
+  const blob = await response.blob().catch((error: unknown) => {
+    console.error("Artifact body unreadable");
+    throw error;
+  });
   const typed = INLINE_TYPES.test(contentType)
     ? blob
     : new Blob([blob], { type: "application/octet-stream" });
@@ -62,8 +59,7 @@ export function useArtifactSource(url: string | null): string | null {
         }
         setSource(resolved);
       })
-      .catch((error: unknown) => {
-        logArtifactFailure(error);
+      .catch(() => {
         if (!cancelled) setSource(null);
       });
     return () => {
@@ -87,8 +83,7 @@ export function openArtifact(url: string): void {
         setTimeout(() => URL.revokeObjectURL(resolved), 60_000);
       }
     })
-    .catch((error: unknown) => {
-      logArtifactFailure(error);
+    .catch(() => {
       tab?.close();
     });
 }

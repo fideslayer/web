@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useWorkspaceContext } from "../../auth/workspace-context";
 import { api } from "../../api";
+import { ApiError } from "../../api-client/apiClient";
 import { workspaceApi } from "../../api-modules/apiWorkspace";
 import { registryClient } from "../../generated/registry-client";
 import { isRecord } from "../../guards/type-guards";
@@ -63,13 +64,15 @@ export function useDeleteSystemMutation() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (systemId: string) => {
-      const { response } = await registryClient.DELETE(
+      const { error, response } = await registryClient.DELETE(
         "/api/v1/systems/{system_id}",
         { params: { path: { system_id: systemId } } },
       );
       if (!response.ok)
-        throw new Error(
+        throw new ApiError(
           `Registry returned HTTP ${String(response.status)} while deleting the System.`,
+          response.status,
+          JSON.stringify(error ?? null),
         );
     },
     onSuccess: (_, systemId) => {
@@ -100,12 +103,15 @@ export function useCreateSystemMutation() {
       if (existingSystem?.id) {
         return { alreadyExisted: true, systemId: existingSystem.id };
       }
-      const { data, response } = await registryClient.POST("/api/v1/systems", {
-        body: { name, workspace_id: workspaceId },
-      });
+      const { data, error, response } = await registryClient.POST(
+        "/api/v1/systems",
+        { body: { name, workspace_id: workspaceId } },
+      );
       if (!response.ok) {
-        throw new Error(
+        throw new ApiError(
           `Registry returned HTTP ${String(response.status)} while creating the System.`,
+          response.status,
+          JSON.stringify(error ?? null),
         );
       }
       const responseData: unknown = data;

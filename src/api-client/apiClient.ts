@@ -20,6 +20,10 @@ export class ApiError extends Error {
     this.status = status;
     this.body = body;
   }
+
+  get traceId() {
+    return parseApiError(this.body, this.status).traceId;
+  }
 }
 
 // The user's sign-in token. It only mints registry tokens; registry calls never send it.
@@ -70,7 +74,7 @@ async function requestWithRetry<T>(
   if (!response.ok) {
     const body = await response.text();
     throw new ApiError(
-      parseApiErrorMessage(body, response.status),
+      parseApiError(body, response.status).message,
       response.status,
       body,
     );
@@ -80,15 +84,29 @@ async function requestWithRetry<T>(
   return body;
 }
 
-function parseApiErrorMessage(body: string, status: number) {
-  if (!body) return `API request failed: HTTP ${status}`;
+// The one reader of an error body. trace_id is optional: older registries send none.
+export function parseApiError(
+  body: string,
+  status: number,
+): { message: string; traceId: string | undefined; reason: unknown } {
+  let message = body || `API request failed: HTTP ${status}`;
+  let traceId: string | undefined;
+  let reason: unknown;
   try {
-    const parsed: { error?: unknown } = JSON.parse(body);
-    if (typeof parsed.error === "string" && parsed.error.trim()) {
-      return parsed.error.replace(/^bad request: /, "");
+    const parsed: {
+      error?: unknown;
+      trace_id?: unknown;
+      reason?: unknown;
+    } | null = JSON.parse(body);
+    if (typeof parsed?.error === "string" && parsed.error.trim()) {
+      message = parsed.error.replace(/^bad request: /, "");
     }
+    if (typeof parsed?.trace_id === "string" && parsed.trace_id) {
+      traceId = parsed.trace_id;
+    }
+    reason = parsed?.reason;
   } catch {
-    return body;
+    // Not JSON: the body stays the message.
   }
-  return body;
+  return { message, traceId, reason };
 }
