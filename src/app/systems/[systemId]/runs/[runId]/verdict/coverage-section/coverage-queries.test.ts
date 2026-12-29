@@ -99,9 +99,9 @@ describe("coverageQueryOptions", () => {
     vi.mocked(requestApi).mockRejectedValueOnce(
       new ApiError("no access", 403, "{}"),
     );
-    const queryFn = coverageQueryOptions("s1", "a".repeat(40))
-      .queryFn as () => Promise<unknown>;
-    const error = await queryFn().catch((caught: unknown) => caught);
+    const error = await new QueryClient()
+      .fetchQuery(coverageQueryOptions("s1", "a".repeat(40)))
+      .catch((caught: unknown) => caught);
     expect(error).toBeInstanceOf(GateForbidden);
     expect(error).toMatchObject({ status: 403, body: "{}" });
   });
