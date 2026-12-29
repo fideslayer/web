@@ -1,24 +1,28 @@
 import { useEffect, useState } from "react";
-import { trace } from "@opentelemetry/api";
 import { AppHeader } from "../../../../../../../AppHeader/AppHeader";
 import {
   causeKeys,
-  verdictErrorLogFields,
-  verdictTraceCode,
+  causeLineKey,
+  logFailure,
+  operationTitleKey,
+  traceCodeOf,
+  type CoverageOperation,
 } from "./coverage-error-cause";
 import { newTraceCode } from "../../../../../../../../observability/trace-code";
 import { useCoverageText } from "../../../../../../../../components/CoverageVerdict/coverage.translation";
 import { APP_PATHS } from "../../../../../../../paths";
 
 /**
- * Says the verdict could not be read. It names the cause, shows the trace code of the
- * registry request (or a local code when the request never reached the registry), and logs
- * the operation, the status and the same ids. It never logs the response body.
+ * Says the verdict or the run details could not be read. It names the cause and shows the trace
+ * code of the error object: the registry trace id, or a local code when the request never reached
+ * the registry. The failure logs once per error object (see logFailure), with the same code.
+ * It never logs the response body.
  * @param operation which read failed
  * @param error the error of the read, when there is one
  * @param onRetry reads the verdict again
  * @param unknownStatus the read worked but the status is new to this page, so it asks for a reload
  * @param inline shows the error under the verdict instead of replacing the page
+ * @param flush no side padding, for a host that has its own (inline only)
  */
 export function CoverageErrorState({
   operation,
@@ -26,26 +30,33 @@ export function CoverageErrorState({
   onRetry,
   unknownStatus = false,
   inline = false,
+  flush = false,
 }: {
-  operation: string;
+  operation: CoverageOperation;
   error?: unknown;
   onRetry?: () => void;
   unknownStatus?: boolean;
   inline?: boolean;
+  flush?: boolean;
 }) {
   const t = useCoverageText();
-  const traceCode = useVerdictErrorLog(operation, error);
+  // Used only when the error is not an object: an object keeps the code it was given.
+  const [localCode] = useState(() => traceCodeOf(error) ?? newTraceCode());
+  const traceCode = traceCodeOf(error) ?? localCode;
   const keys = causeKeys(error, unknownStatus);
-  if (operation === "start missing runs") {
-    keys.title = "ui.coverage.startFailedTitle";
-  }
+  const title = operationTitleKey(operation, keys.title);
+  const causeLine = causeLineKey(operation, error, unknownStatus);
+  useEffect(() => {
+    logFailure(operation, error, localCode);
+  }, [operation, error, localCode]);
   const body = (
     <div className={inline ? "vcov-main vcov-inline-error" : "vcov-main"}>
       {inline ? (
-        <p className="vcov-word vcov-word-error">{t(keys.title)}</p>
+        <p className="vcov-word vcov-word-error">{t(title)}</p>
       ) : (
-        <h1 className="vcov-word vcov-word-error">{t(keys.title)}</h1>
+        <h1 className="vcov-word vcov-word-error">{t(title)}</h1>
       )}
+      {causeLine ? <p className="vcov-reason">{t(causeLine)}</p> : null}
       <p className="vcov-reason">{t(keys.body, keys.params)}</p>
       <p className="vcov-reason">{t(keys.cheer ?? "ui.coverage.errorCheer")}</p>
       <p className="vcov-kicker">
@@ -68,7 +79,11 @@ export function CoverageErrorState({
   );
   if (inline) {
     return (
-      <section className="vcov-verdict" role="alert">
+      <section
+        className="vcov-verdict"
+        role="alert"
+        style={flush ? { paddingInline: 0 } : undefined}
+      >
         {body}
       </section>
     );
@@ -81,24 +96,6 @@ export function CoverageErrorState({
       </section>
     </>
   );
-}
-
-/** Logs a failed read once per error and returns the trace code the page shows. */
-function useVerdictErrorLog(operation: string, error: unknown): string {
-  // One code per mounted error, so the message and the log line match.
-  const [localCode] = useState(newTraceCode);
-  useEffect(() => {
-    console.error(
-      "[coverage] verdict not shown",
-      verdictErrorLogFields(
-        operation,
-        error,
-        localCode,
-        trace.getActiveSpan()?.spanContext(),
-      ),
-    );
-  }, [operation, error, localCode]);
-  return verdictTraceCode(error, localCode);
 }
 
 export function CoverageLoadingState() {

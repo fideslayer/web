@@ -1,4 +1,9 @@
+import { useEffect } from "react";
 import { useRunEvidenceQuery } from "../../../../../../../queries/runDetails";
+import {
+  logFailure,
+  type CoverageOperation,
+} from "../error-state/coverage-error-cause";
 import { unfinishedWordOf, type UnfinishedWord } from "./coverage-gate-state";
 
 /** What a pending gate can show: a word, or why there is no word yet. */
@@ -23,14 +28,33 @@ export function usePendingGateWord(
   const otherId = pending && gateRunId !== runId ? (gateRunId ?? "") : "";
   const own = useRunEvidenceQuery(runId, { waiting: pending });
   const other = useRunEvidenceQuery(otherId, { waiting: pending });
+  useLogFailedRead(own);
+  useLogFailedRead(other);
+  const pendingWord = wordOf(own, otherId ? other : null);
   return {
     evidence: own.data,
     otherEvidence: other.data,
-    pendingWord: wordOf(own, otherId ? other : null),
+    ownRead: own,
+    otherRead: other,
+    pendingWord,
   };
 }
 
 type RunRead = ReturnType<typeof useRunEvidenceQuery>;
+
+/**
+ * Logs a failed read through the error object, so a failure logs once whether or not the page
+ * shows it. A new error object logs again.
+ */
+function useLogFailedRead(read: RunRead) {
+  useEffect(() => {
+    if (!read.isError) return;
+    const operation: CoverageOperation = read.data
+      ? "run details refresh"
+      : "run details read";
+    logFailure(operation, read.error);
+  }, [read.isError, read.error, read.data]);
+}
 
 function wordOf(own: RunRead, other: RunRead | null): PendingGateWord {
   const reads = other ? [own, other] : [own];

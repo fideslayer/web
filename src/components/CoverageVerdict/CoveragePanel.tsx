@@ -14,9 +14,14 @@ const STRENGTH_KEY: Record<EvidenceStrength, CoverageTextKey> = {
 
 export type CoveragePanelProps = {
   open: CoverageItem[];
-  /** Null when nobody reviewed the run. */
-  reviewer: Reviewer | null;
-  evidence: { files: number; notes: number; strength: EvidenceStrength | null };
+  /** Null when nobody reviewed the run. Absent while the run details are not read. */
+  reviewer?: Reviewer | null;
+  /** Absent while the run details are not read. */
+  evidence?: {
+    files: number;
+    notes: number;
+    strength: EvidenceStrength | null;
+  };
   /** Starts the runs that are missing; absent when the viewer cannot start runs. */
   onStartMissing?: () => void;
 };
@@ -50,32 +55,36 @@ export function CoveragePanel({
       className="vcov-panel"
       role="complementary"
     >
-      <section className="vcov-box">
-        <h2 className="vcov-kicker">{t("ui.coverage.whoSaidPass")}</h2>
-        <p>
-          <b>{reviewerLine}</b>
-        </p>
-        {reviewer?.self_approved ? (
-          <p>{t("ui.coverage.selfApproved")}</p>
-        ) : null}
-      </section>
-      <section className="vcov-box">
-        <h2 className="vcov-kicker">{t("ui.coverage.evidence")}</h2>
-        <p>
-          {t("ui.coverage.evidenceCount", {
-            files: evidence.files,
-            notes: evidence.notes,
-          })}
-          {evidence.strength ? (
-            <>
-              <br />
-              {t("ui.coverage.strength", {
-                strength: t(STRENGTH_KEY[evidence.strength]),
-              })}
-            </>
+      {reviewer !== undefined ? (
+        <section className="vcov-box">
+          <h2 className="vcov-kicker">{t("ui.coverage.whoSaidPass")}</h2>
+          <p>
+            <b>{reviewerLine}</b>
+          </p>
+          {reviewer?.self_approved ? (
+            <p>{t("ui.coverage.selfApproved")}</p>
           ) : null}
-        </p>
-      </section>
+        </section>
+      ) : null}
+      {evidence !== undefined ? (
+        <section className="vcov-box">
+          <h2 className="vcov-kicker">{t("ui.coverage.evidence")}</h2>
+          <p>
+            {t("ui.coverage.evidenceCount", {
+              files: evidence.files,
+              notes: evidence.notes,
+            })}
+            {evidence.strength ? (
+              <>
+                <br />
+                {t("ui.coverage.strength", {
+                  strength: t(STRENGTH_KEY[evidence.strength]),
+                })}
+              </>
+            ) : null}
+          </p>
+        </section>
+      ) : null}
       <section className="vcov-box">
         <h2 className="vcov-kicker">{t("ui.coverage.toReachGo")}</h2>
         {open.length === 0 ? (

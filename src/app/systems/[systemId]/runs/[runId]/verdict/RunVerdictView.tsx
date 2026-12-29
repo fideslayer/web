@@ -36,6 +36,8 @@ export type RunVerdictViewProps = {
   counts?: VerdictCounts | null;
   /** True while the NO-GO report loads, so the figures keep their height. */
   figuresPending?: boolean;
+  /** An error shown right under the verdict word. */
+  notice?: ReactNode;
 };
 
 // The verdict page body. It renders the state and counts it is given and reads no route or query.
@@ -49,6 +51,7 @@ export function RunVerdictView({
   header,
   counts = null,
   figuresPending = false,
+  notice = null,
 }: RunVerdictViewProps) {
   const t = useRunVerdictText();
   const { t: gateText } = useTranslation();
@@ -89,6 +92,7 @@ export function RunVerdictView({
       >
         {state ? RUN_VERDICT_WORD[state] : ""}
       </h1>
+      {notice}
       <p className="run-verdict-subtitle">{subtitle}</p>
       {counts || figuresPending ? <VerdictFigures counts={counts} /> : null}
       {state === "go" && evidence?.reviewed_display_name ? (
