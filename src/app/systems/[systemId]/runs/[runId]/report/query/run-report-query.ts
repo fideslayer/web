@@ -16,6 +16,8 @@ export type RunReport = {
   summarySpans?: AgentSummarySpan[];
   /** Log lines of the Run, for the phrase dialog. */
   logs?: string[];
+  /** Every Run of the suite that holds this Run. */
+  runIds?: string[];
 };
 
 /**
@@ -36,8 +38,10 @@ export function toRunReport(
   const summarySpans = evidence?.run.agent_summary_spans ?? [];
   const logs = evidence?.logs ?? [];
   // A suite without synthesis or flows has no report yet: fall through to the Run evidence.
+  const runIds = suite && { runIds: suite.run_ids };
   if (synthesis?.flows?.length) {
     return {
+      ...runIds,
       flows: synthesis.flows,
       failedFlowIds: synthesis.failed_flow_ids ?? [],
       summary: synthesis.summary,
@@ -60,6 +64,7 @@ export function toRunReport(
     steps,
   };
   return {
+    ...runIds,
     flows: [flow],
     failedFlowIds: failed ? [flow.flow_id] : [],
     summary: run.agent_summary ?? "",

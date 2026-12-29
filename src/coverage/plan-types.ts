@@ -1,3 +1,10 @@
+// A file the test must produce. Its title is the label of the uploaded artifact.
+export type PlannedArtifact = {
+  step_key: string;
+  kind: "screenshot" | "video" | "build_log" | "test_summary";
+  title: string;
+};
+
 // Registry contract: Run.plan. Null means the agent has not saved a plan yet (PLANNING).
 export type PlanArea = {
   id: string;
@@ -13,6 +20,8 @@ export type PlanArea = {
     name: string;
     state: "draft" | "accepted";
   } | null;
+  /** Absent on a registry without planned artifacts. */
+  artifacts?: PlannedArtifact[];
 };
 
 export type RunPlan = {

@@ -2,27 +2,13 @@ import { trace } from "@opentelemetry/api";
 import { ApiError } from "../../../../../../../../api-client/apiClient";
 import type { CoverageTextKey } from "../../../../../../../../components/CoverageVerdict/coverage.translation";
 import { GateForbidden } from "../coverage-queries";
+import {
+  newTraceCode,
+  registryTraceId,
+} from "../../../../../../../../observability/trace-code";
 
 const codes = new WeakMap<object, string>();
 const logged = new WeakSet<object>();
-
-/** The trace id the registry puts in an error body, or null when the body has none. */
-function registryTraceId(body: string): string | null {
-  try {
-    const parsed: unknown = JSON.parse(body);
-    if (
-      typeof parsed === "object" &&
-      parsed !== null &&
-      "trace_id" in parsed &&
-      typeof parsed.trace_id === "string"
-    ) {
-      return parsed.trace_id;
-    }
-  } catch {
-    // Not JSON: no registry trace id.
-  }
-  return null;
-}
 
 /** True when the read got a 404: the registry has no such run or commit. */
 export function isNotFound(error: unknown): boolean {
@@ -187,11 +173,6 @@ function operationLogText(operation: CoverageOperation): string {
   return OPERATION_LOG[operation];
 }
 
-/** A local trace code, for a failure whose error has no registry trace id. */
-export function newTraceCode(): string {
-  return Math.random().toString(36).slice(2, 10).toUpperCase();
-}
-
 /** The key of an error that can carry identity: an object. Any other value has none. */
 function identityOf(error: unknown): object | null {
   return typeof error === "object" && error !== null ? error : null;
@@ -219,12 +200,12 @@ export function traceCodeOf(error: unknown): string | null {
  * Logs a failed read or check once per error object. The log line holds the operation, the trace
  * code, the ids of the registry request or the active span, the status and the error name. It never
  * holds the body or the message.
- * @param fallbackCode the trace code when the error is not an object
+ * @param fallbackCode the trace code when the error is not an object; a new code when omitted
  */
 export function logFailure(
   operation: CoverageOperation,
   error: unknown,
-  fallbackCode: string,
+  fallbackCode?: string,
 ): void {
   const key = identityOf(error);
   if (key !== null && logged.has(key)) return;
@@ -232,7 +213,7 @@ export function logFailure(
     ...verdictErrorLogFields(
       operation,
       error,
-      traceCodeOf(error) ?? fallbackCode,
+      traceCodeOf(error) ?? fallbackCode ?? newTraceCode(),
       trace.getActiveSpan()?.spanContext(),
     ),
     cause: error instanceof Error ? error.name : null,

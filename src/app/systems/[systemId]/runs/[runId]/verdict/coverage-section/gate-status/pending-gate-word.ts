@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import { useRunEvidenceQuery } from "../../../../../../../queries/runDetails";
 import {
   logFailure,
-  newTraceCode,
   type CoverageOperation,
 } from "../error-state/coverage-error-cause";
 import { unfinishedWordOf, type UnfinishedWord } from "./coverage-gate-state";
@@ -53,7 +52,7 @@ function useLogFailedRead(read: RunRead) {
     const operation: CoverageOperation = read.data
       ? "run details refresh"
       : "run details read";
-    logFailure(operation, read.error, newTraceCode());
+    logFailure(operation, read.error);
   }, [read.isError, read.error, read.data]);
 }
 

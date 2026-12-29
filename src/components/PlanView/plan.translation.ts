@@ -19,6 +19,11 @@ const PLAN_EN = {
   "ui.plan.proposedDraft": "Proposed flow: {flow} (draft)",
   "ui.plan.proposedAccepted": "Proposed flow: {flow} (accepted)",
   "ui.plan.noProposal": "No flow is proposed.",
+  "ui.plan.artifact": "{kind}: {title} · step {step}",
+  "ui.plan.artifact.screenshot": "Screenshot",
+  "ui.plan.artifact.video": "Video",
+  "ui.plan.artifact.build_log": "Build log",
+  "ui.plan.artifact.test_summary": "Test summary",
   "ui.plan.humanSoon":
     "Coming soon: a person approves the plan before the run starts.",
 };

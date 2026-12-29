@@ -6,6 +6,7 @@ import { AuthServiceNotConfiguredError } from "../../../../../../../../generated
 import { RegistrySignedOutError } from "../../../../../../../../registry/registry-access";
 import { AUTH_SERVICE_263 } from "../../../../../../../../stories/coverageData";
 import { PLAN_263 } from "../../../../../../../../stories/coverage-fixtures/planData";
+import { newTraceCode } from "../../../../../../../../observability/trace-code";
 import { CoverageSection } from "../CoverageSection";
 import { GateForbidden } from "../coverage-queries";
 import { CoverageErrorState } from "../error-state/CoverageStates";
@@ -102,6 +103,13 @@ vi.mock("../error-state/CoverageStates", async (importActual) => {
     },
   };
 });
+vi.mock("../../../../../../../../observability/trace-code", async (importActual) => {
+  const actual =
+    await importActual<
+      typeof import("../../../../../../../../observability/trace-code")
+    >();
+  return { ...actual, newTraceCode: vi.fn(actual.newTraceCode) };
+});
 
 /** Renders, then runs the collected effects in reverse: React runs a child effect before its parent's. */
 function renderWithEffects(element: ReactElement): string {
@@ -118,6 +126,7 @@ const evidence = (plan: unknown, status = "done") => ({
 
 beforeEach(() => {
   refetch.mockClear();
+  vi.mocked(newTraceCode).mockClear();
   gate = {
     data: { status: "not_covered", coverage: AUTH_SERVICE_263 },
     refetch,
@@ -508,6 +517,7 @@ it("logs a hidden failed read of the other run once", () => {
   expect(logs[0][1]).toEqual(
     expect.objectContaining({ operation: "run details read", status: 500 }),
   );
+  expect(newTraceCode).toHaveBeenCalledTimes(1);
   spy.mockRestore();
 });
 
@@ -670,5 +680,36 @@ it("keeps one log line and the same code when a hidden failure is shown later", 
     "[coverage] run details not loaded",
     expect.objectContaining({ traceCode: code }),
   );
+  spy.mockRestore();
+});
+
+it("makes no trace code when the registry gave a trace id", () => {
+  const spy = vi.spyOn(console, "error").mockImplementation(() => undefined);
+  const error = new ApiError("boom", 500, '{"trace_id":"tr-1"}');
+  renderWithEffects(<CoverageErrorState operation="gate read" error={error} />);
+  renderWithEffects(<CoverageErrorState operation="gate read" error={error} />);
+  expect(newTraceCode).not.toHaveBeenCalled();
+  spy.mockRestore();
+});
+
+it("makes one trace code for one failed read, shown and logged", () => {
+  const spy = vi.spyOn(console, "error").mockImplementation(() => undefined);
+  const error = new ApiError("boom", 500, "{}");
+  const element = <CoverageErrorState operation="gate read" error={error} />;
+  const html = renderWithEffects(element);
+  renderWithEffects(element);
+  expect(newTraceCode).toHaveBeenCalledTimes(1);
+  const code = (coverageLogs(spy)[0][1] as { traceCode: string }).traceCode;
+  expect(html).toContain(code);
+  expect(coverageLogs(spy)).toHaveLength(1);
+  spy.mockRestore();
+});
+
+it("makes one trace code for a status without an error", () => {
+  const spy = vi.spyOn(console, "error").mockImplementation(() => undefined);
+  renderWithEffects(
+    <CoverageErrorState operation="unknown gate status" unknownStatus />,
+  );
+  expect(newTraceCode).toHaveBeenCalledTimes(1);
   spy.mockRestore();
 });

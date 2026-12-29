@@ -4,11 +4,11 @@ import {
   causeKeys,
   causeLineKey,
   logFailure,
-  newTraceCode,
   operationTitleKey,
   traceCodeOf,
   type CoverageOperation,
 } from "./coverage-error-cause";
+import { newTraceCode } from "../../../../../../../../observability/trace-code";
 import { useCoverageText } from "../../../../../../../../components/CoverageVerdict/coverage.translation";
 import { APP_PATHS } from "../../../../../../../paths";
 
@@ -41,7 +41,7 @@ export function CoverageErrorState({
 }) {
   const t = useCoverageText();
   // Used only when the error is not an object: an object keeps the code it was given.
-  const [localCode] = useState(newTraceCode);
+  const [localCode] = useState(() => traceCodeOf(error) ?? newTraceCode());
   const traceCode = traceCodeOf(error) ?? localCode;
   const keys = causeKeys(error, unknownStatus);
   const title = operationTitleKey(operation, keys.title);

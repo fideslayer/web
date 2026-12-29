@@ -126,6 +126,9 @@ export type ArtifactReference = Omit<
   object_key: string | null;
   reason: string | null;
   url: string | null;
+  /** Absent on a registry without planned artifacts. */
+  flow_id?: string;
+  step_keys?: string[];
 };
 
 // Run Suite contract from registry develop (openapi.json). Hand-written until the web client

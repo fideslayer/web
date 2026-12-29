@@ -1,4 +1,3 @@
-import { useArtifactSource } from "../../../../../../artifact-access/artifact-access";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Evidence } from "../../../../../../apiTypes";
@@ -8,6 +7,7 @@ import { useTranslation } from "../../../../../../i18n";
 import type { EnforcementOffParams } from "../../../enforcement-off/enforcement-off-params";
 import { flowCounts, type VerdictCounts } from "./counts/verdict-counts";
 import { VerdictFigures } from "./counts/VerdictFigures";
+import { BugVideoFigure } from "./BugVideoFigure";
 import {
   findBugVideoUrl,
   liveLogLines,
@@ -128,14 +128,7 @@ export function RunVerdictView({
           {logLines.join("\n")}
         </pre>
       )}
-      {bugVideo ? (
-        <figure className="run-verdict-video">
-          <BugVideo src={bugVideo} />
-          <figcaption className="run-verdict-muted">
-            {t("ui.runVerdict.bugVideoCaption")}
-          </figcaption>
-        </figure>
-      ) : null}
+      {bugVideo ? <BugVideoFigure url={bugVideo} /> : null}
       <div className="run-verdict-actions">
         <Link
           className={`run-verdict-action run-verdict-action-${tone} run-verdict-action-${action.icon}`}
@@ -154,10 +147,4 @@ export function RunVerdictView({
       </div>
     </section>
   );
-}
-
-// Videos cannot send the scoped token, so the registry artifact loads as a blob.
-function BugVideo({ src }: { src: string }) {
-  const source = useArtifactSource(src);
-  return source ? <video controls preload="metadata" src={source} /> : null;
 }
