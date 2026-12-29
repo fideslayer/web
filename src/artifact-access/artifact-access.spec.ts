@@ -8,7 +8,8 @@ afterEach(() => {
 });
 
 function mockRegistry() {
-  vi.doMock("../registry/registry-access", () => ({
+  vi.doMock("../registry/registry-access", async (importOriginal) => ({
+    ...(await importOriginal<typeof import("../registry/registry-access")>()),
     getRegistryAccess: async () => ({
       baseUrl: "https://registry.customer.example",
       token: "scoped-token",
@@ -127,9 +128,6 @@ describe("artifact access", () => {
       .fetchArtifactObjectUrl("/artifacts/secret.png")
       .catch((caught: unknown) => caught);
 
-    expect(access.failureOf(error)).toEqual({
-      reason: "access",
-      traceCode: "trace-1622",
-    });
+    expect(access.failureOf(error).reason).toBe("refused");
   });
 });

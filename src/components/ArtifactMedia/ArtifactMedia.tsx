@@ -1,10 +1,11 @@
 import { useState } from "react";
 import {
+  ArtifactError,
+  failureOf,
   logArtifactFailure,
   useArtifactLoad,
   type ArtifactFailure,
 } from "../../artifact-access/artifact-access";
-import { newTraceCode } from "../../observability/trace-code";
 import { ArtifactFailureNote } from "./ArtifactFailureNote";
 import { useRunArtifactsText } from "../RunArtifacts/run-artifacts.translation";
 
@@ -51,7 +52,9 @@ export function ArtifactMedia({ url, video, label, className }: Props) {
     className,
     src: source,
     onError: () => {
-      const failure = { reason: "broken" as const, traceCode: newTraceCode() };
+      const failure = failureOf(
+        new ArtifactError("Artifact did not decode", "broken"),
+      );
       logArtifactFailure(failure);
       setBroken({ url, failure });
     },

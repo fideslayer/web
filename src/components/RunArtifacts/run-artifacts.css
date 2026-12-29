@@ -7,7 +7,7 @@ ul.run-artifacts {
 .run-artifacts li {
   border-top: var(--fl-stroke-width-default) solid currentColor;
   overflow-wrap: anywhere;
-  padding: var(--fl-layout-space-3) 0;
+  padding: var(--fl-layout-space-3) var(--fl-layout-space-2);
 }
 .run-artifacts li p {
   border: 0;

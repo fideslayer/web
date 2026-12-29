@@ -1,42 +1,14 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { useQueries } from "@tanstack/react-query";
-import { ApiError } from "../../../../../../../api-client/apiClient";
 import {
-  causeOfStatus,
-  type ArtifactFailure,
+  failureOf,
+  logArtifactFailure,
 } from "../../../../../../../artifact-access/artifact-access";
 import {
   artifactRows,
   type ArtifactList,
 } from "../../../../../../../components/RunArtifacts/artifact-rows";
-import {
-  newTraceCode,
-  registryTraceId,
-} from "../../../../../../../observability/trace-code";
 import { evidenceQuery } from "../../../../../../queries/runDetails";
-
-// One code per failed request, so the screen and the log show the same value.
-const traceCodes = new WeakMap<object, string>();
-
-function listFailure(error: unknown): ArtifactFailure {
-  if (error instanceof ApiError) {
-    return {
-      reason: causeOfStatus(error.status),
-      traceCode: registryTraceId(error.body) ?? localCode(error),
-    };
-  }
-  return { reason: "network", traceCode: localCode(error) };
-}
-
-function localCode(error: unknown): string {
-  if (typeof error !== "object" || error === null) return newTraceCode();
-  let code = traceCodes.get(error);
-  if (!code) {
-    code = newTraceCode();
-    traceCodes.set(error, code);
-  }
-  return code;
-}
 
 /**
  * The artifact rows of the given Runs: one evidence request for each Run.
@@ -64,18 +36,27 @@ export function useRunArtifacts(
         ]
       : [],
   );
-  // The error object is stable across renders, so the log runs once per failure.
-  const failedError = results.find((result) => result.isLoadingError)?.error;
+  // One failure for each failed Run. The key changes only when a Run starts or stops failing, so each
+  // failure is logged once, and the log holds every failed Run, not only the first.
+  const failureKey = results
+    .map((result) => (result.isLoadingError ? result.errorUpdatedAt : 0))
+    .join(",");
+  const failures = useMemo(
+    () =>
+      results.flatMap((result) =>
+        result.isLoadingError && result.error ? [failureOf(result.error)] : [],
+      ),
+    [failureKey],
+  );
   useEffect(() => {
-    if (failedError)
-      console.error("Evidence list did not load", listFailure(failedError));
-  }, [failedError]);
+    for (const failure of failures) logArtifactFailure(failure);
+  }, [failures]);
   return {
     rows: artifactRows(sources, {
       ...options,
       complete: sources.length === ids.length,
     }),
     pending: results.some((result) => result.isPending),
-    failed: failedError ? listFailure(failedError) : null,
+    failed: failures[0] ?? null,
   };
 }

@@ -15,8 +15,14 @@ export function redactBrowserSpans(spans: ExportSpans): ExportSpans {
       (event) => span.name === `agent.browser.${event}`,
     );
     const signInFailure = span.name === "sign_in_failed";
+    const artifactFailure = span.name === "artifact_failed";
     const attributes: Record<string, string | number> = {};
-    if (signInFailure) {
+    if (artifactFailure) {
+      // A fixed cause word from the artifact mapper, never a path, URL or error text.
+      const cause = span.attributes["cause"];
+      if (typeof cause === "string" && /^[A-Za-z]{1,16}$/.test(cause))
+        attributes["cause"] = cause;
+    } else if (signInFailure) {
       const failure = span.attributes["auth.failure"];
       // A fixed word from the registry contract, never provider text.
       if (typeof failure === "string" && /^[a-z_]{1,32}$/.test(failure))
@@ -68,7 +74,10 @@ export function redactBrowserSpans(spans: ExportSpans): ExportSpans {
       droppedAttributesCount: span.droppedAttributesCount,
       droppedEventsCount: span.droppedEventsCount,
       droppedLinksCount: span.droppedLinksCount,
-      name: agentEvent || signInFailure ? span.name : "browser.request",
+      name:
+        agentEvent || signInFailure || artifactFailure
+          ? span.name
+          : "browser.request",
       attributes,
       events: [],
       links: [],

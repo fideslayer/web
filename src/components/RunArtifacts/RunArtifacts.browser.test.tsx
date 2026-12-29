@@ -73,7 +73,8 @@ test("shows images inline, plays video, links every file and marks a missing one
 
   await expect.element(page.getByRole("img", { name: "Home" })).toBeVisible();
   await expect.element(page.getByText("Missing")).toBeVisible();
-  await expect.element(page.getByText("Step build")).toBeVisible();
+  await expect.element(page.getByText("Build log")).toBeVisible();
+  expect(container.textContent).not.toContain("Step build");
   await expect
     .element(page.getByRole("link", { name: /Open Recording/ }))
     .toHaveAttribute("href", CLIP);
@@ -100,7 +101,12 @@ test("says when a file or the list does not load", async () => {
           },
         ])}
         pending
-        failed={{ reason: "network", traceCode: "TRACE1622" }}
+        failed={{
+          reason: "offline",
+          traceCode: "TRACE1622",
+          traceId: null,
+          spanId: null,
+        }}
       />
     </I18nProvider>,
   );

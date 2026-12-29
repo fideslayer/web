@@ -1,7 +1,23 @@
 import { useEffect, useState } from "react";
 import { trace } from "@opentelemetry/api";
 import { getRegistryAccess } from "../registry/registry-access";
-import { newTraceCode, registryTraceId } from "../observability/trace-code";
+import { registryTraceId } from "../observability/trace-code";
+import {
+  ArtifactError,
+  causeOfStatus,
+  failureOf,
+  logArtifactFailure,
+  type ArtifactFailure,
+} from "./artifact-failure";
+
+export type { ArtifactCause, ArtifactFailure } from "./artifact-failure";
+export {
+  ArtifactError,
+  causeOf,
+  causeOfStatus,
+  failureOf,
+  logArtifactFailure,
+} from "./artifact-failure";
 
 // Recorded artifacts live on the workspace registry at /artifacts/{path}. The route needs the scoped
 // token, and <img>, <video> and <a> cannot send headers. So artifacts load as blobs.
@@ -20,38 +36,6 @@ export function isRegistryArtifact(url: string): boolean {
 // script in the app origin, so it becomes a download.
 const INLINE_TYPES =
   /^(image\/(png|jpeg|gif|webp)|video\/(mp4|webm)|text\/plain|application\/json)$/;
-
-export type ArtifactCause =
-  "access" | "notFound" | "network" | "server" | "broken";
-
-/** Why a file did not load, and the code that ties the screen to the log. */
-export type ArtifactFailure = { reason: ArtifactCause; traceCode: string };
-
-class ArtifactError extends Error {
-  readonly failure: ArtifactFailure;
-  constructor(message: string, failure: ArtifactFailure) {
-    super(message);
-    this.failure = failure;
-  }
-}
-
-export function causeOfStatus(status: number): ArtifactCause {
-  if (status === 401 || status === 403) return "access";
-  if (status === 404) return "notFound";
-  return "server";
-}
-
-/** The failure of a failed load. Any error that is not an ArtifactError means the bytes never arrived. */
-export function failureOf(error: unknown): ArtifactFailure {
-  return error instanceof ArtifactError
-    ? error.failure
-    : { reason: "network", traceCode: newTraceCode() };
-}
-
-// The log holds the cause and the trace code only. Never the token, a header or the response body.
-export function logArtifactFailure(failure: ArtifactFailure): void {
-  console.error("Artifact unavailable", failure);
-}
 
 export async function fetchArtifactObjectUrl(url: string): Promise<string> {
   if (!isRegistryArtifact(url)) return url;
@@ -78,15 +62,16 @@ export async function fetchArtifactObjectUrl(url: string): Promise<string> {
     const body = await response.text().catch(() => "");
     throw new ArtifactError(
       `Artifact unavailable: HTTP ${String(response.status)}`,
-      {
-        reason: causeOfStatus(response.status),
-        traceCode: registryTraceId(body) ?? newTraceCode(),
-      },
+      causeOfStatus(response.status),
+      registryTraceId(body),
     );
   }
   const contentType =
     (response.headers.get("Content-Type") ?? "").split(";")[0] ?? "";
-  const blob = await response.blob();
+  // A body that cannot be read is a broken file, not a lost connection.
+  const blob = await response.blob().catch(() => {
+    throw new ArtifactError("Artifact body did not read", "broken");
+  });
   const typed = INLINE_TYPES.test(contentType)
     ? blob
     : new Blob([blob], { type: "application/octet-stream" });
@@ -126,25 +111,25 @@ export function useArtifactLoad(url: string | null) {
   return state;
 }
 
-export function useArtifactSource(url: string | null): string | null {
-  return useArtifactLoad(url).source;
-}
-
 // Opens an artifact in a new tab. The tab opens inside the click, because browsers block a popup
-// opened after an await. Its location is set once the blob is ready.
-export function openArtifact(url: string): void {
+// opened after an await. Its location is set once the blob is ready. Resolves to the failure, or null.
+export function openArtifact(url: string): Promise<ArtifactFailure | null> {
   const tab = window.open("about:blank", "_blank");
   if (tab) tab.opener = null;
-  fetchArtifactObjectUrl(url)
-    .then((resolved) => {
+  return fetchArtifactObjectUrl(url).then(
+    (resolved) => {
       if (tab) tab.location.href = resolved;
       if (resolved !== url) {
         // Give the new tab time to load the blob before it is released.
         setTimeout(() => URL.revokeObjectURL(resolved), 60_000);
       }
-    })
-    .catch((error: unknown) => {
-      logArtifactFailure(failureOf(error));
+      return null;
+    },
+    (error: unknown) => {
+      const failure = failureOf(error);
+      logArtifactFailure(failure);
       tab?.close();
-    });
+      return failure;
+    },
+  );
 }
