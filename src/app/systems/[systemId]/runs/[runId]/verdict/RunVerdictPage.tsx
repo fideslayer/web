@@ -21,7 +21,7 @@ export function RunVerdictPage() {
   const runId = decodeURIComponent(parameters.runId ?? "");
   const params = useSearchParams();
   const evidenceQuery = useRunEvidenceQuery(runId);
-  const gate = useGateVerdictState(systemId);
+  const gate = useGateVerdictState(systemId, { keepNoRun: true });
 
   const evidence = evidenceQuery.data;
   const isLoading = evidenceQuery.isPending && !evidenceQuery.isError;
