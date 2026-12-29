@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { ApiError } from "../../../../../../../../api-client/apiClient";
+import { GateForbidden } from "../coverage-queries";
 import { CoverageErrorState } from "./CoverageStates";
 
 vi.mock("../../../../../../../../i18n", () => ({
@@ -36,6 +37,19 @@ describe("CoverageErrorState", () => {
     );
     expect(server).toContain("The registry could not answer");
     expect(network).toContain("We could not reach the registry");
+  });
+
+  it("links home with no retry when the gate read is refused", () => {
+    const html = renderToStaticMarkup(
+      <CoverageErrorState
+        operation="gate read"
+        error={new GateForbidden("no access", 403, "{}")}
+        onRetry={() => undefined}
+      />,
+    );
+    expect(html).toContain('href="/"');
+    expect(html).toContain("Nothing is lost on your side.");
+    expect(html).not.toContain("Try again");
   });
 
   it("says that starting the missing runs failed", () => {
