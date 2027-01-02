@@ -2,18 +2,31 @@ import { readFile } from "node:fs/promises";
 import { describe, expect, it } from "vitest";
 
 describe("HomePage dashboard resource recovery", () => {
-  it("waits for every summary resource before rendering dashboard content", async () => {
+  it("blocks the page only on the systems shell, not on every summary resource", async () => {
     const page = await readFile(
       new URL("../page.tsx", import.meta.url),
       "utf8",
     );
 
-    expect(page).toContain("const homeQueries = [");
-    expect(page).toContain("systemsQuery.environmentsQuery,");
-    expect(page).toContain("flowsQuery,");
-    expect(page).toContain("reportsQuery,");
-    expect(page).toContain("runsQuery,");
-    expect(page).toContain("homeDashboardResourceState(homeQueries)");
+    expect(page).toContain("homeDashboardResourceState([systemsQuery])");
+    expect(page).toContain('["environments", systemsQuery.environmentsQuery]');
+    expect(page).toContain('["flows", flowsQuery]');
+    expect(page).toContain('["reports", reportsQuery]');
+    expect(page).toContain('["runs", runsQuery]');
+  });
+
+  it("marks counts from unloaded sections as unknown instead of zero", async () => {
+    const page = await readFile(
+      new URL("../page.tsx", import.meta.url),
+      "utf8",
+    );
+    const sections = await readFile(
+      new URL("../home/home-resource-state.ts", import.meta.url),
+      "utf8",
+    );
+
+    expect(page).toContain("unknownHomeSections(sectionQueries)");
+    expect(sections).toContain("!query.isSuccess");
   });
 
   it("shows the systems intro only after systems settle as empty", async () => {
@@ -35,5 +48,6 @@ describe("HomePage dashboard resource recovery", () => {
 
     expect(resourceState).toContain("queries.map((query) => query.refetch())");
     expect(resourceState).toContain("void Promise.all");
+    expect(resourceState).toContain("void query.refetch()");
   });
 });

@@ -3,7 +3,12 @@ import { MoreHorizontal, Settings } from "lucide-react";
 import Link from "next/link";
 import { useTranslation } from "../../i18n";
 import { type SystemSetupAction } from "./setup-action/systemSetupAction";
-import type { SystemOverviewCard as SystemOverviewCardData } from "./systemOverviewTypes";
+import type {
+  OverviewCountSource,
+  SystemOverviewCard as SystemOverviewCardData,
+} from "./systemOverviewTypes";
+
+const noUnknownCounts: ReadonlySet<OverviewCountSource> = new Set();
 
 interface SystemOverviewCardProps {
   card: SystemOverviewCardData;
@@ -13,6 +18,7 @@ interface SystemOverviewCardProps {
   setupPath: string;
   systemPath: string;
   systemSettingsPath: string;
+  unknownCounts?: ReadonlySet<OverviewCountSource>;
 }
 
 export function SystemOverviewCard({
@@ -23,6 +29,7 @@ export function SystemOverviewCard({
   setupPath,
   systemPath,
   systemSettingsPath,
+  unknownCounts = noUnknownCounts,
 }: SystemOverviewCardProps) {
   const { t } = useTranslation();
   const needsSetup = setupAction !== null && setupAction !== "run";
@@ -44,19 +51,21 @@ export function SystemOverviewCard({
       <dl className="system-overview-metrics">
         <div>
           <dt>{t("ui.systemsOverview.environments")}</dt>
-          <dd>{card.environmentCount}</dd>
+          <dd>
+            {unknownCounts.has("environments") ? "—" : card.environmentCount}
+          </dd>
         </div>
         <div>
           <dt>{t("ui.systemsOverview.flows")}</dt>
-          <dd>{card.flowCount}</dd>
+          <dd>{unknownCounts.has("flows") ? "—" : card.flowCount}</dd>
         </div>
         <div>
           <dt>{t("ui.system.reportsTitle")}</dt>
-          <dd>{card.reportCount}</dd>
+          <dd>{unknownCounts.has("reports") ? "—" : card.reportCount}</dd>
         </div>
         <div>
           <dt>{t("ui.systemsOverview.runs")}</dt>
-          <dd>{card.runCount}</dd>
+          <dd>{unknownCounts.has("runs") ? "—" : card.runCount}</dd>
         </div>
       </dl>
       <div className="system-overview-card-actions">

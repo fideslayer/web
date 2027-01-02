@@ -1,12 +1,21 @@
 import { useTranslation } from "../../i18n";
 import { systemSetupAction } from "./setup-action/systemSetupAction";
-import type { SystemOverviewCard } from "./systemOverviewTypes";
+import type {
+  OverviewCountSource,
+  SystemOverviewCard,
+} from "./systemOverviewTypes";
 
 interface SystemOverviewSummaryProps {
   cards: SystemOverviewCard[];
+  unknownCounts: ReadonlySet<OverviewCountSource>;
 }
 
-export function SystemOverviewSummary({ cards }: SystemOverviewSummaryProps) {
+const UNKNOWN_VALUE = "—";
+
+export function SystemOverviewSummary({
+  cards,
+  unknownCounts,
+}: SystemOverviewSummaryProps) {
   const { t } = useTranslation();
   const totalEnvironmentCount = cards.reduce(
     (total, card) => total + card.environmentCount,
@@ -21,6 +30,8 @@ export function SystemOverviewSummary({ cards }: SystemOverviewSummaryProps) {
     0,
   );
   const totalRunCount = cards.reduce((total, card) => total + card.runCount, 0);
+  // Setup state is derived from every count, so one unknown count makes it unknown too.
+  const setupKnown = unknownCounts.size === 0;
   const setupNeededCount = cards.filter((card) => {
     const action = systemSetupAction(card);
     return action !== null && action !== "run";
@@ -42,32 +53,36 @@ export function SystemOverviewSummary({ cards }: SystemOverviewSummaryProps) {
       <SystemOverviewMetric
         description={t("ui.systemsOverview.runnableTargets")}
         label={t("ui.systemsOverview.environments")}
-        value={totalEnvironmentCount}
+        value={
+          unknownCounts.has("environments")
+            ? UNKNOWN_VALUE
+            : totalEnvironmentCount
+        }
       />
       <SystemOverviewMetric
         description={t("ui.systemsOverview.scopedChecks")}
         label={t("ui.systemsOverview.flows")}
-        value={totalFlowCount}
+        value={unknownCounts.has("flows") ? UNKNOWN_VALUE : totalFlowCount}
       />
       <SystemOverviewMetric
         description={t("ui.systemsOverview.reportContracts")}
         label={t("ui.system.reportsTitle")}
-        value={totalReportCount}
+        value={unknownCounts.has("reports") ? UNKNOWN_VALUE : totalReportCount}
       />
       <SystemOverviewMetric
         description={t("ui.systemsOverview.validationHistory")}
         label={t("ui.systemsOverview.runs")}
-        value={totalRunCount}
+        value={unknownCounts.has("runs") ? UNKNOWN_VALUE : totalRunCount}
       />
       <SystemOverviewMetric
         description={t("ui.systemsOverview.missingSetup")}
         label={t("ui.systemsOverview.needsSetup")}
-        value={setupNeededCount}
+        value={setupKnown ? setupNeededCount : UNKNOWN_VALUE}
       />
       <SystemOverviewMetric
         description={t("ui.systemsOverview.firstRunDescription")}
         label={t("ui.systemsOverview.firstRunNeeded")}
-        value={firstRunNeededCount}
+        value={setupKnown ? firstRunNeededCount : UNKNOWN_VALUE}
       />
     </div>
   );
@@ -80,7 +95,7 @@ function SystemOverviewMetric({
 }: {
   description: string;
   label: string;
-  value: number;
+  value: number | string;
 }) {
   return (
     <article>
