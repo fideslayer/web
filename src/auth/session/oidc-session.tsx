@@ -51,6 +51,8 @@ function toAuthUser(user: User | null | undefined) {
     sub: typeof profile.sub === "string" ? profile.sub : undefined,
     email: typeof profile.email === "string" ? profile.email : undefined,
     name: typeof profile.name === "string" ? profile.name : undefined,
+    given_name:
+      typeof profile.given_name === "string" ? profile.given_name : undefined,
   };
 }
 

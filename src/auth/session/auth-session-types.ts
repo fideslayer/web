@@ -10,6 +10,7 @@ type AuthUser = {
   sub?: string;
   email?: string;
   name?: string;
+  given_name?: string;
 };
 
 type AuthAuthorizationParams = {
