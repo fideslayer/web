@@ -4,6 +4,7 @@ import { useParams, useRouter } from "next/navigation";
 import { ChangeCoverageBoard } from "../components/ChangeCoverageBoard";
 import { HomeCallout } from "../components/HomeCallout/HomeCallout";
 import { SystemOverviewDashboard } from "../components/SystemOverviewDashboard";
+import { useAuthSession } from "../auth/session/auth-session";
 import { APP_PATHS } from "./paths";
 import { systemCardsForEnvironments } from "./home/home-system-cards";
 import {
@@ -39,6 +40,7 @@ export function HomePage() {
     (state) => state.systemNavigation.selectedSystemId,
   );
   const systemsQuery = useSystemsQuery();
+  const authSession = useAuthSession();
   const flows = flowsQuery.data ?? [];
   const runs = runsQuery.data ?? [];
   const homeQueries = [
@@ -73,6 +75,11 @@ export function HomePage() {
         showSystemsIntro={
           systemsQuery.isSuccess && systemsQuery.systems.length === 0
         }
+        onSignIn={() => {
+          void authSession.login({
+            appState: { returnTo: globalThis.location.pathname },
+          });
+        }}
       />
     );
 

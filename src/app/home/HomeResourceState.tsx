@@ -1,8 +1,14 @@
 import { Alert, Button, Group, Loader, Stack, Text } from "@mantine/core";
 import { useTranslation } from "../../i18n";
-import { homeResourceState } from "./home-resource-state";
+import { HOME_ACCESS_COPY } from "./home-access-copy";
+import {
+  homeResourceFailure,
+  homeResourceState,
+  type HomeResourceFailure,
+} from "./home-resource-state";
 
 export type HomeQueryState = {
+  error?: unknown;
   isError: boolean;
   isFetching: boolean;
   isPending: boolean;
@@ -10,19 +16,23 @@ export type HomeQueryState = {
 };
 
 type HomeResourceStateProps = {
+  failure?: HomeResourceFailure;
   isError: boolean;
   isFetching: boolean;
   isPending: boolean;
   onRetry: () => void;
+  onSignIn?: () => void;
 };
 
 export function HomeResourceState({
+  failure = "load",
   isError,
   isFetching,
   isPending,
   onRetry,
+  onSignIn,
 }: HomeResourceStateProps) {
-  const { t } = useTranslation();
+  const { locale, t } = useTranslation();
   const state = homeResourceState({ isError, isPending });
 
   if (state === "ready") return null;
@@ -32,6 +42,19 @@ export function HomeResourceState({
         <Loader size="sm" />
         <Text c="dimmed">{t("ui.home.loading")}</Text>
       </Group>
+    );
+  }
+
+  if (failure === "access") {
+    return (
+      <Alert color="red" role="alert" title={HOME_ACCESS_COPY[locale].title}>
+        <Stack align="flex-start" gap="xs">
+          <Text>{HOME_ACCESS_COPY[locale].description}</Text>
+          <Button onClick={onSignIn} variant="light">
+            {HOME_ACCESS_COPY[locale].action}
+          </Button>
+        </Stack>
+      </Alert>
     );
   }
 
@@ -58,11 +81,13 @@ type HomeDashboardResourceStateProps = {
   queries: HomeQueryState[];
   // Only a settled, empty systems list shows the new-workspace intro.
   showSystemsIntro: boolean;
+  onSignIn: () => void;
 };
 
 export function HomeDashboardResourceState({
   queries,
   showSystemsIntro,
+  onSignIn,
 }: HomeDashboardResourceStateProps) {
   const { t } = useTranslation();
   const state = homeDashboardResourceState(queries);
@@ -82,12 +107,16 @@ export function HomeDashboardResourceState({
         </div>
       ) : null}
       <HomeResourceState
+        failure={homeResourceFailure(
+          queries.filter((query) => query.isError).map((query) => query.error),
+        )}
         isError={state === "error"}
         isFetching={queries.some((query) => query.isFetching)}
         isPending={state === "loading"}
         onRetry={() => {
           void Promise.all(queries.map((query) => query.refetch()));
         }}
+        onSignIn={onSignIn}
       />
     </section>
   );
