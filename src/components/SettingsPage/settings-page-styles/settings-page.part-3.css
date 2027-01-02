@@ -27,11 +27,30 @@
   color: var(--fl-color-paper);
 }
 
+.environment-save-bar
+  .mantine-Button-root:not([data-variant="default"]):hover:where(
+    :not(:disabled)
+  ) {
+  background: var(--fl-color-accent-hover);
+  border-color: var(--fl-color-accent-hover);
+}
+
+.environment-save-bar
+  .mantine-Button-root:not([data-variant="default"]):disabled {
+  background: var(--fl-color-muted);
+  border-color: var(--fl-color-muted);
+}
+
 .environment-save-bar .mantine-Button-root[data-variant="default"] {
   background: transparent;
   border: var(--fl-stroke-width-default) solid var(--fl-color-rule);
   border-radius: 0;
   color: var(--fl-color-ink);
+}
+
+.environment-save-bar .mantine-Button-root[data-variant="default"]:disabled {
+  color: var(--fl-color-muted);
+  border-color: var(--fl-color-muted);
 }
 
 .environment-save-bar p {

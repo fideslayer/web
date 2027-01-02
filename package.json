@@ -107,6 +107,7 @@
     "pixelmatch": "^8.0.0",
     "playwright": "1.66.1",
     "pngjs": "^7.0.0",
+    "postcss": "8.5.35",
     "prettier": "^3.10.3",
     "storybook": "10.6.2",
     "stylelint": "^17.14.1",

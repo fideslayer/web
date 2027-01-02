@@ -34,15 +34,9 @@ export function EnvironmentSaveBar({
         ) : null}
       </div>
       <div className="settings-actions">
-        <HelpLabel help={t("ui.env.resetDefaults")}>
-          {t("ui.env.resetDefaults")}
-        </HelpLabel>
         <Button variant="default" disabled={saving} onClick={onReset}>
           {t("ui.env.resetDefaults")}
         </Button>
-        <HelpLabel help={t("ui.env.saveEnvironments")}>
-          {t("ui.env.saveEnvironments")}
-        </HelpLabel>
         <Button disabled={saving || loading} onClick={onSave}>
           {saving ? t("ui.env.saving") : t("ui.env.saveSystem")}
         </Button>
