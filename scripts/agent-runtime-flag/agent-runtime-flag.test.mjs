@@ -1,8 +1,13 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 import { test } from "vitest";
 import {
   isUserFacingAgentEnabled,
+  readUserFacingAgentEnabled,
   userFacingAgentEnabled,
 } from "./agent-runtime-flag.mjs";
 
@@ -27,4 +32,18 @@ test("the exported flag matches the checked-in agentRuntime.ts declaration", () 
   // reading as off on both sides.
   assert.match(source, /userFacingAgentEnabled\s*=\s*(?:true|false)\b/);
   assert.equal(userFacingAgentEnabled, isUserFacingAgentEnabled(source));
+});
+
+test("throws when the declaration is renamed instead of reading as off", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "agent-flag-"));
+  try {
+    const file = join(dir, "agentRuntime.ts");
+    await writeFile(file, "export const agentFlag = true;\n");
+    assert.throws(
+      () => readUserFacingAgentEnabled(pathToFileURL(file)),
+      /declaration not found/,
+    );
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
 });

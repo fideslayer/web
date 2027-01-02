@@ -7,11 +7,26 @@ const agentRuntimeSource = new URL(
   import.meta.url,
 );
 const enabledDeclaration = /userFacingAgentEnabled\s*=\s*true/;
+const anyDeclaration =
+  /export const userFacingAgentEnabled\s*(?::\s*boolean\s*)?=\s*(true|false)\b/;
 
 export function isUserFacingAgentEnabled(source) {
   return enabledDeclaration.test(source);
 }
 
-export const userFacingAgentEnabled = isUserFacingAgentEnabled(
-  readFileSync(agentRuntimeSource, "utf8"),
-);
+class AgentFlagDeclarationError extends Error {
+  code = "AGENT_FLAG_DECLARATION_NOT_FOUND";
+}
+
+// A rename or reformat of the declaration throws here, so the agent checks cannot switch off silently.
+export function readUserFacingAgentEnabled(sourceUrl = agentRuntimeSource) {
+  const source = readFileSync(sourceUrl, "utf8");
+  const match = anyDeclaration.exec(source);
+  if (!match)
+    throw new AgentFlagDeclarationError(
+      "userFacingAgentEnabled declaration not found in src/agent/agentRuntime.ts",
+    );
+  return match[1] === "true";
+}
+
+export const userFacingAgentEnabled = readUserFacingAgentEnabled();
