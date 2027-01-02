@@ -42,6 +42,8 @@ The exporter carries the `fideslayer-web` service name, build version, and
 Vite mode. It is disabled if the endpoint is unset, and its own OTLP requests
 are excluded from browser instrumentation to prevent telemetry loops.
 
+Public client settings (every `VITE_*` name above) can also be set as container environment variables. The server publishes them at `/config.js`, and they override build-time values, so one image serves any environment.
+
 Auth0 values are Vite build arguments because they are bundled into browser
 assets. They are public SPA configuration, not server credentials. The client ID
 must be the IaC-managed browser SPA; never publish the Management API/M2M client:
