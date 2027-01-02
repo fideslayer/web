@@ -22,11 +22,14 @@ export function McpAuthorizationFooter({
   const note = client
     ? copy.footerNoteNamed.replace("{client}", client)
     : copy.footerNote;
+  // Without a gateway origin sendDecision cannot send either decision, so both buttons stay disabled.
+  const gatewayMissing = gatewayOrigin() === null;
   return (
     <footer className="mcp-authorization-footer">
       <p className="mcp-authorization-note">{note}</p>
       <button
         className="mcp-authorization-deny"
+        disabled={gatewayMissing}
         onClick={() => sendDecision(request, "deny", preset)}
         type="button"
       >
@@ -34,7 +37,7 @@ export function McpAuthorizationFooter({
       </button>
       <button
         className="mcp-authorization-allow"
-        disabled={gatewayOrigin() === null}
+        disabled={gatewayMissing}
         onClick={() => sendDecision(request, "approve", preset)}
         type="button"
       >

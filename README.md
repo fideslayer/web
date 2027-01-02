@@ -120,6 +120,10 @@ If any required Vite Auth0 value is missing, the app renders an Auth0 configurat
 
 Signed-out users sign in with an emailed link or a 6-digit code. No password is needed.
 
+The 6-digit code runs on the Auth0 custom domain. Embedded one-time-code sign-in needs a custom domain with cross-origin authentication enabled (infra#418). The default `*.auth0.com` domain refuses it, so `VITE_AUTH0_DOMAIN` must name the custom domain in each deployed environment.
+
+The retired embedded flow at `/auth/verify` no longer starts sign-in. Stale links to it return to `/auth/email`. Do not restore that flow.
+
 ## Tenant setup required
 
 The Auth0 tenant must use New Universal Login with Identifier First and have a Passwordless Email connection named `email` enabled only for the SPA. The SPA must allow the exact `/auth/callback`, logout URL, and web origin for each deployed web origin, for example:
